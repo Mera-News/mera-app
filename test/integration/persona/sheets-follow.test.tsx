@@ -3,7 +3,9 @@
 // their seams (flow/deps, news-fetch) and the story writers observed, as the onboarding suites do. Covers:
 // today's hottest stories as rows, a tap that follows with no onboarding slot and stays open on "Following",
 // the article as a card with Mera's versions of its story, the headline when Mera has none, and the ••• menu
-// opening the sheet for a story nobody follows yet.
+// opening the sheet for a story nobody follows yet. After a pick: the story's news under "Following", and Cancel
+// (one step back) unfollows and brings the rows back. "Something else?" on the article sheet opens the free-text
+// follow; ••• on a followed story offers "Follow another angle".
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
@@ -13,6 +15,7 @@ import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
 import { resetAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import { openFollowArticleSheet, openFollowSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { trackStory } from '@/lib/database/services/tracked-story-service';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { initI18nEn, signInFixtureAccount } from '@/test/helpers';
 import { seedSuggestion } from '@/test/integration/feed/detail/seed';
@@ -41,14 +44,19 @@ const mockHints = jest.fn(async (_input: Hints): Promise<string[] | null> => ['S
 type Follow = { label: string; search: string; own?: boolean };
 const mockComplete = jest.fn(async (_input: { typed: string }): Promise<Follow[] | null> => null);
 const mockFollow = jest.fn(async (_s: { label: string; searchText: string }) => 'followed' as const);
-const mockUnfollow = jest.fn(async () => true);
+const mockUnfollow = jest.fn(async (_search: string) => true);
 const mockWriteSlot = jest.fn(async () => undefined);
+const mockStoryId = jest.fn(async (_search: string): Promise<string | null> => 'story-1');
+type NewsGroup = { key: string; kind: 'follow'; storyId: string; subject: string; status: string; cards: unknown[]; createdAt: number };
+let mockGroups: NewsGroup[] = [];
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
     suggestFollowHints: (input: Hints) => mockHints(input),
     completeFollow: (input: { typed: string }) => mockComplete(input),
     followOnboardingStory: (s: { label: string; searchText: string }) => mockFollow(s),
-    unfollowOnboardingStory: () => mockUnfollow(),
+    unfollowOnboardingStory: (search: string) => mockUnfollow(search),
+    followedStoryId: (search: string) => mockStoryId(search),
+    useOnboardingNews: () => ({ groups: mockGroups, anyLoading: false, shownHeadlineTitles: () => [] }),
     writeSlot: () => mockWriteSlot(),
     useOnboardingCounts: () => ({ country: 'NL', follows: 3, facts: 3, sources: 0 }),
 }));
@@ -91,8 +99,9 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     useAppSheet.setState({ sheet: null, closing: false });
     resetAppHotTopics();
-    for (const m of [mockHints, mockComplete, mockFollow, mockUnfollow, mockWriteSlot, mockTrack]) m.mockClear();
+    for (const m of [mockHints, mockComplete, mockFollow, mockUnfollow, mockWriteSlot, mockTrack, mockStoryId]) m.mockClear();
     mockComplete.mockResolvedValue(null);
+    mockGroups = [];
 });
 
 describe('Follow a story', () => {
@@ -116,13 +125,51 @@ describe('Follow a story', () => {
         await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
     });
 
-    it('Add another brings the blank back; Mera is asked once per country for the process', async () => {
+    it('after a pick shows the story’s fetched news under "Following", as onboarding’s follow step does', async () => {
+        mockGroups = [
+            {
+                key: 'follow:story-1',
+                kind: 'follow',
+                storyId: 'story-1',
+                subject: 'ECB rate decision',
+                status: 'ready',
+                createdAt: 1,
+                cards: [
+                    {
+                        kind: 'row',
+                        key: 'row:ecb-1',
+                        suggestion: { _id: 'ecb-1', title_en: 'ECB holds rates at 2%', publication_name: 'NOS', language_code: 'en', country_code: 'NLD', createdAt: '2026-12-18T08:00:00Z' },
+                    },
+                ],
+            },
+        ];
         await render(tree());
         await openSheet(openFollowSheet);
         await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-1')));
-        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-add-another')));
-        expect(await screen.findByTestId('onboarding-follow-field-input')).toBeTruthy();
+        expect(await screen.findByText('Following ECB rate decision')).toBeTruthy();
+        expect(mockStoryId).toHaveBeenCalledWith('ECB rate decision');
+        expect(await screen.findByTestId('onboarding-card-row:ecb-1')).toBeTruthy();
+        expect(screen.getByText('ECB holds rates at 2%', { includeHiddenElements: true })).toBeTruthy();
         expect(screen.queryByTestId('sheet-follow-add-another')).toBeNull();
+    });
+
+    it('while the story’s news is on its way the follow loader shows in the card area', async () => {
+        mockGroups = [{ key: 'follow:story-1', kind: 'follow', storyId: 'story-1', subject: 'x', status: 'loading', createdAt: 1, cards: [] }];
+        await render(tree());
+        await openSheet(openFollowSheet);
+        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-0')));
+        expect(await screen.findByTestId('onboarding-news-loading')).toBeTruthy();
+    });
+
+    it('Cancel goes one step back: the follow is undone and today’s stories are back; Mera is asked once per country', async () => {
+        await render(tree());
+        await openSheet(openFollowSheet);
+        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-1')));
+        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-cancel')));
+        expect(mockUnfollow).toHaveBeenCalledWith('ECB rate decision');
+        expect(await screen.findByTestId('onboarding-follow-hot-1')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-follow-field-input').props.value).toBe('');
+        expect(screen.queryByTestId('sheet-follow-cancel')).toBeNull();
         await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-scrim', { includeHiddenElements: true })));
         await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
 
@@ -153,6 +200,24 @@ describe('Follow this story, from an article', () => {
         expect(await screen.findByText('Following Gaza ceasefire talks')).toBeTruthy();
         expect(screen.getByTestId('sheet-follow-article-followed')).toBeTruthy();
         expect(await screen.findByTestId('sheet-follow-article-done')).toBeTruthy();
+        expect(screen.getByTestId('sheet-follow-article-followed-news')).toBeTruthy();
+
+        // Cancel: the follow goes and the article's rows are back.
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-article-cancel')));
+        expect(mockUnfollow).toHaveBeenCalledWith('gaza ceasefire talks');
+        expect(await screen.findByTestId('sheet-follow-article-pick-0')).toBeTruthy();
+    });
+
+    it('"Something else?" rests above the rows; a tap opens the free-text follow in the same sheet', async () => {
+        await render(tree());
+        await openSheet(() => openFollowArticleSheet(SUBJECT));
+        const other = await screen.findByTestId('sheet-follow-article-something-else');
+        expect(other.props.accessibilityLabel).toBe('Something else?');
+        await act(async () => fireEvent.press(other));
+        expect(await screen.findByTestId('onboarding-follow-field-input')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-follow-field-input').props.autoFocus).toBe(true);
+        expect(screen.queryByTestId('sheet-follow-article-card')).toBeNull();
+        expect(await screen.findByTestId('onboarding-follow-hot-0')).toBeTruthy();
     });
 
     it('with no answer from Mera the one row is the headline', async () => {
@@ -173,5 +238,31 @@ describe('Follow this story, from an article', () => {
         await act(() => result.current.openFollow());
         expect(useAppSheet.getState().sheet).toEqual({ kind: 'follow-article', subject });
         expect(useFloatingChatStore.getState().isExpanded).toBe(false);
+    });
+
+    it('••• Follow on a followed story keeps Go to story and adds Follow another angle, which opens Follow a story', async () => {
+        await signInFixtureAccount();
+        const suggestion = await seedSuggestion({ _id: 'menu-angle' });
+        await trackStory({ articleId: 'menu-angle', title: 'English headline', originSurface: 'for_you' });
+        const subject = feedbackSubjectFromSuggestion(suggestion, 'for_you');
+        const menu: { current: ReturnType<typeof useArticleMenu> | null } = { current: null };
+        const Host = () => {
+            const m = useArticleMenu({ subject });
+            menu.current = m;
+            return <>{m.element}</>;
+        };
+        await render(
+            <GestureHandlerRootView>
+                <Host />
+            </GestureHandlerRootView>,
+        );
+        await act(() => menu.current!.open());
+        await waitFor(() => expect(menu.current!.tracked).toBe(true));
+        await act(() => menu.current!.openFollow());
+        expect(screen.getByTestId('already-tracking-go', { includeHiddenElements: true })).toBeTruthy();
+        const angle = screen.getByTestId('already-tracking-another-angle', { includeHiddenElements: true });
+        expect(screen.getByText('Follow another angle', { includeHiddenElements: true })).toBeTruthy();
+        await act(async () => fireEvent.press(angle));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toEqual({ kind: 'follow' }));
     });
 });

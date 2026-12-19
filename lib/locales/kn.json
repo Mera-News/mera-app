@@ -657,7 +657,8 @@
     "regenerateLoading": "ಹೊಸ ಆಯ್ಕೆಗಳಿಗಾಗಿ ವೆಬ್ ಹುಡುಕಲಾಗುತ್ತಿದೆ",
     "regenerateDone": "ವೆಬ್‌ನಿಂದ ಆಯ್ಕೆಗಳನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ",
     "trendingNow": "ಈಗ ಟ್ರೆಂಡಿಂಗ್",
-    "followStoryA11y": "{{story}} ಅನ್ನು ಅನುಸರಿಸಿ"
+    "followStoryA11y": "{{story}} ಅನ್ನು ಅನುಸರಿಸಿ",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ ಮುಗಿಸಿದ್ದೀರಿ",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "ಇನ್ನೊಂದನ್ನು ಸೇರಿಸಿ",
-    "following": "{{story}} ಅನ್ನು ಅನುಸರಿಸಲಾಗುತ್ತಿದೆ"
+    "following": "{{story}} ಅನ್ನು ಅನುಸರಿಸಲಾಗುತ್ತಿದೆ",
+    "somethingElse": "Something else?"
   }
 }

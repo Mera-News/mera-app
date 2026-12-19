@@ -661,7 +661,8 @@
     "regenerateLoading": "Searching the web for new options",
     "regenerateDone": "Options updated from the web",
     "trendingNow": "Trending now",
-    "followStoryA11y": "Follow {{story}}"
+    "followStoryA11y": "Follow {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "You're all caught up",
@@ -3446,6 +3447,7 @@
   },
   "sheets": {
     "addAnother": "Add another",
-    "following": "Following {{story}}"
+    "following": "Following {{story}}",
+    "somethingElse": "Something else?"
   }
 }

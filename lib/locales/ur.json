@@ -657,7 +657,8 @@
     "regenerateLoading": "نئے اختیارات کے لیے ویب پر تلاش ہو رہی ہے",
     "regenerateDone": "ویب سے اختیارات اپڈیٹ ہو گئے",
     "trendingNow": "اب رجحان میں",
-    "followStoryA11y": "{{story}} کی پیروی کریں"
+    "followStoryA11y": "{{story}} کی پیروی کریں",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "آپ نے سب دیکھ لیا ہے",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "ایک اور شامل کریں",
-    "following": "{{story}} کی پیروی کی جا رہی ہے"
+    "following": "{{story}} کی پیروی کی جا رہی ہے",
+    "somethingElse": "Something else?"
   }
 }

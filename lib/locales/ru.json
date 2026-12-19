@@ -1282,7 +1282,8 @@
     "regenerateLoading": "Ищем новые варианты в интернете",
     "regenerateDone": "Варианты обновлены из интернета",
     "trendingNow": "Сейчас в тренде",
-    "followStoryA11y": "Следить за: {{story}}"
+    "followStoryA11y": "Следить за: {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Вы всё просмотрели",
@@ -3597,6 +3598,7 @@
   },
   "sheets": {
     "addAnother": "Добавить ещё",
-    "following": "Вы следите за: {{story}}"
+    "following": "Вы следите за: {{story}}",
+    "somethingElse": "Something else?"
   }
 }

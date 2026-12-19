@@ -1187,7 +1187,8 @@
     "regenerateLoading": "웹에서 새 옵션을 찾는 중",
     "regenerateDone": "웹 검색 결과로 옵션을 업데이트했습니다",
     "trendingNow": "지금 인기",
-    "followStoryA11y": "{{story}} 구독하기"
+    "followStoryA11y": "{{story}} 구독하기",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "모두 확인하셨습니다",
@@ -3419,6 +3420,7 @@
   },
   "sheets": {
     "addAnother": "하나 더 추가",
-    "following": "{{story}} 구독 중"
+    "following": "{{story}} 구독 중",
+    "somethingElse": "Something else?"
   }
 }

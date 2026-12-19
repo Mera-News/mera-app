@@ -657,7 +657,8 @@
     "regenerateLoading": "Serĉante novajn elektojn en la reto",
     "regenerateDone": "Elektoj ĝisdatigitaj el la reto",
     "trendingNow": "Nun tendencas",
-    "followStoryA11y": "Sekvi {{story}}"
+    "followStoryA11y": "Sekvi {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Vi estas ĝisdate",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Aldoni alian",
-    "following": "Sekvante {{story}}"
+    "following": "Sekvante {{story}}",
+    "somethingElse": "Something else?"
   }
 }

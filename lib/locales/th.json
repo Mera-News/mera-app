@@ -1188,7 +1188,8 @@
     "regenerateLoading": "กำลังค้นหาตัวเลือกใหม่บนเว็บ",
     "regenerateDone": "อัปเดตตัวเลือกจากเว็บแล้ว",
     "trendingNow": "กำลังนิยมตอนนี้",
-    "followStoryA11y": "ติดตาม {{story}}"
+    "followStoryA11y": "ติดตาม {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "คุณอัปเดตครบแล้ว",
@@ -3420,6 +3421,7 @@
   },
   "sheets": {
     "addAnother": "เพิ่มอีกรายการ",
-    "following": "กำลังติดตาม {{story}}"
+    "following": "กำลังติดตาม {{story}}",
+    "somethingElse": "Something else?"
   }
 }

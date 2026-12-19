@@ -657,7 +657,8 @@
     "regenerateLoading": "Пребарувам на вебот за нови опции",
     "regenerateDone": "Опциите се ажурирани од вебот",
     "trendingNow": "Во тренд сега",
-    "followStoryA11y": "Следи {{story}}"
+    "followStoryA11y": "Следи {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Сè е прегледано",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Додај друг",
-    "following": "Следите: {{story}}"
+    "following": "Следите: {{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -689,7 +689,8 @@
     "regenerateLoading": "Se caută pe web opțiuni noi",
     "regenerateDone": "Opțiuni actualizate de pe web",
     "trendingNow": "În trend acum",
-    "followStoryA11y": "Urmărește {{story}}"
+    "followStoryA11y": "Urmărește {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Ești la zi",
@@ -3516,6 +3517,7 @@
   },
   "sheets": {
     "addAnother": "Adaugă altul",
-    "following": "Urmărești {{story}}"
+    "following": "Urmărești {{story}}",
+    "somethingElse": "Something else?"
   }
 }

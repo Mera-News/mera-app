@@ -1206,7 +1206,8 @@
     "regenerateLoading": "Het web doorzoeken naar nieuwe opties",
     "regenerateDone": "Opties bijgewerkt vanaf het web",
     "trendingNow": "Nu populair",
-    "followStoryA11y": "{{story}} volgen"
+    "followStoryA11y": "{{story}} volgen",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Je bent helemaal bij",
@@ -3445,6 +3446,7 @@
   },
   "sheets": {
     "addAnother": "Nog een toevoegen",
-    "following": "Je volgt {{story}}"
+    "following": "Je volgt {{story}}",
+    "somethingElse": "Something else?"
   }
 }

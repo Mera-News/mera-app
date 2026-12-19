@@ -657,7 +657,8 @@
     "regenerateLoading": "Αναζήτηση στο web για νέες επιλογές",
     "regenerateDone": "Οι επιλογές ενημερώθηκαν από το web",
     "trendingNow": "Δημοφιλή τώρα",
-    "followStoryA11y": "Ακολούθησε το {{story}}"
+    "followStoryA11y": "Ακολούθησε το {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Τα έχεις δει όλα",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Προσθήκη άλλου",
-    "following": "Ακολουθείτε το {{story}}"
+    "following": "Ακολουθείτε το {{story}}",
+    "somethingElse": "Something else?"
   }
 }

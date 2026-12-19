@@ -657,7 +657,8 @@
     "regenerateLoading": "Haetaan verkosta uusia vaihtoehtoja",
     "regenerateDone": "Vaihtoehdot päivitettiin verkosta",
     "trendingNow": "Nyt suosiossa",
-    "followStoryA11y": "Seuraa juttua {{story}}"
+    "followStoryA11y": "Seuraa juttua {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Olet ajan tasalla",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Lisää toinen",
-    "following": "Seuraat juttua {{story}}"
+    "following": "Seuraat juttua {{story}}",
+    "somethingElse": "Something else?"
   }
 }

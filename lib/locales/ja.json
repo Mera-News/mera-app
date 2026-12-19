@@ -1187,7 +1187,8 @@
     "regenerateLoading": "ウェブで新しい候補を探しています",
     "regenerateDone": "ウェブの結果で候補を更新しました",
     "trendingNow": "いま話題",
-    "followStoryA11y": "{{story}}をフォロー"
+    "followStoryA11y": "{{story}}をフォロー",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "すべて確認済みです",
@@ -3419,6 +3420,7 @@
   },
   "sheets": {
     "addAnother": "もう一つ追加",
-    "following": "{{story}}をフォロー中"
+    "following": "{{story}}をフォロー中",
+    "somethingElse": "Something else?"
   }
 }

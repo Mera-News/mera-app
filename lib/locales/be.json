@@ -721,7 +721,8 @@
     "regenerateLoading": "Шукаю новыя варыянты ў інтэрнэце",
     "regenerateDone": "Варыянты абноўлены па звестках з інтэрнэту",
     "trendingNow": "Зараз у трэндзе",
-    "followStoryA11y": "Сачыць за {{story}}"
+    "followStoryA11y": "Сачыць за {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Усё прачытана",
@@ -3590,6 +3591,7 @@
   },
   "sheets": {
     "addAnother": "Дадаць яшчэ",
-    "following": "Сочыце за {{story}}"
+    "following": "Сочыце за {{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -657,7 +657,8 @@
     "regenerateLoading": "Leita á vefnum að nýjum valmöguleikum",
     "regenerateDone": "Valmöguleikar uppfærðir af vefnum",
     "trendingNow": "Í umræðunni núna",
-    "followStoryA11y": "Fylgjast með {{story}}"
+    "followStoryA11y": "Fylgjast með {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Ekkert nýtt í bili",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Bæta við öðru",
-    "following": "Fylgist með {{story}}"
+    "following": "Fylgist með {{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -689,7 +689,8 @@
     "regenerateLoading": "Meklēju tīmeklī jaunas iespējas",
     "regenerateDone": "Iespējas atjauninātas no tīmekļa",
     "trendingNow": "Tagad populāri",
-    "followStoryA11y": "Sekot: {{story}}"
+    "followStoryA11y": "Sekot: {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Tu esi visu apskatījis",
@@ -3516,6 +3517,7 @@
   },
   "sheets": {
     "addAnother": "Pievienot vēl vienu",
-    "following": "Seko: {{story}}"
+    "following": "Seko: {{story}}",
+    "somethingElse": "Something else?"
   }
 }

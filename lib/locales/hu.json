@@ -657,7 +657,8 @@
     "regenerateLoading": "Új lehetőségek keresése a weben",
     "regenerateDone": "A lehetőségek frissültek a webről",
     "trendingNow": "Most felkapott",
-    "followStoryA11y": "Követés: {{story}}"
+    "followStoryA11y": "Követés: {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Mindent elolvastál",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Másik hozzáadása",
-    "following": "Követed: {{story}}"
+    "following": "Követed: {{story}}",
+    "somethingElse": "Something else?"
   }
 }

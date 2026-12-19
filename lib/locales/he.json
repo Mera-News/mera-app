@@ -689,7 +689,8 @@
     "regenerateLoading": "מירה מחפשת ברשת אפשרויות חדשות",
     "regenerateDone": "האפשרויות עודכנו מהרשת",
     "trendingNow": "פופולרי עכשיו",
-    "followStoryA11y": "עקוב אחרי {{story}}"
+    "followStoryA11y": "עקוב אחרי {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "אין עוד מה לראות כאן",
@@ -3516,6 +3517,7 @@
   },
   "sheets": {
     "addAnother": "הוסף עוד אחד",
-    "following": "עוקב אחרי {{story}}"
+    "following": "עוקב אחרי {{story}}",
+    "somethingElse": "Something else?"
   }
 }

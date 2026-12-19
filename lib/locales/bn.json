@@ -657,7 +657,8 @@
     "regenerateLoading": "নতুন বিকল্পের জন্য ওয়েবে খোঁজা হচ্ছে",
     "regenerateDone": "ওয়েব থেকে বিকল্প আপডেট হয়েছে",
     "trendingNow": "এখন ট্রেন্ডিং",
-    "followStoryA11y": "{{story}} অনুসরণ করুন"
+    "followStoryA11y": "{{story}} অনুসরণ করুন",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "আপনার সব দেখা হয়ে গেছে",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "আরও যোগ করুন",
-    "following": "{{story}} অনুসরণ করা হচ্ছে"
+    "following": "{{story}} অনুসরণ করা হচ্ছে",
+    "somethingElse": "Something else?"
   }
 }

@@ -1337,7 +1337,8 @@
     "regenerateLoading": "جارٍ البحث في الويب عن خيارات جديدة",
     "regenerateDone": "تم تحديث الخيارات من الويب",
     "trendingNow": "الأكثر تداولاً الآن",
-    "followStoryA11y": "متابعة {{story}}"
+    "followStoryA11y": "متابعة {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "أنت مطّلع على كل شيء",
@@ -3728,6 +3729,7 @@
   },
   "sheets": {
     "addAnother": "إضافة أخرى",
-    "following": "تتابع {{story}}"
+    "following": "تتابع {{story}}",
+    "somethingElse": "Something else?"
   }
 }

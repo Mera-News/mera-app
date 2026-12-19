@@ -657,7 +657,8 @@
     "regenerateLoading": "Naghahanap sa web ng bagong opsyon",
     "regenerateDone": "Na-update ang mga opsyon mula sa web",
     "trendingNow": "Trending ngayon",
-    "followStoryA11y": "Sundan ang {{story}}"
+    "followStoryA11y": "Sundan ang {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Wala ka nang kailangang tingnan",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Magdagdag pa",
-    "following": "Sinusundan ang {{story}}"
+    "following": "Sinusundan ang {{story}}",
+    "somethingElse": "Something else?"
   }
 }

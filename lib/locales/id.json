@@ -1187,7 +1187,8 @@
     "regenerateLoading": "Mencari opsi baru di web",
     "regenerateDone": "Opsi diperbarui dari web",
     "trendingNow": "Sedang tren",
-    "followStoryA11y": "Ikuti {{story}}"
+    "followStoryA11y": "Ikuti {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Anda sudah mengikuti semua update",
@@ -3419,6 +3420,7 @@
   },
   "sheets": {
     "addAnother": "Tambah lagi",
-    "following": "Mengikuti {{story}}"
+    "following": "Mengikuti {{story}}",
+    "somethingElse": "Something else?"
   }
 }

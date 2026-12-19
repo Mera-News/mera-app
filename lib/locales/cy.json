@@ -785,7 +785,8 @@
     "regenerateLoading": "Yn chwilio'r we am ddewisiadau newydd",
     "regenerateDone": "Dewisiadau wedi'u diweddaru o'r we",
     "trendingNow": "Yn tueddu nawr",
-    "followStoryA11y": "Dilyn {{story}}"
+    "followStoryA11y": "Dilyn {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Rydych yn gyfoes â phopeth",
@@ -3738,6 +3739,7 @@
   },
   "sheets": {
     "addAnother": "Ychwanegu un arall",
-    "following": "Yn dilyn {{story}}"
+    "following": "Yn dilyn {{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -12,15 +12,14 @@
 // A later visit (this page's slot holds a story) opens on PICKED. A new pick there follows the new story and
 // unfollows the old one as soon as the new one is saved.
 // The app's Follow a story sheet hosts this page too (`host="sheet"`): no page slot, never a later visit,
-// and once the pick is saved the blank gives way to "Following <story>" with a check (no inline news).
-import { MaterialIcons } from '@expo/vector-icons';
-import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import React, { useCallback, useMemo, useState } from 'react';
-import { Keyboard, StyleSheet, Text, View } from 'react-native';
+// and once the pick is saved the blank gives way to "Following <story>" with the story's news (SheetFollowed);
+// the sheet's Cancel unfollows it and goes back to the rows the pick came from, with the words as they were.
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import SheetFollowed from '@/components/custom/sheets/SheetFollowed';
 import logger from '@/lib/logger';
-import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
 import { useCloseOnBack } from '../flow/back';
@@ -38,7 +37,6 @@ import {
   writeSlot,
   type FollowSuggestion,
 } from '../flow/deps';
-import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
 import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
@@ -51,13 +49,13 @@ const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 // The onboarding flow passes every StepProps; the sheet only these.
 type FollowStepProps = Pick<StepProps, 'counts' | 'onDone'> & Partial<StepProps> & {
   host?: 'onboarding' | 'sheet';
+  /** Focus the blank at once (the article sheet's "Something else?" opens this step). */
+  autoFocus?: boolean;
 };
 
-export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true, hotTopics, host = 'onboarding' }: FollowStepProps) {
+export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true, hotTopics, host = 'onboarding', autoFocus }: FollowStepProps) {
   const inSheet = host === 'sheet';
   const { t } = useTranslation();
-  const colors = useColors();
-  const dir = useOnboardingDirection();
   const code = counts.country ?? '';
   const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
   const stored = useStoredFollows();
@@ -129,8 +127,11 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     }
   };
 
+  // The words before a pick, so the sheet's Cancel returns to the rows the pick came from.
+  const typedBeforePick = useRef<string | null>(null);
   const pick = (choice: Choice) => {
     Keyboard.dismiss();
+    typedBeforePick.current = typed;
     setTyped(choice.label);
     setChosen(choice);
     setStage('picked');
@@ -146,7 +147,17 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   };
   // Hidden, not greyed, until the pick's news is on screen (owner).
   const ready = stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving && newsSettled;
-  useContinue(ready ? { enabled: true, onPress: () => void save() } : null);
+  // The sheet's Cancel: one step back, so the follow just made goes too.
+  const cancel = async () => {
+    if (!chosen) return;
+    await unfollowOnboardingStory(chosen.search).catch((error: unknown) =>
+      logger.warn('[sheets] cancelled follow not removed', { error: String(error) }),
+    );
+    setChosen(null);
+    setTyped(typedBeforePick.current);
+    setStage('pick');
+  };
+  useContinue(ready ? { enabled: true, onPress: () => void save(), ...(inSheet ? { onCancel: () => void cancel() } : {}) } : null);
 
   // Once Mera has answered (or failed): the reader's own words first, then Mera's rows shortest first; a Mera
   // row with the same words takes the own row's place on top. Nothing tappable before the answer is in.
@@ -182,12 +193,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     }));
 
   if (inSheet && stage === 'picked' && chosen && !saving) {
-    return (
-      <View style={[styles.done, { flexDirection: dir.row }]} testID="sheet-follow-followed">
-        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={28} color={colors.ink2} style={styles.check} />
-        <Text style={[styles.following, { color: colors.ink }, dir.text]}>{t('sheets.following', { story: chosen.label })}</Text>
-      </View>
-    );
+    return <SheetFollowed label={chosen.label} search={chosen.search} testID="sheet-follow-followed" />;
   }
 
   return (
@@ -204,6 +210,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
         fieldLabel={t('onboarding.v2.follow.field')}
         hint={inSheet ? t('onboarding.v2.follow.field') : undefined}
         returnKeyType="done"
+        autoFocus={autoFocus}
         onSubmitEditing={() => {
           setNow(text);
           Keyboard.dismiss();
@@ -227,8 +234,4 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
 
 const styles = StyleSheet.create({
   root: { gap: 18 },
-  done: { alignItems: 'flex-start', gap: 8 },
-  // The question's size: the story stands where the blank was.
-  following: { flex: 1, fontSize: 30, lineHeight: 45, fontWeight: '600' },
-  check: { marginTop: 9 },
 });

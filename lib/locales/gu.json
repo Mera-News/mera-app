@@ -657,7 +657,8 @@
     "regenerateLoading": "નવા વિકલ્પો માટે વેબ પર શોધી રહ્યા છીએ",
     "regenerateDone": "વેબ પરથી વિકલ્પો અપડેટ થયા",
     "trendingNow": "અત્યારે ટ્રેન્ડિંગ",
-    "followStoryA11y": "{{story}} ને અનુસરો"
+    "followStoryA11y": "{{story}} ને અનુસરો",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "બધું જોઈ લીધું છે",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "બીજું ઉમેરો",
-    "following": "{{story}} ને અનુસરી રહ્યા છો"
+    "following": "{{story}} ને અનુસરી રહ્યા છો",
+    "somethingElse": "Something else?"
   }
 }

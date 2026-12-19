@@ -1189,7 +1189,8 @@
     "regenerateLoading": "Đang tìm lựa chọn mới trên web",
     "regenerateDone": "Đã cập nhật lựa chọn từ web",
     "trendingNow": "Đang thịnh hành",
-    "followStoryA11y": "Theo dõi {{story}}"
+    "followStoryA11y": "Theo dõi {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Bạn đã xem hết rồi",
@@ -3421,6 +3422,7 @@
   },
   "sheets": {
     "addAnother": "Thêm cái khác",
-    "following": "Đang theo dõi {{story}}"
+    "following": "Đang theo dõi {{story}}",
+    "somethingElse": "Something else?"
   }
 }

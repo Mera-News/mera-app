@@ -657,7 +657,8 @@
     "regenerateLoading": "Inatafuta chaguo mpya mtandaoni",
     "regenerateDone": "Chaguo zimesasishwa kutoka mtandaoni",
     "trendingNow": "Zinavuma sasa",
-    "followStoryA11y": "Fuata {{story}}"
+    "followStoryA11y": "Fuata {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Hakuna jipya kwa sasa",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Ongeza nyingine",
-    "following": "Unafuata {{story}}"
+    "following": "Unafuata {{story}}",
+    "somethingElse": "Something else?"
   }
 }

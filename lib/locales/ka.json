@@ -657,7 +657,8 @@
     "regenerateLoading": "ახალი ვარიანტები ვებში იძებნება",
     "regenerateDone": "ვარიანტები ვებიდან განახლდა",
     "trendingNow": "ახლა პოპულარულია",
-    "followStoryA11y": "მიჰყევით: {{story}}"
+    "followStoryA11y": "მიჰყევით: {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "ყველაფერი წაკითხულია",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "კიდევ ერთის დამატება",
-    "following": "მიჰყვებით: {{story}}"
+    "following": "მიჰყვებით: {{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -1208,7 +1208,8 @@
     "regenerateLoading": "नए विकल्पों के लिए वेब पर खोजा जा रहा है",
     "regenerateDone": "विकल्प वेब से अपडेट किए गए",
     "trendingNow": "अभी ट्रेंड में",
-    "followStoryA11y": "{{story}} को फ़ॉलो करें"
+    "followStoryA11y": "{{story}} को फ़ॉलो करें",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "आप अपडेट हैं",
@@ -3447,6 +3448,7 @@
   },
   "sheets": {
     "addAnother": "एक और जोड़ें",
-    "following": "{{story}} को फ़ॉलो कर रहे हैं"
+    "following": "{{story}} को फ़ॉलो कर रहे हैं",
+    "somethingElse": "Something else?"
   }
 }

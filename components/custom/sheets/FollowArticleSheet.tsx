@@ -1,19 +1,19 @@
 // ••• > Follow this story (owner): "I want to follow" with the article itself in the blank's place, as a
 // compact card nobody can edit, and Mera's versions of its story under "Pick the one you mean." as
 // onboarding's plain rows; one tap follows. The article seeds the story, as the chat's follow did. With no
-// answer from Mera (offline, no model, a refusal) the one row is the headline itself.
-import { MaterialIcons } from '@expo/vector-icons';
+// answer from Mera (offline, no model, a refusal) the one row is the headline itself. Above the rows a resting
+// blank, "Something else?", opens the free-text Follow a story step instead (owner). Once followed: the
+// story's news (SheetFollowed), and Cancel unfollows it and brings the rows back.
 import React, { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { FeedbackSubject } from '@/components/custom/cards/feedback-subject';
 import { ArticleCompactCardBase } from '@/components/custom/cards/ArticleCompactCardBase';
-import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useContinue } from '@/components/custom/onboarding/flow/continue';
 import { countryEnglish } from '@/components/custom/onboarding/flow/country-name';
-import { completeFollow, useOnboardingSuggest, useStoredFollows } from '@/components/custom/onboarding/flow/deps';
-import { splitSentence } from '@/components/custom/onboarding/parts/BlankSentence';
+import { completeFollow, unfollowOnboardingStory, useOnboardingSuggest, useStoredFollows } from '@/components/custom/onboarding/flow/deps';
+import BlankSentence, { splitSentence } from '@/components/custom/onboarding/parts/BlankSentence';
 import PickList, { type PickRowItem } from '@/components/custom/onboarding/parts/PickList';
 import { getSuggestionByArticleId } from '@/lib/database/services/article-suggestion-reads';
 import logger from '@/lib/logger';
@@ -22,24 +22,29 @@ import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 import { trackStoryWithProposal } from '@/lib/tracking/track-actions';
 
+import SheetFollowed from './SheetFollowed';
+
 type Row = { image: string | null; titleOriginal?: string };
 
 export default function FollowArticleSheet({
     subject,
     country,
     onDone,
+    onSomethingElse,
 }: {
     subject: FeedbackSubject;
     /** The reader's home country (alpha-2): Mera's versions name its angle. */
     country: string | null;
     onDone: () => void;
+    /** "Something else?": the reader wants a story of their own words instead. */
+    onSomethingElse: () => void;
 }) {
     const { t } = useTranslation();
     const colors = useColors();
     const appLanguage = useAppLanguage();
     const { before, after } = splitSentence(t('onboarding.v2.follow.sentence'));
     const [row, setRow] = useState<Row | null>(null);
-    const [followed, setFollowed] = useState<string | null>(null);
+    const [followed, setFollowed] = useState<{ label: string; search: string } | null>(null);
     const [saving, setSaving] = useState(false);
 
     useEffect(() => {
@@ -70,7 +75,7 @@ export default function FollowArticleSheet({
         try {
             const result = await trackStoryWithProposal(subject, { label, searchText: search, labelLanguage: appLanguage });
             if (result === 'skipped') throw new Error('follow skipped');
-            setFollowed(label);
+            setFollowed({ label, search });
         } catch (error) {
             logger.warn('[sheets] article follow not saved', { error: String(error) });
             toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');
@@ -78,15 +83,18 @@ export default function FollowArticleSheet({
             setSaving(false);
         }
     };
-    useContinue(followed ? { enabled: true, onPress: onDone } : null);
+    // Cancel: one step back, so the follow just made goes too.
+    const cancel = async () => {
+        if (!followed) return;
+        await unfollowOnboardingStory(followed.search).catch((error: unknown) =>
+            logger.warn('[sheets] cancelled article follow not removed', { error: String(error) }),
+        );
+        setFollowed(null);
+    };
+    useContinue(followed ? { enabled: true, onPress: onDone, onCancel: () => void cancel() } : null);
 
     if (followed) {
-        return (
-            <View style={styles.done} testID="sheet-follow-article-followed">
-                <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={28} color={colors.ink2} style={styles.check} />
-                <Text style={[styles.sentence, styles.flex, { color: colors.ink }]}>{t('sheets.following', { story: followed })}</Text>
-            </View>
-        );
+        return <SheetFollowed label={followed.label} search={followed.search} testID="sheet-follow-article-followed" />;
     }
 
     const rows: PickRowItem[] = options.map((o, i) => ({
@@ -112,6 +120,24 @@ export default function FollowArticleSheet({
                 />
             </View>
             {after ? <Text style={[styles.sentence, { color: colors.ink }]}>{after}</Text> : null}
+            {/* A resting blank, never focused here: a tap opens the free-text step, which focuses its own. */}
+            <Pressable
+                onPress={onSomethingElse}
+                accessibilityRole="button"
+                accessibilityLabel={t('sheets.somethingElse')}
+                testID="sheet-follow-article-something-else"
+            >
+                <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                    <BlankSentence
+                        template="{blank}"
+                        value=""
+                        onChangeText={() => undefined}
+                        fieldLabel={t('sheets.somethingElse')}
+                        hint={t('sheets.somethingElse')}
+                        editable={false}
+                    />
+                </View>
+            </Pressable>
             <PickList line={t('onboarding.v2.follow.pickOne')} rows={rows} loading={!settled || saving} testID="sheet-follow-article-picks" />
         </View>
     );
@@ -121,7 +147,4 @@ const styles = StyleSheet.create({
     root: { gap: 18 },
     // Onboarding's question size (BlankSentence).
     sentence: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
-    flex: { flex: 1 },
-    done: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-    check: { marginTop: 9 },
 });

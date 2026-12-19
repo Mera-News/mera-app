@@ -657,7 +657,8 @@
     "regenerateLoading": "Ap chache nouvo opsyon sou entènèt",
     "regenerateDone": "Opsyon yo mete a jou apati entènèt",
     "trendingNow": "Popilè kounye a",
-    "followStoryA11y": "Swiv {{story}}"
+    "followStoryA11y": "Swiv {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Ou fin tout bagay",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Ajoute yon lòt",
-    "following": "Ap swiv {{story}}"
+    "following": "Ap swiv {{story}}",
+    "somethingElse": "Something else?"
   }
 }

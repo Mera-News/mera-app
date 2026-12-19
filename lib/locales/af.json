@@ -657,7 +657,8 @@
     "regenerateLoading": "Soek die web vir nuwe opsies",
     "regenerateDone": "Opsies van die web opgedateer",
     "trendingNow": "Tans gewild",
-    "followStoryA11y": "Volg {{story}}"
+    "followStoryA11y": "Volg {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Jy is almal op datum",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Voeg nog een by",
-    "following": "Volg {{story}}"
+    "following": "Volg {{story}}",
+    "somethingElse": "Something else?"
   }
 }

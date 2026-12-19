@@ -625,7 +625,8 @@
     "regenerateLoading": "Mencari pilihan baharu di web",
     "regenerateDone": "Pilihan dikemas kini daripada web",
     "trendingNow": "Sedang popular",
-    "followStoryA11y": "Ikuti {{story}}"
+    "followStoryA11y": "Ikuti {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Anda sudah tidak ketinggalan apa-apa",
@@ -3368,6 +3369,7 @@
   },
   "sheets": {
     "addAnother": "Tambah lagi",
-    "following": "Mengikuti {{story}}"
+    "following": "Mengikuti {{story}}",
+    "somethingElse": "Something else?"
   }
 }

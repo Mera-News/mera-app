@@ -1206,7 +1206,8 @@
     "regenerateLoading": "Im Web wird nach neuen Optionen gesucht",
     "regenerateDone": "Optionen aus dem Web aktualisiert",
     "trendingNow": "Gerade im Trend",
-    "followStoryA11y": "{{story}} folgen"
+    "followStoryA11y": "{{story}} folgen",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Du bist auf dem neuesten Stand",
@@ -3445,6 +3446,7 @@
   },
   "sheets": {
     "addAnother": "Weitere hinzufügen",
-    "following": "Du folgst {{story}}"
+    "following": "Du folgst {{story}}",
+    "somethingElse": "Something else?"
   }
 }

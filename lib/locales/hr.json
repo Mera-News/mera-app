@@ -689,7 +689,8 @@
     "regenerateLoading": "Pretražujem web za nove opcije",
     "regenerateDone": "Opcije ažurirane s weba",
     "trendingNow": "Trenutno u trendu",
-    "followStoryA11y": "Prati {{story}}"
+    "followStoryA11y": "Prati {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Sve je pregledano",
@@ -3516,6 +3517,7 @@
   },
   "sheets": {
     "addAnother": "Dodaj još jednu",
-    "following": "Pratiš {{story}}"
+    "following": "Pratiš {{story}}",
+    "somethingElse": "Something else?"
   }
 }

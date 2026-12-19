@@ -657,7 +657,8 @@
     "regenerateLoading": "Po kërkoj në web opsione të reja",
     "regenerateDone": "Opsionet u përditësuan nga web",
     "trendingNow": "Në tendencë tani",
-    "followStoryA11y": "Ndiq {{story}}"
+    "followStoryA11y": "Ndiq {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Ke parë gjithçka",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Shto një tjetër",
-    "following": "Po ndjek {{story}}"
+    "following": "Po ndjek {{story}}",
+    "somethingElse": "Something else?"
   }
 }

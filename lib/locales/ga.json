@@ -753,7 +753,8 @@
     "regenerateLoading": "Ag cuardach an ghréasáin le haghaidh roghanna nua",
     "regenerateDone": "Roghanna nuashonraithe ón ngréasán",
     "trendingNow": "Ag tarraingt aird anois",
-    "followStoryA11y": "Lean {{story}}"
+    "followStoryA11y": "Lean {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Tá gach rud léite agat",
@@ -3664,6 +3665,7 @@
   },
   "sheets": {
     "addAnother": "Cuir ceann eile leis",
-    "following": "Ag leanúint {{story}}"
+    "following": "Ag leanúint {{story}}",
+    "somethingElse": "Something else?"
   }
 }

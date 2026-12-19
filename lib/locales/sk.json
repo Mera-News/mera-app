@@ -721,7 +721,8 @@
     "regenerateLoading": "Hľadám na webe nové možnosti",
     "regenerateDone": "Možnosti aktualizované z webu",
     "trendingNow": "Teraz populárne",
-    "followStoryA11y": "Sledovať {{story}}"
+    "followStoryA11y": "Sledovať {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Máte všetko prečítané",
@@ -3590,6 +3591,7 @@
   },
   "sheets": {
     "addAnother": "Pridať ďalší",
-    "following": "Sledovanie: {{story}}"
+    "following": "Sledovanie: {{story}}",
+    "somethingElse": "Something else?"
   }
 }

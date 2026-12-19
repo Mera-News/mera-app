@@ -689,7 +689,8 @@
     "regenerateLoading": "Cercant opcions noves a la web",
     "regenerateDone": "Opcions actualitzades des de la web",
     "trendingNow": "Tendència ara",
-    "followStoryA11y": "Segueix {{story}}"
+    "followStoryA11y": "Segueix {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Ja ho tens tot al dia",
@@ -3516,6 +3517,7 @@
   },
   "sheets": {
     "addAnother": "Afegeix-ne un altre",
-    "following": "Seguint {{story}}"
+    "following": "Seguint {{story}}",
+    "somethingElse": "Something else?"
   }
 }

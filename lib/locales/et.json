@@ -657,7 +657,8 @@
     "regenerateLoading": "Otsin veebist uusi valikuid",
     "regenerateDone": "Valikud uuendati veebist",
     "trendingNow": "Praegu populaarne",
-    "followStoryA11y": "Jälgi teemat {{story}}"
+    "followStoryA11y": "Jälgi teemat {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Oled kõigega kursis",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Lisa veel üks",
-    "following": "Jälgid teemat {{story}}"
+    "following": "Jälgid teemat {{story}}",
+    "somethingElse": "Something else?"
   }
 }

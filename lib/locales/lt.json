@@ -721,7 +721,8 @@
     "regenerateLoading": "Ieškoma naujų pasiūlymų internete",
     "regenerateDone": "Pasiūlymai atnaujinti iš interneto",
     "trendingNow": "Dabar populiaru",
-    "followStoryA11y": "Sekti {{story}}"
+    "followStoryA11y": "Sekti {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Viskas perskaityta",
@@ -3590,6 +3591,7 @@
   },
   "sheets": {
     "addAnother": "Pridėti dar vieną",
-    "following": "Seku {{story}}"
+    "following": "Seku {{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -1282,7 +1282,8 @@
     "regenerateLoading": "Szukam nowych opcji w sieci",
     "regenerateDone": "Opcje zaktualizowane z sieci",
     "trendingNow": "Teraz popularne",
-    "followStoryA11y": "Obserwuj: {{story}}"
+    "followStoryA11y": "Obserwuj: {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Jesteś na bieżąco",
@@ -3597,6 +3598,7 @@
   },
   "sheets": {
     "addAnother": "Dodaj kolejny",
-    "following": "Obserwujesz: {{story}}"
+    "following": "Obserwujesz: {{story}}",
+    "somethingElse": "Something else?"
   }
 }

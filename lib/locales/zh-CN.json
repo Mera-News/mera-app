@@ -1187,7 +1187,8 @@
     "regenerateLoading": "正在网上搜索新选项",
     "regenerateDone": "已根据网络搜索更新选项",
     "trendingNow": "当前热门",
-    "followStoryA11y": "关注{{story}}"
+    "followStoryA11y": "关注{{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "你已经查看完所有内容",
@@ -3419,6 +3420,7 @@
   },
   "sheets": {
     "addAnother": "再添加一个",
-    "following": "正在关注{{story}}"
+    "following": "正在关注{{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -657,7 +657,8 @@
     "regenerateLoading": "புதிய விருப்பங்களுக்காக இணையத்தில் தேடுகிறேன்",
     "regenerateDone": "இணையத்திலிருந்து விருப்பங்கள் புதுப்பிக்கப்பட்டன",
     "trendingNow": "இப்போது பிரபலமானவை",
-    "followStoryA11y": "{{story}} ஐப் பின்தொடர்"
+    "followStoryA11y": "{{story}} ஐப் பின்தொடர்",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "எல்லாவற்றையும் பார்த்துவிட்டீர்கள்",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "வேறொன்றைச் சேர்",
-    "following": "{{story}} பின்தொடரப்படுகிறது"
+    "following": "{{story}} பின்தொடரப்படுகிறது",
+    "somethingElse": "Something else?"
   }
 }

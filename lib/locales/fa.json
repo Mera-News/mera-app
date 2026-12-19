@@ -657,7 +657,8 @@
     "regenerateLoading": "در حال جستجوی وب برای گزینه‌های جدید",
     "regenerateDone": "گزینه‌ها از وب به‌روز شدند",
     "trendingNow": "داغ همین حالا",
-    "followStoryA11y": "دنبال کردن {{story}}"
+    "followStoryA11y": "دنبال کردن {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "همه‌چیز را دیده‌ای",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "افزودن یکی دیگر",
-    "following": "در حال دنبال کردن {{story}}"
+    "following": "در حال دنبال کردن {{story}}",
+    "somethingElse": "Something else?"
   }
 }

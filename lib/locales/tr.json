@@ -1208,7 +1208,8 @@
     "regenerateLoading": "Web'de yeni seçenekler aranıyor",
     "regenerateDone": "Seçenekler web'den güncellendi",
     "trendingNow": "Şu an gündemde",
-    "followStoryA11y": "{{story}} haberini takip et"
+    "followStoryA11y": "{{story}} haberini takip et",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Her şeyi okudun",
@@ -3447,6 +3448,7 @@
   },
   "sheets": {
     "addAnother": "Bir tane daha ekle",
-    "following": "{{story}} takip ediliyor"
+    "following": "{{story}} takip ediliyor",
+    "somethingElse": "Something else?"
   }
 }

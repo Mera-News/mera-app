@@ -753,7 +753,8 @@
     "regenerateLoading": "Qed infittex għal għażliet ġodda fuq il-web",
     "regenerateDone": "L-għażliet ġew aġġornati mill-web",
     "trendingNow": "Popolari issa",
-    "followStoryA11y": "Segwi {{story}}"
+    "followStoryA11y": "Segwi {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Kollox aġġornat",
@@ -3664,6 +3665,7 @@
   },
   "sheets": {
     "addAnother": "Żid ieħor",
-    "following": "Qed issegwi {{story}}"
+    "following": "Qed issegwi {{story}}",
+    "somethingElse": "Something else?"
   }
 }

@@ -21,14 +21,15 @@ function useReadLater() {
 type RowCard = Extract<OnboardingCard, { kind: 'row' }>;
 
 /** A follow page: the compact card for a Feed row. */
-export function CompactNewsCard({ card }: { card: RowCard }) {
+/** `tappable` false (the app's sheets, where the reader is already in the app): a tap does nothing. */
+export function CompactNewsCard({ card, tappable = true }: { card: RowCard; tappable?: boolean }) {
     const readLater = useReadLater();
     const s = card.suggestion;
     return (
         <ArticleCompactCardBase
             testID={`onboarding-card-${cardKey(card)}`}
             recyclingKey={cardKey(card)}
-            onPress={readLater}
+            onPress={tappable ? readLater : undefined}
             imageUrl={s.image_url}
             titleEnglish={s.title_en}
             titleOriginal={s.title_original ?? undefined}

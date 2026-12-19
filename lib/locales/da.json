@@ -657,7 +657,8 @@
     "regenerateLoading": "Søger på nettet efter nye valgmuligheder",
     "regenerateDone": "Valgmuligheder opdateret fra nettet",
     "trendingNow": "Trender nu",
-    "followStoryA11y": "Følg {{story}}"
+    "followStoryA11y": "Følg {{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "Du er helt ajour",
@@ -3442,6 +3443,7 @@
   },
   "sheets": {
     "addAnother": "Tilføj en mere",
-    "following": "Følger {{story}}"
+    "following": "Følger {{story}}",
+    "somethingElse": "Something else?"
   }
 }

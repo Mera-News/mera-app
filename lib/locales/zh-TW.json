@@ -1187,7 +1187,8 @@
     "regenerateLoading": "正在網路上搜尋新選項",
     "regenerateDone": "已根據網路搜尋更新選項",
     "trendingNow": "目前熱門",
-    "followStoryA11y": "追蹤{{story}}"
+    "followStoryA11y": "追蹤{{story}}",
+    "followAnotherAngle": "Follow another angle"
   },
   "notificationCenter": {
     "empty": "你已經看完所有內容",
@@ -3419,6 +3420,7 @@
   },
   "sheets": {
     "addAnother": "再新增一個",
-    "following": "正在追蹤{{story}}"
+    "following": "正在追蹤{{story}}",
+    "somethingElse": "Something else?"
   }
 }
