@@ -2,6 +2,7 @@ import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import { articleHref } from '@/lib/navigation/article-href';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import ExportWizardModal from '@/components/custom/saved-suggestions/ExportWizardModal';
+import KeepArticlesChoice from '@/components/custom/sheets/KeepArticlesChoice';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Box } from '@/components/ui/box';
@@ -85,6 +86,8 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         buildExport,
         handleExportFailed,
         rows,
+        keepFor,
+        onKeepForChanged,
     } = useStoryTimelineScreen({ trackedStoryId, onBack });
 
     useFocusEffect(
@@ -131,23 +134,39 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
     );
 
     const renderItem: ListRenderItem<TimelineRow> = useCallback(
-        ({ item }) =>
-            item.kind === 'day' ? (
-                <Text
-                    accessibilityRole="header"
-                    style={{ color: colors.ink3, fontSize: 13, fontWeight: '600', marginTop: 8, marginBottom: 8 }}
-                >
-                    {item.label}
-                </Text>
-            ) : (
-                renderCard(item.entry)
-            ),
-        [renderCard, colors.ink3],
+        ({ item }) => {
+            if (item.kind === 'day') {
+                return (
+                    <Text
+                        accessibilityRole="header"
+                        style={{ color: colors.ink3, fontSize: 13, fontWeight: '600', marginTop: 8, marginBottom: 8 }}
+                    >
+                        {item.label}
+                    </Text>
+                );
+            }
+            if (item.kind === 'gap') {
+                // A stretch the device could not check: articles from it may be missing.
+                return (
+                    <HStack className="items-center py-3" space="sm" testID={`story-timeline-${item.key}`}>
+                        <MaterialIcons name="sync-problem" size={18} color={colors.ink3} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+                        <Text style={{ color: colors.ink3, fontSize: 13, lineHeight: 18, flex: 1 }}>
+                            {t('trackedStories.checkGap', {
+                                from: formatDayMonth(item.fromMs, appLanguage),
+                                to: formatDayMonth(item.toMs, appLanguage),
+                            })}
+                        </Text>
+                    </HStack>
+                );
+            }
+            return renderCard(item.entry);
+        },
+        [renderCard, colors.ink3, t, appLanguage],
     );
 
     const keyExtractor = useCallback(
         (item: TimelineRow, index: number) =>
-            item.kind === 'day' ? item.key : item.entry.head.articleId || `snap-${index}`,
+            item.kind === 'card' ? item.entry.head.articleId || `snap-${index}` : item.key,
         [],
     );
 
@@ -234,6 +253,15 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                         <MaterialIcons name="more-horiz" size={24} color={colors.ink} />
                     </Pressable>
                 </HStack>
+                {/* Always shown, whatever the entry count (an empty story still has a setting). */}
+                <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+                    <KeepArticlesChoice
+                        storyId={trackedStoryId}
+                        value={keepFor ?? undefined}
+                        onChange={onKeepForChanged}
+                        testID="story-timeline-keep-for"
+                    />
+                </View>
                 {entries.length > 0 ? <WideNetNote /> : null}
             </VStack>
 
@@ -327,7 +355,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                 renderItem={renderItem}
                 keyExtractor={keyExtractor}
                 ListEmptyComponent={ListEmpty}
-                ListFooterComponent={entries.length > 0 ? nextNote : undefined}
+                ListFooterComponent={rows.length > 0 ? nextNote : undefined}
                 refreshControl={
                     <RefreshControl
                         refreshing={refreshing}

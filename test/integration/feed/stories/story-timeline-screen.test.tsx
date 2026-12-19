@@ -1,0 +1,122 @@
+// The followed-story page rendered: the "Keep articles for" choice under the header (also on a story with
+// no articles yet, and a tap shortens the story at once), and the check-gap row in the list. The real screen,
+// hook, KeepArticlesChoice and services over the in-memory DB. Mocked: expo-router (focus runs as an effect),
+// the RN Modal spec and the safe-area insets, as in the zoom suite.
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import React from 'react';
+import StoryTimelineScreen from '@/components/custom/tracked-stories/StoryTimelineScreen';
+import {
+  applyUpdates,
+  getTrackedStoryById,
+  stampChecked,
+  trackStory,
+  type TrackedStoryMemberSnapshot,
+} from '@/lib/database/services/tracked-story-service';
+import { initI18nEn } from '@/test/helpers';
+
+const mockLinkPush = jest.fn();
+const mockRouterPush = jest.fn();
+const mockBack = jest.fn();
+jest.mock('expo-router', () => {
+  const R = jest.requireActual('react');
+  const Link = ({ href, onPress, children }: { href: unknown; onPress?: (e: unknown) => void; children: React.ReactElement }) =>
+    R.cloneElement(R.Children.only(children), {
+      onPress: (e: unknown) => {
+        onPress?.(e);
+        mockLinkPush(href);
+      },
+    });
+  Link.AppleZoom = ({ children, ...rest }: { children: React.ReactElement }) => R.cloneElement(children, rest);
+  const nav = jest.requireActual('expo-router/react-navigation');
+  return {
+    __esModule: true,
+    Link,
+    // Wrapped: the factory runs at import time, before the mocks above are assigned.
+    router: { push: (h: unknown) => mockRouterPush(h), back: () => mockBack() },
+    useRouter: () => ({ push: (h: unknown) => mockRouterPush(h), back: () => mockBack() }),
+    usePathname: () => '/',
+    useLocalSearchParams: () => ({}),
+    useSegments: () => [],
+    useFocusEffect: (cb: () => void) => R.useEffect(cb, [cb]),
+    useIsFocused: nav.useIsFocused,
+    useNavigation: nav.useNavigation,
+    useRoute: nav.useRoute,
+  };
+});
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+  const { View } = jest.requireActual('react-native');
+  return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+});
+jest.mock('react-native-safe-area-context', () => ({
+  ...jest.requireActual('react-native-safe-area-context/jest/mock').default,
+  useSafeAreaInsets: () => ({ top: 47, bottom: 34, left: 0, right: 0 }),
+  initialWindowMetrics: { insets: { top: 47, bottom: 34, left: 0, right: 0 }, frame: { x: 0, y: 0, width: 390, height: 844 } },
+}));
+
+beforeAll(initI18nEn, 60_000);
+
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
+const snap = (articleId: string, ageMs: number): TrackedStoryMemberSnapshot => ({
+  articleId,
+  title: `Headline ${articleId}`,
+  pubDateMs: Date.now() - ageMs,
+  languageCode: 'en',
+});
+
+it('a story with no articles yet still shows the choice, on its stored setting', async () => {
+  const story = await trackStory({ stableClusterId: null, articleId: '', title: 'Harbour bridge', originSurface: 'chat', topicText: 'harbour bridge repairs' });
+  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} />);
+  expect(await screen.findByTestId('story-timeline-keep-for')).toBeTruthy();
+  expect(screen.getByText('Keep articles for', { includeHiddenElements: true })).toBeTruthy();
+  expect(screen.queryByTestId(/^story-timeline-card-/)).toBeNull();
+  const twoDays = screen.getByTestId('story-timeline-keep-for-control-2d');
+  expect(twoDays.props.accessibilityState).toMatchObject({ checked: true });
+});
+
+it('a tap on a shorter window drops the older article from the page at once', async () => {
+  const story = await trackStory({
+    stableClusterId: null,
+    articleId: 'recent',
+    title: 'Headline recent',
+    originSurface: 'feed',
+    topicText: 'harbour bridge repairs',
+    keepFor: 'always',
+    initialSnapshot: snap('recent', HOUR),
+  });
+  await applyUpdates(story.id, { newMemberIds: ['old'], newSnapshots: [snap('old', 10 * DAY)] });
+  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} />);
+  expect(await screen.findByTestId('story-timeline-card-old')).toBeTruthy();
+
+  await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-control-1w'));
+  await waitFor(() => expect(screen.queryByTestId('story-timeline-card-old')).toBeNull());
+  expect(screen.getByTestId('story-timeline-card-recent')).toBeTruthy();
+  expect((await getTrackedStoryById(story.id))?.keepFor).toBe('1w');
+});
+
+it('renders a gap row with both dates beside the cards', async () => {
+  const story = await trackStory({
+    stableClusterId: null,
+    articleId: 'recent',
+    title: 'Headline recent',
+    originSurface: 'feed',
+    topicText: 'harbour bridge repairs',
+    keepFor: 'always',
+    initialSnapshot: snap('recent', HOUR),
+  });
+  await applyUpdates(story.id, { newMemberIds: ['old'], newSnapshots: [snap('old', 9 * DAY)] });
+  const now = Date.now();
+  const clock = jest.spyOn(Date, 'now');
+  clock.mockReturnValue(now - 8 * DAY);
+  await stampChecked(story.id);
+  clock.mockReturnValue(now);
+  await stampChecked(story.id);
+  clock.mockRestore();
+
+  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} />);
+  const fmt = (ms: number) => new Date(ms).toLocaleDateString('en', { day: 'numeric', month: 'short' });
+  const text = `Mera couldn't check between ${fmt(now - 8 * DAY)} and ${fmt(now - 2 * DAY)}`;
+  expect(await screen.findByText(text)).toBeTruthy();
+  expect(screen.getByTestId('story-timeline-card-recent')).toBeTruthy();
+  expect(screen.getByTestId('story-timeline-card-old')).toBeTruthy();
+});

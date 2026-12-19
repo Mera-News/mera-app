@@ -177,3 +177,40 @@ export function latestMember(
   }
   return best;
 }
+
+/** One row of the story page's list: a date heading, a story, or a stretch Mera could not check. */
+export type TimelineRow =
+    | { kind: 'day'; key: string; label: string }
+    | { kind: 'card'; entry: TimelineEntry }
+    | { kind: 'gap'; key: string; fromMs: number; toMs: number };
+
+/**
+ * The page's rows, newest first: a date heading over each day's coverage (even for one item), and
+ * each check gap at its date position, just before the first story published before the gap ended.
+ * A gap older than every dated story goes last. A story with no date (pubDateMs 0) places no gap.
+ */
+export function buildTimelineRows(
+    entries: TimelineEntry[],
+    gaps: readonly { fromMs: number; toMs: number }[],
+    dayLabel: (pubDateMs: number) => string,
+): TimelineRow[] {
+    const pending = [...gaps].sort((a, b) => b.toMs - a.toMs);
+    const out: TimelineRow[] = [];
+    const pushGap = (g: { fromMs: number; toMs: number }) =>
+        out.push({ kind: 'gap', key: `gap-${g.fromMs}-${g.toMs}`, fromMs: g.fromMs, toMs: g.toMs });
+    let lastLabel = '';
+    entries.forEach((entry, i) => {
+        const pub = entry.head.pubDateMs;
+        if (pub) {
+            while (pending.length > 0 && pending[0].toMs > pub) pushGap(pending.shift()!);
+            const label = dayLabel(pub);
+            if (label !== lastLabel) {
+                out.push({ kind: 'day', key: `day-${i}-${label}`, label });
+                lastLabel = label;
+            }
+        }
+        out.push({ kind: 'card', entry });
+    });
+    pending.forEach(pushGap);
+    return out;
+}

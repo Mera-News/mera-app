@@ -28,14 +28,18 @@ import { deleteTrackedStoryById, disownStoryMember } from '@/lib/tracking/track-
 import { useIsOnline } from '@/lib/stores/network-store';
 import { toastManager } from '@/lib/toast-manager';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
-import { buildTimeline, foldTimeline, type TimelineCard, type TimelineEntry } from './merge-timeline';
+import {
+    buildTimeline,
+    buildTimelineRows,
+    foldTimeline,
+    type TimelineCard,
+    type TimelineEntry,
+    type TimelineRow,
+} from './merge-timeline';
+import { readKeepFor, type StoryCheckGap, type StoryKeepFor } from '@/lib/tracking/story-keep';
 import logger from '@/lib/logger';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-/** The list: a date heading over each day's coverage, even for one item
- *  (FinalRead #16). Export reads `cards`, never these rows. */
-type TimelineRow = { kind: 'day'; key: string; label: string } | { kind: 'card'; entry: TimelineEntry };
 
 /** Cap on the quota-free per-article title lookups fired to backfill blank-title
  *  cards from pre-fix archives (Part E stopgap). */
@@ -153,6 +157,9 @@ export function useStoryTimelineScreen({
     // New since the reader last opened this page: the story's unseen count,
     // read BEFORE the visit stamps it (markSeen), so the header can say it.
     const [newAtOpen, setNewAtOpen] = useState(0);
+    // The story's keep setting (NULL reads as Always) and the stretches Mera could not check it.
+    const [keepFor, setKeepFor] = useState<StoryKeepFor | null>(null);
+    const [gaps, setGaps] = useState<StoryCheckGap[]>([]);
 
     // Deleting retires the linked TOPIC as well as dropping the row — without
     // that the topic keeps pulling this story's coverage every fetch cycle for a
@@ -244,6 +251,8 @@ export function useStoryTimelineScreen({
                 setIsLlmHeadline(!!(story.llmHeadline ?? story.topicText));
                 setHeadlineLanguage((story.llmHeadline ?? story.topicText) && story.labelLanguage === 'en' ? 'en' : null);
                 setFollowedSinceMs(story.createdAt ? story.createdAt.getTime() : null);
+                setKeepFor(readKeepFor(story.keepFor));
+                setGaps(story.checkGaps ?? []);
 
                 const localSnapshots = story.memberSnapshots ?? [];
                 setStableClusterId(story.stableClusterId ?? null);
@@ -340,6 +349,15 @@ export function useStoryTimelineScreen({
         wasSyncing.current = syncing;
     }, [syncing, load]);
 
+    // The keep choice wrote a new setting (a shorter one dropped older articles at once): show the result.
+    const onKeepForChanged = useCallback(
+        (next: StoryKeepFor) => {
+            setKeepFor(next);
+            void load({ quiet: true });
+        },
+        [load],
+    );
+
     // Opens the reason view when Mera scored this article, carrying the story
     // so the page lists its other copies (see use-open-article).
     const handleArticlePress = useCallback(
@@ -404,29 +422,18 @@ export function useStoryTimelineScreen({
         toastManager.showError(t('savedExport.failedTitle'), t('savedExport.failedMessage'));
     }, [t]);
 
+    // Export reads `cards`, never these rows.
     const rows = useMemo<TimelineRow[]>(() => {
         const now = Date.now();
-        const out: TimelineRow[] = [];
-        let lastLabel = '';
-        entries.forEach((entry, i) => {
-            const card = entry.head;
-            if (card.pubDateMs) {
-                const days = calendarDaysAgo(card.pubDateMs, now);
-                const label =
-                    days <= 0
-                        ? t('common.today')
-                        : days === 1
-                          ? t('common.yesterday')
-                          : formatDayMonth(card.pubDateMs, appLanguage);
-                if (label !== lastLabel) {
-                    out.push({ kind: 'day', key: `day-${i}-${label}`, label });
-                    lastLabel = label;
-                }
-            }
-            out.push({ kind: 'card', entry });
+        return buildTimelineRows(entries, gaps, (pubDateMs) => {
+            const days = calendarDaysAgo(pubDateMs, now);
+            return days <= 0
+                ? t('common.today')
+                : days === 1
+                  ? t('common.yesterday')
+                  : formatDayMonth(pubDateMs, appLanguage);
         });
-        return out;
-    }, [entries, t, appLanguage]);
+    }, [entries, gaps, t, appLanguage]);
 
     return {
         headline,
@@ -460,6 +467,8 @@ export function useStoryTimelineScreen({
         buildExport,
         handleExportFailed,
         rows,
+        keepFor,
+        onKeepForChanged,
     };
 }
 

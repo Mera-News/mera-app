@@ -8,12 +8,17 @@ import { useStoryTimelineScreen } from '@/components/custom/tracked-stories/useS
 import {
   applyUpdates,
   getTrackedStoryById,
+  stampChecked,
   trackStory,
   type TrackedStoryMemberSnapshot,
 } from '@/lib/database/services/tracked-story-service';
 import * as trackedStoryService from '@/lib/database/services/tracked-story-service';
 import { createTopics, getAllByNormalizedText } from '@/lib/database/services/topic-service';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
+import { saveStandaloneArticle } from '@/lib/database/services/saved-article-suggestion-service';
+import database from '@/lib/database';
+import type { NewsArticle } from '@/lib/generated/graphql-types';
+import { setStoryKeepFor } from '@/lib/tracking/track-actions';
 
 const T0 = Date.UTC(2026, 9, 1, 12, 0, 0);
 const snap = (articleId: string, hoursAfter: number): TrackedStoryMemberSnapshot => ({
@@ -299,5 +304,80 @@ describe('copies of one story fold into one entry', () => {
     });
     const row = await getTrackedStoryById(storyId);
     expect(row?.memberSnapshots.map((s) => s.articleId)).toEqual(['m1']);
+  });
+});
+
+describe('keep articles for', () => {
+  const HOUR = 3_600_000;
+  const recentSnap = (articleId: string, hoursAgo: number): TrackedStoryMemberSnapshot => ({
+    articleId,
+    title: `Headline ${articleId}`,
+    pubDateMs: Date.now() - hoursAgo * HOUR,
+    languageCode: 'en',
+  });
+
+  it('shortening drops the older articles at once, keeps a bookmarked one and every ledger id', async () => {
+    const story = await trackStory({
+      stableClusterId: null,
+      articleId: 'recent',
+      title: 'Headline recent',
+      originSurface: 'feed',
+      topicText: TOPIC_TEXT,
+      keepFor: 'always',
+      initialSnapshot: recentSnap('recent', 1),
+    });
+    await applyUpdates(story.id, {
+      newMemberIds: ['old', 'saved-old'],
+      newSnapshots: [recentSnap('old', 5 * 24), recentSnap('saved-old', 6 * 24)],
+    });
+    await saveStandaloneArticle({ _id: 'saved-old', title: 'Headline saved-old' } as NewsArticle);
+
+    const { result } = await open(story.id);
+    await focus(result);
+    await waitFor(() => expect(result.current.cards).toHaveLength(3));
+    expect(result.current.keepFor).toBe('always');
+
+    await act(async () => {
+      expect(await setStoryKeepFor(story.id, '2d')).toBe(true);
+      result.current.onKeepForChanged('2d');
+    });
+    await waitFor(() => expect(result.current.cards.map((c) => c.articleId)).toEqual(['recent', 'saved-old']));
+    expect(result.current.keepFor).toBe('2d');
+    const row = await getTrackedStoryById(story.id);
+    expect(row?.keepFor).toBe('2d');
+    expect(row?.memberArticleIds).toEqual(expect.arrayContaining(['recent', 'old', 'saved-old']));
+  });
+
+  it('a story followed before the setting existed (NULL) reads as Always', async () => {
+    const { storyId } = await seedStory();
+    await act(async () => {
+      const r = await getTrackedStoryById(storyId);
+      // An old backup restores the column as NULL; no service writes one.
+      await database.write(() => r!.update((m) => (m.keepFor = null)));
+    });
+    const { result } = await open(storyId);
+    await focus(result);
+    await waitFor(() => expect(result.current.keepFor).toBe('always'));
+  });
+});
+
+describe('check gaps', () => {
+  it('a stretch Mera could not check becomes a gap row at its date position', async () => {
+    const { storyId } = await seedStory();
+    const DAY = 86_400_000;
+    const now = jest.spyOn(Date, 'now');
+    now.mockReturnValue(T0 - 10 * DAY);
+    await stampChecked(storyId);
+    now.mockReturnValue(T0 + 2 * DAY);
+    await stampChecked(storyId);
+    now.mockRestore();
+
+    const { result } = await open(storyId);
+    await focus(result);
+    await waitFor(() => expect(result.current.cards).toHaveLength(3));
+    const kinds = result.current.rows.map((r) => r.kind);
+    // m1..m3 are on T0; the gap ended at T0 (two days before the second check), so it sits after them.
+    expect(kinds).toEqual(['day', 'card', 'card', 'card', 'gap']);
+    expect(result.current.rows[4]).toMatchObject({ kind: 'gap', fromMs: T0 - 10 * DAY, toMs: T0 });
   });
 });
