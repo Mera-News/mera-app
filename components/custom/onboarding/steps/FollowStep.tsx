@@ -70,6 +70,8 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const [typed, setTyped] = useState<string | null>(null);
   const [chosen, setChosen] = useState<Choice | null>(null);
   const [saving, setSaving] = useState(false);
+  // The sheet only: whether the pick made a new follow or found one already there.
+  const [outcome, setOutcome] = useState<'followed' | 'already' | null>(null);
 
   const value = typed ?? answer?.label ?? '';
   const text = value.trim();
@@ -106,7 +108,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     try {
       const result = await followOnboardingStory({ label: choice.label, searchText: choice.search });
       if (result === 'skipped') throw new Error('follow skipped');
-      if (inSheet) return;
+      if (inSheet) return setOutcome(result);
       const id = await followedStoryId(choice.search);
       if (id) await writeSlot(slot, id);
       // An edited later visit: the old story goes now that its replacement exists (a re-pick keeps it).
@@ -134,6 +136,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     typedBeforePick.current = typed;
     setTyped(choice.label);
     setChosen(choice);
+    setOutcome(null);
     setStage('picked');
     // Save on pick so the inline news shows; Continue advances.
     void persist(choice);
@@ -154,10 +157,19 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
       logger.warn('[sheets] cancelled follow not removed', { error: String(error) }),
     );
     setChosen(null);
+    setOutcome(null);
     setTyped(typedBeforePick.current);
     setStage('pick');
   };
-  useContinue(ready ? { enabled: true, onPress: () => void save(), ...(inSheet ? { onCancel: () => void cancel() } : {}) } : null);
+  useContinue(
+    ready
+      ? {
+          enabled: true,
+          onPress: () => void save(),
+          ...(inSheet ? { onCancel: () => void cancel(), keepForSearch: outcome === 'followed' ? chosen?.search : undefined } : {}),
+        }
+      : null,
+  );
 
   // Once Mera has answered (or failed): the reader's own words first, then Mera's rows shortest first; a Mera
   // row with the same words takes the own row's place on top. Nothing tappable before the answer is in.

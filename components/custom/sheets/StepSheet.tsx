@@ -3,12 +3,14 @@
 // another" gives a fresh step (the saved pick stays) and "Done" runs the step's own action, which ends
 // in its onDone, which closes the sheet. So the sheet's buttons follow the step's own gating. A step that
 // registers `onCancel` (the follow sheets) gets "Cancel" with a back chevron there instead: one step back
-// (no chevron when `cancelCloses`: the trending sheet's Cancel closes it).
+// (no chevron when `cancelCloses`: the trending sheet's Cancel closes it). A registration with
+// `keepForSearch` (a follow sheet after a NEW follow) puts "Keep articles for" above the buttons.
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 
+import KeepArticlesChoice from './KeepArticlesChoice';
 import TallSheet, { SheetButton } from './TallSheet';
 
 export default function StepSheet({
@@ -48,8 +50,9 @@ export default function StepSheet({
             <SheetButton kind="fill" label={t('common.done')} onPress={() => action?.onPress()} testID={`${testID}-done`} />
         </>
     ) : null;
+    const footerTop = ready && action.keepForSearch ? <KeepArticlesChoice search={action.keepForSearch} testID={`${testID}-keep-for`} /> : null;
     return (
-        <TallSheet visible={visible} onClose={onClose} onClosed={onClosed} footer={footer} testID={testID}>
+        <TallSheet visible={visible} onClose={onClose} onClosed={onClosed} footer={footer} footerTop={footerTop} testID={testID}>
             <ContinueContext.Provider value={registry}>{children(round)}</ContinueContext.Provider>
         </TallSheet>
     );

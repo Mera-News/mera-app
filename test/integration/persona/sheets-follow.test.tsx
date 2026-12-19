@@ -13,6 +13,8 @@ import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@te
 import { feedbackSubjectFromSuggestion, type FeedbackSubject } from '@/components/custom/cards/feedback-subject';
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
 import { resetAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
+import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
+import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import { openFollowArticleSheet, openFollowSheet, openFollowTrendingSheet, dismissAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
@@ -50,6 +52,7 @@ const mockWriteSlot = jest.fn(async () => undefined);
 const mockStoryId = jest.fn(async (_search: string): Promise<string | null> => 'story-1');
 type NewsGroup = { key: string; kind: 'follow'; storyId: string; subject: string; status: string; cards: unknown[]; createdAt: number };
 let mockGroups: NewsGroup[] = [];
+const mockSetKeep = jest.fn(async (_id: string, _keepFor: string) => true);
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
     suggestFollowHints: (input: Hints) => mockHints(input),
@@ -60,6 +63,7 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     useOnboardingNews: () => ({ groups: mockGroups, anyLoading: false, shownHeadlineTitles: () => [] }),
     writeSlot: () => mockWriteSlot(),
     useOnboardingCounts: () => ({ country: 'NL', follows: 3, facts: 3, sources: 0 }),
+    setStoryKeepFor: (id: string, keepFor: string) => mockSetKeep(id, keepFor),
 }));
 jest.mock('@/lib/onboarding-data/news-fetch', () => ({
     ...jest.requireActual('@/lib/onboarding-data/news-fetch'),
@@ -100,7 +104,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     useAppSheet.setState({ sheet: null, closing: false });
     resetAppHotTopics();
-    for (const m of [mockHints, mockComplete, mockFollow, mockUnfollow, mockWriteSlot, mockTrack, mockStoryId]) m.mockClear();
+    for (const m of [mockHints, mockComplete, mockFollow, mockUnfollow, mockWriteSlot, mockTrack, mockStoryId, mockSetKeep]) m.mockClear();
     mockComplete.mockResolvedValue(null);
     // The story's news already came back empty, so the footer shows; a test of the wait sets 'loading'.
     mockGroups = [{ key: 'follow:story-1', kind: 'follow', storyId: 'story-1', subject: 'x', status: 'empty', createdAt: 1, cards: [] }];
@@ -396,6 +400,79 @@ describe('Follow a trending story', () => {
         await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
         expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", '');
         expect(mockUnfollow).not.toHaveBeenCalled();
+        error.mockRestore();
+    });
+});
+
+/** "Keep articles for" sits in the footer, above the row that holds Done. */
+async function expectKeepChoiceAboveDone(sheet: string) {
+    const choice = await screen.findByTestId(`${sheet}-keep-for`);
+    const done = await screen.findByTestId(`${sheet}-done`);
+    const footerTop = choice.parent!;
+    const footerRow = done.parent!;
+    const column = footerTop.parent!.children as unknown[];
+    expect(column.indexOf(footerTop)).toBeLessThan(column.indexOf(footerRow));
+    expect(within(choice).getByLabelText('Keep articles for')).toBeTruthy();
+    // A new follow keeps 2 days (the story is not in the database here, so the default shows).
+    expect(screen.getByTestId(`${sheet}-keep-for-control-2d`).props.accessibilityState).toMatchObject({ checked: true });
+    await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-control-1w`)));
+    expect(mockSetKeep).toHaveBeenCalledWith('story-1', '1w');
+    await waitFor(() =>
+        expect(screen.getByTestId(`${sheet}-keep-for-control-1w`).props.accessibilityState).toMatchObject({ checked: true }),
+    );
+}
+
+describe('Keep articles for', () => {
+    it('Follow a story: above Done after a new follow; a tap sets it for that story', async () => {
+        await render(tree());
+        await openSheet(openFollowSheet);
+        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-0')));
+        await expectKeepChoiceAboveDone('sheet-follow');
+    });
+
+    it('Follow this story, from an article: above Done after a new follow', async () => {
+        await render(tree());
+        await openSheet(() => openFollowArticleSheet(SUBJECT));
+        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-article-pick-0')));
+        await expectKeepChoiceAboveDone('sheet-follow-article');
+    });
+
+    it('Follow a trending story: above Done after a new follow', async () => {
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await expectKeepChoiceAboveDone('sheet-follow-trending');
+    });
+
+    it('the onboarding host offers no choice: its follow registers no keep search', async () => {
+        const got: { action: ContinueAction | null } = { action: null };
+        const registry = { set: (a: ContinueAction | null) => (got.action = a) };
+        await render(
+            <GestureHandlerRootView>
+                <ContinueContext.Provider value={registry}>
+                    <FollowStep
+                        counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 } as never}
+                        onDone={() => undefined}
+                        hotTopics={{ rows: ['ECB rate decision'], loading: false, fromMera: true } as never}
+                    />
+                </ContinueContext.Provider>
+            </GestureHandlerRootView>,
+        );
+        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-0')));
+        await waitFor(() => expect(got.action?.enabled).toBe(true));
+        expect(mockFollow).toHaveBeenCalledTimes(1);
+        expect(got.action?.keepForSearch).toBeUndefined();
+        expect(got.action?.onCancel).toBeUndefined();
+    });
+
+    it('a failed write puts the old value back', async () => {
+        const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
+        mockSetKeep.mockResolvedValueOnce(false);
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await screen.findByTestId('sheet-follow-trending-keep-for');
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-keep-for-control-always')));
+        await waitFor(() => expect(error).toHaveBeenCalledTimes(1));
+        expect(screen.getByTestId('sheet-follow-trending-keep-for-control-2d').props.accessibilityState).toMatchObject({ checked: true });
         error.mockRestore();
     });
 });

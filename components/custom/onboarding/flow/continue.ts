@@ -12,6 +12,9 @@ export type ContinueAction = {
     onCancel?: () => void;
     /** Cancel closes the sheet rather than stepping back, so it carries no back chevron. */
     cancelCloses?: boolean;
+    /** The app's sheets only, after a NEW follow: the search text of the story just followed, so the sheet
+     *  offers "Keep articles for" above its buttons. */
+    keepForSearch?: string;
 };
 
 export type ContinueRegistry = { set: (action: ContinueAction | null) => void };
@@ -32,6 +35,7 @@ export function useContinue(action: ContinueAction | null): void {
     const label = action?.label;
     const cancels = !!action?.onCancel;
     const cancelCloses = action?.cancelCloses;
+    const keepForSearch = action?.keepForSearch;
     useEffect(() => {
         if (!registry) return undefined;
         registry.set(
@@ -41,9 +45,10 @@ export function useContinue(action: ContinueAction | null): void {
                       label,
                       onPress: () => press.current?.(),
                       ...(cancels ? { onCancel: () => cancel.current?.(), cancelCloses } : {}),
+                      ...(keepForSearch ? { keepForSearch } : {}),
                   }
                 : null,
         );
         return () => registry.set(null);
-    }, [registry, has, enabled, label, cancels, cancelCloses]);
+    }, [registry, has, enabled, label, cancels, cancelCloses, keepForSearch]);
 }

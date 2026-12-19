@@ -21,7 +21,7 @@ import { closeAppSheet, closeAppSheetThen, setAppSheetDismiss } from './sheet-st
 export default function FollowTrendingSheet({ label }: { label: string }) {
     const { t } = useTranslation();
     const colors = useColors();
-    const [state, setState] = useState<'saving' | 'followed'>('saving');
+    const [state, setState] = useState<'saving' | 'followed' | 'already'>('saving');
     const [fetched, setFetched] = useState(false);
     const started = useRef(false);
     const created = useRef(false);
@@ -54,7 +54,7 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
                     return;
                 }
                 created.current = result === 'followed';
-                setState('followed');
+                setState(result);
             });
     }, [label, t]);
 
@@ -78,7 +78,11 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
         setAppSheetDismiss(cancel);
         return () => setAppSheetDismiss(null);
     }, [cancel]);
-    useContinue(state === 'followed' && fetched ? { enabled: true, onPress: done, onCancel: cancel, cancelCloses: true } : null);
+    useContinue(
+        state !== 'saving' && fetched
+            ? { enabled: true, onPress: done, onCancel: cancel, cancelCloses: true, keepForSearch: state === 'followed' ? label : undefined }
+            : null,
+    );
 
     // SheetFollowed looks the story up once on mount, so it mounts only once the follow exists.
     if (state === 'saving') {

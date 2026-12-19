@@ -44,7 +44,8 @@ export default function FollowArticleSheet({
     const appLanguage = useAppLanguage();
     const { before, after } = splitSentence(t('onboarding.v2.follow.sentence'));
     const [row, setRow] = useState<Row | null>(null);
-    const [followed, setFollowed] = useState<{ label: string; search: string } | null>(null);
+    // `created`: this sheet made the follow (not an 'already'), so it may offer "Keep articles for".
+    const [followed, setFollowed] = useState<{ label: string; search: string; created: boolean } | null>(null);
     const [saving, setSaving] = useState(false);
     // Cancel and Done wait for the story's news to come back (owner).
     const [fetched, setFetched] = useState(false);
@@ -77,7 +78,7 @@ export default function FollowArticleSheet({
         try {
             const result = await trackStoryWithProposal(subject, { label, searchText: search, labelLanguage: appLanguage });
             if (result === 'skipped') throw new Error('follow skipped');
-            setFollowed({ label, search });
+            setFollowed({ label, search, created: result === 'followed' });
         } catch (error) {
             logger.warn('[sheets] article follow not saved', { error: String(error) });
             toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');
@@ -94,7 +95,11 @@ export default function FollowArticleSheet({
         setFetched(false);
         setFollowed(null);
     };
-    useContinue(followed && fetched ? { enabled: true, onPress: onDone, onCancel: () => void cancel() } : null);
+    useContinue(
+        followed && fetched
+            ? { enabled: true, onPress: onDone, onCancel: () => void cancel(), keepForSearch: followed.created ? followed.search : undefined }
+            : null,
+    );
 
     if (followed) {
         return <SheetFollowed label={followed.label} search={followed.search} testID="sheet-follow-article-followed" onFetched={setFetched} />;

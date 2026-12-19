@@ -20,13 +20,15 @@ export interface TallSheetProps {
     onClosed?: () => void;
     /** Pinned under the scrolling body (the sheet's buttons). */
     footer?: React.ReactNode;
+    /** Pinned above the footer's row, full width (a follow sheet's "Keep articles for"). */
+    footerTop?: React.ReactNode;
     /** At the bottom at its natural height, no scrolling body. */
     short?: boolean;
     testID: string;
     children: React.ReactNode;
 }
 
-export default function TallSheet({ visible, onClose, onClosed, footer, short, testID, children }: TallSheetProps) {
+export default function TallSheet({ visible, onClose, onClosed, footer, footerTop, short, testID, children }: TallSheetProps) {
     const styles = useStyles();
     return (
         <BottomSheet open={visible} onClose={onClose} onClosed={onClosed} fullHeight={!short} avoidKeyboard dragHandleOnly testID={testID}>
@@ -44,6 +46,7 @@ export default function TallSheet({ visible, onClose, onClosed, footer, short, t
                     {children}
                 </BottomSheetScrollView>
             )}
+            {footerTop ? <View style={styles.footerTop}>{footerTop}</View> : null}
             {footer ? <View style={[styles.footer, short && styles.footerShort]}>{footer}</View> : null}
         </BottomSheet>
     );
@@ -93,6 +96,7 @@ const useStyles = themedStyles((c) =>
         body: { flex: 1 },
         bodyContent: { paddingHorizontal: SIDE, paddingBottom: 16 },
         footer: { flexDirection: 'row', gap: 10, paddingTop: 10, paddingHorizontal: SIDE },
+        footerTop: { paddingTop: 12, paddingHorizontal: SIDE },
         footerShort: { paddingTop: 16, paddingHorizontal: 0 },
         withIcon: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 },
     }),
