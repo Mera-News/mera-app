@@ -218,13 +218,6 @@ const AppPreferencesTab: React.FC = () => {
                         );
                     }}
                 />
-                {/* One row; per-page explainer rows were removed (owner). */}
-                <Row
-                    testID="settings-row-tutorials"
-                    leadingIcon="school"
-                    title={t('tutorials.entryRow')}
-                    onPress={() => routerHook.push('/tutorials' as Href)}
-                />
                 {/* The plain site link, no referral code. A dismissed sheet or a failure is nothing to report. */}
                 <Row
                     testID="settings-row-share"
@@ -233,6 +226,13 @@ const AppPreferencesTab: React.FC = () => {
                     onPress={() => {
                         Share.share({ message: WEBSITE_URL }).catch(() => undefined);
                     }}
+                />
+                {/* One row; per-page explainer rows were removed (owner). */}
+                <Row
+                    testID="settings-row-tutorials"
+                    leadingIcon="school"
+                    title={t('tutorials.entryRow')}
+                    onPress={() => routerHook.push('/tutorials' as Href)}
                 />
             </Group>
 
