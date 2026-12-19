@@ -10,6 +10,7 @@ import FeedPages from '@/components/custom/feed/FeedPages';
 import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
@@ -60,6 +61,29 @@ beforeEach(async () => {
   clearAppSheet();
   (router.push as jest.Mock).mockClear();
   await signInFixtureAccount();
+});
+
+describe('locked For You motion modes', () => {
+  afterEach(() => useDisplayPrefsStore.setState({ liteMode: false }));
+
+  it('draws the stage and narration when motion is allowed', async () => {
+    useDisplayPrefsStore.setState({ liteMode: false });
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await waitFor(() => expect(view.getByTestId('feed-locked-stage', { includeHiddenElements: true })).toBeTruthy());
+    expect(view.getByTestId('feed-locked-narration')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked-still')).toBeNull();
+  });
+
+  it('draws a static list and no stage when motion is off', async () => {
+    useDisplayPrefsStore.setState({ liteMode: true });
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await waitFor(() => expect(view.getByTestId('feed-locked-still')).toBeTruthy());
+    expect(view.getByText('Mera AI uses end-to-end, zero access encryption')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked-stage', { includeHiddenElements: true })).toBeNull();
+    expect(view.queryByTestId('feed-locked-narration')).toBeNull();
+  });
 });
 
 describe('For You while Mera AI is off', () => {

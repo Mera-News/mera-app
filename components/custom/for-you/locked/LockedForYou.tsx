@@ -17,6 +17,7 @@ import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import MeraLogo from '@/components/custom/MeraLogo';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
@@ -63,6 +64,7 @@ export default function LockedForYou() {
   const insets = useSafeAreaInsets();
   const { width, fontScale } = useWindowDimensions();
   const clearance = useTabBarClearance();
+  const motion = useMotionAllowed();
   const clock = useLoopClock();
   const offer = useServerTrialOffer();
   const [busy, setBusy] = useState(false);
@@ -89,27 +91,33 @@ export default function LockedForYou() {
         contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingBottom: clearance + 12 }}
         showsVerticalScrollIndicator={false}
       >
-        <LockedStage clock={clock} width={width} />
-        <View
-          testID="feed-locked-narration"
-          accessible
-          accessibilityRole="header"
-          accessibilityLabel={narration}
-          style={{ paddingHorizontal: 28, paddingTop: 14, height: lineHeight * 2 + 14 }}
-        >
-          <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1 }}>
-            {CAPTIONS.map((c) => (
-              <Fx key={c.key} clock={clock} track={c.track} style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
-                <Text
-                  maxFontSizeMultiplier={MAX_SCALE}
-                  style={{ textAlign: 'center', fontSize: 22, lineHeight: CAPTION_LINE, fontWeight: '700', color: colors.ink }}
-                >
-                  {t(c.key)}
-                </Text>
-              </Fx>
-            ))}
-          </View>
-        </View>
+        {motion ? (
+          <>
+            <LockedStage clock={clock} width={width} />
+            <View
+              testID="feed-locked-narration"
+              accessible
+              accessibilityRole="header"
+              accessibilityLabel={narration}
+              style={{ paddingHorizontal: 28, paddingTop: 14, height: lineHeight * 2 + 14 }}
+            >
+              <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1 }}>
+                {CAPTIONS.map((c) => (
+                  <Fx key={c.key} clock={clock} track={c.track} style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
+                    <Text
+                      maxFontSizeMultiplier={MAX_SCALE}
+                      style={{ textAlign: 'center', fontSize: 22, lineHeight: CAPTION_LINE, fontWeight: '700', color: colors.ink }}
+                    >
+                      {t(c.key)}
+                    </Text>
+                  </Fx>
+                ))}
+              </View>
+            </View>
+          </>
+        ) : (
+          <StillBlock />
+        )}
 
         <View style={{ paddingHorizontal: 28, paddingTop: 10, gap: 10 }}>
           {trialOpen ? (
@@ -140,6 +148,24 @@ export default function LockedForYou() {
           {t('meraAiLock.profileKept')}
         </Text>
       </ScrollView>
+    </View>
+  );
+}
+
+const STILL_KEYS = ['cap0', 'cap2', 'cap4', 'cap5', 'cap7', 'cap10', 'capEncrypt'] as const;
+
+/** With motion off: no frozen frame (it would read as "all caught up"), the logo and the steps as a list. */
+function StillBlock() {
+  const { t } = useTranslation();
+  const colors = useColors();
+  return (
+    <View testID="feed-locked-still" style={{ paddingHorizontal: 28, paddingTop: 16, gap: 10, alignItems: 'flex-start' }}>
+      <MeraLogo size={56} />
+      {STILL_KEYS.map((k) => (
+        <Text key={k} style={{ fontSize: 16, lineHeight: 24, color: colors.ink }}>
+          {t(`meraAiLock.${k}`)}
+        </Text>
+      ))}
     </View>
   );
 }
