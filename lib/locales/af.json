@@ -3456,12 +3456,11 @@
     "capEncrypt": "Mera KI gebruik punt-tot-punt, nul-toegang-enkripsie",
     "tryFree": "Probeer Mera KI gratis vir 30 dae",
     "enable": "Aktiveer Mera KI",
-    "noPayment": "Geen betaalbesonderhede nie. Gaan outomaties terug na Gratis.",
     "profileKept": "As jy 'n profiel opgestel het, is dit steeds op jou foon.",
-    "freeTitle": "Gratis",
-    "freeLine": "Ontdek, hoofnuus, gevolgde stories, soek, gestoorde artikels en feitekontroles",
-    "aiTitle": "Mera AI voeg by",
-    "aiLine": "'n Vir Jou-stroom wat uit jou profiel gekies word, 'n nota oor hoekom elke storie vir jou saakmaak, en 'n klets waar Mera antwoord"
+    "noPaymentRequired": "Geen betaalbesonderhede nodig nie.",
+    "freeCan": "Met jou gratis plan kan jy stories volg, opskrifte van enige land of publikasie lees, die nuus deursoek en artikels stoor.",
+    "stillReads": "Mera lees die nuus vir jou",
+    "stillTalk": "Jy kan met Mera AI praat"
   },
   "trial": {
     "used": "Hierdie rekening of foon het al 'n gratis proef gehad.",

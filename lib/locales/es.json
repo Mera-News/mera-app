@@ -3465,12 +3465,11 @@
     "capEncrypt": "Mera AI usa cifrado de extremo a extremo, sin acceso",
     "tryFree": "Prueba Mera AI gratis durante 30 días",
     "enable": "Activar Mera AI",
-    "noPayment": "Sin datos de pago. Vuelve a Gratis por sí solo.",
     "profileKept": "Si configuraste un perfil, sigue en tu teléfono.",
-    "freeTitle": "Gratis",
-    "freeLine": "Explorar, titulares, historias que sigues, búsqueda, artículos guardados y verificaciones de datos",
-    "aiTitle": "Mera AI añade",
-    "aiLine": "Un feed Para ti elegido según tu perfil, una nota sobre por qué cada historia te importa y un chat donde Mera responde"
+    "noPaymentRequired": "No se requieren datos de pago.",
+    "freeCan": "Con tu plan gratuito puedes seguir historias, leer titulares de cualquier país o medio, buscar noticias y guardar artículos.",
+    "stillReads": "Mera lee las noticias por ti",
+    "stillTalk": "Puedes hablar con Mera AI"
   },
   "trial": {
     "used": "Esta cuenta o teléfono ya usó una prueba gratis.",

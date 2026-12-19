@@ -3600,12 +3600,11 @@
     "capEncrypt": "Mera AI uporablja šifriranje brez dostopa do podatkov",
     "tryFree": "Preizkusi Mera AI brezplačno 30 dni",
     "enable": "Omogoči Mera AI",
-    "noPayment": "Brez plačilnih podatkov. Samodejno preide nazaj na brezplačno.",
     "profileKept": "Če si nastavil profil, je še vedno na tvojem telefonu.",
-    "freeTitle": "Brezplačno",
-    "freeLine": "Raziskovanje, naslovi, spremljane zgodbe, iskanje, shranjeni članki in preverjanja dejstev",
-    "aiTitle": "Mera AI prinaša",
-    "aiLine": "Vir Za vas, izbran glede na tvoj profil, opomba o tem, zakaj je vsaka zgodba pomembna zate, in klepet, kjer ti Mera odgovarja"
+    "noPaymentRequired": "Plačilni podatki niso potrebni.",
+    "freeCan": "Z brezplačnim paketom lahko spremljate zgodbe, beršete naslove iz katere koli države ali medija, iščete novice in shranjujete članke.",
+    "stillReads": "Mera za vas bere novice",
+    "stillTalk": "Lahko se pogovarjate z Mera AI."
   },
   "trial": {
     "used": "Ta račun ali telefon je že imel brezplačni preizkus.",

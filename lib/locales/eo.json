@@ -3456,12 +3456,11 @@
     "capEncrypt": "Mera AI uzas tutvojan, nul-aliran ĉifradon",
     "tryFree": "Provu Mera AI senpage dum 30 tagoj",
     "enable": "Ŝaltu Mera AI",
-    "noPayment": "Neniu pagodetalo. Ĝi revenas al Senpaga aŭtomate.",
     "profileKept": "Se vi agordis profilon, ĝi ankoraŭ estas en via telefono.",
-    "freeTitle": "Senpaga",
-    "freeLine": "Esplori, titoloj, sekvataj temoj, serĉado, konservitaj artikoloj kaj faktokontroloj",
-    "aiTitle": "Mera AI aldonas",
-    "aiLine": "Fluo \"Por vi\" elektita laŭ via profilo, noto pri tio kial ĉiu temo gravas por vi, kaj babilejo kie Mera respondas"
+    "noPaymentRequired": "Neniuj pagaj detaloj necesas.",
+    "freeCan": "Per via senpaga plano vi povas sekvi rakontojn, legi titolojn el ajna lando aŭ publikigo, serĉi en la novaĵoj kaj konservi artikolojn.",
+    "stillReads": "Mera legas la novaĵojn por vi",
+    "stillTalk": "Vi povas paroli kun Mera AI"
   },
   "trial": {
     "used": "Ĉi tiu konto aŭ telefono jam havis senpagan provperiodon.",

@@ -3456,12 +3456,11 @@
     "capEncrypt": "Mera AI përdor enkriptim skaj-më-skaj, pa asnjë qasje",
     "tryFree": "Provo Mera AI falas për 30 ditë",
     "enable": "Aktivizo Mera AI",
-    "noPayment": "Pa të dhëna pagese. Kthehet automatikisht në Falas.",
     "profileKept": "Nëse ke krijuar një profil, ai është ende në telefonin tënd.",
-    "freeTitle": "Falas",
-    "freeLine": "Eksploro, titujt kryesorë, historitë e ndjekura, kërkimi, artikujt e ruajtur dhe verifikimet e fakteve",
-    "aiTitle": "Mera AI shton",
-    "aiLine": "Një rrjedhë \"Për ju\" e zgjedhur sipas profilit tuaj, një shënim për arsyen pse secila histori ju intereson, dhe një bisedë ku Mera përgjigjet"
+    "noPaymentRequired": "Nuk kërkohen detaje pagese.",
+    "freeCan": "Me planin tënd falas mund të ndjekësh histori, të lexosh titujt nga çdo vend ose botues, të kërkosh lajme dhe të ruash artikuj.",
+    "stillReads": "Mera lexon lajmet për ty",
+    "stillTalk": "Mund të flasësh me Mera AI"
   },
   "trial": {
     "used": "Kjo llogari ose telefon ka përdorur tashmë një provë falas.",

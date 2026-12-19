@@ -3456,12 +3456,11 @@
     "capEncrypt": "Mera AI notar enda-í-enda dulkóðun án aðgangs",
     "tryFree": "Prófaðu Mera AI ókeypis í 30 daga",
     "enable": "Virkja Mera AI",
-    "noPayment": "Engar greiðsluupplýsingar. Fer sjálfkrafa aftur í ókeypis útgáfu.",
     "profileKept": "Ef þú hefur sett upp prófíl er hann enn í símanum þínum.",
-    "freeTitle": "Ókeypis",
-    "freeLine": "Skoða fréttir, fyrirsagnir, fylgdar fréttir, leit, vistaðar greinar og staðreyndaathuganir",
-    "aiTitle": "Mera AI bætir við",
-    "aiLine": "Straumur For You sem er valinn út frá prófílnum þínum, skýring á því hvers vegna hver frétt skiptir þig máli, og spjall þar sem Mera svarar"
+    "noPaymentRequired": "Engar greiðsluupplýsingar eru nauðsynlegar.",
+    "freeCan": "Með ókeypis áætluninni þinni geturðu fylgst með fréttum, lesið fyrirsagnir frá hvaða landi eða miðli sem er, leitað í fréttum og vistað greinar.",
+    "stillReads": "Mera les fréttirnar fyrir þig",
+    "stillTalk": "Þú getur talað við Mera AI"
   },
   "trial": {
     "used": "Þessi aðgangur eða sími hefur þegar nýtt ókeypis prufutímabilið.",

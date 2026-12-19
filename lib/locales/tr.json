@@ -3461,12 +3461,11 @@
     "capEncrypt": "Mera AI uçtan uca, sıfır erişimli şifreleme kullanır",
     "tryFree": "Mera AI'ı 30 gün ücretsiz dene",
     "enable": "Mera AI'ı etkinleştir",
-    "noPayment": "Ödeme bilgisi yok. Kendiliğinden Ücretsiz plana döner.",
     "profileKept": "Bir profil oluşturduysan o hâlâ telefonunda.",
-    "freeTitle": "Ücretsiz",
-    "freeLine": "Keşfet, manşetler, takip edilen haberler, arama, kaydedilen makaleler ve doğruluk kontrolleri",
-    "aiTitle": "Mera AI şunları ekler",
-    "aiLine": "Profilinize göre seçilmiş bir Sana Özel akışı, her haberin sizin için neden önemli olduğuna dair bir not ve Mera'nın yanıt verdiği bir sohbet"
+    "noPaymentRequired": "Ödeme bilgisi gerekmez.",
+    "freeCan": "Ücretsiz planınla haberleri takip edebilir, her ülkeden ya da yayından manşetleri okuyabilir, haberlerde arama yapabilir ve makaleleri kaydedebilirsin.",
+    "stillReads": "Mera haberleri senin yerine okur",
+    "stillTalk": "Mera AI ile konuşabilirsin"
   },
   "trial": {
     "used": "Bu hesap veya telefon daha önce ücretsiz deneme kullanmış.",

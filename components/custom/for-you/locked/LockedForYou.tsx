@@ -124,12 +124,15 @@ export default function LockedForYou() {
             <>
               <Button testID="feed-locked-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={onTry} />
               <Text style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
-                {t('meraAiLock.noPayment')}
+                {t('meraAiLock.noPaymentRequired')}
               </Text>
             </>
           ) : (
             <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
           )}
+          <Text testID="feed-locked-free-can" style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
+            {t('meraAiLock.freeCan')}
+          </Text>
           {notice ? (
             <Text
               testID="feed-locked-notice"
@@ -140,10 +143,6 @@ export default function LockedForYou() {
             </Text>
           ) : null}
         </View>
-        <View testID="feed-locked-plans" style={{ paddingHorizontal: 28, paddingTop: 18, gap: 12 }}>
-          <PlanRow title={t('meraAiLock.freeTitle')} line={t('meraAiLock.freeLine')} />
-          <PlanRow title={t('meraAiLock.aiTitle')} line={t('meraAiLock.aiLine')} />
-        </View>
         <Text style={{ marginHorizontal: 28, marginTop: 14, textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
           {t('meraAiLock.profileKept')}
         </Text>
@@ -152,30 +151,16 @@ export default function LockedForYou() {
   );
 }
 
-const STILL_KEYS = ['cap0', 'cap2', 'cap4', 'cap5', 'cap7', 'cap10', 'capEncrypt'] as const;
-
-/** With motion off: no frozen frame (it would read as "all caught up"), the logo and the steps as a list. */
+/** With motion off: no frozen frame (it would read as "all caught up"), the logo and two plain lines. */
 function StillBlock() {
   const { t } = useTranslation();
   const colors = useColors();
+  const line = { textAlign: 'center', fontSize: 20, lineHeight: 28, fontWeight: '700', color: colors.ink } as const;
   return (
-    <View testID="feed-locked-still" style={{ paddingHorizontal: 28, paddingTop: 16, gap: 10, alignItems: 'flex-start' }}>
+    <View testID="feed-locked-still" style={{ paddingHorizontal: 28, paddingTop: 16, gap: 8, alignItems: 'center' }}>
       <MeraLogo size={56} />
-      {STILL_KEYS.map((k) => (
-        <Text key={k} style={{ fontSize: 16, lineHeight: 24, color: colors.ink }}>
-          {t(`meraAiLock.${k}`)}
-        </Text>
-      ))}
-    </View>
-  );
-}
-
-function PlanRow({ title, line }: { title: string; line: string }) {
-  const colors = useColors();
-  return (
-    <View style={{ gap: 2 }}>
-      <Text style={{ fontSize: 15, lineHeight: 22, fontWeight: '600', color: colors.ink }}>{title}</Text>
-      <Text style={{ fontSize: 14, lineHeight: 21, color: colors.ink2 }}>{line}</Text>
+      <Text style={line}>{t('meraAiLock.stillReads')}</Text>
+      <Text style={line}>{t('meraAiLock.stillTalk')}</Text>
     </View>
   );
 }

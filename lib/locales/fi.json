@@ -3456,12 +3456,11 @@
     "capEncrypt": "Mera AI käyttää päästä päähän -salausta, ei pääsyä",
     "tryFree": "Kokeile Mera AI ilmaiseksi 30 päivää",
     "enable": "Ota Mera AI käyttöön",
-    "noPayment": "Ei maksutietoja. Palaa automaattisesti ilmaiseen.",
     "profileKept": "Jos olet luonut profiilin, se on edelleen puhelimellasi.",
-    "freeTitle": "Ilmainen",
-    "freeLine": "Selaa, uutisotsikot, seuraamasi aiheet, haku, tallennetut artikkelit ja faktantarkistukset",
-    "aiTitle": "Mera AI lisää",
-    "aiLine": "Sinulle-syöte, joka on valittu profiilisi perusteella, selitys siitä, miksi jokainen juttu on sinulle tärkeä, ja keskustelu, jossa Mera vastaa"
+    "noPaymentRequired": "Maksutietoja ei tarvita.",
+    "freeCan": "Ilmaisella paketilla voit seurata juttuja, lukea otsikoita mistä tahansa maasta tai julkaisusta, hakea uutisia ja tallentaa artikkeleita.",
+    "stillReads": "Mera lukee uutiset puolestasi",
+    "stillTalk": "Mera AI on edelleen käytettävissä keskusteluun"
   },
   "trial": {
     "used": "Tällä tilillä tai puhelimella on jo ollut ilmainen kokeilu.",

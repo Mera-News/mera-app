@@ -3436,12 +3436,11 @@
     "capEncrypt": "Mera AI dùng mã hóa đầu cuối, không ai truy cập được",
     "tryFree": "Dùng thử Mera AI miễn phí 30 ngày",
     "enable": "Bật Mera AI",
-    "noPayment": "Không cần thông tin thanh toán. Tự động quay lại gói Miễn phí.",
     "profileKept": "Nếu bạn đã thiết lập hồ sơ, hồ sơ vẫn nằm trên điện thoại của bạn.",
-    "freeTitle": "Miễn phí",
-    "freeLine": "Khám phá, tin nổi bật, các câu chuyện đang theo dõi, tìm kiếm, bài báo đã lưu và kiểm chứng thông tin",
-    "aiTitle": "Mera AI thêm",
-    "aiLine": "Nguồn tin Dành cho bạn được chọn theo hồ sơ của bạn, ghi chú cho biết vì sao mỗi câu chuyện quan trọng với bạn, và khung trò chuyện nơi Mera trả lời"
+    "noPaymentRequired": "Không cần thông tin thanh toán.",
+    "freeCan": "Với gói miễn phí, bạn có thể theo dõi câu chuyện, đọc tiêu đề từ mọi quốc gia hoặc báo chí, tìm kiếm tin tức và lưu bài viết.",
+    "stillReads": "Mera đọc tin tức thay bạn",
+    "stillTalk": "Bạn vẫn có thể trò chuyện với Mera AI"
   },
   "trial": {
     "used": "Tài khoản hoặc điện thoại này đã dùng thử miễn phí rồi.",

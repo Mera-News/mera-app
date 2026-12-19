@@ -3528,12 +3528,11 @@
     "capEncrypt": "Mera AI folosește criptare end-to-end, fără acces",
     "tryFree": "Încearcă Mera AI gratuit timp de 30 de zile",
     "enable": "Activează Mera AI",
-    "noPayment": "Fără date de plată. Revine automat la Gratuit.",
     "profileKept": "Dacă ai configurat un profil, el rămâne pe telefonul tău.",
-    "freeTitle": "Gratuit",
-    "freeLine": "Explorare, titluri, subiecte urmărite, căutare, articole salvate și verificări de fapte",
-    "aiTitle": "Mera AI adaugă",
-    "aiLine": "Un flux Pentru tine ales din profilul tău, o notă despre de ce contează fiecare subiect pentru tine și un chat în care Mera răspunde"
+    "noPaymentRequired": "Nu sunt necesare detalii de plată.",
+    "freeCan": "Cu planul gratuit poți urmări subiecte, citi titluri din orice țară sau publicație, căuta în știri și salva articole.",
+    "stillReads": "Mera citește știrile pentru tine",
+    "stillTalk": "Poți vorbi cu Mera AI"
   },
   "trial": {
     "used": "Acest cont sau telefon a mai folosit deja perioada de probă gratuită.",

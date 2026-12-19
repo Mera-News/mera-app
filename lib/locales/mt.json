@@ -3672,12 +3672,11 @@
     "capEncrypt": "Mera AI juża kriptaġġ minn tarf sa tarf, bla aċċess",
     "tryFree": "Ipprova Mera AI b'xejn għal 30 jum",
     "enable": "Attiva Mera AI",
-    "noPayment": "M'hemm l-ebda dettall ta' ħlas. Terġa' tmur għal B'xejn waħedha.",
     "profileKept": "Jekk issetjajt profil, għadu fuq it-telefon tiegħek.",
-    "freeTitle": "B'xejn",
-    "freeLine": "Esplorazzjoni, aħbarijiet ewlenin, stejjer li tsegwi, tfittxija, artikli salvati u verifiki tal-fatti",
-    "aiTitle": "Mera AI iżid",
-    "aiLine": "Feed Għalik magħżul skont il-profil tiegħek, nota dwar għaliex kull stejja hija importanti għalik, u chat fejn Mera twieġeb"
+    "noPaymentRequired": "Ma hemm bżonn ta' dettalji tal-ħlas.",
+    "freeCan": "Bil-pjan tiegħek b'xejn tista' ssegwi stejjer, taqra t-titoli minn kwalunkwe pajjiż jew pubblikazzjoni, tfittex l-aħbarijiet u tiffranka artikoli.",
+    "stillReads": "Mera jaqralek l-aħbarijiet",
+    "stillTalk": "Tista' titkellem ma' Mera AI"
   },
   "trial": {
     "used": "Dan il-kont jew it-telefon diġà kellu prova b'xejn.",

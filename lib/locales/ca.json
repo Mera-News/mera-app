@@ -3528,12 +3528,11 @@
     "capEncrypt": "Mera AI usa xifrat d'extrem a extrem, sense accés",
     "tryFree": "Prova Mera AI gratis durant 30 dies",
     "enable": "Activa Mera AI",
-    "noPayment": "Sense dades de pagament. Torna a Gratuït automàticament.",
     "profileKept": "Si has configurat un perfil, encara és al teu telèfon.",
-    "freeTitle": "Gratuït",
-    "freeLine": "Explora, titulars, històries seguides, cerca, articles guardats i verificacions de fets",
-    "aiTitle": "Mera AI afegeix",
-    "aiLine": "Un canal Per a tu triat segons el teu perfil, una nota sobre per què cada notícia t'importa i un xat on Mera respon"
+    "noPaymentRequired": "No cal introduir cap dada de pagament.",
+    "freeCan": "Amb el pla gratuït pots seguir històries, llegir titulars de qualsevol país o publicació, cercar notícies i desar articles.",
+    "stillReads": "Mera llegeix les notícies per a tu",
+    "stillTalk": "Pots parlar amb Mera AI"
   },
   "trial": {
     "used": "Aquest compte o telèfon ja ha tingut una prova gratuïta.",

@@ -3528,12 +3528,11 @@
     "capEncrypt": "Mera AI: end-to-end šifriranje bez pristupa",
     "tryFree": "Isprobaj Mera AI besplatno 30 dana",
     "enable": "Uključi Mera AI",
-    "noPayment": "Bez podataka o plaćanju. Automatski se vraća na Besplatni.",
     "profileKept": "Ako si postavio profil, i dalje je na tvom telefonu.",
-    "freeTitle": "Besplatno",
-    "freeLine": "Istraživanje, naslovi, praćene priče, pretraga, spremljeni članci i provjere činjenica",
-    "aiTitle": "Mera AI donosi",
-    "aiLine": "Feed Za tebe odabran prema tvom profilu, objašnjenje zašto je svaka priča važna za tebe i razgovor u kojem Mera odgovara"
+    "noPaymentRequired": "Nisu potrebni podaci o plaćanju.",
+    "freeCan": "Uz besplatni plan možeš pratiti priče, čitati naslove iz bilo koje zemlje ili izvora, pretraživati vijesti i spremati članke.",
+    "stillReads": "Mera čita vijesti umjesto tebe",
+    "stillTalk": "Još uvijek možeš razgovarati s Mera AI"
   },
   "trial": {
     "used": "Ovaj račun ili telefon već je imao besplatno probno razdoblje.",

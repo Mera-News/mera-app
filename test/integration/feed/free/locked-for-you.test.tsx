@@ -80,7 +80,8 @@ describe('locked For You motion modes', () => {
     setAccess('none', { eligible: true });
     const view = await render(<FeedPages />);
     await waitFor(() => expect(view.getByTestId('feed-locked-still')).toBeTruthy());
-    expect(view.getByText('Mera AI uses end-to-end, zero access encryption')).toBeTruthy();
+    expect(view.getByText('Mera reads the news for you')).toBeTruthy();
+    expect(view.getByText('You can talk to Mera AI')).toBeTruthy();
     expect(view.queryByTestId('feed-locked-stage', { includeHiddenElements: true })).toBeNull();
     expect(view.queryByTestId('feed-locked-narration')).toBeNull();
   });
@@ -112,7 +113,8 @@ describe('For You while Mera AI is off', () => {
     setAccess('none', { eligible: true });
     const view = await render(<FeedPages />);
     expect(view.getByText('Try Mera AI free for 30 days')).toBeTruthy();
-    expect(view.getByText('No payment details. Goes back to Free on its own.')).toBeTruthy();
+    expect(view.getByText('No payment details required.')).toBeTruthy();
+    expect(view.getByText(/With your free plan/)).toBeTruthy();
     expect(view.getByText("If you've set up a profile, it's still on your phone.")).toBeTruthy();
     expect(view.queryByTestId('feed-locked-enable')).toBeNull();
   });
@@ -121,7 +123,7 @@ describe('For You while Mera AI is off', () => {
     setAccess('none', { eligible: false });
     const view = await render(<FeedPages />);
     expect(view.queryByTestId('feed-locked-try')).toBeNull();
-    expect(view.queryByText('No payment details. Goes back to Free on its own.')).toBeNull();
+    expect(view.queryByText('No payment details required.')).toBeNull();
     await fireEvent.press(view.getByTestId('feed-locked-enable'));
     expect(router.push).toHaveBeenCalledWith(PAYWALL_ROUTE);
   });

@@ -3456,12 +3456,11 @@
     "capEncrypt": "Mera AI végpontok közötti, hozzáférés nélküli titkosítás",
     "tryFree": "Próbáld ki ingyen 30 napig: Mera AI",
     "enable": "Mera AI bekapcsolása",
-    "noPayment": "Nincs fizetési adat. Automatikusan visszatér az ingyenes csomagra.",
     "profileKept": "Ha beállítottál profilt, az még mindig a telefonodon van.",
-    "freeTitle": "Ingyenes",
-    "freeLine": "Felfedezés, főcímek, követett történetek, keresés, mentett cikkek és tényellenőrzések",
-    "aiTitle": "A Mera AI hozzáadja",
-    "aiLine": "A Neked szóló hírfolyam a profilod alapján, egy magyarázat arról, miért fontos neked minden történet, és egy csevegés, ahol a Mera válaszol"
+    "noPaymentRequired": "Nincs szükség fizetési adatokra.",
+    "freeCan": "Ingyenes csomagoddal követhetsz történeteket, olvashatsz címsorokat bármely országból vagy kiadótól, kereshetsz a hírek között és elmentheted a cikkeket.",
+    "stillReads": "A Mera helyetted olvassa a híreket",
+    "stillTalk": "Beszélgethetsz a Mera AI-val"
   },
   "trial": {
     "used": "Ezen a fiókon vagy telefonon már volt ingyenes próba.",

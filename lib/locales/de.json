@@ -3459,12 +3459,11 @@
     "capEncrypt": "Mera AI: Ende-zu-Ende-verschlüsselt, ohne Zugriff",
     "tryFree": "Mera AI 30 Tage kostenlos testen",
     "enable": "Mera AI aktivieren",
-    "noPayment": "Keine Zahlungsdaten. Wechselt automatisch zurück zu Kostenlos.",
     "profileKept": "Wenn du ein Profil eingerichtet hast, ist es weiterhin auf deinem Handy.",
-    "freeTitle": "Kostenlos",
-    "freeLine": "Entdecken, Schlagzeilen, gefolgte Geschichten, Suche, gespeicherte Artikel und Faktenchecks",
-    "aiTitle": "Mera AI ergänzt",
-    "aiLine": "Ein Für-dich-Feed, der auf Basis deines Profils zusammengestellt wird, eine Notiz dazu, warum jede Geschichte für dich wichtig ist, und ein Chat, in dem Mera antwortet"
+    "noPaymentRequired": "Keine Zahlungsdaten nötig.",
+    "freeCan": "Mit deinem kostenlosen Tarif kannst du Geschichten verfolgen, Schlagzeilen aus jedem Land und von jeder Publikation lesen, in den Nachrichten suchen und Artikel speichern.",
+    "stillReads": "Mera liest die Nachrichten für dich",
+    "stillTalk": "Du kannst mit Mera AI sprechen"
   },
   "trial": {
     "used": "Für dieses Konto oder Handy wurde bereits eine kostenlose Testphase genutzt.",

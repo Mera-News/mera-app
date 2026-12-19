@@ -3600,12 +3600,11 @@
     "capEncrypt": "Mera AI naudoja visapusį šifravimą be prieigos",
     "tryFree": "Išbandyk Mera AI nemokamai 30 dienų",
     "enable": "Įjungti Mera AI",
-    "noPayment": "Mokėjimo duomenų nereikia. Grįš prie nemokamo plano automatiškai.",
     "profileKept": "Jei nustatei profilį, jis vis dar yra tavo telefone.",
-    "freeTitle": "Nemokama",
-    "freeLine": "Naršykite, antraštės, sekamos istorijos, paieška, išsaugoti straipsniai ir faktų patikrinimai",
-    "aiTitle": "Mera AI prideda",
-    "aiLine": "Jums skirtas srautas, parinktas pagal jūsų profilį, paaiškinimas, kodėl kiekviena istorija jums svarbi, ir pokalbis, kuriame Mera atsako"
+    "noPaymentRequired": "Mokėjimo duomenų nereikia.",
+    "freeCan": "Su nemokamu planu galite sekti istorijas, skaityti antraštes iš bet kurios šalies ar leidinio, ieškoti naujienų ir išsaugoti straipsnius.",
+    "stillReads": "Mera skaito naujienas jums",
+    "stillTalk": "Galite kalbėtis su Mera AI"
   },
   "trial": {
     "used": "Ši paskyra arba telefonas jau turėjo nemokamą bandomąjį laikotarpį.",

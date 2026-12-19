@@ -3456,12 +3456,11 @@
     "capEncrypt": "Mera AI använder end-to-end-kryptering med noll åtkomst",
     "tryFree": "Prova Mera AI gratis i 30 dagar",
     "enable": "Aktivera Mera AI",
-    "noPayment": "Inga betalningsuppgifter. Går tillbaka till Gratis av sig själv.",
     "profileKept": "Om du har skapat en profil finns den fortfarande på din telefon.",
-    "freeTitle": "Gratis",
-    "freeLine": "Utforska, rubriker, bevakade historier, sök, sparade artiklar och faktakontroller",
-    "aiTitle": "Mera AI lägger till",
-    "aiLine": "Ett flöde För dig med innehåll som väljs utifrån din profil, en notis om varför varje historia är viktig för dig och en chatt där Mera svarar"
+    "noPaymentRequired": "Inga betalningsuppgifter krävs.",
+    "freeCan": "Med din gratisplan kan du följa berättelser, läsa rubriker från vilket land eller vilken publikation som helst, söka i nyheterna och spara artiklar.",
+    "stillReads": "Mera läser nyheterna åt dig",
+    "stillTalk": "Du kan prata med Mera AI"
   },
   "trial": {
     "used": "Det här kontot eller den här telefonen har redan haft en gratis provperiod.",
