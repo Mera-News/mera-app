@@ -415,14 +415,6 @@
         "firstFollow": "Harika, ilk haberini takip ettin!",
         "secondFollow": "Harika, ikinci haberini takip ettin!"
       },
-      "recap": {
-        "line": "Harika! {{stories}} takip ettin ve {{facts}} ekledin. Daha fazla bilgi eklemek ya da daha fazla haber takip etmek için uygulamanın herhangi bir yerinde Mera düğmesine dokun. Şimdi deneyimini daha da sana ait hale getirelim.",
-        "stories_one": "{{count}} haber",
-        "stories_other": "{{count}} haber",
-        "facts_one": "{{count}} bilgi",
-        "facts_other": "{{count}} bilgi",
-        "continue": "Devam et"
-      },
       "topics": {
         "line": "Mera bunları senin için takip edecek",
         "thinking": "Mera konuları buluyor"

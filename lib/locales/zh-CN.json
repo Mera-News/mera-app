@@ -400,13 +400,6 @@
         "firstFollow": "太棒了，你关注了第一条报道！",
         "secondFollow": "太棒了，你关注了第二条报道！"
       },
-      "recap": {
-        "line": "太棒了！你关注了{{stories}}，还添加了{{facts}}。想添加更多事实或关注更多报道，可在应用内任意位置点按梅拉按钮。现在，让我们把体验打造得更贴合你。",
-        "stories_one": "{{count}} story",
-        "stories_other": "{{count}} 条报道",
-        "facts_other": "{{count}} 条事实",
-        "continue": "继续"
-      },
       "topics": {
         "line": "梅拉会为你追踪这些话题",
         "thinking": "梅拉正在查找话题"

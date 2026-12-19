@@ -864,20 +864,6 @@
         "firstFollow": "Iontach, lean tú do chéad scéal!",
         "secondFollow": "Iontach, lean tú do dara scéal!"
       },
-      "recap": {
-        "line": "Iontach! Lean tú {{stories}} agus chuir tú {{facts}} leis. Chun tuilleadh fíricí a chur leis nó tuilleadh scéalta a leanúint, tapáil cnaipe Mera in aon áit san aip. Anois, déanaimid do thaithí níos pearsanta fós.",
-        "stories_one": "{{count}} scéal",
-        "stories_two": "{{count}} scéal",
-        "stories_few": "{{count}} scéal",
-        "stories_many": "{{count}} scéal",
-        "stories_other": "{{count}} scéalta",
-        "facts_one": "{{count}} fíric",
-        "facts_two": "{{count}} fíric",
-        "facts_few": "{{count}} fíric",
-        "facts_many": "{{count}} fíric",
-        "facts_other": "{{count}} fíricí",
-        "continue": "Lean ar aghaidh"
-      },
       "topics": {
         "line": "Rianóidh Mera iad seo duit",
         "thinking": "Tá Mera ag aimsiú topaicí"

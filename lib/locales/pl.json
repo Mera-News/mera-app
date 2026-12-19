@@ -467,18 +467,6 @@
         "firstFollow": "Świetnie, Twoja pierwsza historia jest już śledzona!",
         "secondFollow": "Świetnie, Twoja druga historia jest już śledzona!"
       },
-      "recap": {
-        "line": "Świetnie! Śledzisz {{stories}} i masz {{facts}}. Aby dodać więcej faktów lub śledzić więcej historii, dotknij przycisku Mera w dowolnym miejscu aplikacji. Zróbmy teraz tak, żeby aplikacja była jeszcze bardziej Twoja.",
-        "stories_one": "{{count}} historia",
-        "stories_other": "{{count}} historii",
-        "facts_one": "{{count}} fakt",
-        "facts_other": "{{count}} faktów",
-        "continue": "Kontynuuj",
-        "stories_few": "{{count}} historie",
-        "stories_many": "{{count}} historii",
-        "facts_few": "{{count}} fakty",
-        "facts_many": "{{count}} faktów"
-      },
       "topics": {
         "line": "Mera będzie śledzić te tematy dla Ciebie",
         "thinking": "Mera szuka tematów"

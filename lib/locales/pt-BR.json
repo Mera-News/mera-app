@@ -417,16 +417,6 @@
         "firstFollow": "Incrível, você seguiu sua primeira história!",
         "secondFollow": "Incrível, você seguiu sua segunda história!"
       },
-      "recap": {
-        "line": "Incrível! Você seguiu {{stories}} e adicionou {{facts}}. Para adicionar mais fatos ou seguir mais histórias, toque no botão da Mera em qualquer lugar do app. Agora vamos deixar a sua experiência ainda mais com a sua cara.",
-        "stories_one": "{{count}} história",
-        "stories_other": "{{count}} histórias",
-        "facts_one": "{{count}} fato",
-        "facts_other": "{{count}} fatos",
-        "continue": "Continuar",
-        "stories_many": "{{count}} de histórias",
-        "facts_many": "{{count}} de fatos"
-      },
       "topics": {
         "line": "A Mera vai acompanhar estes temas para você",
         "thinking": "A Mera está encontrando temas"

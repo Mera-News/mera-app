@@ -768,14 +768,6 @@
         "firstFollow": "Super! Ou swiv premye istwa ou a!",
         "secondFollow": "Super! Ou swiv dezyèm istwa ou a!"
       },
-      "recap": {
-        "line": "Super! Ou swiv {{stories}} epi ou ajoute {{facts}}. Pou ajoute plis enfòmasyon oswa swiv plis istwa, tape bouton Mera nenpòt kote nan aplikasyon an. Kounye a, ann fè eksperyans ou a vin pi pèsonèl toujou.",
-        "stories_one": "{{count}} istwa",
-        "stories_other": "{{count}} istwa",
-        "facts_one": "{{count}} enfòmasyon",
-        "facts_other": "{{count}} enfòmasyon",
-        "continue": "Kontinye"
-      },
       "topics": {
         "line": "Mera ap swiv bagay sa yo pou ou",
         "thinking": "Mera ap chache sijè"

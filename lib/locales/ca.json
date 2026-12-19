@@ -800,16 +800,6 @@
         "firstFollow": "Fantàstic, has seguit la teva primera notícia!",
         "secondFollow": "Fantàstic, has seguit la teva segona notícia!"
       },
-      "recap": {
-        "line": "Fantàstic! Has seguit {{stories}} i has afegit {{facts}}. Per afegir més fets o seguir més notícies, toca el botó de Mera des de qualsevol lloc de l'app. Ara fem que la teva experiència sigui encara més teva.",
-        "stories_one": "{{count}} notícia",
-        "stories_many": "{{count}} de notícies",
-        "stories_other": "{{count}} notícies",
-        "facts_one": "{{count}} fet",
-        "facts_many": "{{count}} de fets",
-        "facts_other": "{{count}} fets",
-        "continue": "Continua"
-      },
       "topics": {
         "line": "Mera ho seguirà per a tu",
         "thinking": "Mera està trobant temes"

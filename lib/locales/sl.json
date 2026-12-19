@@ -832,18 +832,6 @@
         "firstFollow": "Super, sledite prvi zgodbi!",
         "secondFollow": "Super, sledite drugi zgodbi!"
       },
-      "recap": {
-        "line": "Odlično! Sledili ste {{stories}} in dodali {{facts}}. Za dodajanje več dejstev ali sledenje več zgodbam tapnite gumb Mera kjerkoli v aplikaciji. Zdaj naj bo vaša izkušnja še bolj vaša.",
-        "stories_one": "{{count}} zgodba",
-        "stories_two": "{{count}} zgodbi",
-        "stories_few": "{{count}} zgodbe",
-        "stories_other": "{{count}} zgodb",
-        "facts_one": "{{count}} dejstvo",
-        "facts_two": "{{count}} dejstvi",
-        "facts_few": "{{count}} dejstva",
-        "facts_other": "{{count}} dejstev",
-        "continue": "Nadaljuj"
-      },
       "topics": {
         "line": "Mera bo to namesto vas spremljala",
         "thinking": "Mera išče teme"

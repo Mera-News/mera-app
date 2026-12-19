@@ -864,20 +864,6 @@
         "firstFollow": "Sabiħ, segwejt l-ewwel storja tiegħek!",
         "secondFollow": "Sabiħ, segwejt it-tieni storja tiegħek!"
       },
-      "recap": {
-        "line": "Sabiħ! Segwejt {{stories}} u żidt {{facts}}. Biex iżid aktar fatti jew issegwi aktar storjas, ikklikkja l-buttuna Mera kullimkien fl-app. Issa ejja nagħmlu l-esperjenza tiegħek aktar personali.",
-        "stories_one": "{{count}} storja",
-        "stories_two": "{{count}} storjtejn",
-        "stories_few": "{{count}} stejjer",
-        "stories_many": "{{count}} storja",
-        "stories_other": "{{count}} storja",
-        "facts_one": "{{count}} fatt",
-        "facts_two": "{{count}} fattejn",
-        "facts_few": "{{count}} fatti",
-        "facts_many": "{{count}} fatt",
-        "facts_other": "{{count}} fatt",
-        "continue": "Kompli"
-      },
       "topics": {
         "line": "Mera se tkompli tara dawn għalik",
         "thinking": "Mera qed tfittex suġġetti"

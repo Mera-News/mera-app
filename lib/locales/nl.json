@@ -415,14 +415,6 @@
         "firstFollow": "Geweldig, je volgt je eerste verhaal!",
         "secondFollow": "Geweldig, je volgt je tweede verhaal!"
       },
-      "recap": {
-        "line": "Geweldig! Je volgt {{stories}} en hebt {{facts}} toegevoegd. Wil je meer feiten toevoegen of meer verhalen volgen? Tik dan waar je ook bent in de app op de Mera-knop. Laten we je ervaring nog meer van jou maken.",
-        "stories_one": "{{count}} verhaal",
-        "stories_other": "{{count}} verhalen",
-        "facts_one": "{{count}} feit",
-        "facts_other": "{{count}} feiten",
-        "continue": "Doorgaan"
-      },
       "topics": {
         "line": "Mera houdt deze voor je in de gaten",
         "thinking": "Mera zoekt onderwerpen"

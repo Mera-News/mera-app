@@ -768,14 +768,6 @@
         "firstFollow": "Ang galing, nakasunod ka na sa iyong unang kuwento!",
         "secondFollow": "Ang galing, nakasunod ka na sa iyong pangalawang kuwento!"
       },
-      "recap": {
-        "line": "Ang galing! Sinundan mo ang {{stories}} at nagdagdag ka ng {{facts}}. Para magdagdag pa ng katotohanan o sumunod pa ng kuwento, pindutin ang Mera button saanman sa app. Ngayon, gawin nating mas sa iyo pa ang iyong karanasan.",
-        "stories_one": "{{count}} kuwento",
-        "stories_other": "{{count}} na kuwento",
-        "facts_one": "{{count}} katotohanan",
-        "facts_other": "{{count}} na katotohanan",
-        "continue": "Magpatuloy"
-      },
       "topics": {
         "line": "Ito ang babantayan ng Mera para sa iyo",
         "thinking": "Naghahanap ng mga paksa ang Mera"

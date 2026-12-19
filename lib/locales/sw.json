@@ -768,14 +768,6 @@
         "firstFollow": "Vizuri sana, umefuata habari yako ya kwanza!",
         "secondFollow": "Vizuri sana, umefuata habari yako ya pili!"
       },
-      "recap": {
-        "line": "Vizuri sana! Umefuata {{stories}} na umeongeza {{facts}}. Ili kuongeza taarifa zaidi au kufuata habari zaidi, gusa kitufe cha Mera popote kwenye app. Sasa tufanye uzoefu wako uwe wako zaidi.",
-        "stories_one": "{{count}} habari",
-        "stories_other": "{{count}} habari",
-        "facts_one": "{{count}} taarifa",
-        "facts_other": "{{count}} taarifa",
-        "continue": "Endelea"
-      },
       "topics": {
         "line": "Mera itafuatilia haya kwa ajili yako",
         "thinking": "Mera inatafuta mada"

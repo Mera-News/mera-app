@@ -896,22 +896,6 @@
         "firstFollow": "Gwych, rydych wedi dilyn eich stori gyntaf!",
         "secondFollow": "Gwych, rydych wedi dilyn eich ail stori!"
       },
-      "recap": {
-        "line": "Gwych! Rydych wedi dilyn {{stories}} ac wedi ychwanegu {{facts}}. I ychwanegu mwy o ffeithiau neu ddilyn mwy o straeon, tapiwch y botwm Mera unrhyw le yn yr ap. Nawr gadewch i ni wneud eich profiad hyd yn oed yn fwy eich hun.",
-        "stories_zero": "Dim storïau",
-        "stories_one": "{{count}} stori",
-        "stories_two": "{{count}} stori",
-        "stories_few": "{{count}} stori",
-        "stories_many": "{{count}} stori",
-        "stories_other": "{{count}} stori",
-        "facts_zero": "Dim ffeithiau",
-        "facts_one": "{{count}} ffaith",
-        "facts_two": "{{count}} ffaith",
-        "facts_few": "{{count}} ffaith",
-        "facts_many": "{{count}} ffaith",
-        "facts_other": "{{count}} ffaith",
-        "continue": "Parhau"
-      },
       "topics": {
         "line": "Bydd Mera yn olrhain y rhain i chi",
         "thinking": "Mae Mera yn dod o hyd i bynciau"

@@ -736,12 +736,6 @@
         "firstFollow": "Hebat, anda telah mengikuti cerita pertama anda!",
         "secondFollow": "Hebat, anda telah mengikuti cerita kedua anda!"
       },
-      "recap": {
-        "line": "Hebat! Anda telah mengikuti {{stories}} dan menambah {{facts}}. Untuk menambah lebih banyak fakta atau mengikuti lebih banyak cerita, ketik butang Mera di mana-mana dalam aplikasi. Sekarang mari jadikan pengalaman anda lebih peribadi.",
-        "stories_other": "{{count}} cerita",
-        "facts_other": "{{count}} fakta",
-        "continue": "Teruskan"
-      },
       "topics": {
         "line": "Mera akan menjejaki ini untuk anda",
         "thinking": "Mera sedang mencari topik"

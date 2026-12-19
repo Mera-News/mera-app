@@ -768,14 +768,6 @@
         "firstFollow": "Flott, du fulgte din første sak!",
         "secondFollow": "Flott, du fulgte din andre sak!"
       },
-      "recap": {
-        "line": "Flott! Du fulgte {{stories}} og la til {{facts}}. Vil du legge til flere fakta eller følge flere saker, trykk på Mera-knappen hvor som helst i appen. Nå gjør vi opplevelsen enda mer din.",
-        "stories_one": "{{count}} sak",
-        "stories_other": "{{count}} saker",
-        "facts_one": "{{count}} faktum",
-        "facts_other": "{{count}} fakta",
-        "continue": "Fortsett"
-      },
       "topics": {
         "line": "Mera vil følge disse for deg",
         "thinking": "Mera finner emner"

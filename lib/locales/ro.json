@@ -800,16 +800,6 @@
         "firstFollow": "Minunat, ai urmărit primul subiect!",
         "secondFollow": "Minunat, ai urmărit al doilea subiect!"
       },
-      "recap": {
-        "line": "Minunat! Ai urmărit {{stories}} și ai adăugat {{facts}}. Ca să adaugi mai multe fapte sau să urmărești mai multe subiecte, atinge butonul Mera oriunde în aplicație. Acum hai să facem experiența și mai a ta.",
-        "stories_one": "{{count}} poveste",
-        "stories_few": "{{count}} povești",
-        "stories_other": "{{count}} de povești",
-        "facts_one": "{{count}} fapt",
-        "facts_few": "{{count}} fapte",
-        "facts_other": "{{count}} de fapte",
-        "continue": "Continuă"
-      },
       "topics": {
         "line": "Mera va urmări acestea pentru tine",
         "thinking": "Mera caută subiecte"

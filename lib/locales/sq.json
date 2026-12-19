@@ -768,14 +768,6 @@
         "firstFollow": "Shkëlqyeshëm, ndoqe historinë e parë!",
         "secondFollow": "Shkëlqyeshëm, ndoqe historinë e dytë!"
       },
-      "recap": {
-        "line": "Shkëlqyeshëm! Ndoqe {{stories}} dhe shtove {{facts}}. Për të shtuar më shumë fakte ose për të ndjekur më shumë histori, prek butonin Mera kudo në aplikacion. Tani le ta bëjmë përvojën edhe më tëndën.",
-        "stories_one": "{{count}} histori",
-        "stories_other": "{{count}} histori",
-        "facts_one": "{{count}} fakt",
-        "facts_other": "{{count}} fakte",
-        "continue": "Vazhdo"
-      },
       "topics": {
         "line": "Mera do t'i ndjekë këto për ty",
         "thinking": "Mera po gjen tema"

@@ -768,14 +768,6 @@
         "firstFollow": "Mirinde, vi sekvis vian unuan rakonton!",
         "secondFollow": "Mirinde, vi sekvis vian duan rakonton!"
       },
-      "recap": {
-        "line": "Mirinde! Vi sekvis {{stories}} kaj aldonis {{facts}}. Por aldoni pliajn faktojn aŭ sekvi pliajn rakontojn, tuŝu la butonon Mera ie ajn en la aplikaĵo. Nun ni faru vian sperton eĉ pli persona.",
-        "stories_one": "{{count}} rakonto",
-        "stories_other": "{{count}} rakontoj",
-        "facts_one": "{{count}} fakto",
-        "facts_other": "{{count}} faktoj",
-        "continue": "Daŭrigi"
-      },
       "topics": {
         "line": "Mera spuros ĉi tiujn por vi",
         "thinking": "Mera serĉas temojn"

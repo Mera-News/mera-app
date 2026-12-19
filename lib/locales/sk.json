@@ -832,18 +832,6 @@
         "firstFollow": "Skvelé, sledujete svoj prvý príbeh!",
         "secondFollow": "Skvelé, sledujete svoj druhý príbeh!"
       },
-      "recap": {
-        "line": "Skvelé! Sledujete {{stories}} a pridali ste {{facts}}. Ďalšie fakty alebo príbehy pridáte klepnutím na tlačidlo Mera kdekoľvek v aplikácii. Teraz si svoj zážitok spravme ešte viac vlastný.",
-        "stories_one": "{{count}} príbeh",
-        "stories_few": "{{count}} príbehy",
-        "stories_many": "{{count}} príbehov",
-        "stories_other": "{{count}} príbehu",
-        "facts_one": "{{count}} fakt",
-        "facts_few": "{{count}} fakty",
-        "facts_many": "{{count}} faktov",
-        "facts_other": "{{count}} faktu",
-        "continue": "Pokračovať"
-      },
       "topics": {
         "line": "Mera bude tieto témy sledovať za vás",
         "thinking": "Mera hľadá témy"

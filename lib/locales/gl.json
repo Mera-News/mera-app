@@ -800,16 +800,6 @@
         "firstFollow": "Ben feito, seguiches a túa primeira historia!",
         "secondFollow": "Ben feito, seguiches a túa segunda historia!"
       },
-      "recap": {
-        "line": "Estupendo! Seguiches {{stories}} e engadiches {{facts}}. Para engadir máis datos ou seguir máis historias, toca o botón de Mera en calquera parte da app. Agora fagamos que a túa experiencia sexa aínda máis túa.",
-        "stories_one": "{{count}} historia",
-        "stories_many": "{{count}} de historias",
-        "stories_other": "{{count}} historias",
-        "facts_one": "{{count}} dato",
-        "facts_many": "{{count}} de datos",
-        "facts_other": "{{count}} datos",
-        "continue": "Continuar"
-      },
       "topics": {
         "line": "Mera vai seguir estes temas por ti",
         "thinking": "Mera está atopando temas"

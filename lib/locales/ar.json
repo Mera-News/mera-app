@@ -492,22 +492,6 @@
         "firstFollow": "رائع، تابعت قصتك الأولى!",
         "secondFollow": "رائع، تابعت قصتك الثانية!"
       },
-      "recap": {
-        "line": "رائع! لديك الآن {{stories}} تتابعها، و{{facts}} في ملفك. لإضافة المزيد من المعلومات أو متابعة المزيد من القصص، اضغط على زر ميرا في أي مكان في التطبيق. والآن لنجعل تجربتك أكثر ملاءمة لك.",
-        "stories_one": "{{count}} قصة",
-        "stories_other": "{{count}} قصة",
-        "facts_one": "{{count}} معلومة",
-        "facts_other": "{{count}} معلومة",
-        "continue": "متابعة",
-        "stories_zero": "{{count}} قصة",
-        "stories_two": "{{count}} قصتان",
-        "stories_few": "{{count}} قصص",
-        "stories_many": "{{count}} قصة",
-        "facts_zero": "{{count}} معلومة",
-        "facts_two": "{{count}} معلومتان",
-        "facts_few": "{{count}} معلومات",
-        "facts_many": "{{count}} معلومة"
-      },
       "topics": {
         "line": "ستتابع ميرا هذه المواضيع لأجلك",
         "thinking": "تبحث ميرا عن مواضيع"

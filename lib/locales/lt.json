@@ -832,18 +832,6 @@
         "firstFollow": "Puiku, sekėte pirmą istoriją!",
         "secondFollow": "Puiku, sekėte antrą istoriją!"
       },
-      "recap": {
-        "line": "Puiku! Sekėte {{stories}} ir pridėjote {{facts}}. Norėdami pridėti daugiau faktų arba sekti daugiau istorijų, bet kuriuo metu palieskite Mera mygtuką programėlėje. Dabar padarykime, kad patirtis taptų dar labiau jūsų.",
-        "stories_one": "{{count}} istorija",
-        "stories_few": "{{count}} istorijos",
-        "stories_many": "{{count}} istorijos",
-        "stories_other": "{{count}} istorijų",
-        "facts_one": "{{count}} faktas",
-        "facts_few": "{{count}} faktai",
-        "facts_many": "{{count}} fakto",
-        "facts_other": "{{count}} faktų",
-        "continue": "Tęsti"
-      },
       "topics": {
         "line": "Mera stebės šias temas jums",
         "thinking": "Mera ieško temų"

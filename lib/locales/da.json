@@ -768,14 +768,6 @@
         "firstFollow": "Fantastisk, du fulgte din første historie!",
         "secondFollow": "Fantastisk, du fulgte din anden historie!"
       },
-      "recap": {
-        "line": "Fantastisk! Du fulgte {{stories}} og tilføjede {{facts}}. Vil du tilføje flere oplysninger eller følge flere historier, tryk på Mera-knappen hvor som helst i appen. Lad os nu gøre oplevelsen endnu mere din.",
-        "stories_one": "{{count}} historie",
-        "stories_other": "{{count}} historier",
-        "facts_one": "{{count}} oplysning",
-        "facts_other": "{{count}} oplysninger",
-        "continue": "Fortsæt"
-      },
       "topics": {
         "line": "Mera vil holde øje med disse for dig",
         "thinking": "Mera finder emner"

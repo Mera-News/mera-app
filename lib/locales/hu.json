@@ -768,14 +768,6 @@
         "firstFollow": "Szuper, már az első történetet követed!",
         "secondFollow": "Szuper, már a második történetet is követed!"
       },
-      "recap": {
-        "line": "Szuper! {{stories}} követsz, és {{facts}} adtál hozzá. Több tény hozzáadásához vagy új történetek követéséhez koppints az alkalmazás bármely pontján a Mera gombra. Most tegyük még inkább a sajátodévá az élményt.",
-        "stories_one": "{{count}} történet",
-        "stories_other": "{{count}} történet",
-        "facts_one": "{{count}} tény",
-        "facts_other": "{{count}} tény",
-        "continue": "Tovább"
-      },
       "topics": {
         "line": "A Mera ezeket követi helyetted",
         "thinking": "A Mera témákat keres"

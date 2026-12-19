@@ -768,14 +768,6 @@
         "firstFollow": "Hienoa, seuraat ensimmäistä aihettasi!",
         "secondFollow": "Hienoa, seuraat toista juttuasi!"
       },
-      "recap": {
-        "line": "Hienoa! Seuraat {{stories}} ja olet lisännyt {{facts}}. Voit lisätä faktoja tai seurata uusia aiheita napauttamalla Mera-painiketta missä tahansa sovelluksessa. Tehdään nyt kokemuksestasi vielä enemmän omasi.",
-        "stories_one": "{{count}} aihe",
-        "stories_other": "{{count}} juttua",
-        "facts_one": "{{count}} fakta",
-        "facts_other": "{{count}} faktaa",
-        "continue": "Jatka"
-      },
       "topics": {
         "line": "Mera seuraa näitä puolestasi",
         "thinking": "Mera etsii aiheita"

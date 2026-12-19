@@ -768,14 +768,6 @@
         "firstFollow": "Frábært, þú fylgdist með fyrstu frétt þinni!",
         "secondFollow": "Frábært, þú fylgdist með annarri frétt þinni!"
       },
-      "recap": {
-        "line": "Frábært! Þú fylgdist með {{stories}} og bættir við {{facts}}. Til að bæta við fleiri staðreyndum eða fylgjast með fleiri fréttum, ýttu á Mera hnappinn hvar sem er í appinu. Nú gerum við upplifunina enn persónulegri.",
-        "stories_one": "{{count}} frétt",
-        "stories_other": "{{count}} fréttir",
-        "facts_one": "{{count}} staðreynd",
-        "facts_other": "{{count}} staðreyndir",
-        "continue": "Halda áfram"
-      },
       "topics": {
         "line": "Mera mun fylgjast með þessu fyrir þig",
         "thinking": "Mera er að finna efni"

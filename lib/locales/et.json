@@ -768,14 +768,6 @@
         "firstFollow": "Super, jälgisid esimest lugu!",
         "secondFollow": "Super, jälgisid teist lugu!"
       },
-      "recap": {
-        "line": "Super! Jälgid {{stories}} ja oled lisanud {{facts}}. Et lisada rohkem fakte või jälgida rohkem lugusid, puuduta Mera nuppu mis tahes kohas rakenduses. Nüüd teeme su kogemuse veel enda omaks.",
-        "stories_one": "{{count}} lugu",
-        "stories_other": "{{count}} lugu",
-        "facts_one": "{{count}} fakt",
-        "facts_other": "{{count}} fakti",
-        "continue": "Jätka"
-      },
       "topics": {
         "line": "Mera jälgib neid sinu eest",
         "thinking": "Mera otsib teemasid"

@@ -800,16 +800,6 @@
         "firstFollow": "Super, pratiš svoju prvu priču!",
         "secondFollow": "Super, pratiš svoju drugu priču!"
       },
-      "recap": {
-        "line": "Super! Pratiš {{stories}} i dodao si {{facts}}. Za dodavanje više činjenica ili praćenje novih priča dodirni gumb Mera bilo gdje u aplikaciji. Sad ga učinimo još više svojim.",
-        "stories_one": "{{count}} priča",
-        "stories_few": "{{count}} priče",
-        "stories_other": "{{count}} priča",
-        "facts_one": "{{count}} činjenica",
-        "facts_few": "{{count}} činjenice",
-        "facts_other": "{{count}} činjenica",
-        "continue": "Nastavi"
-      },
       "topics": {
         "line": "Mera će ovo pratiti umjesto tebe",
         "thinking": "Mera traži teme"

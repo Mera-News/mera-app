@@ -800,16 +800,6 @@
         "firstFollow": "Lieliski, tu sekoji savam pirmajam stāstam!",
         "secondFollow": "Lieliski, tu sekoji savam otrajam stāstam!"
       },
-      "recap": {
-        "line": "Lieliski! Tu sekoji {{stories}} un pievienoji {{facts}}. Lai pievienotu vairāk faktu vai sekotu vairākiem stāstiem, jebkurā lietotnes vietā pieskaries Mera pogai. Tagad padarīsim tavu pieredzi vēl vairāk tavu.",
-        "stories_zero": "{{count}} stāstu",
-        "stories_one": "{{count}} stāsts",
-        "stories_other": "{{count}} stāsti",
-        "facts_zero": "{{count}} faktu",
-        "facts_one": "{{count}} fakts",
-        "facts_other": "{{count}} fakti",
-        "continue": "Turpināt"
-      },
       "topics": {
         "line": "Mera sekos šīm tēmām tavā vietā",
         "thinking": "Mera meklē tēmas"
