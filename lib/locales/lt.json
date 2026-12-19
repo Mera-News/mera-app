@@ -3601,7 +3601,11 @@
     "tryFree": "Išbandyk Mera AI nemokamai 30 dienų",
     "enable": "Įjungti Mera AI",
     "noPayment": "Mokėjimo duomenų nereikia. Grįš prie nemokamo plano automatiškai.",
-    "profileKept": "Jei nustatei profilį, jis vis dar yra tavo telefone."
+    "profileKept": "Jei nustatei profilį, jis vis dar yra tavo telefone.",
+    "freeTitle": "Nemokama",
+    "freeLine": "Naršykite, antraštės, sekamos istorijos, paieška, išsaugoti straipsniai ir faktų patikrinimai",
+    "aiTitle": "Mera AI prideda",
+    "aiLine": "Jums skirtas srautas, parinktas pagal jūsų profilį, paaiškinimas, kodėl kiekviena istorija jums svarbi, ir pokalbis, kuriame Mera atsako"
   },
   "trial": {
     "used": "Ši paskyra arba telefonas jau turėjo nemokamą bandomąjį laikotarpį.",

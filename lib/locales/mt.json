@@ -3673,7 +3673,11 @@
     "tryFree": "Ipprova Mera AI b'xejn għal 30 jum",
     "enable": "Attiva Mera AI",
     "noPayment": "M'hemm l-ebda dettall ta' ħlas. Terġa' tmur għal B'xejn waħedha.",
-    "profileKept": "Jekk issetjajt profil, għadu fuq it-telefon tiegħek."
+    "profileKept": "Jekk issetjajt profil, għadu fuq it-telefon tiegħek.",
+    "freeTitle": "B'xejn",
+    "freeLine": "Esplorazzjoni, aħbarijiet ewlenin, stejjer li tsegwi, tfittxija, artikli salvati u verifiki tal-fatti",
+    "aiTitle": "Mera AI iżid",
+    "aiLine": "Feed Għalik magħżul skont il-profil tiegħek, nota dwar għaliex kull stejja hija importanti għalik, u chat fejn Mera twieġeb"
   },
   "trial": {
     "used": "Dan il-kont jew it-telefon diġà kellu prova b'xejn.",

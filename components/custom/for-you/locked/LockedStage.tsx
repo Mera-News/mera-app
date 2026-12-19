@@ -16,6 +16,7 @@ import { LockedChat } from './LockedChat';
 
 export const STAGE_W = 390;
 export const STAGE_H = 360;
+const STAGE_SCALE = 0.7;
 
 const abs = (left: number, top: number, width?: number, height?: number): ViewStyle => ({
   position: 'absolute',
@@ -223,10 +224,10 @@ function ForYouScene({ clock, c }: Clock & { c: ThemeColors }) {
   );
 }
 
-/** The whole stage, scaled down on a phone narrower than the canvas. */
+/** The whole stage, scaled down on a phone narrower than the canvas and held to 70% so the plan rows fit. */
 export function LockedStage({ clock, width }: Clock & { width: number }) {
   const c = useColors();
-  const k = Math.min(1, width / STAGE_W);
+  const k = Math.min(1, width / STAGE_W) * STAGE_SCALE;
   return (
     <View
       testID="feed-locked-stage"

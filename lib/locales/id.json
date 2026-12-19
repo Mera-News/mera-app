@@ -3435,7 +3435,11 @@
     "tryFree": "Coba Mera AI gratis selama 30 hari",
     "enable": "Aktifkan Mera AI",
     "noPayment": "Tidak ada detail pembayaran. Kembali ke Gratis dengan sendirinya.",
-    "profileKept": "Jika kamu sudah membuat profil, profil itu tetap ada di ponselmu."
+    "profileKept": "Jika kamu sudah membuat profil, profil itu tetap ada di ponselmu.",
+    "freeTitle": "Gratis",
+    "freeLine": "Jelajahi, judul berita, cerita yang diikuti, pencarian, artikel tersimpan, dan cek fakta",
+    "aiTitle": "Mera AI menambahkan",
+    "aiLine": "Feed Untuk Anda yang dipilih dari profil Anda, catatan tentang alasan setiap cerita penting bagi Anda, dan obrolan tempat Mera menjawab"
   },
   "trial": {
     "used": "Akun atau ponsel ini sudah pernah mendapat uji coba gratis.",

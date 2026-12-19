@@ -3608,7 +3608,11 @@
     "tryFree": "Wypróbuj Mera AI za darmo przez 30 dni",
     "enable": "Włącz Mera AI",
     "noPayment": "Bez danych płatności. Wróci do darmowego planu automatycznie.",
-    "profileKept": "Jeśli skonfigurowano profil, nadal jest na Twoim telefonie."
+    "profileKept": "Jeśli skonfigurowano profil, nadal jest na Twoim telefonie.",
+    "freeTitle": "Darmowy",
+    "freeLine": "Eksploruj, nagłówki, obserwowane tematy, wyszukiwanie, zapisane artykuły i sprawdzanie faktów",
+    "aiTitle": "Mera AI dodaje",
+    "aiLine": "Kanał Dla Ciebie dobrany do Twojego profilu, notatkę o tym, dlaczego każdy temat jest dla Ciebie ważny, oraz czat, w którym Mera odpowiada"
   },
   "trial": {
     "used": "To konto lub telefon już korzystało z bezpłatnego okresu próbnego.",

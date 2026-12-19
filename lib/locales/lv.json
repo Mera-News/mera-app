@@ -3529,7 +3529,11 @@
     "tryFree": "Izmēģini Mera AI bez maksas 30 dienas",
     "enable": "Iespējot Mera AI",
     "noPayment": "Nav maksājuma datu. Automātiski atgriezīsies bezmaksas plānā.",
-    "profileKept": "Ja esi iestatījis profilu, tas joprojām ir tavā tālrunī."
+    "profileKept": "Ja esi iestatījis profilu, tas joprojām ir tavā tālrunī.",
+    "freeTitle": "Bezmaksas",
+    "freeLine": "Izpēte, virsraksti, sekotie stāsti, meklēšana, saglabātie raksti un faktu pārbaudes",
+    "aiTitle": "Mera AI pievieno",
+    "aiLine": "Plūsma \"Tev ieteikts\", kas veidota pēc tava profila, skaidrojums par to, kāpēc katrs stāsts tev ir svarīgs, un tērzēšana, kurā Mera atbild"
   },
   "trial": {
     "used": "Šim kontam vai tālrunim bezmaksas izmēģinājums jau ir bijis.",

@@ -3457,7 +3457,11 @@
     "tryFree": "Probeer Mera KI gratis vir 30 dae",
     "enable": "Aktiveer Mera KI",
     "noPayment": "Geen betaalbesonderhede nie. Gaan outomaties terug na Gratis.",
-    "profileKept": "As jy 'n profiel opgestel het, is dit steeds op jou foon."
+    "profileKept": "As jy 'n profiel opgestel het, is dit steeds op jou foon.",
+    "freeTitle": "Gratis",
+    "freeLine": "Ontdek, hoofnuus, gevolgde stories, soek, gestoorde artikels en feitekontroles",
+    "aiTitle": "Mera AI voeg by",
+    "aiLine": "'n Vir Jou-stroom wat uit jou profiel gekies word, 'n nota oor hoekom elke storie vir jou saakmaak, en 'n klets waar Mera antwoord"
   },
   "trial": {
     "used": "Hierdie rekening of foon het al 'n gratis proef gehad.",

@@ -3457,7 +3457,11 @@
     "tryFree": "Mera AI 30-päevane tasuta prooviperiood",
     "enable": "Lülita Mera AI sisse",
     "noPayment": "Makseandmeid pole vaja. Tasuta pakett taastub automaatselt.",
-    "profileKept": "Kui oled profiili seadistanud, on see endiselt sinu telefonis."
+    "profileKept": "Kui oled profiili seadistanud, on see endiselt sinu telefonis.",
+    "freeTitle": "Tasuta",
+    "freeLine": "Sirvimine, pealkirjad, jälgitavad lood, otsing, salvestatud artiklid ja faktikontrollid",
+    "aiTitle": "Mera AI lisab",
+    "aiLine": "Sinu profiili järgi valitud voog Sinu jaoks, märkused iga loo olulisuse kohta ja vestlus, kus Mera vastab"
   },
   "trial": {
     "used": "Sellel kontol või telefonil on tasuta prooviperiood juba kasutatud.",

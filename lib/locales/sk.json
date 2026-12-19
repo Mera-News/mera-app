@@ -3601,7 +3601,11 @@
     "tryFree": "Vyskúšajte Mera AI zadarmo na 30 dní",
     "enable": "Zapnúť Mera AI",
     "noPayment": "Žiadne platobné údaje. Automaticky sa vráti na plán Zadarmo.",
-    "profileKept": "Ak ste si nastavili profil, stále je v telefóne."
+    "profileKept": "Ak ste si nastavili profil, stále je v telefóne.",
+    "freeTitle": "Zadarmo",
+    "freeLine": "Prehliadanie, hlavné správy, sledované témy, vyhľadávanie, uložené články a overovanie faktov",
+    "aiTitle": "Mera AI pridáva",
+    "aiLine": "Kanál Pre vás vybraný podľa vášho profilu, poznámku o tom, prečo je každá téma pre vás dôležitá, a chat, v ktorom Mera odpovedá"
   },
   "trial": {
     "used": "Tento účet alebo telefón už skúšobnú verziu využil.",

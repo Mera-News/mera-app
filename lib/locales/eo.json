@@ -3457,7 +3457,11 @@
     "tryFree": "Provu Mera AI senpage dum 30 tagoj",
     "enable": "Ŝaltu Mera AI",
     "noPayment": "Neniu pagodetalo. Ĝi revenas al Senpaga aŭtomate.",
-    "profileKept": "Se vi agordis profilon, ĝi ankoraŭ estas en via telefono."
+    "profileKept": "Se vi agordis profilon, ĝi ankoraŭ estas en via telefono.",
+    "freeTitle": "Senpaga",
+    "freeLine": "Esplori, titoloj, sekvataj temoj, serĉado, konservitaj artikoloj kaj faktokontroloj",
+    "aiTitle": "Mera AI aldonas",
+    "aiLine": "Fluo \"Por vi\" elektita laŭ via profilo, noto pri tio kial ĉiu temo gravas por vi, kaj babilejo kie Mera respondas"
   },
   "trial": {
     "used": "Ĉi tiu konto aŭ telefono jam havis senpagan provperiodon.",

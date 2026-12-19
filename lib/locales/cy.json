@@ -3745,7 +3745,11 @@
     "tryFree": "Rhowch gynnig ar Mera AI am ddim am 30 diwrnod",
     "enable": "Galluogi Mera AI",
     "noPayment": "Dim manylion talu. Bydd yn mynd yn ôl i Am ddim yn awtomatig.",
-    "profileKept": "Os ydych wedi sefydlu proffil, mae'n dal ar eich ffôn."
+    "profileKept": "Os ydych wedi sefydlu proffil, mae'n dal ar eich ffôn.",
+    "freeTitle": "Am ddim",
+    "freeLine": "Archwilio, penawdau, straeon rydych chi'n eu dilyn, chwilio, erthyglau wedi'u cadw a gwirio ffeithiau",
+    "aiTitle": "Mae Mera AI yn ychwanegu",
+    "aiLine": "Ffrwd Ar Eich Cyfer wedi'i dewis o'ch proffil, nodyn ynglŷn â pham mae pob stori yn bwysig i chi, a sgwrs lle mae Mera yn ateb"
   },
   "trial": {
     "used": "Mae'r cyfrif neu'r ffôn hwn eisoes wedi cael treial am ddim.",

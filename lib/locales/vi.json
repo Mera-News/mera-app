@@ -3437,7 +3437,11 @@
     "tryFree": "Dùng thử Mera AI miễn phí 30 ngày",
     "enable": "Bật Mera AI",
     "noPayment": "Không cần thông tin thanh toán. Tự động quay lại gói Miễn phí.",
-    "profileKept": "Nếu bạn đã thiết lập hồ sơ, hồ sơ vẫn nằm trên điện thoại của bạn."
+    "profileKept": "Nếu bạn đã thiết lập hồ sơ, hồ sơ vẫn nằm trên điện thoại của bạn.",
+    "freeTitle": "Miễn phí",
+    "freeLine": "Khám phá, tin nổi bật, các câu chuyện đang theo dõi, tìm kiếm, bài báo đã lưu và kiểm chứng thông tin",
+    "aiTitle": "Mera AI thêm",
+    "aiLine": "Nguồn tin Dành cho bạn được chọn theo hồ sơ của bạn, ghi chú cho biết vì sao mỗi câu chuyện quan trọng với bạn, và khung trò chuyện nơi Mera trả lời"
   },
   "trial": {
     "used": "Tài khoản hoặc điện thoại này đã dùng thử miễn phí rồi.",

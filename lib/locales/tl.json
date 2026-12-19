@@ -3457,7 +3457,11 @@
     "tryFree": "Subukan ang Mera AI nang libre sa loob ng 30 araw",
     "enable": "I-enable ang Mera AI",
     "noPayment": "Walang detalye ng bayad. Babalik sa Libre nang kusa.",
-    "profileKept": "Kung nakagawa ka na ng profile, nasa telepono mo pa rin ito."
+    "profileKept": "Kung nakagawa ka na ng profile, nasa telepono mo pa rin ito.",
+    "freeTitle": "Libre",
+    "freeLine": "Pag-explore, mga headline, sinusundang kuwento, paghahanap, naka-save na artikulo at fact check",
+    "aiTitle": "Dagdag sa Mera AI",
+    "aiLine": "Feed na Para Sa Iyo batay sa profile mo, paliwanag kung bakit mahalaga sa iyo ang bawat kuwento, at chat kung saan sumasagot si Mera"
   },
   "trial": {
     "used": "Nagamit na ng account o telepono na ito ang libreng pagsubok.",

@@ -3457,7 +3457,11 @@
     "tryFree": "Provo Mera AI falas për 30 ditë",
     "enable": "Aktivizo Mera AI",
     "noPayment": "Pa të dhëna pagese. Kthehet automatikisht në Falas.",
-    "profileKept": "Nëse ke krijuar një profil, ai është ende në telefonin tënd."
+    "profileKept": "Nëse ke krijuar një profil, ai është ende në telefonin tënd.",
+    "freeTitle": "Falas",
+    "freeLine": "Eksploro, titujt kryesorë, historitë e ndjekura, kërkimi, artikujt e ruajtur dhe verifikimet e fakteve",
+    "aiTitle": "Mera AI shton",
+    "aiLine": "Një rrjedhë \"Për ju\" e zgjedhur sipas profilit tuaj, një shënim për arsyen pse secila histori ju intereson, dhe një bisedë ku Mera përgjigjet"
   },
   "trial": {
     "used": "Kjo llogari ose telefon ka përdorur tashmë një provë falas.",

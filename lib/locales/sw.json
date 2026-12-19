@@ -3457,7 +3457,11 @@
     "tryFree": "Jaribu Mera AI bure kwa siku 30",
     "enable": "Washa Mera AI",
     "noPayment": "Hakuna maelezo ya malipo. Hurejea kwenye mpango wa Bure kiotomatiki.",
-    "profileKept": "Ukishaweka wasifu, bado upo kwenye simu yako."
+    "profileKept": "Ukishaweka wasifu, bado upo kwenye simu yako.",
+    "freeTitle": "Bure",
+    "freeLine": "Gundua, vichwa vya habari, habari unazofuata, utafutaji, makala zilizohifadhiwa na ukaguzi wa ukweli",
+    "aiTitle": "Mera AI inaongeza",
+    "aiLine": "Mpasho wa Kwa Ajili Yako uliochaguliwa kutoka wasifu wako, maelezo ya kwa nini kila habari ni muhimu kwako, na mazungumzo ambapo Mera hujibu"
   },
   "trial": {
     "used": "Akaunti au simu hii tayari ilitumia jaribio la bure.",

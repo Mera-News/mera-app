@@ -73,7 +73,7 @@ describe('locked timeline', () => {
 
   it('is invisible at the loop seam for every scene track, and wraps negative and long times', () => {
     // The checks and the toggle stay "on" until their card or bubble is gone, so they are exempt.
-    const exempt = (id: string) => id.startsWith('chk') || id === 'knob' || id === 'knobOn' || id === 'dot' || id === 'cdots' || id === 'chev';
+    const exempt = (id: string) => id.startsWith('chk') || id === 'knob' || id === 'knobOn' || id === 'dot' || id === 'cdots';
     for (const [id, track] of Object.entries(TRACKS)) {
       if (exempt(id)) continue;
       expect(poseAt(track, LOOP_MS - 0.001).o).toBeCloseTo(poseAt(track, 0).o, 6);
@@ -83,7 +83,7 @@ describe('locked timeline', () => {
   });
 
   it('keeps the fast pulses on a period that divides the loop, so they never jump at the seam', () => {
-    for (const id of ['dot', 'cdots', 'chev'] as const) {
+    for (const id of ['dot', 'cdots'] as const) {
       const period = TRACKS[id].period;
       expect(period).toBeDefined();
       const cycles = LOOP_MS / (period as number);

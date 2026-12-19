@@ -3,7 +3,7 @@
 // `poseAt(track, clock - delay)` inside its animated style. Every percentage below is the canvas's own
 // keyframe stop, so the canvas stays the visual spec.
 //
-// The fast pulses (globe dots, typing dots, chevrons) use a period that divides LOOP_MS exactly, so
+// The fast pulses (globe dots, typing dots) use a period that divides LOOP_MS exactly, so
 // the loop wrap never makes them jump (the canvas ran them on 1.2 s, 1 s and 1.8 s clocks).
 //
 // Every function here is a worklet: it runs on the UI thread inside `useAnimatedStyle`.
@@ -114,16 +114,6 @@ export const TRACKS = {
   // Fast pulses: one cycle per `period`.
   dot: track('inOut', [[0, { s: 0.6, o: 0.5 }], [50, { s: 1.5, o: 1 }], [100, { s: 0.6, o: 0.5 }]], LOOP_MS / 33),
   cdots: track('inOut', [[0, { o: 0.3, y: 0 }], [50, { o: 1, y: -3 }], [100, { o: 0.3, y: 0 }]], LOOP_MS / 40),
-  chev: track(
-    'inOut',
-    [
-      [0, { o: 0.15, x: 0 }],
-      [30, { o: 1, x: 3 }],
-      [60, { o: 0.15, x: 1.71 }],
-      [100, { o: 0.15, x: 0 }],
-    ],
-    LOOP_MS / 22,
-  ),
 } as const satisfies Record<string, Track>;
 
 export type TrackId = keyof typeof TRACKS;

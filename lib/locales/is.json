@@ -3457,7 +3457,11 @@
     "tryFree": "Prófaðu Mera AI ókeypis í 30 daga",
     "enable": "Virkja Mera AI",
     "noPayment": "Engar greiðsluupplýsingar. Fer sjálfkrafa aftur í ókeypis útgáfu.",
-    "profileKept": "Ef þú hefur sett upp prófíl er hann enn í símanum þínum."
+    "profileKept": "Ef þú hefur sett upp prófíl er hann enn í símanum þínum.",
+    "freeTitle": "Ókeypis",
+    "freeLine": "Skoða fréttir, fyrirsagnir, fylgdar fréttir, leit, vistaðar greinar og staðreyndaathuganir",
+    "aiTitle": "Mera AI bætir við",
+    "aiLine": "Straumur For You sem er valinn út frá prófílnum þínum, skýring á því hvers vegna hver frétt skiptir þig máli, og spjall þar sem Mera svarar"
   },
   "trial": {
     "used": "Þessi aðgangur eða sími hefur þegar nýtt ókeypis prufutímabilið.",

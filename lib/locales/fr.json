@@ -3471,7 +3471,11 @@
     "tryFree": "Essayez Mera AI gratuitement pendant 30 jours",
     "enable": "Activer Mera AI",
     "noPayment": "Aucun paiement demandé. Repassez automatiquement en Gratuit.",
-    "profileKept": "Si vous avez créé un profil, il reste sur votre téléphone."
+    "profileKept": "Si vous avez créé un profil, il reste sur votre téléphone.",
+    "freeTitle": "Gratuit",
+    "freeLine": "Explorer, titres, sujets suivis, recherche, articles enregistrés et vérifications des faits",
+    "aiTitle": "Mera AI ajoute",
+    "aiLine": "Un fil Pour vous choisi selon votre profil, une note sur l'intérêt de chaque sujet pour vous, et un chat où Mera répond"
   },
   "trial": {
     "used": "Ce compte ou ce téléphone a déjà eu un essai gratuit.",

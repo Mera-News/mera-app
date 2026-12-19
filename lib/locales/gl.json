@@ -3529,7 +3529,11 @@
     "tryFree": "Proba Mera AI gratis durante 30 días",
     "enable": "Activar Mera AI",
     "noPayment": "Sen datos de pago. Volve a Gratuíto de forma automática.",
-    "profileKept": "Se configuraches un perfil, segue no teu teléfono."
+    "profileKept": "Se configuraches un perfil, segue no teu teléfono.",
+    "freeTitle": "Gratuíto",
+    "freeLine": "Explorar, titulares, historias seguidas, buscar, artigos gardados e comprobacións de feitos",
+    "aiTitle": "Mera AI engade",
+    "aiLine": "Unha fonte Para ti escollida a partir do teu perfil, unha nota sobre por que cada noticia che importa e un chat onde Mera responde"
   },
   "trial": {
     "used": "Esta conta ou teléfono xa tiña unha proba gratuíta.",

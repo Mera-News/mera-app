@@ -3462,7 +3462,11 @@
     "tryFree": "Mera AI'ı 30 gün ücretsiz dene",
     "enable": "Mera AI'ı etkinleştir",
     "noPayment": "Ödeme bilgisi yok. Kendiliğinden Ücretsiz plana döner.",
-    "profileKept": "Bir profil oluşturduysan o hâlâ telefonunda."
+    "profileKept": "Bir profil oluşturduysan o hâlâ telefonunda.",
+    "freeTitle": "Ücretsiz",
+    "freeLine": "Keşfet, manşetler, takip edilen haberler, arama, kaydedilen makaleler ve doğruluk kontrolleri",
+    "aiTitle": "Mera AI şunları ekler",
+    "aiLine": "Profilinize göre seçilmiş bir Sana Özel akışı, her haberin sizin için neden önemli olduğuna dair bir not ve Mera'nın yanıt verdiği bir sohbet"
   },
   "trial": {
     "used": "Bu hesap veya telefon daha önce ücretsiz deneme kullanmış.",

@@ -3461,7 +3461,11 @@
     "tryFree": "Try Mera AI free for 30 days",
     "enable": "Enable Mera AI",
     "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "profileKept": "If you've set up a profile, it's still on your phone.",
+    "freeTitle": "Free",
+    "freeLine": "Explore, headlines, followed stories, search, saved articles and fact checks",
+    "aiTitle": "Mera AI adds",
+    "aiLine": "A For You feed picked from your profile, a note on why each story matters to you, and a chat where Mera answers"
   },
   "trial": {
     "used": "This account or phone already had a free trial.",

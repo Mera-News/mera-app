@@ -26,7 +26,6 @@ import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/
 import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
 
-import { ChevronStrip } from './ChevronStrip';
 import { Fx } from './Fx';
 import { LockedStage } from './LockedStage';
 import { CAPTIONS, LOOP_MS, STILL_MS } from './locked-timeline';
@@ -87,7 +86,7 @@ export default function LockedForYou() {
   return (
     <View testID="feed-locked" style={{ flex: 1, paddingTop: insets.top + 8 }}>
       <ScrollView
-        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingBottom: 12 }}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingBottom: clearance + 12 }}
         showsVerticalScrollIndicator={false}
       >
         <LockedStage clock={clock} width={width} />
@@ -133,13 +132,24 @@ export default function LockedForYou() {
             </Text>
           ) : null}
         </View>
-        <Text style={{ marginHorizontal: 28, marginTop: 10, textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
+        <View testID="feed-locked-plans" style={{ paddingHorizontal: 28, paddingTop: 18, gap: 12 }}>
+          <PlanRow title={t('meraAiLock.freeTitle')} line={t('meraAiLock.freeLine')} />
+          <PlanRow title={t('meraAiLock.aiTitle')} line={t('meraAiLock.aiLine')} />
+        </View>
+        <Text style={{ marginHorizontal: 28, marginTop: 14, textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
           {t('meraAiLock.profileKept')}
         </Text>
       </ScrollView>
-      <View style={{ paddingBottom: clearance + 12 }}>
-        <ChevronStrip clock={clock} />
-      </View>
+    </View>
+  );
+}
+
+function PlanRow({ title, line }: { title: string; line: string }) {
+  const colors = useColors();
+  return (
+    <View style={{ gap: 2 }}>
+      <Text style={{ fontSize: 15, lineHeight: 22, fontWeight: '600', color: colors.ink }}>{title}</Text>
+      <Text style={{ fontSize: 14, lineHeight: 21, color: colors.ink2 }}>{line}</Text>
     </View>
   );
 }

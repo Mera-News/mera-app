@@ -3385,7 +3385,11 @@
     "tryFree": "Cuba Mera AI percuma selama 30 hari",
     "enable": "Aktifkan Mera AI",
     "noPayment": "Tiada butiran bayaran. Kembali ke Percuma secara automatik.",
-    "profileKept": "Jika anda sudah sediakan profil, ia masih ada di telefon anda."
+    "profileKept": "Jika anda sudah sediakan profil, ia masih ada di telefon anda.",
+    "freeTitle": "Percuma",
+    "freeLine": "Terokai, tajuk utama, cerita yang diikuti, carian, artikel tersimpan dan semakan fakta",
+    "aiTitle": "Mera AI menambah",
+    "aiLine": "Suapan Untuk Anda dipilih daripada profil anda, nota tentang sebab setiap berita penting untuk anda, dan sembang tempat Mera menjawab"
   },
   "trial": {
     "used": "Akaun atau telefon ini sudah pernah dapat percubaan percuma.",

@@ -3460,7 +3460,11 @@
     "tryFree": "Mera AI 30 Tage kostenlos testen",
     "enable": "Mera AI aktivieren",
     "noPayment": "Keine Zahlungsdaten. Wechselt automatisch zurück zu Kostenlos.",
-    "profileKept": "Wenn du ein Profil eingerichtet hast, ist es weiterhin auf deinem Handy."
+    "profileKept": "Wenn du ein Profil eingerichtet hast, ist es weiterhin auf deinem Handy.",
+    "freeTitle": "Kostenlos",
+    "freeLine": "Entdecken, Schlagzeilen, gefolgte Geschichten, Suche, gespeicherte Artikel und Faktenchecks",
+    "aiTitle": "Mera AI ergänzt",
+    "aiLine": "Ein Für-dich-Feed, der auf Basis deines Profils zusammengestellt wird, eine Notiz dazu, warum jede Geschichte für dich wichtig ist, und ein Chat, in dem Mera antwortet"
   },
   "trial": {
     "used": "Für dieses Konto oder Handy wurde bereits eine kostenlose Testphase genutzt.",

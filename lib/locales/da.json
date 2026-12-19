@@ -3457,7 +3457,11 @@
     "tryFree": "Prøv Mera AI gratis i 30 dage",
     "enable": "Aktivér Mera AI",
     "noPayment": "Ingen betalingsoplysninger. Går automatisk tilbage til Gratis.",
-    "profileKept": "Hvis du har oprettet en profil, ligger den stadig på din telefon."
+    "profileKept": "Hvis du har oprettet en profil, ligger den stadig på din telefon.",
+    "freeTitle": "Gratis",
+    "freeLine": "Udforsk, overskrifter, fulgte historier, søgning, gemte artikler og faktatjek",
+    "aiTitle": "Mera AI tilføjer",
+    "aiLine": "Et feed til dig, udvalgt ud fra din profil, en note om hvorfor hver historie er vigtig for dig, og en chat hvor Mera svarer"
   },
   "trial": {
     "used": "Denne konto eller telefon har allerede haft en gratis prøveperiode.",

@@ -3460,7 +3460,11 @@
     "tryFree": "Probeer Mera AI 30 dagen gratis",
     "enable": "Mera AI inschakelen",
     "noPayment": "Geen betaalgegevens. Gaat vanzelf terug naar Gratis.",
-    "profileKept": "Als je een profiel hebt ingesteld, staat het nog op je telefoon."
+    "profileKept": "Als je een profiel hebt ingesteld, staat het nog op je telefoon.",
+    "freeTitle": "Gratis",
+    "freeLine": "Verkennen, koppen, gevolgde verhalen, zoeken, bewaarde artikelen en feitencontroles",
+    "aiTitle": "Mera AI voegt toe",
+    "aiLine": "Een Voor jou-feed op basis van je profiel, een korte uitleg waarom elk verhaal voor jou belangrijk is, en een chat waarin Mera antwoordt"
   },
   "trial": {
     "used": "Dit account of deze telefoon heeft al een gratis proefperiode gehad.",

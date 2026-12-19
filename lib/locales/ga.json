@@ -3673,7 +3673,11 @@
     "tryFree": "Bain triail saor as Mera AI ar feadh 30 lá",
     "enable": "Cumasaigh Mera AI",
     "noPayment": "Gan sonraí íocaíochta. Téann sé ar ais go Saor in aisce leis féin.",
-    "profileKept": "Má shocraigh tú próifíl, tá sé fós ar do fhón."
+    "profileKept": "Má shocraigh tú próifíl, tá sé fós ar do fhón.",
+    "freeTitle": "Saor in aisce",
+    "freeLine": "Taiscéalaigh, príomhscéalta, scéalta a leanann tú, cuardach, airteagail shábháilte agus seiceálacha fíricí",
+    "aiTitle": "Cuireann Mera AI leis",
+    "aiLine": "Fotha Do Thusa roghnaithe ó do phróifíl, nóta faoi cén fáth a bhfuil tábhacht ag baint le gach scéal duit, agus comhrá ina bhfreagraíonn Mera"
   },
   "trial": {
     "used": "Bhain an cuntas nó an fón seo triail saor amach cheana.",
