@@ -87,11 +87,23 @@ describe('onboarding news groups', () => {
         expect(byKey['follow:a'].storyId).toBe('a');
         expect(byKey['follow:c'].status).toBe('empty');
         const story = { id: 'd', label: 'D', topicId: 't9', memberIds: [], createdAt: NOW - 5_000 };
-        const status = (syncedFrom: number | null) =>
-            buildOnboardingNewsGroups(base({ stories: [story], syncedFrom }))[0].status;
+        const status = (syncedFrom: number | null, checkedAt: number | null = NOW - 1_000) =>
+            buildOnboardingNewsGroups(base({ stories: [{ ...story, checkedAt }], syncedFrom }))[0].status;
         expect(status(null)).toBe('loading');
         expect(status(NOW - 6_000)).toBe('loading'); // started before the follow
-        expect(status(NOW - 4_000)).toBe('empty'); // a sync after the follow found nothing
+        expect(status(NOW - 4_000)).toBe('empty'); // a sync after the follow, reconciled, found nothing
+        // The sync finished but its reconcile (fire and forget) has not grown the story yet.
+        expect(status(NOW - 4_000, null)).toBe('loading');
+        expect(status(NOW - 4_000, NOW - 4_500)).toBe('loading'); // checked by an earlier sync's reconcile
+    });
+
+    it('follow: a row the story already holds (member id) shows although it never stored the story topic id', () => {
+        // Coverage already on the phone when a story is followed never gains the new topic id.
+        const held = row({ matchedTopics: [] });
+        const story = { id: 'm', label: 'M', topicId: 't9', memberIds: [held.articleId], createdAt: NOW - 5_000 };
+        const g = buildOnboardingNewsGroups(base({ stories: [story], suggestions: [held], syncedFrom: NOW - 4_000 }))[0];
+        expect(g.status).toBe('ready');
+        expect(g.cards).toHaveLength(1);
     });
 
     describe('fact', () => {

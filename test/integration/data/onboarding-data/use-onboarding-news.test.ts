@@ -5,6 +5,7 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { __resetWorldTopicsSupport } from '@/lib/article-service';
 import { addFact } from '@/lib/database/services/fact-service';
+import { stampChecked } from '@/lib/database/services/tracked-story-service';
 import { followOnboardingStory, saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { __resetOnboardingBackgroundForTests } from '@/lib/onboarding-data/background';
 import { useOnboardingNews } from '@/lib/onboarding-data/use-onboarding-news';
@@ -101,8 +102,16 @@ it('a follow with no news keeps looking until a sync that started after it has f
     await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': null }, taskLastRun: { 'feed-sync': Date.now() } }));
     expect(follow()?.status).toBe('loading');
 
-    // The follow's own sync finishes with nothing: nothing yet.
-    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': Date.now() + 1 } }));
-    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': null }, taskLastRun: { 'feed-sync': Date.now() + 2 } }));
+    // The follow's own sync finishes, but its reconcile (fire and forget) has not grown the story yet.
+    const started = Date.now();
+    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': started } }));
+    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': null }, taskLastRun: { 'feed-sync': started + 2 } }));
+    expect(follow()?.status).toBe('loading');
+
+    // The reconcile checked the story and found nothing: nothing yet.
+    await act(async () => {
+        while (Date.now() <= started) await new Promise((r) => setTimeout(r, 2));
+        await stampChecked(follow()!.storyId!);
+    });
     await waitFor(() => expect(follow()?.status).toBe('empty'));
 });
