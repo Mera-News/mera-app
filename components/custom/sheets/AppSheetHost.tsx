@@ -1,6 +1,7 @@
 // The app's sheets, drawn once from the logged-in layout (sheet-store says which). Each is an onboarding
 // step in a StepSheet: Add a fact (FactsStep), Follow a story (FollowStep with today's hottest stories)
-// Follow this story from an article, and a Trending now story (previewed with Cancel and Done). The store is cleared once the sheet has gone, never on close,
+// Follow this story from an article, and a Trending now story (previewed with Cancel and Done; a close
+// without Done is its Cancel, through dismissAppSheet). The store is cleared once the sheet has gone, never on close,
 // so a reopen waits for the Modal to leave. The article sheet's "Something else?" turns it into Follow a
 // story, in the same sheet.
 import React, { useState } from 'react';
@@ -13,7 +14,7 @@ import type { OnboardingCounts } from '@/components/custom/onboarding/flow/onboa
 
 import FollowArticleSheet from './FollowArticleSheet';
 import FollowTrendingSheet from './FollowTrendingSheet';
-import { clearAppSheet, closeAppSheet, useAppSheet, type AppSheet } from './sheet-store';
+import { clearAppSheet, closeAppSheet, dismissAppSheet, useAppSheet, type AppSheet } from './sheet-store';
 import StepSheet from './StepSheet';
 
 export default function AppSheetHost() {
@@ -37,7 +38,7 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
                 ? 'sheet-follow-trending'
                 : 'sheet-follow-article';
     return (
-        <StepSheet visible={visible} onClose={closeAppSheet} onClosed={clearAppSheet} testID={testID}>
+        <StepSheet visible={visible} onClose={dismissAppSheet} onClosed={clearAppSheet} testID={testID}>
             {(round) =>
                 !counts ? null : sheet.kind === 'fact' ? (
                     <FactsStep key={round} host="sheet" nth={1} counts={counts} onDone={closeAppSheet} />

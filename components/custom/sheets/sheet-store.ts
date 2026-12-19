@@ -32,7 +32,33 @@ export function closeAppSheet(): void {
     if (useAppSheet.getState().sheet) useAppSheet.setState({ closing: true });
 }
 
+// Module state, not the store: both belong to the sheet now showing and leave with it.
+let onDismiss: (() => void) | null = null;
+let afterClosed: (() => void) | null = null;
+
+/** A sheet whose close without Done must undo something (Follow a trending story) sets its handler while
+ *  mounted; null clears it. */
+export function setAppSheetDismiss(handler: (() => void) | null): void {
+    onDismiss = handler;
+}
+
+/** A close the reader did not confirm (scrim, Back, a swipe): the sheet's own handler when it set one. */
+export function dismissAppSheet(): void {
+    if (onDismiss) onDismiss();
+    else closeAppSheet();
+}
+
+/** Close, then run `after` once the sheet has gone: a toast raised under an Android Modal goes unseen. */
+export function closeAppSheetThen(after: () => void): void {
+    if (!useAppSheet.getState().sheet) return after();
+    afterClosed = after;
+    closeAppSheet();
+}
+
 /** The sheet is fully gone: the slot is free. */
 export function clearAppSheet(): void {
+    const after = afterClosed;
+    afterClosed = null;
     useAppSheet.setState({ sheet: null, closing: false });
+    after?.();
 }

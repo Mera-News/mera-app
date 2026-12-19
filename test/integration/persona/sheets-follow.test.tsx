@@ -8,7 +8,7 @@
 // follow; ••• on a followed story offers "Follow another angle".
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react-native';
 
 import { feedbackSubjectFromSuggestion, type FeedbackSubject } from '@/components/custom/cards/feedback-subject';
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
@@ -313,6 +313,66 @@ describe('Follow a trending story', () => {
         await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
         expect(error).toHaveBeenCalledTimes(1);
         error.mockRestore();
+    });
+
+    it('shows no "Following" and asks for no story until the save lands, then the story’s news', async () => {
+        let resolve!: (v: 'followed') => void;
+        mockFollow.mockImplementationOnce(() => new Promise((r) => (resolve = r)));
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await act(() => new Promise((r) => setTimeout(r, 50)));
+        expect(screen.queryByText('Following ECB rate decision')).toBeNull();
+        expect(mockStoryId).not.toHaveBeenCalled();
+        await act(async () => resolve('followed'));
+        expect(await screen.findByText('Following ECB rate decision')).toBeTruthy();
+        await waitFor(() => expect(mockStoryId).toHaveBeenCalledWith('ECB rate decision'));
+    });
+
+    it('closing by the scrim after the save is a Cancel: the story is unfollowed', async () => {
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await screen.findByTestId('sheet-follow-trending-done');
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-scrim', { includeHiddenElements: true })));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        expect(mockUnfollow).toHaveBeenCalledWith('ECB rate decision');
+    });
+
+    it('closing while the save runs undoes the late follow and leaves a later sheet open', async () => {
+        let resolve!: (v: 'followed') => void;
+        mockFollow.mockImplementationOnce(() => new Promise((r) => (resolve = r)));
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-scrim', { includeHiddenElements: true })));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        await openSheet(openFollowSheet);
+        await act(async () => resolve('followed'));
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('ECB rate decision'));
+        expect(useAppSheet.getState()).toEqual({ sheet: { kind: 'follow' }, closing: false });
+    });
+
+    it('a save that fails after the sheet was closed toasts nothing and closes no later sheet', async () => {
+        const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
+        let resolve!: (v: 'skipped') => void;
+        mockFollow.mockImplementationOnce(() => new Promise((r) => (resolve = r)) as never);
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-scrim', { includeHiddenElements: true })));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        await openSheet(openFollowSheet);
+        await act(async () => resolve('skipped'));
+        await act(() => new Promise((r) => setTimeout(r, 50)));
+        expect(useAppSheet.getState()).toEqual({ sheet: { kind: 'follow' }, closing: false });
+        expect(error).not.toHaveBeenCalled();
+        expect(mockUnfollow).not.toHaveBeenCalled();
+        error.mockRestore();
+    });
+
+    it('Cancel carries no back chevron: it closes the sheet', async () => {
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        const cancel = await screen.findByTestId('sheet-follow-trending-cancel');
+        // The chevron is an icon-font glyph: a second (hidden) Text in the button.
+        expect(within(cancel).queryAllByText(/.+/, { includeHiddenElements: true })).toHaveLength(1);
     });
 
     it('a follow that could not be saved toasts and closes with nothing left', async () => {

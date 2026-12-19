@@ -10,6 +10,8 @@ export type ContinueAction = {
     label?: string;
     /** The app's sheets only: the footer's other button is Cancel (one step back) instead of Add another. */
     onCancel?: () => void;
+    /** Cancel closes the sheet rather than stepping back, so it carries no back chevron. */
+    cancelCloses?: boolean;
 };
 
 export type ContinueRegistry = { set: (action: ContinueAction | null) => void };
@@ -29,13 +31,19 @@ export function useContinue(action: ContinueAction | null): void {
     const enabled = action?.enabled ?? false;
     const label = action?.label;
     const cancels = !!action?.onCancel;
+    const cancelCloses = action?.cancelCloses;
     useEffect(() => {
         if (!registry) return undefined;
         registry.set(
             has
-                ? { enabled, label, onPress: () => press.current?.(), ...(cancels ? { onCancel: () => cancel.current?.() } : {}) }
+                ? {
+                      enabled,
+                      label,
+                      onPress: () => press.current?.(),
+                      ...(cancels ? { onCancel: () => cancel.current?.(), cancelCloses } : {}),
+                  }
                 : null,
         );
         return () => registry.set(null);
-    }, [registry, has, enabled, label, cancels]);
+    }, [registry, has, enabled, label, cancels, cancelCloses]);
 }

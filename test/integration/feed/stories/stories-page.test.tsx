@@ -1,6 +1,6 @@
 // The Stories page at its seam: the real screen, hook, follow writer and tracked-story service on the
-// in-memory database. Faked: today's hottest stories (useAppHotTopics, the Follow sheet's source), the
-// sheet opener, the scheduler's trigger (no feed sync runs) and the toast host (observed). Covers
+// in-memory database, with the real app sheet host and follow-trending sheet. Faked: today's hottest stories
+// (useAppHotTopics, the Follow sheet's source), the Follow a story opener, the scheduler's trigger (no feed sync runs) and the toast host (observed). Covers
 // "+ Follow a story", the empty page at natural height, Trending rows minus what is followed, a tap
 // that opens the follow preview sheet (Done keeps the story, Cancel leaves none) and a failed follow.
 import React from 'react';

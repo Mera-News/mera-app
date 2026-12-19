@@ -2,7 +2,8 @@
 // pick is saved, exactly as on the onboarding page; here that registration becomes the footer: "Add
 // another" gives a fresh step (the saved pick stays) and "Done" runs the step's own action, which ends
 // in its onDone, which closes the sheet. So the sheet's buttons follow the step's own gating. A step that
-// registers `onCancel` (the follow sheets) gets "Cancel" with a back chevron there instead: one step back.
+// registers `onCancel` (the follow sheets) gets "Cancel" with a back chevron there instead: one step back
+// (no chevron when `cancelCloses`: the trending sheet's Cancel closes it).
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,7 +33,7 @@ export default function StepSheet({
     const footer = ready ? (
         <>
             {action.onCancel ? (
-                <SheetButton kind="ghost" icon="back" label={t('common.cancel')} onPress={() => action.onCancel?.()} testID={`${testID}-cancel`} />
+                <SheetButton kind="ghost" icon={action.cancelCloses ? undefined : 'back'} label={t('common.cancel')} onPress={() => action.onCancel?.()} testID={`${testID}-cancel`} />
             ) : (
             <SheetButton
                 kind="ghost"
