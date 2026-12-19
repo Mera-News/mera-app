@@ -832,7 +832,9 @@
         "cantFind": "Ní fheiceann tú foilseachán a léann tú? Cuirtear cinn nua leis an am ar fad, agus is féidir leat ceann a iarraidh san aip.",
         "pickA11y": "Cuir {{name}} le do fhoinsí",
         "unpickA11y": "Bain {{name}} de do fhoinsí",
-        "placeholder": "foilseachán"
+        "placeholder": "foilseachán",
+        "fewFrom": "Cúpla ceann ó {{country}}",
+        "searchAll": "Scríobh ainm chun cuardach a dhéanamh ar gach foilseachán a léann Mera News."
       },
       "notify": {
         "sentence": "Cuir i gcuimhne dom mo nuacht a léamh ag",

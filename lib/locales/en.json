@@ -740,7 +740,9 @@
         "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
         "pickA11y": "Add {{name}} to your sources",
         "unpickA11y": "Remove {{name}} from your sources",
-        "placeholder": "a publication"
+        "placeholder": "a publication",
+        "fewFrom": "A few from {{country}}",
+        "searchAll": "Type a name to search every publication Mera News reads."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",

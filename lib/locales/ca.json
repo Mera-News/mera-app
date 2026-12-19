@@ -768,7 +768,9 @@
         "cantFind": "No trobes una publicació que llegeixes? Se n'afegeixen de noves constantment, i en pots demanar una a l'app.",
         "pickA11y": "Afegeix {{name}} a les teves fonts",
         "unpickA11y": "Treu {{name}} de les teves fonts",
-        "placeholder": "una publicació"
+        "placeholder": "una publicació",
+        "fewFrom": "Algunes de {{country}}",
+        "searchAll": "Escriu un nom per cercar entre totes les publicacions que llegeix Mera News."
       },
       "notify": {
         "sentence": "Recorda'm que em posi al dia de les notícies a les",

@@ -368,7 +368,9 @@
         "cantFind": "找不到你读过的媒体？我们会不断添加新媒体，你也可以在应用中请求添加。",
         "pickA11y": "将{{name}}添加到你的来源",
         "unpickA11y": "将{{name}}从你的来源中移除",
-        "placeholder": "某家媒体"
+        "placeholder": "某家媒体",
+        "fewFrom": "来自{{country}}的几家",
+        "searchAll": "输入名称，搜索梅拉新闻所有的信息来源。"
       },
       "notify": {
         "sentence": "提醒我在这些时间查看新闻",

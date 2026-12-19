@@ -704,7 +704,9 @@
         "cantFind": "Tidak jumpa penerbitan yang anda baca? Yang baharu sentiasa ditambah, dan anda boleh minta satu dalam aplikasi.",
         "pickA11y": "Tambah {{name}} ke sumber anda",
         "unpickA11y": "Buang {{name}} daripada sumber anda",
-        "placeholder": "penerbitan"
+        "placeholder": "penerbitan",
+        "fewFrom": "Beberapa dari {{country}}",
+        "searchAll": "Taip nama untuk mencari setiap penerbitan yang dibaca Mera News."
       },
       "notify": {
         "sentence": "Ingatkan saya untuk mengikuti berita saya pada",

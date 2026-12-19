@@ -800,7 +800,9 @@
         "cantFind": "Nenacházíte zdroj, který čtete? Nové přibývají pořád a můžete si ho v aplikaci vyžádat.",
         "pickA11y": "Přidat {{name}} mezi své zdroje",
         "unpickA11y": "Odebrat {{name}} ze svých zdrojů",
-        "placeholder": "zdroj"
+        "placeholder": "zdroj",
+        "fewFrom": "Několik zdrojů: {{country}}",
+        "searchAll": "Napište název a vyhledejte mezi všemi médii, která Mera News čte."
       },
       "notify": {
         "sentence": "Připomeň mi, ať si přečtu zprávy v",

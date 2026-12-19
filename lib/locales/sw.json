@@ -736,7 +736,9 @@
         "cantFind": "Huoni chapisho unalosoma? Mapya huongezwa kila wakati, na unaweza kuomba moja kwenye programu.",
         "pickA11y": "Ongeza {{name}} kwenye vyanzo vyako",
         "unpickA11y": "Ondoa {{name}} kwenye vyanzo vyako",
-        "placeholder": "chapisho"
+        "placeholder": "chapisho",
+        "fewFrom": "Chache kutoka {{country}}",
+        "searchAll": "Andika jina ili utafute kila chapisho ambalo Mera News linasoma."
       },
       "notify": {
         "sentence": "Nikumbushe kusoma habari zangu saa",

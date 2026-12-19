@@ -10,10 +10,12 @@ import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import SourcesList, { type SourceItem } from '@/components/custom/publication-preferences/SourcesList';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
+import { countryInSentence } from '../flow/country-name';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import { useKeyboardUp } from '../flow/use-keyboard-up';
@@ -25,6 +27,7 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
+  const language = useAppLanguage();
   useContinue({ enabled: counts.sources > 0, onPress: onDone });
   const { outlets, loading: outletsLoading } = useOutlets(counts.country ?? '');
   const [typed, setTyped] = useState('');
@@ -36,6 +39,9 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
     Keyboard.dismiss();
     setDismissed(true);
   });
+
+  // The starter list is a few outlets, so say so, or it reads as every publication Mera has.
+  const country = counts.country ? countryInSentence(counts.country, language) : '';
 
   const items: SourceItem[] = outlets.map((o) => ({
     kind: 'publisher',
@@ -70,10 +76,17 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
           testID="onboarding-mastheads-loading"
         />
       ) : (
-        <SourcesList query={searchOpen ? typed : ''} items={items} host="onboarding" />
+        <>
+          {!searchOpen && country && items.length > 0 ? (
+            <Text style={[styles.heading, { color: colors.ink3 }, dir.text]}>
+              {t('onboarding.v2.sources.fewFrom', { country })}
+            </Text>
+          ) : null}
+          <SourcesList query={searchOpen ? typed : ''} items={items} host="onboarding" />
+        </>
       )}
       <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>
-        {t('onboarding.v2.sources.cantFind')}
+        {t(searchOpen ? 'onboarding.v2.sources.cantFind' : 'onboarding.v2.sources.searchAll')}
       </Text>
     </View>
   );
@@ -81,5 +94,6 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
 
 const styles = StyleSheet.create({
   root: { gap: 18 },
+  heading: { fontSize: 13, lineHeight: 19, fontWeight: '600' },
   faint: { fontSize: 14, lineHeight: 21 },
 });

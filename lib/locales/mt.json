@@ -832,7 +832,9 @@
         "cantFind": "Ma tistax issib pubblikazzjoni li taqra? Ġodda jiżdiedu kontinwament, u tista' titlobha fl-app.",
         "pickA11y": "Żid lil {{name}} fis-sorsi tiegħek",
         "unpickA11y": "Neħħi lil {{name}} mis-sorsi tiegħek",
-        "placeholder": "pubblikazzjoni"
+        "placeholder": "pubblikazzjoni",
+        "fewFrom": "Ftit minn {{country}}",
+        "searchAll": "Ikteb isem biex tfittex fost il-pubblikazzjonijiet kollha li Mera News taqra."
       },
       "notify": {
         "sentence": "Ftakar-li biex naqra l-aħbarijiet tiegħi fi",

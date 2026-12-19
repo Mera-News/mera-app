@@ -768,7 +768,9 @@
         "cantFind": "Ne nalaziš izvor koji čitaš? Novi se stalno dodaju, a u aplikaciji možeš zatražiti jedan.",
         "pickA11y": "Dodaj {{name}} među svoje izvore",
         "unpickA11y": "Ukloni {{name}} iz svojih izvora",
-        "placeholder": "izvor"
+        "placeholder": "izvor",
+        "fewFrom": "Nekoliko iz {{country}}",
+        "searchAll": "Upiši ime za pretragu svih izvora koje Mera News čita."
       },
       "notify": {
         "sentence": "Podsjeti me da nadoknadim vijesti u",

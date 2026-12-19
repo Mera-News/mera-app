@@ -736,7 +736,9 @@
         "cantFind": "Ei leia väljaannet, mida loed? Uusi lisatakse pidevalt ja saad rakenduses ühe paluda.",
         "pickA11y": "Lisa {{name}} oma allikate hulka",
         "unpickA11y": "Eemalda {{name}} oma allikate hulgast",
-        "placeholder": "väljaanne"
+        "placeholder": "väljaanne",
+        "fewFrom": "Mõned riigist {{country}}",
+        "searchAll": "Otsi nime järgi, et leida kõik väljaanded, mida Mera News loeb."
       },
       "notify": {
         "sentence": "Tuleta mulle meelde oma uudistega kursis olla kell",

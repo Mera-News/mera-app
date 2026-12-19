@@ -736,7 +736,9 @@
         "cantFind": "Etkö löydä lukemaasi julkaisua? Uusia lisätään koko ajan, ja voit pyytää sellaista sovelluksessa.",
         "pickA11y": "Lisää {{name}} lähteisiisi",
         "unpickA11y": "Poista {{name}} lähteistäsi",
-        "placeholder": "julkaisu"
+        "placeholder": "julkaisu",
+        "fewFrom": "Muutama maasta {{country}}",
+        "searchAll": "Kirjoita nimi hakeaksesi kaikista julkaisuista, joita Mera News lukee."
       },
       "notify": {
         "sentence": "Muistuta minua seuraamaan uutisia kello",

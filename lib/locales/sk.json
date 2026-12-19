@@ -800,7 +800,9 @@
         "cantFind": "Nenájdete médium, ktoré čítate? Pridávame nové stále a v aplikácii si môžete vyžiadať ďalšie.",
         "pickA11y": "Pridať {{name}} do vašich zdrojov",
         "unpickA11y": "Odstrániť {{name}} zo zdrojov",
-        "placeholder": "médium"
+        "placeholder": "médium",
+        "fewFrom": "Niekoľko z {{country}}",
+        "searchAll": "Zadajte názov a vyhľadajte vo všetkých periodikách, ktoré Mera News číta."
       },
       "notify": {
         "sentence": "Pripomenúť mi, aby som si prečítal správy o",

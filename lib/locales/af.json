@@ -736,7 +736,9 @@
         "cantFind": "Kan nie 'n publikasie wat jy lees vind nie? Nuwe een word gereeld bygevoeg, en jy kan in die app vra vir een.",
         "pickA11y": "Voeg {{name}} by jou bronne",
         "unpickA11y": "Verwyder {{name}} uit jou bronne",
-        "placeholder": "'n publikasie"
+        "placeholder": "'n publikasie",
+        "fewFrom": "'n Paar uit {{country}}",
+        "searchAll": "Tik 'n naam in om na elke publikasie te soek wat Mera News lees."
       },
       "notify": {
         "sentence": "Herinner my om my nuus in te haal om",
