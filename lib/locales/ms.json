@@ -1783,7 +1783,8 @@
       "deleteTopicA11y": "Padam {{topic}}",
       "deleteTopicTitle": "Padam topik?",
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang.",
-      "feedLevel": "Tahap suapan"
+      "feedLevel": "Tahap suapan",
+      "topicsAuto": "Mera mengurus topik"
     }
   },
   "optimisationPlan": {

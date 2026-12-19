@@ -1579,7 +1579,8 @@
       "deleteTopicA11y": "ลบ {{topic}}",
       "deleteTopicTitle": "ลบหัวข้อ?",
       "deleteTopicBody": "เมร่า จะหยุดใช้หัวข้อนี้สำหรับข้อเท็จจริงนี้และจะไม่แนะนำอีก คุณนำกลับมาได้จาก แสดงน้อยลงของ",
-      "feedLevel": "ระดับฟีด"
+      "feedLevel": "ระดับฟีด",
+      "topicsAuto": "เมร่าจัดการหัวข้อให้"
     }
   },
   "optimisationPlan": {

@@ -1924,7 +1924,8 @@
       "deleteTopicA11y": "Smazat {{topic}}",
       "deleteTopicTitle": "Smazat téma?",
       "deleteTopicBody": "Mera ho pro tento fakt přestane používat a znovu ho nenavrhne. Můžete ho vrátit přes Zobrazovat méně o.",
-      "feedLevel": "Úroveň zdroje"
+      "feedLevel": "Úroveň zdroje",
+      "topicsAuto": "Mera spravuje témata"
     }
   },
   "optimisationPlan": {

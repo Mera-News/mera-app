@@ -1760,7 +1760,8 @@
       "deleteTopicA11y": "حذف {{topic}}",
       "deleteTopicTitle": "أتريد حذف الموضوع؟",
       "deleteTopicBody": "يتوقف ميرا عن استخدامه لهذه الحقيقة ولن يقترحه مرة أخرى. يمكنك استعادته من أظهر أقل من.",
-      "feedLevel": "مستوى الخلاصة"
+      "feedLevel": "مستوى الخلاصة",
+      "topicsAuto": "ميرا تدير المواضيع"
     }
   },
   "optimisationPlan": {

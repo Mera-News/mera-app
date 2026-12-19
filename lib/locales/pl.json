@@ -1691,7 +1691,8 @@
       "deleteTopicA11y": "Usuń {{topic}}",
       "deleteTopicTitle": "Usunąć temat?",
       "deleteTopicBody": "Mera przestaje go używać przy tym fakcie i nie będzie go więcej podpowiadać. Można go przywrócić z Pokazuj mniej.",
-      "feedLevel": "Poziom kanału"
+      "feedLevel": "Poziom kanału",
+      "topicsAuto": "Mera zarządza tematami"
     }
   },
   "optimisationPlan": {

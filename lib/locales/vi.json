@@ -1580,7 +1580,8 @@
       "deleteTopicA11y": "Xóa {{topic}}",
       "deleteTopicTitle": "Xóa chủ đề?",
       "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về.",
-      "feedLevel": "Cấp độ nguồn tin"
+      "feedLevel": "Cấp độ nguồn tin",
+      "topicsAuto": "Mera quản lý các chủ đề"
     }
   },
   "optimisationPlan": {

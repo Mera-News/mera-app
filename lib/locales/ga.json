@@ -1971,7 +1971,8 @@
       "deleteTopicA11y": "Scrios {{topic}}",
       "deleteTopicTitle": "Scrios an t-ábhar?",
       "deleteTopicBody": "Stopfaidh Mera de é a úsáid don fhíric seo agus ní mholfaidh sé arís é. Is féidir leat é a fháil ar ais ó Taispeáin níos lú de.",
-      "feedLevel": "Leibhéal an tsrutha"
+      "feedLevel": "Leibhéal an tsrutha",
+      "topicsAuto": "Bainistíonn Mera topaicí"
     }
   },
   "optimisationPlan": {

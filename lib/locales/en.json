@@ -1834,7 +1834,8 @@
       "deleteTopicA11y": "Delete {{topic}}",
       "deleteTopicTitle": "Delete topic?",
       "deleteTopicBody": "Mera stops using it for this fact and won't suggest it again. You can bring it back from Show less of.",
-      "feedLevel": "Feed level"
+      "feedLevel": "Feed level",
+      "topicsAuto": "Mera manages topics"
     }
   },
   "optimisationPlan": {

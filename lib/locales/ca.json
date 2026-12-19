@@ -1877,7 +1877,8 @@
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Vols eliminar el tema?",
       "deleteTopicBody": "Mera deixa d'usar-lo per a aquest fet i no te'l tornarà a suggerir. Pots recuperar-lo des de Mostra menys de.",
-      "feedLevel": "Nivell del feed"
+      "feedLevel": "Nivell del feed",
+      "topicsAuto": "Mera gestiona els temes"
     }
   },
   "optimisationPlan": {

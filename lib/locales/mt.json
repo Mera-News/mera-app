@@ -1971,7 +1971,8 @@
       "deleteTopicA11y": "Ħassar {{topic}}",
       "deleteTopicTitle": "Titħassar is-suġġett?",
       "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn.",
-      "feedLevel": "Livell tal-feed"
+      "feedLevel": "Livell tal-feed",
+      "topicsAuto": "Mera jimmaniġġja s-suġġetti"
     }
   },
   "optimisationPlan": {

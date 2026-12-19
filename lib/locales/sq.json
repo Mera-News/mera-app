@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "Fshi {{topic}}",
       "deleteTopicTitle": "Të fshihet tema?",
       "deleteTopicBody": "Mera pushon ta përdorë për këtë fakt dhe nuk do ta sugjerojë përsëri. Mund ta kthesh nga Shfaq më pak nga.",
-      "feedLevel": "Niveli i feed-it"
+      "feedLevel": "Niveli i feed-it",
+      "topicsAuto": "Mera menaxhon temat"
     }
   },
   "optimisationPlan": {

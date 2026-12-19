@@ -1877,7 +1877,8 @@
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrisati temu?",
       "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o.",
-      "feedLevel": "Razina feeda"
+      "feedLevel": "Razina feeda",
+      "topicsAuto": "Mera upravlja temama"
     }
   },
   "optimisationPlan": {

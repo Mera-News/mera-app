@@ -1601,7 +1601,8 @@
       "deleteTopicA11y": "{{topic}} löschen",
       "deleteTopicTitle": "Thema löschen?",
       "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen.",
-      "feedLevel": "Feed-Ebene"
+      "feedLevel": "Feed-Ebene",
+      "topicsAuto": "Mera verwaltet die Themen"
     }
   },
   "optimisationPlan": {

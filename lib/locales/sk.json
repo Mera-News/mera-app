@@ -1924,7 +1924,8 @@
       "deleteTopicA11y": "Odstrániť {{topic}}",
       "deleteTopicTitle": "Odstrániť tému?",
       "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o.",
-      "feedLevel": "Úroveň kanála"
+      "feedLevel": "Úroveň kanála",
+      "topicsAuto": "Mera spravuje témy"
     }
   },
   "optimisationPlan": {

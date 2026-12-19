@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "Poista {{topic}}",
       "deleteTopicTitle": "Poistetaanko aihe?",
       "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta.",
-      "feedLevel": "Syötteen taso"
+      "feedLevel": "Syötteen taso",
+      "topicsAuto": "Mera hallinnoi aiheita"
     }
   },
   "optimisationPlan": {

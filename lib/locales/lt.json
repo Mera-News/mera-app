@@ -1924,7 +1924,8 @@
       "deleteTopicA11y": "Ištrinti: {{topic}}",
       "deleteTopicTitle": "Ištrinti temą?",
       "deleteTopicBody": "Mera nebenaudos jos šiam faktui ir nebesiūlys jos dar kartą. Ją galite grąžinti skiltyje Rodyti mažiau apie.",
-      "feedLevel": "Srauto lygis"
+      "feedLevel": "Srauto lygis",
+      "topicsAuto": "Mera tvarko temas"
     }
   },
   "optimisationPlan": {

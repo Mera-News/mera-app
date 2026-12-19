@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "Ta bort {{topic}}",
       "deleteTopicTitle": "Ta bort ämnet?",
       "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av.",
-      "feedLevel": "Flödesnivå"
+      "feedLevel": "Flödesnivå",
+      "topicsAuto": "Mera hanterar ämnen"
     }
   },
   "optimisationPlan": {

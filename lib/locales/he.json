@@ -1877,7 +1877,8 @@
       "deleteTopicA11y": "מחיקת {{topic}}",
       "deleteTopicTitle": "למחוק את הנושא?",
       "deleteTopicBody": "מירה תפסיק להשתמש בו בעובדה הזאת ולא תציע אותו שוב. אפשר להחזיר אותו מתוך להציג פחות על.",
-      "feedLevel": "רמת פיד"
+      "feedLevel": "רמת פיד",
+      "topicsAuto": "מירה מנהלת את הנושאים"
     }
   },
   "optimisationPlan": {

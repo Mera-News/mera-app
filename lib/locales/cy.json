@@ -2018,7 +2018,8 @@
       "deleteTopicA11y": "Dileu {{topic}}",
       "deleteTopicTitle": "Dileu'r pwnc?",
       "deleteTopicBody": "Bydd Mera yn peidio â'i ddefnyddio ar gyfer y ffaith hon ac ni fydd yn ei awgrymu eto. Gallwch ei gael yn ôl o Dangos llai o.",
-      "feedLevel": "Lefel y porthiant"
+      "feedLevel": "Lefel y porthiant",
+      "topicsAuto": "Mae Mera yn rheoli pynciau"
     }
   },
   "optimisationPlan": {

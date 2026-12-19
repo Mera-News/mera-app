@@ -1877,7 +1877,8 @@
       "deleteTopicA11y": "Dzēst {{topic}}",
       "deleteTopicTitle": "Dzēst tēmu?",
       "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par.",
-      "feedLevel": "Plūsmas līmenis"
+      "feedLevel": "Plūsmas līmenis",
+      "topicsAuto": "Mera pārvalda tēmas"
     }
   },
   "optimisationPlan": {

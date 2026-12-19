@@ -1924,7 +1924,8 @@
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrišem temo?",
       "deleteTopicBody": "Mera je ne bo več uporabljala za to dejstvo in je ne bo več predlagala. Vrnete jo lahko prek Prikaži manj o.",
-      "feedLevel": "Raven v viru"
+      "feedLevel": "Raven v viru",
+      "topicsAuto": "Mera upravlja teme"
     }
   },
   "optimisationPlan": {

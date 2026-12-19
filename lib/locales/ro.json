@@ -1877,7 +1877,8 @@
       "deleteTopicA11y": "Șterge {{topic}}",
       "deleteTopicTitle": "Ștergi subiectul?",
       "deleteTopicBody": "Mera nu-l mai folosește pentru acest fapt și nu-l va mai sugera. Îl poți readuce din Arată mai puțin din.",
-      "feedLevel": "Nivel flux"
+      "feedLevel": "Nivel flux",
+      "topicsAuto": "Mera gestionează subiectele"
     }
   },
   "optimisationPlan": {

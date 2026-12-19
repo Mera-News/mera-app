@@ -1607,7 +1607,8 @@
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Eliminare l'argomento?",
       "deleteTopicBody": "Mera smette di usarlo per questo fatto e non lo suggerirà più. Si può ripristinare da Mostra meno di.",
-      "feedLevel": "Livello del feed"
+      "feedLevel": "Livello del feed",
+      "topicsAuto": "Mera gestisce gli argomenti"
     }
   },
   "optimisationPlan": {

@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "Futa {{topic}}",
       "deleteTopicTitle": "Futa mada?",
       "deleteTopicBody": "Mera ataacha kuitumia kwa taarifa hii na hatapendekeza tena. Unaweza kuirudisha kutoka Onyesha kidogo cha.",
-      "feedLevel": "Kiwango cha mlisho"
+      "feedLevel": "Kiwango cha mlisho",
+      "topicsAuto": "Mera husimamia mada"
     }
   },
   "optimisationPlan": {

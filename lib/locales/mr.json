@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "{{topic}} हटवा",
       "deleteTopicTitle": "विषय हटवायचा?",
       "deleteTopicBody": "मेरा हा विषय या तथ्यासाठी वापरणे थांबवेल आणि तो पुन्हा सुचवणार नाही. यापैकी कमी दाखवा मधून तो परत आणता येईल.",
-      "feedLevel": "फीड स्तर"
+      "feedLevel": "फीड स्तर",
+      "topicsAuto": "मेरा विषयांचे व्यवस्थापन करते"
     }
   },
   "optimisationPlan": {

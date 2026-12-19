@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "Burahin ang {{topic}}",
       "deleteTopicTitle": "Burahin ang paksa?",
       "deleteTopicBody": "Titigil na ang Mera sa paggamit nito para sa fact na ito at hindi na ito imumungkahi. Maibabalik mo ito mula sa Ipakita nang mas kaunti ang.",
-      "feedLevel": "Antas ng feed"
+      "feedLevel": "Antas ng feed",
+      "topicsAuto": "Pinamamahalaan ng Mera ang mga paksa"
     }
   },
   "optimisationPlan": {

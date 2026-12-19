@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "Verwyder {{topic}}",
       "deleteTopicTitle": "Verwyder onderwerp?",
       "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van.",
-      "feedLevel": "Voerlvlak"
+      "feedLevel": "Voerlvlak",
+      "topicsAuto": "Mera bestuur onderwerpe"
     }
   },
   "optimisationPlan": {

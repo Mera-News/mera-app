@@ -1830,7 +1830,8 @@
       "deleteTopicA11y": "Kustuta {{topic}}",
       "deleteTopicTitle": "Kas kustutada teema?",
       "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem.",
-      "feedLevel": "Voogu tase"
+      "feedLevel": "Voogu tase",
+      "topicsAuto": "Mera haldab teemasid"
     }
   },
   "optimisationPlan": {
