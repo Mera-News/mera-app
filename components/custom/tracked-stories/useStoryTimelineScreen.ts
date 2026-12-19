@@ -116,9 +116,12 @@ async function hydrateSource(
 export function useStoryTimelineScreen({
     trackedStoryId,
     onBack,
+    onDeleted,
 }: {
     trackedStoryId: string;
     onBack: () => void;
+    /** After Stop following: lands on the Stories list, not on whatever opened the story. */
+    onDeleted: () => void;
 }) {
     const { t, i18n } = useTranslation();
     const appLanguage = i18n?.language ?? 'en';
@@ -174,8 +177,8 @@ export function useStoryTimelineScreen({
             toastManager.showError(t('errors.somethingWentWrong'), t('trackedStories.deleteFailed'));
             return;
         }
-        onBack();
-    }, [trackedStoryId, onBack, t]);
+        onDeleted();
+    }, [trackedStoryId, onDeleted, t]);
 
     /**
      * "Not part of this story" — drop ONE article from this timeline.

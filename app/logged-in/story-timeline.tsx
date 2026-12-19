@@ -1,3 +1,4 @@
+import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import StoryTimelineScreen from '@/components/custom/tracked-stories/StoryTimelineScreen';
@@ -33,6 +34,7 @@ export default function StoryTimeline() {
                     key={trackedStoryId}
                     trackedStoryId={trackedStoryId}
                     onBack={handleBack}
+                    onDeleted={() => navigateToPage('stories', { replace: !canGoBack })}
                 />
             </ErrorBoundary>
         </GluestackUIProvider>

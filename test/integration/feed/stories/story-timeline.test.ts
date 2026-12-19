@@ -53,9 +53,12 @@ async function seedStory(): Promise<{ storyId: string; topicId: string }> {
   return { storyId: story.id, topicId: topic.id };
 }
 
-const open = async (trackedStoryId: string, onBack = jest.fn()) => ({
+const open = async (trackedStoryId: string, onBack = jest.fn(), onDeleted = jest.fn()) => ({
   onBack,
-  ...(await renderHookInScreen(() => useStoryTimelineScreen({ trackedStoryId, onBack }))),
+  onDeleted,
+  ...(await renderHookInScreen(() =>
+    useStoryTimelineScreen({ trackedStoryId, onBack, onDeleted }),
+  )),
 });
 
 /** Focus the screen the way useFocusEffect does and hand back the effect's cleanup. */
@@ -206,9 +209,9 @@ describe('disowning a member ("not part of this story")', () => {
 });
 
 describe('deleting the story', () => {
-  it('the row is gone, the linked topic is retired (not destroyed), and the screen leaves', async () => {
+  it('the row is gone, the linked topic is retired (not destroyed), and the screen goes to Stories, not back', async () => {
     const { storyId, topicId } = await seedStory();
-    const { result, onBack } = await open(storyId);
+    const { result, onBack, onDeleted } = await open(storyId);
     await focus(result);
     await waitFor(() => expect(result.current.cards).toHaveLength(3));
 
@@ -220,7 +223,10 @@ describe('deleting the story', () => {
     expect(await getTrackedStoryById(storyId)).toBeNull();
     const topics = await getAllByNormalizedText(TOPIC_TEXT);
     expect(topics.map((t) => [t.id, t.status])).toEqual([[topicId, 'retired']]);
-    expect(onBack).toHaveBeenCalledTimes(1);
+    // Back would land on whatever opened the story (often For you); a
+    // removed story belongs on the Stories list (owner).
+    expect(onDeleted).toHaveBeenCalledTimes(1);
+    expect(onBack).not.toHaveBeenCalled();
     expect(result.current.confirmDelete).toBe(false);
   });
 });

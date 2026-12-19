@@ -34,6 +34,7 @@ const HEADER_BUTTON = { width: 44, height: 44, alignItems: 'center', justifyCont
 interface StoryTimelineScreenProps {
     trackedStoryId: string;
     onBack: () => void;
+    onDeleted: () => void;
 }
 
 /**
@@ -52,7 +53,7 @@ interface StoryTimelineScreenProps {
  * published after it toward the "N new" badge — backfilled OLD articles no
  * longer inflate the count.
  */
-const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryId, onBack }) => {
+const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryId, onBack, onDeleted }) => {
     const { t, i18n } = useTranslation();
     const appLanguage = i18n?.language ?? 'en';
     const insets = useSafeAreaInsets();
@@ -88,7 +89,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         rows,
         keepFor,
         onKeepForChanged,
-    } = useStoryTimelineScreen({ trackedStoryId, onBack });
+    } = useStoryTimelineScreen({ trackedStoryId, onBack, onDeleted });
 
     useFocusEffect(
         onFocus,

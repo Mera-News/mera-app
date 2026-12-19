@@ -67,7 +67,7 @@ const snap = (articleId: string, ageMs: number): TrackedStoryMemberSnapshot => (
 
 it('a story with no articles yet still shows the choice, on its stored setting', async () => {
   const story = await trackStory({ stableClusterId: null, articleId: '', title: 'Harbour bridge', originSurface: 'chat', topicText: 'harbour bridge repairs' });
-  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} />);
+  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
   expect(await screen.findByTestId('story-timeline-keep-for')).toBeTruthy();
   expect(screen.getByText('Keep articles for', { includeHiddenElements: true })).toBeTruthy();
   expect(screen.queryByTestId(/^story-timeline-card-/)).toBeNull();
@@ -86,7 +86,7 @@ it('a tap on a shorter window drops the older article from the page at once', as
     initialSnapshot: snap('recent', HOUR),
   });
   await applyUpdates(story.id, { newMemberIds: ['old'], newSnapshots: [snap('old', 10 * DAY)] });
-  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} />);
+  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
   expect(await screen.findByTestId('story-timeline-card-old')).toBeTruthy();
 
   await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-control-1w'));
@@ -114,7 +114,7 @@ it('renders a gap row with both dates beside the cards', async () => {
   await stampChecked(story.id);
   clock.mockRestore();
 
-  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} />);
+  await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
   const fmt = (ms: number) => new Date(ms).toLocaleDateString('en', { day: 'numeric', month: 'short' });
   const text = `Mera couldn't check between ${fmt(now - 8 * DAY)} and ${fmt(now - 2 * DAY)}`;
   expect(await screen.findByText(text)).toBeTruthy();

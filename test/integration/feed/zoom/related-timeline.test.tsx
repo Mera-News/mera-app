@@ -117,7 +117,7 @@ describe('StoryTimelineScreen', () => {
       llmHeadline: 'Harbour bridge repairs',
       initialSnapshot: { articleId: 'm1', title: 'Headline m1', pubDateMs: Date.now() - 3_600_000, languageCode: 'en', countryCode: 'NLD' },
     });
-    await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} />);
+    await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
     await tap(await screen.findByTestId('story-timeline-card-m1'));
     expect(mockLinkPush).toHaveBeenCalledTimes(1);
     expect(mockLinkPush).toHaveBeenCalledWith({
