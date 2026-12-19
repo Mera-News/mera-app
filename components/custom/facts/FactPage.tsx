@@ -26,6 +26,7 @@ import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import logger from '@/lib/logger';
+import { toastManager } from '@/lib/toast-manager';
 import { isSuggestionOpened, sectionKindOf, type FactRowGroup } from '@/lib/stores/fact-rows-selector';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
@@ -221,7 +222,10 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                             <Switch
                                 testID="fact-topics-auto"
                                 value={isFactTopicsAuto(fact)}
-                                onToggle={(on: boolean) => void setFactTopicsAuto(fact.id, on)}
+                                onToggle={(on: boolean) => {
+                                    // A paired pod can refuse the write; the switch snaps back, so say why.
+                                    setFactTopicsAuto(fact.id, on).catch(() => toastManager.showInfo(t('you.sources.saveError')));
+                                }}
                                 size="md"
                                 accessibilityLabel={t('facts.page.topicsAuto')}
                             />

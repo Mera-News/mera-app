@@ -13,7 +13,7 @@ const mockRelease = jest.fn();
 const mockRetry = jest.fn();
 const mockTap = jest.fn();
 const mockSetLevel = jest.fn();
-const mockSetAuto = jest.fn();
+const mockSetAuto = jest.fn((..._a: unknown[]) => Promise.resolve());
 jest.mock('@/lib/chat-session/fact-removal', () => ({ removeFactFromTap: (...a: unknown[]) => mockTap(...a) }));
 let mockAutoDelete = true;
 let mockFact: Record<string, unknown> | null = null;
@@ -206,5 +206,12 @@ describe('Mera manages topics', () => {
         expect(view.getByTestId('fact-topics-auto').props.value).toBe(false);
         await act(async () => { fireEvent(view.getByTestId('fact-topics-auto'), 'valueChange', true); });
         expect(mockSetAuto).toHaveBeenCalledWith('f1', true);
+    });
+
+    it('a refused write (paired, pod unreachable) tells the reader instead of failing silently', async () => {
+        mockSetAuto.mockRejectedValueOnce(new Error('pod unreachable'));
+        const view = await open();
+        await act(async () => { fireEvent(view.getByTestId('fact-topics-auto'), 'valueChange', false); });
+        expect(toastManager.showInfo).toHaveBeenCalledWith("Couldn't save that. Try again.");
     });
 });
