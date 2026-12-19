@@ -1140,7 +1140,11 @@
   "settings": {
     "groupHelp": "મદદ",
     "groupAccount": "એકાઉન્ટ",
-    "languageRow": "ભાષા"
+    "languageRow": "ભાષા",
+    "tryFree": "Try free",
+    "subscribe": "Subscribe",
+    "trialEndsOn": "Free trial ends on {{date}}",
+    "shareApp": "Share મેરા ન્યૂઝ"
   },
   "configPanel": {
     "factDeletedTitle": "ફેક્ટ ડિલીટ થયું",
@@ -3445,5 +3449,35 @@
     "addAnother": "બીજું ઉમેરો",
     "following": "{{story}} ને અનુસરી રહ્યા છો",
     "somethingElse": "Something else?"
+  },
+  "meraAiLock": {
+    "cap0": "You tell મેરા about yourself",
+    "cap1": "મેરા keeps it on your phone",
+    "cap2": "મેરા finds topics to track for you",
+    "cap3": "Even ones you don't follow yet",
+    "cap4": "મેરા fetches news using all of it",
+    "cap5": "મેરા keeps only what's relevant",
+    "cap6": "મેરા gives every article a priority",
+    "cap7": "મેરા writes why it matters to you",
+    "cap8": "You read what impacts you most",
+    "cap9": "You're all caught up with what impacts you",
+    "cap10": "You can talk to મેરા anytime",
+    "cap11": "You can set up your app just by talking to મેરા",
+    "cap12": "You can ask મેરા to explain anything you read",
+    "cap13": "You can talk to મેરા to follow stories",
+    "cap14": "You can talk to મેરા to manage your profile",
+    "cap15": "Just talk to મેરા",
+    "capEncrypt": "મેરા AI uses end-to-end, zero access encryption",
+    "tryFree": "Try મેરા AI free for 30 days",
+    "enable": "Enable મેરા AI",
+    "noPayment": "No payment details. Goes back to Free on its own.",
+    "profileKept": "If you've set up a profile, it's still on your phone."
+  },
+  "trial": {
+    "used": "This account or phone already had a free trial.",
+    "offline": "No connection. Try again when you're back online.",
+    "failed": "Something went wrong. Try again.",
+    "endingTitle": "Your free trial ends soon",
+    "endingBody": "Your free trial ends on {{date}}"
   }
 }

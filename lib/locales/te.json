@@ -1140,7 +1140,11 @@
   "settings": {
     "groupHelp": "సహాయం",
     "groupAccount": "ఖాతా",
-    "languageRow": "భాష"
+    "languageRow": "భాష",
+    "tryFree": "Try free",
+    "subscribe": "Subscribe",
+    "trialEndsOn": "Free trial ends on {{date}}",
+    "shareApp": "Share మేరా న్యూస్"
   },
   "configPanel": {
     "factDeletedTitle": "వాస్తవం తొలగించబడింది",
@@ -3445,5 +3449,35 @@
     "addAnother": "మరొకటి జోడించు",
     "following": "{{story}} ను అనుసరిస్తున్నారు",
     "somethingElse": "Something else?"
+  },
+  "meraAiLock": {
+    "cap0": "You tell మేరా about yourself",
+    "cap1": "మేరా keeps it on your phone",
+    "cap2": "మేరా finds topics to track for you",
+    "cap3": "Even ones you don't follow yet",
+    "cap4": "మేరా fetches news using all of it",
+    "cap5": "మేరా keeps only what's relevant",
+    "cap6": "మేరా gives every article a priority",
+    "cap7": "మేరా writes why it matters to you",
+    "cap8": "You read what impacts you most",
+    "cap9": "You're all caught up with what impacts you",
+    "cap10": "You can talk to మేరా anytime",
+    "cap11": "You can set up your app just by talking to మేరా",
+    "cap12": "You can ask మేరా to explain anything you read",
+    "cap13": "You can talk to మేరా to follow stories",
+    "cap14": "You can talk to మేరా to manage your profile",
+    "cap15": "Just talk to మేరా",
+    "capEncrypt": "మేరా AI uses end-to-end, zero access encryption",
+    "tryFree": "Try మేరా AI free for 30 days",
+    "enable": "Enable మేరా AI",
+    "noPayment": "No payment details. Goes back to Free on its own.",
+    "profileKept": "If you've set up a profile, it's still on your phone."
+  },
+  "trial": {
+    "used": "This account or phone already had a free trial.",
+    "offline": "No connection. Try again when you're back online.",
+    "failed": "Something went wrong. Try again.",
+    "endingTitle": "Your free trial ends soon",
+    "endingBody": "Your free trial ends on {{date}}"
   }
 }

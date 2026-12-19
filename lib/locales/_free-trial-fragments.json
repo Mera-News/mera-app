@@ -1,0 +1,2295 @@
+{
+  "af": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "ar": {
+    "meraAiLock": {
+      "cap0": "You tell ميرا about yourself",
+      "cap1": "ميرا keeps it on your phone",
+      "cap2": "ميرا finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "ميرا fetches news using all of it",
+      "cap5": "ميرا keeps only what's relevant",
+      "cap6": "ميرا gives every article a priority",
+      "cap7": "ميرا writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to ميرا anytime",
+      "cap11": "You can set up your app just by talking to ميرا",
+      "cap12": "You can ask ميرا to explain anything you read",
+      "cap13": "You can talk to ميرا to follow stories",
+      "cap14": "You can talk to ميرا to manage your profile",
+      "cap15": "Just talk to ميرا",
+      "capEncrypt": "ميرا AI uses end-to-end, zero access encryption",
+      "tryFree": "Try ميرا AI free for 30 days",
+      "enable": "Enable ميرا AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share ميرا نيوز"
+    }
+  },
+  "be": {
+    "meraAiLock": {
+      "cap0": "You tell Мера about yourself",
+      "cap1": "Мера keeps it on your phone",
+      "cap2": "Мера finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Мера fetches news using all of it",
+      "cap5": "Мера keeps only what's relevant",
+      "cap6": "Мера gives every article a priority",
+      "cap7": "Мера writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Мера anytime",
+      "cap11": "You can set up your app just by talking to Мера",
+      "cap12": "You can ask Мера to explain anything you read",
+      "cap13": "You can talk to Мера to follow stories",
+      "cap14": "You can talk to Мера to manage your profile",
+      "cap15": "Just talk to Мера",
+      "capEncrypt": "Мера AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Мера AI free for 30 days",
+      "enable": "Enable Мера AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Мера Ньюз"
+    }
+  },
+  "bg": {
+    "meraAiLock": {
+      "cap0": "You tell Мера about yourself",
+      "cap1": "Мера keeps it on your phone",
+      "cap2": "Мера finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Мера fetches news using all of it",
+      "cap5": "Мера keeps only what's relevant",
+      "cap6": "Мера gives every article a priority",
+      "cap7": "Мера writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Мера anytime",
+      "cap11": "You can set up your app just by talking to Мера",
+      "cap12": "You can ask Мера to explain anything you read",
+      "cap13": "You can talk to Мера to follow stories",
+      "cap14": "You can talk to Мера to manage your profile",
+      "cap15": "Just talk to Мера",
+      "capEncrypt": "Мера AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Мера AI free for 30 days",
+      "enable": "Enable Мера AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Мера Нюз"
+    }
+  },
+  "bn": {
+    "meraAiLock": {
+      "cap0": "You tell মেরা about yourself",
+      "cap1": "মেরা keeps it on your phone",
+      "cap2": "মেরা finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "মেরা fetches news using all of it",
+      "cap5": "মেরা keeps only what's relevant",
+      "cap6": "মেরা gives every article a priority",
+      "cap7": "মেরা writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to মেরা anytime",
+      "cap11": "You can set up your app just by talking to মেরা",
+      "cap12": "You can ask মেরা to explain anything you read",
+      "cap13": "You can talk to মেরা to follow stories",
+      "cap14": "You can talk to মেরা to manage your profile",
+      "cap15": "Just talk to মেরা",
+      "capEncrypt": "মেরা AI uses end-to-end, zero access encryption",
+      "tryFree": "Try মেরা AI free for 30 days",
+      "enable": "Enable মেরা AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share মেরা নিউজ"
+    }
+  },
+  "ca": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "cs": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "cy": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "da": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "de": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "el": {
+    "meraAiLock": {
+      "cap0": "You tell Μέρα about yourself",
+      "cap1": "Μέρα keeps it on your phone",
+      "cap2": "Μέρα finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Μέρα fetches news using all of it",
+      "cap5": "Μέρα keeps only what's relevant",
+      "cap6": "Μέρα gives every article a priority",
+      "cap7": "Μέρα writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Μέρα anytime",
+      "cap11": "You can set up your app just by talking to Μέρα",
+      "cap12": "You can ask Μέρα to explain anything you read",
+      "cap13": "You can talk to Μέρα to follow stories",
+      "cap14": "You can talk to Μέρα to manage your profile",
+      "cap15": "Just talk to Μέρα",
+      "capEncrypt": "Μέρα AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Μέρα AI free for 30 days",
+      "enable": "Enable Μέρα AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Μέρα Νιουζ"
+    }
+  },
+  "en": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    },
+    "subscription": {
+      "planStarter": "Free",
+      "freePlan": "Free"
+    },
+    "configPanel": {
+      "starterPlan": "Free"
+    },
+    "feed": {
+      "notRead": {
+        "upgradeBodyStarter_one": "Free reads {{count}} times less than Individual each day.",
+        "upgradeBodyStarter_other": "Free reads {{count}} times less than Individual each day."
+      }
+    }
+  },
+  "eo": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "es": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "et": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "fa": {
+    "meraAiLock": {
+      "cap0": "You tell میرا about yourself",
+      "cap1": "میرا keeps it on your phone",
+      "cap2": "میرا finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "میرا fetches news using all of it",
+      "cap5": "میرا keeps only what's relevant",
+      "cap6": "میرا gives every article a priority",
+      "cap7": "میرا writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to میرا anytime",
+      "cap11": "You can set up your app just by talking to میرا",
+      "cap12": "You can ask میرا to explain anything you read",
+      "cap13": "You can talk to میرا to follow stories",
+      "cap14": "You can talk to میرا to manage your profile",
+      "cap15": "Just talk to میرا",
+      "capEncrypt": "میرا AI uses end-to-end, zero access encryption",
+      "tryFree": "Try میرا AI free for 30 days",
+      "enable": "Enable میرا AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share میرا نیوز"
+    }
+  },
+  "fi": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "fr": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "ga": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "gl": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "gu": {
+    "meraAiLock": {
+      "cap0": "You tell મેરા about yourself",
+      "cap1": "મેરા keeps it on your phone",
+      "cap2": "મેરા finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "મેરા fetches news using all of it",
+      "cap5": "મેરા keeps only what's relevant",
+      "cap6": "મેરા gives every article a priority",
+      "cap7": "મેરા writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to મેરા anytime",
+      "cap11": "You can set up your app just by talking to મેરા",
+      "cap12": "You can ask મેરા to explain anything you read",
+      "cap13": "You can talk to મેરા to follow stories",
+      "cap14": "You can talk to મેરા to manage your profile",
+      "cap15": "Just talk to મેરા",
+      "capEncrypt": "મેરા AI uses end-to-end, zero access encryption",
+      "tryFree": "Try મેરા AI free for 30 days",
+      "enable": "Enable મેરા AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share મેરા ન્યૂઝ"
+    }
+  },
+  "he": {
+    "meraAiLock": {
+      "cap0": "You tell מירה about yourself",
+      "cap1": "מירה keeps it on your phone",
+      "cap2": "מירה finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "מירה fetches news using all of it",
+      "cap5": "מירה keeps only what's relevant",
+      "cap6": "מירה gives every article a priority",
+      "cap7": "מירה writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to מירה anytime",
+      "cap11": "You can set up your app just by talking to מירה",
+      "cap12": "You can ask מירה to explain anything you read",
+      "cap13": "You can talk to מירה to follow stories",
+      "cap14": "You can talk to מירה to manage your profile",
+      "cap15": "Just talk to מירה",
+      "capEncrypt": "מירה AI uses end-to-end, zero access encryption",
+      "tryFree": "Try מירה AI free for 30 days",
+      "enable": "Enable מירה AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share מירה ניוז"
+    }
+  },
+  "hi": {
+    "meraAiLock": {
+      "cap0": "You tell मेरा about yourself",
+      "cap1": "मेरा keeps it on your phone",
+      "cap2": "मेरा finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "मेरा fetches news using all of it",
+      "cap5": "मेरा keeps only what's relevant",
+      "cap6": "मेरा gives every article a priority",
+      "cap7": "मेरा writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to मेरा anytime",
+      "cap11": "You can set up your app just by talking to मेरा",
+      "cap12": "You can ask मेरा to explain anything you read",
+      "cap13": "You can talk to मेरा to follow stories",
+      "cap14": "You can talk to मेरा to manage your profile",
+      "cap15": "Just talk to मेरा",
+      "capEncrypt": "मेरा AI uses end-to-end, zero access encryption",
+      "tryFree": "Try मेरा AI free for 30 days",
+      "enable": "Enable मेरा AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share मेरा न्यूज़"
+    }
+  },
+  "hr": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "ht": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "hu": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "id": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "is": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "it": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "ja": {
+    "meraAiLock": {
+      "cap0": "You tell メラ about yourself",
+      "cap1": "メラ keeps it on your phone",
+      "cap2": "メラ finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "メラ fetches news using all of it",
+      "cap5": "メラ keeps only what's relevant",
+      "cap6": "メラ gives every article a priority",
+      "cap7": "メラ writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to メラ anytime",
+      "cap11": "You can set up your app just by talking to メラ",
+      "cap12": "You can ask メラ to explain anything you read",
+      "cap13": "You can talk to メラ to follow stories",
+      "cap14": "You can talk to メラ to manage your profile",
+      "cap15": "Just talk to メラ",
+      "capEncrypt": "メラ AI uses end-to-end, zero access encryption",
+      "tryFree": "Try メラ AI free for 30 days",
+      "enable": "Enable メラ AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share メラニュース"
+    }
+  },
+  "ka": {
+    "meraAiLock": {
+      "cap0": "You tell მერა about yourself",
+      "cap1": "მერა keeps it on your phone",
+      "cap2": "მერა finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "მერა fetches news using all of it",
+      "cap5": "მერა keeps only what's relevant",
+      "cap6": "მერა gives every article a priority",
+      "cap7": "მერა writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to მერა anytime",
+      "cap11": "You can set up your app just by talking to მერა",
+      "cap12": "You can ask მერა to explain anything you read",
+      "cap13": "You can talk to მერა to follow stories",
+      "cap14": "You can talk to მერა to manage your profile",
+      "cap15": "Just talk to მერა",
+      "capEncrypt": "მერა AI uses end-to-end, zero access encryption",
+      "tryFree": "Try მერა AI free for 30 days",
+      "enable": "Enable მერა AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share მერა ნიუზი"
+    }
+  },
+  "kn": {
+    "meraAiLock": {
+      "cap0": "You tell ಮೇರಾ about yourself",
+      "cap1": "ಮೇರಾ keeps it on your phone",
+      "cap2": "ಮೇರಾ finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "ಮೇರಾ fetches news using all of it",
+      "cap5": "ಮೇರಾ keeps only what's relevant",
+      "cap6": "ಮೇರಾ gives every article a priority",
+      "cap7": "ಮೇರಾ writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to ಮೇರಾ anytime",
+      "cap11": "You can set up your app just by talking to ಮೇರಾ",
+      "cap12": "You can ask ಮೇರಾ to explain anything you read",
+      "cap13": "You can talk to ಮೇರಾ to follow stories",
+      "cap14": "You can talk to ಮೇರಾ to manage your profile",
+      "cap15": "Just talk to ಮೇರಾ",
+      "capEncrypt": "ಮೇರಾ AI uses end-to-end, zero access encryption",
+      "tryFree": "Try ಮೇರಾ AI free for 30 days",
+      "enable": "Enable ಮೇರಾ AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share ಮೇರಾ ನ್ಯೂಸ್"
+    }
+  },
+  "ko": {
+    "meraAiLock": {
+      "cap0": "You tell 메라 about yourself",
+      "cap1": "메라 keeps it on your phone",
+      "cap2": "메라 finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "메라 fetches news using all of it",
+      "cap5": "메라 keeps only what's relevant",
+      "cap6": "메라 gives every article a priority",
+      "cap7": "메라 writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to 메라 anytime",
+      "cap11": "You can set up your app just by talking to 메라",
+      "cap12": "You can ask 메라 to explain anything you read",
+      "cap13": "You can talk to 메라 to follow stories",
+      "cap14": "You can talk to 메라 to manage your profile",
+      "cap15": "Just talk to 메라",
+      "capEncrypt": "메라 AI uses end-to-end, zero access encryption",
+      "tryFree": "Try 메라 AI free for 30 days",
+      "enable": "Enable 메라 AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share 메라 뉴스"
+    }
+  },
+  "lt": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "lv": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "mk": {
+    "meraAiLock": {
+      "cap0": "You tell Мера about yourself",
+      "cap1": "Мера keeps it on your phone",
+      "cap2": "Мера finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Мера fetches news using all of it",
+      "cap5": "Мера keeps only what's relevant",
+      "cap6": "Мера gives every article a priority",
+      "cap7": "Мера writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Мера anytime",
+      "cap11": "You can set up your app just by talking to Мера",
+      "cap12": "You can ask Мера to explain anything you read",
+      "cap13": "You can talk to Мера to follow stories",
+      "cap14": "You can talk to Мера to manage your profile",
+      "cap15": "Just talk to Мера",
+      "capEncrypt": "Мера AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Мера AI free for 30 days",
+      "enable": "Enable Мера AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Мера Њуз"
+    }
+  },
+  "mr": {
+    "meraAiLock": {
+      "cap0": "You tell मेरा about yourself",
+      "cap1": "मेरा keeps it on your phone",
+      "cap2": "मेरा finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "मेरा fetches news using all of it",
+      "cap5": "मेरा keeps only what's relevant",
+      "cap6": "मेरा gives every article a priority",
+      "cap7": "मेरा writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to मेरा anytime",
+      "cap11": "You can set up your app just by talking to मेरा",
+      "cap12": "You can ask मेरा to explain anything you read",
+      "cap13": "You can talk to मेरा to follow stories",
+      "cap14": "You can talk to मेरा to manage your profile",
+      "cap15": "Just talk to मेरा",
+      "capEncrypt": "मेरा AI uses end-to-end, zero access encryption",
+      "tryFree": "Try मेरा AI free for 30 days",
+      "enable": "Enable मेरा AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share मेरा न्यूज"
+    }
+  },
+  "ms": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "mt": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "nl": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "no": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "pl": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "pt-BR": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "ro": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "ru": {
+    "meraAiLock": {
+      "cap0": "You tell Мера about yourself",
+      "cap1": "Мера keeps it on your phone",
+      "cap2": "Мера finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Мера fetches news using all of it",
+      "cap5": "Мера keeps only what's relevant",
+      "cap6": "Мера gives every article a priority",
+      "cap7": "Мера writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Мера anytime",
+      "cap11": "You can set up your app just by talking to Мера",
+      "cap12": "You can ask Мера to explain anything you read",
+      "cap13": "You can talk to Мера to follow stories",
+      "cap14": "You can talk to Мера to manage your profile",
+      "cap15": "Just talk to Мера",
+      "capEncrypt": "Мера AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Мера AI free for 30 days",
+      "enable": "Enable Мера AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Мера Ньюз"
+    }
+  },
+  "sk": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "sl": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "sq": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "sv": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "sw": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "ta": {
+    "meraAiLock": {
+      "cap0": "You tell மேரா about yourself",
+      "cap1": "மேரா keeps it on your phone",
+      "cap2": "மேரா finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "மேரா fetches news using all of it",
+      "cap5": "மேரா keeps only what's relevant",
+      "cap6": "மேரா gives every article a priority",
+      "cap7": "மேரா writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to மேரா anytime",
+      "cap11": "You can set up your app just by talking to மேரா",
+      "cap12": "You can ask மேரா to explain anything you read",
+      "cap13": "You can talk to மேரா to follow stories",
+      "cap14": "You can talk to மேரா to manage your profile",
+      "cap15": "Just talk to மேரா",
+      "capEncrypt": "மேரா AI uses end-to-end, zero access encryption",
+      "tryFree": "Try மேரா AI free for 30 days",
+      "enable": "Enable மேரா AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share மேரா நியூஸ்"
+    }
+  },
+  "te": {
+    "meraAiLock": {
+      "cap0": "You tell మేరా about yourself",
+      "cap1": "మేరా keeps it on your phone",
+      "cap2": "మేరా finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "మేరా fetches news using all of it",
+      "cap5": "మేరా keeps only what's relevant",
+      "cap6": "మేరా gives every article a priority",
+      "cap7": "మేరా writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to మేరా anytime",
+      "cap11": "You can set up your app just by talking to మేరా",
+      "cap12": "You can ask మేరా to explain anything you read",
+      "cap13": "You can talk to మేరా to follow stories",
+      "cap14": "You can talk to మేరా to manage your profile",
+      "cap15": "Just talk to మేరా",
+      "capEncrypt": "మేరా AI uses end-to-end, zero access encryption",
+      "tryFree": "Try మేరా AI free for 30 days",
+      "enable": "Enable మేరా AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share మేరా న్యూస్"
+    }
+  },
+  "th": {
+    "meraAiLock": {
+      "cap0": "You tell เมร่า about yourself",
+      "cap1": "เมร่า keeps it on your phone",
+      "cap2": "เมร่า finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "เมร่า fetches news using all of it",
+      "cap5": "เมร่า keeps only what's relevant",
+      "cap6": "เมร่า gives every article a priority",
+      "cap7": "เมร่า writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to เมร่า anytime",
+      "cap11": "You can set up your app just by talking to เมร่า",
+      "cap12": "You can ask เมร่า to explain anything you read",
+      "cap13": "You can talk to เมร่า to follow stories",
+      "cap14": "You can talk to เมร่า to manage your profile",
+      "cap15": "Just talk to เมร่า",
+      "capEncrypt": "เมร่า AI uses end-to-end, zero access encryption",
+      "tryFree": "Try เมร่า AI free for 30 days",
+      "enable": "Enable เมร่า AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share เมร่า นิวส์"
+    }
+  },
+  "tl": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "tr": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "uk": {
+    "meraAiLock": {
+      "cap0": "You tell Мера about yourself",
+      "cap1": "Мера keeps it on your phone",
+      "cap2": "Мера finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Мера fetches news using all of it",
+      "cap5": "Мера keeps only what's relevant",
+      "cap6": "Мера gives every article a priority",
+      "cap7": "Мера writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Мера anytime",
+      "cap11": "You can set up your app just by talking to Мера",
+      "cap12": "You can ask Мера to explain anything you read",
+      "cap13": "You can talk to Мера to follow stories",
+      "cap14": "You can talk to Мера to manage your profile",
+      "cap15": "Just talk to Мера",
+      "capEncrypt": "Мера AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Мера AI free for 30 days",
+      "enable": "Enable Мера AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Мера Ньюз"
+    }
+  },
+  "ur": {
+    "meraAiLock": {
+      "cap0": "You tell میرا about yourself",
+      "cap1": "میرا keeps it on your phone",
+      "cap2": "میرا finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "میرا fetches news using all of it",
+      "cap5": "میرا keeps only what's relevant",
+      "cap6": "میرا gives every article a priority",
+      "cap7": "میرا writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to میرا anytime",
+      "cap11": "You can set up your app just by talking to میرا",
+      "cap12": "You can ask میرا to explain anything you read",
+      "cap13": "You can talk to میرا to follow stories",
+      "cap14": "You can talk to میرا to manage your profile",
+      "cap15": "Just talk to میرا",
+      "capEncrypt": "میرا AI uses end-to-end, zero access encryption",
+      "tryFree": "Try میرا AI free for 30 days",
+      "enable": "Enable میرا AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share میرا نیوز"
+    }
+  },
+  "vi": {
+    "meraAiLock": {
+      "cap0": "You tell Mera about yourself",
+      "cap1": "Mera keeps it on your phone",
+      "cap2": "Mera finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "Mera fetches news using all of it",
+      "cap5": "Mera keeps only what's relevant",
+      "cap6": "Mera gives every article a priority",
+      "cap7": "Mera writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to Mera anytime",
+      "cap11": "You can set up your app just by talking to Mera",
+      "cap12": "You can ask Mera to explain anything you read",
+      "cap13": "You can talk to Mera to follow stories",
+      "cap14": "You can talk to Mera to manage your profile",
+      "cap15": "Just talk to Mera",
+      "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+      "tryFree": "Try Mera AI free for 30 days",
+      "enable": "Enable Mera AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share Mera News"
+    }
+  },
+  "zh-CN": {
+    "meraAiLock": {
+      "cap0": "You tell 梅拉 about yourself",
+      "cap1": "梅拉 keeps it on your phone",
+      "cap2": "梅拉 finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "梅拉 fetches news using all of it",
+      "cap5": "梅拉 keeps only what's relevant",
+      "cap6": "梅拉 gives every article a priority",
+      "cap7": "梅拉 writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to 梅拉 anytime",
+      "cap11": "You can set up your app just by talking to 梅拉",
+      "cap12": "You can ask 梅拉 to explain anything you read",
+      "cap13": "You can talk to 梅拉 to follow stories",
+      "cap14": "You can talk to 梅拉 to manage your profile",
+      "cap15": "Just talk to 梅拉",
+      "capEncrypt": "梅拉 AI uses end-to-end, zero access encryption",
+      "tryFree": "Try 梅拉 AI free for 30 days",
+      "enable": "Enable 梅拉 AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share 梅拉新闻"
+    }
+  },
+  "zh-TW": {
+    "meraAiLock": {
+      "cap0": "You tell 梅拉 about yourself",
+      "cap1": "梅拉 keeps it on your phone",
+      "cap2": "梅拉 finds topics to track for you",
+      "cap3": "Even ones you don't follow yet",
+      "cap4": "梅拉 fetches news using all of it",
+      "cap5": "梅拉 keeps only what's relevant",
+      "cap6": "梅拉 gives every article a priority",
+      "cap7": "梅拉 writes why it matters to you",
+      "cap8": "You read what impacts you most",
+      "cap9": "You're all caught up with what impacts you",
+      "cap10": "You can talk to 梅拉 anytime",
+      "cap11": "You can set up your app just by talking to 梅拉",
+      "cap12": "You can ask 梅拉 to explain anything you read",
+      "cap13": "You can talk to 梅拉 to follow stories",
+      "cap14": "You can talk to 梅拉 to manage your profile",
+      "cap15": "Just talk to 梅拉",
+      "capEncrypt": "梅拉 AI uses end-to-end, zero access encryption",
+      "tryFree": "Try 梅拉 AI free for 30 days",
+      "enable": "Enable 梅拉 AI",
+      "noPayment": "No payment details. Goes back to Free on its own.",
+      "profileKept": "If you've set up a profile, it's still on your phone."
+    },
+    "trial": {
+      "used": "This account or phone already had a free trial.",
+      "offline": "No connection. Try again when you're back online.",
+      "failed": "Something went wrong. Try again.",
+      "endingTitle": "Your free trial ends soon",
+      "endingBody": "Your free trial ends on {{date}}"
+    },
+    "settings": {
+      "tryFree": "Try free",
+      "subscribe": "Subscribe",
+      "trialEndsOn": "Free trial ends on {{date}}",
+      "shareApp": "Share 梅拉新聞"
+    }
+  }
+}

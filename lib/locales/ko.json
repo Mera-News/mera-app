@@ -1225,7 +1225,11 @@
   "settings": {
     "groupHelp": "도움말",
     "groupAccount": "계정",
-    "languageRow": "언어"
+    "languageRow": "언어",
+    "tryFree": "Try free",
+    "subscribe": "Subscribe",
+    "trialEndsOn": "Free trial ends on {{date}}",
+    "shareApp": "Share 메라 뉴스"
   },
   "personaAudit": {
     "title": "프로필 변경 사항",
@@ -3422,5 +3426,35 @@
     "addAnother": "하나 더 추가",
     "following": "{{story}} 구독 중",
     "somethingElse": "Something else?"
+  },
+  "meraAiLock": {
+    "cap0": "You tell 메라 about yourself",
+    "cap1": "메라 keeps it on your phone",
+    "cap2": "메라 finds topics to track for you",
+    "cap3": "Even ones you don't follow yet",
+    "cap4": "메라 fetches news using all of it",
+    "cap5": "메라 keeps only what's relevant",
+    "cap6": "메라 gives every article a priority",
+    "cap7": "메라 writes why it matters to you",
+    "cap8": "You read what impacts you most",
+    "cap9": "You're all caught up with what impacts you",
+    "cap10": "You can talk to 메라 anytime",
+    "cap11": "You can set up your app just by talking to 메라",
+    "cap12": "You can ask 메라 to explain anything you read",
+    "cap13": "You can talk to 메라 to follow stories",
+    "cap14": "You can talk to 메라 to manage your profile",
+    "cap15": "Just talk to 메라",
+    "capEncrypt": "메라 AI uses end-to-end, zero access encryption",
+    "tryFree": "Try 메라 AI free for 30 days",
+    "enable": "Enable 메라 AI",
+    "noPayment": "No payment details. Goes back to Free on its own.",
+    "profileKept": "If you've set up a profile, it's still on your phone."
+  },
+  "trial": {
+    "used": "This account or phone already had a free trial.",
+    "offline": "No connection. Try again when you're back online.",
+    "failed": "Something went wrong. Try again.",
+    "endingTitle": "Your free trial ends soon",
+    "endingBody": "Your free trial ends on {{date}}"
   }
 }

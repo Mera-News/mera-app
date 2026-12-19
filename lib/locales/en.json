@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} is active",
     "activatedBody": "Your personalized feed, dashboard, followed stories and chat are ready.",
     "planPromo": "Promo",
-    "planStarter": "Mera News Basic",
+    "planStarter": "Free",
     "planIndividual": "Mera News Individual",
     "planProfessional": "Mera News Professional",
     "renewsOn": "Renews on",
@@ -85,7 +85,7 @@
     "perMonth": "/month",
     "lifetime": "Lifetime",
     "customerCenter": "Manage / cancel subscription",
-    "freePlan": "Mera News Basic",
+    "freePlan": "Free",
     "active": "Active",
     "planPending": "{{plan}} · activating",
     "analysedForYou": "Read by Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera hasn't read this because today's reading is used up. Mera reads again tomorrow at {{time}}.",
       "upgradeTitle_one": "{{formatted}} article Mera hasn't read",
       "upgradeTitle_other": "{{formatted}} articles Mera hasn't read",
-      "upgradeBodyStarter_one": "Basic reads {{count}} times less than Individual each day.",
-      "upgradeBodyStarter_other": "Basic reads {{count}} times less than Individual each day.",
+      "upgradeBodyStarter_one": "Free reads {{count}} times less than Individual each day.",
+      "upgradeBodyStarter_other": "Free reads {{count}} times less than Individual each day.",
       "upgradeBodyIndividual_one": "Professional reads {{count}} times more each day.",
       "upgradeBodyIndividual_other": "Professional reads {{count}} times more each day."
     },
@@ -1144,7 +1144,11 @@
   "settings": {
     "groupHelp": "Help",
     "groupAccount": "Account",
-    "languageRow": "Language"
+    "languageRow": "Language",
+    "tryFree": "Try free",
+    "subscribe": "Subscribe",
+    "trialEndsOn": "Free trial ends on {{date}}",
+    "shareApp": "Share Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fact Deleted",
@@ -1161,7 +1165,7 @@
     "adding": "Adding...",
     "generateMoreTopicsFailedTitle": "Topic generation failed",
     "generateMoreTopicsFailedDescription": "Couldn't generate new topics. Please try again.",
-    "starterPlan": "Mera News Basic",
+    "starterPlan": "Free",
     "individualPlan": "Mera News Individual",
     "professionalPlan": "Mera News Professional",
     "retryTopicGeneration": "Retry"
@@ -3449,5 +3453,35 @@
     "addAnother": "Add another",
     "following": "Following {{story}}",
     "somethingElse": "Something else?"
+  },
+  "meraAiLock": {
+    "cap0": "You tell Mera about yourself",
+    "cap1": "Mera keeps it on your phone",
+    "cap2": "Mera finds topics to track for you",
+    "cap3": "Even ones you don't follow yet",
+    "cap4": "Mera fetches news using all of it",
+    "cap5": "Mera keeps only what's relevant",
+    "cap6": "Mera gives every article a priority",
+    "cap7": "Mera writes why it matters to you",
+    "cap8": "You read what impacts you most",
+    "cap9": "You're all caught up with what impacts you",
+    "cap10": "You can talk to Mera anytime",
+    "cap11": "You can set up your app just by talking to Mera",
+    "cap12": "You can ask Mera to explain anything you read",
+    "cap13": "You can talk to Mera to follow stories",
+    "cap14": "You can talk to Mera to manage your profile",
+    "cap15": "Just talk to Mera",
+    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
+    "tryFree": "Try Mera AI free for 30 days",
+    "enable": "Enable Mera AI",
+    "noPayment": "No payment details. Goes back to Free on its own.",
+    "profileKept": "If you've set up a profile, it's still on your phone."
+  },
+  "trial": {
+    "used": "This account or phone already had a free trial.",
+    "offline": "No connection. Try again when you're back online.",
+    "failed": "Something went wrong. Try again.",
+    "endingTitle": "Your free trial ends soon",
+    "endingBody": "Your free trial ends on {{date}}"
   }
 }

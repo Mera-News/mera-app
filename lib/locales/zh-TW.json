@@ -1225,7 +1225,11 @@
   "settings": {
     "groupHelp": "說明",
     "groupAccount": "帳號",
-    "languageRow": "語言"
+    "languageRow": "語言",
+    "tryFree": "Try free",
+    "subscribe": "Subscribe",
+    "trialEndsOn": "Free trial ends on {{date}}",
+    "shareApp": "Share 梅拉新聞"
   },
   "personaAudit": {
     "title": "個人資料的變更",
@@ -3422,5 +3426,35 @@
     "addAnother": "再新增一個",
     "following": "正在追蹤{{story}}",
     "somethingElse": "Something else?"
+  },
+  "meraAiLock": {
+    "cap0": "You tell 梅拉 about yourself",
+    "cap1": "梅拉 keeps it on your phone",
+    "cap2": "梅拉 finds topics to track for you",
+    "cap3": "Even ones you don't follow yet",
+    "cap4": "梅拉 fetches news using all of it",
+    "cap5": "梅拉 keeps only what's relevant",
+    "cap6": "梅拉 gives every article a priority",
+    "cap7": "梅拉 writes why it matters to you",
+    "cap8": "You read what impacts you most",
+    "cap9": "You're all caught up with what impacts you",
+    "cap10": "You can talk to 梅拉 anytime",
+    "cap11": "You can set up your app just by talking to 梅拉",
+    "cap12": "You can ask 梅拉 to explain anything you read",
+    "cap13": "You can talk to 梅拉 to follow stories",
+    "cap14": "You can talk to 梅拉 to manage your profile",
+    "cap15": "Just talk to 梅拉",
+    "capEncrypt": "梅拉 AI uses end-to-end, zero access encryption",
+    "tryFree": "Try 梅拉 AI free for 30 days",
+    "enable": "Enable 梅拉 AI",
+    "noPayment": "No payment details. Goes back to Free on its own.",
+    "profileKept": "If you've set up a profile, it's still on your phone."
+  },
+  "trial": {
+    "used": "This account or phone already had a free trial.",
+    "offline": "No connection. Try again when you're back online.",
+    "failed": "Something went wrong. Try again.",
+    "endingTitle": "Your free trial ends soon",
+    "endingBody": "Your free trial ends on {{date}}"
   }
 }
