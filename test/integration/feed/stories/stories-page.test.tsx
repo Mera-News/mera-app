@@ -2,13 +2,18 @@
 // in-memory database. Faked: today's hottest stories (useAppHotTopics, the Follow sheet's source), the
 // sheet opener, the scheduler's trigger (no feed sync runs) and the toast host (observed). Covers
 // "+ Follow a story", the empty page at natural height, Trending rows minus what is followed, a tap
-// that follows and moves the story into the followed list, Undo, and a failed follow.
+// that opens the follow preview sheet (Done keeps the story, Cancel leaves none) and a failed follow.
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { take } from 'rxjs';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
+import { useAppSheet } from '@/components/custom/sheets/sheet-store';
 import TrackedStoriesScreen from '@/components/custom/tracked-stories/TrackedStoriesScreen';
 import * as geo from '@/lib/database/services/geo-derivation-service';
-import { trackStory } from '@/lib/database/services/tracked-story-service';
+import { observeActive, trackStory } from '@/lib/database/services/tracked-story-service';
 import * as answers from '@/lib/onboarding-data/answers';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { toastManager } from '@/lib/toast-manager';
@@ -16,11 +21,28 @@ import { initI18nEn } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
-    const { View } = require('react-native');
-    return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+    const { View } = jest.requireActual('react-native');
+    const R = jest.requireActual('react');
+    const MockModal = ({ visible, children, onDismiss }: { visible?: boolean; children?: React.ReactNode; onDismiss?: () => void }) => {
+        const was = R.useRef(visible);
+        R.useEffect(() => {
+            if (was.current && !visible) onDismiss?.();
+            was.current = visible;
+        }, [visible, onDismiss]);
+        return visible ? <View>{children}</View> : null;
+    };
+    return { __esModule: true, default: MockModal };
 });
 const mockOpenFollowSheet = jest.fn();
-jest.mock('@/components/custom/sheets/sheet-store', () => ({ openFollowSheet: () => mockOpenFollowSheet() }));
+jest.mock('@/components/custom/sheets/sheet-store', () => ({
+    ...jest.requireActual('@/components/custom/sheets/sheet-store'),
+    openFollowSheet: () => mockOpenFollowSheet(),
+}));
+jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+jest.mock('react-native-reanimated', () => {
+    const actual = jest.requireActual('react-native-reanimated/mock');
+    return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => false };
+});
 let mockHot: { rows: string[] | null; loading: boolean; fromMera: boolean } = { rows: null, loading: true, fromMera: false };
 const mockHotCountry = jest.fn();
 jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({
@@ -31,9 +53,17 @@ jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({
 }));
 
 let undo: jest.SpyInstance;
+const page = () => (
+    <GestureHandlerRootView>
+        <TrackedStoriesScreen />
+        <AppSheetHost />
+    </GestureHandlerRootView>
+);
+const activeTexts = async () => (await observeActive().pipe(take(1)).toPromise() ?? []).map((r) => r.topicText);
 let error: jest.SpyInstance;
 beforeAll(initI18nEn);
 beforeEach(() => {
+    useAppSheet.setState({ sheet: null, closing: false });
     quietLogger();
     mockOpenFollowSheet.mockClear();
     mockHot = { rows: ['Strike at Rotterdam port', 'ECB rate decision'], loading: false, fromMera: true };
@@ -72,26 +102,45 @@ it('a story already followed is not offered in Trending; nothing to offer hides 
     await waitFor(() => expect(screen.queryByTestId('stories-trending-title')).toBeNull());
 });
 
-it('a tap follows at once: the story joins the followed list, leaves Trending, and Undo unfollows it', async () => {
-    await render(<TrackedStoriesScreen />);
+const tapFirstTrending = async () => {
+    await render(page());
     await screen.findByTestId('stories-trending-0');
-    await fireEvent.press(screen.getByTestId('stories-trending-0'));
-    await waitFor(() => expect(undo).toHaveBeenCalledTimes(1));
-    expect(undo.mock.calls[0][0]).toMatchObject({ title: 'Following Strike at Rotterdam port', undoTestID: 'stories-follow-undo' });
-    await waitFor(() => expect(screen.getByText('Strike at Rotterdam port')).toBeTruthy());
-    expect(trendingTitles()).toEqual(['Follow ECB rate decision, Suggested by Mera']);
+    await act(async () => fireEvent.press(screen.getByTestId('stories-trending-0')));
+    await screen.findByTestId('sheet-follow-trending');
+    await screen.findByTestId('sheet-follow-trending-done');
+};
 
-    expect(await undo.mock.calls[0][0].onUndo()).toBe(true);
-    await waitFor(() => expect(trendingTitles()).toHaveLength(2));
-    expect(screen.getByTestId('tracked-stories-empty')).toBeTruthy();
+it('a tap opens the preview sheet: the story is followed and leaves Trending, no Undo toast', async () => {
+    await tapFirstTrending();
+    expect(screen.getByText('Following Strike at Rotterdam port')).toBeTruthy();
+    expect(await activeTexts()).toEqual(['Strike at Rotterdam port']);
+    await waitFor(() => expect(trendingTitles()).toEqual(['Follow ECB rate decision, Suggested by Mera']));
+    expect(undo).not.toHaveBeenCalled();
 });
 
-it("a follow that could not be saved says so and keeps the row", async () => {
+it('Done closes the sheet and the story stays followed', async () => {
+    await tapFirstTrending();
+    await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-done')));
+    await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+    expect(await activeTexts()).toEqual(['Strike at Rotterdam port']);
+    expect(trendingTitles()).toEqual(['Follow ECB rate decision, Suggested by Mera']);
+});
+
+it('Cancel closes the sheet, leaves no followed story and the row is back in Trending', async () => {
+    await tapFirstTrending();
+    await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-cancel')));
+    await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+    expect(await activeTexts()).toEqual([]);
+    await waitFor(() => expect(trendingTitles()).toHaveLength(2));
+});
+
+it("a follow that could not be saved says so, closes the sheet and keeps the row", async () => {
     jest.spyOn(answers, 'followOnboardingStory').mockResolvedValue('skipped');
-    await render(<TrackedStoriesScreen />);
+    await render(page());
     await screen.findByTestId('stories-trending-0');
-    await fireEvent.press(screen.getByTestId('stories-trending-0'));
+    await act(async () => fireEvent.press(screen.getByTestId('stories-trending-0')));
     await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
+    await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
     expect(undo).not.toHaveBeenCalled();
     expect(trendingTitles()).toHaveLength(2);
 });

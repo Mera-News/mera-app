@@ -1,7 +1,7 @@
 // The Stories tab's one page: "+ Follow a story" (the Follow a story sheet),
 // every followed story live via `observeActive` (unseen first, newest next),
 // then Trending now: today's hottest stories (the Follow sheet's source), one
-// tap follows a row and it moves up into the followed list.
+// tap opens the follow preview (Cancel / Done); once done the story moves up into the followed list.
 //
 // A row: the story's own title (Mera's headline, else its topic; never the
 // article it was followed from) with a tinted "N new" (members since the last
@@ -81,7 +81,6 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
         aiNote,
         followTrending,
         isTrendingFollowed,
-        isTrendingSaving,
     } = useTrackedStoriesScreen();
     // The country Trending asks about, as the Follow a story sheet does: null until read.
     const counts = useOnboardingCounts();
@@ -232,7 +231,6 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                             <TrendingNow
                                 country={counts.country}
                                 isFollowed={isTrendingFollowed}
-                                isSaving={isTrendingSaving}
                                 onFollow={followTrending}
                             />
                         ) : null}
@@ -293,13 +291,12 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
 interface TrendingNowProps {
     readonly country: string | null;
     readonly isFollowed: (label: string) => boolean;
-    readonly isSaving: (label: string) => boolean;
     readonly onFollow: (label: string) => void;
 }
 
-/** Trending now: today's hottest stories not followed yet, each one tap to follow.
+/** Trending now: today's hottest stories not followed yet, each one tap opens its follow preview.
  *  Hidden while loading and when nothing is left to offer. */
-const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, isSaving, onFollow }) => {
+const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, onFollow }) => {
     const { t } = useTranslation();
     const c = useColors();
     const hot = useAppHotTopics(country);
@@ -315,19 +312,14 @@ const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, isSaving
                 {t('trackedStories.trendingNow')}
             </Text>
             {rows.map((label, i) => {
-                const saving = isSaving(label);
                 return (
                     <PressableCard
                         key={label}
                         onPress={() => onFollow(label)}
-                        disabled={saving}
                         accessibilityRole="button"
-                        accessibilityState={{ busy: saving }}
                         accessibilityLabel={
-                            saving
-                                ? `${label}, ${t('trackedStories.rowFollowing')}`
-                                : t('trackedStories.followStoryA11y', { story: label }) +
-                                  (hot.fromMera ? `, ${t('onboarding.v2.facts.suggestedByMera')}` : '')
+                            t('trackedStories.followStoryA11y', { story: label }) +
+                            (hot.fromMera ? `, ${t('onboarding.v2.facts.suggestedByMera')}` : '')
                         }
                         testID={`stories-trending-${i}`}
                     >
@@ -335,20 +327,11 @@ const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, isSaving
                             <Text numberOfLines={2} style={{ flex: 1, minWidth: 0, color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600' }}>
                                 {label}
                             </Text>
-                            {saving ? (
-                                <View style={styles.following}>
-                                    <MaterialIcons name="check" size={16} color={c.positive} />
-                                    <Text style={{ color: c.positive, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
-                                        {t('trackedStories.rowFollowing')}
-                                    </Text>
-                                </View>
-                            ) : (
-                                <View style={[styles.followPill, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}>
-                                    <Text style={{ color: c.ink, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
-                                        {t('trackedStories.follow')}
-                                    </Text>
-                                </View>
-                            )}
+                            <View style={[styles.followPill, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}>
+                                <Text style={{ color: c.ink, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
+                                    {t('trackedStories.follow')}
+                                </Text>
+                            </View>
                         </View>
                     </PressableCard>
                 );
@@ -373,7 +356,6 @@ const styles = StyleSheet.create({
     dot: { width: 6, height: 6, borderRadius: 3 },
     trendingCard: { paddingRight: 12 },
     followPill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-    following: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 4 },
     // A 44pt frame given back by negative margins, never hitSlop.
     unfollow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

@@ -14,8 +14,9 @@ import { feedbackSubjectFromSuggestion, type FeedbackSubject } from '@/component
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
 import { resetAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
-import { openFollowArticleSheet, openFollowSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { openFollowArticleSheet, openFollowSheet, openFollowTrendingSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
+import { toastManager } from '@/lib/toast-manager';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { initI18nEn, signInFixtureAccount } from '@/test/helpers';
 import { seedSuggestion } from '@/test/integration/feed/detail/seed';
@@ -264,5 +265,64 @@ describe('Follow this story, from an article', () => {
         expect(screen.getByText('Follow another angle', { includeHiddenElements: true })).toBeTruthy();
         await act(async () => fireEvent.press(angle));
         await waitFor(() => expect(useAppSheet.getState().sheet).toEqual({ kind: 'follow' }));
+    });
+});
+
+describe('Follow a trending story', () => {
+    it('follows once, hides the footer until the save lands, then Done closes and keeps the story', async () => {
+        let resolve!: (v: 'followed') => void;
+        mockFollow.mockImplementationOnce(() => new Promise((r) => (resolve = r)));
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await act(() => new Promise((r) => setTimeout(r, 50)));
+        expect(mockFollow).toHaveBeenCalledTimes(1);
+        expect(mockFollow).toHaveBeenCalledWith({ label: 'ECB rate decision', searchText: 'ECB rate decision' });
+        expect(screen.getByTestId('sheet-follow-trending')).toBeTruthy();
+        expect(screen.queryByTestId('sheet-follow-trending-done', { includeHiddenElements: true })).toBeNull();
+        await act(async () => resolve('followed'));
+        expect(await screen.findByText('Following ECB rate decision')).toBeTruthy();
+        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-trending-done')));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        expect(mockUnfollow).not.toHaveBeenCalled();
+        expect(mockFollow).toHaveBeenCalledTimes(1);
+    });
+
+    it('Cancel unfollows what the sheet made and closes', async () => {
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-trending-cancel')));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        expect(mockUnfollow).toHaveBeenCalledWith('ECB rate decision');
+    });
+
+    it('an already followed story is never deleted by Cancel', async () => {
+        mockFollow.mockResolvedValueOnce('already' as never);
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-trending-cancel')));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        expect(mockUnfollow).not.toHaveBeenCalled();
+    });
+
+    it('a failed delete says so and still closes', async () => {
+        const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
+        mockUnfollow.mockResolvedValueOnce(false);
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-trending-cancel')));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        expect(error).toHaveBeenCalledTimes(1);
+        error.mockRestore();
+    });
+
+    it('a follow that could not be saved toasts and closes with nothing left', async () => {
+        const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
+        mockFollow.mockResolvedValueOnce('skipped' as never);
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", '');
+        expect(mockUnfollow).not.toHaveBeenCalled();
+        error.mockRestore();
     });
 });

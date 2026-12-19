@@ -1,6 +1,6 @@
 // The app's sheets, drawn once from the logged-in layout (sheet-store says which). Each is an onboarding
 // step in a StepSheet: Add a fact (FactsStep), Follow a story (FollowStep with today's hottest stories)
-// and Follow this story from an article. The store is cleared once the sheet has gone, never on close,
+// Follow this story from an article, and a Trending now story (previewed with Cancel and Done). The store is cleared once the sheet has gone, never on close,
 // so a reopen waits for the Modal to leave. The article sheet's "Something else?" turns it into Follow a
 // story, in the same sheet.
 import React, { useState } from 'react';
@@ -12,6 +12,7 @@ import { useOnboardingCounts } from '@/components/custom/onboarding/flow/deps';
 import type { OnboardingCounts } from '@/components/custom/onboarding/flow/onboarding-step';
 
 import FollowArticleSheet from './FollowArticleSheet';
+import FollowTrendingSheet from './FollowTrendingSheet';
 import { clearAppSheet, closeAppSheet, useAppSheet, type AppSheet } from './sheet-store';
 import StepSheet from './StepSheet';
 
@@ -27,12 +28,21 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
     const counts = useOnboardingCounts();
     // The article sheet's "Something else?": from then on the sheet is the free-text follow.
     const [ownWords, setOwnWords] = useState(false);
-    const testID = sheet.kind === 'fact' ? 'sheet-fact' : sheet.kind === 'follow' ? 'sheet-follow' : 'sheet-follow-article';
+    const testID =
+        sheet.kind === 'fact'
+            ? 'sheet-fact'
+            : sheet.kind === 'follow'
+              ? 'sheet-follow'
+              : sheet.kind === 'follow-trending'
+                ? 'sheet-follow-trending'
+                : 'sheet-follow-article';
     return (
         <StepSheet visible={visible} onClose={closeAppSheet} onClosed={clearAppSheet} testID={testID}>
             {(round) =>
                 !counts ? null : sheet.kind === 'fact' ? (
                     <FactsStep key={round} host="sheet" nth={1} counts={counts} onDone={closeAppSheet} />
+                ) : sheet.kind === 'follow-trending' ? (
+                    <FollowTrendingSheet key={round} label={sheet.label} />
                 ) : sheet.kind === 'follow' || ownWords ? (
                     <FollowSheetStep key={round} counts={counts} autoFocus={ownWords} />
                 ) : (
