@@ -12,6 +12,7 @@ import { buildOnboardingPrompt } from '@/lib/onboarding-ai/prompts';
 import { useAppLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useIsOnDeviceProcessing } from '@/lib/stores/mera-protocol-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
+import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { SUPPORTED_LANGUAGES } from '@/lib/supported-languages';
 import { prewarm } from '@/modules/mera-on-device-llm';
 
@@ -169,7 +170,9 @@ export function warmOnboardingModels(): void {
             if (warmed.has(key)) return;
             warmed.add(key);
             if (!device) {
-                prewarmCloudChat({ ping: true, routing: true });
+                // The ping rides the chat lane, which the gateway refuses on Free (402); that would set
+                // readiness to error and switch off the free follow suggestions for the session.
+                prewarmCloudChat({ ping: getMeraAi() === 'on', routing: true });
                 return;
             }
             if (!(await builtInReady(language))) return;
