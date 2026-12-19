@@ -3,6 +3,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
     Platform,
     Pressable,
+    ScrollView,
+    type ScrollViewInstance,
     StyleSheet,
     Text,
     View,
@@ -29,7 +31,7 @@ import { hapticSelection } from '@/lib/haptics';
 import { useColors } from '@/lib/theme/tokens';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
 
-import { HEADER_METRICS, headerOptionParts, headerTrackMode } from './fit';
+import { HEADER_METRICS, headerOptionParts, headerTrackFit } from './fit';
 import { fillAt, settleFill, type OptionBox } from './fill';
 
 export interface SegmentedOption<T extends string> {
@@ -301,9 +303,9 @@ function HeaderTrack<T extends string>({
         const w = Math.ceil(e.nativeEvent.lines[0]?.width ?? 0);
         setWidths((prev) => (prev[key] === w ? prev : { ...prev, [key]: w }));
     }, []);
-    const fitMode = useMemo(
+    const fit = useMemo(
         () =>
-            headerTrackMode(
+            headerTrackFit(
                 options.map((o) => widths[o.label]),
                 availableWidth,
                 HEADER_METRICS,
@@ -311,8 +313,17 @@ function HeaderTrack<T extends string>({
             ),
         [options, widths, availableWidth, namesFirst],
     );
-    const mode = iconsOnly ? 'compact' : fitMode;
-    return (
+    const mode = iconsOnly ? 'compact' : fit.mode;
+    const scrolls = mode === 'scroll';
+    const nameScale = iconsOnly ? 1 : fit.scale;
+    // A scrolling track keeps the picked option in view.
+    const scrollRef = useRef<ScrollViewInstance>(null);
+    useEffect(() => {
+        if (!scrolls || !availableWidth) return;
+        const b = boxesRef.current[pickedIndex];
+        if (b) scrollRef.current?.scrollTo({ x: Math.max(0, b.x + b.width / 2 - availableWidth / 2), animated: motionAllowed });
+    }, [scrolls, pickedIndex, availableWidth, measured, motionAllowed]);
+    const track = (
         // The track glides to its new width with its options.
         <Animated.View
             layout={reduceMotion ? undefined : optionReflow}
@@ -322,8 +333,10 @@ function HeaderTrack<T extends string>({
                 styles.track,
                 styles.headerTrack,
                 { backgroundColor: colors.trackFill, borderColor: colors.trackBorder },
-                availableWidth ? { maxWidth: availableWidth } : null,
-                fullWidth && availableWidth ? { width: availableWidth } : null,
+                // Scrolling: the track's own maxWidth '100%' would resolve against the
+                // scroller and squeeze the picked name instead of overflowing.
+                scrolls ? styles.headerTrackScrolls : availableWidth ? { maxWidth: availableWidth } : null,
+                fullWidth && availableWidth && !scrolls ? { width: availableWidth } : null,
                 style,
             ]}
         >
@@ -351,7 +364,8 @@ function HeaderTrack<T extends string>({
                     onLayout={(e) => onOptionLayout(i, e)}
                     on={o.value === value}
                     stillFill={!measured && o.value === value}
-                    even={fullWidth}
+                    even={fullWidth && !scrolls}
+                    nameScale={nameScale}
                     parts={headerOptionParts(o.value === value, mode)}
                     onPress={() => {
                         if (o.value !== value) onChange(o.value);
@@ -360,6 +374,18 @@ function HeaderTrack<T extends string>({
                 />
             ))}
         </Animated.View>
+    );
+    if (!scrolls) return track;
+    return (
+        <ScrollView
+            ref={scrollRef}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={[styles.headerScroller, availableWidth ? { maxWidth: availableWidth } : null]}
+            testID={testID ? `${testID}-scroller` : undefined}
+        >
+            {track}
+        </ScrollView>
     );
 }
 
@@ -372,9 +398,12 @@ function HeaderOption<T extends string>({
     onLayout,
     stillFill,
     even = false,
+    nameScale = 1,
     testID,
 }: {
     option: SegmentedOption<T>;
+    /** Names-first tracks shrink their names to fit (fit.ts). */
+    nameScale?: number;
     onLayout: (e: LayoutChangeEvent) => void;
     stillFill: boolean;
     /** Split the track evenly with the other options (`fullWidth`). */
@@ -411,7 +440,12 @@ function HeaderOption<T extends string>({
             exiting={reduceMotion ? undefined : labelOut}
             numberOfLines={1}
             maxFontSizeMultiplier={MAX_FONT_SCALE.chrome}
-            style={[styles.headerLabel, styles.headerLabelShrink, { color: ink, fontWeight: on ? '700' : '500' }]}
+            style={[
+                styles.headerLabel,
+                styles.headerLabelShrink,
+                nameScale < 1 ? scaledLabel(nameScale) : null,
+                { color: ink, fontWeight: on ? '700' : '500' },
+            ]}
         >
             {option.label}
         </Animated.Text>
@@ -461,6 +495,11 @@ function HeaderOption<T extends string>({
             />
         </Animated.View>
     );
+}
+
+/** A header name at `scale` of its size, its leading kept at 1.35x. */
+function scaledLabel(scale: number) {
+    return { fontSize: styles.headerLabel.fontSize * scale, lineHeight: styles.headerLabel.lineHeight * scale };
 }
 
 const styles = StyleSheet.create({
@@ -517,6 +556,8 @@ const styles = StyleSheet.create({
     // >= 1.35x the size, so Devanagari and Thai marks are never clipped.
     headerLabel: { fontSize: 15.5, lineHeight: 21 },
     headerLabelShrink: { flexShrink: 1 },
+    headerScroller: { flexGrow: 0, alignSelf: 'center' },
+    headerTrackScrolls: { maxWidth: 100000 },
     // Off screen and unclipped: labels measure at their natural width.
     measurer: { position: 'absolute', top: 0, left: 0, width: 4000, flexDirection: 'row', alignItems: 'flex-start', opacity: 0 },
     dot: {

@@ -1,9 +1,12 @@
 // The header track's label rule (owner), measured widths in, a mode out, so
-// it is tested without a renderer. The track never scrolls.
+// it is tested without a renderer.
 //  - `names`: names only, no icons (Library, You: when every NAME fits).
 //  - `full`: icon and name on every option (Feed: when they all fit).
-//  - `compact`: icons, and only the selected option's name. What any track
-//    falls back to: long locales, large text sizes.
+//  - `compact`: icons, and only the selected option's name. What an icon
+//    track falls back to: long locales, large text sizes.
+//  - `scroll`: names only, at the smallest size, on a track that scrolls
+//    (Library, You: when the names do not fit even shrunk; they have no icons).
+// Names-first tracks shrink their names to fit first, down to 12pt (owner).
 
 export interface HeaderTrackMetrics {
   /** An option's padding on each side. */
@@ -56,12 +59,35 @@ export function allHeaderLabelsFit(
   return total <= available;
 }
 
-export type HeaderTrackMode = 'names' | 'full' | 'compact';
+export type HeaderTrackMode = 'names' | 'full' | 'compact' | 'scroll';
+
+/** The smallest a names-first track's names shrink to: 12pt of 15.5 (owner). */
+export const HEADER_MIN_NAME_SCALE = 12 / 15.5;
 
 /**
- * The track's mode. `namesFirst` (Library, You): names alone when they all
- * fit, else compact. Otherwise (Feed): icons and names when they all fit,
- * else compact. Compact until everything is measured.
+ * The scale (1 at most) at which every name fits on one names-only track, or
+ * null when even `minScale` is too wide. Undefined until measured.
+ */
+export function headerNamesScale(
+  labelWidths: readonly (number | undefined)[],
+  available: number | null,
+  m: HeaderTrackMetrics,
+  minScale: number = HEADER_MIN_NAME_SCALE,
+): number | null | undefined {
+  if (available === null || available <= 0 || labelWidths.some((w) => w === undefined)) return undefined;
+  const text = (labelWidths as number[]).reduce((a, w) => a + w, 0);
+  const room = available - m.chrome - labelWidths.length * 2 * m.namesPad;
+  if (text <= room) return 1;
+  // 2% slack: a shrunk line does not scale exactly with its size.
+  const scale = (room / text) * 0.98;
+  return scale >= minScale ? scale : null;
+}
+
+/**
+ * The track's mode and its names' scale. `namesFirst` (Library, You): names
+ * alone, shrunk down to `HEADER_MIN_NAME_SCALE` to fit, else names at that
+ * size on a scrolling track. Otherwise (Feed): icons and names when they all
+ * fit, else compact. Compact until everything is measured.
  */
 export function headerTrackMode(
   labelWidths: readonly (number | undefined)[],
@@ -69,12 +95,25 @@ export function headerTrackMode(
   m: HeaderTrackMetrics,
   namesFirst: boolean,
 ): HeaderTrackMode {
-  const fits = allHeaderLabelsFit(labelWidths, available, m, !namesFirst);
-  if (fits !== true) return 'compact';
-  return namesFirst ? 'names' : 'full';
+  return headerTrackFit(labelWidths, available, m, namesFirst).mode;
+}
+
+export function headerTrackFit(
+  labelWidths: readonly (number | undefined)[],
+  available: number | null,
+  m: HeaderTrackMetrics,
+  namesFirst: boolean,
+): { mode: HeaderTrackMode; scale: number } {
+  if (namesFirst) {
+    const scale = headerNamesScale(labelWidths, available, m);
+    if (scale === undefined) return { mode: 'compact', scale: 1 };
+    return scale === null ? { mode: 'scroll', scale: HEADER_MIN_NAME_SCALE } : { mode: 'names', scale };
+  }
+  const fits = allHeaderLabelsFit(labelWidths, available, m, true);
+  return { mode: fits === true ? 'full' : 'compact', scale: 1 };
 }
 
 /** Whether an option shows its name, and its icon, in `mode`. */
 export function headerOptionParts(selected: boolean, mode: HeaderTrackMode): { label: boolean; icon: boolean } {
-  return { label: selected || mode !== 'compact', icon: mode !== 'names' };
+  return { label: selected || mode !== 'compact', icon: mode === 'full' || mode === 'compact' };
 }
