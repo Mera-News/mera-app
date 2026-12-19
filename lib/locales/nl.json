@@ -3493,5 +3493,10 @@
     "failed": "Er ging iets mis. Probeer het opnieuw.",
     "endingTitle": "Je gratis proefperiode eindigt binnenkort",
     "endingBody": "Je gratis proefperiode eindigt op {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Welkom terug bij {{plan}}",
+    "restore": "Herstellen uit back-up",
+    "fresh": "Opnieuw instellen"
   }
 }

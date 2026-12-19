@@ -3470,5 +3470,10 @@
     "failed": "Đã có lỗi xảy ra. Hãy thử lại.",
     "endingTitle": "Bản dùng thử miễn phí sắp kết thúc",
     "endingBody": "Bản dùng thử miễn phí của bạn kết thúc vào {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Chào mừng bạn trở lại {{plan}}",
+    "restore": "Khôi phục từ bản sao lưu",
+    "fresh": "Thiết lập từ đầu"
   }
 }

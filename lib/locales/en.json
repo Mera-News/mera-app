@@ -1025,6 +1025,11 @@
     "feedCacheClearedTitle": "Feed cache cleared",
     "feedCacheClearedBody": "Mera is fetching and scoring your news again."
   },
+  "welcomeBack": {
+    "title": "Welcome back to {{plan}}",
+    "restore": "Restore from backup",
+    "fresh": "Set up from scratch"
+  },
   "backup": {
     "title": "Backup",
     "errorTitle": "Something went wrong",

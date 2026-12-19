@@ -1,0 +1,285 @@
+// The ONE restore path, shared by the Backup screen (`useBackupSection`) and the
+// Welcome back screen: where the backup is, the newest one there, the recovery
+// code, then the restore and the restart. Restore never calls
+// `setBackupProviderId`, so backup for this phone stays off afterwards.
+//
+// Welcome back adds three things through options, nothing else differs:
+// `trustStoredKey` (a key that survived the reinstall in the keychain is tried
+// before the code is asked for; the importer refuses a wrong key before it
+// touches any data), `confirm: false` (nothing on the phone to replace yet) and
+// `beforeRestart` (writes onboarding_done so the relaunch lands in the app).
+
+import { Q } from '@nozbe/watermelondb';
+import { useCallback, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AppState } from 'react-native';
+
+import type { BackupProviderId } from '@/lib/backup/backup-settings';
+import { listBackups, runRestore, verifyProviderAccess } from '@/lib/backup/backup-service';
+import { adoptRecoveryCode, getBackupKey } from '@/lib/backup/key-store';
+import { connectGoogleDrive, googleDriveProvider, type DriveConnectResult } from '@/lib/backup/providers/google-drive';
+import { icloudProvider } from '@/lib/backup/providers/icloud';
+import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
+import type { BackupProvider } from '@/lib/backup/types';
+import { requestRestart, restartIsAvailable, restartWouldReload } from '@/lib/app-restart';
+import database from '@/lib/database';
+import { getSetting } from '@/lib/database/services/setting-service';
+import { showDialog } from '@/lib/dialog';
+import logger from '@/lib/logger';
+import { toastManager } from '@/lib/toast-manager';
+
+export type RestoreStep = 'idle' | 'where' | 'code' | 'restoring';
+export type FoundBackup = { source: BackupProviderId; path: string; at: number | null };
+
+export function cloudProviderFor(id: BackupProviderId): BackupProvider | null {
+  if (id === 'icloud') return icloudProvider;
+  if (id === 'google-drive') return googleDriveProvider;
+  return null;
+}
+
+/** Connect (if needed) and prove the credential really works, so a Drive
+ *  scope problem surfaces as an error and never as "no backups". */
+export function useReachProvider(driveReady: boolean, setDriveReady: (ready: boolean) => void) {
+  const { t } = useTranslation();
+  const tRef = useRef(t);
+  tRef.current = t;
+
+  const reportDriveFailure = useCallback((result: Exclude<DriveConnectResult, { ok: true }>) => {
+    if (result.reason === 'cancelled') return; // a choice, not an error
+    const key =
+      result.reason === 'play-services'
+        ? 'backup.drivePlayServices'
+        : result.reason === 'misconfigured'
+          ? 'backup.driveMisconfigured'
+          : 'backup.driveFailed';
+    const detail = 'detail' in result ? result.detail : '';
+    if (detail) {
+      logger.captureException(new Error(`Drive connect failed: ${detail}`), {
+        tags: { screen: 'backup', action: 'connect-drive', reason: result.reason },
+      });
+    }
+    toastManager.showError(
+      tRef.current('backup.driveFailedTitle'),
+      __DEV__ && detail ? `${tRef.current(key)} (${detail})` : tRef.current(key),
+    );
+  }, []);
+
+  return useCallback(
+    async (id: BackupProviderId): Promise<BackupProvider | null> => {
+      if (id === 'google-drive' && !driveReady) {
+        const result = await connectGoogleDrive();
+        if (!result.ok) {
+          reportDriveFailure(result);
+          return null;
+        }
+        setDriveReady(true);
+      }
+      const cloud = cloudProviderFor(id);
+      if (cloud) await verifyProviderAccess(cloud);
+      return cloud;
+    },
+    [driveReady, setDriveReady, reportDriveFailure],
+  );
+}
+
+/** A refusal that means "this key does not open that backup", raised before any data is touched. */
+function isKeyRefusal(err: unknown): boolean {
+  const reason = (err as { reason?: string } | null)?.reason;
+  return reason === 'wrong-key' || reason === 'no-key';
+}
+
+/**
+ * The backup's persona row carries the account that made it. After an iOS reinstall this
+ * sign-in is a NEW account, and the gate reads a foreign `user_personas` row as evidence of
+ * a cross-user leak and wipes everything just restored. The row is rebuilt from the server
+ * (`fetchUserPersona`), so a foreign one is dropped; the gate's check stays as it is.
+ */
+async function dropForeignPersona(): Promise<void> {
+  const me = await getSetting('cached_user_id');
+  await database.write(async () => {
+    const col = database.get('user_personas');
+    const rows = await (me ? col.query(Q.where('user_id', Q.notEq(me))) : col.query()).fetch();
+    if (rows.length > 0) await database.batch(rows.map((r) => r.prepareDestroyPermanently()));
+  });
+}
+
+/** requestRestart drops a refused request (app in the background, cooldown, a hold): ask again at the next return. */
+function restartOnNextReturn(): void {
+  // shortcut: one retry; a return that is still refused leaves the stores stale until the next restart.
+  const sub = AppState.addEventListener('change', (state) => {
+    if (state !== 'active') return;
+    sub.remove();
+    void requestRestart('restore');
+  });
+}
+
+export function useRestoreFlow(opts: {
+  reachProvider: (id: BackupProviderId) => Promise<BackupProvider | null>;
+  setBusy: (busy: string | null) => void;
+  fail: (err: unknown, where: string) => void;
+  trustStoredKey?: boolean;
+  confirm?: boolean;
+  beforeRestart?: () => Promise<void>;
+  /** No reload now (an inert build, or refused at that moment); default: a toast saying to reopen the app. */
+  onNoRestart?: () => void;
+}) {
+  const { t } = useTranslation();
+  const tRef = useRef(t);
+  tRef.current = t;
+  // Callers pass fresh closures each render; the callbacks below read the latest.
+  const optsRef = useRef(opts);
+  optsRef.current = opts;
+
+  const [rstep, setRstep] = useState<RestoreStep>('idle');
+  const [rsource, setRsource] = useState<BackupProviderId | null>(null);
+  const [found, setFound] = useState<FoundBackup | null>(null);
+  const [typedCode, setTypedCode] = useState('');
+  const [restored, setRestored] = useState(0);
+  // One look-or-restore at a time: two would share the scratch file and the tables.
+  const inFlight = useRef(false);
+
+  /** Runs the restore with the key in the keychain. False when it did not finish. */
+  const run = useCallback(async (target: FoundBackup, quietOnKeyRefusal: boolean): Promise<boolean> => {
+    const { fail, beforeRestart, onNoRestart } = optsRef.current;
+    const cloud = cloudProviderFor(target.source);
+    if (!cloud) return false;
+    setRestored(0);
+    setRstep('restoring');
+    try {
+      const result = await runRestore(cloud, target.path, (p) => setRestored(p.rowsRestored));
+      toastManager.showSuccess(
+        tRef.current('backup.restoredTitle'),
+        tRef.current('backup.restoredDescription', { count: result.rowsRestored }),
+      );
+      setFound(null);
+      try {
+        await dropForeignPersona();
+      } catch (err) {
+        logger.captureException(err, { tags: { screen: 'backup', action: 'drop-foreign-persona' } });
+      }
+      if (beforeRestart) {
+        try {
+          await beforeRestart();
+        } catch (err) {
+          // The data is back; a missed row costs the wizard on relaunch, never data.
+          logger.captureException(err, { tags: { screen: 'backup', action: 'before-restart' } });
+        }
+      }
+      // RELOAD rather than re-hydrate: the restore replaced rows under every
+      // store. Through the one restart authority. Checked in the same tick as the
+      // call, so a true answer is the reload; the screen stays on 'restoring'.
+      if (restartWouldReload('restore')) {
+        await requestRestart('restore');
+        return true;
+      }
+      if (restartIsAvailable()) restartOnNextReturn();
+      // The card folds back; backup for this phone stays off until turned on.
+      setRstep('idle');
+      if (onNoRestart) onNoRestart();
+      else toastManager.showSuccess(tRef.current('backup.restoredTitle'), tRef.current('backup.restartNeeded'));
+      return true;
+    } catch (err) {
+      if (!(quietOnKeyRefusal && isKeyRefusal(err))) fail(err, 'run-restore');
+      setRstep('code');
+      return false;
+    }
+  }, []);
+
+  const lookForBackup = useCallback(
+    async (source?: BackupProviderId) => {
+      const id = source ?? rsource;
+      if (!id || inFlight.current) return;
+      inFlight.current = true;
+      const { reachProvider, setBusy, fail, trustStoredKey } = optsRef.current;
+      try {
+        let target: FoundBackup;
+        let storedKey = false;
+        try {
+          setBusy('list');
+          const cloud = await reachProvider(id);
+          if (!cloud) return;
+          const paths = await listBackups(cloud); // newest first
+          if (paths.length === 0) {
+            toastManager.showInfo(tRef.current('backup.restoreEmpty'));
+            return;
+          }
+          target = { source: id, path: paths[0], at: createdAtFromRemoteFilename(paths[0]) };
+          setFound(target);
+          // A key that survived a reinstall may already open it: ask for the code only when it does not.
+          // Decided before busy clears, so no control turns back on in between.
+          storedKey = !!trustStoredKey && !!(await getBackupKey().catch(() => null));
+          if (storedKey) setRstep('restoring');
+        } catch (err) {
+          fail(err, 'choose-source');
+          return;
+        } finally {
+          setBusy(null);
+        }
+        if (storedKey) await run(target, true);
+        else setRstep('code');
+      } finally {
+        inFlight.current = false;
+      }
+    },
+    [rsource, run],
+  );
+
+  const restoreWithCode = async (target: FoundBackup) => {
+    const { setBusy, fail, confirm = true } = optsRef.current;
+    try {
+      setBusy('adopt');
+      // Crockford already forgives case, hyphens and I/L/O, so a refusal really
+      // means the code is wrong.
+      const ok = await adoptRecoveryCode(typedCode);
+      if (!ok) {
+        toastManager.showError(tRef.current('backup.codeWrongTitle'), tRef.current('backup.codeWrong'));
+        return;
+      }
+    } catch (err) {
+      fail(err, 'adopt-code');
+      return;
+    } finally {
+      setBusy(null);
+    }
+    if (confirm) {
+      const confirmed = await showDialog({
+        title: tRef.current('backup.restoreConfirmTitle'),
+        body: tRef.current('backup.restoreConfirmDescription'),
+        confirmLabel: tRef.current('backup.restoreConfirmAction'),
+        cancelLabel: tRef.current('common.cancel'),
+        destructive: true,
+      });
+      if (!confirmed) return;
+    }
+    // Cleared first: the typed code holds a hard restart hold that would block the restart.
+    setTypedCode('');
+    await run(target, false);
+  };
+
+  const restore = useCallback(async () => {
+    const target = found;
+    if (!target || !cloudProviderFor(target.source) || inFlight.current) return;
+    inFlight.current = true;
+    try {
+      await restoreWithCode(target);
+    } finally {
+      inFlight.current = false;
+    }
+  // restoreWithCode is rebuilt with typedCode; listed through it.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [found, typedCode, run]);
+
+  return {
+    rstep,
+    setRstep,
+    rsource,
+    setRsource,
+    found,
+    setFound,
+    typedCode,
+    setTypedCode,
+    restored,
+    lookForBackup,
+    restore,
+  };
+}

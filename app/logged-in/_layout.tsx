@@ -48,6 +48,13 @@ export default function LoggedInLayout() {
           }}
         />
         <Stack.Screen
+          name="welcome-back"
+          options={{
+            headerShown: false,
+            animation: push
+          }}
+        />
+        <Stack.Screen
           name="app_container"
           options={{
             headerShown: false,

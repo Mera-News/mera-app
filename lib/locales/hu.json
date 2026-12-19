@@ -3490,5 +3490,10 @@
     "failed": "Valami hiba történt. Próbáld újra.",
     "endingTitle": "Az ingyenes próbaidőszakod hamarosan véget ér",
     "endingBody": "Az ingyenes próbaidőszakod ekkor jár le: {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Üdv újra a {{plan}} csomagban",
+    "restore": "Visszaállítás biztonsági mentésből",
+    "fresh": "Beállítás nulláról"
   }
 }

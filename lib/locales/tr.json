@@ -3495,5 +3495,10 @@
     "failed": "Bir şeyler ters gitti. Tekrar dene.",
     "endingTitle": "Ücretsiz denemen yakında bitiyor",
     "endingBody": "Ücretsiz denemen {{date}} tarihinde bitiyor"
+  },
+  "welcomeBack": {
+    "title": "{{plan}} planına tekrar hoş geldiniz",
+    "restore": "Yedekten geri yükle",
+    "fresh": "Sıfırdan kur"
   }
 }

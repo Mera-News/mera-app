@@ -387,6 +387,11 @@ function runStoreSync(userId: string): Promise<void> {
   return storeSyncInFlight;
 }
 
+/** Settles when the store sync running now (if any) has finished. Never rejects. */
+export function storeSyncSettled(): Promise<void> {
+  return storeSyncInFlight ?? Promise.resolve();
+}
+
 /** Test seam. */
 export function __resetStoreSyncForTests(): void {
   pendingStoreSyncUserId = null;

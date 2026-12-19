@@ -3493,5 +3493,10 @@
     "failed": "Etwas ist schiefgelaufen. Versuch es erneut.",
     "endingTitle": "Deine kostenlose Testphase endet bald",
     "endingBody": "Deine kostenlose Testphase endet am {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Willkommen zurück bei {{plan}}",
+    "restore": "Aus Backup wiederherstellen",
+    "fresh": "Neu einrichten"
   }
 }

@@ -3778,5 +3778,10 @@
     "failed": "Aeth rhywbeth o'i le. Rhowch gynnig arall arni.",
     "endingTitle": "Mae eich treial am ddim yn dod i ben yn fuan",
     "endingBody": "Mae eich treial am ddim yn dod i ben ar {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Croeso yn ôl i {{plan}}",
+    "restore": "Adfer o gopi wrth gefn",
+    "fresh": "Sefydlu o'r dechrau"
   }
 }

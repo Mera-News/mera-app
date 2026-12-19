@@ -3499,5 +3499,10 @@
     "failed": "Qualcosa è andato storto. Riprova.",
     "endingTitle": "La tua prova gratuita sta per finire",
     "endingBody": "La tua prova gratuita termina il {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Bentornato su {{plan}}",
+    "restore": "Ripristina dal backup",
+    "fresh": "Configura da zero"
   }
 }

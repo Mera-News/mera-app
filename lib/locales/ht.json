@@ -3490,5 +3490,10 @@
     "failed": "Yon erè fèt. Eseye ankò.",
     "endingTitle": "Esè gratis ou an pral fini talè",
     "endingBody": "Esè gratis ou an fini sou {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Byenveni nan {{plan}}",
+    "restore": "Restore depi backup",
+    "fresh": "Konfigire depi zewo"
   }
 }

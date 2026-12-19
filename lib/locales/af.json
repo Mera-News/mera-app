@@ -3490,5 +3490,10 @@
     "failed": "Iets het verkeerd gegaan. Probeer weer.",
     "endingTitle": "Jou gratis proef eindig binnekort",
     "endingBody": "Jou gratis proef eindig op {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Welkom terug by {{plan}}",
+    "restore": "Herstel vanaf rugsteun",
+    "fresh": "Stel van nuuts af"
   }
 }

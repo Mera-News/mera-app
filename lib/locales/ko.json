@@ -3468,5 +3468,10 @@
     "failed": "문제가 생겼어요. 다시 시도해 주세요.",
     "endingTitle": "무료 체험이 곧 끝나요",
     "endingBody": "무료 체험이 {{date}}에 끝나요."
+  },
+  "welcomeBack": {
+    "title": "{{plan}}에 다시 오신 것을 환영해요",
+    "restore": "백업에서 복원",
+    "fresh": "처음부터 설정"
   }
 }

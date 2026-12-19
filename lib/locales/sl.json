@@ -3634,5 +3634,10 @@
     "failed": "Nekaj je šlo narobe. Poskusi znova.",
     "endingTitle": "Brezplačni preizkus se kmalu izteče",
     "endingBody": "Brezplačni preizkus se izteče {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Dobrodošli nazaj v {{plan}}",
+    "restore": "Obnovi iz varnostne kopije",
+    "fresh": "Nastavi od začetka"
   }
 }

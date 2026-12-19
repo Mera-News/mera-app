@@ -3490,5 +3490,10 @@
     "failed": "Något gick fel. Försök igen.",
     "endingTitle": "Din gratis provperiod slutar snart",
     "endingBody": "Din gratis provperiod slutar {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Välkommen tillbaka till {{plan}}",
+    "restore": "Återställ från säkerhetskopia",
+    "fresh": "Konfigurera från början"
   }
 }

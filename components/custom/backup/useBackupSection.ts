@@ -15,34 +15,27 @@ import {
   setBackupProviderId,
   type BackupProviderId,
 } from '@/lib/backup/backup-settings';
-import { listBackups, runBackup, runRestore, verifyProviderAccess } from '@/lib/backup/backup-service';
+import { listBackups, runBackup } from '@/lib/backup/backup-service';
 import {
-  adoptRecoveryCode,
   clearBackupKey,
   ensureBackupKey,
   getRecoveryCode,
   isBackupConfigured,
   markRecoveryCodeConfirmed,
 } from '@/lib/backup/key-store';
-import {
-  connectGoogleDrive,
-  googleDriveProvider,
-  isGoogleDriveConfigured,
-  type DriveConnectResult,
-} from '@/lib/backup/providers/google-drive';
+import { googleDriveProvider, isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
 import { icloudProvider, isICloudSupported } from '@/lib/backup/providers/icloud';
 import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
 import { backgroundBackupIsAvailable } from '@/lib/background/backup-task';
 import type { BackupCadence, BackupProvider } from '@/lib/backup/types';
-import { requestRestart, restartIsAvailable } from '@/lib/app-restart';
 import { showDialog } from '@/lib/dialog';
 import { hapticSuccess } from '@/lib/haptics';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
+import { cloudProviderFor, useReachProvider, useRestoreFlow, type RestoreStep } from './useRestoreFlow';
 
 type BackupState = 'loading' | 'off' | 'setup' | 'on';
 type BackupStep = 'code' | 'where' | 'when';
-type RestoreStep = 'idle' | 'where' | 'code' | 'restoring';
 
 // The settings mirror is a module read the React Compiler would cache forever,
 // so the screen reads this snapshot from state, re-taken by refresh().
@@ -53,12 +46,6 @@ function readSettings() {
     lastRunAt: backupLastRunAt(),
     lastFailedAt: backupLastFailedAt(),
   };
-}
-
-function cloudProviderFor(id: BackupProviderId): BackupProvider | null {
-  if (id === 'icloud') return icloudProvider;
-  if (id === 'google-drive') return googleDriveProvider;
-  return null;
 }
 
 export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean }) {
@@ -147,44 +134,7 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     };
   }, [fail, version]);
 
-  const reportDriveFailure = useCallback((result: Exclude<DriveConnectResult, { ok: true }>) => {
-    if (result.reason === 'cancelled') return; // a choice, not an error
-    const key =
-      result.reason === 'play-services'
-        ? 'backup.drivePlayServices'
-        : result.reason === 'misconfigured'
-          ? 'backup.driveMisconfigured'
-          : 'backup.driveFailed';
-    const detail = 'detail' in result ? result.detail : '';
-    if (detail) {
-      logger.captureException(new Error(`Drive connect failed: ${detail}`), {
-        tags: { screen: 'backup', action: 'connect-drive', reason: result.reason },
-      });
-    }
-    toastManager.showError(
-      tRef.current('backup.driveFailedTitle'),
-      __DEV__ && detail ? `${tRef.current(key)} (${detail})` : tRef.current(key),
-    );
-  }, []);
-
-  /** Connect (if needed) and prove the credential really works, so a Drive
-   *  scope problem surfaces as an error and never as "no backups". */
-  const reachProvider = useCallback(
-    async (id: BackupProviderId): Promise<BackupProvider | null> => {
-      if (id === 'google-drive' && !driveReady) {
-        const result = await connectGoogleDrive();
-        if (!result.ok) {
-          reportDriveFailure(result);
-          return null;
-        }
-        setDriveReady(true);
-      }
-      const cloud = cloudProviderFor(id);
-      if (cloud) await verifyProviderAccess(cloud);
-      return cloud;
-    },
-    [driveReady, reportDriveFailure],
-  );
+  const reachProvider = useReachProvider(driveReady, setDriveReady);
 
   // ── backup actions ────────────────────────────────────────────────────────
   const turnOn = useCallback(async () => {
@@ -334,12 +284,20 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     }
   }, [code]);
 
-  // ── restore ───────────────────────────────────────────────────────────────
-  const [rstep, setRstep] = useState<RestoreStep>('idle');
-  const [rsource, setRsource] = useState<BackupProviderId | null>(null);
-  const [found, setFound] = useState<{ source: BackupProviderId; path: string; at: number | null } | null>(null);
-  const [typedCode, setTypedCode] = useState('');
-  const [restored, setRestored] = useState(0);
+  // ── restore (the one path, shared with Welcome back) ─────────────────────
+  const {
+    rstep,
+    setRstep,
+    rsource,
+    setRsource,
+    found,
+    setFound,
+    typedCode,
+    setTypedCode,
+    restored,
+    lookForBackup,
+    restore,
+  } = useRestoreFlow({ reachProvider, setBusy, fail });
 
   // `?restore=1` opens the restore steps once the load settled, ONCE.
   const autoOpened = useRef(false);
@@ -347,78 +305,7 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     if (!autoOpenRecover || autoOpened.current || state === 'loading') return;
     autoOpened.current = true;
     setRstep('where');
-  }, [autoOpenRecover, state]);
-
-  const lookForBackup = useCallback(async () => {
-    const id = rsource;
-    if (!id) return;
-    try {
-      setBusy('list');
-      const cloud = await reachProvider(id);
-      if (!cloud) return;
-      const paths = await listBackups(cloud); // newest first
-      if (paths.length === 0) {
-        toastManager.showInfo(tRef.current('backup.restoreEmpty'));
-        return;
-      }
-      setFound({ source: id, path: paths[0], at: createdAtFromRemoteFilename(paths[0]) });
-      setRstep('code');
-    } catch (err) {
-      fail(err, 'choose-source');
-    } finally {
-      setBusy(null);
-    }
-  }, [rsource, reachProvider, fail]);
-
-  const restore = useCallback(async () => {
-    const target = found;
-    const cloud = target ? cloudProviderFor(target.source) : null;
-    if (!target || !cloud) return;
-    try {
-      setBusy('adopt');
-      // Crockford already forgives case, hyphens and I/L/O, so a refusal really
-      // means the code is wrong.
-      const ok = await adoptRecoveryCode(typedCode);
-      if (!ok) {
-        toastManager.showError(tRef.current('backup.codeWrongTitle'), tRef.current('backup.codeWrong'));
-        return;
-      }
-    } catch (err) {
-      fail(err, 'adopt-code');
-      return;
-    } finally {
-      setBusy(null);
-    }
-    const confirmed = await showDialog({
-      title: tRef.current('backup.restoreConfirmTitle'),
-      body: tRef.current('backup.restoreConfirmDescription'),
-      confirmLabel: tRef.current('backup.restoreConfirmAction'),
-      cancelLabel: tRef.current('common.cancel'),
-      destructive: true,
-    });
-    if (!confirmed) return;
-    setTypedCode('');
-    setRestored(0);
-    setRstep('restoring');
-    try {
-      const result = await runRestore(cloud, target.path, (p) => setRestored(p.rowsRestored));
-      toastManager.showSuccess(
-        tRef.current('backup.restoredTitle'),
-        tRef.current('backup.restoredDescription', { count: result.rowsRestored }),
-      );
-      // The card folds back; backup for this phone stays off until turned on.
-      setRstep('idle');
-      setFound(null);
-      // RELOAD rather than re-hydrate: the restore replaced rows under every
-      // store. Through the one restart authority; a build that cannot restart
-      // says so instead.
-      if (restartIsAvailable()) await requestRestart('restore');
-      else toastManager.showSuccess(tRef.current('backup.restoredTitle'), tRef.current('backup.restartNeeded'));
-    } catch (err) {
-      fail(err, 'run-restore');
-      setRstep('code');
-    }
-  }, [found, typedCode, fail]);
+  }, [autoOpenRecover, state, setRstep]);
 
   return {
     settings,

@@ -15,10 +15,10 @@ import { useUpgradeFrom } from './ReadHoldUpgradeButton';
 export const AUTO_PAYWALL_KEY = 'auto_paywall_shown_for';
 
 function busyRoute(): boolean {
-    // Sign-in, PIN and onboarding never leave their route; the browser and Manage plan are
+    // Sign-in, PIN, onboarding and Welcome back (a reader mid-decision) never leave their route; the browser and Manage plan are
     // places a sudden paywall would cut into. A later return to the app tries again.
     const path = getCurrentPathname();
-    return routeBlocksRestart() || path.includes('/browser') || path.includes('manage-subscription');
+    return routeBlocksRestart() || path.includes('/welcome-back') || path.includes('/browser') || path.includes('manage-subscription');
 }
 
 export default function AutoPaywallHost(): null {

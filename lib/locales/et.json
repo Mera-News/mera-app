@@ -3490,5 +3490,10 @@
     "failed": "Midagi läks valesti. Proovi uuesti.",
     "endingTitle": "Sinu tasuta prooviperiood lõpeb varsti",
     "endingBody": "Sinu tasuta prooviperiood lõpeb {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Tere tulemast tagasi, {{plan}}",
+    "restore": "Taasta varukoopiast",
+    "fresh": "Seadista algusest"
   }
 }

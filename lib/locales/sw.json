@@ -3490,5 +3490,10 @@
     "failed": "Kuna hitilafu. Jaribu tena.",
     "endingTitle": "Jaribio lako la bure linakaribia kuisha",
     "endingBody": "Jaribio lako la bure linaisha tarehe {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Karibu tena kwenye {{plan}}",
+    "restore": "Rejesha kutoka kwenye nakala rudufu",
+    "fresh": "Anza upya kabisa"
   }
 }

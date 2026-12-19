@@ -3499,5 +3499,10 @@
     "failed": "Algo deu errado. Tente de novo.",
     "endingTitle": "Seu teste grátis termina em breve",
     "endingBody": "Seu teste grátis termina em {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Bem-vindo de volta ao {{plan}}",
+    "restore": "Restaurar do backup",
+    "fresh": "Configurar do zero"
   }
 }

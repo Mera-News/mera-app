@@ -3504,5 +3504,10 @@
     "failed": "Une erreur s'est produite. Réessayez.",
     "endingTitle": "Votre essai gratuit se termine bientôt",
     "endingBody": "Votre essai gratuit se termine le {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Bienvenue de nouveau sur {{plan}}",
+    "restore": "Restaurer depuis une sauvegarde",
+    "fresh": "Configurer à partir de zéro"
   }
 }

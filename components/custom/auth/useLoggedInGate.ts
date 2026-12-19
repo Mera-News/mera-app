@@ -1,7 +1,8 @@
 import { authClient } from "@/lib/auth-client";
 import logger from "@/lib/logger";
 import { clearPreviousUserData } from "@/lib/security/identity-gate";
-import { isOnboardingDone } from "@/components/custom/onboarding/onboarding-done";
+import { isOnboardingDone, onboardingNeverOpened } from "@/components/custom/onboarding/onboarding-done";
+import { awaitReturningPlan } from "@/components/custom/onboarding/returning-plan";
 import { recheckSession } from "@/lib/auth-failure-breaker";
 import { readSupportIdFromUser } from "@/lib/support-id";
 import { getSetting, setSetting } from "@/lib/database/services/setting-service";
@@ -461,20 +462,36 @@ export function useLoggedInGate() {
                     return;
                 }
 
-                // ── NOT DONE ⇒ THE WIZARD ────────────────────────────────
+                // ── NOT DONE ⇒ THE WIZARD, OR WELCOME BACK ───────────────
                 //
-                // This used to resolve entitlement first and hold the splash
-                // for up to 8 seconds deciding between the wizard and a
-                // paywall. Every outcome of that wait now routes to the same
-                // place: Starter is granted to every account, so there is no
-                // verdict that sends a user anywhere else.
+                // Entitlement never gates the wizard (Starter is free), so a
+                // device that already opened it goes straight back, with
+                // `startEntitlementWarmup` FIRING its two calls unawaited.
+                // `loginRevenueCat` is the load-bearing one: without it a later
+                // purchase attaches to an anonymous RevenueCat id.
                 //
-                // `startEntitlementWarmup` still FIRES the two calls the wait
-                // used to make. `loginRevenueCat` is the load-bearing one:
-                // without it a later purchase attaches to an anonymous
-                // RevenueCat id. It is fire-and-forget now rather than awaited.
-                startEntitlementWarmup(userId);
-                router.replace('/logged-in/onboarding');
+                // A device that never opened the wizard (a reinstall, a new
+                // phone) waits up to RETURNING_PLAN_WAIT_MS behind the launch
+                // logo for the same calls: an account that pays for a plan is
+                // offered Welcome back (restore a backup, skip the wizard). The
+                // wait fails to the wizard offline, on timeout and on any error.
+                let neverOpened = false;
+                try {
+                    neverOpened = await onboardingNeverOpened();
+                } catch {
+                    neverOpened = false;
+                }
+                if (cancelled) return;
+                if (!neverOpened) {
+                    startEntitlementWarmup(userId);
+                    router.replace('/logged-in/onboarding');
+                    checkAccountAfterRoute();
+                    return;
+                }
+                const plan = await awaitReturningPlan(userId);
+                if (cancelled) return;
+                if (plan) router.replace({ pathname: '/logged-in/welcome-back', params: { plan } });
+                else router.replace('/logged-in/onboarding');
                 checkAccountAfterRoute();
                 return;
             } catch (error) {

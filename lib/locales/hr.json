@@ -3562,5 +3562,10 @@
     "failed": "Nešto nije u redu. Pokušaj ponovno.",
     "endingTitle": "Besplatno probno razdoblje uskoro završava",
     "endingBody": "Besplatno probno razdoblje završava {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Dobro došli natrag u {{plan}}",
+    "restore": "Vrati iz sigurnosne kopije",
+    "fresh": "Postavi od početka"
   }
 }

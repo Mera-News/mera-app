@@ -3641,5 +3641,10 @@
     "failed": "Coś poszło nie tak. Spróbuj ponownie.",
     "endingTitle": "Twój bezpłatny okres próbny wkrótce się kończy",
     "endingBody": "Twój bezpłatny okres próbny kończy się {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Witaj ponownie w {{plan}}",
+    "restore": "Przywróć z kopii zapasowej",
+    "fresh": "Skonfiguruj od nowa"
   }
 }

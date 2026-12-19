@@ -3468,5 +3468,10 @@
     "failed": "Terjadi kesalahan. Coba lagi.",
     "endingTitle": "Uji coba gratismu segera berakhir",
     "endingBody": "Uji coba gratismu berakhir pada {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Selamat datang kembali di {{plan}}",
+    "restore": "Pulihkan dari cadangan",
+    "fresh": "Atur dari awal"
   }
 }

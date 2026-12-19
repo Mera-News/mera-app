@@ -36,3 +36,8 @@ export async function markOnboardingDone(): Promise<void> {
 export async function markOnboardingStarted(): Promise<void> {
     if ((await getSetting(ONBOARDING_DONE_SETTING_KEY)) === null) await setSetting(ONBOARDING_DONE_SETTING_KEY, 'false');
 }
+
+/** No row at all: the wizard never opened on this install (a 'false' row means the reader started it). */
+export async function onboardingNeverOpened(): Promise<boolean> {
+    return (await getSetting(ONBOARDING_DONE_SETTING_KEY)) === null;
+}

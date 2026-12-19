@@ -3634,5 +3634,10 @@
     "failed": "Kažkas nepavyko. Bandyk dar kartą.",
     "endingTitle": "Tavo nemokamas bandomasis laikotarpis netrukus baigsis",
     "endingBody": "Tavo nemokamas bandomasis laikotarpis baigiasi {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Sveiki sugrįžę į {{plan}}",
+    "restore": "Atkurti iš atsarginės kopijos",
+    "fresh": "Nustatyti nuo nulio"
   }
 }

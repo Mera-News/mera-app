@@ -3490,5 +3490,10 @@
     "failed": "Diçka shkoi keq. Provo përsëri.",
     "endingTitle": "Periudha provë falas mbaron shpejt",
     "endingBody": "Periudha provë falas mbaron më {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Mirë se u kthyet te {{plan}}",
+    "restore": "Rikthe nga kopja rezervë",
+    "fresh": "Konfiguro nga e para"
   }
 }

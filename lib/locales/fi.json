@@ -3490,5 +3490,10 @@
     "failed": "Jotain meni pieleen. Yritä uudelleen.",
     "endingTitle": "Ilmainen kokeilusi päättyy pian",
     "endingBody": "Ilmainen kokeilusi päättyy {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Tervetuloa takaisin paketteihin {{plan}}",
+    "restore": "Palauta varmuuskopiosta",
+    "fresh": "Aloita alusta"
   }
 }

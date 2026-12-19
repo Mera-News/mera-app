@@ -3562,5 +3562,10 @@
     "failed": "Alguna cosa ha fallat. Torna-ho a provar.",
     "endingTitle": "La teva prova gratuïta acaba aviat",
     "endingBody": "La teva prova gratuïta acaba el {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Benvingut de nou a {{plan}}",
+    "restore": "Restaura des de la còpia de seguretat",
+    "fresh": "Configura des de zero"
   }
 }

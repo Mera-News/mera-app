@@ -3706,5 +3706,10 @@
     "failed": "Xi ħaġa marret ħażin. Erġa' ipprova.",
     "endingTitle": "Il-prova tiegħek b'xejn tispiċċa dalwaqt",
     "endingBody": "Il-prova tiegħek b'xejn tispiċċa fi {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Merhba mill-ġdid ma {{plan}}",
+    "restore": "Irkupra minn backup",
+    "fresh": "Ibda minn kollox"
   }
 }

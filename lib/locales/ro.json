@@ -3562,5 +3562,10 @@
     "failed": "Ceva n-a mers. Încearcă din nou.",
     "endingTitle": "Perioada ta de probă gratuită se încheie curând",
     "endingBody": "Perioada ta de probă gratuită se încheie pe {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Bine ai revenit la {{plan}}",
+    "restore": "Restaurează din backup",
+    "fresh": "Configurează de la zero"
   }
 }

@@ -84,3 +84,12 @@ it('never opens while Mera AI is off (the locked screen owns it)', async () => {
     await new Promise((r) => setTimeout(r, 200));
     expect(push).not.toHaveBeenCalled();
 });
+
+it('never opens over Welcome back (the reader is choosing restore or the wizard)', async () => {
+    await setReadHold({ resetAt: tomorrow() });
+    setCurrentPathname('/logged-in/welcome-back');
+    await render(<AutoPaywallHost />);
+    await new Promise((r) => setTimeout(r, 200));
+    expect(push).not.toHaveBeenCalled();
+    expect(await getSetting(AUTO_PAYWALL_KEY)).toBeNull();
+});

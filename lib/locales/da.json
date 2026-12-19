@@ -3490,5 +3490,10 @@
     "failed": "Noget gik galt. Prøv igen.",
     "endingTitle": "Din gratis prøveperiode slutter snart",
     "endingBody": "Din gratis prøveperiode slutter den {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Velkommen tilbage til {{plan}}",
+    "restore": "Gendan fra backup",
+    "fresh": "Opsæt fra bunden"
   }
 }

@@ -3490,5 +3490,10 @@
     "failed": "May nangyaring mali. Subukan ulit.",
     "endingTitle": "Malapit nang matapos ang libreng pagsubok mo",
     "endingBody": "Matatapos ang libreng pagsubok mo sa {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Maligayang pagbabalik sa {{plan}}",
+    "restore": "Ibalik mula sa backup",
+    "fresh": "Magsimula mula sa simula"
   }
 }

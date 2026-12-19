@@ -3499,5 +3499,10 @@
     "failed": "Algo salió mal. Inténtalo de nuevo.",
     "endingTitle": "Tu prueba gratis termina pronto",
     "endingBody": "Tu prueba gratis termina el {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Bienvenido de nuevo a {{plan}}",
+    "restore": "Restaurar desde copia de seguridad",
+    "fresh": "Configurar desde cero"
   }
 }

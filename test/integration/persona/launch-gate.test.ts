@@ -28,7 +28,10 @@ import { persistUserPersona } from '@/lib/database/services/user-persona-service
 import { ensureBackupKey } from '@/lib/backup/key-store';
 import * as endpoints from '@/lib/config/endpoints';
 import { configureIntercom, isIntercomEnabled } from '@/lib/intercom';
-import { configureRevenueCat } from '@/lib/revenuecat';
+import { __resetStoreSyncForTests, configureRevenueCat, requestStorePurchasesSync } from '@/lib/revenuecat';
+import * as onboardingPaywall from '@/lib/subscription/onboarding-paywall';
+import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { setAppLockEnabled } from '@/lib/security/app-lock-service';
 import {
     IDENTITY_FAULT_KEY,
@@ -73,11 +76,14 @@ import {
     http,
     secureStoreDump,
     server,
+    resetScenario,
     setAppState,
+    setScenario,
     signInFixtureAccount,
 } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 import { RESTORE_CAP_MS } from '@/components/custom/auth/useLoggedInGate';
+import { awaitReturningPlan } from '@/components/custom/onboarding/returning-plan';
 import { __resetAppRestartForTests, autoReloadDisabled, RESTART_MARKER_KEY } from '@/lib/app-restart';
 import * as resumeSpot from '@/lib/navigation/resume-spot';
 import * as sessionResume from '@/lib/session-resume';
@@ -408,6 +414,149 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         expect(router.dismissAll).toHaveBeenCalled();
         expect(replaced()).toEqual([['/']]);
     });
+});
+
+// Welcome back (owner): an account that already PAYS, on a device that never opened the wizard
+// (a reinstall), is offered its backup instead. iOS gets the plan from RevenueCat (the store sync
+// a mint owes), Android from the server's billing. A trial is not a payer. Every failure of the
+// bounded wait falls back to the wizard.
+describe('useLoggedInGate: a paying account on a fresh install', () => {
+    const WELCOME = (plan: string) => [{ pathname: '/logged-in/welcome-back', params: { plan } }];
+    const active = (id: string) => ({ entitlements: { active: { [id]: { identifier: id } } }, allPurchasedProductIdentifiers: [id] });
+
+    beforeEach(() => {
+        useSubscriptionStore.getState().reset();
+        resetEntitlementSyncState();
+        __resetStoreSyncForTests();
+    });
+    afterEach(() => {
+        resetScenario();
+        useSubscriptionStore.getState().reset();
+        __resetStoreSyncForTests();
+        // clearMocks keeps implementations: put the setup's defaults back.
+        jest.mocked(Purchases.logIn).mockImplementation(() => Promise.resolve({ customerInfo: { entitlements: { active: {} } }, created: false }) as never);
+        jest.mocked(Purchases.getAppUserID).mockImplementation(() => Promise.resolve('test-user-id'));
+        jest.mocked(Purchases.getCustomerInfo).mockImplementation(() => Promise.resolve({ entitlements: { active: {} } }) as never);
+    });
+
+    it('a store plan (RevenueCat) opens Welcome back with that plan', async () => {
+        jest.mocked(Purchases.logIn).mockResolvedValue({ customerInfo: active('professional'), created: false } as never);
+        await signIn();
+
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(replaced()).toEqual([WELCOME('professional')]);
+        expect(await getSetting('onboarding_done')).toBeNull();
+    });
+
+    it('iOS reinstall: the plan the owed store sync brings back opens Welcome back', async () => {
+        await signIn();
+        requestStorePurchasesSync(ME);
+        jest.mocked(Purchases.getAppUserID).mockResolvedValue('someone-else');
+        jest.mocked(Purchases.getCustomerInfo)
+            .mockResolvedValueOnce({ entitlements: { active: {} } } as never)
+            .mockResolvedValue(active('individual') as never);
+
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(Purchases.syncPurchases).toHaveBeenCalled();
+        expect(replaced()).toEqual([WELCOME('individual')]);
+    });
+
+    it('Android reinstall: the server says a paid plan, Welcome back opens', async () => {
+        setScenario({ tier: 'individual' });
+        await signIn();
+
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(replaced()).toEqual([WELCOME('individual')]);
+    });
+
+    it('a running trial is not a payer: the wizard', async () => {
+        setScenario({ tier: 'individual', trial: 'running' });
+        await signIn();
+
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+    });
+
+    it('a paying account that already opened the wizard goes back to it, without waiting', async () => {
+        setScenario({ tier: 'professional' });
+        await signIn();
+        await setSetting('cached_user_id', ME);
+        await markOnboardingStarted();
+
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+    });
+
+    it('offline: the wizard, never a wait', async () => {
+        setScenario({ tier: 'professional' });
+        await signIn();
+        useNetworkStore.setState({ isConnected: false });
+
+        await mountGate();
+        await waitForRoute();
+
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+    });
+
+    it('the detector throwing: the wizard', async () => {
+        setScenario({ tier: 'professional' });
+        await signIn();
+        track(jest.spyOn(onboardingPaywall, 'startEntitlementWarmup')).mockImplementation(() => {
+            throw new Error('boom');
+        });
+
+        await mountGate();
+        await waitForRoute();
+
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+    });
+
+    it('a gate re-run for the same account shares the one wait: no second warmup', async () => {
+        setScenario({ tier: 'professional' });
+        await signIn();
+        const warm = track(jest.spyOn(onboardingPaywall, 'startEntitlementWarmup'));
+
+        const [a, b] = await Promise.all([awaitReturningPlan(ME), awaitReturningPlan(ME)]);
+
+        expect(warm).toHaveBeenCalledTimes(1);
+        expect(a).toBe('professional');
+        expect(b).toBe('professional');
+    });
+
+    it('no answer inside the wait: the wizard, behind the launch logo until then', async () => {
+        await signIn();
+        let release = () => {};
+        const held = new Promise<void>((r) => {
+            release = r;
+        });
+        server.use(graphql.query(/^GetUser(Billing|BillingLapseState|Reading)$/, async () => {
+            await held;
+            return HttpResponse.json({ data: null });
+        }));
+        jest.mocked(Purchases.logIn).mockImplementation(() => held.then(() => ({ customerInfo: active('professional'), created: false })) as never);
+
+        await mountGate();
+        await new Promise((r) => setTimeout(r, 1000));
+        expect(replaced()).toEqual([]);
+        await waitFor(() => expect(replaced().length).toBeGreaterThan(0), { timeout: 8000 });
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+        release();
+    }, 15000);
 });
 
 // The spot an update reload carried (lib/app-restart.ts marker) is rebuilt by the feed's

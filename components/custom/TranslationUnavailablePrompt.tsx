@@ -60,7 +60,7 @@ const TranslationUnavailablePrompt: React.FC = () => {
     // Onboarding shows no translated content, so there is nothing to warn
     // about there, and the card would cover its top controls.
     const pathname = usePathname();
-    const noNoticeHere = pathname === '/login' || pathname === '/logged-in/onboarding';
+    const noNoticeHere = pathname === '/login' || pathname === '/logged-in/onboarding' || pathname === '/logged-in/welcome-back';
     const toast = useToast();
     const shownToastIdRef = useRef<string | null>(null);
     const startupProbedRef = useRef<string | null>(null);

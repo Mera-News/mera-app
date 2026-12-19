@@ -3562,5 +3562,10 @@
     "failed": "Algo saíu mal. Inténtao de novo.",
     "endingTitle": "A túa proba gratuíta remata pronto",
     "endingBody": "A túa proba gratuíta remata o {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Benvido de novo a {{plan}}",
+    "restore": "Restaurar desde unha copia de seguranza",
+    "fresh": "Configurar desde cero"
   }
 }

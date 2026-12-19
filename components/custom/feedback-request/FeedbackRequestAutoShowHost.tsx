@@ -48,7 +48,7 @@ import { consentBlocksFeedbackRequest } from './feedback-request-consent';
  *  part of arriving. */
 const SETTLE_MS = 1500;
 
-const BLOCKED_ROUTE_PARTS = ['/onboarding', 'pin-lock', 'pin-setup', '/feedback-request'];
+const BLOCKED_ROUTE_PARTS = ['/onboarding', '/welcome-back', 'pin-lock', 'pin-setup', '/feedback-request'];
 
 function routeBlocks(pathname: string | null | undefined): boolean {
     if (!pathname) return true;

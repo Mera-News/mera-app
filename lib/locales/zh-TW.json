@@ -3468,5 +3468,10 @@
     "failed": "發生錯誤，請再試一次。",
     "endingTitle": "你的免費試用即將結束",
     "endingBody": "你的免費試用將於 {{date}} 結束"
+  },
+  "welcomeBack": {
+    "title": "歡迎回到{{plan}}",
+    "restore": "從備份還原",
+    "fresh": "從頭開始設定"
   }
 }

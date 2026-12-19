@@ -3418,5 +3418,10 @@
     "failed": "Ada masalah. Cuba lagi.",
     "endingTitle": "Percubaan percuma anda akan tamat tidak lama lagi",
     "endingBody": "Percubaan percuma anda tamat pada {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Selamat datang kembali ke {{plan}}",
+    "restore": "Pulihkan dari sandaran",
+    "fresh": "Sediakan dari awal"
   }
 }

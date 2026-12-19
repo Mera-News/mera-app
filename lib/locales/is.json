@@ -3490,5 +3490,10 @@
     "failed": "Eitthvað fór úrskeiðis. Reyndu aftur.",
     "endingTitle": "Ókeypis prufutímabilið þitt lýkur fljótlega",
     "endingBody": "Ókeypis prufutímabilinu þínu lýkur {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Velkomin aftur í {{plan}}",
+    "restore": "Endurheimta úr öryggisafriti",
+    "fresh": "Setja upp frá grunni"
   }
 }

@@ -3490,5 +3490,10 @@
     "failed": "Io misfunkciis. Provu denove.",
     "endingTitle": "Via senpaga provperiodo baldaŭ finiĝas",
     "endingBody": "Via senpaga provperiodo finiĝas la {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Bonvenon denove al {{plan}}",
+    "restore": "Restarigi el sekurkopio",
+    "fresh": "Agordi de nulo"
   }
 }

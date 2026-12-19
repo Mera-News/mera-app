@@ -3706,5 +3706,10 @@
     "failed": "Chuaigh rud éigin mícheart. Bain triail arís.",
     "endingTitle": "Tagann deireadh le do thriail saor go luath",
     "endingBody": "Tagann deireadh le do thriail saor ar {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Fáilte ar ais chuig {{plan}}",
+    "restore": "Athchóirigh ón gcúltaca",
+    "fresh": "Socraigh ón tús"
   }
 }

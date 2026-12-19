@@ -45,7 +45,7 @@
 // above the ship gate, so the simulator harness can still drive every branch.
 
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
-import { loginRevenueCat } from '@/lib/revenuecat';
+import { loginRevenueCat, storeSyncSettled } from '@/lib/revenuecat';
 import { syncEntitlement } from '@/lib/subscription/entitlement-sync';
 
 /**
@@ -74,18 +74,22 @@ import { syncEntitlement } from '@/lib/subscription/entitlement-sync';
  * was: this is a fresh session, and the 60s debounce would otherwise make a
  * brand-new user wait it out.
  *
- * Never throws and never rejects. Callers fire it and move on.
+ * Never throws and never rejects. Callers fire it and move on; the returned
+ * promise settles when both calls (and a store sync the login started) have,
+ * for the one caller that waits on it, bounded (`awaitReturningPlan`).
  */
-export function startEntitlementWarmup(userId?: string): void {
-    if (userId) {
-        void loginRevenueCat(userId)
-            .then((info) => {
-                if (info) useSubscriptionStore.getState().setCustomerInfo(info);
-            })
-            .catch(() => {
-                // RevenueCat is a mirror, not the source of truth. A failure
-                // here costs nothing that `syncEntitlement` does not recover.
-            });
-    }
-    void syncEntitlement({ force: true });
+export function startEntitlementWarmup(userId?: string): Promise<void> {
+    const login = userId
+        ? loginRevenueCat(userId)
+              .then((info) => {
+                  if (info) useSubscriptionStore.getState().setCustomerInfo(info);
+                  // A store sync owed to this user (a fresh mint) starts inside the login.
+                  return storeSyncSettled();
+              })
+              .catch(() => {
+                  // RevenueCat is a mirror, not the source of truth. A failure
+                  // here costs nothing that `syncEntitlement` does not recover.
+              })
+        : Promise.resolve();
+    return Promise.all([login, syncEntitlement({ force: true })]).then(() => undefined);
 }

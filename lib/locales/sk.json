@@ -3634,5 +3634,10 @@
     "failed": "Niečo sa pokazilo. Skúste to znova.",
     "endingTitle": "Vaša bezplatná skúšobná verzia čoskoro skončí",
     "endingBody": "Bezplatná skúšobná verzia končí {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Vitajte späť v {{plan}}",
+    "restore": "Obnoviť zo zálohy",
+    "fresh": "Nastaviť od začiatku"
   }
 }

@@ -3562,5 +3562,10 @@
     "failed": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
     "endingTitle": "Tavs bezmaksas izmēģinājums drīz beidzas",
     "endingBody": "Tavs bezmaksas izmēģinājums beidzas {{date}}"
+  },
+  "welcomeBack": {
+    "title": "Laipni atpakaļ plānā {{plan}}",
+    "restore": "Atjaunot no dublējuma",
+    "fresh": "Iestatīt no jauna"
   }
 }
