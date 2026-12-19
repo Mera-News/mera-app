@@ -1891,7 +1891,10 @@
       "deleteTopicTitle": "Izbrisati temu?",
       "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o.",
       "feedLevel": "Razina feeda",
-      "topicsAuto": "Mera upravlja temama"
+      "topicsAuto": "Mera upravlja temama",
+      "feedLevelAll": "Tvoj Feed prikazuje sve vijesti za ovu temu",
+      "feedLevelMedium": "Tvoj Feed skriva vijesti s niskim prioritetom za ovu temu",
+      "feedLevelHigh": "Tvoj Feed prikazuje samo vijesti s visokim prioritetom za ovu temu"
     }
   },
   "optimisationPlan": {

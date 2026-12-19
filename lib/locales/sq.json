@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Të fshihet tema?",
       "deleteTopicBody": "Mera pushon ta përdorë për këtë fakt dhe nuk do ta sugjerojë përsëri. Mund ta kthesh nga Shfaq më pak nga.",
       "feedLevel": "Niveli i feed-it",
-      "topicsAuto": "Mera menaxhon temat"
+      "topicsAuto": "Mera menaxhon temat",
+      "feedLevelAll": "Feed-i yt shfaq të gjitha lajmet për këtë fakt",
+      "feedLevelMedium": "Feed-i yt fsheh lajmet e ulëta për këtë fakt",
+      "feedLevelHigh": "Feed-i yt shfaq vetëm lajmet e larta për këtë fakt"
     }
   },
   "optimisationPlan": {

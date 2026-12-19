@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Slet emne?",
       "deleteTopicBody": "Mera holder op med at bruge det for dette faktum og foreslår det ikke igen. Du kan hente det tilbage under Vis mindre af.",
       "feedLevel": "Feed-niveau",
-      "topicsAuto": "Mera administrerer emner"
+      "topicsAuto": "Mera administrerer emner",
+      "feedLevelAll": "Din Feed viser alle nyheder om dette faktum",
+      "feedLevelMedium": "Din Feed skjuler lave nyheder om dette faktum",
+      "feedLevelHigh": "Din Feed viser kun høje nyheder om dette faktum"
     }
   },
   "optimisationPlan": {

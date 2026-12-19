@@ -1592,7 +1592,10 @@
       "deleteTopicTitle": "Hapus topik?",
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit.",
       "feedLevel": "Tingkat umpan",
-      "topicsAuto": "Mera mengelola topik"
+      "topicsAuto": "Mera mengelola topik",
+      "feedLevelAll": "Feed kamu menampilkan semua berita untuk fakta ini",
+      "feedLevelMedium": "Feed kamu menyembunyikan berita Rendah untuk fakta ini",
+      "feedLevelHigh": "Feed kamu hanya menampilkan berita Tinggi untuk fakta ini"
     }
   },
   "optimisationPlan": {

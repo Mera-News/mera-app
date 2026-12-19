@@ -1891,7 +1891,10 @@
       "deleteTopicTitle": "Dzēst tēmu?",
       "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par.",
       "feedLevel": "Plūsmas līmenis",
-      "topicsAuto": "Mera pārvalda tēmas"
+      "topicsAuto": "Mera pārvalda tēmas",
+      "feedLevelAll": "Tava plūsma rāda visas ziņas par šo faktu",
+      "feedLevelMedium": "Tava plūsma slēpj zemas svarīguma ziņas par šo faktu",
+      "feedLevelHigh": "Tava plūsma rāda tikai augstas svarīguma ziņas par šo faktu"
     }
   },
   "optimisationPlan": {

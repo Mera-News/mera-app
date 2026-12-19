@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Ta bort ämnet?",
       "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av.",
       "feedLevel": "Flödesnivå",
-      "topicsAuto": "Mera hanterar ämnen"
+      "topicsAuto": "Mera hanterar ämnen",
+      "feedLevelAll": "Ditt flöde visar alla nyheter för den här faktan",
+      "feedLevelMedium": "Ditt flöde döljer nyheter med låg prioritet för den här faktan",
+      "feedLevelHigh": "Ditt flöde visar bara nyheter med hög prioritet för den här faktan"
     }
   },
   "optimisationPlan": {

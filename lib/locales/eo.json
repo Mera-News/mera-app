@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Ĉu forigi temon?",
       "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de.",
       "feedLevel": "Nivelo de fluo",
-      "topicsAuto": "Mera administras temojn"
+      "topicsAuto": "Mera administras temojn",
+      "feedLevelAll": "Via Fluo montras ĉiujn novaĵojn pri ĉi tiu fakto",
+      "feedLevelMedium": "Via Fluo kaŝas malaltajn novaĵojn pri ĉi tiu fakto",
+      "feedLevelHigh": "Via Fluo montras nur altajn novaĵojn pri ĉi tiu fakto"
     }
   },
   "optimisationPlan": {

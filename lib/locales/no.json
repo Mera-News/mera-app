@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Slette tema?",
       "deleteTopicBody": "Mera slutter å bruke det for dette faktumet og foreslår det ikke igjen. Du kan hente det tilbake under Vis mindre av.",
       "feedLevel": "Nivå i feeden",
-      "topicsAuto": "Mera administrerer emner"
+      "topicsAuto": "Mera administrerer emner",
+      "feedLevelAll": "Feeden din viser alle nyheter for denne fakta",
+      "feedLevelMedium": "Feeden din skjuler lave nyheter for denne fakta",
+      "feedLevelHigh": "Feeden din viser bare høye nyheter for denne fakta"
     }
   },
   "optimisationPlan": {

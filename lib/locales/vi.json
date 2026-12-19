@@ -1594,7 +1594,10 @@
       "deleteTopicTitle": "Xóa chủ đề?",
       "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về.",
       "feedLevel": "Cấp độ nguồn tin",
-      "topicsAuto": "Mera quản lý các chủ đề"
+      "topicsAuto": "Mera quản lý các chủ đề",
+      "feedLevelAll": "Bảng tin của bạn hiển thị tất cả tin tức về sự kiện này",
+      "feedLevelMedium": "Bảng tin của bạn ẩn tin tức mức Thấp về sự kiện này",
+      "feedLevelHigh": "Bảng tin của bạn chỉ hiển thị tin tức mức Cao về sự kiện này"
     }
   },
   "optimisationPlan": {

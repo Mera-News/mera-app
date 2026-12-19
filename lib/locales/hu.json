@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Törlöd a témát?",
       "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod.",
       "feedLevel": "Hírfolyam szintje",
-      "topicsAuto": "A Mera kezeli a témákat"
+      "topicsAuto": "A Mera kezeli a témákat",
+      "feedLevelAll": "A hírfolyamodban az összes hír megjelenik ehhez a tényhez",
+      "feedLevelMedium": "A hírfolyamodban nem jelennek meg az alacsony besorolású hírek ehhez a tényhez",
+      "feedLevelHigh": "A hírfolyamodban csak a magas besorolású hírek jelennek meg ehhez a tényhez"
     }
   },
   "optimisationPlan": {

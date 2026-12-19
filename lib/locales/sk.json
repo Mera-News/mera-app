@@ -1938,7 +1938,10 @@
       "deleteTopicTitle": "Odstrániť tému?",
       "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o.",
       "feedLevel": "Úroveň kanála",
-      "topicsAuto": "Mera spravuje témy"
+      "topicsAuto": "Mera spravuje témy",
+      "feedLevelAll": "Tvoj Kanál zobrazuje všetky správy k tejto téme",
+      "feedLevelMedium": "Tvoj Kanál skrýva nízke správy k tejto téme",
+      "feedLevelHigh": "Tvoj Kanál zobrazuje len vysoké správy k tejto téme"
     }
   },
   "optimisationPlan": {

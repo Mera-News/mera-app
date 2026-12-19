@@ -1938,7 +1938,10 @@
       "deleteTopicTitle": "Smazat téma?",
       "deleteTopicBody": "Mera ho pro tento fakt přestane používat a znovu ho nenavrhne. Můžete ho vrátit přes Zobrazovat méně o.",
       "feedLevel": "Úroveň zdroje",
-      "topicsAuto": "Mera spravuje témata"
+      "topicsAuto": "Mera spravuje témata",
+      "feedLevelAll": "Váš Feed zobrazuje všechny zprávy k tomuto faktu",
+      "feedLevelMedium": "Váš Feed skrývá zprávy s nízkou prioritou k tomuto faktu",
+      "feedLevelHigh": "Váš Feed zobrazuje jen zprávy s vysokou prioritou k tomuto faktu"
     }
   },
   "optimisationPlan": {

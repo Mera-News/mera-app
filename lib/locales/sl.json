@@ -1938,7 +1938,10 @@
       "deleteTopicTitle": "Izbrišem temo?",
       "deleteTopicBody": "Mera je ne bo več uporabljala za to dejstvo in je ne bo več predlagala. Vrnete jo lahko prek Prikaži manj o.",
       "feedLevel": "Raven v viru",
-      "topicsAuto": "Mera upravlja teme"
+      "topicsAuto": "Mera upravlja teme",
+      "feedLevelAll": "Tvoj vir prikazuje vse novice za to dejstvo",
+      "feedLevelMedium": "Tvoj vir skriva novice z nizko pomembnostjo za to dejstvo",
+      "feedLevelHigh": "Tvoj vir prikazuje samo novice z visoko pomembnostjo za to dejstvo"
     }
   },
   "optimisationPlan": {

@@ -1617,7 +1617,10 @@
       "deleteTopicTitle": "Konu silinsin mi?",
       "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz.",
       "feedLevel": "Akış seviyesi",
-      "topicsAuto": "Mera konuları yönetir"
+      "topicsAuto": "Mera konuları yönetir",
+      "feedLevelAll": "Akışın bu olgu için tüm haberleri gösterir",
+      "feedLevelMedium": "Akışın bu olgu için Düşük haberleri gizler",
+      "feedLevelHigh": "Akışın bu olgu için yalnızca Yüksek haberleri gösterir"
     }
   },
   "optimisationPlan": {

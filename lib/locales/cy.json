@@ -2032,7 +2032,10 @@
       "deleteTopicTitle": "Dileu'r pwnc?",
       "deleteTopicBody": "Bydd Mera yn peidio â'i ddefnyddio ar gyfer y ffaith hon ac ni fydd yn ei awgrymu eto. Gallwch ei gael yn ôl o Dangos llai o.",
       "feedLevel": "Lefel y porthiant",
-      "topicsAuto": "Mae Mera yn rheoli pynciau"
+      "topicsAuto": "Mae Mera yn rheoli pynciau",
+      "feedLevelAll": "Mae eich Porthiant yn dangos pob newyddion ar gyfer y ffaith hon",
+      "feedLevelMedium": "Mae eich Porthiant yn cuddio newyddion Isel ar gyfer y ffaith hon",
+      "feedLevelHigh": "Mae eich Porthiant yn dangos newyddion Uchel yn unig ar gyfer y ffaith hon"
     }
   },
   "optimisationPlan": {

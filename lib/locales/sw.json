@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Futa mada?",
       "deleteTopicBody": "Mera ataacha kuitumia kwa taarifa hii na hatapendekeza tena. Unaweza kuirudisha kutoka Onyesha kidogo cha.",
       "feedLevel": "Kiwango cha mlisho",
-      "topicsAuto": "Mera husimamia mada"
+      "topicsAuto": "Mera husimamia mada",
+      "feedLevelAll": "Mlisho wako unaonyesha habari zote kuhusu ukweli huu",
+      "feedLevelMedium": "Mlisho wako unaficha habari za Chini kuhusu ukweli huu",
+      "feedLevelHigh": "Mlisho wako unaonyesha habari za Juu pekee kuhusu ukweli huu"
     }
   },
   "optimisationPlan": {

@@ -58,6 +58,11 @@ export interface FactPageProps {
 }
 
 const FEED_LEVELS = ['low', 'medium', 'high'] as const;
+const FEED_LEVEL_LINE = {
+    low: 'facts.page.feedLevelAll',
+    medium: 'facts.page.feedLevelMedium',
+    high: 'facts.page.feedLevelHigh',
+} as const;
 const STORY_FILTERS: readonly StoryFilter[] = ['all', 'suggested', 'discarded'];
 type Item =
     | { kind: 'topic'; topic: TopicRow }
@@ -188,6 +193,9 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
         [knownIds, topicStories, colors, t, openSuggestion, markOpenedByLink, openedIds, askDeleteTopic],
     );
 
+    // The level is a filter: say what it keeps out of the Feed, not just its name.
+    const feedLevelLine = t(FEED_LEVEL_LINE[feedLevel]);
+
     const header = (
         <View style={{ paddingHorizontal: 14, gap: 10, paddingBottom: 10 }}>
             <View style={{ gap: 4 }}>
@@ -199,7 +207,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
             {fact ? <FactPlacesRow factId={factId} fact={fact} /> : null}
             <Group>
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}>
-                    <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>{t('facts.page.feedLevel')}</Text>
+                    <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{feedLevelLine}</Text>
                     <StepSlider
                         testID="fact-feed-level"
                         value={FEED_LEVELS.indexOf(feedLevel)}
@@ -211,7 +219,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                         lowLabel={t('locations.weight.low')}
                         midLabel={t('locations.weight.medium')}
                         highLabel={t('locations.weight.high')}
-                        accessibilityLabel={t('facts.page.feedLevel')}
+                        accessibilityLabel={feedLevelLine}
                     />
                 </View>
                 {fact ? (

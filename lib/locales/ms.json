@@ -1797,7 +1797,10 @@
       "deleteTopicTitle": "Padam topik?",
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang.",
       "feedLevel": "Tahap suapan",
-      "topicsAuto": "Mera mengurus topik"
+      "topicsAuto": "Mera mengurus topik",
+      "feedLevelAll": "Suapan anda memaparkan semua berita untuk fakta ini",
+      "feedLevelMedium": "Suapan anda menyembunyikan berita Rendah untuk fakta ini",
+      "feedLevelHigh": "Suapan anda hanya memaparkan berita Tinggi untuk fakta ini"
     }
   },
   "optimisationPlan": {

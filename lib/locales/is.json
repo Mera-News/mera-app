@@ -1844,7 +1844,10 @@
       "deleteTopicTitle": "Eyða efni?",
       "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af.",
       "feedLevel": "Stig straums",
-      "topicsAuto": "Mera stýrir efnisflokkum"
+      "topicsAuto": "Mera stýrir efnisflokkum",
+      "feedLevelAll": "Straumurinn þinn sýnir allar fréttir um þessa staðreynd",
+      "feedLevelMedium": "Straumurinn þinn felur lágar fréttir um þessa staðreynd",
+      "feedLevelHigh": "Straumurinn þinn sýnir aðeins háar fréttir um þessa staðreynd"
     }
   },
   "optimisationPlan": {

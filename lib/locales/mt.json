@@ -1985,7 +1985,10 @@
       "deleteTopicTitle": "Titħassar is-suġġett?",
       "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn.",
       "feedLevel": "Livell tal-feed",
-      "topicsAuto": "Mera jimmaniġġja s-suġġetti"
+      "topicsAuto": "Mera jimmaniġġja s-suġġetti",
+      "feedLevelAll": "Il-Feed tiegħek turi n-notizji kollha dwar dan il-fatt",
+      "feedLevelMedium": "Il-Feed tiegħek taħbi n-notizji baxxi dwar dan il-fatt",
+      "feedLevelHigh": "Il-Feed tiegħek turi biss in-notizji għolja dwar dan il-fatt"
     }
   },
   "optimisationPlan": {
