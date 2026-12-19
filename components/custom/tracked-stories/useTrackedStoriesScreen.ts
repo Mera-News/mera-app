@@ -19,7 +19,7 @@ export function useTrackedStoriesScreen() {
     const stopPicked = useRef<TrackedStoryModel | null>(null);
 
     useEffect(() => {
-        const sub = observeActive().subscribe({
+        const sub = observeActive(['keep_for']).subscribe({
             next: (rows) => setStories(rows),
             error: () => setStories([]),
         });

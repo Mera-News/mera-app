@@ -17,6 +17,7 @@ import { observeActive, trackStory } from '@/lib/database/services/tracked-story
 import * as answers from '@/lib/onboarding-data/answers';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { toastManager } from '@/lib/toast-manager';
+import { setStoryKeepFor } from '@/lib/tracking/track-actions';
 import { initI18nEn } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
 
@@ -155,4 +156,30 @@ it("a follow that could not be saved says so, closes the sheet and keeps the row
     await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
     expect(undo).not.toHaveBeenCalled();
     expect(trendingTitles()).toHaveLength(2);
+});
+
+describe('the keep tag on a row', () => {
+    const rowLabel = (topic: string) =>
+        screen.getAllByRole('button').map((n) => n.props.accessibilityLabel as string | undefined).find((l) => l?.startsWith(topic)) ?? '';
+
+    it('shows only for a setting other than 2 days, in the meta line and the spoken label, and follows a change', async () => {
+        await trackStory({ articleId: 'a1', title: 'One', originSurface: 'chat', topicText: 'Harbour bridge repairs' });
+        await trackStory({ articleId: 'a2', title: 'Two', originSurface: 'chat', topicText: 'Tram line extension', keepFor: '1w' });
+        const kept = await trackStory({ articleId: 'a3', title: 'Three', originSurface: 'chat', topicText: 'Canal clean up', keepFor: 'always' });
+        await render(<TrackedStoriesScreen />);
+        await waitFor(() => expect(rowLabel('Canal clean up')).toContain('Keeps articles always'));
+
+        expect(rowLabel('Tram line extension')).toContain('Keeps articles for 1 week');
+        expect(rowLabel('Harbour bridge repairs')).not.toMatch(/Keeps articles/);
+        expect(screen.getAllByText(/· 1 week$/)).toHaveLength(1);
+        expect(screen.getAllByText(/· Always$/)).toHaveLength(1);
+        expect(screen.queryByText(/· 2 days$/)).toBeNull();
+
+        // A change made elsewhere (the story page) reaches the row: keep_for is a watched column.
+        await act(async () => {
+            await setStoryKeepFor(kept.id, '1m');
+        });
+        await waitFor(() => expect(rowLabel('Canal clean up')).toContain('Keeps articles for 1 month'));
+        expect(screen.queryByText(/· Always$/)).toBeNull();
+    });
 });

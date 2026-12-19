@@ -25,6 +25,7 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
+import { readKeepFor } from '@/lib/tracking/story-keep';
 import { VStack } from '@/components/ui/vstack';
 import type TrackedStoryModel from '@/lib/database/models/TrackedStory';
 import { hapticLight } from '@/lib/haptics';
@@ -53,6 +54,13 @@ interface TrackedStoriesScreenProps {
     /** False while this is not the visible page of the focused Stories tab. */
     readonly active?: boolean;
 }
+
+/** The row tag for each keep setting other than the default. */
+const KEEP_TAG = {
+    '1w': { label: 'trackedStories.keepFor.oneWeek', a11y: 'trackedStories.keepFor.tagA11y.oneWeek' },
+    '1m': { label: 'trackedStories.keepFor.oneMonth', a11y: 'trackedStories.keepFor.tagA11y.oneMonth' },
+    always: { label: 'trackedStories.keepFor.always', a11y: 'trackedStories.keepFor.tagA11y.always' },
+} as const;
 
 const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     scrollHandler,
@@ -100,7 +108,10 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
             const updated = t('trackedStories.updatedAgo', {
                 time: formatTimeAgo(t, item.lastUpdateAt ?? item.createdAt),
             });
-            const meta = updated;
+            // The keep setting shows only when it is not the 2-day default.
+            const keep = readKeepFor(item.keepFor);
+            const keepTag = keep === '2d' ? null : KEEP_TAG[keep];
+            const meta = keepTag ? `${updated} · ${t(keepTag.label)}` : updated;
             return (
                 <PressableCard
                     onPress={() => openTimeline(item)}
@@ -123,7 +134,8 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                         isLlmHeadline ? t('aiDisclosure.short') : null,
                         unseen > 0 ? t('trackedStories.updatesBadge', { count: unseen }) : null,
                         latest ? latest.title : null,
-                        meta,
+                        updated,
+                        keepTag ? t(keepTag.a11y) : null,
                     ]
                         .filter(Boolean)
                         .join(', ')}
