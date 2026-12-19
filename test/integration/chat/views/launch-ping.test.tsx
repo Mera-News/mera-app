@@ -11,6 +11,8 @@ jest.mock('@/lib/chat-session/use-chat-session', () => ({ useChatPanelHold: () =
 // `mock`-prefixed so the hoisted factory may read it.
 let mockAccess = 'unknown';
 jest.mock('@/lib/stores/subscription-store', () => ({ useAiAccess: () => mockAccess }));
+let mockMeraAi = 'on';
+jest.mock('@/lib/subscription/use-mera-ai', () => ({ useMeraAi: () => mockMeraAi }));
 
 it('pings the model once per app open, when entitlement is confirmed', async () => {
   const FloatingChatHost = (require('@/components/custom/floating-chat/FloatingChatHost') as typeof import('@/components/custom/floating-chat/FloatingChatHost')).default;
@@ -29,4 +31,18 @@ it('pings the model once per app open, when entitlement is confirmed', async () 
   mockAccess = 'entitled';
   await view.rerender(<FloatingChatHost />);
   expect(warm.mock.calls).toEqual([[{ ping: true, routing: true }], [{}]]);
+});
+
+it('warms nothing for Free, then warms when Mera AI turns on (a trial starts)', async () => {
+  const FloatingChatHost = (require('@/components/custom/floating-chat/FloatingChatHost') as typeof import('@/components/custom/floating-chat/FloatingChatHost')).default;
+  const warm = jest.spyOn(prewarm, 'prewarmCloudChat').mockImplementation(() => {});
+  warm.mockClear();
+  mockAccess = 'entitled';
+  mockMeraAi = 'off';
+  const view = await render(<FloatingChatHost />);
+  expect(warm).not.toHaveBeenCalled();
+
+  mockMeraAi = 'on';
+  await view.rerender(<FloatingChatHost />);
+  expect(warm).toHaveBeenCalledTimes(1);
 });

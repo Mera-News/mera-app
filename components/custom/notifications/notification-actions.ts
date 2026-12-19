@@ -8,6 +8,7 @@ import { deleteByTypes, markActioned, markRead } from '@/lib/database/services/n
 import logger from '@/lib/logger';
 import { APP_UPDATED, RESTART_FOR_UPDATE, UPDATE_AVAILABLE, restartForUpdate, useOpenUpdateNotes } from '@/lib/ota-notice';
 import type { UpdateNote } from '@/lib/algorithms/update-notes';
+import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { isFeedbackRequestId } from '@/lib/stores/pending-notification-route';
 import { router } from 'expo-router';
@@ -52,6 +53,16 @@ export function parseJson<T>(raw: string | null): T | null {
     } catch {
         return null;
     }
+}
+
+/** Actions that never open the chat. Anything else (recalibrate, add-fact-back, review-plan, an unknown
+ *  id) ends in it, so Free (Mera AI off) is not offered those. A new non-chat action goes here. */
+const NON_CHAT_ACTION_IDS: ReadonlySet<string> = new Set(['open-fact-check', 'review-hygiene', 'move-to-phone', RESTART_FOR_UPDATE]);
+
+/** A row's actions as the reader is offered them: no chat action while Mera AI is off. */
+export function shownActions(n: NotificationModel): NotificationAction[] {
+    const all = parseJson<NotificationAction[]>(n.actionsJson) ?? [];
+    return getMeraAi() === 'off' ? all.filter((a) => NON_CHAT_ACTION_IDS.has(a.id)) : all;
 }
 
 /** i18n key or raw text: i18next returns the key itself on a miss, which for
@@ -170,9 +181,14 @@ export async function tapNotification(n: NotificationModel): Promise<void> {
         useNotificationSheet.setState({ updateReady: n, updateReadyOpen: true });
         return;
     }
-    const action = (parseJson<NotificationAction[]>(n.actionsJson) ?? [])[0];
+    const action = shownActions(n)[0];
     if (action) {
         await runNotificationAction(n, action);
+        return;
+    }
+    // Free: the row's only actions were chat ones. Read it, open nothing.
+    if ((parseJson<NotificationAction[]>(n.actionsJson) ?? []).length > 0) {
+        await markRead(n.id).catch(() => undefined);
         return;
     }
     await openNotification(n);
