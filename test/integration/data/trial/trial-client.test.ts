@@ -6,7 +6,8 @@ import { router } from 'expo-router';
 import { getSetting } from '@/lib/database/services/setting-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
-import { routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { PAYWALL_ROUTE, routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
 import { fetchTrialOffer, scheduleTrialNotice, startTrial, TRIAL_NOTICE_ID } from '@/lib/subscription/trial';
 import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
@@ -55,9 +56,26 @@ describe('startTrial', () => {
         expect(call.content.data).toEqual({ type: 'trial-ending' });
     });
 
-    it('used', async () => {
+    it('used: stays not eligible after a later billing read, and blocked entries go to the paywall', async () => {
+        setScenario({ trial: 'eligible', tier: 'none' });
+        await fetchTrialOffer();
         setScenario({ trial: 'used', tier: 'none' });
         expect(await startTrial()).toBe('used');
+        expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(false);
+        setScenario({ trial: 'eligible', tier: 'none' });
+        await fetchTrialOffer();
+        expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(false);
+        (router.push as jest.Mock).mockClear();
+        routeBlockedEntry('chat');
+        expect(router.push).toHaveBeenCalledWith(PAYWALL_ROUTE);
+    });
+
+    it('started: triggers a feed sync', async () => {
+        const trigger = jest.spyOn(AppScheduler, 'trigger').mockResolvedValue(undefined as never);
+        setScenario({ trial: 'eligible', tier: 'none' });
+        expect(await startTrial()).toBe('started');
+        expect(trigger).toHaveBeenCalledWith('feed-sync', undefined, { bypassDebounce: true });
+        trigger.mockRestore();
     });
 
     it('failed on a 404 (enforcement off)', async () => {

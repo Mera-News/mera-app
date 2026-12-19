@@ -28,9 +28,11 @@ import { useReadHeld } from '@/components/custom/cards/use-read-held';
  *  RevenueCat's (the server meters the reading). */
 export function useUpgradeFrom(): 'starter' | 'individual' | null {
     const { held } = useReadHeld();
+    // The locked screen owns the upgrade while Mera AI is off.
+    const meraAi = useMeraAi();
     const tier = useSubscriptionStore((s) => s.serverTier ?? s.tier);
     const awaitingServer = useSubscriptionStore((s) => tierMultiplier(s.tier) > tierMultiplier(s.serverTier));
-    if (!held || awaitingServer || tier === 'professional') return null;
+    if (!held || meraAi === 'off' || awaitingServer || tier === 'professional') return null;
     return tier === 'individual' ? 'individual' : 'starter';
 }
 
@@ -42,8 +44,7 @@ interface Props {
 /** Gated here: nothing renders until a hold is on and Mera AI is not off. */
 const ReadHoldUpgradeButton: React.FC<Props> = (props) => {
     const from = useUpgradeFrom();
-    const meraAi = useMeraAi();
-    return from && meraAi !== 'off' ? <UpgradeButton {...props} from={from} /> : null;
+    return from ? <UpgradeButton {...props} from={from} /> : null;
 };
 
 const UpgradeButton: React.FC<Props & { from: 'starter' | 'individual' }> = ({ testID, align = 'start', from }) => {

@@ -75,6 +75,8 @@ export function useMeraAi(): MeraAi {
 
 export const TRIAL_ENDS_AT_KEY = 'trial_ends_at';
 export const TRIAL_OFFER_KEY = 'trial_offer';
+/** A flag, no device id: the server refused this phone's trial. */
+export const TRIAL_USED_KEY = 'trial_used_here';
 
 type SettingService = typeof import('@/lib/database/services/setting-service');
 const settings = (): SettingService => require('@/lib/database/services/setting-service');
@@ -142,10 +144,11 @@ export function startMeraAiWatch(): void {
 export function hydrateMeraAi(): Promise<void> {
   hydrating ??= (async () => {
     try {
-      const [tier, ends, offerRaw] = await Promise.all([
+      const [tier, ends, offerRaw, usedRaw] = await Promise.all([
         readLastKnownTier(),
         settings().getSetting(TRIAL_ENDS_AT_KEY),
         settings().getSetting(TRIAL_OFFER_KEY),
+        settings().getSetting(TRIAL_USED_KEY),
       ]);
       let trialOffer = null;
       try {
@@ -158,7 +161,8 @@ export function hydrateMeraAi(): Promise<void> {
       useSubscriptionStore.setState((s) => ({
         lastKnownTier: s.lastKnownTier ?? tier,
         trialEndsAt: s.trialEndsAt ?? ends,
-        trialOffer: s.trialOffer ?? trialOffer,
+        trialOffer: s.trialOffer ?? (trialOffer && usedRaw ? { ...trialOffer, eligible: false } : trialOffer),
+        trialUsedHere: s.trialUsedHere || usedRaw != null,
       }));
     } catch {
       // Best effort: the answer stays 'unknown', which allows work and shows no lock.

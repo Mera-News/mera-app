@@ -85,6 +85,8 @@ async function hydrateAppState(): Promise<void> {
 async function resetAppState(): Promise<void> {
   require('@/lib/stores/subscription-store').useSubscriptionStore.getState().reset();
   require('@/lib/subscription/use-mera-ai').resetMeraAi();
+  // The previous account's reminder must not fire for the next one.
+  await require('@/lib/subscription/trial').scheduleTrialNotice(null);
   require('@/lib/stores/startup-tab-store').useStartupTabStore.getState().reset();
   require('@/lib/stores/browser-settings-store').useBrowserSettingsStore.getState().reset();
   // Page orders: the rows went with the database, so the memory copy and the memoised load go too,

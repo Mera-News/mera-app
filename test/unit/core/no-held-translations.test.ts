@@ -20,6 +20,7 @@ const BASELINE: Record<string, { count: number; why: string }> = {
   'lib/ota-notice.ts': { count: 5, why: 'toast and inbox text written at the moment of the notice; the row stores no key by design' },
   'lib/revenuecat.ts': { count: 1, why: 'resolved into a toast shown at once' },
   'lib/toast-manager.ts': { count: 2, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
+  'lib/subscription/trial.ts': { count: 2, why: 'text of one scheduled OS notification, resolved when it is scheduled' },
   'lib/translation/notify-all-ready.ts': { count: 1, why: 'text of one OS notification' },
 };
 

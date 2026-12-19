@@ -17,7 +17,7 @@ import client from '@/lib/apollo-client';
 import { authClient, invalidateJwtCache } from '@/lib/auth-client';
 import logger from '@/lib/logger';
 import { useSubscriptionStore, type TrialOfferSnapshot } from '@/lib/stores/subscription-store';
-import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY } from '@/lib/subscription/use-mera-ai';
+import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
 
 export type TrialStartResult = 'started' | 'used' | 'offline' | 'failed';
 
@@ -52,6 +52,7 @@ function persistRows(): Promise<void> {
       else await settings().deleteSetting(TRIAL_OFFER_KEY);
       if (trialEndsAt) await settings().setSetting(TRIAL_ENDS_AT_KEY, trialEndsAt);
       else await settings().deleteSetting(TRIAL_ENDS_AT_KEY);
+      if (useSubscriptionStore.getState().trialUsedHere) await settings().setSetting(TRIAL_USED_KEY, '1');
     } catch (error) {
       logger.captureException(error, { tags: { service: 'trial', method: 'persistRows' } });
     }
@@ -65,6 +66,8 @@ let writeSeq = 0;
 /** Mirror an offer (or its absence) into the store and the rows, and keep the reminder in step. */
 export async function applyTrialOffer(offer: TrialOfferSnapshot | null, paid: boolean): Promise<void> {
   writeSeq += 1;
+  // The server decides per account; this phone's refusal (`used`) sticks over a later read.
+  if (offer && useSubscriptionStore.getState().trialUsedHere) offer = { ...offer, eligible: false };
   // A paid plan ends the trial's story: no end date to turn Mera AI off by.
   const endsAt = !paid && offer?.endsAt ? offer.endsAt : null;
   useSubscriptionStore.setState({ trialOffer: offer, trialEndsAt: endsAt, serverPaid: paid });
@@ -166,7 +169,13 @@ export async function startTrial(): Promise<TrialStartResult> {
     const res = await Promise.race([request, timeout]);
     if (res?.error) return 'failed';
     const data = res?.data ?? (res as unknown as { result?: string; endsAt?: string });
-    if (data?.result === 'used') return 'used';
+    if (data?.result === 'used') {
+      // Only this phone's answer: remember it so the plan card, the locked screen and blocked entries agree.
+      useSubscriptionStore.setState({ trialUsedHere: true });
+      const s = useSubscriptionStore.getState();
+      await applyTrialOffer({ ...(s.trialOffer ?? { days: 30, endsAt: null }), eligible: false }, s.serverPaid ?? false);
+      return 'used';
+    }
     if (data?.result !== 'started') return 'failed';
 
     invalidateJwtCache();
@@ -178,6 +187,8 @@ export async function startTrial(): Promise<TrialStartResult> {
     await saveCountryFact().catch((error: unknown) =>
       logger.captureException(error, { tags: { service: 'trial', method: 'saveCountryFact' } }),
     );
+    // Rows stored while Free are unscored; sync now. Lazy: the scheduler opens the database.
+    void require('@/lib/scheduler/AppScheduler').AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true }).catch(() => undefined);
     return 'started';
   } catch {
     // A transport failure or the 10 s bound; an HTTP error comes back as `error` above.
