@@ -201,7 +201,6 @@ export type SurfaceId =
   | PageId
   | `interest:${string}`
   | 'facts'
-  | 'locations'
   | 'sources'
   | 'activity'
   | (typeof LIBRARY_SCREENS)[number]
@@ -218,7 +217,7 @@ export type SurfaceId =
   | 'article';
 
 /** Profile's screens, pushed in the For you (`feed`) stack. */
-const FEED_STACK_SURFACES: ReadonlySet<string> = new Set(['facts', 'locations', 'sources', 'activity']);
+const FEED_STACK_SURFACES: ReadonlySet<string> = new Set(['facts', 'sources', 'activity']);
 
 const YOU_STACK_SURFACES: ReadonlySet<string> = new Set([
   'settings:display',

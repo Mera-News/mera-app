@@ -1780,53 +1780,13 @@
     }
   },
   "locations": {
-    "title": "Mjesta",
-    "empty": "Dodaj mjesta koja su ti važna",
-    "add": "Dodaj mjesto",
-    "addFirst": "Dodaj mjesto",
-    "addTitle": "Dodaj mjesto",
-    "addManualTitle": "Dodaj ručno",
-    "searchPlaceholder": "Traži grad",
-    "searchCountries": "Traži države",
-    "noMatches": "Nema pronađenih mjesta",
-    "searchUnavailable": "Pretraga trenutačno nije dostupna: pokušaj ponovno za trenutak.",
-    "addManuallyCta": "Ne možeš ga pronaći? Dodaj ručno",
-    "cityLabel": "Grad",
-    "cityPlaceholder": "Upiši naziv grada",
-    "countryLabel": "Država",
-    "selectCountry": "Odaberi državu",
-    "roleLabel": "Što ti je ovo mjesto?",
-    "weightLabel": "Koliko bi trebalo oblikovati tvoj feed?",
-    "change": "Promijeni",
-    "saveCta": "Spremi mjesto",
-    "until": "Do {{date}}",
-    "roles": {
-      "home": "Dom",
-      "travel": "Putovanje",
-      "family": "Obitelj",
-      "partnerFamily": "Partnerova obitelj",
-      "interest": "Interes",
-      "work": "Posao"
-    },
     "weight": {
       "low": "Nisko",
       "medium": "Srednje",
       "high": "Visoko"
     },
-    "toastUpdatedTitle": "Postojeće mjesto ažurirano",
-    "toastUpdatedBody": "To mjesto je već bilo spremljeno, pa smo ga ažurirali.",
     "saveFailedTitle": "Mjesto nije spremljeno",
-    "saveFailedBody": "Pokušaj ponovo.",
-    "deleteConfirmTitle": "Ukloniti ovo mjesto?",
-    "deleteConfirmBody": "Više neće utjecati na tvoj feed niti se prikazivati u Svijetu.",
-    "deleteFailedTitle": "Mjesto nije uklonjeno",
-    "deleteFailedBody": "Pokušaj ponovo.",
-    "footnote": "Koliko lokalnih vijesti donosi svako mjesto. Ukloni ili preimenuj mjesto iz izbornika •••.",
-    "intro": "Mjesta dolaze iz tvojih činjenica. Dodaj ovdje jedno ili Mera-i reci kakva je veza tog mjesta s tobom.",
-    "menuA11y": "Opcije za {{place}}",
-    "relabel": "Preimenuj",
-    "remove": "Ukloni",
-    "useForWeather": "Koristi za vremensku prognozu"
+    "saveFailedBody": "Pokušaj ponovo."
   },
   "notInterested": {
     "kinds": {
@@ -3154,12 +3114,9 @@
   "you": {
     "profile": {
       "facts": "Činjenice",
-      "places": "Mjesta",
       "sources": "Izvori",
       "viewAll": "Prikaži svih {{count}}",
       "factsEmpty": "Još ništa. Reci Mera o svom životu i pojavit će se ovdje.",
-      "placesEmpty": "Još nema mjesta",
-      "addCity": "Dodaj grad",
       "sourcesEmpty": "Nijedan nije prilagođen. Mera prema svim izvorima postupa jednako.",
       "adjusted_one": "{{count}} prilagođen",
       "adjusted_few": "{{count}} prilagođena",

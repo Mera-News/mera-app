@@ -1483,53 +1483,13 @@
     "followInsteadNotificationBody": "梅拉找到一些適合放進已關注報導的內容。"
   },
   "locations": {
-    "title": "地點",
-    "empty": "新增你關心的地點",
-    "add": "新增地點",
-    "addFirst": "新增地點",
-    "addTitle": "新增地點",
-    "addManualTitle": "手動新增",
-    "searchPlaceholder": "搜尋城市",
-    "searchCountries": "搜尋國家",
-    "noMatches": "找不到符合的地點",
-    "searchUnavailable": "搜尋目前無法使用，請稍後再試。",
-    "addManuallyCta": "找不到？手動新增",
-    "cityLabel": "城市",
-    "cityPlaceholder": "輸入城市名稱",
-    "countryLabel": "國家",
-    "selectCountry": "選擇一個國家",
-    "roleLabel": "這個地方對你來說是什麼？",
-    "weightLabel": "它應該在多大程度上影響你的動態？",
-    "change": "變更",
-    "saveCta": "儲存地點",
-    "until": "至 {{date}}",
-    "roles": {
-      "home": "住家",
-      "travel": "旅行",
-      "family": "家人",
-      "partnerFamily": "伴侶家人",
-      "interest": "關注",
-      "work": "工作"
-    },
     "weight": {
       "low": "低",
       "medium": "中",
       "high": "高"
     },
-    "toastUpdatedTitle": "已更新現有地點",
-    "toastUpdatedBody": "這個地點先前已儲存，我們已為你更新。",
     "saveFailedTitle": "無法儲存地點",
-    "saveFailedBody": "請再試一次。",
-    "deleteConfirmTitle": "要移除這個地點嗎？",
-    "deleteConfirmBody": "它不會再影響你的資訊流，也不會再出現在「全球」中。",
-    "deleteFailedTitle": "無法移除地點",
-    "deleteFailedBody": "請再試一次。",
-    "footnote": "每個地點帶來多少在地新聞。可從其 ••• 選單移除或重新命名。",
-    "intro": "地點來自你的事實。你可以在這裡新增，或告訴梅拉某個地點與你的關係。",
-    "menuA11y": "{{place}}的選項",
-    "relabel": "重新命名",
-    "remove": "移除",
-    "useForWeather": "用於天氣"
+    "saveFailedBody": "請再試一次。"
   },
   "notInterested": {
     "kinds": {
@@ -3062,12 +3022,9 @@
   "you": {
     "profile": {
       "facts": "事實",
-      "places": "地點",
       "sources": "媒體",
       "viewAll": "查看全部 {{count}} 項",
       "factsEmpty": "還沒有內容。告訴梅拉你的生活，它就會顯示在這裡。",
-      "placesEmpty": "還沒有地點",
-      "addCity": "新增城市",
       "sourcesEmpty": "尚未調整任何媒體。梅拉對每家媒體一視同仁。",
       "adjusted_one": "已調整 {{count}} 項",
       "adjusted_other": "已調整 {{count}} 項",

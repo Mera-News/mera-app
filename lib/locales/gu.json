@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "સ્થળો",
-    "empty": "તમને ગમતા સ્થળો ઉમેરો",
-    "add": "સ્થળ ઉમેરો",
-    "addFirst": "સ્થળ ઉમેરો",
-    "addTitle": "સ્થળ ઉમેરો",
-    "addManualTitle": "જાતે ઉમેરો",
-    "searchPlaceholder": "શહેર શોધો",
-    "searchCountries": "દેશો શોધો",
-    "noMatches": "કોઈ મેળ ખાતું સ્થળ મળ્યું નથી",
-    "searchUnavailable": "શોધ હમણાં ઉપલબ્ધ નથી: થોડી વાર પછી ફરી પ્રયાસ કરો.",
-    "addManuallyCta": "શોધી શકતા નથી? જાતે ઉમેરો",
-    "cityLabel": "શહેર",
-    "cityPlaceholder": "શહેરનું નામ લખો",
-    "countryLabel": "દેશ",
-    "selectCountry": "દેશ પસંદ કરો",
-    "roleLabel": "આ સ્થળ તમારા માટે શું છે?",
-    "weightLabel": "તમારી ફીડને તે કેટલું આકાર આપે?",
-    "change": "બદલો",
-    "saveCta": "સ્થળ સાચવો",
-    "until": "{{date}} સુધી",
-    "roles": {
-      "home": "ઘર",
-      "travel": "મુસાફરી",
-      "family": "પરિવાર",
-      "partnerFamily": "સાથીનો પરિવાર",
-      "interest": "રસ",
-      "work": "કામ"
-    },
     "weight": {
       "low": "ઓછું",
       "medium": "મધ્યમ",
       "high": "વધારે"
     },
-    "toastUpdatedTitle": "હાલની જગ્યા અપડેટ થઈ",
-    "toastUpdatedBody": "એ જગ્યા પહેલેથી સાચવેલી હતી, એટલે અમે તેને અપડેટ કરી દીધી.",
     "saveFailedTitle": "જગ્યા સાચવી શકાઈ નહીં",
-    "saveFailedBody": "કૃપા કરીને ફરી પ્રયાસ કરો.",
-    "deleteConfirmTitle": "આ જગ્યા કાઢી નાખીએ?",
-    "deleteConfirmBody": "પછી તે તમારા ફીડને આકાર નહીં આપે અને વિશ્વમાં દેખાશે નહીં.",
-    "deleteFailedTitle": "જગ્યા કાઢી શકાઈ નહીં",
-    "deleteFailedBody": "કૃપા કરીને ફરી પ્રયાસ કરો.",
-    "footnote": "દરેક જગ્યા કેટલા સ્થાનિક સમાચાર લાવે છે તે. ••• મેનૂમાંથી જગ્યા કાઢો અથવા તેનું લેબલ બદલો.",
-    "intro": "જગ્યાઓ તમારી હકીકતોમાંથી આવે છે. અહીં એક ઉમેરો, અથવા મેરાને કહો કે જગ્યા તમારી સાથે કેવી રીતે જોડાયેલી છે.",
-    "menuA11y": "{{place}} માટેના વિકલ્પો",
-    "relabel": "લેબલ બદલો",
-    "remove": "કાઢી નાખો",
-    "useForWeather": "હવામાન માટે વાપરો"
+    "saveFailedBody": "કૃપા કરીને ફરી પ્રયાસ કરો."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "હકીકતો",
-      "places": "સ્થળો",
       "sources": "પ્રકાશનો",
       "viewAll": "બધા {{count}} જુઓ",
       "factsEmpty": "હજુ કંઈ નથી. મેરાને તમારા જીવન વિશે કહો અને તે અહીં દેખાશે.",
-      "placesEmpty": "હજુ કોઈ સ્થળ નથી",
-      "addCity": "શહેર ઉમેરો",
       "sourcesEmpty": "કોઈ ફેરફાર નથી. મેરા દરેક પ્રકાશનને એકસરખું ગણે છે.",
       "adjusted_one": "{{count}} બદલાયેલું",
       "adjusted_other": "{{count}} બદલાયેલા",

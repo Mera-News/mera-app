@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "ठिकाणे",
-    "empty": "तुम्हाला महत्त्वाची असलेली ठिकाणे जोडा",
-    "add": "ठिकाण जोडा",
-    "addFirst": "ठिकाण जोडा",
-    "addTitle": "ठिकाण जोडा",
-    "addManualTitle": "हाताने जोडा",
-    "searchPlaceholder": "शहर शोधा",
-    "searchCountries": "देश शोधा",
-    "noMatches": "जुळणारी ठिकाणे सापडली नाहीत",
-    "searchUnavailable": "शोध आत्ता उपलब्ध नाही: थोड्या वेळाने पुन्हा प्रयत्न करा.",
-    "addManuallyCta": "सापडत नाही? हाताने जोडा",
-    "cityLabel": "शहर",
-    "cityPlaceholder": "शहराचे नाव टाका",
-    "countryLabel": "देश",
-    "selectCountry": "देश निवडा",
-    "roleLabel": "हे ठिकाण तुमच्यासाठी काय आहे?",
-    "weightLabel": "ते तुमच्या फीडला किती आकार द्यावे?",
-    "change": "बदला",
-    "saveCta": "ठिकाण जतन करा",
-    "until": "{{date}} पर्यंत",
-    "roles": {
-      "home": "घर",
-      "travel": "प्रवास",
-      "family": "कुटुंब",
-      "partnerFamily": "जोडीदाराचे कुटुंब",
-      "interest": "आवड",
-      "work": "काम"
-    },
     "weight": {
       "low": "कमी",
       "medium": "मध्यम",
       "high": "जास्त"
     },
-    "toastUpdatedTitle": "आधीचे ठिकाण अपडेट केले",
-    "toastUpdatedBody": "ते ठिकाण आधीच जतन केले होते, म्हणून ते अपडेट केले.",
     "saveFailedTitle": "ठिकाण जतन करता आले नाही",
-    "saveFailedBody": "कृपया पुन्हा प्रयत्न करा.",
-    "deleteConfirmTitle": "हे ठिकाण काढायचे?",
-    "deleteConfirmBody": "यानंतर ते तुमच्या फीडला आकार देणार नाही आणि वर्ल्डमध्येही दिसणार नाही.",
-    "deleteFailedTitle": "ठिकाण काढता आले नाही",
-    "deleteFailedBody": "कृपया पुन्हा प्रयत्न करा.",
-    "footnote": "प्रत्येक ठिकाण किती स्थानिक बातम्या आणते. ••• मेनूमधून ठिकाण काढा किंवा त्याचे नाव बदला.",
-    "intro": "ठिकाणे तुमच्या तथ्यांमधून येतात. इथे एक जोडा, किंवा मेराला सांगा की एखादे ठिकाण तुमच्याशी कसे संबंधित आहे.",
-    "menuA11y": "{{place}} साठी पर्याय",
-    "relabel": "नाव बदला",
-    "remove": "काढा",
-    "useForWeather": "हवामानासाठी वापरा"
+    "saveFailedBody": "कृपया पुन्हा प्रयत्न करा."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "तथ्ये",
-      "places": "ठिकाणे",
       "sources": "प्रकाशने",
       "viewAll": "सर्व {{count}} पहा",
       "factsEmpty": "अजून काही नाही. मेराला तुमच्या आयुष्याबद्दल सांगा, ते इथे दिसेल.",
-      "placesEmpty": "अजून ठिकाणे नाहीत",
-      "addCity": "शहर जोडा",
       "sourcesEmpty": "काहीही बदललेले नाही. मेरा सर्व प्रकाशनांना सारखेच हाताळतो.",
       "adjusted_one": "{{count}} बदललेला",
       "adjusted_other": "{{count}} बदललेले",

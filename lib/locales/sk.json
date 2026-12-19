@@ -1825,53 +1825,13 @@
     }
   },
   "locations": {
-    "title": "Miesta",
-    "empty": "Pridajte miesta, na ktorých vám záleží",
-    "add": "Pridať miesto",
-    "addFirst": "Pridať miesto",
-    "addTitle": "Pridať miesto",
-    "addManualTitle": "Pridať ručne",
-    "searchPlaceholder": "Hľadať mesto",
-    "searchCountries": "Hľadať krajiny",
-    "noMatches": "Nenašli sa žiadne zodpovedajúce miesta",
-    "searchUnavailable": "Vyhľadávanie je momentálne nedostupné, skúste to o chvíľu.",
-    "addManuallyCta": "Nenašli ste ho? Pridajte ho ručne",
-    "cityLabel": "Mesto",
-    "cityPlaceholder": "Zadajte názov mesta",
-    "countryLabel": "Krajina",
-    "selectCountry": "Vyberte krajinu",
-    "roleLabel": "Čo pre vás toto miesto znamená?",
-    "weightLabel": "Koľko má ovplyvňovať váš kanál?",
-    "change": "Zmeniť",
-    "saveCta": "Uložiť miesto",
-    "until": "Do {{date}}",
-    "roles": {
-      "home": "Domov",
-      "travel": "Cestovanie",
-      "family": "Rodina",
-      "partnerFamily": "Rodina partnera",
-      "interest": "Záujem",
-      "work": "Práca"
-    },
     "weight": {
       "low": "Nízka",
       "medium": "Stredná",
       "high": "Vysoká"
     },
-    "toastUpdatedTitle": "Existujúce miesto bolo aktualizované",
-    "toastUpdatedBody": "Toto miesto už bolo uložené, preto sme ho aktualizovali.",
     "saveFailedTitle": "Miesto sa nepodarilo uložiť",
-    "saveFailedBody": "Skúste to prosím znova.",
-    "deleteConfirmTitle": "Odstrániť toto miesto?",
-    "deleteConfirmBody": "Už neovplyvní váš prehľad ani sa nebude zobrazovať vo sekcii Svet.",
-    "deleteFailedTitle": "Miesto sa nepodarilo odstrániť",
-    "deleteFailedBody": "Skúste to prosím znova.",
-    "footnote": "Koľko miestnych správ prináša každé miesto. Miesto môžete odstrániť alebo premenovať v ponuke •••.",
-    "intro": "Miesta pochádzajú z vašich faktov. Pridajte ho tu alebo povedzte Mera, ako sa miesto týka vás.",
-    "menuA11y": "Možnosti pre {{place}}",
-    "relabel": "Premenovať",
-    "remove": "Odstrániť",
-    "useForWeather": "Použiť pre počasie"
+    "saveFailedBody": "Skúste to prosím znova."
   },
   "notInterested": {
     "kinds": {
@@ -3224,12 +3184,9 @@
   "you": {
     "profile": {
       "facts": "Fakty",
-      "places": "Miesta",
       "sources": "Publikácie",
       "viewAll": "Zobraziť všetkých {{count}}",
       "factsEmpty": "Zatiaľ nič. Povedzte Mera o svojom živote a zobrazí sa to tu.",
-      "placesEmpty": "Zatiaľ žiadne miesta",
-      "addCity": "Pridať mesto",
       "sourcesEmpty": "Nič nie je upravené. Mera zaobchádza so všetkými publikáciami rovnako.",
       "adjusted_one": "{{count}} upravený",
       "adjusted_few": "{{count}} upravené",

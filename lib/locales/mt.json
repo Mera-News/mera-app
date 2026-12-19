@@ -1870,53 +1870,13 @@
     }
   },
   "locations": {
-    "title": "Postijiet",
-    "empty": "Żid il-postijiet li jimpurtawlek",
-    "add": "Żid post",
-    "addFirst": "Żid post",
-    "addTitle": "Żid post",
-    "addManualTitle": "Żid manwalment",
-    "searchPlaceholder": "Fittex belt",
-    "searchCountries": "Fittex pajjiżi",
-    "noMatches": "Ma nstab ebda post li jaqbel",
-    "searchUnavailable": "It-tfittxija mhix disponibbli bħalissa: erġa' pprova ftit aktar tard.",
-    "addManuallyCta": "Ma tistax issibu? Żid manwalment",
-    "cityLabel": "Belt",
-    "cityPlaceholder": "Ikteb l-isem ta' belt",
-    "countryLabel": "Pajjiż",
-    "selectCountry": "Agħżel pajjiż",
-    "roleLabel": "X'inhu dan il-post għalik?",
-    "weightLabel": "Kemm għandu jiffurma il-Feed tiegħek?",
-    "change": "Ibdel",
-    "saveCta": "Issalva l-post",
-    "until": "Sa {{date}}",
-    "roles": {
-      "home": "Dar",
-      "travel": "Vjaġġ",
-      "family": "Familja",
-      "partnerFamily": "Familja tal-partner",
-      "interest": "Interess",
-      "work": "Xogħol"
-    },
     "weight": {
       "low": "Baxx",
       "medium": "Medju",
       "high": "Għoli"
     },
-    "toastUpdatedTitle": "Post eżistenti aġġornat",
-    "toastUpdatedBody": "Dak il-post kien diġà salvat, u aġġornajnih.",
     "saveFailedTitle": "Ma setgħax jiġi salvat il-post",
-    "saveFailedBody": "Jekk jogħġbok erġa' ipprova.",
-    "deleteConfirmTitle": "Titneħħa dan il-post?",
-    "deleteConfirmBody": "Mhux se jibqa' jinfluenza l-feed tiegħek jew jidher f'Dinja.",
-    "deleteFailedTitle": "Ma setgħax jitneħħa il-post",
-    "deleteFailedBody": "Jekk jogħġbok erġa' ipprova.",
-    "footnote": "Kemm aħbarijiet lokali jġib kull post. Biex titneħħa jew tibdel it-tikketta ta' post, uża l-menu ••• tiegħu.",
-    "intro": "Il-postijiet ġejjin mill-fatti tiegħek. Żid wieħed hawn, jew għid lil Mera kif post jorbot miegħek.",
-    "menuA11y": "Għażliet għal {{place}}",
-    "relabel": "Ibdel it-tikketta",
-    "remove": "Neħħi",
-    "useForWeather": "Uża għat-temp"
+    "saveFailedBody": "Jekk jogħġbok erġa' ipprova."
   },
   "notInterested": {
     "kinds": {
@@ -3294,12 +3254,9 @@
   "you": {
     "profile": {
       "facts": "Fatti",
-      "places": "Postijiet",
       "sources": "Pubblikazzjonijiet",
       "viewAll": "Ara l-{{count}} kollha",
       "factsEmpty": "Għad xejn. Għid lil Mera dwar ħajtek u jidher hawn.",
-      "placesEmpty": "Għad m'hemm l-ebda post",
-      "addCity": "Żid belt",
       "sourcesEmpty": "Ebda waħda ma ġiet aġġustata. Mera jittratta kull pubblikazzjoni bl-istess mod.",
       "adjusted_one": "{{count}} mibdul",
       "adjusted_two": "{{count}} mibdula",

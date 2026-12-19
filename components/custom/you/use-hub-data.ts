@@ -4,9 +4,7 @@
 
 import { useEffect, useState } from 'react';
 
-import type Location from '@/lib/database/models/Location';
 import { observeFacts } from '@/lib/database/services/fact-service';
-import { observeAll as observeAllLocations } from '@/lib/database/services/location-service';
 import { observeByFact } from '@/lib/database/services/topic-service';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 
@@ -39,13 +37,4 @@ export function useActiveTopicTexts(factId: string): readonly string[] {
         return () => sub.unsubscribe();
     }, [factId]);
     return texts;
-}
-
-export function useHubPlaces(): readonly Location[] | null {
-    const [rows, setRows] = useState<readonly Location[] | null>(null);
-    useEffect(() => {
-        const sub = observeAllLocations().subscribe(setRows);
-        return () => sub.unsubscribe();
-    }, []);
-    return rows;
 }

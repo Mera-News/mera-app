@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Lokoj",
-    "empty": "Aldonu la lokojn, kiuj gravas al vi",
-    "add": "Aldoni lokon",
-    "addFirst": "Aldoni lokon",
-    "addTitle": "Aldoni lokon",
-    "addManualTitle": "Aldoni permane",
-    "searchPlaceholder": "Serĉi urbon",
-    "searchCountries": "Serĉi landojn",
-    "noMatches": "Neniu kongrua loko trovita",
-    "searchUnavailable": "Serĉo nun ne disponeblas: provu denove post momento.",
-    "addManuallyCta": "Ne trovas ĝin? Aldoni permane",
-    "cityLabel": "Urbo",
-    "cityPlaceholder": "Enigu urbonomon",
-    "countryLabel": "Lando",
-    "selectCountry": "Elektu landon",
-    "roleLabel": "Kio estas ĉi tiu loko por vi?",
-    "weightLabel": "Kiom ĝi formu vian fluon?",
-    "change": "Ŝanĝi",
-    "saveCta": "Konservi lokon",
-    "until": "Ĝis {{date}}",
-    "roles": {
-      "home": "Hejmo",
-      "travel": "Vojaĝo",
-      "family": "Familio",
-      "partnerFamily": "La familio de la partnero",
-      "interest": "Intereso",
-      "work": "Laboro"
-    },
     "weight": {
       "low": "Malalta",
       "medium": "Meza",
       "high": "Alta"
     },
-    "toastUpdatedTitle": "Ekzistanta loko ĝisdatigita",
-    "toastUpdatedBody": "Tiu loko jam estis konservita. Ni ĝisdatigis ĝin.",
     "saveFailedTitle": "Ne eblis konservi lokon",
-    "saveFailedBody": "Bonvolu provi denove.",
-    "deleteConfirmTitle": "Ĉu forigi ĉi tiun lokon?",
-    "deleteConfirmBody": "Ĝi ne plu formos vian fluon kaj ne aperos en Mondo.",
-    "deleteFailedTitle": "Ne eblis forigi lokon",
-    "deleteFailedBody": "Bonvolu provi denove.",
-    "footnote": "Kiom da loka novaĵo alportas ĉiu loko. Forigu aŭ renomu lokon per la menuo •••.",
-    "intro": "Lokoj venas el viaj faktoj. Aldonu unu ĉi tie, aŭ diru al Mera kiel loko rilatas al vi.",
-    "menuA11y": "Opcioj por {{place}}",
-    "relabel": "Renomi",
-    "remove": "Forigi",
-    "useForWeather": "Uzi por vetero"
+    "saveFailedBody": "Bonvolu provi denove."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Faktoj",
-      "places": "Lokoj",
       "sources": "Publikaĵoj",
       "viewAll": "Vidi ĉiujn {{count}}",
       "factsEmpty": "Ankoraŭ nenio. Rakontu al Mera pri via vivo kaj ĝi aperos ĉi tie.",
-      "placesEmpty": "Ankoraŭ neniuj lokoj",
-      "addCity": "Aldoni urbon",
       "sourcesEmpty": "Nenio agordita. Mera traktas ĉiun publikaĵon egale.",
       "adjusted_one": "{{count}} alĝustigita",
       "adjusted_other": "{{count}} alĝustigitaj",

@@ -34,7 +34,7 @@ export interface HeadlineScopeRow {
  *
  * Derived by running the real `buildRetrievalProfile` rather than re-filtering
  * locations here — that is what keeps the role filter, the expired-travel
- * exclusion, the 5-country cap, the weight ordering and the trailing GLOBAL
+ * exclusion, the 5-country cap and its home-first order, and the trailing GLOBAL
  * scope from drifting apart from what is on the wire.
  *
  * Deliberately called WITHOUT `headlineDepthByScope`: with a depth map in play,

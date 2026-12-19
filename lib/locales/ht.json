@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Kote yo",
-    "empty": "Ajoute kote ou gen enterè pou yo",
-    "add": "Ajoute yon kote",
-    "addFirst": "Ajoute yon kote",
-    "addTitle": "Ajoute yon kote",
-    "addManualTitle": "Ajoute manyèlman",
-    "searchPlaceholder": "Chèche yon vil",
-    "searchCountries": "Chèche peyi yo",
-    "noMatches": "Pa jwenn kote ki koresponn",
-    "searchUnavailable": "Rechèch la pa disponib kounye a. Eseye ankò nan yon ti moman.",
-    "addManuallyCta": "Ou pa jwenn li? Ajoute manyèlman",
-    "cityLabel": "Vil",
-    "cityPlaceholder": "Tape non yon vil",
-    "countryLabel": "Peyi",
-    "selectCountry": "Chwazi yon peyi",
-    "roleLabel": "Ki kote sa ye pou ou?",
-    "weightLabel": "Konbyen li ta dwe fòme fil ou?",
-    "change": "Chanje",
-    "saveCta": "Sove kote a",
-    "until": "Jiska {{date}}",
-    "roles": {
-      "home": "Kay",
-      "travel": "Vwayaj",
-      "family": "Fanmi",
-      "partnerFamily": "Fanmi patnè a",
-      "interest": "Enterè",
-      "work": "Travay"
-    },
     "weight": {
       "low": "Ba",
       "medium": "Mwayen",
       "high": "Wo"
     },
-    "toastUpdatedTitle": "Kote ki deja egziste a mete ajou",
-    "toastUpdatedBody": "Kote sa a te deja sove, nou mete li ajou.",
     "saveFailedTitle": "Nou pa t ka sove kote a",
-    "saveFailedBody": "Tanpri eseye ankò.",
-    "deleteConfirmTitle": "Retire kote sa a?",
-    "deleteConfirmBody": "Li p ap fè pati fil nouvèl ou an ankò, epi li p ap parèt nan World ankò.",
-    "deleteFailedTitle": "Nou pa t ka retire kote a",
-    "deleteFailedBody": "Tanpri eseye ankò.",
-    "footnote": "Konbyen nouvèl lokal chak kote aporte. Retire oswa chanje etikèt yon kote nan meni ••• an.",
-    "intro": "Kote yo soti nan reyalite ou yo. Ajoute yon kote isit la, oswa di Mera kijan yon kote gen rapò ak ou.",
-    "menuA11y": "Opsyon pou {{place}}",
-    "relabel": "Chanje etikèt",
-    "remove": "Retire",
-    "useForWeather": "Itilize pou metewo a"
+    "saveFailedBody": "Tanpri eseye ankò."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Reyalite",
-      "places": "Kote",
       "sources": "Piblikasyon",
       "viewAll": "Wè tout {{count}}",
       "factsEmpty": "Pa gen anyen ankò. Di Mera sou lavi ou epi li parèt isit la.",
-      "placesEmpty": "Pa gen kote ankò",
-      "addCity": "Ajoute yon vil",
       "sourcesEmpty": "Pa gen okenn ki ajiste. Mera trete tout piblikasyon yo menm jan.",
       "adjusted_one": "{{count}} ajiste",
       "adjusted_other": "{{count}} ajiste",

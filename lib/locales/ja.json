@@ -1483,53 +1483,13 @@
     "followInsteadNotificationBody": "メラが、フォロー中のストーリーに合うものを見つけました。"
   },
   "locations": {
-    "title": "場所",
-    "empty": "気になる場所を追加してください",
-    "add": "場所を追加",
-    "addFirst": "場所を追加",
-    "addTitle": "場所を追加",
-    "addManualTitle": "手動で追加",
-    "searchPlaceholder": "都市を検索",
-    "searchCountries": "国を検索",
-    "noMatches": "一致する場所が見つかりません",
-    "searchUnavailable": "現在検索を利用できません。しばらくしてからもう一度お試しください。",
-    "addManuallyCta": "見つかりませんか？手動で追加",
-    "cityLabel": "都市",
-    "cityPlaceholder": "都市名を入力",
-    "countryLabel": "国",
-    "selectCountry": "国を選択",
-    "roleLabel": "この場所はあなたにとって何ですか？",
-    "weightLabel": "フィードにどの程度反映させますか？",
-    "change": "変更",
-    "saveCta": "場所を保存",
-    "until": "{{date}}まで",
-    "roles": {
-      "home": "自宅",
-      "travel": "旅行",
-      "family": "家族",
-      "partnerFamily": "パートナーの家族",
-      "interest": "興味",
-      "work": "職場"
-    },
     "weight": {
       "low": "低",
       "medium": "中",
       "high": "高"
     },
-    "toastUpdatedTitle": "既存の場所を更新しました",
-    "toastUpdatedBody": "その場所はすでに保存されていたため、更新しました。",
     "saveFailedTitle": "場所を保存できませんでした",
-    "saveFailedBody": "もう一度お試しください。",
-    "deleteConfirmTitle": "この場所を削除しますか？",
-    "deleteConfirmBody": "この場所はフィードに反映されなくなり、世界にも表示されなくなります。",
-    "deleteFailedTitle": "場所を削除できませんでした",
-    "deleteFailedBody": "もう一度お試しください。",
-    "footnote": "各場所がもたらす地域ニュースの量です。場所を削除したり名前を変えたりするには、•••メニューを使ってください。",
-    "intro": "場所はファクトから作られます。ここで追加するか、場所があなたとどう関係するかをメラに伝えてください。",
-    "menuA11y": "{{place}}のオプション",
-    "relabel": "名前を変更",
-    "remove": "削除",
-    "useForWeather": "天気に使う"
+    "saveFailedBody": "もう一度お試しください。"
   },
   "notInterested": {
     "kinds": {
@@ -3062,12 +3022,9 @@
   "you": {
     "profile": {
       "facts": "ファクト",
-      "places": "場所",
       "sources": "媒体",
       "viewAll": "{{count}}件をすべて表示",
       "factsEmpty": "まだありません。メラに生活のことを伝えると、ここに表示されます。",
-      "placesEmpty": "場所はまだありません",
-      "addCity": "都市を追加",
       "sourcesEmpty": "調整されていません。メラはすべての媒体を同じように扱います。",
       "adjusted_one": "{{count}}件を調整済み",
       "adjusted_other": "{{count}}件を調整済み",

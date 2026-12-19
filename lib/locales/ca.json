@@ -1780,53 +1780,13 @@
     }
   },
   "locations": {
-    "title": "Llocs",
-    "empty": "Afegeix els llocs que t'importen",
-    "add": "Afegeix un lloc",
-    "addFirst": "Afegeix un lloc",
-    "addTitle": "Afegeix un lloc",
-    "addManualTitle": "Afegeix-lo manualment",
-    "searchPlaceholder": "Cerca una ciutat",
-    "searchCountries": "Cerca països",
-    "noMatches": "No s'ha trobat cap lloc",
-    "searchUnavailable": "La cerca no està disponible ara mateix: torna-ho a provar d'aquí a un moment.",
-    "addManuallyCta": "No el trobes? Afegeix-lo manualment",
-    "cityLabel": "Ciutat",
-    "cityPlaceholder": "Escriu el nom d'una ciutat",
-    "countryLabel": "País",
-    "selectCountry": "Selecciona un país",
-    "roleLabel": "Què és aquest lloc per a tu?",
-    "weightLabel": "Quant ha d'influir al teu feed?",
-    "change": "Canvia",
-    "saveCta": "Desa el lloc",
-    "until": "Fins al {{date}}",
-    "roles": {
-      "home": "Casa",
-      "travel": "Viatge",
-      "family": "Família",
-      "partnerFamily": "Família de la parella",
-      "interest": "Interès",
-      "work": "Feina"
-    },
     "weight": {
       "low": "Baix",
       "medium": "Mitjà",
       "high": "Alt"
     },
-    "toastUpdatedTitle": "Lloc existent actualitzat",
-    "toastUpdatedBody": "Aquest lloc ja estava desat, així que l'hem actualitzat.",
     "saveFailedTitle": "No s'ha pogut desar el lloc",
-    "saveFailedBody": "Torna-ho a provar.",
-    "deleteConfirmTitle": "Vols eliminar aquest lloc?",
-    "deleteConfirmBody": "Ja no influirà en el teu feed ni apareixerà a Món.",
-    "deleteFailedTitle": "No s'ha pogut eliminar el lloc",
-    "deleteFailedBody": "Torna-ho a provar.",
-    "footnote": "Quantes notícies locals aporta cada lloc. Elimina'l o canvia'n l'etiqueta des del menú •••.",
-    "intro": "Els llocs surten dels teus fets. N'hi pots afegir un aquí, o explicar a Mera quina relació tens amb un lloc.",
-    "menuA11y": "Opcions per a {{place}}",
-    "relabel": "Canvia l'etiqueta",
-    "remove": "Elimina",
-    "useForWeather": "Usa'l per al temps"
+    "saveFailedBody": "Torna-ho a provar."
   },
   "notInterested": {
     "kinds": {
@@ -3154,12 +3114,9 @@
   "you": {
     "profile": {
       "facts": "Fets",
-      "places": "Llocs",
       "sources": "Publicacions",
       "viewAll": "Mostra'ls tots ({{count}})",
       "factsEmpty": "Encara res. Explica a Mera sobre la teva vida i apareixerà aquí.",
-      "placesEmpty": "Encara no hi ha cap lloc",
-      "addCity": "Afegeix una ciutat",
       "sourcesEmpty": "Cap ajustada. Mera tracta totes les publicacions per igual.",
       "adjusted_one": "{{count}} ajustada",
       "adjusted_many": "{{count}} d'ajustades",

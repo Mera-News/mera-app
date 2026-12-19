@@ -1825,53 +1825,13 @@
     }
   },
   "locations": {
-    "title": "Vietos",
-    "empty": "Pridėkite vietas, kurios jums svarbios",
-    "add": "Pridėti vietą",
-    "addFirst": "Pridėti vietą",
-    "addTitle": "Pridėti vietą",
-    "addManualTitle": "Pridėti rankiniu būdu",
-    "searchPlaceholder": "Ieškoti miesto",
-    "searchCountries": "Ieškoti šalių",
-    "noMatches": "Atitinkamų vietų nerasta",
-    "searchUnavailable": "Paieška dabar nepasiekiama: bandykite po akimirkos.",
-    "addManuallyCta": "Neradote? Pridėkite rankiniu būdu",
-    "cityLabel": "Miestas",
-    "cityPlaceholder": "Įveskite miesto pavadinimą",
-    "countryLabel": "Šalis",
-    "selectCountry": "Pasirinkite šalį",
-    "roleLabel": "Kas jums ši vieta?",
-    "weightLabel": "Kiek turėtų lemti jūsų srautą?",
-    "change": "Keisti",
-    "saveCta": "Išsaugoti vietą",
-    "until": "Iki {{date}}",
-    "roles": {
-      "home": "Namai",
-      "travel": "Kelionės",
-      "family": "Šeima",
-      "partnerFamily": "Partnerio šeima",
-      "interest": "Interesas",
-      "work": "Darbas"
-    },
     "weight": {
       "low": "Žemas",
       "medium": "Vidutinis",
       "high": "Aukštas"
     },
-    "toastUpdatedTitle": "Atnaujinta esama vieta",
-    "toastUpdatedBody": "Ši vieta jau buvo išsaugota, todėl ją atnaujinome.",
     "saveFailedTitle": "Vietos išsaugoti nepavyko",
-    "saveFailedBody": "Bandykite dar kartą.",
-    "deleteConfirmTitle": "Pašalinti šią vietą?",
-    "deleteConfirmBody": "Ji nebeturės įtakos jūsų srautui ir nebebus rodoma skiltyje Pasaulis.",
-    "deleteFailedTitle": "Vietos pašalinti nepavyko",
-    "deleteFailedBody": "Bandykite dar kartą.",
-    "footnote": "Kiek vietinių naujienų atneša kiekviena vieta. Vietą galite pašalinti arba pervadinti meniu •••.",
-    "intro": "Vietos atsiranda iš jūsų faktų. Čia galite pridėti naują arba pasakyti Mera, kaip vieta susijusi su jumis.",
-    "menuA11y": "Parinktys: {{place}}",
-    "relabel": "Pervadinti",
-    "remove": "Pašalinti",
-    "useForWeather": "Naudoti orams"
+    "saveFailedBody": "Bandykite dar kartą."
   },
   "notInterested": {
     "kinds": {
@@ -3224,12 +3184,9 @@
   "you": {
     "profile": {
       "facts": "Faktai",
-      "places": "Vietos",
       "sources": "Leidiniai",
       "viewAll": "Rodyti visus {{count}}",
       "factsEmpty": "Kol kas nieko. Papasakokite Mera apie savo gyvenimą, ir tai bus rodoma čia.",
-      "placesEmpty": "Vietų dar nėra",
-      "addCity": "Pridėti miestą",
       "sourcesEmpty": "Nieko nepakeista. Mera vertina visus leidinius vienodai.",
       "adjusted_one": "{{count}} pakoreguotas",
       "adjusted_few": "{{count}} pakoreguoti",

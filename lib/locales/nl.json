@@ -1506,53 +1506,13 @@
     "followInsteadNotificationBody": "Mera heeft iets gevonden dat bij Gevolgde verhalen past."
   },
   "locations": {
-    "title": "Plaatsen",
-    "empty": "Voeg de plaatsen toe die je belangrijk vindt",
-    "add": "Plaats toevoegen",
-    "addFirst": "Plaats toevoegen",
-    "addTitle": "Plaats toevoegen",
-    "addManualTitle": "Handmatig toevoegen",
-    "searchPlaceholder": "Zoek een stad",
-    "searchCountries": "Landen zoeken",
-    "noMatches": "Geen overeenkomende plaatsen gevonden",
-    "searchUnavailable": "Zoeken is momenteel niet beschikbaar. Probeer het over een moment opnieuw.",
-    "addManuallyCta": "Kun je het niet vinden? Handmatig toevoegen",
-    "cityLabel": "Stad",
-    "cityPlaceholder": "Voer een stadsnaam in",
-    "countryLabel": "Land",
-    "selectCountry": "Selecteer een land",
-    "roleLabel": "Wat betekent deze plaats voor jou?",
-    "weightLabel": "Hoeveel moet dit je feed beïnvloeden?",
-    "change": "Wijzigen",
-    "saveCta": "Plaats opslaan",
-    "until": "Tot {{date}}",
-    "roles": {
-      "home": "Thuis",
-      "travel": "Reizen",
-      "family": "Familie",
-      "partnerFamily": "Familie van partner",
-      "interest": "Interesse",
-      "work": "Werk"
-    },
     "weight": {
       "low": "Laag",
       "medium": "Gemiddeld",
       "high": "Hoog"
     },
-    "toastUpdatedTitle": "Bestaande plaats bijgewerkt",
-    "toastUpdatedBody": "Die plaats was al opgeslagen. We hebben hem bijgewerkt.",
     "saveFailedTitle": "Kon plaats niet opslaan",
-    "saveFailedBody": "Probeer het opnieuw.",
-    "deleteConfirmTitle": "Deze plaats verwijderen?",
-    "deleteConfirmBody": "Die bepaalt je feed niet meer en verschijnt niet meer in Wereld.",
-    "deleteFailedTitle": "Kon plaats niet verwijderen",
-    "deleteFailedBody": "Probeer het opnieuw.",
-    "footnote": "Hoeveel lokaal nieuws elke plaats oplevert. Verwijder of hernoem een plaats via het ••• menu.",
-    "intro": "Plaatsen komen uit je feiten. Voeg hier een toe, of vertel Mera hoe een plaats bij je past.",
-    "menuA11y": "Opties voor {{place}}",
-    "relabel": "Hernoemen",
-    "remove": "Verwijderen",
-    "useForWeather": "Gebruik voor weer"
+    "saveFailedBody": "Probeer het opnieuw."
   },
   "notInterested": {
     "kinds": {
@@ -3087,12 +3047,9 @@
   "you": {
     "profile": {
       "facts": "Feiten",
-      "places": "Plaatsen",
       "sources": "Publicaties",
       "viewAll": "Bekijk alle {{count}}",
       "factsEmpty": "Nog niets. Vertel Mera over je leven en het verschijnt hier.",
-      "placesEmpty": "Nog geen plaatsen",
-      "addCity": "Voeg een stad toe",
       "sourcesEmpty": "Niets aangepast. Mera behandelt elke publicatie gelijk.",
       "adjusted_one": "{{count}} aangepast",
       "adjusted_other": "{{count}} aangepast",

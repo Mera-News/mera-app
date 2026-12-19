@@ -1,11 +1,7 @@
-import TabStackScreen from '@/components/custom/nav/TabStackScreen';
-import LocationsScreen from '@/components/custom/locations/LocationsScreen';
-import { router } from 'expo-router';
+// Old route: Profile > Places is gone. Kept so old links and a restored screen
+// land on Profile instead of a missing route.
+import { PageRedirect } from '@/components/custom/nav/LegacyRedirect';
 
-export default function LocationsScreenRoute() {
-  return (
-    <TabStackScreen surface="locations" backdrop testID="locations-screen">
-      <LocationsScreen onBack={() => router.back()} />
-    </TabStackScreen>
-  );
+export default function LocationsRedirect() {
+  return <PageRedirect page="profile" />;
 }

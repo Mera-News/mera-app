@@ -23,9 +23,10 @@ import {
   headlineScopeRows,
 } from '@/components/custom/headline-depth/headline-depth-model';
 
+// Home added last: it still leads.
 const LOCATIONS = [
-  { countryCode: 'IN', role: 'home', weight: 1 },
-  { countryCode: 'NL', role: 'family', weight: 0.5 },
+  { countryCode: 'NL', role: 'family' },
+  { countryCode: 'IN', role: 'home' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -33,20 +34,20 @@ const LOCATIONS = [
 // ---------------------------------------------------------------------------
 
 describe('headlineScopeRows', () => {
-  it('lists the country scopes in weight order, then GLOBAL last', () => {
+  it('lists the country scopes home first, then GLOBAL last', () => {
     expect(headlineScopeRows(LOCATIONS).map((s) => s.key)).toEqual(['IN', 'NL', 'GLOBAL']);
     expect(headlineScopeRows(LOCATIONS).at(-1)?.isGlobal).toBe(true);
   });
 
   it('inherits the builder role filter — an `interest` location gets no row', () => {
-    const rows = headlineScopeRows([{ countryCode: 'JP', role: 'interest', weight: 1 }]);
+    const rows = headlineScopeRows([{ countryCode: 'JP', role: 'interest' }]);
     expect(rows.map((s) => s.key)).toEqual(['GLOBAL']);
   });
 
   it('excludes expired travel, matching what the feed sync would send', () => {
     const nowMs = 1_000_000;
     const rows = headlineScopeRows(
-      [{ countryCode: 'FR', role: 'travel', weight: 1, validUntilMs: nowMs - 1 }],
+      [{ countryCode: 'FR', role: 'travel', validUntilMs: nowMs - 1 }],
       nowMs,
     );
     expect(rows.map((s) => s.key)).toEqual(['GLOBAL']);

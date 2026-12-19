@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Staðir",
-    "empty": "Bættu við stöðum sem skipta þig máli",
-    "add": "Bæta við stað",
-    "addFirst": "Bæta við stað",
-    "addTitle": "Bæta við stað",
-    "addManualTitle": "Bæta við handvirkt",
-    "searchPlaceholder": "Leita að borg",
-    "searchCountries": "Leita að löndum",
-    "noMatches": "Engir staðir fundust",
-    "searchUnavailable": "Leit er ekki tiltæk eins og er: reyndu aftur eftir smástund.",
-    "addManuallyCta": "Finnurðu ekki staðinn? Bættu honum við handvirkt",
-    "cityLabel": "Borg",
-    "cityPlaceholder": "Skrifaðu nafn borgar",
-    "countryLabel": "Land",
-    "selectCountry": "Veldu land",
-    "roleLabel": "Hvað er þessi staður fyrir þig?",
-    "weightLabel": "Hversu mikið á hann að móta strauminn þinn?",
-    "change": "Breyta",
-    "saveCta": "Vista stað",
-    "until": "Til {{date}}",
-    "roles": {
-      "home": "Heima",
-      "travel": "Ferðalög",
-      "family": "Fjölskylda",
-      "partnerFamily": "Fjölskylda maka",
-      "interest": "Áhugamál",
-      "work": "Vinna"
-    },
     "weight": {
       "low": "Lágt",
       "medium": "Miðlungs",
       "high": "Hátt"
     },
-    "toastUpdatedTitle": "Uppfærði staðinn sem var til",
-    "toastUpdatedBody": "Þessi staður var þegar vistaður. Við uppfærðum hann.",
     "saveFailedTitle": "Tókst ekki að vista staðinn",
-    "saveFailedBody": "Reyndu aftur.",
-    "deleteConfirmTitle": "Fjarlægja þennan stað?",
-    "deleteConfirmBody": "Hann hefur ekki lengur áhrif á fréttastrauminn þinn og birtist ekki í Heiminum.",
-    "deleteFailedTitle": "Tókst ekki að fjarlægja staðinn",
-    "deleteFailedBody": "Reyndu aftur.",
-    "footnote": "Hversu mikið af staðbundnum fréttum hver staður gefur. Fjarlægðu eða endurnefndu stað úr ••• valmyndinni.",
-    "intro": "Staðir koma úr staðreyndunum þínum. Bættu einum við hér, eða segðu Mera hvernig staður tengist þér.",
-    "menuA11y": "Valkostir fyrir {{place}}",
-    "relabel": "Endurnefna",
-    "remove": "Fjarlægja",
-    "useForWeather": "Nota fyrir veður"
+    "saveFailedBody": "Reyndu aftur."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Staðreyndir",
-      "places": "Staðir",
       "sources": "Útgefendur",
       "viewAll": "Sjá allar {{count}}",
       "factsEmpty": "Ekkert enn. Segðu Mera frá lífi þínu og það birtist hér.",
-      "placesEmpty": "Engir staðir enn",
-      "addCity": "Bæta við borg",
       "sourcesEmpty": "Engir stilltir. Mera meðhöndlar alla útgefendur eins.",
       "adjusted_one": "{{count}} stillt",
       "adjusted_other": "{{count}} stilltar",

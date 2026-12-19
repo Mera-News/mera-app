@@ -1780,53 +1780,13 @@
     }
   },
   "locations": {
-    "title": "מקומות",
-    "empty": "הוסף מקומות שחשוב לך",
-    "add": "הוספת מקום",
-    "addFirst": "הוספת מקום",
-    "addTitle": "הוספת מקום",
-    "addManualTitle": "הוספה ידנית",
-    "searchPlaceholder": "חיפוש עיר",
-    "searchCountries": "חיפוש מדינות",
-    "noMatches": "לא נמצאו מקומות מתאימים",
-    "searchUnavailable": "החיפוש לא זמין כרגע: נסה שוב בעוד רגע.",
-    "addManuallyCta": "לא מוצאים? הוספה ידנית",
-    "cityLabel": "עיר",
-    "cityPlaceholder": "הכנס שם עיר",
-    "countryLabel": "מדינה",
-    "selectCountry": "בחר מדינה",
-    "roleLabel": "מה המקום הזה בשבילך?",
-    "weightLabel": "כמה הוא צריך לעצב את ההזנה שלך?",
-    "change": "שינוי",
-    "saveCta": "שמירת מקום",
-    "until": "עד {{date}}",
-    "roles": {
-      "home": "בית",
-      "travel": "טיול",
-      "family": "משפחה",
-      "partnerFamily": "משפחת בן או בת הזוג",
-      "interest": "תחום עניין",
-      "work": "עבודה"
-    },
     "weight": {
       "low": "נמוך",
       "medium": "בינוני",
       "high": "גבוה"
     },
-    "toastUpdatedTitle": "המקום הקיים עודכן",
-    "toastUpdatedBody": "המקום הזה כבר נשמר, ועדכנו אותו.",
     "saveFailedTitle": "לא הצלחנו לשמור את המקום",
-    "saveFailedBody": "נסה שוב.",
-    "deleteConfirmTitle": "להסיר את המקום הזה?",
-    "deleteConfirmBody": "הוא כבר לא ישפיע על הפיד שלך ולא יופיע בעולם.",
-    "deleteFailedTitle": "לא הצלחנו להסיר את המקום",
-    "deleteFailedBody": "נסה שוב.",
-    "footnote": "כמה חדשות מקומיות כל מקום מביא. אפשר להסיר או לשנות שם של מקום מתפריט ••• שלו.",
-    "intro": "המקומות נלקחים מהעובדות שלך. אפשר להוסיף מקום כאן, או לספר למירה איך מקום קשור אליך.",
-    "menuA11y": "אפשרויות עבור {{place}}",
-    "relabel": "שינוי שם",
-    "remove": "הסרה",
-    "useForWeather": "שימוש למזג האוויר"
+    "saveFailedBody": "נסה שוב."
   },
   "notInterested": {
     "kinds": {
@@ -3154,12 +3114,9 @@
   "you": {
     "profile": {
       "facts": "עובדות",
-      "places": "מקומות",
       "sources": "פרסומים",
       "viewAll": "הצגת כל {{count}}",
       "factsEmpty": "עדיין אין כלום. ספר למירה על החיים שלך והם יופיעו כאן.",
-      "placesEmpty": "עדיין אין מקומות",
-      "addCity": "הוספת עיר",
       "sourcesEmpty": "לא הותאם אף פרסום. מירה מתייחסת לכל הפרסומים באותה צורה.",
       "adjusted_one": "{{count}} שונה",
       "adjusted_two": "{{count}} שונו",

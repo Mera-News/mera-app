@@ -1506,53 +1506,13 @@
     "followInsteadNotificationBody": "Mera hat etwas gefunden, das zu deinen gefolgten Geschichten passt."
   },
   "locations": {
-    "title": "Orte",
-    "empty": "Füge die Orte hinzu, die dir wichtig sind",
-    "add": "Ort hinzufügen",
-    "addFirst": "Ort hinzufügen",
-    "addTitle": "Ort hinzufügen",
-    "addManualTitle": "Manuell hinzufügen",
-    "searchPlaceholder": "Nach einer Stadt suchen",
-    "searchCountries": "Länder suchen",
-    "noMatches": "Keine passenden Orte gefunden",
-    "searchUnavailable": "Die Suche ist momentan nicht verfügbar. Versuche es gleich noch einmal.",
-    "addManuallyCta": "Nicht gefunden? Manuell hinzufügen",
-    "cityLabel": "Stadt",
-    "cityPlaceholder": "Stadtnamen eingeben",
-    "countryLabel": "Land",
-    "selectCountry": "Land auswählen",
-    "roleLabel": "Was bedeutet dieser Ort für dich?",
-    "weightLabel": "Wie stark soll er deinen Feed prägen?",
-    "change": "Ändern",
-    "saveCta": "Ort speichern",
-    "until": "Bis {{date}}",
-    "roles": {
-      "home": "Zuhause",
-      "travel": "Reise",
-      "family": "Familie",
-      "partnerFamily": "Familie des Partners",
-      "interest": "Interesse",
-      "work": "Arbeit"
-    },
     "weight": {
       "low": "Niedrig",
       "medium": "Mittel",
       "high": "Hoch"
     },
-    "toastUpdatedTitle": "Bestehenden Ort aktualisiert",
-    "toastUpdatedBody": "Dieser Ort war bereits gespeichert. Wir haben ihn aktualisiert.",
     "saveFailedTitle": "Ort konnte nicht gespeichert werden",
-    "saveFailedBody": "Bitte versuche es erneut.",
-    "deleteConfirmTitle": "Diesen Ort entfernen?",
-    "deleteConfirmBody": "Er prägt deinen Feed nicht mehr und erscheint nicht mehr in Welt.",
-    "deleteFailedTitle": "Ort konnte nicht entfernt werden",
-    "deleteFailedBody": "Versuche es erneut.",
-    "footnote": "Wie viele lokale Nachrichten jeder Ort bringt. Entferne oder benenne einen Ort über das •••-Menü um.",
-    "intro": "Orte stammen aus deinen Fakten. Füge hier einen hinzu oder sag Mera, wie ein Ort mit dir zusammenhängt.",
-    "menuA11y": "Optionen für {{place}}",
-    "relabel": "Umbenennen",
-    "remove": "Entfernen",
-    "useForWeather": "Für das Wetter verwenden"
+    "saveFailedBody": "Bitte versuche es erneut."
   },
   "notInterested": {
     "kinds": {
@@ -3087,12 +3047,9 @@
   "you": {
     "profile": {
       "facts": "Fakten",
-      "places": "Orte",
       "sources": "Publikationen",
       "viewAll": "Alle {{count}} ansehen",
       "factsEmpty": "Noch nichts. Erzähl Mera von deinem Leben, dann erscheint es hier.",
-      "placesEmpty": "Noch keine Orte",
-      "addCity": "Stadt hinzufügen",
       "sourcesEmpty": "Nichts angepasst. Mera behandelt jede Publikation gleich.",
       "adjusted_one": "{{count}} angepasst",
       "adjusted_other": "{{count}} angepasst",

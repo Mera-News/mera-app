@@ -1780,53 +1780,13 @@
     }
   },
   "locations": {
-    "title": "Lugares",
-    "empty": "Engade os lugares que che importan",
-    "add": "Engadir un lugar",
-    "addFirst": "Engadir un lugar",
-    "addTitle": "Engadir un lugar",
-    "addManualTitle": "Engadir manualmente",
-    "searchPlaceholder": "Buscar unha cidade",
-    "searchCountries": "Buscar países",
-    "noMatches": "Non se atoparon lugares",
-    "searchUnavailable": "A busca non está dispoñible agora: téntao de novo dentro dun momento.",
-    "addManuallyCta": "Non o atopas? Engádeo manualmente",
-    "cityLabel": "Cidade",
-    "cityPlaceholder": "Escribe o nome dunha cidade",
-    "countryLabel": "País",
-    "selectCountry": "Selecciona un país",
-    "roleLabel": "Que é este lugar para ti?",
-    "weightLabel": "Canto debe influír no teu feed?",
-    "change": "Cambiar",
-    "saveCta": "Gardar lugar",
-    "until": "Ata {{date}}",
-    "roles": {
-      "home": "Casa",
-      "travel": "Viaxe",
-      "family": "Familia",
-      "partnerFamily": "Familia da parella",
-      "interest": "Interese",
-      "work": "Traballo"
-    },
     "weight": {
       "low": "Baixo",
       "medium": "Medio",
       "high": "Alto"
     },
-    "toastUpdatedTitle": "Lugar existente actualizado",
-    "toastUpdatedBody": "Ese lugar xa estaba gardado, así que o actualizamos.",
     "saveFailedTitle": "Non se puido gardar o lugar",
-    "saveFailedBody": "Téntao de novo.",
-    "deleteConfirmTitle": "Queres eliminar este lugar?",
-    "deleteConfirmBody": "Xa non afectará ao teu feed nin aparecerá en Mundo.",
-    "deleteFailedTitle": "Non se puido eliminar o lugar",
-    "deleteFailedBody": "Téntao de novo.",
-    "footnote": "Canta noticia local achega cada lugar. Elimina ou cambia a etiqueta dun lugar desde o menú •••.",
-    "intro": "Os lugares proveñen dos teus datos. Engade un aquí ou dille a Mera como se relaciona un lugar contigo.",
-    "menuA11y": "Opcións para {{place}}",
-    "relabel": "Cambiar etiqueta",
-    "remove": "Eliminar",
-    "useForWeather": "Usar para o tempo"
+    "saveFailedBody": "Téntao de novo."
   },
   "notInterested": {
     "kinds": {
@@ -3154,12 +3114,9 @@
   "you": {
     "profile": {
       "facts": "Datos",
-      "places": "Lugares",
       "sources": "Publicacións",
       "viewAll": "Ver todos os {{count}}",
       "factsEmpty": "Aínda nada. Cóntalle a Mera sobre a túa vida e aparecerá aquí.",
-      "placesEmpty": "Aínda non hai lugares",
-      "addCity": "Engadir unha cidade",
       "sourcesEmpty": "Non se axustou ningunha. Mera trata todas as publicacións por igual.",
       "adjusted_one": "{{count}} axustada",
       "adjusted_many": "{{count}} axustadas",

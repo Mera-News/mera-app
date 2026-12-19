@@ -10,7 +10,6 @@ const PAGES = [
   'components/custom/config-mera/NotificationSettingsScreen.tsx',
   'components/custom/config-mera/MeraProtocolSettingsScreen.tsx',
   'components/custom/config-mera/ManageDataScreen.tsx',
-  'components/custom/locations/LocationsScreen.tsx',
   'components/custom/persona-audit/PersonaAuditScreen.tsx',
   'components/custom/publication-preferences/PublicationPreferencesScreen.tsx',
   'components/custom/you/YouPages.tsx',

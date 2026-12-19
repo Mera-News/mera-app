@@ -1825,53 +1825,13 @@
     }
   },
   "locations": {
-    "title": "Místa",
-    "empty": "Přidejte místa, na kterých vám záleží",
-    "add": "Přidat místo",
-    "addFirst": "Přidat místo",
-    "addTitle": "Přidat místo",
-    "addManualTitle": "Přidat ručně",
-    "searchPlaceholder": "Hledat město",
-    "searchCountries": "Hledat země",
-    "noMatches": "Žádná odpovídající místa nenalezena",
-    "searchUnavailable": "Hledání teď nefunguje, zkuste to za chvíli.",
-    "addManuallyCta": "Nenašel jste to? Přidejte ručně",
-    "cityLabel": "Město",
-    "cityPlaceholder": "Zadejte název města",
-    "countryLabel": "Země",
-    "selectCountry": "Vyber zemi",
-    "roleLabel": "Čím je pro vás toto místo?",
-    "weightLabel": "Kolik má ovlivňovat váš Feed?",
-    "change": "Změnit",
-    "saveCta": "Uložit místo",
-    "until": "Do {{date}}",
-    "roles": {
-      "home": "Domov",
-      "travel": "Cestování",
-      "family": "Rodina",
-      "partnerFamily": "Rodina partnera",
-      "interest": "Zájem",
-      "work": "Práce"
-    },
     "weight": {
       "low": "Nízká",
       "medium": "Střední",
       "high": "Vysoká"
     },
-    "toastUpdatedTitle": "Existující místo aktualizováno",
-    "toastUpdatedBody": "Toto místo už bylo uloženo, tak jsme ho aktualizovali.",
     "saveFailedTitle": "Místo se nepodařilo uložit",
-    "saveFailedBody": "Zkuste to prosím znovu.",
-    "deleteConfirmTitle": "Odebrat toto místo?",
-    "deleteConfirmBody": "Přestane ovlivňovat váš přehled a už se nezobrazí ve Světě.",
-    "deleteFailedTitle": "Místo se nepodařilo odebrat",
-    "deleteFailedBody": "Zkuste to prosím znovu.",
-    "footnote": "Kolik místních zpráv přináší každé místo. Místo můžete odebrat nebo přejmenovat v menu •••.",
-    "intro": "Místa pocházejí z vašich faktů. Přidejte je tady, nebo řekněte Mera, jak se místo váže k vám.",
-    "menuA11y": "Možnosti pro {{place}}",
-    "relabel": "Přejmenovat",
-    "remove": "Odebrat",
-    "useForWeather": "Použít pro počasí"
+    "saveFailedBody": "Zkuste to prosím znovu."
   },
   "notInterested": {
     "kinds": {
@@ -3224,12 +3184,9 @@
   "you": {
     "profile": {
       "facts": "Fakta",
-      "places": "Místa",
       "sources": "Zdroje",
       "viewAll": "Zobrazit všech {{count}}",
       "factsEmpty": "Zatím nic. Řekněte Mera něco o svém životě a zobrazí se to tady.",
-      "placesEmpty": "Zatím žádná místa",
-      "addCity": "Přidat město",
       "sourcesEmpty": "Žádné nejsou upraveny. Mera ke všem zdrojům přistupuje stejně.",
       "adjusted_one": "{{count}} upravený",
       "adjusted_few": "{{count}} upravené",

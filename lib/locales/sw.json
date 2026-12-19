@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Maeneo",
-    "empty": "Ongeza maeneo unayojali",
-    "add": "Ongeza eneo",
-    "addFirst": "Ongeza eneo",
-    "addTitle": "Ongeza eneo",
-    "addManualTitle": "Ongeza kwa mkono",
-    "searchPlaceholder": "Tafuta jiji",
-    "searchCountries": "Tafuta nchi",
-    "noMatches": "Hakuna maeneo yanayolingana",
-    "searchUnavailable": "Utafutaji haupatikani kwa sasa: jaribu tena baadaye kidogo.",
-    "addManuallyCta": "Huioni? Ongeza kwa mkono",
-    "cityLabel": "Jiji",
-    "cityPlaceholder": "Weka jina la jiji",
-    "countryLabel": "Nchi",
-    "selectCountry": "Chagua nchi",
-    "roleLabel": "Eneo hili ni nini kwako?",
-    "weightLabel": "Linapaswa kuathiri mlisho wako kiasi gani?",
-    "change": "Badilisha",
-    "saveCta": "Hifadhi eneo",
-    "until": "Hadi {{date}}",
-    "roles": {
-      "home": "Nyumbani",
-      "travel": "Usafiri",
-      "family": "Familia",
-      "partnerFamily": "Familia ya mwenzi wako",
-      "interest": "Mambo yanayokuvutia",
-      "work": "Kazi"
-    },
     "weight": {
       "low": "Chini",
       "medium": "Wastani",
       "high": "Juu"
     },
-    "toastUpdatedTitle": "Mahali palisasishwa",
-    "toastUpdatedBody": "Mahali hapo tayari palikuwa limehifadhiwa, kwa hiyo tumelisasisha.",
     "saveFailedTitle": "Imeshindwa kuhifadhi mahali",
-    "saveFailedBody": "Tafadhali jaribu tena.",
-    "deleteConfirmTitle": "Ondoa mahali hapa?",
-    "deleteConfirmBody": "Halitaathiri tena mlisho wako wala halitaonekana kwenye Dunia.",
-    "deleteFailedTitle": "Imeshindwa kuondoa mahali",
-    "deleteFailedBody": "Tafadhali jaribu tena.",
-    "footnote": "Kiasi cha habari za eneo kila mahali kinacholeta. Ondoa au badilisha lebo ya mahali kupitia menyu ya •••.",
-    "intro": "Mahali panatokana na taarifa zako. Ongeza hapa, au mwambie Mera jinsi mahali hapo kinavyohusiana nawe.",
-    "menuA11y": "Chaguo za {{place}}",
-    "relabel": "Badilisha lebo",
-    "remove": "Ondoa",
-    "useForWeather": "Tumia kwa hali ya hewa"
+    "saveFailedBody": "Tafadhali jaribu tena."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Mambo",
-      "places": "Maeneo",
       "sources": "Machapisho",
       "viewAll": "Ona zote {{count}}",
       "factsEmpty": "Bado hakuna kitu. Mwambie Mera kuhusu maisha yako nayo itaonekana hapa.",
-      "placesEmpty": "Bado hakuna maeneo",
-      "addCity": "Ongeza jiji",
       "sourcesEmpty": "Hakuna lililobadilishwa. Mera inavichukulia machapisho yote sawa.",
       "adjusted_one": "{{count}} kimerekebishwa",
       "adjusted_other": "{{count}} zimerekebishwa",

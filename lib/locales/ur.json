@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "جگہیں",
-    "empty": "وہ جگہیں شامل کریں جن کی آپ کو پروا ہے",
-    "add": "جگہ شامل کریں",
-    "addFirst": "جگہ شامل کریں",
-    "addTitle": "جگہ شامل کریں",
-    "addManualTitle": "خود سے شامل کریں",
-    "searchPlaceholder": "شہر تلاش کریں",
-    "searchCountries": "ملک تلاش کریں",
-    "noMatches": "کوئی مطابق جگہ نہیں ملی",
-    "searchUnavailable": "تلاش ابھی دستیاب نہیں: تھوڑی دیر بعد دوبارہ کوشش کریں۔",
-    "addManuallyCta": "نہیں مل رہی؟ خود سے شامل کریں",
-    "cityLabel": "شہر",
-    "cityPlaceholder": "شہر کا نام لکھیں",
-    "countryLabel": "ملک",
-    "selectCountry": "ملک چنیں",
-    "roleLabel": "یہ جگہ آپ کے لیے کیا ہے؟",
-    "weightLabel": "یہ آپ کے فیڈ کو کتنا تشکیل دے؟",
-    "change": "بدلیں",
-    "saveCta": "جگہ محفوظ کریں",
-    "until": "{{date}} تک",
-    "roles": {
-      "home": "گھر",
-      "travel": "سفر",
-      "family": "خاندان",
-      "partnerFamily": "ساتھی کا خاندان",
-      "interest": "دلچسپی",
-      "work": "کام"
-    },
     "weight": {
       "low": "کم",
       "medium": "درمیانہ",
       "high": "زیادہ"
     },
-    "toastUpdatedTitle": "موجودہ جگہ اپڈیٹ ہو گئی",
-    "toastUpdatedBody": "وہ جگہ پہلے سے محفوظ تھی، اس لیے ہم نے اسے اپڈیٹ کر دیا۔",
     "saveFailedTitle": "جگہ محفوظ نہیں ہو سکی",
-    "saveFailedBody": "براہ کرم دوبارہ کوشش کریں۔",
-    "deleteConfirmTitle": "یہ جگہ ہٹائیں؟",
-    "deleteConfirmBody": "یہ آپ کے فیڈ کو اس کے بعد متاثر نہیں کرے گی اور دنیا والے سیکشن میں ظاہر نہیں ہوگی۔",
-    "deleteFailedTitle": "جگہ ہٹائی نہیں جا سکی",
-    "deleteFailedBody": "براہ کرم دوبارہ کوشش کریں۔",
-    "footnote": "ہر جگہ سے کتنی مقامی خبریں آتی ہیں۔ کسی جگہ کو ••• مینو سے ہٹائیں یا اس کا نام بدلیں۔",
-    "intro": "جگہیں آپ کے حقائق سے آتی ہیں۔ یہاں ایک شامل کریں، یا میرا کو بتائیں کہ کوئی جگہ آپ سے کیسے جڑی ہے۔",
-    "menuA11y": "{{place}} کے اختیارات",
-    "relabel": "نام بدلیں",
-    "remove": "ہٹائیں",
-    "useForWeather": "موسم کے لیے استعمال کریں"
+    "saveFailedBody": "براہ کرم دوبارہ کوشش کریں۔"
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "حقائق",
-      "places": "جگہیں",
       "sources": "اخبارات",
       "viewAll": "سب {{count}} دیکھیں",
       "factsEmpty": "ابھی کچھ نہیں۔ میرا کو اپنی زندگی کے بارے میں بتائیں اور وہ یہاں ظاہر ہوگا۔",
-      "placesEmpty": "ابھی کوئی جگہ نہیں",
-      "addCity": "شہر شامل کریں",
       "sourcesEmpty": "کوئی تبدیل نہیں کیا گیا۔ میرا تمام اخبارات کے ساتھ یکساں سلوک کرتا ہے۔",
       "adjusted_one": "{{count}} تبدیل شدہ",
       "adjusted_other": "{{count}} تبدیل شدہ",

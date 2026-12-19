@@ -1780,53 +1780,13 @@
     }
   },
   "locations": {
-    "title": "Vietas",
-    "empty": "Pievieno vietas, kas tev rūp",
-    "add": "Pievienot vietu",
-    "addFirst": "Pievienot vietu",
-    "addTitle": "Pievienot vietu",
-    "addManualTitle": "Pievienot manuāli",
-    "searchPlaceholder": "Meklēt pilsētu",
-    "searchCountries": "Meklēt valstis",
-    "noMatches": "Atbilstošas vietas nav atrastas",
-    "searchUnavailable": "Meklēšana pašlaik nav pieejama: mēģini vēlreiz pēc brīža.",
-    "addManuallyCta": "Nevari atrast? Pievieno manuāli",
-    "cityLabel": "Pilsēta",
-    "cityPlaceholder": "Ieraksti pilsētas nosaukumu",
-    "countryLabel": "Valsts",
-    "selectCountry": "Izvēlies valsti",
-    "roleLabel": "Kas šī vieta tev ir?",
-    "weightLabel": "Cik lielā mērā tai jāveido tava plūsma?",
-    "change": "Mainīt",
-    "saveCta": "Saglabāt vietu",
-    "until": "Līdz {{date}}",
-    "roles": {
-      "home": "Mājas",
-      "travel": "Ceļojums",
-      "family": "Ģimene",
-      "partnerFamily": "Partnera ģimene",
-      "interest": "Intereses",
-      "work": "Darbs"
-    },
     "weight": {
       "low": "Zems",
       "medium": "Vidējs",
       "high": "Augsts"
     },
-    "toastUpdatedTitle": "Esošā vieta atjaunota",
-    "toastUpdatedBody": "Šī vieta jau bija saglabāta, tāpēc to atjaunojām.",
     "saveFailedTitle": "Vietu nevarēja saglabāt",
-    "saveFailedBody": "Lūdzu, mēģini vēlreiz.",
-    "deleteConfirmTitle": "Noņemt šo vietu?",
-    "deleteConfirmBody": "Tā vairs neietekmēs tavu plūsmu un netiks rādīta sadaļā Pasaule.",
-    "deleteFailedTitle": "Vietu nevarēja noņemt",
-    "deleteFailedBody": "Lūdzu, mēģini vēlreiz.",
-    "footnote": "Cik daudz vietējo ziņu nes katra vieta. Vietu var noņemt vai pārdēvēt tās izvēlnē •••.",
-    "intro": "Vietas nāk no taviem faktiem. Vari pievienot jaunu šeit vai pastāstīt Mera, kā vieta ir saistīta ar tevi.",
-    "menuA11y": "Opcijas vietai {{place}}",
-    "relabel": "Pārdēvēt",
-    "remove": "Noņemt",
-    "useForWeather": "Izmantot laikapstākļiem"
+    "saveFailedBody": "Lūdzu, mēģini vēlreiz."
   },
   "notInterested": {
     "kinds": {
@@ -3154,12 +3114,9 @@
   "you": {
     "profile": {
       "facts": "Fakti",
-      "places": "Vietas",
       "sources": "Publikācijas",
       "viewAll": "Skatīt visus {{count}}",
       "factsEmpty": "Vēl nekas. Pastāsti Mera par savu dzīvi, un tas parādīsies šeit.",
-      "placesEmpty": "Vēl nav vietu",
-      "addCity": "Pievienot pilsētu",
       "sourcesEmpty": "Nekas nav pielāgots. Mera visas publikācijas traktē vienādi.",
       "adjusted_zero": "{{count}} pielāgotu",
       "adjusted_one": "{{count}} pielāgots",

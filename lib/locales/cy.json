@@ -1915,53 +1915,13 @@
     }
   },
   "locations": {
-    "title": "Lleoedd",
-    "empty": "Ychwanegwch y lleoedd sy'n bwysig i chi",
-    "add": "Ychwanegu lle",
-    "addFirst": "Ychwanegu lle",
-    "addTitle": "Ychwanegu lle",
-    "addManualTitle": "Ychwanegu â llaw",
-    "searchPlaceholder": "Chwilio am ddinas",
-    "searchCountries": "Chwilio gwledydd",
-    "noMatches": "Dim lleoedd yn cyfateb wedi'u canfod",
-    "searchUnavailable": "Nid yw chwilio ar gael ar hyn o bryd: rhowch gynnig arall arni ymhen ychydig.",
-    "addManuallyCta": "Methu ei ganfod? Ychwanegwch â llaw",
-    "cityLabel": "Dinas",
-    "cityPlaceholder": "Rhowch enw dinas",
-    "countryLabel": "Gwlad",
-    "selectCountry": "Dewiswch wlad",
-    "roleLabel": "Beth yw'r lle hwn i chi?",
-    "weightLabel": "Faint o ddylanwad ddylai fod ganddo ar eich porthiant?",
-    "change": "Newid",
-    "saveCta": "Cadw'r lle",
-    "until": "Tan {{date}}",
-    "roles": {
-      "home": "Cartref",
-      "travel": "Teithio",
-      "family": "Teulu",
-      "partnerFamily": "Teulu'r partner",
-      "interest": "Diddordeb",
-      "work": "Gwaith"
-    },
     "weight": {
       "low": "Isel",
       "medium": "Canolig",
       "high": "Uchel"
     },
-    "toastUpdatedTitle": "Lle sydd eisoes yn bodoli wedi'i ddiweddaru",
-    "toastUpdatedBody": "Roedd y lle hwnnw wedi'i gadw'n barod, felly rydyn ni wedi'i ddiweddaru.",
     "saveFailedTitle": "Doedd dim modd cadw'r lle",
-    "saveFailedBody": "Rhowch gynnig arall arni.",
-    "deleteConfirmTitle": "Tynnu'r lle hwn?",
-    "deleteConfirmBody": "Ni fydd yn llunio eich porthiant bellach nac yn ymddangos yn Byd.",
-    "deleteFailedTitle": "Doedd dim modd tynnu'r lle",
-    "deleteFailedBody": "Rhowch gynnig arall arni.",
-    "footnote": "Faint o newyddion lleol mae pob lle yn dod. Tynnwch neu ail-labelwch le o'i ddewislen •••.",
-    "intro": "Mae'r lleoedd yn dod o'ch ffeithiau. Ychwanegwch un yma, neu dywedwch wrth Mera sut mae lle yn perthyn i chi.",
-    "menuA11y": "Opsiynau ar gyfer {{place}}",
-    "relabel": "Ail-labelu",
-    "remove": "Tynnu",
-    "useForWeather": "Defnyddio ar gyfer y tywydd"
+    "saveFailedBody": "Rhowch gynnig arall arni."
   },
   "notInterested": {
     "kinds": {
@@ -3364,12 +3324,9 @@
   "you": {
     "profile": {
       "facts": "Ffeithiau",
-      "places": "Lleoedd",
       "sources": "Cyhoeddiadau",
       "viewAll": "Gweld pob {{count}}",
       "factsEmpty": "Dim eto. Dywedwch wrth Mera am eich bywyd a bydd yn ymddangos yma.",
-      "placesEmpty": "Dim lleoedd eto",
-      "addCity": "Ychwanegu dinas",
       "sourcesEmpty": "Dim wedi'i addasu. Mae Mera yn trin pob cyhoeddiad yn gyfartal.",
       "adjusted_zero": "{{count}} wedi'u haddasu",
       "adjusted_one": "{{count}} wedi'i addasu",

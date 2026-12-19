@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Mga lugar",
-    "empty": "Magdagdag ng mga lugar na mahalaga sa iyo",
-    "add": "Magdagdag ng lugar",
-    "addFirst": "Magdagdag ng lugar",
-    "addTitle": "Magdagdag ng lugar",
-    "addManualTitle": "Idagdag nang manu-mano",
-    "searchPlaceholder": "Maghanap ng lungsod",
-    "searchCountries": "Maghanap ng mga bansa",
-    "noMatches": "Walang nahanap na tugmang lugar",
-    "searchUnavailable": "Hindi available ang paghahanap ngayon. Subukan ulit maya-maya.",
-    "addManuallyCta": "Hindi mo makita? Idagdag nang manu-mano",
-    "cityLabel": "Lungsod",
-    "cityPlaceholder": "Ilagay ang pangalan ng lungsod",
-    "countryLabel": "Bansa",
-    "selectCountry": "Pumili ng bansa",
-    "roleLabel": "Ano ang lugar na ito sa iyo?",
-    "weightLabel": "Gaano ito dapat humubog sa feed mo?",
-    "change": "Baguhin",
-    "saveCta": "I-save ang lugar",
-    "until": "Hanggang {{date}}",
-    "roles": {
-      "home": "Bahay",
-      "travel": "Paglalakbay",
-      "family": "Pamilya",
-      "partnerFamily": "Pamilya ng partner",
-      "interest": "Interes",
-      "work": "Trabaho"
-    },
     "weight": {
       "low": "Mababa",
       "medium": "Katamtaman",
       "high": "Mataas"
     },
-    "toastUpdatedTitle": "Na-update ang umiiral na lugar",
-    "toastUpdatedBody": "Na-save na ang lugar na iyon, kaya na-update namin ito.",
     "saveFailedTitle": "Hindi na-save ang lugar",
-    "saveFailedBody": "Pakisubukan ulit.",
-    "deleteConfirmTitle": "Alisin ang lugar na ito?",
-    "deleteConfirmBody": "Hindi na nito mahuhubog ang feed mo at hindi na ito lalabas sa World.",
-    "deleteFailedTitle": "Hindi maalis ang lugar",
-    "deleteFailedBody": "Pakisubukan ulit.",
-    "footnote": "Gaano karaming lokal na balita ang dala ng bawat lugar. Alisin o palitan ang label ng lugar sa menu nitong •••.",
-    "intro": "Galing sa mga fact mo ang mga lugar. Magdagdag ng isa rito, o sabihin kay Mera kung paano konektado sa iyo ang isang lugar.",
-    "menuA11y": "Mga opsyon para sa {{place}}",
-    "relabel": "Palitan ang label",
-    "remove": "Alisin",
-    "useForWeather": "Gamitin para sa panahon"
+    "saveFailedBody": "Pakisubukan ulit."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Mga katotohanan",
-      "places": "Mga lugar",
       "sources": "Mga Publikasyon",
       "viewAll": "Tingnan ang lahat ng {{count}}",
       "factsEmpty": "Wala pa. Sabihin mo kay Mera ang tungkol sa buhay mo at lalabas ito rito.",
-      "placesEmpty": "Wala pang lugar",
-      "addCity": "Magdagdag ng lungsod",
       "sourcesEmpty": "Walang inayos. Pantay ang trato ng Mera sa lahat ng publikasyon.",
       "adjusted_one": "{{count}} ang naayos",
       "adjusted_other": "{{count}} ang naayos",

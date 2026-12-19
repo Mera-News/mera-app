@@ -41,12 +41,13 @@ describe('loadUserGeoLanguageContext: countries and language', () => {
     expect(ctx).toStrictEqual({ homeCountryAlpha3: 'USA', otherCountriesAlpha3: [], appLanguageBase: 'en' });
   });
 
-  it('takes home from the home location and orders the others by weight, deduped, without home', async () => {
-    await upsertLocation({ city: 'Mumbai', countryCode: 'IN', role: 'home', weight: 1 });
-    await upsertLocation({ city: 'Pune', countryCode: 'IN', role: 'work', weight: 0.9 });
-    await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'work', weight: 0.8 });
-    await upsertLocation({ city: 'Hamburg', countryCode: 'DE', role: 'travel', weight: 0.7 });
-    await upsertLocation({ city: 'Paris', countryCode: 'FR', role: 'travel', weight: 0.6 });
+  it('takes home from the home location and orders the others as added, deduped, without home', async () => {
+    await upsertLocation({ city: 'Pune', countryCode: 'IN', role: 'work' });
+    await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'work' });
+    await upsertLocation({ city: 'Hamburg', countryCode: 'DE', role: 'travel' });
+    await upsertLocation({ city: 'Paris', countryCode: 'FR', role: 'travel' });
+    // Added last, still home.
+    await upsertLocation({ city: 'Mumbai', countryCode: 'IN', role: 'home' });
 
     const ctx = await loadUserGeoLanguageContext();
 
@@ -54,17 +55,17 @@ describe('loadUserGeoLanguageContext: countries and language', () => {
   });
 
   it('drops a location whose country cannot be converted', async () => {
-    await upsertLocation({ city: 'Mumbai', countryCode: 'IN', role: 'home', weight: 1 });
-    await upsertLocation({ city: 'Nowhere', countryCode: 'ZZ', role: 'travel', weight: 0.9 });
-    await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'travel', weight: 0.5 });
+    await upsertLocation({ city: 'Mumbai', countryCode: 'IN', role: 'home' });
+    await upsertLocation({ city: 'Nowhere', countryCode: 'ZZ', role: 'travel' });
+    await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'travel' });
 
     expect(await loadUserGeoLanguageContext()).toMatchObject({ otherCountriesAlpha3: ['DEU'] });
   });
 
   it('with no home row, home is the device country and the others exclude it', async () => {
     setDeviceRegion('de');
-    await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'work', weight: 0.9 });
-    await upsertLocation({ city: 'Paris', countryCode: 'FR', role: 'travel', weight: 0.5 });
+    await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'work' });
+    await upsertLocation({ city: 'Paris', countryCode: 'FR', role: 'travel' });
 
     expect(await loadUserGeoLanguageContext()).toMatchObject({
       homeCountryAlpha3: 'DEU',
@@ -74,7 +75,7 @@ describe('loadUserGeoLanguageContext: countries and language', () => {
 
   it('a home row whose code is unmappable falls back to the device country', async () => {
     setDeviceRegion('JP');
-    await upsertLocation({ city: 'Nowhere', countryCode: 'ZZ', role: 'home', weight: 1 });
+    await upsertLocation({ city: 'Nowhere', countryCode: 'ZZ', role: 'home' });
 
     expect(await loadUserGeoLanguageContext()).toMatchObject({ homeCountryAlpha3: 'JPN', otherCountriesAlpha3: [] });
   });
@@ -195,7 +196,7 @@ describe('loadUserGeoLanguageContext: source preferences', () => {
 
 describe('useUserGeoLanguageContext', () => {
   it('is null while loading, then the loaded context', async () => {
-    await upsertLocation({ city: 'Mumbai', countryCode: 'IN', role: 'home', weight: 1 });
+    await upsertLocation({ city: 'Mumbai', countryCode: 'IN', role: 'home' });
     // An awaited render settles effects, so every load (the observers re-run it) is held open to
     // see the loading state.
     const realGetAll = locationService.getAll;

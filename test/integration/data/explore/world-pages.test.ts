@@ -31,7 +31,7 @@ const SUPPRESSED_KEY = 'explore_suppressed_scopes';
 const BROWSE_KEY = 'explore_browse_countries';
 
 const place = (countryCode: string, over: Partial<Parameters<typeof upsertLocation>[0]> = {}) =>
-    upsertLocation({ city: null, region: null, countryCode, role: 'home', weight: 0.9, ...over });
+    upsertLocation({ city: null, region: null, countryCode, role: 'home', ...over });
 
 /** Plain snapshot of a page, so no matcher ever sees more than ids and an origin. */
 const brief = (pages: readonly WorldPage[]) => pages.map((p) => `${p.id}:${p.origin}`);
@@ -45,8 +45,8 @@ const input = (over: Partial<Parameters<typeof deriveWorldPages>[0]> = {}) => ({
     storedOrder: null,
     ...over,
 });
-const loc = (countryCode: string, weight = 0.9, role: 'home' | 'work' = 'home') =>
-    ({ city: null, region: null, countryCode, role, weight }) as const;
+const loc = (countryCode: string, role: 'home' | 'work' = 'home') =>
+    ({ city: null, region: null, countryCode, role }) as const;
 
 afterEach(() => {
     getLocales.mockReturnValue(US_LOCALE);
@@ -81,7 +81,7 @@ describe('deriveWorldPages', () => {
     it('subtracts suppressed scope ids (alpha-3) from places and browse countries', () => {
         const pages = deriveWorldPages(
             input({
-                locations: [loc('NL'), loc('FR', 0.5, 'work')],
+                locations: [loc('NL'), loc('FR', 'work')],
                 browseCountries: ['DE'],
                 suppressedScopeIds: ['country:NLD', 'country:DEU'],
             }),
@@ -151,7 +151,7 @@ describe('addWorldCountry and removeWorldCountry', () => {
     });
 
     it('remove suppresses a place country whatever the location’s role', async () => {
-        await place('FR', { role: 'travel', weight: 0.2 });
+        await place('FR', { role: 'travel' });
         await removeWorldCountry('FR');
         expect(await getSuppressedScopeIds()).toEqual(['country:FRA']);
     });

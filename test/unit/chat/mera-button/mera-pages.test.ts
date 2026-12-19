@@ -23,7 +23,6 @@ describe('pageKeyFor', () => {
     ['facts', 'facts'],
     ['sources', 'sources'],
     ['interest:abc123', 'interest'],
-    ['locations', 'profile'],
     ['hygiene', 'profile'],
     ['activity', 'profile'],
     ['search', 'settings'],

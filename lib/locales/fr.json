@@ -1517,53 +1517,13 @@
     "followInsteadNotificationBody": "Mera a trouvé quelque chose qui convient aux histoires suivies."
   },
   "locations": {
-    "title": "Lieux",
-    "empty": "Ajoutez les lieux qui vous tiennent à cœur",
-    "add": "Ajouter un lieu",
-    "addFirst": "Ajouter un lieu",
-    "addTitle": "Ajouter un lieu",
-    "addManualTitle": "Ajouter manuellement",
-    "searchPlaceholder": "Rechercher une ville",
-    "searchCountries": "Rechercher des pays",
-    "noMatches": "Aucun lieu correspondant trouvé",
-    "searchUnavailable": "La recherche est indisponible pour le moment. Réessayez dans un instant.",
-    "addManuallyCta": "Vous ne le trouvez pas ? Ajoutez-le manuellement",
-    "cityLabel": "Ville",
-    "cityPlaceholder": "Saisissez le nom d'une ville",
-    "countryLabel": "Pays",
-    "selectCountry": "Sélectionnez un pays",
-    "roleLabel": "Qu'est-ce que ce lieu représente pour vous ?",
-    "weightLabel": "Dans quelle mesure doit-il façonner votre fil ?",
-    "change": "Modifier",
-    "saveCta": "Enregistrer le lieu",
-    "until": "Jusqu'au {{date}}",
-    "roles": {
-      "home": "Domicile",
-      "travel": "Voyage",
-      "family": "Famille",
-      "partnerFamily": "Famille du/de la partenaire",
-      "interest": "Intérêt",
-      "work": "Travail"
-    },
     "weight": {
       "low": "Faible",
       "medium": "Moyen",
       "high": "Élevé"
     },
-    "toastUpdatedTitle": "Lieu existant mis à jour",
-    "toastUpdatedBody": "Ce lieu était déjà enregistré. Nous l'avons mis à jour.",
     "saveFailedTitle": "Impossible d'enregistrer le lieu",
-    "saveFailedBody": "Veuillez réessayer.",
-    "deleteConfirmTitle": "Supprimer ce lieu ?",
-    "deleteConfirmBody": "Il ne façonnera plus votre fil et n'apparaîtra plus dans Monde.",
-    "deleteFailedTitle": "Impossible de supprimer le lieu",
-    "deleteFailedBody": "Veuillez réessayer.",
-    "footnote": "La part d'actualités locales que chaque lieu apporte. Retirez ou renommez un lieu depuis son menu •••.",
-    "intro": "Les lieux viennent de vos faits. Ajoutez-en un ici, ou dites à Mera comment un lieu vous concerne.",
-    "menuA11y": "Options pour {{place}}",
-    "relabel": "Renommer",
-    "remove": "Retirer",
-    "useForWeather": "Utiliser pour la météo"
+    "saveFailedBody": "Veuillez réessayer."
   },
   "notInterested": {
     "kinds": {
@@ -3098,12 +3058,9 @@
   "you": {
     "profile": {
       "facts": "Faits",
-      "places": "Lieux",
       "sources": "Publications",
       "viewAll": "Tout afficher ({{count}})",
       "factsEmpty": "Rien pour l'instant. Parlez à Mera de votre vie et cela apparaîtra ici.",
-      "placesEmpty": "Aucun lieu pour l'instant",
-      "addCity": "Ajouter une ville",
       "sourcesEmpty": "Aucune modification. Mera traite toutes les publications de la même façon.",
       "adjusted_one": "{{count}} modifié",
       "adjusted_other": "{{count}} modifiés",

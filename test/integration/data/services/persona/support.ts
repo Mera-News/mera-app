@@ -87,9 +87,8 @@ export async function seedPlace(
   countryCode: string,
   city: string | null,
   role: 'home' | 'work' | 'travel' = 'home',
-  weight = 0.5,
 ) {
-  return upsertLocation({ city, countryCode, role, weight });
+  return upsertLocation({ city, countryCode, role });
 }
 
 export { seedArticles, suggestionRows, type SeedArticle };

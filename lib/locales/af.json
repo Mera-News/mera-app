@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Plekke",
-    "empty": "Voeg die plekke by wat vir jou saak maak",
-    "add": "Voeg 'n plek by",
-    "addFirst": "Voeg 'n plek by",
-    "addTitle": "Voeg 'n plek by",
-    "addManualTitle": "Voeg handmatig by",
-    "searchPlaceholder": "Soek vir 'n stad",
-    "searchCountries": "Soek lande",
-    "noMatches": "Geen passende plekke gevind nie",
-    "searchUnavailable": "Soek is nou nie beskikbaar nie: probeer weer oor 'n oomblik.",
-    "addManuallyCta": "Kan jy dit nie vind nie? Voeg handmatig by",
-    "cityLabel": "Stad",
-    "cityPlaceholder": "Tik 'n stadsnaam in",
-    "countryLabel": "Land",
-    "selectCountry": "Kies 'n land",
-    "roleLabel": "Wat is hierdie plek vir jou?",
-    "weightLabel": "Hoeveel moet dit jou Voer vorm?",
-    "change": "Verander",
-    "saveCta": "Stoor plek",
-    "until": "Tot {{date}}",
-    "roles": {
-      "home": "Huis",
-      "travel": "Reis",
-      "family": "Familie",
-      "partnerFamily": "Lewensmaat se familie",
-      "interest": "Belangstelling",
-      "work": "Werk"
-    },
     "weight": {
       "low": "Laag",
       "medium": "Gemiddeld",
       "high": "Hoog"
     },
-    "toastUpdatedTitle": "Bestaande plek opgedateer",
-    "toastUpdatedBody": "Daardie plek was reeds gestoor, so ons het dit opgedateer.",
     "saveFailedTitle": "Kon nie plek stoor nie",
-    "saveFailedBody": "Probeer asseblief weer.",
-    "deleteConfirmTitle": "Hierdie plek verwyder?",
-    "deleteConfirmBody": "Dit sal nie meer jou nuusstroom vorm of in Wêreld verskyn nie.",
-    "deleteFailedTitle": "Kon nie plek verwyder nie",
-    "deleteFailedBody": "Probeer asseblief weer.",
-    "footnote": "Hoeveel plaaslike nuus elke plek bring. Verwyder of verander die etiket van 'n plek via sy ••• -kieslys.",
-    "intro": "Plekke kom uit jou feite. Voeg hier een by, of vertel Mera hoe 'n plek met jou verband hou.",
-    "menuA11y": "Opsies vir {{place}}",
-    "relabel": "Verander etiket",
-    "remove": "Verwyder",
-    "useForWeather": "Gebruik vir weer"
+    "saveFailedBody": "Probeer asseblief weer."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Feite",
-      "places": "Plekke",
       "sources": "Publikasies",
       "viewAll": "Bekyk alle {{count}}",
       "factsEmpty": "Nog niks. Vertel Mera van jou lewe en dit verskyn hier.",
-      "placesEmpty": "Nog geen plekke nie",
-      "addCity": "Voeg 'n stad by",
       "sourcesEmpty": "Niks aangepas nie. Mera behandel elke publikasie gelyk.",
       "adjusted_one": "{{count}} aangepas",
       "adjusted_other": "{{count}} aangepas",

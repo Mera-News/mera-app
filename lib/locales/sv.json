@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Platser",
-    "empty": "Lägg till platser du bryr dig om",
-    "add": "Lägg till en plats",
-    "addFirst": "Lägg till en plats",
-    "addTitle": "Lägg till en plats",
-    "addManualTitle": "Lägg till manuellt",
-    "searchPlaceholder": "Sök efter en stad",
-    "searchCountries": "Sök länder",
-    "noMatches": "Hittade inga matchande platser",
-    "searchUnavailable": "Sökningen går inte just nu. Försök igen om en stund.",
-    "addManuallyCta": "Hittar du inte? Lägg till manuellt",
-    "cityLabel": "Stad",
-    "cityPlaceholder": "Skriv ett stadsnamn",
-    "countryLabel": "Land",
-    "selectCountry": "Välj ett land",
-    "roleLabel": "Vad är den här platsen för dig?",
-    "weightLabel": "Hur mycket ska den påverka ditt flöde?",
-    "change": "Ändra",
-    "saveCta": "Spara plats",
-    "until": "Till {{date}}",
-    "roles": {
-      "home": "Hem",
-      "travel": "Resa",
-      "family": "Familj",
-      "partnerFamily": "Partnerns familj",
-      "interest": "Intresse",
-      "work": "Jobb"
-    },
     "weight": {
       "low": "Låg",
       "medium": "Medel",
       "high": "Hög"
     },
-    "toastUpdatedTitle": "Uppdaterade befintlig plats",
-    "toastUpdatedBody": "Den platsen var redan sparad, så vi uppdaterade den.",
     "saveFailedTitle": "Kunde inte spara platsen",
-    "saveFailedBody": "Försök igen.",
-    "deleteConfirmTitle": "Ta bort den här platsen?",
-    "deleteConfirmBody": "Den påverkar inte ditt flöde längre och visas inte i Världen.",
-    "deleteFailedTitle": "Kunde inte ta bort platsen",
-    "deleteFailedBody": "Försök igen.",
-    "footnote": "Hur mycket lokala nyheter varje plats ger. Ta bort eller byt namn på en plats via menyn •••.",
-    "intro": "Platserna kommer från dina fakta. Lägg till en här, eller berätta för Mera hur en plats hänger ihop med dig.",
-    "menuA11y": "Alternativ för {{place}}",
-    "relabel": "Byt namn",
-    "remove": "Ta bort",
-    "useForWeather": "Använd för väder"
+    "saveFailedBody": "Försök igen."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Fakta",
-      "places": "Platser",
       "sources": "Publikationer",
       "viewAll": "Visa alla {{count}}",
       "factsEmpty": "Inget ännu. Berätta för Mera om ditt liv så visas det här.",
-      "placesEmpty": "Inga platser ännu",
-      "addCity": "Lägg till en stad",
       "sourcesEmpty": "Inga justerade. Mera behandlar alla publikationer lika.",
       "adjusted_one": "{{count}} justerad",
       "adjusted_other": "{{count}} justerade",

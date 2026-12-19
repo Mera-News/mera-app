@@ -67,7 +67,6 @@ const DIRECT: Readonly<Record<string, MeraPageKey>> = {
   sources: 'sources',
   // The other View-all screens on You carry no pool of their own: the Profile
   // hints fit them (they all edit what Mera knows).
-  locations: 'profile',
   hygiene: 'profile',
   activity: 'profile',
 };

@@ -1870,53 +1870,13 @@
     }
   },
   "locations": {
-    "title": "Áiteanna",
-    "empty": "Cuir leis na háiteanna a bhfuil cúram ort fúthu",
-    "add": "Cuir áit leis",
-    "addFirst": "Cuir áit leis",
-    "addTitle": "Cuir áit leis",
-    "addManualTitle": "Cuir isteach de láimh",
-    "searchPlaceholder": "Cuardaigh cathair",
-    "searchCountries": "Cuardaigh tíortha",
-    "noMatches": "Níor aimsíodh áiteanna a mheaitseálann",
-    "searchUnavailable": "Níl an cuardach ar fáil faoi láthair: bain triail eile as ar ball.",
-    "addManuallyCta": "Ní thagann tú air? Cuir isteach de láimh",
-    "cityLabel": "Cathair",
-    "cityPlaceholder": "Cuir isteach ainm cathrach",
-    "countryLabel": "Tír",
-    "selectCountry": "Roghnaigh tír",
-    "roleLabel": "Cad is áit dhuit an áit seo?",
-    "weightLabel": "Cé chomh mór agus ba chóir di do fhotha a mhúnlú?",
-    "change": "Athraigh",
-    "saveCta": "Sábháil an áit",
-    "until": "Go dtí {{date}}",
-    "roles": {
-      "home": "Baile",
-      "travel": "Taisteal",
-      "family": "Teaghlach",
-      "partnerFamily": "Teaghlach an chomhpháirtí",
-      "interest": "Spéis",
-      "work": "Obair"
-    },
     "weight": {
       "low": "Íseal",
       "medium": "Meán",
       "high": "Ard"
     },
-    "toastUpdatedTitle": "Áit atá ann cheana a nuashonraíodh",
-    "toastUpdatedBody": "Bhí an áit sin sábháilte cheana féin, mar sin nuashonraigh muid é.",
     "saveFailedTitle": "Níorbh fhéidir an áit a shábháil",
-    "saveFailedBody": "Déan iarracht arís, le do thoil.",
-    "deleteConfirmTitle": "Bain an áit seo?",
-    "deleteConfirmBody": "Ní dhéanfaidh sé do fhotha a chumadh níos mó, agus ní bheidh sé le feiceáil sa Domhan.",
-    "deleteFailedTitle": "Níorbh fhéidir an áit a bhaint",
-    "deleteFailedBody": "Déan iarracht arís, le do thoil.",
-    "footnote": "Cé mhéad nuachta áitiúil a thugann gach áit. Bain nó athlipéadaigh áit ón roghchlár ••• aici.",
-    "intro": "Tagann na háiteanna ó na fíricí atá agat. Cuir ceann leis anseo, nó inis do Mera conas a bhaineann áit leat.",
-    "menuA11y": "Roghanna do {{place}}",
-    "relabel": "Athlipéadaigh",
-    "remove": "Bain",
-    "useForWeather": "Úsáid don aimsir"
+    "saveFailedBody": "Déan iarracht arís, le do thoil."
   },
   "notInterested": {
     "kinds": {
@@ -3294,12 +3254,9 @@
   "you": {
     "profile": {
       "facts": "Fíricí",
-      "places": "Áiteanna",
       "sources": "Foilseacháin",
       "viewAll": "Féach ar gach {{count}}",
       "factsEmpty": "Níl tada fós. Inis do Mera faoi do shaol agus taispeánfar anseo é.",
-      "placesEmpty": "Níl aon áiteanna fós",
-      "addCity": "Cuir cathair leis",
       "sourcesEmpty": "Níor coigeartaíodh aon cheann. Déileálann Mera le gach foilseachán mar a chéile.",
       "adjusted_one": "{{count}} curtha in oiriúint",
       "adjusted_two": "{{count}} curtha in oiriúint",

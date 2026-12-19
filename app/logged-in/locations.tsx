@@ -1,7 +1,7 @@
-// Moved into the You tab's stack (navx). Kept so old links and restored
-// screens still open it there.
-import { TabScreenRedirect } from '@/components/custom/nav/LegacyRedirect';
+// Old route: Profile > Places is gone. Kept so old links and restored screens
+// land on Profile.
+import { PageRedirect } from '@/components/custom/nav/LegacyRedirect';
 
 export default function LegacyRoute() {
-  return <TabScreenRedirect tab="feed" screen="locations" />;
+  return <PageRedirect page="profile" />;
 }

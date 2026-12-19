@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Kohad",
-    "empty": "Lisa kohad, mis sulle korda lähevad",
-    "add": "Lisa koht",
-    "addFirst": "Lisa koht",
-    "addTitle": "Lisa koht",
-    "addManualTitle": "Lisa käsitsi",
-    "searchPlaceholder": "Otsi linna",
-    "searchCountries": "Otsi riike",
-    "noMatches": "Sobivaid kohti ei leitud",
-    "searchUnavailable": "Otsing ei tööta praegu: proovi hetke pärast uuesti.",
-    "addManuallyCta": "Ei leia? Lisa käsitsi",
-    "cityLabel": "Linn",
-    "cityPlaceholder": "Sisesta linna nimi",
-    "countryLabel": "Riik",
-    "selectCountry": "Vali riik",
-    "roleLabel": "Mis see koht sulle on?",
-    "weightLabel": "Kui palju peaks see su voogu kujundama?",
-    "change": "Muuda",
-    "saveCta": "Salvesta koht",
-    "until": "Kuni {{date}}",
-    "roles": {
-      "home": "Kodu",
-      "travel": "Reisimine",
-      "family": "Perekond",
-      "partnerFamily": "Partneri perekond",
-      "interest": "Huvi",
-      "work": "Töö"
-    },
     "weight": {
       "low": "Madal",
       "medium": "Keskmine",
       "high": "Kõrge"
     },
-    "toastUpdatedTitle": "Olemasolev koht uuendatud",
-    "toastUpdatedBody": "See koht oli juba salvestatud, nii et uuendasime selle.",
     "saveFailedTitle": "Kohta ei õnnestunud salvestada",
-    "saveFailedBody": "Palun proovi uuesti.",
-    "deleteConfirmTitle": "Kas eemaldada see koht?",
-    "deleteConfirmBody": "See ei mõjuta enam sinu voogu ega ilmu jaotises Maailm.",
-    "deleteFailedTitle": "Kohta ei õnnestunud eemaldada",
-    "deleteFailedBody": "Palun proovi uuesti.",
-    "footnote": "Kui palju kohalikke uudiseid iga koht toob. Koha saad eemaldada või ümber nimetada menüüst •••.",
-    "intro": "Kohad tulevad sinu faktidest. Lisa uus siit või ütle Merale, kuidas koht sinuga seondub.",
-    "menuA11y": "Valikud: {{place}}",
-    "relabel": "Muuda nime",
-    "remove": "Eemalda",
-    "useForWeather": "Kasuta ilma jaoks"
+    "saveFailedBody": "Palun proovi uuesti."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Faktid",
-      "places": "Kohad",
       "sources": "Väljaanded",
       "viewAll": "Vaata kõiki {{count}}",
       "factsEmpty": "Veel pole midagi. Räägi Mera-le oma elust ja see ilmub siia.",
-      "placesEmpty": "Kohti veel pole",
-      "addCity": "Lisa linn",
       "sourcesEmpty": "Ühtegi pole kohandatud. Mera kohtleb kõiki väljaandeid ühtemoodi.",
       "adjusted_one": "{{count}} kohandatud",
       "adjusted_other": "{{count}} kohandatud",

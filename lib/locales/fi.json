@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Paikat",
-    "empty": "Lisää paikat, joista välität",
-    "add": "Lisää paikka",
-    "addFirst": "Lisää paikka",
-    "addTitle": "Lisää paikka",
-    "addManualTitle": "Lisää käsin",
-    "searchPlaceholder": "Hae kaupunkia",
-    "searchCountries": "Hae maita",
-    "noMatches": "Sopivia paikkoja ei löytynyt",
-    "searchUnavailable": "Haku ei ole käytettävissä juuri nyt. Yritä hetken kuluttua uudelleen.",
-    "addManuallyCta": "Etkö löydä sitä? Lisää käsin",
-    "cityLabel": "Kaupunki",
-    "cityPlaceholder": "Kirjoita kaupungin nimi",
-    "countryLabel": "Maa",
-    "selectCountry": "Valitse maa",
-    "roleLabel": "Mikä tämä paikka on sinulle?",
-    "weightLabel": "Kuinka paljon sen pitäisi vaikuttaa syötteeseesi?",
-    "change": "Vaihda",
-    "saveCta": "Tallenna paikka",
-    "until": "Kunnes {{date}}",
-    "roles": {
-      "home": "Koti",
-      "travel": "Matkailu",
-      "family": "Perhe",
-      "partnerFamily": "Kumppanin perhe",
-      "interest": "Kiinnostus",
-      "work": "Työ"
-    },
     "weight": {
       "low": "Matala",
       "medium": "Keskitaso",
       "high": "Korkea"
     },
-    "toastUpdatedTitle": "Päivitettiin olemassa oleva paikka",
-    "toastUpdatedBody": "Tämä paikka oli jo tallennettu, joten päivitimme sen.",
     "saveFailedTitle": "Paikan tallennus epäonnistui",
-    "saveFailedBody": "Yritä uudelleen.",
-    "deleteConfirmTitle": "Poistetaanko tämä paikka?",
-    "deleteConfirmBody": "Se ei enää muokkaa syötettäsi eikä näy kohdassa Maailma.",
-    "deleteFailedTitle": "Paikan poistaminen epäonnistui",
-    "deleteFailedBody": "Yritä uudelleen.",
-    "footnote": "Kuinka paljon paikallisuutisia kukin paikka tuo. Poista tai nimeä paikka uudelleen ••• -valikosta.",
-    "intro": "Paikat tulevat faktoistasi. Lisää paikka tästä, tai kerro Meralle, miten paikka liittyy sinuun.",
-    "menuA11y": "Vaihtoehdot paikalle {{place}}",
-    "relabel": "Nimeä uudelleen",
-    "remove": "Poista",
-    "useForWeather": "Käytä säähän"
+    "saveFailedBody": "Yritä uudelleen."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Faktat",
-      "places": "Paikat",
       "sources": "Julkaisut",
       "viewAll": "Näytä kaikki {{count}}",
       "factsEmpty": "Ei vielä mitään. Kerro Meralle elämästäsi, niin se näkyy täällä.",
-      "placesEmpty": "Ei vielä paikkoja",
-      "addCity": "Lisää kaupunki",
       "sourcesEmpty": "Ei säädettyjä. Mera kohtelee kaikkia julkaisuja samalla tavalla.",
       "adjusted_one": "{{count}} muokattu",
       "adjusted_other": "{{count}} muokattua",

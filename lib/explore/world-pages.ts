@@ -163,8 +163,9 @@ function keepIfEqual<T>(prev: T, next: T): T {
  * focus (another screen may have changed them) and after every add or remove.
  * `loaded` turns true once locations have emitted, so a caller never fetches
  * against the device-country fallback that shows before that. `countries` are
- * the reader's Places as alpha-3, sorted (never the device region), which World
- * sends so a story prefers a copy from one of them.
+ * the reader's Places as alpha-3 in the places' own order (home first, then as
+ * added; never the device region), which World sends so a story prefers a copy
+ * from one of them. That order decides which countries fit the client's cap of 10.
  */
 export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countries: readonly string[] } {
     const [locations, setLocations] = useState<ScopeLocationInput[]>([]);
@@ -203,7 +204,6 @@ export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countrie
                         region: l.region,
                         countryCode: l.countryCode,
                         role: l.role,
-                        weight: l.weight,
                     }));
                     setLocations((prev) => keepIfEqual(prev, next));
                     setLoaded(true);

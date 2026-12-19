@@ -1508,53 +1508,13 @@
     "followInsteadNotificationBody": "मेरा ऐप को कुछ ऐसा मिला है जो फ़ॉलो की गई स्टोरीज़ के लायक है।"
   },
   "locations": {
-    "title": "जगहें",
-    "empty": "जिन जगहों की आपको परवाह है उन्हें जोड़ें",
-    "add": "जगह जोड़ें",
-    "addFirst": "जगह जोड़ें",
-    "addTitle": "जगह जोड़ें",
-    "addManualTitle": "मैन्युअल रूप से जोड़ें",
-    "searchPlaceholder": "किसी शहर को खोजें",
-    "searchCountries": "देश खोजें",
-    "noMatches": "कोई मेल खाती जगह नहीं मिली",
-    "searchUnavailable": "खोज अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद पुनः प्रयास करें।",
-    "addManuallyCta": "नहीं मिल रही? मैन्युअल रूप से जोड़ें",
-    "cityLabel": "शहर",
-    "cityPlaceholder": "शहर का नाम दर्ज करें",
-    "countryLabel": "देश",
-    "selectCountry": "एक देश चुनें",
-    "roleLabel": "यह जगह आपके लिए क्या है?",
-    "weightLabel": "यह आपकी फ़ीड को कितना आकार दे?",
-    "change": "बदलें",
-    "saveCta": "जगह सहेजें",
-    "until": "{{date}} तक",
-    "roles": {
-      "home": "घर",
-      "travel": "यात्रा",
-      "family": "परिवार",
-      "partnerFamily": "पार्टनर का परिवार",
-      "interest": "रुचि",
-      "work": "काम"
-    },
     "weight": {
       "low": "कम",
       "medium": "मध्यम",
       "high": "उच्च"
     },
-    "toastUpdatedTitle": "मौजूदा जगह अपडेट की गई",
-    "toastUpdatedBody": "वह जगह पहले से सहेजी हुई थी। हमने उसे अपडेट कर दिया।",
     "saveFailedTitle": "जगह सहेजी नहीं जा सकी",
-    "saveFailedBody": "कृपया पुनः प्रयास करें।",
-    "deleteConfirmTitle": "यह जगह हटाएं?",
-    "deleteConfirmBody": "यह अब आपकी फ़ीड को आकार नहीं देगी और न ही विश्व में दिखेगी।",
-    "deleteFailedTitle": "जगह हटाई नहीं जा सकी",
-    "deleteFailedBody": "कृपया पुनः प्रयास करें।",
-    "footnote": "हर जगह से कितनी स्थानीय खबरें आती हैं। किसी जगह को उसके ••• मेनू से हटाएं या उसका लेबल बदलें।",
-    "intro": "जगहें आपके तथ्यों से आती हैं। यहाँ एक जोड़ें, या मेरा ऐप को बताएं कि कोई जगह आपसे कैसे जुड़ी है।",
-    "menuA11y": "{{place}} के विकल्प",
-    "relabel": "लेबल बदलें",
-    "remove": "हटाएं",
-    "useForWeather": "मौसम के लिए इस्तेमाल करें"
+    "saveFailedBody": "कृपया पुनः प्रयास करें।"
   },
   "notInterested": {
     "kinds": {
@@ -3089,12 +3049,9 @@
   "you": {
     "profile": {
       "facts": "तथ्य",
-      "places": "जगहें",
       "sources": "प्रकाशन",
       "viewAll": "सभी {{count}} देखें",
       "factsEmpty": "अभी कुछ नहीं है। मेरा ऐप को अपनी ज़िंदगी के बारे में बताएं, और वह यहां दिखेगा।",
-      "placesEmpty": "अभी कोई जगह नहीं",
-      "addCity": "कोई शहर जोड़ें",
       "sourcesEmpty": "कोई बदलाव नहीं किया गया। मेरा हर प्रकाशन को एक जैसा मानता है।",
       "adjusted_one": "{{count}} बदला गया",
       "adjusted_other": "{{count}} बदले गए",

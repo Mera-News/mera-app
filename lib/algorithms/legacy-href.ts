@@ -37,7 +37,8 @@ const INBOX: LegacyTarget = { pathname: `${TABS}/library`, page: 'notifications'
 const profileScreens = (from: string): Record<string, Rule> => ({
   [`${from}/facts`]: () => ({ pathname: `${TABS}/feed/facts` }),
   [`${from}/fact`]: (p) => ({ pathname: `${TABS}/feed/fact`, params: pick(p, ['factId', 'statement']) }),
-  [`${from}/locations`]: () => ({ pathname: `${TABS}/feed/locations` }),
+  // Places has no screen of its own any more: its old links open Profile.
+  [`${from}/locations`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
   [`${from}/sources`]: () => ({ pathname: `${TABS}/feed/sources` }),
   [`${from}/activity`]: () => ({ pathname: `${TABS}/feed/activity` }),
 });

@@ -1485,53 +1485,13 @@
     "followInsteadNotificationBody": "Mera tìm thấy điều gì đó phù hợp với Câu chuyện đang theo dõi."
   },
   "locations": {
-    "title": "Địa điểm",
-    "empty": "Thêm những địa điểm bạn quan tâm",
-    "add": "Thêm địa điểm",
-    "addFirst": "Thêm địa điểm",
-    "addTitle": "Thêm địa điểm",
-    "addManualTitle": "Thêm thủ công",
-    "searchPlaceholder": "Tìm kiếm một thành phố",
-    "searchCountries": "Tìm kiếm quốc gia",
-    "noMatches": "Không tìm thấy địa điểm phù hợp",
-    "searchUnavailable": "Tìm kiếm hiện không khả dụng, vui lòng thử lại sau ít phút.",
-    "addManuallyCta": "Không tìm thấy? Thêm thủ công",
-    "cityLabel": "Thành phố",
-    "cityPlaceholder": "Nhập tên thành phố",
-    "countryLabel": "Quốc gia",
-    "selectCountry": "Chọn một quốc gia",
-    "roleLabel": "Địa điểm này có ý nghĩa gì với bạn?",
-    "weightLabel": "Nó nên định hình bản tin của bạn ở mức nào?",
-    "change": "Thay đổi",
-    "saveCta": "Lưu địa điểm",
-    "until": "Đến {{date}}",
-    "roles": {
-      "home": "Nhà",
-      "travel": "Du lịch",
-      "family": "Gia đình",
-      "partnerFamily": "Gia đình bạn đời",
-      "interest": "Quan tâm",
-      "work": "Cơ quan"
-    },
     "weight": {
       "low": "Thấp",
       "medium": "Trung bình",
       "high": "Cao"
     },
-    "toastUpdatedTitle": "Đã cập nhật địa điểm hiện có",
-    "toastUpdatedBody": "Địa điểm đó đã được lưu trước đó, chúng tôi đã cập nhật nó.",
     "saveFailedTitle": "Không thể lưu địa điểm",
-    "saveFailedBody": "Vui lòng thử lại.",
-    "deleteConfirmTitle": "Xóa địa điểm này?",
-    "deleteConfirmBody": "Địa điểm này sẽ không còn định hình bản tin của bạn hoặc xuất hiện trong Thế giới nữa.",
-    "deleteFailedTitle": "Không thể xóa địa điểm",
-    "deleteFailedBody": "Vui lòng thử lại.",
-    "footnote": "Mỗi địa điểm mang lại bao nhiêu tin địa phương. Xóa hoặc đổi tên một địa điểm từ menu ••• của nó.",
-    "intro": "Địa điểm đến từ các dữ kiện của bạn. Thêm một địa điểm ở đây, hoặc cho Mera biết địa điểm đó liên quan đến bạn như thế nào.",
-    "menuA11y": "Tùy chọn cho {{place}}",
-    "relabel": "Đổi tên",
-    "remove": "Xóa",
-    "useForWeather": "Dùng cho thời tiết"
+    "saveFailedBody": "Vui lòng thử lại."
   },
   "notInterested": {
     "kinds": {
@@ -3064,12 +3024,9 @@
   "you": {
     "profile": {
       "facts": "Thông tin",
-      "places": "Địa điểm",
       "sources": "Nguồn tin",
       "viewAll": "Xem tất cả {{count}}",
       "factsEmpty": "Chưa có gì. Kể cho Mera biết về cuộc sống của bạn và nó sẽ hiện ở đây.",
-      "placesEmpty": "Chưa có địa điểm nào",
-      "addCity": "Thêm một thành phố",
       "sourcesEmpty": "Chưa chỉnh gì. Mera xem mọi nguồn tin như nhau.",
       "adjusted_one": "{{count}} đã điều chỉnh",
       "adjusted_other": "{{count}} đã điều chỉnh",

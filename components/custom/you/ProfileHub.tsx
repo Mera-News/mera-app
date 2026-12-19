@@ -5,7 +5,6 @@ import { chatContextFor } from '@/components/custom/mera-button/mera-pages';
 import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
 import { openFactPage } from '@/components/custom/facts/open-fact-page';
 import { sentenceCase } from '@/components/custom/facts/sentence-case';
-import { composeLocationLabel, roleMeta } from '@/components/custom/locations/location-display';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import { useAdjustedSources } from '@/components/custom/publication-preferences/use-adjusted-sources';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
@@ -22,14 +21,14 @@ import { router, type Href } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Animated from 'react-native-reanimated';
-import { Badge, Group, GroupLabel, Row, ViewAll } from './rows';
-import { useActiveTopicTexts, useHubFacts, useHubPlaces } from './use-hub-data';
+import { Group, GroupLabel, Row, ViewAll } from './rows';
+import { useActiveTopicTexts, useHubFacts } from './use-hub-data';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 
 /** Profile's screens, pushed inside the For you tab's stack. */
-type ProfileScreen = 'facts' | 'locations' | 'sources' | 'activity';
+type ProfileScreen = 'facts' | 'sources' | 'activity';
 const openProfileScreen = (screen: ProfileScreen) => router.push(`/logged-in/app_container/feed/${screen}` as Href);
 
 /** A section label with its count, or an action, on the right. */
@@ -62,9 +61,8 @@ const AddFactLink: React.FC = () => {
     );
 };
 
-/** Facts shown before View all (owner: 4); places stay at 2. */
+/** Facts shown before View all (owner: 4). */
 const FACTS_SHOWN = 4;
-const SHOWN = 2;
 
 const FactRow: React.FC<{ readonly fact: Fact }> = ({ fact }) => {
     const { t } = useTranslation();
@@ -89,7 +87,7 @@ interface ProfileHubProps {
 
 /**
  * For you > Profile: what Mera knows about you, a few of each with View all.
- * Facts and Places always render (their empty lines say how they fill).
+ * Facts always render (the empty line says how they fill).
  * Tidy-up suggestions are cards in Library > Inbox, not here.
  *
  * No name, monogram or greeting (Mera never knows the name). With no facts the
@@ -116,7 +114,6 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
     }, [userId, userPersona, fetchUserPersona]);
 
     const facts = useHubFacts();
-    const places = useHubPlaces();
     const { publications, scopes } = useAdjustedSources();
     const sourceCount = publications.length + scopes.length;
 
@@ -159,42 +156,6 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                         testID="profile-facts-view-all"
                         label={t('you.profile.viewAll', { count: facts.length })}
                         onPress={() => openProfileScreen('facts')}
-                    />
-                ) : null}
-            </Group>
-
-            <SectionLabel title={t('you.profile.places')} count={places?.length} />
-            <Group card testID="profile-card-places">
-                {places && places.length === 0 ? (
-                    <Row
-                        testID="profile-places-add"
-                        title={t('you.profile.placesEmpty')}
-                        titleColor={colors.ink2}
-                        trailing={
-                            <Text style={{ color: colors.accentText, fontSize: 14, fontWeight: '600' }}>{t('you.profile.addCity')}</Text>
-                        }
-                        onPress={() => openProfileScreen('locations')}
-                    />
-                ) : null}
-                {(places ?? []).slice(0, SHOWN).map((loc) => {
-                    const meta = roleMeta(loc.role);
-                    return (
-                        <Row
-                            key={loc.id}
-                            testID={`profile-place-${loc.id}`}
-                            title={composeLocationLabel(loc)}
-                            titleLines={1}
-                            trailing={<Badge icon={meta.icon} label={t(`locations.roles.${meta.labelKey}`)} />}
-                            onPress={() => openProfileScreen('locations')}
-                            hideChevron
-                        />
-                    );
-                })}
-                {places && places.length > SHOWN ? (
-                    <ViewAll
-                        testID="profile-places-view-all"
-                        label={t('you.profile.viewAll', { count: places.length })}
-                        onPress={() => openProfileScreen('locations')}
                     />
                 ) : null}
             </Group>

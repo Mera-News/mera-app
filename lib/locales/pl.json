@@ -1592,53 +1592,13 @@
     "followInsteadNotificationBody": "Mera znalazła coś, co pasuje do Śledzonych historii."
   },
   "locations": {
-    "title": "Miejsca",
-    "empty": "Dodaj miejsca, na których Ci zależy",
-    "add": "Dodaj miejsce",
-    "addFirst": "Dodaj miejsce",
-    "addTitle": "Dodaj miejsce",
-    "addManualTitle": "Dodaj ręcznie",
-    "searchPlaceholder": "Szukaj miasta",
-    "searchCountries": "Szukaj krajów",
-    "noMatches": "Nie znaleziono pasujących miejsc",
-    "searchUnavailable": "Wyszukiwanie jest obecnie niedostępne. Spróbuj ponownie za chwilę.",
-    "addManuallyCta": "Nie możesz znaleźć? Dodaj ręcznie",
-    "cityLabel": "Miasto",
-    "cityPlaceholder": "Wpisz nazwę miasta",
-    "countryLabel": "Kraj",
-    "selectCountry": "Wybierz kraj",
-    "roleLabel": "Czym jest dla Ciebie to miejsce?",
-    "weightLabel": "Jak bardzo powinno kształtować Twój kanał?",
-    "change": "Zmień",
-    "saveCta": "Zapisz miejsce",
-    "until": "Do {{date}}",
-    "roles": {
-      "home": "Dom",
-      "travel": "Podróże",
-      "family": "Rodzina",
-      "partnerFamily": "Rodzina partnera",
-      "interest": "Zainteresowanie",
-      "work": "Praca"
-    },
     "weight": {
       "low": "Niska",
       "medium": "Średnia",
       "high": "Wysoka"
     },
-    "toastUpdatedTitle": "Zaktualizowano istniejące miejsce",
-    "toastUpdatedBody": "To miejsce było już zapisane. Zaktualizowaliśmy je.",
     "saveFailedTitle": "Nie udało się zapisać miejsca",
-    "saveFailedBody": "Spróbuj ponownie.",
-    "deleteConfirmTitle": "Usunąć to miejsce?",
-    "deleteConfirmBody": "Nie będzie już kształtować Twojego kanału ani pojawiać się w Świecie.",
-    "deleteFailedTitle": "Nie udało się usunąć miejsca",
-    "deleteFailedBody": "Spróbuj ponownie.",
-    "footnote": "Ile lokalnych wiadomości przynosi każde miejsce. Usuń lub zmień nazwę miejsca w jego menu •••.",
-    "intro": "Miejsca pochodzą z Twoich faktów. Dodaj tu jedno albo powiedz Mera, jak miejsce się z Tobą wiąże.",
-    "menuA11y": "Opcje dla: {{place}}",
-    "relabel": "Zmień nazwę",
-    "remove": "Usuń",
-    "useForWeather": "Użyj do pogody"
+    "saveFailedBody": "Spróbuj ponownie."
   },
   "notInterested": {
     "kinds": {
@@ -3231,12 +3191,9 @@
   "you": {
     "profile": {
       "facts": "Fakty",
-      "places": "Miejsca",
       "sources": "Publikacje",
       "viewAll": "Zobacz wszystkie: {{count}}",
       "factsEmpty": "Na razie pusto. Opowiedz Merze o swoim życiu, a to się tu pojawi.",
-      "placesEmpty": "Brak miejsc",
-      "addCity": "Dodaj miasto",
       "sourcesEmpty": "Nic nie zmieniono. Mera traktuje wszystkie publikacje tak samo.",
       "adjusted_one": "{{count}} zmieniony",
       "adjusted_few": "{{count}} zmienione",

@@ -1751,53 +1751,13 @@
     }
   },
   "locations": {
-    "title": "Places",
-    "empty": "Add the places you care about",
-    "add": "Add a place",
-    "addFirst": "Add a place",
-    "addTitle": "Add a place",
-    "addManualTitle": "Add manually",
-    "searchPlaceholder": "Search for a city",
-    "searchCountries": "Search countries",
-    "noMatches": "No matching places found",
-    "searchUnavailable": "Search is unavailable right now: try again in a moment.",
-    "addManuallyCta": "Can't find it? Add manually",
-    "cityLabel": "City",
-    "cityPlaceholder": "Enter a city name",
-    "countryLabel": "Country",
-    "selectCountry": "Select a country",
-    "roleLabel": "What is this place to you?",
-    "weightLabel": "How much should it shape your feed?",
-    "change": "Change",
-    "saveCta": "Save place",
-    "until": "Until {{date}}",
-    "roles": {
-      "home": "Home",
-      "travel": "Travel",
-      "family": "Family",
-      "partnerFamily": "Partner's family",
-      "interest": "Interest",
-      "work": "Work"
-    },
     "weight": {
       "low": "Low",
       "medium": "Medium",
       "high": "High"
     },
-    "toastUpdatedTitle": "Updated existing place",
-    "toastUpdatedBody": "That place was already saved: we updated it.",
     "saveFailedTitle": "Couldn't save place",
-    "saveFailedBody": "Please try again.",
-    "deleteConfirmTitle": "Remove this place?",
-    "deleteConfirmBody": "It will no longer shape your feed or appear in World.",
-    "deleteFailedTitle": "Couldn't remove place",
-    "deleteFailedBody": "Please try again.",
-    "footnote": "How much local news each place brings. Remove or relabel a place from its ••• menu.",
-    "intro": "Places come from your facts. Add one here, or tell Mera how a place relates to you.",
-    "menuA11y": "Options for {{place}}",
-    "relabel": "Relabel",
-    "remove": "Remove",
-    "useForWeather": "Use for weather"
+    "saveFailedBody": "Please try again."
   },
   "notInterested": {
     "kinds": {
@@ -3100,12 +3060,9 @@
   "you": {
     "profile": {
       "facts": "Facts",
-      "places": "Places",
       "sources": "Publications",
       "viewAll": "View all {{count}}",
       "factsEmpty": "Nothing yet. Tell Mera about your life and it shows up here.",
-      "placesEmpty": "No places yet",
-      "addCity": "Add a city",
       "sourcesEmpty": "None adjusted. Mera treats every publication alike.",
       "adjusted_one": "{{count}} adjusted",
       "adjusted_other": "{{count}} adjusted",

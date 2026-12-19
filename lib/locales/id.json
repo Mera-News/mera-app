@@ -1483,53 +1483,13 @@
     "followInsteadNotificationBody": "Mera menemukan sesuatu yang cocok untuk Cerita yang diikuti."
   },
   "locations": {
-    "title": "Tempat",
-    "empty": "Tambahkan tempat yang Anda pedulikan",
-    "add": "Tambah tempat",
-    "addFirst": "Tambah tempat",
-    "addTitle": "Tambah tempat",
-    "addManualTitle": "Tambah secara manual",
-    "searchPlaceholder": "Cari kota",
-    "searchCountries": "Cari negara",
-    "noMatches": "Tidak ada tempat yang cocok ditemukan",
-    "searchUnavailable": "Pencarian sedang tidak tersedia. Coba lagi sesaat lagi.",
-    "addManuallyCta": "Tidak menemukannya? Tambah secara manual",
-    "cityLabel": "Kota",
-    "cityPlaceholder": "Masukkan nama kota",
-    "countryLabel": "Negara",
-    "selectCountry": "Pilih negara",
-    "roleLabel": "Apa arti tempat ini bagi Anda?",
-    "weightLabel": "Seberapa besar tempat ini harus membentuk feed Anda?",
-    "change": "Ubah",
-    "saveCta": "Simpan tempat",
-    "until": "Hingga {{date}}",
-    "roles": {
-      "home": "Rumah",
-      "travel": "Perjalanan",
-      "family": "Keluarga",
-      "partnerFamily": "Keluarga pasangan",
-      "interest": "Minat",
-      "work": "Kerja"
-    },
     "weight": {
       "low": "Rendah",
       "medium": "Sedang",
       "high": "Tinggi"
     },
-    "toastUpdatedTitle": "Tempat yang sudah ada diperbarui",
-    "toastUpdatedBody": "Tempat itu sudah tersimpan. Kami memperbaruinya.",
     "saveFailedTitle": "Tidak dapat menyimpan tempat",
-    "saveFailedBody": "Silakan coba lagi.",
-    "deleteConfirmTitle": "Hapus tempat ini?",
-    "deleteConfirmBody": "Tempat ini tidak akan lagi membentuk feed Anda atau muncul di Dunia.",
-    "deleteFailedTitle": "Tidak dapat menghapus tempat",
-    "deleteFailedBody": "Silakan coba lagi.",
-    "footnote": "Seberapa banyak berita lokal yang dibawa setiap tempat. Hapus atau ganti label tempat dari menu •••.",
-    "intro": "Tempat berasal dari fakta Anda. Tambahkan di sini, atau beri tahu Mera bagaimana tempat itu berhubungan dengan Anda.",
-    "menuA11y": "Pilihan untuk {{place}}",
-    "relabel": "Ganti label",
-    "remove": "Hapus",
-    "useForWeather": "Gunakan untuk cuaca"
+    "saveFailedBody": "Silakan coba lagi."
   },
   "notInterested": {
     "kinds": {
@@ -3062,12 +3022,9 @@
   "you": {
     "profile": {
       "facts": "Fakta",
-      "places": "Tempat",
       "sources": "Publikasi",
       "viewAll": "Lihat semua {{count}}",
       "factsEmpty": "Belum ada. Beri tahu Mera tentang hidup Anda dan ini akan muncul di sini.",
-      "placesEmpty": "Belum ada tempat",
-      "addCity": "Tambah kota",
       "sourcesEmpty": "Belum ada yang diatur. Mera memperlakukan semua publikasi dengan sama.",
       "adjusted_one": "{{count}} diubah",
       "adjusted_other": "{{count}} diubah",

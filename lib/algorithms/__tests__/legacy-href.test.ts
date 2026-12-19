@@ -29,7 +29,7 @@ describe('normalizeLegacyHref', () => {
       { pathname: `${TABS}/feed/fact`, params: { factId: 'f1', statement: 'F1' } },
     ],
     [`${TABS}/you/facts`, { pathname: `${TABS}/feed/facts` }],
-    [`${TABS}/you/locations`, { pathname: `${TABS}/feed/locations` }],
+    [`${TABS}/you/locations`, { pathname: `${TABS}/feed`, page: 'profile' }],
     [`${TABS}/you/sources`, { pathname: `${TABS}/feed/sources` }],
     [`${TABS}/you/activity`, { pathname: `${TABS}/feed/activity` }],
     [

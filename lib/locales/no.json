@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Steder",
-    "empty": "Legg til stedene du bryr deg om",
-    "add": "Legg til et sted",
-    "addFirst": "Legg til et sted",
-    "addTitle": "Legg til et sted",
-    "addManualTitle": "Legg til manuelt",
-    "searchPlaceholder": "Søk etter en by",
-    "searchCountries": "Søk etter land",
-    "noMatches": "Fant ingen steder som passer",
-    "searchUnavailable": "Søket er utilgjengelig akkurat nå. Prøv igjen om litt.",
-    "addManuallyCta": "Finner du den ikke? Legg til manuelt",
-    "cityLabel": "By",
-    "cityPlaceholder": "Skriv inn navnet på en by",
-    "countryLabel": "Land",
-    "selectCountry": "Velg et land",
-    "roleLabel": "Hva er dette stedet for deg?",
-    "weightLabel": "Hvor mye skal det påvirke Feed-en din?",
-    "change": "Endre",
-    "saveCta": "Lagre sted",
-    "until": "Til {{date}}",
-    "roles": {
-      "home": "Hjem",
-      "travel": "Reise",
-      "family": "Familie",
-      "partnerFamily": "Partnerens familie",
-      "interest": "Interesse",
-      "work": "Jobb"
-    },
     "weight": {
       "low": "Lav",
       "medium": "Middels",
       "high": "Høy"
     },
-    "toastUpdatedTitle": "Oppdaterte eksisterende sted",
-    "toastUpdatedBody": "Stedet var allerede lagret, så vi oppdaterte det.",
     "saveFailedTitle": "Kunne ikke lagre stedet",
-    "saveFailedBody": "Prøv igjen.",
-    "deleteConfirmTitle": "Fjerne dette stedet?",
-    "deleteConfirmBody": "Det påvirker ikke lenger feeden din og vises ikke i Verden.",
-    "deleteFailedTitle": "Kunne ikke fjerne stedet",
-    "deleteFailedBody": "Prøv igjen.",
-    "footnote": "Hvor mye lokale nyheter hvert sted gir. Fjern eller endre navn på et sted via ••• -menyen.",
-    "intro": "Stedene kommer fra fakta dine. Legg til et her, eller fortell Mera hvordan et sted henger sammen med deg.",
-    "menuA11y": "Valg for {{place}}",
-    "relabel": "Endre navn",
-    "remove": "Fjern",
-    "useForWeather": "Bruk for været"
+    "saveFailedBody": "Prøv igjen."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Fakta",
-      "places": "Steder",
       "sources": "Publikasjoner",
       "viewAll": "Vis alle {{count}}",
       "factsEmpty": "Ingenting ennå. Fortell Mera om livet ditt, så vises det her.",
-      "placesEmpty": "Ingen steder ennå",
-      "addCity": "Legg til en by",
       "sourcesEmpty": "Ingen er justert. Mera behandler alle publikasjoner likt.",
       "adjusted_one": "{{count}} justert",
       "adjusted_other": "{{count}} justert",

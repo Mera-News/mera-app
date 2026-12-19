@@ -1508,53 +1508,13 @@
     "followInsteadNotificationBody": "Mera, Takip edilen haberlere uygun bir şey buldu."
   },
   "locations": {
-    "title": "Yerler",
-    "empty": "Önemsediğin yerleri ekle",
-    "add": "Yer ekle",
-    "addFirst": "Yer ekle",
-    "addTitle": "Yer ekle",
-    "addManualTitle": "Manuel ekle",
-    "searchPlaceholder": "Bir şehir ara",
-    "searchCountries": "Ülkeleri ara",
-    "noMatches": "Eşleşen yer bulunamadı",
-    "searchUnavailable": "Arama şu anda kullanılamıyor, birazdan tekrar deneyin.",
-    "addManuallyCta": "Bulamadın mı? Manuel ekle",
-    "cityLabel": "Şehir",
-    "cityPlaceholder": "Bir şehir adı gir",
-    "countryLabel": "Ülke",
-    "selectCountry": "Bir ülke seç",
-    "roleLabel": "Bu yer senin için ne ifade ediyor?",
-    "weightLabel": "Akışını ne kadar şekillendirmeli?",
-    "change": "Değiştir",
-    "saveCta": "Yeri kaydet",
-    "until": "{{date}} tarihine kadar",
-    "roles": {
-      "home": "Ev",
-      "travel": "Seyahat",
-      "family": "Aile",
-      "partnerFamily": "Eşinin ailesi",
-      "interest": "İlgi alanı",
-      "work": "İş"
-    },
     "weight": {
       "low": "Düşük",
       "medium": "Orta",
       "high": "Yüksek"
     },
-    "toastUpdatedTitle": "Mevcut yer güncellendi",
-    "toastUpdatedBody": "Bu yer zaten kayıtlıydı, güncelledik.",
     "saveFailedTitle": "Yer kaydedilemedi",
-    "saveFailedBody": "Lütfen tekrar dene.",
-    "deleteConfirmTitle": "Bu yer kaldırılsın mı?",
-    "deleteConfirmBody": "Artık akışını şekillendirmeyecek ve Dünya'da görünmeyecek.",
-    "deleteFailedTitle": "Yer kaldırılamadı",
-    "deleteFailedBody": "Lütfen tekrar dene.",
-    "footnote": "Her yerin ne kadar yerel haber getirdiği. ••• menüsünden bir yeri kaldırın ya da adını değiştirin.",
-    "intro": "Yerler bilgilerinizden gelir. Buraya bir yer ekleyin ya da Mera'ya bu yerin sizinle ne ilgisi olduğunu söyleyin.",
-    "menuA11y": "{{place}} için seçenekler",
-    "relabel": "Adını değiştir",
-    "remove": "Kaldır",
-    "useForWeather": "Hava durumu için kullan"
+    "saveFailedBody": "Lütfen tekrar dene."
   },
   "notInterested": {
     "kinds": {
@@ -3089,12 +3049,9 @@
   "you": {
     "profile": {
       "facts": "Gerçekler",
-      "places": "Yerler",
       "sources": "Yayınlar",
       "viewAll": "{{count}} öğenin tümünü gör",
       "factsEmpty": "Henüz bir şey yok. Mera’ya hayatınızı anlatın, burada görünsün.",
-      "placesEmpty": "Henüz yer yok",
-      "addCity": "Şehir ekle",
       "sourcesEmpty": "Hiçbiri ayarlanmadı. Mera tüm yayınlara eşit davranır.",
       "adjusted_one": "{{count}} ayarlandı",
       "adjusted_other": "{{count}} ayarlandı",

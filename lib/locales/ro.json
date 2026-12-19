@@ -1780,53 +1780,13 @@
     }
   },
   "locations": {
-    "title": "Locuri",
-    "empty": "Adaugă locurile care te interesează",
-    "add": "Adaugă un loc",
-    "addFirst": "Adaugă un loc",
-    "addTitle": "Adaugă un loc",
-    "addManualTitle": "Adaugă manual",
-    "searchPlaceholder": "Caută un oraș",
-    "searchCountries": "Caută țări",
-    "noMatches": "Nu am găsit locuri potrivite",
-    "searchUnavailable": "Căutarea nu este disponibilă acum: încearcă din nou peste puțin timp.",
-    "addManuallyCta": "Nu-l găsești? Adaugă manual",
-    "cityLabel": "Oraș",
-    "cityPlaceholder": "Scrie numele unui oraș",
-    "countryLabel": "Țară",
-    "selectCountry": "Alege o țară",
-    "roleLabel": "Ce înseamnă locul acesta pentru tine?",
-    "weightLabel": "Cât de mult să influențeze Feed-ul tău?",
-    "change": "Schimbă",
-    "saveCta": "Salvează locul",
-    "until": "Până la {{date}}",
-    "roles": {
-      "home": "Acasă",
-      "travel": "Călătorii",
-      "family": "Familie",
-      "partnerFamily": "Familia partenerului",
-      "interest": "Interes",
-      "work": "Muncă"
-    },
     "weight": {
       "low": "Scăzut",
       "medium": "Mediu",
       "high": "Ridicat"
     },
-    "toastUpdatedTitle": "Locul existent a fost actualizat",
-    "toastUpdatedBody": "Locul acesta era deja salvat, așa că l-am actualizat.",
     "saveFailedTitle": "Locul nu a putut fi salvat",
-    "saveFailedBody": "Te rugăm să încerci din nou.",
-    "deleteConfirmTitle": "Ștergi acest loc?",
-    "deleteConfirmBody": "Nu va mai influența fluxul tău și nu va mai apărea în Lume.",
-    "deleteFailedTitle": "Locul nu a putut fi șters",
-    "deleteFailedBody": "Te rugăm să încerci din nou.",
-    "footnote": "Cât de multe știri locale aduce fiecare loc. Șterge sau redenumește un loc din meniul •••.",
-    "intro": "Locurile vin din faptele tale. Adaugă unul aici sau spune-i lui Mera cum se raportează un loc la tine.",
-    "menuA11y": "Opțiuni pentru {{place}}",
-    "relabel": "Redenumește",
-    "remove": "Șterge",
-    "useForWeather": "Folosește pentru vreme"
+    "saveFailedBody": "Te rugăm să încerci din nou."
   },
   "notInterested": {
     "kinds": {
@@ -3154,12 +3114,9 @@
   "you": {
     "profile": {
       "facts": "Fapte",
-      "places": "Locuri",
       "sources": "Publicații",
       "viewAll": "Vezi toate cele {{count}}",
       "factsEmpty": "Nimic încă. Spune-i lui Mera despre viața ta și apare aici.",
-      "placesEmpty": "Niciun loc încă",
-      "addCity": "Adaugă un oraș",
       "sourcesEmpty": "Nimic ajustat. Mera tratează fiecare publicație la fel.",
       "adjusted_one": "{{count}} ajustată",
       "adjusted_few": "{{count}} ajustate",

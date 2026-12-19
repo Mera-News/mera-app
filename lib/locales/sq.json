@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Vendet",
-    "empty": "Shto vendet që të interesojnë",
-    "add": "Shto një vend",
-    "addFirst": "Shto një vend",
-    "addTitle": "Shto një vend",
-    "addManualTitle": "Shto manualisht",
-    "searchPlaceholder": "Kërko një qytet",
-    "searchCountries": "Kërko shtete",
-    "noMatches": "Nuk u gjet asnjë vend",
-    "searchUnavailable": "Kërkimi nuk është i disponueshëm tani: provo përsëri pas pak.",
-    "addManuallyCta": "Nuk e gjen? Shto manualisht",
-    "cityLabel": "Qyteti",
-    "cityPlaceholder": "Shkruaj emrin e një qyteti",
-    "countryLabel": "Shteti",
-    "selectCountry": "Zgjidh një shtet",
-    "roleLabel": "Çfarë është ky vend për ty?",
-    "weightLabel": "Sa duhet të ndikojë te Feed-i yt?",
-    "change": "Ndrysho",
-    "saveCta": "Ruaj vendin",
-    "until": "Deri më {{date}}",
-    "roles": {
-      "home": "Shtëpia",
-      "travel": "Udhëtim",
-      "family": "Familja",
-      "partnerFamily": "Familja e partnerit",
-      "interest": "Interes",
-      "work": "Puna"
-    },
     "weight": {
       "low": "E ulët",
       "medium": "Mesatare",
       "high": "E lartë"
     },
-    "toastUpdatedTitle": "Vendi ekzistues u përditësua",
-    "toastUpdatedBody": "Ky vend ishte ruajtur tashmë, ndaj e përditësuam.",
     "saveFailedTitle": "Vendi nuk u ruajt",
-    "saveFailedBody": "Provo përsëri.",
-    "deleteConfirmTitle": "Të hiqet ky vend?",
-    "deleteConfirmBody": "Nuk do të ndikojë më në feed-in tënd dhe nuk do të shfaqet te Bota.",
-    "deleteFailedTitle": "Vendi nuk u hoq",
-    "deleteFailedBody": "Provo përsëri.",
-    "footnote": "Sa lajme lokale sjell secili vend. Hiq ose ri-etiketo një vend nga menuja •••.",
-    "intro": "Vendet vijnë nga faktet e tua. Shto një këtu, ose trego Mera si lidhet një vend me ty.",
-    "menuA11y": "Opsionet për {{place}}",
-    "relabel": "Ri-etiketo",
-    "remove": "Hiq",
-    "useForWeather": "Përdore për motin"
+    "saveFailedBody": "Provo përsëri."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Fakte",
-      "places": "Vende",
       "sources": "Botimet",
       "viewAll": "Shiko të gjithë {{count}}",
       "factsEmpty": "Asgjë ende. Tregoji Mera për jetën tënde dhe do të shfaqet këtu.",
-      "placesEmpty": "Asnjë vend ende",
-      "addCity": "Shto një qytet",
       "sourcesEmpty": "Asnjë nuk është rregulluar. Mera i trajton të gjitha botimet njësoj.",
       "adjusted_one": "{{count}} i rregulluar",
       "adjusted_other": "{{count}} të rregulluar",

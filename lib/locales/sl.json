@@ -1825,53 +1825,13 @@
     }
   },
   "locations": {
-    "title": "Kraji",
-    "empty": "Dodajte kraje, ki so vam pomembni",
-    "add": "Dodaj kraj",
-    "addFirst": "Dodaj kraj",
-    "addTitle": "Dodaj kraj",
-    "addManualTitle": "Dodaj ročno",
-    "searchPlaceholder": "Iskanje mesta",
-    "searchCountries": "Iskanje držav",
-    "noMatches": "Ni najdenih ustreznih krajev",
-    "searchUnavailable": "Iskanje trenutno ni na voljo: poskusite znova čez trenutek.",
-    "addManuallyCta": "Ne najdete? Dodajte ročno",
-    "cityLabel": "Mesto",
-    "cityPlaceholder": "Vnesite ime mesta",
-    "countryLabel": "Država",
-    "selectCountry": "Izberite državo",
-    "roleLabel": "Kaj vam pomeni ta kraj?",
-    "weightLabel": "Koliko naj vpliva na vaš vir?",
-    "change": "Spremeni",
-    "saveCta": "Shrani kraj",
-    "until": "Do {{date}}",
-    "roles": {
-      "home": "Dom",
-      "travel": "Potovanje",
-      "family": "Družina",
-      "partnerFamily": "Partnerjeva družina",
-      "interest": "Zanimanje",
-      "work": "Delo"
-    },
     "weight": {
       "low": "Nizko",
       "medium": "Srednje",
       "high": "Visoko"
     },
-    "toastUpdatedTitle": "Obstoječi kraj posodobljen",
-    "toastUpdatedBody": "Ta kraj je bil že shranjen, zato smo ga posodobili.",
     "saveFailedTitle": "Kraja ni bilo mogoče shraniti",
-    "saveFailedBody": "Poskusite znova.",
-    "deleteConfirmTitle": "Odstranim ta kraj?",
-    "deleteConfirmBody": "Ne bo več vplival na vaš vir in se ne bo več pojavljal v Svetu.",
-    "deleteFailedTitle": "Kraja ni bilo mogoče odstraniti",
-    "deleteFailedBody": "Poskusite znova.",
-    "footnote": "Koliko lokalnih novic prinaša vsak kraj. Kraj lahko odstranite ali preimenujete v meniju •••.",
-    "intro": "Kraji prihajajo iz vaših dejstev. Dodajte enega tukaj ali povejte asistentki Mera, kako je kraj povezan z vami.",
-    "menuA11y": "Možnosti za {{place}}",
-    "relabel": "Preimenuj",
-    "remove": "Odstrani",
-    "useForWeather": "Uporabi za vreme"
+    "saveFailedBody": "Poskusite znova."
   },
   "notInterested": {
     "kinds": {
@@ -3224,12 +3184,9 @@
   "you": {
     "profile": {
       "facts": "Dejstva",
-      "places": "Kraji",
       "sources": "Mediji",
       "viewAll": "Poglej vseh {{count}}",
       "factsEmpty": "Še nič. Povejte Mera o svojem življenju in se bo prikazalo tukaj.",
-      "placesEmpty": "Še nobenih krajev",
-      "addCity": "Dodaj mesto",
       "sourcesEmpty": "Nič ni prilagojeno. Mera obravnava vse medije enako.",
       "adjusted_one": "{{count}} prilagojen",
       "adjusted_two": "{{count}} prilagojena",

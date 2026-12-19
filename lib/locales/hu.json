@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Helyek",
-    "empty": "Adj hozzá azokat a helyeket, amik fontosak neked",
-    "add": "Hely hozzáadása",
-    "addFirst": "Hely hozzáadása",
-    "addTitle": "Hely hozzáadása",
-    "addManualTitle": "Hozzáadás kézzel",
-    "searchPlaceholder": "Keress egy várost",
-    "searchCountries": "Országok keresése",
-    "noMatches": "Nincs találat",
-    "searchUnavailable": "A keresés most nem elérhető: próbáld újra egy kis idő múlva.",
-    "addManuallyCta": "Nem találod? Add hozzá kézzel",
-    "cityLabel": "Város",
-    "cityPlaceholder": "Add meg a város nevét",
-    "countryLabel": "Ország",
-    "selectCountry": "Válassz országot",
-    "roleLabel": "Mit jelent neked ez a hely?",
-    "weightLabel": "Mennyire alakítsa a Hírfolyamodat?",
-    "change": "Módosítás",
-    "saveCta": "Hely mentése",
-    "until": "Eddig: {{date}}",
-    "roles": {
-      "home": "Otthon",
-      "travel": "Utazás",
-      "family": "Család",
-      "partnerFamily": "Párom családja",
-      "interest": "Érdeklődés",
-      "work": "Munka"
-    },
     "weight": {
       "low": "Alacsony",
       "medium": "Közepes",
       "high": "Magas"
     },
-    "toastUpdatedTitle": "Meglévő hely frissítve",
-    "toastUpdatedBody": "Ez a hely már mentve volt, ezért frissítettük.",
     "saveFailedTitle": "A helyet nem sikerült menteni",
-    "saveFailedBody": "Próbáld újra.",
-    "deleteConfirmTitle": "Eltávolod ezt a helyet?",
-    "deleteConfirmBody": "Többé nem befolyásolja a hírfolyamodat, és nem jelenik meg a Világ résznél.",
-    "deleteFailedTitle": "A helyet nem sikerült eltávolítani",
-    "deleteFailedBody": "Próbáld újra.",
-    "footnote": "Mennyi helyi hírt hoz minden hely. Helyet a ••• menüből törölhetsz vagy átnevezhetsz.",
-    "intro": "A helyek a tényeidből származnak. Adj hozzá itt egyet, vagy mondd el a Mera-nak, hogyan kapcsolódik hozzád egy hely.",
-    "menuA11y": "Lehetőségek: {{place}}",
-    "relabel": "Átnevezés",
-    "remove": "Eltávolítás",
-    "useForWeather": "Használat az időjárásnál"
+    "saveFailedBody": "Próbáld újra."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Tények",
-      "places": "Helyek",
       "sources": "Kiadványok",
       "viewAll": "Mind a {{count}} megtekintése",
       "factsEmpty": "Még nincs semmi. Mesélj Mera-nak az életedről, és itt fog megjelenni.",
-      "placesEmpty": "Még nincs hely",
-      "addCity": "Város hozzáadása",
       "sourcesEmpty": "Nincs módosítva. A Mera minden kiadványt egyformán kezel.",
       "adjusted_one": "{{count}} módosítva",
       "adjusted_other": "{{count}} módosítva",

@@ -1512,53 +1512,13 @@
     "followInsteadNotificationBody": "A Mera encontrou algo que combina com Histórias seguidas."
   },
   "locations": {
-    "title": "Lugares",
-    "empty": "Adicione os lugares com os quais você se importa",
-    "add": "Adicionar um lugar",
-    "addFirst": "Adicionar um lugar",
-    "addTitle": "Adicionar um lugar",
-    "addManualTitle": "Adicionar manualmente",
-    "searchPlaceholder": "Buscar uma cidade",
-    "searchCountries": "Buscar países",
-    "noMatches": "Nenhum lugar correspondente encontrado",
-    "searchUnavailable": "A busca está indisponível no momento. Tente novamente em instantes.",
-    "addManuallyCta": "Não encontrou? Adicionar manualmente",
-    "cityLabel": "Cidade",
-    "cityPlaceholder": "Digite o nome de uma cidade",
-    "countryLabel": "País",
-    "selectCountry": "Selecione um país",
-    "roleLabel": "O que este lugar representa para você?",
-    "weightLabel": "Quanto ele deve moldar seu feed?",
-    "change": "Alterar",
-    "saveCta": "Salvar lugar",
-    "until": "Até {{date}}",
-    "roles": {
-      "home": "Casa",
-      "travel": "Viagem",
-      "family": "Família",
-      "partnerFamily": "Família do parceiro",
-      "interest": "Interesse",
-      "work": "Trabalho"
-    },
     "weight": {
       "low": "Baixo",
       "medium": "Médio",
       "high": "Alto"
     },
-    "toastUpdatedTitle": "Lugar existente atualizado",
-    "toastUpdatedBody": "Esse lugar já estava salvo. Nós o atualizamos.",
     "saveFailedTitle": "Não foi possível salvar o lugar",
-    "saveFailedBody": "Tente novamente.",
-    "deleteConfirmTitle": "Remover este lugar?",
-    "deleteConfirmBody": "Ele não moldará mais seu feed nem aparecerá em Mundo.",
-    "deleteFailedTitle": "Não foi possível remover o lugar",
-    "deleteFailedBody": "Tente novamente.",
-    "footnote": "Quanto de notícia local cada lugar traz. Remova ou renomeie um lugar pelo menu •••.",
-    "intro": "Os lugares vêm dos seus fatos. Adicione um aqui ou conte à Mera como um lugar se relaciona com você.",
-    "menuA11y": "Opções para {{place}}",
-    "relabel": "Renomear",
-    "remove": "Remover",
-    "useForWeather": "Usar para o clima"
+    "saveFailedBody": "Tente novamente."
   },
   "notInterested": {
     "kinds": {
@@ -3093,12 +3053,9 @@
   "you": {
     "profile": {
       "facts": "Fatos",
-      "places": "Lugares",
       "sources": "Publicações",
       "viewAll": "Ver todos os {{count}}",
       "factsEmpty": "Nada ainda. Conte à Mera sobre a sua vida e isso aparece aqui.",
-      "placesEmpty": "Nenhum lugar ainda",
-      "addCity": "Adicionar uma cidade",
       "sourcesEmpty": "Nenhuma ajustada. A Mera trata todas as publicações do mesmo jeito.",
       "adjusted_one": "{{count}} ajustado",
       "adjusted_other": "{{count}} ajustados",

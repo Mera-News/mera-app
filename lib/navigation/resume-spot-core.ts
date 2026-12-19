@@ -60,7 +60,6 @@ export const TAB_ROUTES: Readonly<Record<TabId, Readonly<Record<string, ParamSch
     fact: { required: ['factId'], optional: ['statement'] },
     facts: NO_PARAMS,
     sources: NO_PARAMS,
-    locations: NO_PARAMS,
     activity: NO_PARAMS,
   },
   stories: {},

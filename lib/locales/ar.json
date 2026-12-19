@@ -1657,53 +1657,13 @@
     "followInsteadNotificationBody": "وجد ميرا شيئًا يناسب القصص المتابَعة."
   },
   "locations": {
-    "title": "الأماكن",
-    "empty": "أضف الأماكن التي تهمك",
-    "add": "إضافة مكان",
-    "addFirst": "إضافة مكان",
-    "addTitle": "إضافة مكان",
-    "addManualTitle": "إضافة يدويًا",
-    "searchPlaceholder": "ابحث عن مدينة",
-    "searchCountries": "ابحث عن دول",
-    "noMatches": "لم يتم العثور على أماكن مطابقة",
-    "searchUnavailable": "البحث غير متاح حاليًا. يرجى المحاولة مرة أخرى بعد قليل.",
-    "addManuallyCta": "لم تجده؟ أضفه يدويًا",
-    "cityLabel": "المدينة",
-    "cityPlaceholder": "أدخل اسم المدينة",
-    "countryLabel": "الدولة",
-    "selectCountry": "اختر دولة",
-    "roleLabel": "ما علاقتك بهذا المكان؟",
-    "weightLabel": "إلى أي مدى يجب أن يُشكّل موجزك؟",
-    "change": "تغيير",
-    "saveCta": "حفظ المكان",
-    "until": "حتى {{date}}",
-    "roles": {
-      "home": "المنزل",
-      "travel": "سفر",
-      "family": "العائلة",
-      "partnerFamily": "عائلة الشريك",
-      "interest": "اهتمام",
-      "work": "العمل"
-    },
     "weight": {
       "low": "منخفض",
       "medium": "متوسط",
       "high": "مرتفع"
     },
-    "toastUpdatedTitle": "تم تحديث المكان الحالي",
-    "toastUpdatedBody": "كان هذا المكان محفوظًا بالفعل. قمنا بتحديثه.",
     "saveFailedTitle": "تعذّر حفظ المكان",
-    "saveFailedBody": "يرجى المحاولة مرة أخرى.",
-    "deleteConfirmTitle": "إزالة هذا المكان؟",
-    "deleteConfirmBody": "لن يُشكّل موجزك بعد الآن ولن يظهر في العالم.",
-    "deleteFailedTitle": "تعذّر إزالة المكان",
-    "deleteFailedBody": "يرجى المحاولة مرة أخرى.",
-    "footnote": "مقدار الأخبار المحلية التي يجلبها كل مكان. أزل مكانًا أو غيّر اسمه من قائمة ••• الخاصة به.",
-    "intro": "تأتي الأماكن من حقائقك. أضف مكانًا هنا، أو أخبر ميرا بعلاقتك به.",
-    "menuA11y": "خيارات {{place}}",
-    "relabel": "تغيير الاسم",
-    "remove": "إزالة",
-    "useForWeather": "استخدمه للطقس"
+    "saveFailedBody": "يرجى المحاولة مرة أخرى."
   },
   "notInterested": {
     "kinds": {
@@ -3354,12 +3314,9 @@
   "you": {
     "profile": {
       "facts": "الحقائق",
-      "places": "الأماكن",
       "sources": "المنشورات",
       "viewAll": "عرض الكل ({{count}})",
       "factsEmpty": "لا شيء بعد. أخبر ميرا عن حياتك وسيظهر هنا.",
-      "placesEmpty": "لا توجد أماكن بعد",
-      "addCity": "أضف مدينة",
       "sourcesEmpty": "لم يتم تعديل أي شيء. ميرا تتعامل مع كل المنشورات بالطريقة نفسها.",
       "adjusted_zero": "لا توجد تعديلات",
       "adjusted_one": "تعديل واحد",

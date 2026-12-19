@@ -1735,53 +1735,13 @@
     }
   },
   "locations": {
-    "title": "Steder",
-    "empty": "Tilføj de steder, du holder af",
-    "add": "Tilføj et sted",
-    "addFirst": "Tilføj et sted",
-    "addTitle": "Tilføj et sted",
-    "addManualTitle": "Tilføj manuelt",
-    "searchPlaceholder": "Søg efter en by",
-    "searchCountries": "Søg efter lande",
-    "noMatches": "Ingen matchende steder fundet",
-    "searchUnavailable": "Søgningen er ikke tilgængelig lige nu. Prøv igen om lidt.",
-    "addManuallyCta": "Kan du ikke finde det? Tilføj manuelt",
-    "cityLabel": "By",
-    "cityPlaceholder": "Skriv navnet på en by",
-    "countryLabel": "Land",
-    "selectCountry": "Vælg et land",
-    "roleLabel": "Hvad betyder dette sted for dig?",
-    "weightLabel": "Hvor meget skal det præge dit feed?",
-    "change": "Skift",
-    "saveCta": "Gem sted",
-    "until": "Indtil {{date}}",
-    "roles": {
-      "home": "Hjem",
-      "travel": "Rejser",
-      "family": "Familie",
-      "partnerFamily": "Partnerens familie",
-      "interest": "Interesse",
-      "work": "Arbejde"
-    },
     "weight": {
       "low": "Lav",
       "medium": "Middel",
       "high": "Høj"
     },
-    "toastUpdatedTitle": "Eksisterende sted opdateret",
-    "toastUpdatedBody": "Stedet var allerede gemt, så vi opdaterede det.",
     "saveFailedTitle": "Kunne ikke gemme stedet",
-    "saveFailedBody": "Prøv igen.",
-    "deleteConfirmTitle": "Fjern dette sted?",
-    "deleteConfirmBody": "Det påvirker ikke længere dit feed, og det vises ikke i Verden.",
-    "deleteFailedTitle": "Kunne ikke fjerne stedet",
-    "deleteFailedBody": "Prøv igen.",
-    "footnote": "Hvor meget lokalt nyhedsstof hvert sted giver. Fjern eller omdøb et sted via menuen •••.",
-    "intro": "Steder kommer fra dine fakta. Tilføj et her, eller fortæl Mera, hvordan et sted hænger sammen med dig.",
-    "menuA11y": "Valg for {{place}}",
-    "relabel": "Omdøb",
-    "remove": "Fjern",
-    "useForWeather": "Brug til vejret"
+    "saveFailedBody": "Prøv igen."
   },
   "notInterested": {
     "kinds": {
@@ -3084,12 +3044,9 @@
   "you": {
     "profile": {
       "facts": "Fakta",
-      "places": "Steder",
       "sources": "Medier",
       "viewAll": "Se alle {{count}}",
       "factsEmpty": "Intet endnu. Fortæl Mera om dit liv, så vises det her.",
-      "placesEmpty": "Ingen steder endnu",
-      "addCity": "Tilføj en by",
       "sourcesEmpty": "Ingen justeret. Mera behandler alle medier ens.",
       "adjusted_one": "{{count}} justeret",
       "adjusted_other": "{{count}} justeret",

@@ -283,7 +283,7 @@ export async function seedDevice(): Promise<SeededDevice> {
     { factId: f1.id, text: 'Grand Prix', weight: 0.6 },
     { factId: f2.id, text: 'Berlin', weight: 0.7 },
   ]);
-  const place = await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'home', weight: 0.9 });
+  const place = await upsertLocation({ city: 'Berlin', countryCode: 'DE', role: 'home' });
   await upsertPreference({ publicationName: 'Der Spiegel', sourceCountryCode: 'DE', weight: 0.8 });
 
   const saved = await landSuggestion('art-saved');

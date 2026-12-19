@@ -1690,53 +1690,13 @@
     }
   },
   "locations": {
-    "title": "Tempat",
-    "empty": "Tambah tempat yang anda ambil berat",
-    "add": "Tambah tempat",
-    "addFirst": "Tambah tempat",
-    "addTitle": "Tambah tempat",
-    "addManualTitle": "Tambah secara manual",
-    "searchPlaceholder": "Cari bandar",
-    "searchCountries": "Cari negara",
-    "noMatches": "Tiada tempat yang sepadan dijumpai",
-    "searchUnavailable": "Carian tidak tersedia sekarang: cuba lagi sebentar.",
-    "addManuallyCta": "Tak jumpa? Tambah secara manual",
-    "cityLabel": "Bandar",
-    "cityPlaceholder": "Masukkan nama bandar",
-    "countryLabel": "Negara",
-    "selectCountry": "Pilih negara",
-    "roleLabel": "Tempat ini bagi anda ialah apa?",
-    "weightLabel": "Sejauh mana ia patut membentuk suapan anda?",
-    "change": "Tukar",
-    "saveCta": "Simpan tempat",
-    "until": "Sehingga {{date}}",
-    "roles": {
-      "home": "Rumah",
-      "travel": "Perjalanan",
-      "family": "Keluarga",
-      "partnerFamily": "Keluarga pasangan",
-      "interest": "Minat",
-      "work": "Kerja"
-    },
     "weight": {
       "low": "Rendah",
       "medium": "Sederhana",
       "high": "Tinggi"
     },
-    "toastUpdatedTitle": "Tempat sedia ada dikemas kini",
-    "toastUpdatedBody": "Tempat itu sudah disimpan, jadi kami telah mengemas kininya.",
     "saveFailedTitle": "Tidak dapat menyimpan tempat",
-    "saveFailedBody": "Sila cuba lagi.",
-    "deleteConfirmTitle": "Alih keluar tempat ini?",
-    "deleteConfirmBody": "Tempat ini tidak lagi akan membentuk suapan anda atau muncul dalam Dunia.",
-    "deleteFailedTitle": "Tidak dapat mengalih keluar tempat",
-    "deleteFailedBody": "Sila cuba lagi.",
-    "footnote": "Berapa banyak berita tempatan yang dibawa oleh setiap tempat. Alih keluar atau namakan semula tempat dari menu •••.",
-    "intro": "Tempat datang daripada fakta anda. Tambah satu di sini, atau beritahu Mera bagaimana sesuatu tempat berkaitan dengan anda.",
-    "menuA11y": "Pilihan untuk {{place}}",
-    "relabel": "Namakan semula",
-    "remove": "Alih keluar",
-    "useForWeather": "Guna untuk cuaca"
+    "saveFailedBody": "Sila cuba lagi."
   },
   "notInterested": {
     "kinds": {
@@ -3014,12 +2974,9 @@
   "you": {
     "profile": {
       "facts": "Fakta",
-      "places": "Tempat",
       "sources": "Penerbitan",
       "viewAll": "Lihat semua {{count}}",
       "factsEmpty": "Belum ada apa-apa. Beritahu Mera tentang kehidupan anda dan ia akan dipaparkan di sini.",
-      "placesEmpty": "Belum ada tempat",
-      "addCity": "Tambah bandar",
       "sourcesEmpty": "Tiada yang diselaraskan. Mera melayan setiap penerbitan dengan cara yang sama.",
       "adjusted_other": "{{count}} diselaraskan",
       "changes": "Perubahan pada profil anda",

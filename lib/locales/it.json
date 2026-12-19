@@ -1512,53 +1512,13 @@
     "followInsteadNotificationBody": "Mera ha trovato qualcosa adatto alle Storie seguite."
   },
   "locations": {
-    "title": "Luoghi",
-    "empty": "Aggiungi i luoghi che ti interessano",
-    "add": "Aggiungi un luogo",
-    "addFirst": "Aggiungi un luogo",
-    "addTitle": "Aggiungi un luogo",
-    "addManualTitle": "Aggiungi manualmente",
-    "searchPlaceholder": "Cerca una città",
-    "searchCountries": "Cerca paesi",
-    "noMatches": "Nessun luogo corrispondente trovato",
-    "searchUnavailable": "La ricerca non è al momento disponibile. Riprova tra poco.",
-    "addManuallyCta": "Non lo trovi? Aggiungi manualmente",
-    "cityLabel": "Città",
-    "cityPlaceholder": "Inserisci il nome di una città",
-    "countryLabel": "Paese",
-    "selectCountry": "Seleziona un paese",
-    "roleLabel": "Cos'è questo luogo per te?",
-    "weightLabel": "Quanto dovrebbe influire sul tuo feed?",
-    "change": "Cambia",
-    "saveCta": "Salva luogo",
-    "until": "Fino al {{date}}",
-    "roles": {
-      "home": "Casa",
-      "travel": "Viaggio",
-      "family": "Famiglia",
-      "partnerFamily": "Famiglia del partner",
-      "interest": "Interesse",
-      "work": "Lavoro"
-    },
     "weight": {
       "low": "Bassa",
       "medium": "Media",
       "high": "Alta"
     },
-    "toastUpdatedTitle": "Luogo esistente aggiornato",
-    "toastUpdatedBody": "Quel luogo era già salvato. Lo abbiamo aggiornato.",
     "saveFailedTitle": "Impossibile salvare il luogo",
-    "saveFailedBody": "Per favore riprova.",
-    "deleteConfirmTitle": "Rimuovere questo luogo?",
-    "deleteConfirmBody": "Non modellerà più il tuo feed né apparirà in Mondo.",
-    "deleteFailedTitle": "Impossibile rimuovere il luogo",
-    "deleteFailedBody": "Per favore riprova.",
-    "footnote": "Quanto notizie locali porta ogni luogo. Rimuovi o rinomina un luogo dal suo menu •••.",
-    "intro": "I luoghi arrivano dai tuoi fatti. Aggiungine uno qui, oppure dì a Mera come un luogo ti riguarda.",
-    "menuA11y": "Opzioni per {{place}}",
-    "relabel": "Rinomina",
-    "remove": "Rimuovi",
-    "useForWeather": "Usa per il meteo"
+    "saveFailedBody": "Per favore riprova."
   },
   "notInterested": {
     "kinds": {
@@ -3093,12 +3053,9 @@
   "you": {
     "profile": {
       "facts": "Fatti",
-      "places": "Luoghi",
       "sources": "Testate",
       "viewAll": "Vedi tutti i {{count}}",
       "factsEmpty": "Ancora niente. Racconta a Mera della tua vita e apparirà qui.",
-      "placesEmpty": "Ancora nessun luogo",
-      "addCity": "Aggiungi una città",
       "sourcesEmpty": "Nessuna modificata. Mera tratta tutte le testate allo stesso modo.",
       "adjusted_one": "{{count}} modificato",
       "adjusted_other": "{{count}} modificati",
