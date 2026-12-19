@@ -37,6 +37,8 @@ import { PERFORMANCE_OVERRIDE_KEY } from '@/lib/performance/performance-mode';
 import { THEME_STORAGE_KEY } from '@/lib/theme/theme-store';
 import { OnboardingStage, ProcessingMode } from '@/lib/generated/graphql-types';
 import { secureStoreDump, signInFixtureAccount } from '@/test/helpers';
+import { gql } from '@apollo/client';
+import apolloClient from '@/lib/apollo-client';
 import { flush, resetHydrationMemory } from './support';
 
 // expo-constants (integration mock) has slug 'exampleapp', which prefixes the keychain keys.
@@ -134,6 +136,17 @@ describe('clearAllStores: Zustand stores', () => {
 });
 
 describe('clearAllStores: module mirrors', () => {
+
+  it('empties the Apollo cache, so the next account reads no cached query result', async () => {
+    const query = gql`query CachedMe { me { id } }`;
+    apolloClient.writeQuery({ query, data: { me: { __typename: 'User', id: 'old-user' } } });
+    expect(apolloClient.readQuery({ query })).not.toBeNull();
+
+    await clearAllStores();
+
+    expect(apolloClient.readQuery({ query })).toBeNull();
+    expect(apolloClient.cache.extract()).toEqual({});
+  });
 
   it('forgets page orders and their memoised load, so a later load reads the database again', async () => {
     await setSetting('nav_order_world', JSON.stringify(['country:DE', 'world']));

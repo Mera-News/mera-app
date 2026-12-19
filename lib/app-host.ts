@@ -97,6 +97,14 @@ async function resetAppState(): Promise<void> {
   require('@/components/custom/nav/navigate-to-page').resetPendingPage();
   require('@/components/custom/mera-button/corner').resetMeraButtonCorner();
   require('@/components/custom/feed/feed-view-prefs').resetFeedViewPrefs();
+  // The previous account's cached query results. clearStore, not resetStore: resetStore refetches
+  // every active query, which would fire the outgoing screens' queries mid-logout with no session.
+  // A failure must not skip the tier clear below.
+  await require('@/lib/apollo-client')
+    .default.clearStore()
+    .catch((error: unknown) =>
+      require('@/lib/logger').default.captureException(error, { tags: { module: 'app-host', step: 'apollo-clear' } }),
+    );
   // LAST, and deliberately so: the device's memory of its last resolved subscription tier. Without
   // it, user B on user A's device inherits A's tier and walks past the pre-onboarding entitlement
   // gate as a subscriber. The tier is written by a fire-and-forget `recordResolvedTier()` that reads
