@@ -1706,9 +1706,10 @@
       "deleteTopicBody": "Mera przestaje go używać przy tym fakcie i nie będzie go więcej podpowiadać. Można go przywrócić z Pokazuj mniej.",
       "feedLevel": "Poziom kanału",
       "topicsAuto": "Mera zarządza tematami",
-      "feedLevelAll": "Strumień pokazuje wszystkie wiadomości dla tego faktu",
-      "feedLevelMedium": "Strumień ukrywa wiadomości o poziomie „Niska” dla tego faktu",
-      "feedLevelHigh": "Strumień pokazuje tylko wiadomości o poziomie „Wysoka” dla tego faktu"
+      "feedLevelAll": "Wszystkie sugestie o każdym priorytecie",
+      "feedLevelMedium": "Sugestie o średnim i wysokim priorytecie",
+      "feedLevelHigh": "Tylko sugestie o wysokim priorytecie",
+      "showMe": "Pokaż mi"
     }
   },
   "optimisationPlan": {

@@ -193,7 +193,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
         [knownIds, topicStories, colors, t, openSuggestion, markOpenedByLink, openedIds, askDeleteTopic],
     );
 
-    // The level is a filter: say what it keeps out of the Feed, not just its name.
+    // The level is a filter: say which suggestions it shows, not just its name.
     const feedLevelLine = t(FEED_LEVEL_LINE[feedLevel]);
 
     const header = (
@@ -207,7 +207,8 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
             {fact ? <FactPlacesRow factId={factId} fact={fact} /> : null}
             <Group>
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}>
-                    <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{feedLevelLine}</Text>
+                    <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{t('facts.page.showMe')}</Text>
+                    <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{feedLevelLine}</Text>
                     <StepSlider
                         testID="fact-feed-level"
                         value={FEED_LEVELS.indexOf(feedLevel)}
@@ -219,7 +220,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                         lowLabel={t('locations.weight.low')}
                         midLabel={t('locations.weight.medium')}
                         highLabel={t('locations.weight.high')}
-                        accessibilityLabel={feedLevelLine}
+                        accessibilityLabel={`${t('facts.page.showMe')}, ${feedLevelLine}`}
                     />
                 </View>
                 {fact ? (

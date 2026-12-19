@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av.",
       "feedLevel": "Flödesnivå",
       "topicsAuto": "Mera hanterar ämnen",
-      "feedLevelAll": "Ditt Flöde visar alla nyheter om detta faktum",
-      "feedLevelMedium": "Ditt Flöde döljer nyheter med nivån \"Låg\" för detta faktum",
-      "feedLevelHigh": "Ditt Flöde visar bara nyheter med nivån \"Hög\" för detta faktum"
+      "feedLevelAll": "Alla förslag",
+      "feedLevelMedium": "Medel- och högprioriterade förslag",
+      "feedLevelHigh": "Endast högprioriterade förslag",
+      "showMe": "Visa mig"
     }
   },
   "optimisationPlan": {

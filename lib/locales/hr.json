@@ -1892,9 +1892,10 @@
       "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o.",
       "feedLevel": "Razina feeda",
       "topicsAuto": "Mera upravlja temama",
-      "feedLevelAll": "Tvoj Feed prikazuje sve vijesti za ovu činjenicu",
-      "feedLevelMedium": "Tvoj Feed skriva vijesti razine 'Nisko' za ovu činjenicu",
-      "feedLevelHigh": "Tvoj Feed prikazuje samo vijesti razine 'Visoko' za ovu činjenicu"
+      "feedLevelAll": "Svi prijedlozi prioriteta",
+      "feedLevelMedium": "Prijedlozi srednjeg i visokog prioriteta",
+      "feedLevelHigh": "Samo prijedlozi visokog prioriteta",
+      "showMe": "Prikaži mi"
     }
   },
   "optimisationPlan": {

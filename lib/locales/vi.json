@@ -1595,9 +1595,10 @@
       "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về.",
       "feedLevel": "Cấp độ nguồn tin",
       "topicsAuto": "Mera quản lý các chủ đề",
-      "feedLevelAll": "Bảng tin hiển thị mọi tin tức về dữ kiện này",
-      "feedLevelMedium": "Bảng tin ẩn tin tức ở mức \"Thấp\" về dữ kiện này",
-      "feedLevelHigh": "Bảng tin chỉ hiển thị tin tức ở mức \"Cao\" về dữ kiện này"
+      "feedLevelAll": "Tất cả gợi ý ưu tiên",
+      "feedLevelMedium": "Gợi ý ưu tiên trung bình và cao",
+      "feedLevelHigh": "Chỉ gợi ý ưu tiên cao",
+      "showMe": "Hiển thị"
     }
   },
   "optimisationPlan": {

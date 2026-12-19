@@ -1616,9 +1616,10 @@
       "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van.",
       "feedLevel": "Feedniveau",
       "topicsAuto": "Mera beheert onderwerpen",
-      "feedLevelAll": "Je Feed toont al het nieuws over dit feit",
-      "feedLevelMedium": "Je Feed verbergt nieuws met 'Laag' voor dit feit",
-      "feedLevelHigh": "Je Feed toont voor dit feit alleen nieuws met 'Hoog'"
+      "feedLevelAll": "Alle prioriteitssuggesties",
+      "feedLevelMedium": "Suggesties met gemiddelde en hoge prioriteit",
+      "feedLevelHigh": "Alleen suggesties met hoge prioriteit",
+      "showMe": "Toon"
     }
   },
   "optimisationPlan": {

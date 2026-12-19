@@ -1892,9 +1892,10 @@
       "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de.",
       "feedLevel": "Nivel do feed",
       "topicsAuto": "Mera xestiona os temas",
-      "feedLevelAll": "O teu Feed mostra todas as noticias deste dato",
-      "feedLevelMedium": "O teu Feed oculta as noticias de nivel «Baixo» deste dato",
-      "feedLevelHigh": "O teu Feed mostra só as noticias de nivel «Alto» deste dato"
+      "feedLevelAll": "Todas as suxestións de prioridade",
+      "feedLevelMedium": "Suxestións de prioridade media e alta",
+      "feedLevelHigh": "Só suxestións de prioridade alta",
+      "showMe": "Mostrarme"
     }
   },
   "optimisationPlan": {

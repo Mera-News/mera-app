@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van.",
       "feedLevel": "Voerlvlak",
       "topicsAuto": "Mera bestuur onderwerpe",
-      "feedLevelAll": "Jou Voer wys alle nuus vir hierdie feit",
-      "feedLevelMedium": "Jou Voer verberg \"Laag\"-nuus vir hierdie feit",
-      "feedLevelHigh": "Jou Voer wys net \"Hoog\"-nuus vir hierdie feit"
+      "feedLevelAll": "Alle prioriteitvoorstelle",
+      "feedLevelMedium": "Medium en hoë prioriteitvoorstelle",
+      "feedLevelHigh": "Slegs hoë prioriteitvoorstelle",
+      "showMe": "Wys my"
     }
   },
   "optimisationPlan": {

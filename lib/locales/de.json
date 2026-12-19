@@ -1616,9 +1616,10 @@
       "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen.",
       "feedLevel": "Feed-Ebene",
       "topicsAuto": "Mera verwaltet die Themen",
-      "feedLevelAll": "Nachrichten zeigt dir für diesen Fakt alle Meldungen",
-      "feedLevelMedium": "Nachrichten blendet für diesen Fakt Meldungen mit \"Niedrig\" aus",
-      "feedLevelHigh": "Nachrichten zeigt für diesen Fakt nur Meldungen mit \"Hoch\""
+      "feedLevelAll": "Alle Vorschläge mit Priorität",
+      "feedLevelMedium": "Vorschläge mit mittlerer und hoher Priorität",
+      "feedLevelHigh": "Nur Vorschläge mit hoher Priorität",
+      "showMe": "Zeigen"
     }
   },
   "optimisationPlan": {

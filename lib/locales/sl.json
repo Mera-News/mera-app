@@ -1939,9 +1939,10 @@
       "deleteTopicBody": "Mera je ne bo več uporabljala za to dejstvo in je ne bo več predlagala. Vrnete jo lahko prek Prikaži manj o.",
       "feedLevel": "Raven v viru",
       "topicsAuto": "Mera upravlja teme",
-      "feedLevelAll": "Vaš Vir za to dejstvo prikazuje vse novice",
-      "feedLevelMedium": "Vaš Vir za to dejstvo skriva novice z oznako 'Nizko'",
-      "feedLevelHigh": "Vaš Vir za to dejstvo prikazuje samo novice z oznako 'Visoko'"
+      "feedLevelAll": "Vsi predlogi s prioriteto",
+      "feedLevelMedium": "Predlogi s srednjo in visoko prioriteto",
+      "feedLevelHigh": "Samo predlogi z visoko prioriteto",
+      "showMe": "Pokaži mi"
     }
   },
   "optimisationPlan": {

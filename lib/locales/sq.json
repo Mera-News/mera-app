@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "Mera pushon ta përdorë për këtë fakt dhe nuk do ta sugjerojë përsëri. Mund ta kthesh nga Shfaq më pak nga.",
       "feedLevel": "Niveli i feed-it",
       "topicsAuto": "Mera menaxhon temat",
-      "feedLevelAll": "Lajme shfaq të gjitha lajmet për këtë fakt",
-      "feedLevelMedium": "Lajme fsheh lajmet me nivel \"E ulët\" për këtë fakt",
-      "feedLevelHigh": "Lajme shfaq vetëm lajmet me nivel \"E lartë\" për këtë fakt"
+      "feedLevelAll": "Të gjitha sugjerimet me prioritet",
+      "feedLevelMedium": "Sugjerimet me prioritet mesatar dhe të lartë",
+      "feedLevelHigh": "Vetëm sugjerimet me prioritet të lartë",
+      "showMe": "Shfaq"
     }
   },
   "optimisationPlan": {

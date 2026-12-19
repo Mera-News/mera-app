@@ -1849,9 +1849,10 @@
       "deleteTopicBody": "Mera stops using it for this fact and won't suggest it again. You can bring it back from Show less of.",
       "feedLevel": "Feed level",
       "topicsAuto": "Mera manages topics",
-      "feedLevelAll": "Your Feed shows all news for this fact",
-      "feedLevelMedium": "Your Feed hides Low news for this fact",
-      "feedLevelHigh": "Your Feed shows only High news for this fact"
+      "feedLevelAll": "All priority suggestions",
+      "feedLevelMedium": "Medium & high priority suggestions",
+      "feedLevelHigh": "High priority suggestions only",
+      "showMe": "Show me"
     }
   },
   "optimisationPlan": {

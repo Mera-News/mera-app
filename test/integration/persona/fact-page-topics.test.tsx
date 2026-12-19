@@ -153,19 +153,19 @@ describe('Feed level', () => {
         const view = await open();
         const slider = view.getByTestId('fact-feed-level');
         expect(slider.props.accessibilityValue).toEqual({ text: 'Low' });
-        expect(view.getByText("Your Feed shows all news for this fact")).toBeTruthy();
+        expect(view.getByText("All priority suggestions")).toBeTruthy();
         await act(async () => { fireEvent(slider, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } }); });
         expect(mockSetLevel).toHaveBeenCalledWith('f1', 'medium');
         expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'Medium' });
-        expect(view.getByText("Your Feed hides Low news for this fact")).toBeTruthy();
-        expect(view.getByTestId('fact-feed-level').props.accessibilityLabel).toBe("Your Feed hides Low news for this fact");
+        expect(view.getByText("Medium & high priority suggestions")).toBeTruthy();
+        expect(view.getByTestId('fact-feed-level').props.accessibilityLabel).toBe("Show me, Medium & high priority suggestions");
     });
 
     it('reads a stored level', async () => {
         mockFact = { ...mockFact, metadata: { topics_empty_since: 1, feed_level: 'high' } };
         const view = await open();
         expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'High' });
-        expect(view.getByText("Your Feed shows only High news for this fact")).toBeTruthy();
+        expect(view.getByText("High priority suggestions only")).toBeTruthy();
     });
 
     it('a refused write puts the slider back on Low', async () => {

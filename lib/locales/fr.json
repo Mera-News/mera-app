@@ -1627,9 +1627,10 @@
       "deleteTopicBody": "Mera arrête de l'utiliser pour ce fait et ne le suggérera plus. Vous pouvez le rétablir depuis « Afficher moins de ».",
       "feedLevel": "Niveau du fil",
       "topicsAuto": "Mera gère les sujets",
-      "feedLevelAll": "Le Fil d'actu affiche toutes les actus pour ce fait",
-      "feedLevelMedium": "Le Fil d'actu masque les actus « Faible » pour ce fait",
-      "feedLevelHigh": "Le Fil d'actu n'affiche que les actus « Élevé » pour ce fait"
+      "feedLevelAll": "Toutes les suggestions prioritaires",
+      "feedLevelMedium": "Suggestions de priorité moyenne et haute",
+      "feedLevelHigh": "Suggestions de haute priorité uniquement",
+      "showMe": "Afficher"
     }
   },
   "optimisationPlan": {

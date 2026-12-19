@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af.",
       "feedLevel": "Stig straums",
       "topicsAuto": "Mera stýrir efnisflokkum",
-      "feedLevelAll": "Straumur sýnir allar fréttir um þessa staðreynd",
-      "feedLevelMedium": "Straumur felur „Lágt“ fréttir um þessa staðreynd",
-      "feedLevelHigh": "Straumur sýnir aðeins „Hátt“ fréttir um þessa staðreynd"
+      "feedLevelAll": "Allar forgangstillögur",
+      "feedLevelMedium": "Miðlungs og hár forgangur",
+      "feedLevelHigh": "Aðeins hár forgangur",
+      "showMe": "Sýna mér"
     }
   },
   "optimisationPlan": {

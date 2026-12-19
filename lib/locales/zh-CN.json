@@ -1593,9 +1593,10 @@
       "deleteTopicBody": "梅拉不会再将此主题用于这条事实，也不会再推荐。你可以在“减少显示”中将其恢复。",
       "feedLevel": "信息流级别",
       "topicsAuto": "梅拉会自动管理主题",
-      "feedLevelAll": "信息流会显示此事实的全部新闻",
-      "feedLevelMedium": "信息流会隐藏此事实的“低”级新闻",
-      "feedLevelHigh": "信息流只显示此事实的“高”级新闻"
+      "feedLevelAll": "所有优先级的推荐",
+      "feedLevelMedium": "中等和高优先级的推荐",
+      "feedLevelHigh": "仅高优先级的推荐",
+      "showMe": "显示"
     }
   },
   "optimisationPlan": {

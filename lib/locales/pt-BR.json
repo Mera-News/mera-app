@@ -1622,9 +1622,10 @@
       "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de.",
       "feedLevel": "Nível do feed",
       "topicsAuto": "A Mera gerencia os tópicos",
-      "feedLevelAll": "Seu Feed mostra todas as notícias sobre este fato",
-      "feedLevelMedium": "Seu Feed oculta as notícias de nível \"Baixo\" sobre este fato",
-      "feedLevelHigh": "Seu Feed mostra apenas as notícias de nível \"Alto\" sobre este fato"
+      "feedLevelAll": "Todas as sugestões de prioridade",
+      "feedLevelMedium": "Sugestões de prioridade média e alta",
+      "feedLevelHigh": "Somente sugestões de prioridade alta",
+      "showMe": "Mostrar"
     }
   },
   "optimisationPlan": {

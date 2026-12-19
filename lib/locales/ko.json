@@ -1593,9 +1593,10 @@
       "deleteTopicBody": "메라는 이 사실에 대해 이 토픽을 더 이상 사용하지 않으며 다시 추천하지도 않습니다. 덜 보기에서 다시 가져올 수 있어요.",
       "feedLevel": "피드 수준",
       "topicsAuto": "메라가 주제를 관리합니다",
-      "feedLevelAll": "피드는 이 사실에 관한 모든 뉴스를 보여줘요",
-      "feedLevelMedium": "피드는 이 사실에 관한 '낮음' 뉴스를 숨겨요",
-      "feedLevelHigh": "피드는 이 사실에 관한 '높음' 뉴스만 보여줘요"
+      "feedLevelAll": "모든 우선순위 추천",
+      "feedLevelMedium": "중간 및 높은 우선순위 추천",
+      "feedLevelHigh": "높은 우선순위 추천만",
+      "showMe": "보여줄 추천"
     }
   },
   "optimisationPlan": {

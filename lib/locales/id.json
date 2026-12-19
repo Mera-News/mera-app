@@ -1593,9 +1593,10 @@
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit.",
       "feedLevel": "Tingkat umpan",
       "topicsAuto": "Mera mengelola topik",
-      "feedLevelAll": "Umpan kamu menampilkan semua berita untuk fakta ini",
-      "feedLevelMedium": "Umpan kamu menyembunyikan berita \"Rendah\" untuk fakta ini",
-      "feedLevelHigh": "Umpan kamu hanya menampilkan berita \"Tinggi\" untuk fakta ini"
+      "feedLevelAll": "Semua saran prioritas",
+      "feedLevelMedium": "Saran prioritas sedang dan tinggi",
+      "feedLevelHigh": "Hanya saran prioritas tinggi",
+      "showMe": "Tampilkan"
     }
   },
   "optimisationPlan": {

@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem.",
       "feedLevel": "Voogu tase",
       "topicsAuto": "Mera haldab teemasid",
-      "feedLevelAll": "Sinu voog näitab selle fakti kohta kõiki uudiseid",
-      "feedLevelMedium": "Sinu voog peidab selle fakti kohta uudised tasemega „Madal“",
-      "feedLevelHigh": "Sinu voog näitab selle fakti kohta ainult uudiseid tasemega „Kõrge“"
+      "feedLevelAll": "Kõik prioriteetsed soovitused",
+      "feedLevelMedium": "Keskmise ja kõrge prioriteediga soovitused",
+      "feedLevelHigh": "Ainult kõrge prioriteediga soovitused",
+      "showMe": "Näita"
     }
   },
   "optimisationPlan": {

@@ -1593,9 +1593,10 @@
       "deleteTopicBody": "メラはこのファクトではこのトピックを使わなくなり、再び提案することもありません。「次を減らす」から元に戻せます。",
       "feedLevel": "フィードのレベル",
       "topicsAuto": "メラがトピックを管理します",
-      "feedLevelAll": "フィードはこのファクトのニュースをすべて表示します",
-      "feedLevelMedium": "フィードはこのファクトの「低」のニュースを非表示にします",
-      "feedLevelHigh": "フィードはこのファクトの「高」のニュースだけを表示します"
+      "feedLevelAll": "すべての優先度の提案",
+      "feedLevelMedium": "中と高の優先度の提案",
+      "feedLevelHigh": "高優先度の提案のみ",
+      "showMe": "表示"
     }
   },
   "optimisationPlan": {

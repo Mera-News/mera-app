@@ -1986,9 +1986,10 @@
       "deleteTopicBody": "Stopfaidh Mera de é a úsáid don fhíric seo agus ní mholfaidh sé arís é. Is féidir leat é a fháil ar ais ó Taispeáin níos lú de.",
       "feedLevel": "Leibhéal an tsrutha",
       "topicsAuto": "Bainistíonn Mera topaicí",
-      "feedLevelAll": "Taispeánann Sruth gach nuacht don fhíric seo",
-      "feedLevelMedium": "Ceilleann Sruth nuacht ‘Íseal’ don fhíric seo",
-      "feedLevelHigh": "Taispeánann Sruth nuacht ‘Ard’ amháin don fhíric seo"
+      "feedLevelAll": "Gach moltaí tosaíochta",
+      "feedLevelMedium": "Moltaí tosaíochta meánach agus ard",
+      "feedLevelHigh": "Moltaí tosaíochta ard amháin",
+      "showMe": "Taispeáin dom"
     }
   },
   "optimisationPlan": {

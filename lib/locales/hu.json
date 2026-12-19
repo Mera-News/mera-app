@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod.",
       "feedLevel": "Hírfolyam szintje",
       "topicsAuto": "A Mera kezeli a témákat",
-      "feedLevelAll": "A Hírfolyam minden hírt mutat ehhez a tényhez",
-      "feedLevelMedium": "A Hírfolyam elrejti az „Alacsony” szintű híreket ehhez a tényhez",
-      "feedLevelHigh": "A Hírfolyam ehhez a tényhez csak a „Magas” szintű híreket mutatja"
+      "feedLevelAll": "Minden prioritású javaslat",
+      "feedLevelMedium": "Közepes és magas prioritású javaslatok",
+      "feedLevelHigh": "Csak magas prioritású javaslatok",
+      "showMe": "Mutasd"
     }
   },
   "optimisationPlan": {

@@ -1593,9 +1593,10 @@
       "deleteTopicBody": "梅拉不會再將此主題用於這項事實，也不會再推薦它。你可以在「減少顯示」中將它恢復。",
       "feedLevel": "資訊流等級",
       "topicsAuto": "梅拉會管理主題",
-      "feedLevelAll": "資訊流會顯示這則事實的所有新聞",
-      "feedLevelMedium": "資訊流會隱藏這則事實的「低」等級新聞",
-      "feedLevelHigh": "資訊流只會顯示這則事實的「高」等級新聞"
+      "feedLevelAll": "所有優先建議",
+      "feedLevelMedium": "中和高優先建議",
+      "feedLevelHigh": "僅高優先建議",
+      "showMe": "顯示"
     }
   },
   "optimisationPlan": {

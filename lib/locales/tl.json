@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "Titigil na ang Mera sa paggamit nito para sa fact na ito at hindi na ito imumungkahi. Maibabalik mo ito mula sa Ipakita nang mas kaunti ang.",
       "feedLevel": "Antas ng feed",
       "topicsAuto": "Pinamamahalaan ng Mera ang mga paksa",
-      "feedLevelAll": "Ipinapakita ng Feed mo ang lahat ng balita para sa katotohanang ito",
-      "feedLevelMedium": "Itinatago ng Feed mo ang mga balitang 'Mababa' para sa katotohanang ito",
-      "feedLevelHigh": "Ipinapakita lang ng Feed mo ang mga balitang 'Mataas' para sa katotohanang ito"
+      "feedLevelAll": "Lahat ng mungkahi",
+      "feedLevelMedium": "Katamtaman at mataas na priyoridad na mungkahi",
+      "feedLevelHigh": "Mataas na priyoridad na mungkahi lang",
+      "showMe": "Ipakita sa akin"
     }
   },
   "optimisationPlan": {

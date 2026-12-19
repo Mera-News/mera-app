@@ -1845,9 +1845,10 @@
       "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de.",
       "feedLevel": "Nivelo de fluo",
       "topicsAuto": "Mera administras temojn",
-      "feedLevelAll": "Via Fluo montras ĉiujn novaĵojn pri ĉi tiu fakto",
-      "feedLevelMedium": "Via Fluo kaŝas novaĵojn kun nivelo 'Malalta' pri ĉi tiu fakto",
-      "feedLevelHigh": "Via Fluo montras nur novaĵojn kun nivelo 'Alta' pri ĉi tiu fakto"
+      "feedLevelAll": "Ĉiuj prioritataj sugestoj",
+      "feedLevelMedium": "Mezprioritataj kaj altprioritataj sugestoj",
+      "feedLevelHigh": "Nur altprioritataj sugestoj",
+      "showMe": "Montru al mi"
     }
   },
   "optimisationPlan": {
