@@ -22,6 +22,7 @@ import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 import { trackStoryWithProposal } from '@/lib/tracking/track-actions';
 
+import SheetAlreadyFollowing from './SheetAlreadyFollowing';
 import SheetFollowed from './SheetFollowed';
 
 type Row = { image: string | null; titleOriginal?: string };
@@ -86,21 +87,24 @@ export default function FollowArticleSheet({
             setSaving(false);
         }
     };
-    // Cancel: one step back, so the follow just made goes too.
+    // Cancel: one step back, so the follow just made goes too (a story followed before stays).
     const cancel = async () => {
         if (!followed) return;
-        await unfollowOnboardingStory(followed.search).catch((error: unknown) =>
+        if (followed.created) await unfollowOnboardingStory(followed.search).catch((error: unknown) =>
             logger.warn('[sheets] cancelled article follow not removed', { error: String(error) }),
         );
         setFetched(false);
         setFollowed(null);
     };
     useContinue(
-        followed && fetched
+        followed && (fetched || !followed.created)
             ? { enabled: true, onPress: onDone, onCancel: () => void cancel(), keepForSearch: followed.created ? followed.search : undefined }
             : null,
     );
 
+    if (followed && !followed.created) {
+        return <SheetAlreadyFollowing search={followed.search} subject={subject} testID="sheet-follow-article-already" />;
+    }
     if (followed) {
         return <SheetFollowed label={followed.label} search={followed.search} testID="sheet-follow-article-followed" onFetched={setFetched} />;
     }

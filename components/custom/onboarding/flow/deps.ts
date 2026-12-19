@@ -6,7 +6,11 @@
 import { useEffect, useState } from 'react';
 
 import { observeFacts } from '@/lib/database/services/fact-service';
-import { getTrackedStoryById, observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
+import {
+    findActiveTrackedId,
+    getTrackedStoryById,
+    observeActive as observeActiveStories,
+} from '@/lib/database/services/tracked-story-service';
 import { DEFAULT_KEEP_FOR, readKeepFor, type StoryKeepFor } from '@/lib/tracking/story-keep';
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
@@ -35,6 +39,20 @@ export { STORY_KEEP_FOR_VALUES, type StoryKeepFor } from '@/lib/tracking/story-k
 export async function readStoryKeepFor(id: string): Promise<StoryKeepFor> {
     const row = await getTrackedStoryById(id);
     return row ? readKeepFor(row.keepFor) : DEFAULT_KEEP_FOR;
+}
+
+/** The followed story a follow answered 'already' for, by its search text, or by the article's story for a follow
+ *  made from an article; null when none is active. Its name is the one the Stories list shows first. */
+export async function findAlreadyFollowed(
+    searchText: string,
+    subject?: { articleId: string; stableClusterId?: string | null },
+): Promise<{ id: string; name: string } | null> {
+    const id =
+        (await findActiveTrackedId({ searchText })) ??
+        // The article follow's own duplicate check (trackStoryWithProposal), so the same story is found.
+        (subject ? await findActiveTrackedId({ articleId: subject.articleId, stableClusterId: subject.stableClusterId ?? null, searchText }) : null);
+    const row = id ? await getTrackedStoryById(id) : null;
+    return row ? { id: row.id, name: row.fallbackTitle || row.topicText || row.llmHeadline || '' } : null;
 }
 
 export interface StoredFollow {

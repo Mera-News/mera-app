@@ -15,6 +15,7 @@ import logger from '@/lib/logger';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
+import SheetAlreadyFollowing from './SheetAlreadyFollowing';
 import SheetFollowed from './SheetFollowed';
 import { closeAppSheet, closeAppSheetThen, setAppSheetDismiss } from './sheet-store';
 
@@ -79,7 +80,7 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
         return () => setAppSheetDismiss(null);
     }, [cancel]);
     useContinue(
-        state !== 'saving' && fetched
+        state === 'already' || (state === 'followed' && fetched)
             ? { enabled: true, onPress: done, onCancel: cancel, cancelCloses: true, keepForSearch: state === 'followed' ? label : undefined }
             : null,
     );
@@ -93,6 +94,8 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
             </View>
         );
     }
+    // Already followed: no news here, the reader is pointed to the story that has it.
+    if (state === 'already') return <SheetAlreadyFollowing search={label} testID="sheet-follow-trending-already" />;
     return <SheetFollowed label={label} search={label} testID="sheet-follow-trending-followed" onFetched={setFetched} />;
 }
 

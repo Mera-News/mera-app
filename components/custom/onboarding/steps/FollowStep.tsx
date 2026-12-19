@@ -18,6 +18,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import SheetAlreadyFollowing from '@/components/custom/sheets/SheetAlreadyFollowing';
 import SheetFollowed from '@/components/custom/sheets/SheetFollowed';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
@@ -150,10 +151,10 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   };
   // Hidden, not greyed, until the pick's news is on screen (owner).
   const ready = stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving && newsSettled;
-  // The sheet's Cancel: one step back, so the follow just made goes too.
+  // The sheet's Cancel: one step back, so the follow just made goes too (a story followed before stays).
   const cancel = async () => {
     if (!chosen) return;
-    await unfollowOnboardingStory(chosen.search).catch((error: unknown) =>
+    if (outcome === 'followed') await unfollowOnboardingStory(chosen.search).catch((error: unknown) =>
       logger.warn('[sheets] cancelled follow not removed', { error: String(error) }),
     );
     setChosen(null);
@@ -204,6 +205,9 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
       testID: `onboarding-follow-hot-${i}`,
     }));
 
+  if (inSheet && stage === 'picked' && chosen && !saving && outcome === 'already') {
+    return <SheetAlreadyFollowing search={chosen.search} testID="sheet-follow-already" />;
+  }
   if (inSheet && stage === 'picked' && chosen && !saving) {
     return <SheetFollowed label={chosen.label} search={chosen.search} testID="sheet-follow-followed" />;
   }

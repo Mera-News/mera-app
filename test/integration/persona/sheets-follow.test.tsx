@@ -7,6 +7,7 @@
 // (one step back) unfollows and brings the rows back. "Something else?" on the article sheet opens the free-text
 // follow; ••• on a followed story offers "Follow another angle".
 import React from 'react';
+import { router } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react-native';
 
@@ -474,5 +475,65 @@ describe('Keep articles for', () => {
         await waitFor(() => expect(error).toHaveBeenCalledTimes(1));
         expect(screen.getByTestId('sheet-follow-trending-keep-for-control-2d').props.accessibilityState).toMatchObject({ checked: true });
         error.mockRestore();
+    });
+});
+
+describe('A follow that matches a story already followed', () => {
+    /** "Already following in <story>" with the story as a link, the line under it, and no keep choice. */
+    async function expectAlready(sheet: string, storyId: string, name: string) {
+        const link = await screen.findByTestId(`${sheet}-already-story`);
+        expect(link.props.accessibilityRole).toBe('link');
+        expect(link.props.children).toBe(name);
+        expect(screen.getByText("You'll get these stories there, or follow another angle.")).toBeTruthy();
+        expect(screen.queryByTestId(`${sheet}-keep-for`)).toBeNull();
+        expect(screen.queryByTestId(`${sheet}-followed`)).toBeNull();
+        expect(await screen.findByTestId(`${sheet}-done`)).toBeTruthy();
+        // The story's name closes the sheet and opens that story's page.
+        await act(async () => fireEvent.press(link));
+        await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+        expect(router.push).toHaveBeenCalledWith({ pathname: '/logged-in/story-timeline', params: { trackedStoryId: storyId } });
+        expect(mockUnfollow).not.toHaveBeenCalled();
+    }
+
+    it('Follow a story: no second follow, the message points to the story', async () => {
+        await signInFixtureAccount();
+        const { id } = await trackStory({ articleId: 'bhopal-1', title: 'Bhopal', topicText: 'Strike at Rotterdam port', originSurface: 'for_you' });
+        mockFollow.mockResolvedValueOnce('already' as never);
+        await render(tree());
+        await openSheet(openFollowSheet);
+        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-0')));
+        await expectAlready('sheet-follow', id, 'Bhopal');
+    });
+
+    it('Follow a story: Cancel goes back to the rows and leaves the earlier follow alone', async () => {
+        await signInFixtureAccount();
+        await trackStory({ articleId: 'bhopal-2', title: 'Bhopal', topicText: 'ECB rate decision', originSurface: 'for_you' });
+        mockFollow.mockResolvedValueOnce('already' as never);
+        await render(tree());
+        await openSheet(openFollowSheet);
+        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-1')));
+        await screen.findByTestId('sheet-follow-already-story');
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-cancel')));
+        expect(await screen.findByTestId('onboarding-follow-hot-0')).toBeTruthy();
+        expect(mockUnfollow).not.toHaveBeenCalled();
+    });
+
+    it('Follow a trending story: the message instead of the news', async () => {
+        await signInFixtureAccount();
+        const { id } = await trackStory({ articleId: 'ecb-1', title: 'ECB rates', topicText: 'ECB rate decision', originSurface: 'for_you' });
+        mockFollow.mockResolvedValueOnce('already' as never);
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        await expectAlready('sheet-follow-trending', id, 'ECB rates');
+    });
+
+    it('Follow this story, from an article: the story that already holds the article', async () => {
+        await signInFixtureAccount();
+        const { id } = await trackStory({ articleId: SUBJECT.articleId, title: 'Gaza talks', originSurface: 'for_you' });
+        mockTrack.mockResolvedValueOnce('already' as never);
+        await render(tree());
+        await openSheet(() => openFollowArticleSheet(SUBJECT));
+        await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-article-pick-0')));
+        await expectAlready('sheet-follow-article', id, 'Gaza talks');
     });
 });
