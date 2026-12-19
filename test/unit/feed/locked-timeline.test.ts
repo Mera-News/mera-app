@@ -99,4 +99,15 @@ describe('locked timeline', () => {
     expect(poseAt(TRACKS.knob, at(74)).x).toBe(18);
     expect(poseAt(TRACKS.knobOn, at(74)).o).toBe(1);
   });
+
+  // Reanimated copies a worklet's closure from its BODY: a module constant used only in a default
+  // parameter is not captured, and the UI runtime threw "Property 'LOOP_MS' doesn't exist" on device
+  // while jest (uncompiled) stayed green.
+  it('keeps module constants out of worklet default parameters', () => {
+    const src = require('fs').readFileSync(
+      require('path').join(__dirname, '../../../components/custom/for-you/locked/locked-timeline.ts'),
+      'utf8',
+    ) as string;
+    expect(src).not.toMatch(/function poseAt\([^)]*=\s*[^)]*LOOP_MS/);
+  });
 });

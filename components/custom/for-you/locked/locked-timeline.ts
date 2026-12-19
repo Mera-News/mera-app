@@ -137,8 +137,9 @@ function mix(a: number, b: number, k: number): number {
  * The pose of `track` at `ms` on its clock (wraps; negative and long times are fine). Segments ease
  * like the canvas's `ease-in-out` (smoothstep) or `ease-out`.
  */
-export function poseAt(t: Track, ms: number, period: number = t.period ?? LOOP_MS): Required<Pose> {
+export function poseAt(t: Track, ms: number, periodOverride?: number): Required<Pose> {
   'worklet';
+  const period = periodOverride ?? t.period ?? LOOP_MS;
   const wrapped = ((ms % period) + period) % period;
   const pct = (wrapped / period) * 100;
   const stops = t.stops;
