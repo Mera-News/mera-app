@@ -139,16 +139,16 @@ describe('BackupSection status card', () => {
         await screen.findByTestId('backup-switch');
         await toggleBackup(true);
         await act(async () => {
-            fireEvent.press(await screen.findByTestId('backup-code-saved'));
-        });
-        await act(async () => {
-            fireEvent.press(screen.getByTestId('backup-code-continue'));
-        });
-        await act(async () => {
             fireEvent.press(await screen.findByTestId('backup-pick-icloud'));
         });
         await act(async () => {
             fireEvent.press(screen.getByTestId('backup-where-continue'));
+        });
+        await act(async () => {
+            fireEvent.press(await screen.findByTestId('backup-code-saved'));
+        });
+        await act(async () => {
+            fireEvent.press(screen.getByTestId('backup-code-continue'));
         });
         expect(await screen.findByText('iCloud')).toBeTruthy();
     });

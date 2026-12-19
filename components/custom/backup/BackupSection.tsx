@@ -5,11 +5,16 @@
 // **Backup is optional and stays off.** `backup_cadence` defaults to `off` and
 // `backup_provider` to null, so nothing runs until the reader turns it on.
 //
-// **The RECOVERY CODE COMES FIRST.** `runBackup` refuses until the code is
-// acknowledged, because a backup taken before then is written under a key
-// that exists only in the keychain, and the next logout wipes the keychain,
-// leaving a file nobody can ever open. A provider-first order would end at a
-// button the service declines.
+// **Setup looks before it mints.** Where comes first, and Continue lists the
+// backups already there. A new key cannot open them and the prune (newest
+// three kept) deletes them, so when any exist the reader gets "Restore it"
+// (the newest, with its date) as the primary action and "Start a new backup"
+// behind a destructive confirm. Only then is the key minted.
+//
+// **The recovery code is acknowledged before anything runs.** `runBackup`
+// refuses until it is, because a backup taken before then is written under a
+// key that exists only in the keychain, and the next logout wipes the keychain,
+// leaving a file nobody can ever open.
 //
 // **Every destination can be written to unattended.** A save-to-a-file
 // destination was built and removed: a share sheet needs a human, so it could
@@ -21,7 +26,8 @@
 // (`recordBackupRun` / `recordBackupFailure`): the status line reads nothing
 // else.
 //
-// **Restore** (its own card, always on screen): where the backup is (Mera
+// **Restore** (a row while idle, its own card once started; hidden during
+// setup, whose found step leads into it): where the backup is (Mera
 // lists it there first), then the recovery code (adopted as this phone's
 // key; the importer refuses a wrong key before touching any data), then a
 // confirm (a restore REPLACES), then progress. It never turns backup on for
@@ -95,6 +101,9 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
   const {
     state,
     step,
+    existing,
+    confirmNewBackup,
+    restoreExisting,
     editing,
     setEditing,
     code,
@@ -189,6 +198,24 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
     </Pressable>
   );
 
+  const secondary = (label: string, onPress: () => void, disabled: boolean, testID: string, spin = false) => (
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      style={[styles.secondary, { borderColor: colors.line, backgroundColor: disabled ? colors.surface : 'transparent' }]}
+    >
+      {spin ? (
+        <Spinner size="small" />
+      ) : (
+        <Text style={{ color: disabled ? colors.ink3 : colors.ink, fontSize: 15, fontWeight: '600' }}>{label}</Text>
+      )}
+    </Pressable>
+  );
+
   const codeBox = () => (
     <View style={[styles.codeBox, { backgroundColor: colors.surfaceRaised, borderColor: colors.line }]}>
       <Text selectable style={{ color: colors.ink, textAlign: 'center', fontFamily: 'monospace', lineHeight: 26 }}>
@@ -230,12 +257,49 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
     const on = state === 'on';
     const statusOf = (s: BackupStep): AccordionStep['status'] => {
       if (on) return editing === s ? 'open' : 'done';
-      const order: BackupStep[] = ['code', 'where', 'when'];
+      const order: BackupStep[] = ['where', 'code', 'when'];
       const i = order.indexOf(s);
       const cur = order.indexOf(step);
       return i < cur ? 'done' : i === cur ? 'open' : 'hidden';
     };
     return [
+      {
+        id: 'where',
+        title: on || statusOf('where') === 'done' ? t('backup.where') : t('backup.whereTitle'),
+        hint: t('backup.whereDescription'),
+        summary: providerName(settings.providerId ?? pickedProvider),
+        status: statusOf('where'),
+        actionLabel: on ? t('backup.change') : undefined,
+        onAction: on
+          ? () => {
+              setPickedProvider(settings.providerId);
+              setEditing('where');
+            }
+          : undefined,
+        children: existing ? (
+          <View testID="backup-found" style={{ gap: 10 }}>
+            <Text style={{ color: colors.ink, fontSize: 15, lineHeight: 21 }}>
+              {existing.at !== null
+                ? t('backup.foundExisting', { provider: providerName(existing.source), date: formatDay(existing.at, language) })
+                : t('backup.foundExistingUndated', { provider: providerName(existing.source) })}
+            </Text>
+            {primary(t('backup.restoreIt'), restoreExisting, busy !== null, 'backup-found-restore')}
+            {secondary(t('backup.startNew'), () => void confirmNewBackup(), busy !== null, 'backup-found-new', busy === 'new')}
+          </View>
+        ) : (
+          <View style={{ gap: 10 }}>
+            {providerChoices(pickedProvider, setPickedProvider, false)}
+            {primary(
+              t('backup.continue'),
+              () => void confirmProvider(),
+              !pickedProvider || busy !== null,
+              'backup-where-continue',
+              // busy and pickedProvider are both null before a pick: compare only while busy.
+              busy !== null && busy === pickedProvider,
+            )}
+          </View>
+        ),
+      },
       {
         id: 'code',
         title: t('backup.codeTitle'),
@@ -266,26 +330,6 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
               <Text style={{ flex: 1, color: colors.ink }}>{t('backup.codeSaved')}</Text>
             </Pressable>
             {primary(t('backup.continue'), () => void acknowledgeCode(), !codeSaved, 'backup-code-continue')}
-          </View>
-        ),
-      },
-      {
-        id: 'where',
-        title: on || statusOf('where') === 'done' ? t('backup.where') : t('backup.whereTitle'),
-        hint: t('backup.whereDescription'),
-        summary: providerName(settings.providerId ?? pickedProvider),
-        status: statusOf('where'),
-        actionLabel: on ? t('backup.change') : undefined,
-        onAction: on
-          ? () => {
-              setPickedProvider(settings.providerId);
-              setEditing('where');
-            }
-          : undefined,
-        children: (
-          <View style={{ gap: 10 }}>
-            {providerChoices(pickedProvider, setPickedProvider, false)}
-            {primary(t('backup.continue'), () => void confirmProvider(), !pickedProvider || busy !== null, 'backup-where-continue', busy === pickedProvider)}
           </View>
         ),
       },
@@ -476,47 +520,40 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
         </Group>
       ) : null}
 
-      {/* Restore: its own card, always on screen and always last. */}
-      <View testID="restore-card" style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line, marginTop: 8 }]}>
-        <Text accessibilityRole="header" style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>
-          {t('backup.restore')}
-        </Text>
-        {rstep === 'idle' ? (
-          <>
-            <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{t('backup.restoreBody')}</Text>
+      {/* Restore, always last: one row while idle (none during setup, whose found
+          step leads here), its own card once started. */}
+      {rstep === 'idle' ? (
+        state === 'setup' ? null : (
+          <Group>
+            <Row testID="restore-start" title={t('backup.restore')} onPress={() => setRstep('where')} />
+          </Group>
+        )
+      ) : (
+        <View testID="restore-card" style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line, marginTop: 8 }]}>
+          <Text accessibilityRole="header" style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>
+            {t('backup.restore')}
+          </Text>
+          <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{t('backup.restoreReplaces')}</Text>
+          <StepsAccordion testID="restore-steps" steps={restoreSteps()} doneLabel={t('common.done')} />
+          {rstep !== 'restoring' ? (
             <Pressable
-              testID="restore-start"
-              onPress={() => setRstep('where')}
+              testID="restore-cancel"
+              onPress={() => {
+                setRstep('idle');
+                setFound(null);
+                setTypedCode('');
+                // Re-derive the real backup state; never assume off.
+                refresh();
+              }}
               accessibilityRole="button"
-              accessibilityLabel={t('backup.startRestoring')}
-              style={[styles.secondary, { borderColor: colors.line }]}
+              accessibilityLabel={t('common.cancel')}
+              style={styles.link}
             >
-              <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{t('backup.startRestoring')}</Text>
+              <Text style={{ color: colors.ink2, fontSize: 15 }}>{t('common.cancel')}</Text>
             </Pressable>
-          </>
-        ) : (
-          <>
-            <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{t('backup.restoreReplaces')}</Text>
-            <StepsAccordion testID="restore-steps" steps={restoreSteps()} doneLabel={t('common.done')} />
-            {rstep !== 'restoring' ? (
-              <Pressable
-                testID="restore-cancel"
-                onPress={() => {
-                  setRstep('idle');
-                  setFound(null);
-                  setTypedCode('');
-                  // Re-derive the real backup state; never assume off.
-                  refresh();
-                }}
-                accessibilityRole="button"
-                style={styles.link}
-              >
-                <Text style={{ color: colors.ink2, fontSize: 15 }}>{t('common.cancel')}</Text>
-              </Pressable>
-            ) : null}
-          </>
-        )}
-      </View>
+          ) : null}
+        </View>
+      )}
 
       <BottomSheet testID="backup-code-sheet" open={showCode} onClose={() => setShowCode(false)}>
         <View style={{ gap: 12 }}>

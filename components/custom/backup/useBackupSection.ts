@@ -24,7 +24,6 @@ import {
   markRecoveryCodeConfirmed,
 } from '@/lib/backup/key-store';
 import { googleDriveProvider, isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
-import { icloudProvider, isICloudSupported } from '@/lib/backup/providers/icloud';
 import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
 import { backgroundBackupIsAvailable } from '@/lib/background/backup-task';
 import type { BackupCadence, BackupProvider } from '@/lib/backup/types';
@@ -32,10 +31,18 @@ import { showDialog } from '@/lib/dialog';
 import { hapticSuccess } from '@/lib/haptics';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
-import { cloudProviderFor, useReachProvider, useRestoreFlow, type RestoreStep } from './useRestoreFlow';
+import {
+  cloudProviderFor,
+  icloudAvailable,
+  useReachProvider,
+  useRestoreFlow,
+  type FoundBackup,
+  type RestoreStep,
+} from './useRestoreFlow';
 
 type BackupState = 'loading' | 'off' | 'setup' | 'on';
-type BackupStep = 'code' | 'where' | 'when';
+// Where comes first: setup looks there for backups already made before it mints a key.
+type BackupStep = 'where' | 'code' | 'when';
 
 // The settings mirror is a module read the React Compiler would cache forever,
 // so the screen reads this snapshot from state, re-taken by refresh().
@@ -55,7 +62,9 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
 
   // ── backup state ──────────────────────────────────────────────────────────
   const [state, setState] = useState<BackupState>('loading');
-  const [step, setStep] = useState<BackupStep>('code');
+  const [step, setStep] = useState<BackupStep>('where');
+  /** Backups already in the place picked during setup: offered for restore before a new key. */
+  const [existing, setExisting] = useState<FoundBackup | null>(null);
   /** A folded step reopened from the on state ("Change"). */
   const [editing, setEditing] = useState<'where' | 'when' | null>(null);
   const [code, setCode] = useState<string | null>(null);
@@ -100,13 +109,15 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
       try {
         await hydrateBackupSettings();
         if (!cancelled) setSettings(readSettings());
-        const [ic, gd, bg] = await Promise.all([
-          isICloudSupported() ? icloudProvider.isAvailable() : Promise.resolve(false),
+        // Settles on its own, retries included, without holding the rest of the load.
+        void icloudAvailable(() => cancelled).then((ic) => {
+          if (!cancelled) setIcloudReady(ic);
+        });
+        const [gd, bg] = await Promise.all([
           isGoogleDriveConfigured() ? googleDriveProvider.isAvailable() : Promise.resolve(false),
           backgroundBackupIsAvailable(),
         ]);
         if (cancelled) return;
-        setIcloudReady(ic);
         setDriveReady(gd);
         setBgAvailable(bg);
         const configured = await isBackupConfigured();
@@ -137,21 +148,14 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
   const reachProvider = useReachProvider(driveReady, setDriveReady);
 
   // ── backup actions ────────────────────────────────────────────────────────
-  const turnOn = useCallback(async () => {
-    try {
-      setBusy('setup');
-      // Idempotent: a second run must not mint a new key and orphan every blob.
-      setCode(await ensureBackupKey());
-      setCodeSaved(false);
-      setPickedProvider(null);
-      setStep('code');
-      setState('setup');
-    } catch (err) {
-      fail(err, 'begin-setup');
-    } finally {
-      setBusy(null);
-    }
-  }, [fail]);
+  // No key yet: the place is picked and looked in first (confirmProvider).
+  const turnOn = useCallback(() => {
+    setCodeSaved(false);
+    setPickedProvider(null);
+    setExisting(null);
+    setStep('where');
+    setState('setup');
+  }, []);
 
   const turnOff = useCallback(async () => {
     const ok = await showDialog({
@@ -182,7 +186,7 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
 
   const onSwitch = (on: boolean) => {
     if (busy) return;
-    if (on) void turnOn();
+    if (on) turnOn();
     else if (state === 'on') void turnOff();
     else {
       // Setup not finished: nothing runs yet, so off is just leaving it.
@@ -194,32 +198,75 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
   const acknowledgeCode = useCallback(async () => {
     try {
       await markRecoveryCodeConfirmed();
-      setStep('where');
+      setStep('when');
     } catch (err) {
       fail(err, 'acknowledge-code');
     }
   }, [fail]);
+
+  /** Setup past the place: the key (idempotent, so a key already here is kept), then the code step. */
+  const startNewBackup = useCallback(
+    async (id: BackupProviderId) => {
+      setCode(await ensureBackupKey());
+      setCodeSaved(false);
+      await setBackupProviderId(id);
+      setExisting(null);
+      rereadSettings();
+      setStep('code');
+    },
+    [rereadSettings],
+  );
 
   const confirmProvider = useCallback(async () => {
     const id = pickedProvider;
     if (!id) return;
     try {
       setBusy(id);
-      if (!(await reachProvider(id))) return; // reported (or cancelled)
-      await setBackupProviderId(id);
+      const cloud = await reachProvider(id);
+      if (!cloud) return; // reported (or cancelled)
       if (state === 'on') {
+        await setBackupProviderId(id);
         setEditing(null);
         refresh();
-      } else {
-        rereadSettings();
-        setStep('when');
+        return;
       }
+      // A new key would leave backups already there unopenable, and the prune
+      // (newest three kept) deletes them: the reader decides first.
+      const paths = await listBackups(cloud); // newest first
+      if (paths.length > 0) {
+        setExisting({ source: id, path: paths[0], at: createdAtFromRemoteFilename(paths[0]) });
+        return;
+      }
+      await startNewBackup(id);
     } catch (err) {
       fail(err, 'choose-provider');
     } finally {
       setBusy(null);
     }
-  }, [pickedProvider, reachProvider, state, fail, refresh, rereadSettings]);
+  }, [pickedProvider, reachProvider, state, fail, refresh, startNewBackup]);
+
+  /** "Start a new backup" over existing ones: only after an explicit, destructive confirm. */
+  const confirmNewBackup = useCallback(async () => {
+    const target = existing;
+    if (!target) return;
+    const place = tRef.current(target.source === 'icloud' ? 'backup.icloud' : 'backup.drive');
+    const ok = await showDialog({
+      title: tRef.current('backup.startNewConfirmTitle'),
+      body: tRef.current('backup.startNewConfirm', { provider: place }),
+      confirmLabel: tRef.current('backup.startNewAction'),
+      cancelLabel: tRef.current('common.cancel'),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      setBusy('new');
+      await startNewBackup(target.source);
+    } catch (err) {
+      fail(err, 'begin-setup');
+    } finally {
+      setBusy(null);
+    }
+  }, [existing, startNewBackup, fail]);
 
   const finishCadence = useCallback(async () => {
     try {
@@ -299,6 +346,17 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     restore,
   } = useRestoreFlow({ reachProvider, setBusy, fail });
 
+  /** "Restore it": leave setup (nothing was written) for the restore steps, at the code. */
+  const restoreExisting = useCallback(() => {
+    const target = existing;
+    if (!target) return;
+    setExisting(null);
+    setState('off');
+    setRsource(target.source);
+    setFound(target);
+    setRstep('code');
+  }, [existing, setRsource, setFound, setRstep]);
+
   // `?restore=1` opens the restore steps once the load settled, ONCE.
   const autoOpened = useRef(false);
   useEffect(() => {
@@ -311,6 +369,9 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     settings,
     state,
     step,
+    existing,
+    confirmNewBackup,
+    restoreExisting,
     editing,
     setEditing,
     code,

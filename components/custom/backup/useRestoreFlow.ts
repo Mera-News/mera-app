@@ -18,7 +18,7 @@ import type { BackupProviderId } from '@/lib/backup/backup-settings';
 import { listBackups, runRestore, verifyProviderAccess } from '@/lib/backup/backup-service';
 import { adoptRecoveryCode, getBackupKey } from '@/lib/backup/key-store';
 import { connectGoogleDrive, googleDriveProvider, type DriveConnectResult } from '@/lib/backup/providers/google-drive';
-import { icloudProvider } from '@/lib/backup/providers/icloud';
+import { icloudProvider, isICloudSupported } from '@/lib/backup/providers/icloud';
 import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
 import type { BackupProvider } from '@/lib/backup/types';
 import { requestRestart, restartIsAvailable, restartWouldReload } from '@/lib/app-restart';
@@ -35,6 +35,23 @@ export function cloudProviderFor(id: BackupProviderId): BackupProvider | null {
   if (id === 'icloud') return icloudProvider;
   if (id === 'google-drive') return googleDriveProvider;
   return null;
+}
+
+/** iCloud can say unavailable for a moment after a cold launch: asked this many times, this far apart. */
+export const ICLOUD_TRIES = 3;
+export const ICLOUD_RETRY_MS = 1_000;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** iCloud availability with the cold-launch retry; shared by the Backup screen and Welcome back. */
+export async function icloudAvailable(cancelled: () => boolean = () => false): Promise<boolean> {
+  if (!isICloudSupported()) return false;
+  for (let i = 0; i < ICLOUD_TRIES; i++) {
+    if (i > 0) await sleep(ICLOUD_RETRY_MS);
+    if (cancelled()) return false;
+    if (await icloudProvider.isAvailable().catch(() => false)) return true;
+  }
+  return false;
 }
 
 /** Connect (if needed) and prove the credential really works, so a Drive

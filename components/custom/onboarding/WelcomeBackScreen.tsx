@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Pressable } from '@/components/ui/pressable';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
-import { cloudProviderFor, useReachProvider, useRestoreFlow } from '@/components/custom/backup/useRestoreFlow';
+import { cloudProviderFor, icloudAvailable, useReachProvider, useRestoreFlow } from '@/components/custom/backup/useRestoreFlow';
 import { markOnboardingDone } from '@/components/custom/onboarding/onboarding-done';
 import type { ReturningPlan } from '@/components/custom/onboarding/returning-plan';
 import { useRestartHold } from '@/lib/app-restart';
@@ -31,23 +31,6 @@ import { isICloudSupported } from '@/lib/backup/providers/icloud';
 import logger from '@/lib/logger';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
-
-/** iCloud can say unavailable for a moment after a cold launch: asked this many times, this far apart. */
-export const ICLOUD_TRIES = 3;
-export const ICLOUD_RETRY_MS = 1_000;
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/** Asked again on every press too: the cold-launch lag after a reinstall can outlast the mount check. */
-async function icloudAvailable(cancelled: () => boolean = () => false): Promise<boolean> {
-  if (!isICloudSupported()) return false;
-  for (let i = 0; i < ICLOUD_TRIES; i++) {
-    if (i > 0) await sleep(ICLOUD_RETRY_MS);
-    if (cancelled()) return false;
-    if (await cloudProviderFor('icloud')!.isAvailable().catch(() => false)) return true;
-  }
-  return false;
-}
 
 export default function WelcomeBackScreen({ plan }: { plan: ReturningPlan }) {
   const { t } = useTranslation();
