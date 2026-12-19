@@ -3533,9 +3533,9 @@
     "enable": "Activează Mera AI",
     "profileKept": "Dacă ai configurat un profil, el rămâne pe telefonul tău.",
     "noPaymentRequired": "Nu sunt necesare detalii de plată.",
-    "freeCan": "Cu planul gratuit poți urmări subiecte, citi titluri din orice țară sau publicație, căuta în știri și salva articole.",
     "stillReads": "Mera citește știrile pentru tine",
-    "stillTalk": "Poți vorbi cu Mera AI"
+    "stillTalk": "Poți vorbi cu Mera AI",
+    "freeCanLinks": "Cu planul gratuit poți <stories>urmări subiecte</stories>, <explore>citi titluri din orice țară sau publicație</explore>, <search>căuta în știri</search> și <saved>salva articole</saved>."
   },
   "trial": {
     "used": "Acest cont sau telefon a mai folosit deja perioada de probă gratuită.",

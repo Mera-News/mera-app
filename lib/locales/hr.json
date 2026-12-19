@@ -3533,9 +3533,9 @@
     "enable": "Uključi Mera AI",
     "profileKept": "Ako si postavio profil, i dalje je na tvom telefonu.",
     "noPaymentRequired": "Nisu potrebni podaci o plaćanju.",
-    "freeCan": "Uz besplatni plan možeš pratiti priče, čitati naslove iz bilo koje zemlje ili izvora, pretraživati vijesti i spremati članke.",
     "stillReads": "Mera čita vijesti umjesto tebe",
-    "stillTalk": "Još uvijek možeš razgovarati s Mera AI"
+    "stillTalk": "Još uvijek možeš razgovarati s Mera AI",
+    "freeCanLinks": "S besplatnim planom možete <stories>pratiti priče</stories>, <explore>čitati naslove iz bilo koje zemlje ili izdavača</explore>, <search>pretraživati vijesti</search> i <saved>spremati članke</saved>."
   },
   "trial": {
     "used": "Ovaj račun ili telefon već je imao besplatno probno razdoblje.",

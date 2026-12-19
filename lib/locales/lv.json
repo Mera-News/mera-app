@@ -3533,9 +3533,9 @@
     "enable": "Iespējot Mera AI",
     "profileKept": "Ja esi iestatījis profilu, tas joprojām ir tavā tālrunī.",
     "noPaymentRequired": "Maksājuma dati nav nepieciešami.",
-    "freeCan": "Ar bezmaksas plānu vari sekot stāstiem, lasīt virsrakstus no jebkuras valsts vai izdevuma, meklēt ziņas un saglabāt rakstus.",
     "stillReads": "Mera lasa ziņas tavā vietā",
-    "stillTalk": "Ar Mera AI vari runāt"
+    "stillTalk": "Ar Mera AI vari runāt",
+    "freeCanLinks": "Ar bezmaksas plānu varat <stories>sekot stāstiem</stories>, <explore>lasīt virsrakstus no jebkuras valsts vai izdevuma</explore>, <search>meklēt ziņas</search> un <saved>saglabāt rakstus</saved>."
   },
   "trial": {
     "used": "Šim kontam vai tālrunim bezmaksas izmēģinājums jau ir bijis.",

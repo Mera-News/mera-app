@@ -60,6 +60,7 @@ beforeEach(async () => {
   resetPendingPage();
   clearAppSheet();
   (router.push as jest.Mock).mockClear();
+  (router.navigate as jest.Mock).mockClear();
   await signInFixtureAccount();
 });
 
@@ -158,6 +159,39 @@ describe('For You while Mera AI is off', () => {
     await fireEvent.press(view.getByTestId('feed-locked-try'));
     await waitFor(() => expect(view.getByText('Something went wrong. Try again.')).toBeTruthy());
     expect(view.getByTestId('feed-locked-try')).toBeTruthy();
+  });
+});
+
+describe('free-plan links on the locked screen', () => {
+  it('draws the four phrases as links inside the free-plan line', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    for (const tag of ['stories', 'explore', 'search', 'saved']) {
+      const link = view.getByTestId(`feed-locked-link-${tag}`);
+      expect(link.props.accessibilityRole).toBe('link');
+    }
+    expect(view.getByTestId('feed-locked-link-stories')).toHaveTextContent('follow stories');
+    expect(view.getByTestId('feed-locked-link-saved')).toHaveTextContent('save articles');
+  });
+
+  it.each([
+    ['stories', 'stories', 'stories'],
+    ['explore', 'world', 'world'],
+    ['saved', 'library', 'saved'],
+  ])('%s opens the %s tab on its page', async (tag, tab, page) => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId(`feed-locked-link-${tag}`));
+    expect(consumePendingPage(tab as 'stories')?.page).toBe(page);
+    expect(router.navigate).toHaveBeenCalledTimes(1);
+    expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain(tab);
+  });
+
+  it('search opens the Search screen', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId('feed-locked-link-search'));
+    expect(router.push).toHaveBeenCalledWith('/logged-in/search');
   });
 });
 

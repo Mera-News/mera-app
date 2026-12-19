@@ -3461,9 +3461,9 @@
     "enable": "Ŝaltu Mera AI",
     "profileKept": "Se vi agordis profilon, ĝi ankoraŭ estas en via telefono.",
     "noPaymentRequired": "Neniuj pagaj detaloj necesas.",
-    "freeCan": "Per via senpaga plano vi povas sekvi rakontojn, legi titolojn el ajna lando aŭ publikigo, serĉi en la novaĵoj kaj konservi artikolojn.",
     "stillReads": "Mera legas la novaĵojn por vi",
-    "stillTalk": "Vi povas paroli kun Mera AI"
+    "stillTalk": "Vi povas paroli kun Mera AI",
+    "freeCanLinks": "Per via senpaga plano vi povas <stories>sekvi rakontojn</stories>, <explore>legi titolojn el ĉiu lando aŭ gazeto</explore>, <search>serĉi en la novaĵoj</search> kaj <saved>konservi artikolojn</saved>."
   },
   "trial": {
     "used": "Ĉi tiu konto aŭ telefono jam havis senpagan provperiodon.",

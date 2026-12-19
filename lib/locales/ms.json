@@ -3389,9 +3389,9 @@
     "enable": "Aktifkan Mera AI",
     "profileKept": "Jika anda sudah sediakan profil, ia masih ada di telefon anda.",
     "noPaymentRequired": "Tiada butiran pembayaran diperlukan.",
-    "freeCan": "Dengan pelan percuma anda, anda boleh mengikuti cerita, membaca tajuk berita dari mana-mana negara atau penerbitan, mencari berita dan menyimpan artikel.",
     "stillReads": "Mera membaca berita untuk anda",
-    "stillTalk": "Anda boleh bercakap dengan Mera AI"
+    "stillTalk": "Anda boleh bercakap dengan Mera AI",
+    "freeCanLinks": "Dengan pelan percuma anda boleh <stories>ikuti cerita</stories>, <explore>baca tajuk berita dari mana-mana negara atau penerbitan</explore>, <search>cari berita</search> dan <saved>simpan artikel</saved>."
   },
   "trial": {
     "used": "Akaun atau telefon ini sudah pernah dapat percubaan percuma.",

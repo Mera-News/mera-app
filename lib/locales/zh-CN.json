@@ -3439,9 +3439,9 @@
     "enable": "启用梅拉 AI",
     "profileKept": "如果你已经设置过个人资料，它仍然保存在你的手机上。",
     "noPaymentRequired": "无需提供付款信息。",
-    "freeCan": "使用免费方案时，你可以关注报道、阅读各国或各家媒体的标题、搜索新闻并收藏文章。",
     "stillReads": "梅拉帮你阅读新闻",
-    "stillTalk": "你可以和梅拉 AI 聊天"
+    "stillTalk": "你可以和梅拉 AI 聊天",
+    "freeCanLinks": "使用免费版，你可以<stories>关注报道</stories>、<explore>阅读任何国家或媒体的头条</explore>、<search>搜索新闻</search>，还能<saved>收藏文章</saved>。"
   },
   "trial": {
     "used": "此账号或手机已经使用过免费试用。",

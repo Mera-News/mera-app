@@ -3470,9 +3470,9 @@
     "enable": "Ativar Mera AI",
     "profileKept": "Se você configurou um perfil, ele continua no seu celular.",
     "noPaymentRequired": "Não é preciso informar dados de pagamento.",
-    "freeCan": "Com o plano gratuito, você pode acompanhar histórias, ler manchetes de qualquer país ou veículo, pesquisar notícias e salvar artigos.",
     "stillReads": "A Mera lê as notícias para você",
-    "stillTalk": "Você pode conversar com a Mera AI"
+    "stillTalk": "Você pode conversar com a Mera AI",
+    "freeCanLinks": "Com seu plano gratuito, você pode <stories>acompanhar histórias</stories>, <explore>ler manchetes de qualquer país ou veículo</explore>, <search>pesquisar notícias</search> e <saved>salvar artigos</saved>."
   },
   "trial": {
     "used": "Esta conta ou celular já usou um teste grátis.",

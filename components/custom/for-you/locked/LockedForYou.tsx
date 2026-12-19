@@ -18,6 +18,7 @@ import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MeraLogo from '@/components/custom/MeraLogo';
+import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
@@ -28,6 +29,7 @@ import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
 
 import { Fx } from './Fx';
+import { splitTagged } from './tagged-text';
 import { LockedStage } from './LockedStage';
 import { CAPTIONS, LOOP_MS, STILL_MS } from './locked-timeline';
 
@@ -130,9 +132,7 @@ export default function LockedForYou() {
           ) : (
             <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
           )}
-          <Text testID="feed-locked-free-can" style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
-            {t('meraAiLock.freeCan')}
-          </Text>
+          <FreeCanLine />
           {notice ? (
             <Text
               testID="feed-locked-notice"
@@ -148,6 +148,39 @@ export default function LockedForYou() {
         </Text>
       </ScrollView>
     </View>
+  );
+}
+
+/** Where each phrase of `meraAiLock.freeCanLinks` goes. Search is a root push, as World's search button does. */
+const FREE_CAN_TARGETS: Record<string, () => void> = {
+  stories: () => navigateToPage('stories'),
+  explore: () => navigateToPage('world'),
+  search: () => router.push('/logged-in/search'),
+  saved: () => navigateToPage('saved'),
+};
+
+/** What Free keeps, one sentence; each feature is an inline link to it (the app's nested-Text link style). */
+function FreeCanLine() {
+  const { t } = useTranslation();
+  const colors = useColors();
+  return (
+    <Text testID="feed-locked-free-can" style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
+      {splitTagged(t('meraAiLock.freeCanLinks')).map((run) => {
+        const go = run.tag ? FREE_CAN_TARGETS[run.tag] : undefined;
+        if (!go) return run.text;
+        return (
+          <Text
+            key={run.tag}
+            testID={`feed-locked-link-${run.tag}`}
+            accessibilityRole="link"
+            onPress={go}
+            style={{ fontSize: 14, lineHeight: 21, color: colors.accentText, textDecorationLine: 'underline' }}
+          >
+            {run.text}
+          </Text>
+        );
+      })}
+    </Text>
   );
 }
 

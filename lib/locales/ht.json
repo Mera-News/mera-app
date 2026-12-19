@@ -3461,9 +3461,9 @@
     "enable": "Aktive Mera AI",
     "profileKept": "Si ou te konfigire yon pwofil, li toujou sou telefòn ou.",
     "noPaymentRequired": "Pa bezwen okenn detay pou peman.",
-    "freeCan": "Ak plan gratis ou a, ou ka swiv istwa yo, li tit nouvèl ki soti nan nenpòt peyi oswa piblikasyon, chèche nouvèl yo epi sove atik yo.",
     "stillReads": "Mera li nouvèl yo pou ou",
-    "stillTalk": "Ou ka pale ak Mera AI"
+    "stillTalk": "Ou ka pale ak Mera AI",
+    "freeCanLinks": "Ak plan gratis ou a, ou ka <stories>swiv istwa yo</stories>, <explore>li tit nouvèl soti nan nenpòt peyi oswa piblikasyon</explore>, <search>fè rechèch nan nouvèl yo</search> epi <saved>sove atik yo</saved>."
   },
   "trial": {
     "used": "Kont sa a oswa telefòn sa a te deja gen yon esè gratis.",

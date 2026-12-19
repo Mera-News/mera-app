@@ -3465,9 +3465,9 @@
     "enable": "Enable Mera AI",
     "profileKept": "If you've set up a profile, it's still on your phone.",
     "noPaymentRequired": "No payment details required.",
-    "freeCan": "With your free plan you can follow stories, read headlines from any country or publication, search the news and save articles.",
     "stillReads": "Mera reads the news for you",
-    "stillTalk": "You can talk to Mera AI"
+    "stillTalk": "You can talk to Mera AI",
+    "freeCanLinks": "With your free plan you can <stories>follow stories</stories>, <explore>read headlines from any country or publication</explore>, <search>search the news</search> and <saved>save articles</saved>."
   },
   "trial": {
     "used": "This account or phone already had a free trial.",

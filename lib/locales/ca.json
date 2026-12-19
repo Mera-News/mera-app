@@ -3533,9 +3533,9 @@
     "enable": "Activa Mera AI",
     "profileKept": "Si has configurat un perfil, encara és al teu telèfon.",
     "noPaymentRequired": "No cal introduir cap dada de pagament.",
-    "freeCan": "Amb el pla gratuït pots seguir històries, llegir titulars de qualsevol país o publicació, cercar notícies i desar articles.",
     "stillReads": "Mera llegeix les notícies per a tu",
-    "stillTalk": "Pots parlar amb Mera AI"
+    "stillTalk": "Pots parlar amb Mera AI",
+    "freeCanLinks": "Amb el pla gratuït pots <stories>seguir notícies</stories>, <explore>llegir titulars de qualsevol país o publicació</explore>, <search>cercar notícies</search> i <saved>desar articles</saved>."
   },
   "trial": {
     "used": "Aquest compte o telèfon ja ha tingut una prova gratuïta.",

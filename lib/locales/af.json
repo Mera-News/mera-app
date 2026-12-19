@@ -3461,9 +3461,9 @@
     "enable": "Aktiveer Mera KI",
     "profileKept": "As jy 'n profiel opgestel het, is dit steeds op jou foon.",
     "noPaymentRequired": "Geen betaalbesonderhede nodig nie.",
-    "freeCan": "Met jou gratis plan kan jy stories volg, opskrifte van enige land of publikasie lees, die nuus deursoek en artikels stoor.",
     "stillReads": "Mera lees die nuus vir jou",
-    "stillTalk": "Jy kan met Mera AI praat"
+    "stillTalk": "Jy kan met Mera AI praat",
+    "freeCanLinks": "Met jou gratis plan kan jy <stories>stories volg</stories>, <explore>opskrifte lees van enige land of publikasie</explore>, <search>die nuus soek</search> en <saved>artikels stoor</saved>."
   },
   "trial": {
     "used": "Hierdie rekening of foon het al 'n gratis proef gehad.",

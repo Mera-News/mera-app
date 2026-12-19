@@ -3461,9 +3461,9 @@
     "enable": "Aktivizo Mera AI",
     "profileKept": "Nëse ke krijuar një profil, ai është ende në telefonin tënd.",
     "noPaymentRequired": "Nuk kërkohen detaje pagese.",
-    "freeCan": "Me planin tënd falas mund të ndjekësh histori, të lexosh titujt nga çdo vend ose botues, të kërkosh lajme dhe të ruash artikuj.",
     "stillReads": "Mera lexon lajmet për ty",
-    "stillTalk": "Mund të flasësh me Mera AI"
+    "stillTalk": "Mund të flasësh me Mera AI",
+    "freeCanLinks": "Me planin falas mund të <stories>ndjekësh lajmet</stories>, <explore>lexosh titujt nga çdo vend ose botues</explore>, <search>kërkosh në lajme</search> dhe <saved>ruash artikujt</saved>."
   },
   "trial": {
     "used": "Kjo llogari ose telefon ka përdorur tashmë një provë falas.",

@@ -3461,9 +3461,9 @@
     "enable": "Virkja Mera AI",
     "profileKept": "Ef þú hefur sett upp prófíl er hann enn í símanum þínum.",
     "noPaymentRequired": "Engar greiðsluupplýsingar eru nauðsynlegar.",
-    "freeCan": "Með ókeypis áætluninni þinni geturðu fylgst með fréttum, lesið fyrirsagnir frá hvaða landi eða miðli sem er, leitað í fréttum og vistað greinar.",
     "stillReads": "Mera les fréttirnar fyrir þig",
-    "stillTalk": "Þú getur talað við Mera AI"
+    "stillTalk": "Þú getur talað við Mera AI",
+    "freeCanLinks": "Með ókeypis áætluninni þinni geturðu <stories>fylgst með fréttum</stories>, <explore>lesið fyrirsagnir frá hvaða landi sem er eða frá hvaða miðli sem er</explore>, <search>leitað í fréttum</search> og <saved>vistað greinar</saved>."
   },
   "trial": {
     "used": "Þessi aðgangur eða sími hefur þegar nýtt ókeypis prufutímabilið.",

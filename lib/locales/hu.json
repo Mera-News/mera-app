@@ -3461,9 +3461,9 @@
     "enable": "Mera AI bekapcsolása",
     "profileKept": "Ha beállítottál profilt, az még mindig a telefonodon van.",
     "noPaymentRequired": "Nincs szükség fizetési adatokra.",
-    "freeCan": "Ingyenes csomagoddal követhetsz történeteket, olvashatsz címsorokat bármely országból vagy kiadótól, kereshetsz a hírek között és elmentheted a cikkeket.",
     "stillReads": "A Mera helyetted olvassa a híreket",
-    "stillTalk": "Beszélgethetsz a Mera AI-val"
+    "stillTalk": "Beszélgethetsz a Mera AI-val",
+    "freeCanLinks": "Az ingyenes csomaggal <stories>történeteket követhetsz</stories>, <explore>olvashatsz címeket bármely országból vagy kiadótól</explore>, <search>kereshetsz a hírek között</search> és <saved>cikkeket menthetsz el</saved>."
   },
   "trial": {
     "used": "Ezen a fiókon vagy telefonon már volt ingyenes próba.",

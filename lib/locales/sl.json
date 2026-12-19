@@ -3605,9 +3605,9 @@
     "enable": "Omogoči Mera AI",
     "profileKept": "Če si nastavil profil, je še vedno na tvojem telefonu.",
     "noPaymentRequired": "Plačilni podatki niso potrebni.",
-    "freeCan": "Z brezplačnim paketom lahko spremljate zgodbe, beršete naslove iz katere koli države ali medija, iščete novice in shranjujete članke.",
     "stillReads": "Mera za vas bere novice",
-    "stillTalk": "Lahko se pogovarjate z Mera AI."
+    "stillTalk": "Lahko se pogovarjate z Mera AI.",
+    "freeCanLinks": "Z brezplačnim načrtom lahko <stories>sledite zgodbam</stories>, <explore>berete naslovnice iz katere koli države ali medija</explore>, <search>iščete po novicah</search> in <saved>shranjujete članke</saved>."
   },
   "trial": {
     "used": "Ta račun ali telefon je že imel brezplačni preizkus.",

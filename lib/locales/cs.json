@@ -3605,9 +3605,9 @@
     "enable": "Zapnout Mera AI",
     "profileKept": "Pokud sis nastavil profil, je pořád v telefonu.",
     "noPaymentRequired": "Platební údaje nejsou potřeba.",
-    "freeCan": "S bezplatným tarifem můžete sledovat příběhy, číst titulky z libovolné země nebo média, vyhledávat ve zprávách a ukládat články.",
     "stillReads": "Mera čte zprávy za vás",
-    "stillTalk": "Můžete si popovídat s Mera AI."
+    "stillTalk": "Můžete si popovídat s Mera AI.",
+    "freeCanLinks": "Ve svém bezplatném plánu můžete <stories>sledovat příběhy</stories>, <explore>číst titulky z libovolné země nebo zdroje</explore>, <search>vyhledávat ve zprávách</search> a <saved>ukládat články</saved>."
   },
   "trial": {
     "used": "Tento účet nebo telefon už bezplatnou zkušební verzi použil.",

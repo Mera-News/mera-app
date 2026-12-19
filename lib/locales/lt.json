@@ -3605,9 +3605,9 @@
     "enable": "Įjungti Mera AI",
     "profileKept": "Jei nustatei profilį, jis vis dar yra tavo telefone.",
     "noPaymentRequired": "Mokėjimo duomenų nereikia.",
-    "freeCan": "Su nemokamu planu galite sekti istorijas, skaityti antraštes iš bet kurios šalies ar leidinio, ieškoti naujienų ir išsaugoti straipsnius.",
     "stillReads": "Mera skaito naujienas jums",
-    "stillTalk": "Galite kalbėtis su Mera AI"
+    "stillTalk": "Galite kalbėtis su Mera AI",
+    "freeCanLinks": "Su nemokamu planu galite <stories>sekti istorijas</stories>, <explore>skaityti antraštes iš bet kurios šalies ar leidinio</explore>, <search>ieškoti naujienų</search> ir <saved>išsaugoti straipsnius</saved>."
   },
   "trial": {
     "used": "Ši paskyra arba telefonas jau turėjo nemokamą bandomąjį laikotarpį.",

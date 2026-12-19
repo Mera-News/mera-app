@@ -3441,9 +3441,9 @@
     "enable": "Bật Mera AI",
     "profileKept": "Nếu bạn đã thiết lập hồ sơ, hồ sơ vẫn nằm trên điện thoại của bạn.",
     "noPaymentRequired": "Không cần thông tin thanh toán.",
-    "freeCan": "Với gói miễn phí, bạn có thể theo dõi câu chuyện, đọc tiêu đề từ mọi quốc gia hoặc báo chí, tìm kiếm tin tức và lưu bài viết.",
     "stillReads": "Mera đọc tin tức thay bạn",
-    "stillTalk": "Bạn vẫn có thể trò chuyện với Mera AI"
+    "stillTalk": "Bạn vẫn có thể trò chuyện với Mera AI",
+    "freeCanLinks": "Với gói miễn phí, bạn có thể <stories>theo dõi các câu chuyện</stories>, <explore>đọc tiêu đề từ bất kỳ quốc gia hoặc báo nào</explore>, <search>tìm kiếm tin tức</search> và <saved>lưu bài viết</saved>."
   },
   "trial": {
     "used": "Tài khoản hoặc điện thoại này đã dùng thử miễn phí rồi.",

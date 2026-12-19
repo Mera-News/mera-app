@@ -3470,9 +3470,9 @@
     "enable": "Attiva Mera AI",
     "profileKept": "Se hai creato un profilo, è ancora sul tuo telefono.",
     "noPaymentRequired": "Non è richiesto alcun dato di pagamento.",
-    "freeCan": "Con il piano gratuito puoi seguire le storie, leggere i titoli di qualsiasi paese o testata, cercare nelle notizie e salvare gli articoli.",
     "stillReads": "Mera legge le notizie per te",
-    "stillTalk": "Puoi parlare con Mera AI"
+    "stillTalk": "Puoi parlare con Mera AI",
+    "freeCanLinks": "Con il piano gratuito puoi <stories>seguire le storie</stories>, <explore>leggere i titoli di qualsiasi paese o testata</explore>, <search>cercare nelle notizie</search> e <saved>salvare gli articoli</saved>."
   },
   "trial": {
     "used": "Questo account o telefono ha già usato la prova gratuita.",

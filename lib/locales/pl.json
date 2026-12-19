@@ -3612,9 +3612,9 @@
     "enable": "Włącz Mera AI",
     "profileKept": "Jeśli skonfigurowano profil, nadal jest na Twoim telefonie.",
     "noPaymentRequired": "Nie trzeba podawać danych płatniczych.",
-    "freeCan": "Z darmowym planem możesz śledzić historie, czytać nagłówki z dowolnego kraju lub wydawnictwa, wyszukiwać wiadomości i zapisywać artykuły.",
     "stillReads": "Mera czyta za Ciebie wiadomości",
-    "stillTalk": "Możesz rozmawiać z Mera AI"
+    "stillTalk": "Możesz rozmawiać z Mera AI",
+    "freeCanLinks": "Z darmowym planem możesz <stories>śledzić historie</stories>, <explore>czytać nagłówki z dowolnego kraju lub wydawnictwa</explore>, <search>przeszukiwać wiadomości</search> i <saved>zapisywać artykuły</saved>."
   },
   "trial": {
     "used": "To konto lub telefon już korzystało z bezpłatnego okresu próbnego.",

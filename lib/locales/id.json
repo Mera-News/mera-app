@@ -3439,9 +3439,9 @@
     "enable": "Aktifkan Mera AI",
     "profileKept": "Jika kamu sudah membuat profil, profil itu tetap ada di ponselmu.",
     "noPaymentRequired": "Tidak perlu memasukkan detail pembayaran.",
-    "freeCan": "Dengan paket gratis, kamu bisa mengikuti berita, membaca judul dari negara atau media mana pun, mencari berita, dan menyimpan artikel.",
     "stillReads": "Mera membaca berita untuk kamu",
-    "stillTalk": "Kamu tetap bisa mengobrol dengan Mera AI"
+    "stillTalk": "Kamu tetap bisa mengobrol dengan Mera AI",
+    "freeCanLinks": "Dengan paket gratis, kamu bisa <stories>mengikuti cerita</stories>, <explore>membaca judul berita dari negara atau media mana pun</explore>, <search>mencari berita</search>, dan <saved>menyimpan artikel</saved>."
   },
   "trial": {
     "used": "Akun atau ponsel ini sudah pernah mendapat uji coba gratis.",

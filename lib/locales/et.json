@@ -3461,9 +3461,9 @@
     "enable": "Lülita Mera AI sisse",
     "profileKept": "Kui oled profiili seadistanud, on see endiselt sinu telefonis.",
     "noPaymentRequired": "Makseandmeid pole vaja.",
-    "freeCan": "Tasuta paketiga saad jälgida lugusid, lugeda pealkirju mistahes riigist või väljaandest, otsida uudiseid ja salvestada artikleid.",
     "stillReads": "Mera loeb uudiseid sinu eest",
-    "stillTalk": "Sa saad rääkida assistendiga Mera AI."
+    "stillTalk": "Sa saad rääkida assistendiga Mera AI.",
+    "freeCanLinks": "Tasuta paketiga saad <stories>jälgida lugusid</stories>, <explore>lugeda pealkirju mistahes riigist või väljaandest</explore>, <search>otsida uudiseid</search> ja <saved>salvestada artikleid</saved>."
   },
   "trial": {
     "used": "Sellel kontol või telefonil on tasuta prooviperiood juba kasutatud.",

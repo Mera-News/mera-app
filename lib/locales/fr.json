@@ -3475,9 +3475,9 @@
     "enable": "Activer Mera AI",
     "profileKept": "Si vous avez créé un profil, il reste sur votre téléphone.",
     "noPaymentRequired": "Aucune carte bancaire n'est nécessaire.",
-    "freeCan": "Avec votre offre gratuite, vous pouvez suivre des sujets, lire les titres de n'importe quel pays ou média, rechercher dans l'actualité et enregistrer des articles.",
     "stillReads": "Mera lit l'actualité pour vous",
-    "stillTalk": "Vous pouvez parler à Mera AI"
+    "stillTalk": "Vous pouvez parler à Mera AI",
+    "freeCanLinks": "Avec votre forfait gratuit, vous pouvez <stories>suivre des sujets</stories>, <explore>lire les gros titres de n'importe quel pays ou média</explore>, <search>rechercher dans l'actualité</search> et <saved>enregistrer des articles</saved>."
   },
   "trial": {
     "used": "Ce compte ou ce téléphone a déjà eu un essai gratuit.",

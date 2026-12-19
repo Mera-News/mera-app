@@ -3749,9 +3749,9 @@
     "enable": "Galluogi Mera AI",
     "profileKept": "Os ydych wedi sefydlu proffil, mae'n dal ar eich ffôn.",
     "noPaymentRequired": "Nid oes angen manylion talu.",
-    "freeCan": "Gyda'ch cynllun am ddim gallwch ddilyn straeon, darllen penawdau o unrhyw wlad neu gyhoeddiad, chwilio'r newyddion a chadw erthyglau.",
     "stillReads": "Mae Mera yn darllen y newyddion i chi",
-    "stillTalk": "Gallwch siarad â Mera AI"
+    "stillTalk": "Gallwch siarad â Mera AI",
+    "freeCanLinks": "Gyda'ch cynllun am ddim gallwch <stories>ddilyn straeon</stories>, <explore>ddarllen penawdau o unrhyw wlad neu gyhoeddiad</explore>, <search>chwilio'r newyddion</search> a <saved>gadw erthyglau</saved>."
   },
   "trial": {
     "used": "Mae'r cyfrif neu'r ffôn hwn eisoes wedi cael treial am ddim.",

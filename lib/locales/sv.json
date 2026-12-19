@@ -3461,9 +3461,9 @@
     "enable": "Aktivera Mera AI",
     "profileKept": "Om du har skapat en profil finns den fortfarande på din telefon.",
     "noPaymentRequired": "Inga betalningsuppgifter krävs.",
-    "freeCan": "Med din gratisplan kan du följa berättelser, läsa rubriker från vilket land eller vilken publikation som helst, söka i nyheterna och spara artiklar.",
     "stillReads": "Mera läser nyheterna åt dig",
-    "stillTalk": "Du kan prata med Mera AI"
+    "stillTalk": "Du kan prata med Mera AI",
+    "freeCanLinks": "Med gratisplanen kan du <stories>följa nyheter</stories>, <explore>läsa rubriker från alla länder och publikationer</explore>, <search>söka i nyheterna</search> och <saved>spara artiklar</saved>."
   },
   "trial": {
     "used": "Det här kontot eller den här telefonen har redan haft en gratis provperiod.",

@@ -3464,9 +3464,9 @@
     "enable": "Mera AI aktivieren",
     "profileKept": "Wenn du ein Profil eingerichtet hast, ist es weiterhin auf deinem Handy.",
     "noPaymentRequired": "Keine Zahlungsdaten nötig.",
-    "freeCan": "Mit deinem kostenlosen Tarif kannst du Geschichten verfolgen, Schlagzeilen aus jedem Land und von jeder Publikation lesen, in den Nachrichten suchen und Artikel speichern.",
     "stillReads": "Mera liest die Nachrichten für dich",
-    "stillTalk": "Du kannst mit Mera AI sprechen"
+    "stillTalk": "Du kannst mit Mera AI sprechen",
+    "freeCanLinks": "Mit deinem kostenlosen Tarif kannst du <stories>Geschichten verfolgen</stories>, <explore>Schlagzeilen aus jedem Land und von jedem Medium lesen</explore>, <search>in den Nachrichten suchen</search> und <saved>Artikel speichern</saved>."
   },
   "trial": {
     "used": "Für dieses Konto oder Handy wurde bereits eine kostenlose Testphase genutzt.",

@@ -3464,9 +3464,9 @@
     "enable": "Mera AI inschakelen",
     "profileKept": "Als je een profiel hebt ingesteld, staat het nog op je telefoon.",
     "noPaymentRequired": "Geen betaalgegevens nodig.",
-    "freeCan": "Met je gratis abonnement kun je verhalen volgen, koppen lezen uit elk land of van elke uitgever, het nieuws doorzoeken en artikelen opslaan.",
     "stillReads": "Mera leest het nieuws voor je",
-    "stillTalk": "Je kunt met Mera AI praten"
+    "stillTalk": "Je kunt met Mera AI praten",
+    "freeCanLinks": "Met je gratis abonnement kun je <stories>verhalen volgen</stories>, <explore>koppen lezen uit elk land of van elke uitgever</explore>, <search>het nieuws doorzoeken</search> en <saved>artikelen opslaan</saved>."
   },
   "trial": {
     "used": "Dit account of deze telefoon heeft al een gratis proefperiode gehad.",

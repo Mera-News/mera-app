@@ -3466,9 +3466,9 @@
     "enable": "Mera AI'ı etkinleştir",
     "profileKept": "Bir profil oluşturduysan o hâlâ telefonunda.",
     "noPaymentRequired": "Ödeme bilgisi gerekmez.",
-    "freeCan": "Ücretsiz planınla haberleri takip edebilir, her ülkeden ya da yayından manşetleri okuyabilir, haberlerde arama yapabilir ve makaleleri kaydedebilirsin.",
     "stillReads": "Mera haberleri senin yerine okur",
-    "stillTalk": "Mera AI ile konuşabilirsin"
+    "stillTalk": "Mera AI ile konuşabilirsin",
+    "freeCanLinks": "Ücretsiz planınla <stories>haberleri takip edebilirsin</stories>, <explore>her ülkeden ya da yayıncıdan manşetleri okuyabilirsin</explore>, <search>haberlerde arama yapabilirsin</search> ve <saved>makaleleri kaydedebilirsin</saved>."
   },
   "trial": {
     "used": "Bu hesap veya telefon daha önce ücretsiz deneme kullanmış.",

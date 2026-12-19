@@ -3461,9 +3461,9 @@
     "enable": "Ota Mera AI käyttöön",
     "profileKept": "Jos olet luonut profiilin, se on edelleen puhelimellasi.",
     "noPaymentRequired": "Maksutietoja ei tarvita.",
-    "freeCan": "Ilmaisella paketilla voit seurata juttuja, lukea otsikoita mistä tahansa maasta tai julkaisusta, hakea uutisia ja tallentaa artikkeleita.",
     "stillReads": "Mera lukee uutiset puolestasi",
-    "stillTalk": "Mera AI on edelleen käytettävissä keskusteluun"
+    "stillTalk": "Mera AI on edelleen käytettävissä keskusteluun",
+    "freeCanLinks": "Ilmaisella paketilla voit <stories>seurata uutisjuttuja</stories>, <explore>lukea otsikoita mistä tahansa maasta tai julkaisusta</explore>, <search>hakea uutisia</search> ja <saved>tallentaa artikkeleita</saved>."
   },
   "trial": {
     "used": "Tällä tilillä tai puhelimella on jo ollut ilmainen kokeilu.",

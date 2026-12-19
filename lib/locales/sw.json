@@ -3461,9 +3461,9 @@
     "enable": "Washa Mera AI",
     "profileKept": "Ukishaweka wasifu, bado upo kwenye simu yako.",
     "noPaymentRequired": "Hakuna maelezo ya malipo yanayohitajika.",
-    "freeCan": "Ukiwa na mpango wako wa bure, unaweza kufuata habari, kusoma vichwa vya habari kutoka nchi au chapisho lolote, kutafuta habari na kuhifadhi makala.",
     "stillReads": "Mera anasoma habari kwa ajili yako",
-    "stillTalk": "Unaweza kuzungumza na Mera AI"
+    "stillTalk": "Unaweza kuzungumza na Mera AI",
+    "freeCanLinks": "Ukiwa na mpango wa bure, unaweza <stories>kufuata habari</stories>, <explore>kusoma vichwa vya habari kutoka nchi yoyote au chapisho lolote</explore>, <search>kutafuta habari</search> na <saved>kuhifadhi makala</saved>."
   },
   "trial": {
     "used": "Akaunti au simu hii tayari ilitumia jaribio la bure.",

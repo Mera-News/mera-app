@@ -3439,9 +3439,9 @@
     "enable": "メラAIを有効にする",
     "profileKept": "プロフィールを設定している場合、スマホに残ります。",
     "noPaymentRequired": "支払い情報は不要です。",
-    "freeCan": "無料プランでは、ストーリーをフォローしたり、どの国や媒体の見出しも読んだり、ニュースを検索したり、記事を保存したりできます。",
     "stillReads": "メラがニュースを読んでくれます",
-    "stillTalk": "メラAIと話せます"
+    "stillTalk": "メラAIと話せます",
+    "freeCanLinks": "無料プランでは、<stories>ストーリーをフォロー</stories>し、<explore>どの国や媒体の見出しでも読み</explore>、<search>ニュースを検索</search>し、<saved>記事を保存</saved>できます。"
   },
   "trial": {
     "used": "このアカウントまたは電話番号では、すでに無料トライアルを利用しています。",
