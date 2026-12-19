@@ -139,7 +139,11 @@ const CONTENT_TOP_GAP = PAGE_CONTENT_GAP;
  *  cast so the list keeps its one row type (the minimap and scrollToIndex only index the stories
  *  before it). */
 const DISCARDED_HEADER = { id: 'feed-discarded-header' } as FeedEntry;
-const cellZIndex = ({ index }: { index: number }) => ({ zIndex: Math.max(1, 100_000 - index) });
+// Only a leaving card gets a zIndex. On Fabric any zIndex reorders the native children, and iOS
+// maintainVisibleContentPosition anchors on the first child in that order below the offset: with a
+// zIndex on every cell that was the end card, so a row shrinking anywhere above it pulled the list
+// back mid-drag and slid the header in.
+const LEAVING_Z = { zIndex: 1 } as const;
 
 // ── Arrival transition ──────────────────────────────────────────────────────
 //
@@ -375,6 +379,10 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   // even when its row never mounted. Then it is listed in the collapsed Discarded section.
   const motion = useMotionAllowed();
   const leavingList = useMemo(() => [...leavingIds], [leavingIds]);
+  const leavingCellStyle = useCallback(
+    ({ item }: { item: FeedEntry }) => (leavingIds.has(item.id) ? LEAVING_Z : undefined),
+    [leavingIds],
+  );
   useLeaveFallback(leavingList, motion, onLeaveGone);
   // Never on an empty list: the list's empty state (skeleton, processing card, shortcuts, a filter's
   // empty block) would give way to a lone section.
@@ -605,9 +613,8 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         data={rows}
         extraData={cellState}
         keyExtractor={keyExtractor}
-        // Each cell paints over the ones below it, so a leaving card flies over the cards it
-        // passes instead of under them (later siblings paint on top by default).
-        CellRendererComponentStyle={cellZIndex}
+        // A leaving card paints over the cards it flies past (later siblings paint on top by default).
+        CellRendererComponentStyle={leavingCellStyle}
         renderItem={renderItem}
         viewabilityConfigCallbackPairs={viewabilityConfigCallbackPairs}
         onScrollToIndexFailed={onScrollToIndexFailed}

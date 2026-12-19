@@ -251,15 +251,14 @@ it('the Unread header shows a live 0 once every unread article is read', async (
   expect(screen.getByTestId('feed-not-read-divider')).toHaveTextContent(/0 articles Mera hasn't read/);
 });
 
-it('an earlier cell paints over the cells below it, so a leaving card flies over them', async () => {
-  feed();
+it('only a leaving card carries a zIndex, so iOS keeps the list anchored on the row on screen', async () => {
+  // A zIndex on every cell reorders Fabric's native children, and MVCP then anchors on the end
+  // card: a row shrinking above it pulled the list back mid-drag and slid the header in.
+  feed({ leavingIds: new Set(['u1']) });
   await show();
-  // The list passes its props through to its scroll view, where the cell style function is visible.
-  const cellStyle = screen.getByTestId('feed-list').props.CellRendererComponentStyle as (a: { item: unknown; index: number }) => { zIndex: number };
-  const z = (index: number) => cellStyle({ item: pick, index }).zIndex;
-  expect(z(0)).toBeGreaterThan(z(1));
-  expect(z(1)).toBeGreaterThan(z(2));
-  expect(z(2)).toBeGreaterThan(0);
+  const cellStyle = screen.getByTestId('feed-list').props.CellRendererComponentStyle as (a: { item: { id: string }; index: number }) => { zIndex: number } | undefined;
+  expect(cellStyle({ item: pick, index: 0 })).toBeUndefined();
+  expect(cellStyle({ item: u1, index: 1 })?.zIndex).toBeGreaterThan(0);
 });
 
 it('no Discarded section when nothing is discarded', async () => {
