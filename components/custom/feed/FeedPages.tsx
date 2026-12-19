@@ -13,9 +13,12 @@ import TabPages from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import ProfileHub from '@/components/custom/you/ProfileHub';
 import { setTabDot, useCurrentSurface } from '@/components/custom/nav/current-surface';
+import LockedForYou from '@/components/custom/for-you/locked/LockedForYou';
+import LockedLoading from '@/components/custom/for-you/locked/LockedLoading';
 import { usePageOrder } from '@/lib/navigation/page-order';
 import { buildFeedList } from '@/lib/stores/feed-list-selector';
 import { useForYouSuggestions } from '@/lib/stores/selectors';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useIsFocused } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +33,7 @@ const NO_EXCLUSIONS: Set<string> = new Set();
  * which ingests only while active. Cleared on opening the tab. Counted only
  * while the tab is unfocused, so the Feed's own render pays nothing.
  */
-export function useFeedTabDot(): void {
+export function useFeedTabDot(locked = false): void {
   // The tab, not the index screen: Profile's screens are pushed in this stack, and a push there
   // blurs the index while the reader is still in For you.
   const indexFocused = useIsFocused();
@@ -44,16 +47,20 @@ export function useFeedTabDot(): void {
     emptyAtLeave.current = null;
   }, [focused]);
   useEffect(() => {
-    if (focused) return;
+    // Free has no feed to fill: the lock never lights the tab.
+    if (focused || locked) return;
     const empty =
       buildFeedList(suggestions, NO_EXCLUSIONS, Date.now(), null, { includeReasonPending: true }).length === 0;
     if (emptyAtLeave.current === null) emptyAtLeave.current = empty;
     else if (emptyAtLeave.current && !empty) setTabDot('feed', true);
-  }, [focused, suggestions]);
+  }, [focused, suggestions, locked]);
 }
 
 export function FeedPages() {
-  useFeedTabDot();
+  // Off is Free: the locked screen replaces the pager, so there is no header, Feed bar or progress.
+  // Unknown shows loading, never the lock. Pages and hooks below run for every answer (hook order).
+  const meraAi = useMeraAi();
+  useFeedTabDot(meraAi === 'off');
   const { t } = useTranslation();
   const order = usePageOrder('feed');
   const pills: PagePill[] = useMemo(
@@ -79,6 +86,9 @@ export function FeedPages() {
   // (it fades out with the swipe to Profile).
   const feedIndex = Math.max(0, pills.findIndex((p) => p.id === 'feed'));
   const headerEdge = useMemo(() => <FeedHeaderProgress pageIndex={feedIndex} />, [feedIndex]);
+
+  if (meraAi === 'off') return <LockedForYou />;
+  if (meraAi === 'unknown') return <LockedLoading />;
 
   return (
     <View style={{ flex: 1 }}>

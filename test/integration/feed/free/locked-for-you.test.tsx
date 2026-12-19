@@ -1,0 +1,161 @@
+// The For You tab on Free: the locked screen, its loading state, the Try / Enable buttons and the fact
+// routes. Real stores, real trial client over the mock backend; faked: the pager (TabPages, heavy),
+// its two pages, and the router.
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import React from 'react';
+import { Text } from 'react-native';
+
+import FeedPages from '@/components/custom/feed/FeedPages';
+import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate';
+import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
+import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
+import { PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
+import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
+import { http, HttpResponse, initI18nEn, server, setScenario, signInFixtureAccount } from '@/test/helpers';
+
+jest.mock('expo-router', () => ({
+  __esModule: true,
+  router: {
+    push: jest.fn(),
+    replace: jest.fn(),
+    navigate: jest.fn(),
+    dismissAll: jest.fn(),
+    canDismiss: jest.fn(() => false),
+  },
+  useIsFocused: () => true,
+  useNavigation: () => ({ addListener: () => () => undefined, isFocused: () => true }),
+  useFocusEffect: jest.fn(),
+}));
+jest.mock('@/components/custom/nav/TabPages', () => {
+  const { View } = require('react-native');
+  return { __esModule: true, default: () => <View testID="tab-pages" /> };
+});
+jest.mock('@/components/custom/feed/FeedPage', () => ({ __esModule: true, default: () => null }));
+jest.mock('@/components/custom/you/ProfileHub', () => ({ __esModule: true, default: () => null }));
+jest.mock('@/components/custom/feed/FeedHeaderProgress', () => ({ __esModule: true, default: () => null }));
+
+jest.setTimeout(30_000);
+
+function setAccess(tier: string | null, trial: { eligible: boolean } | null) {
+  // The screen asks the server on mount, so the mock backend answers the same as the store.
+  setScenario({ trial: trial ? (trial.eligible ? 'eligible' : 'used') : 'off', tier: (tier ?? 'none') as 'none' });
+  useSubscriptionStore.setState({
+    serverTier: tier,
+    trialOffer: trial ? { eligible: trial.eligible, days: 30, endsAt: null } : null,
+  });
+}
+
+beforeAll(async () => {
+  await initI18nEn();
+});
+
+beforeEach(async () => {
+  useSubscriptionStore.getState().reset();
+  resetMeraAi();
+  resetEntitlementSyncState();
+  resetPendingPage();
+  clearAppSheet();
+  (router.push as jest.Mock).mockClear();
+  await signInFixtureAccount();
+});
+
+describe('For You while Mera AI is off', () => {
+  it('shows the lock and no For You header', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    expect(view.getByTestId('feed-locked')).toBeTruthy();
+    expect(view.queryByTestId('tab-pages')).toBeNull();
+    expect(view.queryByTestId('feed-pages')).toBeNull();
+  });
+
+  it('shows loading, never the lock, while the access is unknown', async () => {
+    const view = await render(<FeedPages />);
+    expect(view.getByTestId('feed-locked-loading')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked')).toBeNull();
+  });
+
+  it('shows the feed pages (and no lock) while Mera AI is on', async () => {
+    setAccess('individual', null);
+    const view = await render(<FeedPages />);
+    expect(view.getByTestId('tab-pages')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked')).toBeNull();
+  });
+
+  it('offers Try with the no-payment line while the trial is on offer', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    expect(view.getByText('Try Mera AI free for 30 days')).toBeTruthy();
+    expect(view.getByText('No payment details. Goes back to Free on its own.')).toBeTruthy();
+    expect(view.getByText("If you've set up a profile, it's still on your phone.")).toBeTruthy();
+    expect(view.queryByTestId('feed-locked-enable')).toBeNull();
+  });
+
+  it('offers Enable Mera AI once the trial is used, and it opens the paywall', async () => {
+    setAccess('none', { eligible: false });
+    const view = await render(<FeedPages />);
+    expect(view.queryByTestId('feed-locked-try')).toBeNull();
+    expect(view.queryByText('No payment details. Goes back to Free on its own.')).toBeNull();
+    await fireEvent.press(view.getByTestId('feed-locked-enable'));
+    expect(router.push).toHaveBeenCalledWith(PAYWALL_ROUTE);
+  });
+
+  it('started: leaves the lock, asks for the Profile page and opens the Add a fact sheet', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId('feed-locked-try'));
+    await waitFor(() => expect(view.queryByTestId('feed-locked')).toBeNull());
+    expect(view.getByTestId('tab-pages')).toBeTruthy();
+    expect(consumePendingPage('feed')?.page).toBe('profile');
+    expect(useAppSheet.getState().sheet).toEqual({ kind: 'fact' });
+  });
+
+  it('used: turns Try into Enable Mera AI with a notice', async () => {
+    setAccess('none', { eligible: true });
+    // The offer read said eligible a moment ago; the start answers that another account used it.
+    server.use(http.post('*/api/auth/trial/start', () => HttpResponse.json({ result: 'used' })));
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId('feed-locked-try'));
+    await waitFor(() => expect(view.getByText('This account or phone already had a free trial.')).toBeTruthy());
+    expect(view.getByTestId('feed-locked-enable')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked-try')).toBeNull();
+    expect(useAppSheet.getState().sheet).toBeNull();
+  });
+
+  it('failed: keeps Try and says so', async () => {
+    setScenario({ trial: 'eligible', tier: 'none' });
+    server.use(http.post('*/api/auth/trial/start', () => HttpResponse.json({}, { status: 500 })));
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId('feed-locked-try'));
+    await waitFor(() => expect(view.getByText('Something went wrong. Try again.')).toBeTruthy());
+    expect(view.getByTestId('feed-locked-try')).toBeTruthy();
+  });
+});
+
+describe('fact routes while Mera AI is off', () => {
+  const Probe = () => (
+    <MeraAiRouteGate>
+      <Text testID="fact-content">fact</Text>
+    </MeraAiRouteGate>
+  );
+
+  it('redirect to For You', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<Probe />);
+    expect(view.queryByTestId('fact-content')).toBeNull();
+    await act(async () => {});
+    expect(consumePendingPage('feed')?.page).toBe('feed');
+  });
+
+  it('show their content while Mera AI is on or unknown', async () => {
+    setAccess('individual', null);
+    const on = await render(<Probe />);
+    expect(on.getByTestId('fact-content')).toBeTruthy();
+    useSubscriptionStore.getState().reset();
+    const unknown = await render(<Probe />);
+    expect(unknown.getByTestId('fact-content')).toBeTruthy();
+  });
+});
