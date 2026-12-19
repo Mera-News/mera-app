@@ -10,6 +10,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
 import { useSupportAction } from '@/lib/intercom';
 import { useColors } from '@/lib/theme/tokens';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { planCardAction } from './plan-card';
 import ReadingMeter, { useReadingFetch } from './ReadingMeter';
 import { useManageSubscription } from './useManageSubscription';
 import { useRestorePurchases } from './useRestorePurchases';
@@ -55,6 +58,11 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
         isPaid,
     } = useManageSubscription();
     const confirming = purchaseStatus === 'confirming';
+    const trialEndsAt = useSubscriptionStore((s) => s.trialEndsAt);
+    const serverPaid = useSubscriptionStore((s) => s.serverPaid);
+    const meraAi = useMeraAi();
+    // A running trial answers `individual` from the server but is not a paid plan: it is checked before the granted branch below.
+    const trial = planCardAction({ loaded: true, paidTier: planDisplay.tier, paid: planDisplay.pending || serverPaid === true, trialEndsAt, trialOffer: null, now: Date.now() }).trialEndsAt;
     const plansOpened = useRef(false);
     useEffect(() => {
         if (!openPlans || plansOpened.current) return;
@@ -85,6 +93,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
 
     /** The plan name, qualified when the server has not confirmed it yet. */
     const planLabelText = (): string => {
+        if (trial) return t('subscription.planIndividual');
         if (!isPaid) return t('subscription.freePlan');
         const name = planName(effectiveTier);
         return planDisplay.pending
@@ -96,6 +105,10 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
     // on ...", or "Expires on ..." (FinalSettings #4).
     // A granted Starter (no store entitlement) says it is free; with no plan the title already does.
     const planLine: string | null = (() => {
+        if (trial) {
+            const date = formatDate(trial);
+            return date ? t('settings.trialEndsOn', { date }) : null;
+        }
         if (!activeEntitlement) return !isPaid ? null : isPremium ? t('subscription.active') : t('subscription.freePlan');
         const date = formatDate(activeEntitlement.expirationDate);
         if (!date) return t('subscription.lifetime');
@@ -180,20 +193,25 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
                             {planLine ? <Text style={{ color: colors.ink2, fontSize: 14 }}>{planLine}</Text> : null}
                         </View>
 
-                        <View testID="manage-usage" style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
-                            <ReadingMeter size="screen" {...reading} />
-                        </View>
+                        {/* Free reads nothing for you: no meter and no analysed counts. */}
+                        {meraAi === 'off' ? null : (
+                            <>
+                                <View testID="manage-usage" style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
+                                    <ReadingMeter size="screen" {...reading} />
+                                </View>
 
-                        {/* The last 24 hours: the same four numbers the Feed's
-                            status card uses (useFeedCounts), so no new counter. */}
-                        <View style={{ flexDirection: 'row', gap: 10 }}>
-                            {tile(counts.articleCount, t('subscription.available24h'), 'manage-available')}
-                            {tile(counts.analysedCount, t('subscription.analysedForYou'), 'manage-analysed')}
-                        </View>
-                        <View style={{ flexDirection: 'row', gap: 10 }}>
-                            {tile(discarded, t('subscription.discarded'), 'manage-discarded')}
-                            {tile(counts.relevantCount, t('subscription.relevantSoFar'), 'manage-relevant')}
-                        </View>
+                                {/* The last 24 hours: the same four numbers the Feed's
+                                    status card uses (useFeedCounts), so no new counter. */}
+                                <View style={{ flexDirection: 'row', gap: 10 }}>
+                                    {tile(counts.articleCount, t('subscription.available24h'), 'manage-available')}
+                                    {tile(counts.analysedCount, t('subscription.analysedForYou'), 'manage-analysed')}
+                                </View>
+                                <View style={{ flexDirection: 'row', gap: 10 }}>
+                                    {tile(discarded, t('subscription.discarded'), 'manage-discarded')}
+                                    {tile(counts.relevantCount, t('subscription.relevantSoFar'), 'manage-relevant')}
+                                </View>
+                            </>
+                        )}
 
                         <Pressable
                             testID="manage-view-plans"

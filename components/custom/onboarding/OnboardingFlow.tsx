@@ -1,11 +1,10 @@
-// The onboarding flow, one page at a time: Meet Mera, the world's news, then country, one or two
-// follows, one or two facts, a recap, sources and notification hours. Each question is an ask page followed by a
-// news page for its answer; a floating Continue (flow/continue.ts) moves on. Mounted only by
+// The onboarding flow, one page at a time: the world's news, then country, one or two follows,
+// sources and notification hours. It collects no facts: a reader adds them once Mera AI is on.
+// Each question shows the news for its answer; a floating Continue (flow/continue.ts) moves on. Mounted only by
 // OnboardingScreen (the one chokepoint).
 //
 // Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on
-// every move, so leaving the app or a kill comes back to the same step (a news page whose answer is gone
-// reads as its ask page). With no usable row it starts at the first step whose minimum is unmet.
+// every move, so leaving the app or a kill comes back to the same step. With no usable row it starts at the first step whose minimum is unmet.
 // `markOnboardingStarted` still runs first: without the 'false' row a reader killed after one fact
 // would relaunch as done (onboarding-done.ts). The route is restart-blocked, so no hold is taken.
 //
@@ -47,7 +46,6 @@ import {
     firstUnmetStep,
     nextStep,
     previousStep,
-    resolveStep,
     skipStep,
     type OnboardingStepId,
 } from './flow/onboarding-step';
@@ -62,7 +60,6 @@ import ScopePreview from './parts/ScopePreview';
 import TopBar from './parts/TopBar';
 import { flushPendingNotificationHours, savePendingNotificationHours } from './pending-notification-hours';
 import CountryStep from './steps/CountryStep';
-import FactsStep from './steps/FactsStep';
 import FollowStep from './steps/FollowStep';
 import MessageStep from './steps/MessageStep';
 import NotificationsStep from './steps/NotificationsStep';
@@ -80,23 +77,13 @@ const CONTINUE_CLEARANCE = 86;
 /** The message screens besides Meet Mera: copy key and testID base (Continue leads to the next page). */
 const INTROS = {
     followIntro: { key: 'followIntro', id: 'follow-intro' },
-    factsIntro: { key: 'factsIntro', id: 'facts-intro' },
 } as const;
-const RECAP_ID = 'recap';
 
 const ASK_STEPS = {
     country: CountryStep,
     follow1: FollowStep,
     follow2: FollowStep,
-    fact1: FactsStep,
-    fact2: FactsStep,
     sources: SourcesStep,
-} as const;
-
-/** The dedicated fact news pages and the page they show (the world page is the World list, ScopePreview). */
-const NEWS_PAGES = {
-    fact1News: { kind: 'fact', id: 'fact1', nth: 1, moment: 'onboarding.v2.moments.firstFact' },
-    fact2News: { kind: 'fact', id: 'fact2', nth: 2, moment: 'onboarding.v2.moments.secondFact' },
 } as const;
 
 /** News rendered inline under the question on country and follow pages (no dedicated page). The
@@ -138,8 +125,6 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
 
     // The World or country list that has answered (`world`, `country:NL`): its page shows Continue.
     const [settledKey, setSettledKey] = useState<string | null>(null);
-    // The fact news page whose preview shows cards or its settled empty line (`fact1News`): its page shows Continue.
-    const [factShownStep, setFactShownStep] = useState<string | null>(null);
 
     const [step, setStep] = useState<OnboardingStepId | null>(null);
     // undefined while the row is read; null when there is none.
@@ -166,7 +151,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     // Resume once both the row and the saved counts have been read (never on a false zero).
     useEffect(() => {
         if (step || stored === undefined || !counts) return;
-        setStep(stored ? resolveStep(stored, counts) : firstUnmetStep(counts));
+        setStep(stored ?? firstUnmetStep(counts));
     }, [step, stored, counts]);
 
     const goTo = useCallback((next: OnboardingStepId) => {
@@ -184,7 +169,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             return true;
         }
         if (registry.closeTop()) return true;
-        const prev = step && counts ? previousStep(step, counts) : null;
+        const prev = step ? previousStep(step) : null;
         if (prev) {
             goTo(prev);
         } else {
@@ -241,9 +226,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     function renderStep() {
         if (!step || !counts) return <LoadingMark />;
 
-        if (step === 'followIntro' || step === 'factsIntro') {
+        if (step === 'followIntro') {
             const intro = INTROS[step];
-            const prev = previousStep(step, counts);
+            const prev = previousStep(step);
             const next = nextStep(step);
             return (
                 <View style={styles.root} testID="onboarding-screen">
@@ -259,27 +244,6 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             );
         }
 
-        if (step === 'recap') {
-            const prev = previousStep(step, counts);
-            const next = nextStep(step);
-            return (
-                <View style={styles.root} testID="onboarding-screen">
-                    <MessageStep
-                        line={t('onboarding.v2.recap.line', {
-                            stories: t('onboarding.v2.recap.stories', { count: counts.follows }),
-                            facts: t('onboarding.v2.recap.facts', { count: counts.facts }),
-                        })}
-                        button={t('onboarding.v2.recap.continue')}
-                        onNext={() => next && goTo(next)}
-                        onBack={prev ? () => goTo(prev) : undefined}
-                        testID={`onboarding-${RECAP_ID}`}
-                        buttonTestID={`onboarding-${RECAP_ID}-continue`}
-                        mark="button"
-                    />
-                </View>
-            );
-        }
-
         // A step calls onDone only after its own save resolved, before the live counts have seen the row, so
         // it moves on without looking at them.
         const next = nextStep(step);
@@ -290,15 +254,11 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             step === 'notifications'
                 ? () => void finish([])
                 : () => skipTo && goTo(skipTo);
-        const news = step in NEWS_PAGES ? NEWS_PAGES[step as keyof typeof NEWS_PAGES] : null;
         const inline = step in INLINE_NEWS ? INLINE_NEWS[step as keyof typeof INLINE_NEWS] : null;
-        const newsMeta = news ?? inline;
-        const nth = 'nth' in (newsMeta ?? {}) ? (newsMeta as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
+        const newsMeta = inline;
+        const nth = 'nth' in (newsMeta ?? {}) ? (newsMeta as { nth: 1 | 2 }).nth : step === 'follow2' ? 2 : 1;
         const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;
         const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
-        // A fact page's Continue appears only once its preview shows cards or the settled empty line,
-        // never over the loader (the group turns ready on rows the preview does not show yet).
-        const newsReady = factShownStep === step;
         // Country and follow show Continue only once their news is on screen (owner); an empty or failed group
         // counts, so a reader with no news is never stuck.
         const newsShown = group != null && (group.cards.length > 0 || group.status === 'empty' || group.status === 'error' || group.status === 'offline');
@@ -358,16 +318,6 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         ) : step === 'world' ? (
                             <NewsScreen key={step} onNext={onDone} ready={previewSettled}>
                                 <ScopePreview country={null} onSettled={() => setSettledKey('world')} testID="onboarding-news-world" />
-                            </NewsScreen>
-                        ) : news ? (
-                            <NewsScreen key={step} onNext={onDone} ready={newsReady}>
-                                <NewsPage
-                                    kind={news.kind}
-                                    group={group}
-                                    moment={'moment' in news ? t(news.moment) : undefined}
-                                    onShownChange={(shown) => setFactShownStep(shown ? step : null)}
-                                    testID={`onboarding-news-${news.id}`}
-                                />
                             </NewsScreen>
                         ) : (
                             <ScrollView

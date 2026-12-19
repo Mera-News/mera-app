@@ -1,49 +1,30 @@
-// The onboarding pages and what a reader needs before the news page after an ask is allowed to show
-// (owner, v3): country, one follow and one fact are required; the second follow and fact are
-// optional, and only follow2, fact2 and Sources have Skip. Pure: the saved counts come from
-// lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
+// The onboarding pages and what a reader needs before the news page after an ask is allowed to show:
+// a country and one follow are required; follow2 and Sources have Skip. Onboarding collects no facts
+// (a fact is added once Mera AI is on, see the landing in lib/onboarding-landing.ts). Pure: the saved
+// counts come from lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
 
 import type { OnboardingCounts } from '@/lib/onboarding-data/progress';
 
 export type { OnboardingCounts };
 
-export const ONBOARDING_STEPS = [
-    'world',
-    'country',
-    'followIntro',
-    'follow1',
-    'follow2',
-    'factsIntro',
-    'fact1',
-    'fact1News',
-    'fact2',
-    'fact2News',
-    'recap',
-    'sources',
-    'notifications',
-] as const;
+export const ONBOARDING_STEPS = ['world', 'country', 'followIntro', 'follow1', 'follow2', 'sources', 'notifications'] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
 /** Screens with one message and a button, not counted in the dots. */
-export const MESSAGE_STEPS = ['followIntro', 'factsIntro', 'recap'] as const;
+export const MESSAGE_STEPS = ['followIntro'] as const;
 export type MessageStepId = (typeof MESSAGE_STEPS)[number];
 
 export const MIN_FOLLOWS = 1;
-export const MIN_FACTS = 1;
 
-/** The 7 dots: each ask page and the news page after it share one. */
+/** The 5 dots: each ask page and the news page after it share one. */
 const DOT: Partial<Record<OnboardingStepId, number>> = {
     world: 1,
     country: 2,
     follow1: 3,
     follow2: 4,
-    fact1: 5,
-    fact1News: 5,
-    fact2: 6,
-    fact2News: 6,
-    sources: 7,
-    notifications: 7,
+    sources: 5,
+    notifications: 5,
 };
-export const DOT_COUNT = 7;
+export const DOT_COUNT = 5;
 
 export function isMessageStep(step: OnboardingStepId): step is MessageStepId {
     return (MESSAGE_STEPS as readonly string[]).includes(step);
@@ -54,54 +35,33 @@ export function dotNumber(step: OnboardingStepId): number | null {
     return DOT[step] ?? null;
 }
 
-/** A fact news page whose answer is missing reads as its ask page; every other page is itself. */
-export function resolveStep(step: OnboardingStepId, counts: OnboardingCounts): OnboardingStepId {
-    switch (step) {
-        case 'fact1News':
-            return counts.facts >= 1 ? step : 'fact1';
-        case 'fact2News':
-            return counts.facts >= 2 ? step : 'fact2';
-        default:
-            return step;
-    }
-}
-
 export function nextStep(step: OnboardingStepId): OnboardingStepId | null {
     return ONBOARDING_STEPS[ONBOARDING_STEPS.indexOf(step) + 1] ?? null;
 }
 
-/** Where Skip leads: an ask page skips its own answer; a fact news page skips to the next page. */
+/** Where Skip leads: an ask page skips its own answer. */
 export function skipStep(step: OnboardingStepId): OnboardingStepId | null {
     switch (step) {
         case 'country':
             return 'followIntro';
         case 'follow1':
             return 'follow2';
-        case 'follow2':
-            return 'factsIntro';
-        case 'fact1':
-            return 'fact2';
-        case 'fact2':
-            return 'recap';
-        case 'sources':
-            return 'notifications';
         default:
             return nextStep(step);
     }
 }
 
-/** The page Back goes to: the list order, skipping a fact news page whose answer is gone; null at the first page. */
-export function previousStep(step: OnboardingStepId, counts: OnboardingCounts): OnboardingStepId | null {
+/** The page Back goes to: the list order; null at the first page. */
+export function previousStep(step: OnboardingStepId): OnboardingStepId | null {
     const i = ONBOARDING_STEPS.indexOf(step);
-    return i > 0 ? resolveStep(ONBOARDING_STEPS[i - 1], counts) : null;
+    return i > 0 ? ONBOARDING_STEPS[i - 1] : null;
 }
 
 /** Where a reader with no usable stored step starts: the world news when nothing is saved (Meet Mera is the sign-in screen now), else the first unmet minimum. */
 export function firstUnmetStep(counts: OnboardingCounts): OnboardingStepId {
     if (!counts.country && counts.follows === 0 && counts.facts === 0 && counts.sources === 0) return 'world';
     if (!counts.country) return 'country';
-    if (counts.follows < MIN_FOLLOWS) return 'followIntro';
-    return counts.facts < MIN_FACTS ? 'factsIntro' : 'sources';
+    return counts.follows < MIN_FOLLOWS ? 'followIntro' : 'sources';
 }
 
 export function isOnboardingStepId(value: unknown): value is OnboardingStepId {

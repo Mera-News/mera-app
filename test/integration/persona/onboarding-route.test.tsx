@@ -19,7 +19,10 @@ jest.mock('@/components/custom/onboarding/OnboardingScreen', () => ({
   },
 }));
 
-it('lands on the Feed (D3) and starts a feed sync past the debounce', async () => {
+const mockLand = jest.fn();
+jest.mock('@/components/custom/onboarding/onboarding-landing', () => ({ land: () => mockLand() }));
+
+it('lands through the onboarding landing (Feed, see onboarding-landing.test) and starts a feed sync past the debounce', async () => {
   const trigger = jest.spyOn(AppScheduler, 'trigger').mockResolvedValue('ran');
   await setSetting('cached_user_id', 'user-1');
   await render(<Onboarding />);
@@ -27,7 +30,7 @@ it('lands on the Feed (D3) and starts a feed sync past the debounce', async () =
 
   finish?.();
 
-  expect(router.replace).toHaveBeenCalledWith('/logged-in/app_container/feed');
+  expect(mockLand).toHaveBeenCalledTimes(1);
   expect(router.replace).not.toHaveBeenCalledWith('/logged-in/app_container/world');
   expect(trigger).toHaveBeenCalledWith('feed-sync', undefined, { bypassDebounce: true });
   trigger.mockRestore();

@@ -1,0 +1,88 @@
+// The Settings plan card: the plan name, its one button (Try free, Subscribe, See plans) and the trial
+// line. The server answers at the edge of the card (billing and the trial offer are stubbed), the stores
+// are real.
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import React from 'react';
+
+import SettingsUsageCard from '@/components/custom/config-mera/SettingsUsageCard';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { initI18nEn } from '@/test/helpers';
+
+const mockStartTrial = jest.fn();
+const mockOpenProfile = jest.fn();
+const mockBilling = jest.fn();
+
+jest.mock('@/lib/billing-service', () => ({ fetchUserBilling: () => mockBilling() }));
+jest.mock('@/lib/subscription/trial', () => ({
+    startTrial: () => mockStartTrial(),
+    useServerTrialOffer: () => jest.requireActual('@/lib/stores/subscription-store').useSubscriptionStore((s: { trialOffer: unknown }) => s.trialOffer),
+}));
+jest.mock('@/lib/subscription/mera-ai-navigation', () => ({
+    openForYouProfileWithAddFact: () => mockOpenProfile(),
+    PAYWALL_ROUTE: '/logged-in/preferences/manage-subscription?plans=1',
+}));
+
+const offer = (eligible: boolean) => ({ eligible, days: 30, endsAt: null });
+const free = (eligible: boolean) => {
+    mockBilling.mockResolvedValue({ subscriptionTier: 'none' });
+    useSubscriptionStore.setState({ trialOffer: offer(eligible), serverTier: 'none' });
+};
+const button = () => screen.findByTestId('settings-manage-plan');
+
+beforeAll(initI18nEn);
+beforeEach(() => {
+    jest.clearAllMocks();
+    useSubscriptionStore.getState().reset();
+});
+
+it('Free with a trial on offer reads Free, Try free; a tap starts the trial and opens Profile with Add a fact', async () => {
+    free(true);
+    mockStartTrial.mockResolvedValue('started');
+    await render(<SettingsUsageCard />);
+    expect(await screen.findByText('Free')).toBeTruthy();
+    expect(await screen.findByText('Try free')).toBeTruthy();
+    await fireEvent.press(await button());
+    await waitFor(() => expect(mockOpenProfile).toHaveBeenCalledTimes(1));
+    expect(router.push).not.toHaveBeenCalled();
+});
+
+it('a trial the account already used turns the button into Subscribe, which opens the paywall', async () => {
+    free(false);
+    await render(<SettingsUsageCard />);
+    expect(await screen.findByText('Subscribe')).toBeTruthy();
+    await fireEvent.press(await button());
+    expect(router.push).toHaveBeenCalledWith('/logged-in/preferences/manage-subscription?plans=1');
+    expect(mockStartTrial).not.toHaveBeenCalled();
+});
+
+it('a trial that answers used flips the card to Subscribe and starts nothing else', async () => {
+    free(true);
+    mockStartTrial.mockImplementation(async () => {
+        useSubscriptionStore.setState({ trialOffer: offer(false) });
+        return 'used';
+    });
+    await render(<SettingsUsageCard />);
+    await fireEvent.press(await button());
+    expect(await screen.findByText('Subscribe')).toBeTruthy();
+    expect(mockOpenProfile).not.toHaveBeenCalled();
+});
+
+it('a running trial reads Individual, See plans, with the end date and no reading percent', async () => {
+    const ends = new Date(Date.now() + 20 * 86_400_000).toISOString();
+    mockBilling.mockResolvedValue({ subscriptionTier: 'individual' });
+    useSubscriptionStore.setState({ trialOffer: { eligible: false, days: 30, endsAt: ends }, trialEndsAt: ends, serverTier: 'individual', serverPaid: false });
+    await render(<SettingsUsageCard />);
+    expect(await screen.findByText('See plans')).toBeTruthy();
+    expect(screen.getByText(/^Free trial ends on /)).toBeTruthy();
+    expect(screen.queryByText('Try free')).toBeNull();
+});
+
+it('Free shows no usage meter', async () => {
+    free(false);
+    await render(<SettingsUsageCard />);
+    await screen.findByText('Subscribe');
+    await act(async () => undefined);
+    expect(screen.queryByTestId('reading-meter', { includeHiddenElements: true })).toBeNull();
+    expect(screen.queryByTestId('reading-mode', { includeHiddenElements: true })).toBeNull();
+});

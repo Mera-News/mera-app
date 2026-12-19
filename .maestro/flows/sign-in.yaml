@@ -85,67 +85,13 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-continue"
-# Follow 2: skip.
+# Follow 2: skip, then Sources (I read) is next.
 - extendedWaitUntil:
     visible:
       id: "onboarding-skip"
     timeout: 30000
 - tapOn:
     id: "onboarding-skip"
-# The facts message: its own button, not the floating Continue.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-facts-intro-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-facts-intro-continue"
-# Fact 1: type it, close the keyboard, Add the reading the fact card has picked.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-fact-input"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-fact-input"
-- inputText: "cycle to work"
-- pressKey: Enter
-- extendedWaitUntil:
-    visible:
-      id: "fact-choice-add-0"
-    timeout: 30000
-- tapOn:
-    id: "fact-choice-add-0"
-# Add saves the fact; its topics card shows, then Continue.
-- extendedWaitUntil:
-    visible:
-      id: "chat-topics-card"
-    timeout: 60000
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-# Fact 1 news.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-# Fact 2: skip.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-skip"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-skip"
-# Recap.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-recap-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-recap-continue"
 # I read: skip with no picks.
 - extendedWaitUntil:
     visible:
@@ -170,8 +116,14 @@ appId: ${APP_ID}
     optional: true
 - tapOn:
     id: "onboarding-continue"
-# A finished onboarding lands on the Feed, with the first sync running behind it.
-- extendedWaitUntil:
-    visible:
-      id: "feed-screen"
-    timeout: 60000
+# Onboarding collects no facts. Where it lands depends on Mera AI: on (the mock's default tier) opens
+# For You's Profile page with the Add a fact sheet over it, off (scenario tier none) the locked For You
+# screen. The landing waits up to 2.5 s for the plan answer, so give it a moment, then close the sheet if it is up.
+- waitForAnimationToEnd:
+    timeout: 6000
+- runFlow:
+    when:
+      visible:
+        id: "sheet-fact"
+    commands:
+      - back
