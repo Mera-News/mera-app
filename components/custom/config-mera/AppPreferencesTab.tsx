@@ -13,21 +13,15 @@ import { getNativeLanguageName } from '@/lib/translation-service';
 import { getAppVersion, getGitCommit } from '@/lib/version';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, Share, View } from 'react-native';
 import { TEXT_SIZE_LABEL_KEYS } from './DisplaySettingsScreen';
 import SettingsUsageCard from './SettingsUsageCard';
 import SupportIdCopy, { useSupportId } from './SupportIdCopy';
 import { useAppPreferences } from './useAppPreferences';
-import { PAGE_META, PAGE_SIDE_INSET, type PageExplainer, type PageMeta } from '@/components/custom/nav/page-registry';
-import PageExplainerSheet from '@/components/custom/nav/PageExplainerSheet';
+import { PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { useExportHistory } from './use-export-history';
-
-/** Settings > How Mera works lists every page explainer, in registry order: the only door to them. */
-const EXPLAINER_PAGES = (Object.entries(PAGE_META) as [string, PageMeta][]).filter(
-    (entry): entry is [string, PageMeta & { explainer: PageExplainer }] => entry[1].explainer != null,
-);
 
 /** Settings sub-screens pushed inside the You stack, so the tab bar stays. */
 type YouSettingsScreen = 'display' | 'browser' | 'feed-algorithm' | 'notifications' | 'mera-protocol' | 'app-lock' | 'data';
@@ -87,7 +81,6 @@ const AppPreferencesTab: React.FC = () => {
     } = useAppPreferences();
     const chatInCloud = useChatInCloud();
     useFocusEffect(refreshOnFocus);
-    const [openExplainer, setOpenExplainer] = useState<PageExplainer | null>(null);
     const { exporting, exportHistory } = useExportHistory('AppPreferencesTab');
 
     const busy = <Spinner size="small" />;
@@ -225,6 +218,13 @@ const AppPreferencesTab: React.FC = () => {
                         );
                     }}
                 />
+                {/* One row; per-page explainer rows were removed (owner). */}
+                <Row
+                    testID="settings-row-tutorials"
+                    leadingIcon="school"
+                    title={t('tutorials.entryRow')}
+                    onPress={() => routerHook.push('/tutorials' as Href)}
+                />
                 {/* The plain site link, no referral code. A dismissed sheet or a failure is nothing to report. */}
                 <Row
                     testID="settings-row-share"
@@ -234,24 +234,6 @@ const AppPreferencesTab: React.FC = () => {
                         Share.share({ message: WEBSITE_URL }).catch(() => undefined);
                     }}
                 />
-            </Group>
-
-            <GroupLabel testID="settings-group-how">{t('tutorials.entryRow')}</GroupLabel>
-            <Group>
-                <Row
-                    testID="settings-row-tutorials"
-                    leadingIcon="school"
-                    title={t('feedShortcuts.tutorials')}
-                    onPress={() => routerHook.push('/tutorials' as Href)}
-                />
-                {EXPLAINER_PAGES.map(([id, meta]) => (
-                    <Row
-                        key={id}
-                        testID={`settings-row-explainer-${id}`}
-                        title={t(meta.labelKey)}
-                        onPress={() => setOpenExplainer(meta.explainer)}
-                    />
-                ))}
             </Group>
 
             <GroupLabel testID="settings-group-account">{t('settings.groupAccount')}</GroupLabel>
@@ -318,7 +300,6 @@ const AppPreferencesTab: React.FC = () => {
                     <Text style={{ color: colors.ink3, fontSize: 12 }}>{versionText}</Text>
                 </Pressable>
             </View>
-            <PageExplainerSheet explainer={openExplainer} open={openExplainer != null} onClose={() => setOpenExplainer(null)} />
         </View>
     );
 };

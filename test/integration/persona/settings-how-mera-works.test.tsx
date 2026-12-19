@@ -1,12 +1,9 @@
-// Settings > How Mera works: Tutorials, then one row per page explainer (the only door to them), each
-// opening the explainer card; and the Developer group's Export reading history. The settings hook is
-// faked (its account and support wiring is not this seam); the registry and the card are real.
+// Settings > How Mera works: one Help row that opens the tutorials; and the Developer group's Export
+// reading history. The settings hook is faked (its account and support wiring is not this seam).
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 
 import AppPreferencesTab from '@/components/custom/config-mera/AppPreferencesTab';
-import { PAGE_META } from '@/components/custom/nav/page-registry';
-import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
 import { initI18nEn } from '@/test/helpers';
 
 // The RN Modal, with iOS's onDismiss once it hides (the explainer opens Learn more after it).
@@ -23,7 +20,6 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
     };
     return { __esModule: true, default: Modal };
 });
-jest.mock('@/components/custom/tutorials/open-tutorial', () => ({ openTutorial: jest.fn() }));
 jest.mock('@/components/custom/config-mera/SettingsUsageCard', () => () => null);
 let mockDevMode = false;
 jest.mock('@/components/custom/config-mera/useAppPreferences', () => ({
@@ -46,45 +42,25 @@ jest.mock('@/components/custom/config-mera/useAppPreferences', () => ({
     }),
 }));
 
-const explainerPages = Object.entries(PAGE_META).filter(([, m]) => m.explainer);
-
 beforeAll(initI18nEn);
+const mockPush = jest.fn();
 beforeEach(() => {
     mockDevMode = false;
+    mockPush.mockClear();
+    (jest.requireMock('expo-router').useRouter as jest.Mock).mockReturnValue({ push: mockPush });
 });
 
 describe('Settings > How Mera works', () => {
-    it('lists Tutorials, then one row per page explainer', async () => {
+    it('is one row that opens the tutorials, with no per-page rows (owner)', async () => {
         await render(<AppPreferencesTab />);
-        expect(screen.getByTestId('settings-group-how')).toBeTruthy();
-        expect(screen.getByTestId('settings-row-tutorials')).toBeTruthy();
-        expect(explainerPages.length).toBeGreaterThan(0);
-        for (const [id] of explainerPages) expect(screen.getByTestId(`settings-row-explainer-${id}`)).toBeTruthy();
-        expect(screen.queryAllByTestId(/^settings-row-explainer-/)).toHaveLength(explainerPages.length);
-    });
-
-    it("a row opens its page's explainer; Got it closes it; Learn more opens the chapter after it closes", async () => {
-        await render(<AppPreferencesTab />);
-        expect(screen.queryByTestId('page-explainer')).toBeNull();
-
+        const row = screen.getByTestId('settings-row-tutorials');
+        expect(screen.getByText('How Mera works')).toBeTruthy();
+        expect(screen.queryByTestId('settings-group-how')).toBeNull();
+        expect(screen.queryAllByTestId(/^settings-row-explainer-/)).toHaveLength(0);
         await act(async () => {
-            fireEvent.press(screen.getByTestId('settings-row-explainer-feed'));
+            fireEvent.press(row);
         });
-        expect(screen.getByText(/News picked for you from the facts Mera knows about you/)).toBeTruthy();
-        await act(async () => {
-            fireEvent.press(screen.getByTestId('page-explainer-close'));
-        });
-        expect(screen.queryByText(/News picked for you from the facts/)).toBeNull();
-        expect(openTutorial).not.toHaveBeenCalled();
-
-        await act(async () => {
-            fireEvent.press(screen.getByTestId('settings-row-explainer-feed'));
-        });
-        await act(async () => {
-            fireEvent.press(screen.getByTestId('page-explainer-learn-more'));
-        });
-        expect(screen.queryByText(/News picked for you from the facts/)).toBeNull();
-        expect(openTutorial).toHaveBeenCalledWith('feed', undefined);
+        expect(mockPush).toHaveBeenCalledWith('/tutorials');
     });
 });
 
