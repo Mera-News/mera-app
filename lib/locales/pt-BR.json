@@ -1198,7 +1198,20 @@
     "regenerateDone": "Opções atualizadas pela web",
     "trendingNow": "Em alta agora",
     "followStoryA11y": "Seguir {{story}}",
-    "followAnotherAngle": "Acompanhe outro ângulo"
+    "followAnotherAngle": "Acompanhe outro ângulo",
+    "keepFor": {
+      "label": "Manter matérias por",
+      "twoDays": "2 dias",
+      "oneWeek": "1 semana",
+      "oneMonth": "1 mês",
+      "always": "Sempre",
+      "tagA11y": {
+        "oneWeek": "Mantém as matérias por 1 semana",
+        "oneMonth": "Mantém as matérias por 1 mês",
+        "always": "Mantém as matérias para sempre"
+      }
+    },
+    "checkGap": "A Mera não conseguiu verificar entre {{from}} e {{to}}"
   },
   "notificationCenter": {
     "empty": "Você está em dia",
@@ -3446,7 +3459,9 @@
   "sheets": {
     "addAnother": "Adicionar outro",
     "following": "Seguindo {{story}}",
-    "somethingElse": "Algo diferente?"
+    "somethingElse": "Algo diferente?",
+    "alreadyFollowingIn": "Você já acompanha em <story>{{name}}</story>",
+    "alreadyFollowingLine": "Você vai receber essas matérias lá, ou pode acompanhar outro ângulo."
   },
   "meraAiLock": {
     "cap0": "Você conta à Mera sobre você",

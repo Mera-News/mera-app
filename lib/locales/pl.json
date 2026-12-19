@@ -1267,7 +1267,20 @@
     "regenerateDone": "Opcje zaktualizowane z sieci",
     "trendingNow": "Teraz popularne",
     "followStoryA11y": "Obserwuj: {{story}}",
-    "followAnotherAngle": "Obserwuj inny punkt widzenia"
+    "followAnotherAngle": "Obserwuj inny punkt widzenia",
+    "keepFor": {
+      "label": "Przechowuj artykuły przez",
+      "twoDays": "2 dni",
+      "oneWeek": "1 tydzień",
+      "oneMonth": "1 miesiąc",
+      "always": "Zawsze",
+      "tagA11y": {
+        "oneWeek": "Artykuły są przechowywane przez 1 tydzień",
+        "oneMonth": "Artykuły są przechowywane przez 1 miesiąc",
+        "always": "Artykuły są przechowywane na zawsze"
+      }
+    },
+    "checkGap": "Mera nie mogła sprawdzić nowych artykułów między {{from}} a {{to}}"
   },
   "notificationCenter": {
     "empty": "Jesteś na bieżąco",
@@ -3588,7 +3601,9 @@
   "sheets": {
     "addAnother": "Dodaj kolejny",
     "following": "Obserwujesz: {{story}}",
-    "somethingElse": "Coś innego?"
+    "somethingElse": "Coś innego?",
+    "alreadyFollowingIn": "Już śledzisz w <story>{{name}}</story>",
+    "alreadyFollowingLine": "Te artykuły dostaniesz tam, albo możesz śledzić inny punkt widzenia."
   },
   "meraAiLock": {
     "cap0": "Opowiadasz Mera o sobie",

@@ -1267,7 +1267,20 @@
     "regenerateDone": "Варианты обновлены из интернета",
     "trendingNow": "Сейчас в тренде",
     "followStoryA11y": "Следить за: {{story}}",
-    "followAnotherAngle": "Следить за другим ракурсом"
+    "followAnotherAngle": "Следить за другим ракурсом",
+    "keepFor": {
+      "label": "Хранить статьи",
+      "twoDays": "2 дня",
+      "oneWeek": "1 неделя",
+      "oneMonth": "1 месяц",
+      "always": "Всегда",
+      "tagA11y": {
+        "oneWeek": "Статьи хранятся 1 неделю",
+        "oneMonth": "Статьи хранятся 1 месяц",
+        "always": "Статьи хранятся навсегда"
+      }
+    },
+    "checkGap": "Мера не смогла проверить период между {{from}} и {{to}}"
   },
   "notificationCenter": {
     "empty": "Вы всё просмотрели",
@@ -3588,7 +3601,9 @@
   "sheets": {
     "addAnother": "Добавить ещё",
     "following": "Вы следите за: {{story}}",
-    "somethingElse": "Что-то другое?"
+    "somethingElse": "Что-то другое?",
+    "alreadyFollowingIn": "Вы уже следите за <story>{{name}}</story>",
+    "alreadyFollowingLine": "Вы будете получать эти новости там или можно подписаться на другой ракурс."
   },
   "meraAiLock": {
     "cap0": "Вы рассказываете Мера о себе",

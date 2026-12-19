@@ -658,7 +658,20 @@
     "regenerateDone": "گزینه‌ها از وب به‌روز شدند",
     "trendingNow": "داغ همین حالا",
     "followStoryA11y": "دنبال کردن {{story}}",
-    "followAnotherAngle": "دنبال کردن زاویه‌ای دیگر"
+    "followAnotherAngle": "دنبال کردن زاویه‌ای دیگر",
+    "keepFor": {
+      "label": "نگه داشتن خبرها برای",
+      "twoDays": "۲ روز",
+      "oneWeek": "۱ هفته",
+      "oneMonth": "۱ ماه",
+      "always": "همیشه",
+      "tagA11y": {
+        "oneWeek": "خبرها را ۱ هفته نگه می‌دارد",
+        "oneMonth": "خبرها را ۱ ماه نگه می‌دارد",
+        "always": "خبرها را همیشه نگه می‌دارد"
+      }
+    },
+    "checkGap": "میرا نتوانست بین {{from}} و {{to}} بررسی کند"
   },
   "notificationCenter": {
     "empty": "همه‌چیز را دیده‌ای",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "افزودن یکی دیگر",
     "following": "در حال دنبال کردن {{story}}",
-    "somethingElse": "چیز دیگری؟"
+    "somethingElse": "چیز دیگری؟",
+    "alreadyFollowingIn": "از قبل در <story>{{name}}</story> دنبال می‌شود",
+    "alreadyFollowingLine": "خبرهای این موضوع را آنجا دریافت می‌کنید، یا می‌توانید زاویه دیگری از آن را دنبال کنید."
   },
   "meraAiLock": {
     "cap0": "شما به میرا درباره خودتان می‌گویید",

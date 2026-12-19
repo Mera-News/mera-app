@@ -658,7 +658,20 @@
     "regenerateDone": "Opsyon yo mete a jou apati entènèt",
     "trendingNow": "Popilè kounye a",
     "followStoryA11y": "Swiv {{story}}",
-    "followAnotherAngle": "Swiv yon lòt pèspektiv"
+    "followAnotherAngle": "Swiv yon lòt pèspektiv",
+    "keepFor": {
+      "label": "Kenbe atik pou",
+      "twoDays": "2 jou",
+      "oneWeek": "1 semèn",
+      "oneMonth": "1 mwa",
+      "always": "Tout tan",
+      "tagA11y": {
+        "oneWeek": "Kenbe atik pandan 1 semèn",
+        "oneMonth": "Kenbe atik pandan 1 mwa",
+        "always": "Kenbe atik pou tout tan"
+      }
+    },
+    "checkGap": "Mera pa t ka tcheke ant {{from}} ak {{to}}"
   },
   "notificationCenter": {
     "empty": "Ou fin tout bagay",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Ajoute yon lòt",
     "following": "Ap swiv {{story}}",
-    "somethingElse": "Yon lòt bagay?"
+    "somethingElse": "Yon lòt bagay?",
+    "alreadyFollowingIn": "Ou deja swiv nan <story>{{name}}</story>",
+    "alreadyFollowingLine": "Ou pral resevwa atik sa yo la a, oswa swiv yon lòt angle nouvèl la."
   },
   "meraAiLock": {
     "cap0": "Ou pale ak Mera sou tèt ou",

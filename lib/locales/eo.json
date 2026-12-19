@@ -658,7 +658,20 @@
     "regenerateDone": "Elektoj ĝisdatigitaj el la reto",
     "trendingNow": "Nun tendencas",
     "followStoryA11y": "Sekvi {{story}}",
-    "followAnotherAngle": "Sekvu alian vidpunkton"
+    "followAnotherAngle": "Sekvu alian vidpunkton",
+    "keepFor": {
+      "label": "Konservi artikolojn dum",
+      "twoDays": "2 tagoj",
+      "oneWeek": "1 semajno",
+      "oneMonth": "1 monato",
+      "always": "Ĉiam",
+      "tagA11y": {
+        "oneWeek": "Konservas artikolojn dum 1 semajno",
+        "oneMonth": "Konservas artikolojn dum 1 monato",
+        "always": "Konservas artikolojn por ĉiam"
+      }
+    },
+    "checkGap": "Mera ne povis kontroli inter {{from}} kaj {{to}}"
   },
   "notificationCenter": {
     "empty": "Vi estas ĝisdate",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Aldoni alian",
     "following": "Sekvante {{story}}",
-    "somethingElse": "Io alia?"
+    "somethingElse": "Io alia?",
+    "alreadyFollowingIn": "Jam sekvata en <story>{{name}}</story>",
+    "alreadyFollowingLine": "Vi ricevos ĉi tiujn novaĵojn tie, aŭ sekvu alian vidpunkton."
   },
   "meraAiLock": {
     "cap0": "Vi rakontas al Mera pri vi mem",

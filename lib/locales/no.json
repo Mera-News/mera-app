@@ -658,7 +658,20 @@
     "regenerateDone": "Alternativene er oppdatert fra nettet",
     "trendingNow": "Trender nå",
     "followStoryA11y": "Følg {{story}}",
-    "followAnotherAngle": "Følg en annen vinkel"
+    "followAnotherAngle": "Følg en annen vinkel",
+    "keepFor": {
+      "label": "Behold artikler i",
+      "twoDays": "2 dager",
+      "oneWeek": "1 uke",
+      "oneMonth": "1 måned",
+      "always": "Alltid",
+      "tagA11y": {
+        "oneWeek": "Beholder artikler i 1 uke",
+        "oneMonth": "Beholder artikler i 1 måned",
+        "always": "Beholder artikler for alltid"
+      }
+    },
+    "checkGap": "Mera klarte ikke å sjekke mellom {{from}} og {{to}}"
   },
   "notificationCenter": {
     "empty": "Du er helt oppdatert",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Legg til en til",
     "following": "Følger {{story}}",
-    "somethingElse": "Noe annet?"
+    "somethingElse": "Noe annet?",
+    "alreadyFollowingIn": "Du følger allerede <story>{{name}}</story>",
+    "alreadyFollowingLine": "Du får disse sakene der, eller kan følge en annen vinkel."
   },
   "meraAiLock": {
     "cap0": "Du forteller Mera om deg selv",

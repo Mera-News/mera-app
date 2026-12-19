@@ -690,7 +690,20 @@
     "regenerateDone": "Opcije ažurirane s weba",
     "trendingNow": "Trenutno u trendu",
     "followStoryA11y": "Prati {{story}}",
-    "followAnotherAngle": "Prati drugi kut priče"
+    "followAnotherAngle": "Prati drugi kut priče",
+    "keepFor": {
+      "label": "Čuvaj članke za",
+      "twoDays": "2 dana",
+      "oneWeek": "1 tjedan",
+      "oneMonth": "1 mjesec",
+      "always": "Uvijek",
+      "tagA11y": {
+        "oneWeek": "Čuva članke 1 tjedan",
+        "oneMonth": "Čuva članke 1 mjesec",
+        "always": "Čuva članke zauvijek"
+      }
+    },
+    "checkGap": "Mera nije mogla provjeriti između {{from}} i {{to}}"
   },
   "notificationCenter": {
     "empty": "Sve je pregledano",
@@ -3509,7 +3522,9 @@
   "sheets": {
     "addAnother": "Dodaj još jednu",
     "following": "Pratiš {{story}}",
-    "somethingElse": "Nešto drugo?"
+    "somethingElse": "Nešto drugo?",
+    "alreadyFollowingIn": "Već pratiš u <story>{{name}}</story>",
+    "alreadyFollowingLine": "Tamo ćeš dobivati ove vijesti ili možeš pratiti drugi kut priče."
   },
   "meraAiLock": {
     "cap0": "Mera doznaje o tebi iz tvojih riječi",

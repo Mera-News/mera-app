@@ -658,7 +658,20 @@
     "regenerateDone": "Opsionet u përditësuan nga web",
     "trendingNow": "Në tendencë tani",
     "followStoryA11y": "Ndiq {{story}}",
-    "followAnotherAngle": "Ndiq një këndvështrim tjetër"
+    "followAnotherAngle": "Ndiq një këndvështrim tjetër",
+    "keepFor": {
+      "label": "Mbaj artikujt për",
+      "twoDays": "2 ditë",
+      "oneWeek": "1 javë",
+      "oneMonth": "1 muaj",
+      "always": "Përgjithmonë",
+      "tagA11y": {
+        "oneWeek": "Mban artikujt për 1 javë",
+        "oneMonth": "Mban artikujt për 1 muaj",
+        "always": "Mban artikujt përgjithmonë"
+      }
+    },
+    "checkGap": "Mera nuk mundi të kontrollonte midis {{from}} dhe {{to}}"
   },
   "notificationCenter": {
     "empty": "Ke parë gjithçka",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Shto një tjetër",
     "following": "Po ndjek {{story}}",
-    "somethingElse": "Diçka tjetër?"
+    "somethingElse": "Diçka tjetër?",
+    "alreadyFollowingIn": "Tashmë po e ndiqni te <story>{{name}}</story>",
+    "alreadyFollowingLine": "Do t'i merrni këto lajme atje, ose ndiqni një këndvështrim tjetër."
   },
   "meraAiLock": {
     "cap0": "Ti flet me Mera për veten",

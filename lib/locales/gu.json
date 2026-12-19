@@ -658,7 +658,20 @@
     "regenerateDone": "વેબ પરથી વિકલ્પો અપડેટ થયા",
     "trendingNow": "અત્યારે ટ્રેન્ડિંગ",
     "followStoryA11y": "{{story}} ને અનુસરો",
-    "followAnotherAngle": "બીજા દૃષ્ટિકોણને અનુસરો"
+    "followAnotherAngle": "બીજા દૃષ્ટિકોણને અનુસરો",
+    "keepFor": {
+      "label": "લેખ આટલા સમય સુધી રાખો",
+      "twoDays": "2 દિવસ",
+      "oneWeek": "1 અઠવાડિયું",
+      "oneMonth": "1 મહિનો",
+      "always": "હંમેશ માટે",
+      "tagA11y": {
+        "oneWeek": "લેખ 1 અઠવાડિયા માટે રાખે છે",
+        "oneMonth": "લેખ 1 મહિના માટે રાખે છે",
+        "always": "લેખ હંમેશ માટે રાખે છે"
+      }
+    },
+    "checkGap": "મેરા {{from}} અને {{to}} વચ્ચે ચકાસી શક્યું નહીં"
   },
   "notificationCenter": {
     "empty": "બધું જોઈ લીધું છે",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "બીજું ઉમેરો",
     "following": "{{story}} ને અનુસરી રહ્યા છો",
-    "somethingElse": "બીજું કંઈક?"
+    "somethingElse": "બીજું કંઈક?",
+    "alreadyFollowingIn": "<story>{{name}}</story> માં પહેલેથી ફોલો કરી રહ્યા છો",
+    "alreadyFollowingLine": "તમને ત્યાં આ સમાચાર મળશે, અથવા બીજો પરિપ્રેક્ષ્ય ફોલો કરી શકો છો."
   },
   "meraAiLock": {
     "cap0": "તમે મેરાને તમારા વિશે જણાવો છો",

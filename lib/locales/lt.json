@@ -722,7 +722,20 @@
     "regenerateDone": "Pasiūlymai atnaujinti iš interneto",
     "trendingNow": "Dabar populiaru",
     "followStoryA11y": "Sekti {{story}}",
-    "followAnotherAngle": "Sekti kitu kampu"
+    "followAnotherAngle": "Sekti kitu kampu",
+    "keepFor": {
+      "label": "Saugoti straipsnius",
+      "twoDays": "2 dienas",
+      "oneWeek": "1 savaitę",
+      "oneMonth": "1 mėnesį",
+      "always": "Visada",
+      "tagA11y": {
+        "oneWeek": "Straipsniai saugomi 1 savaitę",
+        "oneMonth": "Straipsniai saugomi 1 mėnesį",
+        "always": "Straipsniai saugomi visada"
+      }
+    },
+    "checkGap": "Mera negalėjo patikrinti laikotarpio nuo {{from}} iki {{to}}"
   },
   "notificationCenter": {
     "empty": "Viskas perskaityta",
@@ -3581,7 +3594,9 @@
   "sheets": {
     "addAnother": "Pridėti dar vieną",
     "following": "Seku {{story}}",
-    "somethingElse": "Kas nors kita?"
+    "somethingElse": "Kas nors kita?",
+    "alreadyFollowingIn": "Jau sekama <story>{{name}}</story>",
+    "alreadyFollowingLine": "Ten gausite šias naujienas arba galite sekti kitą šios temos aspektą."
   },
   "meraAiLock": {
     "cap0": "Tu papasakoji Mera apie save",

@@ -658,7 +658,20 @@
     "regenerateDone": "Οι επιλογές ενημερώθηκαν από το web",
     "trendingNow": "Δημοφιλή τώρα",
     "followStoryA11y": "Ακολούθησε το {{story}}",
-    "followAnotherAngle": "Παρακολουθήστε μια άλλη οπτική"
+    "followAnotherAngle": "Παρακολουθήστε μια άλλη οπτική",
+    "keepFor": {
+      "label": "Κράτα τα άρθρα για",
+      "twoDays": "2 μέρες",
+      "oneWeek": "1 εβδομάδα",
+      "oneMonth": "1 μήνας",
+      "always": "Πάντα",
+      "tagA11y": {
+        "oneWeek": "Κρατά τα άρθρα για 1 εβδομάδα",
+        "oneMonth": "Κρατά τα άρθρα για 1 μήνα",
+        "always": "Κρατά τα άρθρα για πάντα"
+      }
+    },
+    "checkGap": "Η Μέρα δεν μπόρεσε να ελέγξει μεταξύ {{from}} και {{to}}"
   },
   "notificationCenter": {
     "empty": "Τα έχεις δει όλα",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Προσθήκη άλλου",
     "following": "Ακολουθείτε το {{story}}",
-    "somethingElse": "Κάτι άλλο?"
+    "somethingElse": "Κάτι άλλο?",
+    "alreadyFollowingIn": "Ήδη ακολουθείς στο <story>{{name}}</story>",
+    "alreadyFollowingLine": "Θα παίρνεις εκεί αυτά τα νέα, ή μπορείς να ακολουθήσεις άλλη οπτική."
   },
   "meraAiLock": {
     "cap0": "Λέτε στη Μέρα για τον εαυτό σας",

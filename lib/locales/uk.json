@@ -1271,7 +1271,20 @@
     "regenerateDone": "Варіанти оновлено з інтернету",
     "trendingNow": "Зараз у тренді",
     "followStoryA11y": "Стежити за: {{story}}",
-    "followAnotherAngle": "Стежити за іншим ракурсом"
+    "followAnotherAngle": "Стежити за іншим ракурсом",
+    "keepFor": {
+      "label": "Зберігати статті",
+      "twoDays": "2 дні",
+      "oneWeek": "1 тиждень",
+      "oneMonth": "1 місяць",
+      "always": "Завжди",
+      "tagA11y": {
+        "oneWeek": "Зберігає статті 1 тиждень",
+        "oneMonth": "Зберігає статті 1 місяць",
+        "always": "Зберігає статті завжди"
+      }
+    },
+    "checkGap": "Мера не змогла перевірити період між {{from}} і {{to}}"
   },
   "notificationCenter": {
     "empty": "Ви переглянули все",
@@ -3592,7 +3605,9 @@
   "sheets": {
     "addAnother": "Додати ще",
     "following": "Ви стежите: {{story}}",
-    "somethingElse": "Щось інше?"
+    "somethingElse": "Щось інше?",
+    "alreadyFollowingIn": "Вже стежите у <story>{{name}}</story>",
+    "alreadyFollowingLine": "Ви отримуватимете новини там або зможете стежити за іншим кутом висвітлення."
   },
   "meraAiLock": {
     "cap0": "Ви розповідаєте про себе Мера",

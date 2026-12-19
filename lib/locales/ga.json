@@ -754,7 +754,20 @@
     "regenerateDone": "Roghanna nuashonraithe ón ngréasán",
     "trendingNow": "Ag tarraingt aird anois",
     "followStoryA11y": "Lean {{story}}",
-    "followAnotherAngle": "Lean uillinn eile"
+    "followAnotherAngle": "Lean uillinn eile",
+    "keepFor": {
+      "label": "Coinnigh altanna ar feadh",
+      "twoDays": "2 lá",
+      "oneWeek": "1 seachtain",
+      "oneMonth": "1 mhí",
+      "always": "Go deo",
+      "tagA11y": {
+        "oneWeek": "Coinníonn sé altanna ar feadh 1 seachtain",
+        "oneMonth": "Coinníonn sé altanna ar feadh 1 mhí",
+        "always": "Coinníonn altanna go deo"
+      }
+    },
+    "checkGap": "Ní raibh Mera in ann seiceáil idir {{from}} agus {{to}}"
   },
   "notificationCenter": {
     "empty": "Tá gach rud léite agat",
@@ -3653,7 +3666,9 @@
   "sheets": {
     "addAnother": "Cuir ceann eile leis",
     "following": "Ag leanúint {{story}}",
-    "somethingElse": "Rud eile?"
+    "somethingElse": "Rud eile?",
+    "alreadyFollowingIn": "Tá tú ag leanúint cheana i <story>{{name}}</story>",
+    "alreadyFollowingLine": "Gheobhaidh tú na scéalta seo ansin, nó lean uillinn eile."
   },
   "meraAiLock": {
     "cap0": "Insíonn tú do Mera fút féin",

@@ -722,7 +722,20 @@
     "regenerateDone": "Možnosti aktualizované z webu",
     "trendingNow": "Teraz populárne",
     "followStoryA11y": "Sledovať {{story}}",
-    "followAnotherAngle": "Sledovať iný uhol pohľadu"
+    "followAnotherAngle": "Sledovať iný uhol pohľadu",
+    "keepFor": {
+      "label": "Uchovávať články",
+      "twoDays": "2 dni",
+      "oneWeek": "1 týždeň",
+      "oneMonth": "1 mesiac",
+      "always": "Navždy",
+      "tagA11y": {
+        "oneWeek": "Uchováva články 1 týždeň",
+        "oneMonth": "Uchováva články 1 mesiac",
+        "always": "Uchováva články navždy"
+      }
+    },
+    "checkGap": "Mera nemohla skontrolovať obdobie medzi {{from}} a {{to}}"
   },
   "notificationCenter": {
     "empty": "Máte všetko prečítané",
@@ -3581,7 +3594,9 @@
   "sheets": {
     "addAnother": "Pridať ďalší",
     "following": "Sledovanie: {{story}}",
-    "somethingElse": "Niečo iné?"
+    "somethingElse": "Niečo iné?",
+    "alreadyFollowingIn": "Už sledujete <story>{{name}}</story>",
+    "alreadyFollowingLine": "Správy tam dostanete, alebo môžete sledovať iný uhol pohľadu."
   },
   "meraAiLock": {
     "cap0": "Hovoríte s Mera o sebe",

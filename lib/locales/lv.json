@@ -690,7 +690,20 @@
     "regenerateDone": "Iespējas atjauninātas no tīmekļa",
     "trendingNow": "Tagad populāri",
     "followStoryA11y": "Sekot: {{story}}",
-    "followAnotherAngle": "Sekot citam skatījumam"
+    "followAnotherAngle": "Sekot citam skatījumam",
+    "keepFor": {
+      "label": "Glabāt rakstus",
+      "twoDays": "2 dienas",
+      "oneWeek": "1 nedēļa",
+      "oneMonth": "1 mēnesis",
+      "always": "Vienmēr",
+      "tagA11y": {
+        "oneWeek": "Raksti tiek glabāti 1 nedēļu",
+        "oneMonth": "Raksti tiek glabāti 1 mēnesi",
+        "always": "Raksti tiek glabāti mūžīgi"
+      }
+    },
+    "checkGap": "Mera nevarēja pārbaudīt laiku no {{from}} līdz {{to}}"
   },
   "notificationCenter": {
     "empty": "Tu esi visu apskatījis",
@@ -3509,7 +3522,9 @@
   "sheets": {
     "addAnother": "Pievienot vēl vienu",
     "following": "Seko: {{story}}",
-    "somethingElse": "Kas vēl?"
+    "somethingElse": "Kas vēl?",
+    "alreadyFollowingIn": "Jau seko <story>{{name}}</story>",
+    "alreadyFollowingLine": "Šajā stāstā tu saņemsi šīs ziņas vai vari sekot citam skatījumam uz notikumu."
   },
   "meraAiLock": {
     "cap0": "Tu stāsti Mera par sevi",

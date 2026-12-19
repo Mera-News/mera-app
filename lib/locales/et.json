@@ -658,7 +658,20 @@
     "regenerateDone": "Valikud uuendati veebist",
     "trendingNow": "Praegu populaarne",
     "followStoryA11y": "Jälgi teemat {{story}}",
-    "followAnotherAngle": "Jälgi teist nurka"
+    "followAnotherAngle": "Jälgi teist nurka",
+    "keepFor": {
+      "label": "Hoia artikleid",
+      "twoDays": "2 päeva",
+      "oneWeek": "1 nädal",
+      "oneMonth": "1 kuu",
+      "always": "Alati",
+      "tagA11y": {
+        "oneWeek": "Hoiab artikleid 1 nädal",
+        "oneMonth": "Hoiab artikleid 1 kuu",
+        "always": "Hoiab artikleid alati"
+      }
+    },
+    "checkGap": "Mera ei saanud kontrollida ajavahemikku {{from}} kuni {{to}}"
   },
   "notificationCenter": {
     "empty": "Oled kõigega kursis",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Lisa veel üks",
     "following": "Jälgid teemat {{story}}",
-    "somethingElse": "Midagi muud?"
+    "somethingElse": "Midagi muud?",
+    "alreadyFollowingIn": "Juba jälgid lugu <story>{{name}}</story>",
+    "alreadyFollowingLine": "Seal saad need uudised või võid jälgida mõnda teist vaatenurka."
   },
   "meraAiLock": {
     "cap0": "Räägid Merale endast",

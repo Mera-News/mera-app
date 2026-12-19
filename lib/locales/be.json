@@ -722,7 +722,20 @@
     "regenerateDone": "Варыянты абноўлены па звестках з інтэрнэту",
     "trendingNow": "Зараз у трэндзе",
     "followStoryA11y": "Сачыць за {{story}}",
-    "followAnotherAngle": "Сачыць за іншым ракурсам"
+    "followAnotherAngle": "Сачыць за іншым ракурсам",
+    "keepFor": {
+      "label": "Зберагаць артыкулы",
+      "twoDays": "2 дні",
+      "oneWeek": "1 тыдзень",
+      "oneMonth": "1 месяц",
+      "always": "Заўсёды",
+      "tagA11y": {
+        "oneWeek": "Захоўвае артыкулы 1 тыдзень",
+        "oneMonth": "Захоўвае артыкулы 1 месяц",
+        "always": "Захоўвае артыкулы заўсёды"
+      }
+    },
+    "checkGap": "Мера не змагла праверыць паміж {{from}} і {{to}}"
   },
   "notificationCenter": {
     "empty": "Усё прачытана",
@@ -3581,7 +3594,9 @@
   "sheets": {
     "addAnother": "Дадаць яшчэ",
     "following": "Сочыце за {{story}}",
-    "somethingElse": "Нешта іншае?"
+    "somethingElse": "Нешта іншае?",
+    "alreadyFollowingIn": "Вы ўжо сочыце за <story>{{name}}</story>",
+    "alreadyFollowingLine": "Вы будзеце атрымліваць гэтыя навіны там, або можна сачыць за іншым ракурсам."
   },
   "meraAiLock": {
     "cap0": "Вы расказваеце Мера пра сябе",

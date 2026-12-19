@@ -1318,7 +1318,20 @@
     "regenerateDone": "تم تحديث الخيارات من الويب",
     "trendingNow": "الأكثر تداولاً الآن",
     "followStoryA11y": "متابعة {{story}}",
-    "followAnotherAngle": "تابع زاوية أخرى"
+    "followAnotherAngle": "تابع زاوية أخرى",
+    "keepFor": {
+      "label": "احتفظ بالمقالات لمدة",
+      "twoDays": "يومان",
+      "oneWeek": "أسبوع",
+      "oneMonth": "شهر",
+      "always": "دائمًا",
+      "tagA11y": {
+        "oneWeek": "تحتفظ بالمقالات لمدة أسبوع",
+        "oneMonth": "تحتفظ بالمقالات لمدة شهر",
+        "always": "تحتفظ بالمقالات دائمًا"
+      }
+    },
+    "checkGap": "لم تتمكن ميرا من التحقق بين {{from}} و{{to}}"
   },
   "notificationCenter": {
     "empty": "أنت مطّلع على كل شيء",
@@ -3715,7 +3728,9 @@
   "sheets": {
     "addAnother": "إضافة أخرى",
     "following": "تتابع {{story}}",
-    "somethingElse": "شيء آخر؟"
+    "somethingElse": "شيء آخر؟",
+    "alreadyFollowingIn": "تتابع بالفعل في <story>{{name}}</story>",
+    "alreadyFollowingLine": "ستحصل على هذه الأخبار هناك، أو يمكنك متابعة زاوية أخرى."
   },
   "meraAiLock": {
     "cap0": "تخبر ميرا عن نفسك",

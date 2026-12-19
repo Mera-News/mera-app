@@ -658,7 +658,20 @@
     "regenerateDone": "ვარიანტები ვებიდან განახლდა",
     "trendingNow": "ახლა პოპულარულია",
     "followStoryA11y": "მიჰყევით: {{story}}",
-    "followAnotherAngle": "ნახე სხვა კუთხითაც"
+    "followAnotherAngle": "ნახე სხვა კუთხითაც",
+    "keepFor": {
+      "label": "სტატიების შენახვა",
+      "twoDays": "2 დღე",
+      "oneWeek": "1 კვირა",
+      "oneMonth": "1 თვე",
+      "always": "ყოველთვის",
+      "tagA11y": {
+        "oneWeek": "სტატიებს 1 კვირის განმავლობაში ინახავს",
+        "oneMonth": "სტატიებს 1 თვის განმავლობაში ინახავს",
+        "always": "სტატიებს ყოველთვის ინახავს"
+      }
+    },
+    "checkGap": "მერას {{from}}-სა და {{to}}-ს შორის ვერ შეამოწმა"
   },
   "notificationCenter": {
     "empty": "ყველაფერი წაკითხულია",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "კიდევ ერთის დამატება",
     "following": "მიჰყვებით: {{story}}",
-    "somethingElse": "სხვა რამ?"
+    "somethingElse": "სხვა რამ?",
+    "alreadyFollowingIn": "უკვე მიჰყვები <story>{{name}}</story>-ს",
+    "alreadyFollowingLine": "იქ ამ სიახლეებს მიიღებ, ან სხვა ракурსს გაჰყვები."
   },
   "meraAiLock": {
     "cap0": "შენს შესახებ მერა იგებს",

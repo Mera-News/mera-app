@@ -626,7 +626,20 @@
     "regenerateDone": "Pilihan dikemas kini daripada web",
     "trendingNow": "Sedang popular",
     "followStoryA11y": "Ikuti {{story}}",
-    "followAnotherAngle": "Ikuti sudut lain"
+    "followAnotherAngle": "Ikuti sudut lain",
+    "keepFor": {
+      "label": "Simpan artikel selama",
+      "twoDays": "2 hari",
+      "oneWeek": "1 minggu",
+      "oneMonth": "1 bulan",
+      "always": "Selamanya",
+      "tagA11y": {
+        "oneWeek": "Menyimpan artikel selama 1 minggu",
+        "oneMonth": "Menyimpan artikel selama 1 bulan",
+        "always": "Menyimpan artikel selamanya"
+      }
+    },
+    "checkGap": "Mera tidak dapat menyemak antara {{from}} dan {{to}}"
   },
   "notificationCenter": {
     "empty": "Anda sudah tidak ketinggalan apa-apa",
@@ -3365,7 +3378,9 @@
   "sheets": {
     "addAnother": "Tambah lagi",
     "following": "Mengikuti {{story}}",
-    "somethingElse": "Yang lain?"
+    "somethingElse": "Yang lain?",
+    "alreadyFollowingIn": "Sudah mengikuti dalam <story>{{name}}</story>",
+    "alreadyFollowingLine": "Anda akan mendapat berita di sana, atau ikuti sudut lain."
   },
   "meraAiLock": {
     "cap0": "Anda beritahu Mera tentang diri anda",

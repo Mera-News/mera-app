@@ -1177,7 +1177,20 @@
     "regenerateDone": "已根據網路搜尋更新選項",
     "trendingNow": "目前熱門",
     "followStoryA11y": "追蹤{{story}}",
-    "followAnotherAngle": "追蹤另一個角度"
+    "followAnotherAngle": "追蹤另一個角度",
+    "keepFor": {
+      "label": "保留文章時間",
+      "twoDays": "2 天",
+      "oneWeek": "1 週",
+      "oneMonth": "1 個月",
+      "always": "永久",
+      "tagA11y": {
+        "oneWeek": "文章保留 1 週",
+        "oneMonth": "文章保留 1 個月",
+        "always": "文章永久保留"
+      }
+    },
+    "checkGap": "梅拉無法檢查 {{from}} 到 {{to}} 這段期間的新文章"
   },
   "notificationCenter": {
     "empty": "你已經看完所有內容",
@@ -3415,7 +3428,9 @@
   "sheets": {
     "addAnother": "再新增一個",
     "following": "正在追蹤{{story}}",
-    "somethingElse": "還有其他的嗎?"
+    "somethingElse": "還有其他的嗎?",
+    "alreadyFollowingIn": "你已在 <story>{{name}}</story> 中追蹤",
+    "alreadyFollowingLine": "你會在那裡收到這些新聞，也可以追蹤這則新聞的其他角度。"
   },
   "meraAiLock": {
     "cap0": "你向梅拉介紹自己",

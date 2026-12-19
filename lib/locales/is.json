@@ -658,7 +658,20 @@
     "regenerateDone": "Valmöguleikar uppfærðir af vefnum",
     "trendingNow": "Í umræðunni núna",
     "followStoryA11y": "Fylgjast með {{story}}",
-    "followAnotherAngle": "Fylgjast með öðru sjónarhorni"
+    "followAnotherAngle": "Fylgjast með öðru sjónarhorni",
+    "keepFor": {
+      "label": "Geyma greinar í",
+      "twoDays": "2 daga",
+      "oneWeek": "1 viku",
+      "oneMonth": "1 mánuð",
+      "always": "Alltaf",
+      "tagA11y": {
+        "oneWeek": "Geymir greinar í 1 viku",
+        "oneMonth": "Geymir greinar í 1 mánuð",
+        "always": "Geymir greinar alltaf"
+      }
+    },
+    "checkGap": "Mera gat ekki athugað milli {{from}} og {{to}}"
   },
   "notificationCenter": {
     "empty": "Ekkert nýtt í bili",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Bæta við öðru",
     "following": "Fylgist með {{story}}",
-    "somethingElse": "Eitthvað annað?"
+    "somethingElse": "Eitthvað annað?",
+    "alreadyFollowingIn": "Þú fylgist nú þegar með í <story>{{name}}</story>",
+    "alreadyFollowingLine": "Þú færð þessar fréttir þar, eða getur fylgst með annarri hlið málsins."
   },
   "meraAiLock": {
     "cap0": "Þú segir Mera frá sjálfum þér",

@@ -1177,7 +1177,20 @@
     "regenerateDone": "웹 검색 결과로 옵션을 업데이트했습니다",
     "trendingNow": "지금 인기",
     "followStoryA11y": "{{story}} 구독하기",
-    "followAnotherAngle": "다른 관점도 따라가 보기"
+    "followAnotherAngle": "다른 관점도 따라가 보기",
+    "keepFor": {
+      "label": "기사 보관 기간",
+      "twoDays": "2일",
+      "oneWeek": "1주",
+      "oneMonth": "1개월",
+      "always": "영구 보관",
+      "tagA11y": {
+        "oneWeek": "기사를 1주 동안 보관해요",
+        "oneMonth": "기사를 1개월 동안 보관해요",
+        "always": "기사를 영원히 보관해요"
+      }
+    },
+    "checkGap": "메라가 {{from}}부터 {{to}}까지 확인하지 못했어요"
   },
   "notificationCenter": {
     "empty": "모두 확인하셨습니다",
@@ -3415,7 +3428,9 @@
   "sheets": {
     "addAnother": "하나 더 추가",
     "following": "{{story}} 구독 중",
-    "somethingElse": "다른 내용이 있나요?"
+    "somethingElse": "다른 내용이 있나요?",
+    "alreadyFollowingIn": "이미 <story>{{name}}</story>에서 팔로우하고 있어요",
+    "alreadyFollowingLine": "그 이야기에서 이런 뉴스를 받게 되고, 다른 관점도 팔로우할 수 있어요."
   },
   "meraAiLock": {
     "cap0": "메라에게 나에 대해 알려줘요",

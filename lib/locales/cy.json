@@ -786,7 +786,20 @@
     "regenerateDone": "Dewisiadau wedi'u diweddaru o'r we",
     "trendingNow": "Yn tueddu nawr",
     "followStoryA11y": "Dilyn {{story}}",
-    "followAnotherAngle": "Dilyn ongl arall"
+    "followAnotherAngle": "Dilyn ongl arall",
+    "keepFor": {
+      "label": "Cadw erthyglau am",
+      "twoDays": "2 diwrnod",
+      "oneWeek": "1 wythnos",
+      "oneMonth": "1 mis",
+      "always": "Bob amser",
+      "tagA11y": {
+        "oneWeek": "Yn cadw erthyglau am 1 wythnos",
+        "oneMonth": "Yn cadw erthyglau am 1 mis",
+        "always": "Yn cadw erthyglau bob amser"
+      }
+    },
+    "checkGap": "Ni allai Mera wirio rhwng {{from}} a {{to}}"
   },
   "notificationCenter": {
     "empty": "Rydych yn gyfoes â phopeth",
@@ -3725,7 +3738,9 @@
   "sheets": {
     "addAnother": "Ychwanegu un arall",
     "following": "Yn dilyn {{story}}",
-    "somethingElse": "Rhywbeth arall?"
+    "somethingElse": "Rhywbeth arall?",
+    "alreadyFollowingIn": "Eisoes yn dilyn yn <story>{{name}}</story>",
+    "alreadyFollowingLine": "Byddwch yn cael y straeon hyn yno, neu gallwch ddilyn ongl wahanol."
   },
   "meraAiLock": {
     "cap0": "Rydych yn dweud wrth Mera amdanoch chi'ch hun",

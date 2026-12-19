@@ -658,7 +658,20 @@
     "regenerateDone": "A lehetőségek frissültek a webről",
     "trendingNow": "Most felkapott",
     "followStoryA11y": "Követés: {{story}}",
-    "followAnotherAngle": "Kövess egy másik szempontot"
+    "followAnotherAngle": "Kövess egy másik szempontot",
+    "keepFor": {
+      "label": "Cikkek megtartása",
+      "twoDays": "2 nap",
+      "oneWeek": "1 hét",
+      "oneMonth": "1 hónap",
+      "always": "Mindig",
+      "tagA11y": {
+        "oneWeek": "1 hétig megtartja a cikkeket",
+        "oneMonth": "1 hónapig megtartja a cikkeket",
+        "always": "A cikkeket örökre megtartja"
+      }
+    },
+    "checkGap": "A Mera nem tudta ellenőrizni {{from}} és {{to}} között"
   },
   "notificationCenter": {
     "empty": "Mindent elolvastál",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Másik hozzáadása",
     "following": "Követed: {{story}}",
-    "somethingElse": "Valami más?"
+    "somethingElse": "Valami más?",
+    "alreadyFollowingIn": "Már követed ebben: <story>{{name}}</story>",
+    "alreadyFollowingLine": "Ezek a hírek ott jelennek meg, vagy követhetsz a hír egy másik szögét is."
   },
   "meraAiLock": {
     "cap0": "Mera megtudja rólad, amit elmondasz",

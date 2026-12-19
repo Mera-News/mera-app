@@ -658,7 +658,20 @@
     "regenerateDone": "వెబ్ నుంచి ఎంపికలు నవీకరించబడ్డాయి",
     "trendingNow": "ఇప్పుడు ట్రెండింగ్",
     "followStoryA11y": "{{story}} ను అనుసరించు",
-    "followAnotherAngle": "మరో కోణాన్ని అనుసరించండి"
+    "followAnotherAngle": "మరో కోణాన్ని అనుసరించండి",
+    "keepFor": {
+      "label": "ఆర్టికల్స్ ఉంచాల్సిన కాలం",
+      "twoDays": "2 రోజులు",
+      "oneWeek": "1 వారం",
+      "oneMonth": "1 నెల",
+      "always": "ఎప్పటికీ",
+      "tagA11y": {
+        "oneWeek": "ఆర్టికల్స్ 1 వారం పాటు ఉంచబడతాయి",
+        "oneMonth": "ఆర్టికల్స్ 1 నెల పాటు ఉంచబడతాయి",
+        "always": "ఆర్టికల్స్ ఎప్పటికీ ఉంచబడతాయి"
+      }
+    },
+    "checkGap": "మేరా {{from}} మరియు {{to}} మధ్య తనిఖీ చేయలేకపోయింది"
   },
   "notificationCenter": {
     "empty": "అన్నీ చూసేశారు",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "మరొకటి జోడించు",
     "following": "{{story}} ను అనుసరిస్తున్నారు",
-    "somethingElse": "ఇంకేదైనా?"
+    "somethingElse": "ఇంకేదైనా?",
+    "alreadyFollowingIn": "ఇప్పటికే <story>{{name}}</story> లో అనుసరిస్తున్నారు",
+    "alreadyFollowingLine": "ఆ చోట ఈ వార్తలు మీకు వస్తాయి, లేదా వేరే కోణాన్ని అనుసరించవచ్చు."
   },
   "meraAiLock": {
     "cap0": "మీ గురించి మేరా కు చెప్పండి",

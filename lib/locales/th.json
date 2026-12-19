@@ -1178,7 +1178,20 @@
     "regenerateDone": "อัปเดตตัวเลือกจากเว็บแล้ว",
     "trendingNow": "กำลังนิยมตอนนี้",
     "followStoryA11y": "ติดตาม {{story}}",
-    "followAnotherAngle": "ติดตามอีกมุมมองหนึ่ง"
+    "followAnotherAngle": "ติดตามอีกมุมมองหนึ่ง",
+    "keepFor": {
+      "label": "เก็บบทความไว้",
+      "twoDays": "2 วัน",
+      "oneWeek": "1 สัปดาห์",
+      "oneMonth": "1 เดือน",
+      "always": "ตลอดไป",
+      "tagA11y": {
+        "oneWeek": "เก็บบทความไว้ 1 สัปดาห์",
+        "oneMonth": "เก็บบทความไว้ 1 เดือน",
+        "always": "เก็บบทความไว้ตลอดไป"
+      }
+    },
+    "checkGap": "เมร่าไม่สามารถตรวจสอบระหว่างวันที่ {{from}} ถึง {{to}} ได้"
   },
   "notificationCenter": {
     "empty": "คุณอัปเดตครบแล้ว",
@@ -3416,7 +3429,9 @@
   "sheets": {
     "addAnother": "เพิ่มอีกรายการ",
     "following": "กำลังติดตาม {{story}}",
-    "somethingElse": "อย่างอื่นไหม?"
+    "somethingElse": "อย่างอื่นไหม?",
+    "alreadyFollowingIn": "ติดตามอยู่แล้วใน <story>{{name}}</story>",
+    "alreadyFollowingLine": "คุณจะได้รับข่าวเหล่านี้ในเรื่องนั้น หรือจะติดตามมุมมองอื่นของข่าวก็ได้"
   },
   "meraAiLock": {
     "cap0": "คุณบอกเมร่าเกี่ยวกับตัวคุณ",

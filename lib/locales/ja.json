@@ -1177,7 +1177,20 @@
     "regenerateDone": "ウェブの結果で候補を更新しました",
     "trendingNow": "いま話題",
     "followStoryA11y": "{{story}}をフォロー",
-    "followAnotherAngle": "別の切り口を追う"
+    "followAnotherAngle": "別の切り口を追う",
+    "keepFor": {
+      "label": "記事の保存期間",
+      "twoDays": "2日",
+      "oneWeek": "1週間",
+      "oneMonth": "1か月",
+      "always": "無期限",
+      "tagA11y": {
+        "oneWeek": "記事を1週間保存します",
+        "oneMonth": "記事を1か月保存します",
+        "always": "記事を無期限に保存します"
+      }
+    },
+    "checkGap": "メラは{{from}}から{{to}}の間を確認できませんでした"
   },
   "notificationCenter": {
     "empty": "すべて確認済みです",
@@ -3415,7 +3428,9 @@
   "sheets": {
     "addAnother": "もう一つ追加",
     "following": "{{story}}をフォロー中",
-    "somethingElse": "ほかには?"
+    "somethingElse": "ほかには?",
+    "alreadyFollowingIn": "すでに<story>{{name}}</story>をフォローしています",
+    "alreadyFollowingLine": "そのストーリーで記事が届くか、別の切り口をフォローできます。"
   },
   "meraAiLock": {
     "cap0": "あなたのことをメラに教えます",

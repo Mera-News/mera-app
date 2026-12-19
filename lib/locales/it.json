@@ -1198,7 +1198,20 @@
     "regenerateDone": "Opzioni aggiornate dal web",
     "trendingNow": "Di tendenza ora",
     "followStoryA11y": "Segui {{story}}",
-    "followAnotherAngle": "Segui un'altra prospettiva"
+    "followAnotherAngle": "Segui un'altra prospettiva",
+    "keepFor": {
+      "label": "Conserva gli articoli per",
+      "twoDays": "2 giorni",
+      "oneWeek": "1 settimana",
+      "oneMonth": "1 mese",
+      "always": "Sempre",
+      "tagA11y": {
+        "oneWeek": "Conserva gli articoli per 1 settimana",
+        "oneMonth": "Conserva gli articoli per 1 mese",
+        "always": "Conserva gli articoli per sempre"
+      }
+    },
+    "checkGap": "Mera non è riuscita a controllare tra {{from}} e {{to}}"
   },
   "notificationCenter": {
     "empty": "Sei aggiornato",
@@ -3446,7 +3459,9 @@
   "sheets": {
     "addAnother": "Aggiungi un altro",
     "following": "Stai seguendo {{story}}",
-    "somethingElse": "Qualcos'altro?"
+    "somethingElse": "Qualcos'altro?",
+    "alreadyFollowingIn": "Segui già in <story>{{name}}</story>",
+    "alreadyFollowingLine": "Riceverai qui queste notizie, oppure segui un altro punto di vista."
   },
   "meraAiLock": {
     "cap0": "Racconti a Mera di te",

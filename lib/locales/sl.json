@@ -722,7 +722,20 @@
     "regenerateDone": "Možnosti so posodobljene iz spleta",
     "trendingNow": "Trenutno v trendu",
     "followStoryA11y": "Spremljaj {{story}}",
-    "followAnotherAngle": "Spremljaj drug vidik"
+    "followAnotherAngle": "Spremljaj drug vidik",
+    "keepFor": {
+      "label": "Hrani članke za",
+      "twoDays": "2 dni",
+      "oneWeek": "1 teden",
+      "oneMonth": "1 mesec",
+      "always": "Vedno",
+      "tagA11y": {
+        "oneWeek": "Hrani članke 1 teden",
+        "oneMonth": "Hrani članke 1 mesec",
+        "always": "Hrani članke za vedno"
+      }
+    },
+    "checkGap": "Mera ni mogla preveriti med {{from}} in {{to}}"
   },
   "notificationCenter": {
     "empty": "Vse je pregledano",
@@ -3581,7 +3594,9 @@
   "sheets": {
     "addAnother": "Dodaj še enega",
     "following": "Spremljate {{story}}",
-    "somethingElse": "Kaj drugega?"
+    "somethingElse": "Kaj drugega?",
+    "alreadyFollowingIn": "Že spremljate v <story>{{name}}</story>",
+    "alreadyFollowingLine": "Tam boste dobivali te novice ali spremljali drug vidik."
   },
   "meraAiLock": {
     "cap0": "Mera te spozna, ko poveš o sebi",

@@ -658,7 +658,20 @@
     "regenerateDone": "Alternativen uppdaterades från webben",
     "trendingNow": "Trendar just nu",
     "followStoryA11y": "Följ {{story}}",
-    "followAnotherAngle": "Följ en annan vinkel"
+    "followAnotherAngle": "Följ en annan vinkel",
+    "keepFor": {
+      "label": "Behåll artiklar i",
+      "twoDays": "2 dagar",
+      "oneWeek": "1 vecka",
+      "oneMonth": "1 månad",
+      "always": "Alltid",
+      "tagA11y": {
+        "oneWeek": "Behåller artiklar i 1 vecka",
+        "oneMonth": "Behåller artiklar i 1 månad",
+        "always": "Behåller artiklar för alltid"
+      }
+    },
+    "checkGap": "Mera kunde inte kontrollera mellan {{from}} och {{to}}"
   },
   "notificationCenter": {
     "empty": "Du har inget nytt",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Lägg till en till",
     "following": "Följer {{story}}",
-    "somethingElse": "Något annat?"
+    "somethingElse": "Något annat?",
+    "alreadyFollowingIn": "Du följer redan i <story>{{name}}</story>",
+    "alreadyFollowingLine": "Du får de här nyheterna där, eller kan följa en annan vinkel."
   },
   "meraAiLock": {
     "cap0": "Du berättar för Mera om dig själv",

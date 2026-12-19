@@ -690,7 +690,20 @@
     "regenerateDone": "האפשרויות עודכנו מהרשת",
     "trendingNow": "פופולרי עכשיו",
     "followStoryA11y": "עקוב אחרי {{story}}",
-    "followAnotherAngle": "עקבו אחר זווית אחרת"
+    "followAnotherAngle": "עקבו אחר זווית אחרת",
+    "keepFor": {
+      "label": "שמירת כתבות למשך",
+      "twoDays": "יומיים",
+      "oneWeek": "שבוע",
+      "oneMonth": "חודש",
+      "always": "תמיד",
+      "tagA11y": {
+        "oneWeek": "שומר כתבות למשך שבוע",
+        "oneMonth": "שומר כתבות למשך חודש",
+        "always": "שומר כתבות לתמיד"
+      }
+    },
+    "checkGap": "מירה לא הצליחה לבדוק בין {{from}} ל-{{to}}"
   },
   "notificationCenter": {
     "empty": "אין עוד מה לראות כאן",
@@ -3509,7 +3522,9 @@
   "sheets": {
     "addAnother": "הוסף עוד אחד",
     "following": "עוקב אחרי {{story}}",
-    "somethingElse": "משהו אחר?"
+    "somethingElse": "משהו אחר?",
+    "alreadyFollowingIn": "כבר עוקב ב<story>{{name}}</story>",
+    "alreadyFollowingLine": "תקבל את הכתבות שם, או שתוכל לעקוב אחרי זווית אחרת."
   },
   "meraAiLock": {
     "cap0": "אתם מספרים למירה על עצמכם",

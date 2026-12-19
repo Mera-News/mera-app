@@ -754,7 +754,20 @@
     "regenerateDone": "L-għażliet ġew aġġornati mill-web",
     "trendingNow": "Popolari issa",
     "followStoryA11y": "Segwi {{story}}",
-    "followAnotherAngle": "Segwi perspettiva oħra"
+    "followAnotherAngle": "Segwi perspettiva oħra",
+    "keepFor": {
+      "label": "Żomm l-artikoli għal",
+      "twoDays": "2 ijiem",
+      "oneWeek": "1 ġimgħa",
+      "oneMonth": "1 xahar",
+      "always": "Dejjem",
+      "tagA11y": {
+        "oneWeek": "Iżomm l-artikoli għal ġimgħa",
+        "oneMonth": "Iżomm l-artikoli għal xahar",
+        "always": "Iżomm l-artikoli dejjem"
+      }
+    },
+    "checkGap": "Mera ma setgħetx tiċċekkja bejn {{from}} u {{to}}"
   },
   "notificationCenter": {
     "empty": "Kollox aġġornat",
@@ -3653,7 +3666,9 @@
   "sheets": {
     "addAnother": "Żid ieħor",
     "following": "Qed issegwi {{story}}",
-    "somethingElse": "Xi ħaġa oħra?"
+    "somethingElse": "Xi ħaġa oħra?",
+    "alreadyFollowingIn": "Diġà qed issegwi f'<story>{{name}}</story>",
+    "alreadyFollowingLine": "Ser tirċievi dawn l-aħbarijiet hemm, jew tista' ssegwi perspettiva oħra."
   },
   "meraAiLock": {
     "cap0": "Tgħid lil Mera dwarek innifsek",

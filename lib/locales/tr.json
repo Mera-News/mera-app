@@ -1197,7 +1197,20 @@
     "regenerateDone": "Seçenekler web'den güncellendi",
     "trendingNow": "Şu an gündemde",
     "followStoryA11y": "{{story}} haberini takip et",
-    "followAnotherAngle": "Farklı bir açıdan takip et"
+    "followAnotherAngle": "Farklı bir açıdan takip et",
+    "keepFor": {
+      "label": "Makaleleri şu kadar tut",
+      "twoDays": "2 gün",
+      "oneWeek": "1 hafta",
+      "oneMonth": "1 ay",
+      "always": "Süresiz",
+      "tagA11y": {
+        "oneWeek": "Makaleleri 1 hafta tutar",
+        "oneMonth": "Makaleleri 1 ay tutar",
+        "always": "Makaleleri süresiz tutar"
+      }
+    },
+    "checkGap": "Mera {{from}} ile {{to}} arasını kontrol edemedi"
   },
   "notificationCenter": {
     "empty": "Her şeyi okudun",
@@ -3442,7 +3455,9 @@
   "sheets": {
     "addAnother": "Bir tane daha ekle",
     "following": "{{story}} takip ediliyor",
-    "somethingElse": "Başka bir şey mi?"
+    "somethingElse": "Başka bir şey mi?",
+    "alreadyFollowingIn": "Zaten <story>{{name}}</story> içinde takip ediliyor",
+    "alreadyFollowingLine": "Haberleri orada alacaksın ya da haberin farklı bir yönünü takip edebilirsin."
   },
   "meraAiLock": {
     "cap0": "Kendini Mera ile tanıtırsın",

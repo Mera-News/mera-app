@@ -662,7 +662,20 @@
     "regenerateDone": "Options updated from the web",
     "trendingNow": "Trending now",
     "followStoryA11y": "Follow {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Follow another angle",
+    "keepFor": {
+      "label": "Keep articles for",
+      "twoDays": "2 days",
+      "oneWeek": "1 week",
+      "oneMonth": "1 month",
+      "always": "Always",
+      "tagA11y": {
+        "oneWeek": "Keeps articles for 1 week",
+        "oneMonth": "Keeps articles for 1 month",
+        "always": "Keeps articles always"
+      }
+    },
+    "checkGap": "Mera couldn't check between {{from}} and {{to}}"
   },
   "notificationCenter": {
     "empty": "You're all caught up",
@@ -3441,7 +3454,9 @@
   "sheets": {
     "addAnother": "Add another",
     "following": "Following {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Something else?",
+    "alreadyFollowingIn": "Already following in <story>{{name}}</story>",
+    "alreadyFollowingLine": "You'll get these stories there, or follow another angle."
   },
   "meraAiLock": {
     "cap0": "You tell Mera about yourself",

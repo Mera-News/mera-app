@@ -658,7 +658,20 @@
     "regenerateDone": "Vaihtoehdot päivitettiin verkosta",
     "trendingNow": "Nyt suosiossa",
     "followStoryA11y": "Seuraa juttua {{story}}",
-    "followAnotherAngle": "Seuraa toista näkökulmaa"
+    "followAnotherAngle": "Seuraa toista näkökulmaa",
+    "keepFor": {
+      "label": "Säilytä artikkelit",
+      "twoDays": "2 päivää",
+      "oneWeek": "1 viikko",
+      "oneMonth": "1 kuukausi",
+      "always": "Aina",
+      "tagA11y": {
+        "oneWeek": "Säilyttää artikkelit 1 viikon ajan",
+        "oneMonth": "Säilyttää artikkelit 1 kuukauden ajan",
+        "always": "Säilyttää artikkelit aina"
+      }
+    },
+    "checkGap": "Mera ei voinut tarkistaa ajanjaksoa {{from}} ja {{to}} välillä"
   },
   "notificationCenter": {
     "empty": "Olet ajan tasalla",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Lisää toinen",
     "following": "Seuraat juttua {{story}}",
-    "somethingElse": "Jotain muuta?"
+    "somethingElse": "Jotain muuta?",
+    "alreadyFollowingIn": "Seuraat jo aihetta <story>{{name}}</story>",
+    "alreadyFollowingLine": "Saat uutiset siellä tai voit seurata toista näkökulmaa."
   },
   "meraAiLock": {
     "cap0": "Kerrot Meralle itsestäsi",

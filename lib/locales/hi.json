@@ -1197,7 +1197,20 @@
     "regenerateDone": "विकल्प वेब से अपडेट किए गए",
     "trendingNow": "अभी ट्रेंड में",
     "followStoryA11y": "{{story}} को फ़ॉलो करें",
-    "followAnotherAngle": "किसी और पहलू को फ़ॉलो करें"
+    "followAnotherAngle": "किसी और पहलू को फ़ॉलो करें",
+    "keepFor": {
+      "label": "लेख रखें",
+      "twoDays": "2 दिन",
+      "oneWeek": "1 हफ़्ता",
+      "oneMonth": "1 महीना",
+      "always": "हमेशा",
+      "tagA11y": {
+        "oneWeek": "लेख 1 हफ़्ते तक रखे जाते हैं",
+        "oneMonth": "लेख 1 महीने तक रखे जाते हैं",
+        "always": "लेख हमेशा के लिए रखे जाते हैं"
+      }
+    },
+    "checkGap": "मेरा ऐप {{from}} और {{to}} के बीच जाँच नहीं कर पाया"
   },
   "notificationCenter": {
     "empty": "आप अपडेट हैं",
@@ -3442,7 +3455,9 @@
   "sheets": {
     "addAnother": "एक और जोड़ें",
     "following": "{{story}} को फ़ॉलो कर रहे हैं",
-    "somethingElse": "कुछ और?"
+    "somethingElse": "कुछ और?",
+    "alreadyFollowingIn": "<story>{{name}}</story> में पहले से फ़ॉलो कर रहे हैं",
+    "alreadyFollowingLine": "आपको वहाँ ये खबरें मिलेंगी, या खबर का कोई दूसरा पहलू फ़ॉलो कर सकते हैं।"
   },
   "meraAiLock": {
     "cap0": "आप मेरा को अपने बारे में बताते हैं",

@@ -658,7 +658,20 @@
     "regenerateDone": "Na-update ang mga opsyon mula sa web",
     "trendingNow": "Trending ngayon",
     "followStoryA11y": "Sundan ang {{story}}",
-    "followAnotherAngle": "Sundan ang ibang anggulo"
+    "followAnotherAngle": "Sundan ang ibang anggulo",
+    "keepFor": {
+      "label": "Itago ang mga artikulo nang",
+      "twoDays": "2 araw",
+      "oneWeek": "1 linggo",
+      "oneMonth": "1 buwan",
+      "always": "Palagi",
+      "tagA11y": {
+        "oneWeek": "Itinatago ang mga artikulo nang 1 linggo",
+        "oneMonth": "Itinatago ang mga artikulo nang 1 buwan",
+        "always": "Itinatago ang mga artikulo magpakailanman"
+      }
+    },
+    "checkGap": "Hindi nasuri ni Mera ang panahon sa pagitan ng {{from}} at {{to}}"
   },
   "notificationCenter": {
     "empty": "Wala ka nang kailangang tingnan",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Magdagdag pa",
     "following": "Sinusundan ang {{story}}",
-    "somethingElse": "Iba pa?"
+    "somethingElse": "Iba pa?",
+    "alreadyFollowingIn": "Sinusundan na sa <story>{{name}}</story>",
+    "alreadyFollowingLine": "Makukuha mo rito ang mga balitang ito, o sundan ang ibang anggulo."
   },
   "meraAiLock": {
     "cap0": "Sinasabi mo kay Mera ang tungkol sa iyo",

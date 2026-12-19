@@ -658,7 +658,20 @@
     "regenerateDone": "Опциите се ажурирани од вебот",
     "trendingNow": "Во тренд сега",
     "followStoryA11y": "Следи {{story}}",
-    "followAnotherAngle": "Следете друг агол"
+    "followAnotherAngle": "Следете друг агол",
+    "keepFor": {
+      "label": "Чувај статии за",
+      "twoDays": "2 дена",
+      "oneWeek": "1 недела",
+      "oneMonth": "1 месец",
+      "always": "Секогаш",
+      "tagA11y": {
+        "oneWeek": "Ги чува статиите 1 недела",
+        "oneMonth": "Ги чува статиите 1 месец",
+        "always": "Ги чува статиите засекогаш"
+      }
+    },
+    "checkGap": "Мера не можеше да провери помеѓу {{from}} и {{to}}"
   },
   "notificationCenter": {
     "empty": "Сè е прегледано",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Додај друг",
     "following": "Следите: {{story}}",
-    "somethingElse": "Нешто друго?"
+    "somethingElse": "Нешто друго?",
+    "alreadyFollowingIn": "Веќе следите во <story>{{name}}</story>",
+    "alreadyFollowingLine": "Ќе ги добиете вестите таму, или можете да следите друг агол."
   },
   "meraAiLock": {
     "cap0": "Му кажувате на Мера за себе",

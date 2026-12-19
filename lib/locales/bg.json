@@ -658,7 +658,20 @@
     "regenerateDone": "Опциите са обновени от уеба",
     "trendingNow": "Популярно сега",
     "followStoryA11y": "Следвай {{story}}",
-    "followAnotherAngle": "Следете друг ъгъл"
+    "followAnotherAngle": "Следете друг ъгъл",
+    "keepFor": {
+      "label": "Пази статиите за",
+      "twoDays": "2 дни",
+      "oneWeek": "1 седмица",
+      "oneMonth": "1 месец",
+      "always": "Винаги",
+      "tagA11y": {
+        "oneWeek": "Пази статиите за 1 седмица",
+        "oneMonth": "Пази статиите за 1 месец",
+        "always": "Пази статиите винаги"
+      }
+    },
+    "checkGap": "Мера не можа да провери между {{from}} и {{to}}"
   },
   "notificationCenter": {
     "empty": "Всичко е прочетено",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Добави още един",
     "following": "Следиш {{story}}",
-    "somethingElse": "Нещо друго?"
+    "somethingElse": "Нещо друго?",
+    "alreadyFollowingIn": "Вече следваш в <story>{{name}}</story>",
+    "alreadyFollowingLine": "Ще получаваш тези новини там или можеш да следиш друг ъгъл."
   },
   "meraAiLock": {
     "cap0": "Казвате на Мера за себе си",

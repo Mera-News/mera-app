@@ -690,7 +690,20 @@
     "regenerateDone": "Opcions actualitzades des de la web",
     "trendingNow": "Tendència ara",
     "followStoryA11y": "Segueix {{story}}",
-    "followAnotherAngle": "Segueix un altre enfocament"
+    "followAnotherAngle": "Segueix un altre enfocament",
+    "keepFor": {
+      "label": "Guarda els articles durant",
+      "twoDays": "2 dies",
+      "oneWeek": "1 setmana",
+      "oneMonth": "1 mes",
+      "always": "Sempre",
+      "tagA11y": {
+        "oneWeek": "Guarda els articles durant 1 setmana",
+        "oneMonth": "Guarda els articles durant 1 mes",
+        "always": "Guarda els articles sempre"
+      }
+    },
+    "checkGap": "Mera no ha pogut comprovar entre {{from}} i {{to}}"
   },
   "notificationCenter": {
     "empty": "Ja ho tens tot al dia",
@@ -3509,7 +3522,9 @@
   "sheets": {
     "addAnother": "Afegeix-ne un altre",
     "following": "Seguint {{story}}",
-    "somethingElse": "Alguna altra cosa?"
+    "somethingElse": "Alguna altra cosa?",
+    "alreadyFollowingIn": "Ja segueixes <story>{{name}}</story>",
+    "alreadyFollowingLine": "Hi rebràs aquestes notícies, o pots seguir un altre enfocament."
   },
   "meraAiLock": {
     "cap0": "Li expliques a Mera qui ets",

@@ -1177,7 +1177,20 @@
     "regenerateDone": "已根据网络搜索更新选项",
     "trendingNow": "当前热门",
     "followStoryA11y": "关注{{story}}",
-    "followAnotherAngle": "关注另一个角度"
+    "followAnotherAngle": "关注另一个角度",
+    "keepFor": {
+      "label": "文章保留时长",
+      "twoDays": "2 天",
+      "oneWeek": "1 周",
+      "oneMonth": "1 个月",
+      "always": "永久",
+      "tagA11y": {
+        "oneWeek": "文章保留 1 周",
+        "oneMonth": "文章保留 1 个月",
+        "always": "文章永久保留"
+      }
+    },
+    "checkGap": "梅拉无法检查 {{from}} 到 {{to}} 之间的内容"
   },
   "notificationCenter": {
     "empty": "你已经查看完所有内容",
@@ -3415,7 +3428,9 @@
   "sheets": {
     "addAnother": "再添加一个",
     "following": "正在关注{{story}}",
-    "somethingElse": "还有别的吗？"
+    "somethingElse": "还有别的吗？",
+    "alreadyFollowingIn": "已在 <story>{{name}}</story> 中关注",
+    "alreadyFollowingLine": "你会在那里收到这些新闻，也可以关注这条新闻的其他角度。"
   },
   "meraAiLock": {
     "cap0": "你可以告诉梅拉关于你的事",

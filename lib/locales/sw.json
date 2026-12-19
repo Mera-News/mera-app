@@ -658,7 +658,20 @@
     "regenerateDone": "Chaguo zimesasishwa kutoka mtandaoni",
     "trendingNow": "Zinavuma sasa",
     "followStoryA11y": "Fuata {{story}}",
-    "followAnotherAngle": "Fuata mtazamo mwingine"
+    "followAnotherAngle": "Fuata mtazamo mwingine",
+    "keepFor": {
+      "label": "Weka makala kwa",
+      "twoDays": "siku 2",
+      "oneWeek": "wiki 1",
+      "oneMonth": "mwezi 1",
+      "always": "Milele",
+      "tagA11y": {
+        "oneWeek": "Huweka makala kwa wiki 1",
+        "oneMonth": "Huweka makala kwa mwezi 1",
+        "always": "Huweka makala milele"
+      }
+    },
+    "checkGap": "Mera haikuweza kukagua kati ya {{from}} na {{to}}"
   },
   "notificationCenter": {
     "empty": "Hakuna jipya kwa sasa",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Ongeza nyingine",
     "following": "Unafuata {{story}}",
-    "somethingElse": "Kitu kingine?"
+    "somethingElse": "Kitu kingine?",
+    "alreadyFollowingIn": "Tayari unafuata katika <story>{{name}}</story>",
+    "alreadyFollowingLine": "Utapata makala hizi humo, au ufuate mtazamo mwingine."
   },
   "meraAiLock": {
     "cap0": "Unamwambia Mera kuhusu wewe mwenyewe",

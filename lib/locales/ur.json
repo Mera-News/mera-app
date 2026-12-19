@@ -658,7 +658,20 @@
     "regenerateDone": "ویب سے اختیارات اپڈیٹ ہو گئے",
     "trendingNow": "اب رجحان میں",
     "followStoryA11y": "{{story}} کی پیروی کریں",
-    "followAnotherAngle": "کسی اور زاویے سے فالو کریں"
+    "followAnotherAngle": "کسی اور زاویے سے فالو کریں",
+    "keepFor": {
+      "label": "مضامین رکھیں",
+      "twoDays": "2 دن",
+      "oneWeek": "1 ہفتہ",
+      "oneMonth": "1 مہینہ",
+      "always": "ہمیشہ",
+      "tagA11y": {
+        "oneWeek": "مضامین 1 ہفتے تک رکھے جاتے ہیں",
+        "oneMonth": "مضامین 1 مہینے تک رکھے جاتے ہیں",
+        "always": "مضامین ہمیشہ رکھے جاتے ہیں"
+      }
+    },
+    "checkGap": "میرا {{from}} اور {{to}} کے درمیان چیک نہیں کر سکا"
   },
   "notificationCenter": {
     "empty": "آپ نے سب دیکھ لیا ہے",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "ایک اور شامل کریں",
     "following": "{{story}} کی پیروی کی جا رہی ہے",
-    "somethingElse": "کچھ اور؟"
+    "somethingElse": "کچھ اور؟",
+    "alreadyFollowingIn": "پہلے سے <story>{{name}}</story> میں فالو کر رہے ہیں",
+    "alreadyFollowingLine": "آپ کو وہاں یہ خبریں ملیں گی، یا خبر کا کوئی اور زاویہ فالو کر سکتے ہیں۔"
   },
   "meraAiLock": {
     "cap0": "آپ میرا کو اپنے بارے میں بتاتے ہیں",

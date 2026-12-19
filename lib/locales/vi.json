@@ -1179,7 +1179,20 @@
     "regenerateDone": "Đã cập nhật lựa chọn từ web",
     "trendingNow": "Đang thịnh hành",
     "followStoryA11y": "Theo dõi {{story}}",
-    "followAnotherAngle": "Theo dõi góc nhìn khác"
+    "followAnotherAngle": "Theo dõi góc nhìn khác",
+    "keepFor": {
+      "label": "Giữ bài viết trong",
+      "twoDays": "2 ngày",
+      "oneWeek": "1 tuần",
+      "oneMonth": "1 tháng",
+      "always": "Mãi mãi",
+      "tagA11y": {
+        "oneWeek": "Giữ bài viết trong 1 tuần",
+        "oneMonth": "Giữ bài viết trong 1 tháng",
+        "always": "Giữ bài viết mãi mãi"
+      }
+    },
+    "checkGap": "Mera không thể kiểm tra từ {{from}} đến {{to}}"
   },
   "notificationCenter": {
     "empty": "Bạn đã xem hết rồi",
@@ -3417,7 +3430,9 @@
   "sheets": {
     "addAnother": "Thêm cái khác",
     "following": "Đang theo dõi {{story}}",
-    "somethingElse": "Điều gì khác?"
+    "somethingElse": "Điều gì khác?",
+    "alreadyFollowingIn": "Đã theo dõi trong <story>{{name}}</story>",
+    "alreadyFollowingLine": "Bạn sẽ nhận các bài này ở đó, hoặc theo dõi một góc nhìn khác."
   },
   "meraAiLock": {
     "cap0": "Bạn kể cho Mera về bản thân",

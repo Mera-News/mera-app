@@ -658,7 +658,20 @@
     "regenerateDone": "Valgmuligheder opdateret fra nettet",
     "trendingNow": "Trender nu",
     "followStoryA11y": "Følg {{story}}",
-    "followAnotherAngle": "Følg en anden vinkel"
+    "followAnotherAngle": "Følg en anden vinkel",
+    "keepFor": {
+      "label": "Gem artikler i",
+      "twoDays": "2 dage",
+      "oneWeek": "1 uge",
+      "oneMonth": "1 måned",
+      "always": "Altid",
+      "tagA11y": {
+        "oneWeek": "Gemmer artikler i 1 uge",
+        "oneMonth": "Gemmer artikler i 1 måned",
+        "always": "Gemmer artikler altid"
+      }
+    },
+    "checkGap": "Mera kunne ikke tjekke mellem {{from}} og {{to}}"
   },
   "notificationCenter": {
     "empty": "Du er helt ajour",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "Tilføj en mere",
     "following": "Følger {{story}}",
-    "somethingElse": "Noget andet?"
+    "somethingElse": "Noget andet?",
+    "alreadyFollowingIn": "Du følger allerede <story>{{name}}</story>",
+    "alreadyFollowingLine": "Du får nyhederne dér, eller du kan følge en anden vinkel."
   },
   "meraAiLock": {
     "cap0": "Du fortæller Mera om dig selv",

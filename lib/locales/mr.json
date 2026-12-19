@@ -658,7 +658,20 @@
     "regenerateDone": "वेबवरून पर्याय अपडेट केले",
     "trendingNow": "सध्या ट्रेंडिंग",
     "followStoryA11y": "{{story}} चे अनुसरण करा",
-    "followAnotherAngle": "दुसरा दृष्टिकोन फॉलो करा"
+    "followAnotherAngle": "दुसरा दृष्टिकोन फॉलो करा",
+    "keepFor": {
+      "label": "लेख ठेवा",
+      "twoDays": "2 दिवस",
+      "oneWeek": "1 आठवडा",
+      "oneMonth": "1 महिना",
+      "always": "कायम",
+      "tagA11y": {
+        "oneWeek": "लेख 1 आठवडा ठेवले जातात",
+        "oneMonth": "लेख 1 महिना ठेवले जातात",
+        "always": "लेख कायम ठेवले जातात"
+      }
+    },
+    "checkGap": "मेरा {{from}} ते {{to}} दरम्यान तपासणी करू शकला नाही"
   },
   "notificationCenter": {
     "empty": "तुम्ही सर्व वाचले आहे",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "आणखी जोडा",
     "following": "{{story}} चे अनुसरण करत आहात",
-    "somethingElse": "आणखी काही?"
+    "somethingElse": "आणखी काही?",
+    "alreadyFollowingIn": "<story>{{name}}</story> मध्ये आधीपासून फॉलो करत आहात",
+    "alreadyFollowingLine": "या बातम्या तुम्हाला तिथे मिळतील, किंवा वेगळ्या बाजूने फॉलो करा."
   },
   "meraAiLock": {
     "cap0": "तुम्ही मेरा ला स्वतःबद्दल सांगता",

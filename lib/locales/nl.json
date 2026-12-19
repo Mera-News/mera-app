@@ -1195,7 +1195,20 @@
     "regenerateDone": "Opties bijgewerkt vanaf het web",
     "trendingNow": "Nu populair",
     "followStoryA11y": "{{story}} volgen",
-    "followAnotherAngle": "Volg een andere invalshoek"
+    "followAnotherAngle": "Volg een andere invalshoek",
+    "keepFor": {
+      "label": "Artikelen bewaren voor",
+      "twoDays": "2 dagen",
+      "oneWeek": "1 week",
+      "oneMonth": "1 maand",
+      "always": "Altijd",
+      "tagA11y": {
+        "oneWeek": "Bewaart artikelen 1 week",
+        "oneMonth": "Bewaart artikelen 1 maand",
+        "always": "Bewaart artikelen altijd"
+      }
+    },
+    "checkGap": "Mera kon niet controleren tussen {{from}} en {{to}}"
   },
   "notificationCenter": {
     "empty": "Je bent helemaal bij",
@@ -3440,7 +3453,9 @@
   "sheets": {
     "addAnother": "Nog een toevoegen",
     "following": "Je volgt {{story}}",
-    "somethingElse": "Iets anders?"
+    "somethingElse": "Iets anders?",
+    "alreadyFollowingIn": "Je volgt dit al in <story>{{name}}</story>",
+    "alreadyFollowingLine": "Je krijgt deze artikelen daar, of je volgt een andere invalshoek."
   },
   "meraAiLock": {
     "cap0": "Je vertelt Mera over jezelf",

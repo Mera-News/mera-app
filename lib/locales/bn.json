@@ -658,7 +658,20 @@
     "regenerateDone": "ওয়েব থেকে বিকল্প আপডেট হয়েছে",
     "trendingNow": "এখন ট্রেন্ডিং",
     "followStoryA11y": "{{story}} অনুসরণ করুন",
-    "followAnotherAngle": "অন্য দিক থেকে অনুসরণ করুন"
+    "followAnotherAngle": "অন্য দিক থেকে অনুসরণ করুন",
+    "keepFor": {
+      "label": "লেখা কতদিন রাখবেন",
+      "twoDays": "২ দিন",
+      "oneWeek": "১ সপ্তাহ",
+      "oneMonth": "১ মাস",
+      "always": "চিরদিন",
+      "tagA11y": {
+        "oneWeek": "লেখা ১ সপ্তাহ ধরে রাখা হবে",
+        "oneMonth": "লেখা ১ মাস ধরে রাখা হবে",
+        "always": "লেখা চিরদিন রাখা হবে"
+      }
+    },
+    "checkGap": "মেরা {{from}} থেকে {{to}} পর্যন্ত চেক করতে পারেনি"
   },
   "notificationCenter": {
     "empty": "আপনার সব দেখা হয়ে গেছে",
@@ -3437,7 +3450,9 @@
   "sheets": {
     "addAnother": "আরও যোগ করুন",
     "following": "{{story}} অনুসরণ করা হচ্ছে",
-    "somethingElse": "অন্য কিছু?"
+    "somethingElse": "অন্য কিছু?",
+    "alreadyFollowingIn": "ইতিমধ্যে <story>{{name}}</story>-এ অনুসরণ করছেন",
+    "alreadyFollowingLine": "ওখানে এই খবরগুলো পাবেন, অথবা অন্য দিক অনুসরণ করতে পারেন।"
   },
   "meraAiLock": {
     "cap0": "আপনি মেরাকে নিজের কথা বলুন",
