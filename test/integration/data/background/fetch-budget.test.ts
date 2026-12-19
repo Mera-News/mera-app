@@ -148,7 +148,7 @@ describe('followed stories when the open-ready target is already met (OWNER-F4)'
     await seedScored(50); // 50 relevant fresh rows: the target is met, the persona budget is 0
     await seedTracked('local election');
     const fresh = Array.from({ length: 60 }, (_, n) => oid(3000 + n, NOW - 60_000));
-    const old = oid(3100, NOW - 8 * HOUR);
+    const old = oid(3100, NOW - 25 * HOUR); // past the 24h story window
     const served = serveHydrate();
     server.use(servePersona({ topics: { 'local election': [old, ...fresh] } }), ...served.handlers);
 

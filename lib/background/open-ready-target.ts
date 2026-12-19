@@ -27,6 +27,10 @@ export const OPEN_READY_TARGET = 50;
  *  daily reading. */
 export const BG_RUN_CAP = 50;
 export const FRESH_WINDOW_MS = 6 * 60 * 60 * 1000;
+/** Insert window for followed-story ids in a background run. Wider than
+ *  FRESH_WINDOW_MS so a story updated while the reader was away still lands,
+ *  without widening the persona fetch or the open-ready measurement. */
+export const STORY_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const YIELD_DEFAULT = 0.33;
 export const YIELD_MIN_SAMPLE = 20;
 /** Floor on the yield used for sizing, so a device whose last rows all missed
@@ -58,9 +62,9 @@ export function objectIdTimestampMs(id: string): number | null {
   return parseInt(id.slice(0, 8), 16) * 1000;
 }
 
-export function isInsertedWithinWindow(id: string, now: number): boolean {
+export function isInsertedWithinWindow(id: string, now: number, windowMs: number = FRESH_WINDOW_MS): boolean {
   const ts = objectIdTimestampMs(id);
-  return ts !== null && ts >= now - FRESH_WINDOW_MS;
+  return ts !== null && ts >= now - windowMs;
 }
 
 interface RawSuggestion {

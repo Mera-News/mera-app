@@ -8,6 +8,7 @@ import {
   objectIdTimestampMs,
   plannedFetch,
   FRESH_WINDOW_MS,
+  STORY_WINDOW_MS,
   YIELD_DEFAULT,
 } from '@/lib/background/open-ready-target';
 
@@ -29,6 +30,14 @@ describe('the ObjectId prefilter', () => {
 
   it('drops an id inserted before the window, so it is never hydrated and never charged', () => {
     expect(isInsertedWithinWindow(objectIdAt(NOW - FRESH_WINDOW_MS - 1000), NOW)).toBe(false);
+  });
+
+  it('takes a wider window for followed-story ids: 24h, while the default stays 6h', () => {
+    expect(FRESH_WINDOW_MS).toBe(6 * HOUR);
+    expect(STORY_WINDOW_MS).toBe(24 * HOUR);
+    expect(isInsertedWithinWindow(objectIdAt(NOW - 20 * HOUR), NOW)).toBe(false);
+    expect(isInsertedWithinWindow(objectIdAt(NOW - 20 * HOUR), NOW, STORY_WINDOW_MS)).toBe(true);
+    expect(isInsertedWithinWindow(objectIdAt(NOW - STORY_WINDOW_MS - 1000), NOW, STORY_WINDOW_MS)).toBe(false);
   });
 
   it('drops anything that is not an ObjectId rather than guessing', () => {

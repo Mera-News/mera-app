@@ -32,11 +32,16 @@ import {
   isInsertedWithinWindow,
   measureOpenReadiness,
   plannedFetch,
+  STORY_WINDOW_MS,
 } from './open-ready-target';
 
-/** No fetch when the reader has not opened the app for this long: a user who
- *  never opens would otherwise be refilled every window, indefinitely. */
+/** No persona fetch when the reader has not opened the app for this long: a
+ *  user who never opens would otherwise be refilled every window, indefinitely.
+ *  Followed stories keep syncing past it (budget 0) so a long keep setting
+ *  fills during an absence. */
 export const NO_FOREGROUND_SKIP_MS = 24 * 60 * 60 * 1000;
+/** Past this, nothing runs at all, followed stories included. */
+export const STORIES_ONLY_MAX_AWAY_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Most scoring batches one background run submits. */
 export const BG_MAX_BATCHES = 3;
@@ -100,7 +105,8 @@ export function isRefreshOwed(): boolean {
 // --- The diff shaping --------------------------------------------------------
 
 /**
- * Keep only ids inserted inside the freshness window, then cap the persona set
+ * Keep only ids inserted inside the freshness window (24h for followed-story
+ * ids, 6h for the rest), then cap the persona set
  * at `fetchBudget`. Order is preserved, and the persona ids arrive topics
  * first and headlines last, so a cap clips headlines before the reader's own
  * topics. Followed-story ids keep updating whatever the target says, with the
@@ -113,7 +119,9 @@ export function shapeBackgroundDiff(
   storyBound: number = BG_RUN_CAP,
 ): DiffResult {
   const fresh = (id: string) => isInsertedWithinWindow(id, now);
-  const storyIds = (diff.storyIds ?? []).filter(fresh).slice(0, storyBound);
+  const storyIds = (diff.storyIds ?? [])
+    .filter((id) => isInsertedWithinWindow(id, now, STORY_WINDOW_MS))
+    .slice(0, storyBound);
   const personaIds = (diff.personaIds ?? diff.missingIds).filter(fresh).slice(0, fetchBudget);
   const keep = new Set([...storyIds, ...personaIds]);
   return {
@@ -160,9 +168,10 @@ export async function runBackgroundFeedSync(opts: {
   const now = opts.now ?? Date.now();
 
   const lastForeground = await readLastForegroundAt();
-  if (lastForeground === null || now - lastForeground > NO_FOREGROUND_SKIP_MS) {
+  if (lastForeground === null || now - lastForeground > STORIES_ONLY_MAX_AWAY_MS) {
     return { stoppedBy: 'no-foreground', fetchBudget: 0 };
   }
+  const storiesOnly = now - lastForeground > NO_FOREGROUND_SKIP_MS;
 
   await hydrateRunPrerequisites();
   // A wake never runs the boot hydration: the Mera AI answer reads its rows here. Off (Free) leaves
@@ -173,7 +182,7 @@ export async function runBackgroundFeedSync(opts: {
 
   // A met target stops only the persona ids. Followed stories keep updating
   // (owner ruling), so the run goes on with a budget of zero for the rest.
-  const fetchBudget = plannedFetch(await measureOpenReadiness(now));
+  const fetchBudget = storiesOnly ? 0 : plannedFetch(await measureOpenReadiness(now));
 
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { useMeraProtocolStore } = require('@/lib/stores/mera-protocol-store') as typeof import('@/lib/stores/mera-protocol-store');

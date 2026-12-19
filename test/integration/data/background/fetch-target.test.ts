@@ -1,4 +1,5 @@
-// Step (b) decides whether to fetch at all and how much: the 24h last-foreground rule, the open-ready
+// Step (b) decides whether to fetch at all and how much: the 24h last-foreground rule (then
+// followed stories only, up to 7 days), the open-ready
 // target (50 relevant articles from the last 6h, pending rows counted at the measured yield), and
 // the stores it hydrates first. Everything runs on the real `runBackgroundFeedSync`, the in-memory
 // DB (rows seeded through the sync and scoring writers) and the real machine.
@@ -11,7 +12,7 @@ jest.mock('expo-keep-awake', () => ({
   deactivateKeepAwake: jest.fn(),
 }));
 
-import { NO_FOREGROUND_SKIP_MS } from '@/lib/background/background-feed-sync';
+import { NO_FOREGROUND_SKIP_MS, STORIES_ONLY_MAX_AWAY_MS } from '@/lib/background/background-feed-sync';
 import { LAST_FOREGROUND_AT_KEY } from '@/lib/background/bg-refresh-settings';
 import {
   loadFeedMetadata,
@@ -24,14 +25,21 @@ import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { advanceUntilDone, gatewayCalls } from '@/test/helpers';
 
 import {
+  DAY,
   HOUR,
   NOW,
+  oid,
   recordOps,
   rowsById,
   runFetch,
   seedScored,
+  seedInterest,
+  seedTracked,
   seedUnscored,
+  server,
   serveFresh,
+  serveHydrate,
+  servePersona,
   wakeCleanup,
   wakeWorld,
 } from './support';
@@ -41,27 +49,52 @@ jest.setTimeout(60_000);
 beforeEach(() => wakeWorld({ afterBoundary: true }));
 afterEach(wakeCleanup);
 
-describe('the reader has to have opened the app within 24h', () => {
-  it('skips a reader who opened it 25h ago, and asks the server nothing', async () => {
+describe('the reader has to have opened the app within 24h for a full run, within 7 days for followed stories', () => {
+  const asked = (served: ReturnType<typeof serveHydrate>) => served.stats.requests.flatMap((r) => r.ids);
+
+  async function serveStoryAndPersona() {
+    await seedInterest('I follow racing', ['formula 1']);
+    await seedTracked('local election');
+    const story = oid(5000, NOW - 60_000);
+    const persona = oid(5001, NOW - 60_000);
+    const served = serveHydrate();
+    server.use(servePersona({ topics: { 'local election': [story], 'formula 1': [persona] } }), ...served.handlers);
+    return { story, persona, served };
+  }
+
+  it('fetches only followed stories for a reader who opened it 25h ago', async () => {
     await setSetting(LAST_FOREGROUND_AT_KEY, String(NOW - 25 * HOUR));
-    const ops = recordOps();
-    await serveFresh(3);
+    const { story, persona, served } = await serveStoryAndPersona();
 
     const out = await advanceUntilDone(runFetch());
 
-    expect(out).toEqual({ stoppedBy: 'no-foreground', fetchBudget: 0 });
-    expect(await ops.all()).toEqual([]);
-    expect(await rowsById()).toEqual(new Map());
+    expect(out).toEqual({ stoppedBy: 'done', fetchBudget: 0 });
+    expect(served.stats.requests.every((r) => r.op === 'GetArticlesForStories')).toBe(true);
+    expect(asked(served)).toEqual([story]);
+    expect(asked(served)).not.toContain(persona);
   });
 
-  it('keeps fetching at exactly 24h and skips a millisecond past it', async () => {
+  it('keeps a full run at exactly 24h and drops to followed stories a millisecond past it', async () => {
     expect(NO_FOREGROUND_SKIP_MS).toBe(24 * HOUR);
     await serveFresh(3);
     await setSetting(LAST_FOREGROUND_AT_KEY, String(NOW - 24 * HOUR));
-    expect((await advanceUntilDone(runFetch())).stoppedBy).toBe('done');
+    expect(await advanceUntilDone(runFetch())).toEqual({ stoppedBy: 'done', fetchBudget: 50 });
 
     await setSetting(LAST_FOREGROUND_AT_KEY, String(NOW - 24 * HOUR - 1));
-    expect((await advanceUntilDone(runFetch({ now: NOW }))).stoppedBy).toBe('no-foreground');
+    expect(await advanceUntilDone(runFetch({ now: NOW }))).toEqual({ stoppedBy: 'done', fetchBudget: 0 });
+  });
+
+  it('still runs followed stories at exactly 7 days and skips a millisecond past it, asking the server nothing', async () => {
+    expect(STORIES_ONLY_MAX_AWAY_MS).toBe(7 * DAY);
+    await setSetting(LAST_FOREGROUND_AT_KEY, String(NOW - 7 * DAY));
+    const { story, served } = await serveStoryAndPersona();
+    expect((await advanceUntilDone(runFetch())).stoppedBy).toBe('done');
+    expect(asked(served)).toEqual([story]);
+
+    await setSetting(LAST_FOREGROUND_AT_KEY, String(NOW - 7 * DAY - 1));
+    const ops = recordOps();
+    expect(await advanceUntilDone(runFetch({ now: NOW }))).toEqual({ stoppedBy: 'no-foreground', fetchBudget: 0 });
+    expect(await ops.all()).toEqual([]);
   });
 
   it('skips a device that never recorded a foreground', async () => {

@@ -263,3 +263,23 @@ describe('shapeBackgroundDiff on a diff without the persona shape', () => {
     expect(shaped.missingIds).toEqual([fresh]);
   });
 });
+
+describe('shapeBackgroundDiff windows', () => {
+  it('keeps followed-story ids inserted within 24h, while persona ids keep the 6h window', () => {
+    const story10h = oid(10, NOW - 10 * HOUR);
+    const story25h = oid(11, NOW - 25 * HOUR);
+    const persona10h = oid(12, NOW - 10 * HOUR);
+    const persona1h = oid(13, NOW - HOUR);
+    const all = [story10h, story25h, persona10h, persona1h];
+
+    const shaped = shapeBackgroundDiff(
+      { serverArticleIds: all, articleToTopicTexts: new Map(), missingIds: all, storyIds: [story10h, story25h], personaIds: [persona10h, persona1h] },
+      NOW,
+      50,
+    );
+
+    expect(shaped.storyIds).toEqual([story10h]);
+    expect(shaped.personaIds).toEqual([persona1h]);
+    expect(shaped.missingIds).toEqual([story10h, persona1h]);
+  });
+});
