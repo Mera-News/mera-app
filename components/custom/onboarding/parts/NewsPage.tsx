@@ -105,11 +105,13 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
           <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text>
         ) : null}
         {inline ? (
-          // The question already shows what the reader picked, so the news area
-          // only needs a small heading (owner).
-          <Text accessibilityRole="header" style={[styles.compactHeading, { color: colors.ink }, dir.text]}>
-            {t('onboarding.v2.news.heading')}
-          </Text>
+          // The question already shows what the reader picked, so the news area only needs a small
+          // heading (owner); none over the empty line (a heading over nothing).
+          watching ? null : (
+            <Text accessibilityRole="header" style={[styles.compactHeading, { color: colors.ink }, dir.text]}>
+              {t('onboarding.v2.news.heading')}
+            </Text>
+          )
         ) : subject ? (
           // The reader's pick, right under the success line in every state, so they see it was recorded
           // (owner). A row, not a Text: the translated subject can draw a shimmer View while it translates.

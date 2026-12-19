@@ -230,11 +230,12 @@ describe('a story or fact page waiting on its news', () => {
         expect(screen.queryByText(/Fetching news|Writing|Scoring|\(\d\/3\)/)).toBeNull();
     });
 
-    it('loaded with none: the pick stays, no "Nothing yet", one centred line under it', async () => {
+    it('loaded with none: the pick stays, no heading, no "Nothing yet", one centred line under it', async () => {
         const view = await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'empty' }) });
         expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
-        expect(screen.getAllByRole('header')).toHaveLength(1);
-        expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
+        // No "A few headlines" over an empty line (a heading over nothing).
+        expect(screen.queryByRole('header')).toBeNull();
+        expect(screen.queryByText('A few headlines')).toBeNull();
         expect(screen.queryByText(/Nothing yet/)).toBeNull();
         const line = screen.getByTestId('onboarding-news-watching');
         expect(line).toHaveTextContent('Mera will keep watching this story for you.');
