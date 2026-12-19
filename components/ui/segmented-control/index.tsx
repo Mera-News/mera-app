@@ -333,7 +333,9 @@ function HeaderTrack<T extends string>({
                 styles.track,
                 styles.headerTrack,
                 { backgroundColor: colors.trackFill, borderColor: colors.trackBorder },
-                availableWidth && !scrolls ? { maxWidth: availableWidth } : null,
+                // Scrolling: the track's own maxWidth '100%' would resolve against the
+                // scroller and squeeze the picked name instead of overflowing.
+                scrolls ? styles.headerTrackScrolls : availableWidth ? { maxWidth: availableWidth } : null,
                 fullWidth && availableWidth && !scrolls ? { width: availableWidth } : null,
                 style,
             ]}
@@ -555,6 +557,7 @@ const styles = StyleSheet.create({
     headerLabel: { fontSize: 15.5, lineHeight: 21 },
     headerLabelShrink: { flexShrink: 1 },
     headerScroller: { flexGrow: 0, alignSelf: 'center' },
+    headerTrackScrolls: { maxWidth: 100000 },
     // Off screen and unclipped: labels measure at their natural width.
     measurer: { position: 'absolute', top: 0, left: 0, width: 4000, flexDirection: 'row', alignItems: 'flex-start', opacity: 0 },
     dot: {
