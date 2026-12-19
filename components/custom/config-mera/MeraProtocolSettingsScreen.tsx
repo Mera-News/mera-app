@@ -1,4 +1,5 @@
 import { Appear } from '@/components/ui/appear';
+import { useShowChatGroup } from '@/components/custom/mera-protocol/use-show-chat-group';
 import { Box } from '@/components/ui/box';
 import { Button, ButtonText } from '@/components/ui/button';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
@@ -96,6 +97,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
         handleCancelDownload,
         handleDeleteModel,
     } = useMeraProtocolSettings();
+    const showChatGroup = useShowChatGroup();
     const insets = useSafeAreaInsets();
     // The topic stays set while the card fades out, so its text never blanks mid-close.
     const [help, setHelp] = useState<{ topic: HelpTopic; open: boolean } | null>(null);
@@ -575,8 +577,12 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
             ) : (
                 <Appear key="cloud" animateOnMount={tabTapped} style={{ paddingHorizontal: 14, marginBottom: 8 }} testID="mera-protocol-cloud-tab">
                     <Help>{t('meraProtocol.encrypted')}</Help>
-                    {sectionHead(t('meraProtocol.chatGroup'), 'webSearch')}
-                    <Group>{webSearchRow()}</Group>
+                    {showChatGroup ? (
+                        <>
+                            {sectionHead(t('meraProtocol.chatGroup'), 'webSearch')}
+                            <Group>{webSearchRow()}</Group>
+                        </>
+                    ) : null}
                     {keptModel ? (
                         <Group style={{ marginTop: 12 }}>{keptModelRow()}</Group>
                     ) : null}

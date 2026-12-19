@@ -212,6 +212,7 @@ const host: PlatformHost = {
     require('@/lib/utils/keychain-accessibility-migration').runKeychainAccessibilityMigration(),
   // Absent is allowed; here Free is off. `unknown` allows: the gateway refuses a Free account itself.
   meraAiAllowed: () => require('@/lib/subscription/use-mera-ai').getMeraAi() !== 'off',
+  explainerPlanCopy: () => require('@/lib/config/explainer-plan-copy').currentExplainerPlanCopy(),
   onMeraAiBlocked: (from) => require('@/lib/subscription/mera-ai-navigation').routeBlockedEntry(from),
   hydrateHostState: hydrateAppState,
   resetHostState: resetAppState,
