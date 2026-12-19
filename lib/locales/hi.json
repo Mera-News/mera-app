@@ -199,8 +199,8 @@
       "heldTomorrow": "मेरा ऐप ने इसे अभी तक नहीं पढ़ा है, क्योंकि आज की रीडिंग इस्तेमाल कर ली है। मेरा ऐप कल {{time}} पर फिर पढ़ेगा।",
       "upgradeTitle_one": "{{formatted}} लेख जिसे मेरा ऐप ने नहीं पढ़ा",
       "upgradeTitle_other": "{{formatted}} लेख जिन्हें मेरा ऐप ने नहीं पढ़ा",
-      "upgradeBodyStarter_one": "बेसिक हर दिन इंडिविजुअल से {{count}} गुना कम पढ़ता है।",
-      "upgradeBodyStarter_other": "बेसिक हर दिन इंडिविजुअल से {{count}} गुना कम पढ़ता है।",
+      "upgradeBodyStarter_one": "मुफ़्त में हर दिन इंडिविजुअल से {{count}} गुना कम पढ़ पाते हैं।",
+      "upgradeBodyStarter_other": "मुफ़्त में हर दिन इंडिविजुअल से {{count}} गुना कम पढ़ पाते हैं।",
       "upgradeBodyIndividual_one": "प्रोफेशनल हर दिन {{count}} गुना ज़्यादा पढ़ता है।",
       "upgradeBodyIndividual_other": "प्रोफेशनल हर दिन {{count}} गुना ज़्यादा पढ़ता है।"
     },
@@ -413,13 +413,7 @@
       },
       "moments": {
         "firstFollow": "कमाल है, आपने अपनी पहली कहानी फ़ॉलो कर ली!",
-        "firstFact": "वाह, आपने अपना पहला तथ्य जोड़ दिया है!",
-        "secondFollow": "कमाल है, आपने अपनी दूसरी कहानी फ़ॉलो कर ली!",
-        "secondFact": "कमाल है, आपने अपना दूसरा तथ्य जोड़ दिया!"
-      },
-      "factsIntro": {
-        "line": "जो असरदार खबरें आप अभी नहीं ढूंढ रहे, उन्हें खोजने के लिए चलिए आपके बारे में कुछ तथ्य जोड़ते हैं।",
-        "continue": "जारी रखें"
+        "secondFollow": "कमाल है, आपने अपनी दूसरी कहानी फ़ॉलो कर ली!"
       },
       "recap": {
         "line": "कमाल! आपने {{stories}} फ़ॉलो किया और {{facts}} जोड़ा। और तथ्य जोड़ने या और कहानियाँ फ़ॉलो करने के लिए, ऐप में कहीं भी मेरा बटन पर टैप करें। अब चलिए, आपका अनुभव और भी आपका बनाते हैं।",
@@ -713,7 +707,7 @@
     "adding": "जोड़ा जा रहा है...",
     "generateMoreTopicsFailedTitle": "विषय जनरेट नहीं हो सके",
     "generateMoreTopicsFailedDescription": "नए विषय जनरेट नहीं हो सके। कृपया फिर से प्रयास करें।",
-    "starterPlan": "मेरा न्यूज़ बेसिक",
+    "starterPlan": "मुफ़्त",
     "individualPlan": "मेरा न्यूज़ इंडिविजुअल",
     "professionalPlan": "मेरा न्यूज़ प्रोफेशनल",
     "retryTopicGeneration": "पुनः प्रयास करें"
@@ -1005,13 +999,13 @@
     "expiresOn": "समाप्ति तिथि",
     "lifetime": "आजीवन",
     "managePlan": "प्लान प्रबंधित करें",
-    "planStarter": "मेरा न्यूज़ बेसिक",
+    "planStarter": "मुफ़्त",
     "planIndividual": "मेरा न्यूज़ इंडिविजुअल",
     "planProfessional": "मेरा न्यूज़ प्रोफेशनल",
     "planPromo": "प्रोमो",
     "renewsOn": "रिन्यू होगा",
     "viewPlans": "प्लान देखें",
-    "freePlan": "मेरा न्यूज़ बेसिक",
+    "freePlan": "मुफ़्त",
     "active": "सक्रिय",
     "activatedBody": "आपकी व्यक्तिगत फ़ीड, डैशबोर्ड, फॉलो की गई कहानियाँ और चैट तैयार हैं।",
     "activatedTitle": "{{plan}} सक्रिय है",
@@ -1209,7 +1203,7 @@
     "regenerateDone": "विकल्प वेब से अपडेट किए गए",
     "trendingNow": "अभी ट्रेंड में",
     "followStoryA11y": "{{story}} को फ़ॉलो करें",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "किसी और पहलू को फ़ॉलो करें"
   },
   "notificationCenter": {
     "empty": "आप अपडेट हैं",
@@ -1247,10 +1241,10 @@
     "groupHelp": "सहायता",
     "groupAccount": "खाता",
     "languageRow": "भाषा",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share मेरा न्यूज़"
+    "tryFree": "मुफ़्त आज़माएँ",
+    "subscribe": "सब्सक्राइब करें",
+    "trialEndsOn": "मुफ़्त ट्रायल {{date}} को खत्म होगा",
+    "shareApp": "मेरा न्यूज़ शेयर करें"
   },
   "personaAudit": {
     "title": "आपकी प्रोफ़ाइल में बदलाव",
@@ -3453,36 +3447,36 @@
   "sheets": {
     "addAnother": "एक और जोड़ें",
     "following": "{{story}} को फ़ॉलो कर रहे हैं",
-    "somethingElse": "Something else?"
+    "somethingElse": "कुछ और?"
   },
   "meraAiLock": {
-    "cap0": "You tell मेरा about yourself",
-    "cap1": "मेरा keeps it on your phone",
-    "cap2": "मेरा finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "मेरा fetches news using all of it",
-    "cap5": "मेरा keeps only what's relevant",
-    "cap6": "मेरा gives every article a priority",
-    "cap7": "मेरा writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to मेरा anytime",
-    "cap11": "You can set up your app just by talking to मेरा",
-    "cap12": "You can ask मेरा to explain anything you read",
-    "cap13": "You can talk to मेरा to follow stories",
-    "cap14": "You can talk to मेरा to manage your profile",
-    "cap15": "Just talk to मेरा",
-    "capEncrypt": "मेरा AI uses end-to-end, zero access encryption",
-    "tryFree": "Try मेरा AI free for 30 days",
-    "enable": "Enable मेरा AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "आप मेरा को अपने बारे में बताते हैं",
+    "cap1": "मेरा इसे आपके फ़ोन पर रखता है",
+    "cap2": "मेरा आपके लिए ट्रैक करने लायक विषय ढूंढता है",
+    "cap3": "उन्हें भी, जिन्हें आप अभी फ़ॉलो नहीं करते",
+    "cap4": "मेरा इन सबका इस्तेमाल करके खबरें लाता है",
+    "cap5": "मेरा सिर्फ़ काम की चीज़ें रखता है",
+    "cap6": "मेरा हर लेख को प्राथमिकता देता है",
+    "cap7": "मेरा लिखता है कि यह आपके लिए क्यों ज़रूरी है",
+    "cap8": "आप वही पढ़ते हैं जो आप पर सबसे ज़्यादा असर डालता है",
+    "cap9": "आप उन सब बातों से अपडेट हैं जो आप पर असर डालती हैं",
+    "cap10": "आप कभी भी मेरा से बात कर सकते हैं",
+    "cap11": "बस मेरा से बात करके ऐप सेट कर सकते हैं",
+    "cap12": "जो भी पढ़ें, मेरा से उसे समझाने को कह सकते हैं",
+    "cap13": "कहानियां फ़ॉलो करने के लिए मेरा से बात करें",
+    "cap14": "प्रोफ़ाइल संभालने के लिए मेरा से बात करें",
+    "cap15": "बस मेरा से बात करें",
+    "capEncrypt": "मेरा AI में एंड-टू-एंड एन्क्रिप्शन है",
+    "tryFree": "मेरा AI 30 दिन मुफ़्त आज़माएँ",
+    "enable": "मेरा AI चालू करें",
+    "noPayment": "कोई भुगतान विवरण नहीं। अपने आप मुफ़्त प्लान पर लौट जाएगा।",
+    "profileKept": "अगर आपने प्रोफ़ाइल बनाई है, तो वह अब भी आपके फ़ोन पर है।"
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "इस अकाउंट या फ़ोन पर पहले ही मुफ़्त ट्रायल लिया जा चुका है।",
+    "offline": "इंटरनेट कनेक्शन नहीं है। ऑनलाइन होने पर फिर कोशिश करें।",
+    "failed": "कुछ गड़बड़ हो गई। फिर कोशिश करें।",
+    "endingTitle": "आपका मुफ़्त ट्रायल जल्द खत्म होने वाला है",
+    "endingBody": "आपका मुफ़्त ट्रायल {{date}} को खत्म होगा"
   }
 }

@@ -198,7 +198,7 @@
       "heldToday": "メラは今日の読書を使い切りました。そのため、メラはまだこの記事を読んでいません。今日の{{time}}に、メラがまた読み始めます。",
       "heldTomorrow": "メラは今日の読書を使い切りました。そのため、メラはまだこの記事を読んでいません。明日の{{time}}に、メラがまた読み始めます。",
       "upgradeTitle_other": "メラがまだ読んでいない記事 {{formatted}}件",
-      "upgradeBodyStarter_other": "ベーシックが毎日読む量は個人の{{count}}分の1です。",
+      "upgradeBodyStarter_other": "無料プランでは、1日に読める量が個人プランの{{count}}分の1です。",
       "upgradeBodyIndividual_other": "プロフェッショナルは毎日{{count}}倍多く読みます。"
     },
     "show": {
@@ -398,13 +398,7 @@
       },
       "moments": {
         "firstFollow": "すばらしい、最初のストーリーをフォローしました！",
-        "firstFact": "すばらしい、最初のファクトを追加しました！",
-        "secondFollow": "すばらしい、2つ目のストーリーをフォローしました！",
-        "secondFact": "すばらしい、2つ目のファクトを追加しました！"
-      },
-      "factsIntro": {
-        "line": "まだ探していない影響の大きいニュースを見つけるために、あなたについてのファクトを追加しましょう。",
-        "continue": "続ける"
+        "secondFollow": "すばらしい、2つ目のストーリーをフォローしました！"
       },
       "recap": {
         "line": "すばらしいです！あなたは{{stories}}をフォローし、{{facts}}を追加しました。ファクトを追加したり、ストーリーをさらにフォローしたりするには、アプリのどこからでもメラボタンをタップしてください。では、あなたのアプリ体験をもっとあなたらしいものにしましょう。",
@@ -695,7 +689,7 @@
     "adding": "追加中...",
     "generateMoreTopicsFailedTitle": "トピックの生成に失敗しました",
     "generateMoreTopicsFailedDescription": "新しいトピックを生成できませんでした。もう一度お試しください。",
-    "starterPlan": "メラニュース ベーシック",
+    "starterPlan": "無料",
     "individualPlan": "メラニュース 個人",
     "professionalPlan": "メラニュース プロフェッショナル",
     "retryTopicGeneration": "再試行"
@@ -989,11 +983,11 @@
     "managePlan": "プランを管理",
     "planIndividual": "メラニュース 個人",
     "planProfessional": "メラニュース プロフェッショナル",
-    "planStarter": "メラニュース ベーシック",
+    "planStarter": "無料",
     "planPromo": "プロモ",
     "renewsOn": "更新日",
     "viewPlans": "プランを見る",
-    "freePlan": "メラニュース ベーシック",
+    "freePlan": "無料",
     "active": "有効",
     "activatedBody": "パーソナライズされたフィード、ダッシュボード、フォロー中のストーリー、チャットの準備ができました。",
     "activatedTitle": "{{plan}}がアクティブです",
@@ -1188,7 +1182,7 @@
     "regenerateDone": "ウェブの結果で候補を更新しました",
     "trendingNow": "いま話題",
     "followStoryA11y": "{{story}}をフォロー",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "別の切り口を追う"
   },
   "notificationCenter": {
     "empty": "すべて確認済みです",
@@ -1226,10 +1220,10 @@
     "groupHelp": "ヘルプ",
     "groupAccount": "アカウント",
     "languageRow": "言語",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share メラニュース"
+    "tryFree": "無料で試す",
+    "subscribe": "登録する",
+    "trialEndsOn": "無料トライアルは{{date}}に終了します",
+    "shareApp": "メラニュースを共有"
   },
   "personaAudit": {
     "title": "プロフィールの変更",
@@ -3425,36 +3419,36 @@
   "sheets": {
     "addAnother": "もう一つ追加",
     "following": "{{story}}をフォロー中",
-    "somethingElse": "Something else?"
+    "somethingElse": "ほかには?"
   },
   "meraAiLock": {
-    "cap0": "You tell メラ about yourself",
-    "cap1": "メラ keeps it on your phone",
-    "cap2": "メラ finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "メラ fetches news using all of it",
-    "cap5": "メラ keeps only what's relevant",
-    "cap6": "メラ gives every article a priority",
-    "cap7": "メラ writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to メラ anytime",
-    "cap11": "You can set up your app just by talking to メラ",
-    "cap12": "You can ask メラ to explain anything you read",
-    "cap13": "You can talk to メラ to follow stories",
-    "cap14": "You can talk to メラ to manage your profile",
-    "cap15": "Just talk to メラ",
-    "capEncrypt": "メラ AI uses end-to-end, zero access encryption",
-    "tryFree": "Try メラ AI free for 30 days",
-    "enable": "Enable メラ AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "あなたのことをメラに教えます",
+    "cap1": "メラがそれをスマホ内に保存します",
+    "cap2": "メラが追跡すべきトピックを見つけます",
+    "cap3": "まだフォローしていないものも含めて",
+    "cap4": "メラがそのすべてを使ってニュースを取得します",
+    "cap5": "メラは関連する情報だけを残します",
+    "cap6": "メラがすべての記事に優先度をつけます",
+    "cap7": "メラがそれがあなたにとってなぜ重要かを書きます",
+    "cap8": "あなたに最も影響のあるものから読めます",
+    "cap9": "あなたに影響のあることはすべて確認済みです",
+    "cap10": "いつでもメラと話せます",
+    "cap11": "メラに話しかけるだけで、メラニュースの設定ができます",
+    "cap12": "読んだ内容は何でもメラに説明を頼めます",
+    "cap13": "メラと話してストーリーをフォローできます",
+    "cap14": "メラと話してプロフィールを管理できます",
+    "cap15": "メラに話しかけるだけ",
+    "capEncrypt": "メラAIはエンドツーエンドのゼロアクセス暗号化を使用しています",
+    "tryFree": "メラAIを30日間無料で試す",
+    "enable": "メラAIを有効にする",
+    "noPayment": "支払い情報は不要です。自動的に無料プランに戻ります。",
+    "profileKept": "プロフィールを設定している場合、スマホに残ります。"
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "このアカウントまたは電話番号では、すでに無料トライアルを利用しています。",
+    "offline": "接続がありません。オンラインに戻ったら再度お試しください。",
+    "failed": "問題が発生しました。もう一度お試しください。",
+    "endingTitle": "無料トライアルがまもなく終了します",
+    "endingBody": "無料トライアルは{{date}}に終了します"
   }
 }

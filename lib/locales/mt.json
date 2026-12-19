@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} hu attiv",
     "activatedBody": "Il-feed personalizzat tiegħek, il-pannell, l-istejjer segwiti u č-chat huma lesti.",
     "planPromo": "Promozzjoni",
-    "planStarter": "Mera News Bażiku",
+    "planStarter": "B'xejn",
     "planIndividual": "Mera News Individwali",
     "planProfessional": "Mera News Professjonali",
     "renewsOn": "Jiġġedded fuq",
@@ -85,7 +85,7 @@
     "perMonth": "/xahar",
     "lifetime": "Għal dejjem",
     "customerCenter": "Immaniġġja / ikkanċella l-abbonament",
-    "freePlan": "Mera News Bażiku",
+    "freePlan": "B'xejn",
     "active": "Attiv",
     "planPending": "{{plan}} · qed jiġi attivat",
     "analysedForYou": "Maqra minn Mera",
@@ -260,11 +260,11 @@
       "upgradeTitle_few": "{{formatted}} artikli li Mera għadha ma qrathomx",
       "upgradeTitle_many": "{{formatted}} artikli li Mera għadha ma qrathomx",
       "upgradeTitle_other": "{{formatted}} artikli li Mera għadha ma qrathomx",
-      "upgradeBodyStarter_one": "Bażiku jaqra {{count}} darba inqas minn Individwali kuljum.",
-      "upgradeBodyStarter_two": "Bażiku jaqra {{count}} darbiet inqas minn Individwali kuljum.",
-      "upgradeBodyStarter_few": "Bażiku jaqra {{count}} darbiet inqas minn Individwali kuljum.",
-      "upgradeBodyStarter_many": "Bażiku jaqra {{count}} darba inqas minn Individwali kuljum.",
-      "upgradeBodyStarter_other": "Bażiku jaqra {{count}} darba inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_one": "B'xejn taqra {{count}} darba inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_two": "B'xejn taqra {{count}} darbtejn inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_few": "B'xejn taqra {{count}} darbiet inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_many": "B'xejn taqra {{count}} darba inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_other": "B'xejn taqra {{count}} darba inqas minn Individwali kuljum.",
       "upgradeBodyIndividual_one": "Professjonali jaqra {{count}} darba aktar kuljum.",
       "upgradeBodyIndividual_two": "Professjonali jaqra {{count}} darbiet aktar kuljum.",
       "upgradeBodyIndividual_few": "Professjonali jaqra {{count}} darbiet aktar kuljum.",
@@ -754,7 +754,7 @@
     "regenerateDone": "L-għażliet ġew aġġornati mill-web",
     "trendingNow": "Popolari issa",
     "followStoryA11y": "Segwi {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Segwi perspettiva oħra"
   },
   "notificationCenter": {
     "empty": "Kollox aġġornat",
@@ -862,13 +862,7 @@
       },
       "moments": {
         "firstFollow": "Sabiħ, segwejt l-ewwel storja tiegħek!",
-        "firstFact": "Sabiħ, żidt l-ewwel fatt tiegħek!",
-        "secondFollow": "Sabiħ, segwejt it-tieni storja tiegħek!",
-        "secondFact": "Sabiħ, żidt it-tieni fatt tiegħek!"
-      },
-      "factsIntro": {
-        "line": "Biex insibu aħbarijiet tajbin li għadek ma qegħdx tfittex, ejja nżidu xi fatti dwarek.",
-        "continue": "Kompli"
+        "secondFollow": "Sabiħ, segwejt it-tieni storja tiegħek!"
       },
       "recap": {
         "line": "Sabiħ! Segwejt {{stories}} u żidt {{facts}}. Biex iżid aktar fatti jew issegwi aktar storjas, ikklikkja l-buttuna Mera kullimkien fl-app. Issa ejja nagħmlu l-esperjenza tiegħek aktar personali.",
@@ -1255,10 +1249,10 @@
     "groupHelp": "Għajnuna",
     "groupAccount": "Kont",
     "languageRow": "Lingwa",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Ipprova b'xejn",
+    "subscribe": "Abbona",
+    "trialEndsOn": "Il-prova b'xejn tispiċċa fi {{date}}",
+    "shareApp": "Aqsam Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Il-fatt tneħħa",
@@ -1275,7 +1269,7 @@
     "adding": "Qed iżid...",
     "generateMoreTopicsFailedTitle": "Il-ġenerazzjoni tas-suġġetti falliet",
     "generateMoreTopicsFailedDescription": "Ma stajniex niġġeneraw suġġetti ġodda. Erġa' pprova.",
-    "starterPlan": "Mera News Bażiku",
+    "starterPlan": "B'xejn",
     "individualPlan": "Mera News Individwali",
     "professionalPlan": "Mera News Professjonali",
     "retryTopicGeneration": "Erġa' pprova"
@@ -3670,36 +3664,36 @@
   "sheets": {
     "addAnother": "Żid ieħor",
     "following": "Qed issegwi {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Xi ħaġa oħra?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Tgħid lil Mera dwarek innifsek",
+    "cap1": "Mera iżommha fuq it-telefon tiegħek",
+    "cap2": "Mera jsib suġġetti biex isegwi għalik",
+    "cap3": "Anke dawk li ma tsegwix għadek",
+    "cap4": "Mera jiġbed aħbarijiet bl-użu ta' dan kollu",
+    "cap5": "Mera jżomm biss dak li huwa relevanti",
+    "cap6": "Mera jagħti prijorità lil kull artiklu",
+    "cap7": "Mera jikteb għaliex hija importanti għalik",
+    "cap8": "Taqra dak li jolqtok l-aktar",
+    "cap9": "Int aġġornat dwar dak li jolqtok",
+    "cap10": "Tista' titkellem ma' Mera meta trid",
+    "cap11": "Tista' tissetja l-app billi titkellem ma' Mera",
+    "cap12": "Tista' titlob lil Mera jispjega kull ma taqra",
+    "cap13": "Tista' titkellem ma' Mera biex issegwi stejjer",
+    "cap14": "Tista' titkellem ma' Mera biex timmaniġġja l-profil",
+    "cap15": "Ikkellem lil Mera biss",
+    "capEncrypt": "Mera AI juża kriptaġġ minn tarf sa tarf, bla aċċess",
+    "tryFree": "Ipprova Mera AI b'xejn għal 30 jum",
+    "enable": "Attiva Mera AI",
+    "noPayment": "M'hemm l-ebda dettall ta' ħlas. Terġa' tmur għal B'xejn waħedha.",
+    "profileKept": "Jekk issetjajt profil, għadu fuq it-telefon tiegħek."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Dan il-kont jew it-telefon diġà kellu prova b'xejn.",
+    "offline": "M'hemm l-ebda konnessjoni. Erġa' ipprova meta terġa' tkun online.",
+    "failed": "Xi ħaġa marret ħażin. Erġa' ipprova.",
+    "endingTitle": "Il-prova tiegħek b'xejn tispiċċa dalwaqt",
+    "endingBody": "Il-prova tiegħek b'xejn tispiċċa fi {{date}}"
   }
 }

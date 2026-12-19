@@ -198,7 +198,7 @@
       "heldToday": "เมร่ายังไม่ได้อ่านรายการนี้ เพราะเมร่าใช้การอ่านของวันนี้ไปแล้ว เมร่าจะกลับมาอ่านอีกครั้งวันนี้เวลา {{time}}",
       "heldTomorrow": "เมร่ายังไม่ได้อ่านรายการนี้ เพราะเมร่าใช้การอ่านของวันนี้ไปแล้ว เมร่าจะกลับมาอ่านอีกครั้งพรุ่งนี้เวลา {{time}}",
       "upgradeTitle_other": "{{formatted}} บทความที่เมร่ายังไม่ได้อ่าน",
-      "upgradeBodyStarter_other": "พื้นฐาน อ่านได้น้อยกว่ารายบุคคล {{count}} เท่าในแต่ละวัน",
+      "upgradeBodyStarter_other": "ฟรี อ่านได้น้อยกว่า เมร่า นิวส์ รายบุคคล {{count}} เท่าต่อวัน",
       "upgradeBodyIndividual_other": "มืออาชีพอ่านได้มากกว่า {{count}} เท่าในแต่ละวัน"
     },
     "show": {
@@ -398,13 +398,7 @@
       },
       "moments": {
         "firstFollow": "สุดยอด คุณติดตามเรื่องแรกของคุณแล้ว!",
-        "firstFact": "สุดยอด คุณเพิ่มข้อเท็จจริงแรกของคุณแล้ว!",
-        "secondFollow": "สุดยอด คุณติดตามเรื่องที่สองแล้ว!",
-        "secondFact": "สุดยอด คุณเพิ่มข้อเท็จจริงที่สองแล้ว!"
-      },
-      "factsIntro": {
-        "line": "เพื่อหาข่าวที่มีผลต่อคุณซึ่งคุณยังไม่ได้มองหา มาเพิ่มข้อเท็จจริงเกี่ยวกับคุณกันเถอะ",
-        "continue": "ดำเนินการต่อ"
+        "secondFollow": "สุดยอด คุณติดตามเรื่องที่สองแล้ว!"
       },
       "recap": {
         "line": "สุดยอดเลย! คุณติดตาม {{stories}} และเพิ่ม {{facts}} ไปแล้ว หากต้องการเพิ่มข้อเท็จจริงหรือติดตามเรื่องเพิ่มเติม ให้แตะปุ่ม เมร่า ที่ใดก็ได้ในแอป มาปรับให้ประสบการณ์นี้เป็นของคุณมากกว่าเดิมกันเถอะ",
@@ -696,7 +690,7 @@
     "adding": "กำลังเพิ่ม...",
     "generateMoreTopicsFailedTitle": "สร้างหัวข้อไม่สำเร็จ",
     "generateMoreTopicsFailedDescription": "ไม่สามารถสร้างหัวข้อใหม่ได้ โปรดลองอีกครั้ง",
-    "starterPlan": "เมร่า นิวส์ พื้นฐาน",
+    "starterPlan": "ฟรี",
     "individualPlan": "เมร่า นิวส์ รายบุคคล",
     "professionalPlan": "เมร่า นิวส์ มืออาชีพ",
     "retryTopicGeneration": "ลองใหม่"
@@ -988,13 +982,13 @@
     "expiresOn": "หมดอายุวันที่",
     "lifetime": "ตลอดชีพ",
     "managePlan": "จัดการแพ็กเกจ",
-    "planStarter": "เมร่า นิวส์ พื้นฐาน",
+    "planStarter": "ฟรี",
     "planIndividual": "เมร่า นิวส์ รายบุคคล",
     "planProfessional": "เมร่า นิวส์ มืออาชีพ",
     "planPromo": "โปรโม",
     "renewsOn": "ต่ออายุวันที่",
     "viewPlans": "ดูแผน",
-    "freePlan": "เมร่า นิวส์ พื้นฐาน",
+    "freePlan": "ฟรี",
     "active": "ใช้งานอยู่",
     "activatedBody": "ฟีดส่วนตัว แดชบอร์ด เรื่องที่ติดตาม และแชทของคุณพร้อมใช้งานแล้ว",
     "activatedTitle": "{{plan}} ใช้งานอยู่",
@@ -1189,7 +1183,7 @@
     "regenerateDone": "อัปเดตตัวเลือกจากเว็บแล้ว",
     "trendingNow": "กำลังนิยมตอนนี้",
     "followStoryA11y": "ติดตาม {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "ติดตามอีกมุมมองหนึ่ง"
   },
   "notificationCenter": {
     "empty": "คุณอัปเดตครบแล้ว",
@@ -1227,10 +1221,10 @@
     "groupHelp": "ความช่วยเหลือ",
     "groupAccount": "บัญชี",
     "languageRow": "ภาษา",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share เมร่า นิวส์"
+    "tryFree": "ลองใช้ฟรี",
+    "subscribe": "สมัครสมาชิก",
+    "trialEndsOn": "ช่วงทดลองใช้ฟรีจะสิ้นสุดในวันที่ {{date}}",
+    "shareApp": "แชร์ เมร่า นิวส์"
   },
   "personaAudit": {
     "title": "การเปลี่ยนแปลงในโปรไฟล์ของคุณ",
@@ -3426,36 +3420,36 @@
   "sheets": {
     "addAnother": "เพิ่มอีกรายการ",
     "following": "กำลังติดตาม {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "อย่างอื่นไหม?"
   },
   "meraAiLock": {
-    "cap0": "You tell เมร่า about yourself",
-    "cap1": "เมร่า keeps it on your phone",
-    "cap2": "เมร่า finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "เมร่า fetches news using all of it",
-    "cap5": "เมร่า keeps only what's relevant",
-    "cap6": "เมร่า gives every article a priority",
-    "cap7": "เมร่า writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to เมร่า anytime",
-    "cap11": "You can set up your app just by talking to เมร่า",
-    "cap12": "You can ask เมร่า to explain anything you read",
-    "cap13": "You can talk to เมร่า to follow stories",
-    "cap14": "You can talk to เมร่า to manage your profile",
-    "cap15": "Just talk to เมร่า",
-    "capEncrypt": "เมร่า AI uses end-to-end, zero access encryption",
-    "tryFree": "Try เมร่า AI free for 30 days",
-    "enable": "Enable เมร่า AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "คุณบอกเมร่าเกี่ยวกับตัวคุณ",
+    "cap1": "เมร่าเก็บข้อมูลไว้ในโทรศัพท์ของคุณ",
+    "cap2": "เมร่าหาหัวข้อให้คุณติดตาม",
+    "cap3": "แม้แต่หัวข้อที่คุณยังไม่ได้ติดตาม",
+    "cap4": "เมร่าค้นหาข่าวโดยใช้ข้อมูลทั้งหมดนี้",
+    "cap5": "เมร่าเก็บเฉพาะสิ่งที่เกี่ยวข้อง",
+    "cap6": "เมร่าให้ความสำคัญกับทุกบทความ",
+    "cap7": "เมร่าอธิบายให้คุณรู้ว่าทำไมเรื่องนี้สำคัญกับคุณ",
+    "cap8": "คุณอ่านเรื่องที่กระทบคุณมากที่สุดก่อน",
+    "cap9": "คุณติดตามทุกเรื่องที่กระทบคุณครบแล้ว",
+    "cap10": "คุณคุยกับเมร่าได้ทุกเมื่อ",
+    "cap11": "คุณตั้งค่าแอปได้เพียงแค่พูดคุยกับเมร่า",
+    "cap12": "คุณขอให้เมร่าอธิบายเรื่องใดก็ได้ที่คุณอ่าน",
+    "cap13": "คุณคุยกับเมร่าเพื่อติดตามข่าวได้",
+    "cap14": "คุณคุยกับเมร่าเพื่อจัดการโปรไฟล์ของคุณได้",
+    "cap15": "แค่พูดคุยกับเมร่า",
+    "capEncrypt": "เมร่า AI เข้ารหัสจากต้นทางถึงปลายทาง ไม่มีใครเข้าถึงได้",
+    "tryFree": "ลองใช้ เมร่า AI ฟรี 30 วัน",
+    "enable": "เปิดใช้ เมร่า AI",
+    "noPayment": "ไม่ต้องใส่ข้อมูลการชำระเงิน และจะกลับเป็นแพ็กเกจฟรีโดยอัตโนมัติ",
+    "profileKept": "หากคุณตั้งค่าโปรไฟล์แล้ว โปรไฟล์ยังอยู่ในโทรศัพท์ของคุณ"
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "บัญชีหรือโทรศัพท์นี้เคยใช้ช่วงทดลองใช้ฟรีไปแล้ว",
+    "offline": "ไม่มีการเชื่อมต่อ ลองใหม่อีกครั้งเมื่อกลับมาออนไลน์",
+    "failed": "มีบางอย่างผิดพลาด ลองอีกครั้ง",
+    "endingTitle": "ช่วงทดลองใช้ฟรีของคุณใกล้สิ้นสุดแล้ว",
+    "endingBody": "ช่วงทดลองใช้ฟรีของคุณจะสิ้นสุดในวันที่ {{date}}"
   }
 }

@@ -199,9 +199,9 @@
       "heldTomorrow": "O Mera ainda não leu isto, porque já usou a leitura de hoje. O Mera volta a ler amanhã às {{time}}.",
       "upgradeTitle_one": "{{formatted}} artigo que o Mera não leu",
       "upgradeTitle_other": "{{formatted}} artigos que o Mera não leu",
-      "upgradeBodyStarter_one": "O Básico lê {{count}} vez menos que o Individual por dia.",
-      "upgradeBodyStarter_many": "O Básico lê {{count}} vezes menos que o Individual por dia.",
-      "upgradeBodyStarter_other": "O Básico lê {{count}} vezes menos que o Individual por dia.",
+      "upgradeBodyStarter_one": "O Gratuito lê {{count}} vez menos que o Individual por dia.",
+      "upgradeBodyStarter_many": "O Gratuito lê {{count}} vezes menos que o Individual por dia.",
+      "upgradeBodyStarter_other": "O Gratuito lê {{count}} vezes menos que o Individual por dia.",
       "upgradeBodyIndividual_one": "O Profissional lê {{count}} vezes mais por dia.",
       "upgradeBodyIndividual_many": "O Profissional lê {{count}} vezes mais por dia.",
       "upgradeBodyIndividual_other": "O Profissional lê {{count}} vezes mais por dia."
@@ -415,13 +415,7 @@
       },
       "moments": {
         "firstFollow": "Incrível, você seguiu sua primeira história!",
-        "firstFact": "Ótimo, você adicionou seu primeiro fato!",
-        "secondFollow": "Incrível, você seguiu sua segunda história!",
-        "secondFact": "Incrível, você adicionou seu segundo fato!"
-      },
-      "factsIntro": {
-        "line": "Para encontrar notícias importantes que você ainda não está procurando, vamos adicionar alguns fatos sobre você.",
-        "continue": "Continuar"
+        "secondFollow": "Incrível, você seguiu sua segunda história!"
       },
       "recap": {
         "line": "Incrível! Você seguiu {{stories}} e adicionou {{facts}}. Para adicionar mais fatos ou seguir mais histórias, toque no botão da Mera em qualquer lugar do app. Agora vamos deixar a sua experiência ainda mais com a sua cara.",
@@ -717,7 +711,7 @@
     "adding": "Adicionando...",
     "generateMoreTopicsFailedTitle": "Falha ao gerar tópicos",
     "generateMoreTopicsFailedDescription": "Não foi possível gerar novos tópicos. Tente novamente.",
-    "starterPlan": "Mera News Básico",
+    "starterPlan": "Gratuito",
     "individualPlan": "Mera News Individual",
     "professionalPlan": "Mera News Profissional",
     "retryTopicGeneration": "Tentar novamente"
@@ -1011,12 +1005,12 @@
     "managePlan": "Gerenciar plano",
     "planIndividual": "Mera News Individual",
     "planProfessional": "Mera News Profissional",
-    "planStarter": "Mera News Básico",
+    "planStarter": "Gratuito",
     "planPromo": "Promo",
     "renewsOn": "Renova em",
     "viewPlans": "Ver planos",
     "active": "Ativo",
-    "freePlan": "Mera News Básico",
+    "freePlan": "Gratuito",
     "activatedBody": "Seu feed personalizado, painel, histórias acompanhadas e chat estão prontos.",
     "activatedTitle": "{{plan}} está ativo",
     "planPending": "{{plan}} · ativando",
@@ -1212,7 +1206,7 @@
     "regenerateDone": "Opções atualizadas pela web",
     "trendingNow": "Em alta agora",
     "followStoryA11y": "Seguir {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Acompanhe outro ângulo"
   },
   "notificationCenter": {
     "empty": "Você está em dia",
@@ -1250,10 +1244,10 @@
     "groupHelp": "Ajuda",
     "groupAccount": "Conta",
     "languageRow": "Idioma",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Teste grátis",
+    "subscribe": "Assinar",
+    "trialEndsOn": "O teste grátis termina em {{date}}",
+    "shareApp": "Compartilhar Mera News"
   },
   "personaAudit": {
     "title": "Mudanças no seu perfil",
@@ -3459,36 +3453,36 @@
   "sheets": {
     "addAnother": "Adicionar outro",
     "following": "Seguindo {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Algo diferente?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Você conta à Mera sobre você",
+    "cap1": "A Mera guarda isso no seu celular",
+    "cap2": "A Mera encontra temas para acompanhar",
+    "cap3": "Mesmo os que você ainda não segue",
+    "cap4": "A Mera busca notícias usando tudo isso",
+    "cap5": "A Mera guarda só o que é relevante",
+    "cap6": "A Mera dá prioridade a cada notícia",
+    "cap7": "A Mera explica por que importa para você",
+    "cap8": "Você lê o que mais impacta você",
+    "cap9": "Você fica em dia com o que impacta você",
+    "cap10": "Você pode falar com a Mera a qualquer hora",
+    "cap11": "Você pode configurar o app só conversando com a Mera",
+    "cap12": "Peça à Mera para explicar o que você lê",
+    "cap13": "Converse com a Mera para seguir histórias",
+    "cap14": "Converse com a Mera para gerenciar seu perfil",
+    "cap15": "É só falar com a Mera",
+    "capEncrypt": "A Mera AI usa criptografia de ponta a ponta, sem acesso",
+    "tryFree": "Teste a Mera AI grátis por 30 dias",
+    "enable": "Ativar Mera AI",
+    "noPayment": "Sem dados de pagamento. Volta para o Gratuito automaticamente.",
+    "profileKept": "Se você configurou um perfil, ele continua no seu celular."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Esta conta ou celular já usou um teste grátis.",
+    "offline": "Sem conexão. Tente de novo quando voltar a se conectar.",
+    "failed": "Algo deu errado. Tente de novo.",
+    "endingTitle": "Seu teste grátis termina em breve",
+    "endingBody": "Seu teste grátis termina em {{date}}"
   }
 }

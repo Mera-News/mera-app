@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} on aktiivne",
     "activatedBody": "Sinu isikupärastatud voog, töölaud, jälgitavad lood ja vestlus on valmis.",
     "planPromo": "Promo",
-    "planStarter": "Mera News Algaja",
+    "planStarter": "Tasuta",
     "planIndividual": "Mera News Individuaalne",
     "planProfessional": "Mera News Professionaalne",
     "renewsOn": "Uueneb",
@@ -85,7 +85,7 @@
     "perMonth": "/kuu",
     "lifetime": "Eluaegne",
     "customerCenter": "Halda / tühista tellimus",
-    "freePlan": "Mera News Algaja",
+    "freePlan": "Tasuta",
     "active": "Aktiivne",
     "planPending": "{{plan}} · aktiveerimine",
     "analysedForYou": "Mera lugenud",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera ei ole seda lugenud, sest tänane lugemismaht on otsas. Mera loeb homme uuesti kell {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikkel, mille Mera pole lugenud",
       "upgradeTitle_other": "{{formatted}} artiklit, mille Mera pole lugenud",
-      "upgradeBodyStarter_one": "Algaja loeb päevas {{count}} kord vähem kui Individuaalne.",
-      "upgradeBodyStarter_other": "Algaja loeb päevas {{count}} korda vähem kui Individuaalne.",
+      "upgradeBodyStarter_one": "Tasuta versioon loeb iga päev {{count}} kord vähem kui Mera News Individuaalne.",
+      "upgradeBodyStarter_other": "Tasuta versioon loeb iga päev {{count}} korda vähem kui Mera News Individuaalne.",
       "upgradeBodyIndividual_one": "Professionaalne loeb päevas {{count}} korda rohkem.",
       "upgradeBodyIndividual_other": "Professionaalne loeb päevas {{count}} korda rohkem."
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "Valikud uuendati veebist",
     "trendingNow": "Praegu populaarne",
     "followStoryA11y": "Jälgi teemat {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Jälgi teist nurka"
   },
   "notificationCenter": {
     "empty": "Oled kõigega kursis",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "Super, jälgisid esimest lugu!",
-        "firstFact": "Super, lisasid esimese fakti!",
-        "secondFollow": "Super, jälgisid teist lugu!",
-        "secondFact": "Super, lisasid teise fakti!"
-      },
-      "factsIntro": {
-        "line": "Et leida mõjusaid uudiseid, mida sa veel otsima ei hakanud, lisame mõned faktid sinu kohta.",
-        "continue": "Jätka"
+        "secondFollow": "Super, jälgisid teist lugu!"
       },
       "recap": {
         "line": "Super! Jälgid {{stories}} ja oled lisanud {{facts}}. Et lisada rohkem fakte või jälgida rohkem lugusid, puuduta Mera nuppu mis tahes kohas rakenduses. Nüüd teeme su kogemuse veel enda omaks.",
@@ -1141,10 +1135,10 @@
     "groupHelp": "Abi",
     "groupAccount": "Konto",
     "languageRow": "Keel",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Proovi tasuta",
+    "subscribe": "Telli",
+    "trialEndsOn": "Tasuta prooviperiood lõpeb {{date}}",
+    "shareApp": "Jaga rakendust Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fakt kustutatud",
@@ -1161,7 +1155,7 @@
     "adding": "Lisamine...",
     "generateMoreTopicsFailedTitle": "Teemade loomine ebaõnnestus",
     "generateMoreTopicsFailedDescription": "Uusi teemasid ei õnnestunud luua. Palun proovi uuesti.",
-    "starterPlan": "Mera News Algaja",
+    "starterPlan": "Tasuta",
     "individualPlan": "Mera News Individuaalne",
     "professionalPlan": "Mera News Professionaalne",
     "retryTopicGeneration": "Proovi uuesti"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "Lisa veel üks",
     "following": "Jälgid teemat {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Midagi muud?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Räägid Merale endast",
+    "cap1": "Mera hoiab selle sinu telefonis",
+    "cap2": "Mera leiab teemad, mida jälgida",
+    "cap3": "Isegi need, mida sa veel ei jälgi",
+    "cap4": "Mera otsib uudised kõige selle põhjal",
+    "cap5": "Mera jätab alles ainult olulise",
+    "cap6": "Mera annab igale artiklile prioriteedi",
+    "cap7": "Mera kirjutab, miks see sinu jaoks oluline on",
+    "cap8": "Loed seda, mis sind kõige rohkem puudutab",
+    "cap9": "Oled kursis kõigega, mis sind mõjutab",
+    "cap10": "Mera on sul igal ajal käepärast",
+    "cap11": "Mera aitab rakenduse seadistada, kui lihtsalt räägid",
+    "cap12": "Mera selgitab kõike, mida loed, kui palud",
+    "cap13": "Mera aitab jälgida lugusid, kui räägid",
+    "cap14": "Mera aitab profiili hallata, kui räägid",
+    "cap15": "Räägi lihtsalt, Mera kuulab",
+    "capEncrypt": "Mera AI on otsast-otsani krüptitud, null ligipääs",
+    "tryFree": "Mera AI 30-päevane tasuta prooviperiood",
+    "enable": "Lülita Mera AI sisse",
+    "noPayment": "Makseandmeid pole vaja. Tasuta pakett taastub automaatselt.",
+    "profileKept": "Kui oled profiili seadistanud, on see endiselt sinu telefonis."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Sellel kontol või telefonil on tasuta prooviperiood juba kasutatud.",
+    "offline": "Ühendust pole. Proovi uuesti, kui oled taas võrgus.",
+    "failed": "Midagi läks valesti. Proovi uuesti.",
+    "endingTitle": "Sinu tasuta prooviperiood lõpeb varsti",
+    "endingBody": "Sinu tasuta prooviperiood lõpeb {{date}}"
   }
 }

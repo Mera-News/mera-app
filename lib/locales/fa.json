@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} فعال است",
     "activatedBody": "خوراک شخصی‌سازی‌شده، داشبورد، داستان‌های دنبال‌شده و چت شما آماده است.",
     "planPromo": "تبلیغاتی",
-    "planStarter": "میرا نیوز پایه",
+    "planStarter": "رایگان",
     "planIndividual": "میرا نیوز فردی",
     "planProfessional": "میرا نیوز حرفه‌ای",
     "renewsOn": "تمدید در",
@@ -85,7 +85,7 @@
     "perMonth": "/ماه",
     "lifetime": "مادام‌العمر",
     "customerCenter": "مدیریت / لغو اشتراک",
-    "freePlan": "میرا نیوز پایه",
+    "freePlan": "رایگان",
     "active": "فعال",
     "planPending": "{{plan}} · در حال فعال‌سازی",
     "analysedForYou": "خوانده‌شده توسط میرا",
@@ -239,8 +239,8 @@
       "heldTomorrow": "میرا این رو نخونده چون سهمیه خوندن امروزش تموم شده. میرا فردا ساعت {{time}} دوباره می‌خونه.",
       "upgradeTitle_one": "{{formatted}} مقاله که میرا نخونده",
       "upgradeTitle_other": "{{formatted}} مقاله که میرا نخونده",
-      "upgradeBodyStarter_one": "پلن پایه هر روز {{count}} برابر کمتر از پلن فردی می‌خونه.",
-      "upgradeBodyStarter_other": "پلن پایه هر روز {{count}} برابر کمتر از پلن فردی می‌خونه.",
+      "upgradeBodyStarter_one": "رایگان هر روز {{count}} بار کمتر از فردی می‌خواند.",
+      "upgradeBodyStarter_other": "رایگان هر روز {{count}} بار کمتر از فردی می‌خواند.",
       "upgradeBodyIndividual_one": "پلن حرفه‌ای هر روز {{count}} برابر بیشتر می‌خونه.",
       "upgradeBodyIndividual_other": "پلن حرفه‌ای هر روز {{count}} برابر بیشتر می‌خونه."
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "گزینه‌ها از وب به‌روز شدند",
     "trendingNow": "داغ همین حالا",
     "followStoryA11y": "دنبال کردن {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "دنبال کردن زاویه‌ای دیگر"
   },
   "notificationCenter": {
     "empty": "همه‌چیز را دیده‌ای",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "عالی است، اولین داستانتان را دنبال کردید!",
-        "firstFact": "عالی است، اولین نکته درباره خودتان را اضافه کردید!",
-        "secondFollow": "عالی است، دومین داستانتان را دنبال کردید!",
-        "secondFact": "عالی است، دومین نکته درباره خودتان را اضافه کردید!"
-      },
-      "factsIntro": {
-        "line": "برای پیدا کردن خبرهای تاثیرگذاری که هنوز دنبالشان نمی‌گردید، بیایید چند نکته درباره خودتان اضافه کنیم.",
-        "continue": "ادامه"
+        "secondFollow": "عالی است، دومین داستانتان را دنبال کردید!"
       },
       "recap": {
         "line": "عالی است! {{stories}} را دنبال کردید و {{facts}} را اضافه کردید. برای افزودن نکته‌های بیشتر یا دنبال کردن داستان‌های بیشتر، هر جای برنامه روی دکمه میرا ضربه بزنید. حالا بیایید تجربه‌تان را حتی شخصی‌تر کنیم.",
@@ -1141,10 +1135,10 @@
     "groupHelp": "راهنما",
     "groupAccount": "حساب",
     "languageRow": "زبان",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share میرا نیوز"
+    "tryFree": "امتحان رایگان",
+    "subscribe": "اشتراک",
+    "trialEndsOn": "دوره رایگان در {{date}} تمام می‌شود",
+    "shareApp": "اشتراک‌گذاری میرا نیوز"
   },
   "configPanel": {
     "factDeletedTitle": "واقعیت حذف شد",
@@ -1161,7 +1155,7 @@
     "adding": "در حال افزودن...",
     "generateMoreTopicsFailedTitle": "ساخت موضوع ناموفق بود",
     "generateMoreTopicsFailedDescription": "ساخت موضوع جدید ممکن نشد. لطفاً دوباره امتحان کنید.",
-    "starterPlan": "میرا نیوز پایه",
+    "starterPlan": "رایگان",
     "individualPlan": "میرا نیوز فردی",
     "professionalPlan": "میرا نیوز حرفه‌ای",
     "retryTopicGeneration": "تلاش دوباره"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "افزودن یکی دیگر",
     "following": "در حال دنبال کردن {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "چیز دیگری؟"
   },
   "meraAiLock": {
-    "cap0": "You tell میرا about yourself",
-    "cap1": "میرا keeps it on your phone",
-    "cap2": "میرا finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "میرا fetches news using all of it",
-    "cap5": "میرا keeps only what's relevant",
-    "cap6": "میرا gives every article a priority",
-    "cap7": "میرا writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to میرا anytime",
-    "cap11": "You can set up your app just by talking to میرا",
-    "cap12": "You can ask میرا to explain anything you read",
-    "cap13": "You can talk to میرا to follow stories",
-    "cap14": "You can talk to میرا to manage your profile",
-    "cap15": "Just talk to میرا",
-    "capEncrypt": "میرا AI uses end-to-end, zero access encryption",
-    "tryFree": "Try میرا AI free for 30 days",
-    "enable": "Enable میرا AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "شما به میرا درباره خودتان می‌گویید",
+    "cap1": "میرا آن را روی گوشی شما نگه می‌دارد",
+    "cap2": "میرا موضوع‌هایی را برای پیگیری شما پیدا می‌کند",
+    "cap3": "حتی موضوع‌هایی که هنوز دنبال نمی‌کنید",
+    "cap4": "میرا با استفاده از همه اینها خبر می‌آورد",
+    "cap5": "میرا فقط آنچه مرتبط است را نگه می‌دارد",
+    "cap6": "میرا به هر مقاله یک اولویت می‌دهد",
+    "cap7": "میرا می‌نویسد چرا برای شما مهم است",
+    "cap8": "شما مهم‌ترین خبرهای مؤثر بر خود را می‌خوانید",
+    "cap9": "شما از آنچه بر شما اثر دارد باخبر می‌شوید",
+    "cap10": "هر وقت بخواهید می‌توانید با میرا صحبت کنید",
+    "cap11": "فقط با صحبت کردن با میرا برنامه را تنظیم کنید",
+    "cap12": "از میرا بخواهید هر چیزی را که خواندید توضیح دهد",
+    "cap13": "با میرا صحبت کنید تا خبرها را دنبال کنید",
+    "cap14": "با میرا صحبت کنید تا پروفایل خود را مدیریت کنید",
+    "cap15": "فقط با میرا صحبت کنید",
+    "capEncrypt": "میرا AI از رمزنگاری سرتاسری و بدون دسترسی استفاده می‌کند",
+    "tryFree": "میرا AI را ۳۰ روز رایگان امتحان کنید",
+    "enable": "فعال‌سازی میرا AI",
+    "noPayment": "اطلاعات پرداخت لازم نیست. خودکار به رایگان برمی‌گردد.",
+    "profileKept": "اگر پروفایلی تنظیم کرده‌اید، هنوز روی گوشی شماست."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "این حساب یا این گوشی قبلاً دوره آزمایشی رایگان داشته است.",
+    "offline": "اتصال نیست. وقتی دوباره آنلاین شدید دوباره تلاش کنید.",
+    "failed": "مشکلی پیش آمد. دوباره تلاش کنید.",
+    "endingTitle": "دوره رایگان شما به زودی تمام می‌شود",
+    "endingBody": "دوره رایگان شما در {{date}} تمام می‌شود"
   }
 }

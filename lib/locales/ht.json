@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} aktif",
     "activatedBody": "Fil pèsonalize ou, tablo bò a, istwa ou swiv yo ak chat la pare.",
     "planPromo": "Pwomosyon",
-    "planStarter": "Mera News Debaz",
+    "planStarter": "Gratis",
     "planIndividual": "Mera News Endividyèl",
     "planProfessional": "Mera News Pwofesyonèl",
     "renewsOn": "Ap renouvle sou",
@@ -85,7 +85,7 @@
     "perMonth": "/mwa",
     "lifetime": "Pou tout tan",
     "customerCenter": "Jere / anile abònman",
-    "freePlan": "Mera News Debaz",
+    "freePlan": "Gratis",
     "active": "Aktif",
     "planPending": "{{plan}} · ap aktive",
     "analysedForYou": "Mera li l",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera pa li sa a paske lekti jodi a fini. Mera li ankò demen a {{time}}.",
       "upgradeTitle_one": "{{formatted}} atik Mera poko li",
       "upgradeTitle_other": "{{formatted}} atik Mera poko li",
-      "upgradeBodyStarter_one": "Debaz li {{count}} fwa mwens pase Endividyèl chak jou.",
-      "upgradeBodyStarter_other": "Debaz li {{count}} fwa mwens pase Endividyèl chak jou.",
+      "upgradeBodyStarter_one": "Gratis li lis {{count}} fwa mwens pase Endividyèl chak jou.",
+      "upgradeBodyStarter_other": "Gratis li lis {{count}} fwa mwens pase Endividyèl chak jou.",
       "upgradeBodyIndividual_one": "Professional li {{count}} fwa plis chak jou.",
       "upgradeBodyIndividual_other": "Professional li {{count}} fwa plis chak jou."
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "Opsyon yo mete a jou apati entènèt",
     "trendingNow": "Popilè kounye a",
     "followStoryA11y": "Swiv {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Swiv yon lòt pèspektiv"
   },
   "notificationCenter": {
     "empty": "Ou fin tout bagay",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "Super! Ou swiv premye istwa ou a!",
-        "firstFact": "Super! Ou ajoute premye enfòmasyon sou ou a!",
-        "secondFollow": "Super! Ou swiv dezyèm istwa ou a!",
-        "secondFact": "Super! Ou ajoute dezyèm enfòmasyon sou ou a!"
-      },
-      "factsIntro": {
-        "line": "Pou jwenn nouvèl ki enpòtan ou pa ankò ap chache, ann ajoute kèk enfòmasyon sou ou.",
-        "continue": "Kontinye"
+        "secondFollow": "Super! Ou swiv dezyèm istwa ou a!"
       },
       "recap": {
         "line": "Super! Ou swiv {{stories}} epi ou ajoute {{facts}}. Pou ajoute plis enfòmasyon oswa swiv plis istwa, tape bouton Mera nenpòt kote nan aplikasyon an. Kounye a, ann fè eksperyans ou a vin pi pèsonèl toujou.",
@@ -1141,10 +1135,10 @@
     "groupHelp": "Èd",
     "groupAccount": "Kont",
     "languageRow": "Lang",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Eseye gratis",
+    "subscribe": "Abonnen",
+    "trialEndsOn": "Esè gratis la fini sou {{date}}",
+    "shareApp": "Pataje Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fè efase",
@@ -1161,7 +1155,7 @@
     "adding": "N ap ajoute...",
     "generateMoreTopicsFailedTitle": "Kreyasyon sijè echwe",
     "generateMoreTopicsFailedDescription": "Nou pa t ka kreye nouvo sijè. Tanpri eseye ankò.",
-    "starterPlan": "Mera News Debaz",
+    "starterPlan": "Gratis",
     "individualPlan": "Mera News Endividyèl",
     "professionalPlan": "Mera News Pwofesyonèl",
     "retryTopicGeneration": "Eseye ankò"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "Ajoute yon lòt",
     "following": "Ap swiv {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Yon lòt bagay?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Ou pale ak Mera sou tèt ou",
+    "cap1": "Mera kenbe sa sou telefòn ou",
+    "cap2": "Mera jwenn sijè pou swiv pou ou",
+    "cap3": "Menm sa ou pa swiv ankò",
+    "cap4": "Mera chèche nouvèl ak tout sa",
+    "cap5": "Mera kenbe sèlman sa ki enpòtan",
+    "cap6": "Mera bay chak atik yon priyorite",
+    "cap7": "Mera ekri poukisa sa enpòtan pou ou",
+    "cap8": "Ou li sa ki gen plis enpak sou ou",
+    "cap9": "Ou make tout sa ki gen enpak sou ou",
+    "cap10": "Ou ka pale ak Mera nenpòt ki lè",
+    "cap11": "Ou ka konfigire aplikasyon an jis pale ak Mera",
+    "cap12": "Ou ka mande Mera eksplike nenpòt bagay ou li",
+    "cap13": "Ou ka pale ak Mera pou swiv istwa",
+    "cap14": "Ou ka pale ak Mera pou jere pwofil ou",
+    "cap15": "Jis pale ak Mera",
+    "capEncrypt": "Mera AI itilize chifreman bout an bout, san aksè",
+    "tryFree": "Eseye Mera AI gratis pandan 30 jou",
+    "enable": "Aktive Mera AI",
+    "noPayment": "Pa gen detay pou peye. Li retounen nan Gratis pou kont li.",
+    "profileKept": "Si ou te konfigire yon pwofil, li toujou sou telefòn ou."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Kont sa a oswa telefòn sa a te deja gen yon esè gratis.",
+    "offline": "Pa gen koneksyon. Eseye ankò lè ou jwenn entènèt la.",
+    "failed": "Yon erè fèt. Eseye ankò.",
+    "endingTitle": "Esè gratis ou an pral fini talè",
+    "endingBody": "Esè gratis ou an fini sou {{date}}"
   }
 }

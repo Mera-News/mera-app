@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} актыўны",
     "activatedBody": "Ваша персаналізаваная стужка, панэль, адсочваныя тэмы і чат гатовыя.",
     "planPromo": "Промо",
-    "planStarter": "Мера Ньюз Базавы",
+    "planStarter": "Бясплатны",
     "planIndividual": "Мера Ньюз Індывідуальны",
     "planProfessional": "Мера Ньюз Прафесійны",
     "renewsOn": "Аднаўляецца",
@@ -85,7 +85,7 @@
     "perMonth": "/месяц",
     "lifetime": "Назаўсёды",
     "customerCenter": "Кіраваць / скасаваць падпіску",
-    "freePlan": "Мера Ньюз Базавы",
+    "freePlan": "Бясплатны",
     "active": "Актыўна",
     "planPending": "{{plan}} · актывуецца",
     "analysedForYou": "Прачытана Мера",
@@ -253,10 +253,10 @@
       "upgradeTitle_few": "{{formatted}} артыкулы, якія Мера не прачытала",
       "upgradeTitle_many": "{{formatted}} артыкулаў, якія Мера не прачытала",
       "upgradeTitle_other": "{{formatted}} артыкулаў, якія Мера не прачытала",
-      "upgradeBodyStarter_one": "Базавы чытае ў {{count}} раз менш за Індывідуальны кожны дзень.",
-      "upgradeBodyStarter_few": "Базавы чытае ў {{count}} разы менш за Індывідуальны кожны дзень.",
-      "upgradeBodyStarter_many": "Базавы чытае ў {{count}} разоў менш за Індывідуальны кожны дзень.",
-      "upgradeBodyStarter_other": "Базавы чытае ў {{count}} разоў менш за Індывідуальны кожны дзень.",
+      "upgradeBodyStarter_one": "Бясплатны чытае ў {{count}} раз менш, чым Індывідуальны, кожны дзень.",
+      "upgradeBodyStarter_few": "Бясплатны чытае ў {{count}} разы менш, чым Індывідуальны, кожны дзень.",
+      "upgradeBodyStarter_many": "Бясплатны чытае ў {{count}} разоў менш, чым Індывідуальны, кожны дзень.",
+      "upgradeBodyStarter_other": "Бясплатны чытае ў {{count}} раз менш, чым Індывідуальны, кожны дзень.",
       "upgradeBodyIndividual_one": "Professional чытае ў {{count}} раз больш кожны дзень.",
       "upgradeBodyIndividual_few": "Professional чытае ў {{count}} разы больш кожны дзень.",
       "upgradeBodyIndividual_many": "Professional чытае ў {{count}} разоў больш кожны дзень.",
@@ -722,7 +722,7 @@
     "regenerateDone": "Варыянты абноўлены па звестках з інтэрнэту",
     "trendingNow": "Зараз у трэндзе",
     "followStoryA11y": "Сачыць за {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Сачыць за іншым ракурсам"
   },
   "notificationCenter": {
     "empty": "Усё прачытана",
@@ -830,13 +830,7 @@
       },
       "moments": {
         "firstFollow": "Выдатна, вы пачалі сачыць за першай гісторыяй!",
-        "firstFact": "Выдатна, вы дадалі першы факт!",
-        "secondFollow": "Выдатна, вы пачалі сачыць за другой гісторыяй!",
-        "secondFact": "Выдатна, вы дадалі другі факт!"
-      },
-      "factsIntro": {
-        "line": "Каб знаходзіць важныя навіны, якіх вы пакуль не шукаеце, давайце дададзім некалькі фактаў пра вас.",
-        "continue": "Працягнуць"
+        "secondFollow": "Выдатна, вы пачалі сачыць за другой гісторыяй!"
       },
       "recap": {
         "line": "Цудоўна! Вы сачылі за {{stories}} і дадалі {{facts}}. Каб дадаць яшчэ фактаў або сачыць за іншымі гісторыямі, націсніце кнопку Мера ў любым месцы праграмы. Цяпер давайце зробім ваш досвед яшчэ больш вашым.",
@@ -1217,10 +1211,10 @@
     "groupHelp": "Дапамога",
     "groupAccount": "Уліковы запіс",
     "languageRow": "Мова",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Мера Ньюз"
+    "tryFree": "Паспрабаваць бясплатна",
+    "subscribe": "Падпісацца",
+    "trialEndsOn": "Бясплатны пробны перыяд заканчваецца {{date}}",
+    "shareApp": "Падзяліцца Мера Ньюз"
   },
   "configPanel": {
     "factDeletedTitle": "Факт выдалены",
@@ -1237,7 +1231,7 @@
     "adding": "Дадаем...",
     "generateMoreTopicsFailedTitle": "Стварэнне тэм не ўдалося",
     "generateMoreTopicsFailedDescription": "Не ўдалося стварыць новыя тэмы. Калі ласка, паспрабуйце яшчэ раз.",
-    "starterPlan": "Мера Ньюз Базавы",
+    "starterPlan": "Бясплатны",
     "individualPlan": "Мера Ньюз Індывідуальны",
     "professionalPlan": "Мера Ньюз Прафесійны",
     "retryTopicGeneration": "Паўтарыць"
@@ -3596,36 +3590,36 @@
   "sheets": {
     "addAnother": "Дадаць яшчэ",
     "following": "Сочыце за {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Нешта іншае?"
   },
   "meraAiLock": {
-    "cap0": "You tell Мера about yourself",
-    "cap1": "Мера keeps it on your phone",
-    "cap2": "Мера finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Мера fetches news using all of it",
-    "cap5": "Мера keeps only what's relevant",
-    "cap6": "Мера gives every article a priority",
-    "cap7": "Мера writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Мера anytime",
-    "cap11": "You can set up your app just by talking to Мера",
-    "cap12": "You can ask Мера to explain anything you read",
-    "cap13": "You can talk to Мера to follow stories",
-    "cap14": "You can talk to Мера to manage your profile",
-    "cap15": "Just talk to Мера",
-    "capEncrypt": "Мера AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Мера AI free for 30 days",
-    "enable": "Enable Мера AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Вы расказваеце Мера пра сябе",
+    "cap1": "Мера захоўвае гэта на вашым тэлефоне",
+    "cap2": "Мера знаходзіць тэмы для вас, каб сачыць",
+    "cap3": "Нават тыя, за якімі вы яшчэ не сочыце",
+    "cap4": "Мера шукае навіны, выкарыстоўваючы ўсё гэта",
+    "cap5": "Мера захоўвае толькі тое, што важна",
+    "cap6": "Мера ставіць кожнаму артыкулу прыярытэт",
+    "cap7": "Мера піша, чаму гэта важна для вас",
+    "cap8": "Вы чытаеце тое, што ўплывае на вас больш за ўсё",
+    "cap9": "Вы ў курсе ўсяго, што ўплывае на вас",
+    "cap10": "З Мера можна пагутарыць у любы час",
+    "cap11": "Наладзіць прыладу можна проста размовай з Мера",
+    "cap12": "Можна папрасіць Мера растлумачыць любы прачытаны тэкст",
+    "cap13": "Можна сказаць Мера, за чым сачыць",
+    "cap14": "Можна сказаць Мера, каб кіраваць профілем",
+    "cap15": "Проста размаўляйце з Мера",
+    "capEncrypt": "Мера AI выкарыстоўвае скразное шыфраванне без доступу",
+    "tryFree": "Паспрабаваць Мера AI бясплатна 30 дзён",
+    "enable": "Уключыць Мера AI",
+    "noPayment": "Плацёжныя даныя не патрабуюцца. Тарыф вернецца да бясплатнага сам.",
+    "profileKept": "Калі вы наладзілі профіль, ён усё яшчэ на вашым тэлефоне."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Для гэтага акаўнта або тэлефона бясплатны пробны перыяд ужо быў.",
+    "offline": "Няма злучэння. Паспрабуйце пазней, калі будзе інтэрнэт.",
+    "failed": "Нешта пайшло не так. Паспрабуйце яшчэ раз.",
+    "endingTitle": "Ваш бясплатны пробны перыяд хутка скончыцца",
+    "endingBody": "Ваш бясплатны пробны перыяд заканчваецца {{date}}"
   }
 }

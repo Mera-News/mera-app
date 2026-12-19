@@ -77,7 +77,7 @@
     "activatedTitle": "Το {{plan}} είναι ενεργό",
     "activatedBody": "Η εξατομικευμένη ροή σου, ο πίνακας ελέγχου, οι ακολουθούμενες ιστορίες και η συνομιλία είναι έτοιμα.",
     "planPromo": "Προσφορά",
-    "planStarter": "Μέρα Νιουζ Βασικό",
+    "planStarter": "Δωρεάν",
     "planIndividual": "Μέρα Νιουζ Ατομικό",
     "planProfessional": "Μέρα Νιουζ Επαγγελματικό",
     "renewsOn": "Ανανεώνεται στις",
@@ -85,7 +85,7 @@
     "perMonth": "/μήνα",
     "lifetime": "Εφ' όρου ζωής",
     "customerCenter": "Διαχείριση / ακύρωση συνδρομής",
-    "freePlan": "Μέρα Νιουζ Βασικό",
+    "freePlan": "Δωρεάν",
     "active": "Ενεργό",
     "planPending": "{{plan}} · ενεργοποίηση",
     "analysedForYou": "Διαβάζεται από τη Μέρα",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Η Μέρα δεν το έχει διαβάσει, επειδή η σημερινή ανάγνωση έχει εξαντληθεί. Η Μέρα διαβάζει ξανά αύριο στις {{time}}.",
       "upgradeTitle_one": "{{formatted}} άρθρο που η Μέρα δεν έχει διαβάσει",
       "upgradeTitle_other": "{{formatted}} άρθρα που η Μέρα δεν έχει διαβάσει",
-      "upgradeBodyStarter_one": "Το Βασικό διαβάζει {{count}} φορά λιγότερο από το Ατομικό κάθε μέρα.",
-      "upgradeBodyStarter_other": "Το Βασικό διαβάζει {{count}} φορές λιγότερο από το Ατομικό κάθε μέρα.",
+      "upgradeBodyStarter_one": "Το Δωρεάν διαβάζει {{count}} φορά λιγότερο από το Μέρα Νιουζ Ατομικό κάθε ημέρα.",
+      "upgradeBodyStarter_other": "Το Δωρεάν διαβάζει {{count}} φορές λιγότερο από το Μέρα Νιουζ Ατομικό κάθε ημέρα.",
       "upgradeBodyIndividual_one": "Το Professional διαβάζει {{count}} φορά περισσότερο κάθε μέρα.",
       "upgradeBodyIndividual_other": "Το Professional διαβάζει {{count}} φορές περισσότερο κάθε μέρα."
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "Οι επιλογές ενημερώθηκαν από το web",
     "trendingNow": "Δημοφιλή τώρα",
     "followStoryA11y": "Ακολούθησε το {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Παρακολουθήστε μια άλλη οπτική"
   },
   "notificationCenter": {
     "empty": "Τα έχεις δει όλα",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "Τέλεια, παρακολούθησες την πρώτη σου ιστορία!",
-        "firstFact": "Τέλεια, πρόσθεσες την πρώτη σου πληροφορία!",
-        "secondFollow": "Τέλεια, παρακολούθησες τη δεύτερη ιστορία σου!",
-        "secondFact": "Τέλεια, πρόσθεσες τη δεύτερη πληροφορία σου!"
-      },
-      "factsIntro": {
-        "line": "Για να βρίσκω σημαντικές ειδήσεις που δεν ψάχνεις ακόμα, ας προσθέσουμε μερικές πληροφορίες για σένα.",
-        "continue": "Συνέχεια"
+        "secondFollow": "Τέλεια, παρακολούθησες τη δεύτερη ιστορία σου!"
       },
       "recap": {
         "line": "Τέλεια! Παρακολούθησες {{stories}} και πρόσθεσες {{facts}}. Για να προσθέσεις περισσότερες πληροφορίες ή να παρακολουθήσεις περισσότερες ιστορίες, πάτα το κουμπί Μέρα οπουδήποτε στην εφαρμογή. Τώρα ας κάνουμε την εμπειρία σου ακόμα πιο δική σου.",
@@ -1141,10 +1135,10 @@
     "groupHelp": "Βοήθεια",
     "groupAccount": "Λογαριασμός",
     "languageRow": "Γλώσσα",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Μέρα Νιουζ"
+    "tryFree": "Δοκιμάστε δωρεάν",
+    "subscribe": "Εγγραφή",
+    "trialEndsOn": "Η δωρεάν δοκιμή λήγει στις {{date}}",
+    "shareApp": "Κοινοποίηση της εφαρμογής Μέρα Νιουζ"
   },
   "configPanel": {
     "factDeletedTitle": "Το γεγονός διαγράφηκε",
@@ -1161,7 +1155,7 @@
     "adding": "Προσθήκη...",
     "generateMoreTopicsFailedTitle": "Η δημιουργία θεμάτων απέτυχε",
     "generateMoreTopicsFailedDescription": "Δεν ήταν δυνατή η δημιουργία νέων θεμάτων. Δοκίμασε ξανά.",
-    "starterPlan": "Μέρα Νιουζ Βασικό",
+    "starterPlan": "Δωρεάν",
     "individualPlan": "Μέρα Νιουζ Ατομικό",
     "professionalPlan": "Μέρα Νιουζ Επαγγελματικό",
     "retryTopicGeneration": "Νέα προσπάθεια"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "Προσθήκη άλλου",
     "following": "Ακολουθείτε το {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Κάτι άλλο?"
   },
   "meraAiLock": {
-    "cap0": "You tell Μέρα about yourself",
-    "cap1": "Μέρα keeps it on your phone",
-    "cap2": "Μέρα finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Μέρα fetches news using all of it",
-    "cap5": "Μέρα keeps only what's relevant",
-    "cap6": "Μέρα gives every article a priority",
-    "cap7": "Μέρα writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Μέρα anytime",
-    "cap11": "You can set up your app just by talking to Μέρα",
-    "cap12": "You can ask Μέρα to explain anything you read",
-    "cap13": "You can talk to Μέρα to follow stories",
-    "cap14": "You can talk to Μέρα to manage your profile",
-    "cap15": "Just talk to Μέρα",
-    "capEncrypt": "Μέρα AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Μέρα AI free for 30 days",
-    "enable": "Enable Μέρα AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Λέτε στη Μέρα για τον εαυτό σας",
+    "cap1": "Η Μέρα το κρατά στο τηλέφωνό σας",
+    "cap2": "Η Μέρα βρίσκει θέματα για να παρακολουθείτε",
+    "cap3": "Ακόμη και ό,τι δεν ακολουθείτε ακόμα",
+    "cap4": "Η Μέρα φέρνει ειδήσεις με βάση όλα αυτά",
+    "cap5": "Η Μέρα κρατά μόνο ό,τι είναι σχετικό",
+    "cap6": "Η Μέρα δίνει σε κάθε άρθρο προτεραιότητα",
+    "cap7": "Η Μέρα γράφει γιατί έχει σημασία για εσάς",
+    "cap8": "Διαβάζετε ό,τι σας επηρεάζει περισσότερο",
+    "cap9": "Είστε ενημερωμένοι για ό,τι σας επηρεάζει",
+    "cap10": "Μπορείτε να μιλάτε στη Μέρα όποτε θέλετε",
+    "cap11": "Ρυθμίστε την εφαρμογή σας μιλώντας στη Μέρα",
+    "cap12": "Ζητήστε από τη Μέρα να εξηγεί ό,τι διαβάζετε",
+    "cap13": "Μιλήστε στη Μέρα για να ακολουθείτε ιστορίες",
+    "cap14": "Μιλήστε στη Μέρα για να διαχειριστείτε το προφίλ σας",
+    "cap15": "Απλώς μιλήστε στη Μέρα",
+    "capEncrypt": "Η Μέρα AI χρησιμοποιεί κρυπτογράφηση από άκρο σε άκρο",
+    "tryFree": "Δοκιμάστε τη Μέρα AI δωρεάν για 30 ημέρες",
+    "enable": "Ενεργοποίηση Μέρα AI",
+    "noPayment": "Χωρίς στοιχεία πληρωμής. Επιστρέφει αυτόματα στο Δωρεάν.",
+    "profileKept": "Αν έχετε ρυθμίσει προφίλ, παραμένει στο τηλέφωνό σας."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Αυτός ο λογαριασμός ή τηλέφωνο έχει ήδη χρησιμοποιήσει δωρεάν δοκιμή.",
+    "offline": "Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά όταν επανέλθει.",
+    "failed": "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
+    "endingTitle": "Η δωρεάν δοκιμή σας λήγει σύντομα",
+    "endingBody": "Η δωρεάν δοκιμή σας λήγει στις {{date}}"
   }
 }

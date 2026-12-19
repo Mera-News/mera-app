@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} on käytössä",
     "activatedBody": "Henkilökohtainen syötteesi, kojelautasi, seuraamasi aiheet ja keskustelu ovat valmiina.",
     "planPromo": "Kampanja",
-    "planStarter": "Mera News Perus",
+    "planStarter": "Ilmainen",
     "planIndividual": "Mera News Yksityinen",
     "planProfessional": "Mera News Ammattilainen",
     "renewsOn": "Uusiutuu",
@@ -85,7 +85,7 @@
     "perMonth": "/kk",
     "lifetime": "Elinikäinen",
     "customerCenter": "Hallinnoi tai peruuta tilaus",
-    "freePlan": "Mera News Perus",
+    "freePlan": "Ilmainen",
     "active": "Aktiivinen",
     "planPending": "{{plan}} · aktivoituu",
     "analysedForYou": "Mera lukee",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera ei ole lukenut tätä, koska tämän päivän lukuaika on käytetty. Mera lukee taas huomenna kello {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikkeli, jota Mera ei ole lukenut",
       "upgradeTitle_other": "{{formatted}} artikkelia, joita Mera ei ole lukenut",
-      "upgradeBodyStarter_one": "Perus lukee {{count}} kertaa vähemmän kuin Yksityinen joka päivä.",
-      "upgradeBodyStarter_other": "Perus lukee {{count}} kertaa vähemmän kuin Yksityinen joka päivä.",
+      "upgradeBodyStarter_one": "Ilmainen lukee {{count}} kerran vähemmän kuin Yksityinen joka päivä.",
+      "upgradeBodyStarter_other": "Ilmainen lukee {{count}} kertaa vähemmän kuin Yksityinen joka päivä.",
       "upgradeBodyIndividual_one": "Ammattilainen lukee {{count}} kertaa enemmän joka päivä.",
       "upgradeBodyIndividual_other": "Ammattilainen lukee {{count}} kertaa enemmän joka päivä."
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "Vaihtoehdot päivitettiin verkosta",
     "trendingNow": "Nyt suosiossa",
     "followStoryA11y": "Seuraa juttua {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Seuraa toista näkökulmaa"
   },
   "notificationCenter": {
     "empty": "Olet ajan tasalla",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "Hienoa, seuraat ensimmäistä aihettasi!",
-        "firstFact": "Hienoa, lisäsit ensimmäisen faktasi!",
-        "secondFollow": "Hienoa, seuraat toista juttuasi!",
-        "secondFact": "Hienoa, lisäsit toisen faktasi!"
-      },
-      "factsIntro": {
-        "line": "Jotta löydät sinua kiinnostavia uutisia, joita et vielä etsi, lisätään muutama fakta sinusta.",
-        "continue": "Jatka"
+        "secondFollow": "Hienoa, seuraat toista juttuasi!"
       },
       "recap": {
         "line": "Hienoa! Seuraat {{stories}} ja olet lisännyt {{facts}}. Voit lisätä faktoja tai seurata uusia aiheita napauttamalla Mera-painiketta missä tahansa sovelluksessa. Tehdään nyt kokemuksestasi vielä enemmän omasi.",
@@ -1141,10 +1135,10 @@
     "groupHelp": "Ohje",
     "groupAccount": "Tili",
     "languageRow": "Kieli",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Kokeile ilmaiseksi",
+    "subscribe": "Tilaa",
+    "trialEndsOn": "Ilmainen kokeilujakso päättyy {{date}}",
+    "shareApp": "Jaa Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Tieto poistettu",
@@ -1161,7 +1155,7 @@
     "adding": "Lisätään...",
     "generateMoreTopicsFailedTitle": "Aiheiden luonti epäonnistui",
     "generateMoreTopicsFailedDescription": "Uusia aiheita ei voitu luoda. Yritä uudelleen.",
-    "starterPlan": "Mera News Perus",
+    "starterPlan": "Ilmainen",
     "individualPlan": "Mera News Yksityinen",
     "professionalPlan": "Mera News Ammattilainen",
     "retryTopicGeneration": "Yritä uudelleen"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "Lisää toinen",
     "following": "Seuraat juttua {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Jotain muuta?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Kerrot Meralle itsestäsi",
+    "cap1": "Mera säilyttää sen puhelimellasi",
+    "cap2": "Mera löytää puolestasi aiheita seurattavaksi",
+    "cap3": "Myös sellaisia, joita et vielä seuraa",
+    "cap4": "Mera hakee uutisia kaiken tämän perusteella",
+    "cap5": "Mera säilyttää vain olennaisen",
+    "cap6": "Mera antaa jokaiselle artikkelille prioriteetin",
+    "cap7": "Mera kertoo, miksi se on sinulle tärkeä",
+    "cap8": "Luet eniten sinua koskettavat asiat",
+    "cap9": "Olet ajan tasalla siitä, mikä sinua koskettaa",
+    "cap10": "Voit puhua Meralle milloin tahansa",
+    "cap11": "Voit määrittää sovelluksen puhumalla Meralle",
+    "cap12": "Voit pyytää Meraa selittämään mitä tahansa lukemaasi",
+    "cap13": "Voit puhua Meralle seurataksesi uutisaiheita",
+    "cap14": "Voit puhua Meralle profiilisi hallitsemiseksi",
+    "cap15": "Puhu vain Meralle",
+    "capEncrypt": "Mera AI käyttää päästä päähän -salausta, ei pääsyä",
+    "tryFree": "Kokeile Mera AI ilmaiseksi 30 päivää",
+    "enable": "Ota Mera AI käyttöön",
+    "noPayment": "Ei maksutietoja. Palaa automaattisesti ilmaiseen.",
+    "profileKept": "Jos olet luonut profiilin, se on edelleen puhelimellasi."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Tällä tilillä tai puhelimella on jo ollut ilmainen kokeilu.",
+    "offline": "Ei yhteyttä. Yritä uudelleen, kun olet taas verkossa.",
+    "failed": "Jotain meni pieleen. Yritä uudelleen.",
+    "endingTitle": "Ilmainen kokeilusi päättyy pian",
+    "endingBody": "Ilmainen kokeilusi päättyy {{date}}"
   }
 }

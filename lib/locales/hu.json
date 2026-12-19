@@ -77,7 +77,7 @@
     "activatedTitle": "A(z) {{plan}} aktív",
     "activatedBody": "A személyre szabott hírfolyamod, az irányítópultod, a követett történeteid és a csevegés készen állnak.",
     "planPromo": "Promóciós",
-    "planStarter": "Mera News Kezdő",
+    "planStarter": "Ingyenes",
     "planIndividual": "Mera News Egyéni",
     "planProfessional": "Mera News Profi",
     "renewsOn": "Megújul:",
@@ -85,7 +85,7 @@
     "perMonth": "/hónap",
     "lifetime": "Élethosszig",
     "customerCenter": "Előfizetés kezelése / lemondása",
-    "freePlan": "Mera News Kezdő",
+    "freePlan": "Ingyenes",
     "active": "Aktív",
     "planPending": "{{plan}} · aktiválás folyamatban",
     "analysedForYou": "Mera elemezte",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera nem olvasta el ezt, mert a mai olvasási keret elfogyott. Mera holnap {{time}}-kor olvas újra.",
       "upgradeTitle_one": "{{formatted}} cikk, amelyet Mera még nem olvasott el",
       "upgradeTitle_other": "{{formatted}} cikk, amelyet Mera még nem olvasott el",
-      "upgradeBodyStarter_one": "A Kezdő naponta {{count}}-szor kevesebbet olvas, mint az Egyéni.",
-      "upgradeBodyStarter_other": "A Kezdő naponta {{count}}-szor kevesebbet olvas, mint az Egyéni.",
+      "upgradeBodyStarter_one": "Az ingyenes csomag napi {{count}}-szor kevesebbet olvas, mint az Egyéni.",
+      "upgradeBodyStarter_other": "Az ingyenes csomag napi {{count}}-szor kevesebbet olvas, mint az Egyéni.",
       "upgradeBodyIndividual_one": "A Professional naponta {{count}}-szor többet olvas.",
       "upgradeBodyIndividual_other": "A Professional naponta {{count}}-szor többet olvas."
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "A lehetőségek frissültek a webről",
     "trendingNow": "Most felkapott",
     "followStoryA11y": "Követés: {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Kövess egy másik szempontot"
   },
   "notificationCenter": {
     "empty": "Mindent elolvastál",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "Szuper, már az első történetet követed!",
-        "firstFact": "Szuper, hozzáadtad az első tényedet!",
-        "secondFollow": "Szuper, már a második történetet is követed!",
-        "secondFact": "Szuper, hozzáadtad a második tényedet!"
-      },
-      "factsIntro": {
-        "line": "Hogy olyan fontos híreket találjunk, amelyekre még nem keresel rá, adjunk hozzá néhány tényt rólad.",
-        "continue": "Tovább"
+        "secondFollow": "Szuper, már a második történetet is követed!"
       },
       "recap": {
         "line": "Szuper! {{stories}} követsz, és {{facts}} adtál hozzá. Több tény hozzáadásához vagy új történetek követéséhez koppints az alkalmazás bármely pontján a Mera gombra. Most tegyük még inkább a sajátodévá az élményt.",
@@ -1141,10 +1135,10 @@
     "groupHelp": "Súgó",
     "groupAccount": "Fiók",
     "languageRow": "Nyelv",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Próbáld ki ingyen",
+    "subscribe": "Előfizetés",
+    "trialEndsOn": "Az ingyenes próbaidőszak ekkor jár le: {{date}}",
+    "shareApp": "Mera News megosztása"
   },
   "configPanel": {
     "factDeletedTitle": "Tény törölve",
@@ -1161,7 +1155,7 @@
     "adding": "Hozzáadás...",
     "generateMoreTopicsFailedTitle": "A témagenerálás nem sikerült",
     "generateMoreTopicsFailedDescription": "Nem sikerült új témákat generálni. Próbáld újra.",
-    "starterPlan": "Mera News Kezdő",
+    "starterPlan": "Ingyenes",
     "individualPlan": "Mera News Egyéni",
     "professionalPlan": "Mera News Profi",
     "retryTopicGeneration": "Újra"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "Másik hozzáadása",
     "following": "Követed: {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Valami más?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Mera megtudja rólad, amit elmondasz",
+    "cap1": "Mera a telefonodon tartja",
+    "cap2": "Mera témákat keres neked követésre",
+    "cap3": "Még azokat is, amiket nem követsz",
+    "cap4": "Mera ezek alapján hozza a híreket",
+    "cap5": "Mera csak a fontosat tartja meg",
+    "cap6": "Mera minden cikknek prioritást ad",
+    "cap7": "Mera leírja, miért fontos neked",
+    "cap8": "Azt olvasod, ami téged a legjobban érint",
+    "cap9": "Mindent elolvastál, ami téged érint",
+    "cap10": "Mera bármikor elérhető, csak szólj neki.",
+    "cap11": "Az appot Mera segítségével is beállíthatod",
+    "cap12": "Mera elmagyarázza, amit olvasol, ha kéred",
+    "cap13": "Mera segít a történetek követésében",
+    "cap14": "Mera segít a profilod kezelésében",
+    "cap15": "Csak beszélj, Mera meghallgat.",
+    "capEncrypt": "Mera AI végpontok közötti, hozzáférés nélküli titkosítás",
+    "tryFree": "Próbáld ki ingyen 30 napig: Mera AI",
+    "enable": "Mera AI bekapcsolása",
+    "noPayment": "Nincs fizetési adat. Automatikusan visszatér az ingyenes csomagra.",
+    "profileKept": "Ha beállítottál profilt, az még mindig a telefonodon van."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Ezen a fiókon vagy telefonon már volt ingyenes próba.",
+    "offline": "Nincs internetkapcsolat. Próbáld újra, amikor újra van.",
+    "failed": "Valami hiba történt. Próbáld újra.",
+    "endingTitle": "Az ingyenes próbaidőszakod hamarosan véget ér",
+    "endingBody": "Az ingyenes próbaidőszakod ekkor jár le: {{date}}"
   }
 }

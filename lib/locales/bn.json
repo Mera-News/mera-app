@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} চালু হয়েছে",
     "activatedBody": "আপনার ব্যক্তিগত ফিড, ড্যাশবোর্ড, অনুসরণ করা খবর আর চ্যাট এখন প্রস্তুত।",
     "planPromo": "প্রোমো",
-    "planStarter": "মেরা নিউজ বেসিক",
+    "planStarter": "বিনামূল্যে",
     "planIndividual": "মেরা নিউজ ব্যক্তিগত",
     "planProfessional": "মেরা নিউজ প্রফেশনাল",
     "renewsOn": "পুনর্নবীকরণ হবে",
@@ -85,7 +85,7 @@
     "perMonth": "/মাস",
     "lifetime": "আজীবন",
     "customerCenter": "সাবস্ক্রিপশন পরিচালনা / বাতিল করুন",
-    "freePlan": "মেরা নিউজ বেসিক",
+    "freePlan": "বিনামূল্যে",
     "active": "সক্রিয়",
     "planPending": "{{plan}} · চালু হচ্ছে",
     "analysedForYou": "মেরা পড়েছে",
@@ -239,8 +239,8 @@
       "heldTomorrow": "মেরা এটি পড়েনি, কারণ আজকের পড়ার সীমা শেষ হয়ে গেছে। মেরা আগামীকাল {{time}} এ আবার পড়বে।",
       "upgradeTitle_one": "মেরা পড়েনি এমন {{formatted}} টি নিবন্ধ",
       "upgradeTitle_other": "মেরা পড়েনি এমন {{formatted}} টি নিবন্ধ",
-      "upgradeBodyStarter_one": "বেসিক প্রতিদিন ব্যক্তিগতের চেয়ে {{count}} গুণ কম পড়ে।",
-      "upgradeBodyStarter_other": "বেসিক প্রতিদিন ব্যক্তিগতের চেয়ে {{count}} গুণ কম পড়ে।",
+      "upgradeBodyStarter_one": "বিনামূল্যে প্ল্যানে প্রতিদিন ব্যক্তিগত প্ল্যানের চেয়ে {{count}} গুণ কম পড়া যায়।",
+      "upgradeBodyStarter_other": "বিনামূল্যে প্ল্যানে প্রতিদিন ব্যক্তিগত প্ল্যানের চেয়ে {{count}} গুণ কম পড়া যায়।",
       "upgradeBodyIndividual_one": "প্রফেশনাল প্রতিদিন {{count}} গুণ বেশি পড়ে।",
       "upgradeBodyIndividual_other": "প্রফেশনাল প্রতিদিন {{count}} গুণ বেশি পড়ে।"
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "ওয়েব থেকে বিকল্প আপডেট হয়েছে",
     "trendingNow": "এখন ট্রেন্ডিং",
     "followStoryA11y": "{{story}} অনুসরণ করুন",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "অন্য দিক থেকে অনুসরণ করুন"
   },
   "notificationCenter": {
     "empty": "আপনার সব দেখা হয়ে গেছে",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "দারুণ, আপনি প্রথম বিষয়টি অনুসরণ করলেন!",
-        "firstFact": "দারুণ, আপনি প্রথম তথ্যটি যোগ করলেন!",
-        "secondFollow": "দারুণ, আপনি দ্বিতীয় বিষয়টি অনুসরণ করলেন!",
-        "secondFact": "দারুণ, আপনি দ্বিতীয় তথ্যটি যোগ করলেন!"
-      },
-      "factsIntro": {
-        "line": "যে গুরুত্বপূর্ণ খবর আপনি এখনও খুঁজছেন না, তা খুঁজে পেতে চলুন আপনার সম্পর্কে কিছু তথ্য যোগ করি।",
-        "continue": "চালিয়ে যান"
+        "secondFollow": "দারুণ, আপনি দ্বিতীয় বিষয়টি অনুসরণ করলেন!"
       },
       "recap": {
         "line": "দারুণ! আপনি {{stories}} অনুসরণ করেছেন এবং {{facts}} যোগ করেছেন। আরও তথ্য যোগ করতে বা আরও বিষয় অনুসরণ করতে অ্যাপের যেকোনো জায়গায় মেরা বাটনে ট্যাপ করুন। এখন চলুন আপনার অভিজ্ঞতাকে আরও আপনার মতো করি।",
@@ -1141,10 +1135,10 @@
     "groupHelp": "সাহায্য",
     "groupAccount": "অ্যাকাউন্ট",
     "languageRow": "ভাষা",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share মেরা নিউজ"
+    "tryFree": "বিনামূল্যে চেষ্টা করুন",
+    "subscribe": "সাবস্ক্রাইব করুন",
+    "trialEndsOn": "বিনামূল্যে ট্রায়াল {{date}} তারিখে শেষ হবে।",
+    "shareApp": "মেরা নিউজ শেয়ার করুন"
   },
   "configPanel": {
     "factDeletedTitle": "তথ্য মুছে ফেলা হয়েছে",
@@ -1161,7 +1155,7 @@
     "adding": "যোগ করা হচ্ছে...",
     "generateMoreTopicsFailedTitle": "বিষয় তৈরি ব্যর্থ হয়েছে",
     "generateMoreTopicsFailedDescription": "নতুন বিষয় তৈরি করা যায়নি। আবার চেষ্টা করুন।",
-    "starterPlan": "মেরা নিউজ বেসিক",
+    "starterPlan": "বিনামূল্যে",
     "individualPlan": "মেরা নিউজ ব্যক্তিগত",
     "professionalPlan": "মেরা নিউজ প্রফেশনাল",
     "retryTopicGeneration": "আবার চেষ্টা করুন"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "আরও যোগ করুন",
     "following": "{{story}} অনুসরণ করা হচ্ছে",
-    "somethingElse": "Something else?"
+    "somethingElse": "অন্য কিছু?"
   },
   "meraAiLock": {
-    "cap0": "You tell মেরা about yourself",
-    "cap1": "মেরা keeps it on your phone",
-    "cap2": "মেরা finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "মেরা fetches news using all of it",
-    "cap5": "মেরা keeps only what's relevant",
-    "cap6": "মেরা gives every article a priority",
-    "cap7": "মেরা writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to মেরা anytime",
-    "cap11": "You can set up your app just by talking to মেরা",
-    "cap12": "You can ask মেরা to explain anything you read",
-    "cap13": "You can talk to মেরা to follow stories",
-    "cap14": "You can talk to মেরা to manage your profile",
-    "cap15": "Just talk to মেরা",
-    "capEncrypt": "মেরা AI uses end-to-end, zero access encryption",
-    "tryFree": "Try মেরা AI free for 30 days",
-    "enable": "Enable মেরা AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "আপনি মেরাকে নিজের কথা বলুন",
+    "cap1": "মেরা সেটা আপনার ফোনেই রাখে",
+    "cap2": "মেরা আপনার জন্য অনুসরণের বিষয় খুঁজে দেয়",
+    "cap3": "এমনকি যেগুলো আপনি এখনও অনুসরণ করেননি",
+    "cap4": "মেরা এই সব কিছু ব্যবহার করে খবর আনে",
+    "cap5": "মেরা শুধু প্রাসঙ্গিক জিনিস রাখে",
+    "cap6": "মেরা প্রতিটি লেখাকে একটি অগ্রাধিকার দেয়",
+    "cap7": "মেরা লিখে দেয় এটি আপনার কাছে কেন গুরুত্বপূর্ণ",
+    "cap8": "আপনি সবচেয়ে বেশি প্রভাব ফেলে এমন খবর পড়েন",
+    "cap9": "আপনাকে প্রভাব ফেলে এমন সব খবর আপনি পড়ে ফেলেছেন",
+    "cap10": "আপনি যেকোনো সময় মেরার সাথে কথা বলতে পারেন",
+    "cap11": "শুধু মেরার সাথে কথা বলে অ্যাপ সাজিয়ে নিতে পারেন",
+    "cap12": "আপনি যা পড়েন তা ব্যাখ্যা করতে মেরাকে বলতে পারেন",
+    "cap13": "খবর অনুসরণ করতে মেরার সাথে কথা বলতে পারেন",
+    "cap14": "প্রোফাইল সাজাতে মেরার সাথে কথা বলতে পারেন",
+    "cap15": "শুধু মেরার সাথে কথা বলুন",
+    "capEncrypt": "মেরা AI এন্ড-টু-এন্ড, শূন্য-অ্যাক্সেস এনক্রিপশনে চলে",
+    "tryFree": "মেরা AI ৩০ দিন বিনামূল্যে চেষ্টা করুন",
+    "enable": "মেরা AI চালু করুন",
+    "noPayment": "কোনো পেমেন্ট তথ্য লাগবে না। নিজে থেকেই বিনামূল্যে প্ল্যানে ফিরে যাবে।",
+    "profileKept": "প্রোফাইল সেট করে থাকলে সেটা এখনও আপনার ফোনে আছে।"
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "এই অ্যাকাউন্ট বা ফোন আগে একবার বিনামূল্যে ট্রায়াল নিয়েছে।",
+    "offline": "ইন্টারনেট সংযোগ নেই। অনলাইনে ফিরে এলে আবার চেষ্টা করুন।",
+    "failed": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।",
+    "endingTitle": "আপনার বিনামূল্যে ট্রায়াল শীঘ্রই শেষ হবে",
+    "endingBody": "আপনার বিনামূল্যে ট্রায়াল {{date}} তারিখে শেষ হবে।"
   }
 }

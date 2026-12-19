@@ -198,7 +198,7 @@
       "heldToday": "Mera belum membaca ini karena Mera sudah memakai pembacaan hari ini. Mera membaca lagi hari ini pukul {{time}}.",
       "heldTomorrow": "Mera belum membaca ini karena Mera sudah memakai pembacaan hari ini. Mera membaca lagi besok pukul {{time}}.",
       "upgradeTitle_other": "{{formatted}} artikel yang belum dibaca Mera",
-      "upgradeBodyStarter_other": "Dasar membaca {{count}} kali lebih sedikit daripada Individu setiap hari.",
+      "upgradeBodyStarter_other": "Gratis membaca {{count}} kali lebih sedikit dari Individu setiap hari.",
       "upgradeBodyIndividual_other": "Profesional membaca {{count}} kali lebih banyak setiap hari."
     },
     "show": {
@@ -398,13 +398,7 @@
       },
       "moments": {
         "firstFollow": "Hebat, Anda sudah mengikuti cerita pertama!",
-        "firstFact": "Hebat, Anda menambahkan fakta pertama Anda!",
-        "secondFollow": "Hebat, Anda sudah mengikuti cerita kedua!",
-        "secondFact": "Hebat, Anda sudah menambahkan fakta kedua!"
-      },
-      "factsIntro": {
-        "line": "Untuk menemukan berita penting yang belum Anda cari, mari tambahkan beberapa fakta tentang Anda.",
-        "continue": "Lanjutkan"
+        "secondFollow": "Hebat, Anda sudah mengikuti cerita kedua!"
       },
       "recap": {
         "line": "Hebat! Anda mengikuti {{stories}} dan menambahkan {{facts}}. Untuk menambahkan fakta atau mengikuti cerita lainnya, ketuk tombol Mera di mana saja dalam aplikasi. Sekarang mari kita buat pengalaman Anda makin terasa milik Anda.",
@@ -695,7 +689,7 @@
     "adding": "Menambahkan...",
     "generateMoreTopicsFailedTitle": "Gagal membuat topik",
     "generateMoreTopicsFailedDescription": "Tidak dapat membuat topik baru. Silakan coba lagi.",
-    "starterPlan": "Mera News Dasar",
+    "starterPlan": "Gratis",
     "individualPlan": "Mera News Individu",
     "professionalPlan": "Mera News Profesional",
     "retryTopicGeneration": "Coba Lagi"
@@ -987,13 +981,13 @@
     "expiresOn": "Berakhir pada",
     "lifetime": "Seumur hidup",
     "managePlan": "Kelola paket",
-    "planStarter": "Mera News Dasar",
+    "planStarter": "Gratis",
     "planIndividual": "Mera News Individu",
     "planProfessional": "Mera News Profesional",
     "planPromo": "Promo",
     "renewsOn": "Diperpanjang pada",
     "viewPlans": "Lihat paket",
-    "freePlan": "Mera News Dasar",
+    "freePlan": "Gratis",
     "active": "Aktif",
     "activatedBody": "Feed personal Anda, dasbor, cerita yang diikuti, dan obrolan siap digunakan.",
     "activatedTitle": "{{plan}} aktif",
@@ -1188,7 +1182,7 @@
     "regenerateDone": "Opsi diperbarui dari web",
     "trendingNow": "Sedang tren",
     "followStoryA11y": "Ikuti {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Ikuti sudut pandang lain"
   },
   "notificationCenter": {
     "empty": "Anda sudah mengikuti semua update",
@@ -1226,10 +1220,10 @@
     "groupHelp": "Bantuan",
     "groupAccount": "Akun",
     "languageRow": "Bahasa",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Coba gratis",
+    "subscribe": "Berlangganan",
+    "trialEndsOn": "Uji coba gratis berakhir pada {{date}}",
+    "shareApp": "Bagikan Mera News"
   },
   "personaAudit": {
     "title": "Perubahan pada profil Anda",
@@ -3425,36 +3419,36 @@
   "sheets": {
     "addAnother": "Tambah lagi",
     "following": "Mengikuti {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Yang lain?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Kamu cerita ke Mera tentang dirimu",
+    "cap1": "Mera menyimpannya di ponselmu",
+    "cap2": "Mera mencari topik untuk kamu pantau",
+    "cap3": "Termasuk yang belum kamu ikuti",
+    "cap4": "Mera mengambil berita dengan semua itu",
+    "cap5": "Mera hanya menyimpan yang relevan",
+    "cap6": "Mera memberi prioritas pada setiap artikel",
+    "cap7": "Mera menjelaskan mengapa itu penting bagi kamu",
+    "cap8": "Kamu membaca yang paling berdampak bagimu",
+    "cap9": "Kamu sudah mengikuti semua yang berdampak bagimu",
+    "cap10": "Kamu bisa bicara dengan Mera kapan saja",
+    "cap11": "Kamu bisa mengatur aplikasi cukup dengan bicara ke Mera",
+    "cap12": "Kamu bisa minta Mera menjelaskan apa pun yang kamu baca",
+    "cap13": "Kamu bisa bicara dengan Mera untuk mengikuti berita",
+    "cap14": "Kamu bisa bicara dengan Mera untuk mengatur profilmu",
+    "cap15": "Cukup bicara dengan Mera",
+    "capEncrypt": "Mera AI memakai enkripsi ujung ke ujung, tanpa akses",
+    "tryFree": "Coba Mera AI gratis selama 30 hari",
+    "enable": "Aktifkan Mera AI",
+    "noPayment": "Tidak ada detail pembayaran. Kembali ke Gratis dengan sendirinya.",
+    "profileKept": "Jika kamu sudah membuat profil, profil itu tetap ada di ponselmu."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Akun atau ponsel ini sudah pernah mendapat uji coba gratis.",
+    "offline": "Tidak ada koneksi. Coba lagi saat kembali online.",
+    "failed": "Terjadi kesalahan. Coba lagi.",
+    "endingTitle": "Uji coba gratismu segera berakhir",
+    "endingBody": "Uji coba gratismu berakhir pada {{date}}"
   }
 }

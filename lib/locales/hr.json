@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} je aktivan",
     "activatedBody": "Tvoj personalizirani feed, nadzorna ploča, praćene priče i razgovor su spremni.",
     "planPromo": "Promo",
-    "planStarter": "Mera News Osnovni",
+    "planStarter": "Besplatni",
     "planIndividual": "Mera News Individualni",
     "planProfessional": "Mera News Profesionalni",
     "renewsOn": "Obnavlja se",
@@ -85,7 +85,7 @@
     "perMonth": "/mjesec",
     "lifetime": "Doživotno",
     "customerCenter": "Upravljaj / otkaži pretplatu",
-    "freePlan": "Mera News Osnovni",
+    "freePlan": "Besplatni",
     "active": "Aktivan",
     "planPending": "{{plan}} · aktivira se",
     "analysedForYou": "Mera ga je pročitala",
@@ -246,9 +246,9 @@
       "upgradeTitle_one": "{{formatted}} članak koji Mera nije pročitala",
       "upgradeTitle_few": "{{formatted}} članka koja Mera nije pročitala",
       "upgradeTitle_other": "{{formatted}} članaka koja Mera nije pročitala",
-      "upgradeBodyStarter_one": "Osnovni čita {{count}} put manje dnevno od Individualnog plana.",
-      "upgradeBodyStarter_few": "Osnovni čita {{count}} puta manje dnevno od Individualnog plana.",
-      "upgradeBodyStarter_other": "Osnovni čita {{count}} puta manje dnevno od Individualnog plana.",
+      "upgradeBodyStarter_one": "Besplatni paket čita {{count}} put manje od Individualnog svakog dana.",
+      "upgradeBodyStarter_few": "Besplatni paket čita {{count}} puta manje od Individualnog svakog dana.",
+      "upgradeBodyStarter_other": "Besplatni paket čita {{count}} puta manje od Individualnog svakog dana.",
       "upgradeBodyIndividual_one": "Profesionalni plan čita {{count}} put više dnevno.",
       "upgradeBodyIndividual_few": "Profesionalni plan čita {{count}} puta više dnevno.",
       "upgradeBodyIndividual_other": "Profesionalni plan čita {{count}} puta više dnevno."
@@ -690,7 +690,7 @@
     "regenerateDone": "Opcije ažurirane s weba",
     "trendingNow": "Trenutno u trendu",
     "followStoryA11y": "Prati {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Prati drugi kut priče"
   },
   "notificationCenter": {
     "empty": "Sve je pregledano",
@@ -798,13 +798,7 @@
       },
       "moments": {
         "firstFollow": "Super, pratiš svoju prvu priču!",
-        "firstFact": "Super, dodao si svoju prvu činjenicu!",
-        "secondFollow": "Super, pratiš svoju drugu priču!",
-        "secondFact": "Super, dodao si svoju drugu činjenicu!"
-      },
-      "factsIntro": {
-        "line": "Da bismo ti pokazali važne vijesti koje još ne tražiš, dodajmo nekoliko činjenica o tebi.",
-        "continue": "Nastavi"
+        "secondFollow": "Super, pratiš svoju drugu priču!"
       },
       "recap": {
         "line": "Super! Pratiš {{stories}} i dodao si {{facts}}. Za dodavanje više činjenica ili praćenje novih priča dodirni gumb Mera bilo gdje u aplikaciji. Sad ga učinimo još više svojim.",
@@ -1179,10 +1173,10 @@
     "groupHelp": "Pomoć",
     "groupAccount": "Račun",
     "languageRow": "Jezik",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Isprobaj besplatno",
+    "subscribe": "Pretplati se",
+    "trialEndsOn": "Besplatno probno razdoblje završava {{date}}",
+    "shareApp": "Podijeli Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Činjenica obrisana",
@@ -1199,7 +1193,7 @@
     "adding": "Dodavanje...",
     "generateMoreTopicsFailedTitle": "Stvaranje tema nije uspjelo",
     "generateMoreTopicsFailedDescription": "Nove teme nije bilo moguće stvoriti. Pokušaj ponovno.",
-    "starterPlan": "Mera News Osnovni",
+    "starterPlan": "Besplatni",
     "individualPlan": "Mera News Individualni",
     "professionalPlan": "Mera News Profesionalni",
     "retryTopicGeneration": "Pokušaj ponovno"
@@ -3522,36 +3516,36 @@
   "sheets": {
     "addAnother": "Dodaj još jednu",
     "following": "Pratiš {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Nešto drugo?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Mera doznaje o tebi iz tvojih riječi",
+    "cap1": "Mera čuva sve na tvom telefonu",
+    "cap2": "Mera pronalazi teme za praćenje umjesto tebe",
+    "cap3": "Čak i one koje još ne pratiš",
+    "cap4": "Mera dohvaća vijesti koristeći sve to",
+    "cap5": "Mera zadržava samo ono što je bitno",
+    "cap6": "Mera svakom članku daje prioritet",
+    "cap7": "Mera objašnjava zašto ti je to važno",
+    "cap8": "Čitaš ono što te najviše dotiče",
+    "cap9": "Pročitao si sve što te se tiče",
+    "cap10": "S Mera možeš razgovarati kad god želiš",
+    "cap11": "Aplikaciju možeš postaviti samo razgovorom s Mera",
+    "cap12": "Možeš tražiti od Mera da objasni sve što čitaš",
+    "cap13": "Razgovorom s Mera možeš pratiti priče",
+    "cap14": "Razgovorom s Mera možeš upravljati profilom",
+    "cap15": "Samo razgovaraj s Mera",
+    "capEncrypt": "Mera AI: end-to-end šifriranje bez pristupa",
+    "tryFree": "Isprobaj Mera AI besplatno 30 dana",
+    "enable": "Uključi Mera AI",
+    "noPayment": "Bez podataka o plaćanju. Automatski se vraća na Besplatni.",
+    "profileKept": "Ako si postavio profil, i dalje je na tvom telefonu."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Ovaj račun ili telefon već je imao besplatno probno razdoblje.",
+    "offline": "Nema veze. Pokušaj ponovno kad se vratiš na internet.",
+    "failed": "Nešto nije u redu. Pokušaj ponovno.",
+    "endingTitle": "Besplatno probno razdoblje uskoro završava",
+    "endingBody": "Besplatno probno razdoblje završava {{date}}"
   }
 }

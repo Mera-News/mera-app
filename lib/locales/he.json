@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} פעילה",
     "activatedBody": "הפיד המותאם אישית שלך, לוח הבקרה, הסיפורים שאתה עוקב אחריהם והצ'אט מוכנים.",
     "planPromo": "מבצע",
-    "planStarter": "מירה ניוז בסיסי",
+    "planStarter": "חינם",
     "planIndividual": "מירה ניוז אישי",
     "planProfessional": "מירה ניוז מקצועי",
     "renewsOn": "מתחדש ב-",
@@ -85,7 +85,7 @@
     "perMonth": "/חודש",
     "lifetime": "לכל החיים",
     "customerCenter": "ניהול / ביטול מנוי",
-    "freePlan": "מירה ניוז בסיסי",
+    "freePlan": "חינם",
     "active": "פעיל",
     "planPending": "{{plan}} · מופעלת",
     "analysedForYou": "נקרא על ידי מירה",
@@ -246,9 +246,9 @@
       "upgradeTitle_one": "{{formatted}} כתבה שמירה לא קראה",
       "upgradeTitle_two": "{{formatted}} כתבות שמירה לא קראה",
       "upgradeTitle_other": "{{formatted}} כתבות שמירה לא קראה",
-      "upgradeBodyStarter_one": "מסלול בסיסי קורא פי {{count}} פחות בכל יום ממסלול אישי.",
-      "upgradeBodyStarter_two": "מסלול בסיסי קורא פי {{count}} פחות בכל יום ממסלול אישי.",
-      "upgradeBodyStarter_other": "מסלול בסיסי קורא פי {{count}} פחות בכל יום ממסלול אישי.",
+      "upgradeBodyStarter_one": "בתוכנית חינם קוראים פעם אחת פחות מאשר במירה ניוז אישי בכל יום.",
+      "upgradeBodyStarter_two": "בתוכנית חינם קוראים פי שניים פחות מאשר במירה ניוז אישי בכל יום.",
+      "upgradeBodyStarter_other": "בתוכנית חינם קוראים פי {{count}} פחות מאשר במירה ניוז אישי בכל יום.",
       "upgradeBodyIndividual_one": "מסלול Professional קורא פי {{count}} יותר בכל יום.",
       "upgradeBodyIndividual_two": "מסלול Professional קורא פי {{count}} יותר בכל יום.",
       "upgradeBodyIndividual_other": "מסלול Professional קורא פי {{count}} יותר בכל יום."
@@ -690,7 +690,7 @@
     "regenerateDone": "האפשרויות עודכנו מהרשת",
     "trendingNow": "פופולרי עכשיו",
     "followStoryA11y": "עקוב אחרי {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "עקבו אחר זווית אחרת"
   },
   "notificationCenter": {
     "empty": "אין עוד מה לראות כאן",
@@ -798,13 +798,7 @@
       },
       "moments": {
         "firstFollow": "מעולה, עקבת אחרי הסיפור הראשון שלך!",
-        "firstFact": "מעולה, הוספת את העובדה הראשונה שלך!",
-        "secondFollow": "מעולה, עקבת אחרי הסיפור השני שלך!",
-        "secondFact": "מעולה, הוספת את העובדה השנייה שלך!"
-      },
-      "factsIntro": {
-        "line": "כדי למצוא חדשות משמעותיות שעוד לא חיפשת, בוא נוסיף כמה עובדות עליך.",
-        "continue": "המשך"
+        "secondFollow": "מעולה, עקבת אחרי הסיפור השני שלך!"
       },
       "recap": {
         "line": "מעולה! עקבת אחרי {{stories}} והוספת {{facts}}. כדי להוסיף עוד עובדות או לעקוב אחרי עוד סיפורים, הקש על כפתור מירה בכל מקום באפליקציה. עכשיו בוא נתאים את החוויה שלך עוד יותר אליך.",
@@ -1179,10 +1173,10 @@
     "groupHelp": "עזרה",
     "groupAccount": "חשבון",
     "languageRow": "שפה",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share מירה ניוז"
+    "tryFree": "נסו בחינם",
+    "subscribe": "הירשמו",
+    "trialEndsOn": "תקופת הניסיון בחינם מסתיימת ב-{{date}}",
+    "shareApp": "שתפו את מירה ניוז"
   },
   "configPanel": {
     "factDeletedTitle": "העובדה נמחקה",
@@ -1199,7 +1193,7 @@
     "adding": "מוסיף...",
     "generateMoreTopicsFailedTitle": "יצירת הנושאים נכשלה",
     "generateMoreTopicsFailedDescription": "לא הצלחנו ליצור נושאים חדשים. נסה שוב.",
-    "starterPlan": "מירה ניוז בסיסי",
+    "starterPlan": "חינם",
     "individualPlan": "מירה ניוז אישי",
     "professionalPlan": "מירה ניוז מקצועי",
     "retryTopicGeneration": "נסה שוב"
@@ -3522,36 +3516,36 @@
   "sheets": {
     "addAnother": "הוסף עוד אחד",
     "following": "עוקב אחרי {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "משהו אחר?"
   },
   "meraAiLock": {
-    "cap0": "You tell מירה about yourself",
-    "cap1": "מירה keeps it on your phone",
-    "cap2": "מירה finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "מירה fetches news using all of it",
-    "cap5": "מירה keeps only what's relevant",
-    "cap6": "מירה gives every article a priority",
-    "cap7": "מירה writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to מירה anytime",
-    "cap11": "You can set up your app just by talking to מירה",
-    "cap12": "You can ask מירה to explain anything you read",
-    "cap13": "You can talk to מירה to follow stories",
-    "cap14": "You can talk to מירה to manage your profile",
-    "cap15": "Just talk to מירה",
-    "capEncrypt": "מירה AI uses end-to-end, zero access encryption",
-    "tryFree": "Try מירה AI free for 30 days",
-    "enable": "Enable מירה AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "אתם מספרים למירה על עצמכם",
+    "cap1": "מירה שומרת את זה בטלפון שלכם",
+    "cap2": "מירה מוצאת נושאים למעקב בשבילכם",
+    "cap3": "גם כאלה שעדיין לא עקבתם אחריהם",
+    "cap4": "מירה מביאה חדשות על בסיס כל זה",
+    "cap5": "מירה שומרת רק מה שרלוונטי",
+    "cap6": "מירה נותנת לכל כתבה עדיפות",
+    "cap7": "מירה כותבת למה זה חשוב לכם",
+    "cap8": "אתם קוראים את מה שמשפיע עליכם הכי הרבה",
+    "cap9": "הכול מעודכן במה שמשפיע עליכם",
+    "cap10": "אפשר לדבר עם מירה בכל עת",
+    "cap11": "אפשר להגדיר את האפליקציה רק על ידי שיחה עם מירה",
+    "cap12": "אפשר לבקש ממירה להסביר כל דבר שקראתם",
+    "cap13": "אפשר לדבר עם מירה כדי לעקוב אחרי סיפורים",
+    "cap14": "אפשר לדבר עם מירה כדי לנהל את הפרופיל",
+    "cap15": "פשוט דברו עם מירה",
+    "capEncrypt": "מירה AI משתמשת בהצפנה מקצה לקצה, ללא גישה לתוכן",
+    "tryFree": "נסו את מירה AI בחינם למשך 30 יום",
+    "enable": "הפעילו את מירה AI",
+    "noPayment": "אין צורך בפרטי תשלום. החשבון יחזור לחינם מעצמו.",
+    "profileKept": "אם הגדרתם פרופיל, הוא עדיין נשמר בטלפון שלכם."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "לחשבון או לטלפון הזה כבר הייתה תקופת ניסיון בחינם.",
+    "offline": "אין חיבור. נסו שוב כשתחזרו לאינטרנט.",
+    "failed": "משהו השתבש. נסו שוב.",
+    "endingTitle": "תקופת הניסיון בחינם שלכם מסתיימת בקרוב",
+    "endingBody": "תקופת הניסיון בחינם שלכם מסתיימת ב-{{date}}"
   }
 }

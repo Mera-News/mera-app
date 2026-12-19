@@ -770,13 +770,7 @@
       },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
-      },
-      "factsIntro": {
-        "line": "To find impactful news that you're not yet looking for, let's add some facts about you.",
-        "continue": "Continue"
+        "secondFollow": "Amazing, you followed your second story!"
       },
       "recap": {
         "line": "Amazing! You followed {{stories}} and added {{facts}}. To add more facts or follow more stories, tap the Mera button anywhere in the app. Now let's make your experience even more yours.",

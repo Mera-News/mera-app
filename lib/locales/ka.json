@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} აქტიურია",
     "activatedBody": "თქვენი პერსონალური ლენტა, დაფა, მიჰყოლილი ისტორიები და ჩათი მზადაა.",
     "planPromo": "პრომო",
-    "planStarter": "მერა ნიუზი ბაზისური",
+    "planStarter": "უფასო",
     "planIndividual": "მერა ნიუზი ინდივიდუალური",
     "planProfessional": "მერა ნიუზი პროფესიონალური",
     "renewsOn": "განახლდება",
@@ -85,7 +85,7 @@
     "perMonth": "/თვეში",
     "lifetime": "სამუდამო",
     "customerCenter": "გამოწერის მართვა / გაუქმება",
-    "freePlan": "მერა ნიუზი ბაზისური",
+    "freePlan": "უფასო",
     "active": "აქტიური",
     "planPending": "{{plan}} · აქტიურდება",
     "analysedForYou": "მერამ წაიკითხა",
@@ -239,8 +239,8 @@
       "heldTomorrow": "მერამ ეს ჯერ არ წაიკითხა, რადგან დღევანდელი კითხვის ლიმიტი ამოიწურა. მერა ხვალ {{time}}-ზე ისევ წაიკითხავს.",
       "upgradeTitle_one": "{{formatted}} სტატია, რომელსაც მერა ჯერ არ წაუკითხავს",
       "upgradeTitle_other": "{{formatted}} სტატია, რომელსაც მერა ჯერ არ წაუკითხავს",
-      "upgradeBodyStarter_one": "ბაზისური დღეში {{count}}-ჯერ ნაკლებს კითხულობს, ვიდრე ინდივიდუალური.",
-      "upgradeBodyStarter_other": "ბაზისური დღეში {{count}}-ჯერ ნაკლებს კითხულობს, ვიდრე ინდივიდუალური.",
+      "upgradeBodyStarter_one": "უფასო პაკეტით ყოველდღე {{count}}-ჯერ ნაკლებს კითხულობ, ვიდრე მერა ნიუზი ინდივიდუალური.",
+      "upgradeBodyStarter_other": "უფასო პაკეტით ყოველდღე {{count}}-ჯერ ნაკლებს კითხულობ, ვიდრე მერა ნიუზი ინდივიდუალური.",
       "upgradeBodyIndividual_one": "პროფესიონალური დღეში {{count}}-ჯერ მეტს კითხულობს.",
       "upgradeBodyIndividual_other": "პროფესიონალური დღეში {{count}}-ჯერ მეტს კითხულობს."
     },
@@ -658,7 +658,7 @@
     "regenerateDone": "ვარიანტები ვებიდან განახლდა",
     "trendingNow": "ახლა პოპულარულია",
     "followStoryA11y": "მიჰყევით: {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "ნახე სხვა კუთხითაც"
   },
   "notificationCenter": {
     "empty": "ყველაფერი წაკითხულია",
@@ -766,13 +766,7 @@
       },
       "moments": {
         "firstFollow": "შესანიშნავია, პირველი ამბავი მიჰყევით!",
-        "firstFact": "შესანიშნავია, პირველი ფაქტი დაამატეთ!",
-        "secondFollow": "შესანიშნავია, მეორე ამბავი მიჰყევით!",
-        "secondFact": "შესანიშნავია, მეორე ფაქტი დაამატეთ!"
-      },
-      "factsIntro": {
-        "line": "იმისთვის, რომ ვიპოვოთ მნიშვნელოვანი ამბები, რომლებსაც ჯერ არ ეძებთ, დავამატოთ რამდენიმე ფაქტი თქვენზე.",
-        "continue": "გაგრძელება"
+        "secondFollow": "შესანიშნავია, მეორე ამბავი მიჰყევით!"
       },
       "recap": {
         "line": "შესანიშნავია! მიჰყევით {{stories}} და დაამატეთ {{facts}}. მეტი ფაქტის დასამატებლად ან მეტი ამბის მისადევნებლად, აპის ნებისმიერ ადგილას შეეხეთ მერას ღილაკს. ახლა გავხადოთ თქვენი გამოცდილება კიდევ უფრო თქვენი.",
@@ -1141,10 +1135,10 @@
     "groupHelp": "დახმარება",
     "groupAccount": "ანგარიში",
     "languageRow": "ენა",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share მერა ნიუზი"
+    "tryFree": "სცადე უფასოდ",
+    "subscribe": "გამოიწერე",
+    "trialEndsOn": "უფასო საცდელი პერიოდი მთავრდება {{date}}-ზე",
+    "shareApp": "გააზიარე მერა ნიუზი"
   },
   "configPanel": {
     "factDeletedTitle": "ფაქტი წაიშალა",
@@ -1161,7 +1155,7 @@
     "adding": "მატება...",
     "generateMoreTopicsFailedTitle": "თემების შექმნა ვერ მოხერხდა",
     "generateMoreTopicsFailedDescription": "ახალი თემების შექმნა ვერ მოხერხდა. სცადეთ თავიდან.",
-    "starterPlan": "მერა ნიუზი ბაზისური",
+    "starterPlan": "უფასო",
     "individualPlan": "მერა ნიუზი ინდივიდუალური",
     "professionalPlan": "მერა ნიუზი პროფესიონალური",
     "retryTopicGeneration": "თავიდან ცდა"
@@ -3448,36 +3442,36 @@
   "sheets": {
     "addAnother": "კიდევ ერთის დამატება",
     "following": "მიჰყვებით: {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "სხვა რამ?"
   },
   "meraAiLock": {
-    "cap0": "You tell მერა about yourself",
-    "cap1": "მერა keeps it on your phone",
-    "cap2": "მერა finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "მერა fetches news using all of it",
-    "cap5": "მერა keeps only what's relevant",
-    "cap6": "მერა gives every article a priority",
-    "cap7": "მერა writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to მერა anytime",
-    "cap11": "You can set up your app just by talking to მერა",
-    "cap12": "You can ask მერა to explain anything you read",
-    "cap13": "You can talk to მერა to follow stories",
-    "cap14": "You can talk to მერა to manage your profile",
-    "cap15": "Just talk to მერა",
-    "capEncrypt": "მერა AI uses end-to-end, zero access encryption",
-    "tryFree": "Try მერა AI free for 30 days",
-    "enable": "Enable მერა AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "შენს შესახებ მერა იგებს",
+    "cap1": "მერა ამას შენს ტელეფონში ინახავს",
+    "cap2": "მერა პოულობს თემებს, რომლებსაც შენთვის თვალყურს ადევნებს",
+    "cap3": "მათ შორის ისეთებსაც, რომლებსაც ჯერ არ მისდევ",
+    "cap4": "მერა ყველა ამ მონაცემით ამოიღებს სიახლეებს",
+    "cap5": "მერა ინახავს მხოლოდ შესაბამისს",
+    "cap6": "მერა ყველა სტატიას პრიორიტეტს ანიჭებს",
+    "cap7": "მერა გწერს, რატომ არის ეს შენთვის მნიშვნელოვანი",
+    "cap8": "შენ კითხულობ იმას, რაც შენზე ყველაზე მეტად მოქმედებს",
+    "cap9": "შენ უკვე ყველაფერს იცნობ, რაც შენზე მოქმედებს",
+    "cap10": "მერა ნებისმიერ დროს გისმენს",
+    "cap11": "მერა შენს აპს საუბრით დააყენებს",
+    "cap12": "მერა აგიხსნის ყველაფერს, რაც წაიკითხე, თუ ჰკითხავ",
+    "cap13": "მერა დაგეხმარება სიუჟეტების თვალყურის დევნაში",
+    "cap14": "მერა დაგეხმარება პროფილის მართვაში",
+    "cap15": "უბრალოდ ისაუბრე, მერა გისმენს",
+    "capEncrypt": "მერა AI იყენებს ბოლომდე დაშიფვრას, წვდომის გარეშე",
+    "tryFree": "სცადე მერა AI უფასოდ 30 დღის განმავლობაში",
+    "enable": "ჩართე მერა AI",
+    "noPayment": "გადახდის მონაცემები არ არის საჭირო. ავტომატურად დაბრუნდება უფასოზე.",
+    "profileKept": "თუ პროფილი დააყენე, ის შენს ტელეფონში დარჩება."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "ამ ანგარიშს ან ტელეფონს უკვე ჰქონდა უფასო საცდელი პერიოდი.",
+    "offline": "კავშირი არ არის. სცადე ხელახლა, როცა ინტერნეტი გექნება.",
+    "failed": "რაღაც შეცდომა მოხდა. სცადე ხელახლა.",
+    "endingTitle": "შენი უფასო საცდელი პერიოდი მალე მთავრდება",
+    "endingBody": "შენი უფასო საცდელი პერიოდი მთავრდება {{date}}-ზე"
   }
 }

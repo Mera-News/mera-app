@@ -77,7 +77,7 @@
     "activatedTitle": "Mae {{plan}} yn weithredol",
     "activatedBody": "Mae eich porthiant personol, dangosfwrdd, straeon dilynol a sgwrs yn barod.",
     "planPromo": "Hyrwyddo",
-    "planStarter": "Mera News Cychwynnol",
+    "planStarter": "Am ddim",
     "planIndividual": "Mera News Unigol",
     "planProfessional": "Mera News Proffesiynol",
     "renewsOn": "Yn adnewyddu ar",
@@ -85,7 +85,7 @@
     "perMonth": "/mis",
     "lifetime": "Gydol oes",
     "customerCenter": "Rheoli / canslo tanysgrifiad",
-    "freePlan": "Mera News Cychwynnol",
+    "freePlan": "Am ddim",
     "active": "Yn weithredol",
     "planPending": "{{plan}} · yn actifadu",
     "analysedForYou": "Wedi'i ddarllen gan Mera",
@@ -267,12 +267,12 @@
       "upgradeTitle_few": "{{formatted}} erthygl nad yw Mera wedi'u darllen",
       "upgradeTitle_many": "{{formatted}} erthygl nad yw Mera wedi'u darllen",
       "upgradeTitle_other": "{{formatted}} erthygl nad yw Mera wedi'u darllen",
-      "upgradeBodyStarter_zero": "Mae Cychwynnol yn darllen {{count}} gwaith yn llai na Unigol bob dydd.",
-      "upgradeBodyStarter_one": "Mae Cychwynnol yn darllen {{count}} gwaith yn llai na Unigol bob dydd.",
-      "upgradeBodyStarter_two": "Mae Cychwynnol yn darllen {{count}} gwaith yn llai na Unigol bob dydd.",
-      "upgradeBodyStarter_few": "Mae Cychwynnol yn darllen {{count}} gwaith yn llai na Unigol bob dydd.",
-      "upgradeBodyStarter_many": "Mae Cychwynnol yn darllen {{count}} gwaith yn llai na Unigol bob dydd.",
-      "upgradeBodyStarter_other": "Mae Cychwynnol yn darllen {{count}} gwaith yn llai na Unigol bob dydd.",
+      "upgradeBodyStarter_zero": "Mae'r cynllun Am ddim yn darllen {{count}} gwaith yn llai na Mera News Unigol bob dydd.",
+      "upgradeBodyStarter_one": "Mae'r cynllun Am ddim yn darllen {{count}} gwaith yn llai na Mera News Unigol bob dydd.",
+      "upgradeBodyStarter_two": "Mae'r cynllun Am ddim yn darllen {{count}} gwaith yn llai na Mera News Unigol bob dydd.",
+      "upgradeBodyStarter_few": "Mae'r cynllun Am ddim yn darllen {{count}} gwaith yn llai na Mera News Unigol bob dydd.",
+      "upgradeBodyStarter_many": "Mae'r cynllun Am ddim yn darllen {{count}} gwaith yn llai na Mera News Unigol bob dydd.",
+      "upgradeBodyStarter_other": "Mae'r cynllun Am ddim yn darllen {{count}} gwaith yn llai na Mera News Unigol bob dydd.",
       "upgradeBodyIndividual_zero": "Mae Professional yn darllen {{count}} gwaith yn fwy bob dydd.",
       "upgradeBodyIndividual_one": "Mae Professional yn darllen {{count}} gwaith yn fwy bob dydd.",
       "upgradeBodyIndividual_two": "Mae Professional yn darllen {{count}} gwaith yn fwy bob dydd.",
@@ -786,7 +786,7 @@
     "regenerateDone": "Dewisiadau wedi'u diweddaru o'r we",
     "trendingNow": "Yn tueddu nawr",
     "followStoryA11y": "Dilyn {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Dilyn ongl arall"
   },
   "notificationCenter": {
     "empty": "Rydych yn gyfoes â phopeth",
@@ -894,13 +894,7 @@
       },
       "moments": {
         "firstFollow": "Gwych, rydych wedi dilyn eich stori gyntaf!",
-        "firstFact": "Gwych, rydych wedi ychwanegu eich ffaith gyntaf!",
-        "secondFollow": "Gwych, rydych wedi dilyn eich ail stori!",
-        "secondFact": "Gwych, rydych wedi ychwanegu eich ail ffaith!"
-      },
-      "factsIntro": {
-        "line": "I ddod o hyd i newyddion pwysig nad ydych yn chwilio amdano eto, gadewch i ni ychwanegu rhai ffeithiau amdanoch chi.",
-        "continue": "Parhau"
+        "secondFollow": "Gwych, rydych wedi dilyn eich ail stori!"
       },
       "recap": {
         "line": "Gwych! Rydych wedi dilyn {{stories}} ac wedi ychwanegu {{facts}}. I ychwanegu mwy o ffeithiau neu ddilyn mwy o straeon, tapiwch y botwm Mera unrhyw le yn yr ap. Nawr gadewch i ni wneud eich profiad hyd yn oed yn fwy eich hun.",
@@ -1293,10 +1287,10 @@
     "groupHelp": "Cymorth",
     "groupAccount": "Cyfrif",
     "languageRow": "Iaith",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Rhowch gynnig arni am ddim",
+    "subscribe": "Tanysgrifio",
+    "trialEndsOn": "Mae'r treial am ddim yn dod i ben ar {{date}}",
+    "shareApp": "Rhannu Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Ffaith wedi'i dileu",
@@ -1313,7 +1307,7 @@
     "adding": "Yn ychwanegu...",
     "generateMoreTopicsFailedTitle": "Methodd creu pynciau",
     "generateMoreTopicsFailedDescription": "Methwyd creu pynciau newydd. Rhowch gynnig arall arni.",
-    "starterPlan": "Mera News Cychwynnol",
+    "starterPlan": "Am ddim",
     "individualPlan": "Mera News Unigol",
     "professionalPlan": "Mera News Proffesiynol",
     "retryTopicGeneration": "Ceisio eto"
@@ -3744,36 +3738,36 @@
   "sheets": {
     "addAnother": "Ychwanegu un arall",
     "following": "Yn dilyn {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Rhywbeth arall?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Rydych yn dweud wrth Mera amdanoch chi'ch hun",
+    "cap1": "Mae Mera yn ei gadw ar eich ffôn",
+    "cap2": "Mae Mera yn dod o hyd i bynciau i'w holrhain i chi",
+    "cap3": "Hyd yn oed y rhai nad ydych yn eu dilyn eto",
+    "cap4": "Mae Mera yn casglu newyddion gan ddefnyddio'r cyfan",
+    "cap5": "Mae Mera yn cadw dim ond yr hyn sy'n berthnasol",
+    "cap6": "Mae Mera yn rhoi blaenoriaeth i bob erthygl",
+    "cap7": "Mae Mera yn ysgrifennu pam mae'n bwysig i chi",
+    "cap8": "Rydych yn darllen yr hyn sy'n effeithio arnoch fwyaf",
+    "cap9": "Rydych yn gyfredol gyda'r hyn sy'n effeithio arnoch",
+    "cap10": "Gallwch siarad â Mera unrhyw bryd",
+    "cap11": "Gallwch sefydlu'ch ap dim ond drwy siarad â Mera",
+    "cap12": "Gallwch ofyn i Mera egluro unrhyw beth a ddarllenwch",
+    "cap13": "Gallwch siarad â Mera i ddilyn straeon",
+    "cap14": "Gallwch siarad â Mera i reoli eich proffil",
+    "cap15": "Siaradwch â Mera yn unig",
+    "capEncrypt": "Mae Mera AI wedi'i amgryptio pen-i-ben, dim mynediad",
+    "tryFree": "Rhowch gynnig ar Mera AI am ddim am 30 diwrnod",
+    "enable": "Galluogi Mera AI",
+    "noPayment": "Dim manylion talu. Bydd yn mynd yn ôl i Am ddim yn awtomatig.",
+    "profileKept": "Os ydych wedi sefydlu proffil, mae'n dal ar eich ffôn."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Mae'r cyfrif neu'r ffôn hwn eisoes wedi cael treial am ddim.",
+    "offline": "Dim cysylltiad. Rhowch gynnig arall arni pan fyddwch yn ôl ar-lein.",
+    "failed": "Aeth rhywbeth o'i le. Rhowch gynnig arall arni.",
+    "endingTitle": "Mae eich treial am ddim yn dod i ben yn fuan",
+    "endingBody": "Mae eich treial am ddim yn dod i ben ar {{date}}"
   }
 }

@@ -198,8 +198,9 @@
       "heldToday": "Mera chưa đọc nội dung này vì Mera đã dùng hết lượt đọc hôm nay. Mera sẽ đọc lại hôm nay lúc {{time}}.",
       "heldTomorrow": "Mera chưa đọc nội dung này vì Mera đã dùng hết lượt đọc hôm nay. Mera sẽ đọc lại vào ngày mai lúc {{time}}.",
       "upgradeTitle_other": "{{formatted}} bài Mera chưa đọc",
-      "upgradeBodyStarter_other": "Gói Cơ bản mỗi ngày đọc ít hơn gói Cá nhân {{count}} lần.",
-      "upgradeBodyIndividual_other": "Gói Chuyên nghiệp đọc nhiều gấp {{count}} lần mỗi ngày."
+      "upgradeBodyStarter_other": "Gói miễn phí đọc ít hơn gói Cá nhân {{count}} lần mỗi ngày.",
+      "upgradeBodyIndividual_other": "Gói Chuyên nghiệp đọc nhiều gấp {{count}} lần mỗi ngày.",
+      "upgradeBodyStarter_one": "Gói miễn phí đọc ít hơn gói Cá nhân {{count}} lần mỗi ngày."
     },
     "show": {
       "title": "Hiển thị",
@@ -399,13 +400,7 @@
       },
       "moments": {
         "firstFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện đầu tiên!",
-        "firstFact": "Tuyệt, bạn đã thêm dữ kiện đầu tiên!",
-        "secondFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện thứ hai!",
-        "secondFact": "Tuyệt vời, bạn đã thêm thông tin thứ hai!"
-      },
-      "factsIntro": {
-        "line": "Để tìm những tin tức quan trọng mà bạn chưa tìm kiếm, hãy thêm vài thông tin về bạn.",
-        "continue": "Tiếp tục"
+        "secondFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện thứ hai!"
       },
       "recap": {
         "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Để thêm thông tin hoặc theo dõi thêm câu chuyện, hãy chạm vào nút Mera ở bất kỳ đâu trong ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",
@@ -697,7 +692,7 @@
     "adding": "Đang thêm...",
     "generateMoreTopicsFailedTitle": "Tạo chủ đề thất bại",
     "generateMoreTopicsFailedDescription": "Không thể tạo chủ đề mới. Vui lòng thử lại.",
-    "starterPlan": "Mera News Cơ bản",
+    "starterPlan": "Miễn phí",
     "individualPlan": "Mera News Cá nhân",
     "professionalPlan": "Mera News Chuyên nghiệp",
     "retryTopicGeneration": "Thử lại"
@@ -989,13 +984,13 @@
     "expiresOn": "Hết hạn vào",
     "lifetime": "Trọn đời",
     "managePlan": "Quản lý gói",
-    "planStarter": "Mera News Cơ bản",
+    "planStarter": "Miễn phí",
     "planIndividual": "Mera News Cá nhân",
     "planProfessional": "Mera News Chuyên nghiệp",
     "planPromo": "Khuyến mãi",
     "renewsOn": "Gia hạn vào",
     "viewPlans": "Xem các gói",
-    "freePlan": "Mera News Cơ bản",
+    "freePlan": "Miễn phí",
     "active": "Đang hoạt động",
     "activatedBody": "Bảng tin cá nhân, bảng điều khiển, những câu chuyện theo dõi và trò chuyện đã sẵn sàng.",
     "activatedTitle": "{{plan}} đã hoạt động",
@@ -1190,7 +1185,7 @@
     "regenerateDone": "Đã cập nhật lựa chọn từ web",
     "trendingNow": "Đang thịnh hành",
     "followStoryA11y": "Theo dõi {{story}}",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Theo dõi góc nhìn khác"
   },
   "notificationCenter": {
     "empty": "Bạn đã xem hết rồi",
@@ -1228,10 +1223,10 @@
     "groupHelp": "Trợ giúp",
     "groupAccount": "Tài khoản",
     "languageRow": "Ngôn ngữ",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Dùng thử miễn phí",
+    "subscribe": "Đăng ký",
+    "trialEndsOn": "Bản dùng thử miễn phí kết thúc vào {{date}}",
+    "shareApp": "Chia sẻ Mera News"
   },
   "personaAudit": {
     "title": "Thay đổi đối với hồ sơ của bạn",
@@ -3427,36 +3422,36 @@
   "sheets": {
     "addAnother": "Thêm cái khác",
     "following": "Đang theo dõi {{story}}",
-    "somethingElse": "Something else?"
+    "somethingElse": "Điều gì khác?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Bạn kể cho Mera về bản thân",
+    "cap1": "Mera giữ thông tin trên điện thoại của bạn",
+    "cap2": "Mera tìm chủ đề để theo dõi cho bạn",
+    "cap3": "Cả những chủ đề bạn chưa theo dõi",
+    "cap4": "Mera lấy tin tức dựa trên tất cả thông tin đó",
+    "cap5": "Mera chỉ giữ lại những gì liên quan",
+    "cap6": "Mera sắp xếp ưu tiên cho từng bài viết",
+    "cap7": "Mera giải thích vì sao tin này quan trọng với bạn",
+    "cap8": "Bạn đọc những tin ảnh hưởng nhiều nhất đến bạn",
+    "cap9": "Bạn đã nắm hết những tin ảnh hưởng đến mình",
+    "cap10": "Bạn có thể trò chuyện với Mera bất cứ lúc nào",
+    "cap11": "Chỉ cần nói chuyện với Mera để thiết lập ứng dụng",
+    "cap12": "Bạn có thể nhờ Mera giải thích bất cứ nội dung nào",
+    "cap13": "Bạn có thể nói với Mera để theo dõi tin tức",
+    "cap14": "Bạn có thể nói với Mera để quản lý hồ sơ",
+    "cap15": "Chỉ cần trò chuyện với Mera",
+    "capEncrypt": "Mera AI dùng mã hóa đầu cuối, không ai truy cập được",
+    "tryFree": "Dùng thử Mera AI miễn phí 30 ngày",
+    "enable": "Bật Mera AI",
+    "noPayment": "Không cần thông tin thanh toán. Tự động quay lại gói Miễn phí.",
+    "profileKept": "Nếu bạn đã thiết lập hồ sơ, hồ sơ vẫn nằm trên điện thoại của bạn."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Tài khoản hoặc điện thoại này đã dùng thử miễn phí rồi.",
+    "offline": "Không có kết nối. Hãy thử lại khi có mạng.",
+    "failed": "Đã có lỗi xảy ra. Hãy thử lại.",
+    "endingTitle": "Bản dùng thử miễn phí sắp kết thúc",
+    "endingBody": "Bản dùng thử miễn phí của bạn kết thúc vào {{date}}"
   }
 }

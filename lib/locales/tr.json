@@ -199,8 +199,8 @@
       "heldTomorrow": "Mera bunu henüz okumadı, çünkü bugünkü okumasını kullandı. Mera yarın {{time}} saatinde yeniden okur.",
       "upgradeTitle_one": "Mera'nın okumadığı {{formatted}} makale",
       "upgradeTitle_other": "Mera'nın okumadığı {{formatted}} makale",
-      "upgradeBodyStarter_one": "Temel her gün Bireysel'den {{count}} kat daha az okur.",
-      "upgradeBodyStarter_other": "Temel her gün Bireysel'den {{count}} kat daha az okur.",
+      "upgradeBodyStarter_one": "Ücretsiz plan, her gün Mera News Bireysel plandan {{count}} kat daha az okur.",
+      "upgradeBodyStarter_other": "Ücretsiz plan, her gün Mera News Bireysel plandan {{count}} kat daha az okur.",
       "upgradeBodyIndividual_one": "Profesyonel her gün {{count}} kat daha fazla okur.",
       "upgradeBodyIndividual_other": "Profesyonel her gün {{count}} kat daha fazla okur."
     },
@@ -413,13 +413,7 @@
       },
       "moments": {
         "firstFollow": "Harika, ilk haberini takip ettin!",
-        "firstFact": "Harika, ilk bilgini ekledin!",
-        "secondFollow": "Harika, ikinci haberini takip ettin!",
-        "secondFact": "Harika, ikinci bilgini ekledin!"
-      },
-      "factsIntro": {
-        "line": "Henüz aramadığın etkili haberleri bulmak için hakkında birkaç bilgi ekleyelim.",
-        "continue": "Devam et"
+        "secondFollow": "Harika, ikinci haberini takip ettin!"
       },
       "recap": {
         "line": "Harika! {{stories}} takip ettin ve {{facts}} ekledin. Daha fazla bilgi eklemek ya da daha fazla haber takip etmek için uygulamanın herhangi bir yerinde Mera düğmesine dokun. Şimdi deneyimini daha da sana ait hale getirelim.",
@@ -713,7 +707,7 @@
     "adding": "Ekleniyor...",
     "generateMoreTopicsFailedTitle": "Konu oluşturma başarısız oldu",
     "generateMoreTopicsFailedDescription": "Yeni konular oluşturulamadı. Lütfen tekrar deneyin.",
-    "starterPlan": "Mera News Temel",
+    "starterPlan": "Ücretsiz",
     "individualPlan": "Mera News Bireysel",
     "professionalPlan": "Mera News Profesyonel",
     "retryTopicGeneration": "Tekrar Dene"
@@ -1005,13 +999,13 @@
     "expiresOn": "Bitiş tarihi",
     "lifetime": "Ömür boyu",
     "managePlan": "Planı yönet",
-    "planStarter": "Mera News Temel",
+    "planStarter": "Ücretsiz",
     "planIndividual": "Mera News Bireysel",
     "planProfessional": "Mera News Profesyonel",
     "planPromo": "Promo",
     "renewsOn": "Yenilenme tarihi",
     "viewPlans": "Planları görüntüle",
-    "freePlan": "Mera News Temel",
+    "freePlan": "Ücretsiz",
     "active": "Aktif",
     "activatedBody": "Kişiselleştirilmiş akışınız, paneliniz, takip ettiğiniz haberler ve sohbet hazır.",
     "activatedTitle": "{{plan}} aktif",
@@ -1209,7 +1203,7 @@
     "regenerateDone": "Seçenekler web'den güncellendi",
     "trendingNow": "Şu an gündemde",
     "followStoryA11y": "{{story}} haberini takip et",
-    "followAnotherAngle": "Follow another angle"
+    "followAnotherAngle": "Farklı bir açıdan takip et"
   },
   "notificationCenter": {
     "empty": "Her şeyi okudun",
@@ -1247,10 +1241,10 @@
     "groupHelp": "Yardım",
     "groupAccount": "Hesap",
     "languageRow": "Dil",
-    "tryFree": "Try free",
-    "subscribe": "Subscribe",
-    "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "tryFree": "Ücretsiz dene",
+    "subscribe": "Abone ol",
+    "trialEndsOn": "Ücretsiz deneme {{date}} tarihinde bitiyor",
+    "shareApp": "Mera News uygulamasını paylaş"
   },
   "personaAudit": {
     "title": "Profilinizdeki değişiklikler",
@@ -3453,36 +3447,36 @@
   "sheets": {
     "addAnother": "Bir tane daha ekle",
     "following": "{{story}} takip ediliyor",
-    "somethingElse": "Something else?"
+    "somethingElse": "Başka bir şey mi?"
   },
   "meraAiLock": {
-    "cap0": "You tell Mera about yourself",
-    "cap1": "Mera keeps it on your phone",
-    "cap2": "Mera finds topics to track for you",
-    "cap3": "Even ones you don't follow yet",
-    "cap4": "Mera fetches news using all of it",
-    "cap5": "Mera keeps only what's relevant",
-    "cap6": "Mera gives every article a priority",
-    "cap7": "Mera writes why it matters to you",
-    "cap8": "You read what impacts you most",
-    "cap9": "You're all caught up with what impacts you",
-    "cap10": "You can talk to Mera anytime",
-    "cap11": "You can set up your app just by talking to Mera",
-    "cap12": "You can ask Mera to explain anything you read",
-    "cap13": "You can talk to Mera to follow stories",
-    "cap14": "You can talk to Mera to manage your profile",
-    "cap15": "Just talk to Mera",
-    "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
-    "tryFree": "Try Mera AI free for 30 days",
-    "enable": "Enable Mera AI",
-    "noPayment": "No payment details. Goes back to Free on its own.",
-    "profileKept": "If you've set up a profile, it's still on your phone."
+    "cap0": "Kendini Mera ile tanıtırsın",
+    "cap1": "Mera bunu telefonunda tutar",
+    "cap2": "Mera senin için takip edilecek konular bulur",
+    "cap3": "Henüz takip etmediklerin bile",
+    "cap4": "Mera haberleri hepsini kullanarak getirir",
+    "cap5": "Mera yalnızca ilgili olanları tutar",
+    "cap6": "Mera her habere bir öncelik verir",
+    "cap7": "Mera neden önemli olduğunu sana yazar",
+    "cap8": "Seni en çok etkileyeni okursun",
+    "cap9": "Seni etkileyen her şeyden haberdar olursun",
+    "cap10": "İstediğin zaman Mera ile konuşabilirsin",
+    "cap11": "Mera ile konuşarak uygulamanı kurabilirsin",
+    "cap12": "Okuduğun her şeyin açıklamasını Mera ile isteyebilirsin",
+    "cap13": "Haberleri takip etmek için Mera ile konuşabilirsin",
+    "cap14": "Profilini yönetmek için Mera ile konuşabilirsin",
+    "cap15": "Sadece Mera ile konuş",
+    "capEncrypt": "Mera AI uçtan uca, sıfır erişimli şifreleme kullanır",
+    "tryFree": "Mera AI'ı 30 gün ücretsiz dene",
+    "enable": "Mera AI'ı etkinleştir",
+    "noPayment": "Ödeme bilgisi yok. Kendiliğinden Ücretsiz plana döner.",
+    "profileKept": "Bir profil oluşturduysan o hâlâ telefonunda."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
-    "offline": "No connection. Try again when you're back online.",
-    "failed": "Something went wrong. Try again.",
-    "endingTitle": "Your free trial ends soon",
-    "endingBody": "Your free trial ends on {{date}}"
+    "used": "Bu hesap veya telefon daha önce ücretsiz deneme kullanmış.",
+    "offline": "Bağlantı yok. Çevrim içi olunca tekrar dene.",
+    "failed": "Bir şeyler ters gitti. Tekrar dene.",
+    "endingTitle": "Ücretsiz denemen yakında bitiyor",
+    "endingBody": "Ücretsiz denemen {{date}} tarihinde bitiyor"
   }
 }
