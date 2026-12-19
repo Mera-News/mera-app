@@ -76,14 +76,18 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
           testID="onboarding-mastheads-loading"
         />
       ) : (
-        <>
-          {!searchOpen && country && items.length > 0 ? (
-            <Text style={[styles.heading, { color: colors.ink3 }, dir.text]}>
-              {t('onboarding.v2.sources.fewFrom', { country })}
-            </Text>
-          ) : null}
-          <SourcesList query={searchOpen ? typed : ''} items={items} host="onboarding" />
-        </>
+        <SourcesList
+          query={searchOpen ? typed : ''}
+          items={items}
+          host="onboarding"
+          heading={
+            !searchOpen && country && items.length > 0 ? (
+              <Text style={[styles.heading, { color: colors.ink3 }, dir.text]}>
+                {t('onboarding.v2.sources.fewFrom', { country })}
+              </Text>
+            ) : null
+          }
+        />
       )}
       <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>
         {t(searchOpen ? 'onboarding.v2.sources.cantFind' : 'onboarding.v2.sources.searchAll')}
@@ -94,6 +98,6 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
 
 const styles = StyleSheet.create({
   root: { gap: 18 },
-  heading: { fontSize: 13, lineHeight: 19, fontWeight: '600' },
+  heading: { fontSize: 13, lineHeight: 19, fontWeight: '600', paddingBottom: 6 },
   faint: { fontSize: 14, lineHeight: 21 },
 });

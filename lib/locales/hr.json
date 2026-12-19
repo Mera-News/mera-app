@@ -769,7 +769,7 @@
         "pickA11y": "Dodaj {{name}} među svoje izvore",
         "unpickA11y": "Ukloni {{name}} iz svojih izvora",
         "placeholder": "izvor",
-        "fewFrom": "Nekoliko iz {{country}}",
+        "fewFrom": "{{country}}: nekoliko publikacija",
         "searchAll": "Upiši ime za pretragu svih izvora koje Mera News čita."
       },
       "notify": {

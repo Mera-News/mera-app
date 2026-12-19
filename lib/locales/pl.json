@@ -436,7 +436,7 @@
         "pickA11y": "Dodaj {{name}} do swoich źródeł",
         "unpickA11y": "Usuń {{name}} ze swoich źródeł",
         "placeholder": "wydawca",
-        "fewFrom": "Kilka z {{country}}",
+        "fewFrom": "{{country}}: kilka publikacji",
         "searchAll": "Wpisz nazwę, aby wyszukać wszystkie wydawnictwa, które czyta Mera News."
       },
       "notify": {

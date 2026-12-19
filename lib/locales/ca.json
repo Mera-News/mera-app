@@ -769,7 +769,7 @@
         "pickA11y": "Afegeix {{name}} a les teves fonts",
         "unpickA11y": "Treu {{name}} de les teves fonts",
         "placeholder": "una publicació",
-        "fewFrom": "Algunes de {{country}}",
+        "fewFrom": "{{country}}: algunes publicacions",
         "searchAll": "Escriu un nom per cercar entre totes les publicacions que llegeix Mera News."
       },
       "notify": {

@@ -73,11 +73,14 @@ export default function SourcesList({
     query,
     items,
     host,
+    heading,
     draft,
 }: {
     readonly query: string;
     readonly items: readonly SourceItem[];
     readonly host: SourcesHost;
+    /** Shown between the pinned rows and the host's own rows (onboarding: "A few from ..."), so a starred hit from elsewhere never sits under it. */
+    readonly heading?: React.ReactNode;
     /** Host 'explore' only. */
     readonly draft?: ExploreSourcesDraft;
 }) {
@@ -187,17 +190,25 @@ export default function SourcesList({
     if (!query.trim()) {
         return (
             <View testID={settings ? 'sources-list' : 'onboarding-mastheads'}>
-                {(settings ? items : [...pinned, ...items.filter((i) => !pinnedKeys.has(i.key))]).map((item) => {
-                    if (item.kind === 'publisher') return publisherRow(item, item.testID, settings);
-                    const name = localizedCountryName(item.alpha3, appLanguage);
+                {(settings ? items : [...pinned, ...items.filter((i) => !pinnedKeys.has(i.key))]).map((item, index) => {
+                    const row =
+                        item.kind === 'publisher' ? (
+                            publisherRow(item, item.testID, settings)
+                        ) : (
+                            <SourceRow
+                                key={item.key}
+                                {...prefs.storedCountryRow(item)}
+                                rawName={localizedCountryName(item.alpha3, appLanguage)}
+                                onPress={settings ? () => openCountry(item.alpha3) : undefined}
+                                testID={item.testID}
+                            />
+                        );
+                    if (settings || index !== pinned.length || !heading) return row;
                     return (
-                        <SourceRow
-                            key={item.key}
-                            {...prefs.storedCountryRow(item)}
-                            rawName={name}
-                            onPress={settings ? () => openCountry(item.alpha3) : undefined}
-                            testID={item.testID}
-                        />
+                        <React.Fragment key={item.key}>
+                            {heading}
+                            {row}
+                        </React.Fragment>
                     );
                 })}
                 {help}
