@@ -19,8 +19,10 @@ import { listBackups, runBackup } from '@/lib/backup/backup-service';
 import {
   clearBackupKey,
   ensureBackupKey,
+  getBackupKey,
   getRecoveryCode,
   isBackupConfigured,
+  isRecoveryCodeConfirmed,
   markRecoveryCodeConfirmed,
 } from '@/lib/backup/key-store';
 import { googleDriveProvider, isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
@@ -72,7 +74,8 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
   const [pickedProvider, setPickedProvider] = useState<BackupProviderId | null>(null);
   const [pickedCadence, setPickedCadence] = useState<Exclude<BackupCadence, 'off'>>('daily');
   const [busy, setBusy] = useState<string | null>(null);
-  const [icloudReady, setIcloudReady] = useState(false);
+  /** null while the check (with its cold-launch retries) is still running. */
+  const [icloudReady, setIcloudReady] = useState<boolean | null>(null);
   const [driveReady, setDriveReady] = useState(false);
   const [bgAvailable, setBgAvailable] = useState(true);
   const [showCode, setShowCode] = useState(false);
@@ -147,6 +150,21 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
 
   const reachProvider = useReachProvider(driveReady, setDriveReady);
 
+  // ── restore (the one path, shared with Welcome back) ─────────────────────
+  const {
+    rstep,
+    setRstep,
+    rsource,
+    setRsource,
+    found,
+    setFound,
+    typedCode,
+    setTypedCode,
+    restored,
+    lookForBackup,
+    restore,
+  } = useRestoreFlow({ reachProvider, setBusy, fail });
+
   // ── backup actions ────────────────────────────────────────────────────────
   // No key yet: the place is picked and looked in first (confirmProvider).
   const turnOn = useCallback(() => {
@@ -185,8 +203,14 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
   }, [fail, refresh, rereadSettings]);
 
   const onSwitch = (on: boolean) => {
-    if (busy) return;
-    if (on) turnOn();
+    if (busy || rstep === 'restoring') return;
+    if (on) {
+      // Setup and an open restore never show side by side.
+      setRstep('idle');
+      setFound(null);
+      setTypedCode('');
+      turnOn();
+    }
     else if (state === 'on') void turnOff();
     else {
       // Setup not finished: nothing runs yet, so off is just leaving it.
@@ -204,7 +228,8 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     }
   }, [fail]);
 
-  /** Setup past the place: the key (idempotent, so a key already here is kept), then the code step. */
+  /** Setup past the place: the key (idempotent, so a key already here is kept), then the code step,
+   *  skipped when the reader already holds this key's code (a restore adopted it). */
   const startNewBackup = useCallback(
     async (id: BackupProviderId) => {
       setCode(await ensureBackupKey());
@@ -212,10 +237,21 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
       await setBackupProviderId(id);
       setExisting(null);
       rereadSettings();
-      setStep('code');
+      setStep((await isRecoveryCodeConfirmed()) ? 'when' : 'code');
     },
     [rereadSettings],
   );
+
+  const confirmStartNew = useCallback(async (source: BackupProviderId) => {
+    const place = tRef.current(source === 'icloud' ? 'backup.icloud' : 'backup.drive');
+    return showDialog({
+      title: tRef.current('backup.startNewConfirmTitle'),
+      body: tRef.current('backup.startNewConfirm', { provider: place }),
+      confirmLabel: tRef.current('backup.startNewAction'),
+      cancelLabel: tRef.current('common.cancel'),
+      destructive: true,
+    });
+  }, []);
 
   const confirmProvider = useCallback(async () => {
     const id = pickedProvider;
@@ -224,16 +260,23 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
       setBusy(id);
       const cloud = await reachProvider(id);
       if (!cloud) return; // reported (or cancelled)
+      const paths = await listBackups(cloud); // newest first
       if (state === 'on') {
+        // Runs to the new place prune it to the newest three, so backups already there go.
+        // shortcut: asks even when they are this key's own (a switch back), until a header-only key check exists.
+        if (id !== settings.providerId && paths.length > 0 && !(await confirmStartNew(id))) return;
         await setBackupProviderId(id);
         setEditing(null);
         refresh();
         return;
       }
+      // A confirmed key on the phone is one the reader holds: after a restore it is the key of
+      // the backup just restored, so new backups stay readable with it.
+      // shortcut: trusts that key for any place, until a header-only key check exists.
+      const heldKey = (await getBackupKey()) !== null && (await isRecoveryCodeConfirmed());
       // A new key would leave backups already there unopenable, and the prune
       // (newest three kept) deletes them: the reader decides first.
-      const paths = await listBackups(cloud); // newest first
-      if (paths.length > 0) {
+      if (paths.length > 0 && !heldKey) {
         setExisting({ source: id, path: paths[0], at: createdAtFromRemoteFilename(paths[0]) });
         return;
       }
@@ -243,30 +286,26 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     } finally {
       setBusy(null);
     }
-  }, [pickedProvider, reachProvider, state, fail, refresh, startNewBackup]);
+  }, [pickedProvider, reachProvider, state, settings.providerId, fail, refresh, startNewBackup, confirmStartNew]);
 
+  const confirming = useRef(false);
   /** "Start a new backup" over existing ones: only after an explicit, destructive confirm. */
   const confirmNewBackup = useCallback(async () => {
     const target = existing;
-    if (!target) return;
-    const place = tRef.current(target.source === 'icloud' ? 'backup.icloud' : 'backup.drive');
-    const ok = await showDialog({
-      title: tRef.current('backup.startNewConfirmTitle'),
-      body: tRef.current('backup.startNewConfirm', { provider: place }),
-      confirmLabel: tRef.current('backup.startNewAction'),
-      cancelLabel: tRef.current('common.cancel'),
-      destructive: true,
-    });
-    if (!ok) return;
+    if (!target || confirming.current) return;
+    // A ref, not busy: a second tap lands before the first render, and two confirms could mint two keys.
+    confirming.current = true;
     try {
+      if (!(await confirmStartNew(target.source))) return;
       setBusy('new');
       await startNewBackup(target.source);
     } catch (err) {
       fail(err, 'begin-setup');
     } finally {
+      confirming.current = false;
       setBusy(null);
     }
-  }, [existing, startNewBackup, fail]);
+  }, [existing, startNewBackup, confirmStartNew, fail]);
 
   const finishCadence = useCallback(async () => {
     try {
@@ -331,20 +370,6 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     }
   }, [code]);
 
-  // ── restore (the one path, shared with Welcome back) ─────────────────────
-  const {
-    rstep,
-    setRstep,
-    rsource,
-    setRsource,
-    found,
-    setFound,
-    typedCode,
-    setTypedCode,
-    restored,
-    lookForBackup,
-    restore,
-  } = useRestoreFlow({ reachProvider, setBusy, fail });
 
   /** "Restore it": leave setup (nothing was written) for the restore steps, at the code. */
   const restoreExisting = useCallback(() => {
@@ -370,6 +395,7 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     state,
     step,
     existing,
+    setExisting,
     confirmNewBackup,
     restoreExisting,
     editing,

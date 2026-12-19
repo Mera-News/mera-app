@@ -11,9 +11,10 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import React from 'react';
 import BackupSection from '@/components/custom/backup/BackupSection';
 import * as appRestart from '@/lib/app-restart';
-import { backupProviderId, resetBackupSettingsMirror } from '@/lib/backup/backup-settings';
+import { backupProviderId, resetBackupSettingsMirror, setBackupCadence, setBackupProviderId } from '@/lib/backup/backup-settings';
 import { listBackups, runRestore } from '@/lib/backup/backup-service';
-import { clearBackupKey, ensureBackupKey, getRecoveryCode } from '@/lib/backup/key-store';
+import { clearBackupKey, ensureBackupKey, getRecoveryCode, markRecoveryCodeConfirmed } from '@/lib/backup/key-store';
+import { googleDriveProvider, isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
 import { icloudProvider } from '@/lib/backup/providers/icloud';
 import { showDialog } from '@/lib/dialog';
 import { initI18nEn } from '@/test/helpers';
@@ -37,7 +38,7 @@ jest.mock('@/lib/backup/providers/icloud', () => ({
 }));
 jest.mock('@/lib/backup/providers/google-drive', () => ({
     googleDriveProvider: { id: 'google-drive', isAvailable: jest.fn(async () => false) },
-    isGoogleDriveConfigured: () => false,
+    isGoogleDriveConfigured: jest.fn(() => false),
     connectGoogleDrive: jest.fn(),
 }));
 jest.mock('@/lib/dialog', () => ({ showDialog: jest.fn(async () => true) }));
@@ -56,6 +57,8 @@ beforeEach(async () => {
     jest.mocked(icloudProvider.isAvailable).mockResolvedValue(true);
     jest.mocked(showDialog).mockResolvedValue(true);
     jest.mocked(runRestore).mockResolvedValue({ rowsRestored: 3 } as never);
+    jest.mocked(isGoogleDriveConfigured).mockReturnValue(false);
+    jest.mocked(googleDriveProvider.isAvailable).mockResolvedValue(false);
     spies.push(jest.spyOn(appRestart, 'restartIsAvailable').mockReturnValue(false));
     spies.push(jest.spyOn(appRestart, 'restartWouldReload').mockReturnValue(false));
     await clearBackupKey();
@@ -174,5 +177,111 @@ describe('Backup setup: B2, existing backups come first', () => {
     it('restore stays reachable while backup is off', async () => {
         await render(<BackupSection />);
         expect(await screen.findByTestId('restore-start')).toBeTruthy();
+    });
+});
+
+describe('Backup setup: review fixes', () => {
+    const backupOnInIcloud = async () => {
+        jest.mocked(isGoogleDriveConfigured).mockReturnValue(true);
+        jest.mocked(googleDriveProvider.isAvailable).mockResolvedValue(true);
+        await ensureBackupKey();
+        await markRecoveryCodeConfirmed();
+        await setBackupProviderId('icloud');
+        await setBackupCadence('daily');
+        await render(<BackupSection />);
+        await screen.findByTestId('backup-status');
+    };
+    const changePlaceToDrive = async () => {
+        await press('backup-steps-where-action');
+        await press('backup-pick-drive');
+        await press('backup-where-continue');
+    };
+
+    it('changing the place while on, to one holding backups, asks first: cancelled, the place stays', async () => {
+        await backupOnInIcloud();
+        jest.mocked(listBackups).mockResolvedValue([BACKUP]);
+        jest.mocked(showDialog).mockResolvedValue(false);
+        await changePlaceToDrive();
+        expect(showDialog).toHaveBeenCalledWith(expect.objectContaining({ destructive: true }));
+        expect(backupProviderId()).toBe('icloud');
+    });
+
+    it('changing the place while on, to an empty one, saves with no question', async () => {
+        await backupOnInIcloud();
+        await changePlaceToDrive();
+        expect(showDialog).not.toHaveBeenCalled();
+        expect(backupProviderId()).toBe('google-drive');
+    });
+
+    it('after a restore, turning backup on in the same place skips the found step and the code step', async () => {
+        jest.mocked(listBackups).mockResolvedValue([BACKUP]);
+        await ensureBackupKey();
+        const code = (await getRecoveryCode()) as string;
+        await clearBackupKey();
+        await render(<BackupSection />);
+        await press('restore-start');
+        await press('restore-pick-icloud');
+        await press('restore-where-continue');
+        await act(async () => {
+            fireEvent.changeText(await screen.findByTestId('restore-code-input'), code);
+        });
+        await press('restore-run');
+        await waitFor(() => expect(runRestore).toHaveBeenCalled());
+        await waitFor(() => expect(screen.queryByTestId('restore-card')).toBeNull());
+
+        jest.mocked(showDialog).mockClear(); // the restore's own Replace confirm
+        await act(async () => {
+            fireEvent(screen.getByTestId('backup-switch'), 'valueChange', true);
+        });
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+
+        expect(screen.queryByTestId('backup-found')).toBeNull();
+        expect(showDialog).not.toHaveBeenCalled();
+        expect(await screen.findByTestId('backup-finish')).toBeTruthy();
+        expect(await getRecoveryCode()).toBe(code);
+        expect(backupProviderId()).toBe('icloud');
+    });
+
+    it('the found step has a way back to the places', async () => {
+        jest.mocked(listBackups).mockResolvedValue([BACKUP]);
+        await turnOn();
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+        await press('backup-found-other');
+        expect(screen.queryByTestId('backup-found')).toBeNull();
+        expect(screen.getByTestId('backup-pick-icloud')).toBeTruthy();
+    });
+
+    it('turning backup on closes an open restore card, so the two never show side by side', async () => {
+        await render(<BackupSection />);
+        await press('restore-start');
+        expect(screen.getByTestId('restore-card')).toBeTruthy();
+        await act(async () => {
+            fireEvent(screen.getByTestId('backup-switch'), 'valueChange', true);
+        });
+        expect(screen.queryByTestId('restore-card')).toBeNull();
+        expect(screen.getByTestId('backup-steps')).toBeTruthy();
+    });
+
+    it('a second tap on Start a new backup while its confirm is up asks nothing more', async () => {
+        jest.mocked(listBackups).mockResolvedValue([BACKUP]);
+        let answer: (ok: boolean) => void = () => {};
+        jest.mocked(showDialog).mockImplementation(() => new Promise((r) => (answer = r)));
+        await turnOn();
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+        await press('backup-found-new');
+        await press('backup-found-new');
+        expect(showDialog).toHaveBeenCalledTimes(1);
+        await act(async () => answer(false));
+    });
+
+    it('while iCloud is still being checked it is not shown as unavailable', async () => {
+        jest.mocked(icloudProvider.isAvailable).mockImplementation(() => new Promise(() => {}));
+        await turnOn();
+        const icloud = await screen.findByTestId('backup-pick-icloud');
+        expect(icloud.props.accessibilityState?.disabled).toBeFalsy();
+        expect(screen.queryByText('Sign in to iCloud on this device to use this')).toBeNull();
     });
 });

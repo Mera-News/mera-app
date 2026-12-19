@@ -1121,7 +1121,8 @@
     "startNew": "Start a new backup",
     "startNewConfirmTitle": "Start a new backup?",
     "startNewConfirm": "New backups replace the ones already in {{provider}}, and you won't be able to restore those. You can't undo this.",
-    "startNewAction": "Start new"
+    "startNewAction": "Start new",
+    "chooseAnotherPlace": "Choose another place"
   },
   "preferences": {
     "notifications": "Notifications",

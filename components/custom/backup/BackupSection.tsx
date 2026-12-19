@@ -102,6 +102,7 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
     state,
     step,
     existing,
+    setExisting,
     confirmNewBackup,
     restoreExisting,
     editing,
@@ -232,10 +233,11 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
         ? choice(
             forRestore ? 'restore-pick-icloud' : 'backup-pick-icloud',
             t('backup.icloud'),
-            !icloudReady ? t('backup.icloudUnavailable') : forRestore ? t('backup.restoreSourceIcloud') : t('backup.icloudReady'),
+            // null: still checking, so not called unavailable; Continue proves it either way.
+            icloudReady === false ? t('backup.icloudUnavailable') : forRestore ? t('backup.restoreSourceIcloud') : t('backup.icloudReady'),
             selected === 'icloud',
             () => onPick('icloud'),
-            !icloudReady,
+            icloudReady === false,
           )
         : null}
       {isGoogleDriveConfigured()
@@ -285,6 +287,16 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
             </Text>
             {primary(t('backup.restoreIt'), restoreExisting, busy !== null, 'backup-found-restore')}
             {secondary(t('backup.startNew'), () => void confirmNewBackup(), busy !== null, 'backup-found-new', busy === 'new')}
+            <Pressable
+              testID="backup-found-other"
+              onPress={() => setExisting(null)}
+              disabled={busy !== null}
+              accessibilityRole="button"
+              accessibilityLabel={t('backup.chooseAnotherPlace')}
+              style={styles.link}
+            >
+              <Text style={{ color: colors.ink2, fontSize: 15 }}>{t('backup.chooseAnotherPlace')}</Text>
+            </Pressable>
           </View>
         ) : (
           <View style={{ gap: 10 }}>
@@ -483,7 +495,7 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
           testID="backup-switch-row"
           title={t('backup.title')}
           trailing={
-            busy === 'setup' || busy === 'off' ? (
+            busy === 'off' ? (
               <Spinner size="small" />
             ) : (
               <Switch testID="backup-switch" value={switchOn} onToggle={onSwitch} size="md" />

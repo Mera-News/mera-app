@@ -34,6 +34,8 @@ jest.mock('@/lib/backup/key-store', () => ({
     getRecoveryCode: jest.fn(),
     adoptRecoveryCode: jest.fn(),
     markRecoveryCodeConfirmed: jest.fn(),
+    getBackupKey: jest.fn(async () => null),
+    isRecoveryCodeConfirmed: jest.fn(async () => false),
 }));
 jest.mock('@/lib/backup/providers/icloud', () => ({
     icloudProvider: { isAvailable: async () => true },
