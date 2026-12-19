@@ -833,7 +833,7 @@
         "pickA11y": "Cuir {{name}} le do fhoinsí",
         "unpickA11y": "Bain {{name}} de do fhoinsí",
         "placeholder": "foilseachán",
-        "fewFrom": "Cúpla ceann ó {{country}}",
+        "fewFrom": "Cúpla foilseachán, {{country}}",
         "searchAll": "Scríobh ainm chun cuardach a dhéanamh ar gach foilseachán a léann Mera News."
       },
       "notify": {

@@ -737,7 +737,7 @@
         "pickA11y": "Ongeza {{name}} kwenye vyanzo vyako",
         "unpickA11y": "Ondoa {{name}} kwenye vyanzo vyako",
         "placeholder": "chapisho",
-        "fewFrom": "Chache kutoka {{country}}",
+        "fewFrom": "Machache kutoka {{country}}",
         "searchAll": "Andika jina ili utafute kila chapisho ambalo Mera News linasoma."
       },
       "notify": {

@@ -801,7 +801,7 @@
         "pickA11y": "Přidat {{name}} mezi své zdroje",
         "unpickA11y": "Odebrat {{name}} ze svých zdrojů",
         "placeholder": "zdroj",
-        "fewFrom": "Několik zdrojů: {{country}}",
+        "fewFrom": "Několik médií, {{country}}",
         "searchAll": "Napište název a vyhledejte mezi všemi médii, která Mera News čte."
       },
       "notify": {

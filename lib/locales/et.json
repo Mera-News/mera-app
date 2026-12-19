@@ -737,7 +737,7 @@
         "pickA11y": "Lisa {{name}} oma allikate hulka",
         "unpickA11y": "Eemalda {{name}} oma allikate hulgast",
         "placeholder": "väljaanne",
-        "fewFrom": "Mõned riigist {{country}}",
+        "fewFrom": "Mõned väljaanded, {{country}}",
         "searchAll": "Otsi nime järgi, et leida kõik väljaanded, mida Mera News loeb."
       },
       "notify": {

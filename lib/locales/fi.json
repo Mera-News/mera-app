@@ -737,7 +737,7 @@
         "pickA11y": "Lisää {{name}} lähteisiisi",
         "unpickA11y": "Poista {{name}} lähteistäsi",
         "placeholder": "julkaisu",
-        "fewFrom": "Muutama maasta {{country}}",
+        "fewFrom": "Muutamia julkaisuja, {{country}}",
         "searchAll": "Kirjoita nimi hakeaksesi kaikista julkaisuista, joita Mera News lukee."
       },
       "notify": {

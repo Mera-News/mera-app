@@ -369,7 +369,7 @@
         "pickA11y": "{{name}}을(를) 소스에 추가",
         "unpickA11y": "{{name}}을(를) 소스에서 삭제",
         "placeholder": "매체",
-        "fewFrom": "{{country}}의 몇몇 매체",
+        "fewFrom": "{{country}} 매체 몇 곳",
         "searchAll": "이름을 입력하면 메라 뉴스가 읽는 모든 매체를 검색할 수 있어요."
       },
       "notify": {

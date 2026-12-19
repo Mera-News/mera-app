@@ -369,7 +369,7 @@
         "pickA11y": "將 {{name}} 加入你的來源",
         "unpickA11y": "將 {{name}} 從你的來源移除",
         "placeholder": "一家媒體",
-        "fewFrom": "來自{{country}}的幾家",
+        "fewFrom": "來自{{country}}的部分媒體",
         "searchAll": "輸入名稱，搜尋梅拉新聞閱讀的所有媒體。"
       },
       "notify": {

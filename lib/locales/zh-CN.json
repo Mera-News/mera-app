@@ -369,7 +369,7 @@
         "pickA11y": "将{{name}}添加到你的来源",
         "unpickA11y": "将{{name}}从你的来源中移除",
         "placeholder": "某家媒体",
-        "fewFrom": "来自{{country}}的几家",
+        "fewFrom": "来自{{country}}的几家媒体",
         "searchAll": "输入名称，搜索梅拉新闻所有的信息来源。"
       },
       "notify": {

@@ -865,7 +865,7 @@
         "pickA11y": "Ychwanegu {{name}} at eich ffynonellau",
         "unpickA11y": "Tynnu {{name}} o'ch ffynonellau",
         "placeholder": "cyhoeddiad",
-        "fewFrom": "Ychydig o {{country}}",
+        "fewFrom": "Ychydig o gyhoeddiadau, {{country}}",
         "searchAll": "Teipiwch enw i chwilio ym mhob cyhoeddiad mae Mera News yn ei ddarllen."
       },
       "notify": {

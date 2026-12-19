@@ -384,7 +384,7 @@
         "pickA11y": "{{name}} toevoegen aan je bronnen",
         "unpickA11y": "{{name}} verwijderen uit je bronnen",
         "placeholder": "een publicatie",
-        "fewFrom": "Een paar uit {{country}}",
+        "fewFrom": "Enkele uit {{country}}",
         "searchAll": "Typ een naam om te zoeken in elke publicatie die Mera News leest."
       },
       "notify": {

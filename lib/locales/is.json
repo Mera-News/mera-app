@@ -737,7 +737,7 @@
         "pickA11y": "Bæta {{name}} við heimildir þínar",
         "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum",
         "placeholder": "miðill",
-        "fewFrom": "Nokkrir frá {{country}}",
+        "fewFrom": "Nokkrir fjölmiðlar, {{country}}",
         "searchAll": "Sláðu inn nafn til að leita í öllum miðlum sem Mera News les."
       },
       "notify": {
