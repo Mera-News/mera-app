@@ -42,7 +42,7 @@ export async function readStoryKeepFor(id: string): Promise<StoryKeepFor> {
 }
 
 /** The followed story a follow answered 'already' for, by its search text, or by the article's story for a follow
- *  made from an article; null when none is active. Its name is the one the Stories list shows first. */
+ *  made from an article; null when none is active. Its name is the title the Stories list and the story page show. */
 export async function findAlreadyFollowed(
     searchText: string,
     subject?: { articleId: string; stableClusterId?: string | null },
@@ -52,7 +52,7 @@ export async function findAlreadyFollowed(
         // The article follow's own duplicate check (trackStoryWithProposal), so the same story is found.
         (subject ? await findActiveTrackedId({ articleId: subject.articleId, stableClusterId: subject.stableClusterId ?? null, searchText }) : null);
     const row = id ? await getTrackedStoryById(id) : null;
-    return row ? { id: row.id, name: row.fallbackTitle || row.topicText || row.llmHeadline || '' } : null;
+    return row ? { id: row.id, name: row.llmHeadline ?? row.topicText ?? row.fallbackTitle ?? '' } : null;
 }
 
 export interface StoredFollow {

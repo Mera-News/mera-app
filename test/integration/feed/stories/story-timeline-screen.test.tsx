@@ -4,6 +4,7 @@
 // the RN Modal spec and the safe-area insets, as in the zoom suite.
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
+import KeepArticlesChoice from '@/components/custom/sheets/KeepArticlesChoice';
 import StoryTimelineScreen from '@/components/custom/tracked-stories/StoryTimelineScreen';
 import {
   applyUpdates,
@@ -119,4 +120,19 @@ it('renders a gap row with both dates beside the cards', async () => {
   expect(await screen.findByText(text)).toBeTruthy();
   expect(screen.getByTestId('story-timeline-card-recent')).toBeTruthy();
   expect(screen.getByTestId('story-timeline-card-old')).toBeTruthy();
+});
+
+it('the choice follows a new value from its host after a tap (a change made on the paired server)', async () => {
+  const story = await trackStory({ stableClusterId: null, articleId: '', title: 'Harbour bridge', originSurface: 'chat', topicText: 'harbour bridge repairs', keepFor: 'always' });
+  const checked = (v: string) => screen.getByTestId(`k-control-${v}`).props.accessibilityState?.checked;
+  const view = await render(<KeepArticlesChoice storyId={story.id} value="always" testID="k" />);
+  await fireEvent.press(await screen.findByTestId('k-control-1w'));
+  await waitFor(() => expect(checked('1w')).toBe(true));
+  await view.rerender(<KeepArticlesChoice storyId={story.id} value="1w" testID="k" />);
+
+  // the host reloaded after the setting went back to Always elsewhere
+  await view.rerender(<KeepArticlesChoice storyId={story.id} value="always" testID="k" />);
+
+  await waitFor(() => expect(checked('always')).toBe(true));
+  expect(checked('1w')).toBe(false);
 });

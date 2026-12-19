@@ -497,7 +497,14 @@ describe('A follow that matches a story already followed', () => {
 
     it('Follow a story: no second follow, the message points to the story', async () => {
         await signInFixtureAccount();
-        const { id } = await trackStory({ articleId: 'bhopal-1', title: 'Bhopal', topicText: 'Strike at Rotterdam port', originSurface: 'for_you' });
+        // All three names differ: the message names the story as the Stories list and its page do.
+        const { id } = await trackStory({
+            articleId: 'bhopal-1',
+            title: 'Article headline',
+            topicText: 'Strike at Rotterdam port',
+            llmHeadline: 'Bhopal',
+            originSurface: 'for_you',
+        });
         mockFollow.mockResolvedValueOnce('already' as never);
         await render(tree());
         await openSheet(openFollowSheet);
@@ -524,7 +531,8 @@ describe('A follow that matches a story already followed', () => {
         mockFollow.mockResolvedValueOnce('already' as never);
         await render(tree());
         await act(async () => openFollowTrendingSheet('ECB rate decision'));
-        await expectAlready('sheet-follow-trending', id, 'ECB rates');
+        // no headline: the topic, never the article's title
+        await expectAlready('sheet-follow-trending', id, 'ECB rate decision');
     });
 
     it('Follow this story, from an article: the story that already holds the article', async () => {

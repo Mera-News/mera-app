@@ -44,9 +44,15 @@ export default function KeepArticlesChoice({
     const { t } = useTranslation();
     const colors = useColors();
     const [id, setId] = useState<string | null>(storyId ?? null);
-    // What this control last read or wrote wins over the host's `value`, which seeds it.
+    // The host's `value` wins when it gives one (it re-reads the story after every sync); what this control
+    // read or wrote stands in until the host's value catches up.
     const [stored, setStored] = useState<StoryKeepFor | null>(null);
     const [pending, setPending] = useState<StoryKeepFor | null>(null);
+    const [hostValue, setHostValue] = useState(value);
+    if (hostValue !== value) {
+        setHostValue(value);
+        setStored(null);
+    }
     const shown = pending ?? stored ?? value ?? null;
 
     useEffect(() => {
