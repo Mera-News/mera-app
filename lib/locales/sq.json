@@ -737,7 +737,7 @@
         "pickA11y": "Shto {{name}} te burimet e tua",
         "unpickA11y": "Hiq {{name}} nga burimet e tua",
         "placeholder": "një publikim",
-        "fewFrom": "{{country}}: disa botime",
+        "fewFrom": "Disa botime, {{country}}",
         "searchAll": "Shkruaj një emër për të kërkuar në çdo publikim që Mera News lexon."
       },
       "notify": {

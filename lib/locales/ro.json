@@ -769,7 +769,7 @@
         "pickA11y": "Adaugă {{name}} la sursele tale",
         "unpickA11y": "Elimină {{name}} din sursele tale",
         "placeholder": "o publicație",
-        "fewFrom": "{{country}}: câteva publicații",
+        "fewFrom": "Câteva publicații, {{country}}",
         "searchAll": "Scrie un nume ca să cauți în toate publicațiile pe care le citește Mera News."
       },
       "notify": {

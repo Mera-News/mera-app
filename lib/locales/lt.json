@@ -801,7 +801,7 @@
         "pickA11y": "Pridėti {{name}} prie šaltinių",
         "unpickA11y": "Pašalinti {{name}} iš šaltinių",
         "placeholder": "leidinys",
-        "fewFrom": "{{country}}: keletas leidinių",
+        "fewFrom": "Keletas leidinių, {{country}}",
         "searchAll": "Įveskite pavadinimą, kad ieškotumėte tarp visų leidinių, kuriuos skaito Mera News."
       },
       "notify": {
