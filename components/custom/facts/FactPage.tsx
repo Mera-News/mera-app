@@ -19,6 +19,7 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Pressable } from '@/components/ui/pressable';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { StepSlider } from '@/components/ui/step-slider';
+import { Switch } from '@/components/ui/switch';
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import { Text } from '@/components/ui/text';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
@@ -37,6 +38,7 @@ import Animated from 'react-native-reanimated';
 import { appearIn } from '@/components/ui/appear/presets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRestartHold } from '@/lib/app-restart';
+import { isFactTopicsAuto, setFactTopicsAuto } from '@/lib/database/services/fact-service';
 import { filterStories, type Story, type StoryFilter } from './fact-page-model';
 import AddTopicModal from './AddTopicModal';
 import { FactPlacesRow } from './FactPlacesRow';
@@ -211,6 +213,21 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                         accessibilityLabel={t('facts.page.feedLevel')}
                     />
                 </View>
+                {fact ? (
+                    <Row
+                        testID="fact-topics-auto-row"
+                        title={t('facts.page.topicsAuto')}
+                        trailing={
+                            <Switch
+                                testID="fact-topics-auto"
+                                value={isFactTopicsAuto(fact)}
+                                onToggle={(on: boolean) => void setFactTopicsAuto(fact.id, on)}
+                                size="md"
+                                accessibilityLabel={t('facts.page.topicsAuto')}
+                            />
+                        }
+                    />
+                ) : null}
             </Group>
             <SegmentedControl
                 testID="fact-tabs"

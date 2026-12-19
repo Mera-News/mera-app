@@ -13,6 +13,7 @@ const mockRelease = jest.fn();
 const mockRetry = jest.fn();
 const mockTap = jest.fn();
 const mockSetLevel = jest.fn();
+const mockSetAuto = jest.fn();
 jest.mock('@/lib/chat-session/fact-removal', () => ({ removeFactFromTap: (...a: unknown[]) => mockTap(...a) }));
 let mockAutoDelete = true;
 let mockFact: Record<string, unknown> | null = null;
@@ -28,6 +29,7 @@ jest.mock('@/lib/database/services/fact-service', () => ({
     ...jest.requireActual('@/lib/database/services/fact-service'),
     observeFact: () => require('rxjs').of(mockFact),
     setFactFeedLevel: (...a: unknown[]) => mockSetLevel(...a),
+    setFactTopicsAuto: (...a: unknown[]) => mockSetAuto(...a),
 }));
 jest.mock('@/lib/database/services/topic-service', () => ({
     ...jest.requireActual('@/lib/database/services/topic-service'),
@@ -186,5 +188,23 @@ describe('a fact waiting on the reader', () => {
         expect(view.queryByTestId('fact-suggest-more')).toBeNull();
         await act(async () => { fireEvent.press(button); });
         expect(mockTap).toHaveBeenCalledWith('f1', '30 year old male');
+    });
+});
+
+describe('Mera manages topics', () => {
+    it('is on when the fact says nothing, and turning it off writes the switch for that fact', async () => {
+        const view = await open();
+        expect(view.getByText('Mera manages topics')).toBeTruthy();
+        expect(view.getByTestId('fact-topics-auto').props.value).toBe(true);
+        await act(async () => { fireEvent(view.getByTestId('fact-topics-auto'), 'valueChange', false); });
+        expect(mockSetAuto).toHaveBeenCalledWith('f1', false);
+    });
+
+    it('shows off for a fact the reader manages, and turning it on writes on', async () => {
+        mockFact = { ...mockFact, metadata: { topics_auto: false } };
+        const view = await open();
+        expect(view.getByTestId('fact-topics-auto').props.value).toBe(false);
+        await act(async () => { fireEvent(view.getByTestId('fact-topics-auto'), 'valueChange', true); });
+        expect(mockSetAuto).toHaveBeenCalledWith('f1', true);
     });
 });
