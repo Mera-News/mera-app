@@ -92,8 +92,9 @@ interface PageStripProps {
   readonly onSelect: (id: PageId) => void;
   /** World: the search button, at the top row's end. */
   readonly onSearch?: () => void;
-  /** `scroll` only: the top row's title (the open page's). */
-  readonly title?: string;
+  /** `scroll` only: the top row's title (the open page's). A node (Explore's
+   *  sort menu) sits in the same slot and must style itself. */
+  readonly title?: React.ReactNode;
   /** Default `scroll`. */
   readonly variant?: 'segmented' | 'scroll' | 'title';
   /** `segmented`: the track spans the row (Library). */
@@ -394,7 +395,7 @@ const PageStrip: React.FC<PageStripProps> = ({
     return (
       <View pointerEvents="box-none" testID="page-strip">
         <View style={styles.row} pointerEvents="box-none">
-          {title ? (
+          {typeof title === 'string' && title ? (
             <Text
               numberOfLines={1}
               // The tracks' label style (15.5pt, chrome text-scale tier).
@@ -405,6 +406,8 @@ const PageStrip: React.FC<PageStripProps> = ({
             >
               {title}
             </Text>
+          ) : title ? (
+            <View style={styles.titleSlot}>{title}</View>
           ) : null}
           <View style={styles.spacer} />
           {onSearch ? <SearchButton onPress={onSearch} /> : null}
@@ -493,6 +496,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     flexShrink: 1,
   },
+  titleSlot: { marginStart: ROW_START - HEADER_SIDE_PAD, marginEnd: 8, flexShrink: 1 },
   // A one-page tab's heading: on the pages' side inset, set with its leading
   // (28/38, over the 1.35x floor), inside the fixed row.
   heading: {

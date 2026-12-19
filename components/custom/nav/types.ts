@@ -74,7 +74,7 @@ export interface TabPagesProps {
   /** Explore: the header's top row title, per open page (a publication page
    *  shows its name). A one-page tab (Stories, Settings): the heading drawn in
    *  place of a track. */
-  readonly title?: string | ((activeId: PageId) => string);
+  readonly title?: string | ((activeId: PageId) => React.ReactNode);
   /** Segmented tabs: the track spans the header (Library). */
   readonly fullWidth?: boolean;
   readonly testID?: string;

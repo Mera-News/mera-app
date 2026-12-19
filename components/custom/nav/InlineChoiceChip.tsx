@@ -108,6 +108,9 @@ export interface InlineChoiceChipProps<T extends string | number> {
   /** An option's colour: the pill's label and edge for the chosen value, and
    *  each main row's label. Undefined keeps the default ink. */
   readonly inkOf?: (option: T) => string | undefined;
+  /** `title`: no pill, the label in the header title's type (Explore's sort,
+   *  owner: the sort lives in the page title). Default `pill`. */
+  readonly look?: 'pill' | 'title';
 }
 
 /** A floating menu's surface: the same fill as every modal and bottom
@@ -149,6 +152,7 @@ export default function InlineChoiceChip<T extends string | number>({
   onOpenChange,
   glyphOf,
   inkOf,
+  look = 'pill',
 }: InlineChoiceChipProps<T>) {
   const colors = useColors();
   const liteMode = useDisplayPrefsStore((s) => s.liteMode);
@@ -325,7 +329,9 @@ export default function InlineChoiceChip<T extends string | number>({
                     ? { backgroundColor: colors.surface, borderColor: colors.line }
                     : null,
                 ]
-              : [styles.pill, { backgroundColor: colors.surface, borderColor: inkOf?.(value) ?? colors.line }]
+              : look === 'title'
+                ? styles.titlePill
+                : [styles.pill, { backgroundColor: colors.surface, borderColor: inkOf?.(value) ?? colors.line }]
           }
         >
           {iconOf ? (
@@ -336,7 +342,10 @@ export default function InlineChoiceChip<T extends string | number>({
               <Text
                 numberOfLines={1}
                 maxFontSizeMultiplier={1}
-                style={[styles.label, { color: inkOf?.(value) ?? colors.ink, fontWeight: '600' }]}
+                style={[
+                  look === 'title' ? styles.titleLabel : styles.label,
+                  { color: inkOf?.(value) ?? colors.ink, fontWeight: look === 'title' ? '700' : '600' },
+                ]}
               >
                 {labelOf(value)}
               </Text>
@@ -344,7 +353,7 @@ export default function InlineChoiceChip<T extends string | number>({
           )}
           <MaterialIcons
             name={anchor ? 'expand-less' : 'expand-more'}
-            size={iconOf ? ICON_CARET : 16}
+            size={iconOf ? ICON_CARET : look === 'title' ? 20 : 16}
             color={colors.muted}
           />
         </View>
@@ -437,6 +446,9 @@ const styles = StyleSheet.create({
     paddingLeft: 12,
     paddingRight: 8,
   },
+  // PageStrip's title type (15.5/21, bold), on the row with no edge.
+  titleLabel: { fontSize: 15.5, lineHeight: 21, flexShrink: 1 },
+  titlePill: { height: PILL, flexDirection: 'row', alignItems: 'center', gap: 2 },
   // The material brings no shadow of its own (BottomSheet adds one too).
   panel: {
     position: 'absolute',

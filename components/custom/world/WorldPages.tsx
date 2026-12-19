@@ -38,12 +38,11 @@ const DEFAULT_WINDOW: ExploreWindowHours = 24;
  * publication, in the reader's order (`useExplorePages`). A World or country
  * page is a `ScopeArticleList` (server-paginated top headlines, nothing scored
  * or stored), always the last 24 hours; a publication page is its latest news
- * (`PublicationArticleList`). The title reads "Headlines" on World and country
- * pages, the publication's name on its page.
+ * (`PublicationArticleList`).
  *
- * Country and publication lists lead with a Latest / Headlines chip; World has
- * none. The pick is per page and session state only (publication pages start on
- * Latest, country pages on Headlines). A country's Latest is newest first
+ * The title is the Top headlines / Latest menu (owner): one choice for every
+ * page, held in memory only, so a relaunch opens on Top headlines. World has no
+ * Latest, so its title stays plain text. A country's Latest is newest first
  * (`CountryLatestList`), without the topic pick or the reader's Places; a server
  * that ignores the order latches country pages back to Headlines.
  *
@@ -74,19 +73,15 @@ export function WorldPages() {
     const [pageFacets, setPageFacets] = useState<Readonly<Record<string, readonly CanonicalTopicFacet[]>>>({});
     const [activeId, setActiveId] = useState<string | null>(null);
     const [latched, setLatched] = useState(false);
-    // Latest / Headlines per page: session state only, never stored.
-    const [sorts, setSorts] = useState<Readonly<Record<string, ExploreSort>>>({});
+    // Top headlines / Latest for every page at once: in memory only, never stored.
+    const [chosenSort, setChosenSort] = useState<ExploreSort>('headlines');
     const [countryLatestOff, setCountryLatestOff] = useState(false);
     const latchCountryLatest = useCallback(() => setCountryLatestOff(true), []);
-    const sortOf = useCallback(
-        (p: ExplorePage | undefined): ExploreSort =>
-            p?.kind === 'publication' ? (sorts[p.id] ?? 'latest') : p?.kind === 'country' && !countryLatestOff ? (sorts[p.id] ?? 'headlines') : 'headlines',
-        [sorts, countryLatestOff],
+    const hasLatest = useCallback(
+        (p: ExplorePage | undefined) => p?.kind === 'publication' || (p?.kind === 'country' && !countryLatestOff && !!p.world.scope.countryCodeAlpha3),
+        [countryLatestOff],
     );
-    const sortChip = useCallback(
-        (p: ExplorePage) => <PageSortChip value={sortOf(p)} onChange={(next) => setSorts((prev) => ({ ...prev, [p.id]: next }))} />,
-        [sortOf],
-    );
+    const sortOf = useCallback((p: ExplorePage | undefined): ExploreSort => (hasLatest(p) ? chosenSort : 'headlines'), [hasLatest, chosenSort]);
     useEffect(() => {
         let live = true;
         ArticleService.getCanonicalTopics().then(
@@ -179,9 +174,9 @@ export function WorldPages() {
     const title = useCallback(
         (id: PageId) => {
             const page = pages.find((p) => p.id === id);
-            return page?.kind === 'publication' ? pageLabel(page) : t('sources.topHeadlines');
+            return hasLatest(page) ? <PageSortChip value={chosenSort} onChange={setChosenSort} /> : t('sources.topHeadlines');
         },
-        [pages, pageLabel, t],
+        [pages, hasLatest, chosenSort, t],
     );
 
     const openSearch = useCallback(() => router.push('/logged-in/search'), []);
@@ -214,7 +209,6 @@ export function WorldPages() {
                         publisherId={page.pub.publisherId}
                         sourceNames={page.pub.sourceNames}
                         order={sort === 'latest' ? 'NEWEST' : 'TOP_HEADLINES'}
-                        leading={sortChip(page)}
                         onActive={markActive}
                         active={active}
                         headerHeight={header.headerHeight}
@@ -228,7 +222,6 @@ export function WorldPages() {
                     <CountryLatestList
                         key={`latest:${page.world.scope.countryCodeAlpha3}:${language}`}
                         alpha3={page.world.scope.countryCodeAlpha3}
-                        leading={sortChip(page)}
                         onActive={markActive}
                         onOrderIgnored={latchCountryLatest}
                         active={active}
@@ -250,7 +243,6 @@ export function WorldPages() {
                     language={language}
                     countries={countries}
                     pickLabel={pickName}
-                    leading={page.kind === 'country' && !countryLatestOff ? sortChip(page) : undefined}
                     onFacets={reportFacets(pageId)}
                     scope={page.world.scope}
                     windowHours={DEFAULT_WINDOW}
@@ -264,7 +256,7 @@ export function WorldPages() {
                 />
             );
         },
-        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, sortChip, latchCountryLatest, countryLatestOff],
+        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, latchCountryLatest],
     );
 
     const activeFacets = activeId ? pageFacets[activeId] : undefined;
