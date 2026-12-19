@@ -1,10 +1,13 @@
 import { useRestartHold } from '@/lib/app-restart';
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Keyboard, Modal, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import type { ScrollViewProps } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import type { LegacyPanGesture } from 'react-native-gesture-handler';
 import Animated, {
     ReduceMotion,
     runOnJS,
+    useAnimatedScrollHandler,
     useAnimatedStyle,
     useReducedMotion,
     useSharedValue,
@@ -18,6 +21,7 @@ import { hapticLight } from '@/lib/haptics';
 import { EASE, MOTION, SPRING } from '@/lib/motion';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
+import { notifyScrollTick } from '@/lib/visibility-tick';
 
 export interface BottomSheetProps {
     /** Showing. Set false (from `onClose`) to slide it away. */
@@ -44,8 +48,8 @@ export interface BottomSheetProps {
      *  and its content shrinks instead (lifting a full-height sheet pushes its top off screen), so a
      *  flex body and a pinned footer end above the keyboard. */
     avoidKeyboard?: boolean;
-    /** Draw a grab bar in the top strip and dismiss by dragging that strip only: a sheet whose body
-     *  scrolls would otherwise be pulled down by a drag inside its content. */
+    /** Draw a grab bar in the top strip and dismiss by dragging that strip. A body that scrolls uses
+     *  `BottomSheetScrollView`, which also pulls the sheet down once its content is at the top. */
     dragHandleOnly?: boolean;
 }
 
@@ -78,6 +82,44 @@ const DISMISS_VELOCITY = 800;
 const KEEP_FADE = ReduceMotion?.Never;
 /** If the Modal never reports onShow, rise anyway this long after layout. */
 const PRESENT_FALLBACK_MS = 150;
+
+interface BodyScroll {
+    pan: LegacyPanGesture;
+    native: ReturnType<typeof Gesture.Native>;
+    scrollY: { get(): number; set(v: number): void };
+}
+const BodyScrollContext = createContext<BodyScroll | null>(null);
+
+/**
+ * The scrolling body of a `dragHandleOnly` sheet. A pull down from the content's top moves the sheet
+ * (and dismisses it past the distance or velocity); scrolled down, the same pull scrolls the content.
+ * `bounces` is off so the pull at the top is never taken by the rubber band.
+ * shortcut: no scroll lock while the sheet is pulled, so moving back up can scroll at the same time; lock it if a device shows that.
+ */
+export function BottomSheetScrollView({ onContentSizeChange, ...props }: ScrollViewProps) {
+    const body = useContext(BodyScrollContext);
+    const scrollY = body?.scrollY;
+    const onScroll = useAnimatedScrollHandler({
+        onScroll: (e) => {
+            scrollY?.set(e.contentOffset.y);
+            runOnJS(notifyScrollTick)();
+        },
+    });
+    const scroll = (
+        <Animated.ScrollView
+            {...props}
+            bounces={false}
+            overScrollMode="never"
+            scrollEventThrottle={16}
+            onScroll={onScroll}
+            onContentSizeChange={(w, h) => {
+                notifyScrollTick();
+                onContentSizeChange?.(w, h);
+            }}
+        />
+    );
+    return body ? <GestureDetector gesture={Gesture.Simultaneous(body.pan, body.native)}>{scroll}</GestureDetector> : scroll;
+}
 
 /**
  * The ONE bottom sheet (FinalMotion "Sheets"): an RN Modal over the tab bar,
@@ -211,6 +253,37 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
             drag.set(withSpring(0, SPRING.settle));
         });
 
+    // A pull on the scrolling body: the sheet only starts to move once the content is at its top, measured from there.
+    const scrollY = useSharedValue(0);
+    const anchor = useSharedValue(0);
+    const bodyNative = Gesture.Native();
+    const bodyPan = Gesture.Pan()
+        .withTestId('bottom-sheet-body-pan')
+        .enabled(open)
+        .activeOffsetY(10)
+        .failOffsetX([-20, 20])
+        .simultaneousWithExternalGesture(bodyNative)
+        .onStart(() => {
+            anchor.set(0);
+        })
+        .onUpdate((e) => {
+            if (scrollY.get() > 0) {
+                anchor.set(e.translationY);
+                return;
+            }
+            drag.set(Math.max(0, e.translationY - anchor.get()));
+        })
+        .onEnd((e) => {
+            const d = drag.get();
+            // `d > 0`: a flick while scrolled down must scroll, not close.
+            if (d > DISMISS_DISTANCE || (d > 0 && e.velocityY > DISMISS_VELOCITY)) {
+                runOnJS(onClose)();
+                return;
+            }
+            drag.set(withSpring(0, SPRING.settle));
+        });
+    const bodyScroll = { pan: bodyPan, native: bodyNative, scrollY };
+
     const scrimStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
     // A full-height sheet never rises with the keyboard: its content shrinks by this spacer instead.
     const shrinks = !!fullHeight;
@@ -255,7 +328,7 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
                         { paddingTop: dragHandleOnly ? 0 : CONTENT_TOP, paddingBottom: bottomInset + CONTENT_BOTTOM },
                     ]}
                 >
-                    {children}
+                    <BodyScrollContext.Provider value={bodyScroll}>{children}</BodyScrollContext.Provider>
                     {shrinks && avoidKeyboard ? <Animated.View style={spacerStyle} testID={testID ? `${testID}-keyboard-spacer` : undefined} /> : null}
                 </View>
             </View>

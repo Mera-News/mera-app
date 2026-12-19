@@ -1,16 +1,15 @@
 // The app's sheet (owner): it opens just under the status bar, its content scrolls in its own area and
-// stays above the keyboard, and its buttons sit in a pinned footer. Swipe down from the grab strip, the
-// scrim or Back close it. `short` is the one exception (a question with two buttons): it sits at the
+// stays above the keyboard, and its buttons sit in a pinned footer. Swipe down from the grab strip or the
+// top of the content, the scrim or Back close it. `short` is the one exception (a question with two buttons): it sits at the
 // bottom at its natural height. The Add a fact, Follow a story and Explore setup sheets build on it.
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
-import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { chatCardStyles } from '@/components/custom/floating-chat/card-style';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import { BottomSheet } from '@/components/ui/bottom-sheet';
+import { BottomSheet, BottomSheetScrollView } from '@/components/ui/bottom-sheet';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
-import { notifyScrollTick } from '@/lib/visibility-tick';
 
 const SIDE = 20;
 
@@ -35,18 +34,15 @@ export default function TallSheet({ visible, onClose, onClosed, footer, short, t
                 // A short sheet's content already has the kit's 20pt sides.
                 <View>{children}</View>
             ) : (
-                <ScrollView
+                <BottomSheetScrollView
                     style={styles.body}
                     contentContainerStyle={styles.bodyContent}
                     keyboardShouldPersistTaps="handled"
-                    // Translated lines (the examples, rows) translate only once they report as seen.
-                    onScroll={notifyScrollTick}
-                    onContentSizeChange={notifyScrollTick}
-                    scrollEventThrottle={100}
+                    // Scroll ticks (translated lines translate once seen) come from BottomSheetScrollView.
                     testID={`${testID}-body`}
                 >
                     {children}
-                </ScrollView>
+                </BottomSheetScrollView>
             )}
             {footer ? <View style={[styles.footer, short && styles.footerShort]}>{footer}</View> : null}
         </BottomSheet>

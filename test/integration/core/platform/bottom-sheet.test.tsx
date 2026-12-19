@@ -5,8 +5,10 @@
  */
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
-import { render, screen } from '@testing-library/react-native';
-import { BottomSheet } from '@/components/ui/bottom-sheet';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { State } from 'react-native-gesture-handler';
+import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { BottomSheet, BottomSheetScrollView } from '@/components/ui/bottom-sheet';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -19,7 +21,10 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 });
 jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
-    return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true };
+    return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true,
+        // The stock mock's scroll handler is a no-op: run the worklet on the event so scrollY moves.
+        useAnimatedScrollHandler: (h: { onScroll: (e: unknown) => void }) => (e: { nativeEvent: unknown }) => h.onScroll(e.nativeEvent),
+    };
 });
 // The sheet pads for the WINDOW's bottom inset (initialWindowMetrics), not the mounting screen's.
 jest.mock('react-native-safe-area-context', () => ({
@@ -69,4 +74,40 @@ it('a full-height sheet gives its content the full width', async () => {
     await sheet(true);
     expect(styleOf('s-content').paddingHorizontal).toBeUndefined();
     expect(styleOf('s-content').paddingBottom).toBe(42);
+});
+
+describe('pulling the scrolling body', () => {
+    async function scrolling() {
+        const onClose = jest.fn();
+        await render(
+            <BottomSheet open onClose={onClose} testID="s" fullHeight dragHandleOnly>
+                <BottomSheetScrollView testID="body">
+                    <Text>Body</Text>
+                </BottomSheetScrollView>
+            </BottomSheet>,
+        );
+        return onClose;
+    }
+    const pull = (translationY: number, velocityY = 0) =>
+        act(() =>
+            fireGestureHandler(getByGestureTestId('bottom-sheet-body-pan'), [
+                { state: State.BEGAN, translationY: 0 },
+                { state: State.ACTIVE, translationY: 0 },
+                { state: State.ACTIVE, translationY },
+                { state: State.END, translationY, velocityY },
+            ]),
+        );
+
+    it('dismisses on a pull down from the top of the content', async () => {
+        const onClose = await scrolling();
+        await pull(150);
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not dismiss while the content is scrolled down, even on a flick', async () => {
+        const onClose = await scrolling();
+        await fireEvent.scroll(screen.getByTestId('body'), { nativeEvent: { contentOffset: { y: 200 } } });
+        await pull(150, 1500);
+        expect(onClose).not.toHaveBeenCalled();
+    });
 });
