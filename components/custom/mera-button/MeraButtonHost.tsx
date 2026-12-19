@@ -74,6 +74,7 @@ import {
   type MeraCorner,
 } from './corner';
 import MeraButton from './MeraButton';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { buttonContextFor, lastKnown, meraButtonFrame, meraButtonVisible, OVERLAY_PROPS, routeKindFor } from './host-rules';
 import { pageKeyFor } from './mera-pages';
 
@@ -205,6 +206,7 @@ const Placed: React.FC<PlacedProps> = ({ surface, page, frame, context, rideKeyb
 
 const MeraButtonHost: React.FC = () => {
   const route = routeKindFor(useSegments());
+  const meraAi = useMeraAi();
   const onTab = route === 'tab';
   const arrangeOpen = useArrangeOpen();
   const chatOpen = useFloatingChatShown();
@@ -247,7 +249,7 @@ const MeraButtonHost: React.FC = () => {
   // The chat opens out of the button and closes back into it with its own morph, so under the
   // chat the button is unmounted and it returns at rest; every other hide and return fades.
   if (chatOpen) return null;
-  const visible = meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp });
+  const visible = meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp, meraAi });
   // A story timeline speaks for Stories; Search and the article pages carry
   // no page of their own: the generic set.
   const page: MeraPageKey = (onTab ? pageKeyFor(surface) : route === 'story' ? 'stories' : null) ?? 'settings';

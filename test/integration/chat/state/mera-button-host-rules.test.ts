@@ -34,7 +34,13 @@ describe('routeKindFor', () => {
 });
 
 describe('meraButtonVisible', () => {
-  const shown = { route: 'tab' as const, hydrated: true, chatOpen: false, arrangeOpen: false, keyboardUp: false };
+  const shown = { route: 'tab' as const, hydrated: true, chatOpen: false, arrangeOpen: false, keyboardUp: false, meraAi: 'on' as const };
+
+  it('shows only while Mera AI is on: Free and the unsettled launch show no button', () => {
+    expect(meraButtonVisible({ ...shown, meraAi: 'off' })).toBe(false);
+    expect(meraButtonVisible({ ...shown, meraAi: 'unknown' })).toBe(false);
+    expect(meraButtonVisible({ ...shown, meraAi: 'on' })).toBe(true);
+  });
 
   it('shows on every allowed route with nothing in the way', () => {
     for (const route of ['tab', 'article', 'search', 'story'] as const) {

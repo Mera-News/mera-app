@@ -10,17 +10,21 @@ import {
 import { buttonContextFor, meraButtonVisible, routeKindFor } from '@/components/custom/mera-button/host-rules';
 import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
 import { useFloatingChatShown, useFloatingChatStore } from '@/lib/stores/floating-chat-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { resetMeraAi, useMeraAi } from '@/lib/subscription/use-mera-ai';
 
 /** What MeraButtonHost computes: the route from the segments, the two store reads, the rules. */
 function useShown(segments: string[], extra: { arrangeOpen?: boolean; keyboardUp?: boolean } = {}): boolean {
   const hydrated = useMeraCornerStore((s) => s.hydrated);
   const chatOpen = useFloatingChatShown();
+  const meraAi = useMeraAi();
   return meraButtonVisible({
     route: routeKindFor(segments),
     hydrated,
     chatOpen,
     arrangeOpen: extra.arrangeOpen ?? false,
     keyboardUp: extra.keyboardUp ?? false,
+    meraAi,
   });
 }
 
@@ -29,6 +33,9 @@ const TAB = ['logged-in', 'app_container', 'feed'];
 beforeEach(() => {
   resetMeraButtonCorner();
   useFloatingChatStore.getState().reset();
+  useSubscriptionStore.getState().reset();
+  resetMeraAi();
+  useSubscriptionStore.setState({ serverTier: 'individual' });
 });
 
 describe('useFloatingChatShown', () => {
@@ -47,6 +54,22 @@ describe('useFloatingChatShown', () => {
 
     await act(() => useFloatingChatStore.getState().setChatShown(false));
     expect(result.current).toBe(false);
+  });
+});
+
+describe('Free (Mera AI off)', () => {
+  it('shows no button, stays hidden while unsettled, and appears when the trial starts, with no relaunch', async () => {
+    await hydrateMeraButtonCorner();
+    useSubscriptionStore.getState().reset();
+    resetMeraAi();
+    const { result } = await renderHook(() => useShown(TAB));
+    expect(result.current).toBe(false); // unknown: nothing answered yet, no flash in
+
+    await act(async () => useSubscriptionStore.setState({ serverTier: 'none' }));
+    expect(result.current).toBe(false); // Free
+
+    await act(async () => useSubscriptionStore.setState({ serverTier: 'individual' }));
+    expect(result.current).toBe(true); // trial started
   });
 });
 
