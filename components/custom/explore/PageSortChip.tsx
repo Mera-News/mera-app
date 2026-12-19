@@ -13,8 +13,8 @@ export default function PageSortChip({ value, onChange }: { readonly value: Expl
     const { t } = useTranslation();
     const labelOf = useCallback((o: ExploreSort) => (o === 'latest' ? t('publicationPage.latest') : t('sources.topHeadlines')), [t]);
     return (
-        <View style={{ alignItems: 'flex-start' }}>
-            <InlineChoiceChip options={OPTIONS} value={value} labelOf={labelOf} a11yLabelOf={labelOf} onChange={onChange} menuAlign="leading" rowRole="radio" testID="explore-sort" />
+        <View style={{ alignItems: 'flex-end' }}>
+            <InlineChoiceChip options={OPTIONS} value={value} labelOf={labelOf} a11yLabelOf={labelOf} onChange={onChange} menuAlign="trailing" rowRole="radio" testID="explore-sort" />
         </View>
     );
 }
