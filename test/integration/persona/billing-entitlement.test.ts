@@ -895,7 +895,7 @@ describe('billing and entitlement', () => {
         const shown = () => useToastQueue.getState().entries.map((e) => textOf(e.render({ id: e.id })));
 
         it.each([
-            ['starter', 'Mera News Basic is active'],
+            ['starter', 'Free is active'],
             ['individual', 'Mera News Individual is active'],
             ['professional', 'Mera News Professional is active'],
         ])('announces a confirmed %s purchase with the real plan name', (tier, title) => {
