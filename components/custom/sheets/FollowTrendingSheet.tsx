@@ -2,11 +2,13 @@
 // Done. The preview needs a followed story to exist, so this follows on mount and Cancel unfollows it, but
 // only a follow this sheet made: an 'already' answer (a race) is never deleted. Only Done keeps the story:
 // the scrim, Back and a swipe are Cancel too (dismissAppSheet), also while the save still runs, when the
-// late follow is undone as it lands. The first of Done and Cancel wins.
+// late follow is undone as it lands. The first of Done and Cancel wins. Neither shows until the news
+// has come back (owner); the moving Mera mark fills the wait, and a swipe still cancels.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import MeraLogo from '@/components/custom/MeraLogo';
 import { useContinue } from '@/components/custom/onboarding/flow/continue';
 import { followOnboardingStory, unfollowOnboardingStory } from '@/components/custom/onboarding/flow/deps';
 import logger from '@/lib/logger';
@@ -20,6 +22,7 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
     const { t } = useTranslation();
     const colors = useColors();
     const [state, setState] = useState<'saving' | 'followed'>('saving');
+    const [fetched, setFetched] = useState(false);
     const started = useRef(false);
     const created = useRef(false);
     const settled = useRef<'done' | 'cancel' | null>(null);
@@ -75,17 +78,21 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
         setAppSheetDismiss(cancel);
         return () => setAppSheetDismiss(null);
     }, [cancel]);
-    useContinue(state === 'followed' ? { enabled: true, onPress: done, onCancel: cancel, cancelCloses: true } : null);
+    useContinue(state === 'followed' && fetched ? { enabled: true, onPress: done, onCancel: cancel, cancelCloses: true } : null);
 
     // SheetFollowed looks the story up once on mount, so it mounts only once the follow exists.
     if (state === 'saving') {
         return (
-            <View style={styles.saving}>
-                <ActivityIndicator color={colors.ink2} accessibilityLabel={t('common.saving')} accessibilityState={{ busy: true }} />
+            <View style={styles.saving} accessible accessibilityRole="progressbar" accessibilityLabel={t('onboarding.v2.news.fetching')} testID="sheet-follow-trending-saving">
+                <MeraLogo size={96} animated scrollCards />
+                <Text style={[styles.stage, { color: colors.ink2 }]}>{t('onboarding.v2.news.fetching')}</Text>
             </View>
         );
     }
-    return <SheetFollowed label={label} search={label} testID="sheet-follow-trending-followed" />;
+    return <SheetFollowed label={label} search={label} testID="sheet-follow-trending-followed" onFetched={setFetched} />;
 }
 
-const styles = StyleSheet.create({ saving: { paddingVertical: 48, alignItems: 'center' } });
+const styles = StyleSheet.create({
+    saving: { paddingVertical: 48, alignItems: 'center', gap: 12 },
+    stage: { fontSize: 15, lineHeight: 22, fontWeight: '600' },
+});

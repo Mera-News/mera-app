@@ -46,6 +46,8 @@ export default function FollowArticleSheet({
     const [row, setRow] = useState<Row | null>(null);
     const [followed, setFollowed] = useState<{ label: string; search: string } | null>(null);
     const [saving, setSaving] = useState(false);
+    // Cancel and Done wait for the story's news to come back (owner).
+    const [fetched, setFetched] = useState(false);
 
     useEffect(() => {
         let live = true;
@@ -89,12 +91,13 @@ export default function FollowArticleSheet({
         await unfollowOnboardingStory(followed.search).catch((error: unknown) =>
             logger.warn('[sheets] cancelled article follow not removed', { error: String(error) }),
         );
+        setFetched(false);
         setFollowed(null);
     };
-    useContinue(followed ? { enabled: true, onPress: onDone, onCancel: () => void cancel() } : null);
+    useContinue(followed && fetched ? { enabled: true, onPress: onDone, onCancel: () => void cancel() } : null);
 
     if (followed) {
-        return <SheetFollowed label={followed.label} search={followed.search} testID="sheet-follow-article-followed" />;
+        return <SheetFollowed label={followed.label} search={followed.search} testID="sheet-follow-article-followed" onFetched={setFetched} />;
     }
 
     const rows: PickRowItem[] = options.map((o, i) => ({

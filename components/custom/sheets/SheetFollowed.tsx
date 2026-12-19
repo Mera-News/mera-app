@@ -1,6 +1,7 @@
 // What a follow sheet shows once its pick is saved (owner): "Following <story>" with a check, then that
 // story's news as onboarding's follow step shows it (NewsPage's follow group, here inside the sheet's own
-// scroller). The footer's Cancel and Done are the step's (StepSheet).
+// scroller). The footer's Cancel and Done are the step's (StepSheet); `onFetched` tells the sheet when
+// the news has come back (cards or the empty line), so it can hold them until then (owner).
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -12,7 +13,17 @@ import { useOnboardingDirection } from '@/components/custom/onboarding/flow/dire
 import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
 import { useColors } from '@/lib/theme/tokens';
 
-export default function SheetFollowed({ label, search, testID }: { label: string; search: string; testID: string }) {
+export default function SheetFollowed({
+    label,
+    search,
+    testID,
+    onFetched,
+}: {
+    label: string;
+    search: string;
+    testID: string;
+    onFetched?: (fetched: boolean) => void;
+}) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
@@ -30,6 +41,10 @@ export default function SheetFollowed({ label, search, testID }: { label: string
     // the follow groups out of useOnboardingNews if that request matters.
     const { groups } = useOnboardingNews();
     const group = storyId ? groups.find((g) => g.kind === 'follow' && g.storyId === storyId) : undefined;
+    const fetched = group !== undefined && group.status !== 'loading';
+    useEffect(() => {
+        onFetched?.(fetched);
+    }, [fetched, onFetched]);
 
     return (
         <View style={styles.root} testID={testID}>

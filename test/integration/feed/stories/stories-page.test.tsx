@@ -39,6 +39,18 @@ jest.mock('@/components/custom/sheets/sheet-store', () => ({
     openFollowSheet: () => mockOpenFollowSheet(),
 }));
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+// The story's news: no sync runs here, so the preview reports it came back at once (the footer waits for it).
+jest.mock('@/components/custom/sheets/SheetFollowed', () => {
+    const R = jest.requireActual('react');
+    const { Text } = jest.requireActual('react-native');
+    return {
+        __esModule: true,
+        default: ({ label, onFetched }: { label: string; onFetched?: (f: boolean) => void }) => {
+            R.useEffect(() => onFetched?.(true), [onFetched]);
+            return R.createElement(Text, null, `Following ${label}`);
+        },
+    };
+});
 jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => false };

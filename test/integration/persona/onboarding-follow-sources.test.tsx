@@ -401,12 +401,14 @@ describe('sources step', () => {
 
     it('a typed search shows masthead rows, and tapping one picks the publication (no chip)', async () => {
         await mount(SourcesStep);
-        expect(screen.getByText(/Can't find a publication you read/)).toBeTruthy();
+        // Search closed: the line says search reaches every publication; open, it says what to do on a miss.
+        expect(screen.getByText(/Type a name to search every publication/)).toBeTruthy();
 
         await act(async () => {
             fireEvent.changeText(screen.getByTestId('onboarding-sources-field-input'), 'spiegel');
         });
         const row = await screen.findByTestId('sources-hit-pub-1', undefined, { timeout: 4000 });
+        expect(screen.getByText(/Can't find a publication you read/)).toBeTruthy();
         await act(async () => {
             await fireEvent.press(row);
         });

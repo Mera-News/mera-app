@@ -14,7 +14,7 @@ import { feedbackSubjectFromSuggestion, type FeedbackSubject } from '@/component
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
 import { resetAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
-import { openFollowArticleSheet, openFollowSheet, openFollowTrendingSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { openFollowArticleSheet, openFollowSheet, openFollowTrendingSheet, dismissAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
 import { toastManager } from '@/lib/toast-manager';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
@@ -102,7 +102,8 @@ beforeEach(() => {
     resetAppHotTopics();
     for (const m of [mockHints, mockComplete, mockFollow, mockUnfollow, mockWriteSlot, mockTrack, mockStoryId]) m.mockClear();
     mockComplete.mockResolvedValue(null);
-    mockGroups = [];
+    // The story's news already came back empty, so the footer shows; a test of the wait sets 'loading'.
+    mockGroups = [{ key: 'follow:story-1', kind: 'follow', storyId: 'story-1', subject: 'x', status: 'empty', createdAt: 1, cards: [] }];
 });
 
 describe('Follow a story', () => {
@@ -285,6 +286,18 @@ describe('Follow a trending story', () => {
         await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
         expect(mockUnfollow).not.toHaveBeenCalled();
         expect(mockFollow).toHaveBeenCalledTimes(1);
+    });
+
+    it('while the news is on its way: the moving mark, and no Cancel or Done; a swipe still cancels', async () => {
+        mockGroups = [{ key: 'follow:story-1', kind: 'follow', storyId: 'story-1', subject: 'x', status: 'loading', createdAt: 1, cards: [] }];
+        await render(tree());
+        await act(async () => openFollowTrendingSheet('ECB rate decision'));
+        expect(await screen.findByText('Following ECB rate decision')).toBeTruthy();
+        expect(await screen.findByTestId('onboarding-news-loading')).toBeTruthy();
+        expect(screen.queryByTestId('sheet-follow-trending-done', { includeHiddenElements: true })).toBeNull();
+        expect(screen.queryByTestId('sheet-follow-trending-cancel', { includeHiddenElements: true })).toBeNull();
+        await act(async () => dismissAppSheet());
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('ECB rate decision'));
     });
 
     it('Cancel unfollows what the sheet made and closes', async () => {
