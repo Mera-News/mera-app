@@ -4,7 +4,8 @@
 //     harness-local/scripts/run-recall-check.ts --target staging --graphql-endpoint ... --auth-endpoint ... \
 //     --persona <file.json> --out <file.json>
 //
-// --persona: {facts:[{id,statement,topics:[...]}], locations:[{countryCode,role,weight}]}.
+// --persona: {facts:[{id,statement,topics:[...]}], locations:[{countryCode,role}]}. Locations are listed
+// in the order they were added; the home row always comes first whatever its place in the list.
 // Builds the retrieval profile exactly as feed sync does (buildRetrievalProfile, seed weight 0.75),
 // calls articleIdsForPersona in MAX_TOPICS_PER_BATCH batches and writes ids per topic and per
 // headline scope. Ids only: it spends no hydration, so no daily delivery cap.
@@ -26,7 +27,7 @@ const QUERY = `query P($query: PersonaQueryInput!) {
 
 interface PersonaFile {
   facts: { id: string; statement: string; topics: string[] }[];
-  locations: { countryCode: string; role: string; weight: number }[];
+  locations: { countryCode: string; role: string }[];
 }
 
 async function main(): Promise<void> {

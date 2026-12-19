@@ -151,6 +151,11 @@ describe('parseResumeSpot', () => {
     expect(parseResumeSpot({ v: 1, tab: 'you', page: null, tabStack: [{ route: 'facts', params: {} }], rootStack: [] })).toBeNull();
   });
 
+  it('keeps a spot on the removed Places screen, whose old route redirects to Profile', () => {
+    const raw = { v: 1, tab: 'feed', page: 'profile', tabStack: [{ route: 'locations', params: {} }], rootStack: [] };
+    expect(parseResumeSpot(raw)).toEqual(raw);
+  });
+
   it('keeps only the path from an older bundle marker that carries a scroll (owner: no scroll restore)', () => {
     expect(parseResumeSpot({ ...spot, scroll: { y: 2400, anchorId: 'row', anchorDelta: 12 } })).toEqual(spot);
   });
