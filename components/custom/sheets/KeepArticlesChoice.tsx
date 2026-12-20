@@ -133,10 +133,11 @@ export default function KeepArticlesChoice({
                         accessibilityElementsHidden
                         importantForAccessibility="no-hide-descendants"
                     >
-                        <Text style={[styles.chipLabel, { color: colors.ink }]} numberOfLines={1}>
+                        {/* Pinned like InlineChoiceChip: the pill is a fixed 34pt, so a scaled label would clip. */}
+                        <Text style={[styles.chipLabel, { color: colors.ink }]} numberOfLines={1} maxFontSizeMultiplier={1}>
                             {valueLabel}
                         </Text>
-                        <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={18} color={colors.ink2} />
+                        <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={16} color={colors.muted} />
                     </View>
                 </Pressable>
             </View>
@@ -186,9 +187,10 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: 4,
         paddingLeft: 12,
         paddingRight: 8,
     },
-    chipLabel: { fontSize: 13, lineHeight: 18 },
+    chipLabel: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
 });
