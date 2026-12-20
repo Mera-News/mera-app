@@ -1385,7 +1385,7 @@
       "tellMera": "Dire à Mera",
       "tellRoot": "Dis-le avec tes propres mots",
       "tellProfile": "Dis à Mera ce qui a changé",
-      "tellPlace": "Indique une ville, un état ou un pays",
+      "tellPlace": "Indiquez un pays",
       "tellSite": "Dis à Mera ce qui ne va pas avec le site",
       "tellTrust": "Dis à Mera pourquoi tu ne lui fais pas confiance",
       "tellReport": "Ajoute un message pour Mera Labs",
@@ -1878,7 +1878,7 @@
               },
               "places": {
                 "label": "Lieux",
-                "text": "Là où vous vivez, travaillez et voyagez. Ils apportent l'actualité locale et ajoutent leurs pays à Monde."
+                "text": "Les pays de votre vie. Ils apparaissent en premier dans Monde, en commençant par le vôtre."
               },
               "show-less": {
                 "label": "Afficher moins de",

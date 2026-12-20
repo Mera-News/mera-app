@@ -1362,7 +1362,7 @@
       "tellMera": "Nói với Mera",
       "tellRoot": "Hãy nói bằng lời của bạn",
       "tellProfile": "Nói với Mera điều gì đã thay đổi",
-      "tellPlace": "Nêu một thành phố, tiểu bang hoặc quốc gia",
+      "tellPlace": "Hãy cho biết một quốc gia",
       "tellSite": "Nói với Mera trang web có vấn đề gì",
       "tellTrust": "Nói với Mera vì sao bạn không tin",
       "tellReport": "Thêm điều gì đó cho Mera Labs",
@@ -1845,7 +1845,7 @@
               },
               "places": {
                 "label": "Địa điểm",
-                "text": "Nơi bạn sống, làm việc và đi lại. Chúng mang lại tin địa phương và thêm quốc gia của chúng vào Thế giới."
+                "text": "Các quốc gia trong cuộc sống của bạn. Chúng sẽ xuất hiện đầu tiên trong Thế giới, bắt đầu từ quốc gia của chính bạn."
               },
               "show-less": {
                 "label": "Hiện ít hơn về",

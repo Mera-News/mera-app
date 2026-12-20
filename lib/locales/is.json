@@ -1582,7 +1582,7 @@
       "tellMera": "Segðu Mera frá",
       "tellRoot": "Segðu það með þínum eigin orðum",
       "tellProfile": "Segðu Mera hvað breyttist",
-      "tellPlace": "Nefndu borg, hérað eða land",
+      "tellPlace": "Nefndu land",
       "tellSite": "Segðu Mera hvað fór úrskeiðis á vefnum",
       "tellTrust": "Segðu Mera af hverju þú treystir honum ekki",
       "tellReport": "Bættu við öllu sem þú vilt fyrir Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Staðir",
-                "text": "Þar sem þú býrð, vinnur og ferðast. Þeir færa þér staðbundnar fréttir og bæta löndum sínum við Heimurinn."
+                "text": "Löndin í lífi þínu. Þau koma fyrst á flipanum Heimurinn og byrja á þínu eigin landi."
               },
               "show-less": {
                 "label": "Sjá minna af",

@@ -1730,7 +1730,7 @@
       "tellMera": "Dweud wrth Mera",
       "tellRoot": "Dywedwch yn eich geiriau eich hun",
       "tellProfile": "Dywedwch wrth Mera beth newidiodd",
-      "tellPlace": "Enwch ddinas, talaith neu wlad",
+      "tellPlace": "Enwch wlad",
       "tellSite": "Dywedwch wrth Mera beth aeth o'i le gyda'r safle",
       "tellTrust": "Dywedwch wrth Mera pam nad ydych yn ymddiried ynddo",
       "tellReport": "Ychwanegwch unrhyw beth i Mera Labs",
@@ -2184,7 +2184,7 @@
               },
               "places": {
                 "label": "Lleoedd",
-                "text": "Ble rydych chi'n byw, yn gweithio ac yn teithio. Maen nhw'n dod â newyddion lleol ac yn ychwanegu eu gwledydd at y Byd."
+                "text": "Y gwledydd yn eich bywyd. Byddan nhw'n dod gyntaf yn Y byd, gan ddechrau gyda'ch gwlad eich hun."
               },
               "show-less": {
                 "label": "Dangos llai o",

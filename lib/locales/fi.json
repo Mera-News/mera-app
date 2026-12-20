@@ -1582,7 +1582,7 @@
       "tellMera": "Kerro Meralle",
       "tellRoot": "Kerro omin sanoin",
       "tellProfile": "Kerro Meralle, mikä muuttui",
-      "tellPlace": "Nimeä kaupunki, osavaltio tai maa",
+      "tellPlace": "Nimeä maa",
       "tellSite": "Kerro Meralle, mikä sivustossa meni pieleen",
       "tellTrust": "Kerro Meralle, miksi et luota siihen",
       "tellReport": "Lisää viesti Mera Labsille",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Paikat",
-                "text": "Missä asut, työskentelet ja matkustat. Ne tuovat paikallisia uutisia ja lisäävät maansa Maailma-osioon."
+                "text": "Elämäsi maat. Ne tulevat ensin Maailma-välilehdellä, ja ensimmäisenä on oma maasi."
               },
               "show-less": {
                 "label": "Näytä vähemmän",

@@ -1656,7 +1656,7 @@
       "tellMera": "Říct Mera",
       "tellRoot": "Napište to vlastními slovy",
       "tellProfile": "Řekněte Mera, co se změnilo",
-      "tellPlace": "Uveďte město, stát nebo zemi",
+      "tellPlace": "Napište zemi",
       "tellSite": "Řekněte Mera, co se na webu pokazilo",
       "tellTrust": "Řekněte Mera, proč mu nedůvěřujete",
       "tellReport": "Přidejte cokoli pro společnost Mera Labs",
@@ -2086,7 +2086,7 @@
               },
               "places": {
                 "label": "Místa",
-                "text": "Kde bydlíte, pracujete a cestujete. Přinášejí místní zprávy a přidávají své země do sekce Svět."
+                "text": "Země ve vašem životě. V záložce Svět jsou na prvním místě, začíná vaší vlastní."
               },
               "show-less": {
                 "label": "Zobrazovat méně",

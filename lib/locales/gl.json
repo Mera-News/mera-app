@@ -1619,7 +1619,7 @@
       "tellMera": "Dillo a Mera",
       "tellRoot": "Dillo coas túas propias palabras",
       "tellProfile": "Dille a Mera o que cambiou",
-      "tellPlace": "Indica unha cidade, unha comunidade ou un país",
+      "tellPlace": "Indica un país",
       "tellSite": "Dille a Mera o que fallou no sitio",
       "tellTrust": "Dille a Mera por que non confías nel",
       "tellReport": "Engade o que queiras para Mera Labs",
@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Lugares",
-                "text": "Onde vives, traballas e viaxas. Traen noticias locais e engaden os seus países a Mundo."
+                "text": "Os países da túa vida. Aparecen primeiro en Mundo, comezando polo teu."
               },
               "show-less": {
                 "label": "Ver menos de",

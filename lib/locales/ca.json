@@ -1619,7 +1619,7 @@
       "tellMera": "Explica-ho a Mera",
       "tellRoot": "Digues-ho amb les teves paraules",
       "tellProfile": "Explica a Mera què ha canviat",
-      "tellPlace": "Escriu una ciutat, un estat o un país",
+      "tellPlace": "Digues un país",
       "tellSite": "Explica a Mera què ha anat malament amb el lloc",
       "tellTrust": "Explica a Mera per què no te'n fies",
       "tellReport": "Afegeix alguna cosa per a Mera Labs",
@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Llocs",
-                "text": "On vius, treballes i viatges. Porten notícies locals i afegeixen els seus països a Món."
+                "text": "Els països de la teva vida. Apareixen primers a Món, començant pel teu propi."
               },
               "show-less": {
                 "label": "Mostra'n menys de",

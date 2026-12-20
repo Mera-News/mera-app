@@ -1591,7 +1591,7 @@
       "tellMera": "Tell Mera",
       "tellRoot": "Say it in your own words",
       "tellProfile": "Tell Mera what changed",
-      "tellPlace": "Name a city, state or country",
+      "tellPlace": "Name a country",
       "tellSite": "Tell Mera what went wrong with the site",
       "tellTrust": "Tell Mera why you do not trust it",
       "tellReport": "Add anything for Mera Labs",
@@ -1997,7 +1997,7 @@
               },
               "places": {
                 "label": "Places",
-                "text": "Where you live, work and travel. They bring local news and add their countries to World."
+                "text": "The countries in your life. They come first in World, starting with your own."
               },
               "show-less": {
                 "label": "Show less of",

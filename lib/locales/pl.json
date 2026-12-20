@@ -1450,7 +1450,7 @@
       "tellMera": "Napisz do Mery",
       "tellRoot": "Powiedz to własnymi słowami",
       "tellProfile": "Powiedz Merze, co się zmieniło",
-      "tellPlace": "Podaj miasto, region lub kraj",
+      "tellPlace": "Podaj kraj",
       "tellSite": "Powiedz Merze, co jest nie tak z serwisem",
       "tellTrust": "Powiedz Merze, dlaczego nie ufasz serwisowi",
       "tellReport": "Dodaj coś dla Mera Labs",
@@ -1959,7 +1959,7 @@
               },
               "places": {
                 "label": "Miejsca",
-                "text": "Gdzie mieszkasz, pracujesz i podróżujesz. Przynoszą lokalne wiadomości i dodają swoje kraje do Świata."
+                "text": "Kraje w Twoim życiu. Pojawiają się najpierw w Świecie, zaczynając od Twojego własnego."
               },
               "show-less": {
                 "label": "Pokazuj mniej",

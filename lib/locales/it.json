@@ -1381,7 +1381,7 @@
       "tellMera": "Dillo a Mera",
       "tellRoot": "Dillo con parole tue",
       "tellProfile": "Dì a Mera cosa è cambiato",
-      "tellPlace": "Indica una città, uno stato o un paese",
+      "tellPlace": "Indica un paese",
       "tellSite": "Dì a Mera cosa non va con il sito",
       "tellTrust": "Dì a Mera perché non ti fidi",
       "tellReport": "Aggiungi qualcosa per Mera Labs",
@@ -1873,7 +1873,7 @@
               },
               "places": {
                 "label": "Luoghi",
-                "text": "Dove vivi, lavori e viaggi. Portano notizie locali e aggiungono i loro paesi a Mondo."
+                "text": "I paesi della tua vita. Compaiono per primi in Mondo, a partire dal tuo."
               },
               "show-less": {
                 "label": "Mostra meno di",

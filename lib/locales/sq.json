@@ -1582,7 +1582,7 @@
       "tellMera": "Tregoji Mera",
       "tellRoot": "Thuaje me fjalët e tua",
       "tellProfile": "Trego Mera çfarë ndryshoi",
-      "tellPlace": "Emëro një qytet, shtet ose vend",
+      "tellPlace": "Emëroni një vend",
       "tellSite": "Trego Mera çfarë shkoi keq me faqen",
       "tellTrust": "Trego Mera pse nuk i beson",
       "tellReport": "Shto çfarë do për Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Vende",
-                "text": "Ku jeton, punon dhe udhëton. Ato sjellin lajme lokale dhe shtojnë vendet e tyre te Bota."
+                "text": "Vendet në jetën tuaj. Ato shfaqen të parat te Bota, duke filluar me vendin tuaj."
               },
               "show-less": {
                 "label": "Shiko më pak nga",

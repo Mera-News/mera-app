@@ -1582,7 +1582,7 @@
       "tellMera": "Fortell Mera",
       "tellRoot": "Si det med egne ord",
       "tellProfile": "Fortell Mera hva som har endret seg",
-      "tellPlace": "Skriv inn en by, en region eller et land",
+      "tellPlace": "Nevn et land",
       "tellSite": "Fortell Mera hva som gikk galt med nettstedet",
       "tellTrust": "Fortell Mera hvorfor du ikke stoler på det",
       "tellReport": "Legg til noe til Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Steder",
-                "text": "Der du bor, jobber og reiser. De gir lokale nyheter og legger til landene sine under Verden."
+                "text": "Landene i livet ditt. De vises først under Verden, med ditt eget land øverst."
               },
               "show-less": {
                 "label": "Vis mindre av",

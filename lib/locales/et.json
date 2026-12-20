@@ -1582,7 +1582,7 @@
       "tellMera": "Räägi Meraga",
       "tellRoot": "Ütle oma sõnadega",
       "tellProfile": "Räägi Meraga, mis muutus",
-      "tellPlace": "Nimeta linn, osariik või riik",
+      "tellPlace": "Nimeta riik",
       "tellSite": "Räägi Meraga, mis saidiga valesti läks",
       "tellTrust": "Räägi Meraga, miks sa seda ei usalda",
       "tellReport": "Lisa midagi Mera Labsile",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Kohad",
-                "text": "Kus sa elad, töötad ja reisid. Need toovad kohalikke uudiseid ja lisavad oma riigid jaotisse Maailm."
+                "text": "Sinu elu riigid. Need tulevad Maailma vahelehel esimesena, alustades sinu enda riigist."
               },
               "show-less": {
                 "label": "Näita vähem",

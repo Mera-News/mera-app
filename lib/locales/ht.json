@@ -1582,7 +1582,7 @@
       "tellMera": "Di Mera",
       "tellRoot": "Di l nan pwòp mo ou",
       "tellProfile": "Di Mera sa ki chanje",
-      "tellPlace": "Non yon vil, eta oswa peyi",
+      "tellPlace": "Di yon peyi",
       "tellSite": "Di Mera sa ki pa t mache ak sit la",
       "tellTrust": "Di Mera poukisa ou pa fè konfyans ladan l",
       "tellReport": "Ajoute nenpòt bagay pou Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Kote",
-                "text": "Kote ou viv, travay ak vwayaje. Yo pote nouvèl lokal epi yo ajoute peyi yo nan World."
+                "text": "Peyi nan lavi ou yo. Yo vini premye nan Mond, kòmanse ak pwòp peyi ou."
               },
               "show-less": {
                 "label": "Montre mwens nan",

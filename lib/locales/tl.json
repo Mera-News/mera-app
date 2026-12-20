@@ -1582,7 +1582,7 @@
       "tellMera": "Sabihan si Mera",
       "tellRoot": "Sabihin sa sarili mong salita",
       "tellProfile": "Sabihin kay Mera kung ano ang nagbago",
-      "tellPlace": "Magbanggit ng lungsod, probinsya o bansa",
+      "tellPlace": "Magsabi ng isang bansa",
       "tellSite": "Sabihin kay Mera kung ano ang mali sa site",
       "tellTrust": "Sabihin kay Mera kung bakit hindi ka nagtitiwala dito",
       "tellReport": "Magdagdag ng kahit ano para sa Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Mga lugar",
-                "text": "Kung saan ka nakatira, nagtatrabaho at bumibiyahe. Nagdadala ang mga ito ng lokal na balita at idinadagdag ang kanilang mga bansa sa World."
+                "text": "Ang mga bansa sa buhay mo. Mauuna sila sa Mundo, simula sa sarili mong bansa."
               },
               "show-less": {
                 "label": "Bawasan ang makita ang",

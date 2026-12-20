@@ -1619,7 +1619,7 @@
       "tellMera": "Spune-i lui Mera",
       "tellRoot": "Spune cu propriile cuvinte",
       "tellProfile": "Spune-i lui Mera ce s-a schimbat",
-      "tellPlace": "Numește un oraș, un stat sau o țară",
+      "tellPlace": "Numește o țară",
       "tellSite": "Spune-i lui Mera ce n-a mers cu site-ul",
       "tellTrust": "Spune-i lui Mera de ce nu ai încredere în el",
       "tellReport": "Adaugă orice pentru Mera Labs",
@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Locuri",
-                "text": "Unde locuiești, lucrezi și călătorești. Acestea aduc știri locale și își adaugă țările în Lume."
+                "text": "Țările din viața ta. Ele apar primele în Lume, începând cu a ta."
               },
               "show-less": {
                 "label": "Mai puțin despre",

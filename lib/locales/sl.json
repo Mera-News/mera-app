@@ -1656,7 +1656,7 @@
       "tellMera": "Povejte Mera",
       "tellRoot": "Povejte s svojimi besedami",
       "tellProfile": "Povejte Mera, kaj se je spremenilo",
-      "tellPlace": "Vpišite mesto, regijo ali državo",
+      "tellPlace": "Navedite državo",
       "tellSite": "Povejte Mera, kaj je šlo narobe s spletiščem",
       "tellTrust": "Povejte Mera, zakaj ne zaupate",
       "tellReport": "Dodajte, kar želite, za Mera Labs",
@@ -2086,7 +2086,7 @@
               },
               "places": {
                 "label": "Kraji",
-                "text": "Kje živite, delate in potujete. Prinašajo lokalne novice in dodajo svoje države v razdelek Svet."
+                "text": "Države v vašem življenju. Na zavihku Svet so na prvem mestu, najprej vaša lastna."
               },
               "show-less": {
                 "label": "Pokaži manj o",

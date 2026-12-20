@@ -1380,7 +1380,7 @@
       "tellMera": "Mera'ya söyle",
       "tellRoot": "Kendi cümlelerinle anlat",
       "tellProfile": "Mera'ya neyin değiştiğini söyle",
-      "tellPlace": "Bir şehir, eyalet veya ülke yaz",
+      "tellPlace": "Bir ülke belirt",
       "tellSite": "Mera'ya siteyle ilgili neyin ters gittiğini söyle",
       "tellTrust": "Mera'ya neden güvenmediğini söyle",
       "tellReport": "Mera Labs için bir şey ekle",
@@ -1869,7 +1869,7 @@
               },
               "places": {
                 "label": "Yerler",
-                "text": "Yaşadığınız, çalıştığınız ve seyahat ettiğiniz yerler. Yerel haber getirir ve ülkelerini Dünya'ya ekler."
+                "text": "Hayatındaki ülkeler. Bunlar Dünya sekmesinde önce gelir, en başta da kendi ülken."
               },
               "show-less": {
                 "label": "Daha az göster",

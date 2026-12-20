@@ -1378,7 +1378,7 @@
       "tellMera": "Vertel het Mera",
       "tellRoot": "Zeg het in je eigen woorden",
       "tellProfile": "Vertel Mera wat er is veranderd",
-      "tellPlace": "Noem een stad, staat of land",
+      "tellPlace": "Noem een land",
       "tellSite": "Vertel Mera wat er mis is met de site",
       "tellTrust": "Vertel Mera waarom je het niet vertrouwt",
       "tellReport": "Voeg iets toe voor Mera Labs",
@@ -1867,7 +1867,7 @@
               },
               "places": {
                 "label": "Plaatsen",
-                "text": "Waar je woont, werkt en reist. Ze brengen lokaal nieuws en voegen hun landen toe aan Wereld."
+                "text": "De landen in je leven. Die staan bovenaan bij Wereld, te beginnen met jouw eigen land."
               },
               "show-less": {
                 "label": "Minder van",

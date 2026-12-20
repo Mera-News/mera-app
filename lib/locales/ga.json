@@ -1693,7 +1693,7 @@
       "tellMera": "Inis do Mera",
       "tellRoot": "Abair é i do bhriathra féin",
       "tellProfile": "Inis do Mera cad a athraigh",
-      "tellPlace": "Ainmnigh cathair, stát nó tír",
+      "tellPlace": "Ainmnigh tír",
       "tellSite": "Inis do Mera cad a chuaigh mícheart leis an suíomh",
       "tellTrust": "Inis do Mera cén fáth nach iontaobhaíonn tú é",
       "tellReport": "Cuir aon rud le haghaidh Mera Labs",
@@ -2135,7 +2135,7 @@
               },
               "places": {
                 "label": "Áiteanna",
-                "text": "Cá gcónaíonn tú, cá n-oibríonn tú agus cá dtaistealaíonn tú. Tugann siad nuacht áitiúil chugat agus cuireann siad a dtíortha leis an Domhan."
+                "text": "Na tíortha i do shaol. Tagann siad ar dtús in An Domhan, ag tosú le do thír féin."
               },
               "show-less": {
                 "label": "Taispeáin níos lú de",

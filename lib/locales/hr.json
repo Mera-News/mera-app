@@ -1619,7 +1619,7 @@
       "tellMera": "Reci Mera",
       "tellRoot": "Reci to svojim riječima",
       "tellProfile": "Reci Mera što se promijenilo",
-      "tellPlace": "Upiši grad, državu ili zemlju",
+      "tellPlace": "Navedi državu",
       "tellSite": "Reci Mera što nije u redu sa stranicom",
       "tellTrust": "Reci Mera zašto ne vjeruješ ovoj stranici",
       "tellReport": "Dodaj što god želiš za tvrtku Mera Labs",
@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Mjesta",
-                "text": "Gdje živiš, radiš i putuješ. Donose lokalne vijesti i dodaju svoje zemlje u Svijet."
+                "text": "Države iz tvog života. Prve su na kartici Svijet, počevši od tvoje vlastite."
               },
               "show-less": {
                 "label": "Prikaži manje o",

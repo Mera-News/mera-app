@@ -169,6 +169,7 @@ describe('releasing the country row', () => {
         expect(await releaseCountryRow()).toBe(1);
         expect(await countryRows()).toEqual([]);
         expect((await getAllLocations()).map((l) => [l.countryCode, l.city])).toEqual([['NL', 'Amsterdam']]);
+        expect((await counts()).country).toBe('NL'); // from the residence fact's row now
     });
 
     it('stays when the place row is in another country', async () => {
@@ -176,7 +177,8 @@ describe('releasing the country row', () => {
         const fact = await addFact('Lives in Lisbon', undefined, { attribute: CANONICAL_LOCATION_KEY });
         await upsertLocation({ countryCode: 'PT', provenance: 'llm', sourceFactId: fact.id });
         expect(await releaseCountryRow()).toBe(0);
-        expect((await counts()).country).toBe('NL'); // the country step's row wins
+        expect(await countryRows()).toHaveLength(1); // the country step's row stays
+        expect((await counts()).country).toBe('PT'); // the residence fact names the own country
     });
 });
 

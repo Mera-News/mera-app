@@ -1582,7 +1582,7 @@
       "tellMera": "Vertel vir Mera",
       "tellRoot": "Sê dit in jou eie woorde",
       "tellProfile": "Vertel vir Mera wat verander het",
-      "tellPlace": "Noem 'n stad, staat of land",
+      "tellPlace": "Noem 'n land",
       "tellSite": "Vertel vir Mera wat met die webwerf verkeerd was",
       "tellTrust": "Vertel vir Mera waarom jy dit nie vertrou nie",
       "tellReport": "Voeg enigiets by vir Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Plekke",
-                "text": "Waar jy woon, werk en reis. Hulle bring plaaslike nuus en voeg hul lande by Wêreld."
+                "text": "Die lande in jou lewe. Hulle kom eerste in Wêreld, met joune eerste."
               },
               "show-less": {
                 "label": "Wys minder van",

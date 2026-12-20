@@ -1582,7 +1582,7 @@
       "tellMera": "Berätta för Mera",
       "tellRoot": "Säg det med egna ord",
       "tellProfile": "Berätta för Mera vad som ändrats",
-      "tellPlace": "Ange en stad, region eller ett land",
+      "tellPlace": "Ange ett land",
       "tellSite": "Berätta för Mera vad som gick fel med sajten",
       "tellTrust": "Berätta för Mera varför du inte litar på den",
       "tellReport": "Lägg till något för Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Platser",
-                "text": "Där du bor, jobbar och reser. De ger lokala nyheter och lägger till sina länder under Världen."
+                "text": "Länderna i ditt liv. De visas först i Världen, med ditt eget land överst."
               },
               "show-less": {
                 "label": "Visa mindre av",

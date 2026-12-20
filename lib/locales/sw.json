@@ -1582,7 +1582,7 @@
       "tellMera": "Mwambie Mera",
       "tellRoot": "Eleza kwa maneno yako mwenyewe",
       "tellProfile": "Mwambie Mera kilichobadilika",
-      "tellPlace": "Taja jiji, jimbo au nchi",
+      "tellPlace": "Taja nchi",
       "tellSite": "Mwambie Mera kilichoenda vibaya kwenye tovuti",
       "tellTrust": "Mwambie Mera kwa nini hauiamini",
       "tellReport": "Ongeza chochote kwa Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Maeneo",
-                "text": "Unapoishi, kufanya kazi na kusafiri. Yanaleta habari za eneo lako na kuongeza nchi zao kwenye Dunia."
+                "text": "Nchi katika maisha yako. Zinakuja kwanza katika Dunia, kuanzia na yako mwenyewe."
               },
               "show-less": {
                 "label": "Onyesha kidogo cha",

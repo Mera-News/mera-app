@@ -1619,7 +1619,7 @@
       "tellMera": "Pastāstīt Mera",
       "tellRoot": "Pastāsti savos vārdos",
       "tellProfile": "Pastāsti Mera, kas mainījās",
-      "tellPlace": "Nosauc pilsētu, štatu vai valsti",
+      "tellPlace": "Nosauc valsti",
       "tellSite": "Pastāsti Mera, kas nogāja greizi ar vietni",
       "tellTrust": "Pastāsti Mera, kāpēc tu neuzticies tai",
       "tellReport": "Pievieno ko vēlies Mera Labs",
@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Vietas",
-                "text": "Kur tu dzīvo, strādā un ceļo. Tās atnes vietējās ziņas un pievieno savas valstis sadaļai Pasaule."
+                "text": "Valstis tavā dzīvē. Tās parādās Pasaulē pirmās, sākot ar tavu pašu."
               },
               "show-less": {
                 "label": "Rādīt mazāk par",

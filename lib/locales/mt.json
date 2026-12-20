@@ -1693,7 +1693,7 @@
       "tellMera": "Għid lil Mera",
       "tellRoot": "Għid bil-kliem tiegħek",
       "tellProfile": "Għid lil Mera x'inbidel",
-      "tellPlace": "Isem belt, stat jew pajjiż",
+      "tellPlace": "Isem pajjiż",
       "tellSite": "Għid lil Mera x'mar ħażin mas-sit",
       "tellTrust": "Għid lil Mera għalfejn ma tafdahx",
       "tellReport": "Żid xi ħaġa għal Mera Labs",
@@ -2135,7 +2135,7 @@
               },
               "places": {
                 "label": "Postijiet",
-                "text": "Fejn tgħix, taħdem u tivvjaġġa. Dawn iġibu aħbarijiet lokali u jżidu l-pajjiżi tagħhom fid-Dinja."
+                "text": "Il-pajjiżi fil-ħajja tiegħek. Dawn jidhru l-ewwel fid-Dinja, u jibdew minn tiegħek."
               },
               "show-less": {
                 "label": "Uri inqas minn",

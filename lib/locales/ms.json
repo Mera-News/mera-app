@@ -1545,7 +1545,7 @@
       "tellMera": "Beritahu Mera",
       "tellRoot": "Nyatakan dengan kata-kata anda sendiri",
       "tellProfile": "Beritahu Mera apa yang berubah",
-      "tellPlace": "Namakan bandar, negeri atau negara",
+      "tellPlace": "Namakan sebuah negara",
       "tellSite": "Beritahu Mera apa yang tidak kena dengan laman ini",
       "tellTrust": "Beritahu Mera kenapa anda tidak percaya laman ini",
       "tellReport": "Tambah apa-apa untuk Mera Labs",
@@ -1939,7 +1939,7 @@
               },
               "places": {
                 "label": "Tempat",
-                "text": "Tempat Anda tinggal, bekerja dan melancong. Ia membawa berita tempatan dan menambah negara mereka ke Dunia."
+                "text": "Negara-negara dalam hidup anda. Ia muncul dahulu dalam Dunia, bermula dengan negara anda sendiri."
               },
               "show-less": {
                 "label": "Kurangkan",

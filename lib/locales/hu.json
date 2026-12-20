@@ -1582,7 +1582,7 @@
       "tellMera": "Mondd el Mera-nak",
       "tellRoot": "Mondd el a saját szavaiddal",
       "tellProfile": "Mondd el Mera-nak, mi változott",
-      "tellPlace": "Adj meg egy várost, államot vagy országot",
+      "tellPlace": "Adj meg egy országot",
       "tellSite": "Mondd el Mera-nak, mi nem volt rendben az oldallal",
       "tellTrust": "Mondd el Mera-nak, miért nem bízol benne",
       "tellReport": "Írj bármit a Mera Labsnak",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Helyek",
-                "text": "Ahol élsz, dolgozol és utazol. Ezek helyi híreket hoznak, és az országaikat hozzáadják a Világ fülhöz."
+                "text": "Az életedben szereplő országok. Ezek kerülnek előre a Világ fülön, a sajátodkal kezdve."
               },
               "show-less": {
                 "label": "Kevesebb ebből",

@@ -1582,7 +1582,7 @@
       "tellMera": "Diru al Mera",
       "tellRoot": "Diru per viaj propraj vortoj",
       "tellProfile": "Diru al Mera, kio ŝanĝiĝis",
-      "tellPlace": "Nomu urbon, ŝtaton aŭ landon",
+      "tellPlace": "Nomu landon",
       "tellSite": "Diru al Mera, kio malbonis en la retejo",
       "tellTrust": "Diru al Mera, kial vi ne fidas ĝin",
       "tellReport": "Aldonu ion por Mera Labs",
@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Lokoj",
-                "text": "Kie vi loĝas, laboras kaj vojaĝas. Ili alportas lokajn novaĵojn kaj aldonas siajn landojn al Mondo."
+                "text": "La landoj en via vivo. Ili aperas unue en Mondo, komencante de via propra."
               },
               "show-less": {
                 "label": "Montru malpli pri",
