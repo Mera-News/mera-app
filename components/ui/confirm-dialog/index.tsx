@@ -32,6 +32,9 @@ export interface ConfirmDialogProps {
     /** An optional checkbox under the body ("Don't ask again"). */
     checkbox?: { label: string; value: boolean; onChange: (value: boolean) => void };
     testID?: string;
+    /** Draw in its own native window: needed when the dialog opens from inside a sheet (an RN Modal),
+     *  where the in-window overlay would sit under the sheet. */
+    useRNModal?: boolean;
 }
 
 /**
@@ -54,11 +57,12 @@ export function ConfirmDialog({
     busy,
     checkbox,
     testID,
+    useRNModal,
 }: ConfirmDialogProps) {
     const { t } = useTranslation();
     const colors = useColors();
     return (
-        <Modal isOpen={open} onClose={busy ? undefined : (onCancel ?? onConfirm)} size="md">
+        <Modal isOpen={open} onClose={busy ? undefined : (onCancel ?? onConfirm)} size="md" useRNModal={useRNModal}>
             <ModalBackdrop />
             <ModalContent testID={testID}>
                 <Text accessibilityRole="header" style={{ color: colors.ink, fontSize: 20, fontWeight: '700' }}>

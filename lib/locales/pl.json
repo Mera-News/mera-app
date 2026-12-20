@@ -1278,6 +1278,12 @@
         "oneWeek": "Artykuły są przechowywane przez 1 tydzień",
         "oneMonth": "Artykuły są przechowywane przez 1 miesiąc",
         "always": "Artykuły są przechowywane na zawsze"
+      },
+      "confirm": {
+        "title": "Usunąć starsze artykuły?",
+        "twoDays": "Artykuły w tej historii starsze niż 2 dni zostaną usunięte. Nie da się tego cofnąć.",
+        "oneWeek": "Artykuły w tej historii starsze niż tydzień zostaną usunięte. Nie da się tego cofnąć.",
+        "oneMonth": "Artykuły w tej historii starsze niż miesiąc zostaną usunięte. Nie da się tego cofnąć."
       }
     },
     "checkGap": "Mera nie mogła sprawdzić nowych artykułów między {{from}} a {{to}}"

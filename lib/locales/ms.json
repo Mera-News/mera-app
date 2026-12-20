@@ -637,6 +637,12 @@
         "oneWeek": "Menyimpan artikel selama 1 minggu",
         "oneMonth": "Menyimpan artikel selama 1 bulan",
         "always": "Menyimpan artikel selamanya"
+      },
+      "confirm": {
+        "title": "Padam artikel yang lebih lama?",
+        "twoDays": "Artikel dalam cerita ini yang lebih lama daripada 2 hari akan dipadam. Anda tidak boleh membatalkan tindakan ini.",
+        "oneWeek": "Artikel dalam cerita ini yang lebih lama daripada 1 minggu akan dipadam. Anda tidak boleh membatalkan tindakan ini.",
+        "oneMonth": "Artikel dalam cerita ini yang lebih lama daripada 1 bulan akan dipadam. Anda tidak boleh membatalkan tindakan ini."
       }
     },
     "checkGap": "Mera tidak dapat menyemak antara {{from}} dan {{to}}"

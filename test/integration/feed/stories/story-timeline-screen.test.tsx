@@ -1,5 +1,5 @@
 // The followed-story page rendered: the "Keep articles for" choice under the header (also on a story with
-// no articles yet, and a tap shortens the story at once), and the check-gap row in the list. The real screen,
+// no articles yet; the chip opens the buttons, and a shorter window, once confirmed, shortens the story), and the check-gap row in the list. The real screen,
 // hook, KeepArticlesChoice and services over the in-memory DB. Mocked: expo-router (focus runs as an effect),
 // the RN Modal spec and the safe-area insets, as in the zoom suite.
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -71,11 +71,12 @@ it('a story with no articles yet still shows the choice, on its stored setting',
   expect(await screen.findByTestId('story-timeline-keep-for')).toBeTruthy();
   expect(screen.getByText('Keep articles for', { includeHiddenElements: true })).toBeTruthy();
   expect(screen.queryByTestId(/^story-timeline-card-/)).toBeNull();
+  await fireEvent.press(screen.getByTestId('story-timeline-keep-for-chip'));
   const twoDays = screen.getByTestId('story-timeline-keep-for-control-2d');
   expect(twoDays.props.accessibilityState).toMatchObject({ checked: true });
 });
 
-it('a tap on a shorter window drops the older article from the page at once', async () => {
+it('a confirmed shorter window drops the older article from the page', async () => {
   const story = await trackStory({
     stableClusterId: null,
     articleId: 'recent',
@@ -89,7 +90,10 @@ it('a tap on a shorter window drops the older article from the page at once', as
   await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
   expect(await screen.findByTestId('story-timeline-card-old')).toBeTruthy();
 
+  await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-chip'));
   await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-control-1w'));
+  expect(screen.getByTestId('story-timeline-card-old')).toBeTruthy();
+  await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-confirm-confirm'));
   await waitFor(() => expect(screen.queryByTestId('story-timeline-card-old')).toBeNull());
   expect(screen.getByTestId('story-timeline-card-recent')).toBeTruthy();
   expect((await getTrackedStoryById(story.id))?.keepFor).toBe('1w');
@@ -126,12 +130,15 @@ it('the choice follows a new value from its host after a tap (a change made on t
   const story = await trackStory({ stableClusterId: null, articleId: '', title: 'Harbour bridge', originSurface: 'chat', topicText: 'harbour bridge repairs', keepFor: 'always' });
   const checked = (v: string) => screen.getByTestId(`k-control-${v}`).props.accessibilityState?.checked;
   const view = await render(<KeepArticlesChoice storyId={story.id} value="always" testID="k" />);
+  await fireEvent.press(await screen.findByTestId('k-chip'));
   await fireEvent.press(await screen.findByTestId('k-control-1w'));
-  await waitFor(() => expect(checked('1w')).toBe(true));
+  await fireEvent.press(await screen.findByTestId('k-confirm-confirm'));
+  await waitFor(() => expect(screen.getByTestId('k-chip').props.accessibilityLabel).toBe('Keep articles for, 1 week'));
   await view.rerender(<KeepArticlesChoice storyId={story.id} value="1w" testID="k" />);
 
   // the host reloaded after the setting went back to Always elsewhere
   await view.rerender(<KeepArticlesChoice storyId={story.id} value="always" testID="k" />);
+  await fireEvent.press(screen.getByTestId('k-chip'));
 
   await waitFor(() => expect(checked('always')).toBe(true));
   expect(checked('1w')).toBe(false);

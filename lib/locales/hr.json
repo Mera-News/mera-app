@@ -701,6 +701,12 @@
         "oneWeek": "Čuva članke 1 tjedan",
         "oneMonth": "Čuva članke 1 mjesec",
         "always": "Čuva članke zauvijek"
+      },
+      "confirm": {
+        "title": "Izbrisati starije članke?",
+        "twoDays": "Članci u ovoj priči stariji od 2 dana bit će izbrisani. Ovo se ne može poništiti.",
+        "oneWeek": "Članci u ovoj priči stariji od 1 tjedna bit će izbrisani. Ovo se ne može poništiti.",
+        "oneMonth": "Članci u ovoj priči stariji od 1 mjeseca bit će izbrisani. Ovo se ne može poništiti."
       }
     },
     "checkGap": "Mera nije mogla provjeriti između {{from}} i {{to}}"

@@ -701,6 +701,12 @@
         "oneWeek": "Guarda els articles durant 1 setmana",
         "oneMonth": "Guarda els articles durant 1 mes",
         "always": "Guarda els articles sempre"
+      },
+      "confirm": {
+        "title": "Vols eliminar els articles més antics?",
+        "twoDays": "Els articles d'aquesta notícia de fa més de 2 dies s'eliminaran. No pots desfer-ho.",
+        "oneWeek": "Els articles d'aquesta notícia de fa més d'1 setmana s'eliminaran. No pots desfer-ho.",
+        "oneMonth": "Els articles d'aquesta notícia de fa més d'1 mes s'eliminaran. No pots desfer-ho."
       }
     },
     "checkGap": "Mera no ha pogut comprovar entre {{from}} i {{to}}"

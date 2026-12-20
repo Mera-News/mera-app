@@ -701,6 +701,12 @@
         "oneWeek": "Raksti tiek glabāti 1 nedēļu",
         "oneMonth": "Raksti tiek glabāti 1 mēnesi",
         "always": "Raksti tiek glabāti mūžīgi"
+      },
+      "confirm": {
+        "title": "Dzēst vecākus rakstus?",
+        "twoDays": "Šajā stāstā raksti, kas vecāki par 2 dienām, tiks dzēsti. To nevarēs atsaukt.",
+        "oneWeek": "Šajā stāstā raksti, kas vecāki par 1 nedēļu, tiks dzēsti. To nevarēs atsaukt.",
+        "oneMonth": "Šajā stāstā raksti, kas vecāki par 1 mēnesi, tiks dzēsti. To nevarēs atsaukt."
       }
     },
     "checkGap": "Mera nevarēja pārbaudīt laiku no {{from}} līdz {{to}}"

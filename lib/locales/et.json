@@ -669,6 +669,12 @@
         "oneWeek": "Hoiab artikleid 1 nädal",
         "oneMonth": "Hoiab artikleid 1 kuu",
         "always": "Hoiab artikleid alati"
+      },
+      "confirm": {
+        "title": "Kas kustutada vanemad artiklid?",
+        "twoDays": "Selles loos olevad artiklid, mis on vanemad kui 2 päeva, kustutatakse. Seda ei saa tagasi võtta.",
+        "oneWeek": "Selles loos olevad artiklid, mis on vanemad kui 1 nädal, kustutatakse. Seda ei saa tagasi võtta.",
+        "oneMonth": "Selles loos olevad artiklid, mis on vanemad kui 1 kuu, kustutatakse. Seda ei saa tagasi võtta."
       }
     },
     "checkGap": "Mera ei saanud kontrollida ajavahemikku {{from}} kuni {{to}}"

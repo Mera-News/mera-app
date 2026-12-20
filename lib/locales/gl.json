@@ -701,6 +701,12 @@
         "oneWeek": "Conserva os artigos durante 1 semana",
         "oneMonth": "Conserva os artigos durante 1 mes",
         "always": "Conserva os artigos para sempre"
+      },
+      "confirm": {
+        "title": "Queres eliminar os artigos máis antigos?",
+        "twoDays": "Eliminaranse os artigos desta historia con máis de 2 días. Non se pode desfacer isto.",
+        "oneWeek": "Eliminaranse os artigos desta historia con máis dunha semana. Non se pode desfacer isto.",
+        "oneMonth": "Eliminaranse os artigos desta historia con máis dun mes. Non se pode desfacer isto."
       }
     },
     "checkGap": "Mera non puido comprobar entre {{from}} e {{to}}"

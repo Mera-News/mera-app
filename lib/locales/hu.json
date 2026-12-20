@@ -669,6 +669,12 @@
         "oneWeek": "1 hétig megtartja a cikkeket",
         "oneMonth": "1 hónapig megtartja a cikkeket",
         "always": "A cikkeket örökre megtartja"
+      },
+      "confirm": {
+        "title": "Törlöd a régebbi cikkeket?",
+        "twoDays": "A történetben a 2 napnál régebbi cikkek törlődnek. Ezt nem lehet visszavonni.",
+        "oneWeek": "A történetben az 1 hétnél régebbi cikkek törlődnek. Ezt nem lehet visszavonni.",
+        "oneMonth": "A történetben az 1 hónapnál régebbi cikkek törlődnek. Ezt nem lehet visszavonni."
       }
     },
     "checkGap": "A Mera nem tudta ellenőrizni {{from}} és {{to}} között"

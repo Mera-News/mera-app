@@ -733,6 +733,12 @@
         "oneWeek": "Hrani članke 1 teden",
         "oneMonth": "Hrani članke 1 mesec",
         "always": "Hrani članke za vedno"
+      },
+      "confirm": {
+        "title": "Želite izbrisati starejše članke?",
+        "twoDays": "Članki v tej zgodbi, starejši od 2 dni, bodo izbrisani. Tega ne boste mogli razveljaviti.",
+        "oneWeek": "Članki v tej zgodbi, starejši od 1 tedna, bodo izbrisani. Tega ne boste mogli razveljaviti.",
+        "oneMonth": "Članki v tej zgodbi, starejši od 1 meseca, bodo izbrisani. Tega ne boste mogli razveljaviti."
       }
     },
     "checkGap": "Mera ni mogla preveriti med {{from}} in {{to}}"

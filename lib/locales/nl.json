@@ -1206,6 +1206,12 @@
         "oneWeek": "Bewaart artikelen 1 week",
         "oneMonth": "Bewaart artikelen 1 maand",
         "always": "Bewaart artikelen altijd"
+      },
+      "confirm": {
+        "title": "Oudere artikelen verwijderen?",
+        "twoDays": "Artikelen in dit verhaal die ouder zijn dan 2 dagen worden verwijderd. Dit kun je niet ongedaan maken.",
+        "oneWeek": "Artikelen in dit verhaal die ouder zijn dan 1 week worden verwijderd. Dit kun je niet ongedaan maken.",
+        "oneMonth": "Artikelen in dit verhaal die ouder zijn dan 1 maand worden verwijderd. Dit kun je niet ongedaan maken."
       }
     },
     "checkGap": "Mera kon niet controleren tussen {{from}} en {{to}}"

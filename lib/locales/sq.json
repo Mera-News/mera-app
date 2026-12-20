@@ -669,6 +669,12 @@
         "oneWeek": "Mban artikujt për 1 javë",
         "oneMonth": "Mban artikujt për 1 muaj",
         "always": "Mban artikujt përgjithmonë"
+      },
+      "confirm": {
+        "title": "Të fshihen artikujt më të vjetër?",
+        "twoDays": "Artikujt e kësaj historie më të vjetër se 2 ditë do të fshihen. Nuk mund ta anulosh këtë veprim.",
+        "oneWeek": "Artikujt e kësaj historie më të vjetër se 1 javë do të fshihen. Nuk mund ta anulosh këtë veprim.",
+        "oneMonth": "Artikujt e kësaj historie më të vjetër se 1 muaj do të fshihen. Nuk mund ta anulosh këtë veprim."
       }
     },
     "checkGap": "Mera nuk mundi të kontrollonte midis {{from}} dhe {{to}}"

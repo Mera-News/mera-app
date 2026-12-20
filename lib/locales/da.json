@@ -669,6 +669,12 @@
         "oneWeek": "Gemmer artikler i 1 uge",
         "oneMonth": "Gemmer artikler i 1 måned",
         "always": "Gemmer artikler altid"
+      },
+      "confirm": {
+        "title": "Slet ældre artikler?",
+        "twoDays": "Artikler i denne historie, der er ældre end 2 dage, bliver slettet. Du kan ikke fortryde det.",
+        "oneWeek": "Artikler i denne historie, der er ældre end 1 uge, bliver slettet. Du kan ikke fortryde det.",
+        "oneMonth": "Artikler i denne historie, der er ældre end 1 måned, bliver slettet. Du kan ikke fortryde det."
       }
     },
     "checkGap": "Mera kunne ikke tjekke mellem {{from}} og {{to}}"

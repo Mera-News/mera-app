@@ -669,6 +669,12 @@
         "oneWeek": "Behåller artiklar i 1 vecka",
         "oneMonth": "Behåller artiklar i 1 månad",
         "always": "Behåller artiklar för alltid"
+      },
+      "confirm": {
+        "title": "Ta bort äldre artiklar?",
+        "twoDays": "Artiklar i den här historien som är äldre än 2 dagar tas bort. Du kan inte ångra det.",
+        "oneWeek": "Artiklar i den här historien som är äldre än 1 vecka tas bort. Du kan inte ångra det.",
+        "oneMonth": "Artiklar i den här historien som är äldre än 1 månad tas bort. Du kan inte ångra det."
       }
     },
     "checkGap": "Mera kunde inte kontrollera mellan {{from}} och {{to}}"

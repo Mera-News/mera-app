@@ -733,6 +733,12 @@
         "oneWeek": "Uchováva články 1 týždeň",
         "oneMonth": "Uchováva články 1 mesiac",
         "always": "Uchováva články navždy"
+      },
+      "confirm": {
+        "title": "Vymazať staršie články?",
+        "twoDays": "Články v tomto príbehu staršie ako 2 dni sa vymažú. Túto akciu nemožno vrátiť späť.",
+        "oneWeek": "Články v tomto príbehu staršie ako 1 týždeň sa vymažú. Túto akciu nemožno vrátiť späť.",
+        "oneMonth": "Články v tomto príbehu staršie ako 1 mesiac sa vymažú. Túto akciu nemožno vrátiť späť."
       }
     },
     "checkGap": "Mera nemohla skontrolovať obdobie medzi {{from}} a {{to}}"

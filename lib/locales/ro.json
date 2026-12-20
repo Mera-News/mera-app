@@ -701,6 +701,12 @@
         "oneWeek": "Păstrează articolele timp de 1 săptămână",
         "oneMonth": "Păstrează articolele timp de 1 lună",
         "always": "Păstrează articolele pentru totdeauna"
+      },
+      "confirm": {
+        "title": "Ștergi articolele mai vechi?",
+        "twoDays": "Articolele din această poveste mai vechi de 2 zile vor fi șterse. Nu poți anula această acțiune.",
+        "oneWeek": "Articolele din această poveste mai vechi de 1 săptămână vor fi șterse. Nu poți anula această acțiune.",
+        "oneMonth": "Articolele din această poveste mai vechi de 1 lună vor fi șterse. Nu poți anula această acțiune."
       }
     },
     "checkGap": "Mera nu a putut verifica între {{from}} și {{to}}"

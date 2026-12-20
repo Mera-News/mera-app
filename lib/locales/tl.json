@@ -669,6 +669,12 @@
         "oneWeek": "Itinatago ang mga artikulo nang 1 linggo",
         "oneMonth": "Itinatago ang mga artikulo nang 1 buwan",
         "always": "Itinatago ang mga artikulo magpakailanman"
+      },
+      "confirm": {
+        "title": "Burahin ang mas lumang artikulo?",
+        "twoDays": "Made-delete ang mga artikulo sa kuwentong ito na mas matanda sa 2 araw. Hindi ito mababawi.",
+        "oneWeek": "Made-delete ang mga artikulo sa kuwentong ito na mas matanda sa 1 linggo. Hindi ito mababawi.",
+        "oneMonth": "Made-delete ang mga artikulo sa kuwentong ito na mas matanda sa 1 buwan. Hindi ito mababawi."
       }
     },
     "checkGap": "Hindi nasuri ni Mera ang panahon sa pagitan ng {{from}} at {{to}}"

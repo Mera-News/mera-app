@@ -1209,6 +1209,12 @@
         "oneWeek": "Conserva gli articoli per 1 settimana",
         "oneMonth": "Conserva gli articoli per 1 mese",
         "always": "Conserva gli articoli per sempre"
+      },
+      "confirm": {
+        "title": "Eliminare gli articoli più vecchi?",
+        "twoDays": "Gli articoli di questa storia più vecchi di 2 giorni verranno eliminati. Non è possibile annullare l'operazione.",
+        "oneWeek": "Gli articoli di questa storia più vecchi di 1 settimana verranno eliminati. Non è possibile annullare l'operazione.",
+        "oneMonth": "Gli articoli di questa storia più vecchi di 1 mese verranno eliminati. Non è possibile annullare l'operazione."
       }
     },
     "checkGap": "Mera non è riuscita a controllare tra {{from}} e {{to}}"

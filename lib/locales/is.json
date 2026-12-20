@@ -669,6 +669,12 @@
         "oneWeek": "Geymir greinar í 1 viku",
         "oneMonth": "Geymir greinar í 1 mánuð",
         "always": "Geymir greinar alltaf"
+      },
+      "confirm": {
+        "title": "Eyða eldri greinum?",
+        "twoDays": "Greinum í þessari frétt sem eru eldri en 2 daga verður eytt. Ekki er hægt að afturkalla þetta.",
+        "oneWeek": "Greinum í þessari frétt sem eru eldri en 1 viku verður eytt. Ekki er hægt að afturkalla þetta.",
+        "oneMonth": "Greinum í þessari frétt sem eru eldri en 1 mánuð verður eytt. Ekki er hægt að afturkalla þetta."
       }
     },
     "checkGap": "Mera gat ekki athugað milli {{from}} og {{to}}"

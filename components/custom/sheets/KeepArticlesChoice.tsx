@@ -1,10 +1,13 @@
 // "Keep articles for" (owner): how long one followed story keeps its articles, 2 days, 1 week, 1 month or
 // Always. The follow sheets show it above Cancel and Done after a new follow; the story page shows it under
-// its header. A tap writes at once (setStoryKeepFor), and a shorter window drops the older articles at once,
-// with no confirm (owner). The story comes as an id or as the search text it was followed with; with no
-// `value` the stored setting is read. `onChange` runs after the write landed (the story page reloads then).
+// its header. The line ends in a chip with the current value; a tap on it shows the buttons (owner). The same
+// or a longer window writes at once (setStoryKeepFor); a shorter one deletes the older articles, so it asks
+// first and writes only on Delete (owner). The story comes as an id or as the search text it was followed
+// with; with no `value` the stored setting is read. `onChange` runs after the write landed (the story page
+// reloads then).
+import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -14,6 +17,7 @@ import {
     STORY_KEEP_FOR_VALUES,
     type StoryKeepFor,
 } from '@/components/custom/onboarding/flow/deps';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import logger from '@/lib/logger';
 import { useColors } from '@/lib/theme/tokens';
@@ -25,6 +29,15 @@ const LABEL_KEY = {
     '1m': 'trackedStories.keepFor.oneMonth',
     always: 'trackedStories.keepFor.always',
 } as const satisfies Record<StoryKeepFor, string>;
+
+/** The question's body per shorter window (Always is never the shorter one). */
+const CONFIRM_KEY = {
+    '2d': 'trackedStories.keepFor.confirm.twoDays',
+    '1w': 'trackedStories.keepFor.confirm.oneWeek',
+    '1m': 'trackedStories.keepFor.confirm.oneMonth',
+} as const;
+
+const rank = (v: StoryKeepFor) => STORY_KEEP_FOR_VALUES.indexOf(v);
 
 export default function KeepArticlesChoice({
     storyId,
@@ -54,6 +67,9 @@ export default function KeepArticlesChoice({
         setStored(null);
     }
     const shown = pending ?? stored ?? value ?? null;
+    const [open, setOpen] = useState(false);
+    // A shorter window waiting on the question; nothing is written until Delete.
+    const [asking, setAsking] = useState<Exclude<StoryKeepFor, 'always'> | null>(null);
 
     useEffect(() => {
         let live = true;
@@ -73,38 +89,106 @@ export default function KeepArticlesChoice({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [storyId, search]);
 
-    const pick = async (next: StoryKeepFor) => {
-        if (!id || pending || next === shown) return;
+    const apply = async (next: StoryKeepFor) => {
+        if (!id) return;
         setPending(next);
         // A paired phone's command can reject when the server is out of reach.
         const ok = await setStoryKeepFor(id, next).catch(() => false);
         if (ok) setStored(next);
         setPending(null);
-        if (ok) onChange?.(next);
-        else toastManager.showError(t('errors.somethingWentWrong'), '');
+        if (ok) {
+            setOpen(false);
+            onChange?.(next);
+        } else toastManager.showError(t('errors.somethingWentWrong'), '');
+    };
+
+    const pick = (next: StoryKeepFor) => {
+        if (!id || !shown || pending || asking || next === shown) return;
+        if (next !== 'always' && rank(next) < rank(shown)) setAsking(next);
+        else void apply(next);
     };
 
     // Nothing until the story and its setting are known: a guessed value would flash.
     if (!id || !shown) return null;
     const label = t('trackedStories.keepFor.label');
+    const valueLabel = t(LABEL_KEY[shown]);
     return (
         <View style={styles.root} testID={testID}>
-            <Text style={[styles.label, { color: colors.ink2 }]} importantForAccessibility="no" accessibilityElementsHidden>
-                {label}
-            </Text>
-            <SegmentedControl<StoryKeepFor>
-                stretch
-                accessibilityLabel={label}
-                value={shown}
-                onChange={(next) => void pick(next)}
-                options={STORY_KEEP_FOR_VALUES.map((v) => ({ value: v, label: t(LABEL_KEY[v]) }))}
-                testID={`${testID}-control`}
+            <View style={styles.line}>
+                <Text style={[styles.label, { color: colors.ink2 }]} importantForAccessibility="no" accessibilityElementsHidden>
+                    {label}
+                </Text>
+                {/* Childless and labelled, over a hidden pill: a glyph inside a button reads on its own on iOS. */}
+                <Pressable
+                    onPress={() => setOpen((o) => !o)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${label}, ${valueLabel}`}
+                    accessibilityState={{ expanded: open }}
+                    testID={`${testID}-chip`}
+                    style={styles.chipFrame}
+                >
+                    <View
+                        style={[styles.pill, { backgroundColor: colors.surface, borderColor: colors.line }]}
+                        accessible={false}
+                        accessibilityElementsHidden
+                        importantForAccessibility="no-hide-descendants"
+                    >
+                        <Text style={[styles.chipLabel, { color: colors.ink }]} numberOfLines={1}>
+                            {valueLabel}
+                        </Text>
+                        <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={18} color={colors.ink2} />
+                    </View>
+                </Pressable>
+            </View>
+            {open ? (
+                <SegmentedControl<StoryKeepFor>
+                    stretch
+                    accessibilityLabel={label}
+                    value={shown}
+                    onChange={pick}
+                    options={STORY_KEEP_FOR_VALUES.map((v) => ({ value: v, label: t(LABEL_KEY[v]) }))}
+                    testID={`${testID}-control`}
+                />
+            ) : null}
+            {/* Its own native window: in the follow sheets this sits inside an RN Modal. */}
+            <ConfirmDialog
+                open={asking !== null}
+                useRNModal
+                destructive
+                title={t('trackedStories.keepFor.confirm.title')}
+                body={asking ? t(CONFIRM_KEY[asking]) : undefined}
+                confirmLabel={t('common.delete')}
+                cancelLabel={t('common.cancel')}
+                onConfirm={() => {
+                    const next = asking;
+                    setAsking(null);
+                    if (next) void apply(next);
+                }}
+                onCancel={() => setAsking(null)}
+                testID={`${testID}-confirm`}
             />
         </View>
     );
 }
 
+const PILL = 34;
+const FRAME = 44;
+
 const styles = StyleSheet.create({
     root: { gap: 8 },
-    label: { fontSize: 15, lineHeight: 21, fontWeight: '600' },
+    line: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+    label: { flexShrink: 1, fontSize: 15, lineHeight: 21, fontWeight: '600' },
+    // A 34pt pill in a 44pt frame, given back by negative margins (InlineChoiceChip's chip).
+    chipFrame: { minHeight: FRAME, marginVertical: -(FRAME - PILL) / 2, justifyContent: 'center' },
+    pill: {
+        height: PILL,
+        borderRadius: 999,
+        borderWidth: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        paddingLeft: 12,
+        paddingRight: 8,
+    },
+    chipLabel: { fontSize: 13, lineHeight: 18 },
 });

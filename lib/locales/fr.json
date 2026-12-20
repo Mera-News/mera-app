@@ -1213,6 +1213,12 @@
         "oneWeek": "Conserve les articles pendant 1 semaine",
         "oneMonth": "Conserve les articles pendant 1 mois",
         "always": "Conserve les articles pour toujours"
+      },
+      "confirm": {
+        "title": "Supprimer les articles plus anciens ?",
+        "twoDays": "Les articles de ce sujet vieux de plus de 2 jours seront supprimés. Impossible de revenir en arrière.",
+        "oneWeek": "Les articles de ce sujet vieux de plus de 1 semaine seront supprimés. Impossible de revenir en arrière.",
+        "oneMonth": "Les articles de ce sujet vieux de plus de 1 mois seront supprimés. Impossible de revenir en arrière."
       }
     },
     "checkGap": "Mera n'a pas pu vérifier entre {{from}} et {{to}}"

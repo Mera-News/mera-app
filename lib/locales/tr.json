@@ -1208,6 +1208,12 @@
         "oneWeek": "Makaleleri 1 hafta tutar",
         "oneMonth": "Makaleleri 1 ay tutar",
         "always": "Makaleleri süresiz tutar"
+      },
+      "confirm": {
+        "title": "Eski haberler silinsin mi?",
+        "twoDays": "Bu haberdeki 2 günden eski haberler silinecek. Bu işlem geri alınamaz.",
+        "oneWeek": "Bu haberdeki 1 haftadan eski haberler silinecek. Bu işlem geri alınamaz.",
+        "oneMonth": "Bu haberdeki 1 aydan eski haberler silinecek. Bu işlem geri alınamaz."
       }
     },
     "checkGap": "Mera {{from}} ile {{to}} arasını kontrol edemedi"

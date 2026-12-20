@@ -765,6 +765,12 @@
         "oneWeek": "Iżomm l-artikoli għal ġimgħa",
         "oneMonth": "Iżomm l-artikoli għal xahar",
         "always": "Iżomm l-artikoli dejjem"
+      },
+      "confirm": {
+        "title": "Titlu ta' artikoli aktar qodma?",
+        "twoDays": "L-artikoli f'din l-istorja li huma aktar minn 2 ijiem se jitneħħew. Ma tistax tirritorna lura minn dan.",
+        "oneWeek": "L-artikoli f'din l-istorja li huma aktar minn ġimgħa se jitneħħew. Ma tistax tirritorna lura minn dan.",
+        "oneMonth": "L-artikoli f'din l-istorja li huma aktar minn xahar se jitneħħew. Ma tistax tirritorna lura minn dan."
       }
     },
     "checkGap": "Mera ma setgħetx tiċċekkja bejn {{from}} u {{to}}"

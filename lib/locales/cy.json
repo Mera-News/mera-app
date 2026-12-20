@@ -797,6 +797,12 @@
         "oneWeek": "Yn cadw erthyglau am 1 wythnos",
         "oneMonth": "Yn cadw erthyglau am 1 mis",
         "always": "Yn cadw erthyglau bob amser"
+      },
+      "confirm": {
+        "title": "Dileu erthyglau hŷn?",
+        "twoDays": "Bydd erthyglau yn y stori hon sy'n hŷn na 2 ddiwrnod yn cael eu dileu. Ni allwch ddadwneud hyn.",
+        "oneWeek": "Bydd erthyglau yn y stori hon sy'n hŷn na 1 wythnos yn cael eu dileu. Ni allwch ddadwneud hyn.",
+        "oneMonth": "Bydd erthyglau yn y stori hon sy'n hŷn na 1 mis yn cael eu dileu. Ni allwch ddadwneud hyn."
       }
     },
     "checkGap": "Ni allai Mera wirio rhwng {{from}} a {{to}}"

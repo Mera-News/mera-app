@@ -733,6 +733,12 @@
         "oneWeek": "Straipsniai saugomi 1 savaitę",
         "oneMonth": "Straipsniai saugomi 1 mėnesį",
         "always": "Straipsniai saugomi visada"
+      },
+      "confirm": {
+        "title": "Ištrinti senesnius straipsnius?",
+        "twoDays": "Šios istorijos straipsniai, senesni nei 2 dienos, bus ištrinti. Tai neatšaukiama.",
+        "oneWeek": "Šios istorijos straipsniai, senesni nei 1 savaitė, bus ištrinti. Tai neatšaukiama.",
+        "oneMonth": "Šios istorijos straipsniai, senesni nei 1 mėnuo, bus ištrinti. Tai neatšaukiama."
       }
     },
     "checkGap": "Mera negalėjo patikrinti laikotarpio nuo {{from}} iki {{to}}"

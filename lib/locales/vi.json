@@ -1190,6 +1190,12 @@
         "oneWeek": "Giữ bài viết trong 1 tuần",
         "oneMonth": "Giữ bài viết trong 1 tháng",
         "always": "Giữ bài viết mãi mãi"
+      },
+      "confirm": {
+        "title": "Xóa các bài báo cũ?",
+        "twoDays": "Các bài báo trong tin này cũ hơn 2 ngày sẽ bị xóa. Bạn không thể hoàn tác việc này.",
+        "oneWeek": "Các bài báo trong tin này cũ hơn 1 tuần sẽ bị xóa. Bạn không thể hoàn tác việc này.",
+        "oneMonth": "Các bài báo trong tin này cũ hơn 1 tháng sẽ bị xóa. Bạn không thể hoàn tác việc này."
       }
     },
     "checkGap": "Mera không thể kiểm tra từ {{from}} đến {{to}}"

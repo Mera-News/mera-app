@@ -1209,6 +1209,12 @@
         "oneWeek": "Mantém as matérias por 1 semana",
         "oneMonth": "Mantém as matérias por 1 mês",
         "always": "Mantém as matérias para sempre"
+      },
+      "confirm": {
+        "title": "Excluir artigos mais antigos?",
+        "twoDays": "Artigos desta história com mais de 2 dias serão excluídos. Não é possível desfazer isso.",
+        "oneWeek": "Artigos desta história com mais de 1 semana serão excluídos. Não é possível desfazer isso.",
+        "oneMonth": "Artigos desta história com mais de 1 mês serão excluídos. Não é possível desfazer isso."
       }
     },
     "checkGap": "A Mera não conseguiu verificar entre {{from}} e {{to}}"

@@ -669,6 +669,12 @@
         "oneWeek": "Huweka makala kwa wiki 1",
         "oneMonth": "Huweka makala kwa mwezi 1",
         "always": "Huweka makala milele"
+      },
+      "confirm": {
+        "title": "Ufute makala za zamani?",
+        "twoDays": "Makala za habari hii zilizo za zaidi ya siku 2 zitafutwa. Huwezi kurudisha hili.",
+        "oneWeek": "Makala za habari hii zilizo za zaidi ya wiki 1 zitafutwa. Huwezi kurudisha hili.",
+        "oneMonth": "Makala za habari hii zilizo za zaidi ya mwezi 1 zitafutwa. Huwezi kurudisha hili."
       }
     },
     "checkGap": "Mera haikuweza kukagua kati ya {{from}} na {{to}}"

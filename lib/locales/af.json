@@ -669,6 +669,12 @@
         "oneWeek": "Hou artikels vir 1 week",
         "oneMonth": "Hou artikels vir 1 maand",
         "always": "Hou artikels vir altyd"
+      },
+      "confirm": {
+        "title": "Vee ouer artikels uit?",
+        "twoDays": "Artikels in hierdie storie wat ouer as 2 dae is, sal uitgevee word. Jy kan dit nie ongedaan maak nie.",
+        "oneWeek": "Artikels in hierdie storie wat ouer as 1 week is, sal uitgevee word. Jy kan dit nie ongedaan maak nie.",
+        "oneMonth": "Artikels in hierdie storie wat ouer as 1 maand is, sal uitgevee word. Jy kan dit nie ongedaan maak nie."
       }
     },
     "checkGap": "Mera kon nie tussen {{from}} en {{to}} nagaan nie"

@@ -413,14 +413,14 @@ async function expectKeepChoiceAboveDone(sheet: string) {
     const footerRow = done.parent!;
     const column = footerTop.parent!.children as unknown[];
     expect(column.indexOf(footerTop)).toBeLessThan(column.indexOf(footerRow));
-    expect(within(choice).getByLabelText('Keep articles for')).toBeTruthy();
     // A new follow keeps 2 days (the story is not in the database here, so the default shows).
+    expect(within(choice).getByLabelText('Keep articles for, 2 days')).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-chip`)));
+    expect(within(choice).getByLabelText('Keep articles for')).toBeTruthy();
     expect(screen.getByTestId(`${sheet}-keep-for-control-2d`).props.accessibilityState).toMatchObject({ checked: true });
     await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-control-1w`)));
     expect(mockSetKeep).toHaveBeenCalledWith('story-1', '1w');
-    await waitFor(() =>
-        expect(screen.getByTestId(`${sheet}-keep-for-control-1w`).props.accessibilityState).toMatchObject({ checked: true }),
-    );
+    await waitFor(() => expect(within(choice).getByLabelText('Keep articles for, 1 week')).toBeTruthy());
 }
 
 describe('Keep articles for', () => {
@@ -471,6 +471,7 @@ describe('Keep articles for', () => {
         await render(tree());
         await act(async () => openFollowTrendingSheet('ECB rate decision'));
         await screen.findByTestId('sheet-follow-trending-keep-for');
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-keep-for-chip')));
         await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-keep-for-control-always')));
         await waitFor(() => expect(error).toHaveBeenCalledTimes(1));
         expect(screen.getByTestId('sheet-follow-trending-keep-for-control-2d').props.accessibilityState).toMatchObject({ checked: true });

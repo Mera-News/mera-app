@@ -673,6 +673,12 @@
         "oneWeek": "Keeps articles for 1 week",
         "oneMonth": "Keeps articles for 1 month",
         "always": "Keeps articles always"
+      },
+      "confirm": {
+        "title": "Delete older articles?",
+        "twoDays": "Articles in this story older than 2 days will be deleted. You can't undo this.",
+        "oneWeek": "Articles in this story older than 1 week will be deleted. You can't undo this.",
+        "oneMonth": "Articles in this story older than 1 month will be deleted. You can't undo this."
       }
     },
     "checkGap": "Mera couldn't check between {{from}} and {{to}}"

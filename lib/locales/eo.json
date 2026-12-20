@@ -669,6 +669,12 @@
         "oneWeek": "Konservas artikolojn dum 1 semajno",
         "oneMonth": "Konservas artikolojn dum 1 monato",
         "always": "Konservas artikolojn por ĉiam"
+      },
+      "confirm": {
+        "title": "Ĉu forigi pli malnovajn artikolojn?",
+        "twoDays": "Artikoloj en ĉi tiu temo pli malnovaj ol 2 tagoj estos forigitaj. Vi ne povas malfari tion.",
+        "oneWeek": "Artikoloj en ĉi tiu temo pli malnovaj ol 1 semajno estos forigitaj. Vi ne povas malfari tion.",
+        "oneMonth": "Artikoloj en ĉi tiu temo pli malnovaj ol 1 monato estos forigitaj. Vi ne povas malfari tion."
       }
     },
     "checkGap": "Mera ne povis kontroli inter {{from}} kaj {{to}}"

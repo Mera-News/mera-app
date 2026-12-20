@@ -669,6 +669,12 @@
         "oneWeek": "Beholder artikler i 1 uke",
         "oneMonth": "Beholder artikler i 1 måned",
         "always": "Beholder artikler for alltid"
+      },
+      "confirm": {
+        "title": "Slette eldre artikler?",
+        "twoDays": "Artikler i denne saken som er eldre enn 2 dager, blir slettet. Du kan ikke angre dette.",
+        "oneWeek": "Artikler i denne saken som er eldre enn 1 uke, blir slettet. Du kan ikke angre dette.",
+        "oneMonth": "Artikler i denne saken som er eldre enn 1 måned, blir slettet. Du kan ikke angre dette."
       }
     },
     "checkGap": "Mera klarte ikke å sjekke mellom {{from}} og {{to}}"

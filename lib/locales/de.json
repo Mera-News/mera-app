@@ -1206,6 +1206,12 @@
         "oneWeek": "Behält Artikel 1 Woche lang",
         "oneMonth": "Behält Artikel 1 Monat lang",
         "always": "Behält Artikel für immer"
+      },
+      "confirm": {
+        "title": "Ältere Artikel löschen?",
+        "twoDays": "Artikel in dieser Story, die älter als 2 Tage sind, werden gelöscht. Das kannst du nicht rückgängig machen.",
+        "oneWeek": "Artikel in dieser Story, die älter als 1 Woche sind, werden gelöscht. Das kannst du nicht rückgängig machen.",
+        "oneMonth": "Artikel in dieser Story, die älter als 1 Monat sind, werden gelöscht. Das kannst du nicht rückgängig machen."
       }
     },
     "checkGap": "Mera konnte zwischen {{from}} und {{to}} nicht prüfen"

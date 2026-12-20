@@ -1209,6 +1209,12 @@
         "oneWeek": "Guarda los artículos durante 1 semana",
         "oneMonth": "Guarda los artículos durante 1 mes",
         "always": "Guarda los artículos siempre"
+      },
+      "confirm": {
+        "title": "¿Eliminar artículos antiguos?",
+        "twoDays": "Se eliminarán los artículos de esta historia con más de 2 días. No puedes deshacer esta acción.",
+        "oneWeek": "Se eliminarán los artículos de esta historia con más de 1 semana. No puedes deshacer esta acción.",
+        "oneMonth": "Se eliminarán los artículos de esta historia con más de 1 mes. No puedes deshacer esta acción."
       }
     },
     "checkGap": "Mera no pudo revisar entre {{from}} y {{to}}"

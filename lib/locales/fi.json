@@ -669,6 +669,12 @@
         "oneWeek": "Säilyttää artikkelit 1 viikon ajan",
         "oneMonth": "Säilyttää artikkelit 1 kuukauden ajan",
         "always": "Säilyttää artikkelit aina"
+      },
+      "confirm": {
+        "title": "Poistetaanko vanhemmat artikkelit?",
+        "twoDays": "Tämän uutisen yli 2 päivää vanhat artikkelit poistetaan. Tätä ei voi peruuttaa.",
+        "oneWeek": "Tämän uutisen yli viikon vanhat artikkelit poistetaan. Tätä ei voi peruuttaa.",
+        "oneMonth": "Tämän uutisen yli kuukauden vanhat artikkelit poistetaan. Tätä ei voi peruuttaa."
       }
     },
     "checkGap": "Mera ei voinut tarkistaa ajanjaksoa {{from}} ja {{to}} välillä"

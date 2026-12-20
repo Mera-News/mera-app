@@ -765,6 +765,12 @@
         "oneWeek": "Coinníonn sé altanna ar feadh 1 seachtain",
         "oneMonth": "Coinníonn sé altanna ar feadh 1 mhí",
         "always": "Coinníonn altanna go deo"
+      },
+      "confirm": {
+        "title": "Scrios altanna níos sine?",
+        "twoDays": "Scriosfar altanna sa scéal seo atá níos sine ná 2 lá. Ní féidir é seo a chealú.",
+        "oneWeek": "Scriosfar altanna sa scéal seo atá níos sine ná 1 seachtain. Ní féidir é seo a chealú.",
+        "oneMonth": "Scriosfar altanna sa scéal seo atá níos sine ná 1 mhí. Ní féidir é seo a chealú."
       }
     },
     "checkGap": "Ní raibh Mera in ann seiceáil idir {{from}} agus {{to}}"
