@@ -1677,7 +1677,6 @@
       "placeTitle": "Cén áit ar cheart nuacht faoi \"{{fact}}\" teacht uaithi?",
       "placeNote": "Is ó {{site}} an scéal seo, suíomh i {{country}}.",
       "anyCountry": "Tá aon tír go maith",
-      "placeOnly": "{{place}} amháin",
       "chooseCountry": "Roghnaigh tír",
       "willRecheck": "Seiceálfaidh Mera é seo arís",
       "siteTitle": "Faoi {{site}}",

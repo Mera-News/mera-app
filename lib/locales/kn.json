@@ -1566,7 +1566,6 @@
       "placeTitle": "\"{{fact}}\" ಸುದ್ದಿ ಎಲ್ಲಿಂದ ಬರಬೇಕು?",
       "placeNote": "ಈ ಸುದ್ದಿ {{country}} ದಲ್ಲಿರುವ {{site}} ಯಿಂದ ಬಂದಿದೆ.",
       "anyCountry": "ಯಾವ ದೇಶವಾದರೂ ಸರಿ",
-      "placeOnly": "{{place}} ಮಾತ್ರ",
       "chooseCountry": "ಒಂದು ದೇಶ ಆಯ್ಕೆ ಮಾಡಿ",
       "willRecheck": "ಮೇರಾ ಇದನ್ನು ಮತ್ತೆ ಪರಿಶೀಲಿಸುತ್ತದೆ",
       "siteTitle": "{{site}} ಬಗ್ಗೆ",

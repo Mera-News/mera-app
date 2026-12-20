@@ -1575,7 +1575,6 @@
       "placeTitle": "Where should news for \"{{fact}}\" come from?",
       "placeNote": "This story is from {{site}}, a site in {{country}}.",
       "anyCountry": "Any country is fine",
-      "placeOnly": "{{place}} only",
       "chooseCountry": "Choose a country",
       "willRecheck": "Mera will check this again",
       "siteTitle": "About {{site}}",

@@ -1566,7 +1566,6 @@
       "placeTitle": "Hvor skal nyheder om \"{{fact}}\" komme fra?",
       "placeNote": "Historien er fra {{site}}, en hjemmeside i {{country}}.",
       "anyCountry": "Ethvert land er fint",
-      "placeOnly": "Kun {{place}}",
       "chooseCountry": "Vælg et land",
       "willRecheck": "Mera tjekker dette igen",
       "siteTitle": "Om {{site}}",

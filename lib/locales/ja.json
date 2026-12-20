@@ -1344,7 +1344,6 @@
       "placeTitle": "「{{fact}}」のニュースはどこのものがよいですか？",
       "placeNote": "この記事は{{country}}のサイト、{{site}}のものです。",
       "anyCountry": "どの国でもかまいません",
-      "placeOnly": "{{place}}のみ",
       "chooseCountry": "国を選ぶ",
       "willRecheck": "メラがもう一度確認します",
       "siteTitle": "{{site}}について",

@@ -4,24 +4,24 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { scoreCase, summarize, type EvalCase } from './fact-places-eval';
 
-const city: EvalCase = { id: 'a', statement: 's', expect: { level: 'city', place: 'IN|Madhya Pradesh|Bhopal' }, alsoOk: ['IN|Madhya Pradesh'] };
+const ctry: EvalCase = { id: 'a', statement: 's', expect: { level: 'country', place: 'IN' }, alsoOk: ['South Asia'] };
 const glob: EvalCase = { id: 'g', statement: 's', expect: { level: 'global', place: 'GLOBAL' } };
 const one = (c: EvalCase, a: string | null) => scoreCase(c, [a]);
 
 test('exact answer is correct, and a hit at every measure', () => {
-  const s = one(city, 'IN|Madhya Pradesh|Bhopal');
+  const s = one(ctry, 'IN');
   assert.deepEqual([s.correct[0], s.countryHit[0], s.levelHit[0], s.wrong[0]], [true, true, true, false]);
 });
 test('alsoOk answer counts as correct even at another level', () => {
-  const s = one(city, 'IN|Madhya Pradesh');
+  const s = one(ctry, 'South Asia');
   assert.deepEqual([s.correct[0], s.levelHit[0], s.wrong[0]], [true, true, false]);
 });
-test('right country, wrong level: country hit, level miss, not wrong', () => {
-  const s = one(city, 'IN');
-  assert.deepEqual([s.correct[0], s.countryHit[0], s.levelHit[0], s.wrong[0]], [false, true, false, false]);
+test('a bloc for a country fact: level miss, not wrong', () => {
+  const s = one(ctry, 'EU');
+  assert.deepEqual([s.correct[0], s.levelHit[0], s.wrong[0]], [false, false, false]);
 });
 test('wrong country is a wrong place', () => {
-  const s = one(city, 'PK|Punjab|Lahore');
+  const s = one(ctry, 'PK');
   assert.deepEqual([s.countryHit[0], s.levelHit[0], s.wrong[0]], [false, true, true]);
 });
 test('GLOBAL expected, country answered: wrong place, no country eligibility', () => {
@@ -29,11 +29,11 @@ test('GLOBAL expected, country answered: wrong place, no country eligibility', (
   assert.deepEqual([s.countryHit[0], s.levelHit[0], s.wrong[0]], [null, false, true]);
 });
 test('missing answer is a miss, never wrong', () => {
-  const s = one(city, null);
+  const s = one(ctry, null);
   assert.deepEqual([s.correct[0], s.countryHit[0], s.levelHit[0], s.wrong[0]], [false, false, false, false]);
 });
 test('summarize applies the bar', () => {
-  const r = summarize([one(city, 'IN|Madhya Pradesh|Bhopal'), one(glob, 'GLOBAL')]);
+  const r = summarize([one(ctry, 'IN'), one(glob, 'GLOBAL')]);
   assert.equal(r.pass, true);
-  assert.equal(summarize([one(city, null)]).pass, false);
+  assert.equal(summarize([one(ctry, null)]).pass, false);
 });

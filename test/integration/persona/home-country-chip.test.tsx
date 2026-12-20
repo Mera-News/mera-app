@@ -75,11 +75,11 @@ describe('useHomeCountryChip', () => {
         expect(await getFacts()).toHaveLength(1);
     });
 
-    it('is null once a home location exists, but a work location does not hide it', async () => {
-        await seedPlace('NLD', 'Amsterdam', 'work');
+    it('is null once the reader gave their country, but a place Mera derived does not hide it', async () => {
+        await seedPlace('FR', 'llm');
         const first = await renderHook(() => useHomeCountryChip());
         await waitFor(() => expect(first.result.current.country).not.toBeNull());
-        await seedPlace('NLD', 'Amsterdam', 'home');
+        await seedPlace('NL', 'user');
         await waitFor(() => expect(first.result.current.country).toBeNull());
     });
 

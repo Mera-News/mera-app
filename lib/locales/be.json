@@ -1640,7 +1640,6 @@
       "placeTitle": "Адкуль павінны прыходзіць навіны для «{{fact}}»?",
       "placeNote": "Гэтая навіна з {{site}}, сайта ў краіне {{country}}.",
       "anyCountry": "Любая краіна падыходзіць",
-      "placeOnly": "Толькі {{place}}",
       "chooseCountry": "Абраць краіну",
       "willRecheck": "Мера праверыць гэта яшчэ раз",
       "siteTitle": "Пра {{site}}",

@@ -1566,7 +1566,6 @@
       "placeTitle": "Habari za \"{{fact}}\" zitoke wapi?",
       "placeNote": "Habari hii ni kutoka {{site}}, tovuti ya {{country}}.",
       "anyCountry": "Nchi yoyote inafaa",
-      "placeOnly": "{{place}} pekee",
       "chooseCountry": "Chagua nchi",
       "willRecheck": "Mera itaangalia hili tena",
       "siteTitle": "Kuhusu {{site}}",

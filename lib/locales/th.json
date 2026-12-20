@@ -1345,7 +1345,6 @@
       "placeTitle": "ข่าวเรื่อง “{{fact}}” ควรมาจากที่ไหน",
       "placeNote": "ข่าวนี้มาจาก {{site}} ซึ่งเป็นเว็บไซต์ใน{{country}}",
       "anyCountry": "ประเทศไหนก็ได้",
-      "placeOnly": "เฉพาะ{{place}}",
       "chooseCountry": "เลือกประเทศ",
       "willRecheck": "เมร่า จะตรวจสอบอีกครั้ง",
       "siteTitle": "เกี่ยวกับ {{site}}",

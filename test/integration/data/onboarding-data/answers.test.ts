@@ -2,6 +2,8 @@
 // publication-preference and settings services on the in-memory database. Faked: the scheduler's
 // trigger (no feed sync runs) and the geo sweep (its model call), both at their module edge.
 import { firstValueFrom } from 'rxjs';
+import database from '@/lib/database';
+import type LocationModel from '@/lib/database/models/Location';
 
 import { addFact, getFacts } from '@/lib/database/services/fact-service';
 import * as geo from '@/lib/database/services/geo-derivation-service';
@@ -13,6 +15,7 @@ import { followOnboardingStory, saveCountryFact, saveOnboardingCountry, saveOnbo
 import { releaseCountryRow, __resetOnboardingBackgroundForTests } from '@/lib/onboarding-data/background';
 import {
     clearOnboardingStep,
+    isCountryRow,
     observeOnboardingCounts,
     readOnboardingStep,
     writeOnboardingStep,
@@ -37,7 +40,25 @@ afterEach(async () => {
     jest.restoreAllMocks();
 });
 
-const countryRows = async () => (await getAllLocations()).filter((l) => l.role === 'home' && !l.city);
+const countryRows = async () => (await getAllLocations()).filter(isCountryRow);
+
+/** A residence row the way builds before country-only places wrote it: a city, role home, linked to its fact. */
+const olderResidenceRow = (countryCode: string, city: string, sourceFactId: string) =>
+    database.write(() =>
+        database.get<LocationModel>('locations').create((l) => {
+            l.city = city;
+            l.region = null;
+            l.countryCode = countryCode;
+            l.role = 'home';
+            l.weight = 1;
+            l.validUntil = null;
+            l.pinnedForWeather = false;
+            l.provenance = 'llm';
+            l.sourceFactId = sourceFactId;
+            l.createdAt = new Date();
+            l.updatedAt = new Date();
+        }),
+    );
 const counts = () => firstValueFrom(observeOnboardingCounts());
 
 describe('the step row', () => {
@@ -129,21 +150,31 @@ describe('facts', () => {
 });
 
 describe('releasing the country row', () => {
-    it('goes once a residence fact has its own home row in that country', async () => {
+    it('stays when the residence fact’s place lands in the same country: it dedupes onto the row, unlinked', async () => {
+        await saveOnboardingCountry('NL');
+        const fact = await addFact('Lives in Nieuw-West, Amsterdam', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        await upsertLocation({ countryCode: 'NL', provenance: 'llm', sourceFactId: fact.id });
+        expect(await releaseCountryRow()).toBe(0);
+        const rows = await countryRows();
+        expect(rows.map((r) => [r.countryCode, r.sourceFactId])).toEqual([['NL', null]]);
+        expect((await counts()).country).toBe('NL');
+    });
+
+    it('goes once an older build gave the residence fact its own city row in that country', async () => {
         await saveOnboardingCountry('NL');
         const fact = await addFact('Lives in Nieuw-West, Amsterdam', undefined, { attribute: CANONICAL_LOCATION_KEY });
         expect(await releaseCountryRow()).toBe(0); // no place row yet
 
-        await upsertLocation({ city: 'Amsterdam', countryCode: 'NL', role: 'home', provenance: 'llm', sourceFactId: fact.id });
+        await olderResidenceRow('NL', 'Amsterdam', fact.id);
         expect(await releaseCountryRow()).toBe(1);
         expect(await countryRows()).toEqual([]);
-        expect((await counts()).country).toBe('NL'); // from the place row now
+        expect((await getAllLocations()).map((l) => [l.countryCode, l.city])).toEqual([['NL', 'Amsterdam']]);
     });
 
     it('stays when the place row is in another country', async () => {
         await saveOnboardingCountry('NL');
         const fact = await addFact('Lives in Lisbon', undefined, { attribute: CANONICAL_LOCATION_KEY });
-        await upsertLocation({ city: 'Lisbon', countryCode: 'PT', role: 'home', provenance: 'llm', sourceFactId: fact.id });
+        await upsertLocation({ countryCode: 'PT', provenance: 'llm', sourceFactId: fact.id });
         expect(await releaseCountryRow()).toBe(0);
         expect((await counts()).country).toBe('NL'); // the country step's row wins
     });

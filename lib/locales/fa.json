@@ -1566,7 +1566,6 @@
       "placeTitle": "خبر «{{fact}}» باید از کجا بیاید؟",
       "placeNote": "این خبر از {{site}} است، سایتی در {{country}}.",
       "anyCountry": "هر کشوری خوب است",
-      "placeOnly": "فقط {{place}}",
       "chooseCountry": "یک کشور انتخاب کنید",
       "willRecheck": "میرا این را دوباره بررسی می‌کند",
       "siteTitle": "درباره {{site}}",

@@ -1362,7 +1362,6 @@
       "placeTitle": "Waar moet nieuws over „{{fact}}” vandaan komen?",
       "placeNote": "Dit bericht komt van {{site}}, een site in {{country}}.",
       "anyCountry": "Elk land is goed",
-      "placeOnly": "Alleen {{place}}",
       "chooseCountry": "Kies een land",
       "willRecheck": "Mera kijkt hier nog eens naar",
       "siteTitle": "Over {{site}}",

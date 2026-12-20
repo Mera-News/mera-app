@@ -1364,7 +1364,6 @@
       "placeTitle": "“{{fact}}” haberleri nereden gelmeli?",
       "placeNote": "Bu haber {{country}} ülkesindeki {{site}} sitesinden.",
       "anyCountry": "Herhangi bir ülke olur",
-      "placeOnly": "Sadece {{place}}",
       "chooseCountry": "Ülke seç",
       "willRecheck": "Mera bunu yeniden kontrol edecek",
       "siteTitle": "{{site}} hakkında",

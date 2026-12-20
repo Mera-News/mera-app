@@ -1566,7 +1566,6 @@
       "placeTitle": "Mistä uutiset aiheesta \"{{fact}}\" pitäisi tulla?",
       "placeNote": "Tämä juttu on sivustolta {{site}}, joka on maassa {{country}}.",
       "anyCountry": "Mikä tahansa maa käy",
-      "placeOnly": "Vain {{place}}",
       "chooseCountry": "Valitse maa",
       "willRecheck": "Mera tarkistaa tämän uudelleen",
       "siteTitle": "Tietoa sivustosta {{site}}",

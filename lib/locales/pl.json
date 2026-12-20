@@ -1434,7 +1434,6 @@
       "placeTitle": "Skąd mają pochodzić wiadomości o „{{fact}}”?",
       "placeNote": "Ten artykuł pochodzi z serwisu {{site}}, który działa w kraju: {{country}}.",
       "anyCountry": "Dowolny kraj jest w porządku",
-      "placeOnly": "Tylko {{place}}",
       "chooseCountry": "Wybierz kraj",
       "willRecheck": "Mera sprawdzi to jeszcze raz",
       "siteTitle": "O serwisie {{site}}",

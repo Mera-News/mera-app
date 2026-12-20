@@ -1344,7 +1344,6 @@
       "placeTitle": "“{{fact}}” 소식은 어디서 오면 좋을까요?",
       "placeNote": "이 기사는 {{country}}에 있는 사이트 {{site}}의 기사예요.",
       "anyCountry": "어느 나라든 괜찮아요",
-      "placeOnly": "{{place}}만",
       "chooseCountry": "국가 선택",
       "willRecheck": "메라가 다시 확인할게요",
       "siteTitle": "{{site}}에 대해",

@@ -1566,7 +1566,6 @@
       "placeTitle": "Varifrån ska nyheter om \"{{fact}}\" komma?",
       "placeNote": "Den här artikeln är från {{site}}, en sajt i {{country}}.",
       "anyCountry": "Vilket land som helst är bra",
-      "placeOnly": "Bara {{place}}",
       "chooseCountry": "Välj ett land",
       "willRecheck": "Mera kollar det här igen",
       "siteTitle": "Om {{site}}",

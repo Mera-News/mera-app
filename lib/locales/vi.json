@@ -1346,7 +1346,6 @@
       "placeTitle": "Tin cho “{{fact}}” nên đến từ đâu?",
       "placeNote": "Tin này từ {{site}}, một trang ở {{country}}.",
       "anyCountry": "Nước nào cũng được",
-      "placeOnly": "Chỉ {{place}}",
       "chooseCountry": "Chọn một quốc gia",
       "willRecheck": "Mera sẽ kiểm tra lại",
       "siteTitle": "Về {{site}}",

@@ -1566,7 +1566,6 @@
       "placeTitle": "Hvaðan ættu fréttir um \"{{fact}}\" að koma?",
       "placeNote": "Þessi frétt er frá {{site}}, vef í {{country}}.",
       "anyCountry": "Hvaða land sem er",
-      "placeOnly": "Aðeins {{place}}",
       "chooseCountry": "Veldu land",
       "willRecheck": "Mera mun athuga þetta aftur",
       "siteTitle": "Um {{site}}",

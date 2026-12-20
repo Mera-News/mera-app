@@ -1362,7 +1362,6 @@
       "placeTitle": "Woher sollen Nachrichten zu „{{fact}}“ kommen?",
       "placeNote": "Diese Meldung stammt von {{site}}, einer Seite in {{country}}.",
       "anyCountry": "Jedes Land ist in Ordnung",
-      "placeOnly": "Nur {{place}}",
       "chooseCountry": "Land auswählen",
       "willRecheck": "Mera prüft das noch einmal",
       "siteTitle": "Zu {{site}}",

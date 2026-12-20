@@ -92,12 +92,9 @@ function leafNeedsConfirm(node: FeedbackTreeNode): boolean {
     return !!node.leaf?.confirm && (node.leaf.actions?.length ?? 0) > 0;
 }
 
-/** A place option as its row reads: GLOBAL is "Any country is fine", a region
- *  or a city reads "<name> only". */
+/** A place option as its row reads: GLOBAL is "Any country is fine", a country its name. */
 function placeLabel(t: TFunction, o: FactPlaceOption): string {
-    if (o.level === 'global') return t('feedbackTree.menu.anyCountry');
-    if (o.level === 'region' || o.level === 'city') return t('feedbackTree.menu.placeOnly', { place: o.label });
-    return o.label;
+    return o.level === 'global' ? t('feedbackTree.menu.anyCountry') : o.label;
 }
 
 /** The reason a prefilled report gives. Never the reader's fact: a row label
@@ -202,16 +199,14 @@ export function useFeedbackHub(d: FeedbackHubDeps) {
                     if (!f) return;
                     /* eslint-disable @typescript-eslint/no-require-imports */
                     const { getAll } = require('@/lib/database/services/location-service') as typeof import('@/lib/database/services/location-service');
-                    const { suggestFactPlaceOptions } = require('@/lib/news-harness/persona-management/fact-places') as typeof import('@/lib/news-harness/persona-management/fact-places');
+                    const { ownCountry, ownCountryFirst, suggestFactPlaceOptions } = require('@/lib/news-harness/persona-management/fact-places') as typeof import('@/lib/news-harness/persona-management/fact-places');
                     const { getFacts } = require('@/lib/database/services/fact-service') as typeof import('@/lib/database/services/fact-service');
                     /* eslint-enable @typescript-eslint/no-require-imports */
                     const [rows, facts] = await Promise.all([getAll(), getFacts()]);
                     const full = facts.find((x) => x.id === f.id);
-                    const places = rows.map((l) => ({
+                    // The reader's own country first, then the rest as added.
+                    const places = ownCountryFirst(rows, ownCountry(facts, rows)).map((l) => ({
                         countryCode: (l.countryCode ?? '').toUpperCase(),
-                        region: l.region ?? null,
-                        city: l.city ?? null,
-                        role: l.role,
                     }));
                     placeOpenRef.current = true;
                     depsRef.current.push({

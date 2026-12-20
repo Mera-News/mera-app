@@ -1566,7 +1566,6 @@
       "placeTitle": "De kie devus veni novaĵoj pri “{{fact}}”?",
       "placeNote": "Ĉi tiu artikolo estas de {{site}}, retejo en {{country}}.",
       "anyCountry": "Ajna lando estas en ordo",
-      "placeOnly": "Nur {{place}}",
       "chooseCountry": "Elektu landon",
       "willRecheck": "Mera kontrolos ĉi tion denove",
       "siteTitle": "Pri {{site}}",

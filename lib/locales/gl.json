@@ -1603,7 +1603,6 @@
       "placeTitle": "De onde deberían vir as noticias sobre \"{{fact}}\"?",
       "placeNote": "Esta noticia é de {{site}}, un sitio de {{country}}.",
       "anyCountry": "Calquera país me vale",
-      "placeOnly": "Só {{place}}",
       "chooseCountry": "Escolle un país",
       "willRecheck": "Mera volverá revisar isto",
       "siteTitle": "Sobre {{site}}",

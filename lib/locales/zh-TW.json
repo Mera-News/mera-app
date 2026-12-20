@@ -1344,7 +1344,6 @@
       "placeTitle": "「{{fact}}」的新聞應來自哪裡？",
       "placeNote": "這則新聞來自 {{site}}，一個位於{{country}}的網站。",
       "anyCountry": "任何國家都可以",
-      "placeOnly": "僅限{{place}}",
       "chooseCountry": "選擇國家",
       "willRecheck": "梅拉會再檢查一次",
       "siteTitle": "關於 {{site}}",

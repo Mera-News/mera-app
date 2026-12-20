@@ -6,7 +6,9 @@
 // Runs the production place call (buildFactPlacesRequest / decodeFactPlaces,
 // SCORING_HEAD, FACT_PLACES_CALL gear, thinking off) over
 // fixtures/fact-places/cases.json, repeated, and scores each answer against the
-// labelled place. --dry-run prints the prompts and makes no network call.
+// labelled place. Facts keep countries only, so levels are anywhere, bloc and
+// country (the labels were collapsed to countries; the bar needs the owner's
+// sign-off again). --dry-run prints the prompts and makes no network call.
 // Scorer test: fact-places-eval.test.ts (node --test).
 
 import { readFileSync } from 'node:fs';
@@ -44,7 +46,7 @@ export interface CaseScore {
   wrong: boolean[];
 }
 
-const DEEP = new Set(['country', 'region', 'city']);
+const DEEP = new Set(['country']);
 
 export function scoreCase(c: EvalCase, answers: (string | null)[]): CaseScore {
   const exp = parsePlace(c.expect.place);
@@ -152,7 +154,7 @@ async function main(): Promise<number> {
     for (let r = 0; r < repeat; r++) {
       for (const facts of chunk(p.facts, FACT_PLACES_CALL.perCall)) {
         const batch = facts.map((f) => ({ id: f.id, statement: f.statement, rejected: [] as string[] }));
-        const req = buildFactPlacesRequest({ batch, otherFacts: context, readerPlaces: p.places });
+        const req = buildFactPlacesRequest({ batch, otherFacts: context, readerCountries: p.places.map((pl) => pl.countryCode) });
         let decoded = new Map<string, string>();
         if (dryRun) {
           if (r === 0) console.log(`--- ${p.id}\n[system]\n${req.systemPrompt}\n[user]\n${req.prompt}\n`);

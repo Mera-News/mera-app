@@ -1566,7 +1566,6 @@
       "placeTitle": "\"{{fact}}\" च्या बातम्या कुठून याव्यात?",
       "placeNote": "ही बातमी {{site}} ची आहे, जी {{country}} मधील साइट आहे.",
       "anyCountry": "कोणताही देश चालेल",
-      "placeOnly": "फक्त {{place}}",
       "chooseCountry": "देश निवडा",
       "willRecheck": "मेरा हे पुन्हा तपासेल",
       "siteTitle": "{{site}} बद्दल",

@@ -83,12 +83,8 @@ export async function seedInterest(statement: string, topics: (string | { text: 
   return { fact, topics: rows };
 }
 
-export async function seedPlace(
-  countryCode: string,
-  city: string | null,
-  role: 'home' | 'work' | 'travel' = 'home',
-) {
-  return upsertLocation({ city, countryCode, role });
+export async function seedPlace(countryCode: string, provenance: 'user' | 'llm' = 'user') {
+  return upsertLocation({ countryCode, provenance });
 }
 
 export { seedArticles, suggestionRows, type SeedArticle };

@@ -1566,7 +1566,6 @@
       "placeTitle": "Nga ku duhet të vijnë lajmet për \"{{fact}}\"?",
       "placeNote": "Ky lajm është nga {{site}}, një faqe në {{country}}.",
       "anyCountry": "Çdo vend është në rregull",
-      "placeOnly": "Vetëm {{place}}",
       "chooseCountry": "Zgjidh një vend",
       "willRecheck": "Mera do ta kontrollojë këtë përsëri",
       "siteTitle": "Rreth {{site}}",

@@ -1566,7 +1566,6 @@
       "placeTitle": "\"{{fact}}\" కోసం వార్తలు ఎక్కడి నుంచి రావాలి?",
       "placeNote": "ఈ వార్త {{site}} నుండి, ఇది {{country}} లోని సైట్.",
       "anyCountry": "ఏ దేశమైనా పర్వాలేదు",
-      "placeOnly": "{{place}} మాత్రమే",
       "chooseCountry": "ఒక దేశాన్ని ఎంచుకోండి",
       "willRecheck": "మేరా దీన్ని మళ్ళీ తనిఖీ చేస్తుంది",
       "siteTitle": "{{site}} గురించి",

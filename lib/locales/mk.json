@@ -1566,7 +1566,6 @@
       "placeTitle": "Од каде треба да доаѓаат вестите за „{{fact}}“?",
       "placeNote": "Овој текст е од {{site}}, сајт од {{country}}.",
       "anyCountry": "Која било земја е во ред",
-      "placeOnly": "Само {{place}}",
       "chooseCountry": "Избери земја",
       "willRecheck": "Мера ќе го провери ова повторно",
       "siteTitle": "За {{site}}",

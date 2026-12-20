@@ -1485,7 +1485,6 @@
       "placeTitle": "من أين يجب أن تأتي الأخبار عن «{{fact}}»؟",
       "placeNote": "هذا الخبر من {{site}}، وهو موقع في {{country}}.",
       "anyCountry": "أي بلد مناسب",
-      "placeOnly": "{{place}} فقط",
       "chooseCountry": "اختر بلدًا",
       "willRecheck": "ستتحقق ميرا من هذا مرة أخرى",
       "siteTitle": "حول {{site}}",

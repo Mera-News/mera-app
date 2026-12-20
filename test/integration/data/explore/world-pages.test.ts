@@ -7,6 +7,7 @@ import countries from 'i18n-iso-countries';
 import * as expoLocalization from 'expo-localization';
 import * as expoRouter from 'expo-router';
 import { deleteLocation, getAll as getAllLocations, upsertLocation } from '@/lib/database/services/location-service';
+import { addFact, setFactPlaces } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { addBrowseCountry, getBrowseCountries } from '@/lib/explore/browse-countries';
 import { addSuppressedScopeId, getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
@@ -18,6 +19,7 @@ import {
     worldPageId,
     type WorldPage,
 } from '@/lib/explore/world-pages';
+import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { resetPageOrders, usePageOrderStore } from '@/lib/navigation/page-order';
 
 const getLocales = expoLocalization.getLocales as unknown as jest.Mock;
@@ -31,7 +33,7 @@ const SUPPRESSED_KEY = 'explore_suppressed_scopes';
 const BROWSE_KEY = 'explore_browse_countries';
 
 const place = (countryCode: string, over: Partial<Parameters<typeof upsertLocation>[0]> = {}) =>
-    upsertLocation({ city: null, region: null, countryCode, role: 'home', ...over });
+    upsertLocation({ countryCode, ...over });
 
 /** Plain snapshot of a page, so no matcher ever sees more than ids and an origin. */
 const brief = (pages: readonly WorldPage[]) => pages.map((p) => `${p.id}:${p.origin}`);
@@ -45,8 +47,7 @@ const input = (over: Partial<Parameters<typeof deriveWorldPages>[0]> = {}) => ({
     storedOrder: null,
     ...over,
 });
-const loc = (countryCode: string, role: 'home' | 'work' = 'home') =>
-    ({ city: null, region: null, countryCode, role }) as const;
+const loc = (countryCode: string) => ({ countryCode }) as const;
 
 afterEach(() => {
     getLocales.mockReturnValue(US_LOCALE);
@@ -81,7 +82,7 @@ describe('deriveWorldPages', () => {
     it('subtracts suppressed scope ids (alpha-3) from places and browse countries', () => {
         const pages = deriveWorldPages(
             input({
-                locations: [loc('NL'), loc('FR', 'work')],
+                locations: [loc('NL'), loc('FR')],
                 browseCountries: ['DE'],
                 suppressedScopeIds: ['country:NLD', 'country:DEU'],
             }),
@@ -150,8 +151,8 @@ describe('addWorldCountry and removeWorldCountry', () => {
         expect((await getAllLocations()).map((l) => l.countryCode)).toEqual(['NL']);
     });
 
-    it('remove suppresses a place country whatever the location’s role', async () => {
-        await place('FR', { role: 'travel' });
+    it('remove suppresses a place country whatever wrote it', async () => {
+        await place('FR', { provenance: 'llm' });
         await removeWorldCountry('FR');
         expect(await getSuppressedScopeIds()).toEqual(['country:FRA']);
     });
@@ -241,12 +242,24 @@ describe('useWorldPages', () => {
         expect(brief(result.current.pages)).toEqual(['world:world', 'country:NL:place']);
     });
 
-    it('lists the home country first among the reader countries, so the cap of 10 never drops it', async () => {
-        for (const c of ['AR', 'AU', 'BE', 'BR', 'CA', 'CH', 'DE', 'DK', 'ES', 'FI']) await place(c, { role: 'work' });
-        await place('US');
+    it('lists the reader’s own country first among the reader countries, so the cap of 10 never drops it', async () => {
+        for (const c of ['AR', 'AU', 'BE', 'BR', 'CA', 'CH', 'DE', 'DK', 'ES', 'FI']) await place(c, { provenance: 'llm' });
+        await place('US'); // the onboarding country: typed by the reader, no city
         const { result } = await renderHook(() => useWorldPages());
         await waitFor(() => expect(result.current.countries).toHaveLength(11));
         expect(result.current.countries[0]).toBe('USA');
+    });
+
+    it('puts the residence fact’s country before the onboarding country, and follows a new residence fact', async () => {
+        await place('US');
+        await place('DE', { provenance: 'llm' });
+        const { result } = await renderHook(() => useWorldPages());
+        await waitFor(() => expect(result.current.countries).toEqual(['USA', 'DEU']));
+        await act(async () => {
+            const fact = await addFact('Lives in Berlin, Germany', undefined, { attribute: CANONICAL_LOCATION_KEY });
+            await setFactPlaces(fact.id, ['DE'], 'user');
+        });
+        await waitFor(() => expect(result.current.countries).toEqual(['DEU', 'USA']));
     });
 
     it('re-derives when a location row is added or removed underneath it', async () => {

@@ -1640,7 +1640,6 @@
       "placeTitle": "Iš kur turėtų ateiti naujienos dėl „{{fact}}“?",
       "placeNote": "Ši istorija iš {{site}}, svetainės šalyje {{country}}.",
       "anyCountry": "Tinka bet kuri šalis",
-      "placeOnly": "Tik {{place}}",
       "chooseCountry": "Pasirinkite šalį",
       "willRecheck": "Mera tai patikrins dar kartą",
       "siteTitle": "Apie {{site}}",

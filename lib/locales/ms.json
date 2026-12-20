@@ -1529,7 +1529,6 @@
       "placeTitle": "Dari mana berita untuk \"{{fact}}\" patut datang?",
       "placeNote": "Berita ini dari {{site}}, laman di {{country}}.",
       "anyCountry": "Mana-mana negara tidak mengapa",
-      "placeOnly": "{{place}} sahaja",
       "chooseCountry": "Pilih negara",
       "willRecheck": "Mera akan semak ini semula",
       "siteTitle": "Tentang {{site}}",

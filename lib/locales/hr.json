@@ -1603,7 +1603,6 @@
       "placeTitle": "Odakle bi vijesti za \"{{fact}}\" trebale dolaziti?",
       "placeNote": "Ova vijest je s {{site}}, stranice iz {{country}}.",
       "anyCountry": "Bilo koja zemlja je u redu",
-      "placeOnly": "Samo {{place}}",
       "chooseCountry": "Odaberi zemlju",
       "willRecheck": "Mera će ovo ponovno provjeriti",
       "siteTitle": "O {{site}}",

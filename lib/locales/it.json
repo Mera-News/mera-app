@@ -1365,7 +1365,6 @@
       "placeTitle": "Da dove devono arrivare le notizie su «{{fact}}»?",
       "placeNote": "Questa notizia è di {{site}}, un sito in {{country}}.",
       "anyCountry": "Va bene qualsiasi paese",
-      "placeOnly": "Solo {{place}}",
       "chooseCountry": "Scegli un paese",
       "willRecheck": "Mera controllerà di nuovo",
       "siteTitle": "Informazioni su {{site}}",

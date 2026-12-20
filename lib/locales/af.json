@@ -1566,7 +1566,6 @@
       "placeTitle": "Waar moet nuus oor \"{{fact}}\" vandaan kom?",
       "placeNote": "Hierdie berig is van {{site}}, 'n webwerf in {{country}}.",
       "anyCountry": "Enige land is goed",
-      "placeOnly": "Net {{place}}",
       "chooseCountry": "Kies 'n land",
       "willRecheck": "Mera sal dit weer nagaan",
       "siteTitle": "Oor {{site}}",

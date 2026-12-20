@@ -26,6 +26,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
+import { combineLatest } from 'rxjs';
 import logger from '@/lib/logger';
 import { applyPageOrder, usePageOrderStore, type CountryPageId } from '@/lib/navigation/page-order';
 import { addBrowseCountry, getBrowseCountries, removeBrowseCountry } from '@/lib/explore/browse-countries';
@@ -37,6 +38,7 @@ import {
     type ExploreScope,
     type ScopeLocationInput,
 } from '@/lib/explore/scopes';
+import { ownCountry } from '@/lib/news-harness/persona-management/fact-places';
 import { addSuppressedScopeId, getSuppressedScopeIds, removeSuppressedScopeId } from '@/lib/explore/suppressed-scopes';
 
 export type WorldPageId = 'world' | CountryPageId;
@@ -54,16 +56,20 @@ export interface WorldPageInputs {
     readonly browseCountries: readonly string[];
     readonly suppressedScopeIds: readonly string[];
     readonly storedOrder: readonly string[] | null | undefined;
+    /** The reader's own country (alpha-2, `ownCountry`): its page and code come first. */
+    readonly ownCountry?: string | null;
 }
 
-/** Alpha-3 codes that come from places: the elected primary country (which
- *  may be the device region) plus every location's country. */
+/** Alpha-3 codes that come from places: the elected primary country (the
+ *  reader's own country, else the first place, else the device region) plus
+ *  every location's country. */
 function placeAlpha3s(
     locations: readonly ScopeLocationInput[],
     deviceCountryAlpha2: string | null | undefined,
+    own: string | null = null,
 ): Set<string> {
     const set = new Set<string>();
-    const primary = electPrimaryCountry(locations, deviceCountryAlpha2);
+    const primary = electPrimaryCountry(locations, deviceCountryAlpha2, own);
     if (primary?.countryCodeAlpha3) set.add(primary.countryCodeAlpha3);
     for (const loc of locations) {
         const a3 = alpha2ToAlpha3(loc.countryCode);
@@ -87,9 +93,10 @@ export function worldPageId(scope: ExploreScope): WorldPageId {
  *  elsewhere (`electPrimaryCountry` callers outside this function). */
 export function deriveWorldPages(input: WorldPageInputs): WorldPage[] {
     const suppressed = new Set(input.suppressedScopeIds);
-    const places = placeAlpha3s(input.locations, null);
+    const own = input.ownCountry ?? null;
+    const places = placeAlpha3s(input.locations, null, own);
     const pages: WorldPage[] = [];
-    for (const scope of deriveExploreScopes(input.locations, null, input.browseCountries)) {
+    for (const scope of deriveExploreScopes(input.locations, null, input.browseCountries, own)) {
         if (scope.kind === 'world') {
             pages.push({ id: 'world', scope, origin: 'world' });
         } else if (scope.kind === 'country' && scope.countryCodeAlpha2 && !suppressed.has(scope.id)) {
@@ -115,6 +122,11 @@ function normalizeAlpha2(alpha2: string): string {
 function locationService(): typeof import('@/lib/database/services/location-service') {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('@/lib/database/services/location-service');
+}
+
+function factService(): typeof import('@/lib/database/services/fact-service') {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require('@/lib/database/services/fact-service');
 }
 
 /** Add a country page (alpha-2). Also un-hides it: a hidden place country
@@ -163,12 +175,13 @@ function keepIfEqual<T>(prev: T, next: T): T {
  * focus (another screen may have changed them) and after every add or remove.
  * `loaded` turns true once locations have emitted, so a caller never fetches
  * against the device-country fallback that shows before that. `countries` are
- * the reader's Places as alpha-3 in the places' own order (home first, then as
- * added; never the device region), which World sends so a story prefers a copy
+ * the reader's Places as alpha-3: the reader's own country first (`ownCountry`:
+ * the residence fact, else the onboarding country), then as added; never the device region, which World sends so a story prefers a copy
  * from one of them. That order decides which countries fit the client's cap of 10.
  */
 export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countries: readonly string[] } {
     const [locations, setLocations] = useState<ScopeLocationInput[]>([]);
+    const [own, setOwn] = useState<string | null>(null);
     const [loaded, setLoaded] = useState(false);
     const [browseCountries, setBrowseCountries] = useState<string[]>([]);
     const [suppressedScopeIds, setSuppressedScopeIds] = useState<string[]>([]);
@@ -196,27 +209,31 @@ export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countrie
     useFocusEffect(
         useCallback(() => {
             readSettings();
-            const sub = locationService()
-                .observeAll()
-                .subscribe((rows) => {
-                    const next = rows.map((l) => ({
-                        city: l.city,
-                        region: l.region,
-                        countryCode: l.countryCode,
-                        role: l.role,
-                    }));
+            const sub = combineLatest([locationService().observeAll(), factService().observeFacts()]).subscribe(
+                ([rows, facts]) => {
+                    const next = rows.map((l) => ({ countryCode: l.countryCode }));
                     setLocations((prev) => keepIfEqual(prev, next));
+                    setOwn(ownCountry(facts, rows));
                     setLoaded(true);
-                });
+                },
+            );
             return () => sub.unsubscribe();
         }, [readSettings]),
     );
 
     const pages = useMemo(
-        () => deriveWorldPages({ locations, deviceCountryAlpha2, browseCountries, suppressedScopeIds, storedOrder }),
-        [locations, deviceCountryAlpha2, browseCountries, suppressedScopeIds, storedOrder],
+        () =>
+            deriveWorldPages({
+                locations,
+                deviceCountryAlpha2,
+                browseCountries,
+                suppressedScopeIds,
+                storedOrder,
+                ownCountry: own,
+            }),
+        [locations, deviceCountryAlpha2, browseCountries, suppressedScopeIds, storedOrder, own],
     );
-    // Home first: the client sends at most 10, keeping the first ones.
-    const countries = useMemo(() => [...placeAlpha3s(locations, null)], [locations]);
+    // Own country first: the client sends at most 10, keeping the first ones.
+    const countries = useMemo(() => [...placeAlpha3s(locations, null, own)], [locations, own]);
     return { pages, loaded, countries };
 }

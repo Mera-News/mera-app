@@ -440,7 +440,7 @@ describe('story election and the session boundary', () => {
 
 describe('empty-state chain with places', () => {
   it('no facts but a place: not the no-facts state', async () => {
-    await upsertLocation({ city: 'Porto', countryCode: 'PT', role: 'home' });
+    await upsertLocation({ countryCode: 'PT' });
     await hydrateSuggestions();
     const feed = await renderFeed();
     // Both observers answer within a few ticks; without the place this reads true (lifecycle.test).

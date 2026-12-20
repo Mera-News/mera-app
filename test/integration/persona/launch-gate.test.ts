@@ -301,7 +301,7 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         await signIn();
         await setSetting('cached_user_id', ME);
         await markOnboardingDone();
-        await upsertLocation({ countryCode: 'NL', city: 'Amsterdam', role: 'home' });
+        await upsertLocation({ countryCode: 'NL' });
 
         await mountGate();
         await waitForRoute();

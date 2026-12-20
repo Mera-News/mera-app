@@ -1566,7 +1566,6 @@
       "placeTitle": "Saan dapat manggaling ang balita para sa \"{{fact}}\"?",
       "placeNote": "Galing ang balitang ito sa {{site}}, isang site sa {{country}}.",
       "anyCountry": "Ayos lang kahit anong bansa",
-      "placeOnly": "{{place}} lang",
       "chooseCountry": "Pumili ng bansa",
       "willRecheck": "Susuriin ulit ito ni Mera",
       "siteTitle": "Tungkol sa {{site}}",

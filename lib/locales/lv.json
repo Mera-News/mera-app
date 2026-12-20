@@ -1603,7 +1603,6 @@
       "placeTitle": "No kurienes vajadzētu nākt ziņām par \"{{fact}}\"?",
       "placeNote": "Šis raksts ir no {{site}}, vietnes valstī {{country}}.",
       "anyCountry": "Jebkura valsts ir labi",
-      "placeOnly": "Tikai {{place}}",
       "chooseCountry": "Izvēlies valsti",
       "willRecheck": "Mera šo pārbaudīs vēlreiz",
       "siteTitle": "Par {{site}}",

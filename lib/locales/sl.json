@@ -1640,7 +1640,6 @@
       "placeTitle": "Od kod naj prihajajo novice za »{{fact}}«?",
       "placeNote": "Ta zgodba je iz {{site}}, spletišča v državi {{country}}.",
       "anyCountry": "Katera koli država je v redu",
-      "placeOnly": "Samo {{place}}",
       "chooseCountry": "Izberite državo",
       "willRecheck": "Mera bo to znova preverila",
       "siteTitle": "O {{site}}",

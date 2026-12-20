@@ -1603,7 +1603,6 @@
       "placeTitle": "מאיפה כדאי שיגיעו חדשות על \"{{fact}}\"?",
       "placeNote": "הכתבה הזו מ-{{site}}, אתר ב{{country}}.",
       "anyCountry": "כל מדינה בסדר",
-      "placeOnly": "{{place}} בלבד",
       "chooseCountry": "בחר מדינה",
       "willRecheck": "מירה תבדוק את זה שוב",
       "siteTitle": "על {{site}}",

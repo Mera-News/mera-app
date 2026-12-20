@@ -1434,7 +1434,6 @@
       "placeTitle": "Откуда должны быть новости по теме «{{fact}}»?",
       "placeNote": "Эта новость с сайта {{site}}, он находится в стране: {{country}}.",
       "anyCountry": "Любая страна подойдёт",
-      "placeOnly": "Только {{place}}",
       "chooseCountry": "Выбрать страну",
       "willRecheck": "Мера проверит это ещё раз",
       "siteTitle": "О сайте {{site}}",

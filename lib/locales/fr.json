@@ -1369,7 +1369,6 @@
       "placeTitle": "D'où doivent venir les actualités pour « {{fact}} » ?",
       "placeNote": "Cet article vient de {{site}}, un site situé en {{country}}.",
       "anyCountry": "N'importe quel pays convient",
-      "placeOnly": "{{place}} uniquement",
       "chooseCountry": "Choisir un pays",
       "willRecheck": "Mera va vérifier de nouveau",
       "siteTitle": "À propos de {{site}}",

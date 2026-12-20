@@ -226,9 +226,18 @@ describe('an answer', () => {
 describe('wrong place', () => {
     const options = [
         { place: 'IN', level: 'country' as const, label: 'India' },
-        { place: 'IN|Madhya Pradesh|Bhopal', level: 'city' as const, label: 'Bhopal' },
+        { place: 'FR', level: 'country' as const, label: 'France' },
         { place: 'GLOBAL', level: 'global' as const, label: 'Anywhere' },
     ];
+
+    it('offers the reader`s countries, their own first, then Anywhere', async () => {
+        await locationService.upsertLocation({ countryCode: 'FR', provenance: 'llm' });
+        await locationService.upsertLocation({ countryCode: 'IN' }); // the onboarding country
+        const { deps, tap } = await mount();
+        await tap(ROOT, 'tree-row-wrong_place');
+        await waitFor(() => expect(deps.push).toHaveBeenCalled());
+        expect(jest.mocked(deps.push).mock.calls[0][0]).toEqual({ kind: 'place', options });
+    });
 
     it('lists the options, and a pick sets the fact place as the reader`s', async () => {
         jest.spyOn(locationService, 'getAll').mockResolvedValue([]);
@@ -240,7 +249,7 @@ describe('wrong place', () => {
 
         const place = level({ kind: 'place', options });
         expect(place.heading).toBe('Where should news for "Pensioner in India" come from?');
-        expect(place.rows.map((r) => r.label)).toEqual(['India', 'Bhopal only', 'Any country is fine', 'Tell Mera']);
+        expect(place.rows.map((r) => r.label)).toEqual(['India', 'France', 'Any country is fine', 'Tell Mera']);
         await tap({ kind: 'place', options }, 'feedback-place-IN');
 
         expect(set).toHaveBeenCalledWith('fact-1', ['IN'], 'user');

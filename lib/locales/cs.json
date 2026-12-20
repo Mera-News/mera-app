@@ -1640,7 +1640,6 @@
       "placeTitle": "Odkud by měly zprávy o „{{fact}}“ pocházet?",
       "placeNote": "Tato zpráva je z webu {{site}}, který sídlí v zemi {{country}}.",
       "anyCountry": "Může být jakákoli země",
-      "placeOnly": "Jen {{place}}",
       "chooseCountry": "Vyberte zemi",
       "willRecheck": "Mera to znovu zkontroluje",
       "siteTitle": "O webu {{site}}",

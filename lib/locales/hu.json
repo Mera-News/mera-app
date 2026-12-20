@@ -1566,7 +1566,6 @@
       "placeTitle": "Honnan jöjjenek a hírek ehhez: \"{{fact}}\"?",
       "placeNote": "Ez a cikk a(z) {{site}} oldalról származik, amely {{country}}-ban működik.",
       "anyCountry": "Bármelyik ország jó",
-      "placeOnly": "Csak innen: {{place}}",
       "chooseCountry": "Válassz országot",
       "willRecheck": "Mera újra ellenőrzi ezt",
       "siteTitle": "A(z) {{site}} oldalról",

@@ -1714,7 +1714,6 @@
       "placeTitle": "O ble ddylai newyddion am \"{{fact}}\" ddod?",
       "placeNote": "Daw'r stori hon o {{site}}, safle yn {{country}}.",
       "anyCountry": "Mae unrhyw wlad yn iawn",
-      "placeOnly": "{{place}} yn unig",
       "chooseCountry": "Dewiswch wlad",
       "willRecheck": "Bydd Mera yn gwirio hyn eto",
       "siteTitle": "Ynglŷn â {{site}}",

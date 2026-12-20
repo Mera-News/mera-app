@@ -1566,7 +1566,6 @@
       "placeTitle": "Kust peaksid teemal \"{{fact}}\" uudised tulema?",
       "placeNote": "See lugu pärineb saidilt {{site}}, mis asub riigis {{country}}.",
       "anyCountry": "Mistahes riik sobib",
-      "placeOnly": "Ainult {{place}}",
       "chooseCountry": "Vali riik",
       "willRecheck": "Mera kontrollib seda uuesti",
       "siteTitle": "Saidist {{site}}",

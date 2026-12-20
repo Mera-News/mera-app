@@ -1603,7 +1603,6 @@
       "placeTitle": "De unde ar trebui să vină știrile pentru \"{{fact}}\"?",
       "placeNote": "Articolul este de la {{site}}, un site din {{country}}.",
       "anyCountry": "Orice țară este bună",
-      "placeOnly": "Doar {{place}}",
       "chooseCountry": "Alege o țară",
       "willRecheck": "Mera va verifica din nou",
       "siteTitle": "Despre {{site}}",

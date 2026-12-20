@@ -156,8 +156,8 @@ export async function seedTracked(text: string, weight = 0.85) {
   return topic;
 }
 
-export async function seedLocation(countryCode: string, role: 'home' | 'work' | 'travel' = 'home') {
-  return upsertLocation({ city: `city-${countryCode}-${role}`, countryCode, role });
+export async function seedLocation(countryCode: string) {
+  return upsertLocation({ countryCode });
 }
 
 // ---------------------------------------------------------------------------
