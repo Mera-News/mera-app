@@ -192,5 +192,5 @@ const styles = StyleSheet.create({
         paddingLeft: 12,
         paddingRight: 8,
     },
-    chipLabel: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
+    chipLabel: { fontSize: 13, lineHeight: 19, fontWeight: '600' },
 });

@@ -106,7 +106,7 @@ it('a failed write puts the old value back', async () => {
 it("the chip's value never grows past its fixed pill, and reads as the World and Feed chips do", async () => {
     await render(<KeepArticlesChoice storyId="story-1" value="1m" testID="k" />);
     const value = screen.getByText('1 month', { includeHiddenElements: true });
-    // A 34pt pill: at an accessibility text size an unpinned 13/18 label clips top and bottom.
+    // A 34pt pill: at an accessibility text size an unpinned 13/19 label clips top and bottom.
     expect(value.props.maxFontSizeMultiplier).toBe(1);
-    expect(value).toHaveStyle({ fontSize: 13, lineHeight: 18, fontWeight: '600' });
+    expect(value).toHaveStyle({ fontSize: 13, lineHeight: 19, fontWeight: '600' });
 });
