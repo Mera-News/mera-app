@@ -26,7 +26,8 @@ import {
   markRecoveryCodeConfirmed,
 } from '@/lib/backup/key-store';
 import { googleDriveProvider, isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
-import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
+import { backupKeyTag } from '@/lib/backup/crypto';
+import { createdAtFromRemoteFilename, keyTagFromRemoteFilename } from '@/lib/backup/remote-names';
 import { backgroundBackupIsAvailable } from '@/lib/background/backup-task';
 import type { BackupCadence, BackupProvider } from '@/lib/backup/types';
 import { showDialog } from '@/lib/dialog';
@@ -38,6 +39,7 @@ import {
   icloudAvailable,
   useReachProvider,
   useRestoreFlow,
+  wasRestoredWith,
   type FoundBackup,
   type RestoreStep,
 } from './useRestoreFlow';
@@ -45,6 +47,19 @@ import {
 type BackupState = 'loading' | 'off' | 'setup' | 'on';
 // Where comes first: setup looks there for backups already made before it mints a key.
 type BackupStep = 'where' | 'code' | 'when';
+
+/** Backups not written by the confirmed key on this phone, newest first. An untagged (older) name
+ *  counts as foreign unless it is the one restored here with that key: nothing else says which key wrote it. */
+async function foreignBackups(paths: readonly string[]): Promise<string[]> {
+  const key = (await isRecoveryCodeConfirmed()) ? await getBackupKey() : null;
+  if (!key) return [...paths];
+  const held = backupKeyTag(key);
+  const foreign: string[] = [];
+  for (const p of paths) {
+    if (keyTagFromRemoteFilename(p) !== held && !(await wasRestoredWith(p, held))) foreign.push(p);
+  }
+  return foreign;
+}
 
 // The settings mirror is a module read the React Compiler would cache forever,
 // so the screen reads this snapshot from state, re-taken by refresh().
@@ -262,22 +277,21 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
       if (!cloud) return; // reported (or cancelled)
       const paths = await listBackups(cloud); // newest first
       if (state === 'on') {
-        // Runs to the new place prune it to the newest three, so backups already there go.
-        // shortcut: asks even when they are this key's own (a switch back), until a header-only key check exists.
-        if (id !== settings.providerId && paths.length > 0 && !(await confirmStartNew(id))) return;
+        // Runs to the new place prune it to the newest three, so another key's backups there go.
+        // This key's own (a switch back) stay readable and need no question.
+        const foreign = await foreignBackups(paths);
+        if (id !== settings.providerId && foreign.length > 0 && !(await confirmStartNew(id))) return;
         await setBackupProviderId(id);
         setEditing(null);
         refresh();
         return;
       }
-      // A confirmed key on the phone is one the reader holds: after a restore it is the key of
-      // the backup just restored, so new backups stay readable with it.
-      // shortcut: trusts that key for any place, until a header-only key check exists.
-      const heldKey = (await getBackupKey()) !== null && (await isRecoveryCodeConfirmed());
-      // A new key would leave backups already there unopenable, and the prune
-      // (newest three kept) deletes them: the reader decides first.
-      if (paths.length > 0 && !heldKey) {
-        setExisting({ source: id, path: paths[0], at: createdAtFromRemoteFilename(paths[0]) });
+      // Backups written by the key the reader holds (after a restore, the key of the backup just
+      // restored) stay readable. Any other key's, or an older untagged one, would be pruned
+      // (newest three kept) and is unknown: the reader decides first.
+      const foreign = await foreignBackups(paths);
+      if (foreign.length > 0) {
+        setExisting({ source: id, path: foreign[0], at: createdAtFromRemoteFilename(foreign[0]) });
         return;
       }
       await startNewBackup(id);

@@ -19,11 +19,12 @@ import { listBackups, runRestore, verifyProviderAccess } from '@/lib/backup/back
 import { adoptRecoveryCode, getBackupKey } from '@/lib/backup/key-store';
 import { connectGoogleDrive, googleDriveProvider, type DriveConnectResult } from '@/lib/backup/providers/google-drive';
 import { icloudProvider, isICloudSupported } from '@/lib/backup/providers/icloud';
+import { backupKeyTag } from '@/lib/backup/crypto';
 import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
 import type { BackupProvider } from '@/lib/backup/types';
 import { requestRestart, restartIsAvailable, restartWouldReload } from '@/lib/app-restart';
 import database from '@/lib/database';
-import { getSetting } from '@/lib/database/services/setting-service';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { showDialog } from '@/lib/dialog';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
@@ -130,6 +131,22 @@ function restartOnNextReturn(): void {
   });
 }
 
+/** Settings row `<key tag>:<file name>`: the backup last restored on this phone, so setup knows an
+ *  older untagged name there is this key's own. In no backup allowlist, so a backup never carries it. */
+const RESTORED_BACKUP_KEY = 'backup_restored_from';
+
+const fileName = (path: string) => path.slice(path.lastIndexOf('/') + 1);
+
+async function recordRestored(path: string): Promise<void> {
+  const key = await getBackupKey();
+  if (key) await setSetting(RESTORED_BACKUP_KEY, `${backupKeyTag(key)}:${fileName(path)}`);
+}
+
+/** True when `path` is the backup last restored here with the key whose tag is `heldTag`. */
+export async function wasRestoredWith(path: string, heldTag: string): Promise<boolean> {
+  return (await getSetting(RESTORED_BACKUP_KEY)) === `${heldTag}:${fileName(path)}`;
+}
+
 export function useRestoreFlow(opts: {
   reachProvider: (id: BackupProviderId) => Promise<BackupProvider | null>;
   setBusy: (busy: string | null) => void;
@@ -169,6 +186,12 @@ export function useRestoreFlow(opts: {
         tRef.current('backup.restoredDescription', { count: result.rowsRestored }),
       );
       setFound(null);
+      try {
+        await recordRestored(target.path);
+      } catch (err) {
+        // Costs only a question at the next setup in this place, never data.
+        logger.captureException(err, { tags: { screen: 'backup', action: 'record-restored' } });
+      }
       try {
         await dropForeignPersona();
       } catch (err) {

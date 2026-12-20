@@ -13,7 +13,9 @@ import BackupSection from '@/components/custom/backup/BackupSection';
 import * as appRestart from '@/lib/app-restart';
 import { backupProviderId, resetBackupSettingsMirror, setBackupCadence, setBackupProviderId } from '@/lib/backup/backup-settings';
 import { listBackups, runRestore } from '@/lib/backup/backup-service';
-import { clearBackupKey, ensureBackupKey, getRecoveryCode, markRecoveryCodeConfirmed } from '@/lib/backup/key-store';
+import { backupKeyTag } from '@/lib/backup/crypto';
+import { clearBackupKey, ensureBackupKey, getBackupKey, getRecoveryCode, markRecoveryCodeConfirmed } from '@/lib/backup/key-store';
+import { remoteFilenameFor } from '@/lib/backup/remote-names';
 import { googleDriveProvider, isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
 import { icloudProvider } from '@/lib/backup/providers/icloud';
 import { showDialog } from '@/lib/dialog';
@@ -283,5 +285,79 @@ describe('Backup setup: review fixes', () => {
         const icloud = await screen.findByTestId('backup-pick-icloud');
         expect(icloud.props.accessibilityState?.disabled).toBeFalsy();
         expect(screen.queryByText('Sign in to iCloud on this device to use this')).toBeNull();
+    });
+});
+
+describe('Backup setup: a held key is trusted only where its own backups are', () => {
+    /** A backup name tagged with the key on this phone. */
+    const ownBackup = async () => remoteFilenameFor(Date.UTC(2026, 11, 2, 10), backupKeyTag((await getBackupKey()) as Uint8Array));
+    const OTHER_KEY = remoteFilenameFor(Date.UTC(2026, 11, 3, 10), '0123456789abcdef');
+    const holdConfirmedKey = async () => {
+        await ensureBackupKey();
+        await markRecoveryCodeConfirmed();
+    };
+
+    it('a held key and a backup from another key there: the found step, no silent start', async () => {
+        await holdConfirmedKey();
+        jest.mocked(listBackups).mockResolvedValue([OTHER_KEY, await ownBackup()]);
+        await turnOn();
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+        expect(await screen.findByTestId('backup-found')).toBeTruthy();
+        expect(backupProviderId()).toBeNull();
+    });
+
+    it('a held key and an older backup with no tag there: unknown, so the found step', async () => {
+        await holdConfirmedKey();
+        jest.mocked(listBackups).mockResolvedValue([BACKUP]);
+        await turnOn();
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+        expect(await screen.findByTestId('backup-found')).toBeTruthy();
+        expect(backupProviderId()).toBeNull();
+    });
+
+    it('a held key and only its own backups there: straight on, nothing asked', async () => {
+        await holdConfirmedKey();
+        jest.mocked(listBackups).mockResolvedValue([await ownBackup()]);
+        await turnOn();
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+        expect(await screen.findByTestId('backup-finish')).toBeTruthy();
+        expect(screen.queryByTestId('backup-found')).toBeNull();
+        expect(showDialog).not.toHaveBeenCalled();
+        expect(backupProviderId()).toBe('icloud');
+    });
+
+    const backupOnInIcloud = async () => {
+        jest.mocked(isGoogleDriveConfigured).mockReturnValue(true);
+        jest.mocked(googleDriveProvider.isAvailable).mockResolvedValue(true);
+        await holdConfirmedKey();
+        await setBackupProviderId('icloud');
+        await setBackupCadence('daily');
+        await render(<BackupSection />);
+        await screen.findByTestId('backup-status');
+    };
+    const changePlaceToDrive = async () => {
+        await press('backup-steps-where-action');
+        await press('backup-pick-drive');
+        await press('backup-where-continue');
+    };
+
+    it('while on, switching back to a place holding only this key\'s backups asks nothing', async () => {
+        await backupOnInIcloud();
+        jest.mocked(listBackups).mockResolvedValue([await ownBackup()]);
+        await changePlaceToDrive();
+        expect(showDialog).not.toHaveBeenCalled();
+        expect(backupProviderId()).toBe('google-drive');
+    });
+
+    it('while on, a place holding another key\'s backups still asks first', async () => {
+        await backupOnInIcloud();
+        jest.mocked(listBackups).mockResolvedValue([await ownBackup(), OTHER_KEY]);
+        jest.mocked(showDialog).mockResolvedValue(false);
+        await changePlaceToDrive();
+        expect(showDialog).toHaveBeenCalledWith(expect.objectContaining({ destructive: true }));
+        expect(backupProviderId()).toBe('icloud');
     });
 });

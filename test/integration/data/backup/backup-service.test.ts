@@ -32,7 +32,8 @@ import {
 } from '@/lib/backup/key-store';
 import { icloudProvider } from '@/lib/backup/providers/icloud';
 import { REMOTE_DIRECTORY } from '@/lib/backup/providers/shared';
-import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
+import { backupKeyTag } from '@/lib/backup/crypto';
+import { createdAtFromRemoteFilename, keyTagFromRemoteFilename } from '@/lib/backup/remote-names';
 import {
   BACKUP_DOCUMENT_DIRECTORY,
   BACKUP_SCRATCH_DIRECTORY,
@@ -178,7 +179,10 @@ describe('a backup, uploaded and opened again', () => {
 
     expect(remoteNames()).toEqual([result.remotePath]);
     expect(remoteBytes(result.remotePath)!.length).toBe(result.blobBytes);
-    expect(result.remotePath).toBe(`${REMOTE_DIRECTORY}/${remoteFilenameFor(result.header.createdAt)}`);
+    // The name carries the writing key's tag, so setup can tell this key's backups from others'.
+    const tag = backupKeyTag((await getBackupKey())!);
+    expect(result.remotePath).toBe(`${REMOTE_DIRECTORY}/${remoteFilenameFor(result.header.createdAt, tag)}`);
+    expect(keyTagFromRemoteFilename(result.remotePath)).toBe(tag);
     expect(result.header.createdAt).toBeGreaterThanOrEqual(before);
 
     const decoded = await decode(remoteBlob(result.remotePath), (await getBackupKey())!);

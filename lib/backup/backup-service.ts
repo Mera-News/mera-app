@@ -33,6 +33,7 @@ import { exportBackup, type ExportProgress } from '@/lib/backup/export';
 import { importBackup, type ImportProgress, type ImportResult } from '@/lib/backup/import';
 import { getBackupKey, isRecoveryCodeConfirmed } from './key-store';
 import { REMOTE_DIRECTORY } from './providers/shared';
+import { backupKeyTag } from '@/lib/backup/crypto';
 import { REMOTE_FILENAME_PREFIX, remoteFilenameFor } from '@/lib/backup/remote-names';
 import {
   BACKUP_DOCUMENT_DIRECTORY,
@@ -139,7 +140,7 @@ export async function runBackup(
   const blobDir = ensureDirectory(Paths.document, BACKUP_DOCUMENT_DIRECTORY);
   clearStaleBlobs(blobDir);
   const scratchDir = ensureDirectory(Paths.cache, BACKUP_SCRATCH_DIRECTORY);
-  const filename = remoteFilenameFor(now);
+  const filename = remoteFilenameFor(now, backupKeyTag(key));
   const blobFile = await RnfsFile.createEmpty(pathOf(blobDir, filename));
   const scratchFile = await RnfsFile.createEmpty(pathOf(scratchDir, 'snapshot.ndjson'));
 
