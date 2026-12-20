@@ -132,14 +132,13 @@ describe('the ObjectId insert-time filter', () => {
     expect(asked(served)).toEqual([good]);
   });
 
-  it('the persona ids keep server order, topics first and headlines last, so the cap clips headlines', async () => {
-    const headlines = [0, 1, 2, 3].map((n) => oid(2000 + n, NOW - 60_000));
-    const { fresh, served } = await serveFresh(48, { headlines });
+  it('the persona ids keep server order, so the cap clips the last ones', async () => {
+    const { fresh, served } = await serveFresh(52);
 
     const out = await advanceUntilDone(runFetch());
 
     expect(out.fetchBudget).toBe(50);
-    expect(asked(served).sort()).toEqual([...fresh, headlines[0], headlines[1]].sort());
+    expect(asked(served).sort()).toEqual(fresh.slice(0, 50).sort());
   });
 });
 

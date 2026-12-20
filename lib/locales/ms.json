@@ -1715,17 +1715,6 @@
     },
     "cardExemptLabel": "Anda menapis \"{{filter}}\", tetapi ia dipaparkan kerana ini berita utama"
   },
-  "headlineDepth": {
-    "title": "Tajuk berita",
-    "subtitle": "Berapa banyak yang Mera baca untuk anda",
-    "intro": "Mera membaca berita terbesar dalam setiap bahagian. Kemudian ia memilih yang penting bagi anda. Naikkan bahagian untuk lihat lebih banyak, atau turunkan untuk kekalkan ringkas.",
-    "worldwide": "Seluruh dunia",
-    "optionLabel": "Teratas {{n}}",
-    "usingDefault": "Menggunakan {{n}} standard.",
-    "customised": "Diubah daripada {{n}} standard. Pilih {{n}} sekali lagi untuk kembali.",
-    "saveFailedTitle": "Tidak dapat menyimpan itu",
-    "saveFailedBody": "Perubahan anda tidak disimpan. Cuba lagi."
-  },
   "profile": {
     "updatingAllFacts": "Mengemas kini semua fakta",
     "pleaseWait": "Sila tunggu"

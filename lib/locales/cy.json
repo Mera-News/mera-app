@@ -1940,17 +1940,6 @@
     },
     "cardExemptLabel": "Rydych chi wedi hidlo \"{{filter}}\", ond mae'n cael ei ddangos am ei fod yn newyddion mawr."
   },
-  "headlineDepth": {
-    "title": "Penawdau",
-    "subtitle": "Faint mae Mera yn ei ddarllen i ti",
-    "intro": "Mae Mera yn darllen prif straeon pob adran, ac yna'n dewis y rhai sy'n bwysig i chi. Cynyddwch adran i weld mwy, neu gostyngwch ef i gadw pethau'n dynn.",
-    "worldwide": "Ledled y byd",
-    "optionLabel": "Prif {{n}}",
-    "usingDefault": "Yn defnyddio'r {{n}} safonol.",
-    "customised": "Wedi newid o'r {{n}} safonol. Dewiswch {{n}} eto i fynd yn ôl.",
-    "saveFailedTitle": "Doedd dim modd cadw hynny",
-    "saveFailedBody": "Nid yw eich newid wedi'i gadw. Rhowch gynnig arall arni."
-  },
   "profile": {
     "updatingAllFacts": "Yn diweddaru pob ffaith",
     "pleaseWait": "Arhoswch ychydig"

@@ -1805,17 +1805,6 @@
     },
     "cardExemptLabel": "Filtraches «{{filter}}», pero mostrámola porque é unha noticia importante."
   },
-  "headlineDepth": {
-    "title": "Titulares",
-    "subtitle": "Cantos lee Mera para ti",
-    "intro": "Mera le as noticias máis importantes de cada sección e despois escolle as que che interesan. Sube unha sección para ver máis ou baixa a para manter as cousas máis axustadas.",
-    "worldwide": "Mundial",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Usando o {{n}} estándar.",
-    "customised": "Cambiado desde o {{n}} estándar. Escolle {{n}} de novo para volver.",
-    "saveFailedTitle": "Non se puido gardar",
-    "saveFailedBody": "O cambio non se gardou. Téntao de novo."
-  },
   "profile": {
     "updatingAllFacts": "Actualizando todos os datos",
     "pleaseWait": "Agarda un momento"

@@ -1805,17 +1805,6 @@
     },
     "cardExemptLabel": "Tu filtrēji \"{{filter}}\". Rādām, jo tā ir liela ziņa"
   },
-  "headlineDepth": {
-    "title": "Virsraksti",
-    "subtitle": "Cik daudz Mera lasa tev",
-    "intro": "Mera lasa lielākās ziņas katrā sadaļā un izvēlas tās, kas tev svarīgas. Palielini sadaļu, lai redzētu vairāk, vai samazini, lai būtu kodolīgāk.",
-    "worldwide": "Visā pasaulē",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Izmanto standarta {{n}}.",
-    "customised": "Mainīts no standarta {{n}}. Izvēlies {{n}} vēlreiz, lai atgrieztos.",
-    "saveFailedTitle": "Neizdevās saglabāt",
-    "saveFailedBody": "Tava izmaiņa netika saglabāta. Mēģini vēlreiz."
-  },
   "profile": {
     "updatingAllFacts": "Atjaunojam visus faktus",
     "pleaseWait": "Lūdzu, uzgaidi"

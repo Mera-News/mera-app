@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Ou filtre \"{{filter}}\". Nou montre l paske se gwo nouvèl li ye."
   },
-  "headlineDepth": {
-    "title": "Gwo tit",
-    "subtitle": "Konbyen Mera li pou ou",
-    "intro": "Mera li pi gwo istwa nan chak seksyon, epi li chwazi sa ki enpòtan pou ou. Monte yon seksyon pou wè plis, oswa bese l pou kenbe bagay yo kout.",
-    "worldwide": "Atravè mond lan",
-    "optionLabel": "Pi bon {{n}}",
-    "usingDefault": "Nou itilize estanda {{n}} an.",
-    "customised": "Chanje depi estanda {{n}} an. Chwazi {{n}} ankò pou retounen.",
-    "saveFailedTitle": "Nou pa t ka sove sa",
-    "saveFailedBody": "Chanjman ou an pa t sove. Eseye ankò."
-  },
   "profile": {
     "updatingAllFacts": "Ap mete tout reyalite yo ajou",
     "pleaseWait": "Tanpri tann yon ti moman"

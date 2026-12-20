@@ -1805,17 +1805,6 @@
     },
     "cardExemptLabel": "Has filtrat \"{{filter}}\". El mostrem perquè és una notícia important."
   },
-  "headlineDepth": {
-    "title": "Titulars",
-    "subtitle": "Quants n'llegeix Mera per a tu",
-    "intro": "Mera llegeix les notícies més importants de cada secció i després tria les que t'afecten. Puja una secció per veure'n més, o baixa-la per mantenir-ho més concís.",
-    "worldwide": "Mundial",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "S'utilitza el valor estàndard de {{n}}.",
-    "customised": "Canviat respecte al valor estàndard de {{n}}. Torna a triar {{n}} per tornar-hi.",
-    "saveFailedTitle": "No s'ha pogut desar",
-    "saveFailedBody": "El canvi no s'ha guardat. Torna-ho a provar."
-  },
   "profile": {
     "updatingAllFacts": "Actualitzant tots els fets",
     "pleaseWait": "Espera un moment"

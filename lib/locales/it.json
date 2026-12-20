@@ -1531,17 +1531,6 @@
     },
     "cardExemptLabel": "Hai filtrato \"{{filter}}\". Lo mostro perché è una notizia importante"
   },
-  "headlineDepth": {
-    "title": "Titoli",
-    "subtitle": "Quante notizie Mera legge per te",
-    "intro": "Mera legge le storie principali di ogni sezione, poi sceglie quelle che contano per te. Alza una sezione per vederne di più, oppure abbassala per tenere tutto più essenziale.",
-    "worldwide": "Mondiale",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Usando lo standard {{n}}.",
-    "customised": "Cambiato dallo standard {{n}}. Scegli {{n}} di nuovo per tornare indietro.",
-    "saveFailedTitle": "Non ho potuto salvare questo",
-    "saveFailedBody": "Il tuo cambiamento non è stato memorizzato. Prova di nuovo."
-  },
   "profile": {
     "updatingAllFacts": "Aggiornamento di tutti i fatti",
     "pleaseWait": "Attendi"

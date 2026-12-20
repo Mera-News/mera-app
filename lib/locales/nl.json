@@ -1525,17 +1525,6 @@
     },
     "cardExemptLabel": "Je hebt \"{{filter}}\" gefilterd. We tonen het omdat het belangrijk nieuws is"
   },
-  "headlineDepth": {
-    "title": "Koppen",
-    "subtitle": "Hoeveel Mera voor je leest",
-    "intro": "Mera leest de grootste verhalen in elk gedeelte, en kiest daarna de verhalen die voor jou belangrijk zijn. Verhoog een gedeelte om meer te zien, of verlaag het om het strak te houden.",
-    "worldwide": "Wereldwijd",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "De standaard {{n}} wordt gebruikt.",
-    "customised": "Gewijzigd van standaard {{n}}. Kies {{n}} opnieuw om terug te gaan naar standaard.",
-    "saveFailedTitle": "Kon niet opslaan",
-    "saveFailedBody": "Je wijziging is niet opgeslagen. Probeer het opnieuw."
-  },
   "profile": {
     "updatingAllFacts": "Alle feiten bijwerken",
     "pleaseWait": "Even geduld"

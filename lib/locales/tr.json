@@ -1527,17 +1527,6 @@
     },
     "cardExemptLabel": "\"{{filter}}\" filtrelediniz. Önemli bir haber olduğu için gösteriliyor"
   },
-  "headlineDepth": {
-    "title": "Manşetler",
-    "subtitle": "Mera sana kaç tane okuyor",
-    "intro": "Mera her bölümdeki en büyük hikayeleri okur, ardından sizin için önemli olanları seçer. Daha fazla görmek için bir bölümü yükseltin, daha sade tutmak için düşürün.",
-    "worldwide": "Dünya geneli",
-    "optionLabel": "En İyi {{n}}",
-    "usingDefault": "Standart {{n}} kullanıyorum.",
-    "customised": "Standart {{n}} tarafından değiştirildi. Geri dönmek için tekrar {{n}} seç.",
-    "saveFailedTitle": "Kaydedilemedi",
-    "saveFailedBody": "Değişiklik kaydedilmedi. Tekrar dene."
-  },
   "profile": {
     "updatingAllFacts": "Tüm bilgiler güncelleniyor",
     "pleaseWait": "Lütfen bekleyin"

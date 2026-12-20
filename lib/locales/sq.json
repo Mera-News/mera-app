@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Ke filtruar \"{{filter}}\". E shfaqim sepse është lajm i madh."
   },
-  "headlineDepth": {
-    "title": "Titujt",
-    "subtitle": "Sa lajme lexon Mera për ty",
-    "intro": "Mera lexon historitë më të mëdha në çdo seksion, pastaj zgjedh ato që kanë rëndësi për ty. Ngri një seksion për të parë më shumë, ose ul për ta mbajtur të shkurtër.",
-    "worldwide": "Në botë",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Po përdor standardin {{n}}.",
-    "customised": "Ndryshuar nga standardi {{n}}. Zgjidh {{n}} përsëri për t'u kthyer.",
-    "saveFailedTitle": "Nuk u ruajt",
-    "saveFailedBody": "Ndryshimi yt nuk u ruajt. Provo përsëri."
-  },
   "profile": {
     "updatingAllFacts": "Po përditësojmë të gjitha faktet",
     "pleaseWait": "Prit pak, ju lutem"

@@ -1611,17 +1611,6 @@
     },
     "cardExemptLabel": "Filtrujesz \"{{filter}}\". Pokazujemy to, bo to ważne wiadomości"
   },
-  "headlineDepth": {
-    "title": "Nagłówki",
-    "subtitle": "Ile Mera czyta dla Ciebie",
-    "intro": "Mera czyta największe historie w każdej sekcji, a potem wybiera te, które są dla Ciebie ważne. Zwiększ sekcję, aby zobaczyć więcej, albo zmniejsz ją, żeby było zwięźle.",
-    "worldwide": "Cały świat",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Używam standardowego {{n}}.",
-    "customised": "Zmieniono z {{n}}. Wybierz {{n}} ponownie, aby wrócić.",
-    "saveFailedTitle": "Nie można zapisać",
-    "saveFailedBody": "Zmiana nie została zapisana. Spróbuj ponownie."
-  },
   "profile": {
     "updatingAllFacts": "Aktualizowanie wszystkich faktów",
     "pleaseWait": "Proszę czekać"

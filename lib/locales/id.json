@@ -1502,17 +1502,6 @@
     },
     "cardExemptLabel": "Anda menyaring \"{{filter}}\". Kami tampilkan karena ini berita penting."
   },
-  "headlineDepth": {
-    "title": "Judul",
-    "subtitle": "Berapa banyak Mera membaca untuk Anda",
-    "intro": "Mera membaca cerita terbesar di setiap bagian, lalu memilih yang penting bagi Anda. Naikkan bagian untuk melihat lebih banyak, atau turunkan untuk menjaga agar tetap ringkas.",
-    "worldwide": "Seluruh dunia",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Menggunakan standar {{n}}.",
-    "customised": "Berubah dari standar {{n}}. Pilih {{n}} lagi untuk kembali.",
-    "saveFailedTitle": "Tidak bisa menyimpan itu",
-    "saveFailedBody": "Perubahan Anda tidak disimpan. Coba lagi."
-  },
   "profile": {
     "updatingAllFacts": "Memperbarui semua fakta",
     "pleaseWait": "Harap tunggu"

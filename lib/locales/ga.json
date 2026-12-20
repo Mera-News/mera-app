@@ -1895,17 +1895,6 @@
     },
     "cardExemptLabel": "Scag tú \"{{filter}}\", ach taispeánfar é mar is nuacht mhór é."
   },
-  "headlineDepth": {
-    "title": "Ceannlínte",
-    "subtitle": "Cé mhéad a léann Mera duit",
-    "intro": "Léann Mera na príomhscéalta i ngach alt, agus roghnaíonn sé na cinn a bhfuil tábhacht leat fúthu. Ardaigh alt chun níos mó a fheiceáil, nó ísligh é chun an liosta a choimeád gearr.",
-    "worldwide": "Domhanda",
-    "optionLabel": "Barr {{n}}",
-    "usingDefault": "Ag úsáid an {{n}} caighdeánach.",
-    "customised": "Athraithe ón {{n}} caighdeánach. Roghnaigh {{n}} arís le filleadh air.",
-    "saveFailedTitle": "Níorbh fhéidir é sin a shábháil",
-    "saveFailedBody": "Níor stóradh d'athrú. Bain triail eile as."
-  },
   "profile": {
     "updatingAllFacts": "Ag nuashonrú na bhfíric go léir",
     "pleaseWait": "Fan go fóill, le do thoil"

@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Vi filtris \"{{filter}}\". Ĝi montriĝas ĉar ĝi estas grava novaĵo."
   },
-  "headlineDepth": {
-    "title": "Titoloj",
-    "subtitle": "Kiom Mera legas por vi",
-    "intro": "Mera legas la plej grandajn novaĵojn en ĉiu sekcio, kaj poste elektas tiujn kiuj gravas por vi. Altigu sekcion por vidi pli, aŭ malaltigu ĝin por resti koncize.",
-    "worldwide": "Tutmonde",
-    "optionLabel": "Ĉefaj {{n}}",
-    "usingDefault": "Uzante la norman {{n}}.",
-    "customised": "Ŝanĝita el la norma {{n}}. Elektu {{n}} denove por reiri.",
-    "saveFailedTitle": "Ne eblis konservi tion",
-    "saveFailedBody": "Via ŝanĝo ne estis konservita. Provu denove."
-  },
   "profile": {
     "updatingAllFacts": "Ĝisdatigante ĉiujn faktojn",
     "pleaseWait": "Bonvolu atendi"

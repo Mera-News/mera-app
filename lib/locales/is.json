@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Þú síaðir \"{{filter}}\", en við sýnum þetta því þetta eru stórfréttir."
   },
-  "headlineDepth": {
-    "title": "Fyrirsagnir",
-    "subtitle": "Hversu margar Mera les fyrir þig",
-    "intro": "Mera les stærstu fréttirnar í hverjum flokki og velur þær sem skipta þig máli. Hækkaðu flokk til að sjá fleiri, eða lækkaðu hann til að hafa hlutina þéttari.",
-    "worldwide": "Um allan heim",
-    "optionLabel": "Efstu {{n}}",
-    "usingDefault": "Notar venjulegt gildi, {{n}}.",
-    "customised": "Breytt frá venjulegu gildi, {{n}}. Veldu {{n}} aftur til að fara til baka.",
-    "saveFailedTitle": "Tókst ekki að vista það",
-    "saveFailedBody": "Breytingin þín var ekki vistuð. Reyndu aftur."
-  },
   "profile": {
     "updatingAllFacts": "Uppfæri allar staðreyndir",
     "pleaseWait": "Vinsamlegast bíddu"

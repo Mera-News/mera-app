@@ -1769,17 +1769,6 @@
     },
     "cardExemptLabel": "You filtered \"{{filter}}\". Showing it because it's major news"
   },
-  "headlineDepth": {
-    "title": "Headlines",
-    "subtitle": "How many Mera reads for you",
-    "intro": "Mera reads the biggest stories in each section, then picks the ones that matter to you. Raise a section to see more, or lower it to keep things tight.",
-    "worldwide": "Worldwide",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Using the standard {{n}}.",
-    "customised": "Changed from the standard {{n}}. Pick {{n}} again to go back.",
-    "saveFailedTitle": "Couldn't save that",
-    "saveFailedBody": "Your change wasn't stored. Try again."
-  },
   "profile": {
     "updatingAllFacts": "Updating all facts",
     "pleaseWait": "Please wait"

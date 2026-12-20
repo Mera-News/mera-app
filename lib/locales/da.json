@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Du filtrerede \"{{filter}}\". Vi viser den alligevel, fordi det er en stor nyhed"
   },
-  "headlineDepth": {
-    "title": "Overskrifter",
-    "subtitle": "Hvor mange Mera læser for dig",
-    "intro": "Mera læser de største historier i hver sektion og vælger dem, der betyder noget for dig. Hæv en sektion for at se flere, eller sænk den for at holde det kort.",
-    "worldwide": "Verden",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Bruger standarden på {{n}}.",
-    "customised": "Ændret fra standarden på {{n}}. Vælg {{n}} igen for at gå tilbage.",
-    "saveFailedTitle": "Kunne ikke gemme det",
-    "saveFailedBody": "Din ændring blev ikke gemt. Prøv igen."
-  },
   "profile": {
     "updatingAllFacts": "Opdaterer alle fakta",
     "pleaseWait": "Vent venligst"

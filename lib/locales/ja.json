@@ -1502,17 +1502,6 @@
     },
     "cardExemptLabel": "「{{filter}}」をフィルターしました。大きなニュースのため表示しています"
   },
-  "headlineDepth": {
-    "title": "見出し",
-    "subtitle": "メラがあなたのために読む数",
-    "intro": "メラは各セクションの主要なストーリーを読み、あなたにとって重要なものを選びます。数を増やすともっと見られ、減らすと絞り込めます。",
-    "worldwide": "世界中",
-    "optionLabel": "トップ{{n}}",
-    "usingDefault": "標準の{{n}}を使用中。",
-    "customised": "標準の{{n}}から変更しました。{{n}}をもう一度選ぶと戻ります。",
-    "saveFailedTitle": "保存できませんでした",
-    "saveFailedBody": "変更が保存されませんでした。もう一度お試しください。"
-  },
   "profile": {
     "updatingAllFacts": "すべてのファクトを更新中",
     "pleaseWait": "しばらくお待ちください"

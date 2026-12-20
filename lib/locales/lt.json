@@ -1850,17 +1850,6 @@
     },
     "cardExemptLabel": "Filtravote \"{{filter}}\". Rodoma, nes tai svarbi naujiena."
   },
-  "headlineDepth": {
-    "title": "Antraštės",
-    "subtitle": "Kiek Mera skaito jums",
-    "intro": "Mera skaito didžiausias naujienas kiekvienoje skiltyje, o tada parenka tas, kurios jums svarbios. Padidinkite skiltį, kad matytumėte daugiau, arba sumažinkite, kad būtų glausčiau.",
-    "worldwide": "Visame pasaulyje",
-    "optionLabel": "Pirmosios {{n}}",
-    "usingDefault": "Naudojama standartinė {{n}} reikšmė.",
-    "customised": "Pakeista iš standartinės {{n}} reikšmės. Pasirinkite {{n}} dar kartą, kad grįžtumėte.",
-    "saveFailedTitle": "Nepavyko to išsaugoti",
-    "saveFailedBody": "Jūsų pakeitimas neišsaugotas. Bandykite dar kartą."
-  },
   "profile": {
     "updatingAllFacts": "Atnaujinami visi faktai",
     "pleaseWait": "Palaukite"

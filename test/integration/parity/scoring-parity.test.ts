@@ -55,7 +55,7 @@ const blocks = (user: string) => [...user.matchAll(BLOCK)].map((m) => m[2]);
 const context = (user: string) => user.replace(BLOCK, '<<ARTICLE>>').replace(/\b\d+ numbers\b/, 'N numbers');
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 
-/** Eight articles with their own words, so each one scores and reads differently. */
+/** Six articles with their own words, so each one scores and reads differently. */
 const ARTICLES: Record<string, { title: string; description: string; country: string | null }> = {
   f1a: { title: 'Verstappen takes pole in Abu Dhabi', description: 'Red Bull locks out the front row before the season finale.', country: 'AE' },
   f1b: { title: 'Formula 1 confirms 2027 calendar', description: 'Twenty-four races, with Madrid joining and Imola dropped.', country: null },
@@ -63,8 +63,6 @@ const ARTICLES: Record<string, { title: string; description: string; country: st
   nhs: { title: 'Dutch hospitals short of night nurses', description: 'Unions warn of burnout as winter admissions climb.', country: 'NL' },
   utr: { title: 'Rail strike halts trains across Utrecht', description: 'NS cancelled most services during the 24-hour walkout.', country: 'NL' },
   utc: { title: 'Utrecht council approves new cycle bridge', description: 'The bridge links Leidsche Rijn with the city centre.', country: 'NL' },
-  gld: { title: 'Gold hits record as markets slide', description: 'Investors move to safe assets after weak jobs data.', country: 'US' },
-  ten: { title: 'Wimbledon raises prize money again', description: 'Singles champions will receive three million pounds.', country: 'GB' },
 };
 
 /** Score = a fixed function of the system prompt and the article's own fenced block. */
@@ -114,10 +112,6 @@ function serveArticles() {
         'utrecht news': ['utc', 'utr'],
         'utrecht rail strike': ['utr'],
       },
-      headlines: [
-        { scope: 'GLOBAL', ids: ['gld', 'ten'] },
-        { scope: 'COUNTRY', countryCode: 'NL', ids: ['nhs', 'utr'] },
-      ],
     }),
     ...served.handlers,
     ...mockGateway(responder),

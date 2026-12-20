@@ -235,7 +235,7 @@ export const runFetch = (over: { now?: number; deadlineAt?: number } = {}) => {
  */
 export async function serveFresh(
   count: number,
-  over: { old?: number; oldAgeMs?: number; headlines?: string[]; hydrate?: HydrateServe; at?: number; first?: number } = {},
+  over: { old?: number; oldAgeMs?: number; hydrate?: HydrateServe; at?: number; first?: number } = {},
 ) {
   const at = over.at ?? NOW;
   const first = over.first ?? 1;
@@ -244,10 +244,7 @@ export async function serveFresh(
   if ((await countAllTopics()) === 0) await seedInterest('I follow racing', ['formula 1']);
   const served = serveHydrate(over.hydrate);
   server.use(
-    servePersona({
-      topics: { 'formula 1': [...fresh, ...old] },
-      headlines: over.headlines ? [{ scope: 'GLOBAL', ids: over.headlines }] : [],
-    }),
+    servePersona({ topics: { 'formula 1': [...fresh, ...old] } }),
     ...served.handlers,
   );
   return { fresh, old, served };

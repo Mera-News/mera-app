@@ -1895,17 +1895,6 @@
     },
     "cardExemptLabel": "Iffiltrajt \"{{filter}}\". Qed nurih għax hija aħbar kbira"
   },
-  "headlineDepth": {
-    "title": "Titoli",
-    "subtitle": "Kemm jaqra Mera għalik",
-    "intro": "Mera taqra l-akbar stejjer f'kull sezzjoni, u mbagħad tagħżel dawk li jimpurtaw għalik. Żid sezzjoni biex tara aktar, jew naqqasha biex tibqa' aktar kompatta.",
-    "worldwide": "Madwar id-dinja",
-    "optionLabel": "L-ewwel {{n}}",
-    "usingDefault": "Qed tuża l-{{n}} standard.",
-    "customised": "Mibdul mill-{{n}} standard. Agħżel {{n}} mill-ġdid biex terġa' lura.",
-    "saveFailedTitle": "Ma setgħax jiġi salvat dan",
-    "saveFailedBody": "Il-bidla tiegħek ma nħażnitx. Erġa' ipprova."
-  },
   "profile": {
     "updatingAllFacts": "Qed naġġorna l-fatti kollha",
     "pleaseWait": "Jekk jogħġbok stenna"

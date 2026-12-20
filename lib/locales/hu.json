@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Kiszűrted: „{{filter}}”. Mégis megjelenik, mert fontos hír."
   },
-  "headlineDepth": {
-    "title": "Főcímek",
-    "subtitle": "Hány cikket olvas a Mera neked",
-    "intro": "A Mera minden rovat legnagyobb történetét elolvassa, majd kiválasztja azokat, amelyek számítanak neked. Növeld a rovatot, ha többet szeretnél látni, vagy csökkentsd, ha szűkebben akarod tartani.",
-    "worldwide": "Világszerte",
-    "optionLabel": "Első {{n}}",
-    "usingDefault": "A szokásos {{n}} szerint.",
-    "customised": "A szokásos {{n}}-tól eltérő. Válaszd újra a {{n}}-t a visszaállításhoz.",
-    "saveFailedTitle": "Ezt nem sikerült menteni",
-    "saveFailedBody": "A módosításod nem mentődött el. Próbáld újra."
-  },
   "profile": {
     "updatingAllFacts": "Összes tény frissítése",
     "pleaseWait": "Kérlek, várj"

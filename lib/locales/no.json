@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Du filtrerte «{{filter}}». Viser den likevel fordi det er stor nyhet"
   },
-  "headlineDepth": {
-    "title": "Overskrifter",
-    "subtitle": "Hvor mange Mera leser for deg",
-    "intro": "Mera leser de største sakene i hver seksjon og velger ut dem som betyr noe for deg. Øk en seksjon for å se flere, eller senk den for å holde det kort.",
-    "worldwide": "Verden",
-    "optionLabel": "Topp {{n}}",
-    "usingDefault": "Bruker standard på {{n}}.",
-    "customised": "Endret fra standard på {{n}}. Velg {{n}} igjen for å gå tilbake.",
-    "saveFailedTitle": "Kunne ikke lagre det",
-    "saveFailedBody": "Endringen din ble ikke lagret. Prøv igjen."
-  },
   "profile": {
     "updatingAllFacts": "Oppdaterer alle fakta",
     "pleaseWait": "Vent litt"

@@ -1504,17 +1504,6 @@
     },
     "cardExemptLabel": "Bạn đã lọc \"{{filter}}\". Vẫn hiển thị vì đó là tin tức lớn"
   },
-  "headlineDepth": {
-    "title": "Tiêu đề",
-    "subtitle": "Mera đọc bao nhiêu cho bạn",
-    "intro": "Mera đọc những câu chuyện lớn nhất trong mỗi mục, rồi chọn ra những câu chuyện quan trọng với bạn. Tăng một mục để xem thêm, hoặc giảm để giữ mọi thứ gọn hơn.",
-    "worldwide": "Toàn cầu",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Sử dụng tiêu chuẩn {{n}}.",
-    "customised": "Thay đổi từ tiêu chuẩn {{n}}. Chọn {{n}} lại để quay lại.",
-    "saveFailedTitle": "Không lưu được",
-    "saveFailedBody": "Thay đổi của bạn chưa được lưu. Thử lại."
-  },
   "profile": {
     "updatingAllFacts": "Đang cập nhật tất cả thông tin",
     "pleaseWait": "Vui lòng đợi"

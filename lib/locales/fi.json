@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Suodatit \"{{filter}}\". Näytämme sen, koska se on suuri uutinen"
   },
-  "headlineDepth": {
-    "title": "Otsikot",
-    "subtitle": "Kuinka monta Mera lukee sinulle",
-    "intro": "Mera lukee kunkin osion suurimmat uutiset ja valitsee ne, jotka sinua koskevat. Nosta osion lukua nähdäksesi enemmän, tai laske sitä pitääksesi asiat tiiviinä.",
-    "worldwide": "Koko maailma",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Käytössä vakio {{n}}.",
-    "customised": "Muutettu vakiosta {{n}}. Valitse {{n}} uudelleen palataksesi.",
-    "saveFailedTitle": "Tallennus epäonnistui",
-    "saveFailedBody": "Muutostasi ei tallennettu. Yritä uudelleen."
-  },
   "profile": {
     "updatingAllFacts": "Päivitetään kaikkia faktoja",
     "pleaseWait": "Odota hetki"

@@ -1531,17 +1531,6 @@
     },
     "cardExemptLabel": "Você filtrou \"{{filter}}\". Mostrando porque é uma notícia importante"
   },
-  "headlineDepth": {
-    "title": "Manchetes",
-    "subtitle": "Quantas manchetes o Mera lê para você",
-    "intro": "O Mera lê as maiores histórias de cada seção e depois escolhe as que importam para você. Aumente uma seção para ver mais, ou diminua para manter tudo enxuto.",
-    "worldwide": "Mundial",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Usando o padrão {{n}}.",
-    "customised": "Mudado do padrão {{n}}. Escolha {{n}} novamente para voltar.",
-    "saveFailedTitle": "Não consegui salvar",
-    "saveFailedBody": "Sua mudança não foi armazenada. Tente novamente."
-  },
   "profile": {
     "updatingAllFacts": "Atualizando todos os fatos",
     "pleaseWait": "Aguarde"

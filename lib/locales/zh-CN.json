@@ -1502,17 +1502,6 @@
     },
     "cardExemptLabel": "你过滤了“{{filter}}”，但因为这是重大新闻，所以仍然显示。"
   },
-  "headlineDepth": {
-    "title": "头条",
-    "subtitle": "梅拉为您阅读多少条新闻",
-    "intro": "梅拉会阅读每个板块中的重大报道，然后挑选与你相关的内容。提高一个板块可以看到更多，降低它则可以让内容更精简。",
-    "worldwide": "全球",
-    "optionLabel": "前 {{n}} 条",
-    "usingDefault": "使用标准的 {{n}} 条。",
-    "customised": "从标准的 {{n}} 条调整过。再次选择 {{n}} 返回默认。",
-    "saveFailedTitle": "无法保存",
-    "saveFailedBody": "您的更改未保存。请重试。"
-  },
   "profile": {
     "updatingAllFacts": "正在更新所有事实",
     "pleaseWait": "请稍候"

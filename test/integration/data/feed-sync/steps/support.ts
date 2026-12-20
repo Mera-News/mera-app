@@ -194,8 +194,6 @@ export const ids = (n: number, prefix = 'a'): string[] =>
 export interface PersonaServe {
   /** topic text -> article ids it matched, in the order the server lists them */
   topics?: Record<string, string[]>;
-  /** headline scope results, in the order the server lists them */
-  headlines?: { scope: 'COUNTRY' | 'GLOBAL'; countryCode?: string; ids: string[] }[];
   /** article id -> the stable cluster id the server reports for it (default `stable-<id>`) */
   stable?: Record<string, string>;
 }
@@ -203,18 +201,14 @@ export interface PersonaServe {
 /**
  * `GetArticleIdsForPersona` (and the language document the client sends first), answering only what was asked: a topic result per listed text that
  * the request carried (under the text the request used, matched on normalized text, as the
- * server does) and a headline result per listed scope the request carried. Result order is the
- * order listed here, which is what the order guard depends on.
+ * server does). Feed sync asks for no top headlines, so headline results are always empty. Result
+ * order is the order listed here, which is what the order guard depends on.
  */
 export function servePersona(serve: PersonaServe) {
   const norm = (s: string) => s.toLowerCase().trim().replace(/\s+/g, ' ');
   return graphql.query(/^GetArticleIdsForPersona(ForLanguage)?$/, ({ variables }) => {
-    const query = (variables.query ?? {}) as {
-      topics?: { text: string }[];
-      topHeadlines?: { scopes?: { scope: string; countryCode?: string | null }[] };
-    };
+    const query = (variables.query ?? {}) as { topics?: { text: string }[] };
     const asked = query.topics ?? [];
-    const scopes = query.topHeadlines?.scopes ?? [];
     return HttpResponse.json({
       data: {
         articleIdsForPersona: {
@@ -239,22 +233,7 @@ export function servePersona(serve: PersonaServe) {
               },
             ];
           }),
-          headlineResults: (serve.headlines ?? [])
-            .filter((h) =>
-              scopes.some(
-                (s) =>
-                  s.scope === h.scope &&
-                  (h.scope === 'GLOBAL' || (s.countryCode ?? '').toUpperCase() === (h.countryCode ?? '').toUpperCase()),
-              ),
-            )
-            .map((h) => ({
-              __typename: 'HeadlineScopeResult',
-              scope: h.scope,
-              countryCode: h.scope === 'COUNTRY' ? (h.countryCode ?? null) : null,
-              articleIds: h.ids,
-              clusterSizes: h.ids.map(() => 1),
-              stableClusterIds: h.ids.map((id) => serve.stable?.[id] ?? `stable-${id}`),
-            })),
+          headlineResults: [],
         },
       },
     });

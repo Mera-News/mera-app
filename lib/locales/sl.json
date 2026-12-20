@@ -1850,17 +1850,6 @@
     },
     "cardExemptLabel": "Filtrirali ste \"{{filter}}\". Prikazujemo jo, ker gre za veliko novico."
   },
-  "headlineDepth": {
-    "title": "Naslovi",
-    "subtitle": "Koliko Mera prebere za vas",
-    "intro": "Mera prebere najpomembnejše zgodbe v vsakem razdelku in izbere tiste, ki so pomembne za vas. Povečajte razdelek, če želite videti več, ali ga znižajte, da bo bolj strnjeno.",
-    "worldwide": "Po svetu",
-    "optionLabel": "Prvih {{n}}",
-    "usingDefault": "Uporabljam standardnih {{n}}.",
-    "customised": "Spremenjeno glede na standardnih {{n}}. Izberite {{n}} znova, da se vrnete.",
-    "saveFailedTitle": "Tega ni bilo mogoče shraniti",
-    "saveFailedBody": "Vaša sprememba ni bila shranjena. Poskusite znova."
-  },
   "profile": {
     "updatingAllFacts": "Posodabljam vsa dejstva",
     "pleaseWait": "Počakajte"

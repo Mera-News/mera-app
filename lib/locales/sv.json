@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Du filtrerade bort \"{{filter}}\". Vi visar den ändå eftersom det är en stor nyhet."
   },
-  "headlineDepth": {
-    "title": "Rubriker",
-    "subtitle": "Hur många Mera läser för dig",
-    "intro": "Mera läser de största nyheterna i varje avsnitt och väljer ut de som är viktiga för dig. Höj ett avsnitt för att se fler, eller sänk det för att hålla det kort.",
-    "worldwide": "Världen",
-    "optionLabel": "Topp {{n}}",
-    "usingDefault": "Använder standardvärdet {{n}}.",
-    "customised": "Ändrat från standardvärdet {{n}}. Välj {{n}} igen för att gå tillbaka.",
-    "saveFailedTitle": "Kunde inte spara det",
-    "saveFailedBody": "Ändringen sparades inte. Försök igen."
-  },
   "profile": {
     "updatingAllFacts": "Uppdaterar alla fakta",
     "pleaseWait": "Vänta lite"

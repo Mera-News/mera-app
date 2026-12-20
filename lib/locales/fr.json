@@ -1536,17 +1536,6 @@
     },
     "cardExemptLabel": "Vous avez filtré « {{filter}} ». Affiché car c'est une grande actualité"
   },
-  "headlineDepth": {
-    "title": "Titres",
-    "subtitle": "Combien Mera lit pour vous",
-    "intro": "Mera lit les plus grandes histoires de chaque section, puis sélectionne celles qui comptent pour vous. Augmentez une section pour en voir davantage, ou baissez-la pour garder un fil plus resserré.",
-    "worldwide": "Mondiale",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Utilisation du {{n}} standard.",
-    "customised": "Changé du {{n}} standard. Choisissez {{n}} à nouveau pour revenir.",
-    "saveFailedTitle": "Impossible d'enregistrer cela",
-    "saveFailedBody": "Votre modification n'a pas été enregistrée. Réessayez."
-  },
   "profile": {
     "updatingAllFacts": "Mise à jour de tous les faits",
     "pleaseWait": "Veuillez patienter"

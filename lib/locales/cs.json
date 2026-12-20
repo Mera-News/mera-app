@@ -1850,17 +1850,6 @@
     },
     "cardExemptLabel": "Filtrovali jste „{{filter}}“, ale zobrazujeme to, protože jde o důležitou zprávu."
   },
-  "headlineDepth": {
-    "title": "Titulky",
-    "subtitle": "Kolik Mera čte pro vás",
-    "intro": "Mera čte nejdůležitější zprávy v každé sekci a vybírá ty, na kterých vám záleží. Zvyšte sekci, abyste viděli víc, nebo ji snižte, pokud chcete mít přehled stručnější.",
-    "worldwide": "Celosvětově",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Používáme standardních {{n}}.",
-    "customised": "Změněno oproti standardním {{n}}. Vyberte {{n}} znovu, abyste se vrátili.",
-    "saveFailedTitle": "Nepodařilo se to uložit",
-    "saveFailedBody": "Vaše změna se neuložila. Zkuste to znovu."
-  },
   "profile": {
     "updatingAllFacts": "Aktualizuji všechna fakta",
     "pleaseWait": "Počkejte prosím"

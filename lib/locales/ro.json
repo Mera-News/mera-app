@@ -1805,17 +1805,6 @@
     },
     "cardExemptLabel": "Ai filtrat „{{filter}}”. O afișăm pentru că este o știre importantă."
   },
-  "headlineDepth": {
-    "title": "Titluri",
-    "subtitle": "Câte citește Mera pentru tine",
-    "intro": "Mera citește cele mai importante știri din fiecare secțiune, apoi alege pe cele care contează pentru tine. Mărește o secțiune ca să vezi mai multe, sau micșoreaz-o ca să rămână totul mai strâns.",
-    "worldwide": "Global",
-    "optionLabel": "Primele {{n}}",
-    "usingDefault": "Folosești valoarea standard, {{n}}.",
-    "customised": "Schimbat față de valoarea standard, {{n}}. Alege din nou {{n}} ca să revii.",
-    "saveFailedTitle": "Nu am putut salva",
-    "saveFailedBody": "Modificarea nu a fost salvată. Încearcă din nou."
-  },
   "profile": {
     "updatingAllFacts": "Actualizez toate faptele",
     "pleaseWait": "Te rugăm să aștepți"

@@ -1502,17 +1502,6 @@
     },
     "cardExemptLabel": "你已篩選「{{filter}}」。因為這是重大新聞，所以仍會顯示。"
   },
-  "headlineDepth": {
-    "title": "頭條",
-    "subtitle": "梅拉為你閱讀多少則新聞",
-    "intro": "梅拉會閱讀每個版塊中最大的報導，再挑出對你重要的。想看更多就調高某個版塊，想精簡一點就調低。",
-    "worldwide": "全球",
-    "optionLabel": "前 {{n}} 則",
-    "usingDefault": "使用標準的 {{n}} 則。",
-    "customised": "從標準的 {{n}} 則調整過。再次選擇 {{n}} 返回預設。",
-    "saveFailedTitle": "無法儲存",
-    "saveFailedBody": "您的變更未儲存。請再試一次。"
-  },
   "profile": {
     "updatingAllFacts": "正在更新所有事實",
     "pleaseWait": "請稍候"

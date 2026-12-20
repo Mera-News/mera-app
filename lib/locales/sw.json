@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Umechuja \"{{filter}}\". Inaonyeshwa kwa sababu ni habari kuu."
   },
-  "headlineDepth": {
-    "title": "Vichwa vya habari",
-    "subtitle": "Mera anasoma habari ngapi kwa ajili yako",
-    "intro": "Mera anasoma habari kubwa zaidi katika kila sehemu, kisha anachagua zile zinazokuhusu. Ongeza sehemu ili uone zaidi, au punguza ili kubaki na habari chache.",
-    "worldwide": "Duniani kote",
-    "optionLabel": "Kuu {{n}}",
-    "usingDefault": "Kinatumia kiwango cha kawaida cha {{n}}.",
-    "customised": "Kimebadilishwa kutoka kiwango cha kawaida cha {{n}}. Chagua {{n}} tena ili urudi.",
-    "saveFailedTitle": "Imeshindwa kuhifadhi hilo",
-    "saveFailedBody": "Mabadiliko yako hayakuhifadhiwa. Jaribu tena."
-  },
   "profile": {
     "updatingAllFacts": "Inasasisha taarifa zote",
     "pleaseWait": "Tafadhali subiri"

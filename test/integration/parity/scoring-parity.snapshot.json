@@ -11,29 +11,22 @@
       "kind": "job:reason",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
       "system": "c049e1430b3ed1074c74419227dd3f0f02c8b3a4a6a806e1ab52865a1e199583",
-      "article": "d5955a357354e90366506175eaa3cdac5fc388962b69f1d2dd48169162238514",
-      "context": "a954acc6b5516b5840478a5a8b0b4c4ad97dfce6d20d0bb753037a6781f4344f"
-    },
-    {
-      "kind": "job:reason",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "c9ecc849862ae705e175352550c092666f149ea1e98156c1a55334255e114d8e",
       "article": "bd98507e87fce7d1fbbda57a5021ac625f3ca1d42b701f27609807d7ea338c46",
       "context": "d0f7f18c7ef298c4e0acd7282bcff000674a257052f38910e15fdc6903105076"
     },
     {
       "kind": "job:reason",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "c9ecc849862ae705e175352550c092666f149ea1e98156c1a55334255e114d8e",
-      "article": "f1cbd4b63ee4b7f7fe9b626daacc4a392c676c8521f4a77db52ea90f92d4372b",
-      "context": "4ba3ee6ba3ed7c5b80b5fd1b4741e7e363f5ddaf6d8759fb55f2bf28be09f8e7"
+      "system": "c049e1430b3ed1074c74419227dd3f0f02c8b3a4a6a806e1ab52865a1e199583",
+      "article": "d5955a357354e90366506175eaa3cdac5fc388962b69f1d2dd48169162238514",
+      "context": "a954acc6b5516b5840478a5a8b0b4c4ad97dfce6d20d0bb753037a6781f4344f"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
       "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "2ecd3d6b6b159a6ffca5d2e28b7a5aafa04e475332e3ea8fd93f702db73de129",
-      "context": "cdaaea4d435fbb2402ada197cbdbcffb3d011e87d79f7ac3948ad29a10497413"
+      "context": "de67538acc60525258a8af5a24c2f6083ea43a31ae3755ad056c2fd60abd82de"
     },
     {
       "kind": "job:score",
@@ -61,27 +54,13 @@
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
       "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "b74fa2d63c81ff43751e56e3d3acc1d5d6b5be365d28a8c3b76fe1ed45cf26cd",
-      "context": "cdaaea4d435fbb2402ada197cbdbcffb3d011e87d79f7ac3948ad29a10497413"
-    },
-    {
-      "kind": "job:score",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
-      "article": "d96bf777d9e43157a73704219ea9700c871f3a02edfa0b71494f7a1219684a05",
-      "context": "cdaaea4d435fbb2402ada197cbdbcffb3d011e87d79f7ac3948ad29a10497413"
-    },
-    {
-      "kind": "job:score",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
-      "article": "fce9e18d098fea9d4871d8232a1ee58fc2cdb28aa741d0be26b9b38675471cd6",
       "context": "3a311eb9fbf69567f59dc2330b71becca990b50bc05fa2ec190b1419af239b5d"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
       "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
-      "article": "fe69f072d0a23213f9663773dbe382eb04a90af97e83b7aeac3bcee9647f7ce5",
+      "article": "d96bf777d9e43157a73704219ea9700c871f3a02edfa0b71494f7a1219684a05",
       "context": "3a311eb9fbf69567f59dc2330b71becca990b50bc05fa2ec190b1419af239b5d"
     }
   ],
@@ -181,51 +160,6 @@
       "factIds": [
         "fact:I follow Formula 1"
       ],
-      "scoredAt": 1791540007650,
-      "scoreFailedAt": null,
-      "scoredWithV3": false
-    },
-    {
-      "_id": "gld",
-      "articleId": "gld",
-      "clusters": [
-        {
-          "clusterId": "c-gld",
-          "confidence": 0.9,
-          "stableClusterId": "member-gld"
-        }
-      ],
-      "relevance": 0,
-      "reason": "",
-      "status": "excluded",
-      "country_code": "US",
-      "language_code": "en",
-      "publication_name": "Pub gld",
-      "title_en": "Gold hits record as markets slide",
-      "title_original": "Gold hits record as markets slide",
-      "description_en": "Investors move to safe assets after weak jobs data.",
-      "article_url": "https://example.com/gld",
-      "image_url": null,
-      "userTopicIds": [
-        "top headline · global"
-      ],
-      "createdAt": "2026-10-09T10:00:00.000Z",
-      "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": 0,
-      "eventType": null,
-      "storyKey": null,
-      "readingScore": null,
-      "entities": [],
-      "geoTags": [],
-      "headlineScope": "GLOBAL",
-      "headlineCountryCode": null,
-      "matchedTopics": [
-        {
-          "topicId": null,
-          "text": "top headline · global"
-        }
-      ],
-      "factIds": [],
       "scoredAt": 1791540002450,
       "scoreFailedAt": null,
       "scoredWithV3": false
@@ -273,7 +207,7 @@
       "factIds": [
         "fact:I follow Formula 1"
       ],
-      "scoredAt": 1791540007650,
+      "scoredAt": 1791540002450,
       "scoreFailedAt": null,
       "scoredWithV3": false
     },
@@ -288,7 +222,7 @@
         }
       ],
       "relevance": 0.6,
-      "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (b911b312).",
+      "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (1e77ead7).",
       "status": "complete",
       "country_code": "NL",
       "language_code": "en",
@@ -299,8 +233,7 @@
       "article_url": "https://example.com/nhs",
       "image_url": null,
       "userTopicIds": [
-        "dutch healthcare",
-        "top headline · country"
+        "dutch healthcare"
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
@@ -310,66 +243,17 @@
       "readingScore": null,
       "entities": [],
       "geoTags": [],
-      "headlineScope": "COUNTRY",
-      "headlineCountryCode": "NL",
+      "headlineScope": null,
+      "headlineCountryCode": null,
       "matchedTopics": [
         {
           "topicId": "topic:dutch healthcare",
           "text": "dutch healthcare"
-        },
-        {
-          "topicId": null,
-          "text": "top headline · country"
         }
       ],
       "factIds": [
         "fact:Works as a nurse in Utrecht"
       ],
-      "scoredAt": 1791540002450,
-      "scoreFailedAt": null,
-      "scoredWithV3": false
-    },
-    {
-      "_id": "ten",
-      "articleId": "ten",
-      "clusters": [
-        {
-          "clusterId": "c-ten",
-          "confidence": 0.9,
-          "stableClusterId": "member-ten"
-        }
-      ],
-      "relevance": 0.8,
-      "reason": "Wimbledon raises prize money again, which ties to none (f13d1beb).",
-      "status": "complete",
-      "country_code": "GB",
-      "language_code": "en",
-      "publication_name": "Pub ten",
-      "title_en": "Wimbledon raises prize money again",
-      "title_original": "Wimbledon raises prize money again",
-      "description_en": "Singles champions will receive three million pounds.",
-      "article_url": "https://example.com/ten",
-      "image_url": null,
-      "userTopicIds": [
-        "top headline · global"
-      ],
-      "createdAt": "2026-10-09T10:00:00.000Z",
-      "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": null,
-      "eventType": null,
-      "storyKey": null,
-      "readingScore": null,
-      "entities": [],
-      "geoTags": [],
-      "headlineScope": "GLOBAL",
-      "headlineCountryCode": null,
-      "matchedTopics": [
-        {
-          "topicId": null,
-          "text": "top headline · global"
-        }
-      ],
-      "factIds": [],
       "scoredAt": 1791540002450,
       "scoreFailedAt": null,
       "scoredWithV3": false
@@ -431,9 +315,9 @@
           "stableClusterId": "member-utr"
         }
       ],
-      "relevance": 0,
+      "relevance": 0.06,
       "reason": "",
-      "status": "excluded",
+      "status": "complete",
       "country_code": "NL",
       "language_code": "en",
       "publication_name": "Pub utr",
@@ -444,19 +328,18 @@
       "image_url": null,
       "userTopicIds": [
         "utrecht news",
-        "Utrecht rail strike",
-        "top headline · country"
+        "Utrecht rail strike"
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": 0,
+      "rawScore": null,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
       "entities": [],
       "geoTags": [],
-      "headlineScope": "COUNTRY",
-      "headlineCountryCode": "NL",
+      "headlineScope": null,
+      "headlineCountryCode": null,
       "matchedTopics": [
         {
           "topicId": "topic:utrecht news",
@@ -465,10 +348,6 @@
         {
           "topicId": "topic:Utrecht rail strike",
           "text": "Utrecht rail strike"
-        },
-        {
-          "topicId": null,
-          "text": "top headline · country"
         }
       ],
       "factIds": [
@@ -482,8 +361,7 @@
   "picks": [
     "f1b",
     "msp",
-    "nhs",
-    "ten"
+    "nhs"
   ],
   "feed": [
     {
@@ -531,7 +409,7 @@
         "factIds": [
           "fact:I follow Formula 1"
         ],
-        "scoredAt": 1791540007650,
+        "scoredAt": 1791540002450,
         "scoreFailedAt": null,
         "scoredWithV3": false
       },
@@ -588,7 +466,7 @@
         "factIds": [
           "fact:I follow Formula 1"
         ],
-        "scoredAt": 1791540007650,
+        "scoredAt": 1791540002450,
         "scoreFailedAt": null,
         "scoredWithV3": false
       },
@@ -613,7 +491,7 @@
           }
         ],
         "relevance": 0.6,
-        "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (b911b312).",
+        "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (1e77ead7).",
         "status": "complete",
         "country_code": "NL",
         "language_code": "en",
@@ -624,8 +502,7 @@
         "article_url": "https://example.com/nhs",
         "image_url": null,
         "userTopicIds": [
-          "dutch healthcare",
-          "top headline · country"
+          "dutch healthcare"
         ],
         "createdAt": "2026-10-09T10:00:00.000Z",
         "firstPubDate": "2026-10-09T09:00:00.000Z",
@@ -635,16 +512,12 @@
         "readingScore": null,
         "entities": [],
         "geoTags": [],
-        "headlineScope": "COUNTRY",
-        "headlineCountryCode": "NL",
+        "headlineScope": null,
+        "headlineCountryCode": null,
         "matchedTopics": [
           {
             "topicId": "topic:dutch healthcare",
             "text": "dutch healthcare"
-          },
-          {
-            "topicId": null,
-            "text": "top headline · country"
           }
         ],
         "factIds": [
@@ -658,61 +531,6 @@
       "attachedCount": 0,
       "memberIds": [
         "nhs"
-      ],
-      "breaking": false,
-      "score": 0.44544935907016964
-    },
-    {
-      "id": "ten",
-      "suggestion": {
-        "_id": "ten",
-        "articleId": "ten",
-        "clusters": [
-          {
-            "clusterId": "c-ten",
-            "confidence": 0.9,
-            "stableClusterId": "member-ten"
-          }
-        ],
-        "relevance": 0.8,
-        "reason": "Wimbledon raises prize money again, which ties to none (f13d1beb).",
-        "status": "complete",
-        "country_code": "GB",
-        "language_code": "en",
-        "publication_name": "Pub ten",
-        "title_en": "Wimbledon raises prize money again",
-        "title_original": "Wimbledon raises prize money again",
-        "description_en": "Singles champions will receive three million pounds.",
-        "article_url": "https://example.com/ten",
-        "image_url": null,
-        "userTopicIds": [
-          "top headline · global"
-        ],
-        "createdAt": "2026-10-09T10:00:00.000Z",
-        "firstPubDate": "2026-10-09T09:00:00.000Z",
-        "rawScore": null,
-        "eventType": null,
-        "storyKey": null,
-        "readingScore": null,
-        "entities": [],
-        "geoTags": [],
-        "headlineScope": "GLOBAL",
-        "headlineCountryCode": null,
-        "matchedTopics": [
-          {
-            "topicId": null,
-            "text": "top headline · global"
-          }
-        ],
-        "factIds": [],
-        "scoredAt": 1791540002450,
-        "scoreFailedAt": null,
-        "scoredWithV3": false
-      },
-      "memberCount": 1,
-      "attachedCount": 0,
-      "memberIds": [
-        "ten"
       ],
       "breaking": false,
       "score": 0.44544935907016964

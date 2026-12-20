@@ -26,8 +26,6 @@ const GET_USER_BILLING = gql`
 // validation rejects the WHOLE operation — so folding them into the query above
 // would not degrade the lapse feature, it would take out `subscriptionTier`,
 // `dailyArticleLimit` and `articlesUsedToday` too, for every user, immediately.
-// That is the same failure mode `feature-gates.ts` documents at length for
-// HEADLINE_DEPTH_UI_ENABLED.
 //
 // Split like this, an un-deployed server costs exactly one swallowed error and
 // leaves `hasEverSubscribed` null — which every consumer already reads as

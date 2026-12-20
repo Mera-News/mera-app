@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Filtreerisid \"{{filter}}\". Näitame seda, sest see on suur uudis"
   },
-  "headlineDepth": {
-    "title": "Pealkirjad",
-    "subtitle": "Mitu lugu Mera sulle loeb",
-    "intro": "Mera loeb iga jaotise suurimad lood ja valib välja need, mis on sulle olulised. Tõsta jaotist, et näha rohkem, või lase sel madalamal olla, et asi oleks kompaktne.",
-    "worldwide": "Üleilmne",
-    "optionLabel": "Top {{n}}",
-    "usingDefault": "Kasutan standardset {{n}}.",
-    "customised": "Muudetud standardsest {{n}}. Vali uuesti {{n}}, et naasta.",
-    "saveFailedTitle": "Seda ei õnnestunud salvestada",
-    "saveFailedBody": "Sinu muudatust ei salvestatud. Proovi uuesti."
-  },
   "profile": {
     "updatingAllFacts": "Uuendan kõiki fakte",
     "pleaseWait": "Palun oota"

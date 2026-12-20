@@ -1805,17 +1805,6 @@
     },
     "cardExemptLabel": "Filtrirao si \"{{filter}}\". Prikazujemo ovo jer je riječ o važnoj vijesti"
   },
-  "headlineDepth": {
-    "title": "Naslovi",
-    "subtitle": "Koliko Mera čita za tebe",
-    "intro": "Mera čita najvažnije priče u svakoj rubrici, a zatim izabire one koje su važne tebi. Povećaj rubriku da vidiš više ili je smanji da ostane sažeto.",
-    "worldwide": "Svijet",
-    "optionLabel": "Prvih {{n}}",
-    "usingDefault": "Koristi se standardnih {{n}}.",
-    "customised": "Promijenjeno u odnosu na standardnih {{n}}. Odaberi {{n}} ponovo za povratak.",
-    "saveFailedTitle": "Nije moguće spremiti",
-    "saveFailedBody": "Promjena nije spremljena. Pokušaj ponovo."
-  },
   "profile": {
     "updatingAllFacts": "Ažuriramo sve činjenice",
     "pleaseWait": "Pričekaj"

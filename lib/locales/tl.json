@@ -1760,17 +1760,6 @@
     },
     "cardExemptLabel": "Na-filter mo ang \"{{filter}}\". Ipinapakita pa rin ito dahil malaking balita ito."
   },
-  "headlineDepth": {
-    "title": "Mga headline",
-    "subtitle": "Ilan ang binabasa ng Mera para sa iyo",
-    "intro": "Binabasa ng Mera ang pinakamalalaking balita sa bawat seksyon, saka pumipili ng mga mahalaga sa iyo. Itaas ang isang seksyon para makakita ng higit pa, o ibaba ito para mas maikli ang listahan.",
-    "worldwide": "Pandaigdig",
-    "optionLabel": "Nangungunang {{n}}",
-    "usingDefault": "Gamit ang karaniwang {{n}}.",
-    "customised": "Binago mula sa karaniwang {{n}}. Piliin ulit ang {{n}} para bumalik.",
-    "saveFailedTitle": "Hindi na-save iyon",
-    "saveFailedBody": "Hindi na-save ang pagbabago mo. Subukan ulit."
-  },
   "profile": {
     "updatingAllFacts": "Ina-update ang lahat ng fact",
     "pleaseWait": "Pakihintay"
