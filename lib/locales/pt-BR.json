@@ -1873,7 +1873,7 @@
               },
               "places": {
                 "label": "Lugares",
-                "text": "Os países da sua vida. Eles aparecem primeiro em Mundo, começando pelo seu."
+                "text": "Os países da sua vida. Cada um ganha uma página em Explorar, começando pelo seu."
               },
               "show-less": {
                 "label": "Mostrar menos de",
@@ -2284,7 +2284,7 @@
               },
               "moved": {
                 "label": "'Mudei para Lisboa'",
-                "text": "O lugar antigo é aposentado e o novo adicionado, geralmente como uma proposta que você confirma uma vez."
+                "text": "A informação sobre sua antiga casa é trocada pela nova, geralmente em uma única sugestão que você confirma de uma vez."
               }
             }
           },
@@ -2425,7 +2425,7 @@
             "steps": {
               "0": "Você diz algumas coisas verdadeiras sobre sua vida.",
               "1": "Mera as transforma em coisas para procurar.",
-              "2": "Ela lê as notícias do dia e guarda o que afeta você."
+              "2": "Mera lê o que essas buscas encontram e guarda o que afeta você."
             }
           },
           "matching": {

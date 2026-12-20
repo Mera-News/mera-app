@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Mga lugar",
-                "text": "Ang mga bansa sa buhay mo. Mauuna sila sa Mundo, simula sa sarili mong bansa."
+                "text": "Ang mga bansa sa buhay mo. Bawat isa ay may sariling pahina sa \"Tuklasin\", simula sa sarili mong bansa."
               },
               "show-less": {
                 "label": "Bawasan ang makita ang",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "\"Lumipat ako sa Lisbon\"",
-                "text": "Inaalis ang dating lugar at idinaragdag ang bago, karaniwan bilang isang panukala na kukumpirmahin mo nang isang beses."
+                "text": "Ang detalye tungkol sa dati mong tirahan ay pinapalitan ng bago, karaniwan bilang isang mungkahi na kukumpirmahin mo nang isang beses."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Sabihin mo ang ilang totoong bagay tungkol sa buhay mo.",
               "1": "Ginagawa ito ni Mera na mga bagay na hahanapin.",
-              "2": "Binabasa nito ang balita ng araw at itinatabi ang nakakaapekto sa iyo."
+              "2": "Binabasa ni Mera ang lumabas sa mga paghahanap na iyon at itinatago ang mga nakakaapekto sa iyo."
             }
           },
           "matching": {

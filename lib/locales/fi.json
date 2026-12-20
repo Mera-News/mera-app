@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Paikat",
-                "text": "Elämäsi maat. Ne tulevat ensin Maailma-välilehdellä, ja ensimmäisenä on oma maasi."
+                "text": "Elämäsi maat. Jokaisella on oma sivu välilehdellä ”Tutustu”, alkaen omastasi."
               },
               "show-less": {
                 "label": "Näytä vähemmän",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "„Muutin Lissaboniin”",
-                "text": "Vanha paikka poistetaan käytöstä ja uusi lisätään, yleensä yhtenä ehdotuksena, jonka vahvistat kerran."
+                "text": "Tieto vanhasta kodistasi korvataan uudella, yleensä yhdellä ehdotuksella, jonka vahvistat kerran."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Kerrot muutaman totuudenmukaisen asian elämästäsi.",
               "1": "Mera muuttaa ne asioiksi, joita kannattaa etsiä.",
-              "2": "Se lukee päivän uutiset ja pitää ne, jotka vaikuttavat sinuun."
+              "2": "Mera lukee, mitä nämä hakulauseet löytävät, ja pitää vain sen, mikä vaikuttaa sinuun."
             }
           },
           "matching": {

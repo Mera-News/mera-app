@@ -1867,7 +1867,7 @@
               },
               "places": {
                 "label": "Plaatsen",
-                "text": "De landen in je leven. Die staan bovenaan bij Wereld, te beginnen met jouw eigen land."
+                "text": "De landen in je leven. Elk land krijgt een pagina in \"Verkennen\", te beginnen met je eigen land."
               },
               "show-less": {
                 "label": "Minder van",
@@ -2278,7 +2278,7 @@
               },
               "moved": {
                 "label": "'Ik ben naar Lissabon verhuisd'",
-                "text": "De oude plaats gaat naar pensioen en de nieuwe wordt toegevoegd, meestal als één voorstel dat je eenmaal bevestigt."
+                "text": "Het feit over je oude woonplaats wordt vervangen door het nieuwe, meestal als één voorstel dat je één keer bevestigt."
               }
             }
           },
@@ -2419,7 +2419,7 @@
             "steps": {
               "0": "Je zegt een paar ware dingen over je leven.",
               "1": "Mera verandert ze in dingen om naar te zoeken.",
-              "2": "Mera leest het nieuws van de dag en houdt over wat jou raakt."
+              "2": "Mera leest wat die zoekopdrachten opleveren en bewaart wat jou raakt."
             }
           },
           "matching": {

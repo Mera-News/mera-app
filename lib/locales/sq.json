@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Vende",
-                "text": "Vendet në jetën tuaj. Ato shfaqen të parat te Bota, duke filluar me vendin tuaj."
+                "text": "Vendet në jetën tënde. Secili merr një faqe në \"Eksploro\", duke filluar nga vendi yt."
               },
               "show-less": {
                 "label": "Shiko më pak nga",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "„U transferova në Lisbonë“",
-                "text": "Vendi i vjetër hiqet dhe shtohet ai i ri, zakonisht si një propozim që e konfirmon një herë."
+                "text": "Fakti për shtëpinë tënde të vjetër zëvendësohet me atë të re, zakonisht si një propozim që e konfirmon vetëm një herë."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Thua disa gjëra të vërteta për jetën tënde.",
               "1": "Mera i kthen ato në gjëra për të kërkuar.",
-              "2": "Lexon lajmet e ditës dhe mban ato që të prekin."
+              "2": "Mera lexon çfarë gjejnë ato kërkime dhe mban vetëm ato që ndikojnë te ti."
             }
           },
           "matching": {

@@ -1867,7 +1867,7 @@
               },
               "places": {
                 "label": "Orte",
-                "text": "Die Länder in deinem Leben. Sie kommen in Welt zuerst, beginnend mit deinem eigenen."
+                "text": "Die Länder in deinem Leben. Jedes bekommt eine Seite in „Entdecken“, angefangen mit deinem eigenen."
               },
               "show-less": {
                 "label": "Weniger anzeigen von",
@@ -2278,7 +2278,7 @@
               },
               "moved": {
                 "label": "'Ich bin nach Lissabon gezogen'",
-                "text": "Der alte Ort ist pensioniert und der neue hinzugefügt, gewöhnlich als ein Proposal du bestätigst einmal."
+                "text": "Der Eintrag zu deinem alten Zuhause wird durch den neuen ersetzt, meist als ein Vorschlag, den du einmal bestätigst."
               }
             }
           },
@@ -2419,7 +2419,7 @@
             "steps": {
               "0": "Du sagst ein paar wahre Dinge über dein Leben.",
               "1": "Mera verwandelt sie in Dinge zum Suchen.",
-              "2": "Mera liest die Nachrichten des Tages und behält, was dich betrifft."
+              "2": "Mera liest, was diese Suchen finden, und behält, was dich betrifft."
             }
           },
           "matching": {

@@ -1843,7 +1843,7 @@
               },
               "places": {
                 "label": "Tempat",
-                "text": "Negara-negara dalam hidupmu. Negara-negara ini tampil lebih dulu di Dunia, dimulai dari negaramu sendiri."
+                "text": "Negara-negara dalam hidupmu. Setiap negara mendapat halaman di \"Jelajahi\", dimulai dari negaramu sendiri."
               },
               "show-less": {
                 "label": "Tampilkan lebih sedikit",
@@ -2254,7 +2254,7 @@
               },
               "moved": {
                 "label": "\"Saya pindah ke Lisbon\"",
-                "text": "Tempat lama dimulai pensiun dan yang baru ditambahkan, biasanya sebagai satu proposal yang Anda konfirmasi sekali."
+                "text": "Fakta tentang rumah lamamu diganti dengan yang baru, biasanya sebagai satu usulan yang cukup kamu konfirmasi sekali."
               }
             }
           },
@@ -2395,7 +2395,7 @@
             "steps": {
               "0": "Anda mengatakan beberapa hal yang benar tentang hidup Anda.",
               "1": "Mera mengubahnya menjadi hal-hal untuk dicari.",
-              "2": "Membaca berita hari ini dan menyimpan apa yang berdampak pada Anda."
+              "2": "Mera membaca hasil dari frasa pencarian itu dan menyimpan yang berpengaruh untukmu."
             }
           },
           "matching": {

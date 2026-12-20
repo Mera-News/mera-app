@@ -2086,7 +2086,7 @@
               },
               "places": {
                 "label": "Vietos",
-                "text": "Šalys jūsų gyvenime. Jos rodomos pirmiausia skiltyje Pasaulis, o pirmoji bus jūsų pačių."
+                "text": "Šalys tavo gyvenime. Kiekviena turi puslapį skirtuke „Naršyti“, pradedant tavąja."
               },
               "show-less": {
                 "label": "Rodyti mažiau",
@@ -2496,7 +2496,7 @@
               },
               "moved": {
                 "label": "„Persikrausčiau į Lisaboną“",
-                "text": "Senoji vieta pašalinama, o nauja pridedama, paprastai kaip vienas pasiūlymas, kurį patvirtini vienu kartu."
+                "text": "Faktas apie tavo senus namus pakeičiamas nauju, paprastai kaip vienas pasiūlymas, kurį patvirtini vieną kartą."
               }
             }
           },
@@ -2637,7 +2637,7 @@
             "steps": {
               "0": "Pasakote keletą tiesų apie savo gyvenimą.",
               "1": "Mera paverčia jas į dalykus, kuriuos verta pasidomėti.",
-              "2": "Ji perskaito dienos naujienas ir palieka tai, kas jus veikia."
+              "2": "Mera skaito, ką randa tos paieškos frazės, ir pasilieka tai, kas tave veikia."
             }
           },
           "matching": {

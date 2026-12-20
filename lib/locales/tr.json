@@ -1869,7 +1869,7 @@
               },
               "places": {
                 "label": "Yerler",
-                "text": "Hayatındaki ülkeler. Bunlar Dünya sekmesinde önce gelir, en başta da kendi ülken."
+                "text": "Hayatınızdaki ülkeler. Her biri Keşfet'te kendi sayfasını alır, önce sizinkiyle başlayarak."
               },
               "show-less": {
                 "label": "Daha az göster",
@@ -2280,7 +2280,7 @@
               },
               "moved": {
                 "label": "\"Lizbon'a taşındım\"",
-                "text": "Eski yer emekli edilir ve yeni eklenir, genellikle bir teklif olarak bir kez onayla."
+                "text": "Eski evinizle ilgili bilgi, genellikle tek seferde onaylayacağınız bir öneriyle yenisiyle değiştirilir."
               }
             }
           },
@@ -2421,7 +2421,7 @@
             "steps": {
               "0": "Yaşamın hakkında birkaç gerçek şeyi söylüyorsun.",
               "1": "Mera onları aranacak şeyler halinde dönüştürüyor.",
-              "2": "Günün haberlerini okur ve sizi ilgilendireni tutar."
+              "2": "Mera bu aramaların sonuçlarını okur ve sizi ilgilendirenleri tutar."
             }
           },
           "matching": {

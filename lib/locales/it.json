@@ -1873,7 +1873,7 @@
               },
               "places": {
                 "label": "Luoghi",
-                "text": "I paesi della tua vita. Compaiono per primi in Mondo, a partire dal tuo."
+                "text": "I paesi della tua vita. Ognuno ha una pagina in Esplora, a cominciare dal tuo."
               },
               "show-less": {
                 "label": "Mostra meno di",
@@ -2284,7 +2284,7 @@
               },
               "moved": {
                 "label": "\"Mi sono trasferito a Lisbona\"",
-                "text": "Il vecchio posto è ritirato e quello nuovo aggiunto, di solito come una proposta che confermi una volta."
+                "text": "Il fatto sulla tua vecchia casa viene sostituito da quello nuovo, di solito come un'unica proposta che confermi una volta sola."
               }
             }
           },
@@ -2425,7 +2425,7 @@
             "steps": {
               "0": "Tu dici poche cose vere sulla tua vita.",
               "1": "Mera le trasforma in cose da cercare.",
-              "2": "Mera legge le notizie del giorno e tiene ciò che ti riguarda."
+              "2": "Mera legge quello che trovano quelle ricerche e tiene ciò che ti riguarda."
             }
           },
           "matching": {

@@ -1845,7 +1845,7 @@
               },
               "places": {
                 "label": "Địa điểm",
-                "text": "Các quốc gia trong cuộc sống của bạn. Chúng sẽ xuất hiện đầu tiên trong Thế giới, bắt đầu từ quốc gia của chính bạn."
+                "text": "Các quốc gia trong cuộc sống của bạn. Mỗi quốc gia có một trang trong “Khám phá”, bắt đầu từ quốc gia của chính bạn."
               },
               "show-less": {
                 "label": "Hiện ít hơn về",
@@ -2256,7 +2256,7 @@
               },
               "moved": {
                 "label": "'Tôi chuyển đến Lisbon'",
-                "text": "Nơi cũ bị loại ra và cái mới được thêm, thường là một đề xuất bạn xác nhận một lần."
+                "text": "Thông tin về nơi ở cũ của bạn được thay bằng nơi ở mới, thường là một đề xuất mà bạn chỉ cần xác nhận một lần."
               }
             }
           },
@@ -2397,7 +2397,7 @@
             "steps": {
               "0": "Bạn nói một vài điều đúng về cuộc sống của bạn.",
               "1": "Mera biến chúng thành những thứ để đi tìm.",
-              "2": "Nó đọc tin tức trong ngày và giữ lại những gì ảnh hưởng đến bạn."
+              "2": "Mera đọc những gì các cụm từ tìm kiếm đó tìm được và giữ lại những gì ảnh hưởng đến bạn."
             }
           },
           "matching": {

@@ -2086,7 +2086,7 @@
               },
               "places": {
                 "label": "Kraji",
-                "text": "Države v vašem življenju. Na zavihku Svet so na prvem mestu, najprej vaša lastna."
+                "text": "Države v tvojem življenju. Vsaka dobi stran v „Raziskuj“, najprej tvoja lastna."
               },
               "show-less": {
                 "label": "Pokaži manj o",
@@ -2496,7 +2496,7 @@
               },
               "moved": {
                 "label": "\"Preselil sem se v Lizbono\"",
-                "text": "Stari kraj se umakne, novi se doda, običajno kot en predlog, ki ga potrdiš enkrat."
+                "text": "Podatek o tvojem nekdanjem domu se nadomesti z novim, običajno kot en predlog, ki ga potrdiš enkrat."
               }
             }
           },
@@ -2637,7 +2637,7 @@
             "steps": {
               "0": "Poveste nekaj resničnih stvari o svojem življenju.",
               "1": "Mera jih pretvori v stvari, ki jih je vredno poiskati.",
-              "2": "Prebere dnevne novice in obdrži tiste, ki vplivajo na vas."
+              "2": "Mera prebere, kaj najdejo ta iskanja, in obdrži le tisto, kar vpliva nate."
             }
           },
           "matching": {

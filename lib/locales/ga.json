@@ -2135,7 +2135,7 @@
               },
               "places": {
                 "label": "Áiteanna",
-                "text": "Na tíortha i do shaol. Tagann siad ar dtús in An Domhan, ag tosú le do thír féin."
+                "text": "Na tíortha in do shaol. Faigheann gach ceann acu leathanach ar leith in ‘Iniúch’, ag tosú le do cheann féin."
               },
               "show-less": {
                 "label": "Taispeáin níos lú de",
@@ -2545,7 +2545,7 @@
               },
               "moved": {
                 "label": "\"Bhog mé go Lisbon\"",
-                "text": "Cuirtear an áit shean ar leataobh agus cuirtear an áit nua leis, de ghnáth mar mholadh amháin a dheimhníonn tú uair amháin."
+                "text": "Cuirtear an fhíric faoin sean-bhaile in ionad an fhíric nua, de ghnáth mar mholadh amháin a dheimhníonn tú uair amháin."
               }
             }
           },
@@ -2686,7 +2686,7 @@
             "steps": {
               "0": "Abair cúpla rud fíor faoi do shaol.",
               "1": "Iompraíonn Mera iad ina rudaí le lorg.",
-              "2": "Léann sé nuacht an lae agus coinníonn sé an méid a théann i bhfeidhm ort."
+              "2": "Léann sí cad a aimsíonn na cuardaigh sin agus coimeádann sí an rud a bhaineann leat."
             }
           },
           "matching": {

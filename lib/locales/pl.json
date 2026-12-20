@@ -1959,7 +1959,7 @@
               },
               "places": {
                 "label": "Miejsca",
-                "text": "Kraje w Twoim życiu. Pojawiają się najpierw w Świecie, zaczynając od Twojego własnego."
+                "text": "Kraje w twoim życiu. Każdy dostaje stronę w zakładce „Odkrywaj”, zaczynając od twojego własnego."
               },
               "show-less": {
                 "label": "Pokazuj mniej",
@@ -2370,7 +2370,7 @@
               },
               "moved": {
                 "label": "'Przeniosłem się do Lizbony'",
-                "text": "Stare miejsce jest przejść na emeryturę i nowe jest dodawane, zwykle jako jedna propozycja, którą potwierdzasz raz."
+                "text": "Fakt o twoim dawnym domu zostaje zastąpiony nowym, zwykle jako jedna propozycja, którą potwierdzasz raz."
               }
             }
           },
@@ -2511,7 +2511,7 @@
             "steps": {
               "0": "Mówisz kilka prawdziwych rzeczy o swoim życiu.",
               "1": "Mera zamienia je w rzeczy do szukania.",
-              "2": "Czyta wiadomości dnia i zostawia to, co na Ciebie wpływa."
+              "2": "Mera czyta to, co znajdują te frazy, i zachowuje tylko to, co dotyczy ciebie."
             }
           },
           "matching": {

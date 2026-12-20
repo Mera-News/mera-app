@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Helyek",
-                "text": "Az életedben szereplő országok. Ezek kerülnek előre a Világ fülön, a sajátodkal kezdve."
+                "text": "Az életed országai. Mindegyik külön oldalt kap a „Felfedezés” fülön, a sajátoddal kezdve."
               },
               "show-less": {
                 "label": "Kevesebb ebből",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "„Lisszabonba költöztem”",
-                "text": "A régi hely törlődik, az új hozzáadódik, általában egyetlen javaslatként, amelyet egyszer megerősítesz."
+                "text": "A régi lakhelyedre vonatkozó tényt az új váltja fel, általában egyetlen javaslatként, amit egyszer megerősítesz."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Elmondasz néhány igaz dolgot az életedről.",
               "1": "Mera ezekből olyan dolgokat csinál, amiket érdemes utánanézni.",
-              "2": "Elolvassa a nap híreit, és megtartja, ami téged érint."
+              "2": "Mera átnézi, amit ezek találnak, és megtartja, ami rád hat."
             }
           },
           "matching": {

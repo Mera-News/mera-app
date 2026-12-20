@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Llocs",
-                "text": "Els països de la teva vida. Apareixen primers a Món, començant pel teu propi."
+                "text": "Els països de la teva vida. Cadascun té una pàgina a «Explora», començant pel teu propi."
               },
               "show-less": {
                 "label": "Mostra'n menys de",
@@ -2447,7 +2447,7 @@
               },
               "moved": {
                 "label": "\"M'he mudat a Lisboa\"",
-                "text": "El lloc antic es retira i s'afegeix el nou, normalment en una sola proposta que confirmes una vegada."
+                "text": "El fet sobre la teva antiga casa se substitueix pel de la nova, normalment en una sola proposta que confirmes una vegada."
               }
             }
           },
@@ -2588,7 +2588,7 @@
             "steps": {
               "0": "Dius unes quantes coses certes sobre la teva vida.",
               "1": "Mera les converteix en coses per buscar.",
-              "2": "Llegeix les notícies del dia i es queda amb el que t'afecta."
+              "2": "Mera llegeix el que troben aquestes cerques i guarda el que t'afecta."
             }
           },
           "matching": {

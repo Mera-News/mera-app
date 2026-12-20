@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Staðir",
-                "text": "Löndin í lífi þínu. Þau koma fyrst á flipanum Heimurinn og byrja á þínu eigin landi."
+                "text": "Löndin í lífi þínu. Hvert þeirra fær síðu undir „Skoða“, byrjað á þínu eigin landi."
               },
               "show-less": {
                 "label": "Sjá minna af",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "\"Ég flutti til Lissabon\"",
-                "text": "Gamli staðurinn er felldur úr gildi og nýi bættur við, venjulega sem ein tillaga sem þú staðfestir einu sinni."
+                "text": "Staðreyndin um gamla heimilið þitt er skipt út fyrir þá nýju, venjulega sem eina tillögu sem þú staðfestir einu sinni."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Þú segir nokkra sanna hluti um líf þitt.",
               "1": "Mera breytir þeim í efni til að leita að.",
-              "2": "Það les fréttir dagsins og heldur því sem varðar þig."
+              "2": "Mera les það sem þessar leitir finna og geymir það sem hefur áhrif á þig."
             }
           },
           "matching": {

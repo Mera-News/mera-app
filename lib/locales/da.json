@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Steder",
-                "text": "Landene i dit liv. De kommer først under Verden, med dit eget land øverst."
+                "text": "De lande i dit liv. Hvert får en side i „Udforsk“, og den første er dit eget."
               },
               "show-less": {
                 "label": "Vis mindre af",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "„Jeg er flyttet til Lissabon“",
-                "text": "Det gamle sted fjernes, og det nye tilføjes, typisk som ét forslag, som du bekræfter én gang."
+                "text": "Fakta om dit gamle hjem erstattes af det nye, typisk som ét forslag, du bekræfter én gang."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Du fortæller et par sande ting om dit liv.",
               "1": "Mera omsætter dem til ting, der er værd at llede efter.",
-              "2": "Den læser dagens nyheder og beholder det, der påvirker dig."
+              "2": "Mera læser det, de finder, og beholder det, der påvirker dig."
             }
           },
           "matching": {

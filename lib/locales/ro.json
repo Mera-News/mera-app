@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Locuri",
-                "text": "Țările din viața ta. Ele apar primele în Lume, începând cu a ta."
+                "text": "Țările din viața ta. Fiecare are o pagină în „Explorează”, începând cu a ta."
               },
               "show-less": {
                 "label": "Mai puțin despre",
@@ -2447,7 +2447,7 @@
               },
               "moved": {
                 "label": "„M-am mutat în Lisabona”",
-                "text": "Locul vechi se retrage și cel nou se adaugă, de obicei ca o singură propunere pe care o confirmi o dată."
+                "text": "Informația despre vechea ta casă este înlocuită cu cea nouă, de obicei ca o propunere pe care o confirmi o singură dată."
               }
             }
           },
@@ -2588,7 +2588,7 @@
             "steps": {
               "0": "Spui câteva lucruri adevărate despre viața ta.",
               "1": "Mera le transformă în lucruri de căutat.",
-              "2": "Citește știrile zilei și păstrează ce te afectează."
+              "2": "Mera citește ce găsesc acestea și păstrează ce te afectează."
             }
           },
           "matching": {

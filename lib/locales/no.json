@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Steder",
-                "text": "Landene i livet ditt. De vises først under Verden, med ditt eget land øverst."
+                "text": "Landene i livet ditt. Hvert land får en side i Utforsk, og ditt eget kommer først."
               },
               "show-less": {
                 "label": "Vis mindre av",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "«Jeg flyttet til Lisboa»",
-                "text": "Det gamle stedet fjernes og det nye legges til, vanligvis som ett forslag du bekrefter én gang."
+                "text": "Opplysningen om det gamle hjemmet ditt erstattes med den nye, vanligvis som ett forslag du bekrefter én gang."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Du sier noen sanne ting om livet ditt.",
               "1": "Mera gjør dem om til ting å lete etter.",
-              "2": "Den leser dagens nyheter og beholder det som påvirker deg."
+              "2": "Mera leser det søkene finner, og beholder det som angår deg."
             }
           },
           "matching": {

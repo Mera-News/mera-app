@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Mjesta",
-                "text": "Države iz tvog života. Prve su na kartici Svijet, počevši od tvoje vlastite."
+                "text": "Zemlje u tvom životu. Svaka dobiva stranicu u kartici „Istraži“, počevši od tvoje vlastite."
               },
               "show-less": {
                 "label": "Prikaži manje o",
@@ -2447,7 +2447,7 @@
               },
               "moved": {
                 "label": "\"Od nedavno živim u Lisabonu\"",
-                "text": "Stari grad se briše, a novi dodaje, obično kao jedan prijedlog koji jednom potvrdiš."
+                "text": "Činjenica o tvom starom domu zamjenjuje se novom, obično kao jedan prijedlog koji potvrdiš jednom."
               }
             }
           },
@@ -2588,7 +2588,7 @@
             "steps": {
               "0": "Kažeš nekoliko istinitih stvari o svom životu.",
               "1": "Mera ih pretvara u teme koje treba pratiti.",
-              "2": "Čita vijesti dana i zadržava ono što te se tiče."
+              "2": "Mera čita ono što te pretrage pronađu i zadržava ono što utječe na tebe."
             }
           },
           "matching": {

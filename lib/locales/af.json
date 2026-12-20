@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Plekke",
-                "text": "Die lande in jou lewe. Hulle kom eerste in Wêreld, met joune eerste."
+                "text": "Die lande in jou lewe. Elkeen kry 'n bladsy in \"Verken\", beginnend met jou eie."
               },
               "show-less": {
                 "label": "Wys minder van",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "\"Ek het na Lissabon getrek\"",
-                "text": "Die ou plek word uitgefaseer en die nuwe een bygevoeg, gewoonlik as een voorstel wat jy een keer bevestig."
+                "text": "Die feit oor jou ou huis word vervang deur die nuwe een, gewoonlik as een voorstel wat jy een keer bevestig."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Jy sê 'n paar ware dinge oor jou lewe.",
               "1": "Mera verander dit in dinge om na te soek.",
-              "2": "Dit lees die dag se nuus en hou wat jou raak."
+              "2": "Mera lees wat daardie soekterme vind en hou wat jou raak."
             }
           },
           "matching": {

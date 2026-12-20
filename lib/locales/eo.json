@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Lokoj",
-                "text": "La landoj en via vivo. Ili aperas unue en Mondo, komencante de via propra."
+                "text": "La landoj en via vivo. Ĉiu havas paĝon en “Esplori”, komencante per via propra."
               },
               "show-less": {
                 "label": "Montru malpli pri",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "\"Mi translokiĝis al Lisbono\"",
-                "text": "La malnova loko estas forigita kaj la nova aldonita, kutime kiel unu propono, kiun vi konfirmas unufoje."
+                "text": "La fakto pri via malnova hejmo estas anstataŭigita per la nova, kutime kiel unu propono, kiun vi konfirmas unufoje."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Vi diras kelkajn veraj aferojn pri via vivo.",
               "1": "Mera transformas ilin en aferojn por serĉi.",
-              "2": "Ĝi legas la tagajn novaĵojn kaj konservas tion, kio koncernas vin."
+              "2": "Mera legas tion, kion trovas tiuj serĉfrazoj, kaj konservas tion, kio koncernas vin."
             }
           },
           "matching": {

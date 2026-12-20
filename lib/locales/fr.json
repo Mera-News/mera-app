@@ -1878,7 +1878,7 @@
               },
               "places": {
                 "label": "Lieux",
-                "text": "Les pays de votre vie. Ils apparaissent en premier dans Monde, en commençant par le vôtre."
+                "text": "Les pays de votre vie. Chacun a sa page dans « Explorer », à commencer par le vôtre."
               },
               "show-less": {
                 "label": "Afficher moins de",
@@ -2289,7 +2289,7 @@
               },
               "moved": {
                 "label": "\"Je me suis installé à Lisbonne\"",
-                "text": "L'ancien endroit est retraité et le nouveau ajouté, d'habitude en tant que proposition que vous confirmez une fois."
+                "text": "Le fait sur votre ancien domicile est remplacé par le nouveau, généralement sous la forme d'une seule proposition que vous confirmez une fois."
               }
             }
           },
@@ -2430,7 +2430,7 @@
             "steps": {
               "0": "Vous dites quelques choses vraies sur votre vie.",
               "1": "Mera les transforme en choses à aller chercher.",
-              "2": "Mera lit l'actualité du jour et garde ce qui vous concerne."
+              "2": "Mera lit ce que trouvent ces recherches et garde ce qui vous concerne."
             }
           },
           "matching": {

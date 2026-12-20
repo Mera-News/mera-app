@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Kohad",
-                "text": "Sinu elu riigid. Need tulevad Maailma vahelehel esimesena, alustades sinu enda riigist."
+                "text": "Sinu elu riigid. Igaüks neist saab oma lehe rakenduses „Avasta“, alustades sinu enda omast."
               },
               "show-less": {
                 "label": "Näita vähem",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "\"Kolisin Lissaboni\"",
-                "text": "Vana koht eemaldatakse ja uus lisatakse, tavaliselt ühe ettepanekuna, mille kinnitad korra."
+                "text": "Fakt sinu vanast kodust asendatakse uuega, tavaliselt ühe ettepanekuna, mille kinnitad korra."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Ütled mõned tõesed asjad oma elu kohta.",
               "1": "Mera muudab need asjadeks, mida otsida.",
-              "2": "Ta loeb päeva uudised ja hoiab alles need, mis sind mõjutavad."
+              "2": "Mera loeb läbi, mida need otsingud leiavad, ja hoiab alles selle, mis sind puudutab."
             }
           },
           "matching": {

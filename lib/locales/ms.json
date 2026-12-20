@@ -1939,7 +1939,7 @@
               },
               "places": {
                 "label": "Tempat",
-                "text": "Negara-negara dalam hidup anda. Ia muncul dahulu dalam Dunia, bermula dengan negara anda sendiri."
+                "text": "Negara-negara dalam hidup anda. Setiap satu mendapat halaman dalam \"Teroka\", bermula dengan negara anda sendiri."
               },
               "show-less": {
                 "label": "Kurangkan",
@@ -2349,7 +2349,7 @@
               },
               "moved": {
                 "label": "\"Saya dah pindah ke Lisbon\"",
-                "text": "Tempat lama dibuang dan tempat baharu ditambah, biasanya sebagai satu cadangan yang anda sahkan sekali."
+                "text": "Fakta tentang rumah lama anda digantikan dengan yang baharu, biasanya sebagai satu cadangan yang anda sahkan sekali sahaja."
               }
             }
           },
@@ -2490,7 +2490,7 @@
             "steps": {
               "0": "Anda cakap beberapa perkara benar tentang kehidupan anda.",
               "1": "Mera menukarkannya kepada perkara untuk dicari.",
-              "2": "Ia membaca berita hari ini dan menyimpan apa yang memberi kesan kepada anda."
+              "2": "Mera membaca apa yang dijumpai oleh carian tersebut dan menyimpan perkara yang memberi kesan kepada anda."
             }
           },
           "matching": {

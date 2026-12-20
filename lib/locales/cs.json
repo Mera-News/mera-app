@@ -2086,7 +2086,7 @@
               },
               "places": {
                 "label": "Místa",
-                "text": "Země ve vašem životě. V záložce Svět jsou na prvním místě, začíná vaší vlastní."
+                "text": "Země ve vašem životě. Každá dostane stránku v sekci „Prozkoumat“, začínaje tou vaší."
               },
               "show-less": {
                 "label": "Zobrazovat méně",
@@ -2496,7 +2496,7 @@
               },
               "moved": {
                 "label": "„Přestěhoval jsem se do Lisabonu“",
-                "text": "Staré místo se odstraní a nové přidá, obvykle jako jeden návrh, který potvrdíš jedním klepnutím."
+                "text": "Fakt o vašem starém domově se nahradí tím novým, obvykle jako jeden návrh, který potvrdíte jednou."
               }
             }
           },
@@ -2637,7 +2637,7 @@
             "steps": {
               "0": "Řeknete pár pravdivých věcí o svém životě.",
               "1": "Mera z nich udělá věci, které má sledovat.",
-              "2": "Přečte si dnešní zprávy a nechá to, co se vás týká."
+              "2": "Mera čte, co najdou tyto vyhledávací fráze, a nechává si to, co se vás týká."
             }
           },
           "matching": {

@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Vietas",
-                "text": "Valstis tavā dzīvē. Tās parādās Pasaulē pirmās, sākot ar tavu pašu."
+                "text": "Valstis tavā dzīvē. Katrai ir lapa sadaļā Pārlūkot, sākot ar tavu pašu."
               },
               "show-less": {
                 "label": "Rādīt mazāk par",
@@ -2447,7 +2447,7 @@
               },
               "moved": {
                 "label": "\"Pārcēlos uz Lisabonu\"",
-                "text": "Vecā vieta tiek noņemta un jaunā pievienota, parasti kā viens priekšlikums, ko apstiprini vienreiz."
+                "text": "Fakts par tavu veco mājvietu tiek aizstāts ar jauno, parasti kā vienu priekšlikumu, ko apstiprini vienreiz."
               }
             }
           },
@@ -2588,7 +2588,7 @@
             "steps": {
               "0": "Tu pastāsti dažas patiesas lietas par savu dzīvi.",
               "1": "Mera tās pārvērš par lietām, ko meklēt.",
-              "2": "Tā lasa dienas ziņas un paglabā to, kas tevi ietekmē."
+              "2": "Mera izlasa, ko šie meklējumi atrod, un paturi to, kas attiecas uz tevi."
             }
           },
           "matching": {

@@ -2135,7 +2135,7 @@
               },
               "places": {
                 "label": "Postijiet",
-                "text": "Il-pajjiżi fil-ħajja tiegħek. Dawn jidhru l-ewwel fid-Dinja, u jibdew minn tiegħek."
+                "text": "Il-pajjiżi fil-ħajja tiegħek. Kull wieħed jingħata paġna fl-\"Esplora\", li tibda b'dik tiegħek."
               },
               "show-less": {
                 "label": "Uri inqas minn",
@@ -2545,7 +2545,7 @@
               },
               "moved": {
                 "label": "\"Mort ngħix f'Lisbona\"",
-                "text": "Il-post il-qadim jitneħħa u dak il-ġdid jiżdied, ġeneralment bħala proposta waħda li tikkonferma darba."
+                "text": "Il-fatt dwar id-dar l-antika tiegħek jinbidel bil-ġdid, ġeneralment bħala proposta waħda li tikkonferma darba."
               }
             }
           },
@@ -2686,7 +2686,7 @@
             "steps": {
               "0": "Tgħid ftit affarijiet veri dwar ħajtek.",
               "1": "Mera tbiddilhom f'affarijiet li għandha tfittex.",
-              "2": "Taqra l-aħbarijiet tal-ġurnata u tżomm dawk li jaffettwawk."
+              "2": "Mera taqra dak li jsibu dawk it-tfittxijiet u żżomm dak li jaffettwak."
             }
           },
           "matching": {

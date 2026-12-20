@@ -2086,7 +2086,7 @@
               },
               "places": {
                 "label": "Miesta",
-                "text": "Krajiny vo vašom živote. V záložke Svet sa zobrazujú ako prvé, začína sa vašou vlastnou."
+                "text": "Krajiny vo vašom živote. Každá dostane stránku v záložke „Objavovať“, začínajúc tou vašou."
               },
               "show-less": {
                 "label": "Zobrazovať menej",
@@ -2496,7 +2496,7 @@
               },
               "moved": {
                 "label": "„Presťahoval som sa do Lisabonu“",
-                "text": "Staré miesto sa vyradí a nové sa pridá, zvyčajne ako jeden návrh, ktorý potvrdíš raz."
+                "text": "Fakt o vašom starom domove sa nahradí novým, zvyčajne ako jeden návrh, ktorý potvrdíte jedným kliknutím."
               }
             }
           },
@@ -2637,7 +2637,7 @@
             "steps": {
               "0": "Poviete pár pravdivých vecí o svojom živote.",
               "1": "Mera ich premení na veci, ktoré stojí za to sledovať.",
-              "2": "Prečíta si správy dňa a ponechá to, čo sa vás týka."
+              "2": "Mera prečíta, čo tieto vyhľadávania nájdu, a nechá si to, čo vás ovplyvňuje."
             }
           },
           "matching": {

@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Maeneo",
-                "text": "Nchi katika maisha yako. Zinakuja kwanza katika Dunia, kuanzia na yako mwenyewe."
+                "text": "Nchi katika maisha yako. Kila moja hupata ukurasa katika \"Gundua\", kuanzia na yako mwenyewe."
               },
               "show-less": {
                 "label": "Onyesha kidogo cha",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "“Nimehamia Lisbon”",
-                "text": "Mahali pa zamani panaondolewa na papya panaongezwa, kwa kawaida kama pendekezo moja unalothibitisha mara moja."
+                "text": "Taarifa kuhusu nyumba yako ya zamani inabadilishwa na ile mpya, kwa kawaida kama pendekezo moja unalothibitisha mara moja."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Unasema mambo machache ya kweli kuhusu maisha yako.",
               "1": "Mera anayageuza kuwa mambo ya kutafuta.",
-              "2": "Anasoma habari za siku na kubakiza zinazokuathiri."
+              "2": "Mera husoma matokeo ya misemo hiyo ya utafutaji na huhifadhi yale yanayokuhusu."
             }
           },
           "matching": {

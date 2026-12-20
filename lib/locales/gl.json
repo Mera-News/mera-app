@@ -2037,7 +2037,7 @@
               },
               "places": {
                 "label": "Lugares",
-                "text": "Os países da túa vida. Aparecen primeiro en Mundo, comezando polo teu."
+                "text": "Os países da túa vida. Cada un ten unha páxina en Explorar, comezando polo teu."
               },
               "show-less": {
                 "label": "Ver menos de",
@@ -2447,7 +2447,7 @@
               },
               "moved": {
                 "label": "\"Mudeime a Lisboa\"",
-                "text": "O lugar antigo retírase e engádese o novo, normalmente como unha proposta que confirmas dunha vez."
+                "text": "O dato sobre a túa antiga casa substitúese polo novo, normalmente como unha única proposta que confirmas dunha vez."
               }
             }
           },
@@ -2588,7 +2588,7 @@
             "steps": {
               "0": "Dis algunhas verdades sobre a túa vida.",
               "1": "Mera convérteas en cousas que buscar.",
-              "2": "Le as noticias do día e queda co que te afecta."
+              "2": "Mera le o que atopan esas buscas e conserva o que che afecta."
             }
           },
           "matching": {

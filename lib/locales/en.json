@@ -1997,7 +1997,7 @@
               },
               "places": {
                 "label": "Places",
-                "text": "The countries in your life. They come first in World, starting with your own."
+                "text": "The countries in your life. Each gets a page in Explore, starting with your own."
               },
               "show-less": {
                 "label": "Show less of",
@@ -2407,7 +2407,7 @@
               },
               "moved": {
                 "label": "\"I moved to Lisbon\"",
-                "text": "The old place is retired and the new one added, usually as one proposal you confirm once."
+                "text": "The fact about your old home is replaced with the new one, usually as one proposal you confirm once."
               }
             }
           },
@@ -2548,7 +2548,7 @@
             "steps": {
               "0": "You say a few true things about your life.",
               "1": "Mera turns them into things to go looking for.",
-              "2": "It reads the day's news and keeps what affects you."
+              "2": "It reads what those find and keeps what affects you."
             }
           },
           "matching": {

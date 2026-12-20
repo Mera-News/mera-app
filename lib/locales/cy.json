@@ -2184,7 +2184,7 @@
               },
               "places": {
                 "label": "Lleoedd",
-                "text": "Y gwledydd yn eich bywyd. Byddan nhw'n dod gyntaf yn Y byd, gan ddechrau gyda'ch gwlad eich hun."
+                "text": "Y gwledydd yn eich bywyd. Mae pob un yn cael tudalen yn Archwilio, gan ddechrau gyda'ch gwlad eich hun."
               },
               "show-less": {
                 "label": "Dangos llai o",
@@ -2594,7 +2594,7 @@
               },
               "moved": {
                 "label": "\"Symudais i Lisbon\"",
-                "text": "Mae'r hen le yn cael ei ddileu a'r un newydd yn cael ei ychwanegu, fel arfer fel un cynnig rydych chi'n ei gadarnhau unwaith."
+                "text": "Mae'r ffaith am eich hen gartref yn cael ei disodli gyda'r un newydd, fel arfer ar ffurf un cynnig rydych yn ei gadarnhau unwaith."
               }
             }
           },
@@ -2735,7 +2735,7 @@
             "steps": {
               "0": "Rydych chi'n dweud ychydig o bethau gwir am eich bywyd.",
               "1": "Mae Mera yn eu troi'n bethau i chwilio amdanynt.",
-              "2": "Mae'n darllen newyddion y dydd ac yn cadw'r hyn sy'n effeithio arnat ti."
+              "2": "Mae Mera yn darllen beth mae'r chwiliadau hynny'n ei ganfod ac yn cadw'r hyn sy'n effeithio arnoch chi."
             }
           },
           "matching": {

@@ -1988,7 +1988,7 @@
               },
               "places": {
                 "label": "Platser",
-                "text": "Länderna i ditt liv. De visas först i Världen, med ditt eget land överst."
+                "text": "Länderna i ditt liv. Varje land får en sida under \"Utforska\", med ditt eget land först."
               },
               "show-less": {
                 "label": "Visa mindre av",
@@ -2398,7 +2398,7 @@
               },
               "moved": {
                 "label": "\"Jag flyttade till Lissabon\"",
-                "text": "Den gamla platsen tas bort och den nya läggs till, vanligtvis som ett förslag som du bekräftar en gång."
+                "text": "Faktan om ditt gamla hem ersätts med det nya, oftast som ett förslag som du bekräftar en gång."
               }
             }
           },
@@ -2539,7 +2539,7 @@
             "steps": {
               "0": "Du berättar några sanna saker om ditt liv.",
               "1": "Mera omvandlar dem till saker att leta efter.",
-              "2": "Den läser dagens nyheter och behåller det som påverkar dig."
+              "2": "Mera läser vad sökningarna hittar och behåller det som påverkar dig."
             }
           },
           "matching": {
