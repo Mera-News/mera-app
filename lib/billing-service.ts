@@ -157,7 +157,13 @@ export async function fetchUserBilling(): Promise<UserBillingInfo | null> {
         });
         const billing = data?.userBilling ?? null;
         // A tier that rose since the last read applies now (plan-rise.ts).
-        if (billing) noteBillingTier(billing.subscriptionTier);
+        if (billing) {
+            noteBillingTier(billing.subscriptionTier);
+            // The trial's offer rides every billing read: it mirrors the end date and keeps the
+            // reminder in step. Quiet and unawaited; a server without it changes nothing.
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
+            void (require('@/lib/subscription/trial') as typeof import('@/lib/subscription/trial')).fetchTrialOffer();
+        }
         return billing;
     } catch (error) {
         logger.captureException(error, {

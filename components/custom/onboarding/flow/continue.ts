@@ -8,6 +8,8 @@ export type ContinueAction = {
     onPress: () => void;
     /** Defaults to "Continue" (onboarding.v2.top.continue). */
     label?: string;
+    /** The app's sheets only: the footer's other button is Cancel (one step back) instead of Add another. */
+    onCancel?: () => void;
 };
 
 export type ContinueRegistry = { set: (action: ContinueAction | null) => void };
@@ -18,15 +20,22 @@ export function useContinue(action: ContinueAction | null): void {
     const registry = useContext(ContinueContext);
     // onPress is a fresh closure each render: keep the latest without re-registering.
     const press = useRef(action?.onPress);
+    const cancel = useRef(action?.onCancel);
     useEffect(() => {
         press.current = action?.onPress;
+        cancel.current = action?.onCancel;
     });
     const has = action !== null;
     const enabled = action?.enabled ?? false;
     const label = action?.label;
+    const cancels = !!action?.onCancel;
     useEffect(() => {
         if (!registry) return undefined;
-        registry.set(has ? { enabled, label, onPress: () => press.current?.() } : null);
+        registry.set(
+            has
+                ? { enabled, label, onPress: () => press.current?.(), ...(cancels ? { onCancel: () => cancel.current?.() } : {}) }
+                : null,
+        );
         return () => registry.set(null);
-    }, [registry, has, enabled, label]);
+    }, [registry, has, enabled, label, cancels]);
 }

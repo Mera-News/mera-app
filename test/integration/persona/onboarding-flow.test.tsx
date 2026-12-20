@@ -7,10 +7,10 @@ import { BackHandler, StyleSheet } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { dotNumber, firstUnmetStep, isMessageStep, previousStep, resolveStep } from '@/components/custom/onboarding/flow/onboarding-step';
+import { ONBOARDING_STEPS, dotNumber, firstUnmetStep, isMessageStep, previousStep, skipStep } from '@/components/custom/onboarding/flow/onboarding-step';
 import OnboardingFlow from '@/components/custom/onboarding/OnboardingFlow';
 import { AccountService } from '@/lib/account-service';
-import { addFact } from '@/lib/database/services/fact-service';
+import { addFact, getFacts } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { followOnboardingStory, saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
@@ -67,7 +67,6 @@ function mockAsk(needs: (c: StubProps['counts']) => boolean) {
 }
 jest.mock('@/components/custom/onboarding/steps/CountryStep', () => mockAsk((c) => !!c.country));
 jest.mock('@/components/custom/onboarding/steps/FollowStep', () => mockAsk((c) => c.follows > 0));
-jest.mock('@/components/custom/onboarding/steps/FactsStep', () => mockAsk((c) => c.facts > 0));
 jest.mock('@/components/custom/onboarding/steps/SourcesStep', () => mockAsk(() => true));
 jest.mock('@/components/custom/onboarding/parts/NewsPage', () => ({
     __esModule: true,
@@ -144,34 +143,25 @@ const full = { country: 'NL', follows: 2, facts: 2, sources: 0 };
 const continueState = () => screen.getByTestId('onboarding-continue').props.accessibilityState;
 
 describe('the step rules', () => {
-    it('a fact news page whose answer is missing reads as its ask page', () => {
-        expect(resolveStep('fact1News', ZERO)).toBe('fact1');
-        expect(resolveStep('fact2News', { ...ZERO, facts: 1 })).toBe('fact2');
-        expect(resolveStep('fact2News', full)).toBe('fact2News');
+    it('collects no facts: no fact, facts message or recap step exists', () => {
+        expect([...ONBOARDING_STEPS]).toEqual(['world', 'country', 'followIntro', 'follow1', 'follow2', 'sources', 'notifications']);
+        expect(isMessageStep('followIntro')).toBe(true);
     });
 
     it('with no row: Meet Mera when nothing is saved, else the first unmet minimum, else Sources', () => {
         expect(firstUnmetStep(ZERO)).toBe('world');
         expect(firstUnmetStep({ ...ZERO, facts: 1 })).toBe('country');
         expect(firstUnmetStep({ ...ZERO, country: 'NL' })).toBe('followIntro');
-        expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 1 })).toBe('factsIntro');
-        expect(firstUnmetStep({ country: 'NL', follows: 1, facts: 1, sources: 0 })).toBe('sources');
+        // Facts are never a minimum: a follow is enough to reach Sources.
+        expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 1 })).toBe('sources');
     });
 
-    it('the recap sits between the second fact page and Sources, has no dots, and Back skips a missing fact page', () => {
-        expect(isMessageStep('recap')).toBe(true);
-        expect(dotNumber('recap')).toBeNull();
-        expect(resolveStep('recap', ZERO)).toBe('recap');
-        expect(previousStep('recap', full)).toBe('fact2News');
-        expect(previousStep('recap', { ...full, facts: 1 })).toBe('fact2');
-        expect(previousStep('sources', full)).toBe('recap');
-        expect(firstUnmetStep({ country: 'NL', follows: 1, facts: 1, sources: 0 })).toBe('sources');
-    });
-
-    it('Back from the facts message with one follow lands on the empty second follow', () => {
-        expect(previousStep('factsIntro', { ...ZERO, country: 'NL', follows: 1 })).toBe('follow2');
-        expect(previousStep('factsIntro', full)).toBe('follow2');
-        expect(previousStep('world', ZERO)).toBeNull();
+    it('Sources follows the second follow, the dots count five, and Back from Sources lands on the second follow', () => {
+        expect(skipStep('follow2')).toBe('sources');
+        expect(dotNumber('sources')).toBe(5);
+        expect(dotNumber('notifications')).toBe(5);
+        expect(previousStep('sources')).toBe('follow2');
+        expect(previousStep('world')).toBeNull();
     });
 });
 
@@ -180,8 +170,6 @@ describe('the page order', () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await followOnboardingStory({ label: 'Dutch housing', searchText: 'Dutch housing' });
-        await addFact('I work as a nurse');
-        await addFact('I cycle to work');
         await setSetting('onboarding_step', 'world');
         await open();
         await screen.findByTestId('onboarding-news-world');
@@ -193,7 +181,7 @@ describe('the page order', () => {
             await fireEvent.press(screen.getByTestId('onboarding-continue'));
             await screen.findByTestId(id);
         };
-        // Country and follow show their news inline; fact pages keep a dedicated news page.
+        // Country and follow show their news inline; no fact pages.
         await to('onboarding-news-country');
         // No success line here: "Mera knows where you live" read as creepy (owner).
         expect(screen.queryByTestId('stub-moment')).toBeNull();
@@ -203,19 +191,8 @@ describe('the page order', () => {
         expect(screen.getByTestId('stub-moment').props.children).toBe("Amazing, you followed your first story!");
         await to('onboarding-news-follow2');
         expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you followed your second story!');
-        await to('onboarding-facts-intro');
-        await fireEvent.press(screen.getByTestId('onboarding-facts-intro-continue'));
-        await screen.findByTestId('onboarding-step-fact1');
-        await to('onboarding-news-fact1');
-        expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you added your first fact!');
-        await to('onboarding-step-fact2');
-        await to('onboarding-news-fact2');
-        expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you added your second fact!');
-        await to('onboarding-recap');
-        expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('You followed 2 stories and added 2 facts.');
-        expect(screen.queryByTestId('onboarding-step-dots')).toBeNull();
-        await fireEvent.press(screen.getByTestId('onboarding-recap-continue'));
-        await screen.findByTestId('onboarding-step-sources');
+        await to('onboarding-step-sources');
+        expect(screen.queryByTestId('onboarding-step-dots')).not.toBeNull();
         // The floating Continue throws a shadow, Notifications' too.
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style)).toMatchObject({ shadowOpacity: 0.35 });
         await to('stub-finish');
@@ -323,16 +300,16 @@ describe('the page order', () => {
         expect(typeof mockListProps.at(-1)?.onPreviewPress).toBe('function');
     });
 
-    it('the dots read 7 pages', async () => {
+    it('the dots read 5 pages', async () => {
         await setSetting('onboarding_step', 'sources');
         await open();
         await screen.findByTestId('onboarding-step-sources');
-        expect(screen.getByTestId('onboarding-step-dots').props.accessibilityLabel).toBe('Step 7 of 7');
+        expect(screen.getByTestId('onboarding-step-dots').props.accessibilityLabel).toBe('Step 5 of 5');
     });
 });
 
 describe('skip', () => {
-    it('follow2 leads to the facts message, fact2 to Sources, Sources to Notifications; every page has Skip', async () => {
+    it('follow2 leads to Sources, Sources to Notifications; every page has Skip', async () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await setSetting('onboarding_step', 'follow1');
@@ -344,19 +321,9 @@ describe('skip', () => {
         first.unmount();
 
         await setSetting('onboarding_step', 'follow2');
-        const second = await open();
+        await open();
         await screen.findByTestId('onboarding-screen');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
-        await screen.findByTestId('onboarding-facts-intro');
-        second.unmount();
-
-        await addFact('I work as a nurse');
-        await setSetting('onboarding_step', 'fact2');
-        await open();
-        await screen.findByTestId('onboarding-step-fact2');
-        await fireEvent.press(screen.getByTestId('onboarding-skip'));
-        await screen.findByTestId('onboarding-recap');
-        await fireEvent.press(screen.getByTestId('onboarding-recap-continue'));
         await screen.findByTestId('onboarding-step-sources');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
         await screen.findByTestId('stub-finish');
@@ -373,30 +340,12 @@ describe('resume', () => {
         expect(await getSetting('onboarding_done')).toBe('false');
     });
 
-    it('a stored recap resumes on the recap', async () => {
+    it.each(['factsIntro', 'fact1', 'fact1News', 'fact2', 'fact2News', 'recap'])('a stored %s from the old flow reads as none and resumes at the first unmet step', async (old) => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
-        await addFact('I work as a nurse');
-        await setSetting('onboarding_step', 'recap');
+        await setSetting('onboarding_step', old);
         await open();
-        await screen.findByTestId('onboarding-recap');
-        expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('You followed 1 story and added 1 fact.');
-        // The recap shows the Mera button, where the reader adds more once in the app (decorative: hidden from screen readers).
-        expect(screen.getByTestId('onboarding-mera-button-picture', { includeHiddenElements: true })).toBeTruthy();
-        expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('tap the Mera button');
-    });
-
-    it('a stored fact news page with its answer reopens', async () => {
-        await addFact('I work as a nurse');
-        await setSetting('onboarding_step', 'fact1News');
-        await open();
-        await screen.findByTestId('onboarding-news-fact1');
-    });
-
-    it('a stored fact news page whose answer is gone reopens its ask page', async () => {
-        await setSetting('onboarding_step', 'fact1News');
-        await open();
-        await screen.findByTestId('onboarding-step-fact1');
+        await screen.findByTestId('onboarding-step-sources');
     });
 
     it('an old round-2 id reads as none: a fact saved with no country opens the country page', async () => {
@@ -406,12 +355,12 @@ describe('resume', () => {
         await screen.findByTestId('onboarding-screen');
     });
 
-    it('an old id with the country and a follow saved opens the facts message', async () => {
+    it('an old id with the country and a follow saved opens Sources', async () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await setSetting('onboarding_step', 'sourcesIntro');
         await open();
-        await screen.findByTestId('onboarding-facts-intro');
+        await screen.findByTestId('onboarding-step-sources');
     });
 });
 
@@ -419,9 +368,9 @@ describe('back', () => {
     it('goes one page back through the inline-news pages and does nothing on the first page', async () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
-        await setSetting('onboarding_step', 'factsIntro');
+        await setSetting('onboarding_step', 'sources');
         await open();
-        await screen.findByTestId('onboarding-facts-intro');
+        await screen.findByTestId('onboarding-step-sources');
 
         await fireEvent.press(screen.getByTestId('onboarding-back'));
         await screen.findByTestId('onboarding-screen');
@@ -439,25 +388,10 @@ describe('back', () => {
     });
 });
 
-describe('back from the recap', () => {
-    const fromRecap = async (facts: string[]) => {
+describe('country', () => {
+    it('saving the country writes the location row and no fact', async () => {
         await saveOnboardingCountry('NL');
-        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
-        for (const f of facts) await addFact(f);
-        await setSetting('onboarding_step', 'recap');
-        await open();
-        await screen.findByTestId('onboarding-recap');
-        await fireEvent.press(screen.getByTestId('onboarding-back'));
-    };
-
-    it('lands on the second fact page with two facts', async () => {
-        await fromRecap(['I work as a nurse', 'I cycle to work']);
-        await screen.findByTestId('onboarding-news-fact2');
-    });
-
-    it('lands on the second fact blank with one', async () => {
-        await fromRecap(['I work as a nurse']);
-        await screen.findByTestId('onboarding-step-fact2');
+        expect(await getFacts()).toHaveLength(0);
     });
 });
 

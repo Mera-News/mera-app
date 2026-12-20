@@ -3,6 +3,7 @@ import MeraChatSession from '@/components/custom/floating-chat/MeraChatSession';
 import { useChatPanelHold } from '@/lib/chat-session/use-chat-session';
 import { prewarmCloudChat } from '@/lib/llm/prewarm';
 import { useAiAccess } from '@/lib/stores/subscription-store';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -23,6 +24,7 @@ let launchPinged = false;
 
 const FloatingChatHost: React.FC = () => {
     const aiAccess = useAiAccess();
+    const meraAi = useMeraAi();
     useChatPanelHold();
 
     // This overlay is the always-mounted, single-instance chat surface (mounted
@@ -55,9 +57,12 @@ const FloatingChatHost: React.FC = () => {
     // open does not meet a cold model. A later firing warms the two fetches only.
     useEffect(() => {
         if (aiAccess !== 'entitled') return;
+        // Free (Mera AI off) never opens the chat: no attestation, no JWT, no ping. The trial starting
+        // flips this and warms then.
+        if (meraAi === 'off') return;
         prewarmCloudChat(launchPinged ? {} : { ping: true, routing: true });
         launchPinged = true;
-    }, [aiAccess]);
+    }, [aiAccess, meraAi]);
 
     // Mera News Free renders the host too. It used to return null, which is
     // why a locked user's tap on any chat entry point did nothing at all —

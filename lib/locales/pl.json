@@ -213,10 +213,10 @@
       "upgradeTitle_few": "{{formatted}} artykuły, których Mera nie przeczytała",
       "upgradeTitle_many": "{{formatted}} artykułów, których Mera nie przeczytała",
       "upgradeTitle_other": "{{formatted}} artykułów, których Mera nie przeczytała",
-      "upgradeBodyStarter_one": "Podstawowy czyta każdego dnia {{count}} raz mniej niż Indywidualny.",
-      "upgradeBodyStarter_few": "Podstawowy czyta każdego dnia {{count}} razy mniej niż Indywidualny.",
-      "upgradeBodyStarter_many": "Podstawowy czyta każdego dnia {{count}} razy mniej niż Indywidualny.",
-      "upgradeBodyStarter_other": "Podstawowy czyta każdego dnia {{count}} razy mniej niż Indywidualny.",
+      "upgradeBodyStarter_one": "Darmowy plan czyta {{count}} raz mniej niż Mera News Indywidualny każdego dnia.",
+      "upgradeBodyStarter_few": "Darmowy plan czyta {{count}} razy mniej niż Mera News Indywidualny każdego dnia.",
+      "upgradeBodyStarter_many": "Darmowy plan czyta {{count}} razy mniej niż Mera News Indywidualny każdego dnia.",
+      "upgradeBodyStarter_other": "Darmowy plan czyta {{count}} razy mniej niż Mera News Indywidualny każdego dnia.",
       "upgradeBodyIndividual_one": "Profesjonalny czyta każdego dnia {{count}} raz więcej.",
       "upgradeBodyIndividual_few": "Profesjonalny czyta każdego dnia {{count}} razy więcej.",
       "upgradeBodyIndividual_many": "Profesjonalny czyta każdego dnia {{count}} razy więcej.",
@@ -465,25 +465,7 @@
       },
       "moments": {
         "firstFollow": "Świetnie, Twoja pierwsza historia jest już śledzona!",
-        "firstFact": "Świetnie, pierwszy fakt dodany!",
-        "secondFollow": "Świetnie, Twoja druga historia jest już śledzona!",
-        "secondFact": "Świetnie, Twój drugi fakt jest już dodany!"
-      },
-      "factsIntro": {
-        "line": "Aby znaleźć ważne wiadomości, o które jeszcze nie pytasz, dodajmy kilka faktów o tobie.",
-        "continue": "Kontynuuj"
-      },
-      "recap": {
-        "line": "Świetnie! Śledzisz {{stories}} i masz {{facts}}. Aby dodać więcej faktów lub śledzić więcej historii, dotknij przycisku Mera w dowolnym miejscu aplikacji. Zróbmy teraz tak, żeby aplikacja była jeszcze bardziej Twoja.",
-        "stories_one": "{{count}} historia",
-        "stories_other": "{{count}} historii",
-        "facts_one": "{{count}} fakt",
-        "facts_other": "{{count}} faktów",
-        "continue": "Kontynuuj",
-        "stories_few": "{{count}} historie",
-        "stories_many": "{{count}} historii",
-        "facts_few": "{{count}} fakty",
-        "facts_many": "{{count}} faktów"
+        "secondFollow": "Świetnie, Twoja druga historia jest już śledzona!"
       },
       "topics": {
         "line": "Mera będzie śledzić te tematy dla Ciebie",
@@ -773,7 +755,7 @@
     "adding": "Dodawanie...",
     "generateMoreTopicsFailedTitle": "Generowanie tematów nie powiodło się",
     "generateMoreTopicsFailedDescription": "Nie udało się wygenerować nowych tematów. Spróbuj ponownie.",
-    "starterPlan": "Mera News Podstawowy",
+    "starterPlan": "Darmowy",
     "individualPlan": "Mera News Indywidualny",
     "professionalPlan": "Mera News Profesjonalny",
     "retryTopicGeneration": "Ponów"
@@ -1069,12 +1051,12 @@
     "managePlan": "Zarządzaj planem",
     "planIndividual": "Mera News Indywidualny",
     "planProfessional": "Mera News Profesjonalny",
-    "planStarter": "Mera News Podstawowy",
+    "planStarter": "Darmowy",
     "planPromo": "Promo",
     "renewsOn": "Odnawia się",
     "viewPlans": "Zobacz plany",
     "active": "Aktywny",
-    "freePlan": "Mera News Podstawowy",
+    "freePlan": "Darmowy",
     "activatedBody": "Twój spersonalizowany kanał, pulpit, śledzone historie i chat są gotowe.",
     "activatedTitle": "{{plan}} jest aktywny",
     "planPending": "{{plan}} · uaktywnianie",
@@ -1282,7 +1264,8 @@
     "regenerateLoading": "Szukam nowych opcji w sieci",
     "regenerateDone": "Opcje zaktualizowane z sieci",
     "trendingNow": "Teraz popularne",
-    "followStoryA11y": "Obserwuj: {{story}}"
+    "followStoryA11y": "Obserwuj: {{story}}",
+    "followAnotherAngle": "Obserwuj inny punkt widzenia"
   },
   "notificationCenter": {
     "empty": "Jesteś na bieżąco",
@@ -1319,7 +1302,11 @@
   "settings": {
     "groupHelp": "Pomoc",
     "groupAccount": "Konto",
-    "languageRow": "Język"
+    "languageRow": "Język",
+    "tryFree": "Wypróbuj za darmo",
+    "subscribe": "Subskrybuj",
+    "trialEndsOn": "Bezpłatny okres próbny kończy się {{date}}",
+    "shareApp": "Udostępnij Mera News"
   },
   "personaAudit": {
     "title": "Zmiany w Twoim profilu",
@@ -3597,6 +3584,37 @@
   },
   "sheets": {
     "addAnother": "Dodaj kolejny",
-    "following": "Obserwujesz: {{story}}"
+    "following": "Obserwujesz: {{story}}",
+    "somethingElse": "Coś innego?"
+  },
+  "meraAiLock": {
+    "cap0": "Opowiadasz Mera o sobie",
+    "cap1": "Mera zachowuje to na Twoim telefonie",
+    "cap2": "Mera znajduje tematy do śledzenia dla Ciebie",
+    "cap3": "Nawet te, których jeszcze nie obserwujesz",
+    "cap4": "Mera pobiera wiadomości na podstawie tego wszystkiego",
+    "cap5": "Mera zachowuje tylko to, co istotne",
+    "cap6": "Mera nadaje każdemu artykułowi priorytet",
+    "cap7": "Mera pisze, dlaczego to dla Ciebie ważne",
+    "cap8": "Czytasz to, co wpływa na Ciebie najbardziej",
+    "cap9": "Jesteś na bieżąco z tym, co na Ciebie wpływa",
+    "cap10": "Możesz rozmawiać z Mera o każdej porze",
+    "cap11": "Ustawisz aplikację, po prostu rozmawiając z Mera",
+    "cap12": "Możesz poprosić Mera o wyjaśnienie tego, co czytasz",
+    "cap13": "Rozmawiaj z Mera, aby śledzić wiadomości",
+    "cap14": "Rozmawiaj z Mera, aby zarządzać swoim profilem",
+    "cap15": "Po prostu rozmawiaj z Mera",
+    "capEncrypt": "Mera AI używa szyfrowania end-to-end, bez dostępu",
+    "tryFree": "Wypróbuj Mera AI za darmo przez 30 dni",
+    "enable": "Włącz Mera AI",
+    "noPayment": "Bez danych płatności. Wróci do darmowego planu automatycznie.",
+    "profileKept": "Jeśli skonfigurowano profil, nadal jest na Twoim telefonie."
+  },
+  "trial": {
+    "used": "To konto lub telefon już korzystało z bezpłatnego okresu próbnego.",
+    "offline": "Brak połączenia. Spróbuj ponownie po połączeniu z internetem.",
+    "failed": "Coś poszło nie tak. Spróbuj ponownie.",
+    "endingTitle": "Twój bezpłatny okres próbny wkrótce się kończy",
+    "endingBody": "Twój bezpłatny okres próbny kończy się {{date}}"
   }
 }

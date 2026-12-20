@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} este activ",
     "activatedBody": "Feed-ul tău personalizat, tabloul de bord, poveștile urmărite și chatul sunt gata.",
     "planPromo": "Promo",
-    "planStarter": "Mera News Basic",
+    "planStarter": "Gratuit",
     "planIndividual": "Mera News Individual",
     "planProfessional": "Mera News Professional",
     "renewsOn": "Se reînnoiește pe",
@@ -85,7 +85,7 @@
     "perMonth": "/lună",
     "lifetime": "Pe viață",
     "customerCenter": "Gestionează / anulează abonamentul",
-    "freePlan": "Mera News Basic",
+    "freePlan": "Gratuit",
     "active": "Activ",
     "planPending": "{{plan}} · se activează",
     "analysedForYou": "Citit de Mera",
@@ -246,9 +246,9 @@
       "upgradeTitle_one": "{{formatted}} articol pe care Mera nu l-a citit",
       "upgradeTitle_few": "{{formatted}} articole pe care Mera nu le-a citit",
       "upgradeTitle_other": "{{formatted}} de articole pe care Mera nu le-a citit",
-      "upgradeBodyStarter_one": "Basic citește de {{count}} dată mai puțin decât Individual în fiecare zi.",
-      "upgradeBodyStarter_few": "Basic citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
-      "upgradeBodyStarter_other": "Basic citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
+      "upgradeBodyStarter_one": "Planul gratuit citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
+      "upgradeBodyStarter_few": "Planul gratuit citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
+      "upgradeBodyStarter_other": "Planul gratuit citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
       "upgradeBodyIndividual_one": "Professional citește de {{count}} ori mai mult în fiecare zi.",
       "upgradeBodyIndividual_few": "Professional citește de {{count}} ori mai mult în fiecare zi.",
       "upgradeBodyIndividual_other": "Professional citește de {{count}} ori mai mult în fiecare zi."
@@ -689,7 +689,8 @@
     "regenerateLoading": "Se caută pe web opțiuni noi",
     "regenerateDone": "Opțiuni actualizate de pe web",
     "trendingNow": "În trend acum",
-    "followStoryA11y": "Urmărește {{story}}"
+    "followStoryA11y": "Urmărește {{story}}",
+    "followAnotherAngle": "Urmărește alt unghi"
   },
   "notificationCenter": {
     "empty": "Ești la zi",
@@ -797,23 +798,7 @@
       },
       "moments": {
         "firstFollow": "Minunat, ai urmărit primul subiect!",
-        "firstFact": "Minunat, ai adăugat primul fapt!",
-        "secondFollow": "Minunat, ai urmărit al doilea subiect!",
-        "secondFact": "Minunat, ai adăugat al doilea fapt!"
-      },
-      "factsIntro": {
-        "line": "Ca să găsim știri importante pe care încă nu le cauți, hai să adăugăm câteva fapte despre tine.",
-        "continue": "Continuă"
-      },
-      "recap": {
-        "line": "Minunat! Ai urmărit {{stories}} și ai adăugat {{facts}}. Ca să adaugi mai multe fapte sau să urmărești mai multe subiecte, atinge butonul Mera oriunde în aplicație. Acum hai să facem experiența și mai a ta.",
-        "stories_one": "{{count}} poveste",
-        "stories_few": "{{count}} povești",
-        "stories_other": "{{count}} de povești",
-        "facts_one": "{{count}} fapt",
-        "facts_few": "{{count}} fapte",
-        "facts_other": "{{count}} de fapte",
-        "continue": "Continuă"
+        "secondFollow": "Minunat, ai urmărit al doilea subiect!"
       },
       "topics": {
         "line": "Mera va urmări acestea pentru tine",
@@ -1177,7 +1162,11 @@
   "settings": {
     "groupHelp": "Ajutor",
     "groupAccount": "Cont",
-    "languageRow": "Limbă"
+    "languageRow": "Limbă",
+    "tryFree": "Încearcă gratuit",
+    "subscribe": "Abonează-te",
+    "trialEndsOn": "Perioada de probă gratuită se încheie pe {{date}}",
+    "shareApp": "Distribuie Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fapt șters",
@@ -1194,7 +1183,7 @@
     "adding": "Se adaugă...",
     "generateMoreTopicsFailedTitle": "Generarea subiectelor a eșuat",
     "generateMoreTopicsFailedDescription": "Nu am putut genera subiecte noi. Te rugăm să încerci din nou.",
-    "starterPlan": "Mera News Basic",
+    "starterPlan": "Gratuit",
     "individualPlan": "Mera News Individual",
     "professionalPlan": "Mera News Professional",
     "retryTopicGeneration": "Reîncearcă"
@@ -3516,6 +3505,37 @@
   },
   "sheets": {
     "addAnother": "Adaugă altul",
-    "following": "Urmărești {{story}}"
+    "following": "Urmărești {{story}}",
+    "somethingElse": "Altceva?"
+  },
+  "meraAiLock": {
+    "cap0": "Îi spui Mera despre tine",
+    "cap1": "Mera o păstrează pe telefonul tău",
+    "cap2": "Mera găsește subiecte de urmărit pentru tine",
+    "cap3": "Chiar și pe cele pe care nu le urmărești încă",
+    "cap4": "Mera caută știri folosind toate acestea",
+    "cap5": "Mera păstrează doar ce e relevant",
+    "cap6": "Mera acordă fiecărui articol o prioritate",
+    "cap7": "Mera explică de ce contează pentru tine",
+    "cap8": "Citești ce te afectează cel mai mult",
+    "cap9": "Ești la zi cu ce te afectează",
+    "cap10": "Poți vorbi cu Mera oricând",
+    "cap11": "Îți poți configura aplicația doar vorbind cu Mera",
+    "cap12": "Poți cere Mera să explice orice citești",
+    "cap13": "Poți vorbi cu Mera ca să urmărești știri",
+    "cap14": "Poți vorbi cu Mera ca să-ți gestionezi profilul",
+    "cap15": "Doar vorbește cu Mera",
+    "capEncrypt": "Mera AI folosește criptare end-to-end, fără acces",
+    "tryFree": "Încearcă Mera AI gratuit timp de 30 de zile",
+    "enable": "Activează Mera AI",
+    "noPayment": "Fără date de plată. Revine automat la Gratuit.",
+    "profileKept": "Dacă ai configurat un profil, el rămâne pe telefonul tău."
+  },
+  "trial": {
+    "used": "Acest cont sau telefon a mai folosit deja perioada de probă gratuită.",
+    "offline": "Fără conexiune. Încearcă din nou când ești online.",
+    "failed": "Ceva n-a mers. Încearcă din nou.",
+    "endingTitle": "Perioada ta de probă gratuită se încheie curând",
+    "endingBody": "Perioada ta de probă gratuită se încheie pe {{date}}"
   }
 }

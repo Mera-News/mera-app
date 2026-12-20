@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} is aktief",
     "activatedBody": "Jou persoonlike voer, paneelbord, gevolgde stories en klets is gereed.",
     "planPromo": "Promosie",
-    "planStarter": "Mera News Basies",
+    "planStarter": "Gratis",
     "planIndividual": "Mera News Individueel",
     "planProfessional": "Mera News Professioneel",
     "renewsOn": "Hernu op",
@@ -85,7 +85,7 @@
     "perMonth": "/maand",
     "lifetime": "Lewenslank",
     "customerCenter": "Bestuur / kanselleer intekening",
-    "freePlan": "Mera News Basies",
+    "freePlan": "Gratis",
     "active": "Aktief",
     "planPending": "{{plan}} · word geaktiveer",
     "analysedForYou": "Gelees deur Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera het dit nog nie gelees nie omdat die lees van vandag opgebruik is. Mera lees weer môre om {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikel wat Mera nog nie gelees het nie",
       "upgradeTitle_other": "{{formatted}} artikels wat Mera nog nie gelees het nie",
-      "upgradeBodyStarter_one": "Basies lees elke dag {{count}} keer minder as Individueel.",
-      "upgradeBodyStarter_other": "Basies lees elke dag {{count}} keer minder as Individueel.",
+      "upgradeBodyStarter_one": "Gratis lees {{count}} keer minder as Individueel elke dag.",
+      "upgradeBodyStarter_other": "Gratis lees {{count}} keer minder as Individueel elke dag.",
       "upgradeBodyIndividual_one": "Professioneel lees elke dag {{count}} keer meer.",
       "upgradeBodyIndividual_other": "Professioneel lees elke dag {{count}} keer meer."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Soek die web vir nuwe opsies",
     "regenerateDone": "Opsies van die web opgedateer",
     "trendingNow": "Tans gewild",
-    "followStoryA11y": "Volg {{story}}"
+    "followStoryA11y": "Volg {{story}}",
+    "followAnotherAngle": "Volg 'n ander hoek"
   },
   "notificationCenter": {
     "empty": "Jy is almal op datum",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Wonderlik, jy het jou eerste storie gevolg!",
-        "firstFact": "Wonderlik, jy het jou eerste feit bygevoeg!",
-        "secondFollow": "Wonderlik, jy het jou tweede storie gevolg!",
-        "secondFact": "Wonderlik, jy het jou tweede feit bygevoeg!"
-      },
-      "factsIntro": {
-        "line": "Om impakvolle nuus te vind waarna jy nog nie soek nie, kom ons voeg 'n paar feite oor jou by.",
-        "continue": "Gaan voort"
-      },
-      "recap": {
-        "line": "Wonderlik! Jy het {{stories}} gevolg en {{facts}} bygevoeg. Om meer feite by te voeg of meer stories te volg, tik die Mera-knoppie enige plek in die app. Kom ons maak nou jou ervaring nog meer joune.",
-        "stories_one": "{{count}} storie",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} feit",
-        "facts_other": "{{count}} feite",
-        "continue": "Gaan voort"
+        "secondFollow": "Wonderlik, jy het jou tweede storie gevolg!"
       },
       "topics": {
         "line": "Mera sal hierdie vir jou dophou",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Hulp",
     "groupAccount": "Rekening",
-    "languageRow": "Taal"
+    "languageRow": "Taal",
+    "tryFree": "Probeer gratis",
+    "subscribe": "Teken in",
+    "trialEndsOn": "Gratis proef eindig op {{date}}",
+    "shareApp": "Deel Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Feit uitgevee",
@@ -1156,7 +1147,7 @@
     "adding": "Voeg by...",
     "generateMoreTopicsFailedTitle": "Onderwerpskepping misluk",
     "generateMoreTopicsFailedDescription": "Kon nie nuwe onderwerpe skep nie. Probeer asseblief weer.",
-    "starterPlan": "Mera News Basies",
+    "starterPlan": "Gratis",
     "individualPlan": "Mera News Individueel",
     "professionalPlan": "Mera News Professioneel",
     "retryTopicGeneration": "Probeer weer"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Voeg nog een by",
-    "following": "Volg {{story}}"
+    "following": "Volg {{story}}",
+    "somethingElse": "Iets anders?"
+  },
+  "meraAiLock": {
+    "cap0": "Jy vertel Mera van jouself",
+    "cap1": "Mera hou dit op jou foon",
+    "cap2": "Mera vind onderwerpe om vir jou te volg",
+    "cap3": "Selfs dié wat jy nog nie volg nie",
+    "cap4": "Mera haal nuus met al hiervan",
+    "cap5": "Mera hou net wat relevant is",
+    "cap6": "Mera gee elke artikel 'n prioriteit",
+    "cap7": "Mera skryf waarom dit vir jou saak maak",
+    "cap8": "Jy lees wat die meeste op jou impak",
+    "cap9": "Jy is op datum met wat op jou impak",
+    "cap10": "Jy kan enige tyd met Mera praat",
+    "cap11": "Jy kan jou app opstel net deur met Mera te praat",
+    "cap12": "Jy kan Mera vra om enigiets wat jy lees te verduidelik",
+    "cap13": "Jy kan met Mera praat om stories te volg",
+    "cap14": "Jy kan met Mera praat om jou profiel te bestuur",
+    "cap15": "Praat net met Mera",
+    "capEncrypt": "Mera KI gebruik punt-tot-punt, nul-toegang-enkripsie",
+    "tryFree": "Probeer Mera KI gratis vir 30 dae",
+    "enable": "Aktiveer Mera KI",
+    "noPayment": "Geen betaalbesonderhede nie. Gaan outomaties terug na Gratis.",
+    "profileKept": "As jy 'n profiel opgestel het, is dit steeds op jou foon."
+  },
+  "trial": {
+    "used": "Hierdie rekening of foon het al 'n gratis proef gehad.",
+    "offline": "Geen verbinding nie. Probeer weer wanneer jy weer online is.",
+    "failed": "Iets het verkeerd gegaan. Probeer weer.",
+    "endingTitle": "Jou gratis proef eindig binnekort",
+    "endingBody": "Jou gratis proef eindig op {{date}}"
   }
 }

@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} er virk",
     "activatedBody": "Persónulegi straumurinn þinn, mælaborðið, fylgdar fréttir og spjallið eru tilbúin.",
     "planPromo": "Kynning",
-    "planStarter": "Mera News Grunnáskrift",
+    "planStarter": "Ókeypis",
     "planIndividual": "Mera News Einstaklingsáskrift",
     "planProfessional": "Mera News Fagáskrift",
     "renewsOn": "Endurnýjast",
@@ -85,7 +85,7 @@
     "perMonth": "/mánuði",
     "lifetime": "Ævilangt",
     "customerCenter": "Stjórna / hætta við áskrift",
-    "freePlan": "Mera News Grunnáskrift",
+    "freePlan": "Ókeypis",
     "active": "Virk",
     "planPending": "{{plan}} · er að virkjast",
     "analysedForYou": "Lesið af Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera hefur ekki lesið þetta því lestrarkvóti dagsins er uppurinn. Mera les aftur á morgun klukkan {{time}}.",
       "upgradeTitle_one": "{{formatted}} grein sem Mera hefur ekki lesið",
       "upgradeTitle_other": "{{formatted}} greinar sem Mera hefur ekki lesið",
-      "upgradeBodyStarter_one": "Grunnáskrift les {{count}} sinnum minna en Einstaklingsáskrift á dag.",
-      "upgradeBodyStarter_other": "Grunnáskrift les {{count}} sinnum minna en Einstaklingsáskrift á dag.",
+      "upgradeBodyStarter_one": "Ókeypis útgáfa les {{count}} sinni minna en Einstaklingsáskrift á dag.",
+      "upgradeBodyStarter_other": "Ókeypis útgáfa les {{count}} sinnum minna en Einstaklingsáskrift á dag.",
       "upgradeBodyIndividual_one": "Professional les {{count}} sinnum meira á dag.",
       "upgradeBodyIndividual_other": "Professional les {{count}} sinnum meira á dag."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Leita á vefnum að nýjum valmöguleikum",
     "regenerateDone": "Valmöguleikar uppfærðir af vefnum",
     "trendingNow": "Í umræðunni núna",
-    "followStoryA11y": "Fylgjast með {{story}}"
+    "followStoryA11y": "Fylgjast með {{story}}",
+    "followAnotherAngle": "Fylgjast með öðru sjónarhorni"
   },
   "notificationCenter": {
     "empty": "Ekkert nýtt í bili",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Frábært, þú fylgdist með fyrstu frétt þinni!",
-        "firstFact": "Frábært, þú bættir við fyrstu staðreynd þinni!",
-        "secondFollow": "Frábært, þú fylgdist með annarri frétt þinni!",
-        "secondFact": "Frábært, þú bættir við annarri staðreynd þinni!"
-      },
-      "factsIntro": {
-        "line": "Til að finna mikilvægar fréttir sem þú ert ekki enn að leita að, skulum við bæta við nokkrum staðreyndum um þig.",
-        "continue": "Halda áfram"
-      },
-      "recap": {
-        "line": "Frábært! Þú fylgdist með {{stories}} og bættir við {{facts}}. Til að bæta við fleiri staðreyndum eða fylgjast með fleiri fréttum, ýttu á Mera hnappinn hvar sem er í appinu. Nú gerum við upplifunina enn persónulegri.",
-        "stories_one": "{{count}} frétt",
-        "stories_other": "{{count}} fréttir",
-        "facts_one": "{{count}} staðreynd",
-        "facts_other": "{{count}} staðreyndir",
-        "continue": "Halda áfram"
+        "secondFollow": "Frábært, þú fylgdist með annarri frétt þinni!"
       },
       "topics": {
         "line": "Mera mun fylgjast með þessu fyrir þig",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Hjálp",
     "groupAccount": "Aðgangur",
-    "languageRow": "Tungumál"
+    "languageRow": "Tungumál",
+    "tryFree": "Prófaðu ókeypis",
+    "subscribe": "Gerast áskrifandi",
+    "trialEndsOn": "Ókeypis prufutímabilinu lýkur {{date}}",
+    "shareApp": "Deila Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Staðreynd eytt",
@@ -1156,7 +1147,7 @@
     "adding": "Bæti við...",
     "generateMoreTopicsFailedTitle": "Myndun efnisflokka mistókst",
     "generateMoreTopicsFailedDescription": "Ekki tókst að búa til nýja efnisflokka. Reyndu aftur.",
-    "starterPlan": "Mera News Grunnáskrift",
+    "starterPlan": "Ókeypis",
     "individualPlan": "Mera News Einstaklingsáskrift",
     "professionalPlan": "Mera News Fagáskrift",
     "retryTopicGeneration": "Reyna aftur"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Bæta við öðru",
-    "following": "Fylgist með {{story}}"
+    "following": "Fylgist með {{story}}",
+    "somethingElse": "Eitthvað annað?"
+  },
+  "meraAiLock": {
+    "cap0": "Þú segir Mera frá sjálfum þér",
+    "cap1": "Mera geymir það í símanum þínum",
+    "cap2": "Mera finnur efni til að fylgjast með fyrir þig",
+    "cap3": "Jafnvel efni sem þú fylgist ekki með enn",
+    "cap4": "Mera sækir fréttir með öllu því",
+    "cap5": "Mera heldur aðeins því sem skiptir máli",
+    "cap6": "Mera gefur hverri grein forgang",
+    "cap7": "Mera skrifar hvers vegna það skiptir þig máli",
+    "cap8": "Þú lest það sem hefur mest áhrif á þig",
+    "cap9": "Þú ert með allt á hreinu um það sem hefur áhrif á þig",
+    "cap10": "Þú getur talað við Mera hvenær sem er",
+    "cap11": "Þú getur sett upp appið bara með því að tala við Mera",
+    "cap12": "Þú getur beðið Mera um að útskýra allt sem þú lest",
+    "cap13": "Þú getur talað við Mera til að fylgjast með fréttum",
+    "cap14": "Þú getur talað við Mera til að stjórna prófílnum þínum",
+    "cap15": "Talaðu bara við Mera",
+    "capEncrypt": "Mera AI notar enda-í-enda dulkóðun án aðgangs",
+    "tryFree": "Prófaðu Mera AI ókeypis í 30 daga",
+    "enable": "Virkja Mera AI",
+    "noPayment": "Engar greiðsluupplýsingar. Fer sjálfkrafa aftur í ókeypis útgáfu.",
+    "profileKept": "Ef þú hefur sett upp prófíl er hann enn í símanum þínum."
+  },
+  "trial": {
+    "used": "Þessi aðgangur eða sími hefur þegar nýtt ókeypis prufutímabilið.",
+    "offline": "Ekkert samband. Reyndu aftur þegar þú ert kominn aftur á netið.",
+    "failed": "Eitthvað fór úrskeiðis. Reyndu aftur.",
+    "endingTitle": "Ókeypis prufutímabilið þitt lýkur fljótlega",
+    "endingBody": "Ókeypis prufutímabilinu þínu lýkur {{date}}"
   }
 }

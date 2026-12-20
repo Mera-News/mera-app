@@ -5,7 +5,7 @@ import type { FeedbackTree, LocalFeedbackContext } from '@/lib/news-harness/feed
 import type { FeedbackAnswersHandoff } from '@/lib/news-harness/core/types';
 import type { VisitInput } from '@/components/custom/cards/article-actions';
 import type { FeedbackSubject } from '@/components/custom/cards/feedback-subject';
-import { openFollowArticleSheet } from '@/components/custom/sheets/sheet-store';
+import { openFollowArticleSheet, openFollowSheet } from '@/components/custom/sheets/sheet-store';
 import type { InlineAccessibilityAction } from '@/components/custom/cards/use-article-actions';
 import { openPublicationPage } from '@/components/custom/publication-page/open-publication-page';
 import { useTrackButton } from '@/components/custom/tracked-stories/use-track-button';
@@ -765,6 +765,13 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
                             label={t('trackedStories.goToStoryAction')}
                             icon="open-in-new"
                             onPress={() => closeThen(follow.goToStory)}
+                        />
+                        {/* Another angle of the same news is a new follow in the reader's own words (owner). */}
+                        <ActionSheetRow
+                            testID="already-tracking-another-angle"
+                            label={t('trackedStories.followAnotherAngle')}
+                            icon="add"
+                            onPress={() => closeThen(openFollowSheet)}
                         />
                     </>
                 );

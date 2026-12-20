@@ -7,6 +7,7 @@ import { useChatReadiness } from '@/lib/llm/prewarm';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { gatewayCalls, mockGateway, server } from '@/test/helpers';
 import { installOnDeviceLlm, onDeviceLlmAvailabilityReads, onDeviceLlmPrewarms, setOnDeviceLlmAvailability } from '@/test/helpers/on-device-llm';
 import { fakeClock, resetTransport } from '@/test/integration/chat/transport/transport-kit';
@@ -73,7 +74,10 @@ describe('device reach and warm-up', () => {
 });
 
 describe('warmOnboardingModels', () => {
+    afterEach(() => useSubscriptionStore.setState({ serverTier: null }));
+
     it('cloud: pings once however often it is called, and never throws', async () => {
+        useSubscriptionStore.setState({ serverTier: 'individual' });
         expect(() => { warmOnboardingModels(); warmOnboardingModels(); }).not.toThrow();
         await settle();
         warmOnboardingModels();
@@ -81,5 +85,16 @@ describe('warmOnboardingModels', () => {
         for (let i = 0; i < 40; i++) await act(async () => { await jest.advanceTimersByTimeAsync(500); });
         expect(gatewayCalls('chat').length).toBe(1);
         expect(onDeviceLlmPrewarms()).toBe(0);
+    });
+
+    it('Free: sends no chat-lane ping, so readiness never turns error and follow suggestions stay open', async () => {
+        useAppLanguageStore.setState({ appLanguage: 'de' });
+        useSubscriptionStore.setState({ serverTier: 'none' });
+        warmOnboardingModels();
+        await settle();
+        for (let i = 0; i < 40; i++) await act(async () => { await jest.advanceTimersByTimeAsync(500); });
+        expect(gatewayCalls('chat')).toEqual([]);
+        expect(useChatReadiness.getState().status).not.toBe('error');
+        useAppLanguageStore.setState({ appLanguage: 'en' });
     });
 });

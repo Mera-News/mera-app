@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} aktyvus",
     "activatedBody": "Jūsų asmeninis srautas, skydelis, sekamos istorijos ir pokalbis paruošti.",
     "planPromo": "Akcija",
-    "planStarter": "Mera News Pagrindinis",
+    "planStarter": "Nemokamas",
     "planIndividual": "Mera News Individualus",
     "planProfessional": "Mera News Profesionalus",
     "renewsOn": "Atnaujinama",
@@ -85,7 +85,7 @@
     "perMonth": "/mėn.",
     "lifetime": "Visam laikui",
     "customerCenter": "Tvarkyti / atšaukti prenumeratą",
-    "freePlan": "Mera News Pagrindinis",
+    "freePlan": "Nemokamas",
     "active": "Aktyvus",
     "planPending": "{{plan}} · aktyvinama",
     "analysedForYou": "Perskaitė Mera",
@@ -253,10 +253,10 @@
       "upgradeTitle_few": "{{formatted}} straipsniai, kurių Mera dar neperskaitė",
       "upgradeTitle_many": "{{formatted}} straipsnių, kurių Mera dar neperskaitė",
       "upgradeTitle_other": "{{formatted}} straipsnių, kurių Mera dar neperskaitė",
-      "upgradeBodyStarter_one": "Pagrindinis skaito {{count}} kartą mažiau nei Individualus kasdien.",
-      "upgradeBodyStarter_few": "Pagrindinis skaito {{count}} kartus mažiau nei Individualus kasdien.",
-      "upgradeBodyStarter_many": "Pagrindinis skaito {{count}} kartų mažiau nei Individualus kasdien.",
-      "upgradeBodyStarter_other": "Pagrindinis skaito {{count}} kartų mažiau nei Individualus kasdien.",
+      "upgradeBodyStarter_one": "Nemokamas skaito {{count}} kartą mažiau nei Individualus kiekvieną dieną.",
+      "upgradeBodyStarter_few": "Nemokamas skaito {{count}} kartus mažiau nei Individualus kiekvieną dieną.",
+      "upgradeBodyStarter_many": "Nemokamas skaito {{count}} kartų mažiau nei Individualus kiekvieną dieną.",
+      "upgradeBodyStarter_other": "Nemokamas skaito {{count}} kartų mažiau nei Individualus kiekvieną dieną.",
       "upgradeBodyIndividual_one": "Professional skaito {{count}} kartą daugiau kasdien.",
       "upgradeBodyIndividual_few": "Professional skaito {{count}} kartus daugiau kasdien.",
       "upgradeBodyIndividual_many": "Professional skaito {{count}} kartų daugiau kasdien.",
@@ -721,7 +721,8 @@
     "regenerateLoading": "Ieškoma naujų pasiūlymų internete",
     "regenerateDone": "Pasiūlymai atnaujinti iš interneto",
     "trendingNow": "Dabar populiaru",
-    "followStoryA11y": "Sekti {{story}}"
+    "followStoryA11y": "Sekti {{story}}",
+    "followAnotherAngle": "Sekti kitu kampu"
   },
   "notificationCenter": {
     "empty": "Viskas perskaityta",
@@ -829,25 +830,7 @@
       },
       "moments": {
         "firstFollow": "Puiku, sekėte pirmą istoriją!",
-        "firstFact": "Puiku, pridėjote pirmą faktą!",
-        "secondFollow": "Puiku, sekėte antrą istoriją!",
-        "secondFact": "Puiku, pridėjote antrą faktą!"
-      },
-      "factsIntro": {
-        "line": "Norint rasti jums svarbias naujienas, kurių dar nesiekiate, pridėkite keletą faktų apie save.",
-        "continue": "Tęsti"
-      },
-      "recap": {
-        "line": "Puiku! Sekėte {{stories}} ir pridėjote {{facts}}. Norėdami pridėti daugiau faktų arba sekti daugiau istorijų, bet kuriuo metu palieskite Mera mygtuką programėlėje. Dabar padarykime, kad patirtis taptų dar labiau jūsų.",
-        "stories_one": "{{count}} istorija",
-        "stories_few": "{{count}} istorijos",
-        "stories_many": "{{count}} istorijos",
-        "stories_other": "{{count}} istorijų",
-        "facts_one": "{{count}} faktas",
-        "facts_few": "{{count}} faktai",
-        "facts_many": "{{count}} fakto",
-        "facts_other": "{{count}} faktų",
-        "continue": "Tęsti"
+        "secondFollow": "Puiku, sekėte antrą istoriją!"
       },
       "topics": {
         "line": "Mera stebės šias temas jums",
@@ -1215,7 +1198,11 @@
   "settings": {
     "groupHelp": "Pagalba",
     "groupAccount": "Paskyra",
-    "languageRow": "Kalba"
+    "languageRow": "Kalba",
+    "tryFree": "Išbandyti nemokamai",
+    "subscribe": "Prenumeruoti",
+    "trialEndsOn": "Nemokamas bandomasis laikotarpis baigiasi {{date}}",
+    "shareApp": "Dalintis Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Faktas ištrintas",
@@ -1232,7 +1219,7 @@
     "adding": "Pridedama...",
     "generateMoreTopicsFailedTitle": "Temų generavimas nepavyko",
     "generateMoreTopicsFailedDescription": "Nepavyko sugeneruoti naujų temų. Bandykite dar kartą.",
-    "starterPlan": "Mera News Pagrindinis",
+    "starterPlan": "Nemokamas",
     "individualPlan": "Mera News Individualus",
     "professionalPlan": "Mera News Profesionalus",
     "retryTopicGeneration": "Bandyti dar kartą"
@@ -3590,6 +3577,37 @@
   },
   "sheets": {
     "addAnother": "Pridėti dar vieną",
-    "following": "Seku {{story}}"
+    "following": "Seku {{story}}",
+    "somethingElse": "Kas nors kita?"
+  },
+  "meraAiLock": {
+    "cap0": "Tu papasakoji Mera apie save",
+    "cap1": "Mera tai saugo tavo telefone",
+    "cap2": "Mera randa temas, kurias sekti tau",
+    "cap3": "Net tas, kurių dar nesekti",
+    "cap4": "Mera ieško naujienų pasitelkdama visa tai",
+    "cap5": "Mera palieka tik tai, kas svarbu",
+    "cap6": "Mera suteikia kiekvienam straipsniui prioritetą",
+    "cap7": "Mera parašo, kodėl tai svarbu tau",
+    "cap8": "Tu skaitai tai, kas labiausiai paveikia",
+    "cap9": "Tau jau viskas aišku apie tai, kas tave paveikia",
+    "cap10": "Su Mera gali kalbėtis bet kada",
+    "cap11": "Gali susikurti programėlę tiesiog kalbėdamas su Mera",
+    "cap12": "Gali paprašyti Mera paaiškinti bet ką, ką skaitai",
+    "cap13": "Gali kalbėtis su Mera, kad sektum naujienas",
+    "cap14": "Gali kalbėtis su Mera, kad tvarkytum savo profilį",
+    "cap15": "Tiesiog kalbėk su Mera",
+    "capEncrypt": "Mera AI naudoja visapusį šifravimą be prieigos",
+    "tryFree": "Išbandyk Mera AI nemokamai 30 dienų",
+    "enable": "Įjungti Mera AI",
+    "noPayment": "Mokėjimo duomenų nereikia. Grįš prie nemokamo plano automatiškai.",
+    "profileKept": "Jei nustatei profilį, jis vis dar yra tavo telefone."
+  },
+  "trial": {
+    "used": "Ši paskyra arba telefonas jau turėjo nemokamą bandomąjį laikotarpį.",
+    "offline": "Nėra ryšio. Bandyk dar kartą, kai vėl būsi prisijungęs prie interneto.",
+    "failed": "Kažkas nepavyko. Bandyk dar kartą.",
+    "endingTitle": "Tavo nemokamas bandomasis laikotarpis netrukus baigsis",
+    "endingBody": "Tavo nemokamas bandomasis laikotarpis baigiasi {{date}}"
   }
 }

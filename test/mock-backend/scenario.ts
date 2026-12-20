@@ -18,6 +18,11 @@ export interface Scenario {
     };
     /** Set by the paywall route on PURCHASED; reset with the scenario. */
     purchasedAt: number | null;
+    /** The trial the server offers: 'off' = enforcement off (no offer, the start route 404s),
+     *  'eligible' = can start, 'used' = had one, 'running' = started (set by the start route). */
+    trial: 'off' | 'eligible' | 'used' | 'running';
+    /** When a running trial ends (epoch ms); null = 30 days after it started. */
+    trialEndsAt: number | null;
     /** One GraphQL operation name that answers with a GraphQL error instead of data (a failed
      *  sync step on device, e.g. GetArticleIdsForPersona or GetArticlesForTopicsByIds). */
     failOperation: string | null;
@@ -31,6 +36,8 @@ const DEFAULT_SCENARIO: Scenario = {
     imageOrigin: null,
     paywall: { result: 'CANCELLED', upgradeTo: null, confirmAfterMs: 0 },
     purchasedAt: null,
+    trial: 'off',
+    trialEndsAt: null,
     failOperation: null,
 };
 

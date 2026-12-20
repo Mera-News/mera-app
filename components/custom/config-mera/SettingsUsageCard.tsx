@@ -3,7 +3,11 @@ import { Text } from '@/components/ui/text';
 import { fetchUserBilling } from '@/lib/billing-service';
 import type { UserBillingInfo } from '@/lib/generated/graphql-types';
 import { getActiveTier } from '@/lib/revenuecat';
+import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { usePlanPromo } from '@/lib/subscription/plan-promo';
+import { startTrial, useServerTrialOffer, type TrialStartResult } from '@/lib/subscription/trial';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { toastManager } from '@/lib/toast-manager';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useColors } from '@/lib/theme/tokens';
 import { resolvePlanDisplay } from '@/lib/algorithms/plan-display';
@@ -11,18 +15,20 @@ import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { planCardAction, type PlanCardState } from './plan-card';
 import ReadingMeter, { useReadingFetch } from './ReadingMeter';
 
 /**
- * The plan card at the TOP of Settings (FinalSettings #1): plan name, See
- * plans (the only plan entry in Settings), then the reading meter. Offline with
- * nothing known the meter says so; it never shows a made-up figure.
+ * The plan card at the TOP of Settings (FinalSettings #1): plan name, one button
+ * (`planCardAction`: Try free, Subscribe or See plans, the only plan entry in
+ * Settings), then the reading meter. Free has no meter. Offline with nothing known
+ * the meter says so; it never shows a made-up figure.
  *
  * Billing is fetched on focus (the tab stays mounted) and again whenever the
  * shared server tier changes, so a purchase made elsewhere shows here at once.
  */
 const SettingsUsageCard: React.FC = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const colors = useColors();
     const [billing, setBilling] = useState<UserBillingInfo | null>(null);
 
@@ -78,6 +84,41 @@ const SettingsUsageCard: React.FC = () => {
                 return planDisplay.pending ? t('subscription.planPending', { plan: name }) : name;
             })();
 
+    const trialOffer = useServerTrialOffer();
+    const trialEndsAt = useSubscriptionStore((s) => s.trialEndsAt);
+    const serverPaid = useSubscriptionStore((s) => s.serverPaid);
+    const meraAi = useMeraAi();
+    const card: PlanCardState = planCardAction({
+        loaded: planDisplay.known,
+        paidTier: planDisplay.tier,
+        // A pending store plan is paid: the store proved it before the server did.
+        paid: planDisplay.pending || serverPaid === true,
+        trialEndsAt,
+        trialOffer,
+        now: Date.now(),
+    });
+    const [starting, setStarting] = useState(false);
+
+    const onPress = async () => {
+        if (card.button === 'seePlans') return router.push('/logged-in/preferences/manage-subscription');
+        if (card.button === 'subscribe') return router.push(PAYWALL_ROUTE);
+        if (starting) return;
+        setStarting(true);
+        try {
+            const result: TrialStartResult = await startTrial();
+            if (result === 'started') openForYouProfileWithAddFact();
+            else if (result === 'used') toastManager.showInfo(t('trial.used'));
+            else toastManager.showInfo(t(result === 'offline' ? 'trial.offline' : 'trial.failed'));
+        } finally {
+            setStarting(false);
+        }
+    };
+
+    const buttonText = t(card.button === 'tryFree' ? 'settings.tryFree' : card.button === 'subscribe' ? 'settings.subscribe' : 'feedStatus.seePlans');
+    const trialLine = card.trialEndsAt
+        ? t('settings.trialEndsOn', { date: new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long' }).format(new Date(card.trialEndsAt)) })
+        : null;
+
     const reading = useReadingFetch();
     const promo = usePlanPromo();
 
@@ -96,22 +137,24 @@ const SettingsUsageCard: React.FC = () => {
                 <View style={{ flex: 1 }}>
                     {planLabel ? (
                         <Text testID="settings-plan-name" style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>
-                            {planLabel}
+                            {card.plan === 'individual' && card.trialEndsAt ? t('configPanel.individualPlan') : planLabel}
                         </Text>
                     ) : null}
-                    <Text style={{ color: colors.ink3, fontSize: 13 }}>{promo ?? t('you.settings.yourPlan')}</Text>
+                    <Text testID={trialLine ? 'settings-trial-line' : undefined} style={{ color: colors.ink3, fontSize: 13 }}>
+                        {trialLine ?? promo ?? t('you.settings.yourPlan')}
+                    </Text>
                 </View>
                 <Pressable
                     testID="settings-manage-plan"
-                    onPress={() => router.push('/logged-in/preferences/manage-subscription')}
+                    onPress={() => void onPress()}
                     accessibilityRole="button"
-                    accessibilityLabel={t('feedStatus.seePlans')}
+                    accessibilityLabel={buttonText}
                     style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center' }}
                 >
-                    <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{t('feedStatus.seePlans')}</Text>
+                    <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{buttonText}</Text>
                 </Pressable>
             </View>
-            <ReadingMeter size="card" {...reading} />
+            {meraAi === 'off' ? null : <ReadingMeter size="card" {...reading} />}
         </View>
     );
 };

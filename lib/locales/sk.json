@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} je aktívny",
     "activatedBody": "Váš personalizovaný prehľad, panel, sledované príbehy a chat sú pripravené.",
     "planPromo": "Promo",
-    "planStarter": "Mera News Základný",
+    "planStarter": "Zadarmo",
     "planIndividual": "Mera News Individuálny",
     "planProfessional": "Mera News Profesionálny",
     "renewsOn": "Obnoví sa",
@@ -85,7 +85,7 @@
     "perMonth": "/mesiac",
     "lifetime": "Doživotný",
     "customerCenter": "Spravovať / zrušiť predplatné",
-    "freePlan": "Mera News Základný",
+    "freePlan": "Zadarmo",
     "active": "Aktívny",
     "planPending": "{{plan}} · aktivuje sa",
     "analysedForYou": "Prečítala Mera",
@@ -253,10 +253,10 @@
       "upgradeTitle_few": "{{formatted}} články, ktoré Mera neprečítala",
       "upgradeTitle_many": "{{formatted}} článkov, ktoré Mera neprečítala",
       "upgradeTitle_other": "{{formatted}} článkov, ktoré Mera neprečítala",
-      "upgradeBodyStarter_one": "Základný číta denne {{count}}-krát menej ako Individuálny.",
-      "upgradeBodyStarter_few": "Základný číta denne {{count}}-krát menej ako Individuálny.",
-      "upgradeBodyStarter_many": "Základný číta denne {{count}}-krát menej ako Individuálny.",
-      "upgradeBodyStarter_other": "Základný číta denne {{count}}-krát menej ako Individuálny.",
+      "upgradeBodyStarter_one": "Zadarmo číta {{count}}-krát menej ako Mera News Individuálny každý deň.",
+      "upgradeBodyStarter_few": "Zadarmo číta {{count}}-krát menej ako Mera News Individuálny každý deň.",
+      "upgradeBodyStarter_many": "Zadarmo číta {{count}}-krát menej ako Mera News Individuálny každý deň.",
+      "upgradeBodyStarter_other": "Zadarmo číta {{count}}-krát menej ako Mera News Individuálny každý deň.",
       "upgradeBodyIndividual_one": "Profesionálny plán číta denne {{count}}-krát viac.",
       "upgradeBodyIndividual_few": "Profesionálny plán číta denne {{count}}-krát viac.",
       "upgradeBodyIndividual_many": "Profesionálny plán číta denne {{count}}-krát viac.",
@@ -721,7 +721,8 @@
     "regenerateLoading": "Hľadám na webe nové možnosti",
     "regenerateDone": "Možnosti aktualizované z webu",
     "trendingNow": "Teraz populárne",
-    "followStoryA11y": "Sledovať {{story}}"
+    "followStoryA11y": "Sledovať {{story}}",
+    "followAnotherAngle": "Sledovať iný uhol pohľadu"
   },
   "notificationCenter": {
     "empty": "Máte všetko prečítané",
@@ -829,25 +830,7 @@
       },
       "moments": {
         "firstFollow": "Skvelé, sledujete svoj prvý príbeh!",
-        "firstFact": "Skvelé, pridali ste svoj prvý fakt!",
-        "secondFollow": "Skvelé, sledujete svoj druhý príbeh!",
-        "secondFact": "Skvelé, pridali ste svoj druhý fakt!"
-      },
-      "factsIntro": {
-        "line": "Aby sme našli dôležité správy, ktoré ešte nehľadáte, pridajte nám niečo o sebe.",
-        "continue": "Pokračovať"
-      },
-      "recap": {
-        "line": "Skvelé! Sledujete {{stories}} a pridali ste {{facts}}. Ďalšie fakty alebo príbehy pridáte klepnutím na tlačidlo Mera kdekoľvek v aplikácii. Teraz si svoj zážitok spravme ešte viac vlastný.",
-        "stories_one": "{{count}} príbeh",
-        "stories_few": "{{count}} príbehy",
-        "stories_many": "{{count}} príbehov",
-        "stories_other": "{{count}} príbehu",
-        "facts_one": "{{count}} fakt",
-        "facts_few": "{{count}} fakty",
-        "facts_many": "{{count}} faktov",
-        "facts_other": "{{count}} faktu",
-        "continue": "Pokračovať"
+        "secondFollow": "Skvelé, sledujete svoj druhý príbeh!"
       },
       "topics": {
         "line": "Mera bude tieto témy sledovať za vás",
@@ -1215,7 +1198,11 @@
   "settings": {
     "groupHelp": "Pomoc",
     "groupAccount": "Účet",
-    "languageRow": "Jazyk"
+    "languageRow": "Jazyk",
+    "tryFree": "Vyskúšať zadarmo",
+    "subscribe": "Predplatiť",
+    "trialEndsOn": "Bezplatná skúšobná verzia končí {{date}}",
+    "shareApp": "Zdieľať Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fakt vymazaný",
@@ -1232,7 +1219,7 @@
     "adding": "Pridáva sa...",
     "generateMoreTopicsFailedTitle": "Generovanie tém zlyhalo",
     "generateMoreTopicsFailedDescription": "Nepodarilo sa vygenerovať nové témy. Skúste to prosím znova.",
-    "starterPlan": "Mera News Základný",
+    "starterPlan": "Zadarmo",
     "individualPlan": "Mera News Individuálny",
     "professionalPlan": "Mera News Profesionálny",
     "retryTopicGeneration": "Skúsiť znova"
@@ -3590,6 +3577,37 @@
   },
   "sheets": {
     "addAnother": "Pridať ďalší",
-    "following": "Sledovanie: {{story}}"
+    "following": "Sledovanie: {{story}}",
+    "somethingElse": "Niečo iné?"
+  },
+  "meraAiLock": {
+    "cap0": "Hovoríte s Mera o sebe",
+    "cap1": "Mera to uchováva v telefóne",
+    "cap2": "Mera nájde témy, ktoré pre vás sledovať",
+    "cap3": "Aj tie, ktoré zatiaľ nesledujete",
+    "cap4": "Mera načítava správy s využitím všetkého",
+    "cap5": "Mera ponechá len to, čo je dôležité",
+    "cap6": "Mera priradí každému článku prioritu",
+    "cap7": "Mera napíše, prečo je to pre vás dôležité",
+    "cap8": "Čítate to, čo vás ovplyvňuje najviac",
+    "cap9": "Máte prehľad o tom, čo vás ovplyvňuje",
+    "cap10": "S Mera sa môžete rozprávať kedykoľvek",
+    "cap11": "Aplikáciu si nastavíte len rozprávaním s Mera",
+    "cap12": "Mera vám vysvetlí čokoľvek, čo čítate",
+    "cap13": "Ak chcete sledovať príbehy, povedzte to Mera",
+    "cap14": "S Mera môžete spravovať svoj profil",
+    "cap15": "Stačí len hovoriť s Mera",
+    "capEncrypt": "Mera AI používa end-to-end šifrovanie bez prístupu",
+    "tryFree": "Vyskúšajte Mera AI zadarmo na 30 dní",
+    "enable": "Zapnúť Mera AI",
+    "noPayment": "Žiadne platobné údaje. Automaticky sa vráti na plán Zadarmo.",
+    "profileKept": "Ak ste si nastavili profil, stále je v telefóne."
+  },
+  "trial": {
+    "used": "Tento účet alebo telefón už skúšobnú verziu využil.",
+    "offline": "Žiadne pripojenie. Skúste to znova, keď budete online.",
+    "failed": "Niečo sa pokazilo. Skúste to znova.",
+    "endingTitle": "Vaša bezplatná skúšobná verzia čoskoro skončí",
+    "endingBody": "Bezplatná skúšobná verzia končí {{date}}"
   }
 }

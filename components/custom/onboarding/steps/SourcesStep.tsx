@@ -21,12 +21,12 @@ import { useOutlets } from '../flow/use-outlets';
 import BlankSentence from '../parts/BlankSentence';
 import Shimmer from '../parts/Shimmer';
 
-export default function SourcesStep({ counts, news, onDone }: StepProps) {
+export default function SourcesStep({ counts, onDone }: StepProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
   useContinue({ enabled: counts.sources > 0, onPress: onDone });
-  const { outlets, loading: outletsLoading } = useOutlets(counts.country ?? '', news);
+  const { outlets, loading: outletsLoading } = useOutlets(counts.country ?? '');
   const [typed, setTyped] = useState('');
   // Back closes the search and shows the outlets again, the words kept; focus or typing reopens it.
   const [dismissed, setDismissed] = useState(false);

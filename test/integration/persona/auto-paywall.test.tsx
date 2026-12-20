@@ -76,3 +76,11 @@ it('never opens on Professional, on this phone, or over onboarding', async () =>
     expect(push).not.toHaveBeenCalled();
     expect(await getSetting(AUTO_PAYWALL_KEY)).toBeNull();
 });
+
+it('never opens while Mera AI is off (the locked screen owns it)', async () => {
+    await setReadHold({ resetAt: tomorrow() });
+    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: false, trialEndsAt: new Date(Date.now() - 1000).toISOString() });
+    await render(<AutoPaywallHost />);
+    await new Promise((r) => setTimeout(r, 200));
+    expect(push).not.toHaveBeenCalled();
+});

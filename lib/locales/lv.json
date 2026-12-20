@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} ir aktīvs",
     "activatedBody": "Tava personalizētā plūsma, panelis, sekotie stāsti un tērzēšana ir gatava.",
     "planPromo": "Akcija",
-    "planStarter": "Mera News Pamata",
+    "planStarter": "Bezmaksas",
     "planIndividual": "Mera News Individuālais",
     "planProfessional": "Mera News Profesionālais",
     "renewsOn": "Atjaunojas",
@@ -85,7 +85,7 @@
     "perMonth": "/mēnesī",
     "lifetime": "Mūžīgi",
     "customerCenter": "Pārvaldīt / atcelt abonementu",
-    "freePlan": "Mera News Pamata",
+    "freePlan": "Bezmaksas",
     "active": "Aktīvs",
     "planPending": "{{plan}} · tiek aktivizēts",
     "analysedForYou": "Mera izlasīta",
@@ -246,9 +246,9 @@
       "upgradeTitle_zero": "{{formatted}} rakstu, ko Mera vēl nav izlasījusi",
       "upgradeTitle_one": "{{formatted}} raksts, ko Mera vēl nav izlasījusi",
       "upgradeTitle_other": "{{formatted}} raksti, ko Mera vēl nav izlasījusi",
-      "upgradeBodyStarter_zero": "Pamata lasa {{count}} reižu mazāk nekā Individuālais katru dienu.",
-      "upgradeBodyStarter_one": "Pamata lasa {{count}} reizi mazāk nekā Individuālais katru dienu.",
-      "upgradeBodyStarter_other": "Pamata lasa {{count}} reizes mazāk nekā Individuālais katru dienu.",
+      "upgradeBodyStarter_zero": "Bezmaksas plāns ļauj lasīt {{count}} reižu mazāk nekā Mera News Individuālais katru dienu.",
+      "upgradeBodyStarter_one": "Bezmaksas plāns ļauj lasīt {{count}} reizi mazāk nekā Mera News Individuālais katru dienu.",
+      "upgradeBodyStarter_other": "Bezmaksas plāns ļauj lasīt {{count}} reizes mazāk nekā Mera News Individuālais katru dienu.",
       "upgradeBodyIndividual_zero": "Professional lasa {{count}} reižu vairāk katru dienu.",
       "upgradeBodyIndividual_one": "Professional lasa {{count}} reizi vairāk katru dienu.",
       "upgradeBodyIndividual_other": "Professional lasa {{count}} reizes vairāk katru dienu."
@@ -689,7 +689,8 @@
     "regenerateLoading": "Meklēju tīmeklī jaunas iespējas",
     "regenerateDone": "Iespējas atjauninātas no tīmekļa",
     "trendingNow": "Tagad populāri",
-    "followStoryA11y": "Sekot: {{story}}"
+    "followStoryA11y": "Sekot: {{story}}",
+    "followAnotherAngle": "Sekot citam skatījumam"
   },
   "notificationCenter": {
     "empty": "Tu esi visu apskatījis",
@@ -797,23 +798,7 @@
       },
       "moments": {
         "firstFollow": "Lieliski, tu sekoji savam pirmajam stāstam!",
-        "firstFact": "Lieliski, tu pievienoji savu pirmo faktu!",
-        "secondFollow": "Lieliski, tu sekoji savam otrajam stāstam!",
-        "secondFact": "Lieliski, tu pievienoji savu otro faktu!"
-      },
-      "factsIntro": {
-        "line": "Lai atrastu nozīmīgas ziņas, par kurām vēl nedomā, pievienosim dažus faktus par tevi.",
-        "continue": "Turpināt"
-      },
-      "recap": {
-        "line": "Lieliski! Tu sekoji {{stories}} un pievienoji {{facts}}. Lai pievienotu vairāk faktu vai sekotu vairākiem stāstiem, jebkurā lietotnes vietā pieskaries Mera pogai. Tagad padarīsim tavu pieredzi vēl vairāk tavu.",
-        "stories_zero": "{{count}} stāstu",
-        "stories_one": "{{count}} stāsts",
-        "stories_other": "{{count}} stāsti",
-        "facts_zero": "{{count}} faktu",
-        "facts_one": "{{count}} fakts",
-        "facts_other": "{{count}} fakti",
-        "continue": "Turpināt"
+        "secondFollow": "Lieliski, tu sekoji savam otrajam stāstam!"
       },
       "topics": {
         "line": "Mera sekos šīm tēmām tavā vietā",
@@ -1177,7 +1162,11 @@
   "settings": {
     "groupHelp": "Palīdzība",
     "groupAccount": "Konts",
-    "languageRow": "Valoda"
+    "languageRow": "Valoda",
+    "tryFree": "Izmēģināt bez maksas",
+    "subscribe": "Abonēt",
+    "trialEndsOn": "Bezmaksas izmēģinājums beidzas {{date}}",
+    "shareApp": "Kopīgot Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fakts dzēsts",
@@ -1194,7 +1183,7 @@
     "adding": "Pievieno...",
     "generateMoreTopicsFailedTitle": "Tēmu ģenerēšana neizdevās",
     "generateMoreTopicsFailedDescription": "Jaunas tēmas nevarēja ģenerēt. Lūdzu, mēģini vēlreiz.",
-    "starterPlan": "Mera News Pamata",
+    "starterPlan": "Bezmaksas",
     "individualPlan": "Mera News Individuālais",
     "professionalPlan": "Mera News Profesionālais",
     "retryTopicGeneration": "Mēģināt vēlreiz"
@@ -3516,6 +3505,37 @@
   },
   "sheets": {
     "addAnother": "Pievienot vēl vienu",
-    "following": "Seko: {{story}}"
+    "following": "Seko: {{story}}",
+    "somethingElse": "Kas vēl?"
+  },
+  "meraAiLock": {
+    "cap0": "Tu stāsti Mera par sevi",
+    "cap1": "Mera glabā to tavā tālrunī",
+    "cap2": "Mera atrod tēmas, kuras sekot",
+    "cap3": "Pat tās, kuras vēl neseko",
+    "cap4": "Mera meklē ziņas, izmantojot visu šo",
+    "cap5": "Mera paturē tikai to, kas svarīgi",
+    "cap6": "Mera piešķir katram rakstam prioritāti",
+    "cap7": "Mera raksta, kāpēc tas tev ir svarīgi",
+    "cap8": "Tu lasi to, kas tevi ietekmē visvairāk",
+    "cap9": "Tu esi visu lasījis par to, kas tevi ietekmē",
+    "cap10": "Ar Mera vari runāt jebkurā laikā",
+    "cap11": "Lietotni vari iestatīt, vienkārši runājot ar Mera",
+    "cap12": "Vari lūgt Mera izskaidrot jebko, ko lasi",
+    "cap13": "Vari runāt ar Mera, lai sekotu stāstiem",
+    "cap14": "Vari runāt ar Mera, lai pārvaldītu profilu",
+    "cap15": "Vienkārši runā ar Mera",
+    "capEncrypt": "Mera AI izmanto šifrēšanu bez piekļuves nevienam",
+    "tryFree": "Izmēģini Mera AI bez maksas 30 dienas",
+    "enable": "Iespējot Mera AI",
+    "noPayment": "Nav maksājuma datu. Automātiski atgriezīsies bezmaksas plānā.",
+    "profileKept": "Ja esi iestatījis profilu, tas joprojām ir tavā tālrunī."
+  },
+  "trial": {
+    "used": "Šim kontam vai tālrunim bezmaksas izmēģinājums jau ir bijis.",
+    "offline": "Nav savienojuma. Mēģini vēlreiz, kad atkal esi tiešsaistē.",
+    "failed": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
+    "endingTitle": "Tavs bezmaksas izmēģinājums drīz beidzas",
+    "endingBody": "Tavs bezmaksas izmēģinājums beidzas {{date}}"
   }
 }

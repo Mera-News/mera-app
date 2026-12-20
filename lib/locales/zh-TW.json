@@ -198,7 +198,7 @@
       "heldToday": "梅拉還沒有閱讀這篇，因為已用完今日的閱讀額度。梅拉將於今天 {{time}} 再次閱讀。",
       "heldTomorrow": "梅拉還沒有閱讀這篇，因為已用完今日的閱讀額度。梅拉將於明天 {{time}} 再次閱讀。",
       "upgradeTitle_other": "梅拉尚未閱讀的 {{formatted}} 篇文章",
-      "upgradeBodyStarter_other": "基本版每天的閱讀量只有個人版的{{count}}分之一。",
+      "upgradeBodyStarter_other": "免費方案每天能讀的內容，比個人版少 {{count}} 倍。",
       "upgradeBodyIndividual_other": "專業版每天的閱讀量是個人版的 {{count}} 倍。"
     },
     "show": {
@@ -398,20 +398,7 @@
       },
       "moments": {
         "firstFollow": "太棒了，你追蹤了第一則報導！",
-        "firstFact": "太棒了，你已新增第一項事實！",
-        "secondFollow": "太棒了，你追蹤了第二則報導！",
-        "secondFact": "太棒了，你新增了第二項事實！"
-      },
-      "factsIntro": {
-        "line": "想找到你還沒在找、但影響很大的新聞，我們先新增一些關於你的事實吧。",
-        "continue": "繼續"
-      },
-      "recap": {
-        "line": "太棒了！你已追蹤{{stories}}，也新增了{{facts}}。想新增更多事實或追蹤更多報導，可在 App 內任何地方點按梅拉按鈕。現在，讓我們把你的體驗變得更貼近你。",
-        "stories_one": "{{count}} story",
-        "stories_other": "{{count}} 則報導",
-        "facts_other": "{{count}} 項事實",
-        "continue": "繼續"
+        "secondFollow": "太棒了，你追蹤了第二則報導！"
       },
       "topics": {
         "line": "梅拉會為你追蹤這些主題",
@@ -695,7 +682,7 @@
     "adding": "新增中...",
     "generateMoreTopicsFailedTitle": "主題產生失敗",
     "generateMoreTopicsFailedDescription": "無法產生新主題，請再試一次。",
-    "starterPlan": "梅拉新聞 基本版",
+    "starterPlan": "免費",
     "individualPlan": "梅拉新聞 個人版",
     "professionalPlan": "梅拉新聞 專業版",
     "retryTopicGeneration": "重試"
@@ -987,13 +974,13 @@
     "expiresOn": "到期日",
     "lifetime": "終身",
     "managePlan": "管理方案",
-    "planStarter": "梅拉新聞 基本版",
+    "planStarter": "免費",
     "planIndividual": "梅拉新聞 個人版",
     "planProfessional": "梅拉新聞 專業版",
     "planPromo": "促銷版",
     "renewsOn": "續訂日",
     "viewPlans": "查看方案",
-    "freePlan": "梅拉新聞 基本版",
+    "freePlan": "免費",
     "active": "生效中",
     "activatedBody": "您的個人化動態、儀表板、已追蹤的報導和聊天已準備就緒。",
     "activatedTitle": "{{plan}} 已啟用",
@@ -1187,7 +1174,8 @@
     "regenerateLoading": "正在網路上搜尋新選項",
     "regenerateDone": "已根據網路搜尋更新選項",
     "trendingNow": "目前熱門",
-    "followStoryA11y": "追蹤{{story}}"
+    "followStoryA11y": "追蹤{{story}}",
+    "followAnotherAngle": "追蹤另一個角度"
   },
   "notificationCenter": {
     "empty": "你已經看完所有內容",
@@ -1224,7 +1212,11 @@
   "settings": {
     "groupHelp": "說明",
     "groupAccount": "帳號",
-    "languageRow": "語言"
+    "languageRow": "語言",
+    "tryFree": "免費試用",
+    "subscribe": "訂閱",
+    "trialEndsOn": "免費試用將於 {{date}} 結束",
+    "shareApp": "分享梅拉新聞"
   },
   "personaAudit": {
     "title": "個人資料的變更",
@@ -3419,6 +3411,37 @@
   },
   "sheets": {
     "addAnother": "再新增一個",
-    "following": "正在追蹤{{story}}"
+    "following": "正在追蹤{{story}}",
+    "somethingElse": "還有其他的嗎?"
+  },
+  "meraAiLock": {
+    "cap0": "你向梅拉介紹自己",
+    "cap1": "梅拉把資料存在你的手機上",
+    "cap2": "梅拉為你找出值得追蹤的主題",
+    "cap3": "包括你還沒關注的主題",
+    "cap4": "梅拉運用這些資料抓取新聞",
+    "cap5": "梅拉只留下相關的內容",
+    "cap6": "梅拉為每篇文章排定優先順序",
+    "cap7": "梅拉說明這對你為什麼重要",
+    "cap8": "你先讀對自己影響最大的內容",
+    "cap9": "你已看完所有對你影響最大的內容",
+    "cap10": "你隨時都能跟梅拉聊天",
+    "cap11": "只要跟梅拉說話，就能設定應用程式",
+    "cap12": "你可以請梅拉解釋任何讀到的內容",
+    "cap13": "你可以跟梅拉說話來追蹤新聞",
+    "cap14": "你可以跟梅拉說話來管理個人資料",
+    "cap15": "直接跟梅拉說話就好",
+    "capEncrypt": "梅拉 AI 採用端對端加密，任何人都無法存取",
+    "tryFree": "免費試用梅拉 AI 30 天",
+    "enable": "啟用梅拉 AI",
+    "noPayment": "不需要付款資訊。期限到了會自動回到免費方案。",
+    "profileKept": "如果你已設定個人資料，資料仍保存在你的手機上。"
+  },
+  "trial": {
+    "used": "此帳號或手機已使用過免費試用。",
+    "offline": "無法連線。請在恢復連線後再試一次。",
+    "failed": "發生錯誤，請再試一次。",
+    "endingTitle": "你的免費試用即將結束",
+    "endingBody": "你的免費試用將於 {{date}} 結束"
   }
 }

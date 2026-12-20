@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} je aktivní",
     "activatedBody": "Váš personalizovaný přehled, panel, sledované příběhy a chat jsou připraveny.",
     "planPromo": "Promo",
-    "planStarter": "Mera News Základní",
+    "planStarter": "Zdarma",
     "planIndividual": "Mera News Individuální",
     "planProfessional": "Mera News Profesionální",
     "renewsOn": "Obnoví se",
@@ -85,7 +85,7 @@
     "perMonth": "/měsíc",
     "lifetime": "Doživotní",
     "customerCenter": "Spravovat / zrušit předplatné",
-    "freePlan": "Mera News Základní",
+    "freePlan": "Zdarma",
     "active": "Aktivní",
     "planPending": "{{plan}} · aktivuje se",
     "analysedForYou": "Přečetla Mera",
@@ -253,10 +253,10 @@
       "upgradeTitle_few": "{{formatted}} články, které Mera nečetla",
       "upgradeTitle_many": "{{formatted}} článku, které Mera nečetla",
       "upgradeTitle_other": "{{formatted}} článků, které Mera nečetla",
-      "upgradeBodyStarter_one": "Základní čte každý den {{count}}krát méně než Individuální.",
-      "upgradeBodyStarter_few": "Základní čte každý den {{count}}krát méně než Individuální.",
-      "upgradeBodyStarter_many": "Základní čte každý den {{count}}krát méně než Individuální.",
-      "upgradeBodyStarter_other": "Základní čte každý den {{count}}krát méně než Individuální.",
+      "upgradeBodyStarter_one": "Zdarma čte {{count}}krát méně než Individuální každý den.",
+      "upgradeBodyStarter_few": "Zdarma čte {{count}}krát méně než Individuální každý den.",
+      "upgradeBodyStarter_many": "Zdarma čte {{count}}krát méně než Individuální každý den.",
+      "upgradeBodyStarter_other": "Zdarma čte {{count}}krát méně než Individuální každý den.",
       "upgradeBodyIndividual_one": "Professional čte každý den {{count}}krát více.",
       "upgradeBodyIndividual_few": "Professional čte každý den {{count}}krát více.",
       "upgradeBodyIndividual_many": "Professional čte každý den {{count}}krát více.",
@@ -721,7 +721,8 @@
     "regenerateLoading": "Hledám na webu nové možnosti",
     "regenerateDone": "Možnosti aktualizovány z webu",
     "trendingNow": "Právě populární",
-    "followStoryA11y": "Sledovat {{story}}"
+    "followStoryA11y": "Sledovat {{story}}",
+    "followAnotherAngle": "Sledovat jiný úhel pohledu"
   },
   "notificationCenter": {
     "empty": "Máte vyřízeno",
@@ -829,25 +830,7 @@
       },
       "moments": {
         "firstFollow": "Skvělé, sledujete svůj první příběh!",
-        "firstFact": "Skvělé, přidali jste svůj první fakt!",
-        "secondFollow": "Skvělé, sledujete svůj druhý příběh!",
-        "secondFact": "Skvělé, přidali jste svůj druhý fakt!"
-      },
-      "factsIntro": {
-        "line": "Abychom našli důležité zprávy, které zatím nehledáte, přidejte pár faktů o sobě.",
-        "continue": "Pokračovat"
-      },
-      "recap": {
-        "line": "Skvělé! Sledujete {{stories}} a přidali jste {{facts}}. Chcete-li přidat další fakta nebo sledovat další příběhy, klepněte kdekoli v aplikaci na tlačítko Mera. Teď si svůj zážitek ještě více přizpůsobíme.",
-        "stories_one": "{{count}} příběh",
-        "stories_few": "{{count}} příběhy",
-        "stories_many": "{{count}} příběhů",
-        "stories_other": "{{count}} příběhu",
-        "facts_one": "{{count}} fakt",
-        "facts_few": "{{count}} fakta",
-        "facts_many": "{{count}} faktů",
-        "facts_other": "{{count}} faktu",
-        "continue": "Pokračovat"
+        "secondFollow": "Skvělé, sledujete svůj druhý příběh!"
       },
       "topics": {
         "line": "Mera pro vás bude sledovat tato témata",
@@ -1215,7 +1198,11 @@
   "settings": {
     "groupHelp": "Nápověda",
     "groupAccount": "Účet",
-    "languageRow": "Jazyk"
+    "languageRow": "Jazyk",
+    "tryFree": "Vyzkoušet zdarma",
+    "subscribe": "Předplatit",
+    "trialEndsOn": "Bezplatná zkušební verze končí {{date}}",
+    "shareApp": "Sdílet Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fakt smazán",
@@ -1232,7 +1219,7 @@
     "adding": "Přidávání...",
     "generateMoreTopicsFailedTitle": "Generování témat se nezdařilo",
     "generateMoreTopicsFailedDescription": "Nepodařilo se vygenerovat nová témata. Zkuste to prosím znovu.",
-    "starterPlan": "Mera News Základní",
+    "starterPlan": "Zdarma",
     "individualPlan": "Mera News Individuální",
     "professionalPlan": "Mera News Profesionální",
     "retryTopicGeneration": "Zkusit znovu"
@@ -3590,6 +3577,37 @@
   },
   "sheets": {
     "addAnother": "Přidat další",
-    "following": "Sledujete {{story}}"
+    "following": "Sledujete {{story}}",
+    "somethingElse": "Něco jiného?"
+  },
+  "meraAiLock": {
+    "cap0": "Řekneš Mera něco o sobě",
+    "cap1": "Mera to uchovává v telefonu",
+    "cap2": "Mera pro tebe najde témata ke sledování",
+    "cap3": "I ta, která zatím nesleduješ",
+    "cap4": "Mera načítá zprávy podle všeho z toho",
+    "cap5": "Mera ponechá jen to, co je důležité",
+    "cap6": "Mera každému článku přidělí prioritu",
+    "cap7": "Mera napíše, proč je to pro tebe důležité",
+    "cap8": "Čteš to, co tě nejvíc ovlivňuje",
+    "cap9": "Máš přehled o všem, co tě ovlivňuje",
+    "cap10": "S Mera můžeš kdykoli mluvit",
+    "cap11": "Aplikaci můžeš nastavit jen rozhovorem s Mera",
+    "cap12": "Můžeš Mera požádat, aby vysvětlila cokoli, co čteš",
+    "cap13": "Můžeš s Mera mluvit o tom, co sledovat",
+    "cap14": "Můžeš s Mera mluvit o správě svého profilu",
+    "cap15": "Stačí si s Mera popovídat",
+    "capEncrypt": "Mera AI používá end-to-end šifrování bez přístupu",
+    "tryFree": "Vyzkoušet Mera AI zdarma na 30 dní",
+    "enable": "Zapnout Mera AI",
+    "noPayment": "Žádné platební údaje. Automaticky se vrátí na plán Zdarma.",
+    "profileKept": "Pokud sis nastavil profil, je pořád v telefonu."
+  },
+  "trial": {
+    "used": "Tento účet nebo telefon už bezplatnou zkušební verzi použil.",
+    "offline": "Žádné připojení. Zkus to znovu, až budeš online.",
+    "failed": "Něco se pokazilo. Zkus to znovu.",
+    "endingTitle": "Tvoje bezplatná zkušební verze brzy končí",
+    "endingBody": "Tvoje bezplatná zkušební verze končí {{date}}"
   }
 }

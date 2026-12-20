@@ -199,9 +199,9 @@
       "heldTomorrow": "Mera non ha ancora letto questo perché ha usato la lettura di oggi. Mera legge di nuovo domani alle {{time}}.",
       "upgradeTitle_one": "{{formatted}} articolo che Mera non ha letto",
       "upgradeTitle_other": "{{formatted}} articoli che Mera non ha letto",
-      "upgradeBodyStarter_one": "Base legge ogni giorno {{count}} volta meno di Individuale.",
-      "upgradeBodyStarter_many": "Base legge ogni giorno {{count}} volte meno di Individuale.",
-      "upgradeBodyStarter_other": "Base legge ogni giorno {{count}} volte meno di Individuale.",
+      "upgradeBodyStarter_one": "Gratuito legge {{count}} volta in meno rispetto a Mera News Individuale ogni giorno.",
+      "upgradeBodyStarter_many": "Gratuito legge {{count}} volte in meno rispetto a Mera News Individuale ogni giorno.",
+      "upgradeBodyStarter_other": "Gratuito legge {{count}} volte in meno rispetto a Mera News Individuale ogni giorno.",
       "upgradeBodyIndividual_one": "Professionale legge {{count}} volte di più ogni giorno.",
       "upgradeBodyIndividual_many": "Professionale legge {{count}} volte di più ogni giorno.",
       "upgradeBodyIndividual_other": "Professionale legge {{count}} volte di più ogni giorno."
@@ -415,23 +415,7 @@
       },
       "moments": {
         "firstFollow": "Fantastico, hai seguito la tua prima storia!",
-        "firstFact": "Ottimo, hai aggiunto il tuo primo fatto!",
-        "secondFollow": "Fantastico, hai seguito la tua seconda storia!",
-        "secondFact": "Fantastico, hai aggiunto il tuo secondo fatto!"
-      },
-      "factsIntro": {
-        "line": "Per trovare notizie importanti che non stai ancora cercando, aggiungiamo qualche fatto su di te.",
-        "continue": "Continua"
-      },
-      "recap": {
-        "line": "Fantastico! Hai seguito {{stories}} e aggiunto {{facts}}. Per aggiungere altri fatti o seguire altre storie, tocca il pulsante Mera in qualsiasi punto dell'app. Ora facciamo in modo che la tua esperienza sia ancora più tua.",
-        "stories_one": "{{count}} storia",
-        "stories_other": "{{count}} storie",
-        "facts_one": "{{count}} fatto",
-        "facts_other": "{{count}} fatti",
-        "continue": "Continua",
-        "stories_many": "{{count}} storie",
-        "facts_many": "{{count}} fatti"
+        "secondFollow": "Fantastico, hai seguito la tua seconda storia!"
       },
       "topics": {
         "line": "Mera terrà d'occhio questi argomenti per te",
@@ -717,7 +701,7 @@
     "adding": "Aggiunta in corso...",
     "generateMoreTopicsFailedTitle": "Generazione degli argomenti non riuscita",
     "generateMoreTopicsFailedDescription": "Impossibile generare nuovi argomenti. Riprova.",
-    "starterPlan": "Mera News Base",
+    "starterPlan": "Gratuito",
     "individualPlan": "Mera News Individuale",
     "professionalPlan": "Mera News Professionale",
     "retryTopicGeneration": "Riprova"
@@ -1009,13 +993,13 @@
     "expiresOn": "Scade il",
     "lifetime": "A vita",
     "managePlan": "Gestisci piano",
-    "planStarter": "Mera News Base",
+    "planStarter": "Gratuito",
     "planIndividual": "Mera News Individuale",
     "planProfessional": "Mera News Professionale",
     "planPromo": "Promo",
     "renewsOn": "Si rinnova il",
     "viewPlans": "Vedi i piani",
-    "freePlan": "Mera News Base",
+    "freePlan": "Gratuito",
     "active": "Attivo",
     "activatedBody": "Il tuo feed personalizzato, dashboard, storie seguite e chat sono pronti.",
     "activatedTitle": "{{plan}} è attivo",
@@ -1211,7 +1195,8 @@
     "regenerateLoading": "Cerco nuove opzioni sul web",
     "regenerateDone": "Opzioni aggiornate dal web",
     "trendingNow": "Di tendenza ora",
-    "followStoryA11y": "Segui {{story}}"
+    "followStoryA11y": "Segui {{story}}",
+    "followAnotherAngle": "Segui un'altra prospettiva"
   },
   "notificationCenter": {
     "empty": "Sei aggiornato",
@@ -1248,7 +1233,11 @@
   "settings": {
     "groupHelp": "Aiuto",
     "groupAccount": "Account",
-    "languageRow": "Lingua"
+    "languageRow": "Lingua",
+    "tryFree": "Prova gratis",
+    "subscribe": "Abbonati",
+    "trialEndsOn": "La prova gratuita termina il {{date}}",
+    "shareApp": "Condividi Mera News"
   },
   "personaAudit": {
     "title": "Modifiche al tuo profilo",
@@ -3453,6 +3442,37 @@
   },
   "sheets": {
     "addAnother": "Aggiungi un altro",
-    "following": "Stai seguendo {{story}}"
+    "following": "Stai seguendo {{story}}",
+    "somethingElse": "Qualcos'altro?"
+  },
+  "meraAiLock": {
+    "cap0": "Racconti a Mera di te",
+    "cap1": "Mera lo conserva sul tuo telefono",
+    "cap2": "Mera trova per te gli argomenti da seguire",
+    "cap3": "Anche quelli che non segui ancora",
+    "cap4": "Mera cerca le notizie usando tutto questo",
+    "cap5": "Mera tiene solo ciò che è rilevante",
+    "cap6": "Mera assegna una priorità a ogni articolo",
+    "cap7": "Mera spiega perché ti riguarda",
+    "cap8": "Leggi ciò che ti tocca di più",
+    "cap9": "Sei aggiornato su tutto ciò che ti riguarda",
+    "cap10": "Puoi parlare con Mera in qualsiasi momento",
+    "cap11": "Puoi configurare l'app solo parlando con Mera",
+    "cap12": "Puoi chiedere a Mera di spiegarti qualsiasi cosa leggi",
+    "cap13": "Puoi parlare con Mera per seguire le notizie",
+    "cap14": "Puoi parlare con Mera per gestire il tuo profilo",
+    "cap15": "Parla semplicemente con Mera",
+    "capEncrypt": "Mera AI usa la crittografia end-to-end a zero accesso",
+    "tryFree": "Prova Mera AI gratis per 30 giorni",
+    "enable": "Attiva Mera AI",
+    "noPayment": "Nessun dato di pagamento. Torna da solo al piano Gratuito.",
+    "profileKept": "Se hai creato un profilo, è ancora sul tuo telefono."
+  },
+  "trial": {
+    "used": "Questo account o telefono ha già usato la prova gratuita.",
+    "offline": "Nessuna connessione. Riprova quando torni online.",
+    "failed": "Qualcosa è andato storto. Riprova.",
+    "endingTitle": "La tua prova gratuita sta per finire",
+    "endingBody": "La tua prova gratuita termina il {{date}}"
   }
 }

@@ -23,6 +23,7 @@ export type DeviceAttestErrorCode =
 interface NativeMeraDeviceAttest {
   isSupported(): Promise<boolean>;
   // iOS only
+  deviceCheckToken?(): Promise<string | null>;
   generateKey?(): Promise<string>;
   attestKey?(keyId: string, challengeBase64: string): Promise<string>;
   generateAssertion?(keyId: string, clientDataHashBase64: string): Promise<string>;
@@ -123,6 +124,18 @@ export async function isSupported(): Promise<boolean> {
     return await native.isSupported();
   } catch {
     return false;
+  }
+}
+
+/** iOS: the DeviceCheck token the server reads the trial's device bit with, or null when the phone
+ *  cannot make one (simulator, an old binary without the function, Android). Never rejects. */
+export async function deviceCheckToken(): Promise<string | null> {
+  const native = resolveNative();
+  if (!native?.deviceCheckToken) return null;
+  try {
+    return (await native.deviceCheckToken()) ?? null;
+  } catch {
+    return null;
   }
 }
 

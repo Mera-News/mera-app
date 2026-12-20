@@ -1,7 +1,8 @@
 // An onboarding step shown in a tall sheet. The step registers its Continue (flow/continue.ts) once its
 // pick is saved, exactly as on the onboarding page; here that registration becomes the footer: "Add
 // another" gives a fresh step (the saved pick stays) and "Done" runs the step's own action, which ends
-// in its onDone, which closes the sheet. So the sheet's buttons follow the step's own gating.
+// in its onDone, which closes the sheet. So the sheet's buttons follow the step's own gating. A step that
+// registers `onCancel` (the follow sheets) gets "Cancel" with a back chevron there instead: one step back.
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -30,6 +31,9 @@ export default function StepSheet({
     const ready = !!action?.enabled;
     const footer = ready ? (
         <>
+            {action.onCancel ? (
+                <SheetButton kind="ghost" icon="back" label={t('common.cancel')} onPress={() => action.onCancel?.()} testID={`${testID}-cancel`} />
+            ) : (
             <SheetButton
                 kind="ghost"
                 label={t('sheets.addAnother')}
@@ -39,6 +43,7 @@ export default function StepSheet({
                 }}
                 testID={`${testID}-add-another`}
             />
+            )}
             <SheetButton kind="fill" label={t('common.done')} onPress={() => action?.onPress()} testID={`${testID}-done`} />
         </>
     ) : null;

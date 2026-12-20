@@ -1,11 +1,12 @@
 // The read hold's ONE upgrade button, the same on every surface that shows it
 // (the Feed counts card's level 1, the not-read tail's block): "Try Individual
-// free for 14 days" when the store says this
-// reader can have the trial, else "See plans". Either opens Manage plan, the
+// free for 30 days" when the server says this reader can have the trial
+// (`trialOffer` in the subscription store), else "See plans". Either opens Manage plan, the
 // only page that presents the paywall (owner): it also holds Redeem a code.
 //
 // It renders only while the hold is on and the reader is not on Professional
-// (`useUpgradeFrom`). On this phone is never held, so it never shows there.
+// (`useUpgradeFrom`), and never while Mera AI is off (the locked screen owns that
+// button). On this phone is never held, so it never shows there.
 // Nothing shows before the hold (owner): no near-limit nudge.
 
 import { Pressable } from '@/components/ui/pressable';
@@ -13,7 +14,7 @@ import { Text } from '@/components/ui/text';
 import { router } from 'expo-router';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { tierMultiplier } from '@/lib/subscription/plan-rise';
-import { useTrialOffer } from '@/lib/subscription/trial-offer';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,9 +28,11 @@ import { useReadHeld } from '@/components/custom/cards/use-read-held';
  *  RevenueCat's (the server meters the reading). */
 export function useUpgradeFrom(): 'starter' | 'individual' | null {
     const { held } = useReadHeld();
+    // The locked screen owns the upgrade while Mera AI is off.
+    const meraAi = useMeraAi();
     const tier = useSubscriptionStore((s) => s.serverTier ?? s.tier);
     const awaitingServer = useSubscriptionStore((s) => tierMultiplier(s.tier) > tierMultiplier(s.serverTier));
-    if (!held || awaitingServer || tier === 'professional') return null;
+    if (!held || meraAi === 'off' || awaitingServer || tier === 'professional') return null;
     return tier === 'individual' ? 'individual' : 'starter';
 }
 
@@ -38,7 +41,7 @@ interface Props {
     readonly align?: 'start' | 'center';
 }
 
-/** Gated here, so the store is asked about the trial only once a hold is on. */
+/** Gated here: nothing renders until a hold is on and Mera AI is not off. */
 const ReadHoldUpgradeButton: React.FC<Props> = (props) => {
     const from = useUpgradeFrom();
     return from ? <UpgradeButton {...props} from={from} /> : null;
@@ -47,11 +50,11 @@ const ReadHoldUpgradeButton: React.FC<Props> = (props) => {
 const UpgradeButton: React.FC<Props & { from: 'starter' | 'individual' }> = ({ testID, align = 'start', from }) => {
     const { t } = useTranslation();
     const colors = useColors();
-    const trial = useTrialOffer();
-    // A reader already on Individual is past its trial, whatever the store cache says.
+    const trial = useSubscriptionStore((s) => s.trialOffer);
+    // A reader already on Individual is past its trial, whatever the offer says.
     const label =
-        trial && from === 'starter'
-            ? t('feed.readHold.tryIndividual', { count: trial.trialDays })
+        trial?.eligible && from === 'starter'
+            ? t('feed.readHold.tryIndividual', { count: trial.days })
             : t('feedStatus.seePlans');
     return (
         <Pressable

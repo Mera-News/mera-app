@@ -28,6 +28,8 @@ interface NewsPageProps {
   moment?: string;
   /** A fact page: whether the preview shows cards or its settled empty line (not the loader). */
   onShownChange?: (shown: boolean) => void;
+  /** Inside a sheet's own scroller (the Follow a story sheet): no scroller, flex or Continue clearance of its own. */
+  embedded?: boolean;
   testID: string;
 }
 
@@ -35,7 +37,7 @@ interface NewsPageProps {
  *  transition, off in Lite and under Reduce Motion (nothing moves there). */
 const CARD_TRANSITION = LinearTransition.duration(150);
 
-export default function NewsPage({ kind, group, moment, onShownChange, testID }: NewsPageProps) {
+export default function NewsPage({ kind, group, moment, onShownChange, embedded, testID }: NewsPageProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -59,7 +61,7 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
   const loader = (
     // A story or fact page's news comes from the feed's own reading: the moving mark says it is on its way.
     <View
-      style={[styles.center, factId ? styles.inList : null]}
+      style={[styles.center, factId ? styles.inList : null, embedded && styles.centerEmbedded]}
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={stageLabel}
@@ -74,7 +76,7 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
   );
   // Came back with nothing: under the pick, one line saying Mera keeps at it (owner).
   const watchingLine = (
-    <View style={[styles.center, factId ? styles.inList : null]}>
+    <View style={[styles.center, factId ? styles.inList : null, embedded && styles.centerEmbedded]}>
       <Text style={[styles.watching, { color: colors.ink2 }]} testID="onboarding-news-watching">
         {t(
           kind === 'follow'
@@ -97,8 +99,8 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
   }, [factShown, onShownChange]);
 
   return (
-    <View style={styles.root} testID={testID}>
-      <View style={styles.header}>
+    <View style={embedded ? null : styles.root} testID={testID}>
+      <View style={[styles.header, embedded && styles.sidesEmbedded]}>
         {moment ? (
           <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text>
         ) : null}
@@ -139,6 +141,11 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
         loader
       ) : watching ? (
         watchingLine
+      ) : embedded ? (
+        <View testID="onboarding-news-scroll" style={[styles.list, styles.sidesEmbedded]}>
+          {cards.map((card) => (card.kind === 'row' ? <CompactNewsCard key={cardKey(card)} card={card} tappable={false} /> : null))}
+          {cards.length > 0 && status !== 'loading' ? more : null}
+        </View>
       ) : (
         <ScrollView
           testID="onboarding-news-scroll"
@@ -185,4 +192,7 @@ const styles = StyleSheet.create({
   inList: { paddingBottom: 0 },
   more: { fontSize: 14, lineHeight: 20, textAlign: 'center', paddingTop: 20 },
   list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
+  // The sheet's body already has its sides.
+  sidesEmbedded: { paddingHorizontal: 0 },
+  centerEmbedded: { flex: 0, paddingVertical: 32, paddingBottom: 32 },
 });

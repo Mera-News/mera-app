@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { hapticMedium } from '@/lib/haptics';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { useAiAccess } from '@/lib/stores/subscription-store';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useUserStore } from '@/lib/stores/user-store';
 import type { ChapterId } from '@/lib/tutorials/types';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
@@ -47,8 +48,7 @@ interface AskMeraButtonProps {
  * A dead button is the worst of the three options, hence the local-identity
  * check: absent user id ⇒ no affordance.
  *
- * Also hidden on the free tier, where the chat host renders nothing and the
- * morph would target an unmounted popover.
+ * Also hidden on Free (Mera AI off): the chat does not open there.
  *
  * ⚠️ CLOSES WITH `dismissAll()`, NOT the tutorial's own `onClose`. The
  * tutorials group is TWO stacked routes now (`/tutorials` menu, then
@@ -70,6 +70,7 @@ const AskMeraButton: React.FC<AskMeraButtonProps> = ({
     const t = useTutorialCopy();
     const anchorRef = useRef<React.ComponentRef<typeof View>>(null);
     const aiAccess = useAiAccess();
+    const meraAi = useMeraAi();
     // Local identity, not `authClient.useSession()` — same rule as the rest of
     // the app: the persisted id is what survives a /get-session that cannot be
     // reached, and a signed-in reader must not lose Ask Mera to a flaky network.
@@ -106,7 +107,8 @@ const AskMeraButton: React.FC<AskMeraButtonProps> = ({
         // next tap measures fine.
     }, [chapterId, slideId, prefill]);
 
-    if (!userId || aiAccess === 'locked') return null;
+    // Free (Mera AI off) has no chat to open; dismissAll() would also pop the page a blocked entry routes to.
+    if (!userId || aiAccess === 'locked' || meraAi === 'off') return null;
 
     return (
         <View ref={anchorRef} style={styles.anchor}>

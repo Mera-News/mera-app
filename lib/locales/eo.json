@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} estas aktiva",
     "activatedBody": "Via persona fluo, panelo, sekvataj rakontoj kaj babilo estas pretaj.",
     "planPromo": "Promocio",
-    "planStarter": "Mera News Komencanto",
+    "planStarter": "Senpaga",
     "planIndividual": "Mera News Individua",
     "planProfessional": "Mera News Profesia",
     "renewsOn": "Renoviĝos la",
@@ -85,7 +85,7 @@
     "perMonth": "/monato",
     "lifetime": "Por la vivo",
     "customerCenter": "Administri / nuligi abonon",
-    "freePlan": "Mera News Komencanto",
+    "freePlan": "Senpaga",
     "active": "Aktiva",
     "planPending": "{{plan}} · aktiviĝas",
     "analysedForYou": "Legita de Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera ne legis ĉi tion, ĉar la hodiaŭa legado jam estas uzita. Mera legos denove morgaŭ je {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikolo, kiun Mera ne legis",
       "upgradeTitle_other": "{{formatted}} artikoloj, kiujn Mera ne legis",
-      "upgradeBodyStarter_one": "Komencanto legas {{count}} fojon malpli ol Individua ĉiutage.",
-      "upgradeBodyStarter_other": "Komencanto legas {{count}} fojojn malpli ol Individua ĉiutage.",
+      "upgradeBodyStarter_one": "Senpaga legas {{count}} fojon malpli ol Individua ĉiutage.",
+      "upgradeBodyStarter_other": "Senpaga legas {{count}} fojojn malpli ol Individua ĉiutage.",
       "upgradeBodyIndividual_one": "Profesia legas {{count}} fojon pli ĉiutage.",
       "upgradeBodyIndividual_other": "Profesia legas {{count}} fojojn pli ĉiutage."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Serĉante novajn elektojn en la reto",
     "regenerateDone": "Elektoj ĝisdatigitaj el la reto",
     "trendingNow": "Nun tendencas",
-    "followStoryA11y": "Sekvi {{story}}"
+    "followStoryA11y": "Sekvi {{story}}",
+    "followAnotherAngle": "Sekvu alian vidpunkton"
   },
   "notificationCenter": {
     "empty": "Vi estas ĝisdate",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Mirinde, vi sekvis vian unuan rakonton!",
-        "firstFact": "Mirinde, vi aldonis vian unuan fakton!",
-        "secondFollow": "Mirinde, vi sekvis vian duan rakonton!",
-        "secondFact": "Mirinde, vi aldonis vian duan fakton!"
-      },
-      "factsIntro": {
-        "line": "Por trovi gravajn novaĵojn, kiujn vi ankoraŭ ne serĉas, ni aldonu kelkajn faktojn pri vi.",
-        "continue": "Daŭrigi"
-      },
-      "recap": {
-        "line": "Mirinde! Vi sekvis {{stories}} kaj aldonis {{facts}}. Por aldoni pliajn faktojn aŭ sekvi pliajn rakontojn, tuŝu la butonon Mera ie ajn en la aplikaĵo. Nun ni faru vian sperton eĉ pli persona.",
-        "stories_one": "{{count}} rakonto",
-        "stories_other": "{{count}} rakontoj",
-        "facts_one": "{{count}} fakto",
-        "facts_other": "{{count}} faktoj",
-        "continue": "Daŭrigi"
+        "secondFollow": "Mirinde, vi sekvis vian duan rakonton!"
       },
       "topics": {
         "line": "Mera spuros ĉi tiujn por vi",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Helpo",
     "groupAccount": "Konto",
-    "languageRow": "Lingvo"
+    "languageRow": "Lingvo",
+    "tryFree": "Provu senpage",
+    "subscribe": "Abonu",
+    "trialEndsOn": "Senpaga provperiodo finiĝas la {{date}}",
+    "shareApp": "Dividu Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fakto forigita",
@@ -1156,7 +1147,7 @@
     "adding": "Aldonado...",
     "generateMoreTopicsFailedTitle": "Generado de temoj malsukcesis",
     "generateMoreTopicsFailedDescription": "Ne eblis krei novajn temojn. Bonvolu provi denove.",
-    "starterPlan": "Mera News Komencanto",
+    "starterPlan": "Senpaga",
     "individualPlan": "Mera News Individua",
     "professionalPlan": "Mera News Profesia",
     "retryTopicGeneration": "Reprovu"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Aldoni alian",
-    "following": "Sekvante {{story}}"
+    "following": "Sekvante {{story}}",
+    "somethingElse": "Io alia?"
+  },
+  "meraAiLock": {
+    "cap0": "Vi rakontas al Mera pri vi mem",
+    "cap1": "Mera konservas ĝin en via telefono",
+    "cap2": "Mera trovas temojn por spuri por vi",
+    "cap3": "Eĉ tiujn, kiujn vi ankoraŭ ne sekvas",
+    "cap4": "Mera serĉas novaĵojn uzante ĉion ĉi",
+    "cap5": "Mera konservas nur tion, kio gravas",
+    "cap6": "Mera donas al ĉiu artikolo prioritaton",
+    "cap7": "Mera skribas, kial ĝi gravas por vi",
+    "cap8": "Vi legas tion, kio plej influas vin",
+    "cap9": "Vi estas ĝisdata pri tio, kio influas vin",
+    "cap10": "Vi povas paroli kun Mera iam ajn",
+    "cap11": "Vi povas agordi la aplikaĵon nur parolante kun Mera",
+    "cap12": "Vi povas peti de Mera klarigi ion ajn, kion vi legas",
+    "cap13": "Vi povas paroli kun Mera por sekvi rakontojn",
+    "cap14": "Vi povas paroli kun Mera por administri vian profilon",
+    "cap15": "Nur parolu kun Mera",
+    "capEncrypt": "Mera AI uzas tutvojan, nul-aliran ĉifradon",
+    "tryFree": "Provu Mera AI senpage dum 30 tagoj",
+    "enable": "Ŝaltu Mera AI",
+    "noPayment": "Neniu pagodetalo. Ĝi revenas al Senpaga aŭtomate.",
+    "profileKept": "Se vi agordis profilon, ĝi ankoraŭ estas en via telefono."
+  },
+  "trial": {
+    "used": "Ĉi tiu konto aŭ telefono jam havis senpagan provperiodon.",
+    "offline": "Neniu konekto. Provu denove kiam vi estos reen en la reto.",
+    "failed": "Io misfunkciis. Provu denove.",
+    "endingTitle": "Via senpaga provperiodo baldaŭ finiĝas",
+    "endingBody": "Via senpaga provperiodo finiĝas la {{date}}"
   }
 }

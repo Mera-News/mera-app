@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} està activat",
     "activatedBody": "El teu feed personalitzat, el tauler, les històries que segueixes i el xat ja estan a punt.",
     "planPromo": "Promoció",
-    "planStarter": "Mera News Bàsic",
+    "planStarter": "Gratuït",
     "planIndividual": "Mera News Individual",
     "planProfessional": "Mera News Professional",
     "renewsOn": "Es renova el",
@@ -85,7 +85,7 @@
     "perMonth": "/mes",
     "lifetime": "De per vida",
     "customerCenter": "Gestiona / cancel·la la subscripció",
-    "freePlan": "Mera News Bàsic",
+    "freePlan": "Gratuït",
     "active": "Activa",
     "planPending": "{{plan}} · activant-se",
     "analysedForYou": "Llegit per Mera",
@@ -246,9 +246,9 @@
       "upgradeTitle_one": "{{formatted}} article que Mera no ha llegit",
       "upgradeTitle_many": "{{formatted}} d'articles que Mera no ha llegit",
       "upgradeTitle_other": "{{formatted}} articles que Mera no ha llegit",
-      "upgradeBodyStarter_one": "Bàsic llegeix {{count}} vegades menys que Individual cada dia.",
-      "upgradeBodyStarter_many": "Bàsic llegeix {{count}} de vegades menys que Individual cada dia.",
-      "upgradeBodyStarter_other": "Bàsic llegeix {{count}} vegades menys que Individual cada dia.",
+      "upgradeBodyStarter_one": "Gratuït llegeix {{count}} cop menys que Individual cada dia.",
+      "upgradeBodyStarter_many": "Gratuït llegeix {{count}} vegades menys que Individual cada dia.",
+      "upgradeBodyStarter_other": "Gratuït llegeix {{count}} vegades menys que Individual cada dia.",
       "upgradeBodyIndividual_one": "Professional llegeix {{count}} vegades més cada dia.",
       "upgradeBodyIndividual_many": "Professional llegeix {{count}} de vegades més cada dia.",
       "upgradeBodyIndividual_other": "Professional llegeix {{count}} vegades més cada dia."
@@ -689,7 +689,8 @@
     "regenerateLoading": "Cercant opcions noves a la web",
     "regenerateDone": "Opcions actualitzades des de la web",
     "trendingNow": "Tendència ara",
-    "followStoryA11y": "Segueix {{story}}"
+    "followStoryA11y": "Segueix {{story}}",
+    "followAnotherAngle": "Segueix un altre enfocament"
   },
   "notificationCenter": {
     "empty": "Ja ho tens tot al dia",
@@ -797,23 +798,7 @@
       },
       "moments": {
         "firstFollow": "Fantàstic, has seguit la teva primera notícia!",
-        "firstFact": "Fantàstic, has afegit el teu primer fet!",
-        "secondFollow": "Fantàstic, has seguit la teva segona notícia!",
-        "secondFact": "Fantàstic, has afegit el teu segon fet!"
-      },
-      "factsIntro": {
-        "line": "Per trobar notícies importants que encara no busques, afegim alguns fets sobre tu.",
-        "continue": "Continua"
-      },
-      "recap": {
-        "line": "Fantàstic! Has seguit {{stories}} i has afegit {{facts}}. Per afegir més fets o seguir més notícies, toca el botó de Mera des de qualsevol lloc de l'app. Ara fem que la teva experiència sigui encara més teva.",
-        "stories_one": "{{count}} notícia",
-        "stories_many": "{{count}} de notícies",
-        "stories_other": "{{count}} notícies",
-        "facts_one": "{{count}} fet",
-        "facts_many": "{{count}} de fets",
-        "facts_other": "{{count}} fets",
-        "continue": "Continua"
+        "secondFollow": "Fantàstic, has seguit la teva segona notícia!"
       },
       "topics": {
         "line": "Mera ho seguirà per a tu",
@@ -1177,7 +1162,11 @@
   "settings": {
     "groupHelp": "Ajuda",
     "groupAccount": "Compte",
-    "languageRow": "Idioma"
+    "languageRow": "Idioma",
+    "tryFree": "Prova-ho gratis",
+    "subscribe": "Subscriu-te",
+    "trialEndsOn": "La prova gratuïta acaba el {{date}}",
+    "shareApp": "Comparteix Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fet suprimit",
@@ -1194,7 +1183,7 @@
     "adding": "S'està afegint...",
     "generateMoreTopicsFailedTitle": "No s'han pogut generar temes",
     "generateMoreTopicsFailedDescription": "No s'han pogut generar temes nous. Torna-ho a provar.",
-    "starterPlan": "Mera News Bàsic",
+    "starterPlan": "Gratuït",
     "individualPlan": "Mera News Individual",
     "professionalPlan": "Mera News Professional",
     "retryTopicGeneration": "Torna-ho a provar"
@@ -3516,6 +3505,37 @@
   },
   "sheets": {
     "addAnother": "Afegeix-ne un altre",
-    "following": "Seguint {{story}}"
+    "following": "Seguint {{story}}",
+    "somethingElse": "Alguna altra cosa?"
+  },
+  "meraAiLock": {
+    "cap0": "Li expliques a Mera qui ets",
+    "cap1": "Mera ho guarda al teu telèfon",
+    "cap2": "Mera troba temes per seguir per tu",
+    "cap3": "Fins i tot els que encara no segueixes",
+    "cap4": "Mera busca notícies amb tot això",
+    "cap5": "Mera només guarda el que és rellevant",
+    "cap6": "Mera dona prioritat a cada article",
+    "cap7": "Mera escriu per què t'importa",
+    "cap8": "Llegeixes el que més t'afecta",
+    "cap9": "Ja estàs al dia del que t'afecta",
+    "cap10": "Pots parlar amb Mera en qualsevol moment",
+    "cap11": "Pots configurar l'app només parlant amb Mera",
+    "cap12": "Pots demanar a Mera que expliqui el que llegeixes",
+    "cap13": "Pots parlar amb Mera per seguir notícies",
+    "cap14": "Pots parlar amb Mera per gestionar el perfil",
+    "cap15": "Parla només amb Mera",
+    "capEncrypt": "Mera AI usa xifrat d'extrem a extrem, sense accés",
+    "tryFree": "Prova Mera AI gratis durant 30 dies",
+    "enable": "Activa Mera AI",
+    "noPayment": "Sense dades de pagament. Torna a Gratuït automàticament.",
+    "profileKept": "Si has configurat un perfil, encara és al teu telèfon."
+  },
+  "trial": {
+    "used": "Aquest compte o telèfon ja ha tingut una prova gratuïta.",
+    "offline": "Sense connexió. Torna-ho a provar quan tinguis xarxa.",
+    "failed": "Alguna cosa ha fallat. Torna-ho a provar.",
+    "endingTitle": "La teva prova gratuïta acaba aviat",
+    "endingBody": "La teva prova gratuïta acaba el {{date}}"
   }
 }

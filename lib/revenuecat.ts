@@ -78,8 +78,9 @@ export const STARTER_ENTITLEMENT_IDS = ['mera-news-starter-plan'];
 // Offering identifier (RevenueCat dashboard) whose paywall the app presents.
 // Holds all three tiers (starter + individual + professional) as packages;
 // the paywall splits them via its Tabs component. This is the SDK identifier,
-// not the REST `ofrng…` id (which the client SDK never uses).
-export const OFFERING_SUBSCRIPTION = 'mera-news-subscription';
+// not the REST `ofrng…` id (which the client SDK never uses). Builds from the Free plan release on
+// read `mera-news-free-plan` (the Free plan and trial copy); older builds keep `mera-news-subscription`.
+export const OFFERING_SUBSCRIPTION = 'mera-news-free-plan';
 
 export type SubscriptionTier = 'starter' | 'individual' | 'professional' | null;
 

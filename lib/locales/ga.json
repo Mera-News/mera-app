@@ -77,7 +77,7 @@
     "activatedTitle": "Tá {{plan}} gníomhach",
     "activatedBody": "Tá do fhotha pearsanta, do chlár, do scéalta leanúnacha agus do chomhrá réidh.",
     "planPromo": "Promóisean",
-    "planStarter": "Mera News Bunúsach",
+    "planStarter": "Saor in aisce",
     "planIndividual": "Mera News Aonair",
     "planProfessional": "Mera News Gairmiúil",
     "renewsOn": "Athnuaitear ar",
@@ -85,7 +85,7 @@
     "perMonth": "/mí",
     "lifetime": "Ar feadh an tsaoil",
     "customerCenter": "Bainistigh / cealaigh an síntiús",
-    "freePlan": "Mera News Bunúsach",
+    "freePlan": "Saor in aisce",
     "active": "Gníomhach",
     "planPending": "{{plan}} · á ghníomhachtú",
     "analysedForYou": "Léite ag Mera",
@@ -260,11 +260,11 @@
       "upgradeTitle_few": "{{formatted}} alt nach bhfuil léite ag Mera",
       "upgradeTitle_many": "{{formatted}} alt nach bhfuil léite ag Mera",
       "upgradeTitle_other": "{{formatted}} alt nach bhfuil léite ag Mera",
-      "upgradeBodyStarter_one": "Léann Bunúsach {{count}} uair níos lú ná Aonair gach lá.",
-      "upgradeBodyStarter_two": "Léann Bunúsach {{count}} uair níos lú ná Aonair gach lá.",
-      "upgradeBodyStarter_few": "Léann Bunúsach {{count}} uair níos lú ná Aonair gach lá.",
-      "upgradeBodyStarter_many": "Léann Bunúsach {{count}} uair níos lú ná Aonair gach lá.",
-      "upgradeBodyStarter_other": "Léann Bunúsach {{count}} uair níos lú ná Aonair gach lá.",
+      "upgradeBodyStarter_one": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
+      "upgradeBodyStarter_two": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
+      "upgradeBodyStarter_few": "Léann Saor in aisce {{count}} huaire níos lú ná Aonair gach lá.",
+      "upgradeBodyStarter_many": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
+      "upgradeBodyStarter_other": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
       "upgradeBodyIndividual_one": "Léann Professional {{count}} uair níos mó gach lá.",
       "upgradeBodyIndividual_two": "Léann Professional {{count}} uair níos mó gach lá.",
       "upgradeBodyIndividual_few": "Léann Professional {{count}} uair níos mó gach lá.",
@@ -753,7 +753,8 @@
     "regenerateLoading": "Ag cuardach an ghréasáin le haghaidh roghanna nua",
     "regenerateDone": "Roghanna nuashonraithe ón ngréasán",
     "trendingNow": "Ag tarraingt aird anois",
-    "followStoryA11y": "Lean {{story}}"
+    "followStoryA11y": "Lean {{story}}",
+    "followAnotherAngle": "Lean uillinn eile"
   },
   "notificationCenter": {
     "empty": "Tá gach rud léite agat",
@@ -861,27 +862,7 @@
       },
       "moments": {
         "firstFollow": "Iontach, lean tú do chéad scéal!",
-        "firstFact": "Iontach, chuir tú do chéad fhíric leis!",
-        "secondFollow": "Iontach, lean tú do dara scéal!",
-        "secondFact": "Iontach, chuir tú do dara fhíric leis!"
-      },
-      "factsIntro": {
-        "line": "Chun nuacht thábhachtach a aimsiú nach bhfuil tú ag lorg go fóill, cuirimis roinnt fíricí fútsa leis.",
-        "continue": "Lean ar aghaidh"
-      },
-      "recap": {
-        "line": "Iontach! Lean tú {{stories}} agus chuir tú {{facts}} leis. Chun tuilleadh fíricí a chur leis nó tuilleadh scéalta a leanúint, tapáil cnaipe Mera in aon áit san aip. Anois, déanaimid do thaithí níos pearsanta fós.",
-        "stories_one": "{{count}} scéal",
-        "stories_two": "{{count}} scéal",
-        "stories_few": "{{count}} scéal",
-        "stories_many": "{{count}} scéal",
-        "stories_other": "{{count}} scéalta",
-        "facts_one": "{{count}} fíric",
-        "facts_two": "{{count}} fíric",
-        "facts_few": "{{count}} fíric",
-        "facts_many": "{{count}} fíric",
-        "facts_other": "{{count}} fíricí",
-        "continue": "Lean ar aghaidh"
+        "secondFollow": "Iontach, lean tú do dara scéal!"
       },
       "topics": {
         "line": "Rianóidh Mera iad seo duit",
@@ -1253,7 +1234,11 @@
   "settings": {
     "groupHelp": "Cabhair",
     "groupAccount": "Cuntas",
-    "languageRow": "Teanga"
+    "languageRow": "Teanga",
+    "tryFree": "Bain triail saor",
+    "subscribe": "Liostáil",
+    "trialEndsOn": "Tagann deireadh le do thriail saor ar {{date}}",
+    "shareApp": "Roinn Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fíric scriosta",
@@ -1270,7 +1255,7 @@
     "adding": "Ag cur leis...",
     "generateMoreTopicsFailedTitle": "Theip ar ghiniúint topaicí",
     "generateMoreTopicsFailedDescription": "Níorbh fhéidir topaicí nua a ghiniúint. Bain triail eile as.",
-    "starterPlan": "Mera News Bunúsach",
+    "starterPlan": "Saor in aisce",
     "individualPlan": "Mera News Aonair",
     "professionalPlan": "Mera News Gairmiúil",
     "retryTopicGeneration": "Bain triail eile as"
@@ -3664,6 +3649,37 @@
   },
   "sheets": {
     "addAnother": "Cuir ceann eile leis",
-    "following": "Ag leanúint {{story}}"
+    "following": "Ag leanúint {{story}}",
+    "somethingElse": "Rud eile?"
+  },
+  "meraAiLock": {
+    "cap0": "Insíonn tú do Mera fút féin",
+    "cap1": "Coinníonn Mera ar do fhón é",
+    "cap2": "Aimsíonn Mera ábhair le rianú duit",
+    "cap3": "Fiú iad nach leanann tú fós",
+    "cap4": "Faigheann Mera nuacht ag baint úsáide as gach ceann",
+    "cap5": "Coinníonn Mera an rud atá ábhartha amháin",
+    "cap6": "Tugann Mera tosaíocht do gach alt",
+    "cap7": "Scríobhann Mera cén fáth a bhfuil sé tábhachtach duit",
+    "cap8": "Léann tú an rud is mó a bhaineann leat",
+    "cap9": "Tá tú cothrom le dáta faoin rud a bhaineann leat",
+    "cap10": "Is féidir leat labhairt le Mera am ar bith",
+    "cap11": "Is féidir leat d'aip a shocrú le comhrá le Mera",
+    "cap12": "Is féidir le Mera aon rud a léann tú a mhíniú",
+    "cap13": "Is féidir leat labhairt le Mera chun scéalta a leanúint",
+    "cap14": "Is féidir leat do phróifíl a bhainistiú le Mera",
+    "cap15": "Níl le déanamh ach labhairt le Mera",
+    "capEncrypt": "Mera AI: criptiú ó cheann go ceann, gan rochtain",
+    "tryFree": "Bain triail saor as Mera AI ar feadh 30 lá",
+    "enable": "Cumasaigh Mera AI",
+    "noPayment": "Gan sonraí íocaíochta. Téann sé ar ais go Saor in aisce leis féin.",
+    "profileKept": "Má shocraigh tú próifíl, tá sé fós ar do fhón."
+  },
+  "trial": {
+    "used": "Bhain an cuntas nó an fón seo triail saor amach cheana.",
+    "offline": "Níl nasc ann. Bain triail arís nuair a bheidh tú ar líne.",
+    "failed": "Chuaigh rud éigin mícheart. Bain triail arís.",
+    "endingTitle": "Tagann deireadh le do thriail saor go luath",
+    "endingBody": "Tagann deireadh le do thriail saor ar {{date}}"
   }
 }

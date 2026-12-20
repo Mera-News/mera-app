@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} er aktiv",
     "activatedBody": "Dit personlige feed, dit overblik, de historier du følger og chatten er klar.",
     "planPromo": "Kampagne",
-    "planStarter": "Mera News Basic",
+    "planStarter": "Gratis",
     "planIndividual": "Mera News Individuel",
     "planProfessional": "Mera News Professionel",
     "renewsOn": "Fornyes den",
@@ -85,7 +85,7 @@
     "perMonth": "/måned",
     "lifetime": "Livstid",
     "customerCenter": "Administrér / annullér abonnement",
-    "freePlan": "Mera News Basic",
+    "freePlan": "Gratis",
     "active": "Aktiv",
     "planPending": "{{plan}} · aktiveres",
     "analysedForYou": "Læst af Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera har ikke læst dette, fordi dagens læsning er brugt op. Mera læser igen i morgen kl. {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikel, som Mera ikke har læst",
       "upgradeTitle_other": "{{formatted}} artikler, som Mera ikke har læst",
-      "upgradeBodyStarter_one": "Basic læser {{count}} gang mindre end Individuel hver dag.",
-      "upgradeBodyStarter_other": "Basic læser {{count}} gange mindre end Individuel hver dag.",
+      "upgradeBodyStarter_one": "Gratis læser {{count}} gang mindre end Individuel hver dag.",
+      "upgradeBodyStarter_other": "Gratis læser {{count}} gange mindre end Individuel hver dag.",
       "upgradeBodyIndividual_one": "Professional læser {{count}} gang mere hver dag.",
       "upgradeBodyIndividual_other": "Professional læser {{count}} gange mere hver dag."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Søger på nettet efter nye valgmuligheder",
     "regenerateDone": "Valgmuligheder opdateret fra nettet",
     "trendingNow": "Trender nu",
-    "followStoryA11y": "Følg {{story}}"
+    "followStoryA11y": "Følg {{story}}",
+    "followAnotherAngle": "Følg en anden vinkel"
   },
   "notificationCenter": {
     "empty": "Du er helt ajour",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Fantastisk, du fulgte din første historie!",
-        "firstFact": "Fantastisk, du tilføjede din første oplysning!",
-        "secondFollow": "Fantastisk, du fulgte din anden historie!",
-        "secondFact": "Fantastisk, du tilføjede din anden oplysning!"
-      },
-      "factsIntro": {
-        "line": "For at finde vigtige nyheder, du ikke leder efter endnu, lad os tilføje nogle oplysninger om dig.",
-        "continue": "Fortsæt"
-      },
-      "recap": {
-        "line": "Fantastisk! Du fulgte {{stories}} og tilføjede {{facts}}. Vil du tilføje flere oplysninger eller følge flere historier, tryk på Mera-knappen hvor som helst i appen. Lad os nu gøre oplevelsen endnu mere din.",
-        "stories_one": "{{count}} historie",
-        "stories_other": "{{count}} historier",
-        "facts_one": "{{count}} oplysning",
-        "facts_other": "{{count}} oplysninger",
-        "continue": "Fortsæt"
+        "secondFollow": "Fantastisk, du fulgte din anden historie!"
       },
       "topics": {
         "line": "Mera vil holde øje med disse for dig",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Hjælp",
     "groupAccount": "Konto",
-    "languageRow": "Sprog"
+    "languageRow": "Sprog",
+    "tryFree": "Prøv gratis",
+    "subscribe": "Abonner",
+    "trialEndsOn": "Din gratis prøveperiode slutter den {{date}}",
+    "shareApp": "Del Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Faktum slettet",
@@ -1156,7 +1147,7 @@
     "adding": "Tilføjer...",
     "generateMoreTopicsFailedTitle": "Emnegenerering mislykkedes",
     "generateMoreTopicsFailedDescription": "Kunne ikke generere nye emner. Prøv igen.",
-    "starterPlan": "Mera News Basic",
+    "starterPlan": "Gratis",
     "individualPlan": "Mera News Individuel",
     "professionalPlan": "Mera News Professionel",
     "retryTopicGeneration": "Prøv igen"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Tilføj en mere",
-    "following": "Følger {{story}}"
+    "following": "Følger {{story}}",
+    "somethingElse": "Noget andet?"
+  },
+  "meraAiLock": {
+    "cap0": "Du fortæller Mera om dig selv",
+    "cap1": "Mera gemmer det på din telefon",
+    "cap2": "Mera finder emner, du kan følge",
+    "cap3": "Også dem du ikke følger endnu",
+    "cap4": "Mera henter nyheder ud fra alt det",
+    "cap5": "Mera beholder kun det relevante",
+    "cap6": "Mera giver hver artikel en prioritet",
+    "cap7": "Mera skriver, hvorfor det betyder noget for dig",
+    "cap8": "Du læser det, der påvirker dig mest",
+    "cap9": "Du er helt opdateret på det, der påvirker dig",
+    "cap10": "Du kan tale med Mera når som helst",
+    "cap11": "Du kan indstille appen bare ved at tale med Mera",
+    "cap12": "Du kan bede Mera forklare alt, du læser",
+    "cap13": "Du kan tale med Mera for at følge historier",
+    "cap14": "Du kan tale med Mera for at styre din profil",
+    "cap15": "Bare tal med Mera",
+    "capEncrypt": "Mera AI bruger ende-til-ende-kryptering uden adgang",
+    "tryFree": "Prøv Mera AI gratis i 30 dage",
+    "enable": "Aktivér Mera AI",
+    "noPayment": "Ingen betalingsoplysninger. Går automatisk tilbage til Gratis.",
+    "profileKept": "Hvis du har oprettet en profil, ligger den stadig på din telefon."
+  },
+  "trial": {
+    "used": "Denne konto eller telefon har allerede haft en gratis prøveperiode.",
+    "offline": "Ingen forbindelse. Prøv igen, når du er online igen.",
+    "failed": "Noget gik galt. Prøv igen.",
+    "endingTitle": "Din gratis prøveperiode slutter snart",
+    "endingBody": "Din gratis prøveperiode slutter den {{date}}"
   }
 }

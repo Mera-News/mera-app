@@ -12,6 +12,15 @@ export interface ServerBillingSnapshot {
   hasEverSubscribed?: boolean | null;
   showLapseInterstitial?: boolean | null;
   grantExpiresAt?: string | null;
+  /** Set while a store plan is paid for; a trial or a grant carries none. */
+  entitlementExpiresAt?: string | null;
+}
+
+/** The server's trial offer, mirrored (GetTrialOffer). Null `endsAt` until a trial has started. */
+export interface TrialOfferSnapshot {
+  eligible: boolean;
+  days: number;
+  endsAt: string | null;
 }
 
 interface SubscriptionState {
@@ -46,6 +55,21 @@ interface SubscriptionState {
    * onto nothing.
    */
   grantExpiresAt: string | null;
+  /** True while a store plan is paid for, from `entitlementExpiresAt`. `null` until known. */
+  serverPaid: boolean | null;
+  /** The server's trial offer, or null (not enforced, old server, not read yet). */
+  trialOffer: TrialOfferSnapshot | null;
+  /** The server refused this phone's trial (DeviceCheck / Play Integrity); forces `eligible` false. */
+  trialUsedHere: boolean;
+  /**
+   * ISO instant the running trial ends. Cleared once a paid plan is seen. Read by `getMeraAi` so a
+   * stale 'individual' answer turns off when the trial is over, before the next billing read.
+   */
+  trialEndsAt: string | null;
+  /** The tier row from the last resolved read (`last_known_subscription_tier`), for a cold start. */
+  lastKnownTier: string | null;
+  /** Bumped by the trial-end timer and each foreground so selectors re-read the clock. */
+  meraAiTick: number;
 
   /** Replace the CustomerInfo and derive tier/isPremium from it. */
   setCustomerInfo: (info: CustomerInfo | null) => void;
@@ -75,6 +99,12 @@ const initialState = {
   hasEverSubscribed: null as boolean | null,
   showLapseInterstitial: null as boolean | null,
   grantExpiresAt: null as string | null,
+  serverPaid: null as boolean | null,
+  trialOffer: null as TrialOfferSnapshot | null,
+  trialUsedHere: false,
+  trialEndsAt: null as string | null,
+  lastKnownTier: null as string | null,
+  meraAiTick: 0,
 };
 
 export const useSubscriptionStore = create<SubscriptionState>()((set, get) => ({
@@ -155,6 +185,9 @@ export const useSubscriptionStore = create<SubscriptionState>()((set, get) => ({
       // countdown. Only an unselected field — `undefined` — is ignored.
       ...(billing.grantExpiresAt !== undefined
         ? { grantExpiresAt: billing.grantExpiresAt }
+        : {}),
+      ...(billing.entitlementExpiresAt !== undefined
+        ? { serverPaid: billing.entitlementExpiresAt != null }
         : {}),
     });
   },

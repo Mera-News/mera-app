@@ -77,7 +77,7 @@
     "activatedTitle": "Aktibo na ang {{plan}}",
     "activatedBody": "Handa na ang iyong personal na feed, dashboard, mga sinusundang kuwento, at chat.",
     "planPromo": "Promo",
-    "planStarter": "Mera News Basic",
+    "planStarter": "Libre",
     "planIndividual": "Mera News Indibidwal",
     "planProfessional": "Mera News Propesyonal",
     "renewsOn": "Mare-renew sa",
@@ -85,7 +85,7 @@
     "perMonth": "/buwan",
     "lifetime": "Habambuhay",
     "customerCenter": "Pamahalaan / kanselahin ang subscription",
-    "freePlan": "Mera News Basic",
+    "freePlan": "Libre",
     "active": "Aktibo",
     "planPending": "{{plan}} · ina-activate",
     "analysedForYou": "Binasa ng Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Hindi pa ito nabasa ni Mera dahil ubos na ang pagbasa para ngayon. Magbabasa ulit si Mera bukas ng {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikulong hindi pa nababasa ni Mera",
       "upgradeTitle_other": "{{formatted}} na artikulong hindi pa nababasa ni Mera",
-      "upgradeBodyStarter_one": "Mas kaunti ng {{count}} beses ang nababasa ng Basic kada araw kumpara sa Indibidwal.",
-      "upgradeBodyStarter_other": "Mas kaunti ng {{count}} beses ang nababasa ng Basic kada araw kumpara sa Indibidwal.",
+      "upgradeBodyStarter_one": "Ang Libre ay nagbabasa ng {{count}} beses na mas kaunti kaysa Indibidwal kada araw.",
+      "upgradeBodyStarter_other": "Ang Libre ay nagbabasa ng {{count}} beses na mas kaunti kaysa Indibidwal kada araw.",
       "upgradeBodyIndividual_one": "Mas maraming {{count}} beses ang nababasa ng Professional kada araw.",
       "upgradeBodyIndividual_other": "Mas maraming {{count}} beses ang nababasa ng Professional kada araw."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Naghahanap sa web ng bagong opsyon",
     "regenerateDone": "Na-update ang mga opsyon mula sa web",
     "trendingNow": "Trending ngayon",
-    "followStoryA11y": "Sundan ang {{story}}"
+    "followStoryA11y": "Sundan ang {{story}}",
+    "followAnotherAngle": "Sundan ang ibang anggulo"
   },
   "notificationCenter": {
     "empty": "Wala ka nang kailangang tingnan",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Ang galing, nakasunod ka na sa iyong unang kuwento!",
-        "firstFact": "Ang galing, naidagdag mo na ang iyong unang katotohanan!",
-        "secondFollow": "Ang galing, nakasunod ka na sa iyong pangalawang kuwento!",
-        "secondFact": "Ang galing, naidagdag mo na ang iyong pangalawang katotohanan!"
-      },
-      "factsIntro": {
-        "line": "Para makahanap ng mahahalagang balitang hindi mo pa hinahanap, magdagdag tayo ng ilang impormasyon tungkol sa iyo.",
-        "continue": "Magpatuloy"
-      },
-      "recap": {
-        "line": "Ang galing! Sinundan mo ang {{stories}} at nagdagdag ka ng {{facts}}. Para magdagdag pa ng katotohanan o sumunod pa ng kuwento, pindutin ang Mera button saanman sa app. Ngayon, gawin nating mas sa iyo pa ang iyong karanasan.",
-        "stories_one": "{{count}} kuwento",
-        "stories_other": "{{count}} na kuwento",
-        "facts_one": "{{count}} katotohanan",
-        "facts_other": "{{count}} na katotohanan",
-        "continue": "Magpatuloy"
+        "secondFollow": "Ang galing, nakasunod ka na sa iyong pangalawang kuwento!"
       },
       "topics": {
         "line": "Ito ang babantayan ng Mera para sa iyo",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Tulong",
     "groupAccount": "Account",
-    "languageRow": "Wika"
+    "languageRow": "Wika",
+    "tryFree": "Subukan nang libre",
+    "subscribe": "Mag-subscribe",
+    "trialEndsOn": "Matatapos ang libreng pagsubok sa {{date}}",
+    "shareApp": "Ibahagi ang Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Nabura ang fact",
@@ -1156,7 +1147,7 @@
     "adding": "Dinadagdag...",
     "generateMoreTopicsFailedTitle": "Hindi nakagawa ng topic",
     "generateMoreTopicsFailedDescription": "Hindi makagawa ng bagong topic. Subukan ulit.",
-    "starterPlan": "Mera News Basic",
+    "starterPlan": "Libre",
     "individualPlan": "Mera News Indibidwal",
     "professionalPlan": "Mera News Propesyonal",
     "retryTopicGeneration": "Subukan ulit"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Magdagdag pa",
-    "following": "Sinusundan ang {{story}}"
+    "following": "Sinusundan ang {{story}}",
+    "somethingElse": "Iba pa?"
+  },
+  "meraAiLock": {
+    "cap0": "Sinasabi mo kay Mera ang tungkol sa iyo",
+    "cap1": "Itinatago ito ni Mera sa iyong telepono",
+    "cap2": "Si Mera ang naghahanap ng mga paksang susubaybayan",
+    "cap3": "Pati ang mga hindi mo pa sinusundan",
+    "cap4": "Kumukuha si Mera ng balita gamit ang lahat ng ito",
+    "cap5": "Tanging may-kaugnayan lang ang itinatago ni Mera",
+    "cap6": "Binibigyan ni Mera ng prayoridad ang bawat artikulo",
+    "cap7": "Isinusulat ni Mera kung bakit mahalaga ito sa iyo",
+    "cap8": "Binabasa mo ang mga nakaaapekto sa iyo nang higit",
+    "cap9": "Napapanahon ka na sa mga nakaaapekto sa iyo",
+    "cap10": "Makakausap mo si Mera anumang oras",
+    "cap11": "Maaari mong i-setup ang app sa pakikipag-usap kay Mera",
+    "cap12": "Maaaring ipaliwanag ni Mera ang anumang binabasa mo",
+    "cap13": "Makipag-usap kay Mera para masundan ang mga balita",
+    "cap14": "Makipag-usap kay Mera para ayusin ang iyong profile",
+    "cap15": "Makipag-usap lang kay Mera",
+    "capEncrypt": "Zero-access na end-to-end encryption ang Mera AI",
+    "tryFree": "Subukan ang Mera AI nang libre sa loob ng 30 araw",
+    "enable": "I-enable ang Mera AI",
+    "noPayment": "Walang detalye ng bayad. Babalik sa Libre nang kusa.",
+    "profileKept": "Kung nakagawa ka na ng profile, nasa telepono mo pa rin ito."
+  },
+  "trial": {
+    "used": "Nagamit na ng account o telepono na ito ang libreng pagsubok.",
+    "offline": "Walang koneksyon. Subukan ulit kapag nakakonekta ka na.",
+    "failed": "May nangyaring mali. Subukan ulit.",
+    "endingTitle": "Malapit nang matapos ang libreng pagsubok mo",
+    "endingBody": "Matatapos ang libreng pagsubok mo sa {{date}}"
   }
 }

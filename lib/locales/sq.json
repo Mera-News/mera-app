@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} është aktiv",
     "activatedBody": "Rrjedha jote e personalizuar, paneli, historitë e ndjekura dhe biseda janë gati.",
     "planPromo": "Promocion",
-    "planStarter": "Mera News Bazë",
+    "planStarter": "Falas",
     "planIndividual": "Mera News Individual",
     "planProfessional": "Mera News Profesional",
     "renewsOn": "Rinovohet më",
@@ -85,7 +85,7 @@
     "perMonth": "/muaj",
     "lifetime": "Përgjithmonë",
     "customerCenter": "Menaxho / anulo abonimin",
-    "freePlan": "Mera News Bazë",
+    "freePlan": "Falas",
     "active": "Aktiv",
     "planPending": "{{plan}} · po aktivizohet",
     "analysedForYou": "Lexuar nga Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera nuk e ka lexuar këtë sepse leximi i sotëm është përdorur. Mera lexon përsëri nesër në {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikull që Mera nuk e ka lexuar",
       "upgradeTitle_other": "{{formatted}} artikuj që Mera nuk i ka lexuar",
-      "upgradeBodyStarter_one": "Bazë lexon {{count}} herë më pak se Individual çdo ditë.",
-      "upgradeBodyStarter_other": "Bazë lexon {{count}} herë më pak se Individual çdo ditë.",
+      "upgradeBodyStarter_one": "Falas lexon {{count}} herë më pak se Individual çdo ditë.",
+      "upgradeBodyStarter_other": "Falas lexon {{count}} herë më pak se Individual çdo ditë.",
       "upgradeBodyIndividual_one": "Professional lexon {{count}} herë më shumë çdo ditë.",
       "upgradeBodyIndividual_other": "Professional lexon {{count}} herë më shumë çdo ditë."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Po kërkoj në web opsione të reja",
     "regenerateDone": "Opsionet u përditësuan nga web",
     "trendingNow": "Në tendencë tani",
-    "followStoryA11y": "Ndiq {{story}}"
+    "followStoryA11y": "Ndiq {{story}}",
+    "followAnotherAngle": "Ndiq një këndvështrim tjetër"
   },
   "notificationCenter": {
     "empty": "Ke parë gjithçka",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Shkëlqyeshëm, ndoqe historinë e parë!",
-        "firstFact": "Shkëlqyeshëm, shtove faktin e parë!",
-        "secondFollow": "Shkëlqyeshëm, ndoqe historinë e dytë!",
-        "secondFact": "Shkëlqyeshëm, shtove faktin e dytë!"
-      },
-      "factsIntro": {
-        "line": "Për të gjetur lajme me ndikim që nuk i kërkon ende, le të shtojmë disa fakte për ty.",
-        "continue": "Vazhdo"
-      },
-      "recap": {
-        "line": "Shkëlqyeshëm! Ndoqe {{stories}} dhe shtove {{facts}}. Për të shtuar më shumë fakte ose për të ndjekur më shumë histori, prek butonin Mera kudo në aplikacion. Tani le ta bëjmë përvojën edhe më tëndën.",
-        "stories_one": "{{count}} histori",
-        "stories_other": "{{count}} histori",
-        "facts_one": "{{count}} fakt",
-        "facts_other": "{{count}} fakte",
-        "continue": "Vazhdo"
+        "secondFollow": "Shkëlqyeshëm, ndoqe historinë e dytë!"
       },
       "topics": {
         "line": "Mera do t'i ndjekë këto për ty",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Ndihmë",
     "groupAccount": "Llogaria",
-    "languageRow": "Gjuha"
+    "languageRow": "Gjuha",
+    "tryFree": "Provo falas",
+    "subscribe": "Abonohu",
+    "trialEndsOn": "Periudha provë falas mbaron më {{date}}",
+    "shareApp": "Ndaj Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Fakti u fshi",
@@ -1156,7 +1147,7 @@
     "adding": "Po shtohet...",
     "generateMoreTopicsFailedTitle": "Gjenerimi i temave dështoi",
     "generateMoreTopicsFailedDescription": "Nuk u gjeneruan dot tema të reja. Provo përsëri.",
-    "starterPlan": "Mera News Bazë",
+    "starterPlan": "Falas",
     "individualPlan": "Mera News Individual",
     "professionalPlan": "Mera News Profesional",
     "retryTopicGeneration": "Provo përsëri"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Shto një tjetër",
-    "following": "Po ndjek {{story}}"
+    "following": "Po ndjek {{story}}",
+    "somethingElse": "Diçka tjetër?"
+  },
+  "meraAiLock": {
+    "cap0": "Ti flet me Mera për veten",
+    "cap1": "Mera e mban në telefonin tënd",
+    "cap2": "Mera gjen tema për ty",
+    "cap3": "Edhe ato që s'i ndjek ende",
+    "cap4": "Mera sjell lajme duke përdorur të gjitha",
+    "cap5": "Mera mban vetëm atë që ka rëndësi",
+    "cap6": "Mera i jep çdo artikulli një prioritet",
+    "cap7": "Mera shkruan pse ka rëndësi për ty",
+    "cap8": "Ti lexon atë që të prek më shumë",
+    "cap9": "Je në rregull me atë që të prek",
+    "cap10": "Mund të flasësh me Mera kurdo",
+    "cap11": "Rregulloje aplikacionin vetëm duke folur me Mera",
+    "cap12": "Mund të kërkosh nga Mera të shpjegojë çdo lajm",
+    "cap13": "Mund të flasësh me Mera për të ndjekur tema",
+    "cap14": "Mund të flasësh me Mera për profilin tënd",
+    "cap15": "Thjesht fol me Mera",
+    "capEncrypt": "Mera AI përdor enkriptim skaj-më-skaj, pa asnjë qasje",
+    "tryFree": "Provo Mera AI falas për 30 ditë",
+    "enable": "Aktivizo Mera AI",
+    "noPayment": "Pa të dhëna pagese. Kthehet automatikisht në Falas.",
+    "profileKept": "Nëse ke krijuar një profil, ai është ende në telefonin tënd."
+  },
+  "trial": {
+    "used": "Kjo llogari ose telefon ka përdorur tashmë një provë falas.",
+    "offline": "Nuk ka lidhje. Provo përsëri kur të jesh online.",
+    "failed": "Diçka shkoi keq. Provo përsëri.",
+    "endingTitle": "Periudha provë falas mbaron shpejt",
+    "endingBody": "Periudha provë falas mbaron më {{date}}"
   }
 }

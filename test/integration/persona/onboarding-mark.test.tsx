@@ -46,9 +46,9 @@ const openFlow = () =>
 beforeAll(initI18nEn);
 
 it('a question step draws no mark', async () => {
-    await setSetting('onboarding_step', 'fact1');
+    await setSetting('onboarding_step', 'country');
     await openFlow();
-    await screen.findByTestId('onboarding-step-fact1');
+    await screen.findByTestId('onboarding-country');
     expect(marks()).toHaveLength(0);
 });
 
@@ -56,13 +56,6 @@ it('the follow message draws exactly one mark', async () => {
     await setSetting('onboarding_step', 'followIntro');
     await openFlow();
     await screen.findByTestId('onboarding-follow-intro');
-    expect(marks()).toHaveLength(1);
-});
-
-it('the recap draws exactly one mark', async () => {
-    await setSetting('onboarding_step', 'recap');
-    await openFlow();
-    await screen.findByTestId('onboarding-recap');
     expect(marks()).toHaveLength(1);
 });
 

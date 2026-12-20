@@ -1,4 +1,4 @@
-// The top bar of every page with dots: back chevron, seven step dots, and on follow2, fact2 and
+// The top bar of every page with dots: back chevron, five step dots, and on follow2 and
 // Sources a faint Skip at the right. Focus order follows the row: back, step, Skip.
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';

@@ -227,12 +227,12 @@
       "upgradeTitle_few": "{{formatted}} مقالات لم تقرأها ميرا",
       "upgradeTitle_many": "{{formatted}} مقالة لم تقرأها ميرا",
       "upgradeTitle_other": "{{formatted}} مقالة لم تقرأها ميرا",
-      "upgradeBodyStarter_zero": "تقرأ الخطة الأساسية أقل بـ{{count}} مرة من الخطة الفردية كل يوم.",
-      "upgradeBodyStarter_one": "تقرأ الخطة الأساسية أقل بـ{{count}} مرة من الخطة الفردية كل يوم.",
-      "upgradeBodyStarter_two": "تقرأ الخطة الأساسية أقل بـ{{count}} مرة من الخطة الفردية كل يوم.",
-      "upgradeBodyStarter_few": "تقرأ الخطة الأساسية أقل بـ{{count}} مرات من الخطة الفردية كل يوم.",
-      "upgradeBodyStarter_many": "تقرأ الخطة الأساسية أقل بـ{{count}} مرة من الخطة الفردية كل يوم.",
-      "upgradeBodyStarter_other": "تقرأ الخطة الأساسية أقل بـ{{count}} مرة من الخطة الفردية كل يوم.",
+      "upgradeBodyStarter_zero": "مجاني يقرأ أقل من ميرا نيوز فردي بـ{{count}} مرة كل يوم.",
+      "upgradeBodyStarter_one": "مجاني يقرأ أقل من ميرا نيوز فردي بـ{{count}} مرة كل يوم.",
+      "upgradeBodyStarter_two": "مجاني يقرأ أقل من ميرا نيوز فردي بـ{{count}} مرتين كل يوم.",
+      "upgradeBodyStarter_few": "مجاني يقرأ أقل من ميرا نيوز فردي بـ{{count}} مرات كل يوم.",
+      "upgradeBodyStarter_many": "مجاني يقرأ أقل من ميرا نيوز فردي بـ{{count}} مرة كل يوم.",
+      "upgradeBodyStarter_other": "مجاني يقرأ أقل من ميرا نيوز فردي بـ{{count}} مرة كل يوم.",
       "upgradeBodyIndividual_zero": "تقرأ الخطة الاحترافية أكثر بـ{{count}} مرة كل يوم.",
       "upgradeBodyIndividual_one": "تقرأ الخطة الاحترافية أكثر بـ{{count}} مرة كل يوم.",
       "upgradeBodyIndividual_two": "تقرأ الخطة الاحترافية أكثر بـ{{count}} مرة كل يوم.",
@@ -490,29 +490,7 @@
       },
       "moments": {
         "firstFollow": "رائع، تابعت قصتك الأولى!",
-        "firstFact": "رائع، أضفت أول معلومة عنك!",
-        "secondFollow": "رائع، تابعت قصتك الثانية!",
-        "secondFact": "رائع، أضفت معلومتك الثانية!"
-      },
-      "factsIntro": {
-        "line": "ولإيجاد أخبار مؤثرة لا تبحث عنها بعد، لنضف بعض المعلومات عنك.",
-        "continue": "متابعة"
-      },
-      "recap": {
-        "line": "رائع! لديك الآن {{stories}} تتابعها، و{{facts}} في ملفك. لإضافة المزيد من المعلومات أو متابعة المزيد من القصص، اضغط على زر ميرا في أي مكان في التطبيق. والآن لنجعل تجربتك أكثر ملاءمة لك.",
-        "stories_one": "{{count}} قصة",
-        "stories_other": "{{count}} قصة",
-        "facts_one": "{{count}} معلومة",
-        "facts_other": "{{count}} معلومة",
-        "continue": "متابعة",
-        "stories_zero": "{{count}} قصة",
-        "stories_two": "{{count}} قصتان",
-        "stories_few": "{{count}} قصص",
-        "stories_many": "{{count}} قصة",
-        "facts_zero": "{{count}} معلومة",
-        "facts_two": "{{count}} معلومتان",
-        "facts_few": "{{count}} معلومات",
-        "facts_many": "{{count}} معلومة"
+        "secondFollow": "رائع، تابعت قصتك الثانية!"
       },
       "topics": {
         "line": "ستتابع ميرا هذه المواضيع لأجلك",
@@ -806,7 +784,7 @@
     "adding": "جارٍ الإضافة...",
     "generateMoreTopicsFailedTitle": "فشل إنشاء الموضوعات",
     "generateMoreTopicsFailedDescription": "تعذر إنشاء موضوعات جديدة. يرجى المحاولة مرة أخرى.",
-    "starterPlan": "ميرا نيوز الأساسي",
+    "starterPlan": "مجاني",
     "individualPlan": "ميرا نيوز فردي",
     "professionalPlan": "ميرا نيوز احترافي",
     "retryTopicGeneration": "إعادة المحاولة"
@@ -1102,14 +1080,14 @@
     "expiresOn": "ينتهي في",
     "lifetime": "مدى الحياة",
     "managePlan": "إدارة الخطة",
-    "planStarter": "ميرا نيوز الأساسي",
+    "planStarter": "مجاني",
     "planIndividual": "ميرا نيوز فردي",
     "planProfessional": "ميرا نيوز احترافي",
     "planPromo": "ترويجي",
     "renewsOn": "يتجدد في",
     "viewPlans": "عرض الخطط",
     "active": "نشط",
-    "freePlan": "ميرا نيوز الأساسي",
+    "freePlan": "مجاني",
     "activatedBody": "موجزك المخصص ولوحة التحكم والقصص المتتبعة والمحادثة جاهزة.",
     "activatedTitle": "{{plan}} نشطة",
     "planPending": "{{plan}} · قيد التفعيل",
@@ -1337,7 +1315,8 @@
     "regenerateLoading": "جارٍ البحث في الويب عن خيارات جديدة",
     "regenerateDone": "تم تحديث الخيارات من الويب",
     "trendingNow": "الأكثر تداولاً الآن",
-    "followStoryA11y": "متابعة {{story}}"
+    "followStoryA11y": "متابعة {{story}}",
+    "followAnotherAngle": "تابع زاوية أخرى"
   },
   "notificationCenter": {
     "empty": "أنت مطّلع على كل شيء",
@@ -1374,7 +1353,11 @@
   "settings": {
     "groupHelp": "المساعدة",
     "groupAccount": "الحساب",
-    "languageRow": "اللغة"
+    "languageRow": "اللغة",
+    "tryFree": "جرّب مجانًا",
+    "subscribe": "اشترك",
+    "trialEndsOn": "تنتهي الفترة التجريبية المجانية في {{date}}",
+    "shareApp": "شارك ميرا نيوز"
   },
   "personaAudit": {
     "title": "التغييرات على ملفك الشخصي",
@@ -3728,6 +3711,37 @@
   },
   "sheets": {
     "addAnother": "إضافة أخرى",
-    "following": "تتابع {{story}}"
+    "following": "تتابع {{story}}",
+    "somethingElse": "شيء آخر؟"
+  },
+  "meraAiLock": {
+    "cap0": "تخبر ميرا عن نفسك",
+    "cap1": "ميرا تحفظ ذلك على هاتفك",
+    "cap2": "ميرا تجد مواضيع لتتابعها لك",
+    "cap3": "حتى المواضيع التي لا تتابعها بعد",
+    "cap4": "ميرا تجلب الأخبار باستخدام كل ذلك",
+    "cap5": "ميرا تحتفظ بما يهمك فقط",
+    "cap6": "ميرا تعطي كل مقال أولوية",
+    "cap7": "ميرا تكتب لماذا يهمك الأمر",
+    "cap8": "تقرأ ما يؤثر فيك أكثر",
+    "cap9": "أنت مطّلع على كل ما يؤثر فيك",
+    "cap10": "يمكنك التحدث إلى ميرا في أي وقت",
+    "cap11": "يمكنك إعداد التطبيق بالتحدث إلى ميرا فقط",
+    "cap12": "يمكنك أن تطلب من ميرا شرح أي شيء تقرؤه",
+    "cap13": "يمكنك التحدث إلى ميرا لمتابعة القصص",
+    "cap14": "يمكنك التحدث إلى ميرا لإدارة ملفك الشخصي",
+    "cap15": "فقط تحدث إلى ميرا",
+    "capEncrypt": "ميرا AI تستخدم تشفيرًا من طرف إلى طرف بلا أي وصول",
+    "tryFree": "جرّب ميرا AI مجانًا لمدة 30 يومًا",
+    "enable": "فعّل ميرا AI",
+    "noPayment": "لا توجد بيانات دفع. يعود تلقائيًا إلى المجاني.",
+    "profileKept": "إذا أعددت ملفًا شخصيًا، فهو ما زال على هاتفك."
+  },
+  "trial": {
+    "used": "هذا الحساب أو الهاتف استخدم فترة تجريبية مجانية من قبل.",
+    "offline": "لا يوجد اتصال. حاول مرة أخرى عند عودتك إلى الإنترنت.",
+    "failed": "حدث خطأ ما. حاول مرة أخرى.",
+    "endingTitle": "تنتهي فترتك التجريبية المجانية قريبًا",
+    "endingBody": "تنتهي فترتك التجريبية المجانية في {{date}}"
   }
 }

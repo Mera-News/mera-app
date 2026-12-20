@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} imewashwa",
     "activatedBody": "Mpasho wako binafsi, dashibodi, hadithi unazofuata na mazungumzo yako yako tayari.",
     "planPromo": "Promosheni",
-    "planStarter": "Mera News Msingi",
+    "planStarter": "Bure",
     "planIndividual": "Mera News Binafsi",
     "planProfessional": "Mera News Kitaalamu",
     "renewsOn": "Itasasishwa tarehe",
@@ -85,7 +85,7 @@
     "perMonth": "/mwezi",
     "lifetime": "Maisha yote",
     "customerCenter": "Simamia / ghairi usajili",
-    "freePlan": "Mera News Msingi",
+    "freePlan": "Bure",
     "active": "Inatumika",
     "planPending": "{{plan}} · inawashwa",
     "analysedForYou": "Imesomwa na Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera haijasoma hii kwa sababu usomaji wa leo umeisha. Mera itasoma tena kesho saa {{time}}.",
       "upgradeTitle_one": "Makala {{formatted}} ambayo Mera haijasoma",
       "upgradeTitle_other": "Makala {{formatted}} ambazo Mera haijasoma",
-      "upgradeBodyStarter_one": "Msingi inasoma mara {{count}} chini ya Binafsi kila siku.",
-      "upgradeBodyStarter_other": "Msingi inasoma mara {{count}} chini ya Binafsi kila siku.",
+      "upgradeBodyStarter_one": "Bure husoma mara {{count}} kidogo kuliko Mera News Binafsi kila siku.",
+      "upgradeBodyStarter_other": "Bure husoma mara {{count}} kidogo kuliko Mera News Binafsi kila siku.",
       "upgradeBodyIndividual_one": "Professional inasoma mara {{count}} zaidi kila siku.",
       "upgradeBodyIndividual_other": "Professional inasoma mara {{count}} zaidi kila siku."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Inatafuta chaguo mpya mtandaoni",
     "regenerateDone": "Chaguo zimesasishwa kutoka mtandaoni",
     "trendingNow": "Zinavuma sasa",
-    "followStoryA11y": "Fuata {{story}}"
+    "followStoryA11y": "Fuata {{story}}",
+    "followAnotherAngle": "Fuata mtazamo mwingine"
   },
   "notificationCenter": {
     "empty": "Hakuna jipya kwa sasa",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Vizuri sana, umefuata habari yako ya kwanza!",
-        "firstFact": "Vizuri sana, umeongeza taarifa yako ya kwanza!",
-        "secondFollow": "Vizuri sana, umefuata habari yako ya pili!",
-        "secondFact": "Vizuri sana, umeongeza taarifa yako ya pili!"
-      },
-      "factsIntro": {
-        "line": "Ili kupata habari muhimu ambazo bado hujazitafuta, tuongeze taarifa kukuhusu.",
-        "continue": "Endelea"
-      },
-      "recap": {
-        "line": "Vizuri sana! Umefuata {{stories}} na umeongeza {{facts}}. Ili kuongeza taarifa zaidi au kufuata habari zaidi, gusa kitufe cha Mera popote kwenye app. Sasa tufanye uzoefu wako uwe wako zaidi.",
-        "stories_one": "{{count}} habari",
-        "stories_other": "{{count}} habari",
-        "facts_one": "{{count}} taarifa",
-        "facts_other": "{{count}} taarifa",
-        "continue": "Endelea"
+        "secondFollow": "Vizuri sana, umefuata habari yako ya pili!"
       },
       "topics": {
         "line": "Mera itafuatilia haya kwa ajili yako",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Msaada",
     "groupAccount": "Akaunti",
-    "languageRow": "Lugha"
+    "languageRow": "Lugha",
+    "tryFree": "Jaribu bure",
+    "subscribe": "Jiunge",
+    "trialEndsOn": "Jaribio la bure linaisha tarehe {{date}}",
+    "shareApp": "Shiriki Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Ukweli umefutwa",
@@ -1156,7 +1147,7 @@
     "adding": "Inaongeza...",
     "generateMoreTopicsFailedTitle": "Kutengeneza mada kumeshindwa",
     "generateMoreTopicsFailedDescription": "Haikuweza kutengeneza mada mpya. Tafadhali jaribu tena.",
-    "starterPlan": "Mera News Msingi",
+    "starterPlan": "Bure",
     "individualPlan": "Mera News Binafsi",
     "professionalPlan": "Mera News Kitaalamu",
     "retryTopicGeneration": "Jaribu tena"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Ongeza nyingine",
-    "following": "Unafuata {{story}}"
+    "following": "Unafuata {{story}}",
+    "somethingElse": "Kitu kingine?"
+  },
+  "meraAiLock": {
+    "cap0": "Unamwambia Mera kuhusu wewe mwenyewe",
+    "cap1": "Mera inaiweka kwenye simu yako",
+    "cap2": "Mera hupata mada za kufuatilia kwa ajili yako",
+    "cap3": "Hata zile ambazo bado hufuati",
+    "cap4": "Mera hutafuta habari kwa kutumia yote hayo",
+    "cap5": "Mera huweka tu kile kinachohusika",
+    "cap6": "Mera hupa kila makala kipaumbele",
+    "cap7": "Mera huandika kwa nini inakuhusu",
+    "cap8": "Unasoma yanayokuathiri zaidi",
+    "cap9": "Umepata kila kinachokuathiri",
+    "cap10": "Unaweza kuzungumza na Mera wakati wowote",
+    "cap11": "Unaweza kusanidi programu yako kwa kuzungumza tu na Mera",
+    "cap12": "Unaweza kumwomba Mera akueleze chochote unachosoma",
+    "cap13": "Unaweza kuzungumza na Mera ili kufuatilia habari",
+    "cap14": "Unaweza kuzungumza na Mera ili kudhibiti wasifu wako",
+    "cap15": "Zungumza tu na Mera",
+    "capEncrypt": "Mera AI hutumia usimbaji fiche wa mwisho hadi mwisho",
+    "tryFree": "Jaribu Mera AI bure kwa siku 30",
+    "enable": "Washa Mera AI",
+    "noPayment": "Hakuna maelezo ya malipo. Hurejea kwenye mpango wa Bure kiotomatiki.",
+    "profileKept": "Ukishaweka wasifu, bado upo kwenye simu yako."
+  },
+  "trial": {
+    "used": "Akaunti au simu hii tayari ilitumia jaribio la bure.",
+    "offline": "Hakuna muunganisho. Jaribu tena ukiwa mtandaoni.",
+    "failed": "Kuna hitilafu. Jaribu tena.",
+    "endingTitle": "Jaribio lako la bure linakaribia kuisha",
+    "endingBody": "Jaribio lako la bure linaisha tarehe {{date}}"
   }
 }

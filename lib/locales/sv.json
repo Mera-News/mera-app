@@ -77,7 +77,7 @@
     "activatedTitle": "{{plan}} är aktiv",
     "activatedBody": "Ditt personliga flöde, din översikt, följda berättelser och chatt är redo.",
     "planPromo": "Kampanj",
-    "planStarter": "Mera News Bas",
+    "planStarter": "Gratis",
     "planIndividual": "Mera News Individuell",
     "planProfessional": "Mera News Professionell",
     "renewsOn": "Förnyas den",
@@ -85,7 +85,7 @@
     "perMonth": "/månad",
     "lifetime": "Livstid",
     "customerCenter": "Hantera / avsluta prenumeration",
-    "freePlan": "Mera News Bas",
+    "freePlan": "Gratis",
     "active": "Aktiv",
     "planPending": "{{plan}} · aktiveras",
     "analysedForYou": "Läst av Mera",
@@ -239,8 +239,8 @@
       "heldTomorrow": "Mera har inte läst den här eftersom dagens läsning är slut. Mera läser igen i morgon kl. {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikel som Mera inte har läst",
       "upgradeTitle_other": "{{formatted}} artiklar som Mera inte har läst",
-      "upgradeBodyStarter_one": "Bas läser {{count}} gång mindre än Individuell varje dag.",
-      "upgradeBodyStarter_other": "Bas läser {{count}} gånger mindre än Individuell varje dag.",
+      "upgradeBodyStarter_one": "Gratis läser {{count}} gång mindre än Individuell varje dag.",
+      "upgradeBodyStarter_other": "Gratis läser {{count}} gånger mindre än Individuell varje dag.",
       "upgradeBodyIndividual_one": "Professional läser {{count}} gång mer varje dag.",
       "upgradeBodyIndividual_other": "Professional läser {{count}} gånger mer varje dag."
     },
@@ -657,7 +657,8 @@
     "regenerateLoading": "Söker på webben efter nya alternativ",
     "regenerateDone": "Alternativen uppdaterades från webben",
     "trendingNow": "Trendar just nu",
-    "followStoryA11y": "Följ {{story}}"
+    "followStoryA11y": "Följ {{story}}",
+    "followAnotherAngle": "Följ en annan vinkel"
   },
   "notificationCenter": {
     "empty": "Du har inget nytt",
@@ -765,21 +766,7 @@
       },
       "moments": {
         "firstFollow": "Fantastiskt, du följde din första historia!",
-        "firstFact": "Fantastiskt, du lade till ditt första faktum!",
-        "secondFollow": "Fantastiskt, du följde din andra historia!",
-        "secondFact": "Fantastiskt, du lade till ditt andra faktum!"
-      },
-      "factsIntro": {
-        "line": "För att hitta viktiga nyheter som du ännu inte letar efter, låt oss lägga till några fakta om dig.",
-        "continue": "Fortsätt"
-      },
-      "recap": {
-        "line": "Fantastiskt! Du följde {{stories}} och lade till {{facts}}. Vill du lägga till fler fakta eller följa fler historier trycker du på Mera-knappen var som helst i appen. Nu gör vi din upplevelse ännu mer din egen.",
-        "stories_one": "{{count}} historia",
-        "stories_other": "{{count}} historier",
-        "facts_one": "{{count}} faktum",
-        "facts_other": "{{count}} fakta",
-        "continue": "Fortsätt"
+        "secondFollow": "Fantastiskt, du följde din andra historia!"
       },
       "topics": {
         "line": "Mera kommer att bevaka dessa åt dig",
@@ -1139,7 +1126,11 @@
   "settings": {
     "groupHelp": "Hjälp",
     "groupAccount": "Konto",
-    "languageRow": "Språk"
+    "languageRow": "Språk",
+    "tryFree": "Prova gratis",
+    "subscribe": "Prenumerera",
+    "trialEndsOn": "Din gratis provperiod slutar {{date}}",
+    "shareApp": "Dela Mera News"
   },
   "configPanel": {
     "factDeletedTitle": "Faktan raderad",
@@ -1156,7 +1147,7 @@
     "adding": "Lägger till...",
     "generateMoreTopicsFailedTitle": "Det gick inte att skapa ämnen",
     "generateMoreTopicsFailedDescription": "Det gick inte att skapa nya ämnen. Försök igen.",
-    "starterPlan": "Mera News Bas",
+    "starterPlan": "Gratis",
     "individualPlan": "Mera News Individuell",
     "professionalPlan": "Mera News Professionell",
     "retryTopicGeneration": "Försök igen"
@@ -3442,6 +3433,37 @@
   },
   "sheets": {
     "addAnother": "Lägg till en till",
-    "following": "Följer {{story}}"
+    "following": "Följer {{story}}",
+    "somethingElse": "Något annat?"
+  },
+  "meraAiLock": {
+    "cap0": "Du berättar för Mera om dig själv",
+    "cap1": "Mera sparar det på din telefon",
+    "cap2": "Mera hittar ämnen att bevaka åt dig",
+    "cap3": "Även sådana du inte följer än",
+    "cap4": "Mera hämtar nyheter med hjälp av allt det",
+    "cap5": "Mera behåller bara det som är relevant",
+    "cap6": "Mera ger varje artikel en prioritet",
+    "cap7": "Mera skriver varför det spelar roll för dig",
+    "cap8": "Du läser det som påverkar dig mest",
+    "cap9": "Du är ikapp med det som påverkar dig",
+    "cap10": "Du kan prata med Mera när som helst",
+    "cap11": "Du kan ställa in appen bara genom att prata med Mera",
+    "cap12": "Du kan be Mera förklara allt du läser",
+    "cap13": "Du kan prata med Mera för att följa berättelser",
+    "cap14": "Du kan prata med Mera för att hantera din profil",
+    "cap15": "Prata bara med Mera",
+    "capEncrypt": "Mera AI använder end-to-end-kryptering med noll åtkomst",
+    "tryFree": "Prova Mera AI gratis i 30 dagar",
+    "enable": "Aktivera Mera AI",
+    "noPayment": "Inga betalningsuppgifter. Går tillbaka till Gratis av sig själv.",
+    "profileKept": "Om du har skapat en profil finns den fortfarande på din telefon."
+  },
+  "trial": {
+    "used": "Det här kontot eller den här telefonen har redan haft en gratis provperiod.",
+    "offline": "Ingen anslutning. Försök igen när du är online igen.",
+    "failed": "Något gick fel. Försök igen.",
+    "endingTitle": "Din gratis provperiod slutar snart",
+    "endingBody": "Din gratis provperiod slutar {{date}}"
   }
 }

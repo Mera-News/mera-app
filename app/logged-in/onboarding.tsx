@@ -1,6 +1,7 @@
 import ErrorBoundary from "@/components/custom/ErrorBoundary";
 import { FullScreenErrorFallback } from "@/components/custom/ErrorFallback";
 import OnboardingScreen from "@/components/custom/onboarding/OnboardingScreen";
+import { land } from "@/components/custom/onboarding/onboarding-landing";
 import { Box } from "@/components/ui/box";
 import LoadingMark from "@/components/custom/onboarding/mark/LoadingMark";
 import { authClient } from "@/lib/auth-client";
@@ -98,15 +99,16 @@ export default function Onboarding() {
         router.replace({ pathname: "/login", params: { reauth: "1" } });
     }, []);
 
-    // ALWAYS the Feed (D3), and start the first sync NOW: onboarding asks for
-    // three facts before Next, so the Feed has something to read for. The
+    // ALWAYS the Feed (D3), and start the first sync NOW. Onboarding collects no
+    // facts: `land` opens For You's Profile page with the Add a fact sheet when
+    // Mera AI is on, the locked For You screen when it is off. The
     // startup-tab preference (lib/navigation/startup-tab.ts) is deliberately NOT
     // consulted: it answers "where do I like to start when I open the app", and
     // it is applied on the returning-user path in app/logged-in/index.tsx. This
     // also runs on a re-login to a finished device, which lands here too.
     const handleComplete = useCallback(() => {
         void AppScheduler.trigger("feed-sync", undefined, { bypassDebounce: true });
-        router.replace("/logged-in/app_container/feed");
+        void land();
         // A right-to-left language picked on the first-launch track needs a
         // reload to flip the layout, and no restart can happen on /login or
         // here (RESTART_BLOCKED_ROUTES). So the first moment it can is the Feed:
