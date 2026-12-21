@@ -479,7 +479,9 @@
       "partly": "Delvis bekräftad av annan rapportering",
       "contradicted": "Motsagd av annan rapportering",
       "onlyHere": "Bara den här sajten rapporterar det"
-    }
+    },
+    "claimSourceA11y": "Källa {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Öppnar {{source}}"
   },
   "sources": {
     "publishers": "Utgivare",

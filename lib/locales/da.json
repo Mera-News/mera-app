@@ -479,7 +479,9 @@
       "partly": "Delvist bekræftet af anden dækning",
       "contradicted": "Modsagt af anden dækning",
       "onlyHere": "Kun denne side dækker det"
-    }
+    },
+    "claimSourceA11y": "Kilde {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Åbner {{source}}"
   },
   "sources": {
     "publishers": "Udgivere",

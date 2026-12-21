@@ -504,7 +504,9 @@
       "partly": "Confirmado en parte por outras fontes",
       "contradicted": "Contradito por outras fontes",
       "onlyHere": "Só este sitio o informa"
-    }
+    },
+    "claimSourceA11y": "Fonte {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Abre {{source}}"
   },
   "sources": {
     "publishers": "Editores",

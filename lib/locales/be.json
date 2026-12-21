@@ -529,7 +529,9 @@
       "partly": "Часткова пацверджана іншымі публікацыямі",
       "contradicted": "Супярэчыць іншым публікацыям",
       "onlyHere": "Толькі гэты сайт паведамляе пра гэта"
-    }
+    },
+    "claimSourceA11y": "Крыніца {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Адкрываецца {{source}}"
   },
   "sources": {
     "publishers": "Выдаўцы",

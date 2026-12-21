@@ -529,7 +529,9 @@
       "partly": "Iš dalies patvirtinta kitais pranešimais",
       "contradicted": "Prieštarauja kitiems pranešimams",
       "onlyHere": "Tik šioje svetainėje"
-    }
+    },
+    "claimSourceA11y": "Šaltinis {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Atidaromas {{source}}"
   },
   "sources": {
     "publishers": "Leidėjai",

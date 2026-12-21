@@ -504,7 +504,9 @@
       "partly": "Confirmat parțial de alte surse",
       "contradicted": "Contrazis de alte surse",
       "onlyHere": "Doar acest site raportează asta"
-    }
+    },
+    "claimSourceA11y": "Sursa {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Se deschide {{source}}"
   },
   "sources": {
     "publishers": "Editori",

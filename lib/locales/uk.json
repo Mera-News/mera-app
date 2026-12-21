@@ -1891,7 +1891,9 @@
       "partly": "Частково підтверджено іншими публікаціями",
       "contradicted": "Спростовано іншими публікаціями",
       "onlyHere": "Лише цей сайт повідомляє про це"
-    }
+    },
+    "claimSourceA11y": "Джерело {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Відкривається {{source}}"
   },
   "consent": {
     "title": "Перш ніж ви продовжите",

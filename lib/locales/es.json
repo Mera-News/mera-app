@@ -1801,7 +1801,9 @@
       "partly": "Confirmado en parte por otras fuentes",
       "contradicted": "Desmentido por otras fuentes",
       "onlyHere": "Solo este sitio lo informa"
-    }
+    },
+    "claimSourceA11y": "Fuente {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Abre {{source}}"
   },
   "consent": {
     "title": "Antes de continuar",

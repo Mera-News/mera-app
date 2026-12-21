@@ -1,0 +1,127 @@
+// Per-claim sources on the article fact-check card: the verdict badge opens the claim's first
+// source, numbered discs open each one, and rows stored before claims carried sources keep the
+// bottom list. Rendered over a row stored through the app's own service.
+// Fakes: the system browser sheet (expo-web-browser; the native browser module reports missing).
+import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
+import * as WebBrowser from 'expo-web-browser';
+import { isBrowserAvailable } from 'mera-news-browser';
+import React from 'react';
+import FactCheckPanel from '@/components/custom/news-detail/FactCheckPanel';
+import { upsertFactCheck } from '@/lib/database/services/fact-check-record-service';
+import type { FactCheckRow } from '@/lib/fact-check/fact-check-types';
+import { initI18nEn, signInFixtureAccount } from '@/test/helpers';
+import { resetChatModules } from '@/test/integration/chat/_helpers';
+import { checkRow } from './kit';
+
+jest.mock('expo-web-browser', () => ({
+  openBrowserAsync: jest.fn(() => Promise.resolve({ type: 'opened' })),
+  getCustomTabsSupportingBrowsersAsync: jest.fn(),
+  WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' },
+}));
+
+const REDIRECT = 'https://vertexaisearch.cloud.google.com/grounding-api-redirect/';
+const citation = (n: number, over: Record<string, unknown> = {}) => ({
+  uri: `${REDIRECT}r${n}`,
+  title: `site${n}.com`,
+  snippet: null,
+  publisherUri: null,
+  ...over,
+});
+
+const sourced = (claims: { claim: string; assessment: string; sources?: number[] | null }[], citations = [citation(0), citation(1), citation(2)]) =>
+  checkRow({ claims, citations, recheckAvailableAt: new Date(Date.now() - 1000).toISOString() } as unknown as Partial<FactCheckRow>);
+
+const seed = (row: FactCheckRow) =>
+  upsertFactCheck({ articleId: 'a1', factCheckId: String(row._id), articleTitle: 'Server title', status: row.status, payload: row });
+
+const opened = () => (WebBrowser.openBrowserAsync as jest.Mock).mock.calls.map((c) => c[0]);
+
+async function renderPanel() {
+  const panel = await render(<FactCheckPanel articleId="a1" />);
+  await waitFor(() => expect(panel.getByTestId('fact-check-0-result')).toBeTruthy());
+  return panel;
+}
+
+beforeAll(initI18nEn);
+beforeEach(async () => {
+  resetChatModules();
+  (isBrowserAvailable as jest.Mock).mockReturnValue(false);
+  await signInFixtureAccount();
+});
+afterEach(() => {
+  resetChatModules();
+  jest.restoreAllMocks();
+});
+
+describe('per-claim sources on the fact-check card', () => {
+  it('opens source 1 from the badge and each source from its number', async () => {
+    await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [2, 0] }]));
+    const panel = await renderPanel();
+
+    const badge = panel.getByTestId('fact-check-0-claim-0-badge');
+    expect(badge.props.accessibilityLabel).toBe('Reported elsewhere. Opens site2.com');
+    await fireEvent.press(badge);
+    await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r2`]));
+
+    const discs = [0, 1].map((n) => panel.getByTestId(`fact-check-0-claim-0-source-${n}`));
+    expect(within(discs[0]).getByText('1')).toBeTruthy();
+    expect(within(discs[1]).getByText('2')).toBeTruthy();
+    expect(discs[1].props.accessibilityLabel).toBe('Source 2, site0.com');
+    await fireEvent.press(discs[0]);
+    await fireEvent.press(discs[1]);
+    await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r2`, `${REDIRECT}r2`, `${REDIRECT}r0`]));
+  });
+
+  it('opens the publisher link over the redirect when the server resolved one', async () => {
+    await seed(
+      sourced(
+        [{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0] }],
+        [citation(0, { title: null, publisherUri: 'https://thefederal.com/story' })],
+      ),
+    );
+    const panel = await renderPanel();
+
+    expect(panel.getByTestId('fact-check-0-claim-0-source-0').props.accessibilityLabel).toBe('Source 1, thefederal.com');
+    await fireEvent.press(panel.getByTestId('fact-check-0-claim-0-badge'));
+    await waitFor(() => expect(opened()).toEqual(['https://thefederal.com/story']));
+  });
+
+  it('shows no number for an index the row does not hold, and drops the bottom list', async () => {
+    await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [1, 7, -1] }]));
+    const panel = await renderPanel();
+
+    expect(panel.getByTestId('fact-check-0-claim-0-source-0')).toBeTruthy();
+    expect(panel.queryByTestId('fact-check-0-claim-0-source-1')).toBeNull();
+    expect(panel.queryByTestId('fact-check-0-citations')).toBeNull();
+    expect(panel.queryByText('3 sources')).toBeNull();
+  });
+
+  it('draws a plain badge for a claim nothing grounded', async () => {
+    await seed(
+      sourced([
+        { claim: 'The party was founded in May.', assessment: 'unverifiable', sources: [] },
+        { claim: 'Leaders were detained.', assessment: 'supported', sources: [0] },
+      ]),
+    );
+    const panel = await renderPanel();
+
+    const plain = panel.getByTestId('fact-check-0-claim-0');
+    expect(within(plain).getByText('Only on this site')).toBeTruthy();
+    expect(panel.queryByTestId('fact-check-0-claim-0-badge')).toBeNull();
+    expect(panel.queryByTestId('fact-check-0-claim-0-source-0')).toBeNull();
+    await fireEvent.press(within(plain).getByText('Only on this site'));
+    expect(opened()).toEqual([]);
+  });
+
+  it('keeps the bottom list on an older row, labelled by title, not the redirect host', async () => {
+    await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported' }]));
+    const panel = await renderPanel();
+
+    expect(panel.queryByTestId('fact-check-0-claim-0-badge')).toBeNull();
+    expect(panel.getByText('3 sources')).toBeTruthy();
+    expect(panel.getByText('site0.com')).toBeTruthy();
+    expect(panel.queryByText('vertexaisearch.cloud.google.com')).toBeNull();
+    await fireEvent.press(panel.getByTestId('fact-check-0-citation-1'));
+    await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r1`]));
+  });
+});

@@ -479,7 +479,9 @@
       "partly": "ಬೇರೆ ವರದಿಗಳಿಂದ ಭಾಗಶಃ ದೃಢಪಟ್ಟಿದೆ",
       "contradicted": "ಬೇರೆ ವರದಿಗಳಿಂದ ವಿರೋಧಿಸಲ್ಪಟ್ಟಿದೆ",
       "onlyHere": "ಈ ಸೈಟ್ ಮಾತ್ರ ಇದನ್ನು ವರದಿ ಮಾಡಿದೆ"
-    }
+    },
+    "claimSourceA11y": "ಮೂಲ {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. {{source}} ತೆರೆಯುತ್ತದೆ"
   },
   "sources": {
     "publishers": "ಪ್ರಕಾಶಕರು",

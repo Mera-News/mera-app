@@ -1795,7 +1795,9 @@
       "partly": "Deels bevestigd door andere berichtgeving",
       "contradicted": "Tegengesproken door andere berichtgeving",
       "onlyHere": "Alleen deze site meldt dit"
-    }
+    },
+    "claimSourceA11y": "Bron {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Opent {{source}}"
   },
   "consent": {
     "title": "Voordat je doorgaat",

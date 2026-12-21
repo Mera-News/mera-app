@@ -479,7 +479,9 @@
       "partly": "Επιβεβαιώνεται εν μέρει από άλλες δημοσιογραφικές πηγές",
       "contradicted": "Διαψεύδεται από άλλες δημοσιογραφικές πηγές",
       "onlyHere": "Μόνο αυτός ο ιστότοπος το αναφέρει"
-    }
+    },
+    "claimSourceA11y": "Πηγή {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Ανοίγει το {{source}}"
   },
   "sources": {
     "publishers": "Εκδότες",

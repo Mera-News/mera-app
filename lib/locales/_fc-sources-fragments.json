@@ -1,0 +1,362 @@
+{
+  "af": {
+    "factCheck": {
+      "claimSourceA11y": "Bron {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Maak {{source}} oop"
+    }
+  },
+  "ar": {
+    "factCheck": {
+      "claimSourceA11y": "المصدر {{number}}، {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. يفتح {{source}}"
+    }
+  },
+  "be": {
+    "factCheck": {
+      "claimSourceA11y": "Крыніца {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Адкрываецца {{source}}"
+    }
+  },
+  "bg": {
+    "factCheck": {
+      "claimSourceA11y": "Източник {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Отваря {{source}}"
+    }
+  },
+  "bn": {
+    "factCheck": {
+      "claimSourceA11y": "উৎস {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}। {{source}} খুলবে"
+    }
+  },
+  "ca": {
+    "factCheck": {
+      "claimSourceA11y": "Font {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Obre {{source}}"
+    }
+  },
+  "cs": {
+    "factCheck": {
+      "claimSourceA11y": "Zdroj {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Otevře {{source}}"
+    }
+  },
+  "cy": {
+    "factCheck": {
+      "claimSourceA11y": "Ffynhonnell {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Yn agor {{source}}"
+    }
+  },
+  "da": {
+    "factCheck": {
+      "claimSourceA11y": "Kilde {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Åbner {{source}}"
+    }
+  },
+  "de": {
+    "factCheck": {
+      "claimSourceA11y": "Quelle {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Öffnet {{source}}"
+    }
+  },
+  "el": {
+    "factCheck": {
+      "claimSourceA11y": "Πηγή {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Ανοίγει το {{source}}"
+    }
+  },
+  "en": {
+    "factCheck": {
+      "claimSourceA11y": "Source {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Opens {{source}}"
+    }
+  },
+  "eo": {
+    "factCheck": {
+      "claimSourceA11y": "Fonto {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Malfermas {{source}}"
+    }
+  },
+  "es": {
+    "factCheck": {
+      "claimSourceA11y": "Fuente {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Abre {{source}}"
+    }
+  },
+  "et": {
+    "factCheck": {
+      "claimSourceA11y": "Allikas {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Avab {{source}}"
+    }
+  },
+  "fa": {
+    "factCheck": {
+      "claimSourceA11y": "منبع {{number}}، {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. باز کردن {{source}}"
+    }
+  },
+  "fi": {
+    "factCheck": {
+      "claimSourceA11y": "Lähde {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Avaa {{source}}"
+    }
+  },
+  "fr": {
+    "factCheck": {
+      "claimSourceA11y": "Source {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Ouvre {{source}}"
+    }
+  },
+  "ga": {
+    "factCheck": {
+      "claimSourceA11y": "Foinse {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Osclaíonn {{source}}"
+    }
+  },
+  "gl": {
+    "factCheck": {
+      "claimSourceA11y": "Fonte {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Abre {{source}}"
+    }
+  },
+  "gu": {
+    "factCheck": {
+      "claimSourceA11y": "સ્રોત {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} ખુલશે"
+    }
+  },
+  "he": {
+    "factCheck": {
+      "claimSourceA11y": "מקור {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. נפתח {{source}}"
+    }
+  },
+  "hi": {
+    "factCheck": {
+      "claimSourceA11y": "स्रोत {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} खुलेगा"
+    }
+  },
+  "hr": {
+    "factCheck": {
+      "claimSourceA11y": "Izvor {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Otvara {{source}}"
+    }
+  },
+  "ht": {
+    "factCheck": {
+      "claimSourceA11y": "Sous {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Louvri {{source}}"
+    }
+  },
+  "hu": {
+    "factCheck": {
+      "claimSourceA11y": "{{number}}. forrás, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Megnyitja: {{source}}"
+    }
+  },
+  "id": {
+    "factCheck": {
+      "claimSourceA11y": "Sumber {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Membuka {{source}}"
+    }
+  },
+  "is": {
+    "factCheck": {
+      "claimSourceA11y": "Heimild {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Opnar {{source}}"
+    }
+  },
+  "it": {
+    "factCheck": {
+      "claimSourceA11y": "Fonte {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Apre {{source}}"
+    }
+  },
+  "ja": {
+    "factCheck": {
+      "claimSourceA11y": "情報源{{number}}、{{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}。{{source}}を開きます"
+    }
+  },
+  "ka": {
+    "factCheck": {
+      "claimSourceA11y": "წყარო {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. იხსნება {{source}}"
+    }
+  },
+  "kn": {
+    "factCheck": {
+      "claimSourceA11y": "ಮೂಲ {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} ತೆರೆಯುತ್ತದೆ"
+    }
+  },
+  "ko": {
+    "factCheck": {
+      "claimSourceA11y": "출처 {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} 열림"
+    }
+  },
+  "lt": {
+    "factCheck": {
+      "claimSourceA11y": "Šaltinis {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Atidaromas {{source}}"
+    }
+  },
+  "lv": {
+    "factCheck": {
+      "claimSourceA11y": "Avots {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Atver {{source}}"
+    }
+  },
+  "mk": {
+    "factCheck": {
+      "claimSourceA11y": "Извор {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Се отвора {{source}}"
+    }
+  },
+  "mr": {
+    "factCheck": {
+      "claimSourceA11y": "स्रोत {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} उघडते"
+    }
+  },
+  "ms": {
+    "factCheck": {
+      "claimSourceA11y": "Sumber {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Membuka {{source}}"
+    }
+  },
+  "mt": {
+    "factCheck": {
+      "claimSourceA11y": "Sors {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Jiftaħ {{source}}"
+    }
+  },
+  "nl": {
+    "factCheck": {
+      "claimSourceA11y": "Bron {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Opent {{source}}"
+    }
+  },
+  "no": {
+    "factCheck": {
+      "claimSourceA11y": "Kilde {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Åpner {{source}}"
+    }
+  },
+  "pl": {
+    "factCheck": {
+      "claimSourceA11y": "Źródło {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Otwiera {{source}}"
+    }
+  },
+  "pt-BR": {
+    "factCheck": {
+      "claimSourceA11y": "Fonte {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Abre {{source}}"
+    }
+  },
+  "ro": {
+    "factCheck": {
+      "claimSourceA11y": "Sursa {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Se deschide {{source}}"
+    }
+  },
+  "ru": {
+    "factCheck": {
+      "claimSourceA11y": "Источник {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Открывает {{source}}"
+    }
+  },
+  "sk": {
+    "factCheck": {
+      "claimSourceA11y": "Zdroj {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Otvorí {{source}}"
+    }
+  },
+  "sl": {
+    "factCheck": {
+      "claimSourceA11y": "Vir {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Odpre {{source}}"
+    }
+  },
+  "sq": {
+    "factCheck": {
+      "claimSourceA11y": "Burimi {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Hap {{source}}"
+    }
+  },
+  "sv": {
+    "factCheck": {
+      "claimSourceA11y": "Källa {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Öppnar {{source}}"
+    }
+  },
+  "sw": {
+    "factCheck": {
+      "claimSourceA11y": "Chanzo {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Inafungua {{source}}"
+    }
+  },
+  "ta": {
+    "factCheck": {
+      "claimSourceA11y": "ஆதாரம் {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} திறக்கும்"
+    }
+  },
+  "te": {
+    "factCheck": {
+      "claimSourceA11y": "మూలం {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} తెరుచుకుంటుంది"
+    }
+  },
+  "th": {
+    "factCheck": {
+      "claimSourceA11y": "แหล่งที่มา {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. เปิด {{source}}"
+    }
+  },
+  "tl": {
+    "factCheck": {
+      "claimSourceA11y": "Pinagmulan {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Bubuksan ang {{source}}"
+    }
+  },
+  "tr": {
+    "factCheck": {
+      "claimSourceA11y": "Kaynak {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. {{source}} açılır"
+    }
+  },
+  "uk": {
+    "factCheck": {
+      "claimSourceA11y": "Джерело {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Відкривається {{source}}"
+    }
+  },
+  "ur": {
+    "factCheck": {
+      "claimSourceA11y": "ماخذ {{number}}، {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}۔ {{source}} کھلتا ہے"
+    }
+  },
+  "vi": {
+    "factCheck": {
+      "claimSourceA11y": "Nguồn {{number}}, {{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}. Mở {{source}}"
+    }
+  },
+  "zh-CN": {
+    "factCheck": {
+      "claimSourceA11y": "来源 {{number}}，{{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}。打开 {{source}}"
+    }
+  },
+  "zh-TW": {
+    "factCheck": {
+      "claimSourceA11y": "來源 {{number}}，{{source}}",
+      "badgeOpensSourceA11y": "{{assessment}}。開啟 {{source}}"
+    }
+  }
+}

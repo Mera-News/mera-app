@@ -1797,7 +1797,9 @@
       "partly": "अन्य खबरों से आंशिक रूप से पुष्टि हुई",
       "contradicted": "अन्य खबरों ने इसका खंडन किया है",
       "onlyHere": "यह खबर केवल इसी साइट पर है"
-    }
+    },
+    "claimSourceA11y": "स्रोत {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. {{source}} खुलेगा"
   },
   "consent": {
     "title": "जारी रखने से पहले",

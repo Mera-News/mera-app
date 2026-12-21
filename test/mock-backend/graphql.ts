@@ -404,6 +404,16 @@ query<'allCountries'>('AllCountries', () => ({ allCountries: countries }));
 
 // ---- fact check ---------------------------------------------------------------------
 
+// The sourced documents (claim sources, publisher links) are what the client sends first.
+query<'factCheck'>('GetFactCheckSourced', (c) => ({
+    factCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
+}));
+query<'cachedFactCheck'>('GetCachedFactCheckSourced', (c) => ({
+    cachedFactCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
+}));
+mutation<'requestFactCheck'>('RequestFactCheckAgainSourced', (c) => ({
+    requestFactCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
+}));
 query<'factCheck'>('GetFactCheck', (c) => ({
     factCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
 }));

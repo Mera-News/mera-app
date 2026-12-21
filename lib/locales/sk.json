@@ -529,7 +529,9 @@
       "partly": "Čiastočne potvrdili iné správy",
       "contradicted": "Iné správy s tým nesúhlasia",
       "onlyHere": "Len tento web o tom informuje"
-    }
+    },
+    "claimSourceA11y": "Zdroj {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Otvorí {{source}}"
   },
   "sources": {
     "publishers": "Vydavatelia",

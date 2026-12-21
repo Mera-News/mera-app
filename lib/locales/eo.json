@@ -479,7 +479,9 @@
       "partly": "Parte konfirmite de alia raportado",
       "contradicted": "Kontraŭdirite de alia raportado",
       "onlyHere": "Nur ĉi tiu retejo raportas ĝin"
-    }
+    },
+    "claimSourceA11y": "Fonto {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Malfermas {{source}}"
   },
   "sources": {
     "publishers": "Eldonistoj",

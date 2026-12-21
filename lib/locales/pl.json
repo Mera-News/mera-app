@@ -1887,7 +1887,9 @@
       "partly": "Częściowo potwierdzone przez inne źródła",
       "contradicted": "Zaprzeczone przez inne źródła",
       "onlyHere": "Tylko ten serwis to podaje"
-    }
+    },
+    "claimSourceA11y": "Źródło {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Otwiera {{source}}"
   },
   "consent": {
     "title": "Zanim będziesz kontynuować",

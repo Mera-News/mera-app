@@ -479,7 +479,9 @@
       "partly": "دوسری رپورٹنگ سے جزوی طور پر تصدیق شدہ",
       "contradicted": "دوسری رپورٹنگ سے تردید شدہ",
       "onlyHere": "یہ خبر صرف اسی سائٹ پر ہے"
-    }
+    },
+    "claimSourceA11y": "ماخذ {{number}}، {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}۔ {{source}} کھلتا ہے"
   },
   "sources": {
     "publishers": "ناشرین",

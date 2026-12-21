@@ -1772,7 +1772,9 @@
       "partly": "ยืนยันบางส่วนโดยรายงานข่าวอื่น",
       "contradicted": "ขัดแย้งกับรายงานข่าวอื่น",
       "onlyHere": "มีเฉพาะเว็บไซต์นี้ที่รายงาน"
-    }
+    },
+    "claimSourceA11y": "แหล่งที่มา {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. เปิด {{source}}"
   },
   "consent": {
     "title": "ก่อนที่คุณจะดำเนินการต่อ",

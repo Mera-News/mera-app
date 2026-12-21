@@ -20,10 +20,12 @@ import {
 } from '@/lib/fact-check/fact-check-state';
 import {
     buildFactCheckShareMessage,
+    claimSources,
     factCheckContent,
     factCheckTextLabels,
     shareDate,
-    sourceDomain,
+    sourceHref,
+    sourceLabel,
 } from '@/lib/fact-check/fact-check-text';
 import type { FactCheckRow } from '@/lib/fact-check/fact-check-types';
 import { useFactCheck } from '@/lib/fact-check/use-fact-check';
@@ -62,6 +64,10 @@ interface FactCheckPanelProps {
 
 /** Sources shown before "Show N more". */
 const SOURCES_SHOWN = 3;
+/** A 28pt source disc grows to a 44pt target; the 16pt gap between discs keeps two targets apart. */
+const DISC_SLOP = 8;
+/** The 22pt badge grows to 44pt tall. */
+const BADGE_SLOP = { top: 11, bottom: 11, left: 0, right: 8 };
 
 /**
  * The article-detail fact check: a PURE OBSERVER of this device's stored rows
@@ -199,6 +205,13 @@ const FactCheckResult: React.FC<{
     const recheck = recheckState(row.status, payload?.recheckAvailableAt);
     const citations = (payload?.citations ?? []).filter((x) => !!x?.uri);
     const shownCitations = showAllSources ? citations : citations.slice(0, SOURCES_SHOWN);
+    // Same filter as factCheckContent, so index i here is content.claims[i].
+    const claimCitations = (payload?.claims ?? [])
+        .filter((x) => !!x && !!x.claim?.trim())
+        .map((x) => claimSources(payload, x));
+    // A row whose claims point at sources shows them beside each badge; older rows keep the list.
+    const sourced = claimCitations.some((list) => list.length > 0);
+    const digits = new Intl.NumberFormat(appLanguage);
 
     const toneInk: Record<FactCheckTone, string> = { positive: c.positive, caution: c.accentText, neutral: c.ink };
     const rating = (raw: string | null) => {
@@ -361,6 +374,59 @@ const FactCheckResult: React.FC<{
                             <View style={[styles.inset, { backgroundColor: note.box, paddingHorizontal: 12, paddingVertical: 4 }]}>
                                 {content.claims.map((claim, i) => {
                                     const info = describeAssessment(claim.assessment);
+                                    const label: string = t(info.labelKey as never);
+                                    const own = claimCitations[i] ?? [];
+                                    const badge = <Pill text={label} ink={toneInk[info.tone]} fill={c.surfaceRaised} wide={sourced} />;
+                                    if (sourced) {
+                                        return (
+                                            <View
+                                                key={`claim-${i}`}
+                                                testID={`${id}-claim-${i}`}
+                                                style={[
+                                                    styles.claimStacked,
+                                                    i > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line } : null,
+                                                ]}
+                                            >
+                                                <TranslatableDynamic text={claim.claim} size="sm" style={{ color: c.ink }} />
+                                                <View style={styles.claimSources}>
+                                                    {own.length === 0 ? badge : (
+                                                        <Pressable
+                                                            onPress={() => openLink(sourceHref(own[0]))}
+                                                            hitSlop={BADGE_SLOP}
+                                                            accessibilityRole="link"
+                                                            accessibilityLabel={t('factCheck.badgeOpensSourceA11y', {
+                                                                assessment: label,
+                                                                source: sourceLabel(own[0]),
+                                                            })}
+                                                            testID={`${id}-claim-${i}-badge`}
+                                                            style={styles.badgeLink}
+                                                        >
+                                                            {badge}
+                                                        </Pressable>
+                                                    )}
+                                                    {own.map((citation, n) => {
+                                                        const number = digits.format(n + 1);
+                                                        return (
+                                                            <Pressable
+                                                                key={`source-${n}`}
+                                                                onPress={() => openLink(sourceHref(citation))}
+                                                                hitSlop={DISC_SLOP}
+                                                                accessibilityRole="link"
+                                                                accessibilityLabel={t('factCheck.claimSourceA11y', {
+                                                                    number,
+                                                                    source: sourceLabel(citation),
+                                                                })}
+                                                                testID={`${id}-claim-${i}-source-${n}`}
+                                                                style={[styles.disc, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}
+                                                            >
+                                                                <Text style={[styles.discText, { color: c.ink }]}>{number}</Text>
+                                                            </Pressable>
+                                                        );
+                                                    })}
+                                                </View>
+                                            </View>
+                                        );
+                                    }
                                     return (
                                         <View
                                             key={`claim-${i}`}
@@ -373,7 +439,7 @@ const FactCheckResult: React.FC<{
                                             <View style={{ flex: 1 }}>
                                                 <TranslatableDynamic text={claim.claim} size="sm" style={{ color: c.ink }} />
                                             </View>
-                                            <Pill text={t(info.labelKey as never)} ink={toneInk[info.tone]} fill={c.surfaceRaised} />
+                                            {badge}
                                         </View>
                                     );
                                 })}
@@ -381,19 +447,20 @@ const FactCheckResult: React.FC<{
                         </View>
                     ) : null}
 
-                    <View style={[styles.section, { gap: 4 }]} testID={`${id}-citations`}>
+                    {sourced ? null : <View style={[styles.section, { gap: 4 }]} testID={`${id}-citations`}>
                         {citations.length === 0 ? (
                             <Text size="xs" style={{ color: c.ink3 }} testID={`${id}-no-citations`}>{t('factCheck.noCitations')}</Text>
                         ) : (
                             <>
                                 {heading(t('factCheck.sourcesCount', { count: citations.length }))}
                                 {shownCitations.map((citation, i) => {
-                                    const tappable = isSecureUrl(citation.uri);
-                                    const label = sourceDomain(citation.uri);
+                                    const href = sourceHref(citation);
+                                    const tappable = isSecureUrl(href);
+                                    const label = sourceLabel(citation);
                                     return (
                                         <Pressable
                                             key={`citation-${i}`}
-                                            onPress={() => openLink(citation.uri)}
+                                            onPress={() => openLink(href)}
                                             disabled={!tappable}
                                             accessibilityRole="link"
                                             accessibilityLabel={t('factCheck.citationA11y', { source: label })}
@@ -421,7 +488,7 @@ const FactCheckResult: React.FC<{
                                 ) : null}
                             </>
                         )}
-                    </View>
+                    </View>}
 
                     <Text style={[styles.caption, { color: c.ink3 }]}>{t('factCheck.disclaimer')}</Text>
 
@@ -450,8 +517,8 @@ const FactCheckResult: React.FC<{
 };
 
 /** A rating or assessment: neutral fill, the caller's ink. */
-const Pill: React.FC<{ readonly text: string; readonly ink: string; readonly fill: string }> = ({ text, ink, fill }) => (
-    <View style={[styles.pill, { backgroundColor: fill }]}>
+const Pill: React.FC<{ readonly text: string; readonly ink: string; readonly fill: string; readonly wide?: boolean }> = ({ text, ink, fill, wide }) => (
+    <View style={[styles.pill, { backgroundColor: fill }, wide ? { maxWidth: '100%' } : null]}>
         <Text numberOfLines={1} style={[styles.pillText, { color: ink }]}>{text}</Text>
     </View>
 );
@@ -492,6 +559,11 @@ const styles = StyleSheet.create({
     orgName: { flex: 1, fontSize: 14, lineHeight: 21, fontWeight: '700' },
     inset: { borderRadius: 8 },
     claim: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },
+    claimStacked: { gap: 10, paddingVertical: 10 },
+    badgeLink: { maxWidth: '70%' },
+    claimSources: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 16 },
+    disc: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+    discText: { fontSize: 13, lineHeight: 18, fontWeight: '700' },
     pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2, flexShrink: 0, maxWidth: '55%' },
     pillText: { fontSize: 12, lineHeight: 18, fontWeight: '600' },
     sourceRow: {

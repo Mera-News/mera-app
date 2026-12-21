@@ -479,7 +479,9 @@
       "partly": "Að hluta staðfest af annarri fréttaumfjöllun",
       "contradicted": "Stangast á við aðra fréttaumfjöllun",
       "onlyHere": "Aðeins þessi vefur greinir frá þessu"
-    }
+    },
+    "claimSourceA11y": "Heimild {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Opnar {{source}}"
   },
   "sources": {
     "publishers": "Útgefendur",

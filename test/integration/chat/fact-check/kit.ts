@@ -14,9 +14,10 @@ import { fixture, mockGateway, mockGql, server, type GatewayCall, type GatewayRe
 
 export const ASKED_KEY = 'mera_fact_check_asked_v1';
 
-/** The BILLED operation (starts a job on a miss) and the read-only one. */
-export const ASK_OP = 'GetFactCheck';
-export const REREAD_OP = 'GetCachedFactCheck';
+/** The BILLED operation (starts a job on a miss) and the read-only one: the sourced documents,
+ *  which the client sends first. */
+export const ASK_OP = 'GetFactCheckSourced';
+export const REREAD_OP = 'GetCachedFactCheckSourced';
 
 /** A server row. Complete by default; pass `status` for an in-flight one. */
 export function checkRow(over: Partial<FactCheckRow> = {}): FactCheckRow {

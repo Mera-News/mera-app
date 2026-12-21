@@ -479,7 +479,9 @@
       "partly": "სხვა მასალები ნაწილობრივ ადასტურებს",
       "contradicted": "სხვა მასალები ეწინააღმდეგება",
       "onlyHere": "მხოლოდ ეს საიტი წერს ამის შესახებ"
-    }
+    },
+    "claimSourceA11y": "წყარო {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. იხსნება {{source}}"
   },
   "sources": {
     "publishers": "გამომცემლები",

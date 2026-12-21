@@ -479,7 +479,9 @@
       "partly": "Bahagyang kinumpirma ng ibang balita",
       "contradicted": "Salungat sa ibang balita",
       "onlyHere": "Ito lang ang site na nag-ulat nito"
-    }
+    },
+    "claimSourceA11y": "Pinagmulan {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Bubuksan ang {{source}}"
   },
   "sources": {
     "publishers": "Mga publisher",

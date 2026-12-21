@@ -479,7 +479,9 @@
       "partly": "Imethibitishwa kwa sehemu na habari nyingine",
       "contradicted": "Inapingwa na habari nyingine",
       "onlyHere": "Tovuti hii pekee ndiyo inaripoti"
-    }
+    },
+    "claimSourceA11y": "Chanzo {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Inafungua {{source}}"
   },
   "sources": {
     "publishers": "Wachapishaji",

@@ -1771,7 +1771,9 @@
       "partly": "其他報導部分證實",
       "contradicted": "其他報導與此說法相反",
       "onlyHere": "只有這個網站有報導"
-    }
+    },
+    "claimSourceA11y": "來源 {{number}}，{{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}。開啟 {{source}}"
   },
   "consent": {
     "title": "在你繼續之前",
