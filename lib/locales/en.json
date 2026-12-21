@@ -3169,7 +3169,10 @@
         "never": "No end date",
         "week": "In a week",
         "month": "In a month",
-        "quarter": "In 3 months"
+        "quarter": "In 3 months",
+        "pick": "Pick a day",
+        "prevMonth": "Previous month",
+        "nextMonth": "Next month"
       }
     }
   },

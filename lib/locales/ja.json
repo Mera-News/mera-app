@@ -3141,7 +3141,10 @@
         "never": "終了日なし",
         "week": "1週間後",
         "month": "1か月後",
-        "quarter": "3か月後"
+        "quarter": "3か月後",
+        "pick": "日を選択",
+        "prevMonth": "前の月",
+        "nextMonth": "次の月"
       }
     }
   },

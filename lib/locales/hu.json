@@ -3165,7 +3165,10 @@
         "never": "Nincs lejárati dátum",
         "week": "Egy hét múlva",
         "month": "Egy hónap múlva",
-        "quarter": "3 hónap múlva"
+        "quarter": "3 hónap múlva",
+        "pick": "Nap kiválasztása",
+        "prevMonth": "Előző hónap",
+        "nextMonth": "Következő hónap"
       }
     }
   },

@@ -3176,7 +3176,10 @@
         "never": "Nessuna data di fine",
         "week": "Tra una settimana",
         "month": "Tra un mese",
-        "quarter": "Tra 3 mesi"
+        "quarter": "Tra 3 mesi",
+        "pick": "Scegli un giorno",
+        "prevMonth": "Mese precedente",
+        "nextMonth": "Mese successivo"
       }
     }
   },

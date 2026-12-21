@@ -3313,7 +3313,10 @@
         "never": "Bez data konce",
         "week": "Za týden",
         "month": "Za měsíc",
-        "quarter": "Za 3 měsíce"
+        "quarter": "Za 3 měsíce",
+        "pick": "Vyberte den",
+        "prevMonth": "Předchozí měsíc",
+        "nextMonth": "Další měsíc"
       }
     }
   },

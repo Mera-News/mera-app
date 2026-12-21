@@ -3313,7 +3313,10 @@
         "never": "Pabaigos datos nėra",
         "week": "Po savaitės",
         "month": "Po mėnesio",
-        "quarter": "Po 3 mėnesių"
+        "quarter": "Po 3 mėnesių",
+        "pick": "Pasirinkti dieną",
+        "prevMonth": "Ankstesnis mėnuo",
+        "nextMonth": "Kitas mėnuo"
       }
     }
   },

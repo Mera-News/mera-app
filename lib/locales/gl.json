@@ -3239,7 +3239,10 @@
         "never": "Sen data de fin",
         "week": "Nunha semana",
         "month": "Nun mes",
-        "quarter": "En 3 meses"
+        "quarter": "En 3 meses",
+        "pick": "Escolle un día",
+        "prevMonth": "Mes anterior",
+        "nextMonth": "Mes seguinte"
       }
     }
   },

@@ -3239,7 +3239,10 @@
         "never": "Sense data de fi",
         "week": "En una setmana",
         "month": "En un mes",
-        "quarter": "En 3 mesos"
+        "quarter": "En 3 mesos",
+        "pick": "Tria un dia",
+        "prevMonth": "Mes anterior",
+        "nextMonth": "Mes següent"
       }
     }
   },

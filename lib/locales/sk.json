@@ -3313,7 +3313,10 @@
         "never": "Bez dátumu konca",
         "week": "O týždeň",
         "month": "O mesiac",
-        "quarter": "O 3 mesiace"
+        "quarter": "O 3 mesiace",
+        "pick": "Vybrať deň",
+        "prevMonth": "Predchádzajúci mesiac",
+        "nextMonth": "Nasledujúci mesiac"
       }
     }
   },

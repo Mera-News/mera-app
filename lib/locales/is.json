@@ -3165,7 +3165,10 @@
         "never": "Engin lokadagsetning",
         "week": "Eftir viku",
         "month": "Eftir mánuð",
-        "quarter": "Eftir 3 mánuði"
+        "quarter": "Eftir 3 mánuði",
+        "pick": "Veldu dag",
+        "prevMonth": "Fyrri mánuður",
+        "nextMonth": "Næsti mánuður"
       }
     }
   },

@@ -3461,7 +3461,10 @@
         "never": "Dim dyddiad gorffen",
         "week": "Mewn wythnos",
         "month": "Mewn mis",
-        "quarter": "Mewn 3 mis"
+        "quarter": "Mewn 3 mis",
+        "pick": "Dewis diwrnod",
+        "prevMonth": "Mis blaenorol",
+        "nextMonth": "Mis nesaf"
       }
     }
   },

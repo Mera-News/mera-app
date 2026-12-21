@@ -3165,7 +3165,10 @@
         "never": "Walang petsa ng pagtatapos",
         "week": "Sa isang linggo",
         "month": "Sa isang buwan",
-        "quarter": "Sa 3 buwan"
+        "quarter": "Sa 3 buwan",
+        "pick": "Pumili ng araw",
+        "prevMonth": "Nakaraang buwan",
+        "nextMonth": "Susunod na buwan"
       }
     }
   },

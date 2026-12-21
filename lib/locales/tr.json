@@ -3170,7 +3170,10 @@
         "never": "Bitiş tarihi yok",
         "week": "Bir hafta sonra",
         "month": "Bir ay sonra",
-        "quarter": "3 ay sonra"
+        "quarter": "3 ay sonra",
+        "pick": "Bir gün seç",
+        "prevMonth": "Önceki ay",
+        "nextMonth": "Sonraki ay"
       }
     }
   },

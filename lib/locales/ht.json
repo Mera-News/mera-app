@@ -3165,7 +3165,10 @@
         "never": "Pa gen dat fini",
         "week": "Nan yon semèn",
         "month": "Nan yon mwa",
-        "quarter": "Nan 3 mwa"
+        "quarter": "Nan 3 mwa",
+        "pick": "Chwazi yon jou",
+        "prevMonth": "Mwa anvan",
+        "nextMonth": "Mwa swivan"
       }
     }
   },

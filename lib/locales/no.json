@@ -3165,7 +3165,10 @@
         "never": "Ingen sluttdato",
         "week": "Om en uke",
         "month": "Om en måned",
-        "quarter": "Om 3 måneder"
+        "quarter": "Om 3 måneder",
+        "pick": "Velg en dag",
+        "prevMonth": "Forrige måned",
+        "nextMonth": "Neste måned"
       }
     }
   },

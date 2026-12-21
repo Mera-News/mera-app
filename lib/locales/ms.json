@@ -3091,7 +3091,10 @@
         "never": "Tiada tarikh tamat",
         "week": "Dalam seminggu",
         "month": "Dalam sebulan",
-        "quarter": "Dalam 3 bulan"
+        "quarter": "Dalam 3 bulan",
+        "pick": "Pilih hari",
+        "prevMonth": "Bulan sebelumnya",
+        "nextMonth": "Bulan seterusnya"
       }
     }
   },

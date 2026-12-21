@@ -3165,7 +3165,10 @@
         "never": "Pa datë mbarimi",
         "week": "Pas një jave",
         "month": "Pas një muaji",
-        "quarter": "Pas 3 muajsh"
+        "quarter": "Pas 3 muajsh",
+        "pick": "Zgjidh një ditë",
+        "prevMonth": "Muaji i mëparshëm",
+        "nextMonth": "Muaji i ardhshëm"
       }
     }
   },

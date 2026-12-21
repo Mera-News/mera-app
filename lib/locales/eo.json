@@ -3165,7 +3165,10 @@
         "never": "Sen fina dato",
         "week": "Post unu semajno",
         "month": "Post unu monato",
-        "quarter": "Post 3 monatoj"
+        "quarter": "Post 3 monatoj",
+        "pick": "Elekti tagon",
+        "prevMonth": "Antaŭa monato",
+        "nextMonth": "Sekva monato"
       }
     }
   },

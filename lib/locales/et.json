@@ -3165,7 +3165,10 @@
         "never": "Lõppkuupäev puudub",
         "week": "Nädala pärast",
         "month": "Kuu pärast",
-        "quarter": "3 kuu pärast"
+        "quarter": "3 kuu pärast",
+        "pick": "Vali kuupäev",
+        "prevMonth": "Eelmine kuu",
+        "nextMonth": "Järgmine kuu"
       }
     }
   },

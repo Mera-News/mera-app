@@ -3239,7 +3239,10 @@
         "never": "Fără dată de sfârșit",
         "week": "Peste o săptămână",
         "month": "Peste o lună",
-        "quarter": "Peste 3 luni"
+        "quarter": "Peste 3 luni",
+        "pick": "Alege o zi",
+        "prevMonth": "Luna anterioară",
+        "nextMonth": "Luna următoare"
       }
     }
   },
