@@ -1304,7 +1304,10 @@
     "cardCancelled": "Добре, нищо не се промени",
     "changeUndone": "Отменено",
     "cardTapHint": "Докосни опция по-горе.",
-    "factFollowedTitle": "Следиш като история"
+    "factFollowedTitle": "Следиш като история",
+    "modeTitle": "Режим",
+    "modeFast": "Бърз",
+    "modeThinking": "Размисъл"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не искам статии като тази: \"{{title}}\". Помогни ми да коригирам предложенията си.",

@@ -1418,7 +1418,10 @@
     "cardCancelled": "Tajjeb, xejn ma nbidel",
     "changeUndone": "Imġiba lura",
     "cardTapHint": "Agħfas għażla hawn fuq.",
-    "factFollowedTitle": "Qed issegwi bħala storja"
+    "factFollowedTitle": "Qed issegwi bħala storja",
+    "modeTitle": "Mod",
+    "modeFast": "Malajr",
+    "modeThinking": "Ħsieb"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ma rridx artikli bħal dan: \"{{title}}\". Għinni naġġusta s-suġġerimenti tiegħi.",

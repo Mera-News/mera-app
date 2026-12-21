@@ -838,7 +838,10 @@
     "cardCancelled": "ได้เลย ไม่มีอะไรเปลี่ยนแปลง",
     "changeUndone": "เลิกทำแล้ว",
     "cardTapHint": "แตะตัวเลือกด้านบน",
-    "factFollowedTitle": "กำลังติดตามเป็นเรื่อง"
+    "factFollowedTitle": "กำลังติดตามเป็นเรื่อง",
+    "modeTitle": "โหมด",
+    "modeFast": "เร็ว",
+    "modeThinking": "คิดลึก"
   },
   "articleFeedback": {
     "thumbsDownMessage": "ฉันไม่ต้องการบทความแบบนี้: \"{{title}}\" ช่วยปรับคำแนะนำของฉันหน่อย",

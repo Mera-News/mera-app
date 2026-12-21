@@ -1304,7 +1304,10 @@
     "cardCancelled": "సరే, ఏమీ మారలేదు",
     "changeUndone": "రద్దు చేయబడింది",
     "cardTapHint": "పైన ఒక ఎంపికపై నొక్కండి.",
-    "factFollowedTitle": "కథగా అనుసరిస్తోంది"
+    "factFollowedTitle": "కథగా అనుసరిస్తోంది",
+    "modeTitle": "మోడ్",
+    "modeFast": "వేగం",
+    "modeThinking": "ఆలోచన"
   },
   "articleFeedback": {
     "thumbsDownMessage": "ఇలాంటి కథనాలు నాకు వద్దు: \"{{title}}\". నా సూచనలను మార్చడంలో సహాయం చేయండి.",

@@ -841,7 +841,10 @@
     "cardCancelled": "Được rồi, chưa có gì thay đổi",
     "changeUndone": "Đã hoàn tác",
     "cardTapHint": "Chọn một tùy chọn phía trên.",
-    "factFollowedTitle": "Đang theo dõi như một câu chuyện"
+    "factFollowedTitle": "Đang theo dõi như một câu chuyện",
+    "modeTitle": "Chế độ",
+    "modeFast": "Nhanh",
+    "modeThinking": "Suy nghĩ"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Tôi không muốn bài viết như thế này: \"{{title}}\". Hãy giúp tôi điều chỉnh gợi ý của mình.",

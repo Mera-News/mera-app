@@ -1304,7 +1304,10 @@
     "cardCancelled": "კარგი, არაფერი შეცვლილა",
     "changeUndone": "გაუქმდა",
     "cardTapHint": "დააჭირეთ ზემოთ ერთ-ერთ ვარიანტს.",
-    "factFollowedTitle": "ისტორიის თვალყურის დევნება"
+    "factFollowedTitle": "ისტორიის თვალყურის დევნება",
+    "modeTitle": "რეჟიმი",
+    "modeFast": "სწრაფი",
+    "modeThinking": "ფიქრი"
   },
   "articleFeedback": {
     "thumbsDownMessage": "ასეთი სტატიები არ მინდა: \"{{title}}\". დამეხმარეთ ჩემი შემოთავაზებების მორგებაში.",

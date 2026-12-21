@@ -1342,7 +1342,10 @@
     "cardCancelled": "בסדר, שום דבר לא השתנה",
     "changeUndone": "בוטל",
     "cardTapHint": "לחץ על אפשרות למעלה.",
-    "factFollowedTitle": "במעקב אחר כתבה"
+    "factFollowedTitle": "במעקב אחר כתבה",
+    "modeTitle": "מצב",
+    "modeFast": "מהיר",
+    "modeThinking": "חשיבה"
   },
   "articleFeedback": {
     "thumbsDownMessage": "אני לא רוצה כתבות כמו זו: \"{{title}}\". עזור לי לכוונן את ההצעות שלי.",

@@ -1342,7 +1342,10 @@
     "cardCancelled": "Bine, nu s-a schimbat nimic",
     "changeUndone": "Anulat",
     "cardTapHint": "Apasă o opțiune de mai sus.",
-    "factFollowedTitle": "Urmărești ca poveste"
+    "factFollowedTitle": "Urmărești ca poveste",
+    "modeTitle": "Mod",
+    "modeFast": "Rapid",
+    "modeThinking": "Gândire"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nu vreau articole ca acesta: \"{{title}}\". Ajută-mă să ajustez sugestiile.",

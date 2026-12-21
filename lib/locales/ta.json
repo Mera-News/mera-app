@@ -1304,7 +1304,10 @@
     "cardCancelled": "சரி, எதுவும் மாறவில்லை",
     "changeUndone": "மாற்றம் திரும்பப் பெறப்பட்டது",
     "cardTapHint": "மேலே உள்ள ஒரு விருப்பத்தைத் தட்டவும்.",
-    "factFollowedTitle": "கதையாகப் பின்தொடர்கிறது"
+    "factFollowedTitle": "கதையாகப் பின்தொடர்கிறது",
+    "modeTitle": "பயன்முறை",
+    "modeFast": "வேகம்",
+    "modeThinking": "சிந்தனை"
   },
   "articleFeedback": {
     "thumbsDownMessage": "இது போன்ற கட்டுரைகள் எனக்கு வேண்டாம்: \"{{title}}\". என் பரிந்துரைகளை மாற்ற உதவுங்கள்.",

@@ -1304,7 +1304,10 @@
     "cardCancelled": "Okei, ingenting ble endret",
     "changeUndone": "Angret",
     "cardTapHint": "Trykk på et alternativ over.",
-    "factFollowedTitle": "Følger som en historie"
+    "factFollowedTitle": "Følger som en historie",
+    "modeTitle": "Modus",
+    "modeFast": "Hurtig",
+    "modeThinking": "Tenker"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Jeg vil ikke ha artikler som dette: \"{{title}}\". Hjelp meg å justere forslagene mine.",

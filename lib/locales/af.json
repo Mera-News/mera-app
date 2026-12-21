@@ -1304,7 +1304,10 @@
     "cardCancelled": "Goed, niks het verander nie",
     "changeUndone": "Ontdoen",
     "cardTapHint": "Tik 'n opsie hierbo.",
-    "factFollowedTitle": "Volg as 'n storie"
+    "factFollowedTitle": "Volg as 'n storie",
+    "modeTitle": "Modus",
+    "modeFast": "Vinnig",
+    "modeThinking": "Dink"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ek wil nie artikels soos hierdie hê nie: \"{{title}}\". Help my om my voorstelle aan te pas.",

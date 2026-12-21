@@ -1380,7 +1380,10 @@
     "cardCancelled": "V redu, nič se ni spremenilo",
     "changeUndone": "Razveljavljeno",
     "cardTapHint": "Tapnite eno od možnosti zgoraj.",
-    "factFollowedTitle": "Spremljanje zgodbe"
+    "factFollowedTitle": "Spremljanje zgodbe",
+    "modeTitle": "Način",
+    "modeFast": "Hitro",
+    "modeThinking": "Razmišljanje"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Tovrstnih člankov ne želim: \"{{title}}\". Pomagaj mi prilagoditi predloge.",

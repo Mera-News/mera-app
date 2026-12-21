@@ -1342,7 +1342,10 @@
     "cardCancelled": "Vale, non cambiou nada",
     "changeUndone": "Desfeito",
     "cardTapHint": "Toca unha opción de arriba.",
-    "factFollowedTitle": "Seguindo como historia"
+    "factFollowedTitle": "Seguindo como historia",
+    "modeTitle": "Modo",
+    "modeFast": "Rápido",
+    "modeThinking": "Pensando"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Non quero artigos coma este: \"{{title}}\". Axúdame a axustar as miñas suxestións.",

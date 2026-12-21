@@ -1304,7 +1304,10 @@
     "cardCancelled": "Во ред, ништо не е променето",
     "changeUndone": "Поништено",
     "cardTapHint": "Допрни една опција погоре.",
-    "factFollowedTitle": "Следиш како приказна"
+    "factFollowedTitle": "Следиш како приказна",
+    "modeTitle": "Режим",
+    "modeFast": "Брз",
+    "modeThinking": "Размислување"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не сакам вакви статии: \"{{title}}\". Помогни ми да ги приспособам предлозите.",

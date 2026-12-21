@@ -1304,7 +1304,10 @@
     "cardCancelled": "ઠીક છે, કંઈ બદલાયું નથી",
     "changeUndone": "પાછું લેવાયું",
     "cardTapHint": "ઉપરનો વિકલ્પ ટૅપ કરો.",
-    "factFollowedTitle": "વાર્તા તરીકે ફોલો કરી રહ્યા છીએ"
+    "factFollowedTitle": "વાર્તા તરીકે ફોલો કરી રહ્યા છીએ",
+    "modeTitle": "મોડ",
+    "modeFast": "ઝડપી",
+    "modeThinking": "વિચારવું"
   },
   "articleFeedback": {
     "thumbsDownMessage": "મને આવા લેખ નથી જોઈતા: \"{{title}}\". મારા સૂચનો ગોઠવવામાં મદદ કરો.",

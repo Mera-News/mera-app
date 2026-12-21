@@ -837,7 +837,10 @@
     "cardCancelled": "わかりました。何も変更していません",
     "changeUndone": "元に戻しました",
     "cardTapHint": "上の選択肢をタップしてください。",
-    "factFollowedTitle": "ストーリーとしてフォロー中"
+    "factFollowedTitle": "ストーリーとしてフォロー中",
+    "modeTitle": "モード",
+    "modeFast": "高速",
+    "modeThinking": "思考"
   },
   "articleFeedback": {
     "thumbsDownMessage": "このような記事は見たくありません:「{{title}}」。提案の調整を手伝ってください。",

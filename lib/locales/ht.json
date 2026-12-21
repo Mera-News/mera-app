@@ -1304,7 +1304,10 @@
     "cardCancelled": "Dakò, pa t gen anyen ki chanje",
     "changeUndone": "Anile",
     "cardTapHint": "Tape yon opsyon ki anwo a.",
-    "factFollowedTitle": "Ap swiv li kòm yon istwa"
+    "factFollowedTitle": "Ap swiv li kòm yon istwa",
+    "modeTitle": "Mòd",
+    "modeFast": "Rapid",
+    "modeThinking": "Reflechi"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Mwen pa vle atik tankou sa a: \"{{title}}\". Ede m ajiste sijesyon mwen yo.",

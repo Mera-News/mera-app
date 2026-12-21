@@ -1418,7 +1418,10 @@
     "cardCancelled": "Ceart go leor, níor athraíodh aon rud",
     "changeUndone": "Cealaithe",
     "cardTapHint": "Tapáil rogha thuas.",
-    "factFollowedTitle": "Scéal á leanúint"
+    "factFollowedTitle": "Scéal á leanúint",
+    "modeTitle": "Modh",
+    "modeFast": "Tapa",
+    "modeThinking": "Machnamh"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ní theastaíonn uaim altanna mar seo: \"{{title}}\". Cabhraigh liom mo mholtaí a choigeartú.",

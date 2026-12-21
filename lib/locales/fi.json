@@ -1304,7 +1304,10 @@
     "cardCancelled": "Selvä, mitään ei muuttunut",
     "changeUndone": "Peruttu",
     "cardTapHint": "Napauta yllä olevaa vaihtoehtoa.",
-    "factFollowedTitle": "Seurataan juttuna"
+    "factFollowedTitle": "Seurataan juttuna",
+    "modeTitle": "Tila",
+    "modeFast": "Nopea",
+    "modeThinking": "Pohdinta"
   },
   "articleFeedback": {
     "thumbsDownMessage": "En halua tämäntyyppisiä artikkeleita: \"{{title}}\". Auta minua säätämään ehdotuksiani.",

@@ -1304,7 +1304,10 @@
     "cardCancelled": "ٹھیک ہے، کچھ تبدیل نہیں ہوا",
     "changeUndone": "واپس لے لیا گیا",
     "cardTapHint": "اوپر کوئی آپشن ٹیپ کریں۔",
-    "factFollowedTitle": "کہانی کے طور پر فالو کیا جا رہا ہے"
+    "factFollowedTitle": "کہانی کے طور پر فالو کیا جا رہا ہے",
+    "modeTitle": "موڈ",
+    "modeFast": "تیز",
+    "modeThinking": "سوچ بچار"
   },
   "articleFeedback": {
     "thumbsDownMessage": "مجھے اس جیسے مضامین نہیں چاہییں: \"{{title}}\"۔ میری تجاویز ایڈجسٹ کرنے میں مدد کریں۔",

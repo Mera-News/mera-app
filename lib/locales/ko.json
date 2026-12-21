@@ -837,7 +837,10 @@
     "cardCancelled": "알겠어요, 아무것도 바뀌지 않았어요",
     "changeUndone": "되돌렸어요",
     "cardTapHint": "위 옵션을 누르세요.",
-    "factFollowedTitle": "스토리로 팔로우 중"
+    "factFollowedTitle": "스토리로 팔로우 중",
+    "modeTitle": "모드",
+    "modeFast": "빠른 응답",
+    "modeThinking": "깊은 생각"
   },
   "articleFeedback": {
     "thumbsDownMessage": "이런 기사는 원하지 않아요: \"{{title}}\". 추천을 조정하도록 도와주세요.",

@@ -1304,7 +1304,10 @@
     "cardCancelled": "Selge, midagi ei muutunud",
     "changeUndone": "Tagasi võetud",
     "cardTapHint": "Puuduta ülal olevat valikut.",
-    "factFollowedTitle": "Loo jälgimine"
+    "factFollowedTitle": "Loo jälgimine",
+    "modeTitle": "Režiim",
+    "modeFast": "Kiire",
+    "modeThinking": "Mõtlemine"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ma ei soovi selliseid artikleid: \"{{title}}\". Aita mul oma soovitusi kohandada.",

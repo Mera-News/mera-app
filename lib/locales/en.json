@@ -1308,7 +1308,10 @@
     "cardCancelled": "Okay, nothing changed",
     "changeUndone": "Undone",
     "cardTapHint": "Tap an option above.",
-    "factFollowedTitle": "Following as a story"
+    "factFollowedTitle": "Following as a story",
+    "modeTitle": "Mode",
+    "modeFast": "Fast",
+    "modeThinking": "Thinking"
   },
   "articleFeedback": {
     "thumbsDownMessage": "I don't want articles like this: \"{{title}}\". Help me adjust my suggestions.",

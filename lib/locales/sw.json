@@ -1304,7 +1304,10 @@
     "cardCancelled": "Sawa, hakuna kilichobadilika",
     "changeUndone": "Imerudishwa",
     "cardTapHint": "Gusa chaguo lililo juu.",
-    "factFollowedTitle": "Unafuatilia kama hadithi"
+    "factFollowedTitle": "Unafuatilia kama hadithi",
+    "modeTitle": "Hali",
+    "modeFast": "Haraka",
+    "modeThinking": "Kufikiri"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Sitaki makala kama hii: \"{{title}}\". Nisaidie kurekebisha mapendekezo yangu.",

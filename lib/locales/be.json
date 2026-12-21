@@ -1380,7 +1380,10 @@
     "cardCancelled": "Добра, нічога не змянілася",
     "changeUndone": "Скасавана",
     "cardTapHint": "Націсніце варыянт вышэй.",
-    "factFollowedTitle": "Падпіска на гісторыю"
+    "factFollowedTitle": "Падпіска на гісторыю",
+    "modeTitle": "Рэжым",
+    "modeFast": "Хуткі",
+    "modeThinking": "Разважанне"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Я не хачу такіх артыкулаў: \"{{title}}\". Дапамажыце мне наладзіць рэкамендацыі.",

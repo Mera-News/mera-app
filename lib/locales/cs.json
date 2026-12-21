@@ -1380,7 +1380,10 @@
     "cardCancelled": "Dobře, nic se nezměnilo",
     "changeUndone": "Vráceno zpět",
     "cardTapHint": "Klepněte na možnost nahoře.",
-    "factFollowedTitle": "Sledování jako příběh"
+    "factFollowedTitle": "Sledování jako příběh",
+    "modeTitle": "Režim",
+    "modeFast": "Rychlý",
+    "modeThinking": "Přemýšlení"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Tyhle články nechci: \"{{title}}\". Pomozte mi upravit návrhy.",

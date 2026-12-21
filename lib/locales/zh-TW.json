@@ -837,7 +837,10 @@
     "cardCancelled": "好的，沒有任何變更",
     "changeUndone": "已復原",
     "cardTapHint": "點選上方選項。",
-    "factFollowedTitle": "正在追蹤為故事"
+    "factFollowedTitle": "正在追蹤為故事",
+    "modeTitle": "模式",
+    "modeFast": "快速",
+    "modeThinking": "思考"
   },
   "articleFeedback": {
     "thumbsDownMessage": "我不想要這樣的文章:「{{title}}」。請幫我調整我的建議。",

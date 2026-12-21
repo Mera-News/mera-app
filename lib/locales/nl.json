@@ -856,7 +856,10 @@
     "cardCancelled": "Oké, er is niets veranderd",
     "changeUndone": "Ongedaan gemaakt",
     "cardTapHint": "Tik hierboven op een optie.",
-    "factFollowedTitle": "Verhaal wordt gevolgd"
+    "factFollowedTitle": "Verhaal wordt gevolgd",
+    "modeTitle": "Modus",
+    "modeFast": "Snel",
+    "modeThinking": "Denken"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ik wil geen artikelen zoals dit: \"{{title}}\". Help me mijn suggesties aan te passen.",

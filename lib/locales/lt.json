@@ -1380,7 +1380,10 @@
     "cardCancelled": "Gerai, niekas nepasikeitė",
     "changeUndone": "Atšaukta",
     "cardTapHint": "Bakstelėkite parinktį viršuje.",
-    "factFollowedTitle": "Sekama kaip istorija"
+    "factFollowedTitle": "Sekama kaip istorija",
+    "modeTitle": "Režimas",
+    "modeFast": "Greitas",
+    "modeThinking": "Mąstymas"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nenoriu tokių straipsnių: \"{{title}}\". Padėkite man pakeisti pasiūlymus.",

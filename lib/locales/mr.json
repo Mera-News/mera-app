@@ -1304,7 +1304,10 @@
     "cardCancelled": "ठीक आहे, काहीही बदलले नाही",
     "changeUndone": "पूर्ववत केले",
     "cardTapHint": "वरीलपैकी एक पर्याय निवडा.",
-    "factFollowedTitle": "कथा म्हणून फॉलो करत आहे"
+    "factFollowedTitle": "कथा म्हणून फॉलो करत आहे",
+    "modeTitle": "मोड",
+    "modeFast": "जलद",
+    "modeThinking": "विचार"
   },
   "articleFeedback": {
     "thumbsDownMessage": "मला \"{{title}}\" सारखे लेख नको आहेत. माझ्या सूचना बदलण्यास मदत करा.",

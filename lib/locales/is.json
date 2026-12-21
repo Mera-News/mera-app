@@ -1304,7 +1304,10 @@
     "cardCancelled": "Allt í lagi, ekkert breyttist",
     "changeUndone": "Afturkallað",
     "cardTapHint": "Ýttu á valkost hér að ofan.",
-    "factFollowedTitle": "Fylgist sem frétt"
+    "factFollowedTitle": "Fylgist sem frétt",
+    "modeTitle": "Ham",
+    "modeFast": "Hratt",
+    "modeThinking": "Íhugun"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ég vil ekki greinar eins og þessa: \"{{title}}\". Hjálpaðu mér að laga tillögurnar mínar.",

@@ -1304,7 +1304,10 @@
     "cardCancelled": "Rendben, semmi nem változott",
     "changeUndone": "Visszavonva",
     "cardTapHint": "Koppints egy fenti lehetőségre.",
-    "factFollowedTitle": "Követés történetként"
+    "factFollowedTitle": "Követés történetként",
+    "modeTitle": "Mód",
+    "modeFast": "Gyors",
+    "modeThinking": "Gondolkodás"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nem szeretnék ilyen cikkeket: \"{{title}}\". Segíts finomítani a javaslataimat.",

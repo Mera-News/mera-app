@@ -1304,7 +1304,10 @@
     "cardCancelled": "ಸರಿ, ಏನೂ ಬದಲಾಗಿಲ್ಲ",
     "changeUndone": "ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ",
     "cardTapHint": "ಮೇಲಿನ ಆಯ್ಕೆಯನ್ನು ಒತ್ತಿ.",
-    "factFollowedTitle": "ಕಥೆಯಾಗಿ ಫಾಲೋ ಮಾಡಲಾಗುತ್ತಿದೆ"
+    "factFollowedTitle": "ಕಥೆಯಾಗಿ ಫಾಲೋ ಮಾಡಲಾಗುತ್ತಿದೆ",
+    "modeTitle": "ಮೋಡ್",
+    "modeFast": "ವೇಗ",
+    "modeThinking": "ಯೋಚನೆ"
   },
   "articleFeedback": {
     "thumbsDownMessage": "ಇಂತಹ ಲೇಖನಗಳು ನನಗೆ ಬೇಡ: \"{{title}}\". ನನ್ನ ಸಲಹೆಗಳನ್ನು ಸರಿಪಡಿಸಲು ಸಹಾಯ ಮಾಡಿ.",
