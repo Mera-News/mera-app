@@ -860,7 +860,18 @@
     "factRemovedTitle": "Dejstvo odstranjeno",
     "factRemovedBody": "Mera za \"{{statement}}\" ni našla novičarskih tem, zato je to dejstvo odstranila. Ne bo se več uporabljalo v klepetu ali viru. Dodate ga lahko znova z drugačnim zapisom.",
     "factRemovedAction": "Dodaj znova",
-    "factRemovedDraft": "Zapomnite si o meni: {{statement}}"
+    "factRemovedDraft": "Zapomnite si o meni: {{statement}}",
+    "factsEndedTitle_one": "Eno dejstvo se je končalo",
+    "factsEndedTitle_two": "Dve dejstvi sta se končali",
+    "factsEndedTitle_few": "{{count}} dejstva so se končala",
+    "factsEndedTitle_other": "{{count}} dejstev se je končalo",
+    "factsEndedBody_one": "Datum konca je minil, zato je Mera odstranila »{{statements}}« in njegove teme. Članki, ki jih že imate, ostanejo.",
+    "factsEndedBody_two": "Datuma konca sta minila, zato je Mera odstranila »{{statements}}« in njuni temi. Članki, ki jih že imate, ostanejo.",
+    "factsEndedBody_few": "Datumi konca so minili, zato je Mera odstranila »{{statements}}« in njihove teme. Članki, ki jih že imate, ostanejo.",
+    "factsEndedBody_other": "Datumi konca so minili, zato je Mera odstranila »{{statements}}« in njihove teme. Članki, ki jih že imate, ostanejo.",
+    "factsEndedUndo": "Razveljavi",
+    "factsEndedRestored": "Spet dodano",
+    "factsEndedUndoGone": "Razveljavitev ni več na voljo"
   },
   "language": {
     "title": "Jezik",
@@ -3293,6 +3304,13 @@
           "Oceania": "Oceanija",
           "Antarctica": "Antarktika"
         }
+      },
+      "ends": {
+        "title": "Konec",
+        "never": "Brez datuma konca",
+        "week": "Čez teden dni",
+        "month": "Čez mesec dni",
+        "quarter": "Čez 3 mesece"
       }
     }
   },

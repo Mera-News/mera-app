@@ -892,7 +892,20 @@
     "factRemovedTitle": "Fíric bainte",
     "factRemovedBody": "Ní raibh Mera in ann topaicí nuachta a aimsiú do \"{{statement}}\", mar sin bhain sé an fhíric seo. Ní úsáidfear í sa chomhrá ná i do Fhotha a thuilleadh. Is féidir leat í a chur ar ais le focail eile.",
     "factRemovedAction": "Cuir ar ais í",
-    "factRemovedDraft": "Cuimhnigh seo fúm: {{statement}}"
+    "factRemovedDraft": "Cuimhnigh seo fúm: {{statement}}",
+    "factsEndedTitle_one": "Críochnaíodh fíric amháin",
+    "factsEndedTitle_two": "Críochnaíodh dhá fhíric",
+    "factsEndedTitle_few": "Críochnaíodh {{count}} fíric",
+    "factsEndedTitle_many": "Críochnaíodh {{count}} fíric",
+    "factsEndedTitle_other": "Críochnaíodh {{count}} fíric",
+    "factsEndedBody_one": "Tháinig a dháta deiridh, mar sin bhain Mera \"{{statements}}\" agus a topaicí de. Fanann na hailt atá agat cheana.",
+    "factsEndedBody_two": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+    "factsEndedBody_few": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+    "factsEndedBody_many": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+    "factsEndedBody_other": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+    "factsEndedUndo": "Cealaigh",
+    "factsEndedRestored": "Curtha ar ais",
+    "factsEndedUndoGone": "Níl an cealú ar fáil a thuilleadh"
   },
   "language": {
     "title": "Teanga",
@@ -3365,6 +3378,13 @@
           "Oceania": "An Aistrail",
           "Antarctica": "An Antartach"
         }
+      },
+      "ends": {
+        "title": "Críochnaíonn",
+        "never": "Gan dáta deiridh",
+        "week": "I gceann seachtaine",
+        "month": "I gceann míosa",
+        "quarter": "I gceann trí mhí"
       }
     }
   },

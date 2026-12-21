@@ -860,7 +860,18 @@
     "factRemovedTitle": "Pašalintas faktas",
     "factRemovedBody": "Mera nerado naujienų temų faktui „{{statement}}“, todėl jį pašalino. Jis nebebus naudojamas pokalbiuose ar jūsų sraute. Galite jį vėl pridėti kitais žodžiais.",
     "factRemovedAction": "Pridėti atgal",
-    "factRemovedDraft": "Prisimink apie mane: {{statement}}"
+    "factRemovedDraft": "Prisimink apie mane: {{statement}}",
+    "factsEndedTitle_one": "Vienas faktas baigėsi",
+    "factsEndedTitle_few": "{{count}} faktai baigėsi",
+    "factsEndedTitle_many": "{{count}} faktų baigėsi",
+    "factsEndedTitle_other": "{{count}} fakto baigėsi",
+    "factsEndedBody_one": "Jo pabaigos data praėjo, todėl Mera pašalino „{{statements}}“ ir jo temas. Straipsniai, kurie jau yra, lieka.",
+    "factsEndedBody_few": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
+    "factsEndedBody_many": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
+    "factsEndedBody_other": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
+    "factsEndedUndo": "Anuliuoti",
+    "factsEndedRestored": "Vėl pridėta",
+    "factsEndedUndoGone": "Anuliuoti nebegalima"
   },
   "language": {
     "title": "Kalba",
@@ -3293,6 +3304,13 @@
           "Oceania": "Okeanija",
           "Antarctica": "Antarktida"
         }
+      },
+      "ends": {
+        "title": "Baigiasi",
+        "never": "Pabaigos datos nėra",
+        "week": "Po savaitės",
+        "month": "Po mėnesio",
+        "quarter": "Po 3 mėnesių"
       }
     }
   },

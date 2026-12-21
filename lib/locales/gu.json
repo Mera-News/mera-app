@@ -796,7 +796,14 @@
     "factRemovedTitle": "એક હકીકત દૂર કરી",
     "factRemovedBody": "મેરાને \"{{statement}}\" માટે સમાચાર વિષયો મળ્યા નહીં, તેથી તેણે આ હકીકત દૂર કરી. હવે તે ચેટ કે તમારા ફીડમાં વપરાશે નહીં. તમે તેને અલગ શબ્દોમાં ફરી ઉમેરી શકો છો.",
     "factRemovedAction": "ફરી ઉમેરો",
-    "factRemovedDraft": "મારા વિશે આ યાદ રાખો: {{statement}}"
+    "factRemovedDraft": "મારા વિશે આ યાદ રાખો: {{statement}}",
+    "factsEndedTitle_one": "એક ફેક્ટ સમાપ્ત થયો",
+    "factsEndedTitle_other": "{{count}} ફેક્ટ સમાપ્ત થયા",
+    "factsEndedBody_one": "તેની સમાપ્તિ તારીખ પૂરી થઈ, તેથી મેરા એ \"{{statements}}\" અને તેના વિષયો કાઢી નાખ્યા. તમારી પાસે પહેલેથી છે તે લેખ રહેશે.",
+    "factsEndedBody_other": "તેમની સમાપ્તિ તારીખો પૂરી થઈ, તેથી મેરા એ \"{{statements}}\" અને તેમના વિષયો કાઢી નાખ્યા. તમારી પાસે પહેલેથી છે તે લેખ રહેશે.",
+    "factsEndedUndo": "પૂર્વવત્ કરો",
+    "factsEndedRestored": "ફરી ઉમેરાયું",
+    "factsEndedUndoGone": "પૂર્વવત્ કરવાનું હવે શક્ય નથી"
   },
   "language": {
     "title": "ભાષા",
@@ -3149,6 +3156,13 @@
           "Oceania": "ઓશનિયા",
           "Antarctica": "અંટાર્કટિકા"
         }
+      },
+      "ends": {
+        "title": "સમાપ્ત થાય છે",
+        "never": "કોઈ સમાપ્તિ તારીખ નથી",
+        "week": "એક અઠવાડિયામાં",
+        "month": "એક મહિનામાં",
+        "quarter": "3 મહિનામાં"
       }
     }
   },

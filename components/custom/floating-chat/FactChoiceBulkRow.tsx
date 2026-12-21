@@ -44,6 +44,7 @@ export interface FactChoiceBulkRowProps {
     questionnaireAttribute: string | null;
     topicSkillId: string | null;
     replaces: string | null;
+    endsAt?: string | null;
   }[];
 }
 
@@ -83,6 +84,7 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
         // Only "Replace all" replaces. A missing target degrades to an add in
         // commitFactChoices, never to a lost fact.
         ...(mode === 'replace' && g.replaces ? { replaces: g.replaces } : {}),
+        ...(g.endsAt ? { endsAt: g.endsAt } : {}),
       }));
       // ONE commitFactChoices call, so conflict detection runs against the same
       // pre-batch bank a single multi-fact turn always used and topic generation

@@ -796,7 +796,14 @@
     "factRemovedTitle": "Премахнат факт",
     "factRemovedBody": "Мера не намери новинарски теми за \"{{statement}}\", затова премахна този факт. Той вече няма да се използва в чата или във Фийда ти. Можеш да го добавиш отново с различна формулировка.",
     "factRemovedAction": "Добави го отново",
-    "factRemovedDraft": "Запомни за мен: {{statement}}"
+    "factRemovedDraft": "Запомни за мен: {{statement}}",
+    "factsEndedTitle_one": "Един факт приключи",
+    "factsEndedTitle_other": "{{count}} факта приключиха",
+    "factsEndedBody_one": "Датата му на край мина, затова Мера премахна „{{statements}}“ и темите му. Статиите, които вече имаш, остават.",
+    "factsEndedBody_other": "Датите им на край минаха, затова Мера премахна „{{statements}}“ и техните теми. Статиите, които вече имаш, остават.",
+    "factsEndedUndo": "Отмени",
+    "factsEndedRestored": "Върнат обратно",
+    "factsEndedUndoGone": "Отмяната вече не е налична"
   },
   "language": {
     "title": "Език",
@@ -3149,6 +3156,13 @@
           "Oceania": "Океания",
           "Antarctica": "Антарктика"
         }
+      },
+      "ends": {
+        "title": "Край",
+        "never": "Без дата на край",
+        "week": "След седмица",
+        "month": "След месец",
+        "quarter": "След 3 месеца"
       }
     }
   },

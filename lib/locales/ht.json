@@ -796,7 +796,14 @@
     "factRemovedTitle": "Yon enfòmasyon retire",
     "factRemovedBody": "Mera pa t jwenn sijè nouvèl pou \"{{statement}}\", kidonk li retire enfòmasyon sa a. Li p ap itilize ankò nan chat oswa nan Feed ou. Ou ka remete li ak yon lòt fason pou di l.",
     "factRemovedAction": "Remete l",
-    "factRemovedDraft": "Sonje sa sou mwen: {{statement}}"
+    "factRemovedDraft": "Sonje sa sou mwen: {{statement}}",
+    "factsEndedTitle_one": "Yon fèt fini",
+    "factsEndedTitle_other": "{{count}} fèt fini",
+    "factsEndedBody_one": "Dat fini a pase, kidonk Mera retire \"{{statements}}\" ak sijè li yo. Atik ou deja genyen yo rete.",
+    "factsEndedBody_other": "Dat fini yo pase, kidonk Mera retire \"{{statements}}\" ak sijè yo. Atik ou deja genyen yo rete.",
+    "factsEndedUndo": "Anile",
+    "factsEndedRestored": "Ajoute ankò",
+    "factsEndedUndoGone": "Anile a pa disponib ankò"
   },
   "language": {
     "title": "Lang",
@@ -3149,6 +3156,13 @@
           "Oceania": "Oseyani",
           "Antarctica": "Antatik"
         }
+      },
+      "ends": {
+        "title": "Fini",
+        "never": "Pa gen dat fini",
+        "week": "Nan yon semèn",
+        "month": "Nan yon mwa",
+        "quarter": "Nan 3 mwa"
       }
     }
   },

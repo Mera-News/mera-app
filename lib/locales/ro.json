@@ -828,7 +828,16 @@
     "factRemovedTitle": "Un fapt a fost eliminat",
     "factRemovedBody": "Mera nu a găsit subiecte de știri pentru „{{statement}}”, așa că a eliminat acest fapt. Nu va mai fi folosit în chat sau în feed. Îl poți adăuga din nou, cu altă formulare.",
     "factRemovedAction": "Adaugă-l din nou",
-    "factRemovedDraft": "Ține minte despre mine: {{statement}}"
+    "factRemovedDraft": "Ține minte despre mine: {{statement}}",
+    "factsEndedTitle_one": "Un fapt s-a încheiat",
+    "factsEndedTitle_few": "{{count}} fapte s-au încheiat",
+    "factsEndedTitle_other": "{{count}} de fapte s-au încheiat",
+    "factsEndedBody_one": "Data lui de sfârșit a trecut, așa că Mera a eliminat „{{statements}}” și subiectele sale. Articolele pe care le ai deja rămân.",
+    "factsEndedBody_few": "Datele lor de sfârșit au trecut, așa că Mera a eliminat „{{statements}}” și subiectele lor. Articolele pe care le ai deja rămân.",
+    "factsEndedBody_other": "Datele lor de sfârșit au trecut, așa că Mera a eliminat „{{statements}}” și subiectele lor. Articolele pe care le ai deja rămân.",
+    "factsEndedUndo": "Anulează",
+    "factsEndedRestored": "Readăugat",
+    "factsEndedUndoGone": "Anularea nu mai este disponibilă"
   },
   "language": {
     "title": "Limbă",
@@ -3221,6 +3230,13 @@
           "Oceania": "Oceania",
           "Antarctica": "Antarctica"
         }
+      },
+      "ends": {
+        "title": "Se încheie",
+        "never": "Fără dată de sfârșit",
+        "week": "Peste o săptămână",
+        "month": "Peste o lună",
+        "quarter": "Peste 3 luni"
       }
     }
   },

@@ -51,6 +51,7 @@ jest.mock('@/components/ui/bottom-sheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/components/ui/confirm-dialog', () => ({ ConfirmDialog: () => null }));
 jest.mock('@/components/custom/facts/AddTopicModal', () => () => null);
 jest.mock('@/components/custom/facts/FactPlacesRow', () => ({ FactPlacesRow: () => null }));
+jest.mock('@/components/custom/facts/FactEndRow', () => ({ FactEndRow: () => null }));
 jest.mock('@/components/custom/for-you/ForYouEmptyState', () => {
     const { Text } = require('react-native');
     return function EmptyState({ body }: { body: string }) {

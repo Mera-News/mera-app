@@ -520,7 +520,22 @@
     "factRemovedTitle": "تمت إزالة حقيقة",
     "factRemovedBody": "لم يجد ميرا مواضيع إخبارية لـ«{{statement}}»، فأزال هذه الحقيقة. لن تُستخدم في المحادثات أو في خلاصتك بعد الآن. يمكنك إضافتها مرة أخرى بصياغة مختلفة.",
     "factRemovedAction": "أعِدها",
-    "factRemovedDraft": "تذكّر هذا عني: {{statement}}"
+    "factRemovedDraft": "تذكّر هذا عني: {{statement}}",
+    "factsEndedTitle_zero": "لا توجد حقائق انتهت",
+    "factsEndedTitle_one": "انتهت حقيقة واحدة",
+    "factsEndedTitle_two": "انتهت حقيقتان",
+    "factsEndedTitle_few": "انتهت {{count}} حقائق",
+    "factsEndedTitle_many": "انتهت {{count}} حقيقة",
+    "factsEndedTitle_other": "انتهت {{count}} حقيقة",
+    "factsEndedBody_zero": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+    "factsEndedBody_one": "انتهى تاريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+    "factsEndedBody_two": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+    "factsEndedBody_few": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+    "factsEndedBody_many": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+    "factsEndedBody_other": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+    "factsEndedUndo": "تراجع",
+    "factsEndedRestored": "أُعيدت إضافتها",
+    "factsEndedUndoGone": "لم يعد التراجع متاحاً"
   },
   "language": {
     "title": "اللغة",
@@ -3427,6 +3442,13 @@
           "Oceania": "أوقيانوسيا",
           "Antarctica": "القارة القطبية الجنوبية"
         }
+      },
+      "ends": {
+        "title": "ينتهي",
+        "never": "لا يوجد تاريخ انتهاء",
+        "week": "خلال أسبوع",
+        "month": "خلال شهر",
+        "quarter": "خلال 3 أشهر"
       }
     }
   },

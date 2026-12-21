@@ -828,7 +828,16 @@
     "factRemovedTitle": "Eliminouse un dato",
     "factRemovedBody": "Mera non atopou temas de noticias para \"{{statement}}\", así que eliminou este dato. Xa non se usará no chat nin no teu feed. Podes volver engadilo con outras palabras.",
     "factRemovedAction": "Engadir de novo",
-    "factRemovedDraft": "Lembra isto sobre min: {{statement}}"
+    "factRemovedDraft": "Lembra isto sobre min: {{statement}}",
+    "factsEndedTitle_one": "Un feito rematou",
+    "factsEndedTitle_many": "{{count}} feitos rematáronse",
+    "factsEndedTitle_other": "{{count}} feitos rematáronse",
+    "factsEndedBody_one": "A súa data de fin pasou, así que Mera eliminou «{{statements}}» e os seus temas. Os artigos que xa tes seguen aí.",
+    "factsEndedBody_many": "As súas datas de fin pasaron, así que Mera eliminou «{{statements}}» e os seus temas. Os artigos que xa tes seguen aí.",
+    "factsEndedBody_other": "As súas datas de fin pasaron, así que Mera eliminou «{{statements}}» e os seus temas. Os artigos que xa tes seguen aí.",
+    "factsEndedUndo": "Desfacer",
+    "factsEndedRestored": "Engadido de novo",
+    "factsEndedUndoGone": "Desfacer xa non está dispoñible"
   },
   "language": {
     "title": "Idioma",
@@ -3221,6 +3230,13 @@
           "Oceania": "Oceanía",
           "Antarctica": "Antártida"
         }
+      },
+      "ends": {
+        "title": "Remata",
+        "never": "Sen data de fin",
+        "week": "Nunha semana",
+        "month": "Nun mes",
+        "quarter": "En 3 meses"
       }
     }
   },

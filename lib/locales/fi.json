@@ -796,7 +796,14 @@
     "factRemovedTitle": "Fakta poistettiin",
     "factRemovedBody": "Mera ei löytänyt uutisaiheita lauseelle \"{{statement}}\", joten poistimme tämän faktan. Sitä ei enää käytetä chatissa eikä Syötteessäsi. Voit lisätä sen takaisin eri sanamuodolla.",
     "factRemovedAction": "Lisää takaisin",
-    "factRemovedDraft": "Muista tämä minusta: {{statement}}"
+    "factRemovedDraft": "Muista tämä minusta: {{statement}}",
+    "factsEndedTitle_one": "Yksi fakta päättyi",
+    "factsEndedTitle_other": "{{count}} faktaa päättyi",
+    "factsEndedBody_one": "Sen päättymispäivä meni ohi, joten Mera poisti kohteen \"{{statements}}\" ja sen aiheet. Jo tallentamasi artikkelit jäävät.",
+    "factsEndedBody_other": "Niiden päättymispäivät menivät ohi, joten Mera poisti kohteet \"{{statements}}\" ja niiden aiheet. Jo tallentamasi artikkelit jäävät.",
+    "factsEndedUndo": "Kumoa",
+    "factsEndedRestored": "Palautettu",
+    "factsEndedUndoGone": "Kumoaminen ei ole enää käytettävissä"
   },
   "language": {
     "title": "Kieli",
@@ -3149,6 +3156,13 @@
           "Oceania": "Oseania",
           "Antarctica": "Antarktis"
         }
+      },
+      "ends": {
+        "title": "Päättyy",
+        "never": "Ei päättymispäivää",
+        "week": "Viikon kuluttua",
+        "month": "Kuukauden kuluttua",
+        "quarter": "3 kuukauden kuluttua"
       }
     }
   },

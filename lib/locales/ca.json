@@ -828,7 +828,16 @@
     "factRemovedTitle": "S'ha eliminat un fet",
     "factRemovedBody": "Mera no ha trobat temes de notícies per a \"{{statement}}\", així que n'ha eliminat aquest fet. Ja no s'utilitzarà al xat ni al teu feed. Pots tornar-lo a afegir amb una altra redacció.",
     "factRemovedAction": "Torna-ho a afegir",
-    "factRemovedDraft": "Recorda això sobre mi: {{statement}}"
+    "factRemovedDraft": "Recorda això sobre mi: {{statement}}",
+    "factsEndedTitle_one": "Un fet ha acabat",
+    "factsEndedTitle_many": "{{count}} fets han acabat",
+    "factsEndedTitle_other": "{{count}} fets han acabat",
+    "factsEndedBody_one": "Ha passat la seva data de fi, així que Mera ha eliminat \"{{statements}}\" i els seus temes. Els articles que ja tens es mantenen.",
+    "factsEndedBody_many": "Ha passat la seva data de fi, així que Mera ha eliminat \"{{statements}}\" i els seus temes. Els articles que ja tens es mantenen.",
+    "factsEndedBody_other": "Han passat les seves dates de fi, així que Mera ha eliminat \"{{statements}}\" i els seus temes. Els articles que ja tens es mantenen.",
+    "factsEndedUndo": "Desfés",
+    "factsEndedRestored": "Tornat a afegir",
+    "factsEndedUndoGone": "Ja no es pot desfer"
   },
   "language": {
     "title": "Idioma",
@@ -3221,6 +3230,13 @@
           "Oceania": "Oceania",
           "Antarctica": "Antàrtida"
         }
+      },
+      "ends": {
+        "title": "Acaba",
+        "never": "Sense data de fi",
+        "week": "En una setmana",
+        "month": "En un mes",
+        "quarter": "En 3 mesos"
       }
     }
   },

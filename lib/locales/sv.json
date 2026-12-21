@@ -796,7 +796,14 @@
     "factRemovedTitle": "Ett faktum togs bort",
     "factRemovedBody": "Mera kunde inte hitta nyhetsämnen för \"{{statement}}\", så det här faktumet togs bort. Det används inte längre i chatten eller i ditt flöde. Du kan lägga till det igen med annan formulering.",
     "factRemovedAction": "Lägg till igen",
-    "factRemovedDraft": "Kom ihåg detta om mig: {{statement}}"
+    "factRemovedDraft": "Kom ihåg detta om mig: {{statement}}",
+    "factsEndedTitle_one": "Ett faktum har upphört",
+    "factsEndedTitle_other": "{{count}} faktum har upphört",
+    "factsEndedBody_one": "Slutdatumet har passerat, så Mera tog bort \"{{statements}}\" och dess ämnen. Artiklar du redan har finns kvar.",
+    "factsEndedBody_other": "Slutdatumen har passerat, så Mera tog bort \"{{statements}}\" och deras ämnen. Artiklar du redan har finns kvar.",
+    "factsEndedUndo": "Ångra",
+    "factsEndedRestored": "Återlagd",
+    "factsEndedUndoGone": "Det går inte längre att ångra"
   },
   "language": {
     "title": "Språk",
@@ -3149,6 +3156,13 @@
           "Oceania": "Oceanien",
           "Antarctica": "Antarktis"
         }
+      },
+      "ends": {
+        "title": "Slutar",
+        "never": "Inget slutdatum",
+        "week": "Om en vecka",
+        "month": "Om en månad",
+        "quarter": "Om 3 månader"
       }
     }
   },

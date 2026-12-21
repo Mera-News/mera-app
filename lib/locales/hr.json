@@ -828,7 +828,16 @@
     "factRemovedTitle": "Uklonjena je činjenica",
     "factRemovedBody": "Mera nije pronašla teme vijesti za \"{{statement}}\", pa je uklonila ovu činjenicu. Više se neće koristiti u razgovoru ni u tvom feedu. Možeš je ponovno dodati drugačijim riječima.",
     "factRemovedAction": "Dodaj ponovno",
-    "factRemovedDraft": "Zapamti o meni: {{statement}}"
+    "factRemovedDraft": "Zapamti o meni: {{statement}}",
+    "factsEndedTitle_one": "Jedna činjenica je završila",
+    "factsEndedTitle_few": "Završile su {{count}} činjenice",
+    "factsEndedTitle_other": "Završilo je {{count}} činjenica",
+    "factsEndedBody_one": "Datum završetka je prošao pa je Mera uklonila \"{{statements}}\" i njezine teme. Članci koje već imaš ostaju.",
+    "factsEndedBody_few": "Datumi završetka su prošli pa je Mera uklonila \"{{statements}}\" i njihove teme. Članci koje već imaš ostaju.",
+    "factsEndedBody_other": "Datumi završetka su prošli pa je Mera uklonila \"{{statements}}\" i njihove teme. Članci koje već imaš ostaju.",
+    "factsEndedUndo": "Poništi",
+    "factsEndedRestored": "Vraćeno",
+    "factsEndedUndoGone": "Poništavanje više nije dostupno"
   },
   "language": {
     "title": "Jezik",
@@ -3221,6 +3230,13 @@
           "Oceania": "Oceanija",
           "Antarctica": "Antarktika"
         }
+      },
+      "ends": {
+        "title": "Završava",
+        "never": "Bez datuma završetka",
+        "week": "Za tjedan dana",
+        "month": "Za mjesec dana",
+        "quarter": "Za 3 mjeseca"
       }
     }
   },

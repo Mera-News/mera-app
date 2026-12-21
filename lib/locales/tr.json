@@ -443,7 +443,14 @@
     "factRemovedTitle": "Bir bilgi kaldırıldı",
     "factRemovedBody": "Mera, “{{statement}}” için haber konusu bulamadığından bu bilgiyi kaldırdı. Bu bilgi artık sohbette ve akışında kullanılmayacak. İstersen farklı bir ifadeyle yeniden ekleyebilirsin.",
     "factRemovedAction": "Yeniden ekle",
-    "factRemovedDraft": "Bunu hakkımda hatırla: {{statement}}"
+    "factRemovedDraft": "Bunu hakkımda hatırla: {{statement}}",
+    "factsEndedTitle_one": "Bir gerçek sona erdi",
+    "factsEndedTitle_other": "{{count}} gerçek sona erdi",
+    "factsEndedBody_one": "Bitiş tarihi geçti, bu yüzden Mera \"{{statements}}\" ifadesini ve konularını kaldırdı. Zaten sahip olduğun haberler kalır.",
+    "factsEndedBody_other": "Bitiş tarihleri geçti, bu yüzden Mera \"{{statements}}\" ifadelerini ve konularını kaldırdı. Zaten sahip olduğun haberler kalır.",
+    "factsEndedUndo": "Geri al",
+    "factsEndedRestored": "Geri eklendi",
+    "factsEndedUndoGone": "Geri alma artık kullanılamıyor"
   },
   "language": {
     "title": "Dil",
@@ -3154,6 +3161,13 @@
           "Oceania": "Okyanusya",
           "Antarctica": "Antarktika"
         }
+      },
+      "ends": {
+        "title": "Biter",
+        "never": "Bitiş tarihi yok",
+        "week": "Bir hafta sonra",
+        "month": "Bir ay sonra",
+        "quarter": "3 ay sonra"
       }
     }
   },

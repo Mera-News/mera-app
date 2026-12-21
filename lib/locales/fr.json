@@ -449,7 +449,16 @@
     "factRemovedTitle": "Fait supprimé",
     "factRemovedBody": "Mera n'a pas trouvé de sujets d'actualité pour « {{statement}} », alors il a supprimé ce fait. Il ne sera plus utilisé dans le chat ni dans votre fil. Vous pouvez le rajouter avec une formulation différente.",
     "factRemovedAction": "Le rajouter",
-    "factRemovedDraft": "Souviens-toi de ceci à mon sujet : {{statement}}"
+    "factRemovedDraft": "Souviens-toi de ceci à mon sujet : {{statement}}",
+    "factsEndedTitle_one": "Un fait s'est terminé",
+    "factsEndedTitle_many": "{{count}} de faits se sont terminés",
+    "factsEndedTitle_other": "{{count}} faits se sont terminés",
+    "factsEndedBody_one": "Sa date de fin est passée, donc Mera a retiré « {{statements}} » et ses sujets. Les articles que vous avez déjà restent.",
+    "factsEndedBody_many": "Leur date de fin est passée, donc Mera a retiré « {{statements}} » et leurs sujets. Les articles que vous avez déjà restent.",
+    "factsEndedBody_other": "Leur date de fin est passée, donc Mera a retiré « {{statements}} » et leurs sujets. Les articles que vous avez déjà restent.",
+    "factsEndedUndo": "Annuler",
+    "factsEndedRestored": "Ajouté à nouveau",
+    "factsEndedUndoGone": "L'annulation n'est plus disponible"
   },
   "language": {
     "title": "Langue",
@@ -3163,6 +3172,13 @@
           "Oceania": "Océanie",
           "Antarctica": "Antarctique"
         }
+      },
+      "ends": {
+        "title": "Fin",
+        "never": "Pas de date de fin",
+        "week": "Dans une semaine",
+        "month": "Dans un mois",
+        "quarter": "Dans 3 mois"
       }
     }
   },

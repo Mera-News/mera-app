@@ -796,7 +796,14 @@
     "factRemovedTitle": "Fakt eemaldati",
     "factRemovedBody": "Mera ei leidnud uudisteemasid väitele \"{{statement}}\", seega eemaldas ta selle fakti. Seda ei kasutata enam vestluses ega sinu voos. Selle saab tagasi lisada teistsuguse sõnastusega.",
     "factRemovedAction": "Lisa tagasi",
-    "factRemovedDraft": "Pea minu kohta meeles: {{statement}}"
+    "factRemovedDraft": "Pea minu kohta meeles: {{statement}}",
+    "factsEndedTitle_one": "Üks fakt lõppes",
+    "factsEndedTitle_other": "{{count}} faktit lõppesid",
+    "factsEndedBody_one": "Selle lõppkuupäev möödus, nii et Mera eemaldas \"{{statements}}\" ja selle teemad. Artiklid, mis sul juba on, jäävad alles.",
+    "factsEndedBody_other": "Nende lõppkuupäevad möödusid, nii et Mera eemaldas \"{{statements}}\" ja nende teemad. Artiklid, mis sul juba on, jäävad alles.",
+    "factsEndedUndo": "Võta tagasi",
+    "factsEndedRestored": "Lisati tagasi",
+    "factsEndedUndoGone": "Tagasivõtmine ei ole enam saadaval"
   },
   "language": {
     "title": "Keel",
@@ -3149,6 +3156,13 @@
           "Oceania": "Okeaania",
           "Antarctica": "Antarktika"
         }
+      },
+      "ends": {
+        "title": "Lõpeb",
+        "never": "Lõppkuupäev puudub",
+        "week": "Nädala pärast",
+        "month": "Kuu pärast",
+        "quarter": "3 kuu pärast"
       }
     }
   },

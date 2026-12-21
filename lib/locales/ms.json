@@ -764,7 +764,12 @@
     "factRemovedTitle": "Fakta dibuang",
     "factRemovedBody": "Mera tidak dapat mencari topik berita untuk \"{{statement}}\", jadi fakta ini telah dibuang. Ia tidak akan digunakan dalam sembang atau suapan anda lagi. Anda boleh menambahnya semula dengan ayat yang berbeza.",
     "factRemovedAction": "Tambah semula",
-    "factRemovedDraft": "Ingat perkara ini tentang saya: {{statement}}"
+    "factRemovedDraft": "Ingat perkara ini tentang saya: {{statement}}",
+    "factsEndedTitle_other": "{{count}} fakta tamat",
+    "factsEndedBody_other": "Tarikh tamatnya telah berlalu, jadi Mera mengeluarkan \"{{statements}}\" dan topiknya. Artikel yang sudah ada tetap kekal.",
+    "factsEndedUndo": "Buat asal",
+    "factsEndedRestored": "Ditambah semula",
+    "factsEndedUndoGone": "Buat asal tidak lagi tersedia"
   },
   "language": {
     "title": "Bahasa",
@@ -3077,6 +3082,13 @@
           "Oceania": "Oceania",
           "Antarctica": "Antartika"
         }
+      },
+      "ends": {
+        "title": "Tamat",
+        "never": "Tiada tarikh tamat",
+        "week": "Dalam seminggu",
+        "month": "Dalam sebulan",
+        "quarter": "Dalam 3 bulan"
       }
     }
   },

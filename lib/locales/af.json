@@ -796,7 +796,14 @@
     "factRemovedTitle": "'n Feit is verwyder",
     "factRemovedBody": "Mera kon nie nuusonderwerpe vir \"{{statement}}\" vind nie, so het dit hierdie feit verwyder. Dit sal nie meer in klets of jou voer gebruik word nie. Jy kan dit weer byvoeg met ander woorde.",
     "factRemovedAction": "Voeg dit weer by",
-    "factRemovedDraft": "Onthou dit oor my: {{statement}}"
+    "factRemovedDraft": "Onthou dit oor my: {{statement}}",
+    "factsEndedTitle_one": "Een feit het geëindig",
+    "factsEndedTitle_other": "{{count}} feite het geëindig",
+    "factsEndedBody_one": "Die einddatum het verbygegaan, so Mera het \"{{statements}}\" en sy onderwerpe verwyder. Artikels wat jy reeds het, bly.",
+    "factsEndedBody_other": "Hul einddatums het verbygegaan, so Mera het \"{{statements}}\" en hul onderwerpe verwyder. Artikels wat jy reeds het, bly.",
+    "factsEndedUndo": "Ontdoen",
+    "factsEndedRestored": "Weer bygevoeg",
+    "factsEndedUndoGone": "Ontdoen is nie meer beskikbaar nie"
   },
   "language": {
     "title": "Taal",
@@ -3149,6 +3156,13 @@
           "Oceania": "Oseanië",
           "Antarctica": "Antarktika"
         }
+      },
+      "ends": {
+        "title": "Eindig",
+        "never": "Geen einddatum nie",
+        "week": "Oor 'n week",
+        "month": "Oor 'n maand",
+        "quarter": "Oor 3 maande"
       }
     }
   },

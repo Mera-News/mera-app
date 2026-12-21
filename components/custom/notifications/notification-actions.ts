@@ -4,8 +4,10 @@
 import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import type NotificationModel from '@/lib/database/models/Notification';
+import { RESTORE_ENDED_FACTS, restoreEndedFacts } from '@/lib/database/services/fact-expiry';
 import { deleteByTypes, markActioned, markRead } from '@/lib/database/services/notification-service';
 import logger from '@/lib/logger';
+import { toastManager } from '@/lib/toast-manager';
 import { APP_UPDATED, RESTART_FOR_UPDATE, UPDATE_AVAILABLE, restartForUpdate, useOpenUpdateNotes } from '@/lib/ota-notice';
 import type { UpdateNote } from '@/lib/algorithms/update-notes';
 import { getMeraAi } from '@/lib/subscription/use-mera-ai';
@@ -57,7 +59,7 @@ export function parseJson<T>(raw: string | null): T | null {
 
 /** Actions that never open the chat. Anything else (recalibrate, add-fact-back, review-plan, an unknown
  *  id) ends in it, so Free (Mera AI off) is not offered those. A new non-chat action goes here. */
-const NON_CHAT_ACTION_IDS: ReadonlySet<string> = new Set(['open-fact-check', 'review-hygiene', 'move-to-phone', RESTART_FOR_UPDATE]);
+const NON_CHAT_ACTION_IDS: ReadonlySet<string> = new Set(['open-fact-check', 'review-hygiene', 'move-to-phone', RESTORE_ENDED_FACTS, RESTART_FOR_UPDATE]);
 
 /** A row's actions as the reader is offered them: no chat action while Mera AI is off. */
 export function shownActions(n: NotificationModel): NotificationAction[] {
@@ -126,6 +128,7 @@ export async function openNotification(n: NotificationModel): Promise<void> {
 
 /** The row's one button (its first action). */
 export async function runNotificationAction(n: NotificationModel, action: NotificationAction): Promise<void> {
+    const wasActioned = n.status === 'actioned';
     try {
         await markActioned(n.id);
     } catch (err) {
@@ -148,6 +151,14 @@ export async function runNotificationAction(n: NotificationModel, action: Notifi
             // A draft in the composer, never sent: the reader rewords it and taps Send.
             const statement = parseJson<{ statement?: string }>(n.contextJson)?.statement ?? '';
             openMeraChat({ kind: 'persona' }, { draft: resolveText('notifications.factRemovedDraft', { statement }) });
+            return;
+        }
+        case RESTORE_ENDED_FACTS: {
+            // A second tap would save the facts twice.
+            if (wasActioned) return;
+            const restored = await restoreEndedFacts(parseJson<Record<string, unknown>>(n.contextJson) ?? {});
+            if (restored) toastManager.showInfo(i18next.t('notifications.factsEndedRestored'));
+            else toastManager.showInfo(i18next.t('notifications.factsEndedUndoGone'));
             return;
         }
         case 'review-plan':

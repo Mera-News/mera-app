@@ -39,6 +39,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRestartHold } from '@/lib/app-restart';
 import { filterStories, type Story, type StoryFilter } from './fact-page-model';
 import AddTopicModal from './AddTopicModal';
+import { FactEndRow } from './FactEndRow';
 import { FactPlacesRow } from './FactPlacesRow';
 import { sentenceCase } from './sentence-case';
 import { useFactPage, type TopicRow } from './useFactPage';
@@ -194,6 +195,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{t('facts.page.reach', { count: total })}</Text>
             </View>
             {fact ? <FactPlacesRow factId={factId} fact={fact} /> : null}
+            {fact ? <FactEndRow factId={factId} fact={fact} /> : null}
             <Group>
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}>
                     <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>{t('facts.page.feedLevel')}</Text>

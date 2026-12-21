@@ -796,7 +796,14 @@
     "factRemovedTitle": "Fjarlægði staðreynd",
     "factRemovedBody": "Mera fann engin fréttaefni fyrir \"{{statement}}\", svo staðreyndin var fjarlægð. Hún verður ekki notuð í spjalli eða straumnum framar. Þú getur bætt henni við aftur með öðru orðalagi.",
     "factRemovedAction": "Bæta henni aftur við",
-    "factRemovedDraft": "Mundu þetta um mig: {{statement}}"
+    "factRemovedDraft": "Mundu þetta um mig: {{statement}}",
+    "factsEndedTitle_one": "Staðreynd lauk",
+    "factsEndedTitle_other": "{{count}} staðreyndir luku",
+    "factsEndedBody_one": "Lokadagsetning hennar er liðin, svo Mera fjarlægði \"{{statements}}\" og efnisflokka hennar. Greinar sem þú ert þegar með haldast.",
+    "factsEndedBody_other": "Lokadagsetningar þeirra eru liðnar, svo Mera fjarlægði \"{{statements}}\" og efnisflokka þeirra. Greinar sem þú ert þegar með haldast.",
+    "factsEndedUndo": "Afturkalla",
+    "factsEndedRestored": "Bætt aftur við",
+    "factsEndedUndoGone": "Ekki lengur hægt að afturkalla"
   },
   "language": {
     "title": "Tungumál",
@@ -3149,6 +3156,13 @@
           "Oceania": "Eyjaálfa",
           "Antarctica": "Suðurskautslandið"
         }
+      },
+      "ends": {
+        "title": "Lýkur",
+        "never": "Engin lokadagsetning",
+        "week": "Eftir viku",
+        "month": "Eftir mánuð",
+        "quarter": "Eftir 3 mánuði"
       }
     }
   },
