@@ -9,6 +9,8 @@ import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 import { firstDayOfWeek, isoDay, monthWeeks, weekdayDates } from './month-grid';
 
 const CELL = 44;
+// A day's number must stay inside its circle at large text sizes.
+const LABEL_SCALE_MAX = 1.3;
 
 /** A month calendar to pick one day from today on. Past days are drawn and refused. Rows mirror in RTL. */
 export function DayPickerSheet({
@@ -62,22 +64,24 @@ export function DayPickerSheet({
         <TallSheet visible={visible} onClose={onClose} onClosed={onClosed} short testID={testID}>
             <View style={styles.header}>
                 {arrow(-1)}
-                <Text accessibilityRole="header" style={[styles.month, { color: colors.ink }]} testID={`${testID}-month`}>
+                <Text accessibilityRole="header" maxFontSizeMultiplier={LABEL_SCALE_MAX} style={[styles.month, { color: colors.ink }]} testID={`${testID}-month`}>
                     {new Date(view.y, view.m, 1).toLocaleDateString(lang, { month: 'long', year: 'numeric' })}
                 </Text>
                 {arrow(1)}
             </View>
             <View style={styles.week} {...DECORATIVE_ICON_A11Y}>
                 {weekdayDates(firstDay).map((d) => (
-                    <Text key={d.getDay()} style={[styles.cell, styles.weekday, { color: colors.ink3 }]}>
-                        {d.toLocaleDateString(lang, { weekday: 'narrow' })}
-                    </Text>
+                    <View key={d.getDay()} style={styles.slot}>
+                        <Text maxFontSizeMultiplier={LABEL_SCALE_MAX} style={[styles.weekday, { color: colors.ink3 }]}>
+                            {d.toLocaleDateString(lang, { weekday: 'narrow' })}
+                        </Text>
+                    </View>
                 ))}
             </View>
             {monthWeeks(view.y, view.m, firstDay).map((week, w) => (
                 <View key={w} style={styles.week}>
                     {week.map((d, i) => {
-                        if (d === null) return <View key={i} style={styles.cell} />;
+                        if (d === null) return <View key={i} style={styles.slot} />;
                         const day = isoDay(view.y, view.m, d);
                         const past = day < today;
                         const picked = day === value;
@@ -91,14 +95,14 @@ export function DayPickerSheet({
                                 accessibilityLabel={date.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                                 accessibilityState={{ disabled: past, selected: picked }}
                                 style={[
-                                    styles.cell,
+                                    styles.slot,
                                     styles.day,
                                     day === today && { borderWidth: 1, borderColor: colors.ink },
                                     picked && { backgroundColor: colors.accent },
                                 ]}
                                 testID={`${testID}-day-${day}`}
                             >
-                                <Text style={[styles.dayLabel, { color: picked ? colors.onAccent : past ? colors.ink3 : colors.ink }]}>
+                                <Text maxFontSizeMultiplier={LABEL_SCALE_MAX} style={[styles.dayLabel, { color: picked ? colors.onAccent : past ? colors.ink3 : colors.ink }]}>
                                     {date.toLocaleDateString(lang, { day: 'numeric' })}
                                 </Text>
                             </Pressable>
@@ -115,7 +119,9 @@ const styles = StyleSheet.create({
     month: { flex: 1, textAlign: 'center', fontSize: 17, lineHeight: 24, fontWeight: '600' },
     week: { flexDirection: 'row', justifyContent: 'space-between' },
     cell: { width: CELL, height: CELL, alignItems: 'center', justifyContent: 'center' },
-    weekday: { fontSize: 13, lineHeight: CELL, textAlign: 'center' },
+    // Seven 44pt slots need 348pt with the sheet's sides; on a narrower screen they shrink.
+    slot: { flex: 1, maxWidth: CELL, aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
+    weekday: { fontSize: 13, lineHeight: 18, textAlign: 'center' },
     day: { borderRadius: CELL / 2 },
     dayLabel: { fontSize: 16, lineHeight: 22 },
 });

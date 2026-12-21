@@ -45,6 +45,8 @@ const shown = () => screen.getByTestId('fact-end-toggle').props.accessibilityVal
 
 beforeAll(initI18nEn);
 beforeEach(() => jest.mocked(setFactEndsAt).mockClear());
+afterEach(() => jest.useRealTimers());
+const NOT_THE_CLOCK: import('@jest/types').Config.FakeableAPI[] = ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'setImmediate', 'clearImmediate', 'nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback', 'hrtime', 'performance'];
 
 describe('FactEndRow', () => {
     it('a fact with no end day reads No end date and can get one', async () => {
@@ -81,8 +83,8 @@ describe('FactEndRow', () => {
     });
 
     it('refuses a past day and allows today', async () => {
-        const now = new Date();
-        if (now.getDate() === 1) return; // no past day in this month to press
+        // Only the clock is faked: mid-month, so yesterday is in the month shown.
+        jest.useFakeTimers({ now: new Date(2026, 11, 15, 12), doNotFake: NOT_THE_CLOCK });
         await mount();
         await fireEvent.press(screen.getByTestId('fact-end-pick'));
         expect(screen.getByTestId('fact-end-calendar-prev', hidden).props.accessibilityState).toMatchObject({ disabled: true });
@@ -92,7 +94,7 @@ describe('FactEndRow', () => {
         await fireEvent.press(past);
         expect(setFactEndsAt).not.toHaveBeenCalled();
         await fireEvent.press(screen.getByTestId(`fact-end-calendar-day-${dayFromToday(0)}`, hidden));
-        expect(setFactEndsAt).toHaveBeenCalledWith('f1', dayFromToday(0));
+        expect(setFactEndsAt).toHaveBeenCalledWith('f1', '2026-12-15');
     });
 
     it('lays a month out from the week\'s first day', () => {
@@ -101,6 +103,20 @@ describe('FactEndRow', () => {
         expect(monthWeeks(2026, 1, 0)[0]).toEqual([1, 2, 3, 4, 5, 6, 7]);
         expect(monthWeeks(2026, 1, 1)[0]).toEqual([null, null, null, null, null, null, 1]);
         expect(monthWeeks(2026, 1, 1).flat().filter(Boolean)).toHaveLength(28);
+    });
+
+    it('takes the week start from the phone calendar when the engine has no Intl.Locale', () => {
+        const intlLocale = Intl.Locale;
+        jest.isolateModules(() => {
+            jest.doMock('expo-localization', () => ({ getLocales: () => [{ regionCode: 'GB' }], getCalendars: () => [{ firstWeekday: 2 }] }));
+            (Intl as { Locale?: unknown }).Locale = undefined;
+            try {
+                const { firstDayOfWeek } = jest.requireActual('@/components/custom/facts/month-grid');
+                expect(firstDayOfWeek('en')).toBe(1);
+            } finally {
+                (Intl as { Locale?: unknown }).Locale = intlLocale;
+            }
+        });
     });
 
     it('counts days in the local calendar', () => {
