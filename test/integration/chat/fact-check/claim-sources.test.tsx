@@ -1,6 +1,7 @@
 // Per-claim sources on the article fact-check card: the verdict badge opens the claim's first
-// source, numbered discs open each one, and rows stored before claims carried sources keep the
-// bottom list. Rendered over a row stored through the app's own service.
+// source, numbered discs open each one (numbered as the shared text numbers them), sources no
+// claim points at stay in the bottom list, and rows stored before claims carried sources keep the
+// whole list. Rendered over a row stored through the app's own service.
 // Fakes: the system browser sheet (expo-web-browser; the native browser module reports missing).
 import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import * as WebBrowser from 'expo-web-browser';
@@ -54,7 +55,7 @@ afterEach(() => {
 });
 
 describe('per-claim sources on the fact-check card', () => {
-  it('opens source 1 from the badge and each source from its number', async () => {
+  it('opens the first source from the badge and each source from its number', async () => {
     await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [2, 0] }]));
     const panel = await renderPanel();
 
@@ -64,9 +65,10 @@ describe('per-claim sources on the fact-check card', () => {
     await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r2`]));
 
     const discs = [0, 1].map((n) => panel.getByTestId(`fact-check-0-claim-0-source-${n}`));
-    expect(within(discs[0]).getByText('1')).toBeTruthy();
-    expect(within(discs[1]).getByText('2')).toBeTruthy();
-    expect(discs[1].props.accessibilityLabel).toBe('Source 2, site0.com');
+    // The share text's numbering: position in the whole sources list.
+    expect(within(discs[0]).getByText('3')).toBeTruthy();
+    expect(within(discs[1]).getByText('1')).toBeTruthy();
+    expect(discs[1].props.accessibilityLabel).toBe('Source 1, site0.com');
     await fireEvent.press(discs[0]);
     await fireEvent.press(discs[1]);
     await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r2`, `${REDIRECT}r2`, `${REDIRECT}r0`]));
@@ -86,14 +88,31 @@ describe('per-claim sources on the fact-check card', () => {
     await waitFor(() => expect(opened()).toEqual(['https://thefederal.com/story']));
   });
 
-  it('shows no number for an index the row does not hold, and drops the bottom list', async () => {
+  it('shows no number for an index the row does not hold', async () => {
     await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [1, 7, -1] }]));
     const panel = await renderPanel();
 
-    expect(panel.getByTestId('fact-check-0-claim-0-source-0')).toBeTruthy();
+    expect(within(panel.getByTestId('fact-check-0-claim-0-source-0')).getByText('2')).toBeTruthy();
     expect(panel.queryByTestId('fact-check-0-claim-0-source-1')).toBeNull();
+  });
+
+  it('keeps the sources no claim points at in the bottom list', async () => {
+    await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0] }], [citation(0), citation(1)]));
+    const panel = await renderPanel();
+
+    const list = panel.getByTestId('fact-check-0-citations');
+    expect(within(list).getByText('1 source')).toBeTruthy();
+    expect(within(list).getByText('site1.com')).toBeTruthy();
+    expect(within(list).queryByText('site0.com')).toBeNull();
+    await fireEvent.press(panel.getByTestId('fact-check-0-citation-0'));
+    await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r1`]));
+  });
+
+  it('draws no bottom list when every source is beside a claim', async () => {
+    await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0, 1] }], [citation(0), citation(1)]));
+    const panel = await renderPanel();
+
     expect(panel.queryByTestId('fact-check-0-citations')).toBeNull();
-    expect(panel.queryByText('3 sources')).toBeNull();
   });
 
   it('draws a plain badge for a claim nothing grounded', async () => {

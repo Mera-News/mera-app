@@ -20,9 +20,9 @@ import {
 } from '@/lib/fact-check/fact-check-state';
 import {
     buildFactCheckShareMessage,
-    claimSources,
     factCheckContent,
     factCheckTextLabels,
+    shareableCitations,
     shareDate,
     sourceHref,
     sourceLabel,
@@ -203,14 +203,17 @@ const FactCheckResult: React.FC<{
     const reporting = reportingLine(row.status, payload?.verdict, content.claims);
     const outcome = describeExternalChecks(row.status, content.factChecks.length, payload?.checkedByStatus);
     const recheck = recheckState(row.status, payload?.recheckAvailableAt);
-    const citations = (payload?.citations ?? []).filter((x) => !!x?.uri);
-    const shownCitations = showAllSources ? citations : citations.slice(0, SOURCES_SHOWN);
-    // Same filter as factCheckContent, so index i here is content.claims[i].
-    const claimCitations = (payload?.claims ?? [])
-        .filter((x) => !!x && !!x.claim?.trim())
-        .map((x) => claimSources(payload, x));
-    // A row whose claims point at sources shows them beside each badge; older rows keep the list.
+    // Each claim's sources as the share text numbers them: positions in the shareable list.
+    const shareable = shareableCitations(payload);
+    const claimCitations = content.claims.map((claim) =>
+        (claim.sources ?? []).map((number) => ({ number, citation: shareable[number - 1] })).filter((x) => !!x.citation),
+    );
+    // A row whose claims point at sources shows them beside each badge, and the
+    // list below keeps only the sources no claim points at. Older rows keep the whole list.
     const sourced = claimCitations.some((list) => list.length > 0);
+    const cited = new Set(claimCitations.flat().map((x) => x.citation));
+    const citations = (payload?.citations ?? []).filter((x) => !!x?.uri && !cited.has(x));
+    const shownCitations = showAllSources ? citations : citations.slice(0, SOURCES_SHOWN);
     const digits = new Intl.NumberFormat(appLanguage);
 
     const toneInk: Record<FactCheckTone, string> = { positive: c.positive, caution: c.accentText, neutral: c.ink };
@@ -391,12 +394,12 @@ const FactCheckResult: React.FC<{
                                                 <View style={styles.claimSources}>
                                                     {own.length === 0 ? badge : (
                                                         <Pressable
-                                                            onPress={() => openLink(sourceHref(own[0]))}
+                                                            onPress={() => openLink(sourceHref(own[0].citation))}
                                                             hitSlop={BADGE_SLOP}
                                                             accessibilityRole="link"
                                                             accessibilityLabel={t('factCheck.badgeOpensSourceA11y', {
                                                                 assessment: label,
-                                                                source: sourceLabel(own[0]),
+                                                                source: sourceLabel(own[0].citation),
                                                             })}
                                                             testID={`${id}-claim-${i}-badge`}
                                                             style={styles.badgeLink}
@@ -404,8 +407,8 @@ const FactCheckResult: React.FC<{
                                                             {badge}
                                                         </Pressable>
                                                     )}
-                                                    {own.map((citation, n) => {
-                                                        const number = digits.format(n + 1);
+                                                    {own.map(({ number: position, citation }, n) => {
+                                                        const number = digits.format(position);
                                                         return (
                                                             <Pressable
                                                                 key={`source-${n}`}
@@ -447,7 +450,7 @@ const FactCheckResult: React.FC<{
                         </View>
                     ) : null}
 
-                    {sourced ? null : <View style={[styles.section, { gap: 4 }]} testID={`${id}-citations`}>
+                    {sourced && citations.length === 0 ? null : <View style={[styles.section, { gap: 4 }]} testID={`${id}-citations`}>
                         {citations.length === 0 ? (
                             <Text size="xs" style={{ color: c.ink3 }} testID={`${id}-no-citations`}>{t('factCheck.noCitations')}</Text>
                         ) : (
@@ -561,8 +564,27 @@ const styles = StyleSheet.create({
     claim: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },
     claimStacked: { gap: 10, paddingVertical: 10 },
     badgeLink: { maxWidth: '70%' },
-    claimSources: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 16 },
-    disc: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+    // The padding gives the slop room inside this row (a touch outside a parent's
+    // bounds never reaches its child on Android); the negative margin keeps the layout.
+    claimSources: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        columnGap: 16,
+        rowGap: 16,
+        paddingVertical: DISC_SLOP,
+        marginVertical: -DISC_SLOP,
+    },
+    // Minimums, not a fixed box: large text and two-digit numbers grow the disc instead of clipping.
+    disc: {
+        minWidth: 28,
+        minHeight: 28,
+        paddingHorizontal: 4,
+        borderRadius: 14,
+        borderWidth: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
     discText: { fontSize: 13, lineHeight: 18, fontWeight: '700' },
     pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2, flexShrink: 0, maxWidth: '55%' },
     pillText: { fontSize: 12, lineHeight: 18, fontWeight: '600' },
