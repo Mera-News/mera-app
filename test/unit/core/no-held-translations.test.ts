@@ -14,6 +14,7 @@ const ROOT = path.resolve(__dirname, '../../..');
 
 const BASELINE: Record<string, { count: number; why: string }> = {
   'components/custom/publication-page/add-source-from-link.ts': { count: 5, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
+  'components/custom/notifications/notification-actions.ts': { count: 2, why: 'the ended-facts Undo answer, resolved into a toast shown at once; a language switch closes open toasts' },
   'lib/intercom.ts': { count: 4, why: 'resolved into a dialog shown at once; a language switch closes open dialogs' },
   'lib/mera-protocol-toolkit/core/downloadService.ts': { count: 6, why: 'text of an OS notification or toast posted once; nothing keeps it' },
   'lib/notification-service.ts': { count: 1, why: 'Android channel name; re-registered on every i18next languageChanged' },
