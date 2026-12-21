@@ -88,7 +88,7 @@
     "lottie-react-native": "~7.5.0",
     "lucide-react-native": "^1.66.0",
     "mera-news-browser": "git+https://github.com/Mera-News/mera-news-browser.git#a2d138a1dade37a39a8c07fb0bb16f1d17173215",
-    "mera-news-client": "github:Mera-News/mera-news-client#1f8e2f07c00306bbf9be334fcdfc0f6d1262d65f",
+    "mera-news-client": "github:Mera-News/mera-news-client#1f459c26a81216f9660d3b4c531caaadb17aaecf",
     "nativewind": "4.2.7",
     "pako": "^3.0.3",
     "react": "19.3.0",
@@ -155,5 +155,10 @@
         "@sentry/react-native"
       ]
     }
+  },
+  "allowScripts": {
+    "@sentry/cli@2.58.6": true,
+    "@sentry/cli@3.8.2": true,
+    "llama.rn@0.13.0-rc.9": true
   }
 }
