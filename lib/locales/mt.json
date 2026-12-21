@@ -772,7 +772,8 @@
         "oneMonth": "L-artikoli f'din l-istorja li huma aktar minn xahar se jitneħħew. Ma tistax tirritorna lura minn dan."
       }
     },
-    "checkGap": "Mera ma setgħetx tiċċekkja bejn {{from}} u {{to}}"
+    "checkGap": "Mera ma setgħetx tiċċekkja bejn {{from}} u {{to}}",
+    "addAsFactInstead": "Żid bħala fatt minflok"
   },
   "notificationCenter": {
     "empty": "Kollox aġġornat",
@@ -1430,7 +1431,8 @@
     "cardWaitingHint": "Agħfas għażla hawn fuq, jew ikteb iva",
     "cardCancelled": "Tajjeb, xejn ma nbidel",
     "changeUndone": "Imġiba lura",
-    "cardTapHint": "Agħfas għażla hawn fuq."
+    "cardTapHint": "Agħfas għażla hawn fuq.",
+    "factFollowedTitle": "Qed issegwi bħala storja"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ma rridx artikli bħal dan: \"{{title}}\". Għinni naġġusta s-suġġerimenti tiegħi.",
@@ -1800,7 +1802,8 @@
     "replaceAll": "Aġġorna kollox",
     "keepAll": "Żomm kollox",
     "replaceAllA11y": "Aġġorna b'dawn is-suġġerimenti kollha ta' {{count}}",
-    "keepAllA11y": "Żomm il-fatti tiegħek u żid is-{{count}} suggerimenti kollha"
+    "keepAllA11y": "Żomm il-fatti tiegħek u żid is-{{count}} suggerimenti kollha",
+    "followInstead": "Segwi bħala storja minflok"
   },
   "conflict": {
     "title": "Possibbli kunflitt",

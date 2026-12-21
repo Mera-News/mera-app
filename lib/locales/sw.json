@@ -676,7 +676,8 @@
         "oneMonth": "Makala za habari hii zilizo za zaidi ya mwezi 1 zitafutwa. Huwezi kurudisha hili."
       }
     },
-    "checkGap": "Mera haikuweza kukagua kati ya {{from}} na {{to}}"
+    "checkGap": "Mera haikuweza kukagua kati ya {{from}} na {{to}}",
+    "addAsFactInstead": "Badala yake, ongeza kama ukweli"
   },
   "notificationCenter": {
     "empty": "Hakuna jipya kwa sasa",
@@ -1322,7 +1323,8 @@
     "cardWaitingHint": "Gusa chaguo lililo juu, au andika ndiyo",
     "cardCancelled": "Sawa, hakuna kilichobadilika",
     "changeUndone": "Imerudishwa",
-    "cardTapHint": "Gusa chaguo lililo juu."
+    "cardTapHint": "Gusa chaguo lililo juu.",
+    "factFollowedTitle": "Unafuatilia kama hadithi"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Sitaki makala kama hii: \"{{title}}\". Nisaidie kurekebisha mapendekezo yangu.",
@@ -1674,7 +1676,8 @@
     "replaceAll": "Sasisha zote",
     "keepAll": "Weka zote",
     "replaceAllA11y": "Sasisha kwa mapendekezo yote {{count}}",
-    "keepAllA11y": "Weka ukweli wako na uongeze mapendekezo yote {{count}}"
+    "keepAllA11y": "Weka ukweli wako na uongeze mapendekezo yote {{count}}",
+    "followInstead": "Badala yake, fuatilia kama hadithi"
   },
   "conflict": {
     "title": "Huenda kuna mgongano",

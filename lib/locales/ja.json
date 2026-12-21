@@ -833,7 +833,8 @@
     "cardWaitingHint": "上の選択肢をタップするか、「はい」と入力してください",
     "cardCancelled": "わかりました。何も変更していません",
     "changeUndone": "元に戻しました",
-    "cardTapHint": "上の選択肢をタップしてください。"
+    "cardTapHint": "上の選択肢をタップしてください。",
+    "factFollowedTitle": "ストーリーとしてフォロー中"
   },
   "articleFeedback": {
     "thumbsDownMessage": "このような記事は見たくありません:「{{title}}」。提案の調整を手伝ってください。",
@@ -1193,7 +1194,8 @@
         "oneMonth": "このストーリーの1か月より古い記事が削除されます。この操作は元に戻せません。"
       }
     },
-    "checkGap": "メラは{{from}}から{{to}}の間を確認できませんでした"
+    "checkGap": "メラは{{from}}から{{to}}の間を確認できませんでした",
+    "addAsFactInstead": "代わりに事実として追加する"
   },
   "notificationCenter": {
     "empty": "すべて確認済みです",
@@ -2565,7 +2567,8 @@
     "replaceAll": "すべて更新",
     "keepAll": "すべて残す",
     "replaceAllA11y": "{{count}} 件の提案をすべて使って更新",
-    "keepAllA11y": "今の情報を残して {{count}} 件の候補をすべて追加"
+    "keepAllA11y": "今の情報を残して {{count}} 件の候補をすべて追加",
+    "followInstead": "代わりにストーリーとしてフォローする"
   },
   "subscriptions": {
     "searchTooShort": "2文字以上入力してください",

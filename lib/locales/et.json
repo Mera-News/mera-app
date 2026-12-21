@@ -676,7 +676,8 @@
         "oneMonth": "Selles loos olevad artiklid, mis on vanemad kui 1 kuu, kustutatakse. Seda ei saa tagasi võtta."
       }
     },
-    "checkGap": "Mera ei saanud kontrollida ajavahemikku {{from}} kuni {{to}}"
+    "checkGap": "Mera ei saanud kontrollida ajavahemikku {{from}} kuni {{to}}",
+    "addAsFactInstead": "Lisa hoopis faktina"
   },
   "notificationCenter": {
     "empty": "Oled kõigega kursis",
@@ -1322,7 +1323,8 @@
     "cardWaitingHint": "Puuduta ülal olevat valikut või kirjuta jah",
     "cardCancelled": "Selge, midagi ei muutunud",
     "changeUndone": "Tagasi võetud",
-    "cardTapHint": "Puuduta ülal olevat valikut."
+    "cardTapHint": "Puuduta ülal olevat valikut.",
+    "factFollowedTitle": "Loo jälgimine"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ma ei soovi selliseid artikleid: \"{{title}}\". Aita mul oma soovitusi kohandada.",
@@ -1674,7 +1676,8 @@
     "replaceAll": "Uuenda kõik",
     "keepAll": "Hoia kõik",
     "replaceAllA11y": "Uuenda kõigi {{count}} soovitusega",
-    "keepAllA11y": "Hoia oma faktid ja lisa kõik {{count}} soovitust"
+    "keepAllA11y": "Hoia oma faktid ja lisa kõik {{count}} soovitust",
+    "followInstead": "Jälgi hoopis loona"
   },
   "conflict": {
     "title": "Võimalik vastuolu",

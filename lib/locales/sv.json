@@ -676,7 +676,8 @@
         "oneMonth": "Artiklar i den här historien som är äldre än 1 månad tas bort. Du kan inte ångra det."
       }
     },
-    "checkGap": "Mera kunde inte kontrollera mellan {{from}} och {{to}}"
+    "checkGap": "Mera kunde inte kontrollera mellan {{from}} och {{to}}",
+    "addAsFactInstead": "Lägg istället till som ett faktum"
   },
   "notificationCenter": {
     "empty": "Du har inget nytt",
@@ -1322,7 +1323,8 @@
     "cardWaitingHint": "Tryck på ett alternativ ovan, eller skriv ja",
     "cardCancelled": "Okej, inget ändrades",
     "changeUndone": "Ångrad",
-    "cardTapHint": "Tryck på ett alternativ ovan."
+    "cardTapHint": "Tryck på ett alternativ ovan.",
+    "factFollowedTitle": "Följer som en berättelse"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Jag vill inte ha artiklar som den här: \"{{title}}\". Hjälp mig att justera mina förslag.",
@@ -1674,7 +1676,8 @@
     "replaceAll": "Uppdatera alla",
     "keepAll": "Behåll alla",
     "replaceAllA11y": "Uppdatera med alla {{count}} förslag",
-    "keepAllA11y": "Behåll dina fakta och lägg till alla {{count}} förslag"
+    "keepAllA11y": "Behåll dina fakta och lägg till alla {{count}} förslag",
+    "followInstead": "Följ istället som en berättelse"
   },
   "conflict": {
     "title": "Möjlig konflikt",

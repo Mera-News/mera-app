@@ -804,7 +804,8 @@
         "oneMonth": "Bydd erthyglau yn y stori hon sy'n hŷn na 1 mis yn cael eu dileu. Ni allwch ddadwneud hyn."
       }
     },
-    "checkGap": "Ni allai Mera wirio rhwng {{from}} a {{to}}"
+    "checkGap": "Ni allai Mera wirio rhwng {{from}} a {{to}}",
+    "addAsFactInstead": "Ychwanegu fel ffaith yn lle hynny"
   },
   "notificationCenter": {
     "empty": "Rydych yn gyfoes â phopeth",
@@ -1466,7 +1467,8 @@
     "cardWaitingHint": "Tapiwch opsiwn uchod, neu teipiwch ie",
     "cardCancelled": "Iawn, does dim wedi newid",
     "changeUndone": "Wedi'i ddadwneud",
-    "cardTapHint": "Tapiwch opsiwn uchod."
+    "cardTapHint": "Tapiwch opsiwn uchod.",
+    "factFollowedTitle": "Yn dilyn fel stori"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Dydw i ddim eisiau erthyglau fel hyn: \"{{title}}\". Helpwch fi i addasu fy awgrymiadau.",
@@ -1842,7 +1844,8 @@
     "replaceAll": "Diweddaru popeth",
     "keepAll": "Cadw'r cyfan",
     "replaceAllA11y": "Diweddaru gyda phob un o'r {{count}} awgrym",
-    "keepAllA11y": "Cadw eich ffeithiau ac ychwanegu pob un o'r {{count}} awgrym"
+    "keepAllA11y": "Cadw eich ffeithiau ac ychwanegu pob un o'r {{count}} awgrym",
+    "followInstead": "Dilyn fel stori yn lle hynny"
   },
   "conflict": {
     "title": "Gwrthdaro posibl",

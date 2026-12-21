@@ -38,7 +38,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import { resolveGroup } from './fact-choice-actions';
+import { followFactInstead, resolveGroup } from './fact-choice-actions';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
@@ -317,6 +317,19 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     announce();
   };
 
+  // D2: one tap turns the fact into a followed story; nothing is saved as a fact.
+  const handleFollowInstead = async () => {
+    if (busy || stale || dismissed || onResolved) return;
+    setBusy(true);
+    void hapticLight();
+    try {
+      const ok = await followFactInstead({ resultKey: resultKey!, groupId: groupId!, baseResult: baseResult!, options, statement: options[selected] });
+      if (ok) announce();
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleUndo = () => {
     if (busy || stale) return;
     void hapticLight();
@@ -580,6 +593,21 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
             </Text>
           </Pressable>
         </View>
+      )}
+      {!stale && !isReplace && !onResolved && resultKey && groupId && (
+        <Pressable
+          testID={`fact-choice-follow-instead-${groupIndex}`}
+          onPress={handleFollowInstead}
+          disabled={busy}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy }}
+          style={styles.skipText}
+        >
+          <Text size="sm" style={styles.skipLabel}>
+            {t('factChoice.followInstead')}
+          </Text>
+        </Pressable>
       )}
     </Animated.View>
   );

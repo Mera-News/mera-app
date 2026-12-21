@@ -708,7 +708,8 @@
         "oneMonth": "Članci u ovoj priči stariji od 1 mjeseca bit će izbrisani. Ovo se ne može poništiti."
       }
     },
-    "checkGap": "Mera nije mogla provjeriti između {{from}} i {{to}}"
+    "checkGap": "Mera nije mogla provjeriti između {{from}} i {{to}}",
+    "addAsFactInstead": "Umjesto toga, dodaj kao činjenicu"
   },
   "notificationCenter": {
     "empty": "Sve je pregledano",
@@ -1358,7 +1359,8 @@
     "cardWaitingHint": "Dodirni jednu od opcija iznad ili upiši da",
     "cardCancelled": "U redu, ništa nije promijenjeno",
     "changeUndone": "Poništeno",
-    "cardTapHint": "Dodirni jednu od opcija iznad."
+    "cardTapHint": "Dodirni jednu od opcija iznad.",
+    "factFollowedTitle": "Praćenje kao priče"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ne želim ovakve članke: \"{{title}}\". Pomozi mi prilagoditi prijedloge.",
@@ -1716,7 +1718,8 @@
     "replaceAll": "Ažuriraj sve",
     "keepAll": "Zadrži sve",
     "replaceAllA11y": "Ažuriraj sa svih {{count}} prijedloga",
-    "keepAllA11y": "Zadrži svoje činjenice i dodaj svih {{count}} prijedloga"
+    "keepAllA11y": "Zadrži svoje činjenice i dodaj svih {{count}} prijedloga",
+    "followInstead": "Umjesto toga, prati kao priču"
   },
   "conflict": {
     "title": "Moguć sukob",

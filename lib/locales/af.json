@@ -676,7 +676,8 @@
         "oneMonth": "Artikels in hierdie storie wat ouer as 1 maand is, sal uitgevee word. Jy kan dit nie ongedaan maak nie."
       }
     },
-    "checkGap": "Mera kon nie tussen {{from}} en {{to}} nagaan nie"
+    "checkGap": "Mera kon nie tussen {{from}} en {{to}} nagaan nie",
+    "addAsFactInstead": "Voeg eerder as 'n feit by"
   },
   "notificationCenter": {
     "empty": "Jy is almal op datum",
@@ -1322,7 +1323,8 @@
     "cardWaitingHint": "Tik 'n opsie hierbo, of tik ja",
     "cardCancelled": "Goed, niks het verander nie",
     "changeUndone": "Ontdoen",
-    "cardTapHint": "Tik 'n opsie hierbo."
+    "cardTapHint": "Tik 'n opsie hierbo.",
+    "factFollowedTitle": "Volg as 'n storie"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ek wil nie artikels soos hierdie hê nie: \"{{title}}\". Help my om my voorstelle aan te pas.",
@@ -1674,7 +1676,8 @@
     "replaceAll": "Opdateer almal",
     "keepAll": "Hou alles",
     "replaceAllA11y": "Opdateer met al {{count}} voorstelle",
-    "keepAllA11y": "Hou jou feite en voeg al {{count}} voorstelle by"
+    "keepAllA11y": "Hou jou feite en voeg al {{count}} voorstelle by",
+    "followInstead": "Volg eerder as 'n storie"
   },
   "conflict": {
     "title": "Moontlike botsing",

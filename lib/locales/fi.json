@@ -676,7 +676,8 @@
         "oneMonth": "Tämän uutisen yli kuukauden vanhat artikkelit poistetaan. Tätä ei voi peruuttaa."
       }
     },
-    "checkGap": "Mera ei voinut tarkistaa ajanjaksoa {{from}} ja {{to}} välillä"
+    "checkGap": "Mera ei voinut tarkistaa ajanjaksoa {{from}} ja {{to}} välillä",
+    "addAsFactInstead": "Lisää sen sijaan faktana"
   },
   "notificationCenter": {
     "empty": "Olet ajan tasalla",
@@ -1322,7 +1323,8 @@
     "cardWaitingHint": "Napauta yllä olevaa vaihtoehtoa tai kirjoita kyllä",
     "cardCancelled": "Selvä, mitään ei muuttunut",
     "changeUndone": "Peruttu",
-    "cardTapHint": "Napauta yllä olevaa vaihtoehtoa."
+    "cardTapHint": "Napauta yllä olevaa vaihtoehtoa.",
+    "factFollowedTitle": "Seurataan juttuna"
   },
   "articleFeedback": {
     "thumbsDownMessage": "En halua tämäntyyppisiä artikkeleita: \"{{title}}\". Auta minua säätämään ehdotuksiani.",
@@ -1674,7 +1676,8 @@
     "replaceAll": "Päivitä kaikki",
     "keepAll": "Pidä kaikki",
     "replaceAllA11y": "Päivitä kaikilla {{count}} ehdotuksella",
-    "keepAllA11y": "Pidä tietosi ja lisää kaikki {{count}} ehdotusta"
+    "keepAllA11y": "Pidä tietosi ja lisää kaikki {{count}} ehdotusta",
+    "followInstead": "Seuraa sen sijaan juttuna"
   },
   "conflict": {
     "title": "Mahdollinen ristiriita",

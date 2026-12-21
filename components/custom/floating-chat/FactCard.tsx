@@ -30,6 +30,7 @@ const ICON_BY_ACTION: Record<FactCardAction, keyof typeof MaterialIcons.glyphMap
   deletePending: 'delete-outline',
   deleteKept: 'undo',
   updated: 'tune',
+  followed: 'bookmark-added',
 };
 
 const TITLE_KEY_BY_ACTION = {
@@ -38,6 +39,7 @@ const TITLE_KEY_BY_ACTION = {
   deletePending: 'floatingChat.factDeletePendingTitle',
   deleteKept: 'floatingChat.factDeleteKept',
   updated: 'floatingChat.factUpdatedTitle',
+  followed: 'floatingChat.factFollowedTitle',
 } as const satisfies Record<FactCardAction, string>;
 
 const FactCard: React.FC<FactCardProps> = ({ action, statements, pendingDelete }) => {

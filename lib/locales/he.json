@@ -708,7 +708,8 @@
         "oneMonth": "כתבות בסיפור הזה שישנות מחודש יימחקו. אי אפשר לבטל את זה."
       }
     },
-    "checkGap": "מירה לא הצליחה לבדוק בין {{from}} ל-{{to}}"
+    "checkGap": "מירה לא הצליחה לבדוק בין {{from}} ל-{{to}}",
+    "addAsFactInstead": "במקום זאת, הוסף כעובדה"
   },
   "notificationCenter": {
     "empty": "אין עוד מה לראות כאן",
@@ -1358,7 +1359,8 @@
     "cardWaitingHint": "לחץ על אפשרות למעלה, או הקלד כן",
     "cardCancelled": "בסדר, שום דבר לא השתנה",
     "changeUndone": "בוטל",
-    "cardTapHint": "לחץ על אפשרות למעלה."
+    "cardTapHint": "לחץ על אפשרות למעלה.",
+    "factFollowedTitle": "במעקב אחר כתבה"
   },
   "articleFeedback": {
     "thumbsDownMessage": "אני לא רוצה כתבות כמו זו: \"{{title}}\". עזור לי לכוונן את ההצעות שלי.",
@@ -1716,7 +1718,8 @@
     "replaceAll": "לעדכן הכול",
     "keepAll": "לשמור הכול",
     "replaceAllA11y": "לעדכן עם כל {{count}} ההצעות",
-    "keepAllA11y": "שמירת העובדות שלך והוספת כל {{count}} ההצעות"
+    "keepAllA11y": "שמירת העובדות שלך והוספת כל {{count}} ההצעות",
+    "followInstead": "במקום זאת, עקוב אחריו ככתבה"
   },
   "conflict": {
     "title": "התנגשות אפשרית",

@@ -833,7 +833,8 @@
     "cardWaitingHint": "点选上方的选项，或输入“是”",
     "cardCancelled": "好的，没有任何更改",
     "changeUndone": "已撤销",
-    "cardTapHint": "点选上方的选项。"
+    "cardTapHint": "点选上方的选项。",
+    "factFollowedTitle": "正在以故事形式关注"
   },
   "articleFeedback": {
     "thumbsDownMessage": "我不想要这样的文章:「{{title}}」。请帮我调整我的推荐。",
@@ -1193,7 +1194,8 @@
         "oneMonth": "此报道中超过 1 个月的文章将被删除。此操作无法撤销。"
       }
     },
-    "checkGap": "梅拉无法检查 {{from}} 到 {{to}} 之间的内容"
+    "checkGap": "梅拉无法检查 {{from}} 到 {{to}} 之间的内容",
+    "addAsFactInstead": "改为添加为事实"
   },
   "notificationCenter": {
     "empty": "你已经查看完所有内容",
@@ -2565,7 +2567,8 @@
     "replaceAll": "全部更新",
     "keepAll": "全部保留",
     "replaceAllA11y": "使用全部 {{count}} 条建议进行更新",
-    "keepAllA11y": "保留你的信息并添加全部 {{count}} 条建议"
+    "keepAllA11y": "保留你的信息并添加全部 {{count}} 条建议",
+    "followInstead": "改为作为故事关注"
   },
   "subscriptions": {
     "searchTooShort": "请至少输入 2 个字符",

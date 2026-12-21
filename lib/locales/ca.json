@@ -708,7 +708,8 @@
         "oneMonth": "Els articles d'aquesta notícia de fa més d'1 mes s'eliminaran. No pots desfer-ho."
       }
     },
-    "checkGap": "Mera no ha pogut comprovar entre {{from}} i {{to}}"
+    "checkGap": "Mera no ha pogut comprovar entre {{from}} i {{to}}",
+    "addAsFactInstead": "Afegeix-ho com a fet"
   },
   "notificationCenter": {
     "empty": "Ja ho tens tot al dia",
@@ -1358,7 +1359,8 @@
     "cardWaitingHint": "Toca una opció de dalt o escriu sí",
     "cardCancelled": "D'acord, no s'ha canviat res",
     "changeUndone": "Desfet",
-    "cardTapHint": "Toca una opció de dalt."
+    "cardTapHint": "Toca una opció de dalt.",
+    "factFollowedTitle": "Seguint com a història"
   },
   "articleFeedback": {
     "thumbsDownMessage": "No vull articles com aquest: \"{{title}}\". Ajuda'm a ajustar els meus suggeriments.",
@@ -1716,7 +1718,8 @@
     "replaceAll": "Actualitza-ho tot",
     "keepAll": "Mantén-ho tot",
     "replaceAllA11y": "Actualitza amb tots els {{count}} suggeriments",
-    "keepAllA11y": "Mantén els teus fets i afegeix els {{count}} suggeriments"
+    "keepAllA11y": "Mantén els teus fets i afegeix els {{count}} suggeriments",
+    "followInstead": "Segueix-ho com a història"
   },
   "conflict": {
     "title": "Possible conflicte",

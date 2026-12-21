@@ -644,7 +644,8 @@
         "oneMonth": "Artikel dalam cerita ini yang lebih lama daripada 1 bulan akan dipadam. Anda tidak boleh membatalkan tindakan ini."
       }
     },
-    "checkGap": "Mera tidak dapat menyemak antara {{from}} dan {{to}}"
+    "checkGap": "Mera tidak dapat menyemak antara {{from}} dan {{to}}",
+    "addAsFactInstead": "Tambah sebagai fakta"
   },
   "notificationCenter": {
     "empty": "Anda sudah tidak ketinggalan apa-apa",
@@ -1286,7 +1287,8 @@
     "cardWaitingHint": "Ketik pilihan di atas, atau taip ya",
     "cardCancelled": "Baik, tiada yang berubah",
     "changeUndone": "Dibatalkan",
-    "cardTapHint": "Ketik pilihan di atas."
+    "cardTapHint": "Ketik pilihan di atas.",
+    "factFollowedTitle": "Mengikuti sebagai cerita"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Saya tidak mahu artikel seperti ini: \"{{title}}\". Bantu saya laraskan cadangan saya.",
@@ -1632,7 +1634,8 @@
     "replaceAll": "Kemas kini semua",
     "keepAll": "Simpan semua",
     "replaceAllA11y": "Kemas kini dengan semua {{count}} cadangan",
-    "keepAllA11y": "Simpan fakta anda dan tambah kesemua {{count}} cadangan"
+    "keepAllA11y": "Simpan fakta anda dan tambah kesemua {{count}} cadangan",
+    "followInstead": "Ikuti sebagai cerita"
   },
   "conflict": {
     "title": "Kemungkinan konflik",

@@ -833,7 +833,8 @@
     "cardWaitingHint": "위 옵션을 누르거나 '네'라고 입력하세요",
     "cardCancelled": "알겠어요, 아무것도 바뀌지 않았어요",
     "changeUndone": "되돌렸어요",
-    "cardTapHint": "위 옵션을 누르세요."
+    "cardTapHint": "위 옵션을 누르세요.",
+    "factFollowedTitle": "스토리로 팔로우 중"
   },
   "articleFeedback": {
     "thumbsDownMessage": "이런 기사는 원하지 않아요: \"{{title}}\". 추천을 조정하도록 도와주세요.",
@@ -1193,7 +1194,8 @@
         "oneMonth": "이 스토리에서 1개월이 지난 기사가 삭제됩니다. 이 작업은 되돌릴 수 없어요."
       }
     },
-    "checkGap": "메라가 {{from}}부터 {{to}}까지 확인하지 못했어요"
+    "checkGap": "메라가 {{from}}부터 {{to}}까지 확인하지 못했어요",
+    "addAsFactInstead": "대신 사실로 추가"
   },
   "notificationCenter": {
     "empty": "모두 확인하셨습니다",
@@ -2565,7 +2567,8 @@
     "replaceAll": "모두 업데이트",
     "keepAll": "모두 유지",
     "replaceAllA11y": "제안 {{count}}개 모두 적용해서 업데이트",
-    "keepAllA11y": "기존 정보를 유지하고 {{count}}개 제안 모두 추가"
+    "keepAllA11y": "기존 정보를 유지하고 {{count}}개 제안 모두 추가",
+    "followInstead": "대신 스토리로 팔로우"
   },
   "subscriptions": {
     "searchTooShort": "2자 이상 입력하세요",

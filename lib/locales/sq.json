@@ -676,7 +676,8 @@
         "oneMonth": "Artikujt e kësaj historie më të vjetër se 1 muaj do të fshihen. Nuk mund ta anulosh këtë veprim."
       }
     },
-    "checkGap": "Mera nuk mundi të kontrollonte midis {{from}} dhe {{to}}"
+    "checkGap": "Mera nuk mundi të kontrollonte midis {{from}} dhe {{to}}",
+    "addAsFactInstead": "Në vend të kësaj, shto si fakt"
   },
   "notificationCenter": {
     "empty": "Ke parë gjithçka",
@@ -1322,7 +1323,8 @@
     "cardWaitingHint": "Prek një opsion më sipër, ose shkruaj po",
     "cardCancelled": "Në rregull, asgjë nuk u ndryshua",
     "changeUndone": "U zhbë",
-    "cardTapHint": "Prek një opsion më sipër."
+    "cardTapHint": "Prek një opsion më sipër.",
+    "factFollowedTitle": "Duke ndjekur si histori"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nuk dua artikuj si ky: \"{{title}}\". Më ndihmo të rregulloj sugjerimet e mia.",
@@ -1674,7 +1676,8 @@
     "replaceAll": "Përditëso të gjitha",
     "keepAll": "Mbaji të gjitha",
     "replaceAllA11y": "Përditëso me të gjitha {{count}} sugjerimet",
-    "keepAllA11y": "Mbaji faktet e tua dhe shto të gjitha {{count}} sugjerimet"
+    "keepAllA11y": "Mbaji faktet e tua dhe shto të gjitha {{count}} sugjerimet",
+    "followInstead": "Në vend të kësaj, ndiq si histori"
   },
   "conflict": {
     "title": "Konflikt i mundshëm",

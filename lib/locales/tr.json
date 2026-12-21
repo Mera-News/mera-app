@@ -850,7 +850,8 @@
     "cardWaitingHint": "Yukarıdan bir seçeneğe dokun ya da evet yaz",
     "cardCancelled": "Tamam, hiçbir şey değişmedi",
     "changeUndone": "Geri alındı",
-    "cardTapHint": "Yukarıdan bir seçeneğe dokun."
+    "cardTapHint": "Yukarıdan bir seçeneğe dokun.",
+    "factFollowedTitle": "Bir haber olarak takip ediliyor"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Bunun gibi makaleler istemiyorum: \"{{title}}\". Önerilerimi ayarlamama yardım et.",
@@ -1213,7 +1214,8 @@
         "oneMonth": "Bu haberdeki 1 aydan eski haberler silinecek. Bu işlem geri alınamaz."
       }
     },
-    "checkGap": "Mera {{from}} ile {{to}} arasını kontrol edemedi"
+    "checkGap": "Mera {{from}} ile {{to}} arasını kontrol edemedi",
+    "addAsFactInstead": "Bunun yerine bir gerçek olarak ekle"
   },
   "notificationCenter": {
     "empty": "Her şeyi okudun",
@@ -2591,7 +2593,8 @@
     "replaceAll": "Tümünü güncelle",
     "keepAll": "Tümünü tut",
     "replaceAllA11y": "{{count}} öneriyle birlikte güncelle",
-    "keepAllA11y": "Bilgilerini tut ve {{count}} önerinin tümünü ekle"
+    "keepAllA11y": "Bilgilerini tut ve {{count}} önerinin tümünü ekle",
+    "followInstead": "Bunun yerine bir haber olarak takip et"
   },
   "subscriptions": {
     "searchTooShort": "En az 2 karakter yazın",

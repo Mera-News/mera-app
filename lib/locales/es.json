@@ -852,7 +852,8 @@
     "cardWaitingHint": "Toca una opción de arriba, o escribe sí",
     "cardCancelled": "Vale, no cambié nada",
     "changeUndone": "Deshecho",
-    "cardTapHint": "Toca una opción de arriba."
+    "cardTapHint": "Toca una opción de arriba.",
+    "factFollowedTitle": "Siguiendo como historia"
   },
   "articleFeedback": {
     "thumbsDownMessage": "No quiero artículos como este: \"{{title}}\". Ayúdame a ajustar mis sugerencias.",
@@ -1214,7 +1215,8 @@
         "oneMonth": "Se eliminarán los artículos de esta historia con más de 1 mes. No puedes deshacer esta acción."
       }
     },
-    "checkGap": "Mera no pudo revisar entre {{from}} y {{to}}"
+    "checkGap": "Mera no pudo revisar entre {{from}} y {{to}}",
+    "addAsFactInstead": "Añadir como dato"
   },
   "notificationCenter": {
     "empty": "Estás al día",
@@ -2595,7 +2597,8 @@
     "replaceAll": "Actualizar todo",
     "keepAll": "Conservar todo",
     "replaceAllA11y": "Actualizar con las {{count}} sugerencias",
-    "keepAllA11y": "Conservar tus datos y añadir las {{count}} sugerencias"
+    "keepAllA11y": "Conservar tus datos y añadir las {{count}} sugerencias",
+    "followInstead": "Seguir como historia"
   },
   "subscriptions": {
     "searchTooShort": "Escribe al menos 2 caracteres",

@@ -676,7 +676,8 @@
         "oneMonth": "Atik nan istwa sa a ki gen plis pase 1 mwa yo pral efase. Ou pa ka anile sa."
       }
     },
-    "checkGap": "Mera pa t ka tcheke ant {{from}} ak {{to}}"
+    "checkGap": "Mera pa t ka tcheke ant {{from}} ak {{to}}",
+    "addAsFactInstead": "Ajoute li kòm yon reyalite"
   },
   "notificationCenter": {
     "empty": "Ou fin tout bagay",
@@ -1322,7 +1323,8 @@
     "cardWaitingHint": "Tape yon opsyon ki anwo a, oswa ekri oui",
     "cardCancelled": "Dakò, pa t gen anyen ki chanje",
     "changeUndone": "Anile",
-    "cardTapHint": "Tape yon opsyon ki anwo a."
+    "cardTapHint": "Tape yon opsyon ki anwo a.",
+    "factFollowedTitle": "Ap swiv li kòm yon istwa"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Mwen pa vle atik tankou sa a: \"{{title}}\". Ede m ajiste sijesyon mwen yo.",
@@ -1674,7 +1676,8 @@
     "replaceAll": "Ajou tout",
     "keepAll": "Kenbe tout",
     "replaceAllA11y": "Ajou ak tout {{count}} sijesyon yo",
-    "keepAllA11y": "Kenbe fakt ou yo epi ajoute tout {{count}} sijesyon yo"
+    "keepAllA11y": "Kenbe fakt ou yo epi ajoute tout {{count}} sijesyon yo",
+    "followInstead": "Swiv li kòm yon istwa"
   },
   "conflict": {
     "title": "Posib konfli",

@@ -680,7 +680,8 @@
         "oneMonth": "Articles in this story older than 1 month will be deleted. You can't undo this."
       }
     },
-    "checkGap": "Mera couldn't check between {{from}} and {{to}}"
+    "checkGap": "Mera couldn't check between {{from}} and {{to}}",
+    "addAsFactInstead": "Add as a fact instead"
   },
   "notificationCenter": {
     "empty": "You're all caught up",
@@ -1331,7 +1332,8 @@
     "cardWaitingHint": "Tap an option above, or type yes",
     "cardCancelled": "Okay, nothing changed",
     "changeUndone": "Undone",
-    "cardTapHint": "Tap an option above."
+    "cardTapHint": "Tap an option above.",
+    "factFollowedTitle": "Following as a story"
   },
   "articleFeedback": {
     "thumbsDownMessage": "I don't want articles like this: \"{{title}}\". Help me adjust my suggestions.",
@@ -1683,7 +1685,8 @@
     "replaceAll": "Update all",
     "keepAll": "Keep all",
     "replaceAllA11y": "Update with all {{count}} suggestions",
-    "keepAllA11y": "Keep your facts and add all {{count}} suggestions"
+    "keepAllA11y": "Keep your facts and add all {{count}} suggestions",
+    "followInstead": "Follow as a story instead"
   },
   "conflict": {
     "title": "Possible conflict",

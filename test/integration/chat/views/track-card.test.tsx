@@ -498,6 +498,18 @@ describe('resolved states', () => {
     expect(view.queryByText('Artemis II launch')).toBeNull();
     expect(useFloatingChatStore.getState().resolvedProposals[proposal.id]).toBe('cancelled');
   });
+
+  it('Add as a fact instead saves the first option as one fact, follows nothing and settles the card', async () => {
+    const { getFacts } = require('@/lib/database/services/fact-service');
+    jest.spyOn(require('@/lib/scheduler/AppScheduler').AppScheduler, 'trigger').mockResolvedValue('started');
+    const { view, proposal } = await mount(['Tour de France', 'Pro Cycling']);
+    await fireEvent.press(view.getByTestId('track-add-as-fact'));
+
+    await waitFor(() => expect(view.getByTestId('track-card-added')).toBeTruthy());
+    expect((await getFacts()).map((f: { statement: string }) => f.statement)).toEqual(['tour de france']);
+    expect(await getActive()).toHaveLength(0);
+    expect(useFloatingChatStore.getState().resolvedProposals[proposal.id]).toBe('applied');
+  });
 });
 
 describe('story subjects', () => {

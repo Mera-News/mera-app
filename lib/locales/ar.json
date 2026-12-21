@@ -935,7 +935,8 @@
     "cardWaitingHint": "اختر خيارًا من الأعلى، أو اكتب نعم",
     "cardCancelled": "حسنًا، لم يتغير شيء",
     "changeUndone": "تم التراجع",
-    "cardTapHint": "اختر خيارًا من الأعلى."
+    "cardTapHint": "اختر خيارًا من الأعلى.",
+    "factFollowedTitle": "متابعة كقصة"
   },
   "articleFeedback": {
     "thumbsDownMessage": "لا أريد مقالات مثل هذه: \"{{title}}\". ساعدني في تعديل اقتراحاتي.",
@@ -1334,7 +1335,8 @@
         "oneMonth": "ستُحذف المقالات الأقدم من شهر في هذه القصة. لا يمكن التراجع عن ذلك."
       }
     },
-    "checkGap": "لم تتمكن ميرا من التحقق بين {{from}} و{{to}}"
+    "checkGap": "لم تتمكن ميرا من التحقق بين {{from}} و{{to}}",
+    "addAsFactInstead": "أضفه كحقيقة بدلاً من ذلك"
   },
   "notificationCenter": {
     "empty": "أنت مطّلع على كل شيء",
@@ -2772,7 +2774,8 @@
     "replacesTopics_zero": "و{{count}} موضوع تابع له",
     "replacesTopics_two": "وموضوعيها الاثنين",
     "replacesTopics_few": "و{{count}} مواضيع تابعة له",
-    "replacesTopics_many": "و{{count}} موضوعًا تابعًا له"
+    "replacesTopics_many": "و{{count}} موضوعًا تابعًا له",
+    "followInstead": "تابعه كقصة بدلاً من ذلك"
   },
   "subscriptions": {
     "searchTooShort": "اكتب حرفين على الأقل",

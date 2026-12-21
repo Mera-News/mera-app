@@ -772,7 +772,8 @@
         "oneMonth": "Scriosfar altanna sa scéal seo atá níos sine ná 1 mhí. Ní féidir é seo a chealú."
       }
     },
-    "checkGap": "Ní raibh Mera in ann seiceáil idir {{from}} agus {{to}}"
+    "checkGap": "Ní raibh Mera in ann seiceáil idir {{from}} agus {{to}}",
+    "addAsFactInstead": "Cuir leis mar fhíric ina ionad"
   },
   "notificationCenter": {
     "empty": "Tá gach rud léite agat",
@@ -1430,7 +1431,8 @@
     "cardWaitingHint": "Tapáil rogha thuas, nó scríobh tá",
     "cardCancelled": "Ceart go leor, níor athraíodh aon rud",
     "changeUndone": "Cealaithe",
-    "cardTapHint": "Tapáil rogha thuas."
+    "cardTapHint": "Tapáil rogha thuas.",
+    "factFollowedTitle": "Scéal á leanúint"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ní theastaíonn uaim altanna mar seo: \"{{title}}\". Cabhraigh liom mo mholtaí a choigeartú.",
@@ -1800,7 +1802,8 @@
     "replaceAll": "Nuashonraigh uile",
     "keepAll": "Coinnigh go léir",
     "replaceAllA11y": "Nuashonraigh le {{count}} moladh go léir",
-    "keepAllA11y": "Coinnigh do fhíricí agus cuir leo gach {{count}} moladh"
+    "keepAllA11y": "Coinnigh do fhíricí agus cuir leo gach {{count}} moladh",
+    "followInstead": "Lean seo mar scéal ina ionad"
   },
   "conflict": {
     "title": "Seans go bhfuil coinbhleacht ann",

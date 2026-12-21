@@ -708,7 +708,8 @@
         "oneMonth": "Šajā stāstā raksti, kas vecāki par 1 mēnesi, tiks dzēsti. To nevarēs atsaukt."
       }
     },
-    "checkGap": "Mera nevarēja pārbaudīt laiku no {{from}} līdz {{to}}"
+    "checkGap": "Mera nevarēja pārbaudīt laiku no {{from}} līdz {{to}}",
+    "addAsFactInstead": "Pievienot tā vietā kā faktu"
   },
   "notificationCenter": {
     "empty": "Tu esi visu apskatījis",
@@ -1358,7 +1359,8 @@
     "cardWaitingHint": "Pieskaries kādai opcijai augstāk vai ieraksti jā",
     "cardCancelled": "Labi, nekas nemainījās",
     "changeUndone": "Atsaukts",
-    "cardTapHint": "Pieskaries kādai opcijai augstāk."
+    "cardTapHint": "Pieskaries kādai opcijai augstāk.",
+    "factFollowedTitle": "Seko kā stāstam"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Es negribu tādus rakstus kā šo: \"{{title}}\". Palīdzi pielāgot manus ieteikumus.",
@@ -1716,7 +1718,8 @@
     "replaceAll": "Atjaunināt visus",
     "keepAll": "Paturēt visu",
     "replaceAllA11y": "Atjaunināt ar visiem {{count}} ieteikumiem",
-    "keepAllA11y": "Paturēt savus faktus un pievienot visus {{count}} ieteikumus"
+    "keepAllA11y": "Paturēt savus faktus un pievienot visus {{count}} ieteikumus",
+    "followInstead": "Sekot tā vietā kā stāstam"
   },
   "conflict": {
     "title": "Iespējamais konflikts",

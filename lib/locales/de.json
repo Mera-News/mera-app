@@ -850,7 +850,8 @@
     "cardWaitingHint": "Tippe oben auf eine Option oder schreib ja",
     "cardCancelled": "Okay, nichts hat sich geändert",
     "changeUndone": "Rückgängig gemacht",
-    "cardTapHint": "Tippe oben auf eine Option."
+    "cardTapHint": "Tippe oben auf eine Option.",
+    "factFollowedTitle": "Wird als Thema verfolgt"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ich möchte keine Artikel wie diesen: \"{{title}}\". Hilf mir, meine Vorschläge anzupassen.",
@@ -1211,7 +1212,8 @@
         "oneMonth": "Artikel in dieser Story, die älter als 1 Monat sind, werden gelöscht. Das kannst du nicht rückgängig machen."
       }
     },
-    "checkGap": "Mera konnte zwischen {{from}} und {{to}} nicht prüfen"
+    "checkGap": "Mera konnte zwischen {{from}} und {{to}} nicht prüfen",
+    "addAsFactInstead": "Stattdessen als Fakt hinzufügen"
   },
   "notificationCenter": {
     "empty": "Du bist auf dem neuesten Stand",
@@ -2589,7 +2591,8 @@
     "replaceAll": "Alle aktualisieren",
     "keepAll": "Alle behalten",
     "replaceAllA11y": "Mit allen {{count}} Vorschlägen aktualisieren",
-    "keepAllA11y": "Deine Fakten behalten und alle {{count}} Vorschläge hinzufügen"
+    "keepAllA11y": "Deine Fakten behalten und alle {{count}} Vorschläge hinzufügen",
+    "followInstead": "Stattdessen als Thema verfolgen"
   },
   "subscriptions": {
     "searchTooShort": "Gib mindestens 2 Zeichen ein",

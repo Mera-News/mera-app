@@ -906,7 +906,8 @@
     "cardWaitingHint": "Выберите вариант выше или напишите «да»",
     "cardCancelled": "Хорошо, ничего не изменилось",
     "changeUndone": "Отменено",
-    "cardTapHint": "Выберите вариант выше."
+    "cardTapHint": "Выберите вариант выше.",
+    "factFollowedTitle": "Слежу как за историей"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не хочу видеть такие статьи: «{{title}}». Помогите мне скорректировать мои предложения.",
@@ -1283,7 +1284,8 @@
         "oneMonth": "Статьи в этой истории старше 1 месяца будут удалены. Это нельзя отменить."
       }
     },
-    "checkGap": "Мера не смогла проверить период между {{from}} и {{to}}"
+    "checkGap": "Мера не смогла проверить период между {{from}} и {{to}}",
+    "addAsFactInstead": "Вместо этого добавить как факт"
   },
   "notificationCenter": {
     "empty": "Вы всё просмотрели",
@@ -2691,7 +2693,8 @@
     "replaceAllA11y": "Обновить со всеми {{count}} предложениями",
     "keepAllA11y": "Оставить ваши факты и добавить все {{count}} предложения",
     "replacesTopics_few": "и его {{count}} темы",
-    "replacesTopics_many": "и его {{count}} тем"
+    "replacesTopics_many": "и его {{count}} тем",
+    "followInstead": "Вместо этого следить как за историей"
   },
   "subscriptions": {
     "searchTooShort": "Введите не менее 2 символов",

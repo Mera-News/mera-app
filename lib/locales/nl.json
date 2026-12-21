@@ -850,7 +850,8 @@
     "cardWaitingHint": "Tik hierboven op een optie, of typ ja",
     "cardCancelled": "Oké, er is niets veranderd",
     "changeUndone": "Ongedaan gemaakt",
-    "cardTapHint": "Tik hierboven op een optie."
+    "cardTapHint": "Tik hierboven op een optie.",
+    "factFollowedTitle": "Verhaal wordt gevolgd"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ik wil geen artikelen zoals dit: \"{{title}}\". Help me mijn suggesties aan te passen.",
@@ -1211,7 +1212,8 @@
         "oneMonth": "Artikelen in dit verhaal die ouder zijn dan 1 maand worden verwijderd. Dit kun je niet ongedaan maken."
       }
     },
-    "checkGap": "Mera kon niet controleren tussen {{from}} en {{to}}"
+    "checkGap": "Mera kon niet controleren tussen {{from}} en {{to}}",
+    "addAsFactInstead": "Voeg het liever toe als feit"
   },
   "notificationCenter": {
     "empty": "Je bent helemaal bij",
@@ -2589,7 +2591,8 @@
     "replaceAll": "Alles bijwerken",
     "keepAll": "Alles houden",
     "replaceAllA11y": "Bijwerken met alle {{count}} suggesties",
-    "keepAllA11y": "Je feiten houden en alle {{count}} suggesties toevoegen"
+    "keepAllA11y": "Je feiten houden en alle {{count}} suggesties toevoegen",
+    "followInstead": "Volg het liever als verhaal"
   },
   "subscriptions": {
     "searchTooShort": "Typ minstens 2 tekens",
