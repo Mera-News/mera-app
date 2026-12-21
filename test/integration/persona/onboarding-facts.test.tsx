@@ -256,7 +256,7 @@ describe('the readings', () => {
     it('a message Mera split into several facts offers the first fact only on this card', async () => {
         mockClean.mockResolvedValue([
             { display: 'Fietst naar werk', statement: 'Bikes to work', skillId: 'topics/commute' },
-            { display: 'Wil weernieuws volgen', statement: 'Wants to follow weather news', skillId: 'topics/interest', part: 2 },
+            { display: 'Wil weernieuws volgen', statement: 'Wants to follow weather news', skillId: 'topics/interest', part: 1 },
         ]);
         await open();
         await fireEvent.changeText(input(), 'ik fiets naar werk, toon weer');
