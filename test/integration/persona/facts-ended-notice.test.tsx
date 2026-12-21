@@ -1,6 +1,7 @@
-// The facts_ended inbox row: Undo brings the ended facts back once, and says so once the 7 days are over.
+// The facts_ended inbox row: a tap opens its sheet and restores nothing; Undo brings the ended facts back once,
+// and says so once the 7 days are over.
 // Rows are written by the real notification service; the restore itself is the client's (tested there).
-import { tapNotification } from '@/components/custom/notifications/notification-actions';
+import { runNotificationAction, tapNotification, useNotificationSheet } from '@/components/custom/notifications/notification-actions';
 import { FACTS_ENDED, RESTORE_ENDED_FACTS } from '@/lib/database/services/fact-expiry';
 import { notify } from '@/lib/database/services/notification-service';
 import { toastManager } from '@/lib/toast-manager';
@@ -33,20 +34,29 @@ beforeEach(() => {
     jest.spyOn(toastManager, 'showInfo').mockImplementation(() => {});
 });
 
+const undo = { id: RESTORE_ENDED_FACTS };
+
 describe('facts_ended notice', () => {
+    it('a row tap opens its sheet and brings nothing back', async () => {
+        const { row } = await seed();
+        await tapNotification(row);
+        expect(useNotificationSheet.getState()).toMatchObject({ factsEnded: row, factsEndedOpen: true });
+        expect(mockRestore).not.toHaveBeenCalled();
+    });
+
     it('Undo restores the facts from the row context, and a second tap does nothing', async () => {
         mockRestore.mockResolvedValue(true);
         const { row, context } = await seed();
-        await tapNotification(row);
+        await runNotificationAction(row, undo);
         expect(mockRestore).toHaveBeenCalledWith(context);
         expect(toastManager.showInfo).toHaveBeenCalledWith(t('notifications.factsEndedRestored'));
-        await tapNotification(row);
+        await runNotificationAction(row, undo);
         expect(mockRestore).toHaveBeenCalledTimes(1);
     });
 
     it('after the 7 days Undo says it is gone', async () => {
         mockRestore.mockResolvedValue(false);
-        await tapNotification((await seed()).row);
+        await runNotificationAction((await seed()).row, undo);
         expect(toastManager.showInfo).toHaveBeenCalledWith(t('notifications.factsEndedUndoGone'));
     });
 

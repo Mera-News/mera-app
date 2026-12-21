@@ -138,3 +138,26 @@ describe('Update ready', () => {
         expect(await statusOf(row.id)).toBe('read');
     });
 });
+
+describe('A fact ended', () => {
+    it('a row tap opens Undo and Not now, and Not now brings nothing back', async () => {
+        const { FACTS_ENDED, RESTORE_ENDED_FACTS } = jest.requireActual('@/lib/database/services/fact-expiry');
+        await render(<NotificationSheetHost />);
+        const row = await notify({
+            type: FACTS_ENDED,
+            title: 'notifications.factsEndedTitle',
+            body: 'notifications.factsEndedBody',
+            source: 'test:facts_ended',
+            context: { statements: 'Visiting family in Porto', count: 1, facts: [{ statement: 'Visiting family in Porto' }], undoUntil: Date.now() + 1000 },
+            actions: [{ id: RESTORE_ENDED_FACTS, labelKey: 'notifications.factsEndedUndo' }],
+        });
+        if (!row) throw new Error('no row');
+        await act(() => tapNotification(row));
+        expect(screen.getByTestId('facts-ended-undo')).toBeTruthy();
+        await fireEvent.press(screen.getByTestId('facts-ended-not-now'));
+        expect(useNotificationSheet.getState().factsEndedOpen).toBe(false);
+        await act(() => mockDismiss?.());
+        await act(() => new Promise((r) => setTimeout(r, 300)));
+        expect(await statusOf(row.id)).toBe('read');
+    });
+});
