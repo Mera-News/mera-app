@@ -460,16 +460,31 @@ const FactCheckResult: React.FC<{
                                     const href = sourceHref(citation);
                                     const tappable = isSecureUrl(href);
                                     const label = sourceLabel(citation);
+                                    // Beside numbered claim buttons, the row carries the same number (shareable position).
+                                    const position = sourced ? shareable.indexOf(citation) + 1 : 0;
+                                    const number = position > 0 ? digits.format(position) : null;
                                     return (
                                         <Pressable
                                             key={`citation-${i}`}
                                             onPress={() => openLink(href)}
                                             disabled={!tappable}
                                             accessibilityRole="link"
-                                            accessibilityLabel={t('factCheck.citationA11y', { source: label })}
+                                            accessibilityLabel={
+                                                number
+                                                    ? t('factCheck.claimSourceA11y', { number, source: label })
+                                                    : t('factCheck.citationA11y', { source: label })
+                                            }
                                             testID={`${id}-citation-${i}`}
                                             style={[styles.sourceRow, { borderBottomColor: c.line }]}
                                         >
+                                            {number ? (
+                                                <View
+                                                    testID={`${id}-citation-${i}-number`}
+                                                    style={[styles.disc, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}
+                                                >
+                                                    <Text style={[styles.discText, { color: c.ink }]}>{number}</Text>
+                                                </View>
+                                            ) : null}
                                             <Text numberOfLines={1} style={[styles.body, { flex: 1, color: tappable ? c.accentText : c.ink3 }]}>
                                                 {label}
                                             </Text>

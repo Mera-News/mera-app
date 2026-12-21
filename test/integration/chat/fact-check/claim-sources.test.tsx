@@ -1,13 +1,14 @@
 // Per-claim sources on the article fact-check card: the verdict badge opens the claim's first
 // source, numbered discs open each one (numbered as the shared text numbers them), sources no
 // claim points at stay in the bottom list, and rows stored before claims carried sources keep the
-// whole list. Rendered over a row stored through the app's own service.
+// whole list, its rows numbered the same way. Rendered over a row stored through the app's own service.
 // Fakes: the system browser sheet (expo-web-browser; the native browser module reports missing).
 import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { isBrowserAvailable } from 'mera-news-browser';
 import React from 'react';
 import FactCheckPanel from '@/components/custom/news-detail/FactCheckPanel';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { upsertFactCheck } from '@/lib/database/services/fact-check-record-service';
 import type { FactCheckRow } from '@/lib/fact-check/fact-check-types';
 import { initI18nEn, signInFixtureAccount } from '@/test/helpers';
@@ -91,6 +92,33 @@ describe('per-claim sources on the fact-check card', () => {
     expect(within(list).queryByText('site0.com')).toBeNull();
     await fireEvent.press(panel.getByTestId('fact-check-0-citation-0'));
     await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r1`]));
+  });
+
+  it('numbers the bottom list rows with the positions the claim buttons use', async () => {
+    await seed(
+      sourced(
+        [{ claim: 'Leaders were detained.', assessment: 'supported', sources: [2] }],
+        [citation(0), citation(1, { uri: 'http://insecure.example/x' }), citation(2), citation(3)],
+      ),
+    );
+    const panel = await renderPanel();
+
+    // Shareable list skips the insecure source: site0 1, site2 2, site3 3.
+    expect(within(panel.getByTestId('fact-check-0-claim-0-source-0')).getByText('2')).toBeTruthy();
+    const rows = [0, 1, 2].map((n) => panel.getByTestId(`fact-check-0-citation-${n}`));
+    expect(within(rows[0]).getByText('1')).toBeTruthy();
+    expect(rows[0].props.accessibilityLabel).toBe('Source 1, site0.com');
+    // A source that cannot be shared has no number.
+    expect(within(rows[1]).queryByTestId('fact-check-0-citation-1-number')).toBeNull();
+    expect(within(rows[2]).getByText('3')).toBeTruthy();
+  });
+
+  it('numbers in the app language digits', async () => {
+    await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0] }], [citation(0), citation(1)]));
+    useAppLanguageStore.setState({ appLanguage: 'fa' });
+    const panel = await renderPanel();
+
+    expect(within(panel.getByTestId('fact-check-0-citation-0')).getByText('۲')).toBeTruthy();
   });
 
   it('draws no bottom list when every source is beside a claim', async () => {
