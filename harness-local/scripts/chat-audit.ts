@@ -16,6 +16,7 @@ import { loadHarnessEnv } from '../config/env';
 import { applyEndpointOverrides, applyTargetOverride, requireStagingTarget } from '../lib/staging-guard';
 import { postBodyStreamTextTools, SpendLimitError } from '../lib/near-call';
 import { CHAT_HEAD } from '../lib/model-catalog';
+import { CHAT_REASONING_HEADROOM_TOKENS } from '@/lib/llm/constants';
 import { createAgentState, runAgentTurn } from '@/lib/mera-harness/core/core';
 import { createFakeTools } from '@/lib/mera-harness/eval/fake-tools';
 import { loadSkill } from '@/lib/mera-harness/core/skill-loader';
@@ -46,6 +47,7 @@ const PLACES: Record<string, { locality: string; admin1: string; countryCode: st
   pune: [{ locality: 'Pune', admin1: 'Maharashtra', countryCode: 'IN', countryName: 'India' }],
   delhi: [{ locality: 'New Delhi', admin1: 'Delhi', countryCode: 'IN', countryName: 'India' }],
   bhopal: [{ locality: 'Bhopal', admin1: 'Madhya Pradesh', countryCode: 'IN', countryName: 'India' }],
+  newyork: [{ locality: 'New York', admin1: 'New York', countryCode: 'US', countryName: 'United States' }],
   london: [{ locality: 'London', admin1: 'England', countryCode: 'GB', countryName: 'United Kingdom' }],
   springfield: [
     { locality: 'Springfield', admin1: 'Illinois', countryCode: 'US', countryName: 'United States' },
@@ -86,6 +88,9 @@ async function main(): Promise<number> {
   const repeat = Number(arg(argv, '--repeat') ?? 1);
   const lanes = Number(arg(argv, '--lanes') ?? 4);
   const model = arg(argv, '--model') ?? CHAT_HEAD;
+  // --thinking: the reader's Thinking choice. It reaches the wire ungated here; the app's transport
+  // also ANDs it with the profile's harness `thinking`, which is false on the Qwen3.6 head.
+  const thinking = argv.includes('--thinking');
   const out = arg(argv, '--out')!;
   mkdirSync(out, { recursive: true });
   const rowsFile = join(out, 'turns.jsonl');
@@ -128,7 +133,7 @@ async function main(): Promise<number> {
           return { candidates: facts.map((f) => ({ factId: f.id, statement: f.statement, attribute: f.attribute ?? null, overlap: 0.5 })) };
         },
         async lookupPlace(a: { query: string }) {
-          const words = a.query.toLowerCase().split(/[\s,]+/).filter(Boolean);
+          const words = a.query.toLowerCase().replace(/new york/g, 'newyork').split(/[\s,]+/).filter(Boolean);
           const hit = words.find((w) => PLACES[w]);
           if (!hit) { unscripted.push(a.query); return { status: 'unavailable' as const }; }
           const rest = words.filter((w) => w !== hit && !/^(the|netherlands|india|germany|portugal|nl)$/.test(w)).join(' ');
@@ -140,7 +145,7 @@ async function main(): Promise<number> {
           for (const e of entries as Record<string, unknown>[]) {
             const st = typeof e?.statement === 'string' ? e.statement : '';
             if (!st) continue;
-            staged.push(`${st}${e.replaces ? ` (replaces ${e.replaces})` : ''}`);
+            staged.push(`${st}${e.replaces ? ` (replaces ${e.replaces})` : ''}${e.ends_at ? ` [ends ${e.ends_at}]` : ''}`);
             // The reader taps Add (or Replace): the next turn's known facts carry it.
             if (Array.isArray((r as { accepted?: unknown }).accepted) && ((r as { accepted: string[] }).accepted).includes(st)) {
               if (typeof e.replaces === 'string') state.persona.facts = state.persona.facts.filter((f) => f.id !== e.replaces);
@@ -158,6 +163,15 @@ async function main(): Promise<number> {
           return { headlines: [`${a.query}: what changed this week`, `${a.query}: officials respond`] };
         },
         explainMera,
+        // Older clients never call it (core checks the port for the function).
+        async readProfile() {
+          return {
+            home: state.persona.facts.filter((f) => KIND_ATTR.residence.test(f.attribute ?? '')).map((f) => f.statement),
+            facts: state.persona.facts.map((f) => f.statement),
+            followedStories: [],
+            languages: [s.persona.languageName ?? 'English'],
+          };
+        },
       };
       const t0 = Date.now();
       let res;
@@ -166,6 +180,7 @@ async function main(): Promise<number> {
           state,
           userMessage,
           model,
+          thinking,
           deps: {
             callModel: async (req) => {
               const toolChoice = (req as { toolChoice?: string }).toolChoice ?? 'auto';
@@ -177,7 +192,8 @@ async function main(): Promise<number> {
                 ],
                 ...(req.tools?.length ? { tools: req.tools, tool_choice: toolChoice } : {}),
                 ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
-                ...(req.maxTokens !== undefined ? { max_tokens: req.maxTokens } : {}),
+                // Same headroom the app's transports add when a call thinks.
+                ...(req.maxTokens !== undefined ? { max_tokens: req.maxTokens + (req.enableThinking ? CHAT_REASONING_HEADROOM_TOKENS : 0) } : {}),
                 chat_template_kwargs: { enable_thinking: req.enableThinking ?? false },
               };
               if (req.tools?.length) return postBodyStreamTextTools(env.nearAiBaseUrl, env.nearAiApiKey, body, 120_000, req.onDelta, 'xml');
@@ -214,6 +230,7 @@ async function main(): Promise<number> {
         routeKind: res.routeKind, skill: res.skillLoaded, terminal: res.terminalReason,
         ack: res.acknowledgement, reply: res.reply, staged, removed, stagedSomething: res.stagedSomething,
         pendingChoice: state.turn.pendingChoice?.options.map((o) => o.text) ?? null,
+        question: state.turn.pendingChoice?.question ?? null,
         proposal: fakes.pendingProposal()?.summary ?? null,
         closingLeg: res.closingLegFired, noAnswerFallback: res.noAnswerFallbackUsed,
         legs, toolArgs, unscriptedPlaces: [...unscripted],
@@ -227,7 +244,7 @@ async function main(): Promise<number> {
       md += `- **reply**: ${row.reply || '(empty)'}\n`;
       if (staged.length) md += `- staged facts: ${staged.join(' | ')}\n`;
       if (removed.length) md += `- removed: ${removed.join(' | ')}\n`;
-      if (row.pendingChoice) md += `- chips: ${row.pendingChoice.join(' | ')}\n`;
+      if (row.pendingChoice) md += `- chips (${row.question ?? ''}): ${row.pendingChoice.join(' | ')}\n`;
       if (row.proposal) md += `- card: ${JSON.stringify(row.proposal)}\n`;
       if (row.unscriptedPlaces.length) md += `- unresolved place lookups: ${row.unscriptedPlaces.join(' | ')}\n`;
       md += '\n';
