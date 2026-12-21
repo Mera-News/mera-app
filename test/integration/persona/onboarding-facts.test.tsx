@@ -253,6 +253,19 @@ describe('the readings', () => {
         expect(mockCommit).not.toHaveBeenCalled();
     });
 
+    it('a message Mera split into several facts offers the first fact only on this card', async () => {
+        mockClean.mockResolvedValue([
+            { display: 'Fietst naar werk', statement: 'Bikes to work', skillId: 'topics/commute' },
+            { display: 'Wil weernieuws volgen', statement: 'Wants to follow weather news', skillId: 'topics/interest', part: 2 },
+        ]);
+        await open();
+        await fireEvent.changeText(input(), 'ik fiets naar werk, toon weer');
+        await card();
+        expect(screen.getByTestId('fact-choice-option-0-0').props.accessibilityLabel).toBe('Bikes to work');
+        expect(screen.getByTestId('fact-choice-option-0-1').props.accessibilityLabel).toBe('Ik fiets naar werk, toon weer');
+        expect(screen.queryByTestId('fact-choice-option-0-2')).toBeNull();
+    });
+
     it('asks from 3 characters only, and Return asks at once instead of after the pause', async () => {
         await open();
         await fireEvent.changeText(input(), 'ab');

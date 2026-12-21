@@ -189,7 +189,8 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
 
   // Mera's readings, then the words as written (owner: always on the card), each once.
   const own = sentenceCase(text);
-  const readings = matching ? (versions.data ?? []) : [];
+  // shortcut: a message Mera split into several facts offers only its first here; the rest take Add another.
+  const readings = matching ? (versions.data ?? []).filter((v) => !v.part || v.part === 1) : [];
   const options = [...new Set([...readings.map((v) => v.statement), own])];
   const top = readings[0];
   const readingFor = (statement: string) => readings.find((v) => v.statement === statement);
