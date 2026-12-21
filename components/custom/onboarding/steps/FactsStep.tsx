@@ -53,6 +53,7 @@ import {
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
+import AskChoiceCard from '@/components/custom/floating-chat/AskChoiceCard';
 import { MATCH_MIN_CHARS, MATCH_PAUSE_MS } from '../parts/PickList';
 import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
@@ -102,6 +103,9 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   const replaced = useRef<{ statement: string; attribute: string | null } | null>(null);
   // The words a Skip was for: the card stays away until they change.
   const [skippedFor, setSkippedFor] = useState<string | null>(null);
+  // Mera's question for a missing detail: two per fact at most, and a Skip hides it for those words.
+  const [asked, setAsked] = useState(0);
+  const [askSkippedFor, setAskSkippedFor] = useState<string | null>(null);
 
   // The second fact opens with "Let's add one more." (owner).
   const factTemplate = t(nth === 2 ? 'onboarding.v2.facts.sentenceMore' : 'onboarding.v2.facts.sentence');
@@ -210,6 +214,16 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
       ? { attribute: null, replacesFactId: null }
       : factChoiceFor(options[homeRow], allStored, { typed: text, skillId: roles[homeRow].skillId ?? undefined });
   const showCard = matching && !versions.loading && skippedFor !== text;
+  const ask = showCard && asked < 2 && askSkippedFor !== text ? top?.ask : undefined;
+  const skipLabel = t('factChoice.dismiss');
+  // The answer joins the words, so the next reading writes it into the statement.
+  const answerAsk = (option: string) => {
+    if (option === skipLabel) return setAskSkippedFor(text);
+    const next = `${text}, ${option}`;
+    setAsked((n) => n + 1);
+    setTyped(next);
+    setNow(next);
+  };
   // Owner: while Mera writes the card (the pause after typing, then the call), its mark stands in the card's place.
   const writingCard = matching && versions.loading && skippedFor !== text;
 
@@ -274,6 +288,9 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
         >
           <MeraLogo size={56} animated scrollCards />
         </View>
+      ) : null}
+      {ask ? (
+        <AskChoiceCard question={ask.question} options={[...ask.options, skipLabel]} answered={false} onSend={answerAsk} />
       ) : null}
       {showCard ? (
         <FactChoiceCard

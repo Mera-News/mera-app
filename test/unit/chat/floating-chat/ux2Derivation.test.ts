@@ -177,6 +177,19 @@ describe('ux2 D9: "Save as I wrote it"', () => {
     expect(card && card.kind === 'ask-choice-card' && card.saveAsWritten).toMatchObject({ resultKey: 'a1::0', entry });
   });
 
+  it('a fact question also takes a free answer (Something else); a question with no fact behind it does not', () => {
+    const fact = derive([
+      { id: 'u1', role: 'user', content: 'Show me the weather' },
+      { id: 'a1', role: 'assistant', content: '', toolCalls: [{ ...ask({ awaiting: 'user', saveAsWritten: entry }) }] },
+    ]).find((i) => i.kind === 'ask-choice-card');
+    expect(fact && fact.kind === 'ask-choice-card' && fact.somethingElse).toBe(true);
+    const plain = derive([
+      { id: 'u1', role: 'user', content: 'I live in Newcastle' },
+      { id: 'a1', role: 'assistant', content: '', toolCalls: [ask({ awaiting: 'user' })] },
+    ]).find((i) => i.kind === 'ask-choice-card');
+    expect(plain && plain.kind === 'ask-choice-card' && plain.somethingElse).toBeFalsy();
+  });
+
   it('stands alone after a lookup that placed nothing', () => {
     const tc: ToolCallRecord = { id: 'x', name: 'saveAsWritten', input: {}, status: 'done', result: { saveAsWritten: entry } };
     const items = derive([

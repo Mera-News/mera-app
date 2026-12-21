@@ -266,6 +266,31 @@ describe('the readings', () => {
         expect(screen.queryByTestId('fact-choice-option-0-2')).toBeNull();
     });
 
+    it('asks for a missing detail; a tap joins the answer to the words and Mera reads them again, two questions at most', async () => {
+        const askFor = (question: string, options: string[]) => [{ display: 'Weer', statement: 'Wants weather news', skillId: 'topics/interest', ask: { question, options } }];
+        mockClean.mockResolvedValueOnce(askFor('Welke plek?', ['Amsterdam', 'Utrecht']));
+        mockClean.mockResolvedValueOnce(askFor('Welk deel?', ['Noord', 'Zuid']));
+        mockClean.mockResolvedValue(askFor('Nog iets?', ['Ja', 'Nee']));
+        await open();
+        await typeAndClose('toon het weer');
+        await fireEvent.press(await screen.findByText('Amsterdam'));
+        await waitFor(() => expect(input().props.value).toBe('toon het weer, Amsterdam'));
+        await fireEvent.press(await screen.findByText('Zuid'));
+        await waitFor(() => expect(input().props.value).toBe('toon het weer, Amsterdam, Zuid'));
+        await card();
+        expect(screen.queryByText('Nog iets?')).toBeNull();
+    });
+
+    it('Skip hides the question and leaves the card to add as typed', async () => {
+        mockClean.mockResolvedValue([{ display: 'Weer', statement: 'Wants weather news', skillId: 'topics/interest', ask: { question: 'Welke plek?', options: ['Amsterdam', 'Utrecht'] } }]);
+        await open();
+        await typeAndClose('toon het weer');
+        expect(await screen.findByText('Welke plek?')).toBeTruthy();
+        await fireEvent.press(screen.getByTestId('ask-choice-option-2'));
+        await waitFor(() => expect(screen.queryByText('Welke plek?')).toBeNull());
+        await card();
+    });
+
     it('asks from 3 characters only, and Return asks at once instead of after the pause', async () => {
         await open();
         await fireEvent.changeText(input(), 'ab');
