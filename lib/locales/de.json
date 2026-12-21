@@ -445,7 +445,14 @@
     "factRemovedTitle": "Fakt entfernt",
     "factRemovedBody": "Mera konnte keine Nachrichtenthemen zu „{{statement}}“ finden und hat diesen Fakt deshalb entfernt. Er wird im Chat und in deinem Feed nicht mehr verwendet. Du kannst ihn mit einer anderen Formulierung wieder hinzufügen.",
     "factRemovedAction": "Wieder hinzufügen",
-    "factRemovedDraft": "Merk dir das über mich: {{statement}}"
+    "factRemovedDraft": "Merk dir das über mich: {{statement}}",
+    "factsEndedTitle_one": "Ein Fakt ist abgelaufen",
+    "factsEndedTitle_other": "{{count}} Fakten sind abgelaufen",
+    "factsEndedBody_one": "Das Enddatum ist vorbei, deshalb hat Mera \"{{statements}}\" und die zugehörigen Themen entfernt. Artikel, die du schon hast, bleiben erhalten.",
+    "factsEndedBody_other": "Die Enddaten sind vorbei, deshalb hat Mera \"{{statements}}\" und die zugehörigen Themen entfernt. Artikel, die du schon hast, bleiben erhalten.",
+    "factsEndedUndo": "Rückgängig",
+    "factsEndedRestored": "Wieder hinzugefügt",
+    "factsEndedUndoGone": "Rückgängig ist nicht mehr möglich"
   },
   "language": {
     "title": "Sprache",
@@ -3129,6 +3136,13 @@
           "Oceania": "Ozeanien",
           "Antarctica": "Antarktis"
         }
+      },
+      "ends": {
+        "title": "Endet",
+        "never": "Kein Enddatum",
+        "week": "In einer Woche",
+        "month": "In einem Monat",
+        "quarter": "In 3 Monaten"
       }
     }
   },

@@ -881,7 +881,18 @@
     "factRemovedTitle": "Fakt bol odstránený",
     "factRemovedBody": "Mera nenašla témy správ pre \"{{statement}}\", a preto tento fakt odstránila. Už sa nebude používať v chate ani vo vašom kanáli. Môžete ho pridať späť s iným znením.",
     "factRemovedAction": "Pridať späť",
-    "factRemovedDraft": "Zapamätajte si o mne toto: {{statement}}"
+    "factRemovedDraft": "Zapamätajte si o mne toto: {{statement}}",
+    "factsEndedTitle_one": "Skončil sa jeden fakt",
+    "factsEndedTitle_few": "Skončili sa {{count}} fakty",
+    "factsEndedTitle_many": "Skončilo sa {{count}} faktov",
+    "factsEndedTitle_other": "Skončilo sa {{count}} faktov",
+    "factsEndedBody_one": "Jeho dátum konca uplynul, takže Mera odstránila \"{{statements}}\" aj jeho témy. Články, ktoré už máte, zostanú.",
+    "factsEndedBody_few": "Ich dátumy konca uplynuli, takže Mera odstránila \"{{statements}}\" aj ich témy. Články, ktoré už máte, zostanú.",
+    "factsEndedBody_many": "Ich dátumy konca uplynuli, takže Mera odstránila \"{{statements}}\" aj ich témy. Články, ktoré už máte, zostanú.",
+    "factsEndedBody_other": "Ich dátumy konca uplynuli, takže Mera odstránila \"{{statements}}\" aj ich témy. Články, ktoré už máte, zostanú.",
+    "factsEndedUndo": "Vrátiť späť",
+    "factsEndedRestored": "Pridané späť",
+    "factsEndedUndoGone": "Vrátenie späť už nie je k dispozícii"
   },
   "language": {
     "title": "Jazyk",
@@ -3270,6 +3281,13 @@
           "Oceania": "Oceánia",
           "Antarctica": "Antarktída"
         }
+      },
+      "ends": {
+        "title": "Končí",
+        "never": "Bez dátumu konca",
+        "week": "O týždeň",
+        "month": "O mesiac",
+        "quarter": "O 3 mesiace"
       }
     }
   },

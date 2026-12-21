@@ -447,7 +447,16 @@
     "factRemovedTitle": "Se eliminó un hecho",
     "factRemovedBody": "Mera no encontró temas de noticias para «{{statement}}», así que eliminó este hecho. Ya no se usará en el chat ni en tu feed. Puedes volver a añadirlo con otras palabras.",
     "factRemovedAction": "Volver a añadirlo",
-    "factRemovedDraft": "Recuerda esto sobre mí: {{statement}}"
+    "factRemovedDraft": "Recuerda esto sobre mí: {{statement}}",
+    "factsEndedTitle_one": "Terminó un dato",
+    "factsEndedTitle_many": "Terminaron {{count}} datos",
+    "factsEndedTitle_other": "Terminaron {{count}} datos",
+    "factsEndedBody_one": "Su fecha de fin ya pasó, así que Mera quitó \"{{statements}}\" y sus temas. Los artículos que ya tienes se quedan.",
+    "factsEndedBody_many": "Sus fechas de fin ya pasaron, así que Mera quitó \"{{statements}}\" y sus temas. Los artículos que ya tienes se quedan.",
+    "factsEndedBody_other": "Sus fechas de fin ya pasaron, así que Mera quitó \"{{statements}}\" y sus temas. Los artículos que ya tienes se quedan.",
+    "factsEndedUndo": "Deshacer",
+    "factsEndedRestored": "Volvió a añadirse",
+    "factsEndedUndoGone": "Ya no se puede deshacer"
   },
   "language": {
     "title": "Idioma",
@@ -3135,6 +3144,13 @@
           "Oceania": "Oceanía",
           "Antarctica": "Antártida"
         }
+      },
+      "ends": {
+        "title": "Termina",
+        "never": "Sin fecha de fin",
+        "week": "En una semana",
+        "month": "En un mes",
+        "quarter": "En 3 meses"
       }
     }
   },

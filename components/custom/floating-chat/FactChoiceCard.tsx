@@ -105,6 +105,8 @@ export interface FactChoiceCardProps {
   /** The topic guideline this fact's topics generate under. Without it the
    *  fact falls to the shipped one-size topic prompt. */
   topicSkillId?: string | null;
+  /** The day the fact ends (YYYY-MM-DD), saved with it. */
+  endsAt?: string | null;
 }
 
 export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
@@ -119,6 +121,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   stale = false,
   replacesFactId = null,
   topicSkillId = null,
+  endsAt = null,
   onResolved,
 }) => {
   const styles = useStyles();
@@ -262,6 +265,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
           // The route the chat turn already chose, so topic generation runs
           // this fact's own guideline instead of the shipped one-size prompt.
           ...(skillId ? { skillId } : {}),
+          ...(endsAt ? { endsAt } : {}),
         },
       ]);
       // KEEP BOTH ALREADY ANSWERED THE CONFLICT with the fact it keeps (ux2

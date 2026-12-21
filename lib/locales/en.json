@@ -821,7 +821,14 @@
     "factRemovedTitle": "Removed a fact",
     "factRemovedBody": "Mera couldn't find news topics for \"{{statement}}\", so it removed this fact. It won't be used in chat or your feed anymore. You can add it back with different wording.",
     "factRemovedAction": "Add it back",
-    "factRemovedDraft": "Remember this about me: {{statement}}"
+    "factRemovedDraft": "Remember this about me: {{statement}}",
+    "factsEndedTitle_one": "A fact ended",
+    "factsEndedTitle_other": "{{count}} facts ended",
+    "factsEndedBody_one": "Its end date passed, so Mera removed \"{{statements}}\" and its topics. Articles you already have stay.",
+    "factsEndedBody_other": "Their end dates passed, so Mera removed \"{{statements}}\" and their topics. Articles you already have stay.",
+    "factsEndedUndo": "Undo",
+    "factsEndedRestored": "Added back",
+    "factsEndedUndoGone": "Undo is no longer available"
   },
   "language": {
     "title": "Language",
@@ -3135,6 +3142,13 @@
           "Oceania": "Oceania",
           "Antarctica": "Antarctica"
         }
+      },
+      "ends": {
+        "title": "Ends",
+        "never": "No end date",
+        "week": "In a week",
+        "month": "In a month",
+        "quarter": "In 3 months"
       }
     }
   },

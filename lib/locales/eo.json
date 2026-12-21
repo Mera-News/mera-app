@@ -817,7 +817,14 @@
     "factRemovedTitle": "Fakto forigita",
     "factRemovedBody": "Mera ne trovis novaĵajn temojn por \"{{statement}}\", do ĝi forigis ĉi tiun faktoon. Ĝi ne plu estos uzata en babilado aŭ en via Fluo. Vi povas aldoni ĝin denove per alia formulo.",
     "factRemovedAction": "Aldoni denove",
-    "factRemovedDraft": "Memoru pri mi ĉi tion: {{statement}}"
+    "factRemovedDraft": "Memoru pri mi ĉi tion: {{statement}}",
+    "factsEndedTitle_one": "Unu fakto finiĝis",
+    "factsEndedTitle_other": "{{count}} faktoj finiĝis",
+    "factsEndedBody_one": "Ĝia fina dato pasis, do Mera forigis \"{{statements}}\" kaj ĝiajn temojn. Artikoloj, kiujn vi jam havas, restas.",
+    "factsEndedBody_other": "Iliaj finaj datoj pasis, do Mera forigis \"{{statements}}\" kaj iliajn temojn. Artikoloj, kiujn vi jam havas, restas.",
+    "factsEndedUndo": "Malfari",
+    "factsEndedRestored": "Denove aldonita",
+    "factsEndedUndoGone": "Malfari ne plu haveblas"
   },
   "language": {
     "title": "Lingvo",
@@ -3126,6 +3133,13 @@
           "Oceania": "Oceanio",
           "Antarctica": "Antarkto"
         }
+      },
+      "ends": {
+        "title": "Finiĝas",
+        "never": "Sen fina dato",
+        "week": "Post unu semajno",
+        "month": "Post unu monato",
+        "quarter": "Post 3 monatoj"
       }
     }
   },

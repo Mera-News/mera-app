@@ -849,7 +849,16 @@
     "factRemovedTitle": "Fakts noņemts",
     "factRemovedBody": "Mera nevarēja atrast ziņu tēmas priekš \"{{statement}}\", tāpēc šo faktu noņēma. Tas vairs netiks izmantots tērzēšanā vai tavā plūsmā. Vari to pievienot atpakaļ citādi formulētu.",
     "factRemovedAction": "Pievienot atpakaļ",
-    "factRemovedDraft": "Atceries par mani: {{statement}}"
+    "factRemovedDraft": "Atceries par mani: {{statement}}",
+    "factsEndedTitle_zero": "Nav neviena fakta, kas beigtos",
+    "factsEndedTitle_one": "Beidzies viens fakts",
+    "factsEndedTitle_other": "Beidzies {{count}} fakti",
+    "factsEndedBody_zero": "Nav neviena fakta, kam būtu beigusies derīguma termiņš.",
+    "factsEndedBody_one": "Tā beigu datums ir pagājis, tāpēc Mera noņēma \"{{statements}}\" un tā tēmas. Jau saņemtie raksti paliek.",
+    "factsEndedBody_other": "To beigu datumi ir pagājuši, tāpēc Mera noņēma \"{{statements}}\" un to tēmas. Jau saņemtie raksti paliek.",
+    "factsEndedUndo": "Atsaukt",
+    "factsEndedRestored": "Atkal pievienots",
+    "factsEndedUndoGone": "Atsaukšana vairs nav pieejama"
   },
   "language": {
     "title": "Valoda",
@@ -3198,6 +3207,13 @@
           "Oceania": "Okeānija",
           "Antarctica": "Antarktīda"
         }
+      },
+      "ends": {
+        "title": "Beidzas",
+        "never": "Beigu datuma nav",
+        "week": "Pēc nedēļas",
+        "month": "Pēc mēneša",
+        "quarter": "Pēc 3 mēnešiem"
       }
     }
   },

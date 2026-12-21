@@ -913,7 +913,20 @@
     "factRemovedTitle": "Tneħħa fatt",
     "factRemovedBody": "Mera ma setgħetx issib suġġetti tal-aħbarijiet għal \"{{statement}}\", għalhekk neħħiet dan il-fatt. Mhux se jintuża aktar fil-chat jew fil-feed tiegħek. Tista' żżid lura b'kliem differenti.",
     "factRemovedAction": "Żid lura",
-    "factRemovedDraft": "Iftakar dan dwari: {{statement}}"
+    "factRemovedDraft": "Iftakar dan dwari: {{statement}}",
+    "factsEndedTitle_one": "Fatt intemm",
+    "factsEndedTitle_two": "{{count}} fatti spiċċaw",
+    "factsEndedTitle_few": "{{count}} fatti spiċċaw",
+    "factsEndedTitle_many": "{{count}} fatt spiċċa",
+    "factsEndedTitle_other": "{{count}} fatt spiċċa",
+    "factsEndedBody_one": "Id-data tat-tmiem tiegħu għaddiet, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tiegħu. L-artikoli li diġà għandek jibqgħu.",
+    "factsEndedBody_two": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+    "factsEndedBody_few": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+    "factsEndedBody_many": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+    "factsEndedBody_other": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+    "factsEndedUndo": "Annulla",
+    "factsEndedRestored": "Reġa' żdied",
+    "factsEndedUndoGone": "L-annullament m'għadux disponibbli"
   },
   "language": {
     "title": "Lingwa",
@@ -3342,6 +3355,13 @@
           "Oceania": "Oċeanja",
           "Antarctica": "Antartika"
         }
+      },
+      "ends": {
+        "title": "Jispiċċa",
+        "never": "M'hemm l-ebda data ta' tmiem",
+        "week": "Fi gimgħa",
+        "month": "F'xahar",
+        "quarter": "Fi 3 xhur"
       }
     }
   },

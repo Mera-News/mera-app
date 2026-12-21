@@ -945,7 +945,22 @@
     "factRemovedTitle": "Tynnwyd ffaith",
     "factRemovedBody": "Ni allai Mera ddod o hyd i bynciau newyddion ar gyfer \"{{statement}}\", felly tynnodd y ffaith hon. Ni fydd yn cael ei defnyddio mewn sgwrs na'ch porthiant mwyach. Gallwch ei hychwanegu eto gyda geiriad gwahanol.",
     "factRemovedAction": "Ychwanegwch hi eto",
-    "factRemovedDraft": "Cofiwch hyn amdanaf i: {{statement}}"
+    "factRemovedDraft": "Cofiwch hyn amdanaf i: {{statement}}",
+    "factsEndedTitle_zero": "Dim ffeithiau wedi dod i ben",
+    "factsEndedTitle_one": "Daeth un ffaith i ben",
+    "factsEndedTitle_two": "Dwy ffaith wedi dod i ben",
+    "factsEndedTitle_few": "{{count}} ffaith wedi dod i ben",
+    "factsEndedTitle_many": "{{count}} ffaith wedi dod i ben",
+    "factsEndedTitle_other": "{{count}} ffaith wedi dod i ben",
+    "factsEndedBody_zero": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+    "factsEndedBody_one": "Pasiodd ei ddyddiad gorffen, felly tynnodd Mera \"{{statements}}\" a'i bynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+    "factsEndedBody_two": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+    "factsEndedBody_few": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+    "factsEndedBody_many": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+    "factsEndedBody_other": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+    "factsEndedUndo": "Dadwneud",
+    "factsEndedRestored": "Wedi'i ychwanegu'n ôl",
+    "factsEndedUndoGone": "Nid yw dadwneud ar gael bellach"
   },
   "language": {
     "title": "Iaith",
@@ -3414,6 +3429,13 @@
           "Oceania": "Oceania",
           "Antarctica": "Antarctica"
         }
+      },
+      "ends": {
+        "title": "Yn dod i ben",
+        "never": "Dim dyddiad gorffen",
+        "week": "Mewn wythnos",
+        "month": "Mewn mis",
+        "quarter": "Mewn 3 mis"
       }
     }
   },

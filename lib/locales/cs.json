@@ -881,7 +881,18 @@
     "factRemovedTitle": "Fakt byl odebrán",
     "factRemovedBody": "Mera nenašla žádná zpravodajská témata pro \"{{statement}}\", a proto tento fakt odebrala. Už se nebude používat v chatu ani v kanálu. Můžete jej přidat zpět s jinou formulací.",
     "factRemovedAction": "Přidat zpět",
-    "factRemovedDraft": "Zapamatujte si o mně: {{statement}}"
+    "factRemovedDraft": "Zapamatujte si o mně: {{statement}}",
+    "factsEndedTitle_one": "Skončil jeden fakt",
+    "factsEndedTitle_few": "Skončily {{count}} fakty",
+    "factsEndedTitle_many": "Skončilo {{count}} faktů",
+    "factsEndedTitle_other": "Skončilo {{count}} faktů",
+    "factsEndedBody_one": "Jeho datum konce uplynulo, takže Mera odstranila „{{statements}}“ a jeho témata. Články, které už máte, zůstanou.",
+    "factsEndedBody_few": "Jejich data konce uplynula, takže Mera odstranila „{{statements}}“ a jejich témata. Články, které už máte, zůstanou.",
+    "factsEndedBody_many": "Jejich data konce uplynula, takže Mera odstranila „{{statements}}“ a jejich témata. Články, které už máte, zůstanou.",
+    "factsEndedBody_other": "Jejich data konce uplynula, takže Mera odstranila „{{statements}}“ a jejich témata. Články, které už máte, zůstanou.",
+    "factsEndedUndo": "Vrátit zpět",
+    "factsEndedRestored": "Znovu přidáno",
+    "factsEndedUndoGone": "Vrácení už není k dispozici"
   },
   "language": {
     "title": "Jazyk",
@@ -3270,6 +3281,13 @@
           "Oceania": "Oceánie",
           "Antarctica": "Antarktida"
         }
+      },
+      "ends": {
+        "title": "Konec",
+        "never": "Bez data konce",
+        "week": "Za týden",
+        "month": "Za měsíc",
+        "quarter": "Za 3 měsíce"
       }
     }
   },

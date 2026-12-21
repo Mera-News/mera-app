@@ -817,7 +817,14 @@
     "factRemovedTitle": "Naalis ang isang katotohanan",
     "factRemovedBody": "Hindi makahanap ang Mera ng mga paksa ng balita para sa \"{{statement}}\", kaya inalis nito ang katotohanang ito. Hindi na ito gagamitin sa chat o sa iyong feed. Maaari mo itong idagdag muli gamit ang ibang pagkakasulat.",
     "factRemovedAction": "Idagdag muli",
-    "factRemovedDraft": "Tandaan ito tungkol sa akin: {{statement}}"
+    "factRemovedDraft": "Tandaan ito tungkol sa akin: {{statement}}",
+    "factsEndedTitle_one": "Natapos na ang isang fact",
+    "factsEndedTitle_other": "Natapos na ang {{count}} na fact",
+    "factsEndedBody_one": "Lumampas na ang petsa ng pagtatapos nito, kaya inalis ni Mera ang \"{{statements}}\" at ang mga paksa nito. Mananatili ang mga artikulong nasa iyo na.",
+    "factsEndedBody_other": "Lumampas na ang mga petsa ng pagtatapos nila, kaya inalis ni Mera ang \"{{statements}}\" at ang mga paksa nila. Mananatili ang mga artikulong nasa iyo na.",
+    "factsEndedUndo": "I-undo",
+    "factsEndedRestored": "Naibalik na",
+    "factsEndedUndoGone": "Hindi na available ang undo"
   },
   "language": {
     "title": "Wika",
@@ -3126,6 +3133,13 @@
           "Oceania": "Oceania",
           "Antarctica": "Antarktika"
         }
+      },
+      "ends": {
+        "title": "Matatapos",
+        "never": "Walang petsa ng pagtatapos",
+        "week": "Sa isang linggo",
+        "month": "Sa isang buwan",
+        "quarter": "Sa 3 buwan"
       }
     }
   },

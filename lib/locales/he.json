@@ -849,7 +849,16 @@
     "factRemovedTitle": "עובדה הוסרה",
     "factRemovedBody": "מירה לא מצאה נושאי חדשות עבור \"{{statement}}\", לכן הסירה את העובדה. היא לא תשמש עוד בצ'אט או בפיד שלך. אפשר להוסיף אותה שוב בניסוח אחר.",
     "factRemovedAction": "הוסף שוב",
-    "factRemovedDraft": "זכור עלי: {{statement}}"
+    "factRemovedDraft": "זכור עלי: {{statement}}",
+    "factsEndedTitle_one": "עובדה אחת הסתיימה",
+    "factsEndedTitle_two": "שתי עובדות הסתיימו",
+    "factsEndedTitle_other": "{{count}} עובדות הסתיימו",
+    "factsEndedBody_one": "תאריך הסיום שלה עבר, ולכן מירה הסירה את \"{{statements}}\" ואת הנושאים שלה. כתבות שכבר יש לך יישארו.",
+    "factsEndedBody_two": "תאריך הסיום שלהן עבר, ולכן מירה הסירה את \"{{statements}}\" ואת הנושאים שלהן. כתבות שכבר יש לך יישארו.",
+    "factsEndedBody_other": "תאריכי הסיום שלהן עברו, ולכן מירה הסירה את \"{{statements}}\" ואת הנושאים שלהן. כתבות שכבר יש לך יישארו.",
+    "factsEndedUndo": "ביטול",
+    "factsEndedRestored": "נוסף מחדש",
+    "factsEndedUndoGone": "ביטול כבר לא זמין"
   },
   "language": {
     "title": "שפה",
@@ -3198,6 +3207,13 @@
           "Oceania": "אוקיאניה",
           "Antarctica": "אנטארקטיקה"
         }
+      },
+      "ends": {
+        "title": "מסתיים",
+        "never": "ללא תאריך סיום",
+        "week": "בעוד שבוע",
+        "month": "בעוד חודש",
+        "quarter": "בעוד 3 חודשים"
       }
     }
   },

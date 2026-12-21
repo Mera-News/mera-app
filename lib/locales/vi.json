@@ -432,7 +432,14 @@
     "factRemovedTitle": "Đã xóa một dữ kiện",
     "factRemovedBody": "Mera không tìm thấy chủ đề tin tức nào cho “{{statement}}”, nên Mera đã xóa dữ kiện này. Dữ kiện này sẽ không còn được dùng trong trò chuyện hay nguồn tin của bạn nữa. Bạn có thể thêm lại với cách diễn đạt khác.",
     "factRemovedAction": "Thêm lại",
-    "factRemovedDraft": "Hãy nhớ điều này về tôi: {{statement}}"
+    "factRemovedDraft": "Hãy nhớ điều này về tôi: {{statement}}",
+    "factsEndedTitle_one": "Một sự kiện đã kết thúc",
+    "factsEndedTitle_other": "{{count}} sự kiện đã kết thúc",
+    "factsEndedBody_one": "Ngày kết thúc đã qua nên Mera đã xóa \"{{statements}}\" cùng các chủ đề của nó. Các bài báo bạn đã có vẫn được giữ lại.",
+    "factsEndedBody_other": "Ngày kết thúc đã qua nên Mera đã xóa \"{{statements}}\" cùng các chủ đề của chúng. Các bài báo bạn đã có vẫn được giữ lại.",
+    "factsEndedUndo": "Hoàn tác",
+    "factsEndedRestored": "Đã thêm lại",
+    "factsEndedUndoGone": "Không còn có thể hoàn tác"
   },
   "language": {
     "title": "Ngôn ngữ",
@@ -3106,6 +3113,13 @@
           "Oceania": "Châu Đại Dương",
           "Antarctica": "Châu Nam Cực"
         }
+      },
+      "ends": {
+        "title": "Kết thúc",
+        "never": "Không có ngày kết thúc",
+        "week": "Trong một tuần",
+        "month": "Trong một tháng",
+        "quarter": "Trong 3 tháng"
       }
     }
   },

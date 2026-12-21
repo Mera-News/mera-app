@@ -430,7 +430,12 @@
     "factRemovedTitle": "ファクトを削除しました",
     "factRemovedBody": "メラは「{{statement}}」に関するニュースのトピックを見つけられなかったため、このファクトを削除しました。このファクトは、チャットやフィードでもう使われません。違う言い方で、もう一度追加できます。",
     "factRemovedAction": "もう一度追加する",
-    "factRemovedDraft": "私について覚えておいて: {{statement}}"
+    "factRemovedDraft": "私について覚えておいて: {{statement}}",
+    "factsEndedTitle_other": "{{count}}件の事実が終了しました",
+    "factsEndedBody_other": "期限が過ぎたため、メラは「{{statements}}」とそのトピックを削除しました。すでにある記事はそのまま残ります。",
+    "factsEndedUndo": "元に戻す",
+    "factsEndedRestored": "追加し直しました",
+    "factsEndedUndoGone": "元に戻す操作はもうできません"
   },
   "language": {
     "title": "言語",
@@ -3104,6 +3109,13 @@
           "Oceania": "オセアニア",
           "Antarctica": "南極"
         }
+      },
+      "ends": {
+        "title": "終了日",
+        "never": "終了日なし",
+        "week": "1週間後",
+        "month": "1か月後",
+        "quarter": "3か月後"
       }
     }
   },

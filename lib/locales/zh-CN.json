@@ -430,7 +430,12 @@
     "factRemovedTitle": "已移除一条事实",
     "factRemovedBody": "梅拉找不到与“{{statement}}”相关的新闻主题，因此已移除这条事实。它不会再用于聊天或你的信息流。你可以用不同的措辞重新添加。",
     "factRemovedAction": "重新添加",
-    "factRemovedDraft": "记住关于我的这一点：{{statement}}"
+    "factRemovedDraft": "记住关于我的这一点：{{statement}}",
+    "factsEndedTitle_other": "{{count}} 条事实已结束",
+    "factsEndedBody_other": "结束日期已过，所以梅拉移除了“{{statements}}”及其主题。你已有的文章会保留。",
+    "factsEndedUndo": "撤销",
+    "factsEndedRestored": "已重新添加",
+    "factsEndedUndoGone": "现在无法撤销了"
   },
   "language": {
     "title": "语言",
@@ -3104,6 +3109,13 @@
           "Oceania": "大洋洲",
           "Antarctica": "南极洲"
         }
+      },
+      "ends": {
+        "title": "结束时间",
+        "never": "没有结束日期",
+        "week": "一周后",
+        "month": "一个月后",
+        "quarter": "3 个月后"
       }
     }
   },

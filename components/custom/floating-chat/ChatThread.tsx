@@ -399,6 +399,7 @@ const ChatThread: React.FC<ChatThreadProps> = ({
             stale={item.stale}
             replacesFactId={item.replacesFactId}
             topicSkillId={item.topicSkillId}
+            endsAt={item.endsAt ?? null}
           />
         );
 

@@ -430,7 +430,12 @@
     "factRemovedTitle": "Fakta dihapus",
     "factRemovedBody": "Mera tidak bisa menemukan topik berita untuk \"{{statement}}\", jadi Mera menghapus fakta ini. Fakta ini tidak akan dipakai lagi di chat atau feed Anda. Anda bisa menambahkannya kembali dengan kata-kata yang berbeda.",
     "factRemovedAction": "Tambahkan lagi",
-    "factRemovedDraft": "Ingat ini tentang saya: {{statement}}"
+    "factRemovedDraft": "Ingat ini tentang saya: {{statement}}",
+    "factsEndedTitle_other": "{{count}} fakta berakhir",
+    "factsEndedBody_other": "Tanggal berakhirnya sudah lewat, jadi Mera menghapus \"{{statements}}\" dan topiknya. Artikel yang sudah kamu miliki tetap ada.",
+    "factsEndedUndo": "Batalkan",
+    "factsEndedRestored": "Ditambahkan kembali",
+    "factsEndedUndoGone": "Pembatalan tidak lagi tersedia"
   },
   "language": {
     "title": "Bahasa",
@@ -3104,6 +3109,13 @@
           "Oceania": "Oseania",
           "Antarctica": "Antarktika"
         }
+      },
+      "ends": {
+        "title": "Berakhir",
+        "never": "Tanpa tanggal berakhir",
+        "week": "Dalam seminggu",
+        "month": "Dalam sebulan",
+        "quarter": "Dalam 3 bulan"
       }
     }
   },

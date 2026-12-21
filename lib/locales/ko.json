@@ -430,7 +430,12 @@
     "factRemovedTitle": "사실을 삭제했어요",
     "factRemovedBody": "“{{statement}}”에 관한 뉴스 토픽을 찾지 못해서 메라가 이 사실을 삭제했어요. 이 사실은 이제 채팅이나 피드에 더 이상 쓰이지 않아요. 다른 표현으로 다시 추가할 수 있어요.",
     "factRemovedAction": "다시 추가하기",
-    "factRemovedDraft": "나에 대해 이거 기억해 줘: {{statement}}"
+    "factRemovedDraft": "나에 대해 이거 기억해 줘: {{statement}}",
+    "factsEndedTitle_other": "{{count}}개의 사실이 종료됐어요",
+    "factsEndedBody_other": "종료일이 지나서 메라가 \"{{statements}}\" 및 관련 주제를 삭제했어요. 이미 받은 기사는 그대로 남아 있어요.",
+    "factsEndedUndo": "실행 취소",
+    "factsEndedRestored": "다시 추가됨",
+    "factsEndedUndoGone": "실행 취소는 더 이상 사용할 수 없어요"
   },
   "language": {
     "title": "언어",
@@ -3104,6 +3109,13 @@
           "Oceania": "오세아니아",
           "Antarctica": "남극"
         }
+      },
+      "ends": {
+        "title": "종료일",
+        "never": "종료일 없음",
+        "week": "일주일 후",
+        "month": "한 달 후",
+        "quarter": "3개월 후"
       }
     }
   },

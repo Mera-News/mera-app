@@ -817,7 +817,14 @@
     "factRemovedTitle": "Egy tény eltávolítva",
     "factRemovedBody": "A Mera nem talált hírtémákat ehhez: „{{statement}}”, ezért eltávolította ezt a tényt. Többé nem használja a csevegésben vagy a hírfolyamban. Más megfogalmazással újra hozzáadhatod.",
     "factRemovedAction": "Vissza hozzáadás",
-    "factRemovedDraft": "Emlékezz rám így: {{statement}}"
+    "factRemovedDraft": "Emlékezz rám így: {{statement}}",
+    "factsEndedTitle_one": "Egy tény lejárt",
+    "factsEndedTitle_other": "{{count}} tény lejárt",
+    "factsEndedBody_one": "A lejárati dátuma elmúlt, ezért a Mera eltávolította a(z) \"{{statements}}\" tényt és a hozzá tartozó témákat. A már meglévő cikkek megmaradnak.",
+    "factsEndedBody_other": "A lejárati dátumuk elmúlt, ezért a Mera eltávolította ezeket: \"{{statements}}\", és a hozzájuk tartozó témákat. A már meglévő cikkek megmaradnak.",
+    "factsEndedUndo": "Visszavonás",
+    "factsEndedRestored": "Visszakerült",
+    "factsEndedUndoGone": "A visszavonás már nem elérhető"
   },
   "language": {
     "title": "Nyelv",
@@ -3126,6 +3133,13 @@
           "Oceania": "Óceánia",
           "Antarctica": "Antarktisz"
         }
+      },
+      "ends": {
+        "title": "Lejár",
+        "never": "Nincs lejárati dátum",
+        "week": "Egy hét múlva",
+        "month": "Egy hónap múlva",
+        "quarter": "3 hónap múlva"
       }
     }
   },

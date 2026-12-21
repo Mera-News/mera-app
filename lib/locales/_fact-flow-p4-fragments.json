@@ -1,0 +1,1388 @@
+{
+  "af": {
+    "notifications": {
+      "factsEndedTitle_one": "Een feit het geëindig",
+      "factsEndedTitle_other": "{{count}} feite het geëindig",
+      "factsEndedBody_one": "Die einddatum het verbygegaan, so Mera het \"{{statements}}\" en sy onderwerpe verwyder. Artikels wat jy reeds het, bly.",
+      "factsEndedBody_other": "Hul einddatums het verbygegaan, so Mera het \"{{statements}}\" en hul onderwerpe verwyder. Artikels wat jy reeds het, bly.",
+      "factsEndedUndo": "Ontdoen",
+      "factsEndedRestored": "Weer bygevoeg",
+      "factsEndedUndoGone": "Ontdoen is nie meer beskikbaar nie"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Eindig",
+          "never": "Geen einddatum nie",
+          "week": "Oor 'n week",
+          "month": "Oor 'n maand",
+          "quarter": "Oor 3 maande"
+        }
+      }
+    }
+  },
+  "ar": {
+    "notifications": {
+      "factsEndedTitle_zero": "لا توجد حقائق انتهت",
+      "factsEndedTitle_one": "انتهت حقيقة واحدة",
+      "factsEndedTitle_two": "انتهت حقيقتان",
+      "factsEndedTitle_few": "انتهت {{count}} حقائق",
+      "factsEndedTitle_many": "انتهت {{count}} حقيقة",
+      "factsEndedTitle_other": "انتهت {{count}} حقيقة",
+      "factsEndedBody_zero": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+      "factsEndedBody_one": "انتهى تاريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+      "factsEndedBody_two": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+      "factsEndedBody_few": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+      "factsEndedBody_many": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+      "factsEndedBody_other": "انتهت تواريخ انتهائها، لذا أزالت ميرا \"{{statements}}\" والمواضيع المرتبطة بها. المقالات التي لديك بالفعل تبقى.",
+      "factsEndedUndo": "تراجع",
+      "factsEndedRestored": "أُعيدت إضافتها",
+      "factsEndedUndoGone": "لم يعد التراجع متاحاً"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "ينتهي",
+          "never": "لا يوجد تاريخ انتهاء",
+          "week": "خلال أسبوع",
+          "month": "خلال شهر",
+          "quarter": "خلال 3 أشهر"
+        }
+      }
+    }
+  },
+  "be": {
+    "notifications": {
+      "factsEndedTitle_one": "Адзін факт скончыўся",
+      "factsEndedTitle_few": "{{count}} факты скончыліся",
+      "factsEndedTitle_many": "{{count}} фактаў скончылася",
+      "factsEndedTitle_other": "{{count}} фактаў скончылася",
+      "factsEndedBody_one": "Скончыўся тэрмін, таму Мера выдаліла «{{statements}}» і яго тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+      "factsEndedBody_few": "Скончыліся тэрміны, таму Мера выдаліла «{{statements}}» і іх тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+      "factsEndedBody_many": "Скончыліся тэрміны, таму Мера выдаліла «{{statements}}» і іх тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+      "factsEndedBody_other": "Скончыліся тэрміны, таму Мера выдаліла «{{statements}}» і іх тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+      "factsEndedUndo": "Адмяніць",
+      "factsEndedRestored": "Дададзена назад",
+      "factsEndedUndoGone": "Адмяніць больш немагчыма"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Заканчваецца",
+          "never": "Без даты заканчэння",
+          "week": "Праз тыдзень",
+          "month": "Праз месяц",
+          "quarter": "Праз 3 месяцы"
+        }
+      }
+    }
+  },
+  "bg": {
+    "notifications": {
+      "factsEndedTitle_one": "Един факт приключи",
+      "factsEndedTitle_other": "{{count}} факта приключиха",
+      "factsEndedBody_one": "Датата му на край мина, затова Мера премахна „{{statements}}“ и темите му. Статиите, които вече имаш, остават.",
+      "factsEndedBody_other": "Датите им на край минаха, затова Мера премахна „{{statements}}“ и техните теми. Статиите, които вече имаш, остават.",
+      "factsEndedUndo": "Отмени",
+      "factsEndedRestored": "Върнат обратно",
+      "factsEndedUndoGone": "Отмяната вече не е налична"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Край",
+          "never": "Без дата на край",
+          "week": "След седмица",
+          "month": "След месец",
+          "quarter": "След 3 месеца"
+        }
+      }
+    }
+  },
+  "bn": {
+    "notifications": {
+      "factsEndedTitle_one": "একটি তথ্যের মেয়াদ শেষ হয়েছে",
+      "factsEndedTitle_other": "{{count}}টি তথ্যের মেয়াদ শেষ হয়েছে",
+      "factsEndedBody_one": "এর শেষ তারিখ পার হয়ে গেছে, তাই মেরা “{{statements}}” এবং এর বিষয়গুলো সরিয়ে দিয়েছে। আপনার আগে থেকে থাকা নিবন্ধগুলো থেকে যাবে।",
+      "factsEndedBody_other": "এদের শেষ তারিখ পার হয়ে গেছে, তাই মেরা “{{statements}}” এবং এদের বিষয়গুলো সরিয়ে দিয়েছে। আপনার আগে থেকে থাকা নিবন্ধগুলো থেকে যাবে।",
+      "factsEndedUndo": "ফিরিয়ে নিন",
+      "factsEndedRestored": "ফিরিয়ে আনা হয়েছে",
+      "factsEndedUndoGone": "এখন আর ফিরিয়ে নেওয়া যাবে না"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "শেষ হবে",
+          "never": "কোনো শেষ তারিখ নেই",
+          "week": "এক সপ্তাহ পরে",
+          "month": "এক মাস পরে",
+          "quarter": "৩ মাস পরে"
+        }
+      }
+    }
+  },
+  "ca": {
+    "notifications": {
+      "factsEndedTitle_one": "Un fet ha acabat",
+      "factsEndedTitle_many": "{{count}} fets han acabat",
+      "factsEndedTitle_other": "{{count}} fets han acabat",
+      "factsEndedBody_one": "Ha passat la seva data de fi, així que Mera ha eliminat \"{{statements}}\" i els seus temes. Els articles que ja tens es mantenen.",
+      "factsEndedBody_many": "Ha passat la seva data de fi, així que Mera ha eliminat \"{{statements}}\" i els seus temes. Els articles que ja tens es mantenen.",
+      "factsEndedBody_other": "Han passat les seves dates de fi, així que Mera ha eliminat \"{{statements}}\" i els seus temes. Els articles que ja tens es mantenen.",
+      "factsEndedUndo": "Desfés",
+      "factsEndedRestored": "Tornat a afegir",
+      "factsEndedUndoGone": "Ja no es pot desfer"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Acaba",
+          "never": "Sense data de fi",
+          "week": "En una setmana",
+          "month": "En un mes",
+          "quarter": "En 3 mesos"
+        }
+      }
+    }
+  },
+  "cs": {
+    "notifications": {
+      "factsEndedTitle_one": "Skončil jeden fakt",
+      "factsEndedTitle_few": "Skončily {{count}} fakty",
+      "factsEndedTitle_many": "Skončilo {{count}} faktů",
+      "factsEndedTitle_other": "Skončilo {{count}} faktů",
+      "factsEndedBody_one": "Jeho datum konce uplynulo, takže Mera odstranila „{{statements}}“ a jeho témata. Články, které už máte, zůstanou.",
+      "factsEndedBody_few": "Jejich data konce uplynula, takže Mera odstranila „{{statements}}“ a jejich témata. Články, které už máte, zůstanou.",
+      "factsEndedBody_many": "Jejich data konce uplynula, takže Mera odstranila „{{statements}}“ a jejich témata. Články, které už máte, zůstanou.",
+      "factsEndedBody_other": "Jejich data konce uplynula, takže Mera odstranila „{{statements}}“ a jejich témata. Články, které už máte, zůstanou.",
+      "factsEndedUndo": "Vrátit zpět",
+      "factsEndedRestored": "Znovu přidáno",
+      "factsEndedUndoGone": "Vrácení už není k dispozici"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Konec",
+          "never": "Bez data konce",
+          "week": "Za týden",
+          "month": "Za měsíc",
+          "quarter": "Za 3 měsíce"
+        }
+      }
+    }
+  },
+  "cy": {
+    "notifications": {
+      "factsEndedTitle_zero": "Dim ffeithiau wedi dod i ben",
+      "factsEndedTitle_one": "Daeth un ffaith i ben",
+      "factsEndedTitle_two": "Dwy ffaith wedi dod i ben",
+      "factsEndedTitle_few": "{{count}} ffaith wedi dod i ben",
+      "factsEndedTitle_many": "{{count}} ffaith wedi dod i ben",
+      "factsEndedTitle_other": "{{count}} ffaith wedi dod i ben",
+      "factsEndedBody_zero": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+      "factsEndedBody_one": "Pasiodd ei ddyddiad gorffen, felly tynnodd Mera \"{{statements}}\" a'i bynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+      "factsEndedBody_two": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+      "factsEndedBody_few": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+      "factsEndedBody_many": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+      "factsEndedBody_other": "Pasiodd eu dyddiadau gorffen, felly tynnodd Mera \"{{statements}}\" a'u pynciau. Mae erthyglau sydd gennych eisoes yn aros.",
+      "factsEndedUndo": "Dadwneud",
+      "factsEndedRestored": "Wedi'i ychwanegu'n ôl",
+      "factsEndedUndoGone": "Nid yw dadwneud ar gael bellach"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Yn dod i ben",
+          "never": "Dim dyddiad gorffen",
+          "week": "Mewn wythnos",
+          "month": "Mewn mis",
+          "quarter": "Mewn 3 mis"
+        }
+      }
+    }
+  },
+  "da": {
+    "notifications": {
+      "factsEndedTitle_one": "Et faktum er udløbet",
+      "factsEndedTitle_other": "{{count}} fakta er udløbet",
+      "factsEndedBody_one": "Slutdatoen er passeret, så Mera fjernede \"{{statements}}\" og dets emner. Artikler, du allerede har, bliver.",
+      "factsEndedBody_other": "Slutdatoerne er passeret, så Mera fjernede \"{{statements}}\" og deres emner. Artikler, du allerede har, bliver.",
+      "factsEndedUndo": "Fortryd",
+      "factsEndedRestored": "Tilføjet igen",
+      "factsEndedUndoGone": "Fortryd er ikke længere tilgængelig"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Udløber",
+          "never": "Ingen slutdato",
+          "week": "Om en uge",
+          "month": "Om en måned",
+          "quarter": "Om 3 måneder"
+        }
+      }
+    }
+  },
+  "de": {
+    "notifications": {
+      "factsEndedTitle_one": "Ein Fakt ist abgelaufen",
+      "factsEndedTitle_other": "{{count}} Fakten sind abgelaufen",
+      "factsEndedBody_one": "Das Enddatum ist vorbei, deshalb hat Mera \"{{statements}}\" und die zugehörigen Themen entfernt. Artikel, die du schon hast, bleiben erhalten.",
+      "factsEndedBody_other": "Die Enddaten sind vorbei, deshalb hat Mera \"{{statements}}\" und die zugehörigen Themen entfernt. Artikel, die du schon hast, bleiben erhalten.",
+      "factsEndedUndo": "Rückgängig",
+      "factsEndedRestored": "Wieder hinzugefügt",
+      "factsEndedUndoGone": "Rückgängig ist nicht mehr möglich"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Endet",
+          "never": "Kein Enddatum",
+          "week": "In einer Woche",
+          "month": "In einem Monat",
+          "quarter": "In 3 Monaten"
+        }
+      }
+    }
+  },
+  "el": {
+    "notifications": {
+      "factsEndedTitle_one": "Ένα γεγονός έληξε",
+      "factsEndedTitle_other": "{{count}} γεγονότα έληξαν",
+      "factsEndedBody_one": "Η ημερομηνία λήξης του πέρασε, οπότε η Μέρα αφαίρεσε το «{{statements}}» και τα θέματά του. Τα άρθρα που έχεις ήδη μένουν.",
+      "factsEndedBody_other": "Οι ημερομηνίες λήξης τους πέρασαν, οπότε η Μέρα αφαίρεσε το «{{statements}}» και τα θέματά τους. Τα άρθρα που έχεις ήδη μένουν.",
+      "factsEndedUndo": "Αναίρεση",
+      "factsEndedRestored": "Προστέθηκε ξανά",
+      "factsEndedUndoGone": "Η αναίρεση δεν είναι πλέον διαθέσιμη"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Λήγει",
+          "never": "Χωρίς ημερομηνία λήξης",
+          "week": "Σε μία εβδομάδα",
+          "month": "Σε ένα μήνα",
+          "quarter": "Σε 3 μήνες"
+        }
+      }
+    }
+  },
+  "en": {
+    "notifications": {
+      "factsEndedTitle_one": "A fact ended",
+      "factsEndedTitle_other": "{{count}} facts ended",
+      "factsEndedBody_one": "Its end date passed, so Mera removed \"{{statements}}\" and its topics. Articles you already have stay.",
+      "factsEndedBody_other": "Their end dates passed, so Mera removed \"{{statements}}\" and their topics. Articles you already have stay.",
+      "factsEndedUndo": "Undo",
+      "factsEndedRestored": "Added back",
+      "factsEndedUndoGone": "Undo is no longer available"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Ends",
+          "never": "No end date",
+          "week": "In a week",
+          "month": "In a month",
+          "quarter": "In 3 months"
+        }
+      }
+    }
+  },
+  "eo": {
+    "notifications": {
+      "factsEndedTitle_one": "Unu fakto finiĝis",
+      "factsEndedTitle_other": "{{count}} faktoj finiĝis",
+      "factsEndedBody_one": "Ĝia fina dato pasis, do Mera forigis \"{{statements}}\" kaj ĝiajn temojn. Artikoloj, kiujn vi jam havas, restas.",
+      "factsEndedBody_other": "Iliaj finaj datoj pasis, do Mera forigis \"{{statements}}\" kaj iliajn temojn. Artikoloj, kiujn vi jam havas, restas.",
+      "factsEndedUndo": "Malfari",
+      "factsEndedRestored": "Denove aldonita",
+      "factsEndedUndoGone": "Malfari ne plu haveblas"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Finiĝas",
+          "never": "Sen fina dato",
+          "week": "Post unu semajno",
+          "month": "Post unu monato",
+          "quarter": "Post 3 monatoj"
+        }
+      }
+    }
+  },
+  "es": {
+    "notifications": {
+      "factsEndedTitle_one": "Terminó un dato",
+      "factsEndedTitle_many": "Terminaron {{count}} datos",
+      "factsEndedTitle_other": "Terminaron {{count}} datos",
+      "factsEndedBody_one": "Su fecha de fin ya pasó, así que Mera quitó \"{{statements}}\" y sus temas. Los artículos que ya tienes se quedan.",
+      "factsEndedBody_many": "Sus fechas de fin ya pasaron, así que Mera quitó \"{{statements}}\" y sus temas. Los artículos que ya tienes se quedan.",
+      "factsEndedBody_other": "Sus fechas de fin ya pasaron, así que Mera quitó \"{{statements}}\" y sus temas. Los artículos que ya tienes se quedan.",
+      "factsEndedUndo": "Deshacer",
+      "factsEndedRestored": "Volvió a añadirse",
+      "factsEndedUndoGone": "Ya no se puede deshacer"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Termina",
+          "never": "Sin fecha de fin",
+          "week": "En una semana",
+          "month": "En un mes",
+          "quarter": "En 3 meses"
+        }
+      }
+    }
+  },
+  "et": {
+    "notifications": {
+      "factsEndedTitle_one": "Üks fakt lõppes",
+      "factsEndedTitle_other": "{{count}} faktit lõppesid",
+      "factsEndedBody_one": "Selle lõppkuupäev möödus, nii et Mera eemaldas \"{{statements}}\" ja selle teemad. Artiklid, mis sul juba on, jäävad alles.",
+      "factsEndedBody_other": "Nende lõppkuupäevad möödusid, nii et Mera eemaldas \"{{statements}}\" ja nende teemad. Artiklid, mis sul juba on, jäävad alles.",
+      "factsEndedUndo": "Võta tagasi",
+      "factsEndedRestored": "Lisati tagasi",
+      "factsEndedUndoGone": "Tagasivõtmine ei ole enam saadaval"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Lõpeb",
+          "never": "Lõppkuupäev puudub",
+          "week": "Nädala pärast",
+          "month": "Kuu pärast",
+          "quarter": "3 kuu pärast"
+        }
+      }
+    }
+  },
+  "fa": {
+    "notifications": {
+      "factsEndedTitle_one": "یک واقعیت به پایان رسید",
+      "factsEndedTitle_other": "{{count}} واقعیت به پایان رسید",
+      "factsEndedBody_one": "تاریخ پایان آن گذشته بود، پس میرا «{{statements}}» و موضوع‌های آن را حذف کرد. مقاله‌هایی که از قبل دارید باقی می‌مانند.",
+      "factsEndedBody_other": "تاریخ پایان آن‌ها گذشته بود، پس میرا «{{statements}}» و موضوع‌های آن‌ها را حذف کرد. مقاله‌هایی که از قبل دارید باقی می‌مانند.",
+      "factsEndedUndo": "بازگردانی",
+      "factsEndedRestored": "دوباره اضافه شد",
+      "factsEndedUndoGone": "دیگر امکان بازگردانی نیست"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "پایان",
+          "never": "بدون تاریخ پایان",
+          "week": "یک هفته دیگر",
+          "month": "یک ماه دیگر",
+          "quarter": "سه ماه دیگر"
+        }
+      }
+    }
+  },
+  "fi": {
+    "notifications": {
+      "factsEndedTitle_one": "Yksi fakta päättyi",
+      "factsEndedTitle_other": "{{count}} faktaa päättyi",
+      "factsEndedBody_one": "Sen päättymispäivä meni ohi, joten Mera poisti kohteen \"{{statements}}\" ja sen aiheet. Jo tallentamasi artikkelit jäävät.",
+      "factsEndedBody_other": "Niiden päättymispäivät menivät ohi, joten Mera poisti kohteet \"{{statements}}\" ja niiden aiheet. Jo tallentamasi artikkelit jäävät.",
+      "factsEndedUndo": "Kumoa",
+      "factsEndedRestored": "Palautettu",
+      "factsEndedUndoGone": "Kumoaminen ei ole enää käytettävissä"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Päättyy",
+          "never": "Ei päättymispäivää",
+          "week": "Viikon kuluttua",
+          "month": "Kuukauden kuluttua",
+          "quarter": "3 kuukauden kuluttua"
+        }
+      }
+    }
+  },
+  "fr": {
+    "notifications": {
+      "factsEndedTitle_one": "Un fait s'est terminé",
+      "factsEndedTitle_many": "{{count}} de faits se sont terminés",
+      "factsEndedTitle_other": "{{count}} faits se sont terminés",
+      "factsEndedBody_one": "Sa date de fin est passée, donc Mera a retiré « {{statements}} » et ses sujets. Les articles que vous avez déjà restent.",
+      "factsEndedBody_many": "Leur date de fin est passée, donc Mera a retiré « {{statements}} » et leurs sujets. Les articles que vous avez déjà restent.",
+      "factsEndedBody_other": "Leur date de fin est passée, donc Mera a retiré « {{statements}} » et leurs sujets. Les articles que vous avez déjà restent.",
+      "factsEndedUndo": "Annuler",
+      "factsEndedRestored": "Ajouté à nouveau",
+      "factsEndedUndoGone": "L'annulation n'est plus disponible"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Fin",
+          "never": "Pas de date de fin",
+          "week": "Dans une semaine",
+          "month": "Dans un mois",
+          "quarter": "Dans 3 mois"
+        }
+      }
+    }
+  },
+  "ga": {
+    "notifications": {
+      "factsEndedTitle_one": "Críochnaíodh fíric amháin",
+      "factsEndedTitle_two": "Críochnaíodh dhá fhíric",
+      "factsEndedTitle_few": "Críochnaíodh {{count}} fíric",
+      "factsEndedTitle_many": "Críochnaíodh {{count}} fíric",
+      "factsEndedTitle_other": "Críochnaíodh {{count}} fíric",
+      "factsEndedBody_one": "Tháinig a dháta deiridh, mar sin bhain Mera \"{{statements}}\" agus a topaicí de. Fanann na hailt atá agat cheana.",
+      "factsEndedBody_two": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+      "factsEndedBody_few": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+      "factsEndedBody_many": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+      "factsEndedBody_other": "Tháinig a ndátaí deiridh, mar sin bhain Mera \"{{statements}}\" agus a dtopaicí de. Fanann na hailt atá agat cheana.",
+      "factsEndedUndo": "Cealaigh",
+      "factsEndedRestored": "Curtha ar ais",
+      "factsEndedUndoGone": "Níl an cealú ar fáil a thuilleadh"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Críochnaíonn",
+          "never": "Gan dáta deiridh",
+          "week": "I gceann seachtaine",
+          "month": "I gceann míosa",
+          "quarter": "I gceann trí mhí"
+        }
+      }
+    }
+  },
+  "gl": {
+    "notifications": {
+      "factsEndedTitle_one": "Un feito rematou",
+      "factsEndedTitle_many": "{{count}} feitos rematáronse",
+      "factsEndedTitle_other": "{{count}} feitos rematáronse",
+      "factsEndedBody_one": "A súa data de fin pasou, así que Mera eliminou «{{statements}}» e os seus temas. Os artigos que xa tes seguen aí.",
+      "factsEndedBody_many": "As súas datas de fin pasaron, así que Mera eliminou «{{statements}}» e os seus temas. Os artigos que xa tes seguen aí.",
+      "factsEndedBody_other": "As súas datas de fin pasaron, así que Mera eliminou «{{statements}}» e os seus temas. Os artigos que xa tes seguen aí.",
+      "factsEndedUndo": "Desfacer",
+      "factsEndedRestored": "Engadido de novo",
+      "factsEndedUndoGone": "Desfacer xa non está dispoñible"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Remata",
+          "never": "Sen data de fin",
+          "week": "Nunha semana",
+          "month": "Nun mes",
+          "quarter": "En 3 meses"
+        }
+      }
+    }
+  },
+  "gu": {
+    "notifications": {
+      "factsEndedTitle_one": "એક ફેક્ટ સમાપ્ત થયો",
+      "factsEndedTitle_other": "{{count}} ફેક્ટ સમાપ્ત થયા",
+      "factsEndedBody_one": "તેની સમાપ્તિ તારીખ પૂરી થઈ, તેથી મેરા એ \"{{statements}}\" અને તેના વિષયો કાઢી નાખ્યા. તમારી પાસે પહેલેથી છે તે લેખ રહેશે.",
+      "factsEndedBody_other": "તેમની સમાપ્તિ તારીખો પૂરી થઈ, તેથી મેરા એ \"{{statements}}\" અને તેમના વિષયો કાઢી નાખ્યા. તમારી પાસે પહેલેથી છે તે લેખ રહેશે.",
+      "factsEndedUndo": "પૂર્વવત્ કરો",
+      "factsEndedRestored": "ફરી ઉમેરાયું",
+      "factsEndedUndoGone": "પૂર્વવત્ કરવાનું હવે શક્ય નથી"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "સમાપ્ત થાય છે",
+          "never": "કોઈ સમાપ્તિ તારીખ નથી",
+          "week": "એક અઠવાડિયામાં",
+          "month": "એક મહિનામાં",
+          "quarter": "3 મહિનામાં"
+        }
+      }
+    }
+  },
+  "he": {
+    "notifications": {
+      "factsEndedTitle_one": "עובדה אחת הסתיימה",
+      "factsEndedTitle_two": "שתי עובדות הסתיימו",
+      "factsEndedTitle_other": "{{count}} עובדות הסתיימו",
+      "factsEndedBody_one": "תאריך הסיום שלה עבר, ולכן מירה הסירה את \"{{statements}}\" ואת הנושאים שלה. כתבות שכבר יש לך יישארו.",
+      "factsEndedBody_two": "תאריך הסיום שלהן עבר, ולכן מירה הסירה את \"{{statements}}\" ואת הנושאים שלהן. כתבות שכבר יש לך יישארו.",
+      "factsEndedBody_other": "תאריכי הסיום שלהן עברו, ולכן מירה הסירה את \"{{statements}}\" ואת הנושאים שלהן. כתבות שכבר יש לך יישארו.",
+      "factsEndedUndo": "ביטול",
+      "factsEndedRestored": "נוסף מחדש",
+      "factsEndedUndoGone": "ביטול כבר לא זמין"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "מסתיים",
+          "never": "ללא תאריך סיום",
+          "week": "בעוד שבוע",
+          "month": "בעוד חודש",
+          "quarter": "בעוד 3 חודשים"
+        }
+      }
+    }
+  },
+  "hi": {
+    "notifications": {
+      "factsEndedTitle_one": "एक तथ्य समाप्त हो गया",
+      "factsEndedTitle_other": "{{count}} तथ्य समाप्त हो गए",
+      "factsEndedBody_one": "इसकी समाप्ति तिथि निकल गई, इसलिए \"{{statements}}\" और उसके विषय हटा दिए गए हैं। आपके पास जो लेख पहले से हैं, वे बने रहेंगे।",
+      "factsEndedBody_other": "इनकी समाप्ति तिथियाँ निकल गईं, इसलिए \"{{statements}}\" और इनके विषय हटा दिए गए हैं। आपके पास जो लेख पहले से हैं, वे बने रहेंगे।",
+      "factsEndedUndo": "वापस लें",
+      "factsEndedRestored": "फिर से जोड़ दिया गया",
+      "factsEndedUndoGone": "वापस लेने का विकल्प अब उपलब्ध नहीं है"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "समाप्ति",
+          "never": "कोई समाप्ति तिथि नहीं",
+          "week": "एक हफ्ते में",
+          "month": "एक महीने में",
+          "quarter": "3 महीने में"
+        }
+      }
+    }
+  },
+  "hr": {
+    "notifications": {
+      "factsEndedTitle_one": "Jedna činjenica je završila",
+      "factsEndedTitle_few": "Završile su {{count}} činjenice",
+      "factsEndedTitle_other": "Završilo je {{count}} činjenica",
+      "factsEndedBody_one": "Datum završetka je prošao pa je Mera uklonila \"{{statements}}\" i njezine teme. Članci koje već imaš ostaju.",
+      "factsEndedBody_few": "Datumi završetka su prošli pa je Mera uklonila \"{{statements}}\" i njihove teme. Članci koje već imaš ostaju.",
+      "factsEndedBody_other": "Datumi završetka su prošli pa je Mera uklonila \"{{statements}}\" i njihove teme. Članci koje već imaš ostaju.",
+      "factsEndedUndo": "Poništi",
+      "factsEndedRestored": "Vraćeno",
+      "factsEndedUndoGone": "Poništavanje više nije dostupno"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Završava",
+          "never": "Bez datuma završetka",
+          "week": "Za tjedan dana",
+          "month": "Za mjesec dana",
+          "quarter": "Za 3 mjeseca"
+        }
+      }
+    }
+  },
+  "ht": {
+    "notifications": {
+      "factsEndedTitle_one": "Yon fèt fini",
+      "factsEndedTitle_other": "{{count}} fèt fini",
+      "factsEndedBody_one": "Dat fini a pase, kidonk Mera retire \"{{statements}}\" ak sijè li yo. Atik ou deja genyen yo rete.",
+      "factsEndedBody_other": "Dat fini yo pase, kidonk Mera retire \"{{statements}}\" ak sijè yo. Atik ou deja genyen yo rete.",
+      "factsEndedUndo": "Anile",
+      "factsEndedRestored": "Ajoute ankò",
+      "factsEndedUndoGone": "Anile a pa disponib ankò"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Fini",
+          "never": "Pa gen dat fini",
+          "week": "Nan yon semèn",
+          "month": "Nan yon mwa",
+          "quarter": "Nan 3 mwa"
+        }
+      }
+    }
+  },
+  "hu": {
+    "notifications": {
+      "factsEndedTitle_one": "Egy tény lejárt",
+      "factsEndedTitle_other": "{{count}} tény lejárt",
+      "factsEndedBody_one": "A lejárati dátuma elmúlt, ezért a Mera eltávolította a(z) \"{{statements}}\" tényt és a hozzá tartozó témákat. A már meglévő cikkek megmaradnak.",
+      "factsEndedBody_other": "A lejárati dátumuk elmúlt, ezért a Mera eltávolította ezeket: \"{{statements}}\", és a hozzájuk tartozó témákat. A már meglévő cikkek megmaradnak.",
+      "factsEndedUndo": "Visszavonás",
+      "factsEndedRestored": "Visszakerült",
+      "factsEndedUndoGone": "A visszavonás már nem elérhető"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Lejár",
+          "never": "Nincs lejárati dátum",
+          "week": "Egy hét múlva",
+          "month": "Egy hónap múlva",
+          "quarter": "3 hónap múlva"
+        }
+      }
+    }
+  },
+  "id": {
+    "notifications": {
+      "factsEndedTitle_other": "{{count}} fakta berakhir",
+      "factsEndedBody_other": "Tanggal berakhirnya sudah lewat, jadi Mera menghapus \"{{statements}}\" dan topiknya. Artikel yang sudah kamu miliki tetap ada.",
+      "factsEndedUndo": "Batalkan",
+      "factsEndedRestored": "Ditambahkan kembali",
+      "factsEndedUndoGone": "Pembatalan tidak lagi tersedia"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Berakhir",
+          "never": "Tanpa tanggal berakhir",
+          "week": "Dalam seminggu",
+          "month": "Dalam sebulan",
+          "quarter": "Dalam 3 bulan"
+        }
+      }
+    }
+  },
+  "is": {
+    "notifications": {
+      "factsEndedTitle_one": "Staðreynd lauk",
+      "factsEndedTitle_other": "{{count}} staðreyndir luku",
+      "factsEndedBody_one": "Lokadagsetning hennar er liðin, svo Mera fjarlægði \"{{statements}}\" og efnisflokka hennar. Greinar sem þú ert þegar með haldast.",
+      "factsEndedBody_other": "Lokadagsetningar þeirra eru liðnar, svo Mera fjarlægði \"{{statements}}\" og efnisflokka þeirra. Greinar sem þú ert þegar með haldast.",
+      "factsEndedUndo": "Afturkalla",
+      "factsEndedRestored": "Bætt aftur við",
+      "factsEndedUndoGone": "Ekki lengur hægt að afturkalla"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Lýkur",
+          "never": "Engin lokadagsetning",
+          "week": "Eftir viku",
+          "month": "Eftir mánuð",
+          "quarter": "Eftir 3 mánuði"
+        }
+      }
+    }
+  },
+  "it": {
+    "notifications": {
+      "factsEndedTitle_one": "Un fatto è terminato",
+      "factsEndedTitle_many": "Fatti terminati",
+      "factsEndedTitle_other": "{{count}} fatti terminati",
+      "factsEndedBody_one": "La sua data di fine è passata, quindi Mera ha rimosso \"{{statements}}\" e i suoi argomenti. Gli articoli che hai già restano.",
+      "factsEndedBody_many": "Le date di fine sono passate, quindi Mera ha rimosso \"{{statements}}\" e i relativi argomenti. Gli articoli che hai già restano.",
+      "factsEndedBody_other": "Le loro date di fine sono passate, quindi Mera ha rimosso \"{{statements}}\" e i loro argomenti. Gli articoli che hai già restano.",
+      "factsEndedUndo": "Annulla",
+      "factsEndedRestored": "Aggiunto di nuovo",
+      "factsEndedUndoGone": "Annullamento non più disponibile"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Scadenza",
+          "never": "Nessuna data di fine",
+          "week": "Tra una settimana",
+          "month": "Tra un mese",
+          "quarter": "Tra 3 mesi"
+        }
+      }
+    }
+  },
+  "ja": {
+    "notifications": {
+      "factsEndedTitle_other": "{{count}}件の事実が終了しました",
+      "factsEndedBody_other": "期限が過ぎたため、メラは「{{statements}}」とそのトピックを削除しました。すでにある記事はそのまま残ります。",
+      "factsEndedUndo": "元に戻す",
+      "factsEndedRestored": "追加し直しました",
+      "factsEndedUndoGone": "元に戻す操作はもうできません"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "終了日",
+          "never": "終了日なし",
+          "week": "1週間後",
+          "month": "1か月後",
+          "quarter": "3か月後"
+        }
+      }
+    }
+  },
+  "ka": {
+    "notifications": {
+      "factsEndedTitle_one": "ერთი ფაქტი დასრულდა",
+      "factsEndedTitle_other": "{{count}} ფაქტი დასრულდა",
+      "factsEndedBody_one": "მისი დასრულების თარიღი გავიდა, ამიტომ მერამ წაშალა \"{{statements}}\" და მისი თემები. თქვენს უკვე არსებული სტატიები დარჩება.",
+      "factsEndedBody_other": "მათი დასრულების თარიღები გავიდა, ამიტომ მერამ წაშალა \"{{statements}}\" და მათი თემები. თქვენს უკვე არსებული სტატიები დარჩება.",
+      "factsEndedUndo": "გაუქმება",
+      "factsEndedRestored": "დაბრუნდა",
+      "factsEndedUndoGone": "გაუქმება აღარ არის ხელმისაწვდომი"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "მთავრდება",
+          "never": "დასრულების თარიღის გარეშე",
+          "week": "კვირაში",
+          "month": "თვეში",
+          "quarter": "3 თვეში"
+        }
+      }
+    }
+  },
+  "kn": {
+    "notifications": {
+      "factsEndedTitle_one": "ಒಂದು ವಾಸ್ತವಾಂಶ ಮುಗಿದಿದೆ",
+      "factsEndedTitle_other": "{{count}} ವಾಸ್ತವಾಂಶಗಳು ಮುಗಿದಿವೆ",
+      "factsEndedBody_one": "ಇದರ ಅಂತ್ಯ ದಿನಾಂಕ ಮುಗಿದಿದ್ದರಿಂದ, ಮೇರಾ \"{{statements}}\" ಮತ್ತು ಅದರ ವಿಷಯಗಳನ್ನು ತೆಗೆದುಹಾಕಿದೆ. ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ ಇರುವ ಲೇಖನಗಳು ಉಳಿಯುತ್ತವೆ.",
+      "factsEndedBody_other": "ಅವುಗಳ ಅಂತ್ಯ ದಿನಾಂಕಗಳು ಮುಗಿದಿದ್ದರಿಂದ, ಮೇರಾ \"{{statements}}\" ಮತ್ತು ಅವುಗಳ ವಿಷಯಗಳನ್ನು ತೆಗೆದುಹಾಕಿದೆ. ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ ಇರುವ ಲೇಖನಗಳು ಉಳಿಯುತ್ತವೆ.",
+      "factsEndedUndo": "ರದ್ದುಮಾಡಿ",
+      "factsEndedRestored": "ಮತ್ತೆ ಸೇರಿಸಲಾಗಿದೆ",
+      "factsEndedUndoGone": "ರದ್ದುಮಾಡುವ ಆಯ್ಕೆ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "ಮುಗಿಯುತ್ತದೆ",
+          "never": "ಅಂತ್ಯ ದಿನಾಂಕವಿಲ್ಲ",
+          "week": "ಒಂದು ವಾರದಲ್ಲಿ",
+          "month": "ಒಂದು ತಿಂಗಳಲ್ಲಿ",
+          "quarter": "3 ತಿಂಗಳಲ್ಲಿ"
+        }
+      }
+    }
+  },
+  "ko": {
+    "notifications": {
+      "factsEndedTitle_other": "{{count}}개의 사실이 종료됐어요",
+      "factsEndedBody_other": "종료일이 지나서 메라가 \"{{statements}}\" 및 관련 주제를 삭제했어요. 이미 받은 기사는 그대로 남아 있어요.",
+      "factsEndedUndo": "실행 취소",
+      "factsEndedRestored": "다시 추가됨",
+      "factsEndedUndoGone": "실행 취소는 더 이상 사용할 수 없어요"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "종료일",
+          "never": "종료일 없음",
+          "week": "일주일 후",
+          "month": "한 달 후",
+          "quarter": "3개월 후"
+        }
+      }
+    }
+  },
+  "lt": {
+    "notifications": {
+      "factsEndedTitle_one": "Vienas faktas baigėsi",
+      "factsEndedTitle_few": "{{count}} faktai baigėsi",
+      "factsEndedTitle_many": "{{count}} faktų baigėsi",
+      "factsEndedTitle_other": "{{count}} fakto baigėsi",
+      "factsEndedBody_one": "Jo pabaigos data praėjo, todėl Mera pašalino „{{statements}}“ ir jo temas. Straipsniai, kurie jau yra, lieka.",
+      "factsEndedBody_few": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
+      "factsEndedBody_many": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
+      "factsEndedBody_other": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
+      "factsEndedUndo": "Anuliuoti",
+      "factsEndedRestored": "Vėl pridėta",
+      "factsEndedUndoGone": "Anuliuoti nebegalima"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Baigiasi",
+          "never": "Pabaigos datos nėra",
+          "week": "Po savaitės",
+          "month": "Po mėnesio",
+          "quarter": "Po 3 mėnesių"
+        }
+      }
+    }
+  },
+  "lv": {
+    "notifications": {
+      "factsEndedTitle_zero": "Nav neviena fakta, kas beigtos",
+      "factsEndedTitle_one": "Beidzies viens fakts",
+      "factsEndedTitle_other": "Beidzies {{count}} fakti",
+      "factsEndedBody_zero": "Nav neviena fakta, kam būtu beigusies derīguma termiņš.",
+      "factsEndedBody_one": "Tā beigu datums ir pagājis, tāpēc Mera noņēma \"{{statements}}\" un tā tēmas. Jau saņemtie raksti paliek.",
+      "factsEndedBody_other": "To beigu datumi ir pagājuši, tāpēc Mera noņēma \"{{statements}}\" un to tēmas. Jau saņemtie raksti paliek.",
+      "factsEndedUndo": "Atsaukt",
+      "factsEndedRestored": "Atkal pievienots",
+      "factsEndedUndoGone": "Atsaukšana vairs nav pieejama"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Beidzas",
+          "never": "Beigu datuma nav",
+          "week": "Pēc nedēļas",
+          "month": "Pēc mēneša",
+          "quarter": "Pēc 3 mēnešiem"
+        }
+      }
+    }
+  },
+  "mk": {
+    "notifications": {
+      "factsEndedTitle_one": "Една тема заврши",
+      "factsEndedTitle_other": "{{count}} теми завршија",
+      "factsEndedBody_one": "Датумот за крај помина, па Мера ја отстрани „{{statements}}“ и нејзините теми. Статиите што веќе ги имате остануваат.",
+      "factsEndedBody_other": "Датумите за крај помнаа, па Мера ги отстрани „{{statements}}“ и нивните теми. Статиите што веќе ги имате остануваат.",
+      "factsEndedUndo": "Врати",
+      "factsEndedRestored": "Вратено",
+      "factsEndedUndoGone": "Враќањето повеќе не е достапно"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Завршува",
+          "never": "Без датум за крај",
+          "week": "За една недела",
+          "month": "За еден месец",
+          "quarter": "За 3 месеци"
+        }
+      }
+    }
+  },
+  "mr": {
+    "notifications": {
+      "factsEndedTitle_one": "एक तथ्य संपले",
+      "factsEndedTitle_other": "{{count}} तथ्ये संपली",
+      "factsEndedBody_one": "त्याची शेवटची तारीख उलटून गेल्यामुळे \"{{statements}}\" आणि त्याचे विषय काढून टाकण्यात आले आहेत. तुमच्याकडे आधीपासून असलेले लेख तसेच राहतील.",
+      "factsEndedBody_other": "त्यांच्या शेवटच्या तारखा उलटून गेल्यामुळे \"{{statements}}\" आणि त्यांचे विषय काढून टाकण्यात आले आहेत. तुमच्याकडे आधीपासून असलेले लेख तसेच राहतील.",
+      "factsEndedUndo": "पूर्ववत करा",
+      "factsEndedRestored": "पुन्हा जोडले",
+      "factsEndedUndoGone": "पूर्ववत करणे आता उपलब्ध नाही"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "संपेल",
+          "never": "शेवटची तारीख नाही",
+          "week": "एका आठवड्यात",
+          "month": "एका महिन्यात",
+          "quarter": "3 महिन्यांत"
+        }
+      }
+    }
+  },
+  "ms": {
+    "notifications": {
+      "factsEndedTitle_other": "{{count}} fakta tamat",
+      "factsEndedBody_other": "Tarikh tamatnya telah berlalu, jadi Mera mengeluarkan \"{{statements}}\" dan topiknya. Artikel yang sudah ada tetap kekal.",
+      "factsEndedUndo": "Buat asal",
+      "factsEndedRestored": "Ditambah semula",
+      "factsEndedUndoGone": "Buat asal tidak lagi tersedia"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Tamat",
+          "never": "Tiada tarikh tamat",
+          "week": "Dalam seminggu",
+          "month": "Dalam sebulan",
+          "quarter": "Dalam 3 bulan"
+        }
+      }
+    }
+  },
+  "mt": {
+    "notifications": {
+      "factsEndedTitle_one": "Fatt intemm",
+      "factsEndedTitle_two": "{{count}} fatti spiċċaw",
+      "factsEndedTitle_few": "{{count}} fatti spiċċaw",
+      "factsEndedTitle_many": "{{count}} fatt spiċċa",
+      "factsEndedTitle_other": "{{count}} fatt spiċċa",
+      "factsEndedBody_one": "Id-data tat-tmiem tiegħu għaddiet, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tiegħu. L-artikoli li diġà għandek jibqgħu.",
+      "factsEndedBody_two": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+      "factsEndedBody_few": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+      "factsEndedBody_many": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+      "factsEndedBody_other": "Id-dati tat-tmiem tagħhom għaddew, għalhekk Mera neħħiet \"{{statements}}\" u s-suġġetti tagħhom. L-artikoli li diġà għandek jibqgħu.",
+      "factsEndedUndo": "Annulla",
+      "factsEndedRestored": "Reġa' żdied",
+      "factsEndedUndoGone": "L-annullament m'għadux disponibbli"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Jispiċċa",
+          "never": "M'hemm l-ebda data ta' tmiem",
+          "week": "Fi gimgħa",
+          "month": "F'xahar",
+          "quarter": "Fi 3 xhur"
+        }
+      }
+    }
+  },
+  "nl": {
+    "notifications": {
+      "factsEndedTitle_one": "Een feit is afgelopen",
+      "factsEndedTitle_other": "{{count}} feiten zijn afgelopen",
+      "factsEndedBody_one": "De einddatum is voorbij, dus Mera heeft \"{{statements}}\" en de bijbehorende onderwerpen verwijderd. Artikelen die je al hebt, blijven staan.",
+      "factsEndedBody_other": "De einddatums zijn voorbij, dus Mera heeft \"{{statements}}\" en de bijbehorende onderwerpen verwijderd. Artikelen die je al hebt, blijven staan.",
+      "factsEndedUndo": "Ongedaan maken",
+      "factsEndedRestored": "Teruggezet",
+      "factsEndedUndoGone": "Ongedaan maken is niet meer beschikbaar"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Eindigt",
+          "never": "Geen einddatum",
+          "week": "Over een week",
+          "month": "Over een maand",
+          "quarter": "Over 3 maanden"
+        }
+      }
+    }
+  },
+  "no": {
+    "notifications": {
+      "factsEndedTitle_one": "Ett faktum er avsluttet",
+      "factsEndedTitle_other": "{{count}} fakta er avsluttet",
+      "factsEndedBody_one": "Sluttdatoen er passert, så Mera fjernet \"{{statements}}\" og emnet tilknyttet det. Artikler du allerede har, blir værende.",
+      "factsEndedBody_other": "Sluttdatoene er passert, så Mera fjernet \"{{statements}}\" og emnene tilknyttet dem. Artikler du allerede har, blir værende.",
+      "factsEndedUndo": "Angre",
+      "factsEndedRestored": "Lagt til igjen",
+      "factsEndedUndoGone": "Angre er ikke lenger tilgjengelig"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Slutter",
+          "never": "Ingen sluttdato",
+          "week": "Om en uke",
+          "month": "Om en måned",
+          "quarter": "Om 3 måneder"
+        }
+      }
+    }
+  },
+  "pl": {
+    "notifications": {
+      "factsEndedTitle_one": "Zakończył się fakt",
+      "factsEndedTitle_few": "{{count}} fakty się zakończyły",
+      "factsEndedTitle_many": "{{count}} faktów się zakończyło",
+      "factsEndedTitle_other": "{{count}} faktów się zakończyło",
+      "factsEndedBody_one": "Minęła jego data końcowa, więc Mera usunęła „{{statements}}” i jego tematy. Artykuły, które już masz, zostają.",
+      "factsEndedBody_few": "Minęły ich daty końcowe, więc Mera usunęła „{{statements}}” i ich tematy. Artykuły, które już masz, zostają.",
+      "factsEndedBody_many": "Minęły ich daty końcowe, więc Mera usunęła „{{statements}}” i ich tematy. Artykuły, które już masz, zostają.",
+      "factsEndedBody_other": "Minęły ich daty końcowe, więc Mera usunęła „{{statements}}” i ich tematy. Artykuły, które już masz, zostają.",
+      "factsEndedUndo": "Cofnij",
+      "factsEndedRestored": "Przywrócono",
+      "factsEndedUndoGone": "Cofnięcie nie jest już dostępne"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Kończy się",
+          "never": "Bez daty końcowej",
+          "week": "Za tydzień",
+          "month": "Za miesiąc",
+          "quarter": "Za 3 miesiące"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "notifications": {
+      "factsEndedTitle_one": "Um fato terminou",
+      "factsEndedTitle_many": "{{count}} fatos terminaram",
+      "factsEndedTitle_other": "{{count}} fatos terminaram",
+      "factsEndedBody_one": "A data de término dele passou, então a Mera removeu \"{{statements}}\" e os temas dele. Os artigos que você já tem continuam salvos.",
+      "factsEndedBody_many": "As datas de término passaram, então a Mera removeu \"{{statements}}\" e os temas deles. Os artigos que você já tem continuam salvos.",
+      "factsEndedBody_other": "As datas de término passaram, então a Mera removeu \"{{statements}}\" e os temas deles. Os artigos que você já tem continuam salvos.",
+      "factsEndedUndo": "Desfazer",
+      "factsEndedRestored": "Adicionado de volta",
+      "factsEndedUndoGone": "Desfazer não está mais disponível"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Termina",
+          "never": "Sem data de término",
+          "week": "Em uma semana",
+          "month": "Em um mês",
+          "quarter": "Em 3 meses"
+        }
+      }
+    }
+  },
+  "ro": {
+    "notifications": {
+      "factsEndedTitle_one": "Un fapt s-a încheiat",
+      "factsEndedTitle_few": "{{count}} fapte s-au încheiat",
+      "factsEndedTitle_other": "{{count}} de fapte s-au încheiat",
+      "factsEndedBody_one": "Data lui de sfârșit a trecut, așa că Mera a eliminat „{{statements}}” și subiectele sale. Articolele pe care le ai deja rămân.",
+      "factsEndedBody_few": "Datele lor de sfârșit au trecut, așa că Mera a eliminat „{{statements}}” și subiectele lor. Articolele pe care le ai deja rămân.",
+      "factsEndedBody_other": "Datele lor de sfârșit au trecut, așa că Mera a eliminat „{{statements}}” și subiectele lor. Articolele pe care le ai deja rămân.",
+      "factsEndedUndo": "Anulează",
+      "factsEndedRestored": "Readăugat",
+      "factsEndedUndoGone": "Anularea nu mai este disponibilă"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Se încheie",
+          "never": "Fără dată de sfârșit",
+          "week": "Peste o săptămână",
+          "month": "Peste o lună",
+          "quarter": "Peste 3 luni"
+        }
+      }
+    }
+  },
+  "ru": {
+    "notifications": {
+      "factsEndedTitle_one": "Закончился 1 факт",
+      "factsEndedTitle_few": "Закончились {{count}} факта",
+      "factsEndedTitle_many": "Закончились {{count}} фактов",
+      "factsEndedTitle_other": "Закончились {{count}} фактов",
+      "factsEndedBody_one": "Срок его действия истёк, поэтому Мера удалила «{{statements}}» и связанные с ним темы. Статьи, которые у вас уже есть, останутся.",
+      "factsEndedBody_few": "Сроки их действия истекли, поэтому Мера удалила «{{statements}}» и связанные с ними темы. Статьи, которые у вас уже есть, останутся.",
+      "factsEndedBody_many": "Сроки их действия истекли, поэтому Мера удалила «{{statements}}» и связанные с ними темы. Статьи, которые у вас уже есть, останутся.",
+      "factsEndedBody_other": "Сроки их действия истекли, поэтому Мера удалила «{{statements}}» и связанные с ними темы. Статьи, которые у вас уже есть, останутся.",
+      "factsEndedUndo": "Отменить",
+      "factsEndedRestored": "Возвращено",
+      "factsEndedUndoGone": "Отмена больше недоступна"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Окончание",
+          "never": "Без даты окончания",
+          "week": "Через неделю",
+          "month": "Через месяц",
+          "quarter": "Через 3 месяца"
+        }
+      }
+    }
+  },
+  "sk": {
+    "notifications": {
+      "factsEndedTitle_one": "Skončil sa jeden fakt",
+      "factsEndedTitle_few": "Skončili sa {{count}} fakty",
+      "factsEndedTitle_many": "Skončilo sa {{count}} faktov",
+      "factsEndedTitle_other": "Skončilo sa {{count}} faktov",
+      "factsEndedBody_one": "Jeho dátum konca uplynul, takže Mera odstránila \"{{statements}}\" aj jeho témy. Články, ktoré už máte, zostanú.",
+      "factsEndedBody_few": "Ich dátumy konca uplynuli, takže Mera odstránila \"{{statements}}\" aj ich témy. Články, ktoré už máte, zostanú.",
+      "factsEndedBody_many": "Ich dátumy konca uplynuli, takže Mera odstránila \"{{statements}}\" aj ich témy. Články, ktoré už máte, zostanú.",
+      "factsEndedBody_other": "Ich dátumy konca uplynuli, takže Mera odstránila \"{{statements}}\" aj ich témy. Články, ktoré už máte, zostanú.",
+      "factsEndedUndo": "Vrátiť späť",
+      "factsEndedRestored": "Pridané späť",
+      "factsEndedUndoGone": "Vrátenie späť už nie je k dispozícii"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Končí",
+          "never": "Bez dátumu konca",
+          "week": "O týždeň",
+          "month": "O mesiac",
+          "quarter": "O 3 mesiace"
+        }
+      }
+    }
+  },
+  "sl": {
+    "notifications": {
+      "factsEndedTitle_one": "Eno dejstvo se je končalo",
+      "factsEndedTitle_two": "Dve dejstvi sta se končali",
+      "factsEndedTitle_few": "{{count}} dejstva so se končala",
+      "factsEndedTitle_other": "{{count}} dejstev se je končalo",
+      "factsEndedBody_one": "Datum konca je minil, zato je Mera odstranila »{{statements}}« in njegove teme. Članki, ki jih že imate, ostanejo.",
+      "factsEndedBody_two": "Datuma konca sta minila, zato je Mera odstranila »{{statements}}« in njuni temi. Članki, ki jih že imate, ostanejo.",
+      "factsEndedBody_few": "Datumi konca so minili, zato je Mera odstranila »{{statements}}« in njihove teme. Članki, ki jih že imate, ostanejo.",
+      "factsEndedBody_other": "Datumi konca so minili, zato je Mera odstranila »{{statements}}« in njihove teme. Članki, ki jih že imate, ostanejo.",
+      "factsEndedUndo": "Razveljavi",
+      "factsEndedRestored": "Spet dodano",
+      "factsEndedUndoGone": "Razveljavitev ni več na voljo"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Konec",
+          "never": "Brez datuma konca",
+          "week": "Čez teden dni",
+          "month": "Čez mesec dni",
+          "quarter": "Čez 3 mesece"
+        }
+      }
+    }
+  },
+  "sq": {
+    "notifications": {
+      "factsEndedTitle_one": "Një fakt mbaroi",
+      "factsEndedTitle_other": "{{count}} fakte mbaruan",
+      "factsEndedBody_one": "Data e tij e mbarimit kaloi, ndaj Mera hoqi \"{{statements}}\" dhe temat e tij. Artikujt që ke tashmë mbeten.",
+      "factsEndedBody_other": "Datat e tyre të mbarimit kaluan, ndaj Mera hoqi \"{{statements}}\" dhe temat e tyre. Artikujt që ke tashmë mbeten.",
+      "factsEndedUndo": "Zhbëj",
+      "factsEndedRestored": "U kthye",
+      "factsEndedUndoGone": "Zhbërja nuk është më e disponueshme"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Mbaron",
+          "never": "Pa datë mbarimi",
+          "week": "Pas një jave",
+          "month": "Pas një muaji",
+          "quarter": "Pas 3 muajsh"
+        }
+      }
+    }
+  },
+  "sv": {
+    "notifications": {
+      "factsEndedTitle_one": "Ett faktum har upphört",
+      "factsEndedTitle_other": "{{count}} faktum har upphört",
+      "factsEndedBody_one": "Slutdatumet har passerat, så Mera tog bort \"{{statements}}\" och dess ämnen. Artiklar du redan har finns kvar.",
+      "factsEndedBody_other": "Slutdatumen har passerat, så Mera tog bort \"{{statements}}\" och deras ämnen. Artiklar du redan har finns kvar.",
+      "factsEndedUndo": "Ångra",
+      "factsEndedRestored": "Återlagd",
+      "factsEndedUndoGone": "Det går inte längre att ångra"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Slutar",
+          "never": "Inget slutdatum",
+          "week": "Om en vecka",
+          "month": "Om en månad",
+          "quarter": "Om 3 månader"
+        }
+      }
+    }
+  },
+  "sw": {
+    "notifications": {
+      "factsEndedTitle_one": "Ukweli mmoja umeisha",
+      "factsEndedTitle_other": "Ukweli {{count}} umeisha",
+      "factsEndedBody_one": "Tarehe yake ya mwisho imepita, kwa hiyo Mera imeondoa \"{{statements}}\" pamoja na mada zake. Makala ulizonazo tayari zitabaki.",
+      "factsEndedBody_other": "Tarehe zao za mwisho zimepita, kwa hiyo Mera imeondoa \"{{statements}}\" pamoja na mada zao. Makala ulizonazo tayari zitabaki.",
+      "factsEndedUndo": "Tendua",
+      "factsEndedRestored": "Imerudishwa",
+      "factsEndedUndoGone": "Kutendua hakupatikani tena"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Inaisha",
+          "never": "Hakuna tarehe ya mwisho",
+          "week": "Baada ya wiki moja",
+          "month": "Baada ya mwezi mmoja",
+          "quarter": "Baada ya miezi 3"
+        }
+      }
+    }
+  },
+  "ta": {
+    "notifications": {
+      "factsEndedTitle_one": "ஒரு உண்மை முடிந்தது",
+      "factsEndedTitle_other": "{{count}} உண்மைகள் முடிந்தன",
+      "factsEndedBody_one": "அதன் முடிவு தேதி கடந்துவிட்டது, அதனால் மேரா \"{{statements}}\" மற்றும் அதன் தலைப்புகளை நீக்கியது. நீங்கள் ஏற்கனவே வைத்திருக்கும் கட்டுரைகள் அப்படியே இருக்கும்.",
+      "factsEndedBody_other": "அவற்றின் முடிவு தேதிகள் கடந்துவிட்டன, அதனால் மேரா \"{{statements}}\" மற்றும் அவற்றின் தலைப்புகளை நீக்கியது. நீங்கள் ஏற்கனவே வைத்திருக்கும் கட்டுரைகள் அப்படியே இருக்கும்.",
+      "factsEndedUndo": "செயல்தவிர்",
+      "factsEndedRestored": "மீண்டும் சேர்க்கப்பட்டது",
+      "factsEndedUndoGone": "இனி செயல்தவிர்க்க முடியாது"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "முடிவு",
+          "never": "முடிவு தேதி இல்லை",
+          "week": "ஒரு வாரத்தில்",
+          "month": "ஒரு மாதத்தில்",
+          "quarter": "3 மாதங்களில்"
+        }
+      }
+    }
+  },
+  "te": {
+    "notifications": {
+      "factsEndedTitle_one": "ఒక వాస్తవం ముగిసింది",
+      "factsEndedTitle_other": "{{count}} వాస్తవాలు ముగిసాయి",
+      "factsEndedBody_one": "దాని ముగింపు తేదీ దాటిపోయింది, కాబట్టి మేరా \"{{statements}}\"ని మరియు దాని అంశాలను తొలగించింది. మీ దగ్గర ఇప్పటికే ఉన్న వార్తా కథనాలు అలాగే ఉంటాయి.",
+      "factsEndedBody_other": "వాటి ముగింపు తేదీలు దాటిపోయాయి, కాబట్టి మేరా \"{{statements}}\"ని మరియు వాటి అంశాలను తొలగించింది. మీ దగ్గర ఇప్పటికే ఉన్న వార్తా కథనాలు అలాగే ఉంటాయి.",
+      "factsEndedUndo": "రద్దు చేయి",
+      "factsEndedRestored": "తిరిగి జోడించబడింది",
+      "factsEndedUndoGone": "రద్దు చేయడం ఇక అందుబాటులో లేదు"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "ముగింపు",
+          "never": "ముగింపు తేదీ లేదు",
+          "week": "ఒక వారంలో",
+          "month": "ఒక నెలలో",
+          "quarter": "3 నెలల్లో"
+        }
+      }
+    }
+  },
+  "th": {
+    "notifications": {
+      "factsEndedTitle_other": "ข้อเท็จจริง {{count}} รายการสิ้นสุดแล้ว",
+      "factsEndedBody_other": "วันที่สิ้นสุดของข้อเท็จจริงเหล่านี้ผ่านไปแล้ว เมร่าจึงลบ \"{{statements}}\" และหัวข้อที่เกี่ยวข้องออกแล้ว บทความที่คุณมีอยู่แล้วจะยังคงอยู่",
+      "factsEndedUndo": "เลิกทำ",
+      "factsEndedRestored": "เพิ่มกลับแล้ว",
+      "factsEndedUndoGone": "ไม่สามารถเลิกทำได้อีกต่อไป"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "สิ้นสุด",
+          "never": "ไม่มีวันสิ้นสุด",
+          "week": "ในหนึ่งสัปดาห์",
+          "month": "ในหนึ่งเดือน",
+          "quarter": "ในอีก 3 เดือน"
+        }
+      }
+    }
+  },
+  "tl": {
+    "notifications": {
+      "factsEndedTitle_one": "Natapos na ang isang fact",
+      "factsEndedTitle_other": "Natapos na ang {{count}} na fact",
+      "factsEndedBody_one": "Lumampas na ang petsa ng pagtatapos nito, kaya inalis ni Mera ang \"{{statements}}\" at ang mga paksa nito. Mananatili ang mga artikulong nasa iyo na.",
+      "factsEndedBody_other": "Lumampas na ang mga petsa ng pagtatapos nila, kaya inalis ni Mera ang \"{{statements}}\" at ang mga paksa nila. Mananatili ang mga artikulong nasa iyo na.",
+      "factsEndedUndo": "I-undo",
+      "factsEndedRestored": "Naibalik na",
+      "factsEndedUndoGone": "Hindi na available ang undo"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Matatapos",
+          "never": "Walang petsa ng pagtatapos",
+          "week": "Sa isang linggo",
+          "month": "Sa isang buwan",
+          "quarter": "Sa 3 buwan"
+        }
+      }
+    }
+  },
+  "tr": {
+    "notifications": {
+      "factsEndedTitle_one": "Bir gerçek sona erdi",
+      "factsEndedTitle_other": "{{count}} gerçek sona erdi",
+      "factsEndedBody_one": "Bitiş tarihi geçti, bu yüzden Mera \"{{statements}}\" ifadesini ve konularını kaldırdı. Zaten sahip olduğun haberler kalır.",
+      "factsEndedBody_other": "Bitiş tarihleri geçti, bu yüzden Mera \"{{statements}}\" ifadelerini ve konularını kaldırdı. Zaten sahip olduğun haberler kalır.",
+      "factsEndedUndo": "Geri al",
+      "factsEndedRestored": "Geri eklendi",
+      "factsEndedUndoGone": "Geri alma artık kullanılamıyor"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Biter",
+          "never": "Bitiş tarihi yok",
+          "week": "Bir hafta sonra",
+          "month": "Bir ay sonra",
+          "quarter": "3 ay sonra"
+        }
+      }
+    }
+  },
+  "uk": {
+    "notifications": {
+      "factsEndedTitle_one": "Факт завершився",
+      "factsEndedTitle_few": "{{count}} факти завершилися",
+      "factsEndedTitle_many": "{{count}} фактів завершилися",
+      "factsEndedTitle_other": "{{count}} фактів завершилися",
+      "factsEndedBody_one": "Дата його завершення минула, тож Мера прибрала «{{statements}}» і його теми. Статті, які вже є у вас, залишаються.",
+      "factsEndedBody_few": "Дати їх завершення минули, тож Мера прибрала «{{statements}}» і їхні теми. Статті, які вже є у вас, залишаються.",
+      "factsEndedBody_many": "Дати їх завершення минули, тож Мера прибрала «{{statements}}» і їхні теми. Статті, які вже є у вас, залишаються.",
+      "factsEndedBody_other": "Дати їх завершення минули, тож Мера прибрала «{{statements}}» і їхні теми. Статті, які вже є у вас, залишаються.",
+      "factsEndedUndo": "Скасувати",
+      "factsEndedRestored": "Повернуто",
+      "factsEndedUndoGone": "Скасувати більше не можна"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Завершення",
+          "never": "Без дати завершення",
+          "week": "Через тиждень",
+          "month": "Через місяць",
+          "quarter": "Через 3 місяці"
+        }
+      }
+    }
+  },
+  "ur": {
+    "notifications": {
+      "factsEndedTitle_one": "ایک فیکٹ ختم ہو گیا",
+      "factsEndedTitle_other": "{{count}} فیکٹس ختم ہو گئے",
+      "factsEndedBody_one": "اس کی آخری تاریخ گزر گئی، اس لیے میرا نے \"{{statements}}\" اور اس کے موضوعات ہٹا دیے۔ آپ کے پاس پہلے سے موجود مضامین رہیں گے۔",
+      "factsEndedBody_other": "ان کی آخری تاریخیں گزر گئیں، اس لیے میرا نے \"{{statements}}\" اور ان کے موضوعات ہٹا دیے۔ آپ کے پاس پہلے سے موجود مضامین رہیں گے۔",
+      "factsEndedUndo": "واپس کریں",
+      "factsEndedRestored": "واپس شامل کر دیا گیا",
+      "factsEndedUndoGone": "واپس کرنا اب دستیاب نہیں ہے"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "ختم ہوگا",
+          "never": "کوئی آخری تاریخ نہیں",
+          "week": "ایک ہفتے میں",
+          "month": "ایک مہینے میں",
+          "quarter": "3 مہینوں میں"
+        }
+      }
+    }
+  },
+  "vi": {
+    "notifications": {
+      "factsEndedTitle_one": "Một sự kiện đã kết thúc",
+      "factsEndedTitle_other": "{{count}} sự kiện đã kết thúc",
+      "factsEndedBody_one": "Ngày kết thúc đã qua nên Mera đã xóa \"{{statements}}\" cùng các chủ đề của nó. Các bài báo bạn đã có vẫn được giữ lại.",
+      "factsEndedBody_other": "Ngày kết thúc đã qua nên Mera đã xóa \"{{statements}}\" cùng các chủ đề của chúng. Các bài báo bạn đã có vẫn được giữ lại.",
+      "factsEndedUndo": "Hoàn tác",
+      "factsEndedRestored": "Đã thêm lại",
+      "factsEndedUndoGone": "Không còn có thể hoàn tác"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "Kết thúc",
+          "never": "Không có ngày kết thúc",
+          "week": "Trong một tuần",
+          "month": "Trong một tháng",
+          "quarter": "Trong 3 tháng"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "notifications": {
+      "factsEndedTitle_other": "{{count}} 条事实已结束",
+      "factsEndedBody_other": "结束日期已过，所以梅拉移除了“{{statements}}”及其主题。你已有的文章会保留。",
+      "factsEndedUndo": "撤销",
+      "factsEndedRestored": "已重新添加",
+      "factsEndedUndoGone": "现在无法撤销了"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "结束时间",
+          "never": "没有结束日期",
+          "week": "一周后",
+          "month": "一个月后",
+          "quarter": "3 个月后"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "notifications": {
+      "factsEndedTitle_other": "{{count}} 則事實已結束",
+      "factsEndedBody_other": "它們的結束日期已過，因此梅拉移除了「{{statements}}」及其主題。你已有的文章會保留。",
+      "factsEndedUndo": "復原",
+      "factsEndedRestored": "已重新加入",
+      "factsEndedUndoGone": "無法再復原"
+    },
+    "you": {
+      "fact": {
+        "ends": {
+          "title": "結束時間",
+          "never": "沒有結束日期",
+          "week": "一週後",
+          "month": "一個月後",
+          "quarter": "3 個月後"
+        }
+      }
+    }
+  }
+}

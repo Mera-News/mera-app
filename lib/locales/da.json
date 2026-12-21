@@ -817,7 +817,14 @@
     "factRemovedTitle": "Fjernede en oplysning",
     "factRemovedBody": "Mera kunne ikke finde nyhedsemner for \"{{statement}}\", så oplysningen blev fjernet. Den bruges ikke længere i chatten eller dit feed. Du kan tilføje den igen med andre ord.",
     "factRemovedAction": "Tilføj den igen",
-    "factRemovedDraft": "Husk dette om mig: {{statement}}"
+    "factRemovedDraft": "Husk dette om mig: {{statement}}",
+    "factsEndedTitle_one": "Et faktum er udløbet",
+    "factsEndedTitle_other": "{{count}} fakta er udløbet",
+    "factsEndedBody_one": "Slutdatoen er passeret, så Mera fjernede \"{{statements}}\" og dets emner. Artikler, du allerede har, bliver.",
+    "factsEndedBody_other": "Slutdatoerne er passeret, så Mera fjernede \"{{statements}}\" og deres emner. Artikler, du allerede har, bliver.",
+    "factsEndedUndo": "Fortryd",
+    "factsEndedRestored": "Tilføjet igen",
+    "factsEndedUndoGone": "Fortryd er ikke længere tilgængelig"
   },
   "language": {
     "title": "Sprog",
@@ -3126,6 +3133,13 @@
           "Oceania": "Oceanien",
           "Antarctica": "Antarktis"
         }
+      },
+      "ends": {
+        "title": "Udløber",
+        "never": "Ingen slutdato",
+        "week": "Om en uge",
+        "month": "Om en måned",
+        "quarter": "Om 3 måneder"
       }
     }
   },

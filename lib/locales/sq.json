@@ -817,7 +817,14 @@
     "factRemovedTitle": "U hoq një fakt",
     "factRemovedBody": "Mera nuk gjeti tema lajmesh për \"{{statement}}\", ndaj e hoqi këtë fakt. Nuk do të përdoret më në bisedë ose në Feed. Mund ta rishtosh me fjalë të tjera.",
     "factRemovedAction": "Shtoje përsëri",
-    "factRemovedDraft": "Mbaje mend për mua: {{statement}}"
+    "factRemovedDraft": "Mbaje mend për mua: {{statement}}",
+    "factsEndedTitle_one": "Një fakt mbaroi",
+    "factsEndedTitle_other": "{{count}} fakte mbaruan",
+    "factsEndedBody_one": "Data e tij e mbarimit kaloi, ndaj Mera hoqi \"{{statements}}\" dhe temat e tij. Artikujt që ke tashmë mbeten.",
+    "factsEndedBody_other": "Datat e tyre të mbarimit kaluan, ndaj Mera hoqi \"{{statements}}\" dhe temat e tyre. Artikujt që ke tashmë mbeten.",
+    "factsEndedUndo": "Zhbëj",
+    "factsEndedRestored": "U kthye",
+    "factsEndedUndoGone": "Zhbërja nuk është më e disponueshme"
   },
   "language": {
     "title": "Gjuha",
@@ -3126,6 +3133,13 @@
           "Oceania": "Oqeania",
           "Antarctica": "Antarktida"
         }
+      },
+      "ends": {
+        "title": "Mbaron",
+        "never": "Pa datë mbarimi",
+        "week": "Pas një jave",
+        "month": "Pas një muaji",
+        "quarter": "Pas 3 muajsh"
       }
     }
   },

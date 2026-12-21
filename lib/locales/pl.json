@@ -497,7 +497,18 @@
     "factRemovedTitle": "Usunięto fakt",
     "factRemovedBody": "Mera nie znalazła tematów z wiadomości dla „{{statement}}”, więc usunęła ten fakt. Nie będzie on już używany w czacie ani w Twoim feedzie. Możesz dodać go ponownie, ale innymi słowami.",
     "factRemovedAction": "Dodaj z powrotem",
-    "factRemovedDraft": "Zapamiętaj to o mnie: {{statement}}"
+    "factRemovedDraft": "Zapamiętaj to o mnie: {{statement}}",
+    "factsEndedTitle_one": "Zakończył się fakt",
+    "factsEndedTitle_few": "{{count}} fakty się zakończyły",
+    "factsEndedTitle_many": "{{count}} faktów się zakończyło",
+    "factsEndedTitle_other": "{{count}} faktów się zakończyło",
+    "factsEndedBody_one": "Minęła jego data końcowa, więc Mera usunęła „{{statements}}” i jego tematy. Artykuły, które już masz, zostają.",
+    "factsEndedBody_few": "Minęły ich daty końcowe, więc Mera usunęła „{{statements}}” i ich tematy. Artykuły, które już masz, zostają.",
+    "factsEndedBody_many": "Minęły ich daty końcowe, więc Mera usunęła „{{statements}}” i ich tematy. Artykuły, które już masz, zostają.",
+    "factsEndedBody_other": "Minęły ich daty końcowe, więc Mera usunęła „{{statements}}” i ich tematy. Artykuły, które już masz, zostają.",
+    "factsEndedUndo": "Cofnij",
+    "factsEndedRestored": "Przywrócono",
+    "factsEndedUndoGone": "Cofnięcie nie jest już dostępne"
   },
   "language": {
     "title": "Język",
@@ -3277,6 +3288,13 @@
           "Oceania": "Oceania",
           "Antarctica": "Antarktyda"
         }
+      },
+      "ends": {
+        "title": "Kończy się",
+        "never": "Bez daty końcowej",
+        "week": "Za tydzień",
+        "month": "Za miesiąc",
+        "quarter": "Za 3 miesiące"
       }
     }
   },

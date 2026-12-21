@@ -817,7 +817,14 @@
     "factRemovedTitle": "Fjernet et faktum",
     "factRemovedBody": "Mera fant ingen nyhetsemner for \"{{statement}}\", så det faktumet ble fjernet. Det brukes ikke lenger i chat eller feeden din. Du kan legge det til igjen med annen formulering.",
     "factRemovedAction": "Legg til igjen",
-    "factRemovedDraft": "Husk dette om meg: {{statement}}"
+    "factRemovedDraft": "Husk dette om meg: {{statement}}",
+    "factsEndedTitle_one": "Ett faktum er avsluttet",
+    "factsEndedTitle_other": "{{count}} fakta er avsluttet",
+    "factsEndedBody_one": "Sluttdatoen er passert, så Mera fjernet \"{{statements}}\" og emnet tilknyttet det. Artikler du allerede har, blir værende.",
+    "factsEndedBody_other": "Sluttdatoene er passert, så Mera fjernet \"{{statements}}\" og emnene tilknyttet dem. Artikler du allerede har, blir værende.",
+    "factsEndedUndo": "Angre",
+    "factsEndedRestored": "Lagt til igjen",
+    "factsEndedUndoGone": "Angre er ikke lenger tilgjengelig"
   },
   "language": {
     "title": "Språk",
@@ -3126,6 +3133,13 @@
           "Oceania": "Oseania",
           "Antarctica": "Antarktis"
         }
+      },
+      "ends": {
+        "title": "Slutter",
+        "never": "Ingen sluttdato",
+        "week": "Om en uke",
+        "month": "Om en måned",
+        "quarter": "Om 3 måneder"
       }
     }
   },

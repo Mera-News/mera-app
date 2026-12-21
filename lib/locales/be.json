@@ -881,7 +881,18 @@
     "factRemovedTitle": "Факт выдалены",
     "factRemovedBody": "Мера не змагла знайсці тэмы навін для «{{statement}}», таму выдаліла гэты факт. Яго больш не будуць выкарыстоўваць у чаце або стужцы. Вы можаце дадаць яго назад, сфармуляваўшы інакш.",
     "factRemovedAction": "Дадаць назад",
-    "factRemovedDraft": "Запомні пра мяне: {{statement}}"
+    "factRemovedDraft": "Запомні пра мяне: {{statement}}",
+    "factsEndedTitle_one": "Адзін факт скончыўся",
+    "factsEndedTitle_few": "{{count}} факты скончыліся",
+    "factsEndedTitle_many": "{{count}} фактаў скончылася",
+    "factsEndedTitle_other": "{{count}} фактаў скончылася",
+    "factsEndedBody_one": "Скончыўся тэрмін, таму Мера выдаліла «{{statements}}» і яго тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+    "factsEndedBody_few": "Скончыліся тэрміны, таму Мера выдаліла «{{statements}}» і іх тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+    "factsEndedBody_many": "Скончыліся тэрміны, таму Мера выдаліла «{{statements}}» і іх тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+    "factsEndedBody_other": "Скончыліся тэрміны, таму Мера выдаліла «{{statements}}» і іх тэмы. Артыкулы, якія ў вас ужо ёсць, застаюцца.",
+    "factsEndedUndo": "Адмяніць",
+    "factsEndedRestored": "Дададзена назад",
+    "factsEndedUndoGone": "Адмяніць больш немагчыма"
   },
   "language": {
     "title": "Мова",
@@ -3270,6 +3281,13 @@
           "Oceania": "Акіянія",
           "Antarctica": "Антарктыда"
         }
+      },
+      "ends": {
+        "title": "Заканчваецца",
+        "never": "Без даты заканчэння",
+        "week": "Праз тыдзень",
+        "month": "Праз месяц",
+        "quarter": "Праз 3 месяцы"
       }
     }
   },
