@@ -26,7 +26,7 @@ import { useColors } from '@/lib/theme/tokens';
 import { menuTop } from './menu-placement';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { I18nManager, Modal, StyleSheet, View, useWindowDimensions, type ViewInstance } from 'react-native';
+import { I18nManager, Modal, Platform, StyleSheet, View, useWindowDimensions, type ViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, Keyframe, useReducedMotion } from 'react-native-reanimated';
 
@@ -108,6 +108,9 @@ export interface InlineChoiceChipProps<T extends string | number> {
   /** An option's colour: the pill's label and edge for the chosen value, and
    *  each main row's label. Undefined keeps the default ink. */
   readonly inkOf?: (option: T) => string | undefined;
+  /** The menu is fully gone (iOS: the Modal's onDismiss), so a sheet may open
+   *  now: iOS refuses to present over a Modal still leaving. */
+  readonly onClosed?: () => void;
 }
 
 /** A floating menu's surface: the same fill as every modal and bottom
@@ -149,6 +152,7 @@ export default function InlineChoiceChip<T extends string | number>({
   onOpenChange,
   glyphOf,
   inkOf,
+  onClosed,
 }: InlineChoiceChipProps<T>) {
   const colors = useColors();
   const liteMode = useDisplayPrefsStore((s) => s.liteMode);
@@ -182,6 +186,10 @@ export default function InlineChoiceChip<T extends string | number>({
     onOpenChange(true);
     return () => onOpenChange(false);
   }, [isOpen, onOpenChange]);
+  useEffect(() => {
+    if (!isOpen || !onClosed || Platform.OS === 'ios') return;
+    return onClosed;
+  }, [isOpen, onClosed]);
 
   const row = (
     option: string | number,
@@ -369,7 +377,7 @@ export default function InlineChoiceChip<T extends string | number>({
         testID={`${testID}-toggle`}
       />
 
-      <Modal visible={anchor !== null} transparent animationType="none" onRequestClose={close}>
+      <Modal visible={anchor !== null} transparent animationType="none" onRequestClose={close} onDismiss={onClosed}>
         {/* Undimmed: a tap anywhere outside the panel closes the menu. */}
         <Pressable
           style={StyleSheet.absoluteFill}
