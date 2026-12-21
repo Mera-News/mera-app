@@ -1,19 +1,18 @@
 // A reader whose Feed is empty never reaches the inbox, so the same hygiene card sits in the Feed's
-// empty state (FeedShortcuts) while an offer waits. The real card, hook, services and in-memory DB.
+// empty state (FeedShortcuts) while an offer waits. No new offers are made; one queued by an older
+// build still shows and still works. The real card, hook, services and in-memory DB.
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import FeedShortcuts from '@/components/custom/feed/FeedShortcuts';
 import { addFact, getFacts } from '@/lib/database/services/fact-service';
-import { addFollowInsteadProposal, getPendingProposals } from '@/lib/database/services/hygiene-service';
+import { getPendingProposals } from '@/lib/database/services/hygiene-service';
+import { setSetting } from '@/lib/database/services/setting-service';
 import { createTopics } from '@/lib/database/services/topic-service';
 import { getActiveForTopicReconcile } from '@/lib/database/services/tracked-story-service';
 import { settleDialog, useDialogQueue } from '@/lib/dialog';
 import i18n from '@/lib/i18n';
-import {
-  detectFollowInstead,
-  followInsteadProposal,
-  type FollowInsteadRow,
-} from '@/lib/news-harness/persona-management/fact-hygiene';
+import { ACTION_NAMES } from '@/lib/news-harness/persona-management/action-names';
+import type { HygieneProposal } from '@/lib/news-harness/persona-management/fact-hygiene';
 import { toastManager } from '@/lib/toast-manager';
 import * as tracking from '@/lib/tracking/track-actions';
 import { initI18nEn } from '@/test/helpers';
@@ -23,40 +22,31 @@ jest.mock('@/lib/explore/world-pages', () => ({ useWorldPages: () => ({ pages: [
 
 const BLANK = { origin: 'article', surface: 'follow-instead', articleId: '', title: '' } as const;
 
-const unread = (topicId: string, n: number): FollowInsteadRow[] =>
-  Array.from({ length: n }, (_, i) => ({
-    storyKey: `${topicId}-${i}`,
-    topicIds: [topicId],
-    opened: false,
-    alreadyRead: false,
-    judged: true,
-    passedGate: false,
-  }));
-
-/** The offer the sweep would publish for a no-stake fact, or a flood on a second topic. */
+/** An offer exactly as older builds queued it: a no-stake offer takes the fact, a flood moves one topic. */
 async function pendingOffer(trigger: 'no_stake' | 'flood') {
   const fact = await addFact('Follows football', undefined, { attribute: 'topics' });
-  const topics = await createTopics(
-    ['premier league', 'quiet one', 'quiet two', 'quiet three'].map((text) => ({ text, factId: fact.id, weight: 1, status: 'active', provenance: 'llm' })),
+  // A second topic stays with the fact, so moving the first leaves the fact standing.
+  const [topic] = await createTopics(
+    ['premier league', 'quiet one'].map((text) => ({ text, factId: fact.id, weight: 1, status: 'active', provenance: 'llm' })),
   );
-  const snapshot = topics.map((t) => ({
-    id: t.id,
-    factId: fact.id,
-    text: t.text,
-    normalizedText: t.normalizedText,
-    weight: 1,
-    status: 'active' as const,
-    lastSignalAtMs: null,
-  }));
-  const rows =
-    trigger === 'no_stake'
-      ? unread(topics[0].id, 25)
-      : [...unread(topics[0].id, 40), ...topics.slice(1).flatMap((t) => unread(t.id, 2).map((r) => ({ ...r, passedGate: true })))];
-  const facts = [{ id: fact.id, statement: fact.statement, questionnaireAttribute: 'topics', isInterest: trigger === 'no_stake', newsStopped: false }];
-  const [candidate] = detectFollowInstead({ facts, topics: snapshot, rows });
-  await addFollowInsteadProposal(followInsteadProposal(candidate, { label: 'Football', searchText: 'football' }, BLANK));
-  const [offer] = await getPendingProposals();
-  return offer;
+  const noStake = trigger === 'no_stake';
+  const offer: HygieneProposal = {
+    id: noStake ? `follow_instead:fact:${fact.id}` : 'follow_instead:topic:premier league',
+    kind: 'follow_instead',
+    subject: { facts: [fact.statement], topics: ['Football'] },
+    targetFactIds: [fact.id],
+    targetTopicIds: [topic.id],
+    ops: [
+      { type: 'follow_story', label: 'Football', searchText: 'football', subject: BLANK },
+      ...(noStake
+        ? [{ type: 'delete_fact' as const, factId: fact.id }]
+        : [{ type: 'persona_action' as const, action: { action_type: ACTION_NAMES.RETIRE_TOPIC, topicId: topic.id } }]),
+    ],
+    invertible: !noStake,
+  };
+  await setSetting('hygiene_pending_proposals', JSON.stringify([offer]));
+  const [pending] = await getPendingProposals();
+  return pending;
 }
 
 const confirmDialog = async () => {
