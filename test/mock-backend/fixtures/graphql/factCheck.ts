@@ -13,7 +13,7 @@ export function factCheckFor(articleId: string, now: number): FactCheck {
         checkedBy: [],
         checkedByStatus: 'searched',
         citations: [
-            { __typename: 'FactCheckCitation', title: 'City council minutes', uri: 'https://example.com/minutes', snippet: 'Repairs approved for the spring.', publisherUri: null },
+            { __typename: 'FactCheckCitation', title: 'City council minutes', uri: 'https://example.com/minutes', snippet: 'Repairs approved for the spring.' },
         ],
         claims: [
             { __typename: 'FactCheckClaim', claim: 'Repairs run through spring.', assessment: 'supported', note: null, sources: [0] },

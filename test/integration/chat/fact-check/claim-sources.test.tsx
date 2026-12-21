@@ -25,7 +25,6 @@ const citation = (n: number, over: Record<string, unknown> = {}) => ({
   uri: `${REDIRECT}r${n}`,
   title: `site${n}.com`,
   snippet: null,
-  publisherUri: null,
   ...over,
 });
 
@@ -72,20 +71,6 @@ describe('per-claim sources on the fact-check card', () => {
     await fireEvent.press(discs[0]);
     await fireEvent.press(discs[1]);
     await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r2`, `${REDIRECT}r2`, `${REDIRECT}r0`]));
-  });
-
-  it('opens the publisher link over the redirect when the server resolved one', async () => {
-    await seed(
-      sourced(
-        [{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0] }],
-        [citation(0, { title: null, publisherUri: 'https://thefederal.com/story' })],
-      ),
-    );
-    const panel = await renderPanel();
-
-    expect(panel.getByTestId('fact-check-0-claim-0-source-0').props.accessibilityLabel).toBe('Source 1, thefederal.com');
-    await fireEvent.press(panel.getByTestId('fact-check-0-claim-0-badge'));
-    await waitFor(() => expect(opened()).toEqual(['https://thefederal.com/story']));
   });
 
   it('shows no number for an index the row does not hold', async () => {
