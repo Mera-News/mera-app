@@ -504,7 +504,9 @@
       "partly": "Djelomično potvrđeno drugim izvještavanjem",
       "contradicted": "Proturječi drugom izvještavanju",
       "onlyHere": "Samo ova stranica to izvještava"
-    }
+    },
+    "claimSourceA11y": "Izvor {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Otvara {{source}}"
   },
   "sources": {
     "publishers": "Izdavači",

@@ -64,7 +64,8 @@ describe('the article fact-check card', () => {
     expect(within(panel.getByTestId('fact-check-0-claim-1')).getByText('Reported elsewhere')).toBeTruthy();
 
     expect(panel.getByText('5 sources')).toBeTruthy();
-    expect(panel.getByText('thefederal.com')).toBeTruthy();
+    // Labelled by the citation's title (Gemini's web.title), never the redirect's host.
+    expect(panel.getByText('www.thefederal.com')).toBeTruthy();
     expect(panel.queryByText('youtube.com')).toBeNull();
     expect(panel.queryByText(/SUMMARY:/)).toBeNull();
     await fireEvent.press(panel.getByText('Show 2 more'));
@@ -110,7 +111,7 @@ describe('the article fact-check card', () => {
     const stale = { ...published(), status: 'pending', recheckAvailableAt: null } as FactCheckRow;
     const asked: unknown[] = [];
     server.use(
-      mockGql('RequestFactCheckAgain', (v) => {
+      mockGql('RequestFactCheckAgainSourced', (v) => {
         asked.push(v);
         return { requestFactCheck: stale };
       }),
@@ -133,7 +134,7 @@ describe('the article fact-check card', () => {
   it('reads "Checked recently" and asks nothing while recheckAvailableAt is in the future', async () => {
     await seed(published({ recheckAvailableAt: new Date(Date.now() + DAY).toISOString() }));
     const asked = jest.fn(() => ({ requestFactCheck: published() }));
-    server.use(mockGql('RequestFactCheckAgain', asked));
+    server.use(mockGql('RequestFactCheckAgainSourced', asked));
     const panel = await renderPanel();
     await waitFor(() => expect(panel.getByTestId('fact-check-0-again')).toBeTruthy());
 
@@ -148,7 +149,7 @@ describe('the article fact-check card', () => {
   it('turns to "Checked recently" when the server answers a too-early recheck unchanged', async () => {
     await seed(published());
     server.use(
-      mockGql('RequestFactCheckAgain', () => ({
+      mockGql('RequestFactCheckAgainSourced', () => ({
         requestFactCheck: published({ recheckAvailableAt: new Date(Date.now() + DAY).toISOString() }),
       })),
     );
@@ -164,7 +165,7 @@ describe('the article fact-check card', () => {
 
   it('says the article is no longer available when the server no longer holds it (MERA-APP-92)', async () => {
     await seed(published());
-    server.use(mockGqlError('RequestFactCheckAgain', 'NOT_FOUND', { message: 'Article not found: a1', statusCode: 404 }));
+    server.use(mockGqlError('RequestFactCheckAgainSourced', 'NOT_FOUND', { message: 'Article not found: a1', statusCode: 404 }));
     const info = jest.spyOn(toastManager, 'showInfo');
     const panel = await renderPanel();
     await waitFor(() => expect(panel.getByTestId('fact-check-0-again')).toBeTruthy());

@@ -1745,7 +1745,9 @@
       "partly": "Sebagian dikonfirmasi oleh pemberitaan lain",
       "contradicted": "Dibantah oleh pemberitaan lain",
       "onlyHere": "Hanya situs ini yang memberitakannya"
-    }
+    },
+    "claimSourceA11y": "Sumber {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Membuka {{source}}"
   },
   "consent": {
     "title": "Sebelum Anda melanjutkan",

@@ -504,7 +504,9 @@
       "partly": "אושר חלקית על ידי דיווחים אחרים",
       "contradicted": "נסתר על ידי דיווחים אחרים",
       "onlyHere": "רק האתר הזה מדווח על כך"
-    }
+    },
+    "claimSourceA11y": "מקור {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. נפתח {{source}}"
   },
   "sources": {
     "publishers": "מפרסמים",

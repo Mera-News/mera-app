@@ -529,7 +529,9 @@
       "partly": "Delno potrjeno z drugimi poročili",
       "contradicted": "Drugi viri poročajo drugače",
       "onlyHere": "Samo ta spletna stran poroča o tem"
-    }
+    },
+    "claimSourceA11y": "Vir {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Odpre {{source}}"
   },
   "sources": {
     "publishers": "Založniki",

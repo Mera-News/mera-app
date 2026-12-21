@@ -479,7 +479,9 @@
       "partly": "Частично потвърдено от други публикации",
       "contradicted": "Опровергано от други публикации",
       "onlyHere": "Само този сайт го съобщава"
-    }
+    },
+    "claimSourceA11y": "Източник {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Отваря {{source}}"
   },
   "sources": {
     "publishers": "Издатели",

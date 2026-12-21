@@ -1745,7 +1745,9 @@
       "partly": "他のメディアの報道で一部裏付けられています",
       "contradicted": "他のメディアの報道と食い違っています",
       "onlyHere": "このサイトだけが報じています"
-    }
+    },
+    "claimSourceA11y": "情報源{{number}}、{{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}。{{source}}を開きます"
   },
   "consent": {
     "title": "続行する前に",

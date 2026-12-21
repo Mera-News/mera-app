@@ -1771,7 +1771,9 @@
       "partly": "Başka haberlerle kısmen doğrulandı",
       "contradicted": "Başka haberlerle çelişiyor",
       "onlyHere": "Yalnızca bu site bildiriyor"
-    }
+    },
+    "claimSourceA11y": "Kaynak {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. {{source}} açılır"
   },
   "consent": {
     "title": "Devam etmeden önce",

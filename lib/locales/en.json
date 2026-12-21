@@ -483,7 +483,9 @@
       "partly": "Partly confirmed by other reporting",
       "contradicted": "Contradicted by other reporting",
       "onlyHere": "Only this site reports it"
-    }
+    },
+    "claimSourceA11y": "Source {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Opens {{source}}"
   },
   "sources": {
     "publishers": "Publishers",

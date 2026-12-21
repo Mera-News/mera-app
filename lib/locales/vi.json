@@ -1747,7 +1747,9 @@
       "partly": "Được các nguồn tin khác xác nhận một phần",
       "contradicted": "Bị các nguồn tin khác phản bác",
       "onlyHere": "Chỉ trang này đưa tin"
-    }
+    },
+    "claimSourceA11y": "Nguồn {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Mở {{source}}"
   },
   "consent": {
     "title": "Trước khi bạn tiếp tục",

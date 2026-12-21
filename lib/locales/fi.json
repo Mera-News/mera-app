@@ -479,7 +479,9 @@
       "partly": "Osittain vahvistettu muiden uutisten perusteella",
       "contradicted": "Muut uutiset ovat ristiriidassa tämän kanssa",
       "onlyHere": "Vain tämä sivusto uutisoi tästä"
-    }
+    },
+    "claimSourceA11y": "Lähde {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Avaa {{source}}"
   },
   "sources": {
     "publishers": "Julkaisijat",

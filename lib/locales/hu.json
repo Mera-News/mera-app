@@ -479,7 +479,9 @@
       "partly": "Más források részben megerősítik",
       "contradicted": "Más források cáfolják",
       "onlyHere": "Csak ez az oldal közli"
-    }
+    },
+    "claimSourceA11y": "{{number}}. forrás, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Megnyitja: {{source}}"
   },
   "sources": {
     "publishers": "Kiadók",

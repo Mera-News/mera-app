@@ -479,7 +479,9 @@
       "partly": "অন্য প্রতিবেদনে আংশিক নিশ্চিত করা হয়েছে",
       "contradicted": "অন্য প্রতিবেদনে এর বিরোধিতা করা হয়েছে",
       "onlyHere": "শুধু এই সাইট এটি জানিয়েছে"
-    }
+    },
+    "claimSourceA11y": "উৎস {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}। {{source}} খুলবে"
   },
   "sources": {
     "publishers": "প্রকাশক",

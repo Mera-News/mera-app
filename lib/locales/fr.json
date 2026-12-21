@@ -1780,7 +1780,9 @@
       "partly": "Partiellement confirmé par d'autres médias",
       "contradicted": "Contredit par d'autres médias",
       "onlyHere": "Seul ce site le rapporte"
-    }
+    },
+    "claimSourceA11y": "Source {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Ouvre {{source}}"
   },
   "consent": {
     "title": "Avant de continuer",

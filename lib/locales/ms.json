@@ -454,7 +454,9 @@
       "partly": "Disahkan sebahagian oleh laporan lain",
       "contradicted": "Dibantah oleh laporan lain",
       "onlyHere": "Hanya laman ini yang melaporkannya"
-    }
+    },
+    "claimSourceA11y": "Sumber {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Membuka {{source}}"
   },
   "sources": {
     "publishers": "Penerbit",

@@ -479,7 +479,9 @@
       "partly": "Konfirmuar pjesërisht nga raportime të tjera",
       "contradicted": "Kundërshtuar nga raportime të tjera",
       "onlyHere": "Vetëm ky sit e raporton"
-    }
+    },
+    "claimSourceA11y": "Burimi {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Hap {{source}}"
   },
   "sources": {
     "publishers": "Botuesit",

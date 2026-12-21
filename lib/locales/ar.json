@@ -1932,7 +1932,9 @@
       "partly": "أكّدته تغطيات أخرى جزئياً",
       "contradicted": "تناقضه تغطيات أخرى",
       "onlyHere": "هذا الموقع وحده ينشره"
-    }
+    },
+    "claimSourceA11y": "المصدر {{number}}، {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. يفتح {{source}}"
   },
   "consent": {
     "title": "قبل المتابعة",

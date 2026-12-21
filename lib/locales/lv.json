@@ -504,7 +504,9 @@
       "partly": "Daļēji apstiprina citi ziņu avoti",
       "contradicted": "Citi ziņu avoti tam pretrunā",
       "onlyHere": "Tikai šajā vietnē par to ziņots"
-    }
+    },
+    "claimSourceA11y": "Avots {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Atver {{source}}"
   },
   "sources": {
     "publishers": "Izdevēji",

@@ -504,7 +504,9 @@
       "partly": "Confirmat en part per altres informacions",
       "contradicted": "Contradit per altres informacions",
       "onlyHere": "Només aquest lloc ho informa"
-    }
+    },
+    "claimSourceA11y": "Font {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Obre {{source}}"
   },
   "sources": {
     "publishers": "Editors",

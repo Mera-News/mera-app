@@ -554,7 +554,9 @@
       "partly": "Deimhnithe go páirteach ag tuairisciú eile",
       "contradicted": "Contrártha le tuairisciú eile",
       "onlyHere": "Ní thuairiscíonn an suíomh seo amháin é"
-    }
+    },
+    "claimSourceA11y": "Foinse {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Osclaíonn {{source}}"
   },
   "sources": {
     "publishers": "Foilsitheoirí",

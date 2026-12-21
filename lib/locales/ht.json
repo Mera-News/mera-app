@@ -479,7 +479,9 @@
       "partly": "Yon pati konfime pa lòt jounalis",
       "contradicted": "Lòt jounalis kontredi sa",
       "onlyHere": "Sèlman sit sa a rapòte li"
-    }
+    },
+    "claimSourceA11y": "Sous {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Louvri {{source}}"
   },
   "sources": {
     "publishers": "Piblikatè",

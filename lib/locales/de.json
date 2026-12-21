@@ -1769,7 +1769,9 @@
       "partly": "Teilweise von anderen Berichten bestätigt",
       "contradicted": "Von anderen Berichten widerlegt",
       "onlyHere": "Nur diese Seite berichtet darüber"
-    }
+    },
+    "claimSourceA11y": "Quelle {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Öffnet {{source}}"
   },
   "consent": {
     "title": "Bevor du weitermachst",

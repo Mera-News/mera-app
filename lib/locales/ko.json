@@ -1745,7 +1745,9 @@
       "partly": "다른 보도로 일부 확인됨",
       "contradicted": "다른 보도와 상충됨",
       "onlyHere": "이 사이트만 보도함"
-    }
+    },
+    "claimSourceA11y": "출처 {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. {{source}} 열림"
   },
   "consent": {
     "title": "계속하기 전에",

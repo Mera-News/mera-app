@@ -479,7 +479,9 @@
       "partly": "سایر گزارش‌ها تا حدی تأییدش می‌کنند",
       "contradicted": "سایر گزارش‌ها با آن در تضادند",
       "onlyHere": "فقط این سایت آن را گزارش کرده"
-    }
+    },
+    "claimSourceA11y": "منبع {{number}}، {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. باز کردن {{source}}"
   },
   "sources": {
     "publishers": "ناشران",

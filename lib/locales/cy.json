@@ -579,7 +579,9 @@
       "partly": "Wedi'i gadarnhau'n rhannol gan adroddiadau eraill",
       "contradicted": "Wedi'i wrthbrofi gan adroddiadau eraill",
       "onlyHere": "Dim ond y wefan hon sy'n adrodd amdano"
-    }
+    },
+    "claimSourceA11y": "Ffynhonnell {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Yn agor {{source}}"
   },
   "sources": {
     "publishers": "Cyhoeddwyr",

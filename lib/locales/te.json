@@ -479,7 +479,9 @@
       "partly": "ఇతర వార్తా మూలాల ద్వారా పాక్షికంగా నిర్ధారించబడింది",
       "contradicted": "ఇతర వార్తా మూలాలు దీనికి విరుద్ధంగా చెబుతున్నాయి",
       "onlyHere": "ఈ సైట్ మాత్రమే దీన్ని నివేదించింది"
-    }
+    },
+    "claimSourceA11y": "మూలం {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. {{source}} తెరుచుకుంటుంది"
   },
   "sources": {
     "publishers": "ప్రచురణకర్తలు",

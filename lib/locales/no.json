@@ -479,7 +479,9 @@
       "partly": "Delvis bekreftet av annen rapportering",
       "contradicted": "Motsagt av annen rapportering",
       "onlyHere": "Bare denne siden rapporterer det"
-    }
+    },
+    "claimSourceA11y": "Kilde {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Åpner {{source}}"
   },
   "sources": {
     "publishers": "Utgivere",

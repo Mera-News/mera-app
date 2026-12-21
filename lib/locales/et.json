@@ -479,7 +479,9 @@
       "partly": "Osaliselt kinnitatud muude allikate poolt",
       "contradicted": "Muude allikate poolt ümber lükatud",
       "onlyHere": "Ainult see sait teatab sellest"
-    }
+    },
+    "claimSourceA11y": "Allikas {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Avab {{source}}"
   },
   "sources": {
     "publishers": "Kirjastajad",

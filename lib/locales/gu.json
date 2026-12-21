@@ -479,7 +479,9 @@
       "partly": "અન્ય સમાચારમાં આંશિક પુષ્ટિ થઈ",
       "contradicted": "અન્ય સમાચારમાં આનો વિરોધ થયો છે",
       "onlyHere": "ફક્ત આ સાઇટ આની જાણ કરે છે"
-    }
+    },
+    "claimSourceA11y": "સ્રોત {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. {{source}} ખુલશે"
   },
   "sources": {
     "publishers": "પ્રકાશકો",

@@ -1861,7 +1861,9 @@
       "partly": "Частично подтверждено другими источниками",
       "contradicted": "Опровергнуто другими источниками",
       "onlyHere": "Только этот сайт сообщает об этом"
-    }
+    },
+    "claimSourceA11y": "Источник {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Открывает {{source}}"
   },
   "consent": {
     "title": "Перед тем как продолжить",

@@ -529,7 +529,9 @@
       "partly": "Částečně potvrzeno jinými zprávami",
       "contradicted": "Jinými zprávami vyvráceno",
       "onlyHere": "Tento web to jako jediný hlásí"
-    }
+    },
+    "claimSourceA11y": "Zdroj {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Otevře {{source}}"
   },
   "sources": {
     "publishers": "Vydavatelé",

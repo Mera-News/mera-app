@@ -479,7 +479,9 @@
       "partly": "Gedeeltelik bevestig deur ander berigting",
       "contradicted": "Weerspreek deur ander berigting",
       "onlyHere": "Slegs hierdie webwerf rapporteer dit"
-    }
+    },
+    "claimSourceA11y": "Bron {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Maak {{source}} oop"
   },
   "sources": {
     "publishers": "Uitgewers",

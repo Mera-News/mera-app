@@ -479,7 +479,9 @@
       "partly": "Делумно потврдено од други извештаи",
       "contradicted": "Оспорено од други извештаи",
       "onlyHere": "Само овој сајт го известува"
-    }
+    },
+    "claimSourceA11y": "Извор {{number}}, {{source}}",
+    "badgeOpensSourceA11y": "{{assessment}}. Се отвора {{source}}"
   },
   "sources": {
     "publishers": "Издавачи",
