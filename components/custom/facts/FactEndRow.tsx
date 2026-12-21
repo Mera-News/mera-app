@@ -15,7 +15,15 @@ export function dayFromToday(days: number, now = new Date()): string {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** "Ends": the day a time-bound fact is removed, or never. */
+/** A stored end day (YYYY-MM-DD) as the reader's language writes a date. */
+export function endDayLabel(endsAt: string, language: string): string {
+    const [y, m, d] = endsAt.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/** "Ends": the day a time-bound fact is removed, or never.
+ *  shortcut: presets only (a week, a month, 3 months) besides the stored day, since no date picker is installed;
+ *  add a day picker if readers need an exact day the model did not write. */
 export function FactEndRow({ factId, fact }: { factId: string; fact: Parameters<typeof factEndsAt>[0] }) {
     const { t, i18n } = useTranslation();
     const colors = useColors();
@@ -23,10 +31,7 @@ export function FactEndRow({ factId, fact }: { factId: string; fact: Parameters<
     const options: EndChoice[] = endsAt ? ['current', 'week', 'month', 'quarter', 'never'] : ['never', 'week', 'month', 'quarter'];
 
     const label = (o: EndChoice): string => {
-        if (o === 'current' && endsAt) {
-            const [y, m, d] = endsAt.split('-').map(Number);
-            return new Date(y, m - 1, d).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' });
-        }
+        if (o === 'current' && endsAt) return endDayLabel(endsAt, i18n.language);
         if (o === 'never') return t('you.fact.ends.never');
         return t(`you.fact.ends.${o as 'week' | 'month' | 'quarter'}`);
     };
