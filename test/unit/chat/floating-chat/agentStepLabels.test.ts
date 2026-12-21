@@ -53,6 +53,7 @@ describe('labelForToolCall', () => {
     expect(labelForToolCall('find_similar_facts', {}).labelKey).toBe(
       'agentSteps.findSimilarFacts',
     );
+    expect(labelForToolCall('read_profile', {}).labelKey).toBe('agentSteps.findSimilarFacts');
     expect(labelForToolCall('saveExtractedFacts', {}).labelKey).toBe('agentSteps.writeUp');
     expect(labelForToolCall('deleteUserFacts', {}).labelKey).toBe('agentSteps.removing');
   });
@@ -151,6 +152,7 @@ describe('step glyphs', () => {
   it.each([
     ['load_skill', 'skill'],
     ['find_similar_facts', 'facts'],
+    ['read_profile', 'facts'],
     ['lookup_place', 'place'],
     ['saveExtractedFacts', 'write'],
     ['deleteUserFacts', 'remove'],
