@@ -30,8 +30,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { GlyphSafeButton } from './glyph-safe';
 import {
-  addProfileOffer,
-  askProfileImpact,
   dismissTrackCard,
   followTickedOptions,
   loadMoreTrackOptions,
@@ -76,10 +74,9 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
   const [shown, setShown] = useState<Record<string, string>>({});
   const [shownFailed, setShownFailed] = useState<Record<string, boolean>>({});
   const [pendingGrow, setPendingGrow] = useState<{ firstKey: string; added: number; doneLine?: string } | null>(null);
-  const [adding, setAdding] = useState(false);
   const rowRefs = useRef<Record<string, unknown>>({});
 
-  const { outcomes, profileOffer = [], profileStep = null } = source;
+  const { outcomes, profileStep = null } = source;
   const status = trackCardStatus({ outcomes, dismissed: source.dismissed, superseded: source.superseded, added: profileStep === 'added' });
   const rows = proposal.actions.flatMap((a) =>
     a.type === 'track_story' ? [{ label: a.label, key: normaliseTrackText(a.label), action: a, language: a.labelLanguage === 'en' ? 'en' : null }] : [],
@@ -153,19 +150,6 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
     }
   };
 
-  const askImpact = () => {
-    const question = t('trackedStories.impactQuestion');
-    void askProfileImpact(source, question);
-    AccessibilityInfo.announceForAccessibility(question);
-  };
-  const addAnyway = async () => {
-    if (adding) return;
-    setAdding(true);
-    const ok = await addProfileOffer(source, proposal.id, profileOffer);
-    setAdding(false);
-    if (ok) AccessibilityInfo.announceForAccessibility(t('trackedStories.addedToProfile'));
-  };
-
   // Once the grown rows are drawn: focus the first new row, then say so, then scroll.
   useEffect(() => {
     if (!pendingGrow) return;
@@ -195,42 +179,6 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
       </View>
     );
   }
-
-  // Asked, the next step is the commit: Mera recommends and never restricts.
-  const profileRow = profileOffer.length === 0 ? null : profileStep === 'added' ? (
-    <Text size="sm" testID="track-profile-added" style={styles.mutedText}>
-      {t('trackedStories.addedToProfile')}
-    </Text>
-  ) : profileStep === 'asking' ? (
-    <GlyphSafeButton
-      testID="track-add-anyway"
-      onPress={addAnyway}
-      accessibilityRole="button"
-      accessibilityState={{ disabled: adding, busy: adding }}
-      accessibilityLabel={t('trackedStories.addAnyway')}
-      style={styles.frame}
-      visualStyle={styles.moreRow}
-    >
-      <Text size="sm" style={styles.moreText}>
-        {t('trackedStories.addAnyway')}
-      </Text>
-    </GlyphSafeButton>
-  ) : (
-    <GlyphSafeButton
-      testID="track-add-to-profile"
-      onPress={askImpact}
-      disabled={isGenerating}
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isGenerating }}
-      accessibilityLabel={t('trackedStories.addToProfile')}
-      style={styles.frame}
-      visualStyle={styles.moreRow}
-    >
-      <Text size="sm" style={styles.moreText}>
-        {t('trackedStories.addToProfile')}
-      </Text>
-    </GlyphSafeButton>
-  );
 
   if (status === 'addedToProfile') {
     return (
@@ -372,7 +320,6 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
           })}
         </View>
         <View style={styles.divider} />
-        {profileRow}
         <GlyphSafeButton
           testID="track-see-followed"
           onPress={openFollowed}
@@ -617,8 +564,6 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
           {notNowButton}
         </View>
       )}
-
-      {pending && profileRow}
 
       {footer && (
         <View style={styles.statusRow}>

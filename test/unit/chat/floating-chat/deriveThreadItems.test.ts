@@ -1151,6 +1151,13 @@ describe('follow card override (chatfix: grown options, outcomes, superseded)', 
     );
     expect(trackCards(items).map((c) => c.track?.superseded)).toEqual([true, false]);
   });
+
+  it('leaves an earlier conversation\'s follow card inert, even when it is the newest one', () => {
+    const items = deriveThreadItems(
+      base({ history: [persisted('h1', 'c1', 'assistant', 'Pick below.', 1, [staged('p1', ['A', 'B'])])] }),
+    );
+    expect(trackCards(items)[0].track?.superseded).toBe(true);
+  });
 });
 
 describe('a running cloud turn: its cards wait for its sentence', () => {

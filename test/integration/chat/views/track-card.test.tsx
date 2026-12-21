@@ -62,7 +62,8 @@ function Thread({ history, superseded = false, onGrown }: { history: Awaited<Ret
   const results = useFloatingChatStore((s) => s.toolCallResults);
   const items = deriveThreadItems({ live: [], history, introMessage: null, isStreaming: false, earlierConversationLabel: 'Earlier', toolCallResults: results });
   const c = items.find((i) => i.kind === 'proposal-card') as Extract<(typeof items)[number], { kind: 'proposal-card' }>;
-  const track: TrackCardSource = { ...c.track!, superseded: superseded || c.track!.superseded };
+  // The rows come from history for convenience; the card under test is the live one.
+  const track: TrackCardSource = { ...c.track!, superseded };
   return <TrackStoryCard proposal={c.proposal} source={track} onGrown={onGrown} />;
 }
 
@@ -499,9 +500,8 @@ describe('resolved states', () => {
   });
 });
 
-describe('Add to my profile instead', () => {
-  const OFFER = [{ statement: 'Follows Rally Finland', topic_skill_id: 'topics/interest' }];
-  const hints = { storySubjects: ['Rally Finland', 'Rally Sweden'], profileOffer: OFFER };
+describe('story subjects', () => {
+  const hints = { storySubjects: ['Rally Finland', 'Rally Sweden'] };
 
   it('every subject is ticked and is never "as you wrote it"', async () => {
     const { view } = await mount(['Rally Finland', 'Rally Sweden', 'WRC Results'], { hints });
@@ -509,32 +509,10 @@ describe('Add to my profile instead', () => {
     expect(view.getByTestId('track-option-0').props.accessibilityLabel).toBe('Rally Finland');
   });
 
-  it('a card with no offer has no link', async () => {
-    const { view } = await mount(['Artemis II launch', 'Moon race']);
-    expect(view.queryByTestId('track-add-to-profile')).toBeNull();
-  });
-
-  it('the link asks, saves nothing, and the card keeps its rows with Add it anyway', async () => {
-    const ask = jest.spyOn(chatSession, 'askImpactQuestion').mockResolvedValue(undefined);
+  it('a card has no Add to my profile link', async () => {
     const { view } = await mount(['Rally Finland', 'WRC Results'], { hints });
-    await fireEvent.press(view.getByTestId('track-add-to-profile'));
-
-    await waitFor(() => expect(view.getByTestId('track-add-anyway')).toBeTruthy());
-    expect(ask).toHaveBeenCalledWith(i18n.t('trackedStories.impactQuestion'));
     expect(view.queryByTestId('track-add-to-profile')).toBeNull();
-    expect(view.getByTestId('track-follow')).toBeTruthy();
-    expect(frameHeight(view.getByTestId('track-add-anyway'))).toBeGreaterThanOrEqual(44);
-    ask.mockRestore();
-  });
-
-  it('Add it anyway settles the card', async () => {
-    const ask = jest.spyOn(chatSession, 'askImpactQuestion').mockResolvedValue(undefined);
-    const { view } = await mount(['Rally Finland', 'WRC Results'], { hints });
-    await fireEvent.press(view.getByTestId('track-add-to-profile'));
-    await waitFor(() => expect(view.getByTestId('track-add-anyway')).toBeTruthy());
-    await fireEvent.press(view.getByTestId('track-add-anyway'));
-    await waitFor(() => expect(view.getByTestId('track-card-added')).toBeTruthy());
-    ask.mockRestore();
+    expect(view.queryByTestId('track-add-anyway')).toBeNull();
   });
 });
 

@@ -149,7 +149,8 @@ function emitMessage(
                   baseResult: asRecord(tc0.result) ?? {},
                   outcomes: readTrackOutcomes(result?.followed),
                   dismissed: result?.dismissed === true,
-                  superseded: false,
+                  // An earlier conversation's card is never answered.
+                  superseded: stale,
                   profileOffer: readProfileOffer(result?.profileOffer),
                   profileStep: result?.profileStep === 'asking' || result?.profileStep === 'added' ? result.profileStep : null,
                 },
