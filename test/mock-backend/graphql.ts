@@ -404,7 +404,7 @@ query<'allCountries'>('AllCountries', () => ({ allCountries: countries }));
 
 // ---- fact check ---------------------------------------------------------------------
 
-// The sourced documents (claim sources, publisher links) are what the client sends first.
+// The sourced documents (claim sources) are what the client sends first.
 query<'factCheck'>('GetFactCheckSourced', (c) => ({
     factCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
 }));
