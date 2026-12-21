@@ -4,7 +4,7 @@
 import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import type NotificationModel from '@/lib/database/models/Notification';
-import { RESTORE_ENDED_FACTS, restoreEndedFacts } from '@/lib/database/services/fact-expiry';
+import { FACTS_ENDED, RESTORE_ENDED_FACTS, restoreEndedFacts } from '@/lib/database/services/fact-expiry';
 import { deleteByTypes, markActioned, markRead } from '@/lib/database/services/notification-service';
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
@@ -39,13 +39,16 @@ export const NOT_KEPT_NOTICE_TYPES: ReadonlySet<string> = new Set(['feed_info', 
  * layout). `updateReady` is the row an Update ready sheet acts on; it stays set
  * while the sheet slides away. `notesAt` is the App updated row's time for the
  * What's new sheet; null when the notes came from the "Mera updated" toast.
- * What's new itself opens through ota-notice's `useOpenUpdateNotes`.
+ * What's new itself opens through ota-notice's `useOpenUpdateNotes`. `factsEnded` is the
+ * A fact ended row its Undo / Not now sheet acts on, kept the same way.
  */
 export const useNotificationSheet = create<{
     updateReady: NotificationModel | null;
     updateReadyOpen: boolean;
     notesAt: Date | null;
-}>(() => ({ updateReady: null, updateReadyOpen: false, notesAt: null }));
+    factsEnded: NotificationModel | null;
+    factsEndedOpen: boolean;
+}>(() => ({ updateReady: null, updateReadyOpen: false, notesAt: null, factsEnded: null, factsEndedOpen: false }));
 
 /** Safe JSON.parse to an object; null on failure or empty. */
 export function parseJson<T>(raw: string | null): T | null {
@@ -181,8 +184,9 @@ export async function runNotificationAction(n: NotificationModel, action: Notifi
  * (hygiene opens the inbox's suggestions, calibration the recalibration chat, a
  * finished fact check its article, an optimisation plan the plan); a row with
  * no action (a feedback question, What's new) opens as before. A row that holds
- * a CHOICE opens a sheet instead: Update ready offers Restart or Not now. Its
- * toast's Restart pill still restarts directly (runNotificationAction).
+ * a CHOICE opens a sheet instead: Update ready offers Restart or Not now, A fact
+ * ended offers Undo or Not now. Their toast pills still act directly
+ * (runNotificationAction).
  */
 export async function tapNotification(n: NotificationModel): Promise<void> {
     if (n.type === UPDATE_AVAILABLE) {
@@ -190,6 +194,14 @@ export async function tapNotification(n: NotificationModel): Promise<void> {
             logger.captureException(err, { tags: { component: 'notification-actions', method: 'markRead' } }),
         );
         useNotificationSheet.setState({ updateReady: n, updateReadyOpen: true });
+        return;
+    }
+    // Undo is a choice: a tap to read the row must not bring the facts back.
+    if (n.type === FACTS_ENDED) {
+        await markRead(n.id).catch((err: unknown) =>
+            logger.captureException(err, { tags: { component: 'notification-actions', method: 'markRead' } }),
+        );
+        useNotificationSheet.setState({ factsEnded: n, factsEndedOpen: true });
         return;
     }
     const action = shownActions(n)[0];
