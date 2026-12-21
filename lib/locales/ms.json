@@ -1293,7 +1293,10 @@
     "cardCancelled": "Baik, tiada yang berubah",
     "changeUndone": "Dibatalkan",
     "cardTapHint": "Ketik pilihan di atas.",
-    "factFollowedTitle": "Mengikuti sebagai cerita"
+    "factFollowedTitle": "Mengikuti sebagai cerita",
+    "modeTitle": "Mod",
+    "modeFast": "Pantas",
+    "modeThinking": "Berfikir"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Saya tidak mahu artikel seperti ini: \"{{title}}\". Bantu saya laraskan cadangan saya.",

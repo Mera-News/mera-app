@@ -858,7 +858,10 @@
     "cardCancelled": "Okay, nichts hat sich geändert",
     "changeUndone": "Rückgängig gemacht",
     "cardTapHint": "Tippe oben auf eine Option.",
-    "factFollowedTitle": "Wird als Thema verfolgt"
+    "factFollowedTitle": "Wird als Thema verfolgt",
+    "modeTitle": "Modus",
+    "modeFast": "Schnell",
+    "modeThinking": "Nachdenken"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ich möchte keine Artikel wie diesen: \"{{title}}\". Hilf mir, meine Vorschläge anzupassen.",

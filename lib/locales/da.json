@@ -1331,7 +1331,10 @@
     "cardCancelled": "Okay, intet blev ændret",
     "changeUndone": "Fortrudt",
     "cardTapHint": "Tryk på en mulighed ovenfor.",
-    "factFollowedTitle": "Følger som en historie"
+    "factFollowedTitle": "Følger som en historie",
+    "modeTitle": "Tilstand",
+    "modeFast": "Hurtig",
+    "modeThinking": "Tænkende"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Jeg vil ikke have artikler som denne: \"{{title}}\". Hjælp mig med at justere mine forslag.",

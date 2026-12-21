@@ -1,0 +1,422 @@
+{
+  "af": {
+    "floatingChat": {
+      "modeTitle": "Modus",
+      "modeFast": "Vinnig",
+      "modeThinking": "Dink"
+    }
+  },
+  "ar": {
+    "floatingChat": {
+      "modeTitle": "الوضع",
+      "modeFast": "سريع",
+      "modeThinking": "تفكير"
+    }
+  },
+  "be": {
+    "floatingChat": {
+      "modeTitle": "Рэжым",
+      "modeFast": "Хуткі",
+      "modeThinking": "Разважанне"
+    }
+  },
+  "bg": {
+    "floatingChat": {
+      "modeTitle": "Режим",
+      "modeFast": "Бърз",
+      "modeThinking": "Размисъл"
+    }
+  },
+  "bn": {
+    "floatingChat": {
+      "modeTitle": "মোড",
+      "modeFast": "দ্রুত",
+      "modeThinking": "চিন্তা করে"
+    }
+  },
+  "ca": {
+    "floatingChat": {
+      "modeTitle": "Mode",
+      "modeFast": "Ràpid",
+      "modeThinking": "Raonament"
+    }
+  },
+  "cs": {
+    "floatingChat": {
+      "modeTitle": "Režim",
+      "modeFast": "Rychlý",
+      "modeThinking": "Přemýšlení"
+    }
+  },
+  "cy": {
+    "floatingChat": {
+      "modeTitle": "Modd",
+      "modeFast": "Cyflym",
+      "modeThinking": "Meddwl"
+    }
+  },
+  "da": {
+    "floatingChat": {
+      "modeTitle": "Tilstand",
+      "modeFast": "Hurtig",
+      "modeThinking": "Tænkende"
+    }
+  },
+  "de": {
+    "floatingChat": {
+      "modeTitle": "Modus",
+      "modeFast": "Schnell",
+      "modeThinking": "Nachdenken"
+    }
+  },
+  "el": {
+    "floatingChat": {
+      "modeTitle": "Λειτουργία",
+      "modeFast": "Γρήγορη",
+      "modeThinking": "Σκέψη"
+    }
+  },
+  "en": {
+    "floatingChat": {
+      "modeTitle": "Mode",
+      "modeFast": "Fast",
+      "modeThinking": "Thinking"
+    }
+  },
+  "eo": {
+    "floatingChat": {
+      "modeTitle": "Reĝimo",
+      "modeFast": "Rapida",
+      "modeThinking": "Pensado"
+    }
+  },
+  "es": {
+    "floatingChat": {
+      "modeTitle": "Modo",
+      "modeFast": "Rápido",
+      "modeThinking": "Pensando"
+    }
+  },
+  "et": {
+    "floatingChat": {
+      "modeTitle": "Režiim",
+      "modeFast": "Kiire",
+      "modeThinking": "Mõtlemine"
+    }
+  },
+  "fa": {
+    "floatingChat": {
+      "modeTitle": "حالت",
+      "modeFast": "سریع",
+      "modeThinking": "تفکر"
+    }
+  },
+  "fi": {
+    "floatingChat": {
+      "modeTitle": "Tila",
+      "modeFast": "Nopea",
+      "modeThinking": "Pohdinta"
+    }
+  },
+  "fr": {
+    "floatingChat": {
+      "modeTitle": "Mode",
+      "modeFast": "Rapide",
+      "modeThinking": "Réflexion"
+    }
+  },
+  "ga": {
+    "floatingChat": {
+      "modeTitle": "Modh",
+      "modeFast": "Tapa",
+      "modeThinking": "Machnamh"
+    }
+  },
+  "gl": {
+    "floatingChat": {
+      "modeTitle": "Modo",
+      "modeFast": "Rápido",
+      "modeThinking": "Pensando"
+    }
+  },
+  "gu": {
+    "floatingChat": {
+      "modeTitle": "મોડ",
+      "modeFast": "ઝડપી",
+      "modeThinking": "વિચારવું"
+    }
+  },
+  "he": {
+    "floatingChat": {
+      "modeTitle": "מצב",
+      "modeFast": "מהיר",
+      "modeThinking": "חשיבה"
+    }
+  },
+  "hi": {
+    "floatingChat": {
+      "modeTitle": "मोड",
+      "modeFast": "तेज़",
+      "modeThinking": "सोच-विचार"
+    }
+  },
+  "hr": {
+    "floatingChat": {
+      "modeTitle": "Način rada",
+      "modeFast": "Brzo",
+      "modeThinking": "Razmišljanje"
+    }
+  },
+  "ht": {
+    "floatingChat": {
+      "modeTitle": "Mòd",
+      "modeFast": "Rapid",
+      "modeThinking": "Reflechi"
+    }
+  },
+  "hu": {
+    "floatingChat": {
+      "modeTitle": "Mód",
+      "modeFast": "Gyors",
+      "modeThinking": "Gondolkodás"
+    }
+  },
+  "id": {
+    "floatingChat": {
+      "modeTitle": "Mode",
+      "modeFast": "Cepat",
+      "modeThinking": "Berpikir"
+    }
+  },
+  "is": {
+    "floatingChat": {
+      "modeTitle": "Ham",
+      "modeFast": "Hratt",
+      "modeThinking": "Íhugun"
+    }
+  },
+  "it": {
+    "floatingChat": {
+      "modeTitle": "Modalità",
+      "modeFast": "Veloce",
+      "modeThinking": "Ragionamento"
+    }
+  },
+  "ja": {
+    "floatingChat": {
+      "modeTitle": "モード",
+      "modeFast": "高速",
+      "modeThinking": "思考"
+    }
+  },
+  "ka": {
+    "floatingChat": {
+      "modeTitle": "რეჟიმი",
+      "modeFast": "სწრაფი",
+      "modeThinking": "ფიქრი"
+    }
+  },
+  "kn": {
+    "floatingChat": {
+      "modeTitle": "ಮೋಡ್",
+      "modeFast": "ವೇಗ",
+      "modeThinking": "ಯೋಚನೆ"
+    }
+  },
+  "ko": {
+    "floatingChat": {
+      "modeTitle": "모드",
+      "modeFast": "빠른 응답",
+      "modeThinking": "깊은 생각"
+    }
+  },
+  "lt": {
+    "floatingChat": {
+      "modeTitle": "Režimas",
+      "modeFast": "Greitas",
+      "modeThinking": "Mąstymas"
+    }
+  },
+  "lv": {
+    "floatingChat": {
+      "modeTitle": "Režīms",
+      "modeFast": "Ātrs",
+      "modeThinking": "Domāšana"
+    }
+  },
+  "mk": {
+    "floatingChat": {
+      "modeTitle": "Режим",
+      "modeFast": "Брз",
+      "modeThinking": "Размислување"
+    }
+  },
+  "mr": {
+    "floatingChat": {
+      "modeTitle": "मोड",
+      "modeFast": "जलद",
+      "modeThinking": "विचार"
+    }
+  },
+  "ms": {
+    "floatingChat": {
+      "modeTitle": "Mod",
+      "modeFast": "Pantas",
+      "modeThinking": "Berfikir"
+    }
+  },
+  "mt": {
+    "floatingChat": {
+      "modeTitle": "Mod",
+      "modeFast": "Malajr",
+      "modeThinking": "Ħsieb"
+    }
+  },
+  "nl": {
+    "floatingChat": {
+      "modeTitle": "Modus",
+      "modeFast": "Snel",
+      "modeThinking": "Denken"
+    }
+  },
+  "no": {
+    "floatingChat": {
+      "modeTitle": "Modus",
+      "modeFast": "Hurtig",
+      "modeThinking": "Tenker"
+    }
+  },
+  "pl": {
+    "floatingChat": {
+      "modeTitle": "Tryb",
+      "modeFast": "Szybki",
+      "modeThinking": "Myślący"
+    }
+  },
+  "pt-BR": {
+    "floatingChat": {
+      "modeTitle": "Modo",
+      "modeFast": "Rápido",
+      "modeThinking": "Pensando"
+    }
+  },
+  "ro": {
+    "floatingChat": {
+      "modeTitle": "Mod",
+      "modeFast": "Rapid",
+      "modeThinking": "Gândire"
+    }
+  },
+  "ru": {
+    "floatingChat": {
+      "modeTitle": "Режим",
+      "modeFast": "Быстрый",
+      "modeThinking": "Думать"
+    }
+  },
+  "sk": {
+    "floatingChat": {
+      "modeTitle": "Režim",
+      "modeFast": "Rýchly",
+      "modeThinking": "Premýšľanie"
+    }
+  },
+  "sl": {
+    "floatingChat": {
+      "modeTitle": "Način",
+      "modeFast": "Hitro",
+      "modeThinking": "Razmišljanje"
+    }
+  },
+  "sq": {
+    "floatingChat": {
+      "modeTitle": "Mënyra",
+      "modeFast": "E shpejtë",
+      "modeThinking": "Duke menduar"
+    }
+  },
+  "sv": {
+    "floatingChat": {
+      "modeTitle": "Läge",
+      "modeFast": "Snabb",
+      "modeThinking": "Tänker"
+    }
+  },
+  "sw": {
+    "floatingChat": {
+      "modeTitle": "Hali",
+      "modeFast": "Haraka",
+      "modeThinking": "Kufikiri"
+    }
+  },
+  "ta": {
+    "floatingChat": {
+      "modeTitle": "பயன்முறை",
+      "modeFast": "வேகம்",
+      "modeThinking": "சிந்தனை"
+    }
+  },
+  "te": {
+    "floatingChat": {
+      "modeTitle": "మోడ్",
+      "modeFast": "వేగం",
+      "modeThinking": "ఆలోచన"
+    }
+  },
+  "th": {
+    "floatingChat": {
+      "modeTitle": "โหมด",
+      "modeFast": "เร็ว",
+      "modeThinking": "คิดลึก"
+    }
+  },
+  "tl": {
+    "floatingChat": {
+      "modeTitle": "Mode",
+      "modeFast": "Mabilis",
+      "modeThinking": "Nag-iisip"
+    }
+  },
+  "tr": {
+    "floatingChat": {
+      "modeTitle": "Mod",
+      "modeFast": "Hızlı",
+      "modeThinking": "Düşünme"
+    }
+  },
+  "uk": {
+    "floatingChat": {
+      "modeTitle": "Режим",
+      "modeFast": "Швидкий",
+      "modeThinking": "Роздуми"
+    }
+  },
+  "ur": {
+    "floatingChat": {
+      "modeTitle": "موڈ",
+      "modeFast": "تیز",
+      "modeThinking": "سوچ بچار"
+    }
+  },
+  "vi": {
+    "floatingChat": {
+      "modeTitle": "Chế độ",
+      "modeFast": "Nhanh",
+      "modeThinking": "Suy nghĩ"
+    }
+  },
+  "zh-CN": {
+    "floatingChat": {
+      "modeTitle": "模式",
+      "modeFast": "快速",
+      "modeThinking": "深度思考"
+    }
+  },
+  "zh-TW": {
+    "floatingChat": {
+      "modeTitle": "模式",
+      "modeFast": "快速",
+      "modeThinking": "思考"
+    }
+  }
+}

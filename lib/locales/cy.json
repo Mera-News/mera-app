@@ -1483,7 +1483,10 @@
     "cardCancelled": "Iawn, does dim wedi newid",
     "changeUndone": "Wedi'i ddadwneud",
     "cardTapHint": "Tapiwch opsiwn uchod.",
-    "factFollowedTitle": "Yn dilyn fel stori"
+    "factFollowedTitle": "Yn dilyn fel stori",
+    "modeTitle": "Modd",
+    "modeFast": "Cyflym",
+    "modeThinking": "Meddwl"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Dydw i ddim eisiau erthyglau fel hyn: \"{{title}}\". Helpwch fi i addasu fy awgrymiadau.",

@@ -1331,7 +1331,10 @@
     "cardCancelled": "Εντάξει, τίποτα δεν άλλαξε",
     "changeUndone": "Αναιρέθηκε",
     "cardTapHint": "Πάτα μία επιλογή από πάνω.",
-    "factFollowedTitle": "Παρακολούθηση ως ιστορία"
+    "factFollowedTitle": "Παρακολούθηση ως ιστορία",
+    "modeTitle": "Λειτουργία",
+    "modeFast": "Γρήγορη",
+    "modeThinking": "Σκέψη"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Δεν θέλω άρθρα σαν αυτό: \"{{title}}\". Βοήθησέ με να προσαρμόσω τις προτάσεις μου.",

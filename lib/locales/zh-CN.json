@@ -839,7 +839,10 @@
     "cardCancelled": "好的，没有任何更改",
     "changeUndone": "已撤销",
     "cardTapHint": "点选上方的选项。",
-    "factFollowedTitle": "正在以故事形式关注"
+    "factFollowedTitle": "正在以故事形式关注",
+    "modeTitle": "模式",
+    "modeFast": "快速",
+    "modeThinking": "深度思考"
   },
   "articleFeedback": {
     "thumbsDownMessage": "我不想要这样的文章:「{{title}}」。请帮我调整我的推荐。",

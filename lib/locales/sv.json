@@ -1331,7 +1331,10 @@
     "cardCancelled": "Okej, inget ändrades",
     "changeUndone": "Ångrad",
     "cardTapHint": "Tryck på ett alternativ ovan.",
-    "factFollowedTitle": "Följer som en berättelse"
+    "factFollowedTitle": "Följer som en berättelse",
+    "modeTitle": "Läge",
+    "modeFast": "Snabb",
+    "modeThinking": "Tänker"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Jag vill inte ha artiklar som den här: \"{{title}}\". Hjälp mig att justera mina förslag.",

@@ -918,7 +918,10 @@
     "cardCancelled": "Хорошо, ничего не изменилось",
     "changeUndone": "Отменено",
     "cardTapHint": "Выберите вариант выше.",
-    "factFollowedTitle": "Слежу как за историей"
+    "factFollowedTitle": "Слежу как за историей",
+    "modeTitle": "Режим",
+    "modeFast": "Быстрый",
+    "modeThinking": "Думать"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не хочу видеть такие статьи: «{{title}}». Помогите мне скорректировать мои предложения.",

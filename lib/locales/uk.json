@@ -918,7 +918,10 @@
     "cardCancelled": "Добре, нічого не змінено",
     "changeUndone": "Скасовано",
     "cardTapHint": "Виберіть варіант вище.",
-    "factFollowedTitle": "Стеження за історією"
+    "factFollowedTitle": "Стеження за історією",
+    "modeTitle": "Режим",
+    "modeFast": "Швидкий",
+    "modeThinking": "Роздуми"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не хочу таких статей: «{{title}}». Допоможіть мені скоригувати мої пропозиції.",

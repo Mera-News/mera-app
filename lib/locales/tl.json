@@ -1331,7 +1331,10 @@
     "cardCancelled": "Sige, walang nagbago",
     "changeUndone": "Binawi",
     "cardTapHint": "Tapikin ang isang opsyon sa itaas.",
-    "factFollowedTitle": "Sinusundan bilang kwento"
+    "factFollowedTitle": "Sinusundan bilang kwento",
+    "modeTitle": "Mode",
+    "modeFast": "Mabilis",
+    "modeThinking": "Nag-iisip"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ayoko ng mga artikulong ganito: \"{{title}}\". Tulungan mo akong ayusin ang mga mungkahi ko.",

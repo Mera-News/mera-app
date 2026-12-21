@@ -918,7 +918,10 @@
     "cardCancelled": "Dobrze, nic się nie zmieniło",
     "changeUndone": "Cofnięto",
     "cardTapHint": "Wybierz opcję powyżej.",
-    "factFollowedTitle": "Śledzenie jako wątek"
+    "factFollowedTitle": "Śledzenie jako wątek",
+    "modeTitle": "Tryb",
+    "modeFast": "Szybki",
+    "modeThinking": "Myślący"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nie chcę artykułów takich jak ten: \"{{title}}\". Pomóż mi dostosować moje sugestie.",

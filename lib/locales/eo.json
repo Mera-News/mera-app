@@ -1331,7 +1331,10 @@
     "cardCancelled": "Bone, nenio ŝanĝiĝis",
     "changeUndone": "Malfarita",
     "cardTapHint": "Tuŝu opcion supre.",
-    "factFollowedTitle": "Sekvante kiel historion"
+    "factFollowedTitle": "Sekvante kiel historion",
+    "modeTitle": "Reĝimo",
+    "modeFast": "Rapida",
+    "modeThinking": "Pensado"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Mi ne volas artikolojn kiel ĉi tiun: \"{{title}}\". Helpu min agordi miajn proponojn.",

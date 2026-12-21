@@ -1331,7 +1331,10 @@
     "cardCancelled": "باشه، چیزی تغییر نکرد",
     "changeUndone": "برگشت داده شد",
     "cardTapHint": "یکی از گزینه‌های بالا را بزنید.",
-    "factFollowedTitle": "در حال دنبال کردن به‌عنوان داستان"
+    "factFollowedTitle": "در حال دنبال کردن به‌عنوان داستان",
+    "modeTitle": "حالت",
+    "modeFast": "سریع",
+    "modeThinking": "تفکر"
   },
   "articleFeedback": {
     "thumbsDownMessage": "این نوع مقاله‌ها را نمی‌خواهم: \"{{title}}\". کمکم کنید پیشنهادهایم را تنظیم کنم.",

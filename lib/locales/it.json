@@ -862,7 +862,10 @@
     "cardCancelled": "Va bene, non è cambiato nulla",
     "changeUndone": "Annullato",
     "cardTapHint": "Tocca un'opzione qui sopra.",
-    "factFollowedTitle": "Segui come storia"
+    "factFollowedTitle": "Segui come storia",
+    "modeTitle": "Modalità",
+    "modeFast": "Veloce",
+    "modeThinking": "Ragionamento"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Non voglio articoli come questo: \"{{title}}\". Aiutami a modificare i miei suggerimenti.",

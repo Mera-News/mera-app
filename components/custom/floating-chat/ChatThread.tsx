@@ -3,6 +3,7 @@
 // prompt input. Everything comes in via props (ChatThreadProps) — no data
 // fetching, no stores.
 
+import { ChatModeChip } from './ChatModeChip';
 import { StreamingBubble, StreamingReplyContext } from '@/components/custom/chat/ReplyHandover';
 import WaitBubble from '@/components/custom/chat/WaitBubble';
 import { Text } from '@/components/ui/text';
@@ -596,6 +597,8 @@ const ChatThread: React.FC<ChatThreadProps> = ({
           </Text>
         </Animated.View>
       ) : null}
+
+      <ChatModeChip />
 
       <View style={composerTrailing ? styles.composerRow : undefined}>
         <View style={composerTrailing ? styles.composerFill : undefined}>

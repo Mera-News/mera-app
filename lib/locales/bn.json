@@ -1331,7 +1331,10 @@
     "cardCancelled": "ঠিক আছে, কিছু বদলানো হয়নি",
     "changeUndone": "ফিরিয়ে নেওয়া হয়েছে",
     "cardTapHint": "উপরের একটি বিকল্পে ট্যাপ করুন।",
-    "factFollowedTitle": "গল্প হিসেবে অনুসরণ করা হচ্ছে"
+    "factFollowedTitle": "গল্প হিসেবে অনুসরণ করা হচ্ছে",
+    "modeTitle": "মোড",
+    "modeFast": "দ্রুত",
+    "modeThinking": "চিন্তা করে"
   },
   "articleFeedback": {
     "thumbsDownMessage": "আমি এই ধরনের খবর চাই না: \"{{title}}\"। আমার পরামর্শ বদলাতে সাহায্য করুন।",

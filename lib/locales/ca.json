@@ -1369,7 +1369,10 @@
     "cardCancelled": "D'acord, no s'ha canviat res",
     "changeUndone": "Desfet",
     "cardTapHint": "Toca una opció de dalt.",
-    "factFollowedTitle": "Seguint com a història"
+    "factFollowedTitle": "Seguint com a història",
+    "modeTitle": "Mode",
+    "modeFast": "Ràpid",
+    "modeThinking": "Raonament"
   },
   "articleFeedback": {
     "thumbsDownMessage": "No vull articles com aquest: \"{{title}}\". Ajuda'm a ajustar els meus suggeriments.",

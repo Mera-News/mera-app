@@ -1331,7 +1331,10 @@
     "cardCancelled": "Në rregull, asgjë nuk u ndryshua",
     "changeUndone": "U zhbë",
     "cardTapHint": "Prek një opsion më sipër.",
-    "factFollowedTitle": "Duke ndjekur si histori"
+    "factFollowedTitle": "Duke ndjekur si histori",
+    "modeTitle": "Mënyra",
+    "modeFast": "E shpejtë",
+    "modeThinking": "Duke menduar"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nuk dua artikuj si ky: \"{{title}}\". Më ndihmo të rregulloj sugjerimet e mia.",

@@ -951,7 +951,10 @@
     "cardCancelled": "حسنًا، لم يتغير شيء",
     "changeUndone": "تم التراجع",
     "cardTapHint": "اختر خيارًا من الأعلى.",
-    "factFollowedTitle": "متابعة كقصة"
+    "factFollowedTitle": "متابعة كقصة",
+    "modeTitle": "الوضع",
+    "modeFast": "سريع",
+    "modeThinking": "تفكير"
   },
   "articleFeedback": {
     "thumbsDownMessage": "لا أريد مقالات مثل هذه: \"{{title}}\". ساعدني في تعديل اقتراحاتي.",

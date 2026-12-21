@@ -1369,7 +1369,10 @@
     "cardCancelled": "U redu, ništa nije promijenjeno",
     "changeUndone": "Poništeno",
     "cardTapHint": "Dodirni jednu od opcija iznad.",
-    "factFollowedTitle": "Praćenje kao priče"
+    "factFollowedTitle": "Praćenje kao priče",
+    "modeTitle": "Način rada",
+    "modeFast": "Brzo",
+    "modeThinking": "Razmišljanje"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ne želim ovakve članke: \"{{title}}\". Pomozi mi prilagoditi prijedloge.",

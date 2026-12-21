@@ -866,7 +866,10 @@
     "cardCancelled": "D'accord, rien n'a changé",
     "changeUndone": "Annulé",
     "cardTapHint": "Appuyez sur une option ci-dessus.",
-    "factFollowedTitle": "Suivi comme un sujet"
+    "factFollowedTitle": "Suivi comme un sujet",
+    "modeTitle": "Mode",
+    "modeFast": "Rapide",
+    "modeThinking": "Réflexion"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Je ne veux pas d'articles comme celui-ci : \"{{title}}\". Aidez-moi à ajuster mes suggestions.",

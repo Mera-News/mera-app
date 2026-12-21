@@ -1369,7 +1369,10 @@
     "cardCancelled": "Labi, nekas nemainījās",
     "changeUndone": "Atsaukts",
     "cardTapHint": "Pieskaries kādai opcijai augstāk.",
-    "factFollowedTitle": "Seko kā stāstam"
+    "factFollowedTitle": "Seko kā stāstam",
+    "modeTitle": "Režīms",
+    "modeFast": "Ātrs",
+    "modeThinking": "Domāšana"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Es negribu tādus rakstus kā šo: \"{{title}}\". Palīdzi pielāgot manus ieteikumus.",

@@ -858,7 +858,10 @@
     "cardCancelled": "Tamam, hiçbir şey değişmedi",
     "changeUndone": "Geri alındı",
     "cardTapHint": "Yukarıdan bir seçeneğe dokun.",
-    "factFollowedTitle": "Bir haber olarak takip ediliyor"
+    "factFollowedTitle": "Bir haber olarak takip ediliyor",
+    "modeTitle": "Mod",
+    "modeFast": "Hızlı",
+    "modeThinking": "Düşünme"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Bunun gibi makaleler istemiyorum: \"{{title}}\". Önerilerimi ayarlamama yardım et.",

@@ -858,7 +858,10 @@
     "cardCancelled": "ठीक है, कुछ नहीं बदला",
     "changeUndone": "पूर्ववत किया गया",
     "cardTapHint": "ऊपर कोई विकल्प चुनें।",
-    "factFollowedTitle": "कहानी के रूप में फ़ॉलो किया जा रहा है"
+    "factFollowedTitle": "कहानी के रूप में फ़ॉलो किया जा रहा है",
+    "modeTitle": "मोड",
+    "modeFast": "तेज़",
+    "modeThinking": "सोच-विचार"
   },
   "articleFeedback": {
     "thumbsDownMessage": "मुझे इस तरह के लेख नहीं चाहिए: \"{{title}}\"। मेरे सुझावों को समायोजित करने में मदद करें।",
