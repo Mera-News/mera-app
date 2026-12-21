@@ -657,7 +657,8 @@
     "regenerateDone": "Valgmuligheder opdateret fra nettet",
     "trendingNow": "Trender nu",
     "followStoryA11y": "Følg {{story}}",
-    "followAnotherAngle": "Følg en anden vinkel"
+    "followAnotherAngle": "Følg en anden vinkel",
+    "addAsFactInstead": "Tilføj i stedet som et faktum"
   },
   "notificationCenter": {
     "empty": "Du er helt ajour",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Tryk på en mulighed ovenfor, eller skriv ja",
     "cardCancelled": "Okay, intet blev ændret",
     "changeUndone": "Fortrudt",
-    "cardTapHint": "Tryk på en mulighed ovenfor."
+    "cardTapHint": "Tryk på en mulighed ovenfor.",
+    "factFollowedTitle": "Følger som en historie"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Jeg vil ikke have artikler som denne: \"{{title}}\". Hjælp mig med at justere mine forslag.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "Opdater alle",
     "keepAll": "Behold alle",
     "replaceAllA11y": "Opdater med alle {{count}} forslag",
-    "keepAllA11y": "Behold dine fakta og tilføj alle {{count}} forslag"
+    "keepAllA11y": "Behold dine fakta og tilføj alle {{count}} forslag",
+    "followInstead": "Følg i stedet som en historie"
   },
   "conflict": {
     "title": "Mulig konflikt",

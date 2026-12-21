@@ -831,7 +831,8 @@
     "cardWaitingHint": "點選上方選項，或輸入「是」",
     "cardCancelled": "好的，沒有任何變更",
     "changeUndone": "已復原",
-    "cardTapHint": "點選上方選項。"
+    "cardTapHint": "點選上方選項。",
+    "factFollowedTitle": "正在追蹤為故事"
   },
   "articleFeedback": {
     "thumbsDownMessage": "我不想要這樣的文章:「{{title}}」。請幫我調整我的建議。",
@@ -1172,7 +1173,8 @@
     "regenerateDone": "已根據網路搜尋更新選項",
     "trendingNow": "目前熱門",
     "followStoryA11y": "追蹤{{story}}",
-    "followAnotherAngle": "追蹤另一個角度"
+    "followAnotherAngle": "追蹤另一個角度",
+    "addAsFactInstead": "改為新增為事實"
   },
   "notificationCenter": {
     "empty": "你已經看完所有內容",
@@ -2585,7 +2587,8 @@
     "replaceAll": "全部更新",
     "keepAll": "全部保留",
     "replaceAllA11y": "使用全部 {{count}} 則建議更新",
-    "keepAllA11y": "保留你的資訊並新增全部 {{count}} 則建議"
+    "keepAllA11y": "保留你的資訊並新增全部 {{count}} 則建議",
+    "followInstead": "改為追蹤為故事"
   },
   "subscriptions": {
     "searchTooShort": "請至少輸入 2 個字元",

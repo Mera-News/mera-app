@@ -848,7 +848,8 @@
     "cardWaitingHint": "ऊपर कोई विकल्प चुनें, या हाँ लिखें",
     "cardCancelled": "ठीक है, कुछ नहीं बदला",
     "changeUndone": "पूर्ववत किया गया",
-    "cardTapHint": "ऊपर कोई विकल्प चुनें।"
+    "cardTapHint": "ऊपर कोई विकल्प चुनें।",
+    "factFollowedTitle": "कहानी के रूप में फ़ॉलो किया जा रहा है"
   },
   "articleFeedback": {
     "thumbsDownMessage": "मुझे इस तरह के लेख नहीं चाहिए: \"{{title}}\"। मेरे सुझावों को समायोजित करने में मदद करें।",
@@ -1192,7 +1193,8 @@
     "regenerateDone": "विकल्प वेब से अपडेट किए गए",
     "trendingNow": "अभी ट्रेंड में",
     "followStoryA11y": "{{story}} को फ़ॉलो करें",
-    "followAnotherAngle": "किसी और पहलू को फ़ॉलो करें"
+    "followAnotherAngle": "किसी और पहलू को फ़ॉलो करें",
+    "addAsFactInstead": "इसके बजाय तथ्य के रूप में जोड़ें"
   },
   "notificationCenter": {
     "empty": "आप अपडेट हैं",
@@ -2611,7 +2613,8 @@
     "replaceAll": "सभी अपडेट करें",
     "keepAll": "सभी रखें",
     "replaceAllA11y": "सभी {{count}} सुझावों के साथ अपडेट करें",
-    "keepAllA11y": "अपने तथ्य रखें और सभी {{count}} सुझाव जोड़ें"
+    "keepAllA11y": "अपने तथ्य रखें और सभी {{count}} सुझाव जोड़ें",
+    "followInstead": "इसके बजाय कहानी के रूप में फ़ॉलो करें"
   },
   "subscriptions": {
     "searchTooShort": "कम से कम 2 अक्षर लिखें",

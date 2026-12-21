@@ -657,7 +657,8 @@
     "regenerateDone": "Na-update ang mga opsyon mula sa web",
     "trendingNow": "Trending ngayon",
     "followStoryA11y": "Sundan ang {{story}}",
-    "followAnotherAngle": "Sundan ang ibang anggulo"
+    "followAnotherAngle": "Sundan ang ibang anggulo",
+    "addAsFactInstead": "Idagdag na lang bilang katotohanan"
   },
   "notificationCenter": {
     "empty": "Wala ka nang kailangang tingnan",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Tapikin ang isang opsyon sa itaas, o mag-type ng oo",
     "cardCancelled": "Sige, walang nagbago",
     "changeUndone": "Binawi",
-    "cardTapHint": "Tapikin ang isang opsyon sa itaas."
+    "cardTapHint": "Tapikin ang isang opsyon sa itaas.",
+    "factFollowedTitle": "Sinusundan bilang kwento"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ayoko ng mga artikulong ganito: \"{{title}}\". Tulungan mo akong ayusin ang mga mungkahi ko.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "I-update lahat",
     "keepAll": "Panatilihin lahat",
     "replaceAllA11y": "I-update gamit ang lahat ng {{count}} na mungkahi",
-    "keepAllA11y": "Panatilihin ang mga fact mo at idagdag ang lahat ng {{count}} mungkahi"
+    "keepAllA11y": "Panatilihin ang mga fact mo at idagdag ang lahat ng {{count}} mungkahi",
+    "followInstead": "Sundan na lang bilang kwento"
   },
   "conflict": {
     "title": "Posibleng salungatan",

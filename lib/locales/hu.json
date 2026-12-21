@@ -657,7 +657,8 @@
     "regenerateDone": "A lehetőségek frissültek a webről",
     "trendingNow": "Most felkapott",
     "followStoryA11y": "Követés: {{story}}",
-    "followAnotherAngle": "Kövess egy másik szempontot"
+    "followAnotherAngle": "Kövess egy másik szempontot",
+    "addAsFactInstead": "Inkább hozzáadás tényként"
   },
   "notificationCenter": {
     "empty": "Mindent elolvastál",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Koppints egy fenti lehetőségre, vagy írd be, hogy igen",
     "cardCancelled": "Rendben, semmi nem változott",
     "changeUndone": "Visszavonva",
-    "cardTapHint": "Koppints egy fenti lehetőségre."
+    "cardTapHint": "Koppints egy fenti lehetőségre.",
+    "factFollowedTitle": "Követés történetként"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nem szeretnék ilyen cikkeket: \"{{title}}\". Segíts finomítani a javaslataimat.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "Összes frissítése",
     "keepAll": "Mindet megtartom",
     "replaceAllA11y": "Frissítés mind a {{count}} javaslattal",
-    "keepAllA11y": "Tartsd meg a tényeidet, és add hozzá mind a {{count}} javaslatot"
+    "keepAllA11y": "Tartsd meg a tényeidet, és add hozzá mind a {{count}} javaslatot",
+    "followInstead": "Inkább követés történetként"
   },
   "conflict": {
     "title": "Lehetséges ütközés",

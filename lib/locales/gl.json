@@ -689,7 +689,8 @@
     "regenerateDone": "Opcións actualizadas desde a web",
     "trendingNow": "En tendencia agora",
     "followStoryA11y": "Seguir {{story}}",
-    "followAnotherAngle": "Segue outro enfoque"
+    "followAnotherAngle": "Segue outro enfoque",
+    "addAsFactInstead": "Engade como feito"
   },
   "notificationCenter": {
     "empty": "Xa está todo al día",
@@ -1331,7 +1332,8 @@
     "cardWaitingHint": "Toca unha opción de arriba ou escribe si",
     "cardCancelled": "Vale, non cambiou nada",
     "changeUndone": "Desfeito",
-    "cardTapHint": "Toca unha opción de arriba."
+    "cardTapHint": "Toca unha opción de arriba.",
+    "factFollowedTitle": "Seguindo como historia"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Non quero artigos coma este: \"{{title}}\". Axúdame a axustar as miñas suxestións.",
@@ -1690,7 +1692,8 @@
     "replaceAll": "Actualizar todos",
     "keepAll": "Manter todo",
     "replaceAllA11y": "Actualizar con todas as {{count}} suxestións",
-    "keepAllA11y": "Manter os teus feitos e engadir as {{count}} suxestións"
+    "keepAllA11y": "Manter os teus feitos e engadir as {{count}} suxestións",
+    "followInstead": "Segue como historia"
   },
   "conflict": {
     "title": "Posible conflito",

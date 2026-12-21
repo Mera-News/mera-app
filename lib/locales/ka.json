@@ -657,7 +657,8 @@
     "regenerateDone": "ვარიანტები ვებიდან განახლდა",
     "trendingNow": "ახლა პოპულარულია",
     "followStoryA11y": "მიჰყევით: {{story}}",
-    "followAnotherAngle": "ნახე სხვა კუთხითაც"
+    "followAnotherAngle": "ნახე სხვა კუთხითაც",
+    "addAsFactInstead": "სანაცვლოდ ფაქტად დამატება"
   },
   "notificationCenter": {
     "empty": "ყველაფერი წაკითხულია",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "დააჭირეთ ზემოთ ერთ-ერთ ვარიანტს ან ჩაწერეთ კი",
     "cardCancelled": "კარგი, არაფერი შეცვლილა",
     "changeUndone": "გაუქმდა",
-    "cardTapHint": "დააჭირეთ ზემოთ ერთ-ერთ ვარიანტს."
+    "cardTapHint": "დააჭირეთ ზემოთ ერთ-ერთ ვარიანტს.",
+    "factFollowedTitle": "ისტორიის თვალყურის დევნება"
   },
   "articleFeedback": {
     "thumbsDownMessage": "ასეთი სტატიები არ მინდა: \"{{title}}\". დამეხმარეთ ჩემი შემოთავაზებების მორგებაში.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "ყველას განახლება",
     "keepAll": "ყველას დატოვება",
     "replaceAllA11y": "განახლება ყველა {{count}} შემოთავაზებით",
-    "keepAllA11y": "დატოვე შენი ფაქტები და დაამატე ყველა {{count}} შემოთავაზება"
+    "keepAllA11y": "დატოვე შენი ფაქტები და დაამატე ყველა {{count}} შემოთავაზება",
+    "followInstead": "სანაცვლოდ ამის თქმა ისტორიად"
   },
   "conflict": {
     "title": "შესაძლო კონფლიქტი",

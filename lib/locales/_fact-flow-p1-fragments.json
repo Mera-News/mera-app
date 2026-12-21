@@ -1,0 +1,662 @@
+{
+  "af": {
+    "factChoice": {
+      "followInstead": "Volg eerder as 'n storie"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Voeg eerder as 'n feit by"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Volg as 'n storie"
+    }
+  },
+  "ar": {
+    "factChoice": {
+      "followInstead": "تابعه كقصة بدلاً من ذلك"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "أضفه كحقيقة بدلاً من ذلك"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "متابعة كقصة"
+    }
+  },
+  "be": {
+    "factChoice": {
+      "followInstead": "Натуральна падпісацца на гэта як на гісторыю"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Натуральна дадаць гэта як факт"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Падпіска на гісторыю"
+    }
+  },
+  "bg": {
+    "factChoice": {
+      "followInstead": "Следвай като история вместо това"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Добави като факт вместо това"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Следиш като история"
+    }
+  },
+  "bn": {
+    "factChoice": {
+      "followInstead": "বদলে গল্প হিসেবে অনুসরণ করুন"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "বদলে তথ্য হিসেবে যোগ করুন"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "গল্প হিসেবে অনুসরণ করা হচ্ছে"
+    }
+  },
+  "ca": {
+    "factChoice": {
+      "followInstead": "Segueix-ho com a història"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Afegeix-ho com a fet"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Seguint com a història"
+    }
+  },
+  "cs": {
+    "factChoice": {
+      "followInstead": "Sledovat místo toho jako příběh"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Přidat místo toho jako fakt"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Sledování jako příběh"
+    }
+  },
+  "cy": {
+    "factChoice": {
+      "followInstead": "Dilyn fel stori yn lle hynny"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Ychwanegu fel ffaith yn lle hynny"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Yn dilyn fel stori"
+    }
+  },
+  "da": {
+    "factChoice": {
+      "followInstead": "Følg i stedet som en historie"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Tilføj i stedet som et faktum"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Følger som en historie"
+    }
+  },
+  "de": {
+    "factChoice": {
+      "followInstead": "Stattdessen als Thema verfolgen"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Stattdessen als Fakt hinzufügen"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Wird als Thema verfolgt"
+    }
+  },
+  "el": {
+    "factChoice": {
+      "followInstead": "Παρακολούθησε το ως ιστορία"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Πρόσθεσέ το ως γεγονός"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Παρακολούθηση ως ιστορία"
+    }
+  },
+  "en": {
+    "factChoice": {
+      "followInstead": "Follow as a story instead"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Add as a fact instead"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Following as a story"
+    }
+  },
+  "eo": {
+    "factChoice": {
+      "followInstead": "Sekvi kiel historion anstataŭe"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Aldoni kiel faktaĵon anstataŭe"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Sekvante kiel historion"
+    }
+  },
+  "es": {
+    "factChoice": {
+      "followInstead": "Seguir como historia"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Añadir como dato"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Siguiendo como historia"
+    }
+  },
+  "et": {
+    "factChoice": {
+      "followInstead": "Jälgi hoopis loona"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Lisa hoopis faktina"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Loo jälgimine"
+    }
+  },
+  "fa": {
+    "factChoice": {
+      "followInstead": "در عوض به‌عنوان داستان دنبالش کن"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "در عوض به‌عنوان واقعیت اضافه‌اش کن"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "در حال دنبال کردن به‌عنوان داستان"
+    }
+  },
+  "fi": {
+    "factChoice": {
+      "followInstead": "Seuraa sen sijaan juttuna"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Lisää sen sijaan faktana"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Seurataan juttuna"
+    }
+  },
+  "fr": {
+    "factChoice": {
+      "followInstead": "Suivre plutôt comme un sujet"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Ajouter plutôt comme un fait"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Suivi comme un sujet"
+    }
+  },
+  "ga": {
+    "factChoice": {
+      "followInstead": "Lean seo mar scéal ina ionad"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Cuir leis mar fhíric ina ionad"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Scéal á leanúint"
+    }
+  },
+  "gl": {
+    "factChoice": {
+      "followInstead": "Segue como historia"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Engade como feito"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Seguindo como historia"
+    }
+  },
+  "gu": {
+    "factChoice": {
+      "followInstead": "બદલે તેને વાર્તા તરીકે ફોલો કરો"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "બદલે તેને તથ્ય તરીકે ઉમેરો"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "વાર્તા તરીકે ફોલો કરી રહ્યા છીએ"
+    }
+  },
+  "he": {
+    "factChoice": {
+      "followInstead": "במקום זאת, עקוב אחריו ככתבה"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "במקום זאת, הוסף כעובדה"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "במעקב אחר כתבה"
+    }
+  },
+  "hi": {
+    "factChoice": {
+      "followInstead": "इसके बजाय कहानी के रूप में फ़ॉलो करें"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "इसके बजाय तथ्य के रूप में जोड़ें"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "कहानी के रूप में फ़ॉलो किया जा रहा है"
+    }
+  },
+  "hr": {
+    "factChoice": {
+      "followInstead": "Umjesto toga, prati kao priču"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Umjesto toga, dodaj kao činjenicu"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Praćenje kao priče"
+    }
+  },
+  "ht": {
+    "factChoice": {
+      "followInstead": "Swiv li kòm yon istwa"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Ajoute li kòm yon reyalite"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Ap swiv li kòm yon istwa"
+    }
+  },
+  "hu": {
+    "factChoice": {
+      "followInstead": "Inkább követés történetként"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Inkább hozzáadás tényként"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Követés történetként"
+    }
+  },
+  "id": {
+    "factChoice": {
+      "followInstead": "Ikuti sebagai cerita"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Tambahkan sebagai fakta"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Mengikuti sebagai cerita"
+    }
+  },
+  "is": {
+    "factChoice": {
+      "followInstead": "Fylgjast frekar sem frétt"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Bæta frekar við sem staðreynd"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Fylgist sem frétt"
+    }
+  },
+  "it": {
+    "factChoice": {
+      "followInstead": "Segui invece come storia"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Aggiungi invece come fatto"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Segui come storia"
+    }
+  },
+  "ja": {
+    "factChoice": {
+      "followInstead": "代わりにストーリーとしてフォローする"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "代わりに事実として追加する"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "ストーリーとしてフォロー中"
+    }
+  },
+  "ka": {
+    "factChoice": {
+      "followInstead": "სანაცვლოდ ამის თქმა ისტორიად"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "სანაცვლოდ ფაქტად დამატება"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "ისტორიის თვალყურის დევნება"
+    }
+  },
+  "kn": {
+    "factChoice": {
+      "followInstead": "ಬದಲಿಗೆ ಕಥೆಯಾಗಿ ಫಾಲೋ ಮಾಡಿ"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "ಬದಲಿಗೆ ಒಂದು ಸತ್ಯವಾಗಿ ಸೇರಿಸಿ"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "ಕಥೆಯಾಗಿ ಫಾಲೋ ಮಾಡಲಾಗುತ್ತಿದೆ"
+    }
+  },
+  "ko": {
+    "factChoice": {
+      "followInstead": "대신 스토리로 팔로우"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "대신 사실로 추가"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "스토리로 팔로우 중"
+    }
+  },
+  "lt": {
+    "factChoice": {
+      "followInstead": "Sekti kaip istoriją"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Pridėti kaip faktą"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Sekama kaip istorija"
+    }
+  },
+  "lv": {
+    "factChoice": {
+      "followInstead": "Sekot tā vietā kā stāstam"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Pievienot tā vietā kā faktu"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Seko kā stāstam"
+    }
+  },
+  "mk": {
+    "factChoice": {
+      "followInstead": "Прати како приказна"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Додај како факт"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Следиш како приказна"
+    }
+  },
+  "mr": {
+    "factChoice": {
+      "followInstead": "त्याऐवजी कथा म्हणून फॉलो करा"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "त्याऐवजी तथ्य म्हणून जोडा"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "कथा म्हणून फॉलो करत आहे"
+    }
+  },
+  "ms": {
+    "factChoice": {
+      "followInstead": "Ikuti sebagai cerita"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Tambah sebagai fakta"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Mengikuti sebagai cerita"
+    }
+  },
+  "mt": {
+    "factChoice": {
+      "followInstead": "Segwi bħala storja minflok"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Żid bħala fatt minflok"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Qed issegwi bħala storja"
+    }
+  },
+  "nl": {
+    "factChoice": {
+      "followInstead": "Volg het liever als verhaal"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Voeg het liever toe als feit"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Verhaal wordt gevolgd"
+    }
+  },
+  "no": {
+    "factChoice": {
+      "followInstead": "Følg i stedet som en historie"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Legg til som et faktum i stedet"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Følger som en historie"
+    }
+  },
+  "pl": {
+    "factChoice": {
+      "followInstead": "Zamiast tego śledź jako wątek"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Zamiast tego dodaj jako fakt"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Śledzenie jako wątek"
+    }
+  },
+  "pt-BR": {
+    "factChoice": {
+      "followInstead": "Seguir como história"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Adicionar como fato"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Seguindo como história"
+    }
+  },
+  "ro": {
+    "factChoice": {
+      "followInstead": "Urmărește în schimb ca poveste"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Adaugă în schimb ca fapt"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Urmărești ca poveste"
+    }
+  },
+  "ru": {
+    "factChoice": {
+      "followInstead": "Вместо этого следить как за историей"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Вместо этого добавить как факт"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Слежу как за историей"
+    }
+  },
+  "sk": {
+    "factChoice": {
+      "followInstead": "Namiesto toho sledovať ako príbeh"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Namiesto toho pridať ako fakt"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Sledovanie ako príbeh"
+    }
+  },
+  "sl": {
+    "factChoice": {
+      "followInstead": "Namesto tega spremljaj kot zgodbo"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Namesto tega dodaj kot dejstvo"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Spremljanje zgodbe"
+    }
+  },
+  "sq": {
+    "factChoice": {
+      "followInstead": "Në vend të kësaj, ndiq si histori"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Në vend të kësaj, shto si fakt"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Duke ndjekur si histori"
+    }
+  },
+  "sv": {
+    "factChoice": {
+      "followInstead": "Följ istället som en berättelse"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Lägg istället till som ett faktum"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Följer som en berättelse"
+    }
+  },
+  "sw": {
+    "factChoice": {
+      "followInstead": "Badala yake, fuatilia kama hadithi"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Badala yake, ongeza kama ukweli"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Unafuatilia kama hadithi"
+    }
+  },
+  "ta": {
+    "factChoice": {
+      "followInstead": "அதற்குப் பதிலாகக் கதையாகப் பின்தொடரவும்"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "அதற்குப் பதிலாகத் தகவலாகச் சேர்க்கவும்"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "கதையாகப் பின்தொடர்கிறது"
+    }
+  },
+  "te": {
+    "factChoice": {
+      "followInstead": "బదులుగా కథగా అనుసరించండి"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "బదులుగా వాస్తవంగా జోడించండి"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "కథగా అనుసరిస్తోంది"
+    }
+  },
+  "th": {
+    "factChoice": {
+      "followInstead": "ติดตามเป็นเรื่องแทน"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "เพิ่มเป็นข้อเท็จจริงแทน"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "กำลังติดตามเป็นเรื่อง"
+    }
+  },
+  "tl": {
+    "factChoice": {
+      "followInstead": "Sundan na lang bilang kwento"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Idagdag na lang bilang katotohanan"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Sinusundan bilang kwento"
+    }
+  },
+  "tr": {
+    "factChoice": {
+      "followInstead": "Bunun yerine bir haber olarak takip et"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Bunun yerine bir gerçek olarak ekle"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Bir haber olarak takip ediliyor"
+    }
+  },
+  "uk": {
+    "factChoice": {
+      "followInstead": "Натомість стежити як за історією"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Натомість додати як факт"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Стеження за історією"
+    }
+  },
+  "ur": {
+    "factChoice": {
+      "followInstead": "اس کے بجائے کہانی کے طور پر فالو کریں"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "اس کے بجائے حقیقت کے طور پر شامل کریں"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "کہانی کے طور پر فالو کیا جا رہا ہے"
+    }
+  },
+  "vi": {
+    "factChoice": {
+      "followInstead": "Theo dõi như một câu chuyện"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "Thêm như một sự kiện"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "Đang theo dõi như một câu chuyện"
+    }
+  },
+  "zh-CN": {
+    "factChoice": {
+      "followInstead": "改为作为故事关注"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "改为添加为事实"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "正在以故事形式关注"
+    }
+  },
+  "zh-TW": {
+    "factChoice": {
+      "followInstead": "改為追蹤為故事"
+    },
+    "trackedStories": {
+      "addAsFactInstead": "改為新增為事實"
+    },
+    "floatingChat": {
+      "factFollowedTitle": "正在追蹤為故事"
+    }
+  }
+}

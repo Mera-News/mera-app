@@ -689,7 +689,8 @@
     "regenerateDone": "האפשרויות עודכנו מהרשת",
     "trendingNow": "פופולרי עכשיו",
     "followStoryA11y": "עקוב אחרי {{story}}",
-    "followAnotherAngle": "עקבו אחר זווית אחרת"
+    "followAnotherAngle": "עקבו אחר זווית אחרת",
+    "addAsFactInstead": "במקום זאת, הוסף כעובדה"
   },
   "notificationCenter": {
     "empty": "אין עוד מה לראות כאן",
@@ -1331,7 +1332,8 @@
     "cardWaitingHint": "לחץ על אפשרות למעלה, או הקלד כן",
     "cardCancelled": "בסדר, שום דבר לא השתנה",
     "changeUndone": "בוטל",
-    "cardTapHint": "לחץ על אפשרות למעלה."
+    "cardTapHint": "לחץ על אפשרות למעלה.",
+    "factFollowedTitle": "במעקב אחר כתבה"
   },
   "articleFeedback": {
     "thumbsDownMessage": "אני לא רוצה כתבות כמו זו: \"{{title}}\". עזור לי לכוונן את ההצעות שלי.",
@@ -1690,7 +1692,8 @@
     "replaceAll": "לעדכן הכול",
     "keepAll": "לשמור הכול",
     "replaceAllA11y": "לעדכן עם כל {{count}} ההצעות",
-    "keepAllA11y": "שמירת העובדות שלך והוספת כל {{count}} ההצעות"
+    "keepAllA11y": "שמירת העובדות שלך והוספת כל {{count}} ההצעות",
+    "followInstead": "במקום זאת, עקוב אחריו ככתבה"
   },
   "conflict": {
     "title": "התנגשות אפשרית",

@@ -933,7 +933,8 @@
     "cardWaitingHint": "اختر خيارًا من الأعلى، أو اكتب نعم",
     "cardCancelled": "حسنًا، لم يتغير شيء",
     "changeUndone": "تم التراجع",
-    "cardTapHint": "اختر خيارًا من الأعلى."
+    "cardTapHint": "اختر خيارًا من الأعلى.",
+    "factFollowedTitle": "متابعة كقصة"
   },
   "articleFeedback": {
     "thumbsDownMessage": "لا أريد مقالات مثل هذه: \"{{title}}\". ساعدني في تعديل اقتراحاتي.",
@@ -1313,7 +1314,8 @@
     "regenerateDone": "تم تحديث الخيارات من الويب",
     "trendingNow": "الأكثر تداولاً الآن",
     "followStoryA11y": "متابعة {{story}}",
-    "followAnotherAngle": "تابع زاوية أخرى"
+    "followAnotherAngle": "تابع زاوية أخرى",
+    "addAsFactInstead": "أضفه كحقيقة بدلاً من ذلك"
   },
   "notificationCenter": {
     "empty": "أنت مطّلع على كل شيء",
@@ -2792,7 +2794,8 @@
     "replacesTopics_zero": "و{{count}} موضوع تابع له",
     "replacesTopics_two": "وموضوعيها الاثنين",
     "replacesTopics_few": "و{{count}} مواضيع تابعة له",
-    "replacesTopics_many": "و{{count}} موضوعًا تابعًا له"
+    "replacesTopics_many": "و{{count}} موضوعًا تابعًا له",
+    "followInstead": "تابعه كقصة بدلاً من ذلك"
   },
   "subscriptions": {
     "searchTooShort": "اكتب حرفين على الأقل",

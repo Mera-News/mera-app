@@ -850,7 +850,8 @@
     "cardWaitingHint": "Tocca un'opzione qui sopra, oppure scrivi sì",
     "cardCancelled": "Va bene, non è cambiato nulla",
     "changeUndone": "Annullato",
-    "cardTapHint": "Tocca un'opzione qui sopra."
+    "cardTapHint": "Tocca un'opzione qui sopra.",
+    "factFollowedTitle": "Segui come storia"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Non voglio articoli come questo: \"{{title}}\". Aiutami a modificare i miei suggerimenti.",
@@ -1193,7 +1194,8 @@
     "regenerateDone": "Opzioni aggiornate dal web",
     "trendingNow": "Di tendenza ora",
     "followStoryA11y": "Segui {{story}}",
-    "followAnotherAngle": "Segui un'altra prospettiva"
+    "followAnotherAngle": "Segui un'altra prospettiva",
+    "addAsFactInstead": "Aggiungi invece come fatto"
   },
   "notificationCenter": {
     "empty": "Sei aggiornato",
@@ -2615,7 +2617,8 @@
     "replaceAll": "Aggiorna tutti",
     "keepAll": "Tieni tutto",
     "replaceAllA11y": "Aggiorna con tutti i {{count}} suggerimenti",
-    "keepAllA11y": "Tieni i tuoi fatti e aggiungi tutti i {{count}} suggerimenti"
+    "keepAllA11y": "Tieni i tuoi fatti e aggiungi tutti i {{count}} suggerimenti",
+    "followInstead": "Segui invece come storia"
   },
   "subscriptions": {
     "searchTooShort": "Scrivi almeno 2 caratteri",

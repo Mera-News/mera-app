@@ -833,7 +833,8 @@
     "cardWaitingHint": "Chọn một tùy chọn phía trên, hoặc gõ “có”",
     "cardCancelled": "Được rồi, chưa có gì thay đổi",
     "changeUndone": "Đã hoàn tác",
-    "cardTapHint": "Chọn một tùy chọn phía trên."
+    "cardTapHint": "Chọn một tùy chọn phía trên.",
+    "factFollowedTitle": "Đang theo dõi như một câu chuyện"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Tôi không muốn bài viết như thế này: \"{{title}}\". Hãy giúp tôi điều chỉnh gợi ý của mình.",
@@ -1174,7 +1175,8 @@
     "regenerateDone": "Đã cập nhật lựa chọn từ web",
     "trendingNow": "Đang thịnh hành",
     "followStoryA11y": "Theo dõi {{story}}",
-    "followAnotherAngle": "Theo dõi góc nhìn khác"
+    "followAnotherAngle": "Theo dõi góc nhìn khác",
+    "addAsFactInstead": "Thêm như một sự kiện"
   },
   "notificationCenter": {
     "empty": "Bạn đã xem hết rồi",
@@ -2587,7 +2589,8 @@
     "replaceAll": "Cập nhật tất cả",
     "keepAll": "Giữ tất cả",
     "replaceAllA11y": "Cập nhật với tất cả {{count}} gợi ý",
-    "keepAllA11y": "Giữ thông tin của bạn và thêm tất cả {{count}} gợi ý"
+    "keepAllA11y": "Giữ thông tin của bạn và thêm tất cả {{count}} gợi ý",
+    "followInstead": "Theo dõi như một câu chuyện"
   },
   "subscriptions": {
     "searchTooShort": "Nhập ít nhất 2 ký tự",

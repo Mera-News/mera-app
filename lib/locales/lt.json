@@ -721,7 +721,8 @@
     "regenerateDone": "Pasiūlymai atnaujinti iš interneto",
     "trendingNow": "Dabar populiaru",
     "followStoryA11y": "Sekti {{story}}",
-    "followAnotherAngle": "Sekti kitu kampu"
+    "followAnotherAngle": "Sekti kitu kampu",
+    "addAsFactInstead": "Pridėti kaip faktą"
   },
   "notificationCenter": {
     "empty": "Viskas perskaityta",
@@ -1367,7 +1368,8 @@
     "cardWaitingHint": "Bakstelėkite parinktį viršuje arba įrašykite taip",
     "cardCancelled": "Gerai, niekas nepasikeitė",
     "changeUndone": "Atšaukta",
-    "cardTapHint": "Bakstelėkite parinktį viršuje."
+    "cardTapHint": "Bakstelėkite parinktį viršuje.",
+    "factFollowedTitle": "Sekama kaip istorija"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nenoriu tokių straipsnių: \"{{title}}\". Padėkite man pakeisti pasiūlymus.",
@@ -1732,7 +1734,8 @@
     "replaceAll": "Atnaujinti visus",
     "keepAll": "Palikti visus",
     "replaceAllA11y": "Atnaujinti visais {{count}} pasiūlymais",
-    "keepAllA11y": "Palikti savo faktus ir pridėti visus {{count}} pasiūlymų"
+    "keepAllA11y": "Palikti savo faktus ir pridėti visus {{count}} pasiūlymų",
+    "followInstead": "Sekti kaip istoriją"
   },
   "conflict": {
     "title": "Galimas prieštaravimas",

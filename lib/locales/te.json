@@ -657,7 +657,8 @@
     "regenerateDone": "వెబ్ నుంచి ఎంపికలు నవీకరించబడ్డాయి",
     "trendingNow": "ఇప్పుడు ట్రెండింగ్",
     "followStoryA11y": "{{story}} ను అనుసరించు",
-    "followAnotherAngle": "మరో కోణాన్ని అనుసరించండి"
+    "followAnotherAngle": "మరో కోణాన్ని అనుసరించండి",
+    "addAsFactInstead": "బదులుగా వాస్తవంగా జోడించండి"
   },
   "notificationCenter": {
     "empty": "అన్నీ చూసేశారు",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "పైన ఒక ఎంపికపై నొక్కండి, లేదా అవును అని టైప్ చేయండి",
     "cardCancelled": "సరే, ఏమీ మారలేదు",
     "changeUndone": "రద్దు చేయబడింది",
-    "cardTapHint": "పైన ఒక ఎంపికపై నొక్కండి."
+    "cardTapHint": "పైన ఒక ఎంపికపై నొక్కండి.",
+    "factFollowedTitle": "కథగా అనుసరిస్తోంది"
   },
   "articleFeedback": {
     "thumbsDownMessage": "ఇలాంటి కథనాలు నాకు వద్దు: \"{{title}}\". నా సూచనలను మార్చడంలో సహాయం చేయండి.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "అన్నీ అప్‌డేట్ చేయి",
     "keepAll": "అన్నింటినీ ఉంచు",
     "replaceAllA11y": "{{count}} సూచనలన్నింటితో అప్‌డేట్ చేయి",
-    "keepAllA11y": "మీ వాస్తవాలను ఉంచి, మొత్తం {{count}} సూచనలను జోడించు"
+    "keepAllA11y": "మీ వాస్తవాలను ఉంచి, మొత్తం {{count}} సూచనలను జోడించు",
+    "followInstead": "బదులుగా కథగా అనుసరించండి"
   },
   "conflict": {
     "title": "సాధ్యమైన విరుద్ధత",

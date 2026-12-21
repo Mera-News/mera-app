@@ -657,7 +657,8 @@
     "regenerateDone": "वेबवरून पर्याय अपडेट केले",
     "trendingNow": "सध्या ट्रेंडिंग",
     "followStoryA11y": "{{story}} चे अनुसरण करा",
-    "followAnotherAngle": "दुसरा दृष्टिकोन फॉलो करा"
+    "followAnotherAngle": "दुसरा दृष्टिकोन फॉलो करा",
+    "addAsFactInstead": "त्याऐवजी तथ्य म्हणून जोडा"
   },
   "notificationCenter": {
     "empty": "तुम्ही सर्व वाचले आहे",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "वरीलपैकी एक पर्याय निवडा, किंवा हो टाइप करा",
     "cardCancelled": "ठीक आहे, काहीही बदलले नाही",
     "changeUndone": "पूर्ववत केले",
-    "cardTapHint": "वरीलपैकी एक पर्याय निवडा."
+    "cardTapHint": "वरीलपैकी एक पर्याय निवडा.",
+    "factFollowedTitle": "कथा म्हणून फॉलो करत आहे"
   },
   "articleFeedback": {
     "thumbsDownMessage": "मला \"{{title}}\" सारखे लेख नको आहेत. माझ्या सूचना बदलण्यास मदत करा.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "सर्व अपडेट करा",
     "keepAll": "सर्व ठेवा",
     "replaceAllA11y": "{{count}} सूचनांसह अपडेट करा",
-    "keepAllA11y": "तुमची तथ्ये ठेवा आणि सर्व {{count}} सूचना जोडा"
+    "keepAllA11y": "तुमची तथ्ये ठेवा आणि सर्व {{count}} सूचना जोडा",
+    "followInstead": "त्याऐवजी कथा म्हणून फॉलो करा"
   },
   "conflict": {
     "title": "संभाव्य विरोध",

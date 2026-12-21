@@ -689,7 +689,8 @@
     "regenerateDone": "Opțiuni actualizate de pe web",
     "trendingNow": "În trend acum",
     "followStoryA11y": "Urmărește {{story}}",
-    "followAnotherAngle": "Urmărește alt unghi"
+    "followAnotherAngle": "Urmărește alt unghi",
+    "addAsFactInstead": "Adaugă în schimb ca fapt"
   },
   "notificationCenter": {
     "empty": "Ești la zi",
@@ -1331,7 +1332,8 @@
     "cardWaitingHint": "Apasă o opțiune de mai sus sau scrie da",
     "cardCancelled": "Bine, nu s-a schimbat nimic",
     "changeUndone": "Anulat",
-    "cardTapHint": "Apasă o opțiune de mai sus."
+    "cardTapHint": "Apasă o opțiune de mai sus.",
+    "factFollowedTitle": "Urmărești ca poveste"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Nu vreau articole ca acesta: \"{{title}}\". Ajută-mă să ajustez sugestiile.",
@@ -1690,7 +1692,8 @@
     "replaceAll": "Actualizează tot",
     "keepAll": "Păstrează tot",
     "replaceAllA11y": "Actualizează cu toate cele {{count}} sugestii",
-    "keepAllA11y": "Păstrează faptele tale și adaugă toate cele {{count}} sugestii"
+    "keepAllA11y": "Păstrează faptele tale și adaugă toate cele {{count}} sugestii",
+    "followInstead": "Urmărește în schimb ca poveste"
   },
   "conflict": {
     "title": "Posibil conflict",

@@ -657,7 +657,8 @@
     "regenerateDone": "Elektoj ĝisdatigitaj el la reto",
     "trendingNow": "Nun tendencas",
     "followStoryA11y": "Sekvi {{story}}",
-    "followAnotherAngle": "Sekvu alian vidpunkton"
+    "followAnotherAngle": "Sekvu alian vidpunkton",
+    "addAsFactInstead": "Aldoni kiel faktaĵon anstataŭe"
   },
   "notificationCenter": {
     "empty": "Vi estas ĝisdate",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Tuŝu opcion supre, aŭ tajpu jes",
     "cardCancelled": "Bone, nenio ŝanĝiĝis",
     "changeUndone": "Malfarita",
-    "cardTapHint": "Tuŝu opcion supre."
+    "cardTapHint": "Tuŝu opcion supre.",
+    "factFollowedTitle": "Sekvante kiel historion"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Mi ne volas artikolojn kiel ĉi tiun: \"{{title}}\". Helpu min agordi miajn proponojn.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "Ĝisdatigi ĉion",
     "keepAll": "Konservi ĉiujn",
     "replaceAllA11y": "Ĝisdatigi kun ĉiuj {{count}} sugestoj",
-    "keepAllA11y": "Konservi viajn faktojn kaj aldoni ĉiujn {{count}} sugestojn"
+    "keepAllA11y": "Konservi viajn faktojn kaj aldoni ĉiujn {{count}} sugestojn",
+    "followInstead": "Sekvi kiel historion anstataŭe"
   },
   "conflict": {
     "title": "Ebla konflikto",

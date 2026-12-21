@@ -848,7 +848,8 @@
     "cardWaitingHint": "Tik hierboven op een optie, of typ ja",
     "cardCancelled": "Oké, er is niets veranderd",
     "changeUndone": "Ongedaan gemaakt",
-    "cardTapHint": "Tik hierboven op een optie."
+    "cardTapHint": "Tik hierboven op een optie.",
+    "factFollowedTitle": "Verhaal wordt gevolgd"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ik wil geen artikelen zoals dit: \"{{title}}\". Help me mijn suggesties aan te passen.",
@@ -1190,7 +1191,8 @@
     "regenerateDone": "Opties bijgewerkt vanaf het web",
     "trendingNow": "Nu populair",
     "followStoryA11y": "{{story}} volgen",
-    "followAnotherAngle": "Volg een andere invalshoek"
+    "followAnotherAngle": "Volg een andere invalshoek",
+    "addAsFactInstead": "Voeg het liever toe als feit"
   },
   "notificationCenter": {
     "empty": "Je bent helemaal bij",
@@ -2609,7 +2611,8 @@
     "replaceAll": "Alles bijwerken",
     "keepAll": "Alles houden",
     "replaceAllA11y": "Bijwerken met alle {{count}} suggesties",
-    "keepAllA11y": "Je feiten houden en alle {{count}} suggesties toevoegen"
+    "keepAllA11y": "Je feiten houden en alle {{count}} suggesties toevoegen",
+    "followInstead": "Volg het liever als verhaal"
   },
   "subscriptions": {
     "searchTooShort": "Typ minstens 2 tekens",

@@ -657,7 +657,8 @@
     "regenerateDone": "ওয়েব থেকে বিকল্প আপডেট হয়েছে",
     "trendingNow": "এখন ট্রেন্ডিং",
     "followStoryA11y": "{{story}} অনুসরণ করুন",
-    "followAnotherAngle": "অন্য দিক থেকে অনুসরণ করুন"
+    "followAnotherAngle": "অন্য দিক থেকে অনুসরণ করুন",
+    "addAsFactInstead": "বদলে তথ্য হিসেবে যোগ করুন"
   },
   "notificationCenter": {
     "empty": "আপনার সব দেখা হয়ে গেছে",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "উপরের একটি বিকল্পে ট্যাপ করুন, অথবা হ্যাঁ লিখুন",
     "cardCancelled": "ঠিক আছে, কিছু বদলানো হয়নি",
     "changeUndone": "ফিরিয়ে নেওয়া হয়েছে",
-    "cardTapHint": "উপরের একটি বিকল্পে ট্যাপ করুন।"
+    "cardTapHint": "উপরের একটি বিকল্পে ট্যাপ করুন।",
+    "factFollowedTitle": "গল্প হিসেবে অনুসরণ করা হচ্ছে"
   },
   "articleFeedback": {
     "thumbsDownMessage": "আমি এই ধরনের খবর চাই না: \"{{title}}\"। আমার পরামর্শ বদলাতে সাহায্য করুন।",
@@ -1648,7 +1650,8 @@
     "replaceAll": "সব আপডেট করুন",
     "keepAll": "সব রাখুন",
     "replaceAllA11y": "{{count}}টি পরামর্শ দিয়ে সব আপডেট করুন",
-    "keepAllA11y": "আপনার তথ্য রাখুন এবং সব {{count}}টি পরামর্শ যোগ করুন"
+    "keepAllA11y": "আপনার তথ্য রাখুন এবং সব {{count}}টি পরামর্শ যোগ করুন",
+    "followInstead": "বদলে গল্প হিসেবে অনুসরণ করুন"
   },
   "conflict": {
     "title": "সম্ভাব্য দ্বন্দ্ব",

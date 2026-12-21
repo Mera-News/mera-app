@@ -30,6 +30,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { GlyphSafeButton } from './glyph-safe';
 import {
+  addTrackAsFact,
   dismissTrackCard,
   followTickedOptions,
   loadMoreTrackOptions,
@@ -105,6 +106,17 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
   const toggle = (key: string) => {
     if (busy) return;
     useFloatingChatStore.getState().setTrackTicks(proposal.id, ticks.includes(key) ? ticks.filter((k) => k !== key) : [...ticks, key]);
+  };
+
+  // D2: one tap saves the card's subject as a fact instead; nothing is followed.
+  const addAsFact = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (await addTrackAsFact(source, proposal)) AccessibilityInfo.announceForAccessibility(t('trackedStories.addedToProfile'));
+    } finally {
+      setBusy(false);
+    }
   };
 
   const follow = async () => {
@@ -563,6 +575,22 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
           {followButton}
           {notNowButton}
         </View>
+      )}
+      {pending && !hasOutcomes && (
+        <GlyphSafeButton
+          testID="track-add-as-fact"
+          onPress={addAsFact}
+          disabled={busy}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy, busy }}
+          accessibilityLabel={t('trackedStories.addAsFactInstead')}
+          style={styles.frame}
+          visualStyle={styles.moreRow}
+        >
+          <Text size="sm" style={styles.moreText}>
+            {t('trackedStories.addAsFactInstead')}
+          </Text>
+        </GlyphSafeButton>
       )}
 
       {footer && (

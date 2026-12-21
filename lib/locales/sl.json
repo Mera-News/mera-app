@@ -721,7 +721,8 @@
     "regenerateDone": "Možnosti so posodobljene iz spleta",
     "trendingNow": "Trenutno v trendu",
     "followStoryA11y": "Spremljaj {{story}}",
-    "followAnotherAngle": "Spremljaj drug vidik"
+    "followAnotherAngle": "Spremljaj drug vidik",
+    "addAsFactInstead": "Namesto tega dodaj kot dejstvo"
   },
   "notificationCenter": {
     "empty": "Vse je pregledano",
@@ -1367,7 +1368,8 @@
     "cardWaitingHint": "Tapnite eno od možnosti zgoraj ali vpišite da",
     "cardCancelled": "V redu, nič se ni spremenilo",
     "changeUndone": "Razveljavljeno",
-    "cardTapHint": "Tapnite eno od možnosti zgoraj."
+    "cardTapHint": "Tapnite eno od možnosti zgoraj.",
+    "factFollowedTitle": "Spremljanje zgodbe"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Tovrstnih člankov ne želim: \"{{title}}\". Pomagaj mi prilagoditi predloge.",
@@ -1732,7 +1734,8 @@
     "replaceAll": "Posodobi vse",
     "keepAll": "Obdrži vse",
     "replaceAllA11y": "Posodobi z vsemi {{count}} predlogi",
-    "keepAllA11y": "Obdrži svoja dejstva in dodaj vseh {{count}} predlogov"
+    "keepAllA11y": "Obdrži svoja dejstva in dodaj vseh {{count}} predlogov",
+    "followInstead": "Namesto tega spremljaj kot zgodbo"
   },
   "conflict": {
     "title": "Možen konflikt",

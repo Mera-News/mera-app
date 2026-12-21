@@ -904,7 +904,8 @@
     "cardWaitingHint": "Виберіть варіант вище або напишіть «так»",
     "cardCancelled": "Добре, нічого не змінено",
     "changeUndone": "Скасовано",
-    "cardTapHint": "Виберіть варіант вище."
+    "cardTapHint": "Виберіть варіант вище.",
+    "factFollowedTitle": "Стеження за історією"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не хочу таких статей: «{{title}}». Допоможіть мені скоригувати мої пропозиції.",
@@ -1266,7 +1267,8 @@
     "regenerateDone": "Варіанти оновлено з інтернету",
     "trendingNow": "Зараз у тренді",
     "followStoryA11y": "Стежити за: {{story}}",
-    "followAnotherAngle": "Стежити за іншим ракурсом"
+    "followAnotherAngle": "Стежити за іншим ракурсом",
+    "addAsFactInstead": "Натомість додати як факт"
   },
   "notificationCenter": {
     "empty": "Ви переглянули все",
@@ -2715,7 +2717,8 @@
     "replaceAllA11y": "Оновити з усіма {{count}} пропозиціями",
     "keepAllA11y": "Залишити ваші факти й додати всі {{count}} пропозиції",
     "replacesTopics_few": "і її {{count}} теми",
-    "replacesTopics_many": "і її {{count}} тем"
+    "replacesTopics_many": "і її {{count}} тем",
+    "followInstead": "Натомість стежити як за історією"
   },
   "subscriptions": {
     "searchTooShort": "Введіть щонайменше 2 символи",

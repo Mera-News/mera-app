@@ -657,7 +657,8 @@
     "regenerateDone": "Опциите се ажурирани од вебот",
     "trendingNow": "Во тренд сега",
     "followStoryA11y": "Следи {{story}}",
-    "followAnotherAngle": "Следете друг агол"
+    "followAnotherAngle": "Следете друг агол",
+    "addAsFactInstead": "Додај како факт"
   },
   "notificationCenter": {
     "empty": "Сè е прегледано",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Допрни една опција погоре или напиши да",
     "cardCancelled": "Во ред, ништо не е променето",
     "changeUndone": "Поништено",
-    "cardTapHint": "Допрни една опција погоре."
+    "cardTapHint": "Допрни една опција погоре.",
+    "factFollowedTitle": "Следиш како приказна"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не сакам вакви статии: \"{{title}}\". Помогни ми да ги приспособам предлозите.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "Ажурирај ги сите",
     "keepAll": "Задржи ги сите",
     "replaceAllA11y": "Ажурирај со сите {{count}} предлози",
-    "keepAllA11y": "Задржи ги твоите факти и додај ги сите {{count}} предлози"
+    "keepAllA11y": "Задржи ги твоите факти и додај ги сите {{count}} предлози",
+    "followInstead": "Прати како приказна"
   },
   "conflict": {
     "title": "Можен конфликт",

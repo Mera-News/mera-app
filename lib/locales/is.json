@@ -657,7 +657,8 @@
     "regenerateDone": "Valmöguleikar uppfærðir af vefnum",
     "trendingNow": "Í umræðunni núna",
     "followStoryA11y": "Fylgjast með {{story}}",
-    "followAnotherAngle": "Fylgjast með öðru sjónarhorni"
+    "followAnotherAngle": "Fylgjast með öðru sjónarhorni",
+    "addAsFactInstead": "Bæta frekar við sem staðreynd"
   },
   "notificationCenter": {
     "empty": "Ekkert nýtt í bili",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Ýttu á valkost hér að ofan, eða skrifaðu já",
     "cardCancelled": "Allt í lagi, ekkert breyttist",
     "changeUndone": "Afturkallað",
-    "cardTapHint": "Ýttu á valkost hér að ofan."
+    "cardTapHint": "Ýttu á valkost hér að ofan.",
+    "factFollowedTitle": "Fylgist sem frétt"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Ég vil ekki greinar eins og þessa: \"{{title}}\". Hjálpaðu mér að laga tillögurnar mínar.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "Uppfæra allt",
     "keepAll": "Halda öllu",
     "replaceAllA11y": "Uppfæra með öllum {{count}} tillögum",
-    "keepAllA11y": "Halda staðreyndunum þínum og bæta við öllum {{count}} tillögum"
+    "keepAllA11y": "Halda staðreyndunum þínum og bæta við öllum {{count}} tillögum",
+    "followInstead": "Fylgjast frekar sem frétt"
   },
   "conflict": {
     "title": "Hugsanlegur árekstur",

@@ -832,7 +832,8 @@
     "cardWaitingHint": "แตะตัวเลือกด้านบน หรือพิมพ์ “ใช่”",
     "cardCancelled": "ได้เลย ไม่มีอะไรเปลี่ยนแปลง",
     "changeUndone": "เลิกทำแล้ว",
-    "cardTapHint": "แตะตัวเลือกด้านบน"
+    "cardTapHint": "แตะตัวเลือกด้านบน",
+    "factFollowedTitle": "กำลังติดตามเป็นเรื่อง"
   },
   "articleFeedback": {
     "thumbsDownMessage": "ฉันไม่ต้องการบทความแบบนี้: \"{{title}}\" ช่วยปรับคำแนะนำของฉันหน่อย",
@@ -1173,7 +1174,8 @@
     "regenerateDone": "อัปเดตตัวเลือกจากเว็บแล้ว",
     "trendingNow": "กำลังนิยมตอนนี้",
     "followStoryA11y": "ติดตาม {{story}}",
-    "followAnotherAngle": "ติดตามอีกมุมมองหนึ่ง"
+    "followAnotherAngle": "ติดตามอีกมุมมองหนึ่ง",
+    "addAsFactInstead": "เพิ่มเป็นข้อเท็จจริงแทน"
   },
   "notificationCenter": {
     "empty": "คุณอัปเดตครบแล้ว",
@@ -2586,7 +2588,8 @@
     "replaceAll": "อัปเดตทั้งหมด",
     "keepAll": "เก็บไว้ทั้งหมด",
     "replaceAllA11y": "อัปเดตด้วยคำแนะนำทั้ง {{count}} รายการ",
-    "keepAllA11y": "เก็บข้อมูลเดิมไว้และเพิ่มข้อเสนอทั้ง {{count}} รายการ"
+    "keepAllA11y": "เก็บข้อมูลเดิมไว้และเพิ่มข้อเสนอทั้ง {{count}} รายการ",
+    "followInstead": "ติดตามเป็นเรื่องแทน"
   },
   "subscriptions": {
     "searchTooShort": "พิมพ์อย่างน้อย 2 ตัวอักษร",

@@ -657,7 +657,8 @@
     "regenerateDone": "گزینه‌ها از وب به‌روز شدند",
     "trendingNow": "داغ همین حالا",
     "followStoryA11y": "دنبال کردن {{story}}",
-    "followAnotherAngle": "دنبال کردن زاویه‌ای دیگر"
+    "followAnotherAngle": "دنبال کردن زاویه‌ای دیگر",
+    "addAsFactInstead": "در عوض به‌عنوان واقعیت اضافه‌اش کن"
   },
   "notificationCenter": {
     "empty": "همه‌چیز را دیده‌ای",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "یکی از گزینه‌های بالا را بزنید، یا بنویسید بله",
     "cardCancelled": "باشه، چیزی تغییر نکرد",
     "changeUndone": "برگشت داده شد",
-    "cardTapHint": "یکی از گزینه‌های بالا را بزنید."
+    "cardTapHint": "یکی از گزینه‌های بالا را بزنید.",
+    "factFollowedTitle": "در حال دنبال کردن به‌عنوان داستان"
   },
   "articleFeedback": {
     "thumbsDownMessage": "این نوع مقاله‌ها را نمی‌خواهم: \"{{title}}\". کمکم کنید پیشنهادهایم را تنظیم کنم.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "به‌روزرسانی همه",
     "keepAll": "همه را نگه دار",
     "replaceAllA11y": "به‌روزرسانی با همه {{count}} پیشنهاد",
-    "keepAllA11y": "واقعیت‌های خود را نگه دارید و همه {{count}} پیشنهاد را اضافه کنید"
+    "keepAllA11y": "واقعیت‌های خود را نگه دارید و همه {{count}} پیشنهاد را اضافه کنید",
+    "followInstead": "در عوض به‌عنوان داستان دنبالش کن"
   },
   "conflict": {
     "title": "احتمال تعارض",

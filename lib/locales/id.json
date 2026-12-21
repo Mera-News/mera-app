@@ -831,7 +831,8 @@
     "cardWaitingHint": "Ketuk salah satu pilihan di atas, atau ketik ya",
     "cardCancelled": "Baik, tidak ada yang berubah",
     "changeUndone": "Diurungkan",
-    "cardTapHint": "Ketuk salah satu pilihan di atas."
+    "cardTapHint": "Ketuk salah satu pilihan di atas.",
+    "factFollowedTitle": "Mengikuti sebagai cerita"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Saya tidak ingin artikel seperti ini: \"{{title}}\". Bantu saya menyesuaikan saran saya.",
@@ -1172,7 +1173,8 @@
     "regenerateDone": "Opsi diperbarui dari web",
     "trendingNow": "Sedang tren",
     "followStoryA11y": "Ikuti {{story}}",
-    "followAnotherAngle": "Ikuti sudut pandang lain"
+    "followAnotherAngle": "Ikuti sudut pandang lain",
+    "addAsFactInstead": "Tambahkan sebagai fakta"
   },
   "notificationCenter": {
     "empty": "Anda sudah mengikuti semua update",
@@ -2585,7 +2587,8 @@
     "replaceAll": "Perbarui semua",
     "keepAll": "Simpan semua",
     "replaceAllA11y": "Perbarui dengan semua {{count}} saran",
-    "keepAllA11y": "Simpan fakta Anda dan tambahkan semua {{count}} saran"
+    "keepAllA11y": "Simpan fakta Anda dan tambahkan semua {{count}} saran",
+    "followInstead": "Ikuti sebagai cerita"
   },
   "subscriptions": {
     "searchTooShort": "Ketik minimal 2 karakter",

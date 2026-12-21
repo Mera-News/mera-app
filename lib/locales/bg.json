@@ -657,7 +657,8 @@
     "regenerateDone": "Опциите са обновени от уеба",
     "trendingNow": "Популярно сега",
     "followStoryA11y": "Следвай {{story}}",
-    "followAnotherAngle": "Следете друг ъгъл"
+    "followAnotherAngle": "Следете друг ъгъл",
+    "addAsFactInstead": "Добави като факт вместо това"
   },
   "notificationCenter": {
     "empty": "Всичко е прочетено",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Докосни опция по-горе или напиши да",
     "cardCancelled": "Добре, нищо не се промени",
     "changeUndone": "Отменено",
-    "cardTapHint": "Докосни опция по-горе."
+    "cardTapHint": "Докосни опция по-горе.",
+    "factFollowedTitle": "Следиш като история"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Не искам статии като тази: \"{{title}}\". Помогни ми да коригирам предложенията си.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "Актуализирай всички",
     "keepAll": "Запази всички",
     "replaceAllA11y": "Актуализирай с всичките {{count}} предложения",
-    "keepAllA11y": "Запази фактите си и добави всичките {{count}} предложения"
+    "keepAllA11y": "Запази фактите си и добави всичките {{count}} предложения",
+    "followInstead": "Следвай като история вместо това"
   },
   "conflict": {
     "title": "Възможен конфликт",

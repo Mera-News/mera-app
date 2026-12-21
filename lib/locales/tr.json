@@ -848,7 +848,8 @@
     "cardWaitingHint": "Yukarıdan bir seçeneğe dokun ya da evet yaz",
     "cardCancelled": "Tamam, hiçbir şey değişmedi",
     "changeUndone": "Geri alındı",
-    "cardTapHint": "Yukarıdan bir seçeneğe dokun."
+    "cardTapHint": "Yukarıdan bir seçeneğe dokun.",
+    "factFollowedTitle": "Bir haber olarak takip ediliyor"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Bunun gibi makaleler istemiyorum: \"{{title}}\". Önerilerimi ayarlamama yardım et.",
@@ -1192,7 +1193,8 @@
     "regenerateDone": "Seçenekler web'den güncellendi",
     "trendingNow": "Şu an gündemde",
     "followStoryA11y": "{{story}} haberini takip et",
-    "followAnotherAngle": "Farklı bir açıdan takip et"
+    "followAnotherAngle": "Farklı bir açıdan takip et",
+    "addAsFactInstead": "Bunun yerine bir gerçek olarak ekle"
   },
   "notificationCenter": {
     "empty": "Her şeyi okudun",
@@ -2611,7 +2613,8 @@
     "replaceAll": "Tümünü güncelle",
     "keepAll": "Tümünü tut",
     "replaceAllA11y": "{{count}} öneriyle birlikte güncelle",
-    "keepAllA11y": "Bilgilerini tut ve {{count}} önerinin tümünü ekle"
+    "keepAllA11y": "Bilgilerini tut ve {{count}} önerinin tümünü ekle",
+    "followInstead": "Bunun yerine bir haber olarak takip et"
   },
   "subscriptions": {
     "searchTooShort": "En az 2 karakter yazın",

@@ -721,7 +721,8 @@
     "regenerateDone": "Možnosti aktualizovány z webu",
     "trendingNow": "Právě populární",
     "followStoryA11y": "Sledovat {{story}}",
-    "followAnotherAngle": "Sledovat jiný úhel pohledu"
+    "followAnotherAngle": "Sledovat jiný úhel pohledu",
+    "addAsFactInstead": "Přidat místo toho jako fakt"
   },
   "notificationCenter": {
     "empty": "Máte vyřízeno",
@@ -1367,7 +1368,8 @@
     "cardWaitingHint": "Klepněte na možnost nahoře, nebo napište ano",
     "cardCancelled": "Dobře, nic se nezměnilo",
     "changeUndone": "Vráceno zpět",
-    "cardTapHint": "Klepněte na možnost nahoře."
+    "cardTapHint": "Klepněte na možnost nahoře.",
+    "factFollowedTitle": "Sledování jako příběh"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Tyhle články nechci: \"{{title}}\". Pomozte mi upravit návrhy.",
@@ -1732,7 +1734,8 @@
     "replaceAll": "Aktualizovat vše",
     "keepAll": "Ponechat vše",
     "replaceAllA11y": "Aktualizovat se všemi {{count}} návrhy",
-    "keepAllA11y": "Ponechat své fakty a přidat všech {{count}} návrhů"
+    "keepAllA11y": "Ponechat své fakty a přidat všech {{count}} návrhů",
+    "followInstead": "Sledovat místo toho jako příběh"
   },
   "conflict": {
     "title": "Možný konflikt",

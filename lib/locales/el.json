@@ -657,7 +657,8 @@
     "regenerateDone": "Οι επιλογές ενημερώθηκαν από το web",
     "trendingNow": "Δημοφιλή τώρα",
     "followStoryA11y": "Ακολούθησε το {{story}}",
-    "followAnotherAngle": "Παρακολουθήστε μια άλλη οπτική"
+    "followAnotherAngle": "Παρακολουθήστε μια άλλη οπτική",
+    "addAsFactInstead": "Πρόσθεσέ το ως γεγονός"
   },
   "notificationCenter": {
     "empty": "Τα έχεις δει όλα",
@@ -1295,7 +1296,8 @@
     "cardWaitingHint": "Πάτα μία επιλογή από πάνω ή γράψε ναι",
     "cardCancelled": "Εντάξει, τίποτα δεν άλλαξε",
     "changeUndone": "Αναιρέθηκε",
-    "cardTapHint": "Πάτα μία επιλογή από πάνω."
+    "cardTapHint": "Πάτα μία επιλογή από πάνω.",
+    "factFollowedTitle": "Παρακολούθηση ως ιστορία"
   },
   "articleFeedback": {
     "thumbsDownMessage": "Δεν θέλω άρθρα σαν αυτό: \"{{title}}\". Βοήθησέ με να προσαρμόσω τις προτάσεις μου.",
@@ -1648,7 +1650,8 @@
     "replaceAll": "Ενημέρωση όλων",
     "keepAll": "Κράτα όλα",
     "replaceAllA11y": "Ενημέρωση με όλες τις {{count}} προτάσεις",
-    "keepAllA11y": "Κράτα τα γεγονότα σου και πρόσθεσε όλες τις {{count}} προτάσεις"
+    "keepAllA11y": "Κράτα τα γεγονότα σου και πρόσθεσε όλες τις {{count}} προτάσεις",
+    "followInstead": "Παρακολούθησε το ως ιστορία"
   },
   "conflict": {
     "title": "Πιθανή σύγκρουση",
