@@ -1,19 +1,20 @@
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { useChatRunsInCloud } from '@/lib/llm/chat-cloud';
+import { useChatCanThink } from '@/lib/llm/chat-cloud';
 import { useChatModeStore } from '@/lib/stores/chat-mode-store';
 import { useColors } from '@/lib/theme/tokens';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-/** Fast or Thinking, over the composer. Only where chat runs on the private cloud: a phone model never thinks. */
+/** Fast or Thinking, over the composer. Only where the chat model in use can think: a phone model never does,
+ *  and the transports never ask a harness with `thinking` off (Qwen3.6), so there the switch would do nothing. */
 export function ChatModeChip() {
     const { t } = useTranslation();
     const colors = useColors();
-    const inCloud = useChatRunsInCloud();
+    const canThink = useChatCanThink();
     const thinking = useChatModeStore((s) => s.thinking);
-    if (!inCloud) return null;
+    if (!canThink) return null;
     // A segmented pair, not a menu chip: no Modal for two choices.
     const option = (on: boolean, label: string, testID: string) => {
         const picked = on === thinking;

@@ -43,3 +43,10 @@ it('is not offered on a card from an earlier conversation', async () => {
   );
   expect(view.queryByTestId('fact-choice-follow-instead-0')).toBeNull();
 });
+
+it('shows the end day it will save, so the reader sees a fact that will remove itself before tapping Add', async () => {
+  const view = await render(
+    <FactChoiceCard resultKey="m1::0" baseResult={baseResult} groupIndex={0} groupId={groupId} options={['Has exams until 20 January']} questionnaireAttribute={null} endsAt="2027-01-20" />,
+  );
+  expect(view.getByTestId('fact-choice-ends-0').props.children).toEqual(['Ends', ': ', 'January 20, 2027']);
+});

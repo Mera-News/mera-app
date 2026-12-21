@@ -40,6 +40,7 @@ import {
 } from 'react-native';
 import { followFactInstead, resolveGroup } from './fact-choice-actions';
 import Animated from 'react-native-reanimated';
+import { endDayLabel } from '@/components/custom/facts/FactEndRow';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
@@ -126,7 +127,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
 }) => {
   const styles = useStyles();
   const colors = useColors();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Index 0 is Mera's preferred reading, preselected — so the unambiguous case
   // (one option) really is one tap.
   const [selected, setSelected] = useState(0);
@@ -457,6 +458,13 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
           );
         })}
       </View>
+
+      {/* The end day this save stores: the fact removes itself the day after, so it is shown before the tap. */}
+      {endsAt && !stale && (
+        <Text size="xs" style={styles.replaceDetail} testID={`fact-choice-ends-${groupIndex}`}>
+          {t('you.fact.ends.title')}{': '}{endDayLabel(endsAt, i18n.language)}
+        </Text>
+      )}
 
       {/* THE DISCLOSURE. It names the fact and the topic count before the tap,
           and says plainly that there is no undo — a replacement destroys the
