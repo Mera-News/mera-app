@@ -38,6 +38,8 @@ const ARG_FIELD: Record<string, string> = {
 const LABEL_KEY: Record<string, string> = {
   load_skill: 'agentSteps.loadSkill',
   find_similar_facts: 'agentSteps.findSimilarFacts',
+  // Reads what the reader already told Mera, the same step to them.
+  read_profile: 'agentSteps.findSimilarFacts',
   lookup_place: 'agentSteps.lookupPlace',
   saveExtractedFacts: 'agentSteps.writeUp',
   deleteUserFacts: 'agentSteps.removing',
@@ -70,6 +72,7 @@ const SKILL_PHRASE_KEY: Record<string, string> = {
 const CONSEQUENCE_KEY: Record<string, string> = {
   lookup_place: 'agentSteps.consequence.lookupPlace',
   find_similar_facts: 'agentSteps.consequence.findSimilarFacts',
+  read_profile: 'agentSteps.consequence.findSimilarFacts',
   load_skill: 'agentSteps.consequence.loadSkill',
   saveExtractedFacts: 'agentSteps.consequence.writeUp',
   deleteUserFacts: 'agentSteps.consequence.removing',
