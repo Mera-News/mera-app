@@ -414,6 +414,15 @@ query<'cachedFactCheck'>('GetCachedFactCheckSourced', (c) => ({
 mutation<'requestFactCheck'>('RequestFactCheckAgainSourced', (c) => ({
     requestFactCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
 }));
+// "Fact check again" by article URL. Not in the installed client's schema.gql yet: pushed untyped
+// until the pin carries it.
+ops.push({
+    kind: 'mutation',
+    name: 'RecheckFactCheckSourced',
+    resolve: (c: Ctx) => ({
+        recheckFactCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
+    }),
+});
 query<'factCheck'>('GetFactCheck', (c) => ({
     factCheck: factCheckFor(c.variables.articleId ?? ARTICLE_IDS[0], c.now),
 }));
