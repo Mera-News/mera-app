@@ -228,7 +228,8 @@ function emitMessage(
             options,
             saveAll: factPick ? joinFactPick(allOptions) : null,
             saveAsWritten: own && !own.saved ? own.offer : null,
-            ...(somethingElse ? { somethingElse: true } : {}),
+            // A cloud fact question (it carries Save as I wrote it) also takes a free answer.
+            ...(somethingElse || (!factPick && own && !own.saved) ? { somethingElse: true } : {}),
             answered: answeredAsk,
           });
           if (own?.saved) pushSavedAsWritten(cards, message.id, idx, own.saved, own.offer.entry.topic_skill_id);
