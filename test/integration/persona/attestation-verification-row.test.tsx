@@ -18,7 +18,7 @@ jest.mock('@/lib/llm/router', () => ({
 const lane = (active: RoutingState['lanes']['topics']['active'], state: 'ok' | 'degraded' | 'down' = 'ok') => ({ state, active });
 const big = { id: 'near/qwen3.8-27b', provider: 'near' } as const;
 const small = { id: 'near/qwen3.6-35b-a3b', provider: 'near' } as const;
-const red = { id: 'redpill/qwen3.8-27b', provider: 'redpill' } as const;
+const red = { id: 'redpill/gemma-4-31b', provider: 'redpill' } as const;
 
 beforeAll(initI18nEn);
 beforeEach(() => {
@@ -56,7 +56,7 @@ describe('AttestationVerificationRow over active profiles', () => {
     expect(calls).toEqual([
       'near:Qwen/Qwen3.6-35B-A3B-FP8',
       'near:Qwen/Qwen3.8-27B',
-      'redpill:qwen/qwen3.8-27b',
+      'redpill:google/gemma-4-31b-it',
     ]);
   });
 
@@ -70,7 +70,7 @@ describe('AttestationVerificationRow over active profiles', () => {
 
     const view = await runVerify();
 
-    expect(view.getByTestId('attestation-model-qwen/qwen3.8-27b')).toHaveTextContent('RedPill · qwen/qwen3.8-27b', { exact: false });
+    expect(view.getByTestId('attestation-model-google/gemma-4-31b-it')).toHaveTextContent('RedPill · google/gemma-4-31b-it', { exact: false });
     expect(view.getByTestId('attestation-model-Qwen/Qwen3.6-35B-A3B-FP8')).toHaveTextContent('NEAR AI · Qwen/Qwen3.6-35B-A3B-FP8', { exact: false });
     fireEvent.press(view.getByLabelText('Open RedPill website'));
     expect(open).toHaveBeenCalledWith('https://redpill.ai');
