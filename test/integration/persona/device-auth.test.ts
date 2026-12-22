@@ -1019,6 +1019,20 @@ describe('after a reinstall (the kept session)', () => {
     });
 
     it.each([
+        [404, () => HttpResponse.text('<html>not found</html>', { status: 404 })],
+        [401, () => HttpResponse.text('<html>sign in</html>', { status: 401 })],
+        [404, () => rejection(404, 'NOT_FOUND')],
+        [401, () => rejection(401, 'SOMETHING_ELSE')],
+    ])('a %i without the route\'s own code is counted, not taken as a refusal', async (_status, answer) => {
+        onConvert(answer);
+
+        await expect(signInWithDevice()).resolves.toMatchObject({ status: 'failed' });
+
+        expect(countTo('/device/sign-in/ios')).toBe(0);
+        expect(slot()).toMatchObject({ cookie: COOKIE, failures: 1 });
+    });
+
+    it.each([
         ['nonce', 401],
         ['nonce', 404],
         ['attest/ios', 400],

@@ -558,8 +558,11 @@ async function signInIosAfterReinstall(kept: KeptSession, target: FlowTarget): P
   } catch (error) {
     // Only an answer from convert itself counts: never offline, nonce or attest.
     if (!(error instanceof ServerRejection && error.path === '/device/convert' && error.status)) throw error;
+    // With the route's own code: a proxy's bare 401 or 404 says nothing about the session.
     const sessionRefused =
-      error.status === 401 || error.status === 404 || error.code === 'TEST_ACCOUNT_NOT_CONVERTIBLE';
+      (error.status === 401 && error.code === 'UNAUTHORIZED') ||
+      (error.status === 404 && error.code === 'USER_NOT_FOUND') ||
+      error.code === 'TEST_ACCOUNT_NOT_CONVERTIBLE';
     if (!sessionRefused) {
       if (error.status === 429 || error.status === 503) throw error;
       const now = Date.now();
