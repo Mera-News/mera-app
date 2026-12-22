@@ -156,10 +156,10 @@ describe('the step rules', () => {
         expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 1 })).toBe('sources');
     });
 
-    it('Sources follows the second follow, the dots count five, and Back from Sources lands on the second follow', () => {
+    it('Sources follows the second follow, every dotted page has its own dot, and Back from Sources lands on the second follow', () => {
         expect(skipStep('follow2')).toBe('sources');
         expect(dotNumber('sources')).toBe(5);
-        expect(dotNumber('notifications')).toBe(5);
+        expect(dotNumber('notifications')).toBe(6);
         expect(previousStep('sources')).toBe('follow2');
         expect(previousStep('world')).toBeNull();
     });
@@ -300,11 +300,18 @@ describe('the page order', () => {
         expect(typeof mockListProps.at(-1)?.onPreviewPress).toBe('function');
     });
 
-    it('the dots read 5 pages', async () => {
+    it('the dots read 6 pages: Sources is 5 of 6, the reminder page 6 of 6', async () => {
         await setSetting('onboarding_step', 'sources');
         await open();
         await screen.findByTestId('onboarding-step-sources');
-        expect(screen.getByTestId('onboarding-step-dots').props.accessibilityLabel).toBe('Step 5 of 5');
+        expect(screen.getByTestId('onboarding-step-dots').props.accessibilityLabel).toBe('Step 5 of 6');
+    });
+
+    it('the reminder page is the last dot, never a second Step 5', async () => {
+        await setSetting('onboarding_step', 'notifications');
+        await open();
+        await screen.findByTestId('stub-finish');
+        expect(screen.getByTestId('onboarding-step-dots').props.accessibilityLabel).toBe('Step 6 of 6');
     });
 });
 
