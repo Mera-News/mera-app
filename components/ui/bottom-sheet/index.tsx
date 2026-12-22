@@ -67,6 +67,9 @@ const FULL_HEIGHT_TOP_GAP = 8;
 /** The grab strip of a `dragHandleOnly` sheet: the bar 8pt from the top, 12pt above the content. */
 const GRAB = { top: 8, width: 36, height: 5, below: 12 } as const;
 
+/** A worklet takes a plain function: `Keyboard` itself is undefined on the UI thread, and reading `.dismiss` there crashes. */
+const dismissKeyboard = () => Keyboard.dismiss();
+
 /**
  * How far a keyboard-avoiding sheet rises: the keyboard minus the bottom safe
  * area, which the keyboard covers and the content already pads for (lifting by
@@ -308,7 +311,7 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
             // `d > 0`: a flick while scrolled down must scroll, not close.
             if (d > DISMISS_DISTANCE || (d > 0 && e.velocityY > DISMISS_VELOCITY)) {
                 // With the keyboard up a pull hides the keyboard (iOS habit), never the sheet and the typed words.
-                if (keyboardLift.get() > 0) runOnJS(Keyboard.dismiss)();
+                if (keyboardLift.get() > 0) runOnJS(dismissKeyboard)();
                 else {
                     runOnJS(onClose)();
                     return;
