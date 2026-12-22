@@ -69,9 +69,9 @@ let FeedbackWidgetModal: React.FC;
 let feedback: Feedback;
 let store: Store['useFeedbackStore'];
 
-let processEvent: (e: Record<string, unknown>) => Record<string, unknown>;
 // The app's integration as Sentry.init got it (mock calls are cleared between tests).
-let anonymise: { name: string; setup?: (client: unknown) => void; processEvent?: typeof processEvent };
+let anonymise: { name: string; setup?: (client: unknown) => void };
+let beforeBreadcrumb: (crumb: unknown, hint?: unknown) => unknown;
 
 // Sentry is on in this suite: sentry-init reads __DEV__ at import. Loaded once (a module
 // reset would give the component a second copy of React).
@@ -83,9 +83,9 @@ beforeAll(async () => {
     FeedbackWidgetModal = require('@/components/custom/FeedbackWidgetModal').default;
     feedback = require('@/lib/feedback');
     store = require('@/lib/stores/feedback-store').useFeedbackStore;
-    const integrations = Sentry.init.mock.calls[0][0].integrations as Array<{ name: string; processEvent?: typeof processEvent }>;
+    const integrations = Sentry.init.mock.calls[0][0].integrations as Array<{ name: string }>;
     anonymise = integrations.find((i) => i.name === 'AnonymisePrefilledFeedback')!;
-    processEvent = anonymise.processEvent!;
+    beforeBreadcrumb = Sentry.init.mock.calls[0][0].beforeBreadcrumb;
 });
 afterAll(() => {
     (global as unknown as { __DEV__: boolean }).__DEV__ = true;
@@ -101,7 +101,8 @@ it('pins the Sentry draft internals the prefill relies on (fails loudly on an SD
     // Sentry 8 renamed the class FeedbackForm; lib/feedback.ts reaches it through the
     // deprecated FeedbackWidget alias, so the alias is pinned too.
     expect(src).toMatch(/FeedbackForm\._savedState = \{[^}]*description: ''/);
-    expect(src).toMatch(/static reset\(\)/);
+    // reset() drops the attached screenshot too, which opening a prefilled report relies on.
+    expect(src).toMatch(/static reset\(\) \{\s*FeedbackForm\._savedState = \{[^}]*attachment: undefined,\s*attachmentUri: undefined/);
     expect(src).toMatch(/description: FeedbackForm\._savedState\.description/);
     const index = fs.readFileSync(path.join(process.cwd(), 'node_modules/@sentry/react-native/dist/js/index.js'), 'utf8');
     expect(index).toMatch(/FeedbackForm as FeedbackWidget/);
@@ -145,6 +146,15 @@ it('wipes an unsent prefilled draft once the sheet is gone, and keeps an ordinar
     expect(draft()).toBe('my own words');
 });
 
+it('a prefilled report drops a screenshot left by an unsent draft', async () => {
+    const widget = feedback.feedbackWidgetInternals() as unknown as { _savedState: Record<string, unknown> };
+    widget._savedState = { description: 'old', filename: 'shot.png', attachment: new Uint8Array([1]) };
+    await act(() => feedback.showFeedback({ prefill: 'x' }));
+    expect(widget._savedState).toEqual({ description: 'x' });
+    await act(() => store.getState().hide());
+    feedback.finishPrefilledReport(false);
+});
+
 it('Sentry off: nothing opens and nothing renders', () => {
     jest.isolateModules(() => {
         (global as unknown as { __DEV__: boolean }).__DEV__ = true;
@@ -157,48 +167,27 @@ it('Sentry off: nothing opens and nothing renders', () => {
     });
 });
 
-describe('the feedback event processor', () => {
-    type Ev = { type?: string; user?: unknown; breadcrumbs?: unknown; tags?: unknown; contexts?: unknown; extra?: unknown };
-    const processor = () => processEvent as unknown as (e: Ev) => Ev;
-    const report = (): Ev => ({
-        type: 'feedback', user: { id: 'u' }, breadcrumbs: [{}], tags: { a: '1' }, extra: { a: 1 },
-        contexts: { feedback: { message: 'm' }, mera_app_state: { subscription_tier: 'pro' }, device: { model: 'x' }, os: {} },
-    });
-
-    it('leaves only the message in a prefilled report, once', () => {
-        feedback.showFeedback({ prefill: 'hello' });
-        const first = processor()(report());
-        expect(first).toEqual({ type: 'feedback', contexts: { feedback: { message: 'm' } } });
-        expect(processor()(report())).toEqual(report());
-    });
-
-    it('keeps an ordinary report whole (support id rides the user)', () => {
-        feedback.showFeedback();
-        const ev = { ...report(), user: { id: 'u', support_id: '12345678' } };
-        expect(processor()(ev).user).toEqual({ id: 'u', support_id: '12345678' });
-    });
-
-    it('leaves non-feedback events alone and keeps the flag for the feedback', () => {
-        feedback.showFeedback({ prefill: 'hello' });
-        const err = { type: undefined, user: { id: 'u' } } as Ev;
-        expect(processor()(err).user).toEqual({ id: 'u' });
-        expect(processor()(report()).user).toBeUndefined();
-    });
-});
-
-// The real @sentry/core client with the app's own integration, down to the bytes a
-// transport would send: core adds the trace back after every event processor.
+// The real @sentry/core client with the app's own integration and the real breadcrumbs
+// one, down to the bytes a transport would send: core adds the trace back after every
+// event processor.
 describe('the envelope of a report', () => {
     const core = jest.requireActual('@sentry/core');
     const bodies: string[] = [];
     let client: { flush: (ms?: number) => PromiseLike<boolean> };
 
     beforeAll(() => {
+        const { breadcrumbsIntegration } = jest.requireActual('@sentry/browser');
         const c = new core.ServerRuntimeClient({
             dsn: 'https://key@o1.ingest.sentry.io/1',
             release: 'app@1',
             normalizeDepth: 3,
-            integrations: [anonymise],
+            beforeBreadcrumb,
+            integrations: [
+                breadcrumbsIntegration({ console: false, dom: false, fetch: false, history: false, xhr: false, sentry: true }),
+                // The device's processors are async, so a report is still in flight after capture.
+                { name: 'SlowNative', processEvent: (event: unknown) => new Promise((done) => setImmediate(done, event)) },
+                anonymise,
+            ],
             stackParser: () => [],
             transport: (options: unknown) =>
                 core.createTransport(options, async ({ body }: { body: string | Uint8Array }) => {
@@ -211,50 +200,89 @@ describe('the envelope of a report', () => {
         core.getIsolationScope().setUser({ id: 'user-secret-id', support_id: '87654321' });
         client = c;
     });
+    beforeEach(() => {
+        core.getIsolationScope().clearBreadcrumbs();
+        bodies.length = 0;
+    });
 
-    async function report(prefill: boolean) {
+    const open = (prefill: boolean) => feedback.showFeedback(prefill ? { prefill: 'the story does not fit' } : undefined);
+    // What the widget passes on submit.
+    const send = () =>
+        core.captureFeedback(
+            { message: 'the story does not fit', name: '', email: '', source: 'widget', associatedEventId: core.lastEventId() },
+            { includeReplay: true },
+        );
+    async function sent() {
+        await client.flush(1000);
+        const all = bodies.splice(0).map((raw) => {
+            const [header, , payload] = raw.split('\n').map((line) => JSON.parse(line));
+            return { raw, header, payload };
+        });
+        expect(all).toHaveLength(1);
+        return all[0];
+    }
+    async function errorThenReport(prefill: boolean) {
         const errorId: string = core.captureException(new Error('boom'));
         const traceId: string = core.getCurrentScope().getPropagationContext().traceId;
-        feedback.showFeedback(prefill ? { prefill: 'the story does not fit' } : undefined);
-        await client.flush(1000);
-        bodies.length = 0;
-        // What the widget passes on submit.
-        core.captureFeedback({
-            message: 'the story does not fit',
-            name: '',
-            email: '',
-            source: 'widget',
-            associatedEventId: core.lastEventId(),
-        });
-        await client.flush(1000);
-        expect(bodies).toHaveLength(1);
-        const [header, , payload] = bodies[0].split('\n').map((line) => JSON.parse(line));
-        return { raw: bodies[0], header, payload, errorId, traceId };
+        await sent();
+        open(prefill);
+        send();
+        return { ...(await sent()), errorId, traceId };
     }
+    const expectAnonymous = ({ header, payload }: { header: any; payload: any }) => {
+        expect(header.trace).toBeUndefined();
+        expect(payload.user).toBeUndefined();
+        expect(payload.contexts).toEqual({ feedback: { message: 'the story does not fit' } });
+    };
 
     it('a prefilled report carries no error link, trace id or user', async () => {
-        const { raw, header, payload, errorId, traceId } = await report(true);
-        expect(raw).not.toContain(errorId);
-        expect(raw).not.toContain(traceId);
-        expect(raw).not.toContain('user-secret-id');
-        expect(raw).not.toContain('87654321');
-        expect(header.trace).toBeUndefined();
-        expect(payload.contexts).toEqual({ feedback: { message: 'the story does not fit' } });
+        const report = await errorThenReport(true);
+        for (const secret of [report.errorId, report.traceId, 'user-secret-id', '87654321']) {
+            expect(report.raw).not.toContain(secret);
+        }
+        expectAnonymous(report);
+    });
+
+    it('the next error does not carry the report id', async () => {
+        const report = await errorThenReport(true);
+        core.captureException(new Error('later'));
+        expect((await sent()).raw).not.toContain(report.header.event_id);
     });
 
     it('an ordinary report keeps its error link, trace and user', async () => {
-        const { header, payload, errorId, traceId } = await report(false);
+        const { header, payload, errorId, traceId } = await errorThenReport(false);
         expect(payload.contexts.feedback.associated_event_id).toBe(errorId);
         expect(payload.contexts.trace.trace_id).toBe(traceId);
         expect(header.trace.trace_id).toBe(traceId);
         expect(payload.user.id).toBe('user-secret-id');
     });
 
+    it('a prefilled report stays anonymous when an ordinary sheet opens while it is processing', async () => {
+        open(true);
+        send();
+        open(false);
+        expectAnonymous(await sent());
+    });
+
+    it('an ordinary report stays whole when a prefilled sheet opens while it is processing', async () => {
+        open(false);
+        send();
+        open(true);
+        expect((await sent()).payload.user.id).toBe('user-secret-id');
+        open(false);
+    });
+
+    it('a prefilled sheet closed without sending leaves the next report whole', async () => {
+        open(true);
+        feedback.finishPrefilledReport(false);
+        send();
+        expect((await sent()).payload.user.id).toBe('user-secret-id');
+    });
+
     it('a failing trace strip still sends the report', () => {
-        const hooks: Array<(e: unknown) => void> = [];
-        anonymise.setup!({ on: (_: string, cb: (e: unknown) => void) => hooks.push(cb) });
-        feedback.showFeedback({ prefill: 'x' });
-        processEvent({ type: 'feedback', event_id: 'id-1' });
-        expect(() => hooks[0](Object.freeze({ event_id: 'id-1', contexts: Object.freeze({ trace: {} }) }))).not.toThrow();
+        const hooks: Record<string, (...args: any[]) => void> = {};
+        anonymise.setup!({ on: (name: string, cb: (...args: any[]) => void) => (hooks[name] = cb) });
+        const frozen = Object.freeze({ contexts: Object.freeze({ trace: {} }) });
+        expect(() => hooks.beforeSendEvent(frozen, { anonymous: true })).not.toThrow();
     });
 });

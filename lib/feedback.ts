@@ -47,6 +47,8 @@ export function showFeedback(opts?: { prefill?: string }): void {
   }
   const prefill = opts?.prefill;
   if (prefill) {
+    // Also drops a screenshot an earlier unsent draft left attached.
+    feedbackWidgetInternals().reset();
     feedbackWidgetInternals()._savedState.description = prefill;
     prefilledReportOpen = true;
     setPrefilledReportPending(true);

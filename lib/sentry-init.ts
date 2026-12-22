@@ -8,6 +8,7 @@
 // Sentry.init is idempotent (subsequent calls are no-ops), so importing
 // from both entry paths is safe.
 
+import type { Client, EventHint } from '@sentry/core';
 import * as Sentry from '@sentry/react-native';
 
 import { getStaticAppContext } from './observability/app-context';
@@ -244,28 +245,29 @@ export const SENTRY_ENABLED =
 // is sent anonymously: the message only, no user, breadcrumbs, tags, extras,
 // app and device contexts, error link or trace id. beforeSend does NOT run for
 // feedback events, so the strip is an event processor (an integration's
-// processEvent, which the tests' partial Sentry mocks tolerate), and it consumes
-// the flag once because processing is async and may finish after the sheet closes.
+// processEvent, which the tests' partial Sentry mocks tolerate). Processing is
+// async, so the report is marked when it is SENT: its hint reaches every later
+// hook and never leaves the device.
 let prefilledReportPending = false;
 export function setPrefilledReportPending(value: boolean): void {
   prefilledReportPending = value;
 }
 
-// The id of the report processEvent anonymised. An id, not the object:
-// normalizeDepth hands later hooks a copy.
-let anonymousEventId: string | undefined;
-
-type SentEvent = { event_id?: string; contexts?: { trace?: unknown }; sdkProcessingMetadata?: { dynamicSamplingContext?: unknown } };
+type ReportHint = EventHint & { anonymous?: boolean };
 
 const anonymisePrefilledFeedback = {
   name: 'AnonymisePrefilledFeedback',
   setupOnce() {},
   // @sentry/core adds contexts.trace and the envelope header's trace AFTER every
   // event processor; beforeSendEvent is the last hook before the envelope.
-  setup(client: { on(hook: 'beforeSendEvent', callback: (event: SentEvent) => void): unknown }) {
-    client.on('beforeSendEvent', (event) => {
-      if (!anonymousEventId || event.event_id !== anonymousEventId) return;
-      anonymousEventId = undefined;
+  setup(client: Client) {
+    client.on('beforeSendFeedback', (_event, hint) => {
+      if (!prefilledReportPending || !hint) return;
+      prefilledReportPending = false;
+      (hint as ReportHint).anonymous = true;
+    });
+    client.on('beforeSendEvent', (event, hint) => {
+      if (!(hint as ReportHint | undefined)?.anonymous) return;
       // A throw here would lose the report.
       try {
         delete event.contexts?.trace;
@@ -273,8 +275,8 @@ const anonymisePrefilledFeedback = {
       } catch {}
     });
   },
-  processEvent<T extends { type?: string; event_id?: string; user?: unknown; breadcrumbs?: unknown; tags?: unknown; extra?: unknown; contexts?: unknown }>(event: T): T {
-    if (event.type === 'feedback' && prefilledReportPending) {
+  processEvent<T extends { type?: string; user?: unknown; breadcrumbs?: unknown; tags?: unknown; extra?: unknown; contexts?: unknown }>(event: T, hint?: ReportHint): T {
+    if (event.type === 'feedback' && hint?.anonymous) {
       delete event.user;
       delete event.breadcrumbs;
       delete event.tags;
@@ -283,8 +285,6 @@ const anonymisePrefilledFeedback = {
       // Within it, the message only: associated_event_id names the last error, which carries user.id.
       const feedback = (event.contexts as { feedback?: { message?: unknown } } | undefined)?.feedback;
       event.contexts = feedback ? { feedback: { message: feedback.message } } : undefined;
-      anonymousEventId = event.event_id;
-      prefilledReportPending = false;
     }
     return event;
   },
@@ -369,7 +369,10 @@ if (SENTRY_ENABLED) {
     // regardless of the flag above, so a future regression can't leak content.
     // Record-time scrub: a crumb is clean before it can ride on anything,
     // including a native crash that never passes through beforeSend.
-    beforeBreadcrumb(breadcrumb) {
+    beforeBreadcrumb(breadcrumb, hint) {
+      // The breadcrumbs integration records every sent event's id: a report's
+      // would ride on the next error, next to user.id.
+      if (hint?.event?.type === 'feedback') return null;
       return keepBreadcrumb(breadcrumb);
     },
     beforeSend(event) {
