@@ -11,9 +11,10 @@
 // keychain credentials are leftovers from a previous install.
 //
 // What happens at the boundary: the session cookie keys and the ACCOUNT
-// credentials (attest keyId, device UUID) are cleared. Consequence, deliberate and product-consistent: any user (email users
-// included) who uninstalls and reinstalls lands signed out on the welcome
-// view and signs back in. This is an install-boundary reset, not a silent
+// credentials (attest keyId, device UUID) are cleared. Consequence: a reinstall
+// lands signed out on the welcome view and signs back in. On iOS the surviving
+// session token is set aside first, so that sign-in can keep the same account
+// (lib/device-auth.ts). This is an install-boundary reset, not a silent
 // logout — the never-silent-logout invariant guards MID-SESSION state, and
 // after a reinstall the local identity is already gone (cached_user_id died
 // with the app); the surviving cookie is the anomaly being corrected.
@@ -24,16 +25,21 @@
 // clears nothing and leaves the marker unwritten (retried next launch).
 
 import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
 import logger from '@/lib/logger';
 import { releaseAuthReadQuarantine } from '@/lib/security/install-boundary-latch';
-import { secureStore } from '@/lib/utils/secure-store-adapter';
+import { CHUNK_MARKER, secureStore } from '@/lib/utils/secure-store-adapter';
 
 const APP_SLUG = Constants.expoConfig?.slug || 'app';
 
 /** Settings-table marker whose ABSENCE (alongside an absent identity) marks a
  *  fresh install. Never in SecureStore — it must die with the uninstall. */
 export const HAS_LAUNCHED_SETTING_KEY = 'has_launched';
+
+/** The surviving session token of a previous install, as one `name=value`
+ *  cookie. Only lib/device-auth.ts reads it, to bind the new App Attest key. */
+export const PREVIOUS_SESSION_STORE_KEY = `${APP_SLUG}_previous_session`;
 
 // Cleared at the boundary.
 const BOUNDARY_CLEARED_KEYS = [
@@ -61,6 +67,36 @@ export function wasInstallBoundaryReset(): boolean {
   return resetThisProcess;
 }
 
+/** Copy the live session token aside before the cookie is cleared. No live
+ *  cookie leaves an earlier copy alone. Never throws: a failure means the plain
+ *  clear. */
+async function keepPreviousSession(): Promise<void> {
+  try {
+    const key = `${APP_SLUG}_cookie`;
+    let raw = await secureStore.getItemAsync(key);
+    // @better-auth/expo splits a large jar over `<key>.<i>`.
+    if (raw?.startsWith(CHUNK_MARKER)) {
+      let joined = '';
+      for (let i = 0; i < Number(raw.slice(CHUNK_MARKER.length)); i++) {
+        joined += (await secureStore.getItemAsync(`${key}.${i}`)) ?? '';
+      }
+      raw = joined;
+    }
+    if (!raw) return;
+    const jar = JSON.parse(raw) as Record<string, { value?: string; expires?: string | null } | null>;
+    for (const [name, cookie] of Object.entries(jar ?? {})) {
+      if (!name.endsWith('session_token') || !cookie?.value) continue;
+      if (cookie.expires && new Date(cookie.expires).getTime() <= Date.now()) continue;
+      await secureStore.setItemAsync(PREVIOUS_SESSION_STORE_KEY, `${name}=${cookie.value}`);
+    }
+  } catch (error) {
+    // Name only: a parse error message quotes the text it failed on.
+    logger.warn('[install-boundary] could not keep the previous session', {
+      errorName: error instanceof Error ? error.name : typeof error,
+    });
+  }
+}
+
 /**
  * Run once per process, BEFORE any identity gate reads the keychain. Safe to
  * call on every launch pass — it latches, like purgeOrphanedLocalData.
@@ -85,6 +121,8 @@ export async function enforceInstallBoundary(): Promise<void> {
     // settings table survived — an app UPDATE, never a reinstall.
     const localUserId = await getSetting('cached_user_id');
     if (!localUserId) {
+      // iOS only: elsewhere the keychain does not outlive the app.
+      if (Platform.OS === 'ios') await keepPreviousSession();
       let clearedAny = false;
       for (const key of BOUNDARY_CLEARED_KEYS) {
         try {

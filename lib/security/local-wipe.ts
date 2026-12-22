@@ -21,7 +21,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import logger from '@/lib/logger';
 import { yieldToEventLoop } from '@/lib/scheduler/idle';
-import { HAS_LAUNCHED_SETTING_KEY } from '@/lib/security/install-boundary';
+import {
+  HAS_LAUNCHED_SETTING_KEY,
+  PREVIOUS_SESSION_STORE_KEY,
+} from '@/lib/security/install-boundary';
 import { secureStore } from '@/lib/utils/secure-store-adapter';
 
 const APP_SLUG = Constants.expoConfig?.slug || 'app';
@@ -62,6 +65,8 @@ const APP_SLUG = Constants.expoConfig?.slug || 'app';
 const SECURE_STORE_KEYS = [
   `${APP_SLUG}_cookie`,
   `${APP_SLUG}_session_data`,
+  // A reinstall's set-aside session token (install-boundary.ts).
+  PREVIOUS_SESSION_STORE_KEY,
   `${APP_SLUG}_pin_record`,
   `${APP_SLUG}_pin_attempts`,
   `${APP_SLUG}_app_lock_enabled`,

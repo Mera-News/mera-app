@@ -8,7 +8,7 @@ import * as Sentry from '@sentry/react-native';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { TurboModuleRegistry } from 'react-native';
+import { Platform, TurboModuleRegistry } from 'react-native';
 import Purchases from 'react-native-purchases';
 import {
     useLoggedInGate,
@@ -1274,6 +1274,102 @@ describe('enforceInstallBoundary', () => {
 
         // A second pass that really ran would have stamped the marker again.
         expect(await getSetting(HAS_LAUNCHED_SETTING_KEY)).toBeNull();
+    });
+
+    describe('the previous session (a reinstall keeps the account)', () => {
+        const SLOT = key('previous_session');
+        const TOKEN = 'tok-secret.sig%3D';
+        const jar = (expires: string | null = null) =>
+            JSON.stringify({
+                '__Secure-better-auth.session_token': { value: TOKEN, expires },
+                '__Secure-better-auth.session_data': { value: 'data-secret', expires: null },
+            });
+        const kept = `__Secure-better-auth.session_token=${TOKEN}`;
+
+        it('keeps only the session token of a surviving session, and still clears the five', async () => {
+            await seedKeychain(CREDENTIALS);
+            await secureStore.setItemAsync(key('cookie'), jar(new Date(Date.now() + 86_400_000).toISOString()));
+
+            await enforceInstallBoundary();
+
+            expect(secureStoreDump()[SLOT]).toBe(kept);
+            expect(present(CREDENTIALS)).toEqual([]);
+        });
+
+        it('reads a cookie jar split into chunks', async () => {
+            const raw = jar();
+            await secureStore.setItemAsync(key('cookie'), '\u0001ba-chunks:2');
+            await secureStore.setItemAsync(`${key('cookie')}.0`, raw.slice(0, 40));
+            await secureStore.setItemAsync(`${key('cookie')}.1`, raw.slice(40));
+
+            await enforceInstallBoundary();
+
+            expect(secureStoreDump()[SLOT]).toBe(kept);
+        });
+
+        it('does not keep an expired cookie, and leaves an existing slot alone', async () => {
+            await secureStore.setItemAsync(SLOT, 'earlier');
+            await secureStore.setItemAsync(key('cookie'), jar(new Date(Date.now() - 1000).toISOString()));
+
+            await enforceInstallBoundary();
+
+            expect(secureStoreDump()[SLOT]).toBe('earlier');
+        });
+
+        it('a second pass after a kill between the clear and the marker leaves the slot alone', async () => {
+            await secureStore.setItemAsync(SLOT, kept);
+
+            await enforceInstallBoundary();
+
+            expect(secureStoreDump()[SLOT]).toBe(kept);
+        });
+
+        it('a locked keychain on the cookie keeps nothing and blocks nothing', async () => {
+            await secureStore.setItemAsync(key('cookie'), jar());
+            failSecureStore(key('cookie'), 'get');
+
+            await expect(enforceInstallBoundary()).resolves.toBeUndefined();
+
+            expect(secureStoreDump()[SLOT]).toBeUndefined();
+            expect(await getSetting(HAS_LAUNCHED_SETTING_KEY)).toBe('1');
+        });
+
+        it('a slot that cannot be written falls back to the plain clear, and nothing logs the token', async () => {
+            const warn = track(jest.spyOn(logger, 'warn'));
+            const capture = track(jest.spyOn(logger, 'captureException'));
+            await secureStore.setItemAsync(key('cookie'), jar());
+            failSecureStore(SLOT, 'set');
+
+            await enforceInstallBoundary();
+
+            expect(present(['cookie'])).toEqual([]);
+            expect(await getSetting(HAS_LAUNCHED_SETTING_KEY)).toBe('1');
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('previous session'), expect.anything());
+            expect(JSON.stringify([warn.mock.calls, capture.mock.calls])).not.toContain('tok-secret');
+        });
+
+        it.each([HAS_LAUNCHED_SETTING_KEY, 'cached_user_id'])(
+            'an app update (%s present) never writes the slot',
+            async (setting) => {
+                await setSetting(setting, '1');
+                await secureStore.setItemAsync(key('cookie'), jar());
+
+                await enforceInstallBoundary();
+
+                expect(secureStoreDump()[SLOT]).toBeUndefined();
+            },
+        );
+
+        it('Android keeps no copy', async () => {
+            const os = Platform.OS;
+            (Platform as { OS: string }).OS = 'android';
+            await secureStore.setItemAsync(key('cookie'), jar());
+
+            await enforceInstallBoundary();
+            (Platform as { OS: string }).OS = os;
+
+            expect(secureStoreDump()[SLOT]).toBeUndefined();
+        });
     });
 
     describe('auth-read quarantine (the get-session race)', () => {

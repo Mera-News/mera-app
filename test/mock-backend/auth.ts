@@ -168,6 +168,10 @@ export const authHandlers: RequestHandler[] = [
         signedIn({ trialAvailable: false, minted: false }),
     ),
     http.post('*/api/auth/device/attest/ios', () => HttpResponse.json({ ok: true })),
+    // Signed in only: the launch bind and the reinstall bind (`bindOnly`).
+    http.post('*/api/auth/device/convert', ({ request }) =>
+        sessionOf(request) ? HttpResponse.json({ status: 'bound', supportId: null }) : error(401, 'UNAUTHORIZED'),
+    ),
     // Test accounts (dev builds only; the e2e release build never calls them).
     http.post('*/api/auth/test-account/sign-in', () => signedIn({ trialAvailable: false, minted: false })),
     http.post('*/api/auth/test-account/delete', () => HttpResponse.json({ status: 'deleted' })),

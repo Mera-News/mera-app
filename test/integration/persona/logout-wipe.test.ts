@@ -66,6 +66,7 @@ const key = (suffix: string) => `${SLUG}_${suffix}`;
 const SECURE_STORE_KEYS = [
     key('cookie'),
     key('session_data'),
+    key('previous_session'),
     key('pin_record'),
     key('pin_attempts'),
     key('app_lock_enabled'),
@@ -232,6 +233,7 @@ async function seedSignedInDevice(): Promise<void> {
     await secureStore.setItemAsync('async_inference_pending_job_privkey', 'legacy-key');
     await secureStore.setItemAsync(key('pin_attempts'), '{"failCount":1,"lockedUntil":0}');
     await secureStore.setItemAsync(key('pin_force_reset_v1'), '1');
+    await secureStore.setItemAsync(key('previous_session'), 'better-auth.session_token=old');
     for (const credential of DEVICE_CREDENTIALS) await secureStore.setItemAsync(credential, 'device');
     await AsyncStorage.setItem(CAPABILITY_TOKEN, 'capability');
     useUserStore.setState({ userId: ME });

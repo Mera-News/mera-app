@@ -40,6 +40,7 @@
 import * as Application from 'expo-application';
 import Constants from 'expo-constants';
 import * as Crypto from 'expo-crypto';
+import * as Linking from 'expo-linking';
 import { Platform } from 'react-native';
 
 import {
@@ -55,7 +56,9 @@ import {
   requestIntegrityToken,
 } from '@/modules/mera-device-attest';
 import { authClient } from '@/lib/auth-client';
+import { AUTH_ENDPOINT } from '@/lib/config/endpoints';
 import logger from '@/lib/logger';
+import { PREVIOUS_SESSION_STORE_KEY } from '@/lib/security/install-boundary';
 import { secureStore } from '@/lib/utils/secure-store-adapter';
 
 const APP_SLUG = Constants.expoConfig?.slug || 'app';
@@ -94,7 +97,8 @@ export const TEST_ACCOUNT_HANDLE_PATTERN = /^[a-z0-9][a-z0-9-]{1,39}$/;
 
 /**
  * Sever this device's ACCOUNT binding. Called on account DELETION
- * (ManageDataScreen) and by the refusal recovery below — never on logout:
+ * (ManageDataScreen); the refusal recovery below severs the same credentials
+ * but keeps the previous-session slot — never on logout:
  * since S10, sign-out PRESERVES the credentials so logging in resumes the
  * same account. The server also deletes the device record when deletion is
  * requested, so this is the client half of the same severing.
@@ -103,13 +107,19 @@ export const TEST_ACCOUNT_HANDLE_PATTERN = /^[a-z0-9][a-z0-9-]{1,39}$/;
  * Each failure logs one warn line naming the slot, never its value.
  */
 export async function clearDeviceAuthCredentials(): Promise<void> {
-  for (const key of [
-    APP_ATTEST_KEY_ID_STORE_KEY,
-    APP_ATTEST_KEY_PROVEN_STORE_KEY,
-    DEVICE_ID_STORE_KEY,
-    RETIRED_DEVICE_REF_STORE_KEY,
-    TEST_ACCOUNT_HANDLE_STORE_KEY,
-  ]) {
+  await deleteSlots([...DEVICE_CREDENTIAL_KEYS, PREVIOUS_SESSION_STORE_KEY]);
+}
+
+const DEVICE_CREDENTIAL_KEYS = [
+  APP_ATTEST_KEY_ID_STORE_KEY,
+  APP_ATTEST_KEY_PROVEN_STORE_KEY,
+  DEVICE_ID_STORE_KEY,
+  RETIRED_DEVICE_REF_STORE_KEY,
+  TEST_ACCOUNT_HANDLE_STORE_KEY,
+];
+
+async function deleteSlots(keys: string[]): Promise<void> {
+  for (const key of keys) {
     try {
       await secureStore.deleteItemAsync(key);
     } catch (error) {
@@ -277,7 +287,7 @@ type AttestPlatform = 'ios' | 'android' | 'dev';
  */
 type FlowTarget =
   | { kind: 'sign-in'; resumeOnly?: boolean }
-  | { kind: 'convert'; bindOnly?: boolean; onPost?: () => void };
+  | { kind: 'convert'; bindOnly?: boolean; onPost?: () => void; cookie?: string };
 
 interface FlowResponse {
   path: string;
@@ -295,7 +305,35 @@ async function finalPost(
   }
   target.onPost?.();
   const convertBody = target.bindOnly ? { platform, bindOnly: true, ...body } : { platform, ...body };
-  return { path: '/device/convert', data: await post('/device/convert', convertBody) };
+  const data = target.cookie
+    ? await postWithCookie('/device/convert', target.cookie, convertBody)
+    : await post('/device/convert', convertBody);
+  return { path: '/device/convert', data };
+}
+
+/** A plain POST carrying a kept cookie: the auth client overwrites the cookie
+ *  header from its own storage. A transport error is replaced, so nothing from
+ *  the request can reach a log. */
+async function postWithCookie(path: string, cookie: string, body: Record<string, unknown>): Promise<unknown> {
+  const scheme = Constants.expoConfig?.scheme;
+  let response: Response;
+  try {
+    response = await fetch(`${AUTH_ENDPOINT.replace(/\/+$/, '')}/api/auth${path}`, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: {
+        'content-type': 'application/json',
+        cookie,
+        'expo-origin': Linking.createURL('', { scheme: Array.isArray(scheme) ? scheme[0] : scheme }),
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new TypeError('Network request failed');
+  }
+  const data = (await response.json().catch(() => null)) as { code?: string } | null;
+  if (!response.ok) throw new ServerRejection(path, response.status, data?.code);
+  return data;
 }
 
 /** Fields read off a sign-in response. Anything else is ignored, which is
@@ -483,6 +521,28 @@ async function signInIos(target: FlowTarget): Promise<FlowResponse> {
   }
 }
 
+/** The statuses that mean the kept session will not take this phone. */
+const BIND_REFUSED = [400, 401, 403, 404];
+
+/** First sign-in after a reinstall: bind this install's key to the account whose
+ *  session survived, then sign in, which finds it bound. A refusal signs in as
+ *  usual. Anything else (offline, 429, 5xx, attestation) throws: signing in now
+ *  would bind the key to a new account and lose the old one. The slot goes only
+ *  once a sign-in has succeeded. */
+async function signInIosAfterReinstall(cookie: string, target: FlowTarget): Promise<FlowResponse> {
+  try {
+    const bind = await signInIos({ kind: 'convert', bindOnly: true, cookie });
+    // A 200 that is not this route's answer (a captive portal) is not a bind.
+    parseConvert(bind.data);
+  } catch (error) {
+    if (!(error instanceof ServerRejection && BIND_REFUSED.includes(error.status ?? 0))) throw error;
+  }
+  const response = await signInIos(target);
+  requireUserId(response.path, response.data as SessionResponseLike);
+  await deleteSlots([PREVIOUS_SESSION_STORE_KEY]);
+  return response;
+}
+
 async function signInAndroid(target: FlowTarget): Promise<FlowResponse> {
   const nonce = await fetchNonce('integrity');
   // Resolved BEFORE the token request: it is an input to the bound nonce.
@@ -589,7 +649,14 @@ async function pickFlow(target: FlowTarget): Promise<(() => Promise<FlowResponse
   const token = readDevBypassToken();
   if (token) return () => signInDev(token, target);
   if (!(await isSupported())) return null;
-  if (Platform.OS === 'ios') return () => signInIos(target);
+  if (Platform.OS === 'ios') {
+    // Read once, strictly: an unreadable slot is not an empty one.
+    const previous =
+      target.kind === 'sign-in' && !target.resumeOnly
+        ? await secureStore.getItemAsync(PREVIOUS_SESSION_STORE_KEY)
+        : null;
+    return previous ? () => signInIosAfterReinstall(previous, target) : () => signInIos(target);
+  }
   if (Platform.OS === 'android') return () => signInAndroid(target);
   return null;
 }
@@ -757,7 +824,8 @@ export async function signInWithDevice({ resumeOnly = false }: { resumeOnly?: bo
         logger.warn('[device-auth] stored credential refused; severing and re-enrolling once', {
           code: (error as ServerRejection).code,
         });
-        await clearDeviceAuthCredentials();
+        // Not the previous-session slot: only a successful sign-in drops it.
+        await deleteSlots(DEVICE_CREDENTIAL_KEYS);
         parsed = await runFlow();
       }
     }

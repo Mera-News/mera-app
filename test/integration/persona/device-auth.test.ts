@@ -956,3 +956,158 @@ describe('resumeOnly', () => {
         expect(await resume()).toMatchObject({ status: 'success', userId: OTHER, minted: true });
     });
 });
+
+// A reinstall keeps the account: the install boundary kept the old session's token, and the first
+// sign-in binds this install's new key to that account before signing in.
+describe('after a reinstall (the kept session)', () => {
+    const SLOT = `${SLUG}_previous_session`;
+    const KEPT = 'better-auth.session_token=tok-secret.sig';
+    const CONVERT = '*/api/auth/device/convert';
+    const bound = () => HttpResponse.json({ status: 'bound', supportId: null });
+    const order = () => sent.map((s) => s.path).filter((p) => p !== '/device/nonce');
+
+    let convertHeaders: Headers[] = [];
+    function onConvert(answer: () => Response = bound) {
+        server.use(
+            http.post(CONVERT, ({ request }) => {
+                convertHeaders.push(request.headers);
+                return answer();
+            }),
+        );
+    }
+
+    beforeEach(async () => {
+        convertHeaders = [];
+        await seed({ [SLOT]: KEPT });
+    });
+
+    it('binds the new key with the kept cookie, then signs in, then deletes the slot', async () => {
+        let slotAtSignIn: string | undefined;
+        onConvert();
+        server.use(http.post(SIGN_IN('ios'), () => void (slotAtSignIn = dump()[SLOT])));
+
+        const result = await signInWithDevice();
+
+        expect(result).toMatchObject({ status: 'success', userId: ME, minted: false });
+        expect(order()).toEqual(['/device/attest/ios', '/device/convert', '/device/sign-in/ios']);
+        const [body] = await bodiesTo('/device/convert');
+        expect(body).toMatchObject({ platform: 'ios', bindOnly: true, keyId: 'key-1' });
+        expect(convertHeaders[0].get('cookie')).toBe(KEPT);
+        expect(convertHeaders[0].get('expo-origin')).toBeTruthy();
+        expect(slotAtSignIn).toBe(KEPT);
+        expect(dump()[SLOT]).toBeUndefined();
+    });
+
+    it.each([400, 401, 403, 404])('a %i refusal signs in as today and deletes the slot', async (status) => {
+        onConvert(() => rejection(status, 'REFUSED'));
+        server.use(
+            http.post(SIGN_IN('ios'), () => HttpResponse.json({ user: { id: OTHER }, minted: true })),
+        );
+
+        const result = await signInWithDevice();
+
+        expect(result).toMatchObject({ status: 'success', userId: OTHER, minted: true });
+        expect(dump()[SLOT]).toBeUndefined();
+    });
+
+    it.each([
+        ['offline', () => HttpResponse.error(), 'network'],
+        ['429', () => rejection(429, 'TOO_MANY_REQUESTS'), 'unknown'],
+        ['500', () => rejection(500, 'BOOM'), 'unknown'],
+        ['503', () => rejection(503, 'DEVICE_ATTESTATION_UNAVAILABLE'), 'attestation-unavailable'],
+        ['a 200 that is not the route', () => HttpResponse.text('<html>portal</html>'), 'unknown'],
+    ])('%s keeps the slot and never signs in; the next tap finishes', async (_name, answer, reason) => {
+        onConvert(answer as () => Response);
+
+        await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason });
+
+        expect(countTo('/device/sign-in/ios')).toBe(0);
+        expect(dump()[SLOT]).toBe(KEPT);
+        expect(JSON.stringify([log.warn.mock.calls, log.captureException.mock.calls, log.captureMessage.mock.calls])).not.toContain('tok-secret');
+
+        onConvert();
+        await expect(signInWithDevice()).resolves.toMatchObject({ status: 'success', userId: ME });
+        expect(countTo('/device/convert')).toBe(2);
+        expect(dump()[SLOT]).toBeUndefined();
+    });
+
+    it('an attestation fault keeps the slot and never signs in', async () => {
+        mockAttest.generateAssertion.mockRejectedValue(
+            Object.assign(new Error('unavailable'), { code: 'ERR_ATTEST_SERVER_UNAVAILABLE' }),
+        );
+
+        await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'attestation-unavailable' });
+
+        expect(countTo('/device/sign-in/ios')).toBe(0);
+        expect(dump()[SLOT]).toBe(KEPT);
+    });
+
+    it('a sign-in that fails after the bind keeps the slot; the next tap finishes', async () => {
+        onConvert();
+        answerInOrder(SIGN_IN('ios'), () => HttpResponse.error());
+
+        await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'network' });
+        expect(dump()[SLOT]).toBe(KEPT);
+
+        await expect(signInWithDevice()).resolves.toMatchObject({ status: 'success', userId: ME });
+        expect(countTo('/device/convert')).toBe(2);
+        expect(dump()[SLOT]).toBeUndefined();
+    });
+
+    it('the refusal recovery does not drop the slot: it binds the fresh key again', async () => {
+        await seed({ [KEY_SLOT]: 'dead-key' });
+        onConvert();
+        answerInOrder(SIGN_IN('ios'), () => rejection(403, 'ACCOUNT_DELETED'), () => HttpResponse.error());
+
+        await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'network' });
+
+        expect(countTo('/device/convert')).toBe(2);
+        expect(dump()[SLOT]).toBe(KEPT);
+    });
+
+    it('an unreadable slot fails retryable and never signs in', async () => {
+        failSecureStore(SLOT, 'get');
+
+        await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'unknown' });
+
+        expect(countTo('/device/sign-in/ios')).toBe(0);
+        expect(countTo('/device/attest/ios')).toBe(0);
+    });
+
+    it('is ignored by a resume-only sign-in', async () => {
+        await seed({ [KEY_SLOT]: 'stored-key' });
+
+        await signInWithDevice({ resumeOnly: true });
+
+        expect(countTo('/device/convert')).toBe(0);
+        expect(dump()[SLOT]).toBe(KEPT);
+    });
+
+    it.each(['EXPO_PUBLIC_DEVICE_ATTEST_DEV_TOKEN', 'EXPO_PUBLIC_TEST_ACCOUNT_TOKEN'])(
+        'is ignored by the dev-build path of %s',
+        async (name) => {
+            process.env[name] = 'dev-token';
+
+            await expect(signInWithDevice()).resolves.toMatchObject({ status: 'success' });
+            delete process.env[name];
+
+            expect(countTo('/device/convert')).toBe(0);
+            expect(dump()[SLOT]).toBe(KEPT);
+        },
+    );
+
+    it('is ignored on Android', async () => {
+        (Platform as { OS: string }).OS = 'android';
+
+        await expect(signInWithDevice()).resolves.toMatchObject({ status: 'success' });
+
+        expect(countTo('/device/convert')).toBe(0);
+        expect(dump()[SLOT]).toBe(KEPT);
+    });
+
+    it('account deletion clears it', async () => {
+        await clearDeviceAuthCredentials();
+
+        expect(dump()[SLOT]).toBeUndefined();
+    });
+});
