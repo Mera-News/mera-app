@@ -122,7 +122,7 @@ describe('For You while Mera AI is off', () => {
     const view = await render(<FeedPages />);
     expect(view.getByText('Try Mera AI free for 30 days')).toBeTruthy();
     expect(view.getByText('No payment details required.')).toBeTruthy();
-    expect(view.getByText(/With your free plan/)).toBeTruthy();
+    expect(view.getByText(/On Free you can/)).toBeTruthy();
     expect(view.getByText("If you've set up a profile, it's still on your phone.")).toBeTruthy();
     expect(view.queryByTestId('feed-locked-enable')).toBeNull();
   });
