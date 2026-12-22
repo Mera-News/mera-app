@@ -97,6 +97,8 @@ const ProcessingArea: React.FC<ProcessingAreaProps> = ({ snapshot, onDevice = fa
         return () => {
             clearInterval(timer);
             if (swap) clearTimeout(swap);
+            // Stopped mid-fade: without this the headline stays invisible.
+            opacity.value = 1;
         };
     }, [playing, headlines.length, opacity]);
 

@@ -1,19 +1,19 @@
 // Processing copy: one honest count, no "nothing leaves it", no notify promise.
-import { render, screen } from '@testing-library/react-native';
+import { act, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import ProcessingArea from '@/components/custom/processing/ProcessingArea';
-import type { ProcessingSnapshot } from '@/components/custom/processing/types';
+import { PROCESSING_HEADLINE_CYCLE_MS, type ProcessingSnapshot } from '@/components/custom/processing/types';
 import { initI18nEn } from '@/test/helpers';
 
+const mockOpacity = { value: 1 };
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = require('react-native');
-  const R = require('react');
   return {
     __esModule: true,
     default: { View, Text },
     Easing: { bezier: () => () => 0, linear: () => 0, inOut: () => () => 0, out: () => () => 0, in: () => () => 0, ease: () => 0, cubic: () => 0 },
     useReducedMotion: () => true,
-    useSharedValue: (v: unknown) => R.useRef({ value: v, set(n: unknown) { this.value = n; } }).current,
+    useSharedValue: () => mockOpacity,
     useAnimatedStyle: () => ({}),
     withTiming: (v: unknown) => v,
     withRepeat: (v: unknown) => v,
@@ -57,6 +57,18 @@ it('no stage promises a notification', async () => {
   for (const stage of stages) {
     const { unmount } = await render(<ProcessingArea snapshot={snap({ stage })} />);
     expect(JSON.stringify(screen.toJSON())).not.toMatch(/notify/i);
-    unmount();
+    await unmount();
   }
+});
+
+it('a headline fade cut short by a pause shows the headline again', async () => {
+  jest.useFakeTimers({ doNotFake: ['setImmediate', 'queueMicrotask', 'nextTick'] });
+  const playing = snap({ stage: 'fetching', isStatic: false, animationsActive: true });
+  const { rerender } = await render(<ProcessingArea snapshot={playing} />);
+  await act(async () => jest.advanceTimersByTime(PROCESSING_HEADLINE_CYCLE_MS + 1));
+  expect(mockOpacity.value).toBe(0);
+
+  await rerender(<ProcessingArea snapshot={{ ...playing, animationsActive: false }} />);
+  expect(mockOpacity.value).toBe(1);
+  jest.useRealTimers();
 });

@@ -120,7 +120,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const lastState = useRef<string | null>(null);
   const refined = useRef(false);
   const [scan, setScan] = useState<{ direction: ScanDirection; id: number } | null>(null);
-  const endScan = useCallback(() => setScan(null), []);
+  const endScan = useCallback(() => setScan(null), [setScan]);
   // The current page, written synchronously by onNavigation: two events in one tick must each see the last.
   const navRef = useRef(nav);
   // The page the reader said Not now to: it may not ask again until they leave it (a page can loop requests).

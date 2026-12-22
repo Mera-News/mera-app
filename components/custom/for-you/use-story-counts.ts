@@ -61,14 +61,22 @@ export function resetStoryCountsMemoForTest(): void {
   memo = null;
 }
 
-export function useStoryCounts(): StoryCounts {
-  const suggestions = useForYouSuggestions();
-  const opened = useOpenedStoriesStore((s) => s.articleIds);
-  const minute = useCountsMinute();
+function sharedStoryCounts(
+  suggestions: ForYouSuggestion[],
+  opened: ReadonlySet<string>,
+  minute: number,
+): StoryCounts {
   if (memo && memo.suggestions === suggestions && memo.opened === opened && memo.minute === minute) {
     return memo.result;
   }
   const result = computeStoryCounts(suggestions, { nowMs: minute, openedArticleIds: opened });
   memo = { suggestions, opened, minute, result };
   return result;
+}
+
+export function useStoryCounts(): StoryCounts {
+  const suggestions = useForYouSuggestions();
+  const opened = useOpenedStoriesStore((s) => s.articleIds);
+  const minute = useCountsMinute();
+  return sharedStoryCounts(suggestions, opened, minute);
 }

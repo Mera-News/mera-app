@@ -155,8 +155,10 @@ const PagePager: React.FC<PagePagerProps> = ({
       if (sliding.current) {
         slideId.current++;
         sliding.current = false;
-        setMoving(false);
       }
+      // Always: a page change also cuts a swipe that was still landing, and a
+      // cut landing never settles, so the panels would take no touch again.
+      setMoving(false);
       transit.value = NO_TRANSIT;
       return;
     }
