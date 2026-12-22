@@ -197,6 +197,11 @@ export const authHandlers: RequestHandler[] = [
         setScenario({ trial: 'running', trialEndsAt: endsAt, tier: 'individual' });
         return HttpResponse.json({ result: 'started', endsAt: new Date(endsAt).toISOString() });
     }),
+    // Read only: can this phone still have a trial. A test overrides it to refuse.
+    http.post('*/api/auth/trial/check', ({ request }) => {
+        if (!sessionOf(request)) return error(401, 'UNAUTHORIZED');
+        return getScenario().trial === 'off' ? error(404, 'NOT_FOUND') : HttpResponse.json({ eligible: true });
+    }),
     // network-store PROBE_PATH
     http.get('*/api/auth/ok', () => HttpResponse.json({ ok: true })),
 ];

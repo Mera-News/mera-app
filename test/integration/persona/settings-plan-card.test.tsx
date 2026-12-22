@@ -7,6 +7,7 @@ import React from 'react';
 
 import SettingsUsageCard from '@/components/custom/config-mera/SettingsUsageCard';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
 
 const mockStartTrial = jest.fn();
@@ -56,7 +57,8 @@ it('a trial the account already used turns the button into Subscribe, which open
     expect(mockStartTrial).not.toHaveBeenCalled();
 });
 
-it('a trial that answers used flips the card to Subscribe and starts nothing else', async () => {
+it('a trial that answers used flips the card to Subscribe and does not say why', async () => {
+    const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined as never);
     free(true);
     mockStartTrial.mockImplementation(async () => {
         useSubscriptionStore.setState({ trialOffer: offer(false) });
@@ -65,6 +67,8 @@ it('a trial that answers used flips the card to Subscribe and starts nothing els
     await render(<SettingsUsageCard />);
     await fireEvent.press(await button());
     expect(await screen.findByText('Subscribe')).toBeTruthy();
+    expect(info.mock.calls).toEqual([['Something went wrong']]);
+    info.mockRestore();
     expect(mockOpenProfile).not.toHaveBeenCalled();
 });
 

@@ -4,11 +4,12 @@
 //
 // - `fetchTrialOffer` / `useServerTrialOffer`: a quiet `GetTrialOffer` read mirrored into the
 //   subscription store and the `trial_offer` settings row. A server without the field fails
-//   validation; that is expected and stays out of Sentry.
+//   validation; that is expected and stays out of Sentry. On iPhone an offer enters the store only
+//   after `phoneCanHaveTrial`: a reader who would be refused never sees one, so no reason is shown.
 // - `startTrial`: POST /api/auth/trial/start, bounded to 10 s. No retry daemon, no pending row.
 // - `scheduleTrialNotice`: one local notification 3 days before the end, route `trial-ending`.
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { gql } from '@apollo/client';
 import i18next from 'i18next';
@@ -17,11 +18,15 @@ import client from '@/lib/apollo-client';
 import { authClient, invalidateJwtCache } from '@/lib/auth-client';
 import logger from '@/lib/logger';
 import { useSubscriptionStore, type TrialOfferSnapshot } from '@/lib/stores/subscription-store';
-import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
+import { useUserStore } from '@/lib/stores/user-store';
+import { hydrateMeraAi, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
 
 export type TrialStartResult = 'started' | 'used' | 'offline' | 'failed';
 
 export const TRIAL_START_TIMEOUT_MS = 10_000;
+export const TRIAL_CHECK_TIMEOUT_MS = 3_000;
+/** How long a screen waits for the first offer read before it draws without one. */
+const OFFER_WAIT_MS = 5_000;
 export const TRIAL_NOTICE_LEAD_MS = 3 * 24 * 60 * 60 * 1000;
 export const TRIAL_NOTICE_ID = 'trial-ending';
 
@@ -75,8 +80,53 @@ export async function applyTrialOffer(offer: TrialOfferSnapshot | null, paid: bo
   await scheduleTrialNotice(endsAt);
 }
 
+async function askPhone(): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const ask = async (): Promise<boolean> => {
+    const token = await deviceCheckToken();
+    if (!token) return true;
+    const res = (await authClient.$fetch('/trial/check', { method: 'POST', body: { deviceCheckToken: token } })) as {
+      data?: { eligible?: boolean } | null;
+    };
+    return res?.data?.eligible !== false;
+  };
+  const late = new Promise<boolean>((resolve) => {
+    timer = setTimeout(() => resolve(true), TRIAL_CHECK_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([ask(), late]);
+  } catch {
+    return true;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// At most one check per account per launch. A pass outlives the launch as the stored eligible
+// offer, a refusal as `trialUsedAt`.
+let phoneCheck: { userId: string | null; answer: Promise<boolean> } | null = null;
+
+/** False only when the server says this iPhone had a trial. No token, no answer or an old server: true. */
+async function phoneCanHaveTrial(): Promise<boolean> {
+  if (Platform.OS !== 'ios') return true;
+  await hydrateMeraAi();
+  const { trialOffer, trialUsedAt } = useSubscriptionStore.getState();
+  // Already on screen (never taken back unasked), or already refused.
+  if (trialOffer?.eligible || trialUsedAt) return true;
+  const { userId } = useUserStore.getState();
+  if (phoneCheck?.userId !== userId) phoneCheck = { userId, answer: askPhone() };
+  return phoneCheck!.answer;
+}
+
+let latestRead: Promise<TrialOfferSnapshot | null> = Promise.resolve(null);
+
 /** Quiet read of the offer. Null on any failure or an old server; changes nothing then. */
-export async function fetchTrialOffer(): Promise<TrialOfferSnapshot | null> {
+export function fetchTrialOffer(): Promise<TrialOfferSnapshot | null> {
+  latestRead = readTrialOffer();
+  return latestRead;
+}
+
+async function readTrialOffer(): Promise<TrialOfferSnapshot | null> {
   const mine = ++writeSeq;
   try {
     const { data } = await client.query<{
@@ -91,21 +141,37 @@ export async function fetchTrialOffer(): Promise<TrialOfferSnapshot | null> {
     const offer = billing.trialOffer
       ? { eligible: billing.trialOffer.eligible, days: billing.trialOffer.days, endsAt: billing.trialOffer.endsAt ?? null }
       : null;
+    const refused = offer?.eligible === true && !(await phoneCanHaveTrial());
     if (mine !== writeSeq) return offer;
+    if (refused) useSubscriptionStore.setState({ trialUsedAt: new Date().toISOString() });
     await applyTrialOffer(offer, billing.entitlementExpiresAt != null);
-    return offer;
+    return useSubscriptionStore.getState().trialOffer;
   } catch {
     return null;
   }
 }
 
-/** The mirrored offer; asks the server once when it mounts. Null: not enforced, unknown or old server. */
-export function useServerTrialOffer(): TrialOfferSnapshot | null {
+/**
+ * The mirrored offer; asks the server once when it mounts. Null: not enforced, no answer or an old
+ * server. Undefined: the first read is still out, so a screen can hold its button's place.
+ */
+export function useServerTrialOffer(): TrialOfferSnapshot | null | undefined {
   const offer = useSubscriptionStore((s) => s.trialOffer);
+  const [asked, setAsked] = useState(false);
   useEffect(() => {
-    void fetchTrialOffer();
+    let mounted = true;
+    const done = () => {
+      if (mounted) setAsked(true);
+    };
+    const timer = setTimeout(done, OFFER_WAIT_MS);
+    // A newer read elsewhere replaces this one, so wait for whichever is the latest.
+    void fetchTrialOffer().then(() => latestRead).then(done);
+    return () => {
+      mounted = false;
+      clearTimeout(timer);
+    };
   }, []);
-  return offer;
+  return offer ?? (asked ? null : undefined);
 }
 
 /**

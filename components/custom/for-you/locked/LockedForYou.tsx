@@ -4,7 +4,8 @@
 // - Trial on offer: "Try Mera AI free for 30 days" starts it (A1's startTrial) and on `started` the
 //   reader lands on Profile with the Add a fact sheet open (openForYouProfileWithAddFact). The pager
 //   mounts as the access flips and takes the one-shot Profile request.
-// - Trial used: "Enable Mera AI" opens the RevenueCat paywall, under the reason while a refusal is remembered.
+// - No trial on offer: "Enable Mera AI" opens the RevenueCat paywall. Why there is none is never said.
+// - Offer not known yet: the button's place is held empty, so an offer never appears and goes away.
 // - Offline and failed say so and keep Try; there is no retry daemon.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
@@ -24,7 +25,6 @@ import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { useTabBarClearance } from '@/lib/navigation/tab-bar';
-import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
@@ -34,7 +34,7 @@ import { splitTagged } from './tagged-text';
 import { LockedStage } from './LockedStage';
 import { CAPTIONS, LOOP_MS, STILL_MS } from './locked-timeline';
 
-type Notice = 'offline' | 'failed';
+type Notice = 'offline' | 'failed' | 'used';
 
 const CAPTION_LINE = 30;
 const MAX_SCALE = 1.6;
@@ -73,8 +73,7 @@ export default function LockedForYou() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
 
-  const usedHere = useSubscriptionStore((s) => s.trialUsedAt != null);
-  const trialOpen = offer?.eligible === true;
+  const unknown = offer === undefined;
 
   const onTry = async () => {
     if (busy) return;
@@ -83,7 +82,7 @@ export default function LockedForYou() {
     const result = await startTrial();
     setBusy(false);
     if (result === 'started') openForYouProfileWithAddFact();
-    else if (result !== 'used') setNotice(result);
+    else setNotice(result);
   };
 
   const narration = CAPTIONS.map((c) => t(c.key)).join('. ');
@@ -124,22 +123,18 @@ export default function LockedForYou() {
         )}
 
         <View style={{ paddingHorizontal: 28, paddingTop: 10, gap: 10 }}>
-          {usedHere && !trialOpen ? (
-            <Text
-              testID="feed-locked-used"
-              accessibilityLiveRegion="polite"
-              style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink }}
+          {unknown || offer?.eligible ? (
+            <View
+              pointerEvents={unknown ? 'none' : 'auto'}
+              accessibilityElementsHidden={unknown}
+              importantForAccessibility={unknown ? 'no-hide-descendants' : 'auto'}
+              style={{ gap: 10, opacity: unknown ? 0 : 1 }}
             >
-              {t('trial.used')}
-            </Text>
-          ) : null}
-          {trialOpen ? (
-            <>
               <Button testID="feed-locked-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={onTry} />
               <Text style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
                 {t('meraAiLock.noPaymentRequired')}
               </Text>
-            </>
+            </View>
           ) : (
             <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
           )}
@@ -150,7 +145,7 @@ export default function LockedForYou() {
               accessibilityLiveRegion="polite"
               style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink }}
             >
-              {t(`trial.${notice}`)}
+              {t(notice === 'used' ? 'errors.somethingWentWrong' : `trial.${notice}`)}
             </Text>
           ) : null}
         </View>

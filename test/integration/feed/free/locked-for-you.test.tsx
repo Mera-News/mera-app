@@ -12,6 +12,7 @@ import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/na
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { useUserStore } from '@/lib/stores/user-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
@@ -37,6 +38,12 @@ jest.mock('@/components/custom/nav/TabPages', () => {
 jest.mock('@/components/custom/feed/FeedPage', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/components/custom/you/ProfileHub', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/components/custom/feed/FeedHeaderProgress', () => ({ __esModule: true, default: () => null }));
+
+const mockDeviceCheckToken = jest.fn(async (): Promise<string | null> => null);
+jest.mock('@/modules/mera-device-attest', () => ({
+  ...jest.requireActual('@/modules/mera-device-attest'),
+  deviceCheckToken: () => mockDeviceCheckToken(),
+}));
 
 jest.setTimeout(30_000);
 
@@ -139,30 +146,58 @@ describe('For You while Mera AI is off', () => {
     expect(useAppSheet.getState().sheet).toEqual({ kind: 'fact' });
   });
 
-  it('used: turns Try into Enable Mera AI with a notice', async () => {
+  it('used: turns Try into Enable Mera AI, and never says why', async () => {
     setAccess('none', { eligible: true });
     // The offer read said eligible a moment ago; the start answers that another account used it.
     server.use(http.post('*/api/auth/trial/start', () => HttpResponse.json({ result: 'used' })));
     const view = await render(<FeedPages />);
     await fireEvent.press(view.getByTestId('feed-locked-try'));
-    await waitFor(() => expect(view.getByText('This account or phone already had a free trial.')).toBeTruthy());
+    await waitFor(() => expect(view.getByText('Something went wrong')).toBeTruthy());
     expect(view.getByTestId('feed-locked-enable')).toBeTruthy();
     expect(view.queryByTestId('feed-locked-try')).toBeNull();
     expect(useAppSheet.getState().sheet).toBeNull();
 
-    // Reopening the screen keeps the reason, above the button.
+    // Reopening the screen: no offer and nothing to explain.
     await view.unmount();
     const again = await render(<FeedPages />);
-    expect(again.getByTestId('feed-locked-used')).toHaveTextContent('This account or phone already had a free trial.');
-    const order = JSON.stringify(again.toJSON());
-    expect(order.indexOf('feed-locked-used')).toBeLessThan(order.indexOf('feed-locked-enable'));
+    expect(again.getByTestId('feed-locked-enable')).toBeTruthy();
+    expect(again.queryByTestId('feed-locked-notice')).toBeNull();
+    expect(again.queryByText(/already had/)).toBeNull();
   });
 
-  it('says nothing about a used trial to a reader who was never refused', async () => {
-    setAccess('none', { eligible: false });
-    const view = await render(<FeedPages />);
-    expect(view.getByTestId('feed-locked-enable')).toBeTruthy();
-    expect(view.queryByTestId('feed-locked-used')).toBeNull();
+  describe('before the first answer', () => {
+    const hidden = { includeHiddenElements: true };
+    let reply: (eligible: boolean) => void;
+    beforeEach(() => {
+      setScenario({ trial: 'eligible', tier: 'none' });
+      useSubscriptionStore.setState({ serverTier: 'none' });
+      mockDeviceCheckToken.mockResolvedValue('token');
+      const answer = new Promise<boolean>((resolve) => (reply = resolve));
+      server.use(http.post('*/api/auth/trial/check', async () => HttpResponse.json({ eligible: await answer })));
+    });
+    afterEach(() => {
+      mockDeviceCheckToken.mockReset().mockResolvedValue(null);
+      useUserStore.setState({ userId: null });
+    });
+
+    it.each([
+      ['Try, on a phone that can have a trial', true, 'feed-locked-try', 'feed-locked-enable'],
+      ['Enable, on a phone that had one', false, 'feed-locked-enable', 'feed-locked-try'],
+    ])('shows no button, then %s', async (_name, eligible, shown, never) => {
+      useUserStore.setState({ userId: `locked-${eligible}` });
+      const view = await render(<FeedPages />);
+      await waitFor(() => expect(mockDeviceCheckToken).toHaveBeenCalled());
+      expect(view.queryByTestId('feed-locked-try')).toBeNull();
+      expect(view.queryByTestId('feed-locked-enable', hidden)).toBeNull();
+      // Its place is kept, so nothing moves when Try appears.
+      expect(view.getByTestId('feed-locked-try', hidden)).toBeTruthy();
+      expect(view.getByTestId('feed-locked-free-can')).toBeTruthy();
+
+      await act(async () => reply(eligible));
+      await waitFor(() => expect(view.getByTestId(shown)).toBeTruthy());
+      expect(view.queryByTestId(never, hidden)).toBeNull();
+      expect(view.queryByTestId('feed-locked-notice')).toBeNull();
+    });
   });
 
   it('failed: keeps Try and says so', async () => {

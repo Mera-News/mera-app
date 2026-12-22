@@ -5,10 +5,11 @@
 import { router } from 'expo-router';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { useUserStore } from '@/lib/stores/user-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { PAYWALL_ROUTE, routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
-import { fetchTrialOffer, scheduleTrialNotice, startTrial, TRIAL_NOTICE_ID } from '@/lib/subscription/trial';
+import { fetchTrialOffer, scheduleTrialNotice, startTrial, TRIAL_CHECK_TIMEOUT_MS, TRIAL_NOTICE_ID } from '@/lib/subscription/trial';
 import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY, getMeraAi, hydrateMeraAi, resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
@@ -47,6 +48,101 @@ describe('fetchTrialOffer', () => {
         expect(await fetchTrialOffer()).toBeNull();
         expect(useSubscriptionStore.getState().trialEndsAt).toBeNull();
     });
+});
+
+describe('the phone is asked before an offer is shown', () => {
+    let checks: unknown[] = [];
+    let account = 0;
+    /** The server's answer for this phone; the default is a phone that had a trial. */
+    const answer = (reply: () => Response | Promise<Response> = () => HttpResponse.json({ eligible: false })) =>
+        server.use(
+            http.post('*/api/auth/trial/check', async ({ request }) => {
+                checks.push(await request.json());
+                return reply();
+            }),
+        );
+    const eligible = () => useSubscriptionStore.getState().trialOffer?.eligible;
+
+    beforeEach(() => {
+        checks = [];
+        resetMeraAi();
+        // One check per account per launch, so each test is another account.
+        useUserStore.setState({ userId: `check-user-${++account}` });
+        setScenario({ trial: 'eligible', tier: 'none' });
+        mockDeviceCheckToken.mockResolvedValue('token');
+    });
+    afterEach(() => {
+        resetMeraAi();
+        useUserStore.setState({ userId: null });
+        mockDeviceCheckToken.mockReset().mockResolvedValue(null);
+    });
+
+    it('a phone that had one never sees the offer, and the refusal is remembered', async () => {
+        answer();
+        const seen: unknown[] = [];
+        const off = useSubscriptionStore.subscribe((s) => seen.push(s.trialOffer?.eligible));
+        expect((await fetchTrialOffer())?.eligible).toBe(false);
+        off();
+        expect(seen).not.toContain(true);
+        expect(checks).toEqual([{ deviceCheckToken: 'token' }]);
+        expect(await getSetting(TRIAL_USED_KEY)).toBeTruthy();
+
+        // The next launch, as another process would see it: the row answers, nobody is asked.
+        useSubscriptionStore.getState().reset();
+        resetMeraAi();
+        useUserStore.setState({ userId: `check-user-${++account}` });
+        await fetchTrialOffer();
+        expect(eligible()).toBe(false);
+        expect(checks).toHaveLength(1);
+    });
+
+    it('asks once for overlapping and later reads, and not again once the offer is shown', async () => {
+        answer(() => HttpResponse.json({ eligible: true }));
+        await Promise.all([fetchTrialOffer(), fetchTrialOffer(), fetchTrialOffer()]);
+        await fetchTrialOffer();
+        expect(eligible()).toBe(true);
+        expect(checks).toHaveLength(1);
+
+        useSubscriptionStore.getState().reset();
+        resetMeraAi();
+        useUserStore.setState({ userId: `check-user-${++account}` });
+        await fetchTrialOffer();
+        expect(eligible()).toBe(true);
+        expect(checks).toHaveLength(1);
+    });
+
+    it.each(['running', 'used', 'off'] as const)('does not ask while the account itself has no offer (%s)', async (trial) => {
+        answer();
+        setScenario({ trial, tier: trial === 'running' ? 'individual' : 'none' });
+        await fetchTrialOffer();
+        expect(checks).toHaveLength(0);
+        expect(eligible()).not.toBe(true);
+    });
+
+    it('shows the offer when the phone has no token, without a call', async () => {
+        answer();
+        mockDeviceCheckToken.mockResolvedValue(null);
+        expect((await fetchTrialOffer())?.eligible).toBe(true);
+        expect(checks).toHaveLength(0);
+    });
+
+    it.each([
+        ['an older server', () => HttpResponse.json({}, { status: 404 })],
+        ['a server error', () => HttpResponse.json({}, { status: 500 })],
+        ['no network', () => HttpResponse.error()],
+    ])('shows the offer on %s', async (_name, reply) => {
+        answer(reply);
+        expect((await fetchTrialOffer())?.eligible).toBe(true);
+        expect(eligible()).toBe(true);
+        expect(await getSetting(TRIAL_USED_KEY)).toBeFalsy();
+    });
+
+    it('shows the offer when no answer comes in time', async () => {
+        answer(() => new Promise<Response>(() => undefined));
+        const from = Date.now();
+        expect((await fetchTrialOffer())?.eligible).toBe(true);
+        expect(Date.now() - from).toBeLessThan(TRIAL_CHECK_TIMEOUT_MS + 1500);
+    }, 15_000);
 });
 
 describe('startTrial', () => {

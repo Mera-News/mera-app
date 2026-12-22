@@ -94,7 +94,7 @@ const SettingsUsageCard: React.FC = () => {
         // A pending store plan is paid: the store proved it before the server did.
         paid: planDisplay.pending || serverPaid === true,
         trialEndsAt,
-        trialOffer,
+        trialOffer: trialOffer ?? null,
         now: Date.now(),
     });
     const [starting, setStarting] = useState(false);
@@ -107,7 +107,7 @@ const SettingsUsageCard: React.FC = () => {
         try {
             const result: TrialStartResult = await startTrial();
             if (result === 'started') openForYouProfileWithAddFact();
-            else if (result === 'used') toastManager.showInfo(t('trial.used'));
+            else if (result === 'used') toastManager.showInfo(t('errors.somethingWentWrong'));
             else toastManager.showInfo(t(result === 'offline' ? 'trial.offline' : 'trial.failed'));
         } finally {
             setStarting(false);
