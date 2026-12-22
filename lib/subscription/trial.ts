@@ -65,19 +65,26 @@ function persistRows(): Promise<void> {
   return rowQueue;
 }
 
-// Newest write wins: a read that left before a later read or a trial start must not overwrite it.
+// Newest APPLIED write wins: a read that left before an applied read or trial start must not
+// overwrite it. A later read that fails applies nothing, so it takes nothing away.
 let writeSeq = 0;
+let appliedSeq = 0;
 
 /** Mirror an offer (or its absence) into the store and the rows, and keep the reminder in step. */
-export async function applyTrialOffer(offer: TrialOfferSnapshot | null, paid: boolean): Promise<void> {
-  writeSeq += 1;
+export async function applyTrialOffer(
+  offer: TrialOfferSnapshot | null,
+  paid: boolean,
+  seq: number = ++writeSeq,
+): Promise<void> {
+  appliedSeq = seq;
   // The server decides per account; a refusal (`used`) sticks over a later read.
   if (offer && useSubscriptionStore.getState().trialUsedAt) offer = { ...offer, eligible: false };
   // A paid plan ends the trial's story: no end date to turn Mera AI off by.
   const endsAt = !paid && offer?.endsAt ? offer.endsAt : null;
   useSubscriptionStore.setState({ trialOffer: offer, trialEndsAt: endsAt, serverPaid: paid });
   await persistRows();
-  await scheduleTrialNotice(endsAt);
+  // The store's end, not this call's: an account switch during the row write has cleared it.
+  await scheduleTrialNotice(useSubscriptionStore.getState().trialEndsAt);
 }
 
 async function askPhone(): Promise<boolean> {
@@ -128,6 +135,9 @@ export function fetchTrialOffer(): Promise<TrialOfferSnapshot | null> {
 
 async function readTrialOffer(): Promise<TrialOfferSnapshot | null> {
   const mine = ++writeSeq;
+  const { userId } = useUserStore.getState();
+  // Sign-out changes the user id before it resets the store, so a late answer is seen here.
+  const left = () => useUserStore.getState().userId !== userId;
   try {
     const { data } = await client.query<{
       userBilling: { entitlementExpiresAt?: string | null; trialOffer?: TrialOfferSnapshot | null } | null;
@@ -137,15 +147,16 @@ async function readTrialOffer(): Promise<TrialOfferSnapshot | null> {
       context: { noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED'] },
     });
     const billing = data?.userBilling;
-    if (!billing) return null;
+    if (left() || !billing) return null;
     const offer = billing.trialOffer
       ? { eligible: billing.trialOffer.eligible, days: billing.trialOffer.days, endsAt: billing.trialOffer.endsAt ?? null }
       : null;
     const refused = offer?.eligible === true && !(await phoneCanHaveTrial());
-    if (mine !== writeSeq) return offer;
+    if (left()) return null;
+    if (mine < appliedSeq) return offer;
     if (refused) useSubscriptionStore.setState({ trialUsedAt: new Date().toISOString() });
-    await applyTrialOffer(offer, billing.entitlementExpiresAt != null);
-    return useSubscriptionStore.getState().trialOffer;
+    await applyTrialOffer(offer, billing.entitlementExpiresAt != null, mine);
+    return left() ? null : useSubscriptionStore.getState().trialOffer;
   } catch {
     return null;
   }
@@ -222,6 +233,8 @@ async function deviceCheckToken(): Promise<string | null> {
  */
 export async function startTrial(): Promise<TrialStartResult> {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  const { userId } = useUserStore.getState();
+  const left = () => useUserStore.getState().userId !== userId;
   try {
     const token = await deviceCheckToken();
     // The server asks Apple twice, and Apple wants a fresh token for each call.
@@ -239,7 +252,8 @@ export async function startTrial(): Promise<TrialStartResult> {
       timer = setTimeout(() => reject(new TimedOut()), TRIAL_START_TIMEOUT_MS);
     });
     const res = await Promise.race([request, timeout]);
-    if (res?.error) return 'failed';
+    // The answer belongs to the account that asked; after a switch nothing of it is written.
+    if (left() || res?.error) return 'failed';
     const data = res?.data ?? (res as unknown as { result?: string; endsAt?: string });
     if (data?.result === 'used') {
       // Remember it so the plan card, the locked screen and blocked entries agree.
@@ -255,6 +269,7 @@ export async function startTrial(): Promise<TrialStartResult> {
     // The billing read supplies the tier ('individual') and the offer's own numbers.
     const { syncEntitlement } = require('@/lib/subscription/entitlement-sync') as typeof import('@/lib/subscription/entitlement-sync');
     await syncEntitlement({ force: true });
+    if (left()) return 'failed';
     const { saveCountryFact } = require('@/lib/onboarding-data/answers') as typeof import('@/lib/onboarding-data/answers');
     await saveCountryFact().catch((error: unknown) =>
       logger.captureException(error, { tags: { service: 'trial', method: 'saveCountryFact' } }),

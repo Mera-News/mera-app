@@ -3,7 +3,7 @@
 // Real Apollo client over MSW, in-memory DB, real stores. Faked at the edge: the notification
 // module (the setup's native fake) and the router.
 import { router } from 'expo-router';
-import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
@@ -13,7 +13,7 @@ import { fetchTrialOffer, scheduleTrialNotice, startTrial, TRIAL_CHECK_TIMEOUT_M
 import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY, getMeraAi, hydrateMeraAi, resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
-import { http, HttpResponse, server, setScenario, signInFixtureAccount } from '@/test/helpers';
+import { graphql, http, HttpResponse, server, setScenario, signInFixtureAccount } from '@/test/helpers';
 
 const mockDeviceCheckToken = jest.fn(async (): Promise<string | null> => null);
 jest.mock('@/modules/mera-device-attest', () => ({
@@ -143,6 +143,145 @@ describe('the phone is asked before an offer is shown', () => {
         expect((await fetchTrialOffer())?.eligible).toBe(true);
         expect(Date.now() - from).toBeLessThan(TRIAL_CHECK_TIMEOUT_MS + 1500);
     }, 15_000);
+});
+
+describe('a late answer', () => {
+    type Reply = () => Response;
+    const offer = (eligible: boolean): Reply => () =>
+        HttpResponse.json({
+            data: {
+                userBilling: {
+                    __typename: 'UserBilling',
+                    entitlementExpiresAt: null,
+                    trialOffer: { __typename: 'TrialOffer', eligible, days: 30, endsAt: null },
+                },
+            },
+        });
+    const fail: Reply = () => HttpResponse.json({ errors: [{ message: 'boom' }] });
+    /** The next offer read stays out until the test answers it (identical reads in flight share one request). */
+    const holdRead = () => {
+        let answer!: (reply: Reply) => void;
+        const reached = new Promise<void>((asked) =>
+            server.use(
+                graphql.query('GetTrialOffer', () => {
+                    asked();
+                    return new Promise<Response>((resolve) => (answer = (r) => resolve(r())));
+                }),
+            ),
+        );
+        return { reached, answer: (reply: Reply) => answer(reply) };
+    };
+    /** A read whose server answer is in, and which now waits on the phone check. */
+    const readWaitingOnPhone = async () => {
+        setScenario({ trial: 'eligible', tier: 'none' });
+        mockDeviceCheckToken.mockResolvedValue('token');
+        let pass!: () => void;
+        const asked = new Promise<void>((reached) =>
+            server.use(
+                http.post('*/api/auth/trial/check', () => {
+                    reached();
+                    return new Promise<Response>((resolve) => (pass = () => resolve(HttpResponse.json({ eligible: true }))));
+                }),
+            ),
+        );
+        const read = fetchTrialOffer();
+        await asked;
+        return { read, pass: () => pass() };
+    };
+    /** As sign-out does it: the user id changes first, then the store is reset. */
+    const switchAccount = () => {
+        useUserStore.setState({ userId: 'the-next-account' });
+        useSubscriptionStore.getState().reset();
+        resetMeraAi();
+    };
+    const state = () => useSubscriptionStore.getState();
+
+    let account = 0;
+    beforeEach(async () => {
+        resetMeraAi();
+        // One phone check per account per launch, so each test is another account.
+        useUserStore.setState({ userId: `late-user-${++account}` });
+        await deleteSetting(TRIAL_OFFER_KEY);
+        await deleteSetting(TRIAL_USED_KEY);
+    });
+    afterEach(() => {
+        resetMeraAi();
+        useUserStore.setState({ userId: null });
+        mockDeviceCheckToken.mockReset().mockResolvedValue(null);
+    });
+
+    it('is dropped when the account changed during the read', async () => {
+        const held = holdRead();
+        const read = fetchTrialOffer();
+        await held.reached;
+        switchAccount();
+        held.answer(offer(true));
+        expect(await read).toBeNull();
+        expect(state().trialOffer).toBeNull();
+        expect(await getSetting(TRIAL_OFFER_KEY)).toBeFalsy();
+    });
+
+    it('a refusal is dropped when the account changed during the phone check', async () => {
+        setScenario({ trial: 'eligible', tier: 'none' });
+        mockDeviceCheckToken.mockResolvedValue('token');
+        server.use(
+            http.post('*/api/auth/trial/check', () => {
+                switchAccount();
+                return HttpResponse.json({ eligible: false });
+            }),
+        );
+        expect(await fetchTrialOffer()).toBeNull();
+        expect(state().trialUsedAt).toBeNull();
+        expect(state().trialOffer).toBeNull();
+        expect(await getSetting(TRIAL_USED_KEY)).toBeFalsy();
+    });
+
+    it.each([
+        ['used', { result: 'used' }],
+        ['started', { result: 'started', endsAt: '2027-01-21T00:00:00.000Z' }],
+    ])('a "%s" start answer writes nothing into the next account', async (_name, body) => {
+        server.use(
+            http.post('*/api/auth/trial/start', () => {
+                switchAccount();
+                return HttpResponse.json(body);
+            }),
+        );
+        expect(await startTrial()).toBe('failed');
+        expect(state().trialUsedAt).toBeNull();
+        expect(state().trialOffer).toBeNull();
+        expect(state().trialEndsAt).toBeNull();
+    });
+
+    it('an older read lands when the newer one fails', async () => {
+        const older = await readWaitingOnPhone();
+        server.use(graphql.query('GetTrialOffer', fail));
+        expect(await fetchTrialOffer()).toBeNull();
+        older.pass();
+        await older.read;
+        expect(state().trialOffer?.eligible).toBe(true);
+    });
+
+    it('an older slow success never overwrites a newer one', async () => {
+        const older = await readWaitingOnPhone();
+        server.use(graphql.query('GetTrialOffer', offer(false)));
+        await fetchTrialOffer();
+        older.pass();
+        await older.read;
+        expect(state().trialOffer?.eligible).toBe(false);
+    });
+
+    it('a trial start beats a read that left before it', async () => {
+        setScenario({ trial: 'used', tier: 'none' });
+        const held = holdRead();
+        const read = fetchTrialOffer();
+        await held.reached;
+        expect(await startTrial()).toBe('used');
+        // Without the sticky refusal, so only the order can keep the read out.
+        useSubscriptionStore.setState({ trialUsedAt: null });
+        held.answer(offer(true));
+        await read;
+        expect(state().trialOffer?.eligible).toBe(false);
+    });
 });
 
 describe('startTrial', () => {
