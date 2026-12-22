@@ -75,7 +75,7 @@ const legOpen = () => {
 };
 
 const stalledLeg = () =>
-  server.use(...mockGateway((call) => (call.route === 'chat' ? { chunks: ['Looking ', 'never'], stallAfter: 1 } : defaultResponder(call))));
+  server.use(...mockGateway((call) => (call.route === 'chat' ? { chunks: ['Looking ', 'never'], stallAfter: 1, ...(call.stream ? {} : { headerDelayMs: 16_000 }) } : defaultResponder(call))));
 
 /** Route leg, then a webSearch that hangs past the test, then an answer nobody should see. */
 function hangingSearch(onSearch: () => void) {

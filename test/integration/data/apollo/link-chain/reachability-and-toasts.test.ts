@@ -1,5 +1,6 @@
 // The server-reachability latch and the network-error toast, driven by real failures through the
 // real client. One failed OPERATION counts once: the error link sits above the retry link.
+import * as Sentry from '@sentry/react-native';
 import { toastManager } from '@/lib/toast-manager';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import {
@@ -38,6 +39,24 @@ describe('the latch', () => {
 
         await settle(failureOf(query()));
         expect(reachable()).toBe(false);
+    });
+
+    it('two failures with no answer show the banner and send no event', async () => {
+        const capture = Sentry.captureException as jest.Mock;
+        const message = Sentry.captureMessage as jest.Mock;
+        capture.mockClear();
+        message.mockClear();
+        // expo/fetch's error on a phone; MSW rejects with a browser's. Nothing answers, so the
+        // host check the first failure starts has no host to blame.
+        const fetchSpy = jest.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('fetch failed: The network connection was lost.'));
+
+        await settle(failureOf(query()));
+        await settle(failureOf(query()));
+        fetchSpy.mockRestore();
+
+        expect(reachable()).toBe(false);
+        expect(capture).not.toHaveBeenCalled();
+        expect(message).not.toHaveBeenCalled();
     });
 
     it('a 5xx counts as evidence the server is down', async () => {
