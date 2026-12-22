@@ -190,10 +190,15 @@ export default function InlineChoiceChip<T extends string | number>({
     onOpenChange(true);
     return () => onOpenChange(false);
   }, [isOpen, onOpenChange]);
+  // In a ref so a caller's re-render (an inline arrow) never runs the cleanup while the menu is open.
+  const onClosedRef = useRef(onClosed);
   useEffect(() => {
-    if (!isOpen || !onClosed || Platform.OS === 'ios') return;
-    return onClosed;
-  }, [isOpen, onClosed]);
+    onClosedRef.current = onClosed;
+  }, [onClosed]);
+  useEffect(() => {
+    if (!isOpen || Platform.OS === 'ios') return;
+    return () => onClosedRef.current?.();
+  }, [isOpen]);
 
   const row = (
     option: string | number,

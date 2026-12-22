@@ -5,8 +5,9 @@ export function isoDay(y: number, m: number, d: number): string {
     return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
-/** 0 = Sunday. The app language's week, in the phone's region ("en" in Britain starts on Monday);
- *  Hermes builds without Intl week data fall back to the phone's calendar, then Monday. */
+/** 0 = Sunday. On a phone this is usually the phone calendar's first weekday: Hermes is unlikely to
+ *  have Intl.Locale week data. Where the engine has it, the app language's week in the phone's region
+ *  wins ("en" in Britain starts on Monday). Monday when neither answers. */
 export function firstDayOfWeek(language: string): number {
     try {
         const region = getLocales()[0]?.regionCode ?? undefined;

@@ -1,0 +1,662 @@
+{
+  "en": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Pick a day",
+          "prevMonth": "Previous month",
+          "nextMonth": "Next month"
+        }
+      }
+    }
+  },
+  "af": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Kies 'n dag",
+          "prevMonth": "Vorige maand",
+          "nextMonth": "Volgende maand"
+        }
+      }
+    }
+  },
+  "ar": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "اختر يومًا",
+          "prevMonth": "الشهر السابق",
+          "nextMonth": "الشهر التالي"
+        }
+      }
+    }
+  },
+  "be": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Выберыце дзень",
+          "prevMonth": "Папярэдні месяц",
+          "nextMonth": "Наступны месяц"
+        }
+      }
+    }
+  },
+  "bg": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Избор на ден",
+          "prevMonth": "Предишен месец",
+          "nextMonth": "Следващ месец"
+        }
+      }
+    }
+  },
+  "bn": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "একটি দিন বেছে নিন",
+          "prevMonth": "আগের মাস",
+          "nextMonth": "পরের মাস"
+        }
+      }
+    }
+  },
+  "ca": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Tria un dia",
+          "prevMonth": "Mes anterior",
+          "nextMonth": "Mes següent"
+        }
+      }
+    }
+  },
+  "cs": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Vyberte den",
+          "prevMonth": "Předchozí měsíc",
+          "nextMonth": "Další měsíc"
+        }
+      }
+    }
+  },
+  "cy": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Dewis diwrnod",
+          "prevMonth": "Mis blaenorol",
+          "nextMonth": "Mis nesaf"
+        }
+      }
+    }
+  },
+  "da": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Vælg en dag",
+          "prevMonth": "Forrige måned",
+          "nextMonth": "Næste måned"
+        }
+      }
+    }
+  },
+  "de": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Tag auswählen",
+          "prevMonth": "Vorheriger Monat",
+          "nextMonth": "Nächster Monat"
+        }
+      }
+    }
+  },
+  "el": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Επιλογή ημέρας",
+          "prevMonth": "Προηγούμενος μήνας",
+          "nextMonth": "Επόμενος μήνας"
+        }
+      }
+    }
+  },
+  "eo": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Elekti tagon",
+          "prevMonth": "Antaŭa monato",
+          "nextMonth": "Sekva monato"
+        }
+      }
+    }
+  },
+  "es": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Elige un día",
+          "prevMonth": "Mes anterior",
+          "nextMonth": "Mes siguiente"
+        }
+      }
+    }
+  },
+  "et": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Vali kuupäev",
+          "prevMonth": "Eelmine kuu",
+          "nextMonth": "Järgmine kuu"
+        }
+      }
+    }
+  },
+  "fa": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "انتخاب روز",
+          "prevMonth": "ماه قبل",
+          "nextMonth": "ماه بعد"
+        }
+      }
+    }
+  },
+  "fi": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Valitse päivä",
+          "prevMonth": "Edellinen kuukausi",
+          "nextMonth": "Seuraava kuukausi"
+        }
+      }
+    }
+  },
+  "fr": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Choisir un jour",
+          "prevMonth": "Mois précédent",
+          "nextMonth": "Mois suivant"
+        }
+      }
+    }
+  },
+  "ga": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Roghnaigh lá",
+          "prevMonth": "Mí roimhe seo",
+          "nextMonth": "An mhí seo chugainn"
+        }
+      }
+    }
+  },
+  "gl": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Escolle un día",
+          "prevMonth": "Mes anterior",
+          "nextMonth": "Mes seguinte"
+        }
+      }
+    }
+  },
+  "gu": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "દિવસ પસંદ કરો",
+          "prevMonth": "પાછલો મહિનો",
+          "nextMonth": "આગલો મહિનો"
+        }
+      }
+    }
+  },
+  "he": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "בחירת יום",
+          "prevMonth": "החודש הקודם",
+          "nextMonth": "החודש הבא"
+        }
+      }
+    }
+  },
+  "hi": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "दिन चुनें",
+          "prevMonth": "पिछला महीना",
+          "nextMonth": "अगला महीना"
+        }
+      }
+    }
+  },
+  "hr": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Odaberi dan",
+          "prevMonth": "Prethodni mjesec",
+          "nextMonth": "Sljedeći mjesec"
+        }
+      }
+    }
+  },
+  "ht": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Chwazi yon jou",
+          "prevMonth": "Mwa anvan",
+          "nextMonth": "Mwa swivan"
+        }
+      }
+    }
+  },
+  "hu": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Nap kiválasztása",
+          "prevMonth": "Előző hónap",
+          "nextMonth": "Következő hónap"
+        }
+      }
+    }
+  },
+  "id": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Pilih tanggal",
+          "prevMonth": "Bulan sebelumnya",
+          "nextMonth": "Bulan berikutnya"
+        }
+      }
+    }
+  },
+  "is": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Veldu dag",
+          "prevMonth": "Fyrri mánuður",
+          "nextMonth": "Næsti mánuður"
+        }
+      }
+    }
+  },
+  "it": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Scegli un giorno",
+          "prevMonth": "Mese precedente",
+          "nextMonth": "Mese successivo"
+        }
+      }
+    }
+  },
+  "ja": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "日を選択",
+          "prevMonth": "前の月",
+          "nextMonth": "次の月"
+        }
+      }
+    }
+  },
+  "ka": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "დღის არჩევა",
+          "prevMonth": "წინა თვე",
+          "nextMonth": "შემდეგი თვე"
+        }
+      }
+    }
+  },
+  "kn": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "ದಿನವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+          "prevMonth": "ಹಿಂದಿನ ತಿಂಗಳು",
+          "nextMonth": "ಮುಂದಿನ ತಿಂಗಳು"
+        }
+      }
+    }
+  },
+  "ko": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "날짜 선택",
+          "prevMonth": "이전 달",
+          "nextMonth": "다음 달"
+        }
+      }
+    }
+  },
+  "lt": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Pasirinkti dieną",
+          "prevMonth": "Ankstesnis mėnuo",
+          "nextMonth": "Kitas mėnuo"
+        }
+      }
+    }
+  },
+  "lv": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Izvēlēties dienu",
+          "prevMonth": "Iepriekšējais mēnesis",
+          "nextMonth": "Nākamais mēnesis"
+        }
+      }
+    }
+  },
+  "mk": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Избери ден",
+          "prevMonth": "Претходен месец",
+          "nextMonth": "Следен месец"
+        }
+      }
+    }
+  },
+  "mr": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "दिवस निवडा",
+          "prevMonth": "मागील महिना",
+          "nextMonth": "पुढील महिना"
+        }
+      }
+    }
+  },
+  "ms": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Pilih hari",
+          "prevMonth": "Bulan sebelumnya",
+          "nextMonth": "Bulan seterusnya"
+        }
+      }
+    }
+  },
+  "mt": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Agħżel jum",
+          "prevMonth": "Ix-xahar ta' qabel",
+          "nextMonth": "Ix-xahar li jmiss"
+        }
+      }
+    }
+  },
+  "nl": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Kies een dag",
+          "prevMonth": "Vorige maand",
+          "nextMonth": "Volgende maand"
+        }
+      }
+    }
+  },
+  "no": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Velg en dag",
+          "prevMonth": "Forrige måned",
+          "nextMonth": "Neste måned"
+        }
+      }
+    }
+  },
+  "pl": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Wybierz dzień",
+          "prevMonth": "Poprzedni miesiąc",
+          "nextMonth": "Następny miesiąc"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Escolher um dia",
+          "prevMonth": "Mês anterior",
+          "nextMonth": "Próximo mês"
+        }
+      }
+    }
+  },
+  "ro": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Alege o zi",
+          "prevMonth": "Luna anterioară",
+          "nextMonth": "Luna următoare"
+        }
+      }
+    }
+  },
+  "ru": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Выбрать день",
+          "prevMonth": "Предыдущий месяц",
+          "nextMonth": "Следующий месяц"
+        }
+      }
+    }
+  },
+  "sk": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Vybrať deň",
+          "prevMonth": "Predchádzajúci mesiac",
+          "nextMonth": "Nasledujúci mesiac"
+        }
+      }
+    }
+  },
+  "sl": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Izberi dan",
+          "prevMonth": "Prejšnji mesec",
+          "nextMonth": "Naslednji mesec"
+        }
+      }
+    }
+  },
+  "sq": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Zgjidh një ditë",
+          "prevMonth": "Muaji i mëparshëm",
+          "nextMonth": "Muaji i ardhshëm"
+        }
+      }
+    }
+  },
+  "sv": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Välj en dag",
+          "prevMonth": "Föregående månad",
+          "nextMonth": "Nästa månad"
+        }
+      }
+    }
+  },
+  "sw": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Chagua siku",
+          "prevMonth": "Mwezi uliopita",
+          "nextMonth": "Mwezi ujao"
+        }
+      }
+    }
+  },
+  "ta": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "ஒரு நாளைத் தேர்ந்தெடுக்கவும்",
+          "prevMonth": "முந்தைய மாதம்",
+          "nextMonth": "அடுத்த மாதம்"
+        }
+      }
+    }
+  },
+  "te": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "ఒక రోజును ఎంచుకోండి",
+          "prevMonth": "మునుపటి నెల",
+          "nextMonth": "తదుపరి నెల"
+        }
+      }
+    }
+  },
+  "th": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "เลือกวัน",
+          "prevMonth": "เดือนก่อนหน้า",
+          "nextMonth": "เดือนถัดไป"
+        }
+      }
+    }
+  },
+  "tl": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Pumili ng araw",
+          "prevMonth": "Nakaraang buwan",
+          "nextMonth": "Susunod na buwan"
+        }
+      }
+    }
+  },
+  "tr": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Bir gün seç",
+          "prevMonth": "Önceki ay",
+          "nextMonth": "Sonraki ay"
+        }
+      }
+    }
+  },
+  "uk": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Вибрати день",
+          "prevMonth": "Попередній місяць",
+          "nextMonth": "Наступний місяць"
+        }
+      }
+    }
+  },
+  "ur": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "دن منتخب کریں",
+          "prevMonth": "پچھلا مہینہ",
+          "nextMonth": "اگلا مہینہ"
+        }
+      }
+    }
+  },
+  "vi": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "Chọn một ngày",
+          "prevMonth": "Tháng trước",
+          "nextMonth": "Tháng sau"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "选择日期",
+          "prevMonth": "上个月",
+          "nextMonth": "下个月"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "you": {
+      "fact": {
+        "ends": {
+          "pick": "選擇日期",
+          "prevMonth": "上個月",
+          "nextMonth": "下個月"
+        }
+      }
+    }
+  }
+}
