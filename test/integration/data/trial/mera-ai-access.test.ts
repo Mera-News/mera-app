@@ -18,7 +18,8 @@ import {
 } from '@/lib/subscription/use-mera-ai';
 import { RELEVANCE_MODEL } from '@/lib/mera-protocol-toolkit/core/model-catalog';
 import { placeDownloadedModel, resetFileSystem } from '@/test/helpers/fs';
-import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
+import { installOnDeviceLlm, onDeviceLlmModule } from '@/test/helpers/on-device-llm';
+import { advanceUntilDone, useFakeClock } from '@/test/helpers/clock';
 import '@/lib/app-host';
 
 jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModule);
@@ -157,6 +158,39 @@ describe('Mera AI on this phone', () => {
         await hydrateMeraAi();
         expect(getMeraAi()).toBe('on');
         expect(getPlanAi()).toBe('off');
+    });
+
+    it('a model check that never answers holds launch for 2 s only, and a late answer still unlocks', async () => {
+        let answer!: (a: { available: true; reason: null }) => void;
+        const hung = jest
+            .spyOn(onDeviceLlmModule, 'availability')
+            .mockReturnValue(new Promise((resolve) => (answer = resolve)));
+        const turn = () => new Promise((r) => setImmediate(r));
+        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        useFakeClock(NOW);
+        let launched = false;
+        void hydrateMeraAi().then(() => (launched = true));
+        while (!hung.mock.calls.length) await turn();
+        await jest.advanceTimersByTimeAsync(1999);
+        expect(launched).toBe(false);
+        await jest.advanceTimersByTimeAsync(1);
+        for (let i = 0; i < 50 && !launched; i++) await turn();
+        expect(launched).toBe(true);
+        expect(getMeraAi()).toBe('off');
+        answer({ available: true, reason: null });
+        for (let i = 0; i < 50 && getMeraAi() !== 'on'; i++) await turn();
+        expect(getMeraAi()).toBe('on');
+        hung.mockRestore();
+    });
+
+    it('leaves no timer behind when the model check answers in time', async () => {
+        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        useFakeClock(NOW);
+        await advanceUntilDone(hydrateMeraAi());
+        expect(getMeraAi()).toBe('on');
+        expect(jest.getTimerCount()).toBe(0);
     });
 
     const chat = () => useMeraProtocolStore.getState().chatInCloud;

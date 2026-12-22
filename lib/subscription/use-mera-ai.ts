@@ -148,6 +148,9 @@ function armTrialTimer(): void {
 
 type ModelManager = typeof import('@/lib/mera-protocol-toolkit/core/modelManager');
 
+/** How long launch waits for the check; a later answer still lands. */
+const MODEL_CHECK_WAIT_MS = 2000;
+
 /** A manifest read and the built-in model's availability call, and only while On this phone. */
 async function checkLocalModel(): Promise<void> {
   if (!onThisPhone()) return;
@@ -264,7 +267,11 @@ export function hydrateMeraAi(): Promise<void> {
     }
     // Only a Free plan's answer depends on the model, so only it waits.
     const checked = checkLocalModel();
-    if (getPlanAi() === 'off') await checked;
+    if (getPlanAi() === 'off') {
+      let wait: ReturnType<typeof setTimeout> | undefined;
+      await Promise.race([checked, new Promise<void>((done) => (wait = setTimeout(done, MODEL_CHECK_WAIT_MS)))]);
+      clearTimeout(wait);
+    }
     await syncCloudChat();
     notify();
   })();
