@@ -166,6 +166,12 @@ async function checkLocalModel(): Promise<void> {
   notify();
 }
 
+async function checkLocalModelCapped(): Promise<void> {
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([checkLocalModel(), new Promise<void>((done) => (wait = setTimeout(done, MODEL_CHECK_WAIT_MS)))]);
+  clearTimeout(wait);
+}
+
 // Cloud chat is paid. The mask is in memory only: the saved choice is never written, and comes back
 // with the plan. 'unknown' is masked too, so a Free phone sends nothing before its tier is read.
 let chatMasked = false;
@@ -253,7 +259,7 @@ export function hydrateMeraAi(): Promise<void> {
       // Older builds wrote '1' with no date; it never counts as recent.
       const usedAt = usedRaw && Date.now() - Date.parse(usedRaw) < TRIAL_USED_KEEP_MS ? usedRaw : null;
       // A read that already landed wins over the stored rows, except over a refusal.
-      useSubscriptionStore.setState((s) => {
+      const fromRows = (s: ReturnType<typeof useSubscriptionStore.getState>) => {
         const offer = s.trialOffer ?? trialOffer;
         return {
           lastKnownTier: s.lastKnownTier ?? tier,
@@ -261,16 +267,16 @@ export function hydrateMeraAi(): Promise<void> {
           trialOffer: offer && usedAt ? { ...offer, eligible: false } : offer,
           trialUsedAt: s.trialUsedAt ?? usedAt,
         };
-      });
+      };
+      // Only a Free plan's answer depends on the model. Ask before the plan is published, or access
+      // would go off and back on at every launch (each flip restarts the quiet-topic clock).
+      const now = useSubscriptionStore.getState();
+      const next = { ...now, ...fromRows(now) };
+      const plan = deriveMeraAi({ ...next, paid: next.serverPaid, storeTier: next.tier, now: Date.now() });
+      if (plan === 'off') await checkLocalModelCapped();
+      useSubscriptionStore.setState(fromRows);
     } catch {
       // Best effort: the answer stays 'unknown', which allows work and shows no lock.
-    }
-    // Only a Free plan's answer depends on the model, so only it waits.
-    const checked = checkLocalModel();
-    if (getPlanAi() === 'off') {
-      let wait: ReturnType<typeof setTimeout> | undefined;
-      await Promise.race([checked, new Promise<void>((done) => (wait = setTimeout(done, MODEL_CHECK_WAIT_MS)))]);
-      clearTimeout(wait);
     }
     await syncCloudChat();
     notify();

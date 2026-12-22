@@ -6,6 +6,7 @@ import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/s
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { TOPIC_SIGNAL_SINCE_KEY } from '@/lib/database/services/topic-signal-service';
 import { LAST_KNOWN_TIER_SETTING_KEY } from '@/lib/subscription/last-known-tier';
 import {
     deriveMeraAi,
@@ -158,6 +159,28 @@ describe('Mera AI on this phone', () => {
         await hydrateMeraAi();
         expect(getMeraAi()).toBe('on');
         expect(getPlanAi()).toBe('off');
+    });
+
+    it('a cold start never goes off and back on for Free with the model there, so quiet topics keep their clock', async () => {
+        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        await setSetting(TOPIC_SIGNAL_SINCE_KEY, '2026-01-01T00:00:00.000Z');
+        const flips: boolean[] = [];
+        onMeraAiAccessChange((allowed) => flips.push(allowed));
+        const seen: string[] = [];
+        const off = useSubscriptionStore.subscribe(() => seen.push(getMeraAi()));
+        // The built-in model answers later than the stored rows are read, as on a phone.
+        const slow = jest
+            .spyOn(onDeviceLlmModule, 'availability')
+            .mockImplementation(() => new Promise((resolve) => setTimeout(() => resolve({ available: true, reason: null }), 50)));
+        await hydrateMeraAi();
+        await new Promise((r) => setTimeout(r, 100));
+        off();
+        slow.mockRestore();
+        expect(getMeraAi()).toBe('on');
+        expect(seen).not.toContain('off');
+        expect(flips).toEqual([]);
+        expect(await getSetting(TOPIC_SIGNAL_SINCE_KEY)).toBe('2026-01-01T00:00:00.000Z');
     });
 
     it('a model check that never answers holds launch for 2 s only, and a late answer still unlocks', async () => {
