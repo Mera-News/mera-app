@@ -122,8 +122,8 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
     useEffect(() => {
         if (isLoading || focus !== 'on-device' || pickedRef.current) return;
         pickedRef.current = true;
-        // On Free the reader turns it on by hand: a link never does.
-        if (!onDeviceIntent && planAi !== 'off') void selectMode(ProcessingMode.OnDevice);
+        // On Free the reader turns it on by hand: a link never does, nor while the plan is unknown.
+        if (!onDeviceIntent && planAi === 'on') void selectMode(ProcessingMode.OnDevice);
         // Once, when the load lands: selectMode is a fresh closure every render.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isLoading]);

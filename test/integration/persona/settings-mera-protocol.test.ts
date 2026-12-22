@@ -286,6 +286,32 @@ describe('Mera Protocol settings', () => {
         }, 30_000);
     });
 
+    describe('opened by a ?focus=on-device link with the model on an allowed phone', () => {
+        beforeEach(async () => {
+            await signInFixtureAccount();
+            putModelsOnDisk();
+        });
+        afterEach(() => useSubscriptionStore.getState().reset());
+
+        it.each([
+            ['while the plan is unknown, it only opens the page', null, []],
+            ['on Free, it only opens the page', 'none', []],
+            ['on a paid plan, it turns On this phone on', 'individual', [ProcessingMode.OnDevice]],
+        ])('%s', async (_name, serverTier, modes) => {
+            const sent = recordModeUpdates();
+            serverMode(ProcessingMode.Cloud);
+            useSubscriptionStore.setState({ serverTier });
+            jest.spyOn(require('expo-router'), 'useLocalSearchParams').mockReturnValue({ focus: 'on-device' });
+            const view = await render(React.createElement(MeraProtocolSettingsScreen));
+            await waitFor(() => expect(view.getByTestId('mera-protocol-mode')).toBeTruthy());
+            await act(async () => {
+                await jest.advanceTimersByTimeAsync(2000);
+            });
+            await settleBackgroundWork();
+            expect(sent.map((s) => s.mode)).toEqual(modes);
+        }, 30_000);
+    });
+
     describe('selectMode', () => {
         beforeEach(async () => {
             await signInFixtureAccount();

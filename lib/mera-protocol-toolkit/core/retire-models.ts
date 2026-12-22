@@ -5,6 +5,7 @@
 // model file except the current catalogue model. Nothing
 // here may block boot: every failure is captured and swallowed.
 
+import { AppState } from 'react-native';
 import { deleteSetting } from '@/lib/database/services/setting-service';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
@@ -46,11 +47,25 @@ export async function retireLegacyModels(): Promise<void> {
   const store = useMeraProtocolStore.getState();
   if (store.processingMode !== ProcessingMode.OnDevice) return;
   await deletePartialModels();
+  // iOS can start the whole app in the background, where nobody sees the notice and cloud scoring
+  // could follow the switch. Until the app is on screen the mode stays, so cloud calls stay refused.
+  await untilActive();
   if ((await localModeFor(ProcessingMode.OnDevice)) === ProcessingMode.OnDevice) return;
 
   store.setProcessingMode(ProcessingMode.Cloud);
   store.setModelState('not_downloaded');
   store.setDownloadProgress(0);
+}
+
+function untilActive(): Promise<void> {
+  if (AppState.currentState === 'active') return Promise.resolve();
+  return new Promise((resolve) => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      sub.remove();
+      resolve();
+    });
+  });
 }
 
 /** Lazy: the toast manager reaches components, and this module is in the toolkit barrel. */

@@ -21,6 +21,7 @@ import logger from '@/lib/logger';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
+import { setAppState } from '@/test/helpers/app-state';
 import { fileSystemModule, placeModelFile, resetFileSystem } from '@/test/integration/chat/_helpers';
 import { FIXTURE_ACCOUNT, graphql, HttpResponse, server, signInFixtureAccount } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
@@ -116,6 +117,36 @@ describe('a reader on a phone older than iPhone 17 who had On this phone on', ()
         expect(await localModeFor(ProcessingMode.OnDevice)).toBe(ProcessingMode.Cloud);
         expect(await restoreOnDeviceIfRunnable()).toBe(false);
         expect(store().processingMode).toBe(ProcessingMode.Cloud);
+    });
+});
+
+describe('a launch in the background', () => {
+    afterEach(() => setAppState('active'));
+
+    it.each([
+        ['a phone below the floor', 'iPhone16,1', true],
+        ['a phone with the model gone', null, false],
+    ])('keeps On this phone until the app is on screen, then says so before switching: %s', async (_name, modelId, hasModel) => {
+        mockModelId = modelId;
+        if (hasModel) await putModelOnDisk(KEV);
+        setAppState('background');
+        const boot = retireLegacyModels();
+        await new Promise((r) => setTimeout(r, 50));
+        setAppState('inactive');
+        await new Promise((r) => setTimeout(r, 20));
+        expect(store().processingMode).toBe(ProcessingMode.OnDevice);
+        expect(await notices()).toEqual([]);
+        let noticedBeforeFlip = false;
+        const off = useMeraProtocolStore.subscribe((s, prev) => {
+            if (s.processingMode !== prev.processingMode) noticedBeforeFlip = shown.mock.calls.length === 1;
+        });
+        const shown = jest.spyOn(toastManager, 'showNoticeToast');
+        setAppState('active');
+        await boot;
+        off();
+        expect(store().processingMode).toBe(ProcessingMode.Cloud);
+        expect(noticedBeforeFlip).toBe(true);
+        expect(await notices()).toHaveLength(1);
     });
 });
 

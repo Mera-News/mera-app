@@ -211,6 +211,7 @@ export type SurfaceId =
   | 'facts'
   | 'sources'
   | 'activity'
+  | 'mera-protocol'
   | (typeof LIBRARY_SCREENS)[number]
   | 'settings:display'
   | 'settings:browser'
@@ -225,7 +226,7 @@ export type SurfaceId =
   | 'article';
 
 /** Profile's screens, pushed in the For you (`feed`) stack. */
-const FEED_STACK_SURFACES: ReadonlySet<string> = new Set(['facts', 'sources', 'activity']);
+const FEED_STACK_SURFACES: ReadonlySet<string> = new Set(['facts', 'sources', 'activity', 'mera-protocol']);
 
 const YOU_STACK_SURFACES: ReadonlySet<string> = new Set([
   'settings:display',

@@ -2,10 +2,13 @@
 // routes. Real stores, real trial client over the mock backend; faked: the pager (TabPages, heavy),
 // its two pages, and the router.
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 
+import FeedMeraProtocolRoute from '@/app/logged-in/app_container/feed/mera-protocol';
+import { useCurrentSurface } from '@/components/custom/nav/current-surface';
+import { tabForSurface, type SurfaceId } from '@/components/custom/nav/page-registry';
 import FeedPages from '@/components/custom/feed/FeedPages';
 import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
@@ -36,6 +39,7 @@ jest.mock('expo-router', () => ({
   useNavigation: () => ({ addListener: () => () => undefined, isFocused: () => true }),
   useFocusEffect: jest.fn(),
 }));
+jest.mock('@/components/custom/config-mera/MeraProtocolSettingsScreen', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/components/custom/nav/TabPages', () => {
   const { View } = require('react-native');
   return { __esModule: true, default: () => <View testID="tab-pages" /> };
@@ -267,6 +271,15 @@ describe('the On this phone link at the foot of the locked screen', () => {
     const view = await render(<FeedPages />);
     await act(async () => new Promise((r) => setTimeout(r, 20)));
     expect(view.queryByTestId('feed-locked-on-phone')).toBeNull();
+  });
+});
+
+describe('the For You copy of Mera Protocol', () => {
+  it('counts as the For You tab, so its new-content dot does not light while the reader is there', async () => {
+    (useFocusEffect as jest.Mock).mockImplementation((run: () => void) => run());
+    await render(<FeedMeraProtocolRoute />);
+    expect(tabForSurface(useCurrentSurface.getState() as SurfaceId)).toBe('feed');
+    (useFocusEffect as jest.Mock).mockReset();
   });
 });
 
