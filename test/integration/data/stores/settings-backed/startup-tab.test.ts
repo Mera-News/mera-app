@@ -9,7 +9,7 @@ import { createTopics } from '@/lib/database/services/topic-service';
 import { STARTUP_TAB_SETTING_KEY, parseStartupTab, readStartupTab } from '@/lib/navigation/startup-tab';
 import { useStartupTabStore } from '@/lib/stores/startup-tab-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
-import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
+import * as meraAi from '@/lib/subscription/use-mera-ai';
 import { failNextWrite, failSettingRead, flush, persisted, resetStore, restoreFaults } from './support';
 
 jest.mock('@/lib/logger', () => ({
@@ -32,7 +32,7 @@ const free = () => useSubscriptionStore.setState({ serverTier: 'none' });
 
 beforeEach(() => {
   resetStore(store);
-  resetMeraAi();
+  meraAi.resetMeraAi();
   useSubscriptionStore.getState().reset();
 });
 afterEach(() => restoreFaults());
@@ -121,6 +121,30 @@ describe('a Free reader', () => {
     free();
     await setSetting(KEY, tab);
     await expect(readStartupTab()).resolves.toBe(tab);
+  });
+
+  it('has access settled when the read resolves, and still opens the pick', async () => {
+    await setSetting(KEY, 'library');
+    await setSetting('last_known_subscription_tier', 'none');
+    expect(meraAi.getMeraAi()).toBe('unknown');
+    await expect(readStartupTab()).resolves.toBe('library');
+    expect(meraAi.getMeraAi()).toBe('off');
+  });
+
+  it('keeps the pick when the access read rejects', async () => {
+    await setSetting(KEY, 'library');
+    const spy = jest.spyOn(meraAi, 'hydrateMeraAi').mockRejectedValueOnce(new Error('boom'));
+    await expect(readStartupTab()).resolves.toBe('library');
+    expect(spy).toHaveBeenCalled();
+    spy.mockRestore();
+  });
+
+  it('keeps the pick, access unknown, when the access row is unreadable', async () => {
+    await setSetting(KEY, 'library');
+    await setSetting('last_known_subscription_tier', 'none');
+    failSettingRead('last_known_subscription_tier');
+    await expect(readStartupTab()).resolves.toBe('library');
+    expect(meraAi.getMeraAi()).toBe('unknown');
   });
 
   it('is shown Stories by the picker, and a pick persists', async () => {

@@ -58,9 +58,11 @@ export function parseStartupTab(raw: string | null | undefined): StartupTab {
  */
 export async function readStartupTab(): Promise<StartupTab> {
   try {
+    // Before every return: the tab bar reads access once, when it mounts. A failed read
+    // leaves it unknown and must not cost the reader their pick.
+    await hydrateMeraAi().catch(() => undefined);
     const stored = await getSetting(STARTUP_TAB_SETTING_KEY);
     if (stored) return parseStartupTab(stored);
-    await hydrateMeraAi();
     if (getMeraAi() === 'off') return 'stories';
     if (
       !(await hasAnyFacts()) &&
