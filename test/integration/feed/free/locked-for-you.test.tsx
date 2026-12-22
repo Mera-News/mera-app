@@ -149,6 +149,20 @@ describe('For You while Mera AI is off', () => {
     expect(view.getByTestId('feed-locked-enable')).toBeTruthy();
     expect(view.queryByTestId('feed-locked-try')).toBeNull();
     expect(useAppSheet.getState().sheet).toBeNull();
+
+    // Reopening the screen keeps the reason, above the button.
+    await view.unmount();
+    const again = await render(<FeedPages />);
+    expect(again.getByTestId('feed-locked-used')).toHaveTextContent('This account or phone already had a free trial.');
+    const order = JSON.stringify(again.toJSON());
+    expect(order.indexOf('feed-locked-used')).toBeLessThan(order.indexOf('feed-locked-enable'));
+  });
+
+  it('says nothing about a used trial to a reader who was never refused', async () => {
+    setAccess('none', { eligible: false });
+    const view = await render(<FeedPages />);
+    expect(view.getByTestId('feed-locked-enable')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked-used')).toBeNull();
   });
 
   it('failed: keeps Try and says so', async () => {

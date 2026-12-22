@@ -4,7 +4,7 @@
 // - Trial on offer: "Try Mera AI free for 30 days" starts it (A1's startTrial) and on `started` the
 //   reader lands on Profile with the Add a fact sheet open (openForYouProfileWithAddFact). The pager
 //   mounts as the access flips and takes the one-shot Profile request.
-// - Trial used (or answered used just now): "Enable Mera AI" opens the RevenueCat paywall.
+// - Trial used: "Enable Mera AI" opens the RevenueCat paywall, under the reason while a refusal is remembered.
 // - Offline and failed say so and keep Try; there is no retry daemon.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
@@ -24,6 +24,7 @@ import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { useTabBarClearance } from '@/lib/navigation/tab-bar';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
@@ -33,7 +34,7 @@ import { splitTagged } from './tagged-text';
 import { LockedStage } from './LockedStage';
 import { CAPTIONS, LOOP_MS, STILL_MS } from './locked-timeline';
 
-type Notice = 'used' | 'offline' | 'failed';
+type Notice = 'offline' | 'failed';
 
 const CAPTION_LINE = 30;
 const MAX_SCALE = 1.6;
@@ -72,7 +73,8 @@ export default function LockedForYou() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
 
-  const trialOpen = offer?.eligible === true && notice !== 'used';
+  const usedHere = useSubscriptionStore((s) => s.trialUsedAt != null);
+  const trialOpen = offer?.eligible === true;
 
   const onTry = async () => {
     if (busy) return;
@@ -81,7 +83,7 @@ export default function LockedForYou() {
     const result = await startTrial();
     setBusy(false);
     if (result === 'started') openForYouProfileWithAddFact();
-    else setNotice(result);
+    else if (result !== 'used') setNotice(result);
   };
 
   const narration = CAPTIONS.map((c) => t(c.key)).join('. ');
@@ -122,6 +124,15 @@ export default function LockedForYou() {
         )}
 
         <View style={{ paddingHorizontal: 28, paddingTop: 10, gap: 10 }}>
+          {usedHere && !trialOpen ? (
+            <Text
+              testID="feed-locked-used"
+              accessibilityLiveRegion="polite"
+              style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink }}
+            >
+              {t('trial.used')}
+            </Text>
+          ) : null}
           {trialOpen ? (
             <>
               <Button testID="feed-locked-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={onTry} />

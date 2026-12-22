@@ -46,13 +46,13 @@ const settings = (): SettingService => require('@/lib/database/services/setting-
 let rowQueue: Promise<void> = Promise.resolve();
 function persistRows(): Promise<void> {
   rowQueue = rowQueue.then(async () => {
-    const { trialOffer, trialEndsAt } = useSubscriptionStore.getState();
+    const { trialOffer, trialEndsAt, trialUsedAt } = useSubscriptionStore.getState();
     try {
       if (trialOffer) await settings().setSetting(TRIAL_OFFER_KEY, JSON.stringify(trialOffer));
       else await settings().deleteSetting(TRIAL_OFFER_KEY);
       if (trialEndsAt) await settings().setSetting(TRIAL_ENDS_AT_KEY, trialEndsAt);
       else await settings().deleteSetting(TRIAL_ENDS_AT_KEY);
-      if (useSubscriptionStore.getState().trialUsedHere) await settings().setSetting(TRIAL_USED_KEY, '1');
+      if (trialUsedAt) await settings().setSetting(TRIAL_USED_KEY, trialUsedAt);
     } catch (error) {
       logger.captureException(error, { tags: { service: 'trial', method: 'persistRows' } });
     }
@@ -66,8 +66,8 @@ let writeSeq = 0;
 /** Mirror an offer (or its absence) into the store and the rows, and keep the reminder in step. */
 export async function applyTrialOffer(offer: TrialOfferSnapshot | null, paid: boolean): Promise<void> {
   writeSeq += 1;
-  // The server decides per account; this phone's refusal (`used`) sticks over a later read.
-  if (offer && useSubscriptionStore.getState().trialUsedHere) offer = { ...offer, eligible: false };
+  // The server decides per account; a refusal (`used`) sticks over a later read.
+  if (offer && useSubscriptionStore.getState().trialUsedAt) offer = { ...offer, eligible: false };
   // A paid plan ends the trial's story: no end date to turn Mera AI off by.
   const endsAt = !paid && offer?.endsAt ? offer.endsAt : null;
   useSubscriptionStore.setState({ trialOffer: offer, trialEndsAt: endsAt, serverPaid: paid });
@@ -158,7 +158,13 @@ export async function startTrial(): Promise<TrialStartResult> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const token = await deviceCheckToken();
-    const body: Record<string, unknown> = { platform: Platform.OS, ...(token ? { deviceCheckToken: token } : {}) };
+    // The server asks Apple twice, and Apple wants a fresh token for each call.
+    const updateToken = token ? await deviceCheckToken() : null;
+    const body: Record<string, unknown> = {
+      platform: Platform.OS,
+      ...(token ? { deviceCheckToken: token } : {}),
+      ...(updateToken ? { deviceCheckUpdateToken: updateToken } : {}),
+    };
     const request = authClient.$fetch('/trial/start', { method: 'POST', body }) as Promise<{
       data?: { result?: string; endsAt?: string } | null;
       error?: { status?: number } | null;
@@ -170,8 +176,8 @@ export async function startTrial(): Promise<TrialStartResult> {
     if (res?.error) return 'failed';
     const data = res?.data ?? (res as unknown as { result?: string; endsAt?: string });
     if (data?.result === 'used') {
-      // Only this phone's answer: remember it so the plan card, the locked screen and blocked entries agree.
-      useSubscriptionStore.setState({ trialUsedHere: true });
+      // Remember it so the plan card, the locked screen and blocked entries agree.
+      useSubscriptionStore.setState({ trialUsedAt: new Date().toISOString() });
       const s = useSubscriptionStore.getState();
       await applyTrialOffer({ ...(s.trialOffer ?? { days: 30, endsAt: null }), eligible: false }, s.serverPaid ?? false);
       return 'used';

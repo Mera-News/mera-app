@@ -15,5 +15,6 @@ export const attestKey = unsupported;
 export const generateAssertion = unsupported;
 export const isInvalidKeyError = (): boolean => false;
 export const isIntegrityUnavailableError = (): boolean => false;
+export const isIntegrityNetworkError = (): boolean => false;
 export const isIntegrityTransientError = (): boolean => false;
 export const deviceAttestErrorCode = (): string | null => null;

@@ -47,6 +47,7 @@ import {
   deviceAttestErrorCode,
   generateAssertion,
   generateKey,
+  isIntegrityNetworkError,
   isIntegrityTransientError,
   isIntegrityUnavailableError,
   isInvalidKeyError,
@@ -656,6 +657,9 @@ function classify(error: unknown): DeviceSignInResult {
   // Transient integrity codes fall through and stay retryable.
   if (isIntegrityUnavailableError(error)) {
     return { status: 'unsupported' };
+  }
+  if (isIntegrityNetworkError(error)) {
+    return { status: 'failed', reason: 'network' };
   }
   // Google's server or the device failed for now (-8/-12/-17/-100): retryable,
   // same as iOS's server-unavailable. A warning, so a sustained outage still

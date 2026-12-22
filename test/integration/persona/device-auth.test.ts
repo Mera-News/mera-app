@@ -376,8 +376,16 @@ describe('Play Integrity classification', () => {
         expect(mockAttest.requestIntegrityToken).toHaveBeenCalledTimes(1);
     });
 
-    it('NETWORK_ERROR (-3) and misuse codes keep the retryable unknown failure, captured', async () => {
+    // MERA-APP-6P: the phone was offline, which is no fault of ours to report.
+    it('NETWORK_ERROR (-3) is a network failure, not captured', async () => {
         mockAttest.requestIntegrityToken.mockRejectedValue(integrityRejection(-3));
+
+        await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'network' });
+        expect(log.captureException).not.toHaveBeenCalled();
+    });
+
+    it('a misuse code (-10, bad nonce) keeps the retryable unknown failure, captured', async () => {
+        mockAttest.requestIntegrityToken.mockRejectedValue(integrityRejection(-10));
 
         const result = await signInWithDevice();
 

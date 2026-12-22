@@ -75,7 +75,7 @@ export function isInvalidKeyError(error: unknown): boolean {
  *  -1 API_NOT_AVAILABLE            -2 PLAY_STORE_NOT_FOUND
  *  -6 PLAY_SERVICES_NOT_FOUND      -9 CANNOT_BIND_TO_SERVICE
  * -14 PLAY_STORE_VERSION_OUTDATED -15 PLAY_SERVICES_VERSION_OUTDATED
- * Transient/misuse codes (-3 NETWORK_ERROR, -8 TOO_MANY_REQUESTS,
+ * Network, transient and misuse codes (-3 NETWORK_ERROR, -8 TOO_MANY_REQUESTS,
  * -12 GOOGLE_SERVER_UNAVAILABLE, -17 CLIENT_TRANSIENT_ERROR, -100
  * INTERNAL_ERROR, nonce/config misuse) keep the retryable failure path.
  */
@@ -101,6 +101,11 @@ export const TRANSIENT_INTEGRITY_ERROR_CODES = new Set([-8, -12, -17, -100]);
 
 export function isIntegrityTransientError(error: unknown): boolean {
   return integrityErrorCodeIn(error, TRANSIENT_INTEGRITY_ERROR_CODES);
+}
+
+/** -3 NETWORK_ERROR: the phone was offline (MERA-APP-6P). */
+export function isIntegrityNetworkError(error: unknown): boolean {
+  return integrityErrorCodeIn(error, new Set([-3]));
 }
 
 /** Exported for the disjointness test only. */

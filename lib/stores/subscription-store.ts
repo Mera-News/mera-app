@@ -59,8 +59,8 @@ interface SubscriptionState {
   serverPaid: boolean | null;
   /** The server's trial offer, or null (not enforced, old server, not read yet). */
   trialOffer: TrialOfferSnapshot | null;
-  /** The server refused this phone's trial (DeviceCheck / Play Integrity); forces `eligible` false. */
-  trialUsedHere: boolean;
+  /** ISO instant the server refused a trial here (this account or this phone had one); forces `eligible` false. */
+  trialUsedAt: string | null;
   /**
    * ISO instant the running trial ends. Cleared once a paid plan is seen. Read by `getMeraAi` so a
    * stale 'individual' answer turns off when the trial is over, before the next billing read.
@@ -101,7 +101,7 @@ const initialState = {
   grantExpiresAt: null as string | null,
   serverPaid: null as boolean | null,
   trialOffer: null as TrialOfferSnapshot | null,
-  trialUsedHere: false,
+  trialUsedAt: null as string | null,
   trialEndsAt: null as string | null,
   lastKnownTier: null as string | null,
   meraAiTick: 0,

@@ -3,16 +3,22 @@
 // Real Apollo client over MSW, in-memory DB, real stores. Faked at the edge: the notification
 // module (the setup's native fake) and the router.
 import { router } from 'expo-router';
-import { getSetting } from '@/lib/database/services/setting-service';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { PAYWALL_ROUTE, routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
 import { fetchTrialOffer, scheduleTrialNotice, startTrial, TRIAL_NOTICE_ID } from '@/lib/subscription/trial';
-import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, getMeraAi } from '@/lib/subscription/use-mera-ai';
+import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY, getMeraAi, hydrateMeraAi, resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { http, HttpResponse, server, setScenario, signInFixtureAccount } from '@/test/helpers';
+
+const mockDeviceCheckToken = jest.fn(async (): Promise<string | null> => null);
+jest.mock('@/modules/mera-device-attest', () => ({
+    ...jest.requireActual('@/modules/mera-device-attest'),
+    deviceCheckToken: () => mockDeviceCheckToken(),
+}));
 
 const notifications = jest.requireMock('expo-notifications') as { scheduleNotificationAsync: jest.Mock };
 // The setup's fake has no cancel; the real module does.
@@ -68,6 +74,63 @@ describe('startTrial', () => {
         (router.push as jest.Mock).mockClear();
         routeBlockedEntry('chat');
         expect(router.push).toHaveBeenCalledWith(PAYWALL_ROUTE);
+    });
+
+    it('sends a fresh device token for each of the two calls the server makes, and none without one', async () => {
+        const bodies: unknown[] = [];
+        server.use(
+            http.post('*/api/auth/trial/start', async ({ request }) => {
+                bodies.push(await request.json());
+                return HttpResponse.json({ result: 'used', usedBy: 'phone' });
+            }),
+        );
+        mockDeviceCheckToken.mockResolvedValueOnce('token-1').mockResolvedValueOnce('token-2');
+        expect(await startTrial()).toBe('used');
+        expect(await startTrial()).toBe('used');
+        expect(bodies).toEqual([
+            { platform: 'ios', deviceCheckToken: 'token-1', deviceCheckUpdateToken: 'token-2' },
+            { platform: 'ios' },
+        ]);
+    });
+
+    describe('a refusal is remembered for 30 days', () => {
+        const DAY = 86_400_000;
+        /** A cold start: the store is empty, the rows are what the last run left. */
+        const coldStart = async () => {
+            useSubscriptionStore.getState().reset();
+            resetMeraAi();
+            await hydrateMeraAi();
+        };
+        afterEach(() => resetMeraAi());
+
+        it('survives a restart, also over an offer read that landed first', async () => {
+            setScenario({ trial: 'used', tier: 'none' });
+            expect(await startTrial()).toBe('used');
+            const at = Date.parse((await getSetting(TRIAL_USED_KEY)) ?? '');
+            expect(Math.abs(Date.now() - at)).toBeLessThan(60_000);
+
+            await coldStart();
+            expect(useSubscriptionStore.getState().trialUsedAt).toBe(new Date(at).toISOString());
+            expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(false);
+
+            useSubscriptionStore.getState().reset();
+            resetMeraAi();
+            useSubscriptionStore.setState({ trialOffer: { eligible: true, days: 30, endsAt: null } });
+            await hydrateMeraAi();
+            expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(false);
+        });
+
+        it.each([
+            ['31 days old', () => new Date(Date.now() - 31 * DAY).toISOString()],
+            ['the undated row 1.4.1 wrote', () => '1'],
+        ])('is forgotten when %s, so the server is asked again', async (_name, row) => {
+            await setSetting(TRIAL_USED_KEY, row());
+            await coldStart();
+            expect(useSubscriptionStore.getState().trialUsedAt).toBeNull();
+            setScenario({ trial: 'eligible', tier: 'none' });
+            await fetchTrialOffer();
+            expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(true);
+        });
     });
 
     it('started: triggers a feed sync', async () => {

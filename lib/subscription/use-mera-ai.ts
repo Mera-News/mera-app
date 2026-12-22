@@ -75,8 +75,10 @@ export function useMeraAi(): MeraAi {
 
 export const TRIAL_ENDS_AT_KEY = 'trial_ends_at';
 export const TRIAL_OFFER_KEY = 'trial_offer';
-/** A flag, no device id: the server refused this phone's trial. */
+/** When the server refused a trial here (ISO), no device id. */
 export const TRIAL_USED_KEY = 'trial_used_here';
+/** A refusal older than this is forgotten on the next start, so the app asks the server again. */
+const TRIAL_USED_KEEP_MS = 30 * 24 * 60 * 60 * 1000;
 
 type SettingService = typeof import('@/lib/database/services/setting-service');
 const settings = (): SettingService => require('@/lib/database/services/setting-service');
@@ -157,13 +159,18 @@ export function hydrateMeraAi(): Promise<void> {
       } catch {
         // a corrupt row is no row
       }
-      // A read that already landed wins over the stored rows.
-      useSubscriptionStore.setState((s) => ({
-        lastKnownTier: s.lastKnownTier ?? tier,
-        trialEndsAt: s.trialEndsAt ?? ends,
-        trialOffer: s.trialOffer ?? (trialOffer && usedRaw ? { ...trialOffer, eligible: false } : trialOffer),
-        trialUsedHere: s.trialUsedHere || usedRaw != null,
-      }));
+      // Older builds wrote '1' with no date; it never counts as recent.
+      const usedAt = usedRaw && Date.now() - Date.parse(usedRaw) < TRIAL_USED_KEEP_MS ? usedRaw : null;
+      // A read that already landed wins over the stored rows, except over a refusal.
+      useSubscriptionStore.setState((s) => {
+        const offer = s.trialOffer ?? trialOffer;
+        return {
+          lastKnownTier: s.lastKnownTier ?? tier,
+          trialEndsAt: s.trialEndsAt ?? ends,
+          trialOffer: offer && usedAt ? { ...offer, eligible: false } : offer,
+          trialUsedAt: s.trialUsedAt ?? usedAt,
+        };
+      });
     } catch {
       // Best effort: the answer stays 'unknown', which allows work and shows no lock.
     }
