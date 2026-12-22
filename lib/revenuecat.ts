@@ -571,23 +571,6 @@ export async function restoreRevenueCatPurchases(): Promise<CustomerInfo> {
   return Purchases.restorePurchases();
 }
 
-/*
- * REMOVED (r13): `TRIAL_PRODUCT_ID`, `TrialAvailability` and
- * `getTrialAvailability`.
- *
- * The store free trial is gone — the introductory offers are being removed from
- * App Store Connect and replaced by a server-granted free 14-day Starter window
- * (`grantExpiresAt` on `userBilling`), so nothing client-side needs to ask the
- * store about eligibility any more.
- *
- * Worth recording rather than deleting silently: the comment that used to live
- * here claimed `mera_news_individual_monthly` was the ONLY product with a trial.
- * That was FALSE. It was derived from RevenueCat's cached `trial_duration`
- * field, which is stale for this project — App Store Connect reports a live
- * `trial_offer` on Starter as well. Treat RevenueCat's cached product metadata
- * as unreliable here; App Store Connect is the source of truth.
- */
-
 /**
  * Subscribe to CustomerInfo changes (renewals/expirations/purchases). Returns
  * an unsubscribe function; a no-op when the SDK isn't configured.

@@ -73,7 +73,7 @@ const FeedStatsSentence: React.FC<FeedStatsSentenceProps> = ({
   // ago on the very same screen. It reads as the app being broken.
   //
   // Not a rare edge: it is the normal state for anyone whose AI access is
-  // locked, which is every user from day 15 of the free Starter window onward.
+  // locked, which is every reader on Free.
   //
   // Suppressed rather than reworded on purpose — there is no honest sentence to
   // put here, and inventing one would need a new key in twenty locales to say

@@ -2,7 +2,7 @@
 // not-read tail block) and the level-2 actions left under the chevron.
 // Real stores and read hold; faked at the edges: the RevenueCat SDK (setup mock), the paywall
 // chokepoint (its own suite covers it) and the on-device requirements probe.
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 import { Platform } from 'react-native';
 import React from 'react';
 import ReadHoldUpgradeButton from '@/components/custom/for-you/ReadHoldUpgradeButton';
@@ -61,12 +61,10 @@ describe('the upgrade button', () => {
         expect(router.push).toHaveBeenCalledWith('/logged-in/preferences/manage-subscription');
     });
 
-    it('offers the Individual trial only when the server says this reader is eligible', async () => {
+    it('reads See plans also with a trial on offer: it opens Manage plan, which starts no trial', async () => {
         useSubscriptionStore.setState({ serverTier: 'starter', trialOffer: { eligible: true, days: 30, endsAt: null } });
         const view = await render(<ReadHoldUpgradeButton testID="feed-status-upgrade" />);
-        expect(view.getByText('Try Individual free for 30 days')).toBeTruthy();
-        useSubscriptionStore.setState({ trialOffer: { eligible: false, days: 30, endsAt: null } });
-        await waitFor(() => expect(view.getByText('See plans')).toBeTruthy());
+        expect(view.getByText('See plans')).toBeTruthy();
     });
 
     it('is not shown while Mera AI is off (the locked screen owns the button)', async () => {

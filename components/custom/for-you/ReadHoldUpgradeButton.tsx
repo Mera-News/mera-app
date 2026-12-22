@@ -1,8 +1,7 @@
 // The read hold's ONE upgrade button, the same on every surface that shows it
-// (the Feed counts card's level 1, the not-read tail's block): "Try Individual
-// free for 30 days" when the server says this reader can have the trial
-// (`trialOffer` in the subscription store), else "See plans". Either opens Manage plan, the
-// only page that presents the paywall (owner): it also holds Redeem a code.
+// (the Feed counts card's level 1, the not-read tail's block): "See plans". It
+// opens Manage plan, the only page that presents the paywall (owner): it also
+// holds Redeem a code.
 //
 // It renders only while the hold is on and the reader is not on Professional
 // (`useUpgradeFrom`), and never while Mera AI is off (the locked screen owns that
@@ -43,19 +42,13 @@ interface Props {
 
 /** Gated here: nothing renders until a hold is on and Mera AI is not off. */
 const ReadHoldUpgradeButton: React.FC<Props> = (props) => {
-    const from = useUpgradeFrom();
-    return from ? <UpgradeButton {...props} from={from} /> : null;
+    return useUpgradeFrom() ? <UpgradeButton {...props} /> : null;
 };
 
-const UpgradeButton: React.FC<Props & { from: 'starter' | 'individual' }> = ({ testID, align = 'start', from }) => {
+const UpgradeButton: React.FC<Props> = ({ testID, align = 'start' }) => {
     const { t } = useTranslation();
     const colors = useColors();
-    const trial = useSubscriptionStore((s) => s.trialOffer);
-    // A reader already on Individual is past its trial, whatever the offer says.
-    const label =
-        trial?.eligible && from === 'starter'
-            ? t('feed.readHold.tryIndividual', { count: trial.days })
-            : t('feedStatus.seePlans');
+    const label = t('feedStatus.seePlans');
     return (
         <Pressable
             onPress={() => router.push('/logged-in/preferences/manage-subscription')}

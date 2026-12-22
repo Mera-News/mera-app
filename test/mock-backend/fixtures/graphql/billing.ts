@@ -11,8 +11,8 @@ const LIMIT: Record<Tier, number> = { none: 0, starter: 250, individual: 1000, p
 /** The plan's cloud reading as a multiple of Starter's; an unentitled account reads as Starter. */
 const MULTIPLIER: Record<Tier, number> = { none: 1, starter: 1, individual: 5, professional: 20 };
 
-/** What `userBilling` reports for a tier. Starter is the unpaid default the server
- *  grants for 14 days (`grantExpiresAt` set, nothing from the store); the paid tiers
+/** What `userBilling` reports for a tier. Starter is a free grant from a server
+ *  that does not enforce the trial (`grantExpiresAt` set, nothing from the store); the paid tiers
  *  carry an `entitlementExpiresAt` and no grant; `none` is unentitled with no history. */
 export function billingFor(
     tier: Tier,

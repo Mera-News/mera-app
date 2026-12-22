@@ -26,6 +26,12 @@ describe('explainer plan copy', () => {
     expect(c.offer).toBe('Mera AI access can be tried free for 30 days, with no payment details');
   });
 
+  it('says nothing about a free period to a reader who cannot have one', () => {
+    const c = buildExplainerPlanCopy({ ...base, meraAi: 'off', trialOffer: { eligible: false, days: 30, endsAt: null } });
+    expect(c.offer).toBeUndefined();
+    expect(c.freeKeeps).not.toMatch(/30|free for|tried/);
+  });
+
   it('says when the free period ends while it runs, and nothing once it has', () => {
     const live = buildExplainerPlanCopy({ ...base, trialOffer: { eligible: false, days: 30, endsAt: '2027-01-18T10:00:00Z' }, trialEndsAt: '2027-01-18T10:00:00Z' });
     expect(live.offer).toBe('This account has free Mera AI access until 2027-01-18');

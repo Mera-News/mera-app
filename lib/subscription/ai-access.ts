@@ -112,9 +112,9 @@ export function deriveAiAccess(inputs: AiAccessInputs): AiAccess {
  *
  * ## Why this exists
  *
- * The server now grants every account a free 14-day Starter window. RevenueCat
- * knows nothing about that grant and never will — it is derived from the
- * account's creation date on our side. So a verdict reached WITHOUT the server
+ * The server grants access the store never sold: the 30-day trial, or a Starter
+ * grant while the trial is not enforced. RevenueCat knows nothing about either
+ * and never will. So a verdict reached WITHOUT the server
  * is not merely incomplete for a granted user, it is actively wrong: RevenueCat
  * answers from local cache far faster than a GraphQL round trip, and an
  * identified-but-empty `CustomerInfo` makes `deriveAiAccess` return `'locked'`
