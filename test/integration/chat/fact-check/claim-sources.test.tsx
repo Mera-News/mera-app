@@ -1,7 +1,7 @@
 // Per-claim sources on the article fact-check card: the verdict badge opens the claim's first
-// source, numbered discs open each one (numbered as the shared text numbers them), sources no
-// claim points at stay in the bottom list, and rows stored before claims carried sources keep the
-// whole list, its rows numbered the same way. Rendered over a row stored through the app's own service.
+// source, numbered discs open each one (numbered as the shared text numbers them), the bottom list
+// holds every source in number order (Google's grounding terms want them inline and in aggregate),
+// and rows stored before claims carried sources keep the whole list unnumbered. Rendered over a row stored through the app's own service.
 // Fakes: the system browser sheet (expo-web-browser; the native browser module reports missing).
 import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import * as WebBrowser from 'expo-web-browser';
@@ -82,16 +82,28 @@ describe('per-claim sources on the fact-check card', () => {
     expect(panel.queryByTestId('fact-check-0-claim-0-source-1')).toBeNull();
   });
 
-  it('keeps the sources no claim points at in the bottom list', async () => {
-    await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0] }], [citation(0), citation(1)]));
+  it('lists every source in number order, the count matching, cited or not', async () => {
+    await seed(
+      sourced(
+        [
+          { claim: 'Leaders were detained.', assessment: 'supported', sources: [0, 1] },
+          { claim: 'The party was founded in May.', assessment: 'supported', sources: [4] },
+        ],
+        [citation(0), citation(1), citation(2), citation(3), citation(4)],
+      ),
+    );
     const panel = await renderPanel();
 
     const list = panel.getByTestId('fact-check-0-citations');
-    expect(within(list).getByText('1 source')).toBeTruthy();
-    expect(within(list).getByText('site1.com')).toBeTruthy();
-    expect(within(list).queryByText('site0.com')).toBeNull();
-    await fireEvent.press(panel.getByTestId('fact-check-0-citation-0'));
-    await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r1`]));
+    expect(within(list).getByText('5 sources')).toBeTruthy();
+    await fireEvent.press(panel.getByTestId('fact-check-0-sources-more'));
+    const rows = [0, 1, 2, 3, 4].map((n) => panel.getByTestId(`fact-check-0-citation-${n}`));
+    rows.forEach((row, n) => {
+      expect(within(row).getByText(String(n + 1))).toBeTruthy();
+      expect(within(row).getByText(`site${n}.com`)).toBeTruthy();
+    });
+    await fireEvent.press(rows[0]);
+    await waitFor(() => expect(opened()).toEqual([`${REDIRECT}r0`]));
   });
 
   it('numbers the bottom list rows with the positions the claim buttons use', async () => {
@@ -105,12 +117,14 @@ describe('per-claim sources on the fact-check card', () => {
 
     // Shareable list skips the insecure source: site0 1, site2 2, site3 3.
     expect(within(panel.getByTestId('fact-check-0-claim-0-source-0')).getByText('2')).toBeTruthy();
-    const rows = [0, 1, 2].map((n) => panel.getByTestId(`fact-check-0-citation-${n}`));
+    await fireEvent.press(panel.getByTestId('fact-check-0-sources-more'));
+    const rows = [0, 1, 2, 3].map((n) => panel.getByTestId(`fact-check-0-citation-${n}`));
     expect(within(rows[0]).getByText('1')).toBeTruthy();
     expect(rows[0].props.accessibilityLabel).toBe('Source 1, site0.com');
     // A source that cannot be shared has no number.
     expect(within(rows[1]).queryByTestId('fact-check-0-citation-1-number')).toBeNull();
-    expect(within(rows[2]).getByText('3')).toBeTruthy();
+    expect(within(rows[2]).getByText('2')).toBeTruthy();
+    expect(within(rows[3]).getByText('3')).toBeTruthy();
   });
 
   it('numbers in the app language digits', async () => {
@@ -118,14 +132,45 @@ describe('per-claim sources on the fact-check card', () => {
     useAppLanguageStore.setState({ appLanguage: 'fa' });
     const panel = await renderPanel();
 
-    expect(within(panel.getByTestId('fact-check-0-citation-0')).getByText('۲')).toBeTruthy();
+    expect(within(panel.getByTestId('fact-check-0-citation-1')).getByText('۲')).toBeTruthy();
   });
 
-  it('draws no bottom list when every source is beside a claim', async () => {
+  it('keeps the list when every source is beside a claim', async () => {
     await seed(sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0, 1] }], [citation(0), citation(1)]));
     const panel = await renderPanel();
 
-    expect(panel.queryByTestId('fact-check-0-citations')).toBeNull();
+    expect(within(panel.getByTestId('fact-check-0-citations')).getByText('2 sources')).toBeTruthy();
+  });
+
+  it('never says reported elsewhere for a claim with no source', async () => {
+    await seed(
+      sourced([
+        { claim: 'The theme song was written by Barry Gibb.', assessment: 'supported', sources: [] },
+        { claim: 'Leaders were detained.', assessment: 'supported', sources: [0] },
+      ]),
+    );
+    const panel = await renderPanel();
+
+    const plain = panel.getByTestId('fact-check-0-claim-0');
+    expect(within(plain).queryByText('Reported elsewhere')).toBeNull();
+    expect(within(plain).getByText('Unclear')).toBeTruthy();
+    expect(within(panel.getByTestId('fact-check-0-claim-1')).getByText('Reported elsewhere')).toBeTruthy();
+  });
+
+  it('wraps the reporting line and the recheck button instead of cutting them', async () => {
+    await seed({
+      ...sourced([{ claim: 'Leaders were detained.', assessment: 'supported', sources: [0] }]),
+      verdict: 'supported',
+      recheckAvailableAt: new Date(Date.now() + 3_600_000).toISOString(),
+    } as FactCheckRow);
+    const panel = await renderPanel();
+
+    const line = within(panel.getByTestId('fact-check-0-reporting')).getByText('Confirmed by other reporting');
+    expect(line.props.numberOfLines).toBeUndefined();
+    const again = within(panel.getByTestId('fact-check-0-again')).getByText('Checked recently');
+    expect(again.props.numberOfLines).toBeUndefined();
+    const badge = within(panel.getByTestId('fact-check-0-claim-0')).getByText('Reported elsewhere');
+    expect(badge.props.numberOfLines).toBeUndefined();
   });
 
   it('draws a plain badge for a claim nothing grounded', async () => {
