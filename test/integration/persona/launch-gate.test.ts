@@ -32,6 +32,7 @@ import { __resetStoreSyncForTests, configureRevenueCat, requestStorePurchasesSyn
 import * as onboardingPaywall from '@/lib/subscription/onboarding-paywall';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { setAppLockEnabled } from '@/lib/security/app-lock-service';
 import {
     IDENTITY_FAULT_KEY,
@@ -194,6 +195,9 @@ beforeEach(() => {
     __resetInstallBoundaryForTests();
     __resetAuthReadQuarantineForTests();
     resetAuthBreaker();
+    // Access is read once per process and picks the launch tab.
+    resetMeraAi();
+    useSubscriptionStore.getState().reset();
     usePinStore.setState({
         pinSet: false,
         lockEnabled: false,
@@ -323,6 +327,21 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
 
         expect(replaced()).toEqual([['/logged-in/onboarding']]);
         answer(HttpResponse.json({ errors: [{ message: 'late' }] }));
+    });
+
+    it('a Free account opens on Stories', async () => {
+        setScenario({ tier: 'none' });
+        await signIn();
+        await setSetting('cached_user_id', ME);
+        await setSetting('last_known_subscription_tier', 'none');
+        await markOnboardingDone();
+        await addFact('I follow Formula 1 racing');
+
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(replaced()).toEqual([['/logged-in/app_container/stories']]);
     });
 
     it('opens on the tab the person chose, not the default', async () => {

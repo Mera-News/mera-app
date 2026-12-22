@@ -37,6 +37,7 @@ jest.mock('@/lib/stores/fact-checks-store', () => ({ useChecksUnseen: () => fals
 import * as TabLayout from '@/app/logged-in/app_container/_layout';
 import { setTabDot } from '@/components/custom/nav/current-surface';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { initI18nEn } from '@/test/helpers';
 
 const AppLayout = TabLayout.default;
@@ -53,6 +54,7 @@ beforeEach(() => {
   mockTriggers.length = 0;
   mockUnread = 0;
   mockStoriesNew = false;
+  useSubscriptionStore.getState().reset();
   for (const tab of ['feed', 'stories', 'world', 'library', 'you'] as const) setTabDot(tab, false);
 });
 
@@ -60,6 +62,30 @@ it('declares For you, Stories, Explore, Library, Settings in that order, For you
   await render(<AppLayout />);
   expect(lastRender().map((t) => t.name)).toEqual(['feed', 'stories', 'world', 'library', 'you']);
   expect((TabLayout as Record<string, unknown>).unstable_settings).toBeUndefined();
+});
+
+const names = () => lastRender().map((t) => t.name);
+const FREE = ['stories', 'world', 'feed', 'library', 'you'];
+
+it('opens a Free reader on Stories: Stories, Explore, For you, Library, Settings', async () => {
+  useSubscriptionStore.setState({ serverTier: 'none' });
+  await render(<AppLayout />);
+  expect(names()).toEqual(FREE);
+});
+
+it.each(['individual', null])('keeps For you first for server tier %s', async (serverTier) => {
+  useSubscriptionStore.setState({ serverTier });
+  await render(<AppLayout />);
+  expect(names()).toEqual(['feed', 'stories', 'world', 'library', 'you']);
+});
+
+it('never reorders while mounted when access flips', async () => {
+  useSubscriptionStore.setState({ serverTier: 'none' });
+  await render(<AppLayout />);
+  mockTriggers.length = 0;
+  await act(() => useSubscriptionStore.setState({ serverTier: 'individual' }));
+  await act(() => setTabDot('world', true));
+  expect(names()).toEqual(FREE);
 });
 
 it('gives every tab item its name as the label, and says when it has a dot', async () => {

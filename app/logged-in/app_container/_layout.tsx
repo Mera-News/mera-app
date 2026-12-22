@@ -6,14 +6,15 @@ import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ModelDownloadBanner from '@/components/custom/ModelDownloadBanner';
 import { setTabDot, useTabDot } from '@/components/custom/nav/current-surface';
-import { TAB_LABEL_KEYS, type TabId } from '@/components/custom/nav/page-registry';
+import { TAB_LABEL_KEYS, tabOrderFor, type TabId } from '@/components/custom/nav/page-registry';
 import { useStoriesDot } from '@/components/custom/tracked-stories/use-stories-dot';
 import { useStarredPublicationsSync } from '@/components/custom/cards/use-starred-publications-sync';
 import { observeUnreadCount } from '@/lib/database/services/notification-service';
 import { useChecksUnseen } from '@/lib/stores/fact-checks-store';
 import { useFloatingChatShown } from '@/lib/stores/floating-chat-store';
+import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
-import { useEffect, useState } from 'react';
+import { type ReactElement, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 // Foreground polling, AppState listening, and recoverCycle calls have moved
@@ -75,8 +76,58 @@ export default function AppLayout() {
     const libraryDot = dot.library || unread;
 
     // Trigger order defines both the tab order AND the initial route: the first
-    // trigger (`feed`) is selected on first mount, and Android Back on another
-    // tab returns to it (backBehavior 'initialRoute').
+    // one is selected on first mount, and Android Back on another tab returns to
+    // it (backBehavior 'initialRoute'). Read once per mount, never live:
+    // expo-router remounts the native tabs when the names change order.
+    const [order] = useState(() => tabOrderFor(getMeraAi()));
+    // Real Triggers with no wrapper: expo-router drops any other child type.
+    const triggers: Record<TabId, ReactElement> = {
+        feed: (
+            <NativeTabs.Trigger key="feed" name="feed" disableScrollToTop accessibilityLabel={label('feed', dot.feed)}>
+                <Label hidden>{t(TAB_LABEL_KEYS.feed)}</Label>
+                <Badge hidden={!dot.feed} />
+                <Icon
+                    sf={{ default: 'newspaper', selected: 'newspaper' }}
+                    src={<VectorIcon family={MaterialIcons} name="newspaper" />}
+                />
+            </NativeTabs.Trigger>
+        ),
+        stories: (
+            <NativeTabs.Trigger key="stories" name="stories" disableScrollToTop accessibilityLabel={label('stories', storiesDot)}>
+                <Label hidden>{t(TAB_LABEL_KEYS.stories)}</Label>
+                <Badge hidden={!storiesDot} />
+                <Icon
+                    sf={{ default: 'list.bullet.indent', selected: 'list.bullet.indent' }}
+                    src={<VectorIcon family={MaterialIcons} name="format-list-bulleted" />}
+                />
+            </NativeTabs.Trigger>
+        ),
+        world: (
+            <NativeTabs.Trigger key="world" name="world" disableScrollToTop accessibilityLabel={label('world', dot.world)}>
+                <Label hidden>{t(TAB_LABEL_KEYS.world)}</Label>
+                <Badge hidden={!dot.world} />
+                <Icon sf={{ default: 'globe', selected: 'globe' }} src={<VectorIcon family={MaterialIcons} name="public" />} />
+            </NativeTabs.Trigger>
+        ),
+        library: (
+            <NativeTabs.Trigger key="library" name="library" disableScrollToTop accessibilityLabel={label('library', libraryDot)}>
+                <Label hidden>{t(TAB_LABEL_KEYS.library)}</Label>
+                <Badge hidden={!libraryDot} />
+                <Icon
+                    sf={{ default: 'bookmark', selected: 'bookmark' }}
+                    src={<VectorIcon family={MaterialIcons} name="bookmark-border" />}
+                />
+            </NativeTabs.Trigger>
+        ),
+        you: (
+            <NativeTabs.Trigger key="you" name="you" disableScrollToTop accessibilityLabel={label('you', dot.you)}>
+                <Label hidden>{t(TAB_LABEL_KEYS.you)}</Label>
+                <Badge hidden={!dot.you} />
+                {/* Settings (folder `you`): the gear. */}
+                <Icon sf={{ default: 'gearshape', selected: 'gearshape' }} src={<VectorIcon family={MaterialIcons} name="settings" />} />
+            </NativeTabs.Trigger>
+        ),
+    };
     return (
         <View style={{ flex: 1, backgroundColor: colors.base }}>
             <ErrorBoundary
@@ -101,7 +152,8 @@ export default function AppLayout() {
                     disableHiddenAnimation
                 >
                     {/* Five tabs: For you, Stories, Explore, Library,
-                        Settings (folders feed, stories, world, library, you),
+                        Settings (folders feed, stories, world, library, you;
+                        Free readers get Stories, Explore, For you first),
                         each with its own Stack. `disableScrollToTop` because the
                         tab's visible page handles a re-tap in JS (TabPages +
                         nav/page-scroll: scroll up, then refresh where the page
@@ -109,41 +161,7 @@ export default function AppLayout() {
                         with a screen pushed in the tab's stack (One interest,
                         a View-all) pops back to the pages. SF Symbols and the
                         Material font only, so an icon change ships OTA. */}
-                    <NativeTabs.Trigger name="feed" disableScrollToTop accessibilityLabel={label('feed', dot.feed)}>
-                        <Label hidden>{t(TAB_LABEL_KEYS.feed)}</Label>
-                        <Badge hidden={!dot.feed} />
-                        <Icon
-                            sf={{ default: 'newspaper', selected: 'newspaper' }}
-                            src={<VectorIcon family={MaterialIcons} name="newspaper" />}
-                        />
-                    </NativeTabs.Trigger>
-                    <NativeTabs.Trigger name="stories" disableScrollToTop accessibilityLabel={label('stories', storiesDot)}>
-                        <Label hidden>{t(TAB_LABEL_KEYS.stories)}</Label>
-                        <Badge hidden={!storiesDot} />
-                        <Icon
-                            sf={{ default: 'list.bullet.indent', selected: 'list.bullet.indent' }}
-                            src={<VectorIcon family={MaterialIcons} name="format-list-bulleted" />}
-                        />
-                    </NativeTabs.Trigger>
-                    <NativeTabs.Trigger name="world" disableScrollToTop accessibilityLabel={label('world', dot.world)}>
-                        <Label hidden>{t(TAB_LABEL_KEYS.world)}</Label>
-                        <Badge hidden={!dot.world} />
-                        <Icon sf={{ default: 'globe', selected: 'globe' }} src={<VectorIcon family={MaterialIcons} name="public" />} />
-                    </NativeTabs.Trigger>
-                    <NativeTabs.Trigger name="library" disableScrollToTop accessibilityLabel={label('library', libraryDot)}>
-                        <Label hidden>{t(TAB_LABEL_KEYS.library)}</Label>
-                        <Badge hidden={!libraryDot} />
-                        <Icon
-                            sf={{ default: 'bookmark', selected: 'bookmark' }}
-                            src={<VectorIcon family={MaterialIcons} name="bookmark-border" />}
-                        />
-                    </NativeTabs.Trigger>
-                    <NativeTabs.Trigger name="you" disableScrollToTop accessibilityLabel={label('you', dot.you)}>
-                        <Label hidden>{t(TAB_LABEL_KEYS.you)}</Label>
-                        <Badge hidden={!dot.you} />
-                        {/* Settings (folder `you`): the gear. */}
-                        <Icon sf={{ default: 'gearshape', selected: 'gearshape' }} src={<VectorIcon family={MaterialIcons} name="settings" />} />
-                    </NativeTabs.Trigger>
+                    {order.map((tab) => triggers[tab])}
                 </NativeTabs>
             </ErrorBoundary>
             {/* No bell: notices live in Library > Inbox, and the Library

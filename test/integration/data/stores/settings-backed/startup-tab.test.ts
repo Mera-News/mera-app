@@ -8,6 +8,8 @@ import { getSetting, setSetting } from '@/lib/database/services/setting-service'
 import { createTopics } from '@/lib/database/services/topic-service';
 import { STARTUP_TAB_SETTING_KEY, parseStartupTab, readStartupTab } from '@/lib/navigation/startup-tab';
 import { useStartupTabStore } from '@/lib/stores/startup-tab-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { failNextWrite, failSettingRead, flush, persisted, resetStore, restoreFaults } from './support';
 
 jest.mock('@/lib/logger', () => ({
@@ -26,7 +28,13 @@ jest.mock('@/lib/logger', () => ({
 const KEY = STARTUP_TAB_SETTING_KEY;
 const store = useStartupTabStore;
 
-beforeEach(() => resetStore(store));
+const free = () => useSubscriptionStore.setState({ serverTier: 'none' });
+
+beforeEach(() => {
+  resetStore(store);
+  resetMeraAi();
+  useSubscriptionStore.getState().reset();
+});
 afterEach(() => restoreFaults());
 
 describe('parseStartupTab', () => {
@@ -93,6 +101,46 @@ describe('readStartupTab (the cold-start router, before hydration)', () => {
     await readStartupTab();
     await flush();
     expect(await getSetting(KEY)).toBe(old);
+  });
+});
+
+describe('a Free reader', () => {
+  it('opens Stories with no pick, with or without facts', async () => {
+    free();
+    await expect(readStartupTab()).resolves.toBe('stories');
+    await addFact('I follow Formula 1 racing');
+    await expect(readStartupTab()).resolves.toBe('stories');
+  });
+
+  it('is known from the stored last answer on a cold start', async () => {
+    await setSetting('last_known_subscription_tier', 'none');
+    await expect(readStartupTab()).resolves.toBe('stories');
+  });
+
+  it.each(['feed', 'library'])('keeps a pick of %s', async (tab) => {
+    free();
+    await setSetting(KEY, tab);
+    await expect(readStartupTab()).resolves.toBe(tab);
+  });
+
+  it('is shown Stories by the picker, and a pick persists', async () => {
+    free();
+    await store.getState().hydrate();
+    expect(store.getState()).toMatchObject({ startupTab: 'stories', hydrated: true });
+
+    store.getState().setStartupTab('feed');
+    expect(await persisted(KEY)).toBe('feed');
+    resetStore(store);
+    await store.getState().hydrate();
+    expect(store.getState().startupTab).toBe('feed');
+  });
+
+  it('a pick made while hydrate is still reading is not overwritten', async () => {
+    free();
+    const hydrating = store.getState().hydrate();
+    store.getState().setStartupTab('feed');
+    await hydrating;
+    expect(store.getState()).toMatchObject({ startupTab: 'feed', hydrated: true });
   });
 });
 

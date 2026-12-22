@@ -18,6 +18,7 @@
 
 import type { ParseKeys } from 'i18next';
 
+import type { MeraAi } from '@/lib/subscription/use-mera-ai';
 import type { ChapterId } from '@/lib/tutorials/types';
 
 import {
@@ -50,6 +51,13 @@ export const PAGE_TITLE_GAP = 10;
 
 /** Bottom-tab order. Also the cross-tab swipe order. */
 export const TAB_ORDER: readonly TabId[] = ['feed', 'stories', 'world', 'library', 'you'];
+
+/** Free readers start on Stories: For you is locked for them. */
+const FREE_TAB_ORDER: readonly TabId[] = ['stories', 'world', 'feed', 'library', 'you'];
+
+export function tabOrderFor(meraAi: MeraAi): readonly TabId[] {
+  return meraAi === 'off' ? FREE_TAB_ORDER : TAB_ORDER;
+}
 
 /** A key of the app's typed dictionary (typed off en.json), so pages can
  *  `t(meta.labelKey)` with no cast. */

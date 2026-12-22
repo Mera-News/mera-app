@@ -2,6 +2,7 @@ import {
   DEFAULT_PAGE_ORDER,
   PAGE_META,
   TAB_ORDER,
+  tabOrderFor,
   alpha2OfPage,
   countryPageId,
   isCountryPage,
@@ -17,6 +18,12 @@ import {
 } from '@/components/custom/nav/page-registry';
 
 describe('page-registry', () => {
+  it('orders the tabs by Mera AI access: Free starts on Stories', () => {
+    expect(tabOrderFor('off')).toEqual(['stories', 'world', 'feed', 'library', 'you']);
+    expect(tabOrderFor('on')).toEqual(TAB_ORDER);
+    expect(tabOrderFor('unknown')).toEqual(TAB_ORDER);
+  });
+
   it('places every default page in the tab whose order lists it', () => {
     for (const [tab, ids] of Object.entries(DEFAULT_PAGE_ORDER)) {
       for (const id of ids) expect(PAGE_META[id].tab).toBe(tab);

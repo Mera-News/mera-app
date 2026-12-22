@@ -21,6 +21,7 @@ import { hasAnyFacts } from '@/lib/database/services/fact-service';
 import { getAll as getAllLocations } from '@/lib/database/services/location-service';
 import { getSetting } from '@/lib/database/services/setting-service';
 import { countActiveTopicsIncludingStaged } from '@/lib/database/services/topic-service';
+import { getMeraAi, hydrateMeraAi } from '@/lib/subscription/use-mera-ai';
 
 export const STARTUP_TAB_SETTING_KEY = 'startup_tab';
 
@@ -47,9 +48,10 @@ export function parseStartupTab(raw: string | null | undefined): StartupTab {
 }
 
 /**
- * Which tab route should open on launch: a stored pick, else World for a reader
- * with no facts, no topics and no places (their Feed has nothing to fetch; a
- * place alone syncs, D1), else the default (the Feed, D3). Read at cold launch only, straight from the DB, so no tab flashes.
+ * Which tab route should open on launch: a stored pick, else Stories on Free,
+ * else World for a reader with no facts, no topics and no places (their Feed
+ * has nothing to fetch; a place alone syncs, D1), else the default (the Feed,
+ * D3). Read at cold launch only, straight from the DB, so no tab flashes.
  * FAILS to the default ('feed') on an unreadable setting: there is no wrong side
  * to fail toward here, so it collapses to "behave as if the user never set a
  * preference."
@@ -58,6 +60,8 @@ export async function readStartupTab(): Promise<StartupTab> {
   try {
     const stored = await getSetting(STARTUP_TAB_SETTING_KEY);
     if (stored) return parseStartupTab(stored);
+    await hydrateMeraAi();
+    if (getMeraAi() === 'off') return 'stories';
     if (
       !(await hasAnyFacts()) &&
       (await countActiveTopicsIncludingStaged()) === 0 &&

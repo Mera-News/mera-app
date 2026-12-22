@@ -7,6 +7,7 @@ import {
   parseStartupTab,
   type StartupTab,
 } from '@/lib/navigation/startup-tab';
+import { getMeraAi, hydrateMeraAi } from '@/lib/subscription/use-mera-ai';
 
 // Drives the Display screen's "startup tab" picker only. The cold-start
 // router does NOT read this store — it reads the setting directly via
@@ -34,6 +35,9 @@ function persist(tab: StartupTab) {
   );
 }
 
+// Counts picks, so a hydrate still reading never overwrites one.
+let picks = 0;
+
 export const useStartupTabStore = create<StartupTabState>()((set) => ({
   startupTab: STARTUP_TAB_DEFAULT,
   hydrated: false,
@@ -45,9 +49,15 @@ export const useStartupTabStore = create<StartupTabState>()((set) => ({
     }),
 
   hydrate: async () => {
+    const before = picks;
     try {
       const raw = await getSetting(STARTUP_TAB_SETTING_KEY);
-      set({ startupTab: parseStartupTab(raw), hydrated: true });
+      let startupTab = parseStartupTab(raw);
+      if (!raw) {
+        await hydrateMeraAi();
+        if (getMeraAi() === 'off') startupTab = 'stories';
+      }
+      set(picks === before ? { startupTab, hydrated: true } : { hydrated: true });
     } catch (err) {
       logger.captureException(err, {
         tags: { store: 'startup-tab-store' },
@@ -57,6 +67,7 @@ export const useStartupTabStore = create<StartupTabState>()((set) => ({
   },
 
   setStartupTab: (tab) => {
+    picks += 1;
     set({ startupTab: tab });
     persist(tab);
   },
