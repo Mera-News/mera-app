@@ -272,9 +272,7 @@
       "readKept_one": "Mera leste {{read}} og beholdt bare {{formatted}} sak som betyr noe for deg.",
       "readKept_other": "Mera leste {{read}} og beholdt bare {{formatted}} saker som betyr noe for deg.",
       "upsell_one": "Oppgrader for å spare enda mer tid ved å la Mera lese {{formatted}} også.",
-      "upsell_other": "Oppgrader for å spare enda mer tid ved å la Mera lese {{formatted}} også.",
-      "tryIndividual_one": "Prøv Individual gratis i {{count}} dag",
-      "tryIndividual_other": "Prøv Individual gratis i {{count}} dager"
+      "upsell_other": "Oppgrader for å spare enda mer tid ved å la Mera lese {{formatted}} også."
     },
     "noteHeldToday": "Dagens lesing er brukt opp, så Mera skriver denne begrunnelsen etter {{time}} i dag.",
     "noteHeldTomorrow": "Dagens lesing er brukt opp, så Mera skriver denne begrunnelsen etter {{time}} i morgen.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Riktig. Ordene den bestemte seg for å søke etter, og ikke noe annet."
               }
             },
-            "ask": "Hva forlater telefonen min når websøk i chat er på?"
+            "ask": "Hva kan serveren til Mera lese når websøk i chat er på?"
           },
           "the-change-log": {
             "headline": "Endringsloggen ligger her også",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "På Gratis-planen kan du <stories>følge saker</stories>, <explore>lese overskrifter fra alle land og medier</explore>, <search>søke i nyhetene</search> og <saved>lagre artikler</saved>."
   },
   "trial": {
-    "used": "Denne kontoen eller telefonen har allerede hatt en gratis prøveperiode.",
     "offline": "Ingen tilkobling. Prøv igjen når du er på nett igjen.",
     "failed": "Noe gikk galt. Prøv igjen.",
     "endingTitle": "Den gratis prøveperioden din snart slutter",

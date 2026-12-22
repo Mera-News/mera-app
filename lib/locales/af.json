@@ -272,9 +272,7 @@
       "readKept_one": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak.",
       "readKept_other": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak.",
       "upsell_one": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
-      "upsell_other": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
-      "tryIndividual_one": "Probeer Individueel gratis vir {{count}} dag",
-      "tryIndividual_other": "Probeer Individueel gratis vir {{count}} dae"
+      "upsell_other": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees."
     },
     "noteHeldToday": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} vandag.",
     "noteHeldTomorrow": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} môre.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Reg. Die woorde wat dit besluit het om na te soek, en niks anders nie."
               }
             },
-            "ask": "Wat verlaat my foon wanneer webtoets in gesprek aan is?"
+            "ask": "Wat kan Mera se bediener lees wanneer websoektog in klets aan is?"
           },
           "the-change-log": {
             "headline": "Die veranderingslogboek is hier ook",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Op die Gratis-plan kan jy <stories>stories volg</stories>, <explore>opskrifte lees van enige land of publikasie</explore>, <search>die nuus soek</search> en <saved>artikels stoor</saved>."
   },
   "trial": {
-    "used": "Hierdie rekening of foon het al 'n gratis proef gehad.",
     "offline": "Geen verbinding nie. Probeer weer wanneer jy weer online is.",
     "failed": "Iets het verkeerd gegaan. Probeer weer.",
     "endingTitle": "Jou gratis proef eindig binnekort",

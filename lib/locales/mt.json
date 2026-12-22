@@ -320,12 +320,7 @@
       "upsell_two": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} storja oħra.",
       "upsell_few": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} stejjer oħra.",
       "upsell_many": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} storja oħra.",
-      "upsell_other": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} stejjer oħra.",
-      "tryIndividual_one": "Ipprova Individwali b'xejn għal {{count}} jum",
-      "tryIndividual_two": "Ipprova Individwali b'xejn għal {{count}} jumejn",
-      "tryIndividual_few": "Ipprova Individwali b'xejn għal {{count}} ijiem",
-      "tryIndividual_many": "Ipprova Individwali b'xejn għal {{count}} jum",
-      "tryIndividual_other": "Ipprova Individwali b'xejn għal {{count}} jum"
+      "upsell_other": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} stejjer oħra."
     },
     "noteHeldToday": "Il-qari ta' llum intuża kollu, għalhekk Mera se tikteb ir-raġuni wara {{time}} illum.",
     "noteHeldTomorrow": "Il-qari ta' llum intuża kollu, għalhekk Mera se tikteb ir-raġuni wara {{time}} għada.",
@@ -2647,7 +2642,7 @@
                 "feedback": "Sew. Il-kliem li iddeċieda li jfittex, u xejn aktar."
               }
             },
-            "ask": "X'jitlaq mit-telefon tiegħi meta t-tfittxija fuq il-web fil-chat tkun mixgħula?"
+            "ask": "X'jista' jaqra s-server ta' Mera meta t-tfittxija fuq il-web fil-chat tkun mixgħula?"
           },
           "the-change-log": {
             "headline": "Il-log tal-bidliet hawn ukoll",
@@ -3686,7 +3681,6 @@
     "freeCanLinks": "Bil-pjan B'xejn tista' <stories>tissegwi stejjer</stories>, <explore>taqra aħbarijiet minn kull pajjiż jew pubblikazzjoni</explore>, <search>tfittex fl-aħbarijiet</search> u <saved>tħażen artikli</saved>."
   },
   "trial": {
-    "used": "Dan il-kont jew it-telefon diġà kellu prova b'xejn.",
     "offline": "M'hemm l-ebda konnessjoni. Erġa' ipprova meta terġa' tkun online.",
     "failed": "Xi ħaġa marret ħażin. Erġa' ipprova.",
     "endingTitle": "Il-prova tiegħek b'xejn tispiċċa dalwaqt",

@@ -227,8 +227,6 @@
       "waitingTomorrow_other": "Mera hat das heutige Lesekontingent genutzt. {{formatted}} Artikel unten sind noch ungelesen. Mera liest morgen um {{time}} wieder.",
       "bodyToday": "Mera hat das heutige Lesekontingent genutzt. Mera liest heute um {{time}} wieder.",
       "bodyTomorrow": "Mera hat das heutige Lesekontingent genutzt. Mera liest morgen um {{time}} wieder.",
-      "tryIndividual_one": "Einzelperson {{count}} Tag kostenlos testen",
-      "tryIndividual_other": "Einzelperson {{count}} Tage kostenlos testen",
       "publishedToday_one": "{{formatted}} Artikel wurde heute veröffentlicht.",
       "publishedToday_other": "{{formatted}} Artikel wurden heute veröffentlicht.",
       "readKept_zero": "Mera hat {{read}} Artikel gelesen, und bisher ist für dich noch keiner wichtig.",
@@ -2370,10 +2368,10 @@
               },
               "search-words-only": {
                 "label": "Nur die Suchwörter",
-                "feedback": "Ja. Die Wörter es entschied zu suchen für und nichts sonst."
+                "feedback": "Richtig. Der Server kann nur die Suchwörter lesen, die Mera für die Suche gewählt hat, und sonst nichts."
               }
             },
-            "ask": "Was verlässt mein Telefon, wenn Websuche im Chat an ist?"
+            "ask": "Was kann der Server von Mera lesen, wenn Websuche im Chat an ist?"
           },
           "the-change-log": {
             "headline": "Das Änderungsprotokoll lebt hier auch",
@@ -3467,7 +3465,6 @@
     "freeCanLinks": "Im Tarif Kostenlos kannst du <stories>Geschichten verfolgen</stories>, <explore>Schlagzeilen aus jedem Land und von jedem Medium lesen</explore>, <search>in den Nachrichten suchen</search> und <saved>Artikel speichern</saved>."
   },
   "trial": {
-    "used": "Für dieses Konto oder Handy wurde bereits eine kostenlose Testphase genutzt.",
     "offline": "Keine Verbindung. Versuch es erneut, wenn du wieder online bist.",
     "failed": "Etwas ist schiefgelaufen. Versuch es erneut.",
     "endingTitle": "Deine kostenlose Testphase endet bald",

@@ -272,9 +272,7 @@
       "readKept_one": "Mera luges {{read}} ja sinu jaoks olulist jäi alles vaid {{formatted}}.",
       "readKept_other": "Mera luges {{read}} ja sinu jaoks olulisi jäi alles vaid {{formatted}}.",
       "upsell_one": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi aega.",
-      "upsell_other": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi rohkem aega.",
-      "tryIndividual_one": "Proovi Individuaalne tasuta {{count}} päev",
-      "tryIndividual_other": "Proovi Individuaalne tasuta {{count}} päeva"
+      "upsell_other": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi rohkem aega."
     },
     "noteHeldToday": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse täna pärast {{time}}.",
     "noteHeldTomorrow": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse homme pärast {{time}}.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Õige. Sõnad, mida see otsimiseks valis, ja mitte midagi muud."
               }
             },
-            "ask": "Mis lahkub minu telefonist, kui vestluses on veebiotsing sees?"
+            "ask": "Mida saab Mera server lugeda, kui vestluses on veebiotsing sees?"
           },
           "the-change-log": {
             "headline": "Muudatuste logi on ka siin",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Tasuta paketis saad <stories>jälgida lugusid</stories>, <explore>lugeda pealkirju mistahes riigist või väljaandest</explore>, <search>otsida uudiseid</search> ja <saved>salvestada artikleid</saved>."
   },
   "trial": {
-    "used": "Sellel kontol või telefonil on tasuta prooviperiood juba kasutatud.",
     "offline": "Ühendust pole. Proovi uuesti, kui oled taas võrgus.",
     "failed": "Midagi läks valesti. Proovi uuesti.",
     "endingTitle": "Sinu tasuta prooviperiood lõpeb varsti",

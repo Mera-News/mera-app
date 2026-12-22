@@ -272,9 +272,7 @@
       "readKept_one": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou.",
       "readKept_other": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou.",
       "upsell_one": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
-      "upsell_other": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
-      "tryIndividual_one": "Eseye Individual gratis pandan {{count}} jou",
-      "tryIndividual_other": "Eseye Individual gratis pandan {{count}} jou"
+      "upsell_other": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou."
     },
     "noteHeldToday": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} jodi a.",
     "noteHeldTomorrow": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} demen.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Vrè. Mo li deside chèche yo, e pa lòt bagay."
               }
             },
-            "ask": "Kisa ki kite telefòn mwen lè rechèch entènèt nan chat la aktive?"
+            "ask": "Kisa sèvè Mera a ka li lè rechèch entènèt nan chat la aktive?"
           },
           "the-change-log": {
             "headline": "Istwa chanjman an nan kote sa a tou",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Sou plan Gratis la, ou ka <stories>swiv istwa yo</stories>, <explore>li tit nouvèl soti nan nenpòt peyi oswa piblikasyon</explore>, <search>fè rechèch nan nouvèl yo</search> epi <saved>sove atik yo</saved>."
   },
   "trial": {
-    "used": "Kont sa a oswa telefòn sa a te deja gen yon esè gratis.",
     "offline": "Pa gen koneksyon. Eseye ankò lè ou jwenn entènèt la.",
     "failed": "Yon erè fèt. Eseye ankò.",
     "endingTitle": "Esè gratis ou an pral fini talè",

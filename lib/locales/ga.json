@@ -320,12 +320,7 @@
       "upsell_two": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
       "upsell_few": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
       "upsell_many": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
-      "upsell_other": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
-      "tryIndividual_one": "Bain triail as Individual saor in aisce ar feadh {{count}} lá",
-      "tryIndividual_two": "Bain triail as Individual saor in aisce ar feadh {{count}} lá",
-      "tryIndividual_few": "Bain triail as Individual saor in aisce ar feadh {{count}} lá",
-      "tryIndividual_many": "Bain triail as Individual saor in aisce ar feadh {{count}} lá",
-      "tryIndividual_other": "Bain triail as Individual saor in aisce ar feadh {{count}} lá"
+      "upsell_other": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin."
     },
     "noteHeldToday": "Tá léitheoireacht an lae caite, mar sin scríobhfaidh Mera an chúis seo tar éis {{time}} inniu.",
     "noteHeldTomorrow": "Tá léitheoireacht an lae caite, mar sin scríobhfaidh Mera an chúis seo tar éis {{time}} amárach.",
@@ -2647,7 +2642,7 @@
                 "feedback": "Ceart. Na focail a shocraigh sé a chuardach, agus níl aon rud eile."
               }
             },
-            "ask": "Cad a fhágann mo fhón nuair a bhíonn cuardach gréasáin sa chomhrá ar siúl?"
+            "ask": "Cad is féidir le freastalaí Mera a léamh nuair a bhíonn cuardach gréasáin sa chomhrá ar siúl?"
           },
           "the-change-log": {
             "headline": "Tá an logchomhad athruithe anseo freisin",
@@ -3686,7 +3681,6 @@
     "freeCanLinks": "Ar Saor in aisce is féidir leat <stories>scéalta a leanúint</stories>, <explore>ceannlínte a léamh ó aon tír nó foilseachán</explore>, <search>an nuacht a chuardach</search> agus <saved>altanna a shábháil</saved>."
   },
   "trial": {
-    "used": "Bhain an cuntas nó an fón seo triail saor amach cheana.",
     "offline": "Níl nasc ann. Bain triail arís nuair a bheidh tú ar líne.",
     "failed": "Chuaigh rud éigin mícheart. Bain triail arís.",
     "endingTitle": "Tagann deireadh le do thriail saor go luath",

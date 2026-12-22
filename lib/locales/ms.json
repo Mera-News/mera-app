@@ -256,8 +256,7 @@
       "bodyTomorrow": "Mera telah menggunakan bacaan hari ini. Mera akan membaca semula esok pada {{time}}.",
       "publishedToday_other": "{{formatted}} artikel telah disiarkan hari ini.",
       "readKept_other": "Mera membaca {{read}} dan hanya menyimpan {{formatted}} yang penting untuk anda.",
-      "upsell_other": "Naik taraf untuk menjimatkan lebih banyak masa dengan membenarkan Mera membaca {{formatted}} juga.",
-      "tryIndividual_other": "Cuba Individual percuma selama {{count}} hari"
+      "upsell_other": "Naik taraf untuk menjimatkan lebih banyak masa dengan membenarkan Mera membaca {{formatted}} juga."
     },
     "noteHeldToday": "Bacaan hari ini sudah habis, jadi Mera akan menulis sebab ini selepas {{time}} hari ini.",
     "noteHeldTomorrow": "Bacaan hari ini sudah habis, jadi Mera akan menulis sebab ini selepas {{time}} esok.",
@@ -2443,7 +2442,7 @@
                 "feedback": "Betul. Perkataan yang ia putuskan untuk dicari, dan tiada yang lain."
               }
             },
-            "ask": "Apakah yang meninggalkan telefon saya apabila carian web dalam sembang dihidupkan?"
+            "ask": "Apakah yang boleh dibaca oleh pelayan Mera apabila carian web dalam sembang dihidupkan?"
           },
           "the-change-log": {
             "headline": "Log perubahan juga ada di sini",
@@ -3390,7 +3389,6 @@
     "freeCanLinks": "Pada pelan Percuma anda boleh <stories>ikuti cerita</stories>, <explore>baca tajuk berita dari mana-mana negara atau penerbitan</explore>, <search>cari berita</search> dan <saved>simpan artikel</saved>."
   },
   "trial": {
-    "used": "Akaun atau telefon ini sudah pernah dapat percubaan percuma.",
     "offline": "Tiada sambungan. Cuba lagi bila dalam talian.",
     "failed": "Ada masalah. Cuba lagi.",
     "endingTitle": "Percubaan percuma anda akan tamat tidak lama lagi",

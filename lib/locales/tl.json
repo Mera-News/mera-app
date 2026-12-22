@@ -272,9 +272,7 @@
       "readKept_one": "Nabasa ni Mera ang {{read}} at isa lang ang itinago niyang mahalaga sa iyo.",
       "readKept_other": "Nabasa ni Mera ang {{read}} at {{formatted}} lang ang itinago niyang mahalaga sa iyo.",
       "upsell_one": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
-      "upsell_other": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
-      "tryIndividual_one": "Subukan ang Individual nang libre sa loob ng {{count}} araw",
-      "tryIndividual_other": "Subukan ang Individual nang libre sa loob ng {{count}} araw"
+      "upsell_other": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}."
     },
     "noteHeldToday": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} ngayong araw.",
     "noteHeldTomorrow": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} bukas.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Tama. Ang mga salitang pinili nitong hanapin, at wala nang iba."
               }
             },
-            "ask": "Ano ang lumalabas sa telepono ko kapag naka-on ang paghahanap sa web sa chat?"
+            "ask": "Ano ang puwedeng mabasa ng server ng Mera kapag naka-on ang paghahanap sa web sa chat?"
           },
           "the-change-log": {
             "headline": "Nandito rin ang talaan ng pagbabago",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Sa Libre na plano mo, puwede kang <stories>sundan ang mga kuwento</stories>, <explore>magbasa ng mga headline mula sa anumang bansa o publikasyon</explore>, <search>maghanap ng balita</search> at <saved>i-save ang mga artikulo</saved>."
   },
   "trial": {
-    "used": "Nagamit na ng account o telepono na ito ang libreng pagsubok.",
     "offline": "Walang koneksyon. Subukan ulit kapag nakakonekta ka na.",
     "failed": "May nangyaring mali. Subukan ulit.",
     "endingTitle": "Malapit nang matapos ang libreng pagsubok mo",

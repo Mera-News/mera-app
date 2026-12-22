@@ -304,11 +304,7 @@
       "upsell_one": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
       "upsell_few": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
       "upsell_many": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
-      "upsell_other": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
-      "tryIndividual_one": "Išbandykite Individual nemokamai {{count}} dieną",
-      "tryIndividual_few": "Išbandykite Individual nemokamai {{count}} dienas",
-      "tryIndividual_many": "Išbandykite Individual nemokamai {{count}} dienos",
-      "tryIndividual_other": "Išbandykite Individual nemokamai {{count}} dienų"
+      "upsell_other": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}."
     },
     "noteHeldToday": "Šiandienos skaitymo limitas išnaudotas, todėl Mera šiandien po {{time}} parašys šią priežastį.",
     "noteHeldTomorrow": "Šiandienos skaitymo limitas išnaudotas, todėl Mera rytoj po {{time}} parašys šią priežastį.",
@@ -2596,7 +2592,7 @@
                 "feedback": "Teisingai. Žodžiai, kuriuos ji nusprendė ieškoti, ir nieko daugiau."
               }
             },
-            "ask": "Kas išeina iš mano telefono, kai pokalbio interneto paieška įjungta?"
+            "ask": "Ką Mera serveris gali perskaityti, kai interneto paieška pokalbyje įjungta?"
           },
           "the-change-log": {
             "headline": "Pakeitimų žurnalas taip pat čia",
@@ -3612,7 +3608,6 @@
     "freeCanLinks": "Nemokamame plane galite <stories>sekti istorijas</stories>, <explore>skaityti antraštes iš bet kurios šalies ar leidinio</explore>, <search>ieškoti naujienų</search> ir <saved>išsaugoti straipsnius</saved>."
   },
   "trial": {
-    "used": "Ši paskyra arba telefonas jau turėjo nemokamą bandomąjį laikotarpį.",
     "offline": "Nėra ryšio. Bandyk dar kartą, kai vėl būsi prisijungęs prie interneto.",
     "failed": "Kažkas nepavyko. Bandyk dar kartą.",
     "endingTitle": "Tavo nemokamas bandomasis laikotarpis netrukus baigsis",

@@ -272,9 +272,7 @@
       "readKept_one": "Mera {{read}} cikket olvasott el, és csak {{formatted}} darabot tartott meg, ami neked fontos.",
       "readKept_other": "Mera {{read}} cikket olvasott el, és csak {{formatted}} darabot tartott meg, amik neked fontosak.",
       "upsell_one": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz.",
-      "upsell_other": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz.",
-      "tryIndividual_one": "Próbáld ki az Individual csomagot {{count}} napig ingyen",
-      "tryIndividual_other": "Próbáld ki az Individual csomagot {{count}} napig ingyen"
+      "upsell_other": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz."
     },
     "noteHeldToday": "A mai olvasási keretet már felhasználtad, ezért Mera ma {{time}} után írja meg ezt az indoklást.",
     "noteHeldTomorrow": "A mai olvasási keretet már felhasználtad, ezért Mera holnap {{time}} után írja meg ezt az indoklást.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Pontosan. Csak azok a szavak, amelyekre a keresést döntötte, semmi más."
               }
             },
-            "ask": "Mi hagyja el a telefonomat, ha a chatben a webes keresés be van kapcsolva?"
+            "ask": "Mit olvashat el a Mera szervere, amikor a webes keresés a chatben be van kapcsolva?"
           },
           "the-change-log": {
             "headline": "A változásnapló is itt van",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Az Ingyenes csomagon <stories>történeteket követhetsz</stories>, <explore>olvashatsz címeket bármely országból vagy kiadótól</explore>, <search>kereshetsz a hírek között</search> és <saved>cikkeket menthetsz el</saved>."
   },
   "trial": {
-    "used": "Ezen a fiókon vagy telefonon már volt ingyenes próba.",
     "offline": "Nincs internetkapcsolat. Próbáld újra, amikor újra van.",
     "failed": "Valami hiba történt. Próbáld újra.",
     "endingTitle": "Az ingyenes próbaidőszakod hamarosan véget ér",

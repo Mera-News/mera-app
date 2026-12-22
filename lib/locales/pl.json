@@ -253,10 +253,6 @@
       "waitingTomorrow_other": "Mera wykorzystała dzisiejsze czytanie. {{formatted}} artykułów poniżej jest nadal nieprzeczytanych. Mera czyta ponownie jutro o {{time}}.",
       "bodyToday": "Mera wykorzystała dzisiejsze czytanie. Ponownie czyta dzisiaj o {{time}}.",
       "bodyTomorrow": "Mera wykorzystała dzisiejsze czytanie. Ponownie czyta jutro o {{time}}.",
-      "tryIndividual_one": "Wypróbuj Indywidualny za darmo przez {{count}} dzień",
-      "tryIndividual_few": "Wypróbuj Indywidualny za darmo przez {{count}} dni",
-      "tryIndividual_many": "Wypróbuj Indywidualny za darmo przez {{count}} dni",
-      "tryIndividual_other": "Wypróbuj Indywidualny za darmo przez {{count}} dni",
       "publishedToday_one": "Dzisiaj został opublikowany {{formatted}} artykuł.",
       "publishedToday_few": "Dzisiaj zostały opublikowane {{formatted}} artykuły.",
       "publishedToday_many": "Dzisiaj zostało opublikowanych {{formatted}} artykułów.",
@@ -2469,7 +2465,7 @@
                 "feedback": "Prawo. Słowa, które zdecydowało się wyszukiwać, i nic innego."
               }
             },
-            "ask": "Co wychodzi z mojego telefonu, gdy wyszukiwanie w sieci w czacie jest włączone?"
+            "ask": "Co serwer Mera może odczytać, gdy wyszukiwanie w sieci w czacie jest włączone?"
           },
           "the-change-log": {
             "headline": "Dziennik zmian żyje tutaj też",
@@ -3619,7 +3615,6 @@
     "freeCanLinks": "W planie Darmowy możesz <stories>śledzić historie</stories>, <explore>czytać nagłówki z dowolnego kraju lub wydawnictwa</explore>, <search>przeszukiwać wiadomości</search> i <saved>zapisywać artykuły</saved>."
   },
   "trial": {
-    "used": "To konto lub telefon już korzystało z bezpłatnego okresu próbnego.",
     "offline": "Brak połączenia. Spróbuj ponownie po połączeniu z internetem.",
     "failed": "Coś poszło nie tak. Spróbuj ponownie.",
     "endingTitle": "Twój bezpłatny okres próbny wkrótce się kończy",

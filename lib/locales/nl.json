@@ -227,8 +227,6 @@
       "waitingTomorrow_other": "Mera heeft het lezen voor vandaag gebruikt. {{formatted}} artikelen hieronder zijn nog niet gelezen. Mera leest morgen weer om {{time}}.",
       "bodyToday": "Mera heeft het lezen voor vandaag gebruikt. Mera leest vandaag weer om {{time}}.",
       "bodyTomorrow": "Mera heeft het lezen voor vandaag gebruikt. Mera leest morgen weer om {{time}}.",
-      "tryIndividual_one": "Probeer Individueel {{count}} dag gratis",
-      "tryIndividual_other": "Probeer Individueel {{count}} dagen gratis",
       "publishedToday_one": "{{formatted}} artikel is vandaag gepubliceerd.",
       "publishedToday_other": "{{formatted}} artikelen zijn vandaag gepubliceerd.",
       "readKept_zero": "Mera heeft {{read}} gelezen en nog niets is voor jou belangrijk.",
@@ -2373,7 +2371,7 @@
                 "feedback": "Juist. De woorden waarvan het besloot te zoeken, en niets anders."
               }
             },
-            "ask": "Wat verlaat mijn telefoon als websearch in chat aan is?"
+            "ask": "Wat kan de server van Mera lezen als websearch in chat aanstaat?"
           },
           "the-change-log": {
             "headline": "Het wijzigingslogboek leeft hier ook",
@@ -3467,7 +3465,6 @@
     "freeCanLinks": "Met het Gratis-abonnement kun je <stories>verhalen volgen</stories>, <explore>koppen lezen uit elk land of van elke uitgever</explore>, <search>het nieuws doorzoeken</search> en <saved>artikelen opslaan</saved>."
   },
   "trial": {
-    "used": "Dit account of deze telefoon heeft al een gratis proefperiode gehad.",
     "offline": "Geen verbinding. Probeer het opnieuw als je weer online bent.",
     "failed": "Er ging iets mis. Probeer het opnieuw.",
     "endingTitle": "Je gratis proefperiode eindigt binnenkort",

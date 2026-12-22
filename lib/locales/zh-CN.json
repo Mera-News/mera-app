@@ -220,7 +220,6 @@
       "waitingTomorrow_other": "梅拉已用完今日阅读量。下方还有 {{formatted}} 篇文章未阅读。梅拉将于明天 {{time}} 再次阅读。",
       "bodyToday": "梅拉已用完今日阅读量。梅拉将于今天 {{time}} 再次阅读。",
       "bodyTomorrow": "梅拉已用完今日阅读量。梅拉将于明天 {{time}} 再次阅读。",
-      "tryIndividual_other": "免费试用个人版 {{count}} 天",
       "publishedToday_other": "今天发布了 {{formatted}} 篇文章。",
       "readKept_zero": "梅拉读了 {{read}} 篇，目前还没有对你重要的内容。",
       "readKept_other": "梅拉读了 {{read}} 篇，只保留了其中对你重要的 {{formatted}} 篇。",
@@ -2347,7 +2346,7 @@
                 "feedback": "对。它决定搜索的词，什么都没别的。"
               }
             },
-            "ask": "当聊天中的网络搜索打开时，什么离开我的手机？"
+            "ask": "聊天中的网络搜索开启时，梅拉的服务器能读取哪些内容？"
           },
           "the-change-log": {
             "headline": "变更日志也住在这里",
@@ -3440,7 +3439,6 @@
     "freeCanLinks": "在免费版中，你可以<stories>关注报道</stories>、<explore>阅读任何国家或媒体的头条</explore>、<search>搜索新闻</search>，还能<saved>收藏文章</saved>。"
   },
   "trial": {
-    "used": "此账号或手机已经使用过免费试用。",
     "offline": "没有网络连接。请在恢复联网后再试。",
     "failed": "出了点问题，请重试。",
     "endingTitle": "你的免费试用即将结束",

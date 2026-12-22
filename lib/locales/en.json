@@ -273,9 +273,7 @@
       "readKept_one": "Mera read {{read}} and kept only {{formatted}} that matters to you.",
       "readKept_other": "Mera read {{read}} and kept only {{formatted}} that matter to you.",
       "upsell_one": "Upgrade to save even more time by letting Mera read {{formatted}} as well.",
-      "upsell_other": "Upgrade to save even more time by letting Mera read {{formatted}} as well.",
-      "tryIndividual_one": "Try Individual free for {{count}} day",
-      "tryIndividual_other": "Try Individual free for {{count}} days"
+      "upsell_other": "Upgrade to save even more time by letting Mera read {{formatted}} as well."
     },
     "noteHeldToday": "Today's reading is used up, so Mera will write this reason after {{time}} today.",
     "noteHeldTomorrow": "Today's reading is used up, so Mera will write this reason after {{time}} tomorrow.",
@@ -2503,7 +2501,7 @@
                 "feedback": "Right. The words it decided to search for, and nothing else."
               }
             },
-            "ask": "What leaves my phone when web search in chat is on?"
+            "ask": "What can Mera's server read when web search in chat is on?"
           },
           "the-change-log": {
             "headline": "The change log lives here too",
@@ -3473,7 +3471,6 @@
     "freeCanLinks": "On Free you can <stories>follow stories</stories>, <explore>read headlines from any country or publication</explore>, <search>search the news</search> and <saved>save articles</saved>."
   },
   "trial": {
-    "used": "This account or phone already had a free trial.",
     "offline": "No connection. Try again when you're back online.",
     "failed": "Something went wrong. Try again.",
     "endingTitle": "Your free trial ends soon",

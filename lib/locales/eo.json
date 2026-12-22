@@ -272,9 +272,7 @@
       "readKept_one": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiu gravas por vi.",
       "readKept_other": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiuj gravas por vi.",
       "upsell_one": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
-      "upsell_other": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
-      "tryIndividual_one": "Provu Individuan senpage dum {{count}} tago",
-      "tryIndividual_other": "Provu Individuan senpage dum {{count}} tagoj"
+      "upsell_other": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}."
     },
     "noteHeldToday": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} hodiaŭ.",
     "noteHeldTomorrow": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} morgaŭ.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Ĝuste. La vortoj, kiujn ĝi decidis serĉi, kaj nenio alia."
               }
             },
-            "ask": "Kio foriras de mia telefono, kiam retserĉo en babilado estas ŝaltita?"
+            "ask": "Kion la servilo de Mera povas legi, kiam retserĉo en babilado estas ŝaltita?"
           },
           "the-change-log": {
             "headline": "La ŝanĝprotokolo ankaŭ troviĝas ĉi tie",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Per la Senpaga plano vi povas <stories>sekvi rakontojn</stories>, <explore>legi titolojn el ĉiu lando aŭ gazeto</explore>, <search>serĉi en la novaĵoj</search> kaj <saved>konservi artikolojn</saved>."
   },
   "trial": {
-    "used": "Ĉi tiu konto aŭ telefono jam havis senpagan provperiodon.",
     "offline": "Neniu konekto. Provu denove kiam vi estos reen en la reto.",
     "failed": "Io misfunkciis. Provu denove.",
     "endingTitle": "Via senpaga provperiodo baldaŭ finiĝas",

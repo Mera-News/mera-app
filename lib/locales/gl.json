@@ -288,10 +288,7 @@
       "readKept_other": "Mera leu {{read}} e só conservou {{formatted}} que che importan.",
       "upsell_one": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
       "upsell_many": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
-      "upsell_other": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
-      "tryIndividual_one": "Proba Individual gratis durante {{count}} día",
-      "tryIndividual_many": "Proba Individual gratis durante {{count}} días",
-      "tryIndividual_other": "Proba Individual gratis durante {{count}} días"
+      "upsell_other": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}."
     },
     "noteHeldToday": "Como a lectura de hoxe xa se esgotou, Mera escribirá este motivo despois das {{time}} de hoxe.",
     "noteHeldTomorrow": "Como a lectura de hoxe xa se esgotou, Mera escribirá este motivo despois das {{time}} de mañá.",
@@ -2545,7 +2542,7 @@
                 "feedback": "Exacto. As palabras que decidiu buscar e nada máis."
               }
             },
-            "ask": "Que sae do meu teléfono cando a busca na web no chat está activada?"
+            "ask": "Que pode ler o servidor de Mera cando a busca na web no chat está activada?"
           },
           "the-change-log": {
             "headline": "O rexistro de cambios tamén está aquí",
@@ -3538,7 +3535,6 @@
     "freeCanLinks": "No plan Gratuíto podes <stories>seguir historias</stories>, <explore>ler titulares de calquera país ou medio</explore>, <search>buscar nas noticias</search> e <saved>gardar artigos</saved>."
   },
   "trial": {
-    "used": "Esta conta ou teléfono xa tiña unha proba gratuíta.",
     "offline": "Sen conexión. Inténtao de novo cando volvas estar en liña.",
     "failed": "Algo saíu mal. Inténtao de novo.",
     "endingTitle": "A túa proba gratuíta remata pronto",

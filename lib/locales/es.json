@@ -229,8 +229,6 @@
       "waitingTomorrow_other": "Mera ha usado la lectura de hoy. {{formatted}} artículos de abajo aún no han sido leídos. Mera vuelve a leer mañana a las {{time}}.",
       "bodyToday": "Mera ha usado la lectura de hoy. Mera vuelve a leer hoy a las {{time}}.",
       "bodyTomorrow": "Mera ha usado la lectura de hoy. Mera vuelve a leer mañana a las {{time}}.",
-      "tryIndividual_one": "Prueba Individual gratis durante {{count}} día",
-      "tryIndividual_other": "Prueba Individual gratis durante {{count}} días",
       "publishedToday_one": "{{formatted}} artículo se publicó hoy.",
       "publishedToday_other": "{{formatted}} artículos se publicaron hoy.",
       "readKept_zero": "Mera leyó {{read}} y todavía ninguno te importa.",
@@ -2381,7 +2379,7 @@
                 "feedback": "Correcto. Las palabras que decidió buscar, y nada más."
               }
             },
-            "ask": "¿Qué sale de mi teléfono cuando la búsqueda web en el chat está activada?"
+            "ask": "¿Qué puede leer el servidor de Mera cuando la búsqueda web en el chat está activada?"
           },
           "the-change-log": {
             "headline": "El registro de cambios vive aquí también",
@@ -3475,7 +3473,6 @@
     "freeCanLinks": "Con el plan Gratis puedes <stories>seguir historias</stories>, <explore>leer titulares de cualquier país o medio</explore>, <search>buscar en las noticias</search> y <saved>guardar artículos</saved>."
   },
   "trial": {
-    "used": "Esta cuenta o teléfono ya usó una prueba gratis.",
     "offline": "Sin conexión. Inténtalo de nuevo cuando vuelvas a estar en línea.",
     "failed": "Algo salió mal. Inténtalo de nuevo.",
     "endingTitle": "Tu prueba gratis termina pronto",

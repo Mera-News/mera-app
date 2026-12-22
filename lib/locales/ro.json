@@ -288,10 +288,7 @@
       "readKept_other": "Mera a citit {{read}} și a păstrat doar {{formatted}} care contează pentru tine.",
       "upsell_one": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
       "upsell_few": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
-      "upsell_other": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
-      "tryIndividual_one": "Încearcă Individual gratuit timp de {{count}} zi",
-      "tryIndividual_few": "Încearcă Individual gratuit timp de {{count}} zile",
-      "tryIndividual_other": "Încearcă Individual gratuit timp de {{count}} de zile"
+      "upsell_other": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}."
     },
     "noteHeldToday": "Lectura de azi s-a terminat, așa că Mera va scrie acest motiv după {{time}} azi.",
     "noteHeldTomorrow": "Lectura de azi s-a terminat, așa că Mera va scrie acest motiv după {{time}} mâine.",
@@ -2545,7 +2542,7 @@
                 "feedback": "Corect. Cuvintele pe care le-a ales să le caute, și nimic altceva."
               }
             },
-            "ask": "Ce pleacă de pe telefonul meu când căutarea web în conversație este pornită?"
+            "ask": "Ce poate citi serverul Mera atunci când căutarea web în conversație este pornită?"
           },
           "the-change-log": {
             "headline": "Jurnalul de schimbări este și aici",
@@ -3538,7 +3535,6 @@
     "freeCanLinks": "Cu planul Gratuit poți <stories>urmări subiecte</stories>, <explore>citi titluri din orice țară sau publicație</explore>, <search>căuta în știri</search> și <saved>salva articole</saved>."
   },
   "trial": {
-    "used": "Acest cont sau telefon a mai folosit deja perioada de probă gratuită.",
     "offline": "Fără conexiune. Încearcă din nou când ești online.",
     "failed": "Ceva n-a mers. Încearcă din nou.",
     "endingTitle": "Perioada ta de probă gratuită se încheie curând",

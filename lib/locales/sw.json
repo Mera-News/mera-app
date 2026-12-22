@@ -272,9 +272,7 @@
       "readKept_one": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu inayokuhusu.",
       "readKept_other": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu zinazokuhusu.",
       "upsell_one": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia.",
-      "upsell_other": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia.",
-      "tryIndividual_one": "Jaribu Individual bila malipo kwa siku {{count}}",
-      "tryIndividual_other": "Jaribu Individual bila malipo kwa siku {{count}}"
+      "upsell_other": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia."
     },
     "noteHeldToday": "Kusoma kwa leo kumeisha, kwa hivyo Mera ataandika sababu hii baada ya {{time}} leo.",
     "noteHeldTomorrow": "Kusoma kwa leo kumeisha, kwa hivyo Mera ataandika sababu hii baada ya {{time}} kesho.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Sahihi. Maneno aliyoamua kutafuta, na hakuna kingine."
               }
             },
-            "ask": "Nini kinatoka kwenye simu yangu utafutaji wa wavuti kwenye mazungumzo ukiwa umewashwa?"
+            "ask": "Seva za Mera zinaweza kusoma nini wakati utafutaji wa wavuti kwenye mazungumzo umewashwa?"
           },
           "the-change-log": {
             "headline": "Rekodi ya mabadiliko pia iko hapa",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Kwenye mpango wa Bure unaweza <stories>kufuata habari</stories>, <explore>kusoma vichwa vya habari kutoka nchi yoyote au chapisho lolote</explore>, <search>kutafuta habari</search> na <saved>kuhifadhi makala</saved>."
   },
   "trial": {
-    "used": "Akaunti au simu hii tayari ilitumia jaribio la bure.",
     "offline": "Hakuna muunganisho. Jaribu tena ukiwa mtandaoni.",
     "failed": "Kuna hitilafu. Jaribu tena.",
     "endingTitle": "Jaribio lako la bure linakaribia kuisha",

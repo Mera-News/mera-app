@@ -229,8 +229,6 @@
       "waitingTomorrow_other": "O Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. O Mera volta a ler amanhã às {{time}}.",
       "bodyToday": "O Mera já usou a leitura de hoje. O Mera volta a ler hoje às {{time}}.",
       "bodyTomorrow": "O Mera já usou a leitura de hoje. O Mera volta a ler amanhã às {{time}}.",
-      "tryIndividual_one": "Teste o Individual grátis por {{count}} dia",
-      "tryIndividual_other": "Teste o Individual grátis por {{count}} dias",
       "publishedToday_one": "{{formatted}} artigo foi publicado hoje.",
       "publishedToday_other": "{{formatted}} artigos foram publicados hoje.",
       "readKept_zero": "O Mera leu {{read}} e nenhum deles importa para você ainda.",
@@ -2381,7 +2379,7 @@
                 "feedback": "Certo. As palavras que decidiu buscar, e nada mais."
               }
             },
-            "ask": "O que sai do meu celular quando busca na web em chat está ligada?"
+            "ask": "O que o servidor da Mera consegue ler com a busca na web no chat ligada?"
           },
           "the-change-log": {
             "headline": "O registro de mudanças vive aqui também",
@@ -3475,7 +3473,6 @@
     "freeCanLinks": "No plano Gratuito, você pode <stories>acompanhar histórias</stories>, <explore>ler manchetes de qualquer país ou veículo</explore>, <search>pesquisar notícias</search> e <saved>salvar artigos</saved>."
   },
   "trial": {
-    "used": "Esta conta ou celular já usou um teste grátis.",
     "offline": "Sem conexão. Tente de novo quando voltar a se conectar.",
     "failed": "Algo deu errado. Tente de novo.",
     "endingTitle": "Seu teste grátis termina em breve",

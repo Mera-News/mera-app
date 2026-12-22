@@ -220,7 +220,6 @@
       "waitingTomorrow_other": "메라가 오늘 읽기 분량을 모두 사용했습니다. 아래 기사 {{formatted}}개는 아직 읽지 않았습니다. 메라는 내일 {{time}}에 다시 읽습니다.",
       "bodyToday": "메라가 오늘 읽기 분량을 모두 사용했습니다. 메라는 오늘 {{time}}에 다시 읽습니다.",
       "bodyTomorrow": "메라가 오늘 읽기 분량을 모두 사용했습니다. 메라는 내일 {{time}}에 다시 읽습니다.",
-      "tryIndividual_other": "개인 요금제 {{count}}일 무료 체험",
       "publishedToday_other": "오늘 {{formatted}}개의 기사가 게시되었습니다.",
       "readKept_zero": "메라가 {{read}}개를 읽었지만 아직 회원님에게 중요한 기사는 없습니다.",
       "readKept_other": "메라가 {{read}}개를 읽었고, 회원님에게 중요한 {{formatted}}개만 남겼습니다.",
@@ -2347,7 +2346,7 @@
                 "feedback": "맞습니다. 그것이 검색하기로 결정한 단어, 그리고 다른 것은 없습니다."
               }
             },
-            "ask": "채팅에서 웹 검색이 켜져 있을 때 휴대폰을 떠나는 것은 무엇입니까?"
+            "ask": "채팅에서 웹 검색이 켜져 있으면 메라 서버는 무엇을 읽을 수 있을까요?"
           },
           "the-change-log": {
             "headline": "변경 로그도 여기에 있습니다",
@@ -3440,7 +3439,6 @@
     "freeCanLinks": "무료 요금제에서는 <stories>스토리를 팔로우</stories>하고, <explore>어느 나라나 매체의 헤드라인을 읽고</explore>, <search>뉴스를 검색</search>하고, <saved>기사를 저장</saved>할 수 있어요."
   },
   "trial": {
-    "used": "이 계정이나 휴대폰은 이미 무료 체험을 사용했어요.",
     "offline": "연결되어 있지 않아요. 다시 온라인이 되면 시도해 주세요.",
     "failed": "문제가 생겼어요. 다시 시도해 주세요.",
     "endingTitle": "무료 체험이 곧 끝나요",

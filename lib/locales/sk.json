@@ -304,11 +304,7 @@
       "upsell_one": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbeh.",
       "upsell_few": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehy.",
       "upsell_many": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
-      "upsell_other": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
-      "tryIndividual_one": "Vyskúšajte Individuálny plán zadarmo {{count}} deň",
-      "tryIndividual_few": "Vyskúšajte Individuálny plán zadarmo {{count}} dni",
-      "tryIndividual_many": "Vyskúšajte Individuálny plán zadarmo {{count}} dní",
-      "tryIndividual_other": "Vyskúšajte Individuálny plán zadarmo {{count}} dní"
+      "upsell_other": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov."
     },
     "noteHeldToday": "Dnešné čítanie je vyčerpané, takže Mera napíše tento dôvod dnes po {{time}}.",
     "noteHeldTomorrow": "Dnešné čítanie je vyčerpané, takže Mera napíše tento dôvod zajtra po {{time}}.",
@@ -2596,7 +2592,7 @@
                 "feedback": "Správne. Slová, ktoré sa rozhodla hľadať, a nič iné."
               }
             },
-            "ask": "Čo odíde z môjho telefónu, keď je zapnuté webové vyhľadávanie v chate?"
+            "ask": "Čo môže server Mera prečítať, keď je zapnuté webové vyhľadávanie v chate?"
           },
           "the-change-log": {
             "headline": "Denník zmien je aj tu",
@@ -3612,7 +3608,6 @@
     "freeCanLinks": "V pláne Zadarmo môžete <stories>sledovať príbehy</stories>, <explore>čítať titulky z ktorejkoľvek krajiny alebo vydavateľa</explore>, <search>vyhľadávať v správach</search> a <saved>ukladať články</saved>."
   },
   "trial": {
-    "used": "Tento účet alebo telefón už skúšobnú verziu využil.",
     "offline": "Žiadne pripojenie. Skúste to znova, keď budete online.",
     "failed": "Niečo sa pokazilo. Skúste to znova.",
     "endingTitle": "Vaša bezplatná skúšobná verzia čoskoro skončí",

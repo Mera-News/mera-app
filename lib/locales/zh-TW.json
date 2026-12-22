@@ -220,7 +220,6 @@
       "waitingTomorrow_other": "梅拉已用完今日的閱讀額度。下方有 {{formatted}} 篇文章尚未閱讀。梅拉將於明天 {{time}} 再次閱讀。",
       "bodyToday": "梅拉已用完今日的閱讀額度。梅拉將於今天 {{time}} 再次閱讀。",
       "bodyTomorrow": "梅拉已用完今日的閱讀額度。梅拉將於明天 {{time}} 再次閱讀。",
-      "tryIndividual_other": "免費試用個人版 {{count}} 天",
       "publishedToday_other": "今天共發佈了 {{formatted}} 篇文章。",
       "readKept_zero": "梅拉閱讀了 {{read}} 篇，但目前還沒有一篇對你重要。",
       "readKept_other": "梅拉閱讀了 {{read}} 篇，只保留了其中 {{formatted}} 篇對你重要的文章。",
@@ -2347,7 +2346,7 @@
                 "feedback": "對。它決定搜尋的字詞，其他東西都沒有。"
               }
             },
-            "ask": "當聊天中的網路搜尋開啟時，什麼離開我的手機？"
+            "ask": "當聊天中的網路搜尋開啟時，梅拉的伺服器能讀取哪些內容？"
           },
           "the-change-log": {
             "headline": "改變日誌也在這裡",
@@ -3440,7 +3439,6 @@
     "freeCanLinks": "使用免費方案，你可以<stories>追蹤新聞故事</stories>、<explore>閱讀來自任何國家或媒體的頭條</explore>、<search>搜尋新聞</search>，還能<saved>儲存文章</saved>。"
   },
   "trial": {
-    "used": "此帳號或手機已使用過免費試用。",
     "offline": "無法連線。請在恢復連線後再試一次。",
     "failed": "發生錯誤，請再試一次。",
     "endingTitle": "你的免費試用即將結束",

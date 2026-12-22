@@ -233,8 +233,6 @@
       "waitingTomorrow_other": "Mera a utilisé la lecture du jour. {{formatted}} articles ci-dessous ne sont pas encore lus. Mera reprend la lecture demain à {{time}}.",
       "bodyToday": "Mera a utilisé la lecture du jour. Mera reprend la lecture aujourd'hui à {{time}}.",
       "bodyTomorrow": "Mera a utilisé la lecture du jour. Mera reprend la lecture demain à {{time}}.",
-      "tryIndividual_one": "Essayer Individuel gratuitement pendant {{count}} jour",
-      "tryIndividual_other": "Essayer Individuel gratuitement pendant {{count}} jours",
       "publishedToday_one": "{{formatted}} article a été publié aujourd'hui.",
       "publishedToday_other": "{{formatted}} articles ont été publiés aujourd'hui.",
       "readKept_zero": "Mera a lu {{read}} articles et aucun ne compte encore pour vous.",
@@ -2386,7 +2384,7 @@
                 "feedback": "Oui. Les mots qu'elle a décidé de chercher, et rien d'autre."
               }
             },
-            "ask": "Qu'est-ce qui quitte mon téléphone quand la recherche Web en chat est activée ?"
+            "ask": "Que peut lire le serveur de Mera quand la recherche Web en chat est activée ?"
           },
           "the-change-log": {
             "headline": "Le journal de changement vit ici aussi",
@@ -3480,7 +3478,6 @@
     "freeCanLinks": "Avec le forfait Gratuit, vous pouvez <stories>suivre des sujets</stories>, <explore>lire les gros titres de n'importe quel pays ou média</explore>, <search>rechercher dans l'actualité</search> et <saved>enregistrer des articles</saved>."
   },
   "trial": {
-    "used": "Ce compte ou ce téléphone a déjà eu un essai gratuit.",
     "offline": "Pas de connexion. Réessayez une fois en ligne.",
     "failed": "Une erreur s'est produite. Réessayez.",
     "endingTitle": "Votre essai gratuit se termine bientôt",

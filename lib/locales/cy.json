@@ -336,13 +336,7 @@
       "upsell_two": "Uwchraddiwch i arbed mwy o amser drwy adael i Mera ddarllen {{formatted}} hefyd.",
       "upsell_few": "Uwchraddiwch i arbed mwy o amser drwy adael i Mera ddarllen {{formatted}} hefyd.",
       "upsell_many": "Uwchraddiwch i arbed mwy o amser drwy adael i Mera ddarllen {{formatted}} hefyd.",
-      "upsell_other": "Uwchraddiwch i arbed mwy o amser drwy adael i Mera ddarllen {{formatted}} hefyd.",
-      "tryIndividual_zero": "Rhowch gynnig ar Individual am ddim am {{count}} diwrnod",
-      "tryIndividual_one": "Rhowch gynnig ar Individual am ddim am {{count}} diwrnod",
-      "tryIndividual_two": "Rhowch gynnig ar Individual am ddim am {{count}} ddiwrnod",
-      "tryIndividual_few": "Rhowch gynnig ar Individual am ddim am {{count}} diwrnod",
-      "tryIndividual_many": "Rhowch gynnig ar Individual am ddim am {{count}} diwrnod",
-      "tryIndividual_other": "Rhowch gynnig ar Individual am ddim am {{count}} diwrnod"
+      "upsell_other": "Uwchraddiwch i arbed mwy o amser drwy adael i Mera ddarllen {{formatted}} hefyd."
     },
     "noteHeldToday": "Mae darllen heddiw wedi'i ddefnyddio i gyd, felly bydd Mera yn ysgrifennu'r rheswm hwn ar ôl {{time}} heddiw.",
     "noteHeldTomorrow": "Mae darllen heddiw wedi'i ddefnyddio i gyd, felly bydd Mera yn ysgrifennu'r rheswm hwn ar ôl {{time}} yfory.",
@@ -2698,7 +2692,7 @@
                 "feedback": "Yn gywir. Y geiriau mae wedi penderfynu chwilio amdanynt, a dim byd arall."
               }
             },
-            "ask": "Beth sy'n gadael fy ffôn pan mae chwilio'r we mewn sgwrs ymlaen?"
+            "ask": "Beth all gweinydd Mera ei ddarllen pan fydd chwilio'r we mewn sgwrs ymlaen?"
           },
           "the-change-log": {
             "headline": "Mae'r log newidiadau yma hefyd",
@@ -3760,7 +3754,6 @@
     "freeCanLinks": "Gyda'ch cynllun Am ddim gallwch <stories>ddilyn straeon</stories>, <explore>ddarllen penawdau o unrhyw wlad neu gyhoeddiad</explore>, <search>chwilio'r newyddion</search> a <saved>gadw erthyglau</saved>."
   },
   "trial": {
-    "used": "Mae'r cyfrif neu'r ffôn hwn eisoes wedi cael treial am ddim.",
     "offline": "Dim cysylltiad. Rhowch gynnig arall arni pan fyddwch yn ôl ar-lein.",
     "failed": "Aeth rhywbeth o'i le. Rhowch gynnig arall arni.",
     "endingTitle": "Mae eich treial am ddim yn dod i ben yn fuan",

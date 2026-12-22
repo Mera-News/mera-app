@@ -304,11 +304,7 @@
       "upsell_one": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
       "upsell_two": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
       "upsell_few": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
-      "upsell_other": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
-      "tryIndividual_one": "Preizkusite Individual brezplačno {{count}} dan",
-      "tryIndividual_two": "Preizkusite Individual brezplačno {{count}} dni",
-      "tryIndividual_few": "Preizkusite Individual brezplačno {{count}} dni",
-      "tryIndividual_other": "Preizkusite Individual brezplačno {{count}} dni"
+      "upsell_other": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}."
     },
     "noteHeldToday": "Današnje branje je porabljeno, zato bo Mera ta razlog zapisala po {{time}} danes.",
     "noteHeldTomorrow": "Današnje branje je porabljeno, zato bo Mera ta razlog zapisala po {{time}} jutri.",
@@ -2596,7 +2592,7 @@
                 "feedback": "Prav. Besede, za katere se je odločilo, da jih bo iskalo, nič drugega."
               }
             },
-            "ask": "Kaj odide z mojega telefona, ko je spletno iskanje v klepetu vklopljeno?"
+            "ask": "Kaj lahko strežnik Mera prebere, ko je spletno iskanje v klepetu vklopljeno?"
           },
           "the-change-log": {
             "headline": "Tudi dnevnik sprememb je tukaj",
@@ -3612,7 +3608,6 @@
     "freeCanLinks": "V paketu Brezplačno lahko <stories>sledite zgodbam</stories>, <explore>berete naslovnice iz katere koli države ali medija</explore>, <search>iščete po novicah</search> in <saved>shranjujete članke</saved>."
   },
   "trial": {
-    "used": "Ta račun ali telefon je že imel brezplačni preizkus.",
     "offline": "Ni povezave. Poskusi znova, ko boš spet na spletu.",
     "failed": "Nekaj je šlo narobe. Poskusi znova.",
     "endingTitle": "Brezplačni preizkus se kmalu izteče",

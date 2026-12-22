@@ -288,10 +288,7 @@
       "readKept_other": "Mera izlasīja {{read}} un atstāja tikai {{formatted}}, kas ir svarīgi tev.",
       "upsell_zero": "Jaunini, lai ietaupītu vēl vairāk laika, ļaujot Mera izlasīt arī {{formatted}}.",
       "upsell_one": "Jaunini, lai ietaupītu vēl vairāk laika, ļaujot Mera izlasīt arī {{formatted}}.",
-      "upsell_other": "Jaunini, lai ietaupītu vēl vairāk laika, ļaujot Mera izlasīt arī {{formatted}}.",
-      "tryIndividual_zero": "Izmēģini Individual bez maksas {{count}} dienas",
-      "tryIndividual_one": "Izmēģini Individual bez maksas {{count}} dienu",
-      "tryIndividual_other": "Izmēģini Individual bez maksas {{count}} dienas"
+      "upsell_other": "Jaunini, lai ietaupītu vēl vairāk laika, ļaujot Mera izlasīt arī {{formatted}}."
     },
     "noteHeldToday": "Šodienas lasījumi ir izlietoti, tāpēc Mera šo iemeslu uzrakstīs šodien pēc {{time}}.",
     "noteHeldTomorrow": "Šodienas lasījumi ir izlietoti, tāpēc Mera šo iemeslu uzrakstīs rīt pēc {{time}}.",
@@ -2545,7 +2542,7 @@
                 "feedback": "Pareizi. Vārdi, ko tā nolēma meklēt, un nekas cits."
               }
             },
-            "ask": "Kas aiziet no mana tālruņa, kad tērzēšanā ir ieslēgta tīmekļa meklēšana?"
+            "ask": "Ko Mera serveris var izlasīt, kad tērzēšanā ir ieslēgta tīmekļa meklēšana?"
           },
           "the-change-log": {
             "headline": "Izmaiņu žurnāls ir arī šeit",
@@ -3538,7 +3535,6 @@
     "freeCanLinks": "Bezmaksas plānā vari <stories>sekot stāstiem</stories>, <explore>lasīt virsrakstus no jebkuras valsts vai izdevuma</explore>, <search>meklēt ziņas</search> un <saved>saglabāt rakstus</saved>."
   },
   "trial": {
-    "used": "Šim kontam vai tālrunim bezmaksas izmēģinājums jau ir bijis.",
     "offline": "Nav savienojuma. Mēģini vēlreiz, kad atkal esi tiešsaistē.",
     "failed": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
     "endingTitle": "Tavs bezmaksas izmēģinājums drīz beidzas",

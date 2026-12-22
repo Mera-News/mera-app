@@ -272,9 +272,7 @@
       "readKept_one": "Mera lexoi {{read}} dhe mbajti vetëm {{formatted}} që të intereson.",
       "readKept_other": "Mera lexoi {{read}} dhe mbajti vetëm {{formatted}} që të interesojnë.",
       "upsell_one": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}.",
-      "upsell_other": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}.",
-      "tryIndividual_one": "Provo Individual falas për {{count}} ditë",
-      "tryIndividual_other": "Provo Individual falas për {{count}} ditë"
+      "upsell_other": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}."
     },
     "noteHeldToday": "Leximi i sotëm është shfrytëzuar, ndaj Mera do të shkruajë arsyen pas {{time}} sot.",
     "noteHeldTomorrow": "Leximi i sotëm është shfrytëzuar, ndaj Mera do të shkruajë arsyen pas {{time}} nesër.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Saktë. Fjalët që vendosi të kërkojë, dhe asgjë tjetër."
               }
             },
-            "ask": "Çfarë del nga telefoni im kur kërkimi në internet në bisedë është i ndezur?"
+            "ask": "Çfarë mund të lexojë serveri i Mera kur kërkimi në internet në bisedë është i ndezur?"
           },
           "the-change-log": {
             "headline": "Regjistri i ndryshimeve gjendet edhe këtu",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Me planin Falas mund të <stories>ndjekësh lajmet</stories>, <explore>lexosh titujt nga çdo vend ose botues</explore>, <search>kërkosh në lajme</search> dhe <saved>ruash artikujt</saved>."
   },
   "trial": {
-    "used": "Kjo llogari ose telefon ka përdorur tashmë një provë falas.",
     "offline": "Nuk ka lidhje. Provo përsëri kur të jesh online.",
     "failed": "Diçka shkoi keq. Provo përsëri.",
     "endingTitle": "Periudha provë falas mbaron shpejt",

@@ -288,10 +288,7 @@
       "readKept_other": "Mera ha llegit {{read}} i només n'ha guardat {{formatted}} que t'importen.",
       "upsell_one": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}.",
       "upsell_many": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}.",
-      "upsell_other": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}.",
-      "tryIndividual_one": "Prova Individual gratis durant {{count}} dia",
-      "tryIndividual_many": "Prova Individual gratis durant {{count}} de dies",
-      "tryIndividual_other": "Prova Individual gratis durant {{count}} dies"
+      "upsell_other": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}."
     },
     "noteHeldToday": "El lector d'avui s'ha esgotat, així que Mera escriurà aquest motiu després de les {{time}} d'avui.",
     "noteHeldTomorrow": "El lector d'avui s'ha esgotat, així que Mera escriurà aquest motiu després de les {{time}} de demà.",
@@ -2545,7 +2542,7 @@
                 "feedback": "Correcte. Les paraules que ha decidit buscar, i res més."
               }
             },
-            "ask": "Què surt del meu telèfon quan la cerca web al xat està activada?"
+            "ask": "Què pot llegir el servidor de Mera quan la cerca web al xat està activada?"
           },
           "the-change-log": {
             "headline": "El registre de canvis també és aquí",
@@ -3538,7 +3535,6 @@
     "freeCanLinks": "Al pla Gratuït pots <stories>seguir notícies</stories>, <explore>llegir titulars de qualsevol país o publicació</explore>, <search>cercar notícies</search> i <saved>desar articles</saved>."
   },
   "trial": {
-    "used": "Aquest compte o telèfon ja ha tingut una prova gratuïta.",
     "offline": "Sense connexió. Torna-ho a provar quan tinguis xarxa.",
     "failed": "Alguna cosa ha fallat. Torna-ho a provar.",
     "endingTitle": "La teva prova gratuïta acaba aviat",

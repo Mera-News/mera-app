@@ -272,9 +272,7 @@
       "readKept_one": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeänä.",
       "readKept_other": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeinä.",
       "upsell_one": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
-      "upsell_other": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
-      "tryIndividual_one": "Kokeile Yksityistä ilmaiseksi {{count}} päivä",
-      "tryIndividual_other": "Kokeile Yksityistä ilmaiseksi {{count}} päivää"
+      "upsell_other": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa."
     },
     "noteHeldToday": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun tänään kello {{time}}.",
     "noteHeldTomorrow": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun huomenna kello {{time}}.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Oikein. Vain sanat, jotka se päätti hakea, eikä mitään muuta."
               }
             },
-            "ask": "Mitä lähtee puhelimestani, kun keskustelun verkkohaku on päällä?"
+            "ask": "Mitä Meran palvelin voi lukea, kun verkkohaku keskustelussa on päällä?"
           },
           "the-change-log": {
             "headline": "Muutosloki on myös täällä",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Ilmaisella paketilla voit <stories>seurata uutisjuttuja</stories>, <explore>lukea otsikoita mistä tahansa maasta tai julkaisusta</explore>, <search>hakea uutisia</search> ja <saved>tallentaa artikkeleita</saved>."
   },
   "trial": {
-    "used": "Tällä tilillä tai puhelimella on jo ollut ilmainen kokeilu.",
     "offline": "Ei yhteyttä. Yritä uudelleen, kun olet taas verkossa.",
     "failed": "Jotain meni pieleen. Yritä uudelleen.",
     "endingTitle": "Ilmainen kokeilusi päättyy pian",

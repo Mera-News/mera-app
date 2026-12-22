@@ -220,7 +220,6 @@
       "waitingTomorrow_other": "Mera sudah memakai pembacaan hari ini. {{formatted}} artikel di bawah masih belum dibaca. Mera membaca lagi besok pukul {{time}}.",
       "bodyToday": "Mera sudah memakai pembacaan hari ini. Mera membaca lagi hari ini pukul {{time}}.",
       "bodyTomorrow": "Mera sudah memakai pembacaan hari ini. Mera membaca lagi besok pukul {{time}}.",
-      "tryIndividual_other": "Coba Individu gratis selama {{count}} hari",
       "publishedToday_other": "{{formatted}} artikel dipublikasikan hari ini.",
       "readKept_zero": "Mera membaca {{read}} artikel dan belum ada yang penting bagi Anda.",
       "readKept_other": "Mera membaca {{read}} artikel dan hanya menyimpan {{formatted}} yang penting bagi Anda.",
@@ -2347,7 +2346,7 @@
                 "feedback": "Benar. Kata-kata yang diputuskan untuk dicari, dan tidak ada yang lain."
               }
             },
-            "ask": "Apa yang meninggalkan ponsel saya saat pencarian web dalam chat aktif?"
+            "ask": "Apa yang dapat dibaca server Mera saat pencarian web dalam chat aktif?"
           },
           "the-change-log": {
             "headline": "Log perubahan tinggal di sini juga",
@@ -3440,7 +3439,6 @@
     "freeCanLinks": "Di paket Gratis, kamu bisa <stories>mengikuti cerita</stories>, <explore>membaca judul berita dari negara atau media mana pun</explore>, <search>mencari berita</search>, dan <saved>menyimpan artikel</saved>."
   },
   "trial": {
-    "used": "Akun atau ponsel ini sudah pernah mendapat uji coba gratis.",
     "offline": "Tidak ada koneksi. Coba lagi saat kembali online.",
     "failed": "Terjadi kesalahan. Coba lagi.",
     "endingTitle": "Uji coba gratismu segera berakhir",

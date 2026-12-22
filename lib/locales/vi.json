@@ -221,7 +221,6 @@
       "waitingTomorrow_other": "Mera đã dùng hết lượt đọc hôm nay. {{formatted}} bài bên dưới vẫn chưa được đọc. Mera sẽ đọc lại vào ngày mai lúc {{time}}.",
       "bodyToday": "Mera đã dùng hết lượt đọc hôm nay. Mera sẽ đọc lại hôm nay lúc {{time}}.",
       "bodyTomorrow": "Mera đã dùng hết lượt đọc hôm nay. Mera sẽ đọc lại vào ngày mai lúc {{time}}.",
-      "tryIndividual_other": "Dùng thử gói Cá nhân miễn phí {{count}} ngày",
       "publishedToday_other": "{{formatted}} bài viết đã được xuất bản hôm nay.",
       "readKept_zero": "Mera đã đọc {{read}} bài và chưa có bài nào quan trọng với bạn.",
       "readKept_other": "Mera đã đọc {{read}} bài và chỉ giữ lại {{formatted}} bài quan trọng với bạn.",
@@ -2351,7 +2350,7 @@
                 "feedback": "Đúng. Những từ nó quyết định để tìm kiếm, và không gì khác."
               }
             },
-            "ask": "Những gì rời khỏi điện thoại của tôi khi web search trong trò chuyện bật?"
+            "ask": "Khi tìm kiếm web trong trò chuyện được bật, máy chủ của Mera có thể đọc những gì?"
           },
           "the-change-log": {
             "headline": "Nhật ký thay đổi sống ở đây",
@@ -3444,7 +3443,6 @@
     "freeCanLinks": "Trên gói Miễn phí, bạn có thể <stories>theo dõi các câu chuyện</stories>, <explore>đọc tiêu đề từ bất kỳ quốc gia hoặc báo nào</explore>, <search>tìm kiếm tin tức</search> và <saved>lưu bài viết</saved>."
   },
   "trial": {
-    "used": "Tài khoản hoặc điện thoại này đã dùng thử miễn phí rồi.",
     "offline": "Không có kết nối. Hãy thử lại khi có mạng.",
     "failed": "Đã có lỗi xảy ra. Hãy thử lại.",
     "endingTitle": "Bản dùng thử miễn phí sắp kết thúc",

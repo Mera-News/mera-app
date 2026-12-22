@@ -288,10 +288,7 @@
       "readKept_other": "Mera je pročitala {{read}}, a zadržala je samo {{formatted}} koji su ti važni.",
       "upsell_one": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članak.",
       "upsell_few": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članka.",
-      "upsell_other": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članaka.",
-      "tryIndividual_one": "Isprobaj Individualni plan besplatno {{count}} dan",
-      "tryIndividual_few": "Isprobaj Individualni plan besplatno {{count}} dana",
-      "tryIndividual_other": "Isprobaj Individualni plan besplatno {{count}} dana"
+      "upsell_other": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članaka."
     },
     "noteHeldToday": "Dnevno čitanje je iskorišteno pa će Mera napisati ovaj razlog nakon {{time}} danas.",
     "noteHeldTomorrow": "Dnevno čitanje je iskorišteno pa će Mera napisati ovaj razlog nakon {{time}} sutra.",
@@ -2545,7 +2542,7 @@
                 "feedback": "Točno. Riječi koje je odlučio potražiti i ništa više."
               }
             },
-            "ask": "Što napušta moj telefon kad je web pretraga u razgovoru uključena?"
+            "ask": "Što poslužitelj Mera može pročitati kad je web pretraga u razgovoru uključena?"
           },
           "the-change-log": {
             "headline": "Dnevnik promjena je i ovdje",
@@ -3538,7 +3535,6 @@
     "freeCanLinks": "U planu Besplatni možeš <stories>pratiti priče</stories>, <explore>čitati naslove iz bilo koje zemlje ili izdavača</explore>, <search>pretraživati vijesti</search> i <saved>spremati članke</saved>."
   },
   "trial": {
-    "used": "Ovaj račun ili telefon već je imao besplatno probno razdoblje.",
     "offline": "Nema veze. Pokušaj ponovno kad se vratiš na internet.",
     "failed": "Nešto nije u redu. Pokušaj ponovno.",
     "endingTitle": "Besplatno probno razdoblje uskoro završava",

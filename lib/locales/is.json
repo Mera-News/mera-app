@@ -272,9 +272,7 @@
       "readKept_one": "Mera las {{read}} og hélt eftir aðeins {{formatted}} sem skiptir þig máli.",
       "readKept_other": "Mera las {{read}} og hélt eftir aðeins {{formatted}} sem skipta þig máli.",
       "upsell_one": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} frétt.",
-      "upsell_other": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} fréttir.",
-      "tryIndividual_one": "Prófaðu Individual ókeypis í {{count}} dag",
-      "tryIndividual_other": "Prófaðu Individual ókeypis í {{count}} daga"
+      "upsell_other": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} fréttir."
     },
     "noteHeldToday": "Lestrarkvótinn fyrir í dag er búinn, svo Mera skrifar þessa ástæðu eftir {{time}} í dag.",
     "noteHeldTomorrow": "Lestrarkvótinn fyrir í dag er búinn, svo Mera skrifar þessa ástæðu eftir {{time}} á morgun.",
@@ -2494,7 +2492,7 @@
                 "feedback": "Rétt. Orðin sem það ákvað að leita að, og ekkert annað."
               }
             },
-            "ask": "Hvað fer úr símanum mínum þegar vefleit í spjalli er kveikt?"
+            "ask": "Hvað getur netþjónn hjá Mera lesið þegar vefleit í spjalli er kveikt?"
           },
           "the-change-log": {
             "headline": "Breytingaskráin er líka hér",
@@ -3464,7 +3462,6 @@
     "freeCanLinks": "Á Ókeypis áætluninni geturðu <stories>fylgst með fréttum</stories>, <explore>lesið fyrirsagnir frá hvaða landi sem er eða frá hvaða miðli sem er</explore>, <search>leitað í fréttum</search> og <saved>vistað greinar</saved>."
   },
   "trial": {
-    "used": "Þessi aðgangur eða sími hefur þegar nýtt ókeypis prufutímabilið.",
     "offline": "Ekkert samband. Reyndu aftur þegar þú ert kominn aftur á netið.",
     "failed": "Eitthvað fór úrskeiðis. Reyndu aftur.",
     "endingTitle": "Ókeypis prufutímabilið þitt lýkur fljótlega",

@@ -227,8 +227,6 @@
       "waitingTomorrow_other": "Mera bugünkü okumasını kullandı. Aşağıdaki {{formatted}} makale hâlâ okunmadı. Mera yarın {{time}} saatinde yeniden okur.",
       "bodyToday": "Mera bugünkü okumasını kullandı. Mera bugün {{time}} saatinde yeniden okur.",
       "bodyTomorrow": "Mera bugünkü okumasını kullandı. Mera yarın {{time}} saatinde yeniden okur.",
-      "tryIndividual_one": "Bireysel planı {{count}} gün ücretsiz dene",
-      "tryIndividual_other": "Bireysel planı {{count}} gün ücretsiz dene",
       "publishedToday_one": "Bugün {{formatted}} makale yayınlandı.",
       "publishedToday_other": "Bugün {{formatted}} makale yayınlandı.",
       "readKept_zero": "Mera {{read}} makale okudu ama şimdilik hiçbiri senin için önemli değil.",
@@ -2372,10 +2370,10 @@
               },
               "search-words-only": {
                 "label": "Sadece arama sözcükleri",
-                "feedback": "Doğru. Yalnızca aramaya karar verdiği kelimeler çıkar, başka hiçbir şey çıkmaz."
+                "feedback": "Doğru. Mera'nın sunucusu yalnızca aramaya karar verdiği sözcükleri okuyabilir, başka hiçbir şeyi okuyamaz."
               }
             },
-            "ask": "Sohbette web araması açıkken telefonumdan ne çıkıyor?"
+            "ask": "Sohbette web araması açıkken Mera'nın sunucusu neyi okuyabilir?"
           },
           "the-change-log": {
             "headline": "Değişim günlüğü burada da yaşıyor",
@@ -3469,7 +3467,6 @@
     "freeCanLinks": "Ücretsiz planda <stories>haberleri takip edebilirsin</stories>, <explore>her ülkeden ya da yayıncıdan manşetleri okuyabilirsin</explore>, <search>haberlerde arama yapabilirsin</search> ve <saved>makaleleri kaydedebilirsin</saved>."
   },
   "trial": {
-    "used": "Bu hesap veya telefon daha önce ücretsiz deneme kullanmış.",
     "offline": "Bağlantı yok. Çevrim içi olunca tekrar dene.",
     "failed": "Bir şeyler ters gitti. Tekrar dene.",
     "endingTitle": "Ücretsiz denemen yakında bitiyor",
