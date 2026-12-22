@@ -1,53 +1,39 @@
-Gratuïta per començar. Sense anuncis. Sense seguiment.
+Mera News és una app de notícies gratuïta. Segueix les notícies i els temes que t'importen, mira els titulars país per país i consulta què han publicat els verificadors de fets. Passa a Mera IA per estalviar encara més temps: Mera troba i llegeix les notícies per tu.
 
-Les notícies s'han tornat aclaparadores.
+GRATUÏT I SENSE LÍMIT DE TEMPS
 
-Cada hora apareixen milers de notícies de països, idiomes, mitjans i fonts oficials. Els feeds tradicionals et mantenen fent scroll sense saber si has trobat el que importa.
+• Segueix una notícia o un tema, des d'un fet concret fins a una qüestió més àmplia, i veu en un sol lloc les novetats de diferents mitjans
+• Mira els titulars país per país, ordenats amb un càlcul senzill: sense IA i iguals per a tothom
+• Llegeix publicacions de 195 països en 109 idiomes i afegeix a Explora les que t'agradin
+• Veu què han publicat ja organitzacions de verificació de fets reconegudes sobre una notícia
+• Cerca notícies i tradueix les pàgines dels mitjans a l'app
+• Ves directament a les fonts primàries, com ara reguladors, ministeris, bancs centrals i ajuntaments
+• Conserva els articles desats, les verificacions de fets i la teva activitat de lectura a la Biblioteca
+• Fes servir l'app en 60 idiomes, ajusta la mida del text i desenfoca les imatges que et puguin resultar angoixants
 
-PRESENTEM MERA NEWS
+MERA IA: MERA LLEGEIX LES NOTÍCIES PER TU
 
-Una aplicació transparent, amb curació feta per IA, que vigila el món per tu.
+Cada hora apareixen milers de notícies. Parla a Mera de la teva feina, casa, família i interessos, i trobarà notícies d'arreu del món, les llegirà i et donarà un canal Per a tu ordenat segons quant et pot afectar cada notícia.
 
-Explica a Mera la teva professió, ubicació, interessos, empreses, mercats, polítiques, plans de viatge o qualsevol altra cosa que afecti la teva vida. Llegeix notícies de tot el món i ordena les històries segons el seu impacte potencial en tu, perquè estiguis informat sense viure dins d'un feed.
+• Veu per què una notícia pot importar-te i amb quines de les teves dades coincideix, abans d'obrir-la
+• Obre Descartats per Mera per veure les notícies que Mera ha llegit i ha deixat de banda
+• Defineix la prioritat de cada dada i tema, tria les fonts que prefereixes i exclou els temes que no vulguis
+• Xateja amb Mera per entendre una notícia, cercar context al web o actualitzar el teu perfil
+• Mera IA s'executa xifrada al Núvol privat, dissenyada perquè Mera Labs no la pugui llegir, i el teu pla determina quant llegeix Mera cada dia
 
-QUÈ POT FER MERA
+Prova Mera IA gratis durant 30 dies, sense dades de pagament. Després, tria Individual o Professional, o continua amb el pla Gratuït.
 
-• Descobreix notícies seleccionades per la seva rellevància i el seu impacte potencial en la teva vida
-• Veu per què una notícia pot importar i quins dels teus fets encaixa, abans d'obrir-la
-• Obre Descartat per Mera per veure les notícies que Mera ha llegit i deixat de banda
-• Construeix el teu perfil dient a Mera què importa, amb les teves pròpies paraules
-• Ajusta la prioritat de cada fet i tema del teu perfil
-• Tria fonts preferides o de menor prioritat i exclou els temes que no vols veure
-• Deixa que Mera et faci preguntes més profundes i ajusti el teu perfil quan canviïn els teus interessos
-• Guarda articles desats, verificacions de fets, historial de lectura i estadístiques de lectura a la teva Biblioteca, i exporta-ho quan vulguis
-• Segueix un esdeveniment o un tema més ampli a mesura que els mitjans n'publiquen notícies noves
-• Cerca a la web més context sobre una notícia
-• Veu què han publicat ja sobre una notícia les organitzacions de verificació de fets reconegudes
-• Llegeix publicacions de 195 països en 109 idiomes, i usa l'app en 60
-• Navega pels titulars del Món país per país, ordenats amb matemàtica senzilla: sense IA, i igual per a tothom
-• Segueix reguladors, ministeris, agències de ciberseguretat, bancs centrals, ajuntaments i altres fonts primàries
-• Ajusta la mida del text i difumina les imatges que puguis trobar angoixants o distractores
-• Llegeix articles complets als llocs web dels mitjans
-
-PRIVACITAT I SEGURETAT
-
-Les notícies personalitzades no haurien de requerir vigilància personal.
+PRIVADESA I SEGURETAT
 
 • El teu perfil de notícies i el teu historial de lectura s'emmagatzemen al teu telèfon, no als servidors de Mera
-• Mera mai no et demana el correu electrònic. Inicies sessió amb el teu telèfon
-• Com que Mera no té aquesta informació, no pot fer-la servir per entrenar models d'IA ni vendre-la a anunciants i corredors de dades
-• Mera IA s'executa xifrada a Private cloud, dissenyat perquè Mera Labs no la pugui llegir
-• Comprova a l'app l'atestació de maquinari segur del núvol privat i veu quines proves ha superat
+• Mera no et demana mai el correu electrònic. Inicies la sessió amb el telèfon
+• Com que Mera no té aquesta informació, no la pot fer servir per entrenar models d'IA ni vendre-la a anunciants ni a intermediaris de dades
 • Protegeix l'app amb un PIN opcional
 • Els motius escrits per IA sempre estan clarament marcats
-• L'assistent s'identifica com a IA, no com a persona
-• Les salvaguardes integrades ajuden a prevenir la manipulació o l'ús indegut
 
-DONAR SUPORT AL PERIODISME ORIGINAL
+SUPORT AL PERIODISME ORIGINAL
 
-El periodisme requereix temps i diners. Mera t'ajuda a trobar-lo en lloc de substituir-lo. Explica per què una notícia pot importar i després t'envia al mitjà original per a la informació completa, el context i l'atribució.
-
-Dona suport als mitjans que valores visitant-ne els llocs web, veient-ne la publicitat, subscrivint-te, fent-te soci o contribuint-hi directament. Mera respecta les polítiques de publicitat, registre, cookies i murs de pagament dels mitjans.
+Mera t'ajuda a trobar periodisme, no a substituir-lo. Llegeixes l'article complet al web del mateix mitjà, respectant les seves polítiques de publicitat, registre, galetes i mur de pagament.
 
 Ets un mitjà de comunicació?
 https://mera.news/en/for-publishers

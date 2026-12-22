@@ -1,53 +1,39 @@
-Bezpłatny start. Bez reklam. Bez śledzenia.
+Mera News to darmowa aplikacja z wiadomościami. Śledź ważne dla Ciebie historie i tematy, przeglądaj nagłówki kraj po kraju i sprawdzaj, co opublikowały organizacje fact-checkingowe. Przejdź na Mera AI, aby oszczędzić jeszcze więcej czasu: Mera znajduje i czyta wiadomości za Ciebie.
 
-Wiadomości potrafią przytłaczać.
+ZA DARMO, BEZ LIMITU CZASU
 
-Każdej godziny pojawiają się tysiące historii z różnych krajów, języków, wydawnictw i oficjalnych źródeł. Tradycyjne kanały wciągają w przewijanie, a nie wiesz, czy znalazłeś to, co ważne.
+• Śledź historię lub temat, od pojedynczego wydarzenia po szerszy problem, i czytaj nowe doniesienia różnych wydawców w jednym miejscu
+• Przeglądaj nagłówki kraj po kraju, uszeregowane prostą matematyką: bez AI i tak samo dla każdego
+• Czytaj publikacje ze 195 krajów w 109 językach, a te, które lubisz, dodawaj do sekcji Odkrywaj
+• Zobacz, co uznane organizacje fact-checkingowe już opublikowały na temat danej historii
+• Przeszukuj wiadomości i tłumacz strony wydawców w aplikacji
+• Sięgaj prosto do źródeł pierwotnych, takich jak regulatorzy, ministerstwa, banki centralne i urzędy miast
+• Przechowuj zapisane artykuły, weryfikacje faktów i swoją aktywność czytelniczą w Bibliotece
+• Korzystaj z aplikacji w 60 językach, dostosowuj rozmiar tekstu i rozmywaj zdjęcia, które mogą Cię niepokoić
 
-POZNAJ MERA NEWS
+MERA AI: MERA CZYTA WIADOMOŚCI ZA CIEBIE
 
-Przejrzysta aplikacja, w której AI dobiera wiadomości i za Ciebie obserwuje świat.
+Co godzinę pojawiają się tysiące historii. Opowiedz Merze o swojej pracy, domu, rodzinie i zainteresowaniach, a ona znajdzie wiadomości z całego świata, przeczyta je i przygotuje kanał „Dla Ciebie”, uporządkowany według tego, jak bardzo każda historia może Cię dotyczyć.
 
-Opowiedz aplikacji Mera o swoim zawodzie, miejscu zamieszkania, zainteresowaniach, firmach, rynkach, przepisach, planach podróży lub innych sprawach, które wpływają na Twoje życie. Mera czyta wiadomości z całego świata i układa historie według ich potencjalnego wpływu na Ciebie, abyś był na bieżąco bez ciągłego przewijania.
+• Zanim otworzysz historię, zobacz, dlaczego może być ważna i do których Twoich faktów pasuje
+• Otwórz „Odrzucone przez Merę”, aby zobaczyć historie, które Mera przeczytała i odłożyła
+• Ustawiaj priorytet każdego faktu i tematu, wybieraj preferowane źródła i wykluczaj niechciane tematy
+• Rozmawiaj z Merą, aby zrozumieć historię, poszukać kontekstu w internecie lub zaktualizować swój profil
+• Mera AI działa zaszyfrowana w Prywatnej chmurze, tak że Mera Labs nie może odczytać przetwarzanych danych, a Twój plan określa, ile Mera czyta każdego dnia
 
-CO POTRAFI MERA
-
-• Odkrywaj historie dobrane pod kątem ich trafności i potencjalnego wpływu na Twoje życie
-• Zobacz, dlaczego dana historia może być ważna i do których Twoich faktów pasuje, zanim ją otworzysz
-• Otwórz „Odrzucone przez Merę”, by zobaczyć historie, które Mera przeczytała i odłożyła
-• Buduj swój profil, opisując własnymi słowami, co jest dla Ciebie ważne
-• Dostosowuj priorytet każdego faktu i tematu w swoim profilu
-• Wybieraj preferowane lub obniżone w rankingu źródła i wykluczaj tematy, których nie chcesz widzieć
-• Pozwól aplikacji Mera zadawać głębsze pytania i dopasowywać profil, gdy Twoje zainteresowania się zmieniają
-• Zapisane artykuły, weryfikacje faktów, historia i statystyki w Bibliotece z eksportem
-• Śledź wydarzenie lub szerszy problem, gdy w różnych wydawnictwach pojawiają się nowe doniesienia
-• Szukaj w internecie dodatkowego kontekstu do historii
-• Zobacz, co uznani weryfikatorzy faktów już ogłosili
-• Czytaj publikacje ze 195 krajów w 109 językach i korzystaj z aplikacji w 60
-• „Świat” kraj po kraju, ułożony prostą matematyką: bez AI, tak samo dla każdego
-• Śledź regulatorów, ministerstwa, agencje cyberbezpieczeństwa, banki centralne, urzędy miast i inne pierwotne źródła
-• Zmieniaj rozmiar tekstu i rozmywaj zdjęcia, które mogą Cię niepokoić lub rozpraszać
-• Czytaj pełne artykuły na stronach wydawców
+Wypróbuj Mera AI za darmo przez 30 dni, bez podawania danych płatniczych. Potem wybierz plan Indywidualny lub Profesjonalny albo zostań przy planie Darmowy.
 
 PRYWATNOŚĆ I BEZPIECZEŃSTWO
 
-Spersonalizowane wiadomości nie powinny wymagać osobistej inwigilacji.
-
-• Twój profil wiadomości i historia czytania są przechowywane na Twoim telefonie, a nie na serwerach Mera
-• Mera nigdy nie prosi o adres e-mail. Logujesz się za pomocą telefonu
-• Ponieważ Mera nie ma tych informacji, nie może ich użyć do trenowania modeli AI ani sprzedać reklamodawcom i pośrednikom danych
-• Mera AI działa w formie zaszyfrowanej w „Prywatnej chmurze”, zaprojektowano tak, że Mera Labs nie może odczytać tego, co czyta dla Ciebie
-• Sprawdź w aplikacji atestację bezpiecznego sprzętu prywatnej chmury i zobacz, które testy przeszły
+• Twój profil wiadomości i historia czytania są przechowywane na Twoim telefonie, a nie na serwerach Mery
+• Mera nigdy nie prosi o Twój adres e-mail. Logujesz się telefonem
+• Ponieważ Mera nie ma tych informacji, nie może ich użyć do trenowania modeli AI ani sprzedać reklamodawcom i brokerom danych
 • Zabezpiecz aplikację opcjonalnym kodem PIN
 • Uzasadnienia napisane przez AI są zawsze wyraźnie oznaczone
-• Asystent przedstawia się jako AI, a nie jako człowiek
-• Wbudowane zabezpieczenia pomagają zapobiegać manipulacji i nadużyciom
 
 WSPIERAMY ORYGINALNE DZIENNIKARSTWO
 
-Dziennikarstwo wymaga czasu i pieniędzy. Mera pomaga je odkrywać, zamiast je zastępować. Wyjaśnia, dlaczego dana historia może być ważna, a potem kieruje Cię do oryginalnego wydawcy po pełną relację, kontekst i autorstwo.
-
-Wspieraj wydawnictwa, które cenisz: odwiedzaj strony, oglądaj reklamy, wykup subskrypcję, zostań członkiem lub wpłać darowiznę bezpośrednio. Mera respektuje zasady wydawców dotyczące reklam, rejestracji, plików cookie i paywalli.
+Mera pomaga Ci odkrywać dziennikarstwo, zamiast je zastępować. Pełny artykuł czytasz na stronie wydawcy, z poszanowaniem jego zasad dotyczących reklam, rejestracji, plików cookie i paywalla.
 
 Jesteś wydawcą?
 https://mera.news/en/for-publishers

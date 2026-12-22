@@ -1,53 +1,39 @@
-Tasuta alustamine. Ei mingeid reklaame. Ei mingit jälgimist.
+Mera News on tasuta uudisteäpp. Jälgi sulle olulisi lugusid ja teemasid, sirvi pealkirju riikide kaupa ja vaata, mida faktikontrollijad on avaldanud. Veel rohkema aja säästmiseks võta kasutusele Mera AI: Mera leiab ja loeb uudiseid sinu eest.
 
-Uudiseid on muutunud liiga palju.
+TASUTA JA AJALIMIIDITA
 
-Iga tund ilmub üle riikide, keelte, väljaannete ja ametlike allikate tuhandeid lugusid. Tavapärased voogud hoiavad sind kerimas, ilma et sa teaksid, kas leidsid selle, mis tegelikult oluline on.
+• Jälgi lugu või teemat, olgu see üksik sündmus või laiem küsimus, ja vaata eri väljaandjate uusi kajastusi ühes kohas
+• Sirvi pealkirju riikide kaupa, järjestatud lihtsa matemaatika abil: ilma tehisintellektita ja kõigile ühtemoodi
+• Loe 195 riigi väljaandeid 109 keeles ja lisa meelepärased jaotisse „Avasta“
+• Vaata, mida tunnustatud faktikontrolli organisatsioonid on loo kohta juba avaldanud
+• Otsi uudiseid ja tõlgi väljaandjate lehti äpis
+• Mine otse esmaste allikate juurde, nagu reguleerijad, ministeeriumid, keskpangad ja linnavalitsused
+• Hoia salvestatud artikleid, faktikontrolle ja oma lugemistegevust Raamatukogus
+• Kasuta äppi 60 keeles, muuda teksti suurust ja hägusta pilte, mis võivad sind häirida
 
-TUTVU MERA NEWSIGA
+MERA AI: MERA LOEB UUDISEID SINU EEST
 
-Läbipaistev tehisintellektiga kureeritud äpp, mis jälgib maailma sinu eest.
+Iga tund ilmub tuhandeid lugusid. Räägi Merale oma tööst, kodust, perest ja huvidest ning see leiab uudiseid üle maailma, loeb need läbi ja annab sulle voo „Sinu jaoks“, mis on järjestatud selle järgi, kui palju võib iga lugu sind mõjutada.
 
-Räägi Merale oma elukutsest, asukohast, huvidest, ettevõtetest, turgudest, poliitikatest, reisiplaanidest või millestki muust, mis sinu elu mõjutab. Mera loeb ülemaailmseid uudiseid ja järjestab lood selle järgi, kui suur võib nende mõju sinule olla, nii et jääd kursis ilma, et elaksid voo sees.
+• Vaata enne avamist, miks lugu võib olla oluline ja millise sinu kohta käiva faktiga see seostub
+• Ava „Mera eemaldatud“, et näha lugusid, mille Mera luges ja kõrvale jättis
+• Määra iga fakti ja teema prioriteet, vali eelistatud allikad ja välista teemad, mida sa ei soovi
+• Vestle Meraga, et lugu mõista, otsida veebist tausta või uuendada oma profiili
+• Mera AI töötab krüpteeritult Privaatses pilves, mis on loodud nii, et Mera Labs ei saa seda lugeda, ning sinu pakett määrab, kui palju Mera iga päev loeb
 
-MIDA MERA OSKAB
+Proovi Mera AI-d 30 päeva tasuta, makseandmeid pole vaja. Pärast seda vali Individuaalne või Professionaalne või jätka paketiga Tasuta.
 
-• Avasta lood, mis on valitud nende asjakohasuse ja võimaliku mõju järgi sinu elule
-• Vaata enne avamist, miks lugu võib olla oluline ja millised sinu faktid sellega seostuvad
-• Ava „Mera poolt kõrvale jäetud“ ja vaata lugusid, mida Mera luges ja kõrvale jättis
-• Koosta oma profiil, öeldes Merale omaenda sõnadega, mis on oluline
-• Reguleeri oma profiilis iga fakti ja teema prioriteeti
-• Vali eelistatud või madalama prioriteediga allikad ning välista teemad, mida ei soovi näha
-• Lase Meral esitada sügavamaid küsimusi ja kohandada profiili, kui su huvid muutuvad
-• Hoia salvestatud artikleid, faktikontrolle, lugemisajalugu ja lugemisstatistikat oma Raamatukogus ning ekspordi neid igal ajal
-• Jälgi sündmust või laiemat teemat, kui väljaannetes ilmub uusi uudiseid
-• Otsi veebist lisakonteksti lugude kohta
-• Vaata, mida tunnustatud faktikontrolli organisatsioonid loo kohta juba avaldanud on
-• Loe väljaandeid 195 riigist 109 keeles ning kasuta äppi 60 keeles
-• Sirvi Maailma pealkirju riigi kaupa, järjestatud lihtsa matemaatika järgi: ilma tehisintellektita ja kõigile ühtemoodi
-• Jälgi reguleerijaid, ministeeriume, küberturvalisuse ameteid, keskpankasid, linnavalitsusi ja muid esmaseid allikaid
-• Reguleeri teksti suurust ja hägusta pilte, mis võivad sind häirida või segada
-• Loe täisartikleid kirjastajate veebilehtedel
+PRIVAATSUS JA TURVALISUS
 
-PRIVAATSUS JA OHUTUS
-
-Isikupärastatud uudised ei peaks nõudma isiklikku jälgimist.
-
-• Sinu uudiste profiil ja lugemisajalugu on salvestatud sinu telefoni, mitte Mera serveritesse
-• Mera ei küsi kunagi sinu e-posti aadressi. Sisened telefoninumbriga
-• Kuna Merale seda teavet ei ole, ei saa ta seda kasutada tehisintellekti mudelite treenimiseks ega müüa reklaamijatele ja andmemaaklritele
-• Mera tehisintellekt töötab krüpteerituna Private cloudis, mis on loodud nii, et Mera Labs seda lugeda ei saa
-• Kontrolli Private cloudi turvalise riistvara kinnitust äpis ja vaata, millised testid läbiti
+• Sinu uudisteprofiil ja lugemisajalugu on salvestatud sinu telefonis, mitte Mera serverites
+• Mera ei küsi kunagi su e-posti aadressi. Sa logid sisse oma telefoniga
+• Kuna Meral seda teavet pole, ei saa ta seda kasutada tehisintellekti mudelite treenimiseks ega müüa reklaamijatele ja andmemaakleritele
 • Kaitse äppi valikulise PIN-koodiga
 • Tehisintellekti kirjutatud põhjendused on alati selgelt märgitud
-• Assistent tunnistab end tehisintellektiks, mitte inimeseks
-• Sisseehitatud kaitsemeetmed aitavad vältida manipuleerimist ja kuritarvitamist
 
 ORIGINAALAJAKIRJANDUSE TOETAMINE
 
-Ajakirjandus nõuab aega ja raha. Mera aitab seda leida, mitte asendada. See selgitab, miks lugu võib olla oluline, ja saadab sind seejärel originaalkirjastaja juurde, et lugeda täielikku ajakirjandust, konteksti ja autorimärkeid.
-
-Toeta väärtuslikke väljaandeid, külastades nende veebilehti, vaadates nende reklaame, tellides, saades liikmeks või annetades otse. Mera järgib kirjastajate reklaami-, registreerimis-, küpsiste ja tasuseinte reegleid.
+Mera aitab sul ajakirjandust leida, mitte seda asendada. Täisartiklit loed väljaandja enda veebisaidil ning väljaandja reklaami, registreerimise, küpsiste ja tasumüüri reegleid järgitakse.
 
 Oled sa kirjastaja?
 https://mera.news/en/for-publishers

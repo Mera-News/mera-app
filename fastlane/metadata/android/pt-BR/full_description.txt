@@ -1,53 +1,39 @@
-Grátis para começar. Sem anúncios. Sem rastreamento.
+O Mera News é um app de notícias gratuito. Siga as histórias e os temas que importam para você, veja manchetes país por país e confira o que os checadores de fatos publicaram. Passe para o Mera AI e economize ainda mais tempo: o Mera encontra e lê as notícias para você.
 
-O volume de notícias ficou avassalador.
+GRATUITO, SEM LIMITE DE TEMPO
 
-Milhares de histórias surgem a cada hora em diferentes países, idiomas, veículos e fontes oficiais. Os feeds tradicionais mantêm você rolando sem saber se encontrou o que importa.
+• Siga uma história ou um tema, de um único evento a uma questão mais ampla, e veja novas reportagens de diferentes veículos em um só lugar
+• Veja manchetes país por país, ordenadas por matemática simples: sem IA e iguais para todos
+• Leia veículos de 195 países em 109 idiomas e adicione os que você gosta ao Explorar
+• Veja o que agências de checagem reconhecidas já publicaram sobre uma história
+• Pesquise as notícias e traduza as páginas dos veículos no app
+• Vá direto a fontes primárias, como órgãos reguladores, ministérios, bancos centrais e prefeituras
+• Guarde artigos salvos, checagens e sua atividade de leitura na sua Biblioteca
+• Use o app em 60 idiomas, ajuste o tamanho do texto e desfoque imagens que possam incomodar você
 
-CONHEÇA O MERA NEWS
+MERA AI: O MERA LÊ AS NOTÍCIAS PARA VOCÊ
 
-Um app transparente, com curadoria de IA, que monitora o mundo por você.
+Milhares de histórias surgem a cada hora. Conte ao Mera sobre seu trabalho, sua casa, sua família e seus interesses, e ele encontra notícias do mundo todo, lê e entrega um feed Para você ordenado pelo quanto cada história pode afetar você.
 
-Conte ao Mera sobre sua profissão, localização, interesses, empresas, mercados, políticas, planos de viagem ou qualquer outra coisa que afete sua vida. Ele lê notícias do mundo todo e ordena as histórias pelo possível impacto em você, para você se manter informado sem viver dentro de um feed.
+• Veja por que uma história pode importar e com quais dos seus fatos ela combina, antes de abrir
+• Abra Descartados pelo Mera para ver as histórias que o Mera leu e deixou de lado
+• Defina a prioridade de cada fato e tema, escolha as fontes que você prefere e exclua os temas que não quer ver
+• Converse com o Mera para entender uma história, buscar contexto na web ou atualizar seu perfil
+• O Mera AI roda criptografado na Nuvem privada, feito para que a Mera Labs não possa ler, e seu plano define quanto o Mera lê por dia
 
-O QUE O MERA PODE FAZER
-
-• Descobrir histórias selecionadas pela relevância e pelo possível impacto na sua vida
-• Ver por que uma história pode importar e com quais fatos seus ela combina, antes de abrir
-• Abrir Descartados pelo Mera para ver as histórias que o Mera leu e deixou de lado
-• Montar seu perfil contando ao Mera o que importa com suas próprias palavras
-• Ajustar a prioridade de cada fato e tema do seu perfil
-• Escolher fontes preferidas ou com menos prioridade e excluir temas que você não quer ver
-• Deixar o Mera fazer perguntas mais profundas e ajustar seu perfil conforme seus interesses mudam
-• Guardar na Biblioteca artigos salvos, checagens, histórico e estatísticas de leitura, e exportar tudo
-• Acompanhar um evento ou tema mais amplo conforme novas reportagens surgem em diferentes veículos
-• Buscar mais contexto na web sobre uma história
-• Ver o que agências de checagem reconhecidas já publicaram sobre uma história
-• Ler veículos de 195 países em 109 idiomas e usar o app em 60 idiomas
-• Navegar pelo Mundo, país por país, ordenado por matemática simples: sem IA e igual para todos
-• Acompanhar órgãos reguladores, ministérios, agências de cibersegurança, bancos centrais, prefeituras e outras fontes primárias
-• Ajustar o tamanho do texto e desfocar imagens que possam incomodar ou distrair você
-• Ler artigos completos nos sites dos veículos
+Teste o Mera AI de graça por 30 dias, sem informar dados de pagamento. Depois, escolha Individual ou Profissional, ou continue no Gratuito.
 
 PRIVACIDADE E SEGURANÇA
 
-Notícias personalizadas não deveriam exigir vigilância pessoal.
-
-• Seu perfil de notícias e seu histórico de leitura são guardados no seu celular, não nos servidores do Mera
+• Seu perfil de notícias e seu histórico de leitura são armazenados no seu celular, não nos servidores do Mera
 • O Mera nunca pede seu e-mail. Você entra com seu celular
 • Como o Mera não tem essas informações, não pode usá-las para treinar modelos de IA nem vendê-las a anunciantes e corretores de dados
-• O Mera AI funciona criptografado na Nuvem privada, feito para que a Mera Labs não consiga ler o que ele lê para você
-• Confira no app a atestação de hardware seguro da Nuvem privada e quais testes passaram
 • Proteja o app com um PIN opcional
 • Os motivos escritos por IA são sempre claramente identificados
-• O assistente se identifica como IA, não como uma pessoa
-• Salvaguardas integradas ajudam a evitar manipulação ou uso indevido
 
 APOIO AO JORNALISMO ORIGINAL
 
-O jornalismo exige tempo e dinheiro. O Mera ajuda você a encontrá-lo em vez de substituí-lo. Ele explica por que uma história pode importar e então leva você ao veículo original para a reportagem completa, o contexto e a atribuição.
-
-Apoie os veículos que você valoriza visitando os sites, vendo a publicidade, assinando, virando membro ou contribuindo diretamente. O Mera respeita as políticas de publicidade, cadastro, cookies e paywall de cada veículo.
+O Mera ajuda você a encontrar o jornalismo em vez de substituí-lo. Você lê o artigo completo no site do próprio veículo, com as políticas de publicidade, cadastro, cookies e paywall respeitadas.
 
 Você é um veículo de imprensa?
 https://mera.news/pt/for-publishers

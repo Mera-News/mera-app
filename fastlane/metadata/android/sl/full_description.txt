@@ -1,53 +1,39 @@
-Za začetek brezplačno. Brez oglasov. Brez sledenja.
+Mera News je brezplačna aplikacija za novice. Spremljajte zgodbe in teme, ki vas zanimajo, brskajte po naslovih država za državo in si oglejte, kaj so objavili preverjevalci dejstev. Nadgradite na Mera AI in prihranite še več časa: Mera za vas poišče in prebere novice.
 
-Novic je preveč.
+BREZPLAČNO, BREZ ČASOVNE OMEJITVE
 
-Vsako uro se po državah, jezikih, medijih in uradnih virih pojavijo na tisoče zgodb. Klasični viri vas držijo v drsenju, ne da bi vedeli, ali ste našli tisto, kar je pomembno.
+• Spremljajte zgodbo ali temo, od posameznega dogodka do širšega vprašanja, in si na enem mestu oglejte nova poročila različnih medijev
+• Brskajte po naslovih država za državo, razvrščenih s preprosto matematiko: brez UI in enako za vse
+• Berite medije iz 195 držav v 109 jezikih in tiste, ki so vam všeč, dodajte v Raziskuj
+• Preverite, kaj so o zgodbi že objavile uveljavljene organizacije za preverjanje dejstev
+• Iščite po novicah in prevajajte strani medijev v aplikaciji
+• Pojdite naravnost k primarnim virom, kot so regulatorji, ministrstva, centralne banke in mestne uprave
+• Shranjene članke, preverjanja dejstev in svojo bralno dejavnost hranite v Knjižnici
+• Uporabljajte aplikacijo v 60 jezikih, prilagodite velikost besedila in zameglite slike, ki bi vas lahko vznemirile
 
-SPOZNAJTE MERA NEWS
+MERA AI: MERA BERE NOVICE ZA VAS
 
-Pregledna aplikacija, ki jo kurira umetna inteligenca in spremlja svet namesto vas.
+Vsako uro se pojavi na tisoče zgodb. Povejte Meri o svojem delu, domu, družini in zanimanjih, pa bo poiskala novice z vsega sveta, jih prebrala in vam pripravila vir Zate, razvrščen glede na to, koliko bi lahko posamezna zgodba vplivala na vas.
 
-Povejte Mera o svojem poklicu, kraju, interesih, podjetjih, trgih, politikah, potovalnih načrtih ali čemerkoli drugem, kar vpliva na vaše življenje. Mera prebere svetovne novice in zgodbe razvrsti glede na njihov možni vpliv na vas, tako da ostanete obveščeni, ne da bi živeli v viru.
+• Še preden zgodbo odprete, preverite, zakaj je morda pomembna in s katerimi vašimi podatki se ujema
+• Odprite razdelek Mera je zavrgla in si oglejte zgodbe, ki jih je Mera prebrala in dala na stran
+• Določite prednost vsakega podatka in teme, izberite želene vire in izključite neželene teme
+• Klepetajte z Mero, da bolje razumete zgodbo, poiščete ozadje na spletu ali posodobite svoj profil
+• Mera AI v Zasebnem oblaku deluje šifrirano in je zasnovan tako, da Mera Labs vsebine ne more brati, vaš paket pa določa, koliko Mera prebere vsak dan
 
-KAJ LAHKO NAREDI MERA
-
-• Odkrijte zgodbe, izbrane glede na pomembnost in možni vpliv na vaše življenje
-• Preden jo odprete, poglejte, zakaj je zgodba morda pomembna in katera vaša dejstva se ujemajo z njo
-• Odprite Zavrženo s strani Mera, kjer vidite zgodbe, ki jih je Mera prebrala in odložila
-• Sestavite svoj profil tako, da Mera poveste, kaj je zanj pomembno, z lastnimi besedami
-• Prilagodite prednost vsakega dejstva in teme v svojem profilu
-• Izberite prednostne ali manj prednostne vire in izključite teme, ki jih nočete videti
-• Naj vas Mera vpraša po podrobnostih in prilagodi profil, ko se vaši interesi spremenijo
-• Shranjene članke, preverjanja dejstev, zgodovino branja in statistiko branja hranite v razdelku Library ter jih kadarkoli izvozite
-• Spremljajte dogodek ali širšo temo, ko se pojavljajo nova poročila različnih medijev
-• Iščite po spletu za več konteksta o zgodbi
-• Poglejte, kaj so o zgodbi že objavile uveljavljene organizacije za preverjanje dejstev
-• Berite medije iz 195 držav v 109 jezikih in uporabljajte aplikacijo v 60 jezikih
-• Brskajte po svetovnih naslovih država za državo, razvrščenih s preprostim računanjem: brez umetne inteligence in enako za vse
-• Spremljajte regulatorje, ministrstva, agencije za kibernetsko varnost, centralne banke, mestne uprave in druge primarne vire
-• Prilagodite velikost besedila in zamegli slike, ki jih lahko doživljate kot moteče ali vznemirjajoče
-• Celotne članke berite na spletnih straneh založnikov
+Preizkusite Mera AI brezplačno 30 dni, brez podatkov za plačilo. Nato izberite paket Osebni ali Profesionalni ali pa ostanite pri paketu Brezplačno.
 
 ZASEBNOST IN VARNOST
 
-Personalizirane novice ne bi smele zahtevati osebnega nadzora.
+• Vaš profil novic in zgodovina branja sta shranjena v vašem telefonu, ne na strežnikih Mere
+• Mera nikoli ne zahteva vašega e-naslova. Prijavite se s telefonom
+• Ker Mera teh podatkov nima, jih ne more uporabiti za učenje modelov UI ali jih prodati oglaševalcem in posrednikom podatkov
+• Aplikacijo lahko zaščitite z neobvezno kodo PIN
+• Razlogi, ki jih napiše UI, so vedno jasno označeni
 
-• Vaš profil novic in zgodovina branja sta shranjena v vašem telefonu, ne na strežnikih Mera
-• Mera nikoli ne zahteva vašega e-naslova. Prijavite se s telefonsko številko
-• Ker Mera teh podatkov nima, jih ne more uporabiti za učenje modelov umetne inteligence ali jih prodati oglaševalcem in posrednikom s podatki
-• Mera umetna inteligenca deluje šifrirano v zasebnem oblaku, zasnovanem tako, da ga Mera Labs ne more brati
-• V aplikaciji preverite potrdilo varne strojne opreme zasebnega oblaka in poglejte, kateri testi so bili uspešni
-• Aplikacijo zaščitite z dodatnim PIN-om (neobvezno)
-• Razlogi, ki jih napiše umetna inteligenca, so vedno jasno označeni
-• Pomočnik se predstavi kot umetna inteligenca, ne kot oseba
-• Vgrajene zaščite pomagajo preprečiti manipulacijo ali zlorabo
+PODPORA IZVIRNEMU NOVINARSTVU
 
-PODPIRANJE IZVIRNEGA NOVINARSTVA
-
-Novinarstvo zahteva čas in denar. Mera vam ga pomaga najti, ne pa ga nadomestiti. Razloži, zakaj je zgodba morda pomembna, nato vas pošlje k izvirnemu založniku za celotno poročanje, kontekst in navedbo avtorstva.
-
-Podprite medije, ki vam pomenijo, tako da obiščete njihove spletne strani, si ogledate njihove oglase, se naročite, postanete član ali neposredno prispevate. Mera spoštuje pravila založnikov glede oglaševanja, registracije, piškotkov in plačljivih vsebin.
+Mera vam pomaga najti novinarske vsebine, namesto da bi jih nadomestila. Celoten članek preberete na spletnem mestu medija, pri čemer se spoštujejo njegova pravila glede oglasov, registracije, piškotkov in plačljivih vsebin.
 
 Ste založnik?
 https://mera.news/en/for-publishers

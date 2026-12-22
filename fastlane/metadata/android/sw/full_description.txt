@@ -1,53 +1,39 @@
-Bure kuanza. Hakuna matangazo. Hakuna ufuatiliaji.
+Mera News ni programu ya habari ya bure. Fuata habari na mada unazojali, vinjari vichwa vya habari nchi kwa nchi, na uone kile ambacho wakaguzi wa ukweli wamechapisha. Boresha hadi Mera AI ili uokoe muda zaidi: Mera inakutafutia na kukusomea habari.
 
-Habari zimekuwa nyingi sana na zinalemea.
+BURE, BILA KIKOMO CHA MUDA
 
-Maelfu ya habari huonekana kila saa kote duniani, katika nchi, lugha, machapisho na vyanzo rasmi mbalimbali. Mipasho ya kawaida inakufanya uendelee kusogeza skrini bila kujua kama umepata kile kinachojali.
+• Fuata habari au mada, kuanzia tukio moja hadi suala pana, na uone ripoti mpya kutoka kwa wachapishaji mbalimbali mahali pamoja
+• Vinjari vichwa vya habari nchi kwa nchi, vilivyopangwa kwa hesabu rahisi: bila AI, na kwa kila mtu sawa
+• Soma machapisho kutoka nchi 195 katika lugha 109, na uongeze unayopenda kwenye Gundua
+• Ona kile ambacho mashirika yanayotambulika ya kukagua ukweli tayari yamechapisha kuhusu habari
+• Tafuta habari, na utafsiri kurasa za wachapishaji ndani ya programu
+• Nenda moja kwa moja kwenye vyanzo vya msingi kama vile wadhibiti, wizara, benki kuu na kumbi za miji
+• Weka makala uliyohifadhi, ukaguzi wa ukweli na shughuli zako za usomaji kwenye Maktaba yako
+• Tumia programu katika lugha 60, rekebisha ukubwa wa maandishi na utie ukungu picha ambazo huenda zikakusumbua
 
-KUTANA NA MERA NEWS
+MERA AI: MERA INAKUSOMEA HABARI
 
-Programu ya uwazi iliyochaguliwa kwa AI inayofuatilia dunia kwa ajili yako.
+Maelfu ya habari huonekana kila saa. Mwambie Mera kuhusu kazi, nyumbani, familia na mambo yanayokuvutia, nayo itatafuta habari kutoka kote duniani, itazisoma na kukupa mpasho wa Kwa ajili yako uliopangwa kulingana na kiasi ambacho kila habari inaweza kukuathiri.
 
-Mwambie Mera kuhusu kazi yako, mahali ulipo, mambo unayopenda, kampuni, masoko, sera, safari zako au chochote kingine kinachogusa maisha yako. Mera husoma habari za dunia nzima na kupanga habari kulingana na uwezekano wa kukuathiri, ili ubaki umefahamishwa bila kuishi ndani ya mpasho.
-
-MERA INAVYOWEZA KUFANYA
-
-• Gundua habari zilizochaguliwa kwa umuhimu wake na uwezekano wa kuathiri maisha yako
 • Ona kwa nini habari inaweza kuwa muhimu na ni taarifa zipi zako zinazolingana nayo, kabla ya kuifungua
-• Fungua “Imekataliwa na Mera” uone habari ambazo Mera ilisoma na kuweka kando
-• Jenga wasifu wako kwa kumwambia Mera kinachokujali kwa maneno yako mwenyewe
-• Rekebisha kipaumbele cha kila taarifa na mada kwenye wasifu wako
-• Chagua vyanzo unavyopendelea au vile unavyotaka kupunguzwa, na uondoe mada usizotaka kuona
-• Ruhusu Mera kuuliza maswali ya kina na kurekebisha wasifu wako maslahi yako yanapobadilika
-• Hifadhi makala, ukaguzi wa ukweli, historia ya usomaji na takwimu zako za usomaji kwenye Maktaba yako, na uzisafirishe wakati wowote
-• Fuata tukio au suala pana habari mpya zinapoibuka kwenye machapisho mbalimbali
-• Tafuta mtandaoni muktadha zaidi kuhusu habari
-• Ona kile mashirika yanayoheshimika ya kukagua ukweli yameshachapisha kuhusu habari
-• Soma machapisho kutoka nchi 195 katika lugha 109, na utumie programu kwa lugha 60
-• Vinjari vichwa vya habari vya Dunia nchi kwa nchi, vilivyopangwa kwa hesabu rahisi: bila AI, na kwa kila mtu sawa
-• Fuata wadhibiti, wizara, mashirika ya usalama wa mtandao, benki kuu, halmashauri za miji na vyanzo vingine vya msingi
-• Rekebisha ukubwa wa maandishi na ufiche picha unazoweza kuona zinasumbua au zinakengeusha
-• Soma makala kamili kwenye tovuti za wachapishaji
+• Fungua Zilizotupwa na Mera ili uone habari ambazo Mera ilisoma na kuweka kando
+• Weka kipaumbele cha kila taarifa na mada, chagua vyanzo unavyopendelea na uondoe mada usizotaka
+• Piga gumzo na Mera ili uelewe habari, utafute muktadha kwenye wavuti au usasishe wasifu wako
+• Mera AI inaendeshwa kwa usimbaji fiche kwenye Wingu binafsi, lililojengwa ili Mera Labs isiweze kusoma kinachochakatwa, na mpango wako huamua kiasi ambacho Mera inasoma kila siku
+
+Jaribu Mera AI bila malipo kwa siku 30, bila kutoa maelezo ya malipo. Baada ya hapo, chagua Binafsi au Kitaalamu, au uendelee kutumia mpango wa Bure.
 
 FARAGHA NA USALAMA
 
-Habari zilizobinafsishwa hazipaswi kuhitaji ufuatiliaji wa kibinafsi.
-
-• Wasifu wako wa habari na historia yako ya usomaji vinahifadhiwa kwenye simu yako, si kwenye seva za Mera
-• Mera haitaomba barua pepe yako kamwe. Unaingia kwa nambari ya simu yako
-• Kwa kuwa Mera haina taarifa hii, haiwezi kuitumia kufundisha modeli za AI wala kuiuza kwa watangazaji na madalali wa data
-• Mera AI inaendeshwa kwa usimbaji fiche kwenye Wingu la Faragha, lililojengwa ili Mera Labs isiweze kuisoma
-• Kagua uthibitisho wa vifaa salama vya wingu la faragha ndani ya programu na uone majaribio gani yalipita
+• Wasifu wako wa habari na historia yako ya usomaji huhifadhiwa kwenye simu yako, si kwenye seva za Mera
+• Mera haiombi barua pepe yako kamwe. Unaingia kwa kutumia simu yako
+• Kwa kuwa Mera haina taarifa hizi, haiwezi kuzitumia kufundisha miundo ya AI wala kuziuza kwa watangazaji na madalali wa data
 • Linda programu kwa PIN ya hiari
-• Sababu zilizoandikwa na AI huwekwa alama wazi kila wakati
-• Msaidizi hujitambulisha kama AI, si mtu
-• Ulinzi uliojengewa ndani husaidia kuzuia udanganyifu au matumizi mabaya
+• Sababu zilizoandikwa na AI huwekewa alama wazi kila wakati
 
 KUUNGA MKONO UANDISHI HALISI WA HABARI
 
-Uandishi wa habari huchukua muda na fedha. Mera inakusaidia kuupata badala ya kuuchukua nafasi. Inaeleza kwa nini habari inaweza kukuhusu, kisha inakupeleka kwa mchapishaji halisi kwa taarifa kamili, muktadha na kutajwa kwa chanzo.
-
-Unga mkono machapisho unayoyathamini kwa kutembelea tovuti zao, kutazama matangazo yao, kujiandikisha, kuwa mwanachama au kuchangia moja kwa moja. Mera inaheshimu sera za matangazo, usajili, vidakuzi na malipo ya machapisho.
+Mera inakusaidia kupata uandishi wa habari badala ya kuchukua nafasi yake. Unasoma makala kamili kwenye tovuti ya mchapishaji mwenyewe, huku sera zake za matangazo, usajili, vidakuzi na ukuta wa malipo zikiheshimiwa.
 
 Wewe ni mchapishaji?
 https://mera.news/en/for-publishers

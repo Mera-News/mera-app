@@ -1,53 +1,39 @@
-Na začiatok zadarmo. Bez reklám. Bez sledovania.
+Mera News je bezplatná spravodajská aplikácia. Sledujte príbehy a témy, na ktorých vám záleží, prezerajte si titulky krajinu po krajine a pozrite si, čo zverejnili overovatelia faktov. Prejdite na Mera AI a ušetrite ešte viac času: Mera správy nájde a prečíta za vás.
 
-Správy sa stali priveľkým náporom.
+ZADARMO A BEZ ČASOVÉHO OBMEDZENIA
 
-Každú hodinu sa objavia tisíce správ z rôznych krajín, jazykov, médií a oficiálnych zdrojov. Bežné spravodajské kanály vás držia pri scrollovaní bez toho, aby ste vedeli, či ste našli to, čo je naozaj dôležité.
-
-PREDSTAVUJEME MERA NEWS
-
-Transparentná aplikácia s výberom správ pomocou umelej inteligencie, ktorá sleduje svet namiesto vás.
-
-Povedzte Mera o svojom povolaní, mieste, záujmoch, firmách, trhoch, politikách, plánoch na cesty alebo o čomkoľvek inom, čo ovplyvňuje váš život. Mera číta svetové správy a zoraďuje ich podľa možného vplyvu na vás, aby ste boli informovaní bez toho, aby ste sa museli zdržiavať v kanáli.
-
-ČO DOKÁŽE MERA
-
-• Objavujte správy vybrané podľa ich dôležitosti a možného vplyvu na váš život
-• Pozrite si, prečo môže byť správa dôležitá a s ktorými vašimi údajmi sa zhoduje, ešte predtým, ako ju otvoríte
-• Otvorte Odložené Merou a pozrite si správy, ktoré Mera prečítala a odložila bokom
-• Vytvorte si profil tým, že Mere vlastnými slovami poviete, čo je pre vás dôležité
-• Upravte prioritu každého údaja a témy vo svojom profile
-• Vyberte si uprednostňované alebo znížene zobrazované zdroje a vylúčte témy, ktoré nechcete vidieť
-• Nechajte Mera klásť hlbšie otázky a upravovať váš profil, keď sa vaše záujmy menia
-• Uchovávajte uložené články, overovania faktov, históriu čítania a štatistiky čítania vo svojej knižnici a kedykoľvek ich exportujte
-• Sledujte udalosť alebo širšiu tému, keď sa naprieč médiami objavujú nové správy
-• Vyhľadajte na webe viac súvislostí k správe
+• Sledujte príbeh alebo tému, od jednej udalosti až po širšiu problematiku, a majte nové informácie od rôznych vydavateľov na jednom mieste
+• Prezerajte si titulky krajinu po krajine, zoradené jednoduchým výpočtom: bez AI a rovnako pre všetkých
+• Čítajte publikácie zo 195 krajín v 109 jazykoch a tie, ktoré sa vám páčia, si pridajte do sekcie Objavovať
 • Pozrite si, čo už o správe zverejnili uznávané organizácie na overovanie faktov
-• Čítajte publikácie z 195 krajín v 109 jazykoch a používajte aplikáciu v 60 jazykoch
-• Prezerajte si svetové titulky krajinu po krajine, zoradené jednoduchým výpočtom: bez umelej inteligencie a rovnaké pre každého
-• Sledujte regulačné úrady, ministerstvá, agentúry pre kybernetickú bezpečnosť, centrálne banky, mestské úrady a ďalšie primárne zdroje
-• Upravte veľkosť textu a rozmazávajte obrázky, ktoré môžu byť pre vás znepokojujúce alebo rušivé
-• Čítajte celé články na webových stránkach vydavateľov
+• Vyhľadávajte v správach a prekladajte si stránky vydavateľov priamo v aplikácii
+• Choďte rovno k primárnym zdrojom, ako sú regulačné úrady, ministerstvá, centrálne banky a radnice
+• Uložené články, overenia faktov a svoju čitateľskú aktivitu majte v Knižnici
+• Používajte aplikáciu v 60 jazykoch, upravte si veľkosť textu a rozmažte obrázky, ktoré by vás mohli znepokojiť
+
+MERA AI: MERA ČÍTA SPRÁVY ZA VÁS
+
+Každú hodinu sa objavia tisíce správ. Povedzte Mere o svojej práci, domove, rodine a záujmoch. Mera nájde správy z celého sveta, prečíta ich a pripraví vám kanál Pre vás zoradený podľa toho, ako veľmi sa vás môže každá správa dotknúť.
+
+• Ešte pred otvorením správy uvidíte, prečo môže byť dôležitá a s ktorými údajmi o vás sa zhoduje
+• Otvorte Mera vyradila a pozrite si správy, ktoré Mera prečítala a odložila bokom
+• Nastavte prioritu každého údaja a témy, vyberte si uprednostňované zdroje a vylúčte témy, ktoré nechcete
+• Píšte si s Merou, aby ste správe porozumeli, vyhľadali na webe súvislosti alebo aktualizovali svoj profil
+• Mera AI beží šifrovane v Súkromnom cloude, navrhnutom tak, aby Mera Labs nemohla obsah čítať, a váš plán určuje, koľko toho Mera každý deň prečíta
+
+Vyskúšajte Mera AI 30 dní zadarmo, bez zadávania platobných údajov. Potom si vyberte plán Individuálny alebo Profesionálny, alebo zostaňte pri pláne Zadarmo.
 
 SÚKROMIE A BEZPEČNOSŤ
 
-Personalizované správy by nemali vyžadovať osobné sledovanie.
-
 • Váš profil správ a história čítania sú uložené vo vašom telefóne, nie na serveroch Mera
-• Mera nikdy nepýta vašu e-mailovú adresu. Prihlasujete sa telefónnym číslom
-• Keďže Mera tieto informácie nemá, nemôže ich použiť na trénovanie modelov umelej inteligencie ani ich predať inzerentom a sprostredkovateľom údajov
-• Mera umelá inteligencia beží zašifrovane v Private cloud, ktorý je navrhnutý tak, aby ho Mera Labs nemohla čítať
-• Overte potvrdenie bezpečného hardvéru súkromného cloudu priamo v aplikácii a pozrite si, ktoré testy prešli
-• Chráňte aplikáciu voliteľným PIN-om
-• Dôvody napísané umelou inteligenciou sú vždy jasne označené
-• Asistent sa predstaví ako umelá inteligencia, nie ako osoba
-• Vstavané ochranné mechanizmy pomáhajú predchádzať manipulácii alebo zneužitiu
+• Mera od vás nikdy nepýta e-mail. Prihlasujete sa pomocou telefónu
+• Keďže Mera tieto informácie nemá, nemôže ich použiť na trénovanie modelov AI ani ich predať inzerentom a sprostredkovateľom údajov
+• Chráňte aplikáciu voliteľným PIN kódom
+• Dôvody napísané AI sú vždy jasne označené
 
 PODPORA PÔVODNEJ ŽURNALISTIKY
 
-Žurnalistika si vyžaduje čas a peniaze. Mera vám pomáha ju nájsť, a nie ju nahradiť. Vysvetlí, prečo môže byť správa dôležitá, a potom vás pošle k pôvodnému vydavateľovi na celé spravodajstvo, súvislosti a uvedenie autorstva.
-
-Podporte médiá, ktoré si ceníte, návštevou ich webových stránok, prezeraním ich reklamy, predplatným, členstvom alebo priamym prispievaním. Mera rešpektuje pravidlá vydavateľov týkajúce sa reklamy, registrácie, cookies a platobných múrov.
+Mera vám pomáha žurnalistiku nájsť, nie ju nahradiť. Celý článok si prečítate na webe vydavateľa, pričom sa rešpektujú jeho pravidlá týkajúce sa reklamy, registrácie, súborov cookie a plateného obsahu.
 
 Ste vydavateľ?
 https://mera.news/en/for-publishers

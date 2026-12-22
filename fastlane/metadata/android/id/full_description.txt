@@ -1,53 +1,39 @@
-Gratis untuk memulai. Tanpa iklan. Tanpa pelacakan.
+Mera News adalah aplikasi berita gratis. Ikuti cerita dan topik yang penting bagi Anda, telusuri berita utama per negara, dan lihat apa yang telah dipublikasikan pemeriksa fakta. Upgrade ke Mera AI untuk menghemat lebih banyak waktu: Mera menemukan dan membaca berita untuk Anda.
 
-Berita sudah terlalu membebani.
+GRATIS, TANPA BATAS WAKTU
 
-Ribuan cerita muncul setiap jam di berbagai negara, bahasa, publikasi, dan sumber resmi. Linimasa tradisional membuat Anda terus menggulir tanpa tahu apakah yang penting sudah ditemukan.
+• Ikuti cerita atau topik, dari satu peristiwa hingga isu yang lebih luas, dan lihat pemberitaan baru dari berbagai penerbit di satu tempat
+• Telusuri berita utama per negara, diurutkan dengan hitungan murni: tanpa AI, dan sama untuk semua orang
+• Baca publikasi dari 195 negara dalam 109 bahasa, dan tambahkan yang Anda sukai ke Jelajahi
+• Lihat apa yang sudah dipublikasikan organisasi pemeriksa fakta ternama tentang sebuah cerita
+• Cari berita, dan terjemahkan halaman penerbit di aplikasi
+• Langsung ke sumber primer seperti regulator, kementerian, bank sentral, dan balai kota
+• Simpan artikel, cek fakta, dan aktivitas membaca Anda di Pustaka
+• Gunakan aplikasi dalam 60 bahasa, sesuaikan ukuran teks, dan buramkan gambar yang mungkin meresahkan bagi Anda
 
-MENGENAL MERA NEWS
+MERA AI: MERA MEMBACA BERITA UNTUK ANDA
 
-Aplikasi transparan yang dikurasi AI dan memantau dunia untuk Anda.
+Ribuan cerita muncul setiap jam. Ceritakan kepada Mera tentang pekerjaan, rumah, keluarga, dan minat Anda, lalu Mera menemukan berita dari seluruh dunia, membacanya, dan memberi Anda feed Untuk Anda yang diurutkan menurut seberapa besar setiap cerita mungkin berdampak pada Anda.
 
-Ceritakan kepada Mera soal profesi, lokasi, minat, perusahaan, pasar, kebijakan, rencana perjalanan, atau hal lain yang memengaruhi hidup Anda. Mera membaca berita global dan mengurutkan cerita menurut potensi dampaknya bagi Anda, agar Anda tetap terinformasi tanpa terjebak di linimasa.
-
-APA YANG BISA DILAKUKAN MERA
-
-• Temukan cerita yang dipilih berdasarkan relevansi dan potensi dampaknya bagi hidup Anda
 • Lihat mengapa sebuah cerita mungkin penting dan fakta Anda mana yang cocok, sebelum membukanya
-• Buka “Dibuang oleh Mera” untuk melihat cerita yang dibaca Mera lalu disisihkan
-• Bangun profil dengan menceritakan apa yang penting dengan kata-kata Anda sendiri
-• Atur prioritas setiap fakta dan topik dalam profil Anda
-• Pilih sumber yang diutamakan atau dinomorduakan, dan kecualikan topik yang tidak ingin Anda lihat
-• Biarkan Mera bertanya lebih dalam dan menyesuaikan profil saat minat Anda berubah
-• Simpan artikel, pemeriksaan fakta, riwayat, dan statistik bacaan di Pustaka, lalu ekspor kapan saja
-• Ikuti peristiwa atau isu yang lebih luas saat pemberitaan baru muncul dari berbagai penerbit
-• Cari konteks tambahan sebuah cerita di web
-• Lihat temuan pemeriksa fakta ternama soal sebuah cerita
-• Baca publikasi dari 195 negara dalam 109 bahasa, dan gunakan aplikasi dalam 60 bahasa
-• Telusuri berita Dunia per negara, diurutkan dengan hitungan murni: tanpa AI, sama untuk semua
-• Ikuti regulator, kementerian, badan keamanan siber, bank sentral, balai kota, dan sumber primer lainnya
-• Sesuaikan ukuran teks dan buramkan gambar yang mungkin meresahkan atau mengganggu
-• Baca artikel lengkap di situs penerbit
+• Buka Dibuang oleh Mera untuk melihat cerita yang dibaca Mera lalu disisihkan
+• Atur prioritas setiap fakta dan topik, pilih sumber yang Anda sukai, dan kecualikan topik yang tidak Anda inginkan
+• Mengobrol dengan Mera untuk memahami cerita, mencari konteks di web, atau memperbarui profil Anda
+• Mera AI berjalan terenkripsi di Cloud pribadi, dirancang agar Mera Labs tidak dapat membacanya, dan paket Anda menentukan seberapa banyak yang dibaca Mera setiap hari
+
+Coba Mera AI gratis selama 30 hari, tanpa detail pembayaran. Setelah itu, pilih Individu atau Profesional, atau tetap di paket Gratis.
 
 PRIVASI DAN KEAMANAN
 
-Berita yang dipersonalisasi seharusnya tidak memerlukan pengawasan atas diri Anda.
-
 • Profil berita dan riwayat bacaan Anda disimpan di ponsel Anda, bukan di server Mera
-• Mera tidak pernah meminta email Anda. Anda masuk dengan ponsel
+• Mera tidak pernah meminta email Anda. Anda masuk dengan ponsel Anda
 • Karena Mera tidak memiliki informasi ini, Mera tidak dapat menggunakannya untuk melatih model AI atau menjualnya kepada pengiklan dan pialang data
-• Mera AI berjalan terenkripsi di Cloud pribadi, dibuat agar Mera Labs tidak bisa membaca apa yang dibacanya untuk Anda
-• Periksa atestasi perangkat keras aman Cloud pribadi di aplikasi dan lihat tes mana yang lolos
 • Lindungi aplikasi dengan PIN opsional
 • Alasan yang ditulis AI selalu ditandai dengan jelas
-• Asisten mengidentifikasi dirinya sebagai AI, bukan manusia
-• Pengaman bawaan membantu mencegah manipulasi atau penyalahgunaan
 
 MENDUKUNG JURNALISME ORISINAL
 
-Jurnalisme membutuhkan waktu dan dana. Mera membantu Anda menemukan jurnalisme, bukan menggantikannya. Mera menjelaskan mengapa sebuah cerita mungkin penting, lalu mengarahkan Anda ke penerbit asli untuk liputan, konteks, dan atribusi lengkap.
-
-Dukung publikasi yang Anda hargai dengan mengunjungi situsnya, melihat iklannya, berlangganan, menjadi anggota, atau berkontribusi langsung. Mera menghormati kebijakan iklan, pendaftaran, cookie, dan paywall penerbit.
+Mera membantu Anda menemukan jurnalisme, bukan menggantikannya. Anda membaca artikel lengkap di situs web penerbit, dengan kebijakan iklan, pendaftaran, cookie, dan paywall mereka tetap dihormati.
 
 Apakah Anda penerbit?
 https://mera.news/en/for-publishers

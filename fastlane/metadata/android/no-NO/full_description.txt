@@ -1,53 +1,39 @@
-Gratis å starte med. Ingen annonser. Ingen sporing.
+Mera News er en gratis nyhetsapp. Følg sakene og temaene du bryr deg om, bla i overskrifter land for land og se hva faktasjekkere har publisert. Oppgrader til Mera AI for å spare enda mer tid: Mera finner og leser nyhetene for deg.
 
-Nyhetsstrømmen har blitt overveldende.
+GRATIS, UTEN TIDSBEGRENSNING
 
-Tusenvis av saker dukker opp hver time på tvers av land, språk, medier og offisielle kilder. Tradisjonelle nyhetsstrømmer holder deg i gang med å scrolle uten at du vet om du har funnet det som betyr noe.
-
-MØT MERA NEWS
-
-En transparent, KI-kuratert app som overvåker verden for deg.
-
-Fortell Mera om yrket ditt, hvor du bor, interesser, selskaper, markeder, politikk, reiseplaner eller alt annet som påvirker livet ditt. Appen leser globale nyheter og rangerer sakene etter hvor stor mulig innvirkning de har på deg, slik at du holder deg informert uten å leve inne i en strøm.
-
-HVA MERA KAN GJØRE
-
-• Oppdag saker valgt ut for relevans og mulig innvirkning på livet ditt
-• Se hvorfor en sak kan være viktig, og hvilke av dine opplysninger den samsvarer med, før du åpner den
-• Åpne Forkastet av Mera for å se sakene Mera har lest og lagt til side
-• Bygg profilen din ved å fortelle Mera hva som betyr noe, med dine egne ord
-• Juster prioriteten til hvert forhold og tema i profilen din
-• Velg foretrukne eller nedprioriterte kilder, og utelat temaer du ikke vil se
-• La Mera stille dypere spørsmål og justere profilen din etter hvert som interessene dine endrer seg
-• Behold lagrede artikler, faktasjekker, lesehistorikk og lesestatistikk i biblioteket ditt, og eksporter dem når som helst
-• Følg en hendelse eller et bredere tema etter hvert som ny dekning kommer fra flere medier
-• Søk på nettet for mer bakgrunn om en sak
+• Følg en sak eller et tema, fra en enkelt hendelse til et bredere spørsmål, og se ny dekning fra ulike utgivere på ett sted
+• Bla i overskrifter land for land, rangert med enkel matematikk: ingen KI, og likt for alle
+• Les publikasjoner fra 195 land på 109 språk, og legg til dem du liker i Utforsk
 • Se hva etablerte faktasjekkorganisasjoner allerede har publisert om en sak
-• Les medier fra 195 land på 109 språk, og bruk appen på 60
-• Bla gjennom Verden-overskrifter land for land, rangert med enkel matematikk: ingen KI, og likt for alle
-• Følg myndigheter, departementer, cybersikkerhetsbyråer, sentralbanker, kommuner og andre primærkilder
-• Juster tekststørrelsen, og gjør bilder uskarpe hvis du synes de er urovekkende eller distraherende
-• Les hele artikler på utgivernes nettsider
+• Søk i nyhetene, og oversett utgivernes sider i appen
+• Gå rett til primærkilder som tilsynsmyndigheter, departementer, sentralbanker og rådhus
+• Ta vare på lagrede artikler, faktasjekker og leseaktiviteten din i Bibliotek
+• Bruk appen på 60 språk, juster tekststørrelsen og gjør bilder du kan oppleve som ubehagelige, uskarpe
 
-PERSONVERN OG SIKKERHET
+MERA AI: MERA LESER NYHETENE FOR DEG
 
-Personlig tilpasset nyhetsdekning bør ikke kreve personlig overvåking.
+Tusenvis av saker dukker opp hver time. Fortell Mera om jobben, hjemmet, familien og interessene dine, så finner den nyheter fra hele verden, leser dem og gir deg en «For deg»-strøm sortert etter hvor mye hver sak kan påvirke deg.
 
-• Nyhetsprofilen din og lesehistorikken lagres på telefonen din, ikke på Meras servere
+• Se hvorfor en sak kan være viktig for deg og hvilke av opplysningene dine den samsvarer med, før du åpner den
+• Åpne «Forkastet av Mera» for å se sakene Mera leste og la til side
+• Angi prioriteten til hver opplysning og hvert tema, velg kildene du foretrekker, og utelat temaer du ikke vil ha
+• Chat med Mera for å forstå en sak, søke på nettet etter kontekst eller oppdatere profilen din
+• Mera AI kjører kryptert i Privat sky, bygget slik at Mera Labs ikke kan lese det, og abonnementet ditt bestemmer hvor mye Mera leser hver dag
+
+Prøv Mera AI gratis i 30 dager, uten betalingsopplysninger. Deretter kan du velge Individuell eller Profesjonell, eller bli værende på Gratis.
+
+PERSONVERN OG TRYGGHET
+
+• Nyhetsprofilen din og lesehistorikken lagres på telefonen din, ikke på serverne til Mera
 • Mera ber aldri om e-postadressen din. Du logger på med telefonen din
-• Fordi Mera ikke har disse opplysningene, kan de ikke brukes til å trene KI-modeller eller selges til annonsører og datameglere
-• Mera KI kjører kryptert i Private cloud, bygget slik at Mera Labs ikke kan lese den
-• Sjekk den sikre maskinvareattesteringen til Private cloud i appen, og se hvilke tester som er bestått
+• Fordi Mera ikke har denne informasjonen, kan Mera ikke bruke den til å trene KI-modeller eller selge den til annonsører og datameglere
 • Beskytt appen med en valgfri PIN-kode
 • KI-skrevne begrunnelser er alltid tydelig merket
-• Assistenten oppgir at den er KI, ikke en person
-• Innebygde sikkerhetstiltak bidrar til å forhindre manipulering eller misbruk
 
-STØTTE ORIGINAL JOURNALISTIKK
+STØTTE TIL ORIGINAL JOURNALISTIKK
 
-Journalistikk tar tid og koster penger. Mera hjelper deg å finne den, i stedet for å erstatte den. Appen forklarer hvorfor en sak kan være viktig, og sender deg deretter til den opprinnelige utgiveren for hele dekningen, sammenhengen og kildehenvisningen.
-
-Støtt mediene du setter pris på ved å besøke nettstedene deres, se på annonsene deres, abonnere, bli medlem eller bidra direkte. Mera respekterer utgivernes retningslinjer for annonser, registrering, informasjonskapsler og betalingsmurer.
+Mera hjelper deg å finne journalistikk, ikke erstatte den. Du leser hele artikkelen på utgiverens eget nettsted, der utgiverens regler for annonsering, registrering, informasjonskapsler og betalingsmur respekteres.
 
 Er du utgiver?
 https://mera.news/en/for-publishers

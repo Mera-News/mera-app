@@ -1,53 +1,39 @@
-Free to start. No ads. No tracking.
+Mera News is a free news app. Follow the stories and topics you care about, browse headlines country by country, and see what fact-checkers have published. Upgrade to Mera AI to save even more time: Mera finds and reads the news for you.
 
-News has become overwhelming.
+FREE, WITH NO TIME LIMIT
 
-Thousands of stories appear every hour across countries, languages, publications and official sources. Traditional feeds keep you scrolling without knowing whether you found what matters.
+• Follow a story or topic, from a single event to a broader issue, and see new reporting from different publishers in one place
+• Browse headlines country by country, ranked by plain math: no AI, and the same for everyone
+• Read publications from 195 countries in 109 languages, and add the ones you like to Explore
+• See what established fact-checking organisations have already published about a story
+• Search the news, and translate publishers' pages in the app
+• Go straight to primary sources such as regulators, ministries, central banks and city halls
+• Keep saved articles, fact checks and your reading activity in your Library
+• Use the app in 60 languages, adjust the text size and blur images you may find distressing
 
-MEET MERA NEWS
+MERA AI: MERA READS THE NEWS FOR YOU
 
-A transparent AI-curated app that monitors the world for you.
+Thousands of stories appear every hour. Tell Mera about your work, home, family and interests, and it finds news from around the world, reads it, and gives you a For you feed sorted by how much each story may affect you.
 
-Tell Mera about your profession, location, interests, companies, markets, policies, travel plans or anything else affecting your life. It reads global news and ranks stories by their potential impact on you, so you stay informed without living inside a feed.
-
-WHAT MERA CAN DO
-
-• Discover stories selected for their relevance and potential impact on your life
 • See why a story may matter and which of your facts it matches, before you open it
 • Open Discarded by Mera to see the stories Mera read and set aside
-• Build your profile by telling Mera what matters in your own words
-• Adjust the priority of every fact and topic in your profile
-• Choose preferred or deprioritised sources and exclude topics you do not want to see
-• Let Mera ask deeper questions and tune your profile as your interests change
-• Keep saved articles, fact checks, reading history and your reading stats in your Library, and export them anytime
-• Follow an event or broader issue as new reporting emerges across publishers
-• Search the web for more context on a story
-• See what established fact-checking organisations have already published about a story
-• Read publications from 195 countries in 109 languages, and use the app in 60
-• Browse World headlines country by country, ranked by plain math: no AI, and the same for everyone
-• Follow regulators, ministries, cybersecurity agencies, central banks, city halls and other primary sources
-• Adjust text size and blur images you may find distressing or distracting
-• Read complete articles on publishers’ websites
+• Set the priority of every fact and topic, choose the sources you prefer and exclude topics you don't want
+• Chat with Mera to understand a story, search the web for context or update your profile
+• Mera AI runs encrypted in Private cloud, built so Mera Labs can't read it, and your plan sets how much Mera reads each day
+
+Try Mera AI free for 30 days, with no payment details. After that, choose Individual or Professional, or stay on Free.
 
 PRIVACY AND SAFETY
 
-Personalised news should not require personal surveillance.
-
-• Your news profile and reading history are stored on your phone, not on Mera’s servers
+• Your news profile and reading history are stored on your phone, not on Mera's servers
 • Mera never asks for your email. You sign in with your phone
 • Because Mera does not have this information, it cannot use it to train AI models or sell it to advertisers and data brokers
-• Mera AI runs encrypted in Private cloud, built so Mera Labs can't read it
-• Check the private cloud's secure-hardware attestation in the app and see which tests passed
 • Protect the app with an optional PIN
 • AI-written reasons are always clearly marked
-• The assistant identifies itself as AI, not a person
-• Built-in safeguards help prevent manipulation or misuse
 
 SUPPORTING ORIGINAL JOURNALISM
 
-Journalism takes time and money. Mera helps you find it rather than replace it. It explains why a story may matter, then sends you to the original publisher for the full reporting, context and attribution.
-
-Support the publications you value by visiting their websites, viewing their advertising, subscribing, becoming a member or contributing directly. Mera respects publisher advertising, registration, cookie and paywall policies.
+Mera helps you find journalism rather than replace it. You read the full article on the publisher's own website, with its advertising, registration, cookie and paywall policies respected.
 
 Are you a publisher?
 https://mera.news/en/for-publishers

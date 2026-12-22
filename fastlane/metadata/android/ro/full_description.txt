@@ -1,51 +1,39 @@
-Gratuit la început. Fără reclame. Fără urmărire.
+Mera News este o aplicație de știri gratuită. Urmărește poveștile și subiectele care te interesează, răsfoiește titlurile țară cu țară și vezi ce au publicat verificatorii de fapte. Treci la Mera AI ca să economisești și mai mult timp: Mera găsește și citește știrile pentru tine.
 
-Știrile au devenit copleșitoare.
+GRATUIT, FĂRĂ LIMITĂ DE TIMP
 
-Mii de povești apar în fiecare oră, din toate țările, în toate limbile, de la toate publicațiile și din surse oficiale. Fluxurile tradiționale te țin derulând fără să știi dacă ai găsit ce contează.
+• Urmărește o poveste sau un subiect, de la un singur eveniment la o temă mai amplă, și vezi într-un singur loc noi reportaje de la diferiți editori
+• Răsfoiește titlurile țară cu țară, ordonate prin calcule simple: fără AI și la fel pentru toată lumea
+• Citește publicații din 195 de țări în 109 limbi și adaugă-le în Explorează pe cele care îți plac
+• Vezi ce au publicat deja organizații consacrate de verificare a faptelor despre o poveste
+• Caută în știri și tradu paginile editorilor în aplicație
+• Mergi direct la surse primare, precum autorități de reglementare, ministere, bănci centrale și primării
+• Păstrează în Bibliotecă articolele salvate, verificările de fapte și activitatea ta de citire
+• Folosește aplicația în 60 de limbi, ajustează dimensiunea textului și estompează imaginile care te-ar putea tulbura
 
-CUNOAȘTE MERA NEWS
+MERA AI: MERA CITEȘTE ȘTIRILE PENTRU TINE
 
-O aplicație transparentă, curatoriată prin IA, care monitorizează lumea pentru tine.
+Mii de povești apar în fiecare oră. Spune-i lui Mera despre munca, locuința, familia și interesele tale, iar Mera găsește știri din întreaga lume, le citește și îți oferă un flux Pentru tine, ordonat după cât de mult te-ar putea afecta fiecare poveste.
 
-Spune-i lui Mera despre profesia ta, locația, interesele, companiile, piețele, politicile, planurile de călătorie sau orice altceva care îți afectează viața. Aplicația citește știrile din întreaga lume și ordonează poveștile după impactul lor potențial asupra ta, ca să rămâi informat fără să trăiești în interiorul unui flux.
+• Vezi de ce o poveste ar putea conta și cu ce informații despre tine se potrivește, înainte să o deschizi
+• Deschide Eliminate de Mera ca să vezi poveștile pe care Mera le-a citit și le-a lăsat deoparte
+• Stabilește prioritatea fiecărei informații și a fiecărui subiect, alege sursele preferate și exclude subiectele nedorite
+• Discută cu Mera ca să înțelegi o poveste, să cauți context pe web sau să îți actualizezi profilul
+• Mera AI rulează criptat în Cloud privat, creat astfel încât Mera Labs să nu îl poată citi, iar abonamentul tău stabilește cât citește Mera în fiecare zi
 
-CE POATE FACE MERA
-
-• Descoperi povești selectate pentru relevanța și impactul lor potențial asupra vieții tale
-• Vezi de ce o poveste poate conta și ce fapte din profilul tău se potrivesc, înainte să o deschizi
-• Deschide Eliminate de Mera ca să vezi știrile pe care Mera le-a citit și le-a lăsat deoparte
-• Îți construiești profilul spunând lui Mera, în propriile cuvinte, ce contează
-• Ajustezi prioritatea fiecărui fapt și subiect din profil
-• Alegi surse preferate sau cu prioritate scăzută și excluzi subiectele pe care nu vrei să le vezi
-• Lași Mera să pună întrebări detaliate și să-ți ajusteze profilul pe măsură ce interesele tale se schimbă
-• Păstrezi articolele salvate, verificările de fapte, istoricul de citire și statisticile în Biblioteca ta și le exporți oricând
-• Urmărești un eveniment sau o problemă mai largă pe măsură ce apar reportaje noi din mai multe publicații
-• Vezi ce au publicat deja organizațiile de verificare a faptelor despre o poveste
-• Citești publicații din 195 de țări, în 109 limbi, și folosești aplicația în 60
-• Răsfoiești titlurile din Lume, țară cu țară, ordonate printr-un calcul simplu, fără IA, la fel pentru toată lumea
-• Urmărești autorități de reglementare, ministere, agenții de securitate cibernetică, bănci centrale, primării și alte surse primare
-• Citești articole complete pe site-urile editorilor
+Încearcă Mera AI gratuit timp de 30 de zile, fără date de plată. După aceea, alege Individual sau Professional ori rămâi la Gratuit.
 
 CONFIDENȚIALITATE ȘI SIGURANȚĂ
 
-Știrile personalizate nu ar trebui să necesite supraveghere personală.
-
-• Profilul tău și istoricul de citire sunt stocate pe telefon, nu pe serverele Mera
-• Mera nu îți cere adresa de e-mail. Te conectezi cu numărul de telefon
-• Mera nu are aceste date, deci nu le poate folosi pentru a antrena modele de IA și nu le poate vinde agenților de publicitate sau brokerilor de date
-• Mera IA rulează criptat într-un cloud privat, construit astfel încât Mera Labs să nu o poată citi
-• Verifici în aplicație atestarea hardware a cloudului privat și testele trecute
-• Protejezi aplicația cu un PIN opțional
-• Motivele scrise de IA sunt întotdeauna marcate clar
-• Asistentul se prezintă ca IA, nu ca o persoană
-• Măsurile de protecție ajută la prevenirea manipulării sau a utilizării abuzive
+• Profilul tău de știri și istoricul de citire sunt stocate pe telefonul tău, nu pe serverele Mera
+• Mera nu îți cere niciodată adresa de e-mail. Te conectezi cu telefonul
+• Deoarece Mera nu are aceste informații, nu le poate folosi pentru antrenarea modelelor AI și nu le poate vinde agenților de publicitate sau brokerilor de date
+• Protejează aplicația cu un PIN opțional
+• Motivele scrise de AI sunt întotdeauna marcate clar
 
 SUSȚINEREA JURNALISMULUI ORIGINAL
 
-Jurnalismul necesită timp și bani. Mera te ajută să-l găsești, nu să-l înlocuiască. Explică de ce o poveste poate conta, apoi te trimite la publicația originală pentru reportajul complet, context și atribuire.
-
-Susține publicațiile pe care le apreciezi vizitându-le site-urile, abonându-te sau contribuind direct. Mera respectă politicile editorilor privind reclamele, cookie-urile și paywall-urile.
+Mera te ajută să găsești jurnalismul, fără să îl înlocuiască. Citești articolul complet pe site-ul editorului, cu respectarea politicilor sale privind publicitatea, înregistrarea, cookie-urile și paywall-urile.
 
 Ești editor?
 https://mera.news/en/for-publishers

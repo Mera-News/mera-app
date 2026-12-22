@@ -1,53 +1,39 @@
-Başlamak ücretsiz. Reklam yok. Takip yok.
+Mera News ücretsiz bir haber uygulaması. Önemsediğin haberleri ve konuları takip et, ülke ülke manşetlere göz at ve doğruluk kontrolü yapanların neler yayımladığını gör. Daha da fazla zaman kazanmak için Mera AI'a yükselt: Mera haberleri senin için bulup okur.
 
-Haberler giderek bunaltıcı hale geldi.
+ÜCRETSİZ, SÜRE SINIRI YOK
 
-Ülkelerde, dillerde, yayınlarda ve resmi kaynaklarda her saat binlerce haber çıkıyor. Geleneksel akışlar seni kaydırmaya devam ettirir, ama önemli olanı bulup bulmadığını bilemezsin.
+• Tek bir olaydan daha geniş bir meseleye kadar bir haberi ya da konuyu takip et ve farklı yayıncıların yeni haberlerini tek yerde gör
+• Ülke ülke manşetlere göz at; sıralama basit hesapla yapılır: yapay zeka yok, herkes için aynı
+• 195 ülkeden yayınları 109 dilde oku ve beğendiklerini Keşfet'e ekle
+• Köklü doğruluk kontrolü kuruluşlarının bir haber hakkında daha önce yayımladıklarını gör
+• Haberlerde arama yap ve yayıncıların sayfalarını uygulama içinde çevir
+• Düzenleyici kurumlar, bakanlıklar, merkez bankaları ve belediyeler gibi birincil kaynaklara doğrudan ulaş
+• Kaydettiğin makaleleri, doğruluk kontrollerini ve okuma etkinliğini Kitaplık'ta tut
+• Uygulamayı 60 dilde kullan, metin boyutunu ayarla ve seni rahatsız edebilecek görselleri bulanıklaştır
 
-MERA NEWS'İ TANI
+MERA AI: MERA HABERLERİ SENİN İÇİN OKUR
 
-Dünyayı senin için izleyen, yapay zekayla derlenmiş şeffaf bir uygulama.
+Her saat binlerce haber çıkıyor. Mera'ya işini, evini, aileni ve ilgi alanlarını anlat; Mera dünyanın dört bir yanından haberleri bulsun, okusun ve sana her haberin seni ne kadar etkileyebileceğine göre sıralanmış bir “Sizin için” akışı sunsun.
 
-Mera'ya mesleğini, konumunu, ilgi alanlarını, şirketlerini, piyasalarını, politikaları, seyahat planlarını ya da hayatını etkileyen başka her şeyi anlat. Mera küresel haberleri okur ve haberleri senin üzerindeki olası etkilerine göre sıralar. Böylece bir akışın içinde yaşamadan bilgili kalırsın.
-
-MERA NELER YAPABİLİR
-
-• Seninle ilgisine ve hayatına olası etkisine göre seçilmiş haberleri keşfet
 • Bir haberi açmadan önce neden önemli olabileceğini ve hangi bilgilerinle eşleştiğini gör
-• Mera'nın okuyup kenara koyduğu haberleri görmek için “Mera tarafından elendi” bölümünü aç
-• Profilini, neyin önemli olduğunu kendi sözlerinle anlatarak oluştur
-• Profilindeki her bilgi ve konunun önceliğini ayarla
-• Tercih ettiğin ya da daha az görmek istediğin kaynakları seç ve görmek istemediğin konuları dışarıda bırak
-• Mera'nın daha derin sorular sormasına ve ilgi alanların değiştikçe profilini ayarlamasına izin ver
-• Kaydedilenler, doğruluk kontrolleri, geçmiş ve istatistikler Kitaplık'ta, dışa aktarılabilir
-• Yayıncılar arasında yeni haberler çıktıkça bir olayı ya da daha geniş bir konuyu takip et
-• Bir haberle ilgili daha fazla bağlam için web'de ara
-• Köklü doğrulayıcıların yayımladıklarını gör
-• 195 ülkeden yayınları 109 dilde oku ve uygulamayı 60 dilde kullan
-• “Dünya” ülke ülke, basit hesapla sıralı: yapay zekasız, herkese aynı
-• Düzenleyici kurumları, bakanlıkları, siber güvenlik ajanslarını, merkez bankalarını, belediyeleri ve diğer birincil kaynakları takip et
-• Metin boyutunu ayarla ve seni rahatsız edebilecek ya da dikkatini dağıtabilecek görselleri bulanıklaştır
-• Tam makaleleri yayıncıların web sitelerinde oku
+• Mera'nın okuyup kenara ayırdığı haberleri görmek için “Mera tarafından elendi” bölümünü aç
+• Her bilgi ve konunun önceliğini ayarla, tercih ettiğin kaynakları seç ve istemediğin konuları dışarıda bırak
+• Bir haberi anlamak, bağlam için web'de arama yapmak ya da profilini güncellemek için Mera ile sohbet et
+• Mera AI, Özel bulut'ta şifreli olarak, Mera Labs'ın okuyamayacağı şekilde çalışır ve Mera'nın her gün ne kadar okuyacağını planın belirler
+
+Mera AI'ı 30 gün ücretsiz dene, ödeme bilgisi gerekmez. Sonrasında Bireysel ya da Profesyonel planı seç veya Ücretsiz planda kal.
 
 GİZLİLİK VE GÜVENLİK
 
-Kişiselleştirilmiş haberler kişisel gözetim gerektirmemelidir.
-
 • Haber profilin ve okuma geçmişin Mera'nın sunucularında değil, telefonunda saklanır
 • Mera asla e-posta adresini istemez. Telefonunla giriş yaparsın
-• Mera bu bilgilere sahip olmadığı için bunları yapay zeka modellerini eğitmek ya da reklamcılara ve veri simsarlarına satmak için kullanamaz
-• Mera AI “Özel bulut”ta şifreli çalışır, Mera Labs senin için okuduklarını okuyamayacak şekilde tasarlandı
-• “Özel bulut”un güvenli donanım tasdikini uygulama içinde kontrol et ve hangi testlerin geçtiğini gör
+• Mera bu bilgilere sahip olmadığı için onları yapay zeka modellerini eğitmek için kullanamaz, reklamcılara ve veri simsarlarına satamaz
 • Uygulamayı isteğe bağlı bir PIN ile koru
-• Yapay zekanın yazdığı nedenler her zaman açıkça belirtilir
-• Asistan kendini bir insan değil, yapay zeka olarak tanıtır
-• Yerleşik güvenlik önlemleri manipülasyon ya da kötüye kullanımı önlemeye yardımcı olur
+• Yapay zekanın yazdığı gerekçeler her zaman açıkça belirtilir
 
 ÖZGÜN GAZETECİLİĞE DESTEK
 
-Gazetecilik zaman ve para gerektirir. Mera, gazeteciliğin yerini almak yerine onu bulmana yardımcı olur. Bir haberin neden önemli olabileceğini açıklar, ardından tam haberciliği, bağlamı ve kaynak gösterimini görmen için seni özgün yayıncıya yönlendirir.
-
-Değer verdiğin yayınları web sitelerini ziyaret ederek, reklamlarını görüntüleyerek, abone olarak, üye olarak ya da doğrudan katkıda bulunarak destekle. Mera, yayıncıların reklam, kayıt, çerez ve ödeme duvarı politikalarına saygı gösterir.
+Mera gazeteciliğin yerini almaz, onu bulmana yardımcı olur. Makalenin tamamını yayıncının kendi web sitesinde okursun; yayıncının reklam, kayıt, çerez ve ödeme duvarı politikalarına uyulur.
 
 Yayıncı mısınız?
 https://mera.news/en/for-publishers

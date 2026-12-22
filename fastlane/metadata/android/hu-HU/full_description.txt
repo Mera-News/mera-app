@@ -1,51 +1,39 @@
-Az indulás ingyenes. Nincs reklám. Nincs követés.
+A Mera News egy ingyenes híralkalmazás. Kövesd a téged érdeklő történeteket és témákat, böngészd a címeket országonként, és nézd meg, mit tettek közzé a tényellenőrzők. Válts Mera MI-re, hogy még több időt spórolj: a Mera megkeresi és elolvassa helyetted a híreket.
 
-A hírek túlterhelővé váltak.
+INGYENES, IDŐKORLÁT NÉLKÜL
 
-Óránként több ezer hír jelenik meg országokban, nyelveken, kiadványokban és hivatalos forrásokban. A hagyományos hírfolyamok addig görgetnek, amíg nem tudod, megtaláltad-e, ami számít.
+• Kövess egy történetet vagy témát, legyen az egyetlen esemény vagy tágabb ügy, és lásd egy helyen a különböző kiadók új tudósításait
+• Böngészd a címeket országonként, egyszerű számítással rangsorolva: MI nélkül, mindenki számára ugyanúgy
+• Olvass kiadványokat 195 országból 109 nyelven, és add hozzá a kedvenceidet a Felfedezés részhez
+• Nézd meg, mit tettek már közzé elismert tényellenőrző szervezetek egy történetről
+• Keress a hírek között, és fordítsd le a kiadók oldalait az alkalmazásban
+• Menj egyenesen az elsődleges forrásokhoz, például szabályozó hatóságokhoz, minisztériumokhoz, központi bankokhoz és városházákhoz
+• A mentett cikkeket, a tényellenőrzéseket és az olvasási tevékenységedet a Könyvtáradban találod
+• Használd az alkalmazást 60 nyelven, állítsd be a szövegméretet, és homályosítsd el a felkavaró képeket
 
-ISMERD MEG A MERA NEWS-T
+MERA MI: A MERA HELYETTED OLVASSA A HÍREKET
 
-Átlátható, MI-val válogatott alkalmazás, amely helyetted figyeli a világot.
+Óránként ezrével jelennek meg a hírek. Mesélj a Merának a munkádról, az otthonodról, a családodról és az érdeklődési köreidről, ő pedig híreket keres a világ minden tájáról, elolvassa őket, és összeállít neked egy „Neked” hírfolyamot aszerint rendezve, hogy az egyes történetek mennyire érinthetnek téged.
 
-Mondd el a Mera-nak a szakmádat, a tartózkodási helyedet, az érdeklődési köreidet, a cégeket, piacokat, szabályozásokat, utazási terveidet vagy bármi mást, ami érint téged. A Mera átnézi a világ híreit, és aszerint rangsorolja őket, mennyire érinthetnek téged, így tájékozott maradsz anélkül, hogy egy hírfolyamban élnél.
+• Még megnyitás előtt láthatod, miért lehet fontos egy történet, és mely tényeiddel egyezik
+• Nyisd meg a „Mera által elvetve” részt, és nézd meg, mely történeteket olvasta el és tette félre a Mera
+• Állítsd be minden tény és téma prioritását, válaszd ki a kedvelt forrásaidat, és zárd ki a nem kívánt témákat
+• Cseveghetsz a Merával, hogy megérts egy történetet, a weben háttérinformációt keress, vagy frissítsd a profilodat
+• A Mera MI titkosítva fut a Privát felhőben, úgy kialakítva, hogy a Mera Labs ne tudja elolvasni, és a csomagod határozza meg, mennyit olvas a Mera naponta
 
-MIT TUD A MERA
-
-• Relevancia és lehetséges hatás alapján válogatott hírek felfedezése
-• Megnyitás előtt láthatod, miért lehet fontos egy hír, és melyik tényed illik hozzá
-• A Mera által félretett hírek megnyitása (Discarded by Mera), vagyis azoké, amelyeket elolvasott és félretett
-• A profilod felépítése a saját szavaiddal, és bármely tény vagy téma prioritásának módosítása
-• Előnyben részesített vagy háttérbe szorított források kiválasztása, nem kívánt témák kizárása
-• A Mera mélyebb kérdéseket tehet fel, és finomhangolhatja a profilodat, ahogy változnak az érdeklődési köreid
-• Mentett cikkek, tényellenőrzések, olvasási előzmények és statisztikák megőrzése a Könyvtáramban, exportálás bármikor
-• Webes keresés a hírhez kapcsolódó háttérinformációkért
-• Elismert tényellenőrző szervezetek által a hírről közzétett anyagok megtekintése
-• Kiadványok olvasása 195 országból 109 nyelven, az alkalmazás használata 60 nyelven
-• A világ híreinek böngészése országonként, egyszerű számítással rangsorolva: MI nélkül, mindenki számára ugyanúgy
-• Kormányzati szervek, minisztériumok, kiberbiztonsági ügynökségek, jegybankok, városvezetések és más elsődleges források követése
-• A szöveg méretének beállítása, és a nyugtalanítónak vagy zavarónak talált képek elhomályosítása
-• Teljes cikkek olvasása a kiadók weboldalain
+Próbáld ki a Mera MI-t 30 napig ingyen, fizetési adatok megadása nélkül. Utána válaszd az Egyéni vagy a Profi csomagot, vagy maradj az Ingyenesnél.
 
 ADATVÉDELEM ÉS BIZTONSÁG
 
-A személyre szabott híreknek nem kell személyes megfigyelésen alapulniuk.
-
-• A híreidre vonatkozó profilod és olvasási előzményeid a telefonodon tárolódnak, nem a Mera szerverein
-• A Mera soha nem kéri az e-mail-címedet, a bejelentkezés telefonszámmal történik
-• Mivel nem rendelkezik ezekkel az adatokkal, nem használhatja MI-modellek tanítására, és nem adhatja el hirdetőknek vagy adatkereskedőknek
-• A Mera MI titkosítva fut a Private Cloud rendszerben, úgy kialakítva, hogy a Mera Labs ne olvashassa
-• Az alkalmazásban ellenőrizheted a Private Cloud biztonságos hardveres attesztációját, és megnézheted, mely tesztek voltak sikeresek
-• Az alkalmazás opcionális PIN-kóddal védhető
+• A hírprofilod és az olvasási előzményeid a telefonodon tárolódnak, nem a Mera szerverein
+• A Mera soha nem kéri az e-mail-címedet. A telefonoddal jelentkezel be
+• Mivel a Mera nem rendelkezik ezekkel az információkkal, nem használhatja őket MI-modellek tanítására, és nem adhatja el őket hirdetőknek vagy adatkereskedőknek
+• Védd az alkalmazást opcionális PIN-kóddal
 • Az MI által írt indoklások mindig egyértelműen jelölve vannak
-• Az asszisztens MI-ként azonosítja magát, nem emberként
-• Beépített védelmi intézkedések segítenek megelőzni a manipulációt és a visszaéléseket
 
 AZ EREDETI ÚJSÁGÍRÁS TÁMOGATÁSA
 
-Az újságírás időt és pénzt igényel. A Mera abban segít, hogy megtaláld, nem pedig abban, hogy helyettesítse. Elmagyarázza, miért lehet fontos egy hír, majd az eredeti kiadóhoz irányít a teljes tudósításért és a forrásokért.
-
-Az általad értékelt kiadványokat úgy támogathatod, hogy meglátogatod a weboldalukat, megnézed a hirdetéseiket, előfizetsz, tagja leszel vagy közvetlenül hozzájárulsz. A Mera tiszteletben tartja a kiadók reklám-, regisztrációs, süti- és fizetőfal-szabályait.
+A Mera abban segít, hogy megtaláld az újságírói munkákat, nem pedig helyettesíti őket. A teljes cikket a kiadó saját webhelyén olvasod el, a hirdetésekre, regisztrációra, sütikre és fizetőfalra vonatkozó szabályzatait tiszteletben tartva.
 
 Kiadó vagy?
 https://mera.news/en/for-publishers

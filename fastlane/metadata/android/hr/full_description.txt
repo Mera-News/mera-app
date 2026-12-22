@@ -1,53 +1,39 @@
-Besplatno za početak. Bez oglasa. Bez praćenja.
+Mera News je besplatna aplikacija za vijesti. Prati priče i teme koje te zanimaju, pregledavaj naslove zemlju po zemlju i vidi što su objavili provjeravatelji činjenica. Prijeđi na Mera AI i uštedi još više vremena: Mera pronalazi i čita vijesti za tebe.
 
-Vijesti su postale preopterećujuće.
+BESPLATNO, BEZ VREMENSKOG OGRANIČENJA
 
-Svaki sat se pojave tisuće priča iz različitih zemalja, jezika, medija i službenih izvora. Klasični feedovi vas drže u listanju, a da ne znate jeste li pronašli ono što je zaista važno.
+• Prati priču ili temu, od pojedinačnog događaja do šireg pitanja, i vidi nova izvješća različitih izdavača na jednom mjestu
+• Pregledavaj naslove zemlju po zemlju, rangirane običnom matematikom: bez AI-ja i jednako za sve
+• Čitaj publikacije iz 195 zemalja na 109 jezika i dodaj one koje ti se sviđaju u Istraži
+• Vidi što su priznate organizacije za provjeru činjenica već objavile o nekoj priči
+• Pretražuj vijesti i prevodi stranice izdavača u aplikaciji
+• Idi izravno na primarne izvore kao što su regulatori, ministarstva, središnje banke i gradske uprave
+• Čuvaj spremljene članke, provjere činjenica i svoju aktivnost čitanja u Knjižnici
+• Koristi aplikaciju na 60 jezika, prilagodi veličinu teksta i zamagli slike koje bi te mogle uznemiriti
 
-UPOZNAJTE MERA NEWS
+MERA AI: MERA ČITA VIJESTI ZA TEBE
 
-Aplikacija s umjetnom inteligencijom koja odabire vijesti i transparentno prati svijet umjesto vas.
+Svakog sata pojavljuju se tisuće priča. Reci Meri nešto o svom poslu, domu, obitelji i interesima, a ona pronalazi vijesti iz cijelog svijeta, čita ih i daje ti feed Za tebe, poredan prema tome koliko bi svaka priča mogla utjecati na tebe.
 
-Recite Mera za svoje zanimanje, lokaciju, interese, tvrtke, tržišta, politike, putne planove ili bilo što drugo što utječe na vaš život. Mera čita globalne vijesti i poreda priče prema mogućem utjecaju na vas, pa ostajete informirani, a da ne živite u feedu.
+• Vidi zašto priča može biti važna i s kojim se tvojim podacima podudara, prije nego što je otvoriš
+• Otvori Odbacila Mera i vidi priče koje je Mera pročitala i stavila na stranu
+• Postavi prioritet svake činjenice i teme, odaberi izvore koje preferiraš i isključi teme koje ne želiš
+• Razgovaraj s Merom kako bi razumio priču, pretražio web za kontekst ili ažurirao svoj profil
+• Mera AI radi šifrirano u Privatnom oblaku, izgrađenom tako da ga Mera Labs ne može čitati, a tvoj plan određuje koliko Mera čita svaki dan
 
-ŠTO MERA MOŽE
-
-• Otkrijte priče odabrane prema relevantnosti i mogućem utjecaju na vaš život
-• Pogledajte zašto priča može biti važna i koje se vaše činjenice podudaraju s njom, prije nego je otvorite
-• Otvorite Odbačeno od strane Mera i pogledajte priče koje je Mera pročitala i odbacila
-• Izgradite svoj profil tako što Meri kažete što vam je važno vlastitim riječima
-• Prilagodite prioritet svake činjenice i teme u svom profilu
-• Odaberite preferirane ili nisko rangirane izvore i isključite teme koje ne želite vidjeti
-• Neka Mera postavi dublja pitanja i prilagodi vaš profil kako se vaši interesi mijenjaju
-• Spremajte članke, provjere činjenica, povijest čitanja i statistiku čitanja u svoju Knjižnicu i izvezite ih kad god želite
-• Pratite događaj ili širu temu dok se novi izvještaji pojavljuju kod različitih izdavača
-• Pretražite web za više konteksta o priči
-• Pogledajte što su etablirane organizacije za provjeru činjenica već objavile o priči
-• Čitajte publikacije iz 195 zemalja na 109 jezika i koristite aplikaciju na 60 jezika
-• Pregledavajte naslove Svijeta zemlju po zemlju, poredane jednostavnim izračunom: bez umjetne inteligencije i jednako za sve
-• Pratite regulatore, ministarstva, agencije za kibernetičku sigurnost, središnje banke, gradske uprave i druge primarne izvore
-• Prilagodite veličinu teksta i zamutite slike koje biste mogli smatrati uznemirujućima ili ometajućima
-• Čitajte cijele članke na web stranicama izdavača
+Isprobaj Mera AI besplatno 30 dana, bez podataka o plaćanju. Nakon toga odaberi Individualni ili Profesionalni ili ostani na planu Besplatni.
 
 PRIVATNOST I SIGURNOST
 
-Personalizirane vijesti ne bi trebale zahtijevati osobni nadzor.
-
-• Vaš profil vijesti i povijest čitanja pohranjeni su na vašem telefonu, a ne na Merinim poslužiteljima
-• Mera nikad ne traži vašu e-adresu. Prijavljujete se telefonskim brojem
-• Budući da Mera nema te podatke, ne može ih koristiti za treniranje modela umjetne inteligencije niti ih prodavati oglašivačima i posrednicima podataka
-• Mera umjetna inteligencija radi šifrirano u Private cloudu, izrađenom tako da Mera Labs ne može čitati podatke
-• Provjerite atestaciju sigurnog hardvera privatnog oblaka u aplikaciji i pogledajte koji su testovi prošli
-• Zaštitite aplikaciju opcionalnim PIN-om
-• Razlozi koje je napisala umjetna inteligencija uvijek su jasno označeni
-• Asistent se predstavlja kao umjetna inteligencija, a ne kao osoba
-• Ugrađene zaštite pomažu spriječiti manipulaciju ili zlouporabu
+• Tvoj profil vijesti i povijest čitanja pohranjeni su na tvom telefonu, a ne na Merinim poslužiteljima
+• Mera nikad ne traži tvoju e-poštu. Prijavljuješ se telefonom
+• Budući da Mera nema te podatke, ne može ih koristiti za treniranje AI modela niti ih prodavati oglašivačima i posrednicima podataka
+• Zaštiti aplikaciju opcionalnim PIN-om
+• Razlozi koje piše AI uvijek su jasno označeni
 
 PODRŠKA ORIGINALNOM NOVINARSTVU
 
-Novinarstvo traži vrijeme i novac. Mera vam pomaže da ga pronađete, a ne da ga zamijeni. Objašnjava zašto priča može biti važna, zatim vas šalje izdavaču izvornika za cjelokupno izvještavanje, kontekst i navođenje autora.
-
-Podržite medije koje cijenite posjetom njihovim web stranicama, gledanjem njihovih oglasa, pretplatom, učlanjenjem ili izravnim doprinosom. Mera poštuje politike izdavača o oglasima, registraciji, kolačićima i plaćenim zidovima.
+Mera ti pomaže pronaći novinarstvo, a ne zamijeniti ga. Cijeli članak čitaš na izdavačevoj web stranici, uz poštivanje njegovih pravila o oglašavanju, registraciji, kolačićima i plaćenom pristupu.
 
 Ste li izdavač?
 https://mera.news/en/for-publishers

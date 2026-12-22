@@ -1,53 +1,39 @@
-Gratis om te starten. Geen advertenties. Geen tracking.
+Mera News is een gratis nieuwsapp. Volg de verhalen en onderwerpen die je belangrijk vindt, bekijk koppen land voor land en zie wat factcheckers hebben gepubliceerd. Upgrade naar Mera AI om nog meer tijd te besparen: Mera vindt en leest het nieuws voor je.
 
-Het nieuws is overweldigend geworden.
+GRATIS, ZONDER TIJDSLIMIET
 
-Elk uur verschijnen duizenden verhalen uit landen, talen, publicaties en officiële bronnen. Traditionele feeds laten je scrollen zonder te weten of je vindt wat echt telt.
+• Volg een verhaal of onderwerp, van één gebeurtenis tot een bredere kwestie, en zie nieuwe berichtgeving van verschillende uitgevers op één plek
+• Bekijk koppen per land, gerangschikt met simpele wiskunde: zonder AI en voor iedereen gelijk
+• Lees publicaties uit 195 landen in 109 talen, en voeg de publicaties die je goed vindt toe aan Verkennen
+• Zie wat gevestigde factcheckorganisaties al over een verhaal hebben gepubliceerd
+• Doorzoek het nieuws en vertaal pagina's van uitgevers in de app
+• Ga rechtstreeks naar primaire bronnen zoals toezichthouders, ministeries, centrale banken en gemeentehuizen
+• Bewaar opgeslagen artikelen, feitchecks en je leesactiviteit in je Bibliotheek
+• Gebruik de app in 60 talen, pas de tekstgrootte aan en vervaag afbeeldingen die je schokkend kunt vinden
 
-KENNISMAKEN MET MERA NEWS
+MERA AI: MERA LEEST HET NIEUWS VOOR JE
 
-Een transparante, door AI samengestelde app die de wereld voor je in de gaten houdt.
+Elk uur verschijnen duizenden verhalen. Vertel Mera over je werk, thuis, familie en interesses, en het vindt nieuws van over de hele wereld, leest het en geeft je een Voor jou-feed, gesorteerd op hoeveel invloed elk verhaal op je kan hebben.
 
-Vertel Mera over je werk, locatie, interesses, bedrijven, markten, beleid, reisplannen of al het andere dat je leven raakt. Mera leest wereldwijd nieuws en rangschikt verhalen op hun mogelijke impact op jou, zodat je op de hoogte blijft zonder in een feed te verdwalen.
-
-WAT MERA KAN DOEN
-
-• Ontdek verhalen die zijn gekozen op hun relevantie en mogelijke impact op je leven
 • Zie waarom een verhaal belangrijk kan zijn en bij welke van jouw feiten het past, nog voordat je het opent
 • Open Afgewezen door Mera om de verhalen te zien die Mera las en opzijlegde
-• Bouw je profiel op door in je eigen woorden te vertellen wat voor jou telt
-• Pas de prioriteit aan van elk feit en elk onderwerp in je profiel
-• Kies voorkeursbronnen of bronnen met een lagere prioriteit, en sluit onderwerpen uit die je niet wilt zien
-• Laat Mera diepere vragen stellen en je profiel bijstellen als je interesses veranderen
-• Opgeslagen artikelen, feitchecks, leesgeschiedenis en statistieken in je Bibliotheek, te exporteren
-• Volg een gebeurtenis of breder onderwerp terwijl uitgevers nieuwe berichtgeving publiceren
-• Zoek op het web naar meer context bij een verhaal
-• Zie wat gevestigde feitcheckers al over een verhaal publiceerden
-• Lees publicaties uit 195 landen in 109 talen, en gebruik de app in 60 talen
-• Koppen in Wereld per land, gerangschikt met simpele wiskunde: zonder AI, voor iedereen gelijk
-• Volg toezichthouders, ministeries, cyberveiligheidsinstanties, centrale banken, gemeenten en andere primaire bronnen
-• Pas de tekstgrootte aan en vervaag afbeeldingen die je verontrustend of afleidend vindt
-• Lees volledige artikelen op de websites van uitgevers
+• Stel de prioriteit van elk feit en onderwerp in, kies de bronnen die je voorkeur hebben en sluit onderwerpen uit die je niet wilt zien
+• Chat met Mera om een verhaal te begrijpen, op het web naar context te zoeken of je profiel bij te werken
+• Mera AI draait versleuteld in Privécloud, zo gebouwd dat Mera Labs niet kan meelezen, en je plan bepaalt hoeveel Mera per dag leest
+
+Probeer Mera AI 30 dagen gratis, zonder betaalgegevens. Kies daarna Individueel of Professioneel, of blijf bij Gratis.
 
 PRIVACY EN VEILIGHEID
 
-Gepersonaliseerd nieuws hoeft geen bewaking te vereisen.
-
-• Je nieuwsprofiel en je leesgeschiedenis worden opgeslagen op je telefoon, niet op de servers van Mera
+• Je nieuwsprofiel en leesgeschiedenis staan opgeslagen op je telefoon, niet op de servers van Mera
 • Mera vraagt nooit om je e-mailadres. Je logt in met je telefoon
 • Omdat Mera deze gegevens niet heeft, kan het ze niet gebruiken om AI-modellen te trainen of verkopen aan adverteerders en datahandelaars
-• Mera AI draait versleuteld in Privécloud, zo ingericht dat Mera Labs niet kan lezen wat het voor je leest
-• Controleer in de app de attestatie van de beveiligde hardware van Privécloud en zie welke tests slaagden
 • Beveilig de app met een optionele pincode
 • Redenen die door AI zijn geschreven, zijn altijd duidelijk gemarkeerd
-• De assistent maakt duidelijk dat het AI is en geen mens
-• Ingebouwde waarborgen helpen manipulatie of misbruik voorkomen
 
-JOURNALISTIEK STEUNEN
+STEUN VOOR ORIGINELE JOURNALISTIEK
 
-Journalistiek kost tijd en geld. Mera helpt je journalistiek te vinden en vervangt die niet. De app legt uit waarom een verhaal belangrijk kan zijn en stuurt je door naar de oorspronkelijke uitgever voor het volledige verhaal met context en bronvermelding.
-
-Steun de publicaties die je waardeert door hun site te bezoeken, advertenties te bekijken, een abonnement te nemen, lid te worden of direct bij te dragen. Mera respecteert het advertentie-, registratie-, cookie- en paywallbeleid van uitgevers.
+Mera helpt je journalistiek te vinden en vervangt die niet. Je leest het volledige artikel op de website van de uitgever zelf, waarbij het advertentie-, registratie-, cookie- en paywallbeleid wordt gerespecteerd.
 
 Ben je uitgever?
 https://mera.news/en/for-publishers

@@ -1,53 +1,39 @@
-Gratuit pour commencer. Sans publicité. Sans suivi.
+Mera News est une application d'actualités gratuite. Suivez les actualités et les sujets qui vous tiennent à cœur, parcourez les titres pays par pays et voyez ce que les fact-checkers ont publié. Passez à Mera AI pour gagner encore plus de temps : Mera trouve et lit l'actualité pour vous.
 
-L'actualité est devenue trop envahissante.
+GRATUIT, SANS LIMITE DE DURÉE
 
-Des milliers d'articles paraissent chaque heure, dans tous les pays et langues. Les fils classiques vous font défiler sans savoir si l'essentiel est là.
+• Suivez une actualité ou un sujet, d'un événement précis à une question plus large, et retrouvez au même endroit les nouveaux articles de différents éditeurs
+• Parcourez les titres pays par pays, classés par simple calcul : sans IA, et identiques pour tous
+• Lisez des publications de 195 pays en 109 langues, et ajoutez à Explorer celles qui vous plaisent
+• Voyez ce que des organismes de fact-checking reconnus ont déjà publié sur une actualité
+• Faites des recherches dans l'actualité et traduisez les pages des éditeurs dans l'application
+• Accédez directement aux sources primaires : régulateurs, ministères, banques centrales, mairies et autres
+• Conservez vos articles enregistrés, les fact-checks et votre activité de lecture dans votre Bibliothèque
+• Utilisez l'application en 60 langues, réglez la taille du texte et floutez les images qui pourraient vous choquer
 
-DÉCOUVREZ MERA NEWS
+MERA AI : MERA LIT L'ACTUALITÉ POUR VOUS
 
-Une application transparente, guidée par l'IA, qui surveille le monde pour vous.
+Des milliers d'articles paraissent chaque heure. Parlez à Mera de votre travail, de votre foyer, de votre famille et de vos centres d'intérêt : il trouve des actualités du monde entier, les lit et vous propose un fil Pour vous, trié selon l'impact potentiel de chaque article sur vous.
 
-Parlez à Mera de votre métier, de votre ville, de vos centres d'intérêt, entreprises, marchés, politiques publiques, voyages ou de tout ce qui vous touche. Mera lit l'actualité mondiale et la classe selon son impact potentiel sur vous, sans vous enfermer dans un fil.
+• Voyez pourquoi un article peut compter et à quelles informations vous concernant il correspond, avant de l'ouvrir
+• Ouvrez Écarté par Mera pour voir les articles que Mera a lus et mis de côté
+• Définissez la priorité de chaque information et sujet, choisissez vos sources préférées et excluez les sujets dont vous ne voulez pas
+• Discutez avec Mera pour comprendre un article, chercher du contexte sur le web ou mettre à jour votre profil
+• Mera AI fonctionne de manière chiffrée dans le Cloud privé, conçu pour que Mera Labs ne puisse rien lire, et votre forfait détermine la quantité que Mera lit chaque jour
 
-CE QUE MERA PEUT FAIRE
-
-• Découvrir des articles choisis pour leur pertinence et leur impact potentiel sur vous
-• Voir pourquoi un article peut compter et à quels faits de votre profil il correspond, avant de l'ouvrir
-• Ouvrir Écarté par Mera pour voir les articles que Mera a lus et mis de côté
-• Construire votre profil en parlant à Mera avec vos mots
-• Ajuster la priorité de chaque fait et sujet de votre profil
-• Choisir les sources à privilégier ou à reléguer, et exclure les sujets indésirables
-• Laisser Mera poser des questions approfondies et ajuster votre profil selon vos intérêts
-• Enregistrés, vérifications de faits, historique et statistiques en Bibliothèque, exportables
-• Suivre un événement ou un sujet plus large au fil des publications
-• Chercher sur le web plus de contexte sur un article
-• Voir ce que des vérificateurs reconnus ont déjà publié
-• Lire des médias de 195 pays en 109 langues, et utiliser l'app en 60 langues
-• Monde pays par pays, par simple calcul : sans IA, pareil pour tous
-• Suivre les régulateurs, ministères, agences de cybersécurité, banques centrales, mairies et autres sources primaires
-• Régler la taille du texte et flouter les images qui peuvent vous choquer ou distraire
-• Lire les articles complets sur les sites des éditeurs
+Essayez Mera AI gratuitement pendant 30 jours, sans fournir de moyen de paiement. Ensuite, choisissez Individuel ou Professionnel, ou restez sur Gratuit.
 
 CONFIDENTIALITÉ ET SÉCURITÉ
 
-Une actualité personnalisée ne devrait pas exiger de surveillance personnelle.
-
 • Votre profil d'actualités et votre historique de lecture sont stockés sur votre téléphone, pas sur les serveurs de Mera
-• Mera ne demande jamais votre e-mail. Vous vous connectez avec votre téléphone
-• Ne détenant pas ces informations, Mera ne peut ni s'en servir pour entraîner des modèles d'IA, ni les vendre aux annonceurs ou à des courtiers en données
-• Mera AI fonctionne de façon chiffrée dans le Cloud privé, conçu pour que Mera Labs ne puisse pas voir ce qu'il lit pour vous
-• Vérifiez l'attestation matérielle sécurisée du Cloud privé dans l'app et voyez les tests réussis
+• Mera ne demande jamais votre adresse e-mail. Vous vous connectez avec votre téléphone
+• Comme Mera ne détient pas ces informations, il ne peut ni les utiliser pour entraîner des modèles d'IA ni les vendre à des annonceurs ou à des courtiers en données
 • Protégez l'application avec un code PIN facultatif
 • Les raisons rédigées par l'IA sont toujours clairement signalées
-• L'assistant indique qu'il est une IA, pas une personne
-• Des garde-fous intégrés aident à prévenir la manipulation et les usages abusifs
 
 SOUTENIR LE JOURNALISME ORIGINAL
 
-Le journalisme demande du temps et des moyens. Mera vous aide à le trouver sans le remplacer. Il explique pourquoi un article peut compter, puis vous renvoie à l'éditeur pour le reportage complet, le contexte et la source.
-
-Soutenez les médias que vous aimez en visitant leurs sites, en consultant leurs publicités, en vous abonnant, en devenant membre ou en contribuant directement. Mera respecte leurs règles de publicité, d'inscription, de cookies et d'accès payant.
+Mera vous aide à trouver le journalisme, sans le remplacer. Vous lisez l'article complet sur le site de l'éditeur, dans le respect de ses règles en matière de publicité, d'inscription, de cookies et d'accès payant.
 
 Vous êtes éditeur ?
 https://mera.news/fr/for-publishers

@@ -1,53 +1,39 @@
-Nemokama pradėti. Jokių skelbimų. Jokio sekimo.
+Mera News yra nemokama naujienų programėlė. Sek tau rūpimas istorijas ir temas, naršyk antraštes šalis po šalies ir matyk, ką paskelbė faktų tikrintojai. Pereik prie Mera DI ir sutaupyk dar daugiau laiko: Mera suranda ir perskaito naujienas už tave.
 
-Naujienų tapo per daug.
+NEMOKAMA, BE LAIKO APRIBOJIMO
 
-Kas valandą visose šalyse, kalbomis, leidiniuose ir oficialiuose šaltiniuose atsiranda tūkstančiai naujienų. Įprasti srautai verčia slinkti, nežinant, ar radai tai, kas svarbu.
+• Sek istoriją ar temą, nuo vieno įvykio iki platesnės problemos, ir vienoje vietoje matyk naujus įvairių leidėjų pranešimus
+• Naršyk antraštes šalis po šalies, surikiuotas paprasta matematika: be DI ir vienodai visiems
+• Skaityk leidinius iš 195 šalių 109 kalbomis ir pridėk patinkančius į skiltį „Naršyti“
+• Pamatyk, ką apie naujieną jau paskelbė pripažintos faktų tikrinimo organizacijos
+• Ieškok naujienų ir versk leidėjų puslapius programėlėje
+• Eik tiesiai į pirminius šaltinius, pavyzdžiui, reguliuotojus, ministerijas, centrinius bankus ir savivaldybes
+• Laikyk išsaugotus straipsnius, faktų patikras ir savo skaitymo veiklą skiltyje „Biblioteka“
+• Naudok programėlę 60 kalbų, keisk teksto dydį ir suliek vaizdus, kurie gali tave trikdyti
 
-SUSIPAŽINK SU MERA NEWS
+MERA DI: MERA SKAITO NAUJIENAS UŽ TAVE
 
-Skaidi programėlė, kurią atrenka DI ir kuri stebi pasaulį tavo vietoje.
+Kas valandą pasirodo tūkstančiai naujienų. Papasakok Mera apie savo darbą, namus, šeimą ir pomėgius, o ji suras naujienas iš viso pasaulio, jas perskaitys ir pateiks tau srautą „Jums“, surikiuotą pagal tai, kiek kiekviena naujiena gali tave paveikti.
 
-Papasakok Mera apie savo profesiją, vietą, pomėgius, įmones, rinkas, politiką, kelionių planus ar bet ką kitą, kas veikia tavo gyvenimą. Mera skaito pasaulio naujienas ir jas rikiuoja pagal galimą poveikį tau, todėl būsi informuotas, nesigilindamas į srautą.
+• Prieš atidarydamas naujieną, pamatyk, kodėl ji gali būti svarbi ir kuriuos tavo faktus ji atitinka
+• Atidaryk „Mera atmetė“ ir pamatyk naujienas, kurias Mera perskaitė ir atidėjo į šalį
+• Nustatyk kiekvieno fakto ir temos prioritetą, pasirink norimus šaltinius ir pašalink nepageidaujamas temas
+• Kalbėkis su Mera, kad suprastum naujieną, rastum konteksto žiniatinklyje ar atnaujintum profilį
+• Mera DI veikia šifruotai aplinkoje „Privatus debesis“, sukurtoje taip, kad Mera Labs negalėtų to skaityti, o tavo planas nustato, kiek Mera perskaito kasdien
 
-KĄ GALI MERA
-
-• Atrask naujienas, parinktas pagal jų aktualumą ir galimą poveikį tavo gyvenimui
-• Prieš atidarydamas straipsnį, sužinok, kodėl naujiena gali būti svarbi ir kurie tavo faktai su ja sutampa
-• Atidaryk „Mera atmesta“, kad pamatytum naujienas, kurias Mera perskaitė ir atidėjo į šalį
-• Kurk savo profilį papasakodamas Mera savais žodžiais, kas tau svarbu
-• Koreguok kiekvieno fakto ir temos prioritetą savo profilyje
-• Pasirink mėgstamus ar žemesnio prioriteto šaltinius ir pašalink temas, kurių nenori matyti
-• Leisk Mera užduoti gilesnių klausimų ir koreguoti profilį, kai keičiasi tavo interesai
-• Saugok išsaugotus straipsnius, faktų patikrinimus, skaitymo istoriją ir statistiką savo bibliotekoje ir eksportuok ją bet kada
-• Sek įvykį ar platesnę problemą, kai leidėjai skelbia naujus pranešimus
-• Ieškok žiniatinklyje papildomo konteksto apie naujieną
-• Pamatyk, ką apie naujieną jau paskelbė patikimos faktų tikrinimo organizacijos
-• Skaityk leidinius iš 195 šalių 109 kalbomis ir naudok programėlę 60 kalbų
-• Naršyk pasaulio antraštes šalis po šalies, rikiuojamas paprasta matematika: be DI ir vienodai visiems
-• Sek reguliuotojus, ministerijas, kibernetinio saugumo agentūras, centrinius bankus, miesto savivaldas ir kitus pirminius šaltinius
-• Keisk teksto dydį ir užtemdyk vaizdus, kurie gali erzinti ar blaškyti
-• Skaityk visus straipsnius leidėjų svetainėse
+Išbandyk Mera DI 30 dienų nemokamai, nepateikdamas mokėjimo duomenų. Po to pasirink planą „Individualus“ ar „Profesionalus“ arba lik su planu „Nemokamas“.
 
 PRIVATUMAS IR SAUGA
 
-Pritaikytos naujienos neturėtų reikalauti asmeninės stebėsenos.
-
 • Tavo naujienų profilis ir skaitymo istorija saugomi tavo telefone, o ne Mera serveriuose
 • Mera niekada neprašo tavo el. pašto. Prisijungi telefonu
-• Kadangi Mera tokios informacijos neturi, ji negali jos naudoti DI modeliams mokyti ar parduoti reklamuotojams ir duomenų tarpininkams
-• Mera DI veikia šifruotai Private cloud, sukurtame taip, kad Mera Labs negalėtų jo skaityti
-• Programėlėje patikrink privataus debesies saugios aparatinės įrangos patvirtinimą ir pamatyk, kurie testai pavyko
-• Apsaugok programėlę nebūtinu PIN kodu
+• Kadangi Mera šios informacijos neturi, ji negali jos naudoti DI modeliams mokyti ar parduoti reklamuotojams ir duomenų tarpininkams
+• Apsaugok programėlę pasirenkamu PIN kodu
 • DI parašytos priežastys visada aiškiai pažymėtos
-• Asistentas prisistato kaip DI, o ne kaip žmogus
-• Įmontuotos apsaugos padeda išvengti manipuliacijos ar piktnaudžiavimo
 
-PALAIKYK ORIGINALIĄ ŽURNALISTIKĄ
+PARAMA ORIGINALIAI ŽURNALISTIKAI
 
-Žurnalistika reikalauja laiko ir lėšų. Mera padeda ją rasti, o ne pakeisti. Ji paaiškina, kodėl naujiena gali būti svarbi, ir nukreipia tave pas originalų leidėją, kad galėtum perskaityti visą pranešimą, kontekstą ir šaltinius.
-
-Palaikyk leidinius, kurie tau svarbūs, apsilankydamas jų svetainėse, žiūrėdamas jų reklamas, prenumeruodamas, tapdamas nariu ar tiesiogiai remdamas. Mera gerbia leidėjų skelbimų, registracijos, slapukų ir mokamo turinio taisykles.
+Mera padeda rasti žurnalistiką, o ne ją pakeisti. Visą straipsnį skaitai paties leidėjo svetainėje, kurioje paisoma jo reklamos, registracijos, slapukų ir mokamo turinio taisyklių.
 
 Ar esi leidėjas?
 https://mera.news/en/for-publishers
