@@ -45,6 +45,7 @@ const ALLOWED = [
   'ExpoUpdatesListener',
   'PrimitiveTagIntegration',
   'TurboModuleContext',
+  // After DeviceContext, whose contexts it drops: it must stay one of the app's own integrations.
   'AnonymisePrefilledFeedback',
   'Feedback',
 ];

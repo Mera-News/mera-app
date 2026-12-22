@@ -265,9 +265,9 @@ export async function syncRevenueCatAttributes(
     // down) is retried on the next foreground rather than being remembered as
     // delivered forever.
     lastAttributesSignature = null;
-    // A store outage (Play's SERVICE_UNAVAILABLE) or a network blip is retried
-    // by the next tick, so it is not an error worth an issue.
-    if (TRANSIENT_SYNC_ERROR_CODES.has(String((e as { code?: unknown })?.code))) {
+    // Retried by the next tick, so not worth an issue. CONFIGURATION_ERROR ("23") is
+    // about the offerings this call also refreshes, and getOfferingSafe reports that.
+    if (isTransientStoreError(e) || String((e as { code?: unknown })?.code) === '23') {
       logger.warn('[revenuecat] attribute sync failed, retrying next tick', describeError(e));
       return;
     }
@@ -280,7 +280,12 @@ export async function syncRevenueCatAttributes(
 
 // PURCHASES_ERROR_CODE.STORE_PROBLEM_ERROR and NETWORK_ERROR, by value: the
 // shared Jest mock of react-native-purchases does not carry the enum.
-const TRANSIENT_SYNC_ERROR_CODES = new Set(['2', '10']);
+const TRANSIENT_STORE_ERROR_CODES = new Set(['2', '10']);
+
+/** A store outage (Play's SERVICE_UNAVAILABLE) or a network blip: the next read fixes it. */
+function isTransientStoreError(e: unknown): boolean {
+  return TRANSIENT_STORE_ERROR_CODES.has(String((e as { code?: unknown })?.code));
+}
 
 /**
  * Identify the RevenueCat customer as our better-auth user so the webhook's
@@ -545,6 +550,10 @@ export async function getCustomerInfoSafe(): Promise<CustomerInfo | null> {
   try {
     return await Purchases.getCustomerInfo();
   } catch (e) {
+    if (isTransientStoreError(e)) {
+      logger.warn('[revenuecat] customer info unavailable', describeError(e));
+      return null;
+    }
     logger.captureException(e, {
       tags: { module: 'revenuecat', method: 'getCustomerInfo' },
       extra: describeError(e),

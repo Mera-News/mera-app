@@ -91,6 +91,14 @@ function fetchedSomethingNew(result: Updates.UpdateFetchResult): result is Updat
   return result.isNew === true;
 }
 
+/**
+ * expo-updates' wording for "the update server gave no answer" on a check, and for a server fault.
+ * iOS follows "Unknown error:" with the system's text in the phone's language, so the prefix is
+ * what tells it. Only on a check: the same prefix on a download can be a full disk.
+ */
+const UPDATE_SERVER_TROUBLE =
+  /^Failed to (check for update: Unknown error: |(check for|download new) update: HTTP response error 5\d\d\b)/;
+
 /** Check, download, tell. Never reloads. */
 async function checkAndFetch(): Promise<void> {
   try {
@@ -114,7 +122,7 @@ async function checkAndFetch(): Promise<void> {
   } catch (error) {
     // Best-effort: a lost connection is expected on mobile and recovers on the
     // next return. Only genuinely unexpected failures are reported.
-    if (isTransientNetworkError(error)) return;
+    if (isTransientNetworkError(error) || UPDATE_SERVER_TROUBLE.test((error as Error)?.message ?? '')) return;
     logger.captureException(error as Error, {
       tags: { component: 'OTASilentUpdater', method: 'checkForUpdate' },
     });

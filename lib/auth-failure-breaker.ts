@@ -182,6 +182,17 @@ function getNeedsReauth(): boolean {
   }
 }
 
+/** Whether this phone knows whose it is; true when the store isn't available, so the event reports. */
+function isUserKnown(): boolean {
+  try {
+    const { useUserStore } =
+      require('@/lib/stores/user-store') as typeof import('@/lib/stores/user-store');
+    return useUserStore.getState().userId !== null;
+  } catch {
+    return true;
+  }
+}
+
 /**
  * What `authLink` would put on the wire right now. An empty string means it
  * would send NO Cookie header - which better-auth's expo client returns both
@@ -339,10 +350,17 @@ export function recordAuthFailure(): void {
         return;
       }
 
+      // Nothing stored and no user on this phone: nobody was signed in, so no session died.
+      const nobody = lastRecheckDetail.deadReason === 'no-session'
+        && lastRecheckDetail.recheckBasis === 'absent' && !isUserKnown();
+      if (nobody) {
+        logger.addBreadcrumb('Auth breaker tripped with nobody signed in', 'auth-breaker', undefined, 'warning');
+      }
+
       // Report the TRANSITION into the dead state, not every rediscovery of
       // it. Pausing stays unconditional below: it is idempotent, and skipping
       // it would leave a known-dead session polling.
-      if (!alreadyDead) {
+      if (!alreadyDead && !nobody) {
       logger.captureMessage('Auth circuit breaker tripped', {
         level: 'warning',
         tags: { source: 'auth-breaker', type: 'auth' },

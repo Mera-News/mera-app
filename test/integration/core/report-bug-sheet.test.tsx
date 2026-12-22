@@ -155,15 +155,18 @@ it('Sentry off: nothing opens and nothing renders', () => {
 });
 
 describe('the feedback event processor', () => {
-    type Ev = { type?: string; user?: unknown; breadcrumbs?: unknown; tags?: unknown };
+    type Ev = { type?: string; user?: unknown; breadcrumbs?: unknown; tags?: unknown; contexts?: unknown; extra?: unknown };
     const processor = () => processEvent as unknown as (e: Ev) => Ev;
-    const report = (): Ev => ({ type: 'feedback', user: { id: 'u' }, breadcrumbs: [{}], tags: { a: '1' } });
+    const report = (): Ev => ({
+        type: 'feedback', user: { id: 'u' }, breadcrumbs: [{}], tags: { a: '1' }, extra: { a: 1 },
+        contexts: { feedback: { message: 'm' }, mera_app_state: { subscription_tier: 'pro' }, device: { model: 'x' }, os: {} },
+    });
 
-    it('strips user, breadcrumbs and tags from a prefilled report, once', () => {
+    it('leaves only the message in a prefilled report, once', () => {
         feedback.showFeedback({ prefill: 'hello' });
         const first = processor()(report());
-        expect(first).toEqual({ type: 'feedback' });
-        expect(processor()(report()).user).toEqual({ id: 'u' });
+        expect(first).toEqual({ type: 'feedback', contexts: { feedback: { message: 'm' } } });
+        expect(processor()(report())).toEqual(report());
     });
 
     it('keeps an ordinary report whole (support id rides the user)', () => {

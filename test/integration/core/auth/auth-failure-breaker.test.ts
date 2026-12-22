@@ -688,9 +688,27 @@ describe('the event says WHICH cause it was', () => {
   it('reports absent when the keychain holds nothing', async () => {
     // Signed out for real: no cookie was ever stored.
     await secureStore.deleteItemAsync(COOKIE_KEY);
+    useUserStore.setState({ userId: 'user-1' });
     await tripWith('dead');
 
     expect(trippedExtra().recheckBasis).toBe('absent');
+  });
+
+  it('does not report a phone with no cookie and no user: nobody was signed in', async () => {
+    await secureStore.deleteItemAsync(COOKIE_KEY);
+    useUserStore.setState({ userId: null });
+    await tripWith('dead');
+
+    expect(trippedEvents()).toHaveLength(0);
+    expect(feedSyncPaused()).toBe(true);
+    expect(needsReauth()).toBe(true);
+  });
+
+  it('still reports a rejected session when the user is not known yet', async () => {
+    useUserStore.setState({ userId: null });
+    await tripWith('401');
+
+    expect(trippedEvents()).toHaveLength(1);
   });
 
   it('an unreadable keychain is no-credential, NOT dead', async () => {
@@ -756,6 +774,7 @@ describe('the event says WHICH cause it was', () => {
     it('a jar with a torn chunk reads as nothing stored, as the sync read does', async () => {
       await chunkStoredCookie();
       await secureStore.deleteItemAsync(`${COOKIE_KEY}.1`);
+      useUserStore.setState({ userId: 'user-1' });
       await tripWith('dead');
 
       expect(trippedExtra().recheckBasis).toBe('absent');

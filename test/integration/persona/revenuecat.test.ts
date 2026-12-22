@@ -226,6 +226,21 @@ describe('revenuecat', () => {
       Purchases.getCustomerInfo.mockRejectedValueOnce(new Error('net'));
       expect(await rc.getCustomerInfoSafe()).toBeNull();
     });
+
+    it.each([['store problem', '2', 0], ['network', '10', 0], ['configuration', '23', 1]])(
+      'a %s error reads as null and is reported only when a retry cannot fix it',
+      async (_label, code, reports) => {
+        const { rc, Purchases } = load();
+        const logger = require('@/lib/logger').default;
+        const capture = jest.spyOn(logger, 'captureException').mockReturnValue('');
+        rc.configureRevenueCat();
+        Purchases.getCustomerInfo.mockRejectedValueOnce(
+          Object.assign(new Error('A network error has occurred. The request timed out.'), { code }),
+        );
+        expect(await rc.getCustomerInfoSafe()).toBeNull();
+        expect(capture).toHaveBeenCalledTimes(reports);
+      },
+    );
   });
 
   describe('getOfferingSafe', () => {
@@ -576,7 +591,8 @@ describe('syncRevenueCatAttributes', () => {
   });
 
   // MERA-APP-8H: Play's SERVICE_UNAVAILABLE arrives as STORE_PROBLEM_ERROR ("2"); the next tick retries.
-  it.each([['store problem', '2'], ['network', '10']])(
+  // The sync also refreshes offerings, so a store that lists no products yet arrives as "23".
+  it.each([['store problem', '2'], ['network', '10'], ['offerings configuration', '23']])(
     'warns instead of capturing a %s error, and still retries',
     async (_label, code) => {
       const { rc, Purchases } = loadWithContext();
@@ -603,7 +619,7 @@ describe('syncRevenueCatAttributes', () => {
     const capture = jest.spyOn(logger, 'captureException').mockReturnValue('');
     rc.configureRevenueCat();
     Purchases.syncAttributesAndOfferingsIfNeeded.mockRejectedValueOnce(
-      Object.assign(new Error('bad config'), { code: '23' }),
+      Object.assign(new Error('bad credentials'), { code: '11' }),
     );
 
     await rc.syncRevenueCatAttributes();

@@ -603,6 +603,22 @@ describe('restarts and the version floor', () => {
             expect(mockReloadAsync).not.toHaveBeenCalled();
         });
 
+        // iOS puts the system's own text, in the phone's language, after "Unknown error:".
+        it.each([
+            ['no answer', 'Failed to check for update: Unknown error: \u8bf7\u6c42\u8d85\u65f6\u3002', 0],
+            ['a server fault on the check', 'Failed to check for update: HTTP response error 503: upstream connect error', 0],
+            ['a server fault on the download', 'Failed to download new update: HTTP response error 502: bad gateway', 0],
+            ['a refused check', 'Failed to check for update: HTTP response error 400: bad runtime version', 1],
+            ['a broken manifest', 'Failed to check for update: Failed to parse manifest JSON: x', 1],
+            ['an unknown download error', 'Failed to download new update: Unknown error: disk is full', 1],
+        ])('%s is reported only when a later check cannot fix it', async (_label, message, reports) => {
+            const capture = jest.spyOn(logger, 'captureException').mockImplementation(() => '');
+            mockCheckForUpdate.mockRejectedValue(new Error(message));
+            await mount();
+            await flush();
+            expect(capture).toHaveBeenCalledTimes(reports);
+        });
+
         it('does nothing at all in a dev build or with updates disabled', async () => {
             pendingUpdate();
             mockUpdatesEnabled = false;
