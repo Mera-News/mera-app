@@ -113,6 +113,8 @@ const PagePager: React.FC<PagePagerProps> = ({
   const transit = useSharedValue<Transit>(NO_TRANSIT);
   // A swipe that lands changes the index itself: that is no tap slide.
   const landing = useRef(false);
+  // The id of the new page a landing swipe picked, until the parent is told.
+  const picked = useRef<string | null>(null);
   // JS truth for "a tap slide is in flight". Never read `transit.value` on
   // JS: a write from JS reaches the UI thread a tick later, so reading it
   // back returns the OLD value.
@@ -149,6 +151,7 @@ const PagePager: React.FC<PagePagerProps> = ({
   // Before the sync below, so a slide it starts is not snapped back.
   useLayoutEffect(() => {
     landing.current = false;
+    picked.current = null;
     if (leaving < 0) {
       // A second tap mid-slide: the slide is dropped and the row snaps (the
       // sync effect below); its callback sees finished=false.
@@ -186,11 +189,22 @@ const PagePager: React.FC<PagePagerProps> = ({
     if (!sliding.current) {
       offset.value = base;
       progress.value = index;
+      // That write cuts a swipe or spring-back still landing, which then never
+      // settles. A page the swipe picked is still reported, found by id because
+      // the list may have changed, and without a tap slide.
+      setMoving(false);
+      let to = -1;
+      for (let i = 0; i < count; i++) if (keyOf(i) === picked.current) to = i;
+      picked.current = null;
+      landing.current = to >= 0 && to !== index;
+      if (landing.current) onIndexChange(to);
     }
     indexSV.value = index;
     widthSV.value = width;
     countSV.value = count;
     reduceMotionSV.value = !!reduceMotion;
+    // keyOf and onIndexChange are new every render: as deps they would cut every landing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base, offset, progress, index, width, count, indexSV, widthSV, countSV, reduceMotion, reduceMotionSV, transit]);
 
   // The arriving panel's translated titles were measured a width away (off
@@ -212,6 +226,7 @@ const PagePager: React.FC<PagePagerProps> = ({
   const settle = useCallback(() => setMoving(false), []);
   const land = useCallback(
     (next: number) => {
+      picked.current = null;
       setMoving(false);
       onIndexChange(next);
     },
@@ -242,6 +257,7 @@ const PagePager: React.FC<PagePagerProps> = ({
   const finish = useCallback(
     (dx: number, vx: number) => {
       const outcome = swipeOutcome({ dx, vx, width, index, count, rtl });
+      picked.current = outcome !== null && outcome.index !== index ? keyOf(outcome.index) : null;
       if (outcome === null) {
         springBack();
         return;
@@ -257,7 +273,7 @@ const PagePager: React.FC<PagePagerProps> = ({
         if (finished) runOnJS(land)(outcome.index);
       });
     },
-    [width, index, count, rtl, springBack, offset, dir, reduceMotion, land],
+    [width, index, count, keyOf, rtl, springBack, offset, dir, reduceMotion, land],
   );
 
   // The JS side of the end of a drag always runs the LATEST `finish`.

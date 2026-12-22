@@ -32,16 +32,17 @@ type Handlers = { onStart(): void; onEnd(e: { translationX: number; velocityX: n
 let pan: { handlers: Handlers };
 const realPan = Gesture.Pan.bind(Gesture);
 
-const pager = (index: number) => (
+const changes = jest.fn();
+const pager = (index: number, count = 3) => (
   <GestureHandlerRootView><PagePager
     testID="pager"
     index={index}
-    count={3}
+    count={count}
     keep={[]}
     enabled
     keyOf={(i) => `p${i}`}
     renderPanel={() => null}
-    onIndexChange={() => {}}
+    onIndexChange={changes}
     progress={{ value: index } as never}
   /></GestureHandlerRootView>
 );
@@ -49,6 +50,7 @@ const touches = (page: number) => screen.getByTestId(`pager-panel-p${page}`, { i
 
 beforeEach(async () => {
   mockEnds.length = 0;
+  changes.mockClear();
   mockReduceMotion = false;
   jest.spyOn(Gesture, 'Pan').mockImplementation(() => (pan = realPan() as never) as never);
 });
@@ -70,6 +72,41 @@ it('a page change while a swipe is still landing leaves the new page taking touc
   await act(async () => mockEnds.splice(0).forEach((end) => end(false)));
 
   expect(touches(2)).toBe('auto');
+});
+
+const layout = (width: number) => fireEvent(screen.getByTestId('pager'), 'layout', { nativeEvent: { layout: { width } } });
+// What a write over a running animation does to it.
+const cutEnds = () => act(async () => mockEnds.splice(0).forEach((end) => end(false)));
+const swipe = (translationX: number) =>
+  act(async () => {
+    pan.handlers.onStart();
+    pan.handlers.onEnd({ translationX, velocityX: 0 });
+  });
+
+it.each([
+  ['the page count', () => screen.rerender(pager(0, 2))],
+  ['the width', () => layout(500)],
+])('a change of %s while a spring-back lands leaves the page taking touches', async (_, change) => {
+  await mount();
+  await swipe(-10);
+  await change();
+  await cutEnds();
+  expect(touches(0)).toBe('auto');
+  expect(changes).not.toHaveBeenCalled();
+});
+
+it.each([
+  ['the page count', (): Promise<unknown> => screen.rerender(pager(0, 2))],
+  ['the width', (): Promise<unknown> => layout(500)],
+])('a change of %s while a swipe lands on a new page still reports that page', async (_, change) => {
+  await mount();
+  await swipe(-300);
+  await change();
+  await cutEnds();
+  expect(changes.mock.calls).toEqual([[1]]);
+
+  await screen.rerender(pager(1, 2));
+  expect(touches(1)).toBe('auto');
 });
 
 it('with Reduce Motion, a page change during a drag leaves the new page taking touches', async () => {
