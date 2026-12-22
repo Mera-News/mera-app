@@ -208,11 +208,10 @@ const FactCheckResult: React.FC<{
     const claimCitations = content.claims.map((claim) =>
         (claim.sources ?? []).map((number) => ({ number, citation: shareable[number - 1] })).filter((x) => !!x.citation),
     );
-    // A row whose claims point at sources shows them beside each badge, and the
-    // list below keeps only the sources no claim points at. Older rows keep the whole list.
+    // A row whose claims point at sources shows them beside each badge, and the list below
+    // still holds every source in number order (Google's terms: inline and in aggregate).
     const sourced = claimCitations.some((list) => list.length > 0);
-    const cited = new Set(claimCitations.flat().map((x) => x.citation));
-    const citations = (payload?.citations ?? []).filter((x) => !!x?.uri && !cited.has(x));
+    const citations = (payload?.citations ?? []).filter((x) => !!x?.uri);
     const shownCitations = showAllSources ? citations : citations.slice(0, SOURCES_SHOWN);
     const digits = new Intl.NumberFormat(appLanguage);
 
@@ -361,7 +360,7 @@ const FactCheckResult: React.FC<{
                         </View>
                         {reporting ? (
                             <View style={styles.row} testID={`${id}-reporting`}>
-                                <Pill text={t(reporting.key as never)} ink={toneInk[reporting.tone]} fill={c.surfaceRaised} />
+                                <Pill text={t(reporting.key as never)} ink={toneInk[reporting.tone]} fill={c.surfaceRaised} wide />
                             </View>
                         ) : null}
                         {payload?.summary ? (
@@ -450,7 +449,7 @@ const FactCheckResult: React.FC<{
                         </View>
                     ) : null}
 
-                    {sourced && citations.length === 0 ? null : <View style={[styles.section, { gap: 4 }]} testID={`${id}-citations`}>
+                    <View style={[styles.section, { gap: 4 }]} testID={`${id}-citations`}>
                         {citations.length === 0 ? (
                             <Text size="xs" style={{ color: c.ink3 }} testID={`${id}-no-citations`}>{t('factCheck.noCitations')}</Text>
                         ) : (
@@ -506,7 +505,7 @@ const FactCheckResult: React.FC<{
                                 ) : null}
                             </>
                         )}
-                    </View>}
+                    </View>
 
                     <Text style={[styles.caption, { color: c.ink3 }]}>{t('factCheck.disclaimer')}</Text>
 
@@ -537,7 +536,7 @@ const FactCheckResult: React.FC<{
 /** A rating or assessment: neutral fill, the caller's ink. */
 const Pill: React.FC<{ readonly text: string; readonly ink: string; readonly fill: string; readonly wide?: boolean }> = ({ text, ink, fill, wide }) => (
     <View style={[styles.pill, { backgroundColor: fill }, wide ? { maxWidth: '100%' } : null]}>
-        <Text numberOfLines={1} style={[styles.pillText, { color: ink }]}>{text}</Text>
+        <Text style={[styles.pillText, { color: ink }]}>{text}</Text>
     </View>
 );
 
@@ -560,7 +559,7 @@ const OutlinedPill: React.FC<{
             style={[styles.outlined, { borderColor: c.edge, opacity: disabled ? 0.45 : 1 }]}
         >
             <MaterialIcons name={icon} size={18} color={c.ink} {...DECORATIVE_ICON_A11Y} />
-            <Text numberOfLines={1} style={[styles.body, { color: c.ink, fontWeight: '600', flexShrink: 1 }]}>{label}</Text>
+            <Text style={[styles.body, { color: c.ink, fontWeight: '600', flexShrink: 1, textAlign: 'center' }]}>{label}</Text>
         </Pressable>
     );
 };
@@ -601,7 +600,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     discText: { fontSize: 13, lineHeight: 18, fontWeight: '700' },
-    pill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2, flexShrink: 0, maxWidth: '55%' },
+    // Long labels wrap inside the pill: translations are never cut short.
+    pill: { borderRadius: 14, paddingHorizontal: 10, paddingVertical: 2, flexShrink: 1, maxWidth: '55%' },
     pillText: { fontSize: 12, lineHeight: 18, fontWeight: '600' },
     sourceRow: {
         flexDirection: 'row',
@@ -619,9 +619,10 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         gap: 6,
         minHeight: 44,
-        borderRadius: 999,
+        borderRadius: 22,
         borderWidth: 1,
         paddingHorizontal: 12,
+        paddingVertical: 6,
     },
 });
 
