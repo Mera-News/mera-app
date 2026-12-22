@@ -132,7 +132,10 @@ export async function registerForPushNotificationsAsync(
 
         // Add timeout for iOS (30 seconds) - iOS token retrieval can hang
         const timeoutPromise = new Promise<null>((_, reject) => {
-            setTimeout(() => reject(new Error('Push token retrieval timed out after 30 seconds')), 30000);
+            // Expo's own code for "no answer from the push service": the logger does not report those.
+            setTimeout(() => reject(Object.assign(new Error('Push token retrieval timed out after 30 seconds'), {
+                code: 'ERR_NOTIFICATIONS_NETWORK_ERROR',
+            })), 30000);
         });
 
         const pushTokenData = await Promise.race([pushTokenPromise, timeoutPromise]);

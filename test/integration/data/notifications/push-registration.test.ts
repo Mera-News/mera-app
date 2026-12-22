@@ -26,6 +26,7 @@ import {
 import { useUserStore } from '@/lib/stores/user-store';
 import { advanceUntilDone, initI18nEn, mockGqlError, server, useStrictClock } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
+import { isTransportFailure } from '@/lib/algorithms/transient-error';
 import { edge, resetEdge, setPermission, setRequestResult } from './edge';
 import { recordOperation, settle } from './support';
 
@@ -219,6 +220,8 @@ describe('registerForPushNotificationsAsync', () => {
       expect(Date.now() - started).toBeGreaterThanOrEqual(30_000);
       expect(Date.now() - started).toBeLessThan(31_000);
       expect((lastCapture()[0] as Error).message).toBe('Push token retrieval timed out after 30 seconds');
+      // The logger keeps a request that got no answer out of Sentry.
+      expect(isTransportFailure(lastCapture()[0])).toBe(true);
       expect(await getSetting(STREAK_KEY)).toBe('1');
     });
   });
