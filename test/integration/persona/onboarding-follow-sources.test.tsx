@@ -137,6 +137,12 @@ describe('follow ask page', () => {
         expect(screen.getByText(/^Let's add one more\. I want to follow/, { includeHiddenElements: true })).toBeTruthy();
     });
 
+    it('a second follow page after a skipped first one asks plainly, with no "one more"', async () => {
+        await openFollow({ counts: { ...COUNTS, follows: 0 }, nth: 2, hotTopics: HOT });
+        expect(screen.queryByText(/Let's add one more/, { includeHiddenElements: true })).toBeNull();
+        expect(screen.getByText(/^I want to follow/, { includeHiddenElements: true })).toBeTruthy();
+    });
+
     it('the matches sit under the blank, no overlay: the reader\'s words first, then Mera\'s rows shortest first', async () => {
         mockState.completions = [
             { label: 'Formula 1', search: 'Formula 1', own: true },

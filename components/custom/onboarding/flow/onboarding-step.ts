@@ -15,22 +15,22 @@ export type MessageStepId = (typeof MESSAGE_STEPS)[number];
 
 export const MIN_FOLLOWS = 1;
 
-/** The 5 dots: each ask page and the news page after it share one. */
+/** One dot per page; the follow message has none. */
 const DOT: Partial<Record<OnboardingStepId, number>> = {
     world: 1,
     country: 2,
     follow1: 3,
     follow2: 4,
     sources: 5,
-    notifications: 5,
+    notifications: 6,
 };
-export const DOT_COUNT = 5;
+export const DOT_COUNT = 6;
 
 export function isMessageStep(step: OnboardingStepId): step is MessageStepId {
     return (MESSAGE_STEPS as readonly string[]).includes(step);
 }
 
-/** 1 to 7 on a page with dots, null on a message screen. */
+/** 1 to DOT_COUNT on a page with dots, null on a message screen. */
 export function dotNumber(step: OnboardingStepId): number | null {
     return DOT[step] ?? null;
 }

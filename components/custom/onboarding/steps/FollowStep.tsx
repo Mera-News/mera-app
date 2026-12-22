@@ -66,6 +66,8 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   // The story this page saved; save order only when no page recorded one (an older install).
   const answer = later ? (stored.find((s) => s.id === held) ?? (held ? undefined : stored[nth - 1])) : undefined;
   const [stage, setStage] = useState<Stage>(later ? 'picked' : 'pick');
+  // "Let's add one more." only when an earlier page saved a follow: after a skipped first follow this page is the first.
+  const [more] = useState(() => nth === 2 && counts.follows >= (later ? 2 : 1));
   // null until the reader types: a later visit shows its saved story meanwhile.
   const [typed, setTyped] = useState<string | null>(null);
   const [chosen, setChosen] = useState<Choice | null>(null);
@@ -199,8 +201,8 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   return (
     <View style={styles.root} testID="onboarding-follow">
       <BlankSentence
-        // The second follow opens with "Let's add one more." (owner).
-        template={t(nth === 2 ? 'onboarding.v2.follow.sentenceMore' : 'onboarding.v2.follow.sentence')}
+        // The second follow opens with "Let's add one more." (owner), unless the first was skipped.
+        template={t(more ? 'onboarding.v2.follow.sentenceMore' : 'onboarding.v2.follow.sentence')}
         value={value}
         onChangeText={(next) => {
           setTyped(next);
