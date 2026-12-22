@@ -5,7 +5,8 @@
 // chat's in-memory file system (the model "on disk" is a manifest the manager reads) and the real toast queue.
 // Mocked: the file system module (an expo-* edge), the built-in model module (scripted per platform) and the
 // llama.rn / device natives from the setup.
-import { act, configure, renderHook, waitFor } from '@testing-library/react-native';
+import { act, configure, render, renderHook, waitFor } from '@testing-library/react-native';
+import React from 'react';
 import {
     MODELS_SECTION_KEYS,
     NATIVE_REASON_KEYS,
@@ -24,6 +25,8 @@ import { settleDialog, useDialogQueue } from '@/lib/dialog';
 import NetInfo from '@react-native-community/netinfo';
 import { AppState } from 'react-native';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import MeraProtocolSettingsScreen from '@/components/custom/config-mera/MeraProtocolSettingsScreen';
 import { useUserStore } from '@/lib/stores/user-store';
 import { resetToastQueue, useToastQueue } from '@/lib/toast/toast-queue';
 import { placeDownloadedModel, resetFileSystem } from '@/test/helpers/fs';
@@ -39,6 +42,12 @@ import {
     signInFixtureAccount,
 } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
+
+// The help sheet's native Modal does not load in this project.
+jest.mock('@/components/ui/help-modal', () => ({ HelpModal: () => null }));
+jest.mock('@/components/ui/gluestack-ui-provider', () => ({
+    GluestackUIProvider: ({ children }: { children: unknown }) => children,
+}));
 
 // expo-device with a settable RAM figure: the on-device requirement check reads it.
 let mockTotalMemory: number | undefined;
@@ -215,6 +224,25 @@ describe('Mera Protocol settings', () => {
     });
 
     // ---------------------------------------------------------------------------------------------
+    describe('On this phone with no model yet', () => {
+        beforeEach(async () => {
+            await signInFixtureAccount();
+        });
+
+        it.each([
+            ['Free is not told that Mera uses Private cloud', 'none', false],
+            ['a paid plan is', 'individual', true],
+        ])('%s', async (_name, serverTier, shown) => {
+            serverMode(ProcessingMode.OnDevice);
+            useSubscriptionStore.setState({ serverTier });
+            const view = await render(React.createElement(MeraProtocolSettingsScreen));
+            await waitFor(() => expect(view.getByTestId('mera-protocol-mode')).toBeTruthy());
+            await waitFor(() => expect(view.getByTestId('mera-protocol-on-device-tab')).toBeTruthy());
+            expect(view.queryByTestId('mera-protocol-in-use-cloud') !== null).toBe(shown);
+            useSubscriptionStore.getState().reset();
+        }, 30_000);
+    });
+
     describe('selectMode', () => {
         beforeEach(async () => {
             await signInFixtureAccount();

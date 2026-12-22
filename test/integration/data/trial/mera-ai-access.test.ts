@@ -16,7 +16,13 @@ import {
     TRIAL_ENDS_AT_KEY,
     type MeraAiInputs,
 } from '@/lib/subscription/use-mera-ai';
+import { RELEVANCE_MODEL } from '@/lib/mera-protocol-toolkit/core/model-catalog';
+import { placeDownloadedModel, resetFileSystem } from '@/test/helpers/fs';
+import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 import '@/lib/app-host';
+
+jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModule);
+jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 
 const NOW = Date.UTC(2026, 11, 20, 12);
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -97,14 +103,35 @@ describe('Mera AI on this phone', () => {
         resetMeraAi();
         __resetMeraAiAccessForTests();
         useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud, chatInCloud: false });
+        resetFileSystem();
+        installOnDeviceLlm();
+        placeDownloadedModel(RELEVANCE_MODEL.modelId);
     });
 
-    it('turns Free on while On this phone, and only then', () => {
+    it('turns Free on while On this phone, and only then', async () => {
+        await hydrateMeraAi();
         plan('none');
         expect(getMeraAi()).toBe('off');
         mode(ProcessingMode.OnDevice);
+        await settle();
         expect(getMeraAi()).toBe('on');
         expect(getPlanAi()).toBe('off');
+        mode(ProcessingMode.Cloud);
+        expect(getMeraAi()).toBe('off');
+    });
+
+    it('stays Free with On this phone stored but no model on the phone, from the first answer', async () => {
+        resetFileSystem();
+        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        await hydrateMeraAi();
+        expect(getMeraAi()).toBe('off');
+        // The download lands.
+        placeDownloadedModel(RELEVANCE_MODEL.modelId);
+        useMeraProtocolStore.setState({ modelState: 'downloaded' });
+        await settle();
+        expect(getMeraAi()).toBe('on');
+        useMeraProtocolStore.setState({ modelState: 'not_downloaded' });
     });
 
     it('leaves unknown unknown', () => {
@@ -119,6 +146,7 @@ describe('Mera AI on this phone', () => {
         await hydrateMeraAi();
         plan('none');
         mode(ProcessingMode.OnDevice);
+        await settle();
         mode(ProcessingMode.Cloud);
         expect(seen).toEqual([false, true, false]);
     });
@@ -131,26 +159,62 @@ describe('Mera AI on this phone', () => {
         expect(getPlanAi()).toBe('off');
     });
 
-    it('switches cloud chat off on Free, stored row included, and again if it comes back', async () => {
-        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
-        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
-        await setSetting('mera_chat_in_cloud', 'true');
-        await hydrateMeraAi();
-        expect(useMeraProtocolStore.getState().chatInCloud).toBe(false);
-        await settle();
-        expect(await getSetting('mera_chat_in_cloud')).toBe('false');
-        useMeraProtocolStore.setState({ chatInCloud: true });
-        expect(useMeraProtocolStore.getState().chatInCloud).toBe(false);
-    });
-
-    it.each([
-        ['the plan is unknown', null],
-        ['the plan is paid', 'individual'],
-    ])('keeps cloud chat while %s', async (_name, tier) => {
+    const chat = () => useMeraProtocolStore.getState().chatInCloud;
+    const storeChatOn = async (tier: string | null) => {
         if (tier) await setSetting(LAST_KNOWN_TIER_SETTING_KEY, tier);
         await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
         await setSetting('mera_chat_in_cloud', 'true');
         await hydrateMeraAi();
-        expect(useMeraProtocolStore.getState().chatInCloud).toBe(true);
+    };
+    const saved = async () => {
+        await settle();
+        return getSetting('mera_chat_in_cloud');
+    };
+
+    it('keeps chat on the phone on Free, however the store is re-read, and never rewrites the choice', async () => {
+        await storeChatOn('none');
+        expect(chat()).toBe(false);
+        await useMeraProtocolStore.getState().hydrateFromDb();
+        expect(chat()).toBe(false);
+        useMeraProtocolStore.setState({ chatInCloud: true });
+        expect(chat()).toBe(false);
+        expect(await saved()).toBe('true');
+    });
+
+    it('keeps chat on the phone while the plan is unknown, from before the stores are read', async () => {
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        await setSetting('mera_chat_in_cloud', 'true');
+        const hydration = hydrateMeraAi();
+        const seen: boolean[] = [];
+        const off = useMeraProtocolStore.subscribe((s) => seen.push(s.chatInCloud));
+        await hydration;
+        off();
+        expect(chat()).toBe(false);
+        expect(seen.at(-1) ?? false).toBe(false);
+        plan('individual');
+        await settle();
+        expect(chat()).toBe(true);
+    });
+
+    it('a paid reader with an old trial end stored gets cloud chat back once the server answers', async () => {
+        await setSetting(TRIAL_ENDS_AT_KEY, iso(Date.now() - 1000));
+        await storeChatOn('individual');
+        expect(await saved()).toBe('true');
+        useSubscriptionStore.getState().setServerBilling({ subscriptionTier: 'individual', entitlementExpiresAt: iso(Date.now() + 86_400_000) });
+        await settle();
+        expect(chat()).toBe(true);
+    });
+
+    it('a paid reader whose cached tier says none gets cloud chat back once RevenueCat answers', async () => {
+        await storeChatOn('none');
+        expect(await saved()).toBe('true');
+        useSubscriptionStore.setState({ tier: 'individual' });
+        await settle();
+        expect(chat()).toBe(true);
+    });
+
+    it('keeps cloud chat for a paid plan', async () => {
+        await storeChatOn('individual');
+        expect(chat()).toBe(true);
     });
 });

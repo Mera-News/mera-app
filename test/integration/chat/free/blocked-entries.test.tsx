@@ -10,7 +10,7 @@ import { useArticleActions } from '@/components/custom/cards/use-article-actions
 import { runNotificationAction, shownActions, tapNotification } from '@/components/custom/notifications/notification-actions';
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
-import { setSetting } from '@/lib/database/services/setting-service';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { chatRunsInCloud } from '@/lib/llm/chat-cloud';
 import { cloudChatStream, cloudComplete } from '@/lib/llm/cloudComplete';
 import { prewarmCloudChat } from '@/lib/llm/prewarm';
@@ -21,8 +21,13 @@ import { hydrateMeraAi, resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { __resetMeraAiAccessForTests } from '@/lib/subscription/ai-access-gate';
 import { server } from '@/test/helpers';
+import { RELEVANCE_MODEL } from '@/lib/mera-protocol-toolkit/core/model-catalog';
+import { placeDownloadedModel, resetFileSystem } from '@/test/helpers/fs';
+import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 import '@/lib/app-host';
 
+jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModule);
+jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 jest.mock('@/components/custom/nav/navigate-to-page', () => ({ navigateToPage: jest.fn() }));
 
 const ARTICLE = { kind: 'article-suggestion', articleId: 'a1', suggestionId: 's1', articleTitle: 'T' } as const;
@@ -81,6 +86,9 @@ describe('Free with On this phone', () => {
   afterEach(() => useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud, chatInCloud: false }));
 
   it('opens the chat and sends nothing to the cloud, a stored cloud chat included', async () => {
+    resetFileSystem();
+    installOnDeviceLlm();
+    placeDownloadedModel(RELEVANCE_MODEL.modelId);
     goFree(true);
     await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
     await setSetting('mera_chat_in_cloud', 'true');
@@ -102,6 +110,7 @@ describe('Free with On this phone', () => {
     await new Promise((r) => setTimeout(r, 50));
     server.events.removeListener('request:start', record);
     expect(sent).toEqual([]);
+    expect(await getSetting('mera_chat_in_cloud')).toBe('true'); // the saved choice is left alone
     useFloatingChatStore.getState().collapse(); // the store is shared with the cases below
   });
 });

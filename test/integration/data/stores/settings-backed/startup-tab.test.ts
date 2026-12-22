@@ -12,6 +12,9 @@ import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useStartupTabStore } from '@/lib/stores/startup-tab-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import * as meraAi from '@/lib/subscription/use-mera-ai';
+import { RELEVANCE_MODEL } from '@/lib/mera-protocol-toolkit/core/model-catalog';
+import { placeDownloadedModel, resetFileSystem } from '@/test/helpers/fs';
+import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 import { failNextWrite, failSettingRead, flush, persisted, resetStore, restoreFaults } from './support';
 
 jest.mock('@/lib/logger', () => ({
@@ -26,6 +29,9 @@ jest.mock('@/lib/logger', () => ({
     addBreadcrumb: jest.fn(),
   },
 }));
+
+jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModule);
+jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 
 const KEY = STARTUP_TAB_SETTING_KEY;
 const store = useStartupTabStore;
@@ -151,6 +157,9 @@ describe('a Free reader', () => {
   });
 
   it('opens on For You with On this phone, from the stored rows alone', async () => {
+    resetFileSystem();
+    installOnDeviceLlm();
+    placeDownloadedModel(RELEVANCE_MODEL.modelId);
     await setSetting('last_known_subscription_tier', 'none');
     await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
     await addFact('I follow Formula 1 racing');

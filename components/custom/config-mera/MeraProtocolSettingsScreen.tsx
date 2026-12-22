@@ -548,7 +548,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
                     ]}
                     stretch
                 />
-                {runsInCloudMeanwhile && settingUp ? (
+                {runsInCloudMeanwhile && settingUp && planAi !== 'off' ? (
                     <View style={{ marginTop: 8 }} testID="mera-protocol-in-use-cloud">
                         <Help>{t('meraProtocol.inUseCloud')}</Help>
                     </View>

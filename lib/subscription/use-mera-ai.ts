@@ -1,7 +1,8 @@
 // Mera AI, two answers. ACCESS (`getMeraAi`, `useMeraAi`) is the one for the For You tab, chat and
 // every background wake: may Mera AI run? PLAN (`getPlanAi`, `usePlanAi`) is which plan the reader is
 // on. They differ in one case: a Free plan is 'off', but ACCESS is 'on' while processing is On this
-// phone (free there). Cloud chat stays paid, so the watch switches it off for a Free plan.
+// phone AND the model is on it (free there). Cloud chat stays paid, so on this phone the watch holds it
+// off until the plan is known to be on.
 //
 // PLAN: `'on'` is an effective tier of individual or professional (a paid plan, the 30-day trial, a live
 // launch grant), and starter while the server still answers it (enforcement off). `'off'` is Free.
@@ -15,6 +16,7 @@
 // The package reads `meraAiAllowed` at call time and needs `notifyMeraAiAccessChange()` on every
 // flip, so the watch below calls it on each store change and by timer at the trial's end.
 
+import { create } from 'zustand';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { readLastKnownTier } from '@/lib/subscription/last-known-tier';
@@ -64,6 +66,9 @@ const protocol = (): ProtocolStore => require('@/lib/stores/mera-protocol-store'
 
 const onThisPhone = (): boolean => protocol().useMeraProtocolStore.getState().processingMode === ProcessingMode.OnDevice;
 
+// Whether On this phone can run, by the rule the fallback to Private cloud uses. Never stored.
+const useLocalModel = create(() => ({ runs: false }));
+
 /** Which plan: 'off' is Free, whatever the processing mode. */
 export function getPlanAi(): MeraAi {
   return read(Date.now());
@@ -72,7 +77,7 @@ export function getPlanAi(): MeraAi {
 /** May Mera AI run: for the host, the scheduler and background wakes. */
 export function getMeraAi(): MeraAi {
   const plan = getPlanAi();
-  return plan === 'off' && onThisPhone() ? 'on' : plan;
+  return plan === 'off' && onThisPhone() && useLocalModel.getState().runs ? 'on' : plan;
 }
 
 /** Reactive `getMeraAi`: re-renders when the plan or the mode flips it. */
@@ -80,7 +85,8 @@ export function useMeraAi(): MeraAi {
   const plan = usePlanAi();
   const { useIsOnDeviceProcessing } = protocol();
   const onDevice = useIsOnDeviceProcessing();
-  return plan === 'off' && onDevice ? 'on' : plan;
+  const runs = useLocalModel((s) => s.runs);
+  return plan === 'off' && onDevice && runs ? 'on' : plan;
 }
 
 /** Reactive `getPlanAi`: the verdict only, so a component re-renders when it flips. */
@@ -140,10 +146,42 @@ function armTrialTimer(): void {
   }, Math.min(at - Date.now(), MAX_TIMER_MS));
 }
 
-/** Cloud chat is paid. Only a known Free plan switches it off; 'unknown' never does. */
-function keepChatOnPhone(): void {
-  const p = protocol().useMeraProtocolStore.getState();
-  if (p.chatInCloud && p.processingMode === ProcessingMode.OnDevice && getPlanAi() === 'off') p.setChatInCloud(false);
+type ModelManager = typeof import('@/lib/mera-protocol-toolkit/core/modelManager');
+
+/** A manifest read and the built-in model's availability call, and only while On this phone. */
+async function checkLocalModel(): Promise<void> {
+  if (!onThisPhone()) return;
+  let runs = false;
+  try {
+    const manager: ModelManager = require('@/lib/mera-protocol-toolkit/core/modelManager');
+    runs = await manager.isModelDownloaded();
+  } catch {
+    // unreadable is not there
+  }
+  if (runs === useLocalModel.getState().runs) return;
+  useLocalModel.setState({ runs });
+  notify();
+}
+
+// Cloud chat is paid. The mask is in memory only: the saved choice is never written, and comes back
+// with the plan. 'unknown' is masked too, so a Free phone sends nothing before its tier is read.
+let chatMasked = false;
+const chatStaysOnPhone = (): boolean => onThisPhone() && getPlanAi() !== 'on';
+
+async function syncCloudChat(): Promise<void> {
+  const { useMeraProtocolStore: store, SETTING_CHAT_IN_CLOUD } = protocol();
+  if (chatStaysOnPhone()) {
+    if (store.getState().chatInCloud) {
+      chatMasked = true;
+      store.setState({ chatInCloud: false });
+    }
+    return;
+  }
+  if (!chatMasked) return;
+  const saved = await settings().getSetting(SETTING_CHAT_IN_CLOUD).catch(() => null);
+  if (!chatMasked || chatStaysOnPhone()) return;
+  chatMasked = false;
+  store.setState({ chatInCloud: saved === 'true' });
 }
 
 /** One watch per process: notify on every plan or mode change, arm the trial-end timer, re-read on foreground. */
@@ -155,19 +193,23 @@ export function startMeraAiWatch(): void {
       lastEnds = s.trialEndsAt;
       armTrialTimer();
     }
-    keepChatOnPhone();
+    void syncCloudChat();
     notify();
   });
   // Mode and cloud chat only: every notify clears the package's plan-refusal hold, and download
   // progress writes this store many times a second.
   const offMode = protocol().useMeraProtocolStore.subscribe((s, prev) => {
+    // A download or a delete moves modelState.
+    if (s.processingMode !== prev.processingMode || s.modelState !== prev.modelState) void checkLocalModel();
     if (s.processingMode === prev.processingMode && s.chatInCloud === prev.chatInCloud) return;
-    keepChatOnPhone();
+    void syncCloudChat();
     notify();
   });
   const { AppState } = require('react-native') as typeof import('react-native');
   const sub = AppState.addEventListener('change', (state) => {
-    if (state === 'active') bump();
+    if (state !== 'active') return;
+    bump();
+    void checkLocalModel();
   });
   unwatch = () => {
     off();
@@ -175,7 +217,8 @@ export function startMeraAiWatch(): void {
     sub.remove();
   };
   armTrialTimer();
-  keepChatOnPhone();
+  void syncCloudChat();
+  void checkLocalModel();
 }
 
 /**
@@ -186,6 +229,8 @@ export function startMeraAiWatch(): void {
  */
 export function hydrateMeraAi(): Promise<void> {
   hydrating ??= (async () => {
+    // Before the reads, so a stored cloud chat is masked the moment any store hydration loads it.
+    startMeraAiWatch();
     try {
       // A wake hydrates nothing else, and the access answer needs the mode. Never rejects.
       await protocol().useMeraProtocolStore.getState().hydrateFromDb();
@@ -217,7 +262,10 @@ export function hydrateMeraAi(): Promise<void> {
     } catch {
       // Best effort: the answer stays 'unknown', which allows work and shows no lock.
     }
-    startMeraAiWatch();
+    // Only a Free plan's answer depends on the model, so only it waits.
+    const checked = checkLocalModel();
+    if (getPlanAi() === 'off') await checked;
+    await syncCloudChat();
     notify();
   })();
   return hydrating;
@@ -228,6 +276,8 @@ export function resetMeraAi(): void {
   hydrating = null;
   unwatch?.();
   unwatch = null;
+  chatMasked = false;
+  useLocalModel.setState({ runs: false });
   if (timer) clearTimeout(timer);
   timer = null;
 }

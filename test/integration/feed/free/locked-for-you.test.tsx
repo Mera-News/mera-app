@@ -17,7 +17,10 @@ import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
-import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
+import { hydrateMeraAi, resetMeraAi } from '@/lib/subscription/use-mera-ai';
+import { RELEVANCE_MODEL } from '@/lib/mera-protocol-toolkit/core/model-catalog';
+import { placeDownloadedModel, resetFileSystem } from '@/test/helpers/fs';
+import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 import { http, HttpResponse, initI18nEn, server, setScenario, signInFixtureAccount } from '@/test/helpers';
 
 jest.mock('expo-router', () => ({
@@ -46,6 +49,9 @@ jest.mock('@/modules/mera-device-attest', () => ({
   ...jest.requireActual('@/modules/mera-device-attest'),
   deviceCheckToken: () => mockDeviceCheckToken(),
 }));
+
+jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModule);
+jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 
 jest.setTimeout(30_000);
 
@@ -217,11 +223,19 @@ describe('For You while Mera AI is off', () => {
 describe('Free with On this phone', () => {
   const mode = (processingMode: ProcessingMode) => act(async () => useMeraProtocolStore.setState({ processingMode }));
 
+  beforeEach(() => {
+    resetFileSystem();
+    installOnDeviceLlm();
+    placeDownloadedModel(RELEVANCE_MODEL.modelId);
+  });
+
   it('unlocks For You on the phone and locks it again on Private cloud', async () => {
     setAccess('none', { eligible: true });
+    await hydrateMeraAi(); // as at launch: starts the watch
     const view = await render(<FeedPages />);
     expect(view.getByTestId('feed-locked')).toBeTruthy();
     await mode(ProcessingMode.OnDevice);
+    await waitFor(() => expect(view.getByTestId('tab-pages')).toBeTruthy());
     expect(view.getByTestId('tab-pages')).toBeTruthy();
     expect(view.queryByTestId('feed-locked')).toBeNull();
     await mode(ProcessingMode.Cloud);
