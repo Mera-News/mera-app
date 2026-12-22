@@ -61,6 +61,7 @@ export const TAB_ROUTES: Readonly<Record<TabId, Readonly<Record<string, ParamSch
     facts: NO_PARAMS,
     sources: NO_PARAMS,
     activity: NO_PARAMS,
+    'mera-protocol': NO_PARAMS,
     // Removed Places screen: its route is a redirect to Profile, kept so a saved spot is not dropped.
     locations: NO_PARAMS,
   },

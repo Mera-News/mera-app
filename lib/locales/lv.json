@@ -910,7 +910,7 @@
     "ramLabel": "6GB+ RAM",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "A15 mikroshēma vai jaunāka",
+    "chipLabel": "iPhone 17 vai jaunāks",
     "modeUpdatedOnDeviceTitle": "Pārslēgts uz ierīci",
     "modeUpdatedOnDeviceDescription": "Mera AI tagad darbojas tavā tālrunī. Ziņas joprojām nāk no Mera serveriem.",
     "modeUpdatedCloudTitle": "Pārslēgts uz mākoni",

@@ -881,7 +881,7 @@
     "ramLabel": "6GB+ RAM",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "A15 chip or newer",
+    "chipLabel": "iPhone 17 or newer",
     "modeUpdatedOnDeviceTitle": "Switched to on-device",
     "modeUpdatedOnDeviceDescription": "Mera AI now runs on your phone. News still comes from Mera's servers.",
     "modeUpdatedCloudTitle": "Switched to cloud",

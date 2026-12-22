@@ -457,7 +457,7 @@
     "ramLabel": "6GB以上のRAM",
     "iosVersion": "iOS 16以上",
     "androidVersion": "Android 10以上",
-    "chipLabel": "A15チップ以上",
+    "chipLabel": "iPhone 17以降",
     "modeUpdatedOnDeviceTitle": "デバイス上に切り替えました",
     "modeUpdatedOnDeviceDescription": "メラ AIがお使いのスマートフォン上で動くようになりました。ニュースは引き続きメラのサーバーから届きます。",
     "modeUpdatedCloudTitle": "クラウドに切り替えました",

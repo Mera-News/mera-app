@@ -23,6 +23,9 @@ import { installOnDeviceLlm, onDeviceLlmModule } from '@/test/helpers/on-device-
 import { advanceUntilDone, useFakeClock } from '@/test/helpers/clock';
 import '@/lib/app-host';
 
+// expo-device as the setup mocks it, plus a model id the test sets (none: today's answer, allowed).
+let mockModelId: string | null = null;
+jest.mock('expo-device', () => ({ isDevice: true, osVersion: '18.0', get modelId() { return mockModelId; } }));
 jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModule);
 jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 
@@ -101,6 +104,7 @@ describe('Mera AI on this phone', () => {
     const settle = () => new Promise((r) => setTimeout(r, 20));
 
     beforeEach(() => {
+        mockModelId = null;
         useSubscriptionStore.getState().reset();
         resetMeraAi();
         __resetMeraAiAccessForTests();
@@ -159,6 +163,19 @@ describe('Mera AI on this phone', () => {
         await hydrateMeraAi();
         expect(getMeraAi()).toBe('on');
         expect(getPlanAi()).toBe('off');
+    });
+
+    it('stays Free from the first answer on a phone older than iPhone 17, model and all', async () => {
+        mockModelId = 'iPhone17,1';
+        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        const seen: string[] = [];
+        const off = useSubscriptionStore.subscribe(() => seen.push(getMeraAi()));
+        await hydrateMeraAi();
+        await settle();
+        off();
+        expect(getMeraAi()).toBe('off');
+        expect(seen).not.toContain('on');
     });
 
     it('a cold start never goes off and back on for Free with the model there, so quiet topics keep their clock', async () => {

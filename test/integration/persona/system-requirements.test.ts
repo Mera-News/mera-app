@@ -1,7 +1,7 @@
 // systemRequirements.ts checks Device capabilities, the built-in text model (D37) and storage.
 
 import { Platform } from 'react-native';
-import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
+import { checkRequirements, phoneAllowed } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 
 jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
@@ -22,7 +22,7 @@ const mockGetFreeDiskStorage = jest.fn();
 const mockDevice = {
   totalMemory: 8 * 1024 * 1024 * 1024, // 8 GB
   osVersion: '17.0',
-  modelId: 'iPhone15,2', // iPhone 15 Pro — passes chip check
+  modelId: 'iPhone18,1', // iPhone 17 Pro: passes the phone floor
   platformApiLevel: null as number | null,
 };
 
@@ -56,7 +56,7 @@ describe('checkRequirements', () => {
     mockPlatformOS.OS = 'ios';
     mockDevice.totalMemory = 8 * GB;
     mockDevice.osVersion = '17.0';
-    mockDevice.modelId = 'iPhone15,2';
+    mockDevice.modelId = 'iPhone18,1';
     mockDevice.platformApiLevel = null;
     mockGetFreeDiskStorage.mockResolvedValue(ENOUGH_STORAGE);
     mockGetFSInfo.mockResolvedValue({ freeSpace: ENOUGH_STORAGE });
@@ -129,7 +129,7 @@ describe('checkRequirements', () => {
 
     it('includes deviceInfo with modelId on iOS', async () => {
       const result = await checkRequirements();
-      expect(result.deviceInfo.modelId).toBe('iPhone15,2');
+      expect(result.deviceInfo.modelId).toBe('iPhone18,1');
     });
 
     it('includes deviceInfo with freeStorageGB', async () => {
@@ -223,44 +223,32 @@ describe('checkRequirements', () => {
   });
 
   describe('chip check — iOS only', () => {
-    it('fails for old iPhone (iPhone13,x = A15 but our min is iPhone14,x)', async () => {
-      mockDevice.modelId = 'iPhone13,2'; // iPhone 13 Mini — A15 but ID < 14
+    // Owner's rule: iPhone 17 or newer, every model. iPhone18,x is the 17 family, iPhone17,x the 16.
+    it.each([
+      ['iPhone16,1', false], // 15 Pro
+      ['iPhone17,1', false], // 16 Pro
+      ['iPhone17,5', false], // 16e
+      ['iPhone18,1', true], // 17 Pro
+      ['iPhone18,3', true], // 17
+      ['iPhone18,4', true], // Air
+      ['iPhone18,5', true], // 17e
+      ['iPhone19,2', true], // 18 Pro
+      ['iPhone19,4', true], // Duo
+      ['iPhone19,5', true], // not out
+      ['iPhone20,1', true],
+      ['iPad16,3', false], // no iPad, however new
+    ])('%s can run On this phone: %s', async (modelId, allowed) => {
+      mockDevice.modelId = modelId;
       const result = await checkRequirements();
-      expect(result.supported).toBe(false);
-      expect(result.failedCheck).toBe('chip');
-      expect(result.reason).toMatch(/A15 chip/);
-    });
-
-    it('passes for iPhone14,x (minimum supported)', async () => {
-      mockDevice.modelId = 'iPhone14,2'; // iPhone 13 Pro
-      const result = await checkRequirements();
-      expect(result.failedCheck).not.toBe('chip');
-    });
-
-    it('passes for iPhone15,x', async () => {
-      mockDevice.modelId = 'iPhone15,3';
-      const result = await checkRequirements();
-      expect(result.failedCheck).not.toBe('chip');
-    });
-
-    it('fails for old iPad (iPad12,x < iPad13,x threshold)', async () => {
-      mockDevice.modelId = 'iPad12,1';
-      const result = await checkRequirements();
-      expect(result.supported).toBe(false);
-      expect(result.failedCheck).toBe('chip');
-      expect(result.reason).toMatch(/M1 chip/);
-    });
-
-    it('passes for iPad13,x (M1 iPad Pro)', async () => {
-      mockDevice.modelId = 'iPad13,4';
-      const result = await checkRequirements();
-      expect(result.failedCheck).not.toBe('chip');
+      expect(result.failedCheck).toBe(allowed ? null : 'chip');
+      expect(phoneAllowed()).toBe(allowed);
     });
 
     it('allows unknown modelId (null) to proceed', async () => {
       mockDevice.modelId = null as any;
       const result = await checkRequirements();
       expect(result.failedCheck).not.toBe('chip');
+      expect(phoneAllowed()).toBe(true);
     });
 
     it('allows non-iPhone/iPad Apple devices to proceed', async () => {

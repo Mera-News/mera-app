@@ -4,7 +4,7 @@
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import React from 'react';
-import { Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import FeedPages from '@/components/custom/feed/FeedPages';
 import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate';
@@ -50,6 +50,9 @@ jest.mock('@/modules/mera-device-attest', () => ({
   deviceCheckToken: () => mockDeviceCheckToken(),
 }));
 
+// expo-device as the setup mocks it, plus a model id the test sets (none: today's answer, allowed).
+let mockModelId: string | null = null;
+jest.mock('expo-device', () => ({ isDevice: true, osVersion: '18.0', get modelId() { return mockModelId; } }));
 jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModule);
 jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 
@@ -69,6 +72,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  mockModelId = 'iPhone18,3';
   useSubscriptionStore.getState().reset();
   resetMeraAi();
   useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
@@ -241,6 +245,28 @@ describe('Free with On this phone', () => {
     await mode(ProcessingMode.Cloud);
     expect(view.getByTestId('feed-locked')).toBeTruthy();
     expect(view.queryByTestId('tab-pages')).toBeNull();
+  });
+});
+
+describe('the On this phone link at the foot of the locked screen', () => {
+  it('is there on an iPhone 17, last, a 44 pt link that opens Mera Protocol in this tab', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    const link = await waitFor(() => view.getByTestId('feed-locked-on-phone'));
+    expect(link.props.accessibilityRole).toBe('link');
+    expect(link).toHaveTextContent('Run on this phone (Beta)');
+    expect(StyleSheet.flatten(link.props.style).minHeight).toBeGreaterThanOrEqual(44);
+    await fireEvent.press(link);
+    // A screen of the For You tab's own stack, so Back returns here. No focus param: the link turns nothing on.
+    expect(router.push).toHaveBeenCalledWith('/logged-in/app_container/feed/mera-protocol');
+  });
+
+  it('is not there on an iPhone 16', async () => {
+    mockModelId = 'iPhone17,1';
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await act(async () => new Promise((r) => setTimeout(r, 20)));
+    expect(view.queryByTestId('feed-locked-on-phone')).toBeNull();
   });
 });
 

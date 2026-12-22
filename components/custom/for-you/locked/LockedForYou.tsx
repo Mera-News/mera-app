@@ -11,7 +11,7 @@
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
 // the app is in front, and only when motion is allowed; Lite and Reduce Motion hold STILL_MS.
 // A screen reader gets the whole narration once, as one label; the animated captions are hidden.
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
@@ -23,6 +23,7 @@ import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
+import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
@@ -152,6 +153,7 @@ export default function LockedForYou() {
         <Text style={{ marginHorizontal: 28, marginTop: 14, textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
           {t('meraAiLock.profileKept')}
         </Text>
+        <OnPhoneLink />
       </ScrollView>
     </View>
   );
@@ -187,6 +189,37 @@ function FreeCanLine() {
         );
       })}
     </Text>
+  );
+}
+
+/** Last on the page, so nothing moves when the check answers. A screen of the For You tab's own stack:
+ *  Back returns here. */
+function OnPhoneLink() {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const [canRun, setCanRun] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    checkRequirements().then(
+      (r) => alive && setCanRun(r.supported),
+      () => undefined,
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!canRun) return null;
+  return (
+    <Pressable
+      testID="feed-locked-on-phone"
+      accessibilityRole="link"
+      onPress={() => router.push('/logged-in/app_container/feed/mera-protocol' as Href)}
+      style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 28, marginTop: 8 }}
+    >
+      <Text style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.accentText, textDecorationLine: 'underline' }}>
+        {t('download.betaTitle', { title: t('meraProtocol.stepOnTitle') })}
+      </Text>
+    </Pressable>
   );
 }
 

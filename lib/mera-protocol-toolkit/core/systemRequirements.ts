@@ -24,45 +24,22 @@ export const STORAGE_MARGIN_BYTES = 500_000_000;
 // iOS chip detection
 // ---------------------------------------------------------------------------
 
-// Device.modelId returns e.g. "iPhone14,2", "iPhone15,3", "iPad13,1"
-// iPhone14,x = A15 chip (iPhone 13 line). We require A15+ for acceptable speed.
-const MIN_IPHONE_MAJOR = 14; // iPhone14,x = A15
-const MIN_IPAD_MAJOR = 13; // iPad13,x = M1
+// Owner's rule: iPhone 17 or newer, every model, and no iPad. Device.modelId "iPhone18,x" is the 17
+// family; "iPhone17,x" is the 16.
+const MIN_IPHONE_MAJOR = 18;
 
 function checkIOSChip(
   modelId: string | null,
 ): { supported: boolean; reason: string } {
-  if (!modelId) {
-    // Cannot determine — allow user to proceed
-    return { supported: true, reason: '' };
-  }
+  const iphone = modelId?.match(/^iPhone(\d+),/);
+  const supported = iphone ? Number(iphone[1]) >= MIN_IPHONE_MAJOR : !modelId?.startsWith('iPad');
+  // A missing or unknown id proceeds.
+  return { supported, reason: supported ? '' : 'Requires iPhone 17 or newer.' };
+}
 
-  const iphoneMatch = modelId.match(/^iPhone(\d+),/);
-  if (iphoneMatch) {
-    const major = parseInt(iphoneMatch[1], 10);
-    if (major < MIN_IPHONE_MAJOR) {
-      return {
-        supported: false,
-        reason: `Requires A15 chip or newer. Your device has an older chip that may be too slow for on-device inference.`,
-      };
-    }
-    return { supported: true, reason: '' };
-  }
-
-  const ipadMatch = modelId.match(/^iPad(\d+),/);
-  if (ipadMatch) {
-    const major = parseInt(ipadMatch[1], 10);
-    if (major < MIN_IPAD_MAJOR) {
-      return {
-        supported: false,
-        reason: `Requires M1 chip or newer for iPad. Your device has an older chip.`,
-      };
-    }
-    return { supported: true, reason: '' };
-  }
-
-  // Other Apple devices — allow
-  return { supported: true, reason: '' };
+/** The phone floor alone, for the runnable rule. Android has none. */
+export function phoneAllowed(): boolean {
+  return Platform.OS !== 'ios' || checkIOSChip(Device.modelId as string | null).supported;
 }
 
 // ---------------------------------------------------------------------------

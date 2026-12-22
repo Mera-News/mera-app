@@ -877,7 +877,7 @@
     "ramLabel": "6GB+ RAM",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "A15 vagy újabb chip",
+    "chipLabel": "iPhone 17 vagy újabb",
     "modeUpdatedOnDeviceTitle": "Átváltva eszközön futtatásra",
     "modeUpdatedOnDeviceDescription": "A Mera AI mostantól a telefonodon fut. A híreket továbbra is a Mera szerverei adják.",
     "modeUpdatedCloudTitle": "Átváltva felhőre",

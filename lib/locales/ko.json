@@ -457,7 +457,7 @@
     "ramLabel": "6GB 이상 RAM",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "A15 칩 이상",
+    "chipLabel": "iPhone 17 이상",
     "modeUpdatedOnDeviceTitle": "기기 내 모드로 전환됨",
     "modeUpdatedOnDeviceDescription": "메라 AI가 이제 휴대폰에서 실행됩니다. 뉴스는 여전히 메라 서버에서 가져옵니다.",
     "modeUpdatedCloudTitle": "클라우드 모드로 전환됨",

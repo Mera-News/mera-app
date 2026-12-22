@@ -122,7 +122,8 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
     useEffect(() => {
         if (isLoading || focus !== 'on-device' || pickedRef.current) return;
         pickedRef.current = true;
-        if (!onDeviceIntent) void selectMode(ProcessingMode.OnDevice);
+        // On Free the reader turns it on by hand: a link never does.
+        if (!onDeviceIntent && planAi !== 'off') void selectMode(ProcessingMode.OnDevice);
         // Once, when the load lands: selectMode is a fresh closure every render.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isLoading]);
@@ -355,7 +356,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
         {
             id: 'on',
             title: t('meraProtocol.stepOnTitle'),
-            hint: waitingLine ?? undefined,
+            hint: planAi !== 'off' ? (waitingLine ?? undefined) : undefined,
             summary: builtInName ? `${builtInName} · ${t('meraProtocol.builtInReady')}` : t('meraProtocol.builtInReady'),
             status: steps.on,
             children: (
@@ -485,7 +486,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
                 return {
                     title: t('meraProtocol.cantRunHelpTitle'),
                     body: [
-                        para(t('meraProtocol.cantRunHelpIntro'), 'intro'),
+                        planAi !== 'off' ? para(t('meraProtocol.cantRunHelpIntro'), 'intro') : null,
                         requirement('ram', t('meraProtocol.ramLabel'), info?.ramGB != null ? `${info.ramGB} GB` : null),
                         requirement(
                             'os_version',
@@ -564,6 +565,8 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
                         <BetaBadge tone="negative" testID="mera-protocol-on-device-beta" />
                     </View>
                     <StepsAccordion testID="mera-protocol-steps" steps={onDeviceAccordion().filter((s) => s.id !== 'chat' || planAi !== 'off')} doneLabel={t('common.done')} />
+                    {/* A phone that can't run it still holds the file: the way to free the space. */}
+                    {steps.phase === 'cantRun' && keptModel ? <Group style={{ marginTop: 12 }}>{keptModelRow()}</Group> : null}
                     {steps.phase !== 'cantRun' ? (
                         <Pressable
                             testID={`model-license-${relevanceModel.modelId}`}

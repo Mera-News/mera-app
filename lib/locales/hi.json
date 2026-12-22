@@ -473,7 +473,7 @@
     "ramLabel": "6GB+ RAM",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "A15 चिप या नया",
+    "chipLabel": "iPhone 17 या उसके बाद वाला",
     "modeUpdatedOnDeviceTitle": "डिवाइस-पर मोड पर स्विच किया गया",
     "modeUpdatedOnDeviceDescription": "मेरा ऐप का AI अब आपके फ़ोन पर चलता है। समाचार अब भी मेरा ऐप के सर्वर से आते हैं।",
     "modeUpdatedCloudTitle": "क्लाउड पर स्विच किया गया",

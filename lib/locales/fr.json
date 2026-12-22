@@ -481,7 +481,7 @@
     "ramLabel": "6 Go+ de RAM",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "Puce A15 ou plus récente",
+    "chipLabel": "iPhone 17 ou plus récent",
     "modeUpdatedOnDeviceTitle": "Basculé vers le traitement sur l'appareil",
     "modeUpdatedOnDeviceDescription": "Mera AI s'exécute désormais sur votre téléphone. Les actualités viennent toujours des serveurs de Mera.",
     "modeUpdatedCloudTitle": "Basculé vers le cloud",

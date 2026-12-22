@@ -527,7 +527,7 @@
     "ramLabel": "6 ГБ+ ОЗУ",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "Чип A15 или новее",
+    "chipLabel": "iPhone 17 или новее",
     "modeUpdatedOnDeviceTitle": "Переключено на устройство",
     "modeUpdatedOnDeviceDescription": "Мера AI теперь работает на вашем телефоне. Новости по-прежнему приходят с серверов Меры.",
     "modeUpdatedCloudTitle": "Переключено в облако",

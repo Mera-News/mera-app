@@ -461,7 +461,7 @@
     "ramLabel": "RAM 6GB+",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "Chip A15 trở lên",
+    "chipLabel": "iPhone 17 hoặc mới hơn",
     "modeUpdatedOnDeviceTitle": "Đã chuyển sang trên thiết bị",
     "modeUpdatedOnDeviceDescription": "Mera AI giờ chạy ngay trên điện thoại của bạn. Tin tức vẫn đến từ máy chủ của Mera.",
     "modeUpdatedCloudTitle": "Đã chuyển sang đám mây",

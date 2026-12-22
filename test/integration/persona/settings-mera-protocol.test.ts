@@ -5,7 +5,7 @@
 // chat's in-memory file system (the model "on disk" is a manifest the manager reads) and the real toast queue.
 // Mocked: the file system module (an expo-* edge), the built-in model module (scripted per platform) and the
 // llama.rn / device natives from the setup.
-import { act, configure, render, renderHook, waitFor } from '@testing-library/react-native';
+import { act, configure, fireEvent, render, renderHook, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import {
     MODELS_SECTION_KEYS,
@@ -44,16 +44,22 @@ import {
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 
 // The help sheet's native Modal does not load in this project.
-jest.mock('@/components/ui/help-modal', () => ({ HelpModal: () => null }));
+jest.mock('@/components/ui/help-modal', () => ({
+    HelpModal: ({ open, children }: { open?: boolean; children?: unknown }) => (open ? children : null),
+}));
 jest.mock('@/components/ui/gluestack-ui-provider', () => ({
     GluestackUIProvider: ({ children }: { children: unknown }) => children,
 }));
 
 // expo-device with a settable RAM figure: the on-device requirement check reads it.
 let mockTotalMemory: number | undefined;
+let mockModelId: string | undefined;
 jest.mock('expo-device', () => ({
     isDevice: true,
     osVersion: '18.0',
+    get modelId() {
+        return mockModelId;
+    },
     get totalMemory() {
         return mockTotalMemory;
     },
@@ -159,6 +165,7 @@ describe('Mera Protocol settings', () => {
 
     beforeEach(() => {
         mockTotalMemory = undefined;
+        mockModelId = undefined;
         resetFileSystem();
         // Apple Intelligence, available, unless a test installs otherwise.
         installOnDeviceLlm({ platformModel: 'afm', availability: available });
@@ -240,6 +247,42 @@ describe('Mera Protocol settings', () => {
             await waitFor(() => expect(view.getByTestId('mera-protocol-on-device-tab')).toBeTruthy());
             expect(view.queryByTestId('mera-protocol-in-use-cloud') !== null).toBe(shown);
             useSubscriptionStore.getState().reset();
+        }, 30_000);
+    });
+
+    describe('a phone older than iPhone 17 with the model still on it', () => {
+        beforeEach(async () => {
+            await signInFixtureAccount();
+            mockModelId = 'iPhone16,1';
+            putModelsOnDisk();
+        });
+        afterEach(() => useSubscriptionStore.getState().reset());
+
+        it('cannot turn On this phone on, and can still delete the model', async () => {
+            const sent = recordModeUpdates();
+            serverMode(ProcessingMode.OnDevice);
+            useSubscriptionStore.setState({ serverTier: 'none' });
+            const view = await render(React.createElement(MeraProtocolSettingsScreen));
+            await waitFor(() => expect(view.getByTestId('mera-protocol-cant-run')).toBeTruthy());
+            expect(view.queryByTestId('mera-protocol-turn-on')).toBeNull();
+            expect(view.queryByTestId('model-download-' + KEV_ID)).toBeNull();
+            expect(protocol().processingMode).toBe(ProcessingMode.Cloud);
+            expect(sent).toEqual([]);
+            await fireEvent.press(view.getByTestId('mera-protocol-kept-model-action'));
+            await act(async () => settleDialog(useDialogQueue.getState().queue[0].id, true));
+            await waitFor(async () => expect(await isModelDownloaded(KEV_ID)).toBe(false));
+        }, 30_000);
+
+        it('Free is not told that Mera keeps running in Private cloud; a paid plan is', async () => {
+            serverMode(ProcessingMode.OnDevice);
+            useSubscriptionStore.setState({ serverTier: 'none' });
+            const view = await render(React.createElement(MeraProtocolSettingsScreen));
+            await waitFor(() => expect(view.getByTestId('mera-protocol-help-cantRun')).toBeTruthy());
+            await fireEvent.press(view.getByTestId('mera-protocol-help-cantRun'));
+            expect(view.getByTestId('requirement-chip')).toHaveTextContent(/iPhone 17 or newer/);
+            expect(view.queryByText(/keeps running in Private cloud/)).toBeNull();
+            await act(async () => useSubscriptionStore.setState({ serverTier: 'individual' }));
+            expect(view.getByText(/keeps running in Private cloud/)).toBeTruthy();
         }, 30_000);
     });
 

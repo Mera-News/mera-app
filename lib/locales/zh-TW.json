@@ -457,7 +457,7 @@
     "ramLabel": "6GB 以上 RAM",
     "iosVersion": "iOS 16+",
     "androidVersion": "Android 10+",
-    "chipLabel": "A15 晶片或更新版本",
+    "chipLabel": "iPhone 17 或更新機型",
     "modeUpdatedOnDeviceTitle": "已切換至裝置端",
     "modeUpdatedOnDeviceDescription": "梅拉 AI 現在會在你的手機上執行。新聞仍然來自梅拉的伺服器。",
     "modeUpdatedCloudTitle": "已切換至雲端",

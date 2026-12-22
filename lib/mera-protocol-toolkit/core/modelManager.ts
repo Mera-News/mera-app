@@ -26,6 +26,7 @@ import { holdRestart } from '@/lib/app-restart';
 import { recordModelLoad } from './inference-stats';
 import { withLlamaLock } from './llama-lock';
 import { MODEL_CATALOG, RELEVANCE_MODEL } from '@/lib/mera-protocol-toolkit/core/model-catalog';
+import { phoneAllowed } from './systemRequirements';
 import { builtInAvailability } from './text-engine';
 import { prewarm as prewarmNative } from '@/modules/mera-on-device-llm';
 import type {
@@ -532,11 +533,12 @@ export function cancelActiveDownload(): void {
 
 /**
  * Whether a model is downloaded and ready. With no argument, the runnable rule
- * (D37): whether On this phone can run, which is Kev on disk AND the built-in
- * model available right now. Availability is asked fresh every time.
+ * (D37): whether On this phone can run, which is a new enough phone, Kev on disk
+ * AND the built-in model available right now. Availability is asked fresh every time.
  */
 export async function isModelDownloaded(modelId?: string): Promise<boolean> {
   if (modelId === undefined) {
+    if (!phoneAllowed()) return false;
     if (!(await isModelDownloaded(RELEVANCE_MODEL.modelId))) return false;
     return (await builtInAvailability()).available;
   }
