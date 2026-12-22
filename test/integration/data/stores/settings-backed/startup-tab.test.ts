@@ -7,6 +7,8 @@ import { addFact } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { createTopics } from '@/lib/database/services/topic-service';
 import { STARTUP_TAB_SETTING_KEY, parseStartupTab, readStartupTab } from '@/lib/navigation/startup-tab';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useStartupTabStore } from '@/lib/stores/startup-tab-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import * as meraAi from '@/lib/subscription/use-mera-ai';
@@ -33,6 +35,7 @@ const free = () => useSubscriptionStore.setState({ serverTier: 'none' });
 beforeEach(() => {
   resetStore(store);
   meraAi.resetMeraAi();
+  useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
   useSubscriptionStore.getState().reset();
 });
 afterEach(() => restoreFaults());
@@ -145,6 +148,15 @@ describe('a Free reader', () => {
     failSettingRead('last_known_subscription_tier');
     await expect(readStartupTab()).resolves.toBe('library');
     expect(meraAi.getMeraAi()).toBe('unknown');
+  });
+
+  it('opens on For You with On this phone, from the stored rows alone', async () => {
+    await setSetting('last_known_subscription_tier', 'none');
+    await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+    await addFact('I follow Formula 1 racing');
+    await expect(readStartupTab()).resolves.toBe('feed');
+    await store.getState().hydrate();
+    expect(store.getState().startupTab).toBe('feed');
   });
 
   it('is shown Stories by the picker, and a pick persists', async () => {

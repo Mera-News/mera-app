@@ -12,6 +12,7 @@ import { StepsAccordion, type AccordionStep } from '@/components/ui/steps-accord
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
+import { usePlanAi } from '@/lib/subscription/use-mera-ai';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { BUILT_IN_MODEL_NAME } from '@/lib/mera-protocol-toolkit/core/downloadService';
 import { averageMs, hasAnyStat } from '@/lib/mera-protocol-toolkit/core/inference-stats';
@@ -98,6 +99,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
         handleDeleteModel,
     } = useMeraProtocolSettings();
     const showChatGroup = useShowChatGroup();
+    const planAi = usePlanAi();
     const insets = useSafeAreaInsets();
     // The topic stays set while the card fades out, so its text never blanks mid-close.
     const [help, setHelp] = useState<{ topic: HelpTopic; open: boolean } | null>(null);
@@ -561,7 +563,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
                         ) : null}
                         <BetaBadge tone="negative" testID="mera-protocol-on-device-beta" />
                     </View>
-                    <StepsAccordion testID="mera-protocol-steps" steps={onDeviceAccordion()} doneLabel={t('common.done')} />
+                    <StepsAccordion testID="mera-protocol-steps" steps={onDeviceAccordion().filter((s) => s.id !== 'chat' || planAi !== 'off')} doneLabel={t('common.done')} />
                     {steps.phase !== 'cantRun' ? (
                         <Pressable
                             testID={`model-license-${relevanceModel.modelId}`}

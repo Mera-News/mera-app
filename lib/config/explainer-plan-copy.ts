@@ -1,6 +1,6 @@
 import { PLAN_NAMES } from '@/lib/config/plan-names';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
-import { getMeraAi, type MeraAi } from '@/lib/subscription/use-mera-ai';
+import { getPlanAi, type MeraAi } from '@/lib/subscription/use-mera-ai';
 
 // What the host tells the package's explainer about plans (PlatformHost.explainerPlanCopy).
 // There is no server copy field, so the sentences are built from the billing data the app already
@@ -40,5 +40,5 @@ export function buildExplainerPlanCopy(i: Inputs): BuiltExplainerPlanCopy {
 /** Read at every answer, from the live stores. */
 export function currentExplainerPlanCopy(): BuiltExplainerPlanCopy {
   const s = useSubscriptionStore.getState();
-  return buildExplainerPlanCopy({ trialOffer: s.trialOffer, trialEndsAt: s.trialEndsAt, meraAi: getMeraAi(), now: Date.now() });
+  return buildExplainerPlanCopy({ trialOffer: s.trialOffer, trialEndsAt: s.trialEndsAt, meraAi: getPlanAi(), now: Date.now() });
 }

@@ -1,6 +1,9 @@
-// Mera AI access: one answer for the For You tab, chat and every background wake.
+// Mera AI, two answers. ACCESS (`getMeraAi`, `useMeraAi`) is the one for the For You tab, chat and
+// every background wake: may Mera AI run? PLAN (`getPlanAi`, `usePlanAi`) is which plan the reader is
+// on. They differ in one case: a Free plan is 'off', but ACCESS is 'on' while processing is On this
+// phone (free there). Cloud chat stays paid, so the watch switches it off for a Free plan.
 //
-// `'on'` is an effective tier of individual or professional (a paid plan, the 30-day trial, a live
+// PLAN: `'on'` is an effective tier of individual or professional (a paid plan, the 30-day trial, a live
 // launch grant), and starter while the server still answers it (enforcement off). `'off'` is Free.
 // `'unknown'` is "nothing has answered yet": the lock never renders for it, and AI work is allowed
 // (the gateway refuses a Free account by itself, and the package maps that refusal).
@@ -12,6 +15,7 @@
 // The package reads `meraAiAllowed` at call time and needs `notifyMeraAiAccessChange()` on every
 // flip, so the watch below calls it on each store change and by timer at the trial's end.
 
+import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { readLastKnownTier } from '@/lib/subscription/last-known-tier';
 import { DEV_FORCE_AI_ACCESS } from '@/lib/config/feature-gates';
@@ -54,13 +58,33 @@ function read(now: number): MeraAi {
   });
 }
 
-/** Imperative twin of `useMeraAi`, for the host, the scheduler and background wakes. */
-export function getMeraAi(): MeraAi {
+// Required at call time, like the settings service below: the store opens the database on import.
+type ProtocolStore = typeof import('@/lib/stores/mera-protocol-store');
+const protocol = (): ProtocolStore => require('@/lib/stores/mera-protocol-store');
+
+const onThisPhone = (): boolean => protocol().useMeraProtocolStore.getState().processingMode === ProcessingMode.OnDevice;
+
+/** Which plan: 'off' is Free, whatever the processing mode. */
+export function getPlanAi(): MeraAi {
   return read(Date.now());
 }
 
-/** Reactive: the verdict only, so a component re-renders when it flips. */
+/** May Mera AI run: for the host, the scheduler and background wakes. */
+export function getMeraAi(): MeraAi {
+  const plan = getPlanAi();
+  return plan === 'off' && onThisPhone() ? 'on' : plan;
+}
+
+/** Reactive `getMeraAi`: re-renders when the plan or the mode flips it. */
 export function useMeraAi(): MeraAi {
+  const plan = usePlanAi();
+  const { useIsOnDeviceProcessing } = protocol();
+  const onDevice = useIsOnDeviceProcessing();
+  return plan === 'off' && onDevice ? 'on' : plan;
+}
+
+/** Reactive `getPlanAi`: the verdict only, so a component re-renders when it flips. */
+export function usePlanAi(): MeraAi {
   return useSubscriptionStore((s) =>
     deriveMeraAi({
       serverTier: s.serverTier,
@@ -116,7 +140,13 @@ function armTrialTimer(): void {
   }, Math.min(at - Date.now(), MAX_TIMER_MS));
 }
 
-/** One watch per process: notify on every store change, arm the trial-end timer, re-read on foreground. */
+/** Cloud chat is paid. Only a known Free plan switches it off; 'unknown' never does. */
+function keepChatOnPhone(): void {
+  const p = protocol().useMeraProtocolStore.getState();
+  if (p.chatInCloud && p.processingMode === ProcessingMode.OnDevice && getPlanAi() === 'off') p.setChatInCloud(false);
+}
+
+/** One watch per process: notify on every plan or mode change, arm the trial-end timer, re-read on foreground. */
 export function startMeraAiWatch(): void {
   if (unwatch) return;
   let lastEnds = useSubscriptionStore.getState().trialEndsAt;
@@ -125,6 +155,14 @@ export function startMeraAiWatch(): void {
       lastEnds = s.trialEndsAt;
       armTrialTimer();
     }
+    keepChatOnPhone();
+    notify();
+  });
+  // Mode and cloud chat only: every notify clears the package's plan-refusal hold, and download
+  // progress writes this store many times a second.
+  const offMode = protocol().useMeraProtocolStore.subscribe((s, prev) => {
+    if (s.processingMode === prev.processingMode && s.chatInCloud === prev.chatInCloud) return;
+    keepChatOnPhone();
     notify();
   });
   const { AppState } = require('react-native') as typeof import('react-native');
@@ -133,19 +171,24 @@ export function startMeraAiWatch(): void {
   });
   unwatch = () => {
     off();
+    offMode();
     sub.remove();
   };
   armTrialTimer();
+  keepChatOnPhone();
 }
 
 /**
- * Load the rows a cold start reads: the last resolved tier, the trial's end and the mirrored offer.
+ * Load the rows a cold start reads: the processing mode, the last resolved tier, the trial's end and
+ * the mirrored offer.
  * Memoised per process. A wake never runs `hydrateAllStores`, so each background entry calls this.
  * Never rejects: an unreadable row is no row.
  */
 export function hydrateMeraAi(): Promise<void> {
   hydrating ??= (async () => {
     try {
+      // A wake hydrates nothing else, and the access answer needs the mode. Never rejects.
+      await protocol().useMeraProtocolStore.getState().hydrateFromDb();
       const [tier, ends, offerRaw, usedRaw] = await Promise.all([
         readLastKnownTier(),
         settings().getSetting(TRIAL_ENDS_AT_KEY),

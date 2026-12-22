@@ -10,7 +10,9 @@ import FeedPages from '@/components/custom/feed/FeedPages';
 import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
@@ -63,6 +65,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   useSubscriptionStore.getState().reset();
   resetMeraAi();
+  useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
   resetEntitlementSyncState();
   resetPendingPage();
   clearAppSheet();
@@ -208,6 +211,22 @@ describe('For You while Mera AI is off', () => {
     await fireEvent.press(view.getByTestId('feed-locked-try'));
     await waitFor(() => expect(view.getByText('Something went wrong. Try again.')).toBeTruthy());
     expect(view.getByTestId('feed-locked-try')).toBeTruthy();
+  });
+});
+
+describe('Free with On this phone', () => {
+  const mode = (processingMode: ProcessingMode) => act(async () => useMeraProtocolStore.setState({ processingMode }));
+
+  it('unlocks For You on the phone and locks it again on Private cloud', async () => {
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    expect(view.getByTestId('feed-locked')).toBeTruthy();
+    await mode(ProcessingMode.OnDevice);
+    expect(view.getByTestId('tab-pages')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked')).toBeNull();
+    await mode(ProcessingMode.Cloud);
+    expect(view.getByTestId('feed-locked')).toBeTruthy();
+    expect(view.queryByTestId('tab-pages')).toBeNull();
   });
 });
 

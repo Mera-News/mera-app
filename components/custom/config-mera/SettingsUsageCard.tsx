@@ -6,7 +6,7 @@ import { getActiveTier } from '@/lib/revenuecat';
 import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { usePlanPromo } from '@/lib/subscription/plan-promo';
 import { startTrial, useServerTrialOffer, type TrialStartResult } from '@/lib/subscription/trial';
-import { useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { usePlanAi } from '@/lib/subscription/use-mera-ai';
 import { toastManager } from '@/lib/toast-manager';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -87,7 +87,7 @@ const SettingsUsageCard: React.FC = () => {
     const trialOffer = useServerTrialOffer();
     const trialEndsAt = useSubscriptionStore((s) => s.trialEndsAt);
     const serverPaid = useSubscriptionStore((s) => s.serverPaid);
-    const meraAi = useMeraAi();
+    const planAi = usePlanAi();
     const card: PlanCardState = planCardAction({
         loaded: planDisplay.known,
         paidTier: planDisplay.tier,
@@ -154,7 +154,7 @@ const SettingsUsageCard: React.FC = () => {
                     <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{buttonText}</Text>
                 </Pressable>
             </View>
-            {meraAi === 'off' ? null : <ReadingMeter size="card" {...reading} />}
+            {planAi === 'off' ? null : <ReadingMeter size="card" {...reading} />}
         </View>
     );
 };

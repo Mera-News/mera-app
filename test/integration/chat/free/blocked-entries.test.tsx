@@ -9,11 +9,18 @@ import path from 'path';
 import { useArticleActions } from '@/components/custom/cards/use-article-actions';
 import { runNotificationAction, shownActions, tapNotification } from '@/components/custom/notifications/notification-actions';
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { setSetting } from '@/lib/database/services/setting-service';
+import { chatRunsInCloud } from '@/lib/llm/chat-cloud';
+import { cloudChatStream, cloudComplete } from '@/lib/llm/cloudComplete';
+import { prewarmCloudChat } from '@/lib/llm/prewarm';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
-import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
+import { hydrateMeraAi, resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { __resetMeraAiAccessForTests } from '@/lib/subscription/ai-access-gate';
+import { server } from '@/test/helpers';
 import '@/lib/app-host';
 
 jest.mock('@/components/custom/nav/navigate-to-page', () => ({ navigateToPage: jest.fn() }));
@@ -67,6 +74,35 @@ describe.each(entries)('Free: %s', (_name, run) => {
     expect(router.push).toHaveBeenCalledWith(PAYWALL_ROUTE);
     expect(navigateToPage).not.toHaveBeenCalledWith('feed');
     chatClosed();
+  });
+});
+
+describe('Free with On this phone', () => {
+  afterEach(() => useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud, chatInCloud: false }));
+
+  it('opens the chat and sends nothing to the cloud, a stored cloud chat included', async () => {
+    goFree(true);
+    await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+    await setSetting('mera_chat_in_cloud', 'true');
+    await hydrateMeraAi();
+    const sent: string[] = [];
+    const record = ({ request }: { request: Request }) => sent.push(request.url);
+    server.events.on('request:start', record);
+
+    useFloatingChatStore.getState().expand(ARTICLE);
+    expect(useFloatingChatStore.getState().isExpanded).toBe(true);
+    expect(navigateToPage).not.toHaveBeenCalled();
+    expect(chatRunsInCloud()).toBe(false);
+    prewarmCloudChat({ ping: true, routing: true });
+    const messages = [{ role: 'user' as const, content: 'hi' }];
+    await expect(cloudComplete({ model: 'm', messages, purpose: 'chat' } as never)).rejects.toMatchObject({ name: 'OnDeviceModeError' });
+    await expect(
+      (async () => { for await (const _ of cloudChatStream({ model: 'm', messages } as never) as AsyncIterable<unknown>) void _; })(),
+    ).rejects.toMatchObject({ name: 'OnDeviceModeError' });
+    await new Promise((r) => setTimeout(r, 50));
+    server.events.removeListener('request:start', record);
+    expect(sent).toEqual([]);
+    useFloatingChatStore.getState().collapse(); // the store is shared with the cases below
   });
 });
 

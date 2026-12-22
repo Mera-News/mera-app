@@ -6,6 +6,8 @@ import { router } from 'expo-router';
 import React from 'react';
 
 import SettingsUsageCard from '@/components/custom/config-mera/SettingsUsageCard';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
@@ -35,6 +37,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     jest.clearAllMocks();
     useSubscriptionStore.getState().reset();
+    useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
 });
 
 it('Free with a trial on offer reads Free, Try free; a tap starts the trial and opens Profile with Add a fact', async () => {
@@ -86,6 +89,17 @@ it('Free shows no usage meter', async () => {
     free(false);
     await render(<SettingsUsageCard />);
     await screen.findByText('Subscribe');
+    await act(async () => undefined);
+    expect(screen.queryByTestId('reading-meter', { includeHiddenElements: true })).toBeNull();
+    expect(screen.queryByTestId('reading-mode', { includeHiddenElements: true })).toBeNull();
+});
+
+it('Free with On this phone is still Free: Try free stays and there is no meter', async () => {
+    free(true);
+    useMeraProtocolStore.setState({ processingMode: ProcessingMode.OnDevice });
+    await render(<SettingsUsageCard />);
+    expect(await screen.findByText('Free')).toBeTruthy();
+    expect(await screen.findByText('Try free')).toBeTruthy();
     await act(async () => undefined);
     expect(screen.queryByTestId('reading-meter', { includeHiddenElements: true })).toBeNull();
     expect(screen.queryByTestId('reading-mode', { includeHiddenElements: true })).toBeNull();

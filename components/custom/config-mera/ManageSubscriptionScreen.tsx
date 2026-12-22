@@ -11,7 +11,7 @@ import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
 import { useSupportAction } from '@/lib/intercom';
 import { useColors } from '@/lib/theme/tokens';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
-import { useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { usePlanAi } from '@/lib/subscription/use-mera-ai';
 import { planCardAction } from './plan-card';
 import ReadingMeter, { useReadingFetch } from './ReadingMeter';
 import { useManageSubscription } from './useManageSubscription';
@@ -60,7 +60,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
     const confirming = purchaseStatus === 'confirming';
     const trialEndsAt = useSubscriptionStore((s) => s.trialEndsAt);
     const serverPaid = useSubscriptionStore((s) => s.serverPaid);
-    const meraAi = useMeraAi();
+    const planAi = usePlanAi();
     // A running trial answers `individual` from the server but is not a paid plan: it is checked before the granted branch below.
     const trial = planCardAction({ loaded: true, paidTier: planDisplay.tier, paid: planDisplay.pending || serverPaid === true, trialEndsAt, trialOffer: null, now: Date.now() }).trialEndsAt;
     const plansOpened = useRef(false);
@@ -194,7 +194,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
                         </View>
 
                         {/* Free reads nothing for you: no meter and no analysed counts. */}
-                        {meraAi === 'off' ? null : (
+                        {planAi === 'off' ? null : (
                             <>
                                 <View testID="manage-usage" style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
                                     <ReadingMeter size="screen" {...reading} />

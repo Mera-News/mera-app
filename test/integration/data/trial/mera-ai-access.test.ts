@@ -2,12 +2,15 @@
 // signal the package needs. Real subscription store, real settings rows (in-memory DB), real client
 // gate; the host is the app's own registered one. Nothing mocked.
 import { onMeraAiAccessChange, meraAiAllowed, __resetMeraAiAccessForTests } from '@/lib/subscription/ai-access-gate';
-import { deleteSetting, setSetting } from '@/lib/database/services/setting-service';
+import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { LAST_KNOWN_TIER_SETTING_KEY } from '@/lib/subscription/last-known-tier';
 import {
     deriveMeraAi,
     getMeraAi,
+    getPlanAi,
     hydrateMeraAi,
     resetMeraAi,
     TRIAL_ENDS_AT_KEY,
@@ -81,5 +84,73 @@ describe('the host answer and the flip signal', () => {
 
         await deleteSetting(TRIAL_ENDS_AT_KEY);
         await deleteSetting(LAST_KNOWN_TIER_SETTING_KEY);
+    });
+});
+
+describe('Mera AI on this phone', () => {
+    const mode = (processingMode: ProcessingMode) => useMeraProtocolStore.setState({ processingMode });
+    const plan = (subscriptionTier: string) => useSubscriptionStore.getState().setServerBilling({ subscriptionTier });
+    const settle = () => new Promise((r) => setTimeout(r, 20));
+
+    beforeEach(() => {
+        useSubscriptionStore.getState().reset();
+        resetMeraAi();
+        __resetMeraAiAccessForTests();
+        useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud, chatInCloud: false });
+    });
+
+    it('turns Free on while On this phone, and only then', () => {
+        plan('none');
+        expect(getMeraAi()).toBe('off');
+        mode(ProcessingMode.OnDevice);
+        expect(getMeraAi()).toBe('on');
+        expect(getPlanAi()).toBe('off');
+    });
+
+    it('leaves unknown unknown', () => {
+        mode(ProcessingMode.OnDevice);
+        expect(getMeraAi()).toBe('unknown');
+        expect(getPlanAi()).toBe('unknown');
+    });
+
+    it('tells subscribers when the mode flips, both ways', async () => {
+        const seen: boolean[] = [];
+        onMeraAiAccessChange((allowed) => seen.push(allowed));
+        await hydrateMeraAi();
+        plan('none');
+        mode(ProcessingMode.OnDevice);
+        mode(ProcessingMode.Cloud);
+        expect(seen).toEqual([false, true, false]);
+    });
+
+    it('a cold start reads the stored mode before it settles', async () => {
+        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        await hydrateMeraAi();
+        expect(getMeraAi()).toBe('on');
+        expect(getPlanAi()).toBe('off');
+    });
+
+    it('switches cloud chat off on Free, stored row included, and again if it comes back', async () => {
+        await setSetting(LAST_KNOWN_TIER_SETTING_KEY, 'none');
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        await setSetting('mera_chat_in_cloud', 'true');
+        await hydrateMeraAi();
+        expect(useMeraProtocolStore.getState().chatInCloud).toBe(false);
+        await settle();
+        expect(await getSetting('mera_chat_in_cloud')).toBe('false');
+        useMeraProtocolStore.setState({ chatInCloud: true });
+        expect(useMeraProtocolStore.getState().chatInCloud).toBe(false);
+    });
+
+    it.each([
+        ['the plan is unknown', null],
+        ['the plan is paid', 'individual'],
+    ])('keeps cloud chat while %s', async (_name, tier) => {
+        if (tier) await setSetting(LAST_KNOWN_TIER_SETTING_KEY, tier);
+        await setSetting('mera_processing_mode', ProcessingMode.OnDevice);
+        await setSetting('mera_chat_in_cloud', 'true');
+        await hydrateMeraAi();
+        expect(useMeraProtocolStore.getState().chatInCloud).toBe(true);
     });
 });
