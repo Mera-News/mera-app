@@ -563,7 +563,7 @@
     "stepChatTitle": "Chat Mera",
     "turnOn": "Bật",
     "chatInCloudTitle": "Dùng Đám mây riêng cho chat",
-    "chatInCloudNote": "Một mô hình mạnh hơn cho chat, có tìm kiếm web và kiểm chứng thông tin. Cuộc trò chuyện của bạn được mã hóa, nên Mera Labs không thể đọc. Từ khóa tìm kiếm đi qua máy chủ của Mera. Bảng tin của bạn vẫn ở trên điện thoại này.",
+    "chatInCloudNote": "Một mô hình mạnh hơn cho chat, có tìm kiếm web và kiểm chứng thông tin. Cuộc trò chuyện của bạn được mã hóa, nên Mera Labs không thể đọc. Bảng tin của bạn vẫn ở trên điện thoại này.",
     "webSearchLine": "Từ khóa tìm kiếm đi qua máy chủ của Mera.",
     "helpWebSearchOff": "Nếu tắt, chat Mera sẽ không tìm kiếm trên web.",
     "skipNotesLine": "Bài viết mới xuất hiện nhanh hơn.",
@@ -2340,7 +2340,7 @@
           },
           "web-search": {
             "headline": "Tìm kiếm web trong trò chuyện",
-            "body": "Bật theo mặc định. Khi bật, Mera có thể tra cứu thông tin giữa cuộc trò chuyện. Những gì rời khỏi điện thoại của bạn khi đó?",
+            "body": "Bật theo mặc định. Khi bật, Mera có thể tra cứu thông tin giữa cuộc trò chuyện. Máy chủ của Mera có thể đọc những gì khi làm vậy?",
             "choose": {
               "whole-question": {
                 "label": "Toàn bộ tin nhắn của bạn",

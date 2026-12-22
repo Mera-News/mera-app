@@ -559,7 +559,7 @@
     "stepChatTitle": "Chat Mera",
     "turnOn": "Aktifkan",
     "chatInCloudTitle": "Pakai Cloud pribadi untuk chat",
-    "chatInCloudNote": "Model yang lebih mumpuni untuk chat, dengan pencarian web dan cek fakta. Chat Anda terenkripsi, jadi Mera Labs tidak bisa membacanya. Kata pencarian melewati server Mera. Feed Anda tetap di ponsel ini.",
+    "chatInCloudNote": "Model yang lebih mumpuni untuk chat, dengan pencarian web dan cek fakta. Chat Anda terenkripsi, jadi Mera Labs tidak bisa membacanya. Feed Anda tetap di ponsel ini.",
     "webSearchLine": "Kata pencarian melewati server Mera.",
     "helpWebSearchOff": "Jika dinonaktifkan, chat Mera tidak akan mencari di web.",
     "skipNotesLine": "Artikel baru muncul lebih cepat.",
@@ -2336,7 +2336,7 @@
           },
           "web-search": {
             "headline": "Pencarian web dalam chat",
-            "body": "Aktif secara default. Saat aktif, Mera dapat mencari sesuatu di tengah percakapan. Apa yang meninggalkan ponsel Anda saat itu?",
+            "body": "Aktif secara default. Saat aktif, Mera dapat mencari sesuatu di tengah percakapan. Apa yang dapat dibaca server Mera saat itu?",
             "choose": {
               "whole-question": {
                 "label": "Pesan keseluruhan Anda",

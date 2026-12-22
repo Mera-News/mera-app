@@ -1090,7 +1090,7 @@
     "stepChatTitle": "Sgwrs Mera",
     "turnOn": "Trowch ymlaen",
     "chatInCloudTitle": "Defnyddio'r cwmwl preifat ar gyfer sgwrs",
-    "chatInCloudNote": "Model mwy galluog ar gyfer sgwrs, gyda chwilio gwe a gwiriadau ffeithiau. Mae eich sgwrs wedi'i hamgryptio, felly ni all Mera Labs ei darllen. Mae geiriau chwilio yn mynd trwy weinydd Mera. Mae eich porthiant yn aros ar y ffôn hwn.",
+    "chatInCloudNote": "Model mwy galluog ar gyfer sgwrs, gyda chwilio gwe a gwiriadau ffeithiau. Mae eich sgwrs wedi'i hamgryptio, felly ni all Mera Labs ei darllen. Mae eich porthiant yn aros ar y ffôn hwn.",
     "webSearchLine": "Mae geiriau chwilio yn mynd trwy weinydd Mera.",
     "helpWebSearchOff": "Diffoddwch hyn ac ni fydd sgwrs Mera yn chwilio'r we.",
     "skipNotesLine": "Mae erthyglau newydd yn ymddangos yn gyflymach.",
@@ -2687,7 +2687,7 @@
           },
           "web-search": {
             "headline": "Chwilio'r we mewn sgwrs",
-            "body": "Ymlaen yn ddiofyn. Gyda hyn ymlaen, gall Mera chwilio am rywbeth yng nghanol sgwrs. Beth sy'n gadael eich ffôn pan wna hynny?",
+            "body": "Ymlaen yn ddiofyn. Gyda hyn ymlaen, gall Mera chwilio am rywbeth yng nghanol sgwrs. Beth all gweinydd Mera ei ddarllen pan wna hynny?",
             "choose": {
               "whole-question": {
                 "label": "Eich neges gyfan",

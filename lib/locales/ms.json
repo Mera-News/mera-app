@@ -915,7 +915,7 @@
     "stepChatTitle": "Sembang Mera",
     "turnOn": "Hidupkan",
     "chatInCloudTitle": "Guna Awan persendirian untuk sembang",
-    "chatInCloudNote": "Model yang lebih mampu untuk sembang, dengan carian web dan semakan fakta. Sembang anda disulitkan, jadi Mera Labs tidak dapat membacanya. Perkataan carian melalui pelayan Mera. Suapan anda kekal pada telefon ini.",
+    "chatInCloudNote": "Model yang lebih mampu untuk sembang, dengan carian web dan semakan fakta. Sembang anda disulitkan, jadi Mera Labs tidak dapat membacanya. Suapan anda kekal pada telefon ini.",
     "webSearchLine": "Perkataan carian melalui pelayan Mera.",
     "helpWebSearchOff": "Matikan ini dan Sembang Mera tidak akan mencari di web.",
     "skipNotesLine": "Artikel baharu muncul lebih cepat.",
@@ -2432,7 +2432,7 @@
           },
           "web-search": {
             "headline": "Carian web dalam sembang",
-            "body": "Dihidupkan secara lalai. Apabila ia hidup, Mera boleh mencari sesuatu semasa perbualan. Apakah yang meninggalkan telefon anda apabila ia berbuat demikian?",
+            "body": "Dihidupkan secara lalai. Apabila ia hidup, Mera boleh mencari sesuatu semasa perbualan. Apakah yang boleh dibaca oleh pelayan Mera apabila ia berbuat demikian?",
             "choose": {
               "whole-question": {
                 "label": "Seluruh mesej anda",

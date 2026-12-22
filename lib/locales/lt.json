@@ -1020,7 +1020,7 @@
     "stepChatTitle": "Mera pokalbis",
     "turnOn": "Įjungti",
     "chatInCloudTitle": "Pokalbiui naudoti privatų debesį",
-    "chatInCloudNote": "Pajėgesnis pokalbių modelis, su paieška internete ir faktų tikrinimu. Jūsų pokalbis užšifruotas, todėl Mera Labs negali jo skaityti. Paieškos žodžiai keliauja per Mera serverį. Jūsų srautas lieka šiame telefone.",
+    "chatInCloudNote": "Pajėgesnis pokalbių modelis, su paieška internete ir faktų tikrinimu. Jūsų pokalbis užšifruotas, todėl Mera Labs negali jo skaityti. Jūsų srautas lieka šiame telefone.",
     "webSearchLine": "Paieškos žodžiai keliauja per Mera serverį.",
     "helpWebSearchOff": "Išjunkite tai, ir Mera pokalbis neieškos internete.",
     "skipNotesLine": "Nauji straipsniai pasirodo greičiau.",
@@ -2585,7 +2585,7 @@
           },
           "web-search": {
             "headline": "Interneto paieška pokalbyje",
-            "body": "Įjungta pagal numatymą. Kai ji įjungta, Mera gali ką nors paieškoti pokalbio metu. Kas išeina iš telefono, kai ji tai daro?",
+            "body": "Įjungta pagal numatymą. Kai ji įjungta, Mera gali ką nors paieškoti pokalbio metu. Ką Mera serveris gali perskaityti, kai ji tai daro?",
             "choose": {
               "whole-question": {
                 "label": "Visa tavo žinutė",

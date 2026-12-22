@@ -950,7 +950,7 @@
     "stepChatTitle": "Mera-keskustelu",
     "turnOn": "Ota käyttöön",
     "chatInCloudTitle": "Käytä keskusteluun Yksityistä pilveä",
-    "chatInCloudNote": "Kykenevämpi malli keskusteluun, jossa on verkkohaku ja tosiasiatarkistukset. Keskustelusi on salattu, joten Mera Labs ei voi lukea sitä. Hakusanat kulkevat Meran palvelimen kautta. Syötteesi pysyy tällä puhelimella.",
+    "chatInCloudNote": "Kykenevämpi malli keskusteluun, jossa on verkkohaku ja tosiasiatarkistukset. Keskustelusi on salattu, joten Mera Labs ei voi lukea sitä. Syötteesi pysyy tällä puhelimella.",
     "webSearchLine": "Hakusanat kulkevat Meran palvelimen kautta.",
     "helpWebSearchOff": "Jos laitat tämän pois päältä, Mera-keskustelu ei hae verkosta.",
     "skipNotesLine": "Uudet artikkelit näkyvät nopeammin.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Verkkohaku keskustelussa",
-            "body": "Oletuksena päällä. Kun se on päällä, Mera voi etsiä tietoa keskustelun aikana. Mitä puhelimesta lähtee, kun se tekee niin?",
+            "body": "Oletuksena päällä. Kun se on päällä, Mera voi etsiä tietoa keskustelun aikana. Mitä Meran palvelin voi lukea, kun se tekee niin?",
             "choose": {
               "whole-question": {
                 "label": "Koko viestisi",

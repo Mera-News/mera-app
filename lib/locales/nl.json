@@ -577,7 +577,7 @@
     "stepChatTitle": "Mera-chat",
     "turnOn": "Aanzetten",
     "chatInCloudTitle": "Privécloud gebruiken voor chat",
-    "chatInCloudNote": "Een krachtiger model voor chat, met websearch en factchecks. Je chat is versleuteld, dus Mera Labs kan die niet lezen. Zoekwoorden gaan via de server van Mera. Je feed blijft op deze telefoon.",
+    "chatInCloudNote": "Een krachtiger model voor chat, met websearch en factchecks. Je chat is versleuteld, dus Mera Labs kan die niet lezen. Je feed blijft op deze telefoon.",
     "webSearchLine": "Zoekwoorden gaan via de server van Mera.",
     "helpWebSearchOff": "Zet je dit uit, dan zoekt de Mera-chat niet op het web.",
     "skipNotesLine": "Nieuwe artikelen verschijnen sneller.",
@@ -2362,7 +2362,7 @@
           },
           "web-search": {
             "headline": "Websearch in chat",
-            "body": "Standaard aan. Als het aanstaat, kan Mera midden in het gesprek iets opzoeken. Wat verlaat je telefoon als dat gebeurt?",
+            "body": "Standaard aan. Als het aanstaat, kan Mera midden in het gesprek iets opzoeken. Wat kan de server van Mera lezen als dat gebeurt?",
             "choose": {
               "whole-question": {
                 "label": "Je hele bericht",

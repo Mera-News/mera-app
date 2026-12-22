@@ -950,7 +950,7 @@
     "stepChatTitle": "Mazungumzo ya Mera",
     "turnOn": "Washa",
     "chatInCloudTitle": "Tumia Wingu la Faragha kwa mazungumzo",
-    "chatInCloudNote": "Modeli yenye uwezo zaidi kwa mazungumzo, yenye utafutaji wa wavuti na ukaguzi wa ukweli. Mazungumzo yako yamesimbwa, kwa hiyo Mera Labs haiwezi kuisoma. Maneno ya utafutaji yanapitia kwenye seva za Mera. Mlisho wako unabaki kwenye simu hii.",
+    "chatInCloudNote": "Modeli yenye uwezo zaidi kwa mazungumzo, yenye utafutaji wa wavuti na ukaguzi wa ukweli. Mazungumzo yako yamesimbwa, kwa hiyo Mera Labs haiwezi kuisoma. Mlisho wako unabaki kwenye simu hii.",
     "webSearchLine": "Maneno ya utafutaji yanapitia kwenye seva za Mera.",
     "helpWebSearchOff": "Ukizima hili, Mazungumzo ya Mera hayatatafuta wavuti.",
     "skipNotesLine": "Makala mpya huonekana haraka zaidi.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Utafutaji wa wavuti kwenye mazungumzo",
-            "body": "Imewashwa kwa chaguo-msingi. Ikiwa imewashwa, Mera anaweza kutafuta kitu katikati ya mazungumzo. Nini kinatoka kwenye simu yako anapofanya hivyo?",
+            "body": "Imewashwa kwa chaguo-msingi. Ikiwa imewashwa, Mera anaweza kutafuta kitu katikati ya mazungumzo. Seva za Mera zinaweza kusoma nini anapotafuta?",
             "choose": {
               "whole-question": {
                 "label": "Ujumbe wako wote",

@@ -950,7 +950,7 @@
     "stepChatTitle": "Mera-chatt",
     "turnOn": "Slå på",
     "chatInCloudTitle": "Använd Privat moln för chatt",
-    "chatInCloudNote": "En mer kapabel modell för chatt, med webbsökning och faktakontroller. Din chatt är krypterad, så Mera Labs kan inte läsa den. Sökord går via Meras server. Ditt flöde stannar på den här telefonen.",
+    "chatInCloudNote": "En mer kapabel modell för chatt, med webbsökning och faktakontroller. Din chatt är krypterad, så Mera Labs kan inte läsa den. Ditt flöde stannar på den här telefonen.",
     "webSearchLine": "Sökord går via Meras server.",
     "helpWebSearchOff": "Stäng av detta så söker inte Mera-chatten på webben.",
     "skipNotesLine": "Nya artiklar visas snabbare.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Webbsökning i chatten",
-            "body": "Påslagen som standard. När den är på kan Mera slå upp något mitt i samtalet. Vad lämnar telefonen när det sker?",
+            "body": "Påslagen som standard. När den är på kan Mera slå upp något mitt i samtalet. Vad kan Meras server läsa när det sker?",
             "choose": {
               "whole-question": {
                 "label": "Hela ditt meddelande",

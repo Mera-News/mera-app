@@ -985,7 +985,7 @@
     "stepChatTitle": "Mera razgovor",
     "turnOn": "Uključi",
     "chatInCloudTitle": "Koristi privatni oblak za razgovor",
-    "chatInCloudNote": "Sposobniji model za razgovor, s pretragom weba i provjerom činjenica. Tvoj razgovor je šifriran, pa ga Mera Labs ne može čitati. Riječi za pretragu prolaze kroz poslužitelj Mera. Tvoj feed ostaje na ovom telefonu.",
+    "chatInCloudNote": "Sposobniji model za razgovor, s pretragom weba i provjerom činjenica. Tvoj razgovor je šifriran, pa ga Mera Labs ne može čitati. Tvoj feed ostaje na ovom telefonu.",
     "webSearchLine": "Riječi za pretragu prolaze kroz poslužitelj Mera.",
     "helpWebSearchOff": "Ako ovo isključiš, Mera razgovor neće pretraživati web.",
     "skipNotesLine": "Novi članci se pojavljuju brže.",
@@ -2534,7 +2534,7 @@
           },
           "web-search": {
             "headline": "Web pretraga u razgovoru",
-            "body": "Uključeno je zadano. Kad je uključeno, Mera može nešto potražiti usred razgovora. Što napušta telefon kad to učini?",
+            "body": "Uključeno je zadano. Kad je uključeno, Mera može nešto potražiti usred razgovora. Što poslužitelj Mera može pročitati kad to učini?",
             "choose": {
               "whole-question": {
                 "label": "Cijela tvoja poruka",

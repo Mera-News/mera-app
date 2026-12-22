@@ -950,7 +950,7 @@
     "stepChatTitle": "Babilo kun Mera",
     "turnOn": "Ŝalti",
     "chatInCloudTitle": "Uzi Privatan nubon por babilo",
-    "chatInCloudNote": "Pli kapabla modelo por babilo, kun retserĉo kaj faktokontroloj. Via babilo estas ĉifrita, do Mera Labs ne povas legi ĝin. Serĉvortoj iras tra la servilo de Mera. Via fluo restas en ĉi tiu telefono.",
+    "chatInCloudNote": "Pli kapabla modelo por babilo, kun retserĉo kaj faktokontroloj. Via babilo estas ĉifrita, do Mera Labs ne povas legi ĝin. Via fluo restas en ĉi tiu telefono.",
     "webSearchLine": "Serĉvortoj iras tra la servilo de Mera.",
     "helpWebSearchOff": "Se vi malŝaltas ĉi tion, Babilo kun Mera ne serĉos en la reto.",
     "skipNotesLine": "Novaj artikoloj aperas pli rapide.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Retserĉo en babilado",
-            "body": "Ŝaltita defaŭlte. Kun ĝi ŝaltita, Mera povas serĉi ion meze de la konversacio. Kio foriras de via telefono, kiam ĝi faras tion?",
+            "body": "Ŝaltita defaŭlte. Kun ĝi ŝaltita, Mera povas serĉi ion meze de la konversacio. Kion la servilo de Mera povas legi, kiam ĝi faras tion?",
             "choose": {
               "whole-question": {
                 "label": "Via tuta mesaĝo",

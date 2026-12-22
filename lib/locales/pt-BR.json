@@ -581,7 +581,7 @@
     "stepChatTitle": "Chat da Mera",
     "turnOn": "Ativar",
     "chatInCloudTitle": "Usar a Nuvem privada no chat",
-    "chatInCloudNote": "Um modelo mais capaz para o chat, com busca na web e checagem de fatos. Seu chat é criptografado, então a Mera Labs não consegue lê-lo. As palavras da busca passam pelo servidor da Mera. Seu feed fica neste celular.",
+    "chatInCloudNote": "Um modelo mais capaz para o chat, com busca na web e checagem de fatos. Seu chat é criptografado, então a Mera Labs não consegue lê-lo. Seu feed fica neste celular.",
     "webSearchLine": "As palavras da busca passam pelo servidor da Mera.",
     "helpWebSearchOff": "Se você desativar, o chat da Mera não vai buscar na web.",
     "skipNotesLine": "Os artigos novos aparecem mais rápido.",
@@ -2370,7 +2370,7 @@
           },
           "web-search": {
             "headline": "Busca na web no chat",
-            "body": "Ligada por padrão. Ligada, a Mera pode pesquisar algo no meio de uma conversa. O que sai do seu celular quando ela faz isso?",
+            "body": "Ligada por padrão. Ligada, a Mera pode pesquisar algo no meio de uma conversa. O que o servidor da Mera consegue ler quando ela faz isso?",
             "choose": {
               "whole-question": {
                 "label": "Sua mensagem toda",

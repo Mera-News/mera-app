@@ -985,7 +985,7 @@
     "stepChatTitle": "Chat Mera",
     "turnOn": "Activează",
     "chatInCloudTitle": "Folosește cloud privat pentru chat",
-    "chatInCloudNote": "Un model mai capabil pentru chat, cu căutare pe web și verificări de fapte. Chatul tău este criptat, deci Mera Labs nu îl poate citi. Cuvintele de căutare trec prin serverul Mera. Feed-ul tău rămâne pe acest telefon.",
+    "chatInCloudNote": "Un model mai capabil pentru chat, cu căutare pe web și verificări de fapte. Chatul tău este criptat, deci Mera Labs nu îl poate citi. Feed-ul tău rămâne pe acest telefon.",
     "webSearchLine": "Cuvintele de căutare trec prin serverul Mera.",
     "helpWebSearchOff": "Dezactivează asta și chatul Mera nu va căuta pe web.",
     "skipNotesLine": "Articolele noi apar mai repede.",
@@ -2534,7 +2534,7 @@
           },
           "web-search": {
             "headline": "Căutare web în conversație",
-            "body": "Activată implicit. Cu ea pornită, Mera poate căuta ceva în timpul conversației. Ce pleacă de pe telefonul tău atunci?",
+            "body": "Activată implicit. Cu ea pornită, Mera poate căuta ceva în timpul conversației. Ce poate citi serverul Mera atunci?",
             "choose": {
               "whole-question": {
                 "label": "Întregul tău mesaj",

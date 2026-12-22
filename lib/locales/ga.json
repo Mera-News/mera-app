@@ -1055,7 +1055,7 @@
     "stepChatTitle": "Comhrá Mera",
     "turnOn": "Cas ar",
     "chatInCloudTitle": "Úsáid scamall príobháideach don chomhrá",
-    "chatInCloudNote": "Samhail níos cumasaí don chomhrá, le cuardach gréasáin agus seiceálacha fíricí. Tá do chomhrá criptithe, agus ní féidir le Mera Labs é a léamh. Téann focail chuardaigh trí fhreastalaí Mera. Fanann do Fhotha ar an bhfón seo.",
+    "chatInCloudNote": "Samhail níos cumasaí don chomhrá, le cuardach gréasáin agus seiceálacha fíricí. Tá do chomhrá criptithe, agus ní féidir le Mera Labs é a léamh. Fanann do Fhotha ar an bhfón seo.",
     "webSearchLine": "Téann focail chuardaigh trí fhreastalaí Mera.",
     "helpWebSearchOff": "Múch é seo agus ní dhéanfaidh comhrá Mera cuardach ar an ngréasán.",
     "skipNotesLine": "Tagann altanna nua chun solais níos tapa.",
@@ -2636,7 +2636,7 @@
           },
           "web-search": {
             "headline": "Cuardach gréasáin sa chomhrá",
-            "body": "Ar siúl de réir réamhshocraithe. Nuair a bhíonn sé ar siúl, is féidir le Mera rud a chuardach le linn comhrá. Cad a fhágann do fhón nuair a dhéanann sé sin?",
+            "body": "Ar siúl de réir réamhshocraithe. Nuair a bhíonn sé ar siúl, is féidir le Mera rud a chuardach le linn comhrá. Cad is féidir le freastalaí Mera a léamh nuair a dhéanann sé sin?",
             "choose": {
               "whole-question": {
                 "label": "Do theachtaireacht iomlán",

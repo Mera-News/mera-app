@@ -985,7 +985,7 @@
     "stepChatTitle": "Xat de Mera",
     "turnOn": "Activa",
     "chatInCloudTitle": "Fes servir el núvol privat per al xat",
-    "chatInCloudNote": "Un model més capaç per al xat, amb cerca web i verificació de fets. El teu xat està xifrat, així que Mera Labs no el pot llegir. Les paraules de cerca passen pel servidor de Mera. El teu feed es queda en aquest telèfon.",
+    "chatInCloudNote": "Un model més capaç per al xat, amb cerca web i verificació de fets. El teu xat està xifrat, així que Mera Labs no el pot llegir. El teu feed es queda en aquest telèfon.",
     "webSearchLine": "Les paraules de cerca passen pel servidor de Mera.",
     "helpWebSearchOff": "Si ho desactives, el xat de Mera no farà cerques a la web.",
     "skipNotesLine": "Els articles nous apareixen més ràpid.",
@@ -2534,7 +2534,7 @@
           },
           "web-search": {
             "headline": "Cerca web al xat",
-            "body": "Activada per defecte. Amb ella activada, Mera pot buscar alguna cosa en mig de la conversa. Què surt del teu telèfon quan ho fa?",
+            "body": "Activada per defecte. Amb ella activada, Mera pot buscar alguna cosa en mig de la conversa. Què pot llegir el servidor de Mera quan ho fa?",
             "choose": {
               "whole-question": {
                 "label": "Tot el teu missatge",

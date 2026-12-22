@@ -950,7 +950,7 @@
     "stepChatTitle": "Chat ng Mera",
     "turnOn": "I-on",
     "chatInCloudTitle": "Gamitin ang Private cloud para sa chat",
-    "chatInCloudNote": "Mas malakas na model para sa chat, na may web search at fact check. Naka-encrypt ang chat mo, kaya hindi ito mabasa ng Mera Labs. Dumadaan sa server ng Mera ang mga search word. Nananatili sa phone mo ang feed mo.",
+    "chatInCloudNote": "Mas malakas na model para sa chat, na may web search at fact check. Naka-encrypt ang chat mo, kaya hindi ito mabasa ng Mera Labs. Nananatili sa phone mo ang feed mo.",
     "webSearchLine": "Dumadaan sa server ng Mera ang mga search word.",
     "helpWebSearchOff": "Kapag i-off ito, hindi maghahanap sa web ang Mera chat.",
     "skipNotesLine": "Mas mabilis lumabas ang mga bagong artikulo.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Paghahanap sa web sa chat",
-            "body": "Naka-on bilang default. Kapag naka-on, puwedeng maghanap si Mera sa gitna ng usapan. Ano ang lumalabas sa telepono mo kapag ginawa nito iyon?",
+            "body": "Naka-on bilang default. Kapag naka-on, puwedeng maghanap si Mera sa gitna ng usapan. Ano ang puwedeng mabasa ng server ng Mera kapag naghahanap ito?",
             "choose": {
               "whole-question": {
                 "label": "Ang buong mensahe mo",

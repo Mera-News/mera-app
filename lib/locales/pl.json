@@ -635,7 +635,7 @@
     "stepChatTitle": "Czat Mera",
     "turnOn": "Włącz",
     "chatInCloudTitle": "Używaj Prywatnej chmury do czatu",
-    "chatInCloudNote": "Bardziej zaawansowany model do czatu, z wyszukiwaniem w sieci i sprawdzaniem faktów. Twój czat jest zaszyfrowany, więc Mera Labs nie może go odczytać. Wyszukiwane hasła przechodzą przez serwer Mera. Twój feed zostaje na tym telefonie.",
+    "chatInCloudNote": "Bardziej zaawansowany model do czatu, z wyszukiwaniem w sieci i sprawdzaniem faktów. Twój czat jest zaszyfrowany, więc Mera Labs nie może go odczytać. Twój feed zostaje na tym telefonie.",
     "webSearchLine": "Wyszukiwane hasła przechodzą przez serwer Mera.",
     "helpWebSearchOff": "Po wyłączeniu czat Mera nie będzie szukać w sieci.",
     "skipNotesLine": "Nowe artykuły pojawiają się szybciej.",
@@ -2458,7 +2458,7 @@
           },
           "web-search": {
             "headline": "Wyszukiwanie w sieci w czacie",
-            "body": "Włączone domyślnie. Gdy jest włączone, Mera może coś wyszukać w trakcie rozmowy. Co wychodzi z Twojego telefonu, gdy to robi?",
+            "body": "Włączone domyślnie. Gdy jest włączone, Mera może coś wyszukać w trakcie rozmowy. Co serwer Mera może odczytać, gdy to robi?",
             "choose": {
               "whole-question": {
                 "label": "Twoja całą wiadomość",

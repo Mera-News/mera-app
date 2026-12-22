@@ -577,7 +577,7 @@
     "stepChatTitle": "Mera sohbeti",
     "turnOn": "Aç",
     "chatInCloudTitle": "Sohbet için Özel bulutu kullan",
-    "chatInCloudNote": "Sohbet için daha yetenekli bir model, web araması ve doğruluk kontrolüyle. Sohbetin şifreli, bu yüzden Mera Labs onu okuyamaz. Arama kelimeleri Mera'nın sunucusundan geçer. Akışın bu telefonda kalır.",
+    "chatInCloudNote": "Sohbet için daha yetenekli bir model, web araması ve doğruluk kontrolüyle. Sohbetin şifreli, bu yüzden Mera Labs onu okuyamaz. Akışın bu telefonda kalır.",
     "webSearchLine": "Arama kelimeleri Mera'nın sunucusundan geçer.",
     "helpWebSearchOff": "Bunu kapatırsan Mera sohbeti web'de arama yapmaz.",
     "skipNotesLine": "Yeni makaleler daha hızlı görünür.",
@@ -2364,7 +2364,7 @@
           },
           "web-search": {
             "headline": "Sohbette web araması",
-            "body": "Varsayılan olarak açıktır. Açıkken Mera, sohbetin ortasında bir şeyi araştırabilir. Bunu yaptığında telefonundan ne çıkar?",
+            "body": "Varsayılan olarak açıktır. Açıkken Mera, sohbetin ortasında bir şeyi araştırabilir. Bunu yaptığında Mera'nın sunucusu neyi okuyabilir?",
             "choose": {
               "whole-question": {
                 "label": "Tüm mesajın",

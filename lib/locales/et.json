@@ -950,7 +950,7 @@
     "stepChatTitle": "Mera vestlus",
     "turnOn": "Lülita sisse",
     "chatInCloudTitle": "Kasuta vestlusel privaatset pilve",
-    "chatInCloudNote": "Vestluseks võimekam mudel, koos veebiotsingu ja faktikontrolliga. Sinu vestlus on krüptitud, nii et Mera Labs ei saa seda lugeda. Otsisõnad lähevad läbi Mera serveri. Sinu voog jääb sellele telefonile.",
+    "chatInCloudNote": "Vestluseks võimekam mudel, koos veebiotsingu ja faktikontrolliga. Sinu vestlus on krüptitud, nii et Mera Labs ei saa seda lugeda. Sinu voog jääb sellele telefonile.",
     "webSearchLine": "Otsisõnad lähevad läbi Mera serveri.",
     "helpWebSearchOff": "Kui see välja lülitada, Mera vestlus veebist ei otsi.",
     "skipNotesLine": "Uued artiklid ilmuvad kiiremini.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Veebiotsing vestluses",
-            "body": "Vaikimisi sees. Kui see on sees, võib Mera vestluse ajal midagi otsida. Mis telefonist siis lahkub?",
+            "body": "Vaikimisi sees. Kui see on sees, võib Mera vestluse ajal midagi otsida. Mida suudab Mera server otsimisel lugeda?",
             "choose": {
               "whole-question": {
                 "label": "Kogu sinu sõnum",

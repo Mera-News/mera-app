@@ -950,7 +950,7 @@
     "stepChatTitle": "Mera spjall",
     "turnOn": "Kveikja",
     "chatInCloudTitle": "Nota einkaský fyrir spjall",
-    "chatInCloudNote": "Öflugra líkan fyrir spjall, með vefleit og staðreyndaathugunum. Spjallið þitt er dulkóðað, svo Mera Labs getur ekki lesið það. Leitarorð fara í gegnum netþjón hjá Mera. Straumurinn þinn er áfram í þessum síma.",
+    "chatInCloudNote": "Öflugra líkan fyrir spjall, með vefleit og staðreyndaathugunum. Spjallið þitt er dulkóðað, svo Mera Labs getur ekki lesið það. Straumurinn þinn er áfram í þessum síma.",
     "webSearchLine": "Leitarorð fara í gegnum netþjón hjá Mera.",
     "helpWebSearchOff": "Slökktu á þessu og Mera spjall leitar ekki á vefnum.",
     "skipNotesLine": "Nýjar greinar birtast hraðar.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Vefleit í spjalli",
-            "body": "Sjálfgefið kveikt. Með henni getur Mera flett upp einhverju á meðan á samtali stendur. Hvað fer úr símanum þínum þegar það gerist?",
+            "body": "Sjálfgefið kveikt. Með henni getur Mera flett upp einhverju á meðan á samtali stendur. Hvað getur netþjónn hjá Mera lesið þegar það gerist?",
             "choose": {
               "whole-question": {
                 "label": "Öll skilaboðin þín",

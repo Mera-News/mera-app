@@ -985,7 +985,7 @@
     "stepChatTitle": "Mera tērzēšana",
     "turnOn": "Ieslēgt",
     "chatInCloudTitle": "Tērzēšanai izmantot Private cloud",
-    "chatInCloudNote": "Spējīgāks modelis tērzēšanai, ar meklēšanu tīmeklī un faktu pārbaudi. Tava tērzēšana ir šifrēta, tāpēc Mera Labs to nevar lasīt. Meklēšanas vārdi iet caur Mera serveri. Tava plūsma paliek šajā tālrunī.",
+    "chatInCloudNote": "Spējīgāks modelis tērzēšanai, ar meklēšanu tīmeklī un faktu pārbaudi. Tava tērzēšana ir šifrēta, tāpēc Mera Labs to nevar lasīt. Tava plūsma paliek šajā tālrunī.",
     "webSearchLine": "Meklēšanas vārdi iet caur Mera serveri.",
     "helpWebSearchOff": "Ja to izslēgsi, Mera tērzēšana netmeklēs tīmeklī.",
     "skipNotesLine": "Jaunie raksti parādās ātrāk.",
@@ -2534,7 +2534,7 @@
           },
           "web-search": {
             "headline": "Tīmekļa meklēšana tērzēšanā",
-            "body": "Pēc noklusējuma ieslēgts. Kad tas ir ieslēgts, Mera sarunas vidū var kaut ko meklēt. Kas aiziet no tava tālruņa, kad tā to dara?",
+            "body": "Pēc noklusējuma ieslēgts. Kad tas ir ieslēgts, Mera sarunas vidū var kaut ko meklēt. Ko Mera serveris var izlasīt, kad tā to dara?",
             "choose": {
               "whole-question": {
                 "label": "Visa tava ziņa",

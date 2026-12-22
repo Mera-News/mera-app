@@ -950,7 +950,7 @@
     "stepChatTitle": "Biseda me Mera",
     "turnOn": "Ndiz",
     "chatInCloudTitle": "Përdor Private cloud për bisedën",
-    "chatInCloudNote": "Një model më i aftë për bisedën, me kërkim në web dhe kontroll faktesh. Biseda jote është e enkriptuar, kështu që Mera Labs nuk mund ta lexojë. Fjalët e kërkimit kalojnë nga serverët e Mera. Feed-i yt mbetet në këtë telefon.",
+    "chatInCloudNote": "Një model më i aftë për bisedën, me kërkim në web dhe kontroll faktesh. Biseda jote është e enkriptuar, kështu që Mera Labs nuk mund ta lexojë. Feed-i yt mbetet në këtë telefon.",
     "webSearchLine": "Fjalët e kërkimit kalojnë nga serverët e Mera.",
     "helpWebSearchOff": "Fike këtë dhe biseda me Mera nuk do të kërkojë në web.",
     "skipNotesLine": "Artikujt e rinj shfaqen më shpejt.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Kërkimi në internet në bisedë",
-            "body": "Aktiv si parazgjedhje. Kur është i ndezur, Mera mund të kërkojë diçka gjatë bisedës. Çfarë del nga telefoni yt kur e bën këtë?",
+            "body": "Aktiv si parazgjedhje. Kur është i ndezur, Mera mund të kërkojë diçka gjatë bisedës. Çfarë mund të lexojë serveri i Mera kur e bën këtë?",
             "choose": {
               "whole-question": {
                 "label": "Mesazhi yt i plotë",

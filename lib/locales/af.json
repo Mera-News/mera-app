@@ -950,7 +950,7 @@
     "stepChatTitle": "Mera-klets",
     "turnOn": "Skakel aan",
     "chatInCloudTitle": "Gebruik Privaat wolk vir klets",
-    "chatInCloudNote": "'n Meer bekwame model vir klets, met websoektog en feitekontroles. Jou klets is geënkripteer, so Mera Labs kan dit nie lees nie. Soekwoorde gaan deur Mera se bediener. Jou Voer bly op hierdie foon.",
+    "chatInCloudNote": "'n Meer bekwame model vir klets, met websoektog en feitekontroles. Jou klets is geënkripteer, so Mera Labs kan dit nie lees nie. Jou Voer bly op hierdie foon.",
     "webSearchLine": "Soekwoorde gaan deur Mera se bediener.",
     "helpWebSearchOff": "Skakel dit af en Mera-klets sal nie op die web soek nie.",
     "skipNotesLine": "Nuwe artikels verskyn vinniger.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Webtoets in gesprek",
-            "body": "Standaard aan. Met dit aan kan Mera midde-in 'n gesprek iets opsoek. Wat verlaat jou foon wanneer dit gebeur?",
+            "body": "Standaard aan. Met dit aan kan Mera midde-in 'n gesprek iets opsoek. Wat kan Mera se bediener lees wanneer dit iets opsoek?",
             "choose": {
               "whole-question": {
                 "label": "Jou hele boodskap",

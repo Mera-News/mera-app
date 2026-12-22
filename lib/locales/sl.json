@@ -1020,7 +1020,7 @@
     "stepChatTitle": "Klepet Mera",
     "turnOn": "Vklopi",
     "chatInCloudTitle": "Uporabi zasebni oblak za klepet",
-    "chatInCloudNote": "Zmogljivejši model za klepet, z iskanjem po spletu in preverjanjem dejstev. Vaš klepet je šifriran, zato ga Mera Labs ne more brati. Iskalne besede gredo prek strežnika Mera. Vaš vir ostane v tem telefonu.",
+    "chatInCloudNote": "Zmogljivejši model za klepet, z iskanjem po spletu in preverjanjem dejstev. Vaš klepet je šifriran, zato ga Mera Labs ne more brati. Vaš vir ostane v tem telefonu.",
     "webSearchLine": "Iskalne besede gredo prek strežnika Mera.",
     "helpWebSearchOff": "Če to izklopite, klepet Mera ne bo iskal po spletu.",
     "skipNotesLine": "Novi članki se prikažejo hitreje.",
@@ -2585,7 +2585,7 @@
           },
           "web-search": {
             "headline": "Spletno iskanje v klepetu",
-            "body": "Privzeto vklopljeno. Ko je vklopljeno, Mera med pogovorom lahko kaj poišče. Kaj odide z vašega telefona, ko to naredi?",
+            "body": "Privzeto vklopljeno. Ko je vklopljeno, Mera med pogovorom lahko kaj poišče. Kaj lahko strežnik Mera prebere, ko to naredi?",
             "choose": {
               "whole-question": {
                 "label": "Celotno tvoje sporočilo",

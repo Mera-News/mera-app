@@ -954,7 +954,7 @@
     "stepChatTitle": "Mera chat",
     "turnOn": "Turn on",
     "chatInCloudTitle": "Use Private cloud for chat",
-    "chatInCloudNote": "A more capable model for chat, with web search and fact checks. Your chat is encrypted, so Mera Labs can't read it. Search words go through Mera's server. Your feed stays on this phone.",
+    "chatInCloudNote": "A more capable model for chat, with web search and fact checks. Your chat is encrypted, so Mera Labs can't read it. Your feed stays on this phone.",
     "webSearchLine": "Search words go through Mera's server.",
     "helpWebSearchOff": "Turn this off and Mera chat won't search the web.",
     "skipNotesLine": "New articles show up faster.",
@@ -2492,7 +2492,7 @@
           },
           "web-search": {
             "headline": "Web search in chat",
-            "body": "On by default. With it on, Mera can look something up mid-conversation. What leaves your phone when it does?",
+            "body": "On by default. With it on, Mera can look something up mid-conversation. What can Mera's server read when it does?",
             "choose": {
               "whole-question": {
                 "label": "Your whole message",

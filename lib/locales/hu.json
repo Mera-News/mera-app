@@ -950,7 +950,7 @@
     "stepChatTitle": "Mera csevegés",
     "turnOn": "Bekapcsolás",
     "chatInCloudTitle": "Privát felhő használata csevegéshez",
-    "chatInCloudNote": "Egy képesebb modell csevegéshez, webes kereséssel és tényellenőrzéssel. A csevegésed titkosított, így a Mera Labs nem tudja elolvasni. A keresőszavak a Mera szerverein haladnak át. A hírfolyamod továbbra is ezen a telefonon marad.",
+    "chatInCloudNote": "Egy képesebb modell csevegéshez, webes kereséssel és tényellenőrzéssel. A csevegésed titkosított, így a Mera Labs nem tudja elolvasni. A hírfolyamod továbbra is ezen a telefonon marad.",
     "webSearchLine": "A keresőszavak a Mera szerverein haladnak át.",
     "helpWebSearchOff": "Ha ezt kikapcsolod, a Mera csevegés nem keres a weben.",
     "skipNotesLine": "Az új cikkek gyorsabban jelennek meg.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Webes keresés a chatben",
-            "body": "Alapból be van kapcsolva. Ha be van kapcsolva, Mera a beszélgetés közben utánanézhet valaminek. Mi hagyja el a telefonodat, amikor ez megtörténik?",
+            "body": "Alapból be van kapcsolva. Ha be van kapcsolva, Mera a beszélgetés közben utánanézhet valaminek. Mit olvashat el a Mera szervere, amikor ez megtörténik?",
             "choose": {
               "whole-question": {
                 "label": "Az egész üzeneted",

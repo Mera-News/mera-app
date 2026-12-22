@@ -950,7 +950,7 @@
     "stepChatTitle": "Chat Mera",
     "turnOn": "Ouvri",
     "chatInCloudTitle": "Itilize nwaj prive pou chat",
-    "chatInCloudNote": "Yon modèl ki pi fò pou chat, ak rechèch web ak verifikasyon fè. Chat ou a chifre, kidonk Mera Labs pa ka li l. Mo rechèch yo pase nan sèvè Mera a. Feed ou a rete sou telefòn sa a.",
+    "chatInCloudNote": "Yon modèl ki pi fò pou chat, ak rechèch web ak verifikasyon fè. Chat ou a chifre, kidonk Mera Labs pa ka li l. Feed ou a rete sou telefòn sa a.",
     "webSearchLine": "Mo rechèch yo pase nan sèvè Mera a.",
     "helpWebSearchOff": "Si ou etenn sa a, chat Mera pa pral fè rechèch sou entènèt.",
     "skipNotesLine": "Nouvo atik yo parèt pi vit.",
@@ -2483,7 +2483,7 @@
           },
           "web-search": {
             "headline": "Rechèch entènèt nan chat",
-            "body": "Li aktive pa defo. Lè li aktive, Mera ka chèche yon bagay pandan konvèsasyon an. Kisa ki kite telefòn ou lè li fè sa?",
+            "body": "Li aktive pa defo. Lè li aktive, Mera ka chèche yon bagay pandan konvèsasyon an. Kisa sèvè Mera a ka li lè li fè sa?",
             "choose": {
               "whole-question": {
                 "label": "Tout mesaj ou",

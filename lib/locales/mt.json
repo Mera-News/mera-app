@@ -1055,7 +1055,7 @@
     "stepChatTitle": "Chat ta' Mera",
     "turnOn": "Ixgħel",
     "chatInCloudTitle": "Uża Private cloud għall-chat",
-    "chatInCloudNote": "Mudell aktar kapaċi għall-chat, bit-tfittxija fuq il-web u kontrolli tal-fatti. Iċ-chat tiegħek hu kriptat, għalhekk Mera Labs ma tistax taqrah. Kliem it-tfittxija jgħaddi mis-server ta' Mera. Il-Feed tiegħek jibqa' fuq dan it-telefon.",
+    "chatInCloudNote": "Mudell aktar kapaċi għall-chat, bit-tfittxija fuq il-web u kontrolli tal-fatti. Iċ-chat tiegħek hu kriptat, għalhekk Mera Labs ma tistax taqrah. Il-Feed tiegħek jibqa' fuq dan it-telefon.",
     "webSearchLine": "Kliem it-tfittxija jgħaddi mis-server ta' Mera.",
     "helpWebSearchOff": "Itfi dan u l-chat ta' Mera ma tfittixx fuq il-web.",
     "skipNotesLine": "Artikli ġodda jidhru aktar malajr.",
@@ -2636,7 +2636,7 @@
           },
           "web-search": {
             "headline": "Tfittxija fuq il-web fil-chat",
-            "body": "Mixgħula b'mod awtomatiku. Meta tkun mixgħula, Mera tista' tfittex xi ħaġa waqt il-konversazzjoni. X'jitlaq mit-telefon tiegħek meta jagħmel dan?",
+            "body": "Mixgħula b'mod awtomatiku. Meta tkun mixgħula, Mera tista' tfittex xi ħaġa waqt il-konversazzjoni. X'jista' jaqra s-server ta' Mera meta jagħmel dan?",
             "choose": {
               "whole-question": {
                 "label": "Il-messaġġ sħiħ tiegħek",

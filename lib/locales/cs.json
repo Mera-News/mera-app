@@ -1020,7 +1020,7 @@
     "stepChatTitle": "Chat Mera",
     "turnOn": "Zapnout",
     "chatInCloudTitle": "Použít Privátní cloud pro chat",
-    "chatInCloudNote": "Výkonnější model pro chat, s webovým vyhledáváním a ověřováním faktů. Váš chat je šifrovaný, takže ho společnost Mera Labs nemůže číst. Hledané výrazy procházejí přes server Mera. Váš kanál zůstává v tomto telefonu.",
+    "chatInCloudNote": "Výkonnější model pro chat, s webovým vyhledáváním a ověřováním faktů. Váš chat je šifrovaný, takže ho společnost Mera Labs nemůže číst. Váš kanál zůstává v tomto telefonu.",
     "webSearchLine": "Hledané výrazy procházejí přes server Mera.",
     "helpWebSearchOff": "Když to vypnete, chat Mera nebude vyhledávat na webu.",
     "skipNotesLine": "Nové články se objeví rychleji.",
@@ -2585,7 +2585,7 @@
           },
           "web-search": {
             "headline": "Webové vyhledávání v chatu",
-            "body": "Ve výchozím nastavení zapnuté. Když je zapnuté, Mera může během konverzace něco vyhledat. Co z telefonu při tom odchází?",
+            "body": "Ve výchozím nastavení zapnuté. Když je zapnuté, Mera může během konverzace něco vyhledat. Co může server Mera při tom číst?",
             "choose": {
               "whole-question": {
                 "label": "Celá tvoje zpráva",

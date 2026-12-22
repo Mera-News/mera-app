@@ -585,7 +585,7 @@
     "stepChatTitle": "Chat Mera",
     "turnOn": "Activer",
     "chatInCloudTitle": "Utiliser le Cloud privé pour le chat",
-    "chatInCloudNote": "Un modèle plus puissant pour le chat, avec la recherche Web et la vérification des faits. Votre chat est chiffré, donc Mera Labs ne peut pas le lire. Les mots de recherche passent par le serveur de Mera. Votre fil reste sur ce téléphone.",
+    "chatInCloudNote": "Un modèle plus puissant pour le chat, avec la recherche Web et la vérification des faits. Votre chat est chiffré, donc Mera Labs ne peut pas le lire. Votre fil reste sur ce téléphone.",
     "webSearchLine": "Les mots de recherche passent par le serveur de Mera.",
     "helpWebSearchOff": "Désactivez cette option et le chat Mera ne cherchera pas sur le Web.",
     "skipNotesLine": "Les nouveaux articles arrivent plus vite.",
@@ -2375,7 +2375,7 @@
           },
           "web-search": {
             "headline": "Recherche Web en chat",
-            "body": "Activée par défaut. Une fois activée, Mera peut faire une recherche en pleine conversation. Qu'est-ce qui quitte votre téléphone quand elle le fait ?",
+            "body": "Activée par défaut. Une fois activée, Mera peut faire une recherche en pleine conversation. Que peut lire le serveur de Mera quand elle le fait ?",
             "choose": {
               "whole-question": {
                 "label": "Votre message entier",
