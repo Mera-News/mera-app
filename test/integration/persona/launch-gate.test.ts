@@ -1281,10 +1281,10 @@ describe('enforceInstallBoundary', () => {
         const TOKEN = 'tok-secret.sig%3D';
         const jar = (expires: string | null = null) =>
             JSON.stringify({
-                '__Secure-better-auth.session_token': { value: TOKEN, expires },
-                '__Secure-better-auth.session_data': { value: 'data-secret', expires: null },
+                'better-auth.session_token': { value: TOKEN, expires },
+                'better-auth.session_data': { value: 'data-secret', expires: null },
             });
-        const kept = `__Secure-better-auth.session_token=${TOKEN}`;
+        const kept = JSON.stringify({ cookie: `better-auth.session_token=${TOKEN}` });
 
         it('keeps only the session token of a surviving session, and still clears the five', async () => {
             await seedKeychain(CREDENTIALS);
@@ -1307,13 +1307,43 @@ describe('enforceInstallBoundary', () => {
             expect(secureStoreDump()[SLOT]).toBe(kept);
         });
 
-        it('does not keep an expired cookie, and leaves an existing slot alone', async () => {
-            await secureStore.setItemAsync(SLOT, 'earlier');
+        it('keeps a cookie the phone clock calls expired: the server decides', async () => {
             await secureStore.setItemAsync(key('cookie'), jar(new Date(Date.now() - 1000).toISOString()));
 
             await enforceInstallBoundary();
 
+            expect(secureStoreDump()[SLOT]).toBe(kept);
+        });
+
+        it('no token in the jar leaves an existing slot alone', async () => {
+            await secureStore.setItemAsync(SLOT, 'earlier');
+            await secureStore.setItemAsync(key('cookie'), '{}');
+
+            await enforceInstallBoundary();
+
             expect(secureStoreDump()[SLOT]).toBe('earlier');
+        });
+
+        it('a second caller waits for the first: no sign-in can start before the slot is written', async () => {
+            await secureStore.setItemAsync(key('cookie'), jar());
+            const real = settingService.getSetting;
+            let release = () => {};
+            const held = new Promise<void>((resolve) => (release = resolve));
+            track(jest.spyOn(settingService, 'getSetting')).mockImplementation(async (name) => {
+                await held;
+                return real(name);
+            });
+            let secondDone = false;
+
+            const first = enforceInstallBoundary();
+            const second = enforceInstallBoundary().then(() => (secondDone = true));
+            await new Promise((resolve) => setTimeout(resolve, 20));
+            const early = secondDone;
+            release();
+            await Promise.all([first, second]);
+
+            expect(early).toBe(false);
+            expect(secureStoreDump()[SLOT]).toBe(kept);
         });
 
         it('a second pass after a kill between the clear and the marker leaves the slot alone', async () => {

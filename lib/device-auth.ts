@@ -521,21 +521,54 @@ async function signInIos(target: FlowTarget): Promise<FlowResponse> {
   }
 }
 
-/** The statuses that mean the kept session will not take this phone. */
-const BIND_REFUSED = [400, 401, 403, 404];
+/** The set-aside session (install-boundary.ts) and how often convert refused it. */
+interface KeptSession {
+  cookie: string;
+  failures?: number;
+  firstAt?: number;
+}
+
+const BIND_FAILURE_LIMIT = 3;
+const BIND_FAILURE_WAIT_MS = 3_600_000;
+
+/** Strict read: a keychain error throws, an unreadable value is dropped. */
+async function readKeptSession(): Promise<KeptSession | null> {
+  const raw = await secureStore.getItemAsync(PREVIOUS_SESSION_STORE_KEY);
+  if (raw === null) return null;
+  try {
+    const kept = JSON.parse(raw) as KeptSession | null;
+    if (typeof kept?.cookie === 'string' && kept.cookie) return kept;
+  } catch {
+    // Corrupt: dropped below.
+  }
+  await deleteSlots([PREVIOUS_SESSION_STORE_KEY]);
+  return null;
+}
 
 /** First sign-in after a reinstall: bind this install's key to the account whose
- *  session survived, then sign in, which finds it bound. A refusal signs in as
- *  usual. Anything else (offline, 429, 5xx, attestation) throws: signing in now
- *  would bind the key to a new account and lose the old one. The slot goes only
- *  once a sign-in has succeeded. */
-async function signInIosAfterReinstall(cookie: string, target: FlowTarget): Promise<FlowResponse> {
+ *  session survived, then sign in, which finds it bound. Signing in without the
+ *  bind mints a new account and loses the old one, so that happens only when
+ *  convert says the session is no good, or has kept failing (so nobody is locked
+ *  out). The slot goes only once a sign-in has succeeded. */
+async function signInIosAfterReinstall(kept: KeptSession, target: FlowTarget): Promise<FlowResponse> {
   try {
-    const bind = await signInIos({ kind: 'convert', bindOnly: true, cookie });
+    const bind = await signInIos({ kind: 'convert', bindOnly: true, cookie: kept.cookie });
     // A 200 that is not this route's answer (a captive portal) is not a bind.
     parseConvert(bind.data);
   } catch (error) {
-    if (!(error instanceof ServerRejection && BIND_REFUSED.includes(error.status ?? 0))) throw error;
+    // Only an answer from convert itself counts: never offline, nonce or attest.
+    if (!(error instanceof ServerRejection && error.path === '/device/convert' && error.status)) throw error;
+    const sessionRefused =
+      error.status === 401 || error.status === 404 || error.code === 'TEST_ACCOUNT_NOT_CONVERTIBLE';
+    if (!sessionRefused) {
+      if (error.status === 429 || error.status === 503) throw error;
+      const now = Date.now();
+      kept.failures = (kept.failures ?? 0) + 1;
+      // A clock moved back restarts the wait instead of stretching it.
+      kept.firstAt = Math.min(kept.firstAt ?? now, now);
+      await secureStore.setItemAsync(PREVIOUS_SESSION_STORE_KEY, JSON.stringify(kept)).catch(() => {});
+      if (kept.failures < BIND_FAILURE_LIMIT || now - kept.firstAt < BIND_FAILURE_WAIT_MS) throw error;
+    }
   }
   const response = await signInIos(target);
   requireUserId(response.path, response.data as SessionResponseLike);
@@ -651,11 +684,8 @@ async function pickFlow(target: FlowTarget): Promise<(() => Promise<FlowResponse
   if (!(await isSupported())) return null;
   if (Platform.OS === 'ios') {
     // Read once, strictly: an unreadable slot is not an empty one.
-    const previous =
-      target.kind === 'sign-in' && !target.resumeOnly
-        ? await secureStore.getItemAsync(PREVIOUS_SESSION_STORE_KEY)
-        : null;
-    return previous ? () => signInIosAfterReinstall(previous, target) : () => signInIos(target);
+    const kept = target.kind === 'sign-in' && !target.resumeOnly ? await readKeptSession() : null;
+    return kept ? () => signInIosAfterReinstall(kept, target) : () => signInIos(target);
   }
   if (Platform.OS === 'android') return () => signInAndroid(target);
   return null;

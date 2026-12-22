@@ -127,6 +127,12 @@ function jwt(): string {
     ].join('.');
 }
 
+const CONVERT_PROOF: Record<string, string[]> = {
+    ios: ['keyId', 'assertion', 'nonce'],
+    android: ['integrityToken', 'nonce', 'deviceId'],
+    dev: ['token', 'deviceId'],
+};
+
 export const authHandlers: RequestHandler[] = [
     http.post('*/api/auth/email-otp/send-verification-otp', async ({ request }) => {
         lastOtpEmail = (await bodyOf(request)).email ?? null;
@@ -168,10 +174,19 @@ export const authHandlers: RequestHandler[] = [
         signedIn({ trialAvailable: false, minted: false }),
     ),
     http.post('*/api/auth/device/attest/ios', () => HttpResponse.json({ ok: true })),
-    // Signed in only: the launch bind and the reinstall bind (`bindOnly`).
-    http.post('*/api/auth/device/convert', ({ request }) =>
-        sessionOf(request) ? HttpResponse.json({ status: 'bound', supportId: null }) : error(401, 'UNAUTHORIZED'),
-    ),
+    // Refuses what the real route refuses: a foreign origin, no session, and (the app only ever
+    // binds) a body without bindOnly or the platform's proof fields.
+    http.post('*/api/auth/device/convert', async ({ request }) => {
+        const origin = request.headers.get('expo-origin');
+        if (!origin) return error(403, 'MISSING_OR_NULL_ORIGIN');
+        // exampleapp is the scheme of the jest expo-constants mock.
+        if (!/^(meraapp(-e2e)?|exampleapp):\/\//.test(origin)) return error(403, 'INVALID_ORIGIN');
+        if (!sessionOf(request)) return error(401, 'UNAUTHORIZED');
+        const body = await bodyOf(request);
+        const proof = CONVERT_PROOF[String(body.platform)];
+        if (body.bindOnly !== true || !proof?.every((field) => body[field])) return error(400, 'VALIDATION_ERROR');
+        return HttpResponse.json({ status: 'bound', supportId: null });
+    }),
     // Test accounts (dev builds only; the e2e release build never calls them).
     http.post('*/api/auth/test-account/sign-in', () => signedIn({ trialAvailable: false, minted: false })),
     http.post('*/api/auth/test-account/delete', () => HttpResponse.json({ status: 'deleted' })),

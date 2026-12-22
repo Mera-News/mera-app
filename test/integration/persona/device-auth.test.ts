@@ -14,6 +14,7 @@ import {
     deviceSignInPath,
     signInWithDevice,
 } from '@/lib/device-auth';
+import { authClient } from '@/lib/auth-client';
 import logger from '@/lib/logger';
 import { __resetLegalConsentLatchForTests } from '@/components/custom/auth/legal-consent';
 import { __resetIdentityStateForTests } from '@/lib/security/identity-gate';
@@ -29,6 +30,7 @@ import {
     http,
     secureStoreDump,
     server,
+    signInFixtureAccount,
     useFakeClock,
 } from '@/test/helpers';
 
@@ -961,7 +963,9 @@ describe('resumeOnly', () => {
 // sign-in binds this install's new key to that account before signing in.
 describe('after a reinstall (the kept session)', () => {
     const SLOT = `${SLUG}_previous_session`;
-    const KEPT = 'better-auth.session_token=tok-secret.sig';
+    const COOKIE = 'better-auth.session_token=tok-secret.sig';
+    const KEPT = JSON.stringify({ cookie: COOKIE });
+    const slot = () => JSON.parse(dump()[SLOT]);
     const CONVERT = '*/api/auth/device/convert';
     const bound = () => HttpResponse.json({ status: 'bound', supportId: null });
     const order = () => sent.map((s) => s.path).filter((p) => p !== '/device/nonce');
@@ -992,14 +996,18 @@ describe('after a reinstall (the kept session)', () => {
         expect(order()).toEqual(['/device/attest/ios', '/device/convert', '/device/sign-in/ios']);
         const [body] = await bodiesTo('/device/convert');
         expect(body).toMatchObject({ platform: 'ios', bindOnly: true, keyId: 'key-1' });
-        expect(convertHeaders[0].get('cookie')).toBe(KEPT);
-        expect(convertHeaders[0].get('expo-origin')).toBeTruthy();
+        expect(convertHeaders[0].get('cookie')).toBe(COOKIE);
+        expect(convertHeaders[0].get('expo-origin')).toBe('exampleapp://');
         expect(slotAtSignIn).toBe(KEPT);
         expect(dump()[SLOT]).toBeUndefined();
     });
 
-    it.each([400, 401, 403, 404])('a %i refusal signs in as today and deletes the slot', async (status) => {
-        onConvert(() => rejection(status, 'REFUSED'));
+    it.each([
+        [401, 'UNAUTHORIZED'],
+        [404, 'USER_NOT_FOUND'],
+        [403, 'TEST_ACCOUNT_NOT_CONVERTIBLE'],
+    ])('a %i %s from convert signs in as today and deletes the slot', async (status, code) => {
+        onConvert(() => rejection(status, code));
         server.use(
             http.post(SIGN_IN('ios'), () => HttpResponse.json({ user: { id: OTHER }, minted: true })),
         );
@@ -1007,6 +1015,100 @@ describe('after a reinstall (the kept session)', () => {
         const result = await signInWithDevice();
 
         expect(result).toMatchObject({ status: 'success', userId: OTHER, minted: true });
+        expect(dump()[SLOT]).toBeUndefined();
+    });
+
+    it.each([
+        ['nonce', 401],
+        ['nonce', 404],
+        ['attest/ios', 400],
+        ['attest/ios', 401],
+    ])('a %s %i during the bind is not an answer about the session', async (route, status) => {
+        onConvert();
+        server.use(http.post(`*/api/auth/device/${route}`, () => rejection(status, 'REFUSED')));
+
+        await expect(signInWithDevice()).resolves.toMatchObject({ status: 'failed' });
+
+        expect(countTo('/device/sign-in/ios')).toBe(0);
+        expect(dump()[SLOT]).toBe(KEPT);
+    });
+
+    it.each([
+        [400, 'DEVICE_ATTESTATION_FAILED'],
+        [403, 'INVALID_ORIGIN'],
+        [409, 'CONFLICT'],
+        [500, 'BOOM'],
+    ])('a %i %s from convert never signs in at once, and is counted', async (status, code) => {
+        onConvert(() => rejection(status, code));
+
+        await expect(signInWithDevice()).resolves.toMatchObject({ status: 'failed' });
+
+        expect(countTo('/device/sign-in/ios')).toBe(0);
+        expect(slot()).toEqual({ cookie: COOKIE, failures: 1, firstAt: expect.any(Number) });
+    });
+
+    describe('a convert that keeps failing', () => {
+        const HOUR = 3_600_000;
+        let now = 0;
+        beforeEach(() => {
+            now = 1_800_000_000_000;
+            jest.spyOn(Date, 'now').mockImplementation(() => now);
+            onConvert(() => rejection(500, 'BOOM'));
+        });
+        afterEach(() => jest.mocked(Date.now).mockRestore());
+
+        it('signs in as today after 3 failures AND an hour, and only then drops the slot', async () => {
+            for (let i = 0; i < 3; i++) await signInWithDevice();
+            expect(countTo('/device/sign-in/ios')).toBe(0);
+            expect(slot()).toMatchObject({ failures: 3, firstAt: now });
+
+            now += HOUR;
+            answerInOrder(SIGN_IN('ios'), () => HttpResponse.error());
+            await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'network' });
+            expect(slot()).toMatchObject({ failures: 4 });
+
+            await expect(signInWithDevice()).resolves.toMatchObject({ status: 'success' });
+            expect(dump()[SLOT]).toBeUndefined();
+        });
+
+        it('an hour alone is not enough', async () => {
+            await signInWithDevice();
+            now += 5 * HOUR;
+
+            await expect(signInWithDevice()).resolves.toMatchObject({ status: 'failed' });
+
+            expect(countTo('/device/sign-in/ios')).toBe(0);
+        });
+
+        it('a clock moved backwards restarts the hour, it does not stretch it', async () => {
+            await seed({ [SLOT]: JSON.stringify({ cookie: COOKIE, failures: 5, firstAt: now + 8760 * HOUR }) });
+
+            await expect(signInWithDevice()).resolves.toMatchObject({ status: 'failed' });
+            now += HOUR;
+
+            await expect(signInWithDevice()).resolves.toMatchObject({ status: 'success' });
+        });
+
+        it.each([
+            ['offline', () => HttpResponse.error()],
+            ['429', () => rejection(429, 'TOO_MANY_REQUESTS')],
+            ['503', () => rejection(503, 'DEVICE_ATTESTATION_UNAVAILABLE')],
+            ['a portal page', () => HttpResponse.text('<html>portal</html>')],
+        ])('%s is never counted', async (_name, answer) => {
+            onConvert(answer as () => Response);
+
+            await signInWithDevice();
+
+            expect(dump()[SLOT]).toBe(KEPT);
+        });
+    });
+
+    it.each(['', 'not json', '{}', '{"cookie":""}'])('drops a corrupt slot (%j) and signs in', async (value) => {
+        await seed({ [SLOT]: value });
+
+        await expect(signInWithDevice()).resolves.toMatchObject({ status: 'success' });
+
+        expect(countTo('/device/convert')).toBe(0);
         expect(dump()[SLOT]).toBeUndefined();
     });
 
@@ -1022,7 +1124,7 @@ describe('after a reinstall (the kept session)', () => {
         await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason });
 
         expect(countTo('/device/sign-in/ios')).toBe(0);
-        expect(dump()[SLOT]).toBe(KEPT);
+        expect(slot().cookie).toBe(COOKIE);
         expect(JSON.stringify([log.warn.mock.calls, log.captureException.mock.calls, log.captureMessage.mock.calls])).not.toContain('tok-secret');
 
         onConvert();
@@ -1063,6 +1165,21 @@ describe('after a reinstall (the kept session)', () => {
 
         expect(countTo('/device/convert')).toBe(2);
         expect(dump()[SLOT]).toBe(KEPT);
+    });
+
+    it('the mock refuses what the real route refuses', async () => {
+        const post = async (headers: Record<string, string>, body: object) =>
+            (await fetch('http://localhost/api/auth/device/convert', { method: 'POST', headers, body: JSON.stringify(body) })).status;
+        await signInFixtureAccount();
+        const cookie = authClient.getCookie();
+        const origin = { cookie, 'expo-origin': 'exampleapp://' };
+        const body = { platform: 'ios', bindOnly: true, keyId: 'k', assertion: 'a', nonce: 'n' };
+
+        expect(await post(origin, body)).toBe(200);
+        expect(await post({ cookie }, body)).toBe(403);
+        expect(await post({ cookie, 'expo-origin': 'evil://' }, body)).toBe(403);
+        expect(await post(origin, { ...body, bindOnly: undefined })).toBe(400);
+        expect(await post(origin, { ...body, assertion: undefined })).toBe(400);
     });
 
     it('an unreadable slot fails retryable and never signs in', async () => {

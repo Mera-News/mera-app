@@ -37,8 +37,9 @@ const APP_SLUG = Constants.expoConfig?.slug || 'app';
  *  fresh install. Never in SecureStore — it must die with the uninstall. */
 export const HAS_LAUNCHED_SETTING_KEY = 'has_launched';
 
-/** The surviving session token of a previous install, as one `name=value`
- *  cookie. Only lib/device-auth.ts reads it, to bind the new App Attest key. */
+/** The surviving session token of a previous install, as JSON `{cookie}`.
+ *  lib/device-auth.ts reads it to bind the new App Attest key, and adds its
+ *  failure count. */
 export const PREVIOUS_SESSION_STORE_KEY = `${APP_SLUG}_previous_session`;
 
 // Cleared at the boundary.
@@ -57,7 +58,7 @@ const BOUNDARY_CLEARED_KEYS = [
 // module does not pull lib/device-auth (and auth-client) into its graph.
 const RETIRED_DEVICE_REF_KEY = `${APP_SLUG}_device_ref`;
 
-let enforcedThisProcess = false;
+let enforcing: Promise<void> | null = null;
 let resetThisProcess = false;
 
 /** Whether THIS process performed the boundary reset. The launch gate must
@@ -67,9 +68,9 @@ export function wasInstallBoundaryReset(): boolean {
   return resetThisProcess;
 }
 
-/** Copy the live session token aside before the cookie is cleared. No live
- *  cookie leaves an earlier copy alone. Never throws: a failure means the plain
- *  clear. */
+/** Copy the session token aside before the cookie is cleared. No token leaves
+ *  an earlier copy alone. Expiry is the server's call, not the phone clock's.
+ *  Never throws: a failure means the plain clear. */
 async function keepPreviousSession(): Promise<void> {
   try {
     const key = `${APP_SLUG}_cookie`;
@@ -83,11 +84,10 @@ async function keepPreviousSession(): Promise<void> {
       raw = joined;
     }
     if (!raw) return;
-    const jar = JSON.parse(raw) as Record<string, { value?: string; expires?: string | null } | null>;
+    const jar = JSON.parse(raw) as Record<string, { value?: string } | null>;
     for (const [name, cookie] of Object.entries(jar ?? {})) {
       if (!name.endsWith('session_token') || !cookie?.value) continue;
-      if (cookie.expires && new Date(cookie.expires).getTime() <= Date.now()) continue;
-      await secureStore.setItemAsync(PREVIOUS_SESSION_STORE_KEY, `${name}=${cookie.value}`);
+      await secureStore.setItemAsync(PREVIOUS_SESSION_STORE_KEY, JSON.stringify({ cookie: `${name}=${cookie.value}` }));
     }
   } catch (error) {
     // Name only: a parse error message quotes the text it failed on.
@@ -99,11 +99,13 @@ async function keepPreviousSession(): Promise<void> {
 
 /**
  * Run once per process, BEFORE any identity gate reads the keychain. Safe to
- * call on every launch pass — it latches, like purgeOrphanedLocalData.
+ * call on every launch pass: every caller gets the one run, and waits for it.
  */
-export async function enforceInstallBoundary(): Promise<void> {
-  if (enforcedThisProcess) return;
-  enforcedThisProcess = true;
+export function enforceInstallBoundary(): Promise<void> {
+  return (enforcing ??= runInstallBoundary());
+}
+
+async function runInstallBoundary(): Promise<void> {
   try {
     // Never counts as a boundary reset and never blocks the launch.
     try {
@@ -178,6 +180,6 @@ export async function enforceInstallBoundary(): Promise<void> {
 
 /** Test seam. */
 export function __resetInstallBoundaryForTests(): void {
-  enforcedThisProcess = false;
+  enforcing = null;
   resetThisProcess = false;
 }
