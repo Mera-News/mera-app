@@ -70,6 +70,8 @@ let feedback: Feedback;
 let store: Store['useFeedbackStore'];
 
 let processEvent: (e: Record<string, unknown>) => Record<string, unknown>;
+// The app's integration as Sentry.init got it (mock calls are cleared between tests).
+let anonymise: { name: string; setup?: (client: unknown) => void; processEvent?: typeof processEvent };
 
 // Sentry is on in this suite: sentry-init reads __DEV__ at import. Loaded once (a module
 // reset would give the component a second copy of React).
@@ -82,7 +84,8 @@ beforeAll(async () => {
     feedback = require('@/lib/feedback');
     store = require('@/lib/stores/feedback-store').useFeedbackStore;
     const integrations = Sentry.init.mock.calls[0][0].integrations as Array<{ name: string; processEvent?: typeof processEvent }>;
-    processEvent = integrations.find((i) => i.name === 'AnonymisePrefilledFeedback')!.processEvent!;
+    anonymise = integrations.find((i) => i.name === 'AnonymisePrefilledFeedback')!;
+    processEvent = anonymise.processEvent!;
 });
 afterAll(() => {
     (global as unknown as { __DEV__: boolean }).__DEV__ = true;
@@ -180,5 +183,78 @@ describe('the feedback event processor', () => {
         const err = { type: undefined, user: { id: 'u' } } as Ev;
         expect(processor()(err).user).toEqual({ id: 'u' });
         expect(processor()(report()).user).toBeUndefined();
+    });
+});
+
+// The real @sentry/core client with the app's own integration, down to the bytes a
+// transport would send: core adds the trace back after every event processor.
+describe('the envelope of a report', () => {
+    const core = jest.requireActual('@sentry/core');
+    const bodies: string[] = [];
+    let client: { flush: (ms?: number) => PromiseLike<boolean> };
+
+    beforeAll(() => {
+        const c = new core.ServerRuntimeClient({
+            dsn: 'https://key@o1.ingest.sentry.io/1',
+            release: 'app@1',
+            normalizeDepth: 3,
+            integrations: [anonymise],
+            stackParser: () => [],
+            transport: (options: unknown) =>
+                core.createTransport(options, async ({ body }: { body: string | Uint8Array }) => {
+                    bodies.push(typeof body === 'string' ? body : Buffer.from(body).toString('utf8'));
+                    return { statusCode: 200 };
+                }),
+        });
+        core.setCurrentClient(c);
+        c.init();
+        core.getIsolationScope().setUser({ id: 'user-secret-id', support_id: '87654321' });
+        client = c;
+    });
+
+    async function report(prefill: boolean) {
+        const errorId: string = core.captureException(new Error('boom'));
+        const traceId: string = core.getCurrentScope().getPropagationContext().traceId;
+        feedback.showFeedback(prefill ? { prefill: 'the story does not fit' } : undefined);
+        await client.flush(1000);
+        bodies.length = 0;
+        // What the widget passes on submit.
+        core.captureFeedback({
+            message: 'the story does not fit',
+            name: '',
+            email: '',
+            source: 'widget',
+            associatedEventId: core.lastEventId(),
+        });
+        await client.flush(1000);
+        expect(bodies).toHaveLength(1);
+        const [header, , payload] = bodies[0].split('\n').map((line) => JSON.parse(line));
+        return { raw: bodies[0], header, payload, errorId, traceId };
+    }
+
+    it('a prefilled report carries no error link, trace id or user', async () => {
+        const { raw, header, payload, errorId, traceId } = await report(true);
+        expect(raw).not.toContain(errorId);
+        expect(raw).not.toContain(traceId);
+        expect(raw).not.toContain('user-secret-id');
+        expect(raw).not.toContain('87654321');
+        expect(header.trace).toBeUndefined();
+        expect(payload.contexts).toEqual({ feedback: { message: 'the story does not fit' } });
+    });
+
+    it('an ordinary report keeps its error link, trace and user', async () => {
+        const { header, payload, errorId, traceId } = await report(false);
+        expect(payload.contexts.feedback.associated_event_id).toBe(errorId);
+        expect(payload.contexts.trace.trace_id).toBe(traceId);
+        expect(header.trace.trace_id).toBe(traceId);
+        expect(payload.user.id).toBe('user-secret-id');
+    });
+
+    it('a failing trace strip still sends the report', () => {
+        const hooks: Array<(e: unknown) => void> = [];
+        anonymise.setup!({ on: (_: string, cb: (e: unknown) => void) => hooks.push(cb) });
+        feedback.showFeedback({ prefill: 'x' });
+        processEvent({ type: 'feedback', event_id: 'id-1' });
+        expect(() => hooks[0](Object.freeze({ event_id: 'id-1', contexts: Object.freeze({ trace: {} }) }))).not.toThrow();
     });
 });

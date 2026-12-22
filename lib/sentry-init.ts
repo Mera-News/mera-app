@@ -241,8 +241,8 @@ export const SENTRY_ENABLED =
   !__DEV__ || process.env.EXPO_PUBLIC_SENTRY_IN_DEV === 'true';
 
 // A report opened with a prefilled draft (lib/feedback.ts showFeedback({ prefill }))
-// is sent anonymously: the message only, no user, breadcrumbs, tags, extras or
-// app and device contexts. beforeSend does NOT run for
+// is sent anonymously: the message only, no user, breadcrumbs, tags, extras,
+// app and device contexts, error link or trace id. beforeSend does NOT run for
 // feedback events, so the strip is an event processor (an integration's
 // processEvent, which the tests' partial Sentry mocks tolerate), and it consumes
 // the flag once because processing is async and may finish after the sheet closes.
@@ -251,18 +251,39 @@ export function setPrefilledReportPending(value: boolean): void {
   prefilledReportPending = value;
 }
 
+// The id of the report processEvent anonymised. An id, not the object:
+// normalizeDepth hands later hooks a copy.
+let anonymousEventId: string | undefined;
+
+type SentEvent = { event_id?: string; contexts?: { trace?: unknown }; sdkProcessingMetadata?: { dynamicSamplingContext?: unknown } };
+
 const anonymisePrefilledFeedback = {
   name: 'AnonymisePrefilledFeedback',
   setupOnce() {},
-  processEvent<T extends { type?: string; user?: unknown; breadcrumbs?: unknown; tags?: unknown; extra?: unknown; contexts?: unknown }>(event: T): T {
+  // @sentry/core adds contexts.trace and the envelope header's trace AFTER every
+  // event processor; beforeSendEvent is the last hook before the envelope.
+  setup(client: { on(hook: 'beforeSendEvent', callback: (event: SentEvent) => void): unknown }) {
+    client.on('beforeSendEvent', (event) => {
+      if (!anonymousEventId || event.event_id !== anonymousEventId) return;
+      anonymousEventId = undefined;
+      // A throw here would lose the report.
+      try {
+        delete event.contexts?.trace;
+        delete event.sdkProcessingMetadata?.dynamicSamplingContext;
+      } catch {}
+    });
+  },
+  processEvent<T extends { type?: string; event_id?: string; user?: unknown; breadcrumbs?: unknown; tags?: unknown; extra?: unknown; contexts?: unknown }>(event: T): T {
     if (event.type === 'feedback' && prefilledReportPending) {
       delete event.user;
       delete event.breadcrumbs;
       delete event.tags;
       delete event.extra;
       // contexts.feedback IS the report; an allowlist, so a context a later SDK adds is dropped too.
-      const feedback = (event.contexts as { feedback?: unknown } | undefined)?.feedback;
-      event.contexts = feedback ? { feedback } : undefined;
+      // Within it, the message only: associated_event_id names the last error, which carries user.id.
+      const feedback = (event.contexts as { feedback?: { message?: unknown } } | undefined)?.feedback;
+      event.contexts = feedback ? { feedback: { message: feedback.message } } : undefined;
+      anonymousEventId = event.event_id;
       prefilledReportPending = false;
     }
     return event;
