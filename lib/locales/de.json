@@ -2364,7 +2364,7 @@
             "choose": {
               "whole-question": {
                 "label": "Deine ganze Nachricht",
-                "feedback": "Nein. Und während der Schalter aus ist kostet die Such-Werkzeug dem Modell nicht einmal, daher kostet es nichts überhaupt."
+                "feedback": "Nein. Und solange der Schalter aus ist, wird dem Modell das Suchwerkzeug nicht einmal angeboten. Es kostet also gar nichts."
               },
               "search-words-only": {
                 "label": "Nur die Suchwörter",
