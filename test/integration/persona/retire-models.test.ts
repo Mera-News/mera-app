@@ -6,6 +6,7 @@
 // boot purge leaves the current files alone while that intent stands. Real modelManager over chat's in-memory
 // expo-file-system, real store, settings rows, notifications table, user store and Apollo over MSW; the built-in
 // model is the scripted native module. Faults: a one-call spy on the real deleteBaseModel (R23).
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { waitFor } from '@testing-library/react-native';
 import { localModeFor, retireLegacyModels } from '@/lib/mera-protocol-toolkit/core/retire-models';
 import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
@@ -18,6 +19,7 @@ import { getSetting, setSetting } from '@/lib/database/services/setting-service'
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { fileSystemModule, placeModelFile, resetFileSystem } from '@/test/integration/chat/_helpers';
 import { FIXTURE_ACCOUNT, graphql, HttpResponse, server, signInFixtureAccount } from '@/test/helpers';
@@ -114,6 +116,63 @@ describe('a reader on a phone older than iPhone 17 who had On this phone on', ()
         expect(await localModeFor(ProcessingMode.OnDevice)).toBe(ProcessingMode.Cloud);
         expect(await restoreOnDeviceIfRunnable()).toBe(false);
         expect(store().processingMode).toBe(ProcessingMode.Cloud);
+    });
+});
+
+describe('the fallback notice title', () => {
+    afterEach(() => useSubscriptionStore.getState().reset());
+
+    it.each([
+        ['Free is not told that Mera uses Private cloud', 'none', 'you.settings.onThisPhone'],
+        ['a paid plan is', 'individual', 'meraProtocol.fallbackNoticeTitle'],
+    ])('%s', async (_name, serverTier, title) => {
+        useSubscriptionStore.setState({ serverTier });
+        await retireLegacyModels();
+        expect(await notices()).toEqual([expect.objectContaining({ title, body: 'meraProtocol.fallbackNoticeBody' })]);
+    });
+});
+
+describe('a half-finished model download on a phone that is no longer allowed', () => {
+    const placeHalf = async () => {
+        placeModelFile(KEV); // no ready manifest
+        await AsyncStorage.setItem(`mera_model_resume:${KEV}`, 'resume');
+    };
+    beforeEach(() => {
+        mockModelId = 'iPhone16,1';
+    });
+
+    it.each([
+        ['with the phone already on Private cloud (the usual case for a half download)', () => modelManager.purgeStaleModels(), ProcessingMode.Cloud],
+        ['when the boot fallback refuses the phone', () => retireLegacyModels(), ProcessingMode.OnDevice],
+    ])('is deleted %s', async (_name, boot, processingMode) => {
+        useMeraProtocolStore.setState({ processingMode });
+        await placeHalf();
+        await boot();
+        expect(modelDirExists(KEV)).toBe(false);
+        expect(await AsyncStorage.getItem(`mera_model_resume:${KEV}`)).toBeNull();
+    });
+
+    it('is kept on an allowed phone, and a finished model is kept on any phone', async () => {
+        await putModelOnDisk(KEV);
+        await retireLegacyModels();
+        useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
+        await modelManager.purgeStaleModels();
+        expect(modelDirExists(KEV)).toBe(true);
+        resetFileSystem();
+        mockModelId = 'iPhone18,3';
+        await placeHalf();
+        await modelManager.purgeStaleModels();
+        expect(modelDirExists(KEV)).toBe(true);
+    });
+
+    it('a failed delete is reported and the fallback still happens', async () => {
+        await placeHalf();
+        jest.spyOn(Directory.prototype, 'delete').mockImplementation(() => {
+            throw new Error('busy');
+        });
+        await retireLegacyModels();
+        expect(store().processingMode).toBe(ProcessingMode.Cloud);
+        expect(captured).toHaveBeenCalled();
     });
 });
 

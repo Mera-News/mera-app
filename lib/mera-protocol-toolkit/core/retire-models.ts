@@ -10,7 +10,7 @@ import { ProcessingMode } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { RETIRED_MODEL_IDS } from '@/lib/mera-protocol-toolkit/core/model-catalog';
-import { deleteBaseModel, isModelDownloaded } from './modelManager';
+import { deleteBaseModel, deletePartialModels, isModelDownloaded } from './modelManager';
 import { RETIRED_TEXT_ENGINE_SETTING } from './text-engine';
 
 /** The notice's notification type: one per day at most. */
@@ -45,6 +45,7 @@ export async function retireLegacyModels(): Promise<void> {
 
   const store = useMeraProtocolStore.getState();
   if (store.processingMode !== ProcessingMode.OnDevice) return;
+  await deletePartialModels();
   if ((await localModeFor(ProcessingMode.OnDevice)) === ProcessingMode.OnDevice) return;
 
   store.setProcessingMode(ProcessingMode.Cloud);
@@ -56,11 +57,14 @@ export async function retireLegacyModels(): Promise<void> {
 async function showFallbackNotice(): Promise<void> {
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { getPlanAi } = require('@/lib/subscription/use-mera-ai') as typeof import('@/lib/subscription/use-mera-ai');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { toastManager } = require('@/lib/toast-manager') as typeof import('@/lib/toast-manager');
     await toastManager.showNotifiedToast({
       type: ON_DEVICE_FALLBACK_NOTICE,
       source: 'mera-protocol',
-      title: 'meraProtocol.fallbackNoticeTitle',
+      // "Mera uses Private cloud for now" is not true on Free, which has no Private cloud.
+      title: getPlanAi() === 'off' ? 'you.settings.onThisPhone' : 'meraProtocol.fallbackNoticeTitle',
       body: 'meraProtocol.fallbackNoticeBody',
       dedupeDaily: true,
     });

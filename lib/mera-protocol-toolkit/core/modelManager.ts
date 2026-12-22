@@ -497,6 +497,25 @@ export function deleteDownloadedModel(modelId: string): Promise<void> {
   });
 }
 
+/** On a phone below the floor a half download can never be finished or deleted by hand. Call under the lock. */
+async function dropPartialModels(): Promise<void> {
+  if (phoneAllowed()) return;
+  for (const { modelId } of MODEL_CATALOG) {
+    try {
+      const dir = getModelDir(modelId);
+      if (!dir.exists || (await isModelDownloaded(modelId))) continue;
+      await dir.delete();
+      await clearResumeData(modelId);
+    } catch (err) {
+      logger.captureException(err, { tags: { component: 'ModelManager', method: 'dropPartialModels' } });
+    }
+  }
+}
+
+export function deletePartialModels(): Promise<void> {
+  return withLlamaLock(dropPartialModels);
+}
+
 /**
  * The boot purge for a phone not on OnDevice: deletes every entry in `mera-models/`
  * that is not a catalogue model (retired ids and unknown leftovers). The current
@@ -514,6 +533,7 @@ export function purgeStaleModels(): Promise<void> {
     for (const entry of root.list()) {
       if (!keep.has(entry.name)) await entry.delete();
     }
+    await dropPartialModels();
   });
 }
 
