@@ -297,8 +297,8 @@ describe('chat: first-token deadline', () => {
     expect(head).toMatchObject({ model: CHAT_HEAD, aborted: true });
     // RedPill fails the mock's NEAR-shaped attestation, so the next profile that answers is NEAR Qwen3.8.
     expect(next).toMatchObject({ model: 'Qwen/Qwen3.8-27B', aborted: false });
-    // One key fetch per profile tried: the head, the two RedPill profiles, then NEAR Qwen3.8.
-    expect(attestationRequests()).toBe(4);
+    // One key fetch per profile tried: the head, the RedPill profile, then NEAR Qwen3.8.
+    expect(attestationRequests()).toBe(3);
   });
 });
 
