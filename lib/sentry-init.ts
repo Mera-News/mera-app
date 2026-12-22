@@ -261,8 +261,9 @@ const anonymisePrefilledFeedback = {
   // @sentry/core adds contexts.trace and the envelope header's trace AFTER every
   // event processor; beforeSendEvent is the last hook before the envelope.
   setup(client: Client) {
-    client.on('beforeSendFeedback', (_event, hint) => {
-      if (!prefilledReportPending || !hint) return;
+    client.on('beforeSendFeedback', (event, hint) => {
+      // Only the sheet ('widget') uses up the mark, never a feature request.
+      if (!prefilledReportPending || !hint || event.contexts?.feedback?.source !== 'widget') return;
       prefilledReportPending = false;
       (hint as ReportHint).anonymous = true;
     });

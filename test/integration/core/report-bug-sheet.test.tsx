@@ -28,6 +28,7 @@ jest.mock('@sentry/react-native', () => {
                 onChangeText: (description: string) => this.setState({ description }),
                 testID: 'widget-message',
                 'data-show-email': String(this.props.showEmail),
+                'data-screenshot': String(this.props.enableTakeScreenshot),
             });
         }
     }
@@ -37,6 +38,7 @@ jest.mock('@sentry/react-native', () => {
         setTag: jest.fn(),
         setUser: jest.fn(),
         captureException: jest.fn(),
+        captureFeedback: (params: unknown) => jest.requireActual('@sentry/core').captureFeedback(params),
         addBreadcrumb: jest.fn(),
         feedbackIntegration: jest.fn(() => ({ name: 'Feedback' })),
         breadcrumbsIntegration: jest.fn(() => ({ name: 'Breadcrumbs' })),
@@ -144,6 +146,17 @@ it('wipes an unsent prefilled draft once the sheet is gone, and keeps an ordinar
     await fireEvent.changeText(screen.getByTestId('widget-message'), 'my own words');
     await act(() => store.getState().hide());
     expect(draft()).toBe('my own words');
+});
+
+it('offers "take a screenshot" on an ordinary report only: it leads to a form that is not anonymous', async () => {
+    await render(<FeedbackWidgetModal />);
+    await act(() => feedback.showFeedback({ prefill: 'x' }));
+    expect(screen.getByTestId('widget-message').props['data-screenshot']).toBe('false');
+    await act(() => store.getState().hide());
+
+    await act(() => feedback.showFeedback());
+    expect(screen.getByTestId('widget-message').props['data-screenshot']).toBe('true');
+    await act(() => store.getState().hide());
 });
 
 it('a prefilled report drops a screenshot left by an unsent draft', async () => {
@@ -277,6 +290,14 @@ describe('the envelope of a report', () => {
         feedback.finishPrefilledReport(false);
         send();
         expect((await sent()).payload.user.id).toBe('user-secret-id');
+    });
+
+    it('a feature request sent while a prefilled sheet is open leaves the mark for the report', async () => {
+        open(true);
+        feedback.submitFeatureRequest('a title', 'a summary');
+        expect((await sent()).payload.user.id).toBe('user-secret-id');
+        send();
+        expectAnonymous(await sent());
     });
 
     it('a failing trace strip still sends the report', () => {

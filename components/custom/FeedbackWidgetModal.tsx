@@ -137,7 +137,8 @@ const FeedbackWidgetModal: React.FC = () => {
                         showName={false}
                         showEmail={false}
                         showBranding={false}
-                        enableTakeScreenshot
+                        // Off on an anonymous report: it leads to Sentry's own form, which is not.
+                        enableTakeScreenshot={!prefilled}
                         useSentryUser={{ email: '', name: '' }}
                         // The widget REPLACES a style it is given, so each is
                         // complete; its own flex: 1 root is dropped (it would
