@@ -13,7 +13,7 @@ const selected = (id: string) => screen.getByTestId(id).props.accessibilityState
 
 beforeAll(initI18nEn);
 /** Chat's first model is one whose harness can think (Qwen3.6, the default head, cannot). */
-const thinkingHead = () => applyRoutingTable({ version: 501, lanes: { 'chat-tools': { state: 'ok', profiles: ['redpill/qwen3.8-27b'] } } });
+const thinkingHead = () => applyRoutingTable({ version: 501, lanes: { 'chat-tools': { state: 'ok', profiles: ['near/qwen3.8-27b'] } } });
 
 afterEach(() => __resetRouterForTests());
 beforeEach(() => {
