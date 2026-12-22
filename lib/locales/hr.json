@@ -3216,7 +3216,10 @@
         "never": "Bez datuma završetka",
         "week": "Za tjedan dana",
         "month": "Za mjesec dana",
-        "quarter": "Za 3 mjeseca"
+        "quarter": "Za 3 mjeseca",
+        "pick": "Odaberi dan",
+        "prevMonth": "Prethodni mjesec",
+        "nextMonth": "Sljedeći mjesec"
       }
     }
   },

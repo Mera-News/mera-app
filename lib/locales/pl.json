@@ -3297,7 +3297,10 @@
         "never": "Bez daty końcowej",
         "week": "Za tydzień",
         "month": "Za miesiąc",
-        "quarter": "Za 3 miesiące"
+        "quarter": "Za 3 miesiące",
+        "pick": "Wybierz dzień",
+        "prevMonth": "Poprzedni miesiąc",
+        "nextMonth": "Następny miesiąc"
       }
     }
   },

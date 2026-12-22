@@ -3142,7 +3142,10 @@
         "never": "Inget slutdatum",
         "week": "Om en vecka",
         "month": "Om en månad",
-        "quarter": "Om 3 månader"
+        "quarter": "Om 3 månader",
+        "pick": "Välj en dag",
+        "prevMonth": "Föregående månad",
+        "nextMonth": "Nästa månad"
       }
     }
   },

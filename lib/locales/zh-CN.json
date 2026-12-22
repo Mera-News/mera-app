@@ -3118,7 +3118,10 @@
         "never": "没有结束日期",
         "week": "一周后",
         "month": "一个月后",
-        "quarter": "3 个月后"
+        "quarter": "3 个月后",
+        "pick": "选择日期",
+        "prevMonth": "上个月",
+        "nextMonth": "下个月"
       }
     }
   },

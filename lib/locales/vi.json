@@ -3122,7 +3122,10 @@
         "never": "Không có ngày kết thúc",
         "week": "Trong một tuần",
         "month": "Trong một tháng",
-        "quarter": "Trong 3 tháng"
+        "quarter": "Trong 3 tháng",
+        "pick": "Chọn một ngày",
+        "prevMonth": "Tháng trước",
+        "nextMonth": "Tháng sau"
       }
     }
   },

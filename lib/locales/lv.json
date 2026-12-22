@@ -3216,7 +3216,10 @@
         "never": "Beigu datuma nav",
         "week": "Pēc nedēļas",
         "month": "Pēc mēneša",
-        "quarter": "Pēc 3 mēnešiem"
+        "quarter": "Pēc 3 mēnešiem",
+        "pick": "Izvēlēties dienu",
+        "prevMonth": "Iepriekšējais mēnesis",
+        "nextMonth": "Nākamais mēnesis"
       }
     }
   },

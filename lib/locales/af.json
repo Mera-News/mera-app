@@ -3142,7 +3142,10 @@
         "never": "Geen einddatum nie",
         "week": "Oor 'n week",
         "month": "Oor 'n maand",
-        "quarter": "Oor 3 maande"
+        "quarter": "Oor 3 maande",
+        "pick": "Kies 'n dag",
+        "prevMonth": "Vorige maand",
+        "nextMonth": "Volgende maand"
       }
     }
   },

@@ -3142,7 +3142,10 @@
         "never": "Hakuna tarehe ya mwisho",
         "week": "Baada ya wiki moja",
         "month": "Baada ya mwezi mmoja",
-        "quarter": "Baada ya miezi 3"
+        "quarter": "Baada ya miezi 3",
+        "pick": "Chagua siku",
+        "prevMonth": "Mwezi uliopita",
+        "nextMonth": "Mwezi ujao"
       }
     }
   },

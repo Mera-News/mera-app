@@ -3364,7 +3364,10 @@
         "never": "Gan dáta deiridh",
         "week": "I gceann seachtaine",
         "month": "I gceann míosa",
-        "quarter": "I gceann trí mhí"
+        "quarter": "I gceann trí mhí",
+        "pick": "Roghnaigh lá",
+        "prevMonth": "Mí roimhe seo",
+        "nextMonth": "An mhí seo chugainn"
       }
     }
   },

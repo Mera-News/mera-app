@@ -3290,7 +3290,10 @@
         "never": "Brez datuma konca",
         "week": "Čez teden dni",
         "month": "Čez mesec dni",
-        "quarter": "Čez 3 mesece"
+        "quarter": "Čez 3 mesece",
+        "pick": "Izberi dan",
+        "prevMonth": "Prejšnji mesec",
+        "nextMonth": "Naslednji mesec"
       }
     }
   },

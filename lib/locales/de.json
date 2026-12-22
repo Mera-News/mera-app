@@ -3145,7 +3145,10 @@
         "never": "Kein Enddatum",
         "week": "In einer Woche",
         "month": "In einem Monat",
-        "quarter": "In 3 Monaten"
+        "quarter": "In 3 Monaten",
+        "pick": "Tag auswählen",
+        "prevMonth": "Vorheriger Monat",
+        "nextMonth": "Nächster Monat"
       }
     }
   },

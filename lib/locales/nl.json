@@ -3145,7 +3145,10 @@
         "never": "Geen einddatum",
         "week": "Over een week",
         "month": "Over een maand",
-        "quarter": "Over 3 maanden"
+        "quarter": "Over 3 maanden",
+        "pick": "Kies een dag",
+        "prevMonth": "Vorige maand",
+        "nextMonth": "Volgende maand"
       }
     }
   },

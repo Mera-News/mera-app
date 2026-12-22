@@ -3364,7 +3364,10 @@
         "never": "M'hemm l-ebda data ta' tmiem",
         "week": "Fi gimgħa",
         "month": "F'xahar",
-        "quarter": "Fi 3 xhur"
+        "quarter": "Fi 3 xhur",
+        "pick": "Agħżel jum",
+        "prevMonth": "Ix-xahar ta' qabel",
+        "nextMonth": "Ix-xahar li jmiss"
       }
     }
   },

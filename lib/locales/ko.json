@@ -3118,7 +3118,10 @@
         "never": "종료일 없음",
         "week": "일주일 후",
         "month": "한 달 후",
-        "quarter": "3개월 후"
+        "quarter": "3개월 후",
+        "pick": "날짜 선택",
+        "prevMonth": "이전 달",
+        "nextMonth": "다음 달"
       }
     }
   },

@@ -3142,7 +3142,10 @@
         "never": "Ei päättymispäivää",
         "week": "Viikon kuluttua",
         "month": "Kuukauden kuluttua",
-        "quarter": "3 kuukauden kuluttua"
+        "quarter": "3 kuukauden kuluttua",
+        "pick": "Valitse päivä",
+        "prevMonth": "Edellinen kuukausi",
+        "nextMonth": "Seuraava kuukausi"
       }
     }
   },
