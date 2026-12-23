@@ -1101,20 +1101,19 @@
     "errorDescription": "Níor éirigh le sonraí a scriosadh. Bain triail eile as, le do thoil.",
     "keeps": {
       "title": "Cad a choimeádann Mera fút",
-      "plan": "Do phlean. Coimeádtar taifeadtaí billeála ón App Store nó Google Play chomh fada agus a éilíonn an dlí é.",
       "signInRecordIos": "Taifead logála isteach don fhón seo, scriosta le do chuntas. Ní choimeádtar seiceáil Apple gurb é seo an fíor-aip.",
       "signInRecordAndroid": "Taifead logála isteach don fhón seo, ní ID an fhóin, scriosta le do chuntas. Ní choimeádtar seiceáil Google gurb é seo an fíor-aip.",
-      "signInRecordGeneric": "Taifead logála isteach don fhón seo, scriosta le do chuntas. Ní choimeádtar seiceáil Apple nó Google gurb é seo an fíor-aip.",
       "usage": "Cé mhéad téacs criptithe a seoladh chuig Mera le léamh duit gach lá agus i cé mhéad iarratas (ní an téacs féin riamh), cé mhéad alt a seoladh chuig an bhfeiste seo gach lá, cén t-am a shroich tú léitheoireacht laethúil do phlean, agus na laethanta a d'úsáid tú Mera. Coimeádtar ar feadh 90 lá é. Ní choimeádtar seoladh IP ná sonraí brabhsálaí le logáil isteach.",
       "topics": "Frásaí topaice, stóráilte de réir a dtéacs amháin gan rud ar bith a nascann le duit, agus scriosta tar éis 14 lá gan úsáid.",
-      "privacyLink": "Léigh an beartas príobháideachais"
+      "privacyLink": "Léigh an beartas príobháideachais",
+      "planAppStore": "Do phlean. Coimeádtar taifeadtaí billeála ón App Store chomh fada agus a éilíonn an dlí é.",
+      "planPlayStore": "Do phlean. Coimeádtar taifeadtaí billeála ó Google Play chomh fada agus a éilíonn an dlí é."
     },
     "backupHint": "Cóip criptithe, ionas nach dtosaíonn fón nua ó nialas",
     "clearHistoryHint": "Ar an bhfón seo",
     "clearHistoryTitle": "Glan stair léitheoireachta",
     "clearProfileHint": "Do fhíricí, a dtopaicí agus na háiteanna sábháilte leo",
     "clearProfileTitle": "Glan próifíl",
-    "deleteAccountHint": "Do chuntas agus gach rud a choimeádann Mera ar an bhfón seo. Leanann síntiús siopa ar aghaidh go dtí go gcuireann tú deireadh leis san App Store nó Google Play. Ní féidir é seo a chealú.",
     "deleteGroup": "Scrios",
     "exportHint": "30 lá seo caite, mar JSON",
     "intro": "Cúltaca a dhéanamh de rud ar bith a choimeádann Mera ar an bhfón seo, breathnú air, é a thógáil leat, nó é a scriosadh.",
@@ -1136,7 +1135,9 @@
     "clearFeedCacheHint": "Altanna, scóir agus nótaí a íoslódáladh. Íoslódálfaidh agus scórálfaidh Mera arís iad.",
     "clearFeedCacheBody": "Scriosfaidh sé gach alt, scór agus nóta a íoslódáladh ar an bhfón seo, agus ansin tiomsóidh Mera do nuacht arís agus scórálfaidh sé arís í. Fanfaidh do fíricí agus do thopaicí mar atá.",
     "feedCacheClearedTitle": "Taisce an fhotha glanta",
-    "feedCacheClearedBody": "Tá Mera ag tiomsú agus ag scórú do chuid nuachta arís."
+    "feedCacheClearedBody": "Tá Mera ag tiomsú agus ag scórú do chuid nuachta arís.",
+    "deleteAccountHintAppStore": "Do chuntas agus gach rud a choimeádann Mera ar an bhfón seo. Leanann síntiús siopa ar aghaidh go dtí go gcuireann tú deireadh leis san App Store. Ní féidir é seo a chealú.",
+    "deleteAccountHintPlayStore": "Do chuntas agus gach rud a choimeádann Mera ar an bhfón seo. Leanann síntiús siopa ar aghaidh go dtí go gcuireann tú deireadh leis i Google Play. Ní féidir é seo a chealú."
   },
   "backup": {
     "title": "Cúltaca",
@@ -1226,7 +1227,7 @@
     "stepSaved": "Sábháilte",
     "where": "Cá",
     "restoreSourceIcloud": "Cúltacaí a rinneadh ar iPhone atá logáilte isteach sa iCloud seo",
-    "restoreSourceDrive": "Cúltacaí a rinneadh ar aon fhón, iPhone nó Android",
+    "restoreSourceDrive": "Cúltacaí a rinneadh ar aon fhón",
     "foundExisting": "Tá cúltaca agat cheana féin i {{provider}} ó {{date}}.",
     "foundExistingUndated": "Tá cúltaca agat cheana féin i {{provider}}.",
     "restoreIt": "Athchóirigh é",

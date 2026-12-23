@@ -609,20 +609,19 @@
     "exportHistoryEmptyDescription": "Anda belum membaca artikel apa pun dalam 30 hari terakhir.",
     "keeps": {
       "title": "Yang disimpan Mera tentang Anda",
-      "plan": "Paket Anda. Catatan tagihan dari App Store atau Google Play disimpan selama diwajibkan hukum.",
       "signInRecordIos": "Catatan masuk untuk ponsel ini, dihapus bersama akun Anda. Pemeriksaan Apple bahwa ini aplikasi asli tidak disimpan.",
       "signInRecordAndroid": "Catatan masuk untuk ponsel ini, bukan ID ponsel Anda, dihapus bersama akun Anda. Pemeriksaan Google bahwa ini aplikasi asli tidak disimpan.",
-      "signInRecordGeneric": "Catatan masuk untuk ponsel ini, dihapus bersama akun Anda. Pemeriksaan Apple atau Google bahwa ini aplikasi asli tidak disimpan.",
       "usage": "Jumlah teks terenkripsi yang Mera kirim untuk dibaca bagi Anda setiap hari dan dalam berapa permintaan (tidak pernah teks aslinya), berapa artikel yang dikirim ke ponsel ini setiap hari, kapan Anda mencapai pembacaan harian paket Anda, dan hari-hari saat Anda memakai Mera. Disimpan selama 90 hari. Proses masuk tidak menyimpan alamat IP atau detail browser.",
       "topics": "Frasa topik, disimpan hanya berdasarkan teksnya tanpa apa pun yang mengaitkannya dengan Anda, dan dihapus setelah 14 hari tidak dipakai.",
-      "privacyLink": "Baca kebijakan privasi"
+      "privacyLink": "Baca kebijakan privasi",
+      "planAppStore": "Paket Anda. Catatan tagihan dari App Store disimpan selama diwajibkan hukum.",
+      "planPlayStore": "Paket Anda. Catatan tagihan dari Google Play disimpan selama diwajibkan hukum."
     },
     "backupHint": "Salinan terenkripsi, agar ponsel baru tidak mulai dari nol",
     "clearHistoryHint": "Di ponsel ini",
     "clearHistoryTitle": "Hapus riwayat baca",
     "clearProfileHint": "Fakta Anda, topiknya, dan tempat yang tersimpan bersamanya",
     "clearProfileTitle": "Hapus profil",
-    "deleteAccountHint": "Akun Anda dan semua yang disimpan Mera di ponsel ini. Langganan toko tetap berjalan sampai Anda membatalkannya di App Store atau Google Play. Tindakan ini tidak dapat dibatalkan.",
     "deleteGroup": "Hapus",
     "exportHint": "30 hari terakhir, dalam JSON",
     "intro": "Cadangkan apa yang Mera simpan di ponsel ini, lihat, bawa, atau hapus.",
@@ -640,7 +639,9 @@
     "clearFeedCacheHint": "Artikel, skor, dan catatan yang sudah diunduh. Mera akan mengambil dan menilainya lagi.",
     "clearFeedCacheBody": "Ini menghapus semua artikel, skor, dan catatan yang sudah diunduh di ponsel ini, lalu mengambil dan menilai berita kamu lagi. Fakta dan topik kamu tetap disimpan.",
     "feedCacheClearedTitle": "Cache feed dihapus",
-    "feedCacheClearedBody": "Mera sedang mengambil dan menilai berita kamu lagi."
+    "feedCacheClearedBody": "Mera sedang mengambil dan menilai berita kamu lagi.",
+    "deleteAccountHintAppStore": "Akun Anda dan semua yang disimpan Mera di ponsel ini. Langganan toko tetap berjalan sampai Anda membatalkannya di App Store. Tindakan ini tidak dapat dibatalkan.",
+    "deleteAccountHintPlayStore": "Akun Anda dan semua yang disimpan Mera di ponsel ini. Langganan toko tetap berjalan sampai Anda membatalkannya di Google Play. Tindakan ini tidak dapat dibatalkan."
   },
   "preferences": {
     "notifications": "Notifikasi",
@@ -2536,7 +2537,7 @@
     "stepSaved": "Tersimpan",
     "where": "Lokasi",
     "restoreSourceIcloud": "Cadangan yang dibuat di iPhone yang masuk ke iCloud ini",
-    "restoreSourceDrive": "Cadangan yang dibuat di ponsel mana pun, iPhone atau Android",
+    "restoreSourceDrive": "Cadangan yang dibuat di ponsel mana pun",
     "foundExisting": "Kamu sudah punya cadangan di {{provider}} dari {{date}}.",
     "foundExistingUndated": "Kamu sudah punya cadangan di {{provider}}.",
     "restoreIt": "Pulihkan",

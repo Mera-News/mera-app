@@ -80,7 +80,8 @@ describe('asking before another app or a download', () => {
 
   it('an older binary with no userGesture is asked', async () => {
     await external({ url: 'market://details?id=a.b', reason: 'scheme' });
-    expect(await screen.findByText('This page wants to open Google Play.')).toBeTruthy();
+    // iOS (jest's platform): Google Play is not named there (App Review 2.3.10).
+    expect(await screen.findByText('This page wants to open another app.')).toBeTruthy();
     expect(open).not.toHaveBeenCalled();
   });
 

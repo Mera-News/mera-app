@@ -613,20 +613,19 @@
     "exportHistoryEmptyDescription": "Bạn chưa đọc bất kỳ bài viết nào trong 30 ngày qua.",
     "keeps": {
       "title": "Mera giữ gì về bạn",
-      "plan": "Gói của bạn. Hồ sơ thanh toán từ App Store hoặc Google Play được giữ trong thời gian luật yêu cầu.",
       "signInRecordIos": "Một bản ghi đăng nhập cho điện thoại này, bị xóa cùng tài khoản của bạn. Kết quả kiểm tra của Apple rằng đây là ứng dụng thật không được giữ lại.",
       "signInRecordAndroid": "Một bản ghi đăng nhập cho điện thoại này, không phải ID điện thoại của bạn, bị xóa cùng tài khoản của bạn. Kết quả kiểm tra của Google rằng đây là ứng dụng thật không được giữ lại.",
-      "signInRecordGeneric": "Một bản ghi đăng nhập cho điện thoại này, bị xóa cùng tài khoản của bạn. Kết quả kiểm tra của Apple hoặc Google rằng đây là ứng dụng thật không được giữ lại.",
       "usage": "Lượng văn bản đã mã hóa mà Mera gửi để đọc cho bạn mỗi ngày và trong bao nhiêu yêu cầu (không bao giờ là chính nội dung văn bản), số bài viết được gửi đến điện thoại này mỗi ngày, thời điểm bạn đạt lượt đọc hằng ngày của gói, và những ngày bạn dùng Mera. Được giữ trong 90 ngày. Các lần đăng nhập không lưu địa chỉ IP hay thông tin trình duyệt.",
       "topics": "Cụm từ chủ đề, chỉ lưu theo văn bản, không có gì liên kết chúng với bạn, và bị xóa sau 14 ngày không dùng.",
-      "privacyLink": "Đọc chính sách quyền riêng tư"
+      "privacyLink": "Đọc chính sách quyền riêng tư",
+      "planAppStore": "Gói của bạn. Hồ sơ thanh toán từ App Store được giữ trong thời gian luật yêu cầu.",
+      "planPlayStore": "Gói của bạn. Hồ sơ thanh toán từ Google Play được giữ trong thời gian luật yêu cầu."
     },
     "backupHint": "Một bản sao được mã hóa, để điện thoại mới không phải bắt đầu từ con số không",
     "clearHistoryHint": "Trên điện thoại này",
     "clearHistoryTitle": "Xóa lịch sử đọc",
     "clearProfileHint": "Các dữ kiện của bạn, chủ đề của chúng và những địa điểm được lưu cùng",
     "clearProfileTitle": "Xóa hồ sơ",
-    "deleteAccountHint": "Tài khoản của bạn và mọi thứ Mera lưu trên điện thoại này. Gói đăng ký qua cửa hàng vẫn tiếp tục cho đến khi bạn hủy trên App Store hoặc Google Play. Không thể hoàn tác.",
     "deleteGroup": "Xóa",
     "exportHint": "30 ngày gần nhất, dưới dạng JSON",
     "intro": "Sao lưu những gì Mera lưu trên điện thoại này, xem lại, mang theo hoặc xóa.",
@@ -644,7 +643,9 @@
     "clearFeedCacheHint": "Bài viết đã tải, điểm và ghi chú. Mera sẽ tải và chấm điểm lại.",
     "clearFeedCacheBody": "Thao tác này xóa mọi bài viết, điểm và ghi chú đã tải trên điện thoại này, rồi tải và chấm điểm tin tức của bạn lại. Các thông tin và chủ đề của bạn vẫn được giữ.",
     "feedCacheClearedTitle": "Đã xóa bộ nhớ đệm nguồn tin",
-    "feedCacheClearedBody": "Mera đang tải và chấm điểm tin tức của bạn lại."
+    "feedCacheClearedBody": "Mera đang tải và chấm điểm tin tức của bạn lại.",
+    "deleteAccountHintAppStore": "Tài khoản của bạn và mọi thứ Mera lưu trên điện thoại này. Gói đăng ký qua cửa hàng vẫn tiếp tục cho đến khi bạn hủy trên App Store. Không thể hoàn tác.",
+    "deleteAccountHintPlayStore": "Tài khoản của bạn và mọi thứ Mera lưu trên điện thoại này. Gói đăng ký qua cửa hàng vẫn tiếp tục cho đến khi bạn hủy trên Google Play. Không thể hoàn tác."
   },
   "preferences": {
     "notifications": "Thông báo",
@@ -2540,7 +2541,7 @@
     "stepSaved": "Đã lưu",
     "where": "Vị trí",
     "restoreSourceIcloud": "Bản sao lưu được tạo trên iPhone đã đăng nhập vào iCloud này",
-    "restoreSourceDrive": "Bản sao lưu được tạo trên bất kỳ điện thoại nào, iPhone hoặc Android",
+    "restoreSourceDrive": "Bản sao lưu được tạo trên bất kỳ điện thoại nào",
     "foundExisting": "Bạn đã có bản sao lưu trong {{provider}} từ {{date}}.",
     "foundExistingUndated": "Bạn đã có bản sao lưu trong {{provider}}.",
     "restoreIt": "Khôi phục",

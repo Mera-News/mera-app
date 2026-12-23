@@ -4,9 +4,7 @@ import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
-import { authClient } from '@/lib/auth-client';
 import { PRIVACY_URL } from '@/lib/config/branding';
-import { emailLooksAnonymous } from '@/lib/subscription/email-capture';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useColors } from '@/lib/theme/tokens';
@@ -15,74 +13,40 @@ import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 import SupportIdCopy from './SupportIdCopy';
 
-/** Which account the card describes. `unknown` covers an offline launch with
- *  no session: the card then shows the generic list rather than guessing, and
- *  never a spinner or an error. */
-export type KeepsAccountKind = 'no-email' | 'unknown';
-
-interface SessionUserLike {
-    email?: string | null;
-    isAnonymous?: boolean | null;
-}
-
-/** Decide the account kind from the session: a resolved one with no real
- *  address is `no-email`; anything else is unknown. */
-export function keepsAccountKind(sessionUser: SessionUserLike | null | undefined): KeepsAccountKind {
-    if (sessionUser && (sessionUser.isAnonymous === true || emailLooksAnonymous(sessionUser.email))) return 'no-email';
-    return 'unknown';
-}
-
 export type KeepsLineKey =
-    | 'manageData.keeps.plan'
+    | 'manageData.keeps.planAppStore'
+    | 'manageData.keeps.planPlayStore'
     | 'manageData.keeps.signInRecordIos'
     | 'manageData.keeps.signInRecordAndroid'
-    | 'manageData.keeps.signInRecordGeneric'
     | 'manageData.keeps.usage'
     | 'manageData.keeps.topics';
 
-/** The lines the card lists for an account kind, in order. At most four. */
-export function keepsLineKeys(kind: KeepsAccountKind, platform: string): KeepsLineKey[] {
-    const signInRecord: KeepsLineKey =
-        platform === 'ios'
-            ? 'manageData.keeps.signInRecordIos'
-            : 'manageData.keeps.signInRecordAndroid';
-    switch (kind) {
-        case 'no-email':
-            return [
-                'manageData.keeps.plan',
-                signInRecord,
-                'manageData.keeps.usage',
-                'manageData.keeps.topics',
-            ];
-        default:
-            return [
-                'manageData.keeps.plan',
-                'manageData.keeps.signInRecordGeneric',
-                'manageData.keeps.usage',
-                'manageData.keeps.topics',
-            ];
-    }
+/** The lines the card lists, in order, naming only this phone's platform (App Review 2.3.10). */
+export function keepsLineKeys(platform: string): KeepsLineKey[] {
+    const ios = platform === 'ios';
+    return [
+        ios ? 'manageData.keeps.planAppStore' : 'manageData.keeps.planPlayStore',
+        ios ? 'manageData.keeps.signInRecordIos' : 'manageData.keeps.signInRecordAndroid',
+        'manageData.keeps.usage',
+        'manageData.keeps.topics',
+    ];
 }
 
 /**
  * "What Mera keeps about you": one collapsed row on Manage data, below the
- * backup section, expanding to a plain list of what the server keeps for THIS
+ * backup section, expanding to a plain list of what the server keeps for this
  * account, the Support ID, and the privacy policy. Neutral, not red: nothing
  * here deletes anything.
  *
  * Lives in its own file so ManageDataScreen.test.tsx can stub it the way it
- * stubs BackupSection; this component reaches auth-client, the clipboard and
+ * stubs BackupSection; this component reaches the clipboard and
  * the user store.
  */
 const WhatMeraKeepsCard: React.FC = () => {
     const { t } = useTranslation();
     const colors = useColors();
     const [expanded, setExpanded] = useState(false);
-    const { data: session } = authClient.useSession();
-    const sessionUser = (session?.user ?? null) as SessionUserLike | null;
-
-    const kind = keepsAccountKind(sessionUser);
-    const lines = keepsLineKeys(kind, Platform.OS);
+    const lines = keepsLineKeys(Platform.OS);
 
     const title = t('manageData.keeps.title');
 

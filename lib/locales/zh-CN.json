@@ -609,20 +609,19 @@
     "exportHistoryEmptyDescription": "您在过去30天内没有阅读任何文章。",
     "keeps": {
       "title": "梅拉保留的关于你的信息",
-      "plan": "你的套餐。来自 App Store 或 Google Play 的账单记录会按法律要求的期限保留。",
       "signInRecordIos": "这部手机的一条登录记录，会随账号一起删除。Apple 确认正版应用的检查结果不会保留。",
       "signInRecordAndroid": "这部手机的一条登录记录，不是手机的 ID，会随账号一起删除。Google 确认正版应用的检查结果不会保留。",
-      "signInRecordGeneric": "这部手机的一条登录记录，会随账号一起删除。Apple 或 Google 确认正版应用的检查结果不会保留。",
       "usage": "梅拉每天为你发送阅读的加密文本量及请求次数（不含文本本身），每日发送到这部手机的文章数量，你用完方案每日阅读量的时间，以及你使用梅拉的日期。保留 90 天。登录不会保留 IP 地址或浏览器信息。",
       "topics": "话题短语，只按文本存储，没有任何信息把它们和你联系起来，14 天未使用即删除。",
-      "privacyLink": "阅读隐私政策"
+      "privacyLink": "阅读隐私政策",
+      "planAppStore": "你的套餐。来自 App Store 的账单记录会按法律要求的期限保留。",
+      "planPlayStore": "你的套餐。来自 Google Play 的账单记录会按法律要求的期限保留。"
     },
     "backupHint": "加密副本，这样新手机就不用从零开始",
     "clearHistoryHint": "在这部手机上",
     "clearHistoryTitle": "清除阅读历史",
     "clearProfileHint": "你的事实、其主题以及一同保存的地点",
     "clearProfileTitle": "清除画像",
-    "deleteAccountHint": "你的账户，以及梅拉在这部手机上保存的所有内容。应用商店订阅会一直持续，直到你在 App Store 或 Google Play 中取消。此操作无法撤消。",
     "deleteGroup": "删除",
     "exportHint": "过去30天，JSON 格式",
     "intro": "备份梅拉在这部手机上保存的内容，查看它，带走它，或将其删除。",
@@ -640,7 +639,9 @@
     "clearFeedCacheHint": "已下载的文章、评分和笔记。梅拉会重新获取并评分。",
     "clearFeedCacheBody": "这将删除本手机上所有已下载的文章、评分和笔记，然后重新获取并为你的新闻评分。你的事实和话题会保留。",
     "feedCacheClearedTitle": "信息流缓存已清除",
-    "feedCacheClearedBody": "梅拉正在重新获取并为你的新闻评分。"
+    "feedCacheClearedBody": "梅拉正在重新获取并为你的新闻评分。",
+    "deleteAccountHintAppStore": "你的账户，以及梅拉在这部手机上保存的所有内容。应用商店订阅会一直持续，直到你在 App Store 中取消。此操作无法撤消。",
+    "deleteAccountHintPlayStore": "你的账户，以及梅拉在这部手机上保存的所有内容。应用商店订阅会一直持续，直到你在 Google Play 中取消。此操作无法撤消。"
   },
   "preferences": {
     "notifications": "通知",
@@ -2536,7 +2537,7 @@
     "stepSaved": "已保存",
     "where": "位置",
     "restoreSourceIcloud": "在已登录此 iCloud 的 iPhone 上创建的备份",
-    "restoreSourceDrive": "在任何手机上创建的备份，包括 iPhone 和 Android",
+    "restoreSourceDrive": "在任何手机上创建的备份",
     "foundExisting": "你在{{provider}}里已经有一份{{date}}的备份。",
     "foundExistingUndated": "你在{{provider}}里已经有一份备份。",
     "restoreIt": "恢复它",

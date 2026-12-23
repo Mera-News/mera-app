@@ -1033,20 +1033,19 @@
     "errorDescription": "Nu s-au putut șterge datele. Încearcă din nou.",
     "keeps": {
       "title": "Ce păstrează Mera despre tine",
-      "plan": "Abonamentul tău. Înregistrările de facturare din App Store sau Google Play sunt păstrate atât timp cât impune legea.",
       "signInRecordIos": "O înregistrare de autentificare pentru acest telefon, ștearsă odată cu contul tău. Verificarea Apple că aplicația este cea reală nu este păstrată.",
       "signInRecordAndroid": "O înregistrare de autentificare pentru acest telefon, nu ID-ul telefonului tău, ștearsă odată cu contul tău. Verificarea Google că aplicația este cea reală nu este păstrată.",
-      "signInRecordGeneric": "O înregistrare de autentificare pentru acest telefon, ștearsă odată cu contul tău. Verificarea Apple sau Google că aplicația este cea reală nu este păstrată.",
       "usage": "Cât text criptat a trimis Mera spre a fi citit pentru tine în fiecare zi și în câte cereri (niciodată textul în sine), câte articole au fost trimise pe acest telefon în fiecare zi, când ai atins citirea zilnică a abonamentului tău și în ce zile ai folosit Mera. Este păstrat timp de 90 de zile. Autentificările nu păstrează adresa IP sau detaliile browserului.",
       "topics": "Expresii de subiect, stocate doar prin textul lor, fără nimic care să le lege de tine, și șterse după 14 zile neutilizate.",
-      "privacyLink": "Citește politica de confidențialitate"
+      "privacyLink": "Citește politica de confidențialitate",
+      "planAppStore": "Abonamentul tău. Înregistrările de facturare din App Store sunt păstrate atât timp cât impune legea.",
+      "planPlayStore": "Abonamentul tău. Înregistrările de facturare din Google Play sunt păstrate atât timp cât impune legea."
     },
     "backupHint": "O copie criptată, ca un telefon nou să nu pornească de la zero",
     "clearHistoryHint": "Pe acest telefon",
     "clearHistoryTitle": "Șterge istoricul de citire",
     "clearProfileHint": "Faptele tale, subiectele lor și locurile salvate împreună cu ele",
     "clearProfileTitle": "Șterge profilul",
-    "deleteAccountHint": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi în App Store sau Google Play. Această acțiune nu poate fi anulată.",
     "deleteGroup": "Șterge",
     "exportHint": "Ultimele 30 de zile, în JSON",
     "intro": "Fă o copie de rezervă a ceea ce păstrează Mera pe acest telefon, uită-te la ea, ia-o cu tine sau șterge-o.",
@@ -1066,7 +1065,9 @@
     "clearFeedCacheHint": "Articole descărcate, scoruri și notițe. Mera le descarcă și le evaluează din nou.",
     "clearFeedCacheBody": "Aceasta șterge fiecare articol descărcat, scor și notiță de pe acest telefon, apoi îți reia și evaluează știrile. Faptele și subiectele tale rămân.",
     "feedCacheClearedTitle": "Memoria cache a fluxului a fost ștearsă",
-    "feedCacheClearedBody": "Mera descarcă și evaluează din nou știrile tale."
+    "feedCacheClearedBody": "Mera descarcă și evaluează din nou știrile tale.",
+    "deleteAccountHintAppStore": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi în App Store. Această acțiune nu poate fi anulată.",
+    "deleteAccountHintPlayStore": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi în Google Play. Această acțiune nu poate fi anulată."
   },
   "backup": {
     "title": "Copie de rezervă",
@@ -1152,7 +1153,7 @@
     "stepSaved": "Salvat",
     "where": "Unde",
     "restoreSourceIcloud": "Backup-uri făcute pe un iPhone conectat la acest iCloud",
-    "restoreSourceDrive": "Backup-uri făcute pe orice telefon, iPhone sau Android",
+    "restoreSourceDrive": "Backup-uri făcute pe orice telefon",
     "foundExisting": "Ai deja o copie de rezervă în {{provider}} din {{date}}.",
     "foundExistingUndated": "Ai deja o copie de rezervă în {{provider}}.",
     "restoreIt": "Restaurează-o",

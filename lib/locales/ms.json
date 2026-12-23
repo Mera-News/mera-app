@@ -965,20 +965,19 @@
     "errorDescription": "Gagal memadam data. Sila cuba lagi.",
     "keeps": {
       "title": "Apa yang Mera simpan tentang anda",
-      "plan": "Pelan anda. Rekod pembayaran daripada App Store atau Google Play disimpan selagi undang-undang memerlukannya.",
       "signInRecordIos": "Rekod log masuk untuk telefon ini, dipadam bersama akaun anda. Semakan Apple bahawa ini aplikasi yang sah tidak disimpan.",
       "signInRecordAndroid": "Rekod log masuk untuk telefon ini, bukan ID telefon anda, dipadam bersama akaun anda. Semakan Google bahawa ini aplikasi yang sah tidak disimpan.",
-      "signInRecordGeneric": "Rekod log masuk untuk telefon ini, dipadam bersama akaun anda. Semakan Apple atau Google bahawa ini aplikasi yang sah tidak disimpan.",
       "usage": "Berapa banyak teks disulitkan yang Mera hantar untuk dibaca bagi pihak anda setiap hari dan dalam berapa permintaan (bukan teks itu sendiri), berapa banyak artikel dihantar ke telefon ini setiap hari, bila anda mencapai bacaan harian pelan anda, dan hari mana anda menggunakan Mera. Disimpan selama 90 hari. Log masuk tidak menyimpan alamat IP atau butiran pelayar.",
       "topics": "Frasa topik, disimpan mengikut teksnya sahaja tanpa sebarang pautan kepada anda, dan dipadam selepas 14 hari tidak digunakan.",
-      "privacyLink": "Baca dasar privasi"
+      "privacyLink": "Baca dasar privasi",
+      "planAppStore": "Pelan anda. Rekod pembayaran daripada App Store disimpan selagi undang-undang memerlukannya.",
+      "planPlayStore": "Pelan anda. Rekod pembayaran daripada Google Play disimpan selagi undang-undang memerlukannya."
     },
     "backupHint": "Salinan disulitkan, supaya telefon baharu tidak bermula dari sifar",
     "clearHistoryHint": "Pada telefon ini",
     "clearHistoryTitle": "Kosongkan sejarah bacaan",
     "clearProfileHint": "Fakta anda, topiknya dan tempat yang disimpan bersamanya",
     "clearProfileTitle": "Kosongkan profil",
-    "deleteAccountHint": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya dalam App Store atau Google Play. Tindakan ini tidak boleh dibatalkan.",
     "deleteGroup": "Padam",
     "exportHint": "30 hari terakhir, dalam format JSON",
     "intro": "Sandarkan apa yang Mera simpan pada telefon ini, lihat, bawa bersama anda, atau padamkannya.",
@@ -996,7 +995,9 @@
     "clearFeedCacheHint": "Artikel, skor dan nota yang dimuat turun. Mera akan mengambil dan menilai semula semuanya.",
     "clearFeedCacheBody": "Ini memadam setiap artikel, skor dan nota yang dimuat turun pada telefon ini, kemudian mengambil dan menilai semula berita anda. Fakta dan topik anda kekal.",
     "feedCacheClearedTitle": "Cache suapan dikosongkan",
-    "feedCacheClearedBody": "Mera sedang mengambil dan menilai semula berita anda."
+    "feedCacheClearedBody": "Mera sedang mengambil dan menilai semula berita anda.",
+    "deleteAccountHintAppStore": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya dalam App Store. Tindakan ini tidak boleh dibatalkan.",
+    "deleteAccountHintPlayStore": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya dalam Google Play. Tindakan ini tidak boleh dibatalkan."
   },
   "backup": {
     "title": "Sandaran",
@@ -1078,7 +1079,7 @@
     "stepSaved": "Disimpan",
     "where": "Di mana",
     "restoreSourceIcloud": "Sandaran yang dibuat pada iPhone yang log masuk ke iCloud ini",
-    "restoreSourceDrive": "Sandaran yang dibuat pada mana-mana telefon, iPhone atau Android",
+    "restoreSourceDrive": "Sandaran yang dibuat pada mana-mana telefon",
     "foundExisting": "Anda sudah mempunyai sandaran dalam {{provider}} dari {{date}}.",
     "foundExistingUndated": "Anda sudah mempunyai sandaran dalam {{provider}}.",
     "restoreIt": "Pulihkan",

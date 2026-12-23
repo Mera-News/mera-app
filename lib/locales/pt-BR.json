@@ -630,20 +630,19 @@
     "exportHistoryEmptyDescription": "Você não leu nenhum artigo nos últimos 30 dias.",
     "keeps": {
       "title": "O que o Mera guarda sobre você",
-      "plan": "Seu plano. Registros de cobrança da App Store ou do Google Play são guardados pelo tempo que a lei exige.",
       "signInRecordIos": "Um registro de acesso deste celular, apagado junto com sua conta. A verificação da Apple de que este é o app de verdade não é guardada.",
       "signInRecordAndroid": "Um registro de acesso deste celular, não o ID do seu celular, apagado junto com sua conta. A verificação do Google de que este é o app de verdade não é guardada.",
-      "signInRecordGeneric": "Um registro de acesso deste celular, apagado junto com sua conta. A verificação da Apple ou do Google de que este é o app de verdade não é guardada.",
       "usage": "Quanto texto criptografado o Mera enviou para ser lido por você a cada dia e em quantas solicitações (nunca o texto em si), quantos artigos foram enviados a este celular a cada dia, quando você atingiu a leitura diária do seu plano e em quais dias você usou a Mera. Guardado por 90 dias. Os acessos não guardam endereço IP nem dados do navegador.",
       "topics": "Frases de tópicos, guardadas só pelo texto, sem nada que as ligue a você, e apagadas após 14 dias sem uso.",
-      "privacyLink": "Ler a política de privacidade"
+      "privacyLink": "Ler a política de privacidade",
+      "planAppStore": "Seu plano. Registros de cobrança da App Store são guardados pelo tempo que a lei exige.",
+      "planPlayStore": "Seu plano. Registros de cobrança do Google Play são guardados pelo tempo que a lei exige."
     },
     "backupHint": "Uma cópia criptografada, para que um celular novo não comece do zero",
     "clearHistoryHint": "Neste celular",
     "clearHistoryTitle": "Limpar histórico de leitura",
     "clearProfileHint": "Seus fatos, os temas deles e os lugares salvos com eles",
     "clearProfileTitle": "Limpar perfil",
-    "deleteAccountHint": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la na App Store ou no Google Play. Isso não dá para desfazer.",
     "deleteGroup": "Apagar",
     "exportHint": "Últimos 30 dias, em JSON",
     "intro": "Faça backup do que a Mera guarda neste celular, veja, leve com você ou apague.",
@@ -662,7 +661,9 @@
     "clearFeedCacheHint": "Artigos baixados, pontuações e notas. A Mera busca e pontua tudo de novo.",
     "clearFeedCacheBody": "Isso apaga todos os artigos baixados, pontuações e notas deste celular, e depois busca e pontua suas notícias de novo. Seus fatos e tópicos continuam salvos.",
     "feedCacheClearedTitle": "Cache do feed limpo",
-    "feedCacheClearedBody": "A Mera está buscando e pontuando suas notícias de novo."
+    "feedCacheClearedBody": "A Mera está buscando e pontuando suas notícias de novo.",
+    "deleteAccountHintAppStore": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la na App Store. Isso não dá para desfazer.",
+    "deleteAccountHintPlayStore": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la no Google Play. Isso não dá para desfazer."
   },
   "preferences": {
     "notifications": "Notificações",
@@ -2569,7 +2570,7 @@
     "stepSaved": "Salvo",
     "where": "Onde",
     "restoreSourceIcloud": "Backups feitos em um iPhone com login neste iCloud",
-    "restoreSourceDrive": "Backups feitos em qualquer celular, iPhone ou Android",
+    "restoreSourceDrive": "Backups feitos em qualquer celular",
     "foundExisting": "Você já tem um backup no {{provider}} de {{date}}.",
     "foundExistingUndated": "Você já tem um backup no {{provider}}.",
     "restoreIt": "Restaurar",

@@ -252,7 +252,7 @@ const AppPreferencesTab: React.FC = () => {
                     leadingIcon="delete-forever"
                     title={t('preferences.deleteAccount')}
                     titleColor={colors.negative}
-                    subtitle={t('manageData.deleteAccountHint')}
+                    subtitle={t(Platform.OS === 'ios' ? 'manageData.deleteAccountHintAppStore' : 'manageData.deleteAccountHintPlayStore')}
                     onPress={() => void confirmDeleteAccount()}
                 />
                 <Row

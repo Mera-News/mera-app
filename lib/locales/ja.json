@@ -609,20 +609,19 @@
     "exportHistoryEmptyDescription": "過去30日間に記事を読んでいません。",
     "keeps": {
       "title": "メラがあなたについて保持するもの",
-      "plan": "プラン。App Store または Google Play からの請求記録は、法律で定められた期間保持します。",
       "signInRecordIos": "この電話のログイン記録。アカウントと一緒に削除されます。本物のアプリかどうかを確かめる Apple のチェック結果は保持しません。",
       "signInRecordAndroid": "この電話のログイン記録で、電話の ID そのものではありません。アカウントと一緒に削除されます。本物のアプリかどうかを確かめる Google のチェック結果は保持しません。",
-      "signInRecordGeneric": "この電話のログイン記録は、アカウントと一緒に削除されます。本物のアプリかどうかを確かめる Apple または Google のチェック結果は保持しません。",
       "usage": "1日ごとに、あなたのためにメラが読むよう送った暗号化テキストの量と、そのリクエスト数（テキスト自体は含みません）、1日ごとにこの電話に送られた記事数、プランの1日の読書量に達した時点、メラを使った日。90日間保存されます。サインイン時に IP アドレスやブラウザ情報は保持しません。",
       "topics": "トピックのフレーズ。テキストだけで保存され、あなたとの結び付きはなく、14日間使われないと削除されます。",
-      "privacyLink": "プライバシーポリシーを読む"
+      "privacyLink": "プライバシーポリシーを読む",
+      "planAppStore": "プラン。App Store からの請求記録は、法律で定められた期間保持します。",
+      "planPlayStore": "プラン。Google Play からの請求記録は、法律で定められた期間保持します。"
     },
     "backupHint": "暗号化されたコピーなので、新しい電話でゼロから始めずに済みます",
     "clearHistoryHint": "この電話上",
     "clearHistoryTitle": "閲覧履歴を消去",
     "clearProfileHint": "あなたのファクト、そのトピック、一緒に保存された場所",
     "clearProfileTitle": "プロフィールを消去",
-    "deleteAccountHint": "アカウントと、この電話にメラが保存しているすべてのデータが対象です。ストアのサブスクリプションは、App StoreまたはGoogle Playで解約するまで続きます。この操作は元に戻せません。",
     "deleteGroup": "削除",
     "exportHint": "過去30日分、JSON形式",
     "intro": "メラがこの電話に保存しているものをバックアップしたり、確認したり、持ち出したり、削除したりできます。",
@@ -640,7 +639,9 @@
     "clearFeedCacheHint": "ダウンロード済みの記事、スコア、メモ。メラが改めて取得してスコアを付けます。",
     "clearFeedCacheBody": "この端末にあるダウンロード済みの記事、スコア、メモをすべて削除し、ニュースを取得し直してスコアを付けます。事実とトピックはそのまま残ります。",
     "feedCacheClearedTitle": "フィードのキャッシュを消去しました",
-    "feedCacheClearedBody": "メラがニュースを取得し直してスコアを付けています。"
+    "feedCacheClearedBody": "メラがニュースを取得し直してスコアを付けています。",
+    "deleteAccountHintAppStore": "アカウントと、この電話にメラが保存しているすべてのデータが対象です。ストアのサブスクリプションは、App Storeで解約するまで続きます。この操作は元に戻せません。",
+    "deleteAccountHintPlayStore": "アカウントと、この電話にメラが保存しているすべてのデータが対象です。ストアのサブスクリプションは、Google Playで解約するまで続きます。この操作は元に戻せません。"
   },
   "preferences": {
     "notifications": "通知",
@@ -2536,7 +2537,7 @@
     "stepSaved": "保存済み",
     "where": "場所",
     "restoreSourceIcloud": "このiCloudにサインインしたiPhoneで作成したバックアップ",
-    "restoreSourceDrive": "iPhoneでもAndroidでも、どの電話で作成したバックアップも",
+    "restoreSourceDrive": "どの電話で作成したバックアップも",
     "foundExisting": "{{date}}の{{provider}}のバックアップがすでにあります。",
     "foundExistingUndated": "{{provider}}にバックアップがすでにあります。",
     "restoreIt": "復元する",

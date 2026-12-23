@@ -1135,20 +1135,19 @@
     "errorDescription": "Methwyd dileu'r data. Rhowch gynnig arall arni.",
     "keeps": {
       "title": "Beth mae Mera yn ei gadw amdanoch",
-      "plan": "Eich cynllun. Cedwir cofnodion bilio o'r App Store neu Google Play cyhyd ag y mae'r gyfraith yn ei mynnu.",
       "signInRecordIos": "Cofnod mewngofnodi ar gyfer y ffôn hwn, wedi'i ddileu gyda'ch cyfrif. Ni chedwir gwiriad Apple bod hwn yn yr ap go iawn.",
       "signInRecordAndroid": "Cofnod mewngofnodi ar gyfer y ffôn hwn, nid ID eich ffôn, wedi'i ddileu gyda'ch cyfrif. Ni chedwir gwiriad Google bod hwn yn yr ap go iawn.",
-      "signInRecordGeneric": "Cofnod mewngofnodi ar gyfer y ffôn hwn, wedi'i ddileu gyda'ch cyfrif. Ni chedwir y gwiriad gan Apple neu Google bod hwn yn yr ap go iawn.",
       "usage": "Faint o destun wedi'i amgryptio a anfonodd Mera i'w ddarllen ar eich rhan bob dydd ac mewn sawl cais (byth y testun ei hun), faint o erthyglau a anfonwyd i'r ffôn hwn bob dydd, pryd y cyrhaeddoch ddarllen dyddiol eich cynllun, a pha ddyddiau y defnyddioch Mera. Cedwir am 90 diwrnod. Nid yw mewngofnodi yn cadw cyfeiriad IP na manylion porwr.",
       "topics": "Ymadroddion pwnc, wedi'u storio yn ôl eu testun yn unig heb ddim yn eu cysylltu â chi, ac yn cael eu dileu ar ôl 14 diwrnod heb eu defnyddio.",
-      "privacyLink": "Darllen y polisi preifatrwydd"
+      "privacyLink": "Darllen y polisi preifatrwydd",
+      "planAppStore": "Eich cynllun. Cedwir cofnodion bilio o'r App Store cyhyd ag y mae'r gyfraith yn ei mynnu.",
+      "planPlayStore": "Eich cynllun. Cedwir cofnodion bilio o Google Play cyhyd ag y mae'r gyfraith yn ei mynnu."
     },
     "backupHint": "Copi wedi'i amgryptio, fel nad yw ffôn newydd yn dechrau o'r dechrau",
     "clearHistoryHint": "Ar y ffôn hwn",
     "clearHistoryTitle": "Clirio hanes darllen",
     "clearProfileHint": "Eich ffeithiau, eu pynciau a'r lleoedd a gadwyd gyda nhw",
     "clearProfileTitle": "Clirio proffil",
-    "deleteAccountHint": "Eich cyfrif a phopeth mae Mera yn ei gadw ar y ffôn hwn. Mae tanysgrifiad o'r siop yn parhau nes i chi ei ganslo yn yr App Store neu Google Play. Ni ellir dadwneud hyn.",
     "deleteGroup": "Dileu",
     "exportHint": "30 diwrnod diwethaf, fel JSON",
     "intro": "Gwnewch gopi wrth gefn o'r hyn mae Mera yn ei gadw ar y ffôn hwn, edrychwch arno, ewch ag ef gyda chi, neu dilëwch ef.",
@@ -1171,7 +1170,9 @@
     "clearFeedCacheHint": "Erthyglau, sgoriau a nodiadau wedi'u llwytho i lawr. Mae Mera yn eu nôl a'u sgorio eto.",
     "clearFeedCacheBody": "Mae hyn yn dileu pob erthygl, sgôr a nodyn wedi'i lwytho i lawr ar y ffôn hwn, yna mae'n nôl ac yn sgorio eich newyddion eto. Mae eich ffeithiau a'ch pynciau yn aros.",
     "feedCacheClearedTitle": "Storfa'r porthiant wedi'i chlirio",
-    "feedCacheClearedBody": "Mae Mera yn nôl ac yn sgorio eich newyddion eto."
+    "feedCacheClearedBody": "Mae Mera yn nôl ac yn sgorio eich newyddion eto.",
+    "deleteAccountHintAppStore": "Eich cyfrif a phopeth mae Mera yn ei gadw ar y ffôn hwn. Mae tanysgrifiad o'r siop yn parhau nes i chi ei ganslo yn yr App Store. Ni ellir dadwneud hyn.",
+    "deleteAccountHintPlayStore": "Eich cyfrif a phopeth mae Mera yn ei gadw ar y ffôn hwn. Mae tanysgrifiad o'r siop yn parhau nes i chi ei ganslo yn Google Play. Ni ellir dadwneud hyn."
   },
   "backup": {
     "title": "Copi wrth gefn",
@@ -1263,7 +1264,7 @@
     "stepSaved": "Wedi'i gadw",
     "where": "Ble",
     "restoreSourceIcloud": "Copïau wrth gefn a wnaed ar iPhone wedi'i mewngofnodi i'r iCloud hwn",
-    "restoreSourceDrive": "Copïau wrth gefn a wnaed ar unrhyw ffôn, iPhone neu Android",
+    "restoreSourceDrive": "Copïau wrth gefn a wnaed ar unrhyw ffôn",
     "foundExisting": "Mae copi wrth gefn gennych eisoes yn {{provider}} o {{date}}.",
     "foundExistingUndated": "Mae copi wrth gefn gennych eisoes yn {{provider}}.",
     "restoreIt": "Adfer ef",

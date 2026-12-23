@@ -999,20 +999,19 @@
     "errorDescription": "Det gick inte att radera datan. Försök igen.",
     "keeps": {
       "title": "Det här sparar Mera om dig",
-      "plan": "Din plan. Faktureringsuppgifter från App Store eller Google Play sparas så länge lagen kräver.",
       "signInRecordIos": "En inloggningspost för den här telefonen, raderas med ditt konto. Apples kontroll att det här är den riktiga appen sparas inte.",
       "signInRecordAndroid": "En inloggningspost för den här telefonen, inte telefonens ID, raderas med ditt konto. Googles kontroll att det här är den riktiga appen sparas inte.",
-      "signInRecordGeneric": "En inloggningspost för den här telefonen, raderas med ditt konto. Apples eller Googles kontroll att det här är den riktiga appen sparas inte.",
       "usage": "Hur mycket krypterad text Mera skickade för att läsas åt dig varje dag och i hur många förfrågningar (aldrig själva texten), hur många artiklar som skickades till den här telefonen varje dag, när du nådde din plans dagliga läsning och vilka dagar du använde Mera. Sparas i 90 dagar. Inloggningar sparar ingen IP-adress eller webbläsaruppgifter.",
       "topics": "Ämnesfraser, lagrade enbart med sin text och utan koppling till dig, och raderas efter 14 dagar utan användning.",
-      "privacyLink": "Läs integritetspolicyn"
+      "privacyLink": "Läs integritetspolicyn",
+      "planAppStore": "Din plan. Faktureringsuppgifter från App Store sparas så länge lagen kräver.",
+      "planPlayStore": "Din plan. Faktureringsuppgifter från Google Play sparas så länge lagen kräver."
     },
     "backupHint": "En krypterad kopia, så att en ny telefon inte börjar från noll",
     "clearHistoryHint": "På den här telefonen",
     "clearHistoryTitle": "Rensa läshistorik",
     "clearProfileHint": "Dina fakta, deras ämnen och platserna sparade med dem",
     "clearProfileTitle": "Rensa profil",
-    "deleteAccountHint": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den i App Store eller Google Play. Detta kan inte ångras.",
     "deleteGroup": "Radera",
     "exportHint": "Senaste 30 dagarna, som JSON",
     "intro": "Säkerhetskopiera det Mera sparar på den här telefonen, titta på det, ta med det eller radera det.",
@@ -1031,7 +1030,9 @@
     "clearFeedCacheHint": "Hämtade artiklar, poäng och anteckningar. Mera hämtar och poängsätter dem igen.",
     "clearFeedCacheBody": "Det här tar bort alla hämtade artiklar, poäng och anteckningar på den här telefonen och hämtar sedan och poängsätter dina nyheter igen. Dina fakta och ämnen finns kvar.",
     "feedCacheClearedTitle": "Flödescachen rensad",
-    "feedCacheClearedBody": "Mera hämtar och poängsätter dina nyheter igen."
+    "feedCacheClearedBody": "Mera hämtar och poängsätter dina nyheter igen.",
+    "deleteAccountHintAppStore": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den i App Store. Detta kan inte ångras.",
+    "deleteAccountHintPlayStore": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den i Google Play. Detta kan inte ångras."
   },
   "backup": {
     "title": "Säkerhetskopia",
@@ -1115,7 +1116,7 @@
     "stepSaved": "Sparad",
     "where": "Var",
     "restoreSourceIcloud": "Säkerhetskopior gjorda på en iPhone inloggad med den här iCloud-kontot",
-    "restoreSourceDrive": "Säkerhetskopior gjorda på vilken telefon som helst, iPhone eller Android",
+    "restoreSourceDrive": "Säkerhetskopior gjorda på vilken telefon som helst",
     "foundExisting": "Du har redan en säkerhetskopia i {{provider}} från {{date}}.",
     "foundExistingUndated": "Du har redan en säkerhetskopia i {{provider}}.",
     "restoreIt": "Återställ den",

@@ -1101,20 +1101,19 @@
     "errorDescription": "Ma setgħetx titħassar id-data. Ipprova mill-ġdid.",
     "keeps": {
       "title": "X'iżomm Mera dwarek",
-      "plan": "Il-pjan tiegħek. Ir-rekords tal-ħlas mill-App Store jew Google Play jinżammu sakemm jeħtieġ il-liġi.",
       "signInRecordIos": "Rekord tad-dħul għal dan it-telefon, jitħassar meta jitħassar il-kont tiegħek. Il-verifika ta' Apple li din hija l-app vera ma tinżammx.",
       "signInRecordAndroid": "Rekord tad-dħul għal dan it-telefon, mhux l-ID tat-telefon tiegħek, jitħassar meta jitħassar il-kont tiegħek. Il-verifika ta' Google li din hija l-app vera ma tinżammx.",
-      "signInRecordGeneric": "Rekord tad-dħul għal dan it-telefon, jitħassar meta jitħassar il-kont tiegħek. Il-verifika ta' Apple jew Google li din hija l-app vera ma tinżammx.",
       "usage": "Kemm test kriptat bagħtet Mera biex jinqara għalik kuljum u f'kemm talbiet (qatt mhux it-test innifsu), kemm artikoli ntbagħtu lil dan it-telefon kuljum, meta laħaqt il-qari ta' kuljum tal-pjan tiegħek, u liema jiem użajt Mera. Jinżamm għal 90 jum. Id-dħul ma jżommx indirizz IP jew dettalji tal-browser.",
       "topics": "Frażijiet tat-temi, maħżuna biss bit-test tagħhom mingħajr ebda ħaġa li torbothom miegħek, u jitħassru wara 14-il jum mingħajr użu.",
-      "privacyLink": "Aqra l-politika tal-privatezza"
+      "privacyLink": "Aqra l-politika tal-privatezza",
+      "planAppStore": "Il-pjan tiegħek. Ir-rekords tal-ħlas mill-App Store jinżammu sakemm jeħtieġ il-liġi.",
+      "planPlayStore": "Il-pjan tiegħek. Ir-rekords tal-ħlas minn Google Play jinżammu sakemm jeħtieġ il-liġi."
     },
     "backupHint": "Kopja kriptata, biex telefon ġdid ma jibdiex mill-zero",
     "clearHistoryHint": "Fuq dan it-telefon",
     "clearHistoryTitle": "Ineħħi l-istorja tal-qari",
     "clearProfileHint": "Il-fatti tiegħek, it-temi tagħhom u l-postijiet salvati magħhom",
     "clearProfileTitle": "Ineħħi l-profil",
-    "deleteAccountHint": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah fl-App Store jew Google Play. Dan ma jistax jitneħħa.",
     "deleteGroup": "Ħassar",
     "exportHint": "L-aħħar 30 jum, bħala JSON",
     "intro": "Agħmel kopja ta' dak li Mera jżomm fuq dan it-telefon, araħ x'hemm, ħu miegħek, jew ħassar.",
@@ -1136,7 +1135,9 @@
     "clearFeedCacheHint": "Artikoli, punteġġi u noti mniżżla. Mera jiġborhom u jerġa' jagħtihom punteġġ.",
     "clearFeedCacheBody": "Dan iħassar kull artikolu, punteġġ u nota mniżżla minn dan it-telefon, imbagħad iġib u jagħti punteġġ lill-aħbarijiet tiegħek mill-ġdid. Il-fatti u s-suġġetti tiegħek jibqgħu.",
     "feedCacheClearedTitle": "Il-cache tal-feed ġiet imħassra",
-    "feedCacheClearedBody": "Mera qed iġib u jagħti punteġġ lill-aħbarijiet tiegħek mill-ġdid."
+    "feedCacheClearedBody": "Mera qed iġib u jagħti punteġġ lill-aħbarijiet tiegħek mill-ġdid.",
+    "deleteAccountHintAppStore": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah fl-App Store. Dan ma jistax jitneħħa.",
+    "deleteAccountHintPlayStore": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah f'Google Play. Dan ma jistax jitneħħa."
   },
   "backup": {
     "title": "Backup",
@@ -1226,7 +1227,7 @@
     "stepSaved": "Salvat",
     "where": "Fejn",
     "restoreSourceIcloud": "Backups magħmula fuq iPhone immexxi f'dan l-iCloud",
-    "restoreSourceDrive": "Backups magħmula fuq kwalunkwe telefon, iPhone jew Android",
+    "restoreSourceDrive": "Backups magħmula fuq kwalunkwe telefon",
     "foundExisting": "Diġà għandek backup f'{{provider}} minn {{date}}.",
     "foundExistingUndated": "Diġà għandek backup f'{{provider}}.",
     "restoreIt": "Irrestawrah",

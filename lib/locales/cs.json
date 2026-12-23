@@ -1067,20 +1067,19 @@
     "errorDescription": "Data se nepodařilo smazat. Zkuste to prosím znovu.",
     "keeps": {
       "title": "Co o vás Mera uchovává",
-      "plan": "Váš tarif. Účetní záznamy z App Store nebo Google Play se uchovávají tak dlouho, jak vyžaduje zákon.",
       "signInRecordIos": "Záznam přihlášení pro tento telefon, smaže se spolu s vaším účtem. Kontrola Applu, že jde o pravou aplikaci, se neuchovává.",
       "signInRecordAndroid": "Záznam přihlášení pro tento telefon, ne ID vašeho telefonu, smaže se spolu s vaším účtem. Kontrola Googlu, že jde o pravou aplikaci, se neuchovává.",
-      "signInRecordGeneric": "Záznam přihlášení pro tento telefon, smaže se spolu s vaším účtem. Kontrola Applu nebo Googlu, že jde o pravou aplikaci, se neuchovává.",
       "usage": "Kolik zašifrovaného textu Mera denně odeslala ke zpracování pro vás a v kolika žádostech (nikdy text samotný), kolik článků se denně odeslalo do tohoto telefonu, kdy jste dosáhli denního limitu čtení svého tarifu a které dny jste Mera používali. Uchovává se 90 dní. Přihlášení neukládá IP adresu ani údaje o prohlížeči.",
       "topics": "Fráze témat, uložené jen podle jejich textu bez čehokoli, co by je spojovalo s vámi, a smazané po 14 dnech bez použití.",
-      "privacyLink": "Přečíst zásady ochrany osobních údajů"
+      "privacyLink": "Přečíst zásady ochrany osobních údajů",
+      "planAppStore": "Váš tarif. Účetní záznamy z App Store se uchovávají tak dlouho, jak vyžaduje zákon.",
+      "planPlayStore": "Váš tarif. Účetní záznamy z Google Play se uchovávají tak dlouho, jak vyžaduje zákon."
     },
     "backupHint": "Zašifrovaná kopie, aby nový telefon nezačínal od nuly",
     "clearHistoryHint": "Na tomto telefonu",
     "clearHistoryTitle": "Smazat historii čtení",
     "clearProfileHint": "Vaše fakta, jejich témata a místa uložená s nimi",
     "clearProfileTitle": "Smazat profil",
-    "deleteAccountHint": "Váš účet a vše, co Mera uchovává na tomto telefonu. Předplatné v obchodě běží dál, dokud ho nezrušíte v App Store nebo Google Play. Tuto akci nelze vrátit zpět.",
     "deleteGroup": "Smazat",
     "exportHint": "Posledních 30 dní, jako JSON",
     "intro": "Zálohujte, co Mera uchovává na tomto telefonu, prohlédněte si to, vezměte si to s sebou, nebo to smažte.",
@@ -1101,7 +1100,9 @@
     "clearFeedCacheHint": "Stažené články, hodnocení a poznámky. Mera je znovu stáhne a ohodnotí.",
     "clearFeedCacheBody": "Tím se na tomto telefonu smažou všechny stažené články, hodnocení a poznámky. Potom Mera zprávy znovu stáhne a ohodnotí. Vaše fakta a témata zůstanou.",
     "feedCacheClearedTitle": "Mezipaměť kanálu vymazána",
-    "feedCacheClearedBody": "Mera nyní stahuje a hodnotí vaše zprávy znovu."
+    "feedCacheClearedBody": "Mera nyní stahuje a hodnotí vaše zprávy znovu.",
+    "deleteAccountHintAppStore": "Váš účet a vše, co Mera uchovává na tomto telefonu. Předplatné v obchodě běží dál, dokud ho nezrušíte v App Store. Tuto akci nelze vrátit zpět.",
+    "deleteAccountHintPlayStore": "Váš účet a vše, co Mera uchovává na tomto telefonu. Předplatné v obchodě běží dál, dokud ho nezrušíte v Google Play. Tuto akci nelze vrátit zpět."
   },
   "backup": {
     "title": "Záloha",
@@ -1189,7 +1190,7 @@
     "stepSaved": "Uloženo",
     "where": "Kde",
     "restoreSourceIcloud": "Zálohy vytvořené na iPhonu přihlášeném do tohoto iCloudu",
-    "restoreSourceDrive": "Zálohy vytvořené na libovolném telefonu, iPhonu nebo Androidu",
+    "restoreSourceDrive": "Zálohy vytvořené na libovolném telefonu",
     "foundExisting": "Už máte zálohu v {{provider}} z {{date}}.",
     "foundExistingUndated": "Už máte zálohu v {{provider}}.",
     "restoreIt": "Obnovit ji",

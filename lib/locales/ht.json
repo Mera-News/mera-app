@@ -999,20 +999,19 @@
     "errorDescription": "Pa t rive efase done yo. Tanpri eseye ankò.",
     "keeps": {
       "title": "Sa Mera kenbe sou ou",
-      "plan": "Plan ou an. Dokiman fakti ki soti nan App Store oswa Google Play yo kenbe jouk lalwa mande sa.",
       "signInRecordIos": "Yon dosye koneksyon pou telefòn sa a, efase ak kont ou an. Verifikasyon Apple pou konfime aplikasyon an se vre pa kenbe.",
       "signInRecordAndroid": "Yon dosye koneksyon pou telefòn sa a, pa ID telefòn ou an, efase ak kont ou an. Verifikasyon Google pou konfime aplikasyon an se vre pa kenbe.",
-      "signInRecordGeneric": "Yon dosye koneksyon pou telefòn sa a, efase ak kont ou an. Verifikasyon Apple oswa Google pou konfime aplikasyon an se vre pa kenbe.",
       "usage": "Konbyen tèks chifre Mera voye pou yo li pou ou chak jou ak nan konbyen demann (pa janm tèks la menm), konbyen atik ki te voye sou telefòn sa a chak jou, ki lè ou rive limit lekti chak jou plan ou an, ak ki jou ou te itilize Mera. Kenbe pandan 90 jou. Koneksyon yo pa kenbe adrès IP ni detay navigatè.",
       "topics": "Fraz sijè yo, sere selon tèks yo sèlman san anyen ki lye yo ak ou, epi yo efase apre 14 jou san yo pa itilize.",
-      "privacyLink": "Li politik konfidansyalite a"
+      "privacyLink": "Li politik konfidansyalite a",
+      "planAppStore": "Plan ou an. Dokiman fakti ki soti nan App Store yo kenbe jouk lalwa mande sa.",
+      "planPlayStore": "Plan ou an. Dokiman fakti ki soti nan Google Play yo kenbe jouk lalwa mande sa."
     },
     "backupHint": "Yon kopi chifre, pou yon telefòn nouvo pa kòmanse ak zewo",
     "clearHistoryHint": "Sou telefòn sa a",
     "clearHistoryTitle": "Efase istorik lekti",
     "clearProfileHint": "Reyalite ou yo, sijè yo ak kote ki sove ak yo",
     "clearProfileTitle": "Efase profil",
-    "deleteAccountHint": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l nan App Store oswa Google Play. Sa a pa ka defèt.",
     "deleteGroup": "Efase",
     "exportHint": "30 dènye jou yo, nan fòma JSON",
     "intro": "Fè kopi sa Mera kenbe sou telefòn sa a, gade l, pran l avè ou, oswa efase l.",
@@ -1031,7 +1030,9 @@
     "clearFeedCacheHint": "Atik telechaje yo, nòt ak remak yo. Mera ap telechaje yo epi bay yo nòt ankò.",
     "clearFeedCacheBody": "Sa a efase chak atik, nòt ak remak telechaje sou telefòn sa a, epi apre sa li telechaje ak bay nouvèl ou yo nòt ankò. Enfòmasyon ak sijè ou yo rete.",
     "feedCacheClearedTitle": "Cache fil nouvèl la efase",
-    "feedCacheClearedBody": "Mera ap telechaje epi bay nouvèl ou yo nòt ankò."
+    "feedCacheClearedBody": "Mera ap telechaje epi bay nouvèl ou yo nòt ankò.",
+    "deleteAccountHintAppStore": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l nan App Store. Sa a pa ka defèt.",
+    "deleteAccountHintPlayStore": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l nan Google Play. Sa a pa ka defèt."
   },
   "backup": {
     "title": "Sovgad",
@@ -1115,7 +1116,7 @@
     "stepSaved": "Sove",
     "where": "Kote",
     "restoreSourceIcloud": "Sovgad ki fèt sou yon iPhone konekte ak iCloud sa a",
-    "restoreSourceDrive": "Sovgad ki fèt sou nenpòt telefòn, iPhone oswa Android",
+    "restoreSourceDrive": "Sovgad ki fèt sou nenpòt telefòn",
     "foundExisting": "Ou gen deja yon sovgad nan {{provider}} ki soti nan {{date}}.",
     "foundExistingUndated": "Ou gen deja yon sovgad nan {{provider}}.",
     "restoreIt": "Restore li",

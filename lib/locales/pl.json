@@ -682,20 +682,19 @@
     "exportHistoryEmptyDescription": "Nie przeczytałeś żadnych artykułów w ciągu ostatnich 30 dni.",
     "keeps": {
       "title": "Co Mera przechowuje o Tobie",
-      "plan": "Twój plan. Dane rozliczeniowe z App Store lub Google Play przechowujemy tak długo, jak wymaga prawo.",
       "signInRecordIos": "Zapis logowania dla tego telefonu, usuwany razem z kontem. Nie przechowujemy sprawdzenia Apple, że to prawdziwa aplikacja.",
       "signInRecordAndroid": "Zapis logowania dla tego telefonu, a nie identyfikator telefonu, usuwany razem z kontem. Nie przechowujemy sprawdzenia Google, że to prawdziwa aplikacja.",
-      "signInRecordGeneric": "Zapis logowania dla tego telefonu, usuwany razem z kontem. Nie przechowujemy sprawdzenia Apple lub Google, że to prawdziwa aplikacja.",
       "usage": "Ile zaszyfrowanego tekstu Mera wysłała do przeczytania dla Ciebie każdego dnia i w ilu żądaniach (nigdy sam tekst), ile artykułów wysłano na ten telefon każdego dnia, kiedy wyczerpano dzienne czytanie w Twoim planie oraz w które dni korzystasz z Mera. Przechowywane przez 90 dni. Logowania nie zapisują adresu IP ani danych przeglądarki.",
       "topics": "Frazy tematów, zapisywane tylko jako tekst, bez niczego, co łączy je z Tobą, i usuwane po 14 dniach nieużywania.",
-      "privacyLink": "Przeczytaj politykę prywatności"
+      "privacyLink": "Przeczytaj politykę prywatności",
+      "planAppStore": "Twój plan. Dane rozliczeniowe z App Store przechowujemy tak długo, jak wymaga prawo.",
+      "planPlayStore": "Twój plan. Dane rozliczeniowe z Google Play przechowujemy tak długo, jak wymaga prawo."
     },
     "backupHint": "Zaszyfrowana kopia, żeby nowy telefon nie zaczynał od zera",
     "clearHistoryHint": "Na tym telefonie",
     "clearHistoryTitle": "Wyczyść historię czytania",
     "clearProfileHint": "Twoje fakty, ich tematy i zapisane z nimi miejsca",
     "clearProfileTitle": "Wyczyść profil",
-    "deleteAccountHint": "Twoje konto i wszystko, co Mera przechowuje na tym telefonie. Subskrypcja w sklepie trwa, dopóki jej nie anulujesz w App Store lub Google Play. Nie można tego cofnąć.",
     "deleteGroup": "Usuń",
     "exportHint": "Ostatnie 30 dni, jako JSON",
     "intro": "Zrób kopię tego, co Mera trzyma na tym telefonie, przejrzyj to, zabierz ze sobą albo usuń.",
@@ -716,7 +715,9 @@
     "clearFeedCacheHint": "Pobrane artykuły, oceny i notatki. Mera pobierze je i oceni ponownie.",
     "clearFeedCacheBody": "To usunie wszystkie pobrane artykuły, oceny i notatki na tym telefonie, a potem Mera ponownie pobierze i oceni Twoje wiadomości. Twoje fakty i tematy zostaną.",
     "feedCacheClearedTitle": "Pamięć podręczna kanału wyczyszczona",
-    "feedCacheClearedBody": "Mera ponownie pobiera i ocenia Twoje wiadomości."
+    "feedCacheClearedBody": "Mera ponownie pobiera i ocenia Twoje wiadomości.",
+    "deleteAccountHintAppStore": "Twoje konto i wszystko, co Mera przechowuje na tym telefonie. Subskrypcja w sklepie trwa, dopóki jej nie anulujesz w App Store. Nie można tego cofnąć.",
+    "deleteAccountHintPlayStore": "Twoje konto i wszystko, co Mera przechowuje na tym telefonie. Subskrypcja w sklepie trwa, dopóki jej nie anulujesz w Google Play. Nie można tego cofnąć."
   },
   "preferences": {
     "notifications": "Powiadomienia",
@@ -2663,7 +2664,7 @@
     "stepSaved": "Zapisano",
     "where": "Gdzie",
     "restoreSourceIcloud": "Kopie wykonane na iPhonie zalogowanym do tego iCloud",
-    "restoreSourceDrive": "Kopie wykonane na dowolnym telefonie, iPhonie lub Androidzie",
+    "restoreSourceDrive": "Kopie wykonane na dowolnym telefonie",
     "foundExisting": "Masz już kopię zapasową w {{provider}} z {{date}}.",
     "foundExistingUndated": "Masz już kopię zapasową w {{provider}}.",
     "restoreIt": "Przywróć ją",

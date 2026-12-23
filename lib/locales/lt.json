@@ -1067,20 +1067,19 @@
     "errorDescription": "Nepavyko ištrinti duomenų. Bandykite dar kartą.",
     "keeps": {
       "title": "Ką Mera apie jus saugo",
-      "plan": "Jūsų planas. Mokėjimo įrašai iš App Store ar Google Play saugomi tiek, kiek reikalauja įstatymai.",
       "signInRecordIos": "Šio telefono prisijungimo įrašas, ištrinamas kartu su paskyra. Apple patikra, ar tai tikroji programa, nesaugoma.",
       "signInRecordAndroid": "Šio telefono prisijungimo įrašas, bet ne jūsų telefono ID, ištrinamas kartu su paskyra. Google patikra, ar tai tikroji programa, nesaugoma.",
-      "signInRecordGeneric": "Šio telefono prisijungimo įrašas, ištrinamas kartu su paskyra. Apple ar Google patikra, ar tai tikroji programa, nesaugoma.",
       "usage": "Kiek užšifruoto teksto Mera kasdien išsiuntė jums perskaityti ir kiek kartų (pats tekstas niekada nesaugomas), kiek straipsnių kasdien buvo išsiųsta į šį telefoną, kada pasiekėte dienos skaitymo limitą pagal savo planą ir kuriomis dienomis naudojotės Mera. Saugoma 90 dienų. Prisijungimuose nesaugomas IP adresas ar naršyklės duomenys.",
       "topics": "Temų frazės, saugomos tik pagal jų tekstą be jokio ryšio su jumis, ir ištrinamos po 14 dienų, jei nebuvo naudojamos.",
-      "privacyLink": "Skaitykite privatumo politiką"
+      "privacyLink": "Skaitykite privatumo politiką",
+      "planAppStore": "Jūsų planas. Mokėjimo įrašai iš App Store saugomi tiek, kiek reikalauja įstatymai.",
+      "planPlayStore": "Jūsų planas. Mokėjimo įrašai iš Google Play saugomi tiek, kiek reikalauja įstatymai."
     },
     "backupHint": "Šifruota kopija, kad naujas telefonas nepradėtų nuo nulio",
     "clearHistoryHint": "Šiame telefone",
     "clearHistoryTitle": "Išvalyti skaitymo istoriją",
     "clearProfileHint": "Jūsų faktai, jų temos ir su jais išsaugotos vietos",
     "clearProfileTitle": "Išvalyti profilį",
-    "deleteAccountHint": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata App Store ar Google Play veikia, kol ją atšaukiate ten. Šio veiksmo atšaukti negalima.",
     "deleteGroup": "Ištrinti",
     "exportHint": "Paskutinių 30 dienų, JSON formatu",
     "intro": "Sukurkite šiame telefone saugomų Mera duomenų kopiją, peržiūrėkite juos, pasiimkite su savimi arba ištrinkite.",
@@ -1101,7 +1100,9 @@
     "clearFeedCacheHint": "Atsisiųsti straipsniai, įvertinimai ir pastabos. Mera juos vėl parsisiųs ir įvertins.",
     "clearFeedCacheBody": "Tai ištrins visus šiame telefone atsisiųstus straipsnius, įvertinimus ir pastabas, o tada naujienas vėl parsisiųs ir įvertins. Tavo faktai ir temos lieka.",
     "feedCacheClearedTitle": "Naujienų srovės talpykla išvalyta",
-    "feedCacheClearedBody": "Mera vėl parsisiunčia ir vertina tavo naujienas."
+    "feedCacheClearedBody": "Mera vėl parsisiunčia ir vertina tavo naujienas.",
+    "deleteAccountHintAppStore": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata App Store veikia, kol ją atšaukiate ten. Šio veiksmo atšaukti negalima.",
+    "deleteAccountHintPlayStore": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata Google Play veikia, kol ją atšaukiate ten. Šio veiksmo atšaukti negalima."
   },
   "backup": {
     "title": "Atsarginė kopija",
@@ -1189,7 +1190,7 @@
     "stepSaved": "Išsaugota",
     "where": "Kur",
     "restoreSourceIcloud": "Atsarginės kopijos, sukurtos iPhone, prisijungus prie šios iCloud paskyros",
-    "restoreSourceDrive": "Atsarginės kopijos, sukurtos bet kuriame telefone, iPhone ar Android",
+    "restoreSourceDrive": "Atsarginės kopijos, sukurtos bet kuriame telefone",
     "foundExisting": "Jau turite atsarginę kopiją {{provider}} nuo {{date}}.",
     "foundExistingUndated": "Jau turite atsarginę kopiją {{provider}}.",
     "restoreIt": "Atkurti ją",

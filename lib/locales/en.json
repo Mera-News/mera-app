@@ -1003,20 +1003,19 @@
     "errorDescription": "Failed to delete data. Please try again.",
     "keeps": {
       "title": "What Mera keeps about you",
-      "plan": "Your plan. Billing records from the App Store or Google Play are kept as long as the law requires.",
       "signInRecordIos": "A sign-in record for this phone, deleted with your account. Apple's check that this is the real app is not kept.",
       "signInRecordAndroid": "A sign-in record for this phone, not your phone's ID, deleted with your account. Google's check that this is the real app is not kept.",
-      "signInRecordGeneric": "A sign-in record for this phone, deleted with your account. The Apple or Google check that this is the real app is not kept.",
       "usage": "How much encrypted text Mera sent to be read for you each day and in how many requests (never the text itself), how many articles were sent to this phone each day, when you reached your plan's daily reading, and which days you used Mera. Kept for 90 days. Sign-ins keep no IP address or browser details.",
       "topics": "Topic phrases, stored by their text alone with nothing linking them to you, and deleted after 14 days unused.",
-      "privacyLink": "Read the privacy policy"
+      "privacyLink": "Read the privacy policy",
+      "planAppStore": "Your plan. Billing records from the App Store are kept as long as the law requires.",
+      "planPlayStore": "Your plan. Billing records from Google Play are kept as long as the law requires."
     },
     "backupHint": "An encrypted copy, so a new phone doesn't start from zero",
     "clearHistoryHint": "On this phone",
     "clearHistoryTitle": "Clear reading history",
     "clearProfileHint": "Your facts, their topics and the places saved with them",
     "clearProfileTitle": "Clear profile",
-    "deleteAccountHint": "Your account and everything Mera keeps on this phone. A store subscription keeps running until you cancel it in the App Store or Google Play. This can't be undone.",
     "deleteGroup": "Delete",
     "exportHint": "Last 30 days, as JSON",
     "intro": "Back up what Mera keeps on this phone, look at it, take it with you, or delete it.",
@@ -1035,7 +1034,9 @@
     "clearFeedCacheHint": "Downloaded articles, scores and notes. Mera fetches and scores them again.",
     "clearFeedCacheBody": "This deletes every downloaded article, score and note on this phone, then fetches and scores your news again. Your facts and topics stay.",
     "feedCacheClearedTitle": "Feed cache cleared",
-    "feedCacheClearedBody": "Mera is fetching and scoring your news again."
+    "feedCacheClearedBody": "Mera is fetching and scoring your news again.",
+    "deleteAccountHintAppStore": "Your account and everything Mera keeps on this phone. A store subscription keeps running until you cancel it in the App Store. This can't be undone.",
+    "deleteAccountHintPlayStore": "Your account and everything Mera keeps on this phone. A store subscription keeps running until you cancel it in Google Play. This can't be undone."
   },
   "welcomeBack": {
     "title": "Welcome back to {{plan}}",
@@ -1126,7 +1127,7 @@
     "stepSaved": "Saved",
     "where": "Where",
     "restoreSourceIcloud": "Backups made on an iPhone signed in to this iCloud",
-    "restoreSourceDrive": "Backups made on any phone, iPhone or Android",
+    "restoreSourceDrive": "Backups made on any phone",
     "foundExisting": "You already have a backup in {{provider}} from {{date}}.",
     "foundExistingUndated": "You already have a backup in {{provider}}.",
     "restoreIt": "Restore it",

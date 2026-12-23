@@ -999,20 +999,19 @@
     "errorDescription": "Fshirja e të dhënave dështoi. Provo përsëri.",
     "keeps": {
       "title": "Çfarë mban Mera për ty",
-      "plan": "Planin tënd. Regjistrimet e pagesave nga App Store ose Google Play mbahen për aq kohë sa e kërkon ligji.",
       "signInRecordIos": "Një regjistrim hyrjeje për këtë telefon, që fshihet me llogarinë tënde. Verifikimi i Apple që ky është aplikacioni i vërtetë nuk mbahet.",
       "signInRecordAndroid": "Një regjistrim hyrjeje për këtë telefon, jo ID-në e telefonit, që fshihet me llogarinë tënde. Verifikimi i Google që ky është aplikacioni i vërtetë nuk mbahet.",
-      "signInRecordGeneric": "Një regjistrim hyrjeje për këtë telefon, që fshihet me llogarinë tënde. Verifikimi i Apple ose Google që ky është aplikacioni i vërtetë nuk mbahet.",
       "usage": "Sa tekst i enkriptuar Mera ka dërguar për t'u lexuar për ty çdo ditë dhe në sa kërkesa (kurrë vetë tekstin), sa artikuj janë dërguar në këtë telefon çdo ditë, kur ke arritur leximin ditor të planit tënd dhe cilave ditë ke përdorur Mera. Mbahet 90 ditë. Hyrjet nuk ruajnë adresën IP apo detajet e shfletuesit.",
       "topics": "Frazat e temave, të ruajtura vetëm me tekstin e tyre pa asgjë që t'i lidhë me ty, dhe fshihen pas 14 ditësh pa u përdorur.",
-      "privacyLink": "Lexo politikën e privatësisë"
+      "privacyLink": "Lexo politikën e privatësisë",
+      "planAppStore": "Planin tënd. Regjistrimet e pagesave nga App Store mbahen për aq kohë sa e kërkon ligji.",
+      "planPlayStore": "Planin tënd. Regjistrimet e pagesave nga Google Play mbahen për aq kohë sa e kërkon ligji."
     },
     "backupHint": "Një kopje e enkriptuar, që një telefon i ri të mos nisë nga zero",
     "clearHistoryHint": "Në këtë telefon",
     "clearHistoryTitle": "Fshi historikun e leximit",
     "clearProfileHint": "Faktet e tua, temat e tyre dhe vendet e ruajtura me to",
     "clearProfileTitle": "Fshi profilin",
-    "deleteAccountHint": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh në App Store ose Google Play. Kjo nuk mund të zhbëhet.",
     "deleteGroup": "Fshi",
     "exportHint": "30 ditët e fundit, në JSON",
     "intro": "Ruaj kopje të asaj që Mera mban në këtë telefon, shiko, merr me vete ose fshi.",
@@ -1031,7 +1030,9 @@
     "clearFeedCacheHint": "Artikujt, pikët dhe shënimet e shkarkuara. Mera i shkarkon dhe i vlerëson përsëri.",
     "clearFeedCacheBody": "Kjo fshin çdo artikull, pikë dhe shënim të shkarkuar në këtë telefon, pastaj i merr dhe i vlerëson përsëri lajmet e tua. Faktet dhe temat e tua mbeten.",
     "feedCacheClearedTitle": "Memoria e lajmeve u pastrua",
-    "feedCacheClearedBody": "Mera po i merr dhe i vlerëson përsëri lajmet e tua."
+    "feedCacheClearedBody": "Mera po i merr dhe i vlerëson përsëri lajmet e tua.",
+    "deleteAccountHintAppStore": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh në App Store. Kjo nuk mund të zhbëhet.",
+    "deleteAccountHintPlayStore": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh në Google Play. Kjo nuk mund të zhbëhet."
   },
   "backup": {
     "title": "Kopja rezervë",
@@ -1115,7 +1116,7 @@
     "stepSaved": "U ruajt",
     "where": "Ku",
     "restoreSourceIcloud": "Kopjet e bëra në një iPhone të hyrë me këtë iCloud",
-    "restoreSourceDrive": "Kopjet e bëra në çdo telefon, iPhone ose Android",
+    "restoreSourceDrive": "Kopjet e bëra në çdo telefon",
     "foundExisting": "Ke tashmë një kopje rezervë në {{provider}} nga {{date}}.",
     "foundExistingUndated": "Ke tashmë një kopje rezervë në {{provider}}.",
     "restoreIt": "Rikthe atë",

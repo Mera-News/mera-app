@@ -1033,20 +1033,19 @@
     "errorDescription": "Neizdevās dzēst datus. Lūdzu, mēģini vēlreiz.",
     "keeps": {
       "title": "Ko Mera glabā par tevi",
-      "plan": "Tavs abonements. Norēķinu ieraksti no App Store vai Google Play tiek glabāti tik ilgi, cik to prasa likums.",
       "signInRecordIos": "Pieteikšanās ieraksts šim tālrunim, dzēsts kopā ar tavu kontu. Apple pārbaude, ka šī ir īstā lietotne, netiek glabāta.",
       "signInRecordAndroid": "Pieteikšanās ieraksts šim tālrunim, nevis tava tālruņa ID, dzēsts kopā ar tavu kontu. Google pārbaude, ka šī ir īstā lietotne, netiek glabāta.",
-      "signInRecordGeneric": "Pieteikšanās ieraksts šim tālrunim, dzēsts kopā ar tavu kontu. Apple vai Google pārbaude, ka šī ir īstā lietotne, netiek glabāta.",
       "usage": "Cik šifrēta teksta Mera katru dienu nosūtīja, lai to nolasītu tavā vietā, un cik pieprasījumos (pats teksts nekad), cik rakstu katru dienu nosūtīja uz šo tālruni, kad sasniedzi sava abonementa dienas lasīšanas limitu un kurās dienās izmantoji Mera. Glabā 90 dienas. Pieteikšanās neglabā IP adresi vai pārlūkprogrammas informāciju.",
       "topics": "Tēmu frāzes, glabātas tikai pēc to teksta bez saiknes ar tevi, un dzēstas pēc 14 neizmantotām dienām.",
-      "privacyLink": "Lasīt privātuma politiku"
+      "privacyLink": "Lasīt privātuma politiku",
+      "planAppStore": "Tavs abonements. Norēķinu ieraksti no App Store tiek glabāti tik ilgi, cik to prasa likums.",
+      "planPlayStore": "Tavs abonements. Norēķinu ieraksti no Google Play tiek glabāti tik ilgi, cik to prasa likums."
     },
     "backupHint": "Šifrēta kopija, lai jaunā tālrunī nesāktu no nulles",
     "clearHistoryHint": "Šajā tālrunī",
     "clearHistoryTitle": "Notīrīt lasīšanas vēsturi",
     "clearProfileHint": "Tavi fakti, to tēmas un ar tiem saglabātās vietas",
     "clearProfileTitle": "Notīrīt profilu",
-    "deleteAccountHint": "Tavs konts un viss, ko Mera glabā šajā tālrunī. Abonements App Store vai Google Play turpinās darboties, līdz to atcelsi. To nevar atsaukt.",
     "deleteGroup": "Dzēst",
     "exportHint": "Pēdējās 30 dienas, JSON formātā",
     "intro": "Dublē to, ko Mera glabā šajā tālrunī, apskati to, paņem sev līdzi vai dzēs.",
@@ -1066,7 +1065,9 @@
     "clearFeedCacheHint": "Lejupielādētie raksti, vērtējumi un piezīmes. Mera tos atkal iegūs un novērtēs.",
     "clearFeedCacheBody": "Tiks dzēsti visi šajā tālrunī lejupielādētie raksti, vērtējumi un piezīmes, un pēc tam Mera atkal iegūs un novērtēs tavas ziņas. Tavi fakti un tēmas paliks.",
     "feedCacheClearedTitle": "Plūsmas kešatmiņa notīrīta",
-    "feedCacheClearedBody": "Mera atkal iegūst un novērtē tavas ziņas."
+    "feedCacheClearedBody": "Mera atkal iegūst un novērtē tavas ziņas.",
+    "deleteAccountHintAppStore": "Tavs konts un viss, ko Mera glabā šajā tālrunī. Abonements App Store turpinās darboties, līdz to atcelsi. To nevar atsaukt.",
+    "deleteAccountHintPlayStore": "Tavs konts un viss, ko Mera glabā šajā tālrunī. Abonements Google Play turpinās darboties, līdz to atcelsi. To nevar atsaukt."
   },
   "backup": {
     "title": "Dublēšana",
@@ -1152,7 +1153,7 @@
     "stepSaved": "Saglabāts",
     "where": "Kur",
     "restoreSourceIcloud": "Dublējumi, kas veidoti iPhone tālrunī, pierakstoties šajā iCloud kontā",
-    "restoreSourceDrive": "Dublējumi, kas veidoti jebkurā tālrunī, iPhone vai Android",
+    "restoreSourceDrive": "Dublējumi, kas veidoti jebkurā tālrunī",
     "foundExisting": "Jums jau ir dublējums {{provider}} no {{date}}.",
     "foundExistingUndated": "Jums jau ir dublējums {{provider}}.",
     "restoreIt": "Atjaunot to",
