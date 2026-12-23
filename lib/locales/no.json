@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Kunne ikke laste denne saken. Dra ned for å prøve igjen.",
     "deleteFailed": "Kunne ikke slutte å følge denne saken. Prøv igjen.",
     "removeFailed": "Kunne ikke fjerne denne artikkelen fra saken. Prøv igjen.",
-    "emptyBodyMera": "Følg det du vil: et lag, en artist, en langvarig historie. Det er gratis og uten grenser, og ingen KI leser fulgte saker. Trykk på Mera-knappen for å starte.",
+    "emptyBodyMera": "Følg det du vil: et lag, en artist, en langvarig historie. Det er gratis og uten grenser, og ingen KI leser fulgte saker.",
     "followedSince": "Fulgt siden {{date}}",
     "learnAbout": "Lær om Saker",
     "nextNote": "Mera legger til ny dekning her etter hvert som saken utvikler seg.",

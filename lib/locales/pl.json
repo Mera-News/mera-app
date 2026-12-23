@@ -1218,7 +1218,7 @@
     "timelineLoadFailed": "Nie udało się wczytać tej historii. Pociągnij w dół, aby spróbować ponownie.",
     "deleteFailed": "Nie udało się przestać obserwować tej historii. Spróbuj ponownie.",
     "removeFailed": "Nie udało się usunąć tego artykułu z historii. Spróbuj ponownie.",
-    "emptyBodyMera": "Śledź, co chcesz: drużynę, artystę, długą historię. To za darmo i bez limitu, a śledzonych historii nie czyta żadna AI. Aby zacząć, stuknij przycisk Mera.",
+    "emptyBodyMera": "Śledź, co chcesz: drużynę, artystę, długą historię. To za darmo i bez limitu, a śledzonych historii nie czyta żadna AI.",
     "followedSince": "Obserwowana od {{date}}",
     "learnAbout": "Dowiedz się o Historiach",
     "nextNote": "Mera dodaje tu nowe doniesienia w miarę rozwoju historii.",

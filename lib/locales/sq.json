@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Nuk u ngarkua kjo histori. Tërhiq poshtë për të provuar përsëri.",
     "deleteFailed": "Nuk u ndal ndjekja e kësaj historie. Provo përsëri.",
     "removeFailed": "Nuk u hoq ky artikull nga historia. Provo përsëri.",
-    "emptyBodyMera": "Ndiq çfarëdo që të pëlqen: një ekip, një artist, një histori që zgjat. Është falas dhe pa limit, dhe asnjë AI nuk lexon historitë e ndjekura. Prek butonin Mera për të filluar.",
+    "emptyBodyMera": "Ndiq çfarëdo që të pëlqen: një ekip, një artist, një histori që zgjat. Është falas dhe pa limit, dhe asnjë AI nuk lexon historitë e ndjekura.",
     "followedSince": "Ndjekur që nga {{date}}",
     "learnAbout": "Mëso për Historitë",
     "nextNote": "Mera shton këtu mbulimin e ri ndërsa historia zhvillohet.",

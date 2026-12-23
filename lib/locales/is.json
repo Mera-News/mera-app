@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Ekki tókst að hlaða þessari sögu. Dragðu niður til að reyna aftur.",
     "deleteFailed": "Ekki tókst að hætta að fylgjast með þessari sögu. Reyndu aftur.",
     "removeFailed": "Ekki tókst að fjarlægja þessa grein úr sögunni. Reyndu aftur.",
-    "emptyBodyMera": "Fylgstu með hverju sem er: liði, listamanni, langvarandi sögu. Það er ókeypis og ótakmarkað, og engin gervigreind les sögur sem þú fylgist með. Ýttu á Mera hnappinn til að byrja.",
+    "emptyBodyMera": "Fylgstu með hverju sem er: liði, listamanni, langvarandi sögu. Það er ókeypis og ótakmarkað, og engin gervigreind les sögur sem þú fylgist með.",
     "followedSince": "Fylgist með síðan {{date}}",
     "learnAbout": "Lærðu um sögur",
     "nextNote": "Mera bætir nýrri umfjöllun við hér þegar sagan þróast.",

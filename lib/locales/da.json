@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Historien kunne ikke indlæses. Træk ned for at prøve igen.",
     "deleteFailed": "Vi kunne ikke stoppe med at følge historien. Prøv igen.",
     "removeFailed": "Artiklen kunne ikke fjernes fra historien. Prøv igen.",
-    "emptyBodyMera": "Følg det du vil: et hold, en kunstner eller en historie der kører længe. Det er gratis og ubegrænset, og ingen AI læser fulgte historier. Tryk på Mera-knappen for at komme i gang.",
+    "emptyBodyMera": "Følg det du vil: et hold, en kunstner eller en historie der kører længe. Det er gratis og ubegrænset, og ingen AI læser fulgte historier.",
     "followedSince": "Fulgt siden {{date}}",
     "learnAbout": "Læs om Historier",
     "nextNote": "Mera tilføjer nye artikler her, efterhånden som historien udvikler sig.",

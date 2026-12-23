@@ -1139,7 +1139,7 @@
     "timelineLoadFailed": "Không tải được câu chuyện này. Kéo xuống để thử lại.",
     "deleteFailed": "Không thể bỏ theo dõi câu chuyện này. Hãy thử lại.",
     "removeFailed": "Không thể xóa bài này khỏi câu chuyện. Hãy thử lại.",
-    "emptyBodyMera": "Theo dõi bất cứ điều gì bạn thích: một đội bóng, một nghệ sĩ, một câu chuyện dài kỳ. Theo dõi miễn phí và không giới hạn, và không có AI nào đọc các câu chuyện đang theo dõi. Chạm vào nút Mera để bắt đầu.",
+    "emptyBodyMera": "Theo dõi bất cứ điều gì bạn thích: một đội bóng, một nghệ sĩ, một câu chuyện dài kỳ. Theo dõi miễn phí và không giới hạn, và không có AI nào đọc các câu chuyện đang theo dõi.",
     "followedSince": "Theo dõi từ {{date}}",
     "learnAbout": "Tìm hiểu về Câu chuyện",
     "nextNote": "Mera thêm các đưa tin mới ở đây khi câu chuyện phát triển.",

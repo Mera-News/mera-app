@@ -660,7 +660,7 @@
     "timelineLoadFailed": "Tento príbeh sa nepodarilo načítať. Potiahni nadol a skús to znova.",
     "deleteFailed": "Nepodarilo sa prestať sledovať tento príbeh. Skús to znova.",
     "removeFailed": "Nepodarilo sa odstrániť tento článok z príbehu. Skús to znova.",
-    "emptyBodyMera": "Sledujte čokoľvek chcete: tím, umelca alebo dlhšie trvajúci príbeh. Je to zadarmo a bez limitu a žiadna AI nečíta sledované príbehy. Klepnite na tlačidlo Mera a začnite.",
+    "emptyBodyMera": "Sledujte čokoľvek chcete: tím, umelca alebo dlhšie trvajúci príbeh. Je to zadarmo a bez limitu a žiadna AI nečíta sledované príbehy.",
     "followedSince": "Sledované od {{date}}",
     "learnAbout": "Zistiť viac o príbehoch",
     "nextNote": "Mera sem pridáva nové správy, ako sa príbeh vyvíja.",

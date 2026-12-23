@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Ne eblis ŝargi ĉi tiun rakonton. Tiru malsupren por provi denove.",
     "deleteFailed": "Ne eblis ĉesi sekvi ĉi tiun rakonton. Provu denove.",
     "removeFailed": "Ne eblis forigi ĉi tiun artikolon el la rakonto. Provu denove.",
-    "emptyBodyMera": "Sekvu ion ajn: teamon, artiston, longdaŭran rakonton. Ĝi estas senpaga kaj senlima, kaj neniu AI legas sekvatajn rakontojn. Tuŝu la butonon de Mera por komenci.",
+    "emptyBodyMera": "Sekvu ion ajn: teamon, artiston, longdaŭran rakonton. Ĝi estas senpaga kaj senlima, kaj neniu AI legas sekvatajn rakontojn.",
     "followedSince": "Sekvata ekde {{date}}",
     "learnAbout": "Lerni pri Rakontoj",
     "nextNote": "Mera aldonas novajn raportojn ĉi tie dum la rakonto evoluas.",

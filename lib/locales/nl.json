@@ -1154,7 +1154,7 @@
     "timelineLoadFailed": "Dit verhaal kon niet worden geladen. Trek omlaag om het opnieuw te proberen.",
     "deleteFailed": "Ontvolgen is niet gelukt. Probeer het opnieuw.",
     "removeFailed": "Dit artikel kon niet uit het verhaal worden verwijderd. Probeer het opnieuw.",
-    "emptyBodyMera": "Volg wat je leuk vindt: een team, een artiest, een verhaal dat lang loopt. Het is gratis en onbeperkt, en geen AI leest gevolgde verhalen. Tik op de Mera-knop om te beginnen.",
+    "emptyBodyMera": "Volg wat je leuk vindt: een team, een artiest, een verhaal dat lang loopt. Het is gratis en onbeperkt, en geen AI leest gevolgde verhalen.",
     "followedSince": "Gevolgd sinds {{date}}",
     "learnAbout": "Meer over Verhalen",
     "nextNote": "Mera voegt hier nieuwe berichtgeving toe naarmate het verhaal zich ontwikkelt.",

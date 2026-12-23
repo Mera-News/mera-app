@@ -1154,7 +1154,7 @@
     "timelineLoadFailed": "Diese Geschichte konnte nicht geladen werden. Zum erneuten Versuch nach unten ziehen.",
     "deleteFailed": "Das Entfolgen hat nicht geklappt. Versuch es noch einmal.",
     "removeFailed": "Der Artikel konnte nicht aus der Geschichte entfernt werden. Versuch es noch einmal.",
-    "emptyBodyMera": "Folge allem, was dir gefällt: einer Band, einem Künstler, einer Geschichte, die lange läuft. Das ist kostenlos und unbegrenzt, und KI liest gefolgte Geschichten nicht. Tippe auf den Mera-Button, um loszulegen.",
+    "emptyBodyMera": "Folge allem, was dir gefällt: einer Band, einem Künstler, einer Geschichte, die lange läuft. Das ist kostenlos und unbegrenzt, und KI liest gefolgte Geschichten nicht.",
     "followedSince": "Gefolgt seit {{date}}",
     "learnAbout": "Mehr über Geschichten erfahren",
     "nextNote": "Mera fügt hier neue Berichterstattung hinzu, sobald sich die Geschichte entwickelt.",

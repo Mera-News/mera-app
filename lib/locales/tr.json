@@ -1156,7 +1156,7 @@
     "timelineLoadFailed": "Bu haber yüklenemedi. Tekrar denemek için aşağı çekin.",
     "deleteFailed": "Bu haberin takibi bırakılamadı. Tekrar dene.",
     "removeFailed": "Bu makale haberden kaldırılamadı. Tekrar dene.",
-    "emptyBodyMera": "Sevdiğiniz her şeyi takip edin: bir takım, bir sanatçı, uzun süren bir olay. Ücretsiz ve sınırsız, ayrıca hiçbir yapay zeka takip edilen haberleri okumaz. Başlamak için Mera düğmesine dokunun.",
+    "emptyBodyMera": "Sevdiğiniz her şeyi takip edin: bir takım, bir sanatçı, uzun süren bir olay. Ücretsiz ve sınırsız, ayrıca hiçbir yapay zeka takip edilen haberleri okumaz.",
     "followedSince": "{{date}} tarihinden beri takip ediliyor",
     "learnAbout": "Haberler hakkında bilgi edinin",
     "nextNote": "Haber geliştikçe Mera buraya yeni haberler ekler.",

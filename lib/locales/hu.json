@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Nem sikerült betölteni ezt a történetet. Húzd lefelé, és próbáld újra.",
     "deleteFailed": "Nem sikerült abbahagyni ennek a történetnek a követését. Próbáld újra.",
     "removeFailed": "Nem sikerült eltávolítani ezt a cikket a történetből. Próbáld újra.",
-    "emptyBodyMera": "Kövess bármit, ami érdekel: egy csapatot, egy előadót, egy hosszan futó történetet. Ingyenes és korlátlan, és a követett történeteket nem olvassa AI. Koppints a Mera gombra a kezdéshez.",
+    "emptyBodyMera": "Kövess bármit, ami érdekel: egy csapatot, egy előadót, egy hosszan futó történetet. Ingyenes és korlátlan, és a követett történeteket nem olvassa AI.",
     "followedSince": "Követed {{date}} óta",
     "learnAbout": "Tudj meg többet a történetekről",
     "nextNote": "Mera itt adja hozzá az új tudósításokat, ahogy a történet alakul.",

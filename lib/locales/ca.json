@@ -634,7 +634,7 @@
     "timelineLoadFailed": "No s'ha pogut carregar aquesta notícia. Estira cap avall per tornar-ho a provar.",
     "deleteFailed": "No s'ha pogut deixar de seguir aquesta notícia. Torna-ho a provar.",
     "removeFailed": "No s'ha pogut treure aquest article de la notícia. Torna-ho a provar.",
-    "emptyBodyMera": "Segueix el que vulguis: un equip, un artista, una història que dura. És gratuït i il·limitat, i cap IA llegeix les notícies seguides. Toca el botó de Mera per començar.",
+    "emptyBodyMera": "Segueix el que vulguis: un equip, un artista, una història que dura. És gratuït i il·limitat, i cap IA llegeix les notícies seguides.",
     "followedSince": "Seguida des del {{date}}",
     "learnAbout": "Més informació sobre les Notícies seguides",
     "nextNote": "Mera hi afegeix noves cobertures a mesura que la notícia avança.",

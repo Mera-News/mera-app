@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Uutisen lataaminen epäonnistui. Yritä uudelleen vetämällä alas.",
     "deleteFailed": "Uutisen seurannan lopettaminen epäonnistui. Yritä uudelleen.",
     "removeFailed": "Artikkelin poistaminen uutisesta epäonnistui. Yritä uudelleen.",
-    "emptyBodyMera": "Seuraa mitä tahansa: joukkuetta, artistia tai pitkään jatkuvaa tarinaa. Se on ilmaista ja rajatonta, eikä mikään tekoäly lue seurattuja uutisia. Aloita napauttamalla Mera-painiketta.",
+    "emptyBodyMera": "Seuraa mitä tahansa: joukkuetta, artistia tai pitkään jatkuvaa tarinaa. Se on ilmaista ja rajatonta, eikä mikään tekoäly lue seurattuja uutisia.",
     "followedSince": "Seurattu {{date}} lähtien",
     "learnAbout": "Lue lisää seurattavista uutisista",
     "nextNote": "Mera lisää tänne uutta sisältöä, kun uutinen etenee.",

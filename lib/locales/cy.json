@@ -712,7 +712,7 @@
     "timelineLoadFailed": "Methu llwytho'r stori hon. Tynnwch i lawr i geisio eto.",
     "deleteFailed": "Methu stopio dilyn y stori hon. Ceisiwch eto.",
     "removeFailed": "Methu tynnu'r erthygl hon o'r stori. Ceisiwch eto.",
-    "emptyBodyMera": "Dilynwch unrhyw beth yr hoffech: tîm, artist, stori hirhoedlog. Mae'n rhad ac am ddim ac yn ddiderfyn, ac nid oes unrhyw AI yn darllen straeon a ddilynir. Tapiwch fotwm Mera i ddechrau.",
+    "emptyBodyMera": "Dilynwch unrhyw beth yr hoffech: tîm, artist, stori hirhoedlog. Mae'n rhad ac am ddim ac yn ddiderfyn, ac nid oes unrhyw AI yn darllen straeon a ddilynir.",
     "followedSince": "Wedi dilyn ers {{date}}",
     "learnAbout": "Dysgu am Straeon",
     "nextNote": "Mae Mera yn ychwanegu sylw newydd yma wrth i'r stori ddatblygu.",

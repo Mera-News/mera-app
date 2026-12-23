@@ -1163,7 +1163,7 @@
     "timelineLoadFailed": "Impossible de charger ce sujet. Tirez vers le bas pour réessayer.",
     "deleteFailed": "Impossible d'arrêter de suivre ce sujet. Réessayez.",
     "removeFailed": "Impossible de retirer cet article du sujet. Réessayez.",
-    "emptyBodyMera": "Suivez ce qui vous intéresse : une équipe, un artiste, un sujet qui dure. C'est gratuit et illimité, et aucune IA ne lit les histoires suivies. Appuyez sur le bouton Mera pour commencer.",
+    "emptyBodyMera": "Suivez ce qui vous intéresse : une équipe, un artiste, un sujet qui dure. C'est gratuit et illimité, et aucune IA ne lit les histoires suivies.",
     "followedSince": "Suivi depuis le {{date}}",
     "learnAbout": "En savoir plus sur Histoires",
     "nextNote": "Mera ajoute ici la nouvelle couverture au fil de l'évolution de l'histoire.",

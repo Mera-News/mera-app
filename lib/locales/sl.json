@@ -660,7 +660,7 @@
     "timelineLoadFailed": "Zgodbe ni bilo mogoče naložiti. Povlecite navzdol in poskusite znova.",
     "deleteFailed": "Spremljanja te zgodbe ni bilo mogoče ustaviti. Poskusite znova.",
     "removeFailed": "Tega članka ni bilo mogoče odstraniti iz zgodbe. Poskusite znova.",
-    "emptyBodyMera": "Spremljajte, kar vam je všeč: ekipo, umetnika, dolgo zgodbo. To je brezplačno in neomejeno, spremljanih zgodb pa ne bere nobena umetna inteligenca. Za začetek tapnite gumb Mera.",
+    "emptyBodyMera": "Spremljajte, kar vam je všeč: ekipo, umetnika, dolgo zgodbo. To je brezplačno in neomejeno, spremljanih zgodb pa ne bere nobena umetna inteligenca.",
     "followedSince": "Spremljaš od {{date}}",
     "learnAbout": "Spoznajte zgodbe",
     "nextNote": "Mera tukaj dodaja nova poročila, ko se zgodba razvija.",

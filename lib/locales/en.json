@@ -610,7 +610,7 @@
     "timelineLoadFailed": "Couldn't load this story. Pull down to try again.",
     "deleteFailed": "Couldn't stop following this story. Try again.",
     "removeFailed": "Couldn't remove this article from the story. Try again.",
-    "emptyBodyMera": "Follow anything you like: a team, an artist, a long-running story. It's free and unlimited, and no AI reads followed stories. Tap the Mera button to start.",
+    "emptyBodyMera": "Follow anything you like: a team, an artist, a long-running story. It's free and unlimited, and no AI reads followed stories.",
     "followedSince": "Followed since {{date}}",
     "learnAbout": "Learn about Stories",
     "nextNote": "Mera adds new coverage here as the story develops.",

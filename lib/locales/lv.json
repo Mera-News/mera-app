@@ -634,7 +634,7 @@
     "timelineLoadFailed": "Neizdevās ielādēt šo stāstu. Velc uz leju, lai mēģinātu vēlreiz.",
     "deleteFailed": "Neizdevās pārtraukt sekot šim stāstam. Mēģini vēlreiz.",
     "removeFailed": "Neizdevās noņemt šo rakstu no stāsta. Mēģini vēlreiz.",
-    "emptyBodyMera": "Seko jebkam, kas tev patīk: komandai, māksliniekam, ilgstošam stāstam. Tas ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus. Lai sāktu, pieskaries Mera pogai.",
+    "emptyBodyMera": "Seko jebkam, kas tev patīk: komandai, māksliniekam, ilgstošam stāstam. Tas ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus.",
     "followedSince": "Seko kopš {{date}}",
     "learnAbout": "Uzziniet par stāstiem",
     "nextNote": "Mera šeit pievieno jaunus materiālus, kamēr stāsts attīstās.",
