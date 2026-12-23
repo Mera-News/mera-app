@@ -18,6 +18,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 
 const mockStore = new Map<string, string>();
 jest.mock('@/lib/database/services/setting-service', () => ({
+  deleteSetting: jest.fn(async () => undefined),
     getSetting: jest.fn(async (k: string) => mockStore.get(k) ?? null),
     setSetting: jest.fn(async (k: string, v: string) => void mockStore.set(k, v)),
 }));

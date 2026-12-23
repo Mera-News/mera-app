@@ -10,7 +10,15 @@ import BackupSection from '@/components/custom/backup/BackupSection';
 import WelcomeBackScreen from '@/components/custom/onboarding/WelcomeBackScreen';
 import * as appRestart from '@/lib/app-restart';
 import { listBackups, runRestore } from '@/lib/backup/backup-service';
-import { backupProviderId, resetBackupSettingsMirror, scheduledBackupIsDue } from '@/lib/backup/backup-settings';
+import {
+    backupProviderId,
+    recordBackupRun,
+    resetBackupSettingsMirror,
+    scheduledBackupEnabled,
+    scheduledBackupIsDue,
+    setBackupCadence,
+    setBackupProviderId,
+} from '@/lib/backup/backup-settings';
 import { clearBackupKey, ensureBackupKey, getRecoveryCode, isBackupConfigured } from '@/lib/backup/key-store';
 import { connectGoogleDrive, googleDriveProvider } from '@/lib/backup/providers/google-drive';
 import { icloudProvider } from '@/lib/backup/providers/icloud';
@@ -80,7 +88,7 @@ beforeEach(async () => {
     restoreRun.mockResolvedValue({ rowsRestored: 12 } as never);
     await clearBackupKey();
     resetBackupSettingsMirror();
-    for (const key of ['backup_cadence', 'backup_provider']) await deleteSetting(key);
+    for (const key of ['backup_cadence', 'backup_provider', 'backup_last_run_at']) await deleteSetting(key);
 });
 afterEach(() => {
     while (spies.length) spies.pop()?.mockRestore();
@@ -323,6 +331,31 @@ describe('a finished restore leaves backup on', () => {
         await ensureBackupKey();
         expect(await restoreAndRead()).toEqual(['icloud', cadence]);
         expect(await isBackupConfigured()).toBe(true);
+    });
+
+    it('a backup from a newer app, restored with parts left out, is never replaced on a schedule', async () => {
+        restoreRun.mockResolvedValue({ rowsRestored: 12, fromNewerSchema: true } as never);
+        await ensureBackupKey();
+        expect(await restoreAndRead()).toEqual([null, null]);
+        expect(scheduledBackupEnabled()).toBe(false);
+    });
+
+    it('the same on a phone already backing up every day: by hand only from then on', async () => {
+        restoreRun.mockResolvedValue({ rowsRestored: 12, fromNewerSchema: true } as never);
+        await ensureBackupKey();
+        await setBackupProviderId('icloud');
+        await setBackupCadence('daily');
+        expect(await restoreAndRead()).toEqual(['icloud', 'manual']);
+        expect(scheduledBackupEnabled()).toBe(false);
+    });
+
+    it('a phone that backed up somewhere else is due at once in the new place', async () => {
+        await ensureBackupKey();
+        await setBackupProviderId('google-drive');
+        await recordBackupRun(Date.now());
+        expect(await restoreAndRead()).toEqual(['icloud', 'daily']);
+        expect(scheduledBackupIsDue(Date.now())).toBe(true);
+        expect(await getSetting('backup_last_run_at')).toBeNull();
     });
 
     it('a restore that fails turns nothing on', async () => {

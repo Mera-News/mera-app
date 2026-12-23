@@ -18,7 +18,7 @@
 // `FORBIDDEN_SETTING_KEYS`: a provider carried to a new device would enable a
 // schedule against a place that device may not have.
 
-import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 
 import type { BackupCadence } from '@/lib/backup/types';
 
@@ -169,8 +169,16 @@ export async function setBackupCadence(cadence: BackupCadence): Promise<void> {
 }
 
 export async function setBackupProviderId(provider: BackupProviderId): Promise<void> {
+  const moved = mirror.provider !== provider;
   mirror.provider = provider;
   await setSetting(BACKUP_PROVIDER_KEY, provider);
+  if (moved) {
+    // Both stamps are about the old place: kept, they would hold back the first backup to the new one.
+    mirror.lastRunAt = null;
+    mirror.lastFailedAt = null;
+    await deleteSetting(BACKUP_LAST_RUN_KEY);
+    await deleteSetting(BACKUP_LAST_FAILED_KEY);
+  }
   await syncRegistration();
 }
 

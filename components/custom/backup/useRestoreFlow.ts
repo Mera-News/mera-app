@@ -16,6 +16,7 @@ import { AppState } from 'react-native';
 
 import {
   BACKUP_CADENCE_KEY,
+  backupProviderId,
   setBackupCadence,
   setBackupProviderId,
   type BackupProviderId,
@@ -162,6 +163,12 @@ async function turnBackupOn(source: BackupProviderId): Promise<void> {
   await setBackupCadence(before === 'weekly' || before === 'manual' ? before : 'daily');
 }
 
+/** The backup came from a newer app, so what this version does not know was left out. Backing that up on
+ *  a schedule would replace the complete copies: backup stays off, or on by hand where it was already on. */
+async function holdSchedule(): Promise<void> {
+  if (backupProviderId()) await setBackupCadence('manual');
+}
+
 export function useRestoreFlow(opts: {
   reachProvider: (id: BackupProviderId) => Promise<BackupProvider | null>;
   setBusy: (busy: string | null) => void;
@@ -210,7 +217,7 @@ export function useRestoreFlow(opts: {
         logger.captureException(err, { tags: { screen: 'backup', action: 'record-restored' } });
       }
       try {
-        await turnBackupOn(target.source);
+        await (result.fromNewerSchema ? holdSchedule() : turnBackupOn(target.source));
       } catch (err) {
         // The data is back; the Backup screen shows backup off and can turn it on.
         logger.captureException(err, { tags: { screen: 'backup', action: 'turn-on-after-restore' } });

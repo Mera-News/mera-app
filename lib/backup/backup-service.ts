@@ -179,7 +179,7 @@ export async function listBackups(provider: BackupProvider): Promise<readonly st
 
 /**
  * Only this key's own backups: a restore turns backup on with no question, so another phone's
- * copies in the same account must survive it.
+ * copies in the same account must survive it. Phones that share a code share the newest three.
  * shortcut: names without a key tag are never pruned, at most a few old files; drop them if storage matters.
  */
 async function pruneOldBackups(provider: BackupProvider, tag: string): Promise<void> {
