@@ -84,10 +84,12 @@ import {
 } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 import { RESTORE_CAP_MS } from '@/components/custom/auth/useLoggedInGate';
-import { awaitReturningPlan } from '@/components/custom/onboarding/returning-plan';
+import { awaitReturning } from '@/components/custom/onboarding/returning-plan';
 import { __resetAppRestartForTests, autoReloadDisabled, RESTART_MARKER_KEY } from '@/lib/app-restart';
 import * as resumeSpot from '@/lib/navigation/resume-spot';
 import * as sessionResume from '@/lib/session-resume';
+import * as googleDrive from '@/lib/backup/providers/google-drive';
+import { icloudProvider } from '@/lib/backup/providers/icloud';
 import * as otaNotice from '@/lib/ota-notice';
 import logger from '@/lib/logger';
 import { __resetSplashHoldForTests, restoreLookState } from '@/lib/splash-hold';
@@ -95,6 +97,14 @@ import {
     __resetPendingNotificationRouteForTests,
     stashPendingNotificationRoute,
 } from '@/lib/stores/pending-notification-route';
+
+// iCloud faked at the provider: the gate asks it for the newest backup on a fresh install.
+jest.mock('@/lib/backup/providers/icloud', () => ({
+    icloudProvider: { id: 'icloud', isAvailable: jest.fn(), list: jest.fn() },
+    isICloudSupported: () => true,
+}));
+const BACKUP = 'mera-news/mera-backup-2026-12-22T10-00-00-000Z.bin';
+const BACKUP_PARAMS = { backupSource: 'icloud', backupAt: String(Date.parse('2026-12-22T10:00:00.000Z')) };
 
 const ME = FIXTURE_ACCOUNT.userId;
 const FOREIGN = '66e2e0000000000000000002';
@@ -443,12 +453,18 @@ describe('useLoggedInGate: a paying account on a fresh install', () => {
     const WELCOME = (plan: string) => [{ pathname: '/logged-in/welcome-back', params: { plan } }];
     const active = (id: string) => ({ entitlements: { active: { [id]: { identifier: id } } }, allPurchasedProductIdentifiers: [id] });
 
+    let connectDrive: jest.SpyInstance;
     beforeEach(() => {
         useSubscriptionStore.getState().reset();
         resetEntitlementSyncState();
         __resetStoreSyncForTests();
+        jest.mocked(icloudProvider.isAvailable).mockResolvedValue(true);
+        jest.mocked(icloudProvider.list).mockResolvedValue([]);
+        connectDrive = track(jest.spyOn(googleDrive, 'connectGoogleDrive'));
     });
     afterEach(() => {
+        // Google sign-in never opens by itself.
+        expect(connectDrive).not.toHaveBeenCalled();
         resetScenario();
         useSubscriptionStore.getState().reset();
         __resetStoreSyncForTests();
@@ -550,11 +566,105 @@ describe('useLoggedInGate: a paying account on a fresh install', () => {
         await signIn();
         const warm = track(jest.spyOn(onboardingPaywall, 'startEntitlementWarmup'));
 
-        const [a, b] = await Promise.all([awaitReturningPlan(ME), awaitReturningPlan(ME)]);
+        const [a, b] = await Promise.all([awaitReturning(ME), awaitReturning(ME)]);
 
         expect(warm).toHaveBeenCalledTimes(1);
-        expect(a).toBe('professional');
-        expect(b).toBe('professional');
+        expect(a.plan).toBe('professional');
+        expect(b.plan).toBe('professional');
+    });
+
+    const BACKUP_ONLY = [[{ pathname: '/logged-in/welcome-back', params: BACKUP_PARAMS }]];
+    const launch = async () => {
+        await mountGate();
+        await waitFor(() => expect(replaced().length).toBeGreaterThan(0), { timeout: 8000 });
+    };
+
+    it('a backup and no plan opens Welcome back with no plan', async () => {
+        jest.mocked(icloudProvider.list).mockResolvedValue([BACKUP]);
+        await signIn();
+        await launch();
+        await drain();
+        expect(replaced()).toEqual(BACKUP_ONLY);
+    });
+
+    it('a running trial with a backup is the backup-only case', async () => {
+        setScenario({ tier: 'individual', trial: 'running' });
+        jest.mocked(icloudProvider.list).mockResolvedValue([BACKUP]);
+        await signIn();
+        await launch();
+        await drain();
+        expect(replaced()).toEqual(BACKUP_ONLY);
+    });
+
+    it('a backup found first waits for the plan, so the title is right', async () => {
+        let release = (_: unknown) => {};
+        jest.mocked(Purchases.logIn).mockReturnValue(new Promise((r) => { release = r; }) as never);
+        jest.mocked(icloudProvider.list).mockResolvedValue([BACKUP]);
+        await signIn();
+        await mountGate();
+        await new Promise((r) => setTimeout(r, 500));
+        expect(replaced()).toEqual([]);
+        release({ customerInfo: active('professional'), created: false });
+        await waitFor(() => expect(replaced()).toEqual([[{ pathname: '/logged-in/welcome-back', params: { plan: 'professional', ...BACKUP_PARAMS } }]]));
+        await drain();
+    });
+
+    it('a known plan opens at once while the listing hangs', async () => {
+        jest.mocked(Purchases.logIn).mockResolvedValue({ customerInfo: active('professional'), created: false } as never);
+        jest.mocked(icloudProvider.list).mockReturnValue(new Promise(() => {}));
+        await signIn();
+        await mountGate();
+        await waitFor(() => expect(replaced()).toEqual([WELCOME('professional')]), { timeout: 3000 });
+        await drain();
+    });
+
+    it('a listing that never answers and no plan goes to setup at the limit, and a late answer is ignored', async () => {
+        let release = (_: readonly string[]) => {};
+        jest.mocked(icloudProvider.list).mockReturnValue(new Promise((r) => { release = r; }));
+        await signIn();
+        const started = Date.now();
+        await launch();
+        expect(Date.now() - started).toBeGreaterThanOrEqual(4500);
+        release([BACKUP]);
+        await drain();
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+    }, 15000);
+
+    it('iCloud off and no plan goes to setup', async () => {
+        jest.mocked(icloudProvider.isAvailable).mockResolvedValue(false);
+        await signIn();
+        await launch();
+        await drain();
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+        expect(icloudProvider.list).not.toHaveBeenCalled();
+    }, 15000);
+
+    it('a listing that throws goes to setup', async () => {
+        jest.mocked(icloudProvider.list).mockRejectedValue(new Error('boom'));
+        await signIn();
+        await launch();
+        await drain();
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+    });
+
+    it('offline never lists', async () => {
+        jest.mocked(icloudProvider.list).mockResolvedValue([BACKUP]);
+        await signIn();
+        useNetworkStore.setState({ isConnected: false });
+        await launch();
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+        expect(icloudProvider.list).not.toHaveBeenCalled();
+    });
+
+    it('after Set up from scratch the next launch goes to setup, backup or not', async () => {
+        jest.mocked(icloudProvider.list).mockResolvedValue([BACKUP]);
+        await signIn();
+        await setSetting('cached_user_id', ME);
+        await markOnboardingStarted();
+        await launch();
+        await drain();
+        expect(replaced()).toEqual([['/logged-in/onboarding']]);
+        expect(icloudProvider.list).not.toHaveBeenCalled();
     });
 
     it('no answer inside the wait: the wizard, behind the launch logo until then', async () => {

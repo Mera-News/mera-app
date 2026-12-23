@@ -1,6 +1,6 @@
-// Does the account that just signed in already pay for a plan? Asked once, by the
-// launch gate, on a device that has never opened the wizard: a paying reader is
-// offered Welcome back (restore a backup, skip the wizard) instead.
+// What does a returning reader have? Asked once, by the launch gate, on a device
+// that has never opened the wizard: a paid plan or a reachable backup opens
+// Welcome back (restore a backup, skip the wizard) instead.
 //
 // iOS reinstall mints a NEW account, so the plan arrives only through the owed
 // store sync inside `loginRevenueCat` (RevenueCat's tier). Android reinstall
@@ -12,9 +12,12 @@
 // entitlement behind it (`serverPaid`). A running trial or a launch grant reads
 // `individual` with no entitlement, and is not a returning payer.
 //
-// Bounded and fail-open: offline, past the wait, or on any error the answer is
-// null and the reader gets the wizard as before. It never blocks launch.
+// One limit for both questions, and fail-open: a paid plan answers at once; with
+// no plan the backup is waited for; a backup found first waits for the plan, so
+// the title is right. Offline, past the limit or on any error the answer is
+// "none". It never blocks launch.
 
+import { newestReachableBackup, type ReachableBackup } from '@/components/custom/backup/newestReachableBackup';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { startEntitlementWarmup } from '@/lib/subscription/onboarding-paywall';
@@ -32,12 +35,14 @@ export function paidPlanOf(s: { tier: string | null; serverTier: string | null; 
   return null;
 }
 
+export type Returning = { plan: ReturningPlan | null; backup: ReachableBackup | null };
+
 // The gate's effect re-runs when the session atom settles mid-wait: the re-run shares this
 // wait (and its deadline) instead of a second warmup and RevenueCat login. Cleared on settle.
-let inFlight: { userId: string; answer: Promise<ReturningPlan | null> } | null = null;
+let inFlight: { userId: string; answer: Promise<Returning> } | null = null;
 
-/** Fires the entitlement warmup and waits (bounded) for a paid plan. Never rejects. */
-export function awaitReturningPlan(userId: string, waitMs = RETURNING_PLAN_WAIT_MS): Promise<ReturningPlan | null> {
+/** Fires the entitlement warmup and waits (bounded) for a paid plan and a backup. Never rejects. */
+export function awaitReturning(userId: string, waitMs = RETURNING_PLAN_WAIT_MS): Promise<Returning> {
   if (inFlight?.userId === userId) return inFlight.answer;
   const answer = detect(userId, waitMs);
   const entry = { userId, answer };
@@ -48,34 +53,45 @@ export function awaitReturningPlan(userId: string, waitMs = RETURNING_PLAN_WAIT_
   return answer;
 }
 
-function detect(userId: string, waitMs: number): Promise<ReturningPlan | null> {
+function detect(userId: string, waitMs: number): Promise<Returning> {
   let warmup: Promise<void>;
   try {
     warmup = startEntitlementWarmup(userId);
   } catch {
-    return Promise.resolve(null);
+    warmup = Promise.resolve();
   }
-  if (!useNetworkStore.getState().isConnected) return Promise.resolve(null);
+  // Offline a restore cannot run either.
+  if (!useNetworkStore.getState().isConnected) return Promise.resolve({ plan: null, backup: null });
 
-  return new Promise<ReturningPlan | null>((resolve) => {
+  return new Promise<Returning>((resolve) => {
+    let planSettled = false;
+    /** undefined until the listing answers. */
+    let backup: ReachableBackup | null | undefined;
+    let done = false;
     let unsubscribe = () => {};
-    const timer = setTimeout(() => finish(null), waitMs);
-    function finish(plan: ReturningPlan | null) {
+    const now = () => paidPlanOf(useSubscriptionStore.getState());
+    const timer = setTimeout(finish, waitMs);
+    function finish() {
+      if (done) return;
+      done = true;
       clearTimeout(timer);
       unsubscribe();
-      resolve(plan);
+      resolve({ plan: now(), backup: backup ?? null });
     }
-    const now = () => paidPlanOf(useSubscriptionStore.getState());
-    // The first paid answer wins at once; otherwise the answer once both calls settle.
-    unsubscribe = useSubscriptionStore.subscribe(() => {
-      const plan = now();
-      if (plan) finish(plan);
+    // A paid plan wins at once; without one both answers are waited for.
+    function check() {
+      if (now() || (planSettled && backup !== undefined)) finish();
+    }
+    unsubscribe = useSubscriptionStore.subscribe(check);
+    const planDone = () => {
+      planSettled = true;
+      check();
+    };
+    warmup.then(planDone, planDone);
+    void newestReachableBackup(() => done).then((found) => {
+      backup = found;
+      check();
     });
-    const plan = now();
-    if (plan) return finish(plan);
-    warmup.then(
-      () => finish(now()),
-      () => finish(null),
-    );
+    check();
   });
 }

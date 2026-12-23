@@ -1,7 +1,8 @@
-// Welcome back (owner): a reader whose account pays for a plan, on a device that
-// never opened the wizard (a reinstall, a new phone), is offered their backup
-// instead of the wizard. One statement, two buttons, the same flow on iOS and
-// Android. The launch gate is the only way in (`awaitReturningPlan`).
+// Welcome back (owner): a reader whose account pays for a plan, or whose backup
+// this phone can see, on a device that never opened the wizard (a reinstall, a
+// new phone), is offered that backup instead of the wizard. The mark, one
+// statement, the facts the app has, two buttons; the same flow on iOS and
+// Android. The launch gate is the only way in (`awaitReturning`).
 //
 // Restore is the Backup screen's own path (`useRestoreFlow`); here a key that
 // survived in the keychain is tried before the code is asked for, there is no
@@ -14,16 +15,20 @@
 
 import { router } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Pressable } from '@/components/ui/pressable';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
+import { newestReachableBackup, type ReachableBackup } from '@/components/custom/backup/newestReachableBackup';
 import { cloudProviderFor, icloudAvailable, useReachProvider, useRestoreFlow } from '@/components/custom/backup/useRestoreFlow';
 import { markOnboardingDone } from '@/components/custom/onboarding/onboarding-done';
 import type { ReturningPlan } from '@/components/custom/onboarding/returning-plan';
+import WelcomeBackCards from '@/components/custom/onboarding/WelcomeBackCards';
+import MeraLogo from '@/components/custom/MeraLogo';
 import { useRestartHold } from '@/lib/app-restart';
 import type { BackupProviderId } from '@/lib/backup/backup-settings';
 import { isGoogleDriveConfigured } from '@/lib/backup/providers/google-drive';
@@ -32,7 +37,7 @@ import logger from '@/lib/logger';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
-export default function WelcomeBackScreen({ plan }: { plan: ReturningPlan }) {
+export default function WelcomeBackScreen({ plan, backup = null }: { plan: ReturningPlan | null; backup?: ReachableBackup | null }) {
   const { t } = useTranslation();
   const colors = useColors();
   const themeMode = useThemeMode();
@@ -42,6 +47,9 @@ export default function WelcomeBackScreen({ plan }: { plan: ReturningPlan }) {
   const [icloudReady, setIcloudReady] = useState(false);
   const [driveReady, setDriveReady] = useState(false);
   const [checked, setChecked] = useState(false);
+  const [late, setLate] = useState<ReachableBackup | null>(null);
+  const known = backup ?? late;
+  const hasBackup = backup !== null;
 
   useRestartHold(true, 'welcome-back', 'auto');
 
@@ -61,6 +69,18 @@ export default function WelcomeBackScreen({ plan }: { plan: ReturningPlan }) {
       cancelled = true;
     };
   }, []);
+
+  // Not found in time by the gate (or not asked): look once, and add its card.
+  useEffect(() => {
+    if (hasBackup) return;
+    let cancelled = false;
+    void newestReachableBackup(() => cancelled).then((found) => {
+      if (!cancelled) setLate(found);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [hasBackup]);
 
   const fail = useCallback((err: unknown, where: string) => {
     logger.captureException(err, { tags: { screen: 'welcome-back', action: where } });
@@ -97,6 +117,11 @@ export default function WelcomeBackScreen({ plan }: { plan: ReturningPlan }) {
   };
 
   const onRestore = async () => {
+    // A backup already seen says where it is: no "where" question.
+    if (known) {
+      void lookForBackup(known.source);
+      return;
+    }
     if (choices.length === 0) {
       toastManager.showInfo(t('backup.restoreEmpty'));
       return;
@@ -145,66 +170,90 @@ export default function WelcomeBackScreen({ plan }: { plan: ReturningPlan }) {
   const providerName = (id: BackupProviderId) => (id === 'icloud' ? t('backup.icloud') : t('backup.drive'));
   const restoring = rstep === 'restoring';
 
+  // The brand stays on one line.
+  const title = (
+    plan
+      ? t('welcomeBack.title', { plan: t(plan === 'professional' ? 'subscription.planProfessional' : 'subscription.planIndividual') })
+      : t('welcomeBack.titleNoPlan')
+  ).replace('Mera News', 'Mera\u00A0News');
+
   return (
-    <View testID="welcome-back-screen" style={[styles.root, { backgroundColor: colors.base, paddingTop: insets.top + 48, paddingBottom: insets.bottom + 24 }]}>
-      <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
-        {t('welcomeBack.title', { plan: t(plan === 'professional' ? 'subscription.planProfessional' : 'subscription.planIndividual') })}
-      </Text>
+    <View testID="welcome-back-screen" style={[styles.root, { backgroundColor: colors.base, paddingTop: insets.top, paddingBottom: insets.bottom + 24 }]}>
+      {/* With a plan the block hangs from the top, so a card found late is added below and nothing moves. */}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={[styles.content, plan ? styles.fromTop : styles.centred]}
+      >
+        <View style={styles.logo}>
+          <MeraLogo size={96} />
+        </View>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
+          {title}
+        </Text>
+        {rstep === 'idle' ? <WelcomeBackCards plan={plan} backupAt={known?.at ?? null} /> : null}
+      </ScrollView>
 
-      <View style={styles.controls}>
-        {rstep === 'where'
-          ? choices.map((id) =>
-              button(
-                usable(id) ? providerName(id) : `${providerName(id)}, ${t('backup.icloudUnavailable')}`,
-                () => void onPick(id),
-                id === 'icloud' ? 'welcome-back-pick-icloud' : 'welcome-back-pick-drive',
-                'secondary',
-                busy !== null,
-                busy === 'list',
-              ),
-            )
-          : null}
+      <KeyboardStickyView offset={{ closed: 0, opened: insets.bottom + 8 }}>
+        <View style={[styles.controls, { backgroundColor: colors.base }]}>
+          {rstep === 'where'
+            ? choices.map((id) =>
+                button(
+                  usable(id) ? providerName(id) : `${providerName(id)}, ${t('backup.icloudUnavailable')}`,
+                  () => void onPick(id),
+                  id === 'icloud' ? 'welcome-back-pick-icloud' : 'welcome-back-pick-drive',
+                  'secondary',
+                  busy !== null,
+                  busy === 'list',
+                ),
+              )
+            : null}
 
-        {rstep === 'code' ? (
-          <>
-            <TextInput
-              testID="welcome-back-code-input"
-              value={typedCode}
-              onChangeText={setTypedCode}
-              placeholder={t('backup.adoptPlaceholder')}
-              placeholderTextColor={colors.ink3}
-              autoCapitalize="characters"
-              autoCorrect={false}
-              keyboardAppearance={themeMode}
-              accessibilityLabel={t('backup.adoptTitle')}
-              style={[styles.input, { color: colors.ink, backgroundColor: colors.surfaceRaised, borderColor: colors.line }]}
-            />
-            {button(t('welcomeBack.restore'), () => void restore(), 'welcome-back-code-run', 'primary', typedCode.trim().length === 0 || busy !== null, busy === 'adopt')}
-          </>
-        ) : null}
+          {rstep === 'code' ? (
+            <>
+              <TextInput
+                testID="welcome-back-code-input"
+                value={typedCode}
+                onChangeText={setTypedCode}
+                placeholder={t('backup.adoptPlaceholder')}
+                placeholderTextColor={colors.ink3}
+                autoCapitalize="characters"
+                autoCorrect={false}
+                keyboardAppearance={themeMode}
+                accessibilityLabel={t('backup.adoptTitle')}
+                style={[styles.input, { color: colors.ink, backgroundColor: colors.surfaceRaised, borderColor: colors.line }]}
+              />
+              {button(t('welcomeBack.restore'), () => void restore(), 'welcome-back-code-run', 'primary', typedCode.trim().length === 0 || busy !== null, busy === 'adopt')}
+            </>
+          ) : null}
 
-        {restoring ? (
-          <View testID="welcome-back-restoring" style={styles.restoring} accessibilityLiveRegion="polite">
-            <Spinner size="small" />
-            <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 20 }}>{t('backup.restoredDescription', { count: restored })}</Text>
-          </View>
-        ) : null}
+          {restoring ? (
+            <View testID="welcome-back-restoring" style={styles.restoring} accessibilityLiveRegion="polite">
+              <Spinner size="small" />
+              <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 20 }}>{t('backup.restoredDescription', { count: restored })}</Text>
+            </View>
+          ) : null}
 
-        {rstep === 'idle'
-          ? button(t('welcomeBack.restore'), () => void onRestore(), 'welcome-back-restore', 'primary', !checked || busy !== null, !checked || busy === 'list')
-          : null}
-        {restoring
-          ? null
-          : button(t('welcomeBack.fresh'), () => router.replace('/logged-in/onboarding'), 'welcome-back-fresh', 'secondary', busy !== null)}
-      </View>
+          {rstep === 'idle'
+            ? button(t('welcomeBack.restore'), () => void onRestore(), 'welcome-back-restore', 'primary', !checked || busy !== null, !checked || busy === 'list')
+            : null}
+          {restoring
+            ? null
+            : button(t('welcomeBack.fresh'), () => router.replace('/logged-in/onboarding'), 'welcome-back-fresh', 'secondary', busy !== null)}
+        </View>
+      </KeyboardStickyView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: 24, justifyContent: 'space-between' },
-  title: { fontSize: 28, lineHeight: 40, fontWeight: '700' },
-  controls: { gap: 12 },
+  root: { flex: 1, paddingHorizontal: 24 },
+  scroll: { flex: 1 },
+  content: { flexGrow: 1 },
+  fromTop: { paddingTop: 24 },
+  centred: { justifyContent: 'center' },
+  logo: { alignItems: 'center' },
+  title: { marginTop: 20, marginBottom: 24, textAlign: 'center', fontSize: 28, lineHeight: 40, fontWeight: '700' },
+  controls: { gap: 12, paddingTop: 24 },
   button: { minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
   input: { minHeight: 48, borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, fontFamily: 'monospace', fontSize: 15 },
   restoring: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },

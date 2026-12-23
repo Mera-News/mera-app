@@ -1,11 +1,12 @@
 /**
  * Welcome back and the Backup screen share ONE restore path (useRestoreFlow). Real key store (the
  * Map-backed keychain), real settings in the in-memory DB; faked at the edges: the cloud provider
- * modules, the backup engine (download and import), the restart, the router.
+ * modules, the backup engine (download and import), the store, the restart, the router.
  */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
+import WelcomeBackRoute from '@/app/logged-in/welcome-back';
 import BackupSection from '@/components/custom/backup/BackupSection';
 import WelcomeBackScreen from '@/components/custom/onboarding/WelcomeBackScreen';
 import * as appRestart from '@/lib/app-restart';
@@ -25,10 +26,13 @@ import { icloudProvider } from '@/lib/backup/providers/icloud';
 import { assertPersonaOwner, persistUserPersona } from '@/lib/database/services/user-persona-service';
 import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { showDialog } from '@/lib/dialog';
+import * as revenueCat from '@/lib/revenuecat';
+import { __setReadingPlansForTests } from '@/lib/subscription/reading-plans';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, setAppState } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 
+jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
     const { View } = jest.requireActual('react-native');
     return {
@@ -88,6 +92,7 @@ beforeEach(async () => {
     restoreRun.mockResolvedValue({ rowsRestored: 12 } as never);
     await clearBackupKey();
     resetBackupSettingsMirror();
+    __setReadingPlansForTests(null);
     for (const key of ['backup_cadence', 'backup_provider', 'backup_last_run_at']) await deleteSetting(key);
 });
 afterEach(() => {
@@ -189,7 +194,8 @@ describe('Welcome back', () => {
         await waitFor(() => expect(screen.getByTestId('welcome-back-restore').props.accessibilityState?.disabled).toBe(false), {
             timeout: 4000,
         });
-        expect(icloudProvider.isAvailable).toHaveBeenCalledTimes(2);
+        // The mount check, its retry, and the screen's own backup lookup.
+        expect(icloudProvider.isAvailable).toHaveBeenCalledTimes(3);
     });
 
     it('a restored persona from the old account is re-owned before the restart, so the gate finds nothing foreign', async () => {
@@ -297,6 +303,100 @@ describe('Welcome back', () => {
         await renderWelcome();
         expect(appRestart.activeHolds('ota')).toContain('welcome-back');
         expect(appRestart.activeHolds('restore')).not.toContain('welcome-back');
+    });
+});
+
+const AT = Date.parse('2026-12-22T10:00:00.000Z');
+const FOUND = { source: 'icloud' as const, at: AT };
+const SIZES = { starter: 10, individual: 30, professional: 90 };
+/** The store's active entitlement, or nothing. */
+const storeSays = (id: string | null, over: object = {}) =>
+    spies.push(
+        jest.spyOn(revenueCat, 'getCustomerInfoSafe').mockResolvedValue(
+            (id ? { entitlements: { active: { [id]: { identifier: id, expirationDate: '2027-01-14T12:00:00Z', willRenew: true, ...over } } } } : null) as never,
+        ),
+    );
+const card = (name: string) => screen.queryByTestId(`welcome-back-card-${name}`);
+
+describe('Welcome back cards', () => {
+    it('plan and backup: reading, renewal date and backup date', async () => {
+        __setReadingPlansForTests(SIZES);
+        storeSays('professional');
+        await render(<WelcomeBackScreen plan="professional" backup={FOUND} />);
+        expect(screen.getByText('Welcome back to Mera News Professional')).toBeTruthy();
+        expect(await screen.findByText('January 14, 2027')).toBeTruthy();
+        expect(screen.getByText('Renews on')).toBeTruthy();
+        expect(screen.getByText('Reading each day')).toBeTruthy();
+        expect(screen.getByText('Mera News Individual')).toBeTruthy();
+        expect(screen.getByText('Mera News Professional')).toBeTruthy();
+        expect(screen.getByText('Backup')).toBeTruthy();
+        expect(screen.getByText('December 22, 2026')).toBeTruthy();
+    });
+
+    it('a plan that will not renew expires; Individual is compared with Free', async () => {
+        __setReadingPlansForTests(SIZES);
+        storeSays('individual', { willRenew: false });
+        await render(<WelcomeBackScreen plan="individual" />);
+        expect(await screen.findByText('Expires on')).toBeTruthy();
+        expect(screen.getByText('Free')).toBeTruthy();
+        expect(screen.getByText('Mera News Individual')).toBeTruthy();
+    });
+
+    it('no date and no reading sizes leave their cards out', async () => {
+        storeSays(null);
+        jest.mocked(listBackups).mockResolvedValue([]);
+        await renderWelcome();
+        expect(card('reading')).toBeNull();
+        expect(card('renewal')).toBeNull();
+        expect(card('backup')).toBeNull();
+    });
+
+    it('backup only: no plan name anywhere, the backup card alone', async () => {
+        __setReadingPlansForTests(SIZES);
+        storeSays('individual');
+        await render(<WelcomeBackScreen plan={null} backup={FOUND} />);
+        expect(screen.getByText('Welcome back to Mera News')).toBeTruthy();
+        expect(card('backup')).toBeTruthy();
+        expect(card('reading')).toBeNull();
+        expect(card('renewal')).toBeNull();
+        expect(screen.queryByText(/Individual|Professional|Free/)).toBeNull();
+    });
+
+    it('the route does not turn a missing plan into Individual', async () => {
+        jest.mocked(useLocalSearchParams).mockReturnValue({ backupSource: 'icloud', backupAt: String(AT) });
+        await render(<WelcomeBackRoute />);
+        expect(screen.getByText('Welcome back to Mera News')).toBeTruthy();
+        expect(screen.getByText('December 22, 2026')).toBeTruthy();
+        jest.mocked(useLocalSearchParams).mockReturnValue({});
+    });
+
+    it('a found backup skips the place question', async () => {
+        mockDriveConfigured = true;
+        await ensureBackupKey();
+        await render(<WelcomeBackScreen plan={null} backup={FOUND} />);
+        await waitFor(() => expect(screen.getByTestId('welcome-back-restore').props.accessibilityState?.disabled).toBe(false));
+        await press('welcome-back-restore');
+        expect(screen.queryByTestId('welcome-back-pick-icloud')).toBeNull();
+        await waitFor(() => expect(restoreRun).toHaveBeenCalledWith(icloudProvider, BACKUP, expect.any(Function)));
+    });
+
+    it('a backup found after the screen opened adds its card', async () => {
+        let release = (_: readonly string[]) => {};
+        jest.mocked(listBackups).mockReturnValue(new Promise((r) => { release = r; }));
+        await renderWelcome();
+        expect(card('backup')).toBeNull();
+        await act(async () => release([BACKUP]));
+        expect(await screen.findByText('December 1, 2026')).toBeTruthy();
+    });
+
+    it('the cards give way while the code is typed; logo and title stay', async () => {
+        await outsideCode();
+        await render(<WelcomeBackScreen plan={null} backup={FOUND} />);
+        await waitFor(() => expect(screen.getByTestId('welcome-back-restore').props.accessibilityState?.disabled).toBe(false));
+        await press('welcome-back-restore');
+        expect(await screen.findByTestId('welcome-back-code-input')).toBeTruthy();
+        expect(card('backup')).toBeNull();
+        expect(screen.getByText('Welcome back to Mera News')).toBeTruthy();
     });
 });
 

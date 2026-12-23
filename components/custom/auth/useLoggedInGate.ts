@@ -2,7 +2,7 @@ import { authClient } from "@/lib/auth-client";
 import logger from "@/lib/logger";
 import { clearPreviousUserData } from "@/lib/security/identity-gate";
 import { isOnboardingDone, onboardingNeverOpened } from "@/components/custom/onboarding/onboarding-done";
-import { awaitReturningPlan } from "@/components/custom/onboarding/returning-plan";
+import { awaitReturning } from "@/components/custom/onboarding/returning-plan";
 import { recheckSession } from "@/lib/auth-failure-breaker";
 import { readSupportIdFromUser } from "@/lib/support-id";
 import { getSetting, setSetting } from "@/lib/database/services/setting-service";
@@ -472,8 +472,8 @@ export function useLoggedInGate() {
                 //
                 // A device that never opened the wizard (a reinstall, a new
                 // phone) waits up to RETURNING_PLAN_WAIT_MS behind the launch
-                // logo for the same calls: an account that pays for a plan is
-                // offered Welcome back (restore a backup, skip the wizard). The
+                // logo for the same calls and for a backup listing: a paid plan
+                // or a backup opens Welcome back (restore, skip the wizard). The
                 // wait fails to the wizard offline, on timeout and on any error.
                 let neverOpened = false;
                 try {
@@ -488,10 +488,17 @@ export function useLoggedInGate() {
                     checkAccountAfterRoute();
                     return;
                 }
-                const plan = await awaitReturningPlan(userId);
+                const { plan, backup } = await awaitReturning(userId);
                 if (cancelled) return;
-                if (plan) router.replace({ pathname: '/logged-in/welcome-back', params: { plan } });
-                else router.replace('/logged-in/onboarding');
+                if (plan || backup) {
+                    router.replace({
+                        pathname: '/logged-in/welcome-back',
+                        params: {
+                            ...(plan && { plan }),
+                            ...(backup && { backupSource: backup.source, backupAt: String(backup.at) }),
+                        },
+                    });
+                } else router.replace('/logged-in/onboarding');
                 checkAccountAfterRoute();
                 return;
             } catch (error) {
