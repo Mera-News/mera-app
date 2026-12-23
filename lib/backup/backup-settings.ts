@@ -13,10 +13,10 @@
 // the same from the outside and only one of them keeps the scheduler's job
 // history honest.
 //
-// Every key here is device state and is in `FORBIDDEN_SETTING_KEYS`. Carrying
-// "backup is on, daily, to iCloud" to a new device would enable a schedule
-// against a provider that device may not have and a key it definitely does not
-// have.
+// Only the cadence travels in a backup, so a restore can turn backup back on as
+// it was (`useRestoreFlow`). Every other key here is device state and is in
+// `FORBIDDEN_SETTING_KEYS`: a provider carried to a new device would enable a
+// schedule against a place that device may not have.
 
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 

@@ -10,11 +10,12 @@ import BackupSection from '@/components/custom/backup/BackupSection';
 import WelcomeBackScreen from '@/components/custom/onboarding/WelcomeBackScreen';
 import * as appRestart from '@/lib/app-restart';
 import { listBackups, runRestore } from '@/lib/backup/backup-service';
-import { clearBackupKey, ensureBackupKey, getRecoveryCode } from '@/lib/backup/key-store';
+import { backupProviderId, resetBackupSettingsMirror, scheduledBackupIsDue } from '@/lib/backup/backup-settings';
+import { clearBackupKey, ensureBackupKey, getRecoveryCode, isBackupConfigured } from '@/lib/backup/key-store';
 import { connectGoogleDrive, googleDriveProvider } from '@/lib/backup/providers/google-drive';
 import { icloudProvider } from '@/lib/backup/providers/icloud';
 import { assertPersonaOwner, persistUserPersona } from '@/lib/database/services/user-persona-service';
-import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { showDialog } from '@/lib/dialog';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, setAppState } from '@/test/helpers';
@@ -78,6 +79,8 @@ beforeEach(async () => {
     restoreRun.mockReset();
     restoreRun.mockResolvedValue({ rowsRestored: 12 } as never);
     await clearBackupKey();
+    resetBackupSettingsMirror();
+    for (const key of ['backup_cadence', 'backup_provider']) await deleteSetting(key);
 });
 afterEach(() => {
     while (spies.length) spies.pop()?.mockRestore();
@@ -286,6 +289,64 @@ describe('Welcome back', () => {
         await renderWelcome();
         expect(appRestart.activeHolds('ota')).toContain('welcome-back');
         expect(appRestart.activeHolds('restore')).not.toContain('welcome-back');
+    });
+});
+
+describe('a finished restore leaves backup on', () => {
+    /** What the relaunch reads: the rows on disk when the restart is asked for. */
+    const restoreAndRead = async () => {
+        let atRestart: (string | null)[] = [];
+        jest.mocked(appRestart.requestRestart).mockImplementation(async (reason) => {
+            atRestart = [await getSetting('backup_provider'), await getSetting('backup_cadence')];
+            restartCalls.push({ reason, doneAtRestart: null });
+        });
+        await renderWelcome();
+        await press('welcome-back-restore');
+        await waitFor(() => expect(restartCalls).toHaveLength(1));
+        return atRestart;
+    };
+
+    it('in the place it came from, every day when the backup does not say how often, due at once', async () => {
+        await ensureBackupKey();
+        expect(await isBackupConfigured()).toBe(false);
+
+        expect(await restoreAndRead()).toEqual(['icloud', 'daily']);
+        expect(await isBackupConfigured()).toBe(true);
+        expect(scheduledBackupIsDue(Date.now())).toBe(true);
+    });
+
+    it.each(['weekly', 'manual'])('keeps the schedule the backup carried: %s', async (cadence) => {
+        restoreRun.mockImplementation(async () => {
+            await setSetting('backup_cadence', cadence);
+            return { rowsRestored: 12 } as never;
+        });
+        await ensureBackupKey();
+        expect(await restoreAndRead()).toEqual(['icloud', cadence]);
+        expect(await isBackupConfigured()).toBe(true);
+    });
+
+    it('a restore that fails turns nothing on', async () => {
+        restoreRun.mockRejectedValue(new Error('offline'));
+        await ensureBackupKey();
+        await renderWelcome();
+        await press('welcome-back-restore');
+        await waitFor(() => expect(toastManager.showError).toHaveBeenCalled());
+        expect(backupProviderId()).toBeNull();
+        expect(await isBackupConfigured()).toBe(false);
+    });
+
+    it('with no restart, the Backup screen shows backup on', async () => {
+        canRestart = false;
+        const code = await outsideCode();
+        await render(<BackupSection />);
+        await press((await screen.findByTestId('restore-start')).props.testID);
+        await press('restore-pick-icloud');
+        await press('restore-where-continue');
+        await act(async () => {
+            fireEvent.changeText(await screen.findByTestId('restore-code-input'), code);
+        });
+        await press('restore-run');
+        expect(await screen.findByText('Backing up to iCloud')).toBeTruthy();
     });
 });
 

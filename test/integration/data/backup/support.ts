@@ -251,13 +251,13 @@ export const CARRIED_SETTINGS: Record<string, string> = {
   'headline_depth:DE': '3',
   nav_order_world: '["country:DE","country:FR"]',
   feed_view: 'stories',
+  backup_cadence: 'weekly',
 };
 export const DEVICE_SETTINGS: Record<string, string> = {
   cached_user_id: 'user-on-this-device',
   needs_reauth: '1',
   onboarding_done: '1',
   mera_button_corner: 'bottom-left',
-  backup_cadence: 'daily',
   backup_provider: 'icloud',
   last_known_subscription_tier: 'starter',
 };

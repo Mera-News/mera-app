@@ -178,7 +178,7 @@ export function useBackupSection({ autoOpenRecover }: { autoOpenRecover: boolean
     restored,
     lookForBackup,
     restore,
-  } = useRestoreFlow({ reachProvider, setBusy, fail });
+  } = useRestoreFlow({ reachProvider, setBusy, fail, onRestored: refresh });
 
   // ── backup actions ────────────────────────────────────────────────────────
   // No key yet: the place is picked and looked in first (confirmProvider).

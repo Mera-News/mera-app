@@ -28,7 +28,7 @@ import {
   setBackupCadence,
   setBackupProviderId,
 } from '@/lib/backup/backup-settings';
-import { FORBIDDEN_SETTING_KEYS } from '@/lib/backup/allowlist';
+import { FORBIDDEN_SETTING_KEYS, isBackedUpSettingKey } from '@/lib/backup/allowlist';
 import { clearBackupKey, ensureBackupKey, isBackupConfigured, markRecoveryCodeConfirmed } from '@/lib/backup/key-store';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { useStrictClock } from '@/test/helpers';
@@ -138,9 +138,9 @@ describe('the setters persist', () => {
     expect(backupProviderId()).toBe('icloud');
   });
 
-  it('keeps every backup preference and stamp off the backup (device schedule state)', () => {
+  it('a backup carries how often, and never the place or a stamp (device state)', () => {
+    expect(isBackedUpSettingKey(BACKUP_CADENCE_KEY)).toBe(true);
     for (const key of [
-      BACKUP_CADENCE_KEY,
       BACKUP_PROVIDER_KEY,
       BACKUP_WIFI_ONLY_KEY,
       BACKUP_LAST_RUN_KEY,

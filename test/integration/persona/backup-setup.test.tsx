@@ -156,7 +156,7 @@ describe('Backup setup: B2, existing backups come first', () => {
         expect(await getRecoveryCode()).not.toBeNull();
     });
 
-    it('Restore it opens the restore at the code step, restores the newest, and leaves backup off', async () => {
+    it('Restore it opens the restore at the code step, restores the newest, and leaves backup on there', async () => {
         jest.mocked(listBackups).mockResolvedValue([BACKUP]);
         await ensureBackupKey();
         const code = (await getRecoveryCode()) as string;
@@ -172,8 +172,8 @@ describe('Backup setup: B2, existing backups come first', () => {
         await press('restore-run');
 
         await waitFor(() => expect(runRestore).toHaveBeenCalledWith(icloudProvider, BACKUP, expect.any(Function)));
-        expect(backupProviderId()).toBeNull();
-        expect(screen.queryByTestId('backup-steps')).toBeNull();
+        await waitFor(() => expect(backupProviderId()).toBe('icloud'));
+        expect(await getRecoveryCode()).toBe(code);
     });
 
     it('restore stays reachable while backup is off', async () => {

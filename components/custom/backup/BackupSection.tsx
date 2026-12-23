@@ -30,8 +30,8 @@
 // setup, whose found step leads into it): where the backup is (Mera
 // lists it there first), then the recovery code (adopted as this phone's
 // key; the importer refuses a wrong key before touching any data), then a
-// confirm (a restore REPLACES), then progress. It never turns backup on for
-// this phone (owner, FinalBackup #12). After it the app restarts so every
+// confirm (a restore REPLACES), then progress. It leaves backup on for this
+// phone, as it was (owner). After it the app restarts so every
 // store re-hydrates; the toast before the restart may not survive it.
 //
 // `useTranslation()`'s `t` is read through a ref in callbacks: an unstable

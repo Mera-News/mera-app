@@ -84,7 +84,9 @@ function remoteBlob(path: string): MemoryFile {
   return blob;
 }
 
-const oldName = (day: number) => `${REMOTE_DIRECTORY}/${remoteFilenameFor(Date.UTC(2020, 0, day))}`;
+/** An older backup; with this phone's own key tag when one is given. */
+const oldName = (day: number, tag?: string) => `${REMOTE_DIRECTORY}/${remoteFilenameFor(Date.UTC(2020, 0, day), tag)}`;
+const ownTag = async () => backupKeyTag((await getBackupKey())!);
 
 describe('the ordering gate', () => {
   it('refuses to upload before the recovery code has been acknowledged', async () => {
@@ -380,21 +382,32 @@ describe('remote naming and retention', () => {
     expect(listed[2]).toContain('2026-08-01');
   });
 
-  it('prunes down to the keep count after a successful upload, oldest first', async () => {
+  it('prunes this key\'s backups down to the keep count after a successful upload, oldest first', async () => {
     await setUpBackup();
-    for (let day = 1; day <= BACKUP_KEEP_COUNT + 1; day += 1) putRemote(oldName(day), new Uint8Array(1));
+    const tag = await ownTag();
+    for (let day = 1; day <= BACKUP_KEEP_COUNT + 1; day += 1) putRemote(oldName(day, tag), new Uint8Array(1));
 
     const { remotePath } = await runBackup(icloudProvider);
 
     expect(BACKUP_KEEP_COUNT).toBe(3);
     // five blobs held, two removed: the two oldest
-    expect(remoteNames()).toEqual([oldName(3), oldName(4), remotePath].sort());
-    expect(callsTo('unlink').map((c) => c.args[0])).toEqual([oldName(2), oldName(1)]);
+    expect(remoteNames()).toEqual([oldName(3, tag), oldName(4, tag), remotePath].sort());
+    expect(callsTo('unlink').map((c) => c.args[0])).toEqual([oldName(2, tag), oldName(1, tag)]);
+  });
+
+  it('never prunes a backup another key wrote, or one whose key is unknown', async () => {
+    await setUpBackup();
+    const others = [1, 2, 3, 4].map((day) => oldName(day, 'f'.repeat(16)));
+    for (const path of [...others, oldName(5)]) putRemote(path, new Uint8Array(1));
+
+    const { remotePath } = await runBackup(icloudProvider);
+
+    expect(remoteNames()).toEqual([...others, oldName(5), remotePath].sort());
   });
 
   it('does not prune when the upload failed, so the last good backups survive', async () => {
     await setUpBackup();
-    for (let day = 1; day <= BACKUP_KEEP_COUNT + 1; day += 1) putRemote(oldName(day), new Uint8Array(1));
+    for (let day = 1; day <= BACKUP_KEEP_COUNT + 1; day += 1) putRemote(oldName(day, await ownTag()), new Uint8Array(1));
     shared.failOn = { method: 'uploadFile', code: 'ERR_QUOTA' };
 
     await expect(runBackup(icloudProvider)).rejects.toBeDefined();

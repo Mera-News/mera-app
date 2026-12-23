@@ -1,7 +1,7 @@
 // The ONE restore path, shared by the Backup screen (`useBackupSection`) and the
 // Welcome back screen: where the backup is, the newest one there, the recovery
-// code, then the restore and the restart. Restore never calls
-// `setBackupProviderId`, so backup for this phone stays off afterwards.
+// code, then the restore and the restart. A finished restore leaves backup ON, in
+// the place it came from and as often as before (owner): nobody goes back to turn it on.
 //
 // Welcome back adds three things through options, nothing else differs:
 // `trustStoredKey` (a key that survived the reinstall in the keychain is tried
@@ -14,9 +14,14 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
-import type { BackupProviderId } from '@/lib/backup/backup-settings';
+import {
+  BACKUP_CADENCE_KEY,
+  setBackupCadence,
+  setBackupProviderId,
+  type BackupProviderId,
+} from '@/lib/backup/backup-settings';
 import { listBackups, runRestore, verifyProviderAccess } from '@/lib/backup/backup-service';
-import { adoptRecoveryCode, getBackupKey } from '@/lib/backup/key-store';
+import { adoptRecoveryCode, getBackupKey, markRecoveryCodeConfirmed } from '@/lib/backup/key-store';
 import { connectGoogleDrive, googleDriveProvider, type DriveConnectResult } from '@/lib/backup/providers/google-drive';
 import { icloudProvider, isICloudSupported } from '@/lib/backup/providers/icloud';
 import { backupKeyTag } from '@/lib/backup/crypto';
@@ -147,6 +152,16 @@ export async function wasRestoredWith(path: string, heldTag: string): Promise<bo
   return (await getSetting(RESTORED_BACKUP_KEY)) === `${heldTag}:${fileName(path)}`;
 }
 
+/** Backup on, with the key that just opened this backup. The schedule comes from the backup itself;
+ *  one written before backups carried it, or a phone where backup was off, gets every day. */
+async function turnBackupOn(source: BackupProviderId): Promise<void> {
+  const before = await getSetting(BACKUP_CADENCE_KEY);
+  // Only an acknowledged code ever uploads, so the key that opened this one has been written down.
+  await markRecoveryCodeConfirmed();
+  await setBackupProviderId(source);
+  await setBackupCadence(before === 'weekly' || before === 'manual' ? before : 'daily');
+}
+
 export function useRestoreFlow(opts: {
   reachProvider: (id: BackupProviderId) => Promise<BackupProvider | null>;
   setBusy: (busy: string | null) => void;
@@ -154,6 +169,8 @@ export function useRestoreFlow(opts: {
   trustStoredKey?: boolean;
   confirm?: boolean;
   beforeRestart?: () => Promise<void>;
+  /** The data is back and backup is on, for a screen that shows it when no restart follows. */
+  onRestored?: () => void;
   /** No reload now (an inert build, or refused at that moment); default: a toast saying to reopen the app. */
   onNoRestart?: () => void;
 }) {
@@ -193,6 +210,12 @@ export function useRestoreFlow(opts: {
         logger.captureException(err, { tags: { screen: 'backup', action: 'record-restored' } });
       }
       try {
+        await turnBackupOn(target.source);
+      } catch (err) {
+        // The data is back; the Backup screen shows backup off and can turn it on.
+        logger.captureException(err, { tags: { screen: 'backup', action: 'turn-on-after-restore' } });
+      }
+      try {
         await dropForeignPersona();
       } catch (err) {
         logger.captureException(err, { tags: { screen: 'backup', action: 'drop-foreign-persona' } });
@@ -213,8 +236,8 @@ export function useRestoreFlow(opts: {
         return true;
       }
       if (restartIsAvailable()) restartOnNextReturn();
-      // The card folds back; backup for this phone stays off until turned on.
       setRstep('idle');
+      optsRef.current.onRestored?.();
       if (onNoRestart) onNoRestart();
       else toastManager.showSuccess(tRef.current('backup.restoredTitle'), tRef.current('backup.restartNeeded'));
       return true;

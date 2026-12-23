@@ -34,7 +34,7 @@ import { importBackup, type ImportProgress, type ImportResult } from '@/lib/back
 import { getBackupKey, isRecoveryCodeConfirmed } from './key-store';
 import { REMOTE_DIRECTORY } from './providers/shared';
 import { backupKeyTag } from '@/lib/backup/crypto';
-import { REMOTE_FILENAME_PREFIX, remoteFilenameFor } from '@/lib/backup/remote-names';
+import { keyTagFromRemoteFilename, REMOTE_FILENAME_PREFIX, remoteFilenameFor } from '@/lib/backup/remote-names';
 import {
   BACKUP_DOCUMENT_DIRECTORY,
   BACKUP_SCRATCH_DIRECTORY,
@@ -43,7 +43,7 @@ import {
   type RestoreRefusal,
 } from '@/lib/backup/types';
 
-/** Blobs kept in the cloud. Older ones are pruned after a successful upload. */
+/** Blobs kept in the cloud per backup key. Older ones are pruned after a successful upload. */
 export const BACKUP_KEEP_COUNT = 3;
 
 export { REMOTE_FILENAME_PREFIX, remoteFilenameFor } from '@/lib/backup/remote-names';
@@ -158,7 +158,7 @@ export async function runBackup(
 
     const remotePath = `${REMOTE_DIRECTORY}/${filename}`;
     await provider.upload(blobFile.path, remotePath);
-    await pruneOldBackups(provider);
+    await pruneOldBackups(provider, backupKeyTag(key));
     return { header, blobBytes, remotePath };
   } finally {
     // Both always. The scratch file is the persona in CLEARTEXT, and the local
@@ -177,10 +177,15 @@ export async function listBackups(provider: BackupProvider): Promise<readonly st
   return [...paths].sort().reverse();
 }
 
-async function pruneOldBackups(provider: BackupProvider): Promise<void> {
+/**
+ * Only this key's own backups: a restore turns backup on with no question, so another phone's
+ * copies in the same account must survive it.
+ * shortcut: names without a key tag are never pruned, at most a few old files; drop them if storage matters.
+ */
+async function pruneOldBackups(provider: BackupProvider, tag: string): Promise<void> {
   try {
-    const all = await listBackups(provider);
-    for (const stale of all.slice(BACKUP_KEEP_COUNT)) {
+    const own = (await listBackups(provider)).filter((p) => keyTagFromRemoteFilename(p) === tag);
+    for (const stale of own.slice(BACKUP_KEEP_COUNT)) {
       await provider.remove(stale);
     }
   } catch (err) {
