@@ -4,7 +4,7 @@
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router, useFocusEffect } from 'expo-router';
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text } from 'react-native';
 
 import FeedMeraProtocolRoute from '@/app/logged-in/app_container/feed/mera-protocol';
 import { useCurrentSurface } from '@/components/custom/nav/current-surface';
@@ -225,7 +225,8 @@ describe('For You while Mera AI is off', () => {
     });
   });
 
-  it('failed: keeps Try and says so', async () => {
+  it('failed: keeps Try and says so, aloud on iPhone too', async () => {
+    const spoken = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
     setScenario({ trial: 'eligible', tier: 'none' });
     server.use(http.post('*/api/auth/trial/start', () => HttpResponse.json({}, { status: 500 })));
     setAccess('none', { eligible: true });
@@ -233,6 +234,8 @@ describe('For You while Mera AI is off', () => {
     await fireEvent.press(view.getByTestId('feed-locked-try'));
     await waitFor(() => expect(view.getByText('Something went wrong. Try again.')).toBeTruthy());
     expect(view.getByTestId('feed-locked-try')).toBeTruthy();
+    expect(spoken).toHaveBeenCalledWith('Something went wrong. Try again.');
+    spoken.mockRestore();
   });
 });
 

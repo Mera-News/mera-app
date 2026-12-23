@@ -16,7 +16,7 @@
 import { router, type Href } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -76,6 +76,11 @@ export default function LockedForYou() {
   const [notice, setNotice] = useState<Notice | null>(null);
 
   const unknown = offer === undefined;
+  const noticeText = notice ? t(notice === 'used' ? 'errors.somethingWentWrong' : `trial.${notice}`) : null;
+  // accessibilityLiveRegion is Android only.
+  useEffect(() => {
+    if (noticeText && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(noticeText);
+  }, [noticeText]);
 
   const onTry = async () => {
     if (busy) return;
@@ -127,13 +132,13 @@ export default function LockedForYou() {
         </View>
 
         <View style={{ paddingHorizontal: 28, paddingTop: 16, gap: 12 }}>
-          {notice ? (
+          {noticeText ? (
             <Text
               testID="feed-locked-notice"
               accessibilityLiveRegion="polite"
               style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink }}
             >
-              {t(notice === 'used' ? 'errors.somethingWentWrong' : `trial.${notice}`)}
+              {noticeText}
             </Text>
           ) : null}
           {unknown || offer?.eligible ? (

@@ -4,7 +4,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
-import { resetAppHotTopics, TRENDING_WAIT_MS, useHotTopics, useTrendingNow } from '@/components/custom/onboarding/flow/hot-topics';
+import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useHotTopics, useTrendingNow } from '@/components/custom/onboarding/flow/hot-topics';
 import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
 import { buildOnboardingPrompt } from '@/lib/onboarding-ai/prompts';
 import { ArticleService } from '@/lib/article-service';
@@ -218,5 +218,57 @@ describe('Trending now', () => {
         await act(async () => undefined);
         expect(result.current).toEqual([]);
         expect(mockHints).not.toHaveBeenCalled();
+    });
+
+    /** One visit to the screen: open it, let it settle, close it. */
+    const visit = async (code: string | null = 'NL') => {
+        const view = await renderHook(() => useTrendingNow(code));
+        for (let i = 0; i < 3; i++) await act(() => jest.advanceTimersByTimeAsync(10));
+        const rows = view.result.current;
+        await view.unmount();
+        return rows;
+    };
+
+    it.each([
+        ['an empty answer', []],
+        ['a failed answer', null],
+    ])('asks again after %s only once the pause has passed', async (_name, reply) => {
+        jest.useFakeTimers();
+        serve(WORLD_PAGE, COUNTRY_PAGE);
+        mockHints.mockResolvedValue(reply);
+        await visit();
+        await visit();
+        expect(mockHints).toHaveBeenCalledTimes(1);
+        await act(() => jest.advanceTimersByTimeAsync(TRENDING_RETRY_MS));
+        onFirst('Cabinet');
+        expect(await visit()).toEqual(['Cabinet']);
+        expect(mockHints).toHaveBeenCalledTimes(2);
+    });
+
+    it('uses a list that came in late the next time the screen opens, once', async () => {
+        jest.useFakeTimers();
+        serve(null, COUNTRY_PAGE);
+        onFirst('Cabinet');
+        const first = await renderHook(() => useTrendingNow('NL'));
+        for (let i = 0; i < 3; i++) await act(() => jest.advanceTimersByTimeAsync(TRENDING_WAIT_MS));
+        expect(first.result.current).toEqual(['Cabinet']);
+        await first.unmount();
+
+        asks.mockRestore();
+        serve(WORLD_PAGE, COUNTRY_PAGE);
+        onFirst('Ceasefire');
+        expect(await visit()).toEqual(['Ceasefire']);
+        expect(mockHints.mock.calls[1][0].world).toHaveLength(2);
+        expect(await visit()).toEqual(['Ceasefire']);
+        expect(mockHints).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps the rows from one list, and asks nothing more, while the other stays empty', async () => {
+        jest.useFakeTimers();
+        serve(WORLD_PAGE, []);
+        onFirst('Ceasefire');
+        expect(await visit()).toEqual(['Ceasefire']);
+        expect(await visit()).toEqual(['Ceasefire']);
+        expect(mockHints).toHaveBeenCalledTimes(1);
     });
 });

@@ -128,7 +128,11 @@ export function useAppHotTopics(countryCode: string | null): HotTopics {
 /** How long Trending waits for the second list before it asks with the one it has. */
 export const TRENDING_WAIT_MS = 8000;
 
-const appTrending = new Map<string, string[]>();
+/** The pause before an empty, failed or one-list answer is asked again on a later open. */
+export const TRENDING_RETRY_MS = 10 * 60 * 1000;
+
+/** The last ask per country and language: its rows, how many lists it had, and when it answered. */
+const appTrending = new Map<string, { rows: string[]; lists: number; at: number }>();
 
 /**
  * Stories' Trending: only Mera's stories built on a real headline, most covered first; never places or
@@ -139,9 +143,11 @@ const appTrending = new Map<string, string[]>();
 export function useTrendingNow(countryCode: string | null): string[] {
     const lang = useAppLanguage();
     const key = `${countryCode ?? ''}|${lang}`;
-    const cached = appTrending.get(key);
-    const world = useHeadlineGroup(null, !cached, HOT_HEADLINES);
-    const country = useHeadlineGroup(countryCode, !cached && !!countryCode, HOT_HEADLINES);
+    const last = appTrending.get(key);
+    // Rows from every list stay for the process. Anything less fetches again, to see if a late list is in.
+    const done = !!last?.rows.length && last.lists === (countryCode ? 2 : 1);
+    const world = useHeadlineGroup(null, !done, HOT_HEADLINES);
+    const country = useHeadlineGroup(countryCode, !done && !!countryCode, HOT_HEADLINES);
 
     const [lateKey, setLateKey] = useState<string | null>(null);
     useEffect(() => {
@@ -152,17 +158,20 @@ export function useTrendingNow(countryCode: string | null): string[] {
     const due = settled || lateKey === key;
 
     // Latched per country and language: a later headline refresh asks nothing more.
-    const [asked, setAsked] = useState<{ key: string; input: HotInput; country: number[]; world: number[] } | null>(null);
+    const [asked, setAsked] = useState<{ key: string; input: HotInput; country: number[]; world: number[]; lists: number } | null>(null);
     const current = asked?.key === key ? asked : null;
     const { articles: wa, publisherCounts: wp } = world;
     const { articles: ca, publisherCounts: cp } = country;
     useEffect(() => {
-        if (cached || current || !due) return;
+        if (done || current || !due) return;
         const here = countryCode ? hotHeadlines([headlineGroupOf('country', { status: 'ready', articles: ca, publisherCounts: cp })], 'country') : [];
         const there = hotHeadlines([headlineGroupOf('world', { status: 'ready', articles: wa, publisherCounts: wp })], 'world');
-        if (here.length === 0 && there.length === 0) return;
+        const lists = Number(here.length > 0) + Number(there.length > 0);
+        // A list the last ask lacked is worth asking for at once; otherwise the pause holds.
+        if (lists === 0 || (last && lists <= last.lists && Date.now() - last.at < TRENDING_RETRY_MS)) return;
         setAsked({
             key,
+            lists,
             input: {
                 country: { code: countryCode ?? '', name: countryCode ? countryEnglish(countryCode) : '' },
                 headlines: here.map((h) => h.title),
@@ -171,7 +180,7 @@ export function useTrendingNow(countryCode: string | null): string[] {
             country: here.map((h) => h.publisherCount),
             world: there.map((h) => h.publisherCount),
         });
-    }, [cached, current, due, key, countryCode, ca, cp, wa, wp]);
+    }, [done, last, current, due, key, countryCode, ca, cp, wa, wp]);
 
     const hot = useOnboardingSuggest(suggestHotStories, current?.input ?? null, { debounceMs: 0 });
     const trending = useMemo(
@@ -179,9 +188,12 @@ export function useTrendingNow(countryCode: string | null): string[] {
         [current, hot.data],
     );
     useEffect(() => {
-        if (trending.length) appTrending.set(key, trending);
-    }, [trending, key]);
-    return cached ?? trending;
+        // An answer or a failure; a call cut off by leaving the screen records nothing.
+        if (!current || (hot.data === null && !hot.skipped)) return;
+        const rows = trending.length ? trending : (appTrending.get(key)?.rows ?? []);
+        appTrending.set(key, { rows, lists: current.lists, at: Date.now() });
+    }, [current, hot.data, hot.skipped, trending, key]);
+    return trending.length ? trending : (last?.rows ?? []);
 }
 
 /** Tests: forget the process cache. */
