@@ -1685,7 +1685,8 @@
     "keepAll": "Kenbe tout",
     "replaceAllA11y": "Ajou ak tout {{count}} sijesyon yo",
     "keepAllA11y": "Kenbe fakt ou yo epi ajoute tout {{count}} sijesyon yo",
-    "followInstead": "Swiv li kòm yon istwa"
+    "followInstead": "Swiv li kòm yon istwa",
+    "startQuestion": "Kilè istwa yo ta dwe kòmanse?"
   },
   "conflict": {
     "title": "Posib konfli",
@@ -3144,6 +3145,12 @@
         "pick": "Chwazi yon jou",
         "prevMonth": "Mwa anvan",
         "nextMonth": "Mwa swivan"
+      },
+      "starts": {
+        "title": "Kòmanse",
+        "now": "Kounye a",
+        "weekBefore": "Yon semèn avan",
+        "on": "Istwa yo ap kòmanse {{date}}"
       }
     }
   },

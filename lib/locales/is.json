@@ -1685,7 +1685,8 @@
     "keepAll": "Halda öllu",
     "replaceAllA11y": "Uppfæra með öllum {{count}} tillögum",
     "keepAllA11y": "Halda staðreyndunum þínum og bæta við öllum {{count}} tillögum",
-    "followInstead": "Fylgjast frekar sem frétt"
+    "followInstead": "Fylgjast frekar sem frétt",
+    "startQuestion": "Hvenær eiga fréttirnar að byrja?"
   },
   "conflict": {
     "title": "Hugsanlegur árekstur",
@@ -3144,6 +3145,12 @@
         "pick": "Veldu dag",
         "prevMonth": "Fyrri mánuður",
         "nextMonth": "Næsti mánuður"
+      },
+      "starts": {
+        "title": "Byrjar",
+        "now": "Núna",
+        "weekBefore": "Viku áður",
+        "on": "Fréttir byrja {{date}}"
       }
     }
   },

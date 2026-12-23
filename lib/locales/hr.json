@@ -1728,7 +1728,8 @@
     "keepAll": "Zadrži sve",
     "replaceAllA11y": "Ažuriraj sa svih {{count}} prijedloga",
     "keepAllA11y": "Zadrži svoje činjenice i dodaj svih {{count}} prijedloga",
-    "followInstead": "Umjesto toga, prati kao priču"
+    "followInstead": "Umjesto toga, prati kao priču",
+    "startQuestion": "Od kada želiš da vijesti o ovome počnu?"
   },
   "conflict": {
     "title": "Moguć sukob",
@@ -3217,6 +3218,12 @@
         "pick": "Odaberi dan",
         "prevMonth": "Prethodni mjesec",
         "nextMonth": "Sljedeći mjesec"
+      },
+      "starts": {
+        "title": "Počinje",
+        "now": "Odmah",
+        "weekBefore": "Tjedan dana prije",
+        "on": "Vijesti počinju: {{date}}"
       }
     }
   },

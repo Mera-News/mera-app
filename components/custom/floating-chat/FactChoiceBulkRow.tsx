@@ -23,6 +23,7 @@
 import { Text } from '@/components/ui/text';
 import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
 import type { FactChoiceResolution } from '@/lib/chat-tools/fact-choice-resolution';
+import { weekBefore } from '@/lib/news-harness/persona-management/fact-rules';
 import { hapticLight, hapticSuccess } from '@/lib/haptics';
 import logger from '@/lib/logger';
 import React, { useState } from 'react';
@@ -45,13 +46,17 @@ export interface FactChoiceBulkRowProps {
     topicSkillId: string | null;
     replaces: string | null;
     endsAt?: string | null;
+    firstDay?: string | null;
   }[];
+  /** The start day picked on a card, by `${resultKey}::${groupId}` (null: now). None: a week before. */
+  startPicks?: React.RefObject<Map<string, string | null>>;
 }
 
 const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
   resultKey,
   baseResult,
   groups,
+  startPicks,
 }) => {
   const styles = useStyles();
   const { t } = useTranslation();
@@ -62,6 +67,11 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
   if (groups.length < 2) return null;
 
   const hasReplace = groups.some((g) => g.replaces !== null);
+
+  const startOf = (groupId: string, firstDay: string): string | null => {
+    const picked = startPicks?.current.get(`${resultKey}::${groupId}`);
+    return picked === undefined ? weekBefore(firstDay, Date.now()) : picked;
+  };
 
   const handleAddAll = (mode: 'add' | 'replace' | 'keep' = 'add') => async () => {
     if (busy) return;
@@ -85,6 +95,7 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
         // commitFactChoices, never to a lost fact.
         ...(mode === 'replace' && g.replaces ? { replaces: g.replaces } : {}),
         ...(g.endsAt ? { endsAt: g.endsAt } : {}),
+        ...(g.firstDay ? { startsAt: startOf(g.groupId, g.firstDay) } : {}),
       }));
       // ONE commitFactChoices call, so conflict detection runs against the same
       // pre-batch bank a single multi-fact turn always used and topic generation

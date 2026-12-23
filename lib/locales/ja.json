@@ -2575,7 +2575,8 @@
     "keepAll": "すべて残す",
     "replaceAllA11y": "{{count}} 件の提案をすべて使って更新",
     "keepAllA11y": "今の情報を残して {{count}} 件の候補をすべて追加",
-    "followInstead": "代わりにストーリーとしてフォローする"
+    "followInstead": "代わりにストーリーとしてフォローする",
+    "startQuestion": "いつからニュースを表示しますか？"
   },
   "subscriptions": {
     "searchTooShort": "2文字以上入力してください",
@@ -3121,6 +3122,12 @@
         "pick": "日を選択",
         "prevMonth": "前の月",
         "nextMonth": "次の月"
+      },
+      "starts": {
+        "title": "開始日",
+        "now": "今すぐ",
+        "weekBefore": "1週間前",
+        "on": "ニュースは{{date}}から始まります"
       }
     }
   },

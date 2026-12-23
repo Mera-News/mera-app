@@ -1685,7 +1685,8 @@
     "keepAll": "Konservi ĉiujn",
     "replaceAllA11y": "Ĝisdatigi kun ĉiuj {{count}} sugestoj",
     "keepAllA11y": "Konservi viajn faktojn kaj aldoni ĉiujn {{count}} sugestojn",
-    "followInstead": "Sekvi kiel historion anstataŭe"
+    "followInstead": "Sekvi kiel historion anstataŭe",
+    "startQuestion": "De kiam vi volas ricevi novaĵojn pri ĉi tio?"
   },
   "conflict": {
     "title": "Ebla konflikto",
@@ -3144,6 +3145,12 @@
         "pick": "Elekti tagon",
         "prevMonth": "Antaŭa monato",
         "nextMonth": "Sekva monato"
+      },
+      "starts": {
+        "title": "Komenciĝas",
+        "now": "Nun",
+        "weekBefore": "Semajnon antaŭe",
+        "on": "Novaĵoj komenciĝas: {{date}}"
       }
     }
   },

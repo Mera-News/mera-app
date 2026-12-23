@@ -1685,7 +1685,8 @@
     "keepAll": "Hoia kõik",
     "replaceAllA11y": "Uuenda kõigi {{count}} soovitusega",
     "keepAllA11y": "Hoia oma faktid ja lisa kõik {{count}} soovitust",
-    "followInstead": "Jälgi hoopis loona"
+    "followInstead": "Jälgi hoopis loona",
+    "startQuestion": "Millal uudised peaksid algama?"
   },
   "conflict": {
     "title": "Võimalik vastuolu",
@@ -3144,6 +3145,12 @@
         "pick": "Vali kuupäev",
         "prevMonth": "Eelmine kuu",
         "nextMonth": "Järgmine kuu"
+      },
+      "starts": {
+        "title": "Algab",
+        "now": "Kohe",
+        "weekBefore": "Nädal enne",
+        "on": "Uudised algavad: {{date}}"
       }
     }
   },

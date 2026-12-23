@@ -21,9 +21,11 @@
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
-import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
+import { commitFactChoices, factDays } from '@/lib/chat-tools/fact-commit';
 import { getFacts } from '@/lib/database/services/fact-service';
 import { getByFact } from '@/lib/database/services/topic-service';
+import { weekBefore } from '@/lib/news-harness/persona-management/fact-rules';
+import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { hapticLight, hapticSuccess } from '@/lib/haptics';
 import { attributeKey, isLocationKey, mayReplaceKey } from '@/lib/mera-harness';
 import logger from '@/lib/logger';
@@ -40,7 +42,8 @@ import {
 } from 'react-native';
 import { followFactInstead, resolveGroup } from './fact-choice-actions';
 import Animated from 'react-native-reanimated';
-import { endDayLabel } from '@/components/custom/facts/FactEndRow';
+import { dayLabel } from '@/components/custom/facts/FactEndRow';
+import { FactStartQuestion, type StartChoice } from './FactStartQuestion';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
@@ -108,6 +111,10 @@ export interface FactChoiceCardProps {
   topicSkillId?: string | null;
   /** The day the fact ends (YYYY-MM-DD), saved with it. */
   endsAt?: string | null;
+  /** The first day of the event the fact names, still ahead: the card asks when its stories start. */
+  firstDay?: string | null;
+  /** Told each start day the reader picks (null: now), for a save made from outside this card. */
+  onStartChange?: (startsAt: string | null) => void;
 }
 
 export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
@@ -123,6 +130,8 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   replacesFactId = null,
   topicSkillId = null,
   endsAt = null,
+  firstDay = null,
+  onStartChange,
   onResolved,
 }) => {
   const styles = useStyles();
@@ -138,6 +147,8 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   // Options whose translation failed; their glyph is decorative inside the button.
   const [failedOptions, setFailedOptions] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
+  const [week] = useState(() => (firstDay ? weekBefore(firstDay, Date.now()) : null));
+  const [start, setStart] = useState<{ choice: StartChoice; day: string | null }>({ choice: week ? 'weekBefore' : 'now', day: week });
   // The settled card's TITLE, not the card: focus needs an accessibility
   // element, and the card root is no longer one (ux2 batch 26).
   const cardRef = useRef<React.ComponentRef<typeof Text>>(null);
@@ -151,7 +162,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
    * topics without ever seeing which.
    */
   const [replaces, setReplaces] = useState<
-    { statement: string; topicCount: number; attribute: string | null } | null
+    { statement: string; topicCount: number; attribute: string | null; fact: Fact } | null
   >(null);
   const [replacesFailed, setReplacesFailed] = useState(false);
 
@@ -177,6 +188,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
           statement: target.statement,
           topicCount: topics.filter((t) => t.status === 'active').length,
           attribute: target.questionnaireAttribute ?? null,
+          fact: target,
         });
       } catch {
         if (!cancelled) setReplacesFailed(true);
@@ -201,6 +213,15 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     replaces !== null && !mayReplaceKey(questionnaireAttribute, replaces.attribute);
   const isReplace = replacesFactId !== null && !replaceRefused && !plainPicked;
   const acceptBlocked = isReplace && replaces === null;
+  // The days this save stores, a reworded fact's own days included.
+  const days = factDays(
+    {
+      endsAt: endsAt ?? undefined,
+      startsAt: firstDay ? start.day : undefined,
+      questionnaire: questionnaireAttribute ? { attribute: questionnaireAttribute } : undefined,
+    },
+    isReplace ? replaces?.fact : undefined,
+  );
 
   /**
    * KEEP BOTH (owner ask N17): offered only when both facts can be true at
@@ -266,7 +287,8 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
           // The route the chat turn already chose, so topic generation runs
           // this fact's own guideline instead of the shipped one-size prompt.
           ...(skillId ? { skillId } : {}),
-          ...(endsAt ? { endsAt } : {}),
+          ...(days.endsAt ? { endsAt: days.endsAt } : {}),
+          ...(firstDay || days.startsAt ? { startsAt: days.startsAt } : {}),
         },
       ]);
       // KEEP BOTH ALREADY ANSWERED THE CONFLICT with the fact it keeps (ux2
@@ -459,10 +481,30 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
         })}
       </View>
 
-      {/* The end day this save stores: the fact removes itself the day after, so it is shown before the tap. */}
-      {endsAt && !stale && (
+      {firstDay && !stale && (
+        <FactStartQuestion
+          testID={`fact-choice-start-${groupIndex}`}
+          choice={start.choice}
+          week={week}
+          day={start.day}
+          max={days.endsAt}
+          disabled={busy}
+          onChange={(choice, day) => {
+            setStart({ choice, day });
+            onStartChange?.(day);
+          }}
+        />
+      )}
+      {/* The days this save stores: the fact waits until one and removes itself the day after the other, so
+          both are shown before the tap. */}
+      {(days.startsAt || firstDay) && !stale && (
+        <Text size="xs" style={styles.replaceDetail} testID={`fact-choice-starts-${groupIndex}`}>
+          {t('you.fact.starts.title')}{': '}{days.startsAt ? dayLabel(days.startsAt, i18n.language) : t('you.fact.starts.now')}
+        </Text>
+      )}
+      {days.endsAt && !stale && (
         <Text size="xs" style={styles.replaceDetail} testID={`fact-choice-ends-${groupIndex}`}>
-          {t('you.fact.ends.title')}{': '}{endDayLabel(endsAt, i18n.language)}
+          {t('you.fact.ends.title')}{': '}{dayLabel(days.endsAt, i18n.language)}
         </Text>
       )}
 

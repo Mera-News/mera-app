@@ -1685,7 +1685,8 @@
     "keepAll": "Hou alles",
     "replaceAllA11y": "Opdateer met al {{count}} voorstelle",
     "keepAllA11y": "Hou jou feite en voeg al {{count}} voorstelle by",
-    "followInstead": "Volg eerder as 'n storie"
+    "followInstead": "Volg eerder as 'n storie",
+    "startQuestion": "Wanneer moet nuus begin?"
   },
   "conflict": {
     "title": "Moontlike botsing",
@@ -3144,6 +3145,12 @@
         "pick": "Kies 'n dag",
         "prevMonth": "Vorige maand",
         "nextMonth": "Volgende maand"
+      },
+      "starts": {
+        "title": "Begin",
+        "now": "Nou",
+        "weekBefore": "'n Week vooraf",
+        "on": "Nuus begin op {{date}}"
       }
     }
   },

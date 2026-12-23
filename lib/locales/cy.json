@@ -1857,7 +1857,8 @@
     "keepAll": "Cadw'r cyfan",
     "replaceAllA11y": "Diweddaru gyda phob un o'r {{count}} awgrym",
     "keepAllA11y": "Cadw eich ffeithiau ac ychwanegu pob un o'r {{count}} awgrym",
-    "followInstead": "Dilyn fel stori yn lle hynny"
+    "followInstead": "Dilyn fel stori yn lle hynny",
+    "startQuestion": "Pryd ddylai'r straeon ddechrau?"
   },
   "conflict": {
     "title": "Gwrthdaro posibl",
@@ -3436,6 +3437,12 @@
         "pick": "Dewis diwrnod",
         "prevMonth": "Mis blaenorol",
         "nextMonth": "Mis nesaf"
+      },
+      "starts": {
+        "title": "Yn dechrau",
+        "now": "Nawr",
+        "weekBefore": "Wythnos cyn y digwyddiad",
+        "on": "Bydd straeon yn dechrau ar {{date}}"
       }
     }
   },

@@ -2579,7 +2579,8 @@
     "keepAll": "Giữ tất cả",
     "replaceAllA11y": "Cập nhật với tất cả {{count}} gợi ý",
     "keepAllA11y": "Giữ thông tin của bạn và thêm tất cả {{count}} gợi ý",
-    "followInstead": "Theo dõi như một câu chuyện"
+    "followInstead": "Theo dõi như một câu chuyện",
+    "startQuestion": "Bạn muốn tin về chuyện này bắt đầu từ khi nào?"
   },
   "subscriptions": {
     "searchTooShort": "Nhập ít nhất 2 ký tự",
@@ -3125,6 +3126,12 @@
         "pick": "Chọn một ngày",
         "prevMonth": "Tháng trước",
         "nextMonth": "Tháng sau"
+      },
+      "starts": {
+        "title": "Bắt đầu",
+        "now": "Ngay bây giờ",
+        "weekBefore": "Một tuần trước sự kiện",
+        "on": "Tin sẽ bắt đầu từ ngày {{date}}"
       }
     }
   },

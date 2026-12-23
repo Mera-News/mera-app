@@ -1728,7 +1728,8 @@
     "keepAll": "Mantén-ho tot",
     "replaceAllA11y": "Actualitza amb tots els {{count}} suggeriments",
     "keepAllA11y": "Mantén els teus fets i afegeix els {{count}} suggeriments",
-    "followInstead": "Segueix-ho com a història"
+    "followInstead": "Segueix-ho com a història",
+    "startQuestion": "Des de quan vols rebre notícies sobre això?"
   },
   "conflict": {
     "title": "Possible conflicte",
@@ -3217,6 +3218,12 @@
         "pick": "Tria un dia",
         "prevMonth": "Mes anterior",
         "nextMonth": "Mes següent"
+      },
+      "starts": {
+        "title": "Comença",
+        "now": "Ara",
+        "weekBefore": "Una setmana abans",
+        "on": "Les notícies comencen: {{date}}"
       }
     }
   },

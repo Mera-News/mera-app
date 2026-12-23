@@ -1685,7 +1685,8 @@
     "keepAll": "Weka zote",
     "replaceAllA11y": "Sasisha kwa mapendekezo yote {{count}}",
     "keepAllA11y": "Weka ukweli wako na uongeze mapendekezo yote {{count}}",
-    "followInstead": "Badala yake, fuatilia kama hadithi"
+    "followInstead": "Badala yake, fuatilia kama hadithi",
+    "startQuestion": "Habari zianze lini?"
   },
   "conflict": {
     "title": "Huenda kuna mgongano",
@@ -3144,6 +3145,12 @@
         "pick": "Chagua siku",
         "prevMonth": "Mwezi uliopita",
         "nextMonth": "Mwezi ujao"
+      },
+      "starts": {
+        "title": "Inaanza",
+        "now": "Sasa hivi",
+        "weekBefore": "Wiki moja kabla",
+        "on": "Habari zinaanza tarehe {{date}}"
       }
     }
   },

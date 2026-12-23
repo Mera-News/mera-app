@@ -1771,7 +1771,8 @@
     "keepAll": "Obdrži vse",
     "replaceAllA11y": "Posodobi z vsemi {{count}} predlogi",
     "keepAllA11y": "Obdrži svoja dejstva in dodaj vseh {{count}} predlogov",
-    "followInstead": "Namesto tega spremljaj kot zgodbo"
+    "followInstead": "Namesto tega spremljaj kot zgodbo",
+    "startQuestion": "Od kdaj želite novice o tem?"
   },
   "conflict": {
     "title": "Možen konflikt",
@@ -3290,6 +3291,12 @@
         "pick": "Izberi dan",
         "prevMonth": "Prejšnji mesec",
         "nextMonth": "Naslednji mesec"
+      },
+      "starts": {
+        "title": "Začetek",
+        "now": "Zdaj",
+        "weekBefore": "En teden prej",
+        "on": "Novice se začnejo: {{date}}"
       }
     }
   },

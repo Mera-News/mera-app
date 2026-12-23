@@ -1642,7 +1642,8 @@
     "keepAll": "Simpan semua",
     "replaceAllA11y": "Kemas kini dengan semua {{count}} cadangan",
     "keepAllA11y": "Simpan fakta anda dan tambah kesemua {{count}} cadangan",
-    "followInstead": "Ikuti sebagai cerita"
+    "followInstead": "Ikuti sebagai cerita",
+    "startQuestion": "Bila berita patut mula?"
   },
   "conflict": {
     "title": "Kemungkinan konflik",
@@ -3071,6 +3072,12 @@
         "pick": "Pilih hari",
         "prevMonth": "Bulan sebelumnya",
         "nextMonth": "Bulan seterusnya"
+      },
+      "starts": {
+        "title": "Mula",
+        "now": "Sekarang",
+        "weekBefore": "Seminggu lebih awal",
+        "on": "Berita mula pada {{date}}"
       }
     }
   },

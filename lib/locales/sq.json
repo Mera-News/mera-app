@@ -1685,7 +1685,8 @@
     "keepAll": "Mbaji të gjitha",
     "replaceAllA11y": "Përditëso me të gjitha {{count}} sugjerimet",
     "keepAllA11y": "Mbaji faktet e tua dhe shto të gjitha {{count}} sugjerimet",
-    "followInstead": "Në vend të kësaj, ndiq si histori"
+    "followInstead": "Në vend të kësaj, ndiq si histori",
+    "startQuestion": "Kur duhet të fillojnë lajmet?"
   },
   "conflict": {
     "title": "Konflikt i mundshëm",
@@ -3144,6 +3145,12 @@
         "pick": "Zgjidh një ditë",
         "prevMonth": "Muaji i mëparshëm",
         "nextMonth": "Muaji i ardhshëm"
+      },
+      "starts": {
+        "title": "Fillon",
+        "now": "Tani",
+        "weekBefore": "Një javë para ngjarjes",
+        "on": "Lajmet fillojnë më {{date}}"
       }
     }
   },

@@ -1685,7 +1685,8 @@
     "keepAll": "Behåll alla",
     "replaceAllA11y": "Uppdatera med alla {{count}} förslag",
     "keepAllA11y": "Behåll dina fakta och lägg till alla {{count}} förslag",
-    "followInstead": "Följ istället som en berättelse"
+    "followInstead": "Följ istället som en berättelse",
+    "startQuestion": "Från när vill du ha nyheter?"
   },
   "conflict": {
     "title": "Möjlig konflikt",
@@ -3144,6 +3145,12 @@
         "pick": "Välj en dag",
         "prevMonth": "Föregående månad",
         "nextMonth": "Nästa månad"
+      },
+      "starts": {
+        "title": "Startar",
+        "now": "Nu",
+        "weekBefore": "En vecka före",
+        "on": "Nyheter startar: {{date}}"
       }
     }
   },

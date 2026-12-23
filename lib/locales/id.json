@@ -2575,7 +2575,8 @@
     "keepAll": "Simpan semua",
     "replaceAllA11y": "Perbarui dengan semua {{count}} saran",
     "keepAllA11y": "Simpan fakta Anda dan tambahkan semua {{count}} saran",
-    "followInstead": "Ikuti sebagai cerita"
+    "followInstead": "Ikuti sebagai cerita",
+    "startQuestion": "Kapan berita sebaiknya mulai ditampilkan?"
   },
   "subscriptions": {
     "searchTooShort": "Ketik minimal 2 karakter",
@@ -3121,6 +3122,12 @@
         "pick": "Pilih tanggal",
         "prevMonth": "Bulan sebelumnya",
         "nextMonth": "Bulan berikutnya"
+      },
+      "starts": {
+        "title": "Mulai",
+        "now": "Sekarang",
+        "weekBefore": "Seminggu sebelumnya",
+        "on": "Berita mulai pada {{date}}"
       }
     }
   },

@@ -2575,7 +2575,8 @@
     "keepAll": "모두 유지",
     "replaceAllA11y": "제안 {{count}}개 모두 적용해서 업데이트",
     "keepAllA11y": "기존 정보를 유지하고 {{count}}개 제안 모두 추가",
-    "followInstead": "대신 스토리로 팔로우"
+    "followInstead": "대신 스토리로 팔로우",
+    "startQuestion": "언제부터 이 내용의 뉴스를 받고 싶으세요?"
   },
   "subscriptions": {
     "searchTooShort": "2자 이상 입력하세요",
@@ -3121,6 +3122,12 @@
         "pick": "날짜 선택",
         "prevMonth": "이전 달",
         "nextMonth": "다음 달"
+      },
+      "starts": {
+        "title": "시작",
+        "now": "지금",
+        "weekBefore": "일정 일주일 전",
+        "on": "뉴스는 {{date}}부터 시작해요"
       }
     }
   },

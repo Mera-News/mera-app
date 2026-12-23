@@ -12,10 +12,11 @@ const CELL = 44;
 // A day's number must stay inside its circle at large text sizes.
 const LABEL_SCALE_MAX = 1.3;
 
-/** A month calendar to pick one day from today on. Past days are drawn and refused. Rows mirror in RTL. */
+/** A month calendar to pick one day from today on, up to `max`. Other days are drawn and refused. Rows mirror in RTL. */
 export function DayPickerSheet({
     visible,
     value,
+    max,
     onPick,
     onClose,
     onClosed,
@@ -25,6 +26,8 @@ export function DayPickerSheet({
     visible: boolean;
     /** The stored day (YYYY-MM-DD), marked as picked. */
     value: string | null;
+    /** The last day that can be picked (YYYY-MM-DD). */
+    max?: string | null;
     onPick: (day: string) => void;
     onClose: () => void;
     onClosed?: () => void;
@@ -83,17 +86,17 @@ export function DayPickerSheet({
                     {week.map((d, i) => {
                         if (d === null) return <View key={i} style={styles.slot} />;
                         const day = isoDay(view.y, view.m, d);
-                        const past = day < today;
+                        const refused = day < today || (!!max && day > max);
                         const picked = day === value;
                         const date = new Date(view.y, view.m, d);
                         return (
                             <Pressable
                                 key={i}
                                 onPress={() => onPick(day)}
-                                disabled={past}
+                                disabled={refused}
                                 accessibilityRole="button"
                                 accessibilityLabel={date.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                                accessibilityState={{ disabled: past, selected: picked }}
+                                accessibilityState={{ disabled: refused, selected: picked }}
                                 style={[
                                     styles.slot,
                                     styles.day,
@@ -102,7 +105,7 @@ export function DayPickerSheet({
                                 ]}
                                 testID={`${testID}-day-${day}`}
                             >
-                                <Text maxFontSizeMultiplier={LABEL_SCALE_MAX} style={[styles.dayLabel, { color: picked ? colors.onAccent : past ? colors.ink3 : colors.ink }]}>
+                                <Text maxFontSizeMultiplier={LABEL_SCALE_MAX} style={[styles.dayLabel, { color: picked ? colors.onAccent : refused ? colors.ink3 : colors.ink }]}>
                                     {date.toLocaleDateString(lang, { day: 'numeric' })}
                                 </Text>
                             </Pressable>

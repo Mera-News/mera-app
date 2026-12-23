@@ -1771,7 +1771,8 @@
     "keepAll": "Ponechat vše",
     "replaceAllA11y": "Aktualizovat se všemi {{count}} návrhy",
     "keepAllA11y": "Ponechat své fakty a přidat všech {{count}} návrhů",
-    "followInstead": "Sledovat místo toho jako příběh"
+    "followInstead": "Sledovat místo toho jako příběh",
+    "startQuestion": "Od kdy chcete dostávat zprávy?"
   },
   "conflict": {
     "title": "Možný konflikt",
@@ -3290,6 +3291,12 @@
         "pick": "Vyberte den",
         "prevMonth": "Předchozí měsíc",
         "nextMonth": "Další měsíc"
+      },
+      "starts": {
+        "title": "Začátek",
+        "now": "Hned",
+        "weekBefore": "Týden předem",
+        "on": "Zprávy začnou: {{date}}"
       }
     }
   },

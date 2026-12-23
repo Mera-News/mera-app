@@ -1771,7 +1771,8 @@
     "keepAll": "Ponechať všetko",
     "replaceAllA11y": "Aktualizovať so všetkými návrhmi ({{count}})",
     "keepAllA11y": "Ponechať svoje fakty a pridať všetkých {{count}} návrhov",
-    "followInstead": "Namiesto toho sledovať ako príbeh"
+    "followInstead": "Namiesto toho sledovať ako príbeh",
+    "startQuestion": "Od kedy majú správy chodiť?"
   },
   "conflict": {
     "title": "Možný konflikt",
@@ -3290,6 +3291,12 @@
         "pick": "Vybrať deň",
         "prevMonth": "Predchádzajúci mesiac",
         "nextMonth": "Nasledujúci mesiac"
+      },
+      "starts": {
+        "title": "Začína sa",
+        "now": "Teraz",
+        "weekBefore": "Týždeň vopred",
+        "on": "Správy sa začnú: {{date}}"
       }
     }
   },

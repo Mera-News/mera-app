@@ -184,6 +184,8 @@ const ChatThread: React.FC<ChatThreadProps> = ({
   // ux1, F7). Scrolled after the send lands, when the new bubble has pushed
   // the card up the list.
   const listRef = useRef<FlatList<ChatThreadItem>>(null);
+  // The start day picked on each pending fact card, for the row that saves them all.
+  const startPicks = useRef(new Map<string, string | null>());
   const displayItems = showHistoryButton ? [HISTORY_ITEM, ...items] : items;
   // shortcut: a live OS text-size change left every row clipped at its old
   // height until the chat reopened, so the list remounts on a new font scale
@@ -401,6 +403,8 @@ const ChatThread: React.FC<ChatThreadProps> = ({
             replacesFactId={item.replacesFactId}
             topicSkillId={item.topicSkillId}
             endsAt={item.endsAt ?? null}
+            firstDay={item.firstDay ?? null}
+            onStartChange={(day) => startPicks.current.set(`${item.resultKey}::${item.groupId}`, day)}
           />
         );
 
@@ -410,6 +414,7 @@ const ChatThread: React.FC<ChatThreadProps> = ({
             resultKey={item.resultKey}
             baseResult={item.baseResult}
             groups={item.groups}
+            startPicks={startPicks}
           />
         );
 

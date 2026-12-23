@@ -2608,7 +2608,8 @@
     "keepAll": "Conservar todo",
     "replaceAllA11y": "Actualizar con las {{count}} sugerencias",
     "keepAllA11y": "Conservar tus datos y añadir las {{count}} sugerencias",
-    "followInstead": "Seguir como historia"
+    "followInstead": "Seguir como historia",
+    "startQuestion": "¿Desde cuándo quieres recibir noticias sobre esto?"
   },
   "subscriptions": {
     "searchTooShort": "Escribe al menos 2 caracteres",
@@ -3155,6 +3156,12 @@
         "pick": "Elige un día",
         "prevMonth": "Mes anterior",
         "nextMonth": "Mes siguiente"
+      },
+      "starts": {
+        "title": "Empieza",
+        "now": "Ahora",
+        "weekBefore": "Una semana antes",
+        "on": "Las noticias empiezan el {{date}}"
       }
     }
   },

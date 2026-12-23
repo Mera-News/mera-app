@@ -1728,7 +1728,8 @@
     "keepAll": "Manter todo",
     "replaceAllA11y": "Actualizar con todas as {{count}} suxestións",
     "keepAllA11y": "Manter os teus feitos e engadir as {{count}} suxestións",
-    "followInstead": "Segue como historia"
+    "followInstead": "Segue como historia",
+    "startQuestion": "Cando queres que comecen as noticias?"
   },
   "conflict": {
     "title": "Posible conflito",
@@ -3217,6 +3218,12 @@
         "pick": "Escolle un día",
         "prevMonth": "Mes anterior",
         "nextMonth": "Mes seguinte"
+      },
+      "starts": {
+        "title": "Comeza",
+        "now": "Agora",
+        "weekBefore": "Unha semana antes",
+        "on": "As noticias comezan: {{date}}"
       }
     }
   },

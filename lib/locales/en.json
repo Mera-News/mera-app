@@ -1696,7 +1696,8 @@
     "keepAll": "Keep all",
     "replaceAllA11y": "Update with all {{count}} suggestions",
     "keepAllA11y": "Keep your facts and add all {{count}} suggestions",
-    "followInstead": "Follow as a story instead"
+    "followInstead": "Follow as a story instead",
+    "startQuestion": "When should stories start?"
   },
   "conflict": {
     "title": "Possible conflict",
@@ -3155,6 +3156,12 @@
         "pick": "Pick a day",
         "prevMonth": "Previous month",
         "nextMonth": "Next month"
+      },
+      "starts": {
+        "title": "Starts",
+        "now": "Now",
+        "weekBefore": "A week before",
+        "on": "Stories start on {{date}}"
       }
     }
   },

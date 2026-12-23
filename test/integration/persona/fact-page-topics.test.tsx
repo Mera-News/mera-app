@@ -53,7 +53,11 @@ jest.mock('@/components/ui/bottom-sheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/components/ui/confirm-dialog', () => ({ ConfirmDialog: () => null }));
 jest.mock('@/components/custom/facts/AddTopicModal', () => () => null);
 jest.mock('@/components/custom/facts/FactPlacesRow', () => ({ FactPlacesRow: () => null }));
-jest.mock('@/components/custom/facts/FactEndRow', () => ({ FactEndRow: () => null }));
+jest.mock('@/components/custom/facts/FactEndRow', () => ({
+    ...jest.requireActual('@/components/custom/facts/FactEndRow'),
+    FactEndRow: () => null,
+}));
+jest.mock('@/components/custom/facts/FactStartRow', () => ({ FactStartRow: () => null }));
 jest.mock('@/components/custom/for-you/ForYouEmptyState', () => {
     const { Text } = require('react-native');
     return function EmptyState({ body }: { body: string }) {
@@ -109,6 +113,26 @@ describe('a fact with no topics', () => {
         expect(view.getByText("Couldn't find topics. Retry")).toBeTruthy();
         await act(async () => { fireEvent.press(view.getByTestId('fact-topics-retry')); });
         expect(mockRetry).toHaveBeenCalledWith('f1', 's');
+    });
+});
+
+describe('a fact waiting for its start day', () => {
+    beforeEach(() => {
+        mockTopics = [{ id: 't1', text: 'Rio carnival', status: 'active', weight: 1 }];
+    });
+
+    it('says when its stories start, not how many there are, and still lists its topics', async () => {
+        mockFact = { ...mockFact, metadata: { starts_at: ['2099-01-12'] } };
+        const view = await open();
+        expect(view.getByTestId('fact-reach').props.children).toBe('Stories start on January 12, 2099');
+        expect(view.getByText('Rio carnival')).toBeTruthy();
+        expect(view.queryByText(/^0 stories/)).toBeNull();
+    });
+
+    it('counts stories again once the day is here', async () => {
+        mockFact = { ...mockFact, metadata: { starts_at: ['2026-01-12'] } };
+        const view = await open();
+        expect(view.getByTestId('fact-reach').props.children).toMatch(/^0 stories/);
     });
 });
 

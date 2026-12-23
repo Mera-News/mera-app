@@ -1814,7 +1814,8 @@
     "keepAll": "Coinnigh go léir",
     "replaceAllA11y": "Nuashonraigh le {{count}} moladh go léir",
     "keepAllA11y": "Coinnigh do fhíricí agus cuir leo gach {{count}} moladh",
-    "followInstead": "Lean seo mar scéal ina ionad"
+    "followInstead": "Lean seo mar scéal ina ionad",
+    "startQuestion": "Cathain ba chóir do na scéalta tosú?"
   },
   "conflict": {
     "title": "Seans go bhfuil coinbhleacht ann",
@@ -3363,6 +3364,12 @@
         "pick": "Roghnaigh lá",
         "prevMonth": "Mí roimhe seo",
         "nextMonth": "An mhí seo chugainn"
+      },
+      "starts": {
+        "title": "Tosaíonn",
+        "now": "Anois",
+        "weekBefore": "Seachtain roimh ré",
+        "on": "Tosaíonn na scéalta: {{date}}"
       }
     }
   },

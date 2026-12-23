@@ -1814,7 +1814,8 @@
     "keepAll": "Żomm kollox",
     "replaceAllA11y": "Aġġorna b'dawn is-suġġerimenti kollha ta' {{count}}",
     "keepAllA11y": "Żomm il-fatti tiegħek u żid is-{{count}} suggerimenti kollha",
-    "followInstead": "Segwi bħala storja minflok"
+    "followInstead": "Segwi bħala storja minflok",
+    "startQuestion": "Minn meta għandhom jibdew l-istejjer?"
   },
   "conflict": {
     "title": "Possibbli kunflitt",
@@ -3363,6 +3364,12 @@
         "pick": "Agħżel jum",
         "prevMonth": "Ix-xahar ta' qabel",
         "nextMonth": "Ix-xahar li jmiss"
+      },
+      "starts": {
+        "title": "Jibda",
+        "now": "Issa",
+        "weekBefore": "Ġimgħa qabel",
+        "on": "L-istejjer jibdew: {{date}}"
       }
     }
   },

@@ -1685,7 +1685,8 @@
     "keepAll": "Panatilihin lahat",
     "replaceAllA11y": "I-update gamit ang lahat ng {{count}} na mungkahi",
     "keepAllA11y": "Panatilihin ang mga fact mo at idagdag ang lahat ng {{count}} mungkahi",
-    "followInstead": "Sundan na lang bilang kwento"
+    "followInstead": "Sundan na lang bilang kwento",
+    "startQuestion": "Kailan dapat magsimula ang mga balita?"
   },
   "conflict": {
     "title": "Posibleng salungatan",
@@ -3144,6 +3145,12 @@
         "pick": "Pumili ng araw",
         "prevMonth": "Nakaraang buwan",
         "nextMonth": "Susunod na buwan"
+      },
+      "starts": {
+        "title": "Magsisimula",
+        "now": "Ngayon",
+        "weekBefore": "Isang linggo bago ang event",
+        "on": "Magsisimula ang mga balita sa {{date}}"
       }
     }
   },

@@ -1728,7 +1728,8 @@
     "keepAll": "Păstrează tot",
     "replaceAllA11y": "Actualizează cu toate cele {{count}} sugestii",
     "keepAllA11y": "Păstrează faptele tale și adaugă toate cele {{count}} sugestii",
-    "followInstead": "Urmărește în schimb ca poveste"
+    "followInstead": "Urmărește în schimb ca poveste",
+    "startQuestion": "Din ce moment să înceapă știrile?"
   },
   "conflict": {
     "title": "Posibil conflict",
@@ -3217,6 +3218,12 @@
         "pick": "Alege o zi",
         "prevMonth": "Luna anterioară",
         "nextMonth": "Luna următoare"
+      },
+      "starts": {
+        "title": "Începe",
+        "now": "Acum",
+        "weekBefore": "Cu o săptămână înainte",
+        "on": "Știrile încep pe {{date}}"
       }
     }
   },

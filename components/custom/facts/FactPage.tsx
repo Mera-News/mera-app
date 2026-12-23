@@ -39,10 +39,12 @@ import Animated from 'react-native-reanimated';
 import { appearIn } from '@/components/ui/appear/presets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRestartHold } from '@/lib/app-restart';
+import { factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
 import { isFactTopicsAuto, setFactTopicsAuto } from '@/lib/database/services/fact-service';
 import { filterStories, type Story, type StoryFilter } from './fact-page-model';
 import AddTopicModal from './AddTopicModal';
-import { FactEndRow } from './FactEndRow';
+import { dayLabel, FactEndRow } from './FactEndRow';
+import { FactStartRow } from './FactStartRow';
 import { FactPlacesRow } from './FactPlacesRow';
 import { sentenceCase } from './sentence-case';
 import { useFactPage, type TopicRow } from './useFactPage';
@@ -70,7 +72,7 @@ type Item =
     | { kind: 'story'; story: FactRowGroup | Story; left: boolean };
 
 const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const colors = useColors();
     const themeMode = useThemeMode();
     const insets = useSafeAreaInsets();
@@ -125,6 +127,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
         openSuggestion,
         markOpenedByLink,
     } = useFactPage({ factId, from, statement });
+    const startsAt = fact && isFactWaiting(fact) ? factStartsAt(fact) : null;
     // An unsent "Show less of" phrase is lost to a reload.
     useRestartHold(phrase.trim() !== '', 'draft:show-less', 'hard');
 
@@ -153,7 +156,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                                 testID={`fact-topic-${item.topic.id}`}
                                 title={sentenceCase(item.topic.text)}
                                 translatable
-                                subtitle={t('facts.page.storyCount', { count: topicStories(item.topic) })}
+                                subtitle={startsAt && topicStories(item.topic) === 0 ? undefined : t('facts.page.storyCount', { count: topicStories(item.topic) })}
                                 trailing={isNew ? <NewPill label={t('facts.page.new')} /> : null}
                                 onPress={() =>
                                     router.push({
@@ -191,7 +194,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 </View>
             );
         },
-        [knownIds, topicStories, colors, t, openSuggestion, markOpenedByLink, openedIds, askDeleteTopic],
+        [knownIds, topicStories, startsAt, colors, t, openSuggestion, markOpenedByLink, openedIds, askDeleteTopic],
     );
 
     // The level is a filter: say which suggestions it shows, not just its name.
@@ -203,9 +206,12 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 <Text style={{ color: colors.ink, fontSize: 20, lineHeight: 26, fontWeight: '700' }} accessibilityRole="header">
                     {displayStatement}
                 </Text>
-                <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{t('facts.page.reach', { count: total })}</Text>
+                <Text testID="fact-reach" style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
+                    {startsAt ? t('you.fact.starts.on', { date: dayLabel(startsAt, i18n.language) }) : t('facts.page.reach', { count: total })}
+                </Text>
             </View>
             {fact ? <FactPlacesRow factId={factId} fact={fact} /> : null}
+            {fact ? <FactStartRow factId={factId} fact={fact} /> : null}
             {fact ? <FactEndRow factId={factId} fact={fact} /> : null}
             <Group>
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}>

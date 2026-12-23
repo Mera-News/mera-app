@@ -2608,7 +2608,8 @@
     "keepAll": "Manter tudo",
     "replaceAllA11y": "Atualizar com todas as {{count}} sugestões",
     "keepAllA11y": "Manter seus fatos e adicionar as {{count}} sugestões",
-    "followInstead": "Seguir como história"
+    "followInstead": "Seguir como história",
+    "startQuestion": "Quando as notícias devem começar?"
   },
   "subscriptions": {
     "searchTooShort": "Digite pelo menos 2 caracteres",
@@ -3155,6 +3156,12 @@
         "pick": "Escolher um dia",
         "prevMonth": "Mês anterior",
         "nextMonth": "Próximo mês"
+      },
+      "starts": {
+        "title": "Começa",
+        "now": "Agora",
+        "weekBefore": "Uma semana antes",
+        "on": "As notícias começam em {{date}}"
       }
     }
   },

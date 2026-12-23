@@ -2575,7 +2575,8 @@
     "keepAll": "全部保留",
     "replaceAllA11y": "使用全部 {{count}} 条建议进行更新",
     "keepAllA11y": "保留你的信息并添加全部 {{count}} 条建议",
-    "followInstead": "改为作为故事关注"
+    "followInstead": "改为作为故事关注",
+    "startQuestion": "新闻要从什么时候开始？"
   },
   "subscriptions": {
     "searchTooShort": "请至少输入 2 个字符",
@@ -3121,6 +3122,12 @@
         "pick": "选择日期",
         "prevMonth": "上个月",
         "nextMonth": "下个月"
+      },
+      "starts": {
+        "title": "开始时间",
+        "now": "立即",
+        "weekBefore": "活动前一周",
+        "on": "新闻从{{date}}开始"
       }
     }
   },

@@ -2608,7 +2608,8 @@
     "keepAll": "Tieni tutto",
     "replaceAllA11y": "Aggiorna con tutti i {{count}} suggerimenti",
     "keepAllA11y": "Tieni i tuoi fatti e aggiungi tutti i {{count}} suggerimenti",
-    "followInstead": "Segui invece come storia"
+    "followInstead": "Segui invece come storia",
+    "startQuestion": "Da quando vuoi ricevere le notizie?"
   },
   "subscriptions": {
     "searchTooShort": "Scrivi almeno 2 caratteri",
@@ -3155,6 +3156,12 @@
         "pick": "Scegli un giorno",
         "prevMonth": "Mese precedente",
         "nextMonth": "Mese successivo"
+      },
+      "starts": {
+        "title": "Inizio",
+        "now": "Adesso",
+        "weekBefore": "Una settimana prima",
+        "on": "Inizio delle notizie: {{date}}"
       }
     }
   },

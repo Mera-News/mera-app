@@ -1685,7 +1685,8 @@
     "keepAll": "Mindet megtartom",
     "replaceAllA11y": "Frissítés mind a {{count}} javaslattal",
     "keepAllA11y": "Tartsd meg a tényeidet, és add hozzá mind a {{count}} javaslatot",
-    "followInstead": "Inkább követés történetként"
+    "followInstead": "Inkább követés történetként",
+    "startQuestion": "Mikortól szeretnél híreket kapni erről?"
   },
   "conflict": {
     "title": "Lehetséges ütközés",
@@ -3144,6 +3145,12 @@
         "pick": "Nap kiválasztása",
         "prevMonth": "Előző hónap",
         "nextMonth": "Következő hónap"
+      },
+      "starts": {
+        "title": "Kezdődik",
+        "now": "Azonnal",
+        "weekBefore": "Egy héttel előtte",
+        "on": "A hírek ekkor kezdődnek: {{date}}"
       }
     }
   },

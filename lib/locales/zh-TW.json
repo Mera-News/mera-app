@@ -2575,7 +2575,8 @@
     "keepAll": "全部保留",
     "replaceAllA11y": "使用全部 {{count}} 則建議更新",
     "keepAllA11y": "保留你的資訊並新增全部 {{count}} 則建議",
-    "followInstead": "改為追蹤為故事"
+    "followInstead": "改為追蹤為故事",
+    "startQuestion": "新聞要從什麼時候開始？"
   },
   "subscriptions": {
     "searchTooShort": "請至少輸入 2 個字元",
@@ -3121,6 +3122,12 @@
         "pick": "選擇日期",
         "prevMonth": "上個月",
         "nextMonth": "下個月"
+      },
+      "starts": {
+        "title": "開始時間",
+        "now": "現在",
+        "weekBefore": "活動前一週",
+        "on": "新聞會從{{date}}開始"
       }
     }
   },

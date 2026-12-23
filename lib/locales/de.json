@@ -2600,7 +2600,8 @@
     "keepAll": "Alle behalten",
     "replaceAllA11y": "Mit allen {{count}} Vorschlägen aktualisieren",
     "keepAllA11y": "Deine Fakten behalten und alle {{count}} Vorschläge hinzufügen",
-    "followInstead": "Stattdessen als Thema verfolgen"
+    "followInstead": "Stattdessen als Thema verfolgen",
+    "startQuestion": "Ab wann möchtest du Nachrichten dazu bekommen?"
   },
   "subscriptions": {
     "searchTooShort": "Gib mindestens 2 Zeichen ein",
@@ -3147,6 +3148,12 @@
         "pick": "Tag auswählen",
         "prevMonth": "Vorheriger Monat",
         "nextMonth": "Nächster Monat"
+      },
+      "starts": {
+        "title": "Beginnt",
+        "now": "Jetzt",
+        "weekBefore": "Eine Woche vorher",
+        "on": "Nachrichten beginnen am {{date}}"
       }
     }
   },

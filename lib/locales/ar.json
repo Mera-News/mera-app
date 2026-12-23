@@ -2787,7 +2787,8 @@
     "replacesTopics_two": "وموضوعيها الاثنين",
     "replacesTopics_few": "و{{count}} مواضيع تابعة له",
     "replacesTopics_many": "و{{count}} موضوعًا تابعًا له",
-    "followInstead": "تابعه كقصة بدلاً من ذلك"
+    "followInstead": "تابعه كقصة بدلاً من ذلك",
+    "startQuestion": "متى تريد أن تبدأ الأخبار؟"
   },
   "subscriptions": {
     "searchTooShort": "اكتب حرفين على الأقل",
@@ -3426,6 +3427,12 @@
         "pick": "اختر يومًا",
         "prevMonth": "الشهر السابق",
         "nextMonth": "الشهر التالي"
+      },
+      "starts": {
+        "title": "يبدأ",
+        "now": "الآن",
+        "weekBefore": "قبل الحدث بأسبوع",
+        "on": "تبدأ الأخبار في {{date}}"
       }
     }
   },

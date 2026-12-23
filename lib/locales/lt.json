@@ -1771,7 +1771,8 @@
     "keepAll": "Palikti visus",
     "replaceAllA11y": "Atnaujinti visais {{count}} pasiūlymais",
     "keepAllA11y": "Palikti savo faktus ir pridėti visus {{count}} pasiūlymų",
-    "followInstead": "Sekti kaip istoriją"
+    "followInstead": "Sekti kaip istoriją",
+    "startQuestion": "Nuo kada naujienos turėtų prasidėti?"
   },
   "conflict": {
     "title": "Galimas prieštaravimas",
@@ -3290,6 +3291,12 @@
         "pick": "Pasirinkti dieną",
         "prevMonth": "Ankstesnis mėnuo",
         "nextMonth": "Kitas mėnuo"
+      },
+      "starts": {
+        "title": "Prasideda",
+        "now": "Dabar",
+        "weekBefore": "Savaite anksčiau",
+        "on": "Naujienos prasidės: {{date}}"
       }
     }
   },

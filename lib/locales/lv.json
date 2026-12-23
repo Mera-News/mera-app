@@ -1728,7 +1728,8 @@
     "keepAll": "Paturēt visu",
     "replaceAllA11y": "Atjaunināt ar visiem {{count}} ieteikumiem",
     "keepAllA11y": "Paturēt savus faktus un pievienot visus {{count}} ieteikumus",
-    "followInstead": "Sekot tā vietā kā stāstam"
+    "followInstead": "Sekot tā vietā kā stāstam",
+    "startQuestion": "No kura laika vēlies saņemt ziņas?"
   },
   "conflict": {
     "title": "Iespējamais konflikts",
@@ -3217,6 +3218,12 @@
         "pick": "Izvēlēties dienu",
         "prevMonth": "Iepriekšējais mēnesis",
         "nextMonth": "Nākamais mēnesis"
+      },
+      "starts": {
+        "title": "Sākas",
+        "now": "Tagad",
+        "weekBefore": "Nedēļu iepriekš",
+        "on": "Ziņas sāksies: {{date}}"
       }
     }
   },

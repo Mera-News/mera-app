@@ -2602,7 +2602,8 @@
     "keepAll": "Tümünü tut",
     "replaceAllA11y": "{{count}} öneriyle birlikte güncelle",
     "keepAllA11y": "Bilgilerini tut ve {{count}} önerinin tümünü ekle",
-    "followInstead": "Bunun yerine bir haber olarak takip et"
+    "followInstead": "Bunun yerine bir haber olarak takip et",
+    "startQuestion": "Haberler ne zaman başlasın?"
   },
   "subscriptions": {
     "searchTooShort": "En az 2 karakter yazın",
@@ -3149,6 +3150,12 @@
         "pick": "Bir gün seç",
         "prevMonth": "Önceki ay",
         "nextMonth": "Sonraki ay"
+      },
+      "starts": {
+        "title": "Başlar",
+        "now": "Şimdi",
+        "weekBefore": "Etkinlikten bir hafta önce",
+        "on": "Haberler başlıyor: {{date}}"
       }
     }
   },

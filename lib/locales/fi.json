@@ -1685,7 +1685,8 @@
     "keepAll": "Pidä kaikki",
     "replaceAllA11y": "Päivitä kaikilla {{count}} ehdotuksella",
     "keepAllA11y": "Pidä tietosi ja lisää kaikki {{count}} ehdotusta",
-    "followInstead": "Seuraa sen sijaan juttuna"
+    "followInstead": "Seuraa sen sijaan juttuna",
+    "startQuestion": "Milloin uutisten pitäisi alkaa?"
   },
   "conflict": {
     "title": "Mahdollinen ristiriita",
@@ -3144,6 +3145,12 @@
         "pick": "Valitse päivä",
         "prevMonth": "Edellinen kuukausi",
         "nextMonth": "Seuraava kuukausi"
+      },
+      "starts": {
+        "title": "Alkaa",
+        "now": "Heti",
+        "weekBefore": "Viikkoa ennen tapahtumaa",
+        "on": "Uutiset alkavat: {{date}}"
       }
     }
   },
