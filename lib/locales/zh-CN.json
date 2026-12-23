@@ -3436,7 +3436,8 @@
     "noPaymentRequired": "无需提供付款信息。",
     "stillReads": "梅拉帮你阅读新闻",
     "stillTalk": "你可以和梅拉 AI 聊天",
-    "freeCanLinks": "在免费版中，你可以<stories>关注报道</stories>、<explore>阅读任何国家或媒体的头条</explore>、<search>搜索新闻</search>，还能<saved>收藏文章</saved>。"
+    "freeCanLinks": "在免费版中，你可以<stories>关注报道</stories>、<explore>阅读任何国家或媒体的头条</explore>、<search>搜索新闻</search>，还能<saved>收藏文章</saved>。",
+    "useFree": "不了，我继续用免费版"
   },
   "trial": {
     "offline": "没有网络连接。请在恢复联网后再试。",

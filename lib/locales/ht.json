@@ -3459,7 +3459,8 @@
     "noPaymentRequired": "Pa bezwen okenn detay pou peman.",
     "stillReads": "Mera li nouvèl yo pou ou",
     "stillTalk": "Ou ka pale ak Mera AI",
-    "freeCanLinks": "Sou plan Gratis la, ou ka <stories>swiv istwa yo</stories>, <explore>li tit nouvèl soti nan nenpòt peyi oswa piblikasyon</explore>, <search>fè rechèch nan nouvèl yo</search> epi <saved>sove atik yo</saved>."
+    "freeCanLinks": "Sou plan Gratis la, ou ka <stories>swiv istwa yo</stories>, <explore>li tit nouvèl soti nan nenpòt peyi oswa piblikasyon</explore>, <search>fè rechèch nan nouvèl yo</search> epi <saved>sove atik yo</saved>.",
+    "useFree": "Non, mwen pral kontinye ak plan Gratis la"
   },
   "trial": {
     "offline": "Pa gen koneksyon. Eseye ankò lè ou jwenn entènèt la.",

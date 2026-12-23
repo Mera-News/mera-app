@@ -3436,7 +3436,8 @@
     "noPaymentRequired": "Tidak perlu memasukkan detail pembayaran.",
     "stillReads": "Mera membaca berita untuk kamu",
     "stillTalk": "Kamu tetap bisa mengobrol dengan Mera AI",
-    "freeCanLinks": "Di paket Gratis, kamu bisa <stories>mengikuti cerita</stories>, <explore>membaca judul berita dari negara atau media mana pun</explore>, <search>mencari berita</search>, dan <saved>menyimpan artikel</saved>."
+    "freeCanLinks": "Di paket Gratis, kamu bisa <stories>mengikuti cerita</stories>, <explore>membaca judul berita dari negara atau media mana pun</explore>, <search>mencari berita</search>, dan <saved>menyimpan artikel</saved>.",
+    "useFree": "Tidak, saya pakai paket Gratis"
   },
   "trial": {
     "offline": "Tidak ada koneksi. Coba lagi saat kembali online.",

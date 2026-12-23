@@ -3475,7 +3475,8 @@
     "noPaymentRequired": "Aucune carte bancaire n'est nécessaire.",
     "stillReads": "Mera lit l'actualité pour vous",
     "stillTalk": "Vous pouvez parler à Mera AI",
-    "freeCanLinks": "Avec le forfait Gratuit, vous pouvez <stories>suivre des sujets</stories>, <explore>lire les gros titres de n'importe quel pays ou média</explore>, <search>rechercher dans l'actualité</search> et <saved>enregistrer des articles</saved>."
+    "freeCanLinks": "Avec le forfait Gratuit, vous pouvez <stories>suivre des sujets</stories>, <explore>lire les gros titres de n'importe quel pays ou média</explore>, <search>rechercher dans l'actualité</search> et <saved>enregistrer des articles</saved>.",
+    "useFree": "Non, je reste sur le forfait Gratuit"
   },
   "trial": {
     "offline": "Pas de connexion. Réessayez une fois en ligne.",

@@ -3612,7 +3612,8 @@
     "noPaymentRequired": "Nie trzeba podawać danych płatniczych.",
     "stillReads": "Mera czyta za Ciebie wiadomości",
     "stillTalk": "Możesz rozmawiać z Mera AI",
-    "freeCanLinks": "W planie Darmowy możesz <stories>śledzić historie</stories>, <explore>czytać nagłówki z dowolnego kraju lub wydawnictwa</explore>, <search>przeszukiwać wiadomości</search> i <saved>zapisywać artykuły</saved>."
+    "freeCanLinks": "W planie Darmowy możesz <stories>śledzić historie</stories>, <explore>czytać nagłówki z dowolnego kraju lub wydawnictwa</explore>, <search>przeszukiwać wiadomości</search> i <saved>zapisywać artykuły</saved>.",
+    "useFree": "Nie, zostaję w planie Darmowy"
   },
   "trial": {
     "offline": "Brak połączenia. Spróbuj ponownie po połączeniu z internetem.",

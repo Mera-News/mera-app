@@ -3459,7 +3459,8 @@
     "noPaymentRequired": "Nuk kërkohen detaje pagese.",
     "stillReads": "Mera lexon lajmet për ty",
     "stillTalk": "Mund të flasësh me Mera AI",
-    "freeCanLinks": "Me planin Falas mund të <stories>ndjekësh lajmet</stories>, <explore>lexosh titujt nga çdo vend ose botues</explore>, <search>kërkosh në lajme</search> dhe <saved>ruash artikujt</saved>."
+    "freeCanLinks": "Me planin Falas mund të <stories>ndjekësh lajmet</stories>, <explore>lexosh titujt nga çdo vend ose botues</explore>, <search>kërkosh në lajme</search> dhe <saved>ruash artikujt</saved>.",
+    "useFree": "Jo, do të vazhdoj me planin Falas"
   },
   "trial": {
     "offline": "Nuk ka lidhje. Provo përsëri kur të jesh online.",

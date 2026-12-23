@@ -3459,7 +3459,8 @@
     "noPaymentRequired": "Hakuna maelezo ya malipo yanayohitajika.",
     "stillReads": "Mera anasoma habari kwa ajili yako",
     "stillTalk": "Unaweza kuzungumza na Mera AI",
-    "freeCanLinks": "Kwenye mpango wa Bure unaweza <stories>kufuata habari</stories>, <explore>kusoma vichwa vya habari kutoka nchi yoyote au chapisho lolote</explore>, <search>kutafuta habari</search> na <saved>kuhifadhi makala</saved>."
+    "freeCanLinks": "Kwenye mpango wa Bure unaweza <stories>kufuata habari</stories>, <explore>kusoma vichwa vya habari kutoka nchi yoyote au chapisho lolote</explore>, <search>kutafuta habari</search> na <saved>kuhifadhi makala</saved>.",
+    "useFree": "Hapana, nitatumia mpango wa Bure"
   },
   "trial": {
     "offline": "Hakuna muunganisho. Jaribu tena ukiwa mtandaoni.",

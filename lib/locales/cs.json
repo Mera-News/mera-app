@@ -3605,7 +3605,8 @@
     "noPaymentRequired": "Platební údaje nejsou potřeba.",
     "stillReads": "Mera čte zprávy za vás",
     "stillTalk": "Můžete si popovídat s Mera AI.",
-    "freeCanLinks": "V plánu Zdarma můžete <stories>sledovat příběhy</stories>, <explore>číst titulky z libovolné země nebo zdroje</explore>, <search>vyhledávat ve zprávách</search> a <saved>ukládat články</saved>."
+    "freeCanLinks": "V plánu Zdarma můžete <stories>sledovat příběhy</stories>, <explore>číst titulky z libovolné země nebo zdroje</explore>, <search>vyhledávat ve zprávách</search> a <saved>ukládat články</saved>.",
+    "useFree": "Ne, zůstanu u plánu Zdarma"
   },
   "trial": {
     "offline": "Žádné připojení. Zkus to znovu, až budeš online.",

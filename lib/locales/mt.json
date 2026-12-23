@@ -3678,7 +3678,8 @@
     "noPaymentRequired": "Ma hemm bżonn ta' dettalji tal-ħlas.",
     "stillReads": "Mera jaqralek l-aħbarijiet",
     "stillTalk": "Tista' titkellem ma' Mera AI",
-    "freeCanLinks": "Bil-pjan B'xejn tista' <stories>tissegwi stejjer</stories>, <explore>taqra aħbarijiet minn kull pajjiż jew pubblikazzjoni</explore>, <search>tfittex fl-aħbarijiet</search> u <saved>tħażen artikli</saved>."
+    "freeCanLinks": "Bil-pjan B'xejn tista' <stories>tissegwi stejjer</stories>, <explore>taqra aħbarijiet minn kull pajjiż jew pubblikazzjoni</explore>, <search>tfittex fl-aħbarijiet</search> u <saved>tħażen artikli</saved>.",
+    "useFree": "Le, nibqa' bil-pjan B'xejn"
   },
   "trial": {
     "offline": "M'hemm l-ebda konnessjoni. Erġa' ipprova meta terġa' tkun online.",

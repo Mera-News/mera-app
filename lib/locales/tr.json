@@ -3464,7 +3464,8 @@
     "noPaymentRequired": "Ödeme bilgisi gerekmez.",
     "stillReads": "Mera haberleri senin yerine okur",
     "stillTalk": "Mera AI ile konuşabilirsin",
-    "freeCanLinks": "Ücretsiz planda <stories>haberleri takip edebilirsin</stories>, <explore>her ülkeden ya da yayıncıdan manşetleri okuyabilirsin</explore>, <search>haberlerde arama yapabilirsin</search> ve <saved>makaleleri kaydedebilirsin</saved>."
+    "freeCanLinks": "Ücretsiz planda <stories>haberleri takip edebilirsin</stories>, <explore>her ülkeden ya da yayıncıdan manşetleri okuyabilirsin</explore>, <search>haberlerde arama yapabilirsin</search> ve <saved>makaleleri kaydedebilirsin</saved>.",
+    "useFree": "Hayır, ücretsiz planla devam edeceğim"
   },
   "trial": {
     "offline": "Bağlantı yok. Çevrim içi olunca tekrar dene.",

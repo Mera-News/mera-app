@@ -3751,7 +3751,8 @@
     "noPaymentRequired": "Nid oes angen manylion talu.",
     "stillReads": "Mae Mera yn darllen y newyddion i chi",
     "stillTalk": "Gallwch siarad â Mera AI",
-    "freeCanLinks": "Gyda'ch cynllun Am ddim gallwch <stories>ddilyn straeon</stories>, <explore>ddarllen penawdau o unrhyw wlad neu gyhoeddiad</explore>, <search>chwilio'r newyddion</search> a <saved>gadw erthyglau</saved>."
+    "freeCanLinks": "Gyda'ch cynllun Am ddim gallwch <stories>ddilyn straeon</stories>, <explore>ddarllen penawdau o unrhyw wlad neu gyhoeddiad</explore>, <search>chwilio'r newyddion</search> a <saved>gadw erthyglau</saved>.",
+    "useFree": "Na, parhau â'r cynllun Am ddim"
   },
   "trial": {
     "offline": "Dim cysylltiad. Rhowch gynnig arall arni pan fyddwch yn ôl ar-lein.",

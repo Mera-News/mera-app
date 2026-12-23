@@ -3459,7 +3459,8 @@
     "noPaymentRequired": "Makseandmeid pole vaja.",
     "stillReads": "Mera loeb uudiseid sinu eest",
     "stillTalk": "Sa saad rääkida assistendiga Mera AI.",
-    "freeCanLinks": "Tasuta paketis saad <stories>jälgida lugusid</stories>, <explore>lugeda pealkirju mistahes riigist või väljaandest</explore>, <search>otsida uudiseid</search> ja <saved>salvestada artikleid</saved>."
+    "freeCanLinks": "Tasuta paketis saad <stories>jälgida lugusid</stories>, <explore>lugeda pealkirju mistahes riigist või väljaandest</explore>, <search>otsida uudiseid</search> ja <saved>salvestada artikleid</saved>.",
+    "useFree": "Ei, jätkan tasuta paketiga"
   },
   "trial": {
     "offline": "Ühendust pole. Proovi uuesti, kui oled taas võrgus.",

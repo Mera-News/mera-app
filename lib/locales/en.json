@@ -3470,7 +3470,8 @@
     "noPaymentRequired": "No payment details required.",
     "stillReads": "Mera reads the news for you",
     "stillTalk": "You can talk to Mera AI",
-    "freeCanLinks": "On Free you can <stories>follow stories</stories>, <explore>read headlines from any country or publication</explore>, <search>search the news</search> and <saved>save articles</saved>."
+    "freeCanLinks": "On Free you can <stories>follow stories</stories>, <explore>read headlines from any country or publication</explore>, <search>search the news</search> and <saved>save articles</saved>.",
+    "useFree": "No, I'll use the free version"
   },
   "trial": {
     "offline": "No connection. Try again when you're back online.",

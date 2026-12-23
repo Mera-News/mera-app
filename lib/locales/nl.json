@@ -3462,7 +3462,8 @@
     "noPaymentRequired": "Geen betaalgegevens nodig.",
     "stillReads": "Mera leest het nieuws voor je",
     "stillTalk": "Je kunt met Mera AI praten",
-    "freeCanLinks": "Met het Gratis-abonnement kun je <stories>verhalen volgen</stories>, <explore>koppen lezen uit elk land of van elke uitgever</explore>, <search>het nieuws doorzoeken</search> en <saved>artikelen opslaan</saved>."
+    "freeCanLinks": "Met het Gratis-abonnement kun je <stories>verhalen volgen</stories>, <explore>koppen lezen uit elk land of van elke uitgever</explore>, <search>het nieuws doorzoeken</search> en <saved>artikelen opslaan</saved>.",
+    "useFree": "Nee, ik gebruik de gratis versie"
   },
   "trial": {
     "offline": "Geen verbinding. Probeer het opnieuw als je weer online bent.",

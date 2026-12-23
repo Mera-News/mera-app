@@ -3605,7 +3605,8 @@
     "noPaymentRequired": "Plačilni podatki niso potrebni.",
     "stillReads": "Mera za vas bere novice",
     "stillTalk": "Lahko se pogovarjate z Mera AI.",
-    "freeCanLinks": "V paketu Brezplačno lahko <stories>sledite zgodbam</stories>, <explore>berete naslovnice iz katere koli države ali medija</explore>, <search>iščete po novicah</search> in <saved>shranjujete članke</saved>."
+    "freeCanLinks": "V paketu Brezplačno lahko <stories>sledite zgodbam</stories>, <explore>berete naslovnice iz katere koli države ali medija</explore>, <search>iščete po novicah</search> in <saved>shranjujete članke</saved>.",
+    "useFree": "Ne, ostajam pri paketu Brezplačno"
   },
   "trial": {
     "offline": "Ni povezave. Poskusi znova, ko boš spet na spletu.",

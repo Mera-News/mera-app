@@ -29,3 +29,12 @@ describe('meraAiLock.freeCanLinks', () => {
     expect(splitTagged(text).filter((r) => !r.tag).some((r) => /<\/?[a-z]/.test(r.text))).toBe(false);
   });
 });
+
+describe('meraAiLock.useFree', () => {
+  it.each(LOCALES)('%s has its own label', (file) => {
+    const label = JSON.parse(readFileSync(join(DIR, file), 'utf8')).meraAiLock?.useFree;
+    expect(typeof label).toBe('string');
+    expect(label.trim()).not.toBe('');
+    if (file !== 'en.json') expect(label).not.toBe("No, I'll use the free version");
+  });
+});
