@@ -998,20 +998,19 @@
     "errorDescription": "Imeshindwa kufuta data. Tafadhali jaribu tena.",
     "keeps": {
       "title": "Mera inachohifadhi kukuhusu",
-      "plan": "Mpango wako. Rekodi za malipo kutoka App Store au Google Play huhifadhiwa kwa muda ambao sheria inahitaji.",
       "signInRecordIos": "Rekodi ya kuingia kwa simu hii, itafutwa pamoja na akaunti yako. Ukaguzi wa Apple wa kuthibitisha kuwa hii ni programu halisi hauhifadhiwi.",
       "signInRecordAndroid": "Rekodi ya kuingia kwa simu hii, si kitambulisho cha simu yako, itafutwa pamoja na akaunti yako. Ukaguzi wa Google wa kuthibitisha kuwa hii ni programu halisi hauhifadhiwi.",
-      "signInRecordGeneric": "Rekodi ya kuingia kwa simu hii, itafutwa pamoja na akaunti yako. Ukaguzi wa Apple au Google wa kuthibitisha kuwa hii ni programu halisi hauhifadhiwi.",
       "usage": "Kiasi cha maandishi yaliyosimbwa ambayo Mera ilituma kusomwa kwa ajili yako kila siku na katika maombi mangapi (si maandishi yenyewe), makala ngapi zilitumwa kwenye simu hii kila siku, wakati ulipofikia usomaji wa kila siku wa mpango wako, na siku ulizotumia Mera. Huhifadhiwa kwa siku 90. Kuingia hakuhifadhi anwani ya IP wala taarifa za kivinjari.",
       "topics": "Misemo ya mada, ikihifadhiwa kwa maandishi yake pekee bila chochote kinachokuunganisha nayo, na hufutwa baada ya siku 14 bila kutumika.",
-      "privacyLink": "Soma sera ya faragha"
+      "privacyLink": "Soma sera ya faragha",
+      "planAppStore": "Mpango wako. Rekodi za malipo kutoka App Store huhifadhiwa kwa muda ambao sheria inahitaji.",
+      "planPlayStore": "Mpango wako. Rekodi za malipo kutoka Google Play huhifadhiwa kwa muda ambao sheria inahitaji."
     },
     "backupHint": "Nakala iliyosimbwa, ili simu mpya isianzie kwenye sifuri",
     "clearHistoryHint": "Kwenye simu hii",
     "clearHistoryTitle": "Futa historia ya kusoma",
     "clearProfileHint": "Ukweli wako, mada zake, na maeneo yaliyohifadhiwa pamoja nazo",
     "clearProfileTitle": "Futa wasifu",
-    "deleteAccountHint": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi kwenye App Store au Google Play. Hii haiwezi kutenduliwa.",
     "deleteGroup": "Futa",
     "exportHint": "Siku 30 zilizopita, kama JSON",
     "intro": "Hifadhi nakala ya kile Mera inachohifadhi kwenye simu hii, kitazame, kichukue nawe, au ukifute.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Makala zilizopakuliwa, alama na maelezo. Mera itazipakua na kuzipima tena.",
     "clearFeedCacheBody": "Hii inafuta kila makala, alama na maelezo yaliyopakuliwa kwenye simu hii, kisha inapakua na kupima habari zako tena. Ukweli wako na mada zako zitabaki.",
     "feedCacheClearedTitle": "Kumbukumbu ya mlisho imefutwa",
-    "feedCacheClearedBody": "Mera inapakua na kupima habari zako tena."
+    "feedCacheClearedBody": "Mera inapakua na kupima habari zako tena.",
+    "deleteAccountHintAppStore": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi kwenye App Store. Hii haiwezi kutenduliwa.",
+    "deleteAccountHintPlayStore": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi kwenye Google Play. Hii haiwezi kutenduliwa."
   },
   "backup": {
     "title": "Nakala ya akiba",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Imehifadhiwa",
     "where": "Wapi",
     "restoreSourceIcloud": "Nakala rudufu zilizotengenezwa kwenye iPhone iliyoingia kwenye iCloud hii",
-    "restoreSourceDrive": "Nakala rudufu zilizotengenezwa kwenye simu yoyote, iPhone au Android",
+    "restoreSourceDrive": "Nakala rudufu zilizotengenezwa kwenye simu yoyote",
     "foundExisting": "Tayari una nakala rudufu katika {{provider}} kutoka {{date}}.",
     "foundExistingUndated": "Tayari una nakala rudufu katika {{provider}}.",
     "restoreIt": "Irejeshe",

@@ -998,20 +998,19 @@
     "errorDescription": "Andmete kustutamine ebaõnnestus. Palun proovi uuesti.",
     "keeps": {
       "title": "Mida Mera sinu kohta hoiab",
-      "plan": "Sinu tellimus. App Store'i või Google Play arveldusandmeid hoitakse seni, kuni seadus seda nõuab.",
       "signInRecordIos": "Selle telefoni sisselogimiskirje, mis kustub koos sinu kontoga. Apple'i kontrolli, et see on õige rakendus, ei hoita.",
       "signInRecordAndroid": "Selle telefoni sisselogimiskirje, mitte telefoni ID, mis kustub koos sinu kontoga. Google'i kontrolli, et see on õige rakendus, ei hoita.",
-      "signInRecordGeneric": "Selle telefoni sisselogimiskirje, mis kustub koos sinu kontoga. Apple'i või Google'i kontrolli, et see on õige rakendus, ei hoita.",
       "usage": "Iga päev Mera jaoks loetavaks saadetud krüpteeritud teksti hulk ja mitmes päringus (mitte tekst ise), iga päev sellesse telefoni saadetud artiklite arv, millal jõudsid oma tellimuse päevase lugemiseni ning mis päevadel Merat kasutasid. Hoitakse 90 päeva. Sisselogimisel ei hoita IP-aadressi ega brauseri andmeid.",
       "topics": "Teemafraasid, mida hoitakse ainult nende tekstina ilma seoseta sinuga, ja need kustutatakse 14 päeva pärast, kui neid ei kasutata.",
-      "privacyLink": "Loe privaatsuspoliitikat"
+      "privacyLink": "Loe privaatsuspoliitikat",
+      "planAppStore": "Sinu tellimus. App Store'i arveldusandmeid hoitakse seni, kuni seadus seda nõuab.",
+      "planPlayStore": "Sinu tellimus. Google Play arveldusandmeid hoitakse seni, kuni seadus seda nõuab."
     },
     "backupHint": "Krüpteeritud koopia, et uus telefon ei peaks nullist alustama",
     "clearHistoryHint": "Selles telefonis",
     "clearHistoryTitle": "Tühjenda lugemisajalugu",
     "clearProfileHint": "Sinu faktid, nende teemad ja nendega salvestatud kohad",
     "clearProfileTitle": "Tühjenda profiil",
-    "deleteAccountHint": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle App Store'is või Google Play'is. Seda ei saa tagasi võtta.",
     "deleteGroup": "Kustuta",
     "exportHint": "Viimased 30 päeva, JSON-vormingus",
     "intro": "Varunda see, mida Mera selles telefonis hoiab, vaata seda üle, võta kaasa või kustuta.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Allalaaditud artiklid, hinded ja märkmed. Mera laadib need uuesti alla ja hindab uuesti.",
     "clearFeedCacheBody": "See kustutab selles telefonis kõik allalaaditud artiklid, hinded ja märkmed ning seejärel laadib ja hindab uudised uuesti. Sinu faktid ja teemad jäävad alles.",
     "feedCacheClearedTitle": "Voo vahemälu tühjendatud",
-    "feedCacheClearedBody": "Mera laadib ja hindab sinu uudiseid uuesti."
+    "feedCacheClearedBody": "Mera laadib ja hindab sinu uudiseid uuesti.",
+    "deleteAccountHintAppStore": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle App Store'is. Seda ei saa tagasi võtta.",
+    "deleteAccountHintPlayStore": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle Google Play'is. Seda ei saa tagasi võtta."
   },
   "backup": {
     "title": "Varukoopia",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Salvestatud",
     "where": "Kus",
     "restoreSourceIcloud": "Varukoopiad, mis on tehtud selle iCloudiga sisse logitud iPhone'is",
-    "restoreSourceDrive": "Varukoopiad, mis on tehtud mis tahes telefonis, iPhone'is või Androidis",
+    "restoreSourceDrive": "Varukoopiad, mis on tehtud mis tahes telefonis",
     "foundExisting": "Sul on juba varukoopia teenuses {{provider}} kuupäevaga {{date}}.",
     "foundExistingUndated": "Sul on juba varukoopia teenuses {{provider}}.",
     "restoreIt": "Taasta see",

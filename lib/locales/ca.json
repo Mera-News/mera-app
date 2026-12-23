@@ -1032,20 +1032,19 @@
     "errorDescription": "No s'han pogut esborrar les dades. Torna-ho a provar.",
     "keeps": {
       "title": "Què guarda Mera sobre tu",
-      "plan": "El teu pla. Els registres de facturació de l'App Store o de Google Play es conserven mentre ho exigeixi la llei.",
       "signInRecordIos": "Un registre d'inici de sessió d'aquest telèfon, que s'esborra amb el teu compte. No es conserva la comprovació d'Apple que aquesta és l'app real.",
       "signInRecordAndroid": "Un registre d'inici de sessió d'aquest telèfon, sense l'ID del telèfon, que s'esborra amb el teu compte. No es conserva la comprovació de Google que aquesta és l'app real.",
-      "signInRecordGeneric": "Un registre d'inici de sessió d'aquest telèfon, que s'esborra amb el teu compte. No es conserva la comprovació d'Apple o de Google que aquesta és l'app real.",
       "usage": "Quant text xifrat ha enviat Mera perquè es llegís per a tu cada dia i en quantes sol·licituds (mai el text en si), quants articles s'han enviat a aquest telèfon cada dia, quan has arribat a la lectura diària del teu pla i quins dies has usat Mera. Es conserva durant 90 dies. Els inicis de sessió no guarden cap adreça IP ni dades del navegador.",
       "topics": "Frases de temes, emmagatzemades només pel seu text sense res que les relacioni amb tu, i esborrades després de 14 dies sense usar-se.",
-      "privacyLink": "Llegeix la política de privacitat"
+      "privacyLink": "Llegeix la política de privacitat",
+      "planAppStore": "El teu pla. Els registres de facturació de l'App Store es conserven mentre ho exigeixi la llei.",
+      "planPlayStore": "El teu pla. Els registres de facturació de Google Play es conserven mentre ho exigeixi la llei."
     },
     "backupHint": "Una còpia xifrada, perquè un telèfon nou no comenci de zero",
     "clearHistoryHint": "En aquest telèfon",
     "clearHistoryTitle": "Esborra l'historial de lectura",
     "clearProfileHint": "Els teus fets, els seus temes i els llocs guardats amb ells",
     "clearProfileTitle": "Esborra el perfil",
-    "deleteAccountHint": "El teu compte i tot el que Mera guarda en aquest telèfon. Una subscripció de la botiga continua activa fins que la cancel·lis a l'App Store o a Google Play. Això no es pot desfer.",
     "deleteGroup": "Esborra",
     "exportHint": "Últims 30 dies, en JSON",
     "intro": "Fes una còpia de seguretat del que Mera guarda en aquest telèfon, mira-ho, emporta-t'ho o esborra-ho.",
@@ -1065,7 +1064,9 @@
     "clearFeedCacheHint": "Articles descarregats, puntuacions i notes. Mera els torna a obtenir i puntuar.",
     "clearFeedCacheBody": "Això esborra tots els articles descarregats, puntuacions i notes d'aquest telèfon, i després torna a obtenir i puntuar les notícies. Els teus fets i temes es mantenen.",
     "feedCacheClearedTitle": "Memòria cau del feed esborrada",
-    "feedCacheClearedBody": "Mera està tornant a obtenir i puntuar les teves notícies."
+    "feedCacheClearedBody": "Mera està tornant a obtenir i puntuar les teves notícies.",
+    "deleteAccountHintAppStore": "El teu compte i tot el que Mera guarda en aquest telèfon. Una subscripció de la botiga continua activa fins que la cancel·lis a l'App Store. Això no es pot desfer.",
+    "deleteAccountHintPlayStore": "El teu compte i tot el que Mera guarda en aquest telèfon. Una subscripció de la botiga continua activa fins que la cancel·lis a Google Play. Això no es pot desfer."
   },
   "backup": {
     "title": "Còpia de seguretat",
@@ -1151,7 +1152,7 @@
     "stepSaved": "Desat",
     "where": "On",
     "restoreSourceIcloud": "Còpies de seguretat fetes en un iPhone amb aquest iCloud",
-    "restoreSourceDrive": "Còpies de seguretat fetes en qualsevol telèfon, iPhone o Android",
+    "restoreSourceDrive": "Còpies de seguretat fetes en qualsevol telèfon",
     "foundExisting": "Ja tens una còpia de seguretat a {{provider}} del {{date}}.",
     "foundExistingUndated": "Ja tens una còpia de seguretat a {{provider}}.",
     "restoreIt": "Restaura-la",

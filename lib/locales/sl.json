@@ -1066,20 +1066,19 @@
     "errorDescription": "Podatkov ni bilo mogoče izbrisati. Poskusi znova.",
     "keeps": {
       "title": "Kaj Mera hrani o tebi",
-      "plan": "Vaš paket. Računi iz App Store ali Google Play se hranijo, dokler to zahteva zakon.",
       "signInRecordIos": "Zapis prijave za ta telefon, izbrisan skupaj z računom. Preverjanje Applea, da je to pristna aplikacija, se ne hrani.",
       "signInRecordAndroid": "Zapis prijave za ta telefon, ne ID vašega telefona, izbrisan skupaj z računom. Preverjanje Googla, da je to pristna aplikacija, se ne hrani.",
-      "signInRecordGeneric": "Zapis prijave za ta telefon, izbrisan skupaj z računom. Preverjanje Applea ali Googla, da je to pristna aplikacija, se ne hrani.",
       "usage": "Koliko šifriranega besedila je Mera vsak dan poslala v obdelavo za vas in v koliko zahtevkih (nikoli samega besedila), koliko člankov je bilo vsak dan poslanih na ta telefon, kdaj ste dosegli dnevno branje svojega paketa in kateri dnevi ste uporabljali Mera. Hrani se 90 dni. Prijave ne hranijo naslova IP ali podrobnosti brskalnika.",
       "topics": "Fraze tem, shranjene samo z njihovim besedilom brez povezave s tabo, izbrisane po 14 dneh neuporabe.",
-      "privacyLink": "Preberi politiko zasebnosti"
+      "privacyLink": "Preberi politiko zasebnosti",
+      "planAppStore": "Vaš paket. Računi iz App Store se hranijo, dokler to zahteva zakon.",
+      "planPlayStore": "Vaš paket. Računi iz Google Play se hranijo, dokler to zahteva zakon."
     },
     "backupHint": "Šifrirana kopija, da novi telefon ne začne od nič",
     "clearHistoryHint": "Na tem telefonu",
     "clearHistoryTitle": "Počisti zgodovino branja",
     "clearProfileHint": "Vaša dejstva, njihove teme in kraji, shranjeni z njimi",
     "clearProfileTitle": "Počisti profil",
-    "deleteAccountHint": "Vaš račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličete v App Store ali Google Play. Tega ni mogoče razveljaviti.",
     "deleteGroup": "Izbriši",
     "exportHint": "Zadnjih 30 dni, v formatu JSON",
     "intro": "Shranite kopijo tega, kar Mera hrani na tem telefonu, si jo oglejte, vzemite s seboj ali izbrišite.",
@@ -1100,7 +1099,9 @@
     "clearFeedCacheHint": "Preneseni članki, ocene in opombe. Mera jih znova prenese in oceni.",
     "clearFeedCacheBody": "S tem na tem telefonu izbrišete vse prenesene članke, ocene in opombe ter nato znova prenesete in ocenite svoje novice. Vaša dejstva in teme ostanejo.",
     "feedCacheClearedTitle": "Predpomnilnik toka je počiščen",
-    "feedCacheClearedBody": "Mera znova prenaša in ocenjuje vaše novice."
+    "feedCacheClearedBody": "Mera znova prenaša in ocenjuje vaše novice.",
+    "deleteAccountHintAppStore": "Vaš račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličete v App Store. Tega ni mogoče razveljaviti.",
+    "deleteAccountHintPlayStore": "Vaš račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličete v Google Play. Tega ni mogoče razveljaviti."
   },
   "backup": {
     "title": "Varnostna kopija",
@@ -1188,7 +1189,7 @@
     "stepSaved": "Shranjeno",
     "where": "Kje",
     "restoreSourceIcloud": "Varnostne kopije, ustvarjene na iPhonu, prijavljenem v ta iCloud",
-    "restoreSourceDrive": "Varnostne kopije, ustvarjene na katerem koli telefonu, iPhonu ali Androidu",
+    "restoreSourceDrive": "Varnostne kopije, ustvarjene na katerem koli telefonu",
     "foundExisting": "Varnostno kopijo v {{provider}} že imate z dne {{date}}.",
     "foundExistingUndated": "Varnostno kopijo v {{provider}} že imate.",
     "restoreIt": "Obnovi jo",

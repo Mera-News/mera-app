@@ -634,20 +634,19 @@
     "exportHistoryEmptyDescription": "Vous n'avez lu aucun article au cours des 30 derniers jours.",
     "keeps": {
       "title": "Ce que Mera conserve sur vous",
-      "plan": "Votre forfait. Les données de facturation de l'App Store ou de Google Play sont conservées aussi longtemps que la loi l'exige.",
       "signInRecordIos": "Une trace de connexion pour ce téléphone, supprimée avec votre compte. La vérification d'Apple indiquant qu'il s'agit de la vraie app n'est pas conservée.",
       "signInRecordAndroid": "Une trace de connexion pour ce téléphone, pas l'identifiant de votre téléphone, supprimée avec votre compte. La vérification de Google indiquant qu'il s'agit de la vraie app n'est pas conservée.",
-      "signInRecordGeneric": "Une trace de connexion pour ce téléphone, supprimée avec votre compte. La vérification d'Apple ou de Google indiquant qu'il s'agit de la vraie app n'est pas conservée.",
       "usage": "Combien de texte chiffré Mera a envoyé pour être lu pour vous chaque jour, et en combien de requêtes (jamais le texte lui-même), combien d'articles ont été envoyés à ce téléphone chaque jour, quand vous avez atteint la lecture quotidienne de votre forfait, et les jours où vous avez utilisé Mera. Conservé pendant 90 jours. Les connexions ne gardent ni adresse IP ni détails du navigateur.",
       "topics": "Les expressions de sujet, stockées par leur seul texte sans rien qui les relie à vous, et supprimées après 14 jours sans utilisation.",
-      "privacyLink": "Lire la politique de confidentialité"
+      "privacyLink": "Lire la politique de confidentialité",
+      "planAppStore": "Votre forfait. Les données de facturation de l'App Store sont conservées aussi longtemps que la loi l'exige.",
+      "planPlayStore": "Votre forfait. Les données de facturation de Google Play sont conservées aussi longtemps que la loi l'exige."
     },
     "backupHint": "Une copie chiffrée, pour qu'un nouveau téléphone ne parte pas de zéro",
     "clearHistoryHint": "Sur ce téléphone",
     "clearHistoryTitle": "Effacer l'historique de lecture",
     "clearProfileHint": "Vos faits, leurs sujets et les lieux enregistrés avec eux",
     "clearProfileTitle": "Effacer le profil",
-    "deleteAccountHint": "Votre compte et tout ce que Mera conserve sur ce téléphone. Un abonnement pris via un store reste actif tant que vous ne l'annulez pas dans l'App Store ou Google Play. Cette action est irréversible.",
     "deleteGroup": "Supprimer",
     "exportHint": "30 derniers jours, au format JSON",
     "intro": "Sauvegardez ce que Mera conserve sur ce téléphone, consultez-le, emportez-le ou supprimez-le.",
@@ -666,7 +665,9 @@
     "clearFeedCacheHint": "Articles téléchargés, scores et notes. Mera les récupère et les évalue à nouveau.",
     "clearFeedCacheBody": "Cela supprime sur ce téléphone chaque article téléchargé, score et note, puis récupère et évalue à nouveau vos actualités. Vos faits et vos sujets restent.",
     "feedCacheClearedTitle": "Cache du fil vidé",
-    "feedCacheClearedBody": "Mera récupère et évalue à nouveau vos actualités."
+    "feedCacheClearedBody": "Mera récupère et évalue à nouveau vos actualités.",
+    "deleteAccountHintAppStore": "Votre compte et tout ce que Mera conserve sur ce téléphone. Un abonnement pris via un store reste actif tant que vous ne l'annulez pas dans l'App Store. Cette action est irréversible.",
+    "deleteAccountHintPlayStore": "Votre compte et tout ce que Mera conserve sur ce téléphone. Un abonnement pris via un store reste actif tant que vous ne l'annulez pas dans Google Play. Cette action est irréversible."
   },
   "preferences": {
     "notifications": "Notifications",
@@ -2573,7 +2574,7 @@
     "stepSaved": "Enregistré",
     "where": "Où",
     "restoreSourceIcloud": "Sauvegardes faites sur un iPhone connecté à cet iCloud",
-    "restoreSourceDrive": "Sauvegardes faites sur n'importe quel téléphone, iPhone ou Android",
+    "restoreSourceDrive": "Sauvegardes faites sur n'importe quel téléphone",
     "foundExisting": "Vous avez déjà une sauvegarde dans {{provider}} datant du {{date}}.",
     "foundExistingUndated": "Vous avez déjà une sauvegarde dans {{provider}}.",
     "restoreIt": "La restaurer",

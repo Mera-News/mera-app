@@ -626,20 +626,19 @@
     "exportHistoryEmptyDescription": "Je hebt de afgelopen 30 dagen geen artikelen gelezen.",
     "keeps": {
       "title": "Wat Mera over je bewaart",
-      "plan": "Je abonnement. Factuurgegevens van de App Store of Google Play bewaren we zo lang als de wet vereist.",
       "signInRecordIos": "Een inlogregistratie voor deze telefoon, die met je account wordt verwijderd. De controle van Apple dat dit de echte app is, bewaren we niet.",
       "signInRecordAndroid": "Een inlogregistratie voor deze telefoon, niet de ID van je telefoon, die met je account wordt verwijderd. De controle van Google dat dit de echte app is, bewaren we niet.",
-      "signInRecordGeneric": "Een inlogregistratie voor deze telefoon, die met je account wordt verwijderd. De controle van Apple of Google dat dit de echte app is, bewaren we niet.",
       "usage": "Hoeveel versleutelde tekst Mera per dag naar het lezen voor je heeft gestuurd en in hoeveel verzoeken (nooit de tekst zelf), hoeveel artikelen er per dag naar deze telefoon zijn gestuurd, wanneer je het dagelijkse lezen van je abonnement hebt bereikt, en op welke dagen je Mera hebt gebruikt. Bewaard gedurende 90 dagen. Bij inloggen bewaren we geen IP-adres of browsergegevens.",
       "topics": "Onderwerpzinnen, alleen op hun tekst opgeslagen zonder iets dat ze aan jou koppelt, en verwijderd na 14 dagen zonder gebruik.",
-      "privacyLink": "Lees het privacybeleid"
+      "privacyLink": "Lees het privacybeleid",
+      "planAppStore": "Je abonnement. Factuurgegevens van de App Store bewaren we zo lang als de wet vereist.",
+      "planPlayStore": "Je abonnement. Factuurgegevens van Google Play bewaren we zo lang als de wet vereist."
     },
     "backupHint": "Een versleutelde kopie, zodat een nieuwe telefoon niet van nul begint",
     "clearHistoryHint": "Op deze telefoon",
     "clearHistoryTitle": "Leesgeschiedenis wissen",
     "clearProfileHint": "Je feiten, hun onderwerpen en de plaatsen die ermee zijn opgeslagen",
     "clearProfileTitle": "Profiel wissen",
-    "deleteAccountHint": "Je account en alles wat Mera op deze telefoon bewaart. Een abonnement via de store blijft doorlopen totdat je het opzegt in de App Store of Google Play. Dit kan niet ongedaan worden gemaakt.",
     "deleteGroup": "Verwijderen",
     "exportHint": "Afgelopen 30 dagen, als JSON",
     "intro": "Maak een back-up van wat Mera op deze telefoon bewaart, bekijk het, neem het mee of verwijder het.",
@@ -658,7 +657,9 @@
     "clearFeedCacheHint": "Gedownloade artikelen, scores en notities. Mera haalt ze opnieuw op en geeft ze opnieuw een score.",
     "clearFeedCacheBody": "Hiermee verwijder je alle gedownloade artikelen, scores en notities op deze telefoon, waarna Mera je nieuws opnieuw ophaalt en beoordeelt. Je feiten en onderwerpen blijven bewaard.",
     "feedCacheClearedTitle": "Feedcache gewist",
-    "feedCacheClearedBody": "Mera haalt je nieuws opnieuw op en beoordeelt het."
+    "feedCacheClearedBody": "Mera haalt je nieuws opnieuw op en beoordeelt het.",
+    "deleteAccountHintAppStore": "Je account en alles wat Mera op deze telefoon bewaart. Een abonnement via de store blijft doorlopen totdat je het opzegt in de App Store. Dit kan niet ongedaan worden gemaakt.",
+    "deleteAccountHintPlayStore": "Je account en alles wat Mera op deze telefoon bewaart. Een abonnement via de store blijft doorlopen totdat je het opzegt in Google Play. Dit kan niet ongedaan worden gemaakt."
   },
   "preferences": {
     "notifications": "Meldingen",
@@ -2560,7 +2561,7 @@
     "stepSaved": "Opgeslagen",
     "where": "Waar",
     "restoreSourceIcloud": "Back-ups gemaakt op een iPhone die is ingelogd op deze iCloud",
-    "restoreSourceDrive": "Back-ups gemaakt op elke telefoon, iPhone of Android",
+    "restoreSourceDrive": "Back-ups gemaakt op elke telefoon",
     "foundExisting": "Je hebt al een back-up in {{provider}} van {{date}}.",
     "foundExistingUndated": "Je hebt al een back-up in {{provider}}.",
     "restoreIt": "Herstel deze",

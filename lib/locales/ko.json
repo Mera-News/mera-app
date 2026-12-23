@@ -609,20 +609,19 @@
     "exportHistoryEmptyDescription": "지난 30일간 읽은 기사가 없습니다.",
     "keeps": {
       "title": "메라가 보관하는 내 정보",
-      "plan": "요금제. App Store 또는 Google Play의 결제 기록은 법이 요구하는 기간 동안 보관합니다.",
       "signInRecordIos": "이 휴대폰의 로그인 기록이며, 계정과 함께 삭제됩니다. 진짜 앱인지 확인하는 Apple의 검사 결과는 보관하지 않습니다.",
       "signInRecordAndroid": "휴대폰 ID가 아닌 이 휴대폰의 로그인 기록이며, 계정과 함께 삭제됩니다. 진짜 앱인지 확인하는 Google의 검사 결과는 보관하지 않습니다.",
-      "signInRecordGeneric": "이 휴대폰의 로그인 기록이며, 계정과 함께 삭제됩니다. 진짜 앱인지 확인하는 Apple 또는 Google의 검사 결과는 보관하지 않습니다.",
       "usage": "메라가 매일 회원님을 위해 읽도록 보낸 암호화된 텍스트의 양과 요청 횟수(텍스트 내용 자체는 제외), 이 휴대폰으로 보낸 기사 수, 요금제의 하루 읽기 분량에 도달한 시점, 메라를 사용한 날짜를 하루 단위로 기록합니다. 90일 동안 보관합니다. 로그인 시 IP 주소나 브라우저 정보는 보관하지 않습니다.",
       "topics": "주제 문구. 텍스트로만 저장되고 나와 연결되는 정보가 없으며, 14일 동안 쓰이지 않으면 삭제됩니다.",
-      "privacyLink": "개인정보처리방침 읽기"
+      "privacyLink": "개인정보처리방침 읽기",
+      "planAppStore": "요금제. App Store의 결제 기록은 법이 요구하는 기간 동안 보관합니다.",
+      "planPlayStore": "요금제. Google Play의 결제 기록은 법이 요구하는 기간 동안 보관합니다."
     },
     "backupHint": "암호화된 사본입니다. 새 휴대폰을 처음부터 시작하지 않아도 됩니다.",
     "clearHistoryHint": "이 휴대폰에 있는 기록",
     "clearHistoryTitle": "열람 기록 지우기",
     "clearProfileHint": "회원님의 사실, 그 토픽, 함께 저장된 장소",
     "clearProfileTitle": "프로필 지우기",
-    "deleteAccountHint": "계정과 메라가 이 휴대폰에 보관하는 모든 것이 삭제됩니다. 스토어 구독은 App Store 또는 Google Play에서 해지할 때까지 계속 유지됩니다. 이 작업은 되돌릴 수 없습니다.",
     "deleteGroup": "삭제",
     "exportHint": "지난 30일, JSON 형식",
     "intro": "메라가 이 휴대폰에 보관하는 데이터를 백업하고, 살펴보고, 가져가거나, 삭제할 수 있습니다.",
@@ -640,7 +639,9 @@
     "clearFeedCacheHint": "다운로드한 기사, 점수, 메모예요. 메라가 다시 가져와서 점수를 매겨요.",
     "clearFeedCacheBody": "이 휴대폰에 있는 다운로드한 기사, 점수, 메모를 모두 삭제한 뒤 메라가 뉴스를 다시 가져와 점수를 매겨요. 내 사실과 관심 주제는 그대로 남아요.",
     "feedCacheClearedTitle": "피드 캐시를 지웠어요",
-    "feedCacheClearedBody": "메라가 뉴스를 다시 가져와 점수를 매기고 있어요."
+    "feedCacheClearedBody": "메라가 뉴스를 다시 가져와 점수를 매기고 있어요.",
+    "deleteAccountHintAppStore": "계정과 메라가 이 휴대폰에 보관하는 모든 것이 삭제됩니다. 스토어 구독은 App Store에서 해지할 때까지 계속 유지됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "deleteAccountHintPlayStore": "계정과 메라가 이 휴대폰에 보관하는 모든 것이 삭제됩니다. 스토어 구독은 Google Play에서 해지할 때까지 계속 유지됩니다. 이 작업은 되돌릴 수 없습니다."
   },
   "preferences": {
     "notifications": "알림",
@@ -2535,7 +2536,7 @@
     "stepSaved": "저장됨",
     "where": "위치",
     "restoreSourceIcloud": "이 iCloud에 로그인된 iPhone에서 만든 백업",
-    "restoreSourceDrive": "iPhone이든 Android든, 모든 휴대폰에서 만든 백업",
+    "restoreSourceDrive": "모든 휴대폰에서 만든 백업",
     "foundExisting": "{{provider}}에 {{date}} 백업이 이미 있어요.",
     "foundExistingUndated": "{{provider}}에 이미 백업이 있어요.",
     "restoreIt": "복원하기",

@@ -1032,20 +1032,19 @@
     "errorDescription": "Non se puideron borrar os datos. Téntao de novo.",
     "keeps": {
       "title": "O que Mera conserva sobre ti",
-      "plan": "O teu plan. Os rexistros de facturación da App Store ou de Google Play consérvanse durante o tempo que a lei exixe.",
       "signInRecordIos": "Un rexistro de inicio de sesión deste teléfono, que se borra coa túa conta. Non se conserva a comprobación de Apple de que esta é a aplicación real.",
       "signInRecordAndroid": "Un rexistro de inicio de sesión deste teléfono, non o ID do teléfono, que se borra coa túa conta. Non se conserva a comprobación de Google de que esta é a aplicación real.",
-      "signInRecordGeneric": "Un rexistro de inicio de sesión deste teléfono, que se borra coa túa conta. Non se conserva a comprobación de Apple ou de Google de que esta é a aplicación real.",
       "usage": "A cantidade de texto cifrado que Mera enviou para ser lido por ti cada día e en cantas solicitudes (nunca o texto en si), cantos artigos se enviaron a este teléfono cada día, cando chegaches ao límite diario de lectura do teu plan e que días usaches Mera. Consérvase durante 90 días. Os inicios de sesión non conservan enderezo IP nin datos do navegador.",
       "topics": "Frases de temas, almacenadas só polo seu texto sen nada que as vincule a ti, e borradas tras 14 días sen uso.",
-      "privacyLink": "Le a política de privacidade"
+      "privacyLink": "Le a política de privacidade",
+      "planAppStore": "O teu plan. Os rexistros de facturación da App Store consérvanse durante o tempo que a lei exixe.",
+      "planPlayStore": "O teu plan. Os rexistros de facturación de Google Play consérvanse durante o tempo que a lei exixe."
     },
     "backupHint": "Unha copia cifrada, para que un teléfono novo non empece desde cero",
     "clearHistoryHint": "Neste teléfono",
     "clearHistoryTitle": "Borrar o historial de lectura",
     "clearProfileHint": "Os teus datos, os seus temas e os lugares gardados con eles",
     "clearProfileTitle": "Borrar o perfil",
-    "deleteAccountHint": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles na App Store ou en Google Play. Non se pode desfacer.",
     "deleteGroup": "Borrar",
     "exportHint": "Últimos 30 días, en JSON",
     "intro": "Fai unha copia de seguranza do que Mera garda neste teléfono, consúltao, lévao contigo ou bórrao.",
@@ -1065,7 +1064,9 @@
     "clearFeedCacheHint": "Artigos descargados, puntuacións e notas. Mera volve descargalos e puntualos.",
     "clearFeedCacheBody": "Isto borra neste teléfono todos os artigos descargados, puntuacións e notas, e despois volve buscar e puntuar as túas noticias. Os teus datos e temas quedan.",
     "feedCacheClearedTitle": "Caché do feed borrada",
-    "feedCacheClearedBody": "Mera está volvendo buscar e puntuar as túas noticias."
+    "feedCacheClearedBody": "Mera está volvendo buscar e puntuar as túas noticias.",
+    "deleteAccountHintAppStore": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles na App Store. Non se pode desfacer.",
+    "deleteAccountHintPlayStore": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles en Google Play. Non se pode desfacer."
   },
   "backup": {
     "title": "Copia de seguranza",
@@ -1151,7 +1152,7 @@
     "stepSaved": "Gardado",
     "where": "Onde",
     "restoreSourceIcloud": "Copias feitas nun iPhone con sesión iniciada en este iCloud",
-    "restoreSourceDrive": "Copias feitas en calquera teléfono, iPhone ou Android",
+    "restoreSourceDrive": "Copias feitas en calquera teléfono",
     "foundExisting": "Xa tes unha copia de seguridade en {{provider}} de {{date}}.",
     "foundExistingUndated": "Xa tes unha copia de seguridade en {{provider}}.",
     "restoreIt": "Restaurala",

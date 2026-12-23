@@ -626,20 +626,19 @@
     "exportHistoryEmptyDescription": "Son 30 gün içinde hiçbir makale okumadınız.",
     "keeps": {
       "title": "Mera sizinle ilgili neleri saklar",
-      "plan": "Planınız. App Store veya Google Play'den gelen fatura kayıtları yasanın gerektirdiği süre boyunca saklanır.",
       "signInRecordIos": "Bu telefon için hesabınızla birlikte silinen bir giriş kaydı. Apple'ın bunun gerçek uygulama olduğuna dair kontrolü saklanmaz.",
       "signInRecordAndroid": "Bu telefon için telefonunuzun kimliği olmayan, hesabınızla birlikte silinen bir giriş kaydı. Google'ın bunun gerçek uygulama olduğuna dair kontrolü saklanmaz.",
-      "signInRecordGeneric": "Bu telefon için hesabınızla birlikte silinen bir giriş kaydı. Apple veya Google'ın bunun gerçek uygulama olduğuna dair kontrolü saklanmaz.",
       "usage": "Mera'nın senin için okunmak üzere gönderdiği şifreli metnin her gün ne kadarı ve kaç istekte (metnin kendisi hiçbir zaman değil), her gün bu telefona kaç makale gönderildiği, planının günlük okumasına ne zaman ulaştığın ve Mera'yı hangi günler kullandığın. 90 gün saklanır. Girişlerde IP adresi veya tarayıcı bilgisi saklanmaz.",
       "topics": "Konu ifadeleri, yalnızca metinleriyle ve sizinle hiçbir bağlantı olmadan saklanır, 14 gün kullanılmazsa silinir.",
-      "privacyLink": "Gizlilik politikasını okuyun"
+      "privacyLink": "Gizlilik politikasını okuyun",
+      "planAppStore": "Planınız. App Store'dan gelen fatura kayıtları yasanın gerektirdiği süre boyunca saklanır.",
+      "planPlayStore": "Planınız. Google Play'den gelen fatura kayıtları yasanın gerektirdiği süre boyunca saklanır."
     },
     "backupHint": "Şifreli bir kopya, yeni telefon sıfırdan başlamasın diye",
     "clearHistoryHint": "Bu telefonda",
     "clearHistoryTitle": "Okuma geçmişini temizle",
     "clearProfileHint": "Bilgileriniz, konuları ve onlarla kaydedilen yerler",
     "clearProfileTitle": "Profili temizle",
-    "deleteAccountHint": "Hesabın ve Mera'nın bu telefonda tuttuğu her şey. Mağaza aboneliği, App Store'dan veya Google Play'den iptal edene kadar devam eder. Bu geri alınamaz.",
     "deleteGroup": "Sil",
     "exportHint": "Son 30 gün, JSON olarak",
     "intro": "Mera'nın bu telefonda tuttuğu her şeyi yedekleyin, inceleyin, yanınıza alın ya da silin.",
@@ -658,7 +657,9 @@
     "clearFeedCacheHint": "İndirilen makaleler, puanlar ve notlar. Mera bunları yeniden çeker ve puanlar.",
     "clearFeedCacheBody": "Bu işlem, bu telefondaki indirilmiş tüm makaleleri, puanları ve notları siler, ardından haberlerini yeniden çekip puanlar. Gerçeklerin ve konuların kalır.",
     "feedCacheClearedTitle": "Akış önbelleği temizlendi",
-    "feedCacheClearedBody": "Mera haberlerini yeniden çekip puanlıyor."
+    "feedCacheClearedBody": "Mera haberlerini yeniden çekip puanlıyor.",
+    "deleteAccountHintAppStore": "Hesabın ve Mera'nın bu telefonda tuttuğu her şey. Mağaza aboneliği, App Store'dan iptal edene kadar devam eder. Bu geri alınamaz.",
+    "deleteAccountHintPlayStore": "Hesabın ve Mera'nın bu telefonda tuttuğu her şey. Mağaza aboneliği, Google Play'den iptal edene kadar devam eder. Bu geri alınamaz."
   },
   "preferences": {
     "notifications": "Bildirimler",
@@ -2562,7 +2563,7 @@
     "stepSaved": "Kaydedildi",
     "where": "Nerede",
     "restoreSourceIcloud": "Bu iCloud hesabına giriş yapılmış bir iPhone'da alınan yedekler",
-    "restoreSourceDrive": "iPhone veya Android olmak üzere herhangi bir telefonda alınan yedekler",
+    "restoreSourceDrive": "Herhangi bir telefonda alınan yedekler",
     "foundExisting": "{{provider}} hesabınızda {{date}} tarihli bir yedek zaten var.",
     "foundExistingUndated": "{{provider}} hesabınızda zaten bir yedek var.",
     "restoreIt": "Geri yükle",

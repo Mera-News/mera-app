@@ -5,7 +5,7 @@ import { Text } from '@/components/ui/text';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
 import { useSupportAction } from '@/lib/intercom';
@@ -270,7 +270,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
                         {/* Where it is billed, only for a store subscription. */}
                         {isPremium && (activeEntitlement?.store === 'APP_STORE' || activeEntitlement?.store === 'PLAY_STORE') ? (
                             <Text style={{ color: colors.ink3, fontSize: 13, lineHeight: 18, textAlign: 'center' }}>
-                                {activeEntitlement.store === 'APP_STORE' ? t('subscription.billedAppStore') : t('subscription.billedPlayStore')}
+                                {activeEntitlement.store === 'APP_STORE' ? t('subscription.billedAppStore') : Platform.OS === 'ios' ? null : t('subscription.billedPlayStore')}
                             </Text>
                         ) : null}
                     </ScrollView>

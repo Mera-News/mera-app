@@ -998,20 +998,19 @@
     "errorDescription": "Kunne ikke slette data. Prøv igen.",
     "keeps": {
       "title": "Hvad Mera gemmer om dig",
-      "plan": "Dit abonnement. Betalingsoplysninger fra App Store eller Google Play gemmes så længe loven kræver det.",
       "signInRecordIos": "En login-registrering for denne telefon slettes sammen med din konto. Apples kontrol af, at det er den rigtige app, gemmes ikke.",
       "signInRecordAndroid": "En login-registrering for denne telefon, ikke din telefons ID, slettes sammen med din konto. Googles kontrol af, at det er den rigtige app, gemmes ikke.",
-      "signInRecordGeneric": "En login-registrering for denne telefon slettes sammen med din konto. Apples eller Googles kontrol af, at det er den rigtige app, gemmes ikke.",
       "usage": "Hvor meget krypteret tekst Mera har sendt til behandling for dig hver dag, og i hvor mange forespørgsler (aldrig selve teksten), hvor mange artikler der er sendt til denne telefon hver dag, hvornår du nåede dagens læsegrænse for dit abonnement, og hvilke dage du brugte Mera. Gemmes i 90 dage. Login gemmer ingen IP-adresse eller browseroplysninger.",
       "topics": "Emnesætninger, gemt alene ud fra deres tekst uden noget, der knytter dem til dig, og slettes efter 14 dage uden brug.",
-      "privacyLink": "Læs privatlivspolitikken"
+      "privacyLink": "Læs privatlivspolitikken",
+      "planAppStore": "Dit abonnement. Betalingsoplysninger fra App Store gemmes så længe loven kræver det.",
+      "planPlayStore": "Dit abonnement. Betalingsoplysninger fra Google Play gemmes så længe loven kræver det."
     },
     "backupHint": "En krypteret kopi, så en ny telefon ikke starter fra nul",
     "clearHistoryHint": "På denne telefon",
     "clearHistoryTitle": "Ryd læsehistorik",
     "clearProfileHint": "Dine fakta, deres emner og stederne gemt sammen med dem",
     "clearProfileTitle": "Ryd profil",
-    "deleteAccountHint": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det i App Store eller Google Play. Dette kan ikke fortrydes.",
     "deleteGroup": "Slet",
     "exportHint": "Sidste 30 dage, som JSON",
     "intro": "Sikkerhedskopiér det Mera gemmer på denne telefon, se det, tag det med dig, eller slet det.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Hentede artikler, scorer og noter. Mera henter dem og scorer dem igen.",
     "clearFeedCacheBody": "Dette sletter alle hentede artikler, scorer og noter på denne telefon, og henter og scorer dine nyheder igen. Dine fakta og emner bliver.",
     "feedCacheClearedTitle": "Feedcache ryddet",
-    "feedCacheClearedBody": "Mera henter og scorer dine nyheder igen."
+    "feedCacheClearedBody": "Mera henter og scorer dine nyheder igen.",
+    "deleteAccountHintAppStore": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det i App Store. Dette kan ikke fortrydes.",
+    "deleteAccountHintPlayStore": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det i Google Play. Dette kan ikke fortrydes."
   },
   "backup": {
     "title": "Sikkerhedskopi",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Gemt",
     "where": "Hvor",
     "restoreSourceIcloud": "Backups lavet på en iPhone logget ind på denne iCloud",
-    "restoreSourceDrive": "Backups lavet på alle telefoner, iPhone eller Android",
+    "restoreSourceDrive": "Backups lavet på alle telefoner",
     "foundExisting": "Du har allerede en sikkerhedskopi i {{provider}} fra {{date}}.",
     "foundExistingUndated": "Du har allerede en sikkerhedskopi i {{provider}}.",
     "restoreIt": "Gendan den",

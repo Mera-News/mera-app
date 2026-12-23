@@ -630,20 +630,19 @@
     "exportHistoryEmptyDescription": "Non hai letto alcun articolo negli ultimi 30 giorni.",
     "keeps": {
       "title": "Cosa conserva Mera su di te",
-      "plan": "Il tuo piano. I dati di fatturazione di App Store o Google Play sono conservati per il tempo richiesto dalla legge.",
       "signInRecordIos": "Un record di accesso per questo telefono, eliminato con il tuo account. Il controllo di Apple che si tratta della vera app non viene conservato.",
       "signInRecordAndroid": "Un record di accesso per questo telefono, non l'ID del tuo telefono, eliminato con il tuo account. Il controllo di Google che si tratta della vera app non viene conservato.",
-      "signInRecordGeneric": "Un record di accesso per questo telefono, eliminato con il tuo account. Il controllo di Apple o Google che si tratta della vera app non viene conservato.",
       "usage": "Quanto testo cifrato Mera ha inviato per essere letto per te ogni giorno e in quante richieste (mai il testo stesso), un conteggio giornaliero degli articoli inviati a questo telefono, quando hai raggiunto la lettura giornaliera del tuo piano e i giorni in cui hai usato Mera. Conservato per 90 giorni. Gli accessi non conservano indirizzo IP né dati del browser.",
       "topics": "Frasi di argomento, salvate solo in base al testo senza nulla che le colleghi a te, ed eliminate dopo 14 giorni di inutilizzo.",
-      "privacyLink": "Leggi l'informativa sulla privacy"
+      "privacyLink": "Leggi l'informativa sulla privacy",
+      "planAppStore": "Il tuo piano. I dati di fatturazione di App Store sono conservati per il tempo richiesto dalla legge.",
+      "planPlayStore": "Il tuo piano. I dati di fatturazione di Google Play sono conservati per il tempo richiesto dalla legge."
     },
     "backupHint": "Una copia cifrata, così un nuovo telefono non parte da zero",
     "clearHistoryHint": "Su questo telefono",
     "clearHistoryTitle": "Cancella cronologia di lettura",
     "clearProfileHint": "I tuoi fatti, i loro argomenti e i luoghi salvati con essi",
     "clearProfileTitle": "Cancella profilo",
-    "deleteAccountHint": "Il tuo account e tutto ciò che Mera conserva su questo telefono. Un abbonamento acquistato tramite lo store continua finché non lo annulli nell'App Store o in Google Play. Non si può annullare.",
     "deleteGroup": "Elimina",
     "exportHint": "Ultimi 30 giorni, in JSON",
     "intro": "Salva una copia di ciò che Mera conserva su questo telefono, guardalo, portalo con te o eliminalo.",
@@ -662,7 +661,9 @@
     "clearFeedCacheHint": "Articoli scaricati, punteggi e note. Mera li scarica e li valuta di nuovo.",
     "clearFeedCacheBody": "Questo elimina ogni articolo scaricato, punteggio e nota su questo telefono, poi recupera e valuta di nuovo le tue notizie. I tuoi fatti e i tuoi argomenti restano.",
     "feedCacheClearedTitle": "Cache del feed svuotata",
-    "feedCacheClearedBody": "Mera sta recuperando e valutando di nuovo le tue notizie."
+    "feedCacheClearedBody": "Mera sta recuperando e valutando di nuovo le tue notizie.",
+    "deleteAccountHintAppStore": "Il tuo account e tutto ciò che Mera conserva su questo telefono. Un abbonamento acquistato tramite lo store continua finché non lo annulli nell'App Store. Non si può annullare.",
+    "deleteAccountHintPlayStore": "Il tuo account e tutto ciò che Mera conserva su questo telefono. Un abbonamento acquistato tramite lo store continua finché non lo annulli in Google Play. Non si può annullare."
   },
   "preferences": {
     "notifications": "Notifiche",
@@ -2568,7 +2569,7 @@
     "stepSaved": "Salvato",
     "where": "Dove",
     "restoreSourceIcloud": "Backup creati su un iPhone con accesso a questo iCloud",
-    "restoreSourceDrive": "Backup creati su qualsiasi telefono, iPhone o Android",
+    "restoreSourceDrive": "Backup creati su qualsiasi telefono",
     "foundExisting": "Hai già un backup in {{provider}} del {{date}}.",
     "foundExistingUndated": "Hai già un backup in {{provider}}.",
     "restoreIt": "Ripristinalo",

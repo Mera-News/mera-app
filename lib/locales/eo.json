@@ -998,20 +998,19 @@
     "errorDescription": "Malsukcesis forigi la datumojn. Bonvolu provi denove.",
     "keeps": {
       "title": "Kion Mera konservas pri vi",
-      "plan": "Via abono. Fakturaj registroj de App Store aŭ Google Play konserviĝas tiom longe kiom la leĝo postulas.",
       "signInRecordIos": "Ensaluta registro por ĉi tiu telefono, forigita kune kun via konto. La kontrolo de Apple, ke ĉi tio estas la vera aplikaĵo, ne konserviĝas.",
       "signInRecordAndroid": "Ensaluta registro por ĉi tiu telefono, ne la identigilo de via telefono, forigita kune kun via konto. La kontrolo de Google, ke ĉi tio estas la vera aplikaĵo, ne konserviĝas.",
-      "signInRecordGeneric": "Ensaluta registro por ĉi tiu telefono, forigita kune kun via konto. La kontrolo de Apple aŭ Google, ke ĉi tio estas la vera aplikaĵo, ne konserviĝas.",
       "usage": "Kiom da ĉifrita teksto Mera sendis por esti legita por vi ĉiutage kaj en kiom da petoj (neniam la teksto mem), kiom da artikoloj estis senditaj al ĉi tiu telefono ĉiutage, kiam vi atingis la ĉiutagan legadon de via abono, kaj kiujn tagojn vi uzis Mera. Konserviĝas dum 90 tagoj. Ensalutoj ne konservas IP-adreson aŭ detalojn pri retumilo.",
       "topics": "Temfrazoj, konservitaj nur laŭ sia teksto sen io ligi ilin al vi, kaj forigitaj post 14 tagoj sen uzo.",
-      "privacyLink": "Legi la privatecan politikon"
+      "privacyLink": "Legi la privatecan politikon",
+      "planAppStore": "Via abono. Fakturaj registroj de App Store konserviĝas tiom longe kiom la leĝo postulas.",
+      "planPlayStore": "Via abono. Fakturaj registroj de Google Play konserviĝas tiom longe kiom la leĝo postulas."
     },
     "backupHint": "Ĉifrita kopio, por ke nova telefono ne komenciĝu de nulo",
     "clearHistoryHint": "En ĉi tiu telefono",
     "clearHistoryTitle": "Forigi legohistorion",
     "clearProfileHint": "Viaj faktoj, iliaj temoj kaj la lokoj konservitaj kun ili",
     "clearProfileTitle": "Forigi profilon",
-    "deleteAccountHint": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin en App Store aŭ Google Play. Ĉi tio ne povas esti malfarita.",
     "deleteGroup": "Forigi",
     "exportHint": "Lastaj 30 tagoj, kiel JSON",
     "intro": "Sekurkopii tion, kion Mera konservas en ĉi tiu telefono, rigardi ĝin, porti ĝin kun vi aŭ forigi ĝin.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Elŝutitaj artikoloj, poentoj kaj notoj. Mera elŝutas kaj poentas ilin denove.",
     "clearFeedCacheBody": "Ĉi tio forigas ĉiun elŝutitan artikolon, poenton kaj noton en ĉi tiu telefono, kaj poste denove elŝutas kaj poentas viajn novaĵojn. Viaj faktoj kaj temoj restas.",
     "feedCacheClearedTitle": "Fluo kaŝmemoro forviŝita",
-    "feedCacheClearedBody": "Mera denove elŝutas kaj poentas viajn novaĵojn."
+    "feedCacheClearedBody": "Mera denove elŝutas kaj poentas viajn novaĵojn.",
+    "deleteAccountHintAppStore": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin en App Store. Ĉi tio ne povas esti malfarita.",
+    "deleteAccountHintPlayStore": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin en Google Play. Ĉi tio ne povas esti malfarita."
   },
   "backup": {
     "title": "Sekurkopio",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Konservita",
     "where": "Kie",
     "restoreSourceIcloud": "Savkopioj faritaj en iPhone ensalutinta al ĉi tiu iCloud",
-    "restoreSourceDrive": "Savkopioj faritaj en ajna telefono, iPhone aŭ Android",
+    "restoreSourceDrive": "Savkopioj faritaj en ajna telefono",
     "foundExisting": "Vi jam havas savkopion en {{provider}} de {{date}}.",
     "foundExistingUndated": "Vi jam havas savkopion en {{provider}}.",
     "restoreIt": "Restarigi ĝin",

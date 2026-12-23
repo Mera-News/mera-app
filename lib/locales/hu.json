@@ -998,20 +998,19 @@
     "errorDescription": "Az adatok törlése nem sikerült. Próbáld meg újra.",
     "keeps": {
       "title": "Amit a Mera rólad megőriz",
-      "plan": "Az előfizetésed. Az App Store-tól vagy a Google Play-től származó számlázási adatokat a törvény által előírt ideig megőrizzük.",
       "signInRecordIos": "Az ezen a telefonon történt bejelentkezés nyilvántartása, amely a fiókoddal együtt törlődik. Az Apple azon ellenőrzését, hogy ez a valódi alkalmazás, nem őrizzük meg.",
       "signInRecordAndroid": "Az ezen a telefonon történt bejelentkezés nyilvántartása, a telefon azonosítója nélkül, amely a fiókoddal együtt törlődik. A Google azon ellenőrzését, hogy ez a valódi alkalmazás, nem őrizzük meg.",
-      "signInRecordGeneric": "Az ezen a telefonon történt bejelentkezés nyilvántartása, amely a fiókoddal együtt törlődik. Az Apple vagy a Google azon ellenőrzését, hogy ez a valódi alkalmazás, nem őrizzük meg.",
       "usage": "Hogy naponta mennyi titkosított szöveget küldött a Mera feldolgozásra a nevedben és hány kérésben (magát a szöveget soha nem), hogy naponta hány cikk érkezett erre a telefonra, mikor érted el a csomagod napi olvasási keretét, és mely napokon használtad a Mera-t. 90 napig őrizzük. A bejelentkezések nem őriznek IP-címet és böngészőadatokat.",
       "topics": "Témaszövegek, kizárólag a szövegük alapján tárolva, semmi nem köti őket hozzád, és 14 nap használaton kívül töltés után törlődnek.",
-      "privacyLink": "Olvasd el az adatvédelmi szabályzatot"
+      "privacyLink": "Olvasd el az adatvédelmi szabályzatot",
+      "planAppStore": "Az előfizetésed. Az App Store-tól származó számlázási adatokat a törvény által előírt ideig megőrizzük.",
+      "planPlayStore": "Az előfizetésed. A Google Play-től származó számlázási adatokat a törvény által előírt ideig megőrizzük."
     },
     "backupHint": "Titkosított másolat, hogy egy új telefon ne nulláról induljon",
     "clearHistoryHint": "Ezen a telefonon",
     "clearHistoryTitle": "Olvasási előzmények törlése",
     "clearProfileHint": "A tényeid, a hozzájuk tartozó témák és a velük mentett helyek",
     "clearProfileTitle": "Profil törlése",
-    "deleteAccountHint": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg az App Store-ban vagy a Google Play-ben le nem mondod. Ezt nem lehet visszavonni.",
     "deleteGroup": "Törlés",
     "exportHint": "Az elmúlt 30 nap, JSON formátumban",
     "intro": "Készíts biztonsági mentést arról, amit a Mera ezen a telefonon tárol, nézd meg, vidd magaddal, vagy töröld.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Letöltött cikkek, pontszámok és jegyzetek. A Mera újra letölti és pontozza őket.",
     "clearFeedCacheBody": "Ez törli a telefonon lévő összes letöltött cikket, pontszámot és jegyzetet, majd újra letölti és pontozza a híreidet. A tényeid és témáid megmaradnak.",
     "feedCacheClearedTitle": "Hírfolyam gyorsítótára törölve",
-    "feedCacheClearedBody": "A Mera újra letölti és pontozza a híreidet."
+    "feedCacheClearedBody": "A Mera újra letölti és pontozza a híreidet.",
+    "deleteAccountHintAppStore": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg az App Store-ban le nem mondod. Ezt nem lehet visszavonni.",
+    "deleteAccountHintPlayStore": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg a Google Play-ben le nem mondod. Ezt nem lehet visszavonni."
   },
   "backup": {
     "title": "Biztonsági mentés",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Mentve",
     "where": "Hol",
     "restoreSourceIcloud": "Ezzel az iCloud-fiókkal bejelentkezett iPhone-on készült mentések",
-    "restoreSourceDrive": "Bármely telefonon készült mentések, iPhone-on vagy Androidon",
+    "restoreSourceDrive": "Bármely telefonon készült mentések",
     "foundExisting": "Már van biztonsági mentésed a(z) {{provider}} szolgáltatásban ({{date}}).",
     "foundExistingUndated": "Már van biztonsági mentésed a(z) {{provider}} szolgáltatásban.",
     "restoreIt": "Visszaállítás",

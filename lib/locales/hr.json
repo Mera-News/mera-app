@@ -1032,20 +1032,19 @@
     "errorDescription": "Brisanje podataka nije uspjelo. Pokušaj ponovno.",
     "keeps": {
       "title": "Što Mera čuva o tebi",
-      "plan": "Tvoj paket. Računi za naplatu iz App Storea ili Google Playa čuvaju se onoliko dugo koliko zakon zahtijeva.",
       "signInRecordIos": "Zapis prijave za ovaj telefon, briše se zajedno s tvojim računom. Apple provjera da je ovo prava aplikacija se ne čuva.",
       "signInRecordAndroid": "Zapis prijave za ovaj telefon, ne ID tvog telefona, briše se zajedno s tvojim računom. Googleova provjera da je ovo prava aplikacija se ne čuva.",
-      "signInRecordGeneric": "Zapis prijave za ovaj telefon, briše se zajedno s tvojim računom. Apple ili Googleova provjera da je ovo prava aplikacija se ne čuva.",
       "usage": "Koliko šifriranog teksta Mera šalje na obradu za tebe svaki dan i u koliko zahtjeva (nikada sam tekst), koliko je članaka svaki dan poslano na ovaj telefon, kada si dosegao dnevno čitanje svog paketa i koje dane si koristio aplikaciju Mera. Čuva se 90 dana. Prijave ne čuvaju IP adresu ni podatke o pregledniku.",
       "topics": "Fraze tema, pohranjene samo prema svom tekstu bez veze s tobom, brišu se nakon 14 dana ako se ne koriste.",
-      "privacyLink": "Pročitaj pravila o privatnosti"
+      "privacyLink": "Pročitaj pravila o privatnosti",
+      "planAppStore": "Tvoj paket. Računi za naplatu iz App Storea čuvaju se onoliko dugo koliko zakon zahtijeva.",
+      "planPlayStore": "Tvoj paket. Računi za naplatu iz Google Playa čuvaju se onoliko dugo koliko zakon zahtijeva."
     },
     "backupHint": "Šifrirana kopija, da novi telefon ne počinje od nule",
     "clearHistoryHint": "Na ovom telefonu",
     "clearHistoryTitle": "Očisti povijest čitanja",
     "clearProfileHint": "Tvoje činjenice, njihove teme i mjesta spremljena uz njih",
     "clearProfileTitle": "Očisti profil",
-    "deleteAccountHint": "Tvoj račun i sve što Mera čuva na ovom telefonu. Pretplata iz trgovine nastavlja se dok je ne otkažeš u App Storeu ili Google Playu. Ovo se ne može poništiti.",
     "deleteGroup": "Obriši",
     "exportHint": "Zadnjih 30 dana, u JSON formatu",
     "intro": "Napravi sigurnosnu kopiju onoga što Mera čuva na ovom telefonu, pregledaj to, ponesi sa sobom ili obriši.",
@@ -1065,7 +1064,9 @@
     "clearFeedCacheHint": "Preuzeti članci, ocjene i bilješke. Mera ih ponovno preuzima i ocjenjuje.",
     "clearFeedCacheBody": "Ovime se na telefonu brišu svi preuzeti članci, ocjene i bilješke, a zatim se vijesti ponovno preuzimaju i ocjenjuju. Tvoje činjenice i teme ostaju.",
     "feedCacheClearedTitle": "Predmemorija feeda obrisana",
-    "feedCacheClearedBody": "Mera ponovno preuzima i ocjenjuje tvoje vijesti."
+    "feedCacheClearedBody": "Mera ponovno preuzima i ocjenjuje tvoje vijesti.",
+    "deleteAccountHintAppStore": "Tvoj račun i sve što Mera čuva na ovom telefonu. Pretplata iz trgovine nastavlja se dok je ne otkažeš u App Storeu. Ovo se ne može poništiti.",
+    "deleteAccountHintPlayStore": "Tvoj račun i sve što Mera čuva na ovom telefonu. Pretplata iz trgovine nastavlja se dok je ne otkažeš u Google Playu. Ovo se ne može poništiti."
   },
   "backup": {
     "title": "Sigurnosna kopija",
@@ -1151,7 +1152,7 @@
     "stepSaved": "Spremljeno",
     "where": "Gdje",
     "restoreSourceIcloud": "Sigurnosne kopije napravljene na iPhoneu prijavljenom u ovaj iCloud",
-    "restoreSourceDrive": "Sigurnosne kopije napravljene na bilo kojem telefonu, iPhoneu ili Androidu",
+    "restoreSourceDrive": "Sigurnosne kopije napravljene na bilo kojem telefonu",
     "foundExisting": "Već imate sigurnosnu kopiju u {{provider}} od {{date}}.",
     "foundExistingUndated": "Već imate sigurnosnu kopiju u {{provider}}.",
     "restoreIt": "Vrati je",

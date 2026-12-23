@@ -998,20 +998,19 @@
     "errorDescription": "Ekki tókst að eyða gögnum. Reyndu aftur.",
     "keeps": {
       "title": "Það sem Mera geymir um þig",
-      "plan": "Áskriftin þín. Greiðslugögn frá App Store eða Google Play eru geymd eins lengi og lög krefjast.",
       "signInRecordIos": "Innskráningarskrá fyrir þennan síma, eytt með aðgangnum þínum. Athugun Apple á að þetta sé raunverulega forritið er ekki geymd.",
       "signInRecordAndroid": "Innskráningarskrá fyrir þennan síma, ekki auðkenni símans, eytt með aðgangnum þínum. Athugun Google á að þetta sé raunverulega forritið er ekki geymd.",
-      "signInRecordGeneric": "Innskráningarskrá fyrir þennan síma, eytt með aðgangnum þínum. Athugun Apple eða Google á að þetta sé raunverulega forritið er ekki geymd.",
       "usage": "Hversu mikinn dulkóðaðan texta Mera sendi til lestrar fyrir þig á hverjum degi og í hversu mörgum beiðnum (aldrei texta sjálfan), hversu margar greinar voru sendar í þennan síma á hverjum degi, hvenær þú náðir daglegum lestrarmörkum áskriftarinnar og hvaða daga þú notaðir Mera. Geymt í 90 daga. Innskráningar geyma hvorki IP-tölu né upplýsingar um vafra.",
       "topics": "Efnisorð, geymd eingöngu eftir texta þeirra án nokkurs sem tengir þau við þig, og eytt eftir 14 daga án notkunar.",
-      "privacyLink": "Lestu persónuverndarstefnuna"
+      "privacyLink": "Lestu persónuverndarstefnuna",
+      "planAppStore": "Áskriftin þín. Greiðslugögn frá App Store eru geymd eins lengi og lög krefjast.",
+      "planPlayStore": "Áskriftin þín. Greiðslugögn frá Google Play eru geymd eins lengi og lög krefjast."
     },
     "backupHint": "Dulkóðað afrit, svo nýr sími byrji ekki frá grunni",
     "clearHistoryHint": "Í þessum síma",
     "clearHistoryTitle": "Hreinsa lestrarsögu",
     "clearProfileHint": "Staðreyndirnar þínar, efnisorð þeirra og staðirnir sem vistaðir eru með þeim",
     "clearProfileTitle": "Hreinsa prófíl",
-    "deleteAccountHint": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp í App Store eða Google Play. Ekki er hægt að afturkalla þetta.",
     "deleteGroup": "Eyða",
     "exportHint": "Síðustu 30 dagar, sem JSON",
     "intro": "Afritaðu það sem Mera geymir í þessum síma, skoðaðu það, taktu það með þér eða eyddu því.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Sóttar greinar, stig og athugasemdir. Mera sækir þær og metur aftur.",
     "clearFeedCacheBody": "Þetta eyðir öllum sóttum greinum, stigum og athugasemdum í þessum síma, og sækir og metur fréttirnar þínar aftur. Staðreyndir þínar og efni haldast.",
     "feedCacheClearedTitle": "Straumskyndiminni hreinsað",
-    "feedCacheClearedBody": "Mera er að sækja og meta fréttirnar þínar aftur."
+    "feedCacheClearedBody": "Mera er að sækja og meta fréttirnar þínar aftur.",
+    "deleteAccountHintAppStore": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp í App Store. Ekki er hægt að afturkalla þetta.",
+    "deleteAccountHintPlayStore": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp í Google Play. Ekki er hægt að afturkalla þetta."
   },
   "backup": {
     "title": "Afrit",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Vistað",
     "where": "Hvar",
     "restoreSourceIcloud": "Öryggisafrit gerð á iPhone sem er skráður inn á þetta iCloud",
-    "restoreSourceDrive": "Öryggisafrit gerð á hvaða síma sem er, iPhone eða Android",
+    "restoreSourceDrive": "Öryggisafrit gerð á hvaða síma sem er",
     "foundExisting": "Þú ert nú þegar með afrit í {{provider}} frá {{date}}.",
     "foundExistingUndated": "Þú ert nú þegar með afrit í {{provider}}.",
     "restoreIt": "Endurheimta það",

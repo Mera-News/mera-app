@@ -998,20 +998,19 @@
     "errorDescription": "Kon nie data uitvee nie. Probeer asseblief weer.",
     "keeps": {
       "title": "Wat Mera oor jou hou",
-      "plan": "Jou plan. Faktuurrekords van die App Store of Google Play word gehou so lank as wat die wet vereis.",
       "signInRecordIos": "'n Aanmelding-rekord vir hierdie foon, uitgevee saam met jou rekening. Apple se toets dat dit die regte app is, word nie gehou nie.",
       "signInRecordAndroid": "'n Aanmelding-rekord vir hierdie foon, nie jou foon se ID nie, uitgevee saam met jou rekening. Google se toets dat dit die regte app is, word nie gehou nie.",
-      "signInRecordGeneric": "'n Aanmelding-rekord vir hierdie foon, uitgevee saam met jou rekening. Die Apple- of Google-toets dat dit die regte app is, word nie gehou nie.",
       "usage": "Hoeveel geënkripteerde teks Mera elke dag vir jou laat lees het en in hoeveel versoeke (nooit die teks self nie), hoeveel artikels elke dag na hierdie foon gestuur is, wanneer jy jou plan se daaglikse lees bereik het, en watter dae jy Mera gebruik het. Word 90 dae gehou. Aanmeldings hou geen IP-adres of blaaierbesonderhede nie.",
       "topics": "Onderwerpfrases, gestoor net volgens hul teks sonder enigiets wat hulle aan jou koppel, en uitgevee na 14 dae sonder gebruik.",
-      "privacyLink": "Lees die privaatheidsbeleid"
+      "privacyLink": "Lees die privaatheidsbeleid",
+      "planAppStore": "Jou plan. Faktuurrekords van die App Store word gehou so lank as wat die wet vereis.",
+      "planPlayStore": "Jou plan. Faktuurrekords van Google Play word gehou so lank as wat die wet vereis."
     },
     "backupHint": "'n Geënkripteerde kopie, sodat 'n nuwe foon nie van nul af begin nie",
     "clearHistoryHint": "Op hierdie foon",
     "clearHistoryTitle": "Maak leesgeskiedenis skoon",
     "clearProfileHint": "Jou feite, hul onderwerpe en die plekke wat saam daarmee gestoor is",
     "clearProfileTitle": "Maak profiel skoon",
-    "deleteAccountHint": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit in die App Store of Google Play kanselleer. Dit kan nie ongedaan gemaak word nie.",
     "deleteGroup": "Vee uit",
     "exportHint": "Laaste 30 dae, as JSON",
     "intro": "Rugsteun wat Mera op hierdie foon hou, kyk daarna, neem dit saam, of vee dit uit.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Afgelaaide artikels, tellings en notas. Mera haal en tel hulle weer op.",
     "clearFeedCacheBody": "Dit vee elke afgelaaide artikel, telling en nota op hierdie foon uit, en haal dan jou nuus weer op en tel dit. Jou feite en onderwerpe bly.",
     "feedCacheClearedTitle": "Stroomkas leeggemaak",
-    "feedCacheClearedBody": "Mera haal en tel jou nuus weer op."
+    "feedCacheClearedBody": "Mera haal en tel jou nuus weer op.",
+    "deleteAccountHintAppStore": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit in die App Store kanselleer. Dit kan nie ongedaan gemaak word nie.",
+    "deleteAccountHintPlayStore": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit in Google Play kanselleer. Dit kan nie ongedaan gemaak word nie."
   },
   "backup": {
     "title": "Rugsteun",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Gestoor",
     "where": "Waar",
     "restoreSourceIcloud": "Rugsteun gemaak op 'n iPhone wat by hierdie iCloud aangemeld is",
-    "restoreSourceDrive": "Rugsteun gemaak op enige foon, iPhone of Android",
+    "restoreSourceDrive": "Rugsteun gemaak op enige foon",
     "foundExisting": "Jy het reeds 'n rugsteun in {{provider}} van {{date}}.",
     "foundExistingUndated": "Jy het reeds 'n rugsteun in {{provider}}.",
     "restoreIt": "Herstel dit",

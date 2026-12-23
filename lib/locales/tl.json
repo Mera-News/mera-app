@@ -998,20 +998,19 @@
     "errorDescription": "Hindi nabura ang data. Subukan ulit.",
     "keeps": {
       "title": "Ano ang itinatago ng Mera tungkol sa iyo",
-      "plan": "Ang plano mo. Itinatago ang mga tala ng bayad mula sa App Store o Google Play hangga't hinihingi ng batas.",
       "signInRecordIos": "Tala ng pag-sign in para sa telepono na ito, na mabubura kasama ng account mo. Hindi itinatago ang pagsusuri ng Apple na totoo ang app na ito.",
       "signInRecordAndroid": "Tala ng pag-sign in para sa telepono na ito, hindi ang ID ng telepono mo, na mabubura kasama ng account mo. Hindi itinatago ang pagsusuri ng Google na totoo ang app na ito.",
-      "signInRecordGeneric": "Tala ng pag-sign in para sa telepono na ito, na mabubura kasama ng account mo. Hindi itinatago ang pagsusuri ng Apple o Google na totoo ang app na ito.",
       "usage": "Kung gaano karaming naka-encrypt na teksto ang ipinadala ng Mera para basahin para sa iyo bawat araw at sa ilang kahilingan (hindi kailanman ang mismong teksto), ilang artikulo ang ipinadala sa telepono na ito bawat araw, kailan mo naabot ang araw-araw na pagbasa ng plano mo, at aling mga araw mo ginamit ang Mera. Itinatago ito nang 90 araw. Walang IP address o detalye ng browser na itinatago sa pag-sign in.",
       "topics": "Mga parirala ng paksa, na itinatago sa sarili nilang teksto lamang na walang anumang nag-uugnay sa iyo, at nabubura pagkalipas ng 14 na araw na hindi ginagamit.",
-      "privacyLink": "Basahin ang patakaran sa privacy"
+      "privacyLink": "Basahin ang patakaran sa privacy",
+      "planAppStore": "Ang plano mo. Itinatago ang mga tala ng bayad mula sa App Store hangga't hinihingi ng batas.",
+      "planPlayStore": "Ang plano mo. Itinatago ang mga tala ng bayad mula sa Google Play hangga't hinihingi ng batas."
     },
     "backupHint": "Naka-encrypt na kopya, para hindi magsimula sa wala ang bagong telepono",
     "clearHistoryHint": "Sa telepono na ito",
     "clearHistoryTitle": "Burahin ang kasaysayan ng pagbasa",
     "clearProfileHint": "Ang mga katotohanan mo, ang kanilang mga paksa at ang mga lugar na naka-save kasama nila",
     "clearProfileTitle": "Burahin ang profile",
-    "deleteAccountHint": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito sa App Store o Google Play. Hindi na ito mababawi.",
     "deleteGroup": "Burahin",
     "exportHint": "Huling 30 araw, bilang JSON",
     "intro": "I-back up ang itinatago ng Mera sa telepono na ito, tingnan ito, dalhin, o burahin.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Mga na-download na artikulo, marka at tala. Kukunin at mamarkahan ulit ng Mera ang mga ito.",
     "clearFeedCacheBody": "Buburahin nito ang bawat na-download na artikulo, marka at tala sa telepono na ito, saka kukunin at mamarkahan ulit ang iyong balita. Mananatili ang iyong mga katotohanan at paksa.",
     "feedCacheClearedTitle": "Nabura na ang cache ng feed",
-    "feedCacheClearedBody": "Kinukuha at minamarkahan ulit ng Mera ang iyong balita."
+    "feedCacheClearedBody": "Kinukuha at minamarkahan ulit ng Mera ang iyong balita.",
+    "deleteAccountHintAppStore": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito sa App Store. Hindi na ito mababawi.",
+    "deleteAccountHintPlayStore": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito sa Google Play. Hindi na ito mababawi."
   },
   "backup": {
     "title": "Backup",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Na-save",
     "where": "Saan",
     "restoreSourceIcloud": "Mga backup na ginawa sa iPhone na naka-sign in sa iCloud na ito",
-    "restoreSourceDrive": "Mga backup na ginawa sa kahit anong telepono, iPhone man o Android",
+    "restoreSourceDrive": "Mga backup na ginawa sa kahit anong telepono",
     "foundExisting": "May backup ka na sa {{provider}} mula noong {{date}}.",
     "foundExistingUndated": "May backup ka na sa {{provider}}.",
     "restoreIt": "I-restore ito",

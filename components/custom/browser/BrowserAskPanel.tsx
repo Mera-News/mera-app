@@ -4,7 +4,7 @@ import type { AskTarget } from '@/lib/browser/external-target';
 import { useColors } from '@/lib/theme/tokens';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 
 const FRAME = 44;
 
@@ -27,7 +27,7 @@ const BrowserAskPanel: React.FC<{ target: AskTarget; onAnswer: (open: boolean) =
   const colors = useColors();
   return (
     <View style={{ paddingHorizontal: SHEET.rowInset, paddingVertical: SHEET.section, gap: 12 }}>
-      <Text style={[SHEET.label, { color: colors.ink }]}>{t(STATEMENT[target])}</Text>
+      <Text style={[SHEET.label, { color: colors.ink }]}>{t(STATEMENT[target === 'googlePlay' && Platform.OS === 'ios' ? 'app' : target])}</Text>
       <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 8 }}>
         <Pressable
           testID="browser-ask-notnow"

@@ -998,20 +998,19 @@
     "errorDescription": "Tietojen poistaminen epäonnistui. Yritä uudelleen.",
     "keeps": {
       "title": "Mitä Mera säilyttää sinusta",
-      "plan": "Tilauksesi. App Storen tai Google Playn laskutustiedot säilytetään niin kauan kuin laki vaatii.",
       "signInRecordIos": "Tämän puhelimen kirjautumistieto, joka poistetaan tilisi mukana. Applen tarkistusta siitä, että sovellus on aito, ei säilytetä.",
       "signInRecordAndroid": "Tämän puhelimen kirjautumistieto, ei puhelimesi tunnusta, joka poistetaan tilisi mukana. Googlen tarkistusta siitä, että sovellus on aito, ei säilytetä.",
-      "signInRecordGeneric": "Tämän puhelimen kirjautumistieto, joka poistetaan tilisi mukana. Applen tai Googlen tarkistusta siitä, että sovellus on aito, ei säilytetä.",
       "usage": "Kuinka paljon salattua tekstiä Mera on lähettänyt sinulle luettavaksi päivittäin ja kuinka monessa pyynnössä (ei itse tekstiä), kuinka monta artikkelia on lähetetty tälle puhelimelle päivittäin, milloin olet saavuttanut tilauksesi päivittäisen lukurajan ja mitä päiviä olet käyttänyt Meraa. Säilytetään 90 päivää. Kirjautumisissa ei tallenneta IP-osoitetta eikä selaintietoja.",
       "topics": "Aihelauseet, tallennettuna pelkällä tekstillään ilman mitään, mikä liittäisi ne sinuun, ja poistetaan 14 päivän käyttämättömyyden jälkeen.",
-      "privacyLink": "Lue tietosuojakäytäntö"
+      "privacyLink": "Lue tietosuojakäytäntö",
+      "planAppStore": "Tilauksesi. App Storen laskutustiedot säilytetään niin kauan kuin laki vaatii.",
+      "planPlayStore": "Tilauksesi. Google Playn laskutustiedot säilytetään niin kauan kuin laki vaatii."
     },
     "backupHint": "Salattu kopio, jotta uusi puhelin ei lähde nollasta",
     "clearHistoryHint": "Tällä puhelimella",
     "clearHistoryTitle": "Tyhjennä lukuhistoria",
     "clearProfileHint": "Faktasi, niiden aiheet ja niihin tallennetut paikat",
     "clearProfileTitle": "Tyhjennä profiili",
-    "deleteAccountHint": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen App Storessa tai Google Playssa. Tätä ei voi perua.",
     "deleteGroup": "Poista",
     "exportHint": "Viimeiset 30 päivää JSON-muodossa",
     "intro": "Varmuuskopioi Meran tälle puhelimelle tallentama data, tarkastele sitä, vie se mukanasi tai poista se.",
@@ -1030,7 +1029,9 @@
     "clearFeedCacheHint": "Ladatut artikkelit, pisteet ja muistiinpanot. Mera hakee ja pisteyttää ne uudelleen.",
     "clearFeedCacheBody": "Tämä poistaa kaikki tällä puhelimella olevat ladatut artikkelit, pisteet ja muistiinpanot ja hakee sitten uutisesi uudelleen ja pisteyttää ne. Faktasi ja aiheesi säilyvät.",
     "feedCacheClearedTitle": "Syötteen välimuisti tyhjennetty",
-    "feedCacheClearedBody": "Mera hakee ja pisteyttää uutisesi uudelleen."
+    "feedCacheClearedBody": "Mera hakee ja pisteyttää uutisesi uudelleen.",
+    "deleteAccountHintAppStore": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen App Storessa. Tätä ei voi perua.",
+    "deleteAccountHintPlayStore": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen Google Playssa. Tätä ei voi perua."
   },
   "backup": {
     "title": "Varmuuskopio",
@@ -1114,7 +1115,7 @@
     "stepSaved": "Tallennettu",
     "where": "Missä",
     "restoreSourceIcloud": "Tämän iCloudin kanssa kirjautuneella iPhonella tehdyt varmuuskopiot",
-    "restoreSourceDrive": "Millä tahansa puhelimella tehdyt varmuuskopiot, iPhone tai Android",
+    "restoreSourceDrive": "Millä tahansa puhelimella tehdyt varmuuskopiot",
     "foundExisting": "Sinulla on jo varmuuskopio palvelussa {{provider}} päivältä {{date}}.",
     "foundExistingUndated": "Sinulla on jo varmuuskopio palvelussa {{provider}}.",
     "restoreIt": "Palauta se",
