@@ -314,6 +314,14 @@ describe('a finished restore leaves backup on', () => {
         return atRestart;
     };
 
+    /** The restore writes the backup's own schedule row before it ends or throws. */
+    const restoresDaily = (end: object | Error) =>
+        restoreRun.mockImplementation(async () => {
+            await setSetting('backup_cadence', 'daily');
+            if (end instanceof Error) throw end;
+            return { rowsRestored: 12, ...end } as never;
+        });
+
     it('in the place it came from, every day when the backup does not say how often, due at once', async () => {
         await ensureBackupKey();
         expect(await isBackupConfigured()).toBe(false);
@@ -334,10 +342,18 @@ describe('a finished restore leaves backup on', () => {
     });
 
     it('a backup from a newer app, restored with parts left out, is never replaced on a schedule', async () => {
-        restoreRun.mockResolvedValue({ rowsRestored: 12, fromNewerSchema: true } as never);
+        restoresDaily({ fromNewerSchema: true });
         await ensureBackupKey();
-        expect(await restoreAndRead()).toEqual([null, null]);
+        expect(await restoreAndRead()).toEqual([null, 'off']);
         expect(scheduledBackupEnabled()).toBe(false);
+    });
+
+    it('the same where backup was turned off: it stays off', async () => {
+        restoresDaily({ fromNewerSchema: true });
+        await ensureBackupKey();
+        await setBackupProviderId('icloud');
+        await setBackupCadence('off');
+        expect(await restoreAndRead()).toEqual(['icloud', 'off']);
     });
 
     it('the same on a phone already backing up every day: by hand only from then on', async () => {
@@ -366,6 +382,17 @@ describe('a finished restore leaves backup on', () => {
         await waitFor(() => expect(toastManager.showError).toHaveBeenCalled());
         expect(backupProviderId()).toBeNull();
         expect(await isBackupConfigured()).toBe(false);
+    });
+
+    it('a restore that fails after writing the settings leaves backup off where it was off', async () => {
+        restoresDaily(new Error('late'));
+        await ensureBackupKey();
+        await setBackupProviderId('icloud');
+        await setBackupCadence('off');
+        await renderWelcome();
+        await press('welcome-back-restore');
+        await waitFor(() => expect(toastManager.showError).toHaveBeenCalled());
+        await waitFor(async () => expect(await getSetting('backup_cadence')).toBe('off'));
     });
 
     it('with no restart, the Backup screen shows backup on', async () => {

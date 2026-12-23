@@ -16,6 +16,7 @@ import { AppState } from 'react-native';
 
 import {
   BACKUP_CADENCE_KEY,
+  backupCadence,
   backupProviderId,
   setBackupCadence,
   setBackupProviderId,
@@ -166,7 +167,8 @@ async function turnBackupOn(source: BackupProviderId): Promise<void> {
 /** The backup came from a newer app, so what this version does not know was left out. Backing that up on
  *  a schedule would replace the complete copies: backup stays off, or on by hand where it was already on. */
 async function holdSchedule(): Promise<void> {
-  if (backupProviderId()) await setBackupCadence('manual');
+  // From memory: the row already holds the schedule the backup carried.
+  await setBackupCadence(backupProviderId() && backupCadence() !== 'off' ? 'manual' : 'off');
 }
 
 export function useRestoreFlow(opts: {
@@ -249,6 +251,8 @@ export function useRestoreFlow(opts: {
       else toastManager.showSuccess(tRef.current('backup.restoredTitle'), tRef.current('backup.restartNeeded'));
       return true;
     } catch (err) {
+      // A late failure may already have written the backup's schedule: put this phone's own back.
+      await setBackupCadence(backupCadence()).catch(() => {});
       if (!(quietOnKeyRefusal && isKeyRefusal(err))) fail(err, 'run-restore');
       setRstep('code');
       return false;
