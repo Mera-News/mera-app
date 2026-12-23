@@ -22,6 +22,7 @@ import '@/test/helpers';
 import '@/lib/scheduler/tasks/feed-sync-task';
 
 import { act, renderHook } from '@testing-library/react-native';
+import { graphql } from 'msw';
 import { useRestoreFlow } from '@/components/custom/backup/useRestoreFlow';
 import { showsProcessingScene } from '@/components/custom/for-you/feed-status-card';
 import * as appRestart from '@/lib/app-restart';
@@ -150,4 +151,76 @@ it('a failed restore leaves both notes as they were and starts nothing', async (
     expect((await loadFeedMetadata())?.lastProcessingRunFinishedAt).toBeTruthy();
     expect(await loadLastRunTimes(['feed-sync'].values())).toEqual({ 'feed-sync': LAST_SYNC });
     expect(await runs()).toBe(0);
+});
+
+/** Holds the first persona query, so one feed sync stays in flight across the restore. */
+async function syncInFlight() {
+    let release!: () => void;
+    const held = new Promise<void>((r) => { release = r; });
+    let first = true;
+    server.use(graphql.query(/^GetArticleIdsForPersona/, async () => {
+        if (first) { first = false; await held; }
+    }));
+    await init();
+    void AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true });
+    await elapse(1_000);
+    expect(useSchedulerStore.getState().taskCurrentStatus['feed-sync']).toBe('running');
+    return release;
+}
+
+it('with no restart, a sync that outlasts the wait does not bring the finished stamp back, and a fresh one follows', async () => {
+    jest.spyOn(appRestart, 'restartWouldReload').mockReturnValue(false);
+    jest.spyOn(appRestart, 'restartIsAvailable').mockReturnValue(false);
+    const release = await syncInFlight();
+    await restore();
+    let cardAtLastFetch: boolean | null = null;
+    server.events.on('request:start', () => { cardAtLastFetch = progressCard(); });
+    release();
+    await elapse(10_000);
+    // The fresh sync found nothing here, so it ends the card itself; it must have started on it.
+    expect({ runs: await runs(), cardAtLastFetch }).toEqual({ runs: 2, cardAtLastFetch: true });
+});
+
+it('a sync that outlasts the wait and ends before the reload leaves both notes clear', async () => {
+    jest.spyOn(appRestart, 'restartWouldReload').mockReturnValue(true);
+    let release!: () => void;
+    jest.spyOn(appRestart, 'requestRestart').mockImplementation(async () => {
+        release();
+        for (let i = 0; i < 400 && useSchedulerStore.getState().taskCurrentStatus['feed-sync'] === 'running'; i++) {
+            await new Promise<void>((resolve) => setImmediate(resolve));
+            await jest.advanceTimersByTimeAsync(5);
+        }
+        return undefined as never;
+    });
+    release = await syncInFlight();
+    await restore();
+    await elapse(1_000);
+    expect({
+        status: useSchedulerStore.getState().taskCurrentStatus['feed-sync'],
+        finished: (await loadFeedMetadata())?.lastProcessingRunFinishedAt ?? null,
+        lastRun: await loadLastRunTimes(['feed-sync'].values()),
+    }).toEqual({ status: expect.not.stringMatching('running'), finished: null, lastRun: {} });
+});
+
+it('waits for a running sync, still showing restoring, and only then restarts', async () => {
+    jest.spyOn(appRestart, 'restartWouldReload').mockReturnValue(true);
+    const restart = jest.spyOn(appRestart, 'requestRestart').mockResolvedValue(undefined as never);
+    const release = await syncInFlight();
+    const { result } = await renderHook(() =>
+        useRestoreFlow({ reachProvider: async () => icloudProvider, setBusy: () => {}, fail: () => {}, trustStoredKey: true }),
+    );
+    let done!: Promise<void>;
+    await act(async () => {
+        done = result.current.lookForBackup('icloud');
+        await elapse(3_000);
+    });
+    expect(result.current.rstep).toBe('restoring');
+    expect(restart).not.toHaveBeenCalled();
+    await act(async () => {
+        release();
+        await advanceUntilDone(done);
+    });
+    expect(restart).toHaveBeenCalled();
+    expect((await loadFeedMetadata())?.lastProcessingRunFinishedAt ?? null).toBeNull();
+    expect(await loadLastRunTimes(['feed-sync'].values())).toEqual({});
 });

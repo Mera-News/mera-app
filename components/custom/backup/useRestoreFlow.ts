@@ -36,6 +36,7 @@ import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/s
 import { showDialog } from '@/lib/dialog';
 import logger from '@/lib/logger';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { toastManager } from '@/lib/toast-manager';
@@ -130,6 +131,26 @@ async function dropForeignPersona(): Promise<void> {
     const rows = await (me ? col.query(Q.where('user_id', Q.notEq(me))) : col.query()).fetch();
     if (rows.length > 0) await database.batch(rows.map((r) => r.prepareDestroyPermanently()));
   });
+}
+
+const SYNC_WAIT_MS = 10_000;
+
+/** A sync that was already running writes both notes back when it ends, so wait for it, but not for
+ *  ever. Returns its end if it outlasted the wait; boxed, or the `await` would wait for that too. */
+async function waitForFeedSync(): Promise<{ ended: Promise<void> } | null> {
+  const running = () => useSchedulerStore.getState().isRunning('feed-sync');
+  if (!running()) return null;
+  const ended = new Promise<void>((resolve) => {
+    const unsubscribe = useSchedulerStore.subscribe(() => {
+      if (running()) return;
+      unsubscribe();
+      resolve();
+    });
+  });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([ended, new Promise<void>((resolve) => { timer = setTimeout(resolve, SYNC_WAIT_MS); })]);
+  clearTimeout(timer);
+  return running() ? { ended } : null;
 }
 
 /** This phone's own "a run finished" and "synced just now" notes outlive a restore: with them the restored,
@@ -242,12 +263,15 @@ export function useRestoreFlow(opts: {
       } catch (err) {
         logger.captureException(err, { tags: { screen: 'backup', action: 'drop-foreign-persona' } });
       }
-      try {
-        await forgetFeedRun();
-      } catch (err) {
-        // The data is back; the next sync writes both notes again.
-        logger.captureException(err, { tags: { screen: 'backup', action: 'forget-feed-run' } });
-      }
+      const forget = () =>
+        forgetFeedRun().catch((err) =>
+          // The data is back; the next sync writes both notes again.
+          logger.captureException(err, { tags: { screen: 'backup', action: 'forget-feed-run' } }),
+        );
+      const lateSync = await waitForFeedSync();
+      await forget();
+      // Outlasted the wait: clear again when it does end. A reload first kills it, which is as good.
+      const clearedAgain = lateSync?.ended.then(forget);
       if (beforeRestart) {
         try {
           await beforeRestart();
@@ -265,11 +289,15 @@ export function useRestoreFlow(opts: {
       }
       if (restartIsAvailable()) restartOnNextReturn();
       // The scheduler still holds the old sync time in memory. With no persona loaded a run can only fail.
-      if (useUserStore.getState().userPersona) {
+      const sync = () => {
+        if (!useUserStore.getState().userPersona) return;
         void AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true }).catch((err) =>
           logger.captureException(err, { tags: { screen: 'backup', action: 'sync-after-restore' } }),
         );
-      }
+      };
+      sync();
+      // A sync still running answers 'busy' above, so ask again once it is over.
+      void clearedAgain?.then(sync);
       setRstep('idle');
       optsRef.current.onRestored?.();
       if (onNoRestart) onNoRestart();
