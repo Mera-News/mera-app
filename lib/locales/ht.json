@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Byenveni nan {{plan}}",
     "restore": "Restore depi backup",
-    "fresh": "Konfigire depi zewo"
+    "fresh": "Konfigire depi zewo",
+    "titleNoPlan": "Byenveni nan Mera News",
+    "reading": "Kantite lekti chak jou"
   }
 }

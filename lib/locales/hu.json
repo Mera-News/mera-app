@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Üdv újra a {{plan}} csomagban",
     "restore": "Visszaállítás biztonsági mentésből",
-    "fresh": "Beállítás nulláról"
+    "fresh": "Beállítás nulláról",
+    "titleNoPlan": "Üdv újra a Mera Newsnál",
+    "reading": "Napi olvasási mennyiség"
   }
 }

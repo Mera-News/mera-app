@@ -3689,6 +3689,8 @@
   "welcomeBack": {
     "title": "Fáilte ar ais chuig {{plan}}",
     "restore": "Athchóirigh ón gcúltaca",
-    "fresh": "Socraigh ón tús"
+    "fresh": "Socraigh ón tús",
+    "titleNoPlan": "Fáilte ar ais chuig Mera News",
+    "reading": "Léamh gach lá"
   }
 }

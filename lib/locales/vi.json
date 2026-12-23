@@ -3451,6 +3451,8 @@
   "welcomeBack": {
     "title": "Chào mừng bạn trở lại {{plan}}",
     "restore": "Khôi phục từ bản sao lưu",
-    "fresh": "Thiết lập từ đầu"
+    "fresh": "Thiết lập từ đầu",
+    "titleNoPlan": "Chào mừng bạn trở lại Mera News",
+    "reading": "Lượng đọc mỗi ngày"
   }
 }

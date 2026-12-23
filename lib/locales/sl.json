@@ -3616,6 +3616,8 @@
   "welcomeBack": {
     "title": "Dobrodošli nazaj v {{plan}}",
     "restore": "Obnovi iz varnostne kopije",
-    "fresh": "Nastavi od začetka"
+    "fresh": "Nastavi od začetka",
+    "titleNoPlan": "Dobrodošli nazaj v Mera News",
+    "reading": "Branje na dan"
   }
 }

@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Karibu tena kwenye {{plan}}",
     "restore": "Rejesha kutoka kwenye nakala rudufu",
-    "fresh": "Anza upya kabisa"
+    "fresh": "Anza upya kabisa",
+    "titleNoPlan": "Karibu tena kwenye Mera News",
+    "reading": "Kiasi cha kusoma kila siku"
   }
 }

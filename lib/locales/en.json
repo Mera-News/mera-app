@@ -1039,7 +1039,9 @@
   "welcomeBack": {
     "title": "Welcome back to {{plan}}",
     "restore": "Restore from backup",
-    "fresh": "Set up from scratch"
+    "fresh": "Set up from scratch",
+    "titleNoPlan": "Welcome back to Mera News",
+    "reading": "Reading each day"
   },
   "backup": {
     "title": "Backup",

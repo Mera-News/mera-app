@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Bonvenon denove al {{plan}}",
     "restore": "Restarigi el sekurkopio",
-    "fresh": "Agordi de nulo"
+    "fresh": "Agordi de nulo",
+    "titleNoPlan": "Bonvenon denove al Mera News",
+    "reading": "Ĉiutaga legokvanto"
   }
 }

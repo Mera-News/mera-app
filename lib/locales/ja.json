@@ -3447,6 +3447,8 @@
   "welcomeBack": {
     "title": "{{plan}}へおかえりなさい",
     "restore": "バックアップから復元",
-    "fresh": "最初から設定する"
+    "fresh": "最初から設定する",
+    "titleNoPlan": "メラニュースへおかえりなさい",
+    "reading": "1日に読めるニュースの量"
   }
 }

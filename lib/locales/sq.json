@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Mirë se u kthyet te {{plan}}",
     "restore": "Rikthe nga kopja rezervë",
-    "fresh": "Konfiguro nga e para"
+    "fresh": "Konfiguro nga e para",
+    "titleNoPlan": "Mirë se u kthyet te Mera News",
+    "reading": "Leximi çdo ditë"
   }
 }

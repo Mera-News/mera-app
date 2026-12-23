@@ -3473,6 +3473,8 @@
   "welcomeBack": {
     "title": "Welkom terug bij {{plan}}",
     "restore": "Herstellen uit back-up",
-    "fresh": "Opnieuw instellen"
+    "fresh": "Opnieuw instellen",
+    "titleNoPlan": "Welkom terug bij Mera News",
+    "reading": "Dagelijks lezen"
   }
 }

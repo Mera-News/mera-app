@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Tere tulemast tagasi, {{plan}}",
     "restore": "Taasta varukoopiast",
-    "fresh": "Seadista algusest"
+    "fresh": "Seadista algusest",
+    "titleNoPlan": "Tere tulemast tagasi, Mera News",
+    "reading": "Päevane lugemismaht"
   }
 }

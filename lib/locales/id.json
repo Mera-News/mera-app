@@ -3447,6 +3447,8 @@
   "welcomeBack": {
     "title": "Selamat datang kembali di {{plan}}",
     "restore": "Pulihkan dari cadangan",
-    "fresh": "Atur dari awal"
+    "fresh": "Atur dari awal",
+    "titleNoPlan": "Selamat datang kembali di Mera News",
+    "reading": "Jumlah bacaan per hari"
   }
 }

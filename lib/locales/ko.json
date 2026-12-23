@@ -3447,6 +3447,8 @@
   "welcomeBack": {
     "title": "{{plan}}에 다시 오신 것을 환영해요",
     "restore": "백업에서 복원",
-    "fresh": "처음부터 설정"
+    "fresh": "처음부터 설정",
+    "titleNoPlan": "메라 뉴스에 다시 오신 것을 환영해요",
+    "reading": "하루 읽기량"
   }
 }

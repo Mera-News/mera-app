@@ -3473,6 +3473,8 @@
   "welcomeBack": {
     "title": "Willkommen zurück bei {{plan}}",
     "restore": "Aus Backup wiederherstellen",
-    "fresh": "Neu einrichten"
+    "fresh": "Neu einrichten",
+    "titleNoPlan": "Willkommen zurück bei Mera News",
+    "reading": "Tägliche Lesemenge"
   }
 }

@@ -3689,6 +3689,8 @@
   "welcomeBack": {
     "title": "Merhba mill-ġdid ma {{plan}}",
     "restore": "Irkupra minn backup",
-    "fresh": "Ibda minn kollox"
+    "fresh": "Ibda minn kollox",
+    "titleNoPlan": "Merhba mill-ġdid ma Mera News",
+    "reading": "Kwantità ta' qari kuljum"
   }
 }

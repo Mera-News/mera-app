@@ -3475,6 +3475,8 @@
   "welcomeBack": {
     "title": "{{plan}} planına tekrar hoş geldiniz",
     "restore": "Yedekten geri yükle",
-    "fresh": "Sıfırdan kur"
+    "fresh": "Sıfırdan kur",
+    "titleNoPlan": "Mera News'e tekrar hoş geldiniz",
+    "reading": "Günlük okuma"
   }
 }

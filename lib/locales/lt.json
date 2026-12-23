@@ -3616,6 +3616,8 @@
   "welcomeBack": {
     "title": "Sveiki sugrįžę į {{plan}}",
     "restore": "Atkurti iš atsarginės kopijos",
-    "fresh": "Nustatyti nuo nulio"
+    "fresh": "Nustatyti nuo nulio",
+    "titleNoPlan": "Sveiki sugrįžę į Mera News",
+    "reading": "Skaitymas per dieną"
   }
 }

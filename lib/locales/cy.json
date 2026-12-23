@@ -3762,6 +3762,8 @@
   "welcomeBack": {
     "title": "Croeso yn ôl i {{plan}}",
     "restore": "Adfer o gopi wrth gefn",
-    "fresh": "Sefydlu o'r dechrau"
+    "fresh": "Sefydlu o'r dechrau",
+    "titleNoPlan": "Croeso yn ôl i Mera News",
+    "reading": "Darllen bob dydd"
   }
 }

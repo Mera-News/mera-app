@@ -3543,6 +3543,8 @@
   "welcomeBack": {
     "title": "Dobro došli natrag u {{plan}}",
     "restore": "Vrati iz sigurnosne kopije",
-    "fresh": "Postavi od početka"
+    "fresh": "Postavi od početka",
+    "titleNoPlan": "Dobro došli natrag u Mera News",
+    "reading": "Dnevno čitanje"
   }
 }

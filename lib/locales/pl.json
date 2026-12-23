@@ -3623,6 +3623,8 @@
   "welcomeBack": {
     "title": "Witaj ponownie w {{plan}}",
     "restore": "Przywróć z kopii zapasowej",
-    "fresh": "Skonfiguruj od nowa"
+    "fresh": "Skonfiguruj od nowa",
+    "titleNoPlan": "Witaj ponownie w Mera News",
+    "reading": "Ilość przeczytanych wiadomości dziennie"
   }
 }

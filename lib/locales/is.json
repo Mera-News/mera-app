@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Velkomin aftur í {{plan}}",
     "restore": "Endurheimta úr öryggisafriti",
-    "fresh": "Setja upp frá grunni"
+    "fresh": "Setja upp frá grunni",
+    "titleNoPlan": "Velkomin aftur í Mera News",
+    "reading": "Lestur á dag"
   }
 }

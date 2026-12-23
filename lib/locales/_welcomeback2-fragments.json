@@ -1,0 +1,362 @@
+{
+  "en": {
+    "welcomeBack": {
+      "titleNoPlan": "Welcome back to Mera News",
+      "reading": "Reading each day"
+    }
+  },
+  "af": {
+    "welcomeBack": {
+      "titleNoPlan": "Welkom terug by Mera News",
+      "reading": "Daaglikse leeshoeveelheid"
+    }
+  },
+  "ar": {
+    "welcomeBack": {
+      "titleNoPlan": "مرحباً بعودتك إلى ميرا نيوز",
+      "reading": "القراءة يومياً"
+    }
+  },
+  "be": {
+    "welcomeBack": {
+      "titleNoPlan": "Вітаем вярнуцца ў Мера Ньюз",
+      "reading": "Колькасць чытання за дзень"
+    }
+  },
+  "bg": {
+    "welcomeBack": {
+      "titleNoPlan": "Добре дошли отново в Мера Нюз",
+      "reading": "Дневно четене"
+    }
+  },
+  "bn": {
+    "welcomeBack": {
+      "titleNoPlan": "আবার স্বাগতম মেরা নিউজে",
+      "reading": "প্রতিদিনের পড়া"
+    }
+  },
+  "ca": {
+    "welcomeBack": {
+      "titleNoPlan": "Benvingut de nou a Mera News",
+      "reading": "Lectura diària"
+    }
+  },
+  "cs": {
+    "welcomeBack": {
+      "titleNoPlan": "Vítejte zpět v Mera News",
+      "reading": "Denní čtení"
+    }
+  },
+  "cy": {
+    "welcomeBack": {
+      "titleNoPlan": "Croeso yn ôl i Mera News",
+      "reading": "Darllen bob dydd"
+    }
+  },
+  "da": {
+    "welcomeBack": {
+      "titleNoPlan": "Velkommen tilbage til Mera News",
+      "reading": "Læsning per dag"
+    }
+  },
+  "de": {
+    "welcomeBack": {
+      "titleNoPlan": "Willkommen zurück bei Mera News",
+      "reading": "Tägliche Lesemenge"
+    }
+  },
+  "el": {
+    "welcomeBack": {
+      "titleNoPlan": "Καλώς ήρθες ξανά στο Μέρα Νιουζ",
+      "reading": "Ανάγνωση ανά ημέρα"
+    }
+  },
+  "eo": {
+    "welcomeBack": {
+      "titleNoPlan": "Bonvenon denove al Mera News",
+      "reading": "Ĉiutaga legokvanto"
+    }
+  },
+  "es": {
+    "welcomeBack": {
+      "titleNoPlan": "Bienvenido de nuevo a Mera News",
+      "reading": "Lectura diaria"
+    }
+  },
+  "et": {
+    "welcomeBack": {
+      "titleNoPlan": "Tere tulemast tagasi, Mera News",
+      "reading": "Päevane lugemismaht"
+    }
+  },
+  "fa": {
+    "welcomeBack": {
+      "titleNoPlan": "به میرا نیوز خوش برگشتی",
+      "reading": "میزان مطالعه روزانه"
+    }
+  },
+  "fi": {
+    "welcomeBack": {
+      "titleNoPlan": "Tervetuloa takaisin Mera Newsiin",
+      "reading": "Luettavaa päivittäin"
+    }
+  },
+  "fr": {
+    "welcomeBack": {
+      "titleNoPlan": "Bienvenue de nouveau sur Mera News",
+      "reading": "Lecture par jour"
+    }
+  },
+  "ga": {
+    "welcomeBack": {
+      "titleNoPlan": "Fáilte ar ais chuig Mera News",
+      "reading": "Léamh gach lá"
+    }
+  },
+  "gl": {
+    "welcomeBack": {
+      "titleNoPlan": "Benvido de novo a Mera News",
+      "reading": "Lectura diaria"
+    }
+  },
+  "gu": {
+    "welcomeBack": {
+      "titleNoPlan": "મેરા ન્યૂઝ માં ફરી સ્વાગત છે",
+      "reading": "દરરોજ વાંચન"
+    }
+  },
+  "he": {
+    "welcomeBack": {
+      "titleNoPlan": "ברוך שובך למירה ניוז",
+      "reading": "קריאה יומית"
+    }
+  },
+  "hi": {
+    "welcomeBack": {
+      "titleNoPlan": "फिर से स्वागत है, मेरा न्यूज़ में",
+      "reading": "हर दिन पढ़ने की मात्रा"
+    }
+  },
+  "hr": {
+    "welcomeBack": {
+      "titleNoPlan": "Dobro došli natrag u Mera News",
+      "reading": "Dnevno čitanje"
+    }
+  },
+  "ht": {
+    "welcomeBack": {
+      "titleNoPlan": "Byenveni nan Mera News",
+      "reading": "Kantite lekti chak jou"
+    }
+  },
+  "hu": {
+    "welcomeBack": {
+      "titleNoPlan": "Üdv újra a Mera Newsnál",
+      "reading": "Napi olvasási mennyiség"
+    }
+  },
+  "id": {
+    "welcomeBack": {
+      "titleNoPlan": "Selamat datang kembali di Mera News",
+      "reading": "Jumlah bacaan per hari"
+    }
+  },
+  "is": {
+    "welcomeBack": {
+      "titleNoPlan": "Velkomin aftur í Mera News",
+      "reading": "Lestur á dag"
+    }
+  },
+  "it": {
+    "welcomeBack": {
+      "titleNoPlan": "Bentornato su Mera News",
+      "reading": "Notizie lette al giorno"
+    }
+  },
+  "ja": {
+    "welcomeBack": {
+      "titleNoPlan": "メラニュースへおかえりなさい",
+      "reading": "1日に読めるニュースの量"
+    }
+  },
+  "ka": {
+    "welcomeBack": {
+      "titleNoPlan": "მოგესალმებით მერა ნიუზში",
+      "reading": "დღიური კითხვა"
+    }
+  },
+  "kn": {
+    "welcomeBack": {
+      "titleNoPlan": "ಮೇರಾ ನ್ಯೂಸ್ ಗೆ ಮರಳಿ ಸ್ವಾಗತ",
+      "reading": "ಪ್ರತಿದಿನದ ಓದುವ ಪ್ರಮಾಣ"
+    }
+  },
+  "ko": {
+    "welcomeBack": {
+      "titleNoPlan": "메라 뉴스에 다시 오신 것을 환영해요",
+      "reading": "하루 읽기량"
+    }
+  },
+  "lt": {
+    "welcomeBack": {
+      "titleNoPlan": "Sveiki sugrįžę į Mera News",
+      "reading": "Skaitymas per dieną"
+    }
+  },
+  "lv": {
+    "welcomeBack": {
+      "titleNoPlan": "Laipni atpakaļ Mera News",
+      "reading": "Ikdienas lasīšanas apjoms"
+    }
+  },
+  "mk": {
+    "welcomeBack": {
+      "titleNoPlan": "Добредојде назад во Мера Њуз",
+      "reading": "Дневно читање"
+    }
+  },
+  "mr": {
+    "welcomeBack": {
+      "titleNoPlan": "मेरा न्यूज मध्ये पुन्हा स्वागत आहे",
+      "reading": "दररोज वाचन"
+    }
+  },
+  "ms": {
+    "welcomeBack": {
+      "titleNoPlan": "Selamat datang kembali ke Mera News",
+      "reading": "Bacaan setiap hari"
+    }
+  },
+  "mt": {
+    "welcomeBack": {
+      "titleNoPlan": "Merhba mill-ġdid ma Mera News",
+      "reading": "Kwantità ta' qari kuljum"
+    }
+  },
+  "nl": {
+    "welcomeBack": {
+      "titleNoPlan": "Welkom terug bij Mera News",
+      "reading": "Dagelijks lezen"
+    }
+  },
+  "no": {
+    "welcomeBack": {
+      "titleNoPlan": "Velkommen tilbake til Mera News",
+      "reading": "Lesing per dag"
+    }
+  },
+  "pl": {
+    "welcomeBack": {
+      "titleNoPlan": "Witaj ponownie w Mera News",
+      "reading": "Ilość przeczytanych wiadomości dziennie"
+    }
+  },
+  "pt-BR": {
+    "welcomeBack": {
+      "titleNoPlan": "Bem-vindo de volta ao Mera News",
+      "reading": "Leitura por dia"
+    }
+  },
+  "ro": {
+    "welcomeBack": {
+      "titleNoPlan": "Bine ai revenit la Mera News",
+      "reading": "Citire zilnică"
+    }
+  },
+  "ru": {
+    "welcomeBack": {
+      "titleNoPlan": "Добро пожаловать обратно в Мера Ньюс",
+      "reading": "Объём чтения в день"
+    }
+  },
+  "sk": {
+    "welcomeBack": {
+      "titleNoPlan": "Vitajte späť v Mera News",
+      "reading": "Denné čítanie"
+    }
+  },
+  "sl": {
+    "welcomeBack": {
+      "titleNoPlan": "Dobrodošli nazaj v Mera News",
+      "reading": "Branje na dan"
+    }
+  },
+  "sq": {
+    "welcomeBack": {
+      "titleNoPlan": "Mirë se u kthyet te Mera News",
+      "reading": "Leximi çdo ditë"
+    }
+  },
+  "sv": {
+    "welcomeBack": {
+      "titleNoPlan": "Välkommen tillbaka till Mera News",
+      "reading": "Läsning per dag"
+    }
+  },
+  "sw": {
+    "welcomeBack": {
+      "titleNoPlan": "Karibu tena kwenye Mera News",
+      "reading": "Kiasi cha kusoma kila siku"
+    }
+  },
+  "ta": {
+    "welcomeBack": {
+      "titleNoPlan": "மீண்டும் வருக, மேரா நியூஸ்",
+      "reading": "ஒரு நாளைக்குப் படிப்பது"
+    }
+  },
+  "te": {
+    "welcomeBack": {
+      "titleNoPlan": "మేరా న్యూస్ కు తిరిగి స్వాగతం",
+      "reading": "ప్రతి రోజు చదవడం"
+    }
+  },
+  "th": {
+    "welcomeBack": {
+      "titleNoPlan": "ยินดีต้อนรับกลับสู่ เมร่า นิวส์",
+      "reading": "จำนวนข่าวที่อ่านได้ต่อวัน"
+    }
+  },
+  "tl": {
+    "welcomeBack": {
+      "titleNoPlan": "Maligayang pagbabalik sa Mera News",
+      "reading": "Pagbabasa kada araw"
+    }
+  },
+  "tr": {
+    "welcomeBack": {
+      "titleNoPlan": "Mera News'e tekrar hoş geldiniz",
+      "reading": "Günlük okuma"
+    }
+  },
+  "uk": {
+    "welcomeBack": {
+      "titleNoPlan": "Ласкаво просимо назад до Мера Ньюз",
+      "reading": "Читання щодня"
+    }
+  },
+  "ur": {
+    "welcomeBack": {
+      "titleNoPlan": "میرا نیوز میں خوش آمدید",
+      "reading": "روزانہ مطالعہ"
+    }
+  },
+  "vi": {
+    "welcomeBack": {
+      "titleNoPlan": "Chào mừng bạn trở lại Mera News",
+      "reading": "Lượng đọc mỗi ngày"
+    }
+  },
+  "zh-CN": {
+    "welcomeBack": {
+      "titleNoPlan": "欢迎回到梅拉新闻",
+      "reading": "每日阅读量"
+    }
+  },
+  "zh-TW": {
+    "welcomeBack": {
+      "titleNoPlan": "歡迎回到梅拉新聞",
+      "reading": "每日閱讀量"
+    }
+  }
+}

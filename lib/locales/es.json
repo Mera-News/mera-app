@@ -3481,6 +3481,8 @@
   "welcomeBack": {
     "title": "Bienvenido de nuevo a {{plan}}",
     "restore": "Restaurar desde copia de seguridad",
-    "fresh": "Configurar desde cero"
+    "fresh": "Configurar desde cero",
+    "titleNoPlan": "Bienvenido de nuevo a Mera News",
+    "reading": "Lectura diaria"
   }
 }

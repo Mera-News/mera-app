@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Velkommen tilbage til {{plan}}",
     "restore": "Gendan fra backup",
-    "fresh": "Opsæt fra bunden"
+    "fresh": "Opsæt fra bunden",
+    "titleNoPlan": "Velkommen tilbage til Mera News",
+    "reading": "Læsning per dag"
   }
 }

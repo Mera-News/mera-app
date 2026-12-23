@@ -3543,6 +3543,8 @@
   "welcomeBack": {
     "title": "Bine ai revenit la {{plan}}",
     "restore": "Restaurează din backup",
-    "fresh": "Configurează de la zero"
+    "fresh": "Configurează de la zero",
+    "titleNoPlan": "Bine ai revenit la Mera News",
+    "reading": "Citire zilnică"
   }
 }

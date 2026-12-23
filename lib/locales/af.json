@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Welkom terug by {{plan}}",
     "restore": "Herstel vanaf rugsteun",
-    "fresh": "Stel van nuuts af"
+    "fresh": "Stel van nuuts af",
+    "titleNoPlan": "Welkom terug by Mera News",
+    "reading": "Daaglikse leeshoeveelheid"
   }
 }

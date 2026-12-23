@@ -3447,6 +3447,8 @@
   "welcomeBack": {
     "title": "欢迎回到{{plan}}",
     "restore": "从备份恢复",
-    "fresh": "从头开始设置"
+    "fresh": "从头开始设置",
+    "titleNoPlan": "欢迎回到梅拉新闻",
+    "reading": "每日阅读量"
   }
 }

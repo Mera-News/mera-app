@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Maligayang pagbabalik sa {{plan}}",
     "restore": "Ibalik mula sa backup",
-    "fresh": "Magsimula mula sa simula"
+    "fresh": "Magsimula mula sa simula",
+    "titleNoPlan": "Maligayang pagbabalik sa Mera News",
+    "reading": "Pagbabasa kada araw"
   }
 }

@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Tervetuloa takaisin paketteihin {{plan}}",
     "restore": "Palauta varmuuskopiosta",
-    "fresh": "Aloita alusta"
+    "fresh": "Aloita alusta",
+    "titleNoPlan": "Tervetuloa takaisin Mera Newsiin",
+    "reading": "Luettavaa päivittäin"
   }
 }

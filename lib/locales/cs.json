@@ -3616,6 +3616,8 @@
   "welcomeBack": {
     "title": "Vítejte zpět v {{plan}}",
     "restore": "Obnovit ze zálohy",
-    "fresh": "Nastavit od začátku"
+    "fresh": "Nastavit od začátku",
+    "titleNoPlan": "Vítejte zpět v Mera News",
+    "reading": "Denní čtení"
   }
 }

@@ -3470,6 +3470,8 @@
   "welcomeBack": {
     "title": "Välkommen tillbaka till {{plan}}",
     "restore": "Återställ från säkerhetskopia",
-    "fresh": "Konfigurera från början"
+    "fresh": "Konfigurera från början",
+    "titleNoPlan": "Välkommen tillbaka till Mera News",
+    "reading": "Läsning per dag"
   }
 }
