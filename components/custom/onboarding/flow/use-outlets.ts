@@ -1,10 +1,17 @@
-// The outlets the "I read" step offers as masthead rows: the publishers of the home country the
-// reader picked in the country step that publish in the app language, at most 12. Nothing is
-// stored; a resume rebuilds it. `orderOutlets` is shared with Explore's suggestions.
+// The outlets the "I read" step offers as masthead rows: up to 8 news publications then up to 4
+// government ones from the home country picked in the country step, starred and app-language ones
+// first (Mera News translates the rest). Nothing is stored; a resume rebuilds it. `orderOutlets` is
+// Explore's suggestions, which stay in the app language.
 import { useEffect, useMemo, useState } from 'react';
 
-import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
+import {
+    normalizePrefName,
+    publisherPrefNames,
+    resolvePrefLevel,
+    type PrefRowLike,
+} from '@/lib/algorithms/publication-pref-level';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
+import { getActive as getActivePrefs } from '@/lib/database/services/publication-preference-service';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import type { NewsPublisher } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
@@ -12,8 +19,11 @@ import SourceService from '@/lib/source-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 
 export const OUTLET_CAP = 12;
-/** Enough to find 12 in the reader's language after the filter. */
-const FILL_PAGE = 40;
+const NEWS_CAP = 8;
+const GOVERNMENT_CAP = 4;
+// shortcut: one A to Z page. A country with more publishers (US, ~2000) is picked from its first 300
+// names until the server orders them (.state/wave-dec22/trusted-publications-server.md).
+const FILL_PAGE = 300;
 
 export type Outlet = { id: string; name: string; countryCode: string };
 
@@ -56,20 +66,51 @@ export function orderOutlets(
   return out.slice(0, OUTLET_CAP);
 }
 
-/** The home country's publishers in the app language, and whether the list is still on its way (the step holds their place). */
+const isGovernment = (p: NewsPublisher) => {
+    const type = p.publicationSources.find((s) => s.publication_type)?.publication_type;
+    return type === 'government' || type === 'regulator';
+};
+
+function pickOutlets(fill: readonly NewsPublisher[], languageBase: string | null, prefs: readonly PrefRowLike[]): Outlet[] {
+    const starred = (p: NewsPublisher) =>
+        resolvePrefLevel(prefs, publisherPrefNames(p.publicationSources.map((s) => s.publication_name), [], p.name)) === 'prioritised';
+    const rank = (p: NewsPublisher) => (starred(p) ? 2 : 0) + (publishesIn(p, languageBase) ? 1 : 0);
+    const seen = new Set<string>();
+    const ranked = fill
+        .map((p) => [rank(p), p] as const)
+        .sort((a, b) => b[0] - a[0])
+        .map(([, p]) => p)
+        .filter((p) => {
+            const key = normalizePrefName(p.name);
+            return !seen.has(key) && !!seen.add(key);
+        });
+    return [
+        ...ranked.filter((p) => !isGovernment(p)).slice(0, NEWS_CAP),
+        ...ranked.filter(isGovernment).slice(0, GOVERNMENT_CAP),
+    ].map(outletOf);
+}
+
+/** The home country's publishers, and whether the list is still on its way (the step holds their place). */
 export function useOutlets(country: string): { outlets: Outlet[]; loading: boolean } {
   const appLanguage = useAppLanguage();
   const languageBase = baseLang(appLanguage);
   const [fill, setFill] = useState<readonly NewsPublisher[]>([]);
+  // Read once with the list, so a star tapped here never reorders the rows under the finger.
+  const [prefs, setPrefs] = useState<readonly PrefRowLike[]>([]);
   const [filled, setFilled] = useState(!country);
 
   useEffect(() => {
     if (!country) return undefined;
     let live = true;
     const code = country.length === 2 ? (alpha2ToAlpha3(country) ?? country) : country;
-    SourceService.getNewsPublishers({ countryCode: code, first: FILL_PAGE })
-      .then((res) => {
-        if (live) setFill(res.newsPublishers);
+    Promise.all([
+      SourceService.getNewsPublishers({ countryCode: code, first: FILL_PAGE }),
+      getActivePrefs().catch(() => []),
+    ])
+      .then(([res, rows]) => {
+        if (!live) return;
+        setPrefs(rows);
+        setFill(res.newsPublishers);
       })
       .catch((error) => logger.warn('[onboarding] outlets not loaded', { error: String(error) }))
       .finally(() => {
@@ -80,6 +121,6 @@ export function useOutlets(country: string): { outlets: Outlet[]; loading: boole
     };
   }, [country]);
 
-  const outlets = useMemo(() => orderOutlets([], new Map(), fill, languageBase), [fill, languageBase]);
+  const outlets = useMemo(() => pickOutlets(fill, languageBase, prefs), [fill, languageBase, prefs]);
   return { outlets, loading: !filled };
 }
