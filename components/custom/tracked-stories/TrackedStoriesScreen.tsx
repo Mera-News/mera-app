@@ -306,13 +306,12 @@ interface TrendingNowProps {
     readonly onFollow: (label: string) => void;
 }
 
-/** Trending now: today's hottest stories not followed yet, each one tap opens its follow preview.
- *  Hidden while loading and when nothing is left to offer. */
+/** Trending now: today's most covered stories not followed yet, each one tap opens its follow preview.
+ *  Only Mera's stories from real headlines: hidden while loading, with no answer and when nothing is left. */
 const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, onFollow }) => {
     const { t } = useTranslation();
     const c = useColors();
-    const hot = useAppHotTopics(country);
-    const rows = (hot.rows ?? []).filter((label) => !isFollowed(label));
+    const rows = useAppHotTopics(country).trending.filter((label) => !isFollowed(label));
     if (rows.length === 0) return null;
     return (
         <View style={{ paddingTop: 16 }}>
@@ -329,10 +328,7 @@ const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, onFollow
                         key={label}
                         onPress={() => onFollow(label)}
                         accessibilityRole="button"
-                        accessibilityLabel={
-                            t('trackedStories.followStoryA11y', { story: label }) +
-                            (hot.fromMera ? `, ${t('onboarding.v2.facts.suggestedByMera')}` : '')
-                        }
+                        accessibilityLabel={`${t('trackedStories.followStoryA11y', { story: label })}, ${t('onboarding.v2.facts.suggestedByMera')}`}
                         testID={`stories-trending-${i}`}
                     >
                         <View style={[styles.card, styles.trendingCard, { backgroundColor: c.surface, borderColor: c.line }]}>

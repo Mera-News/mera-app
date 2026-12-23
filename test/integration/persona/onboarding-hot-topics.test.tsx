@@ -13,11 +13,16 @@ type HintsInput = { country: { code: string; name: string }; headlines: string[]
 const mockHints = jest.fn<Promise<string[] | null>, [HintsInput, unknown]>();
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
-    suggestFollowHints: (input: HintsInput, opts: unknown) => mockHints(input, opts),
+    // Plain labels stand for stories on the first headline; an object is passed through.
+    suggestHotStories: async (input: HintsInput, opts: unknown) => {
+        const out = (await mockHints(input, opts)) as (string | { label: string; headline: number })[] | null;
+        return out && out.map((s) => (typeof s === 'string' ? { label: s, headline: 1 } : s));
+    },
 }));
 
 type Groups = OnboardingNews['groups'];
-const headline = (title: string, title_en?: string) => ({ kind: 'headline', key: title, article: { _id: title, title, title_en } });
+const headline = (title: string, title_en?: string, publisherCount?: number) =>
+    ({ kind: 'headline', key: title, article: { _id: title, title, title_en }, publisherCount });
 const group = (kind: 'world' | 'country', status: string, titles: ReturnType<typeof headline>[]) => ({ key: kind, kind, status, cards: titles, createdAt: 0 });
 const groups = (...g: ReturnType<typeof group>[]) => g as unknown as Groups;
 
@@ -38,7 +43,7 @@ describe('hot stories to follow', () => {
     it('asks once with the country headlines first, the world under a World headlines line, and offers the answer', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis', 'NS rail strike']);
         const { result } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current).toEqual({ rows: ['Dutch cabinet crisis', 'NS rail strike'], loading: false, fromMera: true }));
+        await waitFor(() => expect(result.current).toEqual({ rows: ['Dutch cabinet crisis', 'NS rail strike'], trending: ['Dutch cabinet crisis', 'NS rail strike'], loading: false, fromMera: true }));
 
         expect(mockHints).toHaveBeenCalledTimes(1);
         const input = mockHints.mock.calls[0][0];
@@ -61,7 +66,7 @@ describe('hot stories to follow', () => {
         mockHints.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
         const { result, rerender } = await hook('NL', groups(WORLD, COUNTRY));
         await waitFor(() => expect(mockHints).toHaveBeenCalledTimes(1));
-        expect(result.current).toEqual({ rows: null, loading: true, fromMera: false });
+        expect(result.current).toEqual({ rows: null, trending: [], loading: true, fromMera: false });
         await waitFor(() => answer(['Dutch cabinet crisis']));
         await waitFor(() => expect(result.current.rows).toEqual(['Dutch cabinet crisis']));
 
@@ -81,6 +86,23 @@ describe('hot stories to follow', () => {
         // Not Mera's answer: screen readers must not hear "Suggested by Mera".
         expect(result.current.fromMera).toBe(false);
         vetted(result.current.rows);
+        expect(result.current.trending).toEqual([]);
+    });
+
+    it('trending is the stories with a headline, the most covered first, the country and the world in turn', async () => {
+        const world = group('world', 'ready', [headline('Ceasefire talks resume', undefined, 4), headline('Markets slide', undefined, 30)]);
+        const country = group('country', 'ready', [headline('Dutch cabinet falls', undefined, 3), headline('NS rail strike', undefined, 12)]);
+        mockHints.mockResolvedValue([
+            { label: 'Cabinet', headline: 1 },
+            { label: 'Ceasefire', headline: 3 },
+            { label: 'Utrecht news', headline: 0 },
+            { label: 'Rail strike', headline: 2 },
+            { label: 'Markets', headline: 4 },
+        ] as never);
+        const { result } = await hook('NL', groups(world, country));
+        await waitFor(() => expect(result.current.trending).toEqual(['Rail strike', 'Markets', 'Cabinet', 'Ceasefire']));
+        // Onboarding and the Follow sheet keep every row, places included, in Mera's order.
+        expect(result.current.rows).toEqual(['Cabinet', 'Ceasefire', 'Utrecht news', 'Rail strike', 'Markets']);
     });
 
     it('a country with no headlines goes straight to the examples without asking', async () => {

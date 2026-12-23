@@ -19,7 +19,7 @@ import { prewarm } from '@/modules/mera-on-device-llm';
 export {
     cleanFact,
     completeFollow,
-    suggestFollowHints,
+    suggestHotStories,
     type FactVersion,
     type FollowSuggestion,
     type OnboardingCallOptions,

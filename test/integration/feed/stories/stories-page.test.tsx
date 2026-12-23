@@ -56,7 +56,7 @@ jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => false };
 });
-let mockHot: { rows: string[] | null; loading: boolean; fromMera: boolean } = { rows: null, loading: true, fromMera: false };
+let mockHot: { rows: string[] | null; trending: string[]; loading: boolean; fromMera: boolean } = { rows: null, trending: [], loading: true, fromMera: false };
 const mockHotCountry = jest.fn();
 jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({
     useAppHotTopics: (country: string | null) => {
@@ -79,7 +79,7 @@ beforeEach(() => {
     useAppSheet.setState({ sheet: null, closing: false });
     quietLogger();
     mockOpenFollowSheet.mockClear();
-    mockHot = { rows: ['Strike at Rotterdam port', 'ECB rate decision'], loading: false, fromMera: true };
+    mockHot = { rows: ['Strike at Rotterdam port', 'ECB rate decision', 'Utrecht news'], trending: ['Strike at Rotterdam port', 'ECB rate decision'], loading: false, fromMera: true };
     jest.spyOn(AppScheduler, 'trigger').mockResolvedValue('started' as never);
     jest.spyOn(geo, 'runGeoDerivationSweep').mockResolvedValue({ ran: false } as never);
     undo = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => undefined);
@@ -110,7 +110,8 @@ it('a story already followed is not offered in Trending; nothing to offer hides 
     await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'ECB rate decision' });
     await render(<TrackedStoriesScreen />);
     await waitFor(() => expect(trendingTitles()).toEqual(['Follow Strike at Rotterdam port, Suggested by Mera']));
-    mockHot = { rows: ['ECB rate decision'], loading: false, fromMera: true };
+    // Places and examples are rows for the Follow sheet, never Trending.
+    mockHot = { rows: ['ECB rate decision', 'Utrecht news'], trending: ['ECB rate decision'], loading: false, fromMera: true };
     await screen.rerender(<TrackedStoriesScreen />);
     await waitFor(() => expect(screen.queryByTestId('stories-trending-title')).toBeNull());
 });

@@ -56,7 +56,7 @@ let mockGroups: NewsGroup[] = [];
 const mockSetKeep = jest.fn(async (_id: string, _keepFor: string) => true);
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
-    suggestFollowHints: (input: Hints) => mockHints(input),
+    suggestHotStories: async (input: Hints) => (await mockHints(input))?.map((label) => ({ label, headline: 1 })) ?? null,
     completeFollow: (input: { typed: string }) => mockComplete(input),
     followOnboardingStory: (s: { label: string; searchText: string }) => mockFollow(s),
     unfollowOnboardingStory: (search: string) => mockUnfollow(search),

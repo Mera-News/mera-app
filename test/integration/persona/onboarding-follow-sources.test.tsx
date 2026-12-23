@@ -75,7 +75,7 @@ const followTree = (extra: FollowExtra = {}) => (
     </ContinueContext.Provider>
 );
 const openFollow = (extra: FollowExtra = {}) => render(followTree(extra));
-const HOT: HotTopics = { rows: ['Dutch cabinet crisis', 'NS rail strike', 'Ajax title race'], loading: false, fromMera: true };
+const HOT: HotTopics = { rows: ['Dutch cabinet crisis', 'NS rail strike', 'Ajax title race'], trending: [], loading: false, fromMera: true };
 const hotLabels = () => screen.queryAllByTestId(/^onboarding-follow-hot-\d+$/).map((n) => n.props.accessibilityLabel);
 const pickLabels = () => screen.getAllByTestId(/^onboarding-follow-pick-(own|\d+)$/).map((n) => [n.props.testID, n.props.accessibilityLabel]);
 const field = () => screen.getByTestId('onboarding-follow-field-input');
@@ -105,12 +105,12 @@ describe('follow ask page', () => {
     });
 
     it('the vetted examples are not read out as Mera\'s suggestions', async () => {
-        await openFollow({ hotTopics: { rows: ['Taylor Swift', 'Arsenal Season'], loading: false, fromMera: false } });
+        await openFollow({ hotTopics: { rows: ['Taylor Swift', 'Arsenal Season'], trending: [], loading: false, fromMera: false } });
         expect(hotLabels()).toEqual(['Taylor Swift', 'Arsenal Season']);
     });
 
     it('a skeleton holds the hot rows while Mera is asked, and tells screen readers', async () => {
-        await openFollow({ hotTopics: { rows: null, loading: true, fromMera: false } });
+        await openFollow({ hotTopics: { rows: null, trending: [], loading: true, fromMera: false } });
         const skeleton = screen.getByTestId('onboarding-follow-hot-loading');
         expect(skeleton.props.accessible).toBe(true);
         expect(skeleton.props.accessibilityLabel).toBeTruthy();
@@ -131,7 +131,7 @@ describe('follow ask page', () => {
     it('the second follow page offers no hot story the reader already follows (case and spacing ignored)', async () => {
         await followOnboardingStory({ label: 'NS rail strike', searchText: 'NS rail strike' });
         mockFollow.mockClear();
-        await openFollow({ counts: { ...COUNTS, follows: 1 }, nth: 2, hotTopics: { rows: ['Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'], loading: false, fromMera: true } });
+        await openFollow({ counts: { ...COUNTS, follows: 1 }, nth: 2, hotTopics: { rows: ['Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'], trending: [], loading: false, fromMera: true } });
         expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
         // The second follow's title asks for one more (owner).
         expect(screen.getByText(/^Let's add one more\. I want to follow/, { includeHiddenElements: true })).toBeTruthy();
