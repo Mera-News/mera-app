@@ -3443,7 +3443,8 @@
     "noPaymentRequired": "결제 정보는 필요하지 않아요.",
     "stillReads": "메라가 대신 뉴스를 읽어 드려요",
     "stillTalk": "메라 AI와 대화할 수 있어요",
-    "freeCanLinks": "무료 요금제에서는 <stories>스토리를 팔로우</stories>하고, <explore>어느 나라나 매체의 헤드라인을 읽고</explore>, <search>뉴스를 검색</search>하고, <saved>기사를 저장</saved>할 수 있어요."
+    "freeCanLinks": "무료 요금제에서는 <stories>스토리를 팔로우</stories>하고, <explore>어느 나라나 매체의 헤드라인을 읽고</explore>, <search>뉴스를 검색</search>하고, <saved>기사를 저장</saved>할 수 있어요.",
+    "useFree": "아니요, 무료 요금제를 사용할게요"
   },
   "trial": {
     "offline": "연결되어 있지 않아요. 다시 온라인이 되면 시도해 주세요.",

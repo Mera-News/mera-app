@@ -3393,7 +3393,8 @@
     "noPaymentRequired": "Tiada butiran pembayaran diperlukan.",
     "stillReads": "Mera membaca berita untuk anda",
     "stillTalk": "Anda boleh bercakap dengan Mera AI",
-    "freeCanLinks": "Pada pelan Percuma anda boleh <stories>ikuti cerita</stories>, <explore>baca tajuk berita dari mana-mana negara atau penerbitan</explore>, <search>cari berita</search> dan <saved>simpan artikel</saved>."
+    "freeCanLinks": "Pada pelan Percuma anda boleh <stories>ikuti cerita</stories>, <explore>baca tajuk berita dari mana-mana negara atau penerbitan</explore>, <search>cari berita</search> dan <saved>simpan artikel</saved>.",
+    "useFree": "Tidak, saya guna pelan Percuma"
   },
   "trial": {
     "offline": "Tiada sambungan. Cuba lagi bila dalam talian.",

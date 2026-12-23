@@ -316,6 +316,30 @@ describe('free-plan links on the locked screen', () => {
   });
 });
 
+describe('the free version button on the locked screen', () => {
+  it.each([
+    ['the trial is on offer', true, 'feed-locked-try'],
+    ['there is no trial', false, 'feed-locked-enable'],
+  ])('sits under the main button and opens Stories when %s', async (_name, eligible, main) => {
+    setAccess('none', { eligible });
+    const view = await render(<FeedPages />);
+    const buttons = view.getAllByRole('button').map((b) => b.props.testID);
+    expect(buttons).toEqual([main, 'feed-locked-use-free']);
+    const button = view.getByRole('button', { name: "No, I'll use the free version" });
+    await fireEvent.press(button);
+    expect(consumePendingPage('stories')?.page).toBe('stories');
+    expect(router.navigate).toHaveBeenCalledTimes(1);
+    expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain('stories');
+  });
+
+  it('is never there for a paid plan or a running trial', async () => {
+    setAccess('individual', null);
+    const view = await render(<FeedPages />);
+    expect(view.getByTestId('tab-pages')).toBeTruthy();
+    expect(view.queryByTestId('feed-locked-use-free')).toBeNull();
+  });
+});
+
 describe('fact routes while Mera AI is off', () => {
   const Probe = () => (
     <MeraAiRouteGate>

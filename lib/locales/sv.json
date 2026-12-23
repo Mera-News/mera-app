@@ -3466,7 +3466,8 @@
     "noPaymentRequired": "Inga betalningsuppgifter krävs.",
     "stillReads": "Mera läser nyheterna åt dig",
     "stillTalk": "Du kan prata med Mera AI",
-    "freeCanLinks": "På Gratis-planen kan du <stories>följa nyheter</stories>, <explore>läsa rubriker från alla länder och publikationer</explore>, <search>söka i nyheterna</search> och <saved>spara artiklar</saved>."
+    "freeCanLinks": "På Gratis-planen kan du <stories>följa nyheter</stories>, <explore>läsa rubriker från alla länder och publikationer</explore>, <search>söka i nyheterna</search> och <saved>spara artiklar</saved>.",
+    "useFree": "Nej, jag använder gratisversionen"
   },
   "trial": {
     "offline": "Ingen anslutning. Försök igen när du är online igen.",

@@ -3477,7 +3477,8 @@
     "noPaymentRequired": "No se requieren datos de pago.",
     "stillReads": "Mera lee las noticias por ti",
     "stillTalk": "Puedes hablar con Mera AI",
-    "freeCanLinks": "Con el plan Gratis puedes <stories>seguir historias</stories>, <explore>leer titulares de cualquier país o medio</explore>, <search>buscar en las noticias</search> y <saved>guardar artículos</saved>."
+    "freeCanLinks": "Con el plan Gratis puedes <stories>seguir historias</stories>, <explore>leer titulares de cualquier país o medio</explore>, <search>buscar en las noticias</search> y <saved>guardar artículos</saved>.",
+    "useFree": "No, seguiré con el plan Gratis"
   },
   "trial": {
     "offline": "Sin conexión. Inténtalo de nuevo cuando vuelvas a estar en línea.",

@@ -3443,7 +3443,8 @@
     "noPaymentRequired": "支払い情報は不要です。",
     "stillReads": "メラがニュースを読んでくれます",
     "stillTalk": "メラAIと話せます",
-    "freeCanLinks": "無料プランでは、<stories>ストーリーをフォロー</stories>し、<explore>どの国や媒体の見出しでも読み</explore>、<search>ニュースを検索</search>し、<saved>記事を保存</saved>できます。"
+    "freeCanLinks": "無料プランでは、<stories>ストーリーをフォロー</stories>し、<explore>どの国や媒体の見出しでも読み</explore>、<search>ニュースを検索</search>し、<saved>記事を保存</saved>できます。",
+    "useFree": "いいえ、無料プランを使います"
   },
   "trial": {
     "offline": "接続がありません。オンラインに戻ったら再度お試しください。",

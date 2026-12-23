@@ -3748,7 +3748,8 @@
     "noPaymentRequired": "لا حاجة لأي بيانات دفع.",
     "stillReads": "ميرا تقرأ الأخبار لك",
     "stillTalk": "يمكنك التحدث مع ميرا AI",
-    "freeCanLinks": "مع الخطة المجانية يمكنك <stories>متابعة القصص</stories>، و<explore>قراءة العناوين من أي دولة أو مصدر</explore>، و<search>البحث في الأخبار</search> و<saved>حفظ المقالات</saved>."
+    "freeCanLinks": "مع الخطة المجانية يمكنك <stories>متابعة القصص</stories>، و<explore>قراءة العناوين من أي دولة أو مصدر</explore>، و<search>البحث في الأخبار</search> و<saved>حفظ المقالات</saved>.",
+    "useFree": "لا، سأستمر بالخطة المجانية"
   },
   "trial": {
     "offline": "لا يوجد اتصال. حاول مرة أخرى عند عودتك إلى الإنترنت.",

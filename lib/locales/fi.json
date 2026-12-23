@@ -3466,7 +3466,8 @@
     "noPaymentRequired": "Maksutietoja ei tarvita.",
     "stillReads": "Mera lukee uutiset puolestasi",
     "stillTalk": "Mera AI on edelleen käytettävissä keskusteluun",
-    "freeCanLinks": "Ilmaisella paketilla voit <stories>seurata uutisjuttuja</stories>, <explore>lukea otsikoita mistä tahansa maasta tai julkaisusta</explore>, <search>hakea uutisia</search> ja <saved>tallentaa artikkeleita</saved>."
+    "freeCanLinks": "Ilmaisella paketilla voit <stories>seurata uutisjuttuja</stories>, <explore>lukea otsikoita mistä tahansa maasta tai julkaisusta</explore>, <search>hakea uutisia</search> ja <saved>tallentaa artikkeleita</saved>.",
+    "useFree": "Ei kiitos, jatkan ilmaisella paketilla"
   },
   "trial": {
     "offline": "Ei yhteyttä. Yritä uudelleen, kun olet taas verkossa.",

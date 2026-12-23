@@ -3612,7 +3612,8 @@
     "noPaymentRequired": "Mokėjimo duomenų nereikia.",
     "stillReads": "Mera skaito naujienas jums",
     "stillTalk": "Galite kalbėtis su Mera AI",
-    "freeCanLinks": "Nemokamame plane galite <stories>sekti istorijas</stories>, <explore>skaityti antraštes iš bet kurios šalies ar leidinio</explore>, <search>ieškoti naujienų</search> ir <saved>išsaugoti straipsnius</saved>."
+    "freeCanLinks": "Nemokamame plane galite <stories>sekti istorijas</stories>, <explore>skaityti antraštes iš bet kurios šalies ar leidinio</explore>, <search>ieškoti naujienų</search> ir <saved>išsaugoti straipsnius</saved>.",
+    "useFree": "Ne, naudosiu nemokamą planą"
   },
   "trial": {
     "offline": "Nėra ryšio. Bandyk dar kartą, kai vėl būsi prisijungęs prie interneto.",

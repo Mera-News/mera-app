@@ -3685,7 +3685,8 @@
     "noPaymentRequired": "Ní gá aon sonraí íocaíochta.",
     "stillReads": "Léann Mera an nuacht duit",
     "stillTalk": "Is féidir leat labhairt le Mera AI",
-    "freeCanLinks": "Ar Saor in aisce is féidir leat <stories>scéalta a leanúint</stories>, <explore>ceannlínte a léamh ó aon tír nó foilseachán</explore>, <search>an nuacht a chuardach</search> agus <saved>altanna a shábháil</saved>."
+    "freeCanLinks": "Ar Saor in aisce is féidir leat <stories>scéalta a leanúint</stories>, <explore>ceannlínte a léamh ó aon tír nó foilseachán</explore>, <search>an nuacht a chuardach</search> agus <saved>altanna a shábháil</saved>.",
+    "useFree": "Ní hea, úsáidfidh mé an plean Saor in aisce"
   },
   "trial": {
     "offline": "Níl nasc ann. Bain triail arís nuair a bheidh tú ar líne.",

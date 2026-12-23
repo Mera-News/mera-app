@@ -1,4 +1,4 @@
-// The For You tab on Free (Mera AI off): the canvas loop, its narration, and one button. Shown instead
+// The For You tab on Free (Mera AI off): the canvas loop, its narration, and two buttons. Shown instead
 // of the pager, so there is no For You header, no Feed bar and no scoring progress here.
 //
 // - Trial on offer: "Try Mera AI free for 30 days" starts it (A1's startTrial) and on `started` the
@@ -6,6 +6,7 @@
 //   mounts as the access flips and takes the one-shot Profile request.
 // - No trial on offer: "Enable Mera AI" opens the RevenueCat paywall. Why there is none is never said.
 // - Offer not known yet: the button's place is held empty, so an offer never appears and goes away.
+// - "No, I'll use the free version", always there under the main button, opens Stories.
 // - Offline and failed say so and keep Try; there is no retry daemon.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
@@ -139,6 +140,7 @@ export default function LockedForYou() {
           ) : (
             <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
           )}
+          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary onPress={() => navigateToPage('stories')} />
           <FreeCanLine />
           {notice ? (
             <Text
@@ -237,13 +239,27 @@ function StillBlock() {
   );
 }
 
-function Button({ testID, label, busy = false, onPress }: { testID: string; label: string; busy?: boolean; onPress: () => void }) {
+function Button({ testID, label, busy = false, secondary = false, onPress }: { testID: string; label: string; busy?: boolean; secondary?: boolean; onPress: () => void }) {
   const colors = useColors();
   return (
     <Pressable onPress={onPress} disabled={busy} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ busy, disabled: busy }} testID={testID}>
       {/* Static style on an inner View: a function style on a Pressable is dropped on device. */}
-      <View style={{ height: 52, borderRadius: 26, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center', opacity: busy ? 0.7 : 1 }}>
-        <Text style={{ color: colors.onAccent, fontSize: 17, lineHeight: 24, fontWeight: '600' }}>{label}</Text>
+      <View
+        style={{
+          // Grows with large text and long languages; one line stays 52 tall.
+          minHeight: 52,
+          paddingHorizontal: 16,
+          paddingVertical: 8,
+          borderRadius: 26,
+          borderWidth: 1,
+          borderColor: secondary ? colors.ink : colors.accent,
+          backgroundColor: secondary ? undefined : colors.accent,
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity: busy ? 0.7 : 1,
+        }}
+      >
+        <Text style={{ textAlign: 'center', color: secondary ? colors.ink : colors.onAccent, fontSize: 17, lineHeight: 24, fontWeight: '600' }}>{label}</Text>
       </View>
     </Pressable>
   );

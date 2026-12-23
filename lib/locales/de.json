@@ -3469,7 +3469,8 @@
     "noPaymentRequired": "Keine Zahlungsdaten nötig.",
     "stillReads": "Mera liest die Nachrichten für dich",
     "stillTalk": "Du kannst mit Mera AI sprechen",
-    "freeCanLinks": "Im Tarif Kostenlos kannst du <stories>Geschichten verfolgen</stories>, <explore>Schlagzeilen aus jedem Land und von jedem Medium lesen</explore>, <search>in den Nachrichten suchen</search> und <saved>Artikel speichern</saved>."
+    "freeCanLinks": "Im Tarif Kostenlos kannst du <stories>Geschichten verfolgen</stories>, <explore>Schlagzeilen aus jedem Land und von jedem Medium lesen</explore>, <search>in den Nachrichten suchen</search> und <saved>Artikel speichern</saved>.",
+    "useFree": "Nein, ich bleibe im Tarif Kostenlos"
   },
   "trial": {
     "offline": "Keine Verbindung. Versuch es erneut, wenn du wieder online bist.",

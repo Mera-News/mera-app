@@ -3539,7 +3539,8 @@
     "noPaymentRequired": "Nisu potrebni podaci o plaćanju.",
     "stillReads": "Mera čita vijesti umjesto tebe",
     "stillTalk": "Još uvijek možeš razgovarati s Mera AI",
-    "freeCanLinks": "U planu Besplatni možeš <stories>pratiti priče</stories>, <explore>čitati naslove iz bilo koje zemlje ili izdavača</explore>, <search>pretraživati vijesti</search> i <saved>spremati članke</saved>."
+    "freeCanLinks": "U planu Besplatni možeš <stories>pratiti priče</stories>, <explore>čitati naslove iz bilo koje zemlje ili izdavača</explore>, <search>pretraživati vijesti</search> i <saved>spremati članke</saved>.",
+    "useFree": "Ne, nastavljam s besplatnim planom"
   },
   "trial": {
     "offline": "Nema veze. Pokušaj ponovno kad se vratiš na internet.",

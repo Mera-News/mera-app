@@ -3539,7 +3539,8 @@
     "noPaymentRequired": "Nu sunt necesare detalii de plată.",
     "stillReads": "Mera citește știrile pentru tine",
     "stillTalk": "Poți vorbi cu Mera AI",
-    "freeCanLinks": "Cu planul Gratuit poți <stories>urmări subiecte</stories>, <explore>citi titluri din orice țară sau publicație</explore>, <search>căuta în știri</search> și <saved>salva articole</saved>."
+    "freeCanLinks": "Cu planul Gratuit poți <stories>urmări subiecte</stories>, <explore>citi titluri din orice țară sau publicație</explore>, <search>căuta în știri</search> și <saved>salva articole</saved>.",
+    "useFree": "Nu, continui cu planul Gratuit"
   },
   "trial": {
     "offline": "Fără conexiune. Încearcă din nou când ești online.",

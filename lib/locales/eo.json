@@ -3466,7 +3466,8 @@
     "noPaymentRequired": "Neniuj pagaj detaloj necesas.",
     "stillReads": "Mera legas la novaĵojn por vi",
     "stillTalk": "Vi povas paroli kun Mera AI",
-    "freeCanLinks": "Per la Senpaga plano vi povas <stories>sekvi rakontojn</stories>, <explore>legi titolojn el ĉiu lando aŭ gazeto</explore>, <search>serĉi en la novaĵoj</search> kaj <saved>konservi artikolojn</saved>."
+    "freeCanLinks": "Per la Senpaga plano vi povas <stories>sekvi rakontojn</stories>, <explore>legi titolojn el ĉiu lando aŭ gazeto</explore>, <search>serĉi en la novaĵoj</search> kaj <saved>konservi artikolojn</saved>.",
+    "useFree": "Ne, mi uzos la Senpagan planon"
   },
   "trial": {
     "offline": "Neniu konekto. Provu denove kiam vi estos reen en la reto.",

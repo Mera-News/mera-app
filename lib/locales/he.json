@@ -3539,7 +3539,8 @@
     "noPaymentRequired": "לא נדרשים פרטי תשלום.",
     "stillReads": "מירה קוראת את החדשות בשבילך",
     "stillTalk": "אפשר לדבר עם מירה AI",
-    "freeCanLinks": "בתוכנית חינם אפשר <stories>לעקוב אחרי כתבות</stories>, <explore>לקרוא כותרות מכל מדינה או מכל עיתון</explore>, <search>לחפש חדשות</search> ו<saved>לשמור כתבות</saved>."
+    "freeCanLinks": "בתוכנית חינם אפשר <stories>לעקוב אחרי כתבות</stories>, <explore>לקרוא כותרות מכל מדינה או מכל עיתון</explore>, <search>לחפש חדשות</search> ו<saved>לשמור כתבות</saved>.",
+    "useFree": "לא, תודה, אמשיך בתוכנית החינם"
   },
   "trial": {
     "offline": "אין חיבור. נסו שוב כשתחזרו לאינטרנט.",

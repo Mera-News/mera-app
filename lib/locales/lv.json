@@ -3539,7 +3539,8 @@
     "noPaymentRequired": "Maksājuma dati nav nepieciešami.",
     "stillReads": "Mera lasa ziņas tavā vietā",
     "stillTalk": "Ar Mera AI vari runāt",
-    "freeCanLinks": "Bezmaksas plānā vari <stories>sekot stāstiem</stories>, <explore>lasīt virsrakstus no jebkuras valsts vai izdevuma</explore>, <search>meklēt ziņas</search> un <saved>saglabāt rakstus</saved>."
+    "freeCanLinks": "Bezmaksas plānā vari <stories>sekot stāstiem</stories>, <explore>lasīt virsrakstus no jebkuras valsts vai izdevuma</explore>, <search>meklēt ziņas</search> un <saved>saglabāt rakstus</saved>.",
+    "useFree": "Nē, palikšu bezmaksas plānā"
   },
   "trial": {
     "offline": "Nav savienojuma. Mēģini vēlreiz, kad atkal esi tiešsaistē.",
