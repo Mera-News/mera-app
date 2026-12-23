@@ -3455,11 +3455,8 @@
     "capEncrypt": "Mera AI përdor enkriptim skaj-më-skaj, pa asnjë qasje",
     "tryFree": "Provo Mera AI falas për 30 ditë",
     "enable": "Aktivizo Mera AI",
-    "profileKept": "Nëse ke krijuar një profil, ai është ende në telefonin tënd.",
-    "noPaymentRequired": "Nuk kërkohen detaje pagese.",
     "stillReads": "Mera lexon lajmet për ty",
     "stillTalk": "Mund të flasësh me Mera AI",
-    "freeCanLinks": "Me planin Falas mund të <stories>ndjekësh lajmet</stories>, <explore>lexosh titujt nga çdo vend ose botues</explore>, <search>kërkosh në lajme</search> dhe <saved>ruash artikujt</saved>.",
     "useFree": "Jo, do të vazhdoj me planin Falas"
   },
   "trial": {

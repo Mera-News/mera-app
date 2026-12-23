@@ -3436,11 +3436,8 @@
     "capEncrypt": "Mera AI dùng mã hóa đầu cuối, không ai truy cập được",
     "tryFree": "Dùng thử Mera AI miễn phí 30 ngày",
     "enable": "Bật Mera AI",
-    "profileKept": "Nếu bạn đã thiết lập hồ sơ, hồ sơ vẫn nằm trên điện thoại của bạn.",
-    "noPaymentRequired": "Không cần thông tin thanh toán.",
     "stillReads": "Mera đọc tin tức thay bạn",
     "stillTalk": "Bạn vẫn có thể trò chuyện với Mera AI",
-    "freeCanLinks": "Trên gói Miễn phí, bạn có thể <stories>theo dõi các câu chuyện</stories>, <explore>đọc tiêu đề từ bất kỳ quốc gia hoặc báo nào</explore>, <search>tìm kiếm tin tức</search> và <saved>lưu bài viết</saved>.",
     "useFree": "Không, tôi sẽ dùng gói Miễn phí"
   },
   "trial": {

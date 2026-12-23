@@ -1,5 +1,6 @@
 // The For You tab on Free (Mera AI off): the canvas loop, its narration, and two buttons. Shown instead
-// of the pager, so there is no For You header, no Feed bar and no scoring progress here.
+// of the pager, so there is no For You header, no Feed bar and no scoring progress here. Nothing else is
+// said here (owner: minimum text). The picture is centred in the room left; the buttons sit at the bottom.
 //
 // - Trial on offer: "Try Mera AI free for 30 days" starts it (A1's startTrial) and on `started` the
 //   reader lands on Profile with the Add a fact sheet open (openForYouProfileWithAddFact). The pager
@@ -7,7 +8,7 @@
 // - No trial on offer: "Enable Mera AI" opens the RevenueCat paywall. Why there is none is never said.
 // - Offer not known yet: the button's place is held empty, so an offer never appears and goes away.
 // - "No, I'll use the free version", always there under the main button, opens Stories.
-// - Offline and failed say so and keep Try; there is no retry daemon.
+// - Offline and failed say so, above the buttons so these stay put, and keep Try; there is no retry daemon.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
 // the app is in front, and only when motion is allowed; Lite and Reduce Motion hold STILL_MS.
@@ -32,7 +33,6 @@ import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
 
 import { Fx } from './Fx';
-import { splitTagged } from './tagged-text';
 import { LockedStage } from './LockedStage';
 import { CAPTIONS, LOOP_MS, STILL_MS } from './locked-timeline';
 
@@ -93,55 +93,40 @@ export default function LockedForYou() {
   return (
     <View testID="feed-locked" style={{ flex: 1, paddingTop: insets.top + 8 }}>
       <ScrollView
-        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingBottom: clearance + 12 }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: clearance + 8 }}
         showsVerticalScrollIndicator={false}
       >
-        {motion ? (
-          <>
-            <LockedStage clock={clock} width={width} />
-            <View
-              testID="feed-locked-narration"
-              accessible
-              accessibilityRole="header"
-              accessibilityLabel={narration}
-              style={{ paddingHorizontal: 28, paddingTop: 14, height: lineHeight * 2 + 14 }}
-            >
-              <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1 }}>
-                {CAPTIONS.map((c) => (
-                  <Fx key={c.key} clock={clock} track={c.track} style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
-                    <Text
-                      maxFontSizeMultiplier={MAX_SCALE}
-                      style={{ textAlign: 'center', fontSize: 22, lineHeight: CAPTION_LINE, fontWeight: '700', color: colors.ink }}
-                    >
-                      {t(c.key)}
-                    </Text>
-                  </Fx>
-                ))}
+        <View style={{ flexGrow: 1, justifyContent: 'center' }}>
+          {motion ? (
+            <>
+              <LockedStage clock={clock} width={width} />
+              <View
+                testID="feed-locked-narration"
+                accessible
+                accessibilityRole="header"
+                accessibilityLabel={narration}
+                style={{ paddingHorizontal: 28, paddingTop: 14, height: lineHeight * 2 + 14 }}
+              >
+                <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1 }}>
+                  {CAPTIONS.map((c) => (
+                    <Fx key={c.key} clock={clock} track={c.track} style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
+                      <Text
+                        maxFontSizeMultiplier={MAX_SCALE}
+                        style={{ textAlign: 'center', fontSize: 22, lineHeight: CAPTION_LINE, fontWeight: '700', color: colors.ink }}
+                      >
+                        {t(c.key)}
+                      </Text>
+                    </Fx>
+                  ))}
+                </View>
               </View>
-            </View>
-          </>
-        ) : (
-          <StillBlock />
-        )}
-
-        <View style={{ paddingHorizontal: 28, paddingTop: 10, gap: 10 }}>
-          {unknown || offer?.eligible ? (
-            <View
-              pointerEvents={unknown ? 'none' : 'auto'}
-              accessibilityElementsHidden={unknown}
-              importantForAccessibility={unknown ? 'no-hide-descendants' : 'auto'}
-              style={{ gap: 10, opacity: unknown ? 0 : 1 }}
-            >
-              <Button testID="feed-locked-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={onTry} />
-              <Text style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
-                {t('meraAiLock.noPaymentRequired')}
-              </Text>
-            </View>
+            </>
           ) : (
-            <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
+            <StillBlock />
           )}
-          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary onPress={() => navigateToPage('stories')} />
-          <FreeCanLine />
+        </View>
+
+        <View style={{ paddingHorizontal: 28, paddingTop: 16, gap: 12 }}>
           {notice ? (
             <Text
               testID="feed-locked-notice"
@@ -151,51 +136,31 @@ export default function LockedForYou() {
               {t(notice === 'used' ? 'errors.somethingWentWrong' : `trial.${notice}`)}
             </Text>
           ) : null}
+          {unknown || offer?.eligible ? (
+            <View
+              pointerEvents={unknown ? 'none' : 'auto'}
+              accessibilityElementsHidden={unknown}
+              importantForAccessibility={unknown ? 'no-hide-descendants' : 'auto'}
+              style={{ opacity: unknown ? 0 : 1 }}
+            >
+              <Button testID="feed-locked-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={onTry} />
+            </View>
+          ) : (
+            <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
+          )}
+          {/* Off while the trial starts: its success would pull the reader back from Stories to Profile. */}
+          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary busy={busy} onPress={() => navigateToPage('stories')} />
         </View>
-        <Text style={{ marginHorizontal: 28, marginTop: 14, textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
-          {t('meraAiLock.profileKept')}
-        </Text>
-        <OnPhoneLink />
+        {/* The link's place is kept, so the buttons do not move when the phone check answers. */}
+        <View style={{ minHeight: 44, marginTop: 8 }}>
+          <OnPhoneLink />
+        </View>
       </ScrollView>
     </View>
   );
 }
 
-/** Where each phrase of `meraAiLock.freeCanLinks` goes. Search is a root push, as World's search button does. */
-const FREE_CAN_TARGETS: Record<string, () => void> = {
-  stories: () => navigateToPage('stories'),
-  explore: () => navigateToPage('world'),
-  search: () => router.push('/logged-in/search'),
-  saved: () => navigateToPage('saved'),
-};
-
-/** What Free keeps, one sentence; each feature is an inline link to it (the app's nested-Text link style). */
-function FreeCanLine() {
-  const { t } = useTranslation();
-  const colors = useColors();
-  return (
-    <Text testID="feed-locked-free-can" style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.ink2 }}>
-      {splitTagged(t('meraAiLock.freeCanLinks')).map((run) => {
-        const go = run.tag ? FREE_CAN_TARGETS[run.tag] : undefined;
-        if (!go) return run.text;
-        return (
-          <Text
-            key={run.tag}
-            testID={`feed-locked-link-${run.tag}`}
-            accessibilityRole="link"
-            onPress={go}
-            style={{ fontSize: 14, lineHeight: 21, color: colors.accentText, textDecorationLine: 'underline' }}
-          >
-            {run.text}
-          </Text>
-        );
-      })}
-    </Text>
-  );
-}
-
-/** Last on the page, so nothing moves when the check answers. A screen of the For You tab's own stack:
- *  Back returns here. */
+/** Opens a screen of the For You tab's own stack: Back returns here. */
 function OnPhoneLink() {
   const { t } = useTranslation();
   const colors = useColors();
@@ -216,7 +181,7 @@ function OnPhoneLink() {
       testID="feed-locked-on-phone"
       accessibilityRole="link"
       onPress={() => router.push('/logged-in/app_container/feed/mera-protocol' as Href)}
-      style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 28, marginTop: 8 }}
+      style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 28 }}
     >
       <Text style={{ textAlign: 'center', fontSize: 14, lineHeight: 21, color: colors.accentText, textDecorationLine: 'underline' }}>
         {t('download.betaTitle', { title: t('meraProtocol.stepOnTitle') })}

@@ -3466,11 +3466,8 @@
     "capEncrypt": "Mera AI uses end-to-end, zero access encryption",
     "tryFree": "Try Mera AI free for 30 days",
     "enable": "Enable Mera AI",
-    "profileKept": "If you've set up a profile, it's still on your phone.",
-    "noPaymentRequired": "No payment details required.",
     "stillReads": "Mera reads the news for you",
     "stillTalk": "You can talk to Mera AI",
-    "freeCanLinks": "On Free you can <stories>follow stories</stories>, <explore>read headlines from any country or publication</explore>, <search>search the news</search> and <saved>save articles</saved>.",
     "useFree": "No, I'll use the free version"
   },
   "trial": {
