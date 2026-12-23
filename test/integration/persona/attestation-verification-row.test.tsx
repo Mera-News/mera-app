@@ -4,7 +4,7 @@
 import React from 'react';
 import { Linking } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
-import { AttestationVerificationRow } from '@/components/custom/config-mera/AttestationVerificationRow';
+import { AttestationVerificationRow, useAttestationCheck } from '@/components/custom/config-mera/AttestationVerificationRow';
 import * as e2eeService from '@/lib/e2ee/e2ee-service';
 import { initI18nEn } from '@/test/helpers';
 import type { RoutingState } from '@/lib/llm/router';
@@ -36,8 +36,10 @@ beforeEach(() => {
 });
 afterEach(() => jest.restoreAllMocks());
 
+const Row = () => <AttestationVerificationRow check={useAttestationCheck()} />;
+
 async function runVerify() {
-  const view = await render(<AttestationVerificationRow />);
+  const view = await render(<Row />);
   await fireEvent.press(view.getByTestId('mera-protocol-attestation-toggle'));
   await act(async () => {
     fireEvent.press(view.getByTestId('mera-protocol-attestation-run'));

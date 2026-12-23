@@ -226,9 +226,8 @@ function ModelSection({ result }: { result: ModelResult }) {
   );
 }
 
-export function AttestationVerificationRow() {
-  const { t } = useTranslation();
-  const colors = useColors();
+/** Held by the screen: the row moves between its two tabs, and a running check must outlive that. */
+export function useAttestationCheck() {
   const [expanded, setExpanded] = useState(false);
   const [state, setState] = useState<RunState>({ phase: 'idle' });
   const routing = useRoutingState();
@@ -239,6 +238,14 @@ export function AttestationVerificationRow() {
     const results = await Promise.all(activeProfiles(routing).map(verifyModel));
     setState(results.some(r => r.report) ? { phase: 'done', results } : { phase: 'error' });
   }, [routing]);
+
+  return { expanded, setExpanded, state, run };
+}
+
+export function AttestationVerificationRow({ check }: { check: ReturnType<typeof useAttestationCheck> }) {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const { expanded, setExpanded, state, run } = check;
 
   const verdict = state.phase === 'done' ? weakestVerdict(state.results) : null;
   const anyPassed = (id: CheckId) =>
@@ -260,7 +267,7 @@ export function AttestationVerificationRow() {
 
   // One row in the page's grouped look; what the check proves is in the modes help card.
   return (
-    <View style={{ paddingHorizontal: 14, marginBottom: 8 }} testID="mera-protocol-attestation">
+    <View style={{ marginTop: 12 }} testID="mera-protocol-attestation">
       <Group>
         <Pressable
           onPress={() => setExpanded(prev => !prev)}

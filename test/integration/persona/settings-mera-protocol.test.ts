@@ -5,7 +5,7 @@
 // chat's in-memory file system (the model "on disk" is a manifest the manager reads) and the real toast queue.
 // Mocked: the file system module (an expo-* edge), the built-in model module (scripted per platform) and the
 // llama.rn / device natives from the setup.
-import { act, configure, fireEvent, render, renderHook, waitFor } from '@testing-library/react-native';
+import { act, configure, fireEvent, render, renderHook, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
 import {
     MODELS_SECTION_KEYS,
@@ -18,6 +18,7 @@ import database from '@/lib/database';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import * as downloadService from '@/lib/mera-protocol-toolkit/core/downloadService';
+import * as e2eeService from '@/lib/e2ee/e2ee-service';
 import { MODEL_CATALOG } from '@/lib/mera-protocol-toolkit/core/model-catalog';
 import { isModelDownloaded } from '@/lib/mera-protocol-toolkit/core/modelManager';
 import { STORAGE_MARGIN_BYTES } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
@@ -247,6 +248,46 @@ describe('Mera Protocol settings', () => {
             await waitFor(() => expect(view.getByTestId('mera-protocol-on-device-tab')).toBeTruthy());
             expect(view.queryByTestId('mera-protocol-in-use-cloud') !== null).toBe(shown);
             useSubscriptionStore.getState().reset();
+        }, 30_000);
+    });
+
+    describe('Verify attestation sits inside the tab', () => {
+        beforeEach(async () => {
+            await signInFixtureAccount();
+        });
+        afterEach(() => useSubscriptionStore.getState().reset());
+
+        it('is in the Private cloud block, and a running check and its result survive a tab change', async () => {
+            serverMode(ProcessingMode.Cloud);
+            useSubscriptionStore.setState({ serverTier: 'individual' });
+            let fail: (e: Error) => void = () => {};
+            jest.spyOn(e2eeService, 'fetchAttestationForVerification').mockImplementation(
+                () => new Promise((_resolve, reject) => {
+                    const previous = fail;
+                    fail = (e) => { previous(e); reject(e); };
+                }),
+            );
+            const view = await render(React.createElement(MeraProtocolSettingsScreen));
+            await waitFor(() => expect(view.getByTestId('mera-protocol-cloud-tab')).toBeTruthy());
+            const inTab = (tab: string) => within(view.getByTestId(tab)).queryByTestId('mera-protocol-attestation');
+            expect(inTab('mera-protocol-cloud-tab')).toBeTruthy();
+
+            await fireEvent.press(view.getByTestId('mera-protocol-attestation-toggle'));
+            // Not awaited: the press returns the run's promise, which is held open here.
+            await act(async () => {
+                void fireEvent.press(view.getByTestId('mera-protocol-attestation-run'));
+            });
+            // No model on the phone, so the phone tab still runs in the cloud and keeps the row.
+            await fireEvent.press(view.getByTestId(`mera-protocol-mode-${ProcessingMode.OnDevice}`));
+            await waitFor(() => expect(inTab('mera-protocol-on-device-tab')).toBeTruthy());
+            expect(view.getByTestId('mera-protocol-attestation-run').props.accessibilityState).toEqual({ disabled: true });
+
+            await act(async () => fail(new Error('offline')));
+            await fireEvent.press(view.getByTestId(`mera-protocol-mode-${ProcessingMode.Cloud}`));
+            await waitFor(() => expect(inTab('mera-protocol-cloud-tab')).toBeTruthy());
+            expect(view.getByTestId('mera-protocol-attestation-toggle').props.accessibilityLabel).toContain(
+                i18n.t('meraProtocol.attestationError'),
+            );
         }, 30_000);
     });
 

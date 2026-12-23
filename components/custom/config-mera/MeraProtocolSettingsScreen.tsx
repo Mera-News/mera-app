@@ -16,7 +16,7 @@ import { usePlanAi } from '@/lib/subscription/use-mera-ai';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { BUILT_IN_MODEL_NAME } from '@/lib/mera-protocol-toolkit/core/downloadService';
 import { averageMs, hasAnyStat } from '@/lib/mera-protocol-toolkit/core/inference-stats';
-import { AttestationVerificationRow } from '@/components/custom/config-mera/AttestationVerificationRow';
+import { AttestationVerificationRow, useAttestationCheck } from '@/components/custom/config-mera/AttestationVerificationRow';
 import BetaBadge from '@/components/custom/BetaBadge';
 import HelpButton from '@/components/custom/nav/HelpButton';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -105,6 +105,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
     const [help, setHelp] = useState<{ topic: HelpTopic; open: boolean } | null>(null);
     // A tab's block fades in only after a tab tap: when the page opens it arrives with the page.
     const [tabTapped, setTabTapped] = useState(false);
+    const attestation = useAttestationCheck();
     const openHelp = (topic: HelpTopic) => setHelp({ topic, open: true });
 
     // Apple Intelligence can be switched on while the app runs: ask again on every focus.
@@ -577,11 +578,14 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
                             <Text size="xs" className="text-ink-3 underline">{t('meraProtocol.modelLicenseLink')}</Text>
                         </Pressable>
                     ) : null}
+                    {/* Verify (it names each provider): only while chat or the feed still reaches the cloud. */}
+                    {runsInCloudMeanwhile || steps.cloudChat ? <AttestationVerificationRow check={attestation} /> : null}
                     {speed()}
                 </Appear>
             ) : (
                 <Appear key="cloud" animateOnMount={tabTapped} style={{ paddingHorizontal: 14, marginBottom: 8 }} testID="mera-protocol-cloud-tab">
                     <Help>{t('meraProtocol.encrypted')}</Help>
+                    <AttestationVerificationRow check={attestation} />
                     {showChatGroup ? (
                         <>
                             {sectionHead(t('meraProtocol.chatGroup'), 'webSearch')}
@@ -593,13 +597,6 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
                     ) : null}
                 </Appear>
             )}
-
-            {/* Verify (it names each provider): whenever chat or the feed reaches the cloud. */}
-            {!onPhoneTab || runsInCloudMeanwhile || steps.cloudChat ? (
-                <View style={{ marginTop: 12 }}>
-                    <AttestationVerificationRow />
-                </View>
-            ) : null}
 
             {/* Common to both modes. */}
             <View style={{ paddingHorizontal: 14, marginBottom: 6 }}>
