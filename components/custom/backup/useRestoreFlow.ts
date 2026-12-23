@@ -31,9 +31,13 @@ import { createdAtFromRemoteFilename } from '@/lib/backup/remote-names';
 import type { BackupProvider } from '@/lib/backup/types';
 import { requestRestart, restartIsAvailable, restartWouldReload } from '@/lib/app-restart';
 import database from '@/lib/database';
-import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { loadFeedMetadata, persistFeedMetadata } from '@/lib/database/services/article-suggestion-lifecycle';
+import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { showDialog } from '@/lib/dialog';
 import logger from '@/lib/logger';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { useForYouStore } from '@/lib/stores/for-you-store';
+import { useUserStore } from '@/lib/stores/user-store';
 import { toastManager } from '@/lib/toast-manager';
 
 export type RestoreStep = 'idle' | 'where' | 'code' | 'restoring';
@@ -126,6 +130,15 @@ async function dropForeignPersona(): Promise<void> {
     const rows = await (me ? col.query(Q.where('user_id', Q.notEq(me))) : col.query()).fetch();
     if (rows.length > 0) await database.batch(rows.map((r) => r.prepareDestroyPermanently()));
   });
+}
+
+/** This phone's own "a run finished" and "synced just now" notes outlive a restore: with them the restored,
+ *  empty Feed reads as final and waits out the sync interval. The store too: it rewrites the row whole. */
+async function forgetFeedRun(): Promise<void> {
+  useForYouStore.setState({ lastProcessingRunFinishedAt: null });
+  const meta = await loadFeedMetadata();
+  if (meta) await persistFeedMetadata({ ...meta, lastProcessingRunFinishedAt: null });
+  await deleteSetting('scheduler_last_run_feed-sync');
 }
 
 /** requestRestart drops a refused request (app in the background, cooldown, a hold): ask again at the next return. */
@@ -229,6 +242,12 @@ export function useRestoreFlow(opts: {
       } catch (err) {
         logger.captureException(err, { tags: { screen: 'backup', action: 'drop-foreign-persona' } });
       }
+      try {
+        await forgetFeedRun();
+      } catch (err) {
+        // The data is back; the next sync writes both notes again.
+        logger.captureException(err, { tags: { screen: 'backup', action: 'forget-feed-run' } });
+      }
       if (beforeRestart) {
         try {
           await beforeRestart();
@@ -245,6 +264,12 @@ export function useRestoreFlow(opts: {
         return true;
       }
       if (restartIsAvailable()) restartOnNextReturn();
+      // The scheduler still holds the old sync time in memory. With no persona loaded a run can only fail.
+      if (useUserStore.getState().userPersona) {
+        void AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true }).catch((err) =>
+          logger.captureException(err, { tags: { screen: 'backup', action: 'sync-after-restore' } }),
+        );
+      }
       setRstep('idle');
       optsRef.current.onRestored?.();
       if (onNoRestart) onNoRestart();
