@@ -21,6 +21,7 @@
 //    removable chip; a tap outside the chips, a chip tap, a page change or
 //    leaving the tab ends it. Nothing else changes while it is on.
 
+import StatusBarScrim from '@/components/custom/StatusBarScrim';
 import { hapticSelection } from '@/lib/haptics';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { useIsFocused, useNavigation, useRoute } from 'expo-router';
@@ -290,6 +291,9 @@ const TabPages: React.FC<TabPagesProps> = ({
           testID={testID ? `${testID}-pager` : undefined}
         />
       </View>
+
+      {/* Stays behind the clock once the header has slid away. */}
+      {tab !== 'library' ? <StatusBarScrim /> : null}
 
       {/* For you, Explore and the heading tabs (Stories, Settings): an
           opaque page-colour header, status bar included, so content
