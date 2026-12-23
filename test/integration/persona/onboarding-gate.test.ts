@@ -354,7 +354,7 @@ describe('useOnboardingGate', () => {
         expect(second).toHaveBeenCalledTimes(1);
     });
 
-    it('finishing the wizard hides it and completes', async () => {
+    it('finishing the wizard swaps it for the loading mark and completes', async () => {
         await setSetting('cached_user_id', ME);
         const { result, onComplete } = await mountGate();
         await waitFor(() => expect(result.current.showOnboarding).toBe(true), { timeout: 8000 });
@@ -362,6 +362,8 @@ describe('useOnboardingGate', () => {
         await act(() => result.current.handleOnboardingComplete());
 
         expect(result.current.showOnboarding).toBe(false);
+        // Neither flag set drew an empty screen until the Feed had mounted.
+        expect(result.current.isCheckingOnboarding).toBe(true);
         expect(onComplete).toHaveBeenCalledTimes(1);
     });
 });
