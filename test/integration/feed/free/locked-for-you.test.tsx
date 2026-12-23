@@ -5,6 +5,7 @@ import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router, useFocusEffect } from 'expo-router';
 import React from 'react';
 import { AccessibilityInfo, StyleSheet, Text } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import FeedMeraProtocolRoute from '@/app/logged-in/app_container/feed/mera-protocol';
 import { useCurrentSurface } from '@/components/custom/nav/current-surface';
@@ -61,6 +62,8 @@ jest.mock('expo-file-system', () => require('@/test/helpers/fs').fileSystemModul
 jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 
 jest.setTimeout(30_000);
+
+const insets = (bottom: number) => ({ top: 59, left: 0, right: 0, bottom });
 
 function setAccess(tier: string | null, trial: { eligible: boolean } | null) {
   // The screen asks the server on mount, so the mock backend answers the same as the store.
@@ -151,6 +154,23 @@ describe('For You while Mera AI is off', () => {
       "No, I'll use the free version",
       'Run on this phone (Beta)',
     ]);
+  });
+
+  it('lands with its buttons where they stay, before the tab bar is in the safe area', async () => {
+    setAccess('none', { eligible: true });
+    const window = jest.replaceProperty(jest.requireMock('react-native-safe-area-context'), 'initialWindowMetrics', { frame: { x: 0, y: 0, width: 402, height: 874 }, insets: insets(34) });
+    const inTab = (bottom: number) => (
+      <SafeAreaInsetsContext.Provider value={insets(bottom)}>
+        <FeedPages />
+      </SafeAreaInsetsContext.Provider>
+    );
+    const view = await render(inTab(34));
+    const endSpace = () => StyleSheet.flatten(view.getByTestId('feed-locked-scroll').props.contentContainerStyle).paddingBottom;
+    const first = endSpace();
+    await view.rerender(inTab(83)); // the tab's own safe area, bar included, lands after its first layout
+    window.restore();
+    expect(endSpace()).toBe(83 + 8);
+    expect(first).toBe(83 + 8);
   });
 
   it('offers Enable Mera AI once the trial is used, and it opens the paywall', async () => {

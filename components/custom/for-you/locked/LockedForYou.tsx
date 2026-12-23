@@ -18,7 +18,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MeraLogo from '@/components/custom/MeraLogo';
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
@@ -27,7 +27,7 @@ import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
-import { useTabBarClearance } from '@/lib/navigation/tab-bar';
+import { TAB_BAR_HEIGHT, useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
@@ -68,7 +68,10 @@ export default function LockedForYou() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { width, fontScale } = useWindowDimensions();
-  const clearance = useTabBarClearance();
+  // The bar joins the tab's safe area only after the first layout, and on the first landing nothing has
+  // measured it yet: start from its known height, or the buttons jump up when it arrives.
+  const barFloor = Platform.OS === 'ios' ? (initialWindowMetrics?.insets.bottom ?? 0) + TAB_BAR_HEIGHT : 0;
+  const clearance = Math.max(useTabBarClearance(), barFloor);
   const motion = useMotionAllowed();
   const clock = useLoopClock();
   const offer = useServerTrialOffer();
@@ -98,6 +101,7 @@ export default function LockedForYou() {
   return (
     <View testID="feed-locked" style={{ flex: 1, paddingTop: insets.top + 8 }}>
       <ScrollView
+        testID="feed-locked-scroll"
         contentContainerStyle={{ flexGrow: 1, paddingBottom: clearance + 8 }}
         showsVerticalScrollIndicator={false}
       >

@@ -257,6 +257,8 @@ export function useOnboardingGate({ userId, sessionUserId, onLoginRedirect, onCo
 
     const handleOnboardingComplete = () => {
         setShowOnboarding(false);
+        // The loading mark until onComplete() replaces this route; neither flag draws an empty screen.
+        setIsCheckingOnboarding(true);
         // Not via the ref: this is an event handler, not the long-lived effect,
         // so the prop it closes over is by definition the current one.
         onComplete();
