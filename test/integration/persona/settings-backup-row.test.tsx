@@ -43,6 +43,7 @@ it('drawn before the settings were loaded', async () => {
     await ensureBackupKey();
     await markRecoveryCodeConfirmed();
     await setSetting('backup_provider', 'icloud');
+    await setSetting('backup_cadence', 'daily');
     const { result } = await renderHook(() => useAppPreferences());
     await waitFor(() => expect(result.current.backupOn).toBe(false));
     await act(hydrateBackupSettings);

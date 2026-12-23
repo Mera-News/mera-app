@@ -298,6 +298,15 @@ describe('isBackupConfigured, the one "backup is on" rule (Backup screen and the
     expect(await isBackupConfigured()).toBe(false);
   });
 
+  it('is off until a schedule is chosen; by hand counts', async () => {
+    await setBackupProviderId('icloud');
+    await ensureBackupKey();
+    await markRecoveryCodeConfirmed();
+    expect(await isBackupConfigured()).toBe(false);
+    await setBackupCadence('manual');
+    expect(await isBackupConfigured()).toBe(true);
+  });
+
   it('is off with no provider', async () => {
     await ensureBackupKey();
     await markRecoveryCodeConfirmed();

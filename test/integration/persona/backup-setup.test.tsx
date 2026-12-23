@@ -182,6 +182,31 @@ describe('Backup setup: B2, existing backups come first', () => {
     });
 });
 
+describe('Backup setup: left before choosing how often', () => {
+    it('reads off, and turning it on again goes to the schedule with the same code', async () => {
+        await turnOn();
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+        await press('backup-code-saved');
+        await press('backup-code-continue');
+        const code = await getRecoveryCode();
+        await screen.unmount();
+
+        await render(<BackupSection />);
+        const toggle = await screen.findByTestId('backup-switch');
+        expect(toggle.props.value).toBe(false);
+        expect(screen.queryByTestId('backup-status')).toBeNull();
+        await act(async () => {
+            fireEvent(toggle, 'valueChange', true);
+        });
+        await press('backup-pick-icloud');
+        await press('backup-where-continue');
+        await press('backup-finish');
+        expect(await screen.findByTestId('backup-status')).toBeTruthy();
+        expect(await getRecoveryCode()).toBe(code);
+    });
+});
+
 describe('Backup setup: review fixes', () => {
     const backupOnInIcloud = async () => {
         jest.mocked(isGoogleDriveConfigured).mockReturnValue(true);
