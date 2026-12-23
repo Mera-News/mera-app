@@ -8,6 +8,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import type { CustomerInfo } from 'react-native-purchases';
 
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import type { ReturningPlan } from '@/components/custom/onboarding/returning-plan';
 import { appearIn } from '@/components/ui/appear/presets';
 import { APPEAR } from '@/components/ui/appear/tokens';
@@ -24,18 +25,19 @@ const PLAN_NAME = {
 } as const;
 
 /** A bar that grows once to `share` percent; at rest at once without motion. */
-function Bar({ share, color, motion }: { share: number; color: string; motion: boolean }) {
+function Bar({ share, color, motion, fromEnd }: { share: number; color: string; motion: boolean; fromEnd: boolean }) {
   const grown = useSharedValue(motion ? 0 : 1);
   useEffect(() => {
     grown.value = motion ? withTiming(1, { duration: 400 }) : 1;
   }, [motion, grown]);
   const width = useAnimatedStyle(() => ({ width: `${share * grown.value}%` }));
-  return <Animated.View style={[styles.bar, { backgroundColor: color }, width]} />;
+  return <Animated.View style={[styles.bar, { backgroundColor: color }, fromEnd && styles.barEnd, width]} />;
 }
 
 export default function WelcomeBackCards({ plan, backupAt }: { plan: ReturningPlan | null; backupAt: number | null }) {
   const { t, i18n } = useTranslation();
   const colors = useColors();
+  const dir = useOnboardingDirection();
   const motion = useMotionAllowed();
   const sizes = useReadingPlans();
   const [info, setInfo] = useState<CustomerInfo | null>(null);
@@ -65,12 +67,12 @@ export default function WelcomeBackCards({ plan, backupAt }: { plan: ReturningPl
       key={name}
       testID={`welcome-back-card-${name}`}
       entering={motion ? appearIn().delay(order * APPEAR.in) : undefined}
-      style={[styles.card, row && styles.row, { backgroundColor: colors.surface }]}
+      style={[styles.card, row && styles.row, row && { flexDirection: dir.row }, { backgroundColor: colors.surface }]}
     >
       {children}
     </Animated.View>
   );
-  const label = (text: string) => <Text style={[styles.label, { color: colors.ink2 }]}>{text}</Text>;
+  const label = (text: string) => <Text style={[styles.label, { color: colors.ink2 }, dir.text]}>{text}</Text>;
   const fact = (name: string, order: number, icon: 'autorenew' | 'cloud-queue', title: string, value: string) =>
     card(
       name,
@@ -79,7 +81,7 @@ export default function WelcomeBackCards({ plan, backupAt }: { plan: ReturningPl
         <MaterialIcons name={icon} size={22} color={colors.ink2} />
         <View style={styles.fact}>
           {label(title)}
-          <Text style={[styles.value, { color: colors.ink }]}>{value}</Text>
+          <Text style={[styles.value, { color: colors.ink }, dir.text]}>{value}</Text>
         </View>
       </>,
       true,
@@ -95,8 +97,8 @@ export default function WelcomeBackCards({ plan, backupAt }: { plan: ReturningPl
               {label(t('welcomeBack.reading'))}
               {([[lower, 100 / ratio, tint(colors.ink, 0.41)], [plan, 100, colors.accent]] as const).map(([tier, share, color]) => (
                 <View key={tier} style={styles.plan}>
-                  <Text style={[styles.planName, { color: colors.ink }]}>{t(PLAN_NAME[tier])}</Text>
-                  <Bar share={share} color={color} motion={motion} />
+                  <Text style={[styles.planName, { color: colors.ink }, dir.text]}>{t(PLAN_NAME[tier])}</Text>
+                  <Bar share={share} color={color} motion={motion} fromEnd={dir.flip} />
                 </View>
               ))}
             </>,
@@ -120,4 +122,5 @@ const styles = StyleSheet.create({
   plan: { gap: 6 },
   planName: { fontSize: 15, lineHeight: 21 },
   bar: { height: 14, borderRadius: 7 },
+  barEnd: { alignSelf: 'flex-end' },
 });

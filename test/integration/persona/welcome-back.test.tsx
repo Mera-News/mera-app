@@ -299,6 +299,33 @@ describe('Welcome back', () => {
         expect(screen.getByTestId('welcome-back-fresh')).toBeTruthy();
     });
 
+    it('Android already signed in: the late lookup never overlaps the first silent check', async () => {
+        mockIcloudSupported = false;
+        mockDriveConfigured = true;
+        // As the library behaves: a second silent sign-in rejects the one still running.
+        let pending: ((ok: boolean) => void) | null = null;
+        jest.mocked(googleDriveProvider.isAvailable).mockImplementation(
+            () =>
+                new Promise((resolve) => {
+                    pending?.(false);
+                    pending = resolve;
+                    setTimeout(() => {
+                        if (pending === resolve) pending = null;
+                        resolve(true);
+                    }, 10);
+                }),
+        );
+        jest.mocked(connectGoogleDrive).mockResolvedValue({ ok: false, reason: 'cancelled' } as never);
+        await ensureBackupKey();
+        await renderWelcome();
+        expect(await screen.findByText('December 1, 2026')).toBeTruthy();
+        await press('welcome-back-restore');
+
+        await waitFor(() => expect(restartCalls).toHaveLength(1));
+        expect(connectGoogleDrive).not.toHaveBeenCalled();
+        jest.mocked(googleDriveProvider.isAvailable).mockResolvedValue(false);
+    });
+
     it('blocks the automatic update reload while open, never the restore restart', async () => {
         await renderWelcome();
         expect(appRestart.activeHolds('ota')).toContain('welcome-back');

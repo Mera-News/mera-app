@@ -25,6 +25,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { newestReachableBackup, type ReachableBackup } from '@/components/custom/backup/newestReachableBackup';
 import { cloudProviderFor, icloudAvailable, useReachProvider, useRestoreFlow } from '@/components/custom/backup/useRestoreFlow';
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { markOnboardingDone } from '@/components/custom/onboarding/onboarding-done';
 import type { ReturningPlan } from '@/components/custom/onboarding/returning-plan';
 import WelcomeBackCards from '@/components/custom/onboarding/WelcomeBackCards';
@@ -41,6 +42,9 @@ export default function WelcomeBackScreen({ plan, backup = null }: { plan: Retur
   const { t } = useTranslation();
   const colors = useColors();
   const themeMode = useThemeMode();
+  const dir = useOnboardingDirection();
+  // Centred and button text keeps its alignment, and takes only the writing direction.
+  const writing = dir.flip ? { writingDirection: dir.text.writingDirection } : null;
   const insets = useSafeAreaInsets();
 
   const [busy, setBusy] = useState<string | null>(null);
@@ -70,9 +74,10 @@ export default function WelcomeBackScreen({ plan, backup = null }: { plan: Retur
     };
   }, []);
 
-  // Not found in time by the gate (or not asked): look once, and add its card.
+  // Not found in time by the gate (or not asked): look once, and add its card. After the check above:
+  // two silent Google sign-ins at once make the library reject the first.
   useEffect(() => {
-    if (hasBackup) return;
+    if (hasBackup || !checked) return;
     let cancelled = false;
     void newestReachableBackup(() => cancelled).then((found) => {
       if (!cancelled) setLate(found);
@@ -80,7 +85,7 @@ export default function WelcomeBackScreen({ plan, backup = null }: { plan: Retur
     return () => {
       cancelled = true;
     };
-  }, [hasBackup]);
+  }, [hasBackup, checked]);
 
   const fail = useCallback((err: unknown, where: string) => {
     logger.captureException(err, { tags: { screen: 'welcome-back', action: where } });
@@ -160,7 +165,7 @@ export default function WelcomeBackScreen({ plan, backup = null }: { plan: Retur
       {spin ? (
         <Spinner size="small" />
       ) : (
-        <Text style={{ color: disabled ? colors.ink3 : kind === 'primary' ? colors.onAccent : colors.ink, fontSize: 16, lineHeight: 23, fontWeight: '600' }}>
+        <Text style={[{ color: disabled ? colors.ink3 : kind === 'primary' ? colors.onAccent : colors.ink, fontSize: 16, lineHeight: 23, fontWeight: '600' }, writing]}>
           {label}
         </Text>
       )}
@@ -187,7 +192,7 @@ export default function WelcomeBackScreen({ plan, backup = null }: { plan: Retur
         <View style={styles.logo}>
           <MeraLogo size={96} />
         </View>
-        <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.ink }, writing]}>
           {title}
         </Text>
         {rstep === 'idle' ? <WelcomeBackCards plan={plan} backupAt={known?.at ?? null} /> : null}
@@ -227,9 +232,9 @@ export default function WelcomeBackScreen({ plan, backup = null }: { plan: Retur
           ) : null}
 
           {restoring ? (
-            <View testID="welcome-back-restoring" style={styles.restoring} accessibilityLiveRegion="polite">
+            <View testID="welcome-back-restoring" style={[styles.restoring, { flexDirection: dir.row }]} accessibilityLiveRegion="polite">
               <Spinner size="small" />
-              <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 20 }}>{t('backup.restoredDescription', { count: restored })}</Text>
+              <Text style={[{ color: colors.ink, fontSize: 14, lineHeight: 20 }, dir.text]}>{t('backup.restoredDescription', { count: restored })}</Text>
             </View>
           ) : null}
 
