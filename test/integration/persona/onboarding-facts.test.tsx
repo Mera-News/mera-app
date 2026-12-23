@@ -253,6 +253,28 @@ describe('the readings', () => {
         expect(mockCommit).not.toHaveBeenCalled();
     });
 
+    it('a reading that says what the reader typed is the only row', async () => {
+        mockClean.mockResolvedValue([{ display: 'Ik woon in Nieuw-West', statement: 'Lives in Nieuw-West, Amsterdam', skillId: 'topics/residence', same: true }]);
+        await open();
+        await typeAndClose('live in niew west amsterdam');
+        await card();
+        expect(screen.getByTestId('fact-choice-add-0')).toBeTruthy();
+        expect(screen.queryByTestId('fact-choice-option-0-1')).toBeNull();
+        await add();
+        expect(mockCommit.mock.calls[0][0][0]).toMatchObject({ statement: 'Lives in Nieuw-West, Amsterdam', questionnaire: { attribute: CANONICAL_LOCATION_KEY } });
+    });
+
+    it('keeps the reader’s words when their text held a second fact, whatever the first reading claims', async () => {
+        mockClean.mockResolvedValue([
+            { display: 'Bakery', statement: 'Runs a bakery', skillId: 'topics/profession', same: true },
+            { display: 'Weather', statement: 'Wants to follow weather news', skillId: 'topics/interest', part: 1 },
+        ]);
+        await open();
+        await typeAndClose('run a bakery, show weather');
+        await card();
+        expect(screen.getByTestId('fact-choice-option-0-1').props.accessibilityLabel).toBe('Run a bakery, show weather');
+    });
+
     it('a message Mera split into several facts offers the first fact only on this card', async () => {
         mockClean.mockResolvedValue([
             { display: 'Fietst naar werk', statement: 'Bikes to work', skillId: 'topics/commute' },
@@ -484,21 +506,21 @@ describe('a new home', () => {
         await expectNoReplace();
     });
 
-    it('the reader’s own words beside a home reading save a plain add: no home key, nothing replaced', async () => {
-        await addFact('Lives in Wright Town, Jabalpur', undefined, { attribute: CANONICAL_LOCATION_KEY });
-        mockClean.mockResolvedValue([{ display: 'मैं एम्स्टर्डम में रहता हूँ', statement: 'Lives in Amsterdam', skillId: 'topics/residence' }]);
+    it('the reader’s own words beside a home reading save the home too, in their own words', async () => {
+        const home = await addFact('Lives in Wright Town, Jabalpur', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        mockClean.mockResolvedValue([{ display: 'I moved to Amsterdam', statement: 'Lives in Amsterdam', skillId: 'topics/residence' }]);
         await open();
-        await typeAndClose('Main amsterdam jaa rha holiday pr');
+        await typeAndClose('moved to amsterdam last year');
         expect(await screen.findByTestId('fact-choice-replaces-0')).toBeTruthy();
         await fireEvent.press(screen.getByTestId('fact-choice-option-0-1'));
-        expect(screen.queryByTestId('fact-choice-replaces-0')).toBeNull();
         await act(async () => fireEvent.press(screen.getByTestId('fact-choice-add-0')));
         const [choice] = mockCommit.mock.calls[0][0];
-        expect(choice.statement).toBe('Main amsterdam jaa rha holiday pr');
-        expect(choice.replaces).toBeUndefined();
-        expect(choice.questionnaire).toBeUndefined();
-        // Nor Mera's home guideline: the trip would get home topics.
-        expect(choice.skillId).toBeUndefined();
+        expect(choice).toMatchObject({
+            statement: 'Moved to amsterdam last year',
+            replaces: home.id,
+            questionnaire: { attribute: CANONICAL_LOCATION_KEY },
+            skillId: 'topics/residence',
+        });
     });
 
     it('a second reading that is no home saves a plain add with its own skill, beside a home reading', async () => {

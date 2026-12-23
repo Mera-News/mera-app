@@ -2,7 +2,7 @@
 //   PICK      an empty blank shows the cycling profile examples (ChatSample). As the reader types (from 3
 //             characters, about 500 ms after the last key; Return at once) Mera's versions (cleanFact) come
 //             back as the chat's own fact card (owner: the same card and flow as chat), the reader's words
-//             as written last. A home reading replaces the home on file (the country step's fact), so the
+//             as written last unless Mera says a reading means the same. A home reading replaces the home on file (the country step's fact), so the
 //             card asks Replace or Keep both. Nothing is saved until a tap; Skip saves nothing and keeps the
 //             words.
 //   THINKING  the card's commit saved the fact, which starts its topics and the feed sync (topics exist
@@ -191,22 +191,26 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
     topicsIn && (keepSaved ? !!answer : factId !== null) ? { enabled: true, onPress: () => void confirm() } : null,
   );
 
-  // Mera's readings, then the words as written (owner: always on the card), each once.
+  // Mera's readings, then the words as written, each once. The reader's words are left out when Mera says
+  // a reading means the same, unless their text also held a second fact.
   const own = sentenceCase(text);
+  const all = matching ? (versions.data ?? []) : [];
   // shortcut: a message Mera split into several facts offers only its first (no `part`) here; the rest take Add another.
-  const readings = matching ? (versions.data ?? []).filter((v) => !v.part) : [];
-  const options = [...new Set([...readings.map((v) => v.statement), own])];
+  const readings = all.filter((v) => !v.part);
+  const saidAlready = readings.length === all.length && readings.some((v) => v.same);
+  const options = [...new Set([...readings.map((v) => v.statement), ...(saidAlready ? [] : [own])])];
   const top = readings[0];
   const readingFor = (statement: string) => readings.find((v) => v.statement === statement);
-  // Each row lands on its own: only a home reading carries the home key and the replace, and the reader's
-  // words beside Mera's readings are a plain add (alone, they land as a reading would).
+  const lands = (statement: string, skillId?: string) =>
+    factChoiceFor(statement, allStored, { typed: text, skillId }).attribute !== null;
+  // Each row lands on its own: only a home reading carries the home key and the replace. The reader's words
+  // are a home too when every reading of them is one (their words are not English, so none can be read here).
+  const home = readings.length > 0 && readings.every((v) => lands(v.statement, v.skillId));
   const roles = options.map((o) => {
     const reading = readingFor(o);
-    const landing =
-      !reading && readings.length > 0
-        ? false
-        : factChoiceFor(o, allStored, { typed: text, skillId: reading?.skillId }).attribute !== null;
-    return { landing, skillId: reading?.skillId ?? null, asTyped: !reading };
+    if (reading) return { landing: lands(o, reading.skillId), skillId: reading.skillId, asTyped: false };
+    if (readings.length === 0) return { landing: lands(o), skillId: null, asTyped: true };
+    return { landing: home, skillId: home ? top.skillId : null, asTyped: true };
   });
   const homeRow = roles.findIndex((r) => r.landing);
   const landing =
@@ -302,7 +306,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
           questionnaireAttribute={landing.attribute}
           replacesFactId={landing.replacesFactId}
           topicSkillId={top?.skillId ?? null}
-          onResolved={resolve(text, (statement) => readingFor(statement)?.skillId)}
+          onResolved={resolve(text, (statement) => roles[options.indexOf(statement)]?.skillId ?? undefined)}
         />
       ) : null}
       {stage === 'topics' ? (
