@@ -1,6 +1,7 @@
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { useToast } from '@/components/ui/toast';
-import { backupCadence, backupProviderId } from '@/lib/backup/backup-settings';
+import { subscribeBackupSettings } from '@/lib/backup/backup-settings';
+import { isBackupConfigured } from '@/lib/backup/key-store';
 import { FAQ_URL } from '@/lib/config/branding';
 import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { showDialog } from '@/lib/dialog';
@@ -102,17 +103,30 @@ export function useAppPreferences() {
         if (ok) await handleActualLogout();
     };
 
-    // Values read from synchronous mirrors or rows (backup, developer mode)
-    // re-render on focus: a change made a moment ago on a pushed screen is
-    // otherwise invisible here.
-    const [, setFocusTick] = React.useState(0);
+    // The Backup screen's own rule, read again whenever backup changes. Null until the first read;
+    // only the newest read lands.
+    const [backupOn, setBackupOn] = React.useState<boolean | null>(null);
+    const backupRead = useRef(0);
+    const readBackup = useCallback(() => {
+        const read = ++backupRead.current;
+        const land = (on: boolean) => {
+            if (read === backupRead.current) setBackupOn(on);
+        };
+        void isBackupConfigured().then(land, () => land(false));
+    }, []);
+    React.useEffect(() => {
+        readBackup();
+        return subscribeBackupSettings(readBackup);
+    }, [readBackup]);
+
+    // Developer mode is a row with no subscription, so it is read again on focus, and backup with it.
     const [devMode, setDevMode] = React.useState(false);
     const refreshOnFocus = useCallback(() => {
-        setFocusTick((n) => n + 1);
+        readBackup();
         getSetting(DEVELOPER_MODE_KEY)
             .then((v) => setDevMode(v === '1'))
             .catch(() => { /* off */ });
-    }, []);
+    }, [readBackup]);
     const setDeveloperMode = useCallback(
         async (on: boolean) => {
             setDevMode(on);
@@ -135,8 +149,6 @@ export function useAppPreferences() {
             void setDeveloperMode(!devMode);
         }
     };
-
-    const backupOn = backupCadence() !== 'off' && backupProviderId() !== null;
 
     const textStep = Math.max(0, TEXT_SCALE_STEPS.indexOf(textScale as never));
 

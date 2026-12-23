@@ -179,7 +179,7 @@ const AppPreferencesTab: React.FC = () => {
                     testID="settings-row-backup"
                     leadingIcon="folder-open"
                     title={t('you.settings.yourData')}
-                    value={backupOn ? t('you.settings.backupOn') : t('you.settings.backupOff')}
+                    value={backupOn === null ? undefined : backupOn ? t('you.settings.backupOn') : t('you.settings.backupOff')}
                     onPress={() => routerHook.push(youScreen('data'))}
                 />
             </Group>

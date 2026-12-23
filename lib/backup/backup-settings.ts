@@ -67,6 +67,18 @@ const mirror: Mirror = {
   lastFailedAt: null,
 };
 
+const listeners = new Set<() => void>();
+
+/** For a screen that shows whether backup is on: called after anything that can change it. */
+export function subscribeBackupSettings(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
+
+export function notifyBackupSettings(): void {
+  listeners.forEach((listener) => listener());
+}
+
 /**
  * Hydrates the mirror. Runs inside `hydrateAllStores`' Promise.all, so it must
  * never reject — one unreadable settings row must not take the whole startup
@@ -89,6 +101,7 @@ export async function hydrateBackupSettings(): Promise<void> {
     mirror.wifiOnly = wifiOnly !== '0';
     mirror.lastRunAt = lastRun ? Number(lastRun) : null;
     mirror.lastFailedAt = lastFailed ? Number(lastFailed) : null;
+    notifyBackupSettings();
   } catch {
     resetBackupSettingsMirror();
   }
@@ -165,6 +178,7 @@ async function syncRegistration(): Promise<void> {
 export async function setBackupCadence(cadence: BackupCadence): Promise<void> {
   mirror.cadence = cadence;
   await setSetting(BACKUP_CADENCE_KEY, cadence);
+  notifyBackupSettings();
   await syncRegistration();
 }
 
@@ -179,6 +193,7 @@ export async function setBackupProviderId(provider: BackupProviderId): Promise<v
     await deleteSetting(BACKUP_LAST_RUN_KEY);
     await deleteSetting(BACKUP_LAST_FAILED_KEY);
   }
+  notifyBackupSettings();
   await syncRegistration();
 }
 
@@ -205,6 +220,7 @@ export function resetBackupSettingsMirror(): void {
   mirror.wifiOnly = true;
   mirror.lastRunAt = null;
   mirror.lastFailedAt = null;
+  notifyBackupSettings();
 }
 
 /**

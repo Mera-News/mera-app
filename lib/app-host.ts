@@ -85,6 +85,7 @@ async function hydrateAppState(): Promise<void> {
 async function resetAppState(): Promise<void> {
   require('@/lib/stores/subscription-store').useSubscriptionStore.getState().reset();
   require('@/lib/subscription/use-mera-ai').resetMeraAi();
+  require('@/lib/backup/backup-settings').resetBackupSettingsMirror();
   // The previous account's reminder must not fire for the next one.
   await require('@/lib/subscription/trial').scheduleTrialNotice(null);
   require('@/lib/stores/startup-tab-store').useStartupTabStore.getState().reset();

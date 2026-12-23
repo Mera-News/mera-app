@@ -30,7 +30,7 @@ import Constants from 'expo-constants';
 import { getSetting, setSetting, deleteSetting } from '@/lib/database/services/setting-service';
 import { secureStore } from '@/lib/utils/secure-store-adapter';
 
-import { backupProviderId } from './backup-settings';
+import { backupProviderId, notifyBackupSettings } from './backup-settings';
 import { decodeRecoveryCode, encodeRecoveryCode, generateBackupKey } from '@/lib/backup/crypto';
 
 const APP_SLUG = Constants.expoConfig?.slug || 'app';
@@ -97,6 +97,7 @@ export async function adoptRecoveryCode(code: string): Promise<boolean> {
 export async function clearBackupKey(): Promise<void> {
   await secureStore.deleteItemAsync(BACKUP_KEY_ITEM);
   await deleteSetting(RECOVERY_CODE_CONFIRMED_KEY);
+  notifyBackupSettings();
 }
 
 export async function isRecoveryCodeConfirmed(): Promise<boolean> {
@@ -105,6 +106,7 @@ export async function isRecoveryCodeConfirmed(): Promise<boolean> {
 
 export async function markRecoveryCodeConfirmed(): Promise<void> {
   await setSetting(RECOVERY_CODE_CONFIRMED_KEY, '1');
+  notifyBackupSettings();
 }
 
 /**
