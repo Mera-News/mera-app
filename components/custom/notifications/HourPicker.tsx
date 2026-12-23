@@ -1,5 +1,5 @@
 // When Mera may notify, for the onboarding step and Settings > Notifications (owner: one picker). One
-// hour wheel with Save under it, off until the reader turns the wheel; Save adds the hour and closes the
+// hour wheel with Save under it; Save works at once for the hour shown, adds it and closes the
 // wheel. Saved hours show as chips ending in "+ Add", which reopens the wheel on the next free hour; a
 // tapped chip offers Remove. It saves nothing itself: the host gets the new sorted list, and `onSave`
 // after each Save (onboarding asks for permission there).
@@ -32,20 +32,13 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
   const [wheelHour, setWheelHour] = useState(WHEEL_START);
   const [selected, setSelected] = useState<number | null>(null);
   const [wheelOpen, setWheelOpen] = useState(true);
-  const [picked, setPicked] = useState(false);
 
   const format = (h: number) =>
     formatClockTime(new Date(2000, 0, 1, h).getTime(), language) ?? `${h}:00`;
 
-  const turn = (h: number) => {
-    setWheelHour(h);
-    setPicked(true);
-  };
-
   const save = () => {
     if (!hours.includes(wheelHour)) onChange(sorted([...hours, wheelHour]));
     setWheelOpen(false);
-    setPicked(false);
     setSelected(null);
     onSave?.();
   };
@@ -55,7 +48,6 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
     const free = Array.from({ length: 24 }, (_, i) => (wheelHour + i) % 24).find((h) => !hours.includes(h));
     if (free === undefined) return;
     setWheelHour(free);
-    setPicked(true);
     setWheelOpen(true);
     setSelected(null);
   };
@@ -81,25 +73,18 @@ export default function HourPicker({ hours, onChange, onSave }: HourPickerProps)
         <>
           <HourWheel
             hour={wheelHour}
-            onChange={turn}
+            onChange={setWheelHour}
             format={format}
             label={t('onboarding.v2.notify.hour')}
             testID="hour-picker-wheel"
           />
           <Pressable
             onPress={save}
-            disabled={!picked}
             accessibilityRole="button"
-            accessibilityState={{ disabled: !picked }}
-            style={[
-              styles.button,
-              picked
-                ? { backgroundColor: colors.ink, borderColor: colors.ink }
-                : { backgroundColor: colors.surface, borderColor: colors.line },
-            ]}
+            style={[styles.button, { backgroundColor: colors.ink, borderColor: colors.ink }]}
             testID="hour-picker-save"
           >
-            <Text style={[styles.buttonText, { color: picked ? colors.base : colors.ink3 }]}>{t('common.save')}</Text>
+            <Text style={[styles.buttonText, { color: colors.base }]}>{t('common.save')}</Text>
           </Pressable>
         </>
       ) : null}

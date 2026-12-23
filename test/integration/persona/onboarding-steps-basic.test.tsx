@@ -171,14 +171,14 @@ describe('notifications', () => {
   const chips = () => screen.queryAllByTestId(/^hour-picker-\d+$/);
   const save = () => screen.getByTestId('hour-picker-save');
 
-  it('opens on the wheel with Save off until a time is picked, and no Continue yet', async () => {
+  it('opens on the wheel with Save on for the hour shown, and no Continue yet', async () => {
     await open();
     expect(screen.getByTestId('hour-picker-wheel')).toBeTruthy();
-    expect(save().props.accessibilityState).toMatchObject({ disabled: true });
+    expect(save().props.accessibilityState?.disabled).toBeFalsy();
     expect(chips()).toHaveLength(0);
     expect(action).toBeNull();
-    await turn('increment');
-    expect(save().props.accessibilityState).toMatchObject({ disabled: false });
+    await act(async () => fireEvent.press(save()));
+    expect(chips().map((c) => c.props.testID)).toEqual(['hour-picker-8']);
   });
 
   it('Save adds the hour and asks the OS once, the first time only; then Continue finishes with the hours', async () => {
