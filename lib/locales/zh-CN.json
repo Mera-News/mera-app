@@ -3439,11 +3439,8 @@
     "capEncrypt": "梅拉 AI 使用端到端加密，任何人都无法访问你的数据",
     "tryFree": "免费试用梅拉 AI 30 天",
     "enable": "启用梅拉 AI",
-    "profileKept": "如果你已经设置过个人资料，它仍然保存在你的手机上。",
-    "noPaymentRequired": "无需提供付款信息。",
     "stillReads": "梅拉帮你阅读新闻",
     "stillTalk": "你可以和梅拉 AI 聊天",
-    "freeCanLinks": "在免费版中，你可以<stories>关注报道</stories>、<explore>阅读任何国家或媒体的头条</explore>、<search>搜索新闻</search>，还能<saved>收藏文章</saved>。",
     "useFree": "不了，我继续用免费版"
   },
   "trial": {

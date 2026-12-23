@@ -3462,11 +3462,8 @@
     "capEncrypt": "Mera AI bruger ende-til-ende-kryptering uden adgang",
     "tryFree": "Prøv Mera AI gratis i 30 dage",
     "enable": "Aktivér Mera AI",
-    "profileKept": "Hvis du har oprettet en profil, ligger den stadig på din telefon.",
-    "noPaymentRequired": "Du skal ikke angive betalingsoplysninger.",
     "stillReads": "Mera læser nyhederne for dig",
     "stillTalk": "Du kan tale med Mera AI",
-    "freeCanLinks": "På Gratis-planen kan du <stories>følge nyheder</stories>, <explore>læse overskrifter fra ethvert land eller medie</explore>, <search>søge i nyhederne</search> og <saved>gemme artikler</saved>.",
     "useFree": "Nej tak, jeg bliver på Gratis-planen"
   },
   "trial": {

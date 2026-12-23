@@ -3462,11 +3462,8 @@
     "capEncrypt": "Mera AI végpontok közötti, hozzáférés nélküli titkosítás",
     "tryFree": "Próbáld ki ingyen 30 napig: Mera AI",
     "enable": "Mera AI bekapcsolása",
-    "profileKept": "Ha beállítottál profilt, az még mindig a telefonodon van.",
-    "noPaymentRequired": "Nincs szükség fizetési adatokra.",
     "stillReads": "A Mera helyetted olvassa a híreket",
     "stillTalk": "Beszélgethetsz a Mera AI-val",
-    "freeCanLinks": "Az Ingyenes csomagon <stories>történeteket követhetsz</stories>, <explore>olvashatsz címeket bármely országból vagy kiadótól</explore>, <search>kereshetsz a hírek között</search> és <saved>cikkeket menthetsz el</saved>.",
     "useFree": "Nem, maradok az Ingyenes csomagnál"
   },
   "trial": {

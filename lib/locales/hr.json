@@ -3535,11 +3535,8 @@
     "capEncrypt": "Mera AI: end-to-end šifriranje bez pristupa",
     "tryFree": "Isprobaj Mera AI besplatno 30 dana",
     "enable": "Uključi Mera AI",
-    "profileKept": "Ako si postavio profil, i dalje je na tvom telefonu.",
-    "noPaymentRequired": "Nisu potrebni podaci o plaćanju.",
     "stillReads": "Mera čita vijesti umjesto tebe",
     "stillTalk": "Još uvijek možeš razgovarati s Mera AI",
-    "freeCanLinks": "U planu Besplatni možeš <stories>pratiti priče</stories>, <explore>čitati naslove iz bilo koje zemlje ili izdavača</explore>, <search>pretraživati vijesti</search> i <saved>spremati članke</saved>.",
     "useFree": "Ne, nastavljam s besplatnim planom"
   },
   "trial": {

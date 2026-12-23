@@ -3439,11 +3439,8 @@
     "capEncrypt": "メラAIはエンドツーエンドのゼロアクセス暗号化を使用しています",
     "tryFree": "メラAIを30日間無料で試す",
     "enable": "メラAIを有効にする",
-    "profileKept": "プロフィールを設定している場合、スマホに残ります。",
-    "noPaymentRequired": "支払い情報は不要です。",
     "stillReads": "メラがニュースを読んでくれます",
     "stillTalk": "メラAIと話せます",
-    "freeCanLinks": "無料プランでは、<stories>ストーリーをフォロー</stories>し、<explore>どの国や媒体の見出しでも読み</explore>、<search>ニュースを検索</search>し、<saved>記事を保存</saved>できます。",
     "useFree": "いいえ、無料プランを使います"
   },
   "trial": {

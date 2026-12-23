@@ -1,5 +1,4 @@
-// Every locale's free-plan line on the locked For You screen keeps its four link phrases: each tag once,
-// non-empty, so no locale loses a link. The generator checks the same at translation time.
+// The link markup splitter, and the locked For You screen's free button in every locale.
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 
@@ -17,20 +16,9 @@ describe('splitTagged', () => {
   });
 });
 
-describe('meraAiLock.freeCanLinks', () => {
+describe('meraAiLock.useFree', () => {
   it('covers all 60 locales', () => expect(LOCALES).toHaveLength(60));
 
-  it.each(LOCALES)('%s keeps stories, explore, search and saved once each', (file) => {
-    const text = JSON.parse(readFileSync(join(DIR, file), 'utf8')).meraAiLock?.freeCanLinks;
-    expect(typeof text).toBe('string');
-    const tagged = splitTagged(text).filter((r) => r.tag);
-    expect(tagged.map((r) => r.tag).sort()).toEqual(['explore', 'saved', 'search', 'stories']);
-    for (const r of tagged) expect(r.text.trim()).not.toBe('');
-    expect(splitTagged(text).filter((r) => !r.tag).some((r) => /<\/?[a-z]/.test(r.text))).toBe(false);
-  });
-});
-
-describe('meraAiLock.useFree', () => {
   it.each(LOCALES)('%s has its own label', (file) => {
     const label = JSON.parse(readFileSync(join(DIR, file), 'utf8')).meraAiLock?.useFree;
     expect(typeof label).toBe('string');

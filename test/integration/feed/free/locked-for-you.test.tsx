@@ -113,6 +113,8 @@ describe('locked For You motion modes', () => {
 });
 
 describe('For You while Mera AI is off', () => {
+  afterEach(() => useDisplayPrefsStore.setState({ liteMode: false }));
+
   it('shows the lock and no For You header', async () => {
     setAccess('none', { eligible: true });
     const view = await render(<FeedPages />);
@@ -134,21 +136,27 @@ describe('For You while Mera AI is off', () => {
     expect(view.queryByTestId('feed-locked')).toBeNull();
   });
 
-  it('offers Try with the no-payment line while the trial is on offer', async () => {
-    setAccess('none', { eligible: true });
+  it.each([
+    ['the trial is on offer', true, 'Try Mera AI free for 30 days'],
+    ['there is no trial', false, 'Enable Mera AI'],
+  ])('says nothing but the picture, two buttons and the phone link when %s', async (_name, eligible, main) => {
+    useDisplayPrefsStore.setState({ liteMode: true }); // the still picture: two lines instead of the loop
+    setAccess('none', { eligible });
     const view = await render(<FeedPages />);
-    expect(view.getByText('Try Mera AI free for 30 days')).toBeTruthy();
-    expect(view.getByText('No payment details required.')).toBeTruthy();
-    expect(view.getByText(/On Free you can/)).toBeTruthy();
-    expect(view.getByText("If you've set up a profile, it's still on your phone.")).toBeTruthy();
-    expect(view.queryByTestId('feed-locked-enable')).toBeNull();
+    await waitFor(() => view.getByTestId('feed-locked-on-phone'));
+    expect(view.getAllByText(/./).map((n) => n.props.children)).toEqual([
+      'Mera reads the news for you',
+      'You can talk to Mera AI',
+      main,
+      "No, I'll use the free version",
+      'Run on this phone (Beta)',
+    ]);
   });
 
   it('offers Enable Mera AI once the trial is used, and it opens the paywall', async () => {
     setAccess('none', { eligible: false });
     const view = await render(<FeedPages />);
     expect(view.queryByTestId('feed-locked-try')).toBeNull();
-    expect(view.queryByText('No payment details required.')).toBeNull();
     await fireEvent.press(view.getByTestId('feed-locked-enable'));
     expect(router.push).toHaveBeenCalledWith(PAYWALL_ROUTE);
   });
@@ -208,7 +216,7 @@ describe('For You while Mera AI is off', () => {
       expect(view.queryByTestId('feed-locked-enable', hidden)).toBeNull();
       // Its place is kept, so nothing moves when Try appears.
       expect(view.getByTestId('feed-locked-try', hidden)).toBeTruthy();
-      expect(view.getByTestId('feed-locked-free-can')).toBeTruthy();
+      expect(view.getByTestId('feed-locked-use-free')).toBeTruthy();
 
       await act(async () => reply(eligible));
       await waitFor(() => expect(view.getByTestId(shown)).toBeTruthy());
@@ -283,39 +291,6 @@ describe('the For You copy of Mera Protocol', () => {
   });
 });
 
-describe('free-plan links on the locked screen', () => {
-  it('draws the four phrases as links inside the free-plan line', async () => {
-    setAccess('none', { eligible: true });
-    const view = await render(<FeedPages />);
-    for (const tag of ['stories', 'explore', 'search', 'saved']) {
-      const link = view.getByTestId(`feed-locked-link-${tag}`);
-      expect(link.props.accessibilityRole).toBe('link');
-    }
-    expect(view.getByTestId('feed-locked-link-stories')).toHaveTextContent('follow stories');
-    expect(view.getByTestId('feed-locked-link-saved')).toHaveTextContent('save articles');
-  });
-
-  it.each([
-    ['stories', 'stories', 'stories'],
-    ['explore', 'world', 'world'],
-    ['saved', 'library', 'saved'],
-  ])('%s opens the %s tab on its page', async (tag, tab, page) => {
-    setAccess('none', { eligible: true });
-    const view = await render(<FeedPages />);
-    await fireEvent.press(view.getByTestId(`feed-locked-link-${tag}`));
-    expect(consumePendingPage(tab as 'stories')?.page).toBe(page);
-    expect(router.navigate).toHaveBeenCalledTimes(1);
-    expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain(tab);
-  });
-
-  it('search opens the Search screen', async () => {
-    setAccess('none', { eligible: true });
-    const view = await render(<FeedPages />);
-    await fireEvent.press(view.getByTestId('feed-locked-link-search'));
-    expect(router.push).toHaveBeenCalledWith('/logged-in/search');
-  });
-});
-
 describe('the free version button on the locked screen', () => {
   it.each([
     ['the trial is on offer', true, 'feed-locked-try'],
@@ -330,6 +305,26 @@ describe('the free version button on the locked screen', () => {
     expect(consumePendingPage('stories')?.page).toBe('stories');
     expect(router.navigate).toHaveBeenCalledTimes(1);
     expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain('stories');
+  });
+
+  it('waits while the trial starts, so the start cannot pull the reader back from Stories', async () => {
+    setAccess('none', { eligible: true });
+    let start: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => (start = resolve));
+    server.use(http.post('*/api/auth/trial/start', async () => {
+      await held;
+      return HttpResponse.json({}, { status: 500 });
+    }));
+    const view = await render(<FeedPages />);
+    await act(async () => { void fireEvent.press(view.getByTestId('feed-locked-try')); });
+    await fireEvent.press(view.getByTestId('feed-locked-use-free'));
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(consumePendingPage('stories')).toBeNull();
+
+    await act(async () => start());
+    await waitFor(() => expect(view.getByText('Something went wrong. Try again.')).toBeTruthy());
+    await fireEvent.press(view.getByTestId('feed-locked-use-free'));
+    expect(consumePendingPage('stories')?.page).toBe('stories');
   });
 
   it('is never there for a paid plan or a running trial', async () => {

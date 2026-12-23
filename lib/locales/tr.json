@@ -3467,11 +3467,8 @@
     "capEncrypt": "Mera AI uçtan uca, sıfır erişimli şifreleme kullanır",
     "tryFree": "Mera AI'ı 30 gün ücretsiz dene",
     "enable": "Mera AI'ı etkinleştir",
-    "profileKept": "Bir profil oluşturduysan o hâlâ telefonunda.",
-    "noPaymentRequired": "Ödeme bilgisi gerekmez.",
     "stillReads": "Mera haberleri senin yerine okur",
     "stillTalk": "Mera AI ile konuşabilirsin",
-    "freeCanLinks": "Ücretsiz planda <stories>haberleri takip edebilirsin</stories>, <explore>her ülkeden ya da yayıncıdan manşetleri okuyabilirsin</explore>, <search>haberlerde arama yapabilirsin</search> ve <saved>makaleleri kaydedebilirsin</saved>.",
     "useFree": "Hayır, ücretsiz planla devam edeceğim"
   },
   "trial": {
