@@ -737,7 +737,8 @@
       }
     },
     "checkGap": "Mera ni mogla preveriti med {{from}} in {{to}}",
-    "addAsFactInstead": "Namesto tega dodaj kot dejstvo"
+    "addAsFactInstead": "Namesto tega dodaj kot dejstvo",
+    "trendingThisYear": "Letos v trendu"
   },
   "notificationCenter": {
     "empty": "Vse je pregledano",

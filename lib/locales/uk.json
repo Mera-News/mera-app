@@ -1299,7 +1299,8 @@
       }
     },
     "checkGap": "Мера не змогла перевірити період між {{from}} і {{to}}",
-    "addAsFactInstead": "Натомість додати як факт"
+    "addAsFactInstead": "Натомість додати як факт",
+    "trendingThisYear": "У тренді цього року"
   },
   "notificationCenter": {
     "empty": "Ви переглянули все",

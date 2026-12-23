@@ -737,7 +737,8 @@
       }
     },
     "checkGap": "Mera nemohla zkontrolovat období mezi {{from}} a {{to}}",
-    "addAsFactInstead": "Přidat místo toho jako fakt"
+    "addAsFactInstead": "Přidat místo toho jako fakt",
+    "trendingThisYear": "Letos populární"
   },
   "notificationCenter": {
     "empty": "Máte vyřízeno",

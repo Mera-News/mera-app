@@ -679,7 +679,8 @@
       }
     },
     "checkGap": "Mera couldn't check between {{from}} and {{to}}",
-    "addAsFactInstead": "Add as a fact instead"
+    "addAsFactInstead": "Add as a fact instead",
+    "trendingThisYear": "Trending this year"
   },
   "notificationCenter": {
     "empty": "You're all caught up",

@@ -1295,7 +1295,8 @@
       }
     },
     "checkGap": "Мера не смогла проверить период между {{from}} и {{to}}",
-    "addAsFactInstead": "Вместо этого добавить как факт"
+    "addAsFactInstead": "Вместо этого добавить как факт",
+    "trendingThisYear": "В тренде в этом году"
   },
   "notificationCenter": {
     "empty": "Вы всё просмотрели",

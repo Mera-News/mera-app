@@ -737,7 +737,8 @@
       }
     },
     "checkGap": "Mera negalėjo patikrinti laikotarpio nuo {{from}} iki {{to}}",
-    "addAsFactInstead": "Pridėti kaip faktą"
+    "addAsFactInstead": "Pridėti kaip faktą",
+    "trendingThisYear": "Šiais metais populiaru"
   },
   "notificationCenter": {
     "empty": "Viskas perskaityta",

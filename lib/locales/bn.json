@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "মেরা {{from}} থেকে {{to}} পর্যন্ত চেক করতে পারেনি",
-    "addAsFactInstead": "বদলে তথ্য হিসেবে যোগ করুন"
+    "addAsFactInstead": "বদলে তথ্য হিসেবে যোগ করুন",
+    "trendingThisYear": "এ বছর ট্রেন্ডিং"
   },
   "notificationCenter": {
     "empty": "আপনার সব দেখা হয়ে গেছে",

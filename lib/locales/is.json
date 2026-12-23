@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera gat ekki athugað milli {{from}} og {{to}}",
-    "addAsFactInstead": "Bæta frekar við sem staðreynd"
+    "addAsFactInstead": "Bæta frekar við sem staðreynd",
+    "trendingThisYear": "Í umræðunni í ár"
   },
   "notificationCenter": {
     "empty": "Ekkert nýtt í bili",

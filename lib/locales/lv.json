@@ -706,7 +706,8 @@
       }
     },
     "checkGap": "Mera nevarēja pārbaudīt laiku no {{from}} līdz {{to}}",
-    "addAsFactInstead": "Pievienot tā vietā kā faktu"
+    "addAsFactInstead": "Pievienot tā vietā kā faktu",
+    "trendingThisYear": "Šogad populāri"
   },
   "notificationCenter": {
     "empty": "Tu esi visu apskatījis",

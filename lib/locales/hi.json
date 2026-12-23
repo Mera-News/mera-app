@@ -1223,7 +1223,8 @@
       }
     },
     "checkGap": "मेरा ऐप {{from}} और {{to}} के बीच जाँच नहीं कर पाया",
-    "addAsFactInstead": "इसके बजाय तथ्य के रूप में जोड़ें"
+    "addAsFactInstead": "इसके बजाय तथ्य के रूप में जोड़ें",
+    "trendingThisYear": "इस साल ट्रेंड में"
   },
   "notificationCenter": {
     "empty": "आप अपडेट हैं",

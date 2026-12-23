@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera kunne ikke tjekke mellem {{from}} og {{to}}",
-    "addAsFactInstead": "Tilføj i stedet som et faktum"
+    "addAsFactInstead": "Tilføj i stedet som et faktum",
+    "trendingThisYear": "Trender i år"
   },
   "notificationCenter": {
     "empty": "Du er helt ajour",

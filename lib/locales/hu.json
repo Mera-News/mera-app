@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "A Mera nem tudta ellenőrizni {{from}} és {{to}} között",
-    "addAsFactInstead": "Inkább hozzáadás tényként"
+    "addAsFactInstead": "Inkább hozzáadás tényként",
+    "trendingThisYear": "Idén felkapott"
   },
   "notificationCenter": {
     "empty": "Mindent elolvastál",

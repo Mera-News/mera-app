@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera ei saanud kontrollida ajavahemikku {{from}} kuni {{to}}",
-    "addAsFactInstead": "Lisa hoopis faktina"
+    "addAsFactInstead": "Lisa hoopis faktina",
+    "trendingThisYear": "Sel aastal populaarne"
   },
   "notificationCenter": {
     "empty": "Oled kõigega kursis",

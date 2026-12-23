@@ -644,7 +644,8 @@
       }
     },
     "checkGap": "Mera tidak dapat menyemak antara {{from}} dan {{to}}",
-    "addAsFactInstead": "Tambah sebagai fakta"
+    "addAsFactInstead": "Tambah sebagai fakta",
+    "trendingThisYear": "Popular tahun ini"
   },
   "notificationCenter": {
     "empty": "Anda sudah tidak ketinggalan apa-apa",

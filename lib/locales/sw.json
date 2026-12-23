@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera haikuweza kukagua kati ya {{from}} na {{to}}",
-    "addAsFactInstead": "Badala yake, ongeza kama ukweli"
+    "addAsFactInstead": "Badala yake, ongeza kama ukweli",
+    "trendingThisYear": "Zinavuma mwaka huu"
   },
   "notificationCenter": {
     "empty": "Hakuna jipya kwa sasa",

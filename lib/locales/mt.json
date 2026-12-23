@@ -768,7 +768,8 @@
       }
     },
     "checkGap": "Mera ma setgħetx tiċċekkja bejn {{from}} u {{to}}",
-    "addAsFactInstead": "Żid bħala fatt minflok"
+    "addAsFactInstead": "Żid bħala fatt minflok",
+    "trendingThisYear": "Popolari din is-sena"
   },
   "notificationCenter": {
     "empty": "Kollox aġġornat",

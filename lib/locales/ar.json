@@ -1348,7 +1348,8 @@
       }
     },
     "checkGap": "لم تتمكن ميرا من التحقق بين {{from}} و{{to}}",
-    "addAsFactInstead": "أضفه كحقيقة بدلاً من ذلك"
+    "addAsFactInstead": "أضفه كحقيقة بدلاً من ذلك",
+    "trendingThisYear": "الأكثر تداولاً هذا العام"
   },
   "notificationCenter": {
     "empty": "أنت مطّلع على كل شيء",

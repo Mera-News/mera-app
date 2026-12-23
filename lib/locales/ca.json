@@ -706,7 +706,8 @@
       }
     },
     "checkGap": "Mera no ha pogut comprovar entre {{from}} i {{to}}",
-    "addAsFactInstead": "Afegeix-ho com a fet"
+    "addAsFactInstead": "Afegeix-ho com a fet",
+    "trendingThisYear": "Tendència aquest any"
   },
   "notificationCenter": {
     "empty": "Ja ho tens tot al dia",

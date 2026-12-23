@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "მერას {{from}}-სა და {{to}}-ს შორის ვერ შეამოწმა",
-    "addAsFactInstead": "სანაცვლოდ ფაქტად დამატება"
+    "addAsFactInstead": "სანაცვლოდ ფაქტად დამატება",
+    "trendingThisYear": "ამ წელს პოპულარულია"
   },
   "notificationCenter": {
     "empty": "ყველაფერი წაკითხულია",

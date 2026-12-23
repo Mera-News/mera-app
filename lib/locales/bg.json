@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Мера не можа да провери между {{from}} и {{to}}",
-    "addAsFactInstead": "Добави като факт вместо това"
+    "addAsFactInstead": "Добави като факт вместо това",
+    "trendingThisYear": "Популярно тази година"
   },
   "notificationCenter": {
     "empty": "Всичко е прочетено",

@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "میرا نتوانست بین {{from}} و {{to}} بررسی کند",
-    "addAsFactInstead": "در عوض به‌عنوان واقعیت اضافه‌اش کن"
+    "addAsFactInstead": "در عوض به‌عنوان واقعیت اضافه‌اش کن",
+    "trendingThisYear": "داغ امسال"
   },
   "notificationCenter": {
     "empty": "همه‌چیز را دیده‌ای",

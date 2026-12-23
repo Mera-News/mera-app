@@ -15,7 +15,7 @@ import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/feed/FeedShortcuts', () => ({ __esModule: true, default: () => null }));
 // Trending now fetches headlines and asks Mera; the labels are what is under test.
-jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({ useTrendingNow: () => [] }));
+jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({ useTrendingNow: () => ({ rows: [], settled: true }), useTrendingThisYear: () => [] }));
 jest.mock('expo-device', () => ({ __esModule: true, ...jest.requireActual('expo-device'), isDevice: true }));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
     const { View } = require('react-native');

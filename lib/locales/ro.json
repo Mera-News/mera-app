@@ -706,7 +706,8 @@
       }
     },
     "checkGap": "Mera nu a putut verifica între {{from}} și {{to}}",
-    "addAsFactInstead": "Adaugă în schimb ca fapt"
+    "addAsFactInstead": "Adaugă în schimb ca fapt",
+    "trendingThisYear": "În trend anul acesta"
   },
   "notificationCenter": {
     "empty": "Ești la zi",

@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera nuk mundi të kontrollonte midis {{from}} dhe {{to}}",
-    "addAsFactInstead": "Në vend të kësaj, shto si fakt"
+    "addAsFactInstead": "Në vend të kësaj, shto si fakt",
+    "trendingThisYear": "Në tendencë këtë vit"
   },
   "notificationCenter": {
     "empty": "Ke parë gjithçka",

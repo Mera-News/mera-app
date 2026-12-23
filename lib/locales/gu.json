@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "મેરા {{from}} અને {{to}} વચ્ચે ચકાસી શક્યું નહીં",
-    "addAsFactInstead": "બદલે તેને તથ્ય તરીકે ઉમેરો"
+    "addAsFactInstead": "બદલે તેને તથ્ય તરીકે ઉમેરો",
+    "trendingThisYear": "આ વર્ષે ટ્રેન્ડિંગ"
   },
   "notificationCenter": {
     "empty": "બધું જોઈ લીધું છે",

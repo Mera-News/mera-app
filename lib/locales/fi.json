@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera ei voinut tarkistaa ajanjaksoa {{from}} ja {{to}} välillä",
-    "addAsFactInstead": "Lisää sen sijaan faktana"
+    "addAsFactInstead": "Lisää sen sijaan faktana",
+    "trendingThisYear": "Tänä vuonna suosiossa"
   },
   "notificationCenter": {
     "empty": "Olet ajan tasalla",

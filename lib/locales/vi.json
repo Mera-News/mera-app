@@ -1206,7 +1206,8 @@
       }
     },
     "checkGap": "Mera không thể kiểm tra từ {{from}} đến {{to}}",
-    "addAsFactInstead": "Thêm như một sự kiện"
+    "addAsFactInstead": "Thêm như một sự kiện",
+    "trendingThisYear": "Đang thịnh hành năm nay"
   },
   "notificationCenter": {
     "empty": "Bạn đã xem hết rồi",

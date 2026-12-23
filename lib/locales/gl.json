@@ -706,7 +706,8 @@
       }
     },
     "checkGap": "Mera non puido comprobar entre {{from}} e {{to}}",
-    "addAsFactInstead": "Engade como feito"
+    "addAsFactInstead": "Engade como feito",
+    "trendingThisYear": "En tendencia este ano"
   },
   "notificationCenter": {
     "empty": "Xa está todo al día",

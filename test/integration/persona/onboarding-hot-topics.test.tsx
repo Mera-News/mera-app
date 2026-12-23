@@ -1,10 +1,11 @@
 // The hottest stories the empty Follow blank offers (flow/hot-topics.ts): asked once per country from the
 // country's headlines and the world's, the model faked at the screen's seam (flow/deps), the prompt built by
 // the real client builder. No answer falls back to the vetted English examples.
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
-import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useHotTopics, useTrendingNow } from '@/components/custom/onboarding/flow/hot-topics';
+import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useHotTopics, useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
 import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
 import { buildOnboardingPrompt } from '@/lib/onboarding-ai/prompts';
 import { ArticleService } from '@/lib/article-service';
@@ -167,7 +168,7 @@ describe('Trending now', () => {
             { label: 'Markets', headline: 4 },
         ] as never);
         const { result } = await renderHook(() => useTrendingNow('NL'));
-        await waitFor(() => expect(result.current).toEqual(['Rail strike', 'Markets', 'Cabinet', 'Ceasefire']));
+        await waitFor(() => expect(result.current.rows).toEqual(['Rail strike', 'Markets', 'Cabinet', 'Ceasefire']));
         // Twelve of each list are ranked, not onboarding's five.
         expect(asks.mock.calls.map((c) => c[1].first)).toEqual([12, 12]);
     });
@@ -180,7 +181,7 @@ describe('Trending now', () => {
         serve(WORLD_PAGE, country);
         onFirst('Ceasefire');
         const { result } = await renderHook(() => useTrendingNow(code));
-        await waitFor(() => expect(result.current).toEqual(['Ceasefire']));
+        await waitFor(() => expect(result.current.rows).toEqual(['Ceasefire']));
         expect(mockHints.mock.calls[0][0]).toMatchObject({ headlines: [], world: ['Ceasefire talks resume', 'Markets slide'] });
     });
 
@@ -193,7 +194,7 @@ describe('Trending now', () => {
         await act(async () => undefined);
         expect(mockHints).not.toHaveBeenCalled();
         await act(async () => world(page(WORLD_PAGE)));
-        await waitFor(() => expect(result.current).toEqual(['Cabinet']));
+        await waitFor(() => expect(result.current.rows).toEqual(['Cabinet']));
         expect(mockHints).toHaveBeenCalledTimes(1);
         expect(mockHints.mock.calls[0][0].world).toHaveLength(2);
     });
@@ -208,7 +209,7 @@ describe('Trending now', () => {
         await act(() => jest.advanceTimersByTimeAsync(10));
         // The ask's own zero-delay timer is set by the render above.
         await act(() => jest.advanceTimersByTimeAsync(10));
-        expect(result.current).toEqual(['Cabinet']);
+        expect(result.current.rows).toEqual(['Cabinet']);
         expect(mockHints.mock.calls[0][0]).toMatchObject({ headlines: ['Dutch cabinet falls', 'NS rail strike'], world: [] });
     });
 
@@ -216,15 +217,26 @@ describe('Trending now', () => {
         serve([], new Error('down'));
         const { result } = await renderHook(() => useTrendingNow('NL'));
         await act(async () => undefined);
-        expect(result.current).toEqual([]);
+        expect(result.current).toEqual({ rows: [], settled: true });
         expect(mockHints).not.toHaveBeenCalled();
+    });
+
+    it('is not settled until Mera answers, so nothing is drawn under it too early', async () => {
+        serve(WORLD_PAGE, COUNTRY_PAGE);
+        let answer: (rows: unknown) => void = () => undefined;
+        mockHints.mockImplementation(() => new Promise((resolve) => (answer = resolve as never)));
+        const { result } = await renderHook(() => useTrendingNow('NL'));
+        await waitFor(() => expect(mockHints).toHaveBeenCalled());
+        expect(result.current.settled).toBe(false);
+        await act(async () => answer(null));
+        await waitFor(() => expect(result.current).toEqual({ rows: [], settled: true }));
     });
 
     /** One visit to the screen: open it, let it settle, close it. */
     const visit = async (code: string | null = 'NL') => {
         const view = await renderHook(() => useTrendingNow(code));
         for (let i = 0; i < 3; i++) await act(() => jest.advanceTimersByTimeAsync(10));
-        const rows = view.result.current;
+        const rows = view.result.current.rows;
         await view.unmount();
         return rows;
     };
@@ -251,7 +263,7 @@ describe('Trending now', () => {
         onFirst('Cabinet');
         const first = await renderHook(() => useTrendingNow('NL'));
         for (let i = 0; i < 3; i++) await act(() => jest.advanceTimersByTimeAsync(TRENDING_WAIT_MS));
-        expect(first.result.current).toEqual(['Cabinet']);
+        expect(first.result.current.rows).toEqual(['Cabinet']);
         await first.unmount();
 
         asks.mockRestore();
@@ -270,5 +282,28 @@ describe('Trending now', () => {
         expect(await visit()).toEqual(['Ceasefire']);
         expect(await visit()).toEqual(['Ceasefire']);
         expect(mockHints).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('useTrendingThisYear (the year list, from the phone or once a day from the server)', () => {
+    const STORY = { name: 'Oorlog in Gaza', searchText: 'Gaza war' };
+    let ask: jest.SpyInstance;
+    beforeEach(() => {
+        useNetworkStore.setState({ isConnected: true });
+        ask = jest.spyOn(ArticleService, 'getTrendingThisYear').mockResolvedValue([STORY]);
+    });
+    afterEach(() => ask.mockRestore());
+
+    it('asks nothing and is empty with no country or offline', async () => {
+        const none = await renderHook(() => useTrendingThisYear(null));
+        useNetworkStore.setState({ isConnected: false });
+        const offline = await renderHook(() => useTrendingThisYear('NL'));
+        await act(async () => undefined);
+        expect([none.result.current, offline.result.current, ask.mock.calls.length]).toEqual([[], [], 0]);
+    });
+
+    it("is the country's list", async () => {
+        const { result } = await renderHook(() => useTrendingThisYear('NL'));
+        await waitFor(() => expect(result.current).toEqual([STORY]));
     });
 });

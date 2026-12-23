@@ -1202,7 +1202,8 @@
       }
     },
     "checkGap": "梅拉无法检查 {{from}} 到 {{to}} 之间的内容",
-    "addAsFactInstead": "改为添加为事实"
+    "addAsFactInstead": "改为添加为事实",
+    "trendingThisYear": "今年热门"
   },
   "notificationCenter": {
     "empty": "你已经查看完所有内容",

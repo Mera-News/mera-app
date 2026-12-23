@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera kunde inte kontrollera mellan {{from}} och {{to}}",
-    "addAsFactInstead": "Lägg istället till som ett faktum"
+    "addAsFactInstead": "Lägg istället till som ett faktum",
+    "trendingThisYear": "Trendar i år"
   },
   "notificationCenter": {
     "empty": "Du har inget nytt",

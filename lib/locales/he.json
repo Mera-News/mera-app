@@ -706,7 +706,8 @@
       }
     },
     "checkGap": "מירה לא הצליחה לבדוק בין {{from}} ל-{{to}}",
-    "addAsFactInstead": "במקום זאת, הוסף כעובדה"
+    "addAsFactInstead": "במקום זאת, הוסף כעובדה",
+    "trendingThisYear": "פופולרי השנה"
   },
   "notificationCenter": {
     "empty": "אין עוד מה לראות כאן",

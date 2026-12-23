@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Мера не можеше да провери помеѓу {{from}} и {{to}}",
-    "addAsFactInstead": "Додај како факт"
+    "addAsFactInstead": "Додај како факт",
+    "trendingThisYear": "Во тренд оваа година"
   },
   "notificationCenter": {
     "empty": "Сè е прегледано",

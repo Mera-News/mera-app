@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "ಮೇರಾ {{from}} ಮತ್ತು {{to}} ನಡುವೆ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
-    "addAsFactInstead": "ಬದಲಿಗೆ ಒಂದು ಸತ್ಯವಾಗಿ ಸೇರಿಸಿ"
+    "addAsFactInstead": "ಬದಲಿಗೆ ಒಂದು ಸತ್ಯವಾಗಿ ಸೇರಿಸಿ",
+    "trendingThisYear": "ಈ ವರ್ಷ ಟ್ರೆಂಡಿಂಗ್"
   },
   "notificationCenter": {
     "empty": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ ಮುಗಿಸಿದ್ದೀರಿ",

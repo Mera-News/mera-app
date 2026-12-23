@@ -1295,7 +1295,8 @@
       }
     },
     "checkGap": "Mera nie mogła sprawdzić nowych artykułów między {{from}} a {{to}}",
-    "addAsFactInstead": "Zamiast tego dodaj jako fakt"
+    "addAsFactInstead": "Zamiast tego dodaj jako fakt",
+    "trendingThisYear": "W tym roku popularne"
   },
   "notificationCenter": {
     "empty": "Jesteś na bieżąco",

@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 /** The Stories page's state: the live followed-story list, the menu and confirm
  *  targets, unfollowing, the one AI line under the rows, and following a
- *  Trending now row through the preview sheet. */
+ *  trending row through the preview sheet. */
 export function useTrackedStoriesScreen() {
     const { t } = useTranslation();
     const [stories, setStories] = useState<TrackedStoryModel[]>([]);
@@ -41,8 +41,8 @@ export function useTrackedStoriesScreen() {
         if (!deleted) toastManager.showError(t('errors.somethingWentWrong'), t('trackedStories.deleteFailed'));
     }, [confirmTarget, t]);
 
-    // Trending now: a tap opens the follow preview sheet (Cancel unfollows, Done keeps it).
-    const followTrending = useCallback((label: string) => openFollowTrendingSheet(label), []);
+    // A trending row: a tap opens the follow preview sheet (Cancel unfollows, Done keeps it).
+    const followTrending = useCallback((label: string, search: string) => openFollowTrendingSheet(label, search), []);
     // A trending row already followed is not offered again.
     const followedKeys = useMemo(() => {
         const keys = new Set<string>();

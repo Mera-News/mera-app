@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera ne povis kontroli inter {{from}} kaj {{to}}",
-    "addAsFactInstead": "Aldoni kiel faktaĵon anstataŭe"
+    "addAsFactInstead": "Aldoni kiel faktaĵon anstataŭe",
+    "trendingThisYear": "Ĉi-jare tendencas"
   },
   "notificationCenter": {
     "empty": "Vi estas ĝisdate",

@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera kon nie tussen {{from}} en {{to}} nagaan nie",
-    "addAsFactInstead": "Voeg eerder as 'n feit by"
+    "addAsFactInstead": "Voeg eerder as 'n feit by",
+    "trendingThisYear": "Vanjaar gewild"
   },
   "notificationCenter": {
     "empty": "Jy is almal op datum",

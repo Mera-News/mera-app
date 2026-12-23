@@ -1221,7 +1221,8 @@
       }
     },
     "checkGap": "Mera kon niet controleren tussen {{from}} en {{to}}",
-    "addAsFactInstead": "Voeg het liever toe als feit"
+    "addAsFactInstead": "Voeg het liever toe als feit",
+    "trendingThisYear": "Dit jaar populair"
   },
   "notificationCenter": {
     "empty": "Je bent helemaal bij",

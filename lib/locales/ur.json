@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "میرا {{from}} اور {{to}} کے درمیان چیک نہیں کر سکا",
-    "addAsFactInstead": "اس کے بجائے حقیقت کے طور پر شامل کریں"
+    "addAsFactInstead": "اس کے بجائے حقیقت کے طور پر شامل کریں",
+    "trendingThisYear": "اس سال رجحان میں"
   },
   "notificationCenter": {
     "empty": "آپ نے سب دیکھ لیا ہے",

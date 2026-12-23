@@ -1202,7 +1202,8 @@
       }
     },
     "checkGap": "메라가 {{from}}부터 {{to}}까지 확인하지 못했어요",
-    "addAsFactInstead": "대신 사실로 추가"
+    "addAsFactInstead": "대신 사실로 추가",
+    "trendingThisYear": "올해 인기"
   },
   "notificationCenter": {
     "empty": "모두 확인하셨습니다",

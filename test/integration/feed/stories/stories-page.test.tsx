@@ -57,12 +57,15 @@ jest.mock('react-native-reanimated', () => {
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => false };
 });
 let mockTrending: string[] = [];
+let mockTrendingSettled = true;
+let mockYear: { name: string; searchText: string }[] = [];
 const mockHotCountry = jest.fn();
 jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({
     useTrendingNow: (country: string | null) => {
         mockHotCountry(country);
-        return mockTrending;
+        return { rows: mockTrending, settled: mockTrendingSettled };
     },
+    useTrendingThisYear: () => mockYear,
 }));
 
 let undo: jest.SpyInstance;
@@ -80,6 +83,8 @@ beforeEach(() => {
     quietLogger();
     mockOpenFollowSheet.mockClear();
     mockTrending = ['Strike at Rotterdam port', 'ECB rate decision'];
+    mockTrendingSettled = true;
+    mockYear = [];
     jest.spyOn(AppScheduler, 'trigger').mockResolvedValue('started' as never);
     jest.spyOn(geo, 'runGeoDerivationSweep').mockResolvedValue({ ran: false } as never);
     undo = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => undefined);
@@ -156,6 +161,49 @@ it("a follow that could not be saved says so, closes the sheet and keeps the row
     await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
     expect(undo).not.toHaveBeenCalled();
     expect(trendingTitles()).toHaveLength(2);
+});
+
+describe('Trending this year', () => {
+    const yearRows = () => screen.queryAllByTestId(/^stories-year-\d+$/).map((n) => n.props.accessibilityLabel as string);
+    const GAZA = { name: 'Oorlog in Gaza', searchText: 'Gaza war' };
+    const HOUSING = { name: 'Woningcrisis', searchText: 'Dutch housing shortage' };
+
+    it('sits under Trending now, without what is followed or already trending', async () => {
+        await trackStory({ articleId: 'a1', title: 'Housing', originSurface: 'chat', topicText: 'Dutch housing shortage' });
+        mockYear = [GAZA, HOUSING, { name: 'ECB rates', searchText: 'ECB rate decision' }];
+        await render(<TrackedStoriesScreen />);
+        expect(await screen.findByTestId('stories-year-title')).toHaveTextContent('Trending this year');
+        await waitFor(() => expect(yearRows()).toEqual(['Follow Oorlog in Gaza, Suggested by Mera']));
+        const all = screen.getAllByTestId(/^stories-(trending|year)-title$/).map((n) => n.props.testID);
+        expect(all).toEqual(['stories-trending-title', 'stories-year-title']);
+    });
+
+    it('waits for Trending now, so nothing is pushed down later, and is absent with no list', async () => {
+        mockTrending = [];
+        mockTrendingSettled = false;
+        mockYear = [GAZA];
+        await render(<TrackedStoriesScreen />);
+        await screen.findByTestId('stories-follow-story');
+        await settleWrites();
+        expect(screen.queryByTestId('stories-year-title')).toBeNull();
+        mockTrendingSettled = true;
+        await screen.rerender(<TrackedStoriesScreen />);
+        expect(await screen.findByTestId('stories-year-title')).toBeTruthy();
+        mockYear = [];
+        await screen.rerender(<TrackedStoriesScreen />);
+        expect(screen.queryByTestId('stories-year-title')).toBeNull();
+    });
+
+    it('a tap follows the English search text under the name on screen', async () => {
+        mockYear = [GAZA];
+        await render(page());
+        await screen.findByTestId('stories-year-0');
+        await act(async () => fireEvent.press(screen.getByTestId('stories-year-0')));
+        await screen.findByTestId('sheet-follow-trending-done');
+        expect(await activeTexts()).toEqual(['Gaza war']);
+        expect(screen.getByText('Following Oorlog in Gaza')).toBeTruthy();
+        await waitFor(() => expect(yearRows()).toEqual([]));
+    });
 });
 
 describe('the keep tag on a row', () => {

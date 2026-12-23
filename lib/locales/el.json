@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Η Μέρα δεν μπόρεσε να ελέγξει μεταξύ {{from}} και {{to}}",
-    "addAsFactInstead": "Πρόσθεσέ το ως γεγονός"
+    "addAsFactInstead": "Πρόσθεσέ το ως γεγονός",
+    "trendingThisYear": "Δημοφιλή φέτος"
   },
   "notificationCenter": {
     "empty": "Τα έχεις δει όλα",

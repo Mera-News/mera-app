@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "मेरा {{from}} ते {{to}} दरम्यान तपासणी करू शकला नाही",
-    "addAsFactInstead": "त्याऐवजी तथ्य म्हणून जोडा"
+    "addAsFactInstead": "त्याऐवजी तथ्य म्हणून जोडा",
+    "trendingThisYear": "या वर्षी ट्रेंडिंग"
   },
   "notificationCenter": {
     "empty": "तुम्ही सर्व वाचले आहे",

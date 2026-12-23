@@ -1223,7 +1223,8 @@
       }
     },
     "checkGap": "Mera {{from}} ile {{to}} arasını kontrol edemedi",
-    "addAsFactInstead": "Bunun yerine bir gerçek olarak ekle"
+    "addAsFactInstead": "Bunun yerine bir gerçek olarak ekle",
+    "trendingThisYear": "Bu yıl gündemde"
   },
   "notificationCenter": {
     "empty": "Her şeyi okudun",

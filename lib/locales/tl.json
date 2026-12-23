@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Hindi nasuri ni Mera ang panahon sa pagitan ng {{from}} at {{to}}",
-    "addAsFactInstead": "Idagdag na lang bilang katotohanan"
+    "addAsFactInstead": "Idagdag na lang bilang katotohanan",
+    "trendingThisYear": "Trending ngayong taon"
   },
   "notificationCenter": {
     "empty": "Wala ka nang kailangang tingnan",

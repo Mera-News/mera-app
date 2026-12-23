@@ -1226,7 +1226,8 @@
       }
     },
     "checkGap": "A Mera não conseguiu verificar entre {{from}} e {{to}}",
-    "addAsFactInstead": "Adicionar como fato"
+    "addAsFactInstead": "Adicionar como fato",
+    "trendingThisYear": "Em alta este ano"
   },
   "notificationCenter": {
     "empty": "Você está em dia",

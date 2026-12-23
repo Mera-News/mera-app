@@ -356,6 +356,9 @@ query<'publicationProfile'>('PublicationProfile', (c) => ({
 query<'publicationProfile'>('PublicationProfileLegacy', (c) => ({
     publicationProfile: publicationProfileFor(c.variables),
 }));
+// No published list. Not in the installed client's schema.gql yet, so pushed untyped.
+ops.push({ kind: 'query', name: 'TrendingThisYear', resolve: () => ({ trendingThisYear: [] }) });
+
 // readingCriteria is not in the installed client's schema.gql yet: pushed untyped until the pin carries it.
 ops.push({
     kind: 'query',

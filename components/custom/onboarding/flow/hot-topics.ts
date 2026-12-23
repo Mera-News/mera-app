@@ -8,8 +8,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { sampleStories } from '@/components/custom/floating-chat/chat-samples';
 import { HOT_HEADLINES, hotHeadlines, trendingStories } from '@/lib/onboarding-data/hot-topics';
 import { useHeadlineGroup } from '@/lib/onboarding-data/news-fetch';
+import { trendingThisYear, type TrendingYearStory } from '@/lib/onboarding-data/trending-year';
 import { pageGroup, type HeadlinePage } from '@/lib/onboarding-data/news-groups';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useIsConnected } from '@/lib/stores/network-store';
 import { translateText } from '@/lib/translation-service';
 
 import { countryEnglish } from './country-name';
@@ -139,8 +141,9 @@ const appTrending = new Map<string, { rows: string[]; lists: number; at: number 
  * examples. Asked from whichever of the two lists has headlines (a reader with no country still has the
  * world's), and from both when both settle in time. The server orders each list by how widely a story is
  * covered, so the top `HOT_HEADLINES` of each are ranked here.
+ * `settled` turns true once rows are there or none are coming, and stays true: what sits below waits for it.
  */
-export function useTrendingNow(countryCode: string | null): string[] {
+export function useTrendingNow(countryCode: string | null): { rows: string[]; settled: boolean } {
     const lang = useAppLanguage();
     const key = `${countryCode ?? ''}|${lang}`;
     const last = appTrending.get(key);
@@ -156,6 +159,8 @@ export function useTrendingNow(countryCode: string | null): string[] {
     }, [key]);
     const settled = world.status !== 'loading' && (!countryCode || country.status !== 'loading');
     const due = settled || lateKey === key;
+    // Both lists are in and there is nothing to ask.
+    const [quietKey, setQuietKey] = useState<string | null>(null);
 
     // Latched per country and language: a later headline refresh asks nothing more.
     const [asked, setAsked] = useState<{ key: string; input: HotInput; country: number[]; world: number[]; lists: number } | null>(null);
@@ -168,7 +173,10 @@ export function useTrendingNow(countryCode: string | null): string[] {
         const there = hotHeadlines([headlineGroupOf('world', { status: 'ready', articles: wa, publisherCounts: wp })], 'world');
         const lists = Number(here.length > 0) + Number(there.length > 0);
         // A list the last ask lacked is worth asking for at once; otherwise the pause holds.
-        if (lists === 0 || (last && lists <= last.lists && Date.now() - last.at < TRENDING_RETRY_MS)) return;
+        if (lists === 0 || (last && lists <= last.lists && Date.now() - last.at < TRENDING_RETRY_MS)) {
+            if (settled) setQuietKey(key);
+            return;
+        }
         setAsked({
             key,
             lists,
@@ -180,7 +188,7 @@ export function useTrendingNow(countryCode: string | null): string[] {
             country: here.map((h) => h.publisherCount),
             world: there.map((h) => h.publisherCount),
         });
-    }, [done, last, current, due, key, countryCode, ca, cp, wa, wp]);
+    }, [done, last, current, due, settled, key, countryCode, ca, cp, wa, wp]);
 
     const hot = useOnboardingSuggest(suggestHotStories, current?.input ?? null, { debounceMs: 0 });
     const trending = useMemo(
@@ -193,7 +201,32 @@ export function useTrendingNow(countryCode: string | null): string[] {
         const rows = trending.length ? trending : (appTrending.get(key)?.rows ?? []);
         appTrending.set(key, { rows, lists: current.lists, at: Date.now() });
     }, [current, hot.data, hot.skipped, trending, key]);
-    return trending.length ? trending : (last?.rows ?? []);
+    const rows = trending.length ? trending : (last?.rows ?? []);
+    const answered = !!current && (hot.data !== null || hot.skipped);
+    return { rows, settled: rows.length > 0 || done || answered || quietKey === key };
+}
+
+/**
+ * Stories' Trending this year: kept on the phone and asked at most once a day (lib/onboarding-data).
+ * Empty with no country, offline, no list or a failed ask.
+ */
+export function useTrendingThisYear(countryCode: string | null): TrendingYearStory[] {
+    const lang = useAppLanguage();
+    const connected = useIsConnected();
+    const key = `${countryCode ?? ''}|${lang}`;
+    const [got, setGot] = useState<{ key: string; stories: TrendingYearStory[] } | null>(null);
+    useEffect(() => {
+        if (!countryCode || !connected) return undefined;
+        let live = true;
+        trendingThisYear(countryCode, lang).then(
+            (stories) => live && setGot({ key, stories }),
+            () => undefined,
+        );
+        return () => {
+            live = false;
+        };
+    }, [countryCode, lang, connected, key]);
+    return got?.key === key ? got.stories : [];
 }
 
 /** Tests: forget the process cache. */

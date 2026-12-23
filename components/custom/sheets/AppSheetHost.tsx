@@ -43,7 +43,7 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
                 !counts ? null : sheet.kind === 'fact' ? (
                     <FactsStep key={round} host="sheet" nth={1} counts={counts} onDone={closeAppSheet} />
                 ) : sheet.kind === 'follow-trending' ? (
-                    <FollowTrendingSheet key={round} label={sheet.label} />
+                    <FollowTrendingSheet key={round} label={sheet.label} search={sheet.search} />
                 ) : sheet.kind === 'follow' || ownWords ? (
                     <FollowSheetStep key={round} counts={counts} autoFocus={ownWords} />
                 ) : (

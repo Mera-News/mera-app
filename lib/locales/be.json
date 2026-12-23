@@ -737,7 +737,8 @@
       }
     },
     "checkGap": "Мера не змагла праверыць паміж {{from}} і {{to}}",
-    "addAsFactInstead": "Натуральна дадаць гэта як факт"
+    "addAsFactInstead": "Натуральна дадаць гэта як факт",
+    "trendingThisYear": "У трэндзе ў гэтым годзе"
   },
   "notificationCenter": {
     "empty": "Усё прачытана",

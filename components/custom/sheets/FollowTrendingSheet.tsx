@@ -19,7 +19,8 @@ import SheetAlreadyFollowing from './SheetAlreadyFollowing';
 import SheetFollowed from './SheetFollowed';
 import { closeAppSheet, closeAppSheetThen, setAppSheetDismiss } from './sheet-store';
 
-export default function FollowTrendingSheet({ label }: { label: string }) {
+/** `search` is the text the story is followed by; a Trending this year row's is English. */
+export default function FollowTrendingSheet({ label, search }: { label: string; search: string }) {
     const { t } = useTranslation();
     const colors = useColors();
     const [state, setState] = useState<'saving' | 'followed' | 'already'>('saving');
@@ -39,14 +40,14 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
     useEffect(() => {
         if (started.current) return;
         started.current = true;
-        followOnboardingStory({ label, searchText: label })
+        followOnboardingStory({ label, searchText: search })
             .catch((error: unknown) => {
                 logger.warn('[sheets] trending follow not saved', { error: String(error) });
                 return 'skipped' as const;
             })
             .then((result) => {
                 if (settled.current === 'cancel') {
-                    if (result === 'followed') void unfollowOnboardingStory(label).catch(() => false);
+                    if (result === 'followed') void unfollowOnboardingStory(search).catch(() => false);
                     return;
                 }
                 if (!live.current) return;
@@ -57,7 +58,7 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
                 created.current = result === 'followed';
                 setState(result);
             });
-    }, [label, t]);
+    }, [label, search, t]);
 
     const cancel = useCallback(() => {
         if (settled.current) return;
@@ -65,10 +66,10 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
         // Still saving (the save's own answer undoes it) or an 'already': nothing of ours to delete.
         if (!created.current) return closeAppSheet();
         const gone = new Promise<void>((resolve) => closeAppSheetThen(resolve));
-        void Promise.all([unfollowOnboardingStory(label).catch(() => false), gone]).then(([ok]) => {
+        void Promise.all([unfollowOnboardingStory(search).catch(() => false), gone]).then(([ok]) => {
             if (!ok) toastManager.showError(t('errors.somethingWentWrong'), t('trackedStories.deleteFailed'));
         });
-    }, [label, t]);
+    }, [search, t]);
     const done = () => {
         if (settled.current) return;
         settled.current = 'done';
@@ -81,7 +82,7 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
     }, [cancel]);
     useContinue(
         state === 'already' || (state === 'followed' && fetched)
-            ? { enabled: true, onPress: done, onCancel: cancel, cancelCloses: true, keepForSearch: state === 'followed' ? label : undefined }
+            ? { enabled: true, onPress: done, onCancel: cancel, cancelCloses: true, keepForSearch: state === 'followed' ? search : undefined }
             : null,
     );
 
@@ -95,8 +96,8 @@ export default function FollowTrendingSheet({ label }: { label: string }) {
         );
     }
     // Already followed: no news here, the reader is pointed to the story that has it.
-    if (state === 'already') return <SheetAlreadyFollowing search={label} testID="sheet-follow-trending-already" />;
-    return <SheetFollowed label={label} search={label} testID="sheet-follow-trending-followed" onFetched={setFetched} />;
+    if (state === 'already') return <SheetAlreadyFollowing search={search} testID="sheet-follow-trending-already" />;
+    return <SheetFollowed label={label} search={search} testID="sheet-follow-trending-followed" onFetched={setFetched} />;
 }
 
 const styles = StyleSheet.create({

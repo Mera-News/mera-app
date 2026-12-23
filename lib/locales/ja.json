@@ -1202,7 +1202,8 @@
       }
     },
     "checkGap": "メラは{{from}}から{{to}}の間を確認できませんでした",
-    "addAsFactInstead": "代わりに事実として追加する"
+    "addAsFactInstead": "代わりに事実として追加する",
+    "trendingThisYear": "今年話題"
   },
   "notificationCenter": {
     "empty": "すべて確認済みです",

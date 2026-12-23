@@ -768,7 +768,8 @@
       }
     },
     "checkGap": "Ní raibh Mera in ann seiceáil idir {{from}} agus {{to}}",
-    "addAsFactInstead": "Cuir leis mar fhíric ina ionad"
+    "addAsFactInstead": "Cuir leis mar fhíric ina ionad",
+    "trendingThisYear": "Ag tarraingt aird i mbliana"
   },
   "notificationCenter": {
     "empty": "Tá gach rud léite agat",

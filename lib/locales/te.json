@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "మేరా {{from}} మరియు {{to}} మధ్య తనిఖీ చేయలేకపోయింది",
-    "addAsFactInstead": "బదులుగా వాస్తవంగా జోడించండి"
+    "addAsFactInstead": "బదులుగా వాస్తవంగా జోడించండి",
+    "trendingThisYear": "ఈ ఏడాది ట్రెండింగ్"
   },
   "notificationCenter": {
     "empty": "అన్నీ చూసేశారు",

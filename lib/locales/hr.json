@@ -706,7 +706,8 @@
       }
     },
     "checkGap": "Mera nije mogla provjeriti između {{from}} i {{to}}",
-    "addAsFactInstead": "Umjesto toga, dodaj kao činjenicu"
+    "addAsFactInstead": "Umjesto toga, dodaj kao činjenicu",
+    "trendingThisYear": "Ove godine u trendu"
   },
   "notificationCenter": {
     "empty": "Sve je pregledano",

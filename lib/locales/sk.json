@@ -737,7 +737,8 @@
       }
     },
     "checkGap": "Mera nemohla skontrolovať obdobie medzi {{from}} a {{to}}",
-    "addAsFactInstead": "Namiesto toho pridať ako fakt"
+    "addAsFactInstead": "Namiesto toho pridať ako fakt",
+    "trendingThisYear": "Tento rok populárne"
   },
   "notificationCenter": {
     "empty": "Máte všetko prečítané",

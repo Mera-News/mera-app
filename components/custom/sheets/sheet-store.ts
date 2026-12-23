@@ -7,7 +7,7 @@ import { create } from 'zustand';
 import type { FeedbackSubject } from '@/components/custom/cards/feedback-subject';
 
 export type AppSheet = { kind: 'fact' } | { kind: 'follow' }
-    | { kind: 'follow-trending'; label: string }
+    | { kind: 'follow-trending'; label: string; search: string }
     | { kind: 'follow-article'; subject: FeedbackSubject };
 
 interface AppSheetState {
@@ -25,7 +25,7 @@ function open(sheet: AppSheet): void {
 
 export const openAddFactSheet = () => open({ kind: 'fact' });
 export const openFollowSheet = () => open({ kind: 'follow' });
-export const openFollowTrendingSheet = (label: string) => open({ kind: 'follow-trending', label });
+export const openFollowTrendingSheet = (label: string, search = label) => open({ kind: 'follow-trending', label, search });
 export const openFollowArticleSheet = (subject: FeedbackSubject) => open({ kind: 'follow-article', subject });
 
 export function closeAppSheet(): void {

@@ -675,7 +675,8 @@
       }
     },
     "checkGap": "Mera pa t ka tcheke ant {{from}} ak {{to}}",
-    "addAsFactInstead": "Ajoute li kòm yon reyalite"
+    "addAsFactInstead": "Ajoute li kòm yon reyalite",
+    "trendingThisYear": "Popilè nan ane sa a"
   },
   "notificationCenter": {
     "empty": "Ou fin tout bagay",

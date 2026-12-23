@@ -799,7 +799,8 @@
       }
     },
     "checkGap": "Ni allai Mera wirio rhwng {{from}} a {{to}}",
-    "addAsFactInstead": "Ychwanegu fel ffaith yn lle hynny"
+    "addAsFactInstead": "Ychwanegu fel ffaith yn lle hynny",
+    "trendingThisYear": "Yn tueddu eleni"
   },
   "notificationCenter": {
     "empty": "Rydych yn gyfoes â phopeth",

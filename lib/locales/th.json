@@ -1203,7 +1203,8 @@
       }
     },
     "checkGap": "เมร่าไม่สามารถตรวจสอบระหว่างวันที่ {{from}} ถึง {{to}} ได้",
-    "addAsFactInstead": "เพิ่มเป็นข้อเท็จจริงแทน"
+    "addAsFactInstead": "เพิ่มเป็นข้อเท็จจริงแทน",
+    "trendingThisYear": "กำลังนิยมปีนี้"
   },
   "notificationCenter": {
     "empty": "คุณอัปเดตครบแล้ว",

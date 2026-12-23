@@ -1,6 +1,7 @@
 // The Stories tab's one page: "+ Follow a story" (the Follow a story sheet),
 // every followed story live via `observeActive` (unseen first, newest next),
-// then Trending now: today's hottest stories (the Follow sheet's source), one
+// then Trending now: today's hottest stories (the Follow sheet's source), and under
+// it Trending this year: the country's long-running ones, not already above. One
 // tap opens the follow preview (Cancel / Done); once done the story moves up into the followed list.
 //
 // A row: the story's own title (Mera's headline, else its topic; never the
@@ -17,7 +18,7 @@ import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import PressableCard from '@/components/custom/cards/PressableCard';
 import AddRow from '@/components/custom/for-you/AddRow';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
-import { useTrendingNow } from '@/components/custom/onboarding/flow/hot-topics';
+import { useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
 import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
@@ -30,6 +31,7 @@ import { VStack } from '@/components/ui/vstack';
 import type TrackedStoryModel from '@/lib/database/models/TrackedStory';
 import { hapticLight } from '@/lib/haptics';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
+import { storiesNotTrending } from '@/lib/onboarding-data/hot-topics';
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
 import { useColors } from '@/lib/theme/tokens';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
@@ -240,7 +242,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                         ) : null}
                         {/* Mounted once the country is read, so it never asks without one first. */}
                         {counts ? (
-                            <TrendingNow
+                            <Trending
                                 country={counts.country}
                                 isFollowed={isTrendingFollowed}
                                 onFollow={followTrending}
@@ -300,40 +302,72 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     );
 };
 
-interface TrendingNowProps {
+interface TrendingProps {
     readonly country: string | null;
-    readonly isFollowed: (label: string) => boolean;
-    readonly onFollow: (label: string) => void;
+    readonly isFollowed: (text: string) => boolean;
+    readonly onFollow: (label: string, search: string) => void;
 }
 
-/** Trending now: today's most covered stories not followed yet, each one tap opens its follow preview.
- *  Only Mera's stories from real headlines: hidden while loading, with no answer and when nothing is left. */
-const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, onFollow }) => {
+/** Trending now (today's most covered stories) and Trending this year (the long-running ones), without
+ *  what is followed. A story in both shows in Trending now. The year's list waits until Trending now
+ *  has settled, so it is never pushed down after it appears. */
+const Trending: React.FC<TrendingProps> = ({ country, isFollowed, onFollow }) => {
+    const { t } = useTranslation();
+    const { rows: today, settled } = useTrendingNow(country);
+    const year = useTrendingThisYear(country);
+    return (
+        <>
+            <TrendingRows
+                title={t('trackedStories.trendingNow')}
+                id="trending"
+                rows={today.filter((label) => !isFollowed(label)).map((label) => ({ name: label, searchText: label }))}
+                onFollow={onFollow}
+            />
+            {settled ? (
+                <TrendingRows
+                    title={t('trackedStories.trendingThisYear')}
+                    id="year"
+                    rows={storiesNotTrending(year, today).filter((s) => !isFollowed(s.name) && !isFollowed(s.searchText))}
+                    onFollow={onFollow}
+                />
+            ) : null}
+        </>
+    );
+};
+
+interface TrendingRowsProps {
+    readonly title: string;
+    readonly id: 'trending' | 'year';
+    readonly rows: readonly { name: string; searchText: string }[];
+    readonly onFollow: TrendingProps['onFollow'];
+}
+
+/** One headed section of stories to follow, each one tap opens its follow preview; nothing with no rows. */
+const TrendingRows: React.FC<TrendingRowsProps> = ({ title, id, rows, onFollow }) => {
     const { t } = useTranslation();
     const c = useColors();
-    const rows = useTrendingNow(country).filter((label) => !isFollowed(label));
     if (rows.length === 0) return null;
     return (
         <View style={{ paddingTop: 16 }}>
             <Text
                 accessibilityRole="header"
-                testID="stories-trending-title"
+                testID={`stories-${id}-title`}
                 style={{ color: c.ink3, fontSize: 13, lineHeight: 18, fontWeight: '600', paddingBottom: 8, paddingHorizontal: 2 }}
             >
-                {t('trackedStories.trendingNow')}
+                {title}
             </Text>
-            {rows.map((label, i) => {
+            {rows.map(({ name, searchText }, i) => {
                 return (
                     <PressableCard
-                        key={label}
-                        onPress={() => onFollow(label)}
+                        key={searchText}
+                        onPress={() => onFollow(name, searchText)}
                         accessibilityRole="button"
-                        accessibilityLabel={`${t('trackedStories.followStoryA11y', { story: label })}, ${t('onboarding.v2.facts.suggestedByMera')}`}
-                        testID={`stories-trending-${i}`}
+                        accessibilityLabel={`${t('trackedStories.followStoryA11y', { story: name })}, ${t('onboarding.v2.facts.suggestedByMera')}`}
+                        testID={`stories-${id}-${i}`}
                     >
                         <View style={[styles.card, styles.trendingCard, { backgroundColor: c.surface, borderColor: c.line }]}>
                             <Text numberOfLines={2} style={{ flex: 1, minWidth: 0, color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600' }}>
-                                {label}
+                                {name}
                             </Text>
                             <View style={[styles.followPill, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}>
                                 <Text style={{ color: c.ink, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
