@@ -17,7 +17,7 @@ import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import PressableCard from '@/components/custom/cards/PressableCard';
 import AddRow from '@/components/custom/for-you/AddRow';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
-import { useAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
+import { useTrendingNow } from '@/components/custom/onboarding/flow/hot-topics';
 import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
@@ -311,7 +311,7 @@ interface TrendingNowProps {
 const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, onFollow }) => {
     const { t } = useTranslation();
     const c = useColors();
-    const rows = useAppHotTopics(country).trending.filter((label) => !isFollowed(label));
+    const rows = useTrendingNow(country).filter((label) => !isFollowed(label));
     if (rows.length === 0) return null;
     return (
         <View style={{ paddingTop: 16 }}>

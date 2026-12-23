@@ -1,12 +1,13 @@
 // The hottest stories the empty Follow blank offers (flow/hot-topics.ts): asked once per country from the
 // country's headlines and the world's, the model faked at the screen's seam (flow/deps), the prompt built by
 // the real client builder. No answer falls back to the vetted English examples.
-import { renderHook, waitFor } from '@testing-library/react-native';
+import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
-import { useHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
+import { resetAppHotTopics, TRENDING_WAIT_MS, useHotTopics, useTrendingNow } from '@/components/custom/onboarding/flow/hot-topics';
 import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
 import { buildOnboardingPrompt } from '@/lib/onboarding-ai/prompts';
+import { ArticleService } from '@/lib/article-service';
 import { initI18nEn } from '@/test/helpers';
 
 type HintsInput = { country: { code: string; name: string }; headlines: string[]; world?: string[] };
@@ -43,7 +44,7 @@ describe('hot stories to follow', () => {
     it('asks once with the country headlines first, the world under a World headlines line, and offers the answer', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis', 'NS rail strike']);
         const { result } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current).toEqual({ rows: ['Dutch cabinet crisis', 'NS rail strike'], trending: ['Dutch cabinet crisis', 'NS rail strike'], loading: false, fromMera: true }));
+        await waitFor(() => expect(result.current).toEqual({ rows: ['Dutch cabinet crisis', 'NS rail strike'], loading: false, fromMera: true }));
 
         expect(mockHints).toHaveBeenCalledTimes(1);
         const input = mockHints.mock.calls[0][0];
@@ -66,7 +67,7 @@ describe('hot stories to follow', () => {
         mockHints.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
         const { result, rerender } = await hook('NL', groups(WORLD, COUNTRY));
         await waitFor(() => expect(mockHints).toHaveBeenCalledTimes(1));
-        expect(result.current).toEqual({ rows: null, trending: [], loading: true, fromMera: false });
+        expect(result.current).toEqual({ rows: null, loading: true, fromMera: false });
         await waitFor(() => answer(['Dutch cabinet crisis']));
         await waitFor(() => expect(result.current.rows).toEqual(['Dutch cabinet crisis']));
 
@@ -86,23 +87,6 @@ describe('hot stories to follow', () => {
         // Not Mera's answer: screen readers must not hear "Suggested by Mera".
         expect(result.current.fromMera).toBe(false);
         vetted(result.current.rows);
-        expect(result.current.trending).toEqual([]);
-    });
-
-    it('trending is the stories with a headline, the most covered first, the country and the world in turn', async () => {
-        const world = group('world', 'ready', [headline('Ceasefire talks resume', undefined, 4), headline('Markets slide', undefined, 30)]);
-        const country = group('country', 'ready', [headline('Dutch cabinet falls', undefined, 3), headline('NS rail strike', undefined, 12)]);
-        mockHints.mockResolvedValue([
-            { label: 'Cabinet', headline: 1 },
-            { label: 'Ceasefire', headline: 3 },
-            { label: 'Utrecht news', headline: 0 },
-            { label: 'Rail strike', headline: 2 },
-            { label: 'Markets', headline: 4 },
-        ] as never);
-        const { result } = await hook('NL', groups(world, country));
-        await waitFor(() => expect(result.current.trending).toEqual(['Rail strike', 'Markets', 'Cabinet', 'Ceasefire']));
-        // Onboarding and the Follow sheet keep every row, places included, in Mera's order.
-        expect(result.current.rows).toEqual(['Cabinet', 'Ceasefire', 'Utrecht news', 'Rail strike', 'Markets']);
     });
 
     it('a country with no headlines goes straight to the examples without asking', async () => {
@@ -147,6 +131,92 @@ describe('hot stories to follow', () => {
         expect(result.current.rows).toEqual(shown);
         await rerender({ c: 'NL', g: groups(WORLD, COUNTRY) });
         expect(result.current.rows).toEqual(shown);
+        expect(mockHints).not.toHaveBeenCalled();
+    });
+});
+
+describe('Trending now', () => {
+    type Page = [title: string, publisherCount: number][];
+    const page = (rows: Page) => ({ headlines: rows.map(([title, publisherCount]) => ({ article: { _id: title, title }, publisherCount })) });
+    let asks: jest.SpyInstance;
+    /** null never answers; an Error fails. */
+    const serve = (world: Page | Error | null, country: Page | Error | null = null) => {
+        asks = jest.spyOn(ArticleService, 'getWorldHeadlines').mockImplementation((code) => {
+            const list = code ? country : world;
+            if (list === null) return new Promise(() => undefined);
+            return list instanceof Error ? Promise.reject(list) : Promise.resolve(page(list) as never);
+        });
+    };
+    const WORLD_PAGE: Page = [['Ceasefire talks resume', 4], ['Markets slide', 30]];
+    const COUNTRY_PAGE: Page = [['Dutch cabinet falls', 3], ['NS rail strike', 12]];
+    const onFirst = (label: string) => mockHints.mockImplementation(async () => [label]);
+
+    beforeEach(resetAppHotTopics);
+    afterEach(() => {
+        jest.useRealTimers();
+        asks.mockRestore();
+    });
+
+    it('is the stories with a headline, most covered first, the country and the world in turn', async () => {
+        serve(WORLD_PAGE, COUNTRY_PAGE);
+        mockHints.mockResolvedValue([
+            { label: 'Cabinet', headline: 1 },
+            { label: 'Ceasefire', headline: 3 },
+            { label: 'Utrecht news', headline: 0 },
+            { label: 'Rail strike', headline: 2 },
+            { label: 'Markets', headline: 4 },
+        ] as never);
+        const { result } = await renderHook(() => useTrendingNow('NL'));
+        await waitFor(() => expect(result.current).toEqual(['Rail strike', 'Markets', 'Cabinet', 'Ceasefire']));
+        // Twelve of each list are ranked, not onboarding's five.
+        expect(asks.mock.calls.map((c) => c[1].first)).toEqual([12, 12]);
+    });
+
+    it.each([
+        ['no country', null, null],
+        ['a country with no headlines', 'NL', [] as Page],
+        ['a country that fails to load', 'NL', new Error('down')],
+    ])('shows the world stories for %s', async (_name, code, country) => {
+        serve(WORLD_PAGE, country);
+        onFirst('Ceasefire');
+        const { result } = await renderHook(() => useTrendingNow(code));
+        await waitFor(() => expect(result.current).toEqual(['Ceasefire']));
+        expect(mockHints.mock.calls[0][0]).toMatchObject({ headlines: [], world: ['Ceasefire talks resume', 'Markets slide'] });
+    });
+
+    it('sends both lists when the second arrives after the first, in time', async () => {
+        let world: (p: unknown) => void = () => undefined;
+        asks = jest.spyOn(ArticleService, 'getWorldHeadlines').mockImplementation((code) =>
+            code ? Promise.resolve(page(COUNTRY_PAGE) as never) : new Promise((resolve) => (world = resolve as never)));
+        onFirst('Cabinet');
+        const { result } = await renderHook(() => useTrendingNow('NL'));
+        await act(async () => undefined);
+        expect(mockHints).not.toHaveBeenCalled();
+        await act(async () => world(page(WORLD_PAGE)));
+        await waitFor(() => expect(result.current).toEqual(['Cabinet']));
+        expect(mockHints).toHaveBeenCalledTimes(1);
+        expect(mockHints.mock.calls[0][0].world).toHaveLength(2);
+    });
+
+    it('asks with the list it has once the other is too slow', async () => {
+        jest.useFakeTimers();
+        serve(null, COUNTRY_PAGE);
+        onFirst('Cabinet');
+        const { result } = await renderHook(() => useTrendingNow('NL'));
+        await act(() => jest.advanceTimersByTimeAsync(TRENDING_WAIT_MS - 1));
+        expect(mockHints).not.toHaveBeenCalled();
+        await act(() => jest.advanceTimersByTimeAsync(10));
+        // The ask's own zero-delay timer is set by the render above.
+        await act(() => jest.advanceTimersByTimeAsync(10));
+        expect(result.current).toEqual(['Cabinet']);
+        expect(mockHints.mock.calls[0][0]).toMatchObject({ headlines: ['Dutch cabinet falls', 'NS rail strike'], world: [] });
+    });
+
+    it('is empty and asks nothing when neither list has a headline', async () => {
+        serve([], new Error('down'));
+        const { result } = await renderHook(() => useTrendingNow('NL'));
+        await act(async () => undefined);
+        expect(result.current).toEqual([]);
         expect(mockHints).not.toHaveBeenCalled();
     });
 });
