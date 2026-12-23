@@ -634,7 +634,7 @@
     "timelineLoadFailed": "Priču nije bilo moguće učitati. Povuci prema dolje za ponovni pokušaj.",
     "deleteFailed": "Praćenje ove priče nije bilo moguće zaustaviti. Pokušaj ponovno.",
     "removeFailed": "Članak nije bilo moguće ukloniti iz priče. Pokušaj ponovno.",
-    "emptyBodyMera": "Prati što god želiš: momčad, umjetnika ili dugotrajnu priču. Besplatno je i bez ograničenja, a nijedna AI ne čita praćene priče. Dodirni gumb Mera za početak.",
+    "emptyBodyMera": "Prati što god želiš: momčad, umjetnika ili dugotrajnu priču. Besplatno je i bez ograničenja, a nijedna AI ne čita praćene priče.",
     "followedSince": "Praćeno od {{date}}",
     "learnAbout": "Saznaj više o pričama",
     "nextNote": "Mera ovdje dodaje nove izvještaje dok se priča razvija.",

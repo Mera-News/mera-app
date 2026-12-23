@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Det gick inte att ladda den här berättelsen. Dra nedåt för att försöka igen.",
     "deleteFailed": "Det gick inte att sluta följa berättelsen. Försök igen.",
     "removeFailed": "Det gick inte att ta bort artikeln från berättelsen. Försök igen.",
-    "emptyBodyMera": "Följ vad du vill: ett lag, en artist, en långvarig historia. Det är gratis och obegränsat, och ingen AI läser följda berättelser. Tryck på Mera-knappen för att börja.",
+    "emptyBodyMera": "Följ vad du vill: ett lag, en artist, en långvarig historia. Det är gratis och obegränsat, och ingen AI läser följda berättelser.",
     "followedSince": "Följs sedan {{date}}",
     "learnAbout": "Läs mer om Berättelser",
     "nextNote": "Mera lägger till ny bevakning här när berättelsen utvecklas.",

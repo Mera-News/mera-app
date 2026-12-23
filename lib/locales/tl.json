@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Hindi na-load ang kuwentong ito. Hilahin pababa para subukan ulit.",
     "deleteFailed": "Hindi naitigil ang pagsunod sa kuwentong ito. Subukan ulit.",
     "removeFailed": "Hindi naalis ang artikulong ito sa kuwento. Subukan ulit.",
-    "emptyBodyMera": "Sundan ang kahit anong gusto mo: isang koponan, isang artista, o isang kuwentong matagal nang nangyayari. Libre ito at walang limitasyon, at walang AI na bumabasa sa mga sinusundang kuwento. I-tap ang button ng Mera para magsimula.",
+    "emptyBodyMera": "Sundan ang kahit anong gusto mo: isang koponan, isang artista, o isang kuwentong matagal nang nangyayari. Libre ito at walang limitasyon, at walang AI na bumabasa sa mga sinusundang kuwento.",
     "followedSince": "Sinusundan mula {{date}}",
     "learnAbout": "Alamin ang tungkol sa Mga Kuwento",
     "nextNote": "Idinadagdag ni Mera dito ang mga bagong balita habang umuusad ang kuwento.",

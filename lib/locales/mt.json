@@ -686,7 +686,7 @@
     "timelineLoadFailed": "Ma stajniex ngħabbu din l-istorja. Ġbed 'l isfel biex tipprova mill-ġdid.",
     "deleteFailed": "Ma stajniex nieqfu nsegwu din l-istorja. Erġa' pprova.",
     "removeFailed": "Ma stajniex inneħħu dan l-artikolu mill-istorja. Erġa' pprova.",
-    "emptyBodyMera": "Segwi kull ħaġa li togħġbok: tim, artist, jew storja li tkompli għaddejja. Hija b'xejn u mingħajr limitu, u l-ebda AI ma taqra l-istorji segwiti. Ikklikkja l-buttuna ta' Mera biex tibda.",
+    "emptyBodyMera": "Segwi kull ħaġa li togħġbok: tim, artist, jew storja li tkompli għaddejja. Hija b'xejn u mingħajr limitu, u l-ebda AI ma taqra l-istorji segwiti.",
     "followedSince": "Segwit minn {{date}}",
     "learnAbout": "Tgħallem dwar l-Istorji",
     "nextNote": "Mera tiżid kopertura ġdida hawn hekk kif tiżviluppa l-istorja.",

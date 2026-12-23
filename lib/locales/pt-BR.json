@@ -1159,7 +1159,7 @@
     "timelineLoadFailed": "Não foi possível carregar esta história. Puxe para baixo para tentar de novo.",
     "deleteFailed": "Não foi possível deixar de seguir esta história. Tente de novo.",
     "removeFailed": "Não foi possível remover este artigo da história. Tente de novo.",
-    "emptyBodyMera": "Siga o que quiser: um time, um artista, uma história que se arrasta. É grátis e sem limite, e nenhuma IA lê as histórias seguidas. Toque no botão da Mera para começar.",
+    "emptyBodyMera": "Siga o que quiser: um time, um artista, uma história que se arrasta. É grátis e sem limite, e nenhuma IA lê as histórias seguidas.",
     "followedSince": "Seguindo desde {{date}}",
     "learnAbout": "Saiba mais sobre Histórias",
     "nextNote": "A Mera adiciona novas coberturas aqui conforme a história avança.",

@@ -634,7 +634,7 @@
     "timelineLoadFailed": "Nu am putut încărca această poveste. Trage în jos ca să încerci din nou.",
     "deleteFailed": "Nu am putut opri urmărirea acestei povești. Încearcă din nou.",
     "removeFailed": "Nu am putut scoate acest articol din poveste. Încearcă din nou.",
-    "emptyBodyMera": "Urmărește orice vrei: o echipă, un artist, o poveste de lungă durată. Este gratuit și nelimitat, iar nicio IA nu citește poveștile urmărite. Atinge butonul Mera ca să începi.",
+    "emptyBodyMera": "Urmărește orice vrei: o echipă, un artist, o poveste de lungă durată. Este gratuit și nelimitat, iar nicio IA nu citește poveștile urmărite.",
     "followedSince": "Urmărită din {{date}}",
     "learnAbout": "Află despre Povești",
     "nextNote": "Mera adaugă aici noi articole pe măsură ce povestea se dezvoltă.",

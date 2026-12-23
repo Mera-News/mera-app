@@ -686,7 +686,7 @@
     "timelineLoadFailed": "Níorbh fhéidir an scéal seo a lódáil. Tarraing síos chun triail eile a bhaint as.",
     "deleteFailed": "Níorbh fhéidir stop a chur ag leanúint an scéil seo. Bain triail eile as.",
     "removeFailed": "Níorbh fhéidir an t-alt seo a bhaint as an scéal. Bain triail eile as.",
-    "emptyBodyMera": "Lean aon rud is mian leat: foireann, ealaíontóir, scéal fada. Tá sé saor in aisce agus gan teorainn, agus ní léann AI scéalta a leantar. Tapáil cnaipe Mera chun tosú.",
+    "emptyBodyMera": "Lean aon rud is mian leat: foireann, ealaíontóir, scéal fada. Tá sé saor in aisce agus gan teorainn, agus ní léann AI scéalta a leantar.",
     "followedSince": "Á leanúint ó {{date}}",
     "learnAbout": "Faigh amach faoi Scéalta",
     "nextNote": "Cuireann Mera clúdach nua leis seo de réir mar a fhorbraíonn an scéal.",

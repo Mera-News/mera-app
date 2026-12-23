@@ -1135,7 +1135,7 @@
     "timelineLoadFailed": "Tidak dapat memuat berita ini. Tarik ke bawah untuk mencoba lagi.",
     "deleteFailed": "Tidak dapat berhenti mengikuti berita ini. Coba lagi.",
     "removeFailed": "Tidak dapat menghapus artikel ini dari berita. Coba lagi.",
-    "emptyBodyMera": "Ikuti apa saja yang Anda suka: sebuah tim, seorang seniman, cerita yang panjang. Gratis dan tanpa batas, dan tidak ada AI yang membaca cerita yang Anda ikuti. Ketuk tombol Mera untuk memulai.",
+    "emptyBodyMera": "Ikuti apa saja yang Anda suka: sebuah tim, seorang seniman, cerita yang panjang. Gratis dan tanpa batas, dan tidak ada AI yang membaca cerita yang Anda ikuti.",
     "followedSince": "Diikuti sejak {{date}}",
     "learnAbout": "Pelajari tentang Cerita",
     "nextNote": "Mera menambahkan liputan baru di sini saat cerita berkembang.",

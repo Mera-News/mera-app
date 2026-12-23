@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Seda lugu ei õnnestunud laadida. Tõmba alla, et uuesti proovida.",
     "deleteFailed": "Selle loo jälgimist ei õnnestunud lõpetada. Proovi uuesti.",
     "removeFailed": "Seda artiklit ei õnnestunud loost eemaldada. Proovi uuesti.",
-    "emptyBodyMera": "Jälgi, mida tahad: meeskonda, artisti või pikaajalist lugu. See on tasuta ja piiramatu ning jälgitavaid lugusid ei loe ükski AI. Alustamiseks koputa Mera nuppu.",
+    "emptyBodyMera": "Jälgi, mida tahad: meeskonda, artisti või pikaajalist lugu. See on tasuta ja piiramatu ning jälgitavaid lugusid ei loe ükski AI.",
     "followedSince": "Jälgitud alates {{date}}",
     "learnAbout": "Loe lugude kohta",
     "nextNote": "Mera lisab siia uued artiklid, kui lugu areneb.",

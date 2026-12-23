@@ -608,7 +608,7 @@
     "timelineLoadFailed": "Imeshindwa kupakia hadithi hii. Vuta chini ili ujaribu tena.",
     "deleteFailed": "Imeshindwa kuacha kufuatilia hadithi hii. Jaribu tena.",
     "removeFailed": "Imeshindwa kuondoa makala hii kwenye hadithi. Jaribu tena.",
-    "emptyBodyMera": "Fuatilia chochote unachopenda: timu, msanii, au hadithi inayodumu kwa muda mrefu. Ni bure na bila kikomo, na hakuna AI inayosoma hadithi zinazofuatiliwa. Gusa kitufe cha Mera ili uanze.",
+    "emptyBodyMera": "Fuatilia chochote unachopenda: timu, msanii, au hadithi inayodumu kwa muda mrefu. Ni bure na bila kikomo, na hakuna AI inayosoma hadithi zinazofuatiliwa.",
     "followedSince": "Unafuatilia tangu {{date}}",
     "learnAbout": "Jifunze kuhusu Hadithi",
     "nextNote": "Mera itaongeza habari mpya hapa hadithi inavyoendelea.",

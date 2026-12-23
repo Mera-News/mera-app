@@ -582,7 +582,7 @@
     "timelineLoadFailed": "Tidak dapat memuatkan cerita ini. Tarik ke bawah untuk cuba semula.",
     "deleteFailed": "Tidak dapat berhenti mengikuti cerita ini. Cuba lagi.",
     "removeFailed": "Tidak dapat mengalih keluar artikel ini daripada cerita. Cuba lagi.",
-    "emptyBodyMera": "Ikuti apa sahaja yang anda suka: pasukan, artis, atau cerita yang berlarutan. Ia percuma dan tanpa had, dan tiada AI membaca cerita yang diikuti. Ketik butang Mera untuk mula.",
+    "emptyBodyMera": "Ikuti apa sahaja yang anda suka: pasukan, artis, atau cerita yang berlarutan. Ia percuma dan tanpa had, dan tiada AI membaca cerita yang diikuti.",
     "followedSince": "Diikuti sejak {{date}}",
     "learnAbout": "Ketahui tentang Cerita",
     "nextNote": "Mera menambah liputan baharu di sini apabila cerita itu berkembang.",

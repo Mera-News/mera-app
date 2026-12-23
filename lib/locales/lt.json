@@ -660,7 +660,7 @@
     "timelineLoadFailed": "Nepavyko įkelti šios istorijos. Patraukite žemyn, kad bandytumėte dar kartą.",
     "deleteFailed": "Nepavyko nustoti sekti šios istorijos. Bandykite dar kartą.",
     "removeFailed": "Nepavyko pašalinti šio straipsnio iš istorijos. Bandykite dar kartą.",
-    "emptyBodyMera": "Sekite ką tik norite: komandą, atlikėją ar ilgai besitęsiančią istoriją. Tai nemokama ir neribota, o sekamų istorijų niekas dirbtinis intelektas neskaito. Norėdami pradėti, palieskite Mera mygtuką.",
+    "emptyBodyMera": "Sekite ką tik norite: komandą, atlikėją ar ilgai besitęsiančią istoriją. Tai nemokama ir neribota, o sekamų istorijų niekas dirbtinis intelektas neskaito.",
     "followedSince": "Sekama nuo {{date}}",
     "learnAbout": "Sužinokite apie Istorijas",
     "nextNote": "Kai istorija vystysis, Mera čia pridės naujų straipsnių.",
