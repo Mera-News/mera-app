@@ -119,8 +119,8 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
     const ageEl =
         showRecency ? (
                 <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-age-slot">
-                    <MaterialIcons name="schedule" size={14} color={iconColor} {...DECORATIVE_ICON_A11Y} />
-                    <Text size="sm" className={ageColor}>
+                    <MaterialIcons name="schedule" size={12} color={iconColor} {...DECORATIVE_ICON_A11Y} />
+                    <Text size="xs" className={ageColor}>
                         {ageText ?? age}
                     </Text>
                     {/* No read indicator is drawn. `read` still SUPPRESSES the NEW

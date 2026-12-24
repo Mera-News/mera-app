@@ -19,8 +19,7 @@ interface RelevanceChipProps {
  * only (owner: no dot; the why box's rule carries the level colour). Emergency is a crimson
  * fill with a white label and the `warning` glyph: crimson is a mark, never
  * the label's own colour. Reads the band from `bandOf` (feed-select/ownership.ts),
- * the one band source. The box keeps the old pill's padding, so it holds its
- * place in every row.
+ * the one band source. The box keeps the old pill's height, so rows do not move.
  */
 const RelevanceChip: React.FC<RelevanceChipProps> = ({ relevance }) => {
     const { t } = useTranslation();
@@ -32,7 +31,8 @@ const RelevanceChip: React.FC<RelevanceChipProps> = ({ relevance }) => {
     return (
         <View
             testID="relevance-chip"
-            className="px-2 py-1"
+            // Only the filled chip is inset: the bare word starts where the note's words start (owner).
+            className={emergency ? 'px-2 py-1' : 'py-1'}
             style={emergency ? { backgroundColor: c.accentMark, borderRadius: 4 } : undefined}
             // One spoken label for the whole chip: "High priority", not "High".
             accessible

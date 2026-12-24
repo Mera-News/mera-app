@@ -14,6 +14,7 @@ import { primaryStatement } from '@/lib/stores/fact-rows-selector';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { noteBoxState, type NoteBoxState, type ReasonNotePendingMode } from '@/components/custom/cards/note-pending-mode';
 import { TYPE_SCALE } from '@/lib/algorithms/scale';
+import { maxFontSizeMultiplierFor } from '@/lib/algorithms/policy';
 import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,11 +43,11 @@ interface ReasonNoteProps {
     pendingSpokenByHost?: boolean;
     /** The suggestion's `userTopicIds`: the facts the waiting line names. */
     topicIds?: string[] | null;
-    /** Clamp the note to this many lines (the card; the detail shows it all). */
+    /** The Feed card's fixed note box: this many lines high whatever the note's length; a longer
+     *  note is drawn smaller, never cut (owner). The detail screen omits it. */
     maxNoteLines?: number;
-    /** Size the box up front for this many note lines, in EVERY state, so a
-     *  note landing under the reader never changes the card's height. Omitted:
-     *  natural height (the detail screen). */
+    /** Size the box up front, in the no-note states too, so a note landing under
+     *  the reader never changes the card's height. */
     reserveNoteLines?: number;
     /** Mera read the row and scored it below its bar (`showsBelowGate`): no
      *  note is owed, so the caption says so instead of a failure. */
@@ -104,8 +105,43 @@ function useNoteLineHeight(): number {
     const scale = useTextScale();
     const { fontScale } = useWindowDimensions();
     const lineHeight = scaledTypeStyle(NOTE_TOKEN, scale)?.lineHeight ?? TYPE_SCALE[NOTE_TOKEN].lineHeight;
-    return lineHeight * (fontScale || 1);
+    return lineHeight * Math.min(fontScale || 1, maxFontSizeMultiplierFor('content', scale) ?? Infinity);
 }
+
+/** Below this the fit gives up; a 200-character note settles well above it. */
+const MIN_FIT = 0.3;
+
+/**
+ * Draws the note at its own size, and smaller while it is taller than `height`.
+ * The text is never clamped, so its natural height is what `onLayout` reports.
+ */
+const FitNote: React.FC<{
+    height: number;
+    /** A new key starts the fit again at full size. */
+    fitKey: string;
+    children: (fit: { fontSize?: number; lineHeight?: number }) => React.ReactNode;
+}> = ({ height, fitKey, children }) => {
+    const scale = useTextScale();
+    const [fit, setFit] = useState({ key: fitKey, k: 1 });
+    const k = fit.key === fitKey ? fit.k : 1;
+    const base = scaledTypeStyle(NOTE_TOKEN, scale);
+    const size = {
+        fontSize: (base?.fontSize ?? TYPE_SCALE[NOTE_TOKEN].fontSize) * k,
+        lineHeight: (base?.lineHeight ?? TYPE_SCALE[NOTE_TOKEN].lineHeight) * k,
+    };
+    return (
+        <View
+            testID="note-fit"
+            onLayout={(e) => {
+                const h = e.nativeEvent.layout.height;
+                if (h <= height + 0.5 || k <= MIN_FIT) return;
+                setFit({ key: fitKey, k: Math.max(MIN_FIT, k * Math.min(0.96, Math.sqrt(height / h))) });
+            }}
+        >
+            {children(k === 1 ? {} : size)}
+        </View>
+    );
+};
 
 /**
  * The AI note block, ONE layout for the Feed card and the detail screen.
@@ -149,7 +185,8 @@ const FactsNote: React.FC<{
     heldLine?: string;
     testID?: string;
     hideSlot: object | null;
-}> = ({ relevance, topicIds, state, heldLine, testID, hideSlot }) => {
+    minHeight?: number;
+}> = ({ relevance, topicIds, state, heldLine, testID, hideSlot, minHeight }) => {
     const { t } = useTranslation();
     const note = useNotePanel(state === 'writing', relevance);
     const line = factsLine(useMatchedFacts(topicIds).map((f) => primaryStatement(f.statement)));
@@ -158,7 +195,7 @@ const FactsNote: React.FC<{
     const suppressFailedCaption = state === 'failed' && bandOf(relevance) === 'SUB_GATE';
     return (
         <NoteWithRule ruleColor={note.ruleColor} testID={testID}>
-        <Box testID={testID} className="px-3 pb-3" style={{ ...note.boxStyle, paddingTop: 12 - BADGE_ROW_PADDING }}>
+        <Box testID={testID} className="px-3 pb-3" style={{ ...note.boxStyle, paddingTop: 12 - BADGE_ROW_PADDING, minHeight }}>
             <HStack
                 className="items-center justify-between"
                 space="md"
@@ -224,11 +261,13 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
     if (pending === 'writing' && !sawWriting) setSawWriting(true);
     const revealing = !!reason && sawWriting;
 
-    // Fixed box on the Feed: badge row + the reserved lines, scaled with the
+    // Fixed box on the Feed: badge row + the note's lines, scaled with the
     // text, so writing, note and held all draw the same height.
+    const fixedLines = reserveNoteLines ?? (reason ? maxNoteLines : undefined);
+    const [shownNote, setShownNote] = useState('');
     const chipHeight = CHIP_HEIGHT * (lineHeight / TYPE_SCALE[NOTE_TOKEN].lineHeight);
-    const boxHeight = reserveNoteLines
-        ? 12 - BADGE_ROW_PADDING + 2 * BADGE_ROW_PADDING + chipHeight + 4 + reserveNoteLines * lineHeight + 12
+    const boxHeight = fixedLines
+        ? 12 - BADGE_ROW_PADDING + 2 * BADGE_ROW_PADDING + chipHeight + 4 + fixedLines * lineHeight + 12
         : undefined;
     const hideSlot = pendingSpokenByHost
         ? {
@@ -254,11 +293,28 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
                 heldLine={heldLine}
                 testID={testID}
                 hideSlot={hideSlot}
+                minHeight={boxHeight}
             />
         );
     }
 
     const noteStyle = { color: note.ink };
+    const renderNote = (style: Record<string, unknown>, numberOfLines?: number) => (
+        <TranslatableDynamic
+            text={reason}
+            size={NOTE_TOKEN}
+            bold
+            numberOfLines={numberOfLines}
+            style={style}
+            showTranslatedGlyph={showTranslatedGlyph}
+            // A host that takes the displayed note (the Feed card) speaks the failure in its own label.
+            failedGlyph={onNoteDisplayChange ? 'spokenByHost' : 'button'}
+            onDisplayChange={(d) => {
+                setShownNote(d.displayedText);
+                onNoteDisplayChange?.(d.displayedText, d.translationFailed);
+            }}
+        />
+    );
     return (
         <NoteWithRule ruleColor={note.ruleColor} testID={testID}>
         <Box testID={testID} className="px-3 pb-3" style={boxStyle}>
@@ -277,17 +333,11 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
                     entering={revealing ? appearIn() : undefined}
                     testID={testID ? `${testID}-text` : undefined}
                 >
-                    <TranslatableDynamic
-                        text={reason}
-                        size={NOTE_TOKEN}
-                        bold
-                        numberOfLines={maxNoteLines}
-                        style={noteStyle}
-                        showTranslatedGlyph={showTranslatedGlyph}
-                        // A host that takes the displayed note (the Feed card) speaks the failure in its own label.
-                        failedGlyph={onNoteDisplayChange ? 'spokenByHost' : 'button'}
-                        onDisplayChange={onNoteDisplayChange ? (d) => onNoteDisplayChange(d.displayedText, d.translationFailed) : undefined}
-                    />
+                    {boxHeight ? (
+                        <FitNote height={(fixedLines ?? 0) * lineHeight} fitKey={`${reason}|${shownNote}|${lineHeight}`}>
+                            {(fit) => renderNote({ ...noteStyle, ...fit })}
+                        </FitNote>
+                    ) : renderNote(noteStyle, maxNoteLines)}
                 </Animated.View>
             ) : null}
         </Box>
