@@ -282,25 +282,153 @@ describe('a High or Medium that lands below a Low story', () => {
     expect(held(feed)).toBe(0);
   });
 
-  it('the pill lets a story go once it is on screen, and for good once it is read', async () => {
+  /** The list scrolls until exactly these rows are on screen (none: only the end card is). */
+  async function scrollTo(feed: Feed, ids: readonly string[]) {
+    const changed = feed.ids().map((key) => ({ key, isViewable: ids.includes(key) }));
+    for (const pair of feed.result.current.viewabilityConfigCallbackPairs) {
+      await act(() => pair.onViewableItemsChanged({ changed } as never));
+    }
+  }
+
+  it('the pill counts a story until it was shown, wherever the reader scrolls', async () => {
     const feed = await morning();
     const top = feed.ids().slice(0, 3);
-    await onScreen(feed, top);
+    await scrollTo(feed, top);
     await pickArrives('newH', HIGH);
     expect(held(feed)).toBe(1);
 
-    await onScreen(feed, [feed.ids()[feed.ids().indexOf('newH') - 1], 'newH']);
-    expect(held(feed)).toBe(0);
-
-    const visible = feed.result.current.viewabilityConfigCallbackPairs[1];
-    await act(() =>
-      visible.onViewableItemsChanged({
-        changed: feed.ids().map((key) => ({ key, isViewable: top.includes(key) })),
-      } as never),
-    );
+    // A flick to the end card, no row on screen.
+    await scrollTo(feed, []);
     expect(held(feed)).toBe(1);
+
+    await scrollTo(feed, ['newH']);
+    expect(held(feed)).toBe(0);
+    await scrollTo(feed, []);
+    expect(held(feed)).toBe(0);
+    await scrollTo(feed, top);
+    expect(held(feed)).toBe(0);
+  });
+
+  it('a story read elsewhere leaves the pill', async () => {
+    const feed = await morning();
+    await scrollTo(feed, feed.ids().slice(0, 3));
+    await pickArrives('newH', HIGH);
     await act(() => useFeedOrderStore.getState().markSkipped(['newH']));
     expect(held(feed)).toBe(0);
+  });
+
+  it.each([
+    ['no unread articles', []],
+    ['unread articles after the picks', ['t1']],
+  ])('the reader read the top Lows and pulls (%s): the sync\'s High is listed right below the screen', async (_label, unread) => {
+    const feed = await morning(() => (unread.length ? seedTried(unread) : Promise.resolve()));
+    const read = feed.ids().slice(0, 2);
+    await scrollTo(feed, read);
+    await act(() => useFeedOrderStore.getState().markSkipped(read));
+
+    await act(() => feed.result.current.onRefresh());
+    await waitFor(() => expect(feed.ids().indexOf(read[0])).toBeGreaterThan(5));
+    const refreshed = feed.ids();
+    await pickArrives('newH', HIGH);
+
+    expect(feed.ids().indexOf('newH')).toBe(6);
+    expect(feed.ids().slice(0, 6)).toEqual(refreshed.slice(0, 6));
+    expect(held(feed)).toBe(1);
+  });
+
+  it('right after a refresh, before the list reports again, no row on a full screen moves', async () => {
+    await signInFixtureAccount();
+    const many = Array.from({ length: 16 }, (_, i) => [`l${i}`, LOW] as const);
+    const feed = await mountWith(many);
+    await scrollTo(feed, feed.ids().slice(0, 7));
+    await act(() => feed.result.current.onRefresh());
+    const refreshed = feed.ids();
+
+    await pickArrives('newH', HIGH);
+
+    expect(feed.ids().slice(0, 14)).toEqual(refreshed.slice(0, 14));
+    expect(feed.ids().indexOf('newH')).toBe(14);
+  });
+
+  /** Six articles Mera could not read yet, each its own story. */
+  async function seedUnread() {
+    const titles = [
+      'Ferry strike disrupts the island crossings',
+      'Library opens its archive of wartime letters',
+      'Tidal power trial doubles its output target',
+      'Bakers protest a sudden flour price jump',
+      'Cyclists win a protected lane downtown',
+      'Zoo welcomes twin snow leopard cubs',
+    ];
+    await seedArticles(titles.map((title, i) => ({ id: `u${i}`, title })));
+    await batchMarkScoreFailed((await loadSuggestions()).filter((r) => /^u\d$/.test(r.articleId)).map((r) => r._id));
+  }
+
+  it('an unread story scored High below unread ones is offered', async () => {
+    const feed = await mountWith([], seedUnread);
+    await waitFor(() => expect(feed.ids()).toHaveLength(6));
+    await scrollTo(feed, ['u0', 'u1']);
+
+    await rescore('u4', HIGH);
+
+    expect(feed.ids()[4]).toBe('u4');
+    expect(held(feed)).toBe(1);
+  });
+
+  it('a refresh forgets what the last session showed, and keeps what is still on screen', async () => {
+    await signInFixtureAccount();
+    const feed = await mountWith([], seedUnread);
+    await waitFor(() => expect(feed.ids()).toHaveLength(6));
+    await scrollTo(feed, ['u4', 'u5']);
+    await scrollTo(feed, ['u0', 'u1']);
+    // The list reports only changes: the same two rows stay on screen, so nothing is reported.
+    await act(() => feed.result.current.onRefresh());
+
+    await rescore('u1', HIGH);
+    expect(held(feed)).toBe(0);
+    await rescore('u4', HIGH);
+    expect(held(feed)).toBe(1);
+  });
+
+  it('an arrival below a High the reader has read is offered, one below unread Highs only is not', async () => {
+    const feed = await mountWith([['h', HIGH]]);
+    await scrollTo(feed, ['h']);
+    await pickArrives('m', MEDIUM);
+    expect(feed.ids()).toEqual(['h', 'm']);
+    expect(held(feed)).toBe(0);
+
+    await act(() => useFeedOrderStore.getState().markSkipped(['h']));
+    expect(held(feed)).toBe(1);
+  });
+
+  it('under the Unread filter the pill offers nothing: a refresh would take the story out of that list', async () => {
+    const feed = await mountWith([], seedUnread);
+    await act(async () => setFeedShow('unread'));
+    await waitFor(() => expect(feed.ids()).toHaveLength(6));
+
+    await rescore('u1', LOW);
+    await rescore('u4', HIGH);
+
+    expect(held(feed)).toBe(0);
+    await act(async () => setFeedShow('all'));
+  });
+
+  it('judges a row by the article its card shows', async () => {
+    const feed = await morning();
+    await scrollTo(feed, feed.ids().slice(0, 3));
+    await pickArrives('newH', HIGH);
+    // The card has rendered newH; then a Low copy that reads better fronts the story.
+    const row = feed.result.current.listData.find((it) => it.id === 'newH')!;
+    feed.result.current.rowSessionRef.current.frozenRep.set('newH', row.suggestion);
+    // A blurred Feed ingests nothing, so the copy first reaches the order as newH's story.
+    await feed.focus(false);
+    await arrive([['copy', LOW]]);
+    await patchRows({ newH: { storyKey: 'sk' }, copy: { storyKey: 'sk', readingScore: 90 } });
+    await feed.focus(true);
+    await waitFor(() => expect(useFeedOrderStore.getState().itemsById.newH?.suggestion.articleId).toBe('copy'));
+    await act(async () => {});
+
+    expect(held(feed)).toBe(1);
   });
 
   it('a High rescored to Low keeps its place and does not make the older stories below it new', async () => {

@@ -107,7 +107,7 @@ export function useVisibleIndex(
    *  minus the tab clearance). Absent: nothing is ever timed as seen. */
   bandRef?: { current: () => SeenBand },
   /** Live ref to a listener told the on-screen ids after each change of the
-   *  1% pair (FeedScreen: is any new card still BELOW the screen?). */
+   *  viewable rows (FeedScreen: is any new card still BELOW the screen?). */
   onScreenChangedRef?: { current: (onScreen: ReadonlySet<string>) => void },
 ) {
   /** id → epoch ms its bottom edge entered the band (and has stayed since). */
@@ -128,6 +128,8 @@ export function useVisibleIndex(
    *  described in the header). Resolved against the rendered order only in the
    *  same tick it is consumed, by `extendPinnedIds`. */
   const deepestSeenIdRef = useRef<string | null>(null);
+  /** Stories that have been ≥75% visible this session. */
+  const shownIdsRef = useRef<Set<string>>(new Set());
   /** First-render capture of the caller's ref — see the @param note. Never read
    *  the argument binding inside the frozen callbacks. */
   const renderedIdsHolderRef = useRef(renderedIdsRef);
@@ -276,6 +278,7 @@ export function useVisibleIndex(
           if (!v.isViewable) continue;
           const id = tokenId(v);
           if (!id) continue;
+          shownIdsRef.current.add(id);
           // Depth is resolved against the CURRENT rendered story order, never
           // the token's own `index` (which counts divider sentinels the pin's
           // story-only array does not have).
@@ -286,6 +289,7 @@ export function useVisibleIndex(
           // the pin itself is monotonic in `extendPinnedIds`.
           if (next > cur) deepestSeenIdRef.current = id;
         }
+        onScreenChangedHolderRef.current?.current(onScreenRef.current);
       },
     },
     {
@@ -330,6 +334,7 @@ export function useVisibleIndex(
     viewabilityConfigCallbackPairs: pairs.current,
     flushSkips,
     deepestSeenIdRef,
+    shownIdsRef,
     resetDeepestSeen,
     registerRow,
     rowNode,

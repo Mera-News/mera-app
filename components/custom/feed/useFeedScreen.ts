@@ -433,9 +433,10 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // A card below the screen cannot become seen, so the store is read, not
   // subscribed (a seen-mark flush must not re-render the whole screen).
   const [newBelow, setNewBelow] = useState(false);
-  // High and Medium stories this session brought that render below a Low one
-  // and below the screen: rows on screen never move, so the pill offers them.
-  const [belowLow, setBelowLow] = useState(0);
+  // High and Medium stories this session brought that render below a row they
+  // belong above (Low, not read by Mera yet, or read by the reader) and were
+  // never shown: rows on screen never move, so the pill offers them.
+  const [buried, setBuried] = useState(0);
   const onScreenIdsRef = useRef<ReadonlySet<string>>(new Set());
   const recomputeNewBelowRef = useRef(() => {});
   recomputeNewBelowRef.current = () => {
@@ -454,19 +455,17 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       since !== null && rows.slice(deepest + 1).some((it) => isNewCard(arrivedAtOf(it.suggestion), isSeen(it), since));
     setNewBelow((prev) => (prev === found ? prev : found));
 
-    const firstLow = rows.findIndex((it) => !isNotRead(it.suggestion) && isLowStory(it.suggestion));
-    setBelowLow(
-      firstLow < 0
+    // A refresh takes a read story out of the Unread view, so nothing is offered there.
+    const shown = (it: FeedListItem) => displayedSuggestionOf(it, liveById, rowSessionRef.current);
+    const isTop = (it: FeedListItem) => !isNotRead(shown(it)) && !isLowStory(shown(it)) && !isSeen(it);
+    const firstBelow = show === 'unread' ? -1 : rows.findIndex((it) => !isTop(it));
+    setBuried(
+      firstBelow < 0
         ? 0
         : rows
-            .slice(Math.max(deepest, firstLow) + 1)
-            .filter(
-              (it) =>
-                !isNotRead(it.suggestion) &&
-                !isLowStory(it.suggestion) &&
-                !sessionStartTopIdsRef.current.has(it.id) &&
-                !isSeen(it),
-            ).length,
+            .slice(firstBelow)
+            .filter((it) => isTop(it) && !sessionStartTopIdsRef.current.has(it.id) && !shownIdsRef.current.has(it.id))
+            .length,
     );
   };
   // A story read a moment after it left the screen leaves the count too.
@@ -492,7 +491,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     }
   });
 
-  const { viewabilityConfigCallbackPairs, flushSkips, deepestSeenIdRef, resetDeepestSeen, registerRow, rowNode } =
+  const { viewabilityConfigCallbackPairs, flushSkips, deepestSeenIdRef, shownIdsRef, resetDeepestSeen, registerRow, rowNode } =
     useVisibleIndex(renderedIdsRef, seenBandRef, onScreenChangedRef);
 
   // A story that starts leaving off screen goes at once: nobody would see it hold or fly.
@@ -884,6 +883,13 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     return () => clearTimeout(timer);
   }, [listData]);
 
+  // A new session's list is back at the top, so its first rows are the ones on screen. The list
+  // reports only changes, and the old rows' ids would pin the new list as deep as they sank.
+  useEffect(() => {
+    onScreenIdsRef.current = new Set(renderedIdsRef.current.slice(0, onScreenIdsRef.current.size));
+    shownIdsRef.current = new Set(onScreenIdsRef.current);
+  }, [ingestedEpoch, shownIdsRef]);
+
   // The glow re-reads when the list or the visit's `newSince` changes.
   useEffect(() => {
     recomputeNewBelowRef.current();
@@ -1242,10 +1248,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
 
   // Tail rows Mera has since scored (and scored stories sharing a member with
   // one) are withheld until the next session, which is when they land: the
-  // pill names the ones that would land as new cards, so the bar's story count
-  // equals the picks plus the pill. The opened set is read, not subscribed
+  // pill names the ones that would land as new cards. The opened set is read, not subscribed
   // (see FeedRow): an open blurs the Feed, and the next candidates change re-reads it.
-  // A withheld story still on screen as a tail card (Mera read it there) is not new: it stays out.
+  // A withheld story still on screen as a tail card (Mera read it there) stays out: `buried` counts it.
   const withheldScored = useMemo(() => {
     const tailMembers = new Set(tail.flatMap((it) => it.memberIds));
     const arriving = new Set(
@@ -1259,8 +1264,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       useOpenedStoriesStore.getState().articleIds,
     );
   }, [allCandidates, folded, tail, order, itemsById]);
-  /** What the pill offers: picks held or withheld until the next session, and those that landed below a Low. */
-  const held = layout.heldCount + withheldScored + belowLow;
+  /** What the pill offers: picks held or withheld until the next session, and those that landed out of order. */
+  const held = layout.heldCount + withheldScored + buried;
 
   // With automatic insert off (Settings > Feed algorithm), hold new picks for the whole
   // session once the first run has finished: the Feed does not insert them while the

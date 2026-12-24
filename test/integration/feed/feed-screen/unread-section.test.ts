@@ -164,12 +164,17 @@ it('an article Mera discards while off screen goes at once, with no hold', async
   expect(feed.result.current.discardedSection.count).toBe(1);
 });
 
-it('an unread article read as relevant in place is not a new story for the pill', async () => {
+it('an unread article read as relevant while shown is not a new story for the pill', async () => {
   await seedComplete([['pick', HIGH]]);
   await seedArticles(unread);
   await hydrateSuggestions();
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids()).toEqual(['pick', 'u1', 'u2']));
+  // The reader has all three on screen.
+  const [anchor] = feed.result.current.viewabilityConfigCallbackPairs;
+  await act(() =>
+    anchor.onViewableItemsChanged({ changed: feed.ids().map((key) => ({ key, isViewable: true })) } as never),
+  );
   await score('u2', HIGH);
   await waitFor(() => expect(useFeedStatusCard.getState().notReadWaiting).toBe(1));
   expect(feed.result.current.held).toBe(0);
