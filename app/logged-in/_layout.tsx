@@ -35,17 +35,12 @@ export default function LoggedInLayout() {
       >
         <Stack.Screen
           name="index"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
+          // The gate and onboarding open on the logo the screen before them shows: a push slides it over itself.
+          options={{ headerShown: false, animation: 'none' }}
         />
         <Stack.Screen
           name="onboarding"
-          options={{
-            headerShown: false,
-            animation: push
-          }}
+          options={{ headerShown: false, animation: 'none' }}
         />
         <Stack.Screen
           name="welcome-back"
