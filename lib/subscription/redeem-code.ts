@@ -5,12 +5,15 @@
 // listener, whose tier rise forces a billing read now and at 60s
 // (`noteStoreTierRise`), which is what lifts a read hold mid-session.
 //
-// The purchase hold comes FIRST on iOS (the sheet is a departure and a return; the release is
+// The purchase hold comes before the sheet on iOS (the sheet is a departure and a return; the release is
 // timer-owned, never a finally). Android takes it inside `openPlans` (handleViewPlans).
 
 import { showDialog } from '@/lib/dialog';
 import i18next from 'i18next';
 import logger from '@/lib/logger';
+import { getCustomerInfoSafe } from '@/lib/revenuecat';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { stoppedByPlanPaidElsewhere } from '@/lib/subscription/plan-paid-elsewhere';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { Platform } from 'react-native';
 import Purchases from 'react-native-purchases';
@@ -20,6 +23,9 @@ import Purchases from 'react-native-purchases';
 export async function redeemOfferCode(openPlans: () => Promise<void>): Promise<void> {
     try {
         if (Platform.OS === 'ios') {
+            // A code starts a plan too, so it gets the check View plans has.
+            const info = (await getCustomerInfoSafe()) ?? useSubscriptionStore.getState().customerInfo;
+            if (await stoppedByPlanPaidElsewhere(info)) return;
             holdRestartAcrossPurchase('purchase');
             await Purchases.presentCodeRedemptionSheet();
             return;

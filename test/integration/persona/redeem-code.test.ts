@@ -5,10 +5,12 @@ import Purchases from 'react-native-purchases';
 import { Platform } from 'react-native';
 import { settleDialog, useDialogQueue } from '@/lib/dialog';
 import { __resetAppRestartForTests, activeHolds } from '@/lib/app-restart';
+import { configureRevenueCat } from '@/lib/revenuecat';
 import { redeemOfferCode } from '@/lib/subscription/redeem-code';
-import { useFakeClock } from '@/test/helpers';
+import { initI18nEn, useFakeClock } from '@/test/helpers';
 
 const presentSheet = (Purchases as unknown as { presentCodeRedemptionSheet: jest.Mock }).presentCodeRedemptionSheet;
+const getCustomerInfo = (Purchases as unknown as { getCustomerInfo: jest.Mock }).getCustomerInfo;
 const originalOS = Platform.OS;
 const setOS = (os: 'ios' | 'android') => Object.defineProperty(Platform, 'OS', { configurable: true, get: () => os });
 
@@ -42,6 +44,38 @@ const frontDialog = async () => {
 };
 
 jest.setTimeout(30000);
+
+describe('iOS, with a plan already active', () => {
+    const id = 'mera-news-individual-plan';
+    const paidIn = (store: string, expirationDate: string | null = null) =>
+        getCustomerInfo.mockResolvedValue({ entitlements: { active: { [id]: { identifier: id, isActive: true, store, expirationDate } } } });
+    beforeEach(async () => {
+        await initI18nEn();
+        configureRevenueCat();
+        useDialogQueue.setState({ queue: [] });
+        setOS('ios');
+    });
+    afterEach(() => getCustomerInfo.mockResolvedValue({ entitlements: { active: {} } }));
+
+    it.each([
+        ['bought on Google Play', 'PLAY_STORE', null, 'Your plan is billed through the store where you bought it. You can change or cancel it there.'],
+        ['granted by us', 'PROMOTIONAL', '2027-03-05T12:00:00Z', "Promo access · ends March 5, 2027, won't renew"],
+    ])('%s: the View plans notice shows in place of the code sheet, which would start a second plan', async (_, store, ends, body) => {
+        paidIn(store, ends);
+        const done = redeemOfferCode(jest.fn(async () => {}));
+        const front = await frontDialog();
+        expect(front).toMatchObject({ title: 'Mera News Individual', body });
+        settleDialog(front.id, true);
+        await done;
+        expect(presentSheet).not.toHaveBeenCalled();
+    });
+
+    it('an App Store plan still gets the code sheet', async () => {
+        paidIn('APP_STORE');
+        await redeemOfferCode(jest.fn(async () => {}));
+        expect(presentSheet).toHaveBeenCalledTimes(1);
+    });
+});
 
 it('Android explains the billing sheet, then opens the plans only on confirm', async () => {
     setOS('android');
