@@ -3,7 +3,7 @@
 // (each has its own test); this file covers what the flow owns: the page order, the floating Continue,
 // Skip, resume, Back and the finish.
 import React from 'react';
-import { BackHandler, StyleSheet } from 'react-native';
+import { BackHandler, Keyboard, StyleSheet } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -392,6 +392,23 @@ describe('back', () => {
 
         await pressBack();
         expect(screen.getByTestId('onboarding-news-world')).toBeTruthy();
+    });
+
+    it('goes back on the first tap while the keyboard is up, and closes it', async () => {
+        await saveOnboardingCountry('NL');
+        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
+        await setSetting('onboarding_step', 'sources');
+        await open();
+        await screen.findByTestId('onboarding-step-sources');
+        const up = jest.spyOn(Keyboard, 'isVisible').mockReturnValue(true);
+        const dismiss = jest.spyOn(Keyboard, 'dismiss');
+
+        await fireEvent.press(screen.getByTestId('onboarding-back'));
+
+        expect(screen.queryByTestId('onboarding-step-sources')).toBeNull();
+        expect(dismiss).toHaveBeenCalled();
+        up.mockRestore();
+        dismiss.mockRestore();
     });
 });
 

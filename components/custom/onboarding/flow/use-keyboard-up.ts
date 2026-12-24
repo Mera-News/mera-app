@@ -20,8 +20,3 @@ export function useKeyboardHeight(): number {
     }, []);
     return height;
 }
-
-/** Whether the keyboard is on screen. */
-export function useKeyboardUp(): boolean {
-    return useKeyboardHeight() > 0;
-}

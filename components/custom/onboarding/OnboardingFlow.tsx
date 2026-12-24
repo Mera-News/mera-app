@@ -162,12 +162,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         void writeOnboardingStep(next).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
     }, []);
 
-    /** Back closes the keyboard or an open overlay first, then goes one step back; from the first page it leaves onboarding for the language screen. */
+    /** Back closes an open overlay first, then goes one step back, the keyboard going with either; from the first page it leaves onboarding for the language screen. */
     const back = useCallback((): boolean => {
-        if (Keyboard.isVisible()) {
-            Keyboard.dismiss();
-            return true;
-        }
+        Keyboard.dismiss();
         if (registry.closeTop()) return true;
         const prev = step ? previousStep(step) : null;
         if (prev) {
