@@ -201,13 +201,13 @@ const HIDDEN = {
 } as const;
 const noDot = () => false;
 /** A page change in the header: the pager's tap slide (PagePager
- *  TAP_SLIDE_MS) and its ease-out, so labels, reflow, fill and page land
+ *  SLIDE_MS) and its ease-out, so labels, reflow, fill and page land
  *  together. */
 // LITE KEEPS THESE (owner exception to the Lite rule: the fill's slide and
 // the labels' scale are part of a tab's page change). The system's Reduce
 // Motion still lands them at once, gated by `useReducedMotion` (the system
 // flag); `ReduceMotion.Never` stops LiteMotionConfig from doing it in Lite.
-const PAGE_MOTION = { duration: 300, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.Never };
+const PAGE_MOTION = { duration: 200, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.Never };
 const optionReflow = LinearTransition.duration(PAGE_MOTION.duration)
     .easing(PAGE_MOTION.easing)
     .reduceMotion(ReduceMotion.Never);
