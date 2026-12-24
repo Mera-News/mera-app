@@ -6,7 +6,7 @@ import { gunzipSync } from 'zlib';
 import React from 'react';
 import { act, fireEvent, render, within } from '@testing-library/react-native';
 import * as Clipboard from 'expo-clipboard';
-import { AttestationVerificationRow } from '@/components/custom/config-mera/AttestationVerificationRow';
+import { AttestationVerificationRow, useAttestationCheck } from '@/components/custom/config-mera/AttestationVerificationRow';
 import * as e2eeService from '@/lib/e2ee/e2ee-service';
 import { initI18nEn } from '@/test/helpers';
 import { invalidateJwtCache } from '@/lib/auth-client';
@@ -82,6 +82,8 @@ afterEach(() => {
 // Aliased: a function named use* trips react-hooks/rules-of-hooks wherever it is called.
 const fakeClock = useStrictClock;
 
+const Row = () => React.createElement(AttestationVerificationRow, { check: useAttestationCheck() });
+
 describe('AttestationVerificationRow: GPU notice', () => {
   const GPU_NONCE = 'ebbaa3eafb3f3765cccf6fd57750991f77ba33499838045bc31c4c3f58821a91';
   const nvidia = { tokens: gpu1a.reply, keys: [(gpu1a as { jwk: unknown }).jwk] };
@@ -94,7 +96,7 @@ describe('AttestationVerificationRow: GPU notice', () => {
   afterEach(() => jest.restoreAllMocks());
 
   async function tapVerify() {
-    const view = await render(React.createElement(AttestationVerificationRow));
+    const view = await render(React.createElement(Row));
     await fireEvent.press(view.getByTestId('mera-protocol-attestation-toggle'));
     await act(async () => {
       fireEvent.press(view.getByTestId('mera-protocol-attestation-run'));
@@ -172,7 +174,7 @@ describe('AttestationVerificationRow: proxy identity', () => {
   afterEach(() => jest.restoreAllMocks());
 
   async function tapVerify() {
-    const view = await render(React.createElement(AttestationVerificationRow));
+    const view = await render(React.createElement(Row));
     await fireEvent.press(view.getByTestId('mera-protocol-attestation-toggle'));
     await act(async () => {
       fireEvent.press(view.getByTestId('mera-protocol-attestation-run'));
