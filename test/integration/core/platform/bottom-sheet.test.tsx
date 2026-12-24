@@ -9,7 +9,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { BottomSheet, BottomSheetScrollView, nextPull } from '@/components/ui/bottom-sheet';
+import { EASE, MOTION } from '@/lib/motion';
 import { initI18nEn } from '@/test/helpers';
+
+const mockTimings: { duration?: number; easing?: unknown }[] = [];
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
     const { View } = jest.requireActual('react-native');
@@ -22,6 +25,10 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true,
+        withTiming: (to: unknown, config: { duration?: number; easing?: unknown }, end?: (done: boolean) => void) => {
+            mockTimings.push(config);
+            return actual.withTiming(to, config, end);
+        },
         // The stock mock's scroll handler is a no-op: run the worklet on the event so scrollY moves.
         useAnimatedScrollHandler: (h: { onScroll: (e: unknown) => void }) => (e: { nativeEvent: unknown }) => h.onScroll(e.nativeEvent),
     };
@@ -74,6 +81,17 @@ it('a full-height sheet gives its content the full width', async () => {
     await sheet(true);
     expect(styleOf('s-content').paddingHorizontal).toBeUndefined();
     expect(styleOf('s-content').paddingBottom).toBe(42);
+});
+
+// The chat closes on EASE.leave (ChatPopover), and a sheet leaves the same way.
+it('closes on the same curve as the chat', async () => {
+    const view = await render(<BottomSheet open onClose={() => {}} testID="s"><Text>Body</Text></BottomSheet>);
+    await fireEvent(screen.getByTestId('s'), 'layout', {});
+    await act(async () => new Promise((r) => setTimeout(r, 200)));
+    mockTimings.length = 0;
+    await view.rerender(<BottomSheet open={false} onClose={() => {}} testID="s"><Text>Body</Text></BottomSheet>);
+    expect(mockTimings.at(-1)).toMatchObject({ duration: MOTION.sheet.reduce });
+    expect(mockTimings.at(-1)!.easing).toBe(EASE.leave);
 });
 
 describe('pulling the scrolling body', () => {

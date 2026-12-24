@@ -9,10 +9,12 @@ import PagePager from '@/components/custom/nav/PagePager';
 
 type End = (finished: boolean) => void;
 const mockEnds: End[] = [];
+const mockDurations: unknown[] = [];
 let mockReduceMotion = false;
 jest.mock('react-native-reanimated', () => {
   const R = require('react');
-  const animate = (to: unknown, _config: unknown, end?: End) => {
+  const animate = (to: unknown, config: { duration?: number } | undefined, end?: End) => {
+    mockDurations.push(config?.duration);
     if (end) mockEnds.push(end);
     return to;
   };
@@ -133,4 +135,13 @@ it('a tap slide takes no touches until it lands', async () => {
   expect(touches(1)).toBe('none');
   await act(async () => mockEnds.splice(0).forEach((end) => end(true)));
   expect(touches(1)).toBe('auto');
+});
+
+it('a tap and a finished swipe change the page at the same speed', async () => {
+  await mount();
+  mockDurations.length = 0;
+  await swipe(-300);
+  await screen.rerender(pager(1));
+  await screen.rerender(pager(2));
+  expect(mockDurations).toEqual([200, 200]);
 });

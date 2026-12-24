@@ -159,8 +159,8 @@ export function BottomSheetScrollView({ onContentSizeChange, ...props }: ScrollV
 
 /**
  * The ONE bottom sheet (FinalMotion "Sheets"): an RN Modal over the tab bar,
- * the scrim, the flat modalBase surface (no grab handle). Rises 320 ms
- * ease-out, leaves 220 ms; drag down to dismiss; Reduce Motion and Lite fade in place.
+ * the scrim, the flat modalBase surface (no grab handle). Rises and leaves
+ * as the chat does (MOTION.sheet, arrive then leave); drag down to dismiss; Reduce Motion and Lite fade in place.
  *
  * The rise waits until the sheet can be SEEN (the Modal presented AND the sheet
  * laid out). Started earlier it ran behind a Modal not yet on screen, and the
@@ -262,7 +262,7 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
                 0,
                 {
                     duration: reduceMotion ? MOTION.sheet.reduce : MOTION.sheet.close,
-                    easing: EASE.across,
+                    easing: EASE.leave,
                     reduceMotion: KEEP_FADE,
                 },
                 (finished) => {

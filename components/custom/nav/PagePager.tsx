@@ -18,7 +18,7 @@
 //    page gates its own work on `active`. While a drag or slide is in flight
 //    no panel takes a touch, so a sideways drag never opens a card.
 //  - Any other page change (a tap on the track, a deep link) SLIDES too
-//    (TAP_SLIDE_MS, ease-out), never a jump. Skipping pages (Feed ->
+//    (SLIDE_MS, ease-out), never a jump. Skipping pages (Feed ->
 //    Notifications), the picked panel borrows the slot NEXT to the old page
 //    (tapTransit), so the row moves one width and no middle page shows; the
 //    page that owns that slot hides. Placement and hiding are animated styles
@@ -69,9 +69,8 @@ import {
 
 /** Leaves the screen edges to the system back gesture. */
 const EDGE_INSET = 24;
-const SLIDE_MS = 180;
-/** A tap's slide to the picked page. */
-const TAP_SLIDE_MS = 300;
+/** A page change, by tap or at the end of a swipe. */
+const SLIDE_MS = 200;
 /** After the active page changes, when to re-measure: the row has landed. */
 const ARRIVAL_TICK_MS = 50;
 
@@ -172,7 +171,7 @@ const PagePager: React.FC<PagePagerProps> = ({
     transit.value = t;
     offset.value = withTiming(
       -dir * t[2] * width,
-      { duration: TAP_SLIDE_MS, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.Never },
+      { duration: SLIDE_MS, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.Never },
       (finished) => {
         // Landed: the picked page back in its own slot and the row moved to
         // it, in this ONE UI-thread callback. Cut short: the snap that cut
