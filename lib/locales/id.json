@@ -2785,7 +2785,8 @@
     "supportSub": "Laporkan bug, obrolan langsung, FAQ, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "Jangan tampilkan",
-    "notPreferredDone": "{{publisher}} disembunyikan dari umpan Anda"
+    "notPreferredDone": "{{publisher}} disembunyikan dari umpan Anda",
+    "supportSubFree": "Laporkan bug, Reddit, FAQ, tutorial"
   },
   "storyExport": {
     "shareA11y": "Ekspor cerita ini",

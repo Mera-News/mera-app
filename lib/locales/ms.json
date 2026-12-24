@@ -2753,7 +2753,8 @@
     "supportSub": "Laporkan ralat, sembang langsung, Soalan Lazim, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "Tidak diutamakan",
-    "notPreferredDone": "{{publisher}} disembunyikan daripada suapan anda"
+    "notPreferredDone": "{{publisher}} disembunyikan daripada suapan anda",
+    "supportSubFree": "Laporkan ralat, Reddit, Soalan Lazim, tutorial"
   },
   "storyExport": {
     "shareA11y": "Eksport cerita ini",

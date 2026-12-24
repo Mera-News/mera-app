@@ -2861,7 +2861,8 @@
     "supportSub": "Informa d'un error, xat en directe, preguntes freqüents, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "No preferit",
-    "notPreferredDone": "{{publisher}} queda amagat del teu feed"
+    "notPreferredDone": "{{publisher}} queda amagat del teu feed",
+    "supportSubFree": "Informa d'un error, Reddit, preguntes freqüents, tutorial"
   },
   "storyExport": {
     "shareA11y": "Exporta aquesta història",

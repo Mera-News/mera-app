@@ -2807,7 +2807,8 @@
     "supportSub": "خرابی کی اطلاع دیں، لائیو چیٹ، عمومی سوالات، ٹیوٹوریل",
     "tutorial": "ٹیوٹوریل",
     "notPreferred": "ترجیح نہیں",
-    "notPreferredDone": "{{publisher}} آپ کی فیڈ سے چھپا دیا گیا ہے"
+    "notPreferredDone": "{{publisher}} آپ کی فیڈ سے چھپا دیا گیا ہے",
+    "supportSubFree": "خرابی کی اطلاع دیں، Reddit، عمومی سوالات، ٹیوٹوریل"
   },
   "storyExport": {
     "shareA11y": "اس کہانی کو ایکسپورٹ کریں",

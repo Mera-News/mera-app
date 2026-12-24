@@ -2807,7 +2807,8 @@
     "supportSub": "Rapportera ett fel, livechatt, vanliga frågor, genomgång",
     "tutorial": "Genomgång",
     "notPreferred": "Inte prioriterad",
-    "notPreferredDone": "{{publisher}} är dold i ditt flöde"
+    "notPreferredDone": "{{publisher}} är dold i ditt flöde",
+    "supportSubFree": "Rapportera ett fel, Reddit, vanliga frågor, genomgång"
   },
   "storyExport": {
     "shareA11y": "Exportera den här berättelsen",

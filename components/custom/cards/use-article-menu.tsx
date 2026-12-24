@@ -182,6 +182,9 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
     // service (and the database) into every card's import graph.
     const { t } = useTranslation();
     const toast = useToast();
+    // Required at call time, like the rest of this hook's stores.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const liveChat = (require('@/lib/subscription/live-chat') as typeof import('@/lib/subscription/live-chat')).useLiveChatAllowed();
     const [visible, setVisible] = useState(false);
     // The follow state is read only once the menu has been opened (or a
     // VoiceOver action used): a DB read per mounted card, just to label an item
@@ -453,7 +456,7 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
         list.push({
             key: LEVEL_SUPPORT,
             label: t('articleMenu.support'),
-            subtitle: t('articleMenu.supportSub'),
+            subtitle: liveChat ? t('articleMenu.supportSub') : t('articleMenu.supportSubFree'),
             icon: 'help-outline',
             testID: 'menu-support',
             staysOpen: true,
@@ -461,7 +464,7 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
             run: () => showLevel({ kind: 'support' }),
         });
         return list;
-    }, [t, publication, publicationShown, tracked, enterTree, onCheckFacts, publisherId, extraItems, rowActions, archiveItem, showLevel]);
+    }, [t, publication, publicationShown, tracked, enterTree, onCheckFacts, publisherId, extraItems, rowActions, archiveItem, showLevel, liveChat]);
 
     /** The publisher's level: About this source, Not preferred. */
     const sourceItems = useMemo<ArticleMenuItem[]>(() => {
@@ -507,7 +510,7 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
                 run: () => showFeedback(),
             });
         }
-        if (liveChatEnabled()) {
+        if (liveChat && liveChatEnabled()) {
             list.push({
                 key: 'live-chat',
                 label: t('articleMenu.liveChat'),
@@ -541,7 +544,7 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
             },
         );
         return list;
-    }, [t]);
+    }, [t, liveChat]);
 
     // The sheet stays mounted while its Modal dismisses; `pending` holds the
     // picked item until the dismissal is reported. See the header.

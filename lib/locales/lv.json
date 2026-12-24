@@ -2861,7 +2861,8 @@
     "supportSub": "Ziņot par kļūdu, tiešsaistes tērzēšana, BUJ, pamācība",
     "tutorial": "Pamācība",
     "notPreferred": "Nav iecienīts",
-    "notPreferredDone": "{{publisher}} ir paslēpts no tavas plūsmas"
+    "notPreferredDone": "{{publisher}} ir paslēpts no tavas plūsmas",
+    "supportSubFree": "Ziņot par kļūdu, Reddit, BUJ, pamācība"
   },
   "storyExport": {
     "shareA11y": "Eksportēt šo stāstu",

@@ -2807,7 +2807,8 @@
     "supportSub": "Meld 'n fout, lewendige klets, gereelde vrae, handleiding",
     "tutorial": "Handleiding",
     "notPreferred": "Nie voorkeur nie",
-    "notPreferredDone": "{{publisher}} is versteek in jou stroom"
+    "notPreferredDone": "{{publisher}} is versteek in jou stroom",
+    "supportSubFree": "Meld 'n fout, Reddit, gereelde vrae, handleiding"
   },
   "storyExport": {
     "shareA11y": "Voer hierdie storie uit",

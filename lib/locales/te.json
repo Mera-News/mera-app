@@ -2807,7 +2807,8 @@
     "supportSub": "బగ్ నివేదించండి, లైవ్ చాట్, తరచుగా అడిగే ప్రశ్నలు, ట్యుటోరియల్",
     "tutorial": "ట్యుటోరియల్",
     "notPreferred": "ఇష్టపడనిది",
-    "notPreferredDone": "{{publisher}} మీ ఫీడ్ నుండి దాచబడింది"
+    "notPreferredDone": "{{publisher}} మీ ఫీడ్ నుండి దాచబడింది",
+    "supportSubFree": "బగ్ నివేదించండి, Reddit, తరచుగా అడిగే ప్రశ్నలు, ట్యుటోరియల్"
   },
   "storyExport": {
     "shareA11y": "ఈ కథనాన్ని ఎగుమతి చేయండి",

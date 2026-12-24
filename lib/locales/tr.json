@@ -2812,7 +2812,8 @@
     "supportSub": "Hata bildir, canlı sohbet, SSS, eğitim",
     "tutorial": "Eğitim",
     "notPreferred": "Tercih edilmeyen",
-    "notPreferredDone": "{{publisher}} Akışınızdan gizlendi"
+    "notPreferredDone": "{{publisher}} Akışınızdan gizlendi",
+    "supportSubFree": "Hata bildir, Reddit, SSS, eğitim"
   },
   "storyExport": {
     "shareA11y": "Bu haberi dışa aktar",

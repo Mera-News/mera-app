@@ -3023,7 +3023,8 @@
     "supportSub": "Rhoi gwybod am nam, sgwrs fyw, Cwestiynau Cyffredin, tiwtorial",
     "tutorial": "Tiwtorial",
     "notPreferred": "Heb ei ffafrio",
-    "notPreferredDone": "Mae {{publisher}} wedi'i guddio o'ch porthiant"
+    "notPreferredDone": "Mae {{publisher}} wedi'i guddio o'ch porthiant",
+    "supportSubFree": "Rhoi gwybod am nam, Reddit, Cwestiynau Cyffredin, tiwtorial"
   },
   "storyExport": {
     "shareA11y": "Allforio'r stori hon",

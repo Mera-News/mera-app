@@ -2807,7 +2807,8 @@
     "supportSub": "Tilkynna villu, spjall í beinni, algengar spurningar, kennsla",
     "tutorial": "Kennsla",
     "notPreferred": "Ekki í uppáhaldi",
-    "notPreferredDone": "{{publisher}} er falinn í straumnum þínum"
+    "notPreferredDone": "{{publisher}} er falinn í straumnum þínum",
+    "supportSubFree": "Tilkynna villu, Reddit, algengar spurningar, kennsla"
   },
   "storyExport": {
     "shareA11y": "Flytja út þessa frétt",

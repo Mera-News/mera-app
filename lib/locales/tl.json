@@ -2807,7 +2807,8 @@
     "supportSub": "Mag-ulat ng bug, live chat, FAQ, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "Hindi gusto",
-    "notPreferredDone": "Nakatago na sa feed mo ang {{publisher}}"
+    "notPreferredDone": "Nakatago na sa feed mo ang {{publisher}}",
+    "supportSubFree": "Mag-ulat ng bug, Reddit, FAQ, tutorial"
   },
   "storyExport": {
     "shareA11y": "I-export ang kwentong ito",

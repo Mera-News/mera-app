@@ -2922,7 +2922,8 @@
     "supportSub": "Zgłoś błąd, czat na żywo, FAQ, samouczek",
     "tutorial": "Samouczek",
     "notPreferred": "Niepreferowany",
-    "notPreferredDone": "{{publisher}} jest ukryty w twoim Strumieniu"
+    "notPreferredDone": "{{publisher}} jest ukryty w twoim Strumieniu",
+    "supportSubFree": "Zgłoś błąd, Reddit, FAQ, samouczek"
   },
   "storyExport": {
     "shareA11y": "Eksportuj tę historię",

@@ -2861,7 +2861,8 @@
     "supportSub": "דיווח על תקלה, צ'אט חי, שאלות נפוצות, הדרכה",
     "tutorial": "הדרכה",
     "notPreferred": "לא מועדף",
-    "notPreferredDone": "{{publisher}} מוסתר מההזנה שלך"
+    "notPreferredDone": "{{publisher}} מוסתר מההזנה שלך",
+    "supportSubFree": "דיווח על תקלה, Reddit, שאלות נפוצות, הדרכה"
   },
   "storyExport": {
     "shareA11y": "ייצוא הסיפור הזה",

@@ -3013,7 +3013,8 @@
     "supportSub": "الإبلاغ عن خطأ، محادثة مباشرة، الأسئلة الشائعة، الشرح",
     "tutorial": "الشرح",
     "notPreferred": "غير مفضل",
-    "notPreferredDone": "تم إخفاء {{publisher}} من خلاصتك"
+    "notPreferredDone": "تم إخفاء {{publisher}} من خلاصتك",
+    "supportSubFree": "الإبلاغ عن خطأ، Reddit، الأسئلة الشائعة، الشرح"
   },
   "storyExport": {
     "shareA11y": "تصدير هذه القصة",

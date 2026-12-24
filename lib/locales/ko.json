@@ -2785,7 +2785,8 @@
     "supportSub": "버그 신고, 실시간 채팅, 자주 묻는 질문, 튜토리얼",
     "tutorial": "튜토리얼",
     "notPreferred": "선호 안 함",
-    "notPreferredDone": "{{publisher}} 매체가 내 피드에서 숨겨졌어요"
+    "notPreferredDone": "{{publisher}} 매체가 내 피드에서 숨겨졌어요",
+    "supportSubFree": "버그 신고, Reddit, 자주 묻는 질문, 튜토리얼"
   },
   "storyExport": {
     "shareA11y": "이 스토리 내보내기",

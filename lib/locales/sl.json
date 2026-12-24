@@ -2915,7 +2915,8 @@
     "supportSub": "Prijava napake, klepet v živo, pogosta vprašanja, vadnica",
     "tutorial": "Vadnica",
     "notPreferred": "Ni prednostno",
-    "notPreferredDone": "{{publisher}} je skrit iz vašega vira"
+    "notPreferredDone": "{{publisher}} je skrit iz vašega vira",
+    "supportSubFree": "Prijava napake, Reddit, pogosta vprašanja, vadnica"
   },
   "storyExport": {
     "shareA11y": "Izvozi to zgodbo",

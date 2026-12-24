@@ -2807,7 +2807,8 @@
     "supportSub": "Hiba jelentése, élő csevegés, GYIK, oktatóanyag",
     "tutorial": "Oktatóanyag",
     "notPreferred": "Nem preferált",
-    "notPreferredDone": "A(z) {{publisher}} el van rejtve a hírfolyamodból"
+    "notPreferredDone": "A(z) {{publisher}} el van rejtve a hírfolyamodból",
+    "supportSubFree": "Hiba jelentése, Reddit, GYIK, oktatóanyag"
   },
   "storyExport": {
     "shareA11y": "Történet exportálása",

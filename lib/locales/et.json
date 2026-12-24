@@ -2807,7 +2807,8 @@
     "supportSub": "Teata veast, otsevestlus, KKK, õpetus",
     "tutorial": "Õpetus",
     "notPreferred": "Mitte eelistatud",
-    "notPreferredDone": "{{publisher}} on sinu voost peidetud"
+    "notPreferredDone": "{{publisher}} on sinu voost peidetud",
+    "supportSubFree": "Teata veast, Reddit, KKK, õpetus"
   },
   "storyExport": {
     "shareA11y": "Ekspordi see lugu",

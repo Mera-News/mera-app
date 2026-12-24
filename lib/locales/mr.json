@@ -2807,7 +2807,8 @@
     "supportSub": "बग कळवा, लाइव्ह चॅट, FAQ, ट्युटोरियल",
     "tutorial": "ट्युटोरियल",
     "notPreferred": "पसंत नाही",
-    "notPreferredDone": "{{publisher}} तुमच्या फीडमधून लपवला आहे"
+    "notPreferredDone": "{{publisher}} तुमच्या फीडमधून लपवला आहे",
+    "supportSubFree": "बग कळवा, Reddit, FAQ, ट्युटोरियल"
   },
   "storyExport": {
     "shareA11y": "ही बातमी एक्सपोर्ट करा",

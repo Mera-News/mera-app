@@ -2807,7 +2807,8 @@
     "supportSub": "Съобщи за грешка, чат на живо, ЧЗВ, урок",
     "tutorial": "Урок",
     "notPreferred": "Не е предпочитан",
-    "notPreferredDone": "{{publisher}} е скрит от емисията ти"
+    "notPreferredDone": "{{publisher}} е скрит от емисията ти",
+    "supportSubFree": "Съобщи за грешка, Reddit, ЧЗВ, урок"
   },
   "storyExport": {
     "shareA11y": "Експортиране на тази новина",

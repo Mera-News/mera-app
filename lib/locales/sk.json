@@ -2915,7 +2915,8 @@
     "supportSub": "Nahlásiť chybu, živý chat, časté otázky, návod",
     "tutorial": "Návod",
     "notPreferred": "Neuprednostňované",
-    "notPreferredDone": "{{publisher}} je skrytý z vášho kanála"
+    "notPreferredDone": "{{publisher}} je skrytý z vášho kanála",
+    "supportSubFree": "Nahlásiť chybu, Reddit, časté otázky, návod"
   },
   "storyExport": {
     "shareA11y": "Exportovať tento príbeh",

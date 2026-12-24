@@ -2807,7 +2807,8 @@
     "supportSub": "বাগ জানান, লাইভ চ্যাট, প্রশ্নোত্তর, টিউটোরিয়াল",
     "tutorial": "টিউটোরিয়াল",
     "notPreferred": "পছন্দের নয়",
-    "notPreferredDone": "{{publisher}} আপনার ফিড থেকে লুকানো হয়েছে"
+    "notPreferredDone": "{{publisher}} আপনার ফিড থেকে লুকানো হয়েছে",
+    "supportSubFree": "বাগ জানান, Reddit, প্রশ্নোত্তর, টিউটোরিয়াল"
   },
   "storyExport": {
     "shareA11y": "এই খবরটি এক্সপোর্ট করুন",

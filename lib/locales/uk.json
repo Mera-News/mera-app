@@ -2926,7 +2926,8 @@
     "supportSub": "Повідомити про помилку, живий чат, FAQ, навчання",
     "tutorial": "Навчання",
     "notPreferred": "Не показувати",
-    "notPreferredDone": "{{publisher}} приховано зі стрічки"
+    "notPreferredDone": "{{publisher}} приховано зі стрічки",
+    "supportSubFree": "Повідомити про помилку, Reddit, FAQ, навчання"
   },
   "storyExport": {
     "shareA11y": "Експортувати цю історію",

@@ -2861,7 +2861,8 @@
     "supportSub": "Prijavi grešku, razgovor uživo, česta pitanja, vodič",
     "tutorial": "Vodič",
     "notPreferred": "Ne preferiraj",
-    "notPreferredDone": "{{publisher}} je sakriven iz tvog pregleda"
+    "notPreferredDone": "{{publisher}} je sakriven iz tvog pregleda",
+    "supportSubFree": "Prijavi grešku, Reddit, česta pitanja, vodič"
   },
   "storyExport": {
     "shareA11y": "Izvezi ovu priču",

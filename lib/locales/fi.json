@@ -2807,7 +2807,8 @@
     "supportSub": "Ilmoita virheestä, live-chat, UKK, opetusvideo",
     "tutorial": "Opastus",
     "notPreferred": "Älä suosi",
-    "notPreferredDone": "{{publisher}} on piilotettu syötteestäsi"
+    "notPreferredDone": "{{publisher}} on piilotettu syötteestäsi",
+    "supportSubFree": "Ilmoita virheestä, Reddit, UKK, opetusvideo"
   },
   "storyExport": {
     "shareA11y": "Vie tämä juttu",

@@ -2915,7 +2915,8 @@
     "supportSub": "Pranešti apie klaidą, tiesioginis pokalbis, DUK, pamoka",
     "tutorial": "Pamoka",
     "notPreferred": "Nepageidaujama",
-    "notPreferredDone": "{{publisher}} paslėptas iš jūsų srauto"
+    "notPreferredDone": "{{publisher}} paslėptas iš jūsų srauto",
+    "supportSubFree": "Pranešti apie klaidą, Reddit, DUK, pamoka"
   },
   "storyExport": {
     "shareA11y": "Eksportuoti šią istoriją",

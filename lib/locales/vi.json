@@ -2789,7 +2789,8 @@
     "supportSub": "Báo lỗi, trò chuyện trực tiếp, câu hỏi thường gặp, hướng dẫn",
     "tutorial": "Hướng dẫn",
     "notPreferred": "Không hiển thị",
-    "notPreferredDone": "{{publisher}} đang được ẩn khỏi Bảng tin"
+    "notPreferredDone": "{{publisher}} đang được ẩn khỏi Bảng tin",
+    "supportSubFree": "Báo lỗi, Reddit, câu hỏi thường gặp, hướng dẫn"
   },
   "storyExport": {
     "shareA11y": "Xuất câu chuyện này",

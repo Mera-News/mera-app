@@ -2922,7 +2922,8 @@
     "supportSub": "Сообщить об ошибке, живой чат, FAQ, обучение",
     "tutorial": "Обучение",
     "notPreferred": "Не показывать",
-    "notPreferredDone": "Издание {{publisher}} скрыто из вашей ленты"
+    "notPreferredDone": "Издание {{publisher}} скрыто из вашей ленты",
+    "supportSubFree": "Сообщить об ошибке, Reddit, FAQ, обучение"
   },
   "storyExport": {
     "shareA11y": "Экспортировать эту историю",

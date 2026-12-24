@@ -2915,7 +2915,8 @@
     "supportSub": "Паведаміць пра памылку, жывы чат, FAQ, падручнік",
     "tutorial": "Падручнік",
     "notPreferred": "Не пераважаць",
-    "notPreferredDone": "{{publisher}} схавана са стужкі"
+    "notPreferredDone": "{{publisher}} схавана са стужкі",
+    "supportSubFree": "Паведаміць пра памылку, Reddit, FAQ, падручнік"
   },
   "storyExport": {
     "shareA11y": "Экспартаваць гэту тэму",

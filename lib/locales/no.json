@@ -2807,7 +2807,8 @@
     "supportSub": "Meld en feil, direktechat, vanlige spørsmål, veiledning",
     "tutorial": "Veiledning",
     "notPreferred": "Ikke foretrukket",
-    "notPreferredDone": "{{publisher}} er skjult i feeden din"
+    "notPreferredDone": "{{publisher}} er skjult i feeden din",
+    "supportSubFree": "Meld en feil, Reddit, vanlige spørsmål, veiledning"
   },
   "storyExport": {
     "shareA11y": "Eksporter denne saken",

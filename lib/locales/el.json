@@ -2807,7 +2807,8 @@
     "supportSub": "Αναφορά σφάλματος, ζωντανή συνομιλία, συχνές ερωτήσεις, οδηγός",
     "tutorial": "Οδηγός",
     "notPreferred": "Μη προτιμώμενο",
-    "notPreferredDone": "Το {{publisher}} κρύφτηκε από τη ροή σου"
+    "notPreferredDone": "Το {{publisher}} κρύφτηκε από τη ροή σου",
+    "supportSubFree": "Αναφορά σφάλματος, Reddit, συχνές ερωτήσεις, οδηγός"
   },
   "storyExport": {
     "shareA11y": "Εξαγωγή αυτής της ιστορίας",

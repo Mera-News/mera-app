@@ -2818,7 +2818,8 @@
     "supportSub": "Segnala un bug, chat dal vivo, FAQ, guida",
     "tutorial": "Guida",
     "notPreferred": "Non preferita",
-    "notPreferredDone": "{{publisher}} non compare più nelle tue Notizie"
+    "notPreferredDone": "{{publisher}} non compare più nelle tue Notizie",
+    "supportSubFree": "Segnala un bug, Reddit, FAQ, guida"
   },
   "storyExport": {
     "shareA11y": "Esporta questa storia",

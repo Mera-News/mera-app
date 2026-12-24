@@ -2818,7 +2818,8 @@
     "supportSub": "Relatar um bug, chat ao vivo, perguntas frequentes, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "Não preferida",
-    "notPreferredDone": "{{publisher}} não aparece mais no seu Feed"
+    "notPreferredDone": "{{publisher}} não aparece mais no seu Feed",
+    "supportSubFree": "Relatar um bug, Reddit, perguntas frequentes, tutorial"
   },
   "storyExport": {
     "shareA11y": "Exportar esta história",

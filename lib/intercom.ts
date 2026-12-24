@@ -239,15 +239,20 @@ export async function logoutIntercom(): Promise<void> {
   }
 }
 
+// Required at call time: it reads the user and subscription stores, and auth-client imports this file.
+const chatAllowed = (): boolean =>
+  (require('@/lib/subscription/live-chat') as typeof import('@/lib/subscription/live-chat')).liveChatAllowed();
+
 /**
- * Open the Messenger, refreshing identity first.
+ * Open the Messenger, refreshing identity first. A push tap on an earlier chat never comes through
+ * here (the native SDK opens it), so the plan gate does not cut a running conversation off.
  *
  * Returns true when the Messenger was presented, false when the caller should
  * fall back to mailto:. It never throws and never rejects, so a call site can
  * treat `false` as its single fallback signal.
  */
 export async function presentIntercomMessenger(): Promise<boolean> {
-  if (!isIntercomEnabled()) return false;
+  if (!isIntercomEnabled() || !chatAllowed()) return false;
 
   const epoch = identityEpoch;
   const moved = () => identityEpoch !== epoch;
@@ -381,6 +386,7 @@ function showMailFallback(): void {
  * entry points so they cannot drift.
  *
  * Contract:
+ *  - A Free plan (lib/subscription/live-chat): mail at once, as below.
  *  - No device network link, or no Intercom key in this bundle: open mail
  *    immediately. No spinner, no error. Email is genuinely BETTER offline — the
  *    composer opens, the user writes, and Mail queues it until there is a
@@ -433,7 +439,7 @@ export function useSupportAction(onMailFailed?: () => void) {
           else showMailFallback();
         }
       };
-      if (!isIntercomEnabled() || !useNetworkStore.getState().isConnected) {
+      if (!isIntercomEnabled() || !chatAllowed() || !useNetworkStore.getState().isConnected) {
         await openMail();
         return;
       }

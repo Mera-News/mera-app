@@ -2785,7 +2785,8 @@
     "supportSub": "报告问题、实时聊天、常见问题、教程",
     "tutorial": "教程",
     "notPreferred": "不想看",
-    "notPreferredDone": "{{publisher}} 已从你的信息流中隐藏"
+    "notPreferredDone": "{{publisher}} 已从你的信息流中隐藏",
+    "supportSubFree": "报告问题、Reddit、常见问题、教程"
   },
   "storyExport": {
     "shareA11y": "导出这篇报道",

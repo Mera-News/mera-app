@@ -2785,7 +2785,8 @@
     "supportSub": "バグの報告、ライブチャット、よくある質問、チュートリアル",
     "tutorial": "チュートリアル",
     "notPreferred": "表示しない",
-    "notPreferredDone": "{{publisher}}はフィードから非表示になっています"
+    "notPreferredDone": "{{publisher}}はフィードから非表示になっています",
+    "supportSubFree": "バグの報告、Reddit、よくある質問、チュートリアル"
   },
   "storyExport": {
     "shareA11y": "このストーリーを書き出す",

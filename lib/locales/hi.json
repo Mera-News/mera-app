@@ -2812,7 +2812,8 @@
     "supportSub": "बग रिपोर्ट करें, लाइव चैट, अक्सर पूछे जाने वाले सवाल, ट्यूटोरियल",
     "tutorial": "ट्यूटोरियल",
     "notPreferred": "पसंदीदा नहीं",
-    "notPreferredDone": "{{publisher}} आपकी फ़ीड से छिपा है"
+    "notPreferredDone": "{{publisher}} आपकी फ़ीड से छिपा है",
+    "supportSubFree": "बग रिपोर्ट करें, Reddit, अक्सर पूछे जाने वाले सवाल, ट्यूटोरियल"
   },
   "storyExport": {
     "shareA11y": "यह स्टोरी निर्यात करें",

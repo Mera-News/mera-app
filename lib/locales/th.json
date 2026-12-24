@@ -2786,7 +2786,8 @@
     "supportSub": "รายงานข้อผิดพลาด แชทสด คำถามที่พบบ่อย บทแนะนำ",
     "tutorial": "บทแนะนำ",
     "notPreferred": "ไม่แสดง",
-    "notPreferredDone": "{{publisher}} ถูกซ่อนจากฟีดของคุณ"
+    "notPreferredDone": "{{publisher}} ถูกซ่อนจากฟีดของคุณ",
+    "supportSubFree": "รายงานข้อผิดพลาด, Reddit, คำถามที่พบบ่อย, บทแนะนำ"
   },
   "storyExport": {
     "shareA11y": "ส่งออกเรื่องราวนี้",

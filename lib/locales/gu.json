@@ -2807,7 +2807,8 @@
     "supportSub": "બગની જાણ કરો, લાઇવ ચેટ, વારંવાર પૂછાતા પ્રશ્નો, ટ્યુટોરિયલ",
     "tutorial": "ટ્યુટોરિયલ",
     "notPreferred": "પસંદગીમાં નથી",
-    "notPreferredDone": "{{publisher}} તમારી ફીડમાંથી છુપાવેલ છે"
+    "notPreferredDone": "{{publisher}} તમારી ફીડમાંથી છુપાવેલ છે",
+    "supportSubFree": "બગની જાણ કરો, Reddit, વારંવાર પૂછાતા પ્રશ્નો, ટ્યુટોરિયલ"
   },
   "storyExport": {
     "shareA11y": "આ સ્ટોરી નિકાસ કરો",

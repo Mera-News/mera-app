@@ -2807,7 +2807,8 @@
     "supportSub": "Raporto një gabim, bisedë live, PSH, udhëzues",
     "tutorial": "Udhëzues",
     "notPreferred": "Jo i preferuar",
-    "notPreferredDone": "{{publisher}} është fshehur nga feed-i yt"
+    "notPreferredDone": "{{publisher}} është fshehur nga feed-i yt",
+    "supportSubFree": "Raporto një gabim, Reddit, PSH, udhëzues"
   },
   "storyExport": {
     "shareA11y": "Eksporto këtë histori",

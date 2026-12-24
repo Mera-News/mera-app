@@ -2807,7 +2807,8 @@
     "supportSub": "Siyale yon bug, chat dirèk, FAQ, tutoryèl",
     "tutorial": "Tutoryèl",
     "notPreferred": "Pa prefere",
-    "notPreferredDone": "{{publisher}} kache nan fil ou"
+    "notPreferredDone": "{{publisher}} kache nan fil ou",
+    "supportSubFree": "Siyale yon bug, Reddit, FAQ, tutoryèl"
   },
   "storyExport": {
     "shareA11y": "Ekspòte istwa sa a",

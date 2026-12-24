@@ -2807,7 +2807,8 @@
     "supportSub": "Raporti cimon, vivotempa babilo, FAK, lernilo",
     "tutorial": "Lernilo",
     "notPreferred": "Ne preferata",
-    "notPreferredDone": "{{publisher}} estas kaŝita el via fluo"
+    "notPreferredDone": "{{publisher}} estas kaŝita el via fluo",
+    "supportSubFree": "Raporti cimon, Reddit, FAK, lernilo"
   },
   "storyExport": {
     "shareA11y": "Eksporti ĉi tiun historion",

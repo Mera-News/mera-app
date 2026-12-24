@@ -2969,7 +2969,8 @@
     "supportSub": "Tuairisc fabhtanna, comhrá beo, ceisteanna coitianta, teagasc",
     "tutorial": "Teagasc",
     "notPreferred": "Níor fhearr leat",
-    "notPreferredDone": "Tá {{publisher}} curtha i bhfolach ar do fhotha"
+    "notPreferredDone": "Tá {{publisher}} curtha i bhfolach ar do fhotha",
+    "supportSubFree": "Tuairisc fabhtanna, Reddit, ceisteanna coitianta, teagasc"
   },
   "storyExport": {
     "shareA11y": "Easpórtáil an scéal seo",

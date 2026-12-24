@@ -2807,7 +2807,8 @@
     "supportSub": "ದೋಷ ವರದಿ, ಲೈವ್ ಚಾಟ್, ಪ್ರಶ್ನೋತ್ತರ, ಟ್ಯುಟೋರಿಯಲ್",
     "tutorial": "ಟ್ಯುಟೋರಿಯಲ್",
     "notPreferred": "ಆದ್ಯತೆ ಇಲ್ಲ",
-    "notPreferredDone": "{{publisher}} ಅನ್ನು ನಿಮ್ಮ ಫೀಡ್‌ನಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ"
+    "notPreferredDone": "{{publisher}} ಅನ್ನು ನಿಮ್ಮ ಫೀಡ್‌ನಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ",
+    "supportSubFree": "ದೋಷ ವರದಿ, Reddit, ಪ್ರಶ್ನೋತ್ತರ, ಟ್ಯುಟೋರಿಯಲ್"
   },
   "storyExport": {
     "shareA11y": "ಈ ಸುದ್ದಿಯನ್ನು ರಫ್ತು ಮಾಡಿ",

@@ -2810,7 +2810,8 @@
     "supportSub": "Een bug melden, live chat, FAQ, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "Liever niet",
-    "notPreferredDone": "{{publisher}} is verborgen uit je feed"
+    "notPreferredDone": "{{publisher}} is verborgen uit je feed",
+    "supportSubFree": "Een bug melden, Reddit, FAQ, tutorial"
   },
   "storyExport": {
     "shareA11y": "Dit verhaal exporteren",

@@ -2818,7 +2818,8 @@
     "supportSub": "Report a bug, live chat, FAQ, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "Not preferred",
-    "notPreferredDone": "{{publisher}} is hidden from your feed"
+    "notPreferredDone": "{{publisher}} is hidden from your feed",
+    "supportSubFree": "Report a bug, Reddit, FAQ, tutorial"
   },
   "storyExport": {
     "shareA11y": "Export this story",

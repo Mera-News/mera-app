@@ -2818,7 +2818,8 @@
     "supportSub": "Informar de un error, chat en vivo, preguntas frecuentes, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "No preferida",
-    "notPreferredDone": "{{publisher}} está oculta de tus Noticias"
+    "notPreferredDone": "{{publisher}} está oculta de tus Noticias",
+    "supportSubFree": "Informar de un error, Reddit, preguntas frecuentes, tutorial"
   },
   "storyExport": {
     "shareA11y": "Exportar esta historia",

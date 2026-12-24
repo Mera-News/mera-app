@@ -2823,7 +2823,8 @@
     "supportSub": "Signaler un bug, chat en direct, FAQ, tutoriel",
     "tutorial": "Tutoriel",
     "notPreferred": "Non préférée",
-    "notPreferredDone": "{{publisher}} est masquée de votre fil d'actu"
+    "notPreferredDone": "{{publisher}} est masquée de votre fil d'actu",
+    "supportSubFree": "Signaler un bug, Reddit, FAQ, tutoriel"
   },
   "storyExport": {
     "shareA11y": "Exporter cette actualité",

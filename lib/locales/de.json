@@ -2810,7 +2810,8 @@
     "supportSub": "Fehler melden, Live-Chat, FAQ, Anleitung",
     "tutorial": "Anleitung",
     "notPreferred": "Nicht bevorzugt",
-    "notPreferredDone": "{{publisher}} ist aus deinen Nachrichten ausgeblendet"
+    "notPreferredDone": "{{publisher}} ist aus deinen Nachrichten ausgeblendet",
+    "supportSubFree": "Fehler melden, Reddit, FAQ, Anleitung"
   },
   "storyExport": {
     "shareA11y": "Diese Story exportieren",

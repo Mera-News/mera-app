@@ -2861,7 +2861,8 @@
     "supportSub": "Raportează o problemă, chat live, întrebări frecvente, tutorial",
     "tutorial": "Tutorial",
     "notPreferred": "Nepreferat",
-    "notPreferredDone": "{{publisher}} este ascuns din fluxul tău"
+    "notPreferredDone": "{{publisher}} este ascuns din fluxul tău",
+    "supportSubFree": "Raportează o problemă, Reddit, întrebări frecvente, tutorial"
   },
   "storyExport": {
     "shareA11y": "Exportă această poveste",

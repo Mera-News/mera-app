@@ -2807,7 +2807,8 @@
     "supportSub": "گزارش خطا، گفتگوی زنده، پرسش‌های متداول، آموزش",
     "tutorial": "آموزش",
     "notPreferred": "ترجیح داده نمی‌شود",
-    "notPreferredDone": "{{publisher}} از خوراک شما پنهان شد"
+    "notPreferredDone": "{{publisher}} از خوراک شما پنهان شد",
+    "supportSubFree": "گزارش خطا، Reddit، پرسش‌های متداول، آموزش"
   },
   "storyExport": {
     "shareA11y": "خروجی گرفتن از این داستان",

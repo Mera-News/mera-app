@@ -2807,7 +2807,8 @@
     "supportSub": "Ripoti hitilafu, mazungumzo ya moja kwa moja, maswali yanayoulizwa mara kwa mara, mafunzo",
     "tutorial": "Mafunzo",
     "notPreferred": "Hupendelewi",
-    "notPreferredDone": "{{publisher}} imefichwa kwenye mlisho wako"
+    "notPreferredDone": "{{publisher}} imefichwa kwenye mlisho wako",
+    "supportSubFree": "Ripoti hitilafu, Reddit, maswali yanayoulizwa mara kwa mara, mafunzo"
   },
   "storyExport": {
     "shareA11y": "Hamisha habari hii",

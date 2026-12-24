@@ -2807,7 +2807,8 @@
     "supportSub": "Пријави грешка, разговор во живо, ЧПП, упатство",
     "tutorial": "Упатство",
     "notPreferred": "Не е претпочитан",
-    "notPreferredDone": "{{publisher}} е скриен од твојата лента"
+    "notPreferredDone": "{{publisher}} е скриен од твојата лента",
+    "supportSubFree": "Пријави грешка, Reddit, ЧПП, упатство"
   },
   "storyExport": {
     "shareA11y": "Извези ја оваа приказна",

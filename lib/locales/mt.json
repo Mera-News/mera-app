@@ -2969,7 +2969,8 @@
     "supportSub": "Irrapporta bug, chat dirett, FAQ, tutorjal",
     "tutorial": "Tutorjal",
     "notPreferred": "Mhux preferut",
-    "notPreferredDone": "{{publisher}} qed jiġi moħbi mill-feed tiegħek"
+    "notPreferredDone": "{{publisher}} qed jiġi moħbi mill-feed tiegħek",
+    "supportSubFree": "Irrapporta bug, Reddit, FAQ, tutorjal"
   },
   "storyExport": {
     "shareA11y": "Esporta din l-istorja",
