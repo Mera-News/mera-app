@@ -1,10 +1,12 @@
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import { articleHref } from '@/lib/navigation/article-href';
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import ExportWizardModal from '@/components/custom/saved-suggestions/ExportWizardModal';
 import KeepArticlesChoice from '@/components/custom/sheets/KeepArticlesChoice';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
+import { Appear } from '@/components/ui/appear';
 import { Box } from '@/components/ui/box';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { HStack } from '@/components/ui/hstack';
@@ -20,7 +22,7 @@ import { type TimelineRow, useStoryTimelineScreen } from './useStoryTimelineScre
 import WideNetNote from './WideNetNote';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListRenderItem, RefreshControl, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -31,7 +33,9 @@ import { notifyScrollTick } from '@/lib/visibility-tick';
 
 /** A 44pt header button, numeric (never hitSlop). */
 const HEADER_BUTTON = { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' } as const;
-
+/** The title with its i: at least a 44pt target, the i level with the title's last line. */
+const TITLE_BUTTON = { minHeight: 44, justifyContent: 'center' } as const;
+const TITLE_ROW = { flexDirection: 'row', alignItems: 'flex-end', gap: 6 } as const;
 
 interface StoryTimelineScreenProps {
     trackedStoryId: string;
@@ -93,6 +97,8 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         keepFor,
         onKeepForChanged,
     } = useStoryTimelineScreen({ trackedStoryId, onBack, onDeleted });
+
+    const [noteOpen, setNoteOpen] = useState(false);
 
     useFocusEffect(
         onFocus,
@@ -202,6 +208,17 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         </Box>
     );
 
+    const title = headline ? (
+        <TranslatableDynamic
+            text={headline}
+            textLanguage={headlineLanguage}
+            as="heading"
+            size="xl"
+            numberOfLines={2}
+            className="text-ink shrink"
+        />
+    ) : null;
+
     return (
         // No fill of its own: the stack paints the page colour.
         <Box className="flex-1">
@@ -216,15 +233,23 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                         <MaterialIcons name="arrow-back" size={24} color={colors.ink} />
                     </Pressable>
                     <Box className="flex-1 min-w-0 pr-3">
-                        {!!headline && (
-                            <TranslatableDynamic
-                                text={headline}
-                                textLanguage={headlineLanguage}
-                                as="heading"
-                                size="xl"
-                                numberOfLines={2}
-                                className="text-ink"
-                            />
+                        {entries.length > 0 ? (
+                            // The title and its i are one button for the wide-net note.
+                            <Pressable
+                                testID="story-wide-net-info"
+                                onPress={() => setNoteOpen((o) => !o)}
+                                accessibilityRole="button"
+                                accessibilityState={{ expanded: noteOpen }}
+                                accessibilityHint={t('trackedStories.wideNetTitle')}
+                                style={TITLE_BUTTON}
+                            >
+                                <View style={TITLE_ROW}>
+                                    {title}
+                                    <MaterialIcons {...DECORATIVE_ICON_A11Y} name="info-outline" size={18} color={colors.ink3} style={{ marginBottom: 4 }} />
+                                </View>
+                            </Pressable>
+                        ) : (
+                            title
                         )}
                         {/* Followed since, article and new counts. No "Headlines written
                             by Mera" here (owner); the Stories list carries the AI line, and
@@ -266,7 +291,9 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                         testID="story-timeline-keep-for"
                     />
                 </View>
-                {entries.length > 0 ? <WideNetNote /> : null}
+                <Appear show={noteOpen && entries.length > 0}>
+                    <WideNetNote />
+                </Appear>
             </VStack>
 
             <BottomSheet
