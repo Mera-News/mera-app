@@ -99,11 +99,13 @@ beforeEach(async () => {
     mockClean.mockReset().mockResolvedValue([{ statement: 'Teaches at a primary school', skillId: 'topics/profession' }]);
 });
 
-it('opens with onboarding’s "About me:" blank, its hint and the cycling example profile', async () => {
+it('opens with onboarding’s "About me:" blank and the cycling example profile', async () => {
     await render(tree());
     await act(async () => openAddFactSheet());
     expect(await screen.findByText('About me:', { includeHiddenElements: true })).toBeTruthy();
-    expect(input().props.placeholder).toBe('A fact about you');
+    // No big hint in the blank; its words are still the field's spoken name.
+    expect(input().props.placeholder).toBeUndefined();
+    expect(input().props.accessibilityLabel).toContain('A fact about you');
     expect(screen.getByTestId('chat-sample')).toBeTruthy();
     // Under the examples, one element for VoiceOver, title then subtext, and nothing to tap.
     const badge = screen.getByTestId('protocol-badge');

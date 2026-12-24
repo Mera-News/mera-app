@@ -272,7 +272,6 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
             setTyped(next);
           }}
           fieldLabel={t('onboarding.v2.facts.field')}
-          hint={inSheet ? t('onboarding.v2.facts.field') : undefined}
           returnKeyType="done"
           onSubmitEditing={() => {
             setNow(text);
