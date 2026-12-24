@@ -27,12 +27,14 @@ import {
 } from '@/lib/background/collect-gate';
 import { measureOpenReadiness } from '@/lib/background/open-ready-target';
 import { batchMarkExcluded } from '@/lib/database/services/article-suggestion-scoring-writes';
+import { setFactStartsAt } from '@/lib/database/services/fact-expiry';
+import { getFacts } from '@/lib/database/services/fact-service';
 import { batchMarkAlreadyRead } from '@/lib/feed-grouping/read-story-filter';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { BG_REFRESH_ENABLED_KEY, isBgRefreshEnabled } from '@/lib/background/bg-refresh-settings';
 
 import { registeredTasks, resetNativeTasks } from './native-fakes';
-import { HOUR, NOW, failSettingRead, seedScored, seedUnscored, wakeCleanup, wakeWorld } from './support';
+import { HOUR, NOW, failSettingRead, seedInterest, seedScored, seedUnscored, wakeCleanup, wakeWorld } from './support';
 
 beforeEach(async () => {
   resetNativeTasks();
@@ -87,6 +89,19 @@ describe('the open-ready measure over real rows', () => {
       yield: 0.33, // 7 scored rows: fewer than 20, so the default
       yieldSample: 7,
     });
+  });
+
+  it('does not count unread rows only a fact that has not started asks for, until it starts', async () => {
+    await seedInterest('Trip to Rio', ['rio weather']);
+    await seedUnscored(4, { prefix: 'rio', topic: 'rio weather' });
+    await seedUnscored(2);
+    const rio = (await getFacts()).find((f) => f.statement === 'Trip to Rio')!.id;
+    await setFactStartsAt(rio, '2999-01-12');
+
+    expect((await measureOpenReadiness(NOW)).pending6h).toBe(2);
+
+    await setFactStartsAt(rio, null);
+    expect((await measureOpenReadiness(NOW)).pending6h).toBe(6);
   });
 
   it('measures the device pass ratio from 20 scored rows on', async () => {

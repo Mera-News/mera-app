@@ -5,7 +5,7 @@
 // last FRESH_WINDOW_MS. Background does no more than that, so a light reader's
 // content is never fetched and scored for nothing.
 //
-// Three local numbers, one table scan, no network:
+// Three local numbers, no network:
 //   relevant6h  rows the reader can already see (complete or reason_pending,
 //               published inside the window, passing the per-row gate). The
 //               status filter also drops excluded and already-read rows, which
@@ -13,7 +13,8 @@
 //   pending6h   window rows still unscored (queued or in flight). Counting them
 //               at the measured yield stops over-fetching while results are
 //               pending, and unlike a "some batch is waiting" rule one wedged
-//               batch cannot block the fetch forever.
+//               batch cannot block the fetch forever. Rows only a fact that has
+//               not started asks for are left out: nothing scores them yet.
 //   yield       THIS device's own gate-pass ratio over the table (48h window by
 //               the table's own TTL). Default YIELD_DEFAULT until enough rows
 //               have been scored to trust the ratio.
@@ -108,27 +109,29 @@ export function computeOpenReadiness(rows: readonly RawSuggestion[], now: number
 }
 
 export async function measureOpenReadiness(now: number): Promise<OpenReadiness> {
-  // Lazy, both: the database singleton opens SQLite at import, and the
-  // watermelondb index reaches native modules at import too. This module is
+  // Lazy, all: the database singleton (which the reads service loads too) opens
+  // SQLite at import, and the watermelondb index reaches native modules. This module is
   // pure otherwise and is read by code that must load without a device.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const database = (require('@/lib/database/index') as typeof import('@/lib/database/index')).default;
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Q } = require('@nozbe/watermelondb') as typeof import('@nozbe/watermelondb');
-  const rows = (await database
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { getUnscoredGroupingRows } = require('@/lib/database/services/article-suggestion-reads') as typeof import('@/lib/database/services/article-suggestion-reads');
+  const unscored = await getUnscoredGroupingRows();
+  const judged = (await database
     .get('article_suggestions')
     .query(
       Q.where(
         'status',
-        Q.oneOf([
-          ArticleSuggestionStatus.Unscored,
-          ArticleSuggestionStatus.ReasonPending,
-          ArticleSuggestionStatus.Complete,
-        ]),
+        Q.oneOf([ArticleSuggestionStatus.ReasonPending, ArticleSuggestionStatus.Complete]),
       ),
     )
     .unsafeFetchRaw()) as RawSuggestion[];
-  return computeOpenReadiness(rows, now);
+  return computeOpenReadiness(
+    [...judged, ...unscored.map((r) => ({ status: r.status, first_pub_date: r.firstPubDateMs }))],
+    now,
+  );
 }
 
 /**

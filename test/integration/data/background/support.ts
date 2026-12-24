@@ -168,12 +168,13 @@ export async function seedScored(count: number, over: { relevance?: number; ageM
   return ids;
 }
 
-/** Rows still waiting for a score, published `ageMs` ago. */
-export async function seedUnscored(count: number, over: { ageMs?: number; prefix?: string } = {}) {
+/** Rows still waiting for a score, published `ageMs` ago; `topic` links them to that topic's fact. */
+export async function seedUnscored(count: number, over: { ageMs?: number; prefix?: string; topic?: string } = {}) {
   const prefix = over.prefix ?? 'wait';
   const ids = Array.from({ length: count }, (_, i) => `${prefix}-${i}`);
   const pubDate = new Date(Date.now() - (over.ageMs ?? HOUR)).toISOString();
-  await persistAndLinkV2Suggestions(ids.map((id) => art(id, { pubDate })), new Map());
+  const topicTexts = new Map(over.topic ? ids.map((id) => [id, [over.topic!]]) : []);
+  await persistAndLinkV2Suggestions(ids.map((id) => art(id, { pubDate })), topicTexts);
   return ids;
 }
 
