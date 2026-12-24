@@ -240,14 +240,10 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
 
     return (
         <Box className="flex-1">
-            {/* Status bar scrim in `overHero` mode (T-1): only a soft top-down
-                fade inside the status-bar height, so the white clock and
-                battery glyphs stay readable over a light photo. No dark band
-                at ANY scroll position (owner: "earlier in detail page i never
-                saw this dark header. even when scrolled up."): content scrolls
-                freely under the status area. zIndex 5, below the top row
-                (20), whose circles float on their own plates. */}
-            <StatusBarScrim overHero />
+            {/* Over a photo: only a soft top-down fade and white status glyphs, no dark
+                band at any scroll position (owner). With no photo: the page's own colour
+                behind the clock. zIndex 5, below the top row (20). */}
+            <StatusBarScrim overHero={!!suggestion.image_url} />
 
             <DetailTopBar
                 onBack={onBack}

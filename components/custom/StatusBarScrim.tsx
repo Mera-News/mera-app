@@ -21,7 +21,9 @@
 // and the base (plus a short fade below the strip) follows it: invisible at
 // rest, full when the header is out of the way. Without the prop the strip is
 // exactly what it always was.
+import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import { tint, useColors } from '@/lib/theme/tokens';
+import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
@@ -62,7 +64,8 @@ export interface StatusBarScrimProps {
    * For a screen whose top is a hero IMAGE (the article detail screens): no
    * scrim, no glass and no flat tint at rest, so there is no grey band across
    * the photo; just a soft top-down fade (`HERO_TOP_FADE_*`) that keeps the
-   * status-bar glyphs readable over a light image. The solid dark base rises
+   * status-bar glyphs readable over a light image, and WHITE glyphs while the
+   * screen is in front, whatever the theme. The solid dark base rises
    * over it with `coverProgress` as content scrolls under the status bar.
    * Default off: every other host is unchanged.
    */
@@ -96,6 +99,8 @@ const CoverBase: React.FC<{ progress: SharedValue<number>; top: number }> = ({ p
 const StatusBarScrim: React.FC<StatusBarScrimProps> = ({ coverProgress, overHero = false }) => {
   const insets = useSafeAreaInsets();
   const c = useColors();
+  // Only while in front: the screen stays mounted under whatever is pushed over it.
+  const focused = useIsFocusedSafe();
   if (overHero) {
     return (
       <View
@@ -118,6 +123,7 @@ const StatusBarScrim: React.FC<StatusBarScrimProps> = ({ coverProgress, overHero
           />
         ))}
         {coverProgress ? <CoverBase progress={coverProgress} top={insets.top} /> : null}
+        {focused ? <StatusBar style="light" /> : null}
       </View>
     );
   }
