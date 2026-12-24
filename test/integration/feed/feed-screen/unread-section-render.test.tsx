@@ -247,11 +247,15 @@ it('an empty list keeps its empty state: no Discarded section is added to it', a
   expect(screen.queryByTestId('feed-discarded-toggle')).toBeNull();
 });
 
-it('the Unread header shows a live 0 once every unread article is read', async () => {
+it('at 0 the Unread header says one true line, and the hidden body only holds its height', async () => {
   setNotReadWaiting(0);
   feed();
   await show();
-  expect(screen.getByTestId('feed-not-read-divider')).toHaveTextContent(/0 articles Mera hasn't read/);
+  expect(screen.getByTestId('feed-not-read-divider')).toHaveTextContent(/Mera has read everything here\./);
+  expect(screen.queryByText(/0 articles/, HIDDEN)).toBeNull();
+  // Not seen and not spoken.
+  expect(screen.queryByText(/hasn't read yet/)).toBeNull();
+  expect(screen.getByText(/hasn't read yet/, HIDDEN)).toHaveStyle({ opacity: 0 });
 });
 
 it('only a leaving card carries a zIndex, so iOS keeps the list anchored on the row on screen', async () => {

@@ -353,11 +353,14 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   const appLanguage = useAppLanguage();
   const hasNotRead = notReadCount != null && notReadCount > 0;
   const tailUpgrade = upgradeFrom !== null && hasNotRead;
-  // The Unread section's header names how many articles it holds, live (0 once all are read: it
-  // stays for the session).
-  const notReadDivider = notReadCount != null
-    ? t('feed.notRead.upgradeTitle', { count: notReadCount, formatted: formatCount(notReadCount, appLanguage) })
-    : t('feed.notRead.divider');
+  // The Unread section's header names how many articles it holds, live. It stays for the session,
+  // so at 0 it says they are read instead.
+  const allRead = notReadCount === 0;
+  const notReadDivider = allRead
+    ? t('feed.show.emptyUnread')
+    : notReadCount != null
+      ? t('feed.notRead.upgradeTitle', { count: notReadCount, formatted: formatCount(notReadCount, appLanguage) })
+      : t('feed.notRead.divider');
   // The ratio comes from the server's plan sizes; unknown sizes show no line.
   const readingPlans = useReadingPlans();
   const upgradeRatio = readingPlans
@@ -436,6 +439,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         <AllCaughtUpCard
           title={notReadDivider}
           body={notReadDividerBody}
+          bodyHidden={allRead}
           action={notReadDividerAction}
           testID="feed-not-read-divider"
         />
@@ -475,7 +479,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         </>
       );
     },
-    [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, onLeaveGone, toggleDiscarded, t, colors.ink2],
+    [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, allRead, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, onLeaveGone, toggleDiscarded, t, colors.ink2],
   );
 
   const keyExtractor = useCallback((item: FeedEntry) => item.id, []);

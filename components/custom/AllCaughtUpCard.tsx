@@ -21,6 +21,8 @@ import MeraLogo from './MeraLogo';
 interface AllCaughtUpCardProps {
     readonly title?: string;
     readonly body?: string;
+    /** The body keeps its height but is neither seen nor spoken, so rows below do not move. */
+    readonly bodyHidden?: boolean;
     readonly testID?: string;
     /** The footer only: "Are you ready to read more?" and a button that does exactly what
      *  pull-to-refresh does (owner, 2026-10-21: after a cache clear the feed did not grow
@@ -37,6 +39,7 @@ interface AllCaughtUpCardProps {
 const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
     title,
     body,
+    bodyHidden = false,
     testID = 'all-caught-up-card',
     onRefresh,
     refreshing = false,
@@ -130,7 +133,13 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
 
             {/* Cycling mindfulness message — the "put the phone down" nudge. */}
             {bodyText && !isEnd ? (
-                <Text size="sm" className="text-ink-2 text-center">
+                <Text
+                    size="sm"
+                    className="text-ink-2 text-center"
+                    style={bodyHidden ? { opacity: 0 } : undefined}
+                    accessibilityElementsHidden={bodyHidden}
+                    importantForAccessibility={bodyHidden ? 'no-hide-descendants' : 'auto'}
+                >
                     {bodyText}
                 </Text>
             ) : null}
