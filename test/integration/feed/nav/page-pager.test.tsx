@@ -2,6 +2,7 @@
 // animation's end until the test settles it, so a page can change while a swipe is still landing.
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { Gesture, GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import PagePager from '@/components/custom/nav/PagePager';
@@ -20,7 +21,7 @@ jest.mock('react-native-reanimated', () => {
     ...require('react-native-reanimated/mock'),
     useReducedMotion: () => mockReduceMotion,
     useSharedValue: (v: unknown) => R.useRef({ value: v }).current,
-    useAnimatedStyle: () => ({}),
+    useAnimatedStyle: (style: () => unknown) => style(),
     useAnimatedReaction: () => {},
     runOnJS: (fn: unknown) => fn,
     withTiming: animate,
@@ -33,12 +34,12 @@ let pan: { handlers: Handlers };
 const realPan = Gesture.Pan.bind(Gesture);
 
 const changes = jest.fn();
-const pager = (index: number, count = 3) => (
+const pager = (index: number, count = 3, keep: number[] = []) => (
   <GestureHandlerRootView><PagePager
     testID="pager"
     index={index}
     count={count}
-    keep={[]}
+    keep={keep}
     enabled
     keyOf={(i) => `p${i}`}
     renderPanel={() => null}
@@ -115,6 +116,15 @@ it('with Reduce Motion, a page change during a drag leaves the new page taking t
   await act(async () => pan.handlers.onStart());
   await screen.rerender(pager(1));
   expect(touches(1)).toBe('auto');
+});
+
+it('opening on a later page never draws the kept first page over it before the width is known', async () => {
+  const opacity = (page: number) =>
+    StyleSheet.flatten(screen.getByTestId(`pager-panel-p${page}`, { includeHiddenElements: true }).props.style).opacity;
+  await render(pager(1, 2, [0]));
+  expect([opacity(0), opacity(1)]).toEqual([0, 1]);
+  await layout(400);
+  expect([opacity(0), opacity(1)]).toEqual([1, 1]);
 });
 
 it('a tap slide takes no touches until it lands', async () => {

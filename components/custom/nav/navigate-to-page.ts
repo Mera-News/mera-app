@@ -146,6 +146,13 @@ export function navigateToTabScreen(
   router.push({ pathname: `${tabRoute(tab)}/${screen}`, params: opts.params ?? {} } as Href);
 }
 
+/** The page `tab` has been asked for, left in place: a tab that mounts with one opens on it. */
+export function peekPendingPage(tab: TabId): PageId | null {
+  const { request } = usePendingPageStore.getState();
+  if (!request || Date.now() - request.at > PENDING_PAGE_MAX_AGE_MS) return null;
+  return tabOfPage(request.page) === tab ? request.page : null;
+}
+
 /** Take the pending request if it is for `tab` and still fresh. One-shot. */
 export function consumePendingPage(tab: TabId, now: number = Date.now()): PageRequest | null {
   const { request } = usePendingPageStore.getState();

@@ -6,7 +6,7 @@ import React, { useRef } from 'react';
 
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import TabPages from '@/components/custom/nav/TabPages';
-import { resetPendingPage } from '@/components/custom/nav/navigate-to-page';
+import { resetPendingPage, setPendingPage, usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import { __resetResumeSpotForTests } from '@/lib/navigation/resume-spot';
 
 const mockNote = jest.fn();
@@ -91,5 +91,22 @@ describe('TabPages resume spot', () => {
     expect(mockNote).toHaveBeenCalledWith('library', 'saved');
     expect(scrolled.saved).toEqual([]);
     expect(scrolled.checks).toEqual([]);
+  });
+
+  it('opens on a page asked for before it mounted, never on the first page', async () => {
+    setPendingPage('checks');
+    const active: string[] = [];
+    await render(
+      <TabPages
+        tab="library"
+        pages={pages}
+        renderPage={({ pageId, active: on }) => {
+          if (on) active.push(pageId);
+          return null;
+        }}
+      />,
+    );
+    expect(new Set(active)).toEqual(new Set(['checks']));
+    expect(usePendingPageStore.getState().request).toBeNull();
   });
 });
