@@ -264,11 +264,15 @@ export default function MeraChatSession() {
   // has landed for THAT id — so the thread never renders against a stale/empty
   // resume set during the create-or-switch window.
   if (conversationId === null || resumeLoadedForId !== conversationId) {
+    // Preparing the thread is near instant: an empty body, never a spinner that flashes by. Only
+    // the on-device model load is a real wait, and it says so.
+    const loadingModel = isInitLoading && loadingStep !== null && loadingStep.key !== 'startingChat';
+    if (!loadingModel) return <View style={styles.loadingContainer} />;
     return (
       <View style={styles.loadingContainer}>
         <Spinner size="large" />
         <Text size="sm" style={styles.loadingText}>
-          {loadingMessage || t('chat.startingChat')}
+          {loadingMessage}
         </Text>
       </View>
     );

@@ -356,8 +356,8 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
 
   const [sendPressed, setSendPressed] = useState(false);
 
-  // The hide-keyboard button exists only while the keyboard is up, so the field
-  // keeps its full width when nobody is typing.
+  // The hide-keyboard button keeps its place, dimmed while the keyboard is down: appearing with the
+  // keyboard, it narrowed the field under the reader's eyes.
   const [keyboardUp, setKeyboardUp] = useState(false);
   useEffect(() => {
     const show = Keyboard.addListener('keyboardDidShow', () => setKeyboardUp(true));
@@ -391,38 +391,38 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
 
   return (
     <View style={styles.inputRow}>
-      {keyboardUp ? (
-        // Same build as send: a childless labelled 44pt Pressable with the
-        // outline disc laid over it, so the glyph is not its own StaticText.
-        <View style={styles.sendBox}>
-          <Pressable
-            onPress={() => Keyboard.dismiss()}
-            accessibilityRole="button"
-            accessibilityLabel={t('chat.hideKeyboard')}
-            hitSlop={8}
-            testID="chat-hide-keyboard"
-            style={styles.sendFrame}
-          />
-          <View
-            pointerEvents="none"
-            accessible={false}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={styles.sendOverlay}
-          >
-            <View style={styles.hideDisc}>
-              <MaterialIcons
-                name="keyboard-hide"
-                size={20}
-                color={colors.ink}
-                accessible={false}
-                accessibilityElementsHidden
-                importantForAccessibility="no-hide-descendants"
-              />
-            </View>
+      {/* Same build as send: a childless labelled 44pt Pressable with the
+          outline disc laid over it, so the glyph is not its own StaticText. */}
+      <View style={styles.sendBox}>
+        <Pressable
+          onPress={() => Keyboard.dismiss()}
+          disabled={!keyboardUp}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !keyboardUp }}
+          accessibilityLabel={t('chat.hideKeyboard')}
+          hitSlop={8}
+          testID="chat-hide-keyboard"
+          style={styles.sendFrame}
+        />
+        <View
+          pointerEvents="none"
+          accessible={false}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={styles.sendOverlay}
+        >
+          <View style={styles.hideDisc}>
+            <MaterialIcons
+              name="keyboard-hide"
+              size={20}
+              color={keyboardUp ? colors.ink : colors.ink3}
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            />
           </View>
         </View>
-      ) : null}
+      </View>
       <TextInput
         testID="chat-input"
         ref={inputRef}

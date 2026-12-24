@@ -24,7 +24,9 @@ const ReadinessBadge: React.FC<{
     readonly tone: 'neutral' | 'positive' | 'negative';
     readonly icon: keyof typeof MaterialIcons.glyphMap;
     readonly spinning: boolean;
-}> = ({ label, tone, icon, spinning }) => {
+    /** Every label the pill can show: it is always as wide as the longest. */
+    readonly reserve: readonly string[];
+}> = ({ label, tone, icon, spinning, reserve }) => {
     const colors = useColors();
     const motion = useMotionAllowed();
     const ink = { neutral: colors.ink2, positive: colors.positive, negative: colors.negative }[tone];
@@ -55,7 +57,13 @@ const ReadinessBadge: React.FC<{
             <Animated.View style={turning}>
                 <MaterialIcons {...DECORATIVE_ICON_A11Y} name={icon} size={13} color={ink} />
             </Animated.View>
-            <Text style={{ color: ink, fontSize: 12, fontWeight: '600' }}>{label}</Text>
+            <View style={styles.labelBox}>
+                <Text style={[styles.label, { color: ink }]}>{label}</Text>
+                {/* No height, only width: the header never rewraps when the status changes. */}
+                {reserve.map((other) => (
+                    <Text key={other} style={[styles.label, styles.sizer]}>{other}</Text>
+                ))}
+            </View>
         </Animated.View>
     );
 };
@@ -75,4 +83,7 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         marginRight: 2,
     },
+    labelBox: { alignItems: 'center' },
+    label: { fontSize: 12, fontWeight: '600' },
+    sizer: { height: 0, opacity: 0 },
 });

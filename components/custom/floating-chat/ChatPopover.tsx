@@ -310,7 +310,9 @@ const ChatPopover: React.FC<ChatPopoverProps> = ({ children }) => {
         const x = originX.value + (slotX - originX.value) * travel;
         const y = originY.value + (slotY - originY.value) * travel + dragTranslateY.value;
         return {
-            opacity: reduceMotion ? p : 1,
+            // Unmeasured button: hidden. This style's first evaluation is what the first frame draws,
+            // and at 0,0 it was a black disc in the top left corner.
+            opacity: reduceMotion || !(originX.value || originY.value) ? p : 1,
             transform: [
                 { translateX: x - MERA_BUTTON_SIZE / 2 },
                 { translateY: y - MERA_BUTTON_SIZE / 2 },
@@ -391,8 +393,6 @@ const ChatPopover: React.FC<ChatPopoverProps> = ({ children }) => {
                                 </Text>
                                 <Text style={[styles.subtitle, { color: colors.ink2 }]} testID="chat-header-ai-subtitle">
                                     {t('floatingChat.aiSubtitle')}
-                                    {' '}
-                                    <Text style={{ color: colors.accentText }}>?</Text>
                                 </Text>
                             </View>
                         </View>
@@ -401,7 +401,13 @@ const ChatPopover: React.FC<ChatPopoverProps> = ({ children }) => {
                         Pressable sized by NUMBER with the icon laid over it, or
                         the icon surfaces as its own StaticText. */}
                     <View style={[styles.headerButtons, stackedHeader && styles.headerButtonsStacked]} testID="chat-header-buttons">
-                        {badge ? <ReadinessBadge {...badge} spinning={readiness === 'warming'} /> : null}
+                        {badge ? (
+                            <ReadinessBadge
+                                {...badge}
+                                spinning={readiness === 'warming'}
+                                reserve={[t('chat.statusWarming'), t('chat.statusReady'), t('chat.statusError')]}
+                            />
+                        ) : null}
                         <GlyphSafeIconButton
                             onPress={onNewChatPress}
                             accessibilityLabel={t('floatingChat.newChat')}
