@@ -9,11 +9,19 @@ import { useUserStore } from '@/lib/stores/user-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { PAYWALL_ROUTE, routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
-import { fetchTrialOffer, scheduleTrialNotice, startTrial, TRIAL_CHECK_TIMEOUT_MS, TRIAL_NOTICE_ID } from '@/lib/subscription/trial';
+import {
+    DEVICE_TOKEN_TIMEOUT_MS,
+    fetchTrialOffer,
+    scheduleTrialNotice,
+    startTrial,
+    TRIAL_CHECK_TIMEOUT_MS,
+    TRIAL_NOTICE_ID,
+    TRIAL_START_TIMEOUT_MS,
+} from '@/lib/subscription/trial';
 import { TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY, getMeraAi, hydrateMeraAi, resetMeraAi } from '@/lib/subscription/use-mera-ai';
 import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
-import { graphql, http, HttpResponse, server, setScenario, signInFixtureAccount } from '@/test/helpers';
+import { advanceUntilDone, graphql, http, HttpResponse, server, setScenario, signInFixtureAccount, useFakeClock } from '@/test/helpers';
 
 const mockDeviceCheckToken = jest.fn(async (): Promise<string | null> => null);
 jest.mock('@/modules/mera-device-attest', () => ({
@@ -326,6 +334,62 @@ describe('startTrial', () => {
             { platform: 'ios', deviceCheckToken: 'token-1', deviceCheckUpdateToken: 'token-2' },
             { platform: 'ios' },
         ]);
+    });
+
+    describe('nothing that hangs holds the start open', () => {
+        const never = () => new Promise<never>(() => undefined);
+        const bodies: unknown[] = [];
+        beforeEach(() => {
+            bodies.length = 0;
+            // The sync a start sets off would run on under the fake clock and hold the database.
+            jest.spyOn(AppScheduler, 'trigger').mockResolvedValue(undefined as never);
+            useFakeClock(Date.UTC(2026, 11, 24));
+            setScenario({ trial: 'eligible', tier: 'none' });
+            server.use(
+                http.post('*/api/auth/trial/start', async ({ request }) => {
+                    bodies.push(await request.json());
+                    setScenario({ trial: 'running', tier: 'individual' });
+                    return HttpResponse.json({ result: 'started', endsAt: new Date(Date.now() + 30 * 86_400_000).toISOString() });
+                }),
+            );
+        });
+        afterEach(async () => {
+            await jest.advanceTimersByTimeAsync(200);
+            jest.mocked(AppScheduler.trigger).mockRestore();
+            mockDeviceCheckToken.mockReset().mockResolvedValue(null);
+        });
+        /** Runs one start on the fake clock: its answer and how long the reader waited. */
+        const timedStart = async () => {
+            const from = Date.now();
+            const result = await advanceUntilDone(startTrial());
+            return { result, waited: Date.now() - from };
+        };
+
+        it.each([
+            ['the first token call', () => mockDeviceCheckToken.mockImplementation(never), { platform: 'ios' }],
+            [
+                'the second token call',
+                () => mockDeviceCheckToken.mockResolvedValueOnce('token-1').mockImplementation(never),
+                { platform: 'ios', deviceCheckToken: 'token-1' },
+            ],
+        ])('%s never answers: it counts as no token, and the trial starts once', async (_name, hang, body) => {
+            hang();
+            const { result, waited } = await timedStart();
+            expect(result).toBe('started');
+            expect(bodies).toEqual([body]);
+            expect(waited).toBeLessThan(DEVICE_TOKEN_TIMEOUT_MS + 2_000);
+        });
+
+        it('the plan read never answers: the start still ends as started', async () => {
+            const held: (() => void)[] = [];
+            server.use(graphql.operation(() => new Promise<Response>((r) => held.push(() => r(HttpResponse.json({ data: {} }))))));
+            const { result, waited } = await timedStart();
+            // Released: a later identical read would share the open request.
+            held.forEach((answer) => answer());
+            expect(result).toBe('started');
+            expect(bodies).toHaveLength(1);
+            expect(waited).toBeLessThan(TRIAL_START_TIMEOUT_MS + 2_000);
+        });
     });
 
     describe('a refusal is remembered for 30 days', () => {
