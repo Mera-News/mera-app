@@ -44,6 +44,10 @@ export type MenuLevel = 'main' | 'cookies' | 'delete';
 export interface Status { text: string; action?: StatusAction; label?: string }
 
 const STATUS_MS = 3000;
+// The view paints black until the page's first layout. WebKit holds load progress at 0.5 or less until then.
+const FIRST_LAYOUT_PROGRESS = 0.5;
+// The cover never outlives this, so a load that reports no progress cannot hide a drawn page.
+const COVER_MAX_MS = 8000;
 
 const CLOUD_FAIL_KEYS = {
   failed: 'browser.state.cloudFailed',
@@ -84,6 +88,8 @@ export function useBrowserScreen(p: BrowserParams) {
   const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null; keptBy?: string | null } | null>(null);
   const [nav, setNav] = useState({ url: p.url, canGoBack: false, canGoForward: false });
   const [startUrl, setStartUrl] = useState(p.url);
+  // Load progress while the view's first page is not drawn yet; null once it is. Set again on a remount.
+  const [cover, setCover] = useState<number | null>(0);
   // Bumped to remount the view (and rebuild the translator) on the page the reader is on.
   const [viewKey, setViewKey] = useState(0);
   const missingPack = useRef<{ source: string; target: string } | null>(null);
@@ -335,6 +341,7 @@ export function useBrowserScreen(p: BrowserParams) {
     offUrl.current = null;
     setTranslationOn(true);
     bumpPageEpoch();
+    setCover(0);
     setStartUrl(navRef.current.url);
     setViewKey((k) => k + 1);
   }, []);
@@ -438,7 +445,9 @@ export function useBrowserScreen(p: BrowserParams) {
   );
 
   // The view reports load progress through onNavigation: a tick that changes nothing must not re-render the screen.
-  const onNavigation = useCallback((e: { url: string; canGoBack: boolean; canGoForward: boolean }) => {
+  const onNavigation = useCallback((e: { url: string; canGoBack: boolean; canGoForward: boolean; progress?: number }) => {
+    const { progress = 0 } = e;
+    setCover((c) => (c === null || progress > FIRST_LAYOUT_PROGRESS ? null : progress));
     const prev = navRef.current;
     if (prev.url === e.url && prev.canGoBack === e.canGoBack && prev.canGoForward === e.canGoForward) return;
     navRef.current = { url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward };
@@ -464,6 +473,12 @@ export function useBrowserScreen(p: BrowserParams) {
       setTranslationOn(true);
     }
   }, []);
+  const covered = cover !== null && !!setup;
+  useEffect(() => {
+    if (!covered) return;
+    const max = setTimeout(() => setCover(null), COVER_MAX_MS);
+    return () => clearTimeout(max);
+  }, [covered, viewKey]);
   const reload = useCallback(() => view.current?.reload(), []);
   const openExternal = useCallback(() => void Linking.openURL(navRef.current.url), []);
   const share = useCallback(() => void Share.share({ message: appendReferrer(stripReferrer(navRef.current.url), 'share') }), []);
@@ -481,6 +496,7 @@ export function useBrowserScreen(p: BrowserParams) {
       await saveSiteMode(siteKey, mode);
       const def = useBrowserSettingsStore.getState().cookieMode;
       // The view remounts for the new level: restart it on the page the reader is on.
+      if ((mode ?? def) !== latest.current.setup?.consent) setCover(0);
       setStartUrl(navRef.current.url);
       setSetup((s) => (s ? { ...s, consent: mode ?? def, override: mode } : s));
       setPanel(null);
@@ -546,6 +562,7 @@ export function useBrowserScreen(p: BrowserParams) {
     onNavigation,
     scan,
     endScan,
+    cover,
     onTranslationState: (e: { state: string; source?: string; target?: string }) => {
       if (e.source) setPageSource(e.source);
       const step = scanStep(lastState.current, e.state, refined.current, scanned.current);
@@ -567,6 +584,7 @@ export function useBrowserScreen(p: BrowserParams) {
     },
     onPopupBlocked: () => say({ text: t('browser.state.popupBlocked') }),
     onLoadError: (e: { crashed: boolean }) => {
+      setCover(null);
       if (e.crashed) reportBrowserFault(PAGE_CRASHED, { stage: 'page', crashes: ++crashes });
       say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true, 'keep');
     },

@@ -113,6 +113,35 @@ describe('going back', () => {
   });
 });
 
+// The native view paints black before the page's first layout: the app's own background and a thin line cover it.
+describe('opening a site', () => {
+  const load = (progress: number, loading = true) =>
+    act(async () => viewProps().onNavigation({ url: 'https://pub.com/story?x=1', loading, progress, canGoBack: false, canGoForward: false }));
+  const lineWidth = () => screen.getByTestId('browser-load-line', { includeHiddenElements: true }).props.style.width;
+  const cover = () => screen.queryByTestId('browser-load-cover', { includeHiddenElements: true });
+
+  it('shows the progress line until the page is drawn', async () => {
+    await mount();
+    await waitFor(() => expect(cover()).not.toBeNull());
+    await load(0.1);
+    expect(lineWidth()).toBe('10%');
+    await load(0.5);
+    expect(lineWidth()).toBe('50%');
+    await load(0.7);
+    expect(cover()).toBeNull();
+    // Later pages keep the old one on screen while they load: no cover again.
+    await load(0.1);
+    expect(cover()).toBeNull();
+  });
+
+  it('gives way to a load error', async () => {
+    await mount();
+    await waitFor(() => expect(cover()).not.toBeNull());
+    await act(async () => viewProps().onLoadError({ crashed: false }));
+    expect(cover()).toBeNull();
+  });
+});
+
 describe('BrowserScreen', () => {
   it('mounts its toast deck only once the modal has opened', async () => {
     await renderInModal(<BrowserScreen url="https://pub.com/story" />, { opened: false });

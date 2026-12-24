@@ -168,6 +168,14 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
               onTranslationState={b.onTranslationState}
             />
           ) : null}
+          {/* Over the still black view until the page is drawn: the app's own background and a thin load line. */}
+          <Appear show={b.cover !== null} animateOnMount={false} style={StyleSheet.absoluteFill} pointerEvents="none">
+            <View testID="browser-load-cover" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flex: 1, backgroundColor: colors.base }}>
+              <View style={{ height: 2, backgroundColor: colors.line }}>
+                <View testID="browser-load-line" style={{ height: 2, width: `${Math.round((b.cover ?? 1) * 100)}%`, backgroundColor: colors.accentMark }} />
+              </View>
+            </View>
+          </Appear>
           {/* Over the page, never in it: no touches, no layout. Lite phones sweep too (owner); Reduce Motion does not. */}
           {b.scan && !systemReduceMotion() ? <PageScan key={b.scan.id} direction={b.scan.direction} onDone={b.endScan} /> : null}
         </View>
