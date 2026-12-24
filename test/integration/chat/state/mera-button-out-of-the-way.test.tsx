@@ -32,13 +32,14 @@ const tip = () => screen.queryByTestId('mera-button-tooltip', { includeHiddenEle
 
 type Handler = { onBeginDrag: (e: object) => void; onScroll: (e: object) => void };
 let list: Handler;
-function List({ onHandler }: { onHandler: (h: Handler) => void }) {
-  onHandler(useCollapsibleHeader().scrollHandler as unknown as Handler);
+let header: { value: number };
+function List({ onHook }: { onHook: (h: ReturnType<typeof useCollapsibleHeader>) => void }) {
+  onHook(useCollapsibleHeader());
   return null;
 }
 
 async function mountHost(withList = false) {
-  const view = await render(<>{withList ? <List onHandler={(h) => { list = h; }} /> : null}<MeraButtonHost /></>, { wrapper: GestureHandlerRootView });
+  const view = await render(<>{withList ? <List onHook={(h) => { list = h.scrollHandler as unknown as Handler; header = h.hidden; }} /> : null}<MeraButtonHost /></>, { wrapper: GestureHandlerRootView });
   let overlay = screen.root!;
   while (!overlay.props.onLayout) overlay = overlay.children[0] as typeof overlay;
   await fireEvent(overlay, 'layout', { nativeEvent: { layout: { width: 402, height: 874, x: 0, y: 0 } } });
@@ -82,6 +83,18 @@ it('leaves while a list scrolls down and returns after a short scroll up, far fr
   // The list went away while scrolled down.
   await view.rerender(<>{null}<MeraButtonHost /></>);
   expect(button()).toBeOnTheScreen();
+});
+
+it.each([
+  ['shorter than the screen', { contentSize: { height: 500 }, layoutMeasurement: { height: 800 } }],
+  ['not measured yet', { contentSize: { height: 0 }, layoutMeasurement: { height: 0 } }],
+])('a bounce on a list %s moves neither the button nor the header', async (_name, size) => {
+  await mountHost(true);
+  for (const y of [10, 40, 90, 60, 20, 0]) {
+    await act(() => list.onScroll({ contentOffset: { y }, ...size }));
+    expect(header.value).toBe(0);
+    expect(button()).toBeOnTheScreen();
+  }
 });
 
 it('returns on another tab or page', async () => {

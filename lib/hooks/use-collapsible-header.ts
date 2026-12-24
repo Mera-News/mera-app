@@ -117,10 +117,11 @@ export function useCollapsibleHeader(onScroll?: (y: number) => void): Collapsibl
       // Ignore iOS rubber-band overscroll above the top AND past the end. The
       // rebound from a bottom overscroll reads as an upward scroll and revealed
       // the header on any list scrolled to its end (a short page like Settings
-      // gets there in one swipe).
+      // gets there in one swipe). A list shorter than the screen, or not measured
+      // yet, has no scroll range, so all of its travel is a bounce.
       if (y < 0) return;
       const maxY = e.contentSize.height - e.layoutMeasurement.height;
-      if (maxY > 0 && y > maxY) return;
+      if (y > Math.max(0, maxY)) return;
 
       // A different list is now driving this handler (Dashboard sub-tab switch).
       // Adopt its offset as the baseline and read NO travel from this event —

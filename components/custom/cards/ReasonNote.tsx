@@ -16,7 +16,7 @@ import { noteBoxState, type NoteBoxState, type ReasonNotePendingMode } from '@/c
 import { TYPE_SCALE } from '@/lib/algorithms/scale';
 import { maxFontSizeMultiplierFor } from '@/lib/algorithms/policy';
 import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -129,13 +129,23 @@ const FitNote: React.FC<{
         fontSize: (base?.fontSize ?? TYPE_SCALE[NOTE_TOKEN].fontSize) * k,
         lineHeight: (base?.lineHeight ?? TYPE_SCALE[NOTE_TOKEN].lineHeight) * k,
     };
+    const shrink = (h: number, from: number) => {
+        if (h <= height + 0.5 || from <= MIN_FIT) return;
+        setFit({ key: fitKey, k: Math.max(MIN_FIT, from * Math.min(0.96, Math.sqrt(height / h))) });
+    };
+    // A new text can be laid out before its key arrives here (TranslatableDynamic reports it after the
+    // commit). Its shrink then belongs to the old key, and the same height is never reported twice.
+    const reported = useRef(0);
+    useEffect(() => {
+        shrink(reported.current, 1);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [fitKey]);
     return (
         <View
             testID="note-fit"
             onLayout={(e) => {
-                const h = e.nativeEvent.layout.height;
-                if (h <= height + 0.5 || k <= MIN_FIT) return;
-                setFit({ key: fitKey, k: Math.max(MIN_FIT, k * Math.min(0.96, Math.sqrt(height / h))) });
+                reported.current = e.nativeEvent.layout.height;
+                shrink(reported.current, k);
             }}
         >
             {children(k === 1 ? {} : size)}
@@ -264,7 +274,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
     // Fixed box on the Feed: badge row + the note's lines, scaled with the
     // text, so writing, note and held all draw the same height.
     const fixedLines = reserveNoteLines ?? (reason ? maxNoteLines : undefined);
-    const [shownNote, setShownNote] = useState('');
+    const [shownNote, setShownNote] = useState(reason);
     const chipHeight = CHIP_HEIGHT * (lineHeight / TYPE_SCALE[NOTE_TOKEN].lineHeight);
     const boxHeight = fixedLines
         ? 12 - BADGE_ROW_PADDING + 2 * BADGE_ROW_PADDING + chipHeight + 4 + fixedLines * lineHeight + 12
