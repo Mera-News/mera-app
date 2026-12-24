@@ -28,6 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useCloudChatStore } from '@/lib/stores/cloud-chat-store';
+import { PROPOSAL_STATUS_LABEL } from './ProposalCard';
 import { deriveThreadItems } from './deriveThreadItems';
 import { useChatPhaseStore } from '@/lib/llm/chat-phase-store';
 import { decideTopicPlanTurn } from './topic-plan-turn';
@@ -645,13 +646,13 @@ export function useChatSessionView(props: ChatSessionViewProps) {
     for (const [id, status] of Object.entries(resolvedProposals)) {
       if (!(id in seen)) seen[id] = userTurns;
       if (seen[id] !== userTurns) continue;
-      const call = status === 'applied' ? 'applyProposal' : 'cancelProposal';
+      const call = status === 'cancelled' ? 'cancelProposal' : 'applyProposal';
       if (!turnCalls.has(call)) continue;
       seen[id] = -1;
       void AccessibilityInfo.announceForAccessibility(
-        status === 'applied'
-          ? t('articleFeedback.proposalApplied')
-          : t('floatingChat.cardCancelled'),
+        status === 'cancelled'
+          ? t('floatingChat.cardCancelled')
+          : t(PROPOSAL_STATUS_LABEL[status]),
       );
     }
   }, [resolvedProposals, messages, userTurns, t]);

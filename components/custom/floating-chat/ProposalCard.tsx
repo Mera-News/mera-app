@@ -18,9 +18,10 @@
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
-import { executeProposalActions } from '@/lib/chat-tools/proposal-handlers';
+import { executeProposalActions, proposalOutcome } from '@/lib/chat-tools/proposal-handlers';
 import { hapticSuccess } from '@/lib/haptics';
 import type { ProposalAction, StagedProposal } from '@/lib/llm/types';
+import type { ProposalStatus } from '@/lib/news-harness/core/types';
 import { proposalRequiresUserChoice } from '@/lib/news-harness/core/proposals';
 import {
   useFloatingChatIsGenerating,
@@ -41,6 +42,14 @@ import { chatCardStyles } from './card-style';
 import { appearIn } from '@/components/ui/appear/presets';
 
 
+
+/** What a settled card says. Only `applied` claims the changes. */
+export const PROPOSAL_STATUS_LABEL = {
+  applied: 'articleFeedback.proposalApplied',
+  cancelled: 'articleFeedback.proposalCancelled',
+  unchanged: 'conflict.dismissPreview',
+  partial: 'agentSteps.summaryFailed',
+} as const satisfies Record<ProposalStatus, string>;
 
 export interface ProposalCardProps {
   proposal: StagedProposal;
@@ -330,7 +339,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
   const storeProposal = useFloatingChatProposal();
   const resolvedProposals = useFloatingChatResolvedProposals();
   const isGenerating = useFloatingChatIsGenerating();
-  const [localResolved, setLocalResolved] = useState<'applied' | 'cancelled' | null>(null);
+  const [localResolved, setLocalResolved] = useState<ProposalStatus | null>(null);
   const [isApplying, setIsApplying] = useState(false);
   const [applyFailed, setApplyFailed] = useState(false);
   // Single-select: which alternative the user has picked (defaults to the first,
@@ -368,21 +377,21 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
       : proposal.actions;
     setIsApplying(true);
     setApplyFailed(false);
+    let outcome: ReturnType<typeof proposalOutcome>;
     try {
       // The ONLY caller allowed to apply user-confirmed-only actions: this
       // runs from the Confirm button's onPress, i.e. a real tap.
-      const { applied } = await executeProposalActions(toApply, { confirmedByUser: true });
-      // The executor reports a failed write, it never throws: nothing applied leaves the card open.
-      if (applied === 0) {
-        setApplyFailed(true);
-        return;
-      }
+      outcome = proposalOutcome(await executeProposalActions(toApply, { confirmedByUser: true }));
     } finally {
       setIsApplying(false);
     }
-    setLocalResolved('applied');
-    useFloatingChatStore.getState().resolveProposal('applied');
-    void hapticSuccess();
+    // The executor reports a failed write, it never throws. The card stays open, except after a partial
+    // one: a second tap would apply the first part again.
+    if (outcome === 'failed') setApplyFailed(true);
+    if (outcome === 'failed' || outcome === 'blocked') return;
+    setLocalResolved(outcome);
+    useFloatingChatStore.getState().resolveProposal(outcome);
+    if (outcome === 'applied') void hapticSuccess();
   };
 
   const handleCancel = () => {
@@ -590,14 +599,12 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
         <View style={styles.statusRow}>
           <MaterialIcons
             {...DECORATIVE_ICON_A11Y}
-            name={resolved === 'applied' ? 'check-circle' : 'cancel'}
+            name={resolved === 'applied' ? 'check-circle' : resolved === 'cancelled' ? 'cancel' : 'info-outline'}
             size={16}
             color={resolved === 'applied' ? colors.ink : colors.ink3}
           />
           <Text size="xs" style={styles.statusText}>
-            {resolved === 'applied'
-              ? t('articleFeedback.proposalApplied')
-              : t('articleFeedback.proposalCancelled')}
+            {t(PROPOSAL_STATUS_LABEL[resolved])}
           </Text>
         </View>
       )}
