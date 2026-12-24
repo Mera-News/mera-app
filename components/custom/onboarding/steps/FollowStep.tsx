@@ -40,6 +40,7 @@ import {
   type FollowSuggestion,
 } from '../flow/deps';
 import type { StepProps } from '../flow/step-props';
+import { useKeyboardHeight } from '../flow/use-keyboard-up';
 import BlankSentence from '../parts/BlankSentence';
 import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
 
@@ -74,7 +75,6 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const [typed, setTyped] = useState<string | null>(null);
   const [chosen, setChosen] = useState<Choice | null>(null);
   const [saving, setSaving] = useState(false);
-  const [focused, setFocused] = useState(false);
   // The sheet only: whether the pick made a new follow or found one already there.
   const [outcome, setOutcome] = useState<'followed' | 'already' | null>(null);
 
@@ -197,6 +197,8 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     })),
   ];
 
+  // The keyboard itself, not focus: Android's system Back closes it and leaves the field focused.
+  const keyboardUp = useKeyboardHeight() > 0;
   // One match is only the reader's own words: the keyboard's tick follows it, once Mera has answered.
   const single = matching && !loading && rows.length === 1;
   useEffect(() => {
@@ -239,8 +241,6 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
         }}
         fieldLabel={t('onboarding.v2.follow.field')}
         hint={t('onboarding.v2.follow.field')}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
         returnKeyType="done"
         autoFocus={autoFocus}
         onSubmitEditing={() => {
@@ -252,7 +252,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
       {stage === 'pick' && !text ? (
         <PickList rows={hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" />
       ) : null}
-      {matching && !(single && focused) ? (
+      {matching && !(single && keyboardUp) ? (
         <PickList
           line={rows.length > 1 ? t('onboarding.v2.follow.pickOne') : undefined}
           rows={rows}

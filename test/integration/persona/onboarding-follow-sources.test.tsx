@@ -59,6 +59,8 @@ let action: ContinueAction | null = null;
 const registry = createBackRegistry();
 const onDone = jest.fn();
 type FollowExtra = { counts?: typeof COUNTS; nth?: 1 | 2; hotTopics?: HotTopics; newsSettled?: boolean };
+const mockKeyboard = { height: 0 };
+jest.mock('@/components/custom/onboarding/flow/use-keyboard-up', () => ({ useKeyboardHeight: () => mockKeyboard.height }));
 const followTree = (extra: FollowExtra = {}) => (
     <ContinueContext.Provider value={{ set: (a) => void (action = a) }}>
         <OnboardingBackContext.Provider value={registry}>
@@ -91,6 +93,7 @@ beforeEach(() => {
     mockUnfollow.mockClear();
     mockState.completions = null;
     mockState.loading = false;
+    mockKeyboard.height = 0;
     onDone.mockClear();
 });
 
@@ -199,8 +202,8 @@ describe('follow ask page', () => {
     });
 
     it('one match is nothing to pick: no line, no row while typing, and the keyboard tick follows it', async () => {
+        mockKeyboard.height = 300;
         await openFollow();
-        await fireEvent(field(), 'focus');
         await fireEvent.changeText(field(), 'bad bunny');
         expect(screen.queryByTestId('onboarding-follow-pick')).toBeNull();
         expect(screen.queryByText('Pick the one you mean.')).toBeNull();
@@ -209,10 +212,10 @@ describe('follow ask page', () => {
     });
 
     it('a keyboard closed without the tick shows the one match, with no line, so it can still be tapped', async () => {
+        // Android's system Back closes the keyboard and leaves the field focused.
         await openFollow();
         await fireEvent(field(), 'focus');
         await fireEvent.changeText(field(), 'bad bunny');
-        await fireEvent(field(), 'blur');
         expect(screen.getByTestId('onboarding-follow-pick-own')).toBeTruthy();
         expect(screen.queryByText('Pick the one you mean.')).toBeNull();
         expect(mockFollow).not.toHaveBeenCalled();
