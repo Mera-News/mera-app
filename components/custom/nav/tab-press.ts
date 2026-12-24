@@ -78,18 +78,20 @@ export interface TabNavLike {
 }
 
 interface NavStateLike {
-  type?: string;
   key?: string;
+  routeNames?: readonly string[];
   routes?: readonly { key: string; name?: string; state?: NavStateLike }[];
 }
 
-/** The nearest TAB navigator above this screen, or null. A screen inside a
- *  tab's Stack (navx) does not see the tab's `tabPress` on its own
- *  navigation object; only the tab navigator emits it. */
-export function findTabAncestor(navigation: TabNavLike): TabNavLike | null {
+/** The nearest navigator above this screen that has the tab `tabName`: the tab
+ *  navigator. A screen inside a tab's Stack (navx) does not see the tab's
+ *  `tabPress` on its own navigation object; only the tab navigator emits it.
+ *  Never match on `state.type`: expo-router's seeded state has none until a
+ *  router action has run, so the first tab mounted would find nothing. */
+export function findTabAncestor(navigation: TabNavLike, tabName: string): TabNavLike | null {
   let n: TabNavLike | undefined = navigation;
   while (n) {
-    if (n.getState?.()?.type === 'tab') return n;
+    if (n.getState?.()?.routeNames?.includes(tabName)) return n;
     n = n.getParent?.();
   }
   return null;

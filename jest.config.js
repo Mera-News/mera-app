@@ -17,7 +17,7 @@ const CLIENT_LIB = ['^@/lib/(.*)$', [path.join(CLIENT_ROOT, 'lib/$1'), '<rootDir
 const ALLOW =
   'mera-news-client|((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|@unimodules/.*|unimodules|sentry-expo|@sentry/.*|native-base|react-native-svg|better-auth|@better-auth|@apollo|graphql|nanostores|rou3|jose|@noble|@gluestack-ui/.*|@legendapp/.*';
 const MSW_ALLOW =
-  'msw|@mswjs|@bundled-es-modules|@open-draft|until-async|rettime|outvariant|strict-event-emitter|headers-polyfill|graphql';
+  'standard-navigation|msw|@mswjs|@bundled-es-modules|@open-draft|until-async|rettime|outvariant|strict-event-emitter|headers-polyfill|graphql';
 
 // `@legendapp/motion` is in the allowlist for the same reason, one layer further
 // out: `components/ui/tooltip` imports it, and ArticleMetaRow imports the

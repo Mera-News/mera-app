@@ -215,7 +215,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   }, [tab, activeId]);
   useEffect(() => {
     const own = navigation as unknown as TabNavLike;
-    const tabs = findTabAncestor(own);
+    const tabs = findTabAncestor(own, tab);
     if (!tabs) return undefined;
     return tabs.addListener('tabPress', (event) => {
       const { activeId: active, reveal: show, motionAllowed: moving } = retap.current;
