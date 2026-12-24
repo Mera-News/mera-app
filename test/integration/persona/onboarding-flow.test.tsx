@@ -47,7 +47,7 @@ type StubProps = {
     onDone: () => void;
     nth?: number;
     newsSettled?: boolean;
-    hotTopics?: { rows: string[] | null };
+    hotTopics?: { rows: unknown[] | null };
 };
 function mockAsk(needs: (c: StubProps['counts']) => boolean) {
     return {

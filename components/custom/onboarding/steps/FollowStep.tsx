@@ -198,12 +198,12 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   // The empty blank: today's hottest stories, minus what the reader already follows.
   const followed = new Set(stored.map((s) => norm(s.label)));
   const hotRows: PickRowItem[] = (hotTopics?.rows ?? [])
-    .filter((label) => !followed.has(norm(label)))
-    .map((label, i) => ({
+    .filter((r) => !followed.has(norm(r.label)))
+    .map((r, i) => ({
       key: `hot-${i}`,
-      label,
+      label: r.label,
       fromMera: !!hotTopics?.fromMera,
-      onPress: () => pick({ label, search: label }),
+      onPress: () => pick({ label: r.label, search: r.search }),
       testID: `onboarding-follow-hot-${i}`,
     }));
 

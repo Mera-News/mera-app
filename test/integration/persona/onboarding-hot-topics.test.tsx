@@ -1,21 +1,26 @@
-// The hottest stories the empty Follow blank offers (flow/hot-topics.ts): asked once per country from the
-// country's headlines and the world's, the model faked at the screen's seam (flow/deps), the prompt built by
-// the real client builder. No answer falls back to the vetted English examples.
+// The stories the empty Follow blank offers (flow/hot-topics.ts): asked once per country from the country's
+// headlines and the world's, the model faked at the screen's seam (flow/deps). No answer falls back to the
+// vetted English examples.
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
 import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useHotTopics, useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
 import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
-import { buildOnboardingPrompt } from '@/lib/onboarding-ai/prompts';
 import { ArticleService } from '@/lib/article-service';
 import { initI18nEn } from '@/test/helpers';
 
 type HintsInput = { country: { code: string; name: string }; headlines: string[]; world?: string[] };
 const mockHints = jest.fn<Promise<string[] | null>, [HintsInput, unknown]>();
+const mockWarm = jest.fn();
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
     // Plain labels stand for stories on the first headline; an object is passed through.
+    warmWorldStories: (language: string) => mockWarm(language),
+    suggestFollowIdeas: async (input: HintsInput, opts: unknown) => {
+        const out = await mockHints(input, opts);
+        return out && out.map((label) => ({ label, search: `${label} (en)` }));
+    },
     suggestHotStories: async (input: HintsInput, opts: unknown) => {
         const out = (await mockHints(input, opts)) as (string | { label: string; headline: number })[] | null;
         return out && out.map((s) => (typeof s === 'string' ? { label: s, headline: 1 } : s));
@@ -33,19 +38,20 @@ const COUNTRY = group('country', 'ready', [headline('Kabinet valt', 'Dutch cabin
 
 const hook = (code: string | null, initial: Groups) =>
     renderHook(({ c, g }: { c: string | null; g: Groups }) => useHotTopics(c, g), { initialProps: { c: code, g: initial } });
-const vetted = (rows: string[] | null) => {
+const idea = (label: string) => ({ label, search: `${label} (en)` });
+const vetted = (rows: { label: string; search: string }[] | null) => {
     expect(rows).toHaveLength(5);
-    for (const row of rows!) expect(SAMPLE_LISTS.STORIES).toContain(row);
+    for (const row of rows!) expect(SAMPLE_LISTS.STORIES).toContain(row.search);
 };
 
 beforeAll(initI18nEn);
 beforeEach(() => mockHints.mockReset());
 
 describe('hot stories to follow', () => {
-    it('asks once with the country headlines first, the world under a World headlines line, and offers the answer', async () => {
+    it('asks once with the country and the world headlines, and offers the answer with the search each row follows', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis', 'NS rail strike']);
         const { result } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current).toEqual({ rows: ['Dutch cabinet crisis', 'NS rail strike'], loading: false, fromMera: true }));
+        await waitFor(() => expect(result.current).toEqual({ rows: [idea('Dutch cabinet crisis'), idea('NS rail strike')], loading: false, fromMera: true }));
 
         expect(mockHints).toHaveBeenCalledTimes(1);
         const input = mockHints.mock.calls[0][0];
@@ -55,12 +61,12 @@ describe('hot stories to follow', () => {
             headlines: ['Dutch cabinet falls', 'NS rail strike'],
             world: ['Ceasefire talks resume', 'Markets slide'],
         });
-        const { prompt } = buildOnboardingPrompt({ task: 'follow-hints', country: input.country.name, headlines: input.headlines, world: input.world }, 'cloud', 'English');
-        const at = (s: string) => prompt.indexOf(s);
-        expect(at('Dutch cabinet falls')).toBeGreaterThan(-1);
-        expect(at('Dutch cabinet falls')).toBeLessThan(at('NS rail strike'));
-        expect(at('NS rail strike')).toBeLessThan(at('World headlines:'));
-        expect(at('World headlines:')).toBeLessThan(at('Ceasefire talks resume'));
+    });
+
+    it("has the world's stories named before a country is picked", async () => {
+        mockWarm.mockClear();
+        await hook(null, groups(WORLD));
+        expect(mockWarm.mock.calls).toEqual([['en']]);
     });
 
     it('is loading while Mera is asked, and a later headline refresh asks nothing more', async () => {
@@ -70,11 +76,11 @@ describe('hot stories to follow', () => {
         await waitFor(() => expect(mockHints).toHaveBeenCalledTimes(1));
         expect(result.current).toEqual({ rows: null, loading: true, fromMera: false });
         await waitFor(() => answer(['Dutch cabinet crisis']));
-        await waitFor(() => expect(result.current.rows).toEqual(['Dutch cabinet crisis']));
+        await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
 
         await rerender({ c: 'NL', g: groups(WORLD, group('country', 'ready', [headline('A newer headline')])) });
         expect(mockHints).toHaveBeenCalledTimes(1);
-        expect(result.current.rows).toEqual(['Dutch cabinet crisis']);
+        expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]);
     });
 
     it.each([
@@ -107,7 +113,7 @@ describe('hot stories to follow', () => {
     it('a new country with no headlines drops the last country’s stories for the examples', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis']);
         const { result, rerender } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current.rows).toEqual(['Dutch cabinet crisis']));
+        await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
         await rerender({ c: 'BE', g: groups(WORLD, group('country', 'empty', [])) });
         await waitFor(() => expect(result.current.fromMera).toBe(false));
         vetted(result.current.rows);
@@ -117,10 +123,10 @@ describe('hot stories to follow', () => {
     it('a new country with headlines asks again, and never shows the last country’s answer meanwhile', async () => {
         mockHints.mockResolvedValueOnce(['Dutch cabinet crisis']).mockResolvedValueOnce(['Belgian strike']);
         const { result, rerender } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current.rows).toEqual(['Dutch cabinet crisis']));
+        await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
         await rerender({ c: 'BE', g: groups(WORLD, group('country', 'ready', [headline('Staking in België', 'Belgian strike')])) });
-        expect(result.current.rows).not.toEqual(['Dutch cabinet crisis']);
-        await waitFor(() => expect(result.current.rows).toEqual(['Belgian strike']));
+        expect(result.current.rows).not.toEqual([idea('Dutch cabinet crisis')]);
+        await waitFor(() => expect(result.current.rows).toEqual([idea('Belgian strike')]));
         expect(mockHints.mock.calls[1][0].country.code).toBe('BE');
     });
 

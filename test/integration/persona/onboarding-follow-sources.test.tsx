@@ -75,7 +75,8 @@ const followTree = (extra: FollowExtra = {}) => (
     </ContinueContext.Provider>
 );
 const openFollow = (extra: FollowExtra = {}) => render(followTree(extra));
-const HOT: HotTopics = { rows: ['Dutch cabinet crisis', 'NS rail strike', 'Ajax title race'], loading: false, fromMera: true };
+const same = (...labels: string[]) => labels.map((label) => ({ label, search: label }));
+const HOT: HotTopics = { rows: [...same('Dutch cabinet crisis'), { label: 'NS-staking', search: 'NS rail strike' }, ...same('Ajax title race')], loading: false, fromMera: true };
 const hotLabels = () => screen.queryAllByTestId(/^onboarding-follow-hot-\d+$/).map((n) => n.props.accessibilityLabel);
 const pickLabels = () => screen.getAllByTestId(/^onboarding-follow-pick-(own|\d+)$/).map((n) => [n.props.testID, n.props.accessibilityLabel]);
 const field = () => screen.getByTestId('onboarding-follow-field-input');
@@ -96,7 +97,7 @@ beforeEach(() => {
 describe('follow ask page', () => {
     it('with the blank empty today\'s hot stories sit under it as rows and there is no Continue; typing replaces them', async () => {
         await openFollow({ hotTopics: HOT });
-        expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'NS rail strike, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
+        expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'NS-staking, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
         expect(screen.queryByTestId('chat-sample')).toBeNull();
         // Not a greyed Continue: none at all.
         expect(action).toBeNull();
@@ -105,7 +106,7 @@ describe('follow ask page', () => {
     });
 
     it('the vetted examples are not read out as Mera\'s suggestions', async () => {
-        await openFollow({ hotTopics: { rows: ['Taylor Swift', 'Arsenal Season'], loading: false, fromMera: false } });
+        await openFollow({ hotTopics: { rows: same('Taylor Swift', 'Arsenal Season'), loading: false, fromMera: false } });
         expect(hotLabels()).toEqual(['Taylor Swift', 'Arsenal Season']);
     });
 
@@ -120,9 +121,10 @@ describe('follow ask page', () => {
     it('a hot row tap fills the blank and follows that story', async () => {
         await openFollow({ hotTopics: HOT });
         await fireEvent.press(screen.getByTestId('onboarding-follow-hot-1'));
-        expect(field().props.value).toBe('NS rail strike');
+        expect(field().props.value).toBe('NS-staking');
         expect(screen.queryByTestId('onboarding-follow-hot')).toBeNull();
-        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'NS rail strike', searchText: 'NS rail strike' }));
+        // Followed by its English name, the one Mera's news was searched with.
+        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'NS-staking', searchText: 'NS rail strike' }));
         await waitFor(() => expect(action).toMatchObject({ enabled: true }));
         await pressContinue();
         expect(onDone).toHaveBeenCalled();
@@ -131,7 +133,7 @@ describe('follow ask page', () => {
     it('the second follow page offers no hot story the reader already follows (case and spacing ignored)', async () => {
         await followOnboardingStory({ label: 'NS rail strike', searchText: 'NS rail strike' });
         mockFollow.mockClear();
-        await openFollow({ counts: { ...COUNTS, follows: 1 }, nth: 2, hotTopics: { rows: ['Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'], loading: false, fromMera: true } });
+        await openFollow({ counts: { ...COUNTS, follows: 1 }, nth: 2, hotTopics: { rows: same('Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'), loading: false, fromMera: true } });
         expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
         // The second follow's title asks for one more (owner).
         expect(screen.getByText(/^Let's add one more\. I want to follow/, { includeHiddenElements: true })).toBeTruthy();

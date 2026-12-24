@@ -1,5 +1,5 @@
-// The hottest stories to follow (owner): asked once per country, as soon as the country's headlines are in,
-// from those headlines and the world's, so the Follow page's rows are today's news. Mounted in the flow so the
+// The stories to follow (owner): asked once per country, as soon as the country's headlines are in. The
+// client mixes big stories the world follows, checked against Mera's news, with today's from those headlines. Mounted in the flow so the
 // answer survives page changes. With no answer (no country, offline, no model, a refusal) the rows are the vetted
 // English examples, translated; an untranslatable set shows no rows. Rows once shown stay for that country and
 // language, so a late answer never swaps them under the reader (an offline start keeps the examples).
@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { sampleStories } from '@/components/custom/floating-chat/chat-samples';
 import { HOT_HEADLINES, hotHeadlines, trendingStories } from '@/lib/onboarding-data/hot-topics';
+import { MAX_TODAY_HEADLINES } from '@/lib/onboarding-ai/prompts';
 import { useHeadlineGroup } from '@/lib/onboarding-data/news-fetch';
 import { trendingThisYear, type TrendingYearStory } from '@/lib/onboarding-data/trending-year';
 import { pageGroup, type HeadlinePage } from '@/lib/onboarding-data/news-groups';
@@ -15,11 +16,19 @@ import { useIsConnected } from '@/lib/stores/network-store';
 import { translateText } from '@/lib/translation-service';
 
 import { countryEnglish } from './country-name';
-import { suggestHotStories, useOnboardingSuggest, type OnboardingCountry, type OnboardingNews } from './deps';
+import {
+    suggestFollowIdeas,
+    suggestHotStories,
+    useOnboardingSuggest,
+    warmWorldStories,
+    type FollowIdea,
+    type OnboardingCountry,
+    type OnboardingNews,
+} from './deps';
 
 export interface HotTopics {
     /** null while waiting (the headlines, Mera, a translation); then the stories to offer, maybe empty. */
-    rows: string[] | null;
+    rows: FollowIdea[] | null;
     loading: boolean;
     /** The rows are Mera's answer; the vetted examples are not (screen readers hear "Suggested by Mera"). */
     fromMera: boolean;
@@ -27,17 +36,22 @@ export interface HotTopics {
 
 type HotInput = { country: OnboardingCountry; headlines: string[]; world: string[] };
 /** Rows once on screen, per country and language. */
-type Shown = { key: string; rows: string[]; fromMera: boolean };
+type Shown = { key: string; rows: FollowIdea[]; fromMera: boolean };
 
-async function vettedStories(seed: number, lang: string): Promise<string[]> {
+async function vettedStories(seed: number, lang: string): Promise<FollowIdea[]> {
     const lines = sampleStories(seed);
-    if (lang === 'en') return lines;
+    if (lang === 'en') return lines.map((line) => ({ label: line, search: line }));
     const out = await Promise.all(lines.map((l) => translateText(l, lang, { priority: 50 }).catch(() => null)));
-    return out.every((l): l is string => !!l) ? out : [];
+    return out.every((l): l is string => !!l) ? out.map((label, i) => ({ label, search: lines[i] })) : [];
 }
 
-export function useHotTopics(countryCode: string | null, groups: OnboardingNews['groups']): HotTopics {
+/** `enabled` false names nothing ahead (the sheet that already has its rows). */
+export function useHotTopics(countryCode: string | null, groups: OnboardingNews['groups'], enabled = true): HotTopics {
     const lang = useAppLanguage();
+    // The world's stories need no country, so they are named and checked while the reader is still picking one.
+    useEffect(() => {
+        if (enabled) warmWorldStories(lang);
+    }, [enabled, lang]);
     // One example set per mount, so a second fallback never draws different rows.
     const [seed] = useState(() => Date.now() % 100000);
     // Rows on screen stay for their country and language: never swapped under the reader's finger.
@@ -48,7 +62,7 @@ export function useHotTopics(countryCode: string | null, groups: OnboardingNews[
     // Latched per country: a later headline refresh must not abort or repeat the call.
     const [input, setInput] = useState<HotInput | null>(null);
     const current = input !== null && input.country.code === countryCode;
-    const headlines = useMemo(() => (countryCode ? hotHeadlines(groups, 'country') : []), [countryCode, groups]);
+    const headlines = useMemo(() => (countryCode ? hotHeadlines(groups, 'country', MAX_TODAY_HEADLINES) : []), [countryCode, groups]);
     const settled = !!mine;
     useEffect(() => {
         if (!countryCode || settled || current || headlines.length === 0) return;
@@ -60,11 +74,11 @@ export function useHotTopics(countryCode: string | null, groups: OnboardingNews[
     }, [countryCode, settled, current, headlines, groups]);
 
     // Another country's input asks nothing, and its answer is never read as this country's.
-    const hot = useOnboardingSuggest(suggestHotStories, current ? input : null, { debounceMs: 0 });
+    const hot = useOnboardingSuggest(suggestFollowIdeas, current ? input : null, { debounceMs: 0 });
     const countryStatus = countryCode ? pageGroup(groups, 'country')?.status : undefined;
     // No country (skipped), or one with no headlines to ask from: straight to the examples.
     const noHeadlines = !countryCode || (!current && !!countryStatus && countryStatus !== 'loading' && headlines.length === 0);
-    const answer = useMemo(() => (current && hot.data?.length ? { rows: hot.data.map((s) => s.label) } : null), [current, hot.data]);
+    const answer = useMemo(() => (current && hot.data?.length ? { rows: hot.data } : null), [current, hot.data]);
     // The first render after the latch has neither data nor a skip yet: still asking.
     const unanswered = current && (hot.skipped || hot.data?.length === 0);
     const wantExamples = !mine && !answer && (noHeadlines || unanswered);
@@ -88,7 +102,7 @@ export function useHotTopics(countryCode: string | null, groups: OnboardingNews[
 }
 
 // shortcut: per process, so the app's rows stay until a restart; upgrade if trending must refresh within a day.
-const appHot = new Map<string, { rows: string[]; fromMera: true }>();
+const appHot = new Map<string, { rows: FollowIdea[]; fromMera: true }>();
 
 function headlineGroupOf(kind: 'world' | 'country', page: HeadlinePage): OnboardingNews['groups'][number] {
     const cards = page.articles.map((article) => ({
@@ -101,15 +115,15 @@ function headlineGroupOf(kind: 'world' | 'country', page: HeadlinePage): Onboard
 }
 
 /**
- * The same hottest stories outside onboarding (the Follow a story sheet): the world's
+ * The same stories outside onboarding (the Follow a story sheet): the world's
  * and the country's headlines fetched here, then the same ask. Mera's answer is kept per country and
  * language for the process, so each open does not spend a model call.
  */
 export function useAppHotTopics(countryCode: string | null): HotTopics {
     const lang = useAppLanguage();
     const cached = appHot.get(`${countryCode ?? ''}|${lang}`);
-    const world = useHeadlineGroup(null, !cached);
-    const country = useHeadlineGroup(countryCode, !cached && !!countryCode);
+    const world = useHeadlineGroup(null, !cached, HOT_HEADLINES);
+    const country = useHeadlineGroup(countryCode, !cached && !!countryCode, MAX_TODAY_HEADLINES);
     // The hook returns a fresh object each render; its status and articles are what change.
     const { status: ws, articles: wa, publisherCounts: wp } = world;
     const { status: cs, articles: ca, publisherCounts: cp } = country;
@@ -120,7 +134,7 @@ export function useAppHotTopics(countryCode: string | null): HotTopics {
         ],
         [ws, wa, wp, cs, ca, cp, countryCode],
     );
-    const hot = useHotTopics(countryCode, groups);
+    const hot = useHotTopics(countryCode, groups, !cached);
     useEffect(() => {
         if (hot.fromMera && hot.rows?.length) appHot.set(`${countryCode ?? ''}|${lang}`, { rows: hot.rows, fromMera: true });
     }, [hot.fromMera, hot.rows, countryCode, lang]);

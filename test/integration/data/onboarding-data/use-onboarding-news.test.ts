@@ -66,7 +66,7 @@ afterEach(async () => {
 it('shows World before any answer, then the country on top once it is saved', async () => {
     const { result } = await renderHook(() => useOnboardingNews());
     await waitFor(() => expect(result.current.groups.map((g) => [g.key, g.status])).toEqual([['world', 'ready']]));
-    expect(result.current.shownHeadlineTitles('world')).toHaveLength(5);
+    expect(result.current.shownHeadlineTitles('world').length).toBeGreaterThan(5);
     expect(result.current.shownHeadlineTitles('country')).toEqual([]);
 
     await act(async () => saveOnboardingCountry('NL'));

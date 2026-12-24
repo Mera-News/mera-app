@@ -56,7 +56,8 @@ let mockGroups: NewsGroup[] = [];
 const mockSetKeep = jest.fn(async (_id: string, _keepFor: string) => true);
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
-    suggestHotStories: async (input: Hints) => (await mockHints(input))?.map((label) => ({ label, headline: 1 })) ?? null,
+    warmWorldStories: () => undefined,
+    suggestFollowIdeas: async (input: Hints) => (await mockHints(input))?.map((label) => ({ label, search: label })) ?? null,
     completeFollow: (input: { typed: string }) => mockComplete(input),
     followOnboardingStory: (s: { label: string; searchText: string }) => mockFollow(s),
     unfollowOnboardingStory: (search: string) => mockUnfollow(search),
@@ -453,7 +454,7 @@ describe('Keep articles for', () => {
                     <FollowStep
                         counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 } as never}
                         onDone={() => undefined}
-                        hotTopics={{ rows: ['ECB rate decision'], loading: false, fromMera: true } as never}
+                        hotTopics={{ rows: [{ label: 'ECB rate decision', search: 'ECB rate decision' }], loading: false, fromMera: true } as never}
                     />
                 </ContinueContext.Provider>
             </GestureHandlerRootView>,
