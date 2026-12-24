@@ -390,8 +390,9 @@ if (SENTRY_ENABLED) {
         if (id) event.user = { id };
         else delete event.user;
       }
-      // A browser fault: crumbs and languages would say more about the page than its counts do.
+      // A browser fault is counts and durations only: no reader, no crumbs, no languages.
       if (event.message && event.message in FAULT_CAPS) {
+        delete event.user;
         delete event.breadcrumbs;
         delete event.tags?.app_language;
         delete event.contexts?.mera_app_state;

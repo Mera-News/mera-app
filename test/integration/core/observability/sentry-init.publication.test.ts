@@ -105,15 +105,20 @@ describe('publication page scrub', () => {
 });
 
 describe('a browser fault', () => {
+  it('any other event keeps the user id', () => {
+    expect(config.beforeSend({ message: 'Auth circuit breaker tripped', user: { id: 'u1' } } as never)).toMatchObject({ user: { id: 'u1' } });
+  });
+
   // Every key the browser's reports use: the scrub hides a key by its name, and a hidden count is a useless event.
   const extra = {
     stage: 'cloud', engine: 'cloud', phone: 'ready', cause: 'limit', ms: 1, batches: 1, refines: 1, shown: 1, drafts: 1,
     cloudNodes: 1, cloudFails: 1, emptyPercent: 25, crashes: 1,
   };
 
-  it.each(Object.keys(FAULT_CAPS))('"%s" leaves with its counts only: no crumbs, no language', (message) => {
+  it.each(Object.keys(FAULT_CAPS))('"%s" leaves with its counts only: no crumbs, no language, no user', (message) => {
     const out = config.beforeSend({
       message,
+      user: { id: 'u1' },
       extra: { ...extra },
       breadcrumbs: [{ message: 'Page batch failed', data: { source: 'nl', target: 'en' } }],
       tags: { app_language: 'en', release_channel: 'production' },
