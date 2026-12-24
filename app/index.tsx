@@ -83,7 +83,7 @@ export default function Index() {
   return (
     <Box className="flex-1 justify-center items-center bg-page">
       {/* Working (cone and scrolling cards) while the app starts. */}
-      <LaunchLogo size={96} working />
+      <LaunchLogo working />
     </Box>
   );
 }

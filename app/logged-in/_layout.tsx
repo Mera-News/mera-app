@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { View } from 'react-native';
 import { useColors } from '@/lib/theme/tokens';
 import { useRestoreInProgress } from '@/lib/navigation/use-restore-state';
+import { isSplashHeld } from '@/lib/splash-hold';
 
 import FeedbackWidgetModal from '@/components/custom/FeedbackWidgetModal';
 import FeedbackRequestAutoShowHost from '@/components/custom/feedback-request/FeedbackRequestAutoShowHost';
@@ -44,17 +45,18 @@ export default function LoggedInLayout() {
         />
         <Stack.Screen
           name="welcome-back"
-          options={{
+          options={() => ({
             headerShown: false,
-            animation: push
-          }}
+            animation: isSplashHeld() ? 'none' : push
+          })}
         />
         <Stack.Screen
           name="app_container"
-          options={{
+          // Into the app is a short fade, from the native splash or from the launch logo.
+          options={() => ({
             headerShown: false,
-            animation: push
-          }}
+            animation: isSplashHeld() ? 'none' : fade
+          })}
         />
         <Stack.Screen
           name="suggestion-detail"

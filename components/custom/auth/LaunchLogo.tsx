@@ -6,6 +6,9 @@ import MeraLogo from '@/components/custom/MeraLogo';
 import { EASE, MOTION } from '@/lib/motion';
 import { useMotionAllowed } from '@/lib/motion-gate';
 
+/** The native splash's mark (app.json, imageWidth 200) is 120 pt tall; MeraLogo draws that height at 124. */
+const SIZE = 124;
+
 /** The first launch logo in this JS context waits one frame before it starts
  *  working, so the native splash → JS handoff lands on the plain mark. */
 let handoffFrameDone = false;
@@ -17,7 +20,7 @@ let handoffFrameDone = false;
  * of one size in one box, so nothing moves or resizes. Reduce Motion and Lite
  * mode: MeraLogo holds both still; the switch is then instant.
  */
-export default function LaunchLogo({ size, working }: { size: number; working: boolean }) {
+export default function LaunchLogo({ working }: { working: boolean }) {
     const reduceMotion = useReducedMotion();
     const motion = useMotionAllowed();
     const [armed, setArmed] = useState(handoffFrameDone);
@@ -55,13 +58,13 @@ export default function LaunchLogo({ size, working }: { size: number; working: b
     const calmStyle = useAnimatedStyle(() => ({ opacity: 1 - w.value }));
     const workStyle = useAnimatedStyle(() => ({ opacity: w.value }));
     return (
-        <View style={{ width: size, height: size }}>
+        <View style={{ width: SIZE, height: SIZE }}>
             <Animated.View style={[StyleSheet.absoluteFill, calmStyle]}>
-                <MeraLogo size={size} animated />
+                <MeraLogo size={SIZE} animated />
             </Animated.View>
             {workMounted ? (
                 <Animated.View style={[StyleSheet.absoluteFill, workStyle]}>
-                    <MeraLogo size={size} animated scrollCards />
+                    <MeraLogo size={SIZE} animated scrollCards />
                 </Animated.View>
             ) : null}
         </View>

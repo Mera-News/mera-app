@@ -5,6 +5,7 @@ import { OverlayProvider } from '@gluestack-ui/core/overlay/creator';
 import { ToastProvider } from '@gluestack-ui/core/toast/creator';
 import { useColorScheme } from 'nativewind';
 
+import { useThemeStore } from '@/lib/theme/theme-store';
 import { useThemeMode } from '@/lib/theme/tokens';
 
 /**
@@ -21,15 +22,19 @@ export function GluestackUIProvider({
   style?: ViewProps['style'];
 }) {
   const mode = useThemeMode();
+  const hydrated = useThemeStore((st) => st.hydrated);
   const { setColorScheme } = useColorScheme();
 
   useEffect(() => {
+    // The native splash follows the native windows' scheme: setting the default before the stored
+    // choice is read would flash it dark on a light launch.
+    if (!hydrated) return;
     // Keeps NativeWind's `dark:` variant in step with the store (none are used
     // today); its value never decides the colours below.
     setColorScheme(mode);
-    // setColorScheme is stable (useColorScheme hook); re-run only when mode changes.
+    // setColorScheme is stable (useColorScheme hook); re-run only when the theme does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode]);
+  }, [mode, hydrated]);
 
   return (
     <View

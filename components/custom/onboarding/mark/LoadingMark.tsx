@@ -9,7 +9,7 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 export default function LoadingMark() {
     return (
         <View {...DECORATIVE_ICON_A11Y} pointerEvents="none" style={styles.fill} testID="onboarding-loading-mark">
-            <LaunchLogo size={96} working />
+            <LaunchLogo working />
         </View>
     );
 }

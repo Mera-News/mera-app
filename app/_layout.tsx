@@ -32,7 +32,6 @@ import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { DialogHost } from '@/components/ui/confirm-dialog';
 import { COLORS, useThemeMode } from '@/lib/theme/tokens';
 import { hydrateTheme } from '@/lib/theme/theme-store';
-import LaunchLogoHandoff from '@/components/custom/auth/LaunchLogoHandoff';
 import { TextScaleProvider } from '@/lib/typography/TextScaleProvider';
 import { ReduceMotion, ReducedMotionConfig } from 'react-native-reanimated';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
@@ -51,7 +50,7 @@ import { Directory, Paths } from 'expo-file-system';
 import { useModelLifecycle } from '@/lib/hooks/useModelLifecycle';
 import { useAppStateStore, useIsNavigationReady } from '@/lib/stores/app-state-store';
 import { setCurrentPathname } from '@/lib/nav-state';
-import { holdSplash, SplashReleaser } from '@/lib/splash-hold';
+import { holdSplash, isSplashHeld, SplashReleaser } from '@/lib/splash-hold';
 import RestoreCover from '@/components/custom/launch/RestoreCover';
 import { getNavigationTheme } from '@/lib/navigation/navigation-theme';
 import { initNetworkListener } from '@/lib/stores/network-store';
@@ -129,10 +128,10 @@ function AppRoot() {
               />
               <Stack.Screen
                 name="login"
-                options={{
+                options={() => ({
                   headerShown: false,
-                  animation: 'slide_from_left'
-                }}
+                  animation: isSplashHeld() ? 'none' : 'slide_from_left'
+                })}
               />
               <Stack.Screen
                 name="logged-in"
@@ -169,8 +168,6 @@ function AppRoot() {
             {/* F1: releases the held splash on the first route past the
                 startup gates (lib/splash-hold.ts). Renders nothing. */}
             <SplashReleaser />
-            {/* Into the Feed: the launch logo flies into the Mera button. */}
-            <LaunchLogoHandoff />
             {/* Android only: the launch look over an update reload's rebuild of the reader's spot. Last, so it covers the stack. */}
             <RestoreCover />
             </View>

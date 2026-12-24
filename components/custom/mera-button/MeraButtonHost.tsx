@@ -17,8 +17,8 @@
 //
 // WHERE IT SITS: above the tab bar on a tab (each tab layout measures and
 // publishes the bar's top, `useReportTabBarClearance`; the bar is not in the
-// root's safe area), above the home indicator elsewhere. A frame change
-// springs to the new spot instead of remounting.
+// root's safe area), above the home indicator elsewhere. A new frame places it
+// there at once (the bar is measured a moment after launch); only a new corner springs.
 //
 // STATES (FinalMeraChat #10-11), both memory-only: the logo grows while the
 // chat session is busy with the chat closed, and an orange ring shows while
@@ -39,6 +39,7 @@ import {
 import { hapticLight, hapticMedium } from '@/lib/haptics';
 import { SPRING } from '@/lib/motion';
 import { useTabBarTop } from '@/lib/navigation/tab-bar';
+import { isSplashHeld } from '@/lib/splash-hold';
 import { useSegments } from 'expo-router';
 import {
   useFloatingChatAnswerUnread,
@@ -129,15 +130,18 @@ const Placed: React.FC<PlacedProps> = ({ surface, page, frame, context, rideKeyb
     setMeraCorner(next);
   }, []);
 
-  // Moved from outside a drag (hydrate, an accessibility action, a new frame).
+  // Moved from outside a drag (hydrate, an accessibility action), or a new frame.
+  const placedCorner = useRef(corner);
   useEffect(() => {
+    const spring = placedCorner.current !== corner && !reduceMotion;
+    placedCorner.current = corner;
     if (dropped.current === corner) {
       dropped.current = null;
       return;
     }
     const p = cornerPoint(corner, frame);
-    x.value = reduceMotion ? p.x : withSpring(p.x, SNAP_SPRING);
-    y.value = reduceMotion ? p.y : withSpring(p.y, SNAP_SPRING);
+    x.value = spring ? withSpring(p.x, SNAP_SPRING) : p.x;
+    y.value = spring ? withSpring(p.y, SNAP_SPRING) : p.y;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [corner, frame.width, frame.height, frame.top, frame.bottom, reduceMotion]);
 
@@ -266,17 +270,21 @@ const MeraButtonHost: React.FC = () => {
   const page: MeraPageKey = (onTab ? pageKeyFor(surface) : route === 'story' ? 'stories' : null) ?? 'settings';
 
   return (
-    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, chatOpen && styles.underChat]}>
-      {chatOpen && tapOver ? null : (
+    <View
+      pointerEvents="box-none"
+      style={[StyleSheet.absoluteFill, chatOpen && styles.underChat]}
+      onLayout={(e) => {
+        const { width, height } = e.nativeEvent.layout;
+        setSize((prev) => (prev?.width === width && prev?.height === height ? prev : { width, height }));
+      }}
+    >
+      {(chatOpen && tapOver) || (!visible && isSplashHeld()) ? null : (
         <Appear
           show={visible}
-          animateOnMount={false}
+          // At rest after the chat, and on launch: the splash fades off a button already in its corner.
+          animateOnMount={!tapOver && !isSplashHeld()}
           {...OVERLAY_PROPS}
           style={[StyleSheet.absoluteFill, styles.physical]}
-          onLayout={(e) => {
-            const { width, height } = e.nativeEvent.layout;
-            setSize((prev) => (prev?.width === width && prev?.height === height ? prev : { width, height }));
-          }}
         >
           {frame && (
             <Placed

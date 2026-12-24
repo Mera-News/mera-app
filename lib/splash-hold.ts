@@ -55,6 +55,15 @@ let held = false;
 let released = false;
 let capTimer: ReturnType<typeof setTimeout> | null = null;
 
+/** The splash's short fade into the app (iOS; Android's own exit already fades). */
+const SPLASH_FADE_MS = 120;
+
+/** The native splash is still up. A screen entering under it takes no animation of its own: the
+ *  splash's fade is the one the reader sees, and iOS takes one picture of the screen for it. */
+export function isSplashHeld(): boolean {
+  return held && !released;
+}
+
 function hideNow(): void {
   try {
     SplashScreen.hide();
@@ -67,6 +76,11 @@ function hideNow(): void {
 export function holdSplash(): void {
   if (!holdsSplash() || held) return;
   held = true;
+  try {
+    SplashScreen.setOptions({ fade: true, duration: SPLASH_FADE_MS });
+  } catch {
+    // No native module: the splash is cut, not faded.
+  }
   void SplashScreen.preventAutoHideAsync().catch(() => {
     // Already hidden or no native module: nothing is being held.
   });

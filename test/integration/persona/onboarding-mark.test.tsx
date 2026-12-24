@@ -27,9 +27,9 @@ jest.mock('@/lib/onboarding-data/background', () => ({
 jest.mock('@/components/custom/auth/useLoggedInGate', () => ({ useLoggedInGate: () => ({ wipeFailed: false, handleRetry: jest.fn() }) }));
 jest.mock('@/components/custom/auth/LaunchLogo', () => ({
     __esModule: true,
-    default: (props: { size: number; working: boolean }) => {
+    default: (props: { working: boolean }) => {
         const { View } = jest.requireActual('react-native');
-        return <View testID={`launch-logo-${props.size}-${props.working ? 'working' : 'calm'}`} />;
+        return <View testID={`launch-logo-${props.working ? 'working' : 'calm'}`} />;
     },
 }));
 
@@ -61,11 +61,11 @@ it('the follow message draws exactly one mark', async () => {
 
 it('the sign-in gate draws the big working launch logo', async () => {
     await render(<LoggedInIndex />);
-    expect(screen.getByTestId('launch-logo-96-working', hidden)).toBeTruthy();
+    expect(screen.getByTestId('launch-logo-working', hidden)).toBeTruthy();
 });
 
 it('onboarding’s loading mark is the same big working launch logo, never a small still one', async () => {
     await render(<LoadingMark />);
-    expect(screen.getByTestId('launch-logo-96-working', hidden)).toBeTruthy();
+    expect(screen.getByTestId('launch-logo-working', hidden)).toBeTruthy();
     expect(marks()).toHaveLength(0);
 });

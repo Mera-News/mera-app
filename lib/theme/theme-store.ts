@@ -30,9 +30,11 @@ export const THEME_STORAGE_KEY = 'app_theme';
 
 interface ThemeState {
     mode: ThemeMode;
+    /** The stored choice was read, or the read failed. */
+    hydrated: boolean;
 }
 
-export const useThemeStore = create<ThemeState>(() => ({ mode: 'dark' }));
+export const useThemeStore = create<ThemeState>(() => ({ mode: 'dark', hydrated: false }));
 
 /** Read the stored choice. Never rejects; with nothing stored, dark. */
 export async function hydrateTheme(): Promise<void> {
@@ -42,6 +44,7 @@ export async function hydrateTheme(): Promise<void> {
     } catch {
         // Dark stays.
     }
+    useThemeStore.setState({ hydrated: true });
 }
 
 /** Light or Dark, kept on this device. The switch is instant. */

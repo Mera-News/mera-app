@@ -36,7 +36,7 @@ function LoggedInGate() {
     return (
         <Box className="flex-1 justify-center items-center bg-page">
             {/* The same working logo as the launch gate before it. */}
-            <LaunchLogo size={96} working />
+            <LaunchLogo working />
         </Box>
     );
 }
