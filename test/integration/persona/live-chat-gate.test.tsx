@@ -1,5 +1,5 @@
-// Live chat (a person, through Intercom) is for paid and trial readers; Free reaches the team by
-// email from the same Support button (owner). Real subscription and user stores; the Intercom SDK
+// Live chat (a person, through Intercom) is for every reader until the RevenueCat offering says
+// `live_chat_free: false`; then Free reaches the team by email from the same Support button (owner). Real subscription and user stores; the Intercom SDK
 // and the mail app are the faked edges. `initialize` being called is "the chat was attempted".
 import Intercom from '@intercom/intercom-react-native';
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
@@ -8,6 +8,9 @@ import { Linking, Pressable } from 'react-native';
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
 import { useToast } from '@/components/ui/toast';
 import { presentIntercomMessenger, useSupportAction } from '@/lib/intercom';
+import * as revenuecat from '@/lib/revenuecat';
+import { freeHasLiveChat, refreshFreeLiveChat } from '@/lib/subscription/live-chat';
+import { syncEntitlement } from '@/lib/subscription/entitlement-sync';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
@@ -49,8 +52,17 @@ const PLANS = {
 } as const;
 const plan = (state: object) => useSubscriptionStore.setState(state as never);
 
+/** What the offering's metadata answers; null is no offering (no network, SDK not set up). */
+const offering = async (metadata: Record<string, unknown> | null) => {
+    jest.spyOn(revenuecat, 'getOfferingSafe').mockResolvedValue(metadata && ({ metadata } as never));
+    await act(async () => { await refreshFreeLiveChat(); });
+};
+const OFF = { live_chat_free: false };
+
 beforeAll(initI18nEn, 60_000);
-beforeEach(() => {
+beforeEach(async () => {
+    jest.restoreAllMocks();
+    await offering(OFF);
     useSubscriptionStore.getState().reset();
     useUserStore.setState({ userPersona: null });
     useNetworkStore.setState({ isConnected: true });
@@ -63,7 +75,30 @@ const tap = async () => {
     await act(async () => { await hook.result.current.openSupport(); });
 };
 
-it('Free goes straight to email', async () => {
+it.each([
+    ['no key', {}],
+    ['the text "false"', { live_chat_free: 'false' }],
+    ['true', { live_chat_free: true }],
+])('Free keeps live chat with %s', async (_name, metadata) => {
+    await offering(metadata);
+    plan(FREE);
+    await tap();
+    expect(attempted).toHaveBeenCalled();
+});
+
+it('no offering keeps the last answer', async () => {
+    await offering(null);
+    expect(freeHasLiveChat()).toBe(false);
+});
+
+it('the entitlement sync reads the switch', async () => {
+    await offering({});
+    jest.spyOn(revenuecat, 'getOfferingSafe').mockResolvedValue({ metadata: OFF } as never);
+    void syncEntitlement({ force: true }).catch(() => undefined);
+    await waitFor(() => expect(freeHasLiveChat()).toBe(false));
+});
+
+it('switched off, Free goes straight to email', async () => {
     plan(FREE);
     await tap();
     expect(attempted).not.toHaveBeenCalled();

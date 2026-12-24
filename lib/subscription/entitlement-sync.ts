@@ -52,6 +52,10 @@ export async function syncEntitlement(
     let run!: Promise<void>;
     run = (async () => {
         try {
+            // Not awaited: the live chat switch never delays the entitlement. Required at call
+            // time so this module's import graph stays as it is.
+            void (require('@/lib/subscription/live-chat') as typeof import('@/lib/subscription/live-chat'))
+                .refreshFreeLiveChat();
             // Two queries, on purpose — see fetchUserBillingLapseState. The
             // second is allowed to fail on a server that predates the lapse
             // fields without taking the tier down with it.
