@@ -433,9 +433,10 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // A card below the screen cannot become seen, so the store is read, not
   // subscribed (a seen-mark flush must not re-render the whole screen).
   const [newBelow, setNewBelow] = useState(false);
-  // High and Medium stories this session brought that render below a row they
-  // belong above (Low, not read by Mera yet, or read by the reader) and were
-  // never shown: rows on screen never move, so the pill offers them.
+  // High and Medium stories this session brought that render below an unread row
+  // they belong above (Low, or not read by Mera yet) and were never shown: rows
+  // on screen never move, so the pill offers them. A row the reader has read is
+  // skipped: what follows it is the next thing they meet.
   const [buried, setBuried] = useState(0);
   const onScreenIdsRef = useRef<ReadonlySet<string>>(new Set());
   const recomputeNewBelowRef = useRef(() => {});
@@ -457,12 +458,13 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
 
     // A refresh takes a read story out of the Unread view, so nothing is offered there.
     const shown = (it: FeedListItem) => displayedSuggestionOf(it, liveById, rowSessionRef.current);
-    const isTop = (it: FeedListItem) => !isNotRead(shown(it)) && !isLowStory(shown(it)) && !isSeen(it);
-    const firstBelow = show === 'unread' ? -1 : rows.findIndex((it) => !isTop(it));
+    const isTop = (it: FeedListItem) => !isNotRead(shown(it)) && !isLowStory(shown(it));
+    const unread = rows.filter((it) => !isSeen(it));
+    const firstBelow = show === 'unread' ? -1 : unread.findIndex((it) => !isTop(it));
     setBuried(
       firstBelow < 0
         ? 0
-        : rows
+        : unread
             .slice(firstBelow)
             .filter((it) => isTop(it) && !sessionStartTopIdsRef.current.has(it.id) && !shownIdsRef.current.has(it.id))
             .length,

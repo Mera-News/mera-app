@@ -390,14 +390,24 @@ describe('a High or Medium that lands below a Low story', () => {
     expect(held(feed)).toBe(1);
   });
 
-  it('an arrival below a High the reader has read is offered, one below unread Highs only is not', async () => {
-    const feed = await mountWith([['h', HIGH]]);
-    await scrollTo(feed, ['h']);
+  it('an arrival below unread and read Highs is where it belongs: not offered', async () => {
+    const feed = await mountWith([['h0', HIGH], ['h1', HIGH], ['h2', HIGH], ['h3', HIGH]]);
+    await scrollTo(feed, ['h0', 'h1']);
     await pickArrives('m', MEDIUM);
-    expect(feed.ids()).toEqual(['h', 'm']);
+    expect(feed.ids()).toEqual(['h0', 'h1', 'h2', 'h3', 'm']);
     expect(held(feed)).toBe(0);
 
-    await act(() => useFeedOrderStore.getState().markSkipped(['h']));
+    await act(() => useFeedOrderStore.getState().markSkipped(['h0', 'h1']));
+    expect(held(feed)).toBe(0);
+  });
+
+  it('a High below a Low is still offered once the stories on top are read', async () => {
+    const feed = await mountWith([['h0', HIGH], ['h1', HIGH], ['l0', LOW], ['l1', LOW]]);
+    await scrollTo(feed, ['h0', 'h1']);
+    await pickArrives('newH', HIGH);
+    expect(feed.ids()).toEqual(['h0', 'h1', 'l0', 'l1', 'newH']);
+
+    await act(() => useFeedOrderStore.getState().markSkipped(['h0', 'h1']));
     expect(held(feed)).toBe(1);
   });
 
