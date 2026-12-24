@@ -1657,7 +1657,7 @@
     "resolveBeforeContinuing": "এগোনোর আগে একটি কাজ বেছে নিন।"
   },
   "factChoice": {
-    "titleSingle": "এটা আপনার পারসোনায় যোগ করব?",
+    "titleSingle": "এটা আপনার প্রোফাইলে যোগ করব?",
     "titleChoose": "আপনি কোনটি বোঝাতে চেয়েছিলেন?",
     "add": "যোগ করুন",
     "dismiss": "বাদ দিন",

@@ -3,6 +3,7 @@
 // (useAppHotTopics, the Follow sheet's source), the Follow a story opener, the scheduler's trigger (no feed sync runs) and the toast host (observed). Covers
 // "+ Follow a story", the empty page at natural height, Trending rows minus what is followed, a tap
 // that opens the follow preview sheet (Done keeps the story, Cancel leaves none) and a failed follow.
+import i18next from 'i18next';
 import React from 'react';
 import { take } from 'rxjs';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -113,6 +114,19 @@ it('a story already followed is not offered in Trending; nothing to offer hides 
     mockHot = { rows: ['ECB rate decision'], loading: false, fromMera: true };
     await screen.rerender(<TrackedStoriesScreen />);
     await waitFor(() => expect(screen.queryByTestId('stories-trending-title')).toBeNull());
+});
+
+it.each([
+    ['en', 'updated just now'],
+    ['de', 'aktualisiert gerade eben'],
+    ['tr', 'Az önce güncellendi'], // the time leads, so it keeps its capital
+])('the time inside "updated ..." has a small letter in %s', async (language, line) => {
+    await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'ECB rate decision' });
+    i18next.addResourceBundle(language, 'translation', require(`@/lib/locales/${language}.json`), true, true);
+    await i18next.changeLanguage(language);
+    await render(<TrackedStoriesScreen />);
+    expect(await screen.findByText(line)).toBeTruthy();
+    await act(async () => void (await i18next.changeLanguage('en')));
 });
 
 const tapFirstTrending = async () => {
