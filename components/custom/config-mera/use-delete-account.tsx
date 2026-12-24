@@ -1,55 +1,12 @@
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { useToast } from '@/components/ui/toast';
-import { authClient, clearAuthStorage } from '@/lib/auth-client';
-import { clearDeviceAuthCredentials } from '@/lib/device-auth';
+import { authClient } from '@/lib/auth-client';
+import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { showDialog } from '@/lib/dialog';
-import logger from '@/lib/logger';
-import { yieldToEventLoop } from '@/lib/scheduler/idle';
-import { wipeAllLocalUserData } from '@/lib/security/local-wipe';
+import { ACCOUNT_DELETION_ASKED_KEY, finishAccountDeletion } from '@/lib/security/local-wipe';
 import { useUIStore } from '@/lib/stores/ui-store';
-import { router } from 'expo-router';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-
-/**
- * The ordered local cleanup after the server accepted a deletion: sign out,
- * sever the device binding, route to the logout screen, then wipe. Shared by
- * Delete account and Observability's test-account Delete. Each step runs on
- * its own, so one failing (a keychain hiccup, a sign-out that throws) cannot
- * skip the steps after it, and each failure is reported by name rather than
- * swallowed. Never throws.
- */
-export async function finishAccountDeletion(): Promise<void> {
-    const cleanupStep = async (step: string, run: () => Promise<void> | void) => {
-        try {
-            await run();
-        } catch (error) {
-            logger.captureException(error, {
-                tags: { component: 'useDeleteAccount', method: 'deleteAccount', step },
-            });
-        }
-    };
-    // clearAuthStorage() owns the (guarded, bounded) server sign-out, see its
-    // header. A direct signOut here once let a network failure skip the whole
-    // local cleanup silently.
-    await cleanupStep('sign-out', () => clearAuthStorage());
-    // DELETION SEVERS the device binding (S10). Logout preserves it so login
-    // resumes the account; deletion must not. The server deletes the device
-    // record too, so this is the client half.
-    await cleanupStep('device-credentials', () => clearDeviceAuthCredentials());
-    await cleanupStep('route', () => {
-        // Only dismiss what is actually stacked; an unconditional dismissAll() dispatches
-        // POP_TO_TOP that React Navigation can leave unhandled during the teardown.
-        if (router.canDismiss()) router.dismissAll();
-        // The LOGOUT route, not '/': the launch gate counts the still-stale
-        // better-auth session atom as identity and re-entered the app with a
-        // dead session (BUG 4). signedOut suppresses login.tsx's mirror-image
-        // shortcut until the atom actually clears.
-        router.replace({ pathname: '/login', params: { signedOut: '1' } });
-    });
-    await yieldToEventLoop();
-    await cleanupStep('wipe', () => wipeAllLocalUserData());
-}
 
 /**
  * Delete account: asks twice, then requests the 30-day deletion, signs out,
@@ -64,8 +21,13 @@ export function useDeleteAccount(): () => Promise<void> {
     const handleDeleteAccount = useCallback(async () => {
         let serverDeleteSucceeded = false;
         try {
-            setModalProcessing('deleteAccount', true);
+            // closeModal also clears isProcessing, so it goes first.
             closeModal('deleteAccount');
+            setModalProcessing('deleteAccount', true);
+
+            // On record before the request: an answer lost to a closed app is settled by the next resume.
+            const askedBefore = await getSetting(ACCOUNT_DELETION_ASKED_KEY).catch(() => null);
+            await setSetting(ACCOUNT_DELETION_ASKED_KEY, '1').catch(() => undefined);
 
             // authClient.deleteUser() now 404s unconditionally — the server has
             // replaced immediate deletion with a 30-day grace period. `$fetch`
@@ -75,7 +37,11 @@ export function useDeleteAccount(): () => Promise<void> {
             const { error } = await authClient.$fetch('/request-account-deletion', {
                 method: 'POST',
             });
-            if (error) throw error;
+            if (error) {
+                // An earlier request may have been taken and its answer lost, so its record stays.
+                if (!askedBefore) await deleteSetting(ACCOUNT_DELETION_ASKED_KEY).catch(() => undefined);
+                throw error;
+            }
             serverDeleteSucceeded = true;
 
             await finishAccountDeletion();
@@ -108,6 +74,8 @@ export function useDeleteAccount(): () => Promise<void> {
 
     // Delete account asks twice before it does anything (App Store 5.1.1(v)).
     const confirmDeleteAccount = useCallback(async () => {
+        // A second request would meet a revoked session and report a failure.
+        if (useUIStore.getState().modals.deleteAccount.isProcessing) return;
         const first = await showDialog({
             title: t('preferences.deleteAccount'),
             body: t('preferences.deleteAccountConfirmGrace'),

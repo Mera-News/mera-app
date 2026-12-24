@@ -1297,6 +1297,19 @@ describe('useLoggedInGate: ownership fault and the account check', () => {
             expect(replaced()).toEqual([[FACTLESS_ROUTE]]);
         });
 
+        it('a live session drops the record of a deletion that never reached the server', async () => {
+            await signIn();
+            await setSetting('cached_user_id', ME);
+            await setSetting('account_deletion_asked', '1');
+            await markOnboardingDone();
+
+            await mountGate();
+            await waitForRoute();
+            await drain();
+
+            expect(await getSetting('account_deletion_asked')).toBeNull();
+        });
+
         it('a live session opens the app (the control for the cases above)', async () => {
             await signIn();
             await setSetting('cached_user_id', ME);

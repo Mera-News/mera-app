@@ -8,6 +8,7 @@ import { CONTENT_POLICY_URL, GITHUB_URL, PRIVACY_URL, RATE_APP_URLS, TERMS_URL, 
 import { showFeedback } from '@/lib/feedback';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useChatInCloud } from '@/lib/stores/mera-protocol-store';
+import { useDeleteAccountModal } from '@/lib/stores/ui-store';
 import { useColors } from '@/lib/theme/tokens';
 import { getNativeLanguageName } from '@/lib/translation-service';
 import { getAppVersion, getGitCommit } from '@/lib/version';
@@ -84,6 +85,7 @@ const AppPreferencesTab: React.FC = () => {
     const { exporting, exportHistory } = useExportHistory('AppPreferencesTab');
 
     const busy = <Spinner size="small" />;
+    const deletingAccount = useDeleteAccountModal().isProcessing;
     const version = getAppVersion();
     const versionText = t('you.settings.version', {
         version: devMode ? `${version} (${getGitCommit()})` : version,
@@ -253,6 +255,7 @@ const AppPreferencesTab: React.FC = () => {
                     title={t('preferences.deleteAccount')}
                     titleColor={colors.negative}
                     subtitle={t(Platform.OS === 'ios' ? 'manageData.deleteAccountHintAppStore' : 'manageData.deleteAccountHintPlayStore')}
+                    trailing={deletingAccount ? busy : null}
                     onPress={() => void confirmDeleteAccount()}
                 />
                 <Row
