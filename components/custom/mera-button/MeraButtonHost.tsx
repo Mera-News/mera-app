@@ -48,7 +48,7 @@ import {
   type MeraPageKey,
 } from '@/lib/stores/floating-chat-store';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, StyleSheet } from 'react-native';
+import { Keyboard, StyleSheet, View } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
 import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
 import Animated, {
@@ -248,42 +248,57 @@ const MeraButtonHost: React.FC = () => {
 
   // The chat opens out of the button and closes back into it with its own morph, so under the
   // chat the button is unmounted and it returns at rest; every other hide and return fades.
-  if (chatOpen) return null;
-  const visible = meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp, meraAi });
+  // It turns invisible at once (outside Appear, whose exit fade would show it again) but unmounts
+  // a moment later: on iOS, unmounting the detector while the tap that opened the chat is still
+  // ending makes every field lose its first tap after typing, until the app restarts.
+  const [tapOver, setTapOver] = useState(chatOpen);
+  useEffect(() => {
+    if (!chatOpen) {
+      setTapOver(false);
+      return;
+    }
+    const id = setTimeout(() => setTapOver(true), 300);
+    return () => clearTimeout(id);
+  }, [chatOpen]);
+  const visible = meraButtonVisible({ route, hydrated, chatOpen: false, arrangeOpen, keyboardUp: keyboardUp && !chatOpen, meraAi });
   // A story timeline speaks for Stories; Search and the article pages carry
   // no page of their own: the generic set.
   const page: MeraPageKey = (onTab ? pageKeyFor(surface) : route === 'story' ? 'stories' : null) ?? 'settings';
 
   return (
-    <Appear
-      show={visible}
-     
-      animateOnMount={false}
-      {...OVERLAY_PROPS}
-      style={[StyleSheet.absoluteFill, styles.physical]}
-      onLayout={(e) => {
-        const { width, height } = e.nativeEvent.layout;
-        setSize((prev) => (prev?.width === width && prev?.height === height ? prev : { width, height }));
-      }}
-    >
-      {frame && (
-        <Placed
-          surface={onTab ? (surface ?? '') : route}
-          page={page}
-          frame={frame}
-          context={context}
-          rideKeyboard={!onTab}
-          working={working}
-          unread={unread}
-        />
+    <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, chatOpen && styles.underChat]}>
+      {chatOpen && tapOver ? null : (
+        <Appear
+          show={visible}
+          animateOnMount={false}
+          {...OVERLAY_PROPS}
+          style={[StyleSheet.absoluteFill, styles.physical]}
+          onLayout={(e) => {
+            const { width, height } = e.nativeEvent.layout;
+            setSize((prev) => (prev?.width === width && prev?.height === height ? prev : { width, height }));
+          }}
+        >
+          {frame && (
+            <Placed
+              surface={onTab ? (surface ?? '') : route}
+              page={page}
+              frame={frame}
+              context={context}
+              rideKeyboard={!onTab}
+              working={working}
+              unread={unread}
+            />
+          )}
+        </Appear>
       )}
-    </Appear>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   // Corners are PHYSICAL: top-left stays top-left in RTL.
   physical: { direction: 'ltr' },
+  underChat: { opacity: 0 },
   placed: { position: 'absolute', left: 0, top: 0 },
 });
 
