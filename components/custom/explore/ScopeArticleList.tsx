@@ -238,6 +238,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
             <ArticleStandaloneCompactCard
                 article={item.article}
                 similarCount={Math.max(0, item.clusterSize - 1)}
+                statusLabel={item.publisherCount >= 2 ? t('factCheck.sourcesCount', { count: item.publisherCount }) : null}
                 preview={!!onPreviewPress}
                 onPress={onPreviewPress ?? (() => handlePress(item.article, item.stableClusterId))}
                 zoomHref={onPreviewPress ? undefined : articleHref({ articleId: item.article._id, stableClusterId: item.stableClusterId })}
@@ -249,7 +250,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
                 }}
             />
         ),
-        [handlePress, scope.id, onPreviewPress],
+        [handlePress, scope.id, onPreviewPress, t],
     );
 
     const keyExtractor = useCallback(

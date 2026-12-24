@@ -101,6 +101,36 @@ describe('preview cards', () => {
   });
 });
 
+describe('how many publications carry the story', () => {
+  it('is shown and spoken from 2 up, and left out at 1, 0 or missing', async () => {
+    const list = articlesForCountry(null).slice(0, 4);
+    const counts = [12, 1, 0, undefined];
+    server.use(
+      mockGql(/^GetWorldHeadlines/, () => ({
+        worldHeadlines: {
+          __typename: 'WorldHeadlinesResponse',
+          headlines: list.map((a, i) => ({
+            __typename: 'TopHeadline',
+            stableClusterId: stableClusterId(a),
+            clusterSize: 30,
+            publisherCount: counts[i],
+            article: newsArticle(a, ctx),
+          })),
+          pageInfo: { __typename: 'PageInfo', hasNextPage: false, endCursor: null },
+          editionBuiltAt: new Date(ctx.now).toISOString(),
+          facets: [],
+        },
+      })),
+    );
+    await render(<ScopeArticleList scope={WORLD} onPreviewPress={jest.fn()} />);
+    await waitFor(() => expect(screen.getAllByTestId('compact-card-footer', { includeHiddenElements: true })).toHaveLength(4));
+    expect(screen.getAllByText(/sources?$/, { includeHiddenElements: true })).toHaveLength(1);
+    expect(screen.getByText('· 12 sources', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getAllByLabelText(/sources?$/)).toHaveLength(1);
+    expect(screen.getByLabelText(/, 12 sources$/)).toBeTruthy();
+  });
+});
+
 describe('onSettled', () => {
   it('ready once rows land, and only once', async () => {
     serve(articlesForCountry(null));
