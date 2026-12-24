@@ -13,6 +13,7 @@ import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequir
 import { configureRevenueCat } from '@/lib/revenuecat';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { SUPPORTED_LANGUAGES } from '@/lib/supported-languages';
+import { refreshFreeLiveChat } from '@/lib/subscription/live-chat';
 import { initI18nEn } from '@/test/helpers';
 import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 
@@ -89,7 +90,7 @@ describe('the paywall gets its values from the app', () => {
         const v = await viewPlans();
         expect(presentPaywall.mock.lastCall![0].offering.identifier).toBe(LIVE);
         expect(v).toMatchObject({
-            app_text: '1', start: 'im', mine: '', sub: '', phone_ai: '',
+            app_text: '1', start: 'im', mine: '', sub: '', phone_ai: '', live_paid: '',
             title_i: 'Mera News Individual', price_im: '€4.99/month', price_py: '€124.99/year', sub_p: 'Subscribe to Professional', live: 'Live chat with our team',
             legal_iy: '€49.99/year. Renews automatically. Cancel anytime.', save_i: 'Save 16%', save_p: 'Save 16%',
         });
@@ -140,11 +141,20 @@ describe('the paywall gets its values from the app', () => {
         expect(presentPaywall.mock.lastCall![0].offering.identifier).toBe(LIVE);
     });
 
+    test('live chat turned off for Free on the offering: the paywall lists it as paid only', async () => {
+        sells(offering(LIVE, EURO, { live_chat_free: false }));
+        await refreshFreeLiveChat();
+        expect((await viewPlans()).live_paid).toBe('1');
+        sells(offering(LIVE));
+        await refreshFreeLiveChat();
+        expect((await viewPlans()).live_paid).toBe('');
+    });
+
     test('every app language has every text, with nothing left to fill in', async () => {
         for (const { code } of SUPPORTED_LANGUAGES) {
             ensureLocale(code);
             await i18n.changeLanguage(code);
-            const { start, mine, sub, phone_ai, small, wide, tight, row, text, grow, ...texts } = await viewPlans();
+            const { start, mine, sub, phone_ai, live_paid, small, wide, tight, row, text, grow, ...texts } = await viewPlans();
             expect(Object.keys(texts)).toHaveLength(44);
             for (const [key, value] of Object.entries(texts)) {
                 expect(`${code} ${key} ${value}`).not.toMatch(/ $|\{|undefined|paywall\.|\.\. |[—–]/);

@@ -6,6 +6,7 @@ import type { CustomerInfo, PurchasesOffering, PurchasesPackage } from 'react-na
 import type { CustomVariables } from 'react-native-purchases-ui';
 import { initialWindowMetrics } from 'react-native-safe-area-context';
 import { getActiveEntitlementInfo, getActiveTier } from '@/lib/revenuecat';
+import { freeHasLiveChat } from '@/lib/subscription/live-chat';
 
 /** Plan and period, by the package that sells them. */
 const PACKAGES = {
@@ -118,6 +119,7 @@ export function paywallValues(offering: PurchasesOffering, info: CustomerInfo | 
         mine: mine ?? '',
         sub: flag(pays),
         phone_ai: flag(phoneAi && !pays),
+        live_paid: flag(!freeHasLiveChat()),
         small: flag(small),
         wide: flag(wide),
         tight: flag(tight),
