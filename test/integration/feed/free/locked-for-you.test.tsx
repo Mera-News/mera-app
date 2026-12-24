@@ -4,7 +4,7 @@
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router, useFocusEffect } from 'expo-router';
 import React from 'react';
-import { AccessibilityInfo, StyleSheet, Text } from 'react-native';
+import { AccessibilityInfo, Platform, StyleSheet, Text } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import FeedMeraProtocolRoute from '@/app/logged-in/app_container/feed/mera-protocol';
@@ -156,19 +156,24 @@ describe('For You while Mera AI is off', () => {
     ]);
   });
 
-  it('lands with its buttons where they stay, before the tab bar is in the safe area', async () => {
+  it.each([
+    ['a phone with a home indicator', 34, '18.6'],
+    ['an iPhone SE on iOS 26, where the floating bar takes as much', 0, '26.4'],
+  ])('lands with its buttons where they stay, before the tab bar is in the safe area: %s', async (_phone, bottom, version) => {
     setAccess('none', { eligible: true });
-    const window = jest.replaceProperty(jest.requireMock('react-native-safe-area-context'), 'initialWindowMetrics', { frame: { x: 0, y: 0, width: 402, height: 874 }, insets: insets(34) });
-    const inTab = (bottom: number) => (
-      <SafeAreaInsetsContext.Provider value={insets(bottom)}>
+    Object.assign(Platform, { Version: version }); // jest's Platform has none
+    const window = jest.replaceProperty(jest.requireMock('react-native-safe-area-context'), 'initialWindowMetrics', { frame: { x: 0, y: 0, width: 402, height: 874 }, insets: insets(bottom) });
+    const inTab = (inset: number) => (
+      <SafeAreaInsetsContext.Provider value={insets(inset)}>
         <FeedPages />
       </SafeAreaInsetsContext.Provider>
     );
-    const view = await render(inTab(34));
+    const view = await render(inTab(bottom));
     const endSpace = () => StyleSheet.flatten(view.getByTestId('feed-locked-scroll').props.contentContainerStyle).paddingBottom;
     const first = endSpace();
     await view.rerender(inTab(83)); // the tab's own safe area, bar included, lands after its first layout
     window.restore();
+    Object.assign(Platform, { Version: undefined });
     expect(endSpace()).toBe(83 + 8);
     expect(first).toBe(83 + 8);
   });
