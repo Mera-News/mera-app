@@ -26,18 +26,23 @@ export type PerformanceOverride = 'auto' | PerformanceMode;
 export const PERFORMANCE_OVERRIDE_KEY = 'performance_mode_override';
 
 /**
- * Below this much RAM a phone runs Lite by default. The same 6 GB line
- * `lib/mera-protocol-toolkit/core/systemRequirements.ts` uses, and the one the
- * old "Static background" default used, so no reader's app looks different on
- * the day this ships. `expo-device` exposes no CPU or GPU signal, and its
- * Android `deviceYearClass` tops out at 2016, so RAM is the only static signal
- * there is. A measured signal needs a second calibration device first.
+ * Below this much RAM an Android phone or an iPad runs Lite by default. RAM is the only static signal there:
+ * `expo-device` exposes no CPU or GPU, and its Android `deviceYearClass` tops out at 2016.
  */
 export const LITE_BELOW_BYTES = 6 * 1024 * 1024 * 1024;
 
+/**
+ * "iPhone14,x" is the iPhone 13 line (and the third SE, same chip), which runs Full well (owner's own phone).
+ * An iPhone goes by model, not RAM: the 13 has the same 4 GB as the much slower XS.
+ * shortcut: the 12 line is untested, so it stays Lite; lower this once one has been tried.
+ */
+export const FULL_FROM_IPHONE_MAJOR = 14;
+
 /** `null` or a non-positive reading means "couldn't determine", which must NOT
  *  read as a weak phone: an unknown device keeps the designed look. */
-export function classifyDevice(totalMemory: number | null | undefined): PerformanceMode {
+export function classifyDevice(totalMemory: number | null | undefined, modelId?: string | null): PerformanceMode {
+    const iphone = modelId?.match(/^iPhone(\d+),/);
+    if (iphone) return Number(iphone[1]) >= FULL_FROM_IPHONE_MAJOR ? 'full' : 'lite';
     return typeof totalMemory === 'number' && totalMemory > 0 && totalMemory < LITE_BELOW_BYTES ? 'lite' : 'full';
 }
 

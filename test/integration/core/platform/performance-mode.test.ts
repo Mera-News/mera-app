@@ -13,6 +13,19 @@ import {
 const GB = 1024 * 1024 * 1024;
 
 describe('classifyDevice', () => {
+    it('goes by model on an iPhone: Full from the 13, Lite before it, whatever the RAM says', () => {
+        expect(classifyDevice(3.7 * GB, 'iPhone14,5')).toBe('full'); // 13
+        expect(classifyDevice(5.5 * GB, 'iPhone15,4')).toBe('full'); // 15
+        expect(classifyDevice(3.7 * GB, 'iPhone13,2')).toBe('lite'); // 12
+        expect(classifyDevice(3.7 * GB, 'iPhone11,2')).toBe('lite'); // XS
+    });
+
+    it('goes by RAM on an iPad and on Android, which has no model id', () => {
+        expect(classifyDevice(3.7 * GB, 'iPad13,18')).toBe('lite');
+        expect(classifyDevice(8 * GB, 'iPad14,3')).toBe('full');
+        expect(classifyDevice(5.7 * GB, null)).toBe('lite');
+    });
+
     it('runs Lite below 6 GB (the owner Redmi reports 5.7 GB)', () => {
         expect(classifyDevice(5.7 * GB)).toBe('lite');
         expect(classifyDevice(4 * GB)).toBe('lite');

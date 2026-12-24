@@ -42,9 +42,9 @@ interface DisplayPrefsState {
     setMeraButtonLook: (value: MeraButtonLook) => void;
 }
 
-// Derived synchronously at module load: `Device.totalMemory` is a constant, so
+// Derived synchronously at module load: the device's RAM and model are constants, so
 // a Lite phone never paints one animated frame while hydration is in flight.
-const initialDeviceMode = classifyDevice(Device.totalMemory);
+const initialDeviceMode = classifyDevice(Device.totalMemory, Device.modelId as string | null);
 
 export const useDisplayPrefsStore = create<DisplayPrefsState>()((set, get) => ({
     liteMode: initialDeviceMode === 'lite',
@@ -54,7 +54,7 @@ export const useDisplayPrefsStore = create<DisplayPrefsState>()((set, get) => ({
     hydrated: false,
 
     hydrate: async () => {
-        const deviceMode = classifyDevice(Device.totalMemory);
+        const deviceMode = classifyDevice(Device.totalMemory, Device.modelId as string | null);
         try {
             let override = await readPerformanceOverride();
             if (override === null) {
