@@ -2495,7 +2495,7 @@
           },
           "take-it-back": {
             "headline": "E a maioría pódese desfacer",
-            "body": "Para ver o rexistro, abre Axustes, despois Protocolo Mera e despois Rexistro de cambios do perfil.",
+            "body": "Para ver o rexistro, abre Axustes, despois Protocolo Mera e despois Cambios no teu perfil.",
             "beforeAfter": {
               "before": "Un cambio de peso, un tema engadido ou un filtro que eliminaches: estes teñen un botón Desfacer que devolve as cousas exactamente como estaban.",
               "after": "Algúns non se poden desfacer e así se indica: borrar un dato durante unha limpeza ou eliminar un lugar bota fóra o que faría falta para restauralo. Estes aparecen no rexistro sen Desfacer ao lado."
@@ -2552,7 +2552,7 @@
           },
           "the-change-log": {
             "headline": "O rexistro de cambios tamén está aquí",
-            "body": "O rexistro de cambios do perfil está na mesma pantalla. Cada cambio no teu perfil por orde, do máis recente ao máis antigo, cun botón Desfacer nos que se poden desfacer. Se o teu feed foi cara a algún sitio raro, aquí descubrirás cando pasou.",
+            "body": "Cambios no teu perfil está na mesma pantalla. Cada cambio no teu perfil por orde, do máis recente ao máis antigo, cun botón Desfacer nos que se poden desfacer. Se o teu feed foi cara a algún sitio raro, aquí descubrirás cando pasou.",
             "ask": "Como vexo o que está cambiando o meu perfil?"
           }
         }

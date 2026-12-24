@@ -783,7 +783,7 @@
         "stillLooking": "Haetaan yhä"
       },
       "followIntro": {
-        "line": "Aloitetaan seuraamalla jotakin aihetta, niin Mera löytää siihen liittyvät artikkelit missä tahansa ne julkaistaankin.",
+        "line": "Aloitetaan seuraamalla jotakin aihetta. Mera löytää siihen liittyvät artikkelit missä tahansa ne julkaistaankin.",
         "continue": "Jatka"
       },
       "moments": {
@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "TIETOJA TÄSTÄ JUTUSTA",
     "earlierConversation": "Aiempi keskustelu",
-    "factSavedTitle": "Tallennettu persoonaasi",
-    "factDeletedTitle": "Poistettu persoonastasi",
+    "factSavedTitle": "Tallennettu profiiliisi",
+    "factDeletedTitle": "Poistettu profiilistasi",
     "factUpdatedTitle": "Mieltymykset päivitetty",
     "chipAddLocation": "Lisää asuinpaikkani",
     "chipAddLocationMessage": "Haluan kertoa, missä asun",
     "chipShowFacts": "Näytä tietoni",
     "chipShowFactsMessage": "Mitä tiedät minusta tällä hetkellä?",
     "chipHelpSetup": "Auta minua asetuksissa",
-    "chipHelpSetupMessage": "Auta minua määrittämään persoonani",
+    "chipHelpSetupMessage": "Auta minua määrittämään profiilini",
     "chipDataHandling": "Miten tietojani käsitellään?",
     "chipDataHandlingMessage": "Miten Mera käsittelee tietojani?",
     "newChat": "Uusi keskustelu",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Aiheiden luominen ei onnistunut.",
     "topicGenRetry": "Yritä uudelleen",
     "aiUsageNoticeGeneral": "Mera voi tehdä virheitä, joten tarkista tärkeät asiat.",
-    "factDeletePendingTitle": "Poistetaan persoonastasi",
+    "factDeletePendingTitle": "Poistetaan profiilistasi",
     "saveAsWritten": "Tallenna kirjoittamallani tavalla",
     "factDeleteRemove": "Poista",
     "factDeleteKeep": "Säilytä",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Suurimman osan voi myös perua",
-            "body": "Kirjauksen näet avaamalla Asetukset, sitten Mera-protokolla ja sitten Profiilin muutosloki.",
+            "body": "Kirjauksen näet avaamalla Asetukset, sitten Mera-protokolla ja sitten Muutokset profiilissasi.",
             "beforeAfter": {
               "before": "Painon muutos, lisätty aihe tai poistettu suodatin: näissä on Peru-painike, joka palauttaa asiat täsmälleen entiselleen.",
               "after": "Muutamaa asiaa ei voi perua, ja se sanotaan suoraan: esimerkiksi tiedon poistaminen siivouksessa tai paikan poistaminen hävittää sen, mitä palauttamiseen tarvittaisiin. Ne näkyvät lokissa ilman Peru-painiketta vieressään."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Muutosloki on myös täällä",
-            "body": "Profiilin muutosloki on samalla näkymällä. Jokainen muutos profiiliisi järjestyksessä, uusin ensin, ja muutokset, jotka voi perua, saavat Peru-painikkeen. Jos syötteesi on ajautunut johonkin outoon, täältä näet milloin se tapahtui.",
+            "body": "Muutokset profiilissasi on samalla näkymällä. Jokainen muutos profiiliisi järjestyksessä, uusin ensin, ja muutokset, jotka voi perua, saavat Peru-painikkeen. Jos syötteesi on ajautunut johonkin outoon, täältä näet milloin se tapahtui.",
             "ask": "Miten näen, mikä on muuttanut profiiliani?"
           }
         }

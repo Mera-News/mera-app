@@ -8,7 +8,7 @@
 // article it was followed from) with a tinted "N new" (members since the last
 // visit, the seen watermark) and an unfollow ⊘ on the right, its latest
 // headline (the newest CURRENT member, translated from its original), then
-// "updated 1h ago". No publication: a story is not the outlet it was
+// "updated 1h ago" ("Followed since <date>" while it has no article yet). No publication: a story is not the outlet it was
 // followed from. ⊘, a long press (a sheet with Stop following) and the
 // screen-reader action all ask on the gluestack ConfirmDialog first. One AI line under the rows says whether every title is
 // AI-written or only some (owner default F2: never claim all unless true).
@@ -35,6 +35,7 @@ import { storiesNotTrending } from '@/lib/onboarding-data/hot-topics';
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
 import { useColors } from '@/lib/theme/tokens';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
+import { formatDayMonth } from '@/lib/stats/visited-publications';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -69,7 +70,8 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     headerHeight = 0,
     active = true,
 }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const appLanguage = i18n?.language ?? 'en';
     useEffect(() => {
         if (active) void markStoriesOpened();
     }, [active]);
@@ -110,9 +112,12 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
             // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
             const ago = formatTimeAgo(t, item.lastUpdateAt ?? item.createdAt);
             const line = t('trackedStories.updatedAgo', { time: ago });
-            const updated = line.startsWith(ago)
-                ? line
-                : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) });
+            // With no article yet there was no update to report.
+            const updated = !latest
+                ? t('trackedStories.followedSince', { date: formatDayMonth(item.createdAt.getTime(), appLanguage) })
+                : line.startsWith(ago)
+                  ? line
+                  : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) });
             // The keep setting shows only when it is not the 2-day default.
             const keep = readKeepFor(item.keepFor);
             const keepTag = keep === '2d' ? null : KEEP_TAG[keep];
@@ -203,7 +208,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                 </PressableCard>
             );
         },
-        [t, c, openTimeline, setMenuTarget, setConfirmTarget],
+        [t, appLanguage, c, openTimeline, setMenuTarget, setConfirmTarget],
     );
 
     const keyExtractor = useCallback((item: TrackedStoryModel) => item.id, []);

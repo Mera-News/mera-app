@@ -2495,7 +2495,7 @@
           },
           "take-it-back": {
             "headline": "I la major part es pot desfer",
-            "body": "Per veure el registre, obre Configuració, després Mera Protocol i després Registre de canvis del perfil.",
+            "body": "Per veure el registre, obre Configuració, després Mera Protocol i després Canvis al teu perfil.",
             "beforeAfter": {
               "before": "Un canvi de pes, un tema afegit o un filtre que has tret: aquests tenen un botó Desfer que ho deixa exactament com estava.",
               "after": "Alguns no es poden desfer i ho indiquen: esborrar un fet durant una neteja o treure un lloc elimina el que caldria per restaurar-lo. Aquests apareixen al registre sense cap botó Desfer al costat."
@@ -2552,7 +2552,7 @@
           },
           "the-change-log": {
             "headline": "El registre de canvis també és aquí",
-            "body": "Registre de canvis del perfil, a la mateixa pantalla. Cada canvi al teu perfil en ordre, del més nou al més antic, amb un botó Desfer en els que es poden desfer. Si el teu feed ha derivat cap a algun lloc estrany, aquí és on veus quan va passar.",
+            "body": "Canvis al teu perfil, a la mateixa pantalla. Cada canvi al teu perfil en ordre, del més nou al més antic, amb un botó Desfer en els que es poden desfer. Si el teu feed ha derivat cap a algun lloc estrany, aquí és on veus quan va passar.",
             "ask": "Com veig què ha estat canviant el meu perfil?"
           }
         }

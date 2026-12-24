@@ -126,12 +126,22 @@ it.each([
     ['de', 'aktualisiert gerade eben'],
     ['tr', 'Az önce güncellendi'], // the time leads, so it keeps its capital
 ])('the time inside "updated ..." has a small letter in %s', async (language, line) => {
-    await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'ECB rate decision' });
+    await trackStory({
+        articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'ECB rate decision',
+        initialSnapshot: { articleId: 'a1', title: 'Port strike', pubDateMs: Date.now() } as never,
+    });
     i18next.addResourceBundle(language, 'translation', require(`@/lib/locales/${language}.json`), true, true);
     await i18next.changeLanguage(language);
     await render(<TrackedStoriesScreen />);
     expect(await screen.findByText(line)).toBeTruthy();
     await act(async () => void (await i18next.changeLanguage('en')));
+});
+
+it('a story with no articles yet says when it was followed, not when it was updated', async () => {
+    await trackStory({ articleId: '', title: '', originSurface: 'chat', topicText: 'ECB rate decision' });
+    await render(<TrackedStoriesScreen />);
+    expect(await screen.findByText(/^Followed since /)).toBeTruthy();
+    expect(screen.queryByText(/^updated /)).toBeNull();
 });
 
 const tapFirstTrending = async () => {

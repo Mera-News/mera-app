@@ -2545,7 +2545,7 @@
           },
           "take-it-back": {
             "headline": "In večino lahko povrneš nazaj",
-            "body": "Zapis si oglejte tako, da odprete Nastavitve, nato Mera Protocol, nato Dnevnik sprememb persone.",
+            "body": "Zapis si oglejte tako, da odprete Nastavitve, nato Mera Protocol, nato Spremembe vašega profila.",
             "beforeAfter": {
               "before": "Sprememba teže, dodana tema ali odstranjen filter: pri teh je gumb Povrni, ki vse vrne točno v prejšnje stanje.",
               "after": "Nekaterih ni mogoče razveljaviti, in to je tudi napisano: brisanje dejstva med čiščenjem ali odstranitev kraja zavrže podatke, ki bi bili potrebni za obnovo. Ti so v dnevniku brez gumba Povrni."
@@ -2602,7 +2602,7 @@
           },
           "the-change-log": {
             "headline": "Tudi dnevnik sprememb je tukaj",
-            "body": "Dnevnik sprememb persone je na istem zaslonu. Vsaka sprememba profila po vrsti, najnovejša najprej, pri tistih, ki jih je mogoče razveljaviti, pa je gumb Povrni. Če se je vaš vir premaknil nekam čudno, tukaj izveste, kdaj se je to zgodilo.",
+            "body": "Spremembe vašega profila so na istem zaslonu. Vsaka sprememba profila po vrsti, najnovejša najprej, pri tistih, ki jih je mogoče razveljaviti, pa je gumb Povrni. Če se je vaš vir premaknil nekam čudno, tukaj izveste, kdaj se je to zgodilo.",
             "ask": "Kako vidim, kaj je spreminjalo moj profil?"
           }
         }

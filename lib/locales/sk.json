@@ -2545,7 +2545,7 @@
           },
           "take-it-back": {
             "headline": "A väčšinu z toho sa dá vrátiť späť",
-            "body": "Záznam otvoríte v Nastaveniach, potom v Mera Protokole a potom v Denníku zmien profilu.",
+            "body": "Záznam otvoríte v Nastaveniach, potom v Mera Protokole a potom na obrazovku Zmeny vášho profilu.",
             "beforeAfter": {
               "before": "Zmena váhy, pridaná téma alebo odstránený filter: pri týchto je tlačidlo Vrátiť späť, ktoré všetko obnoví presne do pôvodného stavu.",
               "after": "Niektoré zmeny sa nedajú vrátiť a aplikácia to priamo povie: vymazanie údaja pri čistení alebo odstránenie miesta zahodí to, čo by bolo potrebné na obnovu. Tieto zmeny sú v denníku bez tlačidla Vrátiť späť."
@@ -2602,7 +2602,7 @@
           },
           "the-change-log": {
             "headline": "Denník zmien je aj tu",
-            "body": "Denník zmien profilu je na tej istej obrazovke. Každá zmena vášho profilu v poradí od najnovšej, s tlačidlom Vrátiť späť pri tých, ktoré sa dajú vrátiť. Ak sa váš kanál zatúlal niekam divne, tu zistíte, kedy sa to stalo.",
+            "body": "Zmeny vášho profilu sú na tej istej obrazovke. Každá zmena vášho profilu v poradí od najnovšej, s tlačidlom Vrátiť späť pri tých, ktoré sa dajú vrátiť. Ak sa váš kanál zatúlal niekam divne, tu zistíte, kedy sa to stalo.",
             "ask": "Ako zistím, čo mení môj profil?"
           }
         }

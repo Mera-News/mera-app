@@ -783,7 +783,7 @@
         "stillLooking": "Bado inatafuta"
       },
       "followIntro": {
-        "line": "Tuanze kwa kufuata habari moja, nami nitapata kila makala inayolingana nayo popote ilipochapishwa.",
+        "line": "Tuanze kwa kufuata habari moja. Nitapata kila makala inayolingana nayo popote ilipochapishwa.",
         "continue": "Endelea"
       },
       "moments": {
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Na mengi yanaweza kurejeshwa",
-            "body": "Ili kuona rekodi, fungua Mipangilio, kisha Itifaki ya Mera, kisha Rekodi ya mabadiliko ya wasifu.",
+            "body": "Ili kuona rekodi, fungua Mipangilio, kisha Itifaki ya Mera, kisha Mabadiliko kwenye wasifu wako.",
             "beforeAfter": {
               "before": "Mabadiliko ya uzito, mada iliyoongezwa, au kichujio ulichoondoa: haya yana Rejesha linalorudisha mambo kama yalivyokuwa kabisa.",
               "after": "Mengine hayawezi kutenduliwa na yanasema hivyo: kufuta ukweli wakati wa usafishaji, au kuondoa mahali, kunatupa kile ambacho kingehitajika kukirejesha. Hayo yanabaki kwenye rekodi bila Rejesha kando yake."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Rekodi ya mabadiliko pia iko hapa",
-            "body": "Rekodi ya mabadiliko ya wasifu, kwenye skrini hiyo hiyo. Kila mabadiliko ya wasifu wako kwa mpangilio, mapya kwanza, pamoja na Rejesha kwenye yale yanayoweza kutenduliwa. Ikiwa mpasho wako umeelekea mahali pa ajabu, hapa ndipo utajua ilitokea lini.",
+            "body": "Mabadiliko kwenye wasifu wako, kwenye skrini hiyo hiyo. Kila mabadiliko ya wasifu wako kwa mpangilio, mapya kwanza, pamoja na Rejesha kwenye yale yanayoweza kutenduliwa. Ikiwa mpasho wako umeelekea mahali pa ajabu, hapa ndipo utajua ilitokea lini.",
             "ask": "Ninawezaje kuona kitu kinachobadilisha wasifu wangu?"
           }
         }

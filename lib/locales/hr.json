@@ -814,7 +814,7 @@
         "stillLooking": "Još uvijek tražim"
       },
       "followIntro": {
-        "line": "Krenimo s praćenjem priče, ja ću pronaći svaki članak koji joj odgovara, bez obzira na to gdje je objavljen.",
+        "line": "Krenimo s praćenjem priče. Ja ću pronaći svaki članak koji joj odgovara, bez obzira na to gdje je objavljen.",
         "continue": "Nastavi"
       },
       "moments": {
@@ -2495,7 +2495,7 @@
           },
           "take-it-back": {
             "headline": "Većinu toga možeš i poništiti",
-            "body": "Za pregled zapisa otvori Postavke, zatim Mera Protokol, pa Dnevnik promjena persone.",
+            "body": "Za pregled zapisa otvori Postavke, zatim Mera Protokol, pa Promjene tvog profila.",
             "beforeAfter": {
               "before": "Promjena težine, dodana tema ili uklonjen filtar: uz njih stoji Vrati, koji sve vraća točno kako je bilo.",
               "after": "Nekoliko stvari ne može se poništiti i to je jasno označeno: brisanje činjenice tijekom čišćenja ili uklanjanje mjesta uklanja podatke potrebne za vraćanje. Takve stavke ostaju u dnevniku bez gumba Vrati pokraj sebe."
@@ -2552,7 +2552,7 @@
           },
           "the-change-log": {
             "headline": "Dnevnik promjena je i ovdje",
-            "body": "Dnevnik promjena persone je na istom zaslonu. Svaka promjena profila po redu, najnovija prva, s gumbom Vrati uz one koje se mogu poništiti. Ako je tvoj feed skrenuo na neobično mjesto, ovdje saznaješ kada se to dogodilo.",
+            "body": "Promjene tvog profila su na istom zaslonu. Svaka promjena profila po redu, najnovija prva, s gumbom Vrati uz one koje se mogu poništiti. Ako je tvoj feed skrenuo na neobično mjesto, ovdje saznaješ kada se to dogodilo.",
             "ask": "Kako vidjeti što je mijenjalo moj profil?"
           }
         }

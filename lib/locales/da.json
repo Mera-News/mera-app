@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "OM DENNE HISTORIE",
     "earlierConversation": "Tidligere samtale",
-    "factSavedTitle": "Gemt i din persona",
-    "factDeletedTitle": "Fjernet fra din persona",
+    "factSavedTitle": "Gemt i din profil",
+    "factDeletedTitle": "Fjernet fra din profil",
     "factUpdatedTitle": "Præferencer opdateret",
     "chipAddLocation": "Tilføj hvor jeg bor",
     "chipAddLocationMessage": "Jeg vil gerne fortælle dig, hvor jeg bor",
     "chipShowFacts": "Vis mine oplysninger",
     "chipShowFactsMessage": "Hvad ved du i øjeblikket om mig?",
     "chipHelpSetup": "Hjælp mig med opsætningen",
-    "chipHelpSetupMessage": "Hjælp mig med at sætte min persona op",
+    "chipHelpSetupMessage": "Hjælp mig med at sætte min profil op",
     "chipDataHandling": "Hvordan håndteres mine data?",
     "chipDataHandlingMessage": "Hvordan håndterer Mera mine data?",
     "newChat": "Ny chat",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Kunne ikke lave emner til dette.",
     "topicGenRetry": "Prøv igen",
     "aiUsageNoticeGeneral": "Mera kan lave fejl, så tjek alt vigtigt.",
-    "factDeletePendingTitle": "Bliver fjernet fra din persona",
+    "factDeletePendingTitle": "Bliver fjernet fra din profil",
     "saveAsWritten": "Gem som jeg skrev det",
     "factDeleteRemove": "Fjern",
     "factDeleteKeep": "Behold",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Og det meste kan tages tilbage",
-            "body": "For at se registret åbner du Indstillinger, derefter Mera Protocol og derefter Persona-ændringslog.",
+            "body": "For at se registret åbner du Indstillinger, derefter Mera Protocol og derefter Ændringer i din profil.",
             "beforeAfter": {
               "before": "En vægtændring, et tilføjet emne eller et filter, du har fjernet: Disse har en Fortryd-knap, der sætter tingene tilbage, præcis som de var.",
               "after": "Nogle få kan ikke fortrydes, og det står der: At slette et faktum under oprydning eller fjerne et sted kasserer det, der skulle til for at genskabe det. Disse står i registret uden en Fortryd-knap ved siden af."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Ændringsloggen findes også her",
-            "body": "Persona-ændringslog, på samme skærm. Hver ændring af din profil i rækkefølge, nyeste først, med en Fortryd-knap ved dem, der kan fortrydes. Hvis dit feed er drevet hen et underligt sted, er det her, du finder ud af, hvornår det skete.",
+            "body": "Ændringer i din profil, på samme skærm. Hver ændring af din profil i rækkefølge, nyeste først, med en Fortryd-knap ved dem, der kan fortrydes. Hvis dit feed er drevet hen et underligt sted, er det her, du finder ud af, hvornår det skete.",
             "ask": "Hvordan ser jeg, hvad der har ændret min profil?"
           }
         }

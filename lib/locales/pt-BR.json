@@ -2331,7 +2331,7 @@
           },
           "take-it-back": {
             "headline": "E a maioria pode ser devolvida",
-            "body": "Para ver o registro, abra Configurações, depois Mera Protocol e depois Registro de mudança de persona.",
+            "body": "Para ver o registro, abra Configurações, depois Mera Protocol e depois Mudanças no seu perfil.",
             "beforeAfter": {
               "before": "Uma mudança de peso, um tópico adicionado, um filtro que você removeu: estes trazem um Reverter que coloca as coisas exatamente como eram.",
               "after": "Alguns não podem ser desfeitos e dizem assim: deletar um fato durante uma limpeza, ou remover um lugar, joga fora o que seria necessário para restaurar. Esses ficam no registro sem um Reverter perto."
@@ -2388,7 +2388,7 @@
           },
           "the-change-log": {
             "headline": "O registro de mudanças vive aqui também",
-            "body": "Registro de mudança de persona, na mesma tela. Toda mudança ao seu perfil em ordem, mais nova primeiro, com um Reverter nos que podem ser desfeitos. Se seu feed se desenrolou para algum lugar estranho, aqui é onde você descobre quando aconteceu.",
+            "body": "Mudanças no seu perfil, na mesma tela. Toda mudança ao seu perfil em ordem, mais nova primeiro, com um Reverter nos que podem ser desfeitos. Se seu feed se desenrolou para algum lugar estranho, aqui é onde você descobre quando aconteceu.",
             "ask": "Como vejo o que tem estado mudando meu perfil?"
           }
         }

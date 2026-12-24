@@ -907,7 +907,7 @@
         "stillLooking": "Dal yn chwilio"
       },
       "followIntro": {
-        "line": "Gadewch i ni ddechrau drwy ddilyn stori, a byddaf yn dal pob erthygl sy'n cyfateb iddi, ble bynnag y caiff ei chyhoeddi.",
+        "line": "Gadewch i ni ddechrau drwy ddilyn stori. Byddaf yn dal pob erthygl sy'n cyfateb iddi, ble bynnag y caiff ei chyhoeddi.",
         "continue": "Parhau"
       },
       "moments": {
@@ -1436,15 +1436,15 @@
     "title": "Mera",
     "aboutThisStory": "AM Y STORI HON",
     "earlierConversation": "Sgwrs gynharach",
-    "factSavedTitle": "Wedi'i gadw i'ch persona",
-    "factDeletedTitle": "Wedi'i dynnu o'ch persona",
+    "factSavedTitle": "Wedi'i gadw i'ch proffil",
+    "factDeletedTitle": "Wedi'i dynnu o'ch proffil",
     "factUpdatedTitle": "Dewisiadau wedi'u diweddaru",
     "chipAddLocation": "Ychwanegu ble rwy'n byw",
     "chipAddLocationMessage": "Rwyf eisiau dweud wrthych ble rwy'n byw",
     "chipShowFacts": "Dangos fy ffeithiau",
     "chipShowFactsMessage": "Beth ydych chi'n ei wybod amdanaf ar hyn o bryd?",
     "chipHelpSetup": "Helpwch fi i sefydlu",
-    "chipHelpSetupMessage": "Helpwch fi i sefydlu fy mhersona",
+    "chipHelpSetupMessage": "Helpwch fi i sefydlu fy mhroffil",
     "chipDataHandling": "Sut mae fy nata'n cael ei drin?",
     "chipDataHandlingMessage": "Sut mae Mera yn trin fy nata?",
     "newChat": "Sgwrs newydd",
@@ -1466,7 +1466,7 @@
     "topicGenFailed": "Methwyd creu pynciau ar gyfer hyn.",
     "topicGenRetry": "Ceisio eto",
     "aiUsageNoticeGeneral": "Gall Mera wneud camgymeriadau, felly gwiriwch unrhyw beth pwysig.",
-    "factDeletePendingTitle": "Bydd yn cael ei dynnu o'ch persona",
+    "factDeletePendingTitle": "Bydd yn cael ei dynnu o'ch proffil",
     "saveAsWritten": "Cadw fel y'i ysgrifennais.",
     "factDeleteRemove": "Tynnu",
     "factDeleteKeep": "Cadw",
@@ -2645,7 +2645,7 @@
           },
           "take-it-back": {
             "headline": "Ac mae'r rhan fwyaf ohono'n bosibl i'w ddadwneud",
-            "body": "I weld y cofnod, agor Gosodiadau, yna Mera Protocol, yna Log newidiadau Persona.",
+            "body": "I weld y cofnod, agor Gosodiadau, yna Mera Protocol, yna Newidiadau i'ch proffil.",
             "beforeAfter": {
               "before": "Mae newid pwysau, pwnc ychwanegol, neu hidlydd a dynnoch chi i gyd yn cynnwys Dadwneud sy'n rhoi pethau yn ôl yn union fel roedden nhw.",
               "after": "Ni ellir dadwneud ychydig ohonynt ac mae'r app yn dweud hynny: mae dileu ffaith yn ystod glanhau, neu dynnu lle, yn taflu'r hyn fyddai ei angen i'w hadfer. Mae'r rhain yn aros yn y log heb Ddadwneud wrth eu hymyl."
@@ -2702,7 +2702,7 @@
           },
           "the-change-log": {
             "headline": "Mae'r log newidiadau yma hefyd",
-            "body": "Log newidiadau Persona, ar yr un sgrin. Pob newid i'ch proffil mewn trefn, y newydd yn gyntaf, gyda Dadwneud ar y rhai y gellir eu dadwneud. Os yw eich porthiant wedi crwydro i rywle rhyfedd, dyma lle cewch wybod pryd y digwyddodd.",
+            "body": "Newidiadau i'ch proffil, ar yr un sgrin. Pob newid i'ch proffil mewn trefn, y newydd yn gyntaf, gyda Dadwneud ar y rhai y gellir eu dadwneud. Os yw eich porthiant wedi crwydro i rywle rhyfedd, dyma lle cewch wybod pryd y digwyddodd.",
             "ask": "Sut mae gweld beth sydd wedi bod yn newid fy mhroffil?"
           }
         }

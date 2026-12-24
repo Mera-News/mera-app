@@ -2325,7 +2325,7 @@
           },
           "take-it-back": {
             "headline": "Çoğu geri alınabilir",
-            "body": "Kaydı görmek için Ayarlar'ı, ardından Mera Protokolü'nü, ardından Persona değişiklik günlüğünü açın.",
+            "body": "Kaydı görmek için Ayarlar'ı, ardından Mera Protokolü'nü, ardından Profilinizdeki değişiklikleri açın.",
             "beforeAfter": {
               "before": "Ağırlık değişikliği, eklenen konu, kaldırdığı filtre: bunlar tam olarak nasıl geri koydukları bir Geri Al taşıyoruz.",
               "after": "Birkaçı geri alınamaz ve söyleyin: temizleme sırasında bir gerçeği silmek veya yer kaldırma, geri koymak için gerekli olanları atar. Onlar hiçbir Geri Al yanında oturum günlüğünde oturuyoruz."
@@ -2382,7 +2382,7 @@
           },
           "the-change-log": {
             "headline": "Değişim günlüğü burada da yaşıyor",
-            "body": "Persona değişim günlüğü, aynı ekranda. Her profil değişiklik sipariş, en yeni ilk, geri alanlar Geri Al ile. Akışın garip yere sürüklenmişse, orada olmuş oldu bulmak.",
+            "body": "Profilinizdeki değişiklikler, aynı ekranda. Her profil değişiklik sipariş, en yeni ilk, geri alanlar Geri Al ile. Akışın garip yere sürüklenmişse, orada olmuş oldu bulmak.",
             "ask": "Profilimi neyin değiştirdiğini nasıl görebilirim?"
           }
         }

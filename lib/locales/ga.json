@@ -1399,15 +1399,15 @@
     "title": "Mera",
     "aboutThisStory": "FAOI SHCÉAL SEO",
     "earlierConversation": "Comhrá roimhe seo",
-    "factSavedTitle": "Sábháilte i do phearsa",
-    "factDeletedTitle": "Bainte as do phearsa",
+    "factSavedTitle": "Sábháilte i do phróifíl",
+    "factDeletedTitle": "Bainte as do phróifíl",
     "factUpdatedTitle": "Roghanna nuashonraithe",
     "chipAddLocation": "Cuir leis cá bhfuil mé i mo chónaí",
     "chipAddLocationMessage": "Ba mhaith liom a insint duit cá bhfuil mé i mo chónaí",
     "chipShowFacts": "Taispeáin mo fhíricí",
     "chipShowFactsMessage": "Cad atá a fhios agat fúm faoi láthair?",
     "chipHelpSetup": "Cabhraigh liom a shocrú",
-    "chipHelpSetupMessage": "Cabhraigh liom mo phearsa a shocrú",
+    "chipHelpSetupMessage": "Cabhraigh liom mo phróifíl a shocrú",
     "chipDataHandling": "Conas a láimhseáiltear mo shonraí?",
     "chipDataHandlingMessage": "Conas a láimhseálann Mera mo shonraí?",
     "newChat": "Comhrá nua",
@@ -1429,7 +1429,7 @@
     "topicGenFailed": "Níorbh fhéidir topaicí a ghiniúint don seo.",
     "topicGenRetry": "Bain triail eile as",
     "aiUsageNoticeGeneral": "Is féidir le Mera botúin a dhéanamh, mar sin seiceáil aon rud tábhachtach.",
-    "factDeletePendingTitle": "Bainfear as do phearsa é",
+    "factDeletePendingTitle": "Bainfear as do phróifíl é",
     "saveAsWritten": "Sábháil mar a scríobh mé é",
     "factDeleteRemove": "Bain",
     "factDeleteKeep": "Coinnigh",
@@ -1627,7 +1627,7 @@
       "reassignTopic": "Ábhar athshannta",
       "mergeFacts": "Spéiseanna cumaisc",
       "revertChange": "Athrú cúlaithe",
-      "unknown": "Athrú ar an bpearsa",
+      "unknown": "Athrú ar an bpróifíl",
       "hygieneDeleteFact": "Fíric bainte",
       "addLocation": "Suíomh curtha leis",
       "deleteLocation": "Suíomh bainte",
@@ -2595,7 +2595,7 @@
           },
           "take-it-back": {
             "headline": "Agus is féidir an chuid is mó de a chúlghairm",
-            "body": "Chun an taifead a fheiceáil, oscail Socruithe, ansin Mera Protocol, ansin Logchomhad athruithe persona.",
+            "body": "Chun an taifead a fheiceáil, oscail Socruithe, ansin Mera Protocol, ansin Athruithe ar do phróifíl.",
             "beforeAfter": {
               "before": "Athrú meáchain, topaic breise, scagaire a bhain tú: tugann siad seo Cúlaigh a chuireann rudaí ar ais díreach mar a bhí siad.",
               "after": "Ní féidir cuid acu a chúlghairm agus deir siad sin: scriosadh fíric le linn glanta, nó áit a bhaint, scriosann siad an méid a bheadh riachtanach chun é a athchóiriú. Bíonn siad sin sa logchomhad gan Cúlaigh taobh leo."
@@ -2652,7 +2652,7 @@
           },
           "the-change-log": {
             "headline": "Tá an logchomhad athruithe anseo freisin",
-            "body": "Logchomhad athruithe persona, ar an scáileán céanna. Gach athrú ar do phróifíl in ord, is nuaí ar dtús, agus Cúlaigh ar na cinn is féidir a chúlghairm. Má tá do fhotha ag dul ar strae in áit aisteach, is anseo a fhaigheann tú amach cathain a tharla sé.",
+            "body": "Athruithe ar do phróifíl, ar an scáileán céanna. Gach athrú ar do phróifíl in ord, is nuaí ar dtús, agus Cúlaigh ar na cinn is féidir a chúlghairm. Má tá do fhotha ag dul ar strae in áit aisteach, is anseo a fhaigheann tú amach cathain a tharla sé.",
             "ask": "Conas a fheicim cad atá ag athrú mo phróifíle?"
           }
         }

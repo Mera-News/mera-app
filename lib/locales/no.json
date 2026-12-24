@@ -783,7 +783,7 @@
         "stillLooking": "Leter fortsatt"
       },
       "followIntro": {
-        "line": "La oss starte med å følge en sak, så fanger jeg opp hver artikkel som passer til den, uansett hvor den er publisert.",
+        "line": "La oss starte med å følge en sak. Jeg fanger opp hver artikkel som passer til den, uansett hvor den er publisert.",
         "continue": "Fortsett"
       },
       "moments": {
@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "OM DENNE HISTORIEN",
     "earlierConversation": "Tidligere samtale",
-    "factSavedTitle": "Lagret i personaen din",
-    "factDeletedTitle": "Fjernet fra personaen din",
+    "factSavedTitle": "Lagret i profilen din",
+    "factDeletedTitle": "Fjernet fra profilen din",
     "factUpdatedTitle": "Preferanser oppdatert",
     "chipAddLocation": "Legg til hvor jeg bor",
     "chipAddLocationMessage": "Jeg vil fortelle deg hvor jeg bor",
     "chipShowFacts": "Vis fakta om meg",
     "chipShowFactsMessage": "Hva vet du om meg akkurat nå?",
     "chipHelpSetup": "Hjelp meg å sette opp",
-    "chipHelpSetupMessage": "Hjelp meg å sette opp personaen min",
+    "chipHelpSetupMessage": "Hjelp meg å sette opp profilen min",
     "chipDataHandling": "Hvordan behandles dataene mine?",
     "chipDataHandlingMessage": "Hvordan håndterer Mera dataene mine?",
     "newChat": "Ny samtale",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Kunne ikke lage temaer for dette.",
     "topicGenRetry": "Prøv igjen",
     "aiUsageNoticeGeneral": "Mera kan gjøre feil, så sjekk alt som er viktig.",
-    "factDeletePendingTitle": "Blir fjernet fra personaen din",
+    "factDeletePendingTitle": "Blir fjernet fra profilen din",
     "saveAsWritten": "Lagre slik jeg skrev det",
     "factDeleteRemove": "Fjern",
     "factDeleteKeep": "Behold",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Og det meste kan angres",
-            "body": "For å se loggen, åpne Innstillinger, deretter Mera-protokollen og Endringslogg for profilen.",
+            "body": "For å se loggen, åpne Innstillinger, deretter Mera-protokollen og Endringer i profilen din.",
             "beforeAfter": {
               "before": "En vektendring, et lagt til emne eller et filter du fjernet: disse har en Angre-knapp som setter ting tilbake akkurat slik de var.",
               "after": "Noen få kan ikke angres, og det står der: å slette et faktum under en opprydding, eller fjerne et sted, kaster det som trengs for å gjenopprette det. Disse står i loggen uten Angre-knapp ved siden av."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Endringsloggen ligger her også",
-            "body": "Endringslogg for profilen, på samme skjerm. Hver endring i profilen din i rekkefølge, nyeste først, med en Angre-knapp på de som kan angres. Hvis feeden din har drevet et rart sted, er det her du finner ut når det skjedde.",
+            "body": "Endringer i profilen din, på samme skjerm. Hver endring i profilen din i rekkefølge, nyeste først, med en Angre-knapp på de som kan angres. Hvis feeden din har drevet et rart sted, er det her du finner ut når det skjedde.",
             "ask": "Hvordan ser jeg hva som har endret profilen min?"
           }
         }

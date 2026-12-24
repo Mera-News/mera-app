@@ -2336,7 +2336,7 @@
           },
           "take-it-back": {
             "headline": "Et la plupart de cela peut être repris",
-            "body": "L'enregistrement vit dans Paramètres, Mera Protocol, Journal de changement du personnage.",
+            "body": "L'enregistrement vit dans Paramètres, Mera Protocol, Modifications de votre profil.",
             "beforeAfter": {
               "before": "Un changement de poids, un sujet ajouté, un filtre que vous avez supprimé : ceux-ci portent un Rétablir qui met les choses exactement comme elles étaient.",
               "after": "Un peu ne peut pas être défait et le disent : supprimer un fait pendant un nettoyage, ou en supprimant un endroit, jette ce qui serait nécessaire pour le restaurer. Ceux-ci s'asseyent dans le journal sans Rétablir à côté d'eux."
@@ -2393,7 +2393,7 @@
           },
           "the-change-log": {
             "headline": "Le journal de changement vit ici aussi",
-            "body": "Journal de changement du personnage, sur le même écran. Chaque changement apporté à votre profil, dans l'ordre, le plus récent d'abord, avec un Rétablir sur ceux qui peuvent être annulés. Si votre fil a dérivé vers quelque chose d'étrange, c'est ici que vous découvrez quand cela s'est produit.",
+            "body": "Modifications de votre profil, sur le même écran. Chaque changement apporté à votre profil, dans l'ordre, le plus récent d'abord, avec un Rétablir sur ceux qui peuvent être annulés. Si votre fil a dérivé vers quelque chose d'étrange, c'est ici que vous découvrez quand cela s'est produit.",
             "ask": "Comment je vois ce qui a changé mon profil ?"
           }
         }

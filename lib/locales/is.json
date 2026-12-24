@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "UM ÞESSA FRÉTT",
     "earlierConversation": "Fyrra samtal",
-    "factSavedTitle": "Vistað í sniðinu þínu",
-    "factDeletedTitle": "Fjarlægt úr sniðinu þínu",
+    "factSavedTitle": "Vistað í prófílnum þínum",
+    "factDeletedTitle": "Fjarlægt úr prófílnum þínum",
     "factUpdatedTitle": "Óskir uppfærðar",
     "chipAddLocation": "Bæta við hvar ég bý",
     "chipAddLocationMessage": "Mig langar að segja þér hvar ég bý",
     "chipShowFacts": "Sýna upplýsingarnar mínar",
     "chipShowFactsMessage": "Hvað veistu núna um mig?",
     "chipHelpSetup": "Hjálpaðu mér að setja upp",
-    "chipHelpSetupMessage": "Hjálpaðu mér að setja upp sniðið mitt",
+    "chipHelpSetupMessage": "Hjálpaðu mér að setja upp prófílinn minn",
     "chipDataHandling": "Hvernig er farið með gögnin mín?",
     "chipDataHandlingMessage": "Hvernig fer Mera með gögnin mín?",
     "newChat": "Nýtt spjall",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Ekki tókst að búa til efnisflokka fyrir þetta.",
     "topicGenRetry": "Reyna aftur",
     "aiUsageNoticeGeneral": "Mera getur gert mistök, svo athugaðu allt sem skiptir máli.",
-    "factDeletePendingTitle": "Verður fjarlægt úr sniðinu þínu",
+    "factDeletePendingTitle": "Verður fjarlægt úr prófílnum þínum",
     "saveAsWritten": "Vista eins og ég skrifaði",
     "factDeleteRemove": "Fjarlægja",
     "factDeleteKeep": "Halda",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Og flest af þessu er hægt að taka til baka",
-            "body": "Til að sjá skrána, opnaðu Stillingar, síðan Mera-samskiptareglur, síðan Breytingaskrá persónu.",
+            "body": "Til að sjá skrána, opnaðu Stillingar, síðan Mera-samskiptareglur, síðan Breytingar á prófílnum þínum.",
             "beforeAfter": {
               "before": "Breyting á vægi, bætt við efni, sía sem þú fjarlægðir: þessu fylgir Afturkalla sem setur hlutina aftur nákvæmlega eins og þeir voru.",
               "after": "Fáeinar breytingar er ekki hægt að afturkalla og það kemur fram: að eyða staðreynd við hreinsun, eða fjarlægja stað, hendir því sem þyrfti til að endurheimta hana. Þær eru í skránni án Afturkalla við hlið sér."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Breytingaskráin er líka hér",
-            "body": "Breytingaskrá persónu, á sama skjá. Hver breyting á prófílnum þínum í röð, nýjasta fyrst, með Afturkalla við þær sem hægt er að afturkalla. Ef straumurinn þinn hefur færst eitthvert skrýtið, hér kemstu að því hvenær það gerðist.",
+            "body": "Breytingar á prófílnum þínum, á sama skjá. Hver breyting á prófílnum þínum í röð, nýjasta fyrst, með Afturkalla við þær sem hægt er að afturkalla. Ef straumurinn þinn hefur færst eitthvert skrýtið, hér kemstu að því hvenær það gerðist.",
             "ask": "Hvernig sé ég hvað hefur verið að breyta prófílnum mínum?"
           }
         }

@@ -1307,7 +1307,7 @@
       "reassignTopic": "Thema neu zugeordnet",
       "mergeFacts": "Interessen zusammengeführt",
       "revertChange": "Änderung rückgängig gemacht",
-      "unknown": "Persona-Änderung",
+      "unknown": "Profiländerung",
       "hygieneDeleteFact": "Fakt entfernt",
       "addLocation": "Ort hinzugefügt",
       "deleteLocation": "Ort entfernt",
@@ -2323,7 +2323,7 @@
           },
           "take-it-back": {
             "headline": "Und die meisten davon können zurückgenommen werden",
-            "body": "Du findest den Verlauf, wenn du Einstellungen öffnest, dann Mera Protocol, dann Persona-Änderungsprotokoll.",
+            "body": "Du findest den Verlauf, wenn du Einstellungen öffnest, dann Mera Protocol, dann Änderungen an deinem Profil.",
             "beforeAfter": {
               "before": "Ein Gewichts-Änderung, ein hinzugefügtes Thema, ein Filter du entferntest: Diese tragen ein Rückgängigmachen, das Dinge genau zurück setzt wie sie waren.",
               "after": "Ein paar können nicht rückgängig gemacht werden und sagen so: Einen Fakt während ein Aufräumen löschen oder das Entfernen eines Ortes wirft fort was zurückgestellt werden würde. Diese sitzen im Protokoll mit kein Rückgängigmachen neben ihnen."
@@ -2380,7 +2380,7 @@
           },
           "the-change-log": {
             "headline": "Das Änderungsprotokoll lebt hier auch",
-            "body": "Persona-Änderungsprotokoll auf dem gleichen Bildschirm. Jede Änderung zu deinem Profil in Reihenfolge, neueste zuerst mit ein Rückgängigmachen auf den das kann sein rückgängig gemacht. Wenn dein Feed irgendwo ungerade treibt, das ist wo du findest heraus wann es passierte.",
+            "body": "Änderungen an deinem Profil auf dem gleichen Bildschirm. Jede Änderung zu deinem Profil in Reihenfolge, neueste zuerst mit ein Rückgängigmachen auf den das kann sein rückgängig gemacht. Wenn dein Feed irgendwo ungerade treibt, das ist wo du findest heraus wann es passierte.",
             "ask": "Wie sehe ich was mein Profil ändert gewesen?"
           }
         }

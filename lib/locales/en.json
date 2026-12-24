@@ -787,7 +787,7 @@
         "stillLooking": "Still looking"
       },
       "followIntro": {
-        "line": "Let's start with following a story, I'll catch every article that matches it, wherever it's published.",
+        "line": "Let's start with following a story. I'll catch every article that matches it, wherever it's published.",
         "continue": "Continue"
       },
       "moments": {
@@ -1299,15 +1299,15 @@
     "title": "Mera",
     "aboutThisStory": "ABOUT THIS STORY",
     "earlierConversation": "Earlier conversation",
-    "factSavedTitle": "Saved to your persona",
-    "factDeletedTitle": "Removed from your persona",
+    "factSavedTitle": "Saved to your profile",
+    "factDeletedTitle": "Removed from your profile",
     "factUpdatedTitle": "Preferences updated",
     "chipAddLocation": "Add where I live",
     "chipAddLocationMessage": "I want to tell you where I live",
     "chipShowFacts": "Show my facts",
     "chipShowFactsMessage": "What do you currently know about me?",
     "chipHelpSetup": "Help me set up",
-    "chipHelpSetupMessage": "Help me set up my persona",
+    "chipHelpSetupMessage": "Help me set up my profile",
     "chipDataHandling": "How is my data handled?",
     "chipDataHandlingMessage": "How does Mera handle my data?",
     "newChat": "New chat",
@@ -1329,7 +1329,7 @@
     "topicGenFailed": "Couldn't generate topics for this.",
     "topicGenRetry": "Retry",
     "aiUsageNoticeGeneral": "Mera can make mistakes, so check anything important.",
-    "factDeletePendingTitle": "Will be removed from your persona",
+    "factDeletePendingTitle": "Will be removed from your profile",
     "saveAsWritten": "Save as I wrote it",
     "factDeleteRemove": "Remove",
     "factDeleteKeep": "Keep",
@@ -1524,7 +1524,7 @@
       "reassignTopic": "Reassigned topic",
       "mergeFacts": "Merged interests",
       "revertChange": "Reverted a change",
-      "unknown": "Persona change",
+      "unknown": "Profile change",
       "hygieneDeleteFact": "Removed fact",
       "addLocation": "Added location",
       "deleteLocation": "Removed location",
@@ -2456,7 +2456,7 @@
           },
           "take-it-back": {
             "headline": "And most of it can be taken back",
-            "body": "To see the record, open Settings, then Mera Protocol, then Persona change log.",
+            "body": "To see the record, open Settings, then Mera Protocol, then Changes to your profile.",
             "beforeAfter": {
               "before": "A weight change, an added topic, a filter you removed: these carry a Revert that puts things back exactly as they were.",
               "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Revert beside them."
@@ -2513,7 +2513,7 @@
           },
           "the-change-log": {
             "headline": "The change log lives here too",
-            "body": "Persona change log, on the same screen. Every change to your profile in order, newest first, with a Revert on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
+            "body": "Changes to your profile, on the same screen. Every change to your profile in order, newest first, with a Revert on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "How do I see what has been changing my profile?"
           }
         }

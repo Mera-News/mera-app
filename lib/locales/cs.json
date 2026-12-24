@@ -2545,7 +2545,7 @@
           },
           "take-it-back": {
             "headline": "A většinu lze vzít zpět",
-            "body": "Záznam zobrazíte tak, že otevřete Nastavení, pak Mera Protocol a potom Protokol změn persony.",
+            "body": "Záznam zobrazíte tak, že otevřete Nastavení, pak Mera Protocol a potom Změny tvého profilu.",
             "beforeAfter": {
               "before": "Změna váhy, přidané téma nebo odstraněný filtr: u těchto položek je tlačítko Vrátit, které vše uvede přesně do původního stavu.",
               "after": "Některé změny nelze vrátit a jsou tak označené: smazání údaje při úklidu nebo odstranění místa zahodí to, co by bylo potřeba k obnovení. Ty jsou v protokolu bez tlačítka Vrátit."
@@ -2602,7 +2602,7 @@
           },
           "the-change-log": {
             "headline": "Protokol změn je také tady",
-            "body": "Protokol změn persony je na stejné obrazovce. Každá změna vašeho profilu je uvedená v pořadí, od nejnovější, a u těch, které lze vrátit, je tlačítko Vrátit. Pokud se váš výběr zpráv zatoulal někam divně, tady zjistíte, kdy se to stalo.",
+            "body": "Změny tvého profilu je na stejné obrazovce. Každá změna vašeho profilu je uvedená v pořadí, od nejnovější, a u těch, které lze vrátit, je tlačítko Vrátit. Pokud se váš výběr zpráv zatoulal někam divně, tady zjistíte, kdy se to stalo.",
             "ask": "Jak zjistím, co mění můj profil?"
           }
         }

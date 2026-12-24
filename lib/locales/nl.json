@@ -1307,7 +1307,7 @@
       "reassignTopic": "Onderwerp opnieuw toegewezen",
       "mergeFacts": "Interesses samengevoegd",
       "revertChange": "Een wijziging teruggedraaid",
-      "unknown": "Persona-wijziging",
+      "unknown": "Profielwijziging",
       "hygieneDeleteFact": "Feit verwijderd",
       "addLocation": "Locatie toegevoegd",
       "deleteLocation": "Locatie verwijderd",
@@ -2323,7 +2323,7 @@
           },
           "take-it-back": {
             "headline": "En de meeste kunnen teruggenomen worden",
-            "body": "Je vindt het overzicht via Instellingen, dan Mera Protocol, dan Persona-wijzigingslogboek.",
+            "body": "Je vindt het overzicht via Instellingen, dan Mera Protocol, dan Wijzigingen in je profiel.",
             "beforeAfter": {
               "before": "Een gewichtswijziging, een toegevoegd onderwerp, een filter dat je verwijderde: deze dragen een Terugkeren die dingen precies terugzet.",
               "after": "Een paar kunnen niet ongedaan worden gemaakt en zeggen dit: feiten verwijderen tijdens een opschoning, of het verwijderen van een plaats, gooien weg wat nodig zou zijn om het terug te stellen. Die zitten in het logboek zonder Terugkeren ernaast."
@@ -2380,7 +2380,7 @@
           },
           "the-change-log": {
             "headline": "Het wijzigingslogboek leeft hier ook",
-            "body": "Persona-wijzigingslogboek op hetzelfde scherm. Elke wijziging van je profiel in volgorde, nieuwste eerst, met een Terugkeren op de dingen die ongedaan kunnen worden gemaakt. Als je feed ergens vreemd naar toe is afgedreven, is dit waar je ontdekt wanneer het gebeurde.",
+            "body": "Wijzigingen in je profiel op hetzelfde scherm. Elke wijziging van je profiel in volgorde, nieuwste eerst, met een Terugkeren op de dingen die ongedaan kunnen worden gemaakt. Als je feed ergens vreemd naar toe is afgedreven, is dit waar je ontdekt wanneer het gebeurde.",
             "ask": "Hoe zie ik wat mijn profiel verandert?"
           }
         }

@@ -783,7 +783,7 @@
         "stillLooking": "Otsin veel"
       },
       "followIntro": {
-        "line": "Alustame loo jälgimisega, ma leian iga sellega sobiva artikli, ükskõik kus see on avaldatud.",
+        "line": "Alustame loo jälgimisega. Ma leian iga sellega sobiva artikli, ükskõik kus see on avaldatud.",
         "continue": "Jätka"
       },
       "moments": {
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Enamiku saab ka tagasi võtta",
-            "body": "Logi vaatamiseks ava Seaded, seejärel Mera protokoll, seejärel Persona muutuste logi.",
+            "body": "Logi vaatamiseks ava Seaded, seejärel Mera protokoll, seejärel Muudatused su profiilis.",
             "beforeAfter": {
               "before": "Kaalumuudatus, lisatud teema või eemaldatud filter: nende juures on Võta tagasi, mis paneb asjad täpselt tagasi sellisena, nagu need olid.",
               "after": "Mõnda ei saa tagasi võtta ja see öeldakse ka välja: faktide kustutamine koristuse käigus või koha eemaldamine viskab ära selle, mis oleks vaja taastamiseks. Need on logis ilma Võta tagasi nuputa."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Muudatuste logi on ka siin",
-            "body": "Persona muutuste logi on samal ekraanil. Iga muudatus sinu profiilis järjekorras, uusim ees, ja tagasi võetavate juures on Võta tagasi. Kui su voog on kuhugi kummalisse suunda läinud, siis siit näed, millal see juhtus.",
+            "body": "Muudatused su profiilis on samal ekraanil. Iga muudatus sinu profiilis järjekorras, uusim ees, ja tagasi võetavate juures on Võta tagasi. Kui su voog on kuhugi kummalisse suunda läinud, siis siit näed, millal see juhtus.",
             "ask": "Kuidas näen, mis on minu profiili muutnud?"
           }
         }

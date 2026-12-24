@@ -1325,15 +1325,15 @@
     "title": "Mera",
     "aboutThisStory": "DESPRE ACEASTĂ POVESTE",
     "earlierConversation": "Conversație anterioară",
-    "factSavedTitle": "Salvat în persona ta",
-    "factDeletedTitle": "Șters din persona ta",
+    "factSavedTitle": "Salvat în profilul tău",
+    "factDeletedTitle": "Șters din profilul tău",
     "factUpdatedTitle": "Preferințe actualizate",
     "chipAddLocation": "Adaugă unde locuiesc",
     "chipAddLocationMessage": "Vreau să-ți spun unde locuiesc",
     "chipShowFacts": "Arată-mi datele mele",
     "chipShowFactsMessage": "Ce știi acum despre mine?",
     "chipHelpSetup": "Ajută-mă să configurez",
-    "chipHelpSetupMessage": "Ajută-mă să configurez persona mea",
+    "chipHelpSetupMessage": "Ajută-mă să configurez profilul meu",
     "chipDataHandling": "Cum sunt tratate datele mele?",
     "chipDataHandlingMessage": "Cum tratează Mera datele mele?",
     "newChat": "Conversație nouă",
@@ -1355,7 +1355,7 @@
     "topicGenFailed": "Nu am putut genera subiecte pentru asta.",
     "topicGenRetry": "Reîncearcă",
     "aiUsageNoticeGeneral": "Mera poate greși, așa că verifică tot ce este important.",
-    "factDeletePendingTitle": "Va fi șters din persona ta",
+    "factDeletePendingTitle": "Va fi șters din profilul tău",
     "saveAsWritten": "Salvează așa cum am scris",
     "factDeleteRemove": "Șterge",
     "factDeleteKeep": "Păstrează",
@@ -2495,7 +2495,7 @@
           },
           "take-it-back": {
             "headline": "Și cea mai mare parte se poate anula",
-            "body": "Ca să vezi înregistrarea, deschide Setări, apoi Protocolul Mera, apoi Jurnalul modificărilor profilului.",
+            "body": "Ca să vezi înregistrarea, deschide Setări, apoi Protocolul Mera, apoi Modificări ale profilului tău.",
             "beforeAfter": {
               "before": "O schimbare de pondere, un subiect adăugat, un filtru eliminat: acestea au un buton Revino care readuce lucrurile exact cum erau.",
               "after": "Câteva nu pot fi anulate și o spun: ștergerea unui fapt în timpul unei curățări sau eliminarea unui loc aruncă ce ar fi fost necesar pentru a-l restaura. Acestea rămân în jurnal fără buton Revino alături."
@@ -2552,7 +2552,7 @@
           },
           "the-change-log": {
             "headline": "Jurnalul de schimbări este și aici",
-            "body": "Jurnalul modificărilor profilului, pe același ecran. Fiecare schimbare la profilul tău, în ordine, cea mai nouă prima, cu Revino la cele care pot fi anulate. Dacă feedul tău a ajuns undeva ciudat, aici afli când s-a întâmplat.",
+            "body": "Modificări ale profilului tău, pe același ecran. Fiecare schimbare la profilul tău, în ordine, cea mai nouă prima, cu Revino la cele care pot fi anulate. Dacă feedul tău a ajuns undeva ciudat, aici afli când s-a întâmplat.",
             "ask": "Cum văd ce a schimbat profilul meu?"
           }
         }

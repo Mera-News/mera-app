@@ -876,7 +876,7 @@
         "stillLooking": "Għadni qed infittex"
       },
       "followIntro": {
-        "line": "Ejja nibdew billi ssegwi storja, u jien niġbor kull artiklu li jaqbel magħha, kullimkien fejn ikun ippubblikat.",
+        "line": "Ejja nibdew billi ssegwi storja. Jien niġbor kull artiklu li jaqbel magħha, kullimkien fejn ikun ippubblikat.",
         "continue": "Kompli"
       },
       "moments": {
@@ -1399,15 +1399,15 @@
     "title": "Mera",
     "aboutThisStory": "DWAR DIN L-ISTORJA",
     "earlierConversation": "Konverżazzjoni preċedenti",
-    "factSavedTitle": "Issejvjat fil-persona tiegħek",
-    "factDeletedTitle": "Tneħħa mill-persona tiegħek",
+    "factSavedTitle": "Issejvjat fil-profil tiegħek",
+    "factDeletedTitle": "Tneħħa mill-profil tiegħek",
     "factUpdatedTitle": "Preferenzi aġġornati",
     "chipAddLocation": "Żid fejn ngħix",
     "chipAddLocationMessage": "Irrid ngħidlek fejn ngħix",
     "chipShowFacts": "Uri l-fatti tiegħi",
     "chipShowFactsMessage": "X'taf bħalissa dwari?",
     "chipHelpSetup": "Għinni nsetta",
-    "chipHelpSetupMessage": "Għinni nsetta l-persona tiegħi",
+    "chipHelpSetupMessage": "Għinni nsetta l-profil tiegħi",
     "chipDataHandling": "Kif jiġi ġestit id-data tiegħi?",
     "chipDataHandlingMessage": "Kif jiġi ġestit id-data tiegħi minn Mera?",
     "newChat": "Konverżazzjoni ġdida",
@@ -1429,7 +1429,7 @@
     "topicGenFailed": "Ma stajniex noħolqu temi għal dan.",
     "topicGenRetry": "Erġa' pprova",
     "aiUsageNoticeGeneral": "Mera tista' tagħmel żbalji, allura iċċekkja kull ħaġa importanti.",
-    "factDeletePendingTitle": "Se jitneħħa mill-persona tiegħek",
+    "factDeletePendingTitle": "Se jitneħħa mill-profil tiegħek",
     "saveAsWritten": "Issejvja kif ktibtu",
     "factDeleteRemove": "Neħħi",
     "factDeleteKeep": "Żomm",
@@ -1627,7 +1627,7 @@
       "reassignTopic": "Assenjajt mill-ġdid suġġett",
       "mergeFacts": "Għaqqadt l-interessi",
       "revertChange": "Dawwart bidla lura",
-      "unknown": "Bidla fil-persona",
+      "unknown": "Bidla fil-profil",
       "hygieneDeleteFact": "Neħħejt fatt",
       "addLocation": "Żidt post",
       "deleteLocation": "Neħħejt post",
@@ -2595,7 +2595,7 @@
           },
           "take-it-back": {
             "headline": "U ħafna minnu jista' jitneħħa",
-            "body": "Biex tara r-rekord, iftaħ Settings, imbagħad Mera Protocol, imbagħad Log tal-bidliet tal-persona.",
+            "body": "Biex tara r-rekord, iftaħ Settings, imbagħad Mera Protocol, imbagħad Bidliet fil-profil tiegħek.",
             "beforeAfter": {
               "before": "Bidla fil-piż, suġġett miżjud, jew filtru li tneħħa: dawn għandhom Annulla li jerġa' jqiegħed kollox eżattament kif kien.",
               "after": "Ftit minnhom ma jistgħux jiġu annullati u jgħidu dan: it-tneħħija ta' fatt waqt tindif, jew it-tneħħija ta' post, titfa' dak li kien ikun meħtieġ biex jerġa' jinġieb lura. Dawn jibqgħu fil-log mingħajr Annulla viċin tagħhom."
@@ -2652,7 +2652,7 @@
           },
           "the-change-log": {
             "headline": "Il-log tal-bidliet hawn ukoll",
-            "body": "Log tal-bidliet tal-persona, fuq l-istess screen. Kull bidla fil-profil tiegħek f'ordni, l-aktar ġdida l-ewwel, b'Annulla fuq dawk li jistgħu jitneħħew. Jekk il-feed tiegħek ġie mdaħħal f'post stramb, hawn tiskopri meta seħħ.",
+            "body": "Bidliet fil-profil tiegħek, fuq l-istess screen. Kull bidla fil-profil tiegħek f'ordni, l-aktar ġdida l-ewwel, b'Annulla fuq dawk li jistgħu jitneħħew. Jekk il-feed tiegħek ġie mdaħħal f'post stramb, hawn tiskopri meta seħħ.",
             "ask": "Kif nara x'qed ibiddel il-profil tiegħi?"
           }
         }

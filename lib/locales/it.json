@@ -2331,7 +2331,7 @@
           },
           "take-it-back": {
             "headline": "E la maggior parte di esso può essere ripreso",
-            "body": "Il registro si trova in Impostazioni, poi Mera Protocol, poi Registro modifiche persona.",
+            "body": "Il registro si trova in Impostazioni, poi Mera Protocol, poi Modifiche al tuo profilo.",
             "beforeAfter": {
               "before": "Un cambio di peso, un argomento aggiunto, un filtro rimosso: questi portano un Annulla che rimette le cose esattamente come erano.",
               "after": "Pochi non possono essere annullati e lo dicono: eliminare un fatto durante una pulizia, o rimuovere un luogo, butta via quello che sarebbe necessario per ripristinarlo. Quelli siedono nel registro senza Annulla accanto a loro."
@@ -2388,7 +2388,7 @@
           },
           "the-change-log": {
             "headline": "Il registro dei cambiamenti vive anche qui",
-            "body": "Registro modifiche persona, sulla stessa schermata. Ogni cambiamento al tuo profilo in ordine, il più nuovo per primo, con un Annulla su quelli che possono essere annullati. Se il tuo feed è andato alla deriva da qualche parte strano, qui è dove scopri quando è successo.",
+            "body": "Modifiche al tuo profilo, sulla stessa schermata. Ogni cambiamento al tuo profilo in ordine, il più nuovo per primo, con un Annulla su quelli che possono essere annullati. Se il tuo feed è andato alla deriva da qualche parte strano, qui è dove scopri quando è successo.",
             "ask": "Come vedo cosa è stato cambiando il mio profilo?"
           }
         }

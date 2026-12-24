@@ -1381,7 +1381,7 @@
       "reassignTopic": "Przypisano temat ponownie",
       "mergeFacts": "Połączono zainteresowania",
       "revertChange": "Cofnięto zmianę",
-      "unknown": "Zmiana persony",
+      "unknown": "Zmiana profilu",
       "hygieneDeleteFact": "Usunięto fakt",
       "addLocation": "Dodano lokalizację",
       "deleteLocation": "Usunięto lokalizację",
@@ -2417,7 +2417,7 @@
           },
           "take-it-back": {
             "headline": "I większość tego można cofnąć",
-            "body": "Aby zobaczyć ten zapis, otwórz Ustawienia, potem Mera Protocol, a potem Dziennik zmian osoby.",
+            "body": "Aby zobaczyć ten zapis, otwórz Ustawienia, potem Mera Protocol, a potem Zmiany w Twoim profilu.",
             "beforeAfter": {
               "before": "Zmiana wagi, dodany temat, filtr, który usunąłeś: noszą Cofnięcie, które mnie dokładnie takie, jakie były.",
               "after": "Kilka nie może być cofnięte i mówi tak: usunięcie faktu podczas czyszczenia lub usunięcie miejsca, wyrzuca, co byłoby potrzebne do przywrócenia. Te siedzą w logu bez Cofnięcia obok nich."
@@ -2474,7 +2474,7 @@
           },
           "the-change-log": {
             "headline": "Dziennik zmian żyje tutaj też",
-            "body": "Dziennik zmian osoby, na tym samym ekranie. Każda zmiana Twojego profilu w porządku, najnowsze pierwsze, z Cofnięciem na tych, które mogą być cofnięte. Jeśli Twój kanał zadryfował gdzieś dziwnie, to jest gdzie się dowiaduje, kiedy to się stało.",
+            "body": "Zmiany w Twoim profilu, na tym samym ekranie. Każda zmiana Twojego profilu w porządku, najnowsze pierwsze, z Cofnięciem na tych, które mogą być cofnięte. Jeśli Twój kanał zadryfował gdzieś dziwnie, to jest gdzie się dowiaduje, kiedy to się stało.",
             "ask": "Jak zobaczyć, co zmieniało mój profil?"
           }
         }

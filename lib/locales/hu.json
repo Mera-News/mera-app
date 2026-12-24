@@ -783,7 +783,7 @@
         "stillLooking": "Még keresem"
       },
       "followIntro": {
-        "line": "Kezdjük azzal, hogy követsz egy történetet, a Mera pedig minden hozzá illő cikket megtalál, bárhol jelent meg.",
+        "line": "Kezdjük azzal, hogy követsz egy történetet. A Mera pedig minden hozzá illő cikket megtalál, bárhol jelent meg.",
         "continue": "Tovább"
       },
       "moments": {
@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "ERRŐL A TÖRTÉNETRŐL",
     "earlierConversation": "Korábbi beszélgetés",
-    "factSavedTitle": "Mentve a személyes profilodba",
-    "factDeletedTitle": "Eltávolítva a személyes profilodból",
+    "factSavedTitle": "Mentve a profilodba",
+    "factDeletedTitle": "Eltávolítva a profilodból",
     "factUpdatedTitle": "Beállítások frissítve",
     "chipAddLocation": "Hol élek megadása",
     "chipAddLocationMessage": "Szeretném elmondani, hol élek",
     "chipShowFacts": "Adataim megjelenítése",
     "chipShowFactsMessage": "Mit tudsz most rólam?",
     "chipHelpSetup": "Segíts beállítani",
-    "chipHelpSetupMessage": "Segíts beállítani a személyes profilomat",
+    "chipHelpSetupMessage": "Segíts beállítani a profilomat",
     "chipDataHandling": "Hogyan kezelitek az adataimat?",
     "chipDataHandlingMessage": "Hogyan kezeli a Mera az adataimat?",
     "newChat": "Új csevegés",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Nem sikerült témákat létrehozni ehhez.",
     "topicGenRetry": "Újra",
     "aiUsageNoticeGeneral": "A Mera tévedhet, ezért ellenőrizd a fontos dolgokat.",
-    "factDeletePendingTitle": "El lesz távolítva a személyes profilodból",
+    "factDeletePendingTitle": "El lesz távolítva a profilodból",
     "saveAsWritten": "Mentés úgy, ahogy írtam",
     "factDeleteRemove": "Eltávolítás",
     "factDeleteKeep": "Megtartás",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "A legtöbb dolog pedig visszavonható",
-            "body": "A napló megtekintéséhez nyisd meg a Beállításokat, majd a Mera Protokollt, majd a Persona változásnapló pontot.",
+            "body": "A napló megtekintéséhez nyisd meg a Beállításokat, majd a Mera Protokollt, majd a Változások a profilodon pontot.",
             "beforeAfter": {
               "before": "Egy súlymódosítás, egy hozzáadott téma vagy egy eltávolított szűrő: ezeknél van Visszavonás gomb, amely pontosan visszaállítja az eredeti állapotot.",
               "after": "Néhány dolog nem vonható vissza, és ezt ki is mondja: egy tény törlése takarítás közben, vagy egy hely eltávolítása, mert ezzel elvész az, ami a visszaállításhoz kellene. Ezek a naplóban vannak, Visszavonás gomb nélkül."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "A változásnapló is itt van",
-            "body": "A Persona változásnapló ugyanazon a képernyőn található. Minden változás a profilodon sorrendben, a legújabb elöl, a visszavonható elemeknél Visszavonás gombbal. Ha a hírfolyamod valami furcsa irányba sodródott, itt derülhet ki, mikor történt.",
+            "body": "A Változások a profilodon ugyanazon a képernyőn található. Minden változás a profilodon sorrendben, a legújabb elöl, a visszavonható elemeknél Visszavonás gombbal. Ha a hírfolyamod valami furcsa irányba sodródott, itt derülhet ki, mikor történt.",
             "ask": "Hogyan láthatom, mi változtatta a profilomat?"
           }
         }

@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "SA KI NAN ISTWA SA A",
     "earlierConversation": "Konvèsasyon anvan an",
-    "factSavedTitle": "Sove nan pèsonaj ou",
-    "factDeletedTitle": "Retire nan pèsonaj ou",
+    "factSavedTitle": "Sove nan pwofil ou",
+    "factDeletedTitle": "Retire nan pwofil ou",
     "factUpdatedTitle": "Preferans yo ajou",
     "chipAddLocation": "Ajoute kote m abite",
     "chipAddLocationMessage": "Mwen vle di ou kote m abite",
     "chipShowFacts": "Montre fè mwen yo",
     "chipShowFactsMessage": "Kisa ou konnen sou mwen kounye a?",
     "chipHelpSetup": "Ede m konfigire",
-    "chipHelpSetupMessage": "Ede m konfigire pèsonaj mwen an",
+    "chipHelpSetupMessage": "Ede m konfigire pwofil mwen an",
     "chipDataHandling": "Kijan done mwen yo trete?",
     "chipDataHandlingMessage": "Kijan Mera trete done mwen yo?",
     "newChat": "Nouvo konvèsasyon",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Nou pa t kapab jenere sijè pou sa a.",
     "topicGenRetry": "Eseye ankò",
     "aiUsageNoticeGeneral": "Mera ka fè erè, kidonk verifye nenpòt bagay ki enpòtan.",
-    "factDeletePendingTitle": "Va retire nan pèsonaj ou",
+    "factDeletePendingTitle": "Va retire nan pwofil ou",
     "saveAsWritten": "Sove jan m ekri l",
     "factDeleteRemove": "Retire",
     "factDeleteKeep": "Kenbe",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Epi pifò bagay ka retire",
-            "body": "Pou wè dosye a, louvri Paramèt, apre Mera Protocol, apre Istwa chanjman Persona.",
+            "body": "Pou wè dosye a, louvri Paramèt, apre Mera Protocol, apre Chanjman nan pwofil ou.",
             "beforeAfter": {
               "before": "Yon chanjman pwa, yon sijè ki ajoute, yon filtè ou retire: bagay sa yo gen yon Anile ki remèt bagay yo jis jan yo te ye.",
               "after": "Gen kèk bagay ki pa ka defèt e yo di sa: efase yon enfòmasyon pandan yon netwayaj, oswa retire yon kote, detwi sa ki ta nesesè pou remèt li. Yo rete nan istwa a san Anile akote yo."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Istwa chanjman an nan kote sa a tou",
-            "body": "Istwa chanjman Persona, nan menm ekran an. Chak chanjman sou pwofil ou nan lòd, pi nouvo a an premye, ak yon Anile sou sa ki ka defèt. Si fil nouvèl ou a pran yon direksyon etranj, se la ou ka wè ki lè sa te pase.",
+            "body": "Chanjman nan pwofil ou, nan menm ekran an. Chak chanjman sou pwofil ou nan lòd, pi nouvo a an premye, ak yon Anile sou sa ki ka defèt. Si fil nouvèl ou a pran yon direksyon etranj, se la ou ka wè ki lè sa te pase.",
             "ask": "Kijan pou m wè ki bagay ki ap chanje pwofil mwen?"
           }
         }

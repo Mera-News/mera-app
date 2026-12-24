@@ -845,7 +845,7 @@
         "stillLooking": "Vis dar ieškoma"
       },
       "followIntro": {
-        "line": "Pradėkime nuo istorijos sekimo, Mera surinks kiekvieną ją atitinkantį straipsnį, kur tik jis būtų paskelbtas.",
+        "line": "Pradėkime nuo istorijos sekimo. Mera surinks kiekvieną ją atitinkantį straipsnį, kur tik jis būtų paskelbtas.",
         "continue": "Tęsti"
       },
       "moments": {
@@ -2545,7 +2545,7 @@
           },
           "take-it-back": {
             "headline": "Ir didžiąją dalį galima atšaukti",
-            "body": "Norint pamatyti įrašą, atidarykite Nustatymai, tada Mera protokolas, tada Profilio pakeitimų žurnalas.",
+            "body": "Norint pamatyti įrašą, atidarykite Nustatymai, tada Mera protokolas, tada Profilio pakeitimai.",
             "beforeAfter": {
               "before": "Svorio pakeitimas, pridėta tema, pašalintas filtras: prie šių yra Atšaukti, kuris grąžina viską tiksliai taip, kaip buvo.",
               "after": "Kai kurių negalima atšaukti, ir apie tai pasakoma: pašalinus faktą valymo metu arba pašalinus vietą, prarandama tai, kas reikalinga atkurti. Tokie įrašai žurnale pateikiami be Atšaukti mygtuko."
@@ -2602,7 +2602,7 @@
           },
           "the-change-log": {
             "headline": "Pakeitimų žurnalas taip pat čia",
-            "body": "Profilio pakeitimų žurnalas yra tame pačiame ekrane. Kiekvienas jūsų profilio pakeitimas eilės tvarka, naujausias viršuje, o prie tų, kuriuos galima atšaukti, yra Atšaukti. Jei jūsų srautas nuklydo kažkur keistai, čia sužinosite, kada tai įvyko.",
+            "body": "Profilio pakeitimai yra tame pačiame ekrane. Kiekvienas jūsų profilio pakeitimas eilės tvarka, naujausias viršuje, o prie tų, kuriuos galima atšaukti, yra Atšaukti. Jei jūsų srautas nuklydo kažkur keistai, čia sužinosite, kada tai įvyko.",
             "ask": "Kaip pamatyti, kas keitė mano profilį?"
           }
         }

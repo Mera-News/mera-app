@@ -2495,7 +2495,7 @@
           },
           "take-it-back": {
             "headline": "Un lielāko daļu var atsaukt",
-            "body": "Lai redzētu ierakstu, atver Iestatījumi, pēc tam Mera protokols, pēc tam Persona izmaiņu žurnāls.",
+            "body": "Lai redzētu ierakstu, atver Iestatījumi, pēc tam Mera protokols, pēc tam Izmaiņas jūsu profilā.",
             "beforeAfter": {
               "before": "Svara izmaiņa, pievienota tēma, noņemts filtrs: šiem ir Atsaukt poga, kas atjauno lietas tieši tā, kā tās bija.",
               "after": "Dažas lietas nevar atsaukt, un par to tiek teikts: faktu dzēšana tīrīšanas laikā vai vietas noņemšana izmet to, kas būtu vajadzīgs atjaunošanai. Šie ieraksti žurnālā ir bez Atsaukt pogas blakus."
@@ -2552,7 +2552,7 @@
           },
           "the-change-log": {
             "headline": "Izmaiņu žurnāls ir arī šeit",
-            "body": "Persona izmaiņu žurnāls ir tajā pašā ekrānā. Katra izmaiņa tavā profilā secībā, jaunākās pirmās, ar Atsaukt pie tām, ko var atsaukt. Ja tava plūsma ir nogājusi kaut kur dīvainā virzienā, šeit uzzini, kad tas notika.",
+            "body": "Izmaiņas jūsu profilā ir tajā pašā ekrānā. Katra izmaiņa tavā profilā secībā, jaunākās pirmās, ar Atsaukt pie tām, ko var atsaukt. Ja tava plūsma ir nogājusi kaut kur dīvainā virzienā, šeit uzzini, kad tas notika.",
             "ask": "Kā redzēt, kas ir mainījis manu profilu?"
           }
         }

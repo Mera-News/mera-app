@@ -1251,15 +1251,15 @@
     "title": "Mera",
     "aboutThisStory": "TENTANG CERITA INI",
     "earlierConversation": "Perbualan sebelum ini",
-    "factSavedTitle": "Disimpan ke persona anda",
-    "factDeletedTitle": "Dibuang daripada persona anda",
+    "factSavedTitle": "Disimpan ke profil anda",
+    "factDeletedTitle": "Dibuang daripada profil anda",
     "factUpdatedTitle": "Pilihan dikemas kini",
     "chipAddLocation": "Tambah di mana saya tinggal",
     "chipAddLocationMessage": "Saya mahu beritahu anda di mana saya tinggal",
     "chipShowFacts": "Tunjukkan fakta saya",
     "chipShowFactsMessage": "Apa yang anda tahu tentang saya setakat ini?",
     "chipHelpSetup": "Bantu saya sediakan",
-    "chipHelpSetupMessage": "Bantu saya sediakan persona saya",
+    "chipHelpSetupMessage": "Bantu saya sediakan profil saya",
     "chipDataHandling": "Bagaimana data saya diuruskan?",
     "chipDataHandlingMessage": "Bagaimana Mera menguruskan data saya?",
     "newChat": "Sembang baharu",
@@ -1281,7 +1281,7 @@
     "topicGenFailed": "Topik untuk ini tidak dapat dijana.",
     "topicGenRetry": "Cuba lagi",
     "aiUsageNoticeGeneral": "Mera boleh membuat kesilapan, jadi semak apa-apa yang penting.",
-    "factDeletePendingTitle": "Akan dibuang daripada persona anda",
+    "factDeletePendingTitle": "Akan dibuang daripada profil anda",
     "saveAsWritten": "Simpan seperti yang saya tulis",
     "factDeleteRemove": "Buang",
     "factDeleteKeep": "Simpan",
@@ -1475,7 +1475,7 @@
       "reassignTopic": "Topik ditugaskan semula",
       "mergeFacts": "Minat digabungkan",
       "revertChange": "Perubahan dibatalkan",
-      "unknown": "Perubahan persona",
+      "unknown": "Perubahan profil",
       "hygieneDeleteFact": "Fakta dialih keluar",
       "addLocation": "Lokasi ditambah",
       "deleteLocation": "Lokasi dialih keluar",
@@ -2395,7 +2395,7 @@
           },
           "take-it-back": {
             "headline": "Dan kebanyakannya boleh dibatalkan",
-            "body": "Untuk melihat rekod, buka Tetapan, kemudian Protokol Mera, kemudian Log perubahan persona.",
+            "body": "Untuk melihat rekod, buka Tetapan, kemudian Protokol Mera, kemudian Perubahan pada profil anda.",
             "beforeAfter": {
               "before": "Perubahan berat, topik yang ditambah, atau penapis yang anda buang: ini mempunyai Buat asal yang mengembalikan semuanya tepat seperti sebelumnya.",
               "after": "Beberapa perubahan tidak boleh dibatalkan dan ia menyatakannya: memadam fakta semasa pembersihan, atau membuang tempat, membuang maklumat yang diperlukan untuk memulihkannya. Ini kekal dalam log tanpa Buat asal di sebelahnya."
@@ -2452,7 +2452,7 @@
           },
           "the-change-log": {
             "headline": "Log perubahan juga ada di sini",
-            "body": "Log perubahan persona, pada skrin yang sama. Setiap perubahan pada profil anda mengikut susunan, terbaharu dahulu, dengan Buat asal pada yang boleh dibatalkan. Jika suapan anda telah menyimpang ke arah yang pelik, di sinilah anda tahu bila ia berlaku.",
+            "body": "Perubahan pada profil anda, pada skrin yang sama. Setiap perubahan pada profil anda mengikut susunan, terbaharu dahulu, dengan Buat asal pada yang boleh dibatalkan. Jika suapan anda telah menyimpang ke arah yang pelik, di sinilah anda tahu bila ia berlaku.",
             "ask": "Bagaimana saya lihat apa yang telah mengubah profil saya?"
           }
         }

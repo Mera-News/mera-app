@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "TUNGKOL SA KUWENTONG ITO",
     "earlierConversation": "Naunang usapan",
-    "factSavedTitle": "Na-save sa iyong persona",
-    "factDeletedTitle": "Inalis sa iyong persona",
+    "factSavedTitle": "Na-save sa iyong profile",
+    "factDeletedTitle": "Inalis sa iyong profile",
     "factUpdatedTitle": "Na-update ang mga kagustuhan",
     "chipAddLocation": "Idagdag kung saan ako nakatira",
     "chipAddLocationMessage": "Gusto kong sabihin sa iyo kung saan ako nakatira",
     "chipShowFacts": "Ipakita ang mga alam mo sa akin",
     "chipShowFactsMessage": "Ano ang alam mo sa akin ngayon?",
     "chipHelpSetup": "Tulungan akong mag-set up",
-    "chipHelpSetupMessage": "Tulungan akong i-set up ang aking persona",
+    "chipHelpSetupMessage": "Tulungan akong i-set up ang aking profile",
     "chipDataHandling": "Paano hinahawakan ang data ko?",
     "chipDataHandlingMessage": "Paano hinahawakan ng Mera ang data ko?",
     "newChat": "Bagong chat",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Hindi ko nagawang gumawa ng mga paksa para dito.",
     "topicGenRetry": "Subukan ulit",
     "aiUsageNoticeGeneral": "Maaaring magkamali ang Mera, kaya i-check ang anumang mahalaga.",
-    "factDeletePendingTitle": "Aalisin sa iyong persona",
+    "factDeletePendingTitle": "Aalisin sa iyong profile",
     "saveAsWritten": "I-save kung paano ko isinulat",
     "factDeleteRemove": "Alisin",
     "factDeleteKeep": "Itago",
@@ -1513,7 +1513,7 @@
       "reassignTopic": "Inilipat na paksa",
       "mergeFacts": "Pinagsamang interes",
       "revertChange": "Binawi ang isang pagbabago",
-      "unknown": "Pagbabago sa persona",
+      "unknown": "Pagbabago sa profile",
       "hygieneDeleteFact": "Inalis na impormasyon",
       "addLocation": "Nagdagdag ng lokasyon",
       "deleteLocation": "Inalis na lokasyon",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "At karamihan dito ay maibabalik",
-            "body": "Para makita ang talaan, buksan ang Settings, pagkatapos ang Mera Protocol, pagkatapos ang Persona change log.",
+            "body": "Para makita ang talaan, buksan ang Settings, pagkatapos ang Mera Protocol, pagkatapos ang Mga pagbabago sa profile mo.",
             "beforeAfter": {
               "before": "Ang pagbabago sa timbang, idinagdag na paksa, o tinanggal na filter: may kasamang Ibalik na ibinabalik ang mga bagay eksakto sa dati.",
               "after": "May ilang hindi na maibabalik at sinasabi ito: ang pagbura ng impormasyon habang naglilinis, o ang pag-alis ng lugar, ay nagtatapon ng kailangan para maibalik ito. Nasa talaan ang mga iyon na walang Ibalik sa tabi."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Nandito rin ang talaan ng pagbabago",
-            "body": "Persona change log, sa parehong screen. Bawat pagbabago sa iyong profile ayon sa pagkakasunod-sunod, pinakabago muna, may Ibalik sa mga maaaring bawiin. Kung may kakaibang direksyon ang feed mo, dito mo malalaman kung kailan ito nangyari.",
+            "body": "Mga pagbabago sa profile mo, sa parehong screen. Bawat pagbabago sa iyong profile ayon sa pagkakasunod-sunod, pinakabago muna, may Ibalik sa mga maaaring bawiin. Kung may kakaibang direksyon ang feed mo, dito mo malalaman kung kailan ito nangyari.",
             "ask": "Paano ko makikita kung ano ang bumabago sa aking profile?"
           }
         }

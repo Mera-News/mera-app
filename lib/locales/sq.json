@@ -783,7 +783,7 @@
         "stillLooking": "Ende po kërkoj"
       },
       "followIntro": {
-        "line": "Le të fillojmë duke ndjekur një histori, unë do të gjej çdo artikull që përputhet me të, kudo që është publikuar.",
+        "line": "Le të fillojmë duke ndjekur një histori. Unë do të gjej çdo artikull që përputhet me të, kudo që është publikuar.",
         "continue": "Vazhdo"
       },
       "moments": {
@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "PËR KËTË HISTORI",
     "earlierConversation": "Biseda më herët",
-    "factSavedTitle": "U ruajt te personi yt",
-    "factDeletedTitle": "U hoq nga personi yt",
+    "factSavedTitle": "U ruajt në profilin tënd",
+    "factDeletedTitle": "U hoq nga profili yt",
     "factUpdatedTitle": "Preferencat u përditësuan",
     "chipAddLocation": "Shto ku jetoj",
     "chipAddLocationMessage": "Dua të të them ku jetoj",
     "chipShowFacts": "Shfaq faktet e mia",
     "chipShowFactsMessage": "Çfarë di tani për mua?",
     "chipHelpSetup": "Më ndihmo ta konfiguroj",
-    "chipHelpSetupMessage": "Më ndihmo ta konfiguroj personin tim",
+    "chipHelpSetupMessage": "Më ndihmo ta konfiguroj profilin tim",
     "chipDataHandling": "Si trajtohen të dhënat e mia?",
     "chipDataHandlingMessage": "Si i trajton Mera të dhënat e mia?",
     "newChat": "Bisedë e re",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Nuk u gjeneruan tema për këtë.",
     "topicGenRetry": "Provo përsëri",
     "aiUsageNoticeGeneral": "Mera mund të gabojë, kështu që kontrollo çdo gjë të rëndësishme.",
-    "factDeletePendingTitle": "Do të hiqet nga personi yt",
+    "factDeletePendingTitle": "Do të hiqet nga profili yt",
     "saveAsWritten": "Ruaj ashtu si e shkrova",
     "factDeleteRemove": "Hiq",
     "factDeleteKeep": "Mbaj",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Dhe shumica e tyre mund të kthehen mbrapsht",
-            "body": "Për të parë regjistrin, hap Cilësimet, pastaj Protokollin Mera, pastaj Regjistrin e ndryshimeve të personës.",
+            "body": "Për të parë regjistrin, hap Cilësimet, pastaj Protokollin Mera, pastaj Ndryshimet në profilin tënd.",
             "beforeAfter": {
               "before": "Një ndryshim peshe, një temë e shtuar, një filtër që hoqe: këto kanë një Kthe mbrapsht që i vendos gjërat saktësisht si ishin.",
               "after": "Disa nuk mund të zhbëhen dhe e thonë këtë: fshirja e një fakti gjatë pastrimit, ose heqja e një vendi, hedh poshtë atë që do të duhej për ta rikthyer. Ato qëndrojnë në regjistër pa një Kthe mbrapsht pranë."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Regjistri i ndryshimeve gjendet edhe këtu",
-            "body": "Regjistri i ndryshimeve të personës, në të njëjtin ekran. Çdo ndryshim i profilit tënd në rend, më i riu i pari, me një Kthe mbrapsht te ato që mund të zhbëhen. Nëse feed-i yt ka shkuar diku çuditërisht, këtu zbulon se kur ndodhi.",
+            "body": "Ndryshimet në profilin tënd, në të njëjtin ekran. Çdo ndryshim i profilit tënd në rend, më i riu i pari, me një Kthe mbrapsht te ato që mund të zhbëhen. Nëse feed-i yt ka shkuar diku çuditërisht, këtu zbulon se kur ndodhi.",
             "ask": "Si shoh çfarë ka ndryshuar profilin tim?"
           }
         }

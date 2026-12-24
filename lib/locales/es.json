@@ -2331,7 +2331,7 @@
           },
           "take-it-back": {
             "headline": "Y la mayoría se puede devolver",
-            "body": "Para ver el registro, abre Ajustes, luego Mera Protocol y luego Registro de cambios de persona.",
+            "body": "Para ver el registro, abre Ajustes, luego Mera Protocol y luego Cambios en tu perfil.",
             "beforeAfter": {
               "before": "Un cambio de peso, un tema agregado, un filtro que removiste: estos llevan un Revertir que pone las cosas exactamente como estaban.",
               "after": "Algunos no se pueden deshacer y lo dicen: eliminar un dato durante una limpieza, o quitar un lugar, tira lo que se necesitaría para restaurarlo. Esos se sientan en el registro sin Revertir al lado."
@@ -2388,7 +2388,7 @@
           },
           "the-change-log": {
             "headline": "El registro de cambios vive aquí también",
-            "body": "Registro de cambios de persona, en la misma pantalla. Cada cambio a tu perfil en orden, más nuevo primero, con un Revertir en los que se pueden deshacer. Si tu feed ha derivado a algún lugar extraño, aquí es donde descubres cuándo sucedió.",
+            "body": "Cambios en tu perfil, en la misma pantalla. Cada cambio a tu perfil en orden, más nuevo primero, con un Revertir en los que se pueden deshacer. Si tu feed ha derivado a algún lugar extraño, aquí es donde descubres cuándo sucedió.",
             "ask": "¿Cómo veo qué ha estado cambiando mi perfil?"
           }
         }

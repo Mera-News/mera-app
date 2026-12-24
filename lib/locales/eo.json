@@ -783,7 +783,7 @@
         "stillLooking": "Ankoraŭ serĉante"
       },
       "followIntro": {
-        "line": "Ni komencu per sekvado de rakonto, mi trovos ĉiun artikolon, kiu kongruas kun ĝi, kie ajn ĝi estas publikigita.",
+        "line": "Ni komencu per sekvado de rakonto. Mi trovos ĉiun artikolon, kiu kongruas kun ĝi, kie ajn ĝi estas publikigita.",
         "continue": "Daŭrigi"
       },
       "moments": {
@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "PRI ĈI TIU RAKONTO",
     "earlierConversation": "Pli frua babilo",
-    "factSavedTitle": "Konservita en via persono",
-    "factDeletedTitle": "Forigita el via persono",
+    "factSavedTitle": "Konservita en via profilo",
+    "factDeletedTitle": "Forigita el via profilo",
     "factUpdatedTitle": "Preferoj ĝisdatigitaj",
     "chipAddLocation": "Aldoni kie mi loĝas",
     "chipAddLocationMessage": "Mi volas diri al vi kie mi loĝas",
     "chipShowFacts": "Montri miajn faktojn",
     "chipShowFactsMessage": "Kion vi nun scias pri mi?",
     "chipHelpSetup": "Helpu min agordi",
-    "chipHelpSetupMessage": "Helpu min agordi mian personon",
+    "chipHelpSetupMessage": "Helpu min agordi mian profilon",
     "chipDataHandling": "Kiel mia datumo estas traktata?",
     "chipDataHandlingMessage": "Kiel Mera traktas mian datumon?",
     "newChat": "Nova babilo",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Ne eblis generi temojn por ĉi tio.",
     "topicGenRetry": "Reprovi",
     "aiUsageNoticeGeneral": "Mera povas erari, do kontrolu ion gravan.",
-    "factDeletePendingTitle": "Estos forigita el via persono",
+    "factDeletePendingTitle": "Estos forigita el via profilo",
     "saveAsWritten": "Konservi kiel mi skribis",
     "factDeleteRemove": "Forigi",
     "factDeleteKeep": "Konservi",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Kaj plejparto el tio povas esti malfarita",
-            "body": "Por vidi la registron, malfermu Agordojn, poste Mera Protokolon, poste Persona ŝanĝprotokolon.",
+            "body": "Por vidi la registron, malfermu Agordojn, poste Mera Protokolon, poste Ŝanĝoj al via profilo.",
             "beforeAfter": {
               "before": "Pesŝanĝo, aldonita temo, aŭ filtrilo, kiun vi forigis: ĉi tiuj havas Malfari-butonon, kiu metas aferojn ekzakte tiel kiel ili estis.",
               "after": "Kelkaj ne povas esti malfaritaj, kaj tion ili diras: forigo de fakto dum purigado, aŭ forigo de loko, forĵetas tion, kio necesus por restarigi ĝin. Tiuj restas en la protokolo sen Malfari-butono apud si."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "La ŝanĝprotokolo ankaŭ troviĝas ĉi tie",
-            "body": "Persona ŝanĝprotokolo, sur la sama ekrano. Ĉiu ŝanĝo al via profilo laŭ ordo, plej nova unue, kun Malfari sur tiuj, kiuj povas esti malfaritaj. Se via fluo derivis en stranga lokon, ĉi tie vi eksciás kiam tio okazis.",
+            "body": "Ŝanĝoj al via profilo, sur la sama ekrano. Ĉiu ŝanĝo al via profilo laŭ ordo, plej nova unue, kun Malfari sur tiuj, kiuj povas esti malfaritaj. Se via fluo derivis en stranga lokon, ĉi tie vi eksciás kiam tio okazis.",
             "ask": "Kiel mi vidas, kio ŝanĝas mian profilon?"
           }
         }

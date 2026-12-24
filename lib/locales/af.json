@@ -783,7 +783,7 @@
         "stillLooking": "Soek nog steeds"
       },
       "followIntro": {
-        "line": "Kom ons begin deur 'n storie te volg, dan vang ek elke artikel wat daarby pas, waar dit ook al gepubliseer is.",
+        "line": "Kom ons begin deur 'n storie te volg. Dan vang ek elke artikel wat daarby pas, waar dit ook al gepubliseer is.",
         "continue": "Gaan voort"
       },
       "moments": {
@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "OOR HIERDIE STORIE",
     "earlierConversation": "Vroeër gesprek",
-    "factSavedTitle": "Gestoor in jou persona",
-    "factDeletedTitle": "Verwyder uit jou persona",
+    "factSavedTitle": "Gestoor in jou profiel",
+    "factDeletedTitle": "Verwyder uit jou profiel",
     "factUpdatedTitle": "Voorkeure opgedateer",
     "chipAddLocation": "Voeg by waar ek woon",
     "chipAddLocationMessage": "Ek wil vir jou vertel waar ek woon",
     "chipShowFacts": "Wys my feite",
     "chipShowFactsMessage": "Wat weet jy tans van my?",
     "chipHelpSetup": "Help my opstel",
-    "chipHelpSetupMessage": "Help my om my persona op te stel",
+    "chipHelpSetupMessage": "Help my om my profiel op te stel",
     "chipDataHandling": "Hoe word my data hanteer?",
     "chipDataHandlingMessage": "Hoe hanteer Mera my data?",
     "newChat": "Nuwe gesprek",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Kon nie onderwerpe hiervoor genereer nie.",
     "topicGenRetry": "Probeer weer",
     "aiUsageNoticeGeneral": "Mera kan foute maak, so kyk na enigiets belangriks.",
-    "factDeletePendingTitle": "Sal uit jou persona verwyder word",
+    "factDeletePendingTitle": "Sal uit jou profiel verwyder word",
     "saveAsWritten": "Stoor soos ek dit geskryf het",
     "factDeleteRemove": "Verwyder",
     "factDeleteKeep": "Hou",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "En die meeste daarvan kan teruggeneem word",
-            "body": "Om die rekord te sien, maak Instellings oop, dan Mera Protokol, dan Persona-veranderingslogboek.",
+            "body": "Om die rekord te sien, maak Instellings oop, dan Mera Protokol, dan Veranderinge aan jou profiel.",
             "beforeAfter": {
               "before": "'n Gewigsverandering, 'n bygevoegde onderwerp, 'n filter wat jy verwyder het: hierdie het 'n Herstel wat dinge presies terugsit soos hulle was.",
               "after": "Sommige kan nie ongedaan gemaak word nie en sê dit: 'n feit uitvee tydens 'n opruiming, of 'n plek verwyder, gooi weg wat nodig sou wees om dit te herstel. Dié staan in die logboek sonder 'n Herstel langs hulle."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Die veranderingslogboek is hier ook",
-            "body": "Persona-veranderingslogboek, op dieselfde skerm. Elke verandering aan jou profiel in volgorde, nuutste eerste, met 'n Herstel by die wat ongedaan gemaak kan word. As jou nuusstroom na iets vreemds gedryf het, is dit hier waar jy uitvind wanneer dit gebeur het.",
+            "body": "Veranderinge aan jou profiel, op dieselfde skerm. Elke verandering aan jou profiel in volgorde, nuutste eerste, met 'n Herstel by die wat ongedaan gemaak kan word. As jou nuusstroom na iets vreemds gedryf het, is dit hier waar jy uitvind wanneer dit gebeur het.",
             "ask": "Hoe sien ek wat my profiel verander?"
           }
         }

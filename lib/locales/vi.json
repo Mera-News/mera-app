@@ -2302,7 +2302,7 @@
           },
           "take-it-back": {
             "headline": "Và hầu hết nó có thể được lấy lại",
-            "body": "Bản ghi sống trong Cài đặt, Mera Protocol, Nhật ký thay đổi người.",
+            "body": "Bản ghi sống trong Cài đặt, Mera Protocol, Thay đổi đối với hồ sơ của bạn.",
             "beforeAfter": {
               "before": "Một thay đổi trọng lượng, một chủ đề được thêm, một bộ lọc bạn đã xóa: những cái này mang Hoàn tác đặt những thứ trở lại chính xác như chúng.",
               "after": "Một vài có không thể hoàn tác và nói vậy: xóa một thông tin trong quá trình dọn dẹp, hoặc loại bỏ một nơi, ném đi những gì sẽ cần thiết để khôi phục nó. Những cái đó ngồi trong nhật ký không có Hoàn tác bên cạnh chúng."
@@ -2359,7 +2359,7 @@
           },
           "the-change-log": {
             "headline": "Nhật ký thay đổi sống ở đây",
-            "body": "Nhật ký thay đổi người, trên cùng một màn hình. Mỗi thay đổi cho hồ sơ của bạn theo thứ tự, mới nhất trước, với Hoàn tác trên những cái có thể hoàn tác. Nếu bản tin của bạn đã trôi đi đâu đó kỳ lạ, đây là nơi bạn tìm ra khi nó xảy ra.",
+            "body": "Thay đổi đối với hồ sơ của bạn, trên cùng một màn hình. Mỗi thay đổi cho hồ sơ của bạn theo thứ tự, mới nhất trước, với Hoàn tác trên những cái có thể hoàn tác. Nếu bản tin của bạn đã trôi đi đâu đó kỳ lạ, đây là nơi bạn tìm ra khi nó xảy ra.",
             "ask": "Làm thế nào để tôi thấy những gì thay đổi hồ sơ của tôi?"
           }
         }

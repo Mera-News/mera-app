@@ -2298,7 +2298,7 @@
           },
           "take-it-back": {
             "headline": "Dan sebagian besar dapat diambil kembali",
-            "body": "Untuk melihat catatannya, buka Pengaturan, lalu Mera Protocol, lalu Log perubahan Persona.",
+            "body": "Untuk melihat catatannya, buka Pengaturan, lalu Mera Protocol, lalu Perubahan pada profil Anda.",
             "beforeAfter": {
               "before": "Perubahan berat, topik yang ditambahkan, filter yang Anda hapus: ini membawa Urungkan yang menempatkan hal-hal kembali persis seperti semula.",
               "after": "Beberapa tidak dapat dibatalkan dan mengatakan demikian: menghapus fakta saat pembersihan, atau menghapus tempat, membuang apa yang diperlukan untuk mengembalikannya. Yang-yang itu duduk dalam log tanpa Urungkan di sebelahnya."
@@ -2355,7 +2355,7 @@
           },
           "the-change-log": {
             "headline": "Log perubahan tinggal di sini juga",
-            "body": "Log perubahan Persona, di layar yang sama. Setiap perubahan ke profil Anda dalam urutan, terbaru pertama, dengan Urungkan pada yang dapat dibatalkan. Jika feed Anda telah hanyut ke tempat yang aneh, ini adalah tempat Anda menemukan kapan itu terjadi.",
+            "body": "Perubahan pada profil Anda, di layar yang sama. Setiap perubahan ke profil Anda dalam urutan, terbaru pertama, dengan Urungkan pada yang dapat dibatalkan. Jika feed Anda telah hanyut ke tempat yang aneh, ini adalah tempat Anda menemukan kapan itu terjadi.",
             "ask": "Bagaimana cara melihat apa yang telah mengubah profil saya?"
           }
         }

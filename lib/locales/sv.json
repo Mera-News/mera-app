@@ -783,7 +783,7 @@
         "stillLooking": "Söker fortfarande"
       },
       "followIntro": {
-        "line": "Låt oss börja med att följa en berättelse, så fångar jag upp varje artikel som matchar den, var den än publiceras.",
+        "line": "Låt oss börja med att följa en berättelse. Jag fångar upp varje artikel som matchar den, var den än publiceras.",
         "continue": "Fortsätt"
       },
       "moments": {
@@ -1288,15 +1288,15 @@
     "title": "Mera",
     "aboutThisStory": "OM DEN HÄR HISTORIEN",
     "earlierConversation": "Tidigare konversation",
-    "factSavedTitle": "Sparat i din persona",
-    "factDeletedTitle": "Borttaget från din persona",
+    "factSavedTitle": "Sparat i din profil",
+    "factDeletedTitle": "Borttaget från din profil",
     "factUpdatedTitle": "Preferenser uppdaterade",
     "chipAddLocation": "Lägg till var jag bor",
     "chipAddLocationMessage": "Jag vill berätta var jag bor",
     "chipShowFacts": "Visa mina fakta",
     "chipShowFactsMessage": "Vad vet du just nu om mig?",
     "chipHelpSetup": "Hjälp mig att komma igång",
-    "chipHelpSetupMessage": "Hjälp mig att ställa in min persona",
+    "chipHelpSetupMessage": "Hjälp mig att ställa in min profil",
     "chipDataHandling": "Hur hanteras min data?",
     "chipDataHandlingMessage": "Hur hanterar Mera min data?",
     "newChat": "Ny chatt",
@@ -1318,7 +1318,7 @@
     "topicGenFailed": "Det gick inte att skapa ämnen för detta.",
     "topicGenRetry": "Försök igen",
     "aiUsageNoticeGeneral": "Mera kan göra misstag, så kontrollera allt viktigt.",
-    "factDeletePendingTitle": "Tas bort från din persona",
+    "factDeletePendingTitle": "Tas bort från din profil",
     "saveAsWritten": "Spara som jag skrev",
     "factDeleteRemove": "Ta bort",
     "factDeleteKeep": "Behåll",
@@ -2445,7 +2445,7 @@
           },
           "take-it-back": {
             "headline": "Och det mesta kan tas tillbaka",
-            "body": "För att se loggen öppnar du Inställningar, sedan Mera-protokollen, sedan Ändringslogg för profilen.",
+            "body": "För att se loggen öppnar du Inställningar, sedan Mera-protokollen, sedan Ändringar i din profil.",
             "beforeAfter": {
               "before": "En viktändring, ett tillagt ämne eller ett filter som du tog bort: de här har en Ångra-knapp som återställer allt exakt som det var.",
               "after": "Några går inte att ångra, och det står det: att ta bort ett faktum vid en städning, eller ta bort en plats, slänger det som behövs för att återställa den. De finns kvar i loggen utan någon Ångra-knapp bredvid."
@@ -2502,7 +2502,7 @@
           },
           "the-change-log": {
             "headline": "Ändringsloggen finns här också",
-            "body": "Ändringslogg för profilen, på samma skärm. Varje ändring i din profil i ordning, nyast först, med en Ångra-knapp på de som kan tas tillbaka. Om ditt flöde har glidit iväg åt något konstigt är det här du tar reda på när det hände.",
+            "body": "Ändringar i din profil, på samma skärm. Varje ändring i din profil i ordning, nyast först, med en Ångra-knapp på de som kan tas tillbaka. Om ditt flöde har glidit iväg åt något konstigt är det här du tar reda på när det hände.",
             "ask": "Hur ser jag vad som har ändrat min profil?"
           }
         }
