@@ -1,9 +1,8 @@
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { useToast } from '@/components/ui/toast';
 import { authClient } from '@/lib/auth-client';
-import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { showDialog } from '@/lib/dialog';
-import { ACCOUNT_DELETION_ASKED_KEY, finishAccountDeletion } from '@/lib/security/local-wipe';
+import { finishAccountDeletion } from '@/lib/security/local-wipe';
 import { useUIStore } from '@/lib/stores/ui-store';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,10 +24,6 @@ export function useDeleteAccount(): () => Promise<void> {
             closeModal('deleteAccount');
             setModalProcessing('deleteAccount', true);
 
-            // On record before the request: an answer lost to a closed app is settled by the next resume.
-            const askedBefore = await getSetting(ACCOUNT_DELETION_ASKED_KEY).catch(() => null);
-            await setSetting(ACCOUNT_DELETION_ASKED_KEY, '1').catch(() => undefined);
-
             // authClient.deleteUser() now 404s unconditionally — the server has
             // replaced immediate deletion with a 30-day grace period. `$fetch`
             // resolves `{ data, error }` rather than throwing on a non-2xx
@@ -37,11 +32,7 @@ export function useDeleteAccount(): () => Promise<void> {
             const { error } = await authClient.$fetch('/request-account-deletion', {
                 method: 'POST',
             });
-            if (error) {
-                // An earlier request may have been taken and its answer lost, so its record stays.
-                if (!askedBefore) await deleteSetting(ACCOUNT_DELETION_ASKED_KEY).catch(() => undefined);
-                throw error;
-            }
+            if (error) throw error;
             serverDeleteSucceeded = true;
 
             await finishAccountDeletion();

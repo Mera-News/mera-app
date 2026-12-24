@@ -366,9 +366,6 @@ export async function signOutAndWipe(): Promise<void> {
   await wipeAllLocalUserData();
 }
 
-/** Set while a deletion request is unanswered; see `attemptResume` (session-resume.ts). */
-export const ACCOUNT_DELETION_ASKED_KEY = 'account_deletion_asked';
-
 /**
  * The local half of a deletion the server took. Unlike a logout it severs the
  * device binding too (S10): the account must not come back. Never throws; a wipe

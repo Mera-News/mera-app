@@ -981,7 +981,7 @@ describe('delete account (useDeleteAccount)', () => {
         expect(replaced()).toEqual([]);
     });
 
-    it('while the server is slow a second tap asks nothing, and the request is on record', async () => {
+    it('while the server is slow a second tap asks nothing', async () => {
         let answer: () => void = () => undefined;
         const held = new Promise<void>((resolve) => {
             answer = resolve;
@@ -1004,28 +1004,12 @@ describe('delete account (useDeleteAccount)', () => {
         const asked = useDialogQueue.getState().queue.length;
         if (asked) await act(() => settleDialog(useDialogQueue.getState().queue[0].id, false));
         await second;
-        const onRecord = await settings.getSetting('account_deletion_asked');
         answer();
         await first;
 
         expect(asked).toBe(0);
-        expect(onRecord).toBe('1');
         expect(requests).toBe(1);
         expect(replaced()).toEqual([[LOGIN_SIGNED_OUT]]);
-        expect(await leftoverSettings()).toEqual([]);
-    });
-
-    it('a refused request leaves no record', async () => {
-        server.use(
-            http.post('*/api/auth/request-account-deletion', () =>
-                HttpResponse.json({ code: 'SERVER_ERROR', message: 'boom' }, { status: 500 }),
-            ),
-        );
-        await seedSignedInDevice();
-
-        await deleteAccount(await mount());
-
-        expect(await settings.getSetting('account_deletion_asked')).toBeNull();
     });
 
     test('B1 deleting the account removes every local secret', async () => {
