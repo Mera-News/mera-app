@@ -1,7 +1,7 @@
 // The run: what a follow page shows while its headlines are on the way, and how it hands over to them.
 import React from 'react';
-import { AccessibilityInfo } from 'react-native';
-import { act, render, screen } from '@testing-library/react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { OnboardingNewsGroup } from '@/components/custom/onboarding/flow/deps';
 import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
@@ -111,4 +111,23 @@ it('reduced motion (Lite): the blank rows stand still and the cards fade in', as
     expect(screen.getByTestId('news-cards').props.entering).toBeDefined();
     await tick(120);
     expect(screen.queryByTestId('news-run', hidden)).toBeNull();
+});
+
+it('fills the page to its bottom edge, with the loading line over the run and the cards on the same top edge', async () => {
+    const view = await render(ui(group()));
+    // Rows for the repeat plus a whole window: the bottom edge is never bare, on any phone or an iPad.
+    expect(screen.getByTestId('news-run', hidden).children.length * 92).toBeGreaterThanOrEqual(8 * 92 + 1334);
+    const line = screen.getByTestId('onboarding-news-loading');
+    // Over the run, on its own ground, and clear of where Continue comes in.
+    expect(line).toHaveStyle({ position: 'absolute' });
+    expect(StyleSheet.flatten(screen.getByText('Fetching news').parent?.props.style).backgroundColor).toBeTruthy();
+    expect(StyleSheet.flatten(line.props.style).bottom).toBeGreaterThanOrEqual(84);
+    const area = screen.getByTestId('news-area');
+    expect(area).toHaveStyle({ flex: 1, marginTop: 4 });
+    await fireEvent(area, 'layout', { nativeEvent: { layout: { height: 600 } } });
+    await view.rerender(ui(ready));
+    await tick(400);
+    // The gap under the heading is the area's, the same for the run and the list: nothing moves at the hand-over.
+    expect(screen.getByTestId('news-area')).toHaveStyle({ flex: 1, marginTop: 4 });
+    expect(StyleSheet.flatten(screen.getByTestId('onboarding-news-scroll').props.contentContainerStyle).paddingTop).toBeUndefined();
 });

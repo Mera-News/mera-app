@@ -1,8 +1,8 @@
 // The wait for a followed story's headlines (owner, "the run"): blank headlines run past and come to rest as
 // the real cards, which ride in on the same strip. All movement is one clock on the UI thread; still under
 // Lite and Reduce Motion. Nothing found and a lost connection are lines under or over the same strip.
-import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
     cancelAnimation,
     Easing,
@@ -11,7 +11,9 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SheetBodyEnd } from '@/components/custom/sheets/TallSheet';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { APPEAR } from '@/components/ui/appear/tokens';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
@@ -27,13 +29,13 @@ const LATE_MS = 8_000;
 /** Longer than any wait: the clock is cancelled, never run out. */
 const RUN_MS = 600_000;
 const ROW = 92;
-/** The strip repeats every eight rows; sixteen cover the loop plus any screen's news area. */
+/** The strip repeats every eight rows; a window's worth more keeps the bottom edge filled through the loop. */
 const WIDTHS = [
     [220, 180], [300, 120], [210, 236], [280, 200], [310, 60], [170, 170], [270, 90], [240, 150],
 ];
 const LOOP = WIDTHS.length * ROW;
-/** A sheet has no height of its own to fill. */
-const EMBEDDED_HEIGHT = 4 * ROW;
+/** Onboarding's Continue (52, and 16 on both sides) comes in under the loading line, not over it. */
+const CONTINUE_CLEARANCE = 84;
 
 export default function NewsRun({
     children,
@@ -54,13 +56,16 @@ export default function NewsRun({
     const dir = useOnboardingDirection();
     const motion = useMotionAllowed();
     const active = useAnimationsActive();
+    const insets = useSafeAreaInsets();
+    const { height: windowHeight } = useWindowDimensions();
+    const sheetEnd = useContext(SheetBodyEnd);
     const arrived = children != null;
     const gone = !arrived && nothing != null;
     // Cards already there on arrival: no run at all.
     const [waited] = useState(!arrived && !gone);
     const [done, setDone] = useState(!waited);
     const [late, setLate] = useState(false);
-    const [height, setHeight] = useState(EMBEDDED_HEIGHT);
+    const [height, setHeight] = useState(windowHeight);
     const clock = useSharedValue(0);
     const land = useSharedValue(waited ? 0 : 1);
 
@@ -115,6 +120,7 @@ export default function NewsRun({
         transform: [{ translateY: motion ? (1 - land.value) * height : 0 }],
     }));
 
+    const rows = Array.from({ length: WIDTHS.length + Math.ceil(windowHeight / ROW) }, (_, i) => WIDTHS[i % WIDTHS.length]);
     const bar = (width: number, h: number, top: number, color: string) => (
         <View
             style={{ width, maxWidth: '100%', height: h, marginTop: top, borderRadius: h / 3, backgroundColor: color, alignSelf: dir.rtl ? 'flex-end' : 'flex-start' }}
@@ -122,10 +128,13 @@ export default function NewsRun({
     );
 
     return (
-        <View style={embedded ? null : styles.flex}>
+        // In a sheet the run goes on through the space under the body's content, to the sheet's edge or its buttons.
+        <View testID="news-run-root" style={embedded ? [styles.grow, !done && !gone && { marginBottom: -sheetEnd }] : styles.flex}>
             <View
-                style={[embedded ? (done ? null : styles.embedded) : styles.flex, styles.clip]}
-                onLayout={embedded || done ? undefined : (e) => setHeight(e.nativeEvent.layout.height)}
+                testID="news-area"
+                style={[embedded ? styles.grow : styles.flex, styles.clip, embedded && !done && !gone && styles.floor]}
+                // Held once the cards are in: the buttons coming in must not cut the landing short.
+                onLayout={arrived ? undefined : (e) => setHeight(e.nativeEvent.layout.height)}
             >
                 {!done && !gone ? (
                     <Animated.View
@@ -136,7 +145,7 @@ export default function NewsRun({
                         accessibilityElementsHidden
                         importantForAccessibility="no-hide-descendants"
                     >
-                        {[...WIDTHS, ...WIDTHS].map(([a, b], i) => (
+                        {rows.map(([a, b], i) => (
                             <View key={i} style={styles.row}>
                                 {bar(58, 7, 8, colors.line)}
                                 {bar(a, 12, 12, colors.surfaceRaised)}
@@ -151,8 +160,8 @@ export default function NewsRun({
                         entering={waited && !motion ? appearIn() : undefined}
                         // Opaque while the strip is still under it.
                         style={[
-                            embedded ? null : styles.flex,
-                            !done && { backgroundColor: embedded ? colors.modalBase : colors.base, minHeight: '100%' },
+                            embedded ? styles.grow : styles.flex,
+                            !done && { backgroundColor: embedded ? colors.modalBase : colors.base },
                             cards,
                         ]}
                     >
@@ -166,15 +175,18 @@ export default function NewsRun({
             </View>
             {!arrived && !gone ? (
                 <View
-                    style={[styles.foot, embedded && styles.footEmbedded]}
+                    // Over the run, on its own ground, so the run fills the page down to the edge.
+                    style={[styles.foot, embedded && styles.stripEmbedded, { bottom: embedded ? sheetEnd : insets.bottom + CONTINUE_CLEARANCE }]}
                     accessible
                     accessibilityRole="progressbar"
                     accessibilityLabel={problem ?? t('onboarding.v2.news.fetching')}
                     testID="onboarding-news-loading"
                 >
-                    <Text style={[styles.stage, { color: colors.ink2 }, dir.text, styles.centred]}>
-                        {problem ?? t(late ? 'onboarding.v2.news.stillLooking' : 'onboarding.v2.news.fetching')}
-                    </Text>
+                    <View style={[styles.pill, { backgroundColor: colors.surface, borderColor: colors.line }]}>
+                        <Text style={[styles.stage, { color: colors.ink2 }, dir.text, styles.centred]}>
+                            {problem ?? t(late ? 'onboarding.v2.news.stillLooking' : 'onboarding.v2.news.fetching')}
+                        </Text>
+                    </View>
                 </View>
             ) : null}
         </View>
@@ -183,13 +195,16 @@ export default function NewsRun({
 
 const styles = StyleSheet.create({
     flex: { flex: 1 },
-    clip: { overflow: 'hidden' },
-    embedded: { height: EMBEDDED_HEIGHT },
+    grow: { flexGrow: 1 },
+    // The gap under the heading, for the run and the cards alike.
+    clip: { overflow: 'hidden', marginTop: 4 },
+    // A small phone with large text and a long title: the body scrolls before the run gets smaller than this.
+    floor: { minHeight: 2 * ROW },
     strip: { position: 'absolute', top: 0, left: 20, right: 20 },
     stripEmbedded: { left: 0, right: 0 },
     row: { height: ROW },
-    foot: { paddingTop: 12, paddingBottom: 40, paddingHorizontal: 20 },
-    footEmbedded: { paddingBottom: 8, paddingHorizontal: 0 },
+    foot: { position: 'absolute', left: 20, right: 20, alignItems: 'center' },
+    pill: { paddingVertical: 8, paddingHorizontal: 16, borderWidth: 1, borderRadius: 20 },
     stage: { fontSize: 15, lineHeight: 22, fontWeight: '600' },
     centred: { textAlign: 'center' },
 });

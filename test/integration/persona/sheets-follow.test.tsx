@@ -9,6 +9,7 @@
 import React from 'react';
 import { router } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { StyleSheet } from 'react-native';
 import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react-native';
 
 import { feedbackSubjectFromSuggestion, type FeedbackSubject } from '@/components/custom/cards/feedback-subject';
@@ -293,6 +294,10 @@ describe('Follow a trending story', () => {
         expect(screen.queryByTestId('sheet-follow-trending-done', { includeHiddenElements: true })).toBeNull();
         await act(async () => resolve('followed'));
         expect(await screen.findByText('Following ECB rate decision')).toBeTruthy();
+        expect(await screen.findByTestId('sheet-follow-trending-done')).toBeTruthy();
+        // With the buttons in, the list ends above them again.
+        expect(StyleSheet.flatten(screen.getByTestId('sheet-follow-trending-body').props.style).marginBottom).toBeUndefined();
+        expect(screen.getByTestId('sheet-follow-trending-body').props.contentContainerStyle).toEqual(expect.arrayContaining([{ paddingBottom: 16 }]));
         await act(async () => fireEvent.press(await screen.findByTestId('sheet-follow-trending-done')));
         await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
         expect(mockUnfollow).not.toHaveBeenCalled();
@@ -307,6 +312,20 @@ describe('Follow a trending story', () => {
         expect(await screen.findByTestId('onboarding-news-loading')).toBeTruthy();
         expect(screen.queryByTestId('sheet-follow-trending-done', { includeHiddenElements: true })).toBeNull();
         expect(screen.queryByTestId('sheet-follow-trending-cancel', { includeHiddenElements: true })).toBeNull();
+        // The run reaches the sheet's bottom edge: the body takes the sheet's own bottom padding while there are no
+        // buttons, and the run takes the body's. No height of its own, so any phone, text size or title length holds.
+        const flat = (id: string, prop: 'style' | 'contentContainerStyle' = 'style') => StyleSheet.flatten(screen.getByTestId(id).props[prop]);
+        const sheetEdge = flat('sheet-follow-trending-content').paddingBottom;
+        expect(sheetEdge).toBeGreaterThan(0);
+        expect(flat('sheet-follow-trending-body').marginBottom).toBe(-sheetEdge);
+        const bodyEnd = flat('sheet-follow-trending-body', 'contentContainerStyle');
+        expect(bodyEnd).toMatchObject({ flexGrow: 1, paddingBottom: 16 + sheetEdge });
+        for (const id of ['sheet-follow-trending-followed', 'sheet-follow-trending-followed-news', 'news-run-root', 'news-area']) {
+            expect(flat(id).flexGrow).toBe(1);
+            expect(flat(id).height).toBeUndefined();
+        }
+        expect(flat('news-run-root').marginBottom).toBe(-bodyEnd.paddingBottom);
+        expect(flat('onboarding-news-loading').bottom).toBe(bodyEnd.paddingBottom);
         await act(async () => dismissAppSheet());
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('ECB rate decision'));
     });

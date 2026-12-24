@@ -3,15 +3,20 @@
 // top of the content, the scrim or Back close it. `short` is the one exception (a question with two buttons): it sits at the
 // bottom at its natural height. The Add a fact, Follow a story and Explore setup sheets build on it.
 import { MaterialIcons } from '@expo/vector-icons';
-import React from 'react';
+import React, { createContext } from 'react';
 import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { chatCardStyles } from '@/components/custom/floating-chat/card-style';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import { BottomSheet, BottomSheetScrollView } from '@/components/ui/bottom-sheet';
+import { BottomSheet, BottomSheetScrollView, useSheetBottomPadding } from '@/components/ui/bottom-sheet';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 
 const SIDE = 20;
+/** Under the body's content, above the buttons or the sheet's own bottom padding. */
+const BODY_END = 16;
+
+/** The free space under the body's content: what fills the sheet takes it back to reach the edge (NewsRun). */
+export const SheetBodyEnd = createContext(0);
 
 export interface TallSheetProps {
     visible: boolean;
@@ -30,6 +35,10 @@ export interface TallSheetProps {
 
 export default function TallSheet({ visible, onClose, onClosed, footer, footerTop, short, testID, children }: TallSheetProps) {
     const styles = useStyles();
+    // With no buttons the body itself runs to the screen's bottom edge and its content rests where it did.
+    const edge = useSheetBottomPadding();
+    const bleeds = !footer && !footerTop;
+    const bodyEnd = bleeds ? BODY_END + edge : BODY_END;
     return (
         <BottomSheet open={visible} onClose={onClose} onClosed={onClosed} fullHeight={!short} avoidKeyboard dragHandleOnly testID={testID}>
             {short ? (
@@ -37,13 +46,13 @@ export default function TallSheet({ visible, onClose, onClosed, footer, footerTo
                 <View>{children}</View>
             ) : (
                 <BottomSheetScrollView
-                    style={styles.body}
-                    contentContainerStyle={styles.bodyContent}
+                    style={[styles.body, bleeds && { marginBottom: -edge }]}
+                    contentContainerStyle={[styles.bodyContent, { paddingBottom: bodyEnd }]}
                     keyboardShouldPersistTaps="handled"
                     // Scroll ticks (translated lines translate once seen) come from BottomSheetScrollView.
                     testID={`${testID}-body`}
                 >
-                    {children}
+                    <SheetBodyEnd.Provider value={bodyEnd}>{children}</SheetBodyEnd.Provider>
                 </BottomSheetScrollView>
             )}
             {footerTop ? <View style={styles.footerTop}>{footerTop}</View> : null}
@@ -94,7 +103,7 @@ const useStyles = themedStyles((c) =>
     StyleSheet.create({
         ...chatCardStyles(c),
         body: { flex: 1 },
-        bodyContent: { paddingHorizontal: SIDE, paddingBottom: 16 },
+        bodyContent: { flexGrow: 1, paddingHorizontal: SIDE },
         footer: { flexDirection: 'row', gap: 10, paddingTop: 10, paddingHorizontal: SIDE },
         footerTop: { paddingTop: 12, paddingHorizontal: SIDE },
         footerShort: { paddingTop: 16, paddingHorizontal: 0 },

@@ -61,7 +61,7 @@ export default function SheetFollowed({
 }
 
 const styles = StyleSheet.create({
-    root: { gap: 4 },
+    root: { flexGrow: 1, gap: 4 },
     done: { alignItems: 'flex-start', gap: 8 },
     // The question's size: the story stands where the blank was.
     following: { flex: 1, fontSize: 30, lineHeight: 45, fontWeight: '600' },

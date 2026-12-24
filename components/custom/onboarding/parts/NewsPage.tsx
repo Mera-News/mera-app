@@ -32,7 +32,7 @@ interface NewsPageProps {
   moment?: string;
   /** A fact page: whether the preview shows cards or its settled empty line (not the loader). */
   onShownChange?: (shown: boolean) => void;
-  /** Inside a sheet's own scroller (the Follow a story sheet): no scroller, flex or Continue clearance of its own. */
+  /** Inside a sheet's own scroller (the Follow a story sheet): no scroller or Continue clearance of its own. */
   embedded?: boolean;
   testID: string;
 }
@@ -109,7 +109,7 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
   }, [factShown, onShownChange]);
 
   return (
-    <View style={embedded ? null : styles.root} testID={testID}>
+    <View style={embedded ? styles.grow : styles.root} testID={testID}>
       <View style={[styles.header, embedded && styles.sidesEmbedded]}>
         {moment ? (
           <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text>
@@ -188,6 +188,8 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  // As tall as the sheet's body, or as its cards when they are longer.
+  grow: { flexGrow: 1 },
   // Fills the space the list would take, so the mark or line sits in the middle of it.
   center: {
     flex: 1,
@@ -208,7 +210,8 @@ const styles = StyleSheet.create({
   // Inside the fact screen's list, which already ends clear of Continue.
   inList: { paddingBottom: 0 },
   more: { fontSize: 14, lineHeight: 20, textAlign: 'center', paddingTop: 20 },
-  list: { paddingTop: 4, paddingHorizontal: 20, gap: 2 },
+  // The gap under the heading is NewsRun's, shared with the wait.
+  list: { paddingHorizontal: 20, gap: 2 },
   // The sheet's body already has its sides.
   sidesEmbedded: { paddingHorizontal: 0 },
   centerEmbedded: { flex: 0, paddingVertical: 32, paddingBottom: 32 },

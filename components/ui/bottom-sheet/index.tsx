@@ -88,6 +88,19 @@ const KEEP_FADE = ReduceMotion?.Never;
 /** If the Modal never reports onShow, rise anyway this long after layout. */
 const PRESENT_FALLBACK_MS = 150;
 
+// The Modal covers the tab bar, but a sheet mounted in a tab screen reads that screen's
+// insets, whose bottom includes the bar (~83pt): Cancel sat 88pt above the edge. Pad for
+// the window's own home indicator.
+function useWindowBottomInset(): number {
+    const insets = useSafeAreaInsets();
+    return initialWindowMetrics?.insets.bottom ?? insets.bottom;
+}
+
+/** What the sheet keeps free under its content: a body that runs to the screen's edge takes it back. */
+export function useSheetBottomPadding(): number {
+    return useWindowBottomInset() + CONTENT_BOTTOM;
+}
+
 type Shared = { get(): number; set(v: number): void };
 interface BodyScroll {
     pan: LegacyPanGesture;
@@ -175,10 +188,7 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
     const { t } = useTranslation();
     const colors = useColors();
     const insets = useSafeAreaInsets();
-    // The Modal covers the tab bar, but a sheet mounted in a tab screen reads that screen's
-    // insets, whose bottom includes the bar (~83pt): Cancel sat 88pt above the edge. Pad for
-    // the window's own home indicator.
-    const bottomInset = initialWindowMetrics?.insets.bottom ?? insets.bottom;
+    const bottomInset = useWindowBottomInset();
     const { height: windowHeight } = useWindowDimensions();
     // Lite and Reduce Motion: the sheet fades in place, it never moves and never cuts.
     const systemReduce = useReducedMotion();
