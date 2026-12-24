@@ -1,11 +1,10 @@
 import React, { forwardRef, ReactNode, useImperativeHandle, useRef } from 'react';
 import { StyleProp, ViewStyle } from 'react-native';
-import { notifyScrollTick } from '@/lib/visibility-tick';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import Animated, {
     interpolate,
     runOnJS,
     SharedValue,
-    useAnimatedScrollHandler,
     useAnimatedStyle,
     useSharedValue,
 } from 'react-native-reanimated';
@@ -120,16 +119,15 @@ const SmoothScrollView = forwardRef<SmoothScrollViewRef, SmoothScrollViewProps>(
         maybeFireEndReached(lastScrollY.current);
     };
 
-    const scrollHandler = useAnimatedScrollHandler({
-        onScroll: (event) => {
-            scrollY.value = event.contentOffset.y;
-            runOnJS(updateLastScrollY)(event.contentOffset.y);
-            if (onScrollPositionChange) {
-                runOnJS(onScrollPositionChange)(event.contentOffset.y);
-            }
-            runOnJS(maybeFireEndReached)(event.contentOffset.y);
-            runOnJS(notifyScrollTick)();
-        },
+    // The shared handler: the visibility tick, and the Mera button out of the way.
+    const { scrollHandler } = useCollapsibleHeader((y) => {
+        'worklet';
+        scrollY.value = y;
+        runOnJS(updateLastScrollY)(y);
+        if (onScrollPositionChange) {
+            runOnJS(onScrollPositionChange)(y);
+        }
+        runOnJS(maybeFireEndReached)(y);
     });
 
     // Expose methods via ref

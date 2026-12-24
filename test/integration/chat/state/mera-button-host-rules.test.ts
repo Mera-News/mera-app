@@ -34,7 +34,11 @@ describe('routeKindFor', () => {
 });
 
 describe('meraButtonVisible', () => {
-  const shown = { route: 'tab' as const, hydrated: true, chatOpen: false, arrangeOpen: false, keyboardUp: false, meraAi: 'on' as const };
+  const shown = { route: 'tab' as const, hydrated: true, chatOpen: false, arrangeOpen: false, keyboardUp: false, scrolledAway: false, meraAi: 'on' as const };
+
+  it('steps aside while the reader scrolls down', () => {
+    expect(meraButtonVisible({ ...shown, scrolledAway: true })).toBe(false);
+  });
 
   it('shows only while Mera AI is on: Free and the unsettled launch show no button', () => {
     expect(meraButtonVisible({ ...shown, meraAi: 'off' })).toBe(false);

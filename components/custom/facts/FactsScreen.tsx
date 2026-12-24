@@ -10,11 +10,13 @@ import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useColors } from '@/lib/theme/tokens';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { openFactPage } from './open-fact-page';
 import { sentenceCase } from './sentence-case';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
@@ -43,6 +45,7 @@ const FactsScreen: React.FC<{ readonly onBack: () => void }> = ({ onBack }) => {
     const bottomInset = useListEndClearance();
     const { t } = useTranslation();
     const colors = useColors();
+    const { scrollHandler } = useCollapsibleHeader();
     const facts = useHubFacts();
     const addFact = () => openMeraChat({ kind: 'persona' });
 
@@ -64,10 +67,10 @@ const FactsScreen: React.FC<{ readonly onBack: () => void }> = ({ onBack }) => {
                 </Appear>
             ) : (
                 <Appear style={{ flex: 1 }}>
-                <ScrollView
+                <Animated.ScrollView
                     testID="facts-list"
                     showsVerticalScrollIndicator={false}
-                    onScroll={notifyScrollTick}
+                    onScroll={scrollHandler}
                     onContentSizeChange={notifyScrollTick}
                     scrollEventThrottle={16}
                     contentContainerStyle={{ paddingHorizontal: 14, paddingTop: SUBPAGE_TOP_GAP, paddingBottom: bottomInset, gap: 14 }}
@@ -100,7 +103,7 @@ const FactsScreen: React.FC<{ readonly onBack: () => void }> = ({ onBack }) => {
                         <MaterialIcons name="add" size={18} color={colors.ink} />
                         <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{t('facts.addFact')}</Text>
                     </Pressable>
-                </ScrollView>
+                </Animated.ScrollView>
                 </Appear>
             )}
         </View>

@@ -24,6 +24,7 @@ function useShown(segments: string[], extra: { arrangeOpen?: boolean; keyboardUp
     chatOpen,
     arrangeOpen: extra.arrangeOpen ?? false,
     keyboardUp: extra.keyboardUp ?? false,
+    scrolledAway: false,
     meraAi,
   });
 }

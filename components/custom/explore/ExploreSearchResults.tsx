@@ -14,8 +14,12 @@ import type { NewsSearchStatus } from '@/lib/news-search/use-news-search';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, type ListRenderItem } from 'react-native';
+import type { ListRenderItem } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/lib/theme/tokens';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
+import { MERA_BUTTON_BAR_GAP, MERA_BUTTON_SIZE } from '@/lib/navigation/tab-bar';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
 interface ExploreSearchResultsProps {
@@ -52,6 +56,8 @@ const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
 }) => {
     const { t } = useTranslation();
     const colors = useColors();
+    const insets = useSafeAreaInsets();
+    const { scrollHandler } = useCollapsibleHeader();
 
     const handleSeePlans = useCallback(() => {
         router.push('/logged-in/preferences/manage-subscription');
@@ -155,10 +161,10 @@ const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
     return (
         // The whole list arrives once, after the spinner; its rows never animate.
         <Appear style={{ flex: 1 }}>
-        <FlatList
+        <Animated.FlatList
             // Rows below the first screen ask for their translation only
             // when a scroll tick finds them on screen (lib/visibility-tick).
-            onScroll={notifyScrollTick}
+            onScroll={scrollHandler}
             scrollEventThrottle={16}
             onContentSizeChange={notifyScrollTick}
             testID="explore-search-results"
@@ -170,7 +176,8 @@ const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
                     {t('world.search.count', { count: hits.length })}
                 </Text>
             }
-            contentContainerStyle={{ padding: 16 }}
+            // The last row clears the Mera button (the article pages' rule).
+            contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + MERA_BUTTON_BAR_GAP + MERA_BUTTON_SIZE + 12 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
         />

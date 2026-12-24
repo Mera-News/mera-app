@@ -79,6 +79,8 @@ export interface VisibilityInput {
   readonly chatOpen: boolean;
   readonly arrangeOpen: boolean;
   readonly keyboardUp: boolean;
+  /** The reader is scrolling down (mera-button-away.ts) and no screen reader is on. */
+  readonly scrolledAway: boolean;
   /** Free has no chat, so no button: it shows only for 'on'. 'unknown' hides too, so a Free launch never flashes it in then out. */
   readonly meraAi: 'unknown' | 'on' | 'off';
 }
@@ -89,8 +91,8 @@ export interface VisibilityInput {
  * On a tab the keyboard and World's Arrange hide it; on Search, an article
  * and a story timeline it rides above the keyboard instead (Search focuses its field on arrival).
  */
-export function meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp, meraAi }: VisibilityInput): boolean {
-  if (route === 'other' || !hydrated || chatOpen || meraAi !== 'on') return false;
+export function meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp, scrolledAway, meraAi }: VisibilityInput): boolean {
+  if (route === 'other' || !hydrated || chatOpen || scrolledAway || meraAi !== 'on') return false;
   if (route === 'tab' && (arrangeOpen || keyboardUp)) return false;
   return true;
 }

@@ -22,9 +22,11 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, ListRenderItem, RefreshControl, View } from 'react-native';
+import { ListRenderItem, RefreshControl, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MERA_BUTTON_BAR_GAP, MERA_BUTTON_SIZE } from '@/lib/navigation/tab-bar';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
 /** A 44pt header button, numeric (never hitSlop). */
@@ -58,6 +60,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
     const appLanguage = i18n?.language ?? 'en';
     const insets = useSafeAreaInsets();
     const colors = useColors();
+    const { scrollHandler } = useCollapsibleHeader();
     const {
         headline,
         headlineLanguage,
@@ -346,10 +349,10 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
             />
 
             <View style={{ flex: 1 }}>
-            <FlatList
+            <Animated.FlatList
                 // Rows below the first screen ask for their translation only
                 // when a scroll tick finds them on screen (lib/visibility-tick).
-                onScroll={notifyScrollTick}
+                onScroll={scrollHandler}
                 scrollEventThrottle={16}
                 onContentSizeChange={notifyScrollTick}
                 data={rows}

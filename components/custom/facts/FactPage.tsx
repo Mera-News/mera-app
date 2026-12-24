@@ -29,12 +29,13 @@ import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
 import { isSuggestionOpened, sectionKindOf, type FactRowGroup } from '@/lib/stores/fact-rows-selector';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { appearIn } from '@/components/ui/appear/presets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -76,6 +77,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
     const colors = useColors();
     const themeMode = useThemeMode();
     const insets = useSafeAreaInsets();
+    const { scrollHandler } = useCollapsibleHeader();
     const active = useIsFocusedSafe();
     const {
         tab,
@@ -447,7 +449,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 />
             </View>
             <View style={{ flex: 1 }}>
-            <FlatList
+            <Animated.FlatList
                 testID="fact-page-list"
                 data={data}
                 keyExtractor={(item) => (item.kind === 'topic' ? item.topic.id : item.story.data._id)}
@@ -465,7 +467,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                         {nextFooter}
                     </>
                 }
-                onScroll={notifyScrollTick}
+                onScroll={scrollHandler}
                 scrollEventThrottle={16}
                 onContentSizeChange={() => {
                     if (active) notifyScrollTick();

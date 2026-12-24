@@ -103,6 +103,8 @@ export interface MeraButtonProps {
   /** The surface showing (`interest:<id>`, `country:DE`, `facts`…). */
   readonly surface: string;
   readonly page: MeraPageKey;
+  /** The tab changed and its page has not reported yet, so `page` is still the last tab's. */
+  readonly switchingTab?: boolean;
   /** Which side of the button the tooltip sits on (the side facing the
    *  screen's middle). Physical: the host lays this subtree out LTR. */
   readonly tooltipSide?: 'left' | 'right';
@@ -125,6 +127,7 @@ export interface MeraButtonProps {
 const MeraButton: React.FC<MeraButtonProps> = ({
   surface,
   page,
+  switchingTab = false,
   tooltipSide = 'left',
   pan,
   dragging = false,
@@ -141,7 +144,7 @@ const MeraButton: React.FC<MeraButtonProps> = ({
   const noFacts = useHasNoFacts();
   const noStories = useHasNoStories();
   const tooltipKey =
-    page === 'stories' && noStories ? 'meraButton.tooltipStories' : noFacts ? 'meraButton.tooltipNew' : null;
+    page === 'stories' && noStories && !switchingTab ? 'meraButton.tooltipStories' : noFacts ? 'meraButton.tooltipNew' : null;
   const tooltipOn = tooltipKey !== null && !working && !unread;
 
   // ── working: the logo grows on the UI thread ─────────────────────────────

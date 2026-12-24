@@ -50,7 +50,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import {
   AccessibilityInfo,
-  FlatList,
   findNodeHandle,
   StyleSheet,
   View,
@@ -58,6 +57,7 @@ import {
 } from 'react-native';
 import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
 /** Show the scroll-to-top FAB once the list is scrolled past this many px. */
@@ -117,6 +117,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const colors = useColors();
+  const { scrollHandler } = useCollapsibleHeader();
   const suggestions = useForYouSuggestions();
   const openedIds = useOpenedStoriesStore((s) => s.ids);
   const handlePress = useOpenSuggestion('sectioned');
@@ -548,7 +549,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
       </Box>
       )}
       <View style={{ flex: 1 }}>
-      <FlatList
+      <Animated.FlatList
         data={items}
         keyExtractor={(it) => it.key}
         ListHeaderComponent={
@@ -576,7 +577,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
         showsVerticalScrollIndicator={false}
         // Rows below the first screen ask for their translation only when a
         // tick finds them on screen (lib/visibility-tick).
-        onScroll={notifyScrollTick}
+        onScroll={scrollHandler}
         onContentSizeChange={notifyScrollTick}
         scrollEventThrottle={16}
         ListEmptyComponent={listEmpty ?? undefined}

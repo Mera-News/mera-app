@@ -9,7 +9,8 @@
 // screen under app_container, Search and the two article pages. It hides while
 // the chat is open, before the stored corner loads, and on a tab while the
 // keyboard is up or World's Arrange is open; on Search and an article a
-// bottom-corner button rides above the keyboard instead.
+// bottom-corner button rides above the keyboard instead. It also steps aside
+// while the reader scrolls down (mera-button-away.ts), never for a screen reader.
 //
 // WHAT A TAP OPENS: the current page's chat (the last reported surface, held
 // while the next one is in flight, so it never goes blank), or on an article
@@ -36,9 +37,11 @@ import {
   useCurrentSurface,
   useTabHeaderBottom,
 } from '@/components/custom/nav/current-surface';
+import { tabForSurface } from '@/components/custom/nav/page-registry';
 import { hapticLight, hapticMedium } from '@/lib/haptics';
 import { SPRING } from '@/lib/motion';
 import { useTabBarTop } from '@/lib/navigation/tab-bar';
+import { setMeraButtonAway, useMeraButtonAway } from '@/lib/navigation/mera-button-away';
 import { isSplashHeld } from '@/lib/splash-hold';
 import { useSegments } from 'expo-router';
 import {
@@ -49,7 +52,7 @@ import {
   type MeraPageKey,
 } from '@/lib/stores/floating-chat-store';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Keyboard, StyleSheet, View } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
 import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller';
 import Animated, {
@@ -94,9 +97,20 @@ function useKeyboardUp(): boolean {
   return up;
 }
 
+function useScreenReaderOn(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isScreenReaderEnabled().then(setOn, () => undefined);
+    const sub = AccessibilityInfo.addEventListener('screenReaderChanged', setOn);
+    return () => sub.remove();
+  }, []);
+  return on;
+}
+
 interface PlacedProps {
   readonly surface: string;
   readonly page: MeraPageKey;
+  readonly switchingTab: boolean;
   readonly frame: CornerFrame;
   readonly context?: ChatContext;
   /** Off the tabs: a bottom corner lifts above the keyboard. */
@@ -107,7 +121,7 @@ interface PlacedProps {
 
 /** The button at its corner, with the drag. Its own component so the shared
  *  values live only while there is a measured frame to place it in. */
-const Placed: React.FC<PlacedProps> = ({ surface, page, frame, context, rideKeyboard, working, unread }) => {
+const Placed: React.FC<PlacedProps> = ({ surface, page, switchingTab, frame, context, rideKeyboard, working, unread }) => {
   const corner = useMeraCorner();
   const reduceMotion = useReducedMotion();
   // The keyboard's top, as a negative translate (0 while it is down). Its
@@ -197,6 +211,7 @@ const Placed: React.FC<PlacedProps> = ({ surface, page, frame, context, rideKeyb
       <MeraButton
         surface={surface}
         page={page}
+        switchingTab={switchingTab}
         tooltipSide={tooltipSide(corner)}
         pan={pan}
         dragging={dragging}
@@ -209,7 +224,8 @@ const Placed: React.FC<PlacedProps> = ({ surface, page, frame, context, rideKeyb
 };
 
 const MeraButtonHost: React.FC = () => {
-  const route = routeKindFor(useSegments());
+  const segments: readonly string[] = useSegments();
+  const route = routeKindFor(segments);
   const meraAi = useMeraAi();
   const onTab = route === 'tab';
   const arrangeOpen = useArrangeOpen();
@@ -232,6 +248,11 @@ const MeraButtonHost: React.FC = () => {
   const article = useArticleSubject();
   const context = useMemo(() => buttonContextFor(route, article), [route, article]);
 
+  // Every screen and page opens with the button, however far down the last one was.
+  const path = segments.join('/');
+  useEffect(() => setMeraButtonAway(false), [path, reportedSurface, article]);
+  const scrolledAway = useMeraButtonAway();
+  const screenReader = useScreenReaderOn();
 
   // No flash on launch: nothing renders until the stored corner is known.
   // Idempotent, so hydrateAllStores reading it first only makes this instant.
@@ -264,7 +285,7 @@ const MeraButtonHost: React.FC = () => {
     const id = setTimeout(() => setTapOver(true), 300);
     return () => clearTimeout(id);
   }, [chatOpen]);
-  const visible = meraButtonVisible({ route, hydrated, chatOpen: false, arrangeOpen, keyboardUp: keyboardUp && !chatOpen, meraAi });
+  const visible = meraButtonVisible({ route, hydrated, chatOpen: false, arrangeOpen, keyboardUp: keyboardUp && !chatOpen, scrolledAway: scrolledAway && !screenReader, meraAi });
   // A story timeline speaks for Stories; Search and the article pages carry
   // no page of their own: the generic set.
   const page: MeraPageKey = (onTab ? pageKeyFor(surface) : route === 'story' ? 'stories' : null) ?? 'settings';
@@ -290,6 +311,7 @@ const MeraButtonHost: React.FC = () => {
             <Placed
               surface={onTab ? (surface ?? '') : route}
               page={page}
+              switchingTab={onTab && surface !== null && tabForSurface(surface) !== segments[2]}
               frame={frame}
               context={context}
               rideKeyboard={!onTab}

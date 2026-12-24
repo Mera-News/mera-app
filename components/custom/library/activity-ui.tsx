@@ -12,13 +12,14 @@ import logger from '@/lib/logger';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { buildActivityShareText } from '@/lib/stats/activity';
 import { useColors } from '@/lib/theme/tokens';
-import { notifyScrollTick } from '@/lib/visibility-tick';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { TFunction } from 'i18next';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, type FlatListProps, Share, StyleSheet, View } from 'react-native';
+import { type FlatListProps, Share, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 const SIDE = 16;
 
@@ -115,6 +116,7 @@ export function ActivityScreen<T>({
 }: ActivityScreenProps<T>): React.ReactElement {
     const c = useColors();
     const endClearance = useListEndClearance();
+    const { scrollHandler } = useCollapsibleHeader();
     const header = (
         <View style={styles.header}>
             <View style={styles.titleRow}>
@@ -139,12 +141,12 @@ export function ActivityScreen<T>({
         <View style={{ flex: 1 }} testID={testID}>
             <DrillDownHeader title={title} titleContent={<View />} onBack={onBack} backTestID={`${testID}-back`} />
             <View style={{ flex: 1 }}>
-                <FlatList
+                <Animated.FlatList
                     {...list}
                     ListHeaderComponent={header}
                     contentContainerStyle={{ paddingHorizontal: SIDE, paddingBottom: endClearance }}
                     showsVerticalScrollIndicator={false}
-                    onScroll={notifyScrollTick}
+                    onScroll={scrollHandler}
                     scrollEventThrottle={16}
                 />
             </View>
