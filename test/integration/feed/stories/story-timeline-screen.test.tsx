@@ -1,5 +1,5 @@
 // The followed-story page rendered: the "Keep articles for" choice under the header (also on a story with
-// no articles yet; the chip opens the buttons, and a shorter window, once confirmed, shortens the story), and the check-gap row in the list. The real screen,
+// no articles yet; the chip opens into its menu, and a shorter window, once confirmed, shortens the story), and the check-gap row in the list. The real screen,
 // hook, KeepArticlesChoice and services over the in-memory DB. Mocked: expo-router (focus runs as an effect),
 // the RN Modal spec and the safe-area insets, as in the zoom suite.
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -13,7 +13,9 @@ import {
   trackStory,
   type TrackedStoryMemberSnapshot,
 } from '@/lib/database/services/tracked-story-service';
+import { STORY_KEEP_FOR_VALUES } from '@/lib/tracking/story-keep';
 import { initI18nEn } from '@/test/helpers';
+import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
 
 const mockLinkPush = jest.fn();
 const mockRouterPush = jest.fn();
@@ -45,8 +47,18 @@ jest.mock('expo-router', () => {
   };
 });
 jest.mock('react-native/Libraries/Modal/Modal', () => {
+  const R = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');
-  return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+  // iOS says a Modal is gone through onDismiss; the delete question waits for it.
+  const MockModal = ({ visible, children, onDismiss }: { visible?: boolean; children?: React.ReactNode; onDismiss?: () => void }) => {
+    const was = R.useRef(visible);
+    R.useEffect(() => {
+      if (was.current && !visible) onDismiss?.();
+      was.current = visible;
+    }, [visible, onDismiss]);
+    return visible ? <View>{children}</View> : null;
+  };
+  return { __esModule: true, default: MockModal };
 });
 jest.mock('react-native-safe-area-context', () => ({
   ...jest.requireActual('react-native-safe-area-context/jest/mock').default,
@@ -71,8 +83,8 @@ it('a story with no articles yet still shows the choice, on its stored setting',
   expect(await screen.findByTestId('story-timeline-keep-for')).toBeTruthy();
   expect(screen.getByText('Keep articles for', { includeHiddenElements: true })).toBeTruthy();
   expect(screen.queryByTestId(/^story-timeline-card-/)).toBeNull();
-  await fireEvent.press(screen.getByTestId('story-timeline-keep-for-chip'));
-  const twoDays = screen.getByTestId('story-timeline-keep-for-control-2d');
+  await openChoiceMenu('story-timeline-keep-for', STORY_KEEP_FOR_VALUES);
+  const twoDays = screen.getByTestId('story-timeline-keep-for-2d');
   expect(twoDays.props.accessibilityState).toMatchObject({ checked: true });
 });
 
@@ -90,8 +102,8 @@ it('a confirmed shorter window drops the older article from the page', async () 
   await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
   expect(await screen.findByTestId('story-timeline-card-old')).toBeTruthy();
 
-  await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-chip'));
-  await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-control-1w'));
+  await openChoiceMenu('story-timeline-keep-for', STORY_KEEP_FOR_VALUES);
+  await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-1w'));
   expect(screen.getByTestId('story-timeline-card-old')).toBeTruthy();
   await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-confirm-confirm'));
   await waitFor(() => expect(screen.queryByTestId('story-timeline-card-old')).toBeNull());
@@ -128,17 +140,18 @@ it('renders a gap row with both dates beside the cards', async () => {
 
 it('the choice follows a new value from its host after a tap (a change made on the paired server)', async () => {
   const story = await trackStory({ stableClusterId: null, articleId: '', title: 'Harbour bridge', originSurface: 'chat', topicText: 'harbour bridge repairs', keepFor: 'always' });
-  const checked = (v: string) => screen.getByTestId(`k-control-${v}`).props.accessibilityState?.checked;
+  const checked = (v: string) => screen.getByTestId(`k-${v}`).props.accessibilityState?.checked;
   const view = await render(<KeepArticlesChoice storyId={story.id} value="always" testID="k" />);
-  await fireEvent.press(await screen.findByTestId('k-chip'));
-  await fireEvent.press(await screen.findByTestId('k-control-1w'));
+  await screen.findByTestId('k-toggle');
+  await openChoiceMenu('k', STORY_KEEP_FOR_VALUES);
+  await fireEvent.press(await screen.findByTestId('k-1w'));
   await fireEvent.press(await screen.findByTestId('k-confirm-confirm'));
-  await waitFor(() => expect(screen.getByTestId('k-chip').props.accessibilityLabel).toBe('Keep articles for, 1 week'));
+  await waitFor(() => expect(screen.getByTestId('k-toggle').props.accessibilityLabel).toBe('Keep articles for, 1 week'));
   await view.rerender(<KeepArticlesChoice storyId={story.id} value="1w" testID="k" />);
 
   // the host reloaded after the setting went back to Always elsewhere
   await view.rerender(<KeepArticlesChoice storyId={story.id} value="always" testID="k" />);
-  await fireEvent.press(screen.getByTestId('k-chip'));
+  await openChoiceMenu('k', STORY_KEEP_FOR_VALUES);
 
   await waitFor(() => expect(checked('always')).toBe(true));
   expect(checked('1w')).toBe(false);

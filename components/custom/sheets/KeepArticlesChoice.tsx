@@ -1,15 +1,15 @@
 // "Keep articles for" (owner): how long one followed story keeps its articles, 2 days, 1 week, 1 month or
 // Always. The follow sheets show it above Cancel and Done after a new follow; the story page shows it under
-// its header. The line ends in a chip with the current value; a tap on it shows the buttons (owner). The same
-// or a longer window writes at once (setStoryKeepFor); a shorter one deletes the older articles, so it asks
-// first and writes only on Delete (owner). The story comes as an id or as the search text it was followed
+// its header. The line ends in the chip every choice uses, which grows into its menu (owner). The same or a longer
+// window writes at once (setStoryKeepFor); a shorter one deletes the older articles, so it asks first and writes
+// only on Delete (owner). The story comes as an id or as the search text it was followed
 // with; with no `value` the stored setting is read. `onChange` runs after the write landed (the story page
 // reloads then).
-import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import {
     followedStoryId,
     readStoryKeepFor,
@@ -18,7 +18,7 @@ import {
     type StoryKeepFor,
 } from '@/components/custom/onboarding/flow/deps';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import { SegmentedControl } from '@/components/ui/segmented-control';
+import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
 import logger from '@/lib/logger';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
@@ -67,9 +67,10 @@ export default function KeepArticlesChoice({
         setStored(null);
     }
     const shown = pending ?? stored ?? value ?? null;
-    const [open, setOpen] = useState(false);
-    // A shorter window waiting on the question; nothing is written until Delete.
-    const [asking, setAsking] = useState<Exclude<StoryKeepFor, 'always'> | null>(null);
+    // A shorter window: the chip shows it while the question is up; nothing is written until Delete.
+    const [shorter, setShorter] = useState<Exclude<StoryKeepFor, 'always'> | null>(null);
+    // The menu it was picked from is gone.
+    const [asking, setAsking] = useState(false);
 
     useEffect(() => {
         let live = true;
@@ -96,101 +97,65 @@ export default function KeepArticlesChoice({
         const ok = await setStoryKeepFor(id, next).catch(() => false);
         if (ok) setStored(next);
         setPending(null);
-        if (ok) {
-            setOpen(false);
-            onChange?.(next);
-        } else toastManager.showError(t('errors.somethingWentWrong'), '');
+        if (ok) onChange?.(next);
+        else toastManager.showError(t('errors.somethingWentWrong'), '');
     };
 
     const pick = (next: StoryKeepFor) => {
-        if (!id || !shown || pending || asking || next === shown) return;
-        if (next !== 'always' && rank(next) < rank(shown)) setAsking(next);
-        else void apply(next);
+        if (!shown || pending) return;
+        if (next !== 'always' && rank(next) < rank(shown)) {
+            setAsking(false);
+            setShorter(next);
+        } else void apply(next);
+    };
+    const answer = (yes: boolean) => {
+        setAsking(false);
+        setShorter(null);
+        if (yes && shorter) void apply(shorter);
     };
 
     // Nothing until the story and its setting are known: a guessed value would flash.
     if (!id || !shown) return null;
     const label = t('trackedStories.keepFor.label');
-    const valueLabel = t(LABEL_KEY[shown]);
     return (
-        <View style={styles.root} testID={testID}>
-            <View style={styles.line}>
-                <Text style={[styles.label, { color: colors.ink2 }]} importantForAccessibility="no" accessibilityElementsHidden>
-                    {label}
-                </Text>
-                {/* Childless and labelled, over a hidden pill: a glyph inside a button reads on its own on iOS. */}
-                <Pressable
-                    onPress={() => setOpen((o) => !o)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${label}, ${valueLabel}`}
-                    accessibilityState={{ expanded: open }}
-                    testID={`${testID}-chip`}
-                    style={styles.chipFrame}
-                >
-                    <View
-                        style={[styles.pill, { backgroundColor: colors.surface, borderColor: colors.line }]}
-                        accessible={false}
-                        accessibilityElementsHidden
-                        importantForAccessibility="no-hide-descendants"
-                    >
-                        {/* Pinned like InlineChoiceChip: the pill is a fixed 34pt, so a scaled label would clip. */}
-                        <Text style={[styles.chipLabel, { color: colors.ink }]} numberOfLines={1} maxFontSizeMultiplier={1}>
-                            {valueLabel}
-                        </Text>
-                        <MaterialIcons name={open ? 'expand-less' : 'expand-more'} size={16} color={colors.muted} />
-                    </View>
-                </Pressable>
-            </View>
-            {open ? (
-                <SegmentedControl<StoryKeepFor>
-                    stretch
-                    accessibilityLabel={label}
-                    value={shown}
-                    onChange={pick}
-                    options={STORY_KEEP_FOR_VALUES.map((v) => ({ value: v, label: t(LABEL_KEY[v]) }))}
-                    testID={`${testID}-control`}
-                />
-            ) : null}
+        <View style={styles.line} testID={testID}>
+            <Text
+                maxFontSizeMultiplier={MAX_FONT_SCALE.content}
+                style={[styles.label, { color: colors.ink2 }]}
+                importantForAccessibility="no"
+                accessibilityElementsHidden
+            >
+                {label}
+            </Text>
+            <InlineChoiceChip<StoryKeepFor>
+                options={STORY_KEEP_FOR_VALUES}
+                value={shorter ?? shown}
+                labelOf={(v) => t(LABEL_KEY[v])}
+                a11yLabelOf={(v) => `${label}, ${t(LABEL_KEY[v])}`}
+                onChange={pick}
+                // Not in `pick`: iOS shows no dialog over a menu that is still leaving.
+                onClosed={() => setAsking(true)}
+                rowRole="radio"
+                testID={testID}
+            />
             {/* Its own native window: in the follow sheets this sits inside an RN Modal. */}
             <ConfirmDialog
-                open={asking !== null}
+                open={asking && shorter !== null}
                 useRNModal
                 destructive
                 title={t('trackedStories.keepFor.confirm.title')}
-                body={asking ? t(CONFIRM_KEY[asking]) : undefined}
+                body={shorter ? t(CONFIRM_KEY[shorter]) : undefined}
                 confirmLabel={t('common.delete')}
                 cancelLabel={t('common.cancel')}
-                onConfirm={() => {
-                    const next = asking;
-                    setAsking(null);
-                    if (next) void apply(next);
-                }}
-                onCancel={() => setAsking(null)}
+                onConfirm={() => answer(true)}
+                onCancel={() => answer(false)}
                 testID={`${testID}-confirm`}
             />
         </View>
     );
 }
 
-const PILL = 34;
-const FRAME = 44;
-
 const styles = StyleSheet.create({
-    root: { gap: 8 },
     line: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
     label: { flexShrink: 1, fontSize: 15, lineHeight: 21, fontWeight: '600' },
-    // A 34pt pill in a 44pt frame, given back by negative margins (InlineChoiceChip's chip).
-    chipFrame: { minHeight: FRAME, marginVertical: -(FRAME - PILL) / 2, justifyContent: 'center' },
-    pill: {
-        height: PILL,
-        borderRadius: 999,
-        borderWidth: 1,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 4,
-        paddingLeft: 12,
-        paddingRight: 8,
-    },
-    chipLabel: { fontSize: 13, lineHeight: 19, fontWeight: '600' },
 });

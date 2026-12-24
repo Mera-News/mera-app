@@ -15,6 +15,7 @@ import { __resetPublicationProfileSession } from '@/lib/publication-profile-serv
 import { currentColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, mockGql, mockGqlError, renderHookInScreen, server } from '@/test/helpers';
+import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
 import { articleFixtures } from '@/test/mock-backend/fixtures/articles';
 
@@ -43,19 +44,7 @@ afterEach(async () => {
     logs.restore();
 });
 
-// The chip's menu is placed from native layout: the chip measures itself, then a hidden pass measures the panel.
-const MockNativeMethods = jest.requireActual('@react-native/jest-preset/jest/MockNativeMethods').default;
-/** Opens the chip's menu. */
-const openMenu = async () => {
-    MockNativeMethods.measureInWindow.mockImplementation((cb: (...n: number[]) => void) => cb(100, 300, 160, 34));
-    await act(async () => {
-        await fireEvent.press(screen.getByTestId('publication-pref-toggle'));
-    });
-    const measuring = screen.getByTestId('publication-pref-measuring', { includeHiddenElements: true });
-    await act(async () => {
-        await fireEvent(measuring, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 200, height: 200 } } });
-    });
-};
+const openMenu = (options: readonly string[] = ['none', 'muted', 'prioritised']) => openChoiceMenu('publication-pref', options);
 /** Opens the chip's menu and picks an option. */
 const pick = async (option: string) => {
     await openMenu();
@@ -73,7 +62,7 @@ describe('the dropdown', () => {
         await render(<PublicationFeedControl choice="none" displayName="Der Spiegel" canSubscribe onChange={onChange} />);
         const chip = screen.getByTestId('publication-pref-toggle');
         expect(chip.props.accessibilityLabel).toBe('Your preference for Der Spiegel: No preference');
-        await openMenu();
+        await openMenu(['none', 'muted', 'prioritised', 'subscribed']);
         for (const o of ['none', 'muted', 'prioritised', 'subscribed']) expect(screen.getByTestId(`publication-pref-${o}`)).toBeTruthy();
         expect(screen.getByTestId('publication-pref-muted').props.accessibilityLabel).toBe(
             'Your preference for Der Spiegel: Not preferred. Hides its articles from your feed',

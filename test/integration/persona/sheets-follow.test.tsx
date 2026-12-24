@@ -22,6 +22,8 @@ import { trackStory } from '@/lib/database/services/tracked-story-service';
 import { toastManager } from '@/lib/toast-manager';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { initI18nEn, signInFixtureAccount } from '@/test/helpers';
+import { STORY_KEEP_FOR_VALUES } from '@/lib/tracking/story-keep';
+import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
 import { seedSuggestion } from '@/test/integration/feed/detail/seed';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -416,10 +418,9 @@ async function expectKeepChoiceAboveDone(sheet: string) {
     expect(column.indexOf(footerTop)).toBeLessThan(column.indexOf(footerRow));
     // A new follow keeps 2 days (the story is not in the database here, so the default shows).
     expect(within(choice).getByLabelText('Keep articles for, 2 days')).toBeTruthy();
-    await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-chip`)));
-    expect(within(choice).getByLabelText('Keep articles for')).toBeTruthy();
-    expect(screen.getByTestId(`${sheet}-keep-for-control-2d`).props.accessibilityState).toMatchObject({ checked: true });
-    await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-control-1w`)));
+    await openChoiceMenu(`${sheet}-keep-for`, STORY_KEEP_FOR_VALUES);
+    expect(screen.getByTestId(`${sheet}-keep-for-2d`).props.accessibilityState).toMatchObject({ checked: true });
+    await act(async () => fireEvent.press(screen.getByTestId(`${sheet}-keep-for-1w`)));
     expect(mockSetKeep).toHaveBeenCalledWith('story-1', '1w');
     await waitFor(() => expect(within(choice).getByLabelText('Keep articles for, 1 week')).toBeTruthy());
 }
@@ -472,10 +473,10 @@ describe('Keep articles for', () => {
         await render(tree());
         await act(async () => openFollowTrendingSheet('ECB rate decision'));
         await screen.findByTestId('sheet-follow-trending-keep-for');
-        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-keep-for-chip')));
-        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-keep-for-control-always')));
+        await openChoiceMenu('sheet-follow-trending-keep-for', STORY_KEEP_FOR_VALUES);
+        await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-trending-keep-for-always')));
         await waitFor(() => expect(error).toHaveBeenCalledTimes(1));
-        expect(screen.getByTestId('sheet-follow-trending-keep-for-control-2d').props.accessibilityState).toMatchObject({ checked: true });
+        expect(screen.getByLabelText('Keep articles for, 2 days')).toBeTruthy();
         error.mockRestore();
     });
 });
