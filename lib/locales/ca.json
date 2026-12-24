@@ -809,7 +809,8 @@
         "fetching": "Carregant notícies",
         "worldIntro": "Així es veuran les teves notícies.",
         "watchingStory": "Mera continuarà seguint aquesta notícia per a tu.",
-        "watchingNews": "Mera continuarà seguint les notícies per a tu."
+        "watchingNews": "Mera continuarà seguint les notícies per a tu.",
+        "stillLooking": "Encara buscant"
       },
       "followIntro": {
         "line": "Comencem seguint una notícia. Jo trobaré tots els articles que hi encaixin, estiguin publicats on estiguin.",

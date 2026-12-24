@@ -809,7 +809,8 @@
         "fetching": "Buscando noticias",
         "worldIntro": "Así vai ser o aspecto das túas noticias.",
         "watchingStory": "Mera vai seguir esta historia por ti.",
-        "watchingNews": "Mera vai seguir as noticias por ti."
+        "watchingNews": "Mera vai seguir as noticias por ti.",
+        "stillLooking": "Aínda buscando"
       },
       "followIntro": {
         "line": "Comecemos seguindo unha historia. Atoparei cada artigo que coincida con ela, estea onde estea publicado.",

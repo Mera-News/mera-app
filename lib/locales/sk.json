@@ -840,7 +840,8 @@
         "fetching": "Sťahujem správy",
         "worldIntro": "Takto budú vyzerať vaše správy.",
         "watchingStory": "Mera bude tento príbeh sledovať za vás.",
-        "watchingNews": "Mera bude za vás sledovať správy."
+        "watchingNews": "Mera bude za vás sledovať správy.",
+        "stillLooking": "Stále hľadám"
       },
       "followIntro": {
         "line": "Začnime sledovaním príbehu. Mera nájde každý článok, ktorý sa k nemu hodí, bez ohľadu na to, kde bol uverejnený.",

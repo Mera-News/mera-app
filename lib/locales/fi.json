@@ -778,7 +778,8 @@
         "fetching": "Haetaan uutisia",
         "worldIntro": "Näin uutisesi tulevat näyttämään.",
         "watchingStory": "Mera seuraa tätä juttua puolestasi.",
-        "watchingNews": "Mera seuraa uutisia puolestasi."
+        "watchingNews": "Mera seuraa uutisia puolestasi.",
+        "stillLooking": "Haetaan yhä"
       },
       "followIntro": {
         "line": "Aloitetaan seuraamalla jotakin aihetta, niin Mera löytää siihen liittyvät artikkelit missä tahansa ne julkaistaankin.",

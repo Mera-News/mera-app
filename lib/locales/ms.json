@@ -747,7 +747,8 @@
         "fetching": "Mengambil berita",
         "worldIntro": "Begini rupa berita anda.",
         "watchingStory": "Mera akan terus memantau cerita ini untuk anda.",
-        "watchingNews": "Mera akan terus memantau berita untuk anda."
+        "watchingNews": "Mera akan terus memantau berita untuk anda.",
+        "stillLooking": "Masih mencari"
       },
       "followIntro": {
         "line": "Mari mula dengan mengikuti satu cerita. Saya akan menangkap setiap artikel yang sepadan, di mana sahaja ia diterbitkan.",

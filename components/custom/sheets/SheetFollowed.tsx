@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { followedStoryId, useOnboardingNews } from '@/components/custom/onboarding/flow/deps';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { useNewsProblem } from '@/components/custom/onboarding/parts/news-problem';
 import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -41,7 +42,9 @@ export default function SheetFollowed({
     // the follow groups out of useOnboardingNews if that request matters.
     const { groups } = useOnboardingNews();
     const group = storyId ? groups.find((g) => g.kind === 'follow' && g.storyId === storyId) : undefined;
-    const fetched = group !== undefined && group.status !== 'loading';
+    // Offline or a failed sync releases the sheet's buttons too: the follow is saved, and a swipe would undo it.
+    const problem = useNewsProblem();
+    const fetched = problem !== null || (group !== undefined && group.status !== 'loading');
     useEffect(() => {
         onFetched?.(fetched);
     }, [fetched, onFetched]);

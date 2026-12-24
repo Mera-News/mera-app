@@ -778,7 +778,8 @@
         "fetching": "Henter nyheder",
         "worldIntro": "Sådan vil dine nyheder se ud.",
         "watchingStory": "Mera holder øje med denne historie for dig.",
-        "watchingNews": "Mera holder øje med nyhederne for dig."
+        "watchingNews": "Mera holder øje med nyhederne for dig.",
+        "stillLooking": "Leder stadig"
       },
       "followIntro": {
         "line": "Lad os starte med at følge en historie. Jeg fanger hver artikel, der passer til den, uanset hvor den er udgivet.",

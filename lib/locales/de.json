@@ -405,7 +405,8 @@
         "watchingNews": "Mera behält die Nachrichten für dich im Blick.",
         "moreInFeed": "Weitere Neuigkeiten für dich findest du in deinen Nachrichten.",
         "heading": "Ein paar Schlagzeilen",
-        "fetching": "Ich hole die Neuigkeiten"
+        "fetching": "Ich hole die Neuigkeiten",
+        "stillLooking": "Ich suche noch"
       },
       "followIntro": {
         "line": "Fangen wir mit einem Thema an. Ich verfolge jeden passenden Artikel für dich, egal wo er erscheint.",

@@ -871,7 +871,8 @@
         "fetching": "Qed niġbed l-aħbarijiet",
         "worldIntro": "Hawnhekk tara kif se jidhru l-aħbarijiet tiegħek.",
         "watchingStory": "Mera se tkompli tara din l-istorja għalik.",
-        "watchingNews": "Mera se tkompli tara l-aħbarijiet għalik."
+        "watchingNews": "Mera se tkompli tara l-aħbarijiet għalik.",
+        "stillLooking": "Għadni qed infittex"
       },
       "followIntro": {
         "line": "Ejja nibdew billi ssegwi storja, u jien niġbor kull artiklu li jaqbel magħha, kullimkien fejn ikun ippubblikat.",

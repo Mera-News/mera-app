@@ -55,6 +55,7 @@ import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
 import LoadingMark from './mark/LoadingMark';
 import ContinueButton from './parts/ContinueButton';
+import { useNewsProblem } from './parts/news-problem';
 import NewsPage from './parts/NewsPage';
 import ScopePreview from './parts/ScopePreview';
 import TopBar from './parts/TopBar';
@@ -114,6 +115,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const dir = useOnboardingDirection();
     const counts = useOnboardingCounts();
     const onboardingNews = useOnboardingNews();
+    const newsProblem = useNewsProblem();
     const slots = usePickSlots();
     const hotTopics = useHotTopics(counts?.country ?? null, onboardingNews.groups);
     const keyboard = useKeyboardHeight();
@@ -258,7 +260,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
         // Country and follow show Continue only once their news is on screen (owner); an empty or failed group
         // counts, so a reader with no news is never stuck.
-        const newsShown = group != null && (group.cards.length > 0 || group.status === 'empty' || group.status === 'error' || group.status === 'offline');
+        const newsShown = group != null && (group.cards.length > 0 || newsProblem !== null || group.status === 'empty' || group.status === 'error' || group.status === 'offline');
         // World and country show Continue once their list has answered (ready, empty, error or offline;
         // the list reports a load hung past 15 s as error), keyed so a new country waits for its own list.
         const previewKey = step === 'world' ? 'world' : step === 'country' ? `country:${counts.country ?? ''}` : null;

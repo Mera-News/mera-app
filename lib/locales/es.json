@@ -407,7 +407,8 @@
         "watchingNews": "Mera seguirá atento a las noticias por ti.",
         "moreInFeed": "Hay más noticias para ti en Noticias.",
         "heading": "Unos titulares",
-        "fetching": "Buscando noticias"
+        "fetching": "Buscando noticias",
+        "stillLooking": "Todavía buscando"
       },
       "followIntro": {
         "line": "Empecemos siguiendo un tema. Yo encontraré cada artículo que encaje, esté donde esté publicado.",

@@ -782,7 +782,8 @@
         "fetching": "Fetching news",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "watchingNews": "Mera will keep watching the news for you.",
+        "stillLooking": "Still looking"
       },
       "followIntro": {
         "line": "Let's start with following a story, I'll catch every article that matches it, wherever it's published.",

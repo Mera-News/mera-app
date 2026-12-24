@@ -778,7 +778,8 @@
         "fetching": "Uudiste laadimine",
         "worldIntro": "Siin on, kuidas su uudised välja näevad.",
         "watchingStory": "Mera jälgib seda lugu sinu eest edasi.",
-        "watchingNews": "Mera jälgib sinu eest edasi uudiseid."
+        "watchingNews": "Mera jälgib sinu eest edasi uudiseid.",
+        "stillLooking": "Otsin veel"
       },
       "followIntro": {
         "line": "Alustame loo jälgimisega, ma leian iga sellega sobiva artikli, ükskõik kus see on avaldatud.",

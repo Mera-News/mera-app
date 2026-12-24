@@ -393,7 +393,8 @@
         "watchingNews": "Mera sẽ tiếp tục theo dõi tin tức cho bạn.",
         "moreInFeed": "Còn nhiều tin tức khác dành cho bạn trong Bảng tin.",
         "heading": "Vài tin nổi bật",
-        "fetching": "Đang lấy tin"
+        "fetching": "Đang lấy tin",
+        "stillLooking": "Vẫn đang tìm"
       },
       "followIntro": {
         "line": "Bắt đầu bằng cách theo dõi một chủ đề nhé. Mình sẽ bắt mọi bài có liên quan, đăng ở đâu cũng được.",

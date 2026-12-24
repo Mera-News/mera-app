@@ -407,7 +407,8 @@
         "watchingNews": "Mera continuerà a seguire le notizie per te.",
         "moreInFeed": "Altre notizie per te in Notizie.",
         "heading": "Alcuni titoli",
-        "fetching": "Recupero le notizie"
+        "fetching": "Recupero le notizie",
+        "stillLooking": "Sto ancora cercando"
       },
       "followIntro": {
         "line": "Iniziamo a seguire una storia. Io trovo ogni articolo che la riguarda, dovunque sia pubblicato.",

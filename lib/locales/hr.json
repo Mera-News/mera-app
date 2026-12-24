@@ -809,7 +809,8 @@
         "fetching": "Dohvaćam vijesti",
         "worldIntro": "Evo kako će ti izgledati vijesti.",
         "watchingStory": "Mera će pratiti ovu priču umjesto tebe.",
-        "watchingNews": "Mera će pratiti vijesti umjesto tebe."
+        "watchingNews": "Mera će pratiti vijesti umjesto tebe.",
+        "stillLooking": "Još uvijek tražim"
       },
       "followIntro": {
         "line": "Krenimo s praćenjem priče, ja ću pronaći svaki članak koji joj odgovara, bez obzira na to gdje je objavljen.",

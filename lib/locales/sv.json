@@ -778,7 +778,8 @@
         "fetching": "Hämtar nyheter",
         "worldIntro": "Så här kommer dina nyheter att se ut.",
         "watchingStory": "Mera kommer att fortsätta bevaka den här historien åt dig.",
-        "watchingNews": "Mera kommer att fortsätta bevaka nyheterna åt dig."
+        "watchingNews": "Mera kommer att fortsätta bevaka nyheterna åt dig.",
+        "stillLooking": "Söker fortfarande"
       },
       "followIntro": {
         "line": "Låt oss börja med att följa en berättelse, så fångar jag upp varje artikel som matchar den, var den än publiceras.",

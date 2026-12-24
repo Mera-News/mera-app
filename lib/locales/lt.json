@@ -840,7 +840,8 @@
         "fetching": "Gaunamos naujienos",
         "worldIntro": "Štai kaip atrodys jūsų naujienos.",
         "watchingStory": "Mera ir toliau stebės šią istoriją jums.",
-        "watchingNews": "Mera ir toliau stebės naujienas jums."
+        "watchingNews": "Mera ir toliau stebės naujienas jums.",
+        "stillLooking": "Vis dar ieškoma"
       },
       "followIntro": {
         "line": "Pradėkime nuo istorijos sekimo, Mera surinks kiekvieną ją atitinkantį straipsnį, kur tik jis būtų paskelbtas.",

@@ -1,0 +1,114 @@
+// The run: what a follow page shows while its headlines are on the way, and how it hands over to them.
+import React from 'react';
+import { AccessibilityInfo } from 'react-native';
+import { act, render, screen } from '@testing-library/react-native';
+
+import type { OnboardingNewsGroup } from '@/components/custom/onboarding/flow/deps';
+import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
+import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
+import { useNetworkStore } from '@/lib/stores/network-store';
+import { initI18nEn, useFakeClock } from '@/test/helpers';
+
+const card = {
+    kind: 'row' as const,
+    key: 'r1',
+    suggestion: {
+        _id: 'r1', articleId: 'r1', relevance: 0.7, reason: '', title_en: 'Headline r1', title_original: null,
+        language_code: 'en', country_code: 'NL', publication_name: 'NOS', image_url: null,
+        firstPubDate: new Date().toISOString(), createdAt: new Date().toISOString(),
+    } as unknown as ForYouSuggestion,
+};
+const group = (over: Partial<OnboardingNewsGroup> = {}): OnboardingNewsGroup => ({
+    key: 'follow:s1', kind: 'follow', storyId: 's1', subject: 'x', status: 'loading', createdAt: 0, cards: [], ...over,
+});
+const ready = group({ status: 'ready', cards: [card] });
+const ui = (g: OnboardingNewsGroup) => <NewsPage kind="follow" group={g} testID="p" />;
+const tick = (ms: number) => act(async () => void jest.advanceTimersByTime(ms));
+const hidden = { includeHiddenElements: true };
+
+let say: jest.SpyInstance;
+beforeAll(initI18nEn);
+beforeEach(() => {
+    useFakeClock(Date.now(), { advanceTimers: true });
+    say = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+});
+afterEach(() => {
+    useDisplayPrefsStore.setState({ liteMode: false });
+    useNetworkStore.setState({ isConnected: true, serverReachable: true });
+    useForYouStore.setState({ syncStatusMessage: null });
+    jest.restoreAllMocks();
+});
+const said = () => say.mock.calls.map((c) => c[0]);
+
+it('runs blank headlines, hidden from screen readers, then turns into the cards in place', async () => {
+    const view = await render(ui(group()));
+    expect(screen.getByTestId('news-run', hidden)).toBeTruthy();
+    expect(screen.queryByTestId('news-run')).toBeNull();
+    expect(screen.getByText('Fetching news')).toBeTruthy();
+    expect(said()).toEqual(['Fetching news']);
+    await view.rerender(ui(ready));
+    // The same frame: cards are in, the run is still under them.
+    expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
+    expect(screen.getByTestId('news-run', hidden)).toBeTruthy();
+    expect(screen.queryByTestId('onboarding-news-loading')).toBeNull();
+    await tick(400);
+    expect(screen.queryByTestId('news-run', hidden)).toBeNull();
+    expect(said()).toEqual(['Fetching news', 'A few headlines']);
+});
+
+it('cards already there: no run and nothing announced', async () => {
+    await render(ui(ready));
+    expect(screen.queryByTestId('news-run', hidden)).toBeNull();
+    expect(said()).toEqual([]);
+});
+
+it('says "Still looking" once after 8 seconds, without announcing it', async () => {
+    await render(ui(group()));
+    await tick(7_900);
+    expect(screen.queryByText('Still looking')).toBeNull();
+    await tick(200);
+    expect(screen.getByText('Still looking')).toBeTruthy();
+    expect(screen.queryByText('Fetching news')).toBeNull();
+    expect(said()).toEqual(['Fetching news']);
+});
+
+it('offline stops it with the offline line, and it carries on and asks again when the connection returns', async () => {
+    const trigger = jest.spyOn(AppScheduler, 'trigger').mockImplementation(async () => undefined as never);
+    await render(ui(group()));
+    await act(async () => useNetworkStore.setState({ isConnected: false }));
+    const offline = "You're offline. Showing saved news, and we'll keep trying.";
+    expect(screen.getByText(offline)).toBeTruthy();
+    expect(screen.queryByText('Fetching news')).toBeNull();
+    expect(said()).toEqual(['Fetching news', offline]);
+    await act(async () => useNetworkStore.setState({ isConnected: true }));
+    expect(screen.getByText('Fetching news')).toBeTruthy();
+    expect(trigger).toHaveBeenCalledWith('feed-sync', undefined, { bypassDebounce: true });
+});
+
+it('a failed sync shows the failure line', async () => {
+    await render(ui(group()));
+    await act(async () => useForYouStore.setState({ syncStatusMessage: { state: 'failed', headlineKey: '', isRecoverable: false, errorCode: 'unknown' } }));
+    expect(screen.getByText("Can't reach the news")).toBeTruthy();
+});
+
+it('nothing found: the run goes and Mera keeps watching', async () => {
+    const view = await render(ui(group()));
+    await view.rerender(ui(group({ status: 'empty' })));
+    expect(screen.queryByTestId('news-run', hidden)).toBeNull();
+    expect(screen.queryByTestId('onboarding-news-loading')).toBeNull();
+    expect(screen.getByTestId('onboarding-news-watching')).toBeTruthy();
+    expect(said()).toEqual(['Fetching news', 'Mera will keep watching this story for you.']);
+});
+
+it('reduced motion (Lite): the blank rows stand still and the cards fade in', async () => {
+    useDisplayPrefsStore.setState({ liteMode: true });
+    const view = await render(ui(group()));
+    const still = screen.getByTestId('news-run', hidden);
+    expect(still).toHaveStyle({ transform: [{ translateY: 0 }] });
+    await view.rerender(ui(ready));
+    expect(screen.getByTestId('news-cards').props.entering).toBeDefined();
+    await tick(120);
+    expect(screen.queryByTestId('news-run', hidden)).toBeNull();
+});

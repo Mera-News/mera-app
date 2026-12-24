@@ -778,7 +778,8 @@
         "fetching": "Po marr lajmet",
         "worldIntro": "Ja si do të duken lajmet e tua.",
         "watchingStory": "Mera do ta ndjekë këtë histori për ty.",
-        "watchingNews": "Mera do t'i ndjekë lajmet për ty."
+        "watchingNews": "Mera do t'i ndjekë lajmet për ty.",
+        "stillLooking": "Ende po kërkoj"
       },
       "followIntro": {
         "line": "Le të fillojmë duke ndjekur një histori, unë do të gjej çdo artikull që përputhet me të, kudo që është publikuar.",

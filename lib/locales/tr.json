@@ -405,7 +405,8 @@
         "watchingNews": "Mera senin için haberleri takip etmeye devam edecek.",
         "moreInFeed": "Akışında senin için daha fazla haber var.",
         "heading": "Birkaç manşet",
-        "fetching": "Haberleri getiriyorum"
+        "fetching": "Haberleri getiriyorum",
+        "stillLooking": "Hâlâ arıyorum"
       },
       "followIntro": {
         "line": "Bir konuyu takip ederek başlayalım. Onunla eşleşen her yazıyı, nerede yayınlanırsa yayınlansın yakalayacağım.",

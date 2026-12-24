@@ -809,7 +809,8 @@
         "fetching": "Ielādē ziņas",
         "worldIntro": "Lūk, kā izskatīsies tavas ziņas.",
         "watchingStory": "Mera turpinās sekot šim stāstam tavā vietā.",
-        "watchingNews": "Mera turpinās sekot ziņām tavā vietā."
+        "watchingNews": "Mera turpinās sekot ziņām tavā vietā.",
+        "stillLooking": "Joprojām meklē"
       },
       "followIntro": {
         "line": "Sāksim ar stāsta sekošanu. Es atradīšu katru rakstu, kas ar to sakrīt, neatkarīgi no tā, kur tas ir publicēts.",

@@ -840,7 +840,8 @@
         "fetching": "Pridobivanje novic",
         "worldIntro": "Tako bodo videti vaše novice.",
         "watchingStory": "Mera bo to zgodbo namesto vas še naprej spremljala.",
-        "watchingNews": "Mera bo namesto vas še naprej spremljala novice."
+        "watchingNews": "Mera bo namesto vas še naprej spremljala novice.",
+        "stillLooking": "Še vedno iščemo"
       },
       "followIntro": {
         "line": "Začnimo s sledenjem zgodbi. Ujel bom vsak članek, ki se ujema z njo, ne glede na to, kje je objavljen.",

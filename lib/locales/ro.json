@@ -809,7 +809,8 @@
         "fetching": "Se preiau știrile",
         "worldIntro": "Iată cum vor arăta știrile tale.",
         "watchingStory": "Mera va urmări în continuare acest subiect pentru tine.",
-        "watchingNews": "Mera va urmări în continuare știrile pentru tine."
+        "watchingNews": "Mera va urmări în continuare știrile pentru tine.",
+        "stillLooking": "Încă se caută"
       },
       "followIntro": {
         "line": "Hai să începem cu urmărirea unui subiect. Voi găsi fiecare articol care se potrivește, oriunde a fost publicat.",

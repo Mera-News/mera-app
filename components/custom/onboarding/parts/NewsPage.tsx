@@ -2,7 +2,7 @@
 // scroller on the page. A follow draws compact cards (NewsCard); a fact page is the fact screen the Feed
 // opens (FactFeedScreen) as a preview, exactly what that screen shows. Cards open nothing during
 // onboarding: a tap says the article can be read in the app. World and country show the World list (ScopePreview).
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,6 +12,8 @@ import FactFeedScreen from '@/components/custom/for-you/FactFeedScreen';
 import { useProcessingSnapshot } from '@/components/custom/processing/use-processing-snapshot';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { useMotionAllowed } from '@/lib/motion-gate';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { useIsConnected } from '@/lib/stores/network-store';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 import { notifyScrollTick } from '@/lib/visibility-tick';
@@ -20,6 +22,8 @@ import Animated, { LinearTransition } from 'react-native-reanimated';
 import type { OnboardingNewsGroup } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import { cardKey, CompactNewsCard } from './NewsCard';
+import { useNewsProblem } from './news-problem';
+import NewsRun from './NewsRun';
 
 interface NewsPageProps {
   kind: 'follow' | 'fact';
@@ -57,9 +61,19 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
   // Whether the feed pipeline is still working, for the fact page's settled-empty line.
   const processing = useProcessingSnapshot();
   const stageLabel = t('onboarding.v2.news.fetching');
+  const problemKey = useNewsProblem();
+  // The scheduler may skip a reconnect right after a sync, so a follow still waiting asks again itself.
+  const connected = useIsConnected();
+  const wasConnected = useRef(connected);
+  useEffect(() => {
+    if (inline && cards.length === 0 && connected && !wasConnected.current)
+      void AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true });
+    wasConnected.current = connected;
+  }, [connected, inline, cards.length]);
 
   const loader = (
-    // A story or fact page's news comes from the feed's own reading: the moving mark says it is on its way.
+    // A fact's news comes from the feed's own reading: the moving mark alone says it is on its way, no stage
+    // count (owner). A follow runs blank headlines instead (NewsRun).
     <View
       style={[styles.center, factId ? styles.inList : null, embedded && styles.centerEmbedded]}
       accessible
@@ -68,10 +82,6 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
       testID="onboarding-news-loading"
     >
       <MeraLogo size={96} animated scrollCards />
-      {/* A fact page shows the moving mark alone: no stage count (owner). */}
-      {kind === 'follow' ? (
-        <Text style={[styles.stage, { color: colors.ink2 }, dir.text]}>{stageLabel}</Text>
-      ) : null}
     </View>
   );
   // Came back with nothing: under the pick, one line saying Mera keeps at it (owner).
@@ -139,33 +149,39 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
           onPreviewCount={setFactCount}
           bottomClearance={insets.bottom + 110}
         />
+      ) : inline ? (
+        <NewsRun
+          embedded={embedded}
+          problem={problemKey ? t(problemKey) : null}
+          nothing={watching && !problemKey ? watchingLine : null}
+        >
+          {cards.length === 0 ? null : embedded ? (
+            <View testID="onboarding-news-scroll" style={[styles.list, styles.sidesEmbedded]}>
+              {cards.map((card) => (card.kind === 'row' ? <CompactNewsCard key={cardKey(card)} card={card} tappable={false} /> : null))}
+              {status !== 'loading' ? more : null}
+            </View>
+          ) : (
+            <ScrollView
+              testID="onboarding-news-scroll"
+              style={styles.flex}
+              contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 110 }]}
+              onScroll={notifyScrollTick}
+              scrollEventThrottle={16}
+              onContentSizeChange={notifyScrollTick}
+            >
+              {/* No gap of our own between cards: the Feed's rows sit on their hairlines. */}
+              {cards.map((card) => (
+                <Animated.View key={cardKey(card)} layout={motionAllowed ? CARD_TRANSITION : undefined}>
+                  {card.kind === 'row' ? <CompactNewsCard card={card} /> : null}
+                </Animated.View>
+              ))}
+              {status !== 'loading' ? more : null}
+            </ScrollView>
+          )}
+        </NewsRun>
       ) : waiting ? (
         loader
-      ) : watching ? (
-        watchingLine
-      ) : embedded ? (
-        <View testID="onboarding-news-scroll" style={[styles.list, styles.sidesEmbedded]}>
-          {cards.map((card) => (card.kind === 'row' ? <CompactNewsCard key={cardKey(card)} card={card} tappable={false} /> : null))}
-          {cards.length > 0 && status !== 'loading' ? more : null}
-        </View>
-      ) : (
-        <ScrollView
-          testID="onboarding-news-scroll"
-          style={styles.flex}
-          contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 110 }]}
-          onScroll={notifyScrollTick}
-          scrollEventThrottle={16}
-          onContentSizeChange={notifyScrollTick}
-        >
-          {/* No gap of our own between cards: the Feed's rows sit on their hairlines. */}
-          {cards.map((card) => (
-            <Animated.View key={cardKey(card)} layout={motionAllowed ? CARD_TRANSITION : undefined}>
-              {card.kind === 'row' ? <CompactNewsCard card={card} /> : null}
-            </Animated.View>
-          ))}
-          {cards.length > 0 && status !== 'loading' ? more : null}
-        </ScrollView>
-      )}
+      ) : watchingLine}
     </View>
   );
 }
@@ -181,7 +197,6 @@ const styles = StyleSheet.create({
     paddingBottom: 110,
   },
   watching: { fontSize: 17, lineHeight: 24, textAlign: 'center' },
-  stage: { fontSize: 15, lineHeight: 22, marginTop: 12, fontWeight: '600' },
   flex: { flex: 1 },
   header: { paddingTop: 16, paddingHorizontal: 24, gap: 6 },
   moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },

@@ -778,7 +778,8 @@
         "fetching": "Hírek letöltése",
         "worldIntro": "Íme, hogyan fognak kinézni a híreid.",
         "watchingStory": "A Mera figyelni fogja helyetted ezt a történetet.",
-        "watchingNews": "A Mera figyelni fogja helyetted a híreket."
+        "watchingNews": "A Mera figyelni fogja helyetted a híreket.",
+        "stillLooking": "Még keresem"
       },
       "followIntro": {
         "line": "Kezdjük azzal, hogy követsz egy történetet, a Mera pedig minden hozzá illő cikket megtalál, bárhol jelent meg.",

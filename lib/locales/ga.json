@@ -871,7 +871,8 @@
         "fetching": "Nuacht á fáil",
         "worldIntro": "Seo mar a bheidh do chuid nuachta le feiceáil.",
         "watchingStory": "Coinneoidh Mera súil ar an scéal seo duit.",
-        "watchingNews": "Coinneoidh Mera súil ar an nuacht duit."
+        "watchingNews": "Coinneoidh Mera súil ar an nuacht duit.",
+        "stillLooking": "Fós ag cuardach"
       },
       "followIntro": {
         "line": "Tosaímid le scéal a leanúint. Gabhfaidh mé gach alt a bhaineann leis, cibé áit a foilsítear é.",
