@@ -13,11 +13,12 @@
 //   pending6h   window rows still unscored (queued or in flight). Counting them
 //               at the measured yield stops over-fetching while results are
 //               pending, and unlike a "some batch is waiting" rule one wedged
-//               batch cannot block the fetch forever. Rows only a fact that has
-//               not started asks for are left out: nothing scores them yet.
+//               batch cannot block the fetch forever.
 //   yield       THIS device's own gate-pass ratio over the table (48h window by
 //               the table's own TTL). Default YIELD_DEFAULT until enough rows
 //               have been scored to trust the ratio.
+// Rows not read yet or owed a note that only a fact ahead of its start day asks
+// for count nowhere: nothing scores or shows them until it starts.
 
 import { ArticleSuggestionStatus } from '@/lib/database/article-suggestion-status';
 import { relevancePassesGate } from '@/lib/stores/fact-rows-selector';
@@ -109,27 +110,19 @@ export function computeOpenReadiness(rows: readonly RawSuggestion[], now: number
 }
 
 export async function measureOpenReadiness(now: number): Promise<OpenReadiness> {
-  // Lazy, all: the database singleton (which the reads service loads too) opens
-  // SQLite at import, and the watermelondb index reaches native modules. This module is
+  // Lazy: the database singleton it loads opens SQLite at import. This module is
   // pure otherwise and is read by code that must load without a device.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const database = (require('@/lib/database/index') as typeof import('@/lib/database/index')).default;
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Q } = require('@nozbe/watermelondb') as typeof import('@nozbe/watermelondb');
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { getUnscoredGroupingRows } = require('@/lib/database/services/article-suggestion-reads') as typeof import('@/lib/database/services/article-suggestion-reads');
-  const unscored = await getUnscoredGroupingRows();
-  const judged = (await database
-    .get('article_suggestions')
-    .query(
-      Q.where(
-        'status',
-        Q.oneOf([ArticleSuggestionStatus.ReasonPending, ArticleSuggestionStatus.Complete]),
-      ),
-    )
-    .unsafeFetchRaw()) as RawSuggestion[];
+  const { loadSuggestions } = require('@/lib/database/services/article-suggestion-reads') as typeof import('@/lib/database/services/article-suggestion-reads');
+  // The Feed's own read: it leaves out what only a fact that has not started asks for.
+  const rows = await loadSuggestions();
   return computeOpenReadiness(
-    [...judged, ...unscored.map((r) => ({ status: r.status, first_pub_date: r.firstPubDateMs }))],
+    rows.map((r) => ({
+      status: r.status,
+      relevance: r.relevance,
+      first_pub_date: Date.parse(r.firstPubDate),
+      scored_with_v3: r.scoredWithV3,
+    })),
     now,
   );
 }

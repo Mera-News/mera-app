@@ -26,7 +26,7 @@ import {
   waitForBackgroundCollect,
 } from '@/lib/background/collect-gate';
 import { measureOpenReadiness } from '@/lib/background/open-ready-target';
-import { batchMarkExcluded } from '@/lib/database/services/article-suggestion-scoring-writes';
+import { batchMarkExcluded, saveScoringResult } from '@/lib/database/services/article-suggestion-scoring-writes';
 import { setFactStartsAt } from '@/lib/database/services/fact-expiry';
 import { getFacts } from '@/lib/database/services/fact-service';
 import { batchMarkAlreadyRead } from '@/lib/feed-grouping/read-story-filter';
@@ -91,17 +91,18 @@ describe('the open-ready measure over real rows', () => {
     });
   });
 
-  it('does not count unread rows only a fact that has not started asks for, until it starts', async () => {
+  it('counts no unread row and no row owed a note that only a fact that has not started asks for, until it starts', async () => {
     await seedInterest('Trip to Rio', ['rio weather']);
-    await seedUnscored(4, { prefix: 'rio', topic: 'rio weather' });
+    const [owed] = await seedUnscored(5, { prefix: 'rio', topic: 'rio weather' });
+    await saveScoringResult(owed, { relevance: 0.9, reason: '', reasonSkipped: false });
     await seedUnscored(2);
     const rio = (await getFacts()).find((f) => f.statement === 'Trip to Rio')!.id;
     await setFactStartsAt(rio, '2999-01-12');
 
-    expect((await measureOpenReadiness(NOW)).pending6h).toBe(2);
+    expect(await measureOpenReadiness(NOW)).toMatchObject({ relevant6h: 0, pending6h: 2 });
 
     await setFactStartsAt(rio, null);
-    expect((await measureOpenReadiness(NOW)).pending6h).toBe(6);
+    expect(await measureOpenReadiness(NOW)).toMatchObject({ relevant6h: 1, pending6h: 6 });
   });
 
   it('measures the device pass ratio from 20 scored rows on', async () => {
