@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     },
     // Always a lineHeight: iOS reuses text fields, and one that sets none draws its placeholder at the last
     // field's line height (onboarding's and Add a fact's 37), so it sat on the bottom edge.
-    input: { flex: 1, height: HEIGHT, fontSize: 16, lineHeight: 20 },
+    input: { flex: 1, height: HEIGHT, fontSize: 16, lineHeight: 21 },
 });
 
 export default ExploreSearchBar;
