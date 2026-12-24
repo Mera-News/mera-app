@@ -37,9 +37,9 @@ import { bumpTranslationEpoch } from '@/lib/translation-queue';
 import { noteActivePage } from '@/lib/navigation/resume-spot';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
+import { Platform, Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   clearHeaderBottom,
@@ -75,7 +75,12 @@ const TabPages: React.FC<TabPagesProps> = ({
   testID,
 }) => {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  // iOS: once any keyboard has opened, a tab not visited yet reports insets of 0 (safe-area-context
+  // measures it off screen), and its first frames would draw the title over the clock.
+  const insetTop = Math.max(
+    useSafeAreaInsets().top,
+    Platform.OS === 'ios' ? (initialWindowMetrics?.insets.top ?? 0) : 0,
+  );
   const focused = useIsFocused();
   const { scrollHandler, headerStyle, onHeaderLayout, headerHeight, reveal, resetScrollOrigin, hidden } =
     useCollapsibleHeader();
@@ -320,7 +325,7 @@ const TabPages: React.FC<TabPagesProps> = ({
             setStripHeight((prev) => (prev === h ? prev : h));
           }}
           style={{
-            paddingTop: insets.top + HEADER_TOP_PAD,
+            paddingTop: insetTop + HEADER_TOP_PAD,
             paddingBottom: HEADER_BOTTOM_PAD,
             paddingHorizontal: HEADER_SIDE_PAD,
           }}

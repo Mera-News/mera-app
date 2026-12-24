@@ -3,6 +3,7 @@
 // header and the pages' own screens are faked.
 import { render } from '@testing-library/react-native';
 import React from 'react';
+import { StyleSheet } from 'react-native';
 
 import StoriesPages from '@/components/custom/tracked-stories/StoriesPages';
 import { YouPages } from '@/components/custom/you/YouPages';
@@ -26,7 +27,11 @@ jest.mock('@/lib/hooks/use-collapsible-header', () => ({
     hidden: { value: false },
   }),
 }));
-jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+// A tab not visited yet reports insets of 0 on iOS once a keyboard has opened; the window's own are right.
+jest.mock('react-native-safe-area-context', () => ({
+  initialWindowMetrics: { insets: { top: 62, bottom: 34, left: 0, right: 0 }, frame: { x: 0, y: 0, width: 402, height: 874 } },
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
 jest.mock('@/lib/haptics', () => ({ hapticSelection: jest.fn() }));
 jest.mock('@/lib/motion-gate', () => ({ useMotionAllowed: () => false }));
 jest.mock('@/components/custom/nav/PagePager', () => ({
@@ -52,4 +57,11 @@ it.each([
   expect(screen.getByTestId('page-strip-title')).toHaveTextContent(heading);
   expect(screen.queryByTestId('page-strip-track')).toBeNull();
   expect(screen.queryByTestId('page-strip-pills')).toBeNull();
+});
+
+it('keeps the heading below the clock when the tab first reports no insets', async () => {
+  const { getByTestId } = await render(<StoriesPages />);
+  let node = getByTestId('page-strip-title').parent;
+  while (node && StyleSheet.flatten(node.props.style)?.paddingTop === undefined) node = node.parent;
+  expect(StyleSheet.flatten(node!.props.style).paddingTop).toBeGreaterThanOrEqual(62);
 });
