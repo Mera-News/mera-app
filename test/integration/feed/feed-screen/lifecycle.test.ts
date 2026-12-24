@@ -12,6 +12,7 @@ import {
   MEDIUM,
   act,
   arrive,
+  finishRun,
   hydrateSuggestions,
   renderFeed,
   resetFeedStores,
@@ -225,6 +226,23 @@ describe('leaving the tab', () => {
     expect(useFeedOrderStore.getState().cardStates).toEqual({});
   });
 
+  it('a card whose first measure on return answers zeros is measured again, and read', async () => {
+    const feed = await mountWith(SIX);
+    const before = feed.ids();
+    await putOnScreen(feed, before[1]);
+    await feed.focus(false);
+    useStrictClock();
+    let answers = 0;
+    feed.result.current.registerRow(before[1])({
+      measureInWindow: (cb: (...a: number[]) => void) => (answers++ === 0 ? cb(0, 0, 0, 0) : cb(0, 200, 300, 100)),
+    } as never);
+    await feed.focus(true);
+    await act(() => jest.advanceTimersByTimeAsync(10_000));
+    await feed.focus(false);
+
+    expect(useFeedOrderStore.getState().cardStates[before[1]]).toMatchObject({ state: 'skipped' });
+  });
+
   it('time spent on another tab is not time spent on a card', async () => {
     const feed = await mountWith(SIX);
     const before = feed.ids();
@@ -241,6 +259,7 @@ describe('leaving the tab', () => {
 
   it('a blurred Feed the reader has seen ingests nothing; the arrival lands when it is focused again', async () => {
     const feed = await mountWith(SIX);
+    await finishRun();
     const before = feed.ids();
     await putOnScreen(feed, before[0]);
     await feed.focus(false);

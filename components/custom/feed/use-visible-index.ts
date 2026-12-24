@@ -272,11 +272,12 @@ export function useVisibleIndex(
   const noteShownRef = useRef(noteShown);
   noteShownRef.current = noteShown;
 
-  /** The reader came to the list or left it: the list reports neither. */
+  /** The reader came to the list or left it: the list reports neither. On the ladder, since a
+   *  measure right after a page swipe can answer zeros or never call back. */
   const lookChanged = useCallback(() => {
     noteShown();
-    measureOnScreen();
-  }, [noteShown, measureOnScreen]);
+    measureLadderRef.current();
+  }, [noteShown]);
 
   /** `ref={registerRow(id)}` on each row's outer view. Stable per id. */
   const registerRow = useCallback((id: string) => {

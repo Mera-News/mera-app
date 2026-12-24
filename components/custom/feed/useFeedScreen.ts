@@ -88,7 +88,7 @@ import {
   useFeedOrderStore,
   type CardStateRecord,
 } from '@/lib/stores/feed-order-store';
-import { useForYouSuggestionsHydrated, type ForYouSuggestion } from '@/lib/stores/for-you-store';
+import { useForYouStore, useForYouSuggestionsHydrated, type ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useDatabaseReady } from '@/lib/stores/database-store';
 import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { isMutedPublication } from '@/lib/feed-ordering/publication-tags';
@@ -102,7 +102,7 @@ import {
   useForYouSuggestions,
 } from '@/lib/stores/selectors';
 import { notifyScrollTick } from '@/lib/visibility-tick';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, AppState, findNodeHandle, useWindowDimensions } from 'react-native';
 import Animated, {
@@ -131,6 +131,9 @@ const ARRIVAL_ELIGIBLE_MS = 600;
  *  throw away where they were. Duration is the ONLY condition — deliberately not
  *  also gated on "new content arrived". */
 const SESSION_RESUME_AFTER_MS = 5 * 60 * 1000;
+
+/** The most often a list nobody is looking at re-sorts. */
+const RESORT_DELAY_MS = 1000;
 
 // Module-constant empty exclusion set: candidates keep opened items (they back
 // frozen rows for refresh + hydrate survival). Opened-exclusion happens only
@@ -417,6 +420,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // Whether any row was in front of the reader this session. Until then nobody
   // has a place in the list, so it re-sorts freely behind another page.
   const readerSawRef = useRef(false);
+  // Whether they opened, saved or asked about a card this session. Its own flag, since the store
+  // keeps no card state for a story Mera has not read yet.
+  const readerActedRef = useRef(false);
   // ── New cards (FinalFeed #10-11) ──
   // `newSince` is this visit's `lastLeftAt`: fixed while the list is active,
   // so a card stays new until it is seen. Stamped on leaving (blur, unmount).
@@ -615,6 +621,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     // The not-read tail's membership is per session too: rows Mera read rise
     // into their bands, and rows that left the pool drop out, here.
     tailSessionRef.current = newNotReadTailSession();
+    // An extend queued before the next render would pin the old order.
+    layoutSeededRef.current = false;
+    readerActedRef.current = false;
     setSessionEpoch((e) => e + 1);
     refreshPartitionSnapshot();
     setPin(EMPTY_PIN);
@@ -628,6 +637,38 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       setFoldReadiness(startFoldReadiness(Date.now()));
     }
   }, [refreshPartitionSnapshot, resetDeepestSeen]);
+
+  // A list no reader has a place in re-sorts for stories that changed meanwhile, at the top. A sync
+  // brings them in batches and nobody is looking, so at most once in RESORT_DELAY_MS, and at once
+  // when the reader arrives: before the first paint of the page, before their look is noted.
+  const pendingScrollResetRef = useRef(false);
+  const resortTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flushResort = useCallback(() => {
+    if (resortTimerRef.current === null) return;
+    clearTimeout(resortTimerRef.current);
+    resortTimerRef.current = null;
+    pendingScrollResetRef.current = true;
+    resetSession(false);
+  }, [resetSession]);
+  const scheduleResort = useCallback(() => {
+    if (!useFeedOrderStore.getState().hydrated || !useOpenedStoriesStore.getState().hydrated) return;
+    resortTimerRef.current ??= setTimeout(flushResort, RESORT_DELAY_MS);
+  }, [flushResort]);
+  useLayoutEffect(() => {
+    if (isFocused) flushResort();
+  }, [isFocused, flushResort]);
+  useEffect(() => () => clearTimeout(resortTimerRef.current ?? undefined), []);
+  // Leaving while the first run is still filling the list: a glance at the top holds nothing. A
+  // reader who scrolled, opened or read something keeps their place. Time spent on a story Mera
+  // has not read yet marks no card, so it holds nothing either.
+  const releaseGlanceRef = useRef(() => {});
+  releaseGlanceRef.current = () => {
+    if (useForYouStore.getState().lastProcessingRunFinishedAt !== null || lastOffsetShared.value > 0 || readerActedRef.current) return;
+    const { cardStates } = useFeedOrderStore.getState();
+    if (renderedIdsRef.current.some((id) => cardStates[id])) return;
+    readerSawRef.current = false;
+    scheduleResort();
+  };
 
   // Seed once BOTH stores are hydrated — deliberately not inside `hydrate`,
   // which resolves before the opened store has loaded. Seeding there would
@@ -649,7 +690,10 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   useEffect(() => {
     const was = wasFocusedRef.current;
     wasFocusedRef.current = isFocused;
-    if (!isFocused && was) flushSkips();
+    if (!isFocused && was) {
+      flushSkips();
+      releaseGlanceRef.current();
+    }
     lookChanged();
   }, [isFocused, flushSkips, lookChanged]);
 
@@ -684,10 +728,12 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       if (next === 'background') {
         backgroundedAtRef.current = Date.now();
         flushSkips();
+        releaseGlanceRef.current();
         lookChanged();
         useFeedOrderStore.getState().flushPersist();
         return;
       }
+      flushResort();
       lookChanged();
       if (next !== 'active' || prev !== 'background') return;
       const since = backgroundedAtRef.current;
@@ -697,7 +743,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       resetSession();
     });
     return () => sub.remove();
-  }, [flushSkips, lookChanged, resetSession]);
+  }, [flushSkips, flushResort, lookChanged, resetSession]);
 
   // Insert newly-Complete candidates while the tab is active, or while the list
   // has no reader yet, so it opens complete. They are still
@@ -902,7 +948,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     onScreenIdsRef.current = new Set(renderedIdsRef.current.slice(0, onScreenIdsRef.current.size));
     readerSawRef.current = !!seenBandRef.current() && onScreenIdsRef.current.size > 0;
     shownIdsRef.current = new Set(readerSawRef.current ? onScreenIdsRef.current : NO_IDS);
-  }, [ingestedEpoch, shownIdsRef]);
+    resetDeepestSeen();
+  }, [ingestedEpoch, shownIdsRef, resetDeepestSeen]);
 
   // The glow re-reads when the list or the visit's `newSince` changes.
   useEffect(() => {
@@ -995,6 +1042,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
 
   /** Stamp a card `viewed` from a suggestion, via the rep-switch-safe key. */
   const markViewedFor = useCallback((s: ForYouSuggestion) => {
+    readerActedRef.current = true;
     const key = rowSessionRef.current.rowBySuggestion.get(s._id) ?? suggestionToItemIdRef.current.get(s._id);
     if (key) useFeedOrderStore.getState().markViewed(key);
   }, []);
@@ -1077,7 +1125,6 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // allowed to move. Re-sorting runs even when the sync itself early-returns
   // (offline, paused): it only REORDERS what is already on screen, so there is
   // nothing to be starved of. Nothing is discarded either way.
-  const pendingScrollResetRef = useRef(false);
   const onRefresh = useCallback(() => {
     flushSkips();
     pendingScrollResetRef.current = true;
@@ -1161,15 +1208,13 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     pendingScrollResetRef.current = true;
     resetSession(false);
   }, [algo, resetSession]);
-  // Stories changed while nobody was looking, in a list no reader has seen: a new session at the
-  // top, so it opens sorted instead of holding rows by when they arrived. A list the reader has
-  // seen stays put, even at the top: an article they opened there must still be there when they
-  // come back.
+  // Stories changed while nobody was looking, in a list no reader has a place in: a new session at
+  // the top, so it opens sorted instead of holding rows by when they arrived. A list the reader has
+  // seen stays put (releaseGlanceRef's first run aside), even at the top: an article they opened
+  // there must still be there when they come back.
   useEffect(() => {
-    if (readerSawRef.current || seenBandRef.current() || !orderHydrated || !openedHydrated) return;
-    pendingScrollResetRef.current = true;
-    resetSession(false);
-  }, [allCandidates, orderHydrated, openedHydrated, resetSession]);
+    if (!readerSawRef.current && !seenBandRef.current()) scheduleResort();
+  }, [allCandidates, orderHydrated, openedHydrated, scheduleResort]);
   useEffect(() => {
     const switchedUnder = pendingShowAnnounceRef.current;
     if (!switchedUnder || switchedUnder === partitionSnapshot) return;

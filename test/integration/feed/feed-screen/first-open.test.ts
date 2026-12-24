@@ -10,6 +10,7 @@ import {
   MEDIUM,
   act,
   arrive,
+  finishRun,
   hydrateSuggestions,
   renderFeed,
   resetFeedStores,
@@ -19,6 +20,16 @@ import {
   useStrictClock,
   waitFor,
 } from './support';
+
+// The scroll handlers run and a shared value outlives its render, as in the app: a scroll moves the
+// offset the hook reads.
+jest.mock('react-native-reanimated', () => ({
+  ...jest.requireActual('react-native-reanimated/mock'),
+  useSharedValue: (init: unknown) => jest.requireActual('react').useState(() => ({ value: init }))[0],
+  useAnimatedScrollHandler: (handlers: unknown) => handlers,
+  useComposedEventHandler: (all: ({ onScroll?: (e: object) => void } | null)[]) => (e: object) =>
+    all.forEach((h) => h?.onScroll?.(e)),
+}));
 
 jest.setTimeout(20_000);
 
@@ -60,7 +71,7 @@ async function reports(feed: Feed, ids: readonly string[]) {
   }
 }
 
-const SORTED = ['high', 'med', 'low2', 'low1', 'wait'];
+const SORTED = ['high', 'med', 'low1', 'low2', 'wait'];
 
 async function firstSyncRuns(feed: Feed) {
   await firstSyncDownloads();
@@ -85,7 +96,7 @@ it.each([
   // The list keeps its visible rows in place when others land above them: back to the top.
   await waitFor(() => expect(scrollToOffset).toHaveBeenLastCalledWith({ offset: 0, animated: false }));
   // Already in order behind the other page, so nothing re-sorts in view.
-  expect(feed.ids()).toEqual(SORTED);
+  await waitFor(() => expect(feed.ids()).toEqual(SORTED));
 
   await feed.focus(true);
   await act(async () => {});
@@ -93,12 +104,133 @@ it.each([
   expect(feed.result.current.held).toBe(0);
 });
 
+it('opened right after a batch, before the hidden list caught up: sorted at once', async () => {
+  const feed = await renderFeed(false);
+  await firstSyncRuns(feed);
+  await feed.focus(true);
+
+  expect(feed.ids()).toEqual(SORTED);
+  expect(feed.result.current.held).toBe(0);
+});
+
+it('the rows on screen before a re-sort do not hold the new list as deep as they sank', async () => {
+  const ids = Array.from({ length: 16 }, (_, i) => `n${i}`);
+  await seedArticles(ids.map((id) => ({ id, title: ['a', 'b', 'c', 'd', 'e'].map((x) => `${id}${x}word`).join(' ') })));
+  await hydrateSuggestions();
+  const feed = await renderFeed(false);
+  await waitFor(() => expect(feed.ids()).toHaveLength(ids.length));
+  const top = feed.ids().slice(0, 2);
+  await reports(feed, top);
+  const rows = await loadSuggestions();
+  for (const row of rows) await scoreRow(row._id, top.includes(row.articleId) ? LOW : MEDIUM);
+  await act(() => hydrateSuggestions());
+  await feed.focus(true);
+  await act(async () => {});
+  await reports(feed, feed.ids().slice(0, 2));
+  await arrive([['late', HIGH]]);
+  await waitFor(() => expect(feed.ids()).toContain('late'));
+
+  expect(feed.ids().indexOf('late')).toBeLessThan(10);
+});
+
+describe('a new reader who looks at the Feed while the first sync runs, then leaves', () => {
+  const leaves = [
+    ['for another page', (feed: Feed) => feed.focus(false), (feed: Feed) => feed.focus(true)],
+    ['for another app', () => act(() => setAppState('background')), () => act(() => setAppState('active'))],
+  ] as const;
+
+  /** Two unread rows on screen, then Mera reads them while the reader is away. */
+  async function glanceThenLeave(leave: (feed: Feed) => Promise<unknown>, whileLooking: (feed: Feed) => Promise<unknown> | unknown) {
+    const feed = await renderFeed();
+    await firstSyncDownloads();
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- a clock helper, not a hook
+    useStrictClock();
+    for (const id of ['high', 'low1']) {
+      feed.result.current.registerRow(id)({ measureInWindow: (cb: (...a: number[]) => void) => cb(0, 200, 300, 100) } as never);
+    }
+    await reports(feed, ['high', 'low1']);
+    await whileLooking(feed);
+    jest.setSystemTime(Date.now() + 10_000);
+    const before = feed.ids();
+    await leave(feed);
+    await meraReads('high', LOW);
+    await meraReads('med', MEDIUM);
+    await meraReads('wait', HIGH);
+    return { feed, before };
+  }
+
+  // Ten seconds on unread rows, and still nothing was read or opened.
+  it.each(leaves)('%s: comes back to a sorted list, no pill', async (_label, leave, comeBack) => {
+    const { feed } = await glanceThenLeave(leave, () => {});
+    await comeBack(feed);
+    await act(async () => {});
+
+    expect(feed.ids()).toEqual(['wait', 'med', 'high', 'low1', 'low2']);
+    expect(feed.result.current.held).toBe(0);
+  });
+
+  it('stories read in place while they looked are in order when they come back, with nothing new since', async () => {
+    const feed = await renderFeed();
+    await firstSyncDownloads();
+    await reports(feed, ['high', 'low1']);
+    await meraReads('low1', LOW);
+    await meraReads('wait', HIGH);
+    await feed.focus(false);
+    await feed.focus(true);
+
+    expect(feed.ids().slice(0, 2)).toEqual(['wait', 'low1']);
+    expect(feed.result.current.held).toBe(0);
+  });
+
+  it.each(
+    leaves.flatMap(([label, leave, comeBack]) => [
+      [
+        `${label} having opened a card`,
+        leave,
+        comeBack,
+        (feed: Feed) => act(() => feed.result.current.markOpenedByLink(feed.result.current.listData[0].suggestion)),
+      ] as const,
+      [
+        `${label} scrolled down`,
+        leave,
+        comeBack,
+        (feed: Feed) => act(() => (feed.result.current.onScroll as unknown as (e: object) => void)({ contentOffset: { y: 400 } })),
+      ] as const,
+      [`${label} after the first run`, leave, comeBack, () => finishRun()] as const,
+    ]),
+  )('%s: every row is where they left it', async (_label, leave, comeBack, whileLooking) => {
+    const { feed, before } = await glanceThenLeave(leave, whileLooking);
+    await comeBack(feed);
+    await act(async () => {});
+
+    expect(feed.ids()).toEqual(before);
+    expect(feed.result.current.held).toBeGreaterThan(0);
+  });
+});
+
+it('a new reader who read a scored card before leaving finds it where it was', async () => {
+  await seedComplete([['m0', MEDIUM], ['l0', LOW]]);
+  await hydrateSuggestions();
+  const feed = await renderFeed();
+  await waitFor(() => expect(feed.ids()).toEqual(['m0', 'l0']));
+  feed.result.current.registerRow('m0')({ measureInWindow: (cb: (...a: number[]) => void) => cb(0, 200, 300, 100) } as never);
+  useStrictClock();
+  await reports(feed, ['m0', 'l0']);
+  jest.setSystemTime(Date.now() + 2_000);
+  await feed.focus(false);
+  await arrive([['late', HIGH]]);
+  await feed.focus(true);
+  await act(async () => {});
+
+  expect(feed.ids()).toEqual(['m0', 'l0', 'late']);
+  expect(feed.result.current.held).toBe(1);
+});
+
 it('the first sync ran with the app in the background: it opens sorted, no pill', async () => {
   const feed = await renderFeed();
   await act(() => setAppState('background'));
   await firstSyncRuns(feed);
   await act(() => setAppState('active'));
-  await act(async () => {});
 
   expect(feed.ids()).toEqual(SORTED);
   expect(feed.result.current.held).toBe(0);
@@ -107,7 +239,9 @@ it('the first sync ran with the app in the background: it opens sorted, no pill'
 it('once the reader has seen the opened list, a new High no longer moves it', async () => {
   const feed = await renderFeed(false);
   await firstSyncRuns(feed);
+  await finishRun();
   await feed.focus(true);
+  await reports(feed, feed.ids().slice(0, 2));
   await feed.focus(false);
   await arrive([['late', HIGH]]);
   await feed.focus(true);
@@ -127,6 +261,7 @@ it.each([
   await hydrateSuggestions();
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids()).toHaveLength(SEEN.length));
+  await finishRun();
   const before = feed.ids();
   await reports(feed, before.slice(from, from + 3));
   const scrollToOffset = jest.fn();
@@ -150,6 +285,7 @@ it('rows the list reports behind another page are neither shown nor read', async
   await hydrateSuggestions();
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids()).toHaveLength(4));
+  await finishRun();
   await reports(feed, ['h', 'l0']);
   await arrive([['late', HIGH]]);
   await waitFor(() => expect(feed.result.current.held).toBe(1));
