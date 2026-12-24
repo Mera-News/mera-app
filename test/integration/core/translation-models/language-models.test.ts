@@ -60,6 +60,7 @@ jest.mock('@/lib/logger', () => ({
 }));
 jest.mock('expo-device', () => ({ __esModule: true, ...jest.requireActual('expo-device'), isDevice: true }));
 
+import { advanceUntilDone, useFakeClock } from '@/test/helpers/clock';
 import { createPageTranslator, type TranslatorNote } from '@/lib/browser/translator';
 import { getSetting } from '@/lib/database/services/setting-service';
 import {
@@ -98,6 +99,12 @@ beforeEach(() => {
   __resetTranslationStateForTests();
   __resetPageTranslationForTests();
   useAppLanguageStore.setState({ appLanguage: 'nl' });
+});
+// The reset cannot stop a download in flight: left running, it lands on the next test's phone.
+afterEach(async () => {
+  const state = () => useLanguageModels.getState();
+  await settle(() => state().run.length === 0 && !state().bulk);
+  expect(state()).toMatchObject({ run: [], bulk: false });
 });
 
 describe('a page in a language not on the phone', () => {
@@ -257,6 +264,13 @@ describe('the download queue', () => {
     expect(await stuck).toBe(false);
     expect(useLanguageModels.getState().states.de).toBe('missing');
     expect(await next).toBe(true);
+  });
+
+  it('leaves no ceiling timer behind when a download fails', async () => {
+    useFakeClock('2026-12-24T00:00:00Z');
+    fake.failNext = true;
+    expect(await advanceUntilDone(getModel('de'))).toBe(false);
+    expect(jest.getTimerCount()).toBe(0);
   });
 });
 

@@ -154,8 +154,8 @@ async function download(code: string, live: () => boolean): Promise<boolean> {
       const late = new Promise<'late'>((r) => (timer = setTimeout(() => r('late'), ceilingMs)));
       const dl = native.downloadModel(code).then(() => 'ok' as const);
       dl.catch(() => {}); // a rejection after the ceiling won must not surface as an unhandled one
-      const got = await Promise.race([dl, late]);
-      clearTimeout(timer);
+      // finally: a failed download must not leave its ceiling timer running.
+      const got = await Promise.race([dl, late]).finally(() => clearTimeout(timer));
       if (got === 'late' && !(await native.downloadedModels()).includes(code)) {
         mark('missing');
         return false;
