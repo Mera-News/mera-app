@@ -3495,15 +3495,14 @@
     "terms": "Koşullar",
     "privacy": "Gizlilik",
     "rows": {
-      "more": "Mera her gün daha çok okur",
+      "more": "Mera günde 3 kat fazla okuyabilir",
       "follow": "Gelişme takibi",
       "picked": "Sana özel haberler",
-      "why": "Senin için önemi",
-      "talk": "Mera ile her an sohbet",
+      "talk": "Mera AI ile her an sohbet",
       "headlines": "Ülkelere göre manşetler",
-      "browser": "Uygulama içi tarayıcı",
       "reminders": "Günlük hatırlatıcılar",
-      "cloud": "Özel bulutta sohbet"
+      "cloud": "Özel bulutta sohbet",
+      "live": "Ekibimizle canlı sohbet"
     }
   }
 }

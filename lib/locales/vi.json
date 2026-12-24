@@ -3471,15 +3471,14 @@
     "terms": "Điều khoản",
     "privacy": "Quyền riêng tư",
     "rows": {
-      "more": "Mera đọc nhiều tin hơn",
+      "more": "Mera đọc được gấp 3 tin mỗi ngày",
       "follow": "Theo dõi diễn biến tin",
       "picked": "Tin tức được chọn cho bạn",
-      "why": "Vì sao bạn nên quan tâm",
-      "talk": "Trò chuyện với Mera 24/7",
+      "talk": "Trò chuyện với Mera AI 24/7",
       "headlines": "Tiêu đề theo quốc gia",
-      "browser": "Trình duyệt trong ứng dụng",
       "reminders": "Nhắc nhở hằng ngày",
-      "cloud": "Chat trong Đám mây riêng"
+      "cloud": "Chat trong Đám mây riêng",
+      "live": "Chat với đội ngũ hỗ trợ"
     }
   }
 }

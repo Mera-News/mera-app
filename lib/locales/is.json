@@ -3490,15 +3490,14 @@
     "terms": "Skilmálar",
     "privacy": "Persónuvernd",
     "rows": {
-      "more": "Mera les meira á dag",
+      "more": "Mera getur lesið 3x meira á dag",
       "follow": "Fylgjast með fréttamálum",
       "picked": "Fréttir valdar fyrir þig",
-      "why": "Af hverju það varðar þig",
-      "talk": "Mera alltaf til í spjall",
+      "talk": "Mera AI alltaf til í spjall",
       "headlines": "Fyrirsagnir eftir löndum",
-      "browser": "Innbyggður vafri",
       "reminders": "Daglegar áminningar",
-      "cloud": "Spjall í einkaskýi"
+      "cloud": "Spjall í einkaskýi",
+      "live": "Netspjall við starfsfólk"
     }
   }
 }

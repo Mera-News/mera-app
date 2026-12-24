@@ -3563,15 +3563,14 @@
     "terms": "Condicions",
     "privacy": "Privadesa",
     "rows": {
-      "more": "Mera llegeix més cada dia",
+      "more": "Mera pot llegir 3x més cada dia",
       "follow": "Seguiment de notícies",
       "picked": "Notícies triades per a tu",
-      "why": "Per què t'importa",
-      "talk": "Parla amb Mera a tota hora",
+      "talk": "Parla amb Mera AI a tota hora",
       "headlines": "Titulars per país",
-      "browser": "Navegador integrat",
       "reminders": "Recordatoris diaris",
-      "cloud": "Xat al núvol privat"
+      "cloud": "Xat al núvol privat",
+      "live": "Xat en directe amb l'equip"
     }
   }
 }

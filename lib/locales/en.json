@@ -3494,15 +3494,14 @@
     "terms": "Terms",
     "privacy": "Privacy",
     "rows": {
-      "more": "Mera reads more each day",
+      "more": "Mera can read 3x more every day",
       "follow": "Follow stories",
       "picked": "News picked for you",
-      "why": "Why it matters to you",
-      "talk": "Talk to Mera anytime",
+      "talk": "Talk to Mera AI anytime",
       "headlines": "Headlines by country",
-      "browser": "In-app browser",
       "reminders": "Daily reminders",
-      "cloud": "Chat in Private cloud"
+      "cloud": "Chat in Private cloud",
+      "live": "Live chat with our team"
     }
   }
 }

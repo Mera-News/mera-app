@@ -3490,15 +3490,14 @@
     "terms": "Kushtet",
     "privacy": "Privatësia",
     "rows": {
-      "more": "Mera lexon më shumë lajme",
+      "more": "Mera lexon deri 3x më shumë në ditë",
       "follow": "Ndiq zhvillimet",
       "picked": "Lajme të zgjedhura për ty",
-      "why": "Pse ka rëndësi për ty",
-      "talk": "Fol me Mera në çdo kohë",
+      "talk": "Fol me Mera AI në çdo kohë",
       "headlines": "Titujt sipas vendit",
-      "browser": "Shfletuesi në aplikacion",
       "reminders": "Rikujtues ditorë",
-      "cloud": "Biseda në Cloud privat"
+      "cloud": "Biseda në Cloud privat",
+      "live": "Bisedë live me ekipin tonë"
     }
   }
 }

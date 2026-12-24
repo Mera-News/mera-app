@@ -3417,15 +3417,14 @@
     "terms": "Terma",
     "privacy": "Privasi",
     "rows": {
-      "more": "Mera baca lebih tiap hari",
+      "more": "Mera boleh baca 3x lebih tiap hari",
       "follow": "Ikuti perkembangan berita",
       "picked": "Berita pilihan untuk anda",
-      "why": "Mengapa penting bagi anda",
-      "talk": "Sembang dengan Mera 24/7",
+      "talk": "Sembang dengan Mera AI 24/7",
       "headlines": "Tajuk utama ikut negara",
-      "browser": "Pelayar dalam aplikasi",
       "reminders": "Peringatan harian",
-      "cloud": "Sembang di Awan persendirian"
+      "cloud": "Sembang di Awan persendirian",
+      "live": "Sembang dengan pasukan kami"
     }
   }
 }

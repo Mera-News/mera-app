@@ -3493,15 +3493,14 @@
     "terms": "Voorwaarden",
     "privacy": "Privacy",
     "rows": {
-      "more": "Mera leest meer per dag",
+      "more": "Mera kan per dag 3x meer lezen",
       "follow": "Ontwikkelingen volgen",
       "picked": "Nieuws voor jou gekozen",
-      "why": "Waarom het voor jou telt",
-      "talk": "Altijd met Mera praten",
+      "talk": "Altijd met Mera AI praten",
       "headlines": "Koppen per land",
-      "browser": "Browser in de app",
       "reminders": "Dagelijkse herinneringen",
-      "cloud": "Chat in Privécloud"
+      "cloud": "Chat in Privécloud",
+      "live": "Livechat met ons team"
     }
   }
 }

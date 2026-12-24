@@ -3490,15 +3490,14 @@
     "terms": "Kondisyon",
     "privacy": "Konfidansyalite",
     "rows": {
-      "more": "Mera li plis chak jou",
+      "more": "Mera ka li 3x plis chak jou",
       "follow": "Swiv dosye yo",
       "picked": "Nouvèl chwazi pou ou",
-      "why": "Poukisa li enpòtan pou ou",
-      "talk": "Pale ak Mera nenpòt lè",
+      "talk": "Pale ak Mera AI nenpòt lè",
       "headlines": "Tit prensipal pa peyi",
-      "browser": "Navigatè nan aplikasyon an",
       "reminders": "Rapèl chak jou",
-      "cloud": "Chat nan Nwaj prive"
+      "cloud": "Chat nan Nwaj prive",
+      "live": "Chat an dirèk ak ekip nou"
     }
   }
 }

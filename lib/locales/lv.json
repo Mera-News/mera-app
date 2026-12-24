@@ -3563,15 +3563,14 @@
     "terms": "Noteikumi",
     "privacy": "Privātums",
     "rows": {
-      "more": "Mera dienā lasa vairāk",
+      "more": "Mera dienā var lasīt 3x vairāk",
       "follow": "Seko notikumiem",
       "picked": "Tev atlasītas ziņas",
-      "why": "Kāpēc tas tev ir svarīgi",
-      "talk": "Runā ar Mera jebkad",
+      "talk": "Runā ar Mera AI jebkad",
       "headlines": "Virsraksti pa valstīm",
-      "browser": "Iebūvēts pārlūks",
       "reminders": "Ikdienas atgādinājumi",
-      "cloud": "Tērzēšana privātajā mākonī"
+      "cloud": "Tērzēšana privātajā mākonī",
+      "live": "Tērzēšana ar mūsu komandu"
     }
   }
 }

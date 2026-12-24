@@ -3490,15 +3490,14 @@
     "terms": "Ehdot",
     "privacy": "Tietosuoja",
     "rows": {
-      "more": "Mera lukee enemmän uutisia",
+      "more": "Mera voi lukea 3x enemmän päivässä",
       "follow": "Seuraa uutisaiheita",
       "picked": "Sinulle valitut uutiset",
-      "why": "Miksi uutinen koskee sinua",
-      "talk": "Mera vastaa milloin vain",
+      "talk": "Mera AI vastaa milloin vain",
       "headlines": "Päauutiset maittain",
-      "browser": "Sovelluksen selain",
       "reminders": "Päivittäiset muistutukset",
-      "cloud": "Chat yksityisessä pilvessä"
+      "cloud": "Chat yksityisessä pilvessä",
+      "live": "Chat tiimimme kanssa"
     }
   }
 }

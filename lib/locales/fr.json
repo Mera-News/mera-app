@@ -3506,15 +3506,14 @@
     "terms": "Conditions",
     "privacy": "Confidentialité",
     "rows": {
-      "more": "Mera lit plus chaque jour",
+      "more": "Mera peut lire 3 fois plus chaque jour",
       "follow": "Suivi des événements",
       "picked": "Actus choisies pour vous",
-      "why": "En quoi ça vous concerne",
-      "talk": "Discuter avec Mera",
+      "talk": "Discuter avec Mera AI 24h/24",
       "headlines": "Titres par pays",
-      "browser": "Navigateur intégré",
       "reminders": "Rappels quotidiens",
-      "cloud": "Chat dans le Cloud privé"
+      "cloud": "Chat dans le Cloud privé",
+      "live": "Chat en direct avec l'équipe"
     }
   }
 }

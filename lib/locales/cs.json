@@ -3636,15 +3636,14 @@
     "terms": "Podmínky",
     "privacy": "Soukromí",
     "rows": {
-      "more": "Mera čte více zpráv denně",
+      "more": "Mera může číst 3× více zpráv denně",
       "follow": "Sledování událostí",
       "picked": "Zprávy vybrané pro vás",
-      "why": "Co to pro vás znamená",
-      "talk": "Chat s Merou kdykoli",
+      "talk": "Mera AI: chat kdykoli",
       "headlines": "Titulky podle země",
-      "browser": "Prohlížeč v aplikaci",
       "reminders": "Denní připomínky",
-      "cloud": "Chat v Soukromém cloudu"
+      "cloud": "Chat v Soukromém cloudu",
+      "live": "Živý chat s naším týmem"
     }
   }
 }

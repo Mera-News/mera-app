@@ -3782,15 +3782,14 @@
     "terms": "Telerau",
     "privacy": "Preifatrwydd",
     "rows": {
-      "more": "Mera'n darllen mwy y dydd",
+      "more": "Gall Mera ddarllen 3x mwy y dydd",
       "follow": "Dilyn straeon",
       "picked": "Newyddion i chi",
-      "why": "Pam mae'n bwysig i chi",
-      "talk": "Sgwrsio â Mera unrhyw bryd",
+      "talk": "Sgwrsio â Mera AI unrhyw dro",
       "headlines": "Penawdau fesul gwlad",
-      "browser": "Porwr yn yr ap",
       "reminders": "Atgoffiadau dyddiol",
-      "cloud": "Sgwrs yn y cwmwl preifat"
+      "cloud": "Sgwrs yn y cwmwl preifat",
+      "live": "Sgwrs fyw â'n tîm"
     }
   }
 }

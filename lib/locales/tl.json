@@ -3490,15 +3490,14 @@
     "terms": "Mga Tuntunin",
     "privacy": "Privacy",
     "rows": {
-      "more": "Higit ang binabasa ni Mera",
+      "more": "3x ang mababasa ni Mera kada araw",
       "follow": "Sundan ang mga balita",
       "picked": "Balitang pili para sa iyo",
-      "why": "Bakit mahalaga ito sa iyo",
-      "talk": "Kausapin si Mera 24/7",
+      "talk": "Kausapin si Mera AI 24/7",
       "headlines": "Mga headline ayon sa bansa",
-      "browser": "Browser sa loob ng app",
       "reminders": "Pang-araw-araw na paalala",
-      "cloud": "Chat sa Pribadong cloud"
+      "cloud": "Chat sa Pribadong cloud",
+      "live": "Live chat sa aming team"
     }
   }
 }

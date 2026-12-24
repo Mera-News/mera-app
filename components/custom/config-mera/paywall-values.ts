@@ -21,7 +21,7 @@ const CHOICES = Object.keys(PACKAGES) as Choice[];
 // labels that take three lines beside two plan columns.
 const WIDE_FREE = new Set(['be', 'bg', 'de', 'lt', 'lv', 'mk', 'ru', 'sl', 'uk']);
 const WIDE_PLANS = new Set(['be', 'bg', 'el', 'et', 'is', 'ja', 'ka', 'mk', 'ru', 'uk']);
-const TALL_LABELS = new Set(['pl', 'ta']);
+const TALL_LABELS = new Set(['ga', 'pl', 'sw', 'ta']);
 const WIDE_SCRIPTS = new Set(['bn', 'kn', 'ta', 'te']);
 
 /** The reader's own plan as sold here, or null (Free, a trial, a plan these packages do not sell). */
@@ -71,13 +71,12 @@ export function paywallValues(offering: PurchasesOffering, info: CustomerInfo | 
         follow: t('paywall.rows.follow'),
         facts: t('factCheck.title'),
         picked: t('paywall.rows.picked'),
-        why: t('paywall.rows.why'),
         talk: t('paywall.rows.talk'),
+        live: t('paywall.rows.live'),
         cloud: t('paywall.rows.cloud'),
         headlines: t('paywall.rows.headlines'),
         search: t('world.search.placeholder'),
         translate: t('browser.settings.translateTitle'),
-        browser: t('paywall.rows.browser'),
         saved: t('savedExport.docTitle'),
         reminders: t('paywall.rows.reminders'),
         lock: t('you.settings.appLock'),

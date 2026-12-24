@@ -3493,15 +3493,14 @@
     "terms": "Bedingungen",
     "privacy": "Datenschutz",
     "rows": {
-      "more": "Mera liest jeden Tag mehr",
+      "more": "Mera kann jeden Tag 3x mehr lesen",
       "follow": "Entwicklungen verfolgen",
       "picked": "Für dich ausgewählte News",
-      "why": "Warum es dich betrifft",
-      "talk": "Jederzeit mit Mera chatten",
+      "talk": "Immer mit Mera AI chatten",
       "headlines": "Schlagzeilen nach Land",
-      "browser": "Browser in der App",
       "reminders": "Tägliche Erinnerungen",
-      "cloud": "Chat in der Private Cloud"
+      "cloud": "Chat in der Private Cloud",
+      "live": "Livechat mit unserem Team"
     }
   }
 }

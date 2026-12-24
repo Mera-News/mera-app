@@ -3563,15 +3563,14 @@
     "terms": "Uvjeti",
     "privacy": "Privatnost",
     "rows": {
-      "more": "Mera čita više svaki dan",
+      "more": "Mera može čitati 3x više svaki dan",
       "follow": "Praćenje razvoja događaja",
       "picked": "Vijesti odabrane za tebe",
-      "why": "Zašto je važno tebi",
-      "talk": "Razgovor s Merom bilo kad",
+      "talk": "Mera AI: razgovor bilo kad",
       "headlines": "Naslovi po državama",
-      "browser": "Ugrađeni preglednik",
       "reminders": "Dnevni podsjetnici",
-      "cloud": "Razgovor u privatnom oblaku"
+      "cloud": "Razgovor u privatnom oblaku",
+      "live": "Razgovor uživo s našim timom"
     }
   }
 }

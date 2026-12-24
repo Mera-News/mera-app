@@ -3563,15 +3563,14 @@
     "terms": "Termos",
     "privacy": "Privacidade",
     "rows": {
-      "more": "Mera le máis cada día",
+      "more": "Mera pode ler 3x máis cada día",
       "follow": "Seguimento de temas",
       "picked": "Noticias escollidas para ti",
-      "why": "Por que che importa",
-      "talk": "Falar con Mera a toda hora",
+      "talk": "Falar con Mera AI a toda hora",
       "headlines": "Titulares por país",
-      "browser": "Navegador integrado",
       "reminders": "Recordatorios diarios",
-      "cloud": "Chat na nube privada"
+      "cloud": "Chat na nube privada",
+      "live": "Chat en directo co equipo"
     }
   }
 }

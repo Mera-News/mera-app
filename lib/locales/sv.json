@@ -3490,15 +3490,14 @@
     "terms": "Villkor",
     "privacy": "Integritet",
     "rows": {
-      "more": "Mera läser mer varje dag",
+      "more": "Mera kan läsa 3x mer varje dag",
       "follow": "Följ händelser",
       "picked": "Nyheter valda för dig",
-      "why": "Varför det angår dig",
-      "talk": "Prata med Mera när du vill",
+      "talk": "Tala med Mera AI när du vill",
       "headlines": "Rubriker per land",
-      "browser": "Webbläsare i appen",
       "reminders": "Dagliga påminnelser",
-      "cloud": "Chatt i Privat moln"
+      "cloud": "Chatt i Privat moln",
+      "live": "Livechatt med vårt team"
     }
   }
 }

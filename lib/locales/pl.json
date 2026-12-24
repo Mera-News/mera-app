@@ -3643,15 +3643,14 @@
     "terms": "Warunki",
     "privacy": "Prywatność",
     "rows": {
-      "more": "Mera czyta więcej co dzień",
+      "more": "Mera może czytać 3x więcej co dzień",
       "follow": "Śledzenie wątków",
       "picked": "Wiadomości dla Ciebie",
-      "why": "Czemu to dla Ciebie ważne",
-      "talk": "Czat z Mera o każdej porze",
+      "talk": "Mera AI: czat o każdej porze",
       "headlines": "Nagłówki z każdego kraju",
-      "browser": "Przeglądarka w aplikacji",
       "reminders": "Codzienne przypomnienia",
-      "cloud": "Czat w Prywatnej chmurze"
+      "cloud": "Czat w Prywatnej chmurze",
+      "live": "Czat na żywo z zespołem"
     }
   }
 }

@@ -3467,15 +3467,14 @@
     "terms": "Syarat",
     "privacy": "Privasi",
     "rows": {
-      "more": "Tiap hari Mera baca lebih",
+      "more": "Tiap hari Mera bisa baca 3x lipat",
       "follow": "Ikuti perkembangan berita",
       "picked": "Berita pilihan untukmu",
-      "why": "Mengapa penting bagimu",
-      "talk": "Chat Mera kapan saja",
+      "talk": "Chat Mera AI kapan saja",
       "headlines": "Judul utama tiap negara",
-      "browser": "Peramban dalam aplikasi",
       "reminders": "Pengingat harian",
-      "cloud": "Chat di Cloud pribadi"
+      "cloud": "Chat di Cloud pribadi",
+      "live": "Live chat dengan tim kami"
     }
   }
 }

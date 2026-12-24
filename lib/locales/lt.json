@@ -3636,15 +3636,14 @@
     "terms": "Sąlygos",
     "privacy": "Privatumas",
     "rows": {
-      "more": "Mera skaito daugiau žinių",
+      "more": "Mera gali skaityti 3x daugiau žinių",
       "follow": "Įvykių raidos sekimas",
       "picked": "Jums parinktos naujienos",
-      "why": "Kodėl tai svarbu jums",
-      "talk": "Pokalbiai su Mera bet kada",
+      "talk": "Mera AI: pokalbiai bet kada",
       "headlines": "Antraštės pagal šalį",
-      "browser": "Naršyklė programėlėje",
       "reminders": "Kasdieniai priminimai",
-      "cloud": "Pokalbis privačiame debesyje"
+      "cloud": "Pokalbis privačiame debesyje",
+      "live": "Pokalbiai su mūsų komanda"
     }
   }
 }

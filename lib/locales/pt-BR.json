@@ -3501,15 +3501,14 @@
     "terms": "Termos",
     "privacy": "Privacidade",
     "rows": {
-      "more": "A Mera lê mais todo dia",
+      "more": "A Mera pode ler 3x mais todo dia",
       "follow": "Acompanhe os assuntos",
       "picked": "Notícias para você",
-      "why": "Por que importa para você",
-      "talk": "Converse com a Mera 24h",
+      "talk": "Converse com a Mera AI 24h",
       "headlines": "Manchetes por país",
-      "browser": "Navegador no app",
       "reminders": "Lembretes diários",
-      "cloud": "Chat na Nuvem privada"
+      "cloud": "Chat na Nuvem privada",
+      "live": "Chat ao vivo com a equipe"
     }
   }
 }

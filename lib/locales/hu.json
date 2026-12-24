@@ -3490,15 +3490,14 @@
     "terms": "Feltételek",
     "privacy": "Adatvédelem",
     "rows": {
-      "more": "Mera naponta többet olvas",
+      "more": "Mera naponta 3x többet olvashat",
       "follow": "Hírek nyomon követése",
       "picked": "Neked válogatott hírek",
-      "why": "Miért fontos neked",
-      "talk": "Bármikor csevegj Merával",
+      "talk": "Mera AI: csevegj bármikor",
       "headlines": "Országonkénti főcímek",
-      "browser": "Beépített böngésző",
       "reminders": "Napi emlékeztetők",
-      "cloud": "Csevegés Privát felhőben"
+      "cloud": "Csevegés Privát felhőben",
+      "live": "Élő csevegés a csapatunkkal"
     }
   }
 }

@@ -3563,15 +3563,14 @@
     "terms": "Termeni",
     "privacy": "Confidențialitate",
     "rows": {
-      "more": "Mera citește mai mult",
+      "more": "Mera poate citi 3x mai mult zilnic",
       "follow": "Urmărește subiectele",
       "picked": "Știri alese pentru tine",
-      "why": "De ce contează pentru tine",
-      "talk": "Vorbește cu Mera oricând",
+      "talk": "Vorbește cu Mera AI oricând",
       "headlines": "Titluri pe țară",
-      "browser": "Browser în aplicație",
       "reminders": "Mementouri zilnice",
-      "cloud": "Chat în cloud privat"
+      "cloud": "Chat în cloud privat",
+      "live": "Chat live cu echipa noastră"
     }
   }
 }

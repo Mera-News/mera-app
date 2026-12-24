@@ -3709,15 +3709,14 @@
     "terms": "Termini",
     "privacy": "Privatezza",
     "rows": {
-      "more": "Mera taqra aktar kull jum",
+      "more": "Mera tista' taqra 3x aktar kuljum",
       "follow": "Segwi l-ġrajjiet",
       "picked": "Aħbarijiet magħżula għalik",
-      "why": "Għaliex jimpurtak",
-      "talk": "Kellem lil Mera meta trid",
+      "talk": "Kellem lil Mera AI meta trid",
       "headlines": "Titoli skont il-pajjiż",
-      "browser": "Browser fl-app",
       "reminders": "Tfakkiriet kull jum",
-      "cloud": "Chat fil-Cloud privat"
+      "cloud": "Chat fil-Cloud privat",
+      "live": "Chat dirett mat-tim tagħna"
     }
   }
 }

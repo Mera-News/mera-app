@@ -3490,15 +3490,14 @@
     "terms": "Kondiĉoj",
     "privacy": "Privateco",
     "rows": {
-      "more": "Mera legas pli ĉiutage",
+      "more": "Mera povas legi 3-oble pli ĉiutage",
       "follow": "Sekvi evoluantajn temojn",
       "picked": "Novaĵoj elektitaj por vi",
-      "why": "Kial ĝi gravas al vi",
-      "talk": "Paroli kun Mera iam ajn",
+      "talk": "Paroli kun Mera AI iam ajn",
       "headlines": "Titoloj laŭ lando",
-      "browser": "Interna retumilo",
       "reminders": "Ĉiutagaj memorigoj",
-      "cloud": "Babilo en Privata nubo"
+      "cloud": "Babilo en Privata nubo",
+      "live": "Rekta babilo kun nia teamo"
     }
   }
 }

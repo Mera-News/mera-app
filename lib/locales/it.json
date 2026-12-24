@@ -3501,15 +3501,14 @@
     "terms": "Termini",
     "privacy": "Privacy",
     "rows": {
-      "more": "Mera legge più notizie",
+      "more": "Mera può leggere 3x più al giorno",
       "follow": "Segui gli sviluppi",
       "picked": "Notizie scelte per te",
-      "why": "Perché ti riguarda",
-      "talk": "Parla con Mera quando vuoi",
+      "talk": "Parla con Mera AI a ogni ora",
       "headlines": "Titoli per paese",
-      "browser": "Browser integrato",
       "reminders": "Promemoria giornalieri",
-      "cloud": "Chat nel Cloud privato"
+      "cloud": "Chat nel Cloud privato",
+      "live": "Chat dal vivo con il team"
     }
   }
 }

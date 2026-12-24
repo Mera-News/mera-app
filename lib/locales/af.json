@@ -3490,15 +3490,14 @@
     "terms": "Voorwaardes",
     "privacy": "Privaatheid",
     "rows": {
-      "more": "Mera lees elke dag meer",
+      "more": "Mera kan elke dag 3x meer lees",
       "follow": "Volg nuusverhale",
       "picked": "Nuus wat vir jou gekies is",
-      "why": "Waarom dit jou raak",
-      "talk": "Praat enige tyd met Mera",
+      "talk": "Praat enige tyd met Mera KI",
       "headlines": "Opskrifte per land",
-      "browser": "Blaaier binne die app",
       "reminders": "Daaglikse herinnerings",
-      "cloud": "Privaat wolk vir klets"
+      "cloud": "Privaat wolk vir klets",
+      "live": "Intydse klets met ons span"
     }
   }
 }

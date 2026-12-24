@@ -3709,15 +3709,14 @@
     "terms": "Téarmaí",
     "privacy": "Príobháideachas",
     "rows": {
-      "more": "Léann Mera níos mó gach lá",
+      "more": "Féadann Mera 3x níos mó a léamh sa lá",
       "follow": "Lean scéalta",
       "picked": "Nuacht roghnaithe duit",
-      "why": "Cén tábhacht atá leis duit",
-      "talk": "Labhair le Mera am ar bith",
+      "talk": "Labhair le Mera AI aon am",
       "headlines": "Príomhscéalta de gach tír",
-      "browser": "Brabhsálaí san aip",
       "reminders": "Meabhrúcháin laethúla",
-      "cloud": "Comhrá sa Scamall príobháideach"
+      "cloud": "Comhrá sa Scamall príobháideach",
+      "live": "Comhrá beo lenár bhfoireann"
     }
   }
 }

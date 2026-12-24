@@ -3490,15 +3490,14 @@
     "terms": "Vilkår",
     "privacy": "Privatliv",
     "rows": {
-      "more": "Mera læser mere hver dag",
+      "more": "Mera kan læse 3x mere hver dag",
       "follow": "Følg historier",
       "picked": "Nyheder valgt til dig",
-      "why": "Hvorfor det angår dig",
-      "talk": "Tal med Mera når som helst",
+      "talk": "Tal med Mera AI når du vil",
       "headlines": "Overskrifter pr. land",
-      "browser": "Browser i appen",
       "reminders": "Daglige påmindelser",
-      "cloud": "Chat i privat sky"
+      "cloud": "Chat i privat sky",
+      "live": "Livechat med vores team"
     }
   }
 }

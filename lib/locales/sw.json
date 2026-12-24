@@ -3490,15 +3490,14 @@
     "terms": "Masharti",
     "privacy": "Faragha",
     "rows": {
-      "more": "Mera husoma zaidi kwa siku",
+      "more": "Mera huweza kusoma mara 3 zaidi kwa siku",
       "follow": "Fuatilia habari",
       "picked": "Habari teule kwako",
-      "why": "Kwa nini ni muhimu kwako",
-      "talk": "Ongea na Mera muda wowote",
+      "talk": "Ongea na Mera AI muda wowote",
       "headlines": "Vichwa vya habari kwa nchi",
-      "browser": "Kivinjari cha ndani",
       "reminders": "Vikumbusho vya kila siku",
-      "cloud": "Mazungumzo ya Wingu binafsi"
+      "cloud": "Mazungumzo ya Wingu binafsi",
+      "live": "Gumzo mubashara na timu yetu"
     }
   }
 }

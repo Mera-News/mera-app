@@ -3636,15 +3636,14 @@
     "terms": "Pogoji",
     "privacy": "Zasebnost",
     "rows": {
-      "more": "Mera vsak dan prebere več",
+      "more": "Mera lahko vsak dan prebere 3x več",
       "follow": "Spremljaj zgodbe",
       "picked": "Novice, izbrane zate",
-      "why": "Zakaj je to pomembno zate",
-      "talk": "Klepet z Mero kadar koli",
+      "talk": "Mera AI: klepet kadar koli",
       "headlines": "Glavne novice po državah",
-      "browser": "Brskalnik v aplikaciji",
       "reminders": "Dnevni opomniki",
-      "cloud": "Klepet v zasebnem oblaku"
+      "cloud": "Klepet v zasebnem oblaku",
+      "live": "Klepet v živo z našo ekipo"
     }
   }
 }

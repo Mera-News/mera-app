@@ -90,7 +90,7 @@ describe('the paywall gets its values from the app', () => {
         expect(presentPaywall.mock.lastCall![0].offering.identifier).toBe(LIVE);
         expect(v).toMatchObject({
             app_text: '1', start: 'im', mine: '', sub: '', phone_ai: '',
-            title_i: 'Mera News Individual', price_im: '€4.99/month', price_py: '€124.99/year', sub_p: 'Subscribe to Professional',
+            title_i: 'Mera News Individual', price_im: '€4.99/month', price_py: '€124.99/year', sub_p: 'Subscribe to Professional', live: 'Live chat with our team',
             legal_iy: '€49.99/year. Renews automatically. Cancel anytime.', save_i: 'Save 16%', save_p: 'Save 16%',
         });
     });
@@ -145,11 +145,11 @@ describe('the paywall gets its values from the app', () => {
             ensureLocale(code);
             await i18n.changeLanguage(code);
             const { start, mine, sub, phone_ai, small, wide, tight, row, text, grow, ...texts } = await viewPlans();
-            expect(Object.keys(texts)).toHaveLength(45);
+            expect(Object.keys(texts)).toHaveLength(44);
             for (const [key, value] of Object.entries(texts)) {
                 expect(`${code} ${key} ${value}`).not.toMatch(/ $|\{|undefined|paywall\.|\.\. |[—–]/);
             }
-            if (code !== 'en') expect(texts.talk).not.toBe('Talk to Mera anytime');
+            if (code !== 'en') expect(texts.talk).not.toBe('Talk to Mera AI anytime');
         }
     });
 });
