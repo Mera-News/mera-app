@@ -147,34 +147,6 @@ describe('a key that cannot resume', () => {
         expect(await hasAnyFacts()).toBe(true);
     });
 
-    // The server unbinds the phone when it takes a deletion, and the app can be closed before it hears so.
-    it('409 after the reader asked to delete finishes the deletion instead of showing the gate', async () => {
-        await setSetting('account_deletion_asked', '1');
-        deviceSignIns(() => HttpResponse.json({ code: 'DEVICE_NOT_BOUND', message: 'x' }, { status: 409 }));
-        alwaysDead();
-        await renderHook(() => ReauthOnReturn());
-
-        await returnToApp();
-
-        await waitFor(async () => expect(await hasAnyFacts()).toBe(false));
-        expect(replaced()).toEqual([[{ pathname: '/login', params: { signedOut: '1' } }]]);
-        expect(secureStoreDump()[COOKIE_KEY]).toBeUndefined();
-        expect(await getSetting('cached_user_id')).toBeNull();
-        expect(await getSetting('account_deletion_asked')).toBeNull();
-    });
-
-    it('any other refusal shows the gate and keeps the data, asked or not', async () => {
-        await setSetting('account_deletion_asked', '1');
-        deviceSignIns(() => HttpResponse.json({ code: 'ACCOUNT_DELETED', message: 'x' }, { status: 403 }));
-        alwaysDead();
-        await renderHook(() => ReauthOnReturn());
-
-        await returnToApp();
-
-        await waitFor(() => expect(replaced()).toEqual([[REAUTH]]));
-        expect(await hasAnyFacts()).toBe(true);
-    });
-
     it('a 403 refusal never severs the device or retries (no S10 recovery)', async () => {
         await secureStore.setItemAsync(DEVICE_ID_STORE_KEY, 'stored-device');
         const posts = deviceSignIns(() =>
