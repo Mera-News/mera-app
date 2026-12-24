@@ -2598,7 +2598,8 @@
     "saveHint": "Salvesta see ID. Toe meeskond leiab sinu konto selle abil üles.",
     "mailFailedTitle": "Postirakendust ei õnnestunud avada",
     "mailFailedBody": "Kopeeri meie toe aadress ja saada meile kiri mis tahes postirakendusest.",
-    "copyAddress": "Kopeeri aadress"
+    "copyAddress": "Kopeeri aadress",
+    "askReddit": "Küsi Redditist"
   },
   "videoPlayer": {
     "closeA11y": "Sulge video",

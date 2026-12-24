@@ -2476,7 +2476,8 @@
     "saveHint": "Speichere diese ID. Der Support findet dein Konto damit.",
     "mailFailedTitle": "Mail-App konnte nicht geöffnet werden",
     "mailFailedBody": "Kopiere unsere Support-Adresse und schreib uns aus einer beliebigen Mail-App.",
-    "copyAddress": "Adresse kopieren"
+    "copyAddress": "Adresse kopieren",
+    "askReddit": "Auf Reddit fragen"
   },
   "videoPlayer": {
     "closeA11y": "Video schließen",

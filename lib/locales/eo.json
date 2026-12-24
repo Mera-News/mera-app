@@ -2598,7 +2598,8 @@
     "saveHint": "Konservu ĉi tiun identigilon. Subteno povas trovi vian konton per ĝi.",
     "mailFailedTitle": "Ne povis malfermi vian retpoŝtan aplikaĵon",
     "mailFailedBody": "Kopiu nian subtenan retadreson kaj sendu al ni retmesaĝon el iu ajn retpoŝta aplikaĵo.",
-    "copyAddress": "Kopii adreson"
+    "copyAddress": "Kopii adreson",
+    "askReddit": "Demandu en Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Fermi videon",

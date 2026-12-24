@@ -2598,7 +2598,8 @@
     "saveHint": "Stoor hierdie ID. Ondersteuning kan jou rekening daarmee vind.",
     "mailFailedTitle": "Kon nie jou pos-app oopmaak nie",
     "mailFailedBody": "Kopieer ons ondersteuningsadres en stuur ons 'n e-pos vanaf enige pos-app.",
-    "copyAddress": "Kopieer adres"
+    "copyAddress": "Kopieer adres",
+    "askReddit": "Vra op Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Maak video toe",

@@ -2574,7 +2574,8 @@
     "saveHint": "Zapisz ten identyfikator. Pomoc może dzięki niemu znaleźć Twoje konto.",
     "mailFailedTitle": "Nie udało się otworzyć aplikacji poczty",
     "mailFailedBody": "Skopiuj nasz adres pomocy i napisz do nas z dowolnej aplikacji poczty.",
-    "copyAddress": "Kopiuj adres"
+    "copyAddress": "Kopiuj adres",
+    "askReddit": "Zapytaj na Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Zamknij film",

@@ -2598,7 +2598,8 @@
     "saveHint": "Vistaðu þetta auðkenni. Þjónustan getur fundið aðganginn þinn með því.",
     "mailFailedTitle": "Tókst ekki að opna póstforritið",
     "mailFailedBody": "Afritaðu netfang þjónustunnar okkar og sendu okkur tölvupóst úr hvaða póstforriti sem er.",
-    "copyAddress": "Afrita netfang"
+    "copyAddress": "Afrita netfang",
+    "askReddit": "Spyrja á Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Loka myndbandi",

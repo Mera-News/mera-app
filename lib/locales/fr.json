@@ -2489,7 +2489,8 @@
     "saveHint": "Conservez cet ID. L'assistance peut retrouver votre compte grâce à lui.",
     "mailFailedTitle": "Impossible d'ouvrir votre app de messagerie",
     "mailFailedBody": "Copiez notre adresse d'assistance et écrivez-nous depuis n'importe quelle app de messagerie.",
-    "copyAddress": "Copier l'adresse"
+    "copyAddress": "Copier l'adresse",
+    "askReddit": "Demander sur Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Fermer la vidéo",

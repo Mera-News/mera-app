@@ -2648,7 +2648,8 @@
     "saveHint": "Salvează acest ID. Asistența poate găsi contul tău cu ajutorul lui.",
     "mailFailedTitle": "Nu am putut deschide aplicația de e-mail",
     "mailFailedBody": "Copiază adresa noastră de asistență și trimite-ne un e-mail din orice aplicație de e-mail.",
-    "copyAddress": "Copiază adresa"
+    "copyAddress": "Copiază adresa",
+    "askReddit": "Întreabă pe Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Închide videoclipul",

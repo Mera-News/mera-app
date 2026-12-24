@@ -2598,7 +2598,8 @@
     "saveHint": "Sove ID sa a. Sipò ka jwenn kont ou ak li.",
     "mailFailedTitle": "Nou pa t kapab louvri aplikasyon mail ou",
     "mailFailedBody": "Kopye adrès sipò nou an e voye nou yon imèl nan nenpòt aplikasyon mail.",
-    "copyAddress": "Kopye adrès la"
+    "copyAddress": "Kopye adrès la",
+    "askReddit": "Mande sou Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Fèmen videyo a",

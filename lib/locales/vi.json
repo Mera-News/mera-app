@@ -2455,7 +2455,8 @@
     "saveHint": "Hãy lưu ID này. Bộ phận hỗ trợ có thể tìm tài khoản của bạn bằng ID này.",
     "mailFailedTitle": "Không mở được ứng dụng email",
     "mailFailedBody": "Sao chép địa chỉ hỗ trợ và gửi email cho chúng tôi từ bất kỳ ứng dụng email nào.",
-    "copyAddress": "Sao chép địa chỉ"
+    "copyAddress": "Sao chép địa chỉ",
+    "askReddit": "Hỏi trên Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Đóng video",

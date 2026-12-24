@@ -2798,7 +2798,8 @@
     "saveHint": "Cadw'r ID hwn. Gall cymorth ddod o hyd i'ch cyfrif gyda hynny.",
     "mailFailedTitle": "Methu agor eich app e-bost",
     "mailFailedBody": "Copïwch ein cyfeiriad cymorth ac anfonwch e-bost atom o unrhyw app e-bost.",
-    "copyAddress": "Copïo cyfeiriad"
+    "copyAddress": "Copïo cyfeiriad",
+    "askReddit": "Gofyn ar Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Cau fideo",

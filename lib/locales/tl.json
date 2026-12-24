@@ -2598,7 +2598,8 @@
     "saveHint": "I-save ang ID na ito. Sa pamamagitan nito, mahahanap ng suporta ang iyong account.",
     "mailFailedTitle": "Hindi mabuksan ang iyong mail app",
     "mailFailedBody": "Kopyahin ang aming support address at magpadala ng email mula sa anumang mail app.",
-    "copyAddress": "Kopyahin ang address"
+    "copyAddress": "Kopyahin ang address",
+    "askReddit": "Magtanong sa Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Isara ang video",

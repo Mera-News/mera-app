@@ -2598,7 +2598,8 @@
     "saveHint": "Lagre denne ID-en. Støtten kan finne kontoen din med den.",
     "mailFailedTitle": "Kunne ikke åpne e-postappen",
     "mailFailedBody": "Kopier støtteadressen vår og send oss en e-post fra en hvilken som helst e-postapp.",
-    "copyAddress": "Kopier adresse"
+    "copyAddress": "Kopier adresse",
+    "askReddit": "Spør på Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Lukk video",

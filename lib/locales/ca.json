@@ -2648,7 +2648,8 @@
     "saveHint": "Desa aquest ID. Suport el pot fer servir per trobar el teu compte.",
     "mailFailedTitle": "No s'ha pogut obrir l'app de correu",
     "mailFailedBody": "Copia l'adreça de suport i envia'ns un correu des de qualsevol app de correu.",
-    "copyAddress": "Copia l'adreça"
+    "copyAddress": "Copia l'adreça",
+    "askReddit": "Pregunta a Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Tanca el vídeo",

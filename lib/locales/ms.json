@@ -2548,7 +2548,8 @@
     "saveHint": "Simpan ID ini. Sokongan boleh mencari akaun anda dengannya.",
     "mailFailedTitle": "Tidak dapat membuka aplikasi mel anda",
     "mailFailedBody": "Salin alamat sokongan kami dan hantar e-mel dari mana-mana aplikasi mel.",
-    "copyAddress": "Salin alamat"
+    "copyAddress": "Salin alamat",
+    "askReddit": "Tanya di Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Tutup video",

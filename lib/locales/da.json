@@ -2598,7 +2598,8 @@
     "saveHint": "Gem dette ID. Support kan finde din konto med det.",
     "mailFailedTitle": "Kunne ikke åbne din mail-app",
     "mailFailedBody": "Kopiér vores supportadresse og send os en mail fra en vilkårlig mail-app.",
-    "copyAddress": "Kopiér adresse"
+    "copyAddress": "Kopiér adresse",
+    "askReddit": "Spørg på Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Luk video",

@@ -14,7 +14,7 @@ import { useDeleteAccountModal } from '@/lib/stores/ui-store';
 import { useColors } from '@/lib/theme/tokens';
 import { getNativeLanguageName } from '@/lib/translation-service';
 import { getAppVersion, getGitCommit } from '@/lib/version';
-import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
+import { openInAppBrowser, withAppLanguage, openRedditCommunity } from '@/lib/web-browser-utils';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -205,6 +205,13 @@ const AppPreferencesTab: React.FC = () => {
                     title={supportBusy ? t('support.opening') : t('preferences.support')}
                     trailing={supportBusy ? busy : null}
                     onPress={() => { void openSupport(); }}
+                />
+                <Row
+                    testID="settings-row-reddit"
+                    leadingIcon="forum"
+                    title={t('support.askReddit')}
+                    value="r/meranews"
+                    onPress={() => { void openRedditCommunity(); }}
                 />
                 {/* Every build; inert in dev (Sentry is off). */}
                 <Row

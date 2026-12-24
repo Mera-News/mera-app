@@ -2484,7 +2484,8 @@
     "saveHint": "Guarde este ID. O suporte pode encontrar sua conta com ele.",
     "mailFailedTitle": "Não foi possível abrir seu app de e-mail",
     "mailFailedBody": "Copie nosso endereço de suporte e envie um e-mail de qualquer app.",
-    "copyAddress": "Copiar endereço"
+    "copyAddress": "Copiar endereço",
+    "askReddit": "Perguntar no Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Fechar vídeo",

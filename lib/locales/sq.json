@@ -2598,7 +2598,8 @@
     "saveHint": "Ruaje këtë ID. Mbështetja mund ta gjejë llogarinë tënde me të.",
     "mailFailedTitle": "Nuk u hap aplikacioni yt i postës",
     "mailFailedBody": "Kopjo adresën tonë të mbështetjes dhe na dërgo një email nga çdo aplikacion postë.",
-    "copyAddress": "Kopjo adresën"
+    "copyAddress": "Kopjo adresën",
+    "askReddit": "Pyet në Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Mbyll videon",

@@ -2698,7 +2698,8 @@
     "saveHint": "Shranite ta ID. Podpora lahko z njim najde vaš račun.",
     "mailFailedTitle": "Poštne aplikacije ni bilo mogoče odpreti",
     "mailFailedBody": "Kopirajte naš naslov za podporo in nam pošljite e-pošto iz katere koli poštne aplikacije.",
-    "copyAddress": "Kopirajte naslov"
+    "copyAddress": "Kopirajte naslov",
+    "askReddit": "Vprašaj na Redditu"
   },
   "videoPlayer": {
     "closeA11y": "Zaprite video",

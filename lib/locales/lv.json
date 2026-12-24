@@ -2648,7 +2648,8 @@
     "saveHint": "Saglabā šo ID. Ar to atbalsts var atrast tavu kontu.",
     "mailFailedTitle": "Nevarēja atvērt tavu pasta lietotni",
     "mailFailedBody": "Nokopē mūsu atbalsta adresi un nosūti mums e-pastu no jebkuras pasta lietotnes.",
-    "copyAddress": "Kopēt adresi"
+    "copyAddress": "Kopēt adresi",
+    "askReddit": "Jautāt vietnē Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Aizvērt video",

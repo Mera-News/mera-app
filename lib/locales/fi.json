@@ -2598,7 +2598,8 @@
     "saveHint": "Tallenna tämä tunnus. Tuki löytää tilisi sen avulla.",
     "mailFailedTitle": "Postisovellusta ei voitu avata",
     "mailFailedBody": "Kopioi tukiosoitteemme ja lähetä meille sähköposti millä tahansa postisovelluksella.",
-    "copyAddress": "Kopioi osoite"
+    "copyAddress": "Kopioi osoite",
+    "askReddit": "Kysy Redditissä"
   },
   "videoPlayer": {
     "closeA11y": "Sulje video",

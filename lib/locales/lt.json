@@ -2698,7 +2698,8 @@
     "saveHint": "Išsaugok šį ID. Palaikymo komanda pagal jį gali rasti tavo paskyrą.",
     "mailFailedTitle": "Nepavyko atidaryti pašto programos",
     "mailFailedBody": "Nukopijuok mūsų palaikymo adresą ir parašyk el. laišką iš bet kurios pašto programos.",
-    "copyAddress": "Kopijuoti adresą"
+    "copyAddress": "Kopijuoti adresą",
+    "askReddit": "Klauskite Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Uždaryti vaizdo įrašą",

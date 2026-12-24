@@ -2598,7 +2598,8 @@
     "saveHint": "Hifadhi kitambulisho hiki. Usaidizi unaweza kupata akaunti yako kwa kutumia hicho.",
     "mailFailedTitle": "Imeshindikana kufungua programu yako ya barua",
     "mailFailedBody": "Nakili anwani yetu ya usaidizi kishaututumie barua pepe kutoka programu yoyote ya barua.",
-    "copyAddress": "Nakili anwani"
+    "copyAddress": "Nakili anwani",
+    "askReddit": "Uliza kwenye Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Funga video",

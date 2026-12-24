@@ -2648,7 +2648,8 @@
     "saveHint": "Spremi ovaj ID. Podrška pomoću njega može pronaći tvoj račun.",
     "mailFailedTitle": "Nije moguće otvoriti aplikaciju za e-poštu",
     "mailFailedBody": "Kopiraj našu adresu podrške i pošalji nam e-poruku iz bilo koje aplikacije za e-poštu.",
-    "copyAddress": "Kopiraj adresu"
+    "copyAddress": "Kopiraj adresu",
+    "askReddit": "Pitaj na Redditu"
   },
   "videoPlayer": {
     "closeA11y": "Zatvori video",

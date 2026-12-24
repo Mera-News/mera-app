@@ -2598,7 +2598,8 @@
     "saveHint": "Spara det här ID:t. Supporten kan hitta ditt konto med det.",
     "mailFailedTitle": "Kunde inte öppna din e-postapp",
     "mailFailedBody": "Kopiera vår supportadress och skicka ett mejl från valfri e-postapp.",
-    "copyAddress": "Kopiera adress"
+    "copyAddress": "Kopiera adress",
+    "askReddit": "Fråga på Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Stäng video",

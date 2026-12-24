@@ -2698,7 +2698,8 @@
     "saveHint": "Uložte si toto ID. Podpora podle něj najde váš účet.",
     "mailFailedTitle": "Nepodařilo se otevřít poštovní aplikaci",
     "mailFailedBody": "Zkopírujte naši adresu podpory a pošlete nám e-mail z libovolné poštovní aplikace.",
-    "copyAddress": "Kopírovat adresu"
+    "copyAddress": "Kopírovat adresu",
+    "askReddit": "Zeptat se na Redditu"
   },
   "videoPlayer": {
     "closeA11y": "Zavřít video",

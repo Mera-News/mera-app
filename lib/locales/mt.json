@@ -2748,7 +2748,8 @@
     "saveHint": "Ara li ssalva dan l-ID. Is-support jista' jsib il-kont tiegħek bih.",
     "mailFailedTitle": "Ma stajniex niftħu l-app tal-posta tiegħek",
     "mailFailedBody": "Ikkopja l-indirizz tas-support tagħna u ibgħatilna email minn kull app tal-posta.",
-    "copyAddress": "Ikkopja l-indirizz"
+    "copyAddress": "Ikkopja l-indirizz",
+    "askReddit": "Staqsi fuq Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Agħlaq il-video",

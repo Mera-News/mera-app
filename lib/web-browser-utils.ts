@@ -1,5 +1,5 @@
 import * as WebBrowser from 'expo-web-browser';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 
 import { REFERRER_SOURCE } from './config/branding';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
@@ -127,4 +127,17 @@ export async function openArticleInAppBrowser(url: string): Promise<void> {
     // Required at call time: open-site imports this file.
     const { openPublisherSite } = require('@/lib/browser/open-site') as typeof import('@/lib/browser/open-site');
     return openPublisherSite({ url });
+}
+
+/** The community on Reddit, for every plan. No referral code, nothing about the reader. */
+const REDDIT_PATH = 'www.reddit.com/r/meranews/';
+
+/** The Reddit app by its own scheme, else the page in-app (an in-app browser never follows a
+ *  universal link). Never rejects. */
+export async function openRedditCommunity(): Promise<void> {
+    try {
+        await Linking.openURL(`reddit://${REDDIT_PATH}`);
+    } catch {
+        await openInAppBrowser(`https://${REDDIT_PATH}`).catch(() => undefined);
+    }
 }

@@ -2451,7 +2451,8 @@
     "saveHint": "請保存此 ID。支援團隊可以透過它找到你的帳戶。",
     "mailFailedTitle": "無法開啟郵件 App",
     "mailFailedBody": "複製我們的支援信箱地址，再用任何郵件 App 寄信給我們。",
-    "copyAddress": "複製地址"
+    "copyAddress": "複製地址",
+    "askReddit": "在 Reddit 上提問"
   },
   "videoPlayer": {
     "closeA11y": "關閉影片",

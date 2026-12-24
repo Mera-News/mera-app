@@ -2451,7 +2451,8 @@
     "saveHint": "Simpan ID ini. Dukungan dapat menemukan akun Anda dengan ID ini.",
     "mailFailedTitle": "Tidak dapat membuka aplikasi email",
     "mailFailedBody": "Salin alamat dukungan kami lalu kirim email dari aplikasi email apa pun.",
-    "copyAddress": "Salin alamat"
+    "copyAddress": "Salin alamat",
+    "askReddit": "Tanya di Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Tutup video",

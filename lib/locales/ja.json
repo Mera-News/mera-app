@@ -2451,7 +2451,8 @@
     "saveHint": "この ID を保存してください。サポートがアカウントを見つける際に使用します。",
     "mailFailedTitle": "メールアプリを開けませんでした",
     "mailFailedBody": "サポートのアドレスをコピーして、お好きなメールアプリから送信してください。",
-    "copyAddress": "アドレスをコピー"
+    "copyAddress": "アドレスをコピー",
+    "askReddit": "Redditで質問する"
   },
   "videoPlayer": {
     "closeA11y": "動画を閉じる",

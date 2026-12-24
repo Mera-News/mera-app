@@ -2476,7 +2476,8 @@
     "saveHint": "Bewaar deze ID. Support kan je account ermee vinden.",
     "mailFailedTitle": "Je mail-app kon niet worden geopend",
     "mailFailedBody": "Kopieer ons supportadres en stuur ons een e-mail vanuit een willekeurige mail-app.",
-    "copyAddress": "Adres kopiëren"
+    "copyAddress": "Adres kopiëren",
+    "askReddit": "Vraag het op Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Video sluiten",

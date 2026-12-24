@@ -2484,7 +2484,8 @@
     "saveHint": "Salva questo ID. L'assistenza può trovare il tuo account con questo ID.",
     "mailFailedTitle": "Impossibile aprire l'app di posta",
     "mailFailedBody": "Copia il nostro indirizzo di supporto e scrivici da qualsiasi app di posta.",
-    "copyAddress": "Copia indirizzo"
+    "copyAddress": "Copia indirizzo",
+    "askReddit": "Chiedi su Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Chiudi video",

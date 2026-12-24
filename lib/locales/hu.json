@@ -2598,7 +2598,8 @@
     "saveHint": "Őrizd meg ezt az azonosítót. A támogatás ezzel találja meg a fiókodat.",
     "mailFailedTitle": "Nem sikerült megnyitni a levelezőt",
     "mailFailedBody": "Másold ki a támogatási címünket, és küldj nekünk e-mailt bármelyik levelezőalkalmazásból.",
-    "copyAddress": "Cím másolása"
+    "copyAddress": "Cím másolása",
+    "askReddit": "Kérdezz a Redditen"
   },
   "videoPlayer": {
     "closeA11y": "Videó bezárása",

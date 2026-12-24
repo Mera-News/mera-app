@@ -2478,7 +2478,8 @@
     "saveHint": "Bu kimliği kaydet. Destek ekibi hesabını bununla bulabilir.",
     "mailFailedTitle": "E-posta uygulaman açılamadı",
     "mailFailedBody": "Destek adresimizi kopyala ve herhangi bir e-posta uygulamasından bize yaz.",
-    "copyAddress": "Adresi kopyala"
+    "copyAddress": "Adresi kopyala",
+    "askReddit": "Reddit'te sorun"
   },
   "videoPlayer": {
     "closeA11y": "Videoyu kapat",

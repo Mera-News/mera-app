@@ -161,7 +161,7 @@ function liveChatEnabled(): boolean {
  * The main level (FinalRead #14): [compact rows: Like, Not for me, Save,
  * Share], Fact check, Follow this story, the surface's extra items, then two
  * rows that open their own level: the publisher (About, Not preferred) and
- * Support (Report a bug, Live chat, FAQ, Tutorial). Open on source, Google
+ * Support (Report a bug, Live chat, Reddit, FAQ, Tutorial). Open on source, Google
  * Translate and Ask Mera are not here: the article page and its Mera button
  * do them. The card's VoiceOver custom actions are every LEAF of every level,
  * so moving an item into a level never takes it away from VoiceOver.
@@ -495,7 +495,7 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
         return list;
     }, [t, publication, publicationShown, publisherId, openPublication, notPreferredSource]);
 
-    /** Support: report a bug, a person from the Mera team, the FAQ, the
+    /** Support: report a bug, a person from the Mera team, Reddit, the FAQ, the
      *  tutorial. Each presents native UI or navigates, so each runs after the
      *  sheet has gone. */
     const supportItems = useMemo<ArticleMenuItem[]>(() => {
@@ -523,6 +523,16 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
             });
         }
         list.push(
+            {
+                key: 'reddit',
+                label: t('support.askReddit'),
+                subtitle: 'r/meranews',
+                icon: 'forum',
+                testID: 'menu-reddit',
+                run: () =>
+                    // eslint-disable-next-line @typescript-eslint/no-require-imports
+                    (require('@/lib/web-browser-utils') as typeof import('@/lib/web-browser-utils')).openRedditCommunity(),
+            },
             {
                 key: 'faq',
                 label: t('preferences.faq'),

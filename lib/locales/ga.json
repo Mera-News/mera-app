@@ -2748,7 +2748,8 @@
     "saveHint": "Sábháil an t-aitheantas seo. Is féidir le tacaíocht do chuntas a aimsiú leis.",
     "mailFailedTitle": "Níorbh fhéidir d'aip ríomhphoist a oscailt",
     "mailFailedBody": "Cóipeáil seoladh tacaíochta againn agus seol ríomhphost chugainn ó aon aip ríomhphoist.",
-    "copyAddress": "Cóipeáil seoladh"
+    "copyAddress": "Cóipeáil seoladh",
+    "askReddit": "Fiafraigh ar Reddit"
   },
   "videoPlayer": {
     "closeA11y": "Dún an físeán",
