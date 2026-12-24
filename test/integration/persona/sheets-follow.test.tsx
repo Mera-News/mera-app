@@ -59,7 +59,10 @@ const mockSetKeep = jest.fn(async (_id: string, _keepFor: string) => true);
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
     warmWorldStories: () => undefined,
-    suggestFollowIdeas: async (input: Hints) => (await mockHints(input))?.map((label) => ({ label, search: label })) ?? null,
+    suggestFollowIdeas: async (input: Hints) => {
+        const rows = (await mockHints(input))?.map((label) => ({ label, search: label }));
+        return rows ? { rows, complete: true } : null;
+    },
     completeFollow: (input: { typed: string }) => mockComplete(input),
     followOnboardingStory: (s: { label: string; searchText: string }) => mockFollow(s),
     unfollowOnboardingStory: (search: string) => mockUnfollow(search),
@@ -498,6 +501,12 @@ describe('A follow that matches a story already followed', () => {
         expect(mockUnfollow).not.toHaveBeenCalled();
     }
 
+    const typeOwn = async (words: string) => {
+        await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), words);
+        await act(() => new Promise((r) => setTimeout(r, 700)));
+        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own')));
+    };
+
     it('Follow a story: no second follow, the message points to the story', async () => {
         await signInFixtureAccount();
         // All three names differ: the message names the story as the Stories list and its page do.
@@ -511,7 +520,9 @@ describe('A follow that matches a story already followed', () => {
         mockFollow.mockResolvedValueOnce('already' as never);
         await render(tree());
         await openSheet(openFollowSheet);
-        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-0')));
+        // Mera offers only the story not followed yet; the reader types the other one.
+        await waitFor(() => expect(screen.queryAllByTestId(/^onboarding-follow-hot-\d+$/)).toHaveLength(1));
+        await typeOwn('strike at Rotterdam port');
         await expectAlready('sheet-follow', id, 'Bhopal');
     });
 
@@ -521,10 +532,10 @@ describe('A follow that matches a story already followed', () => {
         mockFollow.mockResolvedValueOnce('already' as never);
         await render(tree());
         await openSheet(openFollowSheet);
-        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-1')));
+        await typeOwn('ECB rate decision');
         await screen.findByTestId('sheet-follow-already-story');
         await act(async () => fireEvent.press(screen.getByTestId('sheet-follow-cancel')));
-        expect(await screen.findByTestId('onboarding-follow-hot-0')).toBeTruthy();
+        expect(await screen.findByTestId('onboarding-follow-pick-own')).toBeTruthy();
         expect(mockUnfollow).not.toHaveBeenCalled();
     });
 

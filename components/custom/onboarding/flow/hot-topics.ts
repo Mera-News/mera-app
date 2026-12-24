@@ -32,11 +32,13 @@ export interface HotTopics {
     loading: boolean;
     /** The rows are Mera's answer; the vetted examples are not (screen readers hear "Suggested by Mera"). */
     fromMera: boolean;
+    /** Half an answer (the news check was late, or one ask failed): good to show, not to keep. */
+    partial?: boolean;
 }
 
 type HotInput = { country: OnboardingCountry; headlines: string[]; world: string[] };
 /** Rows once on screen, per country and language. */
-type Shown = { key: string; rows: FollowIdea[]; fromMera: boolean };
+type Shown = { key: string; rows: FollowIdea[]; fromMera: boolean; partial?: boolean };
 
 async function vettedStories(seed: number, lang: string): Promise<FollowIdea[]> {
     const lines = sampleStories(seed);
@@ -78,9 +80,9 @@ export function useHotTopics(countryCode: string | null, groups: OnboardingNews[
     const countryStatus = countryCode ? pageGroup(groups, 'country')?.status : undefined;
     // No country (skipped), or one with no headlines to ask from: straight to the examples.
     const noHeadlines = !countryCode || (!current && !!countryStatus && countryStatus !== 'loading' && headlines.length === 0);
-    const answer = useMemo(() => (current && hot.data?.length ? { rows: hot.data } : null), [current, hot.data]);
+    const answer = useMemo(() => (current && hot.data?.rows.length ? { rows: hot.data.rows, ...(hot.data.complete ? {} : { partial: true }) } : null), [current, hot.data]);
     // The first render after the latch has neither data nor a skip yet: still asking.
-    const unanswered = current && (hot.skipped || hot.data?.length === 0);
+    const unanswered = current && (hot.skipped || hot.data?.rows.length === 0);
     const wantExamples = !mine && !answer && (noHeadlines || unanswered);
 
     useEffect(() => {
@@ -96,7 +98,10 @@ export function useHotTopics(countryCode: string | null, groups: OnboardingNews[
         };
     }, [wantExamples, seed, lang, key]);
 
-    if (mine) return { rows: mine.rows, loading: false, fromMera: mine.fromMera };
+    if (mine) {
+        const { key: _key, ...rest } = mine;
+        return { ...rest, loading: false };
+    }
     if (answer) return { ...answer, loading: false, fromMera: true };
     return { rows: null, loading: true, fromMera: false };
 }
@@ -116,7 +121,7 @@ function headlineGroupOf(kind: 'world' | 'country', page: HeadlinePage): Onboard
 
 /**
  * The same stories outside onboarding (the Follow a story sheet): the world's
- * and the country's headlines fetched here, then the same ask. Mera's answer is kept per country and
+ * and the country's headlines fetched here, then the same ask. A whole answer is kept per country and
  * language for the process, so each open does not spend a model call.
  */
 export function useAppHotTopics(countryCode: string | null): HotTopics {
@@ -136,8 +141,8 @@ export function useAppHotTopics(countryCode: string | null): HotTopics {
     );
     const hot = useHotTopics(countryCode, groups, !cached);
     useEffect(() => {
-        if (hot.fromMera && hot.rows?.length) appHot.set(`${countryCode ?? ''}|${lang}`, { rows: hot.rows, fromMera: true });
-    }, [hot.fromMera, hot.rows, countryCode, lang]);
+        if (hot.fromMera && !hot.partial && hot.rows?.length) appHot.set(`${countryCode ?? ''}|${lang}`, { rows: hot.rows, fromMera: true });
+    }, [hot.fromMera, hot.partial, hot.rows, countryCode, lang]);
     return cached ? { ...cached, loading: false } : hot;
 }
 

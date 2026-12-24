@@ -195,10 +195,11 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     })),
   ];
 
-  // The empty blank: today's hottest stories, minus what the reader already follows.
-  const followed = new Set(stored.map((s) => norm(s.label)));
+  // The empty blank: today's hottest stories, minus what the reader already follows. The search too: a
+  // story's name in the reader's language is not the same words twice.
+  const followed = new Set(stored.flatMap((s) => [norm(s.label), norm(s.search ?? '')]));
   const hotRows: PickRowItem[] = (hotTopics?.rows ?? [])
-    .filter((r) => !followed.has(norm(r.label)))
+    .filter((r) => !followed.has(norm(r.label)) && !followed.has(norm(r.search)))
     .map((r, i) => ({
       key: `hot-${i}`,
       label: r.label,

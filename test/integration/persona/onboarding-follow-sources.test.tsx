@@ -139,6 +139,13 @@ describe('follow ask page', () => {
         expect(screen.getByText(/^Let's add one more\. I want to follow/, { includeHiddenElements: true })).toBeTruthy();
     });
 
+    it("offers no story already followed by its search, whatever its name in the reader's language", async () => {
+        await followOnboardingStory({ label: 'NS-staking van december', searchText: 'NS rail strike' });
+        mockFollow.mockClear();
+        await openFollow({ counts: { ...COUNTS, follows: 1 }, nth: 2, hotTopics: HOT });
+        expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
+    });
+
     it('a second follow page after a skipped first one asks plainly, with no "one more"', async () => {
         await openFollow({ counts: { ...COUNTS, follows: 0 }, nth: 2, hotTopics: HOT });
         expect(screen.queryByText(/Let's add one more/, { includeHiddenElements: true })).toBeNull();

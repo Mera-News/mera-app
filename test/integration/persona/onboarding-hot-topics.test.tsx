@@ -5,7 +5,7 @@ import { useNetworkStore } from '@/lib/stores/network-store';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
-import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useHotTopics, useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
+import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useAppHotTopics, useHotTopics, useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
 import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
 import { ArticleService } from '@/lib/article-service';
 import { initI18nEn } from '@/test/helpers';
@@ -13,13 +13,14 @@ import { initI18nEn } from '@/test/helpers';
 type HintsInput = { country: { code: string; name: string }; headlines: string[]; world?: string[] };
 const mockHints = jest.fn<Promise<string[] | null>, [HintsInput, unknown]>();
 const mockWarm = jest.fn();
+let mockComplete = true;
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
     // Plain labels stand for stories on the first headline; an object is passed through.
     warmWorldStories: (language: string) => mockWarm(language),
     suggestFollowIdeas: async (input: HintsInput, opts: unknown) => {
         const out = await mockHints(input, opts);
-        return out && out.map((label) => ({ label, search: `${label} (en)` }));
+        return out && { rows: out.map((label) => ({ label, search: `${label} (en)` })), complete: mockComplete };
     },
     suggestHotStories: async (input: HintsInput, opts: unknown) => {
         const out = (await mockHints(input, opts)) as (string | { label: string; headline: number })[] | null;
@@ -139,6 +140,34 @@ describe('hot stories to follow', () => {
         await rerender({ c: 'NL', g: groups(WORLD, COUNTRY) });
         expect(result.current.rows).toEqual(shown);
         expect(mockHints).not.toHaveBeenCalled();
+    });
+});
+
+describe('the Follow a story sheet', () => {
+    beforeEach(() => {
+        resetAppHotTopics();
+        jest.spyOn(ArticleService, 'getWorldHeadlines').mockResolvedValue({ headlines: [{ article: { _id: 'a', title: 'Dutch cabinet falls' }, publisherCount: 3 }] } as never);
+    });
+    afterEach(() => {
+        mockComplete = true;
+        jest.restoreAllMocks();
+    });
+    const open = async (rows: string[]) => {
+        mockHints.mockResolvedValue(rows);
+        const view = await renderHook(() => useAppHotTopics('NL'));
+        await waitFor(() => expect(view.result.current.rows).not.toBeNull());
+        const shown = view.result.current.rows!.map((r) => r.label);
+        await view.unmount();
+        return shown;
+    };
+
+    it('keeps a complete answer for the process, and asks again after one made without the news check', async () => {
+        mockComplete = false;
+        expect(await open(['Russia Ukraine war'])).toEqual(['Russia Ukraine war']);
+        mockComplete = true;
+        expect(await open(['Epstein files'])).toEqual(['Epstein files']);
+        expect(await open(['Never asked'])).toEqual(['Epstein files']);
+        expect(mockHints).toHaveBeenCalledTimes(2);
     });
 });
 
