@@ -28,6 +28,8 @@ interface ScopePreviewProps {
 const MARK = '';
 /** The floating Continue (54) and its gaps: the list ends clear of it. */
 const CONTINUE_CLEARANCE = 110;
+/** Onboarding's one margin, the question pages' too. */
+const SIDE_INSET = 20;
 
 export default function ScopePreview({ country, onSettled, testID }: ScopePreviewProps) {
     const { t } = useTranslation();
@@ -54,15 +56,11 @@ export default function ScopePreview({ country, onSettled, testID }: ScopePrevie
             {t('onboarding.v2.news.heading')}
         </Text>
     ) : (
-        <View style={styles.header}>
-            {/* The world page comes first; this says why it is here (owner). */}
-            <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.news.worldIntro')}</Text>
-            <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink }, dir.text]}>
-                {before}
-                {t('onboarding.v2.news.aroundWorld')}
-                {after}
-            </Text>
-        </View>
+        <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink }, dir.text]}>
+            {before}
+            {t('onboarding.v2.news.aroundWorld')}
+            {after}
+        </Text>
     );
 
     return (
@@ -73,6 +71,7 @@ export default function ScopePreview({ country, onSettled, testID }: ScopePrevie
                 language={language}
                 countries={countries}
                 enabled={loaded}
+                sideInset={SIDE_INSET}
                 bottomClearance={insets.bottom + CONTINUE_CLEARANCE}
                 leading={leading}
                 onPreviewPress={readLater}
@@ -84,9 +83,7 @@ export default function ScopePreview({ country, onSettled, testID }: ScopePrevie
 
 const styles = StyleSheet.create({
     root: { flex: 1 },
-    header: { gap: 6 },
     // The Heading size of the type scale.
     heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
     compactHeading: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
-    faint: { fontSize: 14, lineHeight: 20 },
 });

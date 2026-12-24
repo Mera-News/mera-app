@@ -196,8 +196,9 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
 }
 
 const styles = StyleSheet.create({
-    root: { flex: 1, paddingHorizontal: 24 },
-    center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24, paddingHorizontal: 12 },
+    // The main button's 20 pt margins, as on every onboarding page.
+    root: { flex: 1, paddingHorizontal: 20 },
+    center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24, paddingHorizontal: 16 },
     line: { fontSize: 28, lineHeight: 40, fontWeight: '600', textAlign: 'center' },
     bottom: { gap: 12, alignItems: 'center' },
     hidden: { opacity: 0 },

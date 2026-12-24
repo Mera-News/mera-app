@@ -193,8 +193,10 @@ describe('the page order', () => {
         expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you followed your second story!');
         await to('onboarding-step-sources');
         expect(screen.queryByTestId('onboarding-step-dots')).not.toBeNull();
-        // The floating Continue throws a shadow, Notifications' too.
-        expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style)).toMatchObject({ shadowOpacity: 0.35 });
+        // The one main button: 52 high, no shadow, Notifications' too.
+        const button = StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style);
+        expect(button).toMatchObject({ minHeight: 52, borderRadius: 26 });
+        expect(button.shadowOpacity).toBeUndefined();
         await to('stub-finish');
         expect(screen.getByTestId('onboarding-continue')).toHaveTextContent('Continue');
         expect(await getSetting('onboarding_step')).toBe('notifications');
@@ -290,11 +292,10 @@ describe('the page order', () => {
         expect(screen.getByTestId('onboarding-ask-follow1').props.keyboardShouldPersistTaps).toBe('handled');
     });
 
-    it('the world page shows the World list with its intro and no success line', async () => {
+    it('the world page shows the World list with no success line', async () => {
         await setSetting('onboarding_step', 'world');
         await open();
         await screen.findByTestId('onboarding-news-world');
-        expect(screen.getByText("Here's how your news will look.")).toBeTruthy();
         expect(screen.queryByTestId('stub-moment')).toBeNull();
         expect(mockListProps.at(-1)?.scope.id).toBe('world');
         expect(typeof mockListProps.at(-1)?.onPreviewPress).toBe('function');

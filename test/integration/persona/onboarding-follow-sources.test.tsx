@@ -152,6 +152,11 @@ describe('follow ask page', () => {
         expect(screen.getByText(/^I want to follow/, { includeHiddenElements: true })).toBeTruthy();
     });
 
+    it('the empty blank says what goes in it', async () => {
+        await openFollow();
+        expect(field().props.placeholder).toBe('A story to follow');
+    });
+
     it('the matches sit under the blank, no overlay: the reader\'s words first, then Mera\'s rows shortest first', async () => {
         mockState.completions = [
             { label: 'Formula 1', search: 'Formula 1', own: true },
@@ -191,6 +196,38 @@ describe('follow ask page', () => {
         await fireEvent.changeText(field(), 'bad bunny');
         expect(pickLabels()).toEqual([['onboarding-follow-pick-own', 'bad bunny']]);
         expect(screen.queryByTestId('onboarding-follow-pick-loading')).toBeNull();
+    });
+
+    it('one match is nothing to pick: no line, no row while typing, and the keyboard tick follows it', async () => {
+        await openFollow();
+        await fireEvent(field(), 'focus');
+        await fireEvent.changeText(field(), 'bad bunny');
+        expect(screen.queryByTestId('onboarding-follow-pick')).toBeNull();
+        expect(screen.queryByText('Pick the one you mean.')).toBeNull();
+        await fireEvent(field(), 'submitEditing');
+        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'bad bunny', searchText: 'bad bunny' }));
+    });
+
+    it('a keyboard closed without the tick shows the one match, with no line, so it can still be tapped', async () => {
+        await openFollow();
+        await fireEvent(field(), 'focus');
+        await fireEvent.changeText(field(), 'bad bunny');
+        await fireEvent(field(), 'blur');
+        expect(screen.getByTestId('onboarding-follow-pick-own')).toBeTruthy();
+        expect(screen.queryByText('Pick the one you mean.')).toBeNull();
+        expect(mockFollow).not.toHaveBeenCalled();
+    });
+
+    it('the tick before Mera has answered follows nothing when two or more matches come', async () => {
+        mockState.loading = true;
+        const view = await openFollow();
+        await fireEvent.changeText(field(), 'Formula 1');
+        await fireEvent(field(), 'submitEditing');
+        mockState.loading = false;
+        mockState.completions = [{ label: 'Formula 1 racing', search: 'Formula 1 racing' }];
+        await view.rerender(followTree());
+        expect(await screen.findByText('Pick the one you mean.')).toBeTruthy();
+        expect(mockFollow).not.toHaveBeenCalled();
     });
 
     it('a Mera row with the same words as typed (case and spacing ignored) replaces the reader\'s own row', async () => {

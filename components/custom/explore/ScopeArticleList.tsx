@@ -113,6 +113,8 @@ interface ScopeArticleListProps {
     readonly onWindowChange?: (next: ExploreWindowHours) => void;
     /** List-end clear space from the host. Default: the tab bar plus a tail. */
     readonly bottomClearance?: number;
+    /** The list's side margins. Default: the tab pages' inset. */
+    readonly sideInset?: number;
     /** World topic filter: the canonical topic this page asks for (the parent
      *  keys the list by it, so a change is a fresh first page). */
     readonly topicId?: string | null;
@@ -179,6 +181,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
     windowHours,
     onWindowChange,
     bottomClearance,
+    sideInset = PAGE_SIDE_INSET,
     topicId,
     language,
     countries,
@@ -380,7 +383,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
             // one-shot native flip happened to run.
             contentInsetAdjustmentBehavior="never"
             contentContainerStyle={{
-                paddingHorizontal: PAGE_SIDE_INSET,
+                paddingHorizontal: sideInset,
                 // Clear the pinned header overlay (measured by TabPages) —
                 // the list scrolls underneath it.
                 paddingTop: headerHeight + PAGE_CONTENT_GAP,

@@ -2,19 +2,19 @@
 // the blank with a `{blank}` token (decision 14). The blank always takes its own full-width line under
 // the sentence text (owner: inline left too little room to type); any text
 // after the token reads on the line after it.
-// The blank is an underline (accent while focused) with a blinking accent caret while it waits;
+// The blank is an underline (ink while focused) with a blinking ink caret while it waits (red read as an error);
 // once focused the native caret takes over in the same colour. Screen readers get ONE labelled
 // field: the sentence with the field's name in the blank's place.
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useRestartHold } from '@/lib/app-restart';
 import { useMotionAllowed } from '@/lib/motion-gate';
-import { useColors } from '@/lib/theme/tokens';
+import { tint, useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
 
@@ -77,7 +77,7 @@ export default function BlankSentence({
             ) : null}
             <View style={[styles.line, { flexDirection: dir.row }]}>
                 <View
-                    style={[styles.blank, { flexDirection: dir.row, borderBottomColor: focused ? colors.accentMark : colors.ink3 }]}
+                    style={[styles.blank, { flexDirection: dir.row, borderBottomColor: focused ? colors.ink : colors.ink3 }]}
                     testID={testID ? `${testID}-blank` : undefined}
                 >
                     {lead}
@@ -94,8 +94,9 @@ export default function BlankSentence({
                         editable={editable}
                         placeholder={hint}
                         placeholderTextColor={colors.ink3}
-                        selectionColor={colors.accentMark}
-                        cursorColor={colors.accentMark}
+                        // Android paints this as the highlight itself, so selected text stays readable under a tint.
+                        selectionColor={Platform.OS === 'android' ? tint(colors.ink, 0.3) : colors.ink}
+                        cursorColor={colors.ink}
                         accessibilityLabel={[before, fieldLabel, after].filter(Boolean).join(' ')}
                         onFocus={(e) => {
                             setFocused(true);
@@ -150,7 +151,7 @@ function Caret() {
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
             pointerEvents="none"
-            style={[styles.caret, { backgroundColor: colors.accentMark }, style]}
+            style={[styles.caret, { backgroundColor: colors.ink }, style]}
             testID="onboarding-caret"
         />
     );

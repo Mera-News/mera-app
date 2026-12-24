@@ -58,11 +58,13 @@ const oneHeadline = (article: ReturnType<typeof newsArticle>) => {
 };
 const fixtureArticle = () => newsArticle(articlesForCountry(null)[0], { origin: 'http://localhost', now: Date.now() });
 
-it('the world page is the World list, headed by the intro and the heading sentence', async () => {
+it('the world page is the World list, headed by the heading sentence alone', async () => {
     const onSettled = jest.fn();
     await open(null, onSettled);
     expect(screen.getByTestId('explore-list')).toBeTruthy();
-    expect(screen.getByText("Here's how your news will look.")).toBeTruthy();
+    expect(screen.queryByText("Here's how your news will look.")).toBeNull();
+    // One margin with the question pages.
+    expect(StyleSheet.flatten(screen.getByTestId('explore-list').props.contentContainerStyle)).toMatchObject({ paddingHorizontal: 20 });
     const heading = screen.getByText('A few headlines from around the world');
     expect(heading.props.accessibilityRole).toBe('header');
     expect(StyleSheet.flatten(heading.props.style)).toMatchObject({ fontSize: 26, lineHeight: 37, fontWeight: '700' });
@@ -80,7 +82,6 @@ it('the country page asks for that country and has the short heading', async () 
     );
     await open('NL');
     expect(screen.getByText('A few headlines')).toBeTruthy();
-    expect(screen.queryByText("Here's how your news will look.")).toBeNull();
     await waitFor(() => expect(asked.some((v) => v.countryCode === 'NLD')).toBe(true));
 });
 

@@ -4,7 +4,8 @@
 //             last key; Return at once) the matches take their place: a placeholder while Mera writes, then
 //             the reader's own words first and Mera's versions shortest first. The own row appears only once
 //             Mera's answer (or its failure) is in. When Mera has a row with the same words, that row takes
-//             the own row's place on top. One or two characters show nothing under the blank.
+//             the own row's place on top. A single match is nothing to pick: it is hidden while the
+//             keyboard is up and its tick follows it; a keyboard closed without the tick shows the row. One or two characters show nothing under the blank.
 //   PICKED    a tap fills the blank and follows the story at once, so its news shows inline; Continue
 //             appears only once that news is on screen (newsSettled). No topics line or chip: a story tracks
 //             one topic, its own words, which the blank already shows (owner).
@@ -14,7 +15,7 @@
 // The app's Follow a story sheet hosts this page too (`host="sheet"`): no page slot, never a later visit,
 // and once the pick is saved the blank gives way to "Following <story>" with the story's news (SheetFollowed);
 // the sheet's Cancel unfollows it and goes back to the rows the pick came from, with the words as they were.
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -73,6 +74,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const [typed, setTyped] = useState<string | null>(null);
   const [chosen, setChosen] = useState<Choice | null>(null);
   const [saving, setSaving] = useState(false);
+  const [focused, setFocused] = useState(false);
   // The sheet only: whether the pick made a new follow or found one already there.
   const [outcome, setOutcome] = useState<'followed' | 'already' | null>(null);
 
@@ -195,6 +197,14 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     })),
   ];
 
+  // One match is only the reader's own words: the keyboard's tick follows it, once Mera has answered.
+  const single = matching && !loading && rows.length === 1;
+  useEffect(() => {
+    if (now === null || now !== text || loading) return;
+    setNow(null);
+    if (single) rows[0].onPress();
+  });
+
   // The empty blank: today's hottest stories, minus what the reader already follows. The search too: a
   // story's name in the reader's language is not the same words twice.
   const followed = new Set(stored.flatMap((s) => [norm(s.label), norm(s.search ?? '')]));
@@ -223,11 +233,14 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
         value={value}
         onChangeText={(next) => {
           setTyped(next);
+          setNow(null);
           if (chosen && next !== chosen.label) setChosen(null);
           if (stage !== 'pick') setStage('pick');
         }}
         fieldLabel={t('onboarding.v2.follow.field')}
-        hint={inSheet ? t('onboarding.v2.follow.field') : undefined}
+        hint={t('onboarding.v2.follow.field')}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         returnKeyType="done"
         autoFocus={autoFocus}
         onSubmitEditing={() => {
@@ -239,9 +252,9 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
       {stage === 'pick' && !text ? (
         <PickList rows={hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" />
       ) : null}
-      {matching ? (
+      {matching && !(single && focused) ? (
         <PickList
-          line={t('onboarding.v2.follow.pickOne')}
+          line={rows.length > 1 ? t('onboarding.v2.follow.pickOne') : undefined}
           rows={rows}
           loading={loading}
           testID="onboarding-follow-pick"

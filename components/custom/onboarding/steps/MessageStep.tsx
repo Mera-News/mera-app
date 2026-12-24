@@ -38,7 +38,7 @@ export default function MessageStep({ line, button, onNext, onBack, testID, butt
     const insets = useSafeAreaInsets();
     const moves = useMotionAllowed();
     return (
-        <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }]} testID={testID}>
+        <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom + 24 }]} testID={testID}>
             <View style={[styles.top, { flexDirection: dir.row }]}>
                 {onBack ? (
                     <Pressable

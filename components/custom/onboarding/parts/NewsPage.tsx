@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
   },
   watching: { fontSize: 17, lineHeight: 24, textAlign: 'center' },
   flex: { flex: 1 },
-  header: { paddingTop: 16, paddingHorizontal: 24, gap: 6 },
+  header: { paddingTop: 16, paddingHorizontal: 20, gap: 6 },
   moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
   // The Heading size of the type scale.
   heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   // Inside the fact screen's list, which already ends clear of Continue.
   inList: { paddingBottom: 0 },
   more: { fontSize: 14, lineHeight: 20, textAlign: 'center', paddingTop: 20 },
-  list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
+  list: { paddingTop: 4, paddingHorizontal: 20, gap: 2 },
   // The sheet's body already has its sides.
   sidesEmbedded: { paddingHorizontal: 0 },
   centerEmbedded: { flex: 0, paddingVertical: 32, paddingBottom: 32 },
