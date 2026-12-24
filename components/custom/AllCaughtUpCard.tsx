@@ -66,7 +66,7 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
 
         return () => clearInterval(interval);
     }, [messages.length, animationsActive, motion, cycling]);
-    const bodyText = variant === 'end' ? messages[0] : cycling ? messages[currentIndex] : body;
+    const bodyText = cycling ? messages[currentIndex] : body;
 
     const isEnd = variant === 'end';
     const headline = isEnd ? t('feed.fold.endTitle') : (title ?? t('feed.allCaughtUp'));
@@ -106,12 +106,6 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
             {lead ? (
                 <Text size="sm" className="text-ink-2 text-center mb-2" testID="all-caught-up-lead">
                     {lead}
-                </Text>
-            ) : null}
-
-            {isEnd && bodyText ? (
-                <Text size="sm" className="text-ink-3 text-center mb-3" testID="all-caught-up-mindful">
-                    {bodyText}
                 </Text>
             ) : null}
 

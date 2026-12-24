@@ -49,11 +49,11 @@ jest.mock('@/components/custom/cards/use-article-actions', () => ({
 beforeAll(initI18nEn);
 
 describe('AllCaughtUpCard Feed variants', () => {
-  it('end: keeps Refresh without "ready to read more", with the still mindfulness line', async () => {
+  it('end: keeps Refresh without "ready to read more" and without a mindfulness line (owner)', async () => {
     const { getByTestId, getByText, queryByText } = await render(<AllCaughtUpCard variant="end" onRefresh={() => {}} />);
     expect(getByText("That's everything for now.")).toBeTruthy();
     expect(getByText('Mera keeps reading in the background. Check back later.')).toBeTruthy();
-    expect(getByTestId('all-caught-up-mindful')).toBeTruthy();
+    expect(queryByText('Time to put the phone away.')).toBeNull();
     expect(getByTestId('all-caught-up-refresh')).toBeTruthy();
     expect(queryByText('Are you ready to read more?')).toBeNull();
   });
