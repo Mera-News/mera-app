@@ -1,5 +1,6 @@
-// Back during onboarding (decision 17): it first closes what is open on the step (the keyboard, a
+// Back during onboarding (decision 17): it first closes what is open on the step (a
 // dropdown, the hour wheel, the pick-the-right-one view), and only then goes to the previous step.
+// The keyboard is not one of them: it closes with either, so it never costs a second tap (owner).
 // A step registers a closer while its overlay is open; the newest closer runs first.
 import { createContext, useContext, useEffect, useRef } from 'react';
 

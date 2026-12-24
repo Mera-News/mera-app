@@ -18,7 +18,6 @@ import { useContinue } from '../flow/continue';
 import { countryInSentence } from '../flow/country-name';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
-import { useKeyboardUp } from '../flow/use-keyboard-up';
 import { useOutlets } from '../flow/use-outlets';
 import BlankSentence from '../parts/BlankSentence';
 import Shimmer from '../parts/Shimmer';
@@ -34,8 +33,7 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
   // Back closes the search and shows the outlets again, the words kept; focus or typing reopens it.
   const [dismissed, setDismissed] = useState(false);
   const searchOpen = !!typed.trim() && !dismissed;
-  const keyboardUp = useKeyboardUp();
-  useCloseOnBack(keyboardUp || searchOpen, () => {
+  useCloseOnBack(searchOpen, () => {
     Keyboard.dismiss();
     setDismissed(true);
   });

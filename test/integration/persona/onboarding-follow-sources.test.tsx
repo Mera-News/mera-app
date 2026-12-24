@@ -3,7 +3,7 @@
 // topics, Back). Sources: the real search and row writers on the in-memory database, the server faked
 // at GraphQL.
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { Keyboard, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
@@ -403,6 +403,21 @@ describe('sources step', () => {
             fireEvent.changeText(screen.getByTestId('onboarding-sources-field-input'), 'spiegel ');
         });
         await screen.findByTestId('sources-hit-pub-1', undefined, { timeout: 4000 });
+    });
+
+    it('the keyboard alone gives Back nothing to close: the first tap leaves the step', async () => {
+        jest.spyOn(Keyboard, 'isVisible').mockReturnValue(true);
+        jest.spyOn(Keyboard, 'metrics').mockReturnValue({ screenX: 0, screenY: 538, width: 402, height: 336 });
+        await render(
+            <GestureHandlerRootView>
+                <OnboardingBackContext.Provider value={registry}>
+                    <SourcesStep userId="user-1" counts={COUNTS} news={NEWS} onDone={jest.fn()} />
+                </OnboardingBackContext.Provider>
+            </GestureHandlerRootView>,
+        );
+        expect(registry.closeTop()).toBe(false);
+        jest.mocked(Keyboard.isVisible).mockRestore();
+        jest.mocked(Keyboard.metrics).mockRestore();
     });
 
     it('a typed search shows masthead rows, and tapping one picks the publication (no chip)', async () => {
