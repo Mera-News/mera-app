@@ -1096,7 +1096,6 @@
     },
     "setup": {
       "sentence": "Ik lees nieuws uit {blank}",
-      "placeholder": "een publicatie of land",
       "field": "Een publicatie of land"
     },
     "addPagesA11y": "Pagina's aan Explore toevoegen",

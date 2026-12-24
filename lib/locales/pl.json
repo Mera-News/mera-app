@@ -1158,7 +1158,6 @@
     },
     "setup": {
       "sentence": "Czytam wiadomości z {blank}",
-      "placeholder": "publikacja lub kraj",
       "field": "Publikacja lub kraj"
     },
     "addPagesA11y": "Dodaj strony do sekcji Odkrywaj",

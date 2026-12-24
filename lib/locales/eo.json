@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Mi legas novaĵojn el {blank}",
-      "placeholder": "gazeto aŭ lando",
       "field": "Gazeto aŭ lando"
     },
     "addPagesA11y": "Aldoni paĝojn al Esplori",

@@ -1101,7 +1101,6 @@
     },
     "setup": {
       "sentence": "Eu leio notícias de {blank}",
-      "placeholder": "uma publicação ou país",
       "field": "Uma publicação ou país"
     },
     "addPagesA11y": "Adicionar páginas ao Explorar",

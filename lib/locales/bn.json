@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "আমি {blank} থেকে খবর পড়ি",
-      "placeholder": "একটি প্রকাশনা বা দেশ",
       "field": "একটি প্রকাশনা বা দেশ"
     },
     "addPagesA11y": "Explore-এ পাতা যোগ করুন",

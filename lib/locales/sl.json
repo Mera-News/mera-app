@@ -594,7 +594,6 @@
     },
     "setup": {
       "sentence": "Novice berem iz {blank}",
-      "placeholder": "medija ali države",
       "field": "Medij ali država"
     },
     "addPagesA11y": "Dodaj strani v Raziskovanje",

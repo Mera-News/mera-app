@@ -1101,7 +1101,6 @@
     },
     "setup": {
       "sentence": "Leo noticias de {blank}",
-      "placeholder": "una publicación o un país",
       "field": "Una publicación o un país"
     },
     "addPagesA11y": "Añadir páginas a Explorar",

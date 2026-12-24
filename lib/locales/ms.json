@@ -519,7 +519,6 @@
     },
     "setup": {
       "sentence": "Saya membaca berita daripada {blank}",
-      "placeholder": "penerbitan atau negara",
       "field": "Penerbitan atau negara"
     },
     "addPagesA11y": "Tambah halaman ke Explore",

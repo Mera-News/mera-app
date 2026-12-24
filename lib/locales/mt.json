@@ -619,7 +619,6 @@
     },
     "setup": {
       "sentence": "Naqra aħbarijiet minn {blank}",
-      "placeholder": "pubblikazzjoni jew pajjiż",
       "field": "Pubblikazzjoni jew pajjiż"
     },
     "addPagesA11y": "Żid paġni ma' Explore",

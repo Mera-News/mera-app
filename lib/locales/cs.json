@@ -594,7 +594,6 @@
     },
     "setup": {
       "sentence": "Zprávy čtu z {blank}",
-      "placeholder": "zdroje nebo země",
       "field": "Zdroj nebo země"
     },
     "addPagesA11y": "Přidat stránky do Průzkumu",

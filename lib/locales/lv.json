@@ -569,7 +569,6 @@
     },
     "setup": {
       "sentence": "Es lasu ziņas no {blank}",
-      "placeholder": "publikācijas vai valsts",
       "field": "Publikācija vai valsts"
     },
     "addPagesA11y": "Pievienot lapas sadaļai Izpēte",

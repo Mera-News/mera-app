@@ -1077,7 +1077,6 @@
     },
     "setup": {
       "sentence": "私は{blank}のニュースを読みます",
-      "placeholder": "媒体または国",
       "field": "媒体または国"
     },
     "addPagesA11y": "探索にページを追加",

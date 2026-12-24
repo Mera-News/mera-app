@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Ma loen uudiseid kohast {blank}",
-      "placeholder": "väljaanne või riik",
       "field": "Väljaanne või riik"
     },
     "addPagesA11y": "Lisa lehti jaotisse Avasta",

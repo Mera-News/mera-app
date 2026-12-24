@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Nagbabasa ako ng balita mula sa {blank}",
-      "placeholder": "isang publikasyon o bansa",
       "field": "Isang publikasyon o bansa"
     },
     "addPagesA11y": "Magdagdag ng pahina sa Explore",

@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Ninasoma habari kutoka {blank}",
-      "placeholder": "chapisho au nchi",
       "field": "Chapisho au nchi"
     },
     "addPagesA11y": "Ongeza kurasa kwenye Gundua",

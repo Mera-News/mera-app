@@ -1077,7 +1077,6 @@
     },
     "setup": {
       "sentence": "我閱讀的新聞來自{blank}",
-      "placeholder": "一家媒體或一個國家",
       "field": "一家媒體或一個國家"
     },
     "addPagesA11y": "將頁面加入探索",

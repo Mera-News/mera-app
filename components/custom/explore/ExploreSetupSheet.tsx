@@ -97,7 +97,6 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, foll
                     value={typed}
                     onChangeText={setTyped}
                     fieldLabel={t('explore.setup.field')}
-                    hint={t('explore.setup.placeholder')}
                     autoCapitalize="none"
                     returnKeyType="done"
                     testID="explore-setup-field"

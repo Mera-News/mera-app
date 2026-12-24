@@ -619,7 +619,6 @@
     },
     "setup": {
       "sentence": "Léim nuacht ó {blank}",
-      "placeholder": "foilsitheoir nó tír",
       "field": "Foilsitheoir nó tír"
     },
     "addPagesA11y": "Cuir leathanaigh le Explore",

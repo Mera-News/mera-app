@@ -548,7 +548,6 @@
     },
     "setup": {
       "sentence": "I read news from {blank}",
-      "placeholder": "a publication or country",
       "field": "A publication or country"
     },
     "addPagesA11y": "Add pages to Explore",

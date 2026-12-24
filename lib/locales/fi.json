@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Luen uutisia kohteesta {blank}",
-      "placeholder": "julkaisu tai maa",
       "field": "Julkaisu tai maa"
     },
     "addPagesA11y": "Lisää sivuja Tutustu-osioon",

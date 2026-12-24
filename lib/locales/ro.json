@@ -569,7 +569,6 @@
     },
     "setup": {
       "sentence": "Citesc știri din {blank}",
-      "placeholder": "o publicație sau o țară",
       "field": "O publicație sau o țară"
     },
     "addPagesA11y": "Adaugă pagini în Explorare",

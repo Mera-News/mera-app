@@ -1081,7 +1081,6 @@
     },
     "setup": {
       "sentence": "Tôi đọc tin từ {blank}",
-      "placeholder": "một báo hoặc một quốc gia",
       "field": "Một báo hoặc một quốc gia"
     },
     "addPagesA11y": "Thêm trang vào Khám phá",

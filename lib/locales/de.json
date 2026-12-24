@@ -1096,7 +1096,6 @@
     },
     "setup": {
       "sentence": "Ich lese Nachrichten aus {blank}",
-      "placeholder": "einer Publikation oder einem Land",
       "field": "Eine Publikation oder ein Land"
     },
     "addPagesA11y": "Seiten zu Explore hinzufügen",

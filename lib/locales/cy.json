@@ -644,7 +644,6 @@
     },
     "setup": {
       "sentence": "Dw i'n darllen newyddion o {blank}",
-      "placeholder": "cyhoeddiad neu wlad",
       "field": "Cyhoeddiad neu wlad"
     },
     "addPagesA11y": "Ychwanegu tudalennau at Archwilio",

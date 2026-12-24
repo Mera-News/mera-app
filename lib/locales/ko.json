@@ -1077,7 +1077,6 @@
     },
     "setup": {
       "sentence": "저는 {blank}에서 뉴스를 읽어요",
-      "placeholder": "언론사나 국가",
       "field": "언론사 또는 국가"
     },
     "addPagesA11y": "탐색에 페이지 추가",

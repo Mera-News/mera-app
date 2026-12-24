@@ -594,7 +594,6 @@
     },
     "setup": {
       "sentence": "Čítam správy z {blank}",
-      "placeholder": "publikácia alebo krajina",
       "field": "Publikácia alebo krajina"
     },
     "addPagesA11y": "Pridať stránky do Explore",

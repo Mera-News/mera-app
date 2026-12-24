@@ -569,7 +569,6 @@
     },
     "setup": {
       "sentence": "Llegeixo notícies de {blank}",
-      "placeholder": "una publicació o un país",
       "field": "Una publicació o un país"
     },
     "addPagesA11y": "Afegeix pàgines a Explora",

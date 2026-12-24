@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Ég les fréttir frá {blank}",
-      "placeholder": "útgefanda eða landi",
       "field": "Útgefandi eða land"
     },
     "addPagesA11y": "Bæta síðum í Kanna",

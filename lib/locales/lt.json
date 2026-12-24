@@ -594,7 +594,6 @@
     },
     "setup": {
       "sentence": "Naujienas skaitau iš {blank}",
-      "placeholder": "leidinio ar šalies",
       "field": "Leidinys ar šalis"
     },
     "addPagesA11y": "Pridėti puslapių į Naršyti",

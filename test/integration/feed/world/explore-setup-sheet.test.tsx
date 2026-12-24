@@ -40,6 +40,10 @@ it('a suggested publication + commits the draft so far and closes, like Done', a
         <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD', 'DEU']} followed={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
     );
     expect(screen.getByTestId('explore-setup-sheet')).toBeTruthy();
+    // No big hint; the field still has its spoken name.
+    const blank = screen.getByTestId('explore-setup-field-input');
+    expect(blank.props.placeholder).toBeUndefined();
+    expect(blank.props.accessibilityLabel).toContain('A publication or country');
     expect(screen.queryByTestId('explore-setup-page-world-remove')).toBeNull();
     await fireEvent.press(screen.getByTestId('explore-setup-page-pub:p1-remove'));
     expect(screen.queryByTestId('explore-setup-page-pub:p1')).toBeNull();

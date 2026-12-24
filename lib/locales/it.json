@@ -1101,7 +1101,6 @@
     },
     "setup": {
       "sentence": "Leggo notizie da {blank}",
-      "placeholder": "una testata o un paese",
       "field": "Una testata o un paese"
     },
     "addPagesA11y": "Aggiungi pagine a Esplora",

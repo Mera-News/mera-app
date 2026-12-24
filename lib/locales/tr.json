@@ -1096,7 +1096,6 @@
     },
     "setup": {
       "sentence": "Haberleri {blank} okuyorum",
-      "placeholder": "bir yayın veya ülke",
       "field": "Bir yayın veya ülke"
     },
     "addPagesA11y": "Keşfet'e sayfa ekle",

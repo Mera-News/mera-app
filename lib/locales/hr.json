@@ -569,7 +569,6 @@
     },
     "setup": {
       "sentence": "Vijesti čitam iz {blank}",
-      "placeholder": "izdavač ili država",
       "field": "Izdavač ili država"
     },
     "addPagesA11y": "Dodaj stranice u Istraži",

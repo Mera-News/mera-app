@@ -569,7 +569,6 @@
     },
     "setup": {
       "sentence": "Leo noticias de {blank}",
-      "placeholder": "unha publicación ou país",
       "field": "Unha publicación ou país"
     },
     "addPagesA11y": "Engadir páxinas a Explorar",

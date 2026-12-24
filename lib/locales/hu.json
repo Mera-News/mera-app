@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Híreket olvasok innen: {blank}",
-      "placeholder": "egy kiadvány vagy ország",
       "field": "Egy kiadvány vagy ország"
     },
     "addPagesA11y": "Oldalak hozzáadása a Felfedezéshez",

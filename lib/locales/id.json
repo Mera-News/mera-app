@@ -1077,7 +1077,6 @@
     },
     "setup": {
       "sentence": "Saya membaca berita dari {blank}",
-      "placeholder": "publikasi atau negara",
       "field": "Publikasi atau negara"
     },
     "addPagesA11y": "Tambahkan halaman ke Jelajah",

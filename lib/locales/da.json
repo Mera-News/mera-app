@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Jeg læser nyheder fra {blank}",
-      "placeholder": "en avis eller et land",
       "field": "En avis eller et land"
     },
     "addPagesA11y": "Tilføj sider til Udforsk",

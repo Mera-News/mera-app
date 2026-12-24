@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Ek lees nuus uit {blank}",
-      "placeholder": "'n publikasie of land",
       "field": "'n Publikasie of land"
     },
     "addPagesA11y": "Voeg bladsye by Verken",

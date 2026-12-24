@@ -1105,7 +1105,6 @@
     },
     "setup": {
       "sentence": "Je lis les actualités de {blank}",
-      "placeholder": "une publication ou un pays",
       "field": "Une publication ou un pays"
     },
     "addPagesA11y": "Ajouter des pages à Explorer",

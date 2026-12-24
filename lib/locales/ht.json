@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Mwen li nouvèl nan {blank}",
-      "placeholder": "yon piblikasyon oswa yon peyi",
       "field": "Yon piblikasyon oswa yon peyi"
     },
     "addPagesA11y": "Ajoute paj nan Explore",

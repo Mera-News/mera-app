@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Jeg leser nyheter fra {blank}",
-      "placeholder": "en publikasjon eller et land",
       "field": "En publikasjon eller et land"
     },
     "addPagesA11y": "Legg til sider i Utforsk",

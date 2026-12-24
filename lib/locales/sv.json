@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Jag läser nyheter från {blank}",
-      "placeholder": "en publikation eller ett land",
       "field": "En publikation eller ett land"
     },
     "addPagesA11y": "Lägg till sidor i Utforska",

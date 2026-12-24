@@ -544,7 +544,6 @@
     },
     "setup": {
       "sentence": "Unë lexoj lajme nga {blank}",
-      "placeholder": "një botim ose vend",
       "field": "Një botim ose vend"
     },
     "addPagesA11y": "Shto faqe te Eksploro",
