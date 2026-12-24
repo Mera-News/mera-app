@@ -6,6 +6,7 @@ import { getSetting, setSetting } from '@/lib/database/services/setting-service'
 import { hasTestAccountToken, signInWithDevice } from '@/lib/device-auth';
 import logger from '@/lib/logger';
 import { holdAccountSwitch } from '@/lib/security/identity-gate';
+import { ACCOUNT_DELETION_ASKED_KEY, finishAccountDeletion } from '@/lib/security/local-wipe';
 import { usePinStore } from '@/lib/stores/pin-store';
 
 /** Survives a kill, so a phone that can never resume spends one attestation per window, not per launch. */
@@ -52,9 +53,10 @@ export function resumeDeadSession(): Promise<boolean> {
 async function attemptResume(): Promise<boolean> {
     // A test account's route takes no resume flag and mints by handle.
     if (AppState.currentState === 'background' || usePinStore.getState().locked || hasTestAccountToken()) return false;
-    const [cachedUserId, lastAttempt] = await Promise.all([
+    const [cachedUserId, lastAttempt, deletionAsked] = await Promise.all([
         getSetting('cached_user_id'),
         getSetting(SESSION_RESUME_AT_KEY),
+        getSetting(ACCOUNT_DELETION_ASKED_KEY),
     ]);
     if (!cachedUserId) return false;
     if (Date.now() - Number(lastAttempt) < SESSION_RESUME_COOLDOWN_MS) return false;
@@ -65,6 +67,13 @@ async function attemptResume(): Promise<boolean> {
     await setSetting(SESSION_RESUME_AT_KEY, String(Date.now()));
 
     const result = await signInWithDevice({ resumeOnly: true });
+
+    // The server unbinds the phone when it takes a deletion, so this is the answer the app never heard.
+    // True: the reader is on the signed-out login, and the caller must not open the gate.
+    if (deletionAsked && result.status === 'failed' && result.reason === 'not-bound') {
+        await finishAccountDeletion();
+        return true;
+    }
 
     // The key opened another account, or a server older than the flag minted one
     // and bound this key to it. Held at once, before the identity gates can read

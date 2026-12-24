@@ -5,7 +5,7 @@ import { isOnboardingDone, onboardingNeverOpened } from "@/components/custom/onb
 import { awaitReturning } from "@/components/custom/onboarding/returning-plan";
 import { recheckSession } from "@/lib/auth-failure-breaker";
 import { readSupportIdFromUser } from "@/lib/support-id";
-import { getSetting, setSetting } from "@/lib/database/services/setting-service";
+import { deleteSetting, getSetting, setSetting } from "@/lib/database/services/setting-service";
 import { assertPersonaOwner } from "@/lib/database/services/user-persona-service";
 import {
     clearPendingAuthUserId,
@@ -15,7 +15,7 @@ import {
     readPendingAuthUserId,
     resolveIdentity,
 } from "@/lib/security/identity-gate";
-import { wipeAllLocalUserData } from "@/lib/security/local-wipe";
+import { ACCOUNT_DELETION_ASKED_KEY, wipeAllLocalUserData } from "@/lib/security/local-wipe";
 import { resumeDeadSession } from "@/lib/session-resume";
 import { useUserStore } from "@/lib/stores/user-store";
 import { probeServerReachable, useNetworkStore } from "@/lib/stores/network-store";
@@ -52,8 +52,12 @@ import { useCallback, useEffect, useState } from "react";
  */
 function checkAccountAfterRoute(): void {
     void recheckSession()
-        .then((outcome) => (outcome === 'dead' ? resumeDeadSession() : false))
-        .catch(() => false);
+        .then(async (outcome) => {
+            if (outcome === 'dead') await resumeDeadSession();
+            // Alive: a deletion the reader asked for never reached the server, so its record must not outlive it.
+            else if (outcome === 'alive') await deleteSetting(ACCOUNT_DELETION_ASKED_KEY);
+        })
+        .catch(() => undefined);
 }
 
 /**

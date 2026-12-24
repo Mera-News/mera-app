@@ -956,6 +956,78 @@ describe('delete account (useDeleteAccount)', () => {
         expect(replaced()).toEqual([]);
     });
 
+    // /login reads this row on mount: with an id it shows "There's a problem with your account".
+    it('opens the login only once the old account id is gone', async () => {
+        await seedSignedInDevice();
+        let idAtLogin: Promise<string | null> | undefined;
+        jest.mocked(router.replace).mockImplementationOnce(() => {
+            idAtLogin = settings.getSetting('cached_user_id');
+        });
+
+        await deleteAccount(await mount());
+
+        expect(await idAtLogin).toBeNull();
+    });
+
+    it('an offline deletion keeps the account', async () => {
+        server.use(http.post('*/api/auth/request-account-deletion', () => HttpResponse.error()));
+        await seedSignedInDevice();
+
+        await deleteAccount(await mount());
+
+        expect(secureStoreDump()[key('cookie')]).toBeDefined();
+        expect(await factService.hasAnyFacts()).toBe(true);
+        expect(await settings.getSetting('cached_user_id')).toBe(ME);
+        expect(replaced()).toEqual([]);
+    });
+
+    it('while the server is slow a second tap asks nothing, and the request is on record', async () => {
+        let answer: () => void = () => undefined;
+        const held = new Promise<void>((resolve) => {
+            answer = resolve;
+        });
+        let requests = 0;
+        server.use(
+            http.post('*/api/auth/request-account-deletion', async () => {
+                requests += 1;
+                await held;
+                return HttpResponse.json({ ok: true });
+            }),
+        );
+        await seedSignedInDevice();
+        const { result } = await mount();
+        const first = runConfirming(() => result.current(), 2);
+        await waitFor(() => expect(requests).toBe(1));
+
+        const second = result.current();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        const asked = useDialogQueue.getState().queue.length;
+        if (asked) await act(() => settleDialog(useDialogQueue.getState().queue[0].id, false));
+        await second;
+        const onRecord = await settings.getSetting('account_deletion_asked');
+        answer();
+        await first;
+
+        expect(asked).toBe(0);
+        expect(onRecord).toBe('1');
+        expect(requests).toBe(1);
+        expect(replaced()).toEqual([[LOGIN_SIGNED_OUT]]);
+        expect(await leftoverSettings()).toEqual([]);
+    });
+
+    it('a refused request leaves no record', async () => {
+        server.use(
+            http.post('*/api/auth/request-account-deletion', () =>
+                HttpResponse.json({ code: 'SERVER_ERROR', message: 'boom' }, { status: 500 }),
+            ),
+        );
+        await seedSignedInDevice();
+
+        await deleteAccount(await mount());
+
+        expect(await settings.getSetting('account_deletion_asked')).toBeNull();
+    });
+
     test('B1 deleting the account removes every local secret', async () => {
         await deleteWithEverythingSeeded();
 

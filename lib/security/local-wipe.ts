@@ -314,8 +314,9 @@ export async function wipeAllLocalUserData(
  * The wipe itself is allowed to throw, and the caller decides what that means.
  *
  * Callers are explicit actions only: the logout button (useAppPreferences), the
- * identity-switch failure screen, the onboarding server-error eject and the
- * account-problem gate's Reset this phone (useAccountProblem). A dead
+ * identity-switch failure screen, the onboarding server-error eject, the
+ * account-problem gate's Reset this phone (useAccountProblem) and a deletion
+ * the server took (finishAccountDeletion below). A dead
  * server session must never come here; it keeps its local identity, which is
  * the point of the offline-first gate in launch-route.ts.
  */
@@ -363,6 +364,26 @@ export async function signOutAndWipe(): Promise<void> {
   // underneath them.
   await yieldToEventLoop();
   await wipeAllLocalUserData();
+}
+
+/** Set while a deletion request is unanswered; see `attemptResume` (session-resume.ts). */
+export const ACCOUNT_DELETION_ASKED_KEY = 'account_deletion_asked';
+
+/**
+ * The local half of a deletion the server took. Unlike a logout it severs the
+ * device binding too (S10): the account must not come back. Never throws; a wipe
+ * that fails is finished at the next launch by `purgeOrphanedLocalData`.
+ */
+export async function finishAccountDeletion(): Promise<void> {
+  try {
+    const { clearDeviceAuthCredentials } = require('@/lib/device-auth');
+    await clearDeviceAuthCredentials();
+    await signOutAndWipe();
+  } catch (err) {
+    logger.captureException(err, {
+      tags: { service: 'local-wipe', method: 'finishAccountDeletion' },
+    });
+  }
 }
 
 /**

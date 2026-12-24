@@ -11,7 +11,7 @@ import * as Crypto from 'expo-crypto';
 import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 
-import { finishAccountDeletion } from '@/components/custom/config-mera/use-delete-account';
+import { finishAccountDeletion } from '@/lib/security/local-wipe';
 import {
     TEST_ACCOUNT_HANDLE_PATTERN,
     TEST_ACCOUNT_HANDLE_STORE_KEY,
