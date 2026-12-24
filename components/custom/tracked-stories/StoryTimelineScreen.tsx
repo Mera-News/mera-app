@@ -208,6 +208,10 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         </Box>
     );
 
+    // The title sits in a button: the button speaks what the title shows, and its failure.
+    const [shown, setShown] = useState<{ text: string; failed: boolean } | null>(null);
+    const titleLabel = [shown?.text || headline, shown?.failed ? t('feed.translationFailed') : null].filter(Boolean).join(', ');
+
     const title = headline ? (
         <TranslatableDynamic
             text={headline}
@@ -216,6 +220,8 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
             size="xl"
             numberOfLines={2}
             className="text-ink shrink"
+            failedGlyph={entries.length > 0 ? 'spokenByHost' : 'button'}
+            onDisplayChange={(d) => setShown({ text: d.displayedText, failed: d.translationFailed })}
         />
     ) : null;
 
@@ -238,7 +244,8 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                             <Pressable
                                 testID="story-wide-net-info"
                                 onPress={() => setNoteOpen((o) => !o)}
-                                accessibilityRole="button"
+                                accessibilityRole="header"
+                                accessibilityLabel={titleLabel}
                                 accessibilityState={{ expanded: noteOpen }}
                                 accessibilityHint={t('trackedStories.wideNetTitle')}
                                 style={TITLE_BUTTON}

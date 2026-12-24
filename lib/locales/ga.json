@@ -838,7 +838,7 @@
         "field": "Fíric fúmsa",
         "saveFailed": "Níorbh fhéidir an fhíric seo a shábháil. Bain triail eile as.",
         "sentenceMore": "Cuirimis ceann eile leis. Fúmsa: {blank}",
-        "secured": "Slánaithe le {{protocol}}",
+        "secured": "Daingnithe le {{protocol}}",
         "securedBody": "Fanann do phróifíl ar do ghuthán"
       },
       "sources": {

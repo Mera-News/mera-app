@@ -361,7 +361,7 @@
         "saveFailed": "无法保存这条事实。请再试一次。",
         "sentenceMore": "再添一条吧。关于我：{blank}",
         "secured": "已通过{{protocol}}加密保护",
-        "securedBody": "你的个人资料只保存在你的手机上"
+        "securedBody": "你的个人资料保存在你的手机上"
       },
       "sources": {
         "sentence": "我信任的媒体{blank}",

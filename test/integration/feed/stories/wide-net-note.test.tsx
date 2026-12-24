@@ -2,11 +2,12 @@
 // the reason and how to remove an article, tapping again closes it. The real screen over the
 // in-memory DB, with the same mocks as story-timeline-screen.test.tsx. Real en copy, so the remove
 // line names the same menu action the article's ••• sheet shows.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
 import StoryTimelineScreen from '@/components/custom/tracked-stories/StoryTimelineScreen';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
 import i18n from '@/lib/i18n';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { initI18nEn } from '@/test/helpers';
 
 const mockLinkPush = jest.fn();
@@ -58,6 +59,16 @@ jest.mock('react-native-safe-area-context', () => ({
   initialWindowMetrics: { insets: { top: 47, bottom: 34, left: 0, right: 0 }, frame: { x: 0, y: 0, width: 390, height: 844 } },
 }));
 
+let mockBlocked: { permanent: boolean } | null = null;
+jest.mock('@/lib/translation-service', () => ({
+  ...jest.requireActual('@/lib/translation-service'),
+  useTranslationBlocked: () => mockBlocked,
+}));
+afterEach(() => {
+  mockBlocked = null;
+  useAppLanguageStore.setState({ appLanguage: 'en' });
+});
+
 beforeAll(initI18nEn, 60_000);
 
 beforeAll(initI18nEn, 60_000);
@@ -78,6 +89,9 @@ it('the header opens the note and closes it again, with nothing shown until then
   const info = await screen.findByTestId('story-wide-net-info');
   expect(info.props.accessibilityState).toMatchObject({ expanded: false });
   expect(info.props.accessibilityHint).toBe(i18n.t('trackedStories.wideNetTitle'));
+  // The button speaks the title on screen, as a heading.
+  expect(info.props.accessibilityRole).toBe('header');
+  expect(info.props.accessibilityLabel).toBe('harbour bridge repairs');
   expect(body()).toBeNull();
 
   await fireEvent.press(info);
@@ -89,6 +103,25 @@ it('the header opens the note and closes it again, with nothing shown until then
 
   await fireEvent.press(screen.getByTestId('story-wide-net-info'));
   await waitFor(() => expect(body()).toBeNull());
+});
+
+it('a failed translation is spoken in the title’s label, with no button inside the button', async () => {
+  mockBlocked = { permanent: false };
+  useAppLanguageStore.setState({ appLanguage: 'pt' });
+  const story = await trackStory({
+    stableClusterId: null,
+    articleId: 'a1',
+    title: 'Harbour bridge',
+    originSurface: 'feed',
+    topicText: 'harbour bridge repairs',
+    initialSnapshot: { articleId: 'a1', title: 'Headline a1', pubDateMs: Date.now() - 3_600_000, languageCode: 'en' },
+  });
+  await open(story.id);
+  const info = await screen.findByTestId('story-wide-net-info');
+  await waitFor(() =>
+    expect(screen.getByTestId('story-wide-net-info').props.accessibilityLabel).toBe(`harbour bridge repairs, ${i18n.t('feed.translationFailed')}`),
+  );
+  expect(within(info).queryByRole('button', { name: i18n.t('feed.translationFailed') })).toBeNull();
 });
 
 it('a story with no articles has no i', async () => {
