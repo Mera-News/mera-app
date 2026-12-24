@@ -321,6 +321,19 @@ describe('notification settings', () => {
             expect(toastTitles()).toEqual(['Notifications Enabled']);
         });
 
+        it('onboarding turns them on without the message: iOS has only just asked', async () => {
+            const sent = recordMutation('UpdateNotificationsEnabled', 'updateNotificationsEnabled');
+            const { result } = await mount({ isOnboarding: true });
+
+            await act(async () => {
+                await result.current.handleEnableNotifications();
+            });
+
+            expect(sent).toEqual([{ userId: FIXTURE_ACCOUNT.userId, enabled: true }]);
+            expect(result.current.notificationsEnabled).toBe(true);
+            expect(toastTitles()).toEqual([]);
+        });
+
         it('asks the phone when it is not granted yet, and goes ahead when the person agrees', async () => {
             const sent = recordMutation('UpdateNotificationsEnabled', 'updateNotificationsEnabled');
             permissions.mockResolvedValue({ status: 'undetermined' });

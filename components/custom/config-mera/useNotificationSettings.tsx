@@ -135,6 +135,8 @@ export function useNotificationSettings({ isOnboarding, toast }: UseNotification
             setOsRefused(false);
             setNotificationsEnabled(true);
 
+            // In onboarding iOS has just asked: the message would only repeat the answer.
+            if (isOnboarding && !fromSettingsReturn) return;
             toast.show({
                 render: () => (
                     <MeraToast
