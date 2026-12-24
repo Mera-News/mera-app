@@ -38,7 +38,7 @@ import {
   layoutFeed,
   type FeedLayout,
   type FeedPin,
-  isAwaitingNote,
+  isLowStory,
   arrivedAtOf,
   deriveLastLeftAt,
   isNewCard,
@@ -378,10 +378,12 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // on every re-sort). The pin extends over the rendered above-fold picks
   // only, so a not-read or folded card can never be pinned above a pick.
   const layoutRef = useRef<FeedLayout | null>(null);
-  // Whether that layout was built from a SEEDED partition snapshot. On a cold
-  // launch the ingest effect runs in the same flush as the seed, against a
-  // layout built from the empty snapshot (every row unseen): pinning from it
-  // froze last session's seen rows on top for the whole first session.
+  // Whether that layout was built from a SEEDED partition snapshot, after the
+  // session's own first ingest. On a cold launch the ingest effect runs in the
+  // same flush as the seed, against a layout built from the empty snapshot
+  // (every row unseen): pinning from it froze last session's seen rows on top
+  // for the whole first session. And a refresh pinned the old list before the
+  // stories already on the phone could join it, so they landed under the pin.
   const layoutSeededRef = useRef(false);
   /** `extendPin` against the last layout. */
   const extendPinFromLayout = useCallback(
@@ -431,29 +433,44 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // A card below the screen cannot become seen, so the store is read, not
   // subscribed (a seen-mark flush must not re-render the whole screen).
   const [newBelow, setNewBelow] = useState(false);
+  // High and Medium stories this session brought that render below a Low one
+  // and below the screen: rows on screen never move, so the pill offers them.
+  const [belowLow, setBelowLow] = useState(0);
   const onScreenIdsRef = useRef<ReadonlySet<string>>(new Set());
   const recomputeNewBelowRef = useRef(() => {});
   recomputeNewBelowRef.current = () => {
     const since = newSinceRef.current;
-    let found = false;
-    if (since !== null) {
-      const rows = listDataRef.current;
-      const ids = renderedIdsRef.current;
-      let deepest = -1;
-      for (const id of onScreenIdsRef.current) deepest = Math.max(deepest, ids.indexOf(id));
-      const { cardStates } = useFeedOrderStore.getState();
-      const opened = useOpenedStoriesStore.getState().articleIds;
-      for (let i = deepest + 1; i < rows.length && !found; i += 1) {
-        const item = rows[i];
-        // `item.suggestion`, not the session-frozen display row: resolving a
-        // row that has not rendered yet would freeze its representative early.
-        const shown = item.suggestion;
-        const seen = !!cardStates[item.id] || (!!item.suggestion.articleId && opened.has(item.suggestion.articleId));
-        found = isNewCard(arrivedAtOf(shown), seen, since);
-      }
-    }
+    const rows = listDataRef.current;
+    const ids = renderedIdsRef.current;
+    let deepest = -1;
+    for (const id of onScreenIdsRef.current) deepest = Math.max(deepest, ids.indexOf(id));
+    const { cardStates } = useFeedOrderStore.getState();
+    const opened = useOpenedStoriesStore.getState().articleIds;
+    const isSeen = (it: FeedListItem) =>
+      !!cardStates[it.id] || (!!it.suggestion.articleId && opened.has(it.suggestion.articleId));
+    // `item.suggestion`, not the session-frozen display row: resolving a
+    // row that has not rendered yet would freeze its representative early.
+    const found =
+      since !== null && rows.slice(deepest + 1).some((it) => isNewCard(arrivedAtOf(it.suggestion), isSeen(it), since));
     setNewBelow((prev) => (prev === found ? prev : found));
+
+    const firstLow = rows.findIndex((it) => !isNotRead(it.suggestion) && isLowStory(it.suggestion));
+    setBelowLow(
+      firstLow < 0
+        ? 0
+        : rows
+            .slice(Math.max(deepest, firstLow) + 1)
+            .filter(
+              (it) =>
+                !isNotRead(it.suggestion) &&
+                !isLowStory(it.suggestion) &&
+                !sessionStartTopIdsRef.current.has(it.id) &&
+                !isSeen(it),
+            ).length,
+    );
   };
+  // A story read a moment after it left the screen leaves the count too.
+  useEffect(() => useFeedOrderStore.subscribe(() => recomputeNewBelowRef.current()), []);
   // The minimap's frame: the index range on screen, as shared values.
   const minimapFirst = useSharedValue(0);
   const minimapLast = useSharedValue(0);
@@ -697,6 +714,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // The stored rows a session opened with, latched at its first ingest: the
   // screenful rule (holdFirstRunRef) weighs these, never its live arrivals.
   const sessionStartIdsRef = useRef<ReadonlySet<string>>(new Set());
+  // Those among them the reader already had as High or Medium: never news to the pill.
+  const sessionStartTopIdsRef = useRef<ReadonlySet<string>>(new Set());
   useEffect(() => {
     if (!isFocused || !orderHydrated || !openedHydrated) return;
     setPin((prev) =>
@@ -710,7 +729,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     if (candidates.length > 0) setIngestedCandidates(true);
     if (ingestedEpochRef.current !== sessionEpoch) {
       ingestedEpochRef.current = sessionEpoch;
-      sessionStartIdsRef.current = new Set(useFeedOrderStore.getState().order);
+      const { order: opened, itemsById: items } = useFeedOrderStore.getState();
+      sessionStartIdsRef.current = new Set(opened);
+      sessionStartTopIdsRef.current = new Set(opened.filter((id) => items[id] && !isLowStory(items[id].suggestion)));
       setIngestedEpoch(sessionEpoch);
     }
   }, [candidates, isFocused, orderHydrated, openedHydrated, deepestSeenIdRef, extendPinFromLayout, sessionEpoch]);
@@ -724,7 +745,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // the DYNAMIC region by tier, then priority x freshness, then the Show
   // filter. Every rendered row is a story.
   //
-  // A card still waiting for its note sinks below the unseen cards with one,
+  // A Low card, and one still waiting for its note, sink below the others,
   // judged on the article the card SHOWS (its session-frozen
   // representative), not the store's: the store fronts a story with a member
   // that has a note, while the card keeps its first article. `liveById` is a
@@ -741,7 +762,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
         cardStates: partitionSnapshot.cardStates,
         openedArticleIds: partitionSnapshot.openedArticleIds,
         nowMs: partitionSnapshot.at,
-        awaitingNote: (it) => isAwaitingNote(displayedSuggestionOf(it, liveById, rowSessionRef.current)),
+        shown: (it) => displayedSuggestionOf(it, liveById, rowSessionRef.current),
         ctx: userGeoLanguageCtx,
         pin,
         tail,
@@ -752,7 +773,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, tail, show],
   );
   layoutRef.current = layout;
-  layoutSeededRef.current = partitionSnapshot.seeded;
+  layoutSeededRef.current = partitionSnapshot.seeded && ingestedEpoch === sessionEpoch;
   const { picks: picksCount } = layout;
   // No card before the partition snapshot is seeded: unseeded, every row reads unseen,
   // so the cards the reader opened would show and then fold away a moment later.
@@ -907,7 +928,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     setPin((prev) =>
       extendPinFromLayout(prev, deepestSeenIdRef.current, arrivalFloor(renderedIdsRef.current, onScreenIdsRef.current)),
     );
-  }, [layout.above, pinnedIds.length, deepestSeenIdRef, extendPinFromLayout]);
+  }, [layout.above, pinnedIds.length, deepestSeenIdRef, extendPinFromLayout, ingestedEpoch]);
 
   // DEV-only: the FIRST commit at which this screen actually has cards. A
   // useEFFECT, not the memo body above — the memo runs during render, BEFORE
@@ -1238,8 +1259,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       useOpenedStoriesStore.getState().articleIds,
     );
   }, [allCandidates, folded, tail, order, itemsById]);
-  /** Picks the closed pin holds until the next session. */
-  const held = layout.heldCount + withheldScored;
+  /** What the pill offers: picks held or withheld until the next session, and those that landed below a Low. */
+  const held = layout.heldCount + withheldScored + belowLow;
 
   // With automatic insert off (Settings > Feed algorithm), hold new picks for the whole
   // session once the first run has finished: the Feed does not insert them while the

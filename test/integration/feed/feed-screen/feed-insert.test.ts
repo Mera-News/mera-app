@@ -176,7 +176,8 @@ describe('automatic insert (the default)', () => {
     await pickArrives('hot');
 
     expect(feed.ids()).toEqual(['h1', 'h2', 'l1', 'l2', 'hot']);
-    expect(held(feed)).toBe(0);
+    // It landed below Low stories, so the pill offers it.
+    expect(held(feed)).toBe(1);
   });
 
   it('a note landing moves nothing above the reader', async () => {
@@ -196,6 +197,121 @@ describe('automatic insert (the default)', () => {
     await act(async () => {});
 
     expect(feed.ids().slice(0, 6)).toEqual(before.slice(0, 6));
+  });
+});
+
+describe('a High or Medium that lands below a Low story', () => {
+  const lows = Array.from({ length: 8 }, (_, i) => [`l${i}`, LOW] as const);
+  const mediums = Array.from({ length: 10 }, (_, i) => [`m${i}`, MEDIUM] as const);
+
+  /** The morning open: yesterday's High and Medium are read, only Low stories are unread. */
+  async function morning(extra?: () => Promise<void>) {
+    await signInFixtureAccount();
+    const feed = await mountWith([['oldH', HIGH], ['oldM', MEDIUM], ...lows], extra);
+    await act(() => useFeedOrderStore.getState().markSkipped(['oldH', 'oldM']));
+    await act(() => feed.result.current.onRefresh());
+    await waitFor(() => expect(feed.ids().slice(8, 10).sort()).toEqual(['oldH', 'oldM']));
+    return feed;
+  }
+
+  async function rescore(id: string, relevance: number) {
+    const row = (await loadSuggestions()).find((s) => s.articleId === id)!;
+    await act(async () => {
+      await scoreRow(row._id, relevance);
+      await hydrateSuggestions();
+    });
+    await act(async () => {});
+  }
+
+  it('morning open: they stay in the list, the pill counts them, and its tap puts them on top', async () => {
+    const feed = await morning();
+    const before = feed.ids();
+    await onScreen(feed, before.slice(0, 3));
+
+    await pickArrives('newH', HIGH);
+    await pickArrives('newM', MEDIUM);
+    await pickArrives('newL', LOW);
+
+    // The rows on screen and the screen below them stay.
+    expect(feed.ids().slice(0, 6)).toEqual(before.slice(0, 6));
+    expect(feed.ids()).toEqual(expect.arrayContaining(['newH', 'newM']));
+    expect(held(feed)).toBe(2);
+
+    await act(() => feed.result.current.onRefresh());
+    await waitFor(() => expect(feed.ids().slice(0, 2)).toEqual(['newH', 'newM']));
+    expect(held(feed)).toBe(0);
+  });
+
+  it('pull to refresh: what the phone already holds goes on top, what comes after goes to the pill', async () => {
+    const feed = await morning(() => seedTried(['t1']));
+    const before = feed.ids();
+    expect(before.at(-1)).toBe('t1');
+    await onScreen(feed, before.slice(0, 3));
+
+    // Mera scores the unread story at the end of the list.
+    await rescore('t1', HIGH);
+    expect(feed.ids()).toEqual(before);
+    expect(held(feed)).toBe(1);
+
+    await act(() => feed.result.current.onRefresh());
+    await waitFor(() => expect(feed.ids()[0]).toBe('t1'));
+    expect(held(feed)).toBe(0);
+
+    const refreshed = feed.ids();
+    await onScreen(feed, refreshed.slice(0, 3));
+    await pickArrives('late', HIGH);
+    expect(feed.ids().slice(0, 6)).toEqual(refreshed.slice(0, 6));
+    expect(held(feed)).toBe(1);
+  });
+
+  it('ten Mediums, the reader at the last one: nothing on screen moves and the arrival is offered', async () => {
+    await signInFixtureAccount();
+    const feed = await mountWith([...mediums, ...lows]);
+    await onScreen(feed, feed.ids().slice(0, 3));
+    const before = feed.ids();
+    await onScreen(feed, before.slice(7, 10));
+    await pickArrives('early', HIGH);
+    const pinnedTo = feed.ids().indexOf('early');
+
+    expect(feed.ids().slice(0, pinnedTo)).toEqual(before.slice(0, pinnedTo));
+    expect(pinnedTo).toBeGreaterThanOrEqual(13);
+    expect(held(feed)).toBe(1);
+
+    await act(() => feed.result.current.onRefresh());
+    await waitFor(() => expect(feed.ids()[0]).toBe('early'));
+    expect(held(feed)).toBe(0);
+  });
+
+  it('the pill lets a story go once it is on screen, and for good once it is read', async () => {
+    const feed = await morning();
+    const top = feed.ids().slice(0, 3);
+    await onScreen(feed, top);
+    await pickArrives('newH', HIGH);
+    expect(held(feed)).toBe(1);
+
+    await onScreen(feed, [feed.ids()[feed.ids().indexOf('newH') - 1], 'newH']);
+    expect(held(feed)).toBe(0);
+
+    const visible = feed.result.current.viewabilityConfigCallbackPairs[1];
+    await act(() =>
+      visible.onViewableItemsChanged({
+        changed: feed.ids().map((key) => ({ key, isViewable: top.includes(key) })),
+      } as never),
+    );
+    expect(held(feed)).toBe(1);
+    await act(() => useFeedOrderStore.getState().markSkipped(['newH']));
+    expect(held(feed)).toBe(0);
+  });
+
+  it('a High rescored to Low keeps its place and does not make the older stories below it new', async () => {
+    const feed = await mountWith([['h', HIGH], ...mediums]);
+    const before = feed.ids();
+    await onScreen(feed, before.slice(0, 2));
+
+    await rescore('h', LOW);
+
+    expect(feed.ids()).toEqual(before);
+    expect(held(feed)).toBe(0);
   });
 });
 
@@ -340,8 +456,9 @@ describe('the pill and tail rows Mera reads in place', () => {
     await waitFor(() => expect(feed.ids()).toContain('t1'));
     await act(async () => {});
 
-    // It lands as a pick (below the rows on screen, which the new session pins), not held again.
+    // It leads the new session's list, not held again.
     expect(feed.ids()).toHaveLength(8);
+    expect(feed.ids()[0]).toBe('t1');
     expect(held(feed)).toBe(0);
     setFeedShow('all');
   });

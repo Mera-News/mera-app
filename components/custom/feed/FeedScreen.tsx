@@ -40,9 +40,10 @@
 //
 // Every pick renders in one list: High and Medium by priority x freshness, then
 // Low. New picks
-// insert below the screen as they arrive (automatic insert, the default); with it
+// insert below the screen as they arrive (automatic insert, the default), and one
+// that lands below a Low story is offered by the new-stories pill too; with it
 // off, or once the reader is past every pick, they are HELD (the closed pin) behind
-// the new-stories pill. High and Emergency keep
+// the pill. High and Emergency keep
 // the large card; Medium and Low are compact rows (D10). The empty states are
 // the counts card plus the shortcuts (FeedShortcuts).
 //
@@ -68,10 +69,7 @@
 // share); Ask-Mera lives on the card's rationale block. The feedback button
 // opens the shared ••• sheet, which records the verdict on the first answer.
 // Every one of those interactions — plus opening the card — marks it `viewed`.
-// This screen is a place you read, not one you check for arrivals: nothing on
-// it counts or announces new stories (no progress bar, no counts sentence, no
-// "New stories" pill). New stories are inserted live below the pinned prefix,
-// never above the reader.
+// New stories are inserted live below the pinned prefix, never above the reader.
 //
 // navx: the Feed is a PAGE of the Feed tab (FeedPages over TabPages). The tab
 // owns the header (the page strip), the backdrop and the collapsing-header

@@ -35,6 +35,18 @@ const TITLES = [
   'Wheat harvest beats the forecast across the plains',
   'Telescope array captures a rare double eclipse',
   'City council votes to pilot a night tram line',
+  'Cavers map a lost river under the plateau',
+  'Striking dockworkers reach a wage settlement',
+  'Gallery hands back looted bronzes after decades',
+  'Beekeepers report record honey yields',
+  'Satellite launch slips because of high winds',
+  'Novelist wins the national literature prize',
+  'Hospital opens its first robotic surgery wing',
+  'Marathon champion retires following knee injury',
+  'Drought forces farmers to abandon rice paddies',
+  'Regulators fine an airline over cancelled tickets',
+  'Rare orchid blooms in a botanical garden',
+  'Submarine cable restores island internet',
 ];
 let titleCursor = 0;
 

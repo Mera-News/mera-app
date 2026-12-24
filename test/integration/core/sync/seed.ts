@@ -36,6 +36,8 @@ export async function seedFactWithTopic(statement: string, topicText: string) {
 
 /** Insert articles as `unscored` rows (what feed-sync hydration writes). */
 export async function seedArticles(articles: SeedArticle[]): Promise<void> {
+  // Read once: rows a millisecond apart would swap places in a newest-first list.
+  const pubDate = new Date(Date.now() - 2 * 3600_000).toISOString();
   const fetched = articles.map(
     (a) =>
       ({
@@ -49,7 +51,7 @@ export async function seedArticles(articles: SeedArticle[]): Promise<void> {
         category: a.category ?? null,
         geo_tags: a.geoTags ?? null,
         entities: a.entities ?? null,
-        pubDate: new Date(Date.now() - 2 * 3600_000).toISOString(),
+        pubDate,
         clusters: a.clusterId
           ? [{ clusterId: a.clusterId, confidence: 0.9, stableClusterId: a.stableClusterId }]
           : [],
