@@ -330,6 +330,7 @@ const PagePager: React.FC<PagePagerProps> = ({
                   i={i}
                   step={dir * width}
                   width={width}
+                  covered={width === 0 && !active}
                   left={panelLeft(count, width, rtl)}
                   transit={transit}
                   testID={testID ? `${testID}-panel-${key}` : undefined}
@@ -352,6 +353,7 @@ function Panel({
   i,
   step,
   width,
+  covered,
   left,
   transit,
   children,
@@ -360,6 +362,8 @@ function Panel({
   i: number;
   step: number;
   width: number;
+  /** A kept page while the width is unknown: every panel fills the viewport, so it would show over the active one. */
+  covered: boolean;
   left: number;
   transit: SharedValue<Transit>;
   children: React.ReactNode;
@@ -370,8 +374,8 @@ function Panel({
 }) {
   const place = useAnimatedStyle(() => {
     const p = transitPanel(i, transit.value);
-    return { opacity: p.hidden ? 0 : 1, transform: [{ translateX: p.slot * step }] };
-  }, [i, step]);
+    return { opacity: p.hidden || covered ? 0 : 1, transform: [{ translateX: p.slot * step }] };
+  }, [i, step, covered]);
   return (
     <Animated.View
       {...rest}

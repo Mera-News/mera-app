@@ -12,7 +12,7 @@ import { useCurrentSurface } from '@/components/custom/nav/current-surface';
 import { tabForSurface, type SurfaceId } from '@/components/custom/nav/page-registry';
 import FeedPages from '@/components/custom/feed/FeedPages';
 import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate';
-import { consumePendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
+import { consumePendingPage, resetPendingPage, usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import { clearAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
@@ -191,6 +191,37 @@ describe('For You while Mera AI is off', () => {
     expect(useAppSheet.getState().sheet).toEqual({ kind: 'fact' });
   });
 
+  it('keeps Try busy under its own name until For You opens, with Profile asked for by then', async () => {
+    setAccess('none', { eligible: true });
+    let answer: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    const starts = jest.fn();
+    // The offer is spent the moment the server answers; the plan is read after it.
+    server.use(
+      http.post('*/api/auth/trial/start', () => {
+        starts();
+        server.use(http.post('*/graphql', async () => { await held; return undefined; }));
+        return HttpResponse.json({ result: 'started', endsAt: new Date(Date.now() + 30 * 86_400_000).toISOString() });
+      }),
+    );
+    const view = await render(<FeedPages />);
+    await act(async () => { void fireEvent.press(view.getByTestId('feed-locked-try')); });
+    await waitFor(() => expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(false));
+    await act(async () => {});
+    expect(view.queryByTestId('feed-locked-enable')).toBeNull();
+    const button = view.getByTestId('feed-locked-try');
+    expect(button).toHaveTextContent('Try Mera AI free for 30 days');
+    expect(button.props.accessibilityState).toEqual({ busy: true, disabled: true });
+    expect(usePendingPageStore.getState().request?.page).toBe('profile');
+    await fireEvent.press(button);
+
+    setScenario({ trial: 'used', tier: 'individual' as 'none' });
+    await act(async () => answer());
+    await waitFor(() => expect(view.getByTestId('tab-pages')).toBeTruthy());
+    await waitFor(() => expect(useAppSheet.getState().sheet).toEqual({ kind: 'fact' }));
+    expect(starts).toHaveBeenCalledTimes(1);
+  });
+
   it('used: turns Try into Enable Mera AI, and never says why', async () => {
     setAccess('none', { eligible: true });
     // The offer read said eligible a moment ago; the start answers that another account used it.
@@ -256,6 +287,7 @@ describe('For You while Mera AI is off', () => {
     expect(view.getByTestId('feed-locked-try')).toBeTruthy();
     expect(spoken).toHaveBeenCalledWith('Something went wrong. Try again.');
     spoken.mockRestore();
+    expect(consumePendingPage('feed')).toBeNull();
   });
 });
 

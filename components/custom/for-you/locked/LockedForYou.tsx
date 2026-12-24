@@ -21,7 +21,7 @@ import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 
 import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MeraLogo from '@/components/custom/MeraLogo';
-import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
+import { consumePendingPage, navigateToPage, setPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
@@ -89,10 +89,13 @@ export default function LockedForYou() {
     if (busy) return;
     setBusy(true);
     setNotice(null);
+    // Asked for first: the pager mounts while the start is still finishing, and opens on Profile.
+    setPendingPage('profile');
     const result = await startTrial();
     setBusy(false);
-    if (result === 'started') openForYouProfileWithAddFact();
-    else setNotice(result);
+    if (result === 'started') return openForYouProfileWithAddFact();
+    consumePendingPage('feed');
+    setNotice(result);
   };
 
   const narration = CAPTIONS.map((c) => t(c.key)).join('. ');
@@ -145,7 +148,8 @@ export default function LockedForYou() {
               {noticeText}
             </Text>
           ) : null}
-          {unknown || offer?.eligible ? (
+          {/* The offer is spent before the plan arrives: while busy it stays Try. */}
+          {unknown || busy || offer?.eligible ? (
             <View
               pointerEvents={unknown ? 'none' : 'auto'}
               accessibilityElementsHidden={unknown}

@@ -48,7 +48,7 @@ import {
   reportHeaderBottom,
   reportSurface,
 } from './current-surface';
-import { consumePendingPage, usePendingPageRequest } from './navigate-to-page';
+import { consumePendingPage, peekPendingPage, usePendingPageRequest } from './navigate-to-page';
 import PagePager from './PagePager';
 import { createPageActiveSource, PageActiveContext } from './page-active';
 import { survivingPage } from './tab-swipe';
@@ -86,7 +86,7 @@ const TabPages: React.FC<TabPagesProps> = ({
     useCollapsibleHeader();
 
   const ids = useMemo(() => pages.map((p) => p.id), [pages]);
-  const [chosenId, setChosenId] = useState<PageId | null>(null);
+  const [chosenId, setChosenId] = useState<PageId | null>(() => peekPendingPage(tab));
   const lastIndexRef = useRef(0);
   const activeId = survivingPage(ids, chosenId ?? ids[0] ?? null, lastIndexRef.current);
   const index = activeId ? Math.max(0, ids.indexOf(activeId)) : 0;
