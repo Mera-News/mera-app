@@ -641,7 +641,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
 
   // A list no reader has a place in re-sorts for stories that changed meanwhile, at the top. A sync
   // brings them in batches and nobody is looking, so at most once in RESORT_DELAY_MS, and at once
-  // when the reader arrives: before the first paint of the page, before their look is noted.
+  // when the reader arrives: before the first paint of the page, before their look is noted. In the
+  // background it never waits: the system stops the timers there, so the re-sort would land after
+  // the return, moving rows in view.
   const pendingScrollResetRef = useRef(false);
   const resortTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flushResort = useCallback(() => {
@@ -654,6 +656,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const scheduleResort = useCallback(() => {
     if (!useFeedOrderStore.getState().hydrated || !useOpenedStoriesStore.getState().hydrated) return;
     resortTimerRef.current ??= setTimeout(flushResort, RESORT_DELAY_MS);
+    if (AppState.currentState === 'background') flushResort();
   }, [flushResort]);
   useLayoutEffect(() => {
     if (isFocused) flushResort();

@@ -205,6 +205,27 @@ describe('a new reader who looks at the Feed while the first sync runs, then lea
     expect(useFeedOrderStore.getState().cardStates).toMatchObject({ l0: { state: 'skipped' }, l1: { state: 'skipped' } });
   });
 
+  it('an app sent home after two seconds on the top card re-sorts while it is away, not after the return', async () => {
+    await seedComplete([['l0', LOW], ['l1', LOW], ['l2', LOW]]);
+    await hydrateSuggestions();
+    const feed = await renderFeed();
+    await waitFor(() => expect(feed.ids()).toEqual(['l0', 'l1', 'l2']));
+    // The clock stands still, as the app's timers do once it is suspended.
+    useStrictClock();
+    feed.result.current.registerRow('l0')({ measureInWindow: (cb: (...a: number[]) => void) => cb(0, 200, 300, 100) } as never);
+    await reports(feed, ['l0', 'l1']);
+    jest.setSystemTime(Date.now() + 2_000);
+
+    await act(() => setAppState('background'));
+    expect(feed.ids()).toEqual(['l1', 'l2', 'l0']);
+    await arrive([['h', HIGH]]);
+    expect(feed.ids()).toEqual(['h', 'l1', 'l2', 'l0']);
+
+    await act(() => setAppState('active'));
+    await act(async () => {});
+    expect(feed.ids()).toEqual(['h', 'l1', 'l2', 'l0']);
+  });
+
   it.each(
     leaves.flatMap(([label, leave, comeBack]) => [
       [
@@ -255,7 +276,8 @@ it('the first sync ran with the app in the background: it opens sorted, no pill'
   await firstSyncRuns(feed);
   await act(() => setAppState('active'));
 
-  expect(feed.ids()).toEqual(SORTED);
+  // Sorted batch by batch, so of the two equal Lows the later one leads.
+  expect(feed.ids()).toEqual(['high', 'med', 'low2', 'low1', 'wait']);
   expect(feed.result.current.held).toBe(0);
 });
 
