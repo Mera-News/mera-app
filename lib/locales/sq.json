@@ -745,7 +745,9 @@
         "sentence": "Për mua: {blank}",
         "field": "Një fakt për ty",
         "saveFailed": "Nuk mundëm ta ruajmë këtë fakt. Provo përsëri.",
-        "sentenceMore": "Le të shtojmë edhe një. Për mua: {blank}"
+        "sentenceMore": "Le të shtojmë edhe një. Për mua: {blank}",
+        "secured": "Të siguruar me {{protocol}}",
+        "securedBody": "Profili yt qëndron në telefonin tënd"
       },
       "sources": {
         "sentence": "Publikimet që besoj {blank}",

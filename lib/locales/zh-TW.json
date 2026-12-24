@@ -359,7 +359,9 @@
         "sentence": "關於我：{blank}",
         "field": "關於你的一項事實",
         "saveFailed": "無法儲存這項事實。請再試一次。",
-        "sentenceMore": "再補充一項吧。關於我：{blank}"
+        "sentenceMore": "再補充一項吧。關於我：{blank}",
+        "secured": "已透過{{protocol}}加密保護",
+        "securedBody": "你的個人資料只會留在你的手機上"
       },
       "sources": {
         "sentence": "我信任的媒體{blank}",

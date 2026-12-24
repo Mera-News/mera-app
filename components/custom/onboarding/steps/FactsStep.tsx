@@ -55,6 +55,7 @@ import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
 import AskChoiceCard from '@/components/custom/floating-chat/AskChoiceCard';
 import { MATCH_MIN_CHARS, MATCH_PAUSE_MS } from '../parts/PickList';
+import ProtocolBadge from '../parts/ProtocolBadge';
 import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
 type Stage = 'pick' | 'thinking' | 'topics';
@@ -282,6 +283,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
       )}
       {/* What people tell Mera, cycling, the same examples as an empty Profile (owner). */}
       {stage === 'pick' && !text ? <ChatSample kind="profile" /> : null}
+      {stage === 'pick' && !text ? <ProtocolBadge /> : null}
       {writingCard ? (
         <View
           accessible

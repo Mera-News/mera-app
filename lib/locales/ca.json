@@ -776,7 +776,9 @@
         "sentence": "Sobre mi: {blank}",
         "field": "Un fet sobre mi",
         "saveFailed": "No s'ha pogut desar aquest fet. Torna-ho a provar.",
-        "sentenceMore": "N'afegim un més. Sobre mi: {blank}"
+        "sentenceMore": "N'afegim un més. Sobre mi: {blank}",
+        "secured": "Protegit amb {{protocol}}",
+        "securedBody": "El teu perfil es queda al telèfon"
       },
       "sources": {
         "sentence": "Publicacions en què confio {blank}",

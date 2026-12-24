@@ -869,7 +869,9 @@
         "sentence": "Amdanaf i: {blank}",
         "field": "Ffaith amdanoch chi",
         "saveFailed": "Methu cadw'r ffaith hon. Rhowch gynnig arall arni.",
-        "sentenceMore": "Gadewch i ni ychwanegu un arall. Amdanaf i: {blank}"
+        "sentenceMore": "Gadewch i ni ychwanegu un arall. Amdanaf i: {blank}",
+        "secured": "Wedi'i ddiogelu gyda {{protocol}}",
+        "securedBody": "Mae eich proffil yn aros ar eich ffôn"
       },
       "sources": {
         "sentence": "Cyhoeddiadau rwy'n ymddiried ynddynt {blank}",

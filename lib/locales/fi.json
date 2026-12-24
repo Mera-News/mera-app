@@ -745,7 +745,9 @@
         "sentence": "Minusta: {blank}",
         "field": "Tieto itsestäsi",
         "saveFailed": "Tätä tietoa ei voitu tallentaa. Yritä uudelleen.",
-        "sentenceMore": "Lisätään vielä yksi. Minusta: {blank}"
+        "sentenceMore": "Lisätään vielä yksi. Minusta: {blank}",
+        "secured": "Suoja: {{protocol}}",
+        "securedBody": "Profiilisi pysyy puhelimellasi"
       },
       "sources": {
         "sentence": "Julkaisut, joihin luotan: {blank}",

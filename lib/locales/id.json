@@ -359,7 +359,9 @@
         "sentence": "Tentang saya: {blank}",
         "field": "Fakta tentang Anda",
         "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi.",
-        "sentenceMore": "Tambah satu fakta lagi, yuk. Tentang saya: {blank}"
+        "sentenceMore": "Tambah satu fakta lagi, yuk. Tentang saya: {blank}",
+        "secured": "Diamankan dengan {{protocol}}",
+        "securedBody": "Profil kamu tetap tersimpan di ponsel kamu"
       },
       "sources": {
         "sentence": "Penerbit yang saya percayai {blank}",

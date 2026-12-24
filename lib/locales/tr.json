@@ -373,7 +373,9 @@
         "sentence": "Hakkımda: {blank}",
         "field": "Sen hakkında bir bilgi",
         "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene.",
-        "sentenceMore": "Bir tane daha ekleyelim. Hakkımda: {blank}"
+        "sentenceMore": "Bir tane daha ekleyelim. Hakkımda: {blank}",
+        "secured": "Koruma: {{protocol}}",
+        "securedBody": "Profilin yalnızca telefonunda kalır"
       },
       "sources": {
         "sentence": "Güvendiğim yayınlar {blank}",

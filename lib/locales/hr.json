@@ -776,7 +776,9 @@
         "sentence": "O meni: {blank}",
         "field": "Činjenica o tebi",
         "saveFailed": "Nije moguće spremiti tu činjenicu. Pokušaj ponovno.",
-        "sentenceMore": "Dodajmo još jednu. O meni: {blank}"
+        "sentenceMore": "Dodajmo još jednu. O meni: {blank}",
+        "secured": "Zaštita: {{protocol}}",
+        "securedBody": "Vaš profil ostaje na vašem telefonu"
       },
       "sources": {
         "sentence": "Izvori kojima vjerujem {blank}",

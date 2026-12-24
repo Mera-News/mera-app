@@ -776,7 +776,9 @@
         "sentence": "Despre mine: {blank}",
         "field": "Un lucru despre tine",
         "saveFailed": "Nu am putut salva acest fapt. Încearcă din nou.",
-        "sentenceMore": "Hai să mai adăugăm unul. Despre mine: {blank}"
+        "sentenceMore": "Hai să mai adăugăm unul. Despre mine: {blank}",
+        "secured": "Protejat cu {{protocol}}",
+        "securedBody": "Profilul tău rămâne pe telefonul tău"
       },
       "sources": {
         "sentence": "Publicații în care am încredere {blank}",

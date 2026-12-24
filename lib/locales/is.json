@@ -745,7 +745,9 @@
         "sentence": "Um mig: {blank}",
         "field": "Staðreynd um þig",
         "saveFailed": "Tókst ekki að vista þessa staðreynd. Reyndu aftur.",
-        "sentenceMore": "Bætum við einu í viðbót. Um mig: {blank}"
+        "sentenceMore": "Bætum við einu í viðbót. Um mig: {blank}",
+        "secured": "Vernd: {{protocol}}",
+        "securedBody": "Prófíllinn þinn er geymdur í símanum þínum"
       },
       "sources": {
         "sentence": "Fjölmiðlar sem ég treysti {blank}",

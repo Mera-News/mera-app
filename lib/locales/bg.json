@@ -745,7 +745,9 @@
         "sentence": "За мен: {blank}",
         "field": "Факт за теб",
         "saveFailed": "Не успях да запазя този факт. Опитай пак.",
-        "sentenceMore": "Нека добавим още един. За мен: {blank}"
+        "sentenceMore": "Нека добавим още един. За мен: {blank}",
+        "secured": "Защитено с {{protocol}}",
+        "securedBody": "Профилът ти остава на телефона ти"
       },
       "sources": {
         "sentence": "Издания, на които имам доверие, {blank}",

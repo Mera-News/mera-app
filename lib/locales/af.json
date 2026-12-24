@@ -745,7 +745,9 @@
         "sentence": "Oor my: {blank}",
         "field": "'n Feit oor jou",
         "saveFailed": "Kon nie hierdie feit stoor nie. Probeer weer.",
-        "sentenceMore": "Kom ons voeg nog een by. Oor my: {blank}"
+        "sentenceMore": "Kom ons voeg nog een by. Oor my: {blank}",
+        "secured": "Beveilig met {{protocol}}",
+        "securedBody": "Jou profiel bly op jou foon"
       },
       "sources": {
         "sentence": "Publikasies wat ek vertrou {blank}",

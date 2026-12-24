@@ -373,7 +373,9 @@
         "sentence": "Over mij: {blank}",
         "field": "Een feit over jou",
         "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
-        "sentenceMore": "Nog een feitje erbij. Over mij: {blank}"
+        "sentenceMore": "Nog een feitje erbij. Over mij: {blank}",
+        "secured": "Beveiligd met {{protocol}}",
+        "securedBody": "Je profiel blijft op je telefoon"
       },
       "sources": {
         "sentence": "Uitgevers die ik vertrouw {blank}",

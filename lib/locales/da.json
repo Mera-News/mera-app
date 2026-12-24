@@ -745,7 +745,9 @@
         "sentence": "Om mig: {blank}",
         "field": "Et faktum om dig",
         "saveFailed": "Kunne ikke gemme det faktum. Prøv igen.",
-        "sentenceMore": "Lad os tilføje en til. Om mig: {blank}"
+        "sentenceMore": "Lad os tilføje en til. Om mig: {blank}",
+        "secured": "Sikret med {{protocol}}",
+        "securedBody": "Din profil bliver på din telefon"
       },
       "sources": {
         "sentence": "Publikationer jeg stoler på {blank}",

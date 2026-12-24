@@ -745,7 +745,9 @@
         "sentence": "Kuhusu mimi: {blank}",
         "field": "Ukweli kukuhusu",
         "saveFailed": "Imeshindwa kuhifadhi ukweli huu. Jaribu tena.",
-        "sentenceMore": "Tuongeze moja zaidi. Kuhusu mimi: {blank}"
+        "sentenceMore": "Tuongeze moja zaidi. Kuhusu mimi: {blank}",
+        "secured": "Imelindwa kwa {{protocol}}",
+        "securedBody": "Wasifu wako unabaki kwenye simu yako"
       },
       "sources": {
         "sentence": "Machapisho ninayoamini {blank}",

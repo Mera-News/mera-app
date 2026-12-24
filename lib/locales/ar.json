@@ -446,7 +446,9 @@
         "sentence": "عني: {blank}",
         "field": "معلومة عنك",
         "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى.",
-        "sentenceMore": "لنضف معلومة أخرى. عني: {blank}"
+        "sentenceMore": "لنضف معلومة أخرى. عني: {blank}",
+        "secured": "مؤمّن بواسطة {{protocol}}",
+        "securedBody": "ملفك الشخصي يبقى على هاتفك"
       },
       "sources": {
         "sentence": "المنشورات التي أثق بها {blank}",

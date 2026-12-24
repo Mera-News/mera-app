@@ -807,7 +807,9 @@
         "sentence": "O meni: {blank}",
         "field": "Dejstvo o vas",
         "saveFailed": "Tega dejstva ni bilo mogoče shraniti. Poskusite znova.",
-        "sentenceMore": "Dodajmo še eno. O meni: {blank}"
+        "sentenceMore": "Dodajmo še eno. O meni: {blank}",
+        "secured": "Zaščita: {{protocol}}",
+        "securedBody": "Vaš profil ostane na vašem telefonu"
       },
       "sources": {
         "sentence": "Mediji, ki jim zaupam, {blank}",

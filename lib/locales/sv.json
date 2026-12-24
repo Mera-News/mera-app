@@ -745,7 +745,9 @@
         "sentence": "Om mig: {blank}",
         "field": "Ett faktum om dig",
         "saveFailed": "Kunde inte spara det här faktumet. Försök igen.",
-        "sentenceMore": "Låt oss lägga till en till. Om mig: {blank}"
+        "sentenceMore": "Låt oss lägga till en till. Om mig: {blank}",
+        "secured": "Säkrad med {{protocol}}",
+        "securedBody": "Din profil stannar i telefonen"
       },
       "sources": {
         "sentence": "Publikationer jag litar på {blank}",

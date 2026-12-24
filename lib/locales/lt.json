@@ -807,7 +807,9 @@
         "sentence": "Apie mane: {blank}",
         "field": "Faktas apie tave",
         "saveFailed": "Nepavyko išsaugoti šio fakto. Bandykite dar kartą.",
-        "sentenceMore": "Pridėkime dar vieną. Apie mane: {blank}"
+        "sentenceMore": "Pridėkime dar vieną. Apie mane: {blank}",
+        "secured": "Apsauga: {{protocol}}",
+        "securedBody": "Tavo profilis lieka tavo telefone"
       },
       "sources": {
         "sentence": "Leidiniai, kuriais pasitikiu {blank}",

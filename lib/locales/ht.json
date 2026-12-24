@@ -745,7 +745,9 @@
         "sentence": "Sou mwen: {blank}",
         "field": "Yon detay sou ou",
         "saveFailed": "Pa t ka sove detay sa a. Eseye ankò.",
-        "sentenceMore": "Ann ajoute yon lòt. Sou mwen: {blank}"
+        "sentenceMore": "Ann ajoute yon lòt. Sou mwen: {blank}",
+        "secured": "Sekirize ak {{protocol}}",
+        "securedBody": "Pwofil ou rete sou telefon ou"
       },
       "sources": {
         "sentence": "Piblikasyon mwen fè konfyans {blank}",

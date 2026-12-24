@@ -776,7 +776,9 @@
         "sentence": "עליי: {blank}",
         "field": "עובדה עליך",
         "saveFailed": "לא הצלחנו לשמור את העובדה הזו. נסה שוב.",
-        "sentenceMore": "בוא נוסיף עוד אחת. עליי: {blank}"
+        "sentenceMore": "בוא נוסיף עוד אחת. עליי: {blank}",
+        "secured": "מאובטח עם {{protocol}}",
+        "securedBody": "הפרופיל שלך נשאר בטלפון שלך"
       },
       "sources": {
         "sentence": "כלי תקשורת שאני סומך עליהם {blank}",

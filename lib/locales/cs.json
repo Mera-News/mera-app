@@ -807,7 +807,9 @@
         "sentence": "O mně: {blank}",
         "field": "Fakt o tobě",
         "saveFailed": "Nepodařilo se uložit tenhle fakt. Zkus to znovu.",
-        "sentenceMore": "Přidejme ještě jeden. O mně: {blank}"
+        "sentenceMore": "Přidejme ještě jeden. O mně: {blank}",
+        "secured": "Ochrana: {{protocol}}",
+        "securedBody": "Tvůj profil zůstává v telefonu"
       },
       "sources": {
         "sentence": "Zdroje, kterým věřím {blank}",

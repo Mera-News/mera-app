@@ -745,7 +745,9 @@
         "sentence": "Rólam: {blank}",
         "field": "Egy tény rólad",
         "saveFailed": "Nem sikerült menteni ezt a tényt. Próbáld újra.",
-        "sentenceMore": "Adjunk hozzá még egyet. Rólam: {blank}"
+        "sentenceMore": "Adjunk hozzá még egyet. Rólam: {blank}",
+        "secured": "Védelem: {{protocol}}",
+        "securedBody": "A profilod a telefonodon marad"
       },
       "sources": {
         "sentence": "Megbízom ezekben a kiadványokban: {blank}",

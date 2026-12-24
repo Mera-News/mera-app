@@ -359,7 +359,9 @@
         "sentence": "私について：{blank}",
         "field": "あなたについてのファクト",
         "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。",
-        "sentenceMore": "自分のことをもうひとつ追加しましょう。私について：{blank}"
+        "sentenceMore": "自分のことをもうひとつ追加しましょう。私について：{blank}",
+        "secured": "{{protocol}}で保護されています",
+        "securedBody": "プロフィールはあなたのスマホに残ります"
       },
       "sources": {
         "sentence": "私が信頼する出版社は{blank}",

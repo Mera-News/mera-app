@@ -379,7 +379,9 @@
         "sentence": "À propos de moi : {blank}",
         "field": "Un fait sur vous",
         "saveFailed": "Impossible d'enregistrer ce fait. Réessayez.",
-        "sentenceMore": "Ajoutons-en un autre. À propos de moi : {blank}"
+        "sentenceMore": "Ajoutons-en un autre. À propos de moi : {blank}",
+        "secured": "Sécurisé avec {{protocol}}",
+        "securedBody": "Votre profil reste sur votre téléphone"
       },
       "sources": {
         "sentence": "Publications auxquelles je fais confiance {blank}",

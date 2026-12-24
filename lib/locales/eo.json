@@ -745,7 +745,9 @@
         "sentence": "Pri mi: {blank}",
         "field": "Fakto pri vi",
         "saveFailed": "Ne eblis konservi ĉi tiun faktron. Provu denove.",
-        "sentenceMore": "Ni aldonu ankoraŭ unu. Pri mi: {blank}"
+        "sentenceMore": "Ni aldonu ankoraŭ unu. Pri mi: {blank}",
+        "secured": "Sekurigita per {{protocol}}",
+        "securedBody": "Via profilo restas en via telefono"
       },
       "sources": {
         "sentence": "Gazetoj, kiujn mi fidas {blank}",

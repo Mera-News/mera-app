@@ -745,7 +745,9 @@
         "sentence": "Minust: {blank}",
         "field": "Fakt sinu kohta",
         "saveFailed": "Seda fakti ei õnnestunud salvestada. Proovi uuesti.",
-        "sentenceMore": "Lisame veel ühe. Minust: {blank}"
+        "sentenceMore": "Lisame veel ühe. Minust: {blank}",
+        "secured": "Kaitse: {{protocol}}",
+        "securedBody": "Sinu profiil jääb telefoni"
       },
       "sources": {
         "sentence": "Usaldan väljaandeid {blank}",

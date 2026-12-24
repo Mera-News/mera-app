@@ -776,7 +776,9 @@
         "sentence": "Par mani: {blank}",
         "field": "Fakts par tevi",
         "saveFailed": "Nevarēja saglabāt šo faktu. Mēģini vēlreiz.",
-        "sentenceMore": "Pievienosim vēl vienu. Par mani: {blank}"
+        "sentenceMore": "Pievienosim vēl vienu. Par mani: {blank}",
+        "secured": "Aizsardzība: {{protocol}}",
+        "securedBody": "Tavs profils paliek tavā tālrunī"
       },
       "sources": {
         "sentence": "Izdevumi, kuriem uzticos: {blank}",

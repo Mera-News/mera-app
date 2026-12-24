@@ -105,6 +105,14 @@ it('opens with onboarding’s "About me:" blank, its hint and the cycling exampl
     expect(await screen.findByText('About me:', { includeHiddenElements: true })).toBeTruthy();
     expect(input().props.placeholder).toBe('A fact about you');
     expect(screen.getByTestId('chat-sample')).toBeTruthy();
+    // Under the examples, one element for VoiceOver, title then subtext, and nothing to tap.
+    const badge = screen.getByTestId('protocol-badge');
+    expect(badge.props.accessible).toBe(true);
+    expect(badge.props.accessibilityLabel).toBe('Secured with Mera Protocol, Your profile stays on your phone');
+    expect(badge.props.onPress).toBeUndefined();
+    // It goes when the examples go.
+    await fireEvent.changeText(input(), 'i teach');
+    expect(screen.queryByTestId('protocol-badge')).toBeNull();
     // A later visit's stored answer never shows: the sheet always asks for a new fact.
     expect(screen.queryByTestId('onboarding-fact-answered')).toBeNull();
 });

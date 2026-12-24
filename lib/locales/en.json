@@ -749,7 +749,9 @@
         "sentence": "About me: {blank}",
         "field": "A fact about you",
         "saveFailed": "Couldn't save this fact. Try again.",
-        "sentenceMore": "Let's add one more. About me: {blank}"
+        "sentenceMore": "Let's add one more. About me: {blank}",
+        "secured": "Secured with {{protocol}}",
+        "securedBody": "Your profile stays on your phone"
       },
       "sources": {
         "sentence": "Publications I trust {blank}",

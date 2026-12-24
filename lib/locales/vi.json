@@ -361,7 +361,9 @@
         "sentence": "Về tôi: {blank}",
         "field": "Một điều về bạn",
         "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
-        "sentenceMore": "Thêm một điều nữa nhé. Về tôi: {blank}"
+        "sentenceMore": "Thêm một điều nữa nhé. Về tôi: {blank}",
+        "secured": "Được bảo vệ bởi {{protocol}}",
+        "securedBody": "Hồ sơ của bạn được lưu trên điện thoại"
       },
       "sources": {
         "sentence": "Các báo tôi tin cậy {blank}",

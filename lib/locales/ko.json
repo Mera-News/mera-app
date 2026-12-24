@@ -359,7 +359,9 @@
         "sentence": "나에 대해: {blank}",
         "field": "회원님에 대한 사실",
         "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요.",
-        "sentenceMore": "하나 더 추가해 볼까요? 나에 대해: {blank}"
+        "sentenceMore": "하나 더 추가해 볼까요? 나에 대해: {blank}",
+        "secured": "{{protocol}} 보호 적용됨",
+        "securedBody": "프로필 정보는 내 휴대폰에 머물러요"
       },
       "sources": {
         "sentence": "제가 신뢰하는 매체 {blank}",

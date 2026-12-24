@@ -375,7 +375,9 @@
         "sentence": "Su di me: {blank}",
         "field": "Un fatto su di te",
         "saveFailed": "Non è stato possibile salvare questo fatto. Riprova.",
-        "sentenceMore": "Aggiungiamone un altro. Su di me: {blank}"
+        "sentenceMore": "Aggiungiamone un altro. Su di me: {blank}",
+        "secured": "Protetto con {{protocol}}",
+        "securedBody": "Il tuo profilo resta sul tuo telefono"
       },
       "sources": {
         "sentence": "Testate di cui mi fido {blank}",

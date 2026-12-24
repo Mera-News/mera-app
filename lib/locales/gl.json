@@ -776,7 +776,9 @@
         "sentence": "Sobre min: {blank}",
         "field": "Un dato sobre ti",
         "saveFailed": "Non se puido gardar este dato. Tenta de novo.",
-        "sentenceMore": "Engadamos un máis. Sobre min: {blank}"
+        "sentenceMore": "Engadamos un máis. Sobre min: {blank}",
+        "secured": "Asegurado con {{protocol}}",
+        "securedBody": "O teu perfil queda no teu teléfono"
       },
       "sources": {
         "sentence": "Publicacións nas que confío {blank}",

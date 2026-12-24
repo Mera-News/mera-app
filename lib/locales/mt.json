@@ -838,7 +838,9 @@
         "sentence": "Dwari: {blank}",
         "field": "Fatt dwarek",
         "saveFailed": "Ma stajniex nisalvaw dan il-fatt. Erġa' pprova.",
-        "sentenceMore": "Ejja nżidu wieħed ieħor. Dwari: {blank}"
+        "sentenceMore": "Ejja nżidu wieħed ieħor. Dwari: {blank}",
+        "secured": "Protett b'{{protocol}}",
+        "securedBody": "Il-profil tiegħek jibqa' fuq it-telefon tiegħek"
       },
       "sources": {
         "sentence": "Pubblikazzjonijiet li nafdaw {blank}",

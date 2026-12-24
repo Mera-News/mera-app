@@ -745,7 +745,9 @@
         "sentence": "Tungkol sa akin: {blank}",
         "field": "Isang bagay tungkol sa iyo",
         "saveFailed": "Hindi na-save ang detalyeng ito. Subukan ulit.",
-        "sentenceMore": "Magdagdag pa tayo ng isa. Tungkol sa akin: {blank}"
+        "sentenceMore": "Magdagdag pa tayo ng isa. Tungkol sa akin: {blank}",
+        "secured": "Protektado gamit ang {{protocol}}",
+        "securedBody": "Nananatili sa iyong telepono ang iyong profile"
       },
       "sources": {
         "sentence": "Mga publikasyong pinagkakatiwalaan ko {blank}",

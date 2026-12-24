@@ -373,7 +373,9 @@
         "sentence": "Über mich: {blank}",
         "field": "Ein Fakt über dich",
         "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal.",
-        "sentenceMore": "Lass uns noch einen hinzufügen. Über mich: {blank}"
+        "sentenceMore": "Lass uns noch einen hinzufügen. Über mich: {blank}",
+        "secured": "Gesichert mit {{protocol}}",
+        "securedBody": "Dein Profil bleibt auf deinem Handy"
       },
       "sources": {
         "sentence": "Publikationen, denen ich vertraue {blank}",
