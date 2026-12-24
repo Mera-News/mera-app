@@ -4,14 +4,9 @@ import { StyleSheet } from 'react-native';
 
 import ExploreSearchBar from '@/components/custom/explore/ExploreSearchBar';
 
-// iOS draws the placeholder of a field that opens focused at the BOTTOM of the input's box, so any
-// height past the text's own pushes it off the cursor line.
-it('gives the Search input no height beyond its text, and keeps the 44pt field tappable', async () => {
+// iOS reuses text fields: one that sets no lineHeight draws its placeholder at the last field's.
+it('sets its own line height, so the placeholder sits on the cursor line', async () => {
   const view = await render(<ExploreSearchBar query="" onChangeQuery={jest.fn()} placeholder="Search all news" autoFocus />);
-  const input = view.getByPlaceholderText('Search all news');
-  const style = StyleSheet.flatten(input.props.style);
-  expect(style.height).toBeUndefined();
-  expect(style.minHeight).toBeUndefined();
-  expect(input.props.hitSlop).toEqual({ top: 14, bottom: 14 });
-  expect(StyleSheet.flatten(view.getByTestId('explore-search-input').props.style).height).toBe(44);
+  const style = StyleSheet.flatten(view.getByPlaceholderText('Search all news').props.style);
+  expect(style).toMatchObject({ height: 44, fontSize: 16, lineHeight: 20 });
 });

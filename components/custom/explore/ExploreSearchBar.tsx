@@ -5,7 +5,6 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 const HEIGHT = 44;
 const GLYPH = 16;
-const INPUT_SLOP = { top: 14, bottom: 14 };
 const HIDDEN = {
     accessible: false,
     accessibilityElementsHidden: true,
@@ -63,7 +62,6 @@ const ExploreSearchBar: React.FC<ExploreSearchBarProps> = ({
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
                 style={[styles.input, { color: colors.ink }]}
-                hitSlop={INPUT_SLOP}
                 autoCorrect={false}
                 autoCapitalize={autoCapitalize}
                 returnKeyType="search"
@@ -89,9 +87,9 @@ const styles = StyleSheet.create({
         paddingLeft: 14,
         paddingRight: 6,
     },
-    // No height: iOS draws the placeholder of a field that opens focused at the bottom of the input's box,
-    // so the input is only as tall as its text (the row centres it) and the slop keeps the 44pt target.
-    input: { flex: 1, fontSize: 16 },
+    // Always a lineHeight: iOS reuses text fields, and one that sets none draws its placeholder at the last
+    // field's line height (onboarding's and Add a fact's 37), so it sat on the bottom edge.
+    input: { flex: 1, height: HEIGHT, fontSize: 16, lineHeight: 20 },
 });
 
 export default ExploreSearchBar;
