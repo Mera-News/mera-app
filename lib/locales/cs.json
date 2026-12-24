@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nepodařilo se spojit s Google Play. Zkuste to znovu.",
     "redeemCode": "Uplatnit kód",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play přijímá promo kódy přímo během nákupu. Klepněte na Zobrazit tarify, vyberte tarif, na obrazovce Google otevřete způsob platby, klepněte na Uplatnit kód a zadejte svůj kód."
+    "redeemAndroidBody": "Google Play přijímá promo kódy přímo během nákupu. Klepněte na Zobrazit tarify, vyberte tarif, na obrazovce Google otevřete způsob platby, klepněte na Uplatnit kód a zadejte svůj kód.",
+    "billedElsewhere": "Platba za předplatné probíhá přes obchod s aplikacemi, kde jste ho koupili. Tam ho můžete změnit nebo zrušit."
   },
   "feed": {
     "allCaughtUp": "Máte přehled o všem, co vás ovlivňuje.",
@@ -1103,7 +1104,8 @@
     "feedCacheClearedTitle": "Mezipaměť kanálu vymazána",
     "feedCacheClearedBody": "Mera nyní stahuje a hodnotí vaše zprávy znovu.",
     "deleteAccountHintAppStore": "Váš účet a vše, co Mera uchovává na tomto telefonu. Předplatné v obchodě běží dál, dokud ho nezrušíte v App Store. Tuto akci nelze vrátit zpět.",
-    "deleteAccountHintPlayStore": "Váš účet a vše, co Mera uchovává na tomto telefonu. Předplatné v obchodě běží dál, dokud ho nezrušíte v Google Play. Tuto akci nelze vrátit zpět."
+    "deleteAccountHintPlayStore": "Váš účet a vše, co Mera uchovává na tomto telefonu. Předplatné v obchodě běží dál, dokud ho nezrušíte v Google Play. Tuto akci nelze vrátit zpět.",
+    "deleteAccountHintElsewhere": "Váš účet a vše, co Mera uchovává na tomto telefonu. Předplatné v obchodě běží dál, dokud ho nezrušíte tam, kde jste ho koupili. Tuto akci nelze vrátit zpět."
   },
   "backup": {
     "title": "Záloha",
@@ -3652,7 +3654,8 @@
       "talk": "Chat s Merou kdykoli",
       "headlines": "Titulky podle země",
       "browser": "Prohlížeč v aplikaci",
-      "reminders": "Denní připomínky"
+      "reminders": "Denní připomínky",
+      "cloud": "Chat v Soukromém cloudu"
     }
   }
 }

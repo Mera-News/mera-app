@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nem sikerült elérni a Google Play-t. Próbáld újra.",
     "redeemCode": "Kód beváltása",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "A Google Play a promóciós kódokat a vásárláson belül fogadja el. Koppints a Csomagok megtekintése gombra, válassz csomagot, nyisd meg a fizetési módot a Google képernyőjén, koppints a Kód beváltása gombra, majd add meg a kódodat."
+    "redeemAndroidBody": "A Google Play a promóciós kódokat a vásárláson belül fogadja el. Koppints a Csomagok megtekintése gombra, válassz csomagot, nyisd meg a fizetési módot a Google képernyőjén, koppints a Kód beváltása gombra, majd add meg a kódodat.",
+    "billedElsewhere": "Az előfizetésedet azon az alkalmazásáruházon keresztül számlázzuk, ahol megvásároltad. Ott módosíthatod vagy mondhatod le."
   },
   "feed": {
     "allCaughtUp": "Mindent láttál, ami érint téged.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Hírfolyam gyorsítótára törölve",
     "feedCacheClearedBody": "A Mera újra letölti és pontozza a híreidet.",
     "deleteAccountHintAppStore": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg az App Store-ban le nem mondod. Ezt nem lehet visszavonni.",
-    "deleteAccountHintPlayStore": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg a Google Play-ben le nem mondod. Ezt nem lehet visszavonni."
+    "deleteAccountHintPlayStore": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg a Google Play-ben le nem mondod. Ezt nem lehet visszavonni.",
+    "deleteAccountHintElsewhere": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg ott, ahol megvásároltad, le nem mondod. Ezt nem lehet visszavonni."
   },
   "backup": {
     "title": "Biztonsági mentés",
@@ -3506,7 +3508,8 @@
       "talk": "Bármikor csevegj Merával",
       "headlines": "Országonkénti főcímek",
       "browser": "Beépített böngésző",
-      "reminders": "Napi emlékeztetők"
+      "reminders": "Napi emlékeztetők",
+      "cloud": "Csevegés Privát felhőben"
     }
   }
 }

@@ -5,10 +5,11 @@ import { Text } from '@/components/ui/text';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
 import { useSupportAction } from '@/lib/intercom';
+import { billingStoreWords } from '@/lib/revenuecat';
 import { useColors } from '@/lib/theme/tokens';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { usePlanAi } from '@/lib/subscription/use-mera-ai';
@@ -61,6 +62,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
     const trialEndsAt = useSubscriptionStore((s) => s.trialEndsAt);
     const serverPaid = useSubscriptionStore((s) => s.serverPaid);
     const planAi = usePlanAi();
+    const store = useSubscriptionStore((s) => billingStoreWords(s.customerInfo));
     // A running trial answers `individual` from the server but is not a paid plan: it is checked before the granted branch below.
     const trial = planCardAction({ loaded: true, paidTier: planDisplay.tier, paid: planDisplay.pending || serverPaid === true, trialEndsAt, trialOffer: null, now: Date.now() }).trialEndsAt;
     const plansOpened = useRef(false);
@@ -270,7 +272,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
                         {/* Where it is billed, only for a store subscription. */}
                         {isPremium && (activeEntitlement?.store === 'APP_STORE' || activeEntitlement?.store === 'PLAY_STORE') ? (
                             <Text style={{ color: colors.ink3, fontSize: 13, lineHeight: 18, textAlign: 'center' }}>
-                                {activeEntitlement.store === 'APP_STORE' ? t('subscription.billedAppStore') : Platform.OS === 'ios' ? null : t('subscription.billedPlayStore')}
+                                {t(`subscription.billed${store}`)}
                             </Text>
                         ) : null}
                     </ScrollView>

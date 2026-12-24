@@ -4,15 +4,17 @@ import { fetchUserBilling, refreshUserBillingAfterPurchase } from '@/lib/billing
 import { resolvePlanDisplay } from '@/lib/algorithms/plan-display';
 import type { UserBillingInfo } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
+import { showDialog } from '@/lib/dialog';
 import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
+import { builtInAvailability } from '@/lib/mera-protocol-toolkit/core/text-engine';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
-import { getActiveEntitlementInfo, getActiveTier, getCustomerInfoSafe, getOfferingSafe, logRevenueCatDiagnostics } from '@/lib/revenuecat';
+import { billingStoreWords, getActiveEntitlementInfo, getActiveTier, getCustomerInfoSafe, getOfferingSafe, getPlanPaidElsewhere, logRevenueCatDiagnostics } from '@/lib/revenuecat';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { showSubscriptionActivatedToast } from '@/lib/subscription/activation-toast';
 import { rememberLastKnownTier } from '@/lib/subscription/last-known-tier';
 import { RTL_LANGUAGES } from '@/lib/supported-languages';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Purchases, { type CustomerInfo, type PurchasesOffering } from 'react-native-purchases';
+import Purchases, { type CustomerInfo, type PurchasesEntitlementInfo, type PurchasesOffering } from 'react-native-purchases';
 import RevenueCatUI, { PAYWALL_RESULT } from 'react-native-purchases-ui';
 import { paywallValues } from './paywall-values';
 
@@ -45,12 +47,24 @@ function paywallLocale(): string | null {
 /** The paywall's values; undefined when they cannot be made, so they never keep it shut. */
 async function valuesFor(offering: PurchasesOffering, info: CustomerInfo | null) {
     try {
-        const phoneAi = await checkRequirements().then((r) => r.supported, () => false);
+        // `supported` also passes a phone with Apple Intelligence switched off, where Free has no Mera AI yet.
+        const phoneAi = await Promise.all([checkRequirements(), builtInAvailability()]).then(([phone, model]) => phone.supported && model.available, () => false);
         return paywallValues(offering, info, phoneAi);
     } catch (error) {
         logger.captureException(error, { tags: { component: 'ManageSubscriptionScreen', method: 'paywallValues' } });
         return undefined;
     }
+}
+
+/** Shown in place of the paywall: which plan is held, and where it is billed or when our grant ends. */
+async function showPlanPaidElsewhere(info: CustomerInfo | null, held: PurchasesEntitlementInfo): Promise<void> {
+    const t = i18next.t.bind(i18next);
+    const date = held.expirationDate && new Date(held.expirationDate).toLocaleDateString(i18next.language, { year: 'numeric', month: 'long', day: 'numeric' });
+    await showDialog({
+        title: t(getActiveTier(info) === 'professional' ? 'subscription.planProfessional' : 'subscription.planIndividual'),
+        body: held.store !== 'PROMOTIONAL' ? t(`subscription.billed${billingStoreWords(info)}`) : date ? t('subscription.promoEndsNoRenew', { date }) : t('subscription.lifetime'),
+        confirmLabel: t('common.ok'),
+    });
 }
 
 export function useManageSubscription() {
@@ -148,6 +162,11 @@ export function useManageSubscription() {
     }, [load]);
 
     const handleViewPlans = async () => {
+        // Asked again at the tap: the store's answer can be older than this screen.
+        const info = (await getCustomerInfoSafe()) ?? customerInfo;
+        const elsewhere = getPlanPaidElsewhere(info);
+        if (elsewhere) return showPlanPaidElsewhere(info, elsewhere);
+
         // THE MONEY PATH'S RESTART HOLD, and this is the app's primary purchase
         // route (Profile -> Manage subscription -> View Plans).
         //
@@ -169,7 +188,7 @@ export function useManageSubscription() {
         holdRestartAcrossPurchase('purchase');
         try {
             let { offering, handedOver } = await offeringToShow();
-            const customVariables = offering ? await valuesFor(offering, customerInfo) : undefined;
+            const customVariables = offering ? await valuesFor(offering, info) : undefined;
             // The override drops the SDK's offerings, so read this one again. The live paywall keeps its own locale.
             const locale = handedOver ? paywallLocale() : null;
             if (offering && locale) {

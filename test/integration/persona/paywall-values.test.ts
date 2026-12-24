@@ -1,19 +1,22 @@
 // What View Plans hands the paywall, seen at the RevenueCat edge: which offering, which custom variables, which locale.
 import i18n from 'i18next';
 import { getLocales } from 'expo-localization';
-import { PixelRatio } from 'react-native';
+import { PixelRatio, Platform } from 'react-native';
 import Purchases from 'react-native-purchases';
 import RevenueCatUI from 'react-native-purchases-ui';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { useManageSubscription } from '@/components/custom/config-mera/useManageSubscription';
 import { __resetAppRestartForTests } from '@/lib/app-restart';
+import { settleDialog, useDialogQueue } from '@/lib/dialog';
 import { ensureLocale } from '@/lib/i18n';
 import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { configureRevenueCat } from '@/lib/revenuecat';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { SUPPORTED_LANGUAGES } from '@/lib/supported-languages';
 import { initI18nEn } from '@/test/helpers';
+import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 
+jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
 jest.mock('@/lib/mera-protocol-toolkit/core/systemRequirements', () => ({
     ...jest.requireActual('@/lib/mera-protocol-toolkit/core/systemRequirements'),
     checkRequirements: jest.fn(async () => ({ supported: false })),
@@ -40,10 +43,18 @@ function sells(...offerings: ReturnType<typeof offering>[]) {
 }
 const LIVE = 'mera-news-free-plan';
 /** The store's record of a plan bought on Google Play, where the base plan is a field of its own. */
-const pays = (tier: string, plan: string) => {
+const pays = (tier: string, plan: string, store = 'PLAY_STORE', expirationDate: string | null = null) => {
     const id = `mera-news-${tier}-plan`;
-    return { entitlements: { active: { [id]: { identifier: id, isActive: true, productIdentifier: 'mera_news_subscriptions', productPlanIdentifier: plan } } } };
+    return { entitlements: { active: { [id]: { identifier: id, isActive: true, store, willRenew: store !== 'PROMOTIONAL', expirationDate, productIdentifier: 'mera_news_subscriptions', productPlanIdentifier: plan } } } };
 };
+
+const realOS = Object.getOwnPropertyDescriptor(Platform, 'OS')!;
+const onAndroid = () => Object.defineProperty(Platform, 'OS', { configurable: true, get: () => 'android' });
+/** This phone can run Mera AI, and Apple Intelligence is on or off. */
+function runsAi(available = true) {
+    phoneRunsAi.mockResolvedValue({ supported: true });
+    installOnDeviceLlm({ availability: available ? { available, reason: null } : { available, reason: 'appleIntelligenceNotEnabled' } });
+}
 
 /** Taps View Plans; answers the custom variables the paywall got, as plain strings. */
 async function viewPlans(): Promise<Record<string, string>> {
@@ -60,11 +71,14 @@ beforeEach(async () => {
     sdk.overridePreferredLocale = jest.fn(async () => {});
     sdk.getCustomerInfo.mockResolvedValue({ entitlements: { active: {} } });
     phoneRunsAi.mockResolvedValue({ supported: false });
+    installOnDeviceLlm({ availability: { available: false, reason: 'deviceNotEligible' } });
+    useDialogQueue.setState({ queue: [] });
     useSubscriptionStore.setState({ customerInfo: null });
     presentPaywall.mockClear();
     sells(offering(LIVE));
 });
 afterEach(async () => {
+    Object.defineProperty(Platform, 'OS', realOS);
     __resetAppRestartForTests();
     jest.restoreAllMocks();
     await i18n.changeLanguage('en');
@@ -77,8 +91,13 @@ describe('the paywall gets its values from the app', () => {
         expect(v).toMatchObject({
             app_text: '1', start: 'im', mine: '', sub: '', phone_ai: '',
             title_i: 'Mera News Individual', price_im: '€4.99/month', price_py: '€124.99/year', sub_p: 'Subscribe to Professional',
-            legal_iy: '€49.99/year. Renews automatically. Cancel anytime.', save_i: 'Save 17%', save_p: 'Save 17%',
+            legal_iy: '€49.99/year. Renews automatically. Cancel anytime.', save_i: 'Save 16%', save_p: 'Save 16%',
         });
+    });
+
+    test.each([[4.99, 53.99, 'Save 9%'], [10, 60, 'Save 50%'], [10, 108, 'Save 10%'], [10, 118.9, '']])('the saving is never rounded up: %d a month, %d a year', async (month, year, save) => {
+        sells(offering(LIVE, { im: [month], iy: [year] }));
+        expect(await viewPlans()).toMatchObject({ save_i: save });
     });
 
     test('a saving under 1%, a missing yearly plan or two currencies show no saving', async () => {
@@ -95,14 +114,17 @@ describe('the paywall gets its values from the app', () => {
         ['professional', 'mera-news-professional-yearly', 'py', 'py'],
         ['individual', 'a-plan-no-longer-sold', '', 'pm'],
     ])('a subscriber on %s (%s) sees the plan they hold and opens on the one they can move to', async (tier, plan, mine, start) => {
+        onAndroid();
         sdk.getCustomerInfo.mockResolvedValue(pays(tier, plan));
-        phoneRunsAi.mockResolvedValue({ supported: true });
+        runsAi();
         expect(await viewPlans()).toMatchObject({ sub: '1', mine, start, phone_ai: '' });
     });
 
-    test('on a phone that can run Mera AI, the Free column says so', async () => {
-        phoneRunsAi.mockResolvedValue({ supported: true });
+    test('the Free column has Mera AI only where it can run on this phone now', async () => {
+        runsAi();
         expect(await viewPlans()).toMatchObject({ phone_ai: '1', sub: '' });
+        runsAi(false);
+        expect(await viewPlans()).toMatchObject({ phone_ai: '' });
     });
 
     test('large text asks for the larger layouts', async () => {
@@ -159,5 +181,57 @@ describe('the live offering can hand over to another one', () => {
         (getLocales as jest.Mock).mockReturnValueOnce([{ languageCode: 'ar' }]);
         await viewPlans();
         expect(sdk.overridePreferredLocale.mock.calls).toEqual([['en_US'], [null]]);
+    });
+});
+
+describe('a plan paid somewhere else is never sold a second time', () => {
+    /** Taps View Plans; answers the notice shown instead of the paywall, closed with its one button. */
+    async function notice() {
+        const hook = await renderHook(() => useManageSubscription());
+        await waitFor(() => expect(hook.result.current.loading).toBe(false));
+        let shown: string | undefined;
+        await act(async () => {
+            const done = hook.result.current.handleViewPlans();
+            await waitFor(() => expect(presentPaywall.mock.calls.length + useDialogQueue.getState().queue.length).toBe(1));
+            const [request] = useDialogQueue.getState().queue;
+            if (request) {
+                shown = `${request.title}: ${request.body}`;
+                settleDialog(request.id, true);
+            }
+            await done;
+        });
+        expect(presentPaywall).not.toHaveBeenCalled();
+        return shown;
+    }
+
+    test('a Google Play plan on an iPhone: says where it is billed, and names no other store', async () => {
+        sdk.getCustomerInfo.mockResolvedValue(pays('individual', 'mera-news-individual-monthly'));
+        expect(await notice()).toBe('Mera News Individual: Your plan is billed through the store where you bought it. You can change or cancel it there.');
+    });
+
+    test('an App Store plan on Android names the App Store', async () => {
+        onAndroid();
+        sdk.getCustomerInfo.mockResolvedValue(pays('professional', 'mera-news-professional-yearly', 'APP_STORE'));
+        expect(await notice()).toBe('Mera News Professional: Billed through the App Store. Cancel any time in your Apple account.');
+    });
+
+    test('a plan we granted says when it ends', async () => {
+        sdk.getCustomerInfo.mockResolvedValue(pays('individual', 'x', 'PROMOTIONAL', '2027-03-05T12:00:00Z'));
+        expect(await notice()).toBe("Mera News Individual: Promo access · ends March 5, 2027, won't renew");
+    });
+
+    test("the store is asked again at the tap, so an old answer on this phone cannot open the paywall", async () => {
+        const hook = await renderHook(() => useManageSubscription());
+        await waitFor(() => expect(hook.result.current.loading).toBe(false));
+        sdk.getCustomerInfo.mockResolvedValue(pays('individual', 'mera-news-individual-monthly'));
+        expect(useSubscriptionStore.getState().customerInfo?.entitlements.active).toEqual({});
+        await act(async () => { void hook.result.current.handleViewPlans(); await waitFor(() => expect(useDialogQueue.getState().queue).toHaveLength(1)); });
+        expect(presentPaywall).not.toHaveBeenCalled();
+    });
+
+    test.each([['this phone\'s own store', 'individual', 'APP_STORE'], ['a granted Free plan', 'starter', 'PROMOTIONAL']])('%s still opens the paywall', async (_, tier, store) => {
+        sdk.getCustomerInfo.mockResolvedValue(pays(tier, 'x', store));
+        await viewPlans();
+        expect(presentPaywall).toHaveBeenCalledTimes(1);
     });
 });

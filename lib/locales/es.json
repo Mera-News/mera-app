@@ -664,7 +664,8 @@
     "feedCacheClearedTitle": "Caché del feed borrada",
     "feedCacheClearedBody": "Mera está volviendo a buscar y puntuar tus noticias.",
     "deleteAccountHintAppStore": "Tu cuenta y todo lo que Mera guarda en este teléfono. Una suscripción de la tienda sigue activa hasta que la canceles en App Store. Esto no se puede deshacer.",
-    "deleteAccountHintPlayStore": "Tu cuenta y todo lo que Mera guarda en este teléfono. Una suscripción de la tienda sigue activa hasta que la canceles en Google Play. Esto no se puede deshacer."
+    "deleteAccountHintPlayStore": "Tu cuenta y todo lo que Mera guarda en este teléfono. Una suscripción de la tienda sigue activa hasta que la canceles en Google Play. Esto no se puede deshacer.",
+    "deleteAccountHintElsewhere": "Tu cuenta y todo lo que Mera guarda en este teléfono. Una suscripción de la tienda sigue activa hasta que la canceles donde la compraste. Esto no se puede deshacer."
   },
   "preferences": {
     "notifications": "Notificaciones",
@@ -1041,7 +1042,8 @@
     "restoreFailedPlayStore": "No se pudo conectar con Google Play. Inténtalo de nuevo.",
     "redeemCode": "Canjear un código",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play aplica los códigos promocionales durante la compra. Toca Ver planes, elige un plan, abre el método de pago en la pantalla de Google, toca Canjear código e introduce tu código."
+    "redeemAndroidBody": "Google Play aplica los códigos promocionales durante la compra. Toca Ver planes, elige un plan, abre el método de pago en la pantalla de Google, toca Canjear código e introduce tu código.",
+    "billedElsewhere": "Tu plan se factura a través de la tienda de apps donde lo compraste. Puedes cambiarlo o cancelarlo allí."
   },
   "tabs": {
     "deck": "Noticias",
@@ -3517,7 +3519,8 @@
       "talk": "Habla con Mera a toda hora",
       "headlines": "Titulares por país",
       "browser": "Navegador integrado",
-      "reminders": "Recordatorios diarios"
+      "reminders": "Recordatorios diarios",
+      "cloud": "Chat en la Nube privada"
     }
   }
 }

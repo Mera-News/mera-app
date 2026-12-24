@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nou pa t kapab rive jwenn Google Play. Eseye ankò.",
     "redeemCode": "Itilize yon kòd",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play aksepte kòd promo andedan achat la. Tape Gade plan yo, chwazi yon plan, louvri metòd peman an sou ekran Google a, tape Itilize kòd la epi antre kòd ou a."
+    "redeemAndroidBody": "Google Play aksepte kòd promo andedan achat la. Tape Gade plan yo, chwazi yon plan, louvri metòd peman an sou ekran Google a, tape Itilize kòd la epi antre kòd ou a.",
+    "billedElsewhere": "Yo fakire plan ou atravè magazen kote ou te achte l la. Se la ou ka chanje l oswa anile l."
   },
   "feed": {
     "allCaughtUp": "Ou gen tout sa ki enpòtan pou ou.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Cache fil nouvèl la efase",
     "feedCacheClearedBody": "Mera ap telechaje epi bay nouvèl ou yo nòt ankò.",
     "deleteAccountHintAppStore": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l nan App Store. Sa a pa ka defèt.",
-    "deleteAccountHintPlayStore": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l nan Google Play. Sa a pa ka defèt."
+    "deleteAccountHintPlayStore": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l nan Google Play. Sa a pa ka defèt.",
+    "deleteAccountHintElsewhere": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l kote ou te achte l la. Sa a pa ka defèt."
   },
   "backup": {
     "title": "Sovgad",
@@ -3506,7 +3508,8 @@
       "talk": "Pale ak Mera nenpòt lè",
       "headlines": "Tit prensipal pa peyi",
       "browser": "Navigatè nan aplikasyon an",
-      "reminders": "Rapèl chak jou"
+      "reminders": "Rapèl chak jou",
+      "cloud": "Chat nan Nwaj prive"
     }
   }
 }

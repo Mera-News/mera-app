@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Ne povis atingi Google Play. Provu denove.",
     "redeemCode": "Uzi kodon",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play akceptas promokodojn ene de la aĉeto. Tuŝu Vidi planojn, elektu planon, malfermu la pagmanieron sur la ekrano de Google, tuŝu Elspezi kodon kaj enigu vian kodon."
+    "redeemAndroidBody": "Google Play akceptas promokodojn ene de la aĉeto. Tuŝu Vidi planojn, elektu planon, malfermu la pagmanieron sur la ekrano de Google, tuŝu Elspezi kodon kaj enigu vian kodon.",
+    "billedElsewhere": "Via abono estas fakturata per la aplikaĵbutiko, kie vi aĉetis ĝin. Vi povas ŝanĝi aŭ nuligi ĝin tie."
   },
   "feed": {
     "allCaughtUp": "Vi ĝisdatas pri tio, kio tuŝas vin.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Fluo kaŝmemoro forviŝita",
     "feedCacheClearedBody": "Mera denove elŝutas kaj poentas viajn novaĵojn.",
     "deleteAccountHintAppStore": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin en App Store. Ĉi tio ne povas esti malfarita.",
-    "deleteAccountHintPlayStore": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin en Google Play. Ĉi tio ne povas esti malfarita."
+    "deleteAccountHintPlayStore": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin en Google Play. Ĉi tio ne povas esti malfarita.",
+    "deleteAccountHintElsewhere": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin tie, kie vi aĉetis ĝin. Ĉi tio ne povas esti malfarita."
   },
   "backup": {
     "title": "Sekurkopio",
@@ -3506,7 +3508,8 @@
       "talk": "Paroli kun Mera iam ajn",
       "headlines": "Titoloj laŭ lando",
       "browser": "Interna retumilo",
-      "reminders": "Ĉiutagaj memorigoj"
+      "reminders": "Ĉiutagaj memorigoj",
+      "cloud": "Babilo en Privata nubo"
     }
   }
 }

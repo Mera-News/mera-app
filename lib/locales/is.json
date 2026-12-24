@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Náði ekki sambandi við Google Play. Reyndu aftur.",
     "redeemCode": "Innleystu kóða",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play tekur við afsláttarkóðum í kaupferlinu. Ýttu á Skoða áskriftarleiðir, veldu áskriftarleið, opnaðu greiðslumáta á skjá Google, ýttu á Innleysa kóða og sláðu inn kóðann þinn."
+    "redeemAndroidBody": "Google Play tekur við afsláttarkóðum í kaupferlinu. Ýttu á Skoða áskriftarleiðir, veldu áskriftarleið, opnaðu greiðslumáta á skjá Google, ýttu á Innleysa kóða og sláðu inn kóðann þinn.",
+    "billedElsewhere": "Áskriftin þín er greidd í gegnum forritaverslunina þar sem þú keyptir hana. Þú getur breytt henni eða sagt henni upp þar."
   },
   "feed": {
     "allCaughtUp": "Þú ert búin/n að sjá allt sem hefur áhrif á þig.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Straumskyndiminni hreinsað",
     "feedCacheClearedBody": "Mera er að sækja og meta fréttirnar þínar aftur.",
     "deleteAccountHintAppStore": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp í App Store. Ekki er hægt að afturkalla þetta.",
-    "deleteAccountHintPlayStore": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp í Google Play. Ekki er hægt að afturkalla þetta."
+    "deleteAccountHintPlayStore": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp í Google Play. Ekki er hægt að afturkalla þetta.",
+    "deleteAccountHintElsewhere": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp þar sem þú keyptir hana. Ekki er hægt að afturkalla þetta."
   },
   "backup": {
     "title": "Afrit",
@@ -3506,7 +3508,8 @@
       "talk": "Mera alltaf til í spjall",
       "headlines": "Fyrirsagnir eftir löndum",
       "browser": "Innbyggður vafri",
-      "reminders": "Daglegar áminningar"
+      "reminders": "Daglegar áminningar",
+      "cloud": "Spjall í einkaskýi"
     }
   }
 }

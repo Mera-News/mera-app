@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nu am putut ajunge la Google Play. Încearcă din nou.",
     "redeemCode": "Folosește un cod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play acceptă codurile promoționale în timpul achiziției. Atinge Vezi planurile, alege un plan, deschide metoda de plată pe ecranul Google, atinge Răscumpără cod și introdu codul tău."
+    "redeemAndroidBody": "Google Play acceptă codurile promoționale în timpul achiziției. Atinge Vezi planurile, alege un plan, deschide metoda de plată pe ecranul Google, atinge Răscumpără cod și introdu codul tău.",
+    "billedElsewhere": "Abonamentul tău este facturat prin magazinul de aplicații din care l-ai cumpărat. Îl poți modifica sau anula acolo."
   },
   "feed": {
     "allCaughtUp": "Ai citit tot ce te afectează.",
@@ -1068,7 +1069,8 @@
     "feedCacheClearedTitle": "Memoria cache a fluxului a fost ștearsă",
     "feedCacheClearedBody": "Mera descarcă și evaluează din nou știrile tale.",
     "deleteAccountHintAppStore": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi în App Store. Această acțiune nu poate fi anulată.",
-    "deleteAccountHintPlayStore": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi în Google Play. Această acțiune nu poate fi anulată."
+    "deleteAccountHintPlayStore": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi în Google Play. Această acțiune nu poate fi anulată.",
+    "deleteAccountHintElsewhere": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi acolo unde l-ai cumpărat. Această acțiune nu poate fi anulată."
   },
   "backup": {
     "title": "Copie de rezervă",
@@ -3579,7 +3581,8 @@
       "talk": "Vorbește cu Mera oricând",
       "headlines": "Titluri pe țară",
       "browser": "Browser în aplicație",
-      "reminders": "Mementouri zilnice"
+      "reminders": "Mementouri zilnice",
+      "cloud": "Chat în cloud privat"
     }
   }
 }

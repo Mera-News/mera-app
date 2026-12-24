@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Imeshindikana kufikia Google Play. Jaribu tena.",
     "redeemCode": "Tumia msimbo",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play inakubali misimbo ya punguzo ndani ya ununuzi. Gusa Angalia mipango, chagua mpango, fungua njia ya malipo kwenye skrini ya Google, gusa Weka msimbo wa ukombozi kisha weka msimbo wako."
+    "redeemAndroidBody": "Google Play inakubali misimbo ya punguzo ndani ya ununuzi. Gusa Angalia mipango, chagua mpango, fungua njia ya malipo kwenye skrini ya Google, gusa Weka msimbo wa ukombozi kisha weka msimbo wako.",
+    "billedElsewhere": "Malipo ya mpango wako yanafanywa kupitia duka la programu ulikoununua. Unaweza kuubadilisha au kuughairi huko."
   },
   "feed": {
     "allCaughtUp": "Umepata kila kitu kinachokuhusu.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Kumbukumbu ya mlisho imefutwa",
     "feedCacheClearedBody": "Mera inapakua na kupima habari zako tena.",
     "deleteAccountHintAppStore": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi kwenye App Store. Hii haiwezi kutenduliwa.",
-    "deleteAccountHintPlayStore": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi kwenye Google Play. Hii haiwezi kutenduliwa."
+    "deleteAccountHintPlayStore": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi kwenye Google Play. Hii haiwezi kutenduliwa.",
+    "deleteAccountHintElsewhere": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi ulikoununua. Hii haiwezi kutenduliwa."
   },
   "backup": {
     "title": "Nakala ya akiba",
@@ -3506,7 +3508,8 @@
       "talk": "Ongea na Mera muda wowote",
       "headlines": "Vichwa vya habari kwa nchi",
       "browser": "Kivinjari cha ndani",
-      "reminders": "Vikumbusho vya kila siku"
+      "reminders": "Vikumbusho vya kila siku",
+      "cloud": "Mazungumzo ya Wingu binafsi"
     }
   }
 }

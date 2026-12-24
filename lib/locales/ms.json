@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Tidak dapat mencapai Google Play. Cuba lagi.",
     "redeemCode": "Tebus kod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play menerima kod promosi dalam proses pembelian. Ketik Lihat pelan, pilih pelan, buka kaedah pembayaran pada skrin Google, ketik Tebus kod dan masukkan kod anda."
+    "redeemAndroidBody": "Google Play menerima kod promosi dalam proses pembelian. Ketik Lihat pelan, pilih pelan, buka kaedah pembayaran pada skrin Google, ketik Tebus kod dan masukkan kod anda.",
+    "billedElsewhere": "Pelan anda dibilkan melalui kedai aplikasi tempat anda membelinya. Anda boleh menukar atau membatalkannya di sana."
   },
   "feed": {
     "allCaughtUp": "Anda sudah tahu semua yang memberi kesan kepada anda.",
@@ -998,7 +999,8 @@
     "feedCacheClearedTitle": "Cache suapan dikosongkan",
     "feedCacheClearedBody": "Mera sedang mengambil dan menilai semula berita anda.",
     "deleteAccountHintAppStore": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya dalam App Store. Tindakan ini tidak boleh dibatalkan.",
-    "deleteAccountHintPlayStore": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya dalam Google Play. Tindakan ini tidak boleh dibatalkan."
+    "deleteAccountHintPlayStore": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya dalam Google Play. Tindakan ini tidak boleh dibatalkan.",
+    "deleteAccountHintElsewhere": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya di tempat anda membelinya. Tindakan ini tidak boleh dibatalkan."
   },
   "backup": {
     "title": "Sandaran",
@@ -3433,7 +3435,8 @@
       "talk": "Sembang dengan Mera 24/7",
       "headlines": "Tajuk utama ikut negara",
       "browser": "Pelayar dalam aplikasi",
-      "reminders": "Peringatan harian"
+      "reminders": "Peringatan harian",
+      "cloud": "Sembang di Awan persendirian"
     }
   }
 }

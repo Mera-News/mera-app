@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Doedd dim modd cyrraedd Google Play. Rhowch gynnig arall arni.",
     "redeemCode": "Defnyddio cod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Mae Google Play yn derbyn codau hyrwyddo o fewn y pryniant. Tapiwch Gweld cynlluniau, dewiswch gynllun, agorwch y dull talu ar sgrin Google, tapiwch Adbrynu cod a rhowch eich cod."
+    "redeemAndroidBody": "Mae Google Play yn derbyn codau hyrwyddo o fewn y pryniant. Tapiwch Gweld cynlluniau, dewiswch gynllun, agorwch y dull talu ar sgrin Google, tapiwch Adbrynu cod a rhowch eich cod.",
+    "billedElsewhere": "Codir tâl am eich cynllun drwy'r siop apiau lle gwnaethoch ei brynu. Gallwch ei newid neu ei ganslo yno."
   },
   "feed": {
     "allCaughtUp": "Rydych chi wedi dal i fyny ar bopeth sy'n effeithio arnoch.",
@@ -1173,7 +1174,8 @@
     "feedCacheClearedTitle": "Storfa'r porthiant wedi'i chlirio",
     "feedCacheClearedBody": "Mae Mera yn nôl ac yn sgorio eich newyddion eto.",
     "deleteAccountHintAppStore": "Eich cyfrif a phopeth mae Mera yn ei gadw ar y ffôn hwn. Mae tanysgrifiad o'r siop yn parhau nes i chi ei ganslo yn yr App Store. Ni ellir dadwneud hyn.",
-    "deleteAccountHintPlayStore": "Eich cyfrif a phopeth mae Mera yn ei gadw ar y ffôn hwn. Mae tanysgrifiad o'r siop yn parhau nes i chi ei ganslo yn Google Play. Ni ellir dadwneud hyn."
+    "deleteAccountHintPlayStore": "Eich cyfrif a phopeth mae Mera yn ei gadw ar y ffôn hwn. Mae tanysgrifiad o'r siop yn parhau nes i chi ei ganslo yn Google Play. Ni ellir dadwneud hyn.",
+    "deleteAccountHintElsewhere": "Eich cyfrif a phopeth mae Mera yn ei gadw ar y ffôn hwn. Mae tanysgrifiad o'r siop yn parhau nes i chi ei ganslo lle gwnaethoch ei brynu. Ni ellir dadwneud hyn."
   },
   "backup": {
     "title": "Copi wrth gefn",
@@ -3798,7 +3800,8 @@
       "talk": "Sgwrsio â Mera unrhyw bryd",
       "headlines": "Penawdau fesul gwlad",
       "browser": "Porwr yn yr ap",
-      "reminders": "Atgoffiadau dyddiol"
+      "reminders": "Atgoffiadau dyddiol",
+      "cloud": "Sgwrs yn y cwmwl preifat"
     }
   }
 }

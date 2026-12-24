@@ -9,6 +9,8 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { routeBlocksRestart } from '@/lib/app-restart';
 import { getCurrentPathname } from '@/lib/nav-state';
+import { getPlanPaidElsewhere } from '@/lib/revenuecat';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useReadHold, utcDay } from '@/lib/subscription/read-hold';
 import { useUpgradeFrom } from './ReadHoldUpgradeButton';
 
@@ -24,7 +26,9 @@ function busyRoute(): boolean {
 export default function AutoPaywallHost(): null {
     const from = useUpgradeFrom();
     const { resetAt } = useReadHold();
-    const day = from && resetAt != null ? utcDay(resetAt) : null;
+    // A plan paid in the other store cannot be raised here, so nothing opens by itself.
+    const elsewhere = useSubscriptionStore((s) => getPlanPaidElsewhere(s.customerInfo) !== null);
+    const day = from && !elsewhere && resetAt != null ? utcDay(resetAt) : null;
 
     useEffect(() => {
         if (!day) return;

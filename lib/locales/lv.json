@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Neizdevās sazināties ar Google Play. Mēģini vēlreiz.",
     "redeemCode": "Izmantot kodu",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play pieņem promo kodus pirkuma laikā. Pieskarieties Skatīt plānus, izvēlieties plānu, atveriet maksājuma metodi Google ekrānā, pieskarieties Izmantot kodu un ievadiet savu kodu."
+    "redeemAndroidBody": "Google Play pieņem promo kodus pirkuma laikā. Pieskarieties Skatīt plānus, izvēlieties plānu, atveriet maksājuma metodi Google ekrānā, pieskarieties Izmantot kodu un ievadiet savu kodu.",
+    "billedElsewhere": "Maksa par tavu plānu tiek iekasēta lietotņu veikalā, kurā to iegādājies. Tur vari to mainīt vai atcelt."
   },
   "feed": {
     "allCaughtUp": "Esi iepazinies ar visu, kas tevi ietekmē.",
@@ -1068,7 +1069,8 @@
     "feedCacheClearedTitle": "Plūsmas kešatmiņa notīrīta",
     "feedCacheClearedBody": "Mera atkal iegūst un novērtē tavas ziņas.",
     "deleteAccountHintAppStore": "Tavs konts un viss, ko Mera glabā šajā tālrunī. Abonements App Store turpinās darboties, līdz to atcelsi. To nevar atsaukt.",
-    "deleteAccountHintPlayStore": "Tavs konts un viss, ko Mera glabā šajā tālrunī. Abonements Google Play turpinās darboties, līdz to atcelsi. To nevar atsaukt."
+    "deleteAccountHintPlayStore": "Tavs konts un viss, ko Mera glabā šajā tālrunī. Abonements Google Play turpinās darboties, līdz to atcelsi. To nevar atsaukt.",
+    "deleteAccountHintElsewhere": "Tavs konts un viss, ko Mera glabā šajā tālrunī. Abonements lietotņu veikalā, kurā to iegādājies, turpinās darboties, līdz to atcelsi. To nevar atsaukt."
   },
   "backup": {
     "title": "Dublēšana",
@@ -3579,7 +3581,8 @@
       "talk": "Runā ar Mera jebkad",
       "headlines": "Virsraksti pa valstīm",
       "browser": "Iebūvēts pārlūks",
-      "reminders": "Ikdienas atgādinājumi"
+      "reminders": "Ikdienas atgādinājumi",
+      "cloud": "Tērzēšana privātajā mākonī"
     }
   }
 }

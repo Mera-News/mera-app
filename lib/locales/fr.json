@@ -668,7 +668,8 @@
     "feedCacheClearedTitle": "Cache du fil vidé",
     "feedCacheClearedBody": "Mera récupère et évalue à nouveau vos actualités.",
     "deleteAccountHintAppStore": "Votre compte et tout ce que Mera conserve sur ce téléphone. Un abonnement pris via un store reste actif tant que vous ne l'annulez pas dans l'App Store. Cette action est irréversible.",
-    "deleteAccountHintPlayStore": "Votre compte et tout ce que Mera conserve sur ce téléphone. Un abonnement pris via un store reste actif tant que vous ne l'annulez pas dans Google Play. Cette action est irréversible."
+    "deleteAccountHintPlayStore": "Votre compte et tout ce que Mera conserve sur ce téléphone. Un abonnement pris via un store reste actif tant que vous ne l'annulez pas dans Google Play. Cette action est irréversible.",
+    "deleteAccountHintElsewhere": "Votre compte et tout ce que Mera conserve sur ce téléphone. Un abonnement pris via un store reste actif tant que vous ne l'annulez pas là où vous l'avez acheté. Cette action est irréversible."
   },
   "preferences": {
     "notifications": "Notifications",
@@ -1045,7 +1046,8 @@
     "restoreFailedPlayStore": "Impossible de joindre Google Play. Réessayez.",
     "redeemCode": "Utiliser un code",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play accepte les codes promo lors de l'achat. Appuyez sur Voir les abonnements, choisissez une offre, ouvrez le mode de paiement sur l'écran de Google, appuyez sur Utiliser un code promo et saisissez votre code."
+    "redeemAndroidBody": "Google Play accepte les codes promo lors de l'achat. Appuyez sur Voir les abonnements, choisissez une offre, ouvrez le mode de paiement sur l'écran de Google, appuyez sur Utiliser un code promo et saisissez votre code.",
+    "billedElsewhere": "Votre abonnement est facturé par le store où vous l'avez acheté. Vous pouvez l'y modifier ou l'annuler."
   },
   "tabs": {
     "deck": "Fil d'actu",
@@ -3522,7 +3524,8 @@
       "talk": "Discuter avec Mera",
       "headlines": "Titres par pays",
       "browser": "Navigateur intégré",
-      "reminders": "Rappels quotidiens"
+      "reminders": "Rappels quotidiens",
+      "cloud": "Chat dans le Cloud privé"
     }
   }
 }

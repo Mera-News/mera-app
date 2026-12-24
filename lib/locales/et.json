@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Google Play'ga ei õnnestunud ühendust luua. Proovi uuesti.",
     "redeemCode": "Lunasta kood",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play võtab promokoodid ostu käigus vastu. Puuduta valikut Vaata pakette, vali pakett ja ava makseviis Google'i ekraanil, puuduta valikut Lunasta kood ja sisesta oma kood."
+    "redeemAndroidBody": "Google Play võtab promokoodid ostu käigus vastu. Puuduta valikut Vaata pakette, vali pakett ja ava makseviis Google'i ekraanil, puuduta valikut Lunasta kood ja sisesta oma kood.",
+    "billedElsewhere": "Sinu paketi arve esitatakse selle rakenduste poe kaudu, kust selle ostsid. Seal saad seda muuta või tühistada."
   },
   "feed": {
     "allCaughtUp": "Oled kõigest, mis sind puudutab, kursis.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Voo vahemälu tühjendatud",
     "feedCacheClearedBody": "Mera laadib ja hindab sinu uudiseid uuesti.",
     "deleteAccountHintAppStore": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle App Store'is. Seda ei saa tagasi võtta.",
-    "deleteAccountHintPlayStore": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle Google Play'is. Seda ei saa tagasi võtta."
+    "deleteAccountHintPlayStore": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle Google Play'is. Seda ei saa tagasi võtta.",
+    "deleteAccountHintElsewhere": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle seal, kust selle ostsid. Seda ei saa tagasi võtta."
   },
   "backup": {
     "title": "Varukoopia",
@@ -3506,7 +3508,8 @@
       "talk": "Räägi Meraga igal ajal",
       "headlines": "Pealkirjad riigi kaupa",
       "browser": "Rakendusesisene brauser",
-      "reminders": "Meeldetuletus iga päev"
+      "reminders": "Meeldetuletus iga päev",
+      "cloud": "Vestlus privaatses pilves"
     }
   }
 }

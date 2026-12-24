@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nismo se mogli spojiti na Google Play. Pokušaj ponovno.",
     "redeemCode": "Unovči kod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play prihvaća promo kodove unutar kupnje. Dodirnite Prikaži planove, odaberite plan, otvorite način plaćanja na Googleovu zaslonu, dodirnite Unovči kod i unesite svoj kod."
+    "redeemAndroidBody": "Google Play prihvaća promo kodove unutar kupnje. Dodirnite Prikaži planove, odaberite plan, otvorite način plaćanja na Googleovu zaslonu, dodirnite Unovči kod i unesite svoj kod.",
+    "billedElsewhere": "Pretplata se naplaćuje putem trgovine aplikacija u kojoj je kupljena. Tamo je možeš promijeniti ili otkazati."
   },
   "feed": {
     "allCaughtUp": "Sve što utječe na tebe već je pregledano.",
@@ -1068,7 +1069,8 @@
     "feedCacheClearedTitle": "Predmemorija feeda obrisana",
     "feedCacheClearedBody": "Mera ponovno preuzima i ocjenjuje tvoje vijesti.",
     "deleteAccountHintAppStore": "Tvoj račun i sve što Mera čuva na ovom telefonu. Pretplata iz trgovine nastavlja se dok je ne otkažeš u App Storeu. Ovo se ne može poništiti.",
-    "deleteAccountHintPlayStore": "Tvoj račun i sve što Mera čuva na ovom telefonu. Pretplata iz trgovine nastavlja se dok je ne otkažeš u Google Playu. Ovo se ne može poništiti."
+    "deleteAccountHintPlayStore": "Tvoj račun i sve što Mera čuva na ovom telefonu. Pretplata iz trgovine nastavlja se dok je ne otkažeš u Google Playu. Ovo se ne može poništiti.",
+    "deleteAccountHintElsewhere": "Tvoj račun i sve što Mera čuva na ovom telefonu. Pretplata iz trgovine nastavlja se dok je ne otkažeš ondje gdje je kupljena. Ovo se ne može poništiti."
   },
   "backup": {
     "title": "Sigurnosna kopija",
@@ -3579,7 +3581,8 @@
       "talk": "Razgovor s Merom bilo kad",
       "headlines": "Naslovi po državama",
       "browser": "Ugrađeni preglednik",
-      "reminders": "Dnevni podsjetnici"
+      "reminders": "Dnevni podsjetnici",
+      "cloud": "Razgovor u privatnom oblaku"
     }
   }
 }

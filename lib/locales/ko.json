@@ -642,7 +642,8 @@
     "feedCacheClearedTitle": "피드 캐시를 지웠어요",
     "feedCacheClearedBody": "메라가 뉴스를 다시 가져와 점수를 매기고 있어요.",
     "deleteAccountHintAppStore": "계정과 메라가 이 휴대폰에 보관하는 모든 것이 삭제됩니다. 스토어 구독은 App Store에서 해지할 때까지 계속 유지됩니다. 이 작업은 되돌릴 수 없습니다.",
-    "deleteAccountHintPlayStore": "계정과 메라가 이 휴대폰에 보관하는 모든 것이 삭제됩니다. 스토어 구독은 Google Play에서 해지할 때까지 계속 유지됩니다. 이 작업은 되돌릴 수 없습니다."
+    "deleteAccountHintPlayStore": "계정과 메라가 이 휴대폰에 보관하는 모든 것이 삭제됩니다. 스토어 구독은 Google Play에서 해지할 때까지 계속 유지됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "deleteAccountHintElsewhere": "계정과 메라가 이 휴대폰에 보관하는 모든 것이 삭제됩니다. 스토어 구독은 구매한 곳에서 해지할 때까지 계속 유지됩니다. 이 작업은 되돌릴 수 없습니다."
   },
   "preferences": {
     "notifications": "알림",
@@ -1019,7 +1020,8 @@
     "restoreFailedPlayStore": "Google Play에 연결할 수 없습니다. 다시 시도해 주세요.",
     "redeemCode": "코드 사용하기",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play에서는 구매 과정에서 프로모션 코드를 입력할 수 있어요. '요금제 보기'를 누르고 요금제를 고른 뒤, Google 화면에서 결제 수단을 열고 '코드 사용'을 누른 다음 코드를 입력하세요."
+    "redeemAndroidBody": "Google Play에서는 구매 과정에서 프로모션 코드를 입력할 수 있어요. '요금제 보기'를 누르고 요금제를 고른 뒤, Google 화면에서 결제 수단을 열고 '코드 사용'을 누른 다음 코드를 입력하세요.",
+    "billedElsewhere": "요금제는 구매한 앱 스토어를 통해 결제됩니다. 해당 스토어에서 변경하거나 취소할 수 있습니다."
   },
   "tabs": {
     "deck": "피드",
@@ -3483,7 +3485,8 @@
       "talk": "언제든 메라와 대화",
       "headlines": "국가별 헤드라인",
       "browser": "앱 내 브라우저",
-      "reminders": "매일 알림"
+      "reminders": "매일 알림",
+      "cloud": "프라이빗 클라우드 채팅"
     }
   }
 }

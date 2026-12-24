@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Google Playhin ei saatu yhteyttä. Yritä uudelleen.",
     "redeemCode": "Lunasta koodi",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play käsittelee tarjouskoodit ostoprosessin aikana. Napauta Näytä tilaukset, valitse tilaus, avaa maksutapa Googlen näytöllä, napauta Lunasta koodi ja syötä koodisi."
+    "redeemAndroidBody": "Google Play käsittelee tarjouskoodit ostoprosessin aikana. Napauta Näytä tilaukset, valitse tilaus, avaa maksutapa Googlen näytöllä, napauta Lunasta koodi ja syötä koodisi.",
+    "billedElsewhere": "Tilauksesi laskutus kulkee sen sovelluskaupan kautta, josta ostit sen. Voit muuttaa tilausta tai peruuttaa sen siellä."
   },
   "feed": {
     "allCaughtUp": "Olet ajan tasalla kaikesta, mikä vaikuttaa sinuun.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Syötteen välimuisti tyhjennetty",
     "feedCacheClearedBody": "Mera hakee ja pisteyttää uutisesi uudelleen.",
     "deleteAccountHintAppStore": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen App Storessa. Tätä ei voi perua.",
-    "deleteAccountHintPlayStore": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen Google Playssa. Tätä ei voi perua."
+    "deleteAccountHintPlayStore": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen Google Playssa. Tätä ei voi perua.",
+    "deleteAccountHintElsewhere": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen siellä, mistä ostit sen. Tätä ei voi perua."
   },
   "backup": {
     "title": "Varmuuskopio",
@@ -3506,7 +3508,8 @@
       "talk": "Mera vastaa milloin vain",
       "headlines": "Päauutiset maittain",
       "browser": "Sovelluksen selain",
-      "reminders": "Päivittäiset muistutukset"
+      "reminders": "Päivittäiset muistutukset",
+      "cloud": "Chat yksityisessä pilvessä"
     }
   }
 }

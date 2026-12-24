@@ -475,6 +475,33 @@ export function getActiveEntitlementInfo(
 }
 
 /**
+ * The active Individual or Professional plan when this phone's store does not bill it (the other store, a grant of
+ * ours), or null. Buying here would start a second subscription next to it, so the paywall stays shut.
+ */
+export function getPlanPaidElsewhere(
+  info: CustomerInfo | null | undefined,
+): PurchasesEntitlementInfo | null {
+  const tier = getActiveTier(info);
+  if (tier !== 'individual' && tier !== 'professional') return null;
+  const here = Platform.OS === 'ios' ? ['APP_STORE', 'MAC_APP_STORE'] : ['PLAY_STORE'];
+  const held = getActiveEntitlementInfo(info);
+  return held && ![...here, 'TEST_STORE'].includes(held.store) ? held : null;
+}
+
+/**
+ * The ending of the strings that name the store billing this plan (`subscription.billed*`). `Elsewhere` names none:
+ * an iPhone must not name Google Play (App Review 2.3.10). With no plan, or a grant, it is this phone's store.
+ */
+export function billingStoreWords(
+  info: CustomerInfo | null | undefined,
+): 'AppStore' | 'PlayStore' | 'Elsewhere' {
+  const elsewhere = getPlanPaidElsewhere(info);
+  const ios = Platform.OS === 'ios';
+  if (!elsewhere || elsewhere.store === 'PROMOTIONAL') return ios ? 'AppStore' : 'PlayStore';
+  return !ios && elsewhere.store === 'APP_STORE' ? 'AppStore' : 'Elsewhere';
+}
+
+/**
  * Flatten `customerInfo.subscriptionsByProductIdentifier` to the handful of
  * fields that would reveal a *pending* plan change (a deferred App Store
  * upgrade/downgrade that takes effect at the next renewal).

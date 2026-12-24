@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Ni bilo mogoče doseči Google Play. Poskusite znova.",
     "redeemCode": "Unovčite kodo",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play sprejme promocijske kode med nakupom. Tapnite Ogled načrtov, izberite načrt, na zaslonu Googla odprite način plačila, tapnite Unovči kodo in vnesite svojo kodo."
+    "redeemAndroidBody": "Google Play sprejme promocijske kode med nakupom. Tapnite Ogled načrtov, izberite načrt, na zaslonu Googla odprite način plačila, tapnite Unovči kodo in vnesite svojo kodo.",
+    "billedElsewhere": "Vaša naročnina se zaračunava prek trgovine z aplikacijami, v kateri ste jo kupili. Tam jo lahko spremenite ali prekličete."
   },
   "feed": {
     "allCaughtUp": "Ste na tekočem z vsem, kar vas zadeva.",
@@ -1103,7 +1104,8 @@
     "feedCacheClearedTitle": "Predpomnilnik toka je počiščen",
     "feedCacheClearedBody": "Mera znova prenaša in ocenjuje vaše novice.",
     "deleteAccountHintAppStore": "Vaš račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličete v App Store. Tega ni mogoče razveljaviti.",
-    "deleteAccountHintPlayStore": "Vaš račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličete v Google Play. Tega ni mogoče razveljaviti."
+    "deleteAccountHintPlayStore": "Vaš račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličete v Google Play. Tega ni mogoče razveljaviti.",
+    "deleteAccountHintElsewhere": "Vaš račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličete tam, kjer ste jo kupili. Tega ni mogoče razveljaviti."
   },
   "backup": {
     "title": "Varnostna kopija",
@@ -3652,7 +3654,8 @@
       "talk": "Klepet z Mero kadar koli",
       "headlines": "Glavne novice po državah",
       "browser": "Brskalnik v aplikaciji",
-      "reminders": "Dnevni opomniki"
+      "reminders": "Dnevni opomniki",
+      "cloud": "Klepet v zasebnem oblaku"
     }
   }
 }

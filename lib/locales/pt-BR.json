@@ -664,7 +664,8 @@
     "feedCacheClearedTitle": "Cache do feed limpo",
     "feedCacheClearedBody": "A Mera está buscando e pontuando suas notícias de novo.",
     "deleteAccountHintAppStore": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la na App Store. Isso não dá para desfazer.",
-    "deleteAccountHintPlayStore": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la no Google Play. Isso não dá para desfazer."
+    "deleteAccountHintPlayStore": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la no Google Play. Isso não dá para desfazer.",
+    "deleteAccountHintElsewhere": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la onde a comprou. Isso não dá para desfazer."
   },
   "preferences": {
     "notifications": "Notificações",
@@ -1041,7 +1042,8 @@
     "restoreFailedPlayStore": "Não foi possível acessar o Google Play. Tente novamente.",
     "redeemCode": "Resgatar um código",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "O Google Play aceita códigos promocionais durante a compra. Toque em Ver planos, escolha um plano, abra a forma de pagamento na tela do Google, toque em Resgatar código e digite seu código."
+    "redeemAndroidBody": "O Google Play aceita códigos promocionais durante a compra. Toque em Ver planos, escolha um plano, abra a forma de pagamento na tela do Google, toque em Resgatar código e digite seu código.",
+    "billedElsewhere": "Seu plano é cobrado pela loja de apps onde você o comprou. Você pode alterar ou cancelar o plano por lá."
   },
   "tabs": {
     "deck": "Feed",
@@ -3517,7 +3519,8 @@
       "talk": "Converse com a Mera 24h",
       "headlines": "Manchetes por país",
       "browser": "Navegador no app",
-      "reminders": "Lembretes diários"
+      "reminders": "Lembretes diários",
+      "cloud": "Chat na Nuvem privada"
     }
   }
 }

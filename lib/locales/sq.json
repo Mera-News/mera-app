@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nuk u arrit Google Play. Provo përsëri.",
     "redeemCode": "Përdor një kod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play i pranon kodet promocionale brenda blerjes. Prek Shiko planet, zgjidh një plan, hap metodën e pagesës në ekranin e Google, prek Shpenzo kodin dhe shkruaj kodin tënd."
+    "redeemAndroidBody": "Google Play i pranon kodet promocionale brenda blerjes. Prek Shiko planet, zgjidh një plan, hap metodën e pagesës në ekranin e Google, prek Shpenzo kodin dhe shkruaj kodin tënd.",
+    "billedElsewhere": "Plani yt faturohet përmes dyqanit të aplikacioneve ku e ke blerë. Mund ta ndryshosh ose ta anulosh atje."
   },
   "feed": {
     "allCaughtUp": "Je në rregull me çdo gjë që të prek.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Memoria e lajmeve u pastrua",
     "feedCacheClearedBody": "Mera po i merr dhe i vlerëson përsëri lajmet e tua.",
     "deleteAccountHintAppStore": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh në App Store. Kjo nuk mund të zhbëhet.",
-    "deleteAccountHintPlayStore": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh në Google Play. Kjo nuk mund të zhbëhet."
+    "deleteAccountHintPlayStore": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh në Google Play. Kjo nuk mund të zhbëhet.",
+    "deleteAccountHintElsewhere": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh atje ku e ke blerë. Kjo nuk mund të zhbëhet."
   },
   "backup": {
     "title": "Kopja rezervë",
@@ -3506,7 +3508,8 @@
       "talk": "Fol me Mera në çdo kohë",
       "headlines": "Titujt sipas vendit",
       "browser": "Shfletuesi në aplikacion",
-      "reminders": "Rikujtues ditorë"
+      "reminders": "Rikujtues ditorë",
+      "cloud": "Biseda në Cloud privat"
     }
   }
 }

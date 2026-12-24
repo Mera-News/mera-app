@@ -6,6 +6,8 @@ import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { CONTENT_POLICY_URL, GITHUB_URL, PRIVACY_URL, RATE_APP_URLS, TERMS_URL, WEBSITE_URL } from '@/lib/config/branding';
 import { showFeedback } from '@/lib/feedback';
+import { billingStoreWords } from '@/lib/revenuecat';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useChatInCloud } from '@/lib/stores/mera-protocol-store';
 import { useDeleteAccountModal } from '@/lib/stores/ui-store';
@@ -16,7 +18,7 @@ import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Platform, Share, View } from 'react-native';
+import { Linking, Share, View } from 'react-native';
 import { TEXT_SIZE_LABEL_KEYS } from './DisplaySettingsScreen';
 import SettingsUsageCard from './SettingsUsageCard';
 import SupportIdCopy, { useSupportId } from './SupportIdCopy';
@@ -82,6 +84,7 @@ const AppPreferencesTab: React.FC = () => {
     } = useAppPreferences();
     const chatInCloud = useChatInCloud();
     useFocusEffect(refreshOnFocus);
+    const store = useSubscriptionStore((s) => billingStoreWords(s.customerInfo));
     const { exporting, exportHistory } = useExportHistory('AppPreferencesTab');
 
     const busy = <Spinner size="small" />;
@@ -242,10 +245,10 @@ const AppPreferencesTab: React.FC = () => {
             <Group>
                 <AccountRow testID="settings-row-phone" icon="smartphone" title={t('you.settings.signedInPhone')} />
             </Group>
-            {/* Under the account card: who sends receipts. Restore purchases lives on Manage plan. */}
+            {/* Under the account card: who sends receipts, or where a plan bought elsewhere is billed. Restore purchases lives on Manage plan. */}
             <View style={{ paddingHorizontal: 4, paddingTop: 8, paddingBottom: 12 }}>
                 <Text style={{ color: colors.ink3, fontSize: 13 }}>
-                    {t(Platform.OS === 'ios' ? 'subscription.invoicesAppStore' : 'subscription.invoicesPlayStore')}
+                    {t(store === 'Elsewhere' ? 'subscription.billedElsewhere' : `subscription.invoices${store}`)}
                 </Text>
             </View>
             <Group>
@@ -254,7 +257,7 @@ const AppPreferencesTab: React.FC = () => {
                     leadingIcon="delete-forever"
                     title={t('preferences.deleteAccount')}
                     titleColor={colors.negative}
-                    subtitle={t(Platform.OS === 'ios' ? 'manageData.deleteAccountHintAppStore' : 'manageData.deleteAccountHintPlayStore')}
+                    subtitle={t(`manageData.deleteAccountHint${store}`)}
                     trailing={deletingAccount ? busy : null}
                     onPress={() => void confirmDeleteAccount()}
                 />

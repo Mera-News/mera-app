@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Níorbh fhéidir teacht ar Google Play. Bain triail eile as.",
     "redeemCode": "Fuascail cód",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Glacann Google Play le códanna promóisin taobh istigh den cheannach. Tapáil Féach ar phleananna, roghnaigh plean, oscail an modh íocaíochta ar scáileán Google, tapáil Réadaigh cód agus cuir isteach do chód."
+    "redeemAndroidBody": "Glacann Google Play le códanna promóisin taobh istigh den cheannach. Tapáil Féach ar phleananna, roghnaigh plean, oscail an modh íocaíochta ar scáileán Google, tapáil Réadaigh cód agus cuir isteach do chód.",
+    "billedElsewhere": "Gearrtar táille as do phlean tríd an siopa aipeanna inar cheannaigh tú é. Is féidir leat é a athrú nó a chealú ansin."
   },
   "feed": {
     "allCaughtUp": "Tá an scéal iomlán agat faoi na rudaí a bhaineann leat.",
@@ -1138,7 +1139,8 @@
     "feedCacheClearedTitle": "Taisce an fhotha glanta",
     "feedCacheClearedBody": "Tá Mera ag tiomsú agus ag scórú do chuid nuachta arís.",
     "deleteAccountHintAppStore": "Do chuntas agus gach rud a choimeádann Mera ar an bhfón seo. Leanann síntiús siopa ar aghaidh go dtí go gcuireann tú deireadh leis san App Store. Ní féidir é seo a chealú.",
-    "deleteAccountHintPlayStore": "Do chuntas agus gach rud a choimeádann Mera ar an bhfón seo. Leanann síntiús siopa ar aghaidh go dtí go gcuireann tú deireadh leis i Google Play. Ní féidir é seo a chealú."
+    "deleteAccountHintPlayStore": "Do chuntas agus gach rud a choimeádann Mera ar an bhfón seo. Leanann síntiús siopa ar aghaidh go dtí go gcuireann tú deireadh leis i Google Play. Ní féidir é seo a chealú.",
+    "deleteAccountHintElsewhere": "Do chuntas agus gach rud a choimeádann Mera ar an bhfón seo. Leanann síntiús siopa ar aghaidh go dtí go gcuireann tú deireadh leis san áit inar cheannaigh tú é. Ní féidir é seo a chealú."
   },
   "backup": {
     "title": "Cúltaca",
@@ -3725,7 +3727,8 @@
       "talk": "Labhair le Mera am ar bith",
       "headlines": "Príomhscéalta de gach tír",
       "browser": "Brabhsálaí san aip",
-      "reminders": "Meabhrúcháin laethúla"
+      "reminders": "Meabhrúcháin laethúla",
+      "cloud": "Comhrá sa Scamall príobháideach"
     }
   }
 }

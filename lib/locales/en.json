@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Couldn't reach Google Play. Try again.",
     "redeemCode": "Redeem a code",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code.",
+    "billedElsewhere": "Your plan is billed through the store where you bought it. You can change or cancel it there."
   },
   "feed": {
     "allCaughtUp": "You're all caught up with what impacts you.",
@@ -1037,7 +1038,8 @@
     "feedCacheClearedTitle": "Feed cache cleared",
     "feedCacheClearedBody": "Mera is fetching and scoring your news again.",
     "deleteAccountHintAppStore": "Your account and everything Mera keeps on this phone. A store subscription keeps running until you cancel it in the App Store. This can't be undone.",
-    "deleteAccountHintPlayStore": "Your account and everything Mera keeps on this phone. A store subscription keeps running until you cancel it in Google Play. This can't be undone."
+    "deleteAccountHintPlayStore": "Your account and everything Mera keeps on this phone. A store subscription keeps running until you cancel it in Google Play. This can't be undone.",
+    "deleteAccountHintElsewhere": "Your account and everything Mera keeps on this phone. A store subscription keeps running until you cancel it where you bought it. This can't be undone."
   },
   "welcomeBack": {
     "title": "Welcome back to {{plan}}",
@@ -3510,7 +3512,8 @@
       "talk": "Talk to Mera anytime",
       "headlines": "Headlines by country",
       "browser": "In-app browser",
-      "reminders": "Daily reminders"
+      "reminders": "Daily reminders",
+      "cloud": "Chat in Private cloud"
     }
   }
 }

@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nepavyko pasiekti Google Play. Bandykite dar kartą.",
     "redeemCode": "Panaudoti kodą",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Promo kodus Google Play priima pirkimo metu. Palieskite Žiūrėti planus, pasirinkite planą, atidarykite mokėjimo būdą Google ekrane, palieskite Įvesti kodą ir įveskite savo kodą."
+    "redeemAndroidBody": "Promo kodus Google Play priima pirkimo metu. Palieskite Žiūrėti planus, pasirinkite planą, atidarykite mokėjimo būdą Google ekrane, palieskite Įvesti kodą ir įveskite savo kodą.",
+    "billedElsewhere": "Už planą mokama per programų parduotuvę, kurioje jį įsigijote. Ten galite jį pakeisti arba atšaukti."
   },
   "feed": {
     "allCaughtUp": "Viskas, kas jus paveikia, jau peržiūrėta.",
@@ -1103,7 +1104,8 @@
     "feedCacheClearedTitle": "Naujienų srovės talpykla išvalyta",
     "feedCacheClearedBody": "Mera vėl parsisiunčia ir vertina tavo naujienas.",
     "deleteAccountHintAppStore": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata App Store veikia, kol ją atšaukiate ten. Šio veiksmo atšaukti negalima.",
-    "deleteAccountHintPlayStore": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata Google Play veikia, kol ją atšaukiate ten. Šio veiksmo atšaukti negalima."
+    "deleteAccountHintPlayStore": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata Google Play veikia, kol ją atšaukiate ten. Šio veiksmo atšaukti negalima.",
+    "deleteAccountHintElsewhere": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata programų parduotuvėje veikia, kol ją atšaukiate ten, kur įsigijote. Šio veiksmo atšaukti negalima."
   },
   "backup": {
     "title": "Atsarginė kopija",
@@ -3652,7 +3654,8 @@
       "talk": "Pokalbiai su Mera bet kada",
       "headlines": "Antraštės pagal šalį",
       "browser": "Naršyklė programėlėje",
-      "reminders": "Kasdieniai priminimai"
+      "reminders": "Kasdieniai priminimai",
+      "cloud": "Pokalbis privačiame debesyje"
     }
   }
 }

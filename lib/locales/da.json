@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Kunne ikke nå Google Play. Prøv igen.",
     "redeemCode": "Indløs en kode",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play tager promokoder under købet. Tryk på Se abonnementer, vælg et abonnement, åbn betalingsmetoden på Googles skærm, tryk på Indløs kode og indtast din kode."
+    "redeemAndroidBody": "Google Play tager promokoder under købet. Tryk på Se abonnementer, vælg et abonnement, åbn betalingsmetoden på Googles skærm, tryk på Indløs kode og indtast din kode.",
+    "billedElsewhere": "Dit abonnement faktureres via den appbutik, hvor du købte det. Du kan ændre eller opsige det der."
   },
   "feed": {
     "allCaughtUp": "Du har set alt, der betyder noget for dig.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Feedcache ryddet",
     "feedCacheClearedBody": "Mera henter og scorer dine nyheder igen.",
     "deleteAccountHintAppStore": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det i App Store. Dette kan ikke fortrydes.",
-    "deleteAccountHintPlayStore": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det i Google Play. Dette kan ikke fortrydes."
+    "deleteAccountHintPlayStore": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det i Google Play. Dette kan ikke fortrydes.",
+    "deleteAccountHintElsewhere": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det der, hvor du købte det. Dette kan ikke fortrydes."
   },
   "backup": {
     "title": "Sikkerhedskopi",
@@ -3506,7 +3508,8 @@
       "talk": "Tal med Mera når som helst",
       "headlines": "Overskrifter pr. land",
       "browser": "Browser i appen",
-      "reminders": "Daglige påmindelser"
+      "reminders": "Daglige påmindelser",
+      "cloud": "Chat i privat sky"
     }
   }
 }

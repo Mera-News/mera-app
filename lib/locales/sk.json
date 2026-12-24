@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Nepodarilo sa spojiť s Google Play. Skúste to znova.",
     "redeemCode": "Uplatniť kód",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play prijíma promo kódy priamo pri nákupe. Klepnite na Zobraziť plány, vyberte plán, na obrazovke Googlu otvorte spôsob platby, klepnite na Uplatniť kód a zadajte svoj kód."
+    "redeemAndroidBody": "Google Play prijíma promo kódy priamo pri nákupe. Klepnite na Zobraziť plány, vyberte plán, na obrazovke Googlu otvorte spôsob platby, klepnite na Uplatniť kód a zadajte svoj kód.",
+    "billedElsewhere": "Platba za predplatné prebieha cez obchod s aplikáciami, v ktorom ste ho kúpili. Tam ho môžete zmeniť alebo zrušiť."
   },
   "feed": {
     "allCaughtUp": "Vidíte všetko, čo sa vás týka.",
@@ -1103,7 +1104,8 @@
     "feedCacheClearedTitle": "Vyrovnávacia pamäť kanála vymazaná",
     "feedCacheClearedBody": "Mera znova sťahuje a hodnotí vaše správy.",
     "deleteAccountHintAppStore": "Váš účet a všetko, čo Mera uchováva v tomto telefóne. Predplatné v obchode pokračuje, kým ho nezrušíte v App Store. Toto sa nedá vrátiť späť.",
-    "deleteAccountHintPlayStore": "Váš účet a všetko, čo Mera uchováva v tomto telefóne. Predplatné v obchode pokračuje, kým ho nezrušíte v Google Play. Toto sa nedá vrátiť späť."
+    "deleteAccountHintPlayStore": "Váš účet a všetko, čo Mera uchováva v tomto telefóne. Predplatné v obchode pokračuje, kým ho nezrušíte v Google Play. Toto sa nedá vrátiť späť.",
+    "deleteAccountHintElsewhere": "Váš účet a všetko, čo Mera uchováva v tomto telefóne. Predplatné v obchode pokračuje, kým ho nezrušíte tam, kde ste ho kúpili. Toto sa nedá vrátiť späť."
   },
   "backup": {
     "title": "Záloha",
@@ -3652,7 +3654,8 @@
       "talk": "Chat s Merou kedykoľvek",
       "headlines": "Titulky podľa krajiny",
       "browser": "Prehliadač v aplikácii",
-      "reminders": "Denné pripomienky"
+      "reminders": "Denné pripomienky",
+      "cloud": "Chat v súkromnom cloude"
     }
   }
 }

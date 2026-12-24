@@ -642,7 +642,8 @@
     "feedCacheClearedTitle": "フィードのキャッシュを消去しました",
     "feedCacheClearedBody": "メラがニュースを取得し直してスコアを付けています。",
     "deleteAccountHintAppStore": "アカウントと、この電話にメラが保存しているすべてのデータが対象です。ストアのサブスクリプションは、App Storeで解約するまで続きます。この操作は元に戻せません。",
-    "deleteAccountHintPlayStore": "アカウントと、この電話にメラが保存しているすべてのデータが対象です。ストアのサブスクリプションは、Google Playで解約するまで続きます。この操作は元に戻せません。"
+    "deleteAccountHintPlayStore": "アカウントと、この電話にメラが保存しているすべてのデータが対象です。ストアのサブスクリプションは、Google Playで解約するまで続きます。この操作は元に戻せません。",
+    "deleteAccountHintElsewhere": "アカウントと、この電話にメラが保存しているすべてのデータが対象です。ストアのサブスクリプションは、購入元で解約するまで続きます。この操作は元に戻せません。"
   },
   "preferences": {
     "notifications": "通知",
@@ -1019,7 +1020,8 @@
     "restoreFailedPlayStore": "Google Play に接続できませんでした。もう一度お試しください。",
     "redeemCode": "コードを使用",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Playでは、購入の手続き中にプロモーションコードを入力できます。「プランを表示」をタップしてプランを選び、Googleの画面で支払い方法を開いて「コードを引き換え」をタップし、コードを入力してください。"
+    "redeemAndroidBody": "Google Playでは、購入の手続き中にプロモーションコードを入力できます。「プランを表示」をタップしてプランを選び、Googleの画面で支払い方法を開いて「コードを引き換え」をタップし、コードを入力してください。",
+    "billedElsewhere": "プランの請求は、購入したアプリストアを通じて行われます。変更や解約もそのストアでできます。"
   },
   "tabs": {
     "deck": "フィード",
@@ -3483,7 +3485,8 @@
       "talk": "いつでもメラと話す",
       "headlines": "国別の見出し",
       "browser": "アプリ内ブラウザ",
-      "reminders": "毎日のリマインダー"
+      "reminders": "毎日のリマインダー",
+      "cloud": "プライベートクラウドでのチャット"
     }
   }
 }

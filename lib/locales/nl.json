@@ -660,7 +660,8 @@
     "feedCacheClearedTitle": "Feedcache gewist",
     "feedCacheClearedBody": "Mera haalt je nieuws opnieuw op en beoordeelt het.",
     "deleteAccountHintAppStore": "Je account en alles wat Mera op deze telefoon bewaart. Een abonnement via de store blijft doorlopen totdat je het opzegt in de App Store. Dit kan niet ongedaan worden gemaakt.",
-    "deleteAccountHintPlayStore": "Je account en alles wat Mera op deze telefoon bewaart. Een abonnement via de store blijft doorlopen totdat je het opzegt in Google Play. Dit kan niet ongedaan worden gemaakt."
+    "deleteAccountHintPlayStore": "Je account en alles wat Mera op deze telefoon bewaart. Een abonnement via de store blijft doorlopen totdat je het opzegt in Google Play. Dit kan niet ongedaan worden gemaakt.",
+    "deleteAccountHintElsewhere": "Je account en alles wat Mera op deze telefoon bewaart. Een abonnement via de store blijft doorlopen totdat je het opzegt waar je het hebt gekocht. Dit kan niet ongedaan worden gemaakt."
   },
   "preferences": {
     "notifications": "Meldingen",
@@ -1037,7 +1038,8 @@
     "restoreFailedPlayStore": "Google Play kon niet worden bereikt. Probeer het opnieuw.",
     "redeemCode": "Code inwisselen",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play accepteert promotiecodes tijdens de aankoop. Tik op Abonnementen bekijken, kies een abonnement, open de betaalmethode op het scherm van Google, tik op Code inwisselen en voer je code in."
+    "redeemAndroidBody": "Google Play accepteert promotiecodes tijdens de aankoop. Tik op Abonnementen bekijken, kies een abonnement, open de betaalmethode op het scherm van Google, tik op Code inwisselen en voer je code in.",
+    "billedElsewhere": "Je abonnement wordt betaald via de store waar je het hebt gekocht. Daar kun je het wijzigen of opzeggen."
   },
   "tabs": {
     "deck": "Feed",
@@ -3509,7 +3511,8 @@
       "talk": "Altijd met Mera praten",
       "headlines": "Koppen per land",
       "browser": "Browser in de app",
-      "reminders": "Dagelijkse herinneringen"
+      "reminders": "Dagelijkse herinneringen",
+      "cloud": "Chat in Privécloud"
     }
   }
 }

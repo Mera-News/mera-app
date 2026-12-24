@@ -646,7 +646,8 @@
     "feedCacheClearedTitle": "Đã xóa bộ nhớ đệm nguồn tin",
     "feedCacheClearedBody": "Mera đang tải và chấm điểm tin tức của bạn lại.",
     "deleteAccountHintAppStore": "Tài khoản của bạn và mọi thứ Mera lưu trên điện thoại này. Gói đăng ký qua cửa hàng vẫn tiếp tục cho đến khi bạn hủy trên App Store. Không thể hoàn tác.",
-    "deleteAccountHintPlayStore": "Tài khoản của bạn và mọi thứ Mera lưu trên điện thoại này. Gói đăng ký qua cửa hàng vẫn tiếp tục cho đến khi bạn hủy trên Google Play. Không thể hoàn tác."
+    "deleteAccountHintPlayStore": "Tài khoản của bạn và mọi thứ Mera lưu trên điện thoại này. Gói đăng ký qua cửa hàng vẫn tiếp tục cho đến khi bạn hủy trên Google Play. Không thể hoàn tác.",
+    "deleteAccountHintElsewhere": "Tài khoản của bạn và mọi thứ Mera lưu trên điện thoại này. Gói đăng ký qua cửa hàng vẫn tiếp tục cho đến khi bạn hủy tại nơi bạn đã mua. Không thể hoàn tác."
   },
   "preferences": {
     "notifications": "Thông báo",
@@ -1023,7 +1024,8 @@
     "restoreFailedPlayStore": "Không thể kết nối với Google Play. Hãy thử lại.",
     "redeemCode": "Đổi mã",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play nhận mã khuyến mãi ngay trong lúc mua. Chạm vào Xem gói, chọn một gói, mở phương thức thanh toán trên màn hình của Google, chạm vào Đổi mã rồi nhập mã của bạn."
+    "redeemAndroidBody": "Google Play nhận mã khuyến mãi ngay trong lúc mua. Chạm vào Xem gói, chọn một gói, mở phương thức thanh toán trên màn hình của Google, chạm vào Đổi mã rồi nhập mã của bạn.",
+    "billedElsewhere": "Gói của bạn được thanh toán qua cửa hàng ứng dụng nơi bạn đã mua. Bạn có thể thay đổi hoặc hủy gói tại đó."
   },
   "tabs": {
     "deck": "Bảng tin",
@@ -3487,7 +3489,8 @@
       "talk": "Trò chuyện với Mera 24/7",
       "headlines": "Tiêu đề theo quốc gia",
       "browser": "Trình duyệt trong ứng dụng",
-      "reminders": "Nhắc nhở hằng ngày"
+      "reminders": "Nhắc nhở hằng ngày",
+      "cloud": "Chat trong Đám mây riêng"
     }
   }
 }

@@ -664,7 +664,8 @@
     "feedCacheClearedTitle": "Cache del feed svuotata",
     "feedCacheClearedBody": "Mera sta recuperando e valutando di nuovo le tue notizie.",
     "deleteAccountHintAppStore": "Il tuo account e tutto ciò che Mera conserva su questo telefono. Un abbonamento acquistato tramite lo store continua finché non lo annulli nell'App Store. Non si può annullare.",
-    "deleteAccountHintPlayStore": "Il tuo account e tutto ciò che Mera conserva su questo telefono. Un abbonamento acquistato tramite lo store continua finché non lo annulli in Google Play. Non si può annullare."
+    "deleteAccountHintPlayStore": "Il tuo account e tutto ciò che Mera conserva su questo telefono. Un abbonamento acquistato tramite lo store continua finché non lo annulli in Google Play. Non si può annullare.",
+    "deleteAccountHintElsewhere": "Il tuo account e tutto ciò che Mera conserva su questo telefono. Un abbonamento acquistato tramite lo store continua finché non lo annulli dove l'hai acquistato. Non si può annullare."
   },
   "preferences": {
     "notifications": "Notifiche",
@@ -1041,7 +1042,8 @@
     "restoreFailedPlayStore": "Impossibile raggiungere Google Play. Riprova.",
     "redeemCode": "Riscatta un codice",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play accetta i codici promozionali durante l'acquisto. Tocca Visualizza piani, scegli un piano, apri il metodo di pagamento nella schermata di Google, tocca Riscatta codice e inserisci il tuo codice."
+    "redeemAndroidBody": "Google Play accetta i codici promozionali durante l'acquisto. Tocca Visualizza piani, scegli un piano, apri il metodo di pagamento nella schermata di Google, tocca Riscatta codice e inserisci il tuo codice.",
+    "billedElsewhere": "Il tuo piano viene addebitato tramite lo store in cui l'hai acquistato. Puoi modificarlo o annullarlo lì."
   },
   "tabs": {
     "deck": "Notizie",
@@ -3517,7 +3519,8 @@
       "talk": "Parla con Mera quando vuoi",
       "headlines": "Titoli per paese",
       "browser": "Browser integrato",
-      "reminders": "Promemoria giornalieri"
+      "reminders": "Promemoria giornalieri",
+      "cloud": "Chat nel Cloud privato"
     }
   }
 }

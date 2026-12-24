@@ -660,7 +660,8 @@
     "feedCacheClearedTitle": "Feed-Cache geleert",
     "feedCacheClearedBody": "Mera lädt und bewertet deine Nachrichten gerade erneut.",
     "deleteAccountHintAppStore": "Dein Konto und alles, was Mera auf diesem Telefon speichert. Ein Abo über den Store läuft weiter, bis du es im App Store kündigst. Das kann nicht rückgängig gemacht werden.",
-    "deleteAccountHintPlayStore": "Dein Konto und alles, was Mera auf diesem Telefon speichert. Ein Abo über den Store läuft weiter, bis du es bei Google Play kündigst. Das kann nicht rückgängig gemacht werden."
+    "deleteAccountHintPlayStore": "Dein Konto und alles, was Mera auf diesem Telefon speichert. Ein Abo über den Store läuft weiter, bis du es bei Google Play kündigst. Das kann nicht rückgängig gemacht werden.",
+    "deleteAccountHintElsewhere": "Dein Konto und alles, was Mera auf diesem Telefon speichert. Ein Abo über den Store läuft weiter, bis du es dort kündigst, wo du es gekauft hast. Das kann nicht rückgängig gemacht werden."
   },
   "preferences": {
     "notifications": "Benachrichtigungen",
@@ -1037,7 +1038,8 @@
     "restoreFailedPlayStore": "Google Play ist nicht erreichbar. Versuche es erneut.",
     "redeemCode": "Code einlösen",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play nimmt Promo-Codes direkt beim Kauf entgegen. Tippe auf Tarife anzeigen, wähle einen Tarif, öffne die Zahlungsmethode auf Googles Bildschirm, tippe auf Code einlösen und gib deinen Code ein."
+    "redeemAndroidBody": "Google Play nimmt Promo-Codes direkt beim Kauf entgegen. Tippe auf Tarife anzeigen, wähle einen Tarif, öffne die Zahlungsmethode auf Googles Bildschirm, tippe auf Code einlösen und gib deinen Code ein.",
+    "billedElsewhere": "Dein Abo wird über den Store abgerechnet, in dem du es gekauft hast. Dort kannst du es ändern oder kündigen."
   },
   "tabs": {
     "deck": "Nachrichten",
@@ -3509,7 +3511,8 @@
       "talk": "Jederzeit mit Mera chatten",
       "headlines": "Schlagzeilen nach Land",
       "browser": "Browser in der App",
-      "reminders": "Tägliche Erinnerungen"
+      "reminders": "Tägliche Erinnerungen",
+      "cloud": "Chat in der Private Cloud"
     }
   }
 }

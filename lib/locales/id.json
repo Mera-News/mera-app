@@ -642,7 +642,8 @@
     "feedCacheClearedTitle": "Cache feed dihapus",
     "feedCacheClearedBody": "Mera sedang mengambil dan menilai berita kamu lagi.",
     "deleteAccountHintAppStore": "Akun Anda dan semua yang disimpan Mera di ponsel ini. Langganan toko tetap berjalan sampai Anda membatalkannya di App Store. Tindakan ini tidak dapat dibatalkan.",
-    "deleteAccountHintPlayStore": "Akun Anda dan semua yang disimpan Mera di ponsel ini. Langganan toko tetap berjalan sampai Anda membatalkannya di Google Play. Tindakan ini tidak dapat dibatalkan."
+    "deleteAccountHintPlayStore": "Akun Anda dan semua yang disimpan Mera di ponsel ini. Langganan toko tetap berjalan sampai Anda membatalkannya di Google Play. Tindakan ini tidak dapat dibatalkan.",
+    "deleteAccountHintElsewhere": "Akun Anda dan semua yang disimpan Mera di ponsel ini. Langganan toko tetap berjalan sampai Anda membatalkannya di tempat Anda membelinya. Tindakan ini tidak dapat dibatalkan."
   },
   "preferences": {
     "notifications": "Notifikasi",
@@ -1019,7 +1020,8 @@
     "restoreFailedPlayStore": "Tidak bisa menghubungi Google Play. Coba lagi.",
     "redeemCode": "Tukarkan kode",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play menerima kode promo di dalam proses pembelian. Ketuk Lihat paket, pilih paket, buka metode pembayaran di layar Google, ketuk Tukarkan kode, lalu masukkan kode Anda."
+    "redeemAndroidBody": "Google Play menerima kode promo di dalam proses pembelian. Ketuk Lihat paket, pilih paket, buka metode pembayaran di layar Google, ketuk Tukarkan kode, lalu masukkan kode Anda.",
+    "billedElsewhere": "Paket Anda ditagih melalui toko aplikasi tempat Anda membelinya. Anda dapat mengubah atau membatalkannya di sana."
   },
   "tabs": {
     "deck": "Umpan",
@@ -3483,7 +3485,8 @@
       "talk": "Chat Mera kapan saja",
       "headlines": "Judul utama tiap negara",
       "browser": "Peramban dalam aplikasi",
-      "reminders": "Pengingat harian"
+      "reminders": "Pengingat harian",
+      "cloud": "Chat di Cloud pribadi"
     }
   }
 }

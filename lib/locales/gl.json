@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Non se puido conectar con Google Play. Téntao de novo.",
     "redeemCode": "Canjear un código",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play admite códigos promocionais dentro da compra. Toca en Ver planos, escolle un plan, abre o método de pago na pantalla de Google, toca en Canjear código e introduce o teu código."
+    "redeemAndroidBody": "Google Play admite códigos promocionais dentro da compra. Toca en Ver planos, escolle un plan, abre o método de pago na pantalla de Google, toca en Canjear código e introduce o teu código.",
+    "billedElsewhere": "O teu plan cóbrase a través da tenda de aplicacións onde o compraches. Podes cambialo ou cancelalo alí."
   },
   "feed": {
     "allCaughtUp": "Xa estás al día do que che afecta.",
@@ -1068,7 +1069,8 @@
     "feedCacheClearedTitle": "Caché do feed borrada",
     "feedCacheClearedBody": "Mera está volvendo buscar e puntuar as túas noticias.",
     "deleteAccountHintAppStore": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles na App Store. Non se pode desfacer.",
-    "deleteAccountHintPlayStore": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles en Google Play. Non se pode desfacer."
+    "deleteAccountHintPlayStore": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles en Google Play. Non se pode desfacer.",
+    "deleteAccountHintElsewhere": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles onde a compraches. Non se pode desfacer."
   },
   "backup": {
     "title": "Copia de seguranza",
@@ -3579,7 +3581,8 @@
       "talk": "Falar con Mera a toda hora",
       "headlines": "Titulares por país",
       "browser": "Navegador integrado",
-      "reminders": "Recordatorios diarios"
+      "reminders": "Recordatorios diarios",
+      "cloud": "Chat na nube privada"
     }
   }
 }

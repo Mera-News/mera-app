@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Kunde inte nå Google Play. Försök igen.",
     "redeemCode": "Lös in en kod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play hanterar kampanjkoder i samband med köpet. Tryck på Visa abonnemang, välj ett abonnemang, öppna betalningsmetoden på Googles skärm, tryck på Lös in kod och ange din kod."
+    "redeemAndroidBody": "Google Play hanterar kampanjkoder i samband med köpet. Tryck på Visa abonnemang, välj ett abonnemang, öppna betalningsmetoden på Googles skärm, tryck på Lös in kod och ange din kod.",
+    "billedElsewhere": "Din prenumeration faktureras via appbutiken där du köpte den. Du kan ändra eller avsluta den där."
   },
   "feed": {
     "allCaughtUp": "Du har koll på allt som påverkar dig.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Flödescachen rensad",
     "feedCacheClearedBody": "Mera hämtar och poängsätter dina nyheter igen.",
     "deleteAccountHintAppStore": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den i App Store. Detta kan inte ångras.",
-    "deleteAccountHintPlayStore": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den i Google Play. Detta kan inte ångras."
+    "deleteAccountHintPlayStore": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den i Google Play. Detta kan inte ångras.",
+    "deleteAccountHintElsewhere": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den där du köpte den. Detta kan inte ångras."
   },
   "backup": {
     "title": "Säkerhetskopia",
@@ -3506,7 +3508,8 @@
       "talk": "Prata med Mera när du vill",
       "headlines": "Rubriker per land",
       "browser": "Webbläsare i appen",
-      "reminders": "Dagliga påminnelser"
+      "reminders": "Dagliga påminnelser",
+      "cloud": "Chatt i Privat moln"
     }
   }
 }

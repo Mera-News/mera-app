@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Kon nie Google Play bereik nie. Probeer weer.",
     "redeemCode": "Wissel 'n kode in",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play neem promo-kodes binne die aankoop aan. Tik op Bekyk planne, kies 'n plan, maak die betaalmetode oop op Google se skerm, tik op Los kode in en voer jou kode in."
+    "redeemAndroidBody": "Google Play neem promo-kodes binne die aankoop aan. Tik op Bekyk planne, kies 'n plan, maak die betaalmetode oop op Google se skerm, tik op Los kode in en voer jou kode in.",
+    "billedElsewhere": "Jou plan word gefaktureer deur die appwinkel waar jy dit gekoop het. Jy kan dit daar verander of kanselleer."
   },
   "feed": {
     "allCaughtUp": "Jy is op hoogte met alles wat jou raak.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Stroomkas leeggemaak",
     "feedCacheClearedBody": "Mera haal en tel jou nuus weer op.",
     "deleteAccountHintAppStore": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit in die App Store kanselleer. Dit kan nie ongedaan gemaak word nie.",
-    "deleteAccountHintPlayStore": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit in Google Play kanselleer. Dit kan nie ongedaan gemaak word nie."
+    "deleteAccountHintPlayStore": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit in Google Play kanselleer. Dit kan nie ongedaan gemaak word nie.",
+    "deleteAccountHintElsewhere": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit kanselleer waar jy dit gekoop het. Dit kan nie ongedaan gemaak word nie."
   },
   "backup": {
     "title": "Rugsteun",
@@ -3506,7 +3508,8 @@
       "talk": "Praat enige tyd met Mera",
       "headlines": "Opskrifte per land",
       "browser": "Blaaier binne die app",
-      "reminders": "Daaglikse herinnerings"
+      "reminders": "Daaglikse herinnerings",
+      "cloud": "Privaat wolk vir klets"
     }
   }
 }

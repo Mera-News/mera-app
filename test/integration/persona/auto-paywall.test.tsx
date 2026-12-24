@@ -65,16 +65,30 @@ it('never opens on Professional, on this phone, or over onboarding', async () =>
     useSubscriptionStore.setState({ serverTier: 'professional' });
     const a = await render(<AutoPaywallHost />);
     useSubscriptionStore.setState({ serverTier: 'starter' });
-    a.unmount();
+    await a.unmount();
     useMeraProtocolStore.setState({ processingMode: ProcessingMode.OnDevice });
     const b = await render(<AutoPaywallHost />);
-    b.unmount();
+    await b.unmount();
     useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
     setCurrentPathname('/logged-in/onboarding');
     await render(<AutoPaywallHost />);
     await new Promise((r) => setTimeout(r, 200));
     expect(push).not.toHaveBeenCalled();
     expect(await getSetting(AUTO_PAYWALL_KEY)).toBeNull();
+});
+
+it('never opens for a plan paid in another store: there is nothing to buy here', async () => {
+    const id = 'mera-news-individual-plan';
+    const paidIn = (store: string) => useSubscriptionStore.setState({ serverTier: 'individual', customerInfo: { entitlements: { active: { [id]: { identifier: id, store } } } } as never });
+    await setReadHold({ resetAt: tomorrow() });
+    paidIn('PLAY_STORE');
+    const other = await render(<AutoPaywallHost />);
+    await new Promise((r) => setTimeout(r, 500));
+    expect(push).not.toHaveBeenCalled();
+    await other.unmount();
+    paidIn('APP_STORE');
+    await render(<AutoPaywallHost />);
+    await waitFor(() => expect(push).toHaveBeenCalledWith(PLANS));
 });
 
 it('never opens while Mera AI is off (the locked screen owns it)', async () => {

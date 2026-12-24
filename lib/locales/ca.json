@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "No hem pogut connectar amb Google Play. Torna-ho a provar.",
     "redeemCode": "Bescanvia un codi",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play accepta codis promocionals dins de la compra. Toca Veure plans, tria un pla, obre el mètode de pagament a la pantalla de Google, toca Canvia el codi i introdueix el teu codi."
+    "redeemAndroidBody": "Google Play accepta codis promocionals dins de la compra. Toca Veure plans, tria un pla, obre el mètode de pagament a la pantalla de Google, toca Canvia el codi i introdueix el teu codi.",
+    "billedElsewhere": "El teu pla es cobra a través de la botiga d'aplicacions on el vas comprar. Allà el pots canviar o cancel·lar."
   },
   "feed": {
     "allCaughtUp": "Ja estàs al dia de tot el que t'afecta.",
@@ -1068,7 +1069,8 @@
     "feedCacheClearedTitle": "Memòria cau del feed esborrada",
     "feedCacheClearedBody": "Mera està tornant a obtenir i puntuar les teves notícies.",
     "deleteAccountHintAppStore": "El teu compte i tot el que Mera guarda en aquest telèfon. Una subscripció de la botiga continua activa fins que la cancel·lis a l'App Store. Això no es pot desfer.",
-    "deleteAccountHintPlayStore": "El teu compte i tot el que Mera guarda en aquest telèfon. Una subscripció de la botiga continua activa fins que la cancel·lis a Google Play. Això no es pot desfer."
+    "deleteAccountHintPlayStore": "El teu compte i tot el que Mera guarda en aquest telèfon. Una subscripció de la botiga continua activa fins que la cancel·lis a Google Play. Això no es pot desfer.",
+    "deleteAccountHintElsewhere": "El teu compte i tot el que Mera guarda en aquest telèfon. Una subscripció de la botiga continua activa fins que la cancel·lis on la vas comprar. Això no es pot desfer."
   },
   "backup": {
     "title": "Còpia de seguretat",
@@ -3579,7 +3581,8 @@
       "talk": "Parla amb Mera a tota hora",
       "headlines": "Titulars per país",
       "browser": "Navegador integrat",
-      "reminders": "Recordatoris diaris"
+      "reminders": "Recordatoris diaris",
+      "cloud": "Xat al núvol privat"
     }
   }
 }

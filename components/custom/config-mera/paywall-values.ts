@@ -37,10 +37,11 @@ function heldChoice(info: CustomerInfo | null, packages: Partial<Record<Choice, 
 /** What a year costs less than twelve months, in whole percent; 0 when it cannot be told. */
 function savingPercent(month?: PurchasesPackage, year?: PurchasesPackage): number {
     if (!month || !year || !(month.product.price > 0) || month.product.currencyCode !== year.product.currencyCode) return 0;
-    return Math.round((1 - year.product.price / (12 * month.product.price)) * 100);
+    // Rounded down, so the paywall never promises more than the store gives; the tiny part undoes float error.
+    return Math.floor((1 - year.product.price / (12 * month.product.price)) * 100 + 1e-9);
 }
 
-/** `phoneAi`: this phone can run Mera AI, which Free includes there. */
+/** `phoneAi`: Mera AI can run on this phone now, which Free includes, with unlimited reading. */
 export function paywallValues(offering: PurchasesOffering, info: CustomerInfo | null, phoneAi: boolean): CustomVariables {
     const { t } = i18next;
     const lang = i18next.language;
@@ -72,7 +73,7 @@ export function paywallValues(offering: PurchasesOffering, info: CustomerInfo | 
         picked: t('paywall.rows.picked'),
         why: t('paywall.rows.why'),
         talk: t('paywall.rows.talk'),
-        cloud: t('you.settings.privateCloud'),
+        cloud: t('paywall.rows.cloud'),
         headlines: t('paywall.rows.headlines'),
         search: t('world.search.placeholder'),
         translate: t('browser.settings.translateTitle'),

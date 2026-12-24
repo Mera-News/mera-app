@@ -718,7 +718,8 @@
     "feedCacheClearedTitle": "Pamięć podręczna kanału wyczyszczona",
     "feedCacheClearedBody": "Mera ponownie pobiera i ocenia Twoje wiadomości.",
     "deleteAccountHintAppStore": "Twoje konto i wszystko, co Mera przechowuje na tym telefonie. Subskrypcja w sklepie trwa, dopóki jej nie anulujesz w App Store. Nie można tego cofnąć.",
-    "deleteAccountHintPlayStore": "Twoje konto i wszystko, co Mera przechowuje na tym telefonie. Subskrypcja w sklepie trwa, dopóki jej nie anulujesz w Google Play. Nie można tego cofnąć."
+    "deleteAccountHintPlayStore": "Twoje konto i wszystko, co Mera przechowuje na tym telefonie. Subskrypcja w sklepie trwa, dopóki jej nie anulujesz w Google Play. Nie można tego cofnąć.",
+    "deleteAccountHintElsewhere": "Twoje konto i wszystko, co Mera przechowuje na tym telefonie. Subskrypcja w sklepie trwa, dopóki jej nie anulujesz tam, gdzie została kupiona. Nie można tego cofnąć."
   },
   "preferences": {
     "notifications": "Powiadomienia",
@@ -1097,7 +1098,8 @@
     "restoreFailedPlayStore": "Nie udało się połączyć z Google Play. Spróbuj ponownie.",
     "redeemCode": "Zrealizuj kod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play obsługuje kody promocyjne podczas zakupu. Stuknij Zobacz plany, wybierz plan, otwórz metodę płatności na ekranie Google, stuknij Zrealizuj kod i wpisz swój kod."
+    "redeemAndroidBody": "Google Play obsługuje kody promocyjne podczas zakupu. Stuknij Zobacz plany, wybierz plan, otwórz metodę płatności na ekranie Google, stuknij Zrealizuj kod i wpisz swój kod.",
+    "billedElsewhere": "Opłata za Twój plan jest pobierana przez sklep z aplikacjami, w którym został kupiony. Tam możesz go zmienić lub anulować."
   },
   "tabs": {
     "deck": "Strumień",
@@ -3659,7 +3661,8 @@
       "talk": "Czat z Mera o każdej porze",
       "headlines": "Nagłówki z każdego kraju",
       "browser": "Przeglądarka w aplikacji",
-      "reminders": "Codzienne przypomnienia"
+      "reminders": "Codzienne przypomnienia",
+      "cloud": "Czat w Prywatnej chmurze"
     }
   }
 }

@@ -642,7 +642,8 @@
     "feedCacheClearedTitle": "已清除資訊流快取",
     "feedCacheClearedBody": "梅拉正在重新擷取並評分你的新聞。",
     "deleteAccountHintAppStore": "你的帳號，以及梅拉在這支手機上保存的所有內容。商店訂閱會持續到你在 App Store 取消為止。此操作無法復原。",
-    "deleteAccountHintPlayStore": "你的帳號，以及梅拉在這支手機上保存的所有內容。商店訂閱會持續到你在 Google Play 取消為止。此操作無法復原。"
+    "deleteAccountHintPlayStore": "你的帳號，以及梅拉在這支手機上保存的所有內容。商店訂閱會持續到你在 Google Play 取消為止。此操作無法復原。",
+    "deleteAccountHintElsewhere": "你的帳號，以及梅拉在這支手機上保存的所有內容。商店訂閱會持續到你在原購買處取消為止。此操作無法復原。"
   },
   "preferences": {
     "notifications": "通知",
@@ -1019,7 +1020,8 @@
     "restoreFailedPlayStore": "無法連上 Google Play。請再試一次。",
     "redeemCode": "兌換代碼",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play 會在購買過程中接受促銷代碼。點選「查看方案」，選擇方案，在 Google 的畫面中開啟付款方式，點選「兌換代碼」，然後輸入你的代碼。"
+    "redeemAndroidBody": "Google Play 會在購買過程中接受促銷代碼。點選「查看方案」，選擇方案，在 Google 的畫面中開啟付款方式，點選「兌換代碼」，然後輸入你的代碼。",
+    "billedElsewhere": "你的方案透過你購買時使用的應用程式商店計費。你可以在那裡變更或取消方案。"
   },
   "tabs": {
     "deck": "資訊流",
@@ -3483,7 +3485,8 @@
       "talk": "隨時與梅拉聊天",
       "headlines": "各國頭條新聞",
       "browser": "應用程式內建瀏覽器",
-      "reminders": "每日提醒"
+      "reminders": "每日提醒",
+      "cloud": "私有雲聊天"
     }
   }
 }

@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Hindi maabot ang Google Play. Subukan ulit.",
     "redeemCode": "I-redeem ang code",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Tinatanggap ng Google Play ang mga promo code sa loob ng pagbili. I-tap ang Tingnan ang mga plano, pumili ng plano, buksan ang paraan ng pagbabayad sa screen ng Google, i-tap ang I-redeem ang code, at ilagay ang iyong code."
+    "redeemAndroidBody": "Tinatanggap ng Google Play ang mga promo code sa loob ng pagbili. I-tap ang Tingnan ang mga plano, pumili ng plano, buksan ang paraan ng pagbabayad sa screen ng Google, i-tap ang I-redeem ang code, at ilagay ang iyong code.",
+    "billedElsewhere": "Sinisingil ang plan mo sa pamamagitan ng store kung saan mo ito binili. Puwede mo itong baguhin o kanselahin doon."
   },
   "feed": {
     "allCaughtUp": "Nabasa mo na ang lahat ng nakakaapekto sa iyo.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Nabura na ang cache ng feed",
     "feedCacheClearedBody": "Kinukuha at minamarkahan ulit ng Mera ang iyong balita.",
     "deleteAccountHintAppStore": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito sa App Store. Hindi na ito mababawi.",
-    "deleteAccountHintPlayStore": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito sa Google Play. Hindi na ito mababawi."
+    "deleteAccountHintPlayStore": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito sa Google Play. Hindi na ito mababawi.",
+    "deleteAccountHintElsewhere": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito kung saan mo ito binili. Hindi na ito mababawi."
   },
   "backup": {
     "title": "Backup",
@@ -3506,7 +3508,8 @@
       "talk": "Kausapin si Mera 24/7",
       "headlines": "Mga headline ayon sa bansa",
       "browser": "Browser sa loob ng app",
-      "reminders": "Pang-araw-araw na paalala"
+      "reminders": "Pang-araw-araw na paalala",
+      "cloud": "Chat sa Pribadong cloud"
     }
   }
 }

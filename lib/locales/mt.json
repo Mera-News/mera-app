@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Ma stajniex nilħqu Google Play. Erġa' pprova.",
     "redeemCode": "Irdimi kodiċi",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play jaċċetta kodiċijiet promozzjonali matul ix-xiri. Agħfas Ara l-pjanijiet, agħżel pjan, iftaħ il-metodu tal-ħlas fuq l-iskrin ta' Google, agħfas Riskatta kodiċi u daħħal il-kodiċi tiegħek."
+    "redeemAndroidBody": "Google Play jaċċetta kodiċijiet promozzjonali matul ix-xiri. Agħfas Ara l-pjanijiet, agħżel pjan, iftaħ il-metodu tal-ħlas fuq l-iskrin ta' Google, agħfas Riskatta kodiċi u daħħal il-kodiċi tiegħek.",
+    "billedElsewhere": "Il-pjan tiegħek huwa ċċarġjat permezz tal-ħanut tal-apps minn fejn xtrajtu. Tista' tibdlu jew tikkanċellah hemmhekk."
   },
   "feed": {
     "allCaughtUp": "Int aġġornat b'dak li jaffettwak.",
@@ -1138,7 +1139,8 @@
     "feedCacheClearedTitle": "Il-cache tal-feed ġiet imħassra",
     "feedCacheClearedBody": "Mera qed iġib u jagħti punteġġ lill-aħbarijiet tiegħek mill-ġdid.",
     "deleteAccountHintAppStore": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah fl-App Store. Dan ma jistax jitneħħa.",
-    "deleteAccountHintPlayStore": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah f'Google Play. Dan ma jistax jitneħħa."
+    "deleteAccountHintPlayStore": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah f'Google Play. Dan ma jistax jitneħħa.",
+    "deleteAccountHintElsewhere": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah minn fejn xtrajtu. Dan ma jistax jitneħħa."
   },
   "backup": {
     "title": "Backup",
@@ -3725,7 +3727,8 @@
       "talk": "Kellem lil Mera meta trid",
       "headlines": "Titoli skont il-pajjiż",
       "browser": "Browser fl-app",
-      "reminders": "Tfakkiriet kull jum"
+      "reminders": "Tfakkiriet kull jum",
+      "cloud": "Chat fil-Cloud privat"
     }
   }
 }

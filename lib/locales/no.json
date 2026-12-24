@@ -109,7 +109,8 @@
     "restoreFailedPlayStore": "Fikk ikke kontakt med Google Play. Prøv igjen.",
     "redeemCode": "Løs inn en kode",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play tar imot kampanjekoder i kjøpsprosessen. Trykk på Se abonnement, velg et abonnement, åpne betalingsmetoden på Googles skjerm, trykk på Løs inn kode og skriv inn koden din."
+    "redeemAndroidBody": "Google Play tar imot kampanjekoder i kjøpsprosessen. Trykk på Se abonnement, velg et abonnement, åpne betalingsmetoden på Googles skjerm, trykk på Løs inn kode og skriv inn koden din.",
+    "billedElsewhere": "Abonnementet ditt faktureres via appbutikken der du kjøpte det. Du kan endre eller avslutte det der."
   },
   "feed": {
     "allCaughtUp": "Du er oppdatert på det som påvirker deg.",
@@ -1033,7 +1034,8 @@
     "feedCacheClearedTitle": "Strømbuffer tømt",
     "feedCacheClearedBody": "Mera henter og vurderer nyhetene dine på nytt.",
     "deleteAccountHintAppStore": "Kontoen din og alt Mera beholder på denne telefonen. Et abonnement fra butikken fortsetter å løpe til du avslutter det i App Store. Dette kan ikke angres.",
-    "deleteAccountHintPlayStore": "Kontoen din og alt Mera beholder på denne telefonen. Et abonnement fra butikken fortsetter å løpe til du avslutter det i Google Play. Dette kan ikke angres."
+    "deleteAccountHintPlayStore": "Kontoen din og alt Mera beholder på denne telefonen. Et abonnement fra butikken fortsetter å løpe til du avslutter det i Google Play. Dette kan ikke angres.",
+    "deleteAccountHintElsewhere": "Kontoen din og alt Mera beholder på denne telefonen. Et abonnement fra butikken fortsetter å løpe til du avslutter det der du kjøpte det. Dette kan ikke angres."
   },
   "backup": {
     "title": "Sikkerhetskopi",
@@ -3506,7 +3508,8 @@
       "talk": "Snakk med Mera når du vil",
       "headlines": "Overskrifter etter land",
       "browser": "Innebygd nettleser",
-      "reminders": "Daglige påminnelser"
+      "reminders": "Daglige påminnelser",
+      "cloud": "Chat i Privat sky"
     }
   }
 }

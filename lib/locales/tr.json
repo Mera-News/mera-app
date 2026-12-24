@@ -660,7 +660,8 @@
     "feedCacheClearedTitle": "Akış önbelleği temizlendi",
     "feedCacheClearedBody": "Mera haberlerini yeniden çekip puanlıyor.",
     "deleteAccountHintAppStore": "Hesabın ve Mera'nın bu telefonda tuttuğu her şey. Mağaza aboneliği, App Store'dan iptal edene kadar devam eder. Bu geri alınamaz.",
-    "deleteAccountHintPlayStore": "Hesabın ve Mera'nın bu telefonda tuttuğu her şey. Mağaza aboneliği, Google Play'den iptal edene kadar devam eder. Bu geri alınamaz."
+    "deleteAccountHintPlayStore": "Hesabın ve Mera'nın bu telefonda tuttuğu her şey. Mağaza aboneliği, Google Play'den iptal edene kadar devam eder. Bu geri alınamaz.",
+    "deleteAccountHintElsewhere": "Hesabın ve Mera'nın bu telefonda tuttuğu her şey. Mağaza aboneliği, satın aldığın yerden iptal edene kadar devam eder. Bu geri alınamaz."
   },
   "preferences": {
     "notifications": "Bildirimler",
@@ -1037,7 +1038,8 @@
     "restoreFailedPlayStore": "Google Play'e ulaşılamadı. Tekrar dene.",
     "redeemCode": "Kod kullan",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play, promosyon kodlarını satın alma işlemi sırasında kabul eder. Planları görüntüle'ye dokunun, bir plan seçin, Google ekranında ödeme yöntemini açın, Kodu kullan'a dokunup kodunuzu girin."
+    "redeemAndroidBody": "Google Play, promosyon kodlarını satın alma işlemi sırasında kabul eder. Planları görüntüle'ye dokunun, bir plan seçin, Google ekranında ödeme yöntemini açın, Kodu kullan'a dokunup kodunuzu girin.",
+    "billedElsewhere": "Planınızın ödemesi, satın aldığınız uygulama mağazası üzerinden alınır. Planınızı oradan değiştirebilir veya iptal edebilirsiniz."
   },
   "tabs": {
     "deck": "Akış",
@@ -3511,7 +3513,8 @@
       "talk": "Mera ile her an sohbet",
       "headlines": "Ülkelere göre manşetler",
       "browser": "Uygulama içi tarayıcı",
-      "reminders": "Günlük hatırlatıcılar"
+      "reminders": "Günlük hatırlatıcılar",
+      "cloud": "Özel bulutta sohbet"
     }
   }
 }
