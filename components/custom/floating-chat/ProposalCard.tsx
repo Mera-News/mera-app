@@ -332,6 +332,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
   const isGenerating = useFloatingChatIsGenerating();
   const [localResolved, setLocalResolved] = useState<'applied' | 'cancelled' | null>(null);
   const [isApplying, setIsApplying] = useState(false);
+  const [applyFailed, setApplyFailed] = useState(false);
   // Single-select: which alternative the user has picked (defaults to the first,
   // so Confirm is always meaningful). Only used when proposal.chooseOne.
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -366,10 +367,16 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
       ? [proposal.actions[selectedIndex] ?? proposal.actions[0]]
       : proposal.actions;
     setIsApplying(true);
+    setApplyFailed(false);
     try {
       // The ONLY caller allowed to apply user-confirmed-only actions: this
       // runs from the Confirm button's onPress, i.e. a real tap.
-      await executeProposalActions(toApply, { confirmedByUser: true });
+      const { applied } = await executeProposalActions(toApply, { confirmedByUser: true });
+      // The executor reports a failed write, it never throws: nothing applied leaves the card open.
+      if (applied === 0) {
+        setApplyFailed(true);
+        return;
+      }
     } finally {
       setIsApplying(false);
     }
@@ -545,6 +552,12 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
             {t('articleFeedback.expectedEffects')}:{' '}
           </Text>
           {proposal.expectedEffects}
+        </Text>
+      )}
+
+      {isPending && applyFailed && (
+        <Text size="xs" style={styles.statusText}>
+          {t('agentSteps.consequence.generic')}
         </Text>
       )}
 

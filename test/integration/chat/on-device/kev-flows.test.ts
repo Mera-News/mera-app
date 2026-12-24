@@ -112,7 +112,7 @@ function stageChange(chooseOne = false): StagedProposal {
           { type: 'set_topic_weight', topicText: 'a', delta: -0.3 },
           { type: 'retire_topic', topicText: 'a' },
         ]
-      : [{ type: 'set_topic_weight', topicText: 'a', delta: 0.3 }],
+      : [{ type: 'set_topic_weight', topicText: 'a', delta: -0.3 }],
     ...(chooseOne ? { chooseOne: true } : {}),
   } as StagedProposal;
   useFloatingChatStore.getState().setProposal(staged);
@@ -386,6 +386,7 @@ describe('persona chat on Kev', () => {
 
   describe('a waiting change', () => {
     it.each(['yes', 'do it', 'go ahead', 'sure', 'apply it'])('"%s" applies it, decided by the rule with no Kev call', async (word) => {
+      await seedFactWithTopics('Likes a', ['a']);
       stageChange();
       const { names, out } = await turn(persona(), [], word);
       expect(decideRequests).toHaveLength(0);
@@ -580,10 +581,11 @@ describe('article chat on Kev', () => {
 
   it('a typed yes applies a waiting change through the executor', async () => {
     const agent = await article();
+    await seedFactWithTopics('Likes a', ['a']);
     stageChange();
     const { names, toolCalls } = await turn(agent, [], 'yes');
     expect(names).toEqual(['applyProposal']);
-    expect(toolCalls[0].result).toMatchObject({ applied: expect.any(Number) });
+    expect(toolCalls[0].result).toMatchObject({ applied: 1 });
     expect(proposal()).toBeNull();
     expect(decideRequests).toHaveLength(0);
   });
