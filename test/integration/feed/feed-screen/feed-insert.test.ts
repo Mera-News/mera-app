@@ -675,9 +675,10 @@ describe('story election and the session boundary', () => {
   it('a row whose representative switched survives the reset under its old id, viewed state kept', async () => {
     await signInFixtureAccount();
     const feed = await mountWith([['a', MEDIUM]]);
+    await onScreen(feed, ['a']);
     await act(() => useFeedOrderStore.getState().markViewed('a'));
 
-    // A blurred Feed ingests nothing, so the High copy first reaches the order as a's story.
+    // A blurred Feed the reader has seen ingests nothing, so the High copy first reaches the order as a's story.
     await feed.focus(false);
     await arrive([['h', HIGH]]);
     // h reads better (reading rank), so it fronts the story.

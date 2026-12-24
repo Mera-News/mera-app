@@ -30,7 +30,7 @@ const NO_EXCLUSIONS: Set<string> = new Set();
  * The Feed tab's dot (FinalFeed #13): the reader left while the Feed was still
  * empty, and its first stories landed while they were elsewhere. Keyed on the
  * candidate pool (the store, which fills without focus), not on the list,
- * which ingests only while active. Cleared on opening the tab. Counted only
+ * which stops ingesting off screen once the reader has seen it. Cleared on opening the tab. Counted only
  * while the tab is unfocused, so the Feed's own render pays nothing.
  */
 export function useFeedTabDot(locked = false): void {

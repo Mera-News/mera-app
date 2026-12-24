@@ -225,9 +225,24 @@ describe('leaving the tab', () => {
     expect(useFeedOrderStore.getState().cardStates).toEqual({});
   });
 
-  it('a blurred Feed ingests nothing; the arrival lands when it is focused again', async () => {
+  it('time spent on another tab is not time spent on a card', async () => {
     const feed = await mountWith(SIX);
     const before = feed.ids();
+    useStrictClock();
+    await putOnScreen(feed, before[1]);
+    jest.setSystemTime(Date.now() + 500);
+    await feed.focus(false);
+    jest.setSystemTime(Date.now() + 60_000);
+    await feed.focus(true);
+    await feed.focus(false);
+
+    expect(useFeedOrderStore.getState().cardStates).toEqual({});
+  });
+
+  it('a blurred Feed the reader has seen ingests nothing; the arrival lands when it is focused again', async () => {
+    const feed = await mountWith(SIX);
+    const before = feed.ids();
+    await putOnScreen(feed, before[0]);
     await feed.focus(false);
 
     await arrive([['late', HIGH]]);

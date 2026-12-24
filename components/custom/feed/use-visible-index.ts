@@ -104,8 +104,9 @@ function tokenId(v: ViewToken): string | null {
 export function useVisibleIndex(
   renderedIdsRef?: { current: readonly string[] },
   /** Live ref to the band getter (FeedScreen: header bottom .. window height
-   *  minus the tab clearance). Absent: nothing is ever timed as seen. */
-  bandRef?: { current: () => SeenBand },
+   *  minus the tab clearance). Null while nobody is looking (another page or
+   *  the background): the list still reports, and nothing counts as seen. */
+  bandRef?: { current: () => SeenBand | null },
   /** Live ref to a listener told the on-screen ids after each change of the
    *  viewable rows (FeedScreen: is any new card still BELOW the screen?). */
   onScreenChangedRef?: { current: (onScreen: ReadonlySet<string>) => void },
@@ -128,7 +129,9 @@ export function useVisibleIndex(
    *  described in the header). Resolved against the rendered order only in the
    *  same tick it is consumed, by `extendPinnedIds`. */
   const deepestSeenIdRef = useRef<string | null>(null);
-  /** Stories that have been ≥75% visible this session. */
+  /** Rows the 75% pair reports now, looked at or not. */
+  const mostlyVisibleRef = useRef<Set<string>>(new Set());
+  /** Stories that have been ≥75% visible to the reader this session. */
   const shownIdsRef = useRef<Set<string>>(new Set());
   /** First-render capture of the caller's ref — see the @param note. Never read
    *  the argument binding inside the frozen callbacks. */
@@ -205,9 +208,11 @@ export function useVisibleIndex(
 
   /** Measure the on-screen rows and move each in or out of the band. */
   const measureOnScreen = useCallback(() => {
-    const getBand = bandHolderRef.current?.current;
-    if (!getBand) return;
-    const band = getBand();
+    const band = bandHolderRef.current?.current();
+    if (!band) {
+      enterAtRef.current.clear();
+      return;
+    }
     for (const id of onScreenRef.current) {
       const node = rowNodesRef.current.get(id);
       if (!node || typeof node.measureInWindow !== 'function') continue;
@@ -246,6 +251,33 @@ export function useVisibleIndex(
     }
   };
 
+  /** The mostly visible rows, now in front of the reader. */
+  const noteShown = useCallback(() => {
+    if (!bandHolderRef.current?.current()) return;
+    const renderedIds = renderedIdsHolderRef.current?.current ?? [];
+    for (const id of mostlyVisibleRef.current) {
+      // Depth is resolved against the CURRENT rendered story order, never
+      // the token's own `index` (which counts divider sentinels the pin's
+      // story-only array does not have).
+      const next = renderedIds.indexOf(id);
+      if (next < 0) continue;
+      shownIdsRef.current.add(id);
+      const cur = deepestSeenIdRef.current ? renderedIds.indexOf(deepestSeenIdRef.current) : -1;
+      // `cur === -1` (anchor row dropped) lets any viewable row win. Safe:
+      // the pin itself is monotonic in `extendPinnedIds`.
+      if (next > cur) deepestSeenIdRef.current = id;
+    }
+    onScreenChangedHolderRef.current?.current(onScreenRef.current);
+  }, []);
+  const noteShownRef = useRef(noteShown);
+  noteShownRef.current = noteShown;
+
+  /** The reader came to the list or left it: the list reports neither. */
+  const lookChanged = useCallback(() => {
+    noteShown();
+    measureOnScreen();
+  }, [noteShown, measureOnScreen]);
+
   /** `ref={registerRow(id)}` on each row's outer view. Stable per id. */
   const registerRow = useCallback((id: string) => {
     let cb = rowRefCallbacksRef.current.get(id);
@@ -272,24 +304,13 @@ export function useVisibleIndex(
         minimumViewTime: 0,
       },
       onViewableItemsChanged: ({ changed }: { changed: ViewToken[] }) => {
-        const renderedIds = renderedIdsHolderRef.current?.current;
-        if (!renderedIds || renderedIds.length === 0) return;
         for (const v of changed) {
-          if (!v.isViewable) continue;
           const id = tokenId(v);
           if (!id) continue;
-          shownIdsRef.current.add(id);
-          // Depth is resolved against the CURRENT rendered story order, never
-          // the token's own `index` (which counts divider sentinels the pin's
-          // story-only array does not have).
-          const next = renderedIds.indexOf(id);
-          if (next < 0) continue;
-          const cur = deepestSeenIdRef.current ? renderedIds.indexOf(deepestSeenIdRef.current) : -1;
-          // `cur === -1` (anchor row dropped) lets any viewable row win. Safe:
-          // the pin itself is monotonic in `extendPinnedIds`.
-          if (next > cur) deepestSeenIdRef.current = id;
+          if (v.isViewable) mostlyVisibleRef.current.add(id);
+          else mostlyVisibleRef.current.delete(id);
         }
-        onScreenChangedHolderRef.current?.current(onScreenRef.current);
+        noteShownRef.current();
       },
     },
     {
@@ -336,6 +357,7 @@ export function useVisibleIndex(
     deepestSeenIdRef,
     shownIdsRef,
     resetDeepestSeen,
+    lookChanged,
     registerRow,
     rowNode,
   };

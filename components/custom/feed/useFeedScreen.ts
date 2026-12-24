@@ -28,7 +28,7 @@ import {
 } from '@/components/custom/feed/feed-row-display';
 import { useSessionGeoLanguageContext, withLiveMutes } from '@/components/custom/feed/use-session-geo-context';
 import { useFeedWarmup } from '@/components/custom/feed/use-feed-warmup';
-import { useVisibleIndex } from './use-visible-index';
+import { useVisibleIndex, type SeenBand } from './use-visible-index';
 import { useFeedFunnelLog } from './use-feed-funnel-log';
 import {
   countUnviewed,
@@ -403,14 +403,20 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // header's bottom edge .. the window height minus the tab bar clearance).
   // Read at tick time, so the collapsing header's live position counts.
   const { height: windowHeight, width: windowWidth } = useWindowDimensions();
-  const seenBandRef = useRef(() => ({ top: 0, bottom: 0, left: 0, right: 0 }));
-  seenBandRef.current = () => ({
-    top: headerHeight * (1 - headerHidden.value),
-    // The list ends above the Mera button; a card under it is not read.
-    bottom: windowHeight - listEndClearance,
-    left: 0,
-    right: windowWidth,
-  });
+  const seenBandRef = useRef<() => SeenBand | null>(() => null);
+  seenBandRef.current = () =>
+    isFocused && AppState.currentState !== 'background'
+      ? {
+          top: headerHeight * (1 - headerHidden.value),
+          // The list ends above the Mera button; a card under it is not read.
+          bottom: windowHeight - listEndClearance,
+          left: 0,
+          right: windowWidth,
+        }
+      : null;
+  // Whether any row was in front of the reader this session. Until then nobody
+  // has a place in the list, so it re-sorts freely behind another page.
+  const readerSawRef = useRef(false);
   // ── New cards (FinalFeed #10-11) ──
   // `newSince` is this visit's `lastLeftAt`: fixed while the list is active,
   // so a card stays new until it is seen. Stamped on leaving (blur, unmount).
@@ -477,6 +483,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const minimapLast = useSharedValue(0);
   const onScreenChangedRef = useRef((ids: ReadonlySet<string>) => {
     onScreenIdsRef.current = ids;
+    if (ids.size > 0 && seenBandRef.current()) readerSawRef.current = true;
     recomputeNewBelowRef.current();
     const order = renderedIdsRef.current;
     let lo = Infinity;
@@ -493,7 +500,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     }
   });
 
-  const { viewabilityConfigCallbackPairs, flushSkips, deepestSeenIdRef, shownIdsRef, resetDeepestSeen, registerRow, rowNode } =
+  const { viewabilityConfigCallbackPairs, flushSkips, deepestSeenIdRef, shownIdsRef, resetDeepestSeen, lookChanged, registerRow, rowNode } =
     useVisibleIndex(renderedIdsRef, seenBandRef, onScreenChangedRef);
 
   // A story that starts leaving off screen goes at once: nobody would see it hold or fly.
@@ -643,7 +650,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     const was = wasFocusedRef.current;
     wasFocusedRef.current = isFocused;
     if (!isFocused && was) flushSkips();
-  }, [isFocused, flushSkips]);
+    lookChanged();
+  }, [isFocused, flushSkips, lookChanged]);
 
   // App background/foreground.
   //
@@ -676,9 +684,11 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       if (next === 'background') {
         backgroundedAtRef.current = Date.now();
         flushSkips();
+        lookChanged();
         useFeedOrderStore.getState().flushPersist();
         return;
       }
+      lookChanged();
       if (next !== 'active' || prev !== 'background') return;
       const since = backgroundedAtRef.current;
       backgroundedAtRef.current = null;
@@ -687,9 +697,10 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       resetSession();
     });
     return () => sub.remove();
-  }, [flushSkips, resetSession]);
+  }, [flushSkips, lookChanged, resetSession]);
 
-  // Insert newly-Complete candidates while the tab is active. They are still
+  // Insert newly-Complete candidates while the tab is active, or while the list
+  // has no reader yet, so it opens complete. They are still
   // PREPENDED into `order` (see feed-order-store) — that is deliberate and
   // unchanged: `order` position is only a TIE-BREAK within a relevance band, and
   // the pinned prefix below decides where a row may actually render. A fresh
@@ -718,7 +729,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // Those among them the reader already had as High or Medium: never news to the pill.
   const sessionStartTopIdsRef = useRef<ReadonlySet<string>>(new Set());
   useEffect(() => {
-    if (!isFocused || !orderHydrated || !openedHydrated) return;
+    if ((!isFocused && readerSawRef.current) || !orderHydrated || !openedHydrated) return;
     setPin((prev) =>
       extendPinFromLayout(prev, deepestSeenIdRef.current, arrivalFloor(renderedIdsRef.current, onScreenIdsRef.current)),
     );
@@ -889,7 +900,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // reports only changes, and the old rows' ids would pin the new list as deep as they sank.
   useEffect(() => {
     onScreenIdsRef.current = new Set(renderedIdsRef.current.slice(0, onScreenIdsRef.current.size));
-    shownIdsRef.current = new Set(onScreenIdsRef.current);
+    readerSawRef.current = !!seenBandRef.current() && onScreenIdsRef.current.size > 0;
+    shownIdsRef.current = new Set(readerSawRef.current ? onScreenIdsRef.current : NO_IDS);
   }, [ingestedEpoch, shownIdsRef]);
 
   // The glow re-reads when the list or the visit's `newSince` changes.
@@ -1149,6 +1161,15 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     pendingScrollResetRef.current = true;
     resetSession(false);
   }, [algo, resetSession]);
+  // Stories changed while nobody was looking, in a list no reader has seen: a new session at the
+  // top, so it opens sorted instead of holding rows by when they arrived. A list the reader has
+  // seen stays put, even at the top: an article they opened there must still be there when they
+  // come back.
+  useEffect(() => {
+    if (readerSawRef.current || seenBandRef.current() || !orderHydrated || !openedHydrated) return;
+    pendingScrollResetRef.current = true;
+    resetSession(false);
+  }, [allCandidates, orderHydrated, openedHydrated, resetSession]);
   useEffect(() => {
     const switchedUnder = pendingShowAnnounceRef.current;
     if (!switchedUnder || switchedUnder === partitionSnapshot) return;
