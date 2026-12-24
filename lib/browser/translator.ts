@@ -5,7 +5,10 @@
 
 import { Platform } from 'react-native';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
+import { PAGE_STALLED } from '@/lib/browser/page-stalled';
 import { detectLanguage, langPackStatus } from '@/lib/lang-packs';
+import { raceSignal } from '@/lib/llm/abort-race';
+import logger from '@/lib/logger';
 import { bumpPageEpoch, translatePageBatch } from '@/lib/translation-service';
 import { getModels, mlkitAvailable, mlkitCodeOf, refreshModels, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import type { TextRole, TranslationOptions } from 'mera-news-browser';
@@ -220,7 +223,8 @@ export function createPageTranslator(o: {
               ctl.abort();
             }, CLOUD_CALL_MS);
             try {
-              return { out: await c.translatePageCloud(part, source, target, { signal: ctl.signal }), ok: true };
+              // Raced: attestation and the sign-in token take no signal, and a call stuck there never ended.
+              return { out: await raceSignal(c.translatePageCloud(part, source, target, { signal: ctl.signal }), ctl.signal), ok: true };
             } catch (err) {
               return { ...lostPart, err }; // a lost part stays original
             } finally {
@@ -328,6 +332,12 @@ export function createPageTranslator(o: {
       return null;
     },
     cacheTag: o.mode ?? 'device',
+    // Counts and a duration only, never the page: Mera keeps no record of what anyone reads.
+    onStalled: ({ stage, ms, batches, refines, shown, drafts }) =>
+      void logger.captureMessage(PAGE_STALLED, {
+        level: 'error',
+        extra: { stage, engine: page.hybrid ? 'cloud' : 'device', phone: page.ml, ms, batches, refines, shown, drafts, cloudNodes: page.nodes, cloudFails: page.fails },
+      }),
     async translate(texts, source, target, roles: TextRole[]) {
       const p = page;
       if (!p.hybrid) return phonePass(texts, source, target, mlkit, false);

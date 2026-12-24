@@ -11,6 +11,7 @@
 import type { Client, EventHint } from '@sentry/core';
 import * as Sentry from '@sentry/react-native';
 
+import { PAGE_STALLED } from './browser/page-stalled';
 import { getStaticAppContext } from './observability/app-context';
 
 // Note: this file intentionally does NOT import from ./config/endpoints.
@@ -388,6 +389,13 @@ if (SENTRY_ENABLED) {
         const id = typeof event.user.id === 'string' ? event.user.id : undefined;
         if (id) event.user = { id };
         else delete event.user;
+      }
+      // A stuck browser page: crumbs and languages would say more about the page than its counts do.
+      if (event.message === PAGE_STALLED) {
+        delete event.breadcrumbs;
+        delete event.tags?.app_language;
+        delete event.contexts?.mera_app_state;
+        delete event.contexts?.culture;
       }
       // Null out request headers/cookies if present.
       if (event.request) {

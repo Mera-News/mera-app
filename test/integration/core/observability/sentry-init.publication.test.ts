@@ -1,6 +1,8 @@
 // sentry-init: the publication page scrub. Which publications a reader opens
 // is reading history; it must not ride out on a breadcrumb or an event.
 
+import { PAGE_STALLED } from '@/lib/browser/page-stalled';
+
 const mockSentryInit = jest.fn();
 jest.mock('@sentry/react-native', () => ({
   init: mockSentryInit,
@@ -99,5 +101,23 @@ describe('publication page scrub', () => {
     });
     expect(event.breadcrumbs?.[0].data).toEqual({ operationName: 'PublicationProfile' });
     expect(event.extra).toEqual({ screen: '/logged-in/publication' });
+  });
+});
+
+describe('a stuck browser page', () => {
+  it('leaves with its counts only: no crumbs, no language', () => {
+    const out = config.beforeSend({
+      message: PAGE_STALLED,
+      extra: { stage: 'refining', ms: 120_000 },
+      breadcrumbs: [{ message: 'Page batch failed', data: { source: 'nl', target: 'en' } }],
+      tags: { app_language: 'en', release_channel: 'production' },
+      contexts: { mera_app_state: { app_language: 'en' }, culture: { locale: 'en_NL' }, app: { app_version: '1.5.0' } },
+    } as never);
+    expect(out).toEqual({
+      message: PAGE_STALLED,
+      extra: { stage: 'refining', ms: 120_000 },
+      tags: { release_channel: 'production' },
+      contexts: { app: { app_version: '1.5.0' } },
+    });
   });
 });

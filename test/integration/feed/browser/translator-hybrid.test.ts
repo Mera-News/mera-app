@@ -1,6 +1,8 @@
 // Hybrid page translation at the translator seam: ML Kit drafts first, the cloud sharpens body text.
 // Faked at the edges: the phone's translator, the model store and the client's cloud call.
-import { createPageTranslator, type TranslatorNote } from '@/lib/browser/translator';
+import { PAGE_STALLED } from '@/lib/browser/page-stalled';
+import { CLOUD_REPLY_MS, createPageTranslator, type TranslatorNote } from '@/lib/browser/translator';
+import logger from '@/lib/logger';
 import { effectiveTranslationMode } from '@/lib/browser/effective-mode';
 import { detectLanguage } from '@/lib/lang-packs';
 import { translatePageBatch } from '@/lib/translation-service';
@@ -254,4 +256,38 @@ describe('forced device (On this phone processing)', () => {
     expect(await tr.translate(batch, 'de', 'en', batch.map(() => 'article'))).toEqual(batch.map((x) => `M:${x}`));
     expect(mockCloud).not.toHaveBeenCalled();
   });
+});
+
+describe('a stage that hit its time limit', () => {
+  const spy = jest.spyOn(logger, 'captureMessage').mockReturnValue('');
+
+  it('reports one error with the stage, the engine, counts and a duration, and nothing about the page', async () => {
+    const { tr } = make();
+    await tr.resolveSource({ url: 'https://pub.com/secret-story', declaredLanguage: 'de', sample: 'geheim' });
+    await tr.translate(texts, 'de', 'en', roles);
+    tr.onStalled?.({ stage: 'refining', ms: 120_000, batches: 3, refines: 1, shown: 90, drafts: 12 });
+    // The whole call, exactly: a new field must be argued for here. No address, site, language, title or text.
+    expect(spy.mock.calls).toEqual([[
+      PAGE_STALLED,
+      { level: 'error', extra: { stage: 'refining', engine: 'cloud', phone: 'ready', ms: 120_000, batches: 3, refines: 1, shown: 90, drafts: 12, cloudNodes: 2, cloudFails: 0 } },
+    ]]);
+    expect(JSON.stringify(spy.mock.calls)).not.toMatch(/https?:|pub\.com|secret|geheim|"de"|"en"/);
+  });
+});
+
+// Attestation and the sign-in token take no signal: a call stuck there never saw the deadline.
+it('a cloud call that ignores its signal still ends at the deadline', async () => {
+  jest.useFakeTimers();
+  try {
+    mockCloud.mockImplementation(() => new Promise(() => {}));
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    await tr.translate(['a'], 'de', 'en', ['article']);
+    let out: unknown;
+    void tr.refine?.(['a'], 'de', 'en', ['article']).then((r) => (out = r));
+    await jest.advanceTimersByTimeAsync(CLOUD_REPLY_MS);
+    expect(out).toEqual([null]);
+  } finally {
+    jest.useRealTimers();
+  }
 });
