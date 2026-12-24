@@ -322,6 +322,24 @@ describe('useArticleMenu', () => {
         expect(sheet().visible).toBe(false);
     });
 
+    it('an item and the publisher name are reported as acts, opening a level is not', async () => {
+        const suggestion = await seedSuggestion({ _id: 'menu-acted', publication_name: 'The Hindu' });
+        const subject = feedbackSubjectFromSuggestion(suggestion, 'for_you');
+        const onActed = jest.fn();
+        const rowActions = { answered: false, saved: false, onToggleSave: jest.fn() };
+        const { result } = await renderHook(() => useArticleMenu({ subject, rowActions, onActed }));
+        const run = (actionName: string) =>
+            act(async () => result.current.onAccessibilityAction({ nativeEvent: { actionName } } as never));
+
+        await act(() => result.current.open());
+        await run('whats-wrong');
+        expect(onActed).not.toHaveBeenCalled();
+        await run('save');
+        expect(onActed).toHaveBeenCalledTimes(1);
+        await act(() => result.current.openPublication());
+        expect(onActed).toHaveBeenCalledTimes(2);
+    });
+
     it('Follow stays untracked for a story nobody follows', async () => {
         const { result } = await mount('menu-nofollow');
         await act(() => result.current.open());

@@ -2,7 +2,7 @@
 // toast queue. Mocked: the RN Modal spec, reanimated, the safe area. Native layout is faked at the
 // measure and the panel's onLayout, the only two numbers placement reads.
 import React from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, Share, StyleSheet } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { ArticleFeedbackPrompt } from '@/components/custom/ArticleFeedbackPrompt';
 import ArticleSuggestionCard from '@/components/custom/cards/ArticleSuggestionCard';
@@ -207,6 +207,32 @@ describe('the filled bookmark on a Feed card', () => {
     await openCardBubble();
     expect(bubble()).toBeTruthy();
     expect(await isSuggestionSaved('sug-1')).toBe(true);
+  });
+
+  it('the bubble, share and the ••• menu all report an act on the card', async () => {
+    jest.spyOn(Share, 'share').mockResolvedValue({ action: 'dismissedAction' } as never);
+    const suggestion = await seedSuggestion({ _id: 'sug-1' });
+    await saveSuggestion(suggestion);
+    const onActed = jest.fn();
+    const handlers = { onVerdictRecorded: jest.fn(), onInvokeMera: jest.fn(), onActed };
+    await render(<ArticleSuggestionCard suggestion={suggestion} onPress={jest.fn()} onVerdict={jest.fn()} feedbackHandlers={handlers} />);
+    await act(async () => {});
+    const tap = (id: string) =>
+      act(async () => {
+        fireEvent.press(screen.getByTestId(id, { includeHiddenElements: true }));
+      });
+
+    await openCardBubble();
+    expect(onActed).not.toHaveBeenCalled();
+    await press('unsave-bubble-move');
+    expect(onActed).toHaveBeenCalledTimes(1);
+    await tap('card-action-share');
+    expect(onActed).toHaveBeenCalledTimes(2);
+    await tap('card-action-more');
+    expect(onActed).toHaveBeenCalledTimes(2);
+    onActed.mockClear();
+    await press('card-action-track');
+    expect(onActed).toHaveBeenCalledWith(suggestion);
   });
 
   it('Archive moves the row and the card stays saved', async () => {

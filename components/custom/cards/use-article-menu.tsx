@@ -64,6 +64,9 @@ export interface UseArticleMenuInput {
      *  answer, never on open): the host fills its feedback icon. The row
      *  itself is written here. */
     onVerdictRecorded?: () => void;
+    /** The reader picked an item or opened the publisher's page. Opening the
+     *  sheet or one of its levels is not an act. */
+    onActed?: () => void;
     /** The subject the verdict row is written with, when the host resolves a
      *  richer one than `subject` (the detail screen). */
     resolveVerdictSubject?: () => Promise<FeedbackSubject>;
@@ -199,6 +202,8 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
     } = input;
     const onVerdictRecordedRef = useRef(input.onVerdictRecorded);
     onVerdictRecordedRef.current = input.onVerdictRecorded;
+    const onActedRef = useRef(input.onActed);
+    onActedRef.current = input.onActed;
     const resolveVerdictSubjectRef = useRef(input.resolveVerdictSubject);
     resolveVerdictSubjectRef.current = input.resolveVerdictSubject;
     const resolveTreeContextRef = useRef(input.resolveTreeContext);
@@ -213,6 +218,7 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
     const publicationCountry = subject.countryCode ?? visit?.countryCode ?? null;
     const openPublication = useCallback(() => {
         if (!publication && !publisherId) return;
+        onActedRef.current?.();
         openPublicationPage({ publisherId: publisherId ?? null, rawName: publication, countryCode: publicationCountry });
     }, [publication, publisherId, publicationCountry]);
 
@@ -322,6 +328,7 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
 
     const runItem = useCallback(
         (item: ArticleMenuItem) => {
+            if (!item.opensLevel) onActedRef.current?.();
             const attempt = async () => {
                 let ok: void | boolean = undefined;
                 try {

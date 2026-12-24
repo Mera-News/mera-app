@@ -134,11 +134,13 @@ describe('card size freeze', () => {
 describe('compact row feedback wiring', () => {
   it('sends the verdict and the Mera handoff through the Feed handlers and dims on a verdict', async () => {
     const s = sugg('x', 0.6);
-    const feedbackHandlers = { onVerdictRecorded: jest.fn(), onInvokeMera: jest.fn() };
+    const feedbackHandlers = { onVerdictRecorded: jest.fn(), onInvokeMera: jest.fn(), onActed: jest.fn() };
     await render(<ArticleSuggestionCompactCard suggestion={s} onPress={() => {}} feedbackHandlers={feedbackHandlers} verdict="dislike" />);
     (mockMenuArgs.current!.onVerdictRecorded as () => void)();
     expect(feedbackHandlers.onVerdictRecorded).toHaveBeenCalledWith(s);
     (mockMenuArgs.current!.onFeedbackChat as (p: string[], a: unknown) => void)(['a'], {});
     expect(feedbackHandlers.onInvokeMera).toHaveBeenCalledWith(s, ['a'], {});
+    (mockMenuArgs.current!.onActed as () => void)();
+    expect(feedbackHandlers.onActed).toHaveBeenCalledWith(s);
   });
 });

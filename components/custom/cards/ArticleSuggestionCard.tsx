@@ -194,6 +194,11 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
     titleOriginal: suggestion.title_original,
     sourceLanguage: suggestion.language_code,
   });
+  const acted = () => feedbackHandlers?.onActed(suggestion);
+  const tapShare = () => {
+    acted();
+    void handleShare();
+  };
   // The feedback button opens the SAME ••• sheet as the menu, straight at
   // the feedback root (no Back row). Nothing is recorded until the reader
   // answers: the sheet writes the verdict and reports it (owner).
@@ -209,7 +214,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
         saved,
         onFeedback: tapFeedback,
         onToggleSave: handleToggleSave,
-        onShare: suggestion.article_url ? () => void handleShare() : undefined,
+        onShare: suggestion.article_url ? tapShare : undefined,
       })
     : undefined;
   const menu = useArticleMenu({
@@ -236,6 +241,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
     onFeedbackChat: feedbackHandlers
       ? (pathIds, answers) => feedbackHandlers.onInvokeMera(suggestion, pathIds, answers)
       : undefined,
+    onActed: acted,
   });
   menuRef.current = menu;
   const aboutSourceActions = menu.accessibilityActions.filter((a) => a.name === 'about-source');
@@ -335,8 +341,14 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
       onFeedback={tapFeedback}
       onAskMera={() => onAskMera?.(suggestion)}
       onToggleSave={handleToggleSave}
-      archiveItem={archiveItem}
-      onShare={suggestion.article_url ? () => void handleShare() : undefined}
+      archiveItem={{
+        ...archiveItem,
+        run: () => {
+          acted();
+          return archiveItem.run();
+        },
+      }}
+      onShare={suggestion.article_url ? tapShare : undefined}
       onOverflow={menu.open}
       horizontalPadding={0}
     />

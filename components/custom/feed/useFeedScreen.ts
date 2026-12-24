@@ -420,8 +420,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // Whether any row was in front of the reader this session. Until then nobody
   // has a place in the list, so it re-sorts freely behind another page.
   const readerSawRef = useRef(false);
-  // Whether they opened, saved or asked about a card this session. Its own flag, since the store
-  // keeps no card state for a story Mera has not read yet.
+  // Whether they did something with a card this session: opened, saved, answered feedback, asked
+  // Mera, or used its other actions. Its own flag: the store's card state counts dwell too, and
+  // has none for a story Mera has not read yet.
   const readerActedRef = useRef(false);
   // ── New cards (FinalFeed #10-11) ──
   // `newSince` is this visit's `lastLeftAt`: fixed while the list is active,
@@ -658,14 +659,12 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     if (isFocused) flushResort();
   }, [isFocused, flushResort]);
   useEffect(() => () => clearTimeout(resortTimerRef.current ?? undefined), []);
-  // Leaving while the first run is still filling the list: a glance at the top holds nothing. A
-  // reader who scrolled, opened or read something keeps their place. Time spent on a story Mera
-  // has not read yet marks no card, so it holds nothing either.
-  const releaseGlanceRef = useRef(() => {});
-  releaseGlanceRef.current = () => {
+  // Leaving while the first run is still filling the list: looking at the top holds nothing, however
+  // long (a card dwelt on keeps its read mark and sorts as read). A reader who scrolled or did
+  // something with a card keeps their place.
+  const releaseLookRef = useRef(() => {});
+  releaseLookRef.current = () => {
     if (useForYouStore.getState().lastProcessingRunFinishedAt !== null || lastOffsetShared.value > 0 || readerActedRef.current) return;
-    const { cardStates } = useFeedOrderStore.getState();
-    if (renderedIdsRef.current.some((id) => cardStates[id])) return;
     readerSawRef.current = false;
     scheduleResort();
   };
@@ -692,7 +691,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     wasFocusedRef.current = isFocused;
     if (!isFocused && was) {
       flushSkips();
-      releaseGlanceRef.current();
+      releaseLookRef.current();
     }
     lookChanged();
   }, [isFocused, flushSkips, lookChanged]);
@@ -728,7 +727,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       if (next === 'background') {
         backgroundedAtRef.current = Date.now();
         flushSkips();
-        releaseGlanceRef.current();
+        releaseLookRef.current();
         lookChanged();
         useFeedOrderStore.getState().flushPersist();
         return;
@@ -1093,7 +1092,12 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     onVerdict,
     onAskMera: askMeraBase,
     feedbackHandlers,
-  } = useFeedbackSheet(feedAdapter, { onOpenSuggestion: openSuggestion });
+  } = useFeedbackSheet(feedAdapter, {
+    onOpenSuggestion: openSuggestion,
+    onActed: () => {
+      readerActedRef.current = true;
+    },
+  });
 
   // Ask Mera and Save mark the card `viewed` but deliberately do NOT record an
   // open — skips and these two must stay out of the personalization seen-set.
@@ -1210,7 +1214,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   }, [algo, resetSession]);
   // Stories changed while nobody was looking, in a list no reader has a place in: a new session at
   // the top, so it opens sorted instead of holding rows by when they arrived. A list the reader has
-  // seen stays put (releaseGlanceRef's first run aside), even at the top: an article they opened
+  // seen stays put (releaseLookRef's first run aside), even at the top: an article they opened
   // there must still be there when they come back.
   useEffect(() => {
     if (!readerSawRef.current && !seenBandRef.current()) scheduleResort();

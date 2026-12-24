@@ -430,6 +430,7 @@ describe('a High or Medium that lands below a Low story', () => {
     // The card has rendered newH; then a Low copy that reads better fronts the story.
     const row = feed.result.current.listData.find((it) => it.id === 'newH')!;
     feed.result.current.rowSessionRef.current.frozenRep.set('newH', row.suggestion);
+    await finishRun();
     // A blurred Feed ingests nothing, so the copy first reaches the order as newH's story.
     await feed.focus(false);
     await arrive([['copy', LOW]]);
@@ -678,6 +679,7 @@ describe('story election and the session boundary', () => {
     await onScreen(feed, ['a']);
     await act(() => useFeedOrderStore.getState().markViewed('a'));
 
+    await finishRun();
     // A blurred Feed the reader has seen ingests nothing, so the High copy first reaches the order as a's story.
     await feed.focus(false);
     await arrive([['h', HIGH]]);

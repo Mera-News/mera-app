@@ -88,6 +88,8 @@ export interface CardFeedbackHandlers {
   onVerdictRecorded: (s: ForYouSuggestion) => void;
   /** Tell Mera: hand off to the feedback chat with every answer so far. */
   onInvokeMera: (s: ForYouSuggestion, pathIds: string[], answers: FeedbackAnswersHandoff) => void;
+  /** Any other act on the card: a ••• item, the publisher's name, share, the saved bubble. */
+  onActed: (s: ForYouSuggestion) => void;
 }
 
 /**
@@ -101,6 +103,9 @@ export interface UseFeedbackSheetOptions {
    *  (markViewed / recordOpen) is stamped identically. Omitted ⇒ the nudge
    *  just closes the sheet. */
   onOpenSuggestion?: (s: ForYouSuggestion) => void;
+  /** The reader answered the feedback sheet, told Mera, or did anything else to a card
+   *  (`CardFeedbackHandlers.onActed`). */
+  onActed?: (s: ForYouSuggestion) => void;
 }
 
 export interface UseFeedbackSheet {
@@ -129,6 +134,7 @@ export function useFeedbackSheet(
   optionsRef.current = options;
 
   const onVerdict = useCallback((suggestion: ForYouSuggestion, next: Verdict) => {
+    optionsRef.current?.onActed?.(suggestion);
     const a = adapterRef.current;
     const key = a.keyFor(suggestion);
     if (!key) return;
@@ -145,6 +151,7 @@ export function useFeedbackSheet(
   const feedbackHandlers = useMemo<CardFeedbackHandlers>(
     () => ({
       onVerdictRecorded: (s) => {
+        optionsRef.current?.onActed?.(s);
         const a = adapterRef.current;
         const key = a.keyFor(s);
         if (!key) return;
@@ -155,8 +162,10 @@ export function useFeedbackSheet(
         if (fresh) markSuggestionRead(s);
       },
       onInvokeMera: (s, pathIds, answers) => {
+        optionsRef.current?.onActed?.(s);
         swipeCallbacks.onInvokeMera(s, 'dislike', pathIds, answers);
       },
+      onActed: (s) => optionsRef.current?.onActed?.(s),
     }),
     [],
   );

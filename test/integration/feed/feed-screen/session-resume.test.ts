@@ -8,6 +8,7 @@ import {
   MEDIUM,
   act,
   arrive,
+  finishRun,
   hydrateSuggestions,
   persistedCardStates,
   renderFeed,
@@ -34,7 +35,7 @@ async function readerMidFeed() {
   await hydrateSuggestions();
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids()).toHaveLength(8));
-  await act(async () => {});
+  await finishRun();
   await act(() => useFeedOrderStore.getState().markViewed('r7'));
   await arrive([['newH', HIGH]]);
   await waitFor(() => expect(feed.ids()).toContain('newH'));

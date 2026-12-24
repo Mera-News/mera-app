@@ -182,6 +182,29 @@ describe('a new reader who looks at the Feed while the first sync runs, then lea
     expect(feed.result.current.held).toBe(0);
   });
 
+  it.each(leaves)('%s, after two seconds on two Low cards: High and Medium lead, no pill, the Lows stay read', async (_label, leave, comeBack) => {
+    await seedComplete([['l0', LOW], ['l1', LOW]]);
+    await hydrateSuggestions();
+    const feed = await renderFeed();
+    await waitFor(() => expect(feed.ids()).toEqual(['l0', 'l1']));
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- a clock helper, not a hook
+    useStrictClock();
+    for (const id of ['l0', 'l1']) {
+      feed.result.current.registerRow(id)({ measureInWindow: (cb: (...a: number[]) => void) => cb(0, 200, 300, 100) } as never);
+    }
+    await reports(feed, ['l0', 'l1']);
+    jest.setSystemTime(Date.now() + 2_000);
+    await leave(feed);
+    await arrive([['m', MEDIUM], ['h', HIGH], ['l2', LOW]]);
+    await comeBack(feed);
+    await act(async () => {});
+
+    expect(feed.ids().slice(0, 2)).toEqual(['h', 'm']);
+    expect(feed.ids()).toHaveLength(5);
+    expect(feed.result.current.held).toBe(0);
+    expect(useFeedOrderStore.getState().cardStates).toMatchObject({ l0: { state: 'skipped' }, l1: { state: 'skipped' } });
+  });
+
   it.each(
     leaves.flatMap(([label, leave, comeBack]) => [
       [
@@ -189,6 +212,24 @@ describe('a new reader who looks at the Feed while the first sync runs, then lea
         leave,
         comeBack,
         (feed: Feed) => act(() => feed.result.current.markOpenedByLink(feed.result.current.listData[0].suggestion)),
+      ] as const,
+      [
+        `${label} having answered the feedback sheet`,
+        leave,
+        comeBack,
+        (feed: Feed) => act(() => feed.result.current.feedbackHandlers.onVerdictRecorded(feed.result.current.listData[0].suggestion)),
+      ] as const,
+      [
+        `${label} having told Mera`,
+        leave,
+        comeBack,
+        (feed: Feed) => act(() => feed.result.current.feedbackHandlers.onInvokeMera(feed.result.current.listData[0].suggestion, [], { answers: [], screen: 'root' })),
+      ] as const,
+      [
+        `${label} having used a card's menu, publisher or share`,
+        leave,
+        comeBack,
+        (feed: Feed) => act(() => feed.result.current.feedbackHandlers.onActed(feed.result.current.listData[0].suggestion)),
       ] as const,
       [
         `${label} scrolled down`,
@@ -206,24 +247,6 @@ describe('a new reader who looks at the Feed while the first sync runs, then lea
     expect(feed.ids()).toEqual(before);
     expect(feed.result.current.held).toBeGreaterThan(0);
   });
-});
-
-it('a new reader who read a scored card before leaving finds it where it was', async () => {
-  await seedComplete([['m0', MEDIUM], ['l0', LOW]]);
-  await hydrateSuggestions();
-  const feed = await renderFeed();
-  await waitFor(() => expect(feed.ids()).toEqual(['m0', 'l0']));
-  feed.result.current.registerRow('m0')({ measureInWindow: (cb: (...a: number[]) => void) => cb(0, 200, 300, 100) } as never);
-  useStrictClock();
-  await reports(feed, ['m0', 'l0']);
-  jest.setSystemTime(Date.now() + 2_000);
-  await feed.focus(false);
-  await arrive([['late', HIGH]]);
-  await feed.focus(true);
-  await act(async () => {});
-
-  expect(feed.ids()).toEqual(['m0', 'l0', 'late']);
-  expect(feed.result.current.held).toBe(1);
 });
 
 it('the first sync ran with the app in the background: it opens sorted, no pill', async () => {

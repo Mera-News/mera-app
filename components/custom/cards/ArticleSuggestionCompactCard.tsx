@@ -130,6 +130,7 @@ const ArticleSuggestionCompactCardImpl: React.FC<ArticleSuggestionCompactCardPro
     onFeedbackChat: feedbackHandlers
       ? (pathIds, answers) => feedbackHandlers.onInvokeMera(suggestion, pathIds, answers)
       : undefined,
+    onActed: () => feedbackHandlers?.onActed(suggestion),
   });
 
   // The detail route reads only the id. Built here, not imported from the open
