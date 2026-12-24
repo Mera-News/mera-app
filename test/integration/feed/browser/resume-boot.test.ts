@@ -10,7 +10,7 @@ const NOW = 1_800_000_000_000;
 const record = (at: number) => ({ url: 'https://pub.com/pay?x=1', siteKey: 'pub.com', publicationName: 'The Pub', at });
 
 beforeEach(() => (isBrowserAvailable as jest.Mock).mockReturnValue(true));
-// A page that never closes would read as a double tap in the next test.
+// A page still open within a second would read as a double tap in the next test.
 afterEach(() => (router.push as jest.Mock).mock.calls.forEach(([a]) => resolveBrowserRequest(a.params?.requestId)));
 
 describe('resumeOnBoot', () => {
