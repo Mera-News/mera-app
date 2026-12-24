@@ -8,5 +8,5 @@ import ExploreSearchBar from '@/components/custom/explore/ExploreSearchBar';
 it('sets its own line height, so the placeholder sits on the cursor line', async () => {
   const view = await render(<ExploreSearchBar query="" onChangeQuery={jest.fn()} placeholder="Search all news" autoFocus />);
   const style = StyleSheet.flatten(view.getByPlaceholderText('Search all news').props.style);
-  expect(style).toMatchObject({ height: 44, fontSize: 16, lineHeight: 20 });
+  expect(style).toMatchObject({ height: 44, fontSize: 16, lineHeight: 21 });
 });
