@@ -3481,5 +3481,32 @@
     "fresh": "Konfigurera från början",
     "titleNoPlan": "Välkommen tillbaka till Mera News",
     "reading": "Läsning per dag"
+  },
+  "paywall": {
+    "individual": "Individuell",
+    "professional": "Professionell",
+    "whoIndividual": "För vardagens nyheter.",
+    "whoProfessional": "För dig som har mycket att hålla koll på.",
+    "monthly": "Månadsvis",
+    "yearly": "Årsvis",
+    "pricePerMonth": "{{price}}/månad",
+    "pricePerYear": "{{price}}/år",
+    "save": "Spara {{percent}} %",
+    "subscribeTo": "Prenumerera på {{plan}}",
+    "switchFor": "Byt för {{price}}",
+    "currentPlan": "Nuvarande plan",
+    "fine": "Förnyas automatiskt. Avsluta när som helst.",
+    "terms": "Villkor",
+    "privacy": "Integritet",
+    "rows": {
+      "more": "Mera läser mer varje dag",
+      "follow": "Följ händelser",
+      "picked": "Nyheter valda för dig",
+      "why": "Varför det angår dig",
+      "talk": "Prata med Mera när du vill",
+      "headlines": "Rubriker per land",
+      "browser": "Webbläsare i appen",
+      "reminders": "Dagliga påminnelser"
+    }
   }
 }

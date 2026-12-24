@@ -3481,5 +3481,32 @@
     "fresh": "Opsæt fra bunden",
     "titleNoPlan": "Velkommen tilbage til Mera News",
     "reading": "Læsning per dag"
+  },
+  "paywall": {
+    "individual": "Individuel",
+    "professional": "Professionel",
+    "whoIndividual": "Til nyheder i hverdagen.",
+    "whoProfessional": "Til dig med meget at holde styr på.",
+    "monthly": "Månedlig",
+    "yearly": "Årlig",
+    "pricePerMonth": "{{price}}/måned",
+    "pricePerYear": "{{price}}/år",
+    "save": "Spar {{percent}}%",
+    "subscribeTo": "Abonner på {{plan}}",
+    "switchFor": "Skift for {{price}}",
+    "currentPlan": "Dit abonnement",
+    "fine": "Fornyes automatisk. Opsig når som helst.",
+    "terms": "Vilkår",
+    "privacy": "Privatliv",
+    "rows": {
+      "more": "Mera læser mere hver dag",
+      "follow": "Følg historier",
+      "picked": "Nyheder valgt til dig",
+      "why": "Hvorfor det angår dig",
+      "talk": "Tal med Mera når som helst",
+      "headlines": "Overskrifter pr. land",
+      "browser": "Browser i appen",
+      "reminders": "Daglige påmindelser"
+    }
   }
 }

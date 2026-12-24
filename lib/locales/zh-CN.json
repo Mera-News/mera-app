@@ -3458,5 +3458,32 @@
     "fresh": "从头开始设置",
     "titleNoPlan": "欢迎回到梅拉新闻",
     "reading": "每日阅读量"
+  },
+  "paywall": {
+    "individual": "个人版",
+    "professional": "专业版",
+    "whoIndividual": "适合日常看新闻。",
+    "whoProfessional": "适合需要关注大量信息的人。",
+    "monthly": "按月",
+    "yearly": "按年",
+    "pricePerMonth": "{{price}}/月",
+    "pricePerYear": "{{price}}/年",
+    "save": "省{{percent}}%",
+    "subscribeTo": "订阅{{plan}}",
+    "switchFor": "改订为{{price}}",
+    "currentPlan": "当前方案",
+    "fine": "会自动续订，可随时取消。",
+    "terms": "条款",
+    "privacy": "隐私",
+    "rows": {
+      "more": "梅拉每天阅读的新闻更多",
+      "follow": "持续追踪新闻",
+      "picked": "为你精选的新闻",
+      "why": "为何与你相关",
+      "talk": "随时与梅拉聊天",
+      "headlines": "各国头条",
+      "browser": "应用内置浏览器",
+      "reminders": "每日提醒"
+    }
   }
 }

@@ -3481,5 +3481,32 @@
     "fresh": "Beállítás nulláról",
     "titleNoPlan": "Üdv újra a Mera Newsnál",
     "reading": "Napi olvasási mennyiség"
+  },
+  "paywall": {
+    "individual": "Egyéni",
+    "professional": "Profi",
+    "whoIndividual": "Mindennapi hírekhez.",
+    "whoProfessional": "Akiknek sok mindent kell követniük.",
+    "monthly": "Havi",
+    "yearly": "Éves",
+    "pricePerMonth": "{{price}}/hó",
+    "pricePerYear": "{{price}}/év",
+    "save": "Spórolj {{percent}}%-ot",
+    "subscribeTo": "Előfizetés: {{plan}}",
+    "switchFor": "Váltás ennyiért: {{price}}",
+    "currentPlan": "Jelenlegi csomag",
+    "fine": "Automatikusan megújul. Bármikor lemondhatod.",
+    "terms": "Feltételek",
+    "privacy": "Adatvédelem",
+    "rows": {
+      "more": "Mera naponta többet olvas",
+      "follow": "Hírek nyomon követése",
+      "picked": "Neked válogatott hírek",
+      "why": "Miért fontos neked",
+      "talk": "Bármikor csevegj Merával",
+      "headlines": "Országonkénti főcímek",
+      "browser": "Beépített böngésző",
+      "reminders": "Napi emlékeztetők"
+    }
   }
 }

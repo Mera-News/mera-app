@@ -3627,5 +3627,32 @@
     "fresh": "Nustatyti nuo nulio",
     "titleNoPlan": "Sveiki sugrįžę į Mera News",
     "reading": "Skaitymas per dieną"
+  },
+  "paywall": {
+    "individual": "Individualus",
+    "professional": "Profesionalus",
+    "whoIndividual": "Kasdienėms naujienoms.",
+    "whoProfessional": "Žmonėms, kuriems reikia sekti daug dalykų.",
+    "monthly": "Mėnesinis",
+    "yearly": "Metinis",
+    "pricePerMonth": "{{price}}/mėn.",
+    "pricePerYear": "{{price}}/metus",
+    "save": "Pigiau {{percent}}%",
+    "subscribeTo": "Prenumeruoti planą {{plan}}",
+    "switchFor": "Keisti už {{price}}",
+    "currentPlan": "Dabartinis planas",
+    "fine": "Atnaujinama automatiškai. Atšaukti galite bet kada.",
+    "terms": "Sąlygos",
+    "privacy": "Privatumas",
+    "rows": {
+      "more": "Mera skaito daugiau žinių",
+      "follow": "Įvykių raidos sekimas",
+      "picked": "Jums parinktos naujienos",
+      "why": "Kodėl tai svarbu jums",
+      "talk": "Pokalbiai su Mera bet kada",
+      "headlines": "Antraštės pagal šalį",
+      "browser": "Naršyklė programėlėje",
+      "reminders": "Kasdieniai priminimai"
+    }
   }
 }

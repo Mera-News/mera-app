@@ -3458,5 +3458,32 @@
     "fresh": "最初から設定する",
     "titleNoPlan": "メラニュースへおかえりなさい",
     "reading": "1日に読めるニュースの量"
+  },
+  "paywall": {
+    "individual": "個人",
+    "professional": "プロフェッショナル",
+    "whoIndividual": "日々のニュースに。",
+    "whoProfessional": "追うべきことが多い人に。",
+    "monthly": "月額",
+    "yearly": "年額",
+    "pricePerMonth": "{{price}}/月",
+    "pricePerYear": "{{price}}/年",
+    "save": "{{percent}}%お得",
+    "subscribeTo": "{{plan}}に登録",
+    "switchFor": "{{price}}で切り替え",
+    "currentPlan": "現在のプラン",
+    "fine": "自動で更新されます。いつでも解約できます。",
+    "terms": "利用規約",
+    "privacy": "プライバシー",
+    "rows": {
+      "more": "メラが毎日より多くの記事を読む",
+      "follow": "ニュースの続報を追う",
+      "picked": "あなた向けの厳選ニュース",
+      "why": "あなたにとって重要な理由",
+      "talk": "いつでもメラと話す",
+      "headlines": "国別の見出し",
+      "browser": "アプリ内ブラウザ",
+      "reminders": "毎日のリマインダー"
+    }
   }
 }

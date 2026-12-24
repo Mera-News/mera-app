@@ -3700,5 +3700,32 @@
     "fresh": "Socraigh ón tús",
     "titleNoPlan": "Fáilte ar ais chuig Mera News",
     "reading": "Léamh gach lá"
+  },
+  "paywall": {
+    "individual": "Aonair",
+    "professional": "Gairmiúil",
+    "whoIndividual": "Don nuacht laethúil.",
+    "whoProfessional": "Do dhaoine a bhfuil go leor le leanúint acu.",
+    "monthly": "Míosúil",
+    "yearly": "Bliantúil",
+    "pricePerMonth": "{{price}}/mí",
+    "pricePerYear": "{{price}}/bliain",
+    "save": "Sábháil {{percent}}%",
+    "subscribeTo": "Liostáil le plean {{plan}}",
+    "switchFor": "Athraigh ar {{price}}",
+    "currentPlan": "Plean reatha",
+    "fine": "Athnuaitear go huathoibríoch. Cealaigh am ar bith.",
+    "terms": "Téarmaí",
+    "privacy": "Príobháideachas",
+    "rows": {
+      "more": "Léann Mera níos mó gach lá",
+      "follow": "Lean scéalta",
+      "picked": "Nuacht roghnaithe duit",
+      "why": "Cén tábhacht atá leis duit",
+      "talk": "Labhair le Mera am ar bith",
+      "headlines": "Príomhscéalta de gach tír",
+      "browser": "Brabhsálaí san aip",
+      "reminders": "Meabhrúcháin laethúla"
+    }
   }
 }

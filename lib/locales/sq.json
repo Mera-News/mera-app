@@ -3481,5 +3481,32 @@
     "fresh": "Konfiguro nga e para",
     "titleNoPlan": "Mirë se u kthyet te Mera News",
     "reading": "Leximi çdo ditë"
+  },
+  "paywall": {
+    "individual": "Individual",
+    "professional": "Profesional",
+    "whoIndividual": "Për lajmet e përditshme.",
+    "whoProfessional": "Për ata që ndjekin shumë gjëra.",
+    "monthly": "Mujore",
+    "yearly": "Vjetore",
+    "pricePerMonth": "{{price}}/muaj",
+    "pricePerYear": "{{price}}/vit",
+    "save": "Kurse {{percent}}%",
+    "subscribeTo": "Abonohu te {{plan}}",
+    "switchFor": "Kalo me {{price}}",
+    "currentPlan": "Plani aktual",
+    "fine": "Rinovohet automatikisht. Anuloje kur të duash.",
+    "terms": "Kushtet",
+    "privacy": "Privatësia",
+    "rows": {
+      "more": "Mera lexon më shumë lajme",
+      "follow": "Ndiq zhvillimet",
+      "picked": "Lajme të zgjedhura për ty",
+      "why": "Pse ka rëndësi për ty",
+      "talk": "Fol me Mera në çdo kohë",
+      "headlines": "Titujt sipas vendit",
+      "browser": "Shfletuesi në aplikacion",
+      "reminders": "Rikujtues ditorë"
+    }
   }
 }

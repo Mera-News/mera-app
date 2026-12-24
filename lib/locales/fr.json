@@ -3497,5 +3497,32 @@
     "fresh": "Configurer à partir de zéro",
     "titleNoPlan": "Bienvenue de nouveau sur Mera News",
     "reading": "Lecture par jour"
+  },
+  "paywall": {
+    "individual": "Individuel",
+    "professional": "Professionnel",
+    "whoIndividual": "Pour l'actualité du quotidien.",
+    "whoProfessional": "Pour ceux qui doivent suivre beaucoup de choses.",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "pricePerMonth": "{{price}}/mois",
+    "pricePerYear": "{{price}}/an",
+    "save": "{{percent}} % en moins",
+    "subscribeTo": "S'abonner : {{plan}}",
+    "switchFor": "Passer à {{price}}",
+    "currentPlan": "Offre actuelle",
+    "fine": "Renouvellement automatique, résiliable à tout moment.",
+    "terms": "Conditions",
+    "privacy": "Confidentialité",
+    "rows": {
+      "more": "Mera lit plus chaque jour",
+      "follow": "Suivi des événements",
+      "picked": "Actus choisies pour vous",
+      "why": "En quoi ça vous concerne",
+      "talk": "Discuter avec Mera",
+      "headlines": "Titres par pays",
+      "browser": "Navigateur intégré",
+      "reminders": "Rappels quotidiens"
+    }
   }
 }

@@ -3627,5 +3627,32 @@
     "fresh": "Nastavit od začátku",
     "titleNoPlan": "Vítejte zpět v Mera News",
     "reading": "Denní čtení"
+  },
+  "paywall": {
+    "individual": "Individuální",
+    "professional": "Profesionální",
+    "whoIndividual": "Pro každodenní zprávy.",
+    "whoProfessional": "Pro lidi, kteří toho musí hodně sledovat.",
+    "monthly": "Měsíčně",
+    "yearly": "Ročně",
+    "pricePerMonth": "{{price}}/měsíc",
+    "pricePerYear": "{{price}}/rok",
+    "save": "Ušetříte {{percent}} %",
+    "subscribeTo": "Předplatit {{plan}}",
+    "switchFor": "Přejít za {{price}}",
+    "currentPlan": "Aktuální plán",
+    "fine": "Obnovuje se automaticky, zrušit můžete kdykoli.",
+    "terms": "Podmínky",
+    "privacy": "Soukromí",
+    "rows": {
+      "more": "Mera čte více zpráv denně",
+      "follow": "Sledování událostí",
+      "picked": "Zprávy vybrané pro vás",
+      "why": "Co to pro vás znamená",
+      "talk": "Chat s Merou kdykoli",
+      "headlines": "Titulky podle země",
+      "browser": "Prohlížeč v aplikaci",
+      "reminders": "Denní připomínky"
+    }
   }
 }

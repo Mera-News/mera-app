@@ -3773,5 +3773,32 @@
     "fresh": "Sefydlu o'r dechrau",
     "titleNoPlan": "Croeso yn ôl i Mera News",
     "reading": "Darllen bob dydd"
+  },
+  "paywall": {
+    "individual": "Unigol",
+    "professional": "Proffesiynol",
+    "whoIndividual": "Ar gyfer newyddion bob dydd.",
+    "whoProfessional": "Ar gyfer pobl sydd â llawer i'w ddilyn.",
+    "monthly": "Misol",
+    "yearly": "Blynyddol",
+    "pricePerMonth": "{{price}}/mis",
+    "pricePerYear": "{{price}}/blwyddyn",
+    "save": "Arbed {{percent}}%",
+    "subscribeTo": "Tanysgrifio: {{plan}}",
+    "switchFor": "Newid am {{price}}",
+    "currentPlan": "Cynllun presennol",
+    "fine": "Mae'n adnewyddu'n awtomatig. Canslo unrhyw bryd.",
+    "terms": "Telerau",
+    "privacy": "Preifatrwydd",
+    "rows": {
+      "more": "Mera'n darllen mwy y dydd",
+      "follow": "Dilyn straeon",
+      "picked": "Newyddion i chi",
+      "why": "Pam mae'n bwysig i chi",
+      "talk": "Sgwrsio â Mera unrhyw bryd",
+      "headlines": "Penawdau fesul gwlad",
+      "browser": "Porwr yn yr ap",
+      "reminders": "Atgoffiadau dyddiol"
+    }
   }
 }

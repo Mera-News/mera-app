@@ -3627,5 +3627,32 @@
     "fresh": "Nastaviť od začiatku",
     "titleNoPlan": "Vitajte späť v Mera News",
     "reading": "Denné čítanie"
+  },
+  "paywall": {
+    "individual": "Individuálny",
+    "professional": "Profesionálny",
+    "whoIndividual": "Pre každodenné správy.",
+    "whoProfessional": "Pre ľudí, ktorí musia sledovať veľa vecí.",
+    "monthly": "Mesačne",
+    "yearly": "Ročne",
+    "pricePerMonth": "{{price}}/mesiac",
+    "pricePerYear": "{{price}}/rok",
+    "save": "Ušetríte {{percent}} %",
+    "subscribeTo": "Predplatiť {{plan}}",
+    "switchFor": "Prepnúť za {{price}}",
+    "currentPlan": "Váš aktuálny plán",
+    "fine": "Obnovuje sa automaticky. Zrušiť môžete kedykoľvek.",
+    "terms": "Podmienky",
+    "privacy": "Súkromie",
+    "rows": {
+      "more": "Mera číta každý deň viac",
+      "follow": "Sledovanie udalostí",
+      "picked": "Správy vybrané pre vás",
+      "why": "Prečo vás to má zaujímať",
+      "talk": "Chat s Merou kedykoľvek",
+      "headlines": "Titulky podľa krajiny",
+      "browser": "Prehliadač v aplikácii",
+      "reminders": "Denné pripomienky"
+    }
   }
 }

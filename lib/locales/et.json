@@ -3481,5 +3481,32 @@
     "fresh": "Seadista algusest",
     "titleNoPlan": "Tere tulemast tagasi, Mera News",
     "reading": "Päevane lugemismaht"
+  },
+  "paywall": {
+    "individual": "Individuaalne",
+    "professional": "Professionaalne",
+    "whoIndividual": "Igapäevaste uudiste jaoks.",
+    "whoProfessional": "Inimestele, kellel on palju jälgida.",
+    "monthly": "Kuus",
+    "yearly": "Aastas",
+    "pricePerMonth": "{{price}}/kuu",
+    "pricePerYear": "{{price}}/aasta",
+    "save": "Säästa {{percent}}%",
+    "subscribeTo": "Telli pakett {{plan}}",
+    "switchFor": "Vaheta paketti: {{price}}",
+    "currentPlan": "Praegune pakett",
+    "fine": "Uueneb automaatselt. Tühistada saab igal ajal.",
+    "terms": "Tingimused",
+    "privacy": "Privaatsus",
+    "rows": {
+      "more": "Mera loeb päevas rohkem",
+      "follow": "Uudislugude jälgimine",
+      "picked": "Sulle valitud uudised",
+      "why": "Miks see sulle oluline on",
+      "talk": "Räägi Meraga igal ajal",
+      "headlines": "Pealkirjad riigi kaupa",
+      "browser": "Rakendusesisene brauser",
+      "reminders": "Meeldetuletus iga päev"
+    }
   }
 }

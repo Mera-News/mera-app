@@ -3462,5 +3462,32 @@
     "fresh": "Thiết lập từ đầu",
     "titleNoPlan": "Chào mừng bạn trở lại Mera News",
     "reading": "Lượng đọc mỗi ngày"
+  },
+  "paywall": {
+    "individual": "Cá nhân",
+    "professional": "Chuyên nghiệp",
+    "whoIndividual": "Cho tin tức hằng ngày.",
+    "whoProfessional": "Cho người có nhiều việc cần theo dõi.",
+    "monthly": "Hằng tháng",
+    "yearly": "Hằng năm",
+    "pricePerMonth": "{{price}}/tháng",
+    "pricePerYear": "{{price}}/năm",
+    "save": "Tiết kiệm {{percent}}%",
+    "subscribeTo": "Đăng ký gói {{plan}}",
+    "switchFor": "Đổi gói: {{price}}",
+    "currentPlan": "Gói hiện tại",
+    "fine": "Tự động gia hạn. Hủy bất cứ lúc nào.",
+    "terms": "Điều khoản",
+    "privacy": "Quyền riêng tư",
+    "rows": {
+      "more": "Mera đọc nhiều tin hơn",
+      "follow": "Theo dõi diễn biến tin",
+      "picked": "Tin tức được chọn cho bạn",
+      "why": "Vì sao bạn nên quan tâm",
+      "talk": "Trò chuyện với Mera 24/7",
+      "headlines": "Tiêu đề theo quốc gia",
+      "browser": "Trình duyệt trong ứng dụng",
+      "reminders": "Nhắc nhở hằng ngày"
+    }
   }
 }

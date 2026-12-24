@@ -1,18 +1,57 @@
+import { getLocales } from 'expo-localization';
+import i18next from 'i18next';
 import { fetchUserBilling, refreshUserBillingAfterPurchase } from '@/lib/billing-service';
 import { resolvePlanDisplay } from '@/lib/algorithms/plan-display';
 import type { UserBillingInfo } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
+import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { getActiveEntitlementInfo, getActiveTier, getCustomerInfoSafe, getOfferingSafe, logRevenueCatDiagnostics } from '@/lib/revenuecat';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { showSubscriptionActivatedToast } from '@/lib/subscription/activation-toast';
 import { rememberLastKnownTier } from '@/lib/subscription/last-known-tier';
+import { RTL_LANGUAGES } from '@/lib/supported-languages';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Purchases, { type CustomerInfo, type PurchasesOffering } from 'react-native-purchases';
 import RevenueCatUI, { PAYWALL_RESULT } from 'react-native-purchases-ui';
-import type { CustomerInfo } from 'react-native-purchases';
+import { paywallValues } from './paywall-values';
 
 /** `confirming` from the purchase until billing confirms it; `timed-out` when both poll budgets are spent. */
 export type PurchaseStatus = 'idle' | 'confirming' | 'confirmed' | 'timed-out';
+
+/**
+ * The offering whose paywall to show: the live one, or the one its RevenueCat metadata names (`paywall_offering`),
+ * which is how a new paywall goes live and comes back without an app update. A dev build can name one itself.
+ */
+async function offeringToShow(): Promise<{ offering: PurchasesOffering | null; handedOver: boolean }> {
+    const live = await getOfferingSafe();
+    const next = (__DEV__ && process.env.EXPO_PUBLIC_PAYWALL_OFFERING) || live?.metadata?.paywall_offering;
+    const other = typeof next === 'string' ? await getOfferingSafe(next) : null;
+    return { offering: other ?? live, handedOver: other !== null };
+}
+
+/**
+ * RevenueCat lays a paywall out by its own locale, picked from the phone's languages, never the app's. When the two
+ * read in opposite directions, the locale to force; else null.
+ */
+function paywallLocale(): string | null {
+    const lang = i18next.language;
+    const phone = getLocales().map((l) => l.languageCode);
+    const rtl = (code?: string | null) => code === 'ar' || code === 'he';
+    if (RTL_LANGUAGES.has(lang)) return rtl(phone[0]) ? null : lang === 'he' ? 'he' : 'ar_SA';
+    return phone.some(rtl) ? 'en_US' : null;
+}
+
+/** The paywall's values; undefined when they cannot be made, so they never keep it shut. */
+async function valuesFor(offering: PurchasesOffering, info: CustomerInfo | null) {
+    try {
+        const phoneAi = await checkRequirements().then((r) => r.supported, () => false);
+        return paywallValues(offering, info, phoneAi);
+    } catch (error) {
+        logger.captureException(error, { tags: { component: 'ManageSubscriptionScreen', method: 'paywallValues' } });
+        return undefined;
+    }
+}
 
 export function useManageSubscription() {
     const [billing, setBilling] = useState<UserBillingInfo | null>(null);
@@ -129,12 +168,22 @@ export function useManageSubscription() {
         // uncalled and the two timers own it.
         holdRestartAcrossPurchase('purchase');
         try {
-            const offering = await getOfferingSafe();
+            let { offering, handedOver } = await offeringToShow();
+            const customVariables = offering ? await valuesFor(offering, customerInfo) : undefined;
+            // The override drops the SDK's offerings, so read this one again. The live paywall keeps its own locale.
+            const locale = handedOver ? paywallLocale() : null;
+            if (offering && locale) {
+                await Purchases.overridePreferredLocale(locale).catch(() => {});
+                offering = (await getOfferingSafe(offering.identifier)) ?? offering;
+            }
             // Browsing/upgrading from settings — show a close button so the user
             // can dismiss without purchasing (unlike the hard gate).
             const result = await RevenueCatUI.presentPaywall({
                 ...(offering ? { offering } : {}),
+                ...(customVariables ? { customVariables } : {}),
                 displayCloseButton: true,
+            }).finally(() => {
+                if (locale) void Purchases.overridePreferredLocale(null).catch(() => {});
             });
             // A purchase is a discrete event — refresh on it rather than making
             // the user wait for the next time this screen mounts.

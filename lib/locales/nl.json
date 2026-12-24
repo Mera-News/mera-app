@@ -3484,5 +3484,32 @@
     "fresh": "Opnieuw instellen",
     "titleNoPlan": "Welkom terug bij Mera News",
     "reading": "Dagelijks lezen"
+  },
+  "paywall": {
+    "individual": "Individueel",
+    "professional": "Professioneel",
+    "whoIndividual": "Voor het dagelijkse nieuws.",
+    "whoProfessional": "Voor wie veel bij moet houden.",
+    "monthly": "Maandelijks",
+    "yearly": "Jaarlijks",
+    "pricePerMonth": "{{price}}/maand",
+    "pricePerYear": "{{price}}/jaar",
+    "save": "Bespaar {{percent}}%",
+    "subscribeTo": "Abonneren op {{plan}}",
+    "switchFor": "Overstappen voor {{price}}",
+    "currentPlan": "Huidig abonnement",
+    "fine": "Wordt automatisch verlengd. Altijd opzegbaar.",
+    "terms": "Voorwaarden",
+    "privacy": "Privacy",
+    "rows": {
+      "more": "Mera leest meer per dag",
+      "follow": "Ontwikkelingen volgen",
+      "picked": "Nieuws voor jou gekozen",
+      "why": "Waarom het voor jou telt",
+      "talk": "Altijd met Mera praten",
+      "headlines": "Koppen per land",
+      "browser": "Browser in de app",
+      "reminders": "Dagelijkse herinneringen"
+    }
   }
 }

@@ -3485,5 +3485,32 @@
     "failed": "Something went wrong. Try again.",
     "endingTitle": "Your free trial ends soon",
     "endingBody": "Your free trial ends on {{date}}"
+  },
+  "paywall": {
+    "individual": "Individual",
+    "professional": "Professional",
+    "whoIndividual": "For everyday news.",
+    "whoProfessional": "For people with a lot to keep up with.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "pricePerMonth": "{{price}}/month",
+    "pricePerYear": "{{price}}/year",
+    "save": "Save {{percent}}%",
+    "subscribeTo": "Subscribe to {{plan}}",
+    "switchFor": "Switch for {{price}}",
+    "currentPlan": "Current plan",
+    "fine": "Renews automatically. Cancel anytime.",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "rows": {
+      "more": "Mera reads more each day",
+      "follow": "Follow stories",
+      "picked": "News picked for you",
+      "why": "Why it matters to you",
+      "talk": "Talk to Mera anytime",
+      "headlines": "Headlines by country",
+      "browser": "In-app browser",
+      "reminders": "Daily reminders"
+    }
   }
 }

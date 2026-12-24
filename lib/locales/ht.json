@@ -3481,5 +3481,32 @@
     "fresh": "Konfigire depi zewo",
     "titleNoPlan": "Byenveni nan Mera News",
     "reading": "Kantite lekti chak jou"
+  },
+  "paywall": {
+    "individual": "Endividyèl",
+    "professional": "Pwofesyonèl",
+    "whoIndividual": "Pou nouvèl chak jou.",
+    "whoProfessional": "Pou moun ki gen anpil bagay pou swiv.",
+    "monthly": "Chak mwa",
+    "yearly": "Chak ane",
+    "pricePerMonth": "{{price}}/mwa",
+    "pricePerYear": "{{price}}/ane",
+    "save": "Ekonomize {{percent}}%",
+    "subscribeTo": "Abòne nan {{plan}}",
+    "switchFor": "Chanje pou {{price}}",
+    "currentPlan": "Plan ou kounye a",
+    "fine": "Li renouvle poukont li. Ou ka anile nenpòt lè.",
+    "terms": "Kondisyon",
+    "privacy": "Konfidansyalite",
+    "rows": {
+      "more": "Mera li plis chak jou",
+      "follow": "Swiv dosye yo",
+      "picked": "Nouvèl chwazi pou ou",
+      "why": "Poukisa li enpòtan pou ou",
+      "talk": "Pale ak Mera nenpòt lè",
+      "headlines": "Tit prensipal pa peyi",
+      "browser": "Navigatè nan aplikasyon an",
+      "reminders": "Rapèl chak jou"
+    }
   }
 }

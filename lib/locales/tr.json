@@ -3486,5 +3486,32 @@
     "fresh": "Sıfırdan kur",
     "titleNoPlan": "Mera News'e tekrar hoş geldiniz",
     "reading": "Günlük okuma"
+  },
+  "paywall": {
+    "individual": "Bireysel",
+    "professional": "Profesyonel",
+    "whoIndividual": "Günlük haberler için.",
+    "whoProfessional": "Takip edecek çok şeyi olanlar için.",
+    "monthly": "Aylık",
+    "yearly": "Yıllık",
+    "pricePerMonth": "{{price}}/ay",
+    "pricePerYear": "{{price}}/yıl",
+    "save": "%{{percent}} tasarruf",
+    "subscribeTo": "Abone ol: {{plan}}",
+    "switchFor": "Planı değiştir: {{price}}",
+    "currentPlan": "Mevcut plan",
+    "fine": "Otomatik yenilenir. İstediğin zaman iptal edebilirsin.",
+    "terms": "Koşullar",
+    "privacy": "Gizlilik",
+    "rows": {
+      "more": "Mera her gün daha çok okur",
+      "follow": "Gelişme takibi",
+      "picked": "Sana özel haberler",
+      "why": "Senin için önemi",
+      "talk": "Mera ile her an sohbet",
+      "headlines": "Ülkelere göre manşetler",
+      "browser": "Uygulama içi tarayıcı",
+      "reminders": "Günlük hatırlatıcılar"
+    }
   }
 }

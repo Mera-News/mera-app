@@ -3554,5 +3554,32 @@
     "fresh": "Configurează de la zero",
     "titleNoPlan": "Bine ai revenit la Mera News",
     "reading": "Citire zilnică"
+  },
+  "paywall": {
+    "individual": "Individual",
+    "professional": "Professional",
+    "whoIndividual": "Pentru știrile de zi cu zi.",
+    "whoProfessional": "Pentru cei care au multe de urmărit.",
+    "monthly": "Lunar",
+    "yearly": "Anual",
+    "pricePerMonth": "{{price}}/lună",
+    "pricePerYear": "{{price}}/an",
+    "save": "Reducere {{percent}}%",
+    "subscribeTo": "Abonează-te la {{plan}}",
+    "switchFor": "Treci la {{price}}",
+    "currentPlan": "Planul actual",
+    "fine": "Se reînnoiește automat. Poți anula oricând.",
+    "terms": "Termeni",
+    "privacy": "Confidențialitate",
+    "rows": {
+      "more": "Mera citește mai mult",
+      "follow": "Urmărește subiectele",
+      "picked": "Știri alese pentru tine",
+      "why": "De ce contează pentru tine",
+      "talk": "Vorbește cu Mera oricând",
+      "headlines": "Titluri pe țară",
+      "browser": "Browser în aplicație",
+      "reminders": "Mementouri zilnice"
+    }
   }
 }

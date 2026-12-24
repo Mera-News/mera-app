@@ -3458,5 +3458,32 @@
     "fresh": "從頭開始設定",
     "titleNoPlan": "歡迎回到梅拉新聞",
     "reading": "每日閱讀量"
+  },
+  "paywall": {
+    "individual": "個人版",
+    "professional": "專業版",
+    "whoIndividual": "適合日常閱讀新聞。",
+    "whoProfessional": "適合需要追蹤大量資訊的人。",
+    "monthly": "每月",
+    "yearly": "每年",
+    "pricePerMonth": "{{price}}/月",
+    "pricePerYear": "{{price}}/年",
+    "save": "省 {{percent}}%",
+    "subscribeTo": "訂閱{{plan}}",
+    "switchFor": "以 {{price}} 切換",
+    "currentPlan": "目前方案",
+    "fine": "會自動續訂，隨時可以取消。",
+    "terms": "條款",
+    "privacy": "隱私權",
+    "rows": {
+      "more": "梅拉每天讀更多新聞",
+      "follow": "追蹤新聞動態",
+      "picked": "為你挑選的新聞",
+      "why": "為何對你重要",
+      "talk": "隨時與梅拉聊天",
+      "headlines": "各國頭條新聞",
+      "browser": "應用程式內建瀏覽器",
+      "reminders": "每日提醒"
+    }
   }
 }

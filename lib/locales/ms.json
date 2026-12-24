@@ -3408,5 +3408,32 @@
     "fresh": "Sediakan dari awal",
     "titleNoPlan": "Selamat datang kembali ke Mera News",
     "reading": "Bacaan setiap hari"
+  },
+  "paywall": {
+    "individual": "Individu",
+    "professional": "Profesional",
+    "whoIndividual": "Untuk berita harian.",
+    "whoProfessional": "Untuk orang yang perlu mengikuti banyak perkara.",
+    "monthly": "Bulanan",
+    "yearly": "Tahunan",
+    "pricePerMonth": "{{price}}/bulan",
+    "pricePerYear": "{{price}}/tahun",
+    "save": "Jimat {{percent}}%",
+    "subscribeTo": "Langgan {{plan}}",
+    "switchFor": "Tukar: {{price}}",
+    "currentPlan": "Pelan semasa",
+    "fine": "Diperbaharui automatik. Batal bila-bila masa.",
+    "terms": "Terma",
+    "privacy": "Privasi",
+    "rows": {
+      "more": "Mera baca lebih tiap hari",
+      "follow": "Ikuti perkembangan berita",
+      "picked": "Berita pilihan untuk anda",
+      "why": "Mengapa penting bagi anda",
+      "talk": "Sembang dengan Mera 24/7",
+      "headlines": "Tajuk utama ikut negara",
+      "browser": "Pelayar dalam aplikasi",
+      "reminders": "Peringatan harian"
+    }
   }
 }

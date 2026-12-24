@@ -3554,5 +3554,32 @@
     "fresh": "Postavi od početka",
     "titleNoPlan": "Dobro došli natrag u Mera News",
     "reading": "Dnevno čitanje"
+  },
+  "paywall": {
+    "individual": "Individualni",
+    "professional": "Profesionalni",
+    "whoIndividual": "Za svakodnevne vijesti.",
+    "whoProfessional": "Za ljude koji moraju pratiti puno toga.",
+    "monthly": "Mjesečno",
+    "yearly": "Godišnje",
+    "pricePerMonth": "{{price}}/mjesec",
+    "pricePerYear": "{{price}}/godina",
+    "save": "Uštedi {{percent}}%",
+    "subscribeTo": "Pretplati se: {{plan}}",
+    "switchFor": "Prijeđi za {{price}}",
+    "currentPlan": "Trenutni paket",
+    "fine": "Obnavlja se automatski. Otkaži kad god želiš.",
+    "terms": "Uvjeti",
+    "privacy": "Privatnost",
+    "rows": {
+      "more": "Mera čita više svaki dan",
+      "follow": "Praćenje razvoja događaja",
+      "picked": "Vijesti odabrane za tebe",
+      "why": "Zašto je važno tebi",
+      "talk": "Razgovor s Merom bilo kad",
+      "headlines": "Naslovi po državama",
+      "browser": "Ugrađeni preglednik",
+      "reminders": "Dnevni podsjetnici"
+    }
   }
 }

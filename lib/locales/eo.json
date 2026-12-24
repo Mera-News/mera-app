@@ -3481,5 +3481,32 @@
     "fresh": "Agordi de nulo",
     "titleNoPlan": "Bonvenon denove al Mera News",
     "reading": "Ĉiutaga legokvanto"
+  },
+  "paywall": {
+    "individual": "Individua",
+    "professional": "Profesia",
+    "whoIndividual": "Por ĉiutagaj novaĵoj.",
+    "whoProfessional": "Por tiuj, kiuj multon sekvas.",
+    "monthly": "Ĉiumonate",
+    "yearly": "Ĉiujare",
+    "pricePerMonth": "{{price}}/monato",
+    "pricePerYear": "{{price}}/jaro",
+    "save": "Ŝparu {{percent}}%",
+    "subscribeTo": "Aboni planon {{plan}}",
+    "switchFor": "Ŝanĝi planon por {{price}}",
+    "currentPlan": "Nuna abono",
+    "fine": "Ĝi aŭtomate renoviĝas. Nuligu iam ajn.",
+    "terms": "Kondiĉoj",
+    "privacy": "Privateco",
+    "rows": {
+      "more": "Mera legas pli ĉiutage",
+      "follow": "Sekvi evoluantajn temojn",
+      "picked": "Novaĵoj elektitaj por vi",
+      "why": "Kial ĝi gravas al vi",
+      "talk": "Paroli kun Mera iam ajn",
+      "headlines": "Titoloj laŭ lando",
+      "browser": "Interna retumilo",
+      "reminders": "Ĉiutagaj memorigoj"
+    }
   }
 }

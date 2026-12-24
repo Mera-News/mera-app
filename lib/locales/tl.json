@@ -3481,5 +3481,32 @@
     "fresh": "Magsimula mula sa simula",
     "titleNoPlan": "Maligayang pagbabalik sa Mera News",
     "reading": "Pagbabasa kada araw"
+  },
+  "paywall": {
+    "individual": "Indibidwal",
+    "professional": "Propesyonal",
+    "whoIndividual": "Para sa araw-araw na balita.",
+    "whoProfessional": "Para sa mga maraming dapat subaybayan.",
+    "monthly": "Buwanan",
+    "yearly": "Taunan",
+    "pricePerMonth": "{{price}}/buwan",
+    "pricePerYear": "{{price}}/taon",
+    "save": "Tipid {{percent}}%",
+    "subscribeTo": "Mag-subscribe sa {{plan}}",
+    "switchFor": "Lumipat sa halagang {{price}}",
+    "currentPlan": "Kasalukuyang plano",
+    "fine": "Awtomatikong nire-renew. Puwedeng kanselahin anumang oras.",
+    "terms": "Mga Tuntunin",
+    "privacy": "Privacy",
+    "rows": {
+      "more": "Higit ang binabasa ni Mera",
+      "follow": "Sundan ang mga balita",
+      "picked": "Balitang pili para sa iyo",
+      "why": "Bakit mahalaga ito sa iyo",
+      "talk": "Kausapin si Mera 24/7",
+      "headlines": "Mga headline ayon sa bansa",
+      "browser": "Browser sa loob ng app",
+      "reminders": "Pang-araw-araw na paalala"
+    }
   }
 }

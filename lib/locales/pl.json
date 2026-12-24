@@ -3634,5 +3634,32 @@
     "fresh": "Skonfiguruj od nowa",
     "titleNoPlan": "Witaj ponownie w Mera News",
     "reading": "Ilość przeczytanych wiadomości dziennie"
+  },
+  "paywall": {
+    "individual": "Indywidualny",
+    "professional": "Profesjonalny",
+    "whoIndividual": "Dla czytających na co dzień.",
+    "whoProfessional": "Dla tych, co śledzą wiele spraw.",
+    "monthly": "Miesięcznie",
+    "yearly": "Rocznie",
+    "pricePerMonth": "{{price}}/mies.",
+    "pricePerYear": "{{price}}/rok",
+    "save": "Oszczędź {{percent}}%",
+    "subscribeTo": "Subskrybuj plan {{plan}}",
+    "switchFor": "Zmień plan za {{price}}",
+    "currentPlan": "Obecny plan",
+    "fine": "Odnawia się automatycznie. Anulujesz w dowolnym momencie.",
+    "terms": "Warunki",
+    "privacy": "Prywatność",
+    "rows": {
+      "more": "Mera czyta więcej co dzień",
+      "follow": "Śledzenie wątków",
+      "picked": "Wiadomości dla Ciebie",
+      "why": "Czemu to dla Ciebie ważne",
+      "talk": "Czat z Mera o każdej porze",
+      "headlines": "Nagłówki z każdego kraju",
+      "browser": "Przeglądarka w aplikacji",
+      "reminders": "Codzienne przypomnienia"
+    }
   }
 }

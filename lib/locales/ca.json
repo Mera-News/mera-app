@@ -3554,5 +3554,32 @@
     "fresh": "Configura des de zero",
     "titleNoPlan": "Benvingut de nou a Mera News",
     "reading": "Lectura diària"
+  },
+  "paywall": {
+    "individual": "Individual",
+    "professional": "Professional",
+    "whoIndividual": "Per a les notícies del dia a dia.",
+    "whoProfessional": "Per a qui ha de seguir molts temes.",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "pricePerMonth": "{{price}}/mes",
+    "pricePerYear": "{{price}}/any",
+    "save": "Estalvia {{percent}}%",
+    "subscribeTo": "Subscriu-te a {{plan}}",
+    "switchFor": "Canvia per {{price}}",
+    "currentPlan": "Pla actual",
+    "fine": "Es renova automàticament. Pots cancel·lar-ho quan vulguis.",
+    "terms": "Condicions",
+    "privacy": "Privadesa",
+    "rows": {
+      "more": "Mera llegeix més cada dia",
+      "follow": "Seguiment de notícies",
+      "picked": "Notícies triades per a tu",
+      "why": "Per què t'importa",
+      "talk": "Parla amb Mera a tota hora",
+      "headlines": "Titulars per país",
+      "browser": "Navegador integrat",
+      "reminders": "Recordatoris diaris"
+    }
   }
 }

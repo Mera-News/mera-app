@@ -3481,5 +3481,32 @@
     "fresh": "Stel van nuuts af",
     "titleNoPlan": "Welkom terug by Mera News",
     "reading": "Daaglikse leeshoeveelheid"
+  },
+  "paywall": {
+    "individual": "Individueel",
+    "professional": "Professioneel",
+    "whoIndividual": "Vir alledaagse nuus.",
+    "whoProfessional": "Vir mense wat baie moet dophou.",
+    "monthly": "Maandeliks",
+    "yearly": "Jaarliks",
+    "pricePerMonth": "{{price}}/maand",
+    "pricePerYear": "{{price}}/jaar",
+    "save": "Spaar {{percent}}%",
+    "subscribeTo": "Teken in op {{plan}}",
+    "switchFor": "Wissel vir {{price}}",
+    "currentPlan": "Huidige plan",
+    "fine": "Hernu outomaties. Kanselleer enige tyd.",
+    "terms": "Voorwaardes",
+    "privacy": "Privaatheid",
+    "rows": {
+      "more": "Mera lees elke dag meer",
+      "follow": "Volg nuusverhale",
+      "picked": "Nuus wat vir jou gekies is",
+      "why": "Waarom dit jou raak",
+      "talk": "Praat enige tyd met Mera",
+      "headlines": "Opskrifte per land",
+      "browser": "Blaaier binne die app",
+      "reminders": "Daaglikse herinnerings"
+    }
   }
 }

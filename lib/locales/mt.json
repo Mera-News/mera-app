@@ -3700,5 +3700,32 @@
     "fresh": "Ibda minn kollox",
     "titleNoPlan": "Merhba mill-ġdid ma Mera News",
     "reading": "Kwantità ta' qari kuljum"
+  },
+  "paywall": {
+    "individual": "Individwali",
+    "professional": "Professjonali",
+    "whoIndividual": "Għal aħbarijiet ta' kuljum.",
+    "whoProfessional": "Għal min irid isegwi ħafna.",
+    "monthly": "Kull xahar",
+    "yearly": "Kull sena",
+    "pricePerMonth": "{{price}}/xahar",
+    "pricePerYear": "{{price}}/sena",
+    "save": "Iffranka {{percent}}%",
+    "subscribeTo": "Abbona ruħek għal {{plan}}",
+    "switchFor": "Aqleb għal {{price}}",
+    "currentPlan": "Il-pjan attwali",
+    "fine": "Jiġġedded awtomatikament. Tista' tikkanċellah kull meta trid.",
+    "terms": "Termini",
+    "privacy": "Privatezza",
+    "rows": {
+      "more": "Mera taqra aktar kull jum",
+      "follow": "Segwi l-ġrajjiet",
+      "picked": "Aħbarijiet magħżula għalik",
+      "why": "Għaliex jimpurtak",
+      "talk": "Kellem lil Mera meta trid",
+      "headlines": "Titoli skont il-pajjiż",
+      "browser": "Browser fl-app",
+      "reminders": "Tfakkiriet kull jum"
+    }
   }
 }

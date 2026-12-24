@@ -3481,5 +3481,32 @@
     "fresh": "Anza upya kabisa",
     "titleNoPlan": "Karibu tena kwenye Mera News",
     "reading": "Kiasi cha kusoma kila siku"
+  },
+  "paywall": {
+    "individual": "Binafsi",
+    "professional": "Kitaalamu",
+    "whoIndividual": "Kwa habari za kila siku.",
+    "whoProfessional": "Kwa watu wenye mambo mengi ya kufuatilia.",
+    "monthly": "Kila mwezi",
+    "yearly": "Kila mwaka",
+    "pricePerMonth": "{{price}}/mwezi",
+    "pricePerYear": "{{price}}/mwaka",
+    "save": "Okoa {{percent}}%",
+    "subscribeTo": "Jiandikishe kwa {{plan}}",
+    "switchFor": "Badili kwa {{price}}",
+    "currentPlan": "Mpango wa sasa",
+    "fine": "Hujisasisha kiotomatiki. Ghairi wakati wowote.",
+    "terms": "Masharti",
+    "privacy": "Faragha",
+    "rows": {
+      "more": "Mera husoma zaidi kwa siku",
+      "follow": "Fuatilia habari",
+      "picked": "Habari teule kwako",
+      "why": "Kwa nini ni muhimu kwako",
+      "talk": "Ongea na Mera muda wowote",
+      "headlines": "Vichwa vya habari kwa nchi",
+      "browser": "Kivinjari cha ndani",
+      "reminders": "Vikumbusho vya kila siku"
+    }
   }
 }

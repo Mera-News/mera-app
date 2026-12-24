@@ -3554,5 +3554,32 @@
     "fresh": "Iestatīt no jauna",
     "titleNoPlan": "Laipni atpakaļ Mera News",
     "reading": "Ikdienas lasīšanas apjoms"
+  },
+  "paywall": {
+    "individual": "Individuālais",
+    "professional": "Profesionālais",
+    "whoIndividual": "Ikdienas ziņām.",
+    "whoProfessional": "Cilvēkiem, kam jāseko līdzi daudz kam.",
+    "monthly": "Ik mēnesi",
+    "yearly": "Ik gadu",
+    "pricePerMonth": "{{price}}/mēn.",
+    "pricePerYear": "{{price}}/gadā",
+    "save": "Ietaupi {{percent}}%",
+    "subscribeTo": "Abonēt plānu {{plan}}",
+    "switchFor": "Pāriet par {{price}}",
+    "currentPlan": "Pašreizējais plāns",
+    "fine": "Atjaunojas automātiski. Atcelt var jebkurā laikā.",
+    "terms": "Noteikumi",
+    "privacy": "Privātums",
+    "rows": {
+      "more": "Mera dienā lasa vairāk",
+      "follow": "Seko notikumiem",
+      "picked": "Tev atlasītas ziņas",
+      "why": "Kāpēc tas tev ir svarīgi",
+      "talk": "Runā ar Mera jebkad",
+      "headlines": "Virsraksti pa valstīm",
+      "browser": "Iebūvēts pārlūks",
+      "reminders": "Ikdienas atgādinājumi"
+    }
   }
 }

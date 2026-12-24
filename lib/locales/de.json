@@ -3484,5 +3484,32 @@
     "fresh": "Neu einrichten",
     "titleNoPlan": "Willkommen zurück bei Mera News",
     "reading": "Tägliche Lesemenge"
+  },
+  "paywall": {
+    "individual": "Einzelperson",
+    "professional": "Professional",
+    "whoIndividual": "Für die täglichen Nachrichten.",
+    "whoProfessional": "Für alle, die viel im Blick behalten.",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "pricePerMonth": "{{price}}/Monat",
+    "pricePerYear": "{{price}}/Jahr",
+    "save": "Spare {{percent}}%",
+    "subscribeTo": "{{plan}} abonnieren",
+    "switchFor": "Wechseln für {{price}}",
+    "currentPlan": "Aktueller Plan",
+    "fine": "Verlängert sich automatisch. Jederzeit kündbar.",
+    "terms": "Bedingungen",
+    "privacy": "Datenschutz",
+    "rows": {
+      "more": "Mera liest jeden Tag mehr",
+      "follow": "Entwicklungen verfolgen",
+      "picked": "Für dich ausgewählte News",
+      "why": "Warum es dich betrifft",
+      "talk": "Jederzeit mit Mera chatten",
+      "headlines": "Schlagzeilen nach Land",
+      "browser": "Browser in der App",
+      "reminders": "Tägliche Erinnerungen"
+    }
   }
 }

@@ -3481,5 +3481,32 @@
     "fresh": "Setja upp frá grunni",
     "titleNoPlan": "Velkomin aftur í Mera News",
     "reading": "Lestur á dag"
+  },
+  "paywall": {
+    "individual": "Einstaklingsáskrift",
+    "professional": "Fagáskrift",
+    "whoIndividual": "Fyrir daglegar fréttir.",
+    "whoProfessional": "Fyrir fólk sem þarf að fylgjast með miklu.",
+    "monthly": "Mánaðarlega",
+    "yearly": "Árlega",
+    "pricePerMonth": "{{price}}/mánuði",
+    "pricePerYear": "{{price}}/ári",
+    "save": "Sparaðu {{percent}}%",
+    "subscribeTo": "Velja {{plan}}",
+    "switchFor": "Skipta: {{price}}",
+    "currentPlan": "Núverandi áskrift",
+    "fine": "Endurnýjast sjálfkrafa. Hægt er að hætta hvenær sem er.",
+    "terms": "Skilmálar",
+    "privacy": "Persónuvernd",
+    "rows": {
+      "more": "Mera les meira á dag",
+      "follow": "Fylgjast með fréttamálum",
+      "picked": "Fréttir valdar fyrir þig",
+      "why": "Af hverju það varðar þig",
+      "talk": "Mera alltaf til í spjall",
+      "headlines": "Fyrirsagnir eftir löndum",
+      "browser": "Innbyggður vafri",
+      "reminders": "Daglegar áminningar"
+    }
   }
 }

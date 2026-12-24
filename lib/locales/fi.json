@@ -3481,5 +3481,32 @@
     "fresh": "Aloita alusta",
     "titleNoPlan": "Tervetuloa takaisin Mera Newsiin",
     "reading": "Luettavaa päivittäin"
+  },
+  "paywall": {
+    "individual": "Yksityinen",
+    "professional": "Ammattilainen",
+    "whoIndividual": "Arjen uutisiin.",
+    "whoProfessional": "Niille, joilla on paljon seurattavaa.",
+    "monthly": "Kuukausi",
+    "yearly": "Vuosi",
+    "pricePerMonth": "{{price}}/kk",
+    "pricePerYear": "{{price}}/vuosi",
+    "save": "Säästä {{percent}} %",
+    "subscribeTo": "Tilaa {{plan}}",
+    "switchFor": "Vaihda hintaan {{price}}",
+    "currentPlan": "Nykyinen tilaus",
+    "fine": "Uusiutuu automaattisesti. Voit peruuttaa milloin tahansa.",
+    "terms": "Ehdot",
+    "privacy": "Tietosuoja",
+    "rows": {
+      "more": "Mera lukee enemmän uutisia",
+      "follow": "Seuraa uutisaiheita",
+      "picked": "Sinulle valitut uutiset",
+      "why": "Miksi uutinen koskee sinua",
+      "talk": "Mera vastaa milloin vain",
+      "headlines": "Päauutiset maittain",
+      "browser": "Sovelluksen selain",
+      "reminders": "Päivittäiset muistutukset"
+    }
   }
 }

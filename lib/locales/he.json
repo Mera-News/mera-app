@@ -3554,5 +3554,32 @@
     "fresh": "הגדר מחדש",
     "titleNoPlan": "ברוך שובך למירה ניוז",
     "reading": "קריאה יומית"
+  },
+  "paywall": {
+    "individual": "אישי",
+    "professional": "מקצועי",
+    "whoIndividual": "לחדשות יומיומיות.",
+    "whoProfessional": "למי שעוקב אחרי הרבה דברים.",
+    "monthly": "חודשי",
+    "yearly": "שנתי",
+    "pricePerMonth": "{{price}}/חודש",
+    "pricePerYear": "{{price}}/שנה",
+    "save": "חיסכון של {{percent}}%",
+    "subscribeTo": "הרשמה למנוי {{plan}}",
+    "switchFor": "מעבר במחיר {{price}}",
+    "currentPlan": "התוכנית הנוכחית",
+    "fine": "מתחדש אוטומטית. אפשר לבטל בכל עת.",
+    "terms": "תנאים",
+    "privacy": "פרטיות",
+    "rows": {
+      "more": "מירה קוראת יותר כל יום",
+      "follow": "מעקב אחר התפתחויות",
+      "picked": "חדשות שנבחרו עבורך",
+      "why": "למה זה חשוב לך",
+      "talk": "לדבר עם מירה בכל עת",
+      "headlines": "כותרות לפי מדינה",
+      "browser": "דפדפן מובנה",
+      "reminders": "תזכורות יומיות"
+    }
   }
 }

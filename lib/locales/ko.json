@@ -3458,5 +3458,32 @@
     "fresh": "처음부터 설정",
     "titleNoPlan": "메라 뉴스에 다시 오신 것을 환영해요",
     "reading": "하루 읽기량"
+  },
+  "paywall": {
+    "individual": "개인",
+    "professional": "프로페셔널",
+    "whoIndividual": "매일 뉴스를 보는 분께",
+    "whoProfessional": "챙겨 볼 것이 많은 분께",
+    "monthly": "월간",
+    "yearly": "연간",
+    "pricePerMonth": "{{price}}/월",
+    "pricePerYear": "{{price}}/년",
+    "save": "{{percent}}% 절약",
+    "subscribeTo": "{{plan}} 구독하기",
+    "switchFor": "{{price}} 요금제로 변경",
+    "currentPlan": "현재 요금제",
+    "fine": "자동으로 갱신돼요. 언제든지 해지할 수 있어요.",
+    "terms": "이용약관",
+    "privacy": "개인정보",
+    "rows": {
+      "more": "메라가 매일 더 많은 기사를 읽어요",
+      "follow": "이슈 흐름 따라가기",
+      "picked": "나를 위한 뉴스",
+      "why": "나에게 중요한 이유",
+      "talk": "언제든 메라와 대화",
+      "headlines": "국가별 헤드라인",
+      "browser": "앱 내 브라우저",
+      "reminders": "매일 알림"
+    }
   }
 }

@@ -3763,5 +3763,32 @@
     "fresh": "الإعداد من البداية",
     "titleNoPlan": "مرحباً بعودتك إلى ميرا نيوز",
     "reading": "القراءة يومياً"
+  },
+  "paywall": {
+    "individual": "فردي",
+    "professional": "احترافي",
+    "whoIndividual": "للأخبار اليومية.",
+    "whoProfessional": "لمن لديهم الكثير ليتابعوه.",
+    "monthly": "شهرياً",
+    "yearly": "سنوياً",
+    "pricePerMonth": "{{price}}/شهر",
+    "pricePerYear": "{{price}}/سنة",
+    "save": "وفّر {{percent}}%",
+    "subscribeTo": "اشترك في خطة «{{plan}}»",
+    "switchFor": "انتقل مقابل {{price}}",
+    "currentPlan": "خطتك الحالية",
+    "fine": "يتجدد تلقائياً. يمكنك الإلغاء في أي وقت.",
+    "terms": "الشروط",
+    "privacy": "الخصوصية",
+    "rows": {
+      "more": "ميرا تقرأ أكثر كل يوم",
+      "follow": "متابعة تطورات الأخبار",
+      "picked": "أخبار مختارة لك",
+      "why": "لماذا يهمك هذا الخبر",
+      "talk": "تحدث مع ميرا في أي وقت",
+      "headlines": "العناوين حسب الدولة",
+      "browser": "متصفح داخل التطبيق",
+      "reminders": "تذكيرات يومية"
+    }
   }
 }

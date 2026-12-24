@@ -3492,5 +3492,32 @@
     "fresh": "Configurar do zero",
     "titleNoPlan": "Bem-vindo de volta ao Mera News",
     "reading": "Leitura por dia"
+  },
+  "paywall": {
+    "individual": "Individual",
+    "professional": "Profissional",
+    "whoIndividual": "Para notícias do dia a dia.",
+    "whoProfessional": "Para quem tem muito para acompanhar.",
+    "monthly": "Mensal",
+    "yearly": "Anual",
+    "pricePerMonth": "{{price}}/mês",
+    "pricePerYear": "{{price}}/ano",
+    "save": "Economize {{percent}}%",
+    "subscribeTo": "Assinar {{plan}}",
+    "switchFor": "Trocar por {{price}}",
+    "currentPlan": "Plano atual",
+    "fine": "Renova automaticamente. Cancele quando quiser.",
+    "terms": "Termos",
+    "privacy": "Privacidade",
+    "rows": {
+      "more": "A Mera lê mais todo dia",
+      "follow": "Acompanhe os assuntos",
+      "picked": "Notícias para você",
+      "why": "Por que importa para você",
+      "talk": "Converse com a Mera 24h",
+      "headlines": "Manchetes por país",
+      "browser": "Navegador no app",
+      "reminders": "Lembretes diários"
+    }
   }
 }

@@ -3554,5 +3554,32 @@
     "fresh": "Configurar desde cero",
     "titleNoPlan": "Benvido de novo a Mera News",
     "reading": "Lectura diaria"
+  },
+  "paywall": {
+    "individual": "Individual",
+    "professional": "Profesional",
+    "whoIndividual": "Para as noticias de cada día.",
+    "whoProfessional": "Para quen ten moitas cousas que seguir.",
+    "monthly": "Mensual",
+    "yearly": "Anual",
+    "pricePerMonth": "{{price}}/mes",
+    "pricePerYear": "{{price}}/ano",
+    "save": "Aforra un {{percent}}%",
+    "subscribeTo": "Subscribirse a {{plan}}",
+    "switchFor": "Cambiar por {{price}}",
+    "currentPlan": "Plan actual",
+    "fine": "Renóvase automaticamente. Podes cancelar en calquera momento.",
+    "terms": "Termos",
+    "privacy": "Privacidade",
+    "rows": {
+      "more": "Mera le máis cada día",
+      "follow": "Seguimento de temas",
+      "picked": "Noticias escollidas para ti",
+      "why": "Por que che importa",
+      "talk": "Falar con Mera a toda hora",
+      "headlines": "Titulares por país",
+      "browser": "Navegador integrado",
+      "reminders": "Recordatorios diarios"
+    }
   }
 }
