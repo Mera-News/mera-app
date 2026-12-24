@@ -4,6 +4,7 @@
 // then goes, the Discarded section is collapsed at the end, the end card offers Add a fact over
 // Refresh with the shortcuts under it, and the held state keeps its upgrade.
 import React from 'react';
+import { View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import FeedScreen from '@/components/custom/feed/FeedScreen';
@@ -25,7 +26,8 @@ jest.mock('@/components/custom/for-you/ReadHoldUpgradeButton', () => {
     useUpgradeFrom: () => mockUpgradeFrom,
   };
 });
-jest.mock('@/components/custom/for-you/DashboardStatsCard', () => ({ useStatsCardItem: () => null }));
+let mockCard: React.ReactElement | null = null;
+jest.mock('@/components/custom/for-you/DashboardStatsCard', () => ({ useStatsCardItem: () => mockCard }));
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 const mockOpenAddFactSheet = jest.fn();
 jest.mock('@/components/custom/sheets/sheet-store', () => ({ openAddFactSheet: () => mockOpenAddFactSheet() }));
@@ -164,6 +166,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
   mockMotion = true;
   mockUpgradeFrom = null;
+  mockCard = null;
   onLeaveGone.mockClear();
   toggleDiscarded.mockClear();
   mockOpenAddFactSheet.mockClear();
@@ -293,4 +296,23 @@ it('the Feed ends with the Discarded section, then the end card (Add a fact, the
   expect(screen.getByTestId('feed-end-add-facts')).toHaveTextContent('Add a fact');
   await fireEvent.press(screen.getByTestId('feed-end-add-facts'));
   expect(mockOpenAddFactSheet).toHaveBeenCalledTimes(1);
+});
+
+it('the new-stories pill sits below the Feed bar while it shows, and under the header once it has scrolled away', async () => {
+  mockCard = <View testID="feed-bar" />;
+  const onListHeaderLayout = jest.fn();
+  const over = { held: 3, headerHeight: 100, onListHeaderLayout };
+  const topOf = () => {
+    let node = screen.getByTestId('feed-new-stories-pill').parent!;
+    while (node.props.style?.top === undefined) node = node.parent!;
+    return node.props.style.top;
+  };
+  feed(over);
+  const view = await show();
+  await fireEvent(screen.getByTestId('feed-bar').parent!, 'layout', { nativeEvent: { layout: { height: 45 } } });
+  expect(onListHeaderLayout).toHaveBeenCalledTimes(1);
+  expect(topOf()).toBe(153);
+  feed({ ...over, pastHeader: true });
+  await view.rerender(<FeedScreen active header={header} />);
+  expect(topOf()).toBe(108);
 });

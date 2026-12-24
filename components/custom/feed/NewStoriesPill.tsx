@@ -10,7 +10,7 @@ import { useColors } from '@/lib/theme/tokens';
 interface Props {
   count: number;
   onPress: () => void;
-  /** Distance from the top of the Feed (header height plus a gap). */
+  /** Distance from the top of the Feed: under the tab header, and under the Feed bar while that shows. */
   top: number;
 }
 

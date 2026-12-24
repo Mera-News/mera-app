@@ -120,9 +120,9 @@ import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { MOTION } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, RefreshControl, View } from 'react-native';
+import { Pressable, RefreshControl, View, type LayoutChangeEvent } from 'react-native';
 import { useIsFocused } from 'expo-router';
 import Animated from 'react-native-reanimated';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
@@ -592,16 +592,25 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     scoredCount === 0 &&
     listData.length > 0 &&
     showsProcessingScene({ runFinished: lastProcessingRunFinishedAt !== null, issue });
+  // The Feed bar's measured height (with anything under it), for the pill.
+  const [listHeaderHeight, setListHeaderHeight] = useState(0);
+  const onHeaderLayout = useCallback(
+    (e: LayoutChangeEvent) => {
+      setListHeaderHeight(e.nativeEvent.layout.height);
+      onListHeaderLayout(e);
+    },
+    [onListHeaderLayout],
+  );
   const headerNode = useMemo(() => {
     const item = noFacts ? <FeedNoFacts view="continuous" /> : cardItem;
     if (!item && !processingOnTop) return null;
     return (
-      <View onLayout={onListHeaderLayout}>
+      <View onLayout={onHeaderLayout}>
         {item}
         {processingOnTop ? <FeedProcessingCard /> : null}
       </View>
     );
-  }, [noFacts, cardItem, onListHeaderLayout, processingOnTop]);
+  }, [noFacts, cardItem, onHeaderLayout, processingOnTop]);
 
   return (
     // No backdrop and no header: the tab (TabPages) draws both.
@@ -730,7 +739,12 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         updateCellsBatchingPeriod={50}
         removeClippedSubviews={false}
       />
-      <NewStoriesPill count={refreshing ? 0 : held} onPress={onRefresh} top={headerHeight + 8} />
+      {/* Below the list header while it is on screen, so it never covers the story count. */}
+      <NewStoriesPill
+        count={refreshing ? 0 : held}
+        onPress={onRefresh}
+        top={headerHeight + (headerNode && !pastHeader ? listHeaderHeight : 0) + 8}
+      />
       {minimapOn ? (
         <FeedMinimap
           rows={minimapRows}
