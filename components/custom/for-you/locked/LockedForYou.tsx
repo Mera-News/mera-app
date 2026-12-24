@@ -69,8 +69,10 @@ export default function LockedForYou() {
   const insets = useSafeAreaInsets();
   const { width, fontScale } = useWindowDimensions();
   // The bar joins the tab's safe area only after the first layout, and on the first landing nothing has
-  // measured it yet: start from its known height, or the buttons jump up when it arrives.
-  const barFloor = Platform.OS === 'ios' ? (initialWindowMetrics?.insets.bottom ?? 0) + TAB_BAR_HEIGHT : 0;
+  // measured it yet: start from its known height, or the buttons jump up when it arrives. iOS 26's floating
+  // bar takes 83 on every iPhone, also on an SE, which has no home indicator.
+  const homeIndicator = initialWindowMetrics?.insets.bottom ?? 0;
+  const barFloor = Platform.OS !== 'ios' ? 0 : parseInt(String(Platform.Version), 10) >= 26 ? 83 : homeIndicator + TAB_BAR_HEIGHT;
   const clearance = Math.max(useTabBarClearance(), barFloor);
   const motion = useMotionAllowed();
   const clock = useLoopClock();
