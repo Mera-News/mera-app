@@ -715,3 +715,30 @@ describe('the translation info card', () => {
     await waitFor(() => expect(screen.queryByTestId('browser-menu')).toBeNull());
   });
 });
+
+// The page is not asked about again when translation comes back on, so what it settled must still stand.
+it('after Original and back on, the page still translates the text it had left', async () => {
+  await mount();
+  await loadPage('https://pub.com/fr-page', 'fr');
+  const translate = () => view().props.translation.translate(['Bonjour'], 'fr', 'en', ['other']);
+  expect(await translate()).toEqual(['Bonjour']); // the fake phone echoes; null means it was never asked
+  await open();
+  await act(async () => fireEvent.press(screen.getByTestId('browser-lang-original')));
+  expect(view().props.translation.enabled).toBe(false);
+  await open();
+  await act(async () => fireEvent.press(screen.getByTestId('browser-lang-en')));
+  expect(view().props.translation.enabled).toBe(true);
+  expect(view().mounts).toBe(1);
+  expect(await translate()).toEqual(['Bonjour']);
+});
+
+it('a page that kept crashing is reported with a count only, and at most three times; a failed load is not', async () => {
+  const sent = (jest.requireMock('@/lib/logger') as { default: { captureMessage: jest.Mock } }).default.captureMessage;
+  await mount();
+  await waitFor(() => expect(view().props).not.toBeNull());
+  const fail = (crashed: boolean) => act(async () => view().props.onLoadError({ url: 'https://pub.com/secret', code: 0, description: 'x', crashed }));
+  await fail(false);
+  expect(sent).not.toHaveBeenCalled();
+  for (let i = 0; i < 5; i++) await fail(true);
+  expect(sent.mock.calls).toEqual([1, 2, 3].map((crashes) => ['Browser page kept crashing', { level: 'error', extra: { stage: 'page', crashes } }]));
+});

@@ -11,7 +11,7 @@
 import type { Client, EventHint } from '@sentry/core';
 import * as Sentry from '@sentry/react-native';
 
-import { PAGE_STALLED } from './browser/page-stalled';
+import { FAULT_CAPS } from './browser/browser-faults';
 import { getStaticAppContext } from './observability/app-context';
 
 // Note: this file intentionally does NOT import from ./config/endpoints.
@@ -390,8 +390,8 @@ if (SENTRY_ENABLED) {
         if (id) event.user = { id };
         else delete event.user;
       }
-      // A stuck browser page: crumbs and languages would say more about the page than its counts do.
-      if (event.message === PAGE_STALLED) {
+      // A browser fault: crumbs and languages would say more about the page than its counts do.
+      if (event.message && event.message in FAULT_CAPS) {
         delete event.breadcrumbs;
         delete event.tags?.app_language;
         delete event.contexts?.mera_app_state;

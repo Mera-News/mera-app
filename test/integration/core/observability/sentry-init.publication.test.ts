@@ -1,7 +1,7 @@
 // sentry-init: the publication page scrub. Which publications a reader opens
 // is reading history; it must not ride out on a breadcrumb or an event.
 
-import { PAGE_STALLED } from '@/lib/browser/page-stalled';
+import { FAULT_CAPS } from '@/lib/browser/browser-faults';
 
 const mockSentryInit = jest.fn();
 jest.mock('@sentry/react-native', () => ({
@@ -104,20 +104,21 @@ describe('publication page scrub', () => {
   });
 });
 
-describe('a stuck browser page', () => {
-  it('leaves with its counts only: no crumbs, no language', () => {
+describe('a browser fault', () => {
+  // Every key the browser's reports use: the scrub hides a key by its name, and a hidden count is a useless event.
+  const extra = {
+    stage: 'cloud', engine: 'cloud', phone: 'ready', cause: 'limit', ms: 1, batches: 1, refines: 1, shown: 1, drafts: 1,
+    cloudNodes: 1, cloudFails: 1, emptyPercent: 25, crashes: 1,
+  };
+
+  it.each(Object.keys(FAULT_CAPS))('"%s" leaves with its counts only: no crumbs, no language', (message) => {
     const out = config.beforeSend({
-      message: PAGE_STALLED,
-      extra: { stage: 'refining', ms: 120_000 },
+      message,
+      extra: { ...extra },
       breadcrumbs: [{ message: 'Page batch failed', data: { source: 'nl', target: 'en' } }],
       tags: { app_language: 'en', release_channel: 'production' },
       contexts: { mera_app_state: { app_language: 'en' }, culture: { locale: 'en_NL' }, app: { app_version: '1.5.0' } },
     } as never);
-    expect(out).toEqual({
-      message: PAGE_STALLED,
-      extra: { stage: 'refining', ms: 120_000 },
-      tags: { release_channel: 'production' },
-      contexts: { app: { app_version: '1.5.0' } },
-    });
+    expect(out).toEqual({ message, extra, tags: { release_channel: 'production' }, contexts: { app: { app_version: '1.5.0' } } });
   });
 });

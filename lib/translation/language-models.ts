@@ -6,7 +6,10 @@
 import { AppState, Platform } from 'react-native';
 import { create } from 'zustand';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
+import { MODEL_FAILED } from '@/lib/browser/browser-faults';
+import { reportBrowserFault } from '@/lib/browser/report-fault';
 import * as native from '@/lib/lang-packs';
+import { getTranslationBackgroundGeneration } from '@/lib/translation-queue';
 
 export type ModelState = 'onPhone' | 'getting' | 'missing';
 
@@ -147,6 +150,14 @@ let generation = 0;
 
 async function download(code: string, live: () => boolean): Promise<boolean> {
   const mark = (state: ModelState) => live() && set({ [code]: state });
+  const started = Date.now();
+  const away = getTranslationBackgroundGeneration();
+  // A download the phone paused while the app was away is no fault. The language is never named.
+  const failed = (cause: 'failed' | 'limit') => {
+    mark('missing');
+    if (live() && away === getTranslationBackgroundGeneration()) reportBrowserFault(MODEL_FAILED, { stage: 'download', cause, ms: Date.now() - started });
+    return false;
+  };
   try {
     // The store may not have been read yet: never fetch what the phone already holds.
     if (!(await native.downloadedModels()).includes(code)) {
@@ -157,15 +168,13 @@ async function download(code: string, live: () => boolean): Promise<boolean> {
       // finally: a failed download must not leave its ceiling timer running.
       const got = await Promise.race([dl, late]).finally(() => clearTimeout(timer));
       if (got === 'late' && !(await native.downloadedModels()).includes(code)) {
-        mark('missing');
-        return false;
+        return failed('limit');
       }
     }
     mark('onPhone');
     return true;
   } catch {
-    mark('missing');
-    return false;
+    return failed('failed');
   }
 }
 

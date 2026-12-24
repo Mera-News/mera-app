@@ -11,7 +11,9 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { askTarget, neverOpens, type AskTarget } from '@/lib/browser/external-target';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
+import { PAGE_CRASHED } from '@/lib/browser/browser-faults';
 import { useEffectiveTranslationMode } from '@/lib/browser/effective-mode';
+import { reportBrowserFault } from '@/lib/browser/report-fault';
 import { createPageTranslator, endPageTranslation, type CloudFailReason, type TranslatorNote } from '@/lib/browser/translator';
 import { getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import { bumpPageEpoch, canTranslateIntoLanguage, deviceCanTranslate, getNativeLanguageName, preparePageLanguage } from '@/lib/translation-service';
@@ -203,23 +205,26 @@ export function useBrowserScreen(p: BrowserParams) {
   // this ref: a language switch mid-page then words its notes in the new language, not the one it was built in.
   const onNoteRef = useRef(onNote);
   onNoteRef.current = onNote;
-  const translation = useMemo(
+  const translator = useMemo(
     () =>
       setup
         ? withRefineWatch(refined, createPageTranslator({
             target,
             appLanguage,
-            enabled: translationOn,
+            enabled: true,
             articleUrl: p.url,
             sourceHint: p.sourceLanguage,
             mode: effectiveMode,
             onNote: (n) => onNoteRef.current(n),
           }))
         : undefined,
-    // A new target or on/off is read live by the view; a new container, level or key remounts it.
+    // A new target is read live by the view; a new container, level or key remounts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setup?.container, setup?.consent, viewKey, target, translationOn, effectiveMode],
+    [setup?.container, setup?.consent, viewKey, target, effectiveMode],
   );
+  // On/off keeps the translator: the page is not asked about again when it comes back on, and a new one would
+  // know nothing of it and leave the rest of the page original.
+  const translation = useMemo(() => translator && { ...translator, enabled: translationOn }, [translator, translationOn]);
 
   // A sign-in or purchase left the app: when the reader returns, offer a reload.
   useEffect(() => {
@@ -561,7 +566,10 @@ export function useBrowserScreen(p: BrowserParams) {
       if (e.result === 'done') say({ text: t(e.action === 'optIn' ? 'browser.state.cookiesAccepted' : 'browser.state.cookiesRejected') });
     },
     onPopupBlocked: () => say({ text: t('browser.state.popupBlocked') }),
-    onLoadError: () => say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true, 'keep'),
+    onLoadError: (e: { crashed: boolean }) => {
+      if (e.crashed) reportBrowserFault(PAGE_CRASHED, { stage: 'page', crashes: ++crashes });
+      say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true, 'keep');
+    },
     onExternalUrl,
     viewKey,
     onStatusAction: () => {
@@ -587,6 +595,8 @@ export function scanStep(prev: string | null, next: string, refinedAny: boolean,
   if (prev === 'refining' && next === 'done' && refinedAny && !done.has('up')) return 'up';
   return null;
 }
+
+let crashes = 0; // pages given up on in this launch
 
 /** The translator with its refine watched: any string back means the cloud's text landed on this page. */
 function withRefineWatch(refined: { current: boolean }, t: TranslationOptions): TranslationOptions {

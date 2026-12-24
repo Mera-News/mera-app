@@ -1,8 +1,10 @@
 // Hybrid page translation at the translator seam: ML Kit drafts first, the cloud sharpens body text.
 // Faked at the edges: the phone's translator, the model store and the client's cloud call.
-import { PAGE_STALLED } from '@/lib/browser/page-stalled';
-import { CLOUD_REPLY_MS, createPageTranslator, type TranslatorNote } from '@/lib/browser/translator';
+import { PAGE_EMPTY, PAGE_FAILED, PAGE_STALLED } from '@/lib/browser/browser-faults';
+import { __resetBrowserFaultsForTests } from '@/lib/browser/report-fault';
+import { CLOUD_REPLY_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
 import logger from '@/lib/logger';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { effectiveTranslationMode } from '@/lib/browser/effective-mode';
 import { detectLanguage } from '@/lib/lang-packs';
 import { translatePageBatch } from '@/lib/translation-service';
@@ -260,6 +262,11 @@ describe('forced device (On this phone processing)', () => {
 
 describe('a stage that hit its time limit', () => {
   const spy = jest.spyOn(logger, 'captureMessage').mockReturnValue('');
+  beforeEach(() => {
+    __resetBrowserFaultsForTests();
+    endPageTranslation();
+    spy.mockClear();
+  });
 
   it('reports one error with the stage, the engine, counts and a duration, and nothing about the page', async () => {
     const { tr } = make();
@@ -272,6 +279,72 @@ describe('a stage that hit its time limit', () => {
       { level: 'error', extra: { stage: 'refining', engine: 'cloud', phone: 'ready', ms: 120_000, batches: 3, refines: 1, shown: 90, drafts: 12, cloudNodes: 2, cloudFails: 0 } },
     ]]);
     expect(JSON.stringify(spy.mock.calls)).not.toMatch(/https?:|pub\.com|secret|geheim|"de"|"en"/);
+  });
+});
+
+describe('what a page\'s cloud calls came to', () => {
+  const spy = jest.spyOn(logger, 'captureMessage').mockReturnValue('');
+  const failed = (reason: string, cause?: unknown) => Object.assign(new Error('Page translation'), { reason, cause });
+  const read = async (n: number, from = 0) => {
+    const { tr } = make();
+    await tr.resolveSource({ url: 'https://pub.com/secret-story', declaredLanguage: 'de', sample: 'geheim' });
+    for (let b = 0; b < n; b++) {
+      const t = Array.from({ length: 40 }, (_, i) => `geheim ${from}-${b}-${i}`);
+      await tr.translate(t, 'de', 'en', t.map(() => 'article' as const));
+      await tr.refine?.(t, 'de', 'en', t.map(() => 'article' as const));
+    }
+    return tr;
+  };
+  const calls = () => spy.mock.calls.map(([message, o]) => [message, { ...o, extra: { ...o?.extra, ms: typeof o?.extra?.ms } }]);
+
+  beforeEach(() => {
+    __resetBrowserFaultsForTests();
+    endPageTranslation(); // the page of the test before this one
+    spy.mockClear();
+    useNetworkStore.setState({ isConnected: true });
+  });
+  afterEach(() => useNetworkStore.setState({ isConnected: true }));
+
+  it('reports a page whose every cloud batch failed, once, when the page ends', async () => {
+    mockCloud.mockRejectedValue(failed('failed'));
+    await read(3);
+    expect(spy).not.toHaveBeenCalled();
+    endPageTranslation();
+    endPageTranslation();
+    // The whole call, exactly: a new field must be argued for here.
+    expect(calls()).toEqual([[PAGE_FAILED, { level: 'error', extra: { stage: 'cloud', engine: 'cloud', phone: 'ready', ms: 'number', cloudNodes: 80, cloudFails: 2 } }]]);
+    expect(JSON.stringify(spy.mock.calls)).not.toMatch(/https?:|pub\.com|secret|geheim|"de"|"en"/);
+  });
+
+  it.each([
+    ['offline', () => mockCloud.mockRejectedValue(failed('offline'))],
+    ['busy', () => mockCloud.mockRejectedValue(failed('busy'))],
+    ['a request that got no answer', () => mockCloud.mockRejectedValue(failed('failed', new TypeError('Network request failed')))],
+    ['a dead session', () => mockCloud.mockRejectedValue(failed('failed', Object.assign(new Error('no'), { statusCode: 401 })))],
+    ['one batch that worked', () => mockCloud.mockRejectedValueOnce(failed('failed'))],
+    ['the phone offline by the end', () => { mockCloud.mockRejectedValue(failed('failed')); useNetworkStore.setState({ isConnected: false }); }],
+  ])('says nothing for %s', async (_name, arrange) => {
+    arrange();
+    await read(2);
+    endPageTranslation();
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('reports the share of text that came back empty, over a fifth, for a page of real size', async () => {
+    mockCloud.mockImplementation(async (t: string[]) => t.map((x, i) => (i % 4 ? `C:${x}` : null)));
+    await read(1); // 40 texts: too few to judge
+    endPageTranslation();
+    expect(spy).not.toHaveBeenCalled();
+    await read(2);
+    endPageTranslation();
+    expect(calls()).toEqual([[PAGE_EMPTY, { level: 'error', extra: { stage: 'cloud', engine: 'cloud', phone: 'ready', ms: 'number', cloudNodes: 80, cloudFails: 0, emptyPercent: 25 } }]]);
+  });
+
+  it('stops at three in one launch, however many pages go wrong', async () => {
+    mockCloud.mockRejectedValue(failed('failed'));
+    for (let i = 0; i < 8; i++) await read(1, i);
+    endPageTranslation();
+    expect(spy).toHaveBeenCalledTimes(3);
   });
 });
 

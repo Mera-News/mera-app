@@ -60,8 +60,14 @@ jest.mock('@/lib/logger', () => ({
 }));
 jest.mock('expo-device', () => ({ __esModule: true, ...jest.requireActual('expo-device'), isDevice: true }));
 
+import { act } from '@testing-library/react-native';
 import { advanceUntilDone, useFakeClock } from '@/test/helpers/clock';
+import { setAppState } from '@/test/helpers';
+import { MODEL_FAILED } from '@/lib/browser/browser-faults';
+import { __resetBrowserFaultsForTests } from '@/lib/browser/report-fault';
 import { createPageTranslator, type TranslatorNote } from '@/lib/browser/translator';
+import logger from '@/lib/logger';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { getSetting } from '@/lib/database/services/setting-service';
 import {
   BULK_SETTING_KEY,
@@ -271,6 +277,38 @@ describe('the download queue', () => {
     fake.failNext = true;
     expect(await advanceUntilDone(getModel('de'))).toBe(false);
     expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+describe('a download that failed, in Sentry', () => {
+  const sent = () => (logger.captureMessage as jest.Mock).mock.calls;
+  beforeEach(() => __resetBrowserFaultsForTests());
+  afterEach(() => useNetworkStore.setState({ isConnected: true }));
+
+  it('is reported once a launch, with no language in it', async () => {
+    fake.failNext = true;
+    await getModels(['de', 'fr']);
+    await getModel('nl');
+    expect(sent()).toEqual([[MODEL_FAILED, { level: 'error', extra: { stage: 'download', cause: 'failed', ms: expect.any(Number) } }]]);
+  });
+
+  it('says when it hit its limit', async () => {
+    __setDownloadCeilingForTests(20);
+    fake.hang = new Set(['de']);
+    await getModel('de');
+    expect(sent()).toEqual([[MODEL_FAILED, { level: 'error', extra: { stage: 'download', cause: 'limit', ms: expect.any(Number) } }]]);
+  });
+
+  it('is not reported offline, nor when the app was away meanwhile', async () => {
+    fake.failNext = true;
+    useNetworkStore.setState({ isConnected: false });
+    await getModel('de');
+    useNetworkStore.setState({ isConnected: true });
+    const asked = getModel('fr');
+    await act(async () => setAppState('background'));
+    await act(async () => setAppState('active'));
+    await asked;
+    expect(sent()).toEqual([]);
   });
 });
 

@@ -5,10 +5,13 @@
 
 import { Platform } from 'react-native';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
-import { PAGE_STALLED } from '@/lib/browser/page-stalled';
+import { isTransportFailure } from '@/lib/algorithms/transient-error';
+import { PAGE_EMPTY, PAGE_FAILED, PAGE_STALLED } from '@/lib/browser/browser-faults';
+import { reportBrowserFault } from '@/lib/browser/report-fault';
 import { detectLanguage, langPackStatus } from '@/lib/lang-packs';
 import { raceSignal } from '@/lib/llm/abort-race';
-import logger from '@/lib/logger';
+import { getTranslationBackgroundGeneration } from '@/lib/translation-queue';
+import { isUnauthenticatedError } from '@/lib/utils/retry';
 import { bumpPageEpoch, translatePageBatch } from '@/lib/translation-service';
 import { getModels, mlkitAvailable, mlkitCodeOf, refreshModels, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import type { TextRole, TranslationOptions } from 'mera-news-browser';
@@ -54,7 +57,10 @@ const NULL_SHARE_MIN_NODES = 60;
 // One controller for the page being translated, across translators: a new page, a rebuilt
 // translator (new target) and the browser closing each abort the one before.
 let pageAbort = new AbortController();
+let closePage = () => {}; // says to Sentry what the page's cloud calls came to
 const nextPage = () => {
+  closePage();
+  closePage = () => {};
   pageAbort.abort();
   pageAbort = new AbortController();
   return pageAbort;
@@ -127,11 +133,24 @@ export function createPageTranslator(o: {
   const freshPage = () => {
     let land!: () => void;
     const landed = new Promise<void>((r) => (land = r));
-    return {
+    const p = {
       id: ++pageNo, abort: nextPage(), hybrid: false, ml: 'none' as 'ready' | 'downloading' | 'none',
       nodes: 0, back: 0, nulls: 0, fails: 0, said: false, landed, land, sent: new Map<string, Promise<string | null>>(),
       calls: 0, waiting: [] as (() => void)[],
+      // For the report at the page's end. worked: batches with an answer; answered and empty: texts in calls that were
+      // answered; ordinary: a failure that is no fault (offline, busy, slow, the app away); cloudMs: time in the cloud,
+      // never how long the page was open.
+      worked: 0, answered: 0, empty: 0, ordinary: false, cloudMs: 0,
     };
+    closePage = () => {
+      const extra = { stage: 'cloud', engine: 'cloud', phone: p.ml, ms: p.cloudMs, cloudNodes: p.nodes, cloudFails: p.fails };
+      if (p.fails && !p.worked) {
+        if (!p.ordinary) reportBrowserFault(PAGE_FAILED, extra);
+      } else if (p.answered >= NULL_SHARE_MIN_NODES && p.empty / p.answered > NULL_SHARE_LIMIT) {
+        reportBrowserFault(PAGE_EMPTY, { ...extra, emptyPercent: Math.round((100 * p.empty) / p.answered) });
+      }
+    };
+    return p;
   };
   let page = freshPage();
 
@@ -199,6 +218,8 @@ export function createPageTranslator(o: {
     const cap = new AbortController();
     const capTimer = setTimeout(() => cap.abort(), CLOUD_REPLY_MS);
     let timedOut = false;
+    const started = Date.now();
+    const away = getTranslationBackgroundGeneration();
     try {
       const c = cloudClient();
       const total = take.reduce((n, t) => n + t.length, 0);
@@ -243,6 +264,12 @@ export function createPageTranslator(o: {
       if (p.abort.signal.aborted) return none();
       // Every call lost, and not to the batch cap: the module shows its error. Past the cap it gets what is done.
       if (!ok && lost && !cap.signal.aborted) throw lost;
+      if (ok) p.worked += 1;
+      else p.ordinary = true; // out of time, not refused
+      for (const a of answers) if (a.ok) {
+        p.answered += a.out.length;
+        p.empty += a.out.filter((x) => x === null).length;
+      }
       p.back += got.length;
       p.nulls += got.filter((x) => x === null).length;
       if (!silent && p.back >= NULL_SHARE_MIN_NODES && p.nulls / p.back > NULL_SHARE_LIMIT) fail(p, 'failed');
@@ -253,11 +280,16 @@ export function createPageTranslator(o: {
       p.nulls += take.length;
       p.fails += 1;
       const reason = (err as { reason?: unknown } | null)?.reason;
+      const cause = (err as { cause?: unknown } | null)?.cause ?? err;
+      // As in the logger: a request that got no answer and a dead session have their own reports.
+      const known = isTransportFailure(cause) || isUnauthenticatedError(cause) || (cause as { name?: unknown } | null)?.name === 'NoCredentialError';
+      if (reason === 'offline' || reason === 'busy' || timedOut || known || away !== getTranslationBackgroundGeneration()) p.ordinary = true;
       // Our own deadline reads as busy: the service is up but slow.
       if (!silent) fail(p, reason === 'offline' || reason === 'busy' ? reason : timedOut ? 'busy' : 'failed');
       throw err; // the module shows its error state
     } finally {
       clearTimeout(capTimer);
+      p.cloudMs += Date.now() - started;
     }
   }
 
@@ -332,12 +364,8 @@ export function createPageTranslator(o: {
       return null;
     },
     cacheTag: o.mode ?? 'device',
-    // Counts and a duration only, never the page: Mera keeps no record of what anyone reads.
     onStalled: ({ stage, ms, batches, refines, shown, drafts }) =>
-      void logger.captureMessage(PAGE_STALLED, {
-        level: 'error',
-        extra: { stage, engine: page.hybrid ? 'cloud' : 'device', phone: page.ml, ms, batches, refines, shown, drafts, cloudNodes: page.nodes, cloudFails: page.fails },
-      }),
+      reportBrowserFault(PAGE_STALLED, { stage, engine: page.hybrid ? 'cloud' : 'device', phone: page.ml, ms, batches, refines, shown, drafts, cloudNodes: page.nodes, cloudFails: page.fails }),
     async translate(texts, source, target, roles: TextRole[]) {
       const p = page;
       if (!p.hybrid) return phonePass(texts, source, target, mlkit, false);
