@@ -35,6 +35,8 @@ interface PublicationFeedControlProps {
     readonly canSubscribe: boolean;
     readonly busy?: boolean;
     readonly onChange: (next: PublicationFeedChoice) => void;
+    /** The menu is fully gone, so a card may open now. */
+    readonly onClosed?: () => void;
     readonly testID?: string;
 }
 
@@ -45,6 +47,7 @@ const PublicationFeedControl: React.FC<PublicationFeedControlProps> = ({
     canSubscribe,
     busy = false,
     onChange,
+    onClosed,
     testID,
 }) => {
     const { t } = useTranslation();
@@ -83,6 +86,7 @@ const PublicationFeedControl: React.FC<PublicationFeedControlProps> = ({
                 labelOf={labelOf}
                 a11yLabelOf={a11yLabelOf}
                 onChange={onChange}
+                onClosed={onClosed}
                 glyphOf={glyphOf}
                 inkOf={inkOf}
                 disabled={busy}

@@ -247,10 +247,12 @@ export default function InlineChoiceChip<T extends string | number>({
   const close = () => setMenu((m) => m && { ...m, closing: true });
   const finish = useCallback(() => {
     commit();
+    // Not every close runs the way back; left at 1 it would keep the chip hidden.
+    p.set(0);
     setMenu(null);
     setSize(null);
     setRowCenters({});
-  }, [commit]);
+  }, [commit, p]);
   // A menu over a screen that is gone, or over a chip that has moved, has no way back to its button.
   const stale = menu !== null && (!focused || menu.window.width !== window.width || menu.window.height !== window.height);
   useEffect(() => {

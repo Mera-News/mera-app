@@ -5,6 +5,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { NavigationContext } from 'expo-router/react-navigation';
 import React, { useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import { openChoiceMenu } from './choice-menu-support';
@@ -29,8 +30,11 @@ type End = (finished: boolean) => void;
 let mockHeld: { to: number; end?: End }[] | null = null;
 jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
+    const R = jest.requireActual('react');
     return {
         ...actual,
+        // The mock's own returns a new value on every render, which hides one left behind.
+        useSharedValue: (init: unknown) => R.useState(() => actual.useSharedValue(init))[0],
         ReduceMotion: { Never: 'never' },
         withTiming: (to: number, _config: unknown, end?: End) => {
             if (mockHeld) mockHeld.push({ to, end });
@@ -69,6 +73,11 @@ const toggle = () => screen.getByTestId('chip-toggle');
 const menu = () => screen.queryByTestId('chip-options');
 // Behind the menu, so hidden from screen readers.
 const outside = () => screen.getByTestId('chip-outside', { includeHiddenElements: true });
+/** The drawn chip's opacity, as of the last render. */
+const chipOpacity = () => {
+    const drawn = screen.getByTestId('chip-frame').children[0] as ReturnType<typeof toggle>;
+    return StyleSheet.flatten((drawn.children[0] as typeof drawn).props.style).opacity;
+};
 const tap = (id: string) => act(async () => void (await fireEvent.press(screen.getByTestId(id))));
 const finishAnimation = () =>
     act(async () => {
@@ -124,7 +133,7 @@ it('the current value, a touch outside, Android back and a screen reader escape 
     expect(toggle().props.accessibilityLabel).toBe('Sort, Beta');
 });
 
-it('leaving the screen closes it at once, without a change', async () => {
+it('leaving the screen closes it at once, without a change, and the button shows again', async () => {
     const listeners: Record<string, () => void> = {};
     const navigation = {
         isFocused: () => true,
@@ -133,15 +142,21 @@ it('leaving the screen closes it at once, without a change', async () => {
             return () => undefined;
         },
     };
-    await render(
+    const tree = () => (
         <NavigationContext.Provider value={navigation as never}>
             <Host />
-        </NavigationContext.Provider>,
+        </NavigationContext.Provider>
     );
+    await render(tree());
     await openChoiceMenu('chip', OPTIONS);
+    await screen.rerender(tree());
+    expect(chipOpacity()).toBe(0);
     await act(async () => listeners.blur());
     expect(menu()).toBeNull();
     expect(onChange).not.toHaveBeenCalled();
+    await act(async () => listeners.focus());
+    await screen.rerender(tree());
+    expect(chipOpacity()).toBe(1);
 });
 
 it('a tap on the button while it is closing opens it again', async () => {

@@ -16,7 +16,7 @@ import { useReportRestoredScreen } from '@/lib/navigation/use-restore-state';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, type ListRenderItem, Platform, RefreshControl, StyleSheet, View } from 'react-native';
 
@@ -117,6 +117,8 @@ const PublicationPage: React.FC<PublicationPageProps> = ({ publisherId, rawName,
     const focused = useIsFocusedSafe();
     const colors = useColors();
     const [helpCountry, setHelpCountry] = useState<string | null>(null);
+    // The help card opens once the preference menu is fully gone: iOS shows none over a menu still leaving.
+    const helpPending = useRef<string | null>(null);
     const {
         listRef,
         state,
@@ -222,7 +224,11 @@ const PublicationPage: React.FC<PublicationPageProps> = ({ publisherId, rawName,
                     canSubscribe={!!subscribeTarget}
                     busy={pref.busy || pref.names.length === 0 || subscribeBusy}
                     onChange={(next) => {
-                        if (setFeedChoice(next)) setHelpCountry(pref.inheritedFrom);
+                        if (setFeedChoice(next)) helpPending.current = pref.inheritedFrom;
+                    }}
+                    onClosed={() => {
+                        setHelpCountry(helpPending.current);
+                        helpPending.current = null;
                     }}
                 />
             ) : null}

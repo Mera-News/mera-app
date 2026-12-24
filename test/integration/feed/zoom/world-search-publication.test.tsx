@@ -1,14 +1,16 @@
 // World's article list, Search results and the publication page open their rows through expo-router's Link
 // (Apple's zoom on iOS 18+): a tap pushes once, to the article route, with no imperative open on top.
 // Mocked: expo-router's Link (its asChild contract, as card-zoom-open.test.tsx) and the in-screen hooks' edges.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import ExploreSearchResults from '@/components/custom/explore/ExploreSearchResults';
 import ScopeArticleList from '@/components/custom/explore/ScopeArticleList';
 import PublicationPage from '@/components/custom/publication-page/PublicationPage';
 import { __resetPublisherOrderSupport } from '@/lib/article-service';
+import { setScopePreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { __resetPublicationProfileSession } from '@/lib/publication-profile-service';
 import { initI18nEn, mockGql, mockGqlError, server } from '@/test/helpers';
+import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
 import { articleFixtures, articlesForCountry, newsArticle, pageOf, stableClusterId } from '@/test/mock-backend/fixtures/articles';
 
 const mockPush = jest.fn();
@@ -41,9 +43,20 @@ jest.mock('expo-router', () => {
 });
 
 // The publication page holds a dialog; the preset's Modal loads an untransformed native spec.
+// Its onDismiss (iOS: the window is gone) is held for the test to run.
+let mockDismissed: (() => void) | undefined;
 jest.mock('react-native/Libraries/Modal/Modal', () => {
+  const R = jest.requireActual('react');
   const { View } = jest.requireActual('react-native');
-  return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+  const MockModal = ({ visible, children, onDismiss }: { visible?: boolean; children?: React.ReactNode; onDismiss?: () => void }) => {
+    const was = R.useRef(visible);
+    R.useEffect(() => {
+      if (was.current && !visible) mockDismissed = onDismiss;
+      was.current = visible;
+    }, [visible, onDismiss]);
+    return visible ? <View>{children}</View> : null;
+  };
+  return { __esModule: true, default: MockModal };
 });
 
 beforeAll(initI18nEn);
@@ -131,5 +144,23 @@ describe('Publication page', () => {
       pathname: '/logged-in/article-detail',
       params: { articleId: own.id, preferReason: '1' },
     });
+  });
+
+  it('No preference on a star from a country opens its help only once the menu is gone', async () => {
+    await setScopePreferenceKind({ scopeKind: 'country', scopeValue: 'NLD' }, 'boost', 'Netherlands', 'user');
+    await render(<PublicationPage publisherId={articleFixtures.publications[0].publisherId} order="NEWEST" onBack={() => {}} />);
+    await waitFor(() =>
+      expect(screen.getByTestId('publication-pref-toggle').props).toMatchObject({
+        accessibilityLabel: expect.stringContaining('Included with Netherlands'),
+        accessibilityState: { disabled: false },
+      }),
+    );
+    await openChoiceMenu('publication-pref', ['none', 'muted', 'prioritised']);
+    await act(async () => void (await fireEvent.press(screen.getByTestId('publication-pref-none'))));
+    expect(screen.queryByTestId('publication-pref-options')).toBeNull();
+    const help = () => screen.queryByTestId('inherited-star-help', { includeHiddenElements: true });
+    expect(help()).toBeNull();
+    await act(async () => mockDismissed?.());
+    expect(help()).toBeTruthy();
   });
 });
