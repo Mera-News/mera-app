@@ -786,7 +786,6 @@
         "cantFind": "Nu găsești o publicație pe care o citești? Se adaugă mereu altele noi, iar în aplicație poți cere una.",
         "pickA11y": "Adaugă {{name}} la sursele tale",
         "unpickA11y": "Elimină {{name}} din sursele tale",
-        "placeholder": "o publicație",
         "fewFrom": "Câteva publicații, {{country}}",
         "searchAll": "Scrie un nume ca să cauți în toate publicațiile pe care le citește Mera News."
       },

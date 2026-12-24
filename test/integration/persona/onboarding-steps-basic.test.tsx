@@ -79,7 +79,11 @@ describe('country', () => {
     // check below reads the screen once. Polling waits (findBy, waitFor) ran on real timers and
     // overran the test's time under a loaded full run.
     await wrap(<CountryStep {...stepProps} counts={counts} />);
-    await fireEvent(screen.getByTestId('onboarding-country-field-input'), 'focus');
+    const blank = screen.getByTestId('onboarding-country-field-input');
+    // No big hint; the field still has its spoken name.
+    expect(blank.props.placeholder).toBeUndefined();
+    expect(blank.props.accessibilityLabel).toContain('Country');
+    await fireEvent(blank, 'focus');
     await fireEvent.press(screen.getByTestId('onboarding-country-NL'));
     expect(mockSaveCountry).toHaveBeenCalledWith('NL');
     // The pick stays on the screen; Continue advances.

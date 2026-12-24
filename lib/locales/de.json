@@ -383,7 +383,6 @@
         "cantFind": "Findest du eine Publikation nicht, die du liest? Es kommen laufend neue hinzu, und du kannst in der App eine anfordern.",
         "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
         "unpickA11y": "{{name}} aus deinen Quellen entfernen",
-        "placeholder": "eine Publikation",
         "fewFrom": "Ein paar Quellen, {{country}}",
         "searchAll": "Gib einen Namen ein, um in allen Publikationen zu suchen, die Mera News liest."
       },

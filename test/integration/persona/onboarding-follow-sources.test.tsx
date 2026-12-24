@@ -155,9 +155,10 @@ describe('follow ask page', () => {
         expect(screen.getByText(/^I want to follow/, { includeHiddenElements: true })).toBeTruthy();
     });
 
-    it('the empty blank says what goes in it', async () => {
+    it('the empty blank shows no big hint; its words are still its spoken name', async () => {
         await openFollow();
-        expect(field().props.placeholder).toBe('A story to follow');
+        expect(field().props.placeholder).toBeUndefined();
+        expect(field().props.accessibilityLabel).toContain('A story to follow');
     });
 
     it('the matches sit under the blank, no overlay: the reader\'s words first, then Mera\'s rows shortest first', async () => {
@@ -474,6 +475,10 @@ describe('sources step', () => {
         // Search closed: the line says search reaches every publication; open, it says what to do on a miss.
         expect(screen.getByText(/Type a name to search every publication/)).toBeTruthy();
 
+        // No big hint; the field still has its spoken name.
+        const blank = screen.getByTestId('onboarding-sources-field-input');
+        expect(blank.props.placeholder).toBeUndefined();
+        expect(blank.props.accessibilityLabel).toContain('A publication you read');
         await act(async () => {
             fireEvent.changeText(screen.getByTestId('onboarding-sources-field-input'), 'spiegel');
         });

@@ -755,7 +755,6 @@
         "cantFind": "Nem találod a kedvenc kiadványodat? Folyamatosan újak érkeznek, és az appban kérhetsz egyet.",
         "pickA11y": "{{name}} hozzáadása a forrásaidhoz",
         "unpickA11y": "{{name}} eltávolítása a forrásaidból",
-        "placeholder": "egy kiadvány",
         "fewFrom": "Néhány kiadvány, {{country}}",
         "searchAll": "Írj be egy nevet, és keress a Mera News által olvasott összes kiadványban."
       },

@@ -123,7 +123,7 @@ describe('Follow a story', () => {
         await render(tree());
         await openSheet(openFollowSheet);
         expect(await screen.findByText('I want to follow', { includeHiddenElements: true })).toBeTruthy();
-        expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBe('A story to follow');
+        expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBeUndefined();
         const row = await screen.findByTestId('onboarding-follow-hot-0');
         expect(row.props.accessibilityLabel).toMatch(/^Strike at Rotterdam port/);
         expect(mockHints.mock.calls[0][0].headlines).toEqual(['Havenstaking Rotterdam']);

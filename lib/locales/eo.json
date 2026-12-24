@@ -755,7 +755,6 @@
         "cantFind": "Ĉu vi ne trovas gazeton, kiun vi legas? Novaj aldoniĝas ĉiam, kaj vi povas peti unu en la apo.",
         "pickA11y": "Aldoni {{name}} al viaj fontoj",
         "unpickA11y": "Forigi {{name}} el viaj fontoj",
-        "placeholder": "gazeto",
         "fewFrom": "Kelkaj el {{country}}",
         "searchAll": "Tajpu nomon por serĉi ĉiun gazeton, kiun Mera News legas."
       },

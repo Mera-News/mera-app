@@ -755,7 +755,6 @@
         "cantFind": "Nuk gjen një publikim që lexon? Të rinj shtohen vazhdimisht dhe mund ta kërkosh në aplikacion.",
         "pickA11y": "Shto {{name}} te burimet e tua",
         "unpickA11y": "Hiq {{name}} nga burimet e tua",
-        "placeholder": "një publikim",
         "fewFrom": "Disa botime, {{country}}",
         "searchAll": "Shkruaj një emër për të kërkuar në çdo publikim që Mera News lexon."
       },

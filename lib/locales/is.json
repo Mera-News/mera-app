@@ -755,7 +755,6 @@
         "cantFind": "Finnurðu ekki miðil sem þú lest? Nýir bætast við reglulega, og þú getur beðið um einn í appinu.",
         "pickA11y": "Bæta {{name}} við heimildir þínar",
         "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum",
-        "placeholder": "miðill",
         "fewFrom": "Nokkrir fjölmiðlar, {{country}}",
         "searchAll": "Sláðu inn nafn til að leita í öllum miðlum sem Mera News les."
       },

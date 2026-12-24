@@ -383,7 +383,6 @@
         "cantFind": "Kun je een publicatie die je leest niet vinden? Er komen steeds nieuwe bij, en je kunt er in de app om vragen.",
         "pickA11y": "{{name}} toevoegen aan je bronnen",
         "unpickA11y": "{{name}} verwijderen uit je bronnen",
-        "placeholder": "een publicatie",
         "fewFrom": "Enkele uit {{country}}",
         "searchAll": "Typ een naam om te zoeken in elke publicatie die Mera News leest."
       },

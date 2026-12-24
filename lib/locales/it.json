@@ -385,7 +385,6 @@
         "cantFind": "Non trovi una testata che leggi? Ne aggiungiamo di continuo, e puoi chiederne una nell'app.",
         "pickA11y": "Aggiungi {{name}} alle tue fonti",
         "unpickA11y": "Rimuovi {{name}} dalle tue fonti",
-        "placeholder": "una testata",
         "fewFrom": "Alcune testate, {{country}}",
         "searchAll": "Digita un nome per cercare tra tutte le testate che Mera News legge."
       },

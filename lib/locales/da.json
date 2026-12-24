@@ -755,7 +755,6 @@
         "cantFind": "Kan du ikke finde en publikation, du læser? Nye kommer hele tiden til, og du kan bede om en i appen.",
         "pickA11y": "Tilføj {{name}} til dine kilder",
         "unpickA11y": "Fjern {{name}} fra dine kilder",
-        "placeholder": "en publikation",
         "fewFrom": "Nogle få fra {{country}}",
         "searchAll": "Skriv et navn for at søge blandt alle de medier, Mera News læser."
       },

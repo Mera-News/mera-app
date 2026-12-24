@@ -369,7 +369,6 @@
         "cantFind": "Tidak menemukan publikasi yang Anda baca? Publikasi baru terus ditambahkan, dan Anda bisa meminta satu di aplikasi.",
         "pickA11y": "Tambahkan {{name}} ke sumber Anda",
         "unpickA11y": "Hapus {{name}} dari sumber Anda",
-        "placeholder": "sebuah penerbit",
         "fewFrom": "Beberapa dari {{country}}",
         "searchAll": "Ketik nama untuk mencari semua media yang dibaca Mera News."
       },

@@ -371,7 +371,6 @@
         "cantFind": "Không tìm thấy báo bạn đọc? Báo mới được thêm liên tục, và bạn có thể yêu cầu một tờ trong ứng dụng.",
         "pickA11y": "Thêm {{name}} vào nguồn của bạn",
         "unpickA11y": "Xóa {{name}} khỏi nguồn của bạn",
-        "placeholder": "một tờ báo",
         "fewFrom": "Một vài từ {{country}}",
         "searchAll": "Nhập tên để tìm trong mọi báo mà Mera News đọc."
       },

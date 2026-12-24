@@ -44,10 +44,10 @@ it('Continue is on after a pick and moves on', async () => {
     expect(onDone).toHaveBeenCalledTimes(1);
 });
 
-it('the sentence reads "Publications I trust" with the blank showing "a publication"', async () => {
+it('the sentence reads "Publications I trust" with no big hint in the blank', async () => {
     await open(0);
     expect(screen.getByText('Publications I trust', { includeHiddenElements: true })).toBeTruthy();
-    expect(screen.getByPlaceholderText('a publication')).toBeTruthy();
+    expect(screen.getByTestId('onboarding-sources-field-input').props.placeholder).toBeUndefined();
 });
 
 describe('the starter list says it is only a few', () => {

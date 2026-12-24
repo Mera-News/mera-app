@@ -121,7 +121,6 @@ export default function CountryStep({ counts, onDone, newsSettled = true }: Step
         value={typed}
         onChangeText={setTyped}
         fieldLabel={t('onboarding.v2.country.field')}
-        hint={t('onboarding.v2.country.field')}
         autoCapitalize="words"
         returnKeyType="done"
         onSubmitEditing={() => hits[0] && void pick(hits[0])}

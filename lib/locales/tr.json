@@ -383,7 +383,6 @@
         "cantFind": "Okuduğun bir yayını bulamıyor musun? Yeni yayınlar sürekli ekleniyor ve uygulamada birini isteyebilirsin.",
         "pickA11y": "{{name}} kaynaklarına ekle",
         "unpickA11y": "{{name}} kaynaklarından çıkar",
-        "placeholder": "bir yayın",
         "fewFrom": "{{country}} kaynaklarından birkaçı",
         "searchAll": "Mera News'in okuduğu tüm yayınları aramak için bir ad yazın."
       },

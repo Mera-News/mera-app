@@ -389,7 +389,6 @@
         "cantFind": "Vous ne trouvez pas un média que vous lisez ? De nouveaux médias sont ajoutés en permanence, et vous pouvez en demander un dans l'application.",
         "pickA11y": "Ajouter {{name}} à vos sources",
         "unpickA11y": "Retirer {{name}} de vos sources",
-        "placeholder": "une publication",
         "fewFrom": "Quelques médias, {{country}}",
         "searchAll": "Tapez un nom pour rechercher parmi toutes les publications que lit Mera News."
       },

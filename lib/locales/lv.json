@@ -786,7 +786,6 @@
         "cantFind": "Nevari atrast izdevumu, ko lasi? Jauni tiek pievienoti visu laiku, un lietotnē vari pieprasīt kādu.",
         "pickA11y": "Pievienot {{name}} tavos avotos",
         "unpickA11y": "Noņemt {{name}} no tavajiem avotiem",
-        "placeholder": "izdevums",
         "fewFrom": "Daži izdevumi, {{country}}",
         "searchAll": "Ievadi nosaukumu, lai meklētu starp visiem izdevumiem, ko Mera News lasa."
       },

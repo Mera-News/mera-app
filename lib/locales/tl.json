@@ -755,7 +755,6 @@
         "cantFind": "Hindi mo mahanap ang publikasyong binabasa mo? Madalas may idinadagdag na bago, at maaari kang humiling ng isa sa app.",
         "pickA11y": "Idagdag ang {{name}} sa iyong mga source",
         "unpickA11y": "Alisin ang {{name}} sa iyong mga source",
-        "placeholder": "isang publikasyon",
         "fewFrom": "Ilan mula sa {{country}}",
         "searchAll": "I-type ang pangalan para hanapin ang bawat publikasyong binabasa ng Mera News."
       },

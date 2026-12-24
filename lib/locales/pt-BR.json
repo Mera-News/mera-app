@@ -385,7 +385,6 @@
         "cantFind": "Não encontrou um veículo que você lê? Novos são adicionados o tempo todo, e você pode pedir um no app.",
         "pickA11y": "Adicionar {{name}} às suas fontes",
         "unpickA11y": "Remover {{name}} das suas fontes",
-        "placeholder": "uma publicação",
         "fewFrom": "Algumas fontes, {{country}}",
         "searchAll": "Digite um nome para pesquisar em todas as publicações que o Mera News lê."
       },

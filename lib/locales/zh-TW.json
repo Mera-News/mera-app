@@ -369,7 +369,6 @@
         "cantFind": "找不到你讀的媒體嗎？我們一直在新增新的媒體，你也可以在 App 中請求新增。",
         "pickA11y": "將 {{name}} 加入你的來源",
         "unpickA11y": "將 {{name}} 從你的來源移除",
-        "placeholder": "一家媒體",
         "fewFrom": "來自{{country}}的部分媒體",
         "searchAll": "輸入名稱，搜尋梅拉新聞閱讀的所有媒體。"
       },

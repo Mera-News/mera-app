@@ -240,7 +240,6 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
           if (stage !== 'pick') setStage('pick');
         }}
         fieldLabel={t('onboarding.v2.follow.field')}
-        hint={t('onboarding.v2.follow.field')}
         returnKeyType="done"
         autoFocus={autoFocus}
         onSubmitEditing={() => {

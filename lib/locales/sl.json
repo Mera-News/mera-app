@@ -817,7 +817,6 @@
         "cantFind": "Ne najdete medija, ki ga berete? Novi se dodajajo ves čas, v aplikaciji pa lahko zaprosite za enega.",
         "pickA11y": "Dodaj {{name}} med vire",
         "unpickA11y": "Odstrani {{name}} iz virov",
-        "placeholder": "medij",
         "fewFrom": "Nekaj virov, {{country}}",
         "searchAll": "Vnesite ime in poiščite med vsemi mediji, ki jih bere Mera News."
       },

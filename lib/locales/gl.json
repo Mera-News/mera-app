@@ -786,7 +786,6 @@
         "cantFind": "Non atopas unha publicación que lees? Engádense novas todo o tempo, e podes pedir unha na app.",
         "pickA11y": "Engadir {{name}} ás túas fontes",
         "unpickA11y": "Quitar {{name}} das túas fontes",
-        "placeholder": "unha publicación",
         "fewFrom": "Algúns medios, {{country}}",
         "searchAll": "Escribe un nome para buscar en todas as publicacións que Mera News le."
       },

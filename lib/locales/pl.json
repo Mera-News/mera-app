@@ -433,7 +433,6 @@
         "cantFind": "Nie widzisz wydawcy, którego czytasz? Nowe dodajemy cały czas, a o konkretny możesz poprosić w aplikacji.",
         "pickA11y": "Dodaj {{name}} do swoich źródeł",
         "unpickA11y": "Usuń {{name}} ze swoich źródeł",
-        "placeholder": "wydawca",
         "fewFrom": "Kilka tytułów, {{country}}",
         "searchAll": "Wpisz nazwę, aby wyszukać wszystkie wydawnictwa, które czyta Mera News."
       },

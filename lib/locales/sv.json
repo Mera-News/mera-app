@@ -755,7 +755,6 @@
         "cantFind": "Hittar du inte en publikation du läser? Nya läggs till hela tiden, och du kan be om en i appen.",
         "pickA11y": "Lägg till {{name}} i dina källor",
         "unpickA11y": "Ta bort {{name}} från dina källor",
-        "placeholder": "en publikation",
         "fewFrom": "Några från {{country}}",
         "searchAll": "Skriv ett namn för att söka i alla publikationer som Mera News läser."
       },

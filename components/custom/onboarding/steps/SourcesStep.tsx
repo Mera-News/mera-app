@@ -61,7 +61,6 @@ export default function SourcesStep({ counts, onDone }: StepProps) {
         }}
         onFocus={() => setDismissed(false)}
         fieldLabel={t('onboarding.v2.sources.field')}
-        hint={t('onboarding.v2.sources.placeholder')}
         autoCapitalize="none"
         returnKeyType="done"
         testID="onboarding-sources-field"
