@@ -107,9 +107,12 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
             const titleLanguage = isLlmHeadline && item.labelLanguage === 'en' ? 'en' : null;
             const unseen = item.unseenCount ?? 0;
             const latest = latestMember(item.memberSnapshots, item.memberArticleIds);
-            const updated = t('trackedStories.updatedAgo', {
-                time: formatTimeAgo(t, item.lastUpdateAt ?? item.createdAt),
-            });
+            // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
+            const ago = formatTimeAgo(t, item.lastUpdateAt ?? item.createdAt);
+            const line = t('trackedStories.updatedAgo', { time: ago });
+            const updated = line.startsWith(ago)
+                ? line
+                : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) });
             // The keep setting shows only when it is not the 2-day default.
             const keep = readKeepFor(item.keepFor);
             const keepTag = keep === '2d' ? null : KEEP_TAG[keep];
