@@ -10,6 +10,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import { openAddFactSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { resetPendingPage, usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import { createTopics } from '@/lib/database/services/topic-service';
 import { initI18nEn } from '@/test/helpers';
 
@@ -90,6 +91,7 @@ beforeEach(async () => {
         { factId: 'fact-1', text: 'School holidays', weight: 1 },
         { factId: 'fact-2', text: 'Cycling news', weight: 1 },
     ]);
+    resetPendingPage();
     mockCommit.mockClear();
     mockCommits = 0;
     mockDelete.mockClear();
@@ -141,8 +143,17 @@ it('Add another gives a fresh blank and keeps the first fact; Done closes and cl
     expect(mockCommit).toHaveBeenCalledTimes(2);
     expect(mockDelete).not.toHaveBeenCalled();
 
+    // Done opens the Feed, and only once the sheet has gone (iOS drops what opens over a closing Modal).
+    resetPendingPage();
+    const sheetAtJump: unknown[] = [];
+    const unsubscribe = usePendingPageStore.subscribe((s) => {
+        if (s.request) sheetAtJump.push(useAppSheet.getState().sheet);
+    });
     await act(async () => fireEvent.press(await footer('sheet-fact-done')));
     await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
+    unsubscribe();
+    expect(usePendingPageStore.getState().request?.page).toBe('feed');
+    expect(sheetAtJump).toEqual([null]);
     expect(screen.queryByTestId('sheet-fact')).toBeNull();
     expect(mockDelete).not.toHaveBeenCalled();
 });
@@ -156,6 +167,7 @@ it('closing before Add saves nothing, and the sheet can open again once gone', a
 
     await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
     expect(mockCommit).not.toHaveBeenCalled();
+    expect(usePendingPageStore.getState().request).toBeNull();
     await act(async () => openAddFactSheet());
     expect(await screen.findByTestId('onboarding-fact-input')).toBeTruthy();
     expect(input().props.value).toBe('');

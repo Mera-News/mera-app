@@ -8,14 +8,19 @@ import React, { useState } from 'react';
 
 import FactsStep from '@/components/custom/onboarding/steps/FactsStep';
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
+import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import { useAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import { useOnboardingCounts } from '@/components/custom/onboarding/flow/deps';
 import type { OnboardingCounts } from '@/components/custom/onboarding/flow/onboarding-step';
 
 import FollowArticleSheet from './FollowArticleSheet';
 import FollowTrendingSheet from './FollowTrendingSheet';
-import { clearAppSheet, closeAppSheet, dismissAppSheet, useAppSheet, type AppSheet } from './sheet-store';
+import { clearAppSheet, closeAppSheet, closeAppSheetThen, dismissAppSheet, useAppSheet, type AppSheet } from './sheet-store';
 import StepSheet from './StepSheet';
+
+// Done on Add a fact lands on the Feed, whose bar says it is being made. After the sheet has gone: iOS
+// drops whatever opens over a Modal that is still closing.
+const openFeedAfterSheet = () => closeAppSheetThen(() => navigateToPage('feed'));
 
 export default function AppSheetHost() {
     const sheet = useAppSheet((s) => s.sheet);
@@ -41,7 +46,7 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
         <StepSheet visible={visible} onClose={dismissAppSheet} onClosed={clearAppSheet} testID={testID}>
             {(round) =>
                 !counts ? null : sheet.kind === 'fact' ? (
-                    <FactsStep key={round} host="sheet" nth={1} counts={counts} onDone={closeAppSheet} />
+                    <FactsStep key={round} host="sheet" nth={1} counts={counts} onDone={openFeedAfterSheet} />
                 ) : sheet.kind === 'follow-trending' ? (
                     <FollowTrendingSheet key={round} label={sheet.label} search={sheet.search} />
                 ) : sheet.kind === 'follow' || ownWords ? (
