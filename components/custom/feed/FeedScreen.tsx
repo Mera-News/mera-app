@@ -38,7 +38,8 @@
 // feed by exactly one route: `hydrate` dropping a persisted id whose story aged
 // out of the publication window between sessions (FEED_WINDOW_MS).
 //
-// Every pick renders in one list, Low inline, by priority x freshness. New picks
+// Every pick renders in one list: High and Medium by priority x freshness, then
+// Low. New picks
 // insert below the screen as they arrive (automatic insert, the default); with it
 // off, or once the reader is past every pick, they are HELD (the closed pin) behind
 // the new-stories pill. High and Emergency keep

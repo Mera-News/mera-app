@@ -163,7 +163,7 @@ describe('a Feed algorithm change', () => {
 });
 
 describe('rows whose note is still being written', () => {
-  it('a reason_pending row is listed after the unseen rows with a note', async () => {
+  it('a reason_pending row is listed after the noted rows of its group, a High one above every Low', async () => {
     await seedComplete([['hi', HIGH], ['mid', MEDIUM], ['lo', LOW]]);
     await seedReasonPending('pend-hi', 0.95);
     await seedReasonPending('pend-lo', LOW);
@@ -172,7 +172,7 @@ describe('rows whose note is still being written', () => {
     await waitFor(() => expect(useFeedOrderStore.getState().order).toHaveLength(5));
     await act(async () => {});
 
-    expect(feed.ids()).toEqual(['hi', 'mid', 'lo', 'pend-hi', 'pend-lo']);
+    expect(feed.ids()).toEqual(['hi', 'mid', 'pend-hi', 'lo', 'pend-lo']);
   });
 });
 

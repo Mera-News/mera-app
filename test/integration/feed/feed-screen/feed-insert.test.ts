@@ -1,4 +1,4 @@
-// The Continuous Feed: every pick in priority x freshness order (Low inline), seen after unseen,
+// The Continuous Feed: High and Medium by priority x freshness, then Low, seen after unseen,
 // new picks inserted live below the screen by default; with automatic insert off they wait behind
 // the pill. Nothing on screen moves when picks arrive. Driven through useFeedScreen with the real
 // stores, the in-memory DB and the list's own viewability pairs.
@@ -101,7 +101,7 @@ describe('the Feed order', () => {
     expect(feed.result.current.picksCount).toBe(4);
   });
 
-  it('a High published 28h ago sorts below a fresh Medium and a fresh Low', async () => {
+  it('a High published 28h ago sorts below a fresh Medium and above a fresh Low', async () => {
     const realNow = Date.now();
     const old = jest.spyOn(Date, 'now').mockReturnValue(realNow - 28 * 3600_000);
     try {
@@ -110,14 +110,14 @@ describe('the Feed order', () => {
       old.mockRestore();
     }
     const feed = await mountWith([['m', MEDIUM], ['l', LOW]]);
-    expect(feed.ids()).toEqual(['m', 'l', 'oldH']);
+    expect(feed.ids()).toEqual(['m', 'oldH', 'l']);
   });
 
-  it('a pending note sinks below the unseen cards with one', async () => {
+  it('a pending note sinks below noted High and Medium, above unseen Low', async () => {
     await seedReasonPending('pm', MEDIUM);
     await seedReasonPending('pl', LOW);
     const feed = await mountWith([['h', HIGH], ['m', MEDIUM], ['l', LOW]]);
-    await waitFor(() => expect(feed.ids()).toEqual(['h', 'm', 'l', 'pm', 'pl']));
+    await waitFor(() => expect(feed.ids()).toEqual(['h', 'm', 'pm', 'l', 'pl']));
   });
 
   it('a seen card stays in the list and sinks below the unseen ones after a refresh', async () => {
