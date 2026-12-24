@@ -6,7 +6,8 @@
 //   subscription store and the `trial_offer` settings row. A server without the field fails
 //   validation; that is expected and stays out of Sentry. On iPhone an offer enters the store only
 //   after `phoneCanHaveTrial`: a reader who would be refused never sees one, so no reason is shown.
-// - `startTrial`: POST /api/auth/trial/start, bounded to 10 s. No retry daemon, no pending row.
+// - `startTrial`: POST /api/auth/trial/start, bounded to 10 s. No retry daemon, no pending row. Every wait
+//   has a limit (two tokens, the request, the plan read), so the button that waits for it always comes back.
 // - `scheduleTrialNotice`: one local notification 3 days before the end, route `trial-ending`.
 
 import { useEffect, useState } from 'react';
@@ -25,6 +26,8 @@ export type TrialStartResult = 'started' | 'used' | 'offline' | 'failed';
 
 export const TRIAL_START_TIMEOUT_MS = 10_000;
 export const TRIAL_CHECK_TIMEOUT_MS = 3_000;
+/** Apple's token call has no limit of its own. */
+export const DEVICE_TOKEN_TIMEOUT_MS = 5_000;
 /** How long a screen waits for the first offer read before it draws without one. */
 const OFFER_WAIT_MS = 5_000;
 export const TRIAL_NOTICE_LEAD_MS = 3 * 24 * 60 * 60 * 1000;
@@ -215,11 +218,22 @@ export async function scheduleTrialNotice(endsAt: string | null, now: number = D
 
 class TimedOut extends Error {}
 
-/** iOS DeviceCheck token, or null (simulator, Android, module absent). Never throws. */
+/** `work`, or `late` once `ms` have passed. */
+async function within<T, L>(ms: number, work: Promise<T>, late: L): Promise<T | L> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([work, new Promise<L>((resolve) => (timer = setTimeout(() => resolve(late), ms)))]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** iOS DeviceCheck token, or null (simulator, Android, module absent, no answer in time). Never throws. */
 async function deviceCheckToken(): Promise<string | null> {
   if (Platform.OS !== 'ios') return null;
   try {
-    return await require('@/modules/mera-device-attest').deviceCheckToken();
+    const token: Promise<string | null> = require('@/modules/mera-device-attest').deviceCheckToken();
+    return await within(DEVICE_TOKEN_TIMEOUT_MS, token, null);
   } catch {
     return null;
   }
@@ -268,7 +282,8 @@ export async function startTrial(): Promise<TrialStartResult> {
     if (data.endsAt) await applyTrialOffer({ eligible: false, days: 30, endsAt: data.endsAt }, false);
     // The billing read supplies the tier ('individual') and the offer's own numbers.
     const { syncEntitlement } = require('@/lib/subscription/entitlement-sync') as typeof import('@/lib/subscription/entitlement-sync');
-    await syncEntitlement({ force: true });
+    // Its reads retry for minutes on a dead line; a late answer still lands in the store.
+    await within(TRIAL_START_TIMEOUT_MS, syncEntitlement({ force: true }), undefined);
     if (left()) return 'failed';
     const { saveCountryFact } = require('@/lib/onboarding-data/answers') as typeof import('@/lib/onboarding-data/answers');
     await saveCountryFact().catch((error: unknown) =>
