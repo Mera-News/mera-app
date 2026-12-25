@@ -349,7 +349,7 @@
         "continue": "Devam et"
       },
       "country": {
-        "sentence": "Ben {blank} ülkesinde yaşıyorum",
+        "sentence": "Yaşadığım yer: {blank}",
         "field": "Ülke",
         "noMatch": "Ülke bulunamadı",
         "saveFailed": "Ülkeni kaydedemedik. Tekrar dene."
@@ -405,10 +405,10 @@
         "thinking": "Mera konuları buluyor"
       },
       "alsoRead": {
-        "sentence": "Ayrıca {blank} ülkesinden de haber okuyorum"
+        "sentence": "Haberlerini okuduğum bir başka yer: {blank}"
       },
       "explorePage": {
-        "line": "Keşfet'i burada bulacaksınız"
+        "line": "“Keşfet” sayfasını burada bulacaksın."
       },
       "storiesPage": {
         "line": "Takip ettiğiniz haberler burada yer alır"

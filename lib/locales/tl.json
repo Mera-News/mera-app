@@ -771,7 +771,7 @@
         "sentence": "Nagbabasa rin ako ng balita mula sa {blank}"
       },
       "explorePage": {
-        "line": "Nandito ang iyong Tuklasin"
+        "line": "Makikita mo rito ang pahinang “Tuklasin”."
       },
       "storiesPage": {
         "line": "Nandito ang mga sinusundan mong Mga Kuwento"
@@ -1426,7 +1426,7 @@
     "noTasksYet": "Wala pang nakarehistrong task",
     "feed": "Feed ng balita",
     "feedFunnel": "Funnel ng feed",
-    "protocol": "On-device AI",
+    "protocol": "AI sa telepono",
     "system": "System",
     "settings": "Settings",
     "noSettings": "Walang settings",

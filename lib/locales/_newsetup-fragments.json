@@ -6,7 +6,7 @@
           "sentence": "Ek lees ook nuus uit {blank}"
         },
         "explorePage": {
-          "line": "Jy vind jou Verken hier"
+          "line": "Hier vind jy die bladsy “Verken”"
         },
         "follow": {
           "another": "Volg nog 'n verhaal {blank}"
@@ -24,7 +24,7 @@
           "sentence": "أقرأ أيضا أخبارا من {blank}"
         },
         "explorePage": {
-          "line": "ستجد استكشافك هنا"
+          "line": "ستجد صفحة «استكشاف» هنا"
         },
         "follow": {
           "another": "أريد متابعة قصة أخرى {blank}"
@@ -39,10 +39,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Я таксама чытаю навіны ў {blank}"
+          "sentence": "Яшчэ адно месца, навіны якога я чытаю: {blank}"
         },
         "explorePage": {
-          "line": "Свой Агляд вы знойдзеце тут"
+          "line": "Тут знаходзіцца старонка „Агляд“"
         },
         "follow": {
           "another": "Сачыць за іншай гісторыяй {blank}"
@@ -60,7 +60,7 @@
           "sentence": "Чета новини и от {blank}"
         },
         "explorePage": {
-          "line": "Тук ще намериш раздела Разгледай"
+          "line": "Ще намериш страницата „Разгледай“ тук."
         },
         "follow": {
           "another": "Искам да следя друга история {blank}"
@@ -75,10 +75,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "আমি {blank} থেকেও খবর পড়ি"
+          "sentence": "আরেকটি জায়গা যার খবর পড়ি: {blank}"
         },
         "explorePage": {
-          "line": "আপনার অন্বেষণ এখানে পাবেন"
+          "line": "“অন্বেষণ” পেজটি এখানেই পাবেন"
         },
         "follow": {
           "another": "আরেকটি গল্প অনুসরণ করুন {blank}"
@@ -93,10 +93,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "També llegeixo notícies de {blank}"
+          "sentence": "Un altre lloc del qual llegeixo les notícies: {blank}"
         },
         "explorePage": {
-          "line": "Aquí tens la teva Explora"
+          "line": "Aquí hi trobaràs la pàgina «Explora»."
         },
         "follow": {
           "another": "Segueix una altra història {blank}"
@@ -111,10 +111,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Také čtu zprávy z {blank}"
+          "sentence": "Další místo, jehož zprávy čtu: {blank}"
         },
         "explorePage": {
-          "line": "Záložku Prozkoumat najdeš tady"
+          "line": "Stránku „Prozkoumat“ najdeš tady."
         },
         "follow": {
           "another": "Chci sledovat další {blank}"
@@ -129,10 +129,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Rwyf hefyd yn darllen newyddion o {blank}"
+          "sentence": "Lleoliad arall ar gyfer newyddion: {blank}"
         },
         "explorePage": {
-          "line": "Fe welwch eich Archwilio yma"
+          "line": "Fe welwch y dudalen “Archwilio” yma"
         },
         "follow": {
           "another": "Dilyn stori arall {blank}"
@@ -150,7 +150,7 @@
           "sentence": "Jeg læser også nyheder fra {blank}"
         },
         "explorePage": {
-          "line": "Du finder dit Udforsk her"
+          "line": "Du finder »Udforsk« her"
         },
         "follow": {
           "another": "Jeg vil følge endnu en {blank}"
@@ -165,16 +165,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Ich lese auch Nachrichten aus {blank}"
+          "sentence": "Ich lese auch Nachrichten aus: {blank}"
         },
         "explorePage": {
-          "line": "Hier findest du dein Entdecken"
+          "line": "Hier findest du „Entdecken“."
         },
         "follow": {
           "another": "Folge einer weiteren Geschichte {blank}"
         },
         "storiesPage": {
-          "line": "Deine gefolgten Geschichten findest du hier"
+          "line": "Geschichten, denen du folgst, findest du hier"
         }
       }
     }
@@ -183,10 +183,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Διαβάζω και ειδήσεις από {blank}"
+          "sentence": "Άλλο μέρος που διαβάζω τις ειδήσεις του: {blank}"
         },
         "explorePage": {
-          "line": "Εδώ θα βρεις την Εξερεύνησή σου"
+          "line": "Εδώ θα βρεις την «Εξερεύνηση»."
         },
         "follow": {
           "another": "Θέλω να ακολουθήσω κι άλλη ιστορία {blank}"
@@ -222,7 +222,7 @@
           "sentence": "Mi ankaŭ legas novaĵojn el {blank}"
         },
         "explorePage": {
-          "line": "Ĉi tie troviĝas via Esplori"
+          "line": "Vi trovos la paĝon “Esplori” ĉi tie."
         },
         "follow": {
           "another": "Mi volas sekvi alian {blank}"
@@ -240,7 +240,7 @@
           "sentence": "También leo noticias de {blank}"
         },
         "explorePage": {
-          "line": "Aquí encontrarás tu sección Explorar"
+          "line": "Aquí encontrarás la página «Explorar»"
         },
         "follow": {
           "another": "Seguir otra historia {blank}"
@@ -255,10 +255,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Loen ka uudiseid riigist {blank}"
+          "sentence": "Teine koht, mille uudiseid loen: {blank}"
         },
         "explorePage": {
-          "line": "Sinu Avasta on siin"
+          "line": "Leiad siit lehe „Avasta“."
         },
         "follow": {
           "another": "Tahan jälgida veel ühte lugu {blank}"
@@ -276,7 +276,7 @@
           "sentence": "من از {blank} هم خبر می‌خوانم"
         },
         "explorePage": {
-          "line": "کاوش‌ت را اینجا پیدا می‌کنی"
+          "line": "صفحهٔ «کاوش» را اینجا پیدا می‌کنی"
         },
         "follow": {
           "another": "داستان دیگری را هم دنبال کن {blank}"
@@ -291,10 +291,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Luen myös uutisia maasta {blank}"
+          "sentence": "Toinen uutisalue: {blank}"
         },
         "explorePage": {
-          "line": "Tutustu-välilehti löytyy tästä"
+          "line": "Löydät sivun ”Tutustu” täältä."
         },
         "follow": {
           "another": "Haluan seurata toista juttua {blank}"
@@ -309,10 +309,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Je lis aussi des actus en {blank}"
+          "sentence": "Un autre lieu dont je suis l'actualité : {blank}"
         },
         "explorePage": {
-          "line": "Vous retrouverez Explorer ici"
+          "line": "Vous trouverez « Explorer » ici"
         },
         "follow": {
           "another": "Suivre une autre actu {blank}"
@@ -327,10 +327,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Léann mé freisin nuacht ó {blank}"
+          "sentence": "Áit eile a leanaim nuacht ina leith: {blank}"
         },
         "explorePage": {
-          "line": "Gheobhaidh tú d'Iniúch anseo"
+          "line": "Gheobhaidh tú an leathanach “Iniúch” anseo."
         },
         "follow": {
           "another": "Lean scéal eile {blank}"
@@ -348,7 +348,7 @@
           "sentence": "Tamén leo noticias de {blank}"
         },
         "explorePage": {
-          "line": "Aquí atoparás o teu Explorar"
+          "line": "Aquí atoparás a páxina «Explorar»."
         },
         "follow": {
           "another": "Quero seguir outra historia {blank}"
@@ -366,7 +366,7 @@
           "sentence": "હું {blank}ના સમાચાર પણ વાંચું છું"
         },
         "explorePage": {
-          "line": "તમને અહીં તમારું શોધો મળશે"
+          "line": "તમને “શોધો” અહીં મળશે."
         },
         "follow": {
           "another": "બીજી એક વાર્તા ફોલો કરો {blank}"
@@ -384,7 +384,7 @@
           "sentence": "אני קורא גם חדשות מ{blank}"
         },
         "explorePage": {
-          "line": "תמצא את הגילוי שלך כאן"
+          "line": "כאן תמצא את הדף “גילוי”"
         },
         "follow": {
           "another": "אני רוצה לעקוב גם אחרי {blank}"
@@ -402,7 +402,7 @@
           "sentence": "मुझे {blank} की खबरें भी पढ़ना पसंद है"
         },
         "explorePage": {
-          "line": "आपका एक्सप्लोर यहाँ मिलेगा"
+          "line": "यहाँ आपको “एक्सप्लोर” पेज मिलेगा।"
         },
         "follow": {
           "another": "एक और स्टोरी फ़ॉलो करें {blank}"
@@ -417,16 +417,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Također čitam vijesti u {blank}"
+          "sentence": "Još jedno mjesto čije vijesti pratim: {blank}"
         },
         "explorePage": {
-          "line": "Stranicu Istraži pronaći ćeš ovdje"
+          "line": "Ovdje ćeš pronaći stranicu „Istraži“."
         },
         "follow": {
           "another": "Želim pratiti još jednu priču {blank}"
         },
         "storiesPage": {
-          "line": "Tvoje praćene priče žive ovdje"
+          "line": "Tvoje praćene priče nalaziš ovdje"
         }
       }
     }
@@ -438,7 +438,7 @@
           "sentence": "Mwen li nouvèl tou nan {blank}"
         },
         "explorePage": {
-          "line": "Ou ap jwenn Eksplore ou a isit la"
+          "line": "Ou ap jwenn paj « Eksplore » la isit."
         },
         "follow": {
           "another": "Swiv yon lòt istwa {blank}"
@@ -453,10 +453,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Más országok híreit is olvasom: {blank}"
+          "sentence": "Egy másik hely, amelynek híreit olvasom: {blank}"
         },
         "explorePage": {
-          "line": "Itt találod a Felfedezést"
+          "line": "Itt találod a „Felfedezés” lapot."
         },
         "follow": {
           "another": "Egy másik történetet is követnék: {blank}"
@@ -474,7 +474,7 @@
           "sentence": "Saya juga membaca berita dari {blank}"
         },
         "explorePage": {
-          "line": "Anda bisa menemukan Jelajahi di sini"
+          "line": "Halaman “Jelajahi” ada di sini."
         },
         "follow": {
           "another": "Ikuti cerita lain {blank}"
@@ -489,10 +489,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Ég les líka fréttir frá {blank}"
+          "sentence": "Annar staður sem ég les fréttir frá: {blank}"
         },
         "explorePage": {
-          "line": "Þú finnur Skoða-flipann hér"
+          "line": "Þú finnur „Skoða“ hér."
         },
         "follow": {
           "another": "Ég vil líka fylgjast með {blank}"
@@ -507,10 +507,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Leggo anche notizie in {blank}"
+          "sentence": "Un altro posto di cui leggo le notizie: {blank}"
         },
         "explorePage": {
-          "line": "Qui trovi la tua Esplora"
+          "line": "Qui trovi la pagina «Esplora»"
         },
         "follow": {
           "another": "Segui un'altra storia {blank}"
@@ -528,7 +528,7 @@
           "sentence": "{blank}のニュースも読みます"
         },
         "explorePage": {
-          "line": "あなたの探索はここで見つかります"
+          "line": "「探索」はここにあります"
         },
         "follow": {
           "another": "ほかのストーリーもフォロー {blank}"
@@ -543,10 +543,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "სიახლეებს ასევე ვკითხულობ {blank}-დან"
+          "sentence": "სხვა ადგილი, რომლის სიახლეებსაც ვკითხულობ: {blank}"
         },
         "explorePage": {
-          "line": "თქვენს აღმოჩენას აქ იპოვით"
+          "line": "„აღმოჩენა“ აქ არის"
         },
         "follow": {
           "another": "კიდევ ერთი სიუჟეტის მიყოლა {blank}"
@@ -561,10 +561,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "ನಾನು {blank} ನಿಂದಲೂ ಸುದ್ದಿಗಳನ್ನು ಓದುತ್ತೇನೆ"
+          "sentence": "ನಾನು ಸುದ್ದಿ ಓದುವ ಇನ್ನೊಂದು ಸ್ಥಳ: {blank}"
         },
         "explorePage": {
-          "line": "ನಿಮ್ಮ ಅನ್ವೇಷಿಸಿ ಇಲ್ಲಿ ಸಿಗುತ್ತದೆ"
+          "line": "ಇಲ್ಲಿ “ಅನ್ವೇಷಿಸಿ” ಪುಟ ಸಿಗುತ್ತದೆ."
         },
         "follow": {
           "another": "ಇನ್ನೊಂದು ಕಥೆಯನ್ನು ಅನುಸರಿಸಿ {blank}"
@@ -579,10 +579,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "다른 나라 뉴스도 읽어요: {blank}"
+          "sentence": "다른 곳 뉴스도 읽어요: {blank}"
         },
         "explorePage": {
-          "line": "회원님의 탐색은 여기에 있어요"
+          "line": "여기서 “탐색” 페이지를 찾을 수 있어요."
         },
         "follow": {
           "another": "다른 스토리 팔로우하기: {blank}"
@@ -597,7 +597,7 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Taip pat skaitau naujienas šalyje {blank}"
+          "sentence": "Kita vieta, kurios naujienas skaitau: {blank}"
         },
         "explorePage": {
           "line": "Čia rasite skirtuką Naršyti"
@@ -615,10 +615,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Es arī lasu ziņas no {blank}"
+          "sentence": "Vēl kāda vieta, kuras ziņas lasu: {blank}"
         },
         "explorePage": {
-          "line": "Šeit atradīsi cilni Pārlūkot"
+          "line": "Šeit atradīsi lapu „Pārlūkot”."
         },
         "follow": {
           "another": "Sekot vēl vienam {blank}"
@@ -636,7 +636,7 @@
           "sentence": "Читам вести и од {blank}"
         },
         "explorePage": {
-          "line": "Твоето Истражи е тука"
+          "line": "Страницата „Истражи“ ќе ја најдете овде."
         },
         "follow": {
           "another": "Следи уште една приказна {blank}"
@@ -654,7 +654,7 @@
           "sentence": "मी {blank} मधील बातम्याही वाचतो"
         },
         "explorePage": {
-          "line": "तुमचा शोधा इथे मिळेल"
+          "line": "इथे तुम्हाला “शोधा” पेज मिळेल।"
         },
         "follow": {
           "another": "आणखी एक कथा फॉलो करा {blank}"
@@ -672,7 +672,7 @@
           "sentence": "Saya juga membaca berita dari {blank}"
         },
         "explorePage": {
-          "line": "Anda akan jumpa Teroka anda di sini"
+          "line": "Anda akan jumpa halaman \"Teroka\" di sini."
         },
         "follow": {
           "another": "Ikuti cerita lain {blank}"
@@ -687,10 +687,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Naqra wkoll l-aħbarijiet minn {blank}"
+          "sentence": "Post ieħor li l-aħbarijiet tiegħu naqra: {blank}"
         },
         "explorePage": {
-          "line": "Hawn issib l-Esplora tiegħek"
+          "line": "Hawnhekk issib il-paġna “Esplora”."
         },
         "follow": {
           "another": "Nixtieq nissegwi stejjer oħra {blank}"
@@ -708,7 +708,7 @@
           "sentence": "Ik lees ook nieuws uit {blank}"
         },
         "explorePage": {
-          "line": "Hier vind je Verkennen"
+          "line": "Je vindt hier de pagina „Verkennen”"
         },
         "follow": {
           "another": "Volg nog een verhaal {blank}"
@@ -726,7 +726,7 @@
           "sentence": "Jeg leser også nyheter fra {blank}"
         },
         "explorePage": {
-          "line": "Du finner Utforsk her"
+          "line": "Her finner du siden «Utforsk»"
         },
         "follow": {
           "another": "Følg en annen sak {blank}"
@@ -741,10 +741,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Czytam też wiadomości z {blank}"
+          "sentence": "Inne miejsce, z którego czytam wiadomości: {blank}"
         },
         "explorePage": {
-          "line": "Tu znajdziesz zakładkę Odkrywaj"
+          "line": "Tutaj znajdziesz stronę „Odkrywaj”."
         },
         "follow": {
           "another": "Chcę śledzić kolejną historię {blank}"
@@ -759,10 +759,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Também leio notícias em {blank}"
+          "sentence": "Outro lugar cujas notícias eu acompanho: {blank}"
         },
         "explorePage": {
-          "line": "Você encontra o Explorar aqui"
+          "line": "Aqui você encontra a aba “Explorar”"
         },
         "follow": {
           "another": "Seguir outra história sobre {blank}"
@@ -780,7 +780,7 @@
           "sentence": "Citesc și știri din {blank}"
         },
         "explorePage": {
-          "line": "Aici găsești tab-ul Explorează"
+          "line": "Aici găsești pagina „Explorează”."
         },
         "follow": {
           "another": "Urmărește încă o poveste {blank}"
@@ -795,10 +795,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Я также читаю новости в {blank}"
+          "sentence": "Ещё одно место, новости которого я читаю: {blank}"
         },
         "explorePage": {
-          "line": "Здесь будет ваш раздел «Обзор»"
+          "line": "Здесь находится раздел «Обзор»."
         },
         "follow": {
           "another": "Я хочу следить и за {blank}"
@@ -813,10 +813,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Čítam aj správy v {blank}"
+          "sentence": "Ďalšie miesto, ktorého správy čítam: {blank}"
         },
         "explorePage": {
-          "line": "Sekciu Objavovať nájdete tu"
+          "line": "Tu nájdete stránku „Objavovať“."
         },
         "follow": {
           "another": "Chcem sledovať ďalší príbeh {blank}"
@@ -831,10 +831,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Berem tudi novice iz {blank}"
+          "sentence": "Še en kraj, katerega novice berem: {blank}"
         },
         "explorePage": {
-          "line": "Tukaj najdete svoj zavihek Raziskuj"
+          "line": "Tukaj najdete stran „Raziskuj“."
         },
         "follow": {
           "another": "Spremljajte še eno zgodbo {blank}"
@@ -852,7 +852,7 @@
           "sentence": "Lexoj lajme edhe nga {blank}"
         },
         "explorePage": {
-          "line": "Do ta gjesh Eksploro-n këtu"
+          "line": "Këtu e gjen faqen “Eksploro”."
         },
         "follow": {
           "another": "Ndiq një histori tjetër {blank}"
@@ -870,7 +870,7 @@
           "sentence": "Jag läser också nyheter från {blank}"
         },
         "explorePage": {
-          "line": "Här hittar du Utforska"
+          "line": "Här hittar du sidan ”Utforska”."
         },
         "follow": {
           "another": "Följ ytterligare en berättelse {blank}"
@@ -888,7 +888,7 @@
           "sentence": "Pia nasoma habari kutoka {blank}"
         },
         "explorePage": {
-          "line": "Utapata Gundua yako hapa"
+          "line": "Utapata ukurasa wa “Gundua” hapa."
         },
         "follow": {
           "another": "Fuatilia habari nyingine {blank}"
@@ -903,10 +903,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "நான் {blank}-இலிருந்தும் செய்திகளைப் படிக்கிறேன்"
+          "sentence": "நான் செய்திகளைப் படிக்கும் மற்றொரு இடம்: {blank}"
         },
         "explorePage": {
-          "line": "உங்கள் ஆராய் இங்கே இருக்கும்"
+          "line": "இங்கே “ஆராய்” பக்கத்தைக் காணலாம்."
         },
         "follow": {
           "another": "இன்னொரு கதையைப் பின்தொடர {blank}"
@@ -924,7 +924,7 @@
           "sentence": "నేను {blank} నుండి కూడా వార్తలు చదువుతాను"
         },
         "explorePage": {
-          "line": "మీ అన్వేషించు ఇక్కడ కనిపిస్తుంది"
+          "line": "మీరు ఇక్కడ “అన్వేషించు” పేజీని కనుగొనవచ్చు"
         },
         "follow": {
           "another": "మరో కథనాన్ని అనుసరించు {blank}"
@@ -942,13 +942,13 @@
           "sentence": "ฉันยังอ่านข่าวจาก {blank}"
         },
         "explorePage": {
-          "line": "คุณจะพบ สำรวจ ได้ที่นี่"
+          "line": "คุณจะพบหน้า “สำรวจ” ได้ที่นี่"
         },
         "follow": {
           "another": "ติดตามอีกเรื่องหนึ่ง {blank}"
         },
         "storiesPage": {
-          "line": "เรื่องที่คุณติดตามจะอยู่ที่ เรื่องราว"
+          "line": "เรื่องที่คุณติดตามจะอยู่ที่ “เรื่องราว”"
         }
       }
     }
@@ -960,7 +960,7 @@
           "sentence": "Nagbabasa rin ako ng balita mula sa {blank}"
         },
         "explorePage": {
-          "line": "Nandito ang iyong Tuklasin"
+          "line": "Makikita mo rito ang pahinang “Tuklasin”."
         },
         "follow": {
           "another": "Sundan ang isa pang kuwento {blank}"
@@ -975,10 +975,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Ayrıca {blank} ülkesinden de haber okuyorum"
+          "sentence": "Haberlerini okuduğum bir başka yer: {blank}"
         },
         "explorePage": {
-          "line": "Keşfet'i burada bulacaksınız"
+          "line": "“Keşfet” sayfasını burada bulacaksın."
         },
         "follow": {
           "another": "Başka bir haberi takip etmek istiyorum {blank}"
@@ -993,10 +993,10 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "Я також читаю новини з {blank}"
+          "sentence": "Ще одне місце, новини якого я читаю: {blank}"
         },
         "explorePage": {
-          "line": "Тут ви знайдете свій Огляд"
+          "line": "Сторінку «Огляд» можна знайти тут"
         },
         "follow": {
           "another": "Відстежити ще одну історію {blank}"
@@ -1014,7 +1014,7 @@
           "sentence": "میں {blank} کی خبریں بھی پڑھتا ہوں"
         },
         "explorePage": {
-          "line": "آپ کو یہاں \"دریافت کریں\" ملے گا"
+          "line": "آپ کو یہاں “دریافت کریں” ملے گا۔"
         },
         "follow": {
           "another": "ایک اور کہانی {blank} فالو کریں"
@@ -1032,7 +1032,7 @@
           "sentence": "Tôi cũng đọc tin tức từ {blank}"
         },
         "explorePage": {
-          "line": "Bạn sẽ thấy mục Khám phá ở đây"
+          "line": "Bạn sẽ tìm thấy trang “Khám phá” ở đây."
         },
         "follow": {
           "another": "Theo dõi một câu chuyện khác {blank}"
@@ -1050,7 +1050,7 @@
           "sentence": "我还读{blank}的新闻"
         },
         "explorePage": {
-          "line": "你的探索内容在这里"
+          "line": "你可以在这里找到“探索”页面"
         },
         "follow": {
           "another": "我还想关注{blank}"
@@ -1068,7 +1068,7 @@
           "sentence": "我也會看{blank}的新聞"
         },
         "explorePage": {
-          "line": "你的探索都在這裡"
+          "line": "你可以在這裡找到「探索」頁面"
         },
         "follow": {
           "another": "我還想追蹤{blank}"

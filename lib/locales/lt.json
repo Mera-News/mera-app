@@ -772,7 +772,7 @@
         "continue": "Tęsti"
       },
       "country": {
-        "sentence": "Gyvenu šalyje {blank}",
+        "sentence": "Kur gyvenu: {blank}",
         "field": "Šalis",
         "noMatch": "Šalis nerasta",
         "saveFailed": "Nepavyko išsaugoti šalies. Bandykite dar kartą."
@@ -828,7 +828,7 @@
         "thinking": "Mera ieško temų"
       },
       "alsoRead": {
-        "sentence": "Taip pat skaitau naujienas šalyje {blank}"
+        "sentence": "Kita vieta, kurios naujienas skaitau: {blank}"
       },
       "explorePage": {
         "line": "Čia rasite skirtuką Naršyti"

@@ -269,7 +269,7 @@
     "show": {
       "all": "Kollha",
       "picks": "Għażliet ta' Mera",
-      "unread": "Ma qrattx Mera",
+      "unread": "Mera ma qrathiex",
       "a11y": "Qed juri {{show}}",
       "announce_one": "Qed juri {{show}}, {{formatted}} artiklu",
       "announce_two": "Qed juri {{show}}, {{formatted}} artikli",
@@ -802,7 +802,7 @@
         "continue": "Kompli"
       },
       "country": {
-        "sentence": "Ngħix f'{blank}",
+        "sentence": "Fejn ngħix: {blank}",
         "field": "Pajjiż",
         "noMatch": "Ma nstab l-ebda pajjiż",
         "saveFailed": "Ma stajniex nisalvaw il-pajjiż tiegħek. Erġa' pprova."
@@ -858,10 +858,10 @@
         "thinking": "Mera qed tfittex suġġetti"
       },
       "alsoRead": {
-        "sentence": "Naqra wkoll l-aħbarijiet minn {blank}"
+        "sentence": "Post ieħor li l-aħbarijiet tiegħu naqra: {blank}"
       },
       "explorePage": {
-        "line": "Hawn issib l-Esplora tiegħek"
+        "line": "Hawnhekk issib il-paġna “Esplora”."
       },
       "storiesPage": {
         "line": "Hawn jinsabu l-istejjer li qed tissegwi"

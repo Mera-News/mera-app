@@ -399,7 +399,7 @@
         "continue": "Kontynuuj"
       },
       "country": {
-        "sentence": "Mieszkam w {blank}",
+        "sentence": "Miejsce zamieszkania: {blank}",
         "field": "Kraj",
         "noMatch": "Nie znaleziono kraju",
         "saveFailed": "Nie udało się zapisać Twojego kraju. Spróbuj ponownie."
@@ -455,10 +455,10 @@
         "thinking": "Mera szuka tematów"
       },
       "alsoRead": {
-        "sentence": "Czytam też wiadomości z {blank}"
+        "sentence": "Inne miejsce, z którego czytam wiadomości: {blank}"
       },
       "explorePage": {
-        "line": "Tu znajdziesz zakładkę Odkrywaj"
+        "line": "Tutaj znajdziesz stronę „Odkrywaj”."
       },
       "storiesPage": {
         "line": "Śledzone historie znajdziesz tutaj"

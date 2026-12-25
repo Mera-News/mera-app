@@ -712,7 +712,7 @@
         "continue": "Jatka"
       },
       "country": {
-        "sentence": "Asun maassa {blank}",
+        "sentence": "Asuinpaikkani: {blank}",
         "field": "Maa",
         "noMatch": "Maata ei löytynyt",
         "saveFailed": "Maata ei voitu tallentaa. Yritä uudelleen."
@@ -768,10 +768,10 @@
         "thinking": "Mera etsii aiheita"
       },
       "alsoRead": {
-        "sentence": "Luen myös uutisia maasta {blank}"
+        "sentence": "Toinen uutisalue: {blank}"
       },
       "explorePage": {
-        "line": "Tutustu-välilehti löytyy tästä"
+        "line": "Löydät sivun ”Tutustu” täältä."
       },
       "storiesPage": {
         "line": "Seuraamasi jutut löytyvät täältä"

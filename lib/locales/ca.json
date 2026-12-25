@@ -742,7 +742,7 @@
         "continue": "Continua"
       },
       "country": {
-        "sentence": "Visc a {blank}",
+        "sentence": "Lloc de residència: {blank}",
         "field": "País",
         "noMatch": "No s'ha trobat cap país",
         "saveFailed": "No s'ha pogut desar el teu país. Torna-ho a provar."
@@ -798,10 +798,10 @@
         "thinking": "Mera està trobant temes"
       },
       "alsoRead": {
-        "sentence": "També llegeixo notícies de {blank}"
+        "sentence": "Un altre lloc del qual llegeixo les notícies: {blank}"
       },
       "explorePage": {
-        "line": "Aquí tens la teva Explora"
+        "line": "Aquí hi trobaràs la pàgina «Explora»."
       },
       "storiesPage": {
         "line": "Aquí hi ha les teves Històries seguides"

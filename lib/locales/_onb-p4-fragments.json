@@ -253,7 +253,7 @@
           "start": "Lass uns dein Profil einrichten"
         },
         "country": {
-          "sentence": "Ich wohne in {blank}",
+          "sentence": "Wo ich wohne: {blank}",
           "field": "Land",
           "noMatch": "Kein Land gefunden",
           "saveFailed": "Dein Land konnte nicht gespeichert werden. Versuch es noch einmal."
@@ -479,7 +479,7 @@
           "start": "Configurons votre profil"
         },
         "country": {
-          "sentence": "J'habite en {blank}",
+          "sentence": "Lieu de résidence : {blank}",
           "field": "Pays",
           "noMatch": "Aucun pays trouvé",
           "saveFailed": "Impossible d'enregistrer votre pays. Réessayez."
@@ -818,7 +818,7 @@
           "start": "Configuriamo il tuo profilo"
         },
         "country": {
-          "sentence": "Vivo in {blank}",
+          "sentence": "Dove vivo: {blank}",
           "field": "Paese",
           "noMatch": "Nessun paese trovato",
           "saveFailed": "Non è stato possibile salvare il tuo paese. Riprova."
@@ -1270,7 +1270,7 @@
           "start": "Ustawmy Twój profil"
         },
         "country": {
-          "sentence": "Mieszkam w {blank}",
+          "sentence": "Miejsce zamieszkania: {blank}",
           "field": "Kraj",
           "noMatch": "Nie znaleziono kraju",
           "saveFailed": "Nie udało się zapisać Twojego kraju. Spróbuj ponownie."
@@ -1383,7 +1383,7 @@
           "start": "Vamos configurar seu perfil"
         },
         "country": {
-          "sentence": "Eu moro em {blank}",
+          "sentence": "Onde eu moro: {blank}",
           "field": "País",
           "noMatch": "Nenhum país encontrado",
           "saveFailed": "Não foi possível salvar seu país. Tente novamente."
@@ -1496,7 +1496,7 @@
           "start": "Давайте настроим ваш профиль"
         },
         "country": {
-          "sentence": "Я живу в {blank}",
+          "sentence": "Где я живу: {blank}",
           "field": "Страна",
           "noMatch": "Страна не найдена",
           "saveFailed": "Не удалось сохранить вашу страну. Попробуйте ещё раз."
@@ -1722,7 +1722,7 @@
           "start": "Profilini kuralım"
         },
         "country": {
-          "sentence": "Ben {blank} ülkesinde yaşıyorum",
+          "sentence": "Yaşadığım yer: {blank}",
           "field": "Ülke",
           "noMatch": "Ülke bulunamadı",
           "saveFailed": "Ülkeni kaydedemedik. Tekrar dene."
@@ -1835,7 +1835,7 @@
           "start": "Давайте налаштуємо ваш профіль"
         },
         "country": {
-          "sentence": "Я живу в {blank}",
+          "sentence": "Де я живу: {blank}",
           "field": "Країна",
           "noMatch": "Країну не знайдено",
           "saveFailed": "Не вдалося зберегти країну. Спробуйте ще раз."

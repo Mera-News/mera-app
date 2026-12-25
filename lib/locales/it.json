@@ -351,7 +351,7 @@
         "continue": "Continua"
       },
       "country": {
-        "sentence": "Vivo in {blank}",
+        "sentence": "Dove vivo: {blank}",
         "field": "Paese",
         "noMatch": "Nessun paese trovato",
         "saveFailed": "Non è stato possibile salvare il tuo paese. Riprova."
@@ -407,10 +407,10 @@
         "thinking": "Mera sta trovando gli argomenti"
       },
       "alsoRead": {
-        "sentence": "Leggo anche notizie in {blank}"
+        "sentence": "Un altro posto di cui leggo le notizie: {blank}"
       },
       "explorePage": {
-        "line": "Qui trovi la tua Esplora"
+        "line": "Qui trovi la pagina «Esplora»"
       },
       "storiesPage": {
         "line": "Qui trovi le tue Storie seguite"

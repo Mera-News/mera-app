@@ -278,7 +278,7 @@
     "show": {
       "all": "Pob un",
       "picks": "Dewisiadau Mera",
-      "unread": "Heb ddarllen Mera",
+      "unread": "Mera heb eu darllen",
       "a11y": "Yn dangos {{show}}",
       "announce_zero": "Yn dangos {{show}}, {{formatted}} erthygl",
       "announce_one": "Yn dangos {{show}}, {{formatted}} erthygl",
@@ -832,7 +832,7 @@
         "continue": "Parhau"
       },
       "country": {
-        "sentence": "Rwy'n byw yn {blank}",
+        "sentence": "Fy man preswyl: {blank}",
         "field": "Gwlad",
         "noMatch": "Ni chafwyd hyd i wlad",
         "saveFailed": "Methu cadw eich gwlad. Rhowch gynnig arall arni."
@@ -888,10 +888,10 @@
         "thinking": "Mae Mera yn dod o hyd i bynciau"
       },
       "alsoRead": {
-        "sentence": "Rwyf hefyd yn darllen newyddion o {blank}"
+        "sentence": "Lleoliad arall ar gyfer newyddion: {blank}"
       },
       "explorePage": {
-        "line": "Fe welwch eich Archwilio yma"
+        "line": "Fe welwch y dudalen “Archwilio” yma"
       },
       "storiesPage": {
         "line": "Mae'r straeon rydych chi'n eu dilyn yma"

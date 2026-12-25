@@ -349,7 +349,7 @@
         "continue": "Weiter"
       },
       "country": {
-        "sentence": "Ich wohne in {blank}",
+        "sentence": "Wo ich wohne: {blank}",
         "field": "Land",
         "noMatch": "Kein Land gefunden",
         "saveFailed": "Dein Land konnte nicht gespeichert werden. Versuch es noch einmal."
@@ -405,13 +405,13 @@
         "thinking": "Mera findet gerade Themen"
       },
       "alsoRead": {
-        "sentence": "Ich lese auch Nachrichten aus {blank}"
+        "sentence": "Ich lese auch Nachrichten aus: {blank}"
       },
       "explorePage": {
-        "line": "Hier findest du dein Entdecken"
+        "line": "Hier findest du „Entdecken“."
       },
       "storiesPage": {
-        "line": "Deine gefolgten Geschichten findest du hier"
+        "line": "Geschichten, denen du folgst, findest du hier"
       }
     }
   },

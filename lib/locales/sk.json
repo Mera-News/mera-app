@@ -772,7 +772,7 @@
         "continue": "Pokračovať"
       },
       "country": {
-        "sentence": "Žijem v {blank}",
+        "sentence": "Kde bývam: {blank}",
         "field": "Krajina",
         "noMatch": "Krajina sa nenašla",
         "saveFailed": "Vašu krajinu sa nepodarilo uložiť. Skúste to znova."
@@ -828,10 +828,10 @@
         "thinking": "Mera hľadá témy"
       },
       "alsoRead": {
-        "sentence": "Čítam aj správy v {blank}"
+        "sentence": "Ďalšie miesto, ktorého správy čítam: {blank}"
       },
       "explorePage": {
-        "line": "Sekciu Objavovať nájdete tu"
+        "line": "Tu nájdete stránku „Objavovať“."
       },
       "storiesPage": {
         "line": "Vaše sledované príbehy nájdete tu"

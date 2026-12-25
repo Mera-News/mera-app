@@ -9,7 +9,7 @@
   "af": {
     "feed": {
       "show": {
-        "unread": "Mera: nie gelees"
+        "unread": "Ongelees deur Mera"
       }
     }
   },
@@ -58,7 +58,7 @@
   "cy": {
     "feed": {
       "show": {
-        "unread": "Heb ddarllen Mera"
+        "unread": "Mera heb eu darllen"
       }
     }
   },
@@ -156,7 +156,7 @@
   "hi": {
     "feed": {
       "show": {
-        "unread": "मेरा ऐप ने नहीं पढ़ा"
+        "unread": "मेरा ने नहीं पढ़े"
       }
     }
   },
@@ -212,7 +212,7 @@
   "ka": {
     "feed": {
       "show": {
-        "unread": "მერა: წაუკითხავი"
+        "unread": "მერამ არ წაიკითხა"
       }
     }
   },
@@ -268,14 +268,14 @@
   "mt": {
     "feed": {
       "show": {
-        "unread": "Ma qrattx Mera"
+        "unread": "Mera ma qrathiex"
       }
     }
   },
   "nl": {
     "feed": {
       "show": {
-        "unread": "Mera: niet gelezen"
+        "unread": "Ongelezen door Mera"
       }
     }
   },
@@ -366,7 +366,7 @@
   "th": {
     "feed": {
       "show": {
-        "unread": "ยังไม่ได้อ่านโดยเมร่า"
+        "unread": "เมร่ายังไม่ได้อ่าน"
       }
     }
   },

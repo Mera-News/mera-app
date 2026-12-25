@@ -355,7 +355,7 @@
         "continue": "Continuer"
       },
       "country": {
-        "sentence": "J'habite en {blank}",
+        "sentence": "Lieu de résidence : {blank}",
         "field": "Pays",
         "noMatch": "Aucun pays trouvé",
         "saveFailed": "Impossible d'enregistrer votre pays. Réessayez."
@@ -411,10 +411,10 @@
         "thinking": "Mera cherche des sujets"
       },
       "alsoRead": {
-        "sentence": "Je lis aussi des actus en {blank}"
+        "sentence": "Un autre lieu dont je suis l'actualité : {blank}"
       },
       "explorePage": {
-        "line": "Vous retrouverez Explorer ici"
+        "line": "Vous trouverez « Explorer » ici"
       },
       "storiesPage": {
         "line": "Vos actualités suivies se trouvent ici"

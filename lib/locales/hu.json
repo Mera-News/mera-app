@@ -712,7 +712,7 @@
         "continue": "Folytatás"
       },
       "country": {
-        "sentence": "Itt élek: {blank}",
+        "sentence": "Lakóhelyem: {blank}",
         "field": "Ország",
         "noMatch": "Nincs ilyen ország",
         "saveFailed": "Nem sikerült menteni az országodat. Próbáld újra."
@@ -768,10 +768,10 @@
         "thinking": "A Mera témákat keres"
       },
       "alsoRead": {
-        "sentence": "Más országok híreit is olvasom: {blank}"
+        "sentence": "Egy másik hely, amelynek híreit olvasom: {blank}"
       },
       "explorePage": {
-        "line": "Itt találod a Felfedezést"
+        "line": "Itt találod a „Felfedezés” lapot."
       },
       "storiesPage": {
         "line": "Itt vannak a követett történeteid"

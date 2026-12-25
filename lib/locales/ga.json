@@ -802,7 +802,7 @@
         "continue": "Lean ar aghaidh"
       },
       "country": {
-        "sentence": "Tá mé i {blank}",
+        "sentence": "Áit a bhfuil mo chónaí: {blank}",
         "field": "Tír",
         "noMatch": "Níor aimsíodh tír",
         "saveFailed": "Níorbh fhéidir do thír a shábháil. Bain triail eile as."
@@ -858,10 +858,10 @@
         "thinking": "Tá Mera ag aimsiú topaicí"
       },
       "alsoRead": {
-        "sentence": "Léann mé freisin nuacht ó {blank}"
+        "sentence": "Áit eile a leanaim nuacht ina leith: {blank}"
       },
       "explorePage": {
-        "line": "Gheobhaidh tú d'Iniúch anseo"
+        "line": "Gheobhaidh tú an leathanach “Iniúch” anseo."
       },
       "storiesPage": {
         "line": "Tá do scéalta leanta anseo"

@@ -742,7 +742,7 @@
         "continue": "Turpināt"
       },
       "country": {
-        "sentence": "Es dzīvoju {blank}",
+        "sentence": "Kur es dzīvoju: {blank}",
         "field": "Valsts",
         "noMatch": "Valsts nav atrasta",
         "saveFailed": "Nevarēja saglabāt tavu valsti. Mēģini vēlreiz."
@@ -798,10 +798,10 @@
         "thinking": "Mera meklē tēmas"
       },
       "alsoRead": {
-        "sentence": "Es arī lasu ziņas no {blank}"
+        "sentence": "Vēl kāda vieta, kuras ziņas lasu: {blank}"
       },
       "explorePage": {
-        "line": "Šeit atradīsi cilni Pārlūkot"
+        "line": "Šeit atradīsi lapu „Pārlūkot”."
       },
       "storiesPage": {
         "line": "Tavi sekotie stāsti atrodas šeit"

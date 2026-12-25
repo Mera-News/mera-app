@@ -772,7 +772,7 @@
         "continue": "Pokračovat"
       },
       "country": {
-        "sentence": "Bydlím v {blank}",
+        "sentence": "Kde bydlím: {blank}",
         "field": "Země",
         "noMatch": "Žádná země nenalezena",
         "saveFailed": "Nepodařilo se uložit tvou zemi. Zkus to znovu."
@@ -828,10 +828,10 @@
         "thinking": "Mera hledá témata"
       },
       "alsoRead": {
-        "sentence": "Také čtu zprávy z {blank}"
+        "sentence": "Další místo, jehož zprávy čtu: {blank}"
       },
       "explorePage": {
-        "line": "Záložku Prozkoumat najdeš tady"
+        "line": "Stránku „Prozkoumat“ najdeš tady."
       },
       "storiesPage": {
         "line": "Sledované Příběhy najdeš tady"

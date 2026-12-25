@@ -26,7 +26,7 @@
           "slides": {
             "two-lists": {
               "headline": "Een Feed",
-              "body": "Die Voer wys die verhale wat Mera vir jou gekies het, die mees relevante bo-aan. Elke feit het sy eie bladsy onder Oor jou. Die Verhale-oortjie hou die verhale wat jy volg.",
+              "body": "Die Nuusvoer wys die verhale wat Mera vir jou gekies het, die mees relevante bo-aan. Elke feit het sy eie bladsy onder Oor jou. Die Verhale-oortjie hou die verhale wat jy volg.",
               "ask": "Waar vind ek die verhale vir een feit?"
             },
             "quiet-by-design": {
@@ -95,7 +95,7 @@
           "slides": {
             "the-change-log": {
               "headline": "Waar die veranderingslog is",
-              "body": "Maak Vir jou oop, dan Instellings, dan Veranderinge aan jou profiel. Die nuutste verandering is eerste. Tik Ontdoen om een om te keer. Kyk hier as jou Voer verkeerd begin voel."
+              "body": "Maak Vir jou oop, dan Instellings, dan Veranderinge aan jou profiel. Die nuutste verandering is eerste. Tik Ontdoen om een om te keer. Kyk hier as jou Nuusvoer verkeerd begin voel."
             }
           }
         }
@@ -103,7 +103,7 @@
     },
     "explainer": {
       "feed": {
-        "p2": "Elke verhaal is in een Voer. Verhale hou die wat jy volg."
+        "p2": "Elke verhaal is in een Nuusvoer. Verhale hou die wat jy volg."
       }
     }
   },

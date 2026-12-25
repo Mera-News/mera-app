@@ -201,7 +201,7 @@
     "show": {
       "all": "Alles",
       "picks": "Keuzes van Mera",
-      "unread": "Mera: niet gelezen",
+      "unread": "Ongelezen door Mera",
       "a11y": "Toont {{show}}",
       "announce_one": "Toont {{show}}, {{formatted}} artikel",
       "announce_other": "Toont {{show}}, {{formatted}} artikelen",
@@ -408,7 +408,7 @@
         "sentence": "Ik lees ook nieuws uit {blank}"
       },
       "explorePage": {
-        "line": "Hier vind je Verkennen"
+        "line": "Je vindt hier de pagina „Verkennen”"
       },
       "storiesPage": {
         "line": "Je gevolgde verhalen staan hier"

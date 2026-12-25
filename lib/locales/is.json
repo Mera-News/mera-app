@@ -712,7 +712,7 @@
         "continue": "Halda áfram"
       },
       "country": {
-        "sentence": "Ég bý í {blank}",
+        "sentence": "Ég bý í: {blank}",
         "field": "Land",
         "noMatch": "Ekkert land fannst",
         "saveFailed": "Tókst ekki að vista landið þitt. Reyndu aftur."
@@ -768,10 +768,10 @@
         "thinking": "Mera er að finna efni"
       },
       "alsoRead": {
-        "sentence": "Ég les líka fréttir frá {blank}"
+        "sentence": "Annar staður sem ég les fréttir frá: {blank}"
       },
       "explorePage": {
-        "line": "Þú finnur Skoða-flipann hér"
+        "line": "Þú finnur „Skoða“ hér."
       },
       "storiesPage": {
         "line": "Sögurnar sem þú fylgist með eru hér"

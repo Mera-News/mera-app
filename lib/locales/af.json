@@ -75,7 +75,7 @@
     "viewPlans": "Wys planne",
     "managePlan": "Bestuur plan",
     "activatedTitle": "{{plan}} is aktief",
-    "activatedBody": "Jou persoonlike voer, paneelbord, gevolgde stories en klets is gereed.",
+    "activatedBody": "Jou persoonlike Nuusvoer, paneelbord, gevolgde stories en klets is gereed.",
     "planPromo": "Promosie",
     "planStarter": "Gratis",
     "planIndividual": "Mera News Individueel",
@@ -173,7 +173,7 @@
         "grouping": "Groepeer dubbele stories",
         "analysing": "Ontleed relevansie",
         "summarising": "Skryf jou redes",
-        "preparing": "Berei jou voer voor"
+        "preparing": "Berei jou Nuusvoer voor"
       },
       "downloadProgress": "{{done}} van {{total}} artikels afgelaai",
       "chunks": {
@@ -189,7 +189,7 @@
       "reasonsTitle": "Skryf redes vir jou",
       "onDeviceTitle": "Gee punte op jou foon",
       "completedTitle": "Klaar",
-      "completedMessage": "Jou voer is gereed"
+      "completedMessage": "Jou Nuusvoer is gereed"
     },
     "analysingProgress": "Ontleed {{done}} van {{total}} artikels",
     "statsPublishedPending_one": "{{formatted}} artikel is in die laaste 24 uur gepubliseer.",
@@ -200,7 +200,7 @@
     "statsAnalysed_other": "{{formatted}} is vir jou ontleed,",
     "statsRead_one": "en jy het {{formatted}} gelees.",
     "statsRead_other": "en jy het {{formatted}} gelees.",
-    "loadingA11y": "Laai jou voer",
+    "loadingA11y": "Laai jou Nuusvoer",
     "reasonWritingA11y": "rede word geskryf",
     "findingStories": "Soek jou stories",
     "findingStoriesBody": "Hulle verskyn hier so gou as wat hulle gereed is",
@@ -218,13 +218,13 @@
     "statsZeroAnalysedTail": "maar Mera kon nog geen vir jou ontleed nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
     "statsZeroRelevantTail": "maar niks lyk nog relevant nie. Hersien jou profiel of kontak ondersteuning.",
     "syncFailed": {
-      "start": "Kon nie begin om jou voer te verfris nie. Trek af om weer te probeer.",
+      "start": "Kon nie begin om jou Nuusvoer te verfris nie. Trek af om weer te probeer.",
       "fetch": "Kon nie vir nuwe artikels soek nie. Trek af om weer te probeer.",
       "check": "Nuwe artikels gevind, maar kon nie nagaan watter nuut is nie. Trek af om weer te probeer.",
       "download": "Nuwe artikels gevind, maar kon dit nie aflaai nie. Trek af om weer te probeer.",
       "score": "Nuwe artikels afgelaai, maar kon nie uitvind watter vir jou saak maak nie. Trek af om weer te probeer.",
       "storage": "Nuwe artikels afgelaai, maar kon dit nie op jou foon stoor nie. Trek af om weer te probeer.",
-      "session": "Kon nie jou voer verfris nie omdat jou sessie verval het. Meld weer aan om voort te gaan."
+      "session": "Kon nie jou Nuusvoer verfris nie omdat jou sessie verval het. Meld weer aan om voort te gaan."
     },
     "notRead": {
       "line": "Mera het dit nog nie gelees nie.",
@@ -242,7 +242,7 @@
     "show": {
       "all": "Alles",
       "picks": "Mera se keuses",
-      "unread": "Mera: nie gelees",
+      "unread": "Ongelees deur Mera",
       "a11y": "Wys {{show}}",
       "announce_one": "Wys {{show}}, {{formatted}} artikel",
       "announce_other": "Wys {{show}}, {{formatted}} artikels",
@@ -277,7 +277,7 @@
       "discarded": "Deur Mera weggegooi"
     },
     "readyForMore": "Is jy gereed om meer te lees?",
-    "refreshFeedAction": "Verfris jou voer",
+    "refreshFeedAction": "Verfris jou Nuusvoer",
     "translationFailed": "Vertaling het misluk. Herlaai die app.",
     "similarArticles_one": "{{count}} soortgelyke artikel",
     "similarArticles_other": "{{count}} soortgelyke artikels",
@@ -288,7 +288,7 @@
       "laneScoring": "nuwe artikelkeuses",
       "laneChat": "klets",
       "laneTopics": "nuwe onderwerpe",
-      "working": "gevolgde stories, Wêreld, Soek, Gestoor, jou Voer",
+      "working": "gevolgde stories, Wêreld, Soek, Gestoor, jou Nuusvoer",
       "followedStories": "Gevolgde stories",
       "world": "Wêreld",
       "helpA11y": "Hoekom is dit gepouseer?",
@@ -304,7 +304,7 @@
     },
     "moreReports_one": "{{count}} meer verslag",
     "moreReports_other": "{{count}} meer verslae",
-    "homeChipHint": "Vertel Mera waar jy woon om jou voer te begin.",
+    "homeChipHint": "Vertel Mera waar jy woon om jou Nuusvoer te begin.",
     "statsStories_one": "{{formatted}} storie vir jou,",
     "statsStories_other": "{{formatted}} stories vir jou,",
     "statsSyncStories_one": "{{formatted}} storie vir jou tot dusver.",
@@ -484,7 +484,7 @@
     "badgeRegulator": "Amptelike agentskap"
   },
   "tabs": {
-    "deck": "Voer",
+    "deck": "Nuusvoer",
     "profile": "Profiel",
     "settings": "Instellings",
     "world": "Wêreld",
@@ -551,12 +551,12 @@
     "idle": "Op datum",
     "stage": "Fase",
     "cloudProgress": "Wolkbepunting",
-    "expandA11y": "Wys besonderhede van voerstatus",
-    "modeProcessing": "Jou voer word opgedateer",
-    "modeError": "Probleem met die voer",
+    "expandA11y": "Wys besonderhede van Nuusvoerstatus",
+    "modeProcessing": "Jou Nuusvoer word opgedateer",
+    "modeError": "Probleem met die Nuusvoer",
     "modeLimited": "Mera het vandag se lees gebruik",
-    "syncDoneA11y": "Jou voer is op datum.",
-    "collapseA11y": "Verberg besonderhede van voerstatus",
+    "syncDoneA11y": "Jou Nuusvoer is op datum.",
+    "collapseA11y": "Verberg besonderhede van Nuusvoerstatus",
     "deviceProgress": "Bepunting op die toestel",
     "published": "Gepubliseer",
     "analysed": "Ontleed",
@@ -669,7 +669,7 @@
     "settingsLink": "Kennisgewing-instellings",
     "help": {
       "title": "Oor kennisgewings",
-      "body": "Mera laat hier notas oor jou voer: 'n feitetoets wat jy gevra het, is gereed, jou daaglikse voerinstelling, wenke om jou profiel op te ruim of af te stel, en vrae van die Mera-span. Hulle word net op hierdie foon vir 90 dae bewaar, en 'n stip beteken iets is ongelees. Nuuswaarskuwings verskyn nie hier nie. Jy stel hul tye in Instellings, onder Kennisgewings."
+      "body": "Mera laat hier notas oor jou Nuusvoer: 'n feitetoets wat jy gevra het, is gereed, jou daaglikse Nuusvoerinstelling, wenke om jou profiel op te ruim of af te stel, en vrae van die Mera-span. Hulle word net op hierdie foon vir 90 dae bewaar, en 'n stip beteken iets is ongelees. Nuuswaarskuwings verskyn nie hier nie. Jy stel hul tye in Instellings, onder Kennisgewings."
     },
     "ageNow": "nou",
     "ageMinutes": "{{n}}m",
@@ -751,7 +751,7 @@
       },
       "news": {
         "reading": "Mera lees tans",
-        "moreInFeed": "Meer nuus vir jou in jou Voer.",
+        "moreInFeed": "Meer nuus vir jou in jou Nuusvoer.",
         "readLater": "Jy kan hierdie en meer lees sodra jy die inleiding voltooi het.",
         "heading": "'n Paar opskrifte",
         "fetching": "Nuus word gelaai",
@@ -771,7 +771,7 @@
         "sentence": "Ek lees ook nuus uit {blank}"
       },
       "explorePage": {
-        "line": "Jy vind jou Verken hier"
+        "line": "Hier vind jy die bladsy “Verken”"
       },
       "storiesPage": {
         "line": "Jou gevolgde verhale is hier"
@@ -798,7 +798,7 @@
     "saveFailedDescription": "Kon nie jou voorkeure stoor nie. Probeer asseblief weer.",
     "savedInline": "Gestoor",
     "factRemovedTitle": "'n Feit is verwyder",
-    "factRemovedBody": "Mera kon nie nuusonderwerpe vir \"{{statement}}\" vind nie, so het dit hierdie feit verwyder. Dit sal nie meer in klets of jou voer gebruik word nie. Jy kan dit weer byvoeg met ander woorde.",
+    "factRemovedBody": "Mera kon nie nuusonderwerpe vir \"{{statement}}\" vind nie, so het dit hierdie feit verwyder. Dit sal nie meer in klets of jou Nuusvoer gebruik word nie. Jy kan dit weer byvoeg met ander woorde.",
     "factRemovedAction": "Voeg dit weer by",
     "factRemovedDraft": "Onthou dit oor my: {{statement}}",
     "factsEndedTitle_one": "Een feit het geëindig",
@@ -921,7 +921,7 @@
     "builtInRequirement": "{{name}} op hierdie foon",
     "notesGroup": "Redes",
     "skipNotesTitle": "Slaan redes oor",
-    "skipNotesHelp": "Mera rangskik jou nuus sonder om te skryf waarom elke artikel in jou Voer is. Nuwe artikels verskyn vinniger.",
+    "skipNotesHelp": "Mera rangskik jou nuus sonder om te skryf waarom elke artikel in jou Nuusvoer is. Nuwe artikels verskyn vinniger.",
     "fallbackNoticeTitle": "Mera gebruik Privaat wolk vir nou",
     "fallbackNoticeBody": "Op hierdie foon is dit nou nie beskikbaar nie. Maak Instellings oop, en dan Mera Protokol, om te sien waarom.",
     "howRuns": "Hoe Mera loop",
@@ -933,7 +933,7 @@
     "stepChatTitle": "Mera-klets",
     "turnOn": "Skakel aan",
     "chatInCloudTitle": "Gebruik Privaat wolk vir klets",
-    "chatInCloudNote": "'n Meer bekwame model vir klets, met websoektog en feitekontroles. Jou klets is geënkripteer, so Mera Labs kan dit nie lees nie. Jou Voer bly op hierdie foon.",
+    "chatInCloudNote": "'n Meer bekwame model vir klets, met websoektog en feitekontroles. Jou klets is geënkripteer, so Mera Labs kan dit nie lees nie. Jou Nuusvoer bly op hierdie foon.",
     "webSearchLine": "Soekwoorde gaan deur Mera se bediener.",
     "helpWebSearchOff": "Skakel dit af en Mera-klets sal nie op die web soek nie.",
     "skipNotesLine": "Nuwe artikels verskyn vinniger.",
@@ -976,7 +976,7 @@
     "exportHistoryEmptyTitle": "Niks om uit te voer nie, nog",
     "exportHistoryEmptyDescription": "Jy het die afgelope 30 dae geen artikels gelees nie.",
     "factsModalDescription": "Maak die feite wat jy bygevoeg het en die onderwerpe wat daaruit gegenereer is skoon. Plekke wat saam met jou feite gestoor is, gaan ook. Plekke wat jy self bygevoeg het, bly. Jou feite word op hierdie toestel gestoor, nie op Mera se bedieners nie. Onderwerpfrases word gestuur wanneer jy nuus haal en op ons bedieners gekas sonder 'n gebruikers-ID, so niks daar hou aan dat hulle joune was nie. Jou artikelvoer word ook skoongemaak, omdat dit uit hierdie onderwerpe gebou is.",
-    "viewingHistoryModalDescription": "Maak die plaaslike logboek van artikels wat jy oopgemaak het skoon. Die Bronne-oortjie se kaart \"Publikasies wat jy lees\" en die geskiedenis per publikasie sal leeg word. Verhale wat jy gelees het, kan weer in jou Voer verskyn. Niks anders word geraak nie, en geen bedienerdata word aangeraak nie, omdat Mera se bedieners hierdie data nooit gehad het nie.",
+    "viewingHistoryModalDescription": "Maak die plaaslike logboek van artikels wat jy oopgemaak het skoon. Die Bronne-oortjie se kaart \"Publikasies wat jy lees\" en die geskiedenis per publikasie sal leeg word. Verhale wat jy gelees het, kan weer in jou Nuusvoer verskyn. Niks anders word geraak nie, en geen bedienerdata word aangeraak nie, omdat Mera se bedieners hierdie data nooit gehad het nie.",
     "deletedTitle": "Data uitgevee",
     "deletedDescription": "Gekose data is suksesvol skoongemaak.",
     "errorTitle": "Fout",
@@ -1177,20 +1177,20 @@
     "failedToLoad": "Kon nie laai nie",
     "errorLoadingContent": "Fout met laai van inhoud",
     "networkError": "Kan nie aan die bediener koppel nie. Kontroleer jou verbinding en probeer weer.",
-    "feedError": "Kon nie jou voer laai nie. Probeer asseblief weer.",
+    "feedError": "Kon nie jou Nuusvoer laai nie. Probeer asseblief weer.",
     "accountRestricted": "Rekening beperk",
     "accountRestrictedDescription": "Jou rekening is beperk. Kontak asseblief ondersteuning.",
     "scoring": {
       "offline": {
         "title": "Jy is aflyn",
-        "message": "Ons kan nie die bediener bereik om nuus vir jou te kies nie. Kontroleer jou verbinding, want jou voer sal homself indaal sodra jy weer aanlyn is."
+        "message": "Ons kan nie die bediener bereik om nuus vir jou te kies nie. Kontroleer jou verbinding, want jou Nuusvoer sal homself indaal sodra jy weer aanlyn is."
       },
       "server": {
         "title": "Diens nie beskikbaar nie",
-        "message": "Ons kon nie die nuusdiens bereik nie. Dit duur gewoonlik kort. Ons sal aanhou probeer en jou voer sal homself opdateer."
+        "message": "Ons kon nie die nuusdiens bereik nie. Dit duur gewoonlik kort. Ons sal aanhou probeer en jou Nuusvoer sal homself opdateer."
       },
       "generic": {
-        "title": "Kon nie jou voer opdateer nie",
+        "title": "Kon nie jou Nuusvoer opdateer nie",
         "message": "Iets het verkeerd gegaan terwyl nuus vir jou gekies is. Ons sal aanhou probeer, en as dit voortduur, trek af om te verfris."
       }
     },
@@ -1724,7 +1724,7 @@
     "titleFollowInstead": "'n Storie om te volg",
     "effectFollowInstead": "Gevolgde stories is gratis, en geen KI lees hulle nie.",
     "keepFact": "Hou dit as 'n feit",
-    "followInsteadTopicMoves": "Nuwe artikels oor {{topic}} sal na Gevolgde stories gaan in plaas van jou Voer.",
+    "followInsteadTopicMoves": "Nuwe artikels oor {{topic}} sal na Gevolgde stories gaan in plaas van jou Nuusvoer.",
     "followInsteadFactGoes": "{{fact}} sal jou profiel verlaat, en jy kan dit nie ongedaan maak nie. Nuwe artikels oor {{topic}} sal na Gevolgde stories gaan.",
     "followInsteadDoneTitle": "Volg {{topic}}",
     "followInsteadDoneBody": "Nuwe artikels beland in Gevolgde stories.",
@@ -1737,10 +1737,10 @@
       "tooBroad": "{{fact}} is baie breed",
       "incoherentTopics_one": "{{count}} onderwerp onder {{fact}} pas nie daarby nie: {{topics}}",
       "incoherentTopics_other": "{{count}} onderwerpe onder {{fact}} pas nie daarby nie: {{topics}}",
-      "followInsteadFlood": "\"{{topic}}\" vul jou Voer. Wil jy dit as 'n storie volg?",
-      "followInsteadNoStake": "Daar is baie nuus oor {{topic}}, maar niks daarvan verander iets vir jou nie, so jou Voer slaan dit oor. Wil jy dit as 'n storie volg om alles te sien?",
-      "staleTopicNoFeed_one": "Niks oor {{topic}} het in {{count}} week in jou Voer verskyn nie. Dit het van jou profiel af gekom: {{fact}}. Verwyder dit?",
-      "staleTopicNoFeed_other": "Niks oor {{topic}} het in {{count}} weke in jou Voer verskyn nie. Dit het van jou profiel af gekom: {{fact}}. Verwyder dit?"
+      "followInsteadFlood": "\"{{topic}}\" vul jou Nuusvoer. Wil jy dit as 'n storie volg?",
+      "followInsteadNoStake": "Daar is baie nuus oor {{topic}}, maar niks daarvan verander iets vir jou nie, so jou Nuusvoer slaan dit oor. Wil jy dit as 'n storie volg om alles te sien?",
+      "staleTopicNoFeed_one": "Niks oor {{topic}} het in {{count}} week in jou Nuusvoer verskyn nie. Dit het van jou profiel af gekom: {{fact}}. Verwyder dit?",
+      "staleTopicNoFeed_other": "Niks oor {{topic}} het in {{count}} weke in jou Nuusvoer verskyn nie. Dit het van jou profiel af gekom: {{fact}}. Verwyder dit?"
     }
   },
   "locations": {
@@ -1792,7 +1792,7 @@
       "deleteTopicA11y": "Verwyder {{topic}}",
       "deleteTopicTitle": "Verwyder onderwerp?",
       "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van.",
-      "feedLevel": "Voerlvlak",
+      "feedLevel": "Nuusvoervlak",
       "topicsAuto": "Mera bestuur onderwerpe",
       "feedLevelAll": "Alle prioriteitvoorstelle",
       "feedLevelMedium": "Medium en hoë prioriteitvoorstelle",
@@ -1870,7 +1870,7 @@
     "appearanceLight": "Lig",
     "appearanceTitle": "Voorkoms",
     "blurHint": "Verselt artikelbeelde regdeur die app.",
-    "minimapTitle": "Voer-minikaart",
+    "minimapTitle": "Nuusvoer-minikaart",
     "openOn": "Maak oop op",
     "meraButtonTitle": "Mera-knoppie",
     "meraButtonHint": "Kies die kleur van die swewende Mera-knoppie. Dit bly dieselfde in lig- en donkermodus."
@@ -1928,7 +1928,7 @@
     "sortDone": "Dit is almal.",
     "chapters": {
       "facts": {
-        "title": "Jou feite vorm jou voer",
+        "title": "Jou feite vorm jou Nuusvoer",
         "subtitle": "Jou profiel is vir wat jou raak. Volg die res net.",
         "slides": {
           "a-fact-is": {
@@ -2014,7 +2014,7 @@
         "slides": {
           "two-lists": {
             "headline": "Een Feed",
-            "body": "Die Voer wys die verhale wat Mera vir jou gekies het, die mees relevante bo-aan. Elke feit het sy eie bladsy onder Oor jou. Die Verhale-oortjie hou die verhale wat jy volg.",
+            "body": "Die Nuusvoer wys die verhale wat Mera vir jou gekies het, die mees relevante bo-aan. Elke feit het sy eie bladsy onder Oor jou. Die Verhale-oortjie hou die verhale wat jy volg.",
             "ask": "Waar vind ek die verhale vir een feit?"
           },
           "nothing-removed": {
@@ -2458,7 +2458,7 @@
           },
           "the-change-log": {
             "headline": "Waar die veranderingslog is",
-            "body": "Maak Vir jou oop, dan Instellings, dan Veranderinge aan jou profiel. Die nuutste verandering is eerste. Tik Ontdoen om een om te keer. Kyk hier as jou Voer verkeerd begin voel.",
+            "body": "Maak Vir jou oop, dan Instellings, dan Veranderinge aan jou profiel. Die nuutste verandering is eerste. Tik Ontdoen om een om te keer. Kyk hier as jou Nuusvoer verkeerd begin voel.",
             "ask": "Hoe sien ek wat my profiel verander?"
           }
         }
@@ -2827,7 +2827,7 @@
     "notPreferred": "Nie voorkeur nie",
     "preferA11y": "Verkies {{publisher}}",
     "notPreferA11y": "Merk {{publisher}} as nie verkies nie",
-    "notPreferHint": "Versteek die artikels in jou voer",
+    "notPreferHint": "Versteek die artikels in jou Nuusvoer",
     "includedWith": "Ingesluit by {{country}}",
     "includedWithA11y": "Verkies, ingesluit by {{country}}",
     "includedWithHelp": "Ingesluit by {{country}}. Om dit te verander, verwyder {{country}} onder Publikasies.",
@@ -3162,7 +3162,7 @@
     "tooltipStories": "Tik my om 'n verhaal te volg"
   },
   "meraIntro": {
-    "feed": "Jy is op jou Voer. Vertel my wat jou raak, noem iets om te volg, of vra my enigiets oor die nuus.",
+    "feed": "Jy is op jou Nuusvoer. Vertel my wat jou raak, noem iets om te volg, of vra my enigiets oor die nuus.",
     "interest": "Hierdie bladsy wys een van jou feite. Jy kan dit hier verander of verwyder.",
     "world": "Vra my oor 'n opskrif, of vertel my van 'n land waaroor jy nuus wil hê.",
     "checks": "Vertel my van 'n bewering wat jy gesien het, en ek sal dit op die web nagaan.",
@@ -3172,10 +3172,10 @@
     "sources": "Vra my oor 'n publikasie, of vertel my wat jy wil volg.",
     "settings": "Vra my wat ek kan doen, of hoe Mera jou data hanteer.",
     "onDevice": {
-      "feed": "Jy is op jou Voer. Vertel my wat jy graag wil volg, en ek sal instel wat hier verskyn.",
-      "library": "Vertel my wat jy graag lees, en ek hou dit in gedagte vir jou Voer.",
-      "world": "Vertel my watter plekke vir jou saak maak, en ek hou dit in gedagte vir jou Voer.",
-      "sources": "Vertel my wat jy volg, en ek hou dit in gedagte vir jou Voer."
+      "feed": "Jy is op jou Nuusvoer. Vertel my wat jy graag wil volg, en ek sal instel wat hier verskyn.",
+      "library": "Vertel my wat jy graag lees, en ek hou dit in gedagte vir jou Nuusvoer.",
+      "world": "Vertel my watter plekke vir jou saak maak, en ek hou dit in gedagte vir jou Nuusvoer.",
+      "sources": "Vertel my wat jy volg, en ek hou dit in gedagte vir jou Nuusvoer."
     }
   },
   "meraDraft": {
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Nuus wat vir jou gekies is uit die feite wat Mera van jou ken. Elke kaartjie sê watter feit dit gebring het en hoekom dit hier is.",
-      "p2": "Elke verhaal is in een Voer. Verhale hou die wat jy volg."
+      "p2": "Elke verhaal is in een Nuusvoer. Verhale hou die wat jy volg."
     },
     "stories": {
       "p1": "Verhale wat jy gekies het om te volg. Elkeen versamel nuwe artikels soos dit ontwikkel, en wys wat nuut is sedert jy laas gekyk het.",

@@ -712,7 +712,7 @@
         "continue": "Jätka"
       },
       "country": {
-        "sentence": "Elan riigis {blank}",
+        "sentence": "Minu elukoht: {blank}",
         "field": "Riik",
         "noMatch": "Riiki ei leitud",
         "saveFailed": "Riigi salvestamine ei õnnestunud. Proovi uuesti."
@@ -768,10 +768,10 @@
         "thinking": "Mera otsib teemasid"
       },
       "alsoRead": {
-        "sentence": "Loen ka uudiseid riigist {blank}"
+        "sentence": "Teine koht, mille uudiseid loen: {blank}"
       },
       "explorePage": {
-        "line": "Sinu Avasta on siin"
+        "line": "Leiad siit lehe „Avasta“."
       },
       "storiesPage": {
         "line": "Sinu jälgitud lood on siin"

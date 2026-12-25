@@ -772,7 +772,7 @@
         "continue": "Naprej"
       },
       "country": {
-        "sentence": "Živim v {blank}",
+        "sentence": "Kje živim: {blank}",
         "field": "Država",
         "noMatch": "Države ni mogoče najti",
         "saveFailed": "Vaše države ni bilo mogoče shraniti. Poskusite znova."
@@ -828,10 +828,10 @@
         "thinking": "Mera išče teme"
       },
       "alsoRead": {
-        "sentence": "Berem tudi novice iz {blank}"
+        "sentence": "Še en kraj, katerega novice berem: {blank}"
       },
       "explorePage": {
-        "line": "Tukaj najdete svoj zavihek Raziskuj"
+        "line": "Tukaj najdete stran „Raziskuj“."
       },
       "storiesPage": {
         "line": "Zgodbe, ki jih spremljate, so tukaj"
