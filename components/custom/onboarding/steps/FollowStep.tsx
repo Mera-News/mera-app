@@ -15,7 +15,7 @@
 // The app's Follow a story sheet hosts this page too (`host="sheet"`): no page slot, never a later visit,
 // and once the pick is saved the blank gives way to "Following <story>" with the story's news (SheetFollowed);
 // the sheet's Cancel unfollows it and goes back to the rows the pick came from, with the words as they were.
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -26,26 +26,20 @@ import { toastManager } from '@/lib/toast-manager';
 
 import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
-import { countryEnglish } from '../flow/country-name';
-import { lookupFollowCache, storeFollowCache } from '../flow/follow-cache';
 import {
-  completeFollow,
   followOnboardingStory,
   followedStoryId,
   unfollowOnboardingStory,
-  useOnboardingSuggest,
   usePickSlots,
   useStoredFollows,
   writeSlot,
-  type FollowSuggestion,
 } from '../flow/deps';
 import type { StepProps } from '../flow/step-props';
-import { useKeyboardHeight } from '../flow/use-keyboard-up';
+import { useFollowRows, type FollowChoice as Choice } from '../flow/use-follow-rows';
 import BlankSentence from '../parts/BlankSentence';
-import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
+import PickList from '../parts/PickList';
 
 type Stage = 'pick' | 'picked';
-type Choice = { label: string; search: string };
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 
@@ -59,8 +53,6 @@ type FollowStepProps = Pick<StepProps, 'counts' | 'onDone'> & Partial<StepProps>
 export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true, hotTopics, host = 'onboarding', autoFocus }: FollowStepProps) {
   const inSheet = host === 'sheet';
   const { t } = useTranslation();
-  const code = counts.country ?? '';
-  const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
   const stored = useStoredFollows();
   const slot = nth === 2 ? 'follow2' : 'follow1';
   const held = usePickSlots()[slot];
@@ -79,33 +71,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const [outcome, setOutcome] = useState<'followed' | 'already' | null>(null);
 
   const value = typed ?? answer?.label ?? '';
-  const text = value.trim();
   const keepSaved = later && typed === null;
-  const matching = stage === 'pick' && text.length >= MATCH_MIN_CHARS;
-
-  // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
-  // cancels the one in flight, so only the latest answer shows.
-  const [now, setNow] = useState<string | null>(null);
-  const pickedKey = stored.map((p) => p.search ?? p.label).join('\n');
-  const completeInput = useMemo(
-    () => (country && matching ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
-    [country, matching, text, pickedKey],
-  );
-  // Continuing a cached query ("bad" -> "bad bunny") reuses its still-matching rows and
-  // asks nothing; only a new direction reaches the model.
-  const cacheHit = useMemo(() => (matching ? lookupFollowCache(text) : null), [matching, text]);
-  const runWithCache = useCallback(
-    async (input: Parameters<typeof completeFollow>[0], opts: Parameters<typeof completeFollow>[1]) => {
-      const result = await completeFollow(input, opts);
-      if (result) storeFollowCache(input.typed, result.filter((r) => !r.own));
-      return result;
-    },
-    [],
-  );
-  const completions = useOnboardingSuggest(runWithCache, cacheHit ? null : completeInput, {
-    minChars: MATCH_MIN_CHARS,
-    debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
-  });
 
   const persist = async (choice: Choice) => {
     if (saving) return;
@@ -176,49 +142,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
       : null,
   );
 
-  // Once Mera has answered (or failed): the reader's own words first, then Mera's rows shortest first; a Mera
-  // row with the same words takes the own row's place on top. Nothing tappable before the answer is in.
-  const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
-  const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
-    .slice()
-    .sort((a, b) => Number(same(b)) - Number(same(a)) || a.label.length - b.label.length);
-  const loading = cacheHit ? false : completions.loading;
-  const ownTaken = meraRows.some(same);
-  const rows: PickRowItem[] = [
-    ...(ownTaken || loading
-      ? []
-      : [{ key: 'own', label: text, onPress: () => pick({ label: text, search: text }), testID: 'onboarding-follow-pick-own' }]),
-    ...meraRows.map((r, i) => ({
-      key: `mera-${i}`,
-      label: r.label,
-      fromMera: true,
-      onPress: () => pick({ label: r.label, search: r.search }),
-      testID: `onboarding-follow-pick-${i}`,
-    })),
-  ];
-
-  // The keyboard itself, not focus: Android's system Back closes it and leaves the field focused.
-  const keyboardUp = useKeyboardHeight() > 0;
-  // One match is only the reader's own words: the keyboard's tick follows it, once Mera has answered.
-  const single = matching && !loading && rows.length === 1;
-  useEffect(() => {
-    if (now === null || now !== text || loading) return;
-    setNow(null);
-    if (single) rows[0].onPress();
-  });
-
-  // The empty blank: today's hottest stories, minus what the reader already follows. The search too: a
-  // story's name in the reader's language is not the same words twice.
-  const followed = new Set(stored.flatMap((s) => [norm(s.label), norm(s.search ?? '')]));
-  const hotRows: PickRowItem[] = (hotTopics?.rows ?? [])
-    .filter((r) => !followed.has(norm(r.label)) && !followed.has(norm(r.search)))
-    .map((r, i) => ({
-      key: `hot-${i}`,
-      label: r.label,
-      fromMera: !!hotTopics?.fromMera,
-      onPress: () => pick({ label: r.label, search: r.search }),
-      testID: `onboarding-follow-hot-${i}`,
-    }));
+  const rows = useFollowRows({ country: counts.country, value, open: stage === 'pick', stored, hotTopics, onPick: pick });
 
   if (inSheet && stage === 'picked' && chosen && !saving && outcome === 'already') {
     return <SheetAlreadyFollowing search={chosen.search} testID="sheet-follow-already" />;
@@ -235,27 +159,24 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
         value={value}
         onChangeText={(next) => {
           setTyped(next);
-          setNow(null);
+          rows.edited();
           if (chosen && next !== chosen.label) setChosen(null);
           if (stage !== 'pick') setStage('pick');
         }}
         fieldLabel={t('onboarding.v2.follow.field')}
         returnKeyType="done"
         autoFocus={autoFocus}
-        onSubmitEditing={() => {
-          setNow(text);
-          Keyboard.dismiss();
-        }}
+        onSubmitEditing={rows.submit}
         testID="onboarding-follow-field"
       />
-      {stage === 'pick' && !text ? (
-        <PickList rows={hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" />
+      {stage === 'pick' && !value.trim() ? (
+        <PickList rows={rows.hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" />
       ) : null}
-      {matching && !(single && keyboardUp) ? (
+      {rows.showMatches ? (
         <PickList
-          line={rows.length > 1 ? t('onboarding.v2.follow.pickOne') : undefined}
-          rows={rows}
-          loading={loading}
+          line={rows.rows.length > 1 ? t('onboarding.v2.follow.pickOne') : undefined}
+          rows={rows.rows}
+          loading={rows.loading}
           testID="onboarding-follow-pick"
         />
       ) : null}
