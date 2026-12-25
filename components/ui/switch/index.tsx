@@ -1,19 +1,29 @@
 'use client';
-import React from 'react';
-import { Switch as RNSwitch } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Platform, Switch as RNSwitch } from 'react-native';
+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
 import { createSwitch } from '@gluestack-ui/core/switch/creator';
 import { tva, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
-// One look for every switch, in both themes: a white thumb on a track that holds 3:1 against it and the
-// page. The thumb must stay white: iOS ignores a thumb colour until the first toggle, so any other one
-// gives a switch two looks. (`positive` is too pale under white in the dark theme.)
-const THUMB = '#FFFFFF';
-const TRACK_ON = '#2E8B57';
-const TRACK_OFF = '#707074';
-// iOS lays its own 30% grey over the OFF background; this is what comes out as TRACK_OFF in light.
-const IOS_OFF_LIGHT = '#868689';
+// iOS lays its own 30% grey over the OFF background; under it these come out nearest to `line`, the OFF track.
+const IOS_OFF = { dark: '#000000', light: '#FFFFFF' };
+
+/** iOS drops a thumb colour set before the switch is first drawn (a new UISwitch, not a recycled one), so
+ *  there it is sent once more after that. Two frames of the main thread, not JS's: a second commit made
+ *  while the first still waits to mount would merge with it. Unseen until then, so no white thumb shows. */
+function useThumbTakesColour(): boolean {
+  const [drawn, setDrawn] = useState(Platform.OS !== 'ios');
+  useEffect(() => {
+    if (drawn) return;
+    scheduleOnUI(() => {
+      'worklet';
+      requestAnimationFrame(() => requestAnimationFrame(() => scheduleOnRN(setDrawn, true)));
+    });
+  }, [drawn]);
+  return drawn;
+}
 
 const UISwitch = createSwitch({
   Root: withStyleContext(RNSwitch),
@@ -36,16 +46,19 @@ type ISwitchProps = React.ComponentProps<typeof UISwitch> &
 const Switch = React.forwardRef<
   React.ComponentRef<typeof UISwitch>,
   ISwitchProps
->(function Switch({ className, size = 'md', ...props }, ref) {
+>(function Switch({ className, size = 'md', style, ...props }, ref) {
   const c = useColors();
-  const light = useThemeMode() === 'light';
+  const mode = useThemeMode();
+  const drawn = useThumbTakesColour();
   return (
     <UISwitch
       ref={ref}
-      trackColor={{ false: TRACK_OFF, true: TRACK_ON }}
-      thumbColor={THUMB}
-      ios_backgroundColor={light ? IOS_OFF_LIGHT : c.line}
+      // Flat tokens: line track off, ink track on, the page colour as the thumb on it. A caller's own colours win.
+      trackColor={{ false: c.line, true: c.accent }}
+      thumbColor={!drawn ? undefined : props.value ? c.onAccent : c.ink3}
+      ios_backgroundColor={IOS_OFF[mode]}
       {...props}
+      style={drawn ? style : [style, { opacity: 0 }]}
       className={switchStyle({ size, class: className })}
     />
   );
