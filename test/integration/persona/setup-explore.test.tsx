@@ -1,0 +1,153 @@
+// Setup's Explore area: the chips with × and the open tab's list. Real: PageStrip, both lists, their
+// hooks, ArticleService, Apollo, the cards; the server is the mock backend. The tabs are hand made.
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import { router } from 'expo-router';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+
+import type { ExplorePage } from '@/components/custom/explore/use-explore-pages';
+import type { PageId } from '@/components/custom/nav/page-registry';
+import type { SetupTabs } from '@/components/custom/onboarding/flow/setup-tabs';
+import SetupExplore from '@/components/custom/onboarding/parts/SetupExplore';
+import { __resetExploreWindowSupport, __resetWorldTopicsSupport } from '@/lib/article-service';
+import { flushTranslationCacheWrites } from '@/lib/database/services/translation-cache-service';
+import { deriveExploreScopes } from '@/lib/explore/scopes';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { useNetworkStore } from '@/lib/stores/network-store';
+import { getTranslationQueueStats } from '@/lib/translation-queue';
+import { toastManager } from '@/lib/toast-manager';
+import { graphql, initI18nEn, mockGql, server } from '@/test/helpers';
+
+jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
+// The title's menu chip holds a Modal, whose native spec jest cannot load.
+jest.mock('react-native/Libraries/Modal/Modal', () => ({ __esModule: true, default: () => null }));
+
+const [worldScope, nlScope] = deriveExploreScopes([], 'NL');
+const WORLD: ExplorePage = { kind: 'world', id: 'world', world: { id: 'world', scope: worldScope } as never };
+const NL: ExplorePage = { kind: 'country', id: 'country:NL' as PageId, world: { id: 'country:NL', scope: nlScope } as never };
+const PUB: ExplorePage = {
+  kind: 'publication',
+  id: 'pub:d00000000000000000000001' as PageId,
+  pub: { publisherId: 'd00000000000000000000001', rawName: 'NL Times', countryCode: 'NLD', sourceNames: ['NL Times'] },
+};
+const open = jest.fn();
+const remove = jest.fn(async () => {});
+const tabsOn = (activeId: PageId): SetupTabs => ({
+  pages: [NL, PUB, WORLD],
+  activeId,
+  countries: ['NLD'],
+  loaded: true,
+  open,
+  remove,
+  addCountry: async () => true,
+  addPublication: async () => true,
+});
+
+/** Every operation the screen sent, by name, with its variables. */
+let asked: { name: string; variables: Record<string, unknown> }[] = [];
+const lists = () => asked.filter((a) => /Headlines|Publisher|Publication(?!Display)|ArticlesForCountry/.test(a.name) && !/DisplayNames/.test(a.name));
+
+beforeAll(initI18nEn);
+beforeEach(() => {
+  asked = [];
+  server.use(
+    graphql.operation(({ operationName, variables }) => {
+      asked.push({ name: operationName, variables });
+      return undefined;
+    }),
+  );
+  __resetExploreWindowSupport();
+  __resetWorldTopicsSupport();
+  useAppLanguageStore.setState({ appLanguage: 'en' });
+  useNetworkStore.setState({ isConnected: true });
+});
+afterEach(async () => {
+  cleanup();
+  await waitFor(() => {
+    const q = getTranslationQueueStats();
+    expect(q.pending + q.inFlight).toBe(0);
+  });
+  await act(async () => {});
+  await flushTranslationCacheWrites();
+  jest.restoreAllMocks();
+});
+
+const ui = (activeId: PageId, onSettled = jest.fn(), page = false) => (
+  <SetupExplore tabs={tabsOn(activeId)} page={page} bottomClearance={0} onSettled={onSettled} />
+);
+
+it.each([
+  ['World', 'world', 'explore-list'],
+  ['a country', 'country:NL', 'explore-list'],
+  ['a publication', 'pub:d00000000000000000000001', 'explore-pub-list-d00000000000000000000001'],
+])('%s: one request, for the open tab only, then ready', async (_n, id, testID) => {
+  const onSettled = jest.fn();
+  await render(ui(id as PageId, onSettled));
+  await waitFor(() => expect(onSettled).toHaveBeenCalledWith(id, 'ready'));
+  expect(onSettled).toHaveBeenCalledTimes(1);
+  expect(lists()).toHaveLength(1);
+  expect(StyleSheet.flatten(screen.getByTestId(testID).props.contentContainerStyle)).toMatchObject({ paddingHorizontal: 20 });
+  if (id.startsWith('pub:')) expect(screen.getByTestId(testID).props.refreshControl).toBeUndefined();
+});
+
+it.each(['world', 'pub:d00000000000000000000001'])('%s: a card tap shows the toast and opens nothing; no menu', async (id) => {
+  const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
+  const push = jest.spyOn(router, 'push');
+  await render(ui(id as PageId));
+  const cards = await screen.findAllByTestId(/^card-/);
+  await fireEvent.press(cards[0]);
+  await fireEvent(cards[0], 'longPress');
+  expect(info).toHaveBeenCalledWith("You can read this & more once you've completed onboarding.");
+  expect(push).not.toHaveBeenCalled();
+  expect(screen.queryByTestId('compact-card-more')).toBeNull();
+});
+
+it('× removes, World has none, and the chip itself opens', async () => {
+  await render(ui('world'));
+  await fireEvent.press(screen.getByLabelText('Remove Netherlands'));
+  expect(remove).toHaveBeenCalledWith('country:NL');
+  expect(screen.getByLabelText('Remove NL Times')).toBeTruthy();
+  expect(screen.queryByTestId('page-pill-world-remove')).toBeNull();
+  await fireEvent.press(screen.getByTestId('page-pill-pub:d00000000000000000000001'));
+  expect(open).toHaveBeenCalledWith('pub:d00000000000000000000001');
+});
+
+it('turning into the page asks nothing again, drops × and shows the title', async () => {
+  const onSettled = jest.fn();
+  const view = await render(ui('country:NL', onSettled));
+  await waitFor(() => expect(onSettled).toHaveBeenCalled());
+  expect(screen.queryByText('Headlines')).toBeNull();
+  const list = screen.getByTestId('explore-list');
+  await view.rerender(ui('country:NL', onSettled, true));
+  expect(screen.getByTestId('explore-list')).toBe(list);
+  expect(StyleSheet.flatten(list.props.contentContainerStyle)).toMatchObject({ paddingHorizontal: 14 });
+  expect(screen.queryByTestId('page-pill-country:NL-remove')).toBeNull();
+  expect(screen.getByRole('header', { name: 'Headlines' })).toBeTruthy();
+  expect(lists()).toHaveLength(1);
+  expect(onSettled).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ['empty', 'empty'],
+  ['error', 'error'],
+  ['offline', 'offline'],
+])('a publication list settles %s', async (kind, status) => {
+  if (kind === 'offline') useNetworkStore.setState({ isConnected: false });
+  if (kind === 'empty') {
+    server.use(
+      mockGql(/Publisher|Publication(?!Display)/, () => ({
+        articlesForPublisher: { __typename: 'ArticlesPage', articles: [], pageInfo: { __typename: 'PageInfo', hasNextPage: false, endCursor: null } },
+      })),
+    );
+  }
+  if (kind === 'error') server.use(mockGql(/Publisher|Publication(?!Display)/, () => { throw new Error('down'); }));
+  const onSettled = jest.fn();
+  await render(ui('pub:d00000000000000000000001', onSettled));
+  await waitFor(() => expect(onSettled).toHaveBeenCalledWith('pub:d00000000000000000000001', status));
+});
+
+it('Arabic: the chips row mirrors itself', async () => {
+  useAppLanguageStore.setState({ appLanguage: 'ar' });
+  await render(ui('world'));
+  expect(StyleSheet.flatten(screen.getByTestId('setup-explore-strip').props.style)).toMatchObject({ direction: 'rtl' });
+});

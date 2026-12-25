@@ -14,6 +14,7 @@
 //    in one scrolling row that fades by distance from either screen edge, per
 //    chip on the UI thread (no JS per scroll frame). A + chip ends the row
 //    (the setup sheet). A long press shows × on every removable chip.
+//    `inlineRemove` (setup) puts that × inside each removable chip, always.
 //  - No ? in the header (owner): it crowded the row's controls.
 //  - New content is a 7pt dot, never a count.
 //  - Tabs draw 34pt tall in a 44pt frame (padding given back by the row's
@@ -27,14 +28,18 @@ import { HEADER_TRACK_HEIGHT, SegmentedControl } from '@/components/ui/segmented
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, StyleSheet, View, type AccessibilityActionEvent } from 'react-native';
+import { Platform, StyleSheet, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
 import Animated, {
+  LinearTransition,
   useAnimatedRef,
   useAnimatedScrollHandler,
   useAnimatedStyle,
   useSharedValue,
   type SharedValue,
 } from 'react-native-reanimated';
+
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
+import { useMotionAllowed } from '@/lib/motion-gate';
 
 import { CHIP_ROW_INSET, chipOpacity, revealOffset } from './chip-row';
 import { headerSideSlots, SIDE_SLOT } from './header-slots';
@@ -65,6 +70,9 @@ const CHIP_EDGE_PX = 1;
 /** The + chip's touch grows to 44pt across (it is 34pt). */
 const ADD_HIT_SLOP = { left: 5, right: 5 };
 const LONG_PRESS_MS = 400;
+/** The inline ×'s touch width: the chip's end pad, the glyph and the gap before it. */
+const INLINE_X_WIDTH = 36;
+const INLINE_X_SIZE = 14;
 /** The tab header's side padding (TabPages). World's row cancels it, so its
  *  scroller spans the screen and a pill fades out before the screen edge. */
 export const HEADER_SIDE_PAD = 6;
@@ -113,6 +121,10 @@ interface PageStripProps {
   readonly onRemovePill?: (id: PageId) => void;
   /** Explore: the + chip after the last chip (opens the setup sheet). */
   readonly onAdd?: () => void;
+  /** Setup: every removable chip carries × after its name, always. */
+  readonly inlineRemove?: boolean;
+  /** Search and + are drawn only: not pressable, not read. */
+  readonly picture?: boolean;
 }
 
 const NO_DOT: PageDot = { visible: false };
@@ -132,6 +144,8 @@ interface PillProps {
   /** Set on a removable chip: × while `removing`, and a VoiceOver action always. */
   readonly onRemove?: (id: PageId) => void;
   readonly removing?: boolean;
+  /** × inside the chip; the chip also fades in and out and closes up. */
+  readonly inline?: boolean;
 }
 
 type RowFade = { scrollX: SharedValue<number>; viewport: SharedValue<number> };
@@ -195,8 +209,11 @@ const Pill: React.FC<PillProps> = ({
   chip = false,
   onRemove,
   removing = false,
+  inline = false,
 }) => {
   const { t } = useTranslation();
+  const motion = useMotionAllowed();
+  const inlineX = inline && !!onRemove;
   const useDot = pill.useDot ?? noDot;
   const dot = useDot();
   const label = dot.visible
@@ -212,7 +229,7 @@ const Pill: React.FC<PillProps> = ({
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
   const visual = (
-    <View style={chipLook} testID={`page-pill-${pill.id}-chip`}>
+    <View style={[chipLook, inlineX && styles.chipWithX]} testID={`page-pill-${pill.id}-chip`}>
       <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
         {chip && pill.icon ? <MaterialIcons name={pill.icon} size={13} color={ink} /> : null}
@@ -247,6 +264,7 @@ const Pill: React.FC<PillProps> = ({
         {dot.visible ? (
           <View testID={`page-pill-${pill.id}-dot`} style={[styles.dot, { backgroundColor: colors.accentMark }]} />
         ) : null}
+        {inlineX ? <MaterialIcons name="close" size={INLINE_X_SIZE} color={ink} /> : null}
       </View>
     </View>
   );
@@ -258,15 +276,17 @@ const Pill: React.FC<PillProps> = ({
   };
   const showX = removing && !!onRemove;
 
-  return (
+  const onFrame = (e: LayoutChangeEvent) => {
+    const l = e.nativeEvent.layout;
+    x.value = l.x;
+    w.value = l.width;
+    onLayout(pill.id, l.x, l.width);
+  };
+
+  const frame = (
     <Animated.View
       style={[{ paddingVertical: PILL_FRAME_PAD }, fade ? fadeStyle : null]}
-      onLayout={(e) => {
-        const l = e.nativeEvent.layout;
-        x.value = l.x;
-        w.value = l.width;
-        onLayout(pill.id, l.x, l.width);
-      }}
+      onLayout={inline ? undefined : onFrame}
       testID={`page-pill-${pill.id}-frame`}
     >
       <View pointerEvents="none" {...GLYPH_HIDDEN}>
@@ -282,8 +302,18 @@ const Pill: React.FC<PillProps> = ({
         accessibilityActions={actions}
         onAccessibilityAction={actions ? onAction : undefined}
         testID={`page-pill-${pill.id}`}
-        style={StyleSheet.absoluteFill}
+        // The inline × has the chip's end to itself.
+        style={inlineX ? [StyleSheet.absoluteFill, { end: INLINE_X_WIDTH }] : StyleSheet.absoluteFill}
       />
+      {inlineX ? (
+        <Pressable
+          onPress={() => onRemove?.(pill.id)}
+          accessibilityRole="button"
+          accessibilityLabel={removeLabel}
+          style={styles.inlineX}
+          testID={`page-pill-${pill.id}-remove`}
+        />
+      ) : null}
       {showX ? (
         <Pressable
           onPress={() => onRemove?.(pill.id)}
@@ -296,6 +326,19 @@ const Pill: React.FC<PillProps> = ({
           <MaterialIcons name="close" size={12} color={colors.base} />
         </Pressable>
       ) : null}
+    </Animated.View>
+  );
+
+  if (!inline) return frame;
+  // A wrapper of its own: the frame's animated style already drives opacity.
+  return (
+    <Animated.View
+      entering={appearIn()}
+      exiting={appearOut()}
+      layout={motion ? LinearTransition.duration(150) : undefined}
+      onLayout={onFrame}
+    >
+      {frame}
     </Animated.View>
   );
 };
@@ -323,6 +366,8 @@ const PageStrip: React.FC<PageStripProps> = ({
   onAdd,
   progress,
   fullWidth = false,
+  inlineRemove = false,
+  picture = false,
 }) => {
   const { t } = useTranslation();
   const colors = useColors();
@@ -331,10 +376,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   const [trackSpace, setTrackSpace] = useState<number | null>(null);
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const layouts = useRef<Partial<Record<string, { x: number; width: number }>>>({});
-  const onPillLayout = useCallback((id: PageId, x: number, width: number) => {
-    layouts.current[id] = { x, width };
-  }, []);
-
+  const activeRef = useRef(activeId);
   // The edge fade reads these on the UI thread.
   const scrollX = useSharedValue(0);
   const viewport = useSharedValue(0);
@@ -351,12 +393,28 @@ const PageStrip: React.FC<PageStripProps> = ({
   // A selection scrolls just enough to show its chip, and never past the
   // content (revealOffset): no chip is stranded behind a blank band.
   const contentWidth = useRef(0);
+  const reveal = useCallback(
+    (id: PageId) => {
+      const l = layouts.current[id];
+      if (!l) return;
+      const to = revealOffset(l.x, l.width, scrollX.value, viewport.value, contentWidth.current);
+      if (to !== null) scrollRef.current?.scrollTo({ x: to, animated: true });
+    },
+    [scrollRef, scrollX, viewport],
+  );
   useEffect(() => {
-    const l = layouts.current[activeId];
-    if (!l) return;
-    const to = revealOffset(l.x, l.width, scrollX.value, viewport.value, contentWidth.current);
-    if (to !== null) scrollRef.current?.scrollTo({ x: to, animated: true });
-  }, [activeId, scrollRef, scrollX, viewport]);
+    activeRef.current = activeId;
+    reveal(activeId);
+  }, [activeId, reveal]);
+  const onPillLayout = useCallback(
+    (id: PageId, x: number, width: number) => {
+      layouts.current[id] = { x, width };
+      // Setup adds the open chip itself, so it has no layout when it opens. A frame later the row has
+      // its new content width.
+      if (inlineRemove && id === activeRef.current) requestAnimationFrame(() => reveal(id));
+    },
+    [inlineRemove, reveal],
+  );
 
   const pills = pages.map((p, i) => (
     <Pill
@@ -372,6 +430,7 @@ const PageStrip: React.FC<PageStripProps> = ({
       chip={!segmented}
       onRemove={onRemovePill && removable?.(p.id) ? onRemovePill : undefined}
       removing={removing}
+      inline={inlineRemove}
     />
   ));
 
@@ -392,8 +451,10 @@ const PageStrip: React.FC<PageStripProps> = ({
   }
 
   if (!segmented) {
+    const drawn = picture ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : null;
     return (
       <View pointerEvents="box-none" testID="page-strip">
+        {title || onSearch ? (
         <View style={styles.row} pointerEvents="box-none">
           {typeof title === 'string' && title ? (
             <Text
@@ -410,8 +471,11 @@ const PageStrip: React.FC<PageStripProps> = ({
             <View style={styles.titleSlot}>{title}</View>
           ) : null}
           <View style={styles.spacer} />
-          {onSearch ? <SearchButton onPress={onSearch} /> : null}
+          {onSearch ? (
+            drawn ? <View {...drawn}><SearchButton onPress={onSearch} /></View> : <SearchButton onPress={onSearch} />
+          ) : null}
         </View>
+        ) : null}
         <View style={[styles.pillRow, styles.fullBleed]} pointerEvents="box-none">
           <Animated.ScrollView
             ref={scrollRef}
@@ -431,7 +495,9 @@ const PageStrip: React.FC<PageStripProps> = ({
                 layout x is its place in the scrolled content. */}
             <View style={[styles.pills, styles.chipGap, styles.rowPad]} accessibilityRole={ROLES.row} testID="page-strip-pills">
               {pills}
-              {onAdd ? <AddChip onPress={onAdd} fade={fade} /> : null}
+              {onAdd ? (
+                drawn ? <View {...drawn}><AddChip onPress={onAdd} fade={fade} /></View> : <AddChip onPress={onAdd} fade={fade} />
+              ) : null}
             </View>
           </Animated.ScrollView>
         </View>
@@ -523,6 +589,9 @@ const styles = StyleSheet.create({
   },
   chipGap: { gap: 8 },
   chipLabel: { fontSize: 15, lineHeight: 21 },
+  chipWithX: { paddingEnd: INLINE_X_WIDTH - INLINE_X_SIZE - 6 },
+  // The frame's whole height (46pt), over the chip's end; the name stays clear.
+  inlineX: { position: 'absolute', top: 0, bottom: 0, end: 0, width: INLINE_X_WIDTH },
   pillInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   // Line heights >= 1.35x the size: Devanagari and Thai marks need the headroom.
   label: { fontSize: 17, lineHeight: 23 },

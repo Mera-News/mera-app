@@ -7,12 +7,14 @@
 // usePageScrollTarget, and it paginates only while active. No link to the full publication page: each row's
 // publication name opens it.
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, View, type ListRenderItem } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler, useSharedValue } from 'react-native-reanimated';
 
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
+import type { ScopeListStatus } from '@/components/custom/explore/ScopeArticleList';
+import { HUNG_LOAD_MS } from '@/components/custom/explore/useScopeArticleList';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET, PAGE_TITLE_GAP } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { Box } from '@/components/ui/box';
@@ -45,6 +47,14 @@ interface ListProps {
     readonly onActive?: () => void;
     /** Told once when the server answered without applying the asked order (an older server). */
     readonly onOrderIgnored?: () => void;
+    /** The list's side margins. Default: the tab pages' inset. */
+    readonly sideInset?: number;
+    /** Preview mode (setup): every card renders with `preview` and a tap calls this instead of
+     *  opening the article; no pull to refresh. */
+    readonly onPreviewPress?: () => void;
+    /** Called once per mount when the first load settles: rows, none, failed (or hung past
+     *  HUNG_LOAD_MS), or no device link. */
+    readonly onSettled?: (status: ScopeListStatus) => void;
 }
 
 interface Props extends ListProps {
@@ -85,6 +95,9 @@ function ArticleList({
     leading,
     onActive,
     onOrderIgnored,
+    sideInset = PAGE_SIDE_INSET,
+    onPreviewPress,
+    onSettled,
 }: ListProps & { readonly result: PublicationArticlesResult; readonly testID: string }) {
     const { t } = useTranslation();
     const colors = useColors();
@@ -96,6 +109,20 @@ function ArticleList({
     useEffect(() => {
         if (!orderApplied) onOrderIgnored?.();
     }, [orderApplied, onOrderIgnored]);
+
+    const [hung, setHung] = useState(false);
+    const loading = state === 'loading' || state === 'idle';
+    useEffect(() => {
+        if (!onSettled || !loading) return;
+        const id = setTimeout(() => setHung(true), HUNG_LOAD_MS);
+        return () => clearTimeout(id);
+    }, [onSettled, loading]);
+    const settledRef = useRef(false);
+    useEffect(() => {
+        if (settledRef.current || !onSettled || (loading && !hung)) return;
+        settledRef.current = true;
+        onSettled(articles.length > 0 ? 'ready' : state === 'offline' ? 'offline' : state === 'ready' ? 'empty' : 'error');
+    }, [onSettled, loading, hung, articles.length, state]);
 
     const listRef = useRef<Animated.FlatList<NewsArticle>>(null);
     const offset = useSharedValue(0);
@@ -112,12 +139,13 @@ function ArticleList({
         ({ item }) => (
             <ArticleStandaloneCompactCard
                 article={item}
-                onPress={() => openArticle({ articleId: item._id })}
-                zoomHref={articleHref({ articleId: item._id })}
+                preview={!!onPreviewPress}
+                onPress={onPreviewPress ?? (() => openArticle({ articleId: item._id }))}
+                zoomHref={onPreviewPress ? undefined : articleHref({ articleId: item._id })}
                 subjectExtras={{ origin: 'article', surface: 'explore' }}
             />
         ),
-        [openArticle],
+        [openArticle, onPreviewPress],
     );
 
     const empty =
@@ -165,13 +193,13 @@ function ArticleList({
             keyExtractor={(item, index) => item._id || `article-${index}`}
             contentInsetAdjustmentBehavior="never"
             contentContainerStyle={{
-                paddingHorizontal: PAGE_SIDE_INSET,
+                paddingHorizontal: sideInset,
                 paddingTop: headerHeight + PAGE_CONTENT_GAP,
                 paddingBottom: bottomClearance,
                 flexGrow: 1,
             }}
             refreshControl={
-                <RefreshControl
+                onPreviewPress ? undefined : <RefreshControl
                     refreshing={refreshing}
                     onRefresh={() => void refresh()}
                     tintColor={colors.accent}
