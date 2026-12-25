@@ -148,7 +148,7 @@ describe('follow and unfollow a publication', () => {
         await tabService.addPublicationTab(PUB);
         const page = { kind: 'publication' as const, id: 'pub:pub-1' as const, label: 'Der Spiegel', pub: PUB };
         const draft = removePage(initialDraft([page]), page.id);
-        const writes = { ...ports(), addTab: tabService.addPublicationTab, removeTab: tabService.removePublicationTab, saveOrder: jest.fn() };
+        const writes = { ...ports(), removePlace: jest.fn(), addPlace: jest.fn(), addTab: tabService.addPublicationTab, removeTab: tabService.removePublicationTab, saveOrder: jest.fn() };
         await commitExploreDraft(draft, writes);
         expect(await tabIds()).toEqual([]);
         expect(await getPreferenceKind('Der Spiegel')).toBe('boost');

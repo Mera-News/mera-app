@@ -185,9 +185,21 @@ export function publisherIdOfPage(id: string): string | null {
   return isPublicationPage(id) ? id.slice(PUB_PREFIX.length) : null;
 }
 
-/** Meta for a page; a country or publication page has World's shape and explainer. */
+const PLACE_PREFIX = 'place:';
+
+/** A town's Explore page (`explorePlaceId`). lib/navigation's PageId does not name it: cast to it. */
+export function isPlacePage(id: string): boolean {
+  return id.startsWith(PLACE_PREFIX);
+}
+
+/** A page id for testIDs and logs: a town is named in neither, only its position. */
+export function pageTag(id: string, position: number): string {
+  return isPlacePage(id) ? `place-${position}` : id;
+}
+
+/** Meta for a page; a country, town or publication page has World's shape and explainer. */
 export function pageMeta(id: PageId): PageMeta {
-  return isCountryPage(id) || isPublicationPage(id) ? COUNTRY_PAGE_META : PAGE_META[id as FixedPageId];
+  return isCountryPage(id) || isPublicationPage(id) || isPlacePage(id) ? COUNTRY_PAGE_META : PAGE_META[id as FixedPageId];
 }
 
 export function tabOfPage(id: PageId): TabId {

@@ -46,7 +46,7 @@ import { headerSideSlots, SIDE_SLOT } from './header-slots';
 import { RingButton } from './HelpButton';
 import { useColors } from '@/lib/theme/tokens';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
-import type { PageId } from './page-registry';
+import { pageTag, type PageId } from './page-registry';
 import type { PageDot, PagePill } from './types';
 
 const GLYPH_HIDDEN = {
@@ -214,6 +214,7 @@ const Pill: React.FC<PillProps> = ({
   const { t } = useTranslation();
   const motion = useMotionAllowed();
   const inlineX = inline && !!onRemove;
+  const tag = pageTag(pill.id, position);
   const useDot = pill.useDot ?? noDot;
   const dot = useDot();
   const label = dot.visible
@@ -229,7 +230,7 @@ const Pill: React.FC<PillProps> = ({
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
   const visual = (
-    <View style={[chipLook, inlineX && styles.chipWithX]} testID={`page-pill-${pill.id}-chip`}>
+    <View style={[chipLook, inlineX && styles.chipWithX]} testID={`page-pill-${tag}-chip`}>
       <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
         {chip && pill.icon ? <MaterialIcons name={pill.icon} size={13} color={ink} /> : null}
@@ -262,7 +263,7 @@ const Pill: React.FC<PillProps> = ({
           )}
         </View>
         {dot.visible ? (
-          <View testID={`page-pill-${pill.id}-dot`} style={[styles.dot, { backgroundColor: colors.accentMark }]} />
+          <View testID={`page-pill-${tag}-dot`} style={[styles.dot, { backgroundColor: colors.accentMark }]} />
         ) : null}
         {inlineX ? <MaterialIcons name="close" size={INLINE_X_SIZE} color={ink} /> : null}
       </View>
@@ -287,7 +288,7 @@ const Pill: React.FC<PillProps> = ({
     <Animated.View
       style={[{ paddingVertical: PILL_FRAME_PAD }, fade ? fadeStyle : null]}
       onLayout={inline ? undefined : onFrame}
-      testID={`page-pill-${pill.id}-frame`}
+      testID={`page-pill-${tag}-frame`}
     >
       <View pointerEvents="none" {...GLYPH_HIDDEN}>
         {visual}
@@ -301,7 +302,7 @@ const Pill: React.FC<PillProps> = ({
         accessibilityLabel={label}
         accessibilityActions={actions}
         onAccessibilityAction={actions ? onAction : undefined}
-        testID={`page-pill-${pill.id}`}
+        testID={`page-pill-${tag}`}
         // The inline × has the chip's end to itself.
         style={inlineX ? [StyleSheet.absoluteFill, { end: INLINE_X_WIDTH }] : StyleSheet.absoluteFill}
       />
@@ -311,7 +312,7 @@ const Pill: React.FC<PillProps> = ({
           accessibilityRole="button"
           accessibilityLabel={removeLabel}
           style={styles.inlineX}
-          testID={`page-pill-${pill.id}-remove`}
+          testID={`page-pill-${tag}-remove`}
         />
       ) : null}
       {showX ? (
@@ -321,7 +322,7 @@ const Pill: React.FC<PillProps> = ({
           accessibilityLabel={removeLabel}
           hitSlop={8}
           style={[styles.removeX, { backgroundColor: colors.ink }]}
-          testID={`page-pill-${pill.id}-remove`}
+          testID={`page-pill-${tag}-remove`}
         >
           <MaterialIcons name="close" size={12} color={colors.base} />
         </Pressable>

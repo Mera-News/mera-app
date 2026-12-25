@@ -15,9 +15,13 @@ import TapPressable from '@/components/custom/cards/TapPressable';
 import { alpha3ToAlpha2, flagForAlpha2 } from '@/components/custom/locations/location-display';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { namedRegion } from '@/lib/explore/place-pages';
+import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useDisplayPublication } from '@/lib/stores/publication-display-store';
 import { useColors } from '@/lib/theme/tokens';
 
+import { localizedCountryName } from './country-search';
 import { RowControl } from './PublicationControlRow';
 
 const ROW = 52;
@@ -56,9 +60,25 @@ export interface SourceRowProps {
     readonly accessibilityActions?: readonly AccessibilityActionInfo[];
     readonly onAccessibilityAction?: (e: AccessibilityActionEvent) => void;
     readonly testID: string;
+    /** Show `rawName` as written: a name looked up for display is sent to the server. */
+    readonly verbatim?: boolean;
+}
+
+/** A town: its province and country under its name, and the name never leaves the phone for display. */
+export function PlaceRow({
+    town,
+    ...props
+}: Omit<SourceRowProps, 'rawName' | 'country' | 'verbatim'> & {
+    readonly town: { readonly countryCode: string; readonly region: string | null; readonly city: string };
+}) {
+    const appLanguage = useAppLanguage();
+    const alpha3 = alpha2ToAlpha3(town.countryCode) ?? town.countryCode;
+    const name = [namedRegion(town.region), localizedCountryName(alpha3, appLanguage)].filter(Boolean).join(', ');
+    return <SourceRow {...props} rawName={town.city} verbatim country={{ alpha3, name }} />;
 }
 
 export default function SourceRow({
+    verbatim = false,
     rawName,
     country,
     starred = false,
@@ -81,7 +101,7 @@ export default function SourceRow({
     const { t } = useTranslation();
     const c = useColors();
     const dir = useOnboardingDirection();
-    const shown = useDisplayPublication(rawName.trim()) || rawName;
+    const shown = useDisplayPublication(verbatim ? '' : rawName.trim()) || rawName;
     const [pressed, setPressed] = useState(false);
     const lit = starred || !!inheritedFrom;
     const starIcon = (

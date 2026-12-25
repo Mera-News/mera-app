@@ -23,9 +23,12 @@ import { toastManager } from '@/lib/toast-manager';
 
 import { saveOnboardingCountry } from './deps';
 
+/** Setup shows no town tabs: it neither lists nor removes one. */
+export type SetupPage = Exclude<ExplorePage, { readonly kind: 'place' }>;
+
 export interface SetupTabs {
     /** Display order, World last. */
-    readonly pages: readonly ExplorePage[];
+    readonly pages: readonly SetupPage[];
     readonly activeId: PageId;
     /** Alpha-3 Places, for the lists, as WorldPages passes them. */
     readonly countries: readonly string[];
@@ -38,12 +41,12 @@ export interface SetupTabs {
 }
 
 interface Pending {
-    readonly page: ExplorePage;
+    readonly page: SetupPage;
     readonly home: boolean;
 }
 
 /** The tab of a country not yet read back from the database. */
-function countryTab(code: string): ExplorePage {
+function countryTab(code: string): SetupPage {
     const world = deriveWorldPages({
         locations: [],
         deviceCountryAlpha2: null,
@@ -101,7 +104,8 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
     const [chosen, setChosen] = useState<PageId | null>(null);
 
     const pages = useMemo(() => {
-        const all = new Map<string, ExplorePage>(stored.map((p) => [p.id, p]));
+        const all = new Map<string, SetupPage>();
+        for (const p of stored) if (p.kind !== 'place') all.set(p.id, p);
         for (const { page } of pending) if (!all.has(page.id)) all.set(page.id, page);
         for (const id of gone) all.delete(id);
         const rank = (id: string) => {
@@ -150,7 +154,7 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
     };
 
     /** Shows `page` first and open, orders it before its data is written, and undoes both if that fails. */
-    const add = async (page: ExplorePage, home: boolean, save: () => Promise<void>): Promise<boolean> => {
+    const add = async (page: SetupPage, home: boolean, save: () => Promise<void>): Promise<boolean> => {
         const before = usePageOrderStore.getState().stored;
         const wasActive = active.current;
         const others = [...new Set([...storedOrder(), ...ids.current])].filter((id) => id !== page.id && id !== 'world');

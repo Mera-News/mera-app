@@ -9,6 +9,7 @@
 // Database services are required at call time: Explore's shell suites must not load SQLite.
 import type { TFunction } from 'i18next';
 
+import type { ExplorePlace } from '@/lib/explore/browse-places';
 import type { SetSourcePrefResult, SourcePrefUiLevel } from '@/lib/database/services/publication-pref-ui-actions';
 import type { WorldPageId } from '@/lib/explore/world-pages';
 import { setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
@@ -49,6 +50,10 @@ export function isFollowed(level: SourcePrefUiLevel, subscribed: boolean): boole
 const tabs = () =>
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     require('@/lib/explore/publication-tabs') as typeof import('@/lib/explore/publication-tabs');
+
+const placeTabs = () =>
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require('@/lib/explore/place-pages') as typeof import('@/lib/explore/place-pages');
 
 function allNames(pub: FollowablePublication): Promise<string[]> {
     return sourceNames().fetchPublicationPrefNames({ publisherId: pub.publisherId, publisherName: pub.rawName, sourceNames: pub.sourceNames });
@@ -120,7 +125,8 @@ export async function followWithTab(pub: FollowablePublication): Promise<{ chang
 
 export type RemovablePage =
     | { readonly kind: 'country'; readonly id: WorldPageId; readonly alpha2: string }
-    | { readonly kind: 'publication'; readonly id: string; readonly pub: FollowablePublication };
+    | { readonly kind: 'publication'; readonly id: string; readonly pub: FollowablePublication }
+    | { readonly kind: 'place'; readonly id: string; readonly place: ExplorePlace };
 
 /** Today's order (it may have changed while the toast was up) with `id` after the neighbour it had in `old`. */
 function putBack(id: string, old: readonly string[]): string[] {
@@ -132,7 +138,7 @@ function putBack(id: string, old: readonly string[]): string[] {
 }
 
 /**
- * An Explore chip's ×: a publication's tab goes (its star and subscription stay), a country page goes
+ * An Explore chip's ×: a publication's tab goes (its star and subscription stay), a town's tab goes, a country page goes
  * (a place country is hidden, its place stays). Either leaves the stored order, so a later re-add lands
  * at the end; Undo puts it back beside its old neighbour. `shownIds`: the chips as they were.
  */
@@ -151,6 +157,12 @@ export async function removeExplorePageWithUndo(
         if (page.kind === 'publication') {
             if (!(await tabs().removePublicationTab(page.pub.publisherId))) return;
             restore = () => tabs().addPublicationTab(page.pub);
+        } else if (page.kind === 'place') {
+            await placeTabs().removePlacePage(page.id);
+            restore = async () => {
+                await placeTabs().addPlacePage(page.place);
+                return true;
+            };
         } else {
             await ports.removeCountry(page.alpha2);
             // shortcut: Undo of a place country adds a browse row too (addWorldCountry un-hides by adding);

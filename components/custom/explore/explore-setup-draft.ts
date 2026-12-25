@@ -1,14 +1,16 @@
 // The Explore setup sheet's draft, as pure functions (owner: nothing saves before Done or a publication's +; closing the sheet
 // drops the draft). The draft is the page list as it will be, in order; Done diffs it against the list the
-// sheet opened with: countries gone are removed, publication tabs gone are removed, new countries and tabs
+// sheet opened with: countries, towns and publication tabs gone are removed, new ones
 // are added, then the order is saved. So a page removed and added back in one draft writes nothing. Tabs
 // only: a star is never touched here. World is reorderable, never removed.
 import { countryPageId, publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
+import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
 
 export type DraftPage =
     | { readonly kind: 'world'; readonly id: 'world'; readonly label: string }
     | { readonly kind: 'country'; readonly id: PageId; readonly label: string; readonly alpha2: string }
+    | { readonly kind: 'place'; readonly id: PageId; readonly label: string; readonly place: ExplorePlace }
     | { readonly kind: 'publication'; readonly id: PageId; readonly label: string; readonly pub: FollowablePublication };
 
 export interface ExploreDraft {
@@ -45,6 +47,12 @@ export function addCountry(d: ExploreDraft, alpha2: string, label: string): Expl
     return { ...d, pages: [...d.pages, { kind: 'country', id, label, alpha2: alpha2.toUpperCase() }] };
 }
 
+export function addPlace(d: ExploreDraft, place: ExplorePlace): ExploreDraft {
+    const id = explorePlaceId(place) as PageId;
+    if (d.pages.some((p) => p.id === id)) return d;
+    return { ...d, pages: [...d.pages, { kind: 'place', id, label: place.city, place }] };
+}
+
 export function addTab(d: ExploreDraft, pub: FollowablePublication, label: string): ExploreDraft {
     const id = publicationPageId(pub.publisherId);
     if (d.pages.some((p) => p.id === id)) return d;
@@ -54,6 +62,8 @@ export function addTab(d: ExploreDraft, pub: FollowablePublication, label: strin
 export interface ExploreCommitPorts {
     readonly removeCountry: (alpha2: string) => Promise<void>;
     readonly addCountry: (alpha2: string) => Promise<void>;
+    readonly removePlace: (id: string) => Promise<void>;
+    readonly addPlace: (place: ExplorePlace) => Promise<void>;
     readonly addTab: (pub: FollowablePublication) => Promise<unknown>;
     readonly removeTab: (publisherId: string) => Promise<unknown>;
     readonly saveOrder: (ids: readonly string[]) => void;
@@ -78,9 +88,11 @@ export async function commitExploreDraft(d: ExploreDraft, ports: ExploreCommitPo
     };
     const gone = d.initial.filter((p) => !after.has(p.id));
     for (const p of gone) if (p.kind === 'country') await attempt(() => ports.removeCountry(p.alpha2));
+    for (const p of gone) if (p.kind === 'place') await attempt(() => ports.removePlace(p.id));
     for (const p of gone) if (p.kind === 'publication') await attempt(() => ports.removeTab(p.pub.publisherId));
     const added = d.pages.filter((p) => !before.has(p.id));
     for (const p of added) if (p.kind === 'country') await attempt(() => ports.addCountry(p.alpha2));
+    for (const p of added) if (p.kind === 'place') await attempt(() => ports.addPlace(p.place));
     for (const p of added) if (p.kind === 'publication') await attempt(() => ports.addTab(p.pub));
     ports.saveOrder(d.pages.map((p) => p.id));
     return { failed };

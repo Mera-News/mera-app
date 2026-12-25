@@ -14,6 +14,7 @@ import {
     getTranslationEpoch,
     isDropped,
 } from '@/lib/translation-queue';
+import logger from '@/lib/logger';
 
 jest.mock('expo-router', () => ({
     useIsFocused: () => true,
@@ -114,6 +115,20 @@ describe('TabPages and the translation epoch', () => {
         await act(() => setPendingPage('checks' as never));
         expect(seen.checks).toBe(true);
         expect(getTranslationEpoch()).toBe(before);
+    });
+});
+
+describe('a town page', () => {
+    it('is never named in the reason a swipe to it gives the queue', async () => {
+        const said = jest.spyOn(logger, 'debug');
+        await render(
+            <TabPages tab="library" pages={[pages[0], { id: 'place:NL|overijssel|deventer', label: 'Deventer' }] as never} renderPage={() => null} />,
+        );
+        void enqueueTranslationTask(() => new Promise(() => {}));
+        void enqueueTranslationTask(async () => 'never');
+        await act(() => mockSwipeTo(1));
+        expect(said).toHaveBeenCalled();
+        expect(JSON.stringify(said.mock.calls)).not.toMatch(/deventer/i);
     });
 });
 

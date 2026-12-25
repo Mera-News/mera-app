@@ -23,6 +23,8 @@ const ports = () => ({
     addCountry: jest.fn(async () => {}),
     addTab: jest.fn(async () => {}),
     removeTab: jest.fn(async () => {}),
+    removePlace: jest.fn(async () => {}),
+    addPlace: jest.fn(async () => {}),
     saveOrder: jest.fn(),
 });
 

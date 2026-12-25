@@ -3,7 +3,8 @@
 // nothing reads as broken. Sources also finds countries above the hits and opens pages. Nothing typed is stored.
 // Explore's setup sheet (host 'explore') searches publications AND countries with a `draft`: a country's +
 // adds it to the draft, a publication's + adds its tab through `draft.add` (the sheet commits and closes),
-// one that is a tab shows the minus, never a star, and a country already a page is hidden.
+// one that is a tab shows the minus, never a star, and a country already a page is hidden. With town tabs on,
+// Explore also searches towns (never one already a tab); what is typed goes to the place search and nowhere else.
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +17,9 @@ import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import type { PublisherSearchHit } from '@/lib/generated/graphql-types';
+import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
+import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { searchTowns } from '@/lib/explore/place-pages';
 import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
 import logger from '@/lib/logger';
 import SourceService from '@/lib/source-service';
@@ -24,11 +28,12 @@ import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { searchSourceCountries, localizedCountryName } from './country-search';
 import { InheritedStarHelp } from './PublicationControlRow';
 import type { FollowablePublication } from './follow-publication';
-import SourceRow from './SourceRow';
+import SourceRow, { PlaceRow } from './SourceRow';
 import { usePublicationRowPrefs } from './use-publication-row-prefs';
 
 /** The server rejects a shorter query (BadRequestException). */
 const MIN_QUERY_LENGTH = 2;
+const TOWN_CAP = 5;
 
 export type SourceItem =
     | {
@@ -61,6 +66,8 @@ export interface ExploreSourcesDraft {
     readonly add: (pub: FollowablePublication) => void;
     readonly hasCountry: (alpha2: string) => boolean;
     readonly addCountry: (alpha2: string, name: string) => void;
+    readonly hasPlace: (place: ExplorePlace) => boolean;
+    readonly addPlace: (place: ExplorePlace) => void;
 }
 
 // The code only: the page names the country in the app language at render.
@@ -120,6 +127,24 @@ export default function SourcesList({
             cancelled = true;
         };
     }, [trimmed, attempt]);
+
+    const wantsTowns = PLACE_TABS_ENABLED && explore && !!draft && trimmed.length >= MIN_QUERY_LENGTH;
+    // Null until answered.
+    const [towns, setTowns] = useState<readonly ExplorePlace[] | null>(null);
+    useEffect(() => {
+        if (!wantsTowns) {
+            setTowns(null);
+            return undefined;
+        }
+        let cancelled = false;
+        void searchTowns(trimmed).then((found) => {
+            if (!cancelled) setTowns(found);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [trimmed, wantsTowns, attempt]);
+    const townHits = draft ? (towns ?? []).filter((town) => !draft.hasPlace(town)).slice(0, TOWN_CAP) : [];
 
     const countryHits = useMemo(
         () => (trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
@@ -208,7 +233,7 @@ export default function SourcesList({
                     </View>
                 </VStack>
             ) : null}
-            {!failed && !searching && searched && results.length === 0 && countryHits.length === 0 ? (
+            {!failed && !searching && searched && results.length === 0 && countryHits.length === 0 && townHits.length === 0 && (!wantsTowns || towns) ? (
                 <Text size="sm" className="text-ink-2">{t('subscriptions.searchNoResults')}</Text>
             ) : null}
             {tooShort ? null : (
@@ -228,6 +253,9 @@ export default function SourcesList({
                             <SourceRow key={c.alpha3} rawName={c.name} onPress={() => openCountry(c.alpha3)} testID={`sources-country-${c.alpha3}`} />
                         ),
                     )}
+                    {townHits.map((town, i) => (
+                        <PlaceRow key={explorePlaceId(town)} town={town} onAdd={() => draft?.addPlace(town)} testID={`sources-place-${i}`} />
+                    ))}
                     {results.map((hit) =>
                         publisherRow({ publisherId: hit._id, key: hit._id, rawName: hit.name, countryCode: hit.country_code }, `sources-hit-${hit._id}`, true),
                     )}

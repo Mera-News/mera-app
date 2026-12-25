@@ -54,7 +54,7 @@ import { createPageActiveSource, PageActiveContext } from './page-active';
 import { survivingPage } from './tab-swipe';
 import { PageScrollContext, retapTarget, scrollListToTop, type PageScrollTarget, type RegisterPageScroll } from './page-scroll';
 import PageStrip, { HEADER_BOTTOM_PAD, HEADER_SIDE_PAD, HEADER_TOP_PAD } from './PageStrip';
-import { pageMeta, TAB_LABEL_KEYS, type PageId } from './page-registry';
+import { pageMeta, TAB_LABEL_KEYS, isPlacePage, type PageId } from './page-registry';
 import { tabSwipeProgress } from './swipe-progress';
 import type { PageHeaderBinding, TabPagesProps } from './types';
 
@@ -118,7 +118,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         // The reader chose a page: an unanswered request no longer applies.
         consumePendingPage(tab);
         void hapticSelection();
-        bumpTranslationEpoch(`page:${id}`);
+        bumpTranslationEpoch(`page:${isPlacePage(id) ? 'place' : id}`);
       }
       select(id);
     },

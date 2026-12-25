@@ -8,6 +8,9 @@ import { orderOutlets, type Outlet } from '@/components/custom/onboarding/flow/u
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
 import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
 import { alpha3ToAlpha2 } from '@/components/custom/locations/location-display';
+import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
+import { getAll as getAllLocations } from '@/lib/database/services/location-service';
+import { foldedName, type OwnTown } from '@/lib/explore/place-pages';
 import type { NewsPublisher } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
 import SourceService from '@/lib/source-service';
@@ -58,4 +61,28 @@ export function useSuggestedPublications(firstCountryAlpha3: string | null, tabI
         };
     }, [firstCountryAlpha3]);
     return useMemo(() => suggestedPublications(fill, languageBase, tabIds, muted), [fill, languageBase, tabIds, muted]);
+}
+
+/** The towns of the reader's Places, read once per open of the sheet. Nothing is sent. Only rows from the
+ *  old setup hold a town. */
+export function useOwnTowns(): readonly OwnTown[] {
+    const [towns, setTowns] = useState<readonly OwnTown[]>([]);
+    useEffect(() => {
+        if (!PLACE_TABS_ENABLED) return undefined;
+        let live = true;
+        getAllLocations().then(
+            (rows) => {
+                const byName = new Map<string, OwnTown>();
+                for (const { countryCode, region, city } of rows) {
+                    if (city) byName.set(`${countryCode}|${foldedName(city)}`, { countryCode: countryCode.toUpperCase(), region, city });
+                }
+                if (live) setTowns([...byName.values()]);
+            },
+            () => logger.warn('[explore] towns not read'),
+        );
+        return () => {
+            live = false;
+        };
+    }, []);
+    return towns;
 }

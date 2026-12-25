@@ -2,7 +2,8 @@
 // from ___"); with nothing typed, the reader's pages as onboarding's source rows (drag the grip to reorder,
 // the first is where Explore opens; a red minus removes; World has none), then "Add" suggestions. Typing
 // searches publications and countries (SourcesList, host 'explore'). A country's + adds its page to the
-// draft and the sheet stays open; a publication's + (owner: one look for both) makes it a tab by committing the
+// draft and the sheet stays open. With town tabs on, a town is added the same way; the suggested towns of the
+// reader's Places are sent to the place search only when their + is tapped. A publication's + (owner: one look for both) makes it a tab by committing the
 // whole draft and closing, the same path as Done. Otherwise nothing saves before Done: the draft
 // (explore-setup-draft.ts) is dropped on any other close. Mounted per open, so each open starts from the
 // saved pages.
@@ -17,11 +18,13 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import BlankSentence from '@/components/custom/onboarding/parts/BlankSentence';
 import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
-import SourceRow from '@/components/custom/publication-preferences/SourceRow';
+import SourceRow, { PlaceRow } from '@/components/custom/publication-preferences/SourceRow';
 import SourcesList, { type ExploreSourcesDraft } from '@/components/custom/publication-preferences/SourcesList';
 import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { useRestartHold } from '@/lib/app-restart';
-import { publicationPageId } from '@/components/custom/nav/page-registry';
+import { pageTag, publicationPageId } from '@/components/custom/nav/page-registry';
+import { explorePlaceId, isCountryItself } from '@/lib/explore/browse-places';
+import { findTown, foldedName, type OwnTown } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { hapticLight } from '@/lib/haptics';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -29,6 +32,7 @@ import { useColors } from '@/lib/theme/tokens';
 
 import {
     addCountry,
+    addPlace,
     addTab,
     initialDraft,
     removePage,
@@ -36,7 +40,10 @@ import {
     type DraftPage,
     type ExploreDraft,
 } from './explore-setup-draft';
-import { suggestedCountries, useSuggestedPublications } from './explore-suggestions';
+import { suggestedCountries, useOwnTowns, useSuggestedPublications } from './explore-suggestions';
+
+const TOWN_SUGGESTIONS = 3;
+const townKey = (t: OwnTown) => `${t.countryCode}|${foldedName(t.city)}`;
 
 /** A drag starts after a short hold on the grip, so a scroll that starts there still scrolls. */
 const DRAG_HOLD_MS = 150;
@@ -75,12 +82,44 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
     const countries = suggestedCountries(placeCountries, tabs.map((p) => p.countryCode), pageAlpha2s);
     const pubs = useSuggestedPublications(placeCountries[0] ?? null, tabIds, muted);
 
+    const ownTowns = useOwnTowns();
+    // The page id each tapped town led to; '' when the place list has no such town.
+    const [matched, setMatched] = useState<Readonly<Record<string, string>>>({});
+    const [townNote, setTownNote] = useState<'none' | 'failed' | null>(null);
+    const [finding, setFinding] = useState<string | null>(null);
+    const tabTowns = new Set(
+        draft.pages.flatMap((p) =>
+            p.kind === 'place'
+                ? [p.id, ...[p.place.city, p.place.normalized].map((name) => townKey({ ...p.place, city: name }))]
+                : [],
+        ),
+    );
+    const towns = ownTowns
+        .filter((town) => {
+            const key = townKey(town);
+            if (tabTowns.has(key) || matched[key] === '' || tabTowns.has(matched[key])) return false;
+            return !isCountryItself({ ...town, normalized: town.city });
+        })
+        .slice(0, TOWN_SUGGESTIONS);
+    const pickTown = async (town: OwnTown) => {
+        if (finding) return;
+        setFinding(townKey(town));
+        const found = await findTown(town);
+        setFinding(null);
+        setTownNote(typeof found === 'string' ? found : null);
+        if (found === 'failed') return;
+        setMatched((m) => ({ ...m, [townKey(town)]: found === 'none' ? '' : explorePlaceId(found) }));
+        if (found !== 'none') setDraft((d) => addPlace(d, found));
+    };
+
     const sourcesDraft: ExploreSourcesDraft = useMemo(
         () => ({
             isTab: (id) => draft.pages.some((p) => p.id === publicationPageId(id)),
             remove: (id) => setDraft((d) => removePage(d, publicationPageId(id))),
             hasCountry: (alpha2) => pageAlpha2s.has(alpha2.toUpperCase()),
             addCountry: (alpha2, name) => setDraft((d) => addCountry(d, alpha2, name)),
+            hasPlace: (place) => draft.pages.some((p) => p.id === explorePlaceId(place)),
+            addPlace: (place) => setDraft((d) => addPlace(d, place)),
             add: (pub) => onDone(addTab(draft, pub, pub.rawName)),
         }),
         [draft, pageAlpha2s, onDone],
@@ -105,9 +144,23 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
                 ) : (
                     <View>
                         <PageRows pages={draft.pages} onMove={(from, to) => setDraft((d) => reorder(d, from, to))} onRemove={(id) => setDraft((d) => removePage(d, id))} />
-                        {countries.length + pubs.length > 0 ? (
+                        {towns.length + countries.length + pubs.length > 0 ? (
                             <Text style={[styles.heading, { color: colors.ink3 }]} accessibilityRole="header" testID="explore-setup-add-heading">
                                 {t('nav.arrange.add')}
+                            </Text>
+                        ) : null}
+                        {towns.map((town, i) => (
+                            <PlaceRow
+                                key={`t:${townKey(town)}`}
+                                town={town}
+                                busy={finding === townKey(town)}
+                                onAdd={() => void pickTown(town)}
+                                testID={`explore-setup-suggest-place-${i}`}
+                            />
+                        ))}
+                        {townNote ? (
+                            <Text style={[styles.note, { color: colors.ink3 }]} testID="explore-setup-place-note">
+                                {t(townNote === 'none' ? 'subscriptions.searchNoResults' : 'subscriptions.searchError')}
                             </Text>
                         ) : null}
                         {countries.map((a2) => (
@@ -231,25 +284,29 @@ function PageRow({
         if (e.nativeEvent.actionName === 'earlier') onMove(index, index - 1);
         else if (e.nativeEvent.actionName === 'later') onMove(index, index + 1);
     };
+    const tag = pageTag(page.id, index + 1);
     const grip = (
         <GestureDetector gesture={pan}>
-            <View style={styles.grip} testID={`explore-setup-page-${page.id}-grip`} {...DECORATIVE_ICON_A11Y}>
+            <View style={styles.grip} testID={`explore-setup-page-${tag}-grip`} {...DECORATIVE_ICON_A11Y}>
                 <MaterialIcons name="drag-indicator" size={22} color={colors.ink3} />
             </View>
         </GestureDetector>
     );
+    const row = {
+        leading: grip,
+        onRemove: page.kind === 'world' ? undefined : () => onRemove(page.id),
+        removeLook: 'minus' as const,
+        accessibilityActions: actions,
+        onAccessibilityAction: onAction,
+        testID: `explore-setup-page-${tag}`,
+    };
     return (
         <Animated.View style={style} onLayout={(e) => onLayoutHeight(e.nativeEvent.layout.height)}>
-            <SourceRow
-                rawName={page.label}
-                flagAlpha2={page.kind === 'country' ? page.alpha2 : undefined}
-                leading={grip}
-                onRemove={page.kind === 'world' ? undefined : () => onRemove(page.id)}
-                removeLook="minus"
-                accessibilityActions={actions}
-                onAccessibilityAction={onAction}
-                testID={`explore-setup-page-${page.id}`}
-            />
+            {page.kind === 'place' ? (
+                <PlaceRow town={page.place} {...row} />
+            ) : (
+                <SourceRow rawName={page.label} flagAlpha2={page.kind === 'country' ? page.alpha2 : undefined} {...row} />
+            )}
         </Animated.View>
     );
 }
@@ -257,5 +314,6 @@ function PageRow({
 const styles = StyleSheet.create({
     root: { gap: 18 },
     heading: { fontSize: 14, lineHeight: 20, fontWeight: '600', marginTop: 22, marginBottom: 2 },
+    note: { fontSize: 14, lineHeight: 20, marginTop: 8 },
     grip: { width: 32, height: 44, alignItems: 'center', justifyContent: 'center', marginStart: -6 },
 });

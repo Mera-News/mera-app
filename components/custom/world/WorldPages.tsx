@@ -1,5 +1,6 @@
 import ExploreSetupSheet from '@/components/custom/explore/ExploreSetupSheet';
 import { commitExploreDraft, type DraftPage, type ExploreCommitResult, type ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
+import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PageSortChip, { type ExploreSort } from '@/components/custom/explore/PageSortChip';
 import PublicationArticleList, { CountryLatestList } from '@/components/custom/explore/PublicationArticleList';
 import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/explore/ScopeArticleList';
@@ -10,6 +11,7 @@ import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import {
     removeExplorePageWithUndo,
 } from '@/components/custom/publication-preferences/follow-publication';
+import { addPlacePage, removePlacePage } from '@/lib/explore/place-pages';
 import { addPublicationTab, removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
@@ -33,8 +35,8 @@ import { countryPillLabel } from './world-arrange';
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
 
 /**
- * The Explore tab: World, the country pages and one page per publication
- * tab, in the reader's order (`useExplorePages`). A World or country
+ * The Explore tab: World, the country pages, the town tabs and one page per
+ * publication tab, in the reader's order (`useExplorePages`). A World or country
  * page is a `ScopeArticleList` (server-paginated top headlines, nothing scored
  * or stored), always the last 24 hours; a publication page is its latest news
  * (`PublicationArticleList`).
@@ -102,7 +104,11 @@ export function WorldPages() {
         for (const p of pages) if (p.kind === 'publication') requestDisplay(p.pub.rawName);
     }, [pages, requestDisplay]);
     const pageLabel = useCallback(
-        (p: ExplorePage) => (p.kind === 'publication' ? (displayNames[p.pub.rawName] ?? p.pub.rawName) : p.kind === 'world' ? t(PAGE_META.world.labelKey) : countryPillLabel(p.world.scope, appLanguage)),
+        (p: ExplorePage) => {
+            if (p.kind === 'publication') return displayNames[p.pub.rawName] ?? p.pub.rawName;
+            if (p.kind === 'place') return p.place.city;
+            return p.kind === 'world' ? t(PAGE_META.world.labelKey) : countryPillLabel(p.world.scope, appLanguage);
+        },
         [t, displayNames, appLanguage],
     );
     const pills: PagePill[] = useMemo(
@@ -112,7 +118,7 @@ export function WorldPages() {
                     ? { id: p.id, label: pageLabel(p) }
                     : p.kind === 'country'
                       ? { id: p.id, label: pageLabel(p), flagAlpha2: alpha2OfPage(p.id) ?? undefined }
-                      : { id: p.id, label: pageLabel(p), icon: 'newspaper' },
+                      : { id: p.id, label: pageLabel(p), icon: p.kind === 'place' ? 'place' : 'newspaper' },
             ),
         [pages, pageLabel],
     );
@@ -121,7 +127,9 @@ export function WorldPages() {
             pages.map((p): DraftPage =>
                 p.kind === 'publication'
                     ? { kind: 'publication', id: p.id, label: pageLabel(p), pub: p.pub }
-                    : p.kind === 'world'
+                    : p.kind === 'place'
+                      ? { kind: 'place', id: p.id, label: pageLabel(p), place: p.place }
+                      : p.kind === 'world'
                       ? { kind: 'world', id: 'world', label: pageLabel(p) }
                       : { kind: 'country', id: p.id, label: pageLabel(p), alpha2: alpha2OfPage(p.id) ?? '' },
             ),
@@ -140,6 +148,8 @@ export function WorldPages() {
         commitRef.current = commitExploreDraft(draft, {
             removeCountry: removeWorldCountry,
             addCountry: addWorldCountry,
+            removePlace: removePlacePage,
+            addPlace: addPlacePage,
             addTab: addPublicationTab,
             removeTab: removePublicationTab,
             saveOrder: setWorldPageOrder,
@@ -167,7 +177,9 @@ export function WorldPages() {
             const removable =
                 page.kind === 'publication'
                     ? { kind: 'publication' as const, id: page.id, pub: page.pub }
-                    : { kind: 'country' as const, id: page.world.id, alpha2: alpha2OfPage(page.id) ?? '' };
+                    : page.kind === 'place'
+                      ? { kind: 'place' as const, id: page.id, place: page.place }
+                      : { kind: 'country' as const, id: page.world.id, alpha2: alpha2OfPage(page.id) ?? '' };
             void removeExplorePageWithUndo(
                 removable,
                 label,
@@ -224,6 +236,19 @@ export function WorldPages() {
                     />
                 );
             }
+            if (page.kind === 'place') {
+                return (
+                    <PlaceArticleList
+                        key={`${page.id}:${language}`}
+                        place={page.place}
+                        onActive={markActive}
+                        active={active}
+                        headerHeight={header.headerHeight}
+                        scrollHandler={header.scrollHandler}
+                        bottomClearance={listEndClearance}
+                    />
+                );
+            }
             if (page.kind === 'country' && sort === 'latest' && page.world.scope.countryCodeAlpha3) {
                 return (
                     <CountryLatestList
@@ -267,11 +292,12 @@ export function WorldPages() {
     );
 
     const activeFacets = activeId ? pageFacets[activeId] : undefined;
+    const activePage = pages.find((p) => p.id === activeId);
     // A set pick keeps the pill (and its ✕) while the next page loads.
     // Latest takes no topic pick, so the pill hides there.
     const showPill =
         WORLD_TOPIC_PILL_ENABLED &&
-        sortOf(pages.find((p) => p.id === activeId)) !== 'latest' &&
+        sortOf(activePage) !== 'latest' && activePage?.kind !== 'place' &&
         online && !latched && topics.length > 0 && (!!pick || !!activeFacets?.some((f) => f.count > 0));
 
     return (
