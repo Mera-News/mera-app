@@ -119,13 +119,13 @@ describe('SourceService.getNewsPublishers', () => {
   it('re-throws a GraphQL error and logs it with the options', async () => {
     server.use(mockGqlError('GetNewsPublishers', 'INTERNAL_SERVER_ERROR', { message: 'publishers query failed' }));
     await expect(SourceService.getNewsPublishers({ countryCode: 'GBR' })).rejects.toThrow('publishers query failed');
-    expectServiceCapture('getNewsPublishers', { options: { countryCode: 'GBR' } });
+    expectServiceCapture('getNewsPublishers', { countryCode: 'GBR' });
   });
 
   it('re-throws a transport failure and logs it', async () => {
     server.use(failTransport('GetNewsPublishers'));
     expect(await rejectionOf(() => SourceService.getNewsPublishers())).toBeInstanceOf(Error);
-    expectServiceCapture('getNewsPublishers', { options: undefined });
+    expectServiceCapture('getNewsPublishers', { countryCode: undefined });
   });
 });
 
@@ -176,13 +176,13 @@ describe('SourceService.searchPublishers', () => {
   it('re-throws a GraphQL error and logs it with the options', async () => {
     server.use(mockGqlError('SearchPublishers', 'INTERNAL_SERVER_ERROR', { message: 'search query failed' }));
     await expect(SourceService.searchPublishers({ query: 'bbc' })).rejects.toThrow('search query failed');
-    expectServiceCapture('searchPublishers', { options: { query: 'bbc' } });
+    expectServiceCapture('searchPublishers', { chars: 3 });
   });
 
   it('re-throws a transport failure and logs it', async () => {
     server.use(failTransport('SearchPublishers'));
     expect(await rejectionOf(() => SourceService.searchPublishers({ query: 'bbc' }))).toBeInstanceOf(Error);
-    expectServiceCapture('searchPublishers', { options: { query: 'bbc' } });
+    expectServiceCapture('searchPublishers', { chars: 3 });
   });
 });
 

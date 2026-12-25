@@ -297,12 +297,15 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
             }
 
             // Log other GraphQL errors to Sentry
-            logger.captureException(new Error(`GraphQL Error: ${JSON.stringify(graphQLError)}`), {
+            // A server's error message can quote the variables sent (search words, topics), so
+            // only a validation failure, which is about the document, keeps its message.
+            logger.captureException(new Error(`GraphQL Error: ${errorCode ?? 'unknown'}`), {
                 tags: { source: 'apollo-error-link', type: 'graphql' },
                 extra: {
                     operationName: operation.operationName,
                     errorCode,
-                    graphQLError: JSON.stringify(graphQLError, null, 2),
+                    path: graphQLError.path,
+                    message: errorCode === 'GRAPHQL_VALIDATION_FAILED' ? graphQLError.message : undefined,
                 },
             });
 

@@ -63,7 +63,7 @@ const PersonaArticleList: React.FC<PersonaArticleListProps> = ({ topicTexts, fac
         } catch (error) {
             logger.captureException(error, {
                 tags: { screen: 'PersonaArticleList', method: 'loadArticles' },
-                extra: { topicTexts },
+                extra: { count: topicTexts.length },
             });
         } finally {
             setIsLoading(false);

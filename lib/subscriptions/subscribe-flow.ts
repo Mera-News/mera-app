@@ -79,7 +79,7 @@ export async function openSubscribePage(
       // Pinned: this message's identity is its text, and it is emitted from
       // an async handler whose live frames vary.
       fingerprint: ['subscription-uri-insecure'],
-      extra: { uri },
+      extra: { scheme: uri.split(':')[0] },
     });
     return false;
   }

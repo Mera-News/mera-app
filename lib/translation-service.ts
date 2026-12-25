@@ -1598,7 +1598,7 @@ export function translateTextDetailed(
                     if (translated == null && wasAway()) return DROPPED;
                     if (translated == null) {
                         logger.warn('[TranslationService] Translation returned no text', {
-                            textPreview: text.slice(0, 20),
+                            chars: text.length,
                             sourceLangCode,
                             targetLangCode,
                             attempt,
@@ -1623,7 +1623,7 @@ export function translateTextDetailed(
                     }
                     if (wasAway()) return DROPPED;
                     logger.warn('[TranslationService] Translation attempt failed', {
-                        textPreview: text.slice(0, 20),
+                        chars: text.length,
                         sourceLangCode,
                         targetLangCode,
                         attempt,
@@ -1648,7 +1648,7 @@ export function translateTextDetailed(
                             // blocks permanently on a timeout. A breadcrumb is the
                             // right weight — this must never page as an error.
                             logger.warn('[TranslationService] Translation timed out', {
-                                textPreview: text.slice(0, 20),
+                                chars: text.length,
                                 sourceLangCode,
                                 targetLangCode,
                                 isProbe,
@@ -1684,14 +1684,14 @@ export function translateTextDetailed(
                                 fingerprint: ['translation-native-cancelled'],
                                 extra: {
                                     message: '[TranslationService] Translation failed',
-                                    textPreview: text.slice(0, 20),
+                                    chars: text.length,
                                     sourceLangCode,
                                     targetLangCode,
                                 },
                             });
                         } else {
                             logger.error('[TranslationService] Translation failed', err as Error, {
-                                textPreview: text.slice(0, 20),
+                                chars: text.length,
                                 sourceLangCode,
                                 targetLangCode,
                                 // The dev console prints extras but not the error's own message.
@@ -1727,7 +1727,7 @@ export function translateTextDetailed(
     // one call the user no longer needs.
     const epoch = isProbe || options.epochScoped === false ? null : getTranslationEpoch();
     const priority = isProbe ? PROBE_PRIORITY : (options.priority ?? 0);
-    const label = `${targetLangCode}:${text.slice(0, 16)}`;
+    const label = `${targetLangCode}:${text.length}`;
     const batchItem: BatchItem = { text, source: keySource, epoch, priority, label, task, onlyWhile: options.onlyWhile };
     const batch: TranslationBatchSpec<BatchItem> | undefined =
         isProbe || textAttempts.get(textKey(text, targetLangCode, keySource))?.noBatch
