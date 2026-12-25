@@ -571,6 +571,22 @@ describe('a trial the server started stays visible', () => {
         ensure.mockRestore();
     });
 
+    it('writes home before the billing read, so a slow read cannot bring a removed home back', async () => {
+        const ensure = jest.spyOn(countryFact, 'ensureCountryFact');
+        let release: () => void = () => undefined;
+        const held = new Promise<void>((resolve) => (release = resolve));
+        server.use(
+            graphql.operation(async ({ operationName }) => {
+                if (operationName.startsWith('GetUserBilling')) await held;
+                return undefined;
+            }),
+        );
+        expect(await startTrial()).toBe('started');
+        await waitFor(() => expect(ensure).toHaveBeenCalledTimes(1));
+        release();
+        ensure.mockRestore();
+    });
+
     it('keeps its end date when a read from before the start is still out', async () => {
         let release: () => void = () => undefined;
         const held = new Promise<void>((resolve) => (release = resolve));

@@ -179,6 +179,8 @@ beforeEach(() => {
     useNetworkStore.setState({ isConnected: true });
     asked = [];
     useSubscriptionStore.getState().reset();
+    // A plan that has answered "no Mera AI"; an unread one is set by the tests about it.
+    useSubscriptionStore.setState({ serverTier: 'none' });
     push.mockClear();
     server.use(
         graphql.operation(({ operationName, variables }) => {
@@ -419,16 +421,18 @@ describe('with Mera AI', () => {
         await onPage('notifications');
     });
 
-    it('a plan that turns off while the facts are open goes on to the reminder', async () => {
+    it('a plan that flickers off while the facts are open leaves the reader there', async () => {
         withAi();
         await setSetting('onboarding_step', 'facts');
         await open();
         await onPage('facts');
         await act(async () => useSubscriptionStore.setState({ serverTier: 'none', serverPaid: false }));
-        await onPage('notifications');
+        await settle();
+        expect(screen.getByTestId('page-facts')).toBeTruthy();
     });
 
     it('a relaunch on the facts waits for the plan, then gives up', async () => {
+        useSubscriptionStore.setState({ serverTier: null });
         await setSetting('onboarding_step', 'facts');
         await open();
         await settle();

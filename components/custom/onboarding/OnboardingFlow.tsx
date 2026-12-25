@@ -9,7 +9,8 @@
 // `markOnboardingStarted` still runs first: without the 'false' row a reader killed after one fact
 // would relaunch as done (onboarding-done.ts). The route is restart-blocked, so no hold is taken.
 //
-// The plan is read at each tap, not from the render: Try turns Mera AI on between the two.
+// The plan is read at each tap, not from the render: Try turns Mera AI on between the two. A plan still
+// unread passes over nothing: the facts and trial pages open and give it 5 s each.
 //
 // Finish is local first: the done row, the step rows cleared, then every
 // server call in the background, and only then the route's onComplete (Feed, feed-sync, RTL restart).
@@ -22,6 +23,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { HEADER_TOP_PAD } from '@/components/custom/nav/PageStrip';
+import MeraLogo from '@/components/custom/MeraLogo';
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { Appear } from '@/components/ui/appear';
 import { AccountService } from '@/lib/account-service';
@@ -120,14 +122,25 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const offer = useServerTrialOffer();
     const meraAi = useMeraAi();
     const trial = meraAi === 'off' && trialOnOffer(offer);
-    // After a relaunch the plan may not be read yet: give it 5 s before the trial page is given up.
-    const [planWaited, setPlanWaited] = useState(false);
+    // A plan still unread gets 5 s from when a page that needs it opens. A page that ran out of them is
+    // passed over until the plan is read, so Back does not bounce off it.
+    const [waited, setWaited] = useState<OnboardingStepId | null>(null);
+    const gaveUp = useRef(new Set<OnboardingStepId>());
     useEffect(() => {
-        const timer = setTimeout(() => setPlanWaited(true), PLAN_WAIT_MS);
-        return () => clearTimeout(timer);
-    }, []);
-    /** Settled that there is no trial here, for a reader resuming on its page. */
-    const noTrial = !trial && (meraAi === 'on' || (offer !== undefined && (meraAi !== 'unknown' || planWaited)));
+        if (step !== 'facts' && step !== 'trial') return undefined;
+        const timer = setTimeout(() => {
+            if (getMeraAi() === 'unknown') gaveUp.current.add(step);
+            setWaited(step);
+        }, PLAN_WAIT_MS);
+        return () => {
+            clearTimeout(timer);
+            setWaited(null);
+        };
+    }, [step]);
+    const late = waited === step;
+    /** Known that there is no trial here: a plan, or an answered offer that is none. */
+    const knownNoTrial = meraAi === 'on' || (offer !== undefined && !trialOnOffer(offer) && (offer !== null || meraAi === 'off'));
+    const noTrial = !trial && (knownNoTrial || late);
     const [articleCount, setArticleCount] = useState<number | null>(null);
     useEffect(() => {
         if (trial) void ArticleService.getRecentArticleCount().then(setArticleCount);
@@ -136,9 +149,25 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     // Null until first read. A page the reader cannot have (a resume, or Mera AI turned off) goes to the next
     // one. A plan that turns on after the facts were passed over moves nobody.
     const facts = useReadFacts();
-    const noAi = meraAi === 'off' || (meraAi === 'unknown' && planWaited);
-    const unfit = (step === 'facts' && noAi) || (step === 'profilePage' && (noAi || facts?.length === 0));
-    const context = (): StepContext => ({ follows, trial, ai: getMeraAi() === 'on', hasFacts: !!facts?.length });
+    // Once the facts page is up, a plan that flickers off keeps the reader and their words on it.
+    const [factsShown, setFactsShown] = useState(false);
+    useEffect(() => {
+        if (step !== 'facts') setFactsShown(false);
+        else if (meraAi === 'on') setFactsShown(true);
+    }, [step, meraAi]);
+    const showFacts = factsShown || meraAi === 'on';
+    const noAi = meraAi === 'off' || (meraAi === 'unknown' && late);
+    const unfit = (step === 'facts' && !showFacts && noAi) || (step === 'profilePage' && (meraAi === 'off' || facts?.length === 0));
+    const context = (): StepContext => {
+        const plan = getMeraAi();
+        const unread = (page: OnboardingStepId) => plan === 'unknown' && !gaveUp.current.has(page);
+        return {
+            follows,
+            trial: unread('trial') ? offer === undefined || offer === null || trialOnOffer(offer) : plan === 'off' && (offer === undefined || trialOnOffer(offer)),
+            ai: plan === 'on' || unread('facts'),
+            hasFacts: !!facts?.length,
+        };
+    };
 
     // Start Mera and the persona load behind whatever step opens (both idempotent), then read the row.
     useEffect(() => {
@@ -205,7 +234,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         }
         return true;
         // eslint-disable-next-line react-hooks/exhaustive-deps -- context() reads only what is listed
-    }, [registry, step, follows, trial, facts, goTo, tapped]);
+    }, [registry, step, follows, offer, facts, goTo, tapped]);
 
     // Only while the setup is on top: the language screen over it has its own Back.
     useFocusEffect(
@@ -274,6 +303,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     onFinish={remind}
                                     onStart={() => void finish()}
                                     ai={meraAi === 'on'}
+                                    showFacts={showFacts}
                                     trial={{ offered: trial, gone: noTrial, articleCount }}
                                 />
                             </View>
@@ -300,11 +330,13 @@ interface PageProps {
     /** The ending's button. */
     onStart: () => void;
     ai: boolean;
+    /** The plan allows the facts page; while it is read, Mera's mark stands in. */
+    showFacts: boolean;
     trial: Pick<TrialStepProps, 'offered' | 'gone' | 'articleCount'>;
 }
 
 /** The page on screen. Its own component, so the tabs start once Explore's stored order is known. */
-function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, trial }: PageProps) {
+function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, showFacts, trial }: PageProps) {
     const { t } = useTranslation();
     const insets = useSafeAreaInsets();
     const keyboard = useKeyboardHeight();
@@ -380,7 +412,13 @@ function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, trial }:
                     </Appear>
                 ) : step === 'facts' ? (
                     <Appear key={step} style={styles.fill}>
-                        {ai ? <SetupFacts {...stepProps} /> : null}
+                        {showFacts ? (
+                            <SetupFacts {...stepProps} />
+                        ) : (
+                            <View style={styles.planWait} testID="setup-facts-plan">
+                                <MeraLogo size={56} animated scrollCards />
+                            </View>
+                        )}
                     </Appear>
                 ) : step === 'ending' ? (
                     <Appear key={step} style={styles.fill}>
@@ -437,6 +475,7 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
 
 const styles = StyleSheet.create({
     fill: { flex: 1 },
+    planWait: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     explore: { flex: 1, paddingHorizontal: SIDE },
     asking: { paddingTop: 8 },
     // The preview brings its own margins.

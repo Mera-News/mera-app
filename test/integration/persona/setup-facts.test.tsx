@@ -18,6 +18,7 @@ import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { countryFactStatement } from '@/lib/onboarding-data/progress';
+import { inHomeQueue } from '@/lib/subscription/ensure-country-fact';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { toastManager } from '@/lib/toast-manager';
@@ -338,6 +339,26 @@ it("two homes in one sentence are added, never put in place of the reader's own 
     expect(await statements()).toEqual(['I live in Alphaville and Betaville', own]);
 });
 
+it('the home to replace is chosen when the save gets its turn', async () => {
+    // A fact of the reader's own: the page opens on the question, with no home yet.
+    await addFact(BEES);
+    await open();
+    await ask();
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    // Another writer (a trial's home) is in the queue ahead of the save.
+    void inHomeQueue(async () => {
+        await held;
+        await home();
+    });
+    mockClean.mockResolvedValue([{ statement: 'Lives in Alphaville', same: true, skillId: 'topics/residence' }]);
+    await handIn('i live in Alphaville');
+    await act(() => new Promise<void>((resolve) => setTimeout(resolve, 300)));
+    await act(async () => release());
+    await saved();
+    expect(await statements()).toEqual(['Lives in Alphaville', BEES]);
+});
+
 it('a screen reader is moved to each new fact and told what the page is doing', async () => {
     const said = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
     const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => undefined);
@@ -469,6 +490,36 @@ it("a home that replaced the country's comes back with Back", async () => {
     expect(await back()).toBe(false);
 });
 
+// After a home is replaced the flow counts the new home's country: the page is opened again with it.
+it.each([
+    ["the country's own sentence", NL],
+    ['a home the reader typed', 'Lives in Gammaville'],
+])('a replaced home comes back exactly as it was, %s', async (_name, old) => {
+    await addFact(old, {}, { attribute: CANONICAL_LOCATION_KEY }, { topicsStatus: 'pending' });
+    await addFact(BEES);
+    await saveOnboardingCountry('NL');
+    const view = await open();
+    await ask();
+    const moved = countryFactStatement('DE')!;
+    mockClean.mockResolvedValue([{ statement: moved, same: true, skillId: 'topics/residence' }]);
+    await handIn('i live in Germany');
+    // A home the reader wrote is replaced only from the fact card.
+    if (old !== NL) {
+        const replace = await screen.findByTestId('fact-choice-add-0', undefined, { timeout: 4000 });
+        await waitFor(() => expect(replace).toBeEnabled());
+        await act(async () => void fireEvent.press(replace));
+    }
+    await saved();
+    expect(await statements()).toEqual([moved, BEES].sort());
+    await view.unmount();
+    action = null;
+    registry = createBackRegistry();
+    await open('DE');
+    await topicsView().catch(() => screen.findByTestId('onboarding-thinking'));
+    expect(await back()).toBe(true);
+    await waitFor(async () => expect(await statements()).toEqual([old, BEES].sort()));
+});
+
 it('Back, then the same words again: a new fact, not the one that was going', async () => {
     await toAsk();
     sameReading(BEES);
@@ -483,12 +534,14 @@ it('Back, then the same words again: a new fact, not the one that was going', as
 });
 
 it("Back after the country changed restores the new country's home", async () => {
+    await saveOnboardingCountry('NL');
     const view = await toAsk();
     mockClean.mockResolvedValue([{ statement: 'Lives in Alphaville', same: true, skillId: 'topics/residence' }]);
     await handIn('i live in Alphaville');
     await saved();
     await view.unmount();
     registry = createBackRegistry();
+    await saveOnboardingCountry('BE');
     await open('BE');
     await screen.findByRole('header', undefined, { timeout: 4000 });
     expect(await back()).toBe(true);

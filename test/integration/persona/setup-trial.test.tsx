@@ -67,7 +67,7 @@ const offer = (eligible: boolean, paid = false) =>
 const count = (n: number) => mockGql('GetRecentArticleCount', { recentArticleCount: n });
 
 /** Opens setup on a stored step, as after a relaunch. */
-async function openAt(step: 'trial' | 'notifications') {
+async function openAt(step: 'follow' | 'facts' | 'trial' | 'notifications') {
     await writeOnboardingStep(step);
     await render(
         <GestureHandlerRootView>
@@ -226,7 +226,51 @@ it('goes on to the reminder when the plan is still unknown after 5 seconds', asy
     planUnknown();
     await openAt('trial');
     await onTrial();
+    // Then the facts page takes its own 5 seconds.
+    await screen.findByTestId('setup-facts-plan', {}, { timeout: 7000 });
     expect(await screen.findByTestId('page-notifications', {}, { timeout: 7000 })).toBeTruthy();
+});
+
+const onPlanWait = () => screen.findByTestId('setup-facts-plan');
+const planArrives = (tier: 'free' | 'individual') => act(async () => useSubscriptionStore.setState({ serverTier: tier }));
+
+it('an unread plan opens the trial page and the facts page instead of passing over them', async () => {
+    planUnknown();
+    await openAt('follow');
+    await press('onboarding-skip');
+    await onTrial();
+    await press('setup-trial-continue');
+    // Mera's mark while the plan is read.
+    await onPlanWait();
+    await planArrives('individual');
+    await onFacts();
+});
+
+it("each page counts its own 5 seconds, then moves on, and Back does not bounce off it", async () => {
+    planUnknown();
+    await openAt('follow');
+    // Longer than the wait, spent on an earlier page.
+    await act(() => new Promise<void>((resolve) => setTimeout(resolve, 5500)));
+    await press('onboarding-skip');
+    await onTrial();
+    await settle();
+    expect(screen.queryByTestId('page-notifications')).toBeNull();
+    await screen.findByTestId('setup-facts-plan', {}, { timeout: 7000 });
+    expect(await screen.findByTestId('page-notifications', {}, { timeout: 7000 })).toBeTruthy();
+    await press('onboarding-back');
+    await settle();
+    expect(screen.queryByTestId('page-notifications')).toBeNull();
+    expect(screen.queryByTestId('setup-facts-plan')).toBeNull();
+    expect(screen.queryByTestId('onboarding-trial')).toBeNull();
+});
+
+it('a brief "off" does not throw the reader off the facts page', async () => {
+    useSubscriptionStore.setState({ serverTier: 'individual' });
+    await openAt('facts');
+    await onFacts();
+    await planArrives('free');
+    await settle();
+    expect(screen.getByTestId('page-facts')).toBeTruthy();
 });
 
 it('goes on by itself when a start that ran out of time succeeds', async () => {

@@ -337,17 +337,18 @@ function turnOn(left: () => boolean): void {
   if (!already) void finishStart(left);
 }
 
-/** After "started": the billing read, the home fact for the saved country and a feed sync. */
+/** After "started": the home fact for the saved country, the billing read and a feed sync. */
 async function finishStart(left: () => boolean): Promise<void> {
   try {
+    // Home first: written after the billing read, it would bring back a home the reader removed meanwhile.
+    await ensureCountryFact().catch((error: unknown) =>
+      logger.captureException(error, { tags: { service: 'trial', method: 'ensureCountryFact' } }),
+    );
     // The billing read supplies the tier and the offer's own numbers.
     const { syncEntitlement } = require('@/lib/subscription/entitlement-sync') as typeof import('@/lib/subscription/entitlement-sync');
     // Its reads retry for minutes on a dead line; a late answer still lands in the store.
     await within(TRIAL_START_TIMEOUT_MS, syncEntitlement({ force: true }), undefined);
     if (left()) return;
-    await ensureCountryFact().catch((error: unknown) =>
-      logger.captureException(error, { tags: { service: 'trial', method: 'ensureCountryFact' } }),
-    );
     // Rows stored while Free are unscored; sync now. Lazy: the scheduler opens the database.
     await require('@/lib/scheduler/AppScheduler').AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true });
   } catch {

@@ -99,9 +99,8 @@ export default function Onboarding() {
         router.replace({ pathname: "/login", params: { reauth: "1" } });
     }, []);
 
-    // ALWAYS the Feed (D3), and start the first sync NOW. Onboarding collects no
-    // facts: `land` opens For You's Profile page with the Add a fact sheet when
-    // Mera AI is on, the locked For You screen when it is off. The
+    // ALWAYS the Feed tab (D3), and start the first sync NOW. `land` goes on to
+    // Explore from there when Mera AI is off, and opens no sheet. The
     // startup-tab preference (lib/navigation/startup-tab.ts) is deliberately NOT
     // consulted: it answers "where do I like to start when I open the app", and
     // it is applied on the returning-user path in app/logged-in/index.tsx. This
