@@ -77,7 +77,7 @@ describe('useFeedCounts', () => {
 
     const { result } = await renderHook(() => useFeedCounts());
 
-    expect(result.current).toEqual({ articleCount: 42, analysedCount: 2, relevantCount: 1, readCount: 1 });
+    expect(result.current).toEqual({ articleCount: 42, analysedCount: 2, relevantCount: 1, readCount: 1, hasStories: true });
   });
 
   it('raises the read count the moment a story is opened, never past the relevant count', async () => {
@@ -98,11 +98,11 @@ describe('useFeedCounts', () => {
 
   it('follows new suggestions in the store', async () => {
     const { result } = await renderHook(() => useFeedCounts());
-    expect(result.current).toEqual({ articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 });
+    expect(result.current).toEqual({ articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0, hasStories: false });
 
     await act(() => useForYouStore.setState({ articleCount: 3, suggestions: asStore([row('a', 1, 0.9)]) }));
 
-    expect(result.current).toEqual({ articleCount: 3, analysedCount: 1, relevantCount: 1, readCount: 0 });
+    expect(result.current).toEqual({ articleCount: 3, analysedCount: 1, relevantCount: 1, readCount: 0, hasStories: true });
   });
 
   it('drops a row out of the 24h window when the minute rolls over, and not before', async () => {

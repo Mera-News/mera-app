@@ -3,6 +3,10 @@
 // Feed's stats card (sentence and details), Manage subscription's tiles and
 // the observability screen.
 //
+// `relevantCount` is the Feed's ONE number for what is relevant (owner): the bar,
+// the sentence, the panel rows and Manage subscription all quote it. No surface
+// counts grouped stories or a longer window beside it.
+//
 // ALL FOUR ARE THE LAST 24 HOURS (owner), so the sentence is true as read.
 // `articleCount` is the SERVER's recentArticleCount, a hard 24h count
 // (CUTOFF_HOURS = 24 in mera-server articles-for-topics.service.ts), written
@@ -15,6 +19,7 @@
 // just not in these counts. Do not widen this window back to 48h to "match"
 // the feed: the copy says 24 hours.
 import { useSyncExternalStore } from 'react';
+import { useFeedSyncRunning, useIsFeedProcessing } from '@/components/custom/FeedSyncIndicator';
 import { ArticleSuggestionStatus } from '@/lib/database/article-suggestion-status';
 import { relevancePassesGate } from '@/lib/stores/fact-rows-selector';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
@@ -53,6 +58,8 @@ export interface FeedCounts {
    *  counting it here would make the sentence's own arithmetic ("K relevant,
    *  you read R") read as a contradiction. */
   readCount: number;
+  /** The Feed lists a scored story of any age it keeps, so a zero above it would read as false. */
+  hasStories: boolean;
 }
 
 export interface ComputeFeedCountsOptions {
@@ -152,6 +159,7 @@ function subscribeMinute(listener: () => void): () => void {
   }
   return () => {
     minuteListeners.delete(listener);
+    if (minuteListeners.size === 0) runFloor = 0;
     if (minuteListeners.size === 0 && minuteTimer !== null) {
       clearInterval(minuteTimer);
       minuteTimer = null;
@@ -176,9 +184,18 @@ let memo: {
   result: { analysedCount: number; relevantCount: number; readCount: number };
 } | null = null;
 
+// Rows are rescored and age out under a run; while one is in flight the relevant
+// count only goes up. One floor, so every surface quotes the same number.
+let runFloor = 0;
+function heldDuringRun(running: boolean, count: number): number {
+  runFloor = running ? Math.max(runFloor, count) : 0;
+  return running ? runFloor : count;
+}
+
 /** Exported for tests only: forget the shared result between cases. */
 export function resetFeedCountsMemoForTest(): void {
   memo = null;
+  runFloor = 0;
 }
 
 function sharedCounts(
@@ -214,5 +231,20 @@ export function useFeedCounts(): FeedCounts {
     minute,
   );
 
-  return { articleCount, analysedCount, relevantCount, readCount };
+  const syncing = useFeedSyncRunning();
+  const processing = useIsFeedProcessing();
+  const hasStories = suggestions.some(
+    (s) =>
+      (s.status === ArticleSuggestionStatus.Complete || s.status === ArticleSuggestionStatus.ReasonPending) &&
+      relevancePassesGate(s),
+  );
+
+  return {
+    articleCount,
+    analysedCount,
+    // An emptied pool (data cleared, account switched) drops the floor at once.
+    relevantCount: heldDuringRun((syncing || processing) && suggestions.length > 0, relevantCount),
+    readCount,
+    hasStories,
+  };
 }

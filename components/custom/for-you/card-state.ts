@@ -15,7 +15,7 @@
 //               connection, so the card leads with the offline line instead
 //
 // The limit, then the error, then a failed refresh win over everything. The zeros never show while a
-// run is in flight (the statsSync* sentence speaks) or with no facts (the
+// run is in flight, above a Feed that lists stories, or with no facts (the
 // no-facts card owns the Feed).
 
 import type { Lane } from '@/lib/llm/router/lanes';
@@ -103,6 +103,8 @@ export interface CardStateInput {
   readonly analysedCount: number;
   readonly relevantCount: number;
   readonly syncFailure: SyncFailure | null;
+  /** The Feed lists scored stories, older than the counted 24 hours included: no zero state above them. */
+  readonly hasStories?: boolean;
   /** Down lanes that apply to this reader (`outageLanesOf`); absent means none. */
   readonly outageLanes?: readonly OutageLane[];
 }
@@ -113,19 +115,16 @@ export function cardState(i: CardStateInput): CardState | null {
   if (i.mode === 'error') return 'error';
   if (syncFailureKey(i.syncFailure)) return 'syncFailed';
   if (i.noFacts || (i.mode !== 'idle' && i.mode !== 'deferred')) return null;
+  // Stored stories with no published count too: the count is read after them on a launch.
+  if (i.hasStories || i.relevantCount > 0) return null;
   const zero: CardState | null =
     i.articleCount === 0
-      ? // Stored stories with no published count: the count is read after them on a launch.
-        i.relevantCount > 0
-        ? null
-        : 'fetched'
+      ? 'fetched'
       : i.analysedCount === 0
         ? i.mode === 'idle'
           ? 'analysed'
           : null
-        : i.relevantCount === 0
-          ? 'relevant'
-          : null;
+        : 'relevant';
   return zero && i.offline ? 'offline' : zero;
 }
 

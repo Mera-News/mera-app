@@ -2,7 +2,6 @@
 // new picks inserted live below the screen by default; with automatic insert off they wait behind
 // the pill. Nothing on screen moves when picks arrive. Driven through useFeedScreen with the real
 // stores, the in-memory DB and the list's own viewability pairs.
-import { computeStoryCounts } from '@/components/custom/for-you/use-story-counts';
 import {
   resetFeedViewPrefs,
   setFeedAlgo,
@@ -14,6 +13,8 @@ import { loadSuggestions } from '@/lib/database/services/article-suggestion-read
 import { batchMarkScoreFailed } from '@/lib/database/services/article-suggestion-scoring-writes';
 import { upsertLocation } from '@/lib/database/services/location-service';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
+import { buildReadSnapshot } from '@/lib/feed-ordering/read-snapshot';
+import { buildFeedList } from '@/lib/stores/feed-list-selector';
 import { useFeedOrderStore } from '@/lib/stores/feed-order-store';
 import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
@@ -467,13 +468,18 @@ describe('automatic insert off: new picks wait behind the pill', () => {
     return feed;
   }
 
-  /** The Feed bar's "N stories for you" is what the list renders as picks plus what the pill holds. */
-  function expectBarMatches(feed: Feed) {
-    const { storyCount } = computeStoryCounts(useForYouStore.getState().suggestions, {
-      nowMs: Date.now(),
-      openedArticleIds: new Set(),
+  /** Every story the Feed would list is rendered as a pick or held by the pill. */
+  function expectAllAccounted(feed: Feed) {
+    const read = buildReadSnapshot(
+      useFeedOrderStore.getState().cardStates,
+      useOpenedStoriesStore.getState().ids,
+      useForYouStore.getState().suggestions,
+    );
+    const stories = buildFeedList(useForYouStore.getState().suggestions, new Set(), Date.now(), null, {
+      includeReasonPending: true,
+      read,
     });
-    expect(storyCount).toBe(feed.result.current.scoredCount + held(feed));
+    expect(stories.length).toBe(feed.result.current.scoredCount + held(feed));
   }
 
   it('after the first run, an arrival is held and nothing rendered moves', async () => {
@@ -506,7 +512,7 @@ describe('automatic insert off: new picks wait behind the pill', () => {
     const feed = await mountClosed();
     await onScreen(feed, feed.ids().slice(0, 2));
     await pickArrives('hot');
-    expectBarMatches(feed);
+    expectAllAccounted(feed);
   });
 
   it('opening on a screenful of stored picks: an arrival during the first run waits behind the pill', async () => {

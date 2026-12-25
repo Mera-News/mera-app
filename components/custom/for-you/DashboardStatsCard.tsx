@@ -36,7 +36,7 @@ import FeedStatsSentence from './FeedStatsSentence';
 import FeedStatusDetails, { AnalysingProgress, FeedStatusActions, ReadHoldFooter } from './FeedStatusDetails';
 import { markTone } from './card-state';
 import { useFeedIssue, useStatsCardLead } from './use-stats-card-lead';
-import { useStoryCounts } from './use-story-counts';
+import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { OutageHelp, OutageHelpModal } from './OutageHelp';
@@ -129,9 +129,9 @@ export function useStatsCardItem(empty: boolean, hasRows: boolean): React.ReactE
 
 export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID = 'dashboard-stats-card' }) => {
     const { t } = useTranslation();
-    const { storyCount } = useStoryCounts();
+    const { articleCount, relevantCount, hasStories } = useFeedCounts();
     const appLanguage = useAppLanguage();
-    const { mode, outageLanes, articleCount, state, zeroText, stateLabel, barKey, barLine, processing, gap, upsell } = useStatsCardLead();
+    const { mode, outageLanes, state, zeroText, stateLabel, barKey, barLine, processing, gap, upsell } = useStatsCardLead();
     // Level 1 owns the hold's upgrade (owner): the gap bar and the one button.
     const upgradeFrom = useUpgradeFrom();
     const expanded = useFeedStatusCard((s) => s.expanded);
@@ -142,10 +142,10 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
     const closeHelp = useCallback(() => setHelpOpen(false), []);
     const toggle = useCallback(() => setStatusCardExpanded(!useFeedStatusCard.getState().expanded), []);
 
-    // The bar's line: a state's short label, else how many stories the Feed
-    // lists. With no counts yet, the status label ("being analysed") stays.
-    const barStories = barKey === 'stories' || (!barKey && (articleCount > 0 || storyCount > 0));
-    const line = barLine ?? (barStories ? t('feed.bar.stories', { count: storyCount, formatted: formatCount(storyCount, appLanguage) }) : stateLabel);
+    // The bar's line: a state's short label, else the relevant count. With no
+    // counts yet, or a zero above older stories, the status label stays.
+    const barStories = relevantCount > 0 || (!hasStories && (barKey === 'stories' || (!barKey && articleCount > 0)));
+    const line = barLine ?? (barStories ? t('feed.bar.stories', { count: relevantCount, formatted: formatCount(relevantCount, appLanguage) }) : stateLabel);
     // The state's full sentence opens the panel, unless the bar already says it.
     const message = zeroText && zeroText !== line ? zeroText : null;
     const lineInk = markTone(state) === 'alert' ? colors.ink2 : colors.ink;
@@ -156,7 +156,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                     {message}
                 </Text>
             ) : null}
-            <FeedStatsSentence syncing={processing} className="text-ink-3" testID="feed-status-counts" />
+            <FeedStatsSentence className="text-ink-3" testID="feed-status-counts" />
             <FeedStatusDetails mode={mode} />
             {processing && state !== 'outage' ? <AnalysingProgress /> : null}
             <FeedStatusActions mode={mode} />

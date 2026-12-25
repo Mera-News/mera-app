@@ -1,5 +1,5 @@
 // The Feed bar (owner): a slim bar over the list, no box. Collapsed it says how many stories; the
-// counts sentence is one tap down. Faked at the edges: reanimated, the logo, the glass, the story count.
+// counts sentence is one tap down. Faked at the edges: reanimated, the logo, the glass, the counts.
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
@@ -43,17 +43,13 @@ jest.mock('@/components/ui/shimmer', () => {
 jest.mock('@/lib/mera-protocol-toolkit/core/systemRequirements', () => ({
   checkRequirements: jest.fn(() => Promise.resolve({ supported: false })),
 }));
-let mockStories = 19;
-let mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 39, readCount: 0 };
+let mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 19, readCount: 4 };
 jest.mock('@/lib/hooks/use-feed-counts', () => ({
   ...jest.requireActual('@/lib/hooks/use-feed-counts'),
   useFeedCounts: () => mockCounts,
 }));
 
-jest.mock('@/components/custom/for-you/use-story-counts', () => ({
-  ...jest.requireActual('@/components/custom/for-you/use-story-counts'),
-  useStoryCounts: () => ({ storyCount: mockStories, storyReadCount: 4 }),
-}));
+
 
 jest.setTimeout(60_000);
 
@@ -66,9 +62,8 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
-  mockStories = 19;
   useSchedulerStore.setState({ taskCurrentStatus: {} });
-  mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 39, readCount: 0 };
+  mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 19, readCount: 4 };
   useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
 });
 
@@ -101,7 +96,6 @@ it('the bar has no fill, border or radius, only a hairline under it', async () =
 
 it('with nothing yet, says it cannot reach the news only once a refresh has ended', async () => {
   mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
-  mockStories = 0;
   await addFact('I follow racing');
   await render(<DashboardStatsCard testID="feed-status-card" />);
   await act(async () => {});
@@ -114,7 +108,6 @@ it('with nothing yet, says it cannot reach the news only once a refresh has ende
 
 it('a refresh that never starts (sign-in failed, refreshes paused) counts as failed after a short wait', async () => {
   mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
-  mockStories = 0;
   await addFact('I follow racing');
   jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
   try {
@@ -130,7 +123,6 @@ it('a refresh that never starts (sign-in failed, refreshes paused) counts as fai
 
 it('a stuck state keeps the bar to one short line; the full message waits in the panel', async () => {
   mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
-  mockStories = 0;
   useSchedulerStore.setState({ taskCurrentStatus: { 'feed-sync': 'completed' } });
   // The test database is emptied between tests; the zero states need a fact.
   await addFact('I follow racing');

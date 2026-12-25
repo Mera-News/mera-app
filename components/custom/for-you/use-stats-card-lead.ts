@@ -1,7 +1,6 @@
 import React from 'react';
 import { useHasFactsOrPlaces } from '@/components/custom/for-you/use-has-facts-or-places';
 import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
-import { useStoryCounts } from './use-story-counts';
 import { useFeedStatusMode } from '@/lib/hooks/use-feed-status-mode';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useFeedSyncAttempted } from '@/components/custom/FeedSyncIndicator';
@@ -90,9 +89,7 @@ export function useStatsCardLead() {
     // `a11yStateKey` is computed from the mode; see its own note on `tAny`.
     const tAny = t as unknown as (key: string) => string;
     const feedMode = useFeedStatusMode();
-    const { articleCount, analysedCount } = useFeedCounts();
-    // "None look relevant" keys on the stories the sentence counts, so the two never disagree.
-    const { storyCount } = useStoryCounts();
+    const { articleCount, analysedCount, relevantCount, hasStories } = useFeedCounts();
     // Not the list's emptiness (an empty Feed past a run, exactly where a zero needs
     // explaining): with no facts at all the no-facts card owns the Feed.
     const noFacts = useHasFactsOrPlaces() === false;
@@ -100,7 +97,7 @@ export function useStatsCardLead() {
     const syncFailure = syncFailureOf(useForYouSyncStatusMessage());
     const outageLanes = useOutageLanes();
     const attempted = useFeedSyncAttempted();
-    const found = cardState({ mode: feedMode, noFacts, offline, articleCount, analysedCount, relevantCount: storyCount, syncFailure, outageLanes });
+    const found = cardState({ mode: feedMode, noFacts, offline, articleCount, analysedCount, relevantCount, hasStories, syncFailure, outageLanes });
     // Nothing stored and no refresh has ended yet in this launch: still loading, not "can't reach the news".
     const waiting = found === 'fetched' && !attempted;
     const state = waiting ? null : found;
@@ -121,5 +118,5 @@ export function useStatsCardLead() {
         state === 'limited' && upgradeFrom !== null && unread != null && unread > 0
             ? t('feed.readHold.upsell', { count: unread, formatted: formatCount(unread, appLanguage) })
             : null;
-    return { mode, outageLanes, articleCount, state, zeroText, stateLabel, barKey, barLine, processing, gap, upsell };
+    return { mode, outageLanes, state, zeroText, stateLabel, barKey, barLine, processing, gap, upsell };
 }

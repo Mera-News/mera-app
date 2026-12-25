@@ -16,7 +16,6 @@
 
 import { Text } from '@/components/ui/text';
 import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
-import { useStoryCounts } from './use-story-counts';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { joinClauses } from './card-state';
@@ -25,13 +24,10 @@ import { useTranslation } from 'react-i18next';
 
 interface FeedStatsSentenceProps {
   className?: string;
-  /** While a run is in flight: "N articles are being analysed for you, from M
-   *  published in the last 24 hours. K look relevant so far." */
-  syncing?: boolean;
   testID?: string;
 }
 
-/** The five clause keys, spelled out as literals so the typed `t()` still
+/** The clause keys, spelled out as literals so the typed `t()` still
  *  checks them — a plain `string` parameter drops to the overload that demands
  *  a default value. */
 type StatsClauseKey =
@@ -39,10 +35,7 @@ type StatsClauseKey =
   | 'feed.statsPublishedPending'
   | 'feed.statsAnalysed'
   | 'feed.statsStories'
-  | 'feed.statsRead'
-  | 'feed.statsSyncAnalysing'
-  | 'feed.statsSyncFrom'
-  | 'feed.statsSyncStories';
+  | 'feed.statsRead';
 
 const TABULAR = { fontVariant: ['tabular-nums' as const] };
 
@@ -51,14 +44,11 @@ const FeedStatsSentence: React.FC<FeedStatsSentenceProps> = ({
   // sentence is translated into 20 languages, and Devanagari/Thai marks sit
   // above it. The `md` token's own 24px line box applies instead.
   className = 'text-ink-3',
-  syncing = false,
   testID,
 }) => {
   const { t, i18n } = useTranslation();
   const appLanguage = useAppLanguage();
-  const { articleCount, analysedCount } = useFeedCounts();
-  // The last two clauses count STORIES, as the Feed lists them (use-story-counts).
-  const { storyCount, storyReadCount } = useStoryCounts();
+  const { articleCount, analysedCount, relevantCount, readCount, hasStories } = useFeedCounts();
 
   const clause = (key: StatsClauseKey, count: number) =>
     t(key, { count, formatted: formatCount(count, appLanguage) });
@@ -80,26 +70,18 @@ const FeedStatsSentence: React.FC<FeedStatsSentenceProps> = ({
   // less than nothing does.
   if (articleCount === 0) return null;
 
-  // Nothing scored yet: the published count is the only honest number, so the
-  // sentence is that clause alone (it carries its own full stop).
+  // Nothing scored yet, or none relevant in 24 hours above a Feed of older stories: the
+  // published count alone (it carries its own full stop). The same sentence during a run:
+  // every number is what is done so far.
   const sentence =
-    analysedCount === 0
+    analysedCount === 0 || (relevantCount === 0 && hasStories)
       ? clause('feed.statsPublishedPending', articleCount)
-      : syncing
-      ? joinClauses(
-          [
-            clause('feed.statsSyncAnalysing', analysedCount),
-            clause('feed.statsSyncFrom', articleCount),
-            clause('feed.statsSyncStories', storyCount),
-          ],
-          i18n.language,
-        )
       : joinClauses(
           [
             clause('feed.statsPublished', articleCount),
             clause('feed.statsAnalysed', analysedCount),
-            clause('feed.statsStories', storyCount),
-            clause('feed.statsRead', storyReadCount),
+            clause('feed.statsStories', relevantCount),
+            clause('feed.statsRead', readCount),
           ],
           i18n.language,
         );
