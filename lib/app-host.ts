@@ -52,6 +52,10 @@ const onDeviceModel: OnDeviceModel = {
 
 /** The app's own entries in hydrateAllStores; each one settles on its own and a failure is reported. */
 async function hydrateAppState(): Promise<void> {
+  // The Explore tabs' one-time move. Not awaited: no first screen needs it. It runs after the publisher
+  // names are loaded (the client loads them beside this function, so ask for them here).
+  const { ensurePublicationTabs } = require('@/lib/explore/publication-tabs');
+  void require('@/lib/database/services/publisher-source-names').hydratePublisherSourceNames().then(ensurePublicationTabs);
   const results = await Promise.allSettled([
     require('@/lib/stores/display-prefs-store').useDisplayPrefsStore.getState().hydrate(),
     require('@/lib/stores/text-scale-store').useTextScaleStore.getState().hydrate(),
