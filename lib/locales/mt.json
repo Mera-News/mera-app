@@ -394,7 +394,8 @@
       "stories_many": "{{formatted}} storja għalik",
       "stories_other": "{{formatted}} stejjer għalik",
       "cantReach": "Ma nistgħux nilħqu l-aħbarijiet"
-    }
+    },
+    "improvingTranslation": "It-traduzzjoni qed titjieb"
   },
   "relevance": {
     "emergency": "Emerġenza",

@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} artikel för dig",
       "stories_other": "{{formatted}} artiklar för dig",
       "cantReach": "Kan inte nå nyheterna"
-    }
+    },
+    "improvingTranslation": "Översättningen förbättras"
   },
   "relevance": {
     "emergency": "Akut",

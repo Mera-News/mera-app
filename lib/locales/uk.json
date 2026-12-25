@@ -338,7 +338,8 @@
       "stories_one": "{{formatted}} новина для вас",
       "stories_other": "{{formatted}} новин для вас",
       "cantReach": "Не вдається завантажити новини"
-    }
+    },
+    "improvingTranslation": "Покращуємо переклад"
   },
   "relevance": {
     "emergency": "Надзвичайна подія",

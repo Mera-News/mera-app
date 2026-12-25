@@ -394,7 +394,8 @@
       "stories_many": "{{formatted}} scéal duit",
       "stories_other": "{{formatted}} scéal duit",
       "cantReach": "Ní féidir an nuacht a bhaint amach"
-    }
+    },
+    "improvingTranslation": "Aistriúchán á fheabhsú"
   },
   "relevance": {
     "emergency": "Éigeantas",

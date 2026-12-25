@@ -371,7 +371,8 @@
       "stories_many": "{{formatted}} článku pro vás",
       "stories_other": "{{formatted}} článků pro vás",
       "cantReach": "Nelze se připojit ke zprávám"
-    }
+    },
+    "improvingTranslation": "Vylepšování překladu"
   },
   "relevance": {
     "emergency": "Naléhavé",

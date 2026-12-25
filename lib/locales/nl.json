@@ -288,7 +288,8 @@
       "stories_one": "{{formatted}} verhaal voor jou",
       "stories_other": "{{formatted}} verhalen voor jou",
       "cantReach": "Geen verbinding met het nieuws"
-    }
+    },
+    "improvingTranslation": "Vertaling wordt verbeterd"
   },
   "relevance": {
     "emergency": "Noodgeval",

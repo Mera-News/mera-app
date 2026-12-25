@@ -361,7 +361,8 @@
       "stories_one": "{{formatted}} قصة لك",
       "stories_other": "{{formatted}} قصص لك",
       "cantReach": "لا يمكن الوصول إلى الأخبار حاليًا"
-    }
+    },
+    "improvingTranslation": "جارٍ تحسين الترجمة"
   },
   "relevance": {
     "emergency": "طارئ",

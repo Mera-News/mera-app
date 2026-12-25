@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} frétt fyrir þig",
       "stories_other": "{{formatted}} fréttir fyrir þig",
       "cantReach": "Næ ekki sambandi við fréttirnar"
-    }
+    },
+    "improvingTranslation": "Verið að bæta þýðinguna"
   },
   "relevance": {
     "emergency": "Brýnt",

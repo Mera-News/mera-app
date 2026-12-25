@@ -7,6 +7,7 @@ import LanguageChip from '@/components/custom/browser/LanguageChip';
 import PageScan from '@/components/custom/browser/PageScan';
 import TranslatingSweep from '@/components/custom/browser/TranslatingSweep';
 import { useBrowserScreen, type BrowserParams } from '@/components/custom/browser/useBrowserScreen';
+import ImprovingTranslationIcon from '@/components/custom/ImprovingTranslationIcon';
 import ToastDeck from '@/components/custom/toast/ToastDeck';
 import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
@@ -100,8 +101,9 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           elevation: 2,
         }}
       >
-        {/* While a page translates or the cloud sharpens it, the bar says so (owner): the sweep fills the bar behind its icons, the words in place of the host. */}
-        {b.working ? <TranslatingSweep /> : null}
+        {/* The bar says when a page is being worked on (owner), with words in place of the host: a sweep behind
+            the icons while it translates, the redrawn translate glyph while the cloud sharpens it. */}
+        {b.working === 'translating' ? <TranslatingSweep /> : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }}>
         <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={b.back} />
         <View
@@ -109,6 +111,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           accessible
           accessibilityLabel={b.working ? t(b.working === 'translating' ? 'browser.bar.translating' : 'browser.bar.sharpening') : b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}
         >
+          {b.working === 'refining' ? <ImprovingTranslationIcon working /> : null}
           {b.working ? (
             // Two lines at 13/18 fit the 44pt row, so long translations (de, kn) wrap before they cut.
             <Text testID="browser-translating" numberOfLines={2} style={{ flexShrink: 1, color: colors.ink, fontSize: 13, lineHeight: 18 }}>

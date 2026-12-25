@@ -338,7 +338,8 @@
       "stories_one": "{{formatted}} материал для вас",
       "stories_other": "{{formatted}} материалов для вас",
       "cantReach": "Сейчас не получается загрузить новости"
-    }
+    },
+    "improvingTranslation": "Улучшаем перевод"
   },
   "relevance": {
     "emergency": "Экстренное",

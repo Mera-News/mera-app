@@ -325,7 +325,8 @@
       "stories_one": "আপনার জন্য {{formatted}}টি খবর",
       "stories_other": "আপনার জন্য {{formatted}}টি খবর",
       "cantReach": "খবরে পৌঁছানো যাচ্ছে না"
-    }
+    },
+    "improvingTranslation": "অনুবাদ উন্নত করা হচ্ছে"
   },
   "relevance": {
     "emergency": "জরুরি",

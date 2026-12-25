@@ -288,7 +288,8 @@
       "stories_one": "{{formatted}} Meldung für dich",
       "stories_other": "{{formatted}} Meldungen für dich",
       "cantReach": "Nachrichten gerade nicht erreichbar"
-    }
+    },
+    "improvingTranslation": "Übersetzung wird verbessert"
   },
   "relevance": {
     "emergency": "Notfall",

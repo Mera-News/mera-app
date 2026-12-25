@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} история за теб",
       "stories_other": "{{formatted}} истории за теб",
       "cantReach": "Не може да се достигнат новините"
-    }
+    },
+    "improvingTranslation": "Преводът се подобрява"
   },
   "relevance": {
     "emergency": "Спешно",

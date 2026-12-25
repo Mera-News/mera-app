@@ -325,7 +325,8 @@
       "stories_one": "మీ కోసం {{formatted}} కథనం",
       "stories_other": "మీ కోసం {{formatted}} కథనాలు",
       "cantReach": "వార్తలను చేరుకోలేకపోతోంది"
-    }
+    },
+    "improvingTranslation": "అనువాదాన్ని మెరుగుపరుస్తున్నాం"
   },
   "relevance": {
     "emergency": "అత్యవసరం",

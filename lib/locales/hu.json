@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} történet neked",
       "stories_other": "{{formatted}} történet neked",
       "cantReach": "Nem sikerül elérni a híreket."
-    }
+    },
+    "improvingTranslation": "Fordítás javítása"
   },
   "relevance": {
     "emergency": "Sürgős",

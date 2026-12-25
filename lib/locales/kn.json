@@ -325,7 +325,8 @@
       "stories_one": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿ",
       "stories_other": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿಗಳು",
       "cantReach": "ಸುದ್ದಿಗಳನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
-    }
+    },
+    "improvingTranslation": "ಅನುವಾದವನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ"
   },
   "relevance": {
     "emergency": "ತುರ್ತು",

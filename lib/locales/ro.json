@@ -348,7 +348,8 @@
       "stories_few": "{{formatted}} știri pentru tine",
       "stories_other": "{{formatted}} de știri pentru tine",
       "cantReach": "Nu ne putem conecta la știri"
-    }
+    },
+    "improvingTranslation": "Se îmbunătățește traducerea"
   },
   "relevance": {
     "emergency": "Urgență",

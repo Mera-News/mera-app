@@ -290,7 +290,8 @@
       "stories_one": "{{formatted}} notizia per te",
       "stories_other": "{{formatted}} notizie per te",
       "cantReach": "Impossibile raggiungere le notizie al momento"
-    }
+    },
+    "improvingTranslation": "Miglioramento della traduzione"
   },
   "relevance": {
     "emergency": "Emergenza",

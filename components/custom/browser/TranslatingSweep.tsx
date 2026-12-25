@@ -1,4 +1,4 @@
-// The top bar's working state (owner), while a page translates and while the cloud sharpens it: a soft
+// The top bar's working state (owner) while a page translates: a soft
 // band of the scanner's blue (fixed in both themes) sweeps across the whole bar, like an indeterminate progress bar, from the
 // leading edge. It runs on Lite phones too (owner); only Reduce Motion stills it, to a flat tint, and the
 // bar's words carry the state there.

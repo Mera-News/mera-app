@@ -348,7 +348,8 @@
       "stories_many": "{{formatted}} de historias para ti",
       "stories_other": "{{formatted}} historias para ti",
       "cantReach": "Non se pode acceder ás noticias"
-    }
+    },
+    "improvingTranslation": "Mellorando a tradución"
   },
   "relevance": {
     "emergency": "Emerxencia",

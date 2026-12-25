@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} storie vir jou",
       "stories_other": "{{formatted}} stories vir jou",
       "cantReach": "Kan nie die nuus bereik nie"
-    }
+    },
+    "improvingTranslation": "Verbeter tans vertaling"
   },
   "relevance": {
     "emergency": "Noodgeval",

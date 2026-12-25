@@ -3,6 +3,7 @@
 import { gql } from '@apollo/client';
 import {
     getHeadlineTitle,
+    isHeadlineExpected,
     resetHeadlineTitles,
     setHeadlineTitles,
 } from '@/lib/headline-titles/headline-title-store';
@@ -85,6 +86,19 @@ it('stores the ready titles and hands over the first result before the ask is an
 
     release();
     await advanceUntil(() => getHeadlineTitle(B) === 'Tram fährt');
+});
+
+it('marks the missing ids as expected until the server answers or gives up', async () => {
+    answer = () => rows([{ articleId: B, title: 'Tram' }]);
+
+    await page();
+    await advanceUntil(() => getHeadlineTitle(B) === 'Tram');
+    expect([A, B, C].map(isHeadlineExpected)).toEqual([true, false, true]);
+
+    await pass(16_000);
+    await advanceUntil(() => asked.length === 2);
+    await settle();
+    expect([A, B, C].map(isHeadlineExpected)).toEqual([false, false, false]);
 });
 
 it('asks once more after 15 s for the ids still open, never a third time, and not after a null title', async () => {

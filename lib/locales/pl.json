@@ -338,7 +338,8 @@
       "stories_one": "{{formatted}} artykuł dla Ciebie",
       "stories_other": "Artykuły dla Ciebie: {{formatted}}",
       "cantReach": "Nie można teraz połączyć się z wiadomościami"
-    }
+    },
+    "improvingTranslation": "Ulepszanie tłumaczenia"
   },
   "relevance": {
     "emergency": "Pilne",

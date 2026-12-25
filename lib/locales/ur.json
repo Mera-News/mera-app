@@ -325,7 +325,8 @@
       "stories_one": "آپ کے لیے {{formatted}} کہانی",
       "stories_other": "آپ کے لیے {{formatted}} کہانیاں",
       "cantReach": "خبروں تک رسائی نہیں ہو سکی"
-    }
+    },
+    "improvingTranslation": "ترجمہ بہتر ہو رہا ہے"
   },
   "relevance": {
     "emergency": "ہنگامی",

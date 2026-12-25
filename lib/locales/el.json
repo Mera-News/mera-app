@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} ιστορία για σένα",
       "stories_other": "{{formatted}} ιστορίες για σένα",
       "cantReach": "Δεν είναι δυνατή η σύνδεση με τις ειδήσεις"
-    }
+    },
+    "improvingTranslation": "Βελτίωση μετάφρασης"
   },
   "relevance": {
     "emergency": "Επείγον",

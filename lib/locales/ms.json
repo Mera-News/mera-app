@@ -302,7 +302,8 @@
     "bar": {
       "stories_other": "{{formatted}} cerita untuk anda",
       "cantReach": "Tidak dapat mencapai berita"
-    }
+    },
+    "improvingTranslation": "Menambah baik terjemahan"
   },
   "relevance": {
     "emergency": "Kecemasan",

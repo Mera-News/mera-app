@@ -274,7 +274,8 @@
       "stories_zero": "Belum ada berita untuk Anda",
       "stories_other": "{{formatted}} berita untuk Anda",
       "cantReach": "Tidak dapat menjangkau berita saat ini"
-    }
+    },
+    "improvingTranslation": "Menyempurnakan terjemahan"
   },
   "relevance": {
     "emergency": "Darurat",

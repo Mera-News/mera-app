@@ -294,7 +294,8 @@
       "stories_one": "{{formatted}} article pour vous",
       "stories_other": "{{formatted}} articles pour vous",
       "cantReach": "Impossible d'accéder aux actualités pour le moment"
-    }
+    },
+    "improvingTranslation": "Amélioration de la traduction"
   },
   "relevance": {
     "emergency": "Urgence",

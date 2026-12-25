@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} rakonto por vi",
       "stories_other": "{{formatted}} rakontoj por vi",
       "cantReach": "Ne eblas atingi la novaĵojn"
-    }
+    },
+    "improvingTranslation": "Plibonigado de la traduko"
   },
   "relevance": {
     "emergency": "Krizo",

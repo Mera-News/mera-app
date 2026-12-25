@@ -3,7 +3,8 @@ import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
 import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Appear } from '@/components/ui/appear';
-import { useShownHeadline } from '@/lib/headline-titles/use-shown-headline';
+import ImprovingTranslationIcon from '@/components/custom/ImprovingTranslationIcon';
+import { useShownHeadline, useTitleGlyph } from '@/lib/headline-titles/use-shown-headline';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
@@ -195,6 +196,9 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   const [shownTitle, setShownTitle] = React.useState<string | null>(null);
   // Its translation failed: the glyph is hidden from VoiceOver, so the label says it.
   const [titleFailed, setTitleFailed] = React.useState(false);
+  const [phoneShown, setPhoneShown] = React.useState(false);
+  const serverShown = headline.title !== undefined && pick?.text === headline.title;
+  const glyph = useTitleGlyph(articleId, serverShown, phoneShown && !serverShown);
   const meta = useArticleMetaStrings(pubDate, languageCode, publicationName);
   // The root's EXPLICIT label. Without one VoiceOver read all the card's text
   // run together: the headline twice (the hero's alt, then the title), icon
@@ -204,6 +208,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   const spokenLabel = composeSpokenLabel([
     shownTitle ?? displayTitle,
     titleFailed ? t('feed.translationFailed') : null,
+    glyph === 'improving' ? t('feed.improvingTranslation') : null,
     meta.publication,
     showRecency ? meta.age : null,
     spokenPriority,
@@ -230,6 +235,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
       onDisplayChange={(d) => {
         setShownTitle(d.displayedText);
         setTitleFailed(d.translationFailed);
+        setPhoneShown(!d.showingOriginal && d.displayedLanguage === appLanguage);
       }}
     />
   ) : (
@@ -313,7 +319,16 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
           {/* No title at all: the app's own fallback copy, already in the
               reader's language, never runtime-translated. */}
           <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight }}>
-            {headline.swapped ? <Appear>{titleText}</Appear> : titleText}
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+              <View style={glyph ? { flexShrink: 1 } : { flex: 1 }}>
+                {headline.swapped ? <Appear>{titleText}</Appear> : titleText}
+              </View>
+              {glyph ? (
+                <View style={{ marginBottom: 6 }}>
+                  <ImprovingTranslationIcon working={glyph === 'improving'} />
+                </View>
+              ) : null}
+            </View>
           </View>
           {children}
         </VStack>

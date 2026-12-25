@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { AccessibilityInfo, Dimensions, type ViewInstance } from 'react-native';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
-import { useHeadlineTitle } from './headline-title-store';
+import { useHeadlineExpected, useHeadlineTitle } from './headline-title-store';
 
 interface Shown {
     key: string;
@@ -59,4 +59,24 @@ export function useShownHeadline(
     }, [waiting, key, stored, titleRef]);
 
     return shown;
+}
+
+/**
+ * The translate glyph beside a card's headline: 'improving' while the phone's translation shows and a
+ * server title is on its way, 'done' on a server title or once that wait is over, else none.
+ */
+export function useTitleGlyph(
+    articleId: string | null | undefined,
+    serverShown: boolean,
+    phoneShown: boolean,
+): 'improving' | 'done' | null {
+    const expected = useHeadlineExpected(articleId);
+    const language = useAppLanguage();
+    const key = `${articleId}:${language}`;
+    const [waited, setWaited] = useState<string | null>(null);
+    if (expected && waited !== key) setWaited(key);
+    if (serverShown) return 'done';
+    if (!phoneShown) return null;
+    if (expected) return 'improving';
+    return waited === key ? 'done' : null;
 }

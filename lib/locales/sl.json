@@ -371,7 +371,8 @@
       "stories_few": "{{formatted}} zgodbe za vas",
       "stories_other": "{{formatted}} zgodb za vas",
       "cantReach": "Novic ni mogoče naložiti"
-    }
+    },
+    "improvingTranslation": "Izboljševanje prevoda"
   },
   "relevance": {
     "emergency": "Nujno",

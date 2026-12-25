@@ -325,7 +325,8 @@
       "stories_one": "તમારા માટે {{formatted}} વાર્તા",
       "stories_other": "તમારા માટે {{formatted}} વાર્તાઓ",
       "cantReach": "સમાચાર સુધી પહોંચી શકાતું નથી"
-    }
+    },
+    "improvingTranslation": "અનુવાદ સુધારી રહ્યાં છીએ"
   },
   "relevance": {
     "emergency": "કટોકટી",

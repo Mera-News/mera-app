@@ -325,7 +325,8 @@
       "stories_one": "तुमच्यासाठी {{formatted}} बातमी",
       "stories_other": "तुमच्यासाठी {{formatted}} बातम्या",
       "cantReach": "बातम्यांपर्यंत पोहोचता येत नाही"
-    }
+    },
+    "improvingTranslation": "भाषांतर सुधारत आहे"
   },
   "relevance": {
     "emergency": "आणीबाणी",

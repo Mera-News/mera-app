@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} kwento para sa iyo",
       "stories_other": "{{formatted}} na kwento para sa iyo",
       "cantReach": "Hindi maabot ang balita"
-    }
+    },
+    "improvingTranslation": "Pinapahusay ang salin"
   },
   "relevance": {
     "emergency": "Emergency",

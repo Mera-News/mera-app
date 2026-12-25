@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} sak til deg",
       "stories_other": "{{formatted}} saker til deg",
       "cantReach": "Får ikke kontakt med nyhetene"
-    }
+    },
+    "improvingTranslation": "Forbedrer oversettelsen"
   },
   "relevance": {
     "emergency": "Nødsituasjon",

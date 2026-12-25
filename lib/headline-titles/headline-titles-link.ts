@@ -3,7 +3,7 @@
 // ask tells the server nothing it did not send a moment before.
 import { ApolloLink, gql, Observable, type ApolloClient } from '@apollo/client';
 import logger from '@/lib/logger';
-import { currentAppLanguage, headlineTitlesEpoch, setHeadlineTitles } from './headline-title-store';
+import { currentAppLanguage, expectHeadlineTitles, headlineTitlesEpoch, setHeadlineTitles } from './headline-title-store';
 
 const OPERATION = 'HeadlineTitles';
 const REPEAT_AFTER_MS = 15_000;
@@ -62,10 +62,19 @@ export function createHeadlineTitlesLink({ ask }: { ask: Ask }): ApolloLink {
         }
         setHeadlineTitles(language, got);
         const open = ids.filter((id) => !answered.has(id));
+        // No longer on the way: the answered ones, and after the repeat all of them.
+        expectHeadlineTitles(again ? ids.filter((id) => answered.has(id)) : ids, false);
         if (!again || open.length === 0) return;
         setTimeout(() => {
-            if (epoch === headlineTitlesEpoch()) void run(open, language, epoch, false).catch(report);
+            if (epoch === headlineTitlesEpoch()) start(open, language, epoch, false);
         }, REPEAT_AFTER_MS);
+    };
+
+    const start = (ids: string[], language: string, epoch: number, again: boolean): void => {
+        run(ids, language, epoch, again).catch((error: unknown) => {
+            expectHeadlineTitles(ids, false);
+            report(error);
+        });
     };
 
     const report = (error: unknown): void => {
@@ -77,7 +86,8 @@ export function createHeadlineTitlesLink({ ask }: { ask: Ask }): ApolloLink {
         if (!found) return;
         setHeadlineTitles(found.language, found.titles);
         if (found.missing.length === 0 || found.language !== currentAppLanguage()) return;
-        void run(found.missing, found.language, headlineTitlesEpoch(), true).catch(report);
+        expectHeadlineTitles(found.missing, true);
+        start(found.missing, found.language, headlineTitlesEpoch(), true);
     };
 
     return new ApolloLink((operation, forward) => {

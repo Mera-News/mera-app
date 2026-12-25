@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} historie til dig",
       "stories_other": "{{formatted}} historier til dig",
       "cantReach": "Kan ikke nå nyhederne"
-    }
+    },
+    "improvingTranslation": "Oversættelsen forbedres"
   },
   "relevance": {
     "emergency": "Akut",

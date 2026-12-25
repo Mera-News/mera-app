@@ -417,7 +417,8 @@
       "stories_many": "{{formatted}} stori i chi",
       "stories_other": "{{formatted}} stori i chi",
       "cantReach": "Methu cyrraedd y newyddion"
-    }
+    },
+    "improvingTranslation": "Yn gwella’r cyfieithiad"
   },
   "relevance": {
     "emergency": "Argyfwng",

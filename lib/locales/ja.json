@@ -274,7 +274,8 @@
       "stories_zero": "おすすめの記事はまだありません",
       "stories_other": "おすすめの記事 {{formatted}} 件",
       "cantReach": "ニュースを取得できません"
-    }
+    },
+    "improvingTranslation": "翻訳を改善しています"
   },
   "relevance": {
     "emergency": "緊急",

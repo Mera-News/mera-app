@@ -348,7 +348,8 @@
       "stories_many": "{{formatted}} de notícies per a tu",
       "stories_other": "{{formatted}} notícies per a tu",
       "cantReach": "No es poden carregar les notícies"
-    }
+    },
+    "improvingTranslation": "S’està millorant la traducció"
   },
   "relevance": {
     "emergency": "Emergència",

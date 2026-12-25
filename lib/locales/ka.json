@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} ამბავი თქვენთვის",
       "stories_other": "{{formatted}} ამბავი თქვენთვის",
       "cantReach": "სიახლეებთან კავშირი ვერ მოხერხდა"
-    }
+    },
+    "improvingTranslation": "თარგმანი უმჯობესდება"
   },
   "relevance": {
     "emergency": "საგანგებო",

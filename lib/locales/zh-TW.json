@@ -274,7 +274,8 @@
       "stories_zero": "目前還沒有為你推薦的新聞",
       "stories_other": "為你推薦 {{formatted}} 則新聞",
       "cantReach": "無法取得新聞"
-    }
+    },
+    "improvingTranslation": "正在改善翻譯"
   },
   "relevance": {
     "emergency": "緊急",

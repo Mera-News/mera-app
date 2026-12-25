@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} приказна за тебе",
       "stories_other": "{{formatted}} приказни за тебе",
       "cantReach": "Не можам да стигнам до вестите"
-    }
+    },
+    "improvingTranslation": "Преводот се подобрува"
   },
   "relevance": {
     "emergency": "Итно",

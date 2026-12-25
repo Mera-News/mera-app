@@ -371,7 +371,8 @@
       "stories_many": "{{formatted}} príbehov pre vás",
       "stories_other": "{{formatted}} príbehov pre vás",
       "cantReach": "Nepodarilo sa načítať správy"
-    }
+    },
+    "improvingTranslation": "Vylepšovanie prekladu"
   },
   "relevance": {
     "emergency": "Naliehavé",

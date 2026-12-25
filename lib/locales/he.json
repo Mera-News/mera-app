@@ -348,7 +348,8 @@
       "stories_two": "{{formatted}} סיפורים בשבילך",
       "stories_other": "{{formatted}} סיפורים בשבילך",
       "cantReach": "לא מצליחים להגיע לחדשות"
-    }
+    },
+    "improvingTranslation": "התרגום משתפר"
   },
   "relevance": {
     "emergency": "חירום",

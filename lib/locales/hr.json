@@ -348,7 +348,8 @@
       "stories_few": "{{formatted}} priče za tebe",
       "stories_other": "{{formatted}} priča za tebe",
       "cantReach": "Vijesti nisu dostupne"
-    }
+    },
+    "improvingTranslation": "Poboljšavanje prijevoda"
   },
   "relevance": {
     "emergency": "Hitno",

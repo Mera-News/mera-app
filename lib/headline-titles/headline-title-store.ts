@@ -18,6 +18,8 @@ const useStore = create<{ titles: Map<string, string>; version: number }>(() => 
     version: 0,
 }));
 const titles = (): Map<string, string> => useStore.getState().titles;
+/** Ids asked for and not answered yet. */
+const expected = new Set<string>();
 const notify = (): void => useStore.setState((s) => ({ version: s.version + 1 }));
 
 /** The language the map holds, and a count of the times its content was thrown away. */
@@ -47,6 +49,7 @@ function adopt(language: string): void {
     held = language;
     epoch += 1;
     titles().clear();
+    expected.clear();
     notify();
 }
 
@@ -113,6 +116,20 @@ export function setHeadlineTitles(language: string, incoming: Record<string, str
     if (added) notify();
 }
 
+export const isHeadlineExpected = (articleId: string): boolean => expected.has(articleId);
+
+export function useHeadlineExpected(articleId: string | null | undefined): boolean {
+    return useStore(() => !!articleId && expected.has(articleId));
+}
+
+export function expectHeadlineTitles(articleIds: string[], on: boolean): void {
+    for (const id of articleIds) {
+        if (on) expected.add(id);
+        else expected.delete(id);
+    }
+    notify();
+}
+
 export async function hydrateHeadlineTitles(): Promise<void> {
     try {
         // Subscribed before the first await, so the language store's own hydration is seen.
@@ -135,5 +152,6 @@ export function resetHeadlineTitles(): void {
     epoch += 1;
     loading = Promise.resolve();
     titles().clear();
+    expected.clear();
     notify();
 }

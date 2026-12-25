@@ -325,7 +325,8 @@
       "stories_one": "உங்களுக்கான {{formatted}} செய்தி",
       "stories_other": "உங்களுக்கான {{formatted}} செய்திகள்",
       "cantReach": "செய்திகளை அடைய முடியவில்லை"
-    }
+    },
+    "improvingTranslation": "மொழிபெயர்ப்பு மேம்படுத்தப்படுகிறது"
   },
   "relevance": {
     "emergency": "அவசரம்",

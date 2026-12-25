@@ -288,7 +288,8 @@
       "stories_one": "Sizin için {{formatted}} haber",
       "stories_other": "Sizin için {{formatted}} haber",
       "cantReach": "Haberlere şu an ulaşılamıyor"
-    }
+    },
+    "improvingTranslation": "Çeviri iyileştiriliyor"
   },
   "relevance": {
     "emergency": "Acil",

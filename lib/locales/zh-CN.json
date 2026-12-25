@@ -274,7 +274,8 @@
       "stories_zero": "您暂时还没有推荐内容",
       "stories_other": "为您推荐 {{formatted}} 条内容",
       "cantReach": "无法获取新闻"
-    }
+    },
+    "improvingTranslation": "正在改进翻译"
   },
   "relevance": {
     "emergency": "紧急",

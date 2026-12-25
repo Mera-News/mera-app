@@ -274,7 +274,8 @@
       "stories_zero": "ยังไม่มีข่าวสำหรับคุณ",
       "stories_other": "ข่าวสำหรับคุณ {{formatted}} เรื่อง",
       "cantReach": "ตอนนี้เข้าถึงข่าวไม่ได้"
-    }
+    },
+    "improvingTranslation": "กำลังปรับปรุงคำแปล"
   },
   "relevance": {
     "emergency": "เหตุฉุกเฉิน",

@@ -325,7 +325,8 @@
       "stories_one": "Habari {{formatted}} kwa ajili yako",
       "stories_other": "Habari {{formatted}} kwa ajili yako",
       "cantReach": "Haiwezi kufikia habari"
-    }
+    },
+    "improvingTranslation": "Inaboresha tafsiri"
   },
   "relevance": {
     "emergency": "Dharura",

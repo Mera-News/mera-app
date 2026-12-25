@@ -432,7 +432,8 @@ describe('the top bar while translating', () => {
     await state({ state: 'translating', source: 'fr', target: 'de' });
     await state({ state: 'refining', source: 'fr', target: 'de' });
     expect(screen.getByTestId('browser-translating').props.children).toBe('Sharpening translation…');
-    expect(screen.getByTestId('browser-translating-sweep')).toBeTruthy();
+    expect(screen.queryByTestId('browser-translating-sweep')).toBeNull();
+    expect(screen.getByTestId('improving-translation', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByTestId('browser-host')).toBeNull();
     // Late hydration flips back and forth: each state is announced once per page, never per batch.
     await state({ state: 'translating', source: 'fr', target: 'de' });

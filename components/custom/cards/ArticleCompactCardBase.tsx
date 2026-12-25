@@ -3,7 +3,8 @@ import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
 import FlatCardSurface from '@/components/custom/cards/FlatCardSurface';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Appear } from '@/components/ui/appear';
-import { useShownHeadline } from '@/lib/headline-titles/use-shown-headline';
+import ImprovingTranslationIcon from '@/components/custom/ImprovingTranslationIcon';
+import { useShownHeadline, useTitleGlyph } from '@/lib/headline-titles/use-shown-headline';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
 import { HStack } from '@/components/ui/hstack';
@@ -241,10 +242,14 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   const [shownTitle, setShownTitle] = React.useState<string | null>(null);
   // Its translation failed: the glyph is hidden from VoiceOver, so the label says it.
   const [titleFailed, setTitleFailed] = React.useState(false);
+  const [phoneShown, setPhoneShown] = React.useState(false);
+  const serverShown = headline.title !== undefined && pick?.text === headline.title;
+  const glyph = useTitleGlyph(articleId, serverShown, phoneShown && !serverShown);
   const meta = useArticleMetaStrings(pubDate, languageCode, publicationName);
   const spokenLabel = composeSpokenLabel([
     shownTitle ?? displayTitle,
     titleFailed ? t('feed.translationFailed') : null,
+    glyph === 'improving' ? t('feed.improvingTranslation') : null,
     meta.publication,
     timeLabel ?? (showRecency ? meta.age : null),
     spokenPriority,
@@ -300,6 +305,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       onDisplayChange={(d) => {
         setShownTitle(d.displayedText);
         setTitleFailed(d.translationFailed);
+        setPhoneShown(!d.showingOriginal && d.displayedLanguage === appLanguage);
       }}
     />
   );
@@ -361,7 +367,16 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
               {/* Half a headline line of space above and below the headline (owner). */}
               <Box className="justify-center" style={{ flexGrow: 1, paddingVertical: HEADLINE_LINE_BOX / 2 }}>
                 <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight }}>
-                  {headline.swapped ? <Appear>{titleText}</Appear> : titleText}
+                  <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <View style={glyph ? { flexShrink: 1 } : { flex: 1 }}>
+                      {headline.swapped ? <Appear>{titleText}</Appear> : titleText}
+                    </View>
+                    {glyph ? (
+                      <View style={{ marginBottom: 4 }}>
+                        <ImprovingTranslationIcon working={glyph === 'improving'} />
+                      </View>
+                    ) : null}
+                  </View>
                 </View>
               </Box>
 

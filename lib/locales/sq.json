@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} lajm për ty",
       "stories_other": "{{formatted}} lajme për ty",
       "cantReach": "Nuk mund të arrihen lajmet"
-    }
+    },
+    "improvingTranslation": "Përkthimi po përmirësohet"
   },
   "relevance": {
     "emergency": "Emergjencë",

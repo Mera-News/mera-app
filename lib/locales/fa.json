@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} داستان برای شما",
       "stories_other": "{{formatted}} داستان برای شما",
       "cantReach": "به اخبار دسترسی نیست"
-    }
+    },
+    "improvingTranslation": "در حال بهبود ترجمه"
   },
   "relevance": {
     "emergency": "اضطراری",

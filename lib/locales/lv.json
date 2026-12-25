@@ -348,7 +348,8 @@
       "stories_one": "{{formatted}} stāsts tev",
       "stories_other": "{{formatted}} stāsti tev",
       "cantReach": "Nevar sasniegt ziņas"
-    }
+    },
+    "improvingTranslation": "Tulkojums tiek uzlabots"
   },
   "relevance": {
     "emergency": "Ārkārtas",

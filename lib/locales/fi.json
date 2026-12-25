@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} juttu sinulle",
       "stories_other": "{{formatted}} juttua sinulle",
       "cantReach": "Uutisiin ei saada yhteyttä"
-    }
+    },
+    "improvingTranslation": "Käännöstä parannetaan"
   },
   "relevance": {
     "emergency": "Hätätilanne",

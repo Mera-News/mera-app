@@ -274,7 +274,8 @@
       "stories_zero": "아직 추천 기사가 없어요",
       "stories_other": "회원님을 위한 기사 {{formatted}}개",
       "cantReach": "지금은 뉴스를 불러올 수 없어요"
-    }
+    },
+    "improvingTranslation": "번역 개선 중"
   },
   "relevance": {
     "emergency": "긴급",

@@ -325,7 +325,8 @@
       "stories_one": "{{formatted}} lugu sinu jaoks",
       "stories_other": "{{formatted}} lugu sinu jaoks",
       "cantReach": "Uudiseid ei saa laadida"
-    }
+    },
+    "improvingTranslation": "Tõlke täiustamine"
   },
   "relevance": {
     "emergency": "Erakorraline",

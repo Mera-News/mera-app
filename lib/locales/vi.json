@@ -276,7 +276,8 @@
       "stories_one": "{{formatted}} tin dành cho bạn",
       "stories_other": "{{formatted}} tin dành cho bạn",
       "cantReach": "Hiện không thể tải tin tức"
-    }
+    },
+    "improvingTranslation": "Đang cải thiện bản dịch"
   },
   "relevance": {
     "emergency": "Khẩn cấp",

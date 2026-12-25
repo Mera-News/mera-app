@@ -288,7 +288,8 @@
       "stories_one": "आपके लिए {{formatted}} स्टोरी",
       "stories_other": "आपके लिए {{formatted}} स्टोरियां",
       "cantReach": "खबरें अभी नहीं मिल पा रहीं"
-    }
+    },
+    "improvingTranslation": "अनुवाद बेहतर हो रहा है"
   },
   "relevance": {
     "emergency": "आपातकालीन",
