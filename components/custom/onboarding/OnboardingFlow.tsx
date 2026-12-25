@@ -1,28 +1,33 @@
-// The onboarding flow, one page at a time: the world's news, then country, one or two follows,
-// sources and notification hours. It collects no facts: a reader adds them once Mera AI is on.
-// Each question shows the news for its answer; a floating Continue (flow/continue.ts) moves on. Mounted only by
-// OnboardingScreen (the one chokepoint).
+// The setup, one page at a time: where the reader lives, what else they read, whom they trust, each answer a
+// tab in the Explore shown under the question; that preview then becomes the Explore page. Then stories, the
+// Stories page and the reminder hours. It collects no facts: a reader adds them once Mera AI is on.
+// A floating Continue (flow/continue.ts) moves on. Mounted only by OnboardingScreen (the one chokepoint).
 //
-// Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on
-// every move, so leaving the app or a kill comes back to the same step. With no usable row it starts at the first step whose minimum is unmet.
+// Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on every
+// move; everything else on screen is rebuilt from what the answers already saved.
 // `markOnboardingStarted` still runs first: without the 'false' row a reader killed after one fact
 // would relaunch as done (onboarding-done.ts). The route is restart-blocked, so no hold is taken.
 //
-// Finish is local first, as before: pending hours, the done row, the step row cleared, then every
+// Finish is local first: pending hours, the done row, the step row cleared, then every
 // server call in the background, and only then the route's onComplete (Feed, feed-sync, RTL restart).
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackHandler, Keyboard, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, { LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
+import { HEADER_TOP_PAD } from '@/components/custom/nav/PageStrip';
+import type { PageId } from '@/components/custom/nav/page-registry';
 import { Appear } from '@/components/ui/appear';
 import { AccountService } from '@/lib/account-service';
 import { authClient } from '@/lib/auth-client';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
 import { reconcileAppLanguageWithPersona } from '@/lib/language-sync';
 import logger from '@/lib/logger';
+import { useMotionAllowed } from '@/lib/motion-gate';
+import { loadPageOrders } from '@/lib/navigation/page-order';
 import { ensurePushTokenRegistered } from '@/lib/notification-service';
 import { releaseSplash } from '@/lib/splash-hold';
 import { useColors } from '@/lib/theme/tokens';
@@ -38,70 +43,39 @@ import {
     warmOnboardingModels,
     writeOnboardingStep,
 } from './flow/deps';
-import { ContinueContext, useContinue, type ContinueAction } from './flow/continue';
+import { ContinueContext, type ContinueAction } from './flow/continue';
 import { useOnboardingDirection } from './flow/direction';
-import { pageGroup } from '@/lib/onboarding-data/news-groups';
-import { usePickSlots, type PickSlot } from '@/lib/onboarding-data/slots';
-import {
-    dotNumber,
-    firstUnmetStep,
-    nextStep,
-    previousStep,
-    skipStep,
-    type OnboardingStepId,
-} from './flow/onboarding-step';
+import { dotNumber, nextStep, previousStep, type OnboardingStepId } from './flow/onboarding-step';
 import { useHotTopics } from './flow/hot-topics';
+import { useSetupTabs } from './flow/setup-tabs';
 import type { StepProps } from './flow/step-props';
 import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
 import LoadingMark from './mark/LoadingMark';
 import ContinueButton from './parts/ContinueButton';
-import { useNewsProblem } from './parts/news-problem';
-import NewsPage from './parts/NewsPage';
-import ScopePreview from './parts/ScopePreview';
+import RealPagePanel from './parts/RealPagePanel';
+import SetupExplore from './parts/SetupExplore';
+import StoriesPagePicture from './parts/StoriesPagePicture';
 import TopBar from './parts/TopBar';
 import { flushPendingNotificationHours, savePendingNotificationHours } from './pending-notification-hours';
-import CountryStep from './steps/CountryStep';
-import FollowStep from './steps/FollowStep';
-import MessageStep from './steps/MessageStep';
 import NotificationsStep from './steps/NotificationsStep';
-import SourcesStep from './steps/SourcesStep';
+import PlaceStep from './steps/PlaceStep';
+import StoriesStep from './steps/StoriesStep';
+import TrustStep from './steps/TrustStep';
 
 /** Bound on the finish's session lookup: better-auth's transport has no timeout of its own. */
 const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
 /** A left-edge swipe this far goes back, like the stack's own edge swipe (decision 17). */
 const EDGE_WIDTH = 24;
 const SWIPE_BACK_PX = 60;
-/** The floating Continue's height (54) and its gap to the edge (16) twice over: the ask pages scroll clear of it. */
+/** The floating Continue's height (54) and its gap to the edge (16) twice over: the lists scroll clear of it. */
 const CONTINUE_CLEARANCE = 86;
+const SIDE = 20;
+/** The chips' own frame adds 5 above them: 16 from the input's line to the chips (owner: no gap). */
+const CHIPS_TOP = 11;
 
-
-/** The message screens besides Meet Mera: copy key and testID base (Continue leads to the next page). */
-const INTROS = {
-    followIntro: { key: 'followIntro', id: 'follow-intro' },
-} as const;
-
-const ASK_STEPS = {
-    country: CountryStep,
-    follow1: FollowStep,
-    follow2: FollowStep,
-    sources: SourcesStep,
-} as const;
-
-/** News rendered inline under the question on country and follow pages (no dedicated page). The
- *  country's is the World list for that country (ScopePreview). */
-const INLINE_NEWS = {
-    // No success line: "Mera knows where you live" read as creepy (owner).
-    country: { kind: 'country', id: 'country' },
-    follow1: { kind: 'follow', id: 'follow1', nth: 1, moment: 'onboarding.v2.moments.firstFollow' },
-    follow2: { kind: 'follow', id: 'follow2', nth: 2, moment: 'onboarding.v2.moments.secondFollow' },
-} as const;
-
-/** A news page registers its Continue only once its data has settled (no Continue while loading). */
-function NewsScreen({ onNext, ready, children }: { onNext: () => void; ready: boolean; children: React.ReactNode }) {
-    useContinue(ready ? { enabled: true, onPress: onNext } : null);
-    return <>{children}</>;
-}
+/** What the "lives here" panel covers: the phone's screen reader reads the panel only. */
+const BEHIND_PANEL = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 
 interface OnboardingFlowProps {
     /** Effective owner, resolved locally by the caller (session id, else `cached_user_id`). */
@@ -112,26 +86,19 @@ interface OnboardingFlowProps {
 export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowProps) {
     const { t } = useTranslation();
     const colors = useColors();
-    const insets = useSafeAreaInsets();
     const dir = useOnboardingDirection();
     const counts = useOnboardingCounts();
-    const onboardingNews = useOnboardingNews();
-    const newsProblem = useNewsProblem();
-    const slots = usePickSlots();
-    const hotTopics = useHotTopics(counts?.country ?? null, onboardingNews.groups);
-    const keyboard = useKeyboardHeight();
+    const news = useOnboardingNews();
+    const hotTopics = useHotTopics(counts?.country ?? null, news.groups);
     const registry = useMemo(() => createBackRegistry(), []);
-    const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
     // The floating Continue: the page on screen registers its action here (null: no Continue).
     const [action, setAction] = useState<ContinueAction | null>(null);
     const continueRegistry = useMemo(() => ({ set: setAction }), []);
 
-    // The World or country list that has answered (`world`, `country:NL`): its page shows Continue.
-    const [settledKey, setSettledKey] = useState<string | null>(null);
-
     const [step, setStep] = useState<OnboardingStepId | null>(null);
-    // undefined while the row is read; null when there is none.
-    const [stored, setStored] = useState<OnboardingStepId | null | undefined>(undefined);
+    /** Null while the row is read. */
+    const [stored, setStored] = useState<OnboardingStepId | null>(null);
+    const follows = counts?.follows ?? 0;
 
     // Start Mera and the persona load behind whatever step opens (both idempotent), then read the row.
     useEffect(() => {
@@ -139,10 +106,11 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         warmOnboardingModels();
         startOnboardingBackgroundWork(userId);
         void (async () => {
-            await markOnboardingStarted().catch(() => undefined);
-            const row = await readOnboardingStep().catch((error: unknown) => {
+            // The tabs write Explore's order, so its stored row is read before they exist.
+            await Promise.all([markOnboardingStarted().catch(() => undefined), loadPageOrders()]);
+            const row = await readOnboardingStep().catch((error: unknown): OnboardingStepId => {
                 logger.warn('[onboarding] step row not read', { error: String(error) });
-                return null;
+                return 'live';
             });
             if (!cancelled) setStored(row);
         })();
@@ -153,8 +121,8 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
 
     // Resume once both the row and the saved counts have been read (never on a false zero).
     useEffect(() => {
-        if (step || stored === undefined || !counts) return;
-        setStep(stored ?? firstUnmetStep(counts));
+        if (step || !stored || !counts) return;
+        setStep(stored === 'storiesPage' && counts.follows === 0 ? 'follow' : stored);
     }, [step, stored, counts]);
 
     // The launch look (the held splash, the dark loading logo) ends with the first step on screen.
@@ -166,8 +134,6 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();
         setStep(next);
-        // A new page starts at the top (no offset carried over).
-        scrollRef.current?.scrollTo({ y: 0, animated: false });
         void writeOnboardingStep(next).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
     }, []);
 
@@ -175,16 +141,15 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const back = useCallback((): boolean => {
         Keyboard.dismiss();
         if (registry.closeTop()) return true;
-        const prev = step ? previousStep(step) : null;
+        const prev = step ? previousStep(step, follows) : null;
         if (prev) {
             goTo(prev);
         } else {
-            // The first page (world): back leaves onboarding for the language screen.
             // Pushed, not replaced, so the language screen's own Back returns here.
             router.push('/logged-in/preferences/language');
         }
         return true;
-    }, [registry, step, counts, goTo]);
+    }, [registry, step, follows, goTo]);
 
     useEffect(() => {
         const sub = BackHandler.addEventListener('hardwareBackPress', back);
@@ -218,136 +183,139 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         [userId, onComplete],
     );
 
+    const next = () => {
+        const to = step && nextStep(step, follows);
+        if (to) goTo(to);
+    };
+
     return (
         <ContinueContext.Provider value={continueRegistry}>
-            <View style={[styles.root, { backgroundColor: colors.base }]}>
-                {renderStep()}
-                {step && counts && action ? (
+            <View style={[styles.fill, { backgroundColor: colors.base }]}>
+                {step && counts ? (
+                    <OnboardingBackContext.Provider value={registry}>
+                        <GestureDetector gesture={edgeSwipe}>
+                            <View style={styles.fill} testID="onboarding-screen">
+                                <Page
+                                    step={step}
+                                    stepProps={{ userId, counts, news, hotTopics, onDone: next }}
+                                    onBack={back}
+                                    onFinish={(hours) => void finish(hours)}
+                                />
+                            </View>
+                        </GestureDetector>
+                    </OnboardingBackContext.Provider>
+                ) : (
+                    <LoadingMark />
+                )}
+                {stepReady && action ? (
                     <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={action.onPress} />
                 ) : null}
             </View>
         </ContinueContext.Provider>
     );
-
-    function renderStep() {
-        if (!step || !counts) return <LoadingMark />;
-
-        if (step === 'followIntro') {
-            const intro = INTROS[step];
-            const prev = previousStep(step);
-            const next = nextStep(step);
-            return (
-                <View style={styles.root} testID="onboarding-screen">
-                    <MessageStep
-                        line={t(`onboarding.v2.${intro.key}.line`)}
-                        button={t(`onboarding.v2.${intro.key}.continue`)}
-                        onNext={() => next && goTo(next)}
-                        onBack={prev ? () => goTo(prev) : undefined}
-                        testID={`onboarding-${intro.id}`}
-                        buttonTestID={`onboarding-${intro.id}-continue`}
-                    />
-                </View>
-            );
-        }
-
-        // A step calls onDone only after its own save resolved, before the live counts have seen the row, so
-        // it moves on without looking at them.
-        const next = nextStep(step);
-        const skipTo = skipStep(step);
-        const onDone = () => next && goTo(next);
-        // Skip on Notifications finishes with no reminder times; elsewhere it skips the current step.
-        const onSkip =
-            step === 'notifications'
-                ? () => void finish([])
-                : () => skipTo && goTo(skipTo);
-        const inline = step in INLINE_NEWS ? INLINE_NEWS[step as keyof typeof INLINE_NEWS] : null;
-        const newsMeta = inline;
-        const nth = 'nth' in (newsMeta ?? {}) ? (newsMeta as { nth: 1 | 2 }).nth : step === 'follow2' ? 2 : 1;
-        const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;
-        const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
-        // Country and follow show Continue only once their news is on screen (owner); an empty or failed group
-        // counts, so a reader with no news is never stuck.
-        const newsShown = group != null && (group.cards.length > 0 || newsProblem !== null || group.status === 'empty' || group.status === 'error' || group.status === 'offline');
-        // World and country show Continue once their list has answered (ready, empty, error or offline;
-        // the list reports a load hung past 15 s as error), keyed so a new country waits for its own list.
-        const previewKey = step === 'world' ? 'world' : step === 'country' ? `country:${counts.country ?? ''}` : null;
-        const previewSettled = previewKey !== null && settledKey === previewKey;
-        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone, newsSettled: step === 'country' ? previewSettled : inline ? newsShown : true, hotTopics };
-        // The inline news appears only once the step's answer is saved: no loader before the pick.
-        const inlineAnswered =
-            step === 'country' ? !!counts.country :
-            step === 'follow1' ? counts.follows >= 1 :
-            step === 'follow2' ? counts.follows >= 2 :
-            false;
-
-        return (
-            <OnboardingBackContext.Provider value={registry}>
-                <GestureDetector gesture={edgeSwipe}>
-                    <View
-                        // shortcut: pads by the keyboard on both platforms (edge to edge, nothing resizes the
-                        // window); if an Android build resizes for the keyboard, this doubles the gap there.
-                        // Android's RN height leaves out the nav bar, which Continue's keyboard frame includes.
-                        style={[styles.root, { paddingTop: insets.top, paddingBottom: keyboard > 0 ? keyboard + (Platform.OS === 'android' ? insets.bottom : 0) : 0 }]}
-                        testID="onboarding-screen"
-                    >
-                        <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} backIcon={step === 'world' ? 'language' : 'back'} />
-                        {inline ? (
-                            // Country and follow: the question stays pinned at its natural height,
-                            // the news scrolls underneath it once the answer is saved (the ask registers its own Continue).
-                            <View style={styles.fill}>
-                                {/* Natural height, but scrolls once its rows outgrow the screen (ten hot rows, large text, the keyboard). */}
-                                <ScrollView
-                                    style={styles.inlineAsk}
-                                    contentContainerStyle={styles.inlineAskContent}
-                                    keyboardShouldPersistTaps="handled"
-                                    testID={`onboarding-ask-${step}`}
-                                >
-                                    <Appear key={step}>
-                                        {Ask ? <Ask {...props} /> : null}
-                                    </Appear>
-                                </ScrollView>
-                                {inlineAnswered && inline.kind === 'country' ? (
-                                    <ScopePreview
-                                        country={counts.country}
-                                        onSettled={() => setSettledKey(previewKey)}
-                                        testID="onboarding-news-country"
-                                    />
-                                ) : inlineAnswered && inline.kind !== 'country' ? (
-                                    <NewsPage
-                                        kind={inline.kind}
-                                        group={group}
-                                        moment={'moment' in inline ? t(inline.moment) : undefined}
-                                        testID={`onboarding-news-${inline.id}`}
-                                    />
-                                ) : null}
-                            </View>
-                        ) : step === 'world' ? (
-                            <NewsScreen key={step} onNext={onDone} ready={previewSettled}>
-                                <ScopePreview country={null} onSettled={() => setSettledKey('world')} testID="onboarding-news-world" />
-                            </NewsScreen>
-                        ) : (
-                            <ScrollView
-                                ref={scrollRef}
-                                style={styles.fill}
-                                keyboardShouldPersistTaps="handled"
-                                contentContainerStyle={[styles.askContent, { paddingBottom: CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) }]}
-                                testID={`onboarding-step-${step}`}
-                                onScroll={notifyScrollTick}
-                                scrollEventThrottle={16}
-                                onContentSizeChange={notifyScrollTick}
-                            >
-                                <Appear key={step}>
-                                    {Ask ? <Ask {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
-                                </Appear>
-                            </ScrollView>
-                        )}
-                    </View>
-                </GestureDetector>
-            </OnboardingBackContext.Provider>
-        );
-    }
 }
 
+interface PageProps {
+    step: OnboardingStepId;
+    stepProps: StepProps;
+    onBack: () => void;
+    onFinish: (hours: number[]) => void;
+}
+
+/** The page on screen. Its own component, so the tabs start once Explore's stored order is known. */
+function Page({ step, stepProps, onBack, onFinish }: PageProps) {
+    const { t } = useTranslation();
+    const insets = useSafeAreaInsets();
+    const keyboard = useKeyboardHeight();
+    const motion = useMotionAllowed();
+    const { counts, onDone } = stepProps;
+    const tabs = useSetupTabs(counts.country);
+    // The tabs whose news has answered: ready, empty, failed or offline, so a reader with no news is never stuck.
+    const [settled, setSettled] = useState<readonly PageId[]>([]);
+    const onSettled = useCallback((id: PageId) => setSettled((prev) => (prev.includes(id) ? prev : [...prev, id])), []);
+
+    const explorePage = step === 'explorePage';
+    const real = explorePage || step === 'storiesPage';
+    const bottomClearance = CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom);
+
+    return (
+        <>
+            <View
+                // shortcut: pads by the keyboard on both platforms (edge to edge, nothing resizes the
+                // window); if an Android build resizes for the keyboard, this doubles the gap there.
+                // Android's RN height leaves out the nav bar, which Continue's keyboard frame includes.
+                style={[
+                    styles.fill,
+                    // The Stories page keeps its own safe area.
+                    { paddingTop: step === 'storiesPage' ? 0 : insets.top, paddingBottom: keyboard > 0 ? keyboard + (Platform.OS === 'android' ? insets.bottom : 0) : 0 },
+                ]}
+                {...(real ? BEHIND_PANEL : null)}
+                testID="onboarding-page"
+            >
+                <Appear show={!real} animateOnMount={false}>
+                    <TopBar
+                        page={dotNumber(step) ?? 1}
+                        onBack={onBack}
+                        // Skip on Notifications finishes with no reminder times.
+                        onSkip={step === 'notifications' ? () => onFinish([]) : onDone}
+                        backIcon={step === 'live' ? 'language' : 'back'}
+                    />
+                </Appear>
+                {step === 'live' || step === 'alsoRead' || step === 'trust' || explorePage ? (
+                    // The question, its list and the preview are siblings: Android gives no touches to a list
+                    // that hangs outside its parent.
+                    <View key="explore" style={[styles.explore, explorePage ? null : styles.asking]}>
+                        {step === 'trust' ? (
+                            <TrustStep key={step} tabs={tabs} counts={counts} onDone={onDone} />
+                        ) : explorePage ? null : (
+                            // The open tab, not the home one: after a relaunch the home tab may not have been opened.
+                            <PlaceStep key={step} kind={step} tabs={tabs} counts={counts} onDone={onDone} newsSettled={settled.includes(tabs.activeId)} />
+                        )}
+                        <Animated.View
+                            key="preview"
+                            style={[styles.preview, { marginTop: explorePage ? HEADER_TOP_PAD : CHIPS_TOP }]}
+                            layout={motion ? LinearTransition.duration(150) : undefined}
+                            testID="onboarding-preview"
+                        >
+                            <SetupExplore tabs={tabs} page={explorePage} bottomClearance={bottomClearance} onSettled={onSettled} />
+                        </Animated.View>
+                    </View>
+                ) : step === 'follow' ? (
+                    <Appear key={step} style={styles.fill}>
+                        <StoriesStep {...stepProps} />
+                    </Appear>
+                ) : step === 'storiesPage' ? (
+                    <Appear key={step} style={styles.fill}>
+                        <StoriesPagePicture />
+                    </Appear>
+                ) : (
+                    <ScrollView
+                        key={step}
+                        style={styles.fill}
+                        keyboardShouldPersistTaps="handled"
+                        contentContainerStyle={[styles.scrolled, { paddingBottom: bottomClearance }]}
+                        testID="onboarding-step-notifications"
+                        onScroll={notifyScrollTick}
+                        scrollEventThrottle={16}
+                        onContentSizeChange={notifyScrollTick}
+                    >
+                        <Appear>
+                            <NotificationsStep {...stepProps} onFinish={onFinish} />
+                        </Appear>
+                    </ScrollView>
+                )}
+            </View>
+            {real ? (
+                <RealPagePanel
+                    key={step}
+                    tab={explorePage ? 'world' : 'stories'}
+                    line={t(explorePage ? 'onboarding.v2.explorePage.line' : 'onboarding.v2.storiesPage.line')}
+                    onContinue={onDone}
+                />
+            ) : null}
+        </>
+    );
+}
 
 /** The server half of the finish. Never holds the reader: each call is best effort, and the launch
  *  gate resends the hours on the next online start. */
@@ -366,9 +334,10 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
 }
 
 const styles = StyleSheet.create({
-    root: { flex: 1 },
     fill: { flex: 1 },
-    askContent: { paddingHorizontal: 20, paddingTop: 8 },
-    inlineAsk: { flexGrow: 0, flexShrink: 1 },
-    inlineAskContent: { paddingHorizontal: 20, paddingTop: 8 },
+    explore: { flex: 1, paddingHorizontal: SIDE },
+    asking: { paddingTop: 8 },
+    // The preview brings its own margins.
+    preview: { flex: 1, marginHorizontal: -SIDE },
+    scrolled: { paddingHorizontal: SIDE, paddingTop: 8 },
 });

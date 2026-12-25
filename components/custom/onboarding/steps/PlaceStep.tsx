@@ -5,7 +5,9 @@ import countries from 'i18n-iso-countries';
 import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated from 'react-native-reanimated';
 
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { APPEAR } from '@/components/ui/appear/tokens';
 import { localizedCountryName, searchSourceCountries, type SourceCountryHit } from '@/components/custom/publication-preferences/country-search';
 import { toastManager } from '@/lib/toast-manager';
@@ -123,7 +125,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
 
     return (
         <>
-            <View onLayout={onQuestionLayout} testID={`${prefix}-question`}>
+            <Animated.View entering={appearIn()} exiting={appearOut()} onLayout={onQuestionLayout} testID={`${prefix}-question`}>
                 <BlankSentence
                     template={template}
                     value={typed}
@@ -150,7 +152,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                     inputRef={inputRef}
                     testID={`${prefix}-field`}
                 />
-            </View>
+            </Animated.View>
             {open ? (
                 <SuggestOverlay anchor={anchor} testID={`${prefix}-list`}>
                     {noMatch ? <SuggestNote>{t('onboarding.v2.country.noMatch')}</SuggestNote> : null}

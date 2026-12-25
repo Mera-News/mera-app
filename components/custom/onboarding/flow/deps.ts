@@ -15,7 +15,7 @@ import { DEFAULT_KEEP_FOR, readKeepFor, type StoryKeepFor } from '@/lib/tracking
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
 
-import { isOnboardingStepId, type OnboardingStepId } from './onboarding-step';
+import { stepOfRow, type OnboardingStepId } from './onboarding-step';
 
 // ── Data area (A) ─────────────────────────────────────────────────────────────
 
@@ -97,9 +97,9 @@ export function useStoredFacts(): StoredFact[] {
     return rows;
 }
 
-/** The stored step, validated against this build's steps (an unknown row reads as none). */
-export function readOnboardingStep(): Promise<OnboardingStepId | null> {
-    return readStoredStep(isOnboardingStepId);
+/** The page to open: the stored one, an older build's id mapped to this build's pages. */
+export async function readOnboardingStep(): Promise<OnboardingStepId> {
+    return stepOfRow(await readStoredStep((row): row is string => true));
 }
 
 export { useOnboardingNews } from '@/lib/onboarding-data/use-onboarding-news';

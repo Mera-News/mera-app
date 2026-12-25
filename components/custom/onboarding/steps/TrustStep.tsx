@@ -1,10 +1,12 @@
 // "Publications I trust ___": names of the home country's publications pass through the empty blank, and
 // typing finds any publication Mera News reads. A pick becomes a tab. Nothing typed is stored or logged.
 import React, { useEffect, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated from 'react-native-reanimated';
 
 import { alpha3ToAlpha2 } from '@/components/custom/locations/location-display';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
 import logger from '@/lib/logger';
 import SourceService from '@/lib/source-service';
@@ -107,7 +109,7 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
 
     return (
         <>
-            <View onLayout={onQuestionLayout} testID="onboarding-trust-question">
+            <Animated.View entering={appearIn()} exiting={appearOut()} onLayout={onQuestionLayout} testID="onboarding-trust-question">
                 <BlankSentence
                     template={t('onboarding.v2.sources.sentence')}
                     value={typed}
@@ -124,7 +126,7 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
                     onBlur={() => setFocused(false)}
                     testID="onboarding-trust-field"
                 />
-            </View>
+            </Animated.View>
             {open ? (
                 <SuggestOverlay anchor={anchor} testID="onboarding-trust-list">
                     {searching ? <SuggestNote>{t('subscriptions.searchInFlight')}</SuggestNote> : null}

@@ -1,7 +1,7 @@
 # Subflow: first launch to the Feed through language, consent (device sign-in) and the new onboarding;
 # the mock backend answers the device sign-in with its fixture account. lib/e2e/device-attest.ts answers
 # attestation in this build.
-# v3 order: the floating Continue (onboarding-continue) and Skip (onboarding-skip) are drawn by the flow.
+# The floating Continue (onboarding-continue) and Skip (onboarding-skip) are drawn by the flow.
 appId: ${APP_ID}
 ---
 - launchApp:
@@ -26,14 +26,7 @@ appId: ${APP_ID}
 - tapOn:
     id: "consent-accept"
 # Agree is the sign-in, and consent was accepted with it, so no gate here.
-# World page: the floating Continue.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-# Country: pick the Netherlands from the field's list; the pick moves on by itself.
+# I live in: pick the Netherlands from the field's list; Continue comes once its news has answered.
 - extendedWaitUntil:
     visible:
       id: "onboarding-country-field-input"
@@ -43,21 +36,34 @@ appId: ${APP_ID}
 - inputText: "Netherlands"
 - tapOn:
     id: "onboarding-country-NL"
-# Country news.
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"
     timeout: 30000
 - tapOn:
     id: "onboarding-continue"
-# The follow message: its own button, not the floating Continue.
+# I also read news from: Continue with no answer.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-follow-intro-continue"
+      id: "onboarding-also-field-input"
     timeout: 30000
 - tapOn:
-    id: "onboarding-follow-intro-continue"
-# Follow 1: type a team, pick it as written, wait for its topics, Continue.
+    id: "onboarding-continue"
+# Publications I trust: the same.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-trust-field-input"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-continue"
+# The Explore page: the panel's own Continue.
+- extendedWaitUntil:
+    visible:
+      id: "setup-real-page"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-continue"
+# Follow a story: type a team, pick it as written, then its news.
 - extendedWaitUntil:
     visible:
       id: "onboarding-follow-field-input"
@@ -69,36 +75,35 @@ appId: ${APP_ID}
     visible:
       id: "onboarding-follow-pick-own"
     timeout: 30000
-# A tap fills the blank; the story's news, then Continue follows it (a follow shows no topics).
 - tapOn:
     id: "onboarding-follow-pick-own"
 - extendedWaitUntil:
     visible:
-      id: "onboarding-continue"
+      id: "onboarding-news-follow"
     timeout: 30000
-- tapOn:
-    id: "onboarding-continue"
-# Follow 1 news.
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"
     timeout: 30000
 - tapOn:
     id: "onboarding-continue"
-# Follow 2: skip, then Sources (I read) is next.
+# Its card stays over "Follow another story"; Continue goes to the Stories page.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-skip"
+      id: "onboarding-follow-field-input"
     timeout: 30000
-- tapOn:
-    id: "onboarding-skip"
-# I read: skip with no picks.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-skip"
+      id: "onboarding-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-skip"
+    id: "onboarding-continue"
+- extendedWaitUntil:
+    visible:
+      id: "setup-real-page"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-continue"
 # Notifications: one step up the wheel, Save (the first Save asks for the permission), then Continue.
 - extendedWaitUntil:
     visible:

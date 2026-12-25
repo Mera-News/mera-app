@@ -1,6 +1,5 @@
 // The Mera mark in first launch and onboarding (owner): big and moving on the disclaimer, the sign-in
-// gate, onboarding's loading states and the message screens; none on the question steps; at most one
-// on screen.
+// gate and onboarding's loading states; none on the question steps.
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -46,17 +45,10 @@ const openFlow = () =>
 beforeAll(initI18nEn);
 
 it('a question step draws no mark', async () => {
-    await setSetting('onboarding_step', 'country');
+    await setSetting('onboarding_step', 'notifications');
     await openFlow();
-    await screen.findByTestId('onboarding-country');
+    await screen.findByTestId('onboarding-notifications');
     expect(marks()).toHaveLength(0);
-});
-
-it('the follow message draws exactly one mark', async () => {
-    await setSetting('onboarding_step', 'followIntro');
-    await openFlow();
-    await screen.findByTestId('onboarding-follow-intro');
-    expect(marks()).toHaveLength(1);
 });
 
 it('the sign-in gate draws the big working launch logo', async () => {

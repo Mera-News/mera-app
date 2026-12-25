@@ -1,69 +1,52 @@
-// The onboarding pages and what a reader needs before the news page after an ask is allowed to show:
-// a country and one follow are required; follow2 and Sources have Skip. Onboarding collects no facts
-// (a fact is added once Mera AI is on, see the landing in lib/onboarding-landing.ts). Pure: the saved
-// counts come from lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
+// The setup pages, their order and their dots. Every page can be passed: nothing here is required.
+// Setup collects no facts (a fact is added once Mera AI is on, see onboarding-landing.ts). Pure: the
+// saved counts come from lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
 
 import type { OnboardingCounts } from '@/lib/onboarding-data/progress';
 
 export type { OnboardingCounts };
 
-export const ONBOARDING_STEPS = ['world', 'country', 'followIntro', 'follow1', 'follow2', 'sources', 'notifications'] as const;
+export const ONBOARDING_STEPS = ['live', 'alsoRead', 'trust', 'explorePage', 'follow', 'storiesPage', 'notifications'] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
-/** Screens with one message and a button, not counted in the dots. */
-export const MESSAGE_STEPS = ['followIntro'] as const;
-export type MessageStepId = (typeof MESSAGE_STEPS)[number];
 
-export const MIN_FOLLOWS = 1;
+/** Ids an older build stored: a reader who updates in the middle of the old setup goes on from here. */
+const OLD_STEPS = new Map<string, OnboardingStepId>([
+    ['world', 'live'],
+    ['country', 'live'],
+    ['sources', 'trust'],
+    ['followIntro', 'follow'],
+    ['follow1', 'follow'],
+    ['follow2', 'follow'],
+]);
 
-/** One dot per page; the follow message has none. */
-const DOT: Partial<Record<OnboardingStepId, number>> = {
-    world: 1,
-    country: 2,
-    follow1: 3,
-    follow2: 4,
-    sources: 5,
-    notifications: 6,
-};
-export const DOT_COUNT = 6;
+/** One dot per page with a top bar; the two "lives here" pages have none. */
+const DOTTED: readonly OnboardingStepId[] = ['live', 'alsoRead', 'trust', 'follow', 'notifications'];
+export const DOT_COUNT = DOTTED.length;
 
-export function isMessageStep(step: OnboardingStepId): step is MessageStepId {
-    return (MESSAGE_STEPS as readonly string[]).includes(step);
-}
-
-/** 1 to DOT_COUNT on a page with dots, null on a message screen. */
+/** 1 to DOT_COUNT, null on a page without the top bar. */
 export function dotNumber(step: OnboardingStepId): number | null {
-    return DOT[step] ?? null;
+    return DOTTED.indexOf(step) + 1 || null;
 }
 
-export function nextStep(step: OnboardingStepId): OnboardingStepId | null {
-    return ONBOARDING_STEPS[ONBOARDING_STEPS.indexOf(step) + 1] ?? null;
+/** The neighbour in the list; the Stories page is passed over while no story is followed. */
+function neighbour(step: OnboardingStepId, by: 1 | -1, follows: number): OnboardingStepId | null {
+    const at = ONBOARDING_STEPS.indexOf(step) + by;
+    const to = ONBOARDING_STEPS[at] ?? null;
+    return to === 'storiesPage' && follows === 0 ? ONBOARDING_STEPS[at + by] : to;
 }
 
-/** Where Skip leads: an ask page skips its own answer. */
-export function skipStep(step: OnboardingStepId): OnboardingStepId | null {
-    switch (step) {
-        case 'country':
-            return 'followIntro';
-        case 'follow1':
-            return 'follow2';
-        default:
-            return nextStep(step);
-    }
+/** Where Continue and Skip lead; null at the last page. */
+export function nextStep(step: OnboardingStepId, follows: number): OnboardingStepId | null {
+    return neighbour(step, 1, follows);
 }
 
-/** The page Back goes to: the list order; null at the first page. */
-export function previousStep(step: OnboardingStepId): OnboardingStepId | null {
-    const i = ONBOARDING_STEPS.indexOf(step);
-    return i > 0 ? ONBOARDING_STEPS[i - 1] : null;
+/** Where Back leads; null at the first page. */
+export function previousStep(step: OnboardingStepId, follows: number): OnboardingStepId | null {
+    return neighbour(step, -1, follows);
 }
 
-/** Where a reader with no usable stored step starts: the world news when nothing is saved (Meet Mera is the sign-in screen now), else the first unmet minimum. */
-export function firstUnmetStep(counts: OnboardingCounts): OnboardingStepId {
-    if (!counts.country && counts.follows === 0 && counts.facts === 0 && counts.sources === 0) return 'world';
-    if (!counts.country) return 'country';
-    return counts.follows < MIN_FOLLOWS ? 'followIntro' : 'sources';
-}
-
-export function isOnboardingStepId(value: unknown): value is OnboardingStepId {
-    return typeof value === 'string' && (ONBOARDING_STEPS as readonly string[]).includes(value);
+/** The page a stored row opens: this build's own, an older build's nearest one, else the first. */
+export function stepOfRow(row: string | null): OnboardingStepId {
+    if ((ONBOARDING_STEPS as readonly (string | null)[]).includes(row)) return row as OnboardingStepId;
+    return OLD_STEPS.get(row ?? '') ?? 'live';
 }

@@ -1,5 +1,4 @@
-// The top bar of every page with dots: back chevron, five step dots, and on follow2 and
-// Sources a faint Skip at the right. Focus order follows the row: back, step, Skip.
+// The top bar of every page with dots: back chevron, one dot per page, and a faint Skip at the right. Focus order follows the row: back, step, Skip.
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -15,7 +14,7 @@ import { DOT_COUNT } from '../flow/onboarding-step';
 export const ROUND_SIZE = 44;
 
 interface TopBarProps {
-    /** 1 to 7. */
+    /** 1 to DOT_COUNT. */
     page: number;
     onBack: () => void;
     onSkip?: () => void;
