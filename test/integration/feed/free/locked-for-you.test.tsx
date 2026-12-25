@@ -199,33 +199,41 @@ describe('For You while Mera AI is off', () => {
 
   it('keeps Try busy under its own name until For You opens, with Profile asked for by then', async () => {
     setAccess('none', { eligible: true });
-    let answer: () => void = () => undefined;
-    const held = new Promise<void>((resolve) => (answer = resolve));
     const starts = jest.fn();
-    // The offer is spent the moment the server answers; the plan is read after it.
     server.use(
       http.post('*/api/auth/trial/start', () => {
         starts();
-        server.use(http.post('*/graphql', async () => { await held; return undefined; }));
         return HttpResponse.json({ result: 'started', endsAt: new Date(Date.now() + 30 * 86_400_000).toISOString() });
       }),
     );
     const view = await render(<FeedPages />);
-    await act(async () => { void fireEvent.press(view.getByTestId('feed-locked-try')); });
-    await waitFor(() => expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(false));
-    await act(async () => {});
-    expect(view.queryByTestId('feed-locked-enable')).toBeNull();
-    const button = view.getByTestId('feed-locked-try');
-    expect(button).toHaveTextContent('Try Mera AI free for 30 days');
-    expect(button.props.accessibilityState).toEqual({ busy: true, disabled: true });
-    expect(usePendingPageStore.getState().request?.page).toBe('profile');
-    await fireEvent.press(button);
+    // The offer is spent before the start answers: hold the start there, on the reminder it sets up last.
+    let answer: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    const notifications = jest.requireMock('expo-notifications') as Record<string, unknown>;
+    const cancel = notifications.cancelScheduledNotificationAsync;
+    notifications.cancelScheduledNotificationAsync = () => held;
+    // Put back however the test ends, or a failure here holds every later start too.
+    try {
+      await act(async () => { void fireEvent.press(view.getByTestId('feed-locked-try')); });
+      await waitFor(() => expect(useSubscriptionStore.getState().trialOffer?.eligible).toBe(false));
+      await act(async () => {});
+      expect(view.queryByTestId('feed-locked-enable')).toBeNull();
+      const button = view.getByTestId('feed-locked-try');
+      expect(button).toHaveTextContent('Try Mera AI free for 30 days');
+      expect(button.props.accessibilityState).toEqual({ busy: true, disabled: true });
+      expect(usePendingPageStore.getState().request?.page).toBe('profile');
+      await fireEvent.press(button);
 
-    setScenario({ trial: 'used', tier: 'individual' as 'none' });
-    await act(async () => answer());
-    await waitFor(() => expect(view.getByTestId('tab-pages')).toBeTruthy());
-    await waitFor(() => expect(useAppSheet.getState().sheet).toEqual({ kind: 'fact' }));
-    expect(starts).toHaveBeenCalledTimes(1);
+      setScenario({ trial: 'used', tier: 'individual' as 'none' });
+      await act(async () => answer());
+      await waitFor(() => expect(view.getByTestId('tab-pages')).toBeTruthy());
+      await waitFor(() => expect(useAppSheet.getState().sheet).toEqual({ kind: 'fact' }));
+      expect(starts).toHaveBeenCalledTimes(1);
+    } finally {
+      notifications.cancelScheduledNotificationAsync = cancel;
+      answer();
+    }
   });
 
   it('used: turns Try into Enable Mera AI, and never says why', async () => {
