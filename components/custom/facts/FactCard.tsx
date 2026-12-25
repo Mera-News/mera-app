@@ -24,13 +24,16 @@ import type { FactProgress } from './fact-progress';
 import type { FactStats } from './fact-stats';
 import { sentenceCase } from './sentence-case';
 
-interface FactCardProps {
+export interface FactCardProps {
     readonly fact: Fact;
     /** Null until the numbers are known. */
     readonly stats: FactStats | null;
     /** Unread stories are being scored now; the list decides. */
     readonly reading: boolean;
-    readonly onPress: () => void;
+    /** Without it the card is not a button. */
+    readonly onPress?: () => void;
+    /** The title on one line and the remove button, nothing else. */
+    readonly folded?: boolean;
     readonly onRemove: () => void;
     /** Set while the fact has no story yet (fact-progress). */
     readonly progress?: FactProgress | null;
@@ -54,7 +57,7 @@ const WORDS = {
 
 const dayMs = (day: string) => new Date(`${day}T00:00:00`).getTime();
 
-const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRemove, progress, syncWaits, readsAt, onRetry, announce }) => {
+const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = false, onPress, onRemove, progress, syncWaits, readsAt, onRetry, announce }) => {
     // The record mutates in place: the compiler would cache what it read the first time.
     'use no memo';
     const { t } = useTranslation();
@@ -89,13 +92,13 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
     const heard = useRef<string | null>(null);
     useEffect(() => {
         if (busy) worked.current = true;
-        if (!announce || !worked.current || !words || words === heard.current) return;
+        if (folded || !announce || !worked.current || !words || words === heard.current) return;
         heard.current = words;
         AccessibilityInfo.announceForAccessibility(words);
-    }, [announce, busy, words]);
+    }, [folded, announce, busy, words]);
     // Only a step that changes fades in; a row that mounts is drawn at rest.
     const [firstStep] = useState(step);
-    const retry = step === 'failed' && onRetry ? { name: 'retry', label: t('trackedStories.tryAgain'), onPress: onRetry } : undefined;
+    const retry = !folded && step === 'failed' && onRetry ? { name: 'retry', label: t('trackedStories.tryAgain'), onPress: onRetry } : undefined;
 
     // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
     const timed = (key: 'factCard.newest' | 'factCard.lastNew', ms: number | null) => {
@@ -148,7 +151,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
 
     return (
         <CardFrame
-            label={[title, ...second, line].filter(Boolean).join(', ')}
+            label={folded ? title : [title, ...second, line].filter(Boolean).join(', ')}
             onPress={onPress}
             onRemove={onRemove}
             removeLabel={`${remove}, ${title}`}
@@ -160,10 +163,10 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
             <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
                 <TranslatableDynamic
                     text={title}
-                    numberOfLines={2}
+                    numberOfLines={folded ? 1 : 2}
                     style={{ color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600', ...dir.text }}
                 />
-                {startsAt ? null : step ? (
+                {folded || startsAt ? null : step ? (
                     <Animated.View
                         key={step}
                         entering={step !== firstStep ? appearIn() : undefined}
@@ -209,11 +212,11 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
                         ))}
                     </View>
                 )}
-                {retry ? (
+                {folded ? null : retry ? (
                     <Pressable
                         onPress={retry.onPress}
-                        // The card is one screen reader element: it offers this as its action.
-                        accessible={false}
+                        // A button card is one screen reader element: it offers this as its action.
+                        accessible={!onPress}
                         accessibilityRole="button"
                         accessibilityLabel={retry.label}
                         testID={`fact-card-retry-${fact.id}`}

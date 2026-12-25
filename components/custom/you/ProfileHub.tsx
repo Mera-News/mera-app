@@ -1,14 +1,9 @@
 import BlockedBanner from '@/components/custom/BlockedBanner';
 import TapPressable from '@/components/custom/cards/TapPressable';
-import { useReadHeld } from '@/components/custom/cards/use-read-held';
-import { useIsFeedProcessing } from '@/components/custom/FeedSyncIndicator';
 import { confirmDeleteFact } from '@/components/custom/facts/delete-fact';
 import FactCard from '@/components/custom/facts/FactCard';
-import { factProgress } from '@/components/custom/facts/fact-progress';
-import { articleCount, factStats } from '@/components/custom/facts/fact-stats';
 import { openFactPage } from '@/components/custom/facts/open-fact-page';
-import { useFactRows } from '@/components/custom/facts/use-fact-rows';
-import { useFeedRuns } from '@/components/custom/facts/use-feed-runs';
+import { useFactCards } from '@/components/custom/facts/use-fact-cards';
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import AddRow from '@/components/custom/for-you/AddRow';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
@@ -21,14 +16,10 @@ import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
-import { limitUnlockTime } from '@/components/custom/cards/reset-time';
 import { authClient } from '@/lib/auth-client';
-import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
-import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
-import { useNetworkStore } from '@/lib/stores/network-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import React, { useEffect, useRef, useState } from 'react';
@@ -44,7 +35,7 @@ interface ProfileHubProps {
 }
 
 /**
- * For you > About you: "+ Add a fact", then every fact as a card, newest first.
+ * For you > About you: "+ Add a fact", then every fact as a card, home first, then newest first.
  * No name, monogram or greeting (Mera never knows the name). With no facts an
  * example profile stands under the empty words; a tap on it opens the chat.
  */
@@ -70,19 +61,13 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
     }, [userId, userPersona, fetchUserPersona]);
 
     const facts = useHubFacts();
-    const numbers = useFactRows('about-you', active);
-    const readHeld = useReadHeld();
-    const online = useNetworkStore((s) => s.isConnected);
-    const running = useIsFeedProcessing();
-    const syncing = useSchedulerStore((s) => s.taskCurrentStatus['feed-sync'] === 'running');
-    const lastRun = useSchedulerStore((s) => s.taskLastRun['feed-sync'] ?? null);
-    const runs = useFeedRuns();
+    const cardOf = useFactCards('about-you', active);
     // Only a card added while the page is up fades in: the first list is drawn at rest.
     const [first, setFirst] = useState<ReadonlySet<string> | null>(null);
     if (!first && facts) setFirst(new Set(facts.map((f) => f.id)));
 
-    // A new card lands on top: show it, wherever the list was left.
-    const newest = facts?.[0]?.id;
+    // A new card lands at or under the top (home stays first): show it, wherever the list was left.
+    const newest = facts?.reduce<Fact | undefined>((a, f) => (!a || f.createdAt > a.createdAt ? f : a), undefined)?.id;
     useEffect(() => {
         if (newest && first && !first.has(newest)) listRef.current?.scrollToOffset({ offset: 0, animated: false });
     }, [newest, first]);
@@ -94,45 +79,14 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
         if (tag) AccessibilityInfo.setAccessibilityFocus(tag);
     };
 
-    const renderItem = ({ item }: { item: Fact }) => {
-        const row = numbers?.rows.get(item.id);
-        const stats = factStats(row, numbers?.read, numbers?.topics.get(item.id));
-        const meta = item.metadata as { topics?: unknown[]; topics_settled?: boolean; topics_empty_since?: number } | undefined;
-        const progress = factProgress({
-            topicsStatus: item.topicsStatus,
-            topicsUpdatedAt: item.topicsUpdatedAt,
-            createdAt: item.createdAt,
-            hasTopics: !!meta?.topics?.length || !!stats?.topics,
-            settled: !!meta?.topics_settled,
-            emptyTopics: meta?.topics_empty_since != null,
-            stats,
-            articles: articleCount(row),
-            online,
-            running: syncing,
-            lastRun,
-            doneStart: runs.doneStart,
-            missedStart: runs.missedStart,
-        });
-        return (
-            <Animated.View
-                entering={first && !first.has(item.id) ? appearIn() : undefined}
-                exiting={appearOut()}
-            >
-                <FactCard
-                    fact={item}
-                    stats={stats}
-                    reading={!!stats?.waiting && running && !readHeld.held && online}
-                    progress={progress}
-                    syncWaits={progress === 'fetching' && !syncing}
-                    readsAt={stats?.waiting && readHeld.held ? limitUnlockTime(readHeld.resetAt) : null}
-                    onRetry={() => void retryTopicGeneration(item.id, item.statement)}
-                    announce={active}
-                    onPress={() => openFactPage(item)}
-                    onRemove={() => void remove(item)}
-                />
-            </Animated.View>
-        );
-    };
+    const renderItem = ({ item }: { item: Fact }) => (
+        <Animated.View
+            entering={first && !first.has(item.id) ? appearIn() : undefined}
+            exiting={appearOut()}
+        >
+            <FactCard {...cardOf(item).props} onPress={() => openFactPage(item)} onRemove={() => void remove(item)} />
+        </Animated.View>
+    );
 
     return (
         <Animated.FlatList

@@ -49,7 +49,7 @@ const CardFrame: React.FC<CardFrameProps> = ({
             {onPress ? (
                 children
             ) : (
-                <View accessible accessibilityLabel={label} testID={testID} style={{ flex: 1, minWidth: 0 }}>
+                <View accessible={!extraAction} accessibilityLabel={label} testID={testID} style={{ flex: 1, minWidth: 0 }}>
                     {children}
                 </View>
             )}
