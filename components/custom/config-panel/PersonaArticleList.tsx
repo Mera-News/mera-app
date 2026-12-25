@@ -27,7 +27,7 @@ interface PersonaArticleListProps {
 }
 
 const toNewsArticle = (s: ArticleSuggestion) => ({
-    _id: s.id,
+    _id: s.articleId,
     title_en_internal_only: s.titleEn ?? null,
     title: s.titleOriginal ?? s.titleEn ?? '',
     pubDate: s.firstPubDate ?? null,

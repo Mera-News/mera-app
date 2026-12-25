@@ -10,6 +10,7 @@ import ReadingLogScreen from '@/components/custom/library/ReadingLogScreen';
 import SavedSuggestionsScreen from '@/components/custom/saved-suggestions/SavedSuggestionsScreen';
 import { saveStandaloneArticle, saveSuggestion } from '@/lib/database/services/saved-article-suggestion-service';
 import { __resetSavedStateForTests } from '@/lib/saved-state';
+import { setHeadlineTitles } from '@/lib/headline-titles/headline-title-store';
 import { initI18nEn } from '@/test/helpers';
 import { newsArticle, seedSuggestion } from '../detail/seed';
 
@@ -71,7 +72,7 @@ jest.mock('@/components/custom/library/use-activity-visits', () => ({
 jest.mock('@/lib/database/services/article-suggestion-reads', () => ({
   ...jest.requireActual('@/lib/database/services/article-suggestion-reads'),
   getArticleSuggestionsByTopicTexts: async () => [
-    { id: 'sug-9', articleId: 'art-9', titleEn: 'Persona story', titleOriginal: null, publicationName: 'Harbour Daily', countryCode: 'NL', languageCode: 'en', firstPubDate: null, imageUrl: null, articleUrl: null },
+    { id: 'sug-9', articleId: 'a0000000000000000000000a', titleEn: 'Persona story', titleOriginal: null, publicationName: 'Harbour Daily', countryCode: 'NL', languageCode: 'nl', firstPubDate: null, imageUrl: null, articleUrl: null },
   ],
 }));
 
@@ -134,6 +135,12 @@ it('Persona list: a row pushes the article route (preferReason) once, by the art
   await fireEvent(title, 'pressIn', { nativeEvent: { pageX: 10, pageY: 10 } });
   await fireEvent.press(title, { nativeEvent: { pageX: 11, pageY: 11 } });
   await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
-  expect(mockPush).toHaveBeenCalledWith({ pathname: '/logged-in/article-detail', params: { articleId: 'art-9', preferReason: '1' } });
+  expect(mockPush).toHaveBeenCalledWith({ pathname: '/logged-in/article-detail', params: { articleId: 'a0000000000000000000000a', preferReason: '1' } });
   expect(mockOpenArticle).not.toHaveBeenCalled();
+});
+
+it('Persona list: a row shows the server title, looked up by the article id', async () => {
+  setHeadlineTitles('en', { a0000000000000000000000a: 'Server title' });
+  await render(<PersonaArticleList topicTexts={['topic']} onBack={() => {}} />);
+  expect(await screen.findByText('Server title')).toBeTruthy();
 });
