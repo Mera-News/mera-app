@@ -79,7 +79,9 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   const read = useReadFacts();
   const allStored = read ?? [];
   // The country step's fact is the country, not one of these pages' answers.
-  const stored = allStored.filter((f) => !isCountryStepFact(f, code || null));
+  const stored = allStored.filter(
+    (f) => !isCountryStepFact({ statement: f.statement, questionnaireAttribute: f.attribute }, code || null),
+  );
   const slot = nth === 2 ? 'fact2' : 'fact1';
   const held = usePickSlots()[slot];
   // Decided when the page opens: the live count rises with this page's own save.

@@ -102,7 +102,8 @@ export default function NewsRun({
 
     // The start, the result and a failure are spoken; "Still looking" is not.
     const spoken = arrived
-        ? t('onboarding.v2.news.heading')
+        ? // Setup draws no "A few headlines", so it does not say it either; a sheet has the heading.
+          t(embedded ? 'onboarding.v2.news.heading' : 'common.articles')
         : gone
           ? (nothingSpoken ?? t('onboarding.v2.news.watchingStory'))
           : (problem ?? t('onboarding.v2.news.fetching'));

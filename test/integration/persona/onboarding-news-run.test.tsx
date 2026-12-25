@@ -56,6 +56,13 @@ it('runs blank headlines, hidden from screen readers, then turns into the cards 
     expect(screen.queryByTestId('onboarding-news-loading')).toBeNull();
     await tick(400);
     expect(screen.queryByTestId('news-run', hidden)).toBeNull();
+    expect(said()).toEqual(['Fetching news', 'Articles']);
+});
+
+it("a sheet still announces its own heading", async () => {
+    const sheet = (g: OnboardingNewsGroup) => <NewsPage kind="follow" embedded group={g} testID="p" />;
+    const view = await render(sheet(group()));
+    await view.rerender(sheet(ready));
     expect(said()).toEqual(['Fetching news', 'A few headlines']);
 });
 

@@ -15,6 +15,7 @@ import { addFact } from '@/lib/database/services/fact-service';
 import { createTopics, getByFact } from '@/lib/database/services/topic-service';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { initI18nEn } from '@/test/helpers';
+import { countryFactStatement } from '@/lib/onboarding-data/progress';
 import { resetPickSlots } from '@/lib/onboarding-data/slots';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -560,6 +561,13 @@ describe('a later visit', () => {
         await pressContinue();
         expect(mockCommit).not.toHaveBeenCalled();
         expect(onDone).toHaveBeenCalled();
+    });
+
+    it("is the reader's own fact, never the country step's", async () => {
+        await addFact(countryFactStatement('NL')!, {}, { attribute: CANONICAL_LOCATION_KEY });
+        await addFact('I cycle to work');
+        await open(1, 1);
+        expect(await screen.findByTestId('onboarding-fact-answered')).toHaveTextContent('I cycle to work');
     });
 
     it('a tap edits it; the old fact goes only when the new one is saved with Continue', async () => {
