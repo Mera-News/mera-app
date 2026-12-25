@@ -133,7 +133,6 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: colors.ink, fontSize: 16 }}>{t('display.appearanceTitle')}</Text>
-                    <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18, marginTop: 2 }}>{t('display.appearanceHint')}</Text>
                   </View>
                   <SegmentedControl<ThemeMode>
                     testID="appearance-switch"

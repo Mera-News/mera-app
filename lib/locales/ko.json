@@ -1629,7 +1629,6 @@
     "liteModeTitle": "라이트 모드",
     "liteModeDescription": "배경을 차분하게 하고 효과를 줄입니다. 오래된 휴대폰과 배터리에 부담이 적습니다.",
     "appearanceDark": "다크",
-    "appearanceHint": "휴대폰 설정에 맞춰 시작합니다. 선택한 설정은 유지됩니다.",
     "appearanceLight": "라이트",
     "appearanceTitle": "화면 모드",
     "blurHint": "앱 전체에서 기사 이미지를 부드럽게 흐리게 표시합니다.",
