@@ -769,7 +769,6 @@
         "field": "Priča koju želiš pratiti",
         "pickOne": "Odaberi onu koju misliš.",
         "saveFailed": "Nije moguće pratiti to. Pokušaj s nečim drugim.",
-        "sentenceMore": "Dodajmo još jednu. Želim pratiti {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -784,11 +783,8 @@
       "sources": {
         "sentence": "Izvori kojima vjerujem {blank}",
         "field": "Izvor koji čitaš",
-        "cantFind": "Ne nalaziš izvor koji čitaš? Novi se stalno dodaju, a u aplikaciji možeš zatražiti jedan.",
         "pickA11y": "Dodaj {{name}} među svoje izvore",
-        "unpickA11y": "Ukloni {{name}} iz svojih izvora",
-        "fewFrom": "Nekoliko izvora, {{country}}",
-        "searchAll": "Upiši ime za pretragu svih izvora koje Mera News čita."
+        "unpickA11y": "Ukloni {{name}} iz svojih izvora"
       },
       "notify": {
         "sentence": "Podsjeti me da nadoknadim vijesti u",
@@ -801,21 +797,14 @@
         "chipEditingA11y": "{{time}}, uređivanje"
       },
       "news": {
-        "world": "Nekoliko naslova iz {{place}}",
         "reading": "Mera čita",
         "moreInFeed": "Još vijesti za tebe u feedu.",
         "readLater": "Ovo i još više možeš čitati kad dovršiš uvod.",
-        "aroundWorld": "diljem svijeta",
         "heading": "Nekoliko naslova",
         "fetching": "Dohvaćam vijesti",
-        "worldIntro": "Evo kako će ti izgledati vijesti.",
         "watchingStory": "Mera će pratiti ovu priču umjesto tebe.",
         "watchingNews": "Mera će pratiti vijesti umjesto tebe.",
         "stillLooking": "Još uvijek tražim"
-      },
-      "followIntro": {
-        "line": "Krenimo s praćenjem priče. Ja ću pronaći svaki članak koji joj odgovara, bez obzira na to gdje je objavljen.",
-        "continue": "Nastavi"
       },
       "moments": {
         "firstFollow": "Super, pratiš svoju prvu priču!",

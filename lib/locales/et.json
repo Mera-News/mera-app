@@ -738,7 +738,6 @@
         "field": "Lugu, mida jälgida",
         "pickOne": "Vali see, mida silmas pead.",
         "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud.",
-        "sentenceMore": "Lisame veel ühe. Tahan jälgida {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Usaldan väljaandeid {blank}",
         "field": "Väljaanne, mida loed",
-        "cantFind": "Ei leia väljaannet, mida loed? Uusi lisatakse pidevalt ja saad rakenduses ühe paluda.",
         "pickA11y": "Lisa {{name}} oma allikate hulka",
-        "unpickA11y": "Eemalda {{name}} oma allikate hulgast",
-        "fewFrom": "Mõned väljaanded, {{country}}",
-        "searchAll": "Otsi nime järgi, et leida kõik väljaanded, mida Mera News loeb."
+        "unpickA11y": "Eemalda {{name}} oma allikate hulgast"
       },
       "notify": {
         "sentence": "Tuleta mulle meelde oma uudistega kursis olla kell",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, muutmisel"
       },
       "news": {
-        "world": "Mõned pealkirjad: {{place}}",
         "reading": "Mera loeb",
         "moreInFeed": "Veel uudiseid sinu voos.",
         "readLater": "Seda ja muud saad lugeda, kui oled algseadistuse lõpetanud.",
-        "aroundWorld": "kogu maailmas",
         "heading": "Mõned pealkirjad",
         "fetching": "Uudiste laadimine",
-        "worldIntro": "Siin on, kuidas su uudised välja näevad.",
         "watchingStory": "Mera jälgib seda lugu sinu eest edasi.",
         "watchingNews": "Mera jälgib sinu eest edasi uudiseid.",
         "stillLooking": "Otsin veel"
-      },
-      "followIntro": {
-        "line": "Alustame loo jälgimisega. Ma leian iga sellega sobiva artikli, ükskõik kus see on avaldatud.",
-        "continue": "Jätka"
       },
       "moments": {
         "firstFollow": "Super, jälgisid esimest lugu!",

@@ -738,7 +738,6 @@
         "field": "Temo por sekvi",
         "pickOne": "Elektu la unu, kiun vi celas.",
         "saveFailed": "Ne eblis sekvi tion. Provu alian.",
-        "sentenceMore": "Ni aldonu ankoraŭ unu. Mi volas sekvi {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Gazetoj, kiujn mi fidas {blank}",
         "field": "Gazeto, kiun vi legas",
-        "cantFind": "Ĉu vi ne trovas gazeton, kiun vi legas? Novaj aldoniĝas ĉiam, kaj vi povas peti unu en la apo.",
         "pickA11y": "Aldoni {{name}} al viaj fontoj",
-        "unpickA11y": "Forigi {{name}} el viaj fontoj",
-        "fewFrom": "Kelkaj el {{country}}",
-        "searchAll": "Tajpu nomon por serĉi ĉiun gazeton, kiun Mera News legas."
+        "unpickA11y": "Forigi {{name}} el viaj fontoj"
       },
       "notify": {
         "sentence": "Memorigu min kapti miajn novaĵojn je",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, redaktante"
       },
       "news": {
-        "world": "Kelkaj titoloj el {{place}}",
         "reading": "Mera legas",
         "moreInFeed": "Pli da novaĵoj por vi en via Fluo.",
         "readLater": "Vi povas legi ĉi tion kaj pli, kiam vi finos la enkondukon.",
-        "aroundWorld": "ĉirkaŭ la mondo",
         "heading": "Kelkaj ĉeftitoloj",
         "fetching": "Alportante novaĵojn",
-        "worldIntro": "Jen kiel aperos viaj novaĵoj.",
         "watchingStory": "Mera daŭre observos ĉi tiun rakonton por vi.",
         "watchingNews": "Mera daŭre observos la novaĵojn por vi.",
         "stillLooking": "Ankoraŭ serĉante"
-      },
-      "followIntro": {
-        "line": "Ni komencu per sekvado de rakonto. Mi trovos ĉiun artikolon, kiu kongruas kun ĝi, kie ajn ĝi estas publikigita.",
-        "continue": "Daŭrigi"
       },
       "moments": {
         "firstFollow": "Mirinde, vi sekvis vian unuan rakonton!",

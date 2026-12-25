@@ -1,7 +1,7 @@
 // One onboarding news page for a follow or a fact: ONE answer's group under its heading, in the only
 // scroller on the page. A follow draws compact cards (NewsCard); a fact page is the fact screen the Feed
 // opens (FactFeedScreen) as a preview, exactly what that screen shows. Cards open nothing during
-// onboarding: a tap says the article can be read in the app. World and country show the World list (ScopePreview).
+// onboarding: a tap says the article can be read in the app. World and country news is Explore's lists (SetupExplore).
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';

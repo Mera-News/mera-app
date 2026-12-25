@@ -738,7 +738,6 @@
         "field": "Yon istwa pou swiv",
         "pickOne": "Chwazi sa ou vle di a.",
         "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt.",
-        "sentenceMore": "Ann ajoute yon lòt. Mwen vle swiv {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Piblikasyon mwen fè konfyans {blank}",
         "field": "Yon piblikasyon ou li",
-        "cantFind": "Ou pa jwenn yon piblikasyon ou li? Nou ajoute nouvo tout tan, epi ou ka mande youn nan aplikasyon an.",
         "pickA11y": "Ajoute {{name}} nan sous ou yo",
-        "unpickA11y": "Retire {{name}} nan sous ou yo",
-        "fewFrom": "Gen kèk nan {{country}}",
-        "searchAll": "Tape yon non pou chèche tout piblikasyon Mera News li."
+        "unpickA11y": "Retire {{name}} nan sous ou yo"
       },
       "notify": {
         "sentence": "Raple m pou m li nouvèl mwen yo a",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, ap modifye"
       },
       "news": {
-        "world": "Gen kèk tit nouvèl soti nan {{place}}",
         "reading": "Mera ap li",
         "moreInFeed": "Plis nouvèl pou ou nan Feed ou.",
         "readLater": "Ou ka li sa a ak plis bagay lè ou fini konfigirasyon an.",
-        "aroundWorld": "toupatou nan lemonn",
         "heading": "Kèk tit nouvèl",
         "fetching": "Ap chache nouvèl",
-        "worldIntro": "Men kijan nouvèl ou yo ap parèt.",
         "watchingStory": "Mera ap kontinye swiv istwa sa a pou ou.",
         "watchingNews": "Mera ap kontinye swiv nouvèl yo pou ou.",
         "stillLooking": "Ap toujou chache"
-      },
-      "followIntro": {
-        "line": "Ann kòmanse ak swiv yon istwa. Mwen ap jwenn chak atik ki koresponn ak li, kèlkeswa kote li pibliye.",
-        "continue": "Kontinye"
       },
       "moments": {
         "firstFollow": "Super! Ou swiv premye istwa ou a!",

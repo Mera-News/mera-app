@@ -738,7 +738,6 @@
         "field": "En berättelse att följa",
         "pickOne": "Välj den du menar.",
         "saveFailed": "Kunde inte följa den. Prova en annan.",
-        "sentenceMore": "Låt oss lägga till en till. Jag vill följa {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Publikationer jag litar på {blank}",
         "field": "En publikation du läser",
-        "cantFind": "Hittar du inte en publikation du läser? Nya läggs till hela tiden, och du kan be om en i appen.",
         "pickA11y": "Lägg till {{name}} i dina källor",
-        "unpickA11y": "Ta bort {{name}} från dina källor",
-        "fewFrom": "Några från {{country}}",
-        "searchAll": "Skriv ett namn för att söka i alla publikationer som Mera News läser."
+        "unpickA11y": "Ta bort {{name}} från dina källor"
       },
       "notify": {
         "sentence": "Påminn mig om att ta del av nyheterna kl.",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, redigerar"
       },
       "news": {
-        "world": "Några rubriker från {{place}}",
         "reading": "Mera läser",
         "moreInFeed": "Mer nyheter för dig finns i ditt flöde.",
         "readLater": "Du kan läsa detta och mer när du har slutfört introduktionen.",
-        "aroundWorld": "runt om i världen",
         "heading": "Några rubriker",
         "fetching": "Hämtar nyheter",
-        "worldIntro": "Så här kommer dina nyheter att se ut.",
         "watchingStory": "Mera kommer att fortsätta bevaka den här historien åt dig.",
         "watchingNews": "Mera kommer att fortsätta bevaka nyheterna åt dig.",
         "stillLooking": "Söker fortfarande"
-      },
-      "followIntro": {
-        "line": "Låt oss börja med att följa en berättelse. Jag fångar upp varje artikel som matchar den, var den än publiceras.",
-        "continue": "Fortsätt"
       },
       "moments": {
         "firstFollow": "Fantastiskt, du följde din första historia!",

@@ -769,7 +769,6 @@
         "field": "Stāsts, kam sekot",
         "pickOne": "Izvēlies to, ko domā.",
         "saveFailed": "Nevarēja sekot. Izvēlies citu.",
-        "sentenceMore": "Pievienosim vēl vienu. Es gribu sekot {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -784,11 +783,8 @@
       "sources": {
         "sentence": "Izdevumi, kuriem uzticos: {blank}",
         "field": "Izdevums, ko lasi",
-        "cantFind": "Nevari atrast izdevumu, ko lasi? Jauni tiek pievienoti visu laiku, un lietotnē vari pieprasīt kādu.",
         "pickA11y": "Pievienot {{name}} tavos avotos",
-        "unpickA11y": "Noņemt {{name}} no tavajiem avotiem",
-        "fewFrom": "Daži izdevumi, {{country}}",
-        "searchAll": "Ievadi nosaukumu, lai meklētu starp visiem izdevumiem, ko Mera News lasa."
+        "unpickA11y": "Noņemt {{name}} no tavajiem avotiem"
       },
       "notify": {
         "sentence": "Atgādini man aplūkot ziņas plkst.",
@@ -801,21 +797,14 @@
         "chipEditingA11y": "{{time}}, rediģē"
       },
       "news": {
-        "world": "Daži virsraksti no {{place}}",
         "reading": "Mera lasa",
         "moreInFeed": "Vairāk ziņu tavai plūsmai.",
         "readLater": "Šo un citas ziņas vari lasīt, kad būsi pabeidzis iepazīstināšanu.",
-        "aroundWorld": "visā pasaulē",
         "heading": "Daži virsraksti",
         "fetching": "Ielādē ziņas",
-        "worldIntro": "Lūk, kā izskatīsies tavas ziņas.",
         "watchingStory": "Mera turpinās sekot šim stāstam tavā vietā.",
         "watchingNews": "Mera turpinās sekot ziņām tavā vietā.",
         "stillLooking": "Joprojām meklē"
-      },
-      "followIntro": {
-        "line": "Sāksim ar stāsta sekošanu. Es atradīšu katru rakstu, kas ar to sakrīt, neatkarīgi no tā, kur tas ir publicēts.",
-        "continue": "Turpināt"
       },
       "moments": {
         "firstFollow": "Lieliski, tu sekoji savam pirmajam stāstam!",

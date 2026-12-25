@@ -738,7 +738,6 @@
         "field": "Habari ya kufuatilia",
         "pickOne": "Chagua ile unayomaanisha.",
         "saveFailed": "Imeshindwa kufuatilia hiyo. Jaribu nyingine.",
-        "sentenceMore": "Tuongeze moja zaidi. Nataka kufuatilia {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Machapisho ninayoamini {blank}",
         "field": "Chapisho unalosoma",
-        "cantFind": "Huoni chapisho unalosoma? Mapya huongezwa kila wakati, na unaweza kuomba moja kwenye programu.",
         "pickA11y": "Ongeza {{name}} kwenye vyanzo vyako",
-        "unpickA11y": "Ondoa {{name}} kwenye vyanzo vyako",
-        "fewFrom": "Machache kutoka {{country}}",
-        "searchAll": "Andika jina ili utafute kila chapisho ambalo Mera News linasoma."
+        "unpickA11y": "Ondoa {{name}} kwenye vyanzo vyako"
       },
       "notify": {
         "sentence": "Nikumbushe kusoma habari zangu saa",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, inahaririwa"
       },
       "news": {
-        "world": "Habari chache kutoka {{place}}",
         "reading": "Mera inasoma",
         "moreInFeed": "Habari zaidi kwa ajili yako ziko kwenye Mlisho wako.",
         "readLater": "Unaweza kusoma hii na zaidi mara tu utakapomaliza hatua za kuanza.",
-        "aroundWorld": "kote duniani",
         "heading": "Vichwa vichache vya habari",
         "fetching": "Inapakua habari",
-        "worldIntro": "Hivi ndivyo habari zako zitakavyoonekana.",
         "watchingStory": "Mera itaendelea kufuatilia habari hii kwa ajili yako.",
         "watchingNews": "Mera itaendelea kufuatilia habari kwa ajili yako.",
         "stillLooking": "Bado inatafuta"
-      },
-      "followIntro": {
-        "line": "Tuanze kwa kufuata habari moja. Nitapata kila makala inayolingana nayo popote ilipochapishwa.",
-        "continue": "Endelea"
       },
       "moments": {
         "firstFollow": "Vizuri sana, umefuata habari yako ya kwanza!",

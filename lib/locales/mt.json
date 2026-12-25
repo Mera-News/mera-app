@@ -831,7 +831,6 @@
         "field": "Storja biex tissegwi",
         "pickOne": "Agħżel dik li tfisser.",
         "saveFailed": "Ma rnexxiex nissegwi dik. Ipprova oħra.",
-        "sentenceMore": "Ejja nżidu waħda oħra. Nixtieq nissegwi {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -846,11 +845,8 @@
       "sources": {
         "sentence": "Pubblikazzjonijiet li nafdaw {blank}",
         "field": "Pubblikazzjoni li taqra",
-        "cantFind": "Ma tistax issib pubblikazzjoni li taqra? Ġodda jiżdiedu kontinwament, u tista' titlobha fl-app.",
         "pickA11y": "Żid lil {{name}} fis-sorsi tiegħek",
-        "unpickA11y": "Neħħi lil {{name}} mis-sorsi tiegħek",
-        "fewFrom": "Ftit minn {{country}}",
-        "searchAll": "Ikteb isem biex tfittex fost il-pubblikazzjonijiet kollha li Mera News taqra."
+        "unpickA11y": "Neħħi lil {{name}} mis-sorsi tiegħek"
       },
       "notify": {
         "sentence": "Ftakar-li biex naqra l-aħbarijiet tiegħi fi",
@@ -863,21 +859,14 @@
         "chipEditingA11y": "{{time}}, qed teditja"
       },
       "news": {
-        "world": "Ftit aħbarijiet minn {{place}}",
         "reading": "Mera qed taqra",
         "moreInFeed": "Aktar aħbarijiet għalik fil-Feed tiegħek.",
         "readLater": "Tista' taqra dan u aktar wara li tlesti l-onboarding.",
-        "aroundWorld": "madwar id-dinja",
         "heading": "Ftit titoli",
         "fetching": "Qed niġbed l-aħbarijiet",
-        "worldIntro": "Hawnhekk tara kif se jidhru l-aħbarijiet tiegħek.",
         "watchingStory": "Mera se tkompli tara din l-istorja għalik.",
         "watchingNews": "Mera se tkompli tara l-aħbarijiet għalik.",
         "stillLooking": "Għadni qed infittex"
-      },
-      "followIntro": {
-        "line": "Ejja nibdew billi ssegwi storja. Jien niġbor kull artiklu li jaqbel magħha, kullimkien fejn ikun ippubblikat.",
-        "continue": "Kompli"
       },
       "moments": {
         "firstFollow": "Sabiħ, segwejt l-ewwel storja tiegħek!",

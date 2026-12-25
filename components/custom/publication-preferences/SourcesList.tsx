@@ -1,10 +1,6 @@
-// The one source list for onboarding's "Publications I trust" and You > Sources (owner: one list, one look).
-// With nothing typed it shows the host's own rows; once the reader types it shows the publication search,
-// every state named (too short, searching, failed, none), because a search that shows nothing reads as
-// broken. Sources also finds countries above the hits and opens pages; onboarding stays in the wizard, so
-// there a row tap stars it and there is no Not preferred. Nothing typed is stored.
-// Onboarding keeps every publication seen starred right under the input, in the order they were starred,
-// and never drops one, even on unstar (a row never jumps under a finger); a starred search hit joins them.
+// You > Sources' list. With nothing typed it shows the host's own rows; once the reader types it shows the
+// publication search, every state named (too short, searching, failed, none), because a search that shows
+// nothing reads as broken. Sources also finds countries above the hits and opens pages. Nothing typed is stored.
 // Explore's setup sheet (host 'explore') searches publications AND countries with a `draft`: a country's +
 // adds it to the draft, an unfollowed publication's + adds it through `draft.add` (the sheet commits and
 // closes), a followed one keeps its lit star to unfollow in the draft, and a country already a page is hidden.
@@ -55,7 +51,7 @@ export type SourceItem =
           readonly testID: string;
       };
 
-export type SourcesHost = 'onboarding' | 'settings' | 'explore';
+export type SourcesHost = 'settings' | 'explore';
 
 /** Explore's draft: follows through `follow`, countries through `hasCountry` / `addCountry` (alpha-2), and
  *  `add` for an unfollowed publication's +. */
@@ -73,14 +69,11 @@ export default function SourcesList({
     query,
     items,
     host,
-    heading,
     draft,
 }: {
     readonly query: string;
     readonly items: readonly SourceItem[];
     readonly host: SourcesHost;
-    /** Shown between the pinned rows and the host's own rows (onboarding: "A few from ..."), so a starred hit from elsewhere never sits under it. */
-    readonly heading?: React.ReactNode;
     /** Host 'explore' only. */
     readonly draft?: ExploreSourcesDraft;
 }) {
@@ -88,7 +81,6 @@ export default function SourcesList({
     const appLanguage = useAppLanguage();
     const settings = host === 'settings';
     const explore = host === 'explore';
-    const onboarding = host === 'onboarding';
     // A tagged row leaves Settings' list when unstarred, so the unstar offers Undo there.
     const prefs = usePublicationRowPrefs({ undoUnstar: settings, draft: explore ? draft?.follow : undefined });
     const trimmed = useDebouncedValue(query, 300).trim();
@@ -97,11 +89,6 @@ export default function SourcesList({
     const [searched, setSearched] = useState(false);
     const [failed, setFailed] = useState(false);
     const [attempt, setAttempt] = useState(0);
-    // Onboarding: the starred rows, in star order, never removed.
-    const [pinned, setPinned] = useState<SourceItem[]>([]);
-    // Search hits the reader tapped, pinned once the star lands.
-    const [tappedHits, setTappedHits] = useState<readonly SourceItem[]>([]);
-
     useEffect(() => {
         if (trimmed.length < MIN_QUERY_LENGTH) {
             setResults([]);
@@ -134,49 +121,25 @@ export default function SourcesList({
     }, [trimmed, attempt]);
 
     const countryHits = useMemo(
-        () => (!onboarding && trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
-        [onboarding, trimmed, appLanguage],
+        () => (trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
+        [trimmed, appLanguage],
     );
     const help = <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} />;
 
-    const pinnedKeys = new Set(pinned.map((p) => p.key));
-    const newlyStarred = !onboarding
-        ? []
-        : [...items, ...tappedHits].filter(
-              (i, n, all) =>
-                  i.kind === 'publisher' &&
-                  !pinnedKeys.has(i.key) &&
-                  all.findIndex((o) => o.key === i.key) === n &&
-                  prefs.publisherRow({ publisherId: i.publisherId ?? i.key, rawName: i.rawName, countryCode: i.countryCode, sourceNames: i.sourceNames }).starred,
-          );
-    const newlyKey = newlyStarred.map((i) => i.key).join('\n');
-    useEffect(() => {
-        if (newlyStarred.length) setPinned((prev) => [...prev, ...newlyStarred.filter((i) => !prev.some((p) => p.key === i.key))]);
-        // The keys say what changed; the items are read with them.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [newlyKey]);
-
-    // withCountry: search hits and Settings' rows name their country; onboarding's own outlets are the reader's.
+    // withCountry: search hits and Settings' rows name their country.
     const publisherRow = (
         p: { publisherId: string | null; key: string; rawName: string; countryCode: string | null; sourceNames?: readonly string[] },
         testID: string,
         withCountry: boolean,
     ) => {
         const row = prefs.publisherRow({ publisherId: p.publisherId ?? p.key, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames });
-        const onStar = (shownAs: string) => {
-            if (onboarding && !pinnedKeys.has(p.key) && !tappedHits.some((h) => h.key === p.key)) {
-                const hit: SourceItem = { kind: 'publisher', key: p.key, publisherId: p.publisherId, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames, testID: `onboarding-masthead-${p.key}` };
-                setTappedHits((prev) => [...prev, hit]);
-            }
-            row.onStar(shownAs);
-        };
         const pub = { publisherId: p.publisherId ?? p.key, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames };
         const add = explore && draft && !row.starred ? () => draft.add(pub) : undefined;
         return (
             <SourceRow
                 key={p.key}
                 {...row}
-                onStar={add ? undefined : onStar}
+                onStar={add ? undefined : row.onStar}
                 onAdd={add}
                 country={withCountry && p.countryCode ? { alpha3: p.countryCode, name: localizedCountryName(p.countryCode, appLanguage) } : null}
                 onNotPreferred={settings ? row.onNotPreferred : undefined}
@@ -189,28 +152,20 @@ export default function SourcesList({
 
     if (!query.trim()) {
         return (
-            <View testID={settings ? 'sources-list' : 'onboarding-mastheads'}>
-                {(settings ? items : [...pinned, ...items.filter((i) => !pinnedKeys.has(i.key))]).map((item, index) => {
-                    const row =
-                        item.kind === 'publisher' ? (
-                            publisherRow(item, item.testID, settings)
-                        ) : (
-                            <SourceRow
-                                key={item.key}
-                                {...prefs.storedCountryRow(item)}
-                                rawName={localizedCountryName(item.alpha3, appLanguage)}
-                                onPress={settings ? () => openCountry(item.alpha3) : undefined}
-                                testID={item.testID}
-                            />
-                        );
-                    if (settings || index !== pinned.length || !heading) return row;
-                    return (
-                        <React.Fragment key={item.key}>
-                            {heading}
-                            {row}
-                        </React.Fragment>
-                    );
-                })}
+            <View testID="sources-list">
+                {items.map((item) =>
+                    item.kind === 'publisher' ? (
+                        publisherRow(item, item.testID, settings)
+                    ) : (
+                        <SourceRow
+                            key={item.key}
+                            {...prefs.storedCountryRow(item)}
+                            rawName={localizedCountryName(item.alpha3, appLanguage)}
+                            onPress={settings ? () => openCountry(item.alpha3) : undefined}
+                            testID={item.testID}
+                        />
+                    ),
+                )}
                 {help}
             </View>
         );

@@ -769,7 +769,6 @@
         "field": "Una notícia per seguir",
         "pickOne": "Tria la que vols dir.",
         "saveFailed": "No s'ha pogut seguir. Prova-ho amb una altra.",
-        "sentenceMore": "N'afegim una més. Vull seguir {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -784,11 +783,8 @@
       "sources": {
         "sentence": "Publicacions en què confio {blank}",
         "field": "Una publicació que llegeixes",
-        "cantFind": "No trobes una publicació que llegeixes? Se n'afegeixen de noves constantment, i en pots demanar una a l'app.",
         "pickA11y": "Afegeix {{name}} a les teves fonts",
-        "unpickA11y": "Treu {{name}} de les teves fonts",
-        "fewFrom": "Algunes publicacions, {{country}}",
-        "searchAll": "Escriu un nom per cercar entre totes les publicacions que llegeix Mera News."
+        "unpickA11y": "Treu {{name}} de les teves fonts"
       },
       "notify": {
         "sentence": "Recorda'm que em posi al dia de les notícies a les",
@@ -801,21 +797,14 @@
         "chipEditingA11y": "{{time}}, editant"
       },
       "news": {
-        "world": "Uns quants titulars de {{place}}",
         "reading": "Mera està llegint",
         "moreInFeed": "Més notícies per a tu al teu Feed.",
         "readLater": "Pots llegir això i més quan acabis la configuració inicial.",
-        "aroundWorld": "per tot el món",
         "heading": "Alguns titulars",
         "fetching": "Carregant notícies",
-        "worldIntro": "Així es veuran les teves notícies.",
         "watchingStory": "Mera continuarà seguint aquesta notícia per a tu.",
         "watchingNews": "Mera continuarà seguint les notícies per a tu.",
         "stillLooking": "Encara buscant"
-      },
-      "followIntro": {
-        "line": "Comencem seguint una notícia. Jo trobaré tots els articles que hi encaixin, estiguin publicats on estiguin.",
-        "continue": "Continua"
       },
       "moments": {
         "firstFollow": "Fantàstic, has seguit la teva primera notícia!",

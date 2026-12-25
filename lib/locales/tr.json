@@ -367,7 +367,6 @@
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
         "saveFailed": "Bunu takip edemedik. Başka bir haberi dene.",
-        "sentenceMore": "Bir tane daha ekleyelim. Ben {blank} takip etmek istiyorum",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -382,11 +381,8 @@
       "sources": {
         "sentence": "Güvendiğim yayınlar {blank}",
         "field": "Okuduğun bir yayın",
-        "cantFind": "Okuduğun bir yayını bulamıyor musun? Yeni yayınlar sürekli ekleniyor ve uygulamada birini isteyebilirsin.",
         "pickA11y": "{{name}} kaynaklarına ekle",
-        "unpickA11y": "{{name}} kaynaklarından çıkar",
-        "fewFrom": "{{country}} kaynaklarından birkaçı",
-        "searchAll": "Mera News'in okuduğu tüm yayınları aramak için bir ad yazın."
+        "unpickA11y": "{{name}} kaynaklarından çıkar"
       },
       "notify": {
         "sentence": "Haberlerime yetişmem için bana şu saatte hatırlat",
@@ -399,21 +395,14 @@
         "chipEditingA11y": "{{time}}, düzenleniyor"
       },
       "news": {
-        "world": "{{place}} öne çıkan birkaç başlık",
         "reading": "Mera okuyor",
         "readLater": "Bunu & daha fazlasını kurulumu bitirdiğinde okuyabilirsin.",
-        "aroundWorld": "dünyanın dört bir yanından",
-        "worldIntro": "Haberlerin böyle görünecek.",
         "watchingStory": "Mera bu haberi senin için takip etmeye devam edecek.",
         "watchingNews": "Mera senin için haberleri takip etmeye devam edecek.",
         "moreInFeed": "Akışında senin için daha fazla haber var.",
         "heading": "Birkaç manşet",
         "fetching": "Haberleri getiriyorum",
         "stillLooking": "Hâlâ arıyorum"
-      },
-      "followIntro": {
-        "line": "Bir konuyu takip ederek başlayalım. Onunla eşleşen her yazıyı, nerede yayınlanırsa yayınlansın yakalayacağım.",
-        "continue": "Devam et"
       },
       "moments": {
         "firstFollow": "Harika, ilk haberini takip ettin!",

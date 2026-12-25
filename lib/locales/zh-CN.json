@@ -353,7 +353,6 @@
         "field": "要关注的报道",
         "pickOne": "请选出你指的那一个。",
         "saveFailed": "无法关注该报道。请换一条试试。",
-        "sentenceMore": "再添一个吧。我想关注{blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -368,11 +367,8 @@
       "sources": {
         "sentence": "我信任的媒体{blank}",
         "field": "你读过的媒体",
-        "cantFind": "找不到你读过的媒体？我们会不断添加新媒体，你也可以在应用中请求添加。",
         "pickA11y": "将{{name}}添加到你的来源",
-        "unpickA11y": "将{{name}}从你的来源中移除",
-        "fewFrom": "来自{{country}}的几家媒体",
-        "searchAll": "输入名称，搜索梅拉新闻所有的信息来源。"
+        "unpickA11y": "将{{name}}从你的来源中移除"
       },
       "notify": {
         "sentence": "提醒我在这些时间查看新闻",
@@ -385,21 +381,14 @@
         "chipEditingA11y": "{{time}}，正在编辑"
       },
       "news": {
-        "world": "来自{{place}}的几条头条",
         "reading": "梅拉正在阅读",
         "readLater": "等你完成设置，就能读这篇 & 更多内容。",
-        "aroundWorld": "世界各地",
-        "worldIntro": "这就是你的新闻会呈现的样子。",
         "watchingStory": "梅拉会为你持续关注这件事。",
         "watchingNews": "梅拉会为你持续关注新闻。",
         "moreInFeed": "信息流里还有更多新闻等着你。",
         "heading": "几条头条",
         "fetching": "我在取新闻",
         "stillLooking": "还在找"
-      },
-      "followIntro": {
-        "line": "我们先从一个话题开始关注吧。我会留意每篇相关的文章，不管它发在哪里。",
-        "continue": "继续"
       },
       "moments": {
         "firstFollow": "太棒了，你关注了第一条报道！",

@@ -353,7 +353,6 @@
         "field": "팔로우할 스토리",
         "pickOne": "원하시는 것을 골라 주세요.",
         "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요.",
-        "sentenceMore": "하나 더 팔로우해 볼까요? {blank} 팔로우하고 싶어요",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -368,11 +367,8 @@
       "sources": {
         "sentence": "제가 신뢰하는 매체 {blank}",
         "field": "읽는 매체",
-        "cantFind": "읽으시는 매체가 보이지 않나요? 새 매체는 계속 추가되며, 앱에서 요청할 수 있어요.",
         "pickA11y": "{{name}}을(를) 소스에 추가",
-        "unpickA11y": "{{name}}을(를) 소스에서 삭제",
-        "fewFrom": "{{country}} 매체 몇 곳",
-        "searchAll": "이름을 입력하면 메라 뉴스가 읽는 모든 매체를 검색할 수 있어요."
+        "unpickA11y": "{{name}}을(를) 소스에서 삭제"
       },
       "notify": {
         "sentence": "다음 시간에 뉴스를 따라잡도록 알려 주세요",
@@ -385,21 +381,14 @@
         "chipEditingA11y": "{{time}}, 편집 중"
       },
       "news": {
-        "world": "{{place}}의 주요 헤드라인 몇 개",
         "reading": "메라가 읽는 중",
         "readLater": "온보딩을 마치면 이 기사와 다른 기사도 읽을 수 있어요.",
-        "aroundWorld": "전 세계",
-        "worldIntro": "회원님의 뉴스는 이렇게 보이게 될 거예요.",
         "watchingStory": "메라가 이 이야기를 회원님을 위해 계속 지켜볼게요.",
         "watchingNews": "메라가 회원님을 위해 계속 뉴스를 지켜볼게요.",
         "moreInFeed": "피드에 회원님을 위한 뉴스가 더 있어요.",
         "heading": "헤드라인 몇 개예요.",
         "fetching": "소식을 가져오고 있어요.",
         "stillLooking": "아직 찾고 있어요."
-      },
-      "followIntro": {
-        "line": "먼저 관심 있는 이야지를 팔로우해요. 어디에 실리든 딱 맞는 기사를 내가 다 챙겨줄게요.",
-        "continue": "계속"
       },
       "moments": {
         "firstFollow": "멋져요, 첫 스토리를 팔로우했어요!",

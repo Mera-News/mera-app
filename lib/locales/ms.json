@@ -707,7 +707,6 @@
         "field": "Cerita untuk diikuti",
         "pickOne": "Pilih yang anda maksudkan.",
         "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain.",
-        "sentenceMore": "Mari tambah satu lagi. Saya mahu mengikuti {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -722,11 +721,8 @@
       "sources": {
         "sentence": "Penerbitan yang saya percaya {blank}",
         "field": "Penerbitan yang anda baca",
-        "cantFind": "Tidak jumpa penerbitan yang anda baca? Yang baharu sentiasa ditambah, dan anda boleh minta satu dalam aplikasi.",
         "pickA11y": "Tambah {{name}} ke sumber anda",
-        "unpickA11y": "Buang {{name}} daripada sumber anda",
-        "fewFrom": "Beberapa dari {{country}}",
-        "searchAll": "Taip nama untuk mencari setiap penerbitan yang dibaca Mera News."
+        "unpickA11y": "Buang {{name}} daripada sumber anda"
       },
       "notify": {
         "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
@@ -739,21 +735,14 @@
         "chipEditingA11y": "{{time}}, menyunting"
       },
       "news": {
-        "world": "Beberapa tajuk daripada {{place}}",
         "reading": "Mera sedang membaca",
         "moreInFeed": "Lebih banyak berita untuk anda dalam Suapan anda.",
         "readLater": "Anda boleh membaca ini dan lebih banyak lagi selepas selesai pengenalan.",
-        "aroundWorld": "di seluruh dunia",
         "heading": "Beberapa tajuk utama",
         "fetching": "Mengambil berita",
-        "worldIntro": "Begini rupa berita anda.",
         "watchingStory": "Mera akan terus memantau cerita ini untuk anda.",
         "watchingNews": "Mera akan terus memantau berita untuk anda.",
         "stillLooking": "Masih mencari"
-      },
-      "followIntro": {
-        "line": "Mari mula dengan mengikuti satu cerita. Saya akan menangkap setiap artikel yang sepadan, di mana sahaja ia diterbitkan.",
-        "continue": "Teruskan"
       },
       "moments": {
         "firstFollow": "Hebat, anda telah mengikuti cerita pertama anda!",

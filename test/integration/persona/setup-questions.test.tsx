@@ -173,6 +173,41 @@ describe('editing the home', () => {
         expect(closed).toBe(true);
         expect(screen.getByTestId('onboarding-country-statement')).toBeTruthy();
     });
+
+    it('the answer comes with a Continue; editing drops it', async () => {
+        await place('live', { initial: ['country:NL'], counts: { ...COUNTS, country: 'NL' } });
+        expect(action?.enabled).toBe(true);
+        await fireEvent.press(screen.getByTestId('onboarding-country-statement'));
+        await open('onboarding-country', 'germ');
+        expect(action).toBeNull();
+    });
+});
+
+describe('the country blank', () => {
+    it('a focused blank offers Hide keyboard, which dismisses it and goes away with the keyboard', async () => {
+        const dismiss = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => undefined);
+        await place('live');
+        const input = screen.getByTestId('onboarding-country-field-input');
+        expect(screen.queryByLabelText('Hide keyboard')).toBeNull();
+        await fireEvent(input, 'focus');
+        await fireEvent.press(screen.getByLabelText('Hide keyboard'));
+        expect(dismiss).toHaveBeenCalled();
+        await fireEvent(input, 'blur');
+        expect(screen.queryByLabelText('Hide keyboard')).toBeNull();
+        dismiss.mockRestore();
+    });
+
+    it('puts the phone’s region first among matches', async () => {
+        await place('live');
+        await open('onboarding-country', 'ne');
+        expect(screen.getAllByTestId(/^onboarding-country-[A-Z]{2}$/)[0].props.testID).toBe('onboarding-country-NL');
+    });
+
+    it('a typo with no match says so', async () => {
+        await place('live');
+        await open('onboarding-country', 'zzzzqq');
+        expect(screen.getByText('No country found')).toBeTruthy();
+    });
 });
 
 describe('the first page at rest', () => {

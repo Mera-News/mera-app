@@ -16,6 +16,7 @@ import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { getTranslationQueueStats } from '@/lib/translation-queue';
 import { toastManager } from '@/lib/toast-manager';
+import { articlesForCountry, newsArticle, stableClusterId } from '@/test/mock-backend/fixtures/articles';
 import { graphql, initI18nEn, mockGql, server } from '@/test/helpers';
 
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
@@ -171,6 +172,35 @@ it.each([
   const onSettled = jest.fn();
   await render(ui('pub:d00000000000000000000001', onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalledWith('pub:d00000000000000000000001', status));
+});
+
+// The server sends the original title and the English one apart: the card translates the English one.
+it('an Odia headline reads from its English title, never the Odia one', async () => {
+  const odia = 'ଓଡ଼ିଶାରେ ବନ୍ୟା';
+  useAppLanguageStore.setState({ appLanguage: 'hi' });
+  useAppLanguageStore.getState().cacheTranslation('Floods in Odisha', 'ओडिशा में बाढ़', { forLanguage: 'hi', source: 'en' });
+  const fixture = articlesForCountry(null)[0];
+  const article = {
+    ...newsArticle(fixture, { origin: 'http://localhost', now: Date.now() }),
+    title: odia,
+    title_en: null,
+    title_en_internal_only: 'Floods in Odisha',
+    original_language_code: 'or',
+  };
+  server.use(
+    mockGql(/^GetWorldHeadlines/, () => ({
+      worldHeadlines: {
+        __typename: 'WorldHeadlinesResponse',
+        headlines: [{ __typename: 'TopHeadline', stableClusterId: stableClusterId(fixture), clusterSize: 1, publisherCount: 1, article }],
+        pageInfo: { __typename: 'PageInfo', hasNextPage: false, endCursor: null },
+        editionBuiltAt: new Date().toISOString(),
+        facets: [],
+      },
+    })),
+  );
+  await render(ui('world'));
+  expect(await screen.findByText('ओडिशा में बाढ़')).toBeTruthy();
+  expect(screen.queryByText(odia)).toBeNull();
 });
 
 it('Arabic: the chips row mirrors itself', async () => {

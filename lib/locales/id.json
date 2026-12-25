@@ -353,7 +353,6 @@
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pilih yang Anda maksud.",
         "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain.",
-        "sentenceMore": "Tambah satu cerita lagi, yuk. Saya ingin mengikuti {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -368,11 +367,8 @@
       "sources": {
         "sentence": "Penerbit yang saya percayai {blank}",
         "field": "Publikasi yang Anda baca",
-        "cantFind": "Tidak menemukan publikasi yang Anda baca? Publikasi baru terus ditambahkan, dan Anda bisa meminta satu di aplikasi.",
         "pickA11y": "Tambahkan {{name}} ke sumber Anda",
-        "unpickA11y": "Hapus {{name}} dari sumber Anda",
-        "fewFrom": "Beberapa dari {{country}}",
-        "searchAll": "Ketik nama untuk mencari semua media yang dibaca Mera News."
+        "unpickA11y": "Hapus {{name}} dari sumber Anda"
       },
       "notify": {
         "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
@@ -385,21 +381,14 @@
         "chipEditingA11y": "{{time}}, sedang diubah"
       },
       "news": {
-        "world": "Beberapa berita utama {{place}}",
         "reading": "Mera sedang membaca",
         "readLater": "Kamu bisa baca ini & lebih banyak lagi setelah pengenalan selesai.",
-        "aroundWorld": "di seluruh dunia",
-        "worldIntro": "Begini tampilan berita Anda nanti.",
         "watchingStory": "Mera akan terus memantau cerita ini untuk Anda.",
         "watchingNews": "Mera akan terus memantau berita untuk Anda.",
         "moreInFeed": "Ada lebih banyak berita untuk Anda di Umpan.",
         "heading": "Beberapa berita utama",
         "fetching": "Aku ambil beritanya",
         "stillLooking": "Masih mencari"
-      },
-      "followIntro": {
-        "line": "Yuk mulai dengan mengikuti sebuah topik. Aku akan tangkap setiap artikel yang cocok, di mana pun ia terbit.",
-        "continue": "Lanjutkan"
       },
       "moments": {
         "firstFollow": "Hebat, Anda sudah mengikuti cerita pertama!",

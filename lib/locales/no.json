@@ -738,7 +738,6 @@
         "field": "En sak å følge",
         "pickOne": "Velg den du mener.",
         "saveFailed": "Kunne ikke følge den. Prøv en annen.",
-        "sentenceMore": "La oss legge til én til. Jeg vil følge {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Utgivelser jeg stoler på {blank}",
         "field": "En utgivelse du leser",
-        "cantFind": "Finner du ikke en utgivelse du leser? Nye legges til hele tiden, og du kan be om en i appen.",
         "pickA11y": "Legg {{name}} til i kildene dine",
-        "unpickA11y": "Fjern {{name}} fra kildene dine",
-        "fewFrom": "Noen fra {{country}}",
-        "searchAll": "Skriv inn et navn for å søke i alle publikasjonene Mera News leser."
+        "unpickA11y": "Fjern {{name}} fra kildene dine"
       },
       "notify": {
         "sentence": "Minn meg på å ta igjen nyhetene mine kl.",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, redigerer"
       },
       "news": {
-        "world": "Noen overskrifter fra {{place}}",
         "reading": "Mera leser",
         "moreInFeed": "Mer nyheter for deg finner du i feeden din.",
         "readLater": "Du kan lese denne og mer når du har fullført oppsettet.",
-        "aroundWorld": "rundt om i verden",
         "heading": "Noen overskrifter",
         "fetching": "Henter nyheter",
-        "worldIntro": "Slik kommer nyhetene dine til å se ut.",
         "watchingStory": "Mera vil følge med på denne saken for deg.",
         "watchingNews": "Mera vil følge med på nyhetene for deg.",
         "stillLooking": "Leter fortsatt"
-      },
-      "followIntro": {
-        "line": "La oss starte med å følge en sak. Jeg fanger opp hver artikkel som passer til den, uansett hvor den er publisert.",
-        "continue": "Fortsett"
       },
       "moments": {
         "firstFollow": "Flott, du fulgte din første sak!",

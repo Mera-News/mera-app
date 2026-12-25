@@ -862,7 +862,6 @@
         "field": "Stori i'w dilyn",
         "pickOne": "Dewiswch yr un rydych yn ei olygu.",
         "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall.",
-        "sentenceMore": "Gadewch i ni ychwanegu un arall. Rwyf eisiau dilyn {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -877,11 +876,8 @@
       "sources": {
         "sentence": "Cyhoeddiadau rwy'n ymddiried ynddynt {blank}",
         "field": "Cyhoeddiad rydych yn ei ddarllen",
-        "cantFind": "Methu dod o hyd i gyhoeddiad rydych yn ei ddarllen? Ychwanegir rhai newydd drwy'r amser, a gallwch ofyn am un yn yr ap.",
         "pickA11y": "Ychwanegu {{name}} at eich ffynonellau",
-        "unpickA11y": "Tynnu {{name}} o'ch ffynonellau",
-        "fewFrom": "Ychydig o gyhoeddiadau, {{country}}",
-        "searchAll": "Teipiwch enw i chwilio ym mhob cyhoeddiad mae Mera News yn ei ddarllen."
+        "unpickA11y": "Tynnu {{name}} o'ch ffynonellau"
       },
       "notify": {
         "sentence": "Atgoffwch fi i ddal i fyny â'm newyddion am",
@@ -894,21 +890,14 @@
         "chipEditingA11y": "{{time}}, yn golygu"
       },
       "news": {
-        "world": "Ychydig o benawdau o {{place}}",
         "reading": "Mae Mera yn darllen",
         "moreInFeed": "Mwy o newyddion i chi yn eich Porthiant.",
         "readLater": "Gallwch ddarllen hwn a mwy unwaith y byddwch wedi gorffen y cyflwyniad.",
-        "aroundWorld": "ledled y byd",
         "heading": "Ychydig o benawdau",
         "fetching": "Yn casglu newyddion",
-        "worldIntro": "Dyma sut bydd eich newyddion yn edrych.",
         "watchingStory": "Bydd Mera yn parhau i wylio'r stori hon i chi.",
         "watchingNews": "Bydd Mera yn parhau i wylio'r newyddion i chi.",
         "stillLooking": "Dal yn chwilio"
-      },
-      "followIntro": {
-        "line": "Gadewch i ni ddechrau drwy ddilyn stori. Byddaf yn dal pob erthygl sy'n cyfateb iddi, ble bynnag y caiff ei chyhoeddi.",
-        "continue": "Parhau"
       },
       "moments": {
         "firstFollow": "Gwych, rydych wedi dilyn eich stori gyntaf!",

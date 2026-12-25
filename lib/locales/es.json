@@ -369,7 +369,6 @@
         "field": "Una historia para seguir",
         "pickOne": "Elige la que quieres decir.",
         "saveFailed": "No pudimos seguir eso. Prueba con otra.",
-        "sentenceMore": "Añadamos una más. Quiero seguir {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -384,11 +383,8 @@
       "sources": {
         "sentence": "Publicaciones en las que confío {blank}",
         "field": "Una publicación que lees",
-        "cantFind": "¿No encuentras una publicación que lees? Se añaden nuevas publicaciones todo el tiempo, y puedes pedir una en la app.",
         "pickA11y": "Añadir {{name}} a tus fuentes",
-        "unpickA11y": "Quitar {{name}} de tus fuentes",
-        "fewFrom": "Algunos medios, {{country}}",
-        "searchAll": "Escribe un nombre para buscar en todas las publicaciones que lee Mera News."
+        "unpickA11y": "Quitar {{name}} de tus fuentes"
       },
       "notify": {
         "sentence": "Recuérdame ponerme al día con mis noticias a las",
@@ -401,21 +397,14 @@
         "chipEditingA11y": "{{time}}, editando"
       },
       "news": {
-        "world": "Algunos titulares {{place}}",
         "reading": "Mera está leyendo",
         "readLater": "Podrás leer esto & más cuando termines la configuración.",
-        "aroundWorld": "en todo el mundo",
-        "worldIntro": "Así se verán tus noticias.",
         "watchingStory": "Mera seguirá de cerca esta noticia por ti.",
         "watchingNews": "Mera seguirá atento a las noticias por ti.",
         "moreInFeed": "Hay más noticias para ti en Noticias.",
         "heading": "Unos titulares",
         "fetching": "Buscando noticias",
         "stillLooking": "Todavía buscando"
-      },
-      "followIntro": {
-        "line": "Empecemos siguiendo un tema. Yo encontraré cada artículo que encaje, esté donde esté publicado.",
-        "continue": "Continuar"
       },
       "moments": {
         "firstFollow": "¡Genial, seguiste tu primera historia!",

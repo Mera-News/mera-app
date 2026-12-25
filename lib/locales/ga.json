@@ -831,7 +831,6 @@
         "field": "Scéal le leanúint",
         "pickOne": "Roghnaigh an ceann atá i gceist agat.",
         "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile.",
-        "sentenceMore": "Cuirimis ceann eile leis. Ba mhaith liom leanúint {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -846,11 +845,8 @@
       "sources": {
         "sentence": "Foilseacháin a bhfuil muinín agam astu {blank}",
         "field": "Foilseachán a léann tú",
-        "cantFind": "Ní fheiceann tú foilseachán a léann tú? Cuirtear cinn nua leis an am ar fad, agus is féidir leat ceann a iarraidh san aip.",
         "pickA11y": "Cuir {{name}} le do fhoinsí",
-        "unpickA11y": "Bain {{name}} de do fhoinsí",
-        "fewFrom": "Cúpla foilseachán, {{country}}",
-        "searchAll": "Scríobh ainm chun cuardach a dhéanamh ar gach foilseachán a léann Mera News."
+        "unpickA11y": "Bain {{name}} de do fhoinsí"
       },
       "notify": {
         "sentence": "Cuir i gcuimhne dom mo nuacht a léamh ag",
@@ -863,21 +859,14 @@
         "chipEditingA11y": "{{time}}, á chur in eagar"
       },
       "news": {
-        "world": "Cúpla ceannlíne ó {{place}}",
         "reading": "Tá Mera ag léamh",
         "moreInFeed": "Tuilleadh nuachta duit i do Fhotha.",
         "readLater": "Is féidir leat seo agus tuilleadh a léamh nuair a bheidh an socrú tosaigh críochnaithe agat.",
-        "aroundWorld": "timpeall an domhain",
         "heading": "Roinnt ceannlínte",
         "fetching": "Nuacht á fáil",
-        "worldIntro": "Seo mar a bheidh do chuid nuachta le feiceáil.",
         "watchingStory": "Coinneoidh Mera súil ar an scéal seo duit.",
         "watchingNews": "Coinneoidh Mera súil ar an nuacht duit.",
         "stillLooking": "Fós ag cuardach"
-      },
-      "followIntro": {
-        "line": "Tosaímid le scéal a leanúint. Gabhfaidh mé gach alt a bhaineann leis, cibé áit a foilsítear é.",
-        "continue": "Lean ar aghaidh"
       },
       "moments": {
         "firstFollow": "Iontach, lean tú do chéad scéal!",

@@ -367,7 +367,6 @@
         "field": "Eine Geschichte zum Folgen",
         "pickOne": "Wähle die Option, die du meinst.",
         "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte.",
-        "sentenceMore": "Lass uns noch eine hinzufügen. Ich möchte {blank} folgen",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -382,11 +381,8 @@
       "sources": {
         "sentence": "Publikationen, denen ich vertraue {blank}",
         "field": "Eine Publikation, die du liest",
-        "cantFind": "Findest du eine Publikation nicht, die du liest? Es kommen laufend neue hinzu, und du kannst in der App eine anfordern.",
         "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
-        "unpickA11y": "{{name}} aus deinen Quellen entfernen",
-        "fewFrom": "Ein paar Quellen, {{country}}",
-        "searchAll": "Gib einen Namen ein, um in allen Publikationen zu suchen, die Mera News liest."
+        "unpickA11y": "{{name}} aus deinen Quellen entfernen"
       },
       "notify": {
         "sentence": "Erinnere mich, meine Nachrichten nachzulesen um",
@@ -399,21 +395,14 @@
         "chipEditingA11y": "{{time}}, wird bearbeitet"
       },
       "news": {
-        "world": "Ein paar Schlagzeilen {{place}}",
         "reading": "Mera liest",
         "readLater": "Das und mehr kannst du lesen, sobald du die Einrichtung abgeschlossen hast.",
-        "aroundWorld": "rund um die Welt",
-        "worldIntro": "So sehen deine Nachrichten aus.",
         "watchingStory": "Mera behält diese Geschichte für dich im Blick.",
         "watchingNews": "Mera behält die Nachrichten für dich im Blick.",
         "moreInFeed": "Weitere Neuigkeiten für dich findest du in deinen Nachrichten.",
         "heading": "Ein paar Schlagzeilen",
         "fetching": "Ich hole die Neuigkeiten",
         "stillLooking": "Ich suche noch"
-      },
-      "followIntro": {
-        "line": "Fangen wir mit einem Thema an. Ich verfolge jeden passenden Artikel für dich, egal wo er erscheint.",
-        "continue": "Weiter"
       },
       "moments": {
         "firstFollow": "Toll, du hast deiner ersten Geschichte gefolgt!",

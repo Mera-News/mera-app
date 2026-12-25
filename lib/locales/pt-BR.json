@@ -369,7 +369,6 @@
         "field": "Uma história para seguir",
         "pickOne": "Escolha a que você quis dizer.",
         "saveFailed": "Não foi possível seguir isso. Tente outra.",
-        "sentenceMore": "Vamos adicionar mais uma. Quero seguir {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -384,11 +383,8 @@
       "sources": {
         "sentence": "Publicações em que confio {blank}",
         "field": "Um veículo que você lê",
-        "cantFind": "Não encontrou um veículo que você lê? Novos são adicionados o tempo todo, e você pode pedir um no app.",
         "pickA11y": "Adicionar {{name}} às suas fontes",
-        "unpickA11y": "Remover {{name}} das suas fontes",
-        "fewFrom": "Algumas fontes, {{country}}",
-        "searchAll": "Digite um nome para pesquisar em todas as publicações que o Mera News lê."
+        "unpickA11y": "Remover {{name}} das suas fontes"
       },
       "notify": {
         "sentence": "Me lembre de colocar as notícias em dia às",
@@ -401,21 +397,14 @@
         "chipEditingA11y": "{{time}}, editando"
       },
       "news": {
-        "world": "Algumas manchetes {{place}}",
         "reading": "A Mera está lendo",
         "readLater": "Você pode ler isso & mais depois de terminar a configuração.",
-        "aroundWorld": "do mundo todo",
-        "worldIntro": "Veja como suas notícias vão ficar.",
         "watchingStory": "Mera vai continuar acompanhando essa história para você.",
         "watchingNews": "Mera vai continuar acompanhando as notícias para você.",
         "moreInFeed": "Mais notícias para você no seu Feed.",
         "heading": "Algumas manchetes",
         "fetching": "Buscando notícias",
         "stillLooking": "Ainda buscando"
-      },
-      "followIntro": {
-        "line": "Vamos começar seguindo um assunto. Eu acompanho todo artigo que combina com ele, onde quer que seja publicado.",
-        "continue": "Continuar"
       },
       "moments": {
         "firstFollow": "Incrível, você seguiu sua primeira história!",

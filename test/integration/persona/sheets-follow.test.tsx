@@ -15,8 +15,6 @@ import { act, fireEvent, render, renderHook, screen, waitFor, within } from '@te
 import { feedbackSubjectFromSuggestion, type FeedbackSubject } from '@/components/custom/cards/feedback-subject';
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
 import { resetAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
-import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
-import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import { openFollowArticleSheet, openFollowSheet, openFollowTrendingSheet, dismissAppSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
@@ -466,27 +464,6 @@ describe('Keep articles for', () => {
         await render(tree());
         await act(async () => openFollowTrendingSheet('ECB rate decision'));
         await expectKeepChoiceAboveDone('sheet-follow-trending');
-    });
-
-    it('the onboarding host offers no choice: its follow registers no keep search', async () => {
-        const got: { action: ContinueAction | null } = { action: null };
-        const registry = { set: (a: ContinueAction | null) => (got.action = a) };
-        await render(
-            <GestureHandlerRootView>
-                <ContinueContext.Provider value={registry}>
-                    <FollowStep
-                        counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 } as never}
-                        onDone={() => undefined}
-                        hotTopics={{ rows: [{ label: 'ECB rate decision', search: 'ECB rate decision' }], loading: false, fromMera: true } as never}
-                    />
-                </ContinueContext.Provider>
-            </GestureHandlerRootView>,
-        );
-        await act(async () => fireEvent.press(await screen.findByTestId('onboarding-follow-hot-0')));
-        await waitFor(() => expect(got.action?.enabled).toBe(true));
-        expect(mockFollow).toHaveBeenCalledTimes(1);
-        expect(got.action?.keepForSearch).toBeUndefined();
-        expect(got.action?.onCancel).toBeUndefined();
     });
 
     it('a failed write puts the old value back', async () => {

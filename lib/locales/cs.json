@@ -800,7 +800,6 @@
         "field": "Příběh ke sledování",
         "pickOne": "Vyber ten, který myslíš.",
         "saveFailed": "Nepodařilo se to sledovat. Zkus jiný.",
-        "sentenceMore": "Přidejme ještě jeden. Chci sledovat {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -815,11 +814,8 @@
       "sources": {
         "sentence": "Zdroje, kterým věřím {blank}",
         "field": "Zdroj, který čteš",
-        "cantFind": "Nenacházíte zdroj, který čtete? Nové přibývají pořád a můžete si ho v aplikaci vyžádat.",
         "pickA11y": "Přidat {{name}} mezi své zdroje",
-        "unpickA11y": "Odebrat {{name}} ze svých zdrojů",
-        "fewFrom": "Několik médií, {{country}}",
-        "searchAll": "Napište název a vyhledejte mezi všemi médii, která Mera News čte."
+        "unpickA11y": "Odebrat {{name}} ze svých zdrojů"
       },
       "notify": {
         "sentence": "Připomeň mi, ať si přečtu zprávy v",
@@ -832,21 +828,14 @@
         "chipEditingA11y": "{{time}}, upravuje se"
       },
       "news": {
-        "world": "Pár titulků z {{place}}",
         "reading": "Mera čte",
         "moreInFeed": "Další zprávy pro vás najdete v kanálu.",
         "readLater": "Toto a další si budete moci přečíst, až dokončíte úvodní nastavení.",
-        "aroundWorld": "po celém světě",
         "heading": "Několik titulků",
         "fetching": "Načítání zpráv",
-        "worldIntro": "Takhle budou vypadat vaše zprávy.",
         "watchingStory": "Mera bude tento příběh pro vás dál sledovat.",
         "watchingNews": "Mera bude pro vás dál sledovat zprávy.",
         "stillLooking": "Stále hledám"
-      },
-      "followIntro": {
-        "line": "Začněme sledováním příběhu. Mera najde každý článek, který se k němu hodí, ať je publikovaný kdekoli.",
-        "continue": "Pokračovat"
       },
       "moments": {
         "firstFollow": "Skvělé, sledujete svůj první příběh!",

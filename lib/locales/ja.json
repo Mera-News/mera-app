@@ -353,7 +353,6 @@
         "field": "フォローするストーリー",
         "pickOne": "入力した内容に一番近いものを選んでください。",
         "saveFailed": "フォローできませんでした。別のものをお試しください。",
-        "sentenceMore": "ストーリーをもうひとつ追加しましょう。{blank}をフォローしたいです",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -368,11 +367,8 @@
       "sources": {
         "sentence": "私が信頼する出版社は{blank}",
         "field": "読んでいる出版社",
-        "cantFind": "読んでいる出版社が見つかりませんか？新しい出版社は随時追加されており、アプリからリクエストできます。",
         "pickA11y": "{{name}}をソースに追加",
-        "unpickA11y": "{{name}}をソースから削除",
-        "fewFrom": "{{country}}の媒体をいくつか",
-        "searchAll": "名前を入力すると、メラニュースが読んでいるすべての媒体を検索できます。"
+        "unpickA11y": "{{name}}をソースから削除"
       },
       "notify": {
         "sentence": "次の時刻にニュースを確認するよう通知してください",
@@ -385,21 +381,14 @@
         "chipEditingA11y": "{{time}}、編集中"
       },
       "news": {
-        "world": "{{place}}の主要ニュース",
         "reading": "メラが読んでいます",
         "readLater": "セットアップが終わったら、これ&もっと読めるようになるよ。",
-        "aroundWorld": "世界中",
-        "worldIntro": "ニュースはこのように表示されます。",
         "watchingStory": "メラがこのニュースを引き続きチェックします。",
         "watchingNews": "メラがニュースを引き続きチェックします。",
         "moreInFeed": "フィードには他のニュースもあります。",
         "heading": "いくつかの見出しです",
         "fetching": "ニュースを取得してるよ",
         "stillLooking": "まだ探してるよ"
-      },
-      "followIntro": {
-        "line": "まずは気になる話題をフォローしよう。どこに載ってても、合う記事を全部見つけるよ。",
-        "continue": "続ける"
       },
       "moments": {
         "firstFollow": "すばらしい、最初のストーリーをフォローしました！",

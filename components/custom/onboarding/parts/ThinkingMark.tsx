@@ -1,5 +1,4 @@
-// The big Mera mark, centred over the page while Mera finds topics (boards 53, 57). It is the mark
-// MessageStep draws; MeraLogo holds it still under Lite and Reduce Motion. The step keeps it up for at
+// The big Mera mark, centred over the page while Mera finds topics (boards 53, 57). MeraLogo holds it still under Lite and Reduce Motion. The step keeps it up for at
 // least THINKING_MIN_MS so it never flashes.
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';

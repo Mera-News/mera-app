@@ -191,28 +191,6 @@ describe('You > Sources, more', () => {
     });
 });
 
-describe('onboarding host', () => {
-    it('a hit names its country in the row and in what screen readers hear', async () => {
-        server.use(answer([hit]));
-        await render(<SourcesList query="spiegel" items={[]} host="onboarding" />);
-        const row = await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
-        expect(screen.getByTestId('sources-hit-pub-1-country')).toHaveTextContent(/Germany/);
-        expect(row.props.accessibilityLabel).toContain('Germany');
-    });
-
-    it('finds publications only, a hit tap stars it, and there is no hide', async () => {
-        server.use(answer([hit]));
-        catalogue();
-        await render(<SourcesList query="france" items={[]} host="onboarding" />);
-        const row = await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
-        expect(screen.queryByTestId('sources-country-FRA')).toBeNull();
-        expect(screen.queryByTestId('sources-hit-pub-1-hide')).toBeNull();
-        await press(row);
-        await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('boost'));
-        expect(router.push).not.toHaveBeenCalled();
-    });
-});
-
 describe('explore host', () => {
     const exploreDraft = (followed: boolean | undefined) => ({
         follow: { isFollowed: jest.fn(() => followed), toggle: jest.fn() },

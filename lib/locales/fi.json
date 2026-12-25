@@ -738,7 +738,6 @@
         "field": "Juttu, jota seurata",
         "pickOne": "Valitse se, jonka tarkoitat.",
         "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista.",
-        "sentenceMore": "Lisätään vielä yksi. Haluan seurata {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Julkaisut, joihin luotan: {blank}",
         "field": "Julkaisu, jota luet",
-        "cantFind": "Etkö löydä lukemaasi julkaisua? Uusia lisätään koko ajan, ja voit pyytää sellaista sovelluksessa.",
         "pickA11y": "Lisää {{name}} lähteisiisi",
-        "unpickA11y": "Poista {{name}} lähteistäsi",
-        "fewFrom": "Muutamia julkaisuja, {{country}}",
-        "searchAll": "Kirjoita nimi hakeaksesi kaikista julkaisuista, joita Mera News lukee."
+        "unpickA11y": "Poista {{name}} lähteistäsi"
       },
       "notify": {
         "sentence": "Muistuta minua seuraamaan uutisia kello",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, muokataan"
       },
       "news": {
-        "world": "Muutama uutinen paikasta {{place}}",
         "reading": "Mera lukee",
         "moreInFeed": "Lisää uutisia sinulle Syötteessäsi.",
         "readLater": "Voit lukea tämän ja muuta, kun olet käynyt aloituksen läpi.",
-        "aroundWorld": "ympäri maailman",
         "heading": "Muutama otsikko",
         "fetching": "Haetaan uutisia",
-        "worldIntro": "Näin uutisesi tulevat näyttämään.",
         "watchingStory": "Mera seuraa tätä juttua puolestasi.",
         "watchingNews": "Mera seuraa uutisia puolestasi.",
         "stillLooking": "Haetaan yhä"
-      },
-      "followIntro": {
-        "line": "Aloitetaan seuraamalla jotakin aihetta. Mera löytää siihen liittyvät artikkelit missä tahansa ne julkaistaankin.",
-        "continue": "Jatka"
       },
       "moments": {
         "firstFollow": "Hienoa, seuraat ensimmäistä aihettasi!",

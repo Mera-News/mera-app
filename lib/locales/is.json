@@ -738,7 +738,6 @@
         "field": "Frétt til að fylgjast með",
         "pickOne": "Veldu þá sem þú átt við.",
         "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað.",
-        "sentenceMore": "Bætum við einu í viðbót. Ég vil fylgjast með {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Fjölmiðlar sem ég treysti {blank}",
         "field": "Miðill sem þú lest",
-        "cantFind": "Finnurðu ekki miðil sem þú lest? Nýir bætast við reglulega, og þú getur beðið um einn í appinu.",
         "pickA11y": "Bæta {{name}} við heimildir þínar",
-        "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum",
-        "fewFrom": "Nokkrir fjölmiðlar, {{country}}",
-        "searchAll": "Sláðu inn nafn til að leita í öllum miðlum sem Mera News les."
+        "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum"
       },
       "notify": {
         "sentence": "Minntu mig á að fylgjast með fréttum kl.",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, er í breytingu"
       },
       "news": {
-        "world": "Nokkrar fyrirsagnir frá {{place}}",
         "reading": "Mera er að lesa",
         "moreInFeed": "Fleiri fréttir fyrir þig í straumnum þínum.",
         "readLater": "Þú getur lesið þetta og meira þegar þú hefur klárað uppsetninguna.",
-        "aroundWorld": "um allan heim",
         "heading": "Nokkrar fyrirsagnir",
         "fetching": "Sæki fréttir",
-        "worldIntro": "Svona munu fréttirnar þínar líta út.",
         "watchingStory": "Mera mun fylgjast með þessari frétt fyrir þig.",
         "watchingNews": "Mera mun fylgjast með fréttunum fyrir þig.",
         "stillLooking": "Leita enn"
-      },
-      "followIntro": {
-        "line": "Byrjum á að fylgja frétt. Ég finn allar greinar sem passa við hana, hvar sem þær eru birtar.",
-        "continue": "Halda áfram"
       },
       "moments": {
         "firstFollow": "Frábært, þú fylgdist með fyrstu frétt þinni!",

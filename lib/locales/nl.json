@@ -367,7 +367,6 @@
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
         "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal.",
-        "sentenceMore": "Nog één verhaal erbij. Ik wil {blank} volgen",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -382,11 +381,8 @@
       "sources": {
         "sentence": "Uitgevers die ik vertrouw {blank}",
         "field": "Een publicatie die je leest",
-        "cantFind": "Kun je een publicatie die je leest niet vinden? Er komen steeds nieuwe bij, en je kunt er in de app om vragen.",
         "pickA11y": "{{name}} toevoegen aan je bronnen",
-        "unpickA11y": "{{name}} verwijderen uit je bronnen",
-        "fewFrom": "Enkele uit {{country}}",
-        "searchAll": "Typ een naam om te zoeken in elke publicatie die Mera News leest."
+        "unpickA11y": "{{name}} verwijderen uit je bronnen"
       },
       "notify": {
         "sentence": "Herinner me om mijn nieuws bij te lezen om",
@@ -399,21 +395,14 @@
         "chipEditingA11y": "{{time}}, bezig met bewerken"
       },
       "news": {
-        "world": "Enkele topkoppen {{place}}",
         "reading": "Mera leest",
         "readLater": "Je kunt dit & meer lezen als je de introductie hebt afgerond.",
-        "aroundWorld": "over de hele wereld",
-        "worldIntro": "Zo ziet je nieuws eruit.",
         "watchingStory": "Mera houdt dit verhaal voor je in de gaten.",
         "watchingNews": "Mera houdt het nieuws voor je in de gaten.",
         "moreInFeed": "Er is meer nieuws voor je in je Feed.",
         "heading": "Een paar koppen",
         "fetching": "Ik haal het nieuws op",
         "stillLooking": "Ik zoek nog"
-      },
-      "followIntro": {
-        "line": "We beginnen met een verhaal volgen. Ik vind elk artikel dat erbij past, waar het ook verschijnt.",
-        "continue": "Doorgaan"
       },
       "moments": {
         "firstFollow": "Geweldig, je volgt je eerste verhaal!",

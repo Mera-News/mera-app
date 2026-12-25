@@ -67,5 +67,5 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
 
 function FollowSheetStep({ counts, autoFocus }: { counts: OnboardingCounts; autoFocus?: boolean }) {
     const hotTopics = useAppHotTopics(counts.country);
-    return <FollowStep host="sheet" nth={1} counts={counts} hotTopics={hotTopics} onDone={closeAppSheet} autoFocus={autoFocus} />;
+    return <FollowStep counts={counts} hotTopics={hotTopics} onDone={closeAppSheet} autoFocus={autoFocus} />;
 }

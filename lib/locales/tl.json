@@ -738,7 +738,6 @@
         "field": "Kuwentong susundan",
         "pickOne": "Piliin ang tinutukoy mo.",
         "saveFailed": "Hindi ito nasundan. Subukan ang iba.",
-        "sentenceMore": "Magdagdag pa tayo ng isa. Gusto kong sundan ang {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Mga publikasyong pinagkakatiwalaan ko {blank}",
         "field": "Isang publikasyong binabasa mo",
-        "cantFind": "Hindi mo mahanap ang publikasyong binabasa mo? Madalas may idinadagdag na bago, at maaari kang humiling ng isa sa app.",
         "pickA11y": "Idagdag ang {{name}} sa iyong mga source",
-        "unpickA11y": "Alisin ang {{name}} sa iyong mga source",
-        "fewFrom": "Ilan mula sa {{country}}",
-        "searchAll": "I-type ang pangalan para hanapin ang bawat publikasyong binabasa ng Mera News."
+        "unpickA11y": "Alisin ang {{name}} sa iyong mga source"
       },
       "notify": {
         "sentence": "Paalalahanan mo ako na basahin ang balita ko nang",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, ini-edit"
       },
       "news": {
-        "world": "Ilang headline mula sa {{place}}",
         "reading": "Nagbabasa ang Mera",
         "moreInFeed": "May higit pang balita para sa iyo sa iyong Feed.",
         "readLater": "Mababasa mo ito at iba pa kapag natapos mo na ang onboarding.",
-        "aroundWorld": "sa buong mundo",
         "heading": "Ilang pamagat ng balita",
         "fetching": "Kinukuha ang balita",
-        "worldIntro": "Ganito ang magiging itsura ng iyong balita.",
         "watchingStory": "Babantayan ng Mera ang kuwentong ito para sa iyo.",
         "watchingNews": "Babantayan ng Mera ang balita para sa iyo.",
         "stillLooking": "Hinahanap pa rin"
-      },
-      "followIntro": {
-        "line": "Magsimula tayo sa pagsunod sa isang kuwento. Hahanapin ko ang bawat artikulong tungkol dito, saanman ito nailathala.",
-        "continue": "Magpatuloy"
       },
       "moments": {
         "firstFollow": "Ang galing, nakasunod ka na sa iyong unang kuwento!",

@@ -800,7 +800,6 @@
         "field": "Istorija, kurią sekti",
         "pickOne": "Pasirinkite tą, kurį turite omenyje.",
         "saveFailed": "Nepavyko to sekti. Bandykite kitą.",
-        "sentenceMore": "Pridėkime dar vieną. Noriu sekti {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -815,11 +814,8 @@
       "sources": {
         "sentence": "Leidiniai, kuriais pasitikiu {blank}",
         "field": "Leidinys, kurį skaitai",
-        "cantFind": "Nerandate leidinio, kurį skaitote? Nuolat pridedami nauji, o programoje galite paprašyti vieno.",
         "pickA11y": "Pridėti {{name}} prie šaltinių",
-        "unpickA11y": "Pašalinti {{name}} iš šaltinių",
-        "fewFrom": "Keletas leidinių, {{country}}",
-        "searchAll": "Įveskite pavadinimą, kad ieškotumėte tarp visų leidinių, kuriuos skaito Mera News."
+        "unpickA11y": "Pašalinti {{name}} iš šaltinių"
       },
       "notify": {
         "sentence": "Priminti man pasižiūrėti naujienas",
@@ -832,21 +828,14 @@
         "chipEditingA11y": "{{time}}, redaguojama"
       },
       "news": {
-        "world": "Keletas antraštių iš {{place}}",
         "reading": "Mera skaito",
         "moreInFeed": "Daugiau naujienų jums rasite skiltyje Srautas.",
         "readLater": "Galėsite skaityti šį ir daugiau, kai baigsite pradinį nustatymą.",
-        "aroundWorld": "visame pasaulyje",
         "heading": "Keletas antraščių",
         "fetching": "Gaunamos naujienos",
-        "worldIntro": "Štai kaip atrodys jūsų naujienos.",
         "watchingStory": "Mera ir toliau stebės šią istoriją jums.",
         "watchingNews": "Mera ir toliau stebės naujienas jums.",
         "stillLooking": "Vis dar ieškoma"
-      },
-      "followIntro": {
-        "line": "Pradėkime nuo istorijos sekimo. Mera surinks kiekvieną ją atitinkantį straipsnį, kur tik jis būtų paskelbtas.",
-        "continue": "Tęsti"
       },
       "moments": {
         "firstFollow": "Puiku, sekėte pirmą istoriją!",

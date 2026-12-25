@@ -738,7 +738,6 @@
         "field": "Një histori për të ndjekur",
         "pickOne": "Zgjidh atë që ke parasysh.",
         "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër.",
-        "sentenceMore": "Le të shtojmë edhe një. Dua të ndjek {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -753,11 +752,8 @@
       "sources": {
         "sentence": "Publikimet që besoj {blank}",
         "field": "Një publikim që lexon",
-        "cantFind": "Nuk gjen një publikim që lexon? Të rinj shtohen vazhdimisht dhe mund ta kërkosh në aplikacion.",
         "pickA11y": "Shto {{name}} te burimet e tua",
-        "unpickA11y": "Hiq {{name}} nga burimet e tua",
-        "fewFrom": "Disa botime, {{country}}",
-        "searchAll": "Shkruaj një emër për të kërkuar në çdo publikim që Mera News lexon."
+        "unpickA11y": "Hiq {{name}} nga burimet e tua"
       },
       "notify": {
         "sentence": "Më kujto të lexoj lajmet e mia në",
@@ -770,21 +766,14 @@
         "chipEditingA11y": "{{time}}, duke ndryshuar"
       },
       "news": {
-        "world": "Disa tituj nga {{place}}",
         "reading": "Mera po lexon",
         "moreInFeed": "Më shumë lajme për ty në Feed-in tënd.",
         "readLater": "Mund ta lexosh këtë dhe më shumë pasi të kesh përfunduar konfigurimin.",
-        "aroundWorld": "nëpër botë",
         "heading": "Disa tituj",
         "fetching": "Po marr lajmet",
-        "worldIntro": "Ja si do të duken lajmet e tua.",
         "watchingStory": "Mera do ta ndjekë këtë histori për ty.",
         "watchingNews": "Mera do t'i ndjekë lajmet për ty.",
         "stillLooking": "Ende po kërkoj"
-      },
-      "followIntro": {
-        "line": "Le të fillojmë duke ndjekur një histori. Unë do të gjej çdo artikull që përputhet me të, kudo që është publikuar.",
-        "continue": "Vazhdo"
       },
       "moments": {
         "firstFollow": "Shkëlqyeshëm, ndoqe historinë e parë!",

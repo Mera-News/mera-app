@@ -373,7 +373,6 @@
         "field": "Une histoire à suivre",
         "pickOne": "Choisissez celui que vous voulez dire.",
         "saveFailed": "Impossible de suivre ce sujet. Essayez-en un autre.",
-        "sentenceMore": "Ajoutons-en une autre. Je veux suivre {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -388,11 +387,8 @@
       "sources": {
         "sentence": "Publications auxquelles je fais confiance {blank}",
         "field": "Un média que vous lisez",
-        "cantFind": "Vous ne trouvez pas un média que vous lisez ? De nouveaux médias sont ajoutés en permanence, et vous pouvez en demander un dans l'application.",
         "pickA11y": "Ajouter {{name}} à vos sources",
-        "unpickA11y": "Retirer {{name}} de vos sources",
-        "fewFrom": "Quelques médias, {{country}}",
-        "searchAll": "Tapez un nom pour rechercher parmi toutes les publications que lit Mera News."
+        "unpickA11y": "Retirer {{name}} de vos sources"
       },
       "notify": {
         "sentence": "Rappelez-moi de rattraper mes actualités à",
@@ -405,21 +401,14 @@
         "chipEditingA11y": "{{time}}, modification en cours"
       },
       "news": {
-        "world": "Principaux titres {{place}}",
         "reading": "Mera lit",
         "readLater": "Tu pourras lire ça & bien plus une fois l'accueil terminé.",
-        "aroundWorld": "autour du monde",
-        "worldIntro": "Voici à quoi ressembleront vos actualités.",
         "watchingStory": "Mera continue de suivre ce sujet pour vous.",
         "watchingNews": "Mera continue de suivre l'actualité pour vous.",
         "moreInFeed": "Plus d'actualités pour vous dans votre Fil d'actu.",
         "heading": "Quelques titres",
         "fetching": "Je récupère les actualités",
         "stillLooking": "Je cherche encore"
-      },
-      "followIntro": {
-        "line": "Commençons par suivre un sujet. Je repère chaque article qui lui correspond, où qu'il soit publié.",
-        "continue": "Continuer"
       },
       "moments": {
         "firstFollow": "Bravo, vous avez suivi votre première histoire !",

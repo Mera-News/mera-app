@@ -800,7 +800,6 @@
         "field": "Zgodba za spremljanje",
         "pickOne": "Izberite tisto, ki jo mislite.",
         "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo.",
-        "sentenceMore": "Dodajmo še eno. Želim spremljati {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -815,11 +814,8 @@
       "sources": {
         "sentence": "Mediji, ki jim zaupam, {blank}",
         "field": "Medij, ki ga berete",
-        "cantFind": "Ne najdete medija, ki ga berete? Novi se dodajajo ves čas, v aplikaciji pa lahko zaprosite za enega.",
         "pickA11y": "Dodaj {{name}} med vire",
-        "unpickA11y": "Odstrani {{name}} iz virov",
-        "fewFrom": "Nekaj virov, {{country}}",
-        "searchAll": "Vnesite ime in poiščite med vsemi mediji, ki jih bere Mera News."
+        "unpickA11y": "Odstrani {{name}} iz virov"
       },
       "notify": {
         "sentence": "Opomnite me, naj nadoknadim svoje novice ob",
@@ -832,21 +828,14 @@
         "chipEditingA11y": "{{time}}, urejanje"
       },
       "news": {
-        "world": "Nekaj naslovov iz {{place}}",
         "reading": "Mera bere",
         "moreInFeed": "Več novic za vas je v vašem viru.",
         "readLater": "To in več lahko preberete, ko zaključite uvod.",
-        "aroundWorld": "po svetu",
         "heading": "Nekaj naslovov",
         "fetching": "Pridobivanje novic",
-        "worldIntro": "Tako bodo videti vaše novice.",
         "watchingStory": "Mera bo to zgodbo namesto vas še naprej spremljala.",
         "watchingNews": "Mera bo namesto vas še naprej spremljala novice.",
         "stillLooking": "Še vedno iščemo"
-      },
-      "followIntro": {
-        "line": "Začnimo s sledenjem zgodbi. Ujel bom vsak članek, ki se ujema z njo, ne glede na to, kje je objavljen.",
-        "continue": "Nadaljujte"
       },
       "moments": {
         "firstFollow": "Super, sledite prvi zgodbi!",

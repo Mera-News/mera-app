@@ -417,7 +417,6 @@
         "field": "Historia do śledzenia",
         "pickOne": "Wybierz tę, którą masz na myśli.",
         "saveFailed": "Nie udało się tego śledzić. Spróbuj inną.",
-        "sentenceMore": "Dodajmy jeszcze jedną historię. Chcę śledzić {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -432,11 +431,8 @@
       "sources": {
         "sentence": "Wydawcy, którym ufam {blank}",
         "field": "Wydawca, którego czytasz",
-        "cantFind": "Nie widzisz wydawcy, którego czytasz? Nowe dodajemy cały czas, a o konkretny możesz poprosić w aplikacji.",
         "pickA11y": "Dodaj {{name}} do swoich źródeł",
-        "unpickA11y": "Usuń {{name}} ze swoich źródeł",
-        "fewFrom": "Kilka tytułów, {{country}}",
-        "searchAll": "Wpisz nazwę, aby wyszukać wszystkie wydawnictwa, które czyta Mera News."
+        "unpickA11y": "Usuń {{name}} ze swoich źródeł"
       },
       "notify": {
         "sentence": "Przypomnij mi o przeglądzie wiadomości o",
@@ -449,21 +445,14 @@
         "chipEditingA11y": "{{time}}, edytowanie"
       },
       "news": {
-        "world": "Najważniejsze nagłówki {{place}}",
         "reading": "Mera czyta",
         "readLater": "To i więcej przeczytasz po zakończeniu konfiguracji.",
-        "aroundWorld": "na całym świecie",
-        "worldIntro": "Tak będą wyglądać twoje wiadomości.",
         "watchingStory": "Mera będzie śledzić tę historię dla ciebie.",
         "watchingNews": "Mera będzie śledzić wiadomości dla ciebie.",
         "moreInFeed": "Więcej wiadomości dla ciebie znajdziesz w Strumieniu.",
         "heading": "Kilka nagłówków",
         "fetching": "Pobieram wiadomości",
         "stillLooking": "Wciąż szukam"
-      },
-      "followIntro": {
-        "line": "Zacznijmy od śledzenia tematu. Będę łapać każdy pasujący artykuł, gdziekolwiek się pojawi.",
-        "continue": "Kontynuuj"
       },
       "moments": {
         "firstFollow": "Świetnie, Twoja pierwsza historia jest już śledzona!",

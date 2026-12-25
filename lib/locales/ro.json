@@ -769,7 +769,6 @@
         "field": "O poveste de urmărit",
         "pickOne": "Alege-o pe cea la care te referi.",
         "saveFailed": "Nu am putut urmări asta. Încearcă altceva.",
-        "sentenceMore": "Hai să mai adăugăm una. Vreau să urmăresc {blank}",
         "another": "Follow another story {blank}"
       },
       "facts": {
@@ -784,11 +783,8 @@
       "sources": {
         "sentence": "Publicații în care am încredere {blank}",
         "field": "O publicație pe care o citești",
-        "cantFind": "Nu găsești o publicație pe care o citești? Se adaugă mereu altele noi, iar în aplicație poți cere una.",
         "pickA11y": "Adaugă {{name}} la sursele tale",
-        "unpickA11y": "Elimină {{name}} din sursele tale",
-        "fewFrom": "Câteva publicații, {{country}}",
-        "searchAll": "Scrie un nume ca să cauți în toate publicațiile pe care le citește Mera News."
+        "unpickA11y": "Elimină {{name}} din sursele tale"
       },
       "notify": {
         "sentence": "Amintește-mi să-mi citesc știrile la",
@@ -801,21 +797,14 @@
         "chipEditingA11y": "{{time}}, se editează"
       },
       "news": {
-        "world": "Câteva titluri din {{place}}",
         "reading": "Mera citește",
         "moreInFeed": "Mai multe știri pentru tine în feed-ul tău.",
         "readLater": "Poți citi asta și altele după ce termini configurarea.",
-        "aroundWorld": "din toată lumea",
         "heading": "Câteva titluri",
         "fetching": "Se preiau știrile",
-        "worldIntro": "Iată cum vor arăta știrile tale.",
         "watchingStory": "Mera va urmări în continuare acest subiect pentru tine.",
         "watchingNews": "Mera va urmări în continuare știrile pentru tine.",
         "stillLooking": "Încă se caută"
-      },
-      "followIntro": {
-        "line": "Hai să începem cu urmărirea unui subiect. Voi găsi fiecare articol care se potrivește, oriunde a fost publicat.",
-        "continue": "Continuă"
       },
       "moments": {
         "firstFollow": "Minunat, ai urmărit primul subiect!",
