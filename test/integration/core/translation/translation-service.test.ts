@@ -594,7 +594,7 @@ describe('translateText', () => {
             expect.objectContaining({
                 sourceLangCode: 'en',
                 targetLangCode: 'fr',
-                textPreview: 'Hello',
+                chars: 5,
             }),
         );
     });

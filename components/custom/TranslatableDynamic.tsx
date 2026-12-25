@@ -634,7 +634,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
 
         store.addPending(text);
         logger.debug('[TranslatableDynamic] Requesting translation', {
-            textPreview: text.slice(0, 20),
+            chars: text.length,
             originalLanguage,
             appLanguage,
         });
@@ -672,7 +672,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
             }
             if (result.status === 'failed') {
                 logger.warn('[TranslatableDynamic] Translation failed, showing English', {
-                    textPreview: text.slice(0, 20),
+                    chars: text.length,
                     originalLanguage,
                     appLanguage,
                 });

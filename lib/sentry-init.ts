@@ -208,7 +208,17 @@ const BEHAVIOUR_CRUMB = /^(touch|navigation|ui\.|http|xhr|fetch|app\.lifecycle|d
 export function keepBreadcrumb<T extends ScrubbableCrumb & { type?: string }>(crumb: T): T | null {
   if (!crumb) return crumb;
   if (BEHAVIOUR_CRUMB.test(crumb.category ?? '') || crumb.type === 'navigation' || crumb.type === 'http') return null;
-  return scrubPublicationPageCrumb(crumb);
+  // A native crash skips beforeSend, so the key and length scrub runs here too. It runs on a copy:
+  // `data` is the caller's own object.
+  let data: Record<string, unknown> | undefined;
+  try {
+    data = crumb.data && JSON.parse(JSON.stringify(crumb.data));
+  } catch {
+    data = undefined;
+  }
+  const clean = scrubPublicationPageCrumb({ ...crumb, data });
+  scrubEventValues(clean.data);
+  return clean;
 }
 
 // Sentry is production-only by default. Set EXPO_PUBLIC_SENTRY_IN_DEV=true in a

@@ -128,7 +128,7 @@ export class SourceService {
         } catch (error) {
             logger.captureException(error, {
                 tags: { service: 'source-service', method: 'getNewsPublishers' },
-                extra: { options },
+                extra: { countryCode: options?.countryCode },
             });
             throw error;
         }
@@ -169,7 +169,7 @@ export class SourceService {
         } catch (error) {
             logger.captureException(error, {
                 tags: { service: 'source-service', method: 'searchPublishers' },
-                extra: { options },
+                extra: { chars: options.query?.length },
             });
             throw error;
         }
