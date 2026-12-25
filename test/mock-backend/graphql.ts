@@ -530,6 +530,21 @@ mutation<'submitFeedbackResponse'>('SubmitFeedbackResponse', () => ({
     submitFeedbackResponse: { __typename: 'SubmitFeedbackResponseResult', ok: true, alreadyAnswered: false },
 }));
 
+// ---- headline titles ----------------------------------------------------------------
+
+// The client's generated types do not know the query yet. No default answer sends the extension.
+ops.push({
+    kind: 'query',
+    name: 'HeadlineTitles',
+    resolve: (c) => ({
+        headlineTitles: ((c.variables.articleIds ?? []) as string[]).map((articleId) => ({
+            __typename: 'HeadlineTitle',
+            articleId,
+            title: null,
+        })),
+    }),
+});
+
 // ---- export -------------------------------------------------------------------------
 
 const toHandler = (op: Op): RequestHandler =>

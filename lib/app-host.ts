@@ -57,6 +57,8 @@ async function hydrateAppState(): Promise<void> {
     require('@/lib/stores/text-scale-store').useTextScaleStore.getState().hydrate(),
     require('@/lib/stores/startup-tab-store').useStartupTabStore.getState().hydrate(),
     require('@/lib/stores/browser-settings-store').useBrowserSettingsStore.getState().hydrate(),
+    // Server headline titles, so they are there before the Feed is drawn. Never rejects.
+    require('@/lib/headline-titles/headline-title-store').hydrateHeadlineTitles(),
     // The memoised page-order load, the same promise the startup gate awaits. Never rejects.
     require('@/lib/navigation/page-order').loadPageOrders(),
     // The Mera button's saved corner, so the button never paints in the default corner and jumps.
@@ -106,6 +108,7 @@ async function resetAppState(): Promise<void> {
     .catch((error: unknown) =>
       require('@/lib/logger').default.captureException(error, { tags: { module: 'app-host', step: 'apollo-clear' } }),
     );
+  require('@/lib/headline-titles/headline-title-store').resetHeadlineTitles();
   // LAST, and deliberately so: the device's memory of its last resolved subscription tier. Without
   // it, user B on user A's device inherits A's tier and walks past the pre-onboarding entitlement
   // gate as a subscriber. The tier is written by a fire-and-forget `recordResolvedTier()` that reads

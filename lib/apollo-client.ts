@@ -35,6 +35,8 @@ import {
     requestElapsedMs,
 } from './apollo-fetch';
 import { clientHeaderValue } from './observability/client-header';
+import { currentAppLanguage } from './headline-titles/headline-title-store';
+import { askHeadlineTitles, createHeadlineTitlesLink } from './headline-titles/headline-titles-link';
 import { toastManager } from './toast-manager';
 import { GRAPHQL_SERVER_ENDPOINT } from '@/lib/config/endpoints';
 
@@ -409,6 +411,17 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
         // genuinely-unknown value, falls on the "report" side.
         const isConnected = useNetworkStore.getState().isConnected;
 
+        // An operation whose failure costs the reader nothing: no report and no toast.
+        if (operation.getContext().bestEffort) {
+            logger.addBreadcrumb(
+                'Network error on a best-effort operation',
+                'apollo-error-link',
+                { operationName: operation.operationName },
+                'info',
+            );
+            return;
+        }
+
         if (isConnected === false) {
             // Known offline: every no-cache query fails the same way in
             // airplane mode (there's no cache to fall back to), so without
@@ -541,6 +554,13 @@ const authLink = new SetContextLink(async (prevContext, _operation) => {
     } catch {
         cookies = undefined;
     }
+    // The server adds headline titles in this language to its answers. Read at request time.
+    let language: string | undefined;
+    try {
+        language = currentAppLanguage();
+    } catch {
+        language = undefined;
+    }
 
     return {
         headers: {
@@ -551,6 +571,7 @@ const authLink = new SetContextLink(async (prevContext, _operation) => {
             // it could not be built safely, and we send no header (the server
             // reads absence as "unknown client").
             ...(clientHeaderValue ? { 'x-mera-client': clientHeaderValue } : {}),
+            ...(language && language !== 'en' ? { 'x-app-language': language } : {}),
         },
     };
 });
@@ -575,11 +596,13 @@ const cacheEvictionLink = new ApolloLink((operation, forward) => {
     return forward(operation);
 });
 
+const headlineTitlesLink = createHeadlineTitlesLink({ ask: (ids) => askHeadlineTitles(client, ids) });
+
 // Initialize Apollo Client with error, retry, auth, and http links
 // NOTE: Caching is ENABLED with 10-minute TTL
-// Link chain: errorLink → authSuccessLink → retryLink → cacheEvictionLink → authLink → httpLink
+// Link chain: errorLink → authSuccessLink → headlineTitlesLink → retryLink → cacheEvictionLink → authLink → httpLink
 const client = new ApolloClient({
-    link: errorLink.concat(authSuccessLink.concat(retryLink.concat(cacheEvictionLink.concat(authLink.concat(httpLink))))),
+    link: errorLink.concat(authSuccessLink.concat(headlineTitlesLink.concat(retryLink.concat(cacheEvictionLink.concat(authLink.concat(httpLink)))))),
     cache,
     // errorPolicy stays Apollo's default 'none'; Apollo 4.3 types reject naming
     // a default errorPolicy without a DeclareDefaultOptions augmentation.

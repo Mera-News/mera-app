@@ -1,6 +1,7 @@
 // authLink: the session cookie and the client header on every GraphQL request.
 import { authClient } from '@/lib/auth-client';
 import { clientHeaderValue } from '@/lib/observability/client-header';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { failSecureStore, mockGql, secureStoreDump, server, signInFixtureAccount } from '@/test/helpers';
 import { client, PROBE, recordRequests, resetLinkState } from './kit';
 
@@ -56,4 +57,38 @@ it('sends the x-mera-client header the build context produced', async () => {
     // Non-vacuous: the integration build context yields a value, so the header must be present.
     expect(clientHeaderValue).toMatch(/^[a-z]+\/.+\+.+ rt\/.+$/);
     expect(seen[0].headers.get('x-mera-client')).toBe(clientHeaderValue);
+});
+
+describe('x-app-language', () => {
+    afterEach(() => useAppLanguageStore.setState({ appLanguage: 'en' }));
+
+    const headerFor = async (language: string) => {
+        useAppLanguageStore.setState({ appLanguage: language });
+        const seen = recordRequests();
+        server.use(mockGql('LinkProbe', { probe: 'ok' }));
+        const result = await send();
+        expect(result.data).toEqual({ probe: 'ok' });
+        return seen[0].headers.get('x-app-language');
+    };
+
+    it('carries the app language', async () => {
+        expect(await headerFor('de')).toBe('de');
+    });
+
+    it('is not sent for English', async () => {
+        expect(await headerFor('en')).toBeNull();
+    });
+
+    it('is left out, and the request still goes out, when the store throws', async () => {
+        const broken = jest.spyOn(useAppLanguageStore, 'getState').mockImplementation(() => {
+            throw new Error('store');
+        });
+        const seen = recordRequests();
+        server.use(mockGql('LinkProbe', { probe: 'ok' }));
+        const result = await send();
+        broken.mockRestore();
+
+        expect(result.data).toEqual({ probe: 'ok' });
+        expect(seen[0].headers.get('x-app-language')).toBeNull();
+    });
 });
