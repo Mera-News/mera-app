@@ -27,7 +27,7 @@ import {
 import { deleteTrackedStoryById, disownStoryMember } from '@/lib/tracking/track-actions';
 import { useIsOnline } from '@/lib/stores/network-store';
 import { toastManager } from '@/lib/toast-manager';
-import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
+import { loadUserGeoLanguageContext, useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
 import {
     buildTimeline,
     buildTimelineRows,
@@ -136,9 +136,12 @@ export function useStoryTimelineScreen({
     const [stableClusterId, setStableClusterId] = useState<string | null>(null);
     const [cards, setCards] = useState<TimelineCard[]>([]);
     // The fold is a memo over the unfolded cards and the reader's context, never
-    // part of the async load: the context arrives after the first load and the
-    // head must be re-elected when it does.
-    const userCtx = useUserGeoLanguageContext();
+    // part of the async load: a changed preference must re-elect the heads.
+    // The load reads the context too, so the first list drawn already has the
+    // heads it keeps; the hook's own first read can land after it.
+    const [loadedCtx, setLoadedCtx] = useState<Awaited<ReturnType<typeof loadUserGeoLanguageContext>>>(null);
+    const liveCtx = useUserGeoLanguageContext();
+    const userCtx = liveCtx ?? loadedCtx;
     const entries = useMemo(() => foldTimeline(cards, userCtx), [cards, userCtx]);
     const [isLoading, setIsLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
@@ -241,8 +244,12 @@ export function useStoryTimelineScreen({
             else if (!opts?.quiet) setIsLoading(true);
 
             try {
-                const story = await getTrackedStoryById(trackedStoryId);
+                const [story, ctx] = await Promise.all([
+                    getTrackedStoryById(trackedStoryId),
+                    loadUserGeoLanguageContext(),
+                ]);
                 if (!alive()) return;
+                setLoadedCtx(ctx);
                 if (!story) {
                     // Deleted elsewhere (another screen, or a sync). Say so.
                     setCards([]);

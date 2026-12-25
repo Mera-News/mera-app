@@ -2,10 +2,12 @@
 // no articles yet; the chip opens into its menu, and a shorter window, once confirmed, shortens the story), and the check-gap row in the list. The real screen,
 // hook, KeepArticlesChoice and services over the in-memory DB. Mocked: expo-router (focus runs as an effect),
 // the RN Modal spec and the safe-area insets, as in the zoom suite.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import KeepArticlesChoice from '@/components/custom/sheets/KeepArticlesChoice';
 import StoryTimelineScreen from '@/components/custom/tracked-stories/StoryTimelineScreen';
+import { useStoryTimelineScreen } from '@/components/custom/tracked-stories/useStoryTimelineScreen';
+import * as locations from '@/lib/database/services/location-service';
 import {
   applyUpdates,
   getTrackedStoryById,
@@ -155,4 +157,33 @@ it('the choice follows a new value from its host after a tap (a change made on t
 
   await waitFor(() => expect(checked('always')).toBe(true));
   expect(checked('1w')).toBe(false);
+});
+
+it('opens on the copies it keeps: no article is swapped once the page is drawn', async () => {
+  // Two copies of one story: the first out in French, the later in the reader's own language, which leads.
+  const copy = (id: string, ageMs: number, languageCode: string): TrackedStoryMemberSnapshot => ({
+    ...snap(id, ageMs), title: 'Bridge reopens', titleOriginal: 'Bridge reopens', storyKey: 'k', countryCode: 'BEL', languageCode,
+  });
+  const story = await trackStory({
+    stableClusterId: null, articleId: 'fr', title: 'Bridge reopens', originSurface: 'feed',
+    topicText: 'harbour bridge repairs', keepFor: 'always', initialSnapshot: copy('fr', 2 * HOUR, 'fr'),
+  });
+  await applyUpdates(story.id, { newMemberIds: ['en'], newSnapshots: [copy('en', HOUR, 'en')] });
+
+  // The reader's places take longer to read than the story, as on a phone.
+  const places = await locations.getAll();
+  const slow = jest.spyOn(locations, 'getAll').mockImplementation(() => new Promise((r) => setTimeout(() => r(places), 50)));
+  const drawn: string[] = [];
+  const { result } = await renderHook(() => {
+    const page = useStoryTimelineScreen({ trackedStoryId: story.id, onBack: () => {}, onDeleted: () => {} });
+    const ids = page.entries.map((e) => e.head.articleId).join();
+    if (ids && ids !== drawn.at(-1)) drawn.push(ids);
+    const { onFocus } = page;
+    React.useEffect(() => onFocus(), [onFocus]); // the page is focused as it mounts
+    return page;
+  });
+  await waitFor(() => expect(result.current.isLoading).toBe(false));
+  await act(() => new Promise((r) => setTimeout(r, 100)));
+  slow.mockRestore();
+  expect(drawn).toEqual(['en']);
 });
