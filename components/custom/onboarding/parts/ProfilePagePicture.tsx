@@ -48,7 +48,7 @@ export default function ProfilePagePicture() {
             {/* Cards that land need a tick, or their words are never translated. */}
             <View style={styles.list} onLayout={notifyScrollTick}>
                 <View style={styles.add}>
-                    <AddRow label={t('facts.addFact')} onPress={noop} testID="setup-profile-add" />
+                    <AddRow label={t('facts.addFact')} onPress={noop} testID="setup-profile-add" direction={dir.row} />
                 </View>
                 {(facts ?? []).map((fact) => (
                     <FactCard key={fact.id} {...cardOf(fact).props} announce={false} onRemove={noop} />

@@ -81,7 +81,7 @@ it('stands without a fact', async () => {
     expect(cards()).toEqual([]);
 });
 
-it('Arabic mirrors the three names and the cards', async () => {
+it('Arabic mirrors the three names, the add row and the cards', async () => {
     const { own } = await seed();
     const view = await render(<ProfilePagePicture />);
     const measure = () =>
@@ -98,4 +98,6 @@ it('Arabic mirrors the three names and the cards', async () => {
     expect(named()).toEqual(['Config', 'About you', 'Feed']);
     const card = screen.getByTestId(`fact-card-${own.id}`, hidden).parent!;
     expect(StyleSheet.flatten(card.props.style).flexDirection).toBe('row-reverse');
+    const addRow = screen.getByText('Add a fact', hidden).parent!;
+    expect(StyleSheet.flatten(addRow.props.style).flexDirection).toBe('row-reverse');
 });

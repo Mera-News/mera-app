@@ -13,13 +13,15 @@ interface AddRowProps {
     readonly label: string;
     readonly onPress: () => void;
     readonly testID: string;
+    /** Setup's picture mirrors itself before the layout does (onboarding/flow/direction). */
+    readonly direction?: 'row' | 'row-reverse';
 }
 
-const AddRow: React.FC<AddRowProps> = ({ label, onPress, testID }) => {
+const AddRow: React.FC<AddRowProps> = ({ label, onPress, testID, direction }) => {
     const c = useColors();
     return (
         <TapPressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} testID={testID}>
-            <View style={[styles.row, { backgroundColor: c.surface, borderColor: c.line }]}>
+            <View style={[styles.row, { backgroundColor: c.surface, borderColor: c.line }, direction && { flexDirection: direction }]}>
                 <MaterialIcons name="add" size={20} color={c.ink} />
                 <Text style={{ color: c.ink, fontSize: 15, lineHeight: 20, fontWeight: '600' }}>{label}</Text>
             </View>
