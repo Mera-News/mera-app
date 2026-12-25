@@ -2,7 +2,7 @@ import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ArticleSuggestionScreen from '@/components/custom/news-detail/ArticleSuggestionScreen';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useCanGoBack, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 
 export default function SuggestionDetail() {
@@ -16,7 +16,8 @@ export default function SuggestionDetail() {
 
     // Evaluate once on mount: a deep-linked screen with no navigation history
     // shows a home button that jumps to For You instead of a back arrow.
-    const [canGoBack] = React.useState(() => router.canGoBack());
+    // The hook, not router.canGoBack(): during the first render that one still answers for the screen underneath.
+    const [canGoBack] = React.useState(useCanGoBack());
 
     // A missing param means a malformed deep link, often with no history to go
     // back to. Navigating during render is a side effect in render; a

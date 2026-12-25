@@ -35,10 +35,8 @@ export { parseResumeSpot, RESUME_SPOT_VERSION } from './resume-spot-core';
 
 export type RestoreResult = 'restored' | 'fallback' | 'failed';
 
-/** restoreSpot bounds itself to this; the gate's own cap sits above it. */
-export const RESTORE_BUDGET_MS = 2500;
 /** How long the rebuild waits for an article or publication screen to say
- *  whether its entity still exists, inside the budget. */
+ *  whether its entity still exists. */
 export const SCREEN_REPORT_WAIT_MS = 1500;
 /** Frames a single navigation call may take to show in the state. */
 const SETTLE_FRAMES = 30;
@@ -205,16 +203,16 @@ class Aborted extends Error {}
  * opening the startup tab). 'restored': all of it. 'fallback': a story,
  * publication or fact was gone, and the reader lands on the screen under it,
  * same tab and page. 'failed': anything else (bad spot, a navigation call that
- * threw or did not land, the budget ran out, or `signal` aborted); the caller
+ * threw or did not land, or `signal` aborted at the gate's cap); the caller
  * opens the startup tab. After an abort nothing more is pushed.
  *
  * Resolves once the screens are in place. Every list opens at its top.
  */
 export async function restoreSpot(spot: ResumeSpot, opts: { signal?: AbortSignal } = {}): Promise<RestoreResult> {
   const d = deps();
-  const deadline = d.now() + RESTORE_BUDGET_MS;
+  // No clock of its own: drawing an article can hold the JS thread past any limit after it already landed.
   const check = () => {
-    if (opts.signal?.aborted || d.now() > deadline) throw new Aborted();
+    if (opts.signal?.aborted) throw new Aborted();
   };
   lastMissing = null;
   restoring = true;
@@ -259,7 +257,7 @@ export async function restoreSpot(spot: ResumeSpot, opts: { signal?: AbortSignal
     // An article or publication can only say it is gone once it loads.
     const top = target.rootStack[target.rootStack.length - 1];
     if (top && topKey && SCREEN_REPORTED_ROUTES.has(top.route)) {
-      const waitUntil = Math.min(deadline, d.now() + SCREEN_REPORT_WAIT_MS);
+      const waitUntil = d.now() + SCREEN_REPORT_WAIT_MS;
       while (!screenReports.has(topKey) && d.now() < waitUntil && !opts.signal?.aborted) await d.nextFrame();
       check();
       if (screenReports.get(topKey) === 'missing') {

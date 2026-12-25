@@ -174,9 +174,21 @@ describe('restoreSpot', () => {
     expect(nav.calls).toEqual(['replace /logged-in/app_container/feed']);
   });
 
-  it('fails once its own budget runs out', async () => {
+  it('a slow phone still gets every screen: only the gate ends a rebuild', async () => {
     install({ now: () => (clock += 1000) });
-    await expect(restoreSpot(deep)).resolves.toBe('failed');
+    await expect(restoreSpot(deep)).resolves.toBe('restored');
+    expect(nav.calls).toHaveLength(3);
+  });
+
+  it('an article still loading after a slow rebuild stays open, and pops only if it turns out gone', async () => {
+    const spot: ResumeSpot = { ...deep, tabStack: [], rootStack: [{ route: 'article-detail', params: { articleId: 'a1' } }] };
+    // Opening the tab and the article took 2 s of the reader's time.
+    const { router } = nav.deps;
+    install({ router: () => ({ ...router(), push: (h: never) => { clock += 2000; router().push(h); } }) });
+    await expect(restoreSpot(spot)).resolves.toBe('restored');
+    expect(nav.model.rootStack).toHaveLength(1);
+    reportRestoredScreen(nav.topKey(), 'missing');
+    expect(nav.calls.at(-1)).toBe('back');
   });
 
   it('pops a restored article that reports itself gone, and says so', async () => {

@@ -74,8 +74,8 @@ async function openPendingNotificationRoute(
     await openPendingAddSource(isCancelled);
 }
 
-/** The gate's cap on rebuilding the reader's spot; `restoreSpot` bounds itself under it. */
-export const RESTORE_CAP_MS = 3_000;
+/** The one limit on rebuilding the reader's spot, spent behind the launch look (RESTORE_LOOK_MAX_MS covers it). */
+export const RESTORE_CAP_MS = 6_000;
 
 /**
  * Puts the reader where the app opens, then opens a notification tap that

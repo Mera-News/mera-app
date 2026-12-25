@@ -23,6 +23,24 @@ jest.mock('@/components/custom/nav/PagePager', () => ({
 }));
 jest.mock('@/lib/motion-gate', () => ({ useMotionAllowed: () => false }));
 jest.mock('@/components/custom/facts/FactPage', () => ({ __esModule: true, default: () => null }));
+jest.mock('@/components/ui/gluestack-ui-provider', () => ({ GluestackUIProvider: ({ children }: { children: React.ReactNode }) => children }));
+// The article's body: it reports itself like the real one, after `mockArticle.load` has run.
+const mockArticle = { load: async () => {} };
+jest.mock('@/components/custom/news-detail/ReasonFirstArticle', () => ({ __esModule: true, default: () => null }));
+jest.mock('@/components/custom/news-detail/ArticleDetailScreen', () => {
+  const { useEffect, useState } = jest.requireActual('react');
+  const { Text } = jest.requireActual('react-native');
+  const { useReportRestoredScreen } = jest.requireActual('@/lib/navigation/use-restore-state');
+  return {
+    __esModule: true,
+    default: function Article({ onBack, backIcon }: { onBack: () => void; backIcon: string }) {
+      const [ready, setReady] = useState(false);
+      useEffect(() => { void mockArticle.load().then(() => setReady(true)); }, []);
+      useReportRestoredScreen(ready ? 'ready' : 'loading');
+      return <Text onPress={onBack}>article {backIcon}</Text>;
+    },
+  };
+});
 
 import { act, screen as shown } from '@testing-library/react-native';
 import { router, Stack } from 'expo-router';
@@ -39,6 +57,7 @@ import * as feedLayout from '@/app/logged-in/app_container/feed/_layout';
 import * as libraryLayout from '@/app/logged-in/app_container/library/_layout';
 import AlgoRoute from '@/app/logged-in/app_container/you/feed-algorithm';
 import * as youLayout from '@/app/logged-in/app_container/you/_layout';
+import ArticleRoute from '@/app/logged-in/article-detail';
 import RootFactFeed from '@/app/logged-in/fact-feed';
 import RootFacts from '@/app/logged-in/facts';
 import RootLocations from '@/app/logged-in/locations';
@@ -56,7 +75,7 @@ import { useRegisterTabStack } from '@/components/custom/nav/navigate-to-page';
 import TabPages from '@/components/custom/nav/TabPages';
 import { DEFAULT_PAGE_ORDER, type TabId } from '@/lib/navigation/page-order';
 import { addFact } from '@/lib/database/services/fact-service';
-import { parseResumeSpot, restoreSpot } from '@/lib/navigation/resume-spot';
+import { __resetResumeSpotForTests, parseResumeSpot, restoreSpot } from '@/lib/navigation/resume-spot';
 
 const TABS: TabId[] = ['feed', 'stories', 'world', 'library', 'you'];
 const root = (tab: TabId) => function Root() {
@@ -78,7 +97,7 @@ const screens = {
   _layout: () => <Stack />,
   'logged-in/_layout': () => <Stack />,
   'logged-in/index': () => null,
-  'logged-in/article-detail': () => <Text>article</Text>,
+  'logged-in/article-detail': ArticleRoute,
   'logged-in/facts': RootFacts,
   'logged-in/locations': RootLocations,
   'logged-in/app_container/_layout': () => <NativeTabs>{TABS.map((n) => <NativeTabs.Trigger key={n} name={n} />)}</NativeTabs>,
@@ -188,6 +207,47 @@ describe('a spot an older build saved', () => {
     await act(async () => { router.back(); });
     expect(place()).toBe(FEED);
     expect(pages()[0]).toBe('page profile');
+  });
+});
+
+describe('an article and its way back', () => {
+  const article = () => shown.queryAllByText(/^article/).map((n) => [n.props.children].flat().join(''));
+  const pressBack = async () => { await act(async () => { shown.getByText(/^article/).props.onPress(); }); };
+  beforeEach(() => __resetResumeSpotForTests());
+  afterEach(() => { mockArticle.load = async () => {}; });
+
+  it.each([
+    ['above Facts', { page: 'profile', tabStack: [at('facts')] }, 'profile'],
+    ['alone', { page: null, tabStack: [] }, 'feed'],
+  ])('%s, after an update: it stays open though drawing it held the phone for 3 s', async (_, under, page) => {
+    mockArticle.load = async () => { jest.setSystemTime(Date.now() + 3000); };
+    await renderRouter(screens, { initialUrl: '/logged-in' });
+    let result: string | undefined;
+    await act(async () => {
+      void restoreSpot(parseResumeSpot({ v: 1, tab: 'feed', rootStack: [ARTICLE], ...under })!).then((r) => { result = r; });
+    });
+    await frames(() => result !== undefined);
+    expect(result).toBe('restored');
+    expect(place()).toBe(OVER_FEED);
+    expect(article()).toEqual(['article back']);
+    await pressBack();
+    expect(place()).toBe(FEED);
+    expect(pages()[0]).toBe(`page ${page}`);
+  });
+
+  it('opened from the Feed, before any other tab: back to the Feed', async () => {
+    await renderRouter(screens, { initialUrl: '/logged-in/app_container/feed' });
+    await act(async () => { router.push('/logged-in/article-detail?articleId=a1'); });
+    expect(article()).toEqual(['article back']);
+    await pressBack();
+    expect(place()).toBe(FEED);
+  });
+
+  it('opened by a link with nothing under it: home, to the Feed', async () => {
+    await renderRouter(screens, { initialUrl: '/logged-in/article-detail?articleId=a1' });
+    expect(article()).toEqual(['article home']);
+    await pressBack();
+    expect(place()).toBe(FEED);
   });
 });
 

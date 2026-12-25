@@ -794,6 +794,19 @@ describe('useLoggedInGate: an update reload puts the reader back', () => {
         expect(autoReloadDisabled()).toBe(true);
     }, 30_000);
 
+    it('a rebuild that takes 4 s, behind the launch look, is kept', async () => {
+        await seedOnboarded();
+        await seedReload('ota');
+        restore.mockImplementation(() => new Promise((resolve) => setTimeout(() => resolve('restored'), 4000)));
+
+        await mountGate();
+        await waitFor(() => expect(announce).toHaveBeenCalled(), { timeout: 12_000 });
+        await drain();
+
+        expect(replaced()).toEqual([]);
+        expect(autoReloadDisabled()).toBe(false);
+    }, 30_000);
+
     it('a rebuild past the cap is aborted, so a late finish pushes nothing, and the startup tab wins', async () => {
         await seedOnboarded();
         await seedReload('ota');

@@ -38,8 +38,8 @@ import { Platform } from 'react-native';
 /** The most the splash may be held past JS start. */
 export const SPLASH_MAX_HOLD_MS = 4000;
 
-/** On a restore boot: the launch account check (8s cap) plus the gate's restore cap (3s). */
-export const RESTORE_LOOK_MAX_MS = 8_000 + 3_000;
+/** On a restore boot: the launch account check (8s cap) plus the gate's restore cap (6s). */
+export const RESTORE_LOOK_MAX_MS = 8_000 + 6_000;
 
 /**
  * iOS ONLY. On Android, holding and then manually hiding the splash left the
