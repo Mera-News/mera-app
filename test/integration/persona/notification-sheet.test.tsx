@@ -15,6 +15,11 @@ import { getAll, notify } from '@/lib/database/services/notification-service';
 import { RESTART_FOR_UPDATE, UPDATE_AVAILABLE, useOpenUpdateNotes } from '@/lib/ota-notice';
 import { COLORS } from '@/lib/theme/tokens';
 import { initI18nEn } from '@/test/helpers';
+import i18n, { ensureLocale } from '@/lib/i18n';
+
+jest.mock('@/components/custom/notifications/ota-notes.json', () => ({
+    'Faster feed; calmer start': { pt: 'Feed mais rápido\nInício mais calmo' },
+}));
 
 /** The latest Modal's onDismiss: iOS's "the sheet has gone", fired by the test when it chooses. */
 let mockDismiss: (() => void) | undefined;
@@ -76,6 +81,29 @@ describe("What's new", () => {
 
         await fireEvent.press(screen.getByTestId('update-notes-done'));
         expect(useOpenUpdateNotes.getState().open).toBe(false);
+    });
+
+    it('shows the translation the bundle carries for the app language, else the note as published', async () => {
+        ensureLocale('pt');
+        await i18n.changeLanguage('pt');
+        try {
+            await render(<NotificationSheetHost />);
+            await act(() =>
+                useOpenUpdateNotes.setState({
+                    open: true,
+                    notes: [
+                        // Read back from EAS with a newline where the space was: still the same note.
+                        { at: '2026-10-27T09:00:00.000Z', message: 'Faster feed;\ncalmer start' },
+                        { at: '2026-10-26T09:00:00.000Z', message: 'Never translated' },
+                    ],
+                }),
+            );
+            expect(screen.getByText('Feed mais rápido\nInício mais calmo')).toBeTruthy();
+            expect(screen.queryByText('Faster feed;\ncalmer start')).toBeNull();
+            expect(screen.getByText('Never translated')).toBeTruthy();
+        } finally {
+            await i18n.changeLanguage('en');
+        }
     });
 
     it('with no notes says so', async () => {

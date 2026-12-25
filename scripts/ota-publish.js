@@ -21,6 +21,12 @@
  * `update:list --json` cuts the message and has no date, so each group is read
  * with `update:view --json`.
  *
+ * TRANSLATIONS: the card shows each note in the reader's language from
+ * components/custom/notifications/ota-notes.json, keyed by the English message
+ * (whitespace collapsed). The publish is refused while the message lacks a
+ * language; `node scripts/ota-notes-translate.js "<message>"` fills them.
+ * Write the message as short lines, one change per line.
+ *
  * WHY env:exec: with --skip-bundler, eas-cli applies --environment only to the
  * update's label, never to the bundle. A plain `expo export` would bundle the
  * local .env and drop every EAS-hosted value (prod endpoints, RevenueCat keys,
@@ -150,6 +156,34 @@ function readable(message) {
     return typeof message === 'string' && message.trim() !== '' && !DASH.test(message);
 }
 
+const NOTES_TABLE = path.join(ROOT, 'components', 'custom', 'notifications', 'ota-notes.json');
+// Dictionary file name to app language code, where they differ.
+const APP_CODES = { 'pt-BR': 'pt', 'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant' };
+const EAS_MESSAGE_LIMIT = 1024;
+
+/** One key for a message however its line breaks came back; the app collapses the same way. */
+const noteKey = (message) => message.replace(/\s+/g, ' ').trim();
+
+/** Every app language but English, as { file, code }. */
+function appLocales() {
+    return fs
+        .readdirSync(path.join(ROOT, 'lib', 'locales'))
+        .filter((name) => /^[a-z]{2,3}(-[A-Z]{2})?\.json$/.test(name) && name !== 'en.json')
+        .map((name) => ({ file: name, code: APP_CODES[name.slice(0, -5)] ?? name.slice(0, -5) }));
+}
+
+function readNotesTable() {
+    return fs.existsSync(NOTES_TABLE) ? JSON.parse(fs.readFileSync(NOTES_TABLE, 'utf8')) : {};
+}
+
+/** The app languages with no usable translation of `message`. */
+function missingLocales(message) {
+    const entry = readNotesTable()[noteKey(message)] ?? {};
+    return appLocales()
+        .filter(({ code }) => !readable(entry[code]))
+        .map(({ code }) => code);
+}
+
 /** The notes the bundle carries: this update and the readable `prior` ones since NOTES_SINCE, newest first. */
 function releaseNotes(message, nowIso, prior) {
     const since = Date.parse(NOTES_SINCE);
@@ -212,6 +246,18 @@ function main(argv) {
         );
         return process.exit(2);
     }
+    if (message.length > EAS_MESSAGE_LIMIT) {
+        console.error(`ota-publish: --message is over ${EAS_MESSAGE_LIMIT} characters, eas would cut it`);
+        return process.exit(2);
+    }
+    const missing = missingLocales(message);
+    if (missing.length > 0) {
+        console.error(
+            `ota-publish: the release note has no translation in ${missing.length} languages (${missing.join(', ')}).\n` +
+                '  Run: node scripts/ota-notes-translate.js "<the same message>", then commit ota-notes.json',
+        );
+        return process.exit(2);
+    }
     const runtime = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8')).expo.version;
     const notes = releaseNotes(message, new Date().toISOString(), priorNotes(channel, runtime));
     const dist = path.join(ROOT, 'dist');
@@ -229,4 +275,15 @@ function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2));
 
-module.exports = { findLeaks, localTokenValues, releaseNotes, TOKEN_PREFIX };
+module.exports = {
+    findLeaks,
+    localTokenValues,
+    releaseNotes,
+    readable,
+    noteKey,
+    appLocales,
+    readNotesTable,
+    missingLocales,
+    NOTES_TABLE,
+    TOKEN_PREFIX,
+};
