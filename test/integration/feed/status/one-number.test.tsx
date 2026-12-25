@@ -84,8 +84,8 @@ afterEach(() => {
 it('bar, sentence and row quote the same 24h article count, never the grouped or 48h one', async () => {
   seed([row(1, 0.9, { storyKey: 'k' }), row(2, 0.9, { storyKey: 'k' }), row(30), row(40), row(50)]);
   await mount();
-  expect(lead()).toHaveTextContent('2 stories for you');
-  expect(sentence()).toHaveTextContent(/2 stories for you, and you've read 0\./);
+  expect(lead()).toHaveTextContent('2 articles for you');
+  expect(sentence()).toHaveTextContent(/2 articles for you, and you've read 0\./);
   rowValue('Relevant so far', '2');
 });
 
@@ -98,13 +98,13 @@ it('during a run the sentence is the settled one and the number only goes up', a
   expect(sentence()).toHaveTextContent(/were analysed for you/);
   expect(sentence()).not.toHaveTextContent(/being analysed/);
   await act(async () => seed([a, { ...b, relevance: 0.1 }]));
-  expect(lead()).toHaveTextContent('2 stories for you');
+  expect(lead()).toHaveTextContent('2 articles for you');
   rowValue('Relevant so far', '2');
   await act(async () => seed([a, b, row(3)]));
-  expect(lead()).toHaveTextContent('3 stories for you');
+  expect(lead()).toHaveTextContent('3 articles for you');
   await act(async () => seed([a]));
   await act(async () => running(false));
-  expect(lead()).toHaveTextContent('1 story for you');
+  expect(lead()).toHaveTextContent('1 article for you');
 });
 
 it.each([
@@ -119,7 +119,7 @@ it.each([
   expect(screen.queryByTestId('feed-status-lead', H)).toBeNull();
   expect(screen.getByTestId('feed-status-card-toggle')).toHaveProp('accessibilityLabel', 'Up to date. Hide feed status details');
   expect(screen.queryByTestId('feed-status-message', H)).toBeNull();
-  expect(sentence()).not.toHaveTextContent(/no stories/);
+  expect(sentence()).not.toHaveTextContent(/no articles/);
   expect(sentence()).toHaveTextContent('500 articles were published in the last 24 hours.');
 });
 
@@ -134,7 +134,7 @@ it('daily limit: the message, the bar gap and the Kept row quote the same number
 it('no facts: no stored stories, a plain zero, no contact-support message', async () => {
   seed([row(1, 0.1)]);
   await mount();
-  expect(lead()).toHaveTextContent('No stories for you yet');
+  expect(lead()).toHaveTextContent('No articles for you yet');
 });
 
 it('a brand-new reader sees no count at all', async () => {
@@ -149,7 +149,7 @@ it('local midnight changes nothing: the window is a rolling 24 hours', async () 
     seed([row(1), row(5)]);
     await mount();
     await act(async () => jest.advanceTimersByTime(2 * 60_000));
-    expect(lead()).toHaveTextContent('2 stories for you');
+    expect(lead()).toHaveTextContent('2 articles for you');
   } finally {
     jest.useRealTimers();
   }

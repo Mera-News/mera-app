@@ -71,7 +71,7 @@ afterEach(() => resetStatusCard());
 
 it('collapsed, the bar says the story count and shows the chip, with no counts sentence', async () => {
   await render(<DashboardStatsCard testID="feed-status-card" />);
-  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent('19 stories for you');
+  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent('19 articles for you');
   expect(screen.getByTestId('feed-show-toggle', H)).toBeTruthy();
   expect(screen.getByTestId('feed-status-card-toggle')).toHaveProp('accessibilityState', { expanded: false });
   // The details stay mounted but hidden from accessibility while shut.
@@ -99,7 +99,7 @@ it('with nothing yet, says it cannot reach the news only once a refresh has ende
   await addFact('I follow racing');
   await render(<DashboardStatsCard testID="feed-status-card" />);
   await act(async () => {});
-  // The normal loading state until then: neither the message nor "No stories for you yet".
+  // The normal loading state until then: neither the message nor "No articles for you yet".
   expect(screen.getByText('Updating your feed', H)).toBeTruthy();
   expect(screen.queryByTestId('feed-status-lead', H)).toBeNull();
   await act(() => useSchedulerStore.setState({ taskCurrentStatus: { 'feed-sync': 'failed' } }));

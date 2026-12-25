@@ -145,7 +145,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
     // The bar's line: a state's short label, else the relevant count. With no
     // counts yet, or a zero above older stories, the status label stays.
     const barStories = relevantCount > 0 || (!hasStories && (barKey === 'stories' || (!barKey && articleCount > 0)));
-    const line = barLine ?? (barStories ? t('feed.bar.stories', { count: relevantCount, formatted: formatCount(relevantCount, appLanguage) }) : stateLabel);
+    const line = barLine ?? (barStories ? t('feed.bar.articles', { count: relevantCount, formatted: formatCount(relevantCount, appLanguage) }) : stateLabel);
     // The state's full sentence opens the panel, unless the bar already says it.
     const message = zeroText && zeroText !== line ? zeroText : null;
     const lineInk = markTone(state) === 'alert' ? colors.ink2 : colors.ink;

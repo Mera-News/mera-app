@@ -34,7 +34,7 @@ type StatsClauseKey =
   | 'feed.statsPublished'
   | 'feed.statsPublishedPending'
   | 'feed.statsAnalysed'
-  | 'feed.statsStories'
+  | 'feed.statsArticles'
   | 'feed.statsRead';
 
 const TABULAR = { fontVariant: ['tabular-nums' as const] };
@@ -80,7 +80,7 @@ const FeedStatsSentence: React.FC<FeedStatsSentenceProps> = ({
           [
             clause('feed.statsPublished', articleCount),
             clause('feed.statsAnalysed', analysedCount),
-            clause('feed.statsStories', relevantCount),
+            clause('feed.statsArticles', relevantCount),
             clause('feed.statsRead', readCount),
           ],
           i18n.language,
