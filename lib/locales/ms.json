@@ -3327,7 +3327,18 @@
     "following": "Mengikuti {{story}}",
     "somethingElse": "Yang lain?",
     "alreadyFollowingIn": "Sudah mengikuti dalam <story>{{name}}</story>",
-    "alreadyFollowingLine": "Anda akan mendapat berita di sana, atau ikuti sudut lain."
+    "alreadyFollowingLine": "Anda akan mendapat berita di sana, atau ikuti sudut lain.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Anda beritahu Mera tentang diri anda",

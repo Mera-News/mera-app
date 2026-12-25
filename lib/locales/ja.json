@@ -3373,7 +3373,18 @@
     "following": "{{story}}をフォロー中",
     "somethingElse": "ほかには?",
     "alreadyFollowingIn": "すでに<story>{{name}}</story>をフォローしています",
-    "alreadyFollowingLine": "そのストーリーで記事が届くか、別の切り口をフォローできます。"
+    "alreadyFollowingLine": "そのストーリーで記事が届くか、別の切り口をフォローできます。",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "あなたのことをメラに教えます",

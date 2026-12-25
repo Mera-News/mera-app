@@ -1,5 +1,5 @@
 // One fact on About you. It answers "should I read anything here?": the fact, its unread stories as
-// chips by level (never a zero), then one line.
+// chips by level (never a zero), then one line. A new fact says how far it is instead.
 
 import CardFrame from '@/components/custom/cards/CardFrame';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
@@ -14,9 +14,12 @@ import { formatDayMonth } from '@/lib/stats/visited-publications';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { primaryStatement } from '@/lib/stores/fact-rows-selector';
 import { useColors } from '@/lib/theme/tokens';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { appearIn } from '@/components/ui/appear/presets';
+import type { FactProgress } from './fact-progress';
 import type { FactStats } from './fact-stats';
 import { sentenceCase } from './sentence-case';
 
@@ -28,11 +31,27 @@ interface FactCardProps {
     readonly reading: boolean;
     readonly onPress: () => void;
     readonly onRemove: () => void;
+    /** Set while the fact has no story yet (fact-progress). */
+    readonly progress?: FactProgress | null;
+    /** Today's reading is used up and stories wait: when Mera reads again. */
+    readonly readsAt?: string | null;
+    readonly onRetry?: () => void;
+    /** The card is on the visible page: a new step may be announced. */
+    readonly announce?: boolean;
 }
+
+const WORDS = {
+    offline: 'sync.waitingForConnection',
+    finding: 'chatTopics.finding',
+    fetching: 'onboarding.v2.news.fetching',
+    failed: 'chatTopics.failed',
+    unloaded: 'publicationPage.newsLoadError',
+    empty: 'facts.page.impactfulEmpty',
+} as const satisfies Record<FactProgress, string>;
 
 const dayMs = (day: string) => new Date(`${day}T00:00:00`).getTime();
 
-const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRemove }) => {
+const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRemove, progress, readsAt, onRetry, announce }) => {
     // The record mutates in place: the compiler would cache what it read the first time.
     'use no memo';
     const { t } = useTranslation();
@@ -56,6 +75,22 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
         .map(({ n, text, dot }) => ({ words: t(text, { n }), dot }));
     const noneScored = reading && unread > 0 && chips.length === 0;
     const nothingNew = !!shown && unread === 0;
+    const step = startsAt ? null : (progress ?? null);
+    const busy = step === 'offline' || step === 'finding' || step === 'fetching';
+    const stepWords = step ? t(WORDS[step]) : null;
+    // What a screen reader hears: once per step, and only on a card that was seen working.
+    const words = stepWords ?? (noneScored ? t('onboarding.v2.news.reading') : null);
+    const worked = useRef(false);
+    const heard = useRef<string | null>(null);
+    useEffect(() => {
+        if (busy) worked.current = true;
+        if (!announce || !worked.current || !words || words === heard.current) return;
+        heard.current = words;
+        AccessibilityInfo.announceForAccessibility(words);
+    }, [announce, busy, words]);
+    // Only a step that changes fades in; a row that mounts is drawn at rest.
+    const [firstStep] = useState(step);
+    const retry = step === 'failed' && onRetry ? { name: 'retry', label: t('trackedStories.tryAgain'), onPress: onRetry } : undefined;
 
     // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
     const timed = (key: 'factCard.newest' | 'factCard.lastNew', ms: number | null) => {
@@ -74,8 +109,14 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
                 : null;
     const ends = endsAt ? t('factCard.ends', { date: formatDayMonth(dayMs(endsAt), language) }) : null;
     let parts: (string | null)[] = [];
-    if (startsAt) {
+    if (step) {
+        parts = [];
+    } else if (startsAt) {
         parts = [t('you.fact.starts.on', { date: formatDayMonth(dayMs(startsAt), language) })];
+    } else if (shown && readsAt && unread > 0) {
+        // The sentence has its own full stop; inside this line it has none.
+        const reads = t('feedStatus.readsAgain', { time: readsAt }).replace(/[.。।]\s*$/, '');
+        parts = [t('factCard.unread', { n: unread }), reads, ends];
     } else if (shown) {
         const fresh = nothingNew
             ? timed('factCard.lastNew', shown.lastNewMs)
@@ -89,7 +130,9 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
         parts = [unread > 0 ? t('factCard.unread', { n: unread }) : null, fresh, scope, ends];
     }
     const line = parts.filter(Boolean).join(' · ');
-    const second = noneScored
+    const second = stepWords
+        ? [stepWords]
+        : noneScored
         ? [t('onboarding.v2.news.reading')]
         : nothingNew
           ? [t('factCard.nothingNew')]
@@ -107,6 +150,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
             removeActionName={remove}
             removeTestID={`fact-card-remove-${fact.id}`}
             testID={`fact-card-${fact.id}`}
+            extraAction={retry}
         >
             <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
                 <TranslatableDynamic
@@ -114,7 +158,25 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
                     numberOfLines={2}
                     style={{ color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600', ...dir.text }}
                 />
-                {startsAt ? null : noneScored ? (
+                {startsAt ? null : step ? (
+                    <Animated.View
+                        key={step}
+                        entering={step !== firstStep ? appearIn() : undefined}
+                        testID={`fact-card-chips-${fact.id}`}
+                        style={[styles.row, { flexDirection: dir.row }]}
+                    >
+                        {busy ? (
+                            <ActivityIndicator
+                                testID={`fact-card-spinner-${fact.id}`}
+                                size="small"
+                                color={c.ink3}
+                                animating={motion}
+                                hidesWhenStopped={false}
+                            />
+                        ) : null}
+                        <Text style={[busy ? middle : small, styles.words, dir.text]}>{stepWords}</Text>
+                    </Animated.View>
+                ) : noneScored ? (
                     <View testID={`fact-card-chips-${fact.id}`} style={[styles.row, { flexDirection: dir.row }]}>
                         <ActivityIndicator
                             testID={`fact-card-spinner-${fact.id}`}
@@ -142,9 +204,26 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
                         ))}
                     </View>
                 )}
-                <Text testID={`fact-card-line-${fact.id}`} numberOfLines={1} style={[small, dir.text]}>
-                    {line}
-                </Text>
+                {retry ? (
+                    <Pressable
+                        onPress={retry.onPress}
+                        // The card is one screen reader element: it offers this as its action.
+                        accessible={false}
+                        accessibilityRole="button"
+                        accessibilityLabel={retry.label}
+                        testID={`fact-card-retry-${fact.id}`}
+                        style={[styles.retry, { alignSelf: dir.flip ? 'flex-end' : 'flex-start' }]}
+                    >
+                        <View style={[styles.chip, { borderColor: c.line, backgroundColor: c.base }]}>
+                            <Text style={{ color: c.ink, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>{retry.label}</Text>
+                        </View>
+                    </Pressable>
+                ) : (
+                    // Kept empty while a step shows, so the card never changes height.
+                    <Text testID={`fact-card-line-${fact.id}`} numberOfLines={1} style={[small, styles.line, dir.text]}>
+                        {line}
+                    </Text>
+                )}
             </View>
         </CardFrame>
     );
@@ -161,6 +240,9 @@ const styles = StyleSheet.create({
         borderWidth: StyleSheet.hairlineWidth,
     },
     dot: { width: 7, height: 7, borderRadius: 4 },
+    words: { flexShrink: 1 },
+    line: { minHeight: 17 },
+    retry: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
 });
 
 export default FactCard;

@@ -3373,7 +3373,18 @@
     "following": "{{story}} 구독 중",
     "somethingElse": "다른 내용이 있나요?",
     "alreadyFollowingIn": "이미 <story>{{name}}</story>에서 팔로우하고 있어요",
-    "alreadyFollowingLine": "그 이야기에서 이런 뉴스를 받게 되고, 다른 관점도 팔로우할 수 있어요."
+    "alreadyFollowingLine": "그 이야기에서 이런 뉴스를 받게 되고, 다른 관점도 팔로우할 수 있어요.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "메라에게 나에 대해 알려줘요",

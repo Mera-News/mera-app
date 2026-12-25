@@ -3537,7 +3537,18 @@
     "following": "Spremljate {{story}}",
     "somethingElse": "Kaj drugega?",
     "alreadyFollowingIn": "Že spremljate v <story>{{name}}</story>",
-    "alreadyFollowingLine": "Tam boste dobivali te novice ali spremljali drug vidik."
+    "alreadyFollowingLine": "Tam boste dobivali te novice ali spremljali drug vidik.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Mera te spozna, ko poveš o sebi",

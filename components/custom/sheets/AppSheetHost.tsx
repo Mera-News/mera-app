@@ -18,9 +18,9 @@ import FollowTrendingSheet from './FollowTrendingSheet';
 import { clearAppSheet, closeAppSheet, closeAppSheetThen, dismissAppSheet, useAppSheet, type AppSheet } from './sheet-store';
 import StepSheet from './StepSheet';
 
-// Done on Add a fact lands on the Feed, whose bar says it is being made. After the sheet has gone: iOS
-// drops whatever opens over a Modal that is still closing.
-const openFeedAfterSheet = () => closeAppSheetThen(() => navigateToPage('feed'));
+// Add lands on About you, where the new card shows how far it is. After the sheet has gone: iOS drops
+// whatever opens over a Modal that is still closing.
+const openAboutYouAfterSheet = () => closeAppSheetThen(() => navigateToPage('profile'));
 
 export default function AppSheetHost() {
     const sheet = useAppSheet((s) => s.sheet);
@@ -44,23 +44,20 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
                 : 'sheet-follow-article';
     return (
         <StepSheet visible={visible} onClose={dismissAppSheet} onClosed={clearAppSheet} testID={testID}>
-            {(round) =>
-                !counts ? null : sheet.kind === 'fact' ? (
-                    <FactsStep key={round} host="sheet" nth={1} counts={counts} onDone={openFeedAfterSheet} />
+            {!counts ? null : sheet.kind === 'fact' ? (
+                    <FactsStep host="sheet" nth={1} counts={counts} onDone={openAboutYouAfterSheet} />
                 ) : sheet.kind === 'follow-trending' ? (
-                    <FollowTrendingSheet key={round} label={sheet.label} search={sheet.search} />
+                    <FollowTrendingSheet label={sheet.label} search={sheet.search} />
                 ) : sheet.kind === 'follow' || ownWords ? (
-                    <FollowSheetStep key={round} counts={counts} autoFocus={ownWords} />
+                    <FollowSheetStep counts={counts} autoFocus={ownWords} />
                 ) : (
                     <FollowArticleSheet
-                        key={round}
                         subject={sheet.subject}
                         country={counts.country}
                         onDone={closeAppSheet}
                         onSomethingElse={() => setOwnWords(true)}
                     />
-                )
-            }
+                )}
         </StepSheet>
     );
 }

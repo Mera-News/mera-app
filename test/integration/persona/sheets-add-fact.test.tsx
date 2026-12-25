@@ -1,17 +1,16 @@
 // The Add a fact sheet at its seam: the real host, store, tall sheet and fact step, the chat's real fact card
 // and the in-memory database; the model call, the card's commit and the fact writers are faked at their seams
 // (flow/deps, fact-commit), as onboarding-facts.test does. Covers what the sheet decides: the onboarding input
-// with its hint and examples, nothing saved before Add and no onboarding slot written, the saved fact read-only
-// with its outline-free topics card, Add another and Done, and a close before Add saving nothing.
+// with its fill-in-the-blank starts, nothing saved before Add and no onboarding slot written, Add closing the
+// sheet onto About you, and a close before Add saving nothing.
 import React from 'react';
-import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import { openAddFactSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { resetPendingPage, usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
-import { createTopics } from '@/lib/database/services/topic-service';
+import FactStarters from '@/components/custom/sheets/FactStarters';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -59,11 +58,6 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     useOnboardingModelReach: () => 'cloud',
     useOnboardingCounts: () => ({ country: 'NL', follows: 2, facts: 4, sources: 1 }),
 }));
-jest.mock('@/lib/database/services/fact-service', () => ({
-    ...jest.requireActual('@/lib/database/services/fact-service'),
-    observeTopicsStatus: () => require('rxjs').of('done'),
-}));
-
 const tree = () => (
     <GestureHandlerRootView>
         <AppSheetHost />
@@ -74,23 +68,12 @@ const typeAndSubmit = async (text: string) => {
     await fireEvent.changeText(input(), text);
     await fireEvent(input(), 'submitEditing');
 };
-const add = async () => {
-    await screen.findByTestId('fact-choice-add-0', undefined, { timeout: 4000 });
-    await act(async () => fireEvent.press(screen.getByTestId('fact-choice-add-0')));
-    // Mera's mark holds at least 800 ms before the topics show.
-    await act(() => new Promise((r) => setTimeout(r, 900)));
-};
-/** Once the fact's topics are in, the footer shows (Mera's mark holds at least 800 ms first). */
-const footer = (id: 'sheet-fact-add-another' | 'sheet-fact-done') => screen.findByTestId(id, undefined, { timeout: 8000 });
+const starters = () => screen.getAllByTestId(/^fact-starter-\d/).map((n) => n.props.accessibilityLabel);
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
 beforeEach(async () => {
     useAppSheet.setState({ sheet: null, closing: false });
-    await createTopics([
-        { factId: 'fact-1', text: 'School holidays', weight: 1 },
-        { factId: 'fact-2', text: 'Cycling news', weight: 1 },
-    ]);
     resetPendingPage();
     mockCommit.mockClear();
     mockCommits = 0;
@@ -99,15 +82,17 @@ beforeEach(async () => {
     mockClean.mockReset().mockResolvedValue([{ statement: 'Teaches at a primary school', skillId: 'topics/profession' }]);
 });
 
-it('opens with onboarding’s "About me:" blank and the cycling example profile', async () => {
+it('opens with onboarding’s "About me:" blank and five fill-in-the-blank starts', async () => {
     await render(tree());
     await act(async () => openAddFactSheet());
     expect(await screen.findByText('About me:', { includeHiddenElements: true })).toBeTruthy();
     // No big hint in the blank; its words are still the field's spoken name.
     expect(input().props.placeholder).toBeUndefined();
     expect(input().props.accessibilityLabel).toContain('A fact about you');
-    expect(screen.getByTestId('chat-sample')).toBeTruthy();
-    // Under the examples, one element for VoiceOver, title then subtext, and nothing to tap.
+    expect(screen.queryByTestId('chat-sample')).toBeNull();
+    // No home on file, so "I live in" leads.
+    expect(starters()).toEqual(['I live in', 'I work as', 'I study', 'I commute by', 'My sports club is']);
+    // Under the starts, one element for VoiceOver, title then subtext, and nothing to tap.
     const badge = screen.getByTestId('protocol-badge');
     expect(badge.props.accessible).toBe(true);
     expect(badge.props.accessibilityLabel).toBe('Secured with Mera Protocol, Your profile stays on your phone');
@@ -116,59 +101,66 @@ it('opens with onboarding’s "About me:" blank and the cycling example profile'
     for (const node of [screen.getByText('About me:', { includeHiddenElements: true }), input(), screen.getByText('Secured with Mera Protocol', { includeHiddenElements: true })]) {
         expect(node.props.maxFontSizeMultiplier).toBe(1.4);
     }
-    // It goes when the examples go.
-    await fireEvent.changeText(input(), 'i teach');
-    expect(screen.queryByTestId('protocol-badge')).toBeNull();
     // A later visit's stored answer never shows: the sheet always asks for a new fact.
     expect(screen.queryByTestId('onboarding-fact-answered')).toBeNull();
 });
 
-it('Add saves once with no onboarding slot, then shows the fact read-only, its outline-free topics and the footer', async () => {
+it('a start fills the blank and keeps the rows; Mera is asked only once the reader writes past it', async () => {
+    await render(tree());
+    await act(async () => openAddFactSheet());
+    await screen.findByTestId('fact-starters');
+    await act(async () => fireEvent.press(screen.getByTestId('fact-starter-1')));
+    expect(input().props.value).toBe('I work as ');
+    await act(() => new Promise((r) => setTimeout(r, 900)));
+    expect(mockClean).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('onboarding-fact-writing')).toBeNull();
+    expect(screen.getByTestId('fact-starters')).toBeTruthy();
+    expect(screen.queryByTestId('protocol-badge')).toBeNull();
+    await fireEvent.changeText(input(), 'I work as a');
+    expect(screen.queryByTestId('fact-starters')).toBeNull();
+    // Cleared, they are back.
+    await fireEvent.changeText(input(), '');
+    expect(screen.getByTestId('fact-starters')).toBeTruthy();
+});
+
+it('changes one row at a time until every start had a turn, then rests on the first five', async () => {
+    jest.useFakeTimers({ advanceTimers: false, doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+        await render(
+            <FactStarters hasHome hidden={false} onPick={() => undefined} />,
+        );
+        const first = ['I work as', 'I study', 'I commute by', 'My sports club is', 'I’m travelling to'];
+        expect(starters()).toEqual(first);
+        await act(async () => jest.advanceTimersByTime(3000));
+        expect(starters()).toEqual(['I work as', 'I study', 'I work in', 'My sports club is', 'I’m travelling to']);
+        for (let i = 0; i < 12; i++) await act(async () => jest.advanceTimersByTime(3000));
+        expect(starters()).toEqual(first);
+    } finally {
+        jest.useRealTimers();
+    }
+});
+
+it('Add saves once, closes the sheet at once and lands on About you, with no onboarding slot', async () => {
     await render(tree());
     await act(async () => openAddFactSheet());
     await typeAndSubmit('i teach at a school');
     expect(mockCommit).not.toHaveBeenCalled();
-    await add();
-
-    expect(mockCommit).toHaveBeenCalledTimes(1);
-    expect(mockCommit.mock.calls[0][0][0].statement).toBe('Teaches at a primary school');
-    const card = await screen.findByTestId('chat-topics-card', undefined, { timeout: 4000 });
-    expect(StyleSheet.flatten(card.props.style).borderWidth).toBe(0);
-    expect(screen.getByTestId('sheet-fact-saved')).toBeTruthy();
-    expect(screen.queryByTestId('onboarding-fact-input')).toBeNull();
-    expect(screen.getByText('Mera will track these for you')).toBeTruthy();
-    expect(await footer('sheet-fact-add-another')).toBeTruthy();
-    expect(screen.getByTestId('sheet-fact-done')).toBeTruthy();
-    expect(mockWriteSlot).not.toHaveBeenCalled();
-});
-
-it('Add another gives a fresh blank and keeps the first fact; Done closes and clears the store', async () => {
-    await render(tree());
-    await act(async () => openAddFactSheet());
-    await typeAndSubmit('i teach at a school');
-    await add();
-    await act(async () => fireEvent.press(await footer('sheet-fact-add-another')));
-
-    expect(input().props.value).toBe('');
-    expect(screen.queryByTestId('sheet-fact-add-another')).toBeNull();
-    mockClean.mockResolvedValue([{ statement: 'Cycles to work', skillId: 'topics/interest' }]);
-    await typeAndSubmit('i cycle to work');
-    await add();
-    expect(mockCommit).toHaveBeenCalledTimes(2);
-    expect(mockDelete).not.toHaveBeenCalled();
-
-    // Done opens the Feed, and only once the sheet has gone (iOS drops what opens over a closing Modal).
-    resetPendingPage();
+    // Done opens the page only once the sheet has gone (iOS drops what opens over a closing Modal).
     const sheetAtJump: unknown[] = [];
     const unsubscribe = usePendingPageStore.subscribe((s) => {
         if (s.request) sheetAtJump.push(useAppSheet.getState().sheet);
     });
-    await act(async () => fireEvent.press(await footer('sheet-fact-done')));
+    await screen.findByTestId('fact-choice-add-0', undefined, { timeout: 4000 });
+    await act(async () => fireEvent.press(screen.getByTestId('fact-choice-add-0')));
     await waitFor(() => expect(useAppSheet.getState().sheet).toBeNull());
     unsubscribe();
-    expect(usePendingPageStore.getState().request?.page).toBe('feed');
+
+    expect(mockCommit).toHaveBeenCalledTimes(1);
+    expect(mockCommit.mock.calls[0][0][0].statement).toBe('Teaches at a primary school');
+    expect(usePendingPageStore.getState().request?.page).toBe('profile');
     expect(sheetAtJump).toEqual([null]);
     expect(screen.queryByTestId('sheet-fact')).toBeNull();
+    expect(mockWriteSlot).not.toHaveBeenCalled();
     expect(mockDelete).not.toHaveBeenCalled();
 });
 

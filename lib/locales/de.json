@@ -3399,7 +3399,18 @@
     "following": "Du folgst {{story}}",
     "somethingElse": "Etwas anderes?",
     "alreadyFollowingIn": "Du folgst schon <story>{{name}}</story>",
-    "alreadyFollowingLine": "Dort bekommst du diese Meldungen, oder du folgst einem anderen Blickwinkel."
+    "alreadyFollowingLine": "Dort bekommst du diese Meldungen, oder du folgst einem anderen Blickwinkel.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Du erzählst Mera von dir",

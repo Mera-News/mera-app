@@ -3397,7 +3397,18 @@
     "following": "Följer {{story}}",
     "somethingElse": "Något annat?",
     "alreadyFollowingIn": "Du följer redan i <story>{{name}}</story>",
-    "alreadyFollowingLine": "Du får de här nyheterna där, eller kan följa en annan vinkel."
+    "alreadyFollowingLine": "Du får de här nyheterna där, eller kan följa en annan vinkel.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Du berättar för Mera om dig själv",

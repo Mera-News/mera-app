@@ -19,6 +19,8 @@ interface CardFrameProps {
     readonly removeActionName: string;
     readonly removeTestID: string;
     readonly testID?: string;
+    /** A button inside the body, offered to screen readers as an action too. */
+    readonly extraAction?: { readonly name: string; readonly label: string; readonly onPress: () => void };
     readonly children: React.ReactNode;
 }
 
@@ -31,6 +33,7 @@ const CardFrame: React.FC<CardFrameProps> = ({
     removeActionName,
     removeTestID,
     testID,
+    extraAction,
     children,
 }) => {
     const dir = useOnboardingDirection();
@@ -72,9 +75,13 @@ const CardFrame: React.FC<CardFrameProps> = ({
             onPress={onPress}
             onLongPress={onLongPress}
             // The row is ONE accessibility element; removing reaches screen readers as its action.
-            accessibilityActions={[{ name: 'remove', label: removeActionName }]}
+            accessibilityActions={[
+                { name: 'remove', label: removeActionName },
+                ...(extraAction ? [{ name: extraAction.name, label: extraAction.label }] : []),
+            ]}
             onAccessibilityAction={(e) => {
                 if (e.nativeEvent.actionName === 'remove') onRemove();
+                else if (e.nativeEvent.actionName === extraAction?.name) extraAction.onPress();
             }}
             accessibilityRole="button"
             accessibilityLabel={label}

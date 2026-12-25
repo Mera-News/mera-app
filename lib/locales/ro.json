@@ -3467,7 +3467,18 @@
     "following": "Urmărești {{story}}",
     "somethingElse": "Altceva?",
     "alreadyFollowingIn": "Urmărești deja în <story>{{name}}</story>",
-    "alreadyFollowingLine": "Vei primi aceste știri acolo sau poți urmări un alt unghi."
+    "alreadyFollowingLine": "Vei primi aceste știri acolo sau poți urmări un alt unghi.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Îi spui Mera despre tine",

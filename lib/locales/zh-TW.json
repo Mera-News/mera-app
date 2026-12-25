@@ -3373,7 +3373,18 @@
     "following": "正在追蹤{{story}}",
     "somethingElse": "還有其他的嗎?",
     "alreadyFollowingIn": "你已在 <story>{{name}}</story> 中追蹤",
-    "alreadyFollowingLine": "你會在那裡收到這些新聞，也可以追蹤這則新聞的其他角度。"
+    "alreadyFollowingLine": "你會在那裡收到這些新聞，也可以追蹤這則新聞的其他角度。",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "你向梅拉介紹自己",

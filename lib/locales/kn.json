@@ -3397,7 +3397,18 @@
     "following": "{{story}} ಅನ್ನು ಅನುಸರಿಸಲಾಗುತ್ತಿದೆ",
     "somethingElse": "ಬೇರೆ ಏನಾದರೂ?",
     "alreadyFollowingIn": "ಈಗಾಗಲೇ <story>{{name}}</story> ನಲ್ಲಿ ಅನುಸರಿಸುತ್ತಿದ್ದೀರಿ",
-    "alreadyFollowingLine": "ಆ ಸುದ್ದಿಗಳು ಅಲ್ಲಿ ನಿಮಗೆ ಸಿಗುತ್ತವೆ, ಅಥವಾ ಬೇರೆ ದೃಷ್ಟಿಕೋನವನ್ನು ಅನುಸರಿಸಬಹುದು."
+    "alreadyFollowingLine": "ಆ ಸುದ್ದಿಗಳು ಅಲ್ಲಿ ನಿಮಗೆ ಸಿಗುತ್ತವೆ, ಅಥವಾ ಬೇರೆ ದೃಷ್ಟಿಕೋನವನ್ನು ಅನುಸರಿಸಬಹುದು.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "ನಿಮ್ಮ ಬಗ್ಗೆ ಮೇರಾ ಜೊತೆ ಹೇಳಿ",

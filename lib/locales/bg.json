@@ -3397,7 +3397,18 @@
     "following": "Следиш {{story}}",
     "somethingElse": "Нещо друго?",
     "alreadyFollowingIn": "Вече следваш в <story>{{name}}</story>",
-    "alreadyFollowingLine": "Ще получаваш тези новини там или можеш да следиш друг ъгъл."
+    "alreadyFollowingLine": "Ще получаваш тези новини там или можеш да следиш друг ъгъл.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Казвате на Мера за себе си",

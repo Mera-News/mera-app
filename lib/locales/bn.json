@@ -3397,7 +3397,18 @@
     "following": "{{story}} অনুসরণ করা হচ্ছে",
     "somethingElse": "অন্য কিছু?",
     "alreadyFollowingIn": "ইতিমধ্যে <story>{{name}}</story>-এ অনুসরণ করছেন",
-    "alreadyFollowingLine": "ওখানে এই খবরগুলো পাবেন, অথবা অন্য দিক অনুসরণ করতে পারেন।"
+    "alreadyFollowingLine": "ওখানে এই খবরগুলো পাবেন, অথবা অন্য দিক অনুসরণ করতে পারেন।",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "আপনি মেরাকে নিজের কথা বলুন",

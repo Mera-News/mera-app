@@ -3397,7 +3397,18 @@
     "following": "{{story}} کی پیروی کی جا رہی ہے",
     "somethingElse": "کچھ اور؟",
     "alreadyFollowingIn": "پہلے سے <story>{{name}}</story> میں فالو کر رہے ہیں",
-    "alreadyFollowingLine": "آپ کو وہاں یہ خبریں ملیں گی، یا خبر کا کوئی اور زاویہ فالو کر سکتے ہیں۔"
+    "alreadyFollowingLine": "آپ کو وہاں یہ خبریں ملیں گی، یا خبر کا کوئی اور زاویہ فالو کر سکتے ہیں۔",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "آپ میرا کو اپنے بارے میں بتاتے ہیں",

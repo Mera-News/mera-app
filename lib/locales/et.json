@@ -3397,7 +3397,18 @@
     "following": "Jälgid teemat {{story}}",
     "somethingElse": "Midagi muud?",
     "alreadyFollowingIn": "Juba jälgid lugu <story>{{name}}</story>",
-    "alreadyFollowingLine": "Seal saad need uudised või võid jälgida mõnda teist vaatenurka."
+    "alreadyFollowingLine": "Seal saad need uudised või võid jälgida mõnda teist vaatenurka.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Räägid Merale endast",

@@ -16,21 +16,21 @@
 // Profile, on TOPICS. A tap edits it; its replacement takes its place on Continue, the old fact goes then.
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
 // The app's Add a fact sheet hosts this page too (`host="sheet"`): no page slot, never a later visit, and
-// once the fact is saved its statement shows read-only with a check, so an edit can never take back a fact
-// the reader added in the app.
-import { MaterialIcons } from '@expo/vector-icons';
-import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+// only PICK. Fill-in-the-blank starts stand in for the examples, and the card's Add closes the sheet; the
+// new fact's card on About you shows the rest.
 import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import MeraLogo from '@/components/custom/MeraLogo';
 import React, { useMemo, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import ChatTopicsCard from '@/components/custom/floating-chat/ChatTopicsCard';
 import { FactChoiceCard, type FactChoiceResolution } from '@/components/custom/floating-chat/FactChoiceCard';
+import FactStarters, { useStarterStarts } from '@/components/custom/sheets/FactStarters';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import logger from '@/lib/logger';
+import { isHomeEntry } from '@/lib/mera-harness/core/fact-normalise';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -112,7 +112,17 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   const factTemplate = t(nth === 2 ? 'onboarding.v2.facts.sentenceMore' : 'onboarding.v2.facts.sentence');
   const text = typed.trim();
   const keepSaved = !editing;
-  const matching = stage === 'pick' && text.length >= 2;
+  // A start on its own is no fact yet: Mera is not asked, and the starts stay.
+  const starts = useStarterStarts();
+  const startOnly = inSheet && (!text || starts.includes(text));
+  const field = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const pickStarter = (value: string, cursor: number) => {
+    setTyped(value);
+    field.current?.focus();
+    // After the new value has reached the native field.
+    setTimeout(() => field.current?.setSelection?.(cursor, cursor), 0);
+  };
+  const matching = stage === 'pick' && text.length >= 2 && !startOnly;
   const shownFactId = keepSaved ? (answer?.id ?? null) : factId;
   const shownStatement = keepSaved ? answer?.statement : choice?.statement;
   const topics = useFactTopicSuggestions(shownFactId);
@@ -145,6 +155,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
       return;
     }
     Keyboard.dismiss();
+    if (inSheet) return onDone();
     replaced.current = r.outcome === 'replaced' ? r.replaced : null;
     setChoice({ statement: r.statement, skillId: skillOf(r.statement) });
     setFactId(r.factId);
@@ -172,7 +183,6 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   const confirm = async () => {
     if (keepSaved) return onDone();
     if (!factId) return;
-    if (inSheet) return onDone();
     await writeSlot(slot, factId);
     // An edited later visit: the old fact goes now that its replacement is confirmed.
     if (answer && answer.id !== factId) {
@@ -196,7 +206,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   // a reading means the same, unless their text also held a second fact.
   const own = sentenceCase(text);
   const all = matching ? (versions.data ?? []) : [];
-  // shortcut: a message Mera split into several facts offers only its first (no `part`) here; the rest take Add another.
+  // shortcut: a message Mera split into several facts offers only its first (no `part`) here; the rest are added again.
   const readings = all.filter((v) => !v.part);
   const saidAlready = readings.length === all.length && readings.some((v) => v.same);
   const options = [...new Set([...readings.map((v) => v.statement), ...(saidAlready ? [] : [own])])];
@@ -234,17 +244,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
 
   return (
     <View style={[styles.root, frame]} testID="onboarding-facts">
-      {inSheet && stage !== 'pick' && choice ? (
-        <View style={[styles.saved, { flexDirection: dir.row }]} testID="sheet-fact-saved">
-          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={28} color={colors.ink2} style={styles.check} />
-          <TranslatableDynamic
-            text={choice.statement}
-            textLanguage="en"
-            style={{ ...styles.statement, color: colors.ink, ...dir.text, flex: 1 }}
-            failedGlyph="decorative"
-          />
-        </View>
-      ) : keepSaved && answer ? (
+      {keepSaved && answer ? (
         // A tap edits it: the field comes back with the words, the old fact stays until Continue.
         <Pressable
           onPress={() => {
@@ -278,10 +278,19 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
             Keyboard.dismiss();
           }}
           testID="onboarding-fact"
+          inputRef={field}
         />
       )}
       {/* What people tell Mera, cycling, the same examples as an empty Profile (owner). */}
-      {stage === 'pick' && !text ? <ChatSample kind="profile" /> : null}
+      {inSheet ? (
+        <FactStarters
+          hidden={!startOnly}
+          hasHome={allStored.some((f) => isHomeEntry({ statement: f.statement, questionnaire_attribute: f.attribute ?? '' }))}
+          onPick={pickStarter}
+        />
+      ) : stage === 'pick' && !text ? (
+        <ChatSample kind="profile" />
+      ) : null}
       {stage === 'pick' && !text ? <ProtocolBadge /> : null}
       {writingCard ? (
         <View
@@ -337,7 +346,4 @@ const styles = StyleSheet.create({
   faint: { fontSize: 14, lineHeight: 20 },
   // The Question size of the blank it stands in for.
   statement: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
-  saved: { alignItems: 'flex-start', gap: 8 },
-  // On the statement's first line (45 high, a 28 glyph).
-  check: { marginTop: 9 },
 });

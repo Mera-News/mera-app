@@ -3467,7 +3467,18 @@
     "following": "עוקב אחרי {{story}}",
     "somethingElse": "משהו אחר?",
     "alreadyFollowingIn": "כבר עוקב ב<story>{{name}}</story>",
-    "alreadyFollowingLine": "תקבל את הכתבות שם, או שתוכל לעקוב אחרי זווית אחרת."
+    "alreadyFollowingLine": "תקבל את הכתבות שם, או שתוכל לעקוב אחרי זווית אחרת.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "אתם מספרים למירה על עצמכם",

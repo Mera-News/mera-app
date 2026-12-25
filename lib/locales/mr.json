@@ -3397,7 +3397,18 @@
     "following": "{{story}} चे अनुसरण करत आहात",
     "somethingElse": "आणखी काही?",
     "alreadyFollowingIn": "<story>{{name}}</story> मध्ये आधीपासून फॉलो करत आहात",
-    "alreadyFollowingLine": "या बातम्या तुम्हाला तिथे मिळतील, किंवा वेगळ्या बाजूने फॉलो करा."
+    "alreadyFollowingLine": "या बातम्या तुम्हाला तिथे मिळतील, किंवा वेगळ्या बाजूने फॉलो करा.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "तुम्ही मेरा ला स्वतःबद्दल सांगता",

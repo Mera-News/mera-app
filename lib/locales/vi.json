@@ -3377,7 +3377,18 @@
     "following": "Đang theo dõi {{story}}",
     "somethingElse": "Điều gì khác?",
     "alreadyFollowingIn": "Đã theo dõi trong <story>{{name}}</story>",
-    "alreadyFollowingLine": "Bạn sẽ nhận các bài này ở đó, hoặc theo dõi một góc nhìn khác."
+    "alreadyFollowingLine": "Bạn sẽ nhận các bài này ở đó, hoặc theo dõi một góc nhìn khác.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Bạn kể cho Mera về bản thân",

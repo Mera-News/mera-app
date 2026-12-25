@@ -4,9 +4,11 @@ import { useReadHeld } from '@/components/custom/cards/use-read-held';
 import { useIsFeedProcessing } from '@/components/custom/FeedSyncIndicator';
 import { confirmDeleteFact } from '@/components/custom/facts/delete-fact';
 import FactCard from '@/components/custom/facts/FactCard';
+import { factProgress } from '@/components/custom/facts/fact-progress';
 import { factStats } from '@/components/custom/facts/fact-stats';
 import { openFactPage } from '@/components/custom/facts/open-fact-page';
 import { useFactRows } from '@/components/custom/facts/use-fact-rows';
+import { useFeedRuns } from '@/components/custom/facts/use-feed-runs';
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import AddRow from '@/components/custom/for-you/AddRow';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
@@ -19,10 +21,13 @@ import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
+import { limitUnlockTime } from '@/components/custom/cards/reset-time';
 import { authClient } from '@/lib/auth-client';
+import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
+import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { notifyScrollTick } from '@/lib/visibility-tick';
@@ -69,9 +74,18 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
     const readHeld = useReadHeld();
     const online = useNetworkStore((s) => s.isConnected);
     const running = useIsFeedProcessing();
+    const syncing = useSchedulerStore((s) => s.taskCurrentStatus['feed-sync'] === 'running');
+    const lastRun = useSchedulerStore((s) => s.taskLastRun['feed-sync'] ?? null);
+    const runs = useFeedRuns();
     // Only a card added while the page is up fades in: the first list is drawn at rest.
     const [first, setFirst] = useState<ReadonlySet<string> | null>(null);
     if (!first && facts) setFirst(new Set(facts.map((f) => f.id)));
+
+    // A new card lands on top: show it, wherever the list was left.
+    const newest = facts?.[0]?.id;
+    useEffect(() => {
+        if (newest && first && !first.has(newest)) listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    }, [newest, first]);
 
     const remove = async (fact: Fact) => {
         if (!(await confirmDeleteFact(fact, t))) return;
@@ -91,6 +105,20 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                     fact={item}
                     stats={stats}
                     reading={!!stats?.waiting && running && !readHeld.held && online}
+                    progress={factProgress({
+                        topicsStatus: item.topicsStatus,
+                        topicsUpdatedAt: item.topicsUpdatedAt,
+                        stats,
+                        online,
+                        running: syncing,
+                        scoring: running && !readHeld.held,
+                        lastRun,
+                        doneStart: runs.doneStart,
+                        missed: runs.missed,
+                    })}
+                    readsAt={stats?.waiting && readHeld.held ? limitUnlockTime(readHeld.resetAt) : null}
+                    onRetry={() => void retryTopicGeneration(item.id, item.statement)}
+                    announce={active}
                     onPress={() => openFactPage(item)}
                     onRemove={() => void remove(item)}
                 />

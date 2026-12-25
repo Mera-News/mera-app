@@ -3467,7 +3467,18 @@
     "following": "Seguindo {{story}}",
     "somethingElse": "Algo máis?",
     "alreadyFollowingIn": "Xa segues en <story>{{name}}</story>",
-    "alreadyFollowingLine": "Recibirás estas noticias alí, ou podes seguir outro enfoque."
+    "alreadyFollowingLine": "Recibirás estas noticias alí, ou podes seguir outro enfoque.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Contas a Mera sobre ti",

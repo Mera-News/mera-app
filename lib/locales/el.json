@@ -3397,7 +3397,18 @@
     "following": "Ακολουθείτε το {{story}}",
     "somethingElse": "Κάτι άλλο?",
     "alreadyFollowingIn": "Ήδη ακολουθείς στο <story>{{name}}</story>",
-    "alreadyFollowingLine": "Θα παίρνεις εκεί αυτά τα νέα, ή μπορείς να ακολουθήσεις άλλη οπτική."
+    "alreadyFollowingLine": "Θα παίρνεις εκεί αυτά τα νέα, ή μπορείς να ακολουθήσεις άλλη οπτική.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Λέτε στη Μέρα για τον εαυτό σας",

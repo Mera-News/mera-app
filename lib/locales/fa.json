@@ -3397,7 +3397,18 @@
     "following": "در حال دنبال کردن {{story}}",
     "somethingElse": "چیز دیگری؟",
     "alreadyFollowingIn": "از قبل در <story>{{name}}</story> دنبال می‌شود",
-    "alreadyFollowingLine": "خبرهای این موضوع را آنجا دریافت می‌کنید، یا می‌توانید زاویه دیگری از آن را دنبال کنید."
+    "alreadyFollowingLine": "خبرهای این موضوع را آنجا دریافت می‌کنید، یا می‌توانید زاویه دیگری از آن را دنبال کنید.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "شما به میرا درباره خودتان می‌گویید",

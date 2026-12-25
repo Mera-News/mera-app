@@ -3397,7 +3397,18 @@
     "following": "Следите: {{story}}",
     "somethingElse": "Нешто друго?",
     "alreadyFollowingIn": "Веќе следите во <story>{{name}}</story>",
-    "alreadyFollowingLine": "Ќе ги добиете вестите таму, или можете да следите друг агол."
+    "alreadyFollowingLine": "Ќе ги добиете вестите таму, или можете да следите друг агол.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Му кажувате на Мера за себе",

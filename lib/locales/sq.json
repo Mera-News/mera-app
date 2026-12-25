@@ -3397,7 +3397,18 @@
     "following": "Po ndjek {{story}}",
     "somethingElse": "Diçka tjetër?",
     "alreadyFollowingIn": "Tashmë po e ndiqni te <story>{{name}}</story>",
-    "alreadyFollowingLine": "Do t'i merrni këto lajme atje, ose ndiqni një këndvështrim tjetër."
+    "alreadyFollowingLine": "Do t'i merrni këto lajme atje, ose ndiqni një këndvështrim tjetër.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Ti flet me Mera për veten",

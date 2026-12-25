@@ -3374,7 +3374,18 @@
     "following": "กำลังติดตาม {{story}}",
     "somethingElse": "อย่างอื่นไหม?",
     "alreadyFollowingIn": "ติดตามอยู่แล้วใน <story>{{name}}</story>",
-    "alreadyFollowingLine": "คุณจะได้รับข่าวเหล่านี้ในเรื่องนั้น หรือจะติดตามมุมมองอื่นของข่าวก็ได้"
+    "alreadyFollowingLine": "คุณจะได้รับข่าวเหล่านี้ในเรื่องนั้น หรือจะติดตามมุมมองอื่นของข่าวก็ได้",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "คุณบอกเมร่าเกี่ยวกับตัวคุณ",

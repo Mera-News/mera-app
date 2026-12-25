@@ -3607,7 +3607,18 @@
     "following": "Qed issegwi {{story}}",
     "somethingElse": "Xi ħaġa oħra?",
     "alreadyFollowingIn": "Diġà qed issegwi f'<story>{{name}}</story>",
-    "alreadyFollowingLine": "Ser tirċievi dawn l-aħbarijiet hemm, jew tista' ssegwi perspettiva oħra."
+    "alreadyFollowingLine": "Ser tirċievi dawn l-aħbarijiet hemm, jew tista' ssegwi perspettiva oħra.",
+    "starters": {
+      "work": "I work as {blank}",
+      "study": "I study {blank}",
+      "commute": "I commute by {blank}",
+      "club": "My sports club is {blank}",
+      "travel": "I’m travelling to {blank}",
+      "workIn": "I work in {blank}",
+      "from": "I’m from {blank}",
+      "rent": "I rent a home in {blank}",
+      "own": "I own a home in {blank}"
+    }
   },
   "meraAiLock": {
     "cap0": "Tgħid lil Mera dwarek innifsek",
