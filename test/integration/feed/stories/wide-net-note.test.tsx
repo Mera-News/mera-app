@@ -105,6 +105,23 @@ it('the header opens the note and closes it again, with nothing shown until then
   await waitFor(() => expect(body()).toBeNull());
 });
 
+it('the i sits inside the title text, after the last word, and nothing clamps it away', async () => {
+  const story = await trackStory({
+    stableClusterId: null,
+    articleId: 'a1',
+    title: 'Harbour bridge',
+    originSurface: 'feed',
+    topicText: 'harbour bridge repairs',
+    initialSnapshot: { articleId: 'a1', title: 'Headline a1', pubDateMs: Date.now() - 3_600_000, languageCode: 'en' },
+  });
+  await open(story.id);
+  const info = await screen.findByTestId('story-wide-net-info');
+  // The title is one Text that holds the i, so the i wraps with the words.
+  const title = within(info).getByText(/harbour bridge repairs/);
+  expect(within(title).getByTestId('story-wide-net-icon', { includeHiddenElements: true })).toBeTruthy();
+  expect(title.props.numberOfLines).toBeUndefined();
+});
+
 it('a failed translation is spoken in the title’s label, with no button inside the button', async () => {
   mockBlocked = { permanent: false };
   useAppLanguageStore.setState({ appLanguage: 'pt' });

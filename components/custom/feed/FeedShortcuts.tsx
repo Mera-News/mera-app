@@ -24,6 +24,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { inEnglishSentence } from '@/components/custom/onboarding/flow/country-name';
 import { I18nManager, StyleSheet, View } from 'react-native';
 import CardRow, { CARD_RADIUS } from './CardRow';
 
@@ -117,8 +118,8 @@ const FeedShortcuts: React.FC<{ readonly reading: boolean }> = ({ reading }) => 
   if (country) {
     const name = country.scope.label;
     const captions = [
-      t('feedShortcuts.country1', { country: name }),
-      t('feedShortcuts.country2', { country: name }),
+      t('feedShortcuts.country1', { country: inEnglishSentence(name) }),
+      t('feedShortcuts.country2', { country: inEnglishSentence(name) }),
     ];
     rows.push({
       page: country.id,

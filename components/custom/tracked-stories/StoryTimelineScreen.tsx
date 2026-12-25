@@ -35,7 +35,6 @@ import { notifyScrollTick } from '@/lib/visibility-tick';
 const HEADER_BUTTON = { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' } as const;
 /** The title with its i: at least a 44pt target, the i level with the title's last line. */
 const TITLE_BUTTON = { minHeight: 44, justifyContent: 'center' } as const;
-const TITLE_ROW = { flexDirection: 'row', alignItems: 'flex-end', gap: 6 } as const;
 
 interface StoryTimelineScreenProps {
     trackedStoryId: string;
@@ -218,7 +217,17 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
             textLanguage={headlineLanguage}
             as="heading"
             size="xl"
-            numberOfLines={2}
+            // With the i the title is unclamped: an ellipsis would take the i with it.
+            numberOfLines={entries.length > 0 ? undefined : 2}
+            trailing={
+                entries.length > 0 ? (
+                    // The no-break space keeps the i on the last word's line.
+                    <>
+                        {'\u00A0'}
+                        <MaterialIcons {...DECORATIVE_ICON_A11Y} testID="story-wide-net-icon" name="info-outline" size={18} color={colors.ink3} />
+                    </>
+                ) : null
+            }
             className="text-ink shrink"
             failedGlyph={entries.length > 0 ? 'spokenByHost' : 'button'}
             onDisplayChange={(d) => setShown({ text: d.displayedText, failed: d.translationFailed })}
@@ -250,10 +259,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                                 accessibilityHint={t('trackedStories.wideNetTitle')}
                                 style={TITLE_BUTTON}
                             >
-                                <View style={TITLE_ROW}>
-                                    {title}
-                                    <MaterialIcons {...DECORATIVE_ICON_A11Y} name="info-outline" size={18} color={colors.ink3} style={{ marginBottom: 4 }} />
-                                </View>
+                                {title}
                             </Pressable>
                         ) : (
                             title

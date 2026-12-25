@@ -9,6 +9,7 @@
 import { countryNameForAlpha2 } from '@/components/custom/locations/location-display';
 import { primaryStatement, sectionKindOf, type FactRow } from '@/lib/stores/fact-rows-selector';
 import type { TFunction } from 'i18next';
+import { inEnglishSentence } from '@/components/custom/onboarding/flow/country-name';
 
 /** The `t` from `useTranslation()`. Typed as i18next's own `TFunction` (the app
  *  declares its resources in lib/i18n/types.ts), so a typo in one of the keys
@@ -44,7 +45,7 @@ export function sectionTitle(t: Translate, row: FactRow): string {
     case 'headline-country': {
       const code = (row.countryCode ?? '').trim().toUpperCase();
       const country = countryNameForAlpha2(code) || code;
-      return t('forYou.headlineSectionCountry', { country });
+      return t('forYou.headlineSectionCountry', { country: inEnglishSentence(country) });
     }
     default:
       // One fact can hold two statements joined by "; "; the title shows the

@@ -7,6 +7,7 @@
 // is gone (a deleted fact or place), the row reads as its action label.
 
 import { alpha3ToAlpha2, countryNameForAlpha2 } from '@/components/custom/locations/location-display';
+import { inEnglishSentence } from '@/components/custom/onboarding/flow/country-name';
 import type { ChangeTarget } from '@/lib/database/services/persona-change-log-service';
 import { ACTION_NAMES } from '@/lib/news-harness/persona-management/action-names';
 import type en from '@/lib/locales/en.json';
@@ -101,7 +102,7 @@ export function changeSummary(t: Translate, row: ChangeRow, ctx: ChangeContext):
         case ACTION_NAMES.SET_SOURCE_SCOPE_PREF: {
             // targetId is '{scopeKind}:{alpha3}'; only 'country' exists.
             const alpha3 = id.startsWith('country:') ? id.slice('country:'.length) : '';
-            const name = str(a.label) || countryNameForAlpha2(alpha3ToAlpha2(alpha3));
+            const name = inEnglishSentence(str(a.label) || countryNameForAlpha2(alpha3ToAlpha2(alpha3)));
             if (a.twoState === true && a.after === 'boost') return named('preferredSourcesFrom', name);
             if (a.after === 'boost') return named('moreSourcesFrom', name);
             if (a.after === 'deprioritize') return named('fewerSourcesFrom', name);

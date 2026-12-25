@@ -76,6 +76,12 @@ describe('changeSummary', () => {
         );
     });
 
+    it('says "the" for a country that takes it', () => {
+        expect(changeSummary(t, row('set_source_scope_pref', { targetId: 'country:NLD', after: 'none' }), ctx())).toBe(
+            'personaAudit.summary.clearedSourcesFrom {"name":"the Netherlands"}',
+        );
+    });
+
     it('names a place from the row itself', () => {
         expect(changeSummary(t, row('add_location', { targetId: 'l1', city: null, countryCode: 'DE' }), ctx())).toBe(
             'personaAudit.summary.added {"name":"Germany"}',

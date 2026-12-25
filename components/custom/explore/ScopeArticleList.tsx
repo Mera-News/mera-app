@@ -1,4 +1,5 @@
 import { articleHref } from '@/lib/navigation/article-href';
+import { inEnglishSentence } from '@/components/custom/onboarding/flow/country-name';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import { Appear } from '@/components/ui/appear';
@@ -287,7 +288,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
                 <View style={{ marginBottom: PAGE_TITLE_GAP }}>
                     {leading}
                     {countryName && firstLoad && !loadHung ? (
-                        <GatheringBar label={t('world.gathering', { country: countryName })} />
+                        <GatheringBar label={t('world.gathering', { country: inEnglishSentence(countryName) })} />
                     ) : null}
                     {topicLine ? (
                         <Text size="sm" style={{ color: colors.ink2 }} testID="world-topic-line">
@@ -334,7 +335,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
                         : !answeredEmpty
                             ? t('explore.serverUnavailable')
                             : countryName
-                                ? t('world.emptyWindow', { country: countryName, hours })
+                                ? t('world.emptyWindow', { country: inEnglishSentence(countryName), hours })
                                 : t('world.emptyWindowWorld', { hours })}
                 </Text>
                 {answeredEmpty && onWindowChange && hours < 48 ? (

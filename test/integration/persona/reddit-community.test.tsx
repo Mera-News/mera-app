@@ -80,6 +80,8 @@ describe.each(['none', 'professional'])('on the %s tier', (serverTier) => {
         openURL.mockRejectedValue(new Error('no app'));
         await render(<Card />);
         await press('open-menu');
+        // This build has no Intercom keys: no plan is promised a live chat the list lacks.
+        expect(screen.getByText('Report a bug, Reddit, FAQ, tutorial')).toBeTruthy();
         await press('menu-support');
         expect(screen.getByText('r/meranews')).toBeTruthy();
         await press('menu-reddit');

@@ -111,6 +111,8 @@ interface TranslatableProps {
     readonly failedGlyph?: FailedGlyphMode;
     /** Clamps the failed glyph's touch frame to the gaps around this text. */
     readonly glyphReach?: GlyphReach;
+    /** Set inside the Text after the last word. Do not pass with `numberOfLines`: the ellipsis would hide it. */
+    readonly trailing?: React.ReactNode;
 }
 
 /** Loose match so `hi-IN` ≈ `hi`, `zh-Hans` ≈ `zh-CN`, etc. */
@@ -404,6 +406,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     showTranslatedGlyph = false,
     failedGlyph = 'button',
     glyphReach,
+    trailing,
 }) => {
     const { t } = useTranslation();
     const colors = useColors();
@@ -802,12 +805,14 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
             return (
                 <Heading size={size} {...props}>
                     {children}
+                    {trailing}
                 </Heading>
             );
         }
         return (
             <Text size={size} {...props}>
                 {children}
+                {trailing}
             </Text>
         );
     };

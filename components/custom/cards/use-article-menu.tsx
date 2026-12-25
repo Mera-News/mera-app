@@ -456,7 +456,8 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
         list.push({
             key: LEVEL_SUPPORT,
             label: t('articleMenu.support'),
-            subtitle: liveChat ? t('articleMenu.supportSub') : t('articleMenu.supportSubFree'),
+            // Names live chat only when the list will have its row.
+            subtitle: liveChat && liveChatEnabled() ? t('articleMenu.supportSub') : t('articleMenu.supportSubFree'),
             icon: 'help-outline',
             testID: 'menu-support',
             staysOpen: true,

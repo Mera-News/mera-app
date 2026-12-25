@@ -12,6 +12,7 @@
 // Database, fact and Sentry modules are required at call time: this hook sits
 // under every card.
 
+import { inEnglishSentence } from '@/components/custom/onboarding/flow/country-name';
 import FeedbackHubLevel, { type HubRow } from '@/components/custom/feedback-tree/FeedbackHubLevel';
 import { applyLeafActions } from '@/components/custom/feedback-tree/apply-leaf-actions';
 import { summaryToast } from '@/components/custom/feedback-tree/answer-summary';
@@ -502,7 +503,7 @@ export function useFeedbackHub(d: FeedbackHubDeps) {
                         })),
                         tellRow('feedbackTree.menu.tellPlace', heading),
                     ]}
-                    note={site && country ? t('feedbackTree.menu.placeNote', { site, country }) : undefined}
+                    note={site && country ? t('feedbackTree.menu.placeNote', { site, country: inEnglishSentence(country) }) : undefined}
                 />
             );
         }

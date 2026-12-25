@@ -48,7 +48,22 @@ describe('sectionTitle', () => {
     // `countryNameForAlpha2` is the app's existing authority (getCountryName),
     // which spells out abbreviated and "The" aliases ("Netherlands").
     expect(sectionTitle(t, row({ kind: 'headline-country', countryCode: 'nl' }))).toBe(
-      'forYou.headlineSectionCountry|{"country":"Netherlands"}',
+      'forYou.headlineSectionCountry|{"country":"the Netherlands"}',
+    );
+  });
+
+  it.each([
+    ['US', 'the United States'],
+    ['GB', 'the United Kingdom'],
+    ['PH', 'the Philippines'],
+    ['IM', 'the Isle of Man'],
+    ['MP', 'the Northern Mariana Islands'],
+    ['CG', 'the Congo'],
+    ['NF', 'Norfolk Island'],
+    ['CZ', 'Czechia'],
+  ])('reads %s inside an English sentence as "%s"', (countryCode, country) => {
+    expect(sectionTitle(t, row({ kind: 'headline-country', countryCode }))).toBe(
+      `forYou.headlineSectionCountry|${JSON.stringify({ country })}`,
     );
   });
 
