@@ -515,9 +515,9 @@ describe('purchase', () => {
 
 
         test('checkAgain from timed-out goes back to confirming, then confirms when billing finally shows the paid tier', async () => {
-            // mount + 8 first-poll reads + 20 late reads + the two forced reads a RevenueCat tier rise
-            // starts (now and at 60s, noteStoreTierRise) stay on starter; the webhook lands for the next look.
-            scriptBilling([...Array<string>(31).fill('starter'), 'individual']);
+            // Starter until the test says the webhook landed: how many reads happen before that is not this case's business.
+            let paid = false;
+            server.use(graphql.query('GetUserBilling', () => HttpResponse.json({ data: { userBilling: billing(paid ? 'individual' : 'starter') } })));
             paywallBuys('individual');
             const hook = await mountSettled();
             await viewPlans(hook);
@@ -529,6 +529,7 @@ describe('purchase', () => {
                 again = hook.result.current.checkAgain();
             });
             expect(statusOf(hook)).toBe('confirming');
+            paid = true;
             await act(async () => {
                 await advanceUntilDone(again);
             });
