@@ -174,12 +174,12 @@ describe('addWorldCountry and removeWorldCountry', () => {
         expect(await getBrowseCountries()).toEqual(['NL']);
     });
 
-    it('remove on the device-region fallback suppresses it when there is no location', async () => {
+    it('remove never hides the device region when no location is stored: the browse entry goes', async () => {
         setDeviceRegion('IN');
         await addBrowseCountry('IN');
         await removeWorldCountry('IN');
-        expect(await getSuppressedScopeIds()).toEqual(['country:IND']);
-        expect(await getBrowseCountries()).toEqual(['IN']);
+        expect(await getSuppressedScopeIds()).toEqual([]);
+        expect(await getBrowseCountries()).toEqual([]);
     });
 
     it('remove treats the device region as a browse country once a location exists elsewhere', async () => {

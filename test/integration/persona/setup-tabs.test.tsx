@@ -1,0 +1,231 @@
+// The setup tabs at their seam: the real location, browse, preference and order rows on the in-memory
+// database; the publisher catalogue faked at GraphQL.
+import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { HttpResponse, http } from 'msw';
+import React from 'react';
+import * as expoRouter from 'expo-router';
+
+import { useExplorePages } from '@/components/custom/explore/use-explore-pages';
+import { useSetupTabs } from '@/components/custom/onboarding/flow/setup-tabs';
+import { getAll as getAllLocations } from '@/lib/database/services/location-service';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
+import { addBrowseCountry, getBrowseCountries } from '@/lib/explore/browse-countries';
+import { addSuppressedScopeId, getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
+import { loadPageOrders, resetPageOrders, usePageOrderStore } from '@/lib/navigation/page-order';
+import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
+import { toastManager } from '@/lib/toast-manager';
+import { initI18nEn, mockGql, server } from '@/test/helpers';
+import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
+
+jest.mock('@/lib/onboarding-data/background', () => ({ kickOnboardingFeedSync: jest.fn(), startOnboardingBackgroundWork: jest.fn() }));
+
+const useFocusEffect = expoRouter.useFocusEffect as unknown as jest.Mock;
+const PUB = { publisherId: 'pub-zz', rawName: 'Zzmarker Gazette', countryCode: 'NLD' };
+const catalogue = () =>
+    server.use(
+        mockGql('PublicationSourcesForNewsPublisher', {
+            publicationSourcesForNewsPublisher: {
+                __typename: 'PublicationSourcesForPublisherResponse',
+                publicationSources: [{ __typename: 'PublicationSource', _id: 's1', publication_name: 'Zzmarker Gazette' }],
+            },
+        }),
+    );
+
+let logs: ReturnType<typeof quietLogger>;
+let toast: jest.SpyInstance;
+beforeAll(initI18nEn);
+beforeEach(() => {
+    useFocusEffect.mockImplementation((cb: () => void | (() => void)) => React.useEffect(cb, [cb]));
+    logs = quietLogger();
+    toast = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => {});
+    resetPublisherSourceNames();
+    catalogue();
+});
+afterEach(async () => {
+    await settleWrites();
+    logs.restore();
+    toast.mockRestore();
+    resetPageOrders();
+});
+afterAll(() => useFocusEffect.mockReset());
+
+const renders: string[][] = [];
+async function mount() {
+    renders.length = 0;
+    const hook = await renderHook(() => {
+        const tabs = useSetupTabs(null);
+        renders.push(tabs.pages.map((p) => p.id));
+        return { tabs, explore: useExplorePages(), counts: useOnboardingCounts() };
+    });
+    await waitFor(() => expect(hook.result.current.tabs.loaded).toBe(true));
+    return hook;
+}
+type Hook = Awaited<ReturnType<typeof mount>>;
+const ids = (h: Hook) => h.result.current.tabs.pages.map((p) => p.id);
+const active = (h: Hook) => h.result.current.tabs.activeId;
+const run = async <T,>(fn: () => Promise<T>): Promise<T> => {
+    let out!: T;
+    await act(async () => {
+        out = await fn();
+    });
+    return out;
+};
+const home = (h: Hook, c: string) => run(() => h.result.current.tabs.addCountry(c, { home: true }));
+const also = (h: Hook, c: string) => run(() => h.result.current.tabs.addCountry(c, { home: false }));
+const remove = (h: Hook, id: Parameters<Hook['result']['current']['tabs']['remove']>[0]) => run(() => h.result.current.tabs.remove(id));
+const expectIds = (h: Hook, want: string[]) => waitFor(() => expect(ids(h)).toEqual(want));
+const homeRows = async () => (await getAllLocations()).map((l) => l.countryCode);
+
+it('home, then also-read, then a publication: newest first, World last, the last one open, Explore agrees', async () => {
+    const h = await mount();
+    expect(ids(h)).toEqual(['world']);
+    expect(active(h)).toBe('world');
+    await home(h, 'nl');
+    await also(h, 'DE');
+    await run(() => h.result.current.tabs.addPublication(PUB));
+    const want = ['pub:pub-zz', 'country:DE', 'country:NL', 'world'];
+    await expectIds(h, want);
+    expect(active(h)).toBe('pub:pub-zz');
+    await waitFor(() => expect(h.result.current.explore.pages.map((p) => p.id)).toEqual(want));
+    expect(JSON.parse((await getSetting('nav_order_world'))!)).toEqual(want);
+});
+
+it('writes the order before the data: a new tab is never at the end', async () => {
+    await addBrowseCountry('FR');
+    const h = await mount();
+    await expectIds(h, ['country:FR', 'world']);
+    await also(h, 'DE');
+    await expectIds(h, ['country:DE', 'country:FR', 'world']);
+    for (const r of renders.filter((x) => x.includes('country:DE'))) expect(r[0]).toBe('country:DE');
+});
+
+it('a publication while offline: no tab, the old order, the toast', async () => {
+    server.use(http.post('*/graphql', () => HttpResponse.error()));
+    const h = await mount();
+    await home(h, 'NL');
+    const before = usePageOrderStore.getState().stored;
+    expect(await run(() => h.result.current.tabs.addPublication(PUB))).toBe(false);
+    await expectIds(h, ['country:NL', 'world']);
+    expect(usePageOrderStore.getState().stored).toEqual(before);
+    expect(active(h)).toBe('country:NL');
+    expect(toast).toHaveBeenCalledWith("Couldn't save that. Try again.");
+});
+
+it('× on the home takes the row and the tab, and it can be added again', async () => {
+    const h = await mount();
+    await home(h, 'NL');
+    await waitFor(() => expect(h.result.current.counts?.country).toBe('NL'));
+    await remove(h, 'country:NL');
+    await expectIds(h, ['world']);
+    await waitFor(() => expect(h.result.current.counts?.country).toBeNull());
+    expect(await homeRows()).toEqual([]);
+    expect(await getSuppressedScopeIds()).toEqual([]);
+    await home(h, 'NL');
+    await expectIds(h, ['country:NL', 'world']);
+    await waitFor(() => expect(h.result.current.counts?.country).toBe('NL'));
+});
+
+it('× on the home that is the phone’s own country removes it, and a browse row under it', async () => {
+    jest.requireMock('expo-localization').getLocales.mockReturnValueOnce([{ regionCode: 'NL', languageCode: 'en' }]);
+    await addBrowseCountry('NL');
+    const h = await mount();
+    await remove(h, 'country:NL');
+    await home(h, 'NL');
+    await expectIds(h, ['country:NL', 'world']);
+});
+
+it('× on the open middle tab opens the one that takes its place; on a closed one changes nothing', async () => {
+    const h = await mount();
+    await also(h, 'FR');
+    await also(h, 'DE');
+    await also(h, 'NL');
+    await expectIds(h, ['country:NL', 'country:DE', 'country:FR', 'world']);
+    await act(async () => h.result.current.tabs.open('country:DE'));
+    await remove(h, 'country:DE');
+    expect(active(h)).toBe('country:FR');
+    await remove(h, 'country:NL');
+    expect(active(h)).toBe('country:FR');
+    await also(h, 'BE');
+    await act(async () => h.result.current.tabs.open('country:FR'));
+    await remove(h, 'country:FR');
+    expect(active(h)).toBe('country:BE');
+    await remove(h, 'world');
+    expect(ids(h)).toContain('world');
+});
+
+it('changing home takes the old tab, unless that country is also read', async () => {
+    const h = await mount();
+    await home(h, 'NL');
+    await home(h, 'DE');
+    await expectIds(h, ['country:DE', 'world']);
+    await also(h, 'DE');
+    await home(h, 'FR');
+    await expectIds(h, ['country:FR', 'country:DE', 'world']);
+});
+
+it('a home that already has a tab moves to the front, with one tab', async () => {
+    const h = await mount();
+    await also(h, 'NL');
+    await also(h, 'DE');
+    await home(h, 'NL');
+    await expectIds(h, ['country:NL', 'country:DE', 'world']);
+    expect(active(h)).toBe('country:NL');
+});
+
+it('a home hidden before comes back', async () => {
+    await addSuppressedScopeId('country:NLD');
+    const h = await mount();
+    await home(h, 'NL');
+    await expectIds(h, ['country:NL', 'world']);
+    await waitFor(() => expect(h.result.current.explore.pages.map((p) => p.id)).toEqual(['country:NL', 'world']));
+    expect(await getSuppressedScopeIds()).toEqual([]);
+    expect(await getBrowseCountries()).toEqual([]);
+});
+
+it('two adds in one tick both land, the later one first', async () => {
+    const h = await mount();
+    await run(async () => {
+        const tabs = h.result.current.tabs;
+        await Promise.all([tabs.addCountry('DE', { home: false }), tabs.addCountry('FR', { home: false })]);
+    });
+    await expectIds(h, ['country:FR', 'country:DE', 'world']);
+    expect(await getBrowseCountries()).toEqual(['DE', 'FR']);
+});
+
+it('writes World last for rows that came from the old setup', async () => {
+    await addBrowseCountry('DE');
+    await setSetting('nav_order_world', JSON.stringify(['world', 'country:DE']));
+    await loadPageOrders();
+    await mount();
+    await waitFor(async () => expect(JSON.parse((await getSetting('nav_order_world'))!)).toEqual(['country:DE', 'world']));
+});
+
+it('a relaunch shows the same tabs with the first one open', async () => {
+    const h = await mount();
+    await home(h, 'NL');
+    await also(h, 'DE');
+    await act(async () => h.result.current.tabs.open('world'));
+    await h.unmount();
+    await settleWrites();
+    resetPageOrders();
+    await loadPageOrders();
+    const again = await mount();
+    await expectIds(again, ['country:DE', 'country:NL', 'world']);
+    expect(active(again)).toBe('country:DE');
+});
+
+it('logs and breadcrumbs never hold the country or the publication', async () => {
+    server.use(http.post('*/graphql', () => HttpResponse.error()));
+    const h = await mount();
+    await home(h, 'NL');
+    await run(() => h.result.current.tabs.addPublication(PUB));
+    await remove(h, 'country:NL');
+    // The client's publisher-sources service reports the publisher id itself; not this hook's line.
+    const said = JSON.stringify(
+        [...logs.captureException.mock.calls, ...logs.addBreadcrumb.mock.calls].filter(
+            (call) => (call[1] as { tags?: { service?: string } } | undefined)?.tags?.service !== 'publisher-sources',
+        ),
+    );
+    expect(said).not.toMatch(/Zzmarker|pub-zz|country:NL|NLD/);
+});

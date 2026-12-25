@@ -17,8 +17,7 @@
 // table is involved. Kosovo is XK / XKK here (i18n-iso-countries), not XKX.
 //
 // Origin decides what removing a page does:
-//   place  : a location's country, or the device-region fallback when there
-//            are no locations. Removing HIDES it (suppress); the place and its
+//   place  : a location's country. Removing HIDES it (suppress); the place and its
 //            geo signal stay.
 //   browse : added from Explore's setup sheet or Sources. Removing deletes it from the browse
 //            set; nothing sits underneath it.
@@ -150,7 +149,8 @@ export async function removeWorldCountry(alpha2: string): Promise<void> {
     if (!alpha3) return;
     try {
         const locations: ScopeLocationInput[] = await locationService().getAll();
-        if (placeAlpha3s(locations, getDeviceCountryAlpha2()).has(alpha3)) {
+        // No device region, as in deriveWorldPages: it would hide the phone's own country for good.
+        if (placeAlpha3s(locations, null).has(alpha3)) {
             await addSuppressedScopeId(`country:${alpha3}`);
         } else {
             await removeBrowseCountry(code);
