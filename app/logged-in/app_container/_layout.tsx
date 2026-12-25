@@ -7,6 +7,7 @@ import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ModelDownloadBanner from '@/components/custom/ModelDownloadBanner';
 import { setTabDot, useTabDot } from '@/components/custom/nav/current-surface';
 import { TAB_LABEL_KEYS, TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
+import { useOpeningTabBack } from '@/components/custom/nav/use-opening-tab-back';
 import { useStoriesDot } from '@/components/custom/tracked-stories/use-stories-dot';
 import { useStarredPublicationsSync } from '@/components/custom/cards/use-starred-publications-sync';
 import { observeUnreadCount } from '@/lib/database/services/notification-service';
@@ -33,6 +34,7 @@ export default function AppLayout() {
     const colors = useColors();
     // The one writer of the publication-star set every card reads.
     useStarredPublicationsSync();
+    useOpeningTabBack();
     // Once per launch (the call is idempotent), before any browser opens; the native module may be absent.
     useEffect(() => {
         const state = require('@/lib/browser/browser-state') as typeof import('@/lib/browser/browser-state');
@@ -74,9 +76,8 @@ export default function AppLayout() {
     useEffect(() => setTabDot('library', checksUnseen), [checksUnseen]);
     const libraryDot = dot.library || unread;
 
-    // Trigger order is the tab order, and Android Back on another tab returns to
-    // the first (backBehavior 'initialRoute'). Which tab OPENS is the route the
-    // gate replaces to (lib/navigation/startup-tab.ts), not this order.
+    // Trigger order is the tab order. Which tab OPENS is the route the gate
+    // replaces to (lib/navigation/startup-tab.ts), not this order.
     // Real Triggers with no wrapper: expo-router drops any other child type.
     const triggers: Record<TabId, ReactElement> = {
         feed: (
@@ -136,6 +137,8 @@ export default function AppLayout() {
                     visible caption. `hidden` on NativeTabsTriggerLabelProps is the
                     supported cross-platform mechanism (iOS + Android). */}
                 <NativeTabs
+                    // Android Back between tabs is useOpeningTabBack's.
+                    backBehavior="none"
                     // Outline glyphs in ink3, the picked one in ink (the boards'
                     // tab bar). The selected PILL's tint is the system's on
                     // iOS 26 (no prop reaches it; native list).
