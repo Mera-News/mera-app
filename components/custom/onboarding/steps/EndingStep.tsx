@@ -51,8 +51,9 @@ export default function EndingStep({ withAi, onStart }: { withAi: boolean; onSta
     }, [motion]);
 
     const small = height < 800;
-    const fieldHeight = small ? 344 : 432;
+    // The field moves up by what it is short of 432 (TrialField): as far as the tick and the title do.
     const lift = small ? 66 : 0;
+    const fieldHeight = 432 - lift;
     const scale = { maxFontSizeMultiplier: SHEET_MAX_SCALE };
 
     return (
@@ -60,7 +61,7 @@ export default function EndingStep({ withAi, onStart }: { withAi: boolean; onSta
         <ScrollView style={styles.fill} contentContainerStyle={{ paddingBottom: insets.bottom + 84 }} testID="onboarding-ending">
             <TrialField clock={clock} width={width} height={fieldHeight} />
             <TickPicture clock={clock} top={174 - lift} />
-            <View style={[styles.head, { minHeight: fieldHeight, paddingTop: 326 - lift }]} testID="setup-ending-head">
+            <View style={[styles.head, { minHeight: small ? 344 : 432, paddingTop: 326 - lift }]} testID="setup-ending-head">
                 <Cue clock={clock} from={TITLE_FROM}>
                     <Text {...scale} ref={title} accessibilityRole="header" style={[styles.title, { color: c.ink }]}>
                         {t('onboarding.v2.ending.title')}

@@ -11,11 +11,12 @@ import { http, HttpResponse } from 'msw';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ensurePublicationTabs } from '@/lib/explore/publication-tabs';
-import { dotNumber, nextStep, ONBOARDING_STEPS, previousStep, stepOfRow } from '@/components/custom/onboarding/flow/onboarding-step';
+import { dotCount, dotNumber, nextStep, ONBOARDING_STEPS, previousStep, stepOfRow } from '@/components/custom/onboarding/flow/onboarding-step';
 import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
 import { AccountService } from '@/lib/account-service';
 import { __resetExploreWindowSupport, __resetWorldTopicsSupport } from '@/lib/article-service';
-import { getFacts } from '@/lib/database/services/fact-service';
+import { addFact, deleteFact, getFacts } from '@/lib/database/services/fact-service';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { getAll as getAllLocations } from '@/lib/database/services/location-service';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
@@ -68,6 +69,22 @@ jest.mock('@/components/custom/onboarding/steps/NotificationsStep', () => ({
     },
 }));
 
+// It has its own test (setup-facts.test.tsx); here it only stands for its place in the order.
+jest.mock('@/components/custom/onboarding/steps/SetupFacts', () => ({
+    __esModule: true,
+    default: ({ onDone }: { onDone: () => void }) => {
+        const { useContinue: register } = jest.requireActual('@/components/custom/onboarding/flow/continue');
+        const { Text: T } = jest.requireActual('react-native');
+        register({ enabled: true, onPress: onDone });
+        return <T testID="page-facts">facts</T>;
+    },
+}));
+
+// Its cards need the route's focus context; it has its own test (setup-profile-picture.test.tsx).
+jest.mock('@/components/custom/onboarding/parts/ProfilePagePicture', () => ({ __esModule: true, default: () => null }));
+
+/** A paid reader: Mera AI is on. */
+const withAi = () => useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
 const hidden = { includeHiddenElements: true };
 /** What stands for each page on screen. */
 const MARK: Record<(typeof ONBOARDING_STEPS)[number], string> = {
@@ -78,7 +95,10 @@ const MARK: Record<(typeof ONBOARDING_STEPS)[number], string> = {
     follow: 'onboarding-stories',
     storiesPage: 'setup-tab-arrow-stories',
     trial: 'onboarding-trial',
+    facts: 'page-facts',
+    profilePage: 'setup-tab-arrow-feed',
     notifications: 'page-notifications',
+    ending: 'onboarding-ending',
 };
 type Step = keyof typeof MARK;
 const onPage = (step: Step) => screen.findByTestId(MARK[step], hidden);
@@ -158,6 +178,7 @@ beforeEach(() => {
     resetPageOrders();
     useNetworkStore.setState({ isConnected: true });
     asked = [];
+    useSubscriptionStore.getState().reset();
     push.mockClear();
     server.use(
         graphql.operation(({ operationName, variables }) => {
@@ -192,24 +213,35 @@ afterEach(async () => {
     await act(async () => {});
     await flushTranslationCacheWrites();
     await settleWrites();
+    await act(async () => {
+        for (const f of await getFacts()) await deleteFact(f.id);
+    });
     jest.restoreAllMocks();
 });
 afterAll(() => jest.mocked(expoRouter.useFocusEffect).mockReset());
 
 describe('the step rules', () => {
-    it('five dots, none on the two real pages; the Stories page only with a story', () => {
-        expect(ONBOARDING_STEPS.map(dotNumber)).toEqual([1, 2, 3, null, 4, null, null, 5]);
-        expect(nextStep('follow', 0)).toBe('notifications');
-        expect(nextStep('follow', 1)).toBe('storiesPage');
-        expect(previousStep('notifications', 0)).toBe('follow');
-        expect(previousStep('notifications', 2)).toBe('storiesPage');
-        expect(previousStep('live', 0)).toBeNull();
-        // The trial page, only where a trial is on offer.
-        expect(nextStep('storiesPage', 1, true)).toBe('trial');
-        expect(nextStep('follow', 0, true)).toBe('trial');
-        expect(previousStep('notifications', 2, true)).toBe('trial');
-        expect(previousStep('trial', 0, true)).toBe('follow');
-        expect(nextStep('notifications', 1)).toBeNull();
+    const way = (c: { follows: number; trial: boolean; ai: boolean; hasFacts: boolean }) => {
+        const on = ['live'];
+        for (let at = nextStep('live', c); at; at = nextStep(at, c)) on.push(at);
+        const back = ['ending'];
+        for (let at = previousStep('ending', c); at; at = previousStep(at, c)) back.unshift(at);
+        expect(back).toEqual(on);
+        return on;
+    };
+    const head = ['live', 'alsoRead', 'trust', 'explorePage', 'follow'];
+
+    it('the order for each reader: a trial or none, Mera AI or none', () => {
+        expect(way({ follows: 0, trial: false, ai: false, hasFacts: false })).toEqual([...head, 'notifications', 'ending']);
+        expect(way({ follows: 1, trial: true, ai: false, hasFacts: true })).toEqual([...head, 'storiesPage', 'trial', 'notifications', 'ending']);
+        expect(way({ follows: 1, trial: false, ai: true, hasFacts: true })).toEqual([...head, 'storiesPage', 'facts', 'profilePage', 'notifications', 'ending']);
+        expect(way({ follows: 0, trial: true, ai: true, hasFacts: false })).toEqual([...head, 'trial', 'facts', 'notifications', 'ending']);
+    });
+
+    it('six dots with Mera AI, five without; none on the trial, the revealed pages or the ending', () => {
+        expect(ONBOARDING_STEPS.map((s) => dotNumber(s, true))).toEqual([1, 2, 3, null, 4, null, null, 5, null, 6, null]);
+        expect(ONBOARDING_STEPS.map((s) => dotNumber(s, false))).toEqual([1, 2, 3, null, 4, null, null, null, null, 5, null]);
+        expect([dotCount(true), dotCount(false)]).toEqual([6, 5]);
     });
 
     it.each([
@@ -297,6 +329,11 @@ describe('the whole way', () => {
         expect(await getSetting('onboarding_done')).toBe('false');
         await next();
 
+        await onPage('ending');
+        expect(dots()).toBeNull();
+        expect(await getSetting('onboarding_done')).toBe('false');
+        await next();
+
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
         expect(await getSetting('onboarding_done')).toBe('true');
         expect(await getSetting('onboarding_step')).toBeNull();
@@ -330,6 +367,8 @@ describe('the whole way', () => {
         await skip();
         await onPage('notifications');
         await skip();
+        await onPage('ending');
+        await next();
         await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
         expect(await getSetting('onboarding_done')).toBe('true');
         expect(await getSetting('onboarding_step')).toBeNull();
@@ -347,6 +386,91 @@ describe('the whole way', () => {
         await screen.findByTestId('onboarding-continue');
         await skip();
         await onPage('storiesPage');
+    });
+});
+
+describe('with Mera AI', () => {
+    it('facts, About you, the reminder and the ending, six dots', async () => {
+        withAi();
+        await addFact('I keep bees');
+        await setSetting('onboarding_step', 'follow');
+        await open();
+        await onPage('follow');
+        await skip();
+        await onPage('facts');
+        expect(dots()).toBe('Step 5 of 6');
+        await next();
+        await onPage('profilePage');
+        expect(screen.getByText('Your profile lives here')).toBeTruthy();
+        expect(dots()).toBeNull();
+        await next();
+        await onPage('notifications');
+        expect(dots()).toBe('Step 6 of 6');
+        await back();
+        await onPage('profilePage');
+    });
+
+    it('with no fact, About you is passed over', async () => {
+        withAi();
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await onPage('facts');
+        await skip();
+        await onPage('notifications');
+    });
+
+    it('a plan that turns off while the facts are open goes on to the reminder', async () => {
+        withAi();
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await onPage('facts');
+        await act(async () => useSubscriptionStore.setState({ serverTier: 'none', serverPaid: false }));
+        await onPage('notifications');
+    });
+
+    it('a relaunch on the facts waits for the plan, then gives up', async () => {
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await settle();
+        expect(screen.queryByTestId('page-facts')).toBeNull();
+        expect(await screen.findByTestId('page-notifications', {}, { timeout: 7000 })).toBeTruthy();
+    });
+
+    it.each(['facts', 'profilePage'] as const)('a relaunch on %s without Mera AI goes on to the reminder', async (step) => {
+        useSubscriptionStore.setState({ serverTier: 'none' });
+        await addFact('I keep bees');
+        await setSetting('onboarding_step', step);
+        await open();
+        await onPage('notifications');
+    });
+});
+
+describe('the ending', () => {
+    it('keeps the chosen hours across a relaunch, ignores Back and finishes once', async () => {
+        const sendHours = jest.spyOn(AccountService, 'updateNotificationPreferences').mockResolvedValue(undefined as never);
+        const onComplete = jest.fn();
+        await setSetting('onboarding_facts', JSON.stringify({ homeShown: true, open: null }));
+        await setSetting('onboarding_step', 'notifications');
+        await open();
+        await onPage('notifications');
+        await next();
+        await onPage('ending');
+        await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('ending'));
+        await settleWrites();
+        await cleanup();
+        await open(onComplete);
+        await onPage('ending');
+        await back();
+        await onPage('ending');
+        expect(push).not.toHaveBeenCalled();
+        await next();
+        await act(async () => void fireEvent.press(screen.getByTestId('onboarding-continue')));
+        await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
+        await act(() => new Promise<void>((resolve) => setTimeout(resolve, 100)));
+        expect(onComplete).toHaveBeenCalledTimes(1);
+        expect(await getSetting('onboarding_facts')).toBeNull();
+        await waitFor(() => expect(sendHours).toHaveBeenCalledWith('user-1', expect.any(Array)));
+        expect(sendHours.mock.calls[0][1]).toHaveLength(2);
     });
 });
 
@@ -414,6 +538,28 @@ describe('a quick double tap', () => {
         await act(async () => void fireEvent.press(screen.getByTestId('onboarding-skip')));
         clock.mockRestore();
         await onPage('alsoRead');
+    });
+
+    it('holds within one page too: a slow redraw of the story news does not skip the question', async () => {
+        await setSetting('onboarding_step', 'follow');
+        await open();
+        await onPage('follow');
+        await type('onboarding-follow-field', 'Chess club');
+        await press('onboarding-follow-pick-own');
+        await screen.findByTestId('onboarding-news-follow');
+        await settle();
+        let now = Date.now();
+        const clock = jest.spyOn(Date, 'now').mockImplementation(() => now);
+        await act(async () => {
+            void fireEvent.press(screen.getByTestId('onboarding-continue'));
+            now += 400;
+        });
+        await screen.findByTestId('onboarding-follow-field-input');
+        now += 10;
+        await act(async () => void fireEvent.press(screen.getByTestId('onboarding-continue')));
+        clock.mockRestore();
+        expect(await getSetting('onboarding_step')).toBe('follow');
+        expect(screen.getByTestId('onboarding-follow-field-input')).toBeTruthy();
     });
 
     it('on the story news moves back to the question, not past it', async () => {
@@ -497,6 +643,10 @@ describe('Back', () => {
 describe('a relaunch', () => {
     // The trial page opens only for a reader who can have it: setup-trial.test.tsx.
     it.each(ONBOARDING_STEPS.filter((s) => s !== 'trial'))('at %s opens there, with its tabs, the newest one open', async (step) => {
+        if (step === 'facts' || step === 'profilePage') {
+            withAi();
+            await addFact('I keep bees');
+        }
         await saveOnboardingCountry('NL');
         await addBrowseCountry('DE');
         await story('Chess club');

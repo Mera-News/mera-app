@@ -13,6 +13,7 @@ import AiDisclosureCaption from '@/components/custom/AiDisclosureCaption';
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import PressableCard from '@/components/custom/cards/PressableCard';
 import AddRow from '@/components/custom/for-you/AddRow';
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import { useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
 import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
@@ -56,6 +57,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     inSetup = false,
 }) => {
     const { t } = useTranslation();
+    const dir = useOnboardingDirection();
     useEffect(() => {
         if (active) void markStoriesOpened();
     }, [active]);
@@ -108,7 +110,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                 keyExtractor={keyExtractor}
                 ListHeaderComponent={
                     <View style={{ marginBottom: 12 }}>
-                        <AddRow label={t('meraHints.stories.follow')} onPress={openFollowSheet} testID="stories-follow-story" />
+                        <AddRow label={t('meraHints.stories.follow')} onPress={openFollowSheet} testID="stories-follow-story" direction={inSetup ? dir.row : undefined} />
                     </View>
                 }
                 ListEmptyComponent={

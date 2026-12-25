@@ -8,14 +8,14 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
-import { DOT_COUNT } from '../flow/onboarding-step';
 
 /** The 44 pt touch frame of the top bar's controls (and the message screens' back). */
 export const ROUND_SIZE = 44;
 
 interface TopBarProps {
-    /** 1 to DOT_COUNT. */
+    /** 1 to `pages`. */
     page: number;
+    pages: number;
     onBack: () => void;
     onSkip?: () => void;
     /** The first page's back is the language picker (it leaves onboarding for
@@ -23,7 +23,7 @@ interface TopBarProps {
     backIcon?: 'back' | 'language';
 }
 
-export default function TopBar({ page, onBack, onSkip, backIcon = 'back' }: TopBarProps) {
+export default function TopBar({ page, pages, onBack, onSkip, backIcon = 'back' }: TopBarProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
@@ -50,11 +50,11 @@ export default function TopBar({ page, onBack, onSkip, backIcon = 'back' }: TopB
             <View
                 accessible
                 accessibilityRole="text"
-                accessibilityLabel={t('onboarding.v2.top.step', { current: page, total: DOT_COUNT })}
+                accessibilityLabel={t('onboarding.v2.top.step', { current: page, total: pages })}
                 style={[styles.dots, { flexDirection: dir.row }]}
                 testID="onboarding-step-dots"
             >
-                {Array.from({ length: DOT_COUNT }, (_, i) => (
+                {Array.from({ length: pages }, (_, i) => (
                     <View
                         key={i}
                         style={[

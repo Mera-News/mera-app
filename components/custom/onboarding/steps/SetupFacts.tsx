@@ -30,7 +30,7 @@ import { isHomeEntry } from '@/lib/mera-harness/core/fact-normalise';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { countryFactStatement } from '@/lib/onboarding-data/progress';
-import { ensureCountryFact } from '@/lib/subscription/ensure-country-fact';
+import { ensureCountryFact, inHomeQueue } from '@/lib/subscription/ensure-country-fact';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 import { notifyScrollTick } from '@/lib/visibility-tick';
@@ -76,9 +76,11 @@ async function takeBack(id: string, home: OpenFact['home'], country: string | nu
         // A country's own sentence is for the country the reader has now.
         const statement =
             country && isCountrySentence(home.statement) ? (countryFactStatement(country) ?? home.statement) : home.statement;
-        await commitFactChoices([
-            { statement, questionnaire: { attribute: home.attribute ?? undefined }, skillId: 'topics/residence', replaces: id },
-        ]);
+        await inHomeQueue(() =>
+            commitFactChoices([
+                { statement, questionnaire: { attribute: home.attribute ?? undefined }, skillId: 'topics/residence', replaces: id },
+            ]),
+        );
     } catch {
         logger.warn('[onboarding] fact not undone');
     }
@@ -413,7 +415,7 @@ function Ask({
             const before = await getFacts();
             const commit = factCommit(r, statement);
             const old = before.find((f) => f.id === commit.replaces);
-            const { savedFacts } = await commitFactChoices([commit]);
+            const { savedFacts } = await inHomeQueue(() => commitFactChoices([commit]));
             const id = savedFacts[0]?.id;
             if (!id) throw new Error('not saved');
             onSaved({

@@ -1,7 +1,7 @@
 // The setup, one page at a time: where the reader lives, what else they read, whom they trust, each answer a
 // tab in the Explore shown under the question; that preview then becomes the Explore page. Then stories, the
-// Stories page, the optional trial offer (only to a reader who can have it) and the reminder hours. The only fact it writes is the
-// home one (the country answer), for a reader with Mera AI on.
+// Stories page, the optional trial offer (only to a reader who can have it), with Mera AI the first facts and
+// the About you page, the reminder hours and the ending.
 // A floating Continue (flow/continue.ts) moves on. Mounted only by OnboardingScreen (the one chokepoint).
 //
 // Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on every
@@ -9,7 +9,9 @@
 // `markOnboardingStarted` still runs first: without the 'false' row a reader killed after one fact
 // would relaunch as done (onboarding-done.ts). The route is restart-blocked, so no hold is taken.
 //
-// Finish is local first: pending hours, the done row, the step row cleared, then every
+// The plan is read at each tap, not from the render: Try turns Mera AI on between the two.
+//
+// Finish is local first: the done row, the step rows cleared, then every
 // server call in the background, and only then the route's onComplete (Feed, feed-sync, RTL restart).
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Keyboard, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -33,7 +35,7 @@ import { loadPageOrders } from '@/lib/navigation/page-order';
 import { ensurePushTokenRegistered } from '@/lib/notification-service';
 import { releaseSplash } from '@/lib/splash-hold';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
-import { useMeraAi } from '@/lib/subscription/use-mera-ai';
+import { getMeraAi, useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
@@ -44,26 +46,31 @@ import {
     startOnboardingBackgroundWork,
     useOnboardingCounts,
     useOnboardingNews,
+    useReadFacts,
     warmOnboardingModels,
     writeOnboardingStep,
 } from './flow/deps';
 import { ContinueContext, type ContinueAction } from './flow/continue';
 import { useOnboardingDirection } from './flow/direction';
-import { dotNumber, nextStep, previousStep, type OnboardingStepId } from './flow/onboarding-step';
+import { dotCount, dotNumber, nextStep, previousStep, type OnboardingStepId, type StepContext } from './flow/onboarding-step';
 import { useHotTopics } from './flow/hot-topics';
+import { clearSetupFacts } from './flow/setup-facts-row';
 import { useSetupTabs } from './flow/setup-tabs';
 import type { StepProps } from './flow/step-props';
 import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
 import LoadingMark from './mark/LoadingMark';
 import ContinueButton from './parts/ContinueButton';
+import ProfilePagePicture from './parts/ProfilePagePicture';
 import RealPagePanel from './parts/RealPagePanel';
 import SetupExplore from './parts/SetupExplore';
 import StoriesPagePicture from './parts/StoriesPagePicture';
 import TopBar from './parts/TopBar';
 import { flushPendingNotificationHours, savePendingNotificationHours } from './pending-notification-hours';
+import EndingStep from './steps/EndingStep';
 import NotificationsStep from './steps/NotificationsStep';
 import PlaceStep from './steps/PlaceStep';
+import SetupFacts from './steps/SetupFacts';
 import StoriesStep from './steps/StoriesStep';
 import TrialStep, { type TrialStepProps } from './steps/TrialStep';
 import TrustStep from './steps/TrustStep';
@@ -126,6 +133,13 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         if (trial) void ArticleService.getRecentArticleCount().then(setArticleCount);
     }, [trial]);
 
+    // Null until first read. A page the reader cannot have (a resume, or Mera AI turned off) goes to the next
+    // one. A plan that turns on after the facts were passed over moves nobody.
+    const facts = useReadFacts();
+    const noAi = meraAi === 'off' || (meraAi === 'unknown' && planWaited);
+    const unfit = (step === 'facts' && noAi) || (step === 'profilePage' && (noAi || facts?.length === 0));
+    const context = (): StepContext => ({ follows, trial, ai: getMeraAi() === 'on', hasFacts: !!facts?.length });
+
     // Start Mera and the persona load behind whatever step opens (both idempotent), then read the row.
     useEffect(() => {
         let cancelled = false;
@@ -158,18 +172,16 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     }, [stepReady]);
 
     const lockedUntil = useRef(0);
-    /** True once per lock: every button that changes the page asks it first. */
+    /** True once per lock: every button that changes the page asks it first. The lock holds until what the
+     *  tap changed (a page, or a part of one) is drawn, and counts from there: a slow redraw cannot eat it. */
     const tapped = useCallback((): boolean => {
-        const now = Date.now();
-        if (now < lockedUntil.current) return false;
-        lockedUntil.current = now + TAP_LOCK_MS;
+        if (Date.now() < lockedUntil.current) return false;
+        lockedUntil.current = Infinity;
+        setTimeout(() => {
+            lockedUntil.current = Date.now() + TAP_LOCK_MS;
+        }, 0);
         return true;
     }, []);
-
-    // Again once the new page is drawn: a slow redraw must not eat the lock.
-    useEffect(() => {
-        if (step) lockedUntil.current = Date.now() + TAP_LOCK_MS;
-    }, [step]);
 
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();
@@ -179,10 +191,12 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
 
     /** Back closes an open overlay first, then goes one step back, the keyboard going with either; from the first page it leaves onboarding for the language screen. */
     const back = useCallback((): boolean => {
+        // The answers are in: nothing to go back to.
+        if (step === 'ending') return true;
         if (!tapped()) return true;
         Keyboard.dismiss();
         if (registry.closeTop()) return true;
-        const prev = step ? previousStep(step, follows, trial) : null;
+        const prev = step ? previousStep(step, context()) : null;
         if (prev) {
             goTo(prev);
         } else {
@@ -190,7 +204,8 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             router.push('/logged-in/preferences/language');
         }
         return true;
-    }, [registry, step, follows, trial, goTo, tapped]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- context() reads only what is listed
+    }, [registry, step, follows, trial, facts, goTo, tapped]);
 
     // Only while the setup is on top: the language screen over it has its own Back.
     useFocusEffect(
@@ -212,23 +227,35 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         [dir.rtl, back],
     );
 
-    const finish = useCallback(
-        async (hours: number[]) => {
-            try {
-                await savePendingNotificationHours(hours);
-                await markOnboardingDone();
-            } catch (error) {
-                logger.captureException(error, { tags: { component: 'OnboardingFlow', method: 'finish' } });
-            }
-            await clearOnboardingStep().catch(() => undefined);
-            void finishInBackground(userId);
-            onComplete();
-        },
-        [userId, onComplete],
-    );
+    useEffect(() => {
+        const to = unfit && step ? nextStep(step, context()) : null;
+        if (to) goTo(to);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the page stops fitting
+    }, [unfit]);
+
+    const finished = useRef(false);
+    const finish = useCallback(async () => {
+        if (finished.current) return;
+        finished.current = true;
+        try {
+            await markOnboardingDone();
+        } catch (error) {
+            logger.captureException(error, { tags: { component: 'OnboardingFlow', method: 'finish' } });
+        }
+        await clearOnboardingStep().catch(() => undefined);
+        await clearSetupFacts();
+        void finishInBackground(userId);
+        onComplete();
+    }, [userId, onComplete]);
+
+    /** The reminder is left: its hours are kept now, so they outlive a relaunch on the ending. */
+    const remind = (hours: number[]) => {
+        void savePendingNotificationHours(hours);
+        goTo('ending');
+    };
 
     const next = () => {
-        const to = step && nextStep(step, follows, trial);
+        const to = step && nextStep(step, context());
         if (to) goTo(to);
     };
 
@@ -244,7 +271,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     stepProps={{ userId, counts, news, hotTopics, onDone: next }}
                                     onBack={back}
                                     tapped={tapped}
-                                    onFinish={(hours) => void finish(hours)}
+                                    onFinish={remind}
+                                    onStart={() => void finish()}
+                                    ai={meraAi === 'on'}
                                     trial={{ offered: trial, gone: noTrial, articleCount }}
                                 />
                             </View>
@@ -266,12 +295,16 @@ interface PageProps {
     stepProps: StepProps;
     onBack: () => void;
     tapped: () => boolean;
+    /** Leaving the reminder. */
     onFinish: (hours: number[]) => void;
+    /** The ending's button. */
+    onStart: () => void;
+    ai: boolean;
     trial: Pick<TrialStepProps, 'offered' | 'gone' | 'articleCount'>;
 }
 
 /** The page on screen. Its own component, so the tabs start once Explore's stored order is known. */
-function Page({ step, stepProps, onBack, tapped, onFinish, trial }: PageProps) {
+function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, trial }: PageProps) {
     const { t } = useTranslation();
     const insets = useSafeAreaInsets();
     const keyboard = useKeyboardHeight();
@@ -283,7 +316,12 @@ function Page({ step, stepProps, onBack, tapped, onFinish, trial }: PageProps) {
     const onSettled = useCallback((id: PageId) => setSettled((prev) => (prev.includes(id) ? prev : [...prev, id])), []);
 
     const explorePage = step === 'explorePage';
-    const real = explorePage || step === 'storiesPage';
+    const profilePage = step === 'profilePage';
+    const real = explorePage || profilePage || step === 'storiesPage';
+    // These draw under the status bar, or keep their own safe area.
+    const fullHeight = step === 'storiesPage' || profilePage || step === 'trial' || step === 'ending';
+    // While the plan is read, the facts page keeps its dot.
+    const dotsAi = ai || step === 'facts';
     const bottomClearance = CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom);
 
     return (
@@ -294,17 +332,17 @@ function Page({ step, stepProps, onBack, tapped, onFinish, trial }: PageProps) {
                 // Android's RN height leaves out the nav bar, which Continue's keyboard frame includes.
                 style={[
                     styles.fill,
-                    // The Stories page keeps its own safe area; the trial page's picture runs under the status bar.
-                    { paddingTop: step === 'storiesPage' || step === 'trial' ? 0 : insets.top, paddingBottom: keyboard > 0 ? keyboard + (Platform.OS === 'android' ? insets.bottom : 0) : 0 },
+                    { paddingTop: fullHeight ? 0 : insets.top, paddingBottom: keyboard > 0 ? keyboard + (Platform.OS === 'android' ? insets.bottom : 0) : 0 },
                 ]}
                 {...(real ? BEHIND_PANEL : null)}
                 testID="onboarding-page"
             >
-                <Appear show={!real && step !== 'trial'} animateOnMount={false}>
+                <Appear show={!real && step !== 'trial' && step !== 'ending'} animateOnMount={false}>
                     <TopBar
-                        page={dotNumber(step) ?? 1}
+                        page={dotNumber(step, dotsAi) ?? 1}
+                        pages={dotCount(dotsAi)}
                         onBack={onBack}
-                        // Skip on Notifications finishes with no reminder times.
+                        // Skip on Notifications leaves no reminder times.
                         onSkip={() => tapped() && (step === 'notifications' ? onFinish([]) : onDone())}
                         backIcon={step === 'live' ? 'language' : 'back'}
                     />
@@ -336,6 +374,18 @@ function Page({ step, stepProps, onBack, tapped, onFinish, trial }: PageProps) {
                     <Appear key={step} style={styles.fill}>
                         <StoriesPagePicture />
                     </Appear>
+                ) : profilePage ? (
+                    <Appear key={step} style={styles.fill}>
+                        <ProfilePagePicture />
+                    </Appear>
+                ) : step === 'facts' ? (
+                    <Appear key={step} style={styles.fill}>
+                        {ai ? <SetupFacts {...stepProps} /> : null}
+                    </Appear>
+                ) : step === 'ending' ? (
+                    <Appear key={step} style={styles.fill}>
+                        <EndingStep withAi={ai} onStart={onStart} />
+                    </Appear>
                 ) : step === 'trial' ? (
                     <Appear key={step} style={styles.fill}>
                         <TrialStep {...trial} onBack={onBack} onDone={onDone} tapped={tapped} />
@@ -360,8 +410,8 @@ function Page({ step, stepProps, onBack, tapped, onFinish, trial }: PageProps) {
             {real ? (
                 <RealPagePanel
                     key={step}
-                    tab={explorePage ? 'world' : 'stories'}
-                    line={t(explorePage ? 'onboarding.v2.explorePage.line' : 'onboarding.v2.storiesPage.line')}
+                    tab={explorePage ? 'world' : profilePage ? 'feed' : 'stories'}
+                    line={t(explorePage ? 'onboarding.v2.explorePage.line' : profilePage ? 'onboarding.v2.profilePage.line' : 'onboarding.v2.storiesPage.line')}
                     onContinue={() => tapped() && onDone()}
                 />
             ) : null}

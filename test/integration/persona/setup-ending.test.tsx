@@ -91,12 +91,12 @@ it('every moving part reads the clock itself', async () => {
 });
 
 it.each([
-    [874, 432, 174, 326],
-    [667, 344, 108, 260],
-])('in a window %i high draws the field %i high', async (height, field, tick, title) => {
+    [874, 432, 174, 326, 432],
+    [667, 366, 108, 260, 344],
+])('in a window %i high draws the field %i high, the tick on its thinner middle', async (height, field, tick, title, head) => {
     Dimensions.set({ window: { width: 402, height, scale: 3, fontScale: 1 } });
     await show(true);
     expect(styleOf('setup-trial-field').height).toBe(field);
     expect(styleOf('setup-ending-tick').top).toBe(tick);
-    expect(styleOf('setup-ending-head')).toMatchObject({ minHeight: field, paddingTop: title });
+    expect(styleOf('setup-ending-head')).toMatchObject({ minHeight: head, paddingTop: title });
 });

@@ -9,6 +9,7 @@ import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
+import * as countryFact from '@/lib/subscription/ensure-country-fact';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { PAYWALL_ROUTE, routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
 import {
@@ -561,6 +562,34 @@ describe('a trial the server started stays visible', () => {
         await new Promise((resolve) => setTimeout(resolve, 500));
         expect(trigger).toHaveBeenCalledTimes(1);
         expect(useSubscriptionStore.getState().serverTier).toBe('none');
+    });
+
+    it('writes home through the one queue setup uses, never beside it', async () => {
+        const ensure = jest.spyOn(countryFact, 'ensureCountryFact');
+        expect(await startTrial()).toBe('started');
+        await waitFor(() => expect(ensure).toHaveBeenCalled());
+        ensure.mockRestore();
+    });
+
+    it('keeps its end date when a read from before the start is still out', async () => {
+        let release: () => void = () => undefined;
+        const held = new Promise<void>((resolve) => (release = resolve));
+        let reads = 0;
+        server.use(
+            graphql.operation(async ({ operationName }) => {
+                if (operationName !== 'GetTrialOffer' || ++reads !== 1) return undefined;
+                await held;
+                const trialOffer = { __typename: 'TrialOffer', eligible: true, days: 30, endsAt: null };
+                return HttpResponse.json({ data: { userBilling: { __typename: 'UserBilling', entitlementExpiresAt: null, trialOffer } } });
+            }),
+        );
+        const before = fetchTrialOffer();
+        await waitFor(() => expect(reads).toBe(1));
+        expect(await startTrial()).toBe('started');
+        const after = fetchTrialOffer();
+        setTimeout(release, 100);
+        await Promise.all([before, after]);
+        expect(useSubscriptionStore.getState().trialEndsAt).not.toBeNull();
     });
 
     it('not for the next account when the reader signs out during the start', async () => {

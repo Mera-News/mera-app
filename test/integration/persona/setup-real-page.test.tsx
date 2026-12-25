@@ -144,3 +144,15 @@ it('with Trending now off, a story that is in both lists shows under this year',
     await waitFor(() => expect(screen.getByTestId('stories-year-0', hidden)).toBeTruthy());
     mockYear.length = 0;
 });
+
+it('in Arabic the "Follow a story" row on the Stories picture mirrors', async () => {
+    useAppLanguageStore.setState({ appLanguage: 'ar' });
+    I18nManager.isRTL = false;
+    await render(
+        <GestureHandlerRootView>
+            <StoriesPagePicture />
+        </GestureHandlerRootView>,
+    );
+    const row = screen.getByTestId('stories-follow-story', hidden).queryAll(() => true);
+    expect(row.map((n) => StyleSheet.flatten(n.props.style)?.flexDirection)).toContain('row-reverse');
+});

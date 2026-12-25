@@ -120,3 +120,14 @@ it.each([
     info.mockRestore();
     useNetworkStore.setState({ isConnected: true });
 });
+
+it('a plan read sent before the plan changed does not write its old answer', async () => {
+    free(true);
+    let answer!: (b: unknown) => void;
+    mockBilling.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    mockBilling.mockResolvedValue({ subscriptionTier: 'individual' });
+    await render(<SettingsUsageCard />);
+    await act(async () => useSubscriptionStore.setState({ serverTier: 'individual' }));
+    await act(async () => answer({ subscriptionTier: 'none' }));
+    expect(useSubscriptionStore.getState().serverTier).toBe('individual');
+});

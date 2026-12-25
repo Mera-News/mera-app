@@ -14,7 +14,7 @@ import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { countryFactStatement } from '@/lib/onboarding-data/progress';
-import { ensureCountryFact } from '@/lib/subscription/ensure-country-fact';
+import { ensureCountryFact, inHomeQueue } from '@/lib/subscription/ensure-country-fact';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/TranslatableDynamic', () => {
@@ -117,6 +117,12 @@ describe('what a sentence saves', () => {
         const r = await readingsOf('i live in Alphaville and i row', [{ statement: 'Lives in Alphaville', skillId: 'topics/residence' }, { statement: 'Rows', part: 1 }], [HOME]);
         expect(factCommit(r, r.saveAs)).toEqual({ statement: 'I live in Alphaville and i row' });
     });
+
+    it('two homes in one sentence replace nothing', async () => {
+        const home = (statement: string, part?: number) => ({ statement, part, skillId: 'topics/residence' });
+        const r = await readingsOf('i live in Alphaville and Betatown', [home('Lives in Alphaville'), home('Lives in Betatown', 1)], [HOME]);
+        expect(factCommit(r, r.saveAs)).toEqual({ statement: 'I live in Alphaville and Betatown' });
+    });
 });
 
 describe('the home fact', () => {
@@ -143,6 +149,20 @@ describe('the home fact', () => {
         await second;
         expect(await homes()).toEqual([countryFactStatement('NL')]);
     });
+
+    it("the facts page's save takes the same turn", async () => {
+        await saveOnboardingCountry('NL');
+        const own = inHomeQueue(() => addFact('Lives in Alphaville', {}, { attribute: CANONICAL_LOCATION_KEY }));
+        await Promise.all([own, ensureCountryFact()]);
+        expect(await homes()).toEqual(['Lives in Alphaville']);
+    });
+
+    it('a write that never settles is waited for only so long', async () => {
+        await saveOnboardingCountry('NL');
+        void inHomeQueue(() => new Promise<void>(() => undefined));
+        await ensureCountryFact();
+        expect(await homes()).toEqual([countryFactStatement('NL')]);
+    }, 15_000);
 
     it('a home on file stays, and no country writes nothing', async () => {
         await ensureCountryFact();

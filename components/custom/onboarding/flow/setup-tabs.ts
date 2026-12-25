@@ -21,8 +21,8 @@ import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
 import { addWorldCountry, deriveWorldPages, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
 import { setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
-import { saveCountryFact } from '@/lib/onboarding-data/answers';
 import { isCountryRow, isCountryStepFact } from '@/lib/onboarding-data/progress';
+import { ensureCountryFact } from '@/lib/subscription/ensure-country-fact';
 import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -86,8 +86,9 @@ async function saveHome(code: string): Promise<void> {
     const previous = (await getAllLocations()).find(isCountryRow)?.countryCode.toUpperCase() ?? null;
     await saveOnboardingCountry(code);
     // A trial started on setup's trial page wrote a home fact: it moves with the answer. One the reader
-    // wrote, or made more exact, stays (saveCountryFact replaces only the country's own sentence).
-    if (getMeraAi() === 'on') await saveCountryFact(code, previous).catch((error: unknown) => report(error, 'homeFact'));
+    // wrote, or made more exact, stays (the write replaces only the country's own sentence).
+    // Not awaited: the reader goes on while the write takes its turn.
+    if (getMeraAi() === 'on') void ensureCountryFact(code, previous).catch((error: unknown) => report(error, 'homeFact'));
     // A home whose tab was taken off and is now left behind must not stay hidden for good.
     for (const old of leftHidden) {
         await addWorldCountry(old);

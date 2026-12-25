@@ -40,6 +40,13 @@ jest.mock('@/components/custom/onboarding/steps/NotificationsStep', () => ({
         return <T testID="page-notifications">hours</T>;
     },
 }));
+jest.mock('@/components/custom/onboarding/steps/SetupFacts', () => ({
+    __esModule: true,
+    default: () => {
+        const { Text: T } = jest.requireActual('react-native');
+        return <T testID="page-facts">facts</T>;
+    },
+}));
 jest.mock('@/lib/subscription/trial', () => ({ ...jest.requireActual('@/lib/subscription/trial'), startTrial: jest.fn() }));
 
 const start = jest.mocked(startTrial);
@@ -70,6 +77,7 @@ async function openAt(step: 'trial' | 'notifications') {
 }
 const onTrial = () => screen.findByTestId('onboarding-trial');
 const onReminder = () => screen.findByTestId('page-notifications');
+const onFacts = () => screen.findByTestId('page-facts');
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
@@ -115,14 +123,24 @@ it('says no number when the count does not load', async () => {
 });
 
 it.each([
-    ['has had the trial', () => server.use(offer(false))],
-    ['has a plan', () => (server.use(offer(false, true)), useSubscriptionStore.setState({ serverTier: 'individual' }))],
-    ['gets no answer about plans', () => server.use(mockGql('GetTrialOffer', { userBilling: null }))],
-])('a reader who %s goes straight on to the reminder', async (_who, arrange) => {
+    ['has had the trial', () => server.use(offer(false)), onReminder],
+    ['has a plan', () => (server.use(offer(false, true)), useSubscriptionStore.setState({ serverTier: 'individual' })), onFacts],
+    ['gets no answer about plans', () => server.use(mockGql('GetTrialOffer', { userBilling: null })), onReminder],
+])('a reader who %s goes straight on', async (_who, arrange, there) => {
     arrange();
     await openAt('trial');
-    await onReminder();
+    await there();
     expect(screen.queryByTestId('onboarding-trial')).toBeNull();
+});
+
+it('a Try that starts goes to the facts, not past them', async () => {
+    start.mockImplementation(async () => {
+        useSubscriptionStore.setState({ serverTier: 'individual' });
+        return 'started';
+    });
+    await openAt('trial');
+    await press('setup-trial-try');
+    await onFacts();
 });
 
 it('Try starts the trial once and goes on in setup', async () => {
@@ -155,44 +173,6 @@ it.each([
     await onReminder();
 });
 
-/** The page setup's end asks for, past the Feed route: null leaves the reader on the Feed's first page. */
-const landsOn = async () => {
-    usePendingPageStore.setState({ request: null });
-    await land();
-    return usePendingPageStore.getState().request?.page ?? null;
-};
-
-describe('where setup ends', () => {
-    const goOnWithout = async () => {
-        await openAt('trial');
-        await press('setup-trial-continue');
-        await onReminder();
-        // Killed on the reminder and opened again.
-        cleanup();
-        await openAt('notifications');
-        await onReminder();
-    };
-
-    it('is Explore after "Continue without Mera AI", across a relaunch, and only once', async () => {
-        await goOnWithout();
-        expect(await landsOn()).toBe('world');
-        expect(await landsOn()).toBeNull();
-    });
-
-    it('is as with a plan for a reader who got one after all', async () => {
-        await goOnWithout();
-        useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
-        expect(await landsOn()).toBe('profile');
-    });
-
-    it('is as before for a reader who never saw the trial page', async () => {
-        server.use(offer(false));
-        await openAt('trial');
-        await onReminder();
-        expect(await landsOn()).toBeNull();
-    });
-});
-
 const onStoriesPage = () => screen.findByTestId('setup-real-page');
 const tree = (id: string) => screen.getByTestId(id, { includeHiddenElements: true });
 
@@ -200,7 +180,7 @@ it('a reader with a plan never sees it, whatever the offer says', async () => {
     useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
     server.use(offer(true, true));
     await openAt('trial');
-    await onReminder();
+    await onFacts();
 });
 
 it('a start that lands after the reader went back moves nothing', async () => {
@@ -255,7 +235,7 @@ it('goes on by itself when a start that ran out of time succeeds', async () => {
     await press('setup-trial-try');
     await screen.findByTestId('setup-trial-notice');
     await act(async () => useSubscriptionStore.setState({ serverTier: 'individual' }));
-    await onReminder();
+    await onFacts();
 });
 
 it('pills and lines sit on the reading side in a layout that is already right to left', async () => {
@@ -275,6 +255,18 @@ it('keeps the small layout up to 800 pt', async () => {
     await onTrial();
     expect(tree('setup-trial-field')).toHaveStyle({ height: 366 });
     size.mockRestore();
+});
+
+it('the line after a failed Try does not switch the page to its small picture', async () => {
+    start.mockResolvedValue('failed');
+    await openAt('trial');
+    await press('setup-trial-try');
+    await screen.findByTestId('setup-trial-notice');
+    const scroll = screen.getByTestId('onboarding-trial');
+    const before = tree('setup-trial-field').props.style;
+    await fireEvent(scroll, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 500 } } });
+    await fireEvent(scroll, 'contentSizeChange', 390, 900);
+    expect(tree('setup-trial-field').props.style).toEqual(before);
 });
 
 it('with more than a screen of text the picture shrinks and both buttons stay outside the scroll', async () => {

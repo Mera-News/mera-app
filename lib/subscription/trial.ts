@@ -24,6 +24,7 @@ import logger from '@/lib/logger';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSubscriptionStore, type TrialOfferSnapshot } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
+import { ensureCountryFact } from '@/lib/subscription/ensure-country-fact';
 import { getPlanAi, hydrateMeraAi, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
 
 export type TrialStartResult = 'started' | 'used' | 'offline' | 'failed';
@@ -157,7 +158,8 @@ async function readTrialOffer(): Promise<TrialOfferSnapshot | null> {
     }>({
       query: GET_TRIAL_OFFER,
       fetchPolicy: 'no-cache',
-      context: { noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED'] },
+      // Each call sends its own request: a read from before a start must not answer the one after it.
+      context: { noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED'], queryDeduplication: false },
     });
     const billing = data?.userBilling;
     if (left() || !billing) return null;
@@ -343,9 +345,8 @@ async function finishStart(left: () => boolean): Promise<void> {
     // Its reads retry for minutes on a dead line; a late answer still lands in the store.
     await within(TRIAL_START_TIMEOUT_MS, syncEntitlement({ force: true }), undefined);
     if (left()) return;
-    const { saveCountryFact } = require('@/lib/onboarding-data/answers') as typeof import('@/lib/onboarding-data/answers');
-    await saveCountryFact().catch((error: unknown) =>
-      logger.captureException(error, { tags: { service: 'trial', method: 'saveCountryFact' } }),
+    await ensureCountryFact().catch((error: unknown) =>
+      logger.captureException(error, { tags: { service: 'trial', method: 'ensureCountryFact' } }),
     );
     // Rows stored while Free are unscored; sync now. Lazy: the scheduler opens the database.
     await require('@/lib/scheduler/AppScheduler').AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true });

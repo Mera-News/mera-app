@@ -15,7 +15,6 @@ import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
-import { markContinuedWithoutAi } from '../onboarding-landing';
 import { SHEET_MAX_SCALE } from '../parts/BlankSentence';
 import { ROUND_SIZE } from '../parts/TopBar';
 import { CUE, Cue, TrialField, TrialGroup, useTrialClock } from '../parts/TrialPicture';
@@ -71,7 +70,6 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
     const onWithout = () => {
         if (!tapped()) return;
         late.current = false;
-        void markContinuedWithoutAi();
         onDone();
     };
 
@@ -130,7 +128,8 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
                 viewport.current = e.nativeEvent.layout.height;
             }}
             onContentSizeChange={(_w, content) => {
-                if (viewport.current && content > viewport.current + 1) setTight(true);
+                // Not while a failed Try's line is up: nothing moves under the reader's eyes, nor stays small after.
+                if (!noticeText && viewport.current && content > viewport.current + 1) setTight(true);
             }}
             testID="onboarding-trial"
         >

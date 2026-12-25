@@ -34,8 +34,11 @@ const SettingsUsageCard: React.FC = () => {
     const [billing, setBilling] = useState<UserBillingInfo | null>(null);
 
     const refreshBilling = useCallback(() => {
+        const asked = useSubscriptionStore.getState().serverTier;
         fetchUserBilling()
             .then((fresh) => {
+                // The plan changed while this was out: it is old, and the tier effect below asks again.
+                if (useSubscriptionStore.getState().serverTier !== asked) return;
                 setBilling(fresh);
                 // Mirrored into the store so the tier lifts app-wide; this
                 // focus refresh also heals a purchase whose webhook outlived

@@ -1,14 +1,13 @@
-// Where onboarding lands: Mera AI on (paid, trial, or enforcement off) goes to For You's Profile page
-// with the Add a fact sheet over it, Mera AI off to the locked For You screen with no sheet.
+// Where onboarding lands: Mera AI on (paid, trial, or enforcement off) goes to For You with no sheet over
+// it, Mera AI off to Explore, on the first of the reader's tabs.
 import { router } from 'expo-router';
 
 import { land } from '@/components/custom/onboarding/onboarding-landing';
+import { usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
+import { useAppSheet } from '@/components/custom/sheets/sheet-store';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 
-const mockOpenProfile = jest.fn();
-jest.mock('@/lib/subscription/mera-ai-navigation', () => ({
-    openForYouProfileWithAddFact: () => mockOpenProfile(),
-}));
 jest.mock('@/lib/subscription/use-mera-ai', () => ({
     ...jest.requireActual('@/lib/subscription/use-mera-ai'),
     hydrateMeraAi: jest.fn(async () => undefined),
@@ -18,33 +17,39 @@ const FEED = '/logged-in/app_container/feed';
 
 beforeEach(() => {
     jest.restoreAllMocks();
-    mockOpenProfile.mockClear();
+    usePendingPageStore.setState({ request: null });
     jest.spyOn(router, 'replace').mockImplementation(() => undefined);
     useSubscriptionStore.setState({ serverTier: null, lastKnownTier: null, trialEndsAt: null, serverPaid: null, tier: null });
 });
 
-it('Mera AI on (a paid plan) lands on the Profile page with the Add a fact sheet', async () => {
-    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
+const page = () => usePendingPageStore.getState().request?.page ?? null;
+
+it.each([
+    ['a paid plan', { serverTier: 'individual', serverPaid: true }],
+    ['enforcement off (the server answers starter)', { serverTier: 'starter' }],
+])('Mera AI on (%s) lands on For You, with no sheet', async (_why, state) => {
+    useSubscriptionStore.setState(state);
     await land();
     expect(router.replace).toHaveBeenCalledWith(FEED);
-    expect(mockOpenProfile).toHaveBeenCalledTimes(1);
+    expect(page()).toBeNull();
+    expect(useAppSheet.getState().sheet).toBeNull();
 });
 
-it('Mera AI on while enforcement is off (the server answers starter) lands the same way', async () => {
-    useSubscriptionStore.setState({ serverTier: 'starter' });
-    await land();
-    expect(mockOpenProfile).toHaveBeenCalledTimes(1);
-});
-
-it('Mera AI off lands on the locked For You screen and opens no sheet', async () => {
+it('Mera AI off lands on Explore', async () => {
     useSubscriptionStore.setState({ serverTier: 'none' });
     await land();
     expect(router.replace).toHaveBeenCalledWith(FEED);
-    expect(mockOpenProfile).not.toHaveBeenCalled();
+    expect(page()).toBe('world');
 });
 
-it('an answer that never comes (unknown) opens no sheet, after a bounded wait', async () => {
+it('an answer that never comes (unknown) stays on the Feed, after a bounded wait', async () => {
     await land(20);
     expect(router.replace).toHaveBeenCalledWith(FEED);
-    expect(mockOpenProfile).not.toHaveBeenCalled();
+    expect(page()).toBeNull();
+});
+
+it('the note an earlier build left for "Continue without" is deleted', async () => {
+    await setSetting('onboarding_without_ai', 'true');
+    await land(20);
+    expect(await getSetting('onboarding_without_ai')).toBeNull();
 });
