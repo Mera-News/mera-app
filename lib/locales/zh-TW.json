@@ -347,7 +347,7 @@
         "saveFailed": "無法儲存這項事實。請再試一次。",
         "sentenceMore": "再補充一項吧。關於我：{blank}",
         "secured": "已透過{{protocol}}加密保護",
-        "securedBody": "你的個人資料會留在你的手機上",
+        "securedBody": "你的個人資料會留在你的手⁠機上",
         "didYouMean": "你是不是要說",
         "keepMine": "保留我的",
         "useThis": "使用這個"
