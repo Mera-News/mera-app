@@ -53,6 +53,8 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
     const screen = useWindowDimensions();
     const onboardingDir = useOnboardingDirection();
     const [areaHeight, setAreaHeight] = useState<number | null>(null);
+    // The statement's width once evened out: undefined as laid out, null when evening it took a third line.
+    const [even, setEven] = useState<number | null>();
     const [working, setWorking] = useState(false);
     const [failure, setFailure] = useState<DeviceSignInFailureReason | null>(null);
     const [unsupported, setUnsupported] = useState(false);
@@ -203,12 +205,15 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
                 ) : null}
             </View>
             <Fade clock={clock} from={600} ms={400} style={short ? styles.statementShort : styles.statement}>
-                {/* The two break strategies keep one word from being left alone on the second line. */}
+                {/* Two lines of like length, as drawn ("stays / on your phone"): neither platform's own line
+                    breaking does that, so the first layout is measured. The text is still invisible then. */}
                 <Text
                     accessibilityRole="header"
-                    lineBreakStrategyIOS="standard"
-                    textBreakStrategy="balanced"
-                    style={[short ? styles.lineShort : styles.line, text, { color: colors.ink }]}
+                    onTextLayout={({ nativeEvent: { lines } }) => {
+                        if (lines.length > 2) setEven(null);
+                        else if (lines.length === 2 && even === undefined) setEven(Math.ceil((lines[0].width + lines[1].width) / 2) + 24);
+                    }}
+                    style={[short ? styles.lineShort : styles.line, text, { color: colors.ink }, even ? { alignSelf: 'center', maxWidth: even } : null]}
                 >
                     {t('onboarding.v2.facts.securedBody')}
                 </Text>

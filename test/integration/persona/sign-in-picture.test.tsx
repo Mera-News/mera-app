@@ -1,6 +1,6 @@
 // The sign-in page's picture (P238): one clock, opacity and the field's wipe on the UI thread.
 import React from 'react';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 import { act, render, screen } from '@testing-library/react-native';
 
@@ -60,4 +60,18 @@ it('a phone that cannot sign in keeps the picture and says why', async () => {
     await render(<DisclaimerStage canUsePhone={false} onSignedIn={jest.fn()} />);
     expect(screen.getByTestId('sign-in-area', hidden)).toBeTruthy();
     expect(screen.getByTestId('auth-begin-unsupported', hidden)).toBeTruthy();
+});
+
+it('evens out a two-line statement, and gives up if that needs a third line', async () => {
+    await open();
+    const statement = () => screen.getByText('Your profile stays on your phone', hidden);
+    const lay = (...widths: number[]) =>
+        act(async () => void statement().props.onTextLayout({ nativeEvent: { lines: widths.map((width) => ({ width })) } }));
+    const maxWidth = () => StyleSheet.flatten(statement().props.style).maxWidth;
+    await lay(318, 100);
+    expect(maxWidth()).toBe(233);
+    await lay(218, 200);
+    expect(maxWidth()).toBe(233);
+    await lay(200, 200, 40);
+    expect(maxWidth()).toBeUndefined();
 });
