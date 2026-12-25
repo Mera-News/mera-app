@@ -1,6 +1,6 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import { cancelAnimation, Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -55,6 +55,9 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
     const [areaHeight, setAreaHeight] = useState<number | null>(null);
     // The statement's width once evened out: undefined as laid out, null when evening it took a third line.
     const [even, setEven] = useState<number | null>();
+    // The protocol line's widest line, set only when it wraps, so the mark stays beside the words.
+    const [protocolWidth, setProtocolWidth] = useState<number>();
+    const page = useRef<ScrollViewInstance>(null);
     const [working, setWorking] = useState(false);
     const [failure, setFailure] = useState<DeviceSignInFailureReason | null>(null);
     const [unsupported, setUnsupported] = useState(false);
@@ -184,14 +187,26 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
         </>
     );
 
+    // With the largest text, why sign-in cannot go on lands below the fold: scroll to it.
+    const showProblem = () => {
+        if (!more || (canUsePhone && failure === null && !unsupported)) return;
+        page.current?.scrollToEnd();
+        page.current?.flashScrollIndicators();
+    };
+    // Content that changes size answers through onContentSizeChange; a phone known from the start to be
+    // unsupported has its size already when the block fades in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    useEffect(showProblem, [more]);
+
     // A short phone (the drawing's 375x667) takes the smaller statement.
     const short = screen.height < 700;
 
     return (
         <ScrollView
             testID="auth-disclaimer"
+            ref={page}
+            onContentSizeChange={showProblem}
             alwaysBounceVertical={false}
-            showsVerticalScrollIndicator={false}
             contentContainerStyle={[styles.root, { paddingBottom: insets.bottom + 16 }]}
         >
             {/* 389: what the drawing leaves under the picture on a short phone. */}
@@ -209,6 +224,7 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
                     breaking does that, so the first layout is measured. The text is still invisible then. */}
                 <Text
                     accessibilityRole="header"
+                    lineBreakStrategyIOS="hangul-word"
                     onTextLayout={({ nativeEvent: { lines } }) => {
                         if (lines.length > 2) setEven(null);
                         else if (lines.length === 2 && even === undefined) setEven(Math.ceil((lines[0].width + lines[1].width) / 2) + 24);
@@ -218,11 +234,17 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
                     {t('onboarding.v2.facts.securedBody')}
                 </Text>
             </Fade>
-            <Fade clock={clock} from={3000} ms={400} style={[styles.protocol, { flexDirection: onboardingDir.row }]}>
-                <View {...DECORATIVE_ICON_A11Y}>
+            <Fade testID="sign-in-protocol" clock={clock} from={3000} ms={400} style={[styles.protocol, { flexDirection: onboardingDir.row }]}>
+                {/* As tall as the text's first line, so the mark sits beside it at every text size. */}
+                <View {...DECORATIVE_ICON_A11Y} style={{ height: 20 * screen.fontScale, justifyContent: 'center' }}>
                     <MeraLogo size={20} color={colors.ink2} />
                 </View>
-                <Text style={[styles.protocolText, text, { color: colors.ink2 }]}>
+                <Text
+                    onTextLayout={({ nativeEvent: { lines } }) => {
+                        if (lines.length > 1 && !protocolWidth) setProtocolWidth(Math.ceil(Math.max(...lines.map((l) => l.width))) + 1);
+                    }}
+                    style={[styles.protocolText, text, { color: colors.ink2 }, protocolWidth ? { width: protocolWidth } : null]}
+                >
                     {t('auth.firstLaunch.protected', { protocol: t('meraProtocol.title') })}
                 </Text>
             </Fade>
@@ -256,8 +278,8 @@ const styles = StyleSheet.create({
     statementShort: { marginTop: 6 },
     line: { fontSize: 28, lineHeight: 40, fontWeight: '600', textAlign: 'center' },
     lineShort: { fontSize: 24, lineHeight: 34, fontWeight: '600', textAlign: 'center' },
-    protocol: { marginTop: 12, marginBottom: 16, alignItems: 'center', justifyContent: 'center', gap: 4 },
-    protocolText: { flexShrink: 1, fontSize: 13, lineHeight: 20, fontWeight: '600' },
+    protocol: { marginTop: 12, marginBottom: 16, alignItems: 'flex-start', justifyContent: 'center', gap: 4 },
+    protocolText: { flexShrink: 1, fontSize: 13, lineHeight: 20, fontWeight: '600', textAlign: 'center' },
     bottom: { gap: 12, alignItems: 'center' },
     hidden: { opacity: 0 },
     links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },

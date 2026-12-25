@@ -1,6 +1,6 @@
 // The sign-in page's picture (P238): one clock, opacity and the field's wipe on the UI thread.
 import React from 'react';
-import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { AccessibilityInfo, ScrollView, StyleSheet } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 import { act, render, screen } from '@testing-library/react-native';
 
@@ -26,7 +26,7 @@ it('every moving style reads the clock itself', async () => {
     const spy = jest.spyOn(Reanimated, 'useAnimatedStyle');
     await open();
     expect(spy.mock.calls.length).toBeGreaterThan(5);
-    const blind = spy.mock.calls.filter(([updater]) => !Object.values((updater as { __closure?: object }).__closure ?? {}).some((v) => typeof (v as { get?: unknown } | null)?.get === 'function'));
+    const blind = spy.mock.calls.filter(([updater]) => !Object.values((updater as { __closure?: object }).__closure ?? {}).some((v) => typeof (v as { get?: unknown } | null)?.get === 'function') && !String(updater).includes('ready'));
     expect(blind).toEqual([]);
     spy.mockRestore();
 });
@@ -74,4 +74,40 @@ it('evens out a two-line statement, and gives up if that needs a third line', as
     expect(maxWidth()).toBe(233);
     await lay(200, 200, 40);
     expect(maxWidth()).toBeUndefined();
+});
+
+it('a failure below the fold is scrolled to, with the scroll indicator on', async () => {
+    const toEnd = jest.spyOn(ScrollView.prototype as unknown as { scrollToEnd: () => void }, 'scrollToEnd');
+    jest.mocked(AccessibilityInfo.isScreenReaderEnabled).mockResolvedValueOnce(true);
+    await open();
+    const page = () => screen.getByTestId('auth-disclaimer');
+    expect(page().props.showsVerticalScrollIndicator).not.toBe(false);
+    await act(async () => void page().props.onContentSizeChange(402, 2000));
+    expect(toEnd).not.toHaveBeenCalled();
+    // The bottom block is shown at once with a screen reader.
+    jest.mocked(AccessibilityInfo.isScreenReaderEnabled).mockResolvedValueOnce(true);
+    await render(<DisclaimerStage canUsePhone={false} onSignedIn={jest.fn()} />);
+    await act(async () => void screen.getByTestId('auth-disclaimer').props.onContentSizeChange(402, 2000));
+    expect(toEnd).toHaveBeenCalled();
+    toEnd.mockRestore();
+});
+
+it('a wrapped protocol line stays centred, the mark by its first line', async () => {
+    await open();
+    const line = () => screen.getByText('Protected by Mera Protocol', hidden);
+    await act(async () => void line().props.onTextLayout({ nativeEvent: { lines: [{ width: 200.4 }, { width: 150 }] } }));
+    expect(StyleSheet.flatten(line().props.style)).toMatchObject({ width: 202, textAlign: 'center' });
+    expect(StyleSheet.flatten(screen.getByTestId('sign-in-protocol', hidden).props.style).alignItems).toBe('flex-start');
+});
+
+it('with no motion the four pictures fade in together, once all have loaded', async () => {
+    jest.mocked(AccessibilityInfo.isScreenReaderEnabled).mockResolvedValueOnce(true);
+    await open();
+    const opacity = () => StyleSheet.flatten(screen.getByTestId('sign-in-picture', hidden).props.style).opacity;
+    expect(opacity()).toBe(0);
+    const images = screen.getByTestId('sign-in-picture', hidden).queryAll((n) => typeof n.props.onLoadEnd === 'function');
+    expect(images).toHaveLength(4);
+    for (const image of images) await act(async () => void image.props.onLoadEnd());
+    await act(async () => undefined);
+    expect(opacity()).toBe(1);
 });

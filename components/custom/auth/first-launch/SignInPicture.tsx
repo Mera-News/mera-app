@@ -1,10 +1,11 @@
 // The sign-in page's picture: a grain field, a phone made of points, and in it the Mera mark over a small
 // profile. Finished pictures (assets/images/sign-in, 3x), cross-faded on one clock; still after 3.4 s.
 // Decoration only, so no screen reader reads it.
-import React from 'react';
+import React, { useState } from 'react';
 import { Image, type ImageSourcePropType, StyleSheet, View } from 'react-native';
-import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
+import Animated, { ReduceMotion, type SharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
+import { APPEAR } from '@/components/ui/appear/tokens';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
 export const END_MS = 3400;
@@ -53,9 +54,9 @@ const SHAPES = [
 ] as const;
 
 /** Each style reads the clock in its own body: Reanimated does not see a shared value through a helper. */
-export function Fade({ clock, from, ms, style, children }: { clock: SharedValue<number>; from: number; ms: number; style?: React.ComponentProps<typeof Animated.View>['style']; children?: React.ReactNode }) {
+export function Fade({ clock, from, ms, style, children, testID }: { clock: SharedValue<number>; from: number; ms: number; style?: React.ComponentProps<typeof Animated.View>['style']; children?: React.ReactNode; testID?: string }) {
     const fading = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, (clock.get() - from) / ms)) }));
-    return <Animated.View style={[style, fading]}>{children}</Animated.View>;
+    return <Animated.View style={[style, fading]} testID={testID}>{children}</Animated.View>;
 }
 
 /** One stage: up over a step, down over the next; the finished shape stays. */
@@ -82,14 +83,19 @@ export default function SignInPicture({ clock, width, height, safeTop, running }
         const p = Math.min(1, Math.max(0, (clock.get() - 150) / 950));
         return { transform: [{ translateY: fieldHeight * (1 - p * p * (3 - 2 * p)) }] };
     });
+    // With no motion nothing fades on the clock, so the four finished pictures wait for each other.
+    const [loaded, setLoaded] = useState(0);
+    const oneLoaded = () => setLoaded((n) => n + 1);
+    const ready = running || loaded >= 1 + SHAPES.length;
+    const together = useAnimatedStyle(() => ({ opacity: ready ? withTiming(1, { duration: APPEAR.in, reduceMotion: ReduceMotion.Never }) : 0 }), [ready]);
     const scale = Math.min(1, Math.max(0, (height - safeTop) / FULL_ROOM));
     // The pictures are drawn for the dark page; the light one tints them.
     const tint = (color: string) => (dark ? null : { tintColor: color });
     return (
-        <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none" testID="sign-in-picture">
+        <Animated.View style={[StyleSheet.absoluteFill, together]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none" testID="sign-in-picture">
             <Animated.View style={[styles.clip, { left: (width - fieldWidth) / 2, top: height - fieldHeight, width: fieldWidth, height: fieldHeight }, slide]}>
                 <Animated.View style={hold}>
-                    <Image source={FIELD} fadeDuration={0} style={[{ width: fieldWidth, height: fieldHeight }, tint(c.ink), !dark && styles.faint]} />
+                    <Image source={FIELD} fadeDuration={0} onLoadEnd={oneLoaded} style={[{ width: fieldWidth, height: fieldHeight }, tint(c.ink), !dark && styles.faint]} />
                 </Animated.View>
             </Animated.View>
             {/* Scaling is about the centre, so the top edge is put back where it belongs. */}
@@ -102,14 +108,14 @@ export default function SignInPicture({ clock, width, height, safeTop, running }
                         return (
                             <View key={`${id}-${n}`} style={[styles.shape, box]} testID={last ? `sign-in-${id}` : `sign-in-${id}-${n + 1}`}>
                                 <Stage clock={clock} from={from + n * STEP_MS} last={last}>
-                                    <Image source={source} fadeDuration={0} style={[{ width: box.width, height: box.height }, tint(id === 'you' ? c.accentMark : c.ink)]} />
+                                    <Image source={source} fadeDuration={0} onLoadEnd={last ? oneLoaded : undefined} style={[{ width: box.width, height: box.height }, tint(id === 'you' ? c.accentMark : c.ink)]} />
                                 </Stage>
                             </View>
                         );
                     }),
                 )}
             </View>
-        </View>
+        </Animated.View>
     );
 }
 
