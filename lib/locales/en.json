@@ -314,9 +314,15 @@
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
       "stories_other": "{{formatted}} stories for you",
-      "cantReach": "Can't reach the news"
+      "cantReach": "Can't reach the news",
+      "articles_zero": "No articles for you yet",
+      "articles_one": "{{formatted}} article for you",
+      "articles_other": "{{formatted}} articles for you"
     },
-    "improvingTranslation": "Improving translation"
+    "improvingTranslation": "Improving translation",
+    "statsArticles_zero": "no articles for you yet,",
+    "statsArticles_one": "{{formatted}} article for you,",
+    "statsArticles_other": "{{formatted}} articles for you,"
   },
   "relevance": {
     "emergency": "Emergency",
