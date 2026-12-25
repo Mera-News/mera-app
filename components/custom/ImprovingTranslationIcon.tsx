@@ -6,7 +6,7 @@ import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
@@ -39,7 +39,7 @@ const ImprovingTranslationIcon: React.FC<{ working: boolean; size?: number }> = 
   const [worked, setWorked] = useState(working);
   if (working && !worked) setWorked(true);
   const [clock] = useState(() => new Animated.Value(0));
-  const box = useRef({ width: size, height: size }).current;
+  const box = { width: size, height: size };
 
   useEffect(() => {
     if (!runs) return;
