@@ -4,10 +4,11 @@
 import React, { useEffect } from 'react';
 import { Image, type ImageSourcePropType, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { Easing, type SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
+
+import { useOnboardingDirection } from '../flow/direction';
 
 const END_MS = 3750;
 /** The drawing's gather curve, cubic-bezier(.5,0,.1,1), at every tenth. */
@@ -39,17 +40,21 @@ export function Cue({ clock, from, dx = 0, dy = 0, style, children }: { clock: S
 
 const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants', pointerEvents: 'none' } as const;
 
-/** All 250,000 points in one picture, 402x432 pt; scaled up on a wider screen, never repeated. */
+/** The field as drawn (trial-time/final-parts): 440x432 pt, the lighter top, the thinner part behind the
+ *  number and the fade at the bottom already in it. Scaled up only on a wider screen. */
 const FIELD = require('@/assets/images/setup-trial/field.png') as ImageSourcePropType;
-const FIELD_WIDTH = 402;
+const FIELD_WIDTH = 440;
 const FIELD_HEIGHT = 432;
+/** On a small phone the number sits higher, so the picture goes up with it. */
+const SMALL_LIFT = -66;
 const WIPE_MS = 950;
-/** Set from the drawing's grey levels (mean and spread) in T1.png and T1light.png. */
-const GRAIN = { dark: { wash: 0.08, dots: 0.31 }, light: { wash: 0.04, dots: 0.29 } } as const;
+/** The points' colour in the drawing. */
+const POINT = { dark: '#66666C', light: '#A2A2AA' } as const;
+/** Mera AI's points: brighter than the app's crimson on the dark ground, as drawn. */
+const AI_POINT = { dark: '#F07068', light: '#D93A3A' } as const;
 
-/** The field behind the number, wiping in from the top, faded at both ends, darkened behind the number. */
-export function TrialField({ clock, width, height, numberY }: { clock: SharedValue<number>; width: number; height: number; numberY: number }) {
-    const c = useColors();
+/** The field behind the number, wiping in from the top. */
+export function TrialField({ clock, width, height }: { clock: SharedValue<number>; width: number; height: number }) {
     const mode = useThemeMode();
     // The wipe: a window slides down while its content slides up as far, so the picture stands still.
     // Both read the clock themselves: Reanimated does not see a shared value through a helper function.
@@ -61,14 +66,11 @@ export function TrialField({ clock, width, height, numberY }: { clock: SharedVal
         const p = Math.min(1, Math.max(0, (clock.get() - CUE.field) / WIPE_MS));
         return { transform: [{ translateY: height * (1 - p * p * (3 - 2 * p)) }] };
     });
-    const grain = GRAIN[mode];
     const pictureWidth = Math.max(width, FIELD_WIDTH);
     return (
         <View {...HIDDEN} style={[styles.field, { height }]} testID="setup-trial-field">
             <Animated.View style={[styles.clip, slide]}>
                 <Animated.View style={hold}>
-                    {/* The drawing's grain is soft: a faint wash under the dots, the dots themselves faint. */}
-                    <View style={[StyleSheet.absoluteFill, { backgroundColor: c.ink, opacity: grain.wash }]} />
                     <Image
                         source={FIELD}
                         fadeDuration={0}
@@ -76,32 +78,12 @@ export function TrialField({ clock, width, height, numberY }: { clock: SharedVal
                             width: pictureWidth,
                             height: (pictureWidth * FIELD_HEIGHT) / FIELD_WIDTH,
                             marginLeft: (width - pictureWidth) / 2,
-                            tintColor: c.ink,
-                            opacity: grain.dots,
+                            marginTop: height < FIELD_HEIGHT ? SMALL_LIFT : 0,
+                            tintColor: POINT[mode],
                         }}
                     />
                 </Animated.View>
             </Animated.View>
-            <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
-                <Defs>
-                    <LinearGradient id="top" x1="0" y1="0" x2="0" y2="1">
-                        <Stop offset="0" stopColor={c.base} stopOpacity={0.65} />
-                        <Stop offset="1" stopColor={c.base} stopOpacity={0} />
-                    </LinearGradient>
-                    <LinearGradient id="bottom" x1="0" y1="0" x2="0" y2="1">
-                        <Stop offset="0" stopColor={c.base} stopOpacity={0} />
-                        <Stop offset="1" stopColor={c.base} stopOpacity={1} />
-                    </LinearGradient>
-                    <RadialGradient id="halo" cx="50%" cy="50%" rx="50%" ry="50%">
-                        <Stop offset="0.3" stopColor={c.base} stopOpacity={0.8} />
-                        <Stop offset="0.62" stopColor={c.base} stopOpacity={0.5} />
-                        <Stop offset="1" stopColor={c.base} stopOpacity={0} />
-                    </RadialGradient>
-                </Defs>
-                <Rect x={0} y={0} width={width} height={60} fill="url(#top)" />
-                <Rect x={0} y={height - 46} width={width} height={46} fill="url(#bottom)" />
-                <Rect x={-0.16 * width} y={numberY - 0.37 * height} width={1.32 * width} height={0.74 * height} fill="url(#halo)" />
-            </Svg>
         </View>
     );
 }
@@ -150,13 +132,15 @@ const from = (i: number): readonly [number, number] => [((i * 0.618) % 1) * 0.9 
 /** One group of points, gathering from the field into its round. */
 export function TrialGroup({ clock, group, width }: { clock: SharedValue<number>; group: 'news' | 'ai'; width: number }) {
     const c = useColors();
+    const { mirror } = useOnboardingDirection();
+    const mode = useThemeMode();
     const news = group === 'news';
     const size = news ? { width: 126, height: 80 } : { width: 28, height: 28 };
     return (
         <View {...HIDDEN} style={size} testID={`setup-trial-${group}`}>
             {(news ? NEWS : AI).map((source, i) => (
-                <Cue key={i} clock={clock} from={news ? CUE.news : CUE.ai} dx={from(i)[0] * width} dy={-from(i)[1] - (news ? 0 : 100)} style={StyleSheet.absoluteFill}>
-                    <Image source={source} fadeDuration={0} style={[size, { tintColor: news ? c.ink : c.accentMark }]} />
+                <Cue key={i} clock={clock} from={news ? CUE.news : CUE.ai} dx={from(i)[0] * width * mirror} dy={-from(i)[1] - (news ? 0 : 100)} style={StyleSheet.absoluteFill}>
+                    <Image source={source} fadeDuration={0} style={[size, { tintColor: news ? c.ink : AI_POINT[mode] }]} />
                 </Cue>
             ))}
         </View>

@@ -6,8 +6,9 @@
 //   subscription store and the `trial_offer` settings row. A server without the field fails
 //   validation; that is expected and stays out of Sentry. On iPhone an offer enters the store only
 //   after `phoneCanHaveTrial`: a reader who would be refused never sees one, so no reason is shown.
-// - `startTrial`: POST /api/auth/trial/start, bounded to 10 s. No retry daemon, no pending row. Every wait
-//   has a limit (two tokens, the request, the plan read), so the button that waits for it always comes back.
+// - `startTrial`: POST /api/auth/trial/start. One 10 s limit from the tap (phone tokens and request), so the
+//   buttons that wait always come back. It answers as soon as the server does; the plan read finishes behind.
+//   A request still out at the limit is not dropped: a late "started" still lands. No retry daemon.
 // - `scheduleTrialNotice`: one local notification 3 days before the end, route `trial-ending`.
 
 import { useEffect, useState } from 'react';
@@ -18,6 +19,7 @@ import i18next from 'i18next';
 import client from '@/lib/apollo-client';
 import { authClient, invalidateJwtCache } from '@/lib/auth-client';
 import logger from '@/lib/logger';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSubscriptionStore, type TrialOfferSnapshot } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { hydrateMeraAi, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
@@ -25,6 +27,8 @@ import { hydrateMeraAi, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } fro
 export type TrialStartResult = 'started' | 'used' | 'offline' | 'failed';
 
 export const TRIAL_START_TIMEOUT_MS = 10_000;
+/** When the request itself is given up, well past the reader's limit. */
+const TRIAL_GIVE_UP_MS = 60_000;
 export const TRIAL_CHECK_TIMEOUT_MS = 3_000;
 /** Apple's token call has no limit of its own. */
 export const DEVICE_TOKEN_TIMEOUT_MS = 5_000;
@@ -245,19 +249,20 @@ export const trialOnOffer = (offer: TrialOfferSnapshot | null | undefined): bool
 
 let starting: Promise<TrialStartResult> | null = null;
 
-/** A tap while a start is still out (setup's page left and reopened) waits for that one. */
-export function startTrial(): Promise<TrialStartResult> {
+/** A tap while a start is still out joins it: there is never a second one. */
+export async function startTrial(): Promise<TrialStartResult> {
+  if (!useNetworkStore.getState().isConnected) return 'offline';
   starting ??= requestTrial().finally(() => {
     starting = null;
   });
-  return starting;
+  return within(TRIAL_START_TIMEOUT_MS, starting, 'offline' as const);
 }
 
 /**
  * Ask the server to start the trial. `used`: this account or this phone had one. `offline`: the
- * request never got an answer (no network, or past 10 s). `failed`: the server refused or erred.
- * On `started` it refreshes billing, drops the cached JWT, writes the home fact for the saved
- * country and schedules the reminder. Never throws.
+ * request never got an answer. `failed`: the server refused or erred.
+ * On `started` it drops the cached JWT, turns the tier on and schedules the reminder; `finishStart`
+ * does the rest behind the answer. Never throws.
  */
 async function requestTrial(): Promise<TrialStartResult> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -277,7 +282,7 @@ async function requestTrial(): Promise<TrialStartResult> {
       error?: { status?: number } | null;
     }>;
     const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new TimedOut()), TRIAL_START_TIMEOUT_MS);
+      timer = setTimeout(() => reject(new TimedOut()), TRIAL_GIVE_UP_MS);
     });
     const res = await Promise.race([request, timeout]);
     // The answer belongs to the account that asked; after a switch nothing of it is written.
@@ -294,22 +299,33 @@ async function requestTrial(): Promise<TrialStartResult> {
 
     invalidateJwtCache();
     if (data.endsAt) await applyTrialOffer({ eligible: false, days: 30, endsAt: data.endsAt }, false);
-    // The billing read supplies the tier ('individual') and the offer's own numbers.
+    // The server said started: on for the app now, the billing read below confirms it.
+    useSubscriptionStore.setState({ serverTier: 'individual' });
+    void finishStart(left);
+    return 'started';
+  } catch {
+    // A transport failure or the give-up bound; an HTTP error comes back as `error` above.
+    return 'offline';
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/** After "started": the billing read, the home fact for the saved country and a feed sync. */
+async function finishStart(left: () => boolean): Promise<void> {
+  try {
+    // The billing read supplies the tier and the offer's own numbers.
     const { syncEntitlement } = require('@/lib/subscription/entitlement-sync') as typeof import('@/lib/subscription/entitlement-sync');
     // Its reads retry for minutes on a dead line; a late answer still lands in the store.
     await within(TRIAL_START_TIMEOUT_MS, syncEntitlement({ force: true }), undefined);
-    if (left()) return 'failed';
+    if (left()) return;
     const { saveCountryFact } = require('@/lib/onboarding-data/answers') as typeof import('@/lib/onboarding-data/answers');
     await saveCountryFact().catch((error: unknown) =>
       logger.captureException(error, { tags: { service: 'trial', method: 'saveCountryFact' } }),
     );
     // Rows stored while Free are unscored; sync now. Lazy: the scheduler opens the database.
-    void require('@/lib/scheduler/AppScheduler').AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true }).catch(() => undefined);
-    return 'started';
+    await require('@/lib/scheduler/AppScheduler').AppScheduler.trigger('feed-sync', undefined, { bypassDebounce: true });
   } catch {
-    // A transport failure or the 10 s bound; an HTTP error comes back as `error` above.
-    return 'offline';
-  } finally {
-    if (timer) clearTimeout(timer);
+    // Best effort: the next launch's reads catch up.
   }
 }

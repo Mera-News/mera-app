@@ -3,9 +3,11 @@
 // Real Apollo client over MSW, in-memory DB, real stores. Faked at the edge: the notification
 // module (the setup's native fake) and the router.
 import { router } from 'expo-router';
+import { waitFor } from '@testing-library/react-native';
 import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { PAYWALL_ROUTE, routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
@@ -436,6 +438,7 @@ describe('startTrial', () => {
         const trigger = jest.spyOn(AppScheduler, 'trigger').mockResolvedValue(undefined as never);
         setScenario({ trial: 'eligible', tier: 'none' });
         expect(await startTrial()).toBe('started');
+        await waitFor(() => expect(trigger).toHaveBeenCalled());
         expect(trigger).toHaveBeenCalledWith('feed-sync', undefined, { bypassDebounce: true });
         trigger.mockRestore();
     });
@@ -443,6 +446,65 @@ describe('startTrial', () => {
     it('failed on a 404 (enforcement off)', async () => {
         setScenario({ trial: 'off' });
         expect(await startTrial()).toBe('failed');
+    });
+
+    it('two taps while one start is out share it', async () => {
+        setScenario({ trial: 'eligible', tier: 'none' });
+        const bodies: unknown[] = [];
+        server.use(
+            http.post('*/api/auth/trial/start', async () => {
+                bodies.push(1);
+                return HttpResponse.json({ result: 'used' });
+            }),
+        );
+        expect(await Promise.all([startTrial(), startTrial()])).toEqual(['used', 'used']);
+        expect(bodies).toHaveLength(1);
+    });
+
+    it('offline at once without a connection, and nothing is asked', async () => {
+        const asked = jest.fn();
+        server.use(http.post('*/api/auth/trial/start', () => (asked(), HttpResponse.json({ result: 'used' }))));
+        useNetworkStore.setState({ isConnected: false });
+        expect(await startTrial()).toBe('offline');
+        useNetworkStore.setState({ isConnected: true });
+        expect(asked).not.toHaveBeenCalled();
+    });
+
+    describe('one limit for the whole start', () => {
+        let answer: () => void;
+        const starts = jest.fn();
+        beforeEach(() => {
+            starts.mockClear();
+            jest.spyOn(AppScheduler, 'trigger').mockResolvedValue(undefined as never);
+            useFakeClock(Date.UTC(2026, 11, 24));
+            setScenario({ trial: 'eligible', tier: 'none' });
+            server.use(
+                http.post('*/api/auth/trial/start', async () => {
+                    starts();
+                    await new Promise<void>((resolve) => (answer = resolve));
+                    setScenario({ trial: 'running', tier: 'individual' });
+                    return HttpResponse.json({ result: 'started', endsAt: new Date(Date.now() + 30 * 86_400_000).toISOString() });
+                }),
+            );
+        });
+        afterEach(async () => {
+            await jest.advanceTimersByTimeAsync(200);
+            jest.mocked(AppScheduler.trigger).mockRestore();
+            mockDeviceCheckToken.mockReset().mockResolvedValue(null);
+        });
+
+        it('slow phone tokens and a slow request together end at 10 s, a second Try joins, and a late success counts', async () => {
+            mockDeviceCheckToken.mockImplementation(() => new Promise((resolve) => setTimeout(() => resolve('t'), 4_000)));
+            const from = Date.now();
+            expect(await advanceUntilDone(startTrial())).toBe('offline');
+            expect(Date.now() - from).toBeLessThan(TRIAL_START_TIMEOUT_MS + 500);
+            expect(await advanceUntilDone(startTrial())).toBe('offline');
+            expect(starts).toHaveBeenCalledTimes(1);
+            answer();
+            await jest.advanceTimersByTimeAsync(1_000);
+            expect(getMeraAi()).toBe('on');
+            expect(starts).toHaveBeenCalledTimes(1);
+        });
     });
 
     it('offline when the request never answers', async () => {

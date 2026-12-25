@@ -69,6 +69,7 @@ import TrustStep from './steps/TrustStep';
 
 /** Bound on the finish's session lookup: better-auth's transport has no timeout of its own. */
 const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
+const PLAN_WAIT_MS = 5_000;
 /** A left-edge swipe this far goes back, like the stack's own edge swipe (decision 17). */
 const EDGE_WIDTH = 24;
 const SWIPE_BACK_PX = 60;
@@ -111,8 +112,14 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const offer = useServerTrialOffer();
     const meraAi = useMeraAi();
     const trial = meraAi === 'off' && trialOnOffer(offer);
+    // After a relaunch the plan may not be read yet: give it 5 s before the trial page is given up.
+    const [planWaited, setPlanWaited] = useState(false);
+    useEffect(() => {
+        const timer = setTimeout(() => setPlanWaited(true), PLAN_WAIT_MS);
+        return () => clearTimeout(timer);
+    }, []);
     /** Settled that there is no trial here, for a reader resuming on its page. */
-    const noTrial = !trial && (offer !== undefined || meraAi === 'on');
+    const noTrial = !trial && (meraAi === 'on' || (offer !== undefined && (meraAi !== 'unknown' || planWaited)));
     const [articleCount, setArticleCount] = useState<number | null>(null);
     useEffect(() => {
         if (trial) void ArticleService.getRecentArticleCount().then(setArticleCount);
@@ -232,7 +239,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     onBack={back}
                                     tapped={tapped}
                                     onFinish={(hours) => void finish(hours)}
-                                    trial={{ offer, offered: trial, gone: noTrial, articleCount }}
+                                    trial={{ offered: trial, gone: noTrial, articleCount }}
                                 />
                             </View>
                         </GestureDetector>
@@ -254,7 +261,7 @@ interface PageProps {
     onBack: () => void;
     tapped: () => boolean;
     onFinish: (hours: number[]) => void;
-    trial: Pick<TrialStepProps, 'offer' | 'offered' | 'gone' | 'articleCount'>;
+    trial: Pick<TrialStepProps, 'offered' | 'gone' | 'articleCount'>;
 }
 
 /** The page on screen. Its own component, so the tabs start once Explore's stored order is known. */

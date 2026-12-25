@@ -17,6 +17,11 @@ import { addSuppressedScopeId, getSuppressedScopeIds } from '@/lib/explore/suppr
 import { loadPageOrders, resetPageOrders, usePageOrderStore } from '@/lib/navigation/page-order';
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
 import { toastManager } from '@/lib/toast-manager';
+import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
+import { getFacts } from '@/lib/database/services/fact-service';
+import { saveCountryFact } from '@/lib/onboarding-data/answers';
+import { countryFactStatement } from '@/lib/onboarding-data/progress';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { initI18nEn, mockGql, server } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
 
@@ -283,4 +288,42 @@ it('logs and breadcrumbs never hold the country or the publication', async () =>
         ),
     );
     expect(said).not.toMatch(/Zzmarker|pub-zz|country:NL|NLD/);
+});
+
+// A trial started on setup's trial page wrote the home fact; Back to question 1 must not leave it behind.
+describe('the home fact once Mera AI is on', () => {
+    const statements = async () => (await getFacts()).map((f) => f.statement);
+    const access = (tier: string) => useSubscriptionStore.setState({ serverTier: tier, tier: null, trialEndsAt: null, serverPaid: null });
+    const OWN = 'Lives in Utrecht, Netherlands';
+    const writeOwn = () =>
+        commitFactChoices([{ statement: OWN, questionnaire: { attribute: 'location' }, skillId: 'topics/residence' }]);
+    afterEach(() => useSubscriptionStore.getState().reset());
+
+    it('follows a changed home, and goes with a home taken off', async () => {
+        access('individual');
+        const h = await mount();
+        await home(h, 'NL');
+        await run(() => saveCountryFact());
+        await home(h, 'DE');
+        expect(await statements()).toEqual([countryFactStatement('DE')]);
+        await remove(h, 'country:DE');
+        await waitFor(async () => expect(await statements()).toEqual([]));
+    });
+
+    it('is left alone when the reader wrote it', async () => {
+        access('individual');
+        const h = await mount();
+        await home(h, 'NL');
+        await run(writeOwn);
+        await home(h, 'DE');
+        await remove(h, 'country:DE');
+        expect(await statements()).toEqual([OWN]);
+    });
+
+    it('is not written while Mera AI is off', async () => {
+        access('free');
+        const h = await mount();
+        await home(h, 'NL');
+        expect(await statements()).toEqual([]);
+    });
 });

@@ -2,14 +2,18 @@
 // count. Real: the flow, the offer read (mock backend), the stores and the step row on the in-memory
 // database. Faked: the trial start itself, the model and the reminder page.
 import React from 'react';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react-native';
+import * as ReactNative from 'react-native';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
 import { writeOnboardingStep } from '@/components/custom/onboarding/flow/deps';
 import { land } from '@/components/custom/onboarding/onboarding-landing';
 import { usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
+import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import { getSetting } from '@/lib/database/services/setting-service';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { toastManager } from '@/lib/toast-manager';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { startTrial } from '@/lib/subscription/trial';
 import { graphql, initI18nEn, mockGql, server } from '@/test/helpers';
@@ -85,10 +89,7 @@ it('a reader who can have the trial sees it, with the live count, and can go on 
     await openAt('trial');
     await onTrial();
     expect((await screen.findByTestId('setup-trial-count')).props.children).toBe('152,843');
-    expect(screen.getByText('articles published worldwide today')).toBeTruthy();
-    for (const text of ['Save even more time', 'Optional', 'You will never read all this', 'Mera News, free', 'With Mera AI', 'No card needed for the trial.']) {
-        expect(screen.getByText(text)).toBeTruthy();
-    }
+    for (const id of ['setup-trial-published', 'setup-trial-row-news', 'setup-trial-row-ai', 'setup-trial-try']) expect(screen.getByTestId(id)).toBeTruthy();
     await press('setup-trial-continue');
     await onReminder();
     expect(start).not.toHaveBeenCalled();
@@ -99,11 +100,18 @@ it('a reader who can have the trial sees it, with the live count, and can go on 
 });
 
 it('says no number when the count does not load', async () => {
-    server.use(graphql.operation(({ operationName }) => (operationName === 'GetRecentArticleCount' ? Response.error() : undefined)));
+    const toast = jest.spyOn(toastManager, 'showNetworkError').mockImplementation(() => {});
+    let answered = 0;
+    server.use(graphql.operation(({ operationName }) => (operationName === 'GetRecentArticleCount' ? (answered++, Response.error()) : undefined)));
     await openAt('trial');
     await onTrial();
-    expect(screen.getByText('Articles published worldwide today')).toBeTruthy();
+    // Past the link's own retries, so "no number" is the answer and not the wait.
+    await waitFor(() => expect(answered).toBeGreaterThan(0));
+    await act(() => new Promise<void>((resolve) => setTimeout(resolve, 3000)));
+    expect(screen.getByTestId('setup-trial-published')).toBeTruthy();
     expect(screen.queryByTestId('setup-trial-count')).toBeNull();
+    expect(toast).not.toHaveBeenCalled();
+    toast.mockRestore();
 });
 
 it.each([
@@ -183,4 +191,99 @@ describe('where setup ends', () => {
         await onReminder();
         expect(await landsOn()).toBeNull();
     });
+});
+
+const onStoriesPage = () => screen.findByTestId('setup-real-page');
+const tree = (id: string) => screen.getByTestId(id, { includeHiddenElements: true });
+
+it('a reader with a plan never sees it, whatever the offer says', async () => {
+    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
+    server.use(offer(true, true));
+    await openAt('trial');
+    await onReminder();
+});
+
+it('a start that lands after the reader went back moves nothing', async () => {
+    let done!: (r: 'started') => void;
+    start.mockReturnValue(new Promise((resolve) => (done = resolve)));
+    await writeOnboardingStep('trial');
+    await followOnboardingStory({ label: 'Chess', searchText: 'Chess' });
+    await openAt('trial');
+    await press('setup-trial-try');
+    await press('onboarding-back');
+    await onStoriesPage();
+    await act(async () => done('started'));
+    expect(screen.getByTestId('setup-real-page')).toBeTruthy();
+    expect(screen.queryByTestId('page-notifications')).toBeNull();
+});
+
+it('a count that answers after the reader moved on is there on the way back', async () => {
+    let answer!: () => void;
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    server.use(graphql.operation(async ({ operationName }) => (operationName === 'GetRecentArticleCount' ? (await held, undefined) : undefined)));
+    await openAt('trial');
+    await press('setup-trial-continue');
+    await onReminder();
+    await act(async () => answer());
+    await press('onboarding-back');
+    expect(await screen.findByTestId('setup-trial-count')).toBeTruthy();
+});
+
+/** The offer says eligible but no plan has answered yet. */
+const planUnknown = () => useSubscriptionStore.setState({ serverTier: null, lastKnownTier: null, tier: null });
+
+it('after a relaunch it waits for the plan instead of skipping the page', async () => {
+    planUnknown();
+    await openAt('trial');
+    await onTrial();
+    await settle();
+    expect(screen.queryByTestId('page-notifications')).toBeNull();
+    await act(async () => useSubscriptionStore.setState({ serverTier: 'free' }));
+    expect(await screen.findByTestId('setup-trial-try')).toBeTruthy();
+});
+
+it('goes on to the reminder when the plan is still unknown after 5 seconds', async () => {
+    planUnknown();
+    await openAt('trial');
+    await onTrial();
+    expect(await screen.findByTestId('page-notifications', {}, { timeout: 7000 })).toBeTruthy();
+});
+
+it('goes on by itself when a start that ran out of time succeeds', async () => {
+    start.mockResolvedValue('offline');
+    await openAt('trial');
+    await press('setup-trial-try');
+    await screen.findByTestId('setup-trial-notice');
+    await act(async () => useSubscriptionStore.setState({ serverTier: 'individual' }));
+    await onReminder();
+});
+
+it('pills and lines sit on the reading side in a layout that is already right to left', async () => {
+    const was = ReactNative.I18nManager.isRTL;
+    ReactNative.I18nManager.isRTL = true;
+    useAppLanguageStore.setState({ appLanguage: 'ar' });
+    await openAt('trial');
+    await onTrial();
+    expect(tree('setup-trial-pill-news')).toHaveStyle({ alignSelf: 'flex-start' });
+    ReactNative.I18nManager.isRTL = was;
+    useAppLanguageStore.setState({ appLanguage: 'en' });
+});
+
+it('keeps the small layout up to 800 pt', async () => {
+    const size = jest.spyOn(require('react-native/Libraries/Utilities/useWindowDimensions'), 'default' as never).mockReturnValue({ width: 360, height: 740, scale: 3, fontScale: 1 } as never);
+    await openAt('trial');
+    await onTrial();
+    expect(tree('setup-trial-field')).toHaveStyle({ height: 344 });
+    size.mockRestore();
+});
+
+it('a screen reader gets each figure and its line as one stop, and no picture', async () => {
+    await openAt('trial');
+    await onTrial();
+    await screen.findByTestId('setup-trial-count');
+    for (const id of ['setup-trial-figure', 'setup-trial-row-news', 'setup-trial-row-ai']) expect(tree(id).props.accessible).toBe(true);
+    for (const id of ['setup-trial-field', 'setup-trial-news', 'setup-trial-ai']) {
+        expect(tree(id).props.accessibilityElementsHidden).toBe(true);
+        expect(tree(id).props.importantForAccessibility).toBe('no-hide-descendants');
+    }
 });

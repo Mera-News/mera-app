@@ -193,8 +193,8 @@ function resendThrottled(
     });
 }
 
-// Searches that say so themselves when they fail: no general message and no feed banner.
-const answeredByCaller = (operation: string | undefined) => operation === 'PlaceSearch';
+// Reads that say so themselves when they fail, or only drop a figure: no general message and no feed banner.
+const answeredByCaller = (operation: string | undefined) => operation === 'PlaceSearch' || operation === 'GetRecentArticleCount';
 
 // Create error link to handle GraphQL errors (Apollo Client v4 syntax)
 const errorLink = new ErrorLink(({ error, operation, forward }) => {

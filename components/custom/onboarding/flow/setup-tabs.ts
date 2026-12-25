@@ -9,6 +9,7 @@ import {
     unfollowPublication,
     type FollowablePublication,
 } from '@/components/custom/publication-preferences/follow-publication';
+import { deleteFact, getFacts } from '@/lib/database/services/fact-service';
 import { deleteUserLocation } from '@/lib/database/services/location-persona-actions';
 import { getAll as getAllLocations, setPlaceRemoved } from '@/lib/database/services/location-service';
 import { removePublicationTab } from '@/lib/explore/publication-tabs';
@@ -20,7 +21,9 @@ import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
 import { addWorldCountry, deriveWorldPages, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
 import { setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
-import { isCountryRow } from '@/lib/onboarding-data/progress';
+import { saveCountryFact } from '@/lib/onboarding-data/answers';
+import { isCountryRow, isCountryStepFact } from '@/lib/onboarding-data/progress';
+import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { toastManager } from '@/lib/toast-manager';
 
 import { saveOnboardingCountry } from './deps';
@@ -80,7 +83,11 @@ async function saveHome(code: string): Promise<void> {
         await addWorldCountry(code);
         if (!browsed) await removeBrowseCountry(code);
     }
+    const previous = (await getAllLocations()).find(isCountryRow)?.countryCode.toUpperCase() ?? null;
     await saveOnboardingCountry(code);
+    // A trial started on setup's trial page wrote a home fact: it moves with the answer. One the reader
+    // wrote, or made more exact, stays (saveCountryFact replaces only the country's own sentence).
+    if (getMeraAi() === 'on') await saveCountryFact(code, previous).catch((error: unknown) => report(error, 'homeFact'));
     // A home whose tab was taken off and is now left behind must not stay hidden for good.
     for (const old of leftHidden) {
         await addWorldCountry(old);
@@ -106,6 +113,8 @@ async function removeCountry(code: string): Promise<void> {
         await deleteUserLocation(row);
         // Taking an answer back must not block the country for later.
         await setPlaceRemoved(code, null, false);
+        // And the home fact a trial wrote for it, never one of the reader's own.
+        for (const fact of (await getFacts()).filter((f) => isCountryStepFact(f, code))) await deleteFact(fact.id);
     }
     await removeWorldCountry(code);
 }

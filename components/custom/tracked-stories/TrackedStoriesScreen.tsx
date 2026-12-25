@@ -224,7 +224,7 @@ const Trending: React.FC<TrendingProps> = ({ country, hideNow, isFollowed, onFol
                 <TrendingRows
                     title={t('trackedStories.trendingThisYear')}
                     id="year"
-                    rows={storiesNotTrending(year, today).filter((s) => !isFollowed(s.name) && !isFollowed(s.searchText))}
+                    rows={storiesNotTrending(year, hideNow ? [] : today).filter((s) => !isFollowed(s.name) && !isFollowed(s.searchText))}
                     onFollow={onFollow}
                 />
             ) : null}

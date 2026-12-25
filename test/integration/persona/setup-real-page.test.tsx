@@ -25,8 +25,9 @@ jest.mock('react-native-reanimated', () => {
 });
 jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({
     useTrendingNow: () => ({ rows: ['ECB rate decision'], settled: true }),
-    useTrendingThisYear: () => [],
+    useTrendingThisYear: () => mockYear,
 }));
+const mockYear: { name: string; searchText: string }[] = [];
 const mockOpened = jest.fn();
 jest.mock('@/components/custom/tracked-stories/use-stories-unopened', () => ({ markStoriesOpened: () => mockOpened() }));
 const hidden = { includeHiddenElements: true };
@@ -130,4 +131,16 @@ it('at the largest text the line wraps and Continue stays outside any scroller',
     expect(line.props.maxFontSizeMultiplier).toBe(SHEET_MAX_SCALE);
     expect(line.props.numberOfLines).toBeUndefined();
     expect(screen.getByTestId('setup-real-page')).toHaveStyle({ justifyContent: 'flex-end' });
+});
+
+it('with Trending now off, a story that is in both lists shows under this year', async () => {
+    mockYear.push({ name: 'ECB rate decision', searchText: 'ECB rate decision' });
+    await follow();
+    await render(
+        <GestureHandlerRootView>
+            <StoriesPagePicture />
+        </GestureHandlerRootView>,
+    );
+    await waitFor(() => expect(screen.getByTestId('stories-year-0', hidden)).toBeTruthy());
+    mockYear.length = 0;
 });

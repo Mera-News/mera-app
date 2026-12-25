@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { TrialButton, useTrialStart } from '@/components/custom/for-you/locked/trial-offer';
-import type { TrialOfferSnapshot } from '@/lib/stores/subscription-store';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
@@ -21,8 +21,6 @@ import { ROUND_SIZE } from '../parts/TopBar';
 import { CUE, Cue, TrialField, TrialGroup, useTrialClock } from '../parts/TrialPicture';
 
 export interface TrialStepProps {
-    /** Undefined while the first read is out: Try's place is held empty. */
-    offer: TrialOfferSnapshot | null | undefined;
     offered: boolean;
     /** There is no trial for this reader: the page is left at once. */
     gone: boolean;
@@ -33,7 +31,7 @@ export interface TrialStepProps {
     tapped: () => boolean;
 }
 
-export default function TrialStep({ offer, offered, gone, articleCount, onBack, onDone, tapped }: TrialStepProps) {
+export default function TrialStep({ offered, gone, articleCount, onBack, onDone, tapped }: TrialStepProps) {
     const { t, i18n } = useTranslation();
     const c = useColors();
     const dir = useOnboardingDirection();
@@ -42,6 +40,9 @@ export default function TrialStep({ offer, offered, gone, articleCount, onBack, 
     const clock = useTrialClock();
     const { busy, noticeText, start } = useTrialStart();
     const pressed = useRef(false);
+    // A start that ran out of time may still succeed: then the page goes on, unless the reader tapped again.
+    const late = useRef(false);
+    const meraAi = useMeraAi();
     const mounted = useRef(true);
     useEffect(() => {
         mounted.current = true;
@@ -53,26 +54,35 @@ export default function TrialStep({ offer, offered, gone, articleCount, onBack, 
     useEffect(() => {
         if (gone && !pressed.current) onDone();
     }, [gone, onDone]);
+    useEffect(() => {
+        if (late.current && meraAi === 'on') onDone();
+    }, [meraAi, onDone]);
 
     const onTry = async () => {
         if (busy) return;
         pressed.current = true;
-        if ((await start()) === 'started' && mounted.current) onDone();
+        late.current = false;
+        const result = await start();
+        if (!mounted.current) return;
+        late.current = result === 'offline';
+        if (result === 'started') onDone();
     };
 
     const onWithout = () => {
         if (!tapped()) return;
+        late.current = false;
         void markContinuedWithoutAi();
         onDone();
     };
 
-    const small = height < 700;
+    const small = height < 800;
     const fieldHeight = small ? 344 : 432;
     const count = articleCount ? new Intl.NumberFormat(i18n.language).format(articleCount) : null;
     const text = (size: number, color: string, weight: '500' | '600' | '700') =>
         ({ lineHeight: Math.ceil(size * 1.4), fontSize: size, color, fontWeight: weight, textAlign: 'center' }) as const;
     const scale = { maxFontSizeMultiplier: SHEET_MAX_SCALE };
-    const unknown = offer === undefined;
+    // Neither offered nor settled: the offer or the plan is still being read, and Try's place is held.
+    const unknown = !offered && !gone;
     const tryShown = unknown || busy || offered;
 
     const row = (group: 'news' | 'ai') => (
@@ -81,21 +91,23 @@ export default function TrialStep({ offer, offered, gone, articleCount, onBack, 
                 <TrialGroup clock={clock} group={group} width={width} />
             </View>
             <Cue clock={clock} from={group === 'news' ? CUE.newsText : CUE.aiText} style={styles.rowText}>
-                <View style={[styles.pill, { alignSelf: dir.rtl ? 'flex-end' : 'flex-start' }, group === 'news' ? { borderColor: c.ink } : { borderColor: c.accent, backgroundColor: c.accent }]}>
+              <View accessible style={styles.pair} testID={`setup-trial-row-${group}`}>
+                <View testID={`setup-trial-pill-${group}`} style={[styles.pill, { alignSelf: dir.flip ? 'flex-end' : 'flex-start' }, group === 'news' ? { borderColor: c.ink } : { borderColor: c.accent, backgroundColor: c.accent }]}>
                     <Text {...scale} style={text(14, group === 'news' ? c.ink : c.onAccent, '600')}>
                         {t(group === 'news' ? 'onboarding.v2.trial.withNews' : 'onboarding.v2.trial.withAi')}
                     </Text>
                 </View>
-                <Text {...scale} style={[text(small ? 15 : 16, c.ink, '500'), { textAlign: dir.rtl ? 'right' : 'left' }]}>
+                <Text {...scale} style={[text(small ? 15 : 16, c.ink, '500'), { textAlign: 'left' }, dir.text]}>
                     {t(group === 'news' ? 'onboarding.v2.trial.withNewsLine' : 'onboarding.v2.trial.withAiLine')}
                 </Text>
+              </View>
             </Cue>
         </View>
     );
 
     return (
         <ScrollView style={styles.fill} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 12 }]} testID="onboarding-trial">
-            <TrialField clock={clock} width={width} height={fieldHeight} numberY={insets.top + (small ? 130 : 160)} />
+            <TrialField clock={clock} width={width} height={fieldHeight} />
             <View style={{ minHeight: fieldHeight, paddingTop: insets.top }}>
                 <View style={[styles.bar, { flexDirection: dir.row }]}>
                     <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.back')} style={styles.back} testID="onboarding-back">
@@ -112,14 +124,16 @@ export default function TrialStep({ offer, offered, gone, articleCount, onBack, 
                 </Text>
                 <View style={[styles.hero, styles.side]}>
                     <Cue clock={clock} from={CUE.number}>
+                      <View accessible testID="setup-trial-figure">
                         {count ? (
                             <Text {...scale} numberOfLines={1} adjustsFontSizeToFit style={[text(small ? 46 : 58, c.ink, '700'), styles.number]} testID="setup-trial-count">
                                 {count}
                             </Text>
                         ) : null}
-                        <Text {...scale} style={text(count ? 17 : 22, c.ink, '600')}>
+                        <Text {...scale} style={text(count ? 17 : 22, c.ink, '600')} testID="setup-trial-published">
                             {count ? t('onboarding.v2.trial.published', { count: articleCount ?? 0 }) : t('onboarding.v2.trial.publishedNoCount')}
                         </Text>
+                      </View>
                     </Cue>
                     <Cue clock={clock} from={CUE.never}>
                         <Text {...scale} style={text(16, c.ink2, '500')}>
@@ -167,10 +181,11 @@ const styles = StyleSheet.create({
     hero: { flex: 1, justifyContent: 'center', gap: 6, paddingBottom: 40 },
     number: { letterSpacing: -1, fontVariant: ['tabular-nums'] },
     rows: { flexGrow: 1, justifyContent: 'center', gap: 8, paddingVertical: 8 },
-    row: { alignItems: 'center', paddingHorizontal: 8, gap: 8 },
-    art: { width: 156, alignItems: 'center' },
-    artSmall: { width: 140 },
-    rowText: { flex: 1, gap: 4 },
+    row: { alignItems: 'center', paddingHorizontal: 4, gap: 4 },
+    art: { width: 148, alignItems: 'center' },
+    artSmall: { width: 134 },
+    rowText: { flex: 1 },
+    pair: { gap: 4 },
     pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 2 },
     buttons: { paddingHorizontal: 20, gap: 12 },
     tryBlock: { gap: 6 },

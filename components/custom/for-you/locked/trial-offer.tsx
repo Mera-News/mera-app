@@ -13,7 +13,7 @@ export function useTrialStart() {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Exclude<TrialStartResult, 'started'> | null>(null);
-  const noticeText = notice ? t(notice === 'used' ? 'errors.somethingWentWrong' : `trial.${notice}`) : null;
+  const noticeText = notice ? t(notice === 'used' ? 'errors.somethingWentWrong' : notice === 'offline' ? 'errors.networkError' : 'trial.failed') : null;
   // accessibilityLiveRegion is Android only.
   useEffect(() => {
     if (noticeText && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(noticeText);
