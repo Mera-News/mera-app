@@ -6,6 +6,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { hydrateMeraButtonCorner, resetMeraButtonCorner } from '@/components/custom/mera-button/corner';
 import MeraButtonHost from '@/components/custom/mera-button/MeraButtonHost';
+import { reportTabBarTop } from '@/lib/navigation/tab-bar';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
@@ -25,6 +26,7 @@ it('hides under the chat at once, and unmounts only when the tap is over', async
   resetMeraAi();
   useSubscriptionStore.setState({ serverTier: 'individual' });
   await hydrateMeraButtonCorner();
+  reportTabBarTop(83, 874);
   await render(<MeraButtonHost />, { wrapper: GestureHandlerRootView });
   let overlay = screen.root!;
   while (!overlay.props.onLayout) overlay = overlay.children[0] as typeof overlay;

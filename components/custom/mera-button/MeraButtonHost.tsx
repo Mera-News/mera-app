@@ -18,8 +18,9 @@
 //
 // WHERE IT SITS: above the tab bar on a tab (each tab layout measures and
 // publishes the bar's top, `useReportTabBarClearance`; the bar is not in the
-// root's safe area), above the home indicator elsewhere. A new frame places it
-// there at once (the bar is measured a moment after launch); only a new corner springs.
+// root's safe area), above the home indicator elsewhere. At launch it waits for
+// that measure (BAR_WAIT_MS at most), so it appears in its final place; a later
+// new frame places it at once and only a new corner springs.
 //
 // STATES (FinalMeraChat #10-11), both memory-only: the logo grows while the
 // chat session is busy with the chat closed, and an orange ring shows while
@@ -83,6 +84,8 @@ import { buttonContextFor, lastKnown, meraButtonFrame, meraButtonVisible, OVERLA
 import { pageKeyFor } from './mera-pages';
 
 const SNAP_SPRING = SPRING.drag;
+/** The longest the button waits for the tab bar's real top before it sits at the estimate. */
+export const BAR_WAIT_MS = 3000;
 
 function useKeyboardUp(): boolean {
   const [up, setUp] = useState(false);
@@ -234,7 +237,17 @@ const MeraButtonHost: React.FC = () => {
   const unread = useFloatingChatAnswerUnread();
   const keyboardUp = useKeyboardUp();
   const insets = useSafeAreaInsets();
-  const tabBarTop = useTabBarTop();
+  // A tab first reports the bare home-indicator inset: that is not the bar yet.
+  const measuredTop = useTabBarTop();
+  const tabBarTop = measuredTop !== null && measuredTop > insets.bottom ? measuredTop : null;
+  const [placeable, setPlaceable] = useState(false);
+  if (tabBarTop !== null && !placeable) setPlaceable(true);
+  const waitForBar = route !== 'other' && !placeable;
+  useEffect(() => {
+    if (!waitForBar) return;
+    const id = setTimeout(() => setPlaceable(true), BAR_WAIT_MS);
+    return () => clearTimeout(id);
+  }, [waitForBar]);
 
   // The page and the header it sits under, HELD while a switch is in flight:
   // the old page clears its report on blur a few frames before the new one
@@ -285,7 +298,7 @@ const MeraButtonHost: React.FC = () => {
     const id = setTimeout(() => setTapOver(true), 300);
     return () => clearTimeout(id);
   }, [chatOpen]);
-  const visible = meraButtonVisible({ route, hydrated, chatOpen: false, arrangeOpen, keyboardUp: keyboardUp && !chatOpen, scrolledAway: scrolledAway && !screenReader, meraAi });
+  const visible = placeable && meraButtonVisible({ route, hydrated, chatOpen: false, arrangeOpen, keyboardUp: keyboardUp && !chatOpen, scrolledAway: scrolledAway && !screenReader, meraAi });
   // A story timeline speaks for Stories; Search and the article pages carry
   // no page of their own: the generic set.
   const page: MeraPageKey = (onTab ? pageKeyFor(surface) : route === 'story' ? 'stories' : null) ?? 'settings';

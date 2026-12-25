@@ -156,6 +156,12 @@ export function useTabBarTop(): number | null {
   return useTabBarTopStore((s) => s.top);
 }
 
+export function reportTabBarTop(top: number, windowHeight: number): void {
+  const prev = useTabBarTopStore.getState();
+  const next = foldTabBarTop(prev, top, windowHeight);
+  if (next !== prev) useTabBarTopStore.setState(next);
+}
+
 /**
  * Called in each tab's layout: measures that tab's content box and publishes
  * `tabBarTopFromBottom`. Returns the ref and onLayout for the layout's root view.
@@ -176,9 +182,7 @@ export function useReportTabBarClearance(): { ref: RefObject<ViewInstance | null
       if (__DEV__) {
         logger.info('[tab-bar] measured', { windowHeight, contentBottom: y + h, insetsBottom, barTopFromBottom: top });
       }
-      const prev = useTabBarTopStore.getState();
-      const next = foldTabBarTop(prev, top, windowHeight);
-      if (next !== prev) useTabBarTopStore.setState(next);
+      reportTabBarTop(top, windowHeight);
     });
   }, [windowHeight, insetsBottom]);
   useEffect(() => {

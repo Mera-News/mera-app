@@ -12,6 +12,7 @@ import MeraButtonHost from '@/components/custom/mera-button/MeraButtonHost';
 import { clearSurface, reportHeaderBottom, reportSurface, resetCurrentSurface } from '@/components/custom/nav/current-surface';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { setMeraButtonAway } from '@/lib/navigation/mera-button-away';
+import { reportTabBarTop } from '@/lib/navigation/tab-bar';
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetMeraAi } from '@/lib/subscription/use-mera-ai';
@@ -56,6 +57,7 @@ beforeEach(async () => {
   resetMeraAi();
   useSubscriptionStore.setState({ serverTier: 'individual' });
   await hydrateMeraButtonCorner();
+  reportTabBarTop(83, 874);
 });
 afterEach(() => jest.restoreAllMocks());
 
