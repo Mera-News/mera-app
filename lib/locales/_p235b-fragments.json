@@ -1,0 +1,401 @@
+{
+  "af": {
+    "factChoice": {
+      "replacesTopics_one": "en sy 1 onderwerp",
+      "replacesTopics_other": "en sy {{count}} onderwerpe"
+    }
+  },
+  "ar": {
+    "factChoice": {
+      "replacesTopics_one": "وموضوعها الواحد",
+      "replacesTopics_other": "و{{count}} من مواضيعها",
+      "replacesTopics_zero": "و{{count}} موضوع تابع له",
+      "replacesTopics_two": "وموضوعيها الاثنين",
+      "replacesTopics_few": "و{{count}} مواضيع تابعة له",
+      "replacesTopics_many": "و{{count}} موضوعًا تابعًا له"
+    }
+  },
+  "be": {
+    "factChoice": {
+      "replacesTopics_one": "і яго {{count}} тэму",
+      "replacesTopics_few": "і яго {{count}} тэмы",
+      "replacesTopics_many": "і яго {{count}} тэм",
+      "replacesTopics_other": "і яго {{count}} тэмы"
+    }
+  },
+  "bg": {
+    "factChoice": {
+      "replacesTopics_one": "и 1 негова тема",
+      "replacesTopics_other": "и {{count}} негови теми"
+    }
+  },
+  "bn": {
+    "factChoice": {
+      "replacesTopics_one": "এবং এর {{count}}টি বিষয়",
+      "replacesTopics_other": "এবং এর {{count}}টি বিষয়"
+    }
+  },
+  "ca": {
+    "factChoice": {
+      "replacesTopics_one": "i el seu {{count}} tema",
+      "replacesTopics_many": "i el seu {{count}} tema",
+      "replacesTopics_other": "i els seus {{count}} temes"
+    }
+  },
+  "cs": {
+    "factChoice": {
+      "replacesTopics_one": "a jeho 1 téma",
+      "replacesTopics_few": "a jeho {{count}} témata",
+      "replacesTopics_many": "a jeho {{count}} témat",
+      "replacesTopics_other": "a jeho {{count}} témat"
+    }
+  },
+  "cy": {
+    "factChoice": {
+      "replacesTopics_zero": "a'i ddim pynciau",
+      "replacesTopics_one": "a'i 1 pwnc",
+      "replacesTopics_two": "a'i 2 bwnc",
+      "replacesTopics_few": "a'i {{count}} pwnc",
+      "replacesTopics_many": "a'i {{count}} pwnc",
+      "replacesTopics_other": "a'i {{count}} pwnc"
+    }
+  },
+  "da": {
+    "factChoice": {
+      "replacesTopics_one": "og dets 1 emne",
+      "replacesTopics_other": "og dets {{count}} emner"
+    }
+  },
+  "de": {
+    "factChoice": {
+      "replacesTopics_one": "und ihr 1 Thema",
+      "replacesTopics_other": "und ihre {{count}} Themen"
+    }
+  },
+  "el": {
+    "factChoice": {
+      "replacesTopics_one": "και το 1 θέμα του",
+      "replacesTopics_other": "και τα {{count}} θέματά του"
+    }
+  },
+  "en": {
+    "factChoice": {
+      "replacesTopics_one": "and its 1 topic",
+      "replacesTopics_other": "and its {{count}} topics"
+    }
+  },
+  "eo": {
+    "factChoice": {
+      "replacesTopics_one": "kaj ĝia 1 temo",
+      "replacesTopics_other": "kaj ĝiaj {{count}} temoj"
+    }
+  },
+  "es": {
+    "factChoice": {
+      "replacesTopics_one": "y su 1 tema",
+      "replacesTopics_other": "y sus {{count}} temas",
+      "replacesTopics_many": "y sus {{count}} temas"
+    }
+  },
+  "et": {
+    "factChoice": {
+      "replacesTopics_one": "ja selle 1 teema",
+      "replacesTopics_other": "ja selle {{count}} teemat"
+    }
+  },
+  "fa": {
+    "factChoice": {
+      "replacesTopics_one": "و {{count}} موضوع آن",
+      "replacesTopics_other": "و {{count}} موضوع آن"
+    }
+  },
+  "fi": {
+    "factChoice": {
+      "replacesTopics_one": "ja sen 1 aihe",
+      "replacesTopics_other": "ja sen {{count}} aihetta"
+    }
+  },
+  "fr": {
+    "factChoice": {
+      "replacesTopics_one": "et son {{count}} sujet",
+      "replacesTopics_other": "et ses {{count}} sujets",
+      "replacesTopics_many": "et ses {{count}} sujets"
+    }
+  },
+  "ga": {
+    "factChoice": {
+      "replacesTopics_one": "agus a ábhar amháin",
+      "replacesTopics_two": "agus a dhá ábhar",
+      "replacesTopics_few": "agus a {{count}} ábhar",
+      "replacesTopics_many": "agus a {{count}} ábhar",
+      "replacesTopics_other": "agus a {{count}} ábhar"
+    }
+  },
+  "gl": {
+    "factChoice": {
+      "replacesTopics_one": "e o seu 1 tema",
+      "replacesTopics_many": "e os seus {{count}} temas",
+      "replacesTopics_other": "e os seus {{count}} temas"
+    }
+  },
+  "gu": {
+    "factChoice": {
+      "replacesTopics_one": "અને તેનો {{count}} વિષય",
+      "replacesTopics_other": "અને તેના {{count}} વિષયો"
+    }
+  },
+  "he": {
+    "factChoice": {
+      "replacesTopics_one": "וגם את הנושא שלה",
+      "replacesTopics_two": "וגם את שני הנושאים שלה",
+      "replacesTopics_other": "וגם את {{count}} הנושאים שלה"
+    }
+  },
+  "hi": {
+    "factChoice": {
+      "replacesTopics_one": "और इसका {{count}} विषय",
+      "replacesTopics_other": "और इसके {{count}} विषय"
+    }
+  },
+  "hr": {
+    "factChoice": {
+      "replacesTopics_one": "i njezinu {{count}} temu",
+      "replacesTopics_few": "i njezine {{count}} teme",
+      "replacesTopics_other": "i njezinih {{count}} tema"
+    }
+  },
+  "ht": {
+    "factChoice": {
+      "replacesTopics_one": "ak 1 sijè li a",
+      "replacesTopics_other": "ak {{count}} sijè li yo"
+    }
+  },
+  "hu": {
+    "factChoice": {
+      "replacesTopics_one": "és ennek 1 témáját",
+      "replacesTopics_other": "és ennek {{count}} témáját"
+    }
+  },
+  "id": {
+    "factChoice": {
+      "replacesTopics_one": "dan 1 topiknya",
+      "replacesTopics_other": "dan {{count}} topiknya"
+    }
+  },
+  "is": {
+    "factChoice": {
+      "replacesTopics_one": "og {{count}} efni",
+      "replacesTopics_other": "og {{count}} efni"
+    }
+  },
+  "it": {
+    "factChoice": {
+      "replacesTopics_one": "e il suo 1 argomento",
+      "replacesTopics_other": "e i suoi {{count}} argomenti",
+      "replacesTopics_many": "e i suoi {{count}} argomenti"
+    }
+  },
+  "ja": {
+    "factChoice": {
+      "replacesTopics_one": "と、その 1 件のトピック",
+      "replacesTopics_other": "と、その {{count}} 件のトピック"
+    }
+  },
+  "ka": {
+    "factChoice": {
+      "replacesTopics_one": "და მის 1 თემას",
+      "replacesTopics_other": "და მის {{count}} თემას"
+    }
+  },
+  "kn": {
+    "factChoice": {
+      "replacesTopics_one": "ಮತ್ತು ಅದರ {{count}} ವಿಷಯ",
+      "replacesTopics_other": "ಮತ್ತು ಅದರ {{count}} ವಿಷಯಗಳು"
+    }
+  },
+  "ko": {
+    "factChoice": {
+      "replacesTopics_one": "및 관련 주제 {{count}}개",
+      "replacesTopics_other": "및 관련 주제 {{count}}개"
+    }
+  },
+  "lt": {
+    "factChoice": {
+      "replacesTopics_one": "ir jo {{count}} tema",
+      "replacesTopics_few": "ir jo {{count}} temos",
+      "replacesTopics_many": "ir jo {{count}} temos",
+      "replacesTopics_other": "ir jo {{count}} temų"
+    }
+  },
+  "lv": {
+    "factChoice": {
+      "replacesTopics_zero": "un tās {{count}} tēmu",
+      "replacesTopics_one": "un tās {{count}} tēma",
+      "replacesTopics_other": "un tās {{count}} tēmas"
+    }
+  },
+  "mk": {
+    "factChoice": {
+      "replacesTopics_one": "и неговата {{count}} тема",
+      "replacesTopics_other": "и неговите {{count}} теми"
+    }
+  },
+  "mr": {
+    "factChoice": {
+      "replacesTopics_one": "आणि त्याचा 1 विषय",
+      "replacesTopics_other": "आणि त्याचे {{count}} विषय"
+    }
+  },
+  "ms": {
+    "factChoice": {
+      "replacesTopics_other": "dan {{count}} topiknya"
+    }
+  },
+  "mt": {
+    "factChoice": {
+      "replacesTopics_one": "u s-suġġett wieħed tiegħu",
+      "replacesTopics_two": "u s-{{count}} suġġetti tiegħu",
+      "replacesTopics_few": "u s-{{count}} suġġetti tiegħu",
+      "replacesTopics_many": "u s-{{count}} suġġett tiegħu",
+      "replacesTopics_other": "u s-{{count}} suġġett tiegħu"
+    }
+  },
+  "nl": {
+    "factChoice": {
+      "replacesTopics_one": "en het 1 onderwerp",
+      "replacesTopics_other": "en de {{count}} onderwerpen ervan"
+    }
+  },
+  "no": {
+    "factChoice": {
+      "replacesTopics_one": "og 1 emne",
+      "replacesTopics_other": "og {{count}} emner"
+    }
+  },
+  "pl": {
+    "factChoice": {
+      "replacesTopics_one": "i jego 1 temat",
+      "replacesTopics_other": "i jego {{count}} tematów",
+      "replacesTopics_few": "i jego {{count}} tematy",
+      "replacesTopics_many": "i jego {{count}} tematów"
+    }
+  },
+  "pt-BR": {
+    "factChoice": {
+      "replacesTopics_one": "e seu {{count}} tema",
+      "replacesTopics_other": "e seus {{count}} temas",
+      "replacesTopics_many": "e seus {{count}} temas"
+    }
+  },
+  "ro": {
+    "factChoice": {
+      "replacesTopics_one": "și 1 subiect al lui",
+      "replacesTopics_few": "și {{count}} subiecte ale lui",
+      "replacesTopics_other": "și {{count}} de subiecte ale lui"
+    }
+  },
+  "ru": {
+    "factChoice": {
+      "replacesTopics_one": "и его {{count}} тему",
+      "replacesTopics_other": "и его {{count}} тем",
+      "replacesTopics_few": "и его {{count}} темы",
+      "replacesTopics_many": "и его {{count}} тем"
+    }
+  },
+  "sk": {
+    "factChoice": {
+      "replacesTopics_one": "a jeho 1 téma",
+      "replacesTopics_few": "a jeho {{count}} témy",
+      "replacesTopics_many": "a jeho {{count}} tém",
+      "replacesTopics_other": "a jeho {{count}} tém"
+    }
+  },
+  "sl": {
+    "factChoice": {
+      "replacesTopics_one": "in njegovo {{count}} temo",
+      "replacesTopics_two": "in njegovi {{count}} temi",
+      "replacesTopics_few": "in njegove {{count}} teme",
+      "replacesTopics_other": "in njegovih {{count}} tem"
+    }
+  },
+  "sq": {
+    "factChoice": {
+      "replacesTopics_one": "dhe 1 temën e tij",
+      "replacesTopics_other": "dhe {{count}} temat e tij"
+    }
+  },
+  "sv": {
+    "factChoice": {
+      "replacesTopics_one": "och dess 1 ämne",
+      "replacesTopics_other": "och dess {{count}} ämnen"
+    }
+  },
+  "sw": {
+    "factChoice": {
+      "replacesTopics_one": "na mada yake 1",
+      "replacesTopics_other": "na mada zake {{count}}"
+    }
+  },
+  "ta": {
+    "factChoice": {
+      "replacesTopics_one": "அதன் 1 தலைப்பும்",
+      "replacesTopics_other": "அதன் {{count}} தலைப்புகளும்"
+    }
+  },
+  "te": {
+    "factChoice": {
+      "replacesTopics_one": "మరియు దాని 1 అంశం",
+      "replacesTopics_other": "మరియు దాని {{count}} అంశాలు"
+    }
+  },
+  "th": {
+    "factChoice": {
+      "replacesTopics_one": "และ 1 หัวข้อของมัน",
+      "replacesTopics_other": "และ {{count}} หัวข้อของมัน"
+    }
+  },
+  "tl": {
+    "factChoice": {
+      "replacesTopics_one": "at ang {{count}} na topic nito",
+      "replacesTopics_other": "at ang {{count}} na topic nito"
+    }
+  },
+  "tr": {
+    "factChoice": {
+      "replacesTopics_one": "ve 1 konusunu",
+      "replacesTopics_other": "ve {{count}} konusunu"
+    }
+  },
+  "uk": {
+    "factChoice": {
+      "replacesTopics_one": "і його {{count}} тему",
+      "replacesTopics_other": "і його {{count}} тем",
+      "replacesTopics_few": "і його {{count}} теми",
+      "replacesTopics_many": "і його {{count}} тем"
+    }
+  },
+  "ur": {
+    "factChoice": {
+      "replacesTopics_one": "اور اس کا 1 موضوع",
+      "replacesTopics_other": "اور اس کے {{count}} موضوعات"
+    }
+  },
+  "vi": {
+    "factChoice": {
+      "replacesTopics_one": "và 1 chủ đề của nó",
+      "replacesTopics_other": "và {{count}} chủ đề của nó"
+    }
+  },
+  "zh-CN": {
+    "factChoice": {
+      "replacesTopics_one": "以及它的 1 个主题",
+      "replacesTopics_other": "以及它的 {{count}} 个主题"
+    }
+  },
+  "zh-TW": {
+    "factChoice": {
+      "replacesTopics_one": "以及它的 1 個主題",
+      "replacesTopics_other": "以及它的 {{count}} 個主題"
+    }
+  }
+}
