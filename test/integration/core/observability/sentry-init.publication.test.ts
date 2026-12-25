@@ -153,4 +153,28 @@ describe('free text in a message', () => {
     expect(JSON.stringify(out)).not.toContain('zebra');
     expect(JSON.stringify(out)).toContain("'title'");
   });
+
+  it.each([
+    'got invalid value "zebra"',
+    '"the "zebra farm" near us"',
+    '{"error":"bad fact: zebra my daughter',
+    "bad fact 'my zebra",
+    'Unable to open URL: https://paper.example/account?reader=zebra',
+  ])('leaves nothing of %s, in a message or a data value', (text) => {
+    const crumb = config.beforeBreadcrumb({ message: text, data: { error: text, list: [text] } });
+    expect(JSON.stringify(crumb)).not.toContain('zebra');
+  });
+
+  it('beforeSend blanks a parse or GraphQL exception but keeps its codes', () => {
+    const out = config.beforeSend({
+      exception: { values: [{ type: 'SyntaxError', value: 'zebra' }, { type: 'CombinedGraphQLErrors', value: 'BAD_USER_INPUT' }] },
+    } as never) as unknown as { exception: { values: { value: string }[] } };
+    expect(out.exception.values.map((v) => v.value)).toEqual(['[redacted]', 'BAD_USER_INPUT']);
+  });
+
+  it('a long message costs little', () => {
+    const start = Date.now();
+    config.beforeBreadcrumb({ message: 'a'.repeat(200_000) + '«'.repeat(200_000) });
+    expect(Date.now() - start).toBeLessThan(500);
+  });
 });

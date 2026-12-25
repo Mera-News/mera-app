@@ -57,26 +57,43 @@ const MAX_PII_STRING_LEN = 200;
 const REDACTED_KEY_PATTERN =
   /email|token|statement|topics?|text|title|prompt|content|cookie|key|secret|password|authorization|reason|feedback|answer|appeal|query|claim|question|comment/i;
 
-// The safety net for free text in a MESSAGE, where the key scrub cannot reach. Our messages are plain
-// English, so a quoted part, or a word with a letter outside A-Z, is somebody's text. Unquoted English
-// still passes: a log line carries ids and counts, never words.
-const QUOTED =
-  /"[^"]*"|“[^”]*”|„[^“”]*[“”]|«[^»]*»|»[^«]*«|‘[^’]*’|「[^」]*」|『[^』]*』|`[^`]*`|(^|[^\p{L}\p{N}])'[^\n]*?'(?![\p{L}\p{N}])/gu;
-const FOREIGN_WORD = /[^\s:()[\]]*(?![A-Za-z])\p{L}[^\s:()[\]]*/gu;
+// The safety net for free text in a string, where the key scrub cannot reach. Our own strings are plain
+// English, so a quoted part, a URL, or a word with a letter outside A-Z is somebody's text. Unquoted
+// English still passes: a log line carries ids and counts, never words.
+const MAX_SCRUBBED_LEN = 1000; // bounds the work on the JS thread: a message can hold a whole server body
+const QUOTE_MARKS = /["“”„«»‘「」『』`]/g;
+const APOSTROPHE_CLOSE = /'(?![\p{L}\p{N}])/gu;
 
-/** `keepNames` spares a one-word quoted name, as in an exception's `reading 'title'`. */
-function scrubMessage(message: string, keepNames = false): string {
-  return message
-    .replace(QUOTED, (match, before: string | undefined) => {
-      const quoted = match.slice(before?.length ?? 0);
-      return keepNames && /^.[\w.$-]*.$/.test(quoted) ? match : `${before ?? ''}[redacted]`;
-    })
-    .replace(FOREIGN_WORD, '[redacted]');
+/** Everything from the first quote to the last goes; an odd count means one never closed, so the rest goes. */
+function scrubMessage(message: string): string {
+  return (
+    message
+      .slice(0, MAX_SCRUBBED_LEN)
+      // `reading 'title'` is a property name from the engine, the one quoted thing a diagnosis needs.
+      .replace(/\b((?:reading|property) )'([\w$]+)'/g, '$1\u0001$2\u0001')
+      .replace(/\b([a-z][a-z0-9+.-]*):\/\/\S*/gi, '$1:[redacted]')
+      .replace(/["“„«»‘「『`][\s\S]*/, (rest) => {
+        const marks = rest.match(QUOTE_MARKS) as string[];
+        const after = rest.slice(rest.lastIndexOf(marks[marks.length - 1]) + 1);
+        return marks.length % 2 ? '[redacted]' : `[redacted]${after}`;
+      })
+      .replace(/(^|[^\p{L}\p{N}])('[\s\S]*)/u, (_, before: string, rest: string) => {
+        const end = Math.max(-1, ...Array.from(rest.matchAll(APOSTROPHE_CLOSE), (m) => m.index));
+        return `${before}[redacted]${end > 0 ? rest.slice(end + 1) : ''}`;
+      })
+      .replace(/[^\s:()[\]]+/g, (word) => (/(?![A-Za-z])\p{L}/u.test(word) ? '[redacted]' : word))
+      .replace(/\u0001/g, "'")
+  );
 }
+
+/** A parse or GraphQL error quotes its input: only the codes `withoutInputText` leaves get through. */
+const QUOTES_INPUT = ['CombinedGraphQLErrors', 'SyntaxError'];
+const CODES_ONLY = /^(?:[A-Z_]+|unknown)(?:, (?:[A-Z_]+|unknown))*$/;
 
 /**
  * In-place scrub of a free-form payload: denylisted keys are dropped outright,
- * over-long strings are replaced with a length marker, and nested objects AND
+ * over-long strings are replaced with a length marker, the rest go through
+ * `scrubMessage`, and nested objects AND
  * arrays are walked.
  *
  * Arrays used to be skipped (`!Array.isArray(value)`), which meant a plain
@@ -92,8 +109,8 @@ function scrubEventValues(
     // Array elements have no key name, so only the length cap applies here.
     for (let i = 0; i < container.length; i++) {
       const value = container[i];
-      if (typeof value === 'string' && value.length > MAX_PII_STRING_LEN) {
-        container[i] = `[redacted:${value.length}]`;
+      if (typeof value === 'string') {
+        container[i] = value.length > MAX_PII_STRING_LEN ? `[redacted:${value.length}]` : scrubMessage(value);
       } else if (value !== null && typeof value === 'object') {
         scrubEventValues(value as Record<string, unknown> | unknown[]);
       }
@@ -109,8 +126,8 @@ function scrubEventValues(
       if (value !== null && value !== undefined) container[key] = '[redacted:key]';
       continue;
     }
-    if (typeof value === 'string' && value.length > MAX_PII_STRING_LEN) {
-      container[key] = `[redacted:${value.length}]`;
+    if (typeof value === 'string') {
+      container[key] = value.length > MAX_PII_STRING_LEN ? `[redacted:${value.length}]` : scrubMessage(value);
     } else if (value !== null && typeof value === 'object') {
       scrubEventValues(value as Record<string, unknown> | unknown[]);
     }
@@ -437,9 +454,10 @@ if (SENTRY_ENABLED) {
       // Messages: the event's own, its grouping key, `logger.error`'s copy and each exception's.
       if (event.message) event.message = scrubMessage(event.message);
       if (event.fingerprint) event.fingerprint = event.fingerprint.map((part) => scrubMessage(part));
-      if (typeof event.extra?.message === 'string') event.extra.message = scrubMessage(event.extra.message);
       for (const exception of event.exception?.values ?? []) {
-        if (exception.value) exception.value = scrubMessage(exception.value, true);
+        if (!exception.value) continue;
+        const quotesInput = QUOTES_INPUT.includes(exception.type ?? '') && !CODES_ONLY.test(exception.value);
+        exception.value = quotesInput ? '[redacted]' : scrubMessage(exception.value);
       }
       // Scrub breadcrumb data values (logger.info/warn/debug push free-form data).
       if (event.breadcrumbs) {
