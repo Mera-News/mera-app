@@ -134,6 +134,10 @@ async function phoneCanHaveTrial(): Promise<boolean> {
   return phoneCheck!.answer;
 }
 
+/** `account|end` already turned on by a read. The billing read asks for the offer again, so where it still
+ *  says Free (a phone clock behind, at the end of a trial) healing each time would never stop. */
+let healed: string | null = null;
+
 let latestRead: Promise<TrialOfferSnapshot | null> = Promise.resolve(null);
 
 /** Quiet read of the offer. Null on any failure or an old server; changes nothing then. */
@@ -167,7 +171,10 @@ async function readTrialOffer(): Promise<TrialOfferSnapshot | null> {
     await applyTrialOffer(offer, billing.entitlementExpiresAt != null, mine);
     // Running at the server while this phone says Free: the answer to the start was lost.
     const ends = useSubscriptionStore.getState().trialEndsAt;
-    if (!left() && ends && Date.parse(ends) > Date.now() && getPlanAi() === 'off') turnOn(left);
+    if (!left() && ends && Date.parse(ends) > Date.now() && healed !== `${userId}|${ends}` && getPlanAi() === 'off') {
+      healed = `${userId}|${ends}`;
+      turnOn(left);
+    }
     return left() ? null : useSubscriptionStore.getState().trialOffer;
   } catch {
     return null;

@@ -548,6 +548,21 @@ describe('a trial the server started stays visible', () => {
         await waitFor(() => expect(trigger).toHaveBeenCalledTimes(1));
     });
 
+    it('only once when billing still says Free, as when the phone clock runs behind at the end', async () => {
+        // One stored end date, as the server has: the mock would otherwise answer a new one each time.
+        setScenario({ trial: 'running', trialEndsAt: Date.now() + 86_400_000 * 20, tier: 'none' });
+        // The billing read asks for the offer again. Capped, so a loop ends the test and not the machine.
+        trigger.mockImplementation(async () => {
+            if (trigger.mock.calls.length > 3) setScenario({ trial: 'used', tier: 'none' });
+        });
+        await fetchTrialOffer();
+        await new Promise((resolve) => setTimeout(resolve, 1_500));
+        await fetchTrialOffer();
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        expect(trigger).toHaveBeenCalledTimes(1);
+        expect(useSubscriptionStore.getState().serverTier).toBe('none');
+    });
+
     it('not for the next account when the reader signs out during the start', async () => {
         let release: () => void = () => undefined;
         const held = new Promise<void>((resolve) => (release = resolve));
