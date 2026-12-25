@@ -59,7 +59,6 @@
     "deviceNotBound": "Nid yw'r ffôn hwn wedi'i gysylltu â'ch cyfrif. Ewch yn ôl i gysylltu â chymorth neu ailosod y ffôn hwn.",
     "firstLaunch": {
       "iosBanner": "Tapiwch Lawrlwytho ac arhoswch nes ei fod wedi gorffen.",
-      "disclaimerBody": "Helo, Mera ydw i, ac rwy'n dod o hyd i'r newyddion sy'n bwysig i chi wrth gadw eich data preifat ar eich ffôn.",
       "disclaimerTerms": "Drwy dapio Cytuno, rydych yn derbyn y Telerau defnyddio a'r Polisi preifatrwydd.",
       "agree": "Rwy'n cytuno",
       "privacy": "Polisi preifatrwydd",
@@ -402,9 +401,21 @@
       "stories_few": "{{formatted}} stori i chi",
       "stories_many": "{{formatted}} stori i chi",
       "stories_other": "{{formatted}} stori i chi",
-      "cantReach": "Methu cyrraedd y newyddion"
+      "cantReach": "Methu cyrraedd y newyddion",
+      "articles_zero": "Dim erthygl i chi eto",
+      "articles_one": "{{formatted}} erthygl i chi",
+      "articles_two": "{{formatted}} erthygl i chi",
+      "articles_few": "{{formatted}} erthygl i chi",
+      "articles_many": "{{formatted}} erthygl i chi",
+      "articles_other": "{{formatted}} erthygl i chi"
     },
-    "improvingTranslation": "Yn gwella’r cyfieithiad"
+    "improvingTranslation": "Yn gwella’r cyfieithiad",
+    "statsArticles_zero": "dim erthyglau i chi eto,",
+    "statsArticles_one": "{{formatted}} erthygl i chi,",
+    "statsArticles_two": "{{formatted}} erthygl i chi,",
+    "statsArticles_few": "{{formatted}} erthygl i chi,",
+    "statsArticles_many": "{{formatted}} erthygl i chi,",
+    "statsArticles_other": "{{formatted}} erthygl i chi,"
   },
   "relevance": {
     "emergency": "Argyfwng",
@@ -726,13 +737,13 @@
     "followingAll_zero": "Yn dilyn {{count}} o straeon",
     "followingAll_one": "Yn dilyn 1 stori",
     "followingAll_two": "Yn dilyn {{count}} stori",
-    "followingAll_few": "Yn dilyn {{count}} o straeon",
+    "followingAll_few": "Yn dilyn {{count}} stori",
     "followingAll_many": "Yn dilyn {{count}} o straeon",
     "followingAll_other": "Yn dilyn {{count}} o straeon",
     "followingSome_zero": "Yn dilyn {{done}} o {{count}} stori",
     "followingSome_one": "Yn dilyn {{done}} o {{count}} stori",
     "followingSome_two": "Yn dilyn {{done}} o {{count}} stori",
-    "followingSome_few": "Yn dilyn {{done}} o {{count}} o straeon",
+    "followingSome_few": "Yn dilyn {{done}} o {{count}} stori",
     "followingSome_many": "Yn dilyn {{done}} o {{count}} o straeon",
     "followingSome_other": "Yn dilyn {{done}} o {{count}} o straeon",
     "followFailedAll": "Methu dilyn y straeon hyn. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.",
@@ -773,7 +784,11 @@
     },
     "checkGap": "Ni allai Mera wirio rhwng {{from}} a {{to}}",
     "addAsFactInstead": "Ychwanegu fel ffaith yn lle hynny",
-    "trendingThisYear": "Yn tueddu eleni"
+    "trendingThisYear": "Yn tueddu eleni",
+    "updatesBadge_zero": "{{count}} newydd",
+    "updatesBadge_two": "{{count}} newydd",
+    "updatesBadge_few": "{{count}} newydd",
+    "updatesBadge_many": "{{count}} newydd"
   },
   "notificationCenter": {
     "empty": "Rydych yn gyfoes â phopeth",
@@ -893,7 +908,6 @@
       "trial": {
         "title": "Arbedwch hyd yn oed mwy o amser",
         "optional": "Dewisol",
-        "published": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "publishedNoCount": "Erthyglau a gyhoeddwyd ledled y byd heddiw",
         "never": "Ni fyddwch byth yn darllen hyn i gyd",
         "withNews": "Mera News, am ddim",
@@ -901,7 +915,13 @@
         "withAi": "Gyda Mera AI",
         "withAiLine": "Mae'n darllen ac yn hidlo newyddion i chi",
         "without": "Parhau heb Mera AI",
-        "noCard": "Dim angen cerdyn ar gyfer y treial."
+        "noCard": "Dim angen cerdyn ar gyfer y treial.",
+        "published_zero": "erthygl a gyhoeddwyd ledled y byd heddiw",
+        "published_one": "erthygl a gyhoeddwyd ledled y byd heddiw",
+        "published_two": "erthygl a gyhoeddwyd ledled y byd heddiw",
+        "published_few": "erthygl a gyhoeddwyd ledled y byd heddiw",
+        "published_many": "erthygl a gyhoeddwyd ledled y byd heddiw",
+        "published_other": "erthygl a gyhoeddwyd ledled y byd heddiw"
       }
     }
   },
@@ -3175,9 +3195,9 @@
       "followedLine_zero": "Dim stori wedi'i dilyn",
       "followedLine_one": "Un stori wedi'i dilyn",
       "followedLine_two": "Dwy stori wedi'u dilyn",
-      "followedLine_few": "Straeon wedi'u dilyn",
+      "followedLine_few": "Stori wedi'i dilyn",
       "followedLine_many": "Stori wedi'i dilyn",
-      "followedLine_other": "Straeon wedi'u dilyn",
+      "followedLine_other": "Stori wedi'i dilyn",
       "fresh": "Pa mor ffres",
       "freshLine_zero": "hanner yr hyn a agorwyd oedd o dan {{count}} awr oed",
       "freshLine_one": "hanner yr hyn a agorwyd oedd o dan {{count}} awr oed",
@@ -3217,9 +3237,9 @@
       "languagesLine_zero": "ieithoedd rydych yn eu darllen",
       "languagesLine_one": "iaith rydych yn ei darllen",
       "languagesLine_two": "iaith rydych yn ei darllen",
-      "languagesLine_few": "ieithoedd rydych yn eu darllen",
-      "languagesLine_many": "ieithoedd rydych yn eu darllen",
-      "languagesLine_other": "ieithoedd rydych yn eu darllen",
+      "languagesLine_few": "iaith rydych yn ei darllen",
+      "languagesLine_many": "iaith rydych yn ei darllen",
+      "languagesLine_other": "iaith rydych yn ei darllen",
       "openedLine_zero": "erthyglau a agorwyd ar eu safleoedd eu hunain",
       "openedLine_one": "erthygl a agorwyd ar ei safle ei hun",
       "openedLine_two": "erthygl a agorwyd ar ei safle ei hun",

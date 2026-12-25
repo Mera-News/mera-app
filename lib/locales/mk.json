@@ -59,7 +59,6 @@
     "deviceNotBound": "Овој телефон не е поврзан со твојата сметка. Врати се за да контактираш со поддршката или ресетирај го телефонот.",
     "firstLaunch": {
       "iosBanner": "Допри Преземи и почекај додека не заврши.",
-      "disclaimerBody": "Здраво, јас сум Мера, и ги наоѓам вестите што ти се важни, додека твоите приватни податоци ги чувам на твојот телефон.",
       "disclaimerTerms": "Со допирање на Се согласувам, ги прифаќаш Условите за користење и Политиката за приватност.",
       "agree": "Се согласувам",
       "privacy": "Политика за приватност",
@@ -262,7 +261,8 @@
       "readKept_one": "Мера прочита {{read}} и задржа само {{formatted}} што е важно за тебе.",
       "readKept_other": "Мера прочита {{read}} и задржа само {{formatted}} што се важни за тебе.",
       "upsell_one": "Надгради за уште повеќе заштеда на време, со Мера да прочита и {{formatted}}.",
-      "upsell_other": "Надгради за уште повеќе заштеда на време, со Мера да прочита и {{formatted}}."
+      "upsell_other": "Надгради за уште повеќе заштеда на време, со Мера да прочита и {{formatted}}.",
+      "readKept_zero": "Мера прочита {{read}} и задржа само {{formatted}} што се важни за тебе."
     },
     "noteHeldToday": "Дневното читање е искористено, па Мера ќе ја напише оваа причина денес по {{time}}.",
     "noteHeldTomorrow": "Дневното читање е искористено, па Мера ќе ја напише оваа причина утре по {{time}}.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} приказна за тебе",
       "stories_other": "{{formatted}} приказни за тебе",
-      "cantReach": "Не можам да стигнам до вестите"
+      "cantReach": "Не можам да стигнам до вестите",
+      "articles_one": "{{formatted}} статија за тебе",
+      "articles_other": "{{formatted}} статии за тебе",
+      "articles_zero": "Сè уште нема статии за тебе",
+      "stories_zero": "{{formatted}} приказни за тебе"
     },
-    "improvingTranslation": "Преводот се подобрува"
+    "improvingTranslation": "Преводот се подобрува",
+    "statsArticles_one": "{{formatted}} статија за тебе,",
+    "statsArticles_other": "{{formatted}} статии за тебе,",
+    "statsArticles_zero": "сè уште нема статии за тебе,",
+    "statsStories_zero": "{{formatted}} приказни за тебе,"
   },
   "relevance": {
     "emergency": "Итно",
@@ -601,18 +609,18 @@
     "cardTitle": "Избери приказни за следење",
     "moreOptions": "Повеќе опции",
     "moreOptionsLoading": "Барам повеќе опции",
-    "moreOptionsAdded_one": "Додадена е 1 опција",
+    "moreOptionsAdded_one": "Додадена е {{count}} опција",
     "moreOptionsAdded_other": "Додадени се {{count}} опции",
     "moreOptionsNone": "Нема нови опции за оваа приказна",
     "moreOptionsFailed": "Не можам да вчитам повеќе опции. Пробај повторно.",
     "follow": "Следи",
-    "followTicked_one": "Следи 1 приказна",
+    "followTicked_one": "Следи {{count}} приказна",
     "followTicked_other": "Следи {{count}} приказни",
     "tryAgain": "Обиди се повторно",
     "rowFollowing": "Следиш",
     "rowAlready": "Веќе следиш",
     "rowFailed": "Не можеше да се следи",
-    "followingAll_one": "Следиш 1 приказна",
+    "followingAll_one": "Следиш {{count}} приказна",
     "followingAll_other": "Следиш {{count}} приказни",
     "followingSome_one": "Следиш {{done}} од {{count}} приказна",
     "followingSome_other": "Следиш {{done}} од {{count}} приказни",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Заштеди уште повеќе време",
         "optional": "Незадолжително",
-        "published": "статии објавени денес ширум светот",
         "publishedNoCount": "Статии објавени денес ширум светот",
         "never": "Никогаш нема да прочиташ сè ова",
         "withNews": "Мера Њуз, бесплатно",
@@ -782,7 +789,9 @@
         "withAi": "Со Мера AI",
         "withAiLine": "Чита и филтрира вести за тебе.",
         "without": "Продолжи без Мера AI",
-        "noCard": "За пробниот период не е потребна платежна картичка."
+        "noCard": "За пробниот период не е потребна платежна картичка.",
+        "published_one": "статија објавена денес ширум светот",
+        "published_other": "статии објавени денес ширум светот"
       }
     }
   },
@@ -809,7 +818,7 @@
     "factRemovedBody": "Мера не можеше да најде вести за темата „{{statement}}“, па го отстрани овој факт. Нема повеќе да се користи во разговорот или во твојот фид. Можеш да го додадеш повторно со поинаков запис.",
     "factRemovedAction": "Додај го повторно",
     "factRemovedDraft": "Запомни за мене: {{statement}}",
-    "factsEndedTitle_one": "Една тема заврши",
+    "factsEndedTitle_one": "{{count}} тема заврши",
     "factsEndedTitle_other": "{{count}} теми завршија",
     "factsEndedBody_one": "Датумот за крај помина, па Мера ја отстрани „{{statements}}“ и нејзините теми. Статиите што веќе ги имате остануваат.",
     "factsEndedBody_other": "Датумите за крај помнаа, па Мера ги отстрани „{{statements}}“ и нивните теми. Статиите што веќе ги имате остануваат.",
@@ -1371,7 +1380,7 @@
     "actionSetFactPlaces": "Промени од каде доаѓаат вестите за ова"
   },
   "publicationVisits": {
-    "badge_one": "Го посетивте {{publication}} еднаш во последните 30 дена",
+    "badge_one": "Го посетивте {{publication}} {{count}} пат во последните 30 дена",
     "badge_other": "Го посетивте {{publication}} {{count}} пати во последните 30 дена",
     "tooltipA11y": "За историјата на читање",
     "tooltipIntro": "Мера ги следи твоите навики при читање. Тие податоци се чуваат на твојот уред, а серверите на Мера никогаш не ги видуваат.",
@@ -1612,7 +1621,7 @@
       "sheetNot": "Не е вклучено: самата вест, вашите факти или вашата сметка.",
       "toastChanges_one": "{{count}} промена е зачувана",
       "toastChanges_other": "{{count}} промени се зачувани",
-      "toastMistakes_one": "Грешката на Мера е забележана",
+      "toastMistakes_one": "{{count}} грешка на Мера е забележана",
       "toastMistakes_other": "{{count}} грешки на Мера се забележани",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "Помалку за ова",
@@ -1666,7 +1675,7 @@
     "titleReplace": "Да се ажурира овој факт?",
     "replace": "Ажурирај",
     "replacesLabel": "Ажурира",
-    "replacesTopics_one": "и нејзината 1 тема",
+    "replacesTopics_one": "и нејзината {{count}} тема",
     "replacesTopics_other": "и нејзините {{count}} теми",
     "replacesNoUndo": "Ажурирањето го брише стариот факт и неговите теми. Ова не може да се врати назад.",
     "replacesLoading": "Проверка што се ажурира",
@@ -2622,7 +2631,7 @@
     "failedA11y": "Темите не можеа да се најдат",
     "emptyDeletable": "Сè уште нема теми. Мера ќе продолжи да обидува денес и ќе го отстрани овој податок ако не најде ниедна.",
     "failed": "Не можам да најдам теми.",
-    "added_one": "Додадена е 1 тема",
+    "added_one": "Додадена е {{count}} тема",
     "added_other": "Додадени се {{count}} теми",
     "nothingNew": "Во моментов нема ништо ново за додавање",
     "moreFailed": "Не можам да најдам теми. Обиди се повторно.",
@@ -2823,7 +2832,7 @@
     "aboutSourceA11y": "За {{source}}",
     "history": "Историја",
     "historyEmpty": "Нема посети овде во последните 30 дена.",
-    "openedCount_one": "Го отворивте {{publisher}} еднаш во последните 30 дена.",
+    "openedCount_one": "Го отворивте {{publisher}} {{count}} пат во последните 30 дена.",
     "openedCount_other": "Го отворивте {{publisher}} {{count}} пати во последните 30 дена.",
     "openedOn": "Отворено {{date}}",
     "openedToday": "Отворено денес",

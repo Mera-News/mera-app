@@ -59,7 +59,6 @@
     "deviceNotBound": "Hierdie foon is nie aan jou rekening gekoppel nie. Gaan terug om ondersteuning te kontak of stel hierdie foon terug.",
     "firstLaunch": {
       "iosBanner": "Tik op Laai af en wag tot dit klaar is.",
-      "disclaimerBody": "Hallo, ek is Mera, en ek vind die nuus wat vir jou saak maak, terwyl jou privaat data op jou foon bly.",
       "disclaimerTerms": "Deur op Ek stem saam te tik, aanvaar jy die Gebruiksvoorwaardes en Privaatheidsbeleid.",
       "agree": "Ek stem saam",
       "privacy": "Privaatheidsbeleid",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak.",
       "readKept_other": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak.",
       "upsell_one": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
-      "upsell_other": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees."
+      "upsell_other": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
+      "readKept_zero": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak."
     },
     "noteHeldToday": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} vandag.",
     "noteHeldTomorrow": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} môre.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} storie vir jou",
       "stories_other": "{{formatted}} stories vir jou",
-      "cantReach": "Kan nie die nuus bereik nie"
+      "cantReach": "Kan nie die nuus bereik nie",
+      "articles_one": "{{formatted}} artikel vir jou",
+      "articles_other": "{{formatted}} artikels vir jou",
+      "articles_zero": "Nog geen artikels vir jou",
+      "stories_zero": "{{formatted}} stories vir jou"
     },
-    "improvingTranslation": "Verbeter tans vertaling"
+    "improvingTranslation": "Verbeter tans vertaling",
+    "statsArticles_one": "{{formatted}} artikel vir jou,",
+    "statsArticles_other": "{{formatted}} artikels vir jou,",
+    "statsArticles_zero": "nog geen artikels vir jou nie,",
+    "statsStories_zero": "{{formatted}} stories vir jou,"
   },
   "relevance": {
     "emergency": "Noodgeval",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Bespaar nog meer tyd",
         "optional": "Opsioneel",
-        "published": "artikels wat vandag wêreldwyd gepubliseer is",
         "publishedNoCount": "Artikels wat vandag wêreldwyd gepubliseer is",
         "never": "Jy sal nooit al hierdie nuus lees nie",
         "withNews": "Mera News, gratis",
@@ -782,7 +789,9 @@
         "withAi": "Met Mera KI",
         "withAiLine": "Lees en filtreer nuus vir jou",
         "without": "Gaan voort sonder Mera KI",
-        "noCard": "Geen kaart nodig vir die proef nie."
+        "noCard": "Geen kaart nodig vir die proef nie.",
+        "published_one": "artikel wat vandag wêreldwyd gepubliseer is",
+        "published_other": "artikels wat vandag wêreldwyd gepubliseer is"
       }
     }
   },

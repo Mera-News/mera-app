@@ -59,7 +59,6 @@
     "deviceNotBound": "Ponsel ini tidak terhubung ke akun Anda. Kembali untuk menghubungi dukungan atau mereset ponsel ini.",
     "firstLaunch": {
       "iosBanner": "Ketuk Unduh dan tunggu sampai selesai.",
-      "disclaimerBody": "Halo, saya Mera, dan saya menemukan berita yang penting bagi Anda sambil menjaga profil dan obrolan Anda tetap pribadi di ponsel Anda.",
       "disclaimerTerms": "Dengan mengetuk Saya setuju, Anda menerima Ketentuan Layanan dan Kebijakan Privasi.",
       "agree": "Saya setuju",
       "privacy": "Kebijakan Privasi",
@@ -260,9 +259,13 @@
     "bar": {
       "stories_zero": "Belum ada berita untuk Anda",
       "stories_other": "{{formatted}} berita untuk Anda",
-      "cantReach": "Tidak dapat menjangkau berita saat ini"
+      "cantReach": "Tidak dapat menjangkau berita saat ini",
+      "articles_other": "{{formatted}} artikel untuk Anda",
+      "articles_zero": "Belum ada artikel untuk Anda"
     },
-    "improvingTranslation": "Menyempurnakan terjemahan"
+    "improvingTranslation": "Menyempurnakan terjemahan",
+    "statsArticles_other": "{{formatted}} artikel berita untuk Anda,",
+    "statsArticles_zero": "belum ada artikel berita untuk Anda,"
   },
   "relevance": {
     "emergency": "Darurat",
@@ -397,7 +400,6 @@
       "trial": {
         "title": "Hemat waktu Anda lebih banyak lagi",
         "optional": "Opsional",
-        "published": "artikel diterbitkan di seluruh dunia hari ini",
         "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
         "never": "Anda tidak akan pernah sempat membaca semuanya",
         "withNews": "Mera News, gratis",
@@ -405,7 +407,8 @@
         "withAi": "Dengan Mera AI",
         "withAiLine": "Membaca dan menyaring berita untuk Anda",
         "without": "Lanjutkan tanpa Mera AI",
-        "noCard": "Tidak perlu kartu pembayaran untuk uji coba."
+        "noCard": "Tidak perlu kartu pembayaran untuk uji coba.",
+        "published_other": "artikel diterbitkan di seluruh dunia hari ini"
       }
     }
   },
@@ -1197,7 +1200,8 @@
     },
     "checkGap": "Mera tidak dapat memeriksa antara {{from}} dan {{to}}",
     "addAsFactInstead": "Tambahkan sebagai fakta",
-    "trendingThisYear": "Sedang tren tahun ini"
+    "trendingThisYear": "Sedang tren tahun ini",
+    "updatesBadge_other": "{{count}} baru"
   },
   "notificationCenter": {
     "empty": "Anda sudah mengikuti semua update",

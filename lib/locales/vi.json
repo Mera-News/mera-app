@@ -59,7 +59,6 @@
     "deviceNotBound": "Điện thoại này chưa được liên kết với tài khoản của bạn. Hãy quay lại để liên hệ bộ phận hỗ trợ hoặc đặt lại điện thoại này.",
     "firstLaunch": {
       "iosBanner": "Chạm vào Tải xuống và đợi đến khi xong.",
-      "disclaimerBody": "Xin chào, tôi là Mera, người tìm những tin tức quan trọng với bạn, đồng thời giữ hồ sơ và các cuộc trò chuyện của bạn riêng tư ngay trên điện thoại.",
       "disclaimerTerms": "Khi bạn chạm Tôi đồng ý, bạn chấp nhận Điều khoản dịch vụ và Chính sách bảo mật.",
       "agree": "Tôi đồng ý",
       "privacy": "Chính sách bảo mật",
@@ -262,9 +261,13 @@
       "stories_zero": "Chưa có tin nào dành cho bạn",
       "stories_one": "{{formatted}} tin dành cho bạn",
       "stories_other": "{{formatted}} tin dành cho bạn",
-      "cantReach": "Hiện không thể tải tin tức"
+      "cantReach": "Hiện không thể tải tin tức",
+      "articles_other": "{{formatted}} bài báo dành cho bạn",
+      "articles_zero": "Chưa có bài báo nào dành cho bạn"
     },
-    "improvingTranslation": "Đang cải thiện bản dịch"
+    "improvingTranslation": "Đang cải thiện bản dịch",
+    "statsArticles_other": "{{formatted}} bài báo dành cho bạn,",
+    "statsArticles_zero": "chưa có bài báo nào dành cho bạn,"
   },
   "relevance": {
     "emergency": "Khẩn cấp",
@@ -399,7 +402,6 @@
       "trial": {
         "title": "Tiết kiệm thời gian hơn nữa",
         "optional": "Không bắt buộc",
-        "published": "bài báo được đăng trên toàn thế giới hôm nay",
         "publishedNoCount": "Bài báo được đăng trên toàn thế giới hôm nay",
         "never": "Bạn sẽ không bao giờ đọc hết tất cả những tin này",
         "withNews": "Mera News, miễn phí",
@@ -407,7 +409,8 @@
         "withAi": "Với Mera AI",
         "withAiLine": "Đọc và lọc tin tức cho bạn",
         "without": "Tiếp tục không dùng Mera AI",
-        "noCard": "Không cần thẻ thanh toán để dùng thử."
+        "noCard": "Không cần thẻ thanh toán để dùng thử.",
+        "published_other": "bài báo được đăng trên toàn thế giới hôm nay"
       }
     }
   },
@@ -1201,7 +1204,8 @@
     },
     "checkGap": "Mera không thể kiểm tra từ {{from}} đến {{to}}",
     "addAsFactInstead": "Thêm như một sự kiện",
-    "trendingThisYear": "Đang thịnh hành năm nay"
+    "trendingThisYear": "Đang thịnh hành năm nay",
+    "updatesBadge_other": "{{count}} mới"
   },
   "notificationCenter": {
     "empty": "Bạn đã xem hết rồi",

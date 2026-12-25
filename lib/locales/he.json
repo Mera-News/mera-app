@@ -59,7 +59,6 @@
     "deviceNotBound": "הטלפון הזה אינו מקושר לחשבון שלך. חזור כדי לפנות לתמיכה או אפס את הטלפון הזה.",
     "firstLaunch": {
       "iosBanner": "הקש על הורדה והמתן עד שההורדה תסתיים.",
-      "disclaimerBody": "היי, אני מירה, ואני מוצאת את החדשות שחשובות לך, תוך שמירה על המידע הפרטי שלך בטלפון שלך.",
       "disclaimerTerms": "בהקשה על מסכים, אתה מקבל את תנאי השימוש ואת מדיניות הפרטיות.",
       "agree": "מסכים",
       "privacy": "מדיניות פרטיות",
@@ -278,7 +277,8 @@
       "readKept_other": "מירה קראה {{read}} ושמרה רק {{formatted}} שחשובות לך.",
       "upsell_one": "שדרג כדי לחסוך עוד יותר זמן, ותן למירה לקרוא גם את {{formatted}}.",
       "upsell_two": "שדרג כדי לחסוך עוד יותר זמן, ותן למירה לקרוא גם את {{formatted}}.",
-      "upsell_other": "שדרג כדי לחסוך עוד יותר זמן, ותן למירה לקרוא גם את {{formatted}}."
+      "upsell_other": "שדרג כדי לחסוך עוד יותר זמן, ותן למירה לקרוא גם את {{formatted}}.",
+      "readKept_zero": "מירה קראה {{read}} ושמרה רק {{formatted}} שחשובות לך."
     },
     "noteHeldToday": "השימוש היומי נגמר, אז מירה תכתוב את הסיבה הזו אחרי {{time}} היום.",
     "noteHeldTomorrow": "השימוש היומי נגמר, אז מירה תכתוב את הסיבה הזו אחרי {{time}} מחר.",
@@ -334,9 +334,19 @@
       "stories_one": "{{formatted}} סיפור בשבילך",
       "stories_two": "{{formatted}} סיפורים בשבילך",
       "stories_other": "{{formatted}} סיפורים בשבילך",
-      "cantReach": "לא מצליחים להגיע לחדשות"
+      "cantReach": "לא מצליחים להגיע לחדשות",
+      "articles_one": "{{formatted}} כתבה בשבילך",
+      "articles_two": "{{formatted}} כתבות בשבילך",
+      "articles_other": "{{formatted}} כתבות בשבילך",
+      "articles_zero": "אין עדיין כתבות בשבילך",
+      "stories_zero": "{{formatted}} סיפורים בשבילך"
     },
-    "improvingTranslation": "התרגום משתפר"
+    "improvingTranslation": "התרגום משתפר",
+    "statsArticles_one": "{{formatted}} כתבה בשבילך,",
+    "statsArticles_two": "{{formatted}} כתבות בשבילך,",
+    "statsArticles_other": "{{formatted}} כתבות בשבילך,",
+    "statsArticles_zero": "אין עדיין כתבות בשבילך,",
+    "statsStories_zero": "{{formatted}} סיפורים בשבילך,"
   },
   "relevance": {
     "emergency": "חירום",
@@ -684,7 +694,8 @@
     },
     "checkGap": "מירה לא הצליחה לבדוק בין {{from}} ל-{{to}}",
     "addAsFactInstead": "במקום זאת, הוסף כעובדה",
-    "trendingThisYear": "פופולרי השנה"
+    "trendingThisYear": "פופולרי השנה",
+    "updatesBadge_two": "{{count}} חדשות"
   },
   "notificationCenter": {
     "empty": "אין עוד מה לראות כאן",
@@ -804,7 +815,6 @@
       "trial": {
         "title": "חסוך עוד יותר זמן",
         "optional": "אופציונלי",
-        "published": "כתבות שפורסמו ברחבי העולם היום",
         "publishedNoCount": "כתבות שפורסמו ברחבי העולם היום",
         "never": "לעולם לא תצליח לקרוא את כל זה",
         "withNews": "מירה ניוז, בחינם",
@@ -812,7 +822,10 @@
         "withAi": "עם מירה AI",
         "withAiLine": "קוראת ומסננת חדשות בשבילך",
         "without": "המשך בלי מירה AI",
-        "noCard": "לא צריך כרטיס אשראי לתקופת הניסיון."
+        "noCard": "לא צריך כרטיס אשראי לתקופת הניסיון.",
+        "published_one": "כתבה שפורסמה ברחבי העולם היום",
+        "published_two": "כתבות שפורסמו ברחבי העולם היום",
+        "published_other": "כתבות שפורסמו ברחבי העולם היום"
       }
     }
   },

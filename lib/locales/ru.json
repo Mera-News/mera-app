@@ -59,7 +59,6 @@
     "deviceNotBound": "Этот телефон не привязан к вашему аккаунту. Вернитесь, чтобы связаться с поддержкой или сбросить этот телефон.",
     "firstLaunch": {
       "iosBanner": "Нажмите «Загрузить» и дождитесь окончания.",
-      "disclaimerBody": "Привет, я Мера, и я нахожу новости, которые важны для вас, пока ваш профиль и чаты остаются приватными на вашем телефоне.",
       "disclaimerTerms": "Нажимая «Я согласен», вы принимаете Условия использования и Политику конфиденциальности.",
       "agree": "Я согласен",
       "privacy": "Политика конфиденциальности",
@@ -323,9 +322,25 @@
       "stories_zero": "Для вас пока нет материалов",
       "stories_one": "{{formatted}} материал для вас",
       "stories_other": "{{formatted}} материалов для вас",
-      "cantReach": "Сейчас не получается загрузить новости"
+      "cantReach": "Сейчас не получается загрузить новости",
+      "articles_one": "{{formatted}} статья для вас",
+      "articles_few": "{{formatted}} статьи для вас",
+      "articles_many": "{{formatted}} статей для вас",
+      "articles_other": "{{formatted}} статей для вас",
+      "articles_zero": "Для вас пока нет статей",
+      "stories_few": "{{formatted}} материала для вас",
+      "stories_many": "{{formatted}} материалов для вас"
     },
-    "improvingTranslation": "Улучшаем перевод"
+    "improvingTranslation": "Улучшаем перевод",
+    "statsArticles_one": "{{formatted}} статья в вашей Ленте,",
+    "statsArticles_few": "{{formatted}} статьи в вашей Ленте,",
+    "statsArticles_many": "{{formatted}} статей в вашей Ленте,",
+    "statsArticles_other": "{{formatted}} статей в вашей Ленте,",
+    "statsArticles_zero": "в вашей Ленте пока нет статей,",
+    "newStoriesPill_few": "{{count}} новых материала",
+    "newStoriesPill_many": "{{count}} новых материалов",
+    "newStoriesPillA11y_few": "Показать {{count}} новых материала",
+    "newStoriesPillA11y_many": "Показать {{count}} новых материалов"
   },
   "relevance": {
     "emergency": "Экстренное",
@@ -460,7 +475,6 @@
       "trial": {
         "title": "Экономьте ещё больше времени",
         "optional": "Необязательно",
-        "published": "статей опубликовано сегодня по всему миру",
         "publishedNoCount": "Статьи, опубликованные сегодня по всему миру",
         "never": "Всё это всё равно не прочитать никому",
         "withNews": "Мера Ньюс, бесплатно",
@@ -468,7 +482,11 @@
         "withAi": "С Мера AI",
         "withAiLine": "Читает и фильтрует новости за вас",
         "without": "Продолжить без Мера AI",
-        "noCard": "Карта для пробной версии не нужна."
+        "noCard": "Карта для пробной версии не нужна.",
+        "published_one": "статья опубликована сегодня по всему миру",
+        "published_few": "статьи опубликованы сегодня по всему миру",
+        "published_many": "статей опубликовано сегодня по всему миру",
+        "published_other": "статей опубликовано сегодня по всему миру"
       }
     }
   },
@@ -495,7 +513,7 @@
     "factRemovedBody": "Мера не смогла найти темы для новостей по запросу «{{statement}}», поэтому удалила этот факт. Он больше не будет использоваться в чате и в вашей ленте. Вы можете добавить его обратно, сформулировав иначе.",
     "factRemovedAction": "Добавить обратно",
     "factRemovedDraft": "Запомни обо мне: {{statement}}",
-    "factsEndedTitle_one": "Закончился 1 факт",
+    "factsEndedTitle_one": "Закончился {{count}} факт",
     "factsEndedTitle_few": "Закончились {{count}} факта",
     "factsEndedTitle_many": "Закончились {{count}} фактов",
     "factsEndedTitle_other": "Закончились {{count}} фактов",
@@ -964,7 +982,7 @@
     "actionSetFactPlaces": "Изменить, откуда приходят новости об этом"
   },
   "publicationVisits": {
-    "badge_one": "Вы посетили {{publication}} один раз за последние 30 дней",
+    "badge_one": "Вы посетили {{publication}} {{count}} раз за последние 30 дней",
     "badge_other": "Вы посетили {{publication}} {{count}} раз за последние 30 дней",
     "tooltipA11y": "Об истории чтения",
     "tooltipIntro": "Мера отслеживает ваши привычки чтения для вас. Эта запись хранится на вашем устройстве, а серверы Меры её не видят.",
@@ -1287,7 +1305,11 @@
     },
     "checkGap": "Мера не смогла проверить период между {{from}} и {{to}}",
     "addAsFactInstead": "Вместо этого добавить как факт",
-    "trendingThisYear": "В тренде в этом году"
+    "trendingThisYear": "В тренде в этом году",
+    "updatesBadge_one": "{{count}} новая",
+    "updatesBadge_few": "{{count}} новые",
+    "updatesBadge_many": "{{count}} новых",
+    "updatesBadge_other": "{{count}} новых"
   },
   "notificationCenter": {
     "empty": "Вы всё просмотрели",
@@ -1479,7 +1501,7 @@
       "toastChanges_few": "Сохранено изменений: {{count}}",
       "toastChanges_many": "Сохранено изменений: {{count}}",
       "toastChanges_other": "Сохранено изменений: {{count}}",
-      "toastMistakes_one": "Ошибка Меры отмечена",
+      "toastMistakes_one": "Отмечена {{count}} ошибка Меры",
       "toastMistakes_few": "Отмечено ошибок Меры: {{count}}",
       "toastMistakes_many": "Отмечено ошибок Меры: {{count}}",
       "toastMistakes_other": "Отмечено ошибок Меры: {{count}}",
@@ -2652,7 +2674,7 @@
     "titleReplace": "Обновить этот факт?",
     "replace": "Обновить",
     "replacesLabel": "Что обновится",
-    "replacesTopics_one": "и её 1 тему",
+    "replacesTopics_one": "и её {{count}} тему",
     "replacesTopics_other": "и её {{count}} тем",
     "replacesNoUndo": "Обновление удалит старый факт и его темы. Отменить это нельзя.",
     "replacesLoading": "Проверяем, что это обновит",
@@ -2933,7 +2955,7 @@
     "history": "История",
     "historyEmpty": "За последние 30 дней визитов сюда не было.",
     "openedCount_one": "Вы открывали {{publisher}} {{count}} раз за последние 30 дней.",
-    "openedCount_few": "Вы открывали {{publisher}} {{count}} раз за последние 30 дней.",
+    "openedCount_few": "Вы открывали {{publisher}} {{count}} раза за последние 30 дней.",
     "openedCount_many": "Вы открывали {{publisher}} {{count}} раз за последние 30 дней.",
     "openedCount_other": "Вы открывали {{publisher}} {{count}} раз за последние 30 дней.",
     "openedOn": "Открыто {{date}}",

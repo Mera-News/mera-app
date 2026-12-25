@@ -59,7 +59,6 @@
     "deviceNotBound": "この電話はあなたのアカウントに紐付いていません。戻ってサポートに問い合わせるか、この電話をリセットしてください。",
     "firstLaunch": {
       "iosBanner": "「ダウンロード」をタップして、完了するまでお待ちください。",
-      "disclaimerBody": "こんにちは、メラです、あなたにとって大切なニュースを見つけながら、プロフィールとチャットをスマホの中でプライベートに保ちます。",
       "disclaimerTerms": "「同意する」をタップすると、利用規約とプライバシーポリシーに同意したことになります。",
       "agree": "同意する",
       "privacy": "プライバシーポリシー",
@@ -260,9 +259,13 @@
     "bar": {
       "stories_zero": "おすすめの記事はまだありません",
       "stories_other": "おすすめの記事 {{formatted}} 件",
-      "cantReach": "ニュースを取得できません"
+      "cantReach": "ニュースを取得できません",
+      "articles_other": "{{formatted}}件のあなた向けの記事",
+      "articles_zero": "まだあなた向けの記事はありません"
     },
-    "improvingTranslation": "翻訳を改善しています"
+    "improvingTranslation": "翻訳を改善しています",
+    "statsArticles_other": "{{formatted}}件の記事があなたのために選ばれており、",
+    "statsArticles_zero": "あなたのための記事はまだありません、"
   },
   "relevance": {
     "emergency": "緊急",
@@ -397,7 +400,6 @@
       "trial": {
         "title": "もっと時間を節約しましょう",
         "optional": "任意",
-        "published": "件の記事が本日、世界中で公開されました",
         "publishedNoCount": "本日世界中で公開された記事",
         "never": "すべてを読むのは誰にとっても無理です",
         "withNews": "メラニュース、無料",
@@ -405,7 +407,8 @@
         "withAi": "メラ AIで",
         "withAiLine": "ニュースを読み、絞り込んでくれます",
         "without": "メラ AI なしで続ける",
-        "noCard": "お支払い用のカードは必要ありません。"
+        "noCard": "お支払い用のカードは必要ありません。",
+        "published_other": "件の記事が本日、世界中で公開されました"
       }
     }
   },
@@ -1197,7 +1200,8 @@
     },
     "checkGap": "メラは{{from}}から{{to}}の間を確認できませんでした",
     "addAsFactInstead": "代わりに事実として追加する",
-    "trendingThisYear": "今年話題"
+    "trendingThisYear": "今年話題",
+    "updatesBadge_other": "新着{{count}}件"
   },
   "notificationCenter": {
     "empty": "すべて確認済みです",

@@ -59,7 +59,6 @@
     "deviceNotBound": "Ky telefon nuk është i lidhur me llogarinë tënde. Kthehu për të kontaktuar mbështetjen ose rivendos këtë telefon.",
     "firstLaunch": {
       "iosBanner": "Trokit Shkarko dhe prit deri sa të përfundojë.",
-      "disclaimerBody": "Përshëndetje, unë jam Mera, dhe gjej lajmet që kanë rëndësi për ty, duke mbajtur të dhënat e tua private në telefonin tënd.",
       "disclaimerTerms": "Duke trokitur Pranoj, pranon Kushtet e përdorimit dhe Politikën e privatësisë.",
       "agree": "Pranoj",
       "privacy": "Politika e privatësisë",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera lexoi {{read}} dhe mbajti vetëm {{formatted}} që të intereson.",
       "readKept_other": "Mera lexoi {{read}} dhe mbajti vetëm {{formatted}} që të interesojnë.",
       "upsell_one": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}.",
-      "upsell_other": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}."
+      "upsell_other": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}.",
+      "readKept_zero": "Mera lexoi {{read}} dhe mbajti vetëm {{formatted}} që të interesojnë."
     },
     "noteHeldToday": "Leximi i sotëm është shfrytëzuar, ndaj Mera do të shkruajë arsyen pas {{time}} sot.",
     "noteHeldTomorrow": "Leximi i sotëm është shfrytëzuar, ndaj Mera do të shkruajë arsyen pas {{time}} nesër.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} lajm për ty",
       "stories_other": "{{formatted}} lajme për ty",
-      "cantReach": "Nuk mund të arrihen lajmet"
+      "cantReach": "Nuk mund të arrihen lajmet",
+      "articles_one": "{{formatted}} artikull për ty",
+      "articles_other": "{{formatted}} artikuj për ty",
+      "articles_zero": "Ende nuk ka artikuj për ty",
+      "stories_zero": "{{formatted}} lajme për ty"
     },
-    "improvingTranslation": "Përkthimi po përmirësohet"
+    "improvingTranslation": "Përkthimi po përmirësohet",
+    "statsArticles_one": "{{formatted}} artikull për ty,",
+    "statsArticles_other": "{{formatted}} artikuj për ty,",
+    "statsArticles_zero": "ende pa artikuj për ty,",
+    "statsStories_zero": "{{formatted}} lajme për ty,"
   },
   "relevance": {
     "emergency": "Emergjencë",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Kurso edhe më shumë kohë",
         "optional": "Opsionale",
-        "published": "artikuj të publikuar në mbarë botën sot",
         "publishedNoCount": "Artikuj të publikuar në mbarë botën sot",
         "never": "Nuk do t'i lexosh kurrë gjithçka",
         "withNews": "Mera News, falas",
@@ -782,7 +789,9 @@
         "withAi": "Me Mera AI",
         "withAiLine": "Lexon dhe filtron lajmet për ty",
         "without": "Vazhdo pa Mera AI",
-        "noCard": "Nuk të duhet kartë pagese për provën."
+        "noCard": "Nuk të duhet kartë pagese për provën.",
+        "published_one": "artikull i publikuar në mbarë botën sot",
+        "published_other": "artikuj të publikuar në mbarë botën sot"
       }
     }
   },

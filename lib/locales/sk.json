@@ -59,7 +59,6 @@
     "deviceNotBound": "Tento telefón nie je prepojený s vaším účtom. Vráťte sa a kontaktujte podporu alebo tento telefón resetujte.",
     "firstLaunch": {
       "iosBanner": "Klepnite na Stiahnuť a počkajte, kým sa dokončí.",
-      "disclaimerBody": "Dobrý deň, ja som Mera a nájdem pre vás správy, na ktorých vám záleží, a vaše súkromné údaje zostanú v telefóne.",
       "disclaimerTerms": "Klepnutím na Súhlasím prijímate Podmienky používania a Zásady ochrany osobných údajov.",
       "agree": "Súhlasím",
       "privacy": "Zásady ochrany osobných údajov",
@@ -294,7 +293,8 @@
       "upsell_one": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbeh.",
       "upsell_few": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehy.",
       "upsell_many": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
-      "upsell_other": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov."
+      "upsell_other": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
+      "readKept_zero": "Mera prečítala {{read}} a nechala si len {{formatted}}, ktoré sú pre vás dôležité."
     },
     "noteHeldToday": "Dnešné čítanie je vyčerpané, takže Mera napíše tento dôvod dnes po {{time}}.",
     "noteHeldTomorrow": "Dnešné čítanie je vyčerpané, takže Mera napíše tento dôvod zajtra po {{time}}.",
@@ -357,9 +357,21 @@
       "stories_few": "{{formatted}} príbehy pre vás",
       "stories_many": "{{formatted}} príbehov pre vás",
       "stories_other": "{{formatted}} príbehov pre vás",
-      "cantReach": "Nepodarilo sa načítať správy"
+      "cantReach": "Nepodarilo sa načítať správy",
+      "articles_one": "{{formatted}} článok pre vás",
+      "articles_few": "{{formatted}} články pre vás",
+      "articles_many": "{{formatted}} články pre vás",
+      "articles_other": "{{formatted}} článkov pre vás",
+      "articles_zero": "Zatiaľ pre vás žiadne články",
+      "stories_zero": "{{formatted}} príbehov pre vás"
     },
-    "improvingTranslation": "Vylepšovanie prekladu"
+    "improvingTranslation": "Vylepšovanie prekladu",
+    "statsArticles_one": "{{formatted}} článok pre vás,",
+    "statsArticles_few": "{{formatted}} články pre vás,",
+    "statsArticles_many": "{{formatted}} články pre vás,",
+    "statsArticles_other": "{{formatted}} článkov pre vás,",
+    "statsArticles_zero": "zatiaľ pre vás nie sú žiadne články,",
+    "statsStories_zero": "{{formatted}} príbehov pre vás,"
   },
   "relevance": {
     "emergency": "Naliehavé",
@@ -714,7 +726,9 @@
     },
     "checkGap": "Mera nemohla skontrolovať obdobie medzi {{from}} a {{to}}",
     "addAsFactInstead": "Namiesto toho pridať ako fakt",
-    "trendingThisYear": "Tento rok populárne"
+    "trendingThisYear": "Tento rok populárne",
+    "updatesBadge_few": "{{count}} nové",
+    "updatesBadge_many": "{{count}} nové"
   },
   "notificationCenter": {
     "empty": "Máte všetko prečítané",
@@ -834,7 +848,6 @@
       "trial": {
         "title": "Ušetrite ešte viac času",
         "optional": "Voliteľné",
-        "published": "článkov publikovaných dnes na celom svete",
         "publishedNoCount": "Články publikované dnes na celom svete",
         "never": "Nikdy neprečítate všetky tieto správy",
         "withNews": "Mera News, zadarmo",
@@ -842,7 +855,11 @@
         "withAi": "S Mera AI",
         "withAiLine": "Číta a filtruje správy za vás",
         "without": "Pokračovať bez Mera AI",
-        "noCard": "Na skúšobnú verziu nie je potrebná karta."
+        "noCard": "Na skúšobnú verziu nie je potrebná karta.",
+        "published_one": "článok publikovaný dnes na celom svete",
+        "published_few": "články publikované dnes na celom svete",
+        "published_many": "článkov publikovaných dnes na celom svete",
+        "published_other": "článkov publikovaných dnes na celom svete"
       }
     }
   },
@@ -1154,12 +1171,12 @@
     "doneDescription_one": "{{count}} položka bola uložená.",
     "doneDescription_few": "{{count}} položky boli uložené.",
     "doneDescription_many": "{{count}} položiek bolo uložených.",
-    "doneDescription_other": "{{count}} položky boli uložené.",
+    "doneDescription_other": "{{count}} položiek bolo uložených.",
     "restoredTitle": "Obnovenie dokončené",
     "restoredDescription_one": "{{count}} položka bola obnovená v tomto zariadení.",
     "restoredDescription_few": "{{count}} položky boli obnovené v tomto zariadení.",
     "restoredDescription_many": "{{count}} položiek bolo obnovených v tomto zariadení.",
-    "restoredDescription_other": "{{count}} položky boli obnovené v tomto zariadení.",
+    "restoredDescription_other": "{{count}} položiek bolo obnovených v tomto zariadení.",
     "backgroundRestricted": "Obnovenie aplikácie na pozadí je vypnuté, takže zálohy nemôžu bežať samy od seba. Použite Zálohovať teraz alebo ho zapnite v nastaveniach zariadenia.",
     "restoreWhereTitle": "Kde je vaša záloha",
     "restoreWhereDescription": "Vyberte, kde ste ju uložili. Pred nahradením uvidíte, čo tam je.",
@@ -1687,11 +1704,11 @@
       "toastChanges_one": "{{count}} zmena uložená",
       "toastChanges_few": "{{count}} zmeny uložené",
       "toastChanges_many": "{{count}} zmien uložených",
-      "toastChanges_other": "{{count}} zmeny uložené",
+      "toastChanges_other": "{{count}} zmien uložených",
       "toastMistakes_one": "Chyba, ktorú spravila Mera, zapísaná",
       "toastMistakes_few": "{{count}} chyby, ktoré spravila Mera, zapísané",
       "toastMistakes_many": "{{count}} chýb, ktoré spravila Mera, zapísaných",
-      "toastMistakes_other": "{{count}} chyby, ktoré spravila Mera, zapísané",
+      "toastMistakes_other": "{{count}} chýb, ktoré spravila Mera, zapísaných",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "Menej o tomto",
       "answerBigOnly": "Len veľké správy",
@@ -1701,7 +1718,7 @@
       "toastMistakeCount_one": "{{count}} chyba zapísaná",
       "toastMistakeCount_few": "{{count}} chyby zapísané",
       "toastMistakeCount_many": "{{count}} chýb zapísaných",
-      "toastMistakeCount_other": "{{count}} chyby zapísané",
+      "toastMistakeCount_other": "{{count}} chýb zapísaných",
       "prefillReasonNotAbout": "Článok nezodpovedá záujmu, pre ktorý sa zobrazil",
       "prefillStoryNoLanguage": "Článok z: {{site}}, {{country}}.",
       "prefillStoryNoCountry": "Článok z: {{site}}, v jazyku {{language}}.",
@@ -1723,7 +1740,7 @@
     "discardAllWarning_one": "Odstráni sa {{count}} údaj a všetky jeho témy. Nedá sa to vrátiť späť.",
     "discardAllWarning_few": "Odstránia sa {{count}} údaje a všetky ich témy. Nedá sa to vrátiť späť.",
     "discardAllWarning_many": "Odstráni sa {{count}} údajov a všetky ich témy. Nedá sa to vrátiť späť.",
-    "discardAllWarning_other": "Odstránia sa {{count}} údaje a všetky ich témy. Nedá sa to vrátiť späť.",
+    "discardAllWarning_other": "Odstránia sa {{count}} údajov a všetky ich témy. Nedá sa to vrátiť späť.",
     "delete": "Odstrániť tému",
     "undo": "Späť",
     "settledTitle": "Témy uložené",

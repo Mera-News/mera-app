@@ -59,7 +59,6 @@
     "deviceNotBound": "Níl an fón seo nasctha le do chuntas. Gabh ar ais chun teagmháil a dhéanamh le tacaíocht nó athshocraigh an fón seo.",
     "firstLaunch": {
       "iosBanner": "Tapáil Íoslódáil agus fan go dtí go bhfuil sé críochnaithe.",
-      "disclaimerBody": "Dia duit, is mise Mera, agus aimsím an nuacht a bhaineann leatsa agus coinním do shonraí príobháideacha ar do fhón.",
       "disclaimerTerms": "Trí thapáil Aontaím, glacann tú le Téarmaí úsáide agus Beartas príobháideachta.",
       "agree": "Aontaím",
       "privacy": "Beartas príobháideachta",
@@ -255,12 +254,12 @@
       "upgradeBodyStarter_one": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
       "upgradeBodyStarter_two": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
       "upgradeBodyStarter_few": "Léann Saor in aisce {{count}} huaire níos lú ná Aonair gach lá.",
-      "upgradeBodyStarter_many": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
+      "upgradeBodyStarter_many": "Léann Saor in aisce {{count}} n-uaire níos lú ná Aonair gach lá.",
       "upgradeBodyStarter_other": "Léann Saor in aisce {{count}} uair níos lú ná Aonair gach lá.",
       "upgradeBodyIndividual_one": "Léann Professional {{count}} uair níos mó gach lá.",
       "upgradeBodyIndividual_two": "Léann Professional {{count}} uair níos mó gach lá.",
-      "upgradeBodyIndividual_few": "Léann Professional {{count}} uair níos mó gach lá.",
-      "upgradeBodyIndividual_many": "Léann Professional {{count}} uair níos mó gach lá.",
+      "upgradeBodyIndividual_few": "Léann Professional {{count}} huaire níos mó gach lá.",
+      "upgradeBodyIndividual_many": "Léann Professional {{count}} n-uaire níos mó gach lá.",
       "upgradeBodyIndividual_other": "Léann Professional {{count}} uair níos mó gach lá."
     },
     "show": {
@@ -310,7 +309,8 @@
       "upsell_two": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
       "upsell_few": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
       "upsell_many": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
-      "upsell_other": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin."
+      "upsell_other": "Uasghrádaigh chun níos mó ama a shábháil trí ligean do Mera {{formatted}} alt a léamh freisin.",
+      "readKept_zero": "Léigh Mera {{read}} agus choinnigh sé {{formatted}} alt a bhfuil tábhacht leat."
     },
     "noteHeldToday": "Tá léitheoireacht an lae caite, mar sin scríobhfaidh Mera an chúis seo tar éis {{time}} inniu.",
     "noteHeldTomorrow": "Tá léitheoireacht an lae caite, mar sin scríobhfaidh Mera an chúis seo tar éis {{time}} amárach.",
@@ -380,9 +380,23 @@
       "stories_few": "{{formatted}} scéal duit",
       "stories_many": "{{formatted}} scéal duit",
       "stories_other": "{{formatted}} scéal duit",
-      "cantReach": "Ní féidir an nuacht a bhaint amach"
+      "cantReach": "Ní féidir an nuacht a bhaint amach",
+      "articles_one": "{{formatted}} alt duit",
+      "articles_two": "{{formatted}} alt duit",
+      "articles_few": "{{formatted}} alt duit",
+      "articles_many": "{{formatted}} alt duit",
+      "articles_other": "{{formatted}} alt duit",
+      "articles_zero": "Níl aon alt duit fós",
+      "stories_zero": "{{formatted}} scéal duit"
     },
-    "improvingTranslation": "Aistriúchán á fheabhsú"
+    "improvingTranslation": "Aistriúchán á fheabhsú",
+    "statsArticles_one": "{{formatted}} alt duit,",
+    "statsArticles_two": "{{formatted}} alt duit,",
+    "statsArticles_few": "{{formatted}} alt duit,",
+    "statsArticles_many": "{{formatted}} alt duit,",
+    "statsArticles_other": "{{formatted}} alt duit,",
+    "statsArticles_zero": "níl aon alt duit fós,",
+    "statsStories_zero": "{{formatted}} scéal duit,"
   },
   "relevance": {
     "emergency": "Éigeantas",
@@ -576,7 +590,7 @@
       "count_one": "{{count}} scéal faoi {{topic}}",
       "count_two": "{{count}} scéal faoi {{topic}}",
       "count_few": "{{count}} scéalta faoi {{topic}}",
-      "count_many": "{{count}} scéalta faoi {{topic}}",
+      "count_many": "{{count}} scéal faoi {{topic}}",
       "count_other": "{{count}} scéal faoi {{topic}}"
     },
     "topic": {
@@ -682,7 +696,7 @@
     "moreOptionsAdded_one": "Cuireadh 1 rogha eile leis",
     "moreOptionsAdded_two": "Cuireadh {{count}} rogha eile leis",
     "moreOptionsAdded_few": "Cuireadh {{count}} roghanna eile leis",
-    "moreOptionsAdded_many": "Cuireadh {{count}} roghanna eile leis",
+    "moreOptionsAdded_many": "Cuireadh {{count}} rogha eile leis",
     "moreOptionsAdded_other": "Cuireadh {{count}} rogha eile leis",
     "moreOptionsNone": "Níl aon rogha nua don scéal seo",
     "moreOptionsFailed": "Níorbh fhéidir tuilleadh roghanna a lódáil. Bain triail eile as.",
@@ -690,7 +704,7 @@
     "followTicked_one": "Lean 1 scéal",
     "followTicked_two": "Lean {{count}} scéal",
     "followTicked_few": "Lean {{count}} scéalta",
-    "followTicked_many": "Lean {{count}} scéalta",
+    "followTicked_many": "Lean {{count}} scéal",
     "followTicked_other": "Lean {{count}} scéal",
     "tryAgain": "Bain triail eile as",
     "rowFollowing": "Ag leanúint",
@@ -700,12 +714,12 @@
     "followingAll_two": "Ag leanúint 2 scéal",
     "followingAll_few": "Ag leanúint {{count}} scéal",
     "followingAll_many": "Ag leanúint {{count}} scéal",
-    "followingAll_other": "Ag leanúint {{count}} scéalta",
+    "followingAll_other": "Ag leanúint {{count}} scéal",
     "followingSome_one": "Ag leanúint {{done}} as {{count}} scéal",
     "followingSome_two": "Ag leanúint {{done}} as {{count}} scéal",
     "followingSome_few": "Ag leanúint {{done}} as {{count}} scéal",
     "followingSome_many": "Ag leanúint {{done}} as {{count}} scéal",
-    "followingSome_other": "Ag leanúint {{done}} as {{count}} scéalta",
+    "followingSome_other": "Ag leanúint {{done}} as {{count}} scéal",
     "followFailedAll": "Níorbh fhéidir leanúint leis na scéalta seo. Seiceáil do nasc agus bain triail eile as.",
     "optionsExpired": "Tá na roghanna imithe as feidhm",
     "followingBusy": "Ag leanúint…",
@@ -744,7 +758,10 @@
     },
     "checkGap": "Ní raibh Mera in ann seiceáil idir {{from}} agus {{to}}",
     "addAsFactInstead": "Cuir leis mar fhíric ina ionad",
-    "trendingThisYear": "Ag tarraingt aird i mbliana"
+    "trendingThisYear": "Ag tarraingt aird i mbliana",
+    "updatesBadge_two": "{{count}} nua",
+    "updatesBadge_few": "{{count}} nua",
+    "updatesBadge_many": "{{count}} nua"
   },
   "notificationCenter": {
     "empty": "Tá gach rud léite agat",
@@ -864,7 +881,6 @@
       "trial": {
         "title": "Sábháil níos mó ama fós",
         "optional": "Roghnach",
-        "published": "alt foilsithe ar fud an domhain inniu",
         "publishedNoCount": "Altanna foilsithe ar fud an domhain inniu",
         "never": "Ní léifidh tú an méid seo go léir riamh",
         "withNews": "Mera News, saor in aisce",
@@ -872,7 +888,12 @@
         "withAi": "Le Mera AI",
         "withAiLine": "Léann agus scagann sé an nuacht duit",
         "without": "Lean ar aghaidh gan Mera AI",
-        "noCard": "Ní gá cárta bainc don triail."
+        "noCard": "Ní gá cárta bainc don triail.",
+        "published_one": "alt foilsithe ar fud an domhain inniu",
+        "published_two": "alt foilsithe ar fud an domhain inniu",
+        "published_few": "alt foilsithe ar fud an domhain inniu",
+        "published_many": "alt foilsithe ar fud an domhain inniu",
+        "published_other": "alt foilsithe ar fud an domhain inniu"
       }
     }
   },
@@ -1189,13 +1210,13 @@
     "doneDescription_two": "Sábháladh {{count}} mhír.",
     "doneDescription_few": "Sábháladh {{count}} mír.",
     "doneDescription_many": "Sábháladh {{count}} mír.",
-    "doneDescription_other": "Sábháladh {{count}} míreanna.",
+    "doneDescription_other": "Sábháladh {{count}} mír.",
     "restoredTitle": "Athchóiriú críochnaithe",
     "restoredDescription_one": "Athchuireadh {{count}} mír ar an bhfón seo.",
     "restoredDescription_two": "Athchuireadh {{count}} mhír ar an bhfón seo.",
     "restoredDescription_few": "Athchuireadh {{count}} mír ar an bhfón seo.",
     "restoredDescription_many": "Athchuireadh {{count}} mír ar an bhfón seo.",
-    "restoredDescription_other": "Athchuireadh {{count}} míreanna ar an bhfón seo.",
+    "restoredDescription_other": "Athchuireadh {{count}} mír ar an bhfón seo.",
     "backgroundRestricted": "Tá Athnuachan Iarratais sa Chúlra as, mar sin ní féidir cúltacaí a rith ina n-aonar. Úsáid Cúltaca anois, nó cas air i socruithe do ghléis.",
     "restoreWhereTitle": "Cá bhfuil do chúltaca",
     "restoreWhereDescription": "Roghnaigh an áit ar shábhail tú é. Feicfidh tú cad atá ann sula ndéantar aon rud a athsholáthar.",
@@ -1727,7 +1748,7 @@
       "toastChanges_many": "Sábhadh {{count}} athrú",
       "toastChanges_other": "Sábhadh {{count}} athrú",
       "toastMistakes_one": "Taifeadta botún ó Mera",
-      "toastMistakes_two": "Taifeadta {{count}} botún ó Mera",
+      "toastMistakes_two": "Taifeadta {{count}} bhotún ó Mera",
       "toastMistakes_few": "Taifeadta {{count}} botún ó Mera",
       "toastMistakes_many": "Taifeadta {{count}} botún ó Mera",
       "toastMistakes_other": "Taifeadta {{count}} de bhotúin ó Mera",
@@ -1738,7 +1759,7 @@
       "answerPaywalled": "Faoi bhalla íocaíochta",
       "answerSent": "{{answer}} · Seoladh chuig Mera Labs",
       "toastMistakeCount_one": "Taifeadta {{count}} botún",
-      "toastMistakeCount_two": "Taifeadta {{count}} botún",
+      "toastMistakeCount_two": "Taifeadta {{count}} bhotún",
       "toastMistakeCount_few": "Taifeadta {{count}} botún",
       "toastMistakeCount_many": "Taifeadta {{count}} botún",
       "toastMistakeCount_other": "Taifeadta {{count}} de bhotúin",
@@ -1883,7 +1904,7 @@
       "staleTopicNoFeed_two": "Níor shroich aon rud ó {{topic}} do Fhotha le {{count}} seachtaine. Tháinig sé ó do phróifíl: {{fact}}. An mbainfidh tú é?",
       "staleTopicNoFeed_few": "Níor shroich aon rud ó {{topic}} do Fhotha le {{count}} seachtaine. Tháinig sé ó do phróifíl: {{fact}}. An mbainfidh tú é?",
       "staleTopicNoFeed_many": "Níor shroich aon rud ó {{topic}} do Fhotha le {{count}} seachtaine. Tháinig sé ó do phróifíl: {{fact}}. An mbainfidh tú é?",
-      "staleTopicNoFeed_other": "Níor shroich aon rud ó {{topic}} do Fhotha le {{count}} seachtaine. Tháinig sé ó do phróifíl: {{fact}}. An mbainfidh tú é?"
+      "staleTopicNoFeed_other": "Níor shroich aon rud ó {{topic}} do Fhotha le {{count}} seachtain. Tháinig sé ó do phróifíl: {{fact}}. An mbainfidh tú é?"
     }
   },
   "locations": {
@@ -2052,7 +2073,7 @@
     "advancedLockedBody_two": "Críochnaigh {{count}} threoir eile agus osclófar na cinn chasta.",
     "advancedLockedBody_few": "Críochnaigh {{count}} treoracha eile agus osclófar na cinn chasta.",
     "advancedLockedBody_many": "Críochnaigh {{count}} treoirí eile agus osclófar na cinn chasta.",
-    "advancedLockedBody_other": "Críochnaigh {{count}} treoirí eile agus osclófar na cinn chasta.",
+    "advancedLockedBody_other": "Críochnaigh {{count}} treoir eile agus osclófar na cinn chasta.",
     "slideCount_one": "{{count}} cárta",
     "slideCount_two": "{{count}} chárta",
     "slideCount_few": "{{count}} cártaí",
@@ -3127,7 +3148,7 @@
       "freshLine_one": "leath de na nithe a d'oscail tú bhí faoi bhun uair an chloig d'aois",
       "freshLine_two": "leath de na nithe a d'oscail tú bhí faoi bhun {{count}} uair an chloig d'aois",
       "freshLine_few": "leath de na nithe a d'oscail tú bhí faoi bhun {{count}} huaire an chloig d'aois",
-      "freshLine_many": "leath de na nithe a d'oscail tú bhí faoi bhun {{count}} huaire an chloig d'aois",
+      "freshLine_many": "leath de na nithe a d'oscail tú bhí faoi bhun {{count}} n-uaire an chloig d'aois",
       "freshLine_other": "leath de na nithe a d'oscail tú bhí faoi bhun {{count}} uair an chloig d'aois",
       "languages": "Teangacha",
       "now": "Anois díreach",

@@ -59,7 +59,6 @@
     "deviceNotBound": "આ ફોન તમારા ખાતા સાથે જોડાયેલો નથી. સપોર્ટનો સંપર્ક કરવા પાછા જાઓ અથવા આ ફોન રીસેટ કરો.",
     "firstLaunch": {
       "iosBanner": "ડાઉનલોડ પર ટેપ કરો અને પૂરું થાય ત્યાં સુધી રાહ જુઓ.",
-      "disclaimerBody": "નમસ્તે, હું મેરા છું, અને તમારી ખાનગી માહિતી તમારા ફોન પર રાખીને તમારા માટે મહત્વના સમાચાર શોધું છું.",
       "disclaimerTerms": "સહમત થવા માટે ટેપ કરીને, તમે ઉપયોગની શરતો અને ગોપનીયતા નીતિ સ્વીકારો છો.",
       "agree": "હું સહમત છું",
       "privacy": "ગોપનીયતા નીતિ",
@@ -262,7 +261,8 @@
       "readKept_one": "મેરાએ {{read}} વાંચ્યા અને તમારા માટે જરૂરી માત્ર {{formatted}} રાખ્યા.",
       "readKept_other": "મેરાએ {{read}} વાંચ્યા અને તમારા માટે જરૂરી માત્ર {{formatted}} રાખ્યા.",
       "upsell_one": "વધુ સમય બચાવવા માટે અપગ્રેડ કરો અને મેરાને {{formatted}} પણ વાંચવા દો.",
-      "upsell_other": "વધુ સમય બચાવવા માટે અપગ્રેડ કરો અને મેરાને {{formatted}} પણ વાંચવા દો."
+      "upsell_other": "વધુ સમય બચાવવા માટે અપગ્રેડ કરો અને મેરાને {{formatted}} પણ વાંચવા દો.",
+      "readKept_zero": "મેરાએ {{read}} વાંચ્યા અને તમારા માટે જરૂરી માત્ર {{formatted}} રાખ્યા."
     },
     "noteHeldToday": "આજનું વાંચન પૂરું થઈ ગયું છે, એટલે મેરા આજે {{time}} પછી આ કારણ લખશે.",
     "noteHeldTomorrow": "આજનું વાંચન પૂરું થઈ ગયું છે, એટલે મેરા આવતીકાલે {{time}} પછી આ કારણ લખશે.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "તમારા માટે {{formatted}} વાર્તા",
       "stories_other": "તમારા માટે {{formatted}} વાર્તાઓ",
-      "cantReach": "સમાચાર સુધી પહોંચી શકાતું નથી"
+      "cantReach": "સમાચાર સુધી પહોંચી શકાતું નથી",
+      "articles_one": "{{formatted}} લેખ તમારા માટે",
+      "articles_other": "{{formatted}} લેખ તમારા માટે",
+      "articles_zero": "તમારા માટે હજુ કોઈ લેખ નથી",
+      "stories_zero": "તમારા માટે {{formatted}} વાર્તાઓ"
     },
-    "improvingTranslation": "અનુવાદ સુધારી રહ્યાં છીએ"
+    "improvingTranslation": "અનુવાદ સુધારી રહ્યાં છીએ",
+    "statsArticles_one": "{{formatted}} લેખ તમારા માટે,",
+    "statsArticles_other": "{{formatted}} લેખો તમારા માટે,",
+    "statsArticles_zero": "તમારા માટે હજી કોઈ લેખ નથી,",
+    "statsStories_zero": "તમારા માટે {{formatted}} વાર્તાઓ,"
   },
   "relevance": {
     "emergency": "કટોકટી",
@@ -601,18 +609,18 @@
     "cardTitle": "ફોલો કરવા વાર્તાઓ પસંદ કરો",
     "moreOptions": "વધુ વિકલ્પો",
     "moreOptionsLoading": "વધુ વિકલ્પો શોધી રહ્યા છીએ",
-    "moreOptionsAdded_one": "1 વધુ વિકલ્પ ઉમેર્યો",
+    "moreOptionsAdded_one": "{{count}} વધુ વિકલ્પ ઉમેર્યો",
     "moreOptionsAdded_other": "{{count}} વધુ વિકલ્પો ઉમેર્યા",
     "moreOptionsNone": "આ વાર્તા માટે કોઈ નવો વિકલ્પ નથી",
     "moreOptionsFailed": "વધુ વિકલ્પ લોડ ન થયા. ફરી પ્રયાસ કરો.",
     "follow": "ફોલો કરો",
-    "followTicked_one": "1 વાર્તા ફોલો કરો",
+    "followTicked_one": "{{count}} વાર્તા ફોલો કરો",
     "followTicked_other": "{{count}} વાર્તાઓ ફોલો કરો",
     "tryAgain": "ફરી પ્રયાસ કરો",
     "rowFollowing": "ફોલો કરી રહ્યા છીએ",
     "rowAlready": "પહેલેથી ફોલો કરો છો",
     "rowFailed": "ફોલો ન થઈ શક્યું",
-    "followingAll_one": "1 સ્ટોરી ફોલો કરી રહ્યા છીએ",
+    "followingAll_one": "{{count}} સ્ટોરી ફોલો કરી રહ્યા છીએ",
     "followingAll_other": "{{count}} સ્ટોરીઓ ફોલો કરી રહ્યા છીએ",
     "followingSome_one": "{{count}} માંથી {{done}} સ્ટોરી ફોલો કરી રહ્યા છીએ",
     "followingSome_other": "{{count}} માંથી {{done}} સ્ટોરીઓ ફોલો કરી રહ્યા છીએ",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "હવે તો વધુ સમય બચાવો",
         "optional": "વૈકલ્પિક",
-        "published": "લેખ આજે દુનિયાભરમાં પ્રકાશિત થયા",
         "publishedNoCount": "આજે દુનિયાભરમાં લેખ પ્રકાશિત થયા",
         "never": "આ બધું કોઈ પણ વ્યક્તિ વાંચી શકે નહીં",
         "withNews": "મેરા ન્યૂઝ, મફત",
@@ -782,7 +789,9 @@
         "withAi": "મેરા AI સાથે",
         "withAiLine": "તમારા માટે સમાચાર વાંચે છે અને ફિલ્ટર કરે છે",
         "without": "મેરા AI વગર આગળ વધો",
-        "noCard": "ટ્રાયલ માટે બેંક કાર્ડની જરૂર નથી."
+        "noCard": "ટ્રાયલ માટે બેંક કાર્ડની જરૂર નથી.",
+        "published_one": "લેખ આજે દુનિયાભરમાં પ્રકાશિત થયો",
+        "published_other": "લેખ આજે દુનિયાભરમાં પ્રકાશિત થયા"
       }
     }
   },
@@ -809,7 +818,7 @@
     "factRemovedBody": "મેરાને \"{{statement}}\" માટે સમાચાર વિષયો મળ્યા નહીં, તેથી તેણે આ હકીકત દૂર કરી. હવે તે ચેટ કે તમારા ફીડમાં વપરાશે નહીં. તમે તેને અલગ શબ્દોમાં ફરી ઉમેરી શકો છો.",
     "factRemovedAction": "ફરી ઉમેરો",
     "factRemovedDraft": "મારા વિશે આ યાદ રાખો: {{statement}}",
-    "factsEndedTitle_one": "એક ફેક્ટ સમાપ્ત થયો",
+    "factsEndedTitle_one": "{{count}} ફેક્ટ સમાપ્ત થયો",
     "factsEndedTitle_other": "{{count}} ફેક્ટ સમાપ્ત થયા",
     "factsEndedBody_one": "તેની સમાપ્તિ તારીખ પૂરી થઈ, તેથી મેરા એ \"{{statements}}\" અને તેના વિષયો કાઢી નાખ્યા. તમારી પાસે પહેલેથી છે તે લેખ રહેશે.",
     "factsEndedBody_other": "તેમની સમાપ્તિ તારીખો પૂરી થઈ, તેથી મેરા એ \"{{statements}}\" અને તેમના વિષયો કાઢી નાખ્યા. તમારી પાસે પહેલેથી છે તે લેખ રહેશે.",
@@ -1371,7 +1380,7 @@
     "actionSetFactPlaces": "આ માટેના સમાચાર ક્યાંથી આવે છે તે બદલો"
   },
   "publicationVisits": {
-    "badge_one": "તમે છેલ્લા 30 દિવસમાં {{publication}} ની મુલાકાત એક વાર લીધી છે",
+    "badge_one": "તમે છેલ્લા 30 દિવસમાં {{publication}} ની મુલાકાત {{count}} વાર લીધી છે",
     "badge_other": "તમે છેલ્લા 30 દિવસમાં {{publication}} ની મુલાકાત {{count}} વાર લીધી છે",
     "tooltipA11y": "વાંચન ઇતિહાસ વિશે",
     "tooltipIntro": "મેરા તમારા વાંચનની પેટર્ન તમારા માટે રાખે છે. એ રેકોર્ડ તમારા ડિવાઇસ પર રહે છે, અને મેરાના સર્વર તેને ક્યારેય જોતા નથી.",
@@ -1612,7 +1621,7 @@
       "sheetNot": "શામેલ નથી: સમાચાર પોતે, તમારી હકીકતો, અથવા તમારું ખાતું.",
       "toastChanges_one": "{{count}} ફેરફાર સાચવ્યો",
       "toastChanges_other": "{{count}} ફેરફારો સાચવ્યા",
-      "toastMistakes_one": "મેરાની ભૂલ નોંધી",
+      "toastMistakes_one": "મેરાની {{count}} ભૂલ નોંધી",
       "toastMistakes_other": "મેરાની {{count}} ભૂલો નોંધી",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "આના માટે ઓછા",
@@ -1666,7 +1675,7 @@
     "titleReplace": "આ તથ્ય અપડેટ કરીએ?",
     "replace": "અપડેટ કરો",
     "replacesLabel": "અપડેટ થનાર",
-    "replacesTopics_one": "અને તેનો 1 વિષય",
+    "replacesTopics_one": "અને તેનો {{count}} વિષય",
     "replacesTopics_other": "અને તેના {{count}} વિષયો",
     "replacesNoUndo": "અપડેટ કરવાથી જૂનું તથ્ય અને તેના વિષયો દૂર થઈ જશે. આ પાછું લઈ શકાતું નથી.",
     "replacesLoading": "આ શું અપડેટ કરશે તે તપાસી રહ્યા છીએ",
@@ -2622,7 +2631,7 @@
     "failedA11y": "વિષયો શોધી શકાયા નહીં",
     "emptyDeletable": "હજી કોઈ વિષય નથી. મેરા આજે ફરી પ્રયાસ કરશે અને કોઈ નહીં મળે તો આ વાત દૂર કરશે.",
     "failed": "વિષયો શોધી શક્યા નહીં.",
-    "added_one": "1 વિષય ઉમેર્યો",
+    "added_one": "{{count}} વિષય ઉમેર્યો",
     "added_other": "{{count}} વિષયો ઉમેર્યા",
     "nothingNew": "અત્યારે ઉમેરવા જેવું નવું કંઈ નથી",
     "moreFailed": "વિષયો શોધી શક્યા નહીં. ફરી પ્રયાસ કરો.",
@@ -2823,7 +2832,7 @@
     "aboutSourceA11y": "{{source}} વિશે",
     "history": "ઇતિહાસ",
     "historyEmpty": "છેલ્લા 30 દિવસમાં અહીં કોઈ મુલાકાત નથી.",
-    "openedCount_one": "તમે છેલ્લા 30 દિવસમાં {{publisher}} એકવાર ખોલ્યું હતું.",
+    "openedCount_one": "તમે છેલ્લા 30 દિવસમાં {{publisher}} {{count}} વાર ખોલ્યું હતું.",
     "openedCount_other": "તમે છેલ્લા 30 દિવસમાં {{publisher}} {{count}} વાર ખોલ્યું હતું.",
     "openedOn": "{{date}} ના રોજ ખોલ્યું",
     "openedToday": "આજે ખોલ્યું",

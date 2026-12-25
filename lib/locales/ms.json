@@ -59,7 +59,6 @@
     "deviceNotBound": "Telefon ini tidak dipautkan dengan akaun anda. Kembali untuk hubungi sokongan atau tetapkan semula telefon ini.",
     "firstLaunch": {
       "iosBanner": "Ketik Muat turun dan tunggu sehingga selesai.",
-      "disclaimerBody": "Hai, saya Mera, dan saya cari berita yang penting untuk anda sambil menyimpan data peribadi anda pada telefon anda.",
       "disclaimerTerms": "Dengan mengetik Saya setuju, anda menerima Syarat penggunaan dan Dasar privasi.",
       "agree": "Saya setuju",
       "privacy": "Dasar privasi",
@@ -248,7 +247,8 @@
       "bodyTomorrow": "Mera telah menggunakan bacaan hari ini. Mera akan membaca semula esok pada {{time}}.",
       "publishedToday_other": "{{formatted}} artikel telah disiarkan hari ini.",
       "readKept_other": "Mera membaca {{read}} dan hanya menyimpan {{formatted}} yang penting untuk anda.",
-      "upsell_other": "Naik taraf untuk menjimatkan lebih banyak masa dengan membenarkan Mera membaca {{formatted}} juga."
+      "upsell_other": "Naik taraf untuk menjimatkan lebih banyak masa dengan membenarkan Mera membaca {{formatted}} juga.",
+      "readKept_zero": "Mera membaca {{read}} dan hanya menyimpan {{formatted}} yang penting untuk anda."
     },
     "noteHeldToday": "Bacaan hari ini sudah habis, jadi Mera akan menulis sebab ini selepas {{time}} hari ini.",
     "noteHeldTomorrow": "Bacaan hari ini sudah habis, jadi Mera akan menulis sebab ini selepas {{time}} esok.",
@@ -291,9 +291,15 @@
     "newStoriesPillA11y_other": "Tunjukkan {{count}} cerita baharu",
     "bar": {
       "stories_other": "{{formatted}} cerita untuk anda",
-      "cantReach": "Tidak dapat mencapai berita"
+      "cantReach": "Tidak dapat mencapai berita",
+      "articles_other": "{{formatted}} artikel untuk anda",
+      "articles_zero": "Tiada artikel untuk anda lagi",
+      "stories_zero": "{{formatted}} cerita untuk anda"
     },
-    "improvingTranslation": "Menambah baik terjemahan"
+    "improvingTranslation": "Menambah baik terjemahan",
+    "statsArticles_other": "{{formatted}} artikel untuk anda,",
+    "statsArticles_zero": "belum ada artikel untuk anda,",
+    "statsStories_zero": "{{formatted}} cerita untuk anda,"
   },
   "relevance": {
     "emergency": "Kecemasan",
@@ -747,7 +753,6 @@
       "trial": {
         "title": "Jimat lebih banyak masa lagi",
         "optional": "Tidak wajib",
-        "published": "artikel diterbitkan di seluruh dunia hari ini",
         "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
         "never": "Anda tidak mungkin membaca semua ini",
         "withNews": "Mera News, percuma",
@@ -755,7 +760,8 @@
         "withAi": "Dengan Mera AI",
         "withAiLine": "Membaca dan menapis berita untuk anda",
         "without": "Teruskan tanpa Mera AI",
-        "noCard": "Kad tidak diperlukan untuk percubaan."
+        "noCard": "Kad tidak diperlukan untuk percubaan.",
+        "published_other": "artikel diterbitkan di seluruh dunia hari ini"
       }
     }
   },

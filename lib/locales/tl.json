@@ -59,7 +59,6 @@
     "deviceNotBound": "Hindi naka-link ang telepono na ito sa account mo. Bumalik para makipag-ugnayan sa support o i-reset ang telepono na ito.",
     "firstLaunch": {
       "iosBanner": "I-tap ang Download at hintayin itong matapos.",
-      "disclaimerBody": "Hi, ako si Mera, at hinahanap ko ang mga balitang mahalaga sa iyo habang nananatili sa telepono mo ang iyong pribadong data.",
       "disclaimerTerms": "Sa pag-tap ng Sumasang-ayon ako, tinatanggap mo ang Terms of use at Privacy policy.",
       "agree": "Sumasang-ayon ako",
       "privacy": "Patakaran sa privacy",
@@ -259,10 +258,11 @@
       "bodyTomorrow": "Ginamit na ni Mera ang pagbasa ngayong araw. Magbabasa ulit si Mera bukas ng {{time}}.",
       "publishedToday_one": "{{formatted}} artikulo ang na-publish ngayong araw.",
       "publishedToday_other": "{{formatted}} na artikulo ang na-publish ngayong araw.",
-      "readKept_one": "Nabasa ni Mera ang {{read}} at isa lang ang itinago niyang mahalaga sa iyo.",
+      "readKept_one": "Nabasa ni Mera ang {{read}} at {{formatted}} lang ang itinago niyang mahalaga sa iyo.",
       "readKept_other": "Nabasa ni Mera ang {{read}} at {{formatted}} lang ang itinago niyang mahalaga sa iyo.",
       "upsell_one": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
-      "upsell_other": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}."
+      "upsell_other": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
+      "readKept_zero": "Nabasa ni Mera ang {{read}} at {{formatted}} lang ang itinago niyang mahalaga sa iyo."
     },
     "noteHeldToday": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} ngayong araw.",
     "noteHeldTomorrow": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} bukas.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} kwento para sa iyo",
       "stories_other": "{{formatted}} na kwento para sa iyo",
-      "cantReach": "Hindi maabot ang balita"
+      "cantReach": "Hindi maabot ang balita",
+      "articles_one": "{{formatted}} artikulo para sa iyo",
+      "articles_other": "{{formatted}} na artikulo para sa iyo",
+      "articles_zero": "Wala pang artikulo para sa iyo",
+      "stories_zero": "{{formatted}} na kwento para sa iyo"
     },
-    "improvingTranslation": "Pinapahusay ang salin"
+    "improvingTranslation": "Pinapahusay ang salin",
+    "statsArticles_one": "{{formatted}} artikulo para sa iyo,",
+    "statsArticles_other": "{{formatted}} na artikulo para sa iyo,",
+    "statsArticles_zero": "wala pang artikulo para sa iyo,",
+    "statsStories_zero": "{{formatted}} na kwento para sa iyo,"
   },
   "relevance": {
     "emergency": "Emergency",
@@ -601,18 +609,18 @@
     "cardTitle": "Pumili ng kuwentong susundan",
     "moreOptions": "Higit pang opsyon",
     "moreOptionsLoading": "Naghahanap ng higit pang opsyon",
-    "moreOptionsAdded_one": "Nakadagdag ng 1 opsyon",
+    "moreOptionsAdded_one": "Nakadagdag ng {{count}} na opsyon",
     "moreOptionsAdded_other": "Nakadagdag ng {{count}} na opsyon",
     "moreOptionsNone": "Walang bagong opsyon para sa kuwentong ito",
     "moreOptionsFailed": "Hindi na-load ang higit pang opsyon. Subukan ulit.",
     "follow": "Sundan",
-    "followTicked_one": "Sundan ang 1 kuwento",
+    "followTicked_one": "Sundan ang {{count}} kuwento",
     "followTicked_other": "Sundan ang {{count}} kuwento",
     "tryAgain": "Subukan ulit",
     "rowFollowing": "Sinusundan",
     "rowAlready": "Sinusundan na",
     "rowFailed": "Hindi naisundan",
-    "followingAll_one": "Sinusundan ang 1 kuwento",
+    "followingAll_one": "Sinusundan ang {{count}} kuwento",
     "followingAll_other": "Sinusundan ang {{count}} kuwento",
     "followingSome_one": "Sinusundan na ang {{done}} sa {{count}} kuwento",
     "followingSome_other": "Sinusundan na ang {{done}} sa {{count}} na kuwento",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Makatipid pa ng mas maraming oras",
         "optional": "Opsyonal",
-        "published": "artikulo ang nalathala sa buong mundo ngayong araw",
         "publishedNoCount": "Mga artikulong nalathala sa buong mundo ngayong araw",
         "never": "Hindi mo na mababasa ang lahat ng ito",
         "withNews": "Mera News, libre",
@@ -782,7 +789,9 @@
         "withAi": "Kasama ang Mera AI",
         "withAiLine": "Binabasa at sinasala ang balita para sa iyo",
         "without": "Magpatuloy nang walang Mera AI",
-        "noCard": "Hindi kailangan ng credit card para sa trial."
+        "noCard": "Hindi kailangan ng credit card para sa trial.",
+        "published_one": "artikulo ang nalathala sa buong mundo ngayong araw",
+        "published_other": "na artikulo ang nalathala sa buong mundo ngayong araw"
       }
     }
   },
@@ -809,7 +818,7 @@
     "factRemovedBody": "Hindi makahanap ang Mera ng mga paksa ng balita para sa \"{{statement}}\", kaya inalis nito ang katotohanang ito. Hindi na ito gagamitin sa chat o sa iyong feed. Maaari mo itong idagdag muli gamit ang ibang pagkakasulat.",
     "factRemovedAction": "Idagdag muli",
     "factRemovedDraft": "Tandaan ito tungkol sa akin: {{statement}}",
-    "factsEndedTitle_one": "Natapos na ang isang fact",
+    "factsEndedTitle_one": "Natapos na ang {{count}} na fact",
     "factsEndedTitle_other": "Natapos na ang {{count}} na fact",
     "factsEndedBody_one": "Lumampas na ang petsa ng pagtatapos nito, kaya inalis ni Mera ang \"{{statements}}\" at ang mga paksa nito. Mananatili ang mga artikulong nasa iyo na.",
     "factsEndedBody_other": "Lumampas na ang mga petsa ng pagtatapos nila, kaya inalis ni Mera ang \"{{statements}}\" at ang mga paksa nila. Mananatili ang mga artikulong nasa iyo na.",
@@ -1371,7 +1380,7 @@
     "actionSetFactPlaces": "Baguhin kung saan galing ang balita para dito"
   },
   "publicationVisits": {
-    "badge_one": "Binisita mo ang {{publication}} minsan sa nakalipas na 30 araw",
+    "badge_one": "Binisita mo ang {{publication}} {{count}} beses sa nakalipas na 30 araw",
     "badge_other": "Binisita mo ang {{publication}} {{count}} beses sa nakalipas na 30 araw",
     "tooltipA11y": "Tungkol sa kasaysayan ng pagbasa",
     "tooltipIntro": "Sinusubaybayan ng Mera ang mga gawi mo sa pagbasa para sa iyo. Nasa device mo ang talaang iyon, at hindi ito nakikita ng mga server ng Mera.",
@@ -1612,7 +1621,7 @@
       "sheetNot": "Hindi kasama: ang mismong balita, ang mga datos mo, o ang account mo.",
       "toastChanges_one": "{{count}} pagbabago ang na-save",
       "toastChanges_other": "{{count}} na pagbabago ang na-save",
-      "toastMistakes_one": "Naitala ang pagkakamali ni Mera",
+      "toastMistakes_one": "Naitala ang {{count}} na pagkakamali ni Mera",
       "toastMistakes_other": "{{count}} sa mga pagkakamali ni Mera ang naitala",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "Mas kaunti para dito",
@@ -1666,7 +1675,7 @@
     "titleReplace": "I-update ang fact na ito?",
     "replace": "I-update",
     "replacesLabel": "Mga ia-update",
-    "replacesTopics_one": "at ang 1 topic nito",
+    "replacesTopics_one": "at ang {{count}} na topic nito",
     "replacesTopics_other": "at ang {{count}} na topic nito",
     "replacesNoUndo": "Tatanggalin ng pag-update ang lumang fact at ang mga topic nito. Hindi na ito mababawi.",
     "replacesLoading": "Tinitingnan kung ano ang ia-update nito",
@@ -2622,7 +2631,7 @@
     "failedA11y": "Hindi nahanap ang mga paksa",
     "emptyDeletable": "Wala pang paksa. Susubukan ulit ito ni Mera ngayong araw at tatanggalin ang fact na ito kung wala itong makita.",
     "failed": "Hindi nahanap ang mga paksa.",
-    "added_one": "Nakadagdag ng 1 paksa",
+    "added_one": "Nakadagdag ng {{count}} na paksa",
     "added_other": "Nakadagdag ng {{count}} na paksa",
     "nothingNew": "Wala pang bagong idadagdag ngayon",
     "moreFailed": "Hindi nahanap ang mga paksa. Subukan ulit.",
@@ -2823,7 +2832,7 @@
     "aboutSourceA11y": "Tungkol kay {{source}}",
     "history": "Kasaysayan",
     "historyEmpty": "Walang bisita dito sa nakalipas na 30 araw.",
-    "openedCount_one": "Binuksan mo ang {{publisher}} minsan sa nakalipas na 30 araw.",
+    "openedCount_one": "Binuksan mo ang {{publisher}} nang {{count}} beses sa nakalipas na 30 araw.",
     "openedCount_other": "Binuksan mo ang {{publisher}} nang {{count}} beses sa nakalipas na 30 araw.",
     "openedOn": "Binuksan noong {{date}}",
     "openedToday": "Binuksan ngayon",

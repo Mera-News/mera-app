@@ -59,7 +59,6 @@
     "deviceNotBound": "Este celular não está vinculado à sua conta. Volte para falar com o suporte ou redefinir este celular.",
     "firstLaunch": {
       "iosBanner": "Toque em Baixar e aguarde até terminar.",
-      "disclaimerBody": "Oi, eu sou a Mera, e encontro as notícias que importam para você, mantendo seu perfil e suas conversas em sigilo, tudo no seu celular.",
       "disclaimerTerms": "Ao tocar em Concordo, você aceita os Termos de Serviço e a Política de Privacidade.",
       "agree": "Concordo",
       "privacy": "Política de Privacidade",
@@ -195,7 +194,8 @@
       "upgradeBodyStarter_other": "O Gratuito lê {{count}} vezes menos que o Individual por dia.",
       "upgradeBodyIndividual_one": "O Profissional lê {{count}} vezes mais por dia.",
       "upgradeBodyIndividual_many": "O Profissional lê {{count}} vezes mais por dia.",
-      "upgradeBodyIndividual_other": "O Profissional lê {{count}} vezes mais por dia."
+      "upgradeBodyIndividual_other": "O Profissional lê {{count}} vezes mais por dia.",
+      "upgradeTitle_many": "{{formatted}} artigos que o Mera não leu"
     },
     "show": {
       "all": "Todos",
@@ -209,7 +209,9 @@
       "showAll": "Mostrar todos os artigos",
       "discarded": "Descartados pelo Mera",
       "optionA11y_one": "{{show}}, {{formatted}} história",
-      "optionA11y_other": "{{show}}, {{formatted}} histórias"
+      "optionA11y_other": "{{show}}, {{formatted}} histórias",
+      "announce_many": "Mostrando {{show}}, {{formatted}} artigos",
+      "optionA11y_many": "{{show}}, {{formatted}} histórias"
     },
     "readHold": {
       "waitingToday_one": "O Mera já usou a leitura de hoje. {{formatted}} artigo abaixo ainda não foi lido. O Mera volta a ler hoje às {{time}}.",
@@ -224,7 +226,12 @@
       "readKept_one": "O Mera leu {{read}} e manteve só {{formatted}} que importa para você.",
       "readKept_other": "O Mera leu {{read}} e manteve só {{formatted}} que importam para você.",
       "upsell_one": "Faça upgrade para economizar ainda mais tempo, deixando o Mera ler também {{formatted}}.",
-      "upsell_other": "Faça upgrade para economizar ainda mais tempo, deixando o Mera ler também {{formatted}}."
+      "upsell_other": "Faça upgrade para economizar ainda mais tempo, deixando o Mera ler também {{formatted}}.",
+      "readKept_many": "O Mera leu {{read}} e manteve só {{formatted}} que importam para você.",
+      "waitingTomorrow_many": "O Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. O Mera volta a ler amanhã às {{time}}.",
+      "publishedToday_many": "{{formatted}} artigos foram publicados hoje.",
+      "upsell_many": "Faça upgrade para economizar ainda mais tempo, deixando o Mera ler também {{formatted}}.",
+      "waitingToday_many": "O Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. O Mera volta a ler hoje às {{time}}."
     },
     "noteHeldToday": "O Mera já usou a leitura de hoje, então vai escrever este motivo hoje depois das {{time}}.",
     "noteHeldTomorrow": "O Mera já usou a leitura de hoje, então vai escrever este motivo amanhã depois das {{time}}.",
@@ -275,9 +282,27 @@
       "stories_zero": "Nenhuma notícia para você ainda",
       "stories_one": "{{formatted}} notícia para você",
       "stories_other": "{{formatted}} notícias para você",
-      "cantReach": "Não é possível acessar as notícias agora"
+      "cantReach": "Não é possível acessar as notícias agora",
+      "articles_one": "{{formatted}} artigo para você",
+      "articles_many": "{{formatted}} de artigos para você",
+      "articles_other": "{{formatted}} artigos para você",
+      "articles_zero": "Nenhum artigo para você ainda",
+      "stories_many": "{{formatted}} notícias para você"
     },
-    "improvingTranslation": "Melhorando a tradução"
+    "improvingTranslation": "Melhorando a tradução",
+    "statsArticles_one": "{{formatted}} artigo para você,",
+    "statsArticles_many": "{{formatted}} de artigos para você,",
+    "statsArticles_other": "{{formatted}} artigos para você,",
+    "statsArticles_zero": "nenhum artigo para você ainda,",
+    "moreReports_many": "Mais {{count}} reportagens",
+    "newStoriesPill_many": "{{count}} novas notícias",
+    "newStoriesPillA11y_many": "Mostrar {{count}} novas notícias",
+    "statsStories_many": "{{formatted}} histórias para você,",
+    "statsAnalysed_many": "{{formatted}} foram analisados para você,",
+    "statsPublishedPending_many": "{{formatted}} artigos foram publicados nas últimas 24 horas.",
+    "statsPublished_many": "{{formatted}} artigos foram publicados nas últimas 24 horas,",
+    "statsRead_many": "e você leu {{formatted}}.",
+    "similarArticles_many": "{{count}} artigos semelhantes"
   },
   "relevance": {
     "emergency": "Emergência",
@@ -412,7 +437,6 @@
       "trial": {
         "title": "Economize ainda mais tempo",
         "optional": "Opcional",
-        "published": "artigos publicados em todo o mundo hoje",
         "publishedNoCount": "Artigos publicados em todo o mundo hoje",
         "never": "Você nunca vai conseguir ler tudo isso",
         "withNews": "Mera News, grátis",
@@ -420,7 +444,10 @@
         "withAi": "Com Mera AI",
         "withAiLine": "Lê e filtra as notícias para você",
         "without": "Continuar sem Mera AI",
-        "noCard": "Não é preciso cartão de crédito para o teste."
+        "noCard": "Não é preciso cartão de crédito para o teste.",
+        "published_one": "artigo publicado em todo o mundo hoje",
+        "published_many": "de artigos publicados em todo o mundo hoje",
+        "published_other": "artigos publicados em todo o mundo hoje"
       }
     }
   },
@@ -447,7 +474,7 @@
     "factRemovedBody": "A Mera não encontrou temas de notícias para \"{{statement}}\", então removeu este fato. Ele não será mais usado no chat nem no seu feed. Você pode adicioná-lo de novo com outras palavras.",
     "factRemovedAction": "Adicionar de volta",
     "factRemovedDraft": "Lembre disto sobre mim: {{statement}}",
-    "factsEndedTitle_one": "Um fato terminou",
+    "factsEndedTitle_one": "{{count}} fato terminou",
     "factsEndedTitle_many": "{{count}} fatos terminaram",
     "factsEndedTitle_other": "{{count}} fatos terminaram",
     "factsEndedBody_one": "A data de término dele passou, então a Mera removeu \"{{statements}}\" e os temas dele. Os artigos que você já tem continuam salvos.",
@@ -616,7 +643,8 @@
     "attestationCopied": "Copiado",
     "providers": {
       "openA11y": "Abrir o site do {{provider}}"
-    }
+    },
+    "speedRefused_many": "{{name}} recusou {{count}} solicitações"
   },
   "manageData": {
     "viewingHistoryModalDescription": "Apaga o registro local dos artigos que você abriu. O cartão “Publicações que você tem lido”, na aba Fontes, e o histórico de cada publicação voltam a ficar vazios. As histórias que você leu podem aparecer no seu Feed de novo. Nada mais é afetado, e nenhum dado dos servidores é tocado, já que os servidores da Mera nunca tiveram esses dados.",
@@ -665,7 +693,8 @@
     "feedCacheClearedBody": "A Mera está buscando e pontuando suas notícias de novo.",
     "deleteAccountHintAppStore": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la na App Store. Isso não dá para desfazer.",
     "deleteAccountHintPlayStore": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la no Google Play. Isso não dá para desfazer.",
-    "deleteAccountHintElsewhere": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la onde a comprou. Isso não dá para desfazer."
+    "deleteAccountHintElsewhere": "Sua conta e tudo que a Mera guarda neste celular. Uma assinatura da loja continua ativa até você cancelá-la onde a comprou. Isso não dá para desfazer.",
+    "exportHistoryWindowNote_many": "Esta exportação cobre apenas os últimos {{count}} dias de leitura. Entradas mais antigas são apagadas automaticamente deste dispositivo e nunca foram enviadas aos servidores da Mera."
   },
   "preferences": {
     "notifications": "Notificações",
@@ -910,11 +939,12 @@
     "actionSetFactPlaces": "Mudar de onde vêm as notícias sobre isso"
   },
   "publicationVisits": {
-    "badge_one": "Você visitou {{publication}} uma vez nos últimos 30 dias",
+    "badge_one": "Você visitou {{publication}} {{count}} vez nos últimos 30 dias",
     "badge_other": "Você visitou {{publication}} {{count}} vezes nos últimos 30 dias",
     "tooltipA11y": "Sobre o histórico de leitura",
     "tooltipIntro": "A Mera acompanha seus padrões de leitura para você. Esse registro fica no seu dispositivo, e os servidores da Mera nunca o veem.",
-    "tooltipLink": "Veja todo o seu histórico de leitura aqui."
+    "tooltipLink": "Veja todo o seu histórico de leitura aqui.",
+    "badge_many": "Você visitou {{publication}} {{count}} vezes nos últimos 30 dias"
   },
   "nativeUpdate": {
     "updateRequiredTitle": "Atualização necessária",
@@ -1167,18 +1197,18 @@
     "cardTitle": "Escolha histórias para seguir",
     "moreOptions": "Mais opções",
     "moreOptionsLoading": "Buscando mais opções",
-    "moreOptionsAdded_one": "1 nova opção adicionada",
+    "moreOptionsAdded_one": "{{count}} nova opção adicionada",
     "moreOptionsAdded_other": "{{count}} novas opções adicionadas",
     "moreOptionsNone": "Nenhuma opção nova para esta história",
     "moreOptionsFailed": "Não foi possível carregar mais opções. Tente novamente.",
     "follow": "Seguir",
-    "followTicked_one": "Seguir 1 história",
+    "followTicked_one": "Seguir {{count}} história",
     "followTicked_other": "Seguir {{count}} histórias",
     "tryAgain": "Tentar novamente",
     "rowFollowing": "Seguindo",
     "rowAlready": "Já seguindo",
     "rowFailed": "Não foi possível seguir",
-    "followingAll_one": "Seguindo 1 história",
+    "followingAll_one": "Seguindo {{count}} história",
     "followingAll_other": "Seguindo {{count}} histórias",
     "followingSome_one": "Seguindo {{done}} de {{count}} história",
     "followingSome_other": "Seguindo {{done}} de {{count}} histórias",
@@ -1220,7 +1250,15 @@
     },
     "checkGap": "A Mera não conseguiu verificar entre {{from}} e {{to}}",
     "addAsFactInstead": "Adicionar como fato",
-    "trendingThisYear": "Em alta este ano"
+    "trendingThisYear": "Em alta este ano",
+    "updatesBadge_one": "{{count}} novos",
+    "updatesBadge_many": "{{count}} novos",
+    "updatesBadge_other": "{{count}} novos",
+    "moreOptionsAdded_many": "{{count}} novas opções adicionadas",
+    "followTicked_many": "Seguir {{count}} histórias",
+    "followingAll_many": "Seguindo {{count}} histórias",
+    "followingSome_many": "Seguindo {{done}} de {{count}} histórias",
+    "articlesCount_many": "{{count}} artigos"
   },
   "notificationCenter": {
     "empty": "Você está em dia",
@@ -1411,7 +1449,7 @@
       "toastChanges_one": "{{count}} alteração salva",
       "toastChanges_many": "{{count}} alterações salvas",
       "toastChanges_other": "{{count}} alterações salvas",
-      "toastMistakes_one": "Erro da Mera anotado",
+      "toastMistakes_one": "{{count}} erro da Mera anotado",
       "toastMistakes_many": "{{count}} erros da Mera anotados",
       "toastMistakes_other": "{{count}} erros da Mera anotados",
       "toastBoth": "{{changes}} · {{mistakes}}",
@@ -1449,7 +1487,8 @@
     "discardedSummary": "Este fato e seus tópicos foram removidos.",
     "discardedTitle": "Descartado",
     "resolveBeforeContinuing": "Por favor, escolha uma ação antes de continuar.",
-    "save": "Salvar"
+    "save": "Salvar",
+    "discardAllWarning_many": "Isso remove {{count}} fatos e todos os seus tópicos. Não pode ser desfeito."
   },
   "conflict": {
     "title": "Possível conflito",
@@ -1507,7 +1546,9 @@
       "followInsteadFlood": "“{{topic}}” está enchendo o seu Feed. Quer seguir como uma história?",
       "followInsteadNoStake": "Há muitas notícias sobre {{topic}}, mas nenhuma muda nada para você, então o seu Feed deixa isso de fora. Quer seguir como uma história para ver tudo?",
       "staleTopicNoFeed_one": "Nada de {{topic}} chegou ao seu Feed em {{count}} semana. Ele veio do seu perfil: {{fact}}. Quer remover esse tema?",
-      "staleTopicNoFeed_other": "Nada de {{topic}} chegou ao seu Feed em {{count}} semanas. Ele veio do seu perfil: {{fact}}. Quer remover esse tema?"
+      "staleTopicNoFeed_other": "Nada de {{topic}} chegou ao seu Feed em {{count}} semanas. Ele veio do seu perfil: {{fact}}. Quer remover esse tema?",
+      "staleTopicNoFeed_many": "Nada de {{topic}} chegou ao seu Feed em {{count}} semanas. Ele veio do seu perfil: {{fact}}. Quer remover esse tema?",
+      "incoherentTopics_many": "{{count}} tópicos em {{fact}} não se encaixam nele: {{topics}}"
     },
     "titleFollowInstead": "Uma história para seguir",
     "effectFollowInstead": "Histórias seguidas são grátis, e nenhuma IA as lê.",
@@ -1517,7 +1558,8 @@
     "followInsteadDoneTitle": "Seguindo {{topic}}",
     "followInsteadDoneBody": "Novos artigos chegam em Histórias seguidas.",
     "followInsteadNotificationTitle": "Uma história para seguir",
-    "followInsteadNotificationBody": "A Mera encontrou algo que combina com Histórias seguidas."
+    "followInsteadNotificationBody": "A Mera encontrou algo que combina com Histórias seguidas.",
+    "notificationBody_many": "A Mera encontrou {{count}} limpezas para o seu perfil."
   },
   "locations": {
     "weight": {
@@ -1573,7 +1615,8 @@
       "feedLevelAll": "Todas as sugestões de prioridade",
       "feedLevelMedium": "Sugestões de prioridade média e alta",
       "feedLevelHigh": "Somente sugestões de prioridade alta",
-      "showMe": "Mostrar"
+      "showMe": "Mostrar",
+      "storyCount_many": "{{count}} histórias"
     }
   },
   "optimisationPlan": {
@@ -1768,7 +1811,8 @@
       "onlyHere": "Só este site informa isso"
     },
     "claimSourceA11y": "Fonte {{number}}, {{source}}",
-    "badgeOpensSourceA11y": "{{assessment}}. Abre {{source}}"
+    "badgeOpensSourceA11y": "{{assessment}}. Abre {{source}}",
+    "sourcesCount_many": "{{count}} fontes"
   },
   "consent": {
     "title": "Antes de continuar",
@@ -2436,7 +2480,9 @@
           }
         }
       }
-    }
+    },
+    "advancedLockedBody_many": "Conclua {{count}} guias a mais e os avançados se abrem.",
+    "slideCount_many": "{{count}} cartões"
   },
   "support": {
     "opening": "Abrindo o suporte",
@@ -2544,7 +2590,9 @@
     "startNewConfirmTitle": "Iniciar um novo backup?",
     "startNewConfirm": "Os novos backups substituem os que já estão no {{provider}}, e você não vai conseguir restaurar esses. Não dá para desfazer essa ação.",
     "startNewAction": "Iniciar novo",
-    "chooseAnotherPlace": "Escolher outro local"
+    "chooseAnotherPlace": "Escolher outro local",
+    "doneDescription_many": "{{count}} itens salvos.",
+    "restoredDescription_many": "{{count}} itens restaurados neste aparelho."
   },
   "factChoice": {
     "titleSingle": "Adicionar isto ao seu perfil?",
@@ -2562,7 +2610,7 @@
     "titleReplace": "Atualizar este fato?",
     "replace": "Atualizar",
     "replacesLabel": "Atualiza",
-    "replacesTopics_one": "e seu 1 tema",
+    "replacesTopics_one": "e seu {{count}} tema",
     "replacesTopics_other": "e seus {{count}} temas",
     "replacesNoUndo": "Atualizar remove o fato antigo e os temas dele. Não dá para desfazer.",
     "replacesLoading": "Verificando o que isso atualiza",
@@ -2577,7 +2625,8 @@
     "replaceAllA11y": "Atualizar com todas as {{count}} sugestões",
     "keepAllA11y": "Manter seus fatos e adicionar as {{count}} sugestões",
     "followInstead": "Seguir como história",
-    "startQuestion": "Quando as notícias devem começar?"
+    "startQuestion": "Quando as notícias devem começar?",
+    "replacesTopics_many": "e seus {{count}} temas"
   },
   "subscriptions": {
     "searchTooShort": "Digite pelo menos 2 caracteres",
@@ -2608,7 +2657,8 @@
       "privacyMine": "Contado no meu celular. Nada saiu daqui.",
       "windowLine": "{{label}} · últimos 30 dias",
       "daysCount_one": "{{count}} dia",
-      "daysCount_other": "{{count}} dias"
+      "daysCount_other": "{{count}} dias",
+      "daysCount_many": "{{count}} dias"
     },
     "preview": {
       "position": "{{index}} de {{total}}",
@@ -2631,13 +2681,14 @@
     "failedA11y": "Não foi possível achar temas",
     "emptyDeletable": "Nenhum tema ainda. A Mera continua tentando hoje e remove este fato se não encontrar nenhum.",
     "failed": "Não foi possível achar temas.",
-    "added_one": "1 tema adicionado",
+    "added_one": "{{count}} tema adicionado",
     "added_other": "{{count}} temas adicionados",
     "nothingNew": "Nada novo para adicionar agora",
     "moreFailed": "Não foi possível achar temas. Tente novamente.",
     "findTopics": "Procurar temas",
     "seeWhatToSave": "Ver o que salvar no lugar",
-    "seeWhatToSaveA11y": "Ver o que salvar no lugar de \"{{statement}}\""
+    "seeWhatToSaveA11y": "Ver o que salvar no lugar de \"{{statement}}\"",
+    "added_many": "{{count}} temas adicionados"
   },
   "agentSteps": {
     "legStart": "Pensando no que você disse",
@@ -2678,7 +2729,9 @@
     "proposeTrack": "Preparando a notícia para acompanhar",
     "proposeFactCheck": "Preparando a checagem de fatos",
     "searchNews": "Procurando nas notícias",
-    "cardRefused": "Não consegui encontrar isso, então nada mudou"
+    "cardRefused": "Não consegui encontrar isso, então nada mudou",
+    "doneInSteps_many": "Concluído em {{count}} passos",
+    "doneInStepsShow_many": "Concluído em {{count}} passos, mostrar passos"
   },
   "skillPhrase": {
     "residence": "onde você mora",
@@ -2832,7 +2885,7 @@
     "aboutSourceA11y": "Sobre {{source}}",
     "history": "Histórico",
     "historyEmpty": "Nenhuma visita aqui nos últimos 30 dias.",
-    "openedCount_one": "Você abriu {{publisher}} uma vez nos últimos 30 dias.",
+    "openedCount_one": "Você abriu {{publisher}} {{count}} vez nos últimos 30 dias.",
     "openedCount_other": "Você abriu {{publisher}} {{count}} vezes nos últimos 30 dias.",
     "openedOn": "Aberto em {{date}}",
     "openedToday": "Aberto hoje",
@@ -2861,7 +2914,8 @@
       "translation": "Tradução",
       "a11y": "{{criterion}}, {{score}} de 100",
       "fullReport": "Relatório completo em mera.news"
-    }
+    },
+    "openedCount_many": "Você abriu {{publisher}} {{count}} vezes nos últimos 30 dias."
   },
   "nav": {
     "page": {
@@ -2918,7 +2972,8 @@
       "errorRetry": "Não foi possível pesquisar agora.",
       "noMatch": "Nenhuma notícia com isso nas últimas 48 horas.",
       "noMatchTry": "Confira a grafia ou tente menos palavras.",
-      "privacy": "A Mera não liga suas buscas à sua conta."
+      "privacy": "A Mera não liga suas buscas à sua conta.",
+      "count_many": "{{count}} histórias"
     },
     "explainer": {
       "window": "O seletor de tempo define até onde a página olha: 6, 12, 24 ou 48 horas. Cada lista só conta artigos publicados dentro dessa janela.",
@@ -2952,7 +3007,8 @@
       "new": "Novo",
       "checkedAge": "Verificado {{age}}",
       "askedAge": "Solicitado {{age}}",
-      "moreOrganisations": "+{{count}} mais"
+      "moreOrganisations": "+{{count}} mais",
+      "count_many": "{{count}} checagens"
     },
     "visited": {
       "emptyTitle": "Nenhuma publicação ainda"
@@ -2989,7 +3045,15 @@
       "openedLine_one": "artigo aberto no próprio site",
       "openedLine_other": "artigos abertos no próprio site",
       "pubInCountries_one": "veículo em {{count}} país",
-      "pubInCountries_other": "veículo em {{count}} países"
+      "pubInCountries_other": "veículo em {{count}} países",
+      "languagesLine_many": "idiomas em que você lê",
+      "pubInCountries_many": "veículo em {{count}} países",
+      "followedLine_many": "histórias seguidas",
+      "savedLine_many": "artigos salvos",
+      "freshLine_many": "metade do que você abriu tinha menos de {{count}} horas",
+      "openedLine_many": "artigos abertos no próprio site",
+      "freshLineDays_many": "metade do que você abriu tinha menos de {{count}} dias",
+      "pubsInCountries_many": "veículos em {{count}} países"
     },
     "history": {
       "colLastRead": "Última leitura",
@@ -3030,7 +3094,13 @@
       "logIntro_one": "{{count}} artigo na fonte nos últimos 30 dias. Toque em um dia para ver só aquele dia.",
       "logIntro_other": "{{count}} artigos na fonte nos últimos 30 dias. Toque em um dia para ver só aquele dia.",
       "freshNote_one": "Conta {{sampled}} do seu {{count}} artigo: os outros {{missing}} não tinham horário de publicação. Isso mostra quão nova era a notícia, não por quanto tempo você leu.",
-      "freshNote_other": "Conta {{sampled}} dos seus {{count}} artigos: os outros {{missing}} não tinham horário de publicação. Isso mostra quão nova era a notícia, não por quanto tempo você leu."
+      "freshNote_other": "Conta {{sampled}} dos seus {{count}} artigos: os outros {{missing}} não tinham horário de publicação. Isso mostra quão nova era a notícia, não por quanto tempo você leu.",
+      "visits_many": "{{count}} visitas",
+      "articles_many": "{{count}} artigos",
+      "allPublications_many": "Todos os {{count}} veículos que você abriu",
+      "freshNote_many": "Conta {{sampled}} dos seus {{count}} artigos: os outros {{missing}} não tinham horário de publicação. Isso mostra quão nova era a notícia, não por quanto tempo você leu.",
+      "languagesIntro_many": "Os {{count}} idiomas do que você abriu nos últimos 30 dias. Toque em um para ver esses artigos.",
+      "logIntro_many": "{{count}} artigos na fonte nos últimos 30 dias. Toque em um dia para ver só aquele dia."
     }
   },
   "you": {
@@ -3040,7 +3110,8 @@
       "factsEmpty": "Nada ainda. Conte à Mera sobre a sua vida e isso aparece aqui.",
       "changes": "Mudanças no seu perfil",
       "topicCount_one": "{{count}} tema",
-      "topicCount_other": "{{count}} temas"
+      "topicCount_other": "{{count}} temas",
+      "topicCount_many": "{{count}} temas"
     },
     "sources": {
       "title": "Publicações",

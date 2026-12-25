@@ -59,7 +59,6 @@
     "deviceNotBound": "Ten telefon nie jest połączony z Twoim kontem. Wróć, aby skontaktować się z pomocą albo zresetować ten telefon.",
     "firstLaunch": {
       "iosBanner": "Stuknij Pobierz i poczekaj, aż się skończy.",
-      "disclaimerBody": "Cześć, jestem Mera i znajduję wiadomości, które są ważne dla ciebie, a twój profil i rozmowy pozostają prywatne na telefonie.",
       "disclaimerTerms": "Stukając Zgadzam się, akceptujesz Warunki Korzystania i Polityka Prywatności.",
       "agree": "Zgadzam się",
       "privacy": "Polityka Prywatności",
@@ -323,9 +322,25 @@
       "stories_zero": "Na razie brak artykułów dla Ciebie",
       "stories_one": "{{formatted}} artykuł dla Ciebie",
       "stories_other": "Artykuły dla Ciebie: {{formatted}}",
-      "cantReach": "Nie można teraz połączyć się z wiadomościami"
+      "cantReach": "Nie można teraz połączyć się z wiadomościami",
+      "articles_one": "{{formatted}} artykuł dla Ciebie",
+      "articles_few": "{{formatted}} artykuły dla Ciebie",
+      "articles_many": "{{formatted}} artykułów dla Ciebie",
+      "articles_other": "{{formatted}} artykułów dla Ciebie",
+      "articles_zero": "Na razie brak artykułów dla Ciebie",
+      "stories_few": "Artykuły dla Ciebie: {{formatted}}",
+      "stories_many": "Artykułów dla Ciebie: {{formatted}}"
     },
-    "improvingTranslation": "Ulepszanie tłumaczenia"
+    "improvingTranslation": "Ulepszanie tłumaczenia",
+    "statsArticles_one": "{{formatted}} artykuł dla Ciebie,",
+    "statsArticles_few": "{{formatted}} artykuły dla Ciebie,",
+    "statsArticles_many": "{{formatted}} artykułów dla Ciebie,",
+    "statsArticles_other": "{{formatted}} artykułów dla Ciebie,",
+    "statsArticles_zero": "brak artykułów dla Ciebie na razie,",
+    "newStoriesPill_few": "{{count}} nowości",
+    "newStoriesPill_many": "{{count}} nowości",
+    "newStoriesPillA11y_few": "Pokaż {{count}} nowości",
+    "newStoriesPillA11y_many": "Pokaż {{count}} nowości"
   },
   "relevance": {
     "emergency": "Pilne",
@@ -460,7 +475,6 @@
       "trial": {
         "title": "Oszczędzaj jeszcze więcej czasu",
         "optional": "Opcjonalnie",
-        "published": "artykułów opublikowanych dziś na całym świecie",
         "publishedNoCount": "Artykuły opublikowane dziś na całym świecie",
         "never": "Nigdy nie przeczytasz wszystkiego",
         "withNews": "Mera News, za darmo",
@@ -468,7 +482,11 @@
         "withAi": "Z Mera AI",
         "withAiLine": "Czyta i filtruje wiadomości za Ciebie",
         "without": "Kontynuuj bez Mera AI",
-        "noCard": "Karta płatnicza nie jest potrzebna do wersji próbnej."
+        "noCard": "Karta płatnicza nie jest potrzebna do wersji próbnej.",
+        "published_one": "artykuł opublikowany dziś na całym świecie",
+        "published_few": "artykuły opublikowane dziś na całym świecie",
+        "published_many": "artykułów opublikowanych dziś na całym świecie",
+        "published_other": "artykułów opublikowanych dziś na całym świecie"
       }
     }
   },
@@ -1287,7 +1305,11 @@
     },
     "checkGap": "Mera nie mogła sprawdzić nowych artykułów między {{from}} a {{to}}",
     "addAsFactInstead": "Zamiast tego dodaj jako fakt",
-    "trendingThisYear": "W tym roku popularne"
+    "trendingThisYear": "W tym roku popularne",
+    "updatesBadge_one": "{{count}} nowy",
+    "updatesBadge_few": "{{count}} nowe",
+    "updatesBadge_many": "{{count}} nowych",
+    "updatesBadge_other": "{{count}} nowych"
   },
   "notificationCenter": {
     "empty": "Jesteś na bieżąco",

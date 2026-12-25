@@ -59,7 +59,6 @@
     "deviceNotBound": "این گوشی به حساب شما متصل نیست. برای تماس با پشتیبانی برگردید یا این گوشی را بازنشانی کنید.",
     "firstLaunch": {
       "iosBanner": "روی دانلود بزنید و تا پایان آن صبر کنید.",
-      "disclaimerBody": "سلام، من میرا هستم و اخبار مهم برای شما را پیدا می‌کنم، در حالی که اطلاعات خصوصی شما روی گوشی خودتان می‌ماند.",
       "disclaimerTerms": "با زدن روی «موافقم»، شرایط استفاده و سیاست حفظ حریم خصوصی را می‌پذیرید.",
       "agree": "موافقم",
       "privacy": "سیاست حفظ حریم خصوصی",
@@ -262,7 +261,8 @@
       "readKept_one": "میرا {{read}} را خواند و فقط {{formatted}} را نگه داشت که برای شما مهم است.",
       "readKept_other": "میرا {{read}} را خواند و فقط {{formatted}} را نگه داشت که برای شما مهم هستند.",
       "upsell_one": "برای صرفه‌جویی بیشتر در وقت، ارتقا دهید تا میرا {{formatted}} را هم بخواند.",
-      "upsell_other": "برای صرفه‌جویی بیشتر در وقت، ارتقا دهید تا میرا {{formatted}} را هم بخواند."
+      "upsell_other": "برای صرفه‌جویی بیشتر در وقت، ارتقا دهید تا میرا {{formatted}} را هم بخواند.",
+      "readKept_zero": "میرا {{read}} را خواند و فقط {{formatted}} را نگه داشت که برای شما مهم هستند."
     },
     "noteHeldToday": "سهمیه خواندن امروزتان تمام شده، پس میرا دلیل این را بعد از {{time}} امروز می‌نویسد.",
     "noteHeldTomorrow": "سهمیه خواندن امروزتان تمام شده، پس میرا دلیل این را بعد از {{time}} فردا می‌نویسد.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} داستان برای شما",
       "stories_other": "{{formatted}} داستان برای شما",
-      "cantReach": "به اخبار دسترسی نیست"
+      "cantReach": "به اخبار دسترسی نیست",
+      "articles_one": "{{formatted}} مقاله برای شما",
+      "articles_other": "{{formatted}} مقاله برای شما",
+      "articles_zero": "هنوز مقاله‌ای برای شما وجود ندارد",
+      "stories_zero": "{{formatted}} داستان برای شما"
     },
-    "improvingTranslation": "در حال بهبود ترجمه"
+    "improvingTranslation": "در حال بهبود ترجمه",
+    "statsArticles_one": "{{formatted}} مقاله برای شما،",
+    "statsArticles_other": "{{formatted}} مقاله برای شما،",
+    "statsArticles_zero": "هنوز مقاله‌ای برای شما نیست،",
+    "statsStories_zero": "{{formatted}} داستان برای شما،"
   },
   "relevance": {
     "emergency": "اضطراری",
@@ -601,18 +609,18 @@
     "cardTitle": "انتخاب داستان برای دنبال کردن",
     "moreOptions": "گزینه‌های بیشتر",
     "moreOptionsLoading": "در حال پیدا کردن گزینه‌های بیشتر",
-    "moreOptionsAdded_one": "یک گزینه بیشتر اضافه شد",
+    "moreOptionsAdded_one": "{{count}} گزینه بیشتر اضافه شد",
     "moreOptionsAdded_other": "{{count}} گزینه بیشتر اضافه شد",
     "moreOptionsNone": "گزینه تازه‌ای برای این داستان نیست",
     "moreOptionsFailed": "بارگذاری گزینه‌های بیشتر ممکن نشد. دوباره امتحان کنید.",
     "follow": "دنبال کردن",
-    "followTicked_one": "دنبال کردن ۱ داستان",
+    "followTicked_one": "دنبال کردن {{count}} داستان",
     "followTicked_other": "دنبال کردن {{count}} داستان",
     "tryAgain": "دوباره امتحان کنید",
     "rowFollowing": "در حال دنبال کردن",
     "rowAlready": "از قبل دنبال می‌کنی",
     "rowFailed": "دنبال نشد",
-    "followingAll_one": "در حال دنبال کردن ۱ داستان",
+    "followingAll_one": "در حال دنبال کردن {{count}} داستان",
     "followingAll_other": "در حال دنبال کردن {{count}} داستان",
     "followingSome_one": "{{done}} از {{count}} داستان دنبال شد",
     "followingSome_other": "{{done}} از {{count}} داستان دنبال شد",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "حتی بیشتر وقت خود را ذخیره کنید",
         "optional": "اختیاری",
-        "published": "مقاله امروز در سراسر جهان منتشر شده است",
         "publishedNoCount": "مقالاتی که امروز در سراسر جهان منتشر شده‌اند",
         "never": "هرگز همه‌ی این‌ها را نخواهید خواند",
         "withNews": "میرا نیوز، رایگان",
@@ -782,7 +789,9 @@
         "withAi": "با میرا AI",
         "withAiLine": "خبرها را برای شما می‌خواند و فیلتر می‌کند",
         "without": "ادامه بدون میرا AI",
-        "noCard": "برای امتحان به کارت بانکی نیاز نیست."
+        "noCard": "برای امتحان به کارت بانکی نیاز نیست.",
+        "published_one": "مقاله امروز در سراسر جهان منتشر شده است",
+        "published_other": "مقاله امروز در سراسر جهان منتشر شده است"
       }
     }
   },
@@ -809,7 +818,7 @@
     "factRemovedBody": "میرا نتوانست موضوع خبری برای «{{statement}}» پیدا کند، پس این نکته را حذف کرد. دیگر در گفتگو یا فیدتان استفاده نمی‌شود. می‌توانید با جمله‌بندی دیگری دوباره اضافه‌اش کنید.",
     "factRemovedAction": "دوباره اضافه کنید",
     "factRemovedDraft": "این را درباره من به خاطر بسپار: {{statement}}",
-    "factsEndedTitle_one": "یک واقعیت به پایان رسید",
+    "factsEndedTitle_one": "{{count}} واقعیت به پایان رسید",
     "factsEndedTitle_other": "{{count}} واقعیت به پایان رسید",
     "factsEndedBody_one": "تاریخ پایان آن گذشته بود، پس میرا «{{statements}}» و موضوع‌های آن را حذف کرد. مقاله‌هایی که از قبل دارید باقی می‌مانند.",
     "factsEndedBody_other": "تاریخ پایان آن‌ها گذشته بود، پس میرا «{{statements}}» و موضوع‌های آن‌ها را حذف کرد. مقاله‌هایی که از قبل دارید باقی می‌مانند.",
@@ -917,7 +926,7 @@
     "nativeOsTooOld": "{{name}} به نسخه جدیدتر نرم‌افزار این گوشی نیاز دارد.",
     "nativeUnknown": "{{name}} فعلاً در دسترس نیست.",
     "speedLoad": "زمان بارگذاری: {{seconds}} ثانیه",
-    "speedRefused_one": "{{name}} یک درخواست را رد کرد.",
+    "speedRefused_one": "{{name}} {{count}} درخواست را رد کرد.",
     "speedRefused_other": "{{name}} {{count}} درخواست را رد کرد.",
     "modelsWaitingNative": "میرا تا آماده شدن {{name}} از ابر خصوصی استفاده می‌کند.",
     "relevanceTitle": "مدل ارتباط میرا",
@@ -1371,7 +1380,7 @@
     "actionSetFactPlaces": "تغییر منبع اخبار مربوط به این"
   },
   "publicationVisits": {
-    "badge_one": "در ۳۰ روز گذشته یک بار از {{publication}} بازدید کرده‌اید",
+    "badge_one": "در ۳۰ روز گذشته {{count}} بار از {{publication}} بازدید کرده‌اید",
     "badge_other": "در ۳۰ روز گذشته {{count}} بار از {{publication}} بازدید کرده‌اید",
     "tooltipA11y": "درباره سابقه مطالعه",
     "tooltipIntro": "میرا الگوهای مطالعه‌تان را برای شما ثبت می‌کند. این سابقه روی دستگاهتان نگه داشته می‌شود و سرورهای میرا هرگز آن را نمی‌بینند.",
@@ -1612,7 +1621,7 @@
       "sheetNot": "شامل نمی‌شود: خود خبر، اطلاعات شما یا حسابتان.",
       "toastChanges_one": "{{count}} تغییر ذخیره شد",
       "toastChanges_other": "{{count}} تغییر ذخیره شد",
-      "toastMistakes_one": "اشتباه میرا ثبت شد",
+      "toastMistakes_one": "{{count}} اشتباه میرا ثبت شد",
       "toastMistakes_other": "{{count}} اشتباه میرا ثبت شد",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "کمتر برای این",
@@ -1666,7 +1675,7 @@
     "titleReplace": "این واقعیت به‌روز شود؟",
     "replace": "به‌روزرسانی",
     "replacesLabel": "به‌روزرسانی می‌کند",
-    "replacesTopics_one": "و 1 موضوع آن",
+    "replacesTopics_one": "و {{count}} موضوع آن",
     "replacesTopics_other": "و {{count}} موضوع آن",
     "replacesNoUndo": "به‌روزرسانی واقعیت قدیمی و موضوعات آن را حذف می‌کند. این کار قابل بازگشت نیست.",
     "replacesLoading": "در حال بررسی اینکه چه چیزی به‌روز می‌شود",
@@ -2622,7 +2631,7 @@
     "failedA11y": "موضوع‌ها پیدا نشدند",
     "emptyDeletable": "هنوز موضوعی نیست. میرا امروز دوباره تلاش می‌کند و اگر چیزی پیدا نکرد، این مورد را حذف می‌کند.",
     "failed": "موضوع‌ها پیدا نشدند.",
-    "added_one": "۱ موضوع اضافه شد",
+    "added_one": "{{count}} موضوع اضافه شد",
     "added_other": "{{count}} موضوع اضافه شد",
     "nothingNew": "فعلاً چیز تازه‌ای برای افزودن نیست",
     "moreFailed": "موضوع‌ها پیدا نشدند. دوباره امتحان کنید.",
@@ -2823,7 +2832,7 @@
     "aboutSourceA11y": "درباره {{source}}",
     "history": "سابقه",
     "historyEmpty": "در ۳۰ روز گذشته بازدیدی از اینجا نبوده است.",
-    "openedCount_one": "شما در ۳۰ روز گذشته یک بار {{publisher}} را باز کردید.",
+    "openedCount_one": "شما در ۳۰ روز گذشته {{count}} بار {{publisher}} را باز کردید.",
     "openedCount_other": "شما در ۳۰ روز گذشته {{count}} بار {{publisher}} را باز کردید.",
     "openedOn": "باز شده در {{date}}",
     "openedToday": "امروز باز شده",

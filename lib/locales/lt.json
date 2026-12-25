@@ -59,7 +59,6 @@
     "deviceNotBound": "Šis telefonas nesusietas su jūsų paskyra. Grįžkite, kad susisiektumėte su palaikymo komanda, arba iš naujo nustatykite šį telefoną.",
     "firstLaunch": {
       "iosBanner": "Palieskite Atsisiųsti ir palaukite, kol baigsis.",
-      "disclaimerBody": "Sveiki, aš Mera. Randu jums svarbias naujienas, o jūsų asmeniniai duomenys lieka jūsų telefone.",
       "disclaimerTerms": "Paliesdami Sutinku, priimate Naudojimo sąlygas ir Privatumo politiką.",
       "agree": "Sutinku",
       "privacy": "Privatumo politika",
@@ -294,7 +293,8 @@
       "upsell_one": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
       "upsell_few": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
       "upsell_many": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
-      "upsell_other": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}."
+      "upsell_other": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
+      "readKept_zero": "Mera perskaitė {{read}} ir paliko tik {{formatted}}, kurie jums svarbūs."
     },
     "noteHeldToday": "Šiandienos skaitymo limitas išnaudotas, todėl Mera šiandien po {{time}} parašys šią priežastį.",
     "noteHeldTomorrow": "Šiandienos skaitymo limitas išnaudotas, todėl Mera rytoj po {{time}} parašys šią priežastį.",
@@ -357,9 +357,21 @@
       "stories_few": "{{formatted}} istorijos jums",
       "stories_many": "{{formatted}} istorijų jums",
       "stories_other": "{{formatted}} istorijų jums",
-      "cantReach": "Nepavyksta pasiekti naujienų"
+      "cantReach": "Nepavyksta pasiekti naujienų",
+      "articles_one": "{{formatted}} straipsnis jums",
+      "articles_few": "{{formatted}} straipsniai jums",
+      "articles_many": "{{formatted}} straipsniai jums",
+      "articles_other": "{{formatted}} straipsnių jums",
+      "articles_zero": "Straipsnių jums dar nėra",
+      "stories_zero": "{{formatted}} istorijų jums"
     },
-    "improvingTranslation": "Gerinamas vertimas"
+    "improvingTranslation": "Gerinamas vertimas",
+    "statsArticles_one": "{{formatted}} straipsnis jums,",
+    "statsArticles_few": "{{formatted}} straipsniai jums,",
+    "statsArticles_many": "{{formatted}} straipsniai jums,",
+    "statsArticles_other": "{{formatted}} straipsnių jums,",
+    "statsArticles_zero": "kol kas straipsnių jums nėra,",
+    "statsStories_zero": "{{formatted}} istorijų jums,"
   },
   "relevance": {
     "emergency": "Skubu",
@@ -653,14 +665,14 @@
     "cardTitle": "Pasirinkite istorijas, kurias sekti",
     "moreOptions": "Daugiau parinkčių",
     "moreOptionsLoading": "Ieškoma daugiau parinkčių",
-    "moreOptionsAdded_one": "Pridėta 1 parinktis",
+    "moreOptionsAdded_one": "Pridėta {{count}} parinktis",
     "moreOptionsAdded_few": "Pridėtos {{count}} parinktys",
     "moreOptionsAdded_many": "Pridėta {{count}} parinkties",
     "moreOptionsAdded_other": "Pridėta {{count}} parinkčių",
     "moreOptionsNone": "Šiai istorijai naujų parinkčių nėra",
     "moreOptionsFailed": "Nepavyko įkelti daugiau parinkčių. Bandykite dar kartą.",
     "follow": "Sekti",
-    "followTicked_one": "Sekti 1 istoriją",
+    "followTicked_one": "Sekti {{count}} istoriją",
     "followTicked_few": "Sekti {{count}} istorijas",
     "followTicked_many": "Sekti {{count}} istorijos",
     "followTicked_other": "Sekti {{count}} istorijų",
@@ -668,7 +680,7 @@
     "rowFollowing": "Seka",
     "rowAlready": "Jau seki",
     "rowFailed": "Nepavyko sekti",
-    "followingAll_one": "Seki 1 istoriją",
+    "followingAll_one": "Seki {{count}} istoriją",
     "followingAll_few": "Seki {{count}} istorijas",
     "followingAll_many": "Seki {{count}} istorijos",
     "followingAll_other": "Seki {{count}} istorijų",
@@ -714,7 +726,9 @@
     },
     "checkGap": "Mera negalėjo patikrinti laikotarpio nuo {{from}} iki {{to}}",
     "addAsFactInstead": "Pridėti kaip faktą",
-    "trendingThisYear": "Šiais metais populiaru"
+    "trendingThisYear": "Šiais metais populiaru",
+    "updatesBadge_few": "{{count}} nauji",
+    "updatesBadge_many": "{{count}} naujų"
   },
   "notificationCenter": {
     "empty": "Viskas perskaityta",
@@ -834,7 +848,6 @@
       "trial": {
         "title": "Sutaupykite dar daugiau laiko",
         "optional": "Neprivaloma",
-        "published": "straipsnių, paskelbtų visame pasaulyje šiandien",
         "publishedNoCount": "Straipsniai paskelbti visame pasaulyje šiandien",
         "never": "Visko niekada neperskaitysite",
         "withNews": "Mera News, nemokamai",
@@ -842,7 +855,11 @@
         "withAi": "Su Mera AI",
         "withAiLine": "Skaito ir filtruoja jums naujienas",
         "without": "Tęsti be Mera AI",
-        "noCard": "Bandymui kortelės nereikia."
+        "noCard": "Bandymui kortelės nereikia.",
+        "published_one": "straipsnis, paskelbtas visame pasaulyje šiandien",
+        "published_few": "straipsniai, paskelbti visame pasaulyje šiandien",
+        "published_many": "straipsnių, paskelbtų visame pasaulyje šiandien",
+        "published_other": "straipsnių, paskelbtų visame pasaulyje šiandien"
       }
     }
   },
@@ -869,10 +886,10 @@
     "factRemovedBody": "Mera nerado naujienų temų faktui „{{statement}}“, todėl jį pašalino. Jis nebebus naudojamas pokalbiuose ar jūsų sraute. Galite jį vėl pridėti kitais žodžiais.",
     "factRemovedAction": "Pridėti atgal",
     "factRemovedDraft": "Prisimink apie mane: {{statement}}",
-    "factsEndedTitle_one": "Vienas faktas baigėsi",
+    "factsEndedTitle_one": "{{count}} faktas baigėsi",
     "factsEndedTitle_few": "{{count}} faktai baigėsi",
     "factsEndedTitle_many": "{{count}} faktų baigėsi",
-    "factsEndedTitle_other": "{{count}} fakto baigėsi",
+    "factsEndedTitle_other": "{{count}} faktų baigėsi",
     "factsEndedBody_one": "Jo pabaigos data praėjo, todėl Mera pašalino „{{statements}}“ ir jo temas. Straipsniai, kurie jau yra, lieka.",
     "factsEndedBody_few": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
     "factsEndedBody_many": "Jų pabaigos datos praėjo, todėl Mera pašalino „{{statements}}“ ir jų temas. Straipsniai, kurie jau yra, lieka.",
@@ -1443,7 +1460,7 @@
     "actionSetFactPlaces": "Pakeisti, iš kur ateina naujienos apie tai"
   },
   "publicationVisits": {
-    "badge_one": "Per paskutines 30 dienų lankėtės {{publication}} vieną kartą",
+    "badge_one": "Per paskutines 30 dienų lankėtės {{publication}} {{count}} kartą",
     "badge_few": "Per paskutines 30 dienų lankėtės {{publication}} {{count}} kartus",
     "badge_many": "Per paskutines 30 dienų lankėtės {{publication}} {{count}} kartų",
     "badge_other": "Per paskutines 30 dienų lankėtės {{publication}} {{count}} kartų",
@@ -1688,7 +1705,7 @@
       "toastChanges_few": "{{count}} pakeitimai įrašyti",
       "toastChanges_many": "{{count}} pakeitimų įrašyta",
       "toastChanges_other": "{{count}} pakeitimų įrašyta",
-      "toastMistakes_one": "Užfiksuota Mera klaida",
+      "toastMistakes_one": "Užfiksuota {{count}} Mera klaida",
       "toastMistakes_few": "Užfiksuotos {{count}} Mera klaidos",
       "toastMistakes_many": "Užfiksuota {{count}} Mera klaidų",
       "toastMistakes_other": "Užfiksuota {{count}} Mera klaidų",
@@ -2927,7 +2944,7 @@
     "aboutSourceA11y": "Apie {{source}}",
     "history": "Istorija",
     "historyEmpty": "Per paskutines 30 dienų čia apsilankymų nebuvo.",
-    "openedCount_one": "Per paskutines 30 dienų atidarėte {{publisher}} vieną kartą.",
+    "openedCount_one": "Per paskutines 30 dienų atidarėte {{publisher}} {{count}} kartą.",
     "openedCount_few": "Per paskutines 30 dienų atidarėte {{publisher}} {{count}} kartus.",
     "openedCount_many": "Per paskutines 30 dienų atidarėte {{publisher}} {{count}} kartų.",
     "openedCount_other": "Per paskutines 30 dienų atidarėte {{publisher}} {{count}} kartų.",

@@ -59,7 +59,6 @@
     "deviceNotBound": "Telefòn sa a pa lye ak kont ou. Retounen pou kontakte sipò oswa reyinisyalize telefòn sa a.",
     "firstLaunch": {
       "iosBanner": "Tape Telechaje epi tann jouk li fini.",
-      "disclaimerBody": "Bonjou, mwen se Mera, e mwen jwenn nouvèl ki enpòtan pou ou pandan m kenbe done prive ou yo sou telefòn ou.",
       "disclaimerTerms": "Lè ou tape Mwen dakò, ou aksepte Kondisyon itilizasyon yo ak Politik konfidansyalite a.",
       "agree": "Mwen dakò",
       "privacy": "Politik konfidansyalite",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou.",
       "readKept_other": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou.",
       "upsell_one": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
-      "upsell_other": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou."
+      "upsell_other": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
+      "readKept_zero": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou."
     },
     "noteHeldToday": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} jodi a.",
     "noteHeldTomorrow": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} demen.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} istwa pou ou",
       "stories_other": "{{formatted}} istwa pou ou",
-      "cantReach": "Pa ka jwenn nouvèl yo"
+      "cantReach": "Pa ka jwenn nouvèl yo",
+      "articles_one": "{{formatted}} atik pou ou",
+      "articles_other": "{{formatted}} atik pou ou",
+      "articles_zero": "Pa gen atik pou ou kounye a",
+      "stories_zero": "{{formatted}} istwa pou ou"
     },
-    "improvingTranslation": "Ap amelyore tradiksyon an"
+    "improvingTranslation": "Ap amelyore tradiksyon an",
+    "statsArticles_one": "{{formatted}} atik pou ou,",
+    "statsArticles_other": "{{formatted}} atik pou ou,",
+    "statsArticles_zero": "pa gen atik pou ou ankò,",
+    "statsStories_zero": "{{formatted}} istwa pou ou,"
   },
   "relevance": {
     "emergency": "Ijans",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Ekonomize menm plis tan",
         "optional": "Opsyonèl",
-        "published": "atik pibliye atravè mond lan jodi a",
         "publishedNoCount": "Atik ki pibliye atravè mond lan jodi a",
         "never": "Ou p ap janm ka li tout bagay sa a",
         "withNews": "Mera News, gratis",
@@ -782,7 +789,9 @@
         "withAi": "Ak Mera AI",
         "withAiLine": "Li epi filtre nouvèl yo pou ou.",
         "without": "Kontinye san Mera AI",
-        "noCard": "Pa bezwen kat bank pou esè gratis la."
+        "noCard": "Pa bezwen kat bank pou esè gratis la.",
+        "published_one": "yon atik pibliye atravè mond lan jodi a",
+        "published_other": "atik pibliye atravè mond lan jodi a"
       }
     }
   },

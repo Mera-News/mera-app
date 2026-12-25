@@ -59,7 +59,6 @@
     "deviceNotBound": "Aquest telèfon no està vinculat al teu compte. Torna enrere per contactar amb suport o restableix aquest telèfon.",
     "firstLaunch": {
       "iosBanner": "Toca Descarrega i espera que acabi.",
-      "disclaimerBody": "Hola, sóc Mera, i trobo les notícies que t'importen mentre mantinc les teves dades privades al teu telèfon.",
       "disclaimerTerms": "En tocar Hi estic d'acord, acceptes les Condicions d'ús i la Política de privadesa.",
       "agree": "Hi estic d'acord",
       "privacy": "Política de privadesa",
@@ -278,7 +277,8 @@
       "readKept_other": "Mera ha llegit {{read}} i només n'ha guardat {{formatted}} que t'importen.",
       "upsell_one": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}.",
       "upsell_many": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}.",
-      "upsell_other": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}."
+      "upsell_other": "Actualitza per estalviar encara més temps deixant que Mera llegeixi també {{formatted}}.",
+      "readKept_zero": "Mera ha llegit {{read}} i només n'ha guardat {{formatted}} que t'importa."
     },
     "noteHeldToday": "El lector d'avui s'ha esgotat, així que Mera escriurà aquest motiu després de les {{time}} d'avui.",
     "noteHeldTomorrow": "El lector d'avui s'ha esgotat, així que Mera escriurà aquest motiu després de les {{time}} de demà.",
@@ -334,9 +334,19 @@
       "stories_one": "{{formatted}} notícia per a tu",
       "stories_many": "{{formatted}} de notícies per a tu",
       "stories_other": "{{formatted}} notícies per a tu",
-      "cantReach": "No es poden carregar les notícies"
+      "cantReach": "No es poden carregar les notícies",
+      "articles_one": "{{formatted}} article per a tu",
+      "articles_many": "{{formatted}} d'articles per a tu",
+      "articles_other": "{{formatted}} articles per a tu",
+      "articles_zero": "Encara no hi ha articles per a tu",
+      "stories_zero": "{{formatted}} de notícies per a tu"
     },
-    "improvingTranslation": "S’està millorant la traducció"
+    "improvingTranslation": "S’està millorant la traducció",
+    "statsArticles_one": "{{formatted}} article per a tu,",
+    "statsArticles_many": "{{formatted}} d'articles per a tu,",
+    "statsArticles_other": "{{formatted}} articles per a tu,",
+    "statsArticles_zero": "encara no hi ha articles per a tu,",
+    "statsStories_zero": "{{formatted}} de notícies per a tu,"
   },
   "relevance": {
     "emergency": "Emergència",
@@ -684,7 +694,8 @@
     },
     "checkGap": "Mera no ha pogut comprovar entre {{from}} i {{to}}",
     "addAsFactInstead": "Afegeix-ho com a fet",
-    "trendingThisYear": "Tendència aquest any"
+    "trendingThisYear": "Tendència aquest any",
+    "updatesBadge_many": "{{count}} noves"
   },
   "notificationCenter": {
     "empty": "Ja ho tens tot al dia",
@@ -804,7 +815,6 @@
       "trial": {
         "title": "Estalvia encara més temps",
         "optional": "Opcional",
-        "published": "articles publicats arreu del món avui",
         "publishedNoCount": "Articles publicats arreu del món avui",
         "never": "Mai no podràs llegir-ho tot",
         "withNews": "Mera News, gratis",
@@ -812,7 +822,10 @@
         "withAi": "Amb Mera AI",
         "withAiLine": "Llegeix i filtra les notícies per tu.",
         "without": "Continua sense Mera AI",
-        "noCard": "No cal targeta per a la prova."
+        "noCard": "No cal targeta per a la prova.",
+        "published_one": "article publicat arreu del món avui",
+        "published_many": "d'articles publicats arreu del món avui",
+        "published_other": "articles publicats arreu del món avui"
       }
     }
   },

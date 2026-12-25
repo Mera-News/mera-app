@@ -59,7 +59,6 @@
     "deviceNotBound": "See telefon pole sinu kontoga seotud. Mine tagasi, et võtta ühendust toega, või lähtesta see telefon.",
     "firstLaunch": {
       "iosBanner": "Puuduta nuppu Laadi alla ja oota, kuni see lõpeb.",
-      "disclaimerBody": "Tere, mina olen Mera. Leian sulle olulised uudised, hoides samal ajal sinu privaatsed andmed telefonis.",
       "disclaimerTerms": "Puudutades nuppu Nõustun, nõustud kasutustingimuste ja privaatsuspoliitikaga.",
       "agree": "Nõustun",
       "privacy": "Privaatsuspoliitika",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera luges {{read}} ja sinu jaoks olulist jäi alles vaid {{formatted}}.",
       "readKept_other": "Mera luges {{read}} ja sinu jaoks olulisi jäi alles vaid {{formatted}}.",
       "upsell_one": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi aega.",
-      "upsell_other": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi rohkem aega."
+      "upsell_other": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi rohkem aega.",
+      "readKept_zero": "Mera luges {{read}} ja sinu jaoks olulisi jäi alles vaid {{formatted}}."
     },
     "noteHeldToday": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse täna pärast {{time}}.",
     "noteHeldTomorrow": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse homme pärast {{time}}.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} lugu sinu jaoks",
       "stories_other": "{{formatted}} lugu sinu jaoks",
-      "cantReach": "Uudiseid ei saa laadida"
+      "cantReach": "Uudiseid ei saa laadida",
+      "articles_one": "{{formatted}} artikkel sinu jaoks",
+      "articles_other": "{{formatted}} artiklit sinu jaoks",
+      "articles_zero": "Sinu jaoks pole veel artikleid",
+      "stories_zero": "{{formatted}} lugu sinu jaoks"
     },
-    "improvingTranslation": "Tõlke täiustamine"
+    "improvingTranslation": "Tõlke täiustamine",
+    "statsArticles_one": "{{formatted}} artikkel sinu jaoks,",
+    "statsArticles_other": "{{formatted}} artiklit sinu jaoks,",
+    "statsArticles_zero": "sinu jaoks pole veel artikleid,",
+    "statsStories_zero": "{{formatted}} lugu sinu jaoks,"
   },
   "relevance": {
     "emergency": "Erakorraline",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Säästa veelgi rohkem aega",
         "optional": "Valikuline",
-        "published": "artiklit avaldati täna üle maailma",
         "publishedNoCount": "Artikleid avaldati täna üle maailma",
         "never": "Sa ei jõua kunagi kõike seda lugeda",
         "withNews": "Mera News, tasuta",
@@ -782,7 +789,9 @@
         "withAi": "Mera AI-ga",
         "withAiLine": "Loeb ja filtreerib sinu jaoks uudiseid",
         "without": "Jäta Mera AI vahele",
-        "noCard": "Pangakaarti pole prooviks vaja."
+        "noCard": "Pangakaarti pole prooviks vaja.",
+        "published_one": "artikkel avaldati täna üle maailma",
+        "published_other": "artiklit avaldati täna üle maailma"
       }
     }
   },

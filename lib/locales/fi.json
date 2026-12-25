@@ -59,7 +59,6 @@
     "deviceNotBound": "Tätä puhelinta ei ole liitetty tiliisi. Palaa takaisin ottaaksesi yhteyttä tukeen tai nollaa tämä puhelin.",
     "firstLaunch": {
       "iosBanner": "Napauta Lataa ja odota, kunnes lataus on valmis.",
-      "disclaimerBody": "Hei, olen Mera. Etsin sinulle tärkeät uutiset ja pidän yksityiset tietosi puhelimellasi.",
       "disclaimerTerms": "Napauttamalla Hyväksyn hyväksyt käyttöehdot ja tietosuojakäytännön.",
       "agree": "Hyväksyn",
       "privacy": "Tietosuojakäytäntö",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeänä.",
       "readKept_other": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeinä.",
       "upsell_one": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
-      "upsell_other": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa."
+      "upsell_other": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
+      "readKept_zero": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeinä."
     },
     "noteHeldToday": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun tänään kello {{time}}.",
     "noteHeldTomorrow": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun huomenna kello {{time}}.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} juttu sinulle",
       "stories_other": "{{formatted}} juttua sinulle",
-      "cantReach": "Uutisiin ei saada yhteyttä"
+      "cantReach": "Uutisiin ei saada yhteyttä",
+      "articles_one": "{{formatted}} artikkeli sinulle",
+      "articles_other": "{{formatted}} artikkelia sinulle",
+      "articles_zero": "Ei vielä artikkeleita sinulle",
+      "stories_zero": "{{formatted}} juttua sinulle"
     },
-    "improvingTranslation": "Käännöstä parannetaan"
+    "improvingTranslation": "Käännöstä parannetaan",
+    "statsArticles_one": "{{formatted}} artikkeli sinulle,",
+    "statsArticles_other": "{{formatted}} artikkelia sinulle,",
+    "statsArticles_zero": "ei vielä artikkeleita sinulle,",
+    "statsStories_zero": "{{formatted}} juttua sinulle,"
   },
   "relevance": {
     "emergency": "Hätätilanne",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Säästä vielä enemmän aikaa",
         "optional": "Valinnainen",
-        "published": "artikkelia julkaistu tänään ympäri maailmaa",
         "publishedNoCount": "Artikkeleita julkaistu tänään ympäri maailmaa",
         "never": "Kaikkea tätä ei ehdi lukea kukaan",
         "withNews": "Mera News, ilmainen",
@@ -782,7 +789,9 @@
         "withAi": "Mera AI mukana",
         "withAiLine": "Lukee ja suodattaa uutisia puolestasi",
         "without": "Jatka ilman Mera AI -palvelua",
-        "noCard": "Kokeiluun ei tarvita korttia."
+        "noCard": "Kokeiluun ei tarvita korttia.",
+        "published_one": "artikkeli julkaistu tänään ympäri maailmaa",
+        "published_other": "artikkelia julkaistu tänään ympäri maailmaa"
       }
     }
   },

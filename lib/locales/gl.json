@@ -59,7 +59,6 @@
     "deviceNotBound": "Este teléfono non está vinculado á túa conta. Volve para contactar con atención ao cliente ou restablece este teléfono.",
     "firstLaunch": {
       "iosBanner": "Toca Descargar e espera a que remate.",
-      "disclaimerBody": "Ola, son Mera, e atopo as noticias que che importan mentres manteño os teus datos privados no teléfono.",
       "disclaimerTerms": "Ao tocar Acepto, aceptas as Condicións de uso e a Política de privacidade.",
       "agree": "Acepto",
       "privacy": "Política de privacidade",
@@ -278,7 +277,8 @@
       "readKept_other": "Mera leu {{read}} e só conservou {{formatted}} que che importan.",
       "upsell_one": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
       "upsell_many": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
-      "upsell_other": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}."
+      "upsell_other": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
+      "readKept_zero": "Mera leu {{read}} e só conservou {{formatted}} que che importan."
     },
     "noteHeldToday": "Como a lectura de hoxe xa se esgotou, Mera escribirá este motivo despois das {{time}} de hoxe.",
     "noteHeldTomorrow": "Como a lectura de hoxe xa se esgotou, Mera escribirá este motivo despois das {{time}} de mañá.",
@@ -334,9 +334,17 @@
       "stories_one": "{{formatted}} historia para ti",
       "stories_many": "{{formatted}} de historias para ti",
       "stories_other": "{{formatted}} historias para ti",
-      "cantReach": "Non se pode acceder ás noticias"
+      "cantReach": "Non se pode acceder ás noticias",
+      "articles_one": "{{formatted}} artigo para ti",
+      "articles_other": "{{formatted}} artigos para ti",
+      "articles_zero": "Aínda non hai artigos para ti",
+      "stories_zero": "{{formatted}} de historias para ti"
     },
-    "improvingTranslation": "Mellorando a tradución"
+    "improvingTranslation": "Mellorando a tradución",
+    "statsArticles_one": "{{formatted}} artigo para ti,",
+    "statsArticles_other": "{{formatted}} artigos para ti,",
+    "statsArticles_zero": "ningún artigo para ti todavía,",
+    "statsStories_zero": "{{formatted}} de historias para ti,"
   },
   "relevance": {
     "emergency": "Emerxencia",
@@ -804,7 +812,6 @@
       "trial": {
         "title": "Aforra aínda máis tempo",
         "optional": "Opcional",
-        "published": "artigos publicados hoxe en todo o mundo",
         "publishedNoCount": "Artigos publicados hoxe en todo o mundo",
         "never": "Nunca vas ler todo isto",
         "withNews": "Mera News, gratis",
@@ -812,7 +819,9 @@
         "withAi": "Con Mera AI",
         "withAiLine": "Lee e filtra as noticias por ti.",
         "without": "Seguir sen Mera AI",
-        "noCard": "Non fai falta tarxeta para a proba."
+        "noCard": "Non fai falta tarxeta para a proba.",
+        "published_one": "artigo publicado hoxe en todo o mundo",
+        "published_other": "artigos publicados hoxe en todo o mundo"
       }
     }
   },

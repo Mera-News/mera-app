@@ -59,7 +59,6 @@
     "deviceNotBound": "Гэты тэлефон не звязаны з вашым акаўнтам. Вярніцеся, каб звязацца з падтрымкай, або скіньце гэты тэлефон.",
     "firstLaunch": {
       "iosBanner": "Націсніце Загрузіць і пачакайце, пакуль яна скончыцца.",
-      "disclaimerBody": "Прывітанне, я Мера, і я знаходжу навіны, якія важныя для вас, захоўваючы вашы асабістыя дадзеныя на вашым тэлефоне.",
       "disclaimerTerms": "Націскаючы «Згодны», вы прымаеце Умовы выкарыстання і Палітыку канфідэнцыяльнасці.",
       "agree": "Згодны",
       "privacy": "Палітыка канфідэнцыяльнасці",
@@ -294,7 +293,8 @@
       "upsell_one": "Абнаўцеся, каб зэканоміць яшчэ больш часу, дазволіўшы Мера прачытаць таксама {{formatted}} навіну.",
       "upsell_few": "Абнаўцеся, каб зэканоміць яшчэ больш часу, дазволіўшы Мера прачытаць таксама {{formatted}} навіны.",
       "upsell_many": "Абнаўцеся, каб зэканоміць яшчэ больш часу, дазволіўшы Мера прачытаць таксама {{formatted}} навін.",
-      "upsell_other": "Абнаўцеся, каб зэканоміць яшчэ больш часу, дазволіўшы Мера прачытаць таксама {{formatted}} навіны."
+      "upsell_other": "Абнаўцеся, каб зэканоміць яшчэ больш часу, дазволіўшы Мера прачытаць таксама {{formatted}} навіны.",
+      "readKept_zero": "Мера прачытала {{read}} і пакінула толькі {{formatted}} навін, якія важныя для вас."
     },
     "noteHeldToday": "Сённяшні ліміт чытання вычарпаны, таму Мера напіша прычыну пасля {{time}} сёння.",
     "noteHeldTomorrow": "Сённяшні ліміт чытання вычарпаны, таму Мера напіша прычыну пасля {{time}} заўтра.",
@@ -357,9 +357,21 @@
       "stories_few": "{{formatted}} навіны для вас",
       "stories_many": "{{formatted}} навін для вас",
       "stories_other": "{{formatted}} навіны для вас",
-      "cantReach": "Не ўдаецца дайсці да навін"
+      "cantReach": "Не ўдаецца дайсці да навін",
+      "articles_one": "{{formatted}} артыкул для вас",
+      "articles_few": "{{formatted}} артыкулы для вас",
+      "articles_many": "{{formatted}} артыкулаў для вас",
+      "articles_other": "{{formatted}} артыкулаў для вас",
+      "articles_zero": "Артыкулаў для вас пакуль няма",
+      "stories_zero": "{{formatted}} навін для вас"
     },
-    "improvingTranslation": "Паляпшэнне перакладу"
+    "improvingTranslation": "Паляпшэнне перакладу",
+    "statsArticles_one": "{{formatted}} навіна для вас,",
+    "statsArticles_few": "{{formatted}} навіны для вас,",
+    "statsArticles_many": "{{formatted}} навін для вас,",
+    "statsArticles_other": "{{formatted}} навін для вас,",
+    "statsArticles_zero": "навін для вас пакуль няма,",
+    "statsStories_zero": "{{formatted}} навін для вас,"
   },
   "relevance": {
     "emergency": "Тэрміновае",
@@ -653,14 +665,14 @@
     "cardTitle": "Выберыце гісторыі для адсочвання",
     "moreOptions": "Больш варыянтаў",
     "moreOptionsLoading": "Шукаем больш варыянтаў",
-    "moreOptionsAdded_one": "Дададзены 1 варыянт",
+    "moreOptionsAdded_one": "Дададзены {{count}} варыянт",
     "moreOptionsAdded_few": "Дададзены {{count}} варыянты",
     "moreOptionsAdded_many": "Дададзена {{count}} варыянтаў",
     "moreOptionsAdded_other": "Дададзена {{count}} варыянта",
     "moreOptionsNone": "Новых варыянтаў для гэтай гісторыі няма",
     "moreOptionsFailed": "Не ўдалося загрузіць больш варыянтаў. Паспрабуйце яшчэ раз.",
     "follow": "Сачыць",
-    "followTicked_one": "Сачыць за 1 гісторыяй",
+    "followTicked_one": "Сачыць за {{count}} гісторыяй",
     "followTicked_few": "Сачыць за {{count}} гісторыямі",
     "followTicked_many": "Сачыць за {{count}} гісторыямі",
     "followTicked_other": "Сачыць за {{count}} гісторыямі",
@@ -668,7 +680,7 @@
     "rowFollowing": "Сачу",
     "rowAlready": "Ужо сачу",
     "rowFailed": "Не атрымалася сачыць",
-    "followingAll_one": "Вы сочыце за 1 гісторыяй",
+    "followingAll_one": "Вы сочыце за {{count}} гісторыяй",
     "followingAll_few": "Вы сочыце за {{count}} гісторыямі",
     "followingAll_many": "Вы сочыце за {{count}} гісторыямі",
     "followingAll_other": "Вы сочыце за {{count}} гісторыямі",
@@ -714,7 +726,9 @@
     },
     "checkGap": "Мера не змагла праверыць паміж {{from}} і {{to}}",
     "addAsFactInstead": "Натуральна дадаць гэта як факт",
-    "trendingThisYear": "У трэндзе ў гэтым годзе"
+    "trendingThisYear": "У трэндзе ў гэтым годзе",
+    "updatesBadge_few": "{{count}} новыя",
+    "updatesBadge_many": "{{count}} новых"
   },
   "notificationCenter": {
     "empty": "Усё прачытана",
@@ -834,7 +848,6 @@
       "trial": {
         "title": "Эканомце яшчэ больш часу",
         "optional": "Не абавязкова",
-        "published": "артыкулаў апублікавана па ўсім свеце сёння",
         "publishedNoCount": "Артыкулы, апублікаваныя па ўсім свеце сёння",
         "never": "Вы ніколі не прачытаеце ўсё гэта",
         "withNews": "Мера Ньюз, бясплатна",
@@ -842,7 +855,11 @@
         "withAi": "З Мера AI",
         "withAiLine": "Чытае і фільтруе навіны для вас",
         "without": "Працягнуць без Мера AI",
-        "noCard": "Для пробнага перыяду картка не патрэбна."
+        "noCard": "Для пробнага перыяду картка не патрэбна.",
+        "published_one": "артыкул апублікаваны па ўсім свеце сёння",
+        "published_few": "артыкулы апублікаваныя па ўсім свеце сёння",
+        "published_many": "артыкулаў апублікавана па ўсім свеце сёння",
+        "published_other": "артыкулаў апублікавана па ўсім свеце сёння"
       }
     }
   },
@@ -869,7 +886,7 @@
     "factRemovedBody": "Мера не змагла знайсці тэмы навін для «{{statement}}», таму выдаліла гэты факт. Яго больш не будуць выкарыстоўваць у чаце або стужцы. Вы можаце дадаць яго назад, сфармуляваўшы інакш.",
     "factRemovedAction": "Дадаць назад",
     "factRemovedDraft": "Запомні пра мяне: {{statement}}",
-    "factsEndedTitle_one": "Адзін факт скончыўся",
+    "factsEndedTitle_one": "{{count}} факт скончыўся",
     "factsEndedTitle_few": "{{count}} факты скончыліся",
     "factsEndedTitle_many": "{{count}} фактаў скончылася",
     "factsEndedTitle_other": "{{count}} фактаў скончылася",
@@ -1443,7 +1460,7 @@
     "actionSetFactPlaces": "Змяніць, адкуль прыходзяць навіны па гэтым"
   },
   "publicationVisits": {
-    "badge_one": "Вы наведвалі {{publication}} адзін раз за апошнія 30 дзён",
+    "badge_one": "Вы наведвалі {{publication}} {{count}} раз за апошнія 30 дзён",
     "badge_few": "Вы наведвалі {{publication}} {{count}} разы за апошнія 30 дзён",
     "badge_many": "Вы наведвалі {{publication}} {{count}} разоў за апошнія 30 дзён",
     "badge_other": "Вы наведвалі {{publication}} {{count}} разоў за апошнія 30 дзён",
@@ -1688,7 +1705,7 @@
       "toastChanges_few": "{{count}} змены захаваны",
       "toastChanges_many": "{{count}} змен захавана",
       "toastChanges_other": "{{count}} змен захавана",
-      "toastMistakes_one": "Памылка Мера зафіксавана",
+      "toastMistakes_one": "{{count}} памылка Мера зафіксавана",
       "toastMistakes_few": "{{count}} памылкі Мера зафіксаваны",
       "toastMistakes_many": "{{count}} памылак Мера зафіксавана",
       "toastMistakes_other": "{{count}} памылак Мера зафіксавана",
@@ -1748,7 +1765,7 @@
     "titleReplace": "Абнавіць гэты факт?",
     "replace": "Абнавіць",
     "replacesLabel": "Абнаўляе",
-    "replacesTopics_one": "і яго 1 тэму",
+    "replacesTopics_one": "і яго {{count}} тэму",
     "replacesTopics_few": "і яго {{count}} тэмы",
     "replacesTopics_many": "і яго {{count}} тэм",
     "replacesTopics_other": "і яго {{count}} тэмы",
@@ -2720,7 +2737,7 @@
     "failedA11y": "Не ўдалося знайсці тэмы",
     "emptyDeletable": "Тэм пакуль няма. Мера будзе спрабаваць сёння і выдаліць гэты факт, калі не знойдзе ніводнай.",
     "failed": "Не ўдалося знайсці тэмы.",
-    "added_one": "Дададзена 1 тэма",
+    "added_one": "Дададзена {{count}} тэма",
     "added_few": "Дададзена {{count}} тэмы",
     "added_many": "Дададзена {{count}} тэм",
     "added_other": "Дададзена {{count}} тэмы",

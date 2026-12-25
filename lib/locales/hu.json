@@ -59,7 +59,6 @@
     "deviceNotBound": "Ez a telefon nincs a fiókodhoz kötve. Menj vissza, hogy kapcsolatba lépj az ügyfélszolgálattal, vagy állítsd vissza ezt a telefont.",
     "firstLaunch": {
       "iosBanner": "Koppints a Letöltés gombra, és várj, amíg befejeződik.",
-      "disclaimerBody": "Szia, Mera vagyok, és megtalálom neked a számodra fontos híreket úgy, hogy a személyes adataid a telefonodon maradnak.",
       "disclaimerTerms": "Az Egyetértek gombra koppintva elfogadod a Felhasználási feltételeket és az Adatvédelmi szabályzatot.",
       "agree": "Egyetértek",
       "privacy": "Adatvédelmi szabályzat",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera {{read}} cikket olvasott el, és csak {{formatted}} darabot tartott meg, ami neked fontos.",
       "readKept_other": "Mera {{read}} cikket olvasott el, és csak {{formatted}} darabot tartott meg, amik neked fontosak.",
       "upsell_one": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz.",
-      "upsell_other": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz."
+      "upsell_other": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz.",
+      "readKept_zero": "Mera {{read}} cikket olvasott el, és csak {{formatted}} darabot tartott meg, amik neked fontosak."
     },
     "noteHeldToday": "A mai olvasási keretet már felhasználtad, ezért Mera ma {{time}} után írja meg ezt az indoklást.",
     "noteHeldTomorrow": "A mai olvasási keretet már felhasználtad, ezért Mera holnap {{time}} után írja meg ezt az indoklást.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} történet neked",
       "stories_other": "{{formatted}} történet neked",
-      "cantReach": "Nem sikerül elérni a híreket."
+      "cantReach": "Nem sikerül elérni a híreket.",
+      "articles_one": "{{formatted}} cikk neked",
+      "articles_other": "{{formatted}} cikk neked",
+      "articles_zero": "Még nincs cikk neked",
+      "stories_zero": "{{formatted}} történet neked"
     },
-    "improvingTranslation": "Fordítás javítása folyamatban"
+    "improvingTranslation": "Fordítás javítása folyamatban",
+    "statsArticles_one": "{{formatted}} cikk neked,",
+    "statsArticles_other": "{{formatted}} cikk neked,",
+    "statsArticles_zero": "még nincs cikk neked,",
+    "statsStories_zero": "{{formatted}} történet neked,"
   },
   "relevance": {
     "emergency": "Sürgős",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Spórolj még több időt",
         "optional": "Nem kötelező",
-        "published": "cikk jelent meg ma világszerte",
         "publishedNoCount": "Cikkek jelentek meg ma világszerte",
         "never": "Soha nem fogod mindet elolvasni",
         "withNews": "Mera News, ingyen",
@@ -782,7 +789,9 @@
         "withAi": "Mera AI-val",
         "withAiLine": "Helyetted olvassa és szűri a híreket",
         "without": "Folytatás Mera AI nélkül",
-        "noCard": "A próbaidőszakhoz nem kell bankkártya."
+        "noCard": "A próbaidőszakhoz nem kell bankkártya.",
+        "published_one": "cikk jelent meg ma világszerte",
+        "published_other": "cikk jelent meg ma világszerte"
       }
     }
   },

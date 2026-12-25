@@ -59,7 +59,6 @@
     "deviceNotBound": "Ĉi tiu telefono ne estas ligita al via konto. Iru reen por kontakti subtenon aŭ restarigu ĉi tiun telefonon.",
     "firstLaunch": {
       "iosBanner": "Tuŝu Elŝuti kaj atendu ĝis ĝi finiĝos.",
-      "disclaimerBody": "Saluton, mi estas Mera, kaj mi trovas la novaĵojn, kiuj gravas al vi, dum mi konservas viajn privatajn datumojn en via telefono.",
       "disclaimerTerms": "Tuŝante Mi konsentas, vi akceptas la Uzkondiĉojn kaj la Privatecan politikon.",
       "agree": "Mi konsentas",
       "privacy": "Privateca politiko",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiu gravas por vi.",
       "readKept_other": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiuj gravas por vi.",
       "upsell_one": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
-      "upsell_other": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}."
+      "upsell_other": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
+      "readKept_zero": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiuj gravas por vi."
     },
     "noteHeldToday": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} hodiaŭ.",
     "noteHeldTomorrow": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} morgaŭ.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} rakonto por vi",
       "stories_other": "{{formatted}} rakontoj por vi",
-      "cantReach": "Ne eblas atingi la novaĵojn"
+      "cantReach": "Ne eblas atingi la novaĵojn",
+      "articles_one": "{{formatted}} artikolo por vi",
+      "articles_other": "{{formatted}} artikoloj por vi",
+      "articles_zero": "Ankoraŭ neniuj artikoloj por vi",
+      "stories_zero": "{{formatted}} rakontoj por vi"
     },
-    "improvingTranslation": "Plibonigado de la traduko"
+    "improvingTranslation": "Plibonigado de la traduko",
+    "statsArticles_one": "{{formatted}} artikolo por vi,",
+    "statsArticles_other": "{{formatted}} artikoloj por vi,",
+    "statsArticles_zero": "ankoraŭ neniuj artikoloj por vi,",
+    "statsStories_zero": "{{formatted}} rakontoj por vi,"
   },
   "relevance": {
     "emergency": "Krizo",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Ŝparu eĉ pli da tempo",
         "optional": "Laŭvola",
-        "published": "artikoloj publikigitaj tutmonde hodiaŭ",
         "publishedNoCount": "Artikoloj publikigitaj tutmonde hodiaŭ",
         "never": "Vi neniam legos ĉion ĉi",
         "withNews": "Mera News, senpaga",
@@ -782,7 +789,9 @@
         "withAi": "Kun Mera AI",
         "withAiLine": "Legas kaj filtras novaĵojn por vi.",
         "without": "Daŭrigi sen Mera AI",
-        "noCard": "Por la provo ne necesas bankkarto."
+        "noCard": "Por la provo ne necesas bankkarto.",
+        "published_one": "artikolo publikigita tutmonde hodiaŭ",
+        "published_other": "artikoloj publikigitaj tutmonde hodiaŭ"
       }
     }
   },

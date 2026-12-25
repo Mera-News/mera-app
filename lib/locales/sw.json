@@ -59,7 +59,6 @@
     "deviceNotBound": "Simu hii haijaunganishwa na akaunti yako. Rudi ili uwasiliane na msaada au uweke upya simu hii.",
     "firstLaunch": {
       "iosBanner": "Gusa Pakua na usubiri hadi ikamilike.",
-      "disclaimerBody": "Habari, mimi ni Mera, na ninatafuta habari zinazokuhusu huku nikiweka data yako binafsi kwenye simu yako.",
       "disclaimerTerms": "Kwa kugusa Nakubali, unakubali Sharti za matumizi na Sera ya faragha.",
       "agree": "Nakubali",
       "privacy": "Sera ya faragha",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu inayokuhusu.",
       "readKept_other": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu zinazokuhusu.",
       "upsell_one": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia.",
-      "upsell_other": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia."
+      "upsell_other": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia.",
+      "readKept_zero": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu zinazokuhusu."
     },
     "noteHeldToday": "Kusoma kwa leo kumeisha, kwa hivyo Mera ataandika sababu hii baada ya {{time}} leo.",
     "noteHeldTomorrow": "Kusoma kwa leo kumeisha, kwa hivyo Mera ataandika sababu hii baada ya {{time}} kesho.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "Habari {{formatted}} kwa ajili yako",
       "stories_other": "Habari {{formatted}} kwa ajili yako",
-      "cantReach": "Haiwezi kufikia habari"
+      "cantReach": "Haiwezi kufikia habari",
+      "articles_one": "{{formatted}} makala kwa ajili yako",
+      "articles_other": "{{formatted}} makala kwa ajili yako",
+      "articles_zero": "Hakuna makala kwa ajili yako bado",
+      "stories_zero": "Habari {{formatted}} kwa ajili yako"
     },
-    "improvingTranslation": "Inaboresha tafsiri"
+    "improvingTranslation": "Inaboresha tafsiri",
+    "statsArticles_one": "makala {{formatted}} kwa ajili yako,",
+    "statsArticles_other": "makala {{formatted}} kwa ajili yako,",
+    "statsArticles_zero": "bado hakuna makala kwa ajili yako,",
+    "statsStories_zero": "habari {{formatted}} kwa ajili yako,"
   },
   "relevance": {
     "emergency": "Dharura",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Okoa muda hata zaidi",
         "optional": "Hiari",
-        "published": "makala zilizochapishwa duniani kote leo",
         "publishedNoCount": "Makala zilizochapishwa duniani kote leo",
         "never": "Hutaweza kusoma haya yote kamwe",
         "withNews": "Mera News, bure",
@@ -782,7 +789,9 @@
         "withAi": "Na Mera AI",
         "withAiLine": "Anasoma na kuchuja habari kwa ajili yako",
         "without": "Endelea bila Mera AI",
-        "noCard": "Huhitaji kadi ya benki kwa jaribio."
+        "noCard": "Huhitaji kadi ya benki kwa jaribio.",
+        "published_one": "makala iliyochapishwa duniani kote leo",
+        "published_other": "makala zilizochapishwa duniani kote leo"
       }
     }
   },

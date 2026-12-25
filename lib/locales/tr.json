@@ -59,7 +59,6 @@
     "deviceNotBound": "Bu telefon hesabınıza bağlı değil. Destekle iletişime geçmek veya bu telefonu sıfırlamak için geri dönün.",
     "firstLaunch": {
       "iosBanner": "İndir'e dokunun ve bitene kadar bekleyin.",
-      "disclaimerBody": "Merhaba, ben Mera ve profilin ile sohbetlerin telefonunda gizli kalırken sana önemli olan haberleri buluyorum.",
       "disclaimerTerms": "Kabul ediyorum düğmesine dokunarak Hizmet Şartları'nı ve Gizlilik Politikası'nı kabul etmiş olursun.",
       "agree": "Kabul ediyorum",
       "privacy": "Gizlilik Politikası",
@@ -273,9 +272,15 @@
       "stories_zero": "Henüz sizin için haber yok",
       "stories_one": "Sizin için {{formatted}} haber",
       "stories_other": "Sizin için {{formatted}} haber",
-      "cantReach": "Haberlere şu an ulaşılamıyor"
+      "cantReach": "Haberlere şu an ulaşılamıyor",
+      "articles_one": "{{formatted}} makale senin için",
+      "articles_other": "{{formatted}} makale senin için",
+      "articles_zero": "Henüz senin için makale yok"
     },
-    "improvingTranslation": "Çeviri iyileştiriliyor"
+    "improvingTranslation": "Çeviri iyileştiriliyor",
+    "statsArticles_one": "senin için {{formatted}} haber,",
+    "statsArticles_other": "senin için {{formatted}} haber,",
+    "statsArticles_zero": "şimdilik senin için haber yok,"
   },
   "relevance": {
     "emergency": "Acil",
@@ -410,7 +415,6 @@
       "trial": {
         "title": "Daha da fazla zaman kazan",
         "optional": "İsteğe bağlı",
-        "published": "makale dünya genelinde bugün yayımlandı",
         "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
         "never": "Bunların hepsini hiçbir zaman okuyamazsın",
         "withNews": "Mera News, ücretsiz",
@@ -418,7 +422,9 @@
         "withAi": "Mera AI ile",
         "withAiLine": "Haberleri senin için okur ve süzer",
         "without": "Mera AI olmadan devam et",
-        "noCard": "Deneme için kart gerekmez."
+        "noCard": "Deneme için kart gerekmez.",
+        "published_one": "makale dünya genelinde bugün yayımlandı",
+        "published_other": "makale dünya genelinde bugün yayımlandı"
       }
     }
   },

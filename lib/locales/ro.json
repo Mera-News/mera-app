@@ -59,7 +59,6 @@
     "deviceNotBound": "Acest telefon nu este legat de contul tău. Întoarce-te ca să contactezi suportul sau resetează acest telefon.",
     "firstLaunch": {
       "iosBanner": "Atinge Descarcă și așteaptă până se termină.",
-      "disclaimerBody": "Salut, sunt Mera, și găsesc știrile care contează pentru tine, păstrând datele tale private pe telefon.",
       "disclaimerTerms": "Atingând Sunt de acord, accepți Termenii de utilizare și Politica de confidențialitate.",
       "agree": "Sunt de acord",
       "privacy": "Politica de confidențialitate",
@@ -278,7 +277,8 @@
       "readKept_other": "Mera a citit {{read}} și a păstrat doar {{formatted}} care contează pentru tine.",
       "upsell_one": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
       "upsell_few": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
-      "upsell_other": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}."
+      "upsell_other": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
+      "readKept_zero": "Mera a citit {{read}} și a păstrat doar {{formatted}} care contează pentru tine."
     },
     "noteHeldToday": "Lectura de azi s-a terminat, așa că Mera va scrie acest motiv după {{time}} azi.",
     "noteHeldTomorrow": "Lectura de azi s-a terminat, așa că Mera va scrie acest motiv după {{time}} mâine.",
@@ -334,9 +334,19 @@
       "stories_one": "{{formatted}} știre pentru tine",
       "stories_few": "{{formatted}} știri pentru tine",
       "stories_other": "{{formatted}} de știri pentru tine",
-      "cantReach": "Nu ne putem conecta la știri"
+      "cantReach": "Nu ne putem conecta la știri",
+      "articles_one": "{{formatted}} articol pentru tine",
+      "articles_few": "{{formatted}} articole pentru tine",
+      "articles_other": "{{formatted}} de articole pentru tine",
+      "articles_zero": "Niciun articol pentru tine încă",
+      "stories_zero": "{{formatted}} de știri pentru tine"
     },
-    "improvingTranslation": "Se îmbunătățește traducerea"
+    "improvingTranslation": "Se îmbunătățește traducerea",
+    "statsArticles_one": "{{formatted}} articol pentru tine,",
+    "statsArticles_few": "{{formatted}} articole pentru tine,",
+    "statsArticles_other": "{{formatted}} de articole pentru tine,",
+    "statsArticles_zero": "niciun articol pentru tine deocamdată,",
+    "statsStories_zero": "{{formatted}} de știri pentru tine,"
   },
   "relevance": {
     "emergency": "Urgență",
@@ -684,7 +694,8 @@
     },
     "checkGap": "Mera nu a putut verifica între {{from}} și {{to}}",
     "addAsFactInstead": "Adaugă în schimb ca fapt",
-    "trendingThisYear": "În trend anul acesta"
+    "trendingThisYear": "În trend anul acesta",
+    "updatesBadge_few": "{{count}} noi"
   },
   "notificationCenter": {
     "empty": "Ești la zi",
@@ -804,7 +815,6 @@
       "trial": {
         "title": "Economisește și mai mult timp",
         "optional": "Opțional",
-        "published": "de articole publicate azi în toată lumea",
         "publishedNoCount": "Articole publicate azi în toată lumea",
         "never": "Nu vei citi niciodată tot ce apare",
         "withNews": "Mera News, gratuit",
@@ -812,7 +822,10 @@
         "withAi": "Cu Mera AI",
         "withAiLine": "Citește și filtrează știrile pentru tine",
         "without": "Continuă fără Mera AI",
-        "noCard": "Nu ai nevoie de card pentru perioada de probă."
+        "noCard": "Nu ai nevoie de card pentru perioada de probă.",
+        "published_one": "articol publicat azi în toată lumea",
+        "published_few": "articole publicate azi în toată lumea",
+        "published_other": "de articole publicate azi în toată lumea"
       }
     }
   },
@@ -3024,7 +3037,7 @@
       "pubsInCountries_other": "de publicații în {{count}} de țări",
       "savedLine_one": "articol salvat",
       "savedLine_few": "articole salvate",
-      "savedLine_other": "articole salvate",
+      "savedLine_other": "de articole salvate",
       "title": "Ultimele 30 de zile",
       "top": "Cele mai deschise",
       "topLine": "apoi {{second}} și {{third}}",

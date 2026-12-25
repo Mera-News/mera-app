@@ -59,7 +59,6 @@
     "deviceNotBound": "This phone isn't linked to your account. Go back to contact support or reset this phone.",
     "firstLaunch": {
       "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerBody": "Hi, I'm Mera, and I find the news that matters to you while keeping your private data on your phone.",
       "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
       "agree": "I agree",
       "privacy": "Privacy policy",
@@ -787,7 +786,6 @@
       "trial": {
         "title": "Save even more time",
         "optional": "Optional",
-        "published": "articles published worldwide today",
         "publishedNoCount": "Articles published worldwide today",
         "never": "You will never read all this",
         "withNews": "Mera News, free",
@@ -795,7 +793,9 @@
         "withAi": "With Mera AI",
         "withAiLine": "Reads and filters news for you",
         "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "noCard": "No card needed for the trial.",
+        "published_one": "article published worldwide today",
+        "published_other": "articles published worldwide today"
       },
       "profilePage": {
         "line": "Your profile lives here"

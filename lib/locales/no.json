@@ -59,7 +59,6 @@
     "deviceNotBound": "Denne telefonen er ikke koblet til kontoen din. Gå tilbake for å kontakte støtte, eller tilbakestill denne telefonen.",
     "firstLaunch": {
       "iosBanner": "Trykk på Last ned og vent til den er ferdig.",
-      "disclaimerBody": "Hei, jeg er Mera, og jeg finner nyhetene som betyr noe for deg, samtidig som de private dataene dine blir liggende på telefonen.",
       "disclaimerTerms": "Ved å trykke på Jeg godtar, godtar du bruksvilkårene og personvernerklæringen.",
       "agree": "Jeg godtar",
       "privacy": "Personvernerklæring",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera leste {{read}} og beholdt bare {{formatted}} sak som betyr noe for deg.",
       "readKept_other": "Mera leste {{read}} og beholdt bare {{formatted}} saker som betyr noe for deg.",
       "upsell_one": "Oppgrader for å spare enda mer tid ved å la Mera lese {{formatted}} også.",
-      "upsell_other": "Oppgrader for å spare enda mer tid ved å la Mera lese {{formatted}} også."
+      "upsell_other": "Oppgrader for å spare enda mer tid ved å la Mera lese {{formatted}} også.",
+      "readKept_zero": "Mera leste {{read}} og beholdt bare {{formatted}} saker som betyr noe for deg."
     },
     "noteHeldToday": "Dagens lesing er brukt opp, så Mera skriver denne begrunnelsen etter {{time}} i dag.",
     "noteHeldTomorrow": "Dagens lesing er brukt opp, så Mera skriver denne begrunnelsen etter {{time}} i morgen.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} sak til deg",
       "stories_other": "{{formatted}} saker til deg",
-      "cantReach": "Får ikke kontakt med nyhetene"
+      "cantReach": "Får ikke kontakt med nyhetene",
+      "articles_one": "{{formatted}} artikkel for deg",
+      "articles_other": "{{formatted}} artikler for deg",
+      "articles_zero": "Ingen artikler for deg ennå",
+      "stories_zero": "{{formatted}} saker til deg"
     },
-    "improvingTranslation": "Forbedrer oversettelsen"
+    "improvingTranslation": "Forbedrer oversettelsen",
+    "statsArticles_one": "{{formatted}} artikkel til deg,",
+    "statsArticles_other": "{{formatted}} artikler til deg,",
+    "statsArticles_zero": "ingen artikler til deg ennå,",
+    "statsStories_zero": "{{formatted}} saker til deg,"
   },
   "relevance": {
     "emergency": "Nødsituasjon",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Spar enda mer tid",
         "optional": "Valgfritt",
-        "published": "artikler publisert over hele verden i dag",
         "publishedNoCount": "Artikler publisert over hele verden i dag",
         "never": "Du kommer aldri til å lese alt dette",
         "withNews": "Mera News, gratis",
@@ -782,7 +789,9 @@
         "withAi": "Med Mera AI",
         "withAiLine": "Leser og filtrerer nyheter for deg",
         "without": "Fortsett uten Mera AI",
-        "noCard": "Du trenger ikke bankkort for prøveperioden."
+        "noCard": "Du trenger ikke bankkort for prøveperioden.",
+        "published_one": "artikkel publisert over hele verden i dag",
+        "published_other": "artikler publisert over hele verden i dag"
       }
     }
   },

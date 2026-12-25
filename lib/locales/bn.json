@@ -59,7 +59,6 @@
     "deviceNotBound": "এই ফোন আপনার অ্যাকাউন্টের সাথে যুক্ত নয়। সাপোর্টে যোগাযোগ করতে ফিরে যান, অথবা এই ফোন রিসেট করুন।",
     "firstLaunch": {
       "iosBanner": "ডাউনলোডে ট্যাপ করুন এবং শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
-      "disclaimerBody": "হ্যালো, আমি মেরা। আপনার ব্যক্তিগত ডেটা আপনার ফোনেই রেখে আমি আপনার জন্য জরুরি খবর খুঁজে আনি।",
       "disclaimerTerms": "সম্মত হলে ট্যাপ করে আপনি ব্যবহারের শর্তাবলী ও গোপনীয়তা নীতি মেনে নিচ্ছেন।",
       "agree": "আমি সম্মত",
       "privacy": "গোপনীয়তা নীতি",
@@ -262,7 +261,8 @@
       "readKept_one": "মেরা {{read}}টি পড়েছে, আর আপনার জন্য গুরুত্বপূর্ণ মাত্র {{formatted}}টি রেখেছে।",
       "readKept_other": "মেরা {{read}}টি পড়েছে, আর আপনার জন্য গুরুত্বপূর্ণ মাত্র {{formatted}}টি রেখেছে।",
       "upsell_one": "আরও সময় বাঁচাতে আপগ্রেড করুন, যাতে মেরা {{formatted}}টি পড়তেও পারে।",
-      "upsell_other": "আরও সময় বাঁচাতে আপগ্রেড করুন, যাতে মেরা {{formatted}}টি পড়তেও পারে।"
+      "upsell_other": "আরও সময় বাঁচাতে আপগ্রেড করুন, যাতে মেরা {{formatted}}টি পড়তেও পারে।",
+      "readKept_zero": "মেরা {{read}}টি পড়েছে, আর আপনার জন্য গুরুত্বপূর্ণ মাত্র {{formatted}}টি রেখেছে।"
     },
     "noteHeldToday": "আজকের পড়া শেষ হয়ে গেছে, তাই মেরা আজ {{time}} পরে এই কারণটি লিখবে।",
     "noteHeldTomorrow": "আজকের পড়া শেষ হয়ে গেছে, তাই মেরা আগামীকাল {{time}} পরে এই কারণটি লিখবে।",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "আপনার জন্য {{formatted}}টি খবর",
       "stories_other": "আপনার জন্য {{formatted}}টি খবর",
-      "cantReach": "খবরে পৌঁছানো যাচ্ছে না"
+      "cantReach": "খবরে পৌঁছানো যাচ্ছে না",
+      "articles_one": "{{formatted}}টি সংবাদ আপনার জন্য",
+      "articles_other": "{{formatted}}টি সংবাদ আপনার জন্য",
+      "articles_zero": "এখনও আপনার জন্য কোনো সংবাদ নেই",
+      "stories_zero": "আপনার জন্য {{formatted}}টি খবর"
     },
-    "improvingTranslation": "অনুবাদ উন্নত করা হচ্ছে"
+    "improvingTranslation": "অনুবাদ উন্নত করা হচ্ছে",
+    "statsArticles_one": "আপনার জন্য {{formatted}}টি সংবাদ,",
+    "statsArticles_other": "আপনার জন্য {{formatted}}টি সংবাদ,",
+    "statsArticles_zero": "আপনার জন্য এখনও কোনো সংবাদ নেই,",
+    "statsStories_zero": "আপনার জন্য {{formatted}}টি খবর,"
   },
   "relevance": {
     "emergency": "জরুরি",
@@ -601,18 +609,18 @@
     "cardTitle": "অনুসরণ করার খবর বেছে নিন",
     "moreOptions": "আরও বিকল্প",
     "moreOptionsLoading": "আরও বিকল্প খোঁজা হচ্ছে",
-    "moreOptionsAdded_one": "আরও ১টি বিকল্প যোগ হয়েছে",
+    "moreOptionsAdded_one": "আরও {{count}}টি বিকল্প যোগ হয়েছে",
     "moreOptionsAdded_other": "আরও {{count}}টি বিকল্প যোগ হয়েছে",
     "moreOptionsNone": "এই খবরের জন্য নতুন কোনো বিকল্প নেই",
     "moreOptionsFailed": "আরও বিকল্প লোড করা যায়নি। আবার চেষ্টা করুন।",
     "follow": "অনুসরণ করুন",
-    "followTicked_one": "১টি খবর অনুসরণ করুন",
+    "followTicked_one": "{{count}}টি খবর অনুসরণ করুন",
     "followTicked_other": "{{count}}টি খবর অনুসরণ করুন",
     "tryAgain": "আবার চেষ্টা করুন",
     "rowFollowing": "অনুসরণ করা হচ্ছে",
     "rowAlready": "আগে থেকেই অনুসরণ করছেন",
     "rowFailed": "অনুসরণ করা যায়নি",
-    "followingAll_one": "১টি গল্প অনুসরণ করা হচ্ছে",
+    "followingAll_one": "{{count}}টি গল্প অনুসরণ করা হচ্ছে",
     "followingAll_other": "{{count}}টি গল্প অনুসরণ করা হচ্ছে",
     "followingSome_one": "{{count}}টির মধ্যে {{done}}টি গল্প অনুসরণ করা হচ্ছে",
     "followingSome_other": "{{count}}টির মধ্যে {{done}}টি গল্প অনুসরণ করা হচ্ছে",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "আরও অনেক সময় বাঁচান",
         "optional": "ঐচ্ছিক",
-        "published": "টি সংবাদ আজ বিশ্বজুড়ে প্রকাশিত",
         "publishedNoCount": "আজ বিশ্বজুড়ে প্রকাশিত সংবাদ",
         "never": "এই সবটুকু আপনি কখনোই পড়তে পারবেন না",
         "withNews": "মেরা নিউজ, বিনামূল্যে",
@@ -782,7 +789,9 @@
         "withAi": "মেরা AI সহ",
         "withAiLine": "আপনার জন্য খবর পড়ে ও ছেঁকে দেয়",
         "without": "মেরা AI ছাড়া চালিয়ে যান",
-        "noCard": "ট্রায়ালের জন্য কার্ডের প্রয়োজন নেই।"
+        "noCard": "ট্রায়ালের জন্য কার্ডের প্রয়োজন নেই।",
+        "published_one": "টি সংবাদ আজ বিশ্বজুড়ে প্রকাশিত",
+        "published_other": "টি সংবাদ আজ বিশ্বজুড়ে প্রকাশিত"
       }
     }
   },
@@ -809,7 +818,7 @@
     "factRemovedBody": "\"{{statement}}\" এর সাথে সম্পর্কিত কোনো খবরের বিষয় মেরা খুঁজে পায়নি, তাই এই তথ্যটি সরিয়ে দিয়েছে। এটি আর চ্যাট বা আপনার ফিডে ব্যবহার হবে না। আপনি ভিন্ন শব্দে এটি আবার যোগ করতে পারেন।",
     "factRemovedAction": "আবার যোগ করুন",
     "factRemovedDraft": "আমার সম্পর্কে এটি মনে রাখবেন: {{statement}}",
-    "factsEndedTitle_one": "একটি তথ্যের মেয়াদ শেষ হয়েছে",
+    "factsEndedTitle_one": "{{count}}টি তথ্যের মেয়াদ শেষ হয়েছে",
     "factsEndedTitle_other": "{{count}}টি তথ্যের মেয়াদ শেষ হয়েছে",
     "factsEndedBody_one": "এর শেষ তারিখ পার হয়ে গেছে, তাই মেরা “{{statements}}” এবং এর বিষয়গুলো সরিয়ে দিয়েছে। আপনার আগে থেকে থাকা নিবন্ধগুলো থেকে যাবে।",
     "factsEndedBody_other": "এদের শেষ তারিখ পার হয়ে গেছে, তাই মেরা “{{statements}}” এবং এদের বিষয়গুলো সরিয়ে দিয়েছে। আপনার আগে থেকে থাকা নিবন্ধগুলো থেকে যাবে।",
@@ -1371,7 +1380,7 @@
     "actionSetFactPlaces": "এর জন্য খবর কোথা থেকে আসবে তা বদলান"
   },
   "publicationVisits": {
-    "badge_one": "গত ৩০ দিনে আপনি {{publication}} একবার দেখেছেন",
+    "badge_one": "গত ৩০ দিনে আপনি {{publication}} {{count}} বার দেখেছেন",
     "badge_other": "গত ৩০ দিনে আপনি {{publication}} {{count}} বার দেখেছেন",
     "tooltipA11y": "পড়ার ইতিহাস সম্পর্কে",
     "tooltipIntro": "মেরা আপনার পড়ার ধরন আপনার জন্য মনে রাখে। সেই রেকর্ড এই ডিভাইসে রাখা থাকে, আর মেরার সার্ভার কখনো তা দেখে না।",
@@ -1612,7 +1621,7 @@
       "sheetNot": "এর মধ্যে নেই: খবরটি নিজে, আপনার তথ্য বা আপনার অ্যাকাউন্ট।",
       "toastChanges_one": "{{count}}টি বদল সংরক্ষিত হয়েছে",
       "toastChanges_other": "{{count}}টি বদল সংরক্ষিত হয়েছে",
-      "toastMistakes_one": "মেরার ভুল নোট করা হয়েছে",
+      "toastMistakes_one": "মেরার {{count}}টি ভুল নোট করা হয়েছে",
       "toastMistakes_other": "{{count}}টি মেরার ভুল নোট করা হয়েছে",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "এটা নিয়ে কম",
@@ -1666,7 +1675,7 @@
     "titleReplace": "এই তথ্য আপডেট করবেন?",
     "replace": "আপডেট করুন",
     "replacesLabel": "আপডেট হবে",
-    "replacesTopics_one": "এবং এর ১টি বিষয়",
+    "replacesTopics_one": "এবং এর {{count}}টি বিষয়",
     "replacesTopics_other": "এবং এর {{count}}টি বিষয়",
     "replacesNoUndo": "আপডেট করলে পুরনো তথ্য আর তার বিষয়গুলো মুছে যাবে। এটি ফেরানো যাবে না।",
     "replacesLoading": "কী কী আপডেট হবে দেখা হচ্ছে",
@@ -2622,7 +2631,7 @@
     "failedA11y": "বিষয়গুলো খুঁজে পাওয়া যায়নি",
     "emptyDeletable": "এখনও কোনো বিষয় নেই। মেরা আজ আবার চেষ্টা করবে, আর কিছুই না পেলে এই তথ্যটি সরিয়ে দেবে।",
     "failed": "বিষয় খুঁজে পাওয়া যায়নি।",
-    "added_one": "1টি বিষয় যোগ হয়েছে",
+    "added_one": "{{count}}টি বিষয় যোগ হয়েছে",
     "added_other": "{{count}}টি বিষয় যোগ হয়েছে",
     "nothingNew": "এখন যোগ করার মতো নতুন কিছু নেই",
     "moreFailed": "বিষয় খুঁজে পাওয়া যায়নি। আবার চেষ্টা করুন।",
@@ -2659,9 +2668,9 @@
     "noProposalSentence": "মেরা ওটা থেকে যোগ করার মতো কিছু খুঁজে পায়নি।",
     "unknownToolSentence": "মেরার দিকে কিছু একটা ভুল হয়েছে। চালিয়ে যেতে আবার জিজ্ঞেস করুন।",
     "malformedChoiceSentence": "মেরা আপনাকে বিকল্পগুলো দেখাতে পারেনি। চালিয়ে যেতে আবার জিজ্ঞেস করুন।",
-    "doneInSteps_one": "1 ধাপে সম্পন্ন",
+    "doneInSteps_one": "{{count}} ধাপে সম্পন্ন",
     "doneInSteps_other": "{{count}} ধাপে সম্পন্ন",
-    "doneInStepsShow_one": "1 ধাপে সম্পন্ন, ধাপগুলো দেখান",
+    "doneInStepsShow_one": "{{count}} ধাপে সম্পন্ন, ধাপগুলো দেখান",
     "doneInStepsShow_other": "{{count}} ধাপে সম্পন্ন, ধাপগুলো দেখান",
     "proposeChanges": "পরিবর্তনটি সাজানো হচ্ছে",
     "applyProposal": "আপনি যে পরিবর্তনে রাজি হয়েছেন তা করা হচ্ছে",
@@ -2823,7 +2832,7 @@
     "aboutSourceA11y": "{{source}} সম্পর্কে",
     "history": "ইতিহাস",
     "historyEmpty": "গত ৩০ দিনে এখানে কোনো ভিজিট নেই।",
-    "openedCount_one": "গত ৩০ দিনে আপনি {{publisher}} একবার খুলেছেন।",
+    "openedCount_one": "গত ৩০ দিনে আপনি {{publisher}} {{count}} বার খুলেছেন।",
     "openedCount_other": "গত ৩০ দিনে আপনি {{publisher}} {{count}} বার খুলেছেন।",
     "openedOn": "{{date}} তারিখে খোলা হয়েছে",
     "openedToday": "আজ খোলা হয়েছে",

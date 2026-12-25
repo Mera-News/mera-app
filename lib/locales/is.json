@@ -59,7 +59,6 @@
     "deviceNotBound": "Þessi sími er ekki tengdur aðganginum þínum. Farðu til baka til að hafa samband við þjónustuver eða endurstilltu þennan síma.",
     "firstLaunch": {
       "iosBanner": "Ýttu á Sækja og bíddu þar til því lýkur.",
-      "disclaimerBody": "Hæ, ég er Mera, og ég finn fréttirnar sem skipta þig máli og held einkagögnunum þínum í símanum þínum.",
       "disclaimerTerms": "Með því að ýta á Ég samþykki samþykkir þú notkunarskilmálana og persónuverndarstefnuna.",
       "agree": "Ég samþykki",
       "privacy": "Persónuverndarstefna",
@@ -262,7 +261,8 @@
       "readKept_one": "Mera las {{read}} og hélt eftir aðeins {{formatted}} sem skiptir þig máli.",
       "readKept_other": "Mera las {{read}} og hélt eftir aðeins {{formatted}} sem skipta þig máli.",
       "upsell_one": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} frétt.",
-      "upsell_other": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} fréttir."
+      "upsell_other": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} fréttir.",
+      "readKept_zero": "Mera las {{read}} og hélt eftir aðeins {{formatted}} sem skipta þig máli."
     },
     "noteHeldToday": "Lestrarkvótinn fyrir í dag er búinn, svo Mera skrifar þessa ástæðu eftir {{time}} í dag.",
     "noteHeldTomorrow": "Lestrarkvótinn fyrir í dag er búinn, svo Mera skrifar þessa ástæðu eftir {{time}} á morgun.",
@@ -311,9 +311,17 @@
     "bar": {
       "stories_one": "{{formatted}} frétt fyrir þig",
       "stories_other": "{{formatted}} fréttir fyrir þig",
-      "cantReach": "Næ ekki sambandi við fréttirnar"
+      "cantReach": "Næ ekki sambandi við fréttirnar",
+      "articles_one": "{{formatted}} grein fyrir þig",
+      "articles_other": "{{formatted}} greinar fyrir þig",
+      "articles_zero": "Engar greinar fyrir þig ennþá",
+      "stories_zero": "{{formatted}} fréttir fyrir þig"
     },
-    "improvingTranslation": "Verið að bæta þýðinguna"
+    "improvingTranslation": "Verið að bæta þýðinguna",
+    "statsArticles_one": "{{formatted}} fréttagrein fyrir þig,",
+    "statsArticles_other": "{{formatted}} fréttagreinar fyrir þig,",
+    "statsArticles_zero": "engar fréttagreinar fyrir þig enn,",
+    "statsStories_zero": "{{formatted}} fréttir fyrir þig,"
   },
   "relevance": {
     "emergency": "Brýnt",
@@ -601,18 +609,18 @@
     "cardTitle": "Veldu sögur til að fylgjast með",
     "moreOptions": "Fleiri valkostir",
     "moreOptionsLoading": "Finn fleiri valkosti",
-    "moreOptionsAdded_one": "Bætti við 1 valkosti",
+    "moreOptionsAdded_one": "Bætti við {{count}} valkosti",
     "moreOptionsAdded_other": "Bætti við {{count}} valkostum",
     "moreOptionsNone": "Engir nýir valkostir fyrir þessa sögu",
     "moreOptionsFailed": "Ekki tókst að hlaða fleiri valkostum. Reyndu aftur.",
     "follow": "Fylgjast með",
-    "followTicked_one": "Fylgjast með 1 sögu",
+    "followTicked_one": "Fylgjast með {{count}} sögu",
     "followTicked_other": "Fylgjast með {{count}} sögum",
     "tryAgain": "Reyna aftur",
     "rowFollowing": "Fylgist með",
     "rowAlready": "Fylgist nú þegar með",
     "rowFailed": "Tókst ekki að fylgjast með",
-    "followingAll_one": "Fylgist með 1 frétt",
+    "followingAll_one": "Fylgist með {{count}} frétt",
     "followingAll_other": "Fylgist með {{count}} fréttum",
     "followingSome_one": "Fylgist með {{done}} af {{count}} frétt",
     "followingSome_other": "Fylgist með {{done}} af {{count}} fréttum",
@@ -774,7 +782,6 @@
       "trial": {
         "title": "Sparaðu enn meiri tíma",
         "optional": "Valfrjálst",
-        "published": "greinar birtar um allan heim í dag",
         "publishedNoCount": "Greinar birtar um allan heim í dag",
         "never": "Þú nærð aldrei að lesa þetta allt",
         "withNews": "Mera News, ókeypis",
@@ -782,7 +789,9 @@
         "withAi": "Með Mera AI",
         "withAiLine": "Les og síar fréttir fyrir þig",
         "without": "Halda áfram án Mera AI",
-        "noCard": "Þú þarft ekki greiðslukort fyrir prufuna."
+        "noCard": "Þú þarft ekki greiðslukort fyrir prufuna.",
+        "published_one": "grein birt um allan heim í dag",
+        "published_other": "greinar birtar um allan heim í dag"
       }
     }
   },
@@ -809,7 +818,7 @@
     "factRemovedBody": "Mera fann engin fréttaefni fyrir \"{{statement}}\", svo staðreyndin var fjarlægð. Hún verður ekki notuð í spjalli eða straumnum framar. Þú getur bætt henni við aftur með öðru orðalagi.",
     "factRemovedAction": "Bæta henni aftur við",
     "factRemovedDraft": "Mundu þetta um mig: {{statement}}",
-    "factsEndedTitle_one": "Staðreynd lauk",
+    "factsEndedTitle_one": "{{count}} staðreynd lauk",
     "factsEndedTitle_other": "{{count}} staðreyndir luku",
     "factsEndedBody_one": "Lokadagsetning hennar er liðin, svo Mera fjarlægði \"{{statements}}\" og efnisflokka hennar. Greinar sem þú ert þegar með haldast.",
     "factsEndedBody_other": "Lokadagsetningar þeirra eru liðnar, svo Mera fjarlægði \"{{statements}}\" og efnisflokka þeirra. Greinar sem þú ert þegar með haldast.",
@@ -1371,7 +1380,7 @@
     "actionSetFactPlaces": "Breyta hvaðan fréttir um þetta koma"
   },
   "publicationVisits": {
-    "badge_one": "Þú hefur heimsótt {{publication}} einu sinni síðustu 30 daga",
+    "badge_one": "Þú hefur heimsótt {{publication}} {{count}} sinni síðustu 30 daga",
     "badge_other": "Þú hefur heimsótt {{publication}} {{count}} sinnum síðustu 30 daga",
     "tooltipA11y": "Um lesferil",
     "tooltipIntro": "Mera heldur utan um lestrarvenjur þínar fyrir þig. Þessi skrá er geymd í tækinu þínu og netþjónar Mera sjá hana aldrei.",
@@ -1612,7 +1621,7 @@
       "sheetNot": "Ekki innifalið: fréttin sjálf, upplýsingarnar þínar eða aðgangurinn þinn.",
       "toastChanges_one": "{{count}} breyting vistuð",
       "toastChanges_other": "{{count}} breytingar vistaðar",
-      "toastMistakes_one": "Mistök Mera skráð",
+      "toastMistakes_one": "{{count}} mistök Mera skráð",
       "toastMistakes_other": "{{count}} mistök Mera skráð",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "Minna af þessu",
@@ -1666,7 +1675,7 @@
     "titleReplace": "Uppfæra þessa staðreynd?",
     "replace": "Uppfæra",
     "replacesLabel": "Uppfærslur",
-    "replacesTopics_one": "og 1 efni",
+    "replacesTopics_one": "og {{count}} efni",
     "replacesTopics_other": "og {{count}} efni",
     "replacesNoUndo": "Uppfærsla fjarlægir gömlu staðreyndina og efnisflokkana hennar. Ekki er hægt að afturkalla þetta.",
     "replacesLoading": "Athuga hvað þetta uppfærir",
@@ -1747,7 +1756,7 @@
       "incoherentTopics_other": "{{count}} efni undir {{fact}} passa ekki við það: {{topics}}",
       "followInsteadFlood": "\"{{topic}}\" fyllir Strauminn þinn. Viltu fylgjast með því sem frétt?",
       "followInsteadNoStake": "Mikið er af fréttum um {{topic}}, en engin þeirra breytir neinu fyrir þig, svo Straumurinn sleppir þeim. Viltu fylgjast með því sem frétt til að sjá allt?",
-      "staleTopicNoFeed_one": "Ekkert um {{topic}} hefur birst í straumnum þínum í 1 viku. Það kom úr prófílnum þínum: {{fact}}. Viltu fjarlægja það?",
+      "staleTopicNoFeed_one": "Ekkert um {{topic}} hefur birst í straumnum þínum í {{count}} viku. Það kom úr prófílnum þínum: {{fact}}. Viltu fjarlægja það?",
       "staleTopicNoFeed_other": "Ekkert um {{topic}} hefur birst í straumnum þínum í {{count}} vikur. Það kom úr prófílnum þínum: {{fact}}. Viltu fjarlægja það?"
     }
   },
@@ -2622,7 +2631,7 @@
     "failedA11y": "Ekki tókst að finna efni",
     "emptyDeletable": "Engin efni ennþá. Mera heldur áfram að reyna í dag og fjarlægir þessa staðreynd ef ekkert finnst.",
     "failed": "Ekki tókst að finna efni.",
-    "added_one": "Bætti við 1 efni",
+    "added_one": "Bætti við {{count}} efni",
     "added_other": "Bætti við {{count}} efnum",
     "nothingNew": "Ekkert nýtt til að bæta við eins og er",
     "moreFailed": "Ekki tókst að finna efni. Reyndu aftur.",
@@ -2823,7 +2832,7 @@
     "aboutSourceA11y": "Um {{source}}",
     "history": "Saga",
     "historyEmpty": "Engar heimsóknir hér síðustu 30 daga.",
-    "openedCount_one": "Þú opnaðir {{publisher}} einu sinni síðustu 30 daga.",
+    "openedCount_one": "Þú opnaðir {{publisher}} {{count}} sinnum síðustu 30 daga.",
     "openedCount_other": "Þú opnaðir {{publisher}} {{count}} sinnum síðustu 30 daga.",
     "openedOn": "Opnað {{date}}",
     "openedToday": "Opnað í dag",

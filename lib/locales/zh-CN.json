@@ -59,7 +59,6 @@
     "deviceNotBound": "这部手机未关联你的账户。请返回联系支持团队，或重置这部手机。",
     "firstLaunch": {
       "iosBanner": "点按“下载”，等待它完成。",
-      "disclaimerBody": "你好，我是梅拉，我会为你找到真正重要的新闻，同时让你的个人资料和聊天记录保持私密，并且只保存在你的手机上。",
       "disclaimerTerms": "点按“我同意”，即表示你接受服务条款和隐私政策。",
       "agree": "我同意",
       "privacy": "隐私政策",
@@ -260,9 +259,13 @@
     "bar": {
       "stories_zero": "您暂时还没有推荐内容",
       "stories_other": "为您推荐 {{formatted}} 条内容",
-      "cantReach": "无法获取新闻"
+      "cantReach": "无法获取新闻",
+      "articles_other": "{{formatted}} 篇文章为你准备",
+      "articles_zero": "暂时还没有为你准备的文章"
     },
-    "improvingTranslation": "正在改进翻译"
+    "improvingTranslation": "正在改进翻译",
+    "statsArticles_other": "为你挑选的 {{formatted}} 篇新闻报道，",
+    "statsArticles_zero": "暂时还没有为你挑选的新闻报道，"
   },
   "relevance": {
     "emergency": "紧急",
@@ -397,7 +400,6 @@
       "trial": {
         "title": "省下更多时间",
         "optional": "可选",
-        "published": "篇文章今天在全球发布",
         "publishedNoCount": "今天在全球发布的文章",
         "never": "新闻太多，没人能全部读完",
         "withNews": "梅拉新闻，免费",
@@ -405,7 +407,8 @@
         "withAi": "搭配梅拉 AI",
         "withAiLine": "为你阅读并筛选新闻",
         "without": "不使用梅拉 AI 继续",
-        "noCard": "试用无需绑定银行卡。"
+        "noCard": "试用无需绑定银行卡。",
+        "published_other": "篇文章今天在全球发布"
       }
     }
   },
@@ -1197,7 +1200,8 @@
     },
     "checkGap": "梅拉无法检查 {{from}} 到 {{to}} 之间的内容",
     "addAsFactInstead": "改为添加为事实",
-    "trendingThisYear": "今年热门"
+    "trendingThisYear": "今年热门",
+    "updatesBadge_other": "{{count}} 条更新"
   },
   "notificationCenter": {
     "empty": "你已经查看完所有内容",

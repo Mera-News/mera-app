@@ -59,7 +59,6 @@
     "deviceNotBound": "Tento telefon není propojen s vaším účtem. Vraťte se zpět a kontaktujte podporu, nebo resetujte tento telefon.",
     "firstLaunch": {
       "iosBanner": "Klepněte na Stáhnout a počkejte, až to skončí.",
-      "disclaimerBody": "Dobrý den, jsem Mera a najdu pro vás zprávy, na kterých záleží, a přitom vaše osobní údaje nechám v telefonu.",
       "disclaimerTerms": "Klepnutím na Souhlasím přijímáte Podmínky použití a Zásady ochrany osobních údajů.",
       "agree": "Souhlasím",
       "privacy": "Zásady ochrany osobních údajů",
@@ -294,7 +293,8 @@
       "upsell_one": "Upgradujte a ušetřete ještě víc času, když Mera přečte i {{formatted}} článek.",
       "upsell_few": "Upgradujte a ušetřete ještě víc času, když Mera přečte i {{formatted}} články.",
       "upsell_many": "Upgradujte a ušetřete ještě víc času, když Mera přečte i {{formatted}} článku.",
-      "upsell_other": "Upgradujte a ušetřete ještě víc času, když Mera přečte i {{formatted}} článků."
+      "upsell_other": "Upgradujte a ušetřete ještě víc času, když Mera přečte i {{formatted}} článků.",
+      "readKept_zero": "Mera přečetla {{read}} a nechala si jen {{formatted}} článku, které jsou pro vás důležité."
     },
     "noteHeldToday": "Dnešní čtení je vyčerpané, takže Mera napíše tento důvod dnes po {{time}}.",
     "noteHeldTomorrow": "Dnešní čtení je vyčerpané, takže Mera napíše tento důvod zítra po {{time}}.",
@@ -357,9 +357,21 @@
       "stories_few": "{{formatted}} články pro vás",
       "stories_many": "{{formatted}} článku pro vás",
       "stories_other": "{{formatted}} článků pro vás",
-      "cantReach": "Nelze se připojit ke zprávám"
+      "cantReach": "Nelze se připojit ke zprávám",
+      "articles_one": "{{formatted}} článek pro vás",
+      "articles_few": "{{formatted}} články pro vás",
+      "articles_many": "{{formatted}} články pro vás",
+      "articles_other": "{{formatted}} článků pro vás",
+      "articles_zero": "Zatím pro vás nejsou žádné články",
+      "stories_zero": "{{formatted}} článku pro vás"
     },
-    "improvingTranslation": "Vylepšování překladu"
+    "improvingTranslation": "Vylepšování překladu",
+    "statsArticles_one": "{{formatted}} článek pro vás,",
+    "statsArticles_few": "{{formatted}} články pro vás,",
+    "statsArticles_many": "{{formatted}} články pro vás,",
+    "statsArticles_other": "{{formatted}} článků pro vás,",
+    "statsArticles_zero": "zatím pro vás žádné články,",
+    "statsStories_zero": "{{formatted}} článku pro vás,"
   },
   "relevance": {
     "emergency": "Naléhavé",
@@ -671,11 +683,11 @@
     "followingAll_one": "Sleduji 1 příběh",
     "followingAll_few": "Sleduji {{count}} příběhy",
     "followingAll_many": "Sleduji {{count}} příběhů",
-    "followingAll_other": "Sleduji {{count}} příběhu",
+    "followingAll_other": "Sleduji {{count}} příběhů",
     "followingSome_one": "Sleduji {{done}} z {{count}} příběhu",
     "followingSome_few": "Sleduji {{done}} z {{count}} příběhů",
     "followingSome_many": "Sleduji {{done}} z {{count}} příběhů",
-    "followingSome_other": "Sleduji {{done}} z {{count}} příběhu",
+    "followingSome_other": "Sleduji {{done}} z {{count}} příběhů",
     "followFailedAll": "Tyto příběhy se nepodařilo sledovat. Zkontrolujte připojení a zkuste to znovu.",
     "optionsExpired": "Možnosti vypršely",
     "followingBusy": "Sleduji…",
@@ -714,7 +726,9 @@
     },
     "checkGap": "Mera nemohla zkontrolovat období mezi {{from}} a {{to}}",
     "addAsFactInstead": "Přidat místo toho jako fakt",
-    "trendingThisYear": "Letos populární"
+    "trendingThisYear": "Letos populární",
+    "updatesBadge_few": "{{count}} nové",
+    "updatesBadge_many": "{{count}} nové"
   },
   "notificationCenter": {
     "empty": "Máte vyřízeno",
@@ -834,7 +848,6 @@
       "trial": {
         "title": "Ušetři ještě víc času",
         "optional": "Volitelné",
-        "published": "článků publikováno dnes na celém světě",
         "publishedNoCount": "Články publikované dnes na celém světě",
         "never": "Nikdy nepřečteš všechno",
         "withNews": "Mera News, zdarma",
@@ -842,7 +855,11 @@
         "withAi": "S Mera AI",
         "withAiLine": "Čte a filtruje zprávy pro tebe",
         "without": "Pokračovat bez Mera AI",
-        "noCard": "Na zkušební verzi nepotřebuješ platební kartu."
+        "noCard": "Na zkušební verzi nepotřebuješ platební kartu.",
+        "published_one": "článek publikován dnes na celém světě",
+        "published_few": "články publikovány dnes na celém světě",
+        "published_many": "článků publikováno dnes na celém světě",
+        "published_other": "článků publikováno dnes na celém světě"
       }
     }
   },
@@ -984,7 +1001,7 @@
     "speedRefused_one": "{{name}} odmítl {{count}} požadavek",
     "speedRefused_few": "{{name}} odmítl {{count}} požadavky",
     "speedRefused_many": "{{name}} odmítl {{count}} požadavků",
-    "speedRefused_other": "{{name}} odmítl {{count}} požadavku",
+    "speedRefused_other": "{{name}} odmítl {{count}} požadavků",
     "modelsWaitingNative": "Mera používá Privátní cloud, dokud nebude {{name}} připraven.",
     "relevanceTitle": "Model relevance Mera",
     "modelQueued": "Čeká na stažení",
@@ -1076,10 +1093,10 @@
     "lookAndTake": "Prohlédnout a stáhnout",
     "askBeforeTopicDelete": "Ptát se před smazáním tématu",
     "askBeforeTopicDeleteHint": "Mera vás při každém smazání tématu z jednoho z vašich faktů požádá o potvrzení.",
-    "exportHistoryWindowNote_one": "Tento export obsahuje jen čtení za posledních {{count}} den. Starší záznamy se z tohoto zařízení smažou automaticky a nikdy se neodeslaly na servery Mera.",
+    "exportHistoryWindowNote_one": "Tento export obsahuje jen čtení za poslední {{count}} den. Starší záznamy se z tohoto zařízení smažou automaticky a nikdy se neodeslaly na servery Mera.",
     "exportHistoryWindowNote_few": "Tento export obsahuje jen čtení za posledními {{count}} dny. Starší záznamy se z tohoto zařízení smažou automaticky a nikdy se neodeslaly na servery Mera.",
     "exportHistoryWindowNote_many": "Tento export obsahuje jen čtení za posledních {{count}} dnů. Starší záznamy se z tohoto zařízení smažou automaticky a nikdy se neodeslaly na servery Mera.",
-    "exportHistoryWindowNote_other": "Tento export obsahuje jen čtení za posledního {{count}} dne. Starší záznamy se z tohoto zařízení smažou automaticky a nikdy se neodeslaly na servery Mera.",
+    "exportHistoryWindowNote_other": "Tento export obsahuje jen čtení za posledních {{count}} dnů. Starší záznamy se z tohoto zařízení smažou automaticky a nikdy se neodeslaly na servery Mera.",
     "meterTitle": "Data na tomto telefonu",
     "meterLine": "Mera používá {{used}}. Na tomto telefonu je volných {{free}}.",
     "meterUsedOnly": "Mera používá {{used}}.",
@@ -2005,11 +2022,11 @@
     "advancedLockedBody_one": "Ještě {{count}} průvodce a otevřou se pokročilé.",
     "advancedLockedBody_few": "Dokončete ještě {{count}} průvodci a otevřou se pokročilé.",
     "advancedLockedBody_many": "Dokončete ještě {{count}} průvodců a otevřou se pokročilé.",
-    "advancedLockedBody_other": "Dokončete ještě {{count}} průvodce a otevřou se pokročilé.",
+    "advancedLockedBody_other": "Dokončete ještě {{count}} průvodců a otevřou se pokročilé.",
     "slideCount_one": "{{count}} karta",
     "slideCount_few": "{{count}} karty",
     "slideCount_many": "{{count}} karet",
-    "slideCount_other": "{{count}} karty",
+    "slideCount_other": "{{count}} karet",
     "completedBadge": "Hotovo",
     "empty": "Zatím tu nic není.",
     "close": "Zavřít",

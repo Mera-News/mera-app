@@ -59,7 +59,6 @@
     "deviceNotBound": "Dieses Telefon ist nicht mit deinem Konto verknüpft. Geh zurück, um dich an den Support zu wenden oder dieses Telefon zurückzusetzen.",
     "firstLaunch": {
       "iosBanner": "Tippe auf Laden und warte, bis es fertig ist.",
-      "disclaimerBody": "Hi, ich bin Mera, und ich finde die Nachrichten, die für dich wichtig sind, während dein Profil und deine Chats privat auf deinem Handy bleiben.",
       "disclaimerTerms": "Wenn du auf Ich stimme zu tippst, akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie.",
       "agree": "Ich stimme zu",
       "privacy": "Datenschutzrichtlinie",
@@ -273,9 +272,15 @@
       "stories_zero": "Noch keine Meldungen für dich",
       "stories_one": "{{formatted}} Meldung für dich",
       "stories_other": "{{formatted}} Meldungen für dich",
-      "cantReach": "Nachrichten gerade nicht erreichbar"
+      "cantReach": "Nachrichten gerade nicht erreichbar",
+      "articles_one": "{{formatted}} Artikel für dich",
+      "articles_other": "{{formatted}} Artikel für dich",
+      "articles_zero": "Noch keine Artikel für dich"
     },
-    "improvingTranslation": "Übersetzung wird verbessert"
+    "improvingTranslation": "Übersetzung wird verbessert",
+    "statsArticles_one": "{{formatted}} Artikel für dich,",
+    "statsArticles_other": "{{formatted}} Artikel für dich,",
+    "statsArticles_zero": "noch keine Artikel für dich,"
   },
   "relevance": {
     "emergency": "Notfall",
@@ -410,7 +415,6 @@
       "trial": {
         "title": "Spare noch mehr Zeit",
         "optional": "Optional",
-        "published": "Artikel heute weltweit veröffentlicht",
         "publishedNoCount": "Artikel heute weltweit veröffentlicht",
         "never": "Du wirst nie alles davon lesen können",
         "withNews": "Mera News, kostenlos",
@@ -418,7 +422,9 @@
         "withAi": "Mit Mera AI",
         "withAiLine": "Liest und filtert Nachrichten für dich",
         "without": "Weiter ohne Mera AI",
-        "noCard": "Für den Test brauchst du keine Zahlungskarte."
+        "noCard": "Für den Test brauchst du keine Zahlungskarte.",
+        "published_one": "Artikel heute weltweit veröffentlicht",
+        "published_other": "Artikel heute weltweit veröffentlicht"
       }
     }
   },
@@ -1215,7 +1221,9 @@
     },
     "checkGap": "Mera konnte zwischen {{from}} und {{to}} nicht prüfen",
     "addAsFactInstead": "Stattdessen als Fakt hinzufügen",
-    "trendingThisYear": "Dieses Jahr im Trend"
+    "trendingThisYear": "Dieses Jahr im Trend",
+    "updatesBadge_one": "{{count}} neu",
+    "updatesBadge_other": "{{count}} neu"
   },
   "notificationCenter": {
     "empty": "Du bist auf dem neuesten Stand",

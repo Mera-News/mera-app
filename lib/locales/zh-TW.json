@@ -59,7 +59,6 @@
     "deviceNotBound": "這支手機未連結你的帳號。請返回聯絡支援團隊，或重設這支手機。",
     "firstLaunch": {
       "iosBanner": "點一下「下載」，然後等待完成。",
-      "disclaimerBody": "嗨，我是梅拉，我會替你找出對你重要的新聞，並讓你的個人資料和對話只留在手機上、保持私密。",
       "disclaimerTerms": "點按「我同意」，即表示你接受服務條款和隱私政策。",
       "agree": "我同意",
       "privacy": "隱私政策",
@@ -260,9 +259,13 @@
     "bar": {
       "stories_zero": "目前還沒有為你推薦的新聞",
       "stories_other": "為你推薦 {{formatted}} 則新聞",
-      "cantReach": "無法取得新聞"
+      "cantReach": "無法取得新聞",
+      "articles_other": "為你精選{{formatted}}篇文章",
+      "articles_zero": "目前還沒有為你精選的文章"
     },
-    "improvingTranslation": "正在改善翻譯"
+    "improvingTranslation": "正在改善翻譯",
+    "statsArticles_other": "{{formatted}}則新聞為你挑選，",
+    "statsArticles_zero": "目前還沒有為你挑選的新聞，"
   },
   "relevance": {
     "emergency": "緊急",
@@ -397,7 +400,6 @@
       "trial": {
         "title": "讓你省下更多時間",
         "optional": "選用",
-        "published": "篇文章今天在全球發布",
         "publishedNoCount": "今天在全球發布的文章",
         "never": "你永遠讀不完這些新聞",
         "withNews": "梅拉新聞，免費",
@@ -405,7 +407,8 @@
         "withAi": "使用梅拉 AI",
         "withAiLine": "為你閱讀並篩選新聞",
         "without": "不用梅拉 AI 繼續",
-        "noCard": "試用不需要信用卡。"
+        "noCard": "試用不需要信用卡。",
+        "published_other": "篇文章今天在全球發布"
       }
     }
   },
@@ -1197,7 +1200,8 @@
     },
     "checkGap": "梅拉無法檢查 {{from}} 到 {{to}} 這段期間的新文章",
     "addAsFactInstead": "改為新增為事實",
-    "trendingThisYear": "今年熱門"
+    "trendingThisYear": "今年熱門",
+    "updatesBadge_other": "{{count}} 則更新"
   },
   "notificationCenter": {
     "empty": "你已經看完所有內容",

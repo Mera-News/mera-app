@@ -59,7 +59,6 @@
     "deviceNotBound": "यह फ़ोन आपके अकाउंट से जुड़ा नहीं है। सहायता टीम से संपर्क करने या इस फ़ोन को रीसेट करने के लिए वापस जाएं।",
     "firstLaunch": {
       "iosBanner": "डाउनलोड पर टैप करें और उसके पूरा होने का इंतज़ार करें।",
-      "disclaimerBody": "नमस्ते, मैं मेरा हूँ, और मैं आपके लिए ज़रूरी खबरें ढूंढती हूँ, जबकि आपकी प्रोफ़ाइल और चैट आपके फ़ोन पर ही निजी रहते हैं।",
       "disclaimerTerms": "\"मैं सहमत हूँ\" पर टैप करके, आप सेवा की शर्तें और गोपनीयता नीति से सहमत होते हैं।",
       "agree": "सहमत हूँ",
       "privacy": "गोपनीयता नीति",
@@ -273,9 +272,15 @@
       "stories_zero": "आपके लिए अभी कोई स्टोरी नहीं है",
       "stories_one": "आपके लिए {{formatted}} स्टोरी",
       "stories_other": "आपके लिए {{formatted}} स्टोरियां",
-      "cantReach": "खबरें अभी नहीं मिल पा रहीं"
+      "cantReach": "खबरें अभी नहीं मिल पा रहीं",
+      "articles_one": "{{formatted}} लेख आपके लिए",
+      "articles_other": "{{formatted}} लेख आपके लिए",
+      "articles_zero": "अभी आपके लिए कोई लेख नहीं"
     },
-    "improvingTranslation": "अनुवाद बेहतर हो रहा है"
+    "improvingTranslation": "अनुवाद बेहतर हो रहा है",
+    "statsArticles_one": "{{formatted}} लेख आपके लिए चुना गया,",
+    "statsArticles_other": "{{formatted}} लेख आपके लिए चुने गए,",
+    "statsArticles_zero": "अभी आपके लिए कोई लेख नहीं चुना गया,"
   },
   "relevance": {
     "emergency": "आपातकालीन",
@@ -410,7 +415,6 @@
       "trial": {
         "title": "और भी समय बचाएँ",
         "optional": "वैकल्पिक",
-        "published": "आज दुनिया भर में प्रकाशित हुए लेख",
         "publishedNoCount": "आज दुनिया भर में प्रकाशित हुए लेख",
         "never": "आप यह सब कभी नहीं पढ़ पाएँगे",
         "withNews": "मेरा न्यूज़, मुफ़्त",
@@ -418,7 +422,9 @@
         "withAi": "मेरा AI के साथ",
         "withAiLine": "आपके लिए समाचार पढ़ता और छाँटता है",
         "without": "मेरा AI के बिना जारी रखें",
-        "noCard": "ट्रायल के लिए कार्ड नहीं चाहिए।"
+        "noCard": "ट्रायल के लिए कार्ड नहीं चाहिए।",
+        "published_one": "आज दुनिया भर में प्रकाशित हुआ लेख",
+        "published_other": "आज दुनिया भर में प्रकाशित हुए लेख"
       }
     }
   },
@@ -445,7 +451,7 @@
     "factRemovedBody": "मेरा ऐप “{{statement}}” के लिए समाचार विषय नहीं ढूँढ पाया, इसलिए उसने यह तथ्य हटा दिया। यह अब चैट में या आपके फ़ीड में इस्तेमाल नहीं होगा। आप इसे अलग शब्दों में दोबारा जोड़ सकते हैं।",
     "factRemovedAction": "इसे वापस जोड़ें",
     "factRemovedDraft": "मेरे बारे में यह याद रखना: {{statement}}",
-    "factsEndedTitle_one": "एक तथ्य समाप्त हो गया",
+    "factsEndedTitle_one": "{{count}} तथ्य समाप्त हो गया",
     "factsEndedTitle_other": "{{count}} तथ्य समाप्त हो गए",
     "factsEndedBody_one": "इसकी समाप्ति तिथि निकल गई, इसलिए \"{{statements}}\" और उसके विषय हटा दिए गए हैं। आपके पास जो लेख पहले से हैं, वे बने रहेंगे।",
     "factsEndedBody_other": "इनकी समाप्ति तिथियाँ निकल गईं, इसलिए \"{{statements}}\" और इनके विषय हटा दिए गए हैं। आपके पास जो लेख पहले से हैं, वे बने रहेंगे।",
@@ -906,7 +912,7 @@
     "actionSetFactPlaces": "बदलें कि इसकी खबरें कहां से आती हैं"
   },
   "publicationVisits": {
-    "badge_one": "आपने पिछले 30 दिनों में {{publication}} एक बार देखा",
+    "badge_one": "आपने पिछले 30 दिनों में {{publication}} {{count}} बार देखा",
     "badge_other": "आपने पिछले 30 दिनों में {{publication}} {{count}} बार देखा",
     "tooltipA11y": "पढ़ने के इतिहास के बारे में",
     "tooltipIntro": "मेरा ऐप आपके लिए आपकी पढ़ने की आदतों का रिकॉर्ड रखता है। यह रिकॉर्ड आपके डिवाइस पर रखा जाता है, और मेरा ऐप के सर्वर उसे कभी नहीं देखते।",
@@ -1164,18 +1170,18 @@
     "cardTitle": "फ़ॉलो करने के लिए स्टोरीज़ चुनें",
     "moreOptions": "और विकल्प",
     "moreOptionsLoading": "और विकल्प खोजे जा रहे हैं",
-    "moreOptionsAdded_one": "1 और विकल्प जोड़ा गया",
+    "moreOptionsAdded_one": "{{count}} और विकल्प जोड़ा गया",
     "moreOptionsAdded_other": "{{count}} और विकल्प जोड़े गए",
     "moreOptionsNone": "इस स्टोरी के लिए कोई नया विकल्प नहीं है",
     "moreOptionsFailed": "और विकल्प लोड नहीं हो सके। फिर से कोशिश करें।",
     "follow": "फ़ॉलो करें",
-    "followTicked_one": "1 स्टोरी फ़ॉलो करें",
+    "followTicked_one": "{{count}} स्टोरी फ़ॉलो करें",
     "followTicked_other": "{{count}} स्टोरीज़ फ़ॉलो करें",
     "tryAgain": "फिर से कोशिश करें",
     "rowFollowing": "फ़ॉलो कर रहे हैं",
     "rowAlready": "पहले से फ़ॉलो कर रहे हैं",
     "rowFailed": "फ़ॉलो नहीं हो सका",
-    "followingAll_one": "अब 1 स्टोरी फ़ॉलो कर रहे हैं",
+    "followingAll_one": "अब {{count}} स्टोरी फ़ॉलो कर रहे हैं",
     "followingAll_other": "अब {{count}} स्टोरीज़ फ़ॉलो कर रहे हैं",
     "followingSome_one": "{{count}} में से {{done}} स्टोरी अब फ़ॉलो कर रहे हैं",
     "followingSome_other": "{{count}} में से {{done}} स्टोरीज़ अब फ़ॉलो कर रहे हैं",
@@ -1407,7 +1413,7 @@
       "sheetNot": "शामिल नहीं: खबर खुद, आपके तथ्य या आपका खाता।",
       "toastChanges_one": "{{count}} बदलाव सहेजा गया",
       "toastChanges_other": "{{count}} बदलाव सहेजे गए",
-      "toastMistakes_one": "मेरा की गलती दर्ज की गई",
+      "toastMistakes_one": "मेरा की {{count}} गलती दर्ज की गई",
       "toastMistakes_other": "मेरा की {{count}} गलतियाँ दर्ज की गईं",
       "toastBoth": "{{changes}} · {{mistakes}}",
       "answerLess": "इसके लिए कम",
@@ -2556,7 +2562,7 @@
     "titleReplace": "इस तथ्य को अपडेट करें?",
     "replace": "अपडेट करें",
     "replacesLabel": "अपडेट होंगे",
-    "replacesTopics_one": "और इसका 1 विषय",
+    "replacesTopics_one": "और इसका {{count}} विषय",
     "replacesTopics_other": "और इसके {{count}} विषय",
     "replacesNoUndo": "अपडेट करने पर पुराना तथ्य और उससे जुड़े टॉपिक हट जाएंगे, और इसे वापस नहीं किया जा सकता।",
     "replacesLoading": "देखा जा रहा है कि यह क्या अपडेट करेगा",
@@ -2625,7 +2631,7 @@
     "failedA11y": "विषय नहीं मिल सके",
     "emptyDeletable": "अभी कोई विषय नहीं है। मेरा ऐप आज भर कोशिश करता रहेगा, और कुछ नहीं मिला तो यह तथ्य हटा देगा।",
     "failed": "विषय नहीं मिल सके।",
-    "added_one": "1 विषय जोड़ा गया",
+    "added_one": "{{count}} विषय जोड़ा गया",
     "added_other": "{{count}} विषय जोड़े गए",
     "nothingNew": "अभी जोड़ने के लिए कुछ नया नहीं है",
     "moreFailed": "विषय नहीं मिल सके। फिर से कोशिश करें।",
@@ -2826,7 +2832,7 @@
     "aboutSourceA11y": "{{source}} के बारे में",
     "history": "इतिहास",
     "historyEmpty": "पिछले 30 दिनों में यहां कोई विज़िट नहीं।",
-    "openedCount_one": "आपने पिछले 30 दिनों में {{publisher}} को एक बार खोला।",
+    "openedCount_one": "आपने पिछले 30 दिनों में {{publisher}} को {{count}} बार खोला।",
     "openedCount_other": "आपने पिछले 30 दिनों में {{publisher}} को {{count}} बार खोला।",
     "openedOn": "{{date}} को खोला गया",
     "openedToday": "आज खोला गया",

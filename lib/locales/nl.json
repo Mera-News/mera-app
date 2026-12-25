@@ -59,7 +59,6 @@
     "deviceNotBound": "Deze telefoon is niet gekoppeld aan je account. Ga terug om contact op te nemen met support of deze telefoon te resetten.",
     "firstLaunch": {
       "iosBanner": "Tik op Download en wacht tot het klaar is.",
-      "disclaimerBody": "Hoi, ik ben Mera en ik zoek het nieuws dat voor jou belangrijk is, terwijl je profiel en chats privé blijven op je telefoon.",
       "disclaimerTerms": "Door op Ik ga akkoord te tikken accepteer je de Servicevoorwaarden en het Privacybeleid.",
       "agree": "Ik ga akkoord",
       "privacy": "Privacybeleid",
@@ -273,9 +272,15 @@
       "stories_zero": "Nog geen verhalen voor jou",
       "stories_one": "{{formatted}} verhaal voor jou",
       "stories_other": "{{formatted}} verhalen voor jou",
-      "cantReach": "Geen verbinding met het nieuws"
+      "cantReach": "Geen verbinding met het nieuws",
+      "articles_one": "{{formatted}} artikel voor jou",
+      "articles_other": "{{formatted}} artikelen voor jou",
+      "articles_zero": "Nog geen artikelen voor jou"
     },
-    "improvingTranslation": "Vertaling wordt verbeterd"
+    "improvingTranslation": "Vertaling wordt verbeterd",
+    "statsArticles_one": "{{formatted}} artikel voor je,",
+    "statsArticles_other": "{{formatted}} artikelen voor je,",
+    "statsArticles_zero": "nog geen artikelen voor je,"
   },
   "relevance": {
     "emergency": "Noodgeval",
@@ -410,7 +415,6 @@
       "trial": {
         "title": "Bespaar nog meer tijd",
         "optional": "Optioneel",
-        "published": "artikelen wereldwijd vandaag gepubliceerd",
         "publishedNoCount": "Artikelen wereldwijd vandaag gepubliceerd",
         "never": "Je zult nooit alles lezen",
         "withNews": "Mera News, gratis",
@@ -418,7 +422,9 @@
         "withAi": "Met Mera AI",
         "withAiLine": "Leest en filtert nieuws voor je",
         "without": "Doorgaan zonder Mera AI",
-        "noCard": "Geen betaalkaart nodig voor de proefperiode."
+        "noCard": "Geen betaalkaart nodig voor de proefperiode.",
+        "published_one": "artikel wereldwijd vandaag gepubliceerd",
+        "published_other": "artikelen wereldwijd vandaag gepubliceerd"
       }
     }
   },
@@ -1215,7 +1221,9 @@
     },
     "checkGap": "Mera kon niet controleren tussen {{from}} en {{to}}",
     "addAsFactInstead": "Voeg het liever toe als feit",
-    "trendingThisYear": "Dit jaar populair"
+    "trendingThisYear": "Dit jaar populair",
+    "updatesBadge_one": "{{count}} nieuw",
+    "updatesBadge_other": "{{count}} nieuw"
   },
   "notificationCenter": {
     "empty": "Je bent helemaal bij",

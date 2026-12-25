@@ -59,7 +59,6 @@
     "deviceNotBound": "Ovaj telefon nije povezan s tvojim računom. Vrati se da kontaktiraš podršku ili resetiraj ovaj telefon.",
     "firstLaunch": {
       "iosBanner": "Dodirni Preuzmi i pričekaj da završi.",
-      "disclaimerBody": "Bok, ja sam Mera i pronalazim vijesti koje su ti važne, dok tvoje privatne podatke čuvam na tvom telefonu.",
       "disclaimerTerms": "Dodirom na Slažem se prihvaćaš Uvjete korištenja i Politiku privatnosti.",
       "agree": "Slažem se",
       "privacy": "Politika privatnosti",
@@ -278,7 +277,8 @@
       "readKept_other": "Mera je pročitala {{read}}, a zadržala je samo {{formatted}} koji su ti važni.",
       "upsell_one": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članak.",
       "upsell_few": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članka.",
-      "upsell_other": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članaka."
+      "upsell_other": "Nadogradi i uštedi još više vremena tako da Mera pročita i još {{formatted}} članaka.",
+      "readKept_zero": "Mera je pročitala {{read}}, a zadržala je samo {{formatted}} koji su ti važni."
     },
     "noteHeldToday": "Dnevno čitanje je iskorišteno pa će Mera napisati ovaj razlog nakon {{time}} danas.",
     "noteHeldTomorrow": "Dnevno čitanje je iskorišteno pa će Mera napisati ovaj razlog nakon {{time}} sutra.",
@@ -334,9 +334,19 @@
       "stories_one": "{{formatted}} priča za tebe",
       "stories_few": "{{formatted}} priče za tebe",
       "stories_other": "{{formatted}} priča za tebe",
-      "cantReach": "Vijesti nisu dostupne"
+      "cantReach": "Vijesti nisu dostupne",
+      "articles_one": "{{formatted}} članak za tebe",
+      "articles_few": "{{formatted}} članka za tebe",
+      "articles_other": "{{formatted}} članaka za tebe",
+      "articles_zero": "Još nema članaka za tebe",
+      "stories_zero": "{{formatted}} priča za tebe"
     },
-    "improvingTranslation": "Poboljšavanje prijevoda"
+    "improvingTranslation": "Poboljšavanje prijevoda",
+    "statsArticles_one": "{{formatted}} članak za tebe,",
+    "statsArticles_few": "{{formatted}} članka za tebe,",
+    "statsArticles_other": "{{formatted}} članaka za tebe,",
+    "statsArticles_zero": "još nema članaka za tebe,",
+    "statsStories_zero": "{{formatted}} priča za tebe,"
   },
   "relevance": {
     "emergency": "Hitno",
@@ -627,20 +637,20 @@
     "cardTitle": "Odaberi priče za praćenje",
     "moreOptions": "Više opcija",
     "moreOptionsLoading": "Tražimo više opcija",
-    "moreOptionsAdded_one": "Dodana je 1 opcija više",
+    "moreOptionsAdded_one": "Dodana je {{count}} opcija više",
     "moreOptionsAdded_few": "Dodane su {{count}} opcije više",
     "moreOptionsAdded_other": "Dodano je {{count}} opcija više",
     "moreOptionsNone": "Nema novih opcija za ovu priču",
     "moreOptionsFailed": "Dodatne opcije nije bilo moguće učitati. Pokušaj ponovno.",
     "follow": "Prati",
-    "followTicked_one": "Prati 1 priču",
+    "followTicked_one": "Prati {{count}} priču",
     "followTicked_few": "Prati {{count}} priče",
     "followTicked_other": "Prati {{count}} priča",
     "tryAgain": "Pokušaj ponovno",
     "rowFollowing": "Pratim",
     "rowAlready": "Već pratiš",
     "rowFailed": "Nije moguće pratiti",
-    "followingAll_one": "Pratiš 1 priču",
+    "followingAll_one": "Pratiš {{count}} priču",
     "followingAll_few": "Pratiš {{count}} priče",
     "followingAll_other": "Pratiš {{count}} priča",
     "followingSome_one": "Pratiš {{done}} od {{count}} priče",
@@ -684,7 +694,8 @@
     },
     "checkGap": "Mera nije mogla provjeriti između {{from}} i {{to}}",
     "addAsFactInstead": "Umjesto toga, dodaj kao činjenicu",
-    "trendingThisYear": "Ove godine u trendu"
+    "trendingThisYear": "Ove godine u trendu",
+    "updatesBadge_few": "{{count}} nova"
   },
   "notificationCenter": {
     "empty": "Sve je pregledano",
@@ -804,7 +815,6 @@
       "trial": {
         "title": "Uštedi još više vremena",
         "optional": "Neobavezno",
-        "published": "članaka objavljeno diljem svijeta danas",
         "publishedNoCount": "Članci objavljeni diljem svijeta danas",
         "never": "Sve ovo nikada nećeš pročitati",
         "withNews": "Mera News, besplatno",
@@ -812,7 +822,10 @@
         "withAi": "S Mera AI",
         "withAiLine": "Čita i filtrira vijesti za tebe.",
         "without": "Nastavi bez Mera AI",
-        "noCard": "Za probni period nije potrebna bankovna kartica."
+        "noCard": "Za probni period nije potrebna bankovna kartica.",
+        "published_one": "članak objavljen diljem svijeta danas",
+        "published_few": "članka objavljena diljem svijeta danas",
+        "published_other": "članaka objavljeno diljem svijeta danas"
       }
     }
   },
@@ -839,7 +852,7 @@
     "factRemovedBody": "Mera nije pronašla teme vijesti za \"{{statement}}\", pa je uklonila ovu činjenicu. Više se neće koristiti u razgovoru ni u tvom feedu. Možeš je ponovno dodati drugačijim riječima.",
     "factRemovedAction": "Dodaj ponovno",
     "factRemovedDraft": "Zapamti o meni: {{statement}}",
-    "factsEndedTitle_one": "Jedna činjenica je završila",
+    "factsEndedTitle_one": "{{count}} činjenica je završila",
     "factsEndedTitle_few": "Završile su {{count}} činjenice",
     "factsEndedTitle_other": "Završilo je {{count}} činjenica",
     "factsEndedBody_one": "Datum završetka je prošao pa je Mera uklonila \"{{statements}}\" i njezine teme. Članci koje već imaš ostaju.",
@@ -1407,7 +1420,7 @@
     "actionSetFactPlaces": "Promijeni odakle dolaze vijesti za ovo"
   },
   "publicationVisits": {
-    "badge_one": "Posjetili ste {{publication}} jednom u posljednjih 30 dana",
+    "badge_one": "Posjetili ste {{publication}} {{count}} put u posljednjih 30 dana",
     "badge_few": "Posjetili ste {{publication}} {{count}} puta u posljednjih 30 dana",
     "badge_other": "Posjetili ste {{publication}} {{count}} puta u posljednjih 30 dana",
     "tooltipA11y": "O povijesti čitanja",
@@ -1650,7 +1663,7 @@
       "toastChanges_one": "{{count}} promjena spremljena",
       "toastChanges_few": "{{count}} promjene spremljene",
       "toastChanges_other": "{{count}} promjena spremljeno",
-      "toastMistakes_one": "Zabilježena je pogreška aplikacije Mera",
+      "toastMistakes_one": "Zabilježena je {{count}} pogreška aplikacije Mera",
       "toastMistakes_few": "Zabilježene su {{count}} pogreške aplikacije Mera",
       "toastMistakes_other": "Zabilježeno je {{count}} pogrešaka aplikacije Mera",
       "toastBoth": "{{changes}} · {{mistakes}}",
@@ -1707,7 +1720,7 @@
     "titleReplace": "Ažurirati ovu činjenicu?",
     "replace": "Ažuriraj",
     "replacesLabel": "Ažurira",
-    "replacesTopics_one": "i njezinu 1 temu",
+    "replacesTopics_one": "i njezinu {{count}} temu",
     "replacesTopics_few": "i njezine {{count}} teme",
     "replacesTopics_other": "i njezinih {{count}} tema",
     "replacesNoUndo": "Ažuriranje uklanja staru činjenicu i njezine teme. Ovo se ne može poništiti.",
@@ -2671,7 +2684,7 @@
     "failedA11y": "Teme nije bilo moguće pronaći",
     "emptyDeletable": "Još nema tema. Mera će danas i dalje pokušavati i ukloniti ovu činjenicu ako ne nađe nijednu.",
     "failed": "Nisam mogla pronaći teme.",
-    "added_one": "Dodana 1 tema",
+    "added_one": "Dodana {{count}} tema",
     "added_few": "Dodane {{count}} teme",
     "added_other": "Dodano {{count}} tema",
     "nothingNew": "Trenutno nema ničeg novog za dodati",
@@ -2875,7 +2888,7 @@
     "aboutSourceA11y": "O izvoru {{source}}",
     "history": "Povijest",
     "historyEmpty": "Nema posjeta ovdje u posljednjih 30 dana.",
-    "openedCount_one": "Otvorio/la si {{publisher}} jednom u posljednjih 30 dana.",
+    "openedCount_one": "Otvorio/la si {{publisher}} {{count}} put u posljednjih 30 dana.",
     "openedCount_few": "Otvorio/la si {{publisher}} {{count}} puta u posljednjih 30 dana.",
     "openedCount_other": "Otvorio/la si {{publisher}} {{count}} puta u posljednjih 30 dana.",
     "openedOn": "Otvoreno {{date}}",
@@ -3012,7 +3025,7 @@
       "followedLine_few": "praćene priče",
       "followedLine_other": "praćenih priča",
       "fresh": "Koliko su svježi",
-      "freshLine_one": "polovica onoga što si otvorio bila je mlađa od {{count}} sat",
+      "freshLine_one": "polovica onoga što si otvorio bila je mlađa od {{count}} sata",
       "freshLine_few": "polovica onoga što si otvorio bila je mlađa od {{count}} sata",
       "freshLine_other": "polovica onoga što si otvorio bila je mlađa od {{count}} sati",
       "languages": "Jezici",
@@ -3074,7 +3087,7 @@
         "older": "Starije"
       },
       "allPublications_one": "{{count}} medij koji ste otvorili",
-      "allPublications_few": "{{count}} medija koja si otvorio/la",
+      "allPublications_few": "{{count}} medija koje si otvorio/la",
       "allPublications_other": "Svih {{count}} medija koje si otvorio/la",
       "visits_one": "{{count}} posjet",
       "visits_few": "{{count}} posjeta",
