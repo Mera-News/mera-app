@@ -33,6 +33,8 @@ interface CurrentSurfaceState {
   surface: SurfaceId | null;
   arrangeOpen: boolean;
   headerBottom: HeaderBottom | null;
+  /** The window y the next thing may start at while the offline band shows (0: no band). */
+  bannerBottom: number;
   /** A tab's dot: new content there (For you: articles arrived while away).
    *  Set by each tab's owner, drawn by the tab layout, which ORs in Stories'
    *  unseen updates and Library's checks and unread notices. */
@@ -48,6 +50,7 @@ const INITIAL: CurrentSurfaceState = {
   surface: null,
   arrangeOpen: false,
   headerBottom: null,
+  bannerBottom: 0,
   tabDots: { feed: false, stories: false, world: false, library: false, you: false },
   article: null,
   tabHeaderBottom: null,

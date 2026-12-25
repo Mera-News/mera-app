@@ -1,3 +1,4 @@
+import { useCurrentSurfaceStore } from '@/components/custom/nav/current-surface';
 import { Appear } from '@/components/ui/appear';
 import { HStack } from '@/components/ui/hstack';
 import { AlertCircleIcon, Icon } from '@/components/ui/icon';
@@ -21,6 +22,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 export const SHOW_DELAY_MS = 2_000;
 /** The band lies over the header, Back and the tabs, so it goes again; the Feed's status line keeps saying it. */
 export const SHOWN_MS = 6_000;
+/** Gap under the status bar, and between the band and a toast below it. */
+const GAP = 8;
 
 /**
  * Global connectivity band.
@@ -52,7 +55,14 @@ const OfflineBanner: React.FC = () => {
     const isConnected = useIsConnected();
     const internetReachable = useNetworkStore((s) => s.internetReachable);
     const [visible, setVisible] = useState(false);
+    const insets = useSafeAreaInsets();
+    const [height, setHeight] = useState(0);
 
+    // Tells the toast deck where it may start.
+    useEffect(() => {
+        useCurrentSurfaceStore.setState({ bannerBottom: visible && height ? insets.top + GAP + height + GAP : 0 });
+        return () => useCurrentSurfaceStore.setState({ bannerBottom: 0 });
+    }, [visible, height, insets.top]);
 
     useEffect(() => {
         // Asymmetric on purpose: delayed show, hide AT ONCE on recovery (a short
@@ -99,7 +109,8 @@ const OfflineBanner: React.FC = () => {
         <Appear show={visible} pointerEvents="none">
             <HStack
                 testID="offline-banner"
-                className="items-center bg-warning-900 rounded-lg px-3 py-2"
+                onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+                className="items-center bg-surface border border-line rounded-lg px-3 py-2"
                 space="sm"
                 pointerEvents="none"
             >
@@ -125,10 +136,11 @@ export const OfflineBannerSlot: React.FC = () => {
     if (usePathname().startsWith('/logged-in/browser')) return null;
     return (
         <View
+            testID="offline-banner-slot"
             pointerEvents="box-none"
             style={{
                 position: 'absolute',
-                top: insets.top + 8,
+                top: insets.top + GAP,
                 left: 16,
                 right: 16,
                 zIndex: 20,

@@ -254,7 +254,9 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
     // A toast never covers the header (owner): the deck starts under the
     // current screen's header when it reports one, else at the safe-area top.
     const headerBottom = useCurrentSurfaceStore((st) => st.headerBottom?.y ?? 0);
-    const deckTop = Math.max(insets.top, headerBottom);
+    // Nor the offline band, which is pinned in the same place.
+    const bannerBottom = useCurrentSurfaceStore((st) => st.bannerBottom);
+    const deckTop = Math.max(insets.top, headerBottom, bannerBottom);
     const [frontSize, setFrontSize] = useState<{ width: number; height: number } | undefined>(undefined);
     const [leaving, setLeaving] = useState<{ entry: ToastEntry; depth: number }[]>([]);
     const previous = useRef<ToastEntry[]>([]);
@@ -302,7 +304,7 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
         .reverse();
 
     return (
-        <View style={{ position: 'absolute', left: 0, right: 0, top: deckTop }} pointerEvents="box-none">
+        <View testID="toast-deck" style={{ position: 'absolute', left: 0, right: 0, top: deckTop }} pointerEvents="box-none">
             {deck}
             {/* Painted above the deck: a card leaving the front slot covers the
                 strips waiting behind it. */}

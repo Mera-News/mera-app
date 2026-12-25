@@ -54,6 +54,9 @@ export default function LanguageNameList({ languages, picked, locked, onPick, te
                         >
                             <Text
                                 testID={`${testIDPrefix}-name-${item.code}`}
+                                // At the largest text a name shrinks to its line instead of breaking inside a word.
+                                numberOfLines={1}
+                                adjustsFontSizeToFit
                                 style={[styles.name, { color: picked === null || chosen ? colors.ink : colors.ink3 }]}
                             >
                                 {item.endonym}
@@ -133,7 +136,7 @@ const styles = StyleSheet.create({
     listContent: { paddingVertical: FADE },
     row: { minHeight: 52, paddingHorizontal: 20, paddingVertical: 4, alignItems: 'center', justifyContent: 'center' },
     // 1.5 times the size, so no script is clipped (Devanagari matras, Thai and Arabic marks).
-    name: { fontSize: 34, lineHeight: 51, fontWeight: '700', textAlign: 'center' },
+    name: { fontSize: 34, lineHeight: 51, fontWeight: '700', textAlign: 'center', alignSelf: 'stretch' },
     fade: { position: 'absolute', left: 0 },
     banner: { position: 'absolute', left: 16, right: 16, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, paddingVertical: 14, paddingHorizontal: 16 },
     bannerText: { fontSize: 16, lineHeight: 24, fontWeight: '600', textAlign: 'center' },

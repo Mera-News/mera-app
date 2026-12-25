@@ -85,7 +85,7 @@ it('bar, sentence and row quote the same 24h article count, never the grouped or
   seed([row(1, 0.9, { storyKey: 'k' }), row(2, 0.9, { storyKey: 'k' }), row(30), row(40), row(50)]);
   await mount();
   expect(lead()).toHaveTextContent('2 articles for you');
-  expect(sentence()).toHaveTextContent(/2 articles for you, and you've read 0\./);
+  expect(sentence()).toHaveTextContent(/2 are for you, and you've read 0\./);
   rowValue('Relevant so far', '2');
 });
 

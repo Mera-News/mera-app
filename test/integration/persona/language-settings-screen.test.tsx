@@ -65,6 +65,11 @@ it('shows the current language picked, and tapping it does nothing', async () =>
     expect(onBack).toHaveBeenCalledTimes(1);
 });
 
+it('shrinks a name to its line rather than breaking it inside a word', async () => {
+    await render(<LanguageSettingsScreen onBack={jest.fn()} />);
+    expect(screen.getByTestId('language-option-name-en').props).toMatchObject({ numberOfLines: 1, adjustsFontSizeToFit: true });
+});
+
 it('a pick locks Back, shows the banner (the Apple sheet, zh-TW on iOS) and Cancel, and Cancel leaves the language as it was', async () => {
     const onBack = jest.fn();
     // Phone languages lead the list, which keeps Traditional Chinese inside the rendered window.
