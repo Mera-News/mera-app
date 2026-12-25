@@ -105,9 +105,27 @@ it('with nothing yet, says it cannot reach the news only once a refresh has ende
   await addFact('I follow racing');
   await render(<DashboardStatsCard testID="feed-status-card" />);
   await act(async () => {});
-  expect(screen.getByTestId('feed-status-lead', H)).not.toHaveTextContent("Can't reach the news");
+  // The normal loading state until then: neither the message nor "No stories for you yet".
+  expect(screen.getByText('Updating your feed', H)).toBeTruthy();
+  expect(screen.queryByTestId('feed-status-lead', H)).toBeNull();
   await act(() => useSchedulerStore.setState({ taskCurrentStatus: { 'feed-sync': 'failed' } }));
   expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent("Can't reach the news");
+});
+
+it('a refresh that never starts (sign-in failed, refreshes paused) counts as failed after a short wait', async () => {
+  mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
+  mockStories = 0;
+  await addFact('I follow racing');
+  jest.useFakeTimers({ doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+  try {
+    await render(<DashboardStatsCard testID="feed-status-card" />);
+    await act(async () => {});
+    expect(screen.getByText('Updating your feed', H)).toBeTruthy();
+    await act(() => jest.advanceTimersByTime(10_000));
+    expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent("Can't reach the news");
+  } finally {
+    jest.useRealTimers();
+  }
 });
 
 it('a stuck state keeps the bar to one short line; the full message waits in the panel', async () => {

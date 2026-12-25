@@ -143,8 +143,8 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
     const toggle = useCallback(() => setStatusCardExpanded(!useFeedStatusCard.getState().expanded), []);
 
     // The bar's line: a state's short label, else how many stories the Feed
-    // lists. While a run works with no counts yet, the status label stays.
-    const barStories = barKey === 'stories' || (!barKey && (mode !== 'processing' || articleCount > 0 || storyCount > 0));
+    // lists. With no counts yet, the status label ("being analysed") stays.
+    const barStories = barKey === 'stories' || (!barKey && (articleCount > 0 || storyCount > 0));
     const line = barLine ?? (barStories ? t('feed.bar.stories', { count: storyCount, formatted: formatCount(storyCount, appLanguage) }) : stateLabel);
     // The state's full sentence opens the panel, unless the bar already says it.
     const message = zeroText && zeroText !== line ? zeroText : null;

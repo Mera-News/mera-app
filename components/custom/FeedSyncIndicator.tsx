@@ -121,9 +121,25 @@ export function useFeedSyncRunning(): boolean {
 
 const ENDED: ReadonlySet<string | null | undefined> = new Set(['completed', 'failed', 'retrying']);
 
-/** A feed-sync has ended since the app started, whatever its result (the status is memory-only). */
+/** How long an online launch waits for a feed-sync to end. The scheduler skips a blocked one silently
+ *  (no token, session needs sign-in, paused), so past this it counts as a failed attempt. */
+const BLOCKED_SYNC_MS = 10_000;
+
+/** A feed-sync has ended since the app started, whatever its result (the status is memory-only), or
+ *  none could start. A run still going past the wait shows as processing, so it is never cut short. */
 export function useFeedSyncAttempted(): boolean {
-    return useSchedulerStore((s) => ENDED.has(s.taskCurrentStatus[FEED_SYNC_TASK]));
+    const ended = useSchedulerStore((s) => ENDED.has(s.taskCurrentStatus[FEED_SYNC_TASK]));
+    const online = useNetworkStore((s) => s.isConnected);
+    const [blocked, setBlocked] = useState(false);
+    useEffect(() => {
+        if (ended || !online) return undefined;
+        const id = setTimeout(() => setBlocked(true), BLOCKED_SYNC_MS);
+        return () => {
+            clearTimeout(id);
+            setBlocked(false);
+        };
+    }, [ended, online]);
+    return ended || blocked;
 }
 
 export interface FeedSyncRefresh {

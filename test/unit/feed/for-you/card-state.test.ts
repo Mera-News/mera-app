@@ -9,7 +9,6 @@ const base: CardStateInput = {
   analysedCount: 40,
   relevantCount: 6,
   syncFailure: null,
-  attempted: true,
 };
 
 const failed = (failedAtState?: FeedSyncState, errorCode?: SyncErrorCode): SyncFailure => ({ kind: 'failed', failedAtState, errorCode });
@@ -23,13 +22,6 @@ describe('cardState', () => {
     expect(cardState({ ...base, articleCount: 0, analysedCount: 0, relevantCount: 0 })).toBe('fetched');
     expect(cardState({ ...base, analysedCount: 0, relevantCount: 0 })).toBe('analysed');
     expect(cardState({ ...base, relevantCount: 0 })).toBe('relevant');
-  });
-
-  it('says it cannot reach the news only after a refresh ended with nothing; offline needs none', () => {
-    const nothing = { ...base, articleCount: 0, analysedCount: 0, relevantCount: 0, attempted: false };
-    expect(cardState(nothing)).toBeNull();
-    expect(cardState({ ...nothing, offline: true })).toBe('offline');
-    expect(cardState({ ...nothing, syncFailure: failed('fetching-topic-ids', 'server-unreachable') })).toBe('syncFailed');
   });
 
   it('never says it cannot reach the news over stored stories whose count is not read yet', () => {

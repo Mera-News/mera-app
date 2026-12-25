@@ -89,7 +89,7 @@ export function useStatsCardLead() {
     const { t } = useTranslation();
     // `a11yStateKey` is computed from the mode; see its own note on `tAny`.
     const tAny = t as unknown as (key: string) => string;
-    const mode = useFeedStatusMode();
+    const feedMode = useFeedStatusMode();
     const { articleCount, analysedCount } = useFeedCounts();
     // "None look relevant" keys on the stories the sentence counts, so the two never disagree.
     const { storyCount } = useStoryCounts();
@@ -100,7 +100,11 @@ export function useStatsCardLead() {
     const syncFailure = syncFailureOf(useForYouSyncStatusMessage());
     const outageLanes = useOutageLanes();
     const attempted = useFeedSyncAttempted();
-    const state = cardState({ mode, noFacts, offline, articleCount, analysedCount, relevantCount: storyCount, syncFailure, attempted, outageLanes });
+    const found = cardState({ mode: feedMode, noFacts, offline, articleCount, analysedCount, relevantCount: storyCount, syncFailure, outageLanes });
+    // Nothing stored and no refresh has ended yet in this launch: still loading, not "can't reach the news".
+    const waiting = found === 'fetched' && !attempted;
+    const state = waiting ? null : found;
+    const mode = waiting ? 'processing' : feedMode;
     const zeroText = useStateText(state, syncFailure);
     const stateLabel = tAny(a11yStateKey(mode));
     // The bar's one short line; the key is computed from the state, hence the cast.
@@ -108,14 +112,14 @@ export function useStatsCardLead() {
     const barLine = barKey && barKey !== 'stories' ? tAny(barKey) : null;
     const processing = mode === 'processing';
     // The held card's bar draws the same gap the sentence names.
-    const waiting = useNotReadWaiting();
-    const gap = state === 'limited' ? readHoldGap(articleCount, analysedCount, waiting) : null;
+    const unread = useNotReadWaiting();
+    const gap = state === 'limited' ? readHoldGap(articleCount, analysedCount, unread) : null;
     // Line 2: only where an upgrade exists and something waits (0 waiting: no line).
     const upgradeFrom = useUpgradeFrom();
     const appLanguage = useAppLanguage();
     const upsell =
-        state === 'limited' && upgradeFrom !== null && waiting != null && waiting > 0
-            ? t('feed.readHold.upsell', { count: waiting, formatted: formatCount(waiting, appLanguage) })
+        state === 'limited' && upgradeFrom !== null && unread != null && unread > 0
+            ? t('feed.readHold.upsell', { count: unread, formatted: formatCount(unread, appLanguage) })
             : null;
     return { mode, outageLanes, articleCount, state, zeroText, stateLabel, barKey, barLine, processing, gap, upsell };
 }
