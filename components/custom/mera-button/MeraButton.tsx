@@ -22,7 +22,7 @@ import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { useFloatingChatStore, type ChatContext, type MeraPageKey } from '@/lib/stores/floating-chat-store';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type ViewInstance } from 'react-native';
+import { StyleSheet, useWindowDimensions, View, type ViewInstance } from 'react-native';
 import { Gesture, GestureDetector, type LegacyPanGesture } from 'react-native-gesture-handler';
 import Animated, {
   FadeOut,
@@ -46,6 +46,8 @@ const LOGO_WORKING = 52;
 const REST_SCALE = LOGO_REST / LOGO_WORKING;
 const TOOLTIP_MAX_WIDTH = 190;
 const TOOLTIP_GAP = 10;
+/** Below this window height (iPhone SE) the hint lies over About you's example lines. */
+const SHORT_WINDOW = 700;
 
 /** The statement of a One interest fact, read lazily: fact-service reaches
  *  WatermelonDB, which must stay out of every suite that renders the button. */
@@ -146,6 +148,8 @@ const MeraButton: React.FC<MeraButtonProps> = ({
   const tooltipKey =
     page === 'stories' && noStories && !switchingTab ? 'meraButton.tooltipStories' : noFacts ? 'meraButton.tooltipNew' : null;
   const tooltipOn = tooltipKey !== null && !working && !unread;
+  // Drawn only; a screen reader still hears it as the button's hint.
+  const tooltipCovers = useWindowDimensions().height < SHORT_WINDOW && surface === 'profile';
 
   // ── working: the logo grows on the UI thread ─────────────────────────────
   const scale = useSharedValue(working ? 1 : REST_SCALE);
@@ -211,7 +215,7 @@ const MeraButton: React.FC<MeraButtonProps> = ({
   const tooltipColours = { backgroundColor: colors.panel, borderColor: colors.panelBorder };
   return (
     <View style={styles.box} pointerEvents="box-none">
-      {tooltipOn && !dragging && (
+      {tooltipOn && !dragging && !tooltipCovers && (
         <View
           pointerEvents="none"
           style={[styles.tooltipLane, pointsLeft ? styles.laneRight : styles.laneLeft]}
