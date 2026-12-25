@@ -101,3 +101,30 @@ describe('publication page scrub', () => {
     expect(event.extra).toEqual({ screen: '/logged-in/publication' });
   });
 });
+
+describe('free text in a message', () => {
+  it.each([
+    ['in quotes', 'story "zebra crossing by my flat": server returned 3 ids', 'story [redacted]: server returned 3 ids'],
+    ['in single quotes', "no match for 'zebra's crossing', 3 left", 'no match for [redacted], 3 left'],
+    ['in another script', 'story ज़ेबरा क्रॉसिंग: server returned 3 ids', 'story [redacted] [redacted]: server returned 3 ids'],
+    ['in accented words', 'story Zébra (row a1b2): 3 ids', 'story [redacted] (row a1b2): 3 ids'],
+    // The known gap: plain English with no quotes looks like our own words.
+    ['in plain English', 'story zebra crossing: 3 ids', 'story zebra crossing: 3 ids'],
+    ['that is only counts and ids', "can't reach batch 1f9c-22: 3 of 40 — retrying", "can't reach batch 1f9c-22: 3 of 40 — retrying"],
+  ])('%s', (_, message, expected) => {
+    expect(config.beforeBreadcrumb({ message }).message).toBe(expected);
+  });
+
+  it('beforeSend cleans the event, crumb and exception messages, keeping a property name', () => {
+    const quoted = 'x "zebra crossing"';
+    const out = config.beforeSend({
+      message: quoted,
+      fingerprint: [quoted],
+      extra: { message: quoted },
+      breadcrumbs: [{ message: quoted }],
+      exception: { values: [{ value: `Cannot read property 'title' of ${quoted}` }] },
+    } as never);
+    expect(JSON.stringify(out)).not.toContain('zebra');
+    expect(JSON.stringify(out)).toContain("'title'");
+  });
+});
