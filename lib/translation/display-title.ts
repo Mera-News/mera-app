@@ -19,7 +19,8 @@ export interface DisplayTitle {
 }
 
 /**
- * The one title rule outside the browser: the original when its language is one the reader knows,
+ * The one title rule outside the browser: the original when it is in the app language, else the
+ * server's title (already in the app language), else the original when the reader knows its language,
  * else the English title (translated English to the app language downstream), else nothing to show.
  * An original with no language code cannot be proven foreign, so it counts as known.
  */
@@ -28,8 +29,13 @@ export function pickDisplayTitle(o: {
     titleOriginal?: string | null;
     originalLanguage?: string | null;
     appLanguage: string;
+    /** The server's translation into the app language. */
+    serverTitle?: string | null;
 }): DisplayTitle | null {
     const original = o.titleOriginal || undefined;
+    if (o.serverTitle && !(original && o.originalLanguage && base(o.originalLanguage) === base(o.appLanguage))) {
+        return { text: o.serverTitle, originalText: original, originalLanguage: o.originalLanguage ?? undefined, textLanguage: o.appLanguage };
+    }
     if (original && (!o.originalLanguage || isKnownLanguage(o.originalLanguage, o.appLanguage))) {
         return { text: original, originalText: original, originalLanguage: o.originalLanguage ?? undefined };
     }

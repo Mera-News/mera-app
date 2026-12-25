@@ -2,6 +2,8 @@ import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
 import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
 import FlatCardSurface from '@/components/custom/cards/FlatCardSurface';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import { Appear } from '@/components/ui/appear';
+import { useShownHeadline } from '@/lib/headline-titles/use-shown-headline';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
 import { HStack } from '@/components/ui/hstack';
@@ -17,7 +19,7 @@ import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import { useAdaptiveLineClamp } from '@/lib/typography/useAdaptiveLineClamp';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable as RNPressable, View } from 'react-native';
+import { Pressable as RNPressable, View, type ViewInstance } from 'react-native';
 import { Ellipsis } from 'lucide-react-native';
 import type { AccessibilityActionEvent } from 'react-native';
 import { Link, type Href } from 'expo-router';
@@ -116,6 +118,8 @@ interface ArticleCompactCardBaseProps {
   titleEnglish?: string | null;
   titleOriginal?: string;
   sourceLanguage?: string;
+  /** The article's id: the server's title for it replaces the phone's translation. */
+  articleId?: string | null;
   pubDate?: string | null;
   languageCode?: string | null;
   countryCode?: string | null;
@@ -189,6 +193,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   titleEnglish,
   titleOriginal,
   sourceLanguage,
+  articleId,
   pubDate,
   languageCode,
   countryCode,
@@ -225,7 +230,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   const colors = useColors();
   const moreLabel = t('articleMenu.openA11y');
   const appLanguage = useAppLanguage();
-  const pick = pickDisplayTitle({ titleEnglish, titleOriginal, originalLanguage: sourceLanguage ?? languageCode, appLanguage });
+  const titleRef = React.useRef<ViewInstance>(null);
+  const headline = useShownHeadline(articleId, 'swap', titleRef);
+  const pick = pickDisplayTitle({ titleEnglish, titleOriginal, originalLanguage: sourceLanguage ?? languageCode, appLanguage, serverTitle: headline.title });
   const displayTitle = pick?.text ?? '';
   // The headline as displayed, and the row root's EXPLICIT label: without one
   // VoiceOver read the row's text run together, icon glyphs included
@@ -272,6 +279,30 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
     enabled: !blurImages,
   });
   const showImage = !!imageUrl && !rowImage.failed;
+
+  const titleText = (
+    <TranslatableDynamic
+      text={displayTitle}
+      originalText={pick?.originalText}
+      originalLanguage={pick?.originalLanguage}
+      textLanguage={pick?.textLanguage}
+      size="md"
+      // No ``: 20px on 16px type (1.25) is a Latin-sized
+      // line box, and this is the most-translated text in the app —
+      // Devanagari/Thai marks sit above it and get sliced. Dropping
+      // the class lets the `md` token's own 24px line box apply.
+      className="font-semibold text-ink"
+      numberOfLines={headlineLines}
+      failedGlyph="spokenByHost"
+      // The footer's targets own the FOOTER_GAP below and the title owns the
+      // lines above, so the glyph reaches only sideways, into the image gap.
+      glyphReach={{ above: 0, below: 0, end: showImage ? COMPACT_IMAGE_GAP : 0 }}
+      onDisplayChange={(d) => {
+        setShownTitle(d.displayedText);
+        setTitleFailed(d.translationFailed);
+      }}
+    />
+  );
 
   const surface = (
     <Card
@@ -329,27 +360,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
                   image's height when there is. */}
               {/* Half a headline line of space above and below the headline (owner). */}
               <Box className="justify-center" style={{ flexGrow: 1, paddingVertical: HEADLINE_LINE_BOX / 2 }}>
-                <TranslatableDynamic
-                  text={displayTitle}
-                  originalText={pick?.originalText}
-                  originalLanguage={pick?.originalLanguage}
-                  textLanguage={pick?.textLanguage}
-                  size="md"
-                  // No ``: 20px on 16px type (1.25) is a Latin-sized
-                  // line box, and this is the most-translated text in the app —
-                  // Devanagari/Thai marks sit above it and get sliced. Dropping
-                  // the class lets the `md` token's own 24px line box apply.
-                  className="font-semibold text-ink"
-                  numberOfLines={headlineLines}
-                  failedGlyph="spokenByHost"
-                  // The footer's targets own the FOOTER_GAP below and the title owns the
-                  // lines above, so the glyph reaches only sideways, into the image gap.
-                  glyphReach={{ above: 0, below: 0, end: showImage ? COMPACT_IMAGE_GAP : 0 }}
-                  onDisplayChange={(d) => {
-                    setShownTitle(d.displayedText);
-                    setTitleFailed(d.translationFailed);
-                  }}
-                />
+                <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight }}>
+                  {headline.swapped ? <Appear>{titleText}</Appear> : titleText}
+                </View>
               </Box>
 
               {/* Footer line: publisher left, ••• right. Inside the left column,

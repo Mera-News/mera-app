@@ -368,6 +368,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
     <>
     <ArticleCardBase
       testID={`card-${suggestion._id}`}
+      articleId={suggestion._id}
       // Without an action row the card still offers "About {source}": the
       // tappable name is hidden from VoiceOver and TalkBack.
       accessibilityActions={onVerdict ? menu.accessibilityActions : aboutSourceAction}

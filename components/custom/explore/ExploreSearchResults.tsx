@@ -67,6 +67,7 @@ const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
         ({ item }) => (
             <ArticleCompactCardBase
                 testID={`explore-search-result-${item._id}`}
+                articleId={item._id}
                 imageUrl={item.image_url}
                 titleEnglish={item.title_en}
                 pubDate={item.pubDate}

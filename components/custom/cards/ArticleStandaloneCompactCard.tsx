@@ -145,6 +145,7 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
   return (
     <>
       <ArticleCompactCardBase
+        articleId={article._id}
         imageUrl={article.image_url}
         titleEnglish={titleEnglish}
         titleOriginal={article.title ?? undefined}

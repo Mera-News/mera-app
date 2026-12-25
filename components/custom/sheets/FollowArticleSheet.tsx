@@ -121,6 +121,7 @@ export default function FollowArticleSheet({
             {before ? <Text style={[styles.sentence, { color: colors.ink }]}>{before}</Text> : null}
             <View pointerEvents="none" testID="sheet-follow-article-card">
                 <ArticleCompactCardBase
+                    articleId={subject.articleId}
                     imageUrl={row?.image}
                     titleEnglish={subject.title}
                     titleOriginal={row?.titleOriginal}

@@ -43,6 +43,8 @@ import { type ListRenderItem, Pressable, StyleSheet, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { latestMember } from './merge-timeline';
+import { useShownHeadline } from '@/lib/headline-titles/use-shown-headline';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { markStoriesOpened } from './use-stories-unopened';
 import { useTrackedStoriesScreen } from './useTrackedStoriesScreen';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
@@ -64,6 +66,23 @@ const KEEP_TAG = {
     '1m': { label: 'trackedStories.keepFor.oneMonth', a11y: 'trackedStories.keepFor.tagA11y.oneMonth' },
     always: { label: 'trackedStories.keepFor.always', a11y: 'trackedStories.keepFor.tagA11y.always' },
 } as const;
+
+/** The newest article's headline under a followed story: the story's own name is personal and never has a server title. */
+function LatestHeadline({ member, color }: { member: NonNullable<ReturnType<typeof latestMember>>; color: string }) {
+    const serverTitle = useShownHeadline(member.articleId, 'hold').title;
+    const appLanguage = useAppLanguage();
+    return (
+        // The snapshot's `title` is ENGLISH; the original is `titleOriginal` (absent on older snapshots).
+        <TranslatableDynamic
+            text={serverTitle ?? member.title}
+            textLanguage={serverTitle ? appLanguage : undefined}
+            originalText={member.titleOriginal}
+            originalLanguage={member.languageCode ?? null}
+            numberOfLines={2}
+            style={{ color, fontSize: 14, lineHeight: 19 }}
+        />
+    );
+}
 
 const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     scrollHandler,
@@ -178,15 +197,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                                 ) : null}
                             </HStack>
                             {latest ? (
-                                // The snapshot's `title` is ENGLISH; the original
-                                // is `titleOriginal` (absent on older snapshots).
-                                <TranslatableDynamic
-                                    text={latest.title}
-                                    originalText={latest.titleOriginal}
-                                    originalLanguage={latest.languageCode ?? null}
-                                    numberOfLines={2}
-                                    style={{ color: c.ink2, fontSize: 14, lineHeight: 19 }}
-                                />
+                                <LatestHeadline member={latest} color={c.ink2} />
                             ) : null}
                             <Text numberOfLines={1} style={{ color: c.ink3, fontSize: 12, lineHeight: 17 }}>
                                 {meta}

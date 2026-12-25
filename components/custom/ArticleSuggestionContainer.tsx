@@ -28,6 +28,8 @@ import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { HERO_TARGET_PX } from '@/lib/images/upgrade-image-url';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useShownHeadline } from '@/lib/headline-titles/use-shown-headline';
 import ReasonNote, { notePendingMode } from '@/components/custom/cards/ReasonNote';
 import { showsBelowGate, showsChipOnly } from '@/components/custom/cards/note-pending-mode';
 import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
@@ -127,6 +129,9 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
         ? (suggestion.title_original ?? undefined)
         : (article?.title ?? undefined);
     const sourceLanguage = (suggestion?.language_code ?? article?.original_language_code) ?? undefined;
+    // The server's title as it was when the page opened: nothing changes while reading.
+    const serverTitle = useShownHeadline(suggestion?._id ?? article?._id, 'hold').title;
+    const appLanguage = useAppLanguage();
     const metaPubDate = timestamp
         ?? suggestion?.firstPubDate
         ?? suggestion?.createdAt
@@ -213,7 +218,8 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
     const titleEl = (
         <TranslatableDynamic
             as="heading"
-            text={displayTitle}
+            text={serverTitle ?? displayTitle}
+            textLanguage={serverTitle ? appLanguage : undefined}
             originalText={titleOriginal}
             originalLanguage={sourceLanguage}
             size={isCard ? 'lg' : '2xl'}

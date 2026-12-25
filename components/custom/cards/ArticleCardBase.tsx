@@ -2,6 +2,8 @@ import { HERO_IMAGE_CLASS } from '@/lib/layout/card-metrics';
 import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
 import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import { Appear } from '@/components/ui/appear';
+import { useShownHeadline } from '@/lib/headline-titles/use-shown-headline';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
 import { Heading } from '@/components/ui/heading';
@@ -14,7 +16,7 @@ import { VStack } from '@/components/ui/vstack';
 import { pickDisplayTitle } from '@/lib/translation/display-title';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
-import { type AccessibilityActionEvent } from 'react-native';
+import { View, type AccessibilityActionEvent, type ViewInstance } from 'react-native';
 import { Link, type Href } from 'expo-router';
 import React from 'react';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
@@ -48,6 +50,8 @@ interface ArticleCardBaseProps {
   titleEnglish?: string | null;
   titleOriginal?: string;
   sourceLanguage?: string;
+  /** The article's id: the server's title for it replaces the phone's translation. */
+  articleId?: string | null;
   pubDate?: string | null;
   languageCode?: string | null;
   publicationName?: string | null;
@@ -140,6 +144,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   titleEnglish,
   titleOriginal,
   sourceLanguage,
+  articleId,
   pubDate,
   languageCode,
   publicationName,
@@ -180,7 +185,9 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
 
   // No English title: the original with its own language, never the placeholder (which is app-language copy).
   const appLanguage = useAppLanguage();
-  const pick = pickDisplayTitle({ titleEnglish, titleOriginal, originalLanguage: sourceLanguage ?? languageCode, appLanguage });
+  const titleRef = React.useRef<ViewInstance>(null);
+  const headline = useShownHeadline(articleId, 'swap', titleRef);
+  const pick = pickDisplayTitle({ titleEnglish, titleOriginal, originalLanguage: sourceLanguage ?? languageCode, appLanguage, serverTitle: headline.title });
   const hasTitle = !!(titleEnglish || titleOriginal);
   const displayTitle = pick?.text ?? t('feed.newsCluster');
   // The headline exactly as displayed (it may be the original or a
@@ -208,6 +215,26 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   // Unchanged meaning: a real image, not the placeholder. The h-48/h-28 band
   // split and metaRowRightReserve depend on it.
   const showImage = !!imageUrl && !heroImage.failed;
+
+  const titleText = pick ? (
+    <TranslatableDynamic
+      as="heading"
+      text={displayTitle}
+      originalText={pick.originalText}
+      originalLanguage={pick.originalLanguage}
+      textLanguage={pick.textLanguage}
+      size="lg"
+      className=""
+      showToggle={false}
+      failedGlyph="spokenByHost"
+      onDisplayChange={(d) => {
+        setShownTitle(d.displayedText);
+        setTitleFailed(d.translationFailed);
+      }}
+    />
+  ) : (
+    <Heading size="lg">{displayTitle}</Heading>
+  );
 
   const innerContent = (
     <>
@@ -285,25 +312,9 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
           </Box>
           {/* No title at all: the app's own fallback copy, already in the
               reader's language, never runtime-translated. */}
-          {pick ? (
-            <TranslatableDynamic
-              as="heading"
-              text={displayTitle}
-              originalText={pick.originalText}
-              originalLanguage={pick.originalLanguage}
-              textLanguage={pick.textLanguage}
-              size="lg"
-              className=""
-              showToggle={false}
-              failedGlyph="spokenByHost"
-              onDisplayChange={(d) => {
-                setShownTitle(d.displayedText);
-                setTitleFailed(d.translationFailed);
-              }}
-            />
-          ) : (
-            <Heading size="lg">{displayTitle}</Heading>
-          )}
+          <View ref={titleRef} collapsable={false} testID="headline-box" style={{ minHeight: headline.minHeight }}>
+            {headline.swapped ? <Appear>{titleText}</Appear> : titleText}
+          </View>
           {children}
         </VStack>
       </Box>
