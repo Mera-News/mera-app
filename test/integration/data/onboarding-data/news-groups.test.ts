@@ -100,7 +100,7 @@ describe('onboarding news groups', () => {
     it('follow: a row the story already holds (member id) shows although it never stored the story topic id', () => {
         // Coverage already on the phone when a story is followed never gains the new topic id.
         const held = row({ matchedTopics: [] });
-        const story = { id: 'm', label: 'M', topicId: 't9', memberIds: [held.articleId], createdAt: NOW - 5_000 };
+        const story = { id: 'm', label: 'M', topicId: 't9', memberIds: [held.articleId], createdAt: NOW - 5_000, checkedAt: NOW - 1_000 };
         const g = buildOnboardingNewsGroups(base({ stories: [story], suggestions: [held], syncedFrom: NOW - 4_000 }))[0];
         expect(g.status).toBe('ready');
         expect(g.cards).toHaveLength(1);
