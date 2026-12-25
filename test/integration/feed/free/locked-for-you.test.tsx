@@ -1,6 +1,7 @@
 // The For You tab on Free: the locked screen, its loading state, the Try / Enable buttons and the fact
 // routes. Real stores, real trial client over the mock backend; faked: the pager (TabPages, heavy),
 // its two pages, and the router.
+import { resetPageOrders, usePageOrderStore } from '@/lib/navigation/page-order';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { router, useFocusEffect } from 'expo-router';
 import React from 'react';
@@ -365,6 +366,15 @@ describe('the free version button on the locked screen', () => {
     expect(consumePendingPage('world')?.page).toBe('world');
     expect(router.navigate).toHaveBeenCalledTimes(1);
     expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain('world');
+  });
+
+  it('opens the newest Explore tab: the first of the stored order', async () => {
+    usePageOrderStore.setState({ stored: ['country:NL', 'world'] });
+    setAccess('none', { eligible: true });
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId('feed-locked-use-free'));
+    expect(consumePendingPage('world')?.page).toBe('country:NL');
+    resetPageOrders();
   });
 
   it('waits while the trial starts, so the start cannot pull the reader back from Explore', async () => {

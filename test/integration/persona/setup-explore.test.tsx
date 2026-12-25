@@ -112,6 +112,33 @@ it('× removes, World has none, and the chip itself opens', async () => {
   expect(open).toHaveBeenCalledWith('pub:d00000000000000000000001');
 });
 
+it('a list once loaded is kept: switching back and a later Place ask nothing', async () => {
+  const onSettled = jest.fn();
+  const view = await render(ui('world', onSettled));
+  await waitFor(() => expect(onSettled).toHaveBeenCalledWith('world', 'ready'));
+  await view.rerender(ui('country:NL', onSettled));
+  await waitFor(() => expect(onSettled).toHaveBeenCalledWith('country:NL', 'ready'));
+  await view.rerender(<SetupExplore tabs={{ ...tabsOn('world'), countries: ['NLD', 'DEU'] }} page={false} bottomClearance={0} onSettled={onSettled} />);
+  await act(() => new Promise<void>((resolve) => setTimeout(resolve, 100)));
+  expect(lists()).toHaveLength(2);
+});
+
+it('a list that failed offline loads once the phone is back', async () => {
+  useNetworkStore.setState({ isConnected: false });
+  server.use(mockGql(/WorldHeadlines/, () => { throw new Error('down'); }));
+  const onSettled = jest.fn();
+  await render(ui('world', onSettled));
+  await waitFor(() => expect(onSettled).toHaveBeenCalledWith('world', 'offline'));
+  server.resetHandlers();
+  await act(async () => useNetworkStore.setState({ isConnected: true }));
+  expect((await screen.findAllByTestId(/^card-/)).length).toBeGreaterThan(0);
+});
+
+it('a chip and its x take one tap with the keyboard up', async () => {
+  await render(ui('world'));
+  expect(screen.getByTestId('page-strip-scroll').props.keyboardShouldPersistTaps).toBe('handled');
+});
+
 it('turning into the page asks nothing again, drops × and shows the title', async () => {
   const onSettled = jest.fn();
   const view = await render(ui('country:NL', onSettled));

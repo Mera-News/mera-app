@@ -85,7 +85,6 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const local = query ? all.filter((o) => o.name.toLowerCase().includes(lower)) : [];
     const known = new Set(local.flatMap((o) => [o.id, normalizePrefName(o.name)]));
     const rows = [...local, ...(current?.hits ?? []).filter((o) => !known.has(o.id) && !known.has(normalizePrefName(o.name)))]
-        .filter((o) => !hasTab(o))
         .slice(0, ROWS);
     const server = query.length >= MIN_SERVER_QUERY;
     const searching = server && !current;
@@ -104,6 +103,10 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const pick = (o: Outlet) => {
         close();
         setTyped('');
+        if (hasTab(o)) {
+            tabs.open(`pub:${o.id}`);
+            return;
+        }
         void tabs.addPublication({ publisherId: o.id, rawName: o.name, countryCode: o.countryCode });
     };
 

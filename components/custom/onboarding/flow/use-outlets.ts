@@ -18,6 +18,8 @@ import logger from '@/lib/logger';
 import SourceService from '@/lib/source-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 
+import { useOnReconnect } from './use-on-reconnect';
+
 export const OUTLET_CAP = 12;
 const NEWS_CAP = 8;
 const GOVERNMENT_CAP = 4;
@@ -98,6 +100,12 @@ export function useOutlets(country: string): { outlets: Outlet[]; all: Outlet[];
   // Read once with the list, so a star tapped here never reorders the rows under the finger.
   const [prefs, setPrefs] = useState<readonly PrefRowLike[]>([]);
   const [filled, setFilled] = useState(!country);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useOnReconnect(failed, () => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  });
 
   useEffect(() => {
     if (!country) return undefined;
@@ -112,14 +120,17 @@ export function useOutlets(country: string): { outlets: Outlet[]; all: Outlet[];
         setPrefs(rows);
         setFill(res.newsPublishers);
       })
-      .catch((error) => logger.warn('[onboarding] outlets not loaded', { error: String(error) }))
+      .catch((error) => {
+        logger.warn('[onboarding] outlets not loaded', { error: String(error) });
+        if (live) setFailed(true);
+      })
       .finally(() => {
         if (live) setFilled(true);
       });
     return () => {
       live = false;
     };
-  }, [country]);
+  }, [country, attempt]);
 
   const outlets = useMemo(() => pickOutlets(fill, languageBase, prefs), [fill, languageBase, prefs]);
   const all = useMemo(() => fill.map(outletOf), [fill]);

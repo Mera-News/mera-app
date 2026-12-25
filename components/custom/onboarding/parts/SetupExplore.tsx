@@ -1,7 +1,7 @@
 // Explore inside setup: the chips with ×, and the open tab's list, the same lists as Explore with every
 // card a preview, so nothing leaves the route. `page` makes it the real Explore page without mounting
 // the list again. The chips come first, with nothing above them (owner: no gap under the input).
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import { toastManager } from '@/lib/toast-manager';
 
 import { useOnboardingDirection } from '../flow/direction';
 import type { SetupTabs } from '../flow/setup-tabs';
+import { useOnReconnect } from '../flow/use-on-reconnect';
 
 /** Onboarding's one margin; `page` takes the tab pages' own. */
 const SIDE_INSET = 20;
@@ -58,16 +59,10 @@ export default function SetupExplore({ tabs, page, bottomClearance, onSettled }:
     const readLater = useMemo(() => () => toastManager.showInfo(t('onboarding.v2.news.readLater')), [t]);
 
     const active = tabs.pages.find((p) => p.id === tabs.activeId);
+    // A list once opened stays mounted, so going back to its tab asks nothing again.
+    const [opened, setOpened] = useState<readonly PageId[]>([]);
+    if (tabs.loaded && !opened.includes(tabs.activeId)) setOpened([...opened, tabs.activeId]);
     const margin = page ? PAGE_SIDE_INSET : SIDE_INSET;
-    const settled = (status: ScopeListStatus) => onSettled(tabs.activeId, status);
-    const list = {
-        active: true,
-        headerHeight: 0,
-        sideInset: margin,
-        bottomClearance,
-        onPreviewPress: readLater,
-        onSettled: settled,
-    };
     // Explore's title: a sort menu (drawn only here) where the tab has a Latest.
     const headlines = t('sources.topHeadlines');
     const title = !page ? undefined : active?.kind === 'publication' || (active?.kind === 'country' && active.world.scope.countryCodeAlpha3) ? (
@@ -99,28 +94,73 @@ export default function SetupExplore({ tabs, page, bottomClearance, onSettled }:
                     onRemovePill={(id) => void tabs.remove(id)}
                 />
             </View>
-            {/* Same component, props and key as WorldPages; keyed by tab too, as its pager is. */}
-            {active?.kind === 'publication' ? (
-                <PublicationArticleList
-                    {...list}
-                    key={`${active.pub.publisherId}:${language}`}
-                    publisherId={active.pub.publisherId}
-                    sourceNames={active.pub.sourceNames}
-                    order="TOP_HEADLINES"
-                />
-            ) : active ? (
-                <ScopeArticleList
-                    {...list}
-                    key={`${active.id}:${language}:${tabs.countries.join(',')}`}
-                    scope={active.world.scope}
-                    windowHours={24}
-                    language={language}
-                    countries={tabs.countries}
-                    enabled={tabs.loaded}
-                />
-            ) : null}
+            {tabs.pages.map((p) =>
+                p.id === tabs.activeId || opened.includes(p.id) ? (
+                    <View key={p.id} style={p.id === tabs.activeId ? styles.root : styles.hidden}>
+                        <KeptList
+                            page={p}
+                            tabs={tabs}
+                            language={language}
+                            list={{ active: p.id === tabs.activeId, headerHeight: 0, sideInset: margin, bottomClearance, onPreviewPress: readLater }}
+                            onSettled={onSettled}
+                        />
+                    </View>
+                ) : null,
+            )}
         </View>
     );
 }
 
-const styles = StyleSheet.create({ root: { flex: 1 } });
+interface KeptListProps {
+    readonly page: SetupTabs['pages'][number];
+    readonly tabs: SetupTabs;
+    readonly language: string;
+    readonly list: {
+        readonly active: boolean;
+        readonly headerHeight: number;
+        readonly sideInset: number;
+        readonly bottomClearance: number;
+        readonly onPreviewPress: () => void;
+    };
+    readonly onSettled: SetupExploreProps['onSettled'];
+}
+
+/** One tab's list: the same component and props as WorldPages. */
+function KeptList({ page, tabs, language, list, onSettled }: KeptListProps) {
+    // The Places as they were when it first loaded: the home saved a moment later must not load it again.
+    const [countries, setCountries] = useState<readonly string[] | null>(null);
+    if (tabs.loaded && !countries) setCountries(tabs.countries);
+    const [failed, setFailed] = useState(false);
+    const [attempt, setAttempt] = useState(0);
+    useOnReconnect(failed, () => {
+        setFailed(false);
+        setAttempt((n) => n + 1);
+    });
+    const settled = (status: ScopeListStatus) => {
+        setFailed(status === 'offline' || status === 'error');
+        onSettled(page.id, status);
+    };
+    return page.kind === 'publication' ? (
+        <PublicationArticleList
+            {...list}
+            key={`${language}:${attempt}`}
+            publisherId={page.pub.publisherId}
+            sourceNames={page.pub.sourceNames}
+            order="TOP_HEADLINES"
+            onSettled={settled}
+        />
+    ) : (
+        <ScopeArticleList
+            {...list}
+            key={`${language}:${attempt}`}
+            scope={page.world.scope}
+            windowHours={24}
+            language={language}
+            countries={countries ?? tabs.countries}
+            enabled={!!countries}
+            onSettled={settled}
+        />
+    );
+}
+
+const styles = StyleSheet.create({ root: { flex: 1 }, hidden: { display: 'none' } });

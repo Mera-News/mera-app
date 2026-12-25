@@ -481,6 +481,8 @@ const PageStrip: React.FC<PageStripProps> = ({
             ref={scrollRef}
             horizontal
             showsHorizontalScrollIndicator={false}
+            // One tap on a chip or its × with a keyboard up (setup).
+            keyboardShouldPersistTaps="handled"
             onScroll={onScroll}
             scrollEventThrottle={16}
             onLayout={(e) => {

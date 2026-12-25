@@ -10,7 +10,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { followPublication } from '@/components/custom/publication-preferences/follow-publication';
 import { dotNumber, nextStep, ONBOARDING_STEPS, previousStep, stepOfRow } from '@/components/custom/onboarding/flow/onboarding-step';
-import OnboardingFlow from '@/components/custom/onboarding/OnboardingFlow';
+import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
 import { AccountService } from '@/lib/account-service';
 import { __resetExploreWindowSupport, __resetWorldTopicsSupport } from '@/lib/article-service';
 import { getFacts } from '@/lib/database/services/fact-service';
@@ -82,7 +82,10 @@ const onPage = (step: Step) => screen.findByTestId(MARK[step], hidden);
 const dots = () => screen.queryByTestId('onboarding-step-dots')?.props.accessibilityLabel ?? null;
 const chips = () => screen.getAllByTestId(/^page-pill-(world|country:\w+|pub:p-alpha)$/, hidden).map((n) => (n.props.testID as string).slice('page-pill-'.length));
 const openChip = () => chips().find((id) => screen.getByTestId(`page-pill-${id}`, hidden).props.accessibilityState.selected);
+/** Past the lock that ignores a second tap right after a page change. */
+const settle = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, TAP_LOCK_MS + 20)));
 const press = async (id: string) => {
+    await settle();
     const el = await screen.findByTestId(id);
     await act(async () => void fireEvent.press(el));
 };
@@ -99,7 +102,19 @@ const story = (label: string) => followOnboardingStory({ label, searchText: labe
 type BackListener = Parameters<typeof BackHandler.addEventListener>[1];
 let backHandlers: BackListener[] = [];
 /** The phone's own Back: the only one on the two "lives here" pages. */
-const back = () => act(async () => void backHandlers[backHandlers.length - 1]?.({} as never));
+const back = async () => {
+    await settle();
+    await act(async () => void backHandlers[backHandlers.length - 1]?.({} as never));
+};
+/** A second tap right behind the first. */
+const tapAgain = async (id: string) => act(async () => void fireEvent.press(screen.getByTestId(id)));
+/** Whether the setup is the screen on top; `blur` covers it with another. */
+let focused = true;
+const redraws = new Set<() => void>();
+const blur = () => {
+    focused = false;
+    redraws.forEach((again) => again());
+};
 
 /** Every list request: operation and variables. */
 let asked: string[] = [];
@@ -118,7 +133,17 @@ const source = { __typename: 'PublicationSource', _id: 's-alpha', publication_na
 jest.setTimeout(60000);
 beforeAll(initI18nEn);
 beforeEach(() => {
-    jest.mocked(expoRouter.useFocusEffect).mockImplementation((cb) => React.useEffect(cb, [cb]));
+    focused = true;
+    jest.mocked(expoRouter.useFocusEffect).mockImplementation((cb) => {
+        const [, redraw] = React.useState(0);
+        React.useEffect(() => {
+            const again = () => redraw((n) => n + 1);
+            redraws.add(again);
+            return () => void redraws.delete(again);
+        }, []);
+        const on = focused;
+        React.useEffect(() => (on ? cb() : undefined), [cb, on]);
+    });
     __resetExploreWindowSupport();
     __resetWorldTopicsSupport();
     resetPublisherSourceNames();
@@ -197,7 +222,7 @@ describe('the whole way', () => {
         expect(screen.queryByTestId('onboarding-continue')).toBeNull();
         await type('onboarding-country-field', 'neth');
         await press('onboarding-country-NL');
-        await screen.findByText('I live in the Netherlands');
+        await screen.findByLabelText('I live in the Netherlands');
         await screen.findByTestId('onboarding-continue');
         expect(chips()).toEqual(['country:NL', 'world']);
         expect(openChip()).toBe('country:NL');
@@ -216,7 +241,7 @@ describe('the whole way', () => {
         await onPage('explorePage');
         expect(dots()).toBeNull();
         expect(screen.getByText("You'll find your Explore here")).toBeTruthy();
-        expect(screen.getByTestId('explore-list', hidden)).toBe(list);
+        expect(screen.getAllByTestId('explore-list', hidden)).toContain(list);
         expect(asked).toHaveLength(requests);
         // Behind the panel nothing is read out, on either phone.
         expect(screen.getByTestId('onboarding-page', hidden).props).toMatchObject({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' });
@@ -346,6 +371,64 @@ describe('the first page', () => {
     });
 });
 
+describe('a quick double tap', () => {
+    it('on Continue, Skip or Back moves one page only', async () => {
+        await open();
+        await onPage('live');
+        await skip();
+        await tapAgain('onboarding-skip');
+        await onPage('alsoRead');
+        await press('onboarding-continue');
+        await tapAgain('onboarding-continue');
+        await onPage('trust');
+        await back();
+        await act(async () => void backHandlers[backHandlers.length - 1]?.({} as never));
+        await onPage('alsoRead');
+    });
+
+    it('on the story news moves back to the question, not past it', async () => {
+        await setSetting('onboarding_step', 'follow');
+        await open();
+        await onPage('follow');
+        await type('onboarding-follow-field', 'Chess club');
+        await press('onboarding-follow-pick-own');
+        await screen.findByTestId('onboarding-news-follow');
+        await next();
+        await tapAgain('onboarding-continue');
+        await screen.findByTestId('onboarding-follow-field-input');
+        expect(await getSetting('onboarding_step')).toBe('follow');
+    });
+});
+
+describe('each tab', () => {
+    it('loads once: the home country does not start twice, and going back to a tab asks nothing', async () => {
+        await open();
+        await onPage('live');
+        await screen.findAllByTestId(/^card-/);
+        await type('onboarding-country-field', 'neth');
+        await press('onboarding-country-NL');
+        await screen.findByTestId('onboarding-continue');
+        await settleWrites();
+        await act(() => new Promise<void>((resolve) => setTimeout(resolve, 300)));
+        const requests = asked.length;
+        expect(asked.filter((a) => a.includes('NLD') && a.includes('"first":10'))).toHaveLength(1);
+        await press('page-pill-world');
+        await press('page-pill-country:NL');
+        await act(() => new Promise<void>((resolve) => setTimeout(resolve, 300)));
+        expect(asked).toHaveLength(requests);
+    });
+});
+
+describe('the Android Back on a screen over the setup', () => {
+    it('is not the setup\'s', async () => {
+        await open();
+        await onPage('live');
+        expect(backHandlers).toHaveLength(1);
+        await act(async () => blur());
+        expect(backHandlers).toHaveLength(0);
+    });
+});
+
 describe('Back', () => {
     it.each([
         ['with a story', ['notifications', 'storiesPage', 'follow', 'explorePage', 'trust', 'alsoRead', 'live']],
@@ -361,7 +444,7 @@ describe('Back', () => {
             await onPage(step);
             await waitFor(async () => expect(await getSetting('onboarding_step')).toBe(step));
         }
-        expect(await screen.findByText('I live in the Netherlands')).toBeTruthy();
+        expect(await screen.findByLabelText('I live in the Netherlands')).toBeTruthy();
         // The home tab was not opened by a tap here: Continue comes with the open tab's news.
         await screen.findByTestId('onboarding-continue');
     });
@@ -420,7 +503,7 @@ describe('a relaunch', () => {
         if (row) await setSetting('onboarding_step', row);
         await open();
         await onPage('live');
-        await screen.findByText('I live in the Netherlands');
+        await screen.findByLabelText('I live in the Netherlands');
     });
 
     it('at the Stories page with no story left opens the story page', async () => {

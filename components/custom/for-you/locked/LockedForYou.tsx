@@ -7,7 +7,7 @@
 //   mounts as the access flips and takes the one-shot Profile request.
 // - No trial on offer: "Enable Mera AI" opens the RevenueCat paywall. Why there is none is never said.
 // - Offer not known yet: the button's place is held empty, so an offer never appears and goes away.
-// - "No, I'll use the free version", always there under the main button, opens Explore.
+// - "No, I'll use the free version", always there under the main button, opens Explore on their newest tab.
 // - Offline and failed say so, above the buttons so these stay put, and keep Try; there is no retry daemon.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
@@ -22,11 +22,13 @@ import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-
 
 import MeraLogo from '@/components/custom/MeraLogo';
 import { consumePendingPage, navigateToPage, setPendingPage } from '@/components/custom/nav/navigate-to-page';
+import type { PageId } from '@/components/custom/nav/page-registry';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
+import { usePageOrderStore } from '@/lib/navigation/page-order';
 import { TAB_BAR_HEIGHT, useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
@@ -164,7 +166,7 @@ export default function LockedForYou() {
             <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
           )}
           {/* Off while the trial starts: its success would pull the reader back from Explore to Profile. */}
-          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary busy={busy} onPress={() => navigateToPage('world')} />
+          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary busy={busy} onPress={() => navigateToPage((usePageOrderStore.getState().stored?.[0] as PageId | undefined) ?? 'world')} />
         </View>
         {/* The link's place is kept, so the buttons do not move when the phone check answers. */}
         <View style={{ minHeight: 44, marginTop: 8 }}>

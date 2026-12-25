@@ -1,6 +1,6 @@
 // The three setup questions at their seam: the real steps over a fake SetupTabs; publishers faked at GraphQL.
 import React, { useEffect, useState } from 'react';
-import { Dimensions, Keyboard } from 'react-native';
+import { Dimensions, Keyboard, TextInput } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { HttpResponse, http, delay } from 'msw';
 
@@ -10,6 +10,7 @@ import type { SetupTabs } from '@/components/custom/onboarding/flow/setup-tabs';
 import PlaceStep from '@/components/custom/onboarding/steps/PlaceStep';
 import TrustStep from '@/components/custom/onboarding/steps/TrustStep';
 import logger from '@/lib/logger';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, mockGql, server } from '@/test/helpers';
 
@@ -25,6 +26,7 @@ let action: ContinueAction | null = null;
 const continueRegistry = { set: (next: ContinueAction | null) => { action = next; } };
 const addCountry = jest.fn(async (_c: string, _o: { home: boolean }) => true);
 const addPublication = jest.fn(async (_p: unknown) => true);
+const openTab = jest.fn();
 const COUNTS = { country: null, follows: 0, facts: 0, sources: 0 };
 let dropTab: (id: string) => void = () => {};
 
@@ -40,7 +42,7 @@ function Host({ initial = [], children }: { initial?: string[]; children: (tabs:
         activeId: ids[0] ?? 'world',
         countries: [],
         loaded: true,
-        open: () => {},
+        open: openTab,
         addCountry: async (c: string, o: { home: boolean }) => {
             const ok = await addCountry(c, o);
             if (ok) put(`country:${c}`);
@@ -95,7 +97,7 @@ describe('I live in', () => {
         expect(action).toBeNull();
         await fireEvent.press(screen.getByTestId('onboarding-country-DE'));
         expect(addCountry).toHaveBeenCalledWith('DE', { home: true });
-        expect(screen.getByText('I live in Germany')).toBeTruthy();
+        expect(screen.getByLabelText('I live in Germany')).toBeTruthy();
         expect(screen.queryByTestId('onboarding-country-list')).toBeNull();
         expect(action).toBeNull();
         await view.unmount();
@@ -121,14 +123,14 @@ describe('I live in', () => {
         await place('live', { initial: ['country:DE', 'country:NL'], counts: { ...COUNTS, country: 'NL' } });
         await fireEvent.press(screen.getByTestId('onboarding-country-statement'));
         await open('onboarding-country', 'neth');
-        expect(screen.queryByTestId('onboarding-country-NL')).toBeNull();
+        expect(screen.getByTestId('onboarding-country-NL')).toBeTruthy();
         await fireEvent(screen.getByTestId('onboarding-country-field-input'), 'blur');
-        expect(screen.getByText('I live in the Netherlands')).toBeTruthy();
+        expect(screen.getByLabelText('I live in the Netherlands')).toBeTruthy();
         await fireEvent.press(screen.getByTestId('onboarding-country-statement'));
         await open('onboarding-country', 'germ');
         await fireEvent.press(screen.getByTestId('onboarding-country-DE'));
         expect(addCountry).toHaveBeenCalledWith('DE', { home: true });
-        expect(screen.getByText('I live in Germany')).toBeTruthy();
+        expect(screen.getByLabelText('I live in Germany')).toBeTruthy();
     });
 
     it('the home removed by its × empties the blank', async () => {
@@ -140,8 +142,72 @@ describe('I live in', () => {
     });
 });
 
+describe('typing what already has a tab', () => {
+    it('a country is shown, and picking it opens the tab without writing', async () => {
+        await place('alsoRead', { initial: ['country:DE'] });
+        await open('onboarding-also', 'germany');
+        await fireEvent.press(screen.getByTestId('onboarding-also-0'));
+        expect(openTab).toHaveBeenCalledWith('country:DE');
+        expect(addCountry).not.toHaveBeenCalled();
+        expect(screen.queryByTestId('onboarding-also-list')).toBeNull();
+        expect(screen.getByTestId('onboarding-also-field-input').props.value).toBe('');
+    });
+
+    it('a publication is shown, and picking it opens the tab without writing', async () => {
+        catalogue();
+        await trust(['pub:p-alpha', 'country:NL']);
+        await open('onboarding-trust', 'alpha');
+        await fireEvent.press(await screen.findByTestId('onboarding-trust-0', undefined, { timeout: 4000 }));
+        expect(openTab).toHaveBeenCalledWith('pub:p-alpha');
+        expect(addPublication).not.toHaveBeenCalled();
+    });
+});
+
+describe('editing the home', () => {
+    it('when it is the phone’s own country, Back cancels the edit', async () => {
+        await place('live', { initial: ['country:NL'], counts: { ...COUNTS, country: 'NL' } });
+        await fireEvent.press(screen.getByTestId('onboarding-country-statement'));
+        await open('onboarding-country');
+        let closed = false;
+        await act(async () => { closed = registry.closeTop(); });
+        expect(closed).toBe(true);
+        expect(screen.getByTestId('onboarding-country-statement')).toBeTruthy();
+    });
+});
+
+describe('the first page at rest', () => {
+    it('does not open the keyboard by itself', async () => {
+        const focus = jest.spyOn(TextInput.prototype, 'focus');
+        await place('live');
+        await wait(400);
+        expect(focus).not.toHaveBeenCalled();
+        expect(screen.getByTestId('onboarding-country-field-input').props.autoFocus).toBeFalsy();
+    });
+
+    it('the answer stays on its underlined blank', async () => {
+        await place('live', { initial: ['country:NL'], counts: { ...COUNTS, country: 'NL' } });
+        expect(screen.getByLabelText('I live in the Netherlands')).toBeTruthy();
+        expect(screen.getByText('I live in')).toBeTruthy();
+        expect(screen.getByText('the Netherlands')).toBeTruthy();
+        expect(flat('onboarding-country-answer').borderBottomWidth).toBe(2);
+    });
+});
+
+describe('offline, then online', () => {
+    it('the names still come', async () => {
+        useNetworkStore.setState({ isConnected: false });
+        server.use(http.post('*/graphql', () => HttpResponse.error()));
+        await trust();
+        await wait(300);
+        server.resetHandlers();
+        catalogue();
+        await act(async () => useNetworkStore.setState({ isConnected: true }));
+        await waitFor(() => expect(screen.queryByTestId('onboarding-trust-hint', hidden)).toBeTruthy(), { timeout: 4000 });
+    }, 15000);
+});
+
 describe('I also read news from', () => {
-    it('two picks: nothing before typing, empty after each, neither offered again, Continue when closed', async () => {
+    it('two picks: nothing before typing, empty after each, both offered again when typed, Continue when closed', async () => {
         await place('alsoRead', { initial: ['country:NL'] });
         await open('onboarding-also');
         expect(screen.queryByTestId('onboarding-also-list')).toBeNull();
@@ -156,7 +222,7 @@ describe('I also read news from', () => {
         }
         for (const text of ['germany', 'france', 'netherlands']) {
             await open('onboarding-also', text);
-            expect(screen.queryByTestId('onboarding-also-0')).toBeNull();
+            expect(screen.getByTestId('onboarding-also-0')).toBeTruthy();
         }
     });
 

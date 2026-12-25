@@ -10,9 +10,9 @@
 //
 // Finish is local first: pending hours, the done row, the step row cleared, then every
 // server call in the background, and only then the route's onComplete (Feed, feed-sync, RTL restart).
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Keyboard, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -73,6 +73,8 @@ const CONTINUE_CLEARANCE = 86;
 const SIDE = 20;
 /** The chips' own frame adds 5 above them: 16 from the input's line to the chips (owner: no gap). */
 const CHIPS_TOP = 11;
+/** A quick double tap must not act on the page its first tap brought in. */
+export const TAP_LOCK_MS = 350;
 
 /** What the "lives here" panel covers: the phone's screen reader reads the panel only. */
 const BEHIND_PANEL = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
@@ -131,6 +133,15 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         if (stepReady) releaseSplash('onboarding');
     }, [stepReady]);
 
+    const lockedUntil = useRef(0);
+    /** True once per lock: every button that changes the page asks it first. */
+    const tapped = useCallback((): boolean => {
+        const now = Date.now();
+        if (now < lockedUntil.current) return false;
+        lockedUntil.current = now + TAP_LOCK_MS;
+        return true;
+    }, []);
+
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();
         setStep(next);
@@ -139,6 +150,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
 
     /** Back closes an open overlay first, then goes one step back, the keyboard going with either; from the first page it leaves onboarding for the language screen. */
     const back = useCallback((): boolean => {
+        if (!tapped()) return true;
         Keyboard.dismiss();
         if (registry.closeTop()) return true;
         const prev = step ? previousStep(step, follows) : null;
@@ -149,12 +161,15 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             router.push('/logged-in/preferences/language');
         }
         return true;
-    }, [registry, step, follows, goTo]);
+    }, [registry, step, follows, goTo, tapped]);
 
-    useEffect(() => {
-        const sub = BackHandler.addEventListener('hardwareBackPress', back);
-        return () => sub.remove();
-    }, [back]);
+    // Only while the setup is on top: the language screen over it has its own Back.
+    useFocusEffect(
+        useCallback(() => {
+            const sub = BackHandler.addEventListener('hardwareBackPress', back);
+            return () => sub.remove();
+        }, [back]),
+    );
 
     const edgeSwipe = useMemo(
         () =>
@@ -199,6 +214,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     step={step}
                                     stepProps={{ userId, counts, news, hotTopics, onDone: next }}
                                     onBack={back}
+                                    tapped={tapped}
                                     onFinish={(hours) => void finish(hours)}
                                 />
                             </View>
@@ -208,7 +224,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                     <LoadingMark />
                 )}
                 {stepReady && action ? (
-                    <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={action.onPress} />
+                    <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={() => tapped() && action.onPress()} />
                 ) : null}
             </View>
         </ContinueContext.Provider>
@@ -219,11 +235,12 @@ interface PageProps {
     step: OnboardingStepId;
     stepProps: StepProps;
     onBack: () => void;
+    tapped: () => boolean;
     onFinish: (hours: number[]) => void;
 }
 
 /** The page on screen. Its own component, so the tabs start once Explore's stored order is known. */
-function Page({ step, stepProps, onBack, onFinish }: PageProps) {
+function Page({ step, stepProps, onBack, tapped, onFinish }: PageProps) {
     const { t } = useTranslation();
     const insets = useSafeAreaInsets();
     const keyboard = useKeyboardHeight();
@@ -257,7 +274,7 @@ function Page({ step, stepProps, onBack, onFinish }: PageProps) {
                         page={dotNumber(step) ?? 1}
                         onBack={onBack}
                         // Skip on Notifications finishes with no reminder times.
-                        onSkip={step === 'notifications' ? () => onFinish([]) : onDone}
+                        onSkip={() => tapped() && (step === 'notifications' ? onFinish([]) : onDone())}
                         backIcon={step === 'live' ? 'language' : 'back'}
                     />
                 </Appear>
@@ -310,7 +327,7 @@ function Page({ step, stepProps, onBack, onFinish }: PageProps) {
                     key={step}
                     tab={explorePage ? 'world' : 'stories'}
                     line={t(explorePage ? 'onboarding.v2.explorePage.line' : 'onboarding.v2.storiesPage.line')}
-                    onContinue={onDone}
+                    onContinue={() => tapped() && onDone()}
                 />
             ) : null}
         </>
