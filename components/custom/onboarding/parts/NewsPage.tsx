@@ -117,6 +117,8 @@ export default function NewsPage({ kind, group, title, onShownChange, embedded, 
             <Text
               accessibilityRole="header"
               maxFontSizeMultiplier={SHEET_MAX_SCALE}
+              // A long typed story must leave the news on screen; a screen reader still reads all of it.
+              numberOfLines={3}
               style={[styles.title, { color: colors.ink }, dir.text]}
             >
               {title}

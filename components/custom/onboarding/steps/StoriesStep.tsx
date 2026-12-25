@@ -32,6 +32,8 @@ import PickList from '../parts/PickList';
 
 /** Room for the floating Continue under the question. */
 const CONTINUE_CLEARANCE = 86;
+/** Continue appears under the finger that picked: a double tap must not press it. */
+const DOUBLE_TAP_MS = 350;
 
 /** The last pick of this visit, the one Back can still undo. `words` is what the blank held before it. */
 type Pick = { id: string; created: boolean; words: string; label: string };
@@ -59,6 +61,10 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
   const [last, setLast] = useState<Pick | null>(null);
   const [onNews, setOnNews] = useState(false);
   const saving = useRef(false);
+  const tappedAt = useRef(0);
+  const unlessDoubleTap = (go: () => void) => () => {
+    if (!saving.current && Date.now() - tappedAt.current >= DOUBLE_TAP_MS) go();
+  };
   const showingNews = onNews && !!last;
 
   const pick = async (choice: FollowChoice) => {
@@ -73,6 +79,7 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
       setLast({ id, created: result === 'followed', words, label: choice.label });
       setWords('');
       setOnNews(true);
+      tappedAt.current = Date.now();
     } catch (error) {
       logger.warn('[onboarding] follow not saved', { error: String(error) });
       toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');
@@ -118,8 +125,8 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
   const hasCards = !!stories?.length;
   useContinue(
     showingNews
-      ? { enabled: true, onPress: () => setOnNews(false) }
-      : hasCards && !rows.matching ? { enabled: true, onPress: onDone } : null,
+      ? { enabled: true, onPress: unlessDoubleTap(() => setOnNews(false)) }
+      : hasCards && !rows.matching ? { enabled: true, onPress: unlessDoubleTap(onDone) } : null,
   );
 
   if (!stories) return null;
@@ -168,6 +175,7 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
             fieldLabel={t('onboarding.v2.follow.field')}
             returnKeyType="done"
             onSubmitEditing={rows.submit}
+            ready={rows.ready}
             testID="onboarding-follow-field"
           />
           {!words.trim() ? <PickList rows={rows.hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" /> : null}

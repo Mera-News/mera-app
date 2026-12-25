@@ -1,7 +1,7 @@
 // "Publications I trust ___": names of the home country's publications pass through the empty blank, and
 // typing finds any publication Mera News reads. A pick becomes a tab. Nothing typed is stored or logged.
-import React, { useEffect, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Keyboard, Pressable, StyleSheet, Text, TextInput } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated from 'react-native-reanimated';
 
@@ -55,6 +55,7 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const [focused, setFocused] = useState(false);
     const [anchor, onQuestionLayout] = useAnchor();
     const [attempt, setAttempt] = useState(0);
+    const field = useRef<React.ComponentRef<typeof TextInput>>(null);
     // The newest search only: the query it answers, and its hits (null when it failed).
     const [answer, setAnswer] = useState<{ query: string; hits: Outlet[] | null } | null>(null);
     const query = typed.trim();
@@ -124,7 +125,14 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
                     hintNode={!focused && !typed && names.length ? <CyclingHint names={names} /> : undefined}
                     autoCapitalize="words"
                     returnKeyType="done"
-                    onSubmitEditing={() => rows[0] && pick(rows[0])}
+                    onSubmitEditing={() => {
+                        // The list is closed: show it again, never pick a row the reader cannot see.
+                        if (!focused) {
+                            setFocused(true);
+                            field.current?.focus();
+                        } else if (rows[0]) pick(rows[0]);
+                    }}
+                    inputRef={field}
                     onFocus={() => setFocused(true)}
                     onBlur={() => setFocused(false)}
                     testID="onboarding-trust-field"

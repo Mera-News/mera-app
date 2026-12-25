@@ -79,6 +79,7 @@ interface TranslatableProps {
     readonly className?: string;
     readonly style?: Record<string, unknown>;
     readonly numberOfLines?: number;
+    readonly maxFontSizeMultiplier?: number;
     readonly bold?: boolean;
     readonly italic?: boolean;
     /**
@@ -399,6 +400,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     className,
     style,
     numberOfLines,
+    maxFontSizeMultiplier,
     bold,
     italic,
     showToggle = false,
@@ -796,6 +798,8 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
                 extra ?? null,
             ],
             numberOfLines,
+            // Only when asked: an undefined would overwrite Text's own cap.
+            ...(maxFontSizeMultiplier ? { maxFontSizeMultiplier } : null),
             bold,
             italic,
             ...(englishInForeignApp ? { accessibilityLanguage: 'en' } : null),

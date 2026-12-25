@@ -48,6 +48,8 @@ interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' |
     testID?: string;
     /** Return and the round check both call it. */
     onSubmitEditing?: () => void;
+    /** False while handing in would do nothing: the check then only puts the keyboard away, unfilled. */
+    ready?: boolean;
 }
 
 export default function BlankSentence({
@@ -64,6 +66,7 @@ export default function BlankSentence({
     onFocus,
     onBlur,
     onSubmitEditing,
+    ready = true,
     ...inputProps
 }: BlankSentenceProps) {
     const { t } = useTranslation();
@@ -73,6 +76,7 @@ export default function BlankSentence({
     // Typed text is a draft: a Restart tap must not drop it (a no-op on the restart-blocked onboarding route).
     const filled = !!value.trim();
     useRestartHold(editable && filled, 'draft:blank-sentence', 'hard');
+    const hands = filled && ready && !!onSubmitEditing;
     const { before, after } = splitSentence(template);
     const text = [styles.text, { color: colors.ink }, dir.text];
     const hidden = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
@@ -131,19 +135,20 @@ export default function BlankSentence({
                     <Pressable
                         // Not dismissing after the handler: the publication list closes on blur, and each handler
                         // puts the keyboard away itself once it takes the words.
-                        onPress={() => (filled && onSubmitEditing ? onSubmitEditing() : Keyboard.dismiss())}
-                        disabled={!filled && !focused}
+                        onPress={() => (hands ? onSubmitEditing?.() : Keyboard.dismiss())}
+                        disabled={!hands && !focused}
                         accessibilityRole="button"
-                        accessibilityLabel={t('common.done')}
-                        accessibilityState={{ disabled: !filled && !focused }}
+                        // A field with nothing to hand in may share its screen with a Done button.
+                        accessibilityLabel={onSubmitEditing ? t('common.done') : t('onboarding.v2.top.hideKeyboard')}
+                        accessibilityState={{ disabled: !hands && !focused }}
                         style={styles.check}
                         testID={testID ? `${testID}-check` : undefined}
                     >
                         <View
-                            style={[styles.circle, { borderColor: filled ? colors.ink : colors.ink3 }, filled && { backgroundColor: colors.ink }]}
+                            style={[styles.circle, { borderColor: hands ? colors.ink : colors.ink3 }, hands && { backgroundColor: colors.ink }]}
                             testID={testID ? `${testID}-check-circle` : undefined}
                         >
-                            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={22} color={filled ? colors.base : colors.ink3} />
+                            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={22} color={hands ? colors.base : colors.ink3} />
                         </View>
                     </Pressable>
                 ) : null}

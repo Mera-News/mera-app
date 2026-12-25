@@ -6,6 +6,7 @@ import React from 'react';
 import { Keyboard, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { TrialButton } from '@/components/custom/for-you/locked/trial-offer';
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext } from '@/components/custom/onboarding/flow/continue';
 import type { SetupTabs } from '@/components/custom/onboarding/flow/setup-tabs';
@@ -104,11 +105,23 @@ describe('the field', () => {
         expect(dismiss).not.toHaveBeenCalled();
     });
 
-    it('with text and no handler it puts the keyboard away', async () => {
+    it('with text and no handler it puts the keyboard away, unfilled and not a second "Done"', async () => {
         await render(<Field />);
         await type('f', 'tea');
+        expect(style('f-check-circle').backgroundColor).toBeUndefined();
+        expect(screen.getByTestId('f-check').props.accessibilityLabel).toBe('Hide keyboard');
         await press('f-check');
         expect(dismiss).toHaveBeenCalled();
+    });
+
+    it('not ready: unfilled, and a press only puts the keyboard away', async () => {
+        const hand = jest.fn();
+        await render(<Field onSubmitEditing={hand} ready={false} />);
+        await type('f', 'I live in');
+        expect(style('f-check-circle').backgroundColor).toBeUndefined();
+        await press('f-check');
+        expect(dismiss).toHaveBeenCalled();
+        expect(hand).not.toHaveBeenCalled();
     });
 
     it('a field that cannot be edited has no button', async () => {
@@ -185,4 +198,95 @@ describe('the app sheets', () => {
         await wait(50);
         expect(asked).toHaveBeenCalledTimes(1);
     });
+});
+
+describe('a list the reader closed', () => {
+    const open = async (testID: string) =>
+        fireEvent(screen.getByTestId(testID), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
+
+    it.each(['live', 'alsoRead'] as const)('%s: the check shows the rows again and picks none', async (kind) => {
+        server.use(mockGql('PlaceSearch', { placeSearch: [] }));
+        const prefix = kind === 'live' ? 'onboarding-country' : 'onboarding-also';
+        await wrap(<PlaceStep kind={kind} tabs={tabsWith([])} counts={{ country: null, follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
+        await open(`${prefix}-question`);
+        await type(`${prefix}-field`, 'ber');
+        await wait(600);
+        await fireEvent(input(`${prefix}-field`), 'blur');
+        await press(`${prefix}-field-check`);
+        expect(addCountry).not.toHaveBeenCalled();
+        expect(screen.getByTestId(`${prefix}-list`)).toBeTruthy();
+        expect(input(`${prefix}-field`).props.value).toBe('ber');
+        await press(`${prefix}-field-check`);
+        await wait(50);
+        expect(addCountry).toHaveBeenCalledTimes(1);
+    });
+
+    it('publications: the same', async () => {
+        const publisher = { __typename: 'PublisherSearchHit', _id: 'p-alpha', name: 'Alpha Post', country_code: 'NLD' };
+        server.use(mockGql('SearchPublishers', () => ({ searchPublishers: { __typename: 'PublisherSearchResponse', publishers: [publisher], pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 20 } } })));
+        await wrap(<TrustStep tabs={tabsWith(['country:NL'])} counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} />);
+        await open('onboarding-trust-question');
+        await type('onboarding-trust-field', 'alpha');
+        await wait(600);
+        await fireEvent(input('onboarding-trust-field'), 'blur');
+        await press('onboarding-trust-field-check');
+        expect(addPublication).not.toHaveBeenCalled();
+        expect(screen.getByTestId('onboarding-trust-list')).toBeTruthy();
+        await press('onboarding-trust-field-check');
+        expect(addPublication).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('hand-ins that did nothing', () => {
+    const sheet = async (open: () => void) => {
+        await render(
+            <GestureHandlerRootView>
+                <AppSheetHost />
+            </GestureHandlerRootView>,
+        );
+        await act(async () => open());
+        await wait(100);
+    };
+
+    it.each(['F1', '\u95a2\u7a0e'])('a short story (%s) is offered in the reader\'s words, never followed unasked', async (words) => {
+        await sheet(openFollowSheet);
+        await type('onboarding-follow-field', words);
+        expect(screen.queryByTestId('onboarding-follow-pick-own')).toBeNull();
+        await press('onboarding-follow-field-check');
+        await wait(50);
+        expect(screen.getByTestId('onboarding-follow-pick-own')).toBeTruthy();
+        expect(screen.queryByTestId('sheet-follow-followed')).toBeNull();
+    });
+
+    it('one Latin letter is no story: the check stays unfilled', async () => {
+        await sheet(openFollowSheet);
+        await type('onboarding-follow-field', 'F');
+        expect(style('onboarding-follow-field-check-circle').backgroundColor).toBeUndefined();
+        await press('onboarding-follow-field-check');
+        expect(screen.queryByTestId('onboarding-follow-pick-own')).toBeNull();
+    });
+
+    it('a skipped fact card comes back on the check', async () => {
+        mockClean.mockResolvedValue([{ statement: 'Teaches at a school', skillId: 'topics/job' }]);
+        await sheet(openAddFactSheet);
+        await type('onboarding-fact', 'i teach at a school');
+        await press('onboarding-fact-check');
+        await wait(100);
+        await press('fact-choice-dismiss-0');
+        expect(screen.queryByTestId('fact-choice-add-0')).toBeNull();
+        await press('onboarding-fact-check');
+        await wait(100);
+        expect(screen.getByTestId('fact-choice-add-0')).toBeTruthy();
+    });
+
+    it.each(['I live in', 'a'])('Add a fact: "%s" alone leaves the check unfilled', async (words) => {
+        await sheet(openAddFactSheet);
+        await type('onboarding-fact', words);
+        expect(style('onboarding-fact-check-circle').backgroundColor).toBeUndefined();
+    });
+});
+
+it.each([false, true])('the trial buttons stop growing with the sheet text (secondary: %s)', async (secondary) => {
+    await render(<TrialButton testID="t" label="Try free" secondary={secondary} onPress={jest.fn()} />);
+    expect(screen.getByText('Try free').props.maxFontSizeMultiplier).toBe(1.4);
 });

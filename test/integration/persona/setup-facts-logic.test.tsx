@@ -19,7 +19,7 @@ import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/TranslatableDynamic', () => {
     const { Text } = require('react-native');
-    return { __esModule: true, default: ({ text, textLanguage }: { text: string; textLanguage?: string }) => <Text testID={`translated:${textLanguage}`}>{text}</Text> };
+    return { __esModule: true, default: ({ text, textLanguage, maxFontSizeMultiplier }: { text: string; textLanguage?: string; maxFontSizeMultiplier?: number }) => <Text testID={`translated:${textLanguage}`} maxFontSizeMultiplier={maxFontSizeMultiplier}>{text}</Text> };
 });
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 const mockState = { reach: 'cloud' };
@@ -107,10 +107,15 @@ describe('what a sentence saves', () => {
         expect(factCommit(r, r.saveAs)).toEqual({ statement: 'Son lives in Alphaville', skillId: 'topics/family' });
     });
 
-    it('two facts in one text: the first is suggested, Keep mine keeps the whole sentence', async () => {
+    it('two facts in one text: nothing is suggested, and the whole sentence is what is saved', async () => {
         const r = await readingsOf('i keep bees and i row', [{ statement: 'Keeps bees', same: true }, { statement: 'Rows', part: 1 }]);
-        expect(suggestionOf(r)).toBe('Keeps bees');
+        expect(suggestionOf(r)).toBeNull();
         expect(r.saveAs).toBe('I keep bees and i row');
+    });
+
+    it('a home beside another fact is not saved as the home', async () => {
+        const r = await readingsOf('i live in Alphaville and i row', [{ statement: 'Lives in Alphaville', skillId: 'topics/residence' }, { statement: 'Rows', part: 1 }], [HOME]);
+        expect(factCommit(r, r.saveAs)).toEqual({ statement: 'I live in Alphaville and i row' });
     });
 });
 
@@ -195,6 +200,8 @@ it('the box shows the suggestion as English text, takes focus, and answers both 
     expect(screen.getByText('Did you mean')).toBeTruthy();
     expect(screen.getByTestId('translated:en').props.children).toBe('Keeps bees');
     expect(focus).toHaveBeenCalledWith(expect.anything(), 'focus');
+    for (const words of ['Did you mean', 'Keeps bees', 'Keep mine', 'Use this'])
+        expect(screen.getByText(words).props.maxFontSizeMultiplier).toBe(1.4);
     await fireEvent.press(screen.getByTestId('setup-fact-suggestion-keep'));
     await fireEvent.press(screen.getByTestId('setup-fact-suggestion-use'));
     expect(keep).toHaveBeenCalledTimes(1);

@@ -7,6 +7,7 @@ import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
+import { SHEET_MAX_SCALE } from './BlankSentence';
 
 interface Props {
     suggestion: string;
@@ -32,18 +33,19 @@ export default function DidYouMean({ suggestion, onKeep, onUse }: Props) {
             style={[styles.button, filled ? { backgroundColor: colors.ink, borderColor: colors.ink } : { borderColor: colors.line }]}
             testID={testID}
         >
-            <Text style={[styles.label, { color: filled ? colors.base : colors.ink }]}>{label}</Text>
+            <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: filled ? colors.base : colors.ink }]}>{label}</Text>
         </Pressable>
     );
 
     return (
         <View style={[styles.box, { borderColor: colors.line }]} testID="setup-fact-suggestion">
             <View ref={title} accessible>
-                <Text style={[styles.title, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.facts.didYouMean')}</Text>
+                <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.title, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.facts.didYouMean')}</Text>
             </View>
             <TranslatableDynamic
                 text={suggestion}
                 textLanguage="en"
+                maxFontSizeMultiplier={SHEET_MAX_SCALE}
                 style={{ ...styles.suggestion, color: colors.ink, ...dir.text }}
                 failedGlyph="decorative"
             />

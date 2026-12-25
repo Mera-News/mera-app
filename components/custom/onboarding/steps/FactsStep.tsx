@@ -233,9 +233,12 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
           fieldLabel={t('onboarding.v2.facts.field')}
           returnKeyType="done"
           onSubmitEditing={() => {
+            // Handing the same words in again brings a skipped card back.
+            setSkippedFor(null);
             setNow(text);
             Keyboard.dismiss();
           }}
+          ready={matching}
           testID="onboarding-fact"
           inputRef={field}
         />

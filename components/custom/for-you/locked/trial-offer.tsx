@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Platform, View } from 'react-native';
 
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { startTrial, type TrialStartResult } from '@/lib/subscription/trial';
@@ -49,7 +50,7 @@ export function TrialButton({ testID, label, busy = false, secondary = false, on
           opacity: busy ? 0.7 : 1,
         }}
       >
-        <Text style={{ textAlign: 'center', color: secondary ? colors.ink : colors.onAccent, fontSize: 17, lineHeight: 24, fontWeight: '600' }}>{label}</Text>
+        <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={{ textAlign: 'center', color: secondary ? colors.ink : colors.onAccent, fontSize: 17, lineHeight: 24, fontWeight: '600' }}>{label}</Text>
       </View>
     </Pressable>
   );

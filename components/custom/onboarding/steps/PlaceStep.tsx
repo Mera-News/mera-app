@@ -3,7 +3,7 @@
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
 import React, { useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated from 'react-native-reanimated';
 
@@ -63,6 +63,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
     const [anchor, onQuestionLayout] = useAnchor();
     // A pick blurs the field itself; only a blur without one gives up the edit.
     const picking = useRef(false);
+    const field = useRef<React.ComponentRef<typeof TextInput>>(null);
 
     const hasTab = (code: string) => tabs.pages.some((p) => p.id === `country:${code}`);
     const home = live ? (picked ?? counts.country) : null;
@@ -222,6 +223,12 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                     returnKeyType="done"
                     onSubmitEditing={() => {
                         if (!query) return;
+                        // The list is closed: show it again, never pick a row the reader cannot see.
+                        if (!focused) {
+                            setFocused(true);
+                            field.current?.focus();
+                            return;
+                        }
                         if (!searching || full) return enter();
                         // The blur that follows must not drop the words.
                         picking.current = true;
@@ -239,6 +246,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                             setTyped('');
                         }
                     }}
+                    inputRef={field}
                     testID={`${prefix}-field`}
                 />
             </Animated.View>

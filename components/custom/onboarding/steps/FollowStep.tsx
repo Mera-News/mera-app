@@ -127,6 +127,7 @@ export default function FollowStep({ counts, onDone, hotTopics, autoFocus }: Fol
         returnKeyType="done"
         autoFocus={autoFocus}
         onSubmitEditing={rows.submit}
+        ready={rows.ready}
         testID="onboarding-follow-field"
       />
       {stage === 'pick' && !value.trim() ? (

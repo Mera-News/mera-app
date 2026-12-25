@@ -34,7 +34,12 @@ export function useFollowRows({
 }) {
   const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
   const text = value.trim();
-  const matching = open && text.length >= MATCH_MIN_CHARS;
+  // A story can be one or two characters ("F1"): handed in, the reader's own words are offered. No story
+  // is a single Latin letter.
+  const [short, setShort] = useState<string | null>(null);
+  const handable = !!text && !/^\p{Script=Latin}$/u.test(text);
+  const asShort = short === text && text.length < MATCH_MIN_CHARS;
+  const matching = open && handable && (text.length >= MATCH_MIN_CHARS || asShort);
 
   // A newer ask cancels the one in flight, so only the latest answer shows.
   const [now, setNow] = useState<string | null>(null);
@@ -83,7 +88,8 @@ export function useFollowRows({
   // The keyboard itself, not focus: Android's system Back closes it and leaves the field focused.
   const keyboardUp = useKeyboardHeight() > 0;
   // One match is only the reader's own words: the keyboard's tick follows it, once Mera has answered.
-  const single = matching && !loading && rows.length === 1;
+  // Not a short one: its row is shown to be tapped.
+  const single = matching && !asShort && !loading && rows.length === 1;
   useEffect(() => {
     if (now === null || now !== text || loading) return;
     setNow(null);
@@ -108,12 +114,18 @@ export function useFollowRows({
     rows,
     loading,
     matching,
+    /** Return or the check would do something. */
+    ready: handable,
     /** The typed list is on screen: a lone match stays hidden while the keyboard is up. */
     showMatches: matching && !(single && keyboardUp),
     /** The blank changed: a Return still waiting for its answer is off. */
-    edited: () => setNow(null),
+    edited: () => {
+      setNow(null);
+      setShort(null);
+    },
     submit: () => {
-      setNow(text);
+      if (text.length < MATCH_MIN_CHARS) setShort(text);
+      else setNow(text);
       Keyboard.dismiss();
     },
   };

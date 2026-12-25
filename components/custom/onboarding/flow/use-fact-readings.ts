@@ -23,6 +23,8 @@ export interface FactReadings {
     own: string;
     /** Mera says a reading means the same as the words. */
     clear: boolean;
+    /** The words held more than one fact. */
+    split: boolean;
     /** What is saved without the box, and by Keep mine. */
     saveAs: string;
     options: string[];
@@ -62,7 +64,8 @@ export function useFactReadings({ text, asking, now, country, facts }: Args): Fa
     const all = asking ? (versions.data ?? []) : [];
     // shortcut: a message Mera split into several facts offers only its first (no `part`) here; the rest are added again.
     const readings = all.filter((v) => !v.part);
-    const same = readings.length === all.length ? readings.find((v) => v.same) : undefined;
+    const split = readings.length < all.length;
+    const same = !split ? readings.find((v) => v.same) : undefined;
     const options = [...new Set([...readings.map((v) => v.statement), ...(same ? [] : [own])])];
     const top = readings[0];
     const readingFor = (statement: string) => readings.find((v) => v.statement === statement);
@@ -70,7 +73,7 @@ export function useFactReadings({ text, asking, now, country, facts }: Args): Fa
         factChoiceFor(statement, facts, { typed: text, skillId }).attribute !== null;
     // Each row lands on its own: only a home reading carries the home key and the replace. The reader's words
     // are a home too when every reading of them is one (their words are not English, so none can be read here).
-    const home = readings.length > 0 && readings.every((v) => lands(v.statement, v.skillId));
+    const home = readings.length > 0 && all.every((v) => lands(v.statement, v.skillId));
     const roles = options.map((o) => {
         const reading = readingFor(o);
         if (reading) return { landing: lands(o, reading.skillId), skillId: reading.skillId, asTyped: false };
@@ -88,6 +91,7 @@ export function useFactReadings({ text, asking, now, country, facts }: Args): Fa
         readings,
         own,
         clear: !!same,
+        split,
         saveAs: same?.statement ?? own,
         options,
         roles,
@@ -108,7 +112,8 @@ export function factCommit(r: FactReadings, statement: string): FactChoiceCommit
     };
 }
 
-/** The reading to ask "Did you mean" about; null saves without asking. */
+/** The reading to ask "Did you mean" about; null saves without asking. A reading of one of several facts
+ *  would drop the others, so those words are kept as written. */
 export function suggestionOf(r: FactReadings): string | null {
-    return r.clear ? null : (r.top?.statement ?? null);
+    return r.clear || r.split ? null : (r.top?.statement ?? null);
 }

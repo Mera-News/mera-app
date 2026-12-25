@@ -73,6 +73,8 @@ const full = () => screen.queryAllByText(/Followed since/, { includeHiddenElemen
 const pick = async (label: string) => {
     await act(async () => void fireEvent.press(screen.queryByTestId('onboarding-follow-pick-own') ?? screen.getByText(label)));
     await waitFor(() => expect(screen.queryByTestId('onboarding-news-follow')).toBeTruthy());
+    // Past the double-tap window, as a reader reading the news would be.
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
 };
 const next = () => act(async () => action!.onPress());
 const back = async () => {
@@ -133,6 +135,18 @@ it.each([
     if (line) expect(screen.getByText(line)).toBeTruthy();
     expect(header()).toHaveTextContent('Alpha story');
     expect(action).toMatchObject({ enabled: true });
+});
+
+it('a double tap on a suggestion does not press the Continue it brought in', async () => {
+    await open();
+    await act(async () => void fireEvent.press(screen.getByText('Alpha story')));
+    await waitFor(() => expect(screen.queryByTestId('onboarding-news-follow')).toBeTruthy());
+    await next();
+    expect(screen.getByTestId('onboarding-news-follow')).toBeTruthy();
+    expect(header().props.numberOfLines).toBe(3);
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
+    await next();
+    expect(screen.queryByTestId('onboarding-news-follow')).toBeNull();
 });
 
 it('the second story shows its own name and news, never the first one\'s while its group is not there yet', async () => {
