@@ -2015,7 +2015,7 @@
           },
           "importance": {
             "headline": "Algúns feitos importan máis que outros",
-            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
+            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
             "ask": "Como cambio a importancia dun dos meus feitos?"
           },
           "your-profile": {
@@ -2062,7 +2062,7 @@
         "slides": {
           "two-lists": {
             "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
             "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
@@ -2107,7 +2107,7 @@
           },
           "quiet-by-design": {
             "headline": "Un feed tranquilo a propósito",
-            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
             "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
@@ -2297,7 +2297,7 @@
             "body": "Unha pantalla para cada publicación que escolleches.",
             "steps": {
               "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
+              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
             },
             "ask": "Onde xestiono que fontes vexo?"
           },
@@ -2351,10 +2351,10 @@
         "slides": {
           "three-shelves": {
             "headline": "Three places to look",
-            "body": "What you asked Mera to keep back is in three places.",
+            "body": "What you keep back is in three places.",
             "steps": {
               "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
               "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Onde vexo todo o que filtrei?"
@@ -2368,7 +2368,7 @@
             "body": "Queres deixar de escoitar sobre un lugar concreto. Que funciona de verdade?",
             "choose": {
               "type-it": {
-                "label": "Type the place name under Show less of on a fact",
+                "label": "Open a fact and type the place under Show less of",
                 "feedback": "Iso gárdase como palabras e non como un lugar. Útil, pero máis vago do que querías."
               },
               "from-an-article": {
@@ -2379,14 +2379,14 @@
           },
           "typed-is-words-only": {
             "headline": "Os filtros escritos son palabras",
-            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
+            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Algúns desvanécense, outros quedan",
-            "body": "Depende de como o dixeches con firmeza, non de onde viña.",
+            "body": "How long one lasts depends on how you asked.",
             "beforeAfter": {
-              "before": "Un filtro suave, «un pouco menos disto», deixa de aplicarse ao cabo de trinta días. Os gustos cambian.",
-              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
+              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
+              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
             },
             "ask": "Volven as cousas que filtro?"
           }
@@ -2449,10 +2449,10 @@
           },
           "take-it-back": {
             "headline": "E a maioría pódese desfacer",
-            "body": "To see the record, open For you, then Config, then Changes to your profile.",
+            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
-              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
+              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
+              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
             },
             "ask": "Como desfago algo que Mera cambiou no meu perfil?"
           }
@@ -2506,7 +2506,7 @@
           },
           "the-change-log": {
             "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
+            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
             "ask": "Como vexo o que está cambiando o meu perfil?"
           }
         }
