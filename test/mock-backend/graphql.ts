@@ -203,8 +203,8 @@ ops.push({
 });
 
 query<'articlesForPlace'>('GetArticlesForPlace', (c) => {
-    const page = articlePage(c, articlesForCountry(c.variables.countryCode));
-    return { articlesForPlace: { ...page, levels: page.articles.map(() => 'CITY' as never) } };
+    const { articles, pageInfo } = articlePage(c, articlesForCountry(c.variables.countryCode));
+    return { articlesForPlace: { articles, pageInfo, levels: articles.map(() => 'CITY' as never) } };
 });
 
 const headlinesPage = (c: Ctx) => {
