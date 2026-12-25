@@ -91,7 +91,7 @@ function pickOutlets(fill: readonly NewsPublisher[], languageBase: string | null
 }
 
 /** The home country's publishers, and whether the list is still on its way (the step holds their place). */
-export function useOutlets(country: string): { outlets: Outlet[]; loading: boolean } {
+export function useOutlets(country: string): { outlets: Outlet[]; all: Outlet[]; loading: boolean } {
   const appLanguage = useAppLanguage();
   const languageBase = baseLang(appLanguage);
   const [fill, setFill] = useState<readonly NewsPublisher[]>([]);
@@ -122,5 +122,6 @@ export function useOutlets(country: string): { outlets: Outlet[]; loading: boole
   }, [country]);
 
   const outlets = useMemo(() => pickOutlets(fill, languageBase, prefs), [fill, languageBase, prefs]);
-  return { outlets, loading: !filled };
+  const all = useMemo(() => fill.map(outletOf), [fill]);
+  return { outlets, all, loading: !filled };
 }

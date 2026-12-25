@@ -39,6 +39,8 @@ interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' |
     fieldLabel: string;
     /** Shown faint in the empty blank (the rotating hint). */
     hint?: string;
+    /** Drawn over the empty blank, where `hint` is (the cycling names). Touches pass through. */
+    hintNode?: React.ReactNode;
     inputRef?: React.Ref<React.ComponentRef<typeof TextInput>>;
     editable?: boolean;
     /** Drawn inside the blank before the field (Sources' publication chips). */
@@ -52,6 +54,7 @@ export default function BlankSentence({
     onChangeText,
     fieldLabel,
     hint,
+    hintNode,
     inputRef,
     editable = true,
     lead,
@@ -83,7 +86,12 @@ export default function BlankSentence({
                     testID={testID ? `${testID}-blank` : undefined}
                 >
                     {lead}
-                    {!focused && !value && editable ? <Caret /> : null}
+                    {!focused && !value && editable && !hintNode ? <Caret /> : null}
+                    {hintNode ? (
+                        <View pointerEvents="none" style={styles.hint} {...hidden}>
+                            {hintNode}
+                        </View>
+                    ) : null}
                     <TextInput
                         ref={inputRef}
                         // Its own full-width line now: long text and hints wrap and the field grows,
@@ -168,4 +176,5 @@ const styles = StyleSheet.create({
     input: { flex: 1, minWidth: 80, fontSize: FONT, lineHeight: LINE, fontWeight: '600', paddingVertical: 2, paddingHorizontal: 0 },
     hide: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     caret: { width: 2, height: FONT },
+    hint: { position: 'absolute', left: 0, right: 0, bottom: 2 },
 });

@@ -1,0 +1,172 @@
+// "Publications I trust ___": names of the home country's publications pass through the empty blank, and
+// typing finds any publication Mera News reads. A pick becomes a tab. Nothing typed is stored or logged.
+import React, { useEffect, useState } from 'react';
+import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { alpha3ToAlpha2 } from '@/components/custom/locations/location-display';
+import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
+import logger from '@/lib/logger';
+import SourceService from '@/lib/source-service';
+import { useDisplayPublication } from '@/lib/stores/publication-display-store';
+import { useColors } from '@/lib/theme/tokens';
+
+import { useCloseOnBack } from '../flow/back';
+import { useContinue } from '../flow/continue';
+import type { OnboardingCounts } from '../flow/onboarding-step';
+import type { SetupTabs } from '../flow/setup-tabs';
+import { useOutlets, type Outlet } from '../flow/use-outlets';
+import BlankSentence, { SHEET_MAX_SCALE } from '../parts/BlankSentence';
+import CyclingHint from '../parts/CyclingHint';
+import SuggestOverlay, { SuggestNote, SuggestRow, useAnchor } from '../parts/SuggestOverlay';
+
+/** The server rejects a shorter query. */
+const MIN_SERVER_QUERY = 2;
+const PAUSE_MS = 300;
+const ROWS = 20;
+
+interface TrustStepProps {
+    readonly tabs: SetupTabs;
+    readonly counts: OnboardingCounts;
+    readonly onDone: () => void;
+}
+
+function Name({ name, query }: { name: string; query: string }) {
+    const shown = useDisplayPublication(name) || name;
+    const at = shown.toLowerCase().indexOf(query.toLowerCase());
+    if (at < 0) return <>{shown}</>;
+    return (
+        <>
+            {shown.slice(0, at)}
+            <Text style={styles.match}>{shown.slice(at, at + query.length)}</Text>
+            {shown.slice(at + query.length)}
+        </>
+    );
+}
+
+export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
+    const { t } = useTranslation();
+    const colors = useColors();
+    const country = counts.country ?? tabs.pages.find((p) => p.kind === 'country')?.id.slice('country:'.length) ?? '';
+    const { outlets, all } = useOutlets(country);
+    const [typed, setTyped] = useState('');
+    const [focused, setFocused] = useState(false);
+    const [anchor, onQuestionLayout] = useAnchor();
+    const [attempt, setAttempt] = useState(0);
+    // The newest search only: the query it answers, and its hits (null when it failed).
+    const [answer, setAnswer] = useState<{ query: string; hits: Outlet[] | null } | null>(null);
+    const query = typed.trim();
+
+    useEffect(() => {
+        if (query.length < MIN_SERVER_QUERY) return undefined;
+        let current = true;
+        const timer = setTimeout(() => {
+            SourceService.searchPublishers({ query, first: ROWS })
+                .then((res) => {
+                    if (current) setAnswer({ query, hits: res.publishers.map((h) => ({ id: h._id, name: h.name, countryCode: h.country_code })) });
+                })
+                .catch(() => {
+                    // No error text: it could carry what was typed.
+                    logger.warn('[onboarding] publication search failed');
+                    if (current) setAnswer({ query, hits: null });
+                });
+        }, PAUSE_MS);
+        return () => {
+            current = false;
+            clearTimeout(timer);
+        };
+    }, [query, attempt]);
+
+    const hasTab = (o: Outlet) => tabs.pages.some((p) => p.id === `pub:${o.id}`);
+    const current = answer && answer.query === query ? answer : null;
+    const lower = query.toLowerCase();
+    const local = query ? all.filter((o) => o.name.toLowerCase().includes(lower)) : [];
+    const known = new Set(local.flatMap((o) => [o.id, normalizePrefName(o.name)]));
+    const rows = [...local, ...(current?.hits ?? []).filter((o) => !known.has(o.id) && !known.has(normalizePrefName(o.name)))]
+        .filter((o) => !hasTab(o))
+        .slice(0, ROWS);
+    const server = query.length >= MIN_SERVER_QUERY;
+    const searching = server && !current;
+    const failed = current?.hits === null;
+    const none = !!current?.hits && rows.length === 0 && current.hits.length === 0;
+    const open = focused && !!query && (rows.length > 0 || searching || failed || none);
+    const names = outlets.filter((o) => !hasTab(o)).map((o) => o.name);
+
+    const close = () => {
+        setFocused(false);
+        Keyboard.dismiss();
+    };
+    useCloseOnBack(open, close);
+    useContinue(open ? null : { enabled: true, onPress: onDone });
+
+    const pick = (o: Outlet) => {
+        close();
+        setTyped('');
+        void tabs.addPublication({ publisherId: o.id, rawName: o.name, countryCode: o.countryCode });
+    };
+
+    return (
+        <>
+            <View onLayout={onQuestionLayout} testID="onboarding-trust-question">
+                <BlankSentence
+                    template={t('onboarding.v2.sources.sentence')}
+                    value={typed}
+                    onChangeText={(text) => {
+                        setTyped(text);
+                        setFocused(true);
+                    }}
+                    fieldLabel={t('onboarding.v2.sources.field')}
+                    hintNode={!focused && !typed && names.length ? <CyclingHint names={names} /> : undefined}
+                    autoCapitalize="words"
+                    returnKeyType="done"
+                    onSubmitEditing={() => rows[0] && pick(rows[0])}
+                    onFocus={() => setFocused(true)}
+                    onBlur={() => setFocused(false)}
+                    testID="onboarding-trust-field"
+                />
+            </View>
+            {open ? (
+                <SuggestOverlay anchor={anchor} testID="onboarding-trust-list">
+                    {searching ? <SuggestNote>{t('subscriptions.searchInFlight')}</SuggestNote> : null}
+                    {failed ? (
+                        <>
+                            <SuggestNote>{t('subscriptions.searchError')}</SuggestNote>
+                            <Pressable
+                                onPress={() => {
+                                    setAnswer(null);
+                                    setAttempt((n) => n + 1);
+                                }}
+                                accessibilityRole="button"
+                                accessibilityLabel={t('auth.tryAgain')}
+                                style={styles.retry}
+                                testID="onboarding-trust-retry"
+                            >
+                                <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.retryText, { color: colors.accentText }]}>
+                                    {t('auth.tryAgain')}
+                                </Text>
+                            </Pressable>
+                        </>
+                    ) : null}
+                    {none ? <SuggestNote>{t('subscriptions.searchNoResults')}</SuggestNote> : null}
+                    {rows.map((o, index) => (
+                        <SuggestRow
+                            key={o.id}
+                            flagAlpha2={alpha3ToAlpha2(o.countryCode) ?? ''}
+                            label={t('onboarding.v2.sources.pickA11y', { name: o.name })}
+                            onPress={() => pick(o)}
+                            testID={`onboarding-trust-${index}`}
+                        >
+                            <Name name={o.name} query={query} />
+                        </SuggestRow>
+                    ))}
+                </SuggestOverlay>
+            ) : null}
+        </>
+    );
+}
+
+const styles = StyleSheet.create({
+    match: { fontWeight: '700' },
+    retry: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
+    retryText: { fontSize: 15, lineHeight: 23, fontWeight: '600' },
+});

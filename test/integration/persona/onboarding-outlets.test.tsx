@@ -35,6 +35,7 @@ it('suggests the home country publishers, the app language first, and never look
     const sent = record('GetNewsPublishers', 'PublicationProfile', 'PublicationProfileLegacy', 'SearchPublishers');
     const { result } = await renderHook(() => useOutlets('NL'));
     await waitFor(() => expect(ids(result.current.outlets)).toEqual(['p-alpha', 'p-daily', 'p-beta']));
+    expect(ids(result.current.all)).toEqual(['p-alpha', 'p-beta', 'p-daily']);
     await act(async () => {
         for (let i = 0; i < 10; i++) await new Promise<void>((resolve) => setImmediate(resolve));
     });
