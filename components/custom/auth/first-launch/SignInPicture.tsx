@@ -116,7 +116,7 @@ export default function SignInPicture({ clock, width, height, safeTop, running }
 const styles = StyleSheet.create({
     clip: { position: 'absolute', overflow: 'hidden' },
     // shortcut: the drawing is dark only; on the light page the field is this much of the ink, set by eye.
-    faint: { opacity: 0.3 },
+    faint: { opacity: 0.2 },
     scene: { position: 'absolute', ...SCENE },
     inside: { ...StyleSheet.absoluteFill, borderRadius: 28 },
     shape: { position: 'absolute' },

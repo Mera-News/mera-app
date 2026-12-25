@@ -195,7 +195,7 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
             {/* 389: what the drawing leaves under the picture on a short phone. */}
             <View
                 testID="sign-in-area"
-                style={[styles.area, { maxHeight: Math.max(0, Math.min(AREA_HEIGHT, screen.height - 389)) }]}
+                style={[styles.area, { minHeight: insets.top, maxHeight: Math.max(insets.top, Math.min(AREA_HEIGHT, screen.height - 389)) }]}
                 onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}
             >
                 {areaHeight !== null ? (
@@ -203,7 +203,13 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
                 ) : null}
             </View>
             <Fade clock={clock} from={600} ms={400} style={short ? styles.statementShort : styles.statement}>
-                <Text accessibilityRole="header" style={[short ? styles.lineShort : styles.line, text, { color: colors.ink }]}>
+                {/* The two break strategies keep one word from being left alone on the second line. */}
+                <Text
+                    accessibilityRole="header"
+                    lineBreakStrategyIOS="standard"
+                    textBreakStrategy="balanced"
+                    style={[short ? styles.lineShort : styles.line, text, { color: colors.ink }]}
+                >
                     {t('onboarding.v2.facts.securedBody')}
                 </Text>
             </Fade>
@@ -245,7 +251,7 @@ const styles = StyleSheet.create({
     statementShort: { marginTop: 6 },
     line: { fontSize: 28, lineHeight: 40, fontWeight: '600', textAlign: 'center' },
     lineShort: { fontSize: 24, lineHeight: 34, fontWeight: '600', textAlign: 'center' },
-    protocol: { marginTop: 12, marginBottom: 16, alignItems: 'center', justifyContent: 'center', gap: 7 },
+    protocol: { marginTop: 12, marginBottom: 16, alignItems: 'center', justifyContent: 'center', gap: 4 },
     protocolText: { flexShrink: 1, fontSize: 13, lineHeight: 20, fontWeight: '600' },
     bottom: { gap: 12, alignItems: 'center' },
     hidden: { opacity: 0 },
