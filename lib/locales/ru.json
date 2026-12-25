@@ -457,17 +457,17 @@
         "line": "Здесь находятся истории, на которые вы подписались"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Мера Ньюс",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Мера AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Мера AI",
-        "noCard": "No card needed for the trial."
+        "title": "Экономьте ещё больше времени",
+        "optional": "Необязательно",
+        "published": "статей опубликовано сегодня по всему миру",
+        "publishedNoCount": "Статьи, опубликованные сегодня по всему миру",
+        "never": "Всё это всё равно не прочитать никому",
+        "withNews": "С Мера Ньюс",
+        "withNewsLine": "Бесплатно. Читайте в удобное время",
+        "withAi": "С Мера AI",
+        "withAiLine": "Читает и фильтрует новости за вас",
+        "without": "Продолжить без Мера AI",
+        "noCard": "Карта для пробной версии не нужна."
       }
     }
   },

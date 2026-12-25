@@ -771,17 +771,17 @@
         "line": "აქ არის თქვენი მიყოლილი სიუჟეტები"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With მერა ნიუზი",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With მერა AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without მერა AI",
-        "noCard": "No card needed for the trial."
+        "title": "კიდევ მეტი დრო დაზოგეთ",
+        "optional": "არასავალდებულო",
+        "published": "სტატია დღეს მთელ მსოფლიოში გამოქვეყნდა",
+        "publishedNoCount": "დღეს მსოფლიოში გამოქვეყნებული სტატიები",
+        "never": "ამ ყველაფერს არასდროს წაიკითხავთ",
+        "withNews": "მერა ნიუზით",
+        "withNewsLine": "უფასოა. წაიკითხეთ თქვენი ტემპით",
+        "withAi": "მერა AI-ით",
+        "withAiLine": "მერა AI მას თქვენთვის კითხულობს და ფილტრავს",
+        "without": "გაგრძელება მერა AI-ის გარეშე",
+        "noCard": "საბანკო ბარათი საჭირო არ არის საცდელი პერიოდისთვის."
       }
     }
   },

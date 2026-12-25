@@ -771,17 +771,17 @@
         "line": "داستان‌های دنبال‌شده‌ت اینجا هستند"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With میرا نیوز",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With میرا AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without میرا AI",
-        "noCard": "No card needed for the trial."
+        "title": "حتی بیشتر وقت خود را ذخیره کنید",
+        "optional": "اختیاری",
+        "published": "مقاله امروز در سراسر جهان منتشر شده است",
+        "publishedNoCount": "مقالاتی که امروز در سراسر جهان منتشر شده‌اند",
+        "never": "هرگز همه‌ی این‌ها را نخواهید خواند",
+        "withNews": "با میرا نیوز",
+        "withNewsLine": "رایگان. در زمان دلخواه خودتان بخوانید",
+        "withAi": "با میرا AI",
+        "withAiLine": "آن را برای شما می‌خواند و فیلتر می‌کند",
+        "without": "ادامه بدون میرا AI",
+        "noCard": "برای امتحان به کارت بانکی نیاز نیست."
       }
     }
   },

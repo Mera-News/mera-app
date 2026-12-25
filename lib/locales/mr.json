@@ -771,17 +771,17 @@
         "line": "तुमच्या फॉलो केलेल्या कथा इथे असतात"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With मेरा न्यूज",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With मेरा AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without मेरा AI",
-        "noCard": "No card needed for the trial."
+        "title": "आणखी जास्त वेळ वाचवा",
+        "optional": "पर्यायी",
+        "published": "आज जगभरात प्रकाशित झालेले लेख",
+        "publishedNoCount": "आज जगभरात प्रकाशित झालेले लेख",
+        "never": "हे सगळं वाचणं कोणालाच शक्य नाही",
+        "withNews": "मेरा न्यूजसह",
+        "withNewsLine": "मोफत. तुमच्या वेळेनुसार वाचा",
+        "withAi": "मेरा AIसह",
+        "withAiLine": "मेरा AI बातम्या वाचून तुमच्यासाठी त्यांची निवड करते",
+        "without": "मेरा AI शिवाय पुढे जा",
+        "noCard": "चाचणीसाठी कार्डची गरज नाही."
       }
     }
   },

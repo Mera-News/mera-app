@@ -396,17 +396,17 @@
         "line": "Những câu chuyện bạn theo dõi nằm ở đây"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Tiết kiệm thời gian hơn nữa",
+        "optional": "Không bắt buộc",
+        "published": "bài báo được đăng trên toàn thế giới hôm nay",
+        "publishedNoCount": "Bài báo được đăng trên toàn thế giới hôm nay",
+        "never": "Bạn sẽ không bao giờ đọc hết tất cả những tin này",
+        "withNews": "Với Mera News",
+        "withNewsLine": "Miễn phí. Đọc theo thời gian riêng của bạn",
+        "withAi": "Với Mera AI",
+        "withAiLine": "Mera AI đọc và lọc tin cho bạn",
+        "without": "Tiếp tục không dùng Mera AI",
+        "noCard": "Không cần thẻ thanh toán để dùng thử."
       }
     }
   },

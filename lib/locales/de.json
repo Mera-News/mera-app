@@ -407,17 +407,17 @@
         "line": "Geschichten, denen du folgst, findest du hier"
       },
       "trial": {
-        "title": "Save even more time",
+        "title": "Spare noch mehr Zeit",
         "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "published": "Artikel heute weltweit veröffentlicht",
+        "publishedNoCount": "Artikel heute weltweit veröffentlicht",
+        "never": "Du wirst nie alles davon lesen können",
+        "withNews": "Mit Mera News",
+        "withNewsLine": "Kostenlos. Lies in deinem eigenen Tempo",
+        "withAi": "Mit Mera AI",
+        "withAiLine": "Liest und filtert für dich",
+        "without": "Weiter ohne Mera AI",
+        "noCard": "Für den Test brauchst du keine Zahlungskarte."
       }
     }
   },

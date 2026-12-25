@@ -771,17 +771,17 @@
         "line": "Следваните ти истории са тук"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Мера Нюз",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Мера AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Мера AI",
-        "noCard": "No card needed for the trial."
+        "title": "Спести още повече време",
+        "optional": "По избор",
+        "published": "статии, публикувани днес по целия свят",
+        "publishedNoCount": "Статии, публикувани днес по целия свят",
+        "never": "Никога няма да прочетеш всичко това",
+        "withNews": "С Мера Нюз",
+        "withNewsLine": "Безплатно. Чети, когато ти е удобно.",
+        "withAi": "С Мера AI",
+        "withAiLine": "Чете и филтрира новините вместо теб.",
+        "without": "Продължи без Мера AI",
+        "noCard": "За пробния период не е нужна банкова карта."
       }
     }
   },

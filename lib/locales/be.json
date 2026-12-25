@@ -831,17 +831,17 @@
         "line": "Вашыя адсочаныя гісторыі захоўваюцца тут"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Мера Ньюз",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Мера AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Мера AI",
-        "noCard": "No card needed for the trial."
+        "title": "Эканомце яшчэ больш часу",
+        "optional": "Не абавязкова",
+        "published": "артыкулаў апублікавана па ўсім свеце сёння",
+        "publishedNoCount": "Артыкулы, апублікаваныя па ўсім свеце сёння",
+        "never": "Вы ніколі не прачытаеце ўсё гэта",
+        "withNews": "З Мера Ньюз",
+        "withNewsLine": "Бясплатна. Чытайце ў свой час",
+        "withAi": "З Мера AI",
+        "withAiLine": "Чытае і фільтруе навіны для вас",
+        "without": "Працягнуць без Мера AI",
+        "noCard": "Для пробнага перыяду картка не патрэбна."
       }
     }
   },

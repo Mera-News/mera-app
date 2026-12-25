@@ -394,17 +394,17 @@
         "line": "你关注的报道都在这里"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With 梅拉新闻",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With 梅拉 AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without 梅拉 AI",
-        "noCard": "No card needed for the trial."
+        "title": "省下更多时间",
+        "optional": "可选",
+        "published": "篇文章今天在全球发布",
+        "publishedNoCount": "今天在全球发布的文章",
+        "never": "新闻太多，没人能全部读完",
+        "withNews": "搭配梅拉新闻",
+        "withNewsLine": "免费。按你自己的节奏阅读",
+        "withAi": "搭配梅拉 AI",
+        "withAiLine": "为你阅读并筛选新闻",
+        "without": "不使用梅拉 AI 继续",
+        "noCard": "试用无需绑定银行卡。"
       }
     }
   },

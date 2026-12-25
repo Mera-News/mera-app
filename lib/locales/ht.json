@@ -771,17 +771,17 @@
         "line": "Istwa ou swiv yo ap rete isit la"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Ekonomize menm plis tan",
+        "optional": "Opsyonèl",
+        "published": "atik pibliye atravè mond lan jodi a",
+        "publishedNoCount": "Atik ki pibliye atravè mond lan jodi a",
+        "never": "Ou p ap janm ka li tout bagay sa a",
+        "withNews": "Ak Mera News",
+        "withNewsLine": "Gratis. Li nan pwòp ritym ou.",
+        "withAi": "Ak Mera AI",
+        "withAiLine": "Li li epi filtre l pou ou.",
+        "without": "Kontinye san Mera AI",
+        "noCard": "Pa bezwen kat bank pou esè gratis la."
       }
     }
   },

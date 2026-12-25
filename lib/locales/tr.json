@@ -407,17 +407,17 @@
         "line": "Takip ettiğiniz haberler burada yer alır"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Daha da fazla zaman kazan",
+        "optional": "İsteğe bağlı",
+        "published": "makale dünya genelinde bugün yayımlandı",
+        "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
+        "never": "Bunların hepsini hiçbir zaman okuyamazsın",
+        "withNews": "Mera News ile",
+        "withNewsLine": "Ücretsiz. Kendi hızında oku.",
+        "withAi": "Mera AI ile",
+        "withAiLine": "Haberleri senin için okur ve filtreler",
+        "without": "Mera AI olmadan devam et",
+        "noCard": "Deneme için kart gerekmez."
       }
     }
   },

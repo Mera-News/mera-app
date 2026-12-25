@@ -771,17 +771,17 @@
         "line": "Nandito ang mga sinusundan mong Mga Kuwento"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Makatipid pa ng mas maraming oras",
+        "optional": "Opsyonal",
+        "published": "artikulo ang nalathala sa buong mundo ngayong araw",
+        "publishedNoCount": "Mga artikulong nalathala sa buong mundo ngayong araw",
+        "never": "Hindi mo na mababasa ang lahat ng ito",
+        "withNews": "Kasama ang Mera News",
+        "withNewsLine": "Libre. Basahin kung kailan mo gusto",
+        "withAi": "Kasama ang Mera AI",
+        "withAiLine": "Binabasa at sinasala nito ang balita para sa iyo",
+        "without": "Magpatuloy nang walang Mera AI",
+        "noCard": "Hindi kailangan ng credit card para sa trial."
       }
     }
   },

@@ -771,17 +771,17 @@
         "line": "Jou gevolgde verhale is hier"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Bespaar nog meer tyd",
+        "optional": "Opsioneel",
+        "published": "artikels wat vandag wêreldwyd gepubliseer is",
+        "publishedNoCount": "Artikels wat vandag wêreldwyd gepubliseer is",
+        "never": "Jy sal nooit al hierdie nuus lees nie",
+        "withNews": "Met Mera News",
+        "withNewsLine": "Gratis. Lees in jou eie tyd",
+        "withAi": "Met Mera KI",
+        "withAiLine": "Lees en filtreer dit vir jou",
+        "without": "Gaan voort sonder Mera KI",
+        "noCard": "Geen kaart nodig vir die proef nie."
       }
     }
   },

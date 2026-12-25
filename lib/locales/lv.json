@@ -800,17 +800,17 @@
         "line": "Tavi sekotie stāsti atrodas šeit"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Ietaupi vēl vairāk laika",
+        "optional": "Neobligāti",
+        "published": "raksti šodien publicēti visā pasaulē",
+        "publishedNoCount": "Raksti, kas šodien publicēti visā pasaulē",
+        "never": "Visu to tu nekad neizlasīsi",
+        "withNews": "Ar Mera News",
+        "withNewsLine": "Bez maksas. Lasi savā laikā.",
+        "withAi": "Ar Mera AI",
+        "withAiLine": "Izlasa un atlasa ziņas tavā vietā",
+        "without": "Turpināt bez Mera AI",
+        "noCard": "Izmēģinājumam karte nav vajadzīga."
       }
     }
   },

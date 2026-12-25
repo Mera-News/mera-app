@@ -801,17 +801,17 @@
         "line": "Aquí hi ha les teves Històries seguides"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Estalvia encara més temps",
+        "optional": "Opcional",
+        "published": "articles publicats arreu del món avui",
+        "publishedNoCount": "Articles publicats arreu del món avui",
+        "never": "Mai no podràs llegir-ho tot",
+        "withNews": "Amb Mera News",
+        "withNewsLine": "Gratuït. Llegeix al teu ritme",
+        "withAi": "Amb Mera AI",
+        "withAiLine": "Les llegeix i les filtra per tu",
+        "without": "Continua sense Mera AI",
+        "noCard": "No cal targeta per a la prova."
       }
     }
   },

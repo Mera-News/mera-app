@@ -394,17 +394,17 @@
         "line": "你追蹤的報導都在這裡"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With 梅拉新聞",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With 梅拉 AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without 梅拉 AI",
-        "noCard": "No card needed for the trial."
+        "title": "讓你省下更多時間",
+        "optional": "選用",
+        "published": "篇文章今天在全球發布",
+        "publishedNoCount": "今天在全球發布的文章",
+        "never": "你永遠讀不完這些新聞",
+        "withNews": "使用梅拉新聞",
+        "withNewsLine": "免費，依自己的步調閱讀",
+        "withAi": "使用梅拉 AI",
+        "withAiLine": "替你閱讀並篩選新聞",
+        "without": "不用梅拉 AI 繼續",
+        "noCard": "試用不需要信用卡。"
       }
     }
   },

@@ -394,17 +394,17 @@
         "line": "フォローしたストーリーはここにあります"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With メラニュース",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With メラ AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without メラ AI",
-        "noCard": "No card needed for the trial."
+        "title": "もっと時間を節約しましょう",
+        "optional": "任意",
+        "published": "件の記事が本日、世界中で公開されました",
+        "publishedNoCount": "本日世界中で公開された記事",
+        "never": "すべてを読むのは誰にとっても無理です",
+        "withNews": "メラニュースで",
+        "withNewsLine": "無料です。好きなときに、自分のペースで読めます",
+        "withAi": "メラ AIで",
+        "withAiLine": "ニュースを読んで、絞り込んでくれます",
+        "without": "メラ AI なしで続ける",
+        "noCard": "お支払い用のカードは必要ありません。"
       }
     }
   },

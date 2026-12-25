@@ -457,17 +457,17 @@
         "line": "Śledzone historie znajdziesz tutaj"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Oszczędzaj jeszcze więcej czasu",
+        "optional": "Opcjonalnie",
+        "published": "artykułów opublikowanych dziś na całym świecie",
+        "publishedNoCount": "Artykuły opublikowane dziś na całym świecie",
+        "never": "Nigdy nie przeczytasz wszystkiego",
+        "withNews": "Z Mera News",
+        "withNewsLine": "Bezpłatnie. Czytaj we własnym tempie",
+        "withAi": "Z Mera AI",
+        "withAiLine": "Czyta i filtruje je za Ciebie",
+        "without": "Kontynuuj bez Mera AI",
+        "noCard": "Karta płatnicza nie jest potrzebna do wersji próbnej."
       }
     }
   },

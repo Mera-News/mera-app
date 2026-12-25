@@ -771,17 +771,17 @@
         "line": "Historitë e ndjekura janë këtu"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Kurso edhe më shumë kohë",
+        "optional": "Opsionale",
+        "published": "artikuj të publikuar në mbarë botën sot",
+        "publishedNoCount": "Artikuj të publikuar në mbarë botën sot",
+        "never": "Nuk do t'i lexosh kurrë gjithçka",
+        "withNews": "Me Mera News",
+        "withNewsLine": "Falas. Lexo me kohën tënde",
+        "withAi": "Me Mera AI",
+        "withAiLine": "I lexon dhe i filtron për ty",
+        "without": "Vazhdo pa Mera AI",
+        "noCard": "Nuk të duhet kartë pagese për provën."
       }
     }
   },

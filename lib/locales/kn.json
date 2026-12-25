@@ -771,17 +771,17 @@
         "line": "ನೀವು ಅನುಸರಿಸಿದ ಕಥೆಗಳು ಇಲ್ಲಿ ಇರುತ್ತವೆ"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With ಮೇರಾ ನ್ಯೂಸ್",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With ಮೇರಾ AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without ಮೇರಾ AI",
-        "noCard": "No card needed for the trial."
+        "title": "ಇನ್ನಷ್ಟು ಸಮಯವನ್ನು ಉಳಿಸಿ",
+        "optional": "ಐಚ್ಛಿಕ",
+        "published": "ಇಂದು ವಿಶ್ವದಾದ್ಯಂತ ಪ್ರಕಟವಾದ ಲೇಖನಗಳು",
+        "publishedNoCount": "ಇಂದು ವಿಶ್ವದಾದ್ಯಂತ ಪ್ರಕಟವಾದ ಲೇಖನಗಳು",
+        "never": "ಇದೆಲ್ಲವನ್ನೂ ನೀವು ಎಂದಿಗೂ ಓದಲು ಸಾಧ್ಯವಾಗದು",
+        "withNews": "ಮೇರಾ ನ್ಯೂಸ್ ಜೊತೆ",
+        "withNewsLine": "ಉಚಿತ. ನಿಮ್ಮ ಅನುಕೂಲಕ್ಕೆ ತಕ್ಕಂತೆ ಓದಿ",
+        "withAi": "ಮೇರಾ AI ಜೊತೆ",
+        "withAiLine": "ಸುದ್ದಿಯನ್ನು ನಿಮಗಾಗಿ ಓದಿ ಫಿಲ್ಟರ್ ಮಾಡುತ್ತದೆ",
+        "without": "ಮೇರಾ AI ಇಲ್ಲದೆ ಮುಂದುವರಿಯಿರಿ",
+        "noCard": "ಪ್ರಯೋಗಕ್ಕೆ ಯಾವುದೇ ಪೇಮೆಂಟ್ ಕಾರ್ಡ್ ಬೇಕಿಲ್ಲ."
       }
     }
   },

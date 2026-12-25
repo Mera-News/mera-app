@@ -771,17 +771,17 @@
         "line": "நீங்கள் பின்தொடரும் கதைகள் இங்கே இருக்கும்"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With மேரா நியூஸ்",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With மேரா AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without மேரா AI",
-        "noCard": "No card needed for the trial."
+        "title": "இன்னும் அதிக நேரத்தை சேமியுங்கள்",
+        "optional": "விருப்பமானது",
+        "published": "உலகம் முழுவதும் இன்று வெளியான கட்டுரைகள்",
+        "publishedNoCount": "உலகம் முழுவதும் இன்று வெளியான கட்டுரைகள்",
+        "never": "இவை அனைத்தையும் நீங்கள் ஒருபோதும் முழுமையாகப் படித்து முடிக்க முடியாது.",
+        "withNews": "மேரா நியூஸ் உடன்",
+        "withNewsLine": "இலவசம். உங்கள் சொந்த நேரத்தில் படியுங்கள்",
+        "withAi": "மேரா AI உடன்",
+        "withAiLine": "மேரா AI செய்திகளை உங்களுக்காகப் படித்து வடிகட்டித் தருகிறது.",
+        "without": "மேரா AI இல்லாமல் தொடருங்கள்",
+        "noCard": "சோதனைக்கு வங்கி கார்டு தேவையில்லை."
       }
     }
   },

@@ -771,17 +771,17 @@
         "line": "Εδώ είναι οι ιστορίες που ακολουθείς"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Μέρα Νιουζ",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Μέρα AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Μέρα AI",
-        "noCard": "No card needed for the trial."
+        "title": "Εξοικονόμησε ακόμα περισσότερο χρόνο",
+        "optional": "Προαιρετικό",
+        "published": "άρθρα δημοσιεύτηκαν σε όλο τον κόσμο σήμερα",
+        "publishedNoCount": "Άρθρα δημοσιεύτηκαν σε όλο τον κόσμο σήμερα",
+        "never": "Δεν θα διαβάσεις ποτέ όλα αυτά",
+        "withNews": "Με τη Μέρα Νιουζ",
+        "withNewsLine": "Δωρεάν. Διάβασε με τον δικό σου ρυθμό",
+        "withAi": "Με τη Μέρα AI",
+        "withAiLine": "Η Μέρα AI το διαβάζει και το φιλτράρει για σένα",
+        "without": "Συνέχεια χωρίς Μέρα AI",
+        "noCard": "Δεν χρειάζεται κάρτα για τη δοκιμή."
       }
     }
   },

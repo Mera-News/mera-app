@@ -771,17 +771,17 @@
         "line": "Sakene du følger ligger her"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Spar enda mer tid",
+        "optional": "Valgfritt",
+        "published": "artikler publisert over hele verden i dag",
+        "publishedNoCount": "Artikler publisert over hele verden i dag",
+        "never": "Du kommer aldri til å lese alt dette",
+        "withNews": "Med Mera News",
+        "withNewsLine": "Gratis. Les i din egen tid",
+        "withAi": "Med Mera AI",
+        "withAiLine": "Leser og filtrerer nyhetene for deg",
+        "without": "Fortsett uten Mera AI",
+        "noCard": "Du trenger ikke bankkort for prøveperioden."
       }
     }
   },

@@ -407,17 +407,17 @@
         "line": "आपकी फ़ॉलो की गई स्टोरीज़ यहाँ मिलेंगी"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With मेरा न्यूज़",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With मेरा AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without मेरा AI",
-        "noCard": "No card needed for the trial."
+        "title": "और भी समय बचाएँ",
+        "optional": "वैकल्पिक",
+        "published": "आज दुनिया भर में प्रकाशित हुए लेख",
+        "publishedNoCount": "आज दुनिया भर में प्रकाशित हुए लेख",
+        "never": "आप यह सब कभी नहीं पढ़ पाएँगे",
+        "withNews": "मेरा न्यूज़ के साथ",
+        "withNewsLine": "मुफ़्त। अपने समय पर पढ़ें",
+        "withAi": "मेरा AI के साथ",
+        "withAiLine": "आपके लिए इसे पढ़ता और छाँटता है",
+        "without": "मेरा AI के बिना जारी रखें",
+        "noCard": "ट्रायल के लिए कार्ड नहीं चाहिए।"
       }
     }
   },

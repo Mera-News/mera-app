@@ -801,17 +801,17 @@
         "line": "Poveștile urmărite se află aici"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Economisește și mai mult timp",
+        "optional": "Opțional",
+        "published": "de articole publicate azi în toată lumea",
+        "publishedNoCount": "Articole publicate azi în toată lumea",
+        "never": "Nu vei citi niciodată tot ce apare",
+        "withNews": "Cu Mera News",
+        "withNewsLine": "Gratuit. Citești în ritmul tău.",
+        "withAi": "Cu Mera AI",
+        "withAiLine": "Citește și filtrează știrile pentru tine",
+        "without": "Continuă fără Mera AI",
+        "noCard": "Nu ai nevoie de card pentru perioada de probă."
       }
     }
   },

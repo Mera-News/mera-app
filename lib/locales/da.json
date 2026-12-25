@@ -771,17 +771,17 @@
         "line": "Dine fulgte historier findes her"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Spar endnu mere tid",
+        "optional": "Valgfrit",
+        "published": "artikler udgivet i hele verden i dag",
+        "publishedNoCount": "Artikler udgivet i hele verden i dag",
+        "never": "Du når aldrig at læse det hele",
+        "withNews": "Med Mera News",
+        "withNewsLine": "Gratis. Læs i dit eget tempo",
+        "withAi": "Med Mera AI",
+        "withAiLine": "Læser og filtrerer det for dig",
+        "without": "Fortsæt uden Mera AI",
+        "noCard": "Intet kort nødvendigt til prøveperioden."
       }
     }
   },

@@ -771,17 +771,17 @@
         "line": "آپ کی فالو کی ہوئی کہانیاں یہاں ہیں"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With میرا نیوز",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With میرا AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without میرا AI",
-        "noCard": "No card needed for the trial."
+        "title": "اور بھی زیادہ وقت بچائیں",
+        "optional": "اختیاری",
+        "published": "آج دنیا بھر میں شائع ہونے والے مضامین",
+        "publishedNoCount": "آج دنیا بھر میں مضامین شائع ہوئے",
+        "never": "آپ یہ سب کبھی نہیں پڑھ پائیں گے",
+        "withNews": "میرا نیوز کے ساتھ",
+        "withNewsLine": "مفت۔ اپنی مرضی کے وقت پر پڑھیں",
+        "withAi": "میرا AI کے ساتھ",
+        "withAiLine": "آپ کے لیے خبریں پڑھتا اور چھانتا ہے",
+        "without": "میرا AI کے بغیر جاری رکھیں",
+        "noCard": "ٹرائل کے لیے بینک کارڈ کی ضرورت نہیں ہے۔"
       }
     }
   },

@@ -771,17 +771,17 @@
         "line": "Sögurnar sem þú fylgist með eru hér"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Sparaðu enn meiri tíma",
+        "optional": "Valfrjálst",
+        "published": "greinar birtar um allan heim í dag",
+        "publishedNoCount": "Greinar birtar um allan heim í dag",
+        "never": "Þú nærð aldrei að lesa þetta allt",
+        "withNews": "Með Mera News",
+        "withNewsLine": "Ókeypis. Lestu á þínum hraða",
+        "withAi": "Með Mera AI",
+        "withAiLine": "Les og síar fréttirnar fyrir þig",
+        "without": "Halda áfram án Mera AI",
+        "noCard": "Þú þarft ekki greiðslukort fyrir prufuna."
       }
     }
   },

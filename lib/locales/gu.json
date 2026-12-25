@@ -771,17 +771,17 @@
         "line": "તમારી ફોલો કરેલી વાર્તાઓ અહીં રહે છે"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With મેરા ન્યૂઝ",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With મેરા AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without મેરા AI",
-        "noCard": "No card needed for the trial."
+        "title": "હવે તો વધુ સમય બચાવો",
+        "optional": "વૈકલ્પિક",
+        "published": "લેખ આજે દુનિયાભરમાં પ્રકાશિત થયા",
+        "publishedNoCount": "આજે દુનિયાભરમાં લેખ પ્રકાશિત થયા",
+        "never": "આ બધું કોઈ પણ વ્યક્તિ વાંચી શકે નહીં",
+        "withNews": "મેરા ન્યૂઝ સાથે",
+        "withNewsLine": "મફત. તમારી પોતાની ગતિએ વાંચો",
+        "withAi": "મેરા AI સાથે",
+        "withAiLine": "તમારા માટે સમાચાર વાંચે અને ફિલ્ટર કરે છે",
+        "without": "મેરા AI વગર આગળ વધો",
+        "noCard": "ટ્રાયલ માટે બેંક કાર્ડની જરૂર નથી."
       }
     }
   },

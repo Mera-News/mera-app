@@ -831,17 +831,17 @@
         "line": "Vaše sledované príbehy nájdete tu"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Ušetrite ešte viac času",
+        "optional": "Voliteľné",
+        "published": "článkov publikovaných dnes na celom svete",
+        "publishedNoCount": "Články publikované dnes na celom svete",
+        "never": "Nikdy neprečítate všetky tieto správy",
+        "withNews": "S Mera News",
+        "withNewsLine": "Zadarmo. Čítajte vo svojom vlastnom tempe.",
+        "withAi": "S Mera AI",
+        "withAiLine": "Číta a filtruje správy za vás.",
+        "without": "Pokračovať bez Mera AI",
+        "noCard": "Na skúšobnú verziu nie je potrebná karta."
       }
     }
   },

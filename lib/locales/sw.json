@@ -771,17 +771,17 @@
         "line": "Habari unazofuatilia zipo hapa"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Okoa muda hata zaidi",
+        "optional": "Hiari",
+        "published": "makala zilizochapishwa duniani kote leo",
+        "publishedNoCount": "Makala zilizochapishwa duniani kote leo",
+        "never": "Hutaweza kusoma haya yote kamwe",
+        "withNews": "Na Mera News",
+        "withNewsLine": "Bure. Soma kwa mwendo wako",
+        "withAi": "Na Mera AI",
+        "withAiLine": "Inaisoma na kuichuja kwa ajili yako",
+        "without": "Endelea bila Mera AI",
+        "noCard": "Huhitaji kadi ya benki kwa jaribio."
       }
     }
   },

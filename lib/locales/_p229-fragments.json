@@ -1,0 +1,1142 @@
+{
+  "en": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "af": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Bespaar nog meer tyd",
+          "optional": "Opsioneel",
+          "published": "artikels wat vandag wêreldwyd gepubliseer is",
+          "publishedNoCount": "Artikels wat vandag wêreldwyd gepubliseer is",
+          "never": "Jy sal nooit al hierdie nuus lees nie",
+          "withNews": "Met Mera News",
+          "withNewsLine": "Gratis. Lees in jou eie tyd",
+          "withAi": "Met Mera KI",
+          "withAiLine": "Lees en filtreer dit vir jou",
+          "without": "Gaan voort sonder Mera KI",
+          "noCard": "Geen kaart nodig vir die proef nie."
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "وفّر المزيد من الوقت أيضًا",
+          "optional": "اختياري",
+          "published": "مقالة نُشرت حول العالم اليوم",
+          "publishedNoCount": "مقالات نُشرت حول العالم اليوم",
+          "never": "لن تقرأ كل هذا أبدًا",
+          "withNews": "مع ميرا نيوز",
+          "withNewsLine": "مجاني. اقرأ في الوقت الذي يناسبك",
+          "withAi": "مع ميرا AI",
+          "withAiLine": "يقرأ الأخبار ويصفّيها لك",
+          "without": "المتابعة دون ميرا AI",
+          "noCard": "لا حاجة إلى بطاقة دفع للتجربة."
+        }
+      }
+    }
+  },
+  "be": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Эканомце яшчэ больш часу",
+          "optional": "Не абавязкова",
+          "published": "артыкулаў апублікавана па ўсім свеце сёння",
+          "publishedNoCount": "Артыкулы, апублікаваныя па ўсім свеце сёння",
+          "never": "Вы ніколі не прачытаеце ўсё гэта",
+          "withNews": "З Мера Ньюз",
+          "withNewsLine": "Бясплатна. Чытайце ў свой час",
+          "withAi": "З Мера AI",
+          "withAiLine": "Чытае і фільтруе навіны для вас",
+          "without": "Працягнуць без Мера AI",
+          "noCard": "Для пробнага перыяду картка не патрэбна."
+        }
+      }
+    }
+  },
+  "bg": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Спести още повече време",
+          "optional": "По избор",
+          "published": "статии, публикувани днес по целия свят",
+          "publishedNoCount": "Статии, публикувани днес по целия свят",
+          "never": "Никога няма да прочетеш всичко това",
+          "withNews": "С Мера Нюз",
+          "withNewsLine": "Безплатно. Чети, когато ти е удобно.",
+          "withAi": "С Мера AI",
+          "withAiLine": "Чете и филтрира новините вместо теб.",
+          "without": "Продължи без Мера AI",
+          "noCard": "За пробния период не е нужна банкова карта."
+        }
+      }
+    }
+  },
+  "bn": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "আরও অনেক সময় বাঁচান",
+          "optional": "ঐচ্ছিক",
+          "published": "টি সংবাদ আজ বিশ্বজুড়ে প্রকাশিত",
+          "publishedNoCount": "আজ বিশ্বজুড়ে প্রকাশিত সংবাদ",
+          "never": "এই সবটুকু আপনি কখনোই পড়তে পারবেন না",
+          "withNews": "মেরা নিউজ সহ",
+          "withNewsLine": "বিনামূল্যে। নিজের সময়মতো পড়ুন",
+          "withAi": "মেরা AI সহ",
+          "withAiLine": "সংবাদ পড়ে ও ছেঁকে দেয়",
+          "without": "মেরা AI ছাড়া চালিয়ে যান",
+          "noCard": "ট্রায়ালের জন্য কার্ডের প্রয়োজন নেই।"
+        }
+      }
+    }
+  },
+  "ca": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Estalvia encara més temps",
+          "optional": "Opcional",
+          "published": "articles publicats arreu del món avui",
+          "publishedNoCount": "Articles publicats arreu del món avui",
+          "never": "Mai no podràs llegir-ho tot",
+          "withNews": "Amb Mera News",
+          "withNewsLine": "Gratuït. Llegeix al teu ritme",
+          "withAi": "Amb Mera AI",
+          "withAiLine": "Les llegeix i les filtra per tu",
+          "without": "Continua sense Mera AI",
+          "noCard": "No cal targeta per a la prova."
+        }
+      }
+    }
+  },
+  "cs": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Ušetři ještě víc času",
+          "optional": "Volitelné",
+          "published": "článků publikováno dnes na celém světě",
+          "publishedNoCount": "Články publikované dnes na celém světě",
+          "never": "Nikdy nepřečteš všechno",
+          "withNews": "S Mera News",
+          "withNewsLine": "Zdarma. Čti, kdy se ti hodí",
+          "withAi": "S Mera AI",
+          "withAiLine": "Čte a filtruje je za tebe",
+          "without": "Pokračovat bez Mera AI",
+          "noCard": "Na zkušební verzi nepotřebuješ platební kartu."
+        }
+      }
+    }
+  },
+  "cy": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Arbedwch hyd yn oed mwy o amser",
+          "optional": "Dewisol",
+          "published": "erthygl a gyhoeddwyd ledled y byd heddiw",
+          "publishedNoCount": "Erthyglau a gyhoeddwyd ledled y byd heddiw",
+          "never": "Ni fyddwch byth yn darllen hyn i gyd",
+          "withNews": "Gyda Mera News",
+          "withNewsLine": "Am ddim. Darllen yn eich amser eich hun",
+          "withAi": "Gyda Mera AI",
+          "withAiLine": "Yn darllen ac yn hidlo'r newyddion ar eich rhan",
+          "without": "Parhau heb Mera AI",
+          "noCard": "Dim angen cerdyn ar gyfer y treial."
+        }
+      }
+    }
+  },
+  "da": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Spar endnu mere tid",
+          "optional": "Valgfrit",
+          "published": "artikler udgivet i hele verden i dag",
+          "publishedNoCount": "Artikler udgivet i hele verden i dag",
+          "never": "Du når aldrig at læse det hele",
+          "withNews": "Med Mera News",
+          "withNewsLine": "Gratis. Læs i dit eget tempo",
+          "withAi": "Med Mera AI",
+          "withAiLine": "Læser og filtrerer det for dig",
+          "without": "Fortsæt uden Mera AI",
+          "noCard": "Intet kort nødvendigt til prøveperioden."
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Spare noch mehr Zeit",
+          "optional": "Optional",
+          "published": "Artikel heute weltweit veröffentlicht",
+          "publishedNoCount": "Artikel heute weltweit veröffentlicht",
+          "never": "Du wirst nie alles davon lesen können",
+          "withNews": "Mit Mera News",
+          "withNewsLine": "Kostenlos. Lies in deinem eigenen Tempo",
+          "withAi": "Mit Mera AI",
+          "withAiLine": "Liest und filtert für dich",
+          "without": "Weiter ohne Mera AI",
+          "noCard": "Für den Test brauchst du keine Zahlungskarte."
+        }
+      }
+    }
+  },
+  "el": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Εξοικονόμησε ακόμα περισσότερο χρόνο",
+          "optional": "Προαιρετικό",
+          "published": "άρθρα δημοσιεύτηκαν σε όλο τον κόσμο σήμερα",
+          "publishedNoCount": "Άρθρα δημοσιεύτηκαν σε όλο τον κόσμο σήμερα",
+          "never": "Δεν θα διαβάσεις ποτέ όλα αυτά",
+          "withNews": "Με τη Μέρα Νιουζ",
+          "withNewsLine": "Δωρεάν. Διάβασε με τον δικό σου ρυθμό",
+          "withAi": "Με τη Μέρα AI",
+          "withAiLine": "Η Μέρα AI το διαβάζει και το φιλτράρει για σένα",
+          "without": "Συνέχεια χωρίς Μέρα AI",
+          "noCard": "Δεν χρειάζεται κάρτα για τη δοκιμή."
+        }
+      }
+    }
+  },
+  "eo": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Ŝparu eĉ pli da tempo",
+          "optional": "Laŭvola",
+          "published": "artikoloj publikigitaj tutmonde hodiaŭ",
+          "publishedNoCount": "Artikoloj publikigitaj tutmonde hodiaŭ",
+          "never": "Vi neniam legos ĉion ĉi",
+          "withNews": "Kun Mera News",
+          "withNewsLine": "Senpaga. Legu en via propra tempo",
+          "withAi": "Kun Mera AI",
+          "withAiLine": "Legas kaj filtras ĝin por vi",
+          "without": "Daŭrigi sen Mera AI",
+          "noCard": "Por la provo ne necesas bankkarto."
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Ahorra aún más tiempo",
+          "optional": "Opcional",
+          "published": "artículos publicados hoy en todo el mundo",
+          "publishedNoCount": "Artículos publicados hoy en todo el mundo",
+          "never": "Nunca podrás leer todo esto",
+          "withNews": "Con Mera News",
+          "withNewsLine": "Gratis. Léelo a tu propio ritmo",
+          "withAi": "Con Mera AI",
+          "withAiLine": "Lo lee y lo filtra por ti",
+          "without": "Continuar sin Mera AI",
+          "noCard": "No necesitas tarjeta para la prueba."
+        }
+      }
+    }
+  },
+  "et": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Säästa veelgi rohkem aega",
+          "optional": "Valikuline",
+          "published": "artiklit avaldati täna üle maailma",
+          "publishedNoCount": "Artikleid avaldati täna üle maailma",
+          "never": "Sa ei jõua kunagi kõike seda lugeda",
+          "withNews": "Mera Newsiga",
+          "withNewsLine": "Tasuta. Loe omal ajal",
+          "withAi": "Mera AI-ga",
+          "withAiLine": "Loeb ja filtreerib uudised sinu eest",
+          "without": "Jäta Mera AI vahele",
+          "noCard": "Pangakaarti pole prooviks vaja."
+        }
+      }
+    }
+  },
+  "fa": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "حتی بیشتر وقت خود را ذخیره کنید",
+          "optional": "اختیاری",
+          "published": "مقاله امروز در سراسر جهان منتشر شده است",
+          "publishedNoCount": "مقالاتی که امروز در سراسر جهان منتشر شده‌اند",
+          "never": "هرگز همه‌ی این‌ها را نخواهید خواند",
+          "withNews": "با میرا نیوز",
+          "withNewsLine": "رایگان. در زمان دلخواه خودتان بخوانید",
+          "withAi": "با میرا AI",
+          "withAiLine": "آن را برای شما می‌خواند و فیلتر می‌کند",
+          "without": "ادامه بدون میرا AI",
+          "noCard": "برای امتحان به کارت بانکی نیاز نیست."
+        }
+      }
+    }
+  },
+  "fi": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Säästä vielä enemmän aikaa",
+          "optional": "Valinnainen",
+          "published": "artikkelia julkaistu tänään ympäri maailmaa",
+          "publishedNoCount": "Artikkeleita julkaistu tänään ympäri maailmaa",
+          "never": "Kaikkea tätä ei ehdi lukea kukaan",
+          "withNews": "Mera News mukana",
+          "withNewsLine": "Ilmainen. Lue omaan tahtiisi",
+          "withAi": "Mera AI mukana",
+          "withAiLine": "Lukee ja suodattaa uutiset puolestasi",
+          "without": "Jatka ilman Mera AI -palvelua",
+          "noCard": "Kokeiluun ei tarvita korttia."
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Gagnez encore plus de temps",
+          "optional": "Facultatif",
+          "published": "articles publiés dans le monde entier aujourd'hui",
+          "publishedNoCount": "Articles publiés dans le monde entier aujourd'hui",
+          "never": "Vous ne lirez jamais tout cela",
+          "withNews": "Avec Mera News",
+          "withNewsLine": "Gratuit. Lisez à votre rythme",
+          "withAi": "Avec Mera AI",
+          "withAiLine": "Mera AI lit les actualités et les filtre pour vous",
+          "without": "Continuer sans Mera AI",
+          "noCard": "Aucune carte n'est nécessaire pour l'essai."
+        }
+      }
+    }
+  },
+  "ga": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Sábháil níos mó ama fós",
+          "optional": "Roghnach",
+          "published": "alt foilsithe ar fud an domhain inniu",
+          "publishedNoCount": "Altanna foilsithe ar fud an domhain inniu",
+          "never": "Ní léifidh tú an méid seo go léir riamh",
+          "withNews": "Le Mera News",
+          "withNewsLine": "Saor in aisce. Léigh in do chuid ama féin",
+          "withAi": "Le Mera AI",
+          "withAiLine": "Léann agus scagann sé an nuacht duit",
+          "without": "Lean ar aghaidh gan Mera AI",
+          "noCard": "Ní gá cárta bainc don triail."
+        }
+      }
+    }
+  },
+  "gl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Aforra aínda máis tempo",
+          "optional": "Opcional",
+          "published": "artigos publicados hoxe en todo o mundo",
+          "publishedNoCount": "Artigos publicados hoxe en todo o mundo",
+          "never": "Nunca vas ler todo isto",
+          "withNews": "Con Mera News",
+          "withNewsLine": "Gratuíto. Lee ao teu ritmo",
+          "withAi": "Con Mera AI",
+          "withAiLine": "Lee e filtra as noticias por ti",
+          "without": "Seguir sen Mera AI",
+          "noCard": "Non fai falta tarxeta para a proba."
+        }
+      }
+    }
+  },
+  "gu": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "હવે તો વધુ સમય બચાવો",
+          "optional": "વૈકલ્પિક",
+          "published": "લેખ આજે દુનિયાભરમાં પ્રકાશિત થયા",
+          "publishedNoCount": "આજે દુનિયાભરમાં લેખ પ્રકાશિત થયા",
+          "never": "આ બધું કોઈ પણ વ્યક્તિ વાંચી શકે નહીં",
+          "withNews": "મેરા ન્યૂઝ સાથે",
+          "withNewsLine": "મફત. તમારી પોતાની ગતિએ વાંચો",
+          "withAi": "મેરા AI સાથે",
+          "withAiLine": "તમારા માટે સમાચાર વાંચે અને ફિલ્ટર કરે છે",
+          "without": "મેરા AI વગર આગળ વધો",
+          "noCard": "ટ્રાયલ માટે બેંક કાર્ડની જરૂર નથી."
+        }
+      }
+    }
+  },
+  "he": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "חסוך עוד יותר זמן",
+          "optional": "אופציונלי",
+          "published": "כתבות שפורסמו ברחבי העולם היום",
+          "publishedNoCount": "כתבות שפורסמו ברחבי העולם היום",
+          "never": "לעולם לא תצליח לקרוא את כל זה",
+          "withNews": "עם מירה ניוז",
+          "withNewsLine": "חינם. קרא בקצב שלך",
+          "withAi": "עם מירה AI",
+          "withAiLine": "קוראת ומסננת אותן בשבילך",
+          "without": "המשך בלי מירה AI",
+          "noCard": "לא צריך כרטיס אשראי לתקופת הניסיון."
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "और भी समय बचाएँ",
+          "optional": "वैकल्पिक",
+          "published": "आज दुनिया भर में प्रकाशित हुए लेख",
+          "publishedNoCount": "आज दुनिया भर में प्रकाशित हुए लेख",
+          "never": "आप यह सब कभी नहीं पढ़ पाएँगे",
+          "withNews": "मेरा न्यूज़ के साथ",
+          "withNewsLine": "मुफ़्त। अपने समय पर पढ़ें",
+          "withAi": "मेरा AI के साथ",
+          "withAiLine": "आपके लिए इसे पढ़ता और छाँटता है",
+          "without": "मेरा AI के बिना जारी रखें",
+          "noCard": "ट्रायल के लिए कार्ड नहीं चाहिए।"
+        }
+      }
+    }
+  },
+  "hr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Uštedi još više vremena",
+          "optional": "Neobavezno",
+          "published": "članaka objavljeno diljem svijeta danas",
+          "publishedNoCount": "Članci objavljeni diljem svijeta danas",
+          "never": "Sve ovo nikada nećeš pročitati",
+          "withNews": "S Mera News",
+          "withNewsLine": "Besplatno. Čitaj u svom tempu",
+          "withAi": "S Mera AI",
+          "withAiLine": "Čita i filtrira vijesti za tebe",
+          "without": "Nastavi bez Mera AI",
+          "noCard": "Za probni period nije potrebna bankovna kartica."
+        }
+      }
+    }
+  },
+  "ht": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Ekonomize menm plis tan",
+          "optional": "Opsyonèl",
+          "published": "atik pibliye atravè mond lan jodi a",
+          "publishedNoCount": "Atik ki pibliye atravè mond lan jodi a",
+          "never": "Ou p ap janm ka li tout bagay sa a",
+          "withNews": "Ak Mera News",
+          "withNewsLine": "Gratis. Li nan pwòp ritym ou.",
+          "withAi": "Ak Mera AI",
+          "withAiLine": "Li li epi filtre l pou ou.",
+          "without": "Kontinye san Mera AI",
+          "noCard": "Pa bezwen kat bank pou esè gratis la."
+        }
+      }
+    }
+  },
+  "hu": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Spórolj még több időt",
+          "optional": "Nem kötelező",
+          "published": "cikk jelent meg ma világszerte",
+          "publishedNoCount": "Cikkek jelentek meg ma világszerte",
+          "never": "Soha nem fogod mindet elolvasni",
+          "withNews": "Mera News-zal",
+          "withNewsLine": "Ingyenes. Olvasd a saját tempódban",
+          "withAi": "Mera AI-val",
+          "withAiLine": "Elolvassa és helyetted szűri",
+          "without": "Folytatás Mera AI nélkül",
+          "noCard": "A próbaidőszakhoz nem kell bankkártya."
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Hemat waktu Anda lebih banyak lagi",
+          "optional": "Opsional",
+          "published": "artikel diterbitkan di seluruh dunia hari ini",
+          "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
+          "never": "Anda tidak akan pernah sempat membaca semuanya",
+          "withNews": "Dengan Mera News",
+          "withNewsLine": "Gratis. Baca sesuai waktu Anda sendiri",
+          "withAi": "Dengan Mera AI",
+          "withAiLine": "Membaca dan menyaring beritanya untuk Anda",
+          "without": "Lanjutkan tanpa Mera AI",
+          "noCard": "Tidak perlu kartu pembayaran untuk uji coba."
+        }
+      }
+    }
+  },
+  "is": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Sparaðu enn meiri tíma",
+          "optional": "Valfrjálst",
+          "published": "greinar birtar um allan heim í dag",
+          "publishedNoCount": "Greinar birtar um allan heim í dag",
+          "never": "Þú nærð aldrei að lesa þetta allt",
+          "withNews": "Með Mera News",
+          "withNewsLine": "Ókeypis. Lestu á þínum hraða",
+          "withAi": "Með Mera AI",
+          "withAiLine": "Les og síar fréttirnar fyrir þig",
+          "without": "Halda áfram án Mera AI",
+          "noCard": "Þú þarft ekki greiðslukort fyrir prufuna."
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Risparmia ancora più tempo",
+          "optional": "Facoltativo",
+          "published": "articoli pubblicati oggi in tutto il mondo",
+          "publishedNoCount": "Articoli pubblicati oggi in tutto il mondo",
+          "never": "Non riuscirai mai a leggere tutto questo",
+          "withNews": "Con Mera News",
+          "withNewsLine": "Gratis. Leggi con calma, quando vuoi.",
+          "withAi": "Con Mera AI",
+          "withAiLine": "Legge e filtra le notizie per te.",
+          "without": "Continua senza Mera AI",
+          "noCard": "Per la prova non serve la carta di credito."
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "もっと時間を節約しましょう",
+          "optional": "任意",
+          "published": "件の記事が本日、世界中で公開されました",
+          "publishedNoCount": "本日世界中で公開された記事",
+          "never": "すべてを読むのは誰にとっても無理です",
+          "withNews": "メラニュースで",
+          "withNewsLine": "無料です。好きなときに、自分のペースで読めます",
+          "withAi": "メラ AIで",
+          "withAiLine": "ニュースを読んで、絞り込んでくれます",
+          "without": "メラ AI なしで続ける",
+          "noCard": "お支払い用のカードは必要ありません。"
+        }
+      }
+    }
+  },
+  "ka": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "კიდევ მეტი დრო დაზოგეთ",
+          "optional": "არასავალდებულო",
+          "published": "სტატია დღეს მთელ მსოფლიოში გამოქვეყნდა",
+          "publishedNoCount": "დღეს მსოფლიოში გამოქვეყნებული სტატიები",
+          "never": "ამ ყველაფერს არასდროს წაიკითხავთ",
+          "withNews": "მერა ნიუზით",
+          "withNewsLine": "უფასოა. წაიკითხეთ თქვენი ტემპით",
+          "withAi": "მერა AI-ით",
+          "withAiLine": "მერა AI მას თქვენთვის კითხულობს და ფილტრავს",
+          "without": "გაგრძელება მერა AI-ის გარეშე",
+          "noCard": "საბანკო ბარათი საჭირო არ არის საცდელი პერიოდისთვის."
+        }
+      }
+    }
+  },
+  "kn": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "ಇನ್ನಷ್ಟು ಸಮಯವನ್ನು ಉಳಿಸಿ",
+          "optional": "ಐಚ್ಛಿಕ",
+          "published": "ಇಂದು ವಿಶ್ವದಾದ್ಯಂತ ಪ್ರಕಟವಾದ ಲೇಖನಗಳು",
+          "publishedNoCount": "ಇಂದು ವಿಶ್ವದಾದ್ಯಂತ ಪ್ರಕಟವಾದ ಲೇಖನಗಳು",
+          "never": "ಇದೆಲ್ಲವನ್ನೂ ನೀವು ಎಂದಿಗೂ ಓದಲು ಸಾಧ್ಯವಾಗದು",
+          "withNews": "ಮೇರಾ ನ್ಯೂಸ್ ಜೊತೆ",
+          "withNewsLine": "ಉಚಿತ. ನಿಮ್ಮ ಅನುಕೂಲಕ್ಕೆ ತಕ್ಕಂತೆ ಓದಿ",
+          "withAi": "ಮೇರಾ AI ಜೊತೆ",
+          "withAiLine": "ಸುದ್ದಿಯನ್ನು ನಿಮಗಾಗಿ ಓದಿ ಫಿಲ್ಟರ್ ಮಾಡುತ್ತದೆ",
+          "without": "ಮೇರಾ AI ಇಲ್ಲದೆ ಮುಂದುವರಿಯಿರಿ",
+          "noCard": "ಪ್ರಯೋಗಕ್ಕೆ ಯಾವುದೇ ಪೇಮೆಂಟ್ ಕಾರ್ಡ್ ಬೇಕಿಲ್ಲ."
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "시간을 훨씬 더 아껴 보세요",
+          "optional": "선택 사항",
+          "published": "오늘 전 세계에서 발행된 기사",
+          "publishedNoCount": "오늘 전 세계에서 발행된 기사",
+          "never": "이 많은 뉴스를 다 읽을 수는 없어요",
+          "withNews": "메라 뉴스와 함께",
+          "withNewsLine": "무료예요. 원하는 시간에 천천히 읽어 보세요.",
+          "withAi": "메라 AI와 함께",
+          "withAiLine": "메라 AI가 뉴스를 읽고 걸러 줘요.",
+          "without": "메라 AI 없이 계속하기",
+          "noCard": "체험에는 카드가 필요 없어요."
+        }
+      }
+    }
+  },
+  "lt": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Sutaupykite dar daugiau laiko",
+          "optional": "Neprivaloma",
+          "published": "straipsnių, paskelbtų visame pasaulyje šiandien",
+          "publishedNoCount": "Straipsniai paskelbti visame pasaulyje šiandien",
+          "never": "Visko niekada neperskaitysite",
+          "withNews": "Su Mera News",
+          "withNewsLine": "Nemokama. Skaitykite savo tempu",
+          "withAi": "Su Mera AI",
+          "withAiLine": "Perskaito ir atrenka naujienas jums",
+          "without": "Tęsti be Mera AI",
+          "noCard": "Bandymui kortelės nereikia."
+        }
+      }
+    }
+  },
+  "lv": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Ietaupi vēl vairāk laika",
+          "optional": "Neobligāti",
+          "published": "raksti šodien publicēti visā pasaulē",
+          "publishedNoCount": "Raksti, kas šodien publicēti visā pasaulē",
+          "never": "Visu to tu nekad neizlasīsi",
+          "withNews": "Ar Mera News",
+          "withNewsLine": "Bez maksas. Lasi savā laikā.",
+          "withAi": "Ar Mera AI",
+          "withAiLine": "Izlasa un atlasa ziņas tavā vietā",
+          "without": "Turpināt bez Mera AI",
+          "noCard": "Izmēģinājumam karte nav vajadzīga."
+        }
+      }
+    }
+  },
+  "mk": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Заштеди уште повеќе време",
+          "optional": "Незадолжително",
+          "published": "статии објавени денес ширум светот",
+          "publishedNoCount": "Статии објавени денес ширум светот",
+          "never": "Никогаш нема да прочиташ сè ова",
+          "withNews": "Со Мера Њуз",
+          "withNewsLine": "Бесплатно. Читај во свое темпо.",
+          "withAi": "Со Мера AI",
+          "withAiLine": "Ги чита и филтрира вестите за тебе.",
+          "without": "Продолжи без Мера AI",
+          "noCard": "За пробниот период не е потребна платежна картичка."
+        }
+      }
+    }
+  },
+  "mr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "आणखी जास्त वेळ वाचवा",
+          "optional": "पर्यायी",
+          "published": "आज जगभरात प्रकाशित झालेले लेख",
+          "publishedNoCount": "आज जगभरात प्रकाशित झालेले लेख",
+          "never": "हे सगळं वाचणं कोणालाच शक्य नाही",
+          "withNews": "मेरा न्यूजसह",
+          "withNewsLine": "मोफत. तुमच्या वेळेनुसार वाचा",
+          "withAi": "मेरा AIसह",
+          "withAiLine": "मेरा AI बातम्या वाचून तुमच्यासाठी त्यांची निवड करते",
+          "without": "मेरा AI शिवाय पुढे जा",
+          "noCard": "चाचणीसाठी कार्डची गरज नाही."
+        }
+      }
+    }
+  },
+  "ms": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Jimat lebih banyak masa lagi",
+          "optional": "Tidak wajib",
+          "published": "artikel diterbitkan di seluruh dunia hari ini",
+          "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
+          "never": "Anda tidak mungkin membaca semua ini",
+          "withNews": "Dengan Mera News",
+          "withNewsLine": "Percuma. Baca pada masa anda sendiri",
+          "withAi": "Dengan Mera AI",
+          "withAiLine": "Membaca dan menapis berita untuk anda",
+          "without": "Teruskan tanpa Mera AI",
+          "noCard": "Kad tidak diperlukan untuk percubaan."
+        }
+      }
+    }
+  },
+  "mt": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Iffranka anke aktar ħin",
+          "optional": "Fakultattiv",
+          "published": "artiklu ppubblikat madwar id-dinja illum",
+          "publishedNoCount": "Artikli ppubblikati madwar id-dinja illum",
+          "never": "Qatt ma tkun tista' taqra dan kollu",
+          "withNews": "Ma' Mera News",
+          "withNewsLine": "Bla ħlas. Aqra fil-pass tiegħek",
+          "withAi": "Ma' Mera AI",
+          "withAiLine": "Jaqrahom u jiffiltrahom għalik.",
+          "without": "Kompli mingħajr Mera AI",
+          "noCard": "M'hemmx bżonn karta tal-bank għall-prova."
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Bespaar nog meer tijd",
+          "optional": "Optioneel",
+          "published": "artikelen wereldwijd vandaag gepubliceerd",
+          "publishedNoCount": "Artikelen wereldwijd vandaag gepubliceerd",
+          "never": "Je zult nooit alles lezen",
+          "withNews": "Met Mera News",
+          "withNewsLine": "Gratis. Lees op je eigen tempo",
+          "withAi": "Met Mera AI",
+          "withAiLine": "Leest en filtert het nieuws voor je",
+          "without": "Doorgaan zonder Mera AI",
+          "noCard": "Geen betaalkaart nodig voor de proefperiode."
+        }
+      }
+    }
+  },
+  "no": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Spar enda mer tid",
+          "optional": "Valgfritt",
+          "published": "artikler publisert over hele verden i dag",
+          "publishedNoCount": "Artikler publisert over hele verden i dag",
+          "never": "Du kommer aldri til å lese alt dette",
+          "withNews": "Med Mera News",
+          "withNewsLine": "Gratis. Les i din egen tid",
+          "withAi": "Med Mera AI",
+          "withAiLine": "Leser og filtrerer nyhetene for deg",
+          "without": "Fortsett uten Mera AI",
+          "noCard": "Du trenger ikke bankkort for prøveperioden."
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Oszczędzaj jeszcze więcej czasu",
+          "optional": "Opcjonalnie",
+          "published": "artykułów opublikowanych dziś na całym świecie",
+          "publishedNoCount": "Artykuły opublikowane dziś na całym świecie",
+          "never": "Nigdy nie przeczytasz wszystkiego",
+          "withNews": "Z Mera News",
+          "withNewsLine": "Bezpłatnie. Czytaj we własnym tempie",
+          "withAi": "Z Mera AI",
+          "withAiLine": "Czyta i filtruje je za Ciebie",
+          "without": "Kontynuuj bez Mera AI",
+          "noCard": "Karta płatnicza nie jest potrzebna do wersji próbnej."
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Economize ainda mais tempo",
+          "optional": "Opcional",
+          "published": "artigos publicados em todo o mundo hoje",
+          "publishedNoCount": "Artigos publicados em todo o mundo hoje",
+          "never": "Você nunca vai conseguir ler tudo isso",
+          "withNews": "Com Mera News",
+          "withNewsLine": "Grátis. Leia no seu próprio ritmo",
+          "withAi": "Com Mera AI",
+          "withAiLine": "Lê e filtra as notícias para você",
+          "without": "Continuar sem Mera AI",
+          "noCard": "Não é preciso cartão de crédito para o teste."
+        }
+      }
+    }
+  },
+  "ro": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Economisește și mai mult timp",
+          "optional": "Opțional",
+          "published": "de articole publicate azi în toată lumea",
+          "publishedNoCount": "Articole publicate azi în toată lumea",
+          "never": "Nu vei citi niciodată tot ce apare",
+          "withNews": "Cu Mera News",
+          "withNewsLine": "Gratuit. Citești în ritmul tău.",
+          "withAi": "Cu Mera AI",
+          "withAiLine": "Citește și filtrează știrile pentru tine",
+          "without": "Continuă fără Mera AI",
+          "noCard": "Nu ai nevoie de card pentru perioada de probă."
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Экономьте ещё больше времени",
+          "optional": "Необязательно",
+          "published": "статей опубликовано сегодня по всему миру",
+          "publishedNoCount": "Статьи, опубликованные сегодня по всему миру",
+          "never": "Всё это всё равно не прочитать никому",
+          "withNews": "С Мера Ньюс",
+          "withNewsLine": "Бесплатно. Читайте в удобное время",
+          "withAi": "С Мера AI",
+          "withAiLine": "Читает и фильтрует новости за вас",
+          "without": "Продолжить без Мера AI",
+          "noCard": "Карта для пробной версии не нужна."
+        }
+      }
+    }
+  },
+  "sk": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Ušetrite ešte viac času",
+          "optional": "Voliteľné",
+          "published": "článkov publikovaných dnes na celom svete",
+          "publishedNoCount": "Články publikované dnes na celom svete",
+          "never": "Nikdy neprečítate všetky tieto správy",
+          "withNews": "S Mera News",
+          "withNewsLine": "Zadarmo. Čítajte vo svojom vlastnom tempe.",
+          "withAi": "S Mera AI",
+          "withAiLine": "Číta a filtruje správy za vás.",
+          "without": "Pokračovať bez Mera AI",
+          "noCard": "Na skúšobnú verziu nie je potrebná karta."
+        }
+      }
+    }
+  },
+  "sl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Prihranite še več časa",
+          "optional": "Neobvezno",
+          "published": "člankov, objavljenih po vsem svetu danes",
+          "publishedNoCount": "Članki, objavljeni po vsem svetu danes",
+          "never": "Vsega tega ne boste nikoli prebrali",
+          "withNews": "Z Mera News",
+          "withNewsLine": "Brezplačno. Berite v svojem tempu.",
+          "withAi": "Z Mera AI",
+          "withAiLine": "Bere in filtrira novice za vas.",
+          "without": "Nadaljujte brez Mera AI",
+          "noCard": "Za preizkus ni potrebna plačilna kartica."
+        }
+      }
+    }
+  },
+  "sq": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Kurso edhe më shumë kohë",
+          "optional": "Opsionale",
+          "published": "artikuj të publikuar në mbarë botën sot",
+          "publishedNoCount": "Artikuj të publikuar në mbarë botën sot",
+          "never": "Nuk do t'i lexosh kurrë gjithçka",
+          "withNews": "Me Mera News",
+          "withNewsLine": "Falas. Lexo me kohën tënde",
+          "withAi": "Me Mera AI",
+          "withAiLine": "I lexon dhe i filtron për ty",
+          "without": "Vazhdo pa Mera AI",
+          "noCard": "Nuk të duhet kartë pagese për provën."
+        }
+      }
+    }
+  },
+  "sv": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Spara ännu mer tid",
+          "optional": "Valfritt",
+          "published": "artiklar publicerade över hela världen idag",
+          "publishedNoCount": "Artiklar publicerade över hela världen idag",
+          "never": "Du hinner aldrig läsa allt det här",
+          "withNews": "Med Mera News",
+          "withNewsLine": "Gratis. Läs när det passar dig",
+          "withAi": "Med Mera AI",
+          "withAiLine": "Läser och filtrerar nyheterna åt dig",
+          "without": "Fortsätt utan Mera AI",
+          "noCard": "Inget kort behövs för provperioden."
+        }
+      }
+    }
+  },
+  "sw": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Okoa muda hata zaidi",
+          "optional": "Hiari",
+          "published": "makala zilizochapishwa duniani kote leo",
+          "publishedNoCount": "Makala zilizochapishwa duniani kote leo",
+          "never": "Hutaweza kusoma haya yote kamwe",
+          "withNews": "Na Mera News",
+          "withNewsLine": "Bure. Soma kwa mwendo wako",
+          "withAi": "Na Mera AI",
+          "withAiLine": "Inaisoma na kuichuja kwa ajili yako",
+          "without": "Endelea bila Mera AI",
+          "noCard": "Huhitaji kadi ya benki kwa jaribio."
+        }
+      }
+    }
+  },
+  "ta": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "இன்னும் அதிக நேரத்தை சேமியுங்கள்",
+          "optional": "விருப்பமானது",
+          "published": "உலகம் முழுவதும் இன்று வெளியான கட்டுரைகள்",
+          "publishedNoCount": "உலகம் முழுவதும் இன்று வெளியான கட்டுரைகள்",
+          "never": "இவை அனைத்தையும் நீங்கள் ஒருபோதும் முழுமையாகப் படித்து முடிக்க முடியாது.",
+          "withNews": "மேரா நியூஸ் உடன்",
+          "withNewsLine": "இலவசம். உங்கள் சொந்த நேரத்தில் படியுங்கள்",
+          "withAi": "மேரா AI உடன்",
+          "withAiLine": "மேரா AI செய்திகளை உங்களுக்காகப் படித்து வடிகட்டித் தருகிறது.",
+          "without": "மேரா AI இல்லாமல் தொடருங்கள்",
+          "noCard": "சோதனைக்கு வங்கி கார்டு தேவையில்லை."
+        }
+      }
+    }
+  },
+  "te": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "ఇంకా ఎక్కువ సమయం ఆదా చేయండి",
+          "optional": "ఐచ్ఛికం",
+          "published": "ఈ రోజు ప్రపంచవ్యాప్తంగా ప్రచురితమైన కథనాలు",
+          "publishedNoCount": "ఈ రోజు ప్రపంచవ్యాప్తంగా ప్రచురితమైన కథనాలు",
+          "never": "మీరు ఇవన్నీ ఎప్పటికీ చదవలేరు",
+          "withNews": "మేరా న్యూస్‌తో",
+          "withNewsLine": "ఉచితం. మీకు నచ్చినప్పుడు చదవండి",
+          "withAi": "మేరా AIతో",
+          "withAiLine": "మేరా AI వార్తలను చదివి మీ కోసం ఫిల్టర్ చేస్తుంది",
+          "without": "మేరా AI లేకుండా కొనసాగించండి",
+          "noCard": "ట్రయల్ కోసం కార్డు అవసరం లేదు."
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "ประหยัดเวลาได้มากขึ้นอีก",
+          "optional": "ไม่บังคับ",
+          "published": "บทความที่เผยแพร่ทั่วโลกวันนี้",
+          "publishedNoCount": "มีบทความเผยแพร่ทั่วโลกวันนี้",
+          "never": "คุณไม่มีทางอ่านได้ทั้งหมดหรอก",
+          "withNews": "กับเมร่า นิวส์",
+          "withNewsLine": "ฟรี อ่านได้ตามเวลาของคุณ",
+          "withAi": "กับ เมร่า AI",
+          "withAiLine": "อ่านและคัดกรองข่าวให้คุณ",
+          "without": "ไปต่อโดยไม่ใช้ เมร่า AI",
+          "noCard": "ไม่ต้องใช้บัตรเครดิตเพื่อทดลองใช้"
+        }
+      }
+    }
+  },
+  "tl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Makatipid pa ng mas maraming oras",
+          "optional": "Opsyonal",
+          "published": "artikulo ang nalathala sa buong mundo ngayong araw",
+          "publishedNoCount": "Mga artikulong nalathala sa buong mundo ngayong araw",
+          "never": "Hindi mo na mababasa ang lahat ng ito",
+          "withNews": "Kasama ang Mera News",
+          "withNewsLine": "Libre. Basahin kung kailan mo gusto",
+          "withAi": "Kasama ang Mera AI",
+          "withAiLine": "Binabasa at sinasala nito ang balita para sa iyo",
+          "without": "Magpatuloy nang walang Mera AI",
+          "noCard": "Hindi kailangan ng credit card para sa trial."
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Daha da fazla zaman kazan",
+          "optional": "İsteğe bağlı",
+          "published": "makale dünya genelinde bugün yayımlandı",
+          "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
+          "never": "Bunların hepsini hiçbir zaman okuyamazsın",
+          "withNews": "Mera News ile",
+          "withNewsLine": "Ücretsiz. Kendi hızında oku.",
+          "withAi": "Mera AI ile",
+          "withAiLine": "Haberleri senin için okur ve filtreler",
+          "without": "Mera AI olmadan devam et",
+          "noCard": "Deneme için kart gerekmez."
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Заощаджуйте ще більше часу",
+          "optional": "Необов'язково",
+          "published": "статей опубліковано у світі сьогодні",
+          "publishedNoCount": "Статті, опубліковані у світі сьогодні",
+          "never": "Усього цього ви ніколи не прочитаєте",
+          "withNews": "З Мера Ньюз",
+          "withNewsLine": "Безкоштовно. Читайте у власному темпі",
+          "withAi": "З Мера AI",
+          "withAiLine": "Читає і фільтрує новини для вас",
+          "without": "Продовжити без Мера AI",
+          "noCard": "Для пробного періоду картка не потрібна."
+        }
+      }
+    }
+  },
+  "ur": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "اور بھی زیادہ وقت بچائیں",
+          "optional": "اختیاری",
+          "published": "آج دنیا بھر میں شائع ہونے والے مضامین",
+          "publishedNoCount": "آج دنیا بھر میں مضامین شائع ہوئے",
+          "never": "آپ یہ سب کبھی نہیں پڑھ پائیں گے",
+          "withNews": "میرا نیوز کے ساتھ",
+          "withNewsLine": "مفت۔ اپنی مرضی کے وقت پر پڑھیں",
+          "withAi": "میرا AI کے ساتھ",
+          "withAiLine": "آپ کے لیے خبریں پڑھتا اور چھانتا ہے",
+          "without": "میرا AI کے بغیر جاری رکھیں",
+          "noCard": "ٹرائل کے لیے بینک کارڈ کی ضرورت نہیں ہے۔"
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Tiết kiệm thời gian hơn nữa",
+          "optional": "Không bắt buộc",
+          "published": "bài báo được đăng trên toàn thế giới hôm nay",
+          "publishedNoCount": "Bài báo được đăng trên toàn thế giới hôm nay",
+          "never": "Bạn sẽ không bao giờ đọc hết tất cả những tin này",
+          "withNews": "Với Mera News",
+          "withNewsLine": "Miễn phí. Đọc theo thời gian riêng của bạn",
+          "withAi": "Với Mera AI",
+          "withAiLine": "Mera AI đọc và lọc tin cho bạn",
+          "without": "Tiếp tục không dùng Mera AI",
+          "noCard": "Không cần thẻ thanh toán để dùng thử."
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "省下更多时间",
+          "optional": "可选",
+          "published": "篇文章今天在全球发布",
+          "publishedNoCount": "今天在全球发布的文章",
+          "never": "新闻太多，没人能全部读完",
+          "withNews": "搭配梅拉新闻",
+          "withNewsLine": "免费。按你自己的节奏阅读",
+          "withAi": "搭配梅拉 AI",
+          "withAiLine": "为你阅读并筛选新闻",
+          "without": "不使用梅拉 AI 继续",
+          "noCard": "试用无需绑定银行卡。"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "讓你省下更多時間",
+          "optional": "選用",
+          "published": "篇文章今天在全球發布",
+          "publishedNoCount": "今天在全球發布的文章",
+          "never": "你永遠讀不完這些新聞",
+          "withNews": "使用梅拉新聞",
+          "withNewsLine": "免費，依自己的步調閱讀",
+          "withAi": "使用梅拉 AI",
+          "withAiLine": "替你閱讀並篩選新聞",
+          "without": "不用梅拉 AI 繼續",
+          "noCard": "試用不需要信用卡。"
+        }
+      }
+    }
+  }
+}

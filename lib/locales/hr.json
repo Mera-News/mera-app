@@ -801,17 +801,17 @@
         "line": "Tvoje praćene priče nalaziš ovdje"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Uštedi još više vremena",
+        "optional": "Neobavezno",
+        "published": "članaka objavljeno diljem svijeta danas",
+        "publishedNoCount": "Članci objavljeni diljem svijeta danas",
+        "never": "Sve ovo nikada nećeš pročitati",
+        "withNews": "S Mera News",
+        "withNewsLine": "Besplatno. Čitaj u svom tempu",
+        "withAi": "S Mera AI",
+        "withAiLine": "Čita i filtrira vijesti za tebe",
+        "without": "Nastavi bez Mera AI",
+        "noCard": "Za probni period nije potrebna bankovna kartica."
       }
     }
   },

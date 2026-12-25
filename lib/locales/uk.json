@@ -457,17 +457,17 @@
         "line": "Тут зберігаються ваші відстежені історії"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Мера Ньюз",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Мера AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Мера AI",
-        "noCard": "No card needed for the trial."
+        "title": "Заощаджуйте ще більше часу",
+        "optional": "Необов'язково",
+        "published": "статей опубліковано у світі сьогодні",
+        "publishedNoCount": "Статті, опубліковані у світі сьогодні",
+        "never": "Усього цього ви ніколи не прочитаєте",
+        "withNews": "З Мера Ньюз",
+        "withNewsLine": "Безкоштовно. Читайте у власному темпі",
+        "withAi": "З Мера AI",
+        "withAiLine": "Читає і фільтрує новини для вас",
+        "without": "Продовжити без Мера AI",
+        "noCard": "Для пробного періоду картка не потрібна."
       }
     }
   },

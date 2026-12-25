@@ -771,17 +771,17 @@
         "line": "আপনার অনুসরণ করা গল্পগুলো এখানে থাকে"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With মেরা নিউজ",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With মেরা AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without মেরা AI",
-        "noCard": "No card needed for the trial."
+        "title": "আরও অনেক সময় বাঁচান",
+        "optional": "ঐচ্ছিক",
+        "published": "টি সংবাদ আজ বিশ্বজুড়ে প্রকাশিত",
+        "publishedNoCount": "আজ বিশ্বজুড়ে প্রকাশিত সংবাদ",
+        "never": "এই সবটুকু আপনি কখনোই পড়তে পারবেন না",
+        "withNews": "মেরা নিউজ সহ",
+        "withNewsLine": "বিনামূল্যে। নিজের সময়মতো পড়ুন",
+        "withAi": "মেরা AI সহ",
+        "withAiLine": "সংবাদ পড়ে ও ছেঁকে দেয়",
+        "without": "মেরা AI ছাড়া চালিয়ে যান",
+        "noCard": "ট্রায়ালের জন্য কার্ডের প্রয়োজন নেই।"
       }
     }
   },

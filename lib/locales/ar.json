@@ -480,17 +480,17 @@
         "line": "القصص التي تتابعها تظهر هنا"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With ميرا نيوز",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With ميرا AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without ميرا AI",
-        "noCard": "No card needed for the trial."
+        "title": "وفّر المزيد من الوقت أيضًا",
+        "optional": "اختياري",
+        "published": "مقالة نُشرت حول العالم اليوم",
+        "publishedNoCount": "مقالات نُشرت حول العالم اليوم",
+        "never": "لن تقرأ كل هذا أبدًا",
+        "withNews": "مع ميرا نيوز",
+        "withNewsLine": "مجاني. اقرأ في الوقت الذي يناسبك",
+        "withAi": "مع ميرا AI",
+        "withAiLine": "يقرأ الأخبار ويصفّيها لك",
+        "without": "المتابعة دون ميرا AI",
+        "noCard": "لا حاجة إلى بطاقة دفع للتجربة."
       }
     }
   },

@@ -861,17 +861,17 @@
         "line": "Tá do scéalta leanta anseo"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Sábháil níos mó ama fós",
+        "optional": "Roghnach",
+        "published": "alt foilsithe ar fud an domhain inniu",
+        "publishedNoCount": "Altanna foilsithe ar fud an domhain inniu",
+        "never": "Ní léifidh tú an méid seo go léir riamh",
+        "withNews": "Le Mera News",
+        "withNewsLine": "Saor in aisce. Léigh in do chuid ama féin",
+        "withAi": "Le Mera AI",
+        "withAiLine": "Léann agus scagann sé an nuacht duit",
+        "without": "Lean ar aghaidh gan Mera AI",
+        "noCard": "Ní gá cárta bainc don triail."
       }
     }
   },

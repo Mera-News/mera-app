@@ -771,17 +771,17 @@
         "line": "Itt vannak a követett történeteid"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Spórolj még több időt",
+        "optional": "Nem kötelező",
+        "published": "cikk jelent meg ma világszerte",
+        "publishedNoCount": "Cikkek jelentek meg ma világszerte",
+        "never": "Soha nem fogod mindet elolvasni",
+        "withNews": "Mera News-zal",
+        "withNewsLine": "Ingyenes. Olvasd a saját tempódban",
+        "withAi": "Mera AI-val",
+        "withAiLine": "Elolvassa és helyetted szűri",
+        "without": "Folytatás Mera AI nélkül",
+        "noCard": "A próbaidőszakhoz nem kell bankkártya."
       }
     }
   },

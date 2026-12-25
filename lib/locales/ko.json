@@ -394,17 +394,17 @@
         "line": "팔로우한 스토리는 여기에 있어요"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With 메라 뉴스",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With 메라 AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without 메라 AI",
-        "noCard": "No card needed for the trial."
+        "title": "시간을 훨씬 더 아껴 보세요",
+        "optional": "선택 사항",
+        "published": "오늘 전 세계에서 발행된 기사",
+        "publishedNoCount": "오늘 전 세계에서 발행된 기사",
+        "never": "이 많은 뉴스를 다 읽을 수는 없어요",
+        "withNews": "메라 뉴스와 함께",
+        "withNewsLine": "무료예요. 원하는 시간에 천천히 읽어 보세요.",
+        "withAi": "메라 AI와 함께",
+        "withAiLine": "메라 AI가 뉴스를 읽고 걸러 줘요.",
+        "without": "메라 AI 없이 계속하기",
+        "noCard": "체험에는 카드가 필요 없어요."
       }
     }
   },

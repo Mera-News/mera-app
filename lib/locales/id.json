@@ -394,17 +394,17 @@
         "line": "Cerita yang Anda ikuti ada di sini"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Hemat waktu Anda lebih banyak lagi",
+        "optional": "Opsional",
+        "published": "artikel diterbitkan di seluruh dunia hari ini",
+        "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
+        "never": "Anda tidak akan pernah sempat membaca semuanya",
+        "withNews": "Dengan Mera News",
+        "withNewsLine": "Gratis. Baca sesuai waktu Anda sendiri",
+        "withAi": "Dengan Mera AI",
+        "withAiLine": "Membaca dan menyaring beritanya untuk Anda",
+        "without": "Lanjutkan tanpa Mera AI",
+        "noCard": "Tidak perlu kartu pembayaran untuk uji coba."
       }
     }
   },

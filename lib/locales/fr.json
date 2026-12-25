@@ -413,17 +413,17 @@
         "line": "Vos actualités suivies se trouvent ici"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Gagnez encore plus de temps",
+        "optional": "Facultatif",
+        "published": "articles publiés dans le monde entier aujourd'hui",
+        "publishedNoCount": "Articles publiés dans le monde entier aujourd'hui",
+        "never": "Vous ne lirez jamais tout cela",
+        "withNews": "Avec Mera News",
+        "withNewsLine": "Gratuit. Lisez à votre rythme",
+        "withAi": "Avec Mera AI",
+        "withAiLine": "Mera AI lit les actualités et les filtre pour vous",
+        "without": "Continuer sans Mera AI",
+        "noCard": "Aucune carte n'est nécessaire pour l'essai."
       }
     }
   },

@@ -771,17 +771,17 @@
         "line": "Твоите следени Приказни се тука"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Мера Њуз",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Мера AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Мера AI",
-        "noCard": "No card needed for the trial."
+        "title": "Заштеди уште повеќе време",
+        "optional": "Незадолжително",
+        "published": "статии објавени денес ширум светот",
+        "publishedNoCount": "Статии објавени денес ширум светот",
+        "never": "Никогаш нема да прочиташ сè ова",
+        "withNews": "Со Мера Њуз",
+        "withNewsLine": "Бесплатно. Читај во свое темпо.",
+        "withAi": "Со Мера AI",
+        "withAiLine": "Ги чита и филтрира вестите за тебе.",
+        "without": "Продолжи без Мера AI",
+        "noCard": "За пробниот период не е потребна платежна картичка."
       }
     }
   },

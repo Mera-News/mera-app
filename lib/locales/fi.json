@@ -771,17 +771,17 @@
         "line": "Seuraamasi jutut löytyvät täältä"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Säästä vielä enemmän aikaa",
+        "optional": "Valinnainen",
+        "published": "artikkelia julkaistu tänään ympäri maailmaa",
+        "publishedNoCount": "Artikkeleita julkaistu tänään ympäri maailmaa",
+        "never": "Kaikkea tätä ei ehdi lukea kukaan",
+        "withNews": "Mera News mukana",
+        "withNewsLine": "Ilmainen. Lue omaan tahtiisi",
+        "withAi": "Mera AI mukana",
+        "withAiLine": "Lukee ja suodattaa uutiset puolestasi",
+        "without": "Jatka ilman Mera AI -palvelua",
+        "noCard": "Kokeiluun ei tarvita korttia."
       }
     }
   },

@@ -801,17 +801,17 @@
         "line": "Aquí están as túas Historias seguidas"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Aforra aínda máis tempo",
+        "optional": "Opcional",
+        "published": "artigos publicados hoxe en todo o mundo",
+        "publishedNoCount": "Artigos publicados hoxe en todo o mundo",
+        "never": "Nunca vas ler todo isto",
+        "withNews": "Con Mera News",
+        "withNewsLine": "Gratuíto. Lee ao teu ritmo",
+        "withAi": "Con Mera AI",
+        "withAiLine": "Lee e filtra as noticias por ti",
+        "without": "Seguir sen Mera AI",
+        "noCard": "Non fai falta tarxeta para a proba."
       }
     }
   },

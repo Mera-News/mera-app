@@ -771,17 +771,17 @@
         "line": "Sinu jälgitud lood on siin"
       },
       "trial": {
-        "title": "Save even more time",
-        "optional": "Optional",
-        "published": "articles published worldwide today",
-        "publishedNoCount": "Articles published worldwide today",
-        "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
-        "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
-        "without": "Continue without Mera AI",
-        "noCard": "No card needed for the trial."
+        "title": "Säästa veelgi rohkem aega",
+        "optional": "Valikuline",
+        "published": "artiklit avaldati täna üle maailma",
+        "publishedNoCount": "Artikleid avaldati täna üle maailma",
+        "never": "Sa ei jõua kunagi kõike seda lugeda",
+        "withNews": "Mera Newsiga",
+        "withNewsLine": "Tasuta. Loe omal ajal",
+        "withAi": "Mera AI-ga",
+        "withAiLine": "Loeb ja filtreerib uudised sinu eest",
+        "without": "Jäta Mera AI vahele",
+        "noCard": "Pangakaarti pole prooviks vaja."
       }
     }
   },
