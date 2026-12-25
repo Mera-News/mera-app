@@ -57,6 +57,23 @@ const MAX_PII_STRING_LEN = 200;
 const REDACTED_KEY_PATTERN =
   /email|token|statement|topics?|text|title|prompt|content|cookie|key|secret|password|authorization|reason|feedback|answer|appeal|query|claim|question|comment/i;
 
+// The safety net for free text in a MESSAGE, where the key scrub cannot reach. Our messages are plain
+// English, so a quoted part, or a word with a letter outside A-Z, is somebody's text. Unquoted English
+// still passes: a log line carries ids and counts, never words.
+const QUOTED =
+  /"[^"]*"|“[^”]*”|„[^“”]*[“”]|«[^»]*»|»[^«]*«|‘[^’]*’|「[^」]*」|『[^』]*』|`[^`]*`|(^|[^\p{L}\p{N}])'[^\n]*?'(?![\p{L}\p{N}])/gu;
+const FOREIGN_WORD = /[^\s:()[\]]*(?![A-Za-z])\p{L}[^\s:()[\]]*/gu;
+
+/** `keepNames` spares a one-word quoted name, as in an exception's `reading 'title'`. */
+function scrubMessage(message: string, keepNames = false): string {
+  return message
+    .replace(QUOTED, (match, before: string | undefined) => {
+      const quoted = match.slice(before?.length ?? 0);
+      return keepNames && /^.[\w.$-]*.$/.test(quoted) ? match : `${before ?? ''}[redacted]`;
+    })
+    .replace(FOREIGN_WORD, '[redacted]');
+}
+
 /**
  * In-place scrub of a free-form payload: denylisted keys are dropped outright,
  * over-long strings are replaced with a length marker, and nested objects AND
@@ -219,6 +236,7 @@ export function keepBreadcrumb<T extends ScrubbableCrumb & { type?: string }>(cr
   }
   const clean = scrubPublicationPageCrumb({ ...crumb, data });
   scrubEventValues(clean.data);
+  if (clean.message) clean.message = scrubMessage(clean.message);
   return clean;
 }
 
@@ -416,11 +434,19 @@ if (SENTRY_ENABLED) {
       // Scrub free-form extra payloads (response bodies, prompt metadata, etc.).
       if (event.extra) scrubPublicationPageCrumb({ data: event.extra });
       scrubEventValues(event.extra);
+      // Messages: the event's own, its grouping key, `logger.error`'s copy and each exception's.
+      if (event.message) event.message = scrubMessage(event.message);
+      if (event.fingerprint) event.fingerprint = event.fingerprint.map((part) => scrubMessage(part));
+      if (typeof event.extra?.message === 'string') event.extra.message = scrubMessage(event.extra.message);
+      for (const exception of event.exception?.values ?? []) {
+        if (exception.value) exception.value = scrubMessage(exception.value, true);
+      }
       // Scrub breadcrumb data values (logger.info/warn/debug push free-form data).
       if (event.breadcrumbs) {
         for (const crumb of event.breadcrumbs) {
           scrubPublicationPageCrumb(crumb);
           scrubEventValues(crumb.data);
+          if (crumb.message) crumb.message = scrubMessage(crumb.message);
         }
       }
       return event;
