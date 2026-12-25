@@ -187,7 +187,7 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
             <VStack className="items-center py-16 p-6" space="md" testID="explore-pub-empty">
                 <MaterialIcons name="article" size={48} color={colors.ink3} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
                 <Text size="md" className="text-ink-2 text-center">
-                    {emptyText ?? t('publicationPage.noLatest')}
+                    {state === 'offline' ? t('world.offline') : (emptyText ?? t('publicationPage.noLatest'))}
                 </Text>
             </VStack>
         );

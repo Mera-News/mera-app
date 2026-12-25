@@ -5,6 +5,7 @@ import React from 'react';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
+import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
 
 jest.mock('react-native-reanimated', () => {
     const { FlatList, View } = jest.requireActual('react-native');
@@ -25,6 +26,7 @@ jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => {
 });
 
 const EMPTY = 'No top stories in the last 48 hours.';
+const OFFLINE = "You're offline. World pages and search need a connection.";
 const hilversum = { countryCode: 'NL', region: 'North Holland', city: 'Hilversum', normalized: 'hilversum' };
 
 type Row = [string, 'CITY' | 'REGION'];
@@ -155,8 +157,54 @@ it('offline asks for nothing and loads when the link returns', async () => {
     useNetworkStore.setState({ isConnected: false } as never);
     pages = [[['a', 'CITY']]];
     await show();
-    await screen.findByTestId('explore-pub-empty');
+    await screen.findByText(OFFLINE);
+    expect(screen.queryByText(EMPTY)).toBeNull();
     expect(requests).toHaveLength(0);
     await act(async () => { useNetworkStore.setState({ isConnected: true } as never); });
     await waitFor(() => expect(screen.getByTestId('row-a')).toBeTruthy());
+});
+
+describe('the publication list, which shares the empty states', () => {
+    const showPublication = () => render(<PublicationArticleList publisherId="p1" active headerHeight={0} bottomClearance={0} />);
+    const answer = (failed: boolean) =>
+        server.use(
+            graphql.query('GetArticlesForPublisher', () =>
+                HttpResponse.json(
+                    failed
+                        ? { errors: [{ message: 'boom' }] }
+                        : {
+                              data: {
+                                  articlesForPublisher: {
+                                      __typename: 'ArticlesForPublicationSourceResponse',
+                                      articles: [],
+                                      pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 20 },
+                                      itemCursors: [],
+                                  },
+                              },
+                          },
+                ),
+            ),
+        );
+    const NONE = 'No recent articles from this source.';
+
+    it('offline says so, not that there is no news', async () => {
+        useNetworkStore.setState({ isConnected: false } as never);
+        await showPublication();
+        await screen.findByText(OFFLINE);
+        expect(screen.queryByText(NONE)).toBeNull();
+    });
+
+    it('a failed load offers Try again, not that there is no news', async () => {
+        answer(true);
+        await showPublication();
+        await screen.findByTestId('explore-pub-error');
+        expect(screen.getByTestId('explore-pub-retry')).toBeTruthy();
+        expect(screen.queryByText(NONE)).toBeNull();
+    });
+
+    it('a load that succeeded empty says there is no news', async () => {
+        answer(false);
+        await showPublication();
+        await screen.findByText(NONE);
+    });
 });
