@@ -25,14 +25,16 @@ jest.mock('@/components/custom/nav/PagePager', () => ({
 jest.mock('@/lib/motion-gate', () => ({ useMotionAllowed: () => false }));
 jest.mock('@/lib/navigation/resume-spot', () => ({ noteActivePage: jest.fn() }));
 
-import { fireEvent, screen as rendered } from '@testing-library/react-native';
-import { Stack } from 'expo-router';
+import { act, fireEvent, screen as rendered } from '@testing-library/react-native';
+import { Stack, useFocusEffect } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 import { renderRouter } from 'expo-router/testing-library';
-import React, { useRef } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
+import { Text } from 'react-native';
 
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import TabPages from '@/components/custom/nav/TabPages';
+import { setPendingPage } from '@/components/custom/nav/navigate-to-page';
 import type { PageId, TabId } from '@/components/custom/nav/page-registry';
 
 const scrolls: string[] = [];
@@ -89,4 +91,36 @@ it.each([
   await press(first);
   await press(first);
   expect(scrolls).toEqual([first, later, first]);
+});
+
+// Explore is mounted by the native bar before it is ever seen, and only knows the reader's countries
+// once it is focused: the page a shortcut asked for appears after the focus, not with it.
+function Explore() {
+  const [pages, setPages] = useState<PageId[]>(['world']);
+  useFocusEffect(
+    useCallback(() => {
+      const timer = setTimeout(() => setPages(['world', 'country:NLD']), 0);
+      return () => clearTimeout(timer);
+    }, []),
+  );
+  return <TabPages tab="world" pages={pages.map((id) => ({ id, label: id }))} renderPage={({ pageId }) => <Text>shows {pageId}</Text>} />;
+}
+
+it.each([
+  ['a page asked for on the first visit opens once it exists', 'country:NLD' as PageId, 'shows country:NLD'],
+  ['a plain first visit opens World', null, 'shows world'],
+])('%s', async (_name, page, shown) => {
+  await renderRouter(
+    {
+      _layout: () => <NativeTabs>{['feed', 'world'].map((name) => <NativeTabs.Trigger key={name} name={name} />)}</NativeTabs>,
+      'feed/_layout': () => <Stack />,
+      'feed/index': screen('feed', 'feed'),
+      'world/_layout': () => <Stack />,
+      'world/index': Explore,
+    },
+    { initialUrl: '/feed' },
+  );
+  if (page) await act(async () => { setPendingPage(page); });
+  await press('world');
+  expect(await rendered.findByText(shown)).toBeTruthy();
 });

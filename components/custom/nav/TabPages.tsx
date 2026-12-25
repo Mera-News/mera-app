@@ -12,8 +12,8 @@
 //    focused (tab focused, nothing pushed over it in the tab's stack).
 //  - Page requests arrive through navigate-to-page's one-shot pending store
 //    (`navigateToPage`: shortcuts, redirect stubs, deep links), taken on
-//    focus, or at once while focused. A plain tap on the tab keeps the page
-//    it was on.
+//    focus, or at once while focused, and only once its page is in the set.
+//    A plain tap on the tab keeps the page it was on.
 //  - The surface is reported for the Mera button and the jump-origin Back.
 //  - One collapsing header for all pages, as the Dashboard had: a page change
 //    reveals it and resets its scroll origin (pages keep their own offsets).
@@ -115,20 +115,25 @@ const TabPages: React.FC<TabPagesProps> = ({
     (id: PageId) => {
       setRemoving(false);
       if (id !== activeId) {
+        // The reader chose a page: an unanswered request no longer applies.
+        consumePendingPage(tab);
         void hapticSelection();
         bumpTranslationEpoch(`page:${id}`);
       }
       select(id);
     },
-    [activeId, select],
+    [activeId, select, tab],
   );
 
   // ── Requests from elsewhere: a page ──
   const request = usePendingPageRequest();
   useEffect(() => {
     if (!focused || ids.length === 0) return;
-    const req = consumePendingPage(tab);
-    if (req && ids.includes(req.page)) select(req.page);
+    // Left in place until its page exists: countries and followed publications load after the focus.
+    const wanted = peekPendingPage(tab);
+    if (!wanted || !ids.includes(wanted)) return;
+    consumePendingPage(tab);
+    select(wanted);
   }, [focused, request, ids, tab, select]);
 
   // ── Surface for the Mera button and the jump-origin Back ──
