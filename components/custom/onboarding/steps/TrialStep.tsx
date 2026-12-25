@@ -118,7 +118,7 @@ export default function TrialStep({ offer, offered, gone, articleCount, onBack, 
                             </Text>
                         ) : null}
                         <Text {...scale} style={text(count ? 17 : 22, c.ink, '600')}>
-                            {t(count ? 'onboarding.v2.trial.published' : 'onboarding.v2.trial.publishedNoCount')}
+                            {count ? t('onboarding.v2.trial.published', { count: articleCount ?? 0 }) : t('onboarding.v2.trial.publishedNoCount')}
                         </Text>
                     </Cue>
                     <Cue clock={clock} from={CUE.never}>
