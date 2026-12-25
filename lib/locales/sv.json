@@ -776,10 +776,10 @@
         "published": "artiklar publicerade över hela världen idag",
         "publishedNoCount": "Artiklar publicerade över hela världen idag",
         "never": "Du hinner aldrig läsa allt det här",
-        "withNews": "Med Mera News",
-        "withNewsLine": "Gratis. Läs när det passar dig",
+        "withNews": "Mera News, gratis",
+        "withNewsLine": "Läs nyheter i din egen takt",
         "withAi": "Med Mera AI",
-        "withAiLine": "Läser och filtrerar nyheterna åt dig",
+        "withAiLine": "Läser och filtrerar nyheter åt dig",
         "without": "Fortsätt utan Mera AI",
         "noCard": "Inget kort behövs för provperioden."
       }

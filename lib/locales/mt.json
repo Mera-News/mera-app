@@ -866,10 +866,10 @@
         "published": "artiklu ppubblikat madwar id-dinja illum",
         "publishedNoCount": "Artikli ppubblikati madwar id-dinja illum",
         "never": "Qatt ma tkun tista' taqra dan kollu",
-        "withNews": "Ma' Mera News",
-        "withNewsLine": "Bla ħlas. Aqra fil-pass tiegħek",
+        "withNews": "Mera News, b'xejn",
+        "withNewsLine": "Aqra l-aħbarijiet meta tixtieq, bil-pass tiegħek.",
         "withAi": "Ma' Mera AI",
-        "withAiLine": "Jaqrahom u jiffiltrahom għalik.",
+        "withAiLine": "Taqra u tiffiltra l-aħbarijiet għalik.",
         "without": "Kompli mingħajr Mera AI",
         "noCard": "M'hemmx bżonn karta tal-bank għall-prova."
       }

@@ -86,7 +86,7 @@ it('a reader who can have the trial sees it, with the live count, and can go on 
     await onTrial();
     expect((await screen.findByTestId('setup-trial-count')).props.children).toBe('152,843');
     expect(screen.getByText('articles published worldwide today')).toBeTruthy();
-    for (const text of ['Save even more time', 'Optional', 'You will never read all this', 'With Mera News', 'With Mera AI', 'No card needed for the trial.']) {
+    for (const text of ['Save even more time', 'Optional', 'You will never read all this', 'Mera News, free', 'With Mera AI', 'No card needed for the trial.']) {
         expect(screen.getByText(text)).toBeTruthy();
     }
     await press('setup-trial-continue');

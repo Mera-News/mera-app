@@ -776,10 +776,10 @@
         "published": "cikk jelent meg ma világszerte",
         "publishedNoCount": "Cikkek jelentek meg ma világszerte",
         "never": "Soha nem fogod mindet elolvasni",
-        "withNews": "Mera News-zal",
-        "withNewsLine": "Ingyenes. Olvasd a saját tempódban",
+        "withNews": "Mera News, ingyen",
+        "withNewsLine": "Olvasd a híreket a saját tempódban",
         "withAi": "Mera AI-val",
-        "withAiLine": "Elolvassa és helyetted szűri",
+        "withAiLine": "Helyetted olvassa és szűri a híreket",
         "without": "Folytatás Mera AI nélkül",
         "noCard": "A próbaidőszakhoz nem kell bankkártya."
       }

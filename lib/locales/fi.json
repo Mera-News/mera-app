@@ -776,10 +776,10 @@
         "published": "artikkelia julkaistu tänään ympäri maailmaa",
         "publishedNoCount": "Artikkeleita julkaistu tänään ympäri maailmaa",
         "never": "Kaikkea tätä ei ehdi lukea kukaan",
-        "withNews": "Mera News mukana",
-        "withNewsLine": "Ilmainen. Lue omaan tahtiisi",
+        "withNews": "Mera News, ilmainen",
+        "withNewsLine": "Lue uutisia omaan tahtiisi milloin vain",
         "withAi": "Mera AI mukana",
-        "withAiLine": "Lukee ja suodattaa uutiset puolestasi",
+        "withAiLine": "Lukee ja suodattaa uutisia puolestasi",
         "without": "Jatka ilman Mera AI -palvelua",
         "noCard": "Kokeiluun ei tarvita korttia."
       }

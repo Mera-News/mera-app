@@ -412,10 +412,10 @@
         "published": "makale dünya genelinde bugün yayımlandı",
         "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
         "never": "Bunların hepsini hiçbir zaman okuyamazsın",
-        "withNews": "Mera News ile",
-        "withNewsLine": "Ücretsiz. Kendi hızında oku.",
+        "withNews": "Mera News, ücretsiz",
+        "withNewsLine": "Haberleri kendi zamanında oku",
         "withAi": "Mera AI ile",
-        "withAiLine": "Haberleri senin için okur ve filtreler",
+        "withAiLine": "Haberleri senin için okur ve süzer",
         "without": "Mera AI olmadan devam et",
         "noCard": "Deneme için kart gerekmez."
       }

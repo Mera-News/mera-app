@@ -779,10 +779,10 @@
         "published": "articles published worldwide today",
         "publishedNoCount": "Articles published worldwide today",
         "never": "You will never read all this",
-        "withNews": "With Mera News",
-        "withNewsLine": "Free. Read in your own time",
+        "withNews": "Mera News, free",
+        "withNewsLine": "Read news in your own time",
         "withAi": "With Mera AI",
-        "withAiLine": "Reads and filters it for you",
+        "withAiLine": "Reads and filters news for you",
         "without": "Continue without Mera AI",
         "noCard": "No card needed for the trial."
       }

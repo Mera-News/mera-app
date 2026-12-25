@@ -895,10 +895,10 @@
         "published": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "publishedNoCount": "Erthyglau a gyhoeddwyd ledled y byd heddiw",
         "never": "Ni fyddwch byth yn darllen hyn i gyd",
-        "withNews": "Gyda Mera News",
-        "withNewsLine": "Am ddim. Darllen yn eich amser eich hun",
+        "withNews": "Mera News, am ddim",
+        "withNewsLine": "Darllenwch newyddion yn eich amser eich hun",
         "withAi": "Gyda Mera AI",
-        "withAiLine": "Yn darllen ac yn hidlo'r newyddion ar eich rhan",
+        "withAiLine": "Mae'n darllen ac yn hidlo newyddion i chi",
         "without": "Parhau heb Mera AI",
         "noCard": "Dim angen cerdyn ar gyfer y treial."
       }

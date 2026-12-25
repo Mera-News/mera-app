@@ -806,10 +806,10 @@
         "published": "articles publicats arreu del món avui",
         "publishedNoCount": "Articles publicats arreu del món avui",
         "never": "Mai no podràs llegir-ho tot",
-        "withNews": "Amb Mera News",
-        "withNewsLine": "Gratuït. Llegeix al teu ritme",
+        "withNews": "Mera News, gratis",
+        "withNewsLine": "Llegeix les notícies quan vulguis, al teu ritme.",
         "withAi": "Amb Mera AI",
-        "withAiLine": "Les llegeix i les filtra per tu",
+        "withAiLine": "Llegeix i filtra les notícies per tu.",
         "without": "Continua sense Mera AI",
         "noCard": "No cal targeta per a la prova."
       }

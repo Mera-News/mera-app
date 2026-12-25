@@ -8,10 +8,10 @@
           "published": "articles published worldwide today",
           "publishedNoCount": "Articles published worldwide today",
           "never": "You will never read all this",
-          "withNews": "With Mera News",
-          "withNewsLine": "Free. Read in your own time",
+          "withNews": "Mera News, free",
+          "withNewsLine": "Read news in your own time",
           "withAi": "With Mera AI",
-          "withAiLine": "Reads and filters it for you",
+          "withAiLine": "Reads and filters news for you",
           "without": "Continue without Mera AI",
           "noCard": "No card needed for the trial."
         }
@@ -27,10 +27,10 @@
           "published": "artikels wat vandag wêreldwyd gepubliseer is",
           "publishedNoCount": "Artikels wat vandag wêreldwyd gepubliseer is",
           "never": "Jy sal nooit al hierdie nuus lees nie",
-          "withNews": "Met Mera News",
-          "withNewsLine": "Gratis. Lees in jou eie tyd",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Lees nuus op jou eie tyd",
           "withAi": "Met Mera KI",
-          "withAiLine": "Lees en filtreer dit vir jou",
+          "withAiLine": "Lees en filtreer nuus vir jou",
           "without": "Gaan voort sonder Mera KI",
           "noCard": "Geen kaart nodig vir die proef nie."
         }
@@ -46,8 +46,8 @@
           "published": "مقالة نُشرت حول العالم اليوم",
           "publishedNoCount": "مقالات نُشرت حول العالم اليوم",
           "never": "لن تقرأ كل هذا أبدًا",
-          "withNews": "مع ميرا نيوز",
-          "withNewsLine": "مجاني. اقرأ في الوقت الذي يناسبك",
+          "withNews": "ميرا نيوز، مجانًا",
+          "withNewsLine": "اقرأ الأخبار متى شئت وبالوتيرة التي تناسبك",
           "withAi": "مع ميرا AI",
           "withAiLine": "يقرأ الأخبار ويصفّيها لك",
           "without": "المتابعة دون ميرا AI",
@@ -65,8 +65,8 @@
           "published": "артыкулаў апублікавана па ўсім свеце сёння",
           "publishedNoCount": "Артыкулы, апублікаваныя па ўсім свеце сёння",
           "never": "Вы ніколі не прачытаеце ўсё гэта",
-          "withNews": "З Мера Ньюз",
-          "withNewsLine": "Бясплатна. Чытайце ў свой час",
+          "withNews": "Мера Ньюз, бясплатна",
+          "withNewsLine": "Чытайце навіны, калі вам зручна",
           "withAi": "З Мера AI",
           "withAiLine": "Чытае і фільтруе навіны для вас",
           "without": "Працягнуць без Мера AI",
@@ -84,10 +84,10 @@
           "published": "статии, публикувани днес по целия свят",
           "publishedNoCount": "Статии, публикувани днес по целия свят",
           "never": "Никога няма да прочетеш всичко това",
-          "withNews": "С Мера Нюз",
-          "withNewsLine": "Безплатно. Чети, когато ти е удобно.",
+          "withNews": "Мера Нюз, безплатно",
+          "withNewsLine": "Чети новините, когато ти е удобно, в свое темпо",
           "withAi": "С Мера AI",
-          "withAiLine": "Чете и филтрира новините вместо теб.",
+          "withAiLine": "Чете и филтрира новините за теб",
           "without": "Продължи без Мера AI",
           "noCard": "За пробния период не е нужна банкова карта."
         }
@@ -103,10 +103,10 @@
           "published": "টি সংবাদ আজ বিশ্বজুড়ে প্রকাশিত",
           "publishedNoCount": "আজ বিশ্বজুড়ে প্রকাশিত সংবাদ",
           "never": "এই সবটুকু আপনি কখনোই পড়তে পারবেন না",
-          "withNews": "মেরা নিউজ সহ",
-          "withNewsLine": "বিনামূল্যে। নিজের সময়মতো পড়ুন",
+          "withNews": "মেরা নিউজ, বিনামূল্যে",
+          "withNewsLine": "নিজের সময়মতো খবর পড়ুন",
           "withAi": "মেরা AI সহ",
-          "withAiLine": "সংবাদ পড়ে ও ছেঁকে দেয়",
+          "withAiLine": "আপনার জন্য খবর পড়ে ও ছেঁকে দেয়",
           "without": "মেরা AI ছাড়া চালিয়ে যান",
           "noCard": "ট্রায়ালের জন্য কার্ডের প্রয়োজন নেই।"
         }
@@ -122,10 +122,10 @@
           "published": "articles publicats arreu del món avui",
           "publishedNoCount": "Articles publicats arreu del món avui",
           "never": "Mai no podràs llegir-ho tot",
-          "withNews": "Amb Mera News",
-          "withNewsLine": "Gratuït. Llegeix al teu ritme",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Llegeix les notícies quan vulguis, al teu ritme.",
           "withAi": "Amb Mera AI",
-          "withAiLine": "Les llegeix i les filtra per tu",
+          "withAiLine": "Llegeix i filtra les notícies per tu.",
           "without": "Continua sense Mera AI",
           "noCard": "No cal targeta per a la prova."
         }
@@ -141,10 +141,10 @@
           "published": "článků publikováno dnes na celém světě",
           "publishedNoCount": "Články publikované dnes na celém světě",
           "never": "Nikdy nepřečteš všechno",
-          "withNews": "S Mera News",
-          "withNewsLine": "Zdarma. Čti, kdy se ti hodí",
+          "withNews": "Mera News, zdarma",
+          "withNewsLine": "Čti zprávy, kdykoli chceš, vlastním tempem",
           "withAi": "S Mera AI",
-          "withAiLine": "Čte a filtruje je za tebe",
+          "withAiLine": "Čte a filtruje zprávy pro tebe",
           "without": "Pokračovat bez Mera AI",
           "noCard": "Na zkušební verzi nepotřebuješ platební kartu."
         }
@@ -160,10 +160,10 @@
           "published": "erthygl a gyhoeddwyd ledled y byd heddiw",
           "publishedNoCount": "Erthyglau a gyhoeddwyd ledled y byd heddiw",
           "never": "Ni fyddwch byth yn darllen hyn i gyd",
-          "withNews": "Gyda Mera News",
-          "withNewsLine": "Am ddim. Darllen yn eich amser eich hun",
+          "withNews": "Mera News, am ddim",
+          "withNewsLine": "Darllenwch newyddion yn eich amser eich hun",
           "withAi": "Gyda Mera AI",
-          "withAiLine": "Yn darllen ac yn hidlo'r newyddion ar eich rhan",
+          "withAiLine": "Mae'n darllen ac yn hidlo newyddion i chi",
           "without": "Parhau heb Mera AI",
           "noCard": "Dim angen cerdyn ar gyfer y treial."
         }
@@ -179,10 +179,10 @@
           "published": "artikler udgivet i hele verden i dag",
           "publishedNoCount": "Artikler udgivet i hele verden i dag",
           "never": "Du når aldrig at læse det hele",
-          "withNews": "Med Mera News",
-          "withNewsLine": "Gratis. Læs i dit eget tempo",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Læs nyheder i dit eget tempo, når det passer dig.",
           "withAi": "Med Mera AI",
-          "withAiLine": "Læser og filtrerer det for dig",
+          "withAiLine": "Læser og filtrerer nyheder for dig",
           "without": "Fortsæt uden Mera AI",
           "noCard": "Intet kort nødvendigt til prøveperioden."
         }
@@ -198,10 +198,10 @@
           "published": "Artikel heute weltweit veröffentlicht",
           "publishedNoCount": "Artikel heute weltweit veröffentlicht",
           "never": "Du wirst nie alles davon lesen können",
-          "withNews": "Mit Mera News",
-          "withNewsLine": "Kostenlos. Lies in deinem eigenen Tempo",
+          "withNews": "Mera News, kostenlos",
+          "withNewsLine": "Lies Nachrichten in deinem Tempo",
           "withAi": "Mit Mera AI",
-          "withAiLine": "Liest und filtert für dich",
+          "withAiLine": "Liest und filtert Nachrichten für dich",
           "without": "Weiter ohne Mera AI",
           "noCard": "Für den Test brauchst du keine Zahlungskarte."
         }
@@ -217,10 +217,10 @@
           "published": "άρθρα δημοσιεύτηκαν σε όλο τον κόσμο σήμερα",
           "publishedNoCount": "Άρθρα δημοσιεύτηκαν σε όλο τον κόσμο σήμερα",
           "never": "Δεν θα διαβάσεις ποτέ όλα αυτά",
-          "withNews": "Με τη Μέρα Νιουζ",
-          "withNewsLine": "Δωρεάν. Διάβασε με τον δικό σου ρυθμό",
+          "withNews": "Μέρα Νιουζ, δωρεάν",
+          "withNewsLine": "Διάβασε τις ειδήσεις με τον δικό σου ρυθμό",
           "withAi": "Με τη Μέρα AI",
-          "withAiLine": "Η Μέρα AI το διαβάζει και το φιλτράρει για σένα",
+          "withAiLine": "Διαβάζει και φιλτράρει τις ειδήσεις για σένα",
           "without": "Συνέχεια χωρίς Μέρα AI",
           "noCard": "Δεν χρειάζεται κάρτα για τη δοκιμή."
         }
@@ -236,10 +236,10 @@
           "published": "artikoloj publikigitaj tutmonde hodiaŭ",
           "publishedNoCount": "Artikoloj publikigitaj tutmonde hodiaŭ",
           "never": "Vi neniam legos ĉion ĉi",
-          "withNews": "Kun Mera News",
-          "withNewsLine": "Senpaga. Legu en via propra tempo",
+          "withNews": "Mera News, senpaga",
+          "withNewsLine": "Legu novaĵojn kiam vi volas, laŭ via propra rapido.",
           "withAi": "Kun Mera AI",
-          "withAiLine": "Legas kaj filtras ĝin por vi",
+          "withAiLine": "Legas kaj filtras novaĵojn por vi.",
           "without": "Daŭrigi sen Mera AI",
           "noCard": "Por la provo ne necesas bankkarto."
         }
@@ -255,10 +255,10 @@
           "published": "artículos publicados hoy en todo el mundo",
           "publishedNoCount": "Artículos publicados hoy en todo el mundo",
           "never": "Nunca podrás leer todo esto",
-          "withNews": "Con Mera News",
-          "withNewsLine": "Gratis. Léelo a tu propio ritmo",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Lee las noticias cuando quieras, a tu ritmo",
           "withAi": "Con Mera AI",
-          "withAiLine": "Lo lee y lo filtra por ti",
+          "withAiLine": "Lee y filtra las noticias por ti",
           "without": "Continuar sin Mera AI",
           "noCard": "No necesitas tarjeta para la prueba."
         }
@@ -274,10 +274,10 @@
           "published": "artiklit avaldati täna üle maailma",
           "publishedNoCount": "Artikleid avaldati täna üle maailma",
           "never": "Sa ei jõua kunagi kõike seda lugeda",
-          "withNews": "Mera Newsiga",
-          "withNewsLine": "Tasuta. Loe omal ajal",
+          "withNews": "Mera News, tasuta",
+          "withNewsLine": "Loe uudiseid, millal sulle sobib",
           "withAi": "Mera AI-ga",
-          "withAiLine": "Loeb ja filtreerib uudised sinu eest",
+          "withAiLine": "Loeb ja filtreerib sinu jaoks uudiseid",
           "without": "Jäta Mera AI vahele",
           "noCard": "Pangakaarti pole prooviks vaja."
         }
@@ -293,10 +293,10 @@
           "published": "مقاله امروز در سراسر جهان منتشر شده است",
           "publishedNoCount": "مقالاتی که امروز در سراسر جهان منتشر شده‌اند",
           "never": "هرگز همه‌ی این‌ها را نخواهید خواند",
-          "withNews": "با میرا نیوز",
-          "withNewsLine": "رایگان. در زمان دلخواه خودتان بخوانید",
+          "withNews": "میرا نیوز، رایگان",
+          "withNewsLine": "خبرها را هر زمان که بخواهید، با سرعت خودتان بخوانید",
           "withAi": "با میرا AI",
-          "withAiLine": "آن را برای شما می‌خواند و فیلتر می‌کند",
+          "withAiLine": "خبرها را برای شما می‌خواند و فیلتر می‌کند",
           "without": "ادامه بدون میرا AI",
           "noCard": "برای امتحان به کارت بانکی نیاز نیست."
         }
@@ -312,10 +312,10 @@
           "published": "artikkelia julkaistu tänään ympäri maailmaa",
           "publishedNoCount": "Artikkeleita julkaistu tänään ympäri maailmaa",
           "never": "Kaikkea tätä ei ehdi lukea kukaan",
-          "withNews": "Mera News mukana",
-          "withNewsLine": "Ilmainen. Lue omaan tahtiisi",
+          "withNews": "Mera News, ilmainen",
+          "withNewsLine": "Lue uutisia omaan tahtiisi milloin vain",
           "withAi": "Mera AI mukana",
-          "withAiLine": "Lukee ja suodattaa uutiset puolestasi",
+          "withAiLine": "Lukee ja suodattaa uutisia puolestasi",
           "without": "Jatka ilman Mera AI -palvelua",
           "noCard": "Kokeiluun ei tarvita korttia."
         }
@@ -331,10 +331,10 @@
           "published": "articles publiés dans le monde entier aujourd'hui",
           "publishedNoCount": "Articles publiés dans le monde entier aujourd'hui",
           "never": "Vous ne lirez jamais tout cela",
-          "withNews": "Avec Mera News",
-          "withNewsLine": "Gratuit. Lisez à votre rythme",
+          "withNews": "Mera News, gratuit",
+          "withNewsLine": "Lisez l'actualité quand vous voulez, à votre rythme",
           "withAi": "Avec Mera AI",
-          "withAiLine": "Mera AI lit les actualités et les filtre pour vous",
+          "withAiLine": "Lit et filtre les actualités pour vous",
           "without": "Continuer sans Mera AI",
           "noCard": "Aucune carte n'est nécessaire pour l'essai."
         }
@@ -350,8 +350,8 @@
           "published": "alt foilsithe ar fud an domhain inniu",
           "publishedNoCount": "Altanna foilsithe ar fud an domhain inniu",
           "never": "Ní léifidh tú an méid seo go léir riamh",
-          "withNews": "Le Mera News",
-          "withNewsLine": "Saor in aisce. Léigh in do chuid ama féin",
+          "withNews": "Mera News, saor in aisce",
+          "withNewsLine": "Léigh an nuacht nuair is mian leat, ag do luas féin",
           "withAi": "Le Mera AI",
           "withAiLine": "Léann agus scagann sé an nuacht duit",
           "without": "Lean ar aghaidh gan Mera AI",
@@ -369,10 +369,10 @@
           "published": "artigos publicados hoxe en todo o mundo",
           "publishedNoCount": "Artigos publicados hoxe en todo o mundo",
           "never": "Nunca vas ler todo isto",
-          "withNews": "Con Mera News",
-          "withNewsLine": "Gratuíto. Lee ao teu ritmo",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Le as noticias cando queiras, ao teu ritmo.",
           "withAi": "Con Mera AI",
-          "withAiLine": "Lee e filtra as noticias por ti",
+          "withAiLine": "Lee e filtra as noticias por ti.",
           "without": "Seguir sen Mera AI",
           "noCard": "Non fai falta tarxeta para a proba."
         }
@@ -388,10 +388,10 @@
           "published": "લેખ આજે દુનિયાભરમાં પ્રકાશિત થયા",
           "publishedNoCount": "આજે દુનિયાભરમાં લેખ પ્રકાશિત થયા",
           "never": "આ બધું કોઈ પણ વ્યક્તિ વાંચી શકે નહીં",
-          "withNews": "મેરા ન્યૂઝ સાથે",
-          "withNewsLine": "મફત. તમારી પોતાની ગતિએ વાંચો",
+          "withNews": "મેરા ન્યૂઝ, મફત",
+          "withNewsLine": "તમારા પોતાના સમયે સમાચાર વાંચો",
           "withAi": "મેરા AI સાથે",
-          "withAiLine": "તમારા માટે સમાચાર વાંચે અને ફિલ્ટર કરે છે",
+          "withAiLine": "તમારા માટે સમાચાર વાંચે છે અને ફિલ્ટર કરે છે",
           "without": "મેરા AI વગર આગળ વધો",
           "noCard": "ટ્રાયલ માટે બેંક કાર્ડની જરૂર નથી."
         }
@@ -407,10 +407,10 @@
           "published": "כתבות שפורסמו ברחבי העולם היום",
           "publishedNoCount": "כתבות שפורסמו ברחבי העולם היום",
           "never": "לעולם לא תצליח לקרוא את כל זה",
-          "withNews": "עם מירה ניוז",
-          "withNewsLine": "חינם. קרא בקצב שלך",
+          "withNews": "מירה ניוז, בחינם",
+          "withNewsLine": "לקרוא חדשות בזמן ובקצב שנוחים לך",
           "withAi": "עם מירה AI",
-          "withAiLine": "קוראת ומסננת אותן בשבילך",
+          "withAiLine": "קוראת ומסננת חדשות בשבילך",
           "without": "המשך בלי מירה AI",
           "noCard": "לא צריך כרטיס אשראי לתקופת הניסיון."
         }
@@ -426,10 +426,10 @@
           "published": "आज दुनिया भर में प्रकाशित हुए लेख",
           "publishedNoCount": "आज दुनिया भर में प्रकाशित हुए लेख",
           "never": "आप यह सब कभी नहीं पढ़ पाएँगे",
-          "withNews": "मेरा न्यूज़ के साथ",
-          "withNewsLine": "मुफ़्त। अपने समय पर पढ़ें",
+          "withNews": "मेरा न्यूज़, मुफ़्त",
+          "withNewsLine": "अपने समय पर समाचार पढ़ें",
           "withAi": "मेरा AI के साथ",
-          "withAiLine": "आपके लिए इसे पढ़ता और छाँटता है",
+          "withAiLine": "आपके लिए समाचार पढ़ता और छाँटता है",
           "without": "मेरा AI के बिना जारी रखें",
           "noCard": "ट्रायल के लिए कार्ड नहीं चाहिए।"
         }
@@ -445,10 +445,10 @@
           "published": "članaka objavljeno diljem svijeta danas",
           "publishedNoCount": "Članci objavljeni diljem svijeta danas",
           "never": "Sve ovo nikada nećeš pročitati",
-          "withNews": "S Mera News",
-          "withNewsLine": "Besplatno. Čitaj u svom tempu",
+          "withNews": "Mera News, besplatno",
+          "withNewsLine": "Čitaj vijesti kad god želiš, svojim tempom.",
           "withAi": "S Mera AI",
-          "withAiLine": "Čita i filtrira vijesti za tebe",
+          "withAiLine": "Čita i filtrira vijesti za tebe.",
           "without": "Nastavi bez Mera AI",
           "noCard": "Za probni period nije potrebna bankovna kartica."
         }
@@ -464,10 +464,10 @@
           "published": "atik pibliye atravè mond lan jodi a",
           "publishedNoCount": "Atik ki pibliye atravè mond lan jodi a",
           "never": "Ou p ap janm ka li tout bagay sa a",
-          "withNews": "Ak Mera News",
-          "withNewsLine": "Gratis. Li nan pwòp ritym ou.",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Li nouvèl lè ou vle, nan pwòp vitès ou.",
           "withAi": "Ak Mera AI",
-          "withAiLine": "Li li epi filtre l pou ou.",
+          "withAiLine": "Li epi filtre nouvèl yo pou ou.",
           "without": "Kontinye san Mera AI",
           "noCard": "Pa bezwen kat bank pou esè gratis la."
         }
@@ -483,10 +483,10 @@
           "published": "cikk jelent meg ma világszerte",
           "publishedNoCount": "Cikkek jelentek meg ma világszerte",
           "never": "Soha nem fogod mindet elolvasni",
-          "withNews": "Mera News-zal",
-          "withNewsLine": "Ingyenes. Olvasd a saját tempódban",
+          "withNews": "Mera News, ingyen",
+          "withNewsLine": "Olvasd a híreket a saját tempódban",
           "withAi": "Mera AI-val",
-          "withAiLine": "Elolvassa és helyetted szűri",
+          "withAiLine": "Helyetted olvassa és szűri a híreket",
           "without": "Folytatás Mera AI nélkül",
           "noCard": "A próbaidőszakhoz nem kell bankkártya."
         }
@@ -502,10 +502,10 @@
           "published": "artikel diterbitkan di seluruh dunia hari ini",
           "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
           "never": "Anda tidak akan pernah sempat membaca semuanya",
-          "withNews": "Dengan Mera News",
-          "withNewsLine": "Gratis. Baca sesuai waktu Anda sendiri",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Baca berita sesuai waktu Anda",
           "withAi": "Dengan Mera AI",
-          "withAiLine": "Membaca dan menyaring beritanya untuk Anda",
+          "withAiLine": "Membaca dan menyaring berita untuk Anda",
           "without": "Lanjutkan tanpa Mera AI",
           "noCard": "Tidak perlu kartu pembayaran untuk uji coba."
         }
@@ -521,10 +521,10 @@
           "published": "greinar birtar um allan heim í dag",
           "publishedNoCount": "Greinar birtar um allan heim í dag",
           "never": "Þú nærð aldrei að lesa þetta allt",
-          "withNews": "Með Mera News",
-          "withNewsLine": "Ókeypis. Lestu á þínum hraða",
+          "withNews": "Mera News, ókeypis",
+          "withNewsLine": "Lestu fréttir á þínum eigin hraða",
           "withAi": "Með Mera AI",
-          "withAiLine": "Les og síar fréttirnar fyrir þig",
+          "withAiLine": "Les og síar fréttir fyrir þig",
           "without": "Halda áfram án Mera AI",
           "noCard": "Þú þarft ekki greiðslukort fyrir prufuna."
         }
@@ -540,10 +540,10 @@
           "published": "articoli pubblicati oggi in tutto il mondo",
           "publishedNoCount": "Articoli pubblicati oggi in tutto il mondo",
           "never": "Non riuscirai mai a leggere tutto questo",
-          "withNews": "Con Mera News",
-          "withNewsLine": "Gratis. Leggi con calma, quando vuoi.",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Leggi le notizie quando vuoi, al tuo ritmo",
           "withAi": "Con Mera AI",
-          "withAiLine": "Legge e filtra le notizie per te.",
+          "withAiLine": "Legge e filtra le notizie per te",
           "without": "Continua senza Mera AI",
           "noCard": "Per la prova non serve la carta di credito."
         }
@@ -559,10 +559,10 @@
           "published": "件の記事が本日、世界中で公開されました",
           "publishedNoCount": "本日世界中で公開された記事",
           "never": "すべてを読むのは誰にとっても無理です",
-          "withNews": "メラニュースで",
-          "withNewsLine": "無料です。好きなときに、自分のペースで読めます",
+          "withNews": "メラニュース、無料",
+          "withNewsLine": "好きなときに、自分のペースでニュースを読めます",
           "withAi": "メラ AIで",
-          "withAiLine": "ニュースを読んで、絞り込んでくれます",
+          "withAiLine": "ニュースを読み、絞り込んでくれます",
           "without": "メラ AI なしで続ける",
           "noCard": "お支払い用のカードは必要ありません。"
         }
@@ -578,10 +578,10 @@
           "published": "სტატია დღეს მთელ მსოფლიოში გამოქვეყნდა",
           "publishedNoCount": "დღეს მსოფლიოში გამოქვეყნებული სტატიები",
           "never": "ამ ყველაფერს არასდროს წაიკითხავთ",
-          "withNews": "მერა ნიუზით",
-          "withNewsLine": "უფასოა. წაიკითხეთ თქვენი ტემპით",
+          "withNews": "მერა ნიუზი, უფასო",
+          "withNewsLine": "წაიკითხეთ სიახლეები საკუთარი ტემპით",
           "withAi": "მერა AI-ით",
-          "withAiLine": "მერა AI მას თქვენთვის კითხულობს და ფილტრავს",
+          "withAiLine": "კითხულობს და ფილტრავს სიახლეებს თქვენთვის",
           "without": "გაგრძელება მერა AI-ის გარეშე",
           "noCard": "საბანკო ბარათი საჭირო არ არის საცდელი პერიოდისთვის."
         }
@@ -597,10 +597,10 @@
           "published": "ಇಂದು ವಿಶ್ವದಾದ್ಯಂತ ಪ್ರಕಟವಾದ ಲೇಖನಗಳು",
           "publishedNoCount": "ಇಂದು ವಿಶ್ವದಾದ್ಯಂತ ಪ್ರಕಟವಾದ ಲೇಖನಗಳು",
           "never": "ಇದೆಲ್ಲವನ್ನೂ ನೀವು ಎಂದಿಗೂ ಓದಲು ಸಾಧ್ಯವಾಗದು",
-          "withNews": "ಮೇರಾ ನ್ಯೂಸ್ ಜೊತೆ",
-          "withNewsLine": "ಉಚಿತ. ನಿಮ್ಮ ಅನುಕೂಲಕ್ಕೆ ತಕ್ಕಂತೆ ಓದಿ",
+          "withNews": "ಮೇರಾ ನ್ಯೂಸ್, ಉಚಿತ",
+          "withNewsLine": "ನಿಮಗೆ ಬೇಕಾದಾಗ, ನಿಮ್ಮ ವೇಗದಲ್ಲಿ ಸುದ್ದಿ ಓದಿ",
           "withAi": "ಮೇರಾ AI ಜೊತೆ",
-          "withAiLine": "ಸುದ್ದಿಯನ್ನು ನಿಮಗಾಗಿ ಓದಿ ಫಿಲ್ಟರ್ ಮಾಡುತ್ತದೆ",
+          "withAiLine": "ನಿಮಗಾಗಿ ಸುದ್ದಿಗಳನ್ನು ಓದಿ ಫಿಲ್ಟರ್ ಮಾಡುತ್ತದೆ",
           "without": "ಮೇರಾ AI ಇಲ್ಲದೆ ಮುಂದುವರಿಯಿರಿ",
           "noCard": "ಪ್ರಯೋಗಕ್ಕೆ ಯಾವುದೇ ಪೇಮೆಂಟ್ ಕಾರ್ಡ್ ಬೇಕಿಲ್ಲ."
         }
@@ -616,10 +616,10 @@
           "published": "오늘 전 세계에서 발행된 기사",
           "publishedNoCount": "오늘 전 세계에서 발행된 기사",
           "never": "이 많은 뉴스를 다 읽을 수는 없어요",
-          "withNews": "메라 뉴스와 함께",
-          "withNewsLine": "무료예요. 원하는 시간에 천천히 읽어 보세요.",
+          "withNews": "메라 뉴스, 무료",
+          "withNewsLine": "원하는 때에 원하는 속도로 뉴스를 읽어요.",
           "withAi": "메라 AI와 함께",
-          "withAiLine": "메라 AI가 뉴스를 읽고 걸러 줘요.",
+          "withAiLine": "뉴스를 읽고 골라 줘요.",
           "without": "메라 AI 없이 계속하기",
           "noCard": "체험에는 카드가 필요 없어요."
         }
@@ -635,10 +635,10 @@
           "published": "straipsnių, paskelbtų visame pasaulyje šiandien",
           "publishedNoCount": "Straipsniai paskelbti visame pasaulyje šiandien",
           "never": "Visko niekada neperskaitysite",
-          "withNews": "Su Mera News",
-          "withNewsLine": "Nemokama. Skaitykite savo tempu",
+          "withNews": "Mera News, nemokamai",
+          "withNewsLine": "Skaitykite naujienas savo tempu",
           "withAi": "Su Mera AI",
-          "withAiLine": "Perskaito ir atrenka naujienas jums",
+          "withAiLine": "Skaito ir filtruoja jums naujienas",
           "without": "Tęsti be Mera AI",
           "noCard": "Bandymui kortelės nereikia."
         }
@@ -654,10 +654,10 @@
           "published": "raksti šodien publicēti visā pasaulē",
           "publishedNoCount": "Raksti, kas šodien publicēti visā pasaulē",
           "never": "Visu to tu nekad neizlasīsi",
-          "withNews": "Ar Mera News",
-          "withNewsLine": "Bez maksas. Lasi savā laikā.",
+          "withNews": "Mera News, bez maksas",
+          "withNewsLine": "Lasi ziņas savā tempā, kad vien vēlies",
           "withAi": "Ar Mera AI",
-          "withAiLine": "Izlasa un atlasa ziņas tavā vietā",
+          "withAiLine": "Lasa un filtrē ziņas tavā vietā",
           "without": "Turpināt bez Mera AI",
           "noCard": "Izmēģinājumam karte nav vajadzīga."
         }
@@ -673,10 +673,10 @@
           "published": "статии објавени денес ширум светот",
           "publishedNoCount": "Статии објавени денес ширум светот",
           "never": "Никогаш нема да прочиташ сè ова",
-          "withNews": "Со Мера Њуз",
-          "withNewsLine": "Бесплатно. Читај во свое темпо.",
+          "withNews": "Мера Њуз, бесплатно",
+          "withNewsLine": "Читај вести кога сакаш, во свое темпо.",
           "withAi": "Со Мера AI",
-          "withAiLine": "Ги чита и филтрира вестите за тебе.",
+          "withAiLine": "Чита и филтрира вести за тебе.",
           "without": "Продолжи без Мера AI",
           "noCard": "За пробниот период не е потребна платежна картичка."
         }
@@ -692,10 +692,10 @@
           "published": "आज जगभरात प्रकाशित झालेले लेख",
           "publishedNoCount": "आज जगभरात प्रकाशित झालेले लेख",
           "never": "हे सगळं वाचणं कोणालाच शक्य नाही",
-          "withNews": "मेरा न्यूजसह",
-          "withNewsLine": "मोफत. तुमच्या वेळेनुसार वाचा",
+          "withNews": "मेरा न्यूज, मोफत",
+          "withNewsLine": "तुमच्या सोयीने बातम्या वाचा",
           "withAi": "मेरा AIसह",
-          "withAiLine": "मेरा AI बातम्या वाचून तुमच्यासाठी त्यांची निवड करते",
+          "withAiLine": "बातम्या वाचते आणि तुमच्यासाठी फिल्टर करते",
           "without": "मेरा AI शिवाय पुढे जा",
           "noCard": "चाचणीसाठी कार्डची गरज नाही."
         }
@@ -711,8 +711,8 @@
           "published": "artikel diterbitkan di seluruh dunia hari ini",
           "publishedNoCount": "Artikel diterbitkan di seluruh dunia hari ini",
           "never": "Anda tidak mungkin membaca semua ini",
-          "withNews": "Dengan Mera News",
-          "withNewsLine": "Percuma. Baca pada masa anda sendiri",
+          "withNews": "Mera News, percuma",
+          "withNewsLine": "Baca berita bila-bila masa dan mengikut kadar anda sendiri",
           "withAi": "Dengan Mera AI",
           "withAiLine": "Membaca dan menapis berita untuk anda",
           "without": "Teruskan tanpa Mera AI",
@@ -730,10 +730,10 @@
           "published": "artiklu ppubblikat madwar id-dinja illum",
           "publishedNoCount": "Artikli ppubblikati madwar id-dinja illum",
           "never": "Qatt ma tkun tista' taqra dan kollu",
-          "withNews": "Ma' Mera News",
-          "withNewsLine": "Bla ħlas. Aqra fil-pass tiegħek",
+          "withNews": "Mera News, b'xejn",
+          "withNewsLine": "Aqra l-aħbarijiet meta tixtieq, bil-pass tiegħek.",
           "withAi": "Ma' Mera AI",
-          "withAiLine": "Jaqrahom u jiffiltrahom għalik.",
+          "withAiLine": "Taqra u tiffiltra l-aħbarijiet għalik.",
           "without": "Kompli mingħajr Mera AI",
           "noCard": "M'hemmx bżonn karta tal-bank għall-prova."
         }
@@ -749,10 +749,10 @@
           "published": "artikelen wereldwijd vandaag gepubliceerd",
           "publishedNoCount": "Artikelen wereldwijd vandaag gepubliceerd",
           "never": "Je zult nooit alles lezen",
-          "withNews": "Met Mera News",
-          "withNewsLine": "Gratis. Lees op je eigen tempo",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Lees het nieuws in je eigen tempo",
           "withAi": "Met Mera AI",
-          "withAiLine": "Leest en filtert het nieuws voor je",
+          "withAiLine": "Leest en filtert nieuws voor je",
           "without": "Doorgaan zonder Mera AI",
           "noCard": "Geen betaalkaart nodig voor de proefperiode."
         }
@@ -768,10 +768,10 @@
           "published": "artikler publisert over hele verden i dag",
           "publishedNoCount": "Artikler publisert over hele verden i dag",
           "never": "Du kommer aldri til å lese alt dette",
-          "withNews": "Med Mera News",
-          "withNewsLine": "Gratis. Les i din egen tid",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Les nyheter i ditt eget tempo",
           "withAi": "Med Mera AI",
-          "withAiLine": "Leser og filtrerer nyhetene for deg",
+          "withAiLine": "Leser og filtrerer nyheter for deg",
           "without": "Fortsett uten Mera AI",
           "noCard": "Du trenger ikke bankkort for prøveperioden."
         }
@@ -787,10 +787,10 @@
           "published": "artykułów opublikowanych dziś na całym świecie",
           "publishedNoCount": "Artykuły opublikowane dziś na całym świecie",
           "never": "Nigdy nie przeczytasz wszystkiego",
-          "withNews": "Z Mera News",
-          "withNewsLine": "Bezpłatnie. Czytaj we własnym tempie",
+          "withNews": "Mera News, za darmo",
+          "withNewsLine": "Czytaj wiadomości, kiedy chcesz, we własnym tempie",
           "withAi": "Z Mera AI",
-          "withAiLine": "Czyta i filtruje je za Ciebie",
+          "withAiLine": "Czyta i filtruje wiadomości za Ciebie",
           "without": "Kontynuuj bez Mera AI",
           "noCard": "Karta płatnicza nie jest potrzebna do wersji próbnej."
         }
@@ -806,8 +806,8 @@
           "published": "artigos publicados em todo o mundo hoje",
           "publishedNoCount": "Artigos publicados em todo o mundo hoje",
           "never": "Você nunca vai conseguir ler tudo isso",
-          "withNews": "Com Mera News",
-          "withNewsLine": "Grátis. Leia no seu próprio ritmo",
+          "withNews": "Mera News, grátis",
+          "withNewsLine": "Leia notícias no seu ritmo, quando quiser",
           "withAi": "Com Mera AI",
           "withAiLine": "Lê e filtra as notícias para você",
           "without": "Continuar sem Mera AI",
@@ -825,8 +825,8 @@
           "published": "de articole publicate azi în toată lumea",
           "publishedNoCount": "Articole publicate azi în toată lumea",
           "never": "Nu vei citi niciodată tot ce apare",
-          "withNews": "Cu Mera News",
-          "withNewsLine": "Gratuit. Citești în ritmul tău.",
+          "withNews": "Mera News, gratuit",
+          "withNewsLine": "Citește știrile când vrei, în ritmul tău",
           "withAi": "Cu Mera AI",
           "withAiLine": "Citește și filtrează știrile pentru tine",
           "without": "Continuă fără Mera AI",
@@ -844,8 +844,8 @@
           "published": "статей опубликовано сегодня по всему миру",
           "publishedNoCount": "Статьи, опубликованные сегодня по всему миру",
           "never": "Всё это всё равно не прочитать никому",
-          "withNews": "С Мера Ньюс",
-          "withNewsLine": "Бесплатно. Читайте в удобное время",
+          "withNews": "Мера Ньюс, бесплатно",
+          "withNewsLine": "Читайте новости в удобное для вас время",
           "withAi": "С Мера AI",
           "withAiLine": "Читает и фильтрует новости за вас",
           "without": "Продолжить без Мера AI",
@@ -863,10 +863,10 @@
           "published": "článkov publikovaných dnes na celom svete",
           "publishedNoCount": "Články publikované dnes na celom svete",
           "never": "Nikdy neprečítate všetky tieto správy",
-          "withNews": "S Mera News",
-          "withNewsLine": "Zadarmo. Čítajte vo svojom vlastnom tempe.",
+          "withNews": "Mera News, zadarmo",
+          "withNewsLine": "Čítajte správy vo svojom tempe",
           "withAi": "S Mera AI",
-          "withAiLine": "Číta a filtruje správy za vás.",
+          "withAiLine": "Číta a filtruje správy za vás",
           "without": "Pokračovať bez Mera AI",
           "noCard": "Na skúšobnú verziu nie je potrebná karta."
         }
@@ -882,8 +882,8 @@
           "published": "člankov, objavljenih po vsem svetu danes",
           "publishedNoCount": "Članki, objavljeni po vsem svetu danes",
           "never": "Vsega tega ne boste nikoli prebrali",
-          "withNews": "Z Mera News",
-          "withNewsLine": "Brezplačno. Berite v svojem tempu.",
+          "withNews": "Mera News, brezplačno",
+          "withNewsLine": "Berite novice, kadar vam ustreza, v svojem tempu.",
           "withAi": "Z Mera AI",
           "withAiLine": "Bere in filtrira novice za vas.",
           "without": "Nadaljujte brez Mera AI",
@@ -901,10 +901,10 @@
           "published": "artikuj të publikuar në mbarë botën sot",
           "publishedNoCount": "Artikuj të publikuar në mbarë botën sot",
           "never": "Nuk do t'i lexosh kurrë gjithçka",
-          "withNews": "Me Mera News",
-          "withNewsLine": "Falas. Lexo me kohën tënde",
+          "withNews": "Mera News, falas",
+          "withNewsLine": "Lexo lajmet në kohën tënde",
           "withAi": "Me Mera AI",
-          "withAiLine": "I lexon dhe i filtron për ty",
+          "withAiLine": "Lexon dhe filtron lajmet për ty",
           "without": "Vazhdo pa Mera AI",
           "noCard": "Nuk të duhet kartë pagese për provën."
         }
@@ -920,10 +920,10 @@
           "published": "artiklar publicerade över hela världen idag",
           "publishedNoCount": "Artiklar publicerade över hela världen idag",
           "never": "Du hinner aldrig läsa allt det här",
-          "withNews": "Med Mera News",
-          "withNewsLine": "Gratis. Läs när det passar dig",
+          "withNews": "Mera News, gratis",
+          "withNewsLine": "Läs nyheter i din egen takt",
           "withAi": "Med Mera AI",
-          "withAiLine": "Läser och filtrerar nyheterna åt dig",
+          "withAiLine": "Läser och filtrerar nyheter åt dig",
           "without": "Fortsätt utan Mera AI",
           "noCard": "Inget kort behövs för provperioden."
         }
@@ -939,10 +939,10 @@
           "published": "makala zilizochapishwa duniani kote leo",
           "publishedNoCount": "Makala zilizochapishwa duniani kote leo",
           "never": "Hutaweza kusoma haya yote kamwe",
-          "withNews": "Na Mera News",
-          "withNewsLine": "Bure. Soma kwa mwendo wako",
+          "withNews": "Mera News, bure",
+          "withNewsLine": "Soma habari kwa wakati wako mwenyewe",
           "withAi": "Na Mera AI",
-          "withAiLine": "Inaisoma na kuichuja kwa ajili yako",
+          "withAiLine": "Anasoma na kuchuja habari kwa ajili yako",
           "without": "Endelea bila Mera AI",
           "noCard": "Huhitaji kadi ya benki kwa jaribio."
         }
@@ -958,10 +958,10 @@
           "published": "உலகம் முழுவதும் இன்று வெளியான கட்டுரைகள்",
           "publishedNoCount": "உலகம் முழுவதும் இன்று வெளியான கட்டுரைகள்",
           "never": "இவை அனைத்தையும் நீங்கள் ஒருபோதும் முழுமையாகப் படித்து முடிக்க முடியாது.",
-          "withNews": "மேரா நியூஸ் உடன்",
-          "withNewsLine": "இலவசம். உங்கள் சொந்த நேரத்தில் படியுங்கள்",
+          "withNews": "மேரா நியூஸ், இலவசம்",
+          "withNewsLine": "உங்களுக்கு வசதியான நேரத்தில் செய்திகளைப் படியுங்கள்",
           "withAi": "மேரா AI உடன்",
-          "withAiLine": "மேரா AI செய்திகளை உங்களுக்காகப் படித்து வடிகட்டித் தருகிறது.",
+          "withAiLine": "செய்திகளை உங்களுக்காகப் படித்து வடிகட்டுகிறது",
           "without": "மேரா AI இல்லாமல் தொடருங்கள்",
           "noCard": "சோதனைக்கு வங்கி கார்டு தேவையில்லை."
         }
@@ -977,10 +977,10 @@
           "published": "ఈ రోజు ప్రపంచవ్యాప్తంగా ప్రచురితమైన కథనాలు",
           "publishedNoCount": "ఈ రోజు ప్రపంచవ్యాప్తంగా ప్రచురితమైన కథనాలు",
           "never": "మీరు ఇవన్నీ ఎప్పటికీ చదవలేరు",
-          "withNews": "మేరా న్యూస్‌తో",
-          "withNewsLine": "ఉచితం. మీకు నచ్చినప్పుడు చదవండి",
+          "withNews": "మేరా న్యూస్, ఉచితం",
+          "withNewsLine": "మీ సొంత సమయంలో వార్తలు చదవండి",
           "withAi": "మేరా AIతో",
-          "withAiLine": "మేరా AI వార్తలను చదివి మీ కోసం ఫిల్టర్ చేస్తుంది",
+          "withAiLine": "మీ కోసం వార్తలను చదివి ఫిల్టర్ చేస్తుంది",
           "without": "మేరా AI లేకుండా కొనసాగించండి",
           "noCard": "ట్రయల్ కోసం కార్డు అవసరం లేదు."
         }
@@ -996,10 +996,10 @@
           "published": "บทความที่เผยแพร่ทั่วโลกวันนี้",
           "publishedNoCount": "มีบทความเผยแพร่ทั่วโลกวันนี้",
           "never": "คุณไม่มีทางอ่านได้ทั้งหมดหรอก",
-          "withNews": "กับเมร่า นิวส์",
-          "withNewsLine": "ฟรี อ่านได้ตามเวลาของคุณ",
+          "withNews": "เมร่า นิวส์, ฟรี",
+          "withNewsLine": "อ่านข่าวได้ตามเวลาที่คุณสะดวก",
           "withAi": "กับ เมร่า AI",
-          "withAiLine": "อ่านและคัดกรองข่าวให้คุณ",
+          "withAiLine": "อ่านและกรองข่าวให้คุณ",
           "without": "ไปต่อโดยไม่ใช้ เมร่า AI",
           "noCard": "ไม่ต้องใช้บัตรเครดิตเพื่อทดลองใช้"
         }
@@ -1015,10 +1015,10 @@
           "published": "artikulo ang nalathala sa buong mundo ngayong araw",
           "publishedNoCount": "Mga artikulong nalathala sa buong mundo ngayong araw",
           "never": "Hindi mo na mababasa ang lahat ng ito",
-          "withNews": "Kasama ang Mera News",
-          "withNewsLine": "Libre. Basahin kung kailan mo gusto",
+          "withNews": "Mera News, libre",
+          "withNewsLine": "Magbasa ng balita sa sarili mong oras",
           "withAi": "Kasama ang Mera AI",
-          "withAiLine": "Binabasa at sinasala nito ang balita para sa iyo",
+          "withAiLine": "Binabasa at sinasala ang balita para sa iyo",
           "without": "Magpatuloy nang walang Mera AI",
           "noCard": "Hindi kailangan ng credit card para sa trial."
         }
@@ -1034,10 +1034,10 @@
           "published": "makale dünya genelinde bugün yayımlandı",
           "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
           "never": "Bunların hepsini hiçbir zaman okuyamazsın",
-          "withNews": "Mera News ile",
-          "withNewsLine": "Ücretsiz. Kendi hızında oku.",
+          "withNews": "Mera News, ücretsiz",
+          "withNewsLine": "Haberleri kendi zamanında oku",
           "withAi": "Mera AI ile",
-          "withAiLine": "Haberleri senin için okur ve filtreler",
+          "withAiLine": "Haberleri senin için okur ve süzer",
           "without": "Mera AI olmadan devam et",
           "noCard": "Deneme için kart gerekmez."
         }
@@ -1053,10 +1053,10 @@
           "published": "статей опубліковано у світі сьогодні",
           "publishedNoCount": "Статті, опубліковані у світі сьогодні",
           "never": "Усього цього ви ніколи не прочитаєте",
-          "withNews": "З Мера Ньюз",
-          "withNewsLine": "Безкоштовно. Читайте у власному темпі",
+          "withNews": "Мера Ньюз, безкоштовно",
+          "withNewsLine": "Читайте новини, коли вам зручно",
           "withAi": "З Мера AI",
-          "withAiLine": "Читає і фільтрує новини для вас",
+          "withAiLine": "Читає новини і фільтрує їх для вас",
           "without": "Продовжити без Мера AI",
           "noCard": "Для пробного періоду картка не потрібна."
         }
@@ -1072,10 +1072,10 @@
           "published": "آج دنیا بھر میں شائع ہونے والے مضامین",
           "publishedNoCount": "آج دنیا بھر میں مضامین شائع ہوئے",
           "never": "آپ یہ سب کبھی نہیں پڑھ پائیں گے",
-          "withNews": "میرا نیوز کے ساتھ",
-          "withNewsLine": "مفت۔ اپنی مرضی کے وقت پر پڑھیں",
+          "withNews": "میرا نیوز، مفت",
+          "withNewsLine": "خبریں اپنی مرضی کے وقت پڑھیں",
           "withAi": "میرا AI کے ساتھ",
-          "withAiLine": "آپ کے لیے خبریں پڑھتا اور چھانتا ہے",
+          "withAiLine": "آپ کے لیے خبریں پڑھتا اور چھانٹتا ہے",
           "without": "میرا AI کے بغیر جاری رکھیں",
           "noCard": "ٹرائل کے لیے بینک کارڈ کی ضرورت نہیں ہے۔"
         }
@@ -1091,10 +1091,10 @@
           "published": "bài báo được đăng trên toàn thế giới hôm nay",
           "publishedNoCount": "Bài báo được đăng trên toàn thế giới hôm nay",
           "never": "Bạn sẽ không bao giờ đọc hết tất cả những tin này",
-          "withNews": "Với Mera News",
-          "withNewsLine": "Miễn phí. Đọc theo thời gian riêng của bạn",
+          "withNews": "Mera News, miễn phí",
+          "withNewsLine": "Đọc tin tức theo thời gian của bạn",
           "withAi": "Với Mera AI",
-          "withAiLine": "Mera AI đọc và lọc tin cho bạn",
+          "withAiLine": "Đọc và lọc tin tức cho bạn",
           "without": "Tiếp tục không dùng Mera AI",
           "noCard": "Không cần thẻ thanh toán để dùng thử."
         }
@@ -1110,8 +1110,8 @@
           "published": "篇文章今天在全球发布",
           "publishedNoCount": "今天在全球发布的文章",
           "never": "新闻太多，没人能全部读完",
-          "withNews": "搭配梅拉新闻",
-          "withNewsLine": "免费。按你自己的节奏阅读",
+          "withNews": "梅拉新闻，免费",
+          "withNewsLine": "随时按自己的节奏阅读新闻",
           "withAi": "搭配梅拉 AI",
           "withAiLine": "为你阅读并筛选新闻",
           "without": "不使用梅拉 AI 继续",
@@ -1129,10 +1129,10 @@
           "published": "篇文章今天在全球發布",
           "publishedNoCount": "今天在全球發布的文章",
           "never": "你永遠讀不完這些新聞",
-          "withNews": "使用梅拉新聞",
-          "withNewsLine": "免費，依自己的步調閱讀",
+          "withNews": "梅拉新聞，免費",
+          "withNewsLine": "想看的時候，依自己的步調閱讀新聞",
           "withAi": "使用梅拉 AI",
-          "withAiLine": "替你閱讀並篩選新聞",
+          "withAiLine": "為你閱讀並篩選新聞",
           "without": "不用梅拉 AI 繼續",
           "noCard": "試用不需要信用卡。"
         }

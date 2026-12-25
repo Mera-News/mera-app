@@ -399,10 +399,10 @@
         "published": "篇文章今天在全球發布",
         "publishedNoCount": "今天在全球發布的文章",
         "never": "你永遠讀不完這些新聞",
-        "withNews": "使用梅拉新聞",
-        "withNewsLine": "免費，依自己的步調閱讀",
+        "withNews": "梅拉新聞，免費",
+        "withNewsLine": "想看的時候，依自己的步調閱讀新聞",
         "withAi": "使用梅拉 AI",
-        "withAiLine": "替你閱讀並篩選新聞",
+        "withAiLine": "為你閱讀並篩選新聞",
         "without": "不用梅拉 AI 繼續",
         "noCard": "試用不需要信用卡。"
       }

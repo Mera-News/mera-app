@@ -806,10 +806,10 @@
         "published": "članaka objavljeno diljem svijeta danas",
         "publishedNoCount": "Članci objavljeni diljem svijeta danas",
         "never": "Sve ovo nikada nećeš pročitati",
-        "withNews": "S Mera News",
-        "withNewsLine": "Besplatno. Čitaj u svom tempu",
+        "withNews": "Mera News, besplatno",
+        "withNewsLine": "Čitaj vijesti kad god želiš, svojim tempom.",
         "withAi": "S Mera AI",
-        "withAiLine": "Čita i filtrira vijesti za tebe",
+        "withAiLine": "Čita i filtrira vijesti za tebe.",
         "without": "Nastavi bez Mera AI",
         "noCard": "Za probni period nije potrebna bankovna kartica."
       }

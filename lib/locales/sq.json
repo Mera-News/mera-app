@@ -776,10 +776,10 @@
         "published": "artikuj të publikuar në mbarë botën sot",
         "publishedNoCount": "Artikuj të publikuar në mbarë botën sot",
         "never": "Nuk do t'i lexosh kurrë gjithçka",
-        "withNews": "Me Mera News",
-        "withNewsLine": "Falas. Lexo me kohën tënde",
+        "withNews": "Mera News, falas",
+        "withNewsLine": "Lexo lajmet në kohën tënde",
         "withAi": "Me Mera AI",
-        "withAiLine": "I lexon dhe i filtron për ty",
+        "withAiLine": "Lexon dhe filtron lajmet për ty",
         "without": "Vazhdo pa Mera AI",
         "noCard": "Nuk të duhet kartë pagese për provën."
       }

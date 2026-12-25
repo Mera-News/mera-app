@@ -776,10 +776,10 @@
         "published": "greinar birtar um allan heim í dag",
         "publishedNoCount": "Greinar birtar um allan heim í dag",
         "never": "Þú nærð aldrei að lesa þetta allt",
-        "withNews": "Með Mera News",
-        "withNewsLine": "Ókeypis. Lestu á þínum hraða",
+        "withNews": "Mera News, ókeypis",
+        "withNewsLine": "Lestu fréttir á þínum eigin hraða",
         "withAi": "Með Mera AI",
-        "withAiLine": "Les og síar fréttirnar fyrir þig",
+        "withAiLine": "Les og síar fréttir fyrir þig",
         "without": "Halda áfram án Mera AI",
         "noCard": "Þú þarft ekki greiðslukort fyrir prufuna."
       }

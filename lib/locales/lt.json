@@ -836,10 +836,10 @@
         "published": "straipsnių, paskelbtų visame pasaulyje šiandien",
         "publishedNoCount": "Straipsniai paskelbti visame pasaulyje šiandien",
         "never": "Visko niekada neperskaitysite",
-        "withNews": "Su Mera News",
-        "withNewsLine": "Nemokama. Skaitykite savo tempu",
+        "withNews": "Mera News, nemokamai",
+        "withNewsLine": "Skaitykite naujienas savo tempu",
         "withAi": "Su Mera AI",
-        "withAiLine": "Perskaito ir atrenka naujienas jums",
+        "withAiLine": "Skaito ir filtruoja jums naujienas",
         "without": "Tęsti be Mera AI",
         "noCard": "Bandymui kortelės nereikia."
       }

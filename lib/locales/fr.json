@@ -418,10 +418,10 @@
         "published": "articles publiés dans le monde entier aujourd'hui",
         "publishedNoCount": "Articles publiés dans le monde entier aujourd'hui",
         "never": "Vous ne lirez jamais tout cela",
-        "withNews": "Avec Mera News",
-        "withNewsLine": "Gratuit. Lisez à votre rythme",
+        "withNews": "Mera News, gratuit",
+        "withNewsLine": "Lisez l'actualité quand vous voulez, à votre rythme",
         "withAi": "Avec Mera AI",
-        "withAiLine": "Mera AI lit les actualités et les filtre pour vous",
+        "withAiLine": "Lit et filtre les actualités pour vous",
         "without": "Continuer sans Mera AI",
         "noCard": "Aucune carte n'est nécessaire pour l'essai."
       }

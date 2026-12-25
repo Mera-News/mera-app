@@ -776,10 +776,10 @@
         "published": "artiklit avaldati täna üle maailma",
         "publishedNoCount": "Artikleid avaldati täna üle maailma",
         "never": "Sa ei jõua kunagi kõike seda lugeda",
-        "withNews": "Mera Newsiga",
-        "withNewsLine": "Tasuta. Loe omal ajal",
+        "withNews": "Mera News, tasuta",
+        "withNewsLine": "Loe uudiseid, millal sulle sobib",
         "withAi": "Mera AI-ga",
-        "withAiLine": "Loeb ja filtreerib uudised sinu eest",
+        "withAiLine": "Loeb ja filtreerib sinu jaoks uudiseid",
         "without": "Jäta Mera AI vahele",
         "noCard": "Pangakaarti pole prooviks vaja."
       }

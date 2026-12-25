@@ -776,10 +776,10 @@
         "published": "makala zilizochapishwa duniani kote leo",
         "publishedNoCount": "Makala zilizochapishwa duniani kote leo",
         "never": "Hutaweza kusoma haya yote kamwe",
-        "withNews": "Na Mera News",
-        "withNewsLine": "Bure. Soma kwa mwendo wako",
+        "withNews": "Mera News, bure",
+        "withNewsLine": "Soma habari kwa wakati wako mwenyewe",
         "withAi": "Na Mera AI",
-        "withAiLine": "Inaisoma na kuichuja kwa ajili yako",
+        "withAiLine": "Anasoma na kuchuja habari kwa ajili yako",
         "without": "Endelea bila Mera AI",
         "noCard": "Huhitaji kadi ya benki kwa jaribio."
       }

@@ -805,10 +805,10 @@
         "published": "raksti šodien publicēti visā pasaulē",
         "publishedNoCount": "Raksti, kas šodien publicēti visā pasaulē",
         "never": "Visu to tu nekad neizlasīsi",
-        "withNews": "Ar Mera News",
-        "withNewsLine": "Bez maksas. Lasi savā laikā.",
+        "withNews": "Mera News, bez maksas",
+        "withNewsLine": "Lasi ziņas savā tempā, kad vien vēlies",
         "withAi": "Ar Mera AI",
-        "withAiLine": "Izlasa un atlasa ziņas tavā vietā",
+        "withAiLine": "Lasa un filtrē ziņas tavā vietā",
         "without": "Turpināt bez Mera AI",
         "noCard": "Izmēģinājumam karte nav vajadzīga."
       }

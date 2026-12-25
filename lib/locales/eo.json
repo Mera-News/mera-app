@@ -776,10 +776,10 @@
         "published": "artikoloj publikigitaj tutmonde hodiaŭ",
         "publishedNoCount": "Artikoloj publikigitaj tutmonde hodiaŭ",
         "never": "Vi neniam legos ĉion ĉi",
-        "withNews": "Kun Mera News",
-        "withNewsLine": "Senpaga. Legu en via propra tempo",
+        "withNews": "Mera News, senpaga",
+        "withNewsLine": "Legu novaĵojn kiam vi volas, laŭ via propra rapido.",
         "withAi": "Kun Mera AI",
-        "withAiLine": "Legas kaj filtras ĝin por vi",
+        "withAiLine": "Legas kaj filtras novaĵojn por vi.",
         "without": "Daŭrigi sen Mera AI",
         "noCard": "Por la provo ne necesas bankkarto."
       }
