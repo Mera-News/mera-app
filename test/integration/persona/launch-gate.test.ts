@@ -339,7 +339,7 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         answer(HttpResponse.json({ errors: [{ message: 'late' }] }));
     });
 
-    it('a Free account opens on Stories', async () => {
+    it('a Free account opens on Explore', async () => {
         setScenario({ tier: 'none' });
         await signIn();
         await setSetting('cached_user_id', ME);
@@ -351,7 +351,7 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         await waitForRoute();
         await drain();
 
-        expect(replaced()).toEqual([['/logged-in/app_container/stories']]);
+        expect(replaced()).toEqual([['/logged-in/app_container/world']]);
     });
 
     it('opens on the tab the person chose, not the default', async () => {
