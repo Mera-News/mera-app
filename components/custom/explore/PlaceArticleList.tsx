@@ -1,0 +1,57 @@
+// A town's Explore page: the town's stories, then its province's, each under its own name. The list is
+// the publication page's (`ArticleList`) over a place port, with nothing on the device to show offline.
+// A place is never stored with a user: it stays out of testIDs, logs and reports.
+import React, { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { ArticleList, type ListProps } from '@/components/custom/explore/PublicationArticleList';
+import { ArticleService, type PlacedArticle } from '@/lib/article-service';
+import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { makeUsePublicationArticles } from '@/lib/hooks/use-publication-articles';
+import { useNetworkStore } from '@/lib/stores/network-store';
+
+type Props = ListProps & { readonly place: ExplorePlace };
+
+const makeUsePlaceArticles = (place: ExplorePlace) =>
+    makeUsePublicationArticles({
+        fetchPage: async (_id, _order, after, first) => ({
+            ...(await ArticleService.getArticlesForPlace(place, { after, first })),
+            orderApplied: true,
+            itemCursors: [],
+        }),
+        loadLocal: async () => [],
+        isOffline: () => useNetworkStore.getState().isConnected === false,
+        onReconnect: (listener) =>
+            useNetworkStore.subscribe((s, prev) => {
+                if (s.isConnected === true && prev.isConnected === false) listener();
+            }),
+    });
+
+// Keyed by the place, so the port made at mount is always this place's.
+export function PlaceArticleList(props: Props) {
+    return <PlaceList key={explorePlaceId(props.place)} {...props} />;
+}
+
+function PlaceList({ place, ...rest }: Props) {
+    const { t } = useTranslation();
+    const [usePlaceArticles] = useState(() => makeUsePlaceArticles(place));
+    const result = usePlaceArticles(explorePlaceId(place), 'NEWEST');
+    const headingOf = useCallback(
+        (item: PlacedArticle, previous: PlacedArticle | null) => {
+            if (item.placeLevel === previous?.placeLevel) return null;
+            if (item.placeLevel === 'CITY') return place.city;
+            // A province named like its town needs no second title.
+            return place.region === place.city ? null : place.region;
+        },
+        [place.city, place.region],
+    );
+    return (
+        <ArticleList
+            result={result}
+            testID="explore-place-list"
+            headingOf={headingOf}
+            emptyText={t('world.emptyWindowWorld', { hours: 48 })}
+            {...rest}
+        />
+    );
+}
