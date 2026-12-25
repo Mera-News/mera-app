@@ -153,6 +153,10 @@ const FitNote: React.FC<{
     );
 };
 
+/** Under the badge row: centres the words in what the fixed Feed box leaves (owner). Grow only,
+ *  so words taller than that run down, never up over the row. No effect at natural height. */
+const NOTE_BODY_STYLE = { flexGrow: 1, justifyContent: 'center' } as const;
+
 /**
  * The AI note block, ONE layout for the Feed card and the detail screen.
  *
@@ -230,16 +234,18 @@ const FactsNote: React.FC<{
                     </Animated.View>
                 ) : null}
             </HStack>
-            {line ? (
-                <Text size={NOTE_TOKEN} bold style={{ color: note.ink, marginTop: 4 }} testID={testID ? `${testID}-facts` : undefined}>
-                    {line}
-                </Text>
-            ) : null}
-            {state === 'paused' && heldLine ? (
-                <Text size={NOTE_TOKEN} style={{ color: note.ink, marginTop: 4 }} testID={testID ? `${testID}-held` : undefined}>
-                    {heldLine}
-                </Text>
-            ) : null}
+            <View style={NOTE_BODY_STYLE} testID={testID ? `${testID}-body` : undefined}>
+                {line ? (
+                    <Text size={NOTE_TOKEN} bold style={{ color: note.ink, marginTop: 4 }} testID={testID ? `${testID}-facts` : undefined}>
+                        {line}
+                    </Text>
+                ) : null}
+                {state === 'paused' && heldLine ? (
+                    <Text size={NOTE_TOKEN} style={{ color: note.ink, marginTop: 4 }} testID={testID ? `${testID}-held` : undefined}>
+                        {heldLine}
+                    </Text>
+                ) : null}
+            </View>
         </Box>
         </NoteWithRule>
     );
@@ -339,7 +345,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
             </HStack>
             {reason ? (
                 <Animated.View
-                    style={{ marginTop: 4 }}
+                    style={{ marginTop: 4, ...NOTE_BODY_STYLE }}
                     entering={revealing ? appearIn() : undefined}
                     testID={testID ? `${testID}-text` : undefined}
                 >
