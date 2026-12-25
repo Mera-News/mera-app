@@ -18,9 +18,8 @@
 // The app's Add a fact sheet hosts this page too (`host="sheet"`): no page slot, never a later visit, and
 // only PICK. Fill-in-the-blank starts stand in for the examples, and the card's Add closes the sheet; the
 // new fact's card on About you shows the rest.
-import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import MeraLogo from '@/components/custom/MeraLogo';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -36,25 +35,20 @@ import { toastManager } from '@/lib/toast-manager';
 
 import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
-import { countryEnglish } from '../flow/country-name';
 import {
-  cleanFact,
   deleteFact,
-  factChoiceFor,
   isCountryStepFact,
   saveOnboardingFact,
   useFactTopicSuggestions,
-  useOnboardingModelReach,
-  useOnboardingSuggest,
   usePickSlots,
   useReadFacts,
   writeSlot,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
+import { useFactReadings } from '../flow/use-fact-readings';
 import BlankSentence from '../parts/BlankSentence';
 import AskChoiceCard from '@/components/custom/floating-chat/AskChoiceCard';
-import { MATCH_MIN_CHARS, MATCH_PAUSE_MS } from '../parts/PickList';
 import ProtocolBadge from '../parts/ProtocolBadge';
 import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
@@ -81,9 +75,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
-  const reach = useOnboardingModelReach();
   const code = counts.country ?? '';
-  const modelCountry = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
   const read = useReadFacts();
   const allStored = read ?? [];
   // The country step's fact is the country, not one of these pages' answers.
@@ -128,17 +120,9 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   const shownStatement = keepSaved ? answer?.statement : choice?.statement;
   const topics = useFactTopicSuggestions(shownFactId);
 
-  // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
-  // cancels the one in flight, so only the latest answer shows.
+  // The text Mera is asked about at once (Return), without the typing pause.
   const [now, setNow] = useState<string | null>(null);
-  const cleanInput = useMemo(
-    () => (matching && modelCountry && reach !== 'none' ? { typed: text, country: modelCountry } : null),
-    [matching, modelCountry, reach, text],
-  );
-  const versions = useOnboardingSuggest(cleanFact, cleanInput, {
-    minChars: MATCH_MIN_CHARS,
-    debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
-  });
+  const { loading, options, roles, landing, top } = useFactReadings({ text, asking: matching, now, country: counts.country, facts: allStored });
 
   const resolve = (forText: string, skillOf: (statement: string) => string | undefined) => async (r: FactChoiceResolution) => {
     if (r.outcome === 'failed') {
@@ -203,33 +187,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
     topicsIn && (keepSaved ? !!answer : factId !== null) ? { enabled: true, onPress: () => void confirm() } : null,
   );
 
-  // Mera's readings, then the words as written, each once. The reader's words are left out when Mera says
-  // a reading means the same, unless their text also held a second fact.
-  const own = sentenceCase(text);
-  const all = matching ? (versions.data ?? []) : [];
-  // shortcut: a message Mera split into several facts offers only its first (no `part`) here; the rest are added again.
-  const readings = all.filter((v) => !v.part);
-  const saidAlready = readings.length === all.length && readings.some((v) => v.same);
-  const options = [...new Set([...readings.map((v) => v.statement), ...(saidAlready ? [] : [own])])];
-  const top = readings[0];
-  const readingFor = (statement: string) => readings.find((v) => v.statement === statement);
-  const lands = (statement: string, skillId?: string) =>
-    factChoiceFor(statement, allStored, { typed: text, skillId }).attribute !== null;
-  // Each row lands on its own: only a home reading carries the home key and the replace. The reader's words
-  // are a home too when every reading of them is one (their words are not English, so none can be read here).
-  const home = readings.length > 0 && readings.every((v) => lands(v.statement, v.skillId));
-  const roles = options.map((o) => {
-    const reading = readingFor(o);
-    if (reading) return { landing: lands(o, reading.skillId), skillId: reading.skillId, asTyped: false };
-    if (readings.length === 0) return { landing: lands(o), skillId: null, asTyped: true };
-    return { landing: home, skillId: home ? top.skillId : null, asTyped: true };
-  });
-  const homeRow = roles.findIndex((r) => r.landing);
-  const landing =
-    homeRow === -1
-      ? { attribute: null, replacesFactId: null }
-      : factChoiceFor(options[homeRow], allStored, { typed: text, skillId: roles[homeRow].skillId ?? undefined });
-  const showCard = matching && !versions.loading && skippedFor !== text;
+  const showCard = matching && !loading && skippedFor !== text;
   const ask = showCard && asked < 2 && askSkippedFor !== text ? top?.ask : undefined;
   const skipLabel = t('factChoice.dismiss');
   // The answer joins the words, so the next reading writes it into the statement.
@@ -241,7 +199,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
     setNow(next);
   };
   // Owner: while Mera writes the card (the pause after typing, then the call), its mark stands in the card's place.
-  const writingCard = matching && versions.loading && skippedFor !== text;
+  const writingCard = matching && loading && skippedFor !== text;
 
   return (
     <View style={[styles.root, frame]} testID="onboarding-facts">
