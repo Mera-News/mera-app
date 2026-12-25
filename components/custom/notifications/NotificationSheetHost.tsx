@@ -9,11 +9,17 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import NotificationSheet from './NotificationSheet';
 import { relativeTime } from './NotificationRow';
+import NOTE_TRANSLATIONS from './ota-notes.json';
 import { parseJson, resolveText, runNotificationAction, useNotificationSheet } from './notification-actions';
 
 const NOTES = noticeLook(APP_UPDATED);
 const UPDATE = noticeLook(UPDATE_AVAILABLE);
 const ENDED = noticeLook(FACTS_ENDED);
+
+// Made when the update was prepared (scripts/ota-notes-translate.js). Keyed by the English note with
+// whitespace collapsed, then by app language. English and older notes have no entry.
+const bundledNote = (message: string, language: string): string | undefined =>
+    (NOTE_TRANSLATIONS as Record<string, Record<string, string>>)[message.replace(/\s+/g, ' ').trim()]?.[language];
 
 /**
  * The notification sheets, mounted ONCE in the logged-in layout so they open
@@ -58,23 +64,31 @@ export default function NotificationSheetHost() {
                         onContentSizeChange={notifyScrollTick}
                         scrollEventThrottle={16}
                     >
-                        {notes.notes.map((note, i) => (
-                            <View
-                                key={note.at}
-                                style={{
-                                    gap: 4,
-                                    paddingBottom: i < notes.notes.length - 1 ? 16 : 0,
-                                    borderBottomWidth: i < notes.notes.length - 1 ? 1 : 0,
-                                    borderBottomColor: c.line,
-                                }}
-                            >
-                                <Text style={{ color: c.ink3, fontSize: 13, lineHeight: 18 }}>
-                                    {new Date(note.at).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' })}
-                                </Text>
-                                {/* Release notes are free text: never through t(). */}
-                                <TranslatableDynamic text={note.message} textLanguage="en" style={{ color: c.ink, fontSize: 16, lineHeight: 24 }} />
-                            </View>
-                        ))}
+                        {notes.notes.map((note, i) => {
+                            const translated = bundledNote(note.message, i18n.language);
+                            const style = { color: c.ink, fontSize: 16, lineHeight: 24 };
+                            return (
+                                <View
+                                    key={note.at}
+                                    style={{
+                                        gap: 4,
+                                        paddingBottom: i < notes.notes.length - 1 ? 16 : 0,
+                                        borderBottomWidth: i < notes.notes.length - 1 ? 1 : 0,
+                                        borderBottomColor: c.line,
+                                    }}
+                                >
+                                    <Text style={{ color: c.ink3, fontSize: 13, lineHeight: 18 }}>
+                                        {new Date(note.at).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' })}
+                                    </Text>
+                                    {/* Release notes are free text: never through t(). */}
+                                    {translated ? (
+                                        <Text style={style}>{translated}</Text>
+                                    ) : (
+                                        <TranslatableDynamic text={note.message} textLanguage="en" style={style} />
+                                    )}
+                                </View>
+                            );
+                        })}
                     </ScrollView>
                 )}
             </NotificationSheet>

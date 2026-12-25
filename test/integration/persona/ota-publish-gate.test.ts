@@ -70,6 +70,16 @@ describe('ota-publish --channel', () => {
     fs.copyFileSync(SCRIPT, COPY);
     fs.writeFileSync(path.join(ROOT, 'app.json'), JSON.stringify({ expo: { version: '9.8.7' } }));
     const DIST = path.join(ROOT, 'dist');
+    for (const name of ['en', 'de', 'pt-BR']) {
+        fs.mkdirSync(path.join(ROOT, 'lib', 'locales'), { recursive: true });
+        fs.writeFileSync(path.join(ROOT, 'lib', 'locales', `${name}.json`), '{}');
+    }
+    const TABLE = path.join(ROOT, 'components', 'custom', 'notifications', 'ota-notes.json');
+    fs.mkdirSync(path.dirname(TABLE), { recursive: true });
+    const both = { de: 'x', pt: 'x' };
+    const writeTable = () =>
+        fs.writeFileSync(TABLE, JSON.stringify({ x: both, 'Faster feed': both, 'One line Two lines': both }));
+    beforeEach(writeTable);
 
     // Two earlier groups and a rollback on the branch, plus a dashed one and one from before the
     // release-notes rule (internal text) that must never ship; the view rows carry the raw message and dates.
@@ -201,6 +211,46 @@ describe('ota-publish --channel', () => {
         expect(calls()).toEqual([]);
     });
 
+    const production = ['--channel', 'production', '--environment', 'production', '--'];
+
+    it.each([
+        ['a message with no translations', 'Brand new', {}],
+        ['a message missing one locale', 'Half done', { 'Half done': { de: 'x' } }],
+        ['a translation with a dash', 'Dashed', { Dashed: { de: 'x', pt: 'a \u2013 b' } }],
+    ])('refuses %s, naming the command to run, and spawns nothing', (_case, message, table) => {
+        fs.writeFileSync(TABLE, JSON.stringify(table));
+        const { bin, calls } = stubBin();
+
+        const r = publish(bin, [...production, '--message', message]);
+
+        expect(r.status).not.toBe(0);
+        expect(r.stderr).toContain('node scripts/ota-notes-translate.js');
+        expect(r.stderr).toContain('pt');
+        expect(calls()).toEqual([]);
+    });
+
+    it('finds the translations of a note written as lines, and passes the newline on untouched', () => {
+        const { bin, calls, notes } = stubBin();
+
+        const r = publish(bin, [...production, '--message', 'One line\nTwo lines']);
+
+        expect(r.status).toBe(0);
+        expect(afterNotes(calls())[1]).toContain('One line\nTwo lines');
+        expect(notes().map((n) => n.message)).toContain('One line\nTwo lines');
+    });
+
+    it('refuses a message eas would cut, since the cut text would match no translation', () => {
+        const long = 'a'.repeat(1025);
+        fs.writeFileSync(TABLE, JSON.stringify({ [long]: both }));
+        const { bin, calls } = stubBin();
+
+        const r = publish(bin, [...production, '--message', long]);
+
+        expect(r.status).not.toBe(0);
+        expect(r.stderr).toContain('1024');
+        expect(calls()).toEqual([]);
+    });
+
     it('refuses two different environments', () => {
         const { bin, calls } = stubBin();
 
@@ -228,5 +278,80 @@ describe('releaseNotes', () => {
             { at: '2026-10-25T10:00:00.000Z', message: 'Kept' },
         ]);
         expect(notes.map((n) => n.message)).toEqual(['New', 'Kept']);
+    });
+});
+
+describe('ota-notes-translate', () => {
+    /** A temp root with both scripts, two locales and a stub `ant` that answers `reply`. */
+    function setup(reply: string, table: Record<string, unknown> = {}) {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ota-tr-'));
+        for (const dir of ['scripts', 'bin', 'lib/locales', 'components/custom/notifications']) {
+            fs.mkdirSync(path.join(root, dir), { recursive: true });
+        }
+        for (const name of ['ota-publish.js', 'ota-notes-translate.js']) {
+            fs.copyFileSync(path.resolve(SCRIPT, '..', name), path.join(root, 'scripts', name));
+        }
+        fs.writeFileSync(path.join(root, 'lib/locales/en.json'), JSON.stringify({ tabs: { deck: 'Feed' } }));
+        fs.writeFileSync(path.join(root, 'lib/locales/pt-BR.json'), JSON.stringify({ tabs: { deck: 'Fio' } }));
+        const file = path.join(root, 'components/custom/notifications/ota-notes.json');
+        fs.writeFileSync(file, JSON.stringify(table));
+        const sent = path.join(root, 'sent.json');
+        fs.writeFileSync(
+            path.join(root, 'bin/ant'),
+            `#!${process.execPath}\nconst fs = require('fs');\n` +
+                `fs.writeFileSync(${JSON.stringify(sent)}, fs.readFileSync(0));\n` +
+                `process.stdout.write(JSON.stringify({ content: [{ type: 'text', text: ${JSON.stringify(reply)} }], usage: {} }));\n`,
+        );
+        fs.chmodSync(path.join(root, 'bin/ant'), 0o755);
+        const run = (message: string) =>
+            spawnSync(process.execPath, [path.join(root, 'scripts/ota-notes-translate.js'), message], {
+                encoding: 'utf8',
+                env: { PATH: `${path.join(root, 'bin')}${path.delimiter}${process.env.PATH ?? ''}`, NODE_ENV: 'test' },
+            });
+        const read = () => JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, Record<string, string>>;
+        return { run, read, sent: () => fs.readFileSync(sent, 'utf8') };
+    }
+
+    it('sends the note with the app\'s own names, stores one line per change and keeps the last 10 notes', () => {
+        const old = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`Note ${i}`, { pt: 'x' }]));
+        const { run, read, sent } = setup('Um\nDois', old);
+
+        const r = run('Feed is faster; Stories load');
+
+        expect(r.status).toBe(0);
+        const body = JSON.parse(sent()) as { model: string; temperature?: number; system: string };
+        expect(body.model).toBe('claude-haiku-5-5');
+        expect(body.temperature).toBeUndefined();
+        expect(body.system).toContain('Fio');
+        expect(read()['Feed is faster; Stories load']).toEqual({ pt: 'Um\nDois' });
+        expect(Object.keys(read())).toHaveLength(10);
+        expect(read()['Note 0']).toBeUndefined();
+    });
+
+    it.each([
+        ['a dash', 'Um \u2014 dois'],
+        ['the wrong number of lines', 'Um\nDois'],
+    ])('refuses a result with %s', (_case, reply) => {
+        const { run, read } = setup(reply);
+
+        const r = run('Faster');
+
+        expect(r.status).not.toBe(0);
+        expect(read().Faster?.pt).toBeUndefined();
+    });
+});
+
+describe('the tracked note translations', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { missingLocales } = require(SCRIPT) as { missingLocales: (m: string) => string[] };
+    const table = JSON.parse(
+        fs.readFileSync(path.resolve(SCRIPT, '../../components/custom/notifications/ota-notes.json'), 'utf8'),
+    ) as Record<string, Record<string, string>>;
+
+    it('holds at most 10 notes, each in every app language and free of dashes', () => {
+        const messages = Object.keys(table);
+        expect(messages.length).toBeGreaterThan(0);
+        expect(messages.length).toBeLessThanOrEqual(10);
+        for (const message of messages) expect(missingLocales(message)).toEqual([]);
     });
 });

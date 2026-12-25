@@ -188,6 +188,8 @@ eas branch:list
 
 **`--message` is required and readers see it** in the app's "What's new" card, so write it as user copy (short, no dashes); the script refuses a missing message, `--auto` and a message with an em or en dash. Before the export it reads the last 10 updates on the channel's branch and the `app.json` runtime (`eas update:list --json`, then `eas update:view <group> --json` per group, about 10 calls, since the list cuts the message and leaves out its date) and puts them in the bundle as `EXPO_PUBLIC_OTA_NOTES`, dropping any published before `NOTES_SINCE` in the script (older messages were internal text) or holding a dash; the export runs with `--clear` because Metro's cache key ignores env values.
 
+Write the message as short lines, one change per line (`--message $'Faster feed\nCalmer start'`), then run `node scripts/ota-notes-translate.js "<the same message>"` and commit `components/custom/notifications/ota-notes.json`. The publish refuses a message that lacks any app language, or is over 1024 characters.
+
 ```bash
 npm run update:production -- --message "Faster feed loading"   # same for development, preview
 node scripts/ota-publish.js --scan dist        # the leak gate alone
