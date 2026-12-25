@@ -3375,15 +3375,15 @@
     "alreadyFollowingIn": "이미 <story>{{name}}</story>에서 팔로우하고 있어요",
     "alreadyFollowingLine": "그 이야기에서 이런 뉴스를 받게 되고, 다른 관점도 팔로우할 수 있어요.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "제 직업: {blank}",
+      "study": "공부하는 분야: {blank}",
+      "commute": "출퇴근 방법: {blank}",
+      "club": "제 스포츠 동호회: {blank}",
+      "travel": "여행 가는 곳: {blank}",
+      "workIn": "일하는 분야 또는 곳: {blank}",
+      "from": "제 고향: {blank}",
+      "rent": "제가 전월세로 사는 곳: {blank}",
+      "own": "제가 자가로 사는 곳: {blank}"
     }
   },
   "meraAiLock": {

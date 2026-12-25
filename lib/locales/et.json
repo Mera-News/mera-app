@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Juba jälgid lugu <story>{{name}}</story>",
     "alreadyFollowingLine": "Seal saad need uudised või võid jälgida mõnda teist vaatenurka.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Mu amet: {blank}",
+      "study": "Õpin erialal: {blank}",
+      "commute": "Igapäevane liikumisviis: {blank}",
+      "club": "Mu spordiklubi: {blank}",
+      "travel": "Minu reisi sihtkoht: {blank}",
+      "workIn": "Töötan valdkonnas: {blank}",
+      "from": "Päritolu: {blank}",
+      "rent": "Minu üürikodu asukoht: {blank}",
+      "own": "Minu oma kodu asukoht: {blank}"
     }
   },
   "meraAiLock": {

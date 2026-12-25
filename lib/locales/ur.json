@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "پہلے سے <story>{{name}}</story> میں فالو کر رہے ہیں",
     "alreadyFollowingLine": "آپ کو وہاں یہ خبریں ملیں گی، یا خبر کا کوئی اور زاویہ فالو کر سکتے ہیں۔",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "میرا پیشہ: {blank}",
+      "study": "میرا مضمون: {blank}",
+      "commute": "میرے آنے جانے کا ذریعہ: {blank}",
+      "club": "میرا سپورٹس کلب {blank} ہے",
+      "travel": "میرے سفر کی منزل: {blank}",
+      "workIn": "میرے کام کا شعبہ یا جگہ: {blank}",
+      "from": "میں {blank} سے ہوں",
+      "rent": "کرائے پر لیے ہوئے گھر کی جگہ: {blank}",
+      "own": "میرے ملکیتی گھر کی جگہ: {blank}"
     }
   },
   "meraAiLock": {

@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "უკვე მიჰყვები <story>{{name}}</story>-ს",
     "alreadyFollowingLine": "იქ ამ სიახლეებს მიიღებ, ან სხვა ракурსს გაჰყვები.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "ჩემი სამუშაო: {blank}",
+      "study": "ჩემი სასწავლო საგანი: {blank}",
+      "commute": "ჩემი სატრანსპორტო საშუალება: {blank}",
+      "club": "ჩემი სპორტული კლუბი: {blank}",
+      "travel": "მოგზაურობის მიმართულება: {blank}",
+      "workIn": "ჩემი სამუშაო სფერო ან ადგილი: {blank}",
+      "from": "ჩემი წარმოშობა: {blank}",
+      "rent": "ჩემი ქირით აღებული ბინის მდებარეობა: {blank}",
+      "own": "ჩემი საკუთარი ბინის მდებარეობა: {blank}"
     }
   },
   "meraAiLock": {

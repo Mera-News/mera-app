@@ -3668,15 +3668,15 @@
     "alreadyFollowingIn": "تتابع بالفعل في <story>{{name}}</story>",
     "alreadyFollowingLine": "ستحصل على هذه الأخبار هناك، أو يمكنك متابعة زاوية أخرى.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "مهنتي: {blank}",
+      "study": "أدرس {blank}",
+      "commute": "أتنقل عادةً بواسطة: {blank}",
+      "club": "نادي الرياضة الخاص بي هو {blank}",
+      "travel": "وجهة سفري: {blank}",
+      "workIn": "مجال عملي: {blank}",
+      "from": "أنا من: {blank}",
+      "rent": "أستأجر منزلاً في {blank}",
+      "own": "أملك منزلاً في {blank}"
     }
   },
   "meraAiLock": {

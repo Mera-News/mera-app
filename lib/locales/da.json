@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Du følger allerede <story>{{name}}</story>",
     "alreadyFollowingLine": "Du får nyhederne dér, eller du kan følge en anden vinkel.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Jeg arbejder som {blank}",
+      "study": "Jeg studerer {blank}",
+      "commute": "Jeg pendler med {blank}",
+      "club": "Min sportsklub er {blank}",
+      "travel": "Mit rejsemål: {blank}",
+      "workIn": "Mit arbejdsområde: {blank}",
+      "from": "Hvor jeg kommer fra: {blank}",
+      "rent": "Hvor jeg lejer min bolig: {blank}",
+      "own": "Hvor jeg ejer min bolig: {blank}"
     }
   },
   "meraAiLock": {

@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Ήδη ακολουθείς στο <story>{{name}}</story>",
     "alreadyFollowingLine": "Θα παίρνεις εκεί αυτά τα νέα, ή μπορείς να ακολουθήσεις άλλη οπτική.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Δουλεύω ως {blank}",
+      "study": "Τι σπουδάζω: {blank}",
+      "commute": "Τρόπος μετακίνησης: {blank}",
+      "club": "Ο αθλητικός μου σύλλογος είναι {blank}",
+      "travel": "Ο προορισμός του ταξιδιού μου: {blank}",
+      "workIn": "Πού δουλεύω: {blank}",
+      "from": "Τόπος καταγωγής μου: {blank}",
+      "rent": "Σπίτι που νοικιάζω, πόλη ή χώρα: {blank}",
+      "own": "Σπίτι που είναι δικό μου, πόλη ή χώρα: {blank}"
     }
   },
   "meraAiLock": {

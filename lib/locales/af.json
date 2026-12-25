@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Jy volg reeds in <story>{{name}}</story>",
     "alreadyFollowingLine": "Jy kry hierdie stories daar, of volg 'n ander invalshoek.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Ek werk as {blank}",
+      "study": "Ek studeer {blank}",
+      "commute": "My vervoermiddel: {blank}",
+      "club": "My sportklub is {blank}",
+      "travel": "Waarheen ek reis: {blank}",
+      "workIn": "Waar ek werk: {blank}",
+      "from": "Waar ek vandaan kom: {blank}",
+      "rent": "Waar ek 'n huis huur: {blank}",
+      "own": "Waar ek 'n huis besit: {blank}"
     }
   },
   "meraAiLock": {

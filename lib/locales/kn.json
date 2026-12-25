@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "ಈಗಾಗಲೇ <story>{{name}}</story> ನಲ್ಲಿ ಅನುಸರಿಸುತ್ತಿದ್ದೀರಿ",
     "alreadyFollowingLine": "ಆ ಸುದ್ದಿಗಳು ಅಲ್ಲಿ ನಿಮಗೆ ಸಿಗುತ್ತವೆ, ಅಥವಾ ಬೇರೆ ದೃಷ್ಟಿಕೋನವನ್ನು ಅನುಸರಿಸಬಹುದು.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "ನನ್ನ ಕೆಲಸ: {blank}",
+      "study": "ನಾನು ಓದುತ್ತಿರುವ ವಿಷಯ: {blank}",
+      "commute": "ನಾನು ಓಡಾಡುವ ವಿಧಾನ: {blank}",
+      "club": "ನನ್ನ ಕ್ರೀಡಾ ಕ್ಲಬ್: {blank}",
+      "travel": "ನನ್ನ ಪ್ರಯಾಣದ ಗಮ್ಯಸ್ಥಳ: {blank}",
+      "workIn": "ನಾನು ಕೆಲಸ ಮಾಡುವ ಕ್ಷೇತ್ರ ಅಥವಾ ಸ್ಥಳ: {blank}",
+      "from": "ನನ್ನ ಮೂಲ ಊರು ಅಥವಾ ದೇಶ: {blank}",
+      "rent": "ನನ್ನ ಬಾಡಿಗೆ ಮನೆಯ ಊರು ಅಥವಾ ದೇಶ: {blank}",
+      "own": "ನಾನು ಸ್ವಂತ ಮನೆ ಹೊಂದಿರುವ ಊರು ಅಥವಾ ದೇಶ: {blank}"
     }
   },
   "meraAiLock": {

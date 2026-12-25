@@ -3409,15 +3409,15 @@
     "alreadyFollowingIn": "Você já acompanha em <story>{{name}}</story>",
     "alreadyFollowingLine": "Você vai receber essas matérias lá, ou pode acompanhar outro ângulo.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Trabalho como {blank}",
+      "study": "Estudo {blank}",
+      "commute": "Meu meio de transporte: {blank}",
+      "club": "Meu clube esportivo é {blank}",
+      "travel": "Destino da minha viagem: {blank}",
+      "workIn": "Área ou local de trabalho: {blank}",
+      "from": "De onde eu sou: {blank}",
+      "rent": "Local da casa que eu alugo: {blank}",
+      "own": "Local da casa própria: {blank}"
     }
   },
   "meraAiLock": {

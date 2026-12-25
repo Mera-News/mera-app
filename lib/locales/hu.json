@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Már követed ebben: <story>{{name}}</story>",
     "alreadyFollowingLine": "Ezek a hírek ott jelennek meg, vagy követhetsz a hír egy másik szögét is.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Munkakör: {blank}",
+      "study": "Szakom: {blank}",
+      "commute": "Utazás módja: {blank}",
+      "club": "Sportegyesületem: {blank}",
+      "travel": "Úti célom: {blank}",
+      "workIn": "Munkaterületem: {blank}",
+      "from": "Származási helyem: {blank}",
+      "rent": "Bérelt lakásom helye: {blank}",
+      "own": "Saját lakásom helye: {blank}"
     }
   },
   "meraAiLock": {

@@ -3403,15 +3403,15 @@
     "alreadyFollowingIn": "Zaten <story>{{name}}</story> içinde takip ediliyor",
     "alreadyFollowingLine": "Haberleri orada alacaksın ya da haberin farklı bir yönünü takip edebilirsin.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Mesleğim: {blank}",
+      "study": "Okuduğum bölüm: {blank}",
+      "commute": "Ulaşım aracım: {blank}",
+      "club": "Spor kulübüm: {blank}",
+      "travel": "Seyahat yerim: {blank}",
+      "workIn": "Çalıştığım alan: {blank}",
+      "from": "Memleketim: {blank}",
+      "rent": "Kirada yaşadığım yer: {blank}",
+      "own": "Kendi evimin olduğu yer: {blank}"
     }
   },
   "meraAiLock": {

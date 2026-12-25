@@ -3539,15 +3539,15 @@
     "alreadyFollowingIn": "Už sleduješ v <story>{{name}}</story>",
     "alreadyFollowingLine": "Dostaneš tam tyto zprávy, nebo můžeš sledovat jiný úhel pohledu.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Moje povolání: {blank}",
+      "study": "Obor studia: {blank}",
+      "commute": "Můj dopravní prostředek: {blank}",
+      "club": "Můj sportovní klub: {blank}",
+      "travel": "Cíl mé cesty: {blank}",
+      "workIn": "Oblast nebo místo práce: {blank}",
+      "from": "Místo mého původu: {blank}",
+      "rent": "Lokalita mého nájemního bydlení: {blank}",
+      "own": "Lokalita mého vlastního domova: {blank}"
     }
   },
   "meraAiLock": {

@@ -3609,15 +3609,15 @@
     "alreadyFollowingIn": "Diġà qed issegwi f'<story>{{name}}</story>",
     "alreadyFollowingLine": "Ser tirċievi dawn l-aħbarijiet hemm, jew tista' ssegwi perspettiva oħra.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Ix-xogħol tiegħi: {blank}",
+      "study": "Is-suġġett li nistudja: {blank}",
+      "commute": "Il-mezz tat-trasport tiegħi: {blank}",
+      "club": "Il-klabb tal-isport tiegħi: {blank}",
+      "travel": "Destinazzjoni tal-vjaġġ tiegħi: {blank}",
+      "workIn": "Il-qasam jew il-post tax-xogħol tiegħi: {blank}",
+      "from": "Oriġini tiegħi: {blank}",
+      "rent": "Il-lokalità tad-dar li nikri: {blank}",
+      "own": "Id-dar li nippossjedi: {blank}"
     }
   },
   "meraAiLock": {

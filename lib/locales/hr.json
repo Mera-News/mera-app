@@ -3469,15 +3469,15 @@
     "alreadyFollowingIn": "Već pratiš u <story>{{name}}</story>",
     "alreadyFollowingLine": "Tamo ćeš dobivati ove vijesti ili možeš pratiti drugi kut priče.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Moj posao: {blank}",
+      "study": "Smjer koji studiram: {blank}",
+      "commute": "Prijevoz kojim putujem: {blank}",
+      "club": "Moj sportski klub: {blank}",
+      "travel": "Odredište puta: {blank}",
+      "workIn": "Područje ili mjesto rada: {blank}",
+      "from": "Odakle sam: {blank}",
+      "rent": "Mjesto gdje iznajmljujem dom: {blank}",
+      "own": "Mjesto gdje imam vlastiti dom: {blank}"
     }
   },
   "meraAiLock": {

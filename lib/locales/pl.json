@@ -3545,15 +3545,15 @@
     "alreadyFollowingIn": "Już śledzisz w <story>{{name}}</story>",
     "alreadyFollowingLine": "Te artykuły dostaniesz tam, albo możesz śledzić inny punkt widzenia.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Mój zawód: {blank}",
+      "study": "Kierunek studiów: {blank}",
+      "commute": "Środek transportu: {blank}",
+      "club": "Mój klub sportowy: {blank}",
+      "travel": "Cel mojej podróży: {blank}",
+      "workIn": "Branża lub miejsce pracy: {blank}",
+      "from": "Moje miejsce pochodzenia: {blank}",
+      "rent": "Lokalizacja wynajmowanego mieszkania: {blank}",
+      "own": "Lokalizacja mieszkania na własność: {blank}"
     }
   },
   "meraAiLock": {

@@ -3545,15 +3545,15 @@
     "alreadyFollowingIn": "Вы уже следите за <story>{{name}}</story>",
     "alreadyFollowingLine": "Вы будете получать эти новости там или можно подписаться на другой ракурс.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Моя работа: {blank}",
+      "study": "Что я изучаю: {blank}",
+      "commute": "Мой способ передвижения: {blank}",
+      "club": "Мой спортивный клуб: {blank}",
+      "travel": "Пункт назначения поездки: {blank}",
+      "workIn": "Сфера или место работы: {blank}",
+      "from": "Моё место происхождения: {blank}",
+      "rent": "Местоположение съёмного жилья: {blank}",
+      "own": "Местоположение моего собственного жилья: {blank}"
     }
   },
   "meraAiLock": {

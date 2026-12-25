@@ -3539,15 +3539,15 @@
     "alreadyFollowingIn": "Že spremljate v <story>{{name}}</story>",
     "alreadyFollowingLine": "Tam boste dobivali te novice ali spremljali drug vidik.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Moj poklic: {blank}",
+      "study": "Smer študija: {blank}",
+      "commute": "Prevozno sredstvo: {blank}",
+      "club": "Moj športni klub: {blank}",
+      "travel": "Moj cilj potovanja: {blank}",
+      "workIn": "Področje dela: {blank}",
+      "from": "Moje poreklo: {blank}",
+      "rent": "Lokacija najetega doma: {blank}",
+      "own": "Imam lastni dom, kraj: {blank}"
     }
   },
   "meraAiLock": {

@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Ou deja swiv nan <story>{{name}}</story>",
     "alreadyFollowingLine": "Ou pral resevwa atik sa yo la a, oswa swiv yon lòt angle nouvèl la.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Mwen travay kòm {blank}",
+      "study": "Mwen etidye {blank}",
+      "commute": "Mwayen transpò mwen: {blank}",
+      "club": "Klib espò mwen an se {blank}",
+      "travel": "Destinasyon vwayaj mwen: {blank}",
+      "workIn": "Mwen travay nan {blank}",
+      "from": "Mwen soti nan {blank}",
+      "rent": "Mwen lwe yon kay nan {blank}",
+      "own": "Mwen posede yon kay nan {blank}"
     }
   },
   "meraAiLock": {

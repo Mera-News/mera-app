@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "ఇప్పటికే <story>{{name}}</story> లో అనుసరిస్తున్నారు",
     "alreadyFollowingLine": "ఆ చోట ఈ వార్తలు మీకు వస్తాయి, లేదా వేరే కోణాన్ని అనుసరించవచ్చు.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "నా ఉద్యోగం: {blank}",
+      "study": "నేను చదువుతున్నది: {blank}",
+      "commute": "నేను ప్రయాణించే విధానం: {blank}",
+      "club": "నా స్పోర్ట్స్ క్లబ్: {blank}",
+      "travel": "నా ప్రయాణ గమ్యం: {blank}",
+      "workIn": "నేను పనిచేసే రంగం లేదా ప్రదేశం: {blank}",
+      "from": "నేను వచ్చిన ప్రాంతం: {blank}",
+      "rent": "నేను అద్దెకు ఉంటున్న ఇల్లు ఉన్న ప్రదేశం: {blank}",
+      "own": "నా సొంత ఇల్లు ఉన్న ప్రదేశం: {blank}"
     }
   },
   "meraAiLock": {

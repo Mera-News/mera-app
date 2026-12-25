@@ -3679,15 +3679,15 @@
     "alreadyFollowingIn": "Eisoes yn dilyn yn <story>{{name}}</story>",
     "alreadyFollowingLine": "Byddwch yn cael y straeon hyn yno, neu gallwch ddilyn ongl wahanol.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Rwy'n gweithio fel: {blank}",
+      "study": "Rwy'n astudio: {blank}",
+      "commute": "Y ffordd rwy'n teithio i'r gwaith: {blank}",
+      "club": "Fy nghlwb chwaraeon: {blank}",
+      "travel": "Cyrchfan fy nhaith: {blank}",
+      "workIn": "Maes neu le fy ngwaith: {blank}",
+      "from": "Fy man tarddiad: {blank}",
+      "rent": "Lleoliad y cartref rwy'n ei rentu: {blank}",
+      "own": "Lleoliad y cartref rwy'n berchen arno: {blank}"
     }
   },
   "meraAiLock": {

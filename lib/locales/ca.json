@@ -3469,15 +3469,15 @@
     "alreadyFollowingIn": "Ja segueixes <story>{{name}}</story>",
     "alreadyFollowingLine": "Hi rebràs aquestes notícies, o pots seguir un altre enfocament.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Treballo com a {blank}",
+      "study": "Estudio {blank}",
+      "commute": "Mitjà de transport habitual: {blank}",
+      "club": "El meu club esportiu és {blank}",
+      "travel": "Destinació del meu viatge: {blank}",
+      "workIn": "Lloc o àmbit de treball: {blank}",
+      "from": "D'on sóc: {blank}",
+      "rent": "Lloc de l'habitatge que lloguo: {blank}",
+      "own": "Lloc de l'habitatge que tinc en propietat: {blank}"
     }
   },
   "meraAiLock": {

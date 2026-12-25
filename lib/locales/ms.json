@@ -3329,15 +3329,15 @@
     "alreadyFollowingIn": "Sudah mengikuti dalam <story>{{name}}</story>",
     "alreadyFollowingLine": "Anda akan mendapat berita di sana, atau ikuti sudut lain.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Saya bekerja sebagai {blank}",
+      "study": "Saya belajar {blank}",
+      "commute": "Saya berulang-alik menggunakan {blank}",
+      "club": "Kelab sukan saya ialah {blank}",
+      "travel": "Saya sedang menuju ke {blank}",
+      "workIn": "Bidang atau tempat kerja saya: {blank}",
+      "from": "Saya berasal dari {blank}",
+      "rent": "Saya menyewa rumah di {blank}",
+      "own": "Saya memiliki rumah di {blank}"
     }
   },
   "meraAiLock": {

@@ -3469,15 +3469,15 @@
     "alreadyFollowingIn": "Jau seko <story>{{name}}</story>",
     "alreadyFollowingLine": "Šajā stāstā tu saņemsi šīs ziņas vai vari sekot citam skatījumam uz notikumu.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Mans darbs: {blank}",
+      "study": "Ko studēju: {blank}",
+      "commute": "Mans transporta veids: {blank}",
+      "club": "Mans sporta klubs: {blank}",
+      "travel": "Ceļojuma galamērķis: {blank}",
+      "workIn": "Nozare vai darba vieta: {blank}",
+      "from": "Mana izcelsme: {blank}",
+      "rent": "Īrētā mājokļa vieta: {blank}",
+      "own": "Mans mājoklis, kas man pieder: {blank}"
     }
   },
   "meraAiLock": {

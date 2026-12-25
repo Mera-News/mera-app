@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Seuraat jo aihetta <story>{{name}}</story>",
     "alreadyFollowingLine": "Saat uutiset siellä tai voit seurata toista näkökulmaa.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Ammattini: {blank}",
+      "study": "Opiskelualani: {blank}",
+      "commute": "Kulkuvälineeni: {blank}",
+      "club": "Urheiluseurani: {blank}",
+      "travel": "Matkakohteeni: {blank}",
+      "workIn": "Työalani tai työpaikkani: {blank}",
+      "from": "Kotoisin: {blank}",
+      "rent": "Vuokra-asuntoni sijainti: {blank}",
+      "own": "Omistusasuntoni sijainti: {blank}"
     }
   },
   "meraAiLock": {

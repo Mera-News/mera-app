@@ -3469,15 +3469,15 @@
     "alreadyFollowingIn": "כבר עוקב ב<story>{{name}}</story>",
     "alreadyFollowingLine": "תקבל את הכתבות שם, או שתוכל לעקוב אחרי זווית אחרת.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "המקצוע שלי: {blank}",
+      "study": "תחום הלימודים שלי: {blank}",
+      "commute": "אמצעי התחבורה שלי: {blank}",
+      "club": "המועדון הספורטיבי שלי הוא {blank}",
+      "travel": "היעד של הנסיעה שלי: {blank}",
+      "workIn": "התחום או מקום העבודה שלי: {blank}",
+      "from": "המקום שממנו אני: {blank}",
+      "rent": "מיקום הדירה השכורה שלי: {blank}",
+      "own": "הדירה שבבעלותי נמצאת בעיר או במדינה: {blank}"
     }
   },
   "meraAiLock": {

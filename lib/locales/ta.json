@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "ஏற்கனவே <story>{{name}}</story> கதையில் பின்தொடர்கிறீர்கள்",
     "alreadyFollowingLine": "அங்கே இந்தச் செய்திகள் உங்களுக்குக் கிடைக்கும், அல்லது வேறொரு கோணத்தைப் பின்தொடரலாம்.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "நான் செய்யும் வேலை: {blank}",
+      "study": "நான் படிக்கும் பாடம்: {blank}",
+      "commute": "நான் பயணம் செய்யும் முறை: {blank}",
+      "club": "என் விளையாட்டுக் கழகம்: {blank}",
+      "travel": "நான் பயணம் செல்லும் இடம்: {blank}",
+      "workIn": "நான் பணியாற்றும் துறை அல்லது இடம்: {blank}",
+      "from": "என் சொந்த ஊர் அல்லது நாடு: {blank}",
+      "rent": "நான் வாடகை வீட்டில் வசிக்கும் இடம்: {blank}",
+      "own": "நான் சொந்த வீடு வைத்திருக்கும் இடம்: {blank}"
     }
   },
   "meraAiLock": {

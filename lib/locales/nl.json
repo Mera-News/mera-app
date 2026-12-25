@@ -3401,15 +3401,15 @@
     "alreadyFollowingIn": "Je volgt dit al in <story>{{name}}</story>",
     "alreadyFollowingLine": "Je krijgt deze artikelen daar, of je volgt een andere invalshoek.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Ik werk als {blank}",
+      "study": "Ik studeer {blank}",
+      "commute": "Ik pendel per {blank}",
+      "club": "Mijn sportclub is {blank}",
+      "travel": "Bestemming van mijn reis: {blank}",
+      "workIn": "Mijn werkveld of werkplek: {blank}",
+      "from": "Mijn herkomst: {blank}",
+      "rent": "Locatie van de woning die ik huur: {blank}",
+      "own": "Locatie van mijn eigen woning: {blank}"
     }
   },
   "meraAiLock": {

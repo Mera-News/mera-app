@@ -3539,15 +3539,15 @@
     "alreadyFollowingIn": "Jau sekama <story>{{name}}</story>",
     "alreadyFollowingLine": "Ten gausite šias naujienas arba galite sekti kitą šios temos aspektą.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Mano darbas: {blank}",
+      "study": "Mano studijų sritis: {blank}",
+      "commute": "Mano transporto priemonė: {blank}",
+      "club": "Mano sporto klubas: {blank}",
+      "travel": "Kelionės kryptis: {blank}",
+      "workIn": "Mano darbo sritis arba vieta: {blank}",
+      "from": "Kilmės vieta: {blank}",
+      "rent": "Būsto, kurį nuomojuosi, vieta: {blank}",
+      "own": "Nuosavas būstas, vieta: {blank}"
     }
   },
   "meraAiLock": {

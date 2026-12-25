@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Jam sekvata en <story>{{name}}</story>",
     "alreadyFollowingLine": "Vi ricevos ĉi tiujn novaĵojn tie, aŭ sekvu alian vidpunkton.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Mi laboras kiel {blank}",
+      "study": "Mi studas: {blank}",
+      "commute": "Mia transportilo: {blank}",
+      "club": "Mia sportklubo estas {blank}",
+      "travel": "Mi vojaĝas al {blank}",
+      "workIn": "Mi laboras en {blank}",
+      "from": "Mi devenas el {blank}",
+      "rent": "Mi lupagas hejmon en {blank}",
+      "own": "Mi posedas hejmon en {blank}"
     }
   },
   "meraAiLock": {

@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Tashmë po e ndiqni te <story>{{name}}</story>",
     "alreadyFollowingLine": "Do t'i merrni këto lajme atje, ose ndiqni një këndvështrim tjetër.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Punoj si {blank}",
+      "study": "Fusha e studimit: {blank}",
+      "commute": "Mjeti i udhëtimit: {blank}",
+      "club": "Klubi im sportiv është {blank}",
+      "travel": "Destinacioni im: {blank}",
+      "workIn": "Fusha ose vendi i punës: {blank}",
+      "from": "Origjina ime: {blank}",
+      "rent": "Shtëpia që marr me qira: {blank}",
+      "own": "Shtëpia që zotëroj: {blank}"
     }
   },
   "meraAiLock": {

@@ -3375,15 +3375,15 @@
     "alreadyFollowingIn": "已在 <story>{{name}}</story> 中关注",
     "alreadyFollowingLine": "你会在那里收到这些新闻，也可以关注这条新闻的其他角度。",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "我的职业是{blank}",
+      "study": "我在学{blank}",
+      "commute": "我的通勤方式是{blank}",
+      "club": "我的运动俱乐部是{blank}",
+      "travel": "我正要去{blank}",
+      "workIn": "我在{blank}工作",
+      "from": "我来自{blank}",
+      "rent": "我在{blank}租房子住",
+      "own": "我在{blank}有自己的房子"
     }
   },
   "meraAiLock": {

@@ -3379,15 +3379,15 @@
     "alreadyFollowingIn": "Đã theo dõi trong <story>{{name}}</story>",
     "alreadyFollowingLine": "Bạn sẽ nhận các bài này ở đó, hoặc theo dõi một góc nhìn khác.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Nghề của tôi là {blank}",
+      "study": "Tôi học {blank}",
+      "commute": "Phương tiện đi lại của tôi: {blank}",
+      "club": "Câu lạc bộ thể thao của tôi là {blank}",
+      "travel": "Tôi đang đi du lịch đến {blank}",
+      "workIn": "Lĩnh vực hoặc nơi làm việc của tôi: {blank}",
+      "from": "Tôi đến từ {blank}",
+      "rent": "Tôi thuê nhà ở {blank}",
+      "own": "Tôi có nhà riêng ở {blank}"
     }
   },
   "meraAiLock": {

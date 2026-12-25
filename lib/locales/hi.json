@@ -3403,15 +3403,15 @@
     "alreadyFollowingIn": "<story>{{name}}</story> में पहले से फ़ॉलो कर रहे हैं",
     "alreadyFollowingLine": "आपको वहाँ ये खबरें मिलेंगी, या खबर का कोई दूसरा पहलू फ़ॉलो कर सकते हैं।",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "मेरा पेशा: {blank}",
+      "study": "मेरा अध्ययन विषय: {blank}",
+      "commute": "मेरे आने-जाने का साधन: {blank}",
+      "club": "मेरा स्पोर्ट्स क्लब {blank} है",
+      "travel": "मेरी यात्रा का गंतव्य: {blank}",
+      "workIn": "मेरे काम का क्षेत्र या स्थान: {blank}",
+      "from": "मेरा मूल स्थान: {blank}",
+      "rent": "किराए के घर का स्थान: {blank}",
+      "own": "मेरे अपने घर का स्थान: {blank}"
     }
   },
   "meraAiLock": {

@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Вече следваш в <story>{{name}}</story>",
     "alreadyFollowingLine": "Ще получаваш тези новини там или можеш да следиш друг ъгъл.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Работя като {blank}",
+      "study": "Изучавам {blank}",
+      "commute": "Моето превозно средство: {blank}",
+      "club": "Спортният ми клуб е {blank}",
+      "travel": "Пътувам до {blank}",
+      "workIn": "Моята сфера или място на работа: {blank}",
+      "from": "Родом съм от {blank}",
+      "rent": "Местонахождение на наетия от мен дом: {blank}",
+      "own": "Местонахождение на дома, който притежавам: {blank}"
     }
   },
   "meraAiLock": {

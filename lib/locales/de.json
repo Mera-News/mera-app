@@ -3401,15 +3401,15 @@
     "alreadyFollowingIn": "Du folgst schon <story>{{name}}</story>",
     "alreadyFollowingLine": "Dort bekommst du diese Meldungen, oder du folgst einem anderen Blickwinkel.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Ich arbeite als {blank}",
+      "study": "Ich studiere {blank}",
+      "commute": "Wie ich pendle: {blank}",
+      "club": "Mein Sportverein ist {blank}",
+      "travel": "Mein Reiseziel: {blank}",
+      "workIn": "Wo ich arbeite: {blank}",
+      "from": "Woher ich komme: {blank}",
+      "rent": "Wo ich zur Miete wohne: {blank}",
+      "own": "Wo ich Wohneigentum habe: {blank}"
     }
   },
   "meraAiLock": {

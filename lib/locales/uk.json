@@ -3549,15 +3549,15 @@
     "alreadyFollowingIn": "Вже стежите у <story>{{name}}</story>",
     "alreadyFollowingLine": "Ви отримуватимете новини там або зможете стежити за іншим кутом висвітлення.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Моя робота: {blank}",
+      "study": "Що я вивчаю: {blank}",
+      "commute": "Мій спосіб пересування: {blank}",
+      "club": "Мій спортивний клуб: {blank}",
+      "travel": "Пункт призначення моєї подорожі: {blank}",
+      "workIn": "Сфера або місце роботи: {blank}",
+      "from": "Місце мого походження: {blank}",
+      "rent": "Місцезнаходження житла, яке я орендую: {blank}",
+      "own": "Місцезнаходження житла, яке належить мені: {blank}"
     }
   },
   "meraAiLock": {

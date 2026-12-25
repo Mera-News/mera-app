@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "<story>{{name}}</story> मध्ये आधीपासून फॉलो करत आहात",
     "alreadyFollowingLine": "या बातम्या तुम्हाला तिथे मिळतील, किंवा वेगळ्या बाजूने फॉलो करा.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "माझे काम: {blank}",
+      "study": "माझा अभ्यासाचा विषय: {blank}",
+      "commute": "माझ्या प्रवासाचे साधन: {blank}",
+      "club": "माझ्या स्पोर्ट्स क्लबचे नाव: {blank}",
+      "travel": "माझ्या प्रवासाचे गंतव्य: {blank}",
+      "workIn": "माझ्या कामाचे क्षेत्र किंवा ठिकाण: {blank}",
+      "from": "माझे मूळ गाव किंवा देश: {blank}",
+      "rent": "भाड्याच्या घराचे ठिकाण: {blank}",
+      "own": "माझे स्वतःचे घर असलेले ठिकाण: {blank}"
     }
   },
   "meraAiLock": {

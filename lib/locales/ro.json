@@ -3469,15 +3469,15 @@
     "alreadyFollowingIn": "Urmărești deja în <story>{{name}}</story>",
     "alreadyFollowingLine": "Vei primi aceste știri acolo sau poți urmări un alt unghi.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Lucrez ca {blank}",
+      "study": "Ce studiez: {blank}",
+      "commute": "Cum ajung la muncă: {blank}",
+      "club": "Clubul meu sportiv este {blank}",
+      "travel": "Călătoresc în {blank}",
+      "workIn": "Lucrez în {blank}",
+      "from": "Sunt din {blank}",
+      "rent": "Închiriez o locuință în {blank}",
+      "own": "Am o casă proprie în {blank}"
     }
   },
   "meraAiLock": {

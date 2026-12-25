@@ -1,0 +1,902 @@
+{
+  "en": {
+    "sheets": {
+      "starters": {
+        "work": "I work as {blank}",
+        "study": "I study {blank}",
+        "commute": "I commute by {blank}",
+        "club": "My sports club is {blank}",
+        "travel": "I’m travelling to {blank}",
+        "workIn": "I work in {blank}",
+        "from": "I’m from {blank}",
+        "rent": "I rent a home in {blank}",
+        "own": "I own a home in {blank}"
+      }
+    }
+  },
+  "af": {
+    "sheets": {
+      "starters": {
+        "work": "Ek werk as {blank}",
+        "study": "Ek studeer {blank}",
+        "commute": "My vervoermiddel: {blank}",
+        "club": "My sportklub is {blank}",
+        "travel": "Waarheen ek reis: {blank}",
+        "workIn": "Waar ek werk: {blank}",
+        "from": "Waar ek vandaan kom: {blank}",
+        "rent": "Waar ek 'n huis huur: {blank}",
+        "own": "Waar ek 'n huis besit: {blank}"
+      }
+    }
+  },
+  "ar": {
+    "sheets": {
+      "starters": {
+        "work": "مهنتي: {blank}",
+        "study": "أدرس {blank}",
+        "commute": "أتنقل عادةً بواسطة: {blank}",
+        "club": "نادي الرياضة الخاص بي هو {blank}",
+        "travel": "وجهة سفري: {blank}",
+        "workIn": "مجال عملي: {blank}",
+        "from": "أنا من: {blank}",
+        "rent": "أستأجر منزلاً في {blank}",
+        "own": "أملك منزلاً في {blank}"
+      }
+    }
+  },
+  "be": {
+    "sheets": {
+      "starters": {
+        "work": "Мая праца: {blank}",
+        "study": "Што я вывучаю: {blank}",
+        "commute": "Мой сродак перасоўвання: {blank}",
+        "club": "Мой спартыўны клуб: {blank}",
+        "travel": "Пункт прызначэння маёй паездкі: {blank}",
+        "workIn": "Сфера або месца працы: {blank}",
+        "from": "Месца майго паходжання: {blank}",
+        "rent": "Месца жылля, якое я здымаю: {blank}",
+        "own": "Месца майго ўласнага жылля: {blank}"
+      }
+    }
+  },
+  "bg": {
+    "sheets": {
+      "starters": {
+        "work": "Работя като {blank}",
+        "study": "Изучавам {blank}",
+        "commute": "Моето превозно средство: {blank}",
+        "club": "Спортният ми клуб е {blank}",
+        "travel": "Пътувам до {blank}",
+        "workIn": "Моята сфера или място на работа: {blank}",
+        "from": "Родом съм от {blank}",
+        "rent": "Местонахождение на наетия от мен дом: {blank}",
+        "own": "Местонахождение на дома, който притежавам: {blank}"
+      }
+    }
+  },
+  "bn": {
+    "sheets": {
+      "starters": {
+        "work": "আমার পেশা: {blank}",
+        "study": "আমার পড়ার বিষয়: {blank}",
+        "commute": "আমার যাতায়াতের মাধ্যম: {blank}",
+        "club": "আমার স্পোর্টস ক্লাব: {blank}",
+        "travel": "আমার ভ্রমণের গন্তব্য: {blank}",
+        "workIn": "আমার কাজের ক্ষেত্র বা জায়গা: {blank}",
+        "from": "আমার আদি শহর বা দেশ: {blank}",
+        "rent": "আমার ভাড়া করা বাড়ির জায়গা: {blank}",
+        "own": "আমার নিজের বাড়ির জায়গা: {blank}"
+      }
+    }
+  },
+  "ca": {
+    "sheets": {
+      "starters": {
+        "work": "Treballo com a {blank}",
+        "study": "Estudio {blank}",
+        "commute": "Mitjà de transport habitual: {blank}",
+        "club": "El meu club esportiu és {blank}",
+        "travel": "Destinació del meu viatge: {blank}",
+        "workIn": "Lloc o àmbit de treball: {blank}",
+        "from": "D'on sóc: {blank}",
+        "rent": "Lloc de l'habitatge que lloguo: {blank}",
+        "own": "Lloc de l'habitatge que tinc en propietat: {blank}"
+      }
+    }
+  },
+  "cs": {
+    "sheets": {
+      "starters": {
+        "work": "Moje povolání: {blank}",
+        "study": "Obor studia: {blank}",
+        "commute": "Můj dopravní prostředek: {blank}",
+        "club": "Můj sportovní klub: {blank}",
+        "travel": "Cíl mé cesty: {blank}",
+        "workIn": "Oblast nebo místo práce: {blank}",
+        "from": "Místo mého původu: {blank}",
+        "rent": "Lokalita mého nájemního bydlení: {blank}",
+        "own": "Lokalita mého vlastního domova: {blank}"
+      }
+    }
+  },
+  "cy": {
+    "sheets": {
+      "starters": {
+        "work": "Rwy'n gweithio fel: {blank}",
+        "study": "Rwy'n astudio: {blank}",
+        "commute": "Y ffordd rwy'n teithio i'r gwaith: {blank}",
+        "club": "Fy nghlwb chwaraeon: {blank}",
+        "travel": "Cyrchfan fy nhaith: {blank}",
+        "workIn": "Maes neu le fy ngwaith: {blank}",
+        "from": "Fy man tarddiad: {blank}",
+        "rent": "Lleoliad y cartref rwy'n ei rentu: {blank}",
+        "own": "Lleoliad y cartref rwy'n berchen arno: {blank}"
+      }
+    }
+  },
+  "da": {
+    "sheets": {
+      "starters": {
+        "work": "Jeg arbejder som {blank}",
+        "study": "Jeg studerer {blank}",
+        "commute": "Jeg pendler med {blank}",
+        "club": "Min sportsklub er {blank}",
+        "travel": "Mit rejsemål: {blank}",
+        "workIn": "Mit arbejdsområde: {blank}",
+        "from": "Hvor jeg kommer fra: {blank}",
+        "rent": "Hvor jeg lejer min bolig: {blank}",
+        "own": "Hvor jeg ejer min bolig: {blank}"
+      }
+    }
+  },
+  "de": {
+    "sheets": {
+      "starters": {
+        "work": "Ich arbeite als {blank}",
+        "study": "Ich studiere {blank}",
+        "commute": "Wie ich pendle: {blank}",
+        "club": "Mein Sportverein ist {blank}",
+        "travel": "Mein Reiseziel: {blank}",
+        "workIn": "Wo ich arbeite: {blank}",
+        "from": "Woher ich komme: {blank}",
+        "rent": "Wo ich zur Miete wohne: {blank}",
+        "own": "Wo ich Wohneigentum habe: {blank}"
+      }
+    }
+  },
+  "el": {
+    "sheets": {
+      "starters": {
+        "work": "Δουλεύω ως {blank}",
+        "study": "Τι σπουδάζω: {blank}",
+        "commute": "Τρόπος μετακίνησης: {blank}",
+        "club": "Ο αθλητικός μου σύλλογος είναι {blank}",
+        "travel": "Ο προορισμός του ταξιδιού μου: {blank}",
+        "workIn": "Πού δουλεύω: {blank}",
+        "from": "Τόπος καταγωγής μου: {blank}",
+        "rent": "Σπίτι που νοικιάζω, πόλη ή χώρα: {blank}",
+        "own": "Σπίτι που είναι δικό μου, πόλη ή χώρα: {blank}"
+      }
+    }
+  },
+  "eo": {
+    "sheets": {
+      "starters": {
+        "work": "Mi laboras kiel {blank}",
+        "study": "Mi studas: {blank}",
+        "commute": "Mia transportilo: {blank}",
+        "club": "Mia sportklubo estas {blank}",
+        "travel": "Mi vojaĝas al {blank}",
+        "workIn": "Mi laboras en {blank}",
+        "from": "Mi devenas el {blank}",
+        "rent": "Mi lupagas hejmon en {blank}",
+        "own": "Mi posedas hejmon en {blank}"
+      }
+    }
+  },
+  "es": {
+    "sheets": {
+      "starters": {
+        "work": "Trabajo como {blank}",
+        "study": "Estudio {blank}",
+        "commute": "Mi medio de transporte: {blank}",
+        "club": "Mi club deportivo es {blank}",
+        "travel": "Destino de mi viaje: {blank}",
+        "workIn": "Mi campo o lugar de trabajo: {blank}",
+        "from": "De dónde soy: {blank}",
+        "rent": "Alquilo una vivienda en: {blank}",
+        "own": "Tengo una vivienda en propiedad en: {blank}"
+      }
+    }
+  },
+  "et": {
+    "sheets": {
+      "starters": {
+        "work": "Mu amet: {blank}",
+        "study": "Õpin erialal: {blank}",
+        "commute": "Igapäevane liikumisviis: {blank}",
+        "club": "Mu spordiklubi: {blank}",
+        "travel": "Minu reisi sihtkoht: {blank}",
+        "workIn": "Töötan valdkonnas: {blank}",
+        "from": "Päritolu: {blank}",
+        "rent": "Minu üürikodu asukoht: {blank}",
+        "own": "Minu oma kodu asukoht: {blank}"
+      }
+    }
+  },
+  "fa": {
+    "sheets": {
+      "starters": {
+        "work": "من به عنوان {blank} کار می‌کنم",
+        "study": "من رشته {blank} می‌خوانم",
+        "commute": "وسیله رفت‌وآمد من: {blank}",
+        "club": "باشگاه ورزشی من: {blank}",
+        "travel": "من در حال سفر به: {blank}",
+        "workIn": "من در {blank} کار می‌کنم",
+        "from": "اهل {blank} هستم",
+        "rent": "من در {blank} خانه اجاره می‌کنم",
+        "own": "من در {blank} خانه شخصی دارم"
+      }
+    }
+  },
+  "fi": {
+    "sheets": {
+      "starters": {
+        "work": "Ammattini: {blank}",
+        "study": "Opiskelualani: {blank}",
+        "commute": "Kulkuvälineeni: {blank}",
+        "club": "Urheiluseurani: {blank}",
+        "travel": "Matkakohteeni: {blank}",
+        "workIn": "Työalani tai työpaikkani: {blank}",
+        "from": "Kotoisin: {blank}",
+        "rent": "Vuokra-asuntoni sijainti: {blank}",
+        "own": "Omistusasuntoni sijainti: {blank}"
+      }
+    }
+  },
+  "fr": {
+    "sheets": {
+      "starters": {
+        "work": "Je travaille comme {blank}",
+        "study": "Mes études : {blank}",
+        "commute": "Mes transports : {blank}",
+        "club": "Mon club sportif est {blank}",
+        "travel": "Destination de mon voyage : {blank}",
+        "workIn": "Secteur ou lieu de travail : {blank}",
+        "from": "D’où je viens : {blank}",
+        "rent": "Logement que je prends en location : {blank}",
+        "own": "Logement dont je suis propriétaire : {blank}"
+      }
+    }
+  },
+  "ga": {
+    "sheets": {
+      "starters": {
+        "work": "Mo phost: {blank}",
+        "study": "Mo ábhar staidéir: {blank}",
+        "commute": "Mo bhealach taistil: {blank}",
+        "club": "Mo chlub spóirt: {blank}",
+        "travel": "Mo cheann scríbe: {blank}",
+        "workIn": "Mo réimse oibre: {blank}",
+        "from": "Mo áit dhúchais: {blank}",
+        "rent": "Áit an tí atá ar cíos agam: {blank}",
+        "own": "Áit mo theach féin: {blank}"
+      }
+    }
+  },
+  "gl": {
+    "sheets": {
+      "starters": {
+        "work": "Traballo como {blank}",
+        "study": "Estudo {blank}",
+        "commute": "Medio de transporte: {blank}",
+        "club": "O meu clube deportivo é {blank}",
+        "travel": "Destino da viaxe: {blank}",
+        "workIn": "Onde traballo: {blank}",
+        "from": "De onde son: {blank}",
+        "rent": "Localización da casa que alugo: {blank}",
+        "own": "Localización da casa que é miña: {blank}"
+      }
+    }
+  },
+  "gu": {
+    "sheets": {
+      "starters": {
+        "work": "હું {blank} તરીકે કામ કરું છું",
+        "study": "હું {blank} ભણું છું",
+        "commute": "હું {blank} દ્વારા અવરજવર કરું છું",
+        "club": "મારી સ્પોર્ટ્સ ક્લબ {blank} છે",
+        "travel": "મારી મુસાફરીનું સ્થળ: {blank}",
+        "workIn": "કામનું ક્ષેત્ર કે સ્થળ: {blank}",
+        "from": "મારું મૂળ વતન: {blank}",
+        "rent": "ભાડે રાખેલા ઘરનું સ્થળ: {blank}",
+        "own": "મારા માલિકીના ઘરનું સ્થળ: {blank}"
+      }
+    }
+  },
+  "he": {
+    "sheets": {
+      "starters": {
+        "work": "המקצוע שלי: {blank}",
+        "study": "תחום הלימודים שלי: {blank}",
+        "commute": "אמצעי התחבורה שלי: {blank}",
+        "club": "המועדון הספורטיבי שלי הוא {blank}",
+        "travel": "היעד של הנסיעה שלי: {blank}",
+        "workIn": "התחום או מקום העבודה שלי: {blank}",
+        "from": "המקום שממנו אני: {blank}",
+        "rent": "מיקום הדירה השכורה שלי: {blank}",
+        "own": "הדירה שבבעלותי נמצאת בעיר או במדינה: {blank}"
+      }
+    }
+  },
+  "hi": {
+    "sheets": {
+      "starters": {
+        "work": "मेरा पेशा: {blank}",
+        "study": "मेरा अध्ययन विषय: {blank}",
+        "commute": "मेरे आने-जाने का साधन: {blank}",
+        "club": "मेरा स्पोर्ट्स क्लब {blank} है",
+        "travel": "मेरी यात्रा का गंतव्य: {blank}",
+        "workIn": "मेरे काम का क्षेत्र या स्थान: {blank}",
+        "from": "मेरा मूल स्थान: {blank}",
+        "rent": "किराए के घर का स्थान: {blank}",
+        "own": "मेरे अपने घर का स्थान: {blank}"
+      }
+    }
+  },
+  "hr": {
+    "sheets": {
+      "starters": {
+        "work": "Moj posao: {blank}",
+        "study": "Smjer koji studiram: {blank}",
+        "commute": "Prijevoz kojim putujem: {blank}",
+        "club": "Moj sportski klub: {blank}",
+        "travel": "Odredište puta: {blank}",
+        "workIn": "Područje ili mjesto rada: {blank}",
+        "from": "Odakle sam: {blank}",
+        "rent": "Mjesto gdje iznajmljujem dom: {blank}",
+        "own": "Mjesto gdje imam vlastiti dom: {blank}"
+      }
+    }
+  },
+  "ht": {
+    "sheets": {
+      "starters": {
+        "work": "Mwen travay kòm {blank}",
+        "study": "Mwen etidye {blank}",
+        "commute": "Mwayen transpò mwen: {blank}",
+        "club": "Klib espò mwen an se {blank}",
+        "travel": "Destinasyon vwayaj mwen: {blank}",
+        "workIn": "Mwen travay nan {blank}",
+        "from": "Mwen soti nan {blank}",
+        "rent": "Mwen lwe yon kay nan {blank}",
+        "own": "Mwen posede yon kay nan {blank}"
+      }
+    }
+  },
+  "hu": {
+    "sheets": {
+      "starters": {
+        "work": "Munkakör: {blank}",
+        "study": "Szakom: {blank}",
+        "commute": "Utazás módja: {blank}",
+        "club": "Sportegyesületem: {blank}",
+        "travel": "Úti célom: {blank}",
+        "workIn": "Munkaterületem: {blank}",
+        "from": "Származási helyem: {blank}",
+        "rent": "Bérelt lakásom helye: {blank}",
+        "own": "Saját lakásom helye: {blank}"
+      }
+    }
+  },
+  "id": {
+    "sheets": {
+      "starters": {
+        "work": "Saya bekerja sebagai {blank}",
+        "study": "Saya belajar {blank}",
+        "commute": "Alat transportasi saya: {blank}",
+        "club": "Klub olahraga saya adalah {blank}",
+        "travel": "Saya sedang bepergian ke {blank}",
+        "workIn": "Saya bekerja di {blank}",
+        "from": "Saya berasal dari {blank}",
+        "rent": "Saya menyewa rumah di {blank}",
+        "own": "Saya punya rumah sendiri di {blank}"
+      }
+    }
+  },
+  "is": {
+    "sheets": {
+      "starters": {
+        "work": "Starf: {blank}",
+        "study": "Nám: {blank}",
+        "commute": "Samgöngumáti: {blank}",
+        "club": "Íþróttafélagið mitt: {blank}",
+        "travel": "Næsti áfangastaður: {blank}",
+        "workIn": "Vinnusvið eða vinnustaður: {blank}",
+        "from": "Uppruni: {blank}",
+        "rent": "Staðsetning leiguhúsnæðisins míns: {blank}",
+        "own": "Mitt eigið heimili: {blank}"
+      }
+    }
+  },
+  "it": {
+    "sheets": {
+      "starters": {
+        "work": "Lavoro come {blank}",
+        "study": "Studio {blank}",
+        "commute": "Come mi sposto: {blank}",
+        "club": "Il mio club sportivo è {blank}",
+        "travel": "Destinazione del mio viaggio: {blank}",
+        "workIn": "Settore o luogo di lavoro: {blank}",
+        "from": "Il mio luogo d'origine: {blank}",
+        "rent": "Posizione della casa in affitto: {blank}",
+        "own": "Posizione della casa di mia proprietà: {blank}"
+      }
+    }
+  },
+  "ja": {
+    "sheets": {
+      "starters": {
+        "work": "私の仕事：{blank}",
+        "study": "今勉強している分野：{blank}",
+        "commute": "通勤の手段：{blank}",
+        "club": "私のスポーツクラブは{blank}",
+        "travel": "これから旅行する先：{blank}",
+        "workIn": "働いている分野や場所：{blank}",
+        "from": "私の出身地：{blank}",
+        "rent": "家を借りて住んでいる場所：{blank}",
+        "own": "持ち家がある場所：{blank}"
+      }
+    }
+  },
+  "ka": {
+    "sheets": {
+      "starters": {
+        "work": "ჩემი სამუშაო: {blank}",
+        "study": "ჩემი სასწავლო საგანი: {blank}",
+        "commute": "ჩემი სატრანსპორტო საშუალება: {blank}",
+        "club": "ჩემი სპორტული კლუბი: {blank}",
+        "travel": "მოგზაურობის მიმართულება: {blank}",
+        "workIn": "ჩემი სამუშაო სფერო ან ადგილი: {blank}",
+        "from": "ჩემი წარმოშობა: {blank}",
+        "rent": "ჩემი ქირით აღებული ბინის მდებარეობა: {blank}",
+        "own": "ჩემი საკუთარი ბინის მდებარეობა: {blank}"
+      }
+    }
+  },
+  "kn": {
+    "sheets": {
+      "starters": {
+        "work": "ನನ್ನ ಕೆಲಸ: {blank}",
+        "study": "ನಾನು ಓದುತ್ತಿರುವ ವಿಷಯ: {blank}",
+        "commute": "ನಾನು ಓಡಾಡುವ ವಿಧಾನ: {blank}",
+        "club": "ನನ್ನ ಕ್ರೀಡಾ ಕ್ಲಬ್: {blank}",
+        "travel": "ನನ್ನ ಪ್ರಯಾಣದ ಗಮ್ಯಸ್ಥಳ: {blank}",
+        "workIn": "ನಾನು ಕೆಲಸ ಮಾಡುವ ಕ್ಷೇತ್ರ ಅಥವಾ ಸ್ಥಳ: {blank}",
+        "from": "ನನ್ನ ಮೂಲ ಊರು ಅಥವಾ ದೇಶ: {blank}",
+        "rent": "ನನ್ನ ಬಾಡಿಗೆ ಮನೆಯ ಊರು ಅಥವಾ ದೇಶ: {blank}",
+        "own": "ನಾನು ಸ್ವಂತ ಮನೆ ಹೊಂದಿರುವ ಊರು ಅಥವಾ ದೇಶ: {blank}"
+      }
+    }
+  },
+  "ko": {
+    "sheets": {
+      "starters": {
+        "work": "제 직업: {blank}",
+        "study": "공부하는 분야: {blank}",
+        "commute": "출퇴근 방법: {blank}",
+        "club": "제 스포츠 동호회: {blank}",
+        "travel": "여행 가는 곳: {blank}",
+        "workIn": "일하는 분야 또는 곳: {blank}",
+        "from": "제 고향: {blank}",
+        "rent": "제가 전월세로 사는 곳: {blank}",
+        "own": "제가 자가로 사는 곳: {blank}"
+      }
+    }
+  },
+  "lt": {
+    "sheets": {
+      "starters": {
+        "work": "Mano darbas: {blank}",
+        "study": "Mano studijų sritis: {blank}",
+        "commute": "Mano transporto priemonė: {blank}",
+        "club": "Mano sporto klubas: {blank}",
+        "travel": "Kelionės kryptis: {blank}",
+        "workIn": "Mano darbo sritis arba vieta: {blank}",
+        "from": "Kilmės vieta: {blank}",
+        "rent": "Būsto, kurį nuomojuosi, vieta: {blank}",
+        "own": "Nuosavas būstas, vieta: {blank}"
+      }
+    }
+  },
+  "lv": {
+    "sheets": {
+      "starters": {
+        "work": "Mans darbs: {blank}",
+        "study": "Ko studēju: {blank}",
+        "commute": "Mans transporta veids: {blank}",
+        "club": "Mans sporta klubs: {blank}",
+        "travel": "Ceļojuma galamērķis: {blank}",
+        "workIn": "Nozare vai darba vieta: {blank}",
+        "from": "Mana izcelsme: {blank}",
+        "rent": "Īrētā mājokļa vieta: {blank}",
+        "own": "Mans mājoklis, kas man pieder: {blank}"
+      }
+    }
+  },
+  "mk": {
+    "sheets": {
+      "starters": {
+        "work": "Работам како {blank}",
+        "study": "Студирам {blank}",
+        "commute": "Како патувам: {blank}",
+        "club": "Мојот спортски клуб е {blank}",
+        "travel": "Патувам во {blank}",
+        "workIn": "Работам во {blank}",
+        "from": "Јас сум од {blank}",
+        "rent": "Изнајмувам дом во {blank}",
+        "own": "Имам сопствен дом во {blank}"
+      }
+    }
+  },
+  "mr": {
+    "sheets": {
+      "starters": {
+        "work": "माझे काम: {blank}",
+        "study": "माझा अभ्यासाचा विषय: {blank}",
+        "commute": "माझ्या प्रवासाचे साधन: {blank}",
+        "club": "माझ्या स्पोर्ट्स क्लबचे नाव: {blank}",
+        "travel": "माझ्या प्रवासाचे गंतव्य: {blank}",
+        "workIn": "माझ्या कामाचे क्षेत्र किंवा ठिकाण: {blank}",
+        "from": "माझे मूळ गाव किंवा देश: {blank}",
+        "rent": "भाड्याच्या घराचे ठिकाण: {blank}",
+        "own": "माझे स्वतःचे घर असलेले ठिकाण: {blank}"
+      }
+    }
+  },
+  "ms": {
+    "sheets": {
+      "starters": {
+        "work": "Saya bekerja sebagai {blank}",
+        "study": "Saya belajar {blank}",
+        "commute": "Saya berulang-alik menggunakan {blank}",
+        "club": "Kelab sukan saya ialah {blank}",
+        "travel": "Saya sedang menuju ke {blank}",
+        "workIn": "Bidang atau tempat kerja saya: {blank}",
+        "from": "Saya berasal dari {blank}",
+        "rent": "Saya menyewa rumah di {blank}",
+        "own": "Saya memiliki rumah di {blank}"
+      }
+    }
+  },
+  "mt": {
+    "sheets": {
+      "starters": {
+        "work": "Ix-xogħol tiegħi: {blank}",
+        "study": "Is-suġġett li nistudja: {blank}",
+        "commute": "Il-mezz tat-trasport tiegħi: {blank}",
+        "club": "Il-klabb tal-isport tiegħi: {blank}",
+        "travel": "Destinazzjoni tal-vjaġġ tiegħi: {blank}",
+        "workIn": "Il-qasam jew il-post tax-xogħol tiegħi: {blank}",
+        "from": "Oriġini tiegħi: {blank}",
+        "rent": "Il-lokalità tad-dar li nikri: {blank}",
+        "own": "Id-dar li nippossjedi: {blank}"
+      }
+    }
+  },
+  "nl": {
+    "sheets": {
+      "starters": {
+        "work": "Ik werk als {blank}",
+        "study": "Ik studeer {blank}",
+        "commute": "Ik pendel per {blank}",
+        "club": "Mijn sportclub is {blank}",
+        "travel": "Bestemming van mijn reis: {blank}",
+        "workIn": "Mijn werkveld of werkplek: {blank}",
+        "from": "Mijn herkomst: {blank}",
+        "rent": "Locatie van de woning die ik huur: {blank}",
+        "own": "Locatie van mijn eigen woning: {blank}"
+      }
+    }
+  },
+  "no": {
+    "sheets": {
+      "starters": {
+        "work": "Jeg jobber som {blank}",
+        "study": "Jeg studerer {blank}",
+        "commute": "Jeg pendler med {blank}",
+        "club": "Idrettsklubben min er {blank}",
+        "travel": "Reisemål: {blank}",
+        "workIn": "Arbeidsfelt eller arbeidssted: {blank}",
+        "from": "Hvor jeg er fra: {blank}",
+        "rent": "Stedet der jeg leier bolig: {blank}",
+        "own": "Stedet der jeg eier bolig: {blank}"
+      }
+    }
+  },
+  "pl": {
+    "sheets": {
+      "starters": {
+        "work": "Mój zawód: {blank}",
+        "study": "Kierunek studiów: {blank}",
+        "commute": "Środek transportu: {blank}",
+        "club": "Mój klub sportowy: {blank}",
+        "travel": "Cel mojej podróży: {blank}",
+        "workIn": "Branża lub miejsce pracy: {blank}",
+        "from": "Moje miejsce pochodzenia: {blank}",
+        "rent": "Lokalizacja wynajmowanego mieszkania: {blank}",
+        "own": "Lokalizacja mieszkania na własność: {blank}"
+      }
+    }
+  },
+  "pt-BR": {
+    "sheets": {
+      "starters": {
+        "work": "Trabalho como {blank}",
+        "study": "Estudo {blank}",
+        "commute": "Meu meio de transporte: {blank}",
+        "club": "Meu clube esportivo é {blank}",
+        "travel": "Destino da minha viagem: {blank}",
+        "workIn": "Área ou local de trabalho: {blank}",
+        "from": "De onde eu sou: {blank}",
+        "rent": "Local da casa que eu alugo: {blank}",
+        "own": "Local da casa própria: {blank}"
+      }
+    }
+  },
+  "ro": {
+    "sheets": {
+      "starters": {
+        "work": "Lucrez ca {blank}",
+        "study": "Ce studiez: {blank}",
+        "commute": "Cum ajung la muncă: {blank}",
+        "club": "Clubul meu sportiv este {blank}",
+        "travel": "Călătoresc în {blank}",
+        "workIn": "Lucrez în {blank}",
+        "from": "Sunt din {blank}",
+        "rent": "Închiriez o locuință în {blank}",
+        "own": "Am o casă proprie în {blank}"
+      }
+    }
+  },
+  "ru": {
+    "sheets": {
+      "starters": {
+        "work": "Моя работа: {blank}",
+        "study": "Что я изучаю: {blank}",
+        "commute": "Мой способ передвижения: {blank}",
+        "club": "Мой спортивный клуб: {blank}",
+        "travel": "Пункт назначения поездки: {blank}",
+        "workIn": "Сфера или место работы: {blank}",
+        "from": "Моё место происхождения: {blank}",
+        "rent": "Местоположение съёмного жилья: {blank}",
+        "own": "Местоположение моего собственного жилья: {blank}"
+      }
+    }
+  },
+  "sk": {
+    "sheets": {
+      "starters": {
+        "work": "Moje povolanie: {blank}",
+        "study": "Študijný odbor: {blank}",
+        "commute": "Dojazd do práce: {blank}",
+        "club": "Môj športový klub: {blank}",
+        "travel": "Cieľ cesty: {blank}",
+        "workIn": "Oblasť alebo miesto práce: {blank}",
+        "from": "Miesto pôvodu: {blank}",
+        "rent": "Miesto môjho nájomného bývania: {blank}",
+        "own": "Miesto, kde mám vlastný domov: {blank}"
+      }
+    }
+  },
+  "sl": {
+    "sheets": {
+      "starters": {
+        "work": "Moj poklic: {blank}",
+        "study": "Smer študija: {blank}",
+        "commute": "Prevozno sredstvo: {blank}",
+        "club": "Moj športni klub: {blank}",
+        "travel": "Moj cilj potovanja: {blank}",
+        "workIn": "Področje dela: {blank}",
+        "from": "Moje poreklo: {blank}",
+        "rent": "Lokacija najetega doma: {blank}",
+        "own": "Imam lastni dom, kraj: {blank}"
+      }
+    }
+  },
+  "sq": {
+    "sheets": {
+      "starters": {
+        "work": "Punoj si {blank}",
+        "study": "Fusha e studimit: {blank}",
+        "commute": "Mjeti i udhëtimit: {blank}",
+        "club": "Klubi im sportiv është {blank}",
+        "travel": "Destinacioni im: {blank}",
+        "workIn": "Fusha ose vendi i punës: {blank}",
+        "from": "Origjina ime: {blank}",
+        "rent": "Shtëpia që marr me qira: {blank}",
+        "own": "Shtëpia që zotëroj: {blank}"
+      }
+    }
+  },
+  "sv": {
+    "sheets": {
+      "starters": {
+        "work": "Jag jobbar som {blank}",
+        "study": "Jag studerar {blank}",
+        "commute": "Mitt sätt att pendla: {blank}",
+        "club": "Min idrottsklubb är {blank}",
+        "travel": "Mitt resmål: {blank}",
+        "workIn": "Mitt arbetsområde eller arbetsplats: {blank}",
+        "from": "Var jag kommer ifrån: {blank}",
+        "rent": "Var jag hyr mitt boende: {blank}",
+        "own": "Var jag äger mitt boende: {blank}"
+      }
+    }
+  },
+  "sw": {
+    "sheets": {
+      "starters": {
+        "work": "Ninafanya kazi kama {blank}",
+        "study": "Ninasoma {blank}",
+        "commute": "Usafiri wangu: {blank}",
+        "club": "Klabu yangu ya michezo ni {blank}",
+        "travel": "Ninaelekea {blank}",
+        "workIn": "Sehemu au sekta ninayofanyia kazi: {blank}",
+        "from": "Ninakotoka: {blank}",
+        "rent": "Nyumba ninayopanga iko: {blank}",
+        "own": "Nyumba ninayomiliki iko: {blank}"
+      }
+    }
+  },
+  "ta": {
+    "sheets": {
+      "starters": {
+        "work": "நான் செய்யும் வேலை: {blank}",
+        "study": "நான் படிக்கும் பாடம்: {blank}",
+        "commute": "நான் பயணம் செய்யும் முறை: {blank}",
+        "club": "என் விளையாட்டுக் கழகம்: {blank}",
+        "travel": "நான் பயணம் செல்லும் இடம்: {blank}",
+        "workIn": "நான் பணியாற்றும் துறை அல்லது இடம்: {blank}",
+        "from": "என் சொந்த ஊர் அல்லது நாடு: {blank}",
+        "rent": "நான் வாடகை வீட்டில் வசிக்கும் இடம்: {blank}",
+        "own": "நான் சொந்த வீடு வைத்திருக்கும் இடம்: {blank}"
+      }
+    }
+  },
+  "te": {
+    "sheets": {
+      "starters": {
+        "work": "నా ఉద్యోగం: {blank}",
+        "study": "నేను చదువుతున్నది: {blank}",
+        "commute": "నేను ప్రయాణించే విధానం: {blank}",
+        "club": "నా స్పోర్ట్స్ క్లబ్: {blank}",
+        "travel": "నా ప్రయాణ గమ్యం: {blank}",
+        "workIn": "నేను పనిచేసే రంగం లేదా ప్రదేశం: {blank}",
+        "from": "నేను వచ్చిన ప్రాంతం: {blank}",
+        "rent": "నేను అద్దెకు ఉంటున్న ఇల్లు ఉన్న ప్రదేశం: {blank}",
+        "own": "నా సొంత ఇల్లు ఉన్న ప్రదేశం: {blank}"
+      }
+    }
+  },
+  "th": {
+    "sheets": {
+      "starters": {
+        "work": "ฉันทำงานเป็น {blank}",
+        "study": "ฉันเรียน {blank}",
+        "commute": "ฉันเดินทางไปทำงานด้วย {blank}",
+        "club": "ชมรมกีฬาของฉันคือ {blank}",
+        "travel": "ฉันกำลังเดินทางไป {blank}",
+        "workIn": "ฉันทำงานที่ {blank}",
+        "from": "ฉันมาจาก {blank}",
+        "rent": "ฉันเช่าบ้านอยู่ใน {blank}",
+        "own": "ฉันเป็นเจ้าของบ้านอยู่ใน {blank}"
+      }
+    }
+  },
+  "tl": {
+    "sheets": {
+      "starters": {
+        "work": "Ang trabaho ko ay {blank}",
+        "study": "Ang pinag-aaralan ko ay {blank}",
+        "commute": "Paano ako bumibiyahe: {blank}",
+        "club": "Ang sports club ko ay {blank}",
+        "travel": "Ang pupuntahan ko ay {blank}",
+        "workIn": "Ang larangan o lugar ng trabaho ko ay {blank}",
+        "from": "Ang pinanggalingan ko ay {blank}",
+        "rent": "Lokasyon ng bahay na inuupahan ko: {blank}",
+        "own": "Lokasyon ng sarili kong bahay: {blank}"
+      }
+    }
+  },
+  "tr": {
+    "sheets": {
+      "starters": {
+        "work": "Mesleğim: {blank}",
+        "study": "Okuduğum bölüm: {blank}",
+        "commute": "Ulaşım aracım: {blank}",
+        "club": "Spor kulübüm: {blank}",
+        "travel": "Seyahat yerim: {blank}",
+        "workIn": "Çalıştığım alan: {blank}",
+        "from": "Memleketim: {blank}",
+        "rent": "Kirada yaşadığım yer: {blank}",
+        "own": "Kendi evimin olduğu yer: {blank}"
+      }
+    }
+  },
+  "uk": {
+    "sheets": {
+      "starters": {
+        "work": "Моя робота: {blank}",
+        "study": "Що я вивчаю: {blank}",
+        "commute": "Мій спосіб пересування: {blank}",
+        "club": "Мій спортивний клуб: {blank}",
+        "travel": "Пункт призначення моєї подорожі: {blank}",
+        "workIn": "Сфера або місце роботи: {blank}",
+        "from": "Місце мого походження: {blank}",
+        "rent": "Місцезнаходження житла, яке я орендую: {blank}",
+        "own": "Місцезнаходження житла, яке належить мені: {blank}"
+      }
+    }
+  },
+  "ur": {
+    "sheets": {
+      "starters": {
+        "work": "میرا پیشہ: {blank}",
+        "study": "میرا مضمون: {blank}",
+        "commute": "میرے آنے جانے کا ذریعہ: {blank}",
+        "club": "میرا سپورٹس کلب {blank} ہے",
+        "travel": "میرے سفر کی منزل: {blank}",
+        "workIn": "میرے کام کا شعبہ یا جگہ: {blank}",
+        "from": "میں {blank} سے ہوں",
+        "rent": "کرائے پر لیے ہوئے گھر کی جگہ: {blank}",
+        "own": "میرے ملکیتی گھر کی جگہ: {blank}"
+      }
+    }
+  },
+  "vi": {
+    "sheets": {
+      "starters": {
+        "work": "Nghề của tôi là {blank}",
+        "study": "Tôi học {blank}",
+        "commute": "Phương tiện đi lại của tôi: {blank}",
+        "club": "Câu lạc bộ thể thao của tôi là {blank}",
+        "travel": "Tôi đang đi du lịch đến {blank}",
+        "workIn": "Lĩnh vực hoặc nơi làm việc của tôi: {blank}",
+        "from": "Tôi đến từ {blank}",
+        "rent": "Tôi thuê nhà ở {blank}",
+        "own": "Tôi có nhà riêng ở {blank}"
+      }
+    }
+  },
+  "zh-CN": {
+    "sheets": {
+      "starters": {
+        "work": "我的职业是{blank}",
+        "study": "我在学{blank}",
+        "commute": "我的通勤方式是{blank}",
+        "club": "我的运动俱乐部是{blank}",
+        "travel": "我正要去{blank}",
+        "workIn": "我在{blank}工作",
+        "from": "我来自{blank}",
+        "rent": "我在{blank}租房子住",
+        "own": "我在{blank}有自己的房子"
+      }
+    }
+  },
+  "zh-TW": {
+    "sheets": {
+      "starters": {
+        "work": "我的職業是{blank}",
+        "study": "我主修{blank}",
+        "commute": "我的通勤方式：{blank}",
+        "club": "我的運動社團是{blank}",
+        "travel": "我正前往{blank}",
+        "workIn": "我的工作領域：{blank}",
+        "from": "我來自{blank}",
+        "rent": "我在{blank}租了一間房子",
+        "own": "我在{blank}擁有一處房產"
+      }
+    }
+  }
+}

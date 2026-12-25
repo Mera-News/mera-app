@@ -3539,15 +3539,15 @@
     "alreadyFollowingIn": "Вы ўжо сочыце за <story>{{name}}</story>",
     "alreadyFollowingLine": "Вы будзеце атрымліваць гэтыя навіны там, або можна сачыць за іншым ракурсам.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Мая праца: {blank}",
+      "study": "Што я вывучаю: {blank}",
+      "commute": "Мой сродак перасоўвання: {blank}",
+      "club": "Мой спартыўны клуб: {blank}",
+      "travel": "Пункт прызначэння маёй паездкі: {blank}",
+      "workIn": "Сфера або месца працы: {blank}",
+      "from": "Месца майго паходжання: {blank}",
+      "rent": "Месца жылля, якое я здымаю: {blank}",
+      "own": "Месца майго ўласнага жылля: {blank}"
     }
   },
   "meraAiLock": {

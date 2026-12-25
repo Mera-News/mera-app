@@ -3399,15 +3399,15 @@
     "alreadyFollowingIn": "Sinusundan na sa <story>{{name}}</story>",
     "alreadyFollowingLine": "Makukuha mo rito ang mga balitang ito, o sundan ang ibang anggulo.",
     "starters": {
-      "work": "I work as {blank}",
-      "study": "I study {blank}",
-      "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
-      "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "work": "Ang trabaho ko ay {blank}",
+      "study": "Ang pinag-aaralan ko ay {blank}",
+      "commute": "Paano ako bumibiyahe: {blank}",
+      "club": "Ang sports club ko ay {blank}",
+      "travel": "Ang pupuntahan ko ay {blank}",
+      "workIn": "Ang larangan o lugar ng trabaho ko ay {blank}",
+      "from": "Ang pinanggalingan ko ay {blank}",
+      "rent": "Lokasyon ng bahay na inuupahan ko: {blank}",
+      "own": "Lokasyon ng sarili kong bahay: {blank}"
     }
   },
   "meraAiLock": {
