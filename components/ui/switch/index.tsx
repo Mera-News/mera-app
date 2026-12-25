@@ -4,7 +4,16 @@ import { Switch as RNSwitch } from 'react-native';
 import { createSwitch } from '@gluestack-ui/core/switch/creator';
 import { tva, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
-import { useColors } from '@/lib/theme/tokens';
+import { useColors, useThemeMode } from '@/lib/theme/tokens';
+
+// One look for every switch, in both themes: a white thumb on a track that holds 3:1 against it and the
+// page. The thumb must stay white: iOS ignores a thumb colour until the first toggle, so any other one
+// gives a switch two looks. (`positive` is too pale under white in the dark theme.)
+const THUMB = '#FFFFFF';
+const TRACK_ON = '#2E8B57';
+const TRACK_OFF = '#707074';
+// iOS lays its own 30% grey over the OFF background; this is what comes out as TRACK_OFF in light.
+const IOS_OFF_LIGHT = '#868689';
 
 const UISwitch = createSwitch({
   Root: withStyleContext(RNSwitch),
@@ -29,13 +38,13 @@ const Switch = React.forwardRef<
   ISwitchProps
 >(function Switch({ className, size = 'md', ...props }, ref) {
   const c = useColors();
+  const light = useThemeMode() === 'light';
   return (
     <UISwitch
       ref={ref}
-      // Flat tokens: line track off, ink track on, the page colour as the thumb on it. A caller's own colours win.
-      trackColor={{ false: c.line, true: c.accent }}
-      thumbColor={props.value ? c.onAccent : c.ink3}
-      ios_backgroundColor={c.line}
+      trackColor={{ false: TRACK_OFF, true: TRACK_ON }}
+      thumbColor={THUMB}
+      ios_backgroundColor={light ? IOS_OFF_LIGHT : c.line}
       {...props}
       className={switchStyle({ size, class: className })}
     />
