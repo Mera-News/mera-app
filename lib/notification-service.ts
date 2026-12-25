@@ -403,7 +403,7 @@ async function handleNotificationTap(
     } catch (error) {
         logger.captureException(error, {
             tags: { service: 'notification-service', method: 'handleNotificationTap' },
-            extra: { data },
+            extra: { type: data?.type },
         });
     }
 }

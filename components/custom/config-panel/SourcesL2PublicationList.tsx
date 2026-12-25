@@ -73,7 +73,6 @@ const SourcesL2PublisherList: React.FC<SourcesL2PublisherListProps> = ({ country
         } catch (error) {
             logger.captureException(error, {
                 tags: { screen: 'SourcesL2PublisherList', method: 'loadPublishers' },
-                extra: { countryCode },
             });
         } finally {
             setIsLoading(false);
@@ -96,7 +95,6 @@ const SourcesL2PublisherList: React.FC<SourcesL2PublisherListProps> = ({ country
         } catch (error) {
             logger.captureException(error, {
                 tags: { screen: 'SourcesL2PublisherList', method: 'loadMore' },
-                extra: { countryCode },
             });
         } finally {
             setIsLoadingMore(false);

@@ -106,7 +106,7 @@ describe('openArticle', () => {
     expect(logger.captureException).toHaveBeenCalledTimes(1);
     expect(logger.captureException).toHaveBeenCalledWith(
       expect.any(Error),
-      expect.objectContaining({ extra: { articleId: 'art-3' } }),
+      { tags: { module: 'use-open-article', method: 'getReasonedSuggestionIdForArticle' } },
     );
   });
 

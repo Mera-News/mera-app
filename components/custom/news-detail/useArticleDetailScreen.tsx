@@ -215,7 +215,6 @@ export function useArticleDetailScreen({
                     if (cancelled) return;
                     logger.captureException(err, {
                         tags: { screen: 'ArticleDetailScreen', method: 'offlineSnapshotFallback' },
-                        extra: { articleId },
                     });
                     setArticle(null);
                     hadOfflineFailureRef.current = true;
@@ -249,7 +248,6 @@ export function useArticleDetailScreen({
                     if (cancelled) return;
                     logger.captureException(err, {
                         tags: { screen: 'ArticleDetailScreen', method: 'ttlSnapshotFallback' },
-                        extra: { articleId },
                     });
                     setErrorKey('articleUnavailable');
                 })
@@ -279,7 +277,6 @@ export function useArticleDetailScreen({
                 if (cancelled) return;
                 logger.captureException(err, {
                     tags: { screen: 'ArticleDetailScreen', method: 'getArticleById' },
-                    extra: { articleId },
                 });
                 // Connectivity may have dropped mid-request — fall back to a
                 // local snapshot instead of a generic failure in that case.
@@ -403,7 +400,6 @@ export function useArticleDetailScreen({
         } catch (err) {
             logger.captureException(err, {
                 tags: { screen: 'ArticleDetailScreen', method: 'toggleSave' },
-                extra: { articleId: article._id ?? articleId },
             });
         }
     }, [article, isSaved, showSavedToast, t, articleId]);

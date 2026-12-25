@@ -379,7 +379,6 @@ export function useArticleSuggestionScreen({
                 if (cancelled) return;
                 logger.captureException(err, {
                     tags: { screen: 'ArticleSuggestionScreen', method: 'loadLocal' },
-                    extra: { articleSuggestionId },
                 });
                 setErrorKey('failedToLoad');
             })
@@ -478,7 +477,6 @@ export function useArticleSuggestionScreen({
         } catch (err) {
             logger.captureException(err, {
                 tags: { screen: 'ArticleSuggestionScreen', method: 'toggleSave' },
-                extra: { articleSuggestionId },
             });
         }
     }, [suggestion, isSaved, showSavedToast, t, articleSuggestionId]);

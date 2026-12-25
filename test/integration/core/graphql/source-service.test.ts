@@ -18,10 +18,10 @@ beforeEach(() => {
 });
 afterEach(() => log.restore());
 
-const expectServiceCapture = (method: string, extra: Record<string, unknown>) =>
+const expectServiceCapture = (method: string, extra?: Record<string, unknown>) =>
   expect(log.captureException).toHaveBeenCalledWith(
     expect.anything(),
-    expect.objectContaining({ tags: { service: 'source-service', method }, extra }),
+    expect.objectContaining({ tags: { service: 'source-service', method }, ...(extra && { extra }) }),
   );
 
 const source = (overrides: Record<string, unknown> = {}) => ({
@@ -119,13 +119,13 @@ describe('SourceService.getNewsPublishers', () => {
   it('re-throws a GraphQL error and logs it with the options', async () => {
     server.use(mockGqlError('GetNewsPublishers', 'INTERNAL_SERVER_ERROR', { message: 'publishers query failed' }));
     await expect(SourceService.getNewsPublishers({ countryCode: 'GBR' })).rejects.toThrow('publishers query failed');
-    expectServiceCapture('getNewsPublishers', { countryCode: 'GBR' });
+    expectServiceCapture('getNewsPublishers');
   });
 
   it('re-throws a transport failure and logs it', async () => {
     server.use(failTransport('GetNewsPublishers'));
     expect(await rejectionOf(() => SourceService.getNewsPublishers())).toBeInstanceOf(Error);
-    expectServiceCapture('getNewsPublishers', { countryCode: undefined });
+    expectServiceCapture('getNewsPublishers');
   });
 });
 

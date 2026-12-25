@@ -87,7 +87,6 @@ export function useSubscriptions() {
     } catch (error) {
       logger.captureException(error, {
         tags: { service: 'use-subscriptions', method: 'addSubscription' },
-        extra: { publisherId: chosen.publisherId },
       });
       return false;
     } finally {
@@ -130,7 +129,6 @@ export function useSubscriptions() {
     } catch (error) {
       logger.captureException(error, {
         tags: { service: 'use-subscriptions', method: 'declineSubscription' },
-        extra: { publisherId: chosen.publisherId },
       });
     }
   }, []);

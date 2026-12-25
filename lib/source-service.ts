@@ -128,7 +128,6 @@ export class SourceService {
         } catch (error) {
             logger.captureException(error, {
                 tags: { service: 'source-service', method: 'getNewsPublishers' },
-                extra: { countryCode: options?.countryCode },
             });
             throw error;
         }

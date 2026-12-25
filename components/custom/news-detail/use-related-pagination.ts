@@ -171,7 +171,6 @@ export function useRelatedPagination({
                 if (generationRef.current !== generation) return;
                 logger.captureException(err, {
                     tags: { hook: 'useRelatedPagination', method: 'fetchPage' },
-                    extra: { articleId, after },
                 });
                 // Stop paging rather than retry on every scroll tick. The list
                 // is supplementary; a stuck spinner is worse than a short list.

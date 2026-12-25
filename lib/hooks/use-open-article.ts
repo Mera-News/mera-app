@@ -97,7 +97,6 @@ export async function resolveReasonedSuggestionId(
   } catch (error) {
     logger.captureException(error, {
       tags: { module: 'use-open-article', method: 'getReasonedSuggestionIdForArticle' },
-      extra: { articleId },
     });
     return null;
   }

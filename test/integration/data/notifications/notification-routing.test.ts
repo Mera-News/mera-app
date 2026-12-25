@@ -245,7 +245,7 @@ describe('a tap goes through the startup gate and the PIN lock', () => {
       await expect(coldTap({ type: 'news-ready' })).resolves.toBeUndefined();
       expect(logger.captureException).toHaveBeenCalledWith(expect.any(Error), {
         tags: { service: 'notification-service', method: 'handleNotificationTap' },
-        extra: { data: { type: 'news-ready' } },
+        extra: { type: 'news-ready' },
       });
     });
   });
