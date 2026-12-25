@@ -2895,7 +2895,9 @@
       "stories": "Verhalen",
       "saved": "Opgeslagen",
       "stats": "Activiteit",
-      "inbox": "Inbox"
+      "inbox": "Inbox",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} van {{count}}",
     "pillNewA11y": "{{label}}, nieuwe updates, {{index}} van {{count}}",
@@ -3500,5 +3502,17 @@
       "cloud": "Chat in Privécloud",
       "live": "Livechat met ons team"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

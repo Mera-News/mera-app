@@ -3013,7 +3013,9 @@
       "stories": "Історії",
       "saved": "Збережені",
       "stats": "Активність",
-      "inbox": "Вхідні"
+      "inbox": "Вхідні",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} з {{count}}",
     "pillNewA11y": "{{label}}, є оновлення, {{index}} з {{count}}",
@@ -3654,5 +3656,17 @@
       "cloud": "Чат у Приватній хмарі",
       "live": "Живий чат із нашою командою"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

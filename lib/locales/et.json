@@ -2892,7 +2892,9 @@
       "stories": "Lood",
       "saved": "Salvestatud",
       "stats": "Tegevus",
-      "inbox": "Postkast"
+      "inbox": "Postkast",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} / {{count}}",
     "pillNewA11y": "{{label}}, uusi uuendused, {{index}} / {{count}}",
@@ -3497,5 +3499,17 @@
       "cloud": "Vestlus privaatses pilves",
       "live": "Otsevestlus meie tiimiga"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

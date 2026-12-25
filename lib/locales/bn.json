@@ -2892,7 +2892,9 @@
       "stories": "গল্প",
       "saved": "সংরক্ষিত",
       "stats": "কার্যকলাপ",
-      "inbox": "ইনবক্স"
+      "inbox": "ইনবক্স",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{count}} এর মধ্যে {{index}}",
     "pillNewA11y": "{{label}}, নতুন আপডেট, {{count}} এর মধ্যে {{index}}",
@@ -3497,5 +3499,17 @@
       "cloud": "প্রাইভেট ক্লাউডে চ্যাট",
       "live": "আমাদের টিমের সাথে লাইভ চ্যাট"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

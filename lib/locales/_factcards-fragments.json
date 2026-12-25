@@ -1,0 +1,1202 @@
+{
+  "af": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ar": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "be": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "bg": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "bn": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ca": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "cs": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "cy": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "da": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "de": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "el": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "en": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "eo": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "es": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "et": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "fa": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "fi": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "fr": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ga": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "gl": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "gu": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "he": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "hi": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "hr": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ht": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "hu": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "id": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "is": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "it": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ja": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ka": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "kn": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ko": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "lt": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "lv": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "mk": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "mr": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ms": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "mt": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "nl": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "no": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "pl": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "pt-BR": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ro": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ru": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "sk": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "sl": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "sq": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "sv": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "sw": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ta": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "te": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "th": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "tl": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "tr": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "uk": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "ur": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "vi": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "zh-CN": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  },
+  "zh-TW": {
+    "nav": {
+      "page": {
+        "aboutYou": "About you",
+        "config": "Config"
+      }
+    },
+    "factCard": {
+      "high": "{{n}} high",
+      "medium": "{{n}} medium",
+      "low": "{{n}} low",
+      "unread": "{{n}} unread",
+      "newest": "Newest {{time}}",
+      "nothingNew": "Nothing new",
+      "lastNew": "Last new one {{time}}",
+      "ends": "ends {{date}}",
+      "highOnly": "High only",
+      "mediumUp": "Medium and high"
+    }
+  }
+}

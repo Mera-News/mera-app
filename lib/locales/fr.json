@@ -2908,7 +2908,9 @@
       "stories": "Actualités",
       "saved": "Enregistrés",
       "stats": "Activité",
-      "inbox": "Boîte de réception"
+      "inbox": "Boîte de réception",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} sur {{count}}",
     "pillNewA11y": "{{label}}, nouveautés, {{index}} sur {{count}}",
@@ -3513,5 +3515,17 @@
       "cloud": "Chat dans le Cloud privé",
       "live": "Chat en direct avec l'équipe"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

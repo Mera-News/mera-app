@@ -2871,7 +2871,9 @@
       "stories": "เรื่องราว",
       "saved": "บันทึกแล้ว",
       "stats": "กิจกรรม",
-      "inbox": "กล่องรับ"
+      "inbox": "กล่องรับ",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}} {{index}} จาก {{count}}",
     "pillNewA11y": "{{label}} มีอัปเดตใหม่ {{index}} จาก {{count}}",
@@ -3475,5 +3477,17 @@
       "cloud": "แชทในคลาวด์ส่วนตัว",
       "live": "แชทสดกับทีมงานของเรา"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

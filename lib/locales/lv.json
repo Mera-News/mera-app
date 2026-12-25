@@ -2947,7 +2947,9 @@
       "stories": "Stāsti",
       "saved": "Saglabātie",
       "stats": "Aktivitāte",
-      "inbox": "Iesūtne"
+      "inbox": "Iesūtne",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} no {{count}}",
     "pillNewA11y": "{{label}}, jaunumi, {{index}} no {{count}}",
@@ -3570,5 +3572,17 @@
       "cloud": "Tērzēšana privātajā mākonī",
       "live": "Tērzēšana ar mūsu komandu"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

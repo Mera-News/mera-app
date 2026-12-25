@@ -2870,7 +2870,9 @@
       "stories": "ストーリー",
       "saved": "保存済み",
       "stats": "アクティビティ",
-      "inbox": "受信トレイ"
+      "inbox": "受信トレイ",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}、{{count}}件中{{index}}件目",
     "pillNewA11y": "{{label}}、新着あり、{{count}}件中{{index}}件目",
@@ -3474,5 +3476,17 @@
       "cloud": "プライベートクラウドでのチャット",
       "live": "スタッフとのライブチャット"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

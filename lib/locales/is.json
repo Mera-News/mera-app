@@ -2892,7 +2892,9 @@
       "stories": "Sögur",
       "saved": "Vistað",
       "stats": "Virkni",
-      "inbox": "Pósthólf"
+      "inbox": "Pósthólf",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} af {{count}}",
     "pillNewA11y": "{{label}}, nýjar uppfærslur, {{index}} af {{count}}",
@@ -3497,5 +3499,17 @@
       "cloud": "Spjall í einkaskýi",
       "live": "Netspjall við starfsfólk"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

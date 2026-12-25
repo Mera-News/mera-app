@@ -3009,7 +3009,9 @@
       "stories": "Истории",
       "saved": "Сохранённое",
       "stats": "Активность",
-      "inbox": "Входящие"
+      "inbox": "Входящие",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} из {{count}}",
     "pillNewA11y": "{{label}}, есть обновления, {{index}} из {{count}}",
@@ -3650,5 +3652,17 @@
       "cloud": "Чат в Частном облаке",
       "live": "Чат с командой поддержки"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

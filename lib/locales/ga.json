@@ -3057,7 +3057,9 @@
       "stories": "Scéalta",
       "saved": "Sábháilte",
       "stats": "Gníomhaíocht",
-      "inbox": "Ionchas"
+      "inbox": "Ionchas",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} as {{count}}",
     "pillNewA11y": "{{label}}, nuashonruithe nua, {{index}} as {{count}}",
@@ -3716,5 +3718,17 @@
       "cloud": "Comhrá sa Scamall príobháideach",
       "live": "Comhrá beo lenár bhfoireann"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

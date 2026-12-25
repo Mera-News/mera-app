@@ -2892,7 +2892,9 @@
       "stories": "Istwa",
       "saved": "Sovgade",
       "stats": "Aktivite",
-      "inbox": "Bwat"
+      "inbox": "Bwat",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} sou {{count}}",
     "pillNewA11y": "{{label}}, nouvo mizajou, {{index}} sou {{count}}",
@@ -3497,5 +3499,17 @@
       "cloud": "Chat nan Nwaj prive",
       "live": "Chat an dirèk ak ekip nou"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

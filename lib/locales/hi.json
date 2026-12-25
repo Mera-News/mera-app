@@ -2897,7 +2897,9 @@
       "stories": "स्टोरीज़",
       "saved": "सहेजे गए",
       "stats": "गतिविधि",
-      "inbox": "इनबॉक्स"
+      "inbox": "इनबॉक्स",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{count}} में से {{index}}",
     "pillNewA11y": "{{label}}, नए अपडेट, {{count}} में से {{index}}",
@@ -3502,5 +3504,17 @@
       "cloud": "प्राइवेट क्लाउड में चैट",
       "live": "हमारी टीम से लाइव चैट"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

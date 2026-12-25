@@ -2897,7 +2897,9 @@
       "stories": "Haberler",
       "saved": "Kaydedilenler",
       "stats": "Etkinlik",
-      "inbox": "Gelen kutusu"
+      "inbox": "Gelen kutusu",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{count}} içinde {{index}}",
     "pillNewA11y": "{{label}}, yeni güncellemeler, {{count}} içinde {{index}}",
@@ -3502,5 +3504,17 @@
       "cloud": "Özel bulutta sohbet",
       "live": "Ekibimizle canlı sohbet"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

@@ -2892,7 +2892,9 @@
       "stories": "Historier",
       "saved": "Gemt",
       "stats": "Aktivitet",
-      "inbox": "Indbakke"
+      "inbox": "Indbakke",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} af {{count}}",
     "pillNewA11y": "{{label}}, nye opdateringer, {{index}} af {{count}}",
@@ -3497,5 +3499,17 @@
       "cloud": "Chat i privat sky",
       "live": "Livechat med vores team"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

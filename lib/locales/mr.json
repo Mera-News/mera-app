@@ -2892,7 +2892,9 @@
       "stories": "कथा",
       "saved": "जतन केलेले",
       "stats": "क्रियाकलाप",
-      "inbox": "इनबॉक्स"
+      "inbox": "इनबॉक्स",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{count}} पैकी {{index}}",
     "pillNewA11y": "{{label}}, नवीन अपडेट, {{count}} पैकी {{index}}",
@@ -3497,5 +3499,17 @@
       "cloud": "खासगी क्लाउडमध्ये चॅट",
       "live": "आमच्या टीमशी लाइव्ह चॅट"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

@@ -2892,7 +2892,9 @@
       "stories": "కథనాలు",
       "saved": "సేవ్ చేసినవి",
       "stats": "కార్యకలాపం",
-      "inbox": "ఇన్‌బాక్స్"
+      "inbox": "ఇన్‌బాక్స్",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{count}}లో {{index}}",
     "pillNewA11y": "{{label}}, కొత్త అప్‌డేట్‌లు, {{count}}లో {{index}}",
@@ -3497,5 +3499,17 @@
       "cloud": "ప్రైవేట్ క్లౌడ్‌లో చాట్",
       "live": "మా టీమ్‌తో లైవ్ చాట్"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

@@ -3002,7 +3002,9 @@
       "stories": "Zgodbe",
       "saved": "Shranjeno",
       "stats": "Dejavnost",
-      "inbox": "Nabiralnik"
+      "inbox": "Nabiralnik",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} od {{count}}",
     "pillNewA11y": "{{label}}, nove posodobitve, {{index}} od {{count}}",
@@ -3643,5 +3645,17 @@
       "cloud": "Klepet v zasebnem oblaku",
       "live": "Klepet v živo z našo ekipo"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

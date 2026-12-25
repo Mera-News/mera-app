@@ -2892,7 +2892,9 @@
       "stories": "Rakontoj",
       "saved": "Konservitaj",
       "stats": "Agado",
-      "inbox": "Enirkesto"
+      "inbox": "Enirkesto",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} el {{count}}",
     "pillNewA11y": "{{label}}, novaj ĝisdatigoj, {{index}} el {{count}}",
@@ -3497,5 +3499,17 @@
       "cloud": "Babilo en Privata nubo",
       "live": "Rekta babilo kun nia teamo"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

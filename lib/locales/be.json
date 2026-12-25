@@ -3002,7 +3002,9 @@
       "stories": "Гісторыі",
       "saved": "Захаванае",
       "stats": "Актыўнасць",
-      "inbox": "Уваходныя"
+      "inbox": "Уваходныя",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} з {{count}}",
     "pillNewA11y": "{{label}}, новыя абнаўленні, {{index}} з {{count}}",
@@ -3643,5 +3645,17 @@
       "cloud": "Чат у прыватным воблаку",
       "live": "Жывы чат з нашай камандай"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

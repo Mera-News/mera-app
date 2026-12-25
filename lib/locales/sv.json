@@ -2892,7 +2892,9 @@
       "stories": "Berättelser",
       "saved": "Sparat",
       "stats": "Aktivitet",
-      "inbox": "Inkorg"
+      "inbox": "Inkorg",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} av {{count}}",
     "pillNewA11y": "{{label}}, nya uppdateringar, {{index}} av {{count}}",
@@ -3497,5 +3499,17 @@
       "cloud": "Chatt i Privat moln",
       "live": "Livechatt med vårt team"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

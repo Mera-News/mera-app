@@ -3002,7 +3002,9 @@
       "stories": "Istorijos",
       "saved": "Išsaugota",
       "stats": "Veikla",
-      "inbox": "Gautieji"
+      "inbox": "Gautieji",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} iš {{count}}",
     "pillNewA11y": "{{label}}, nauji atnaujinimai, {{index}} iš {{count}}",
@@ -3643,5 +3645,17 @@
       "cloud": "Pokalbis privačiame debesyje",
       "live": "Pokalbiai su mūsų komanda"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

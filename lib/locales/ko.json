@@ -2870,7 +2870,9 @@
       "stories": "스토리",
       "saved": "저장됨",
       "stats": "활동",
-      "inbox": "받은함"
+      "inbox": "받은함",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{count}}개 중 {{index}}번째",
     "pillNewA11y": "{{label}}, 새 소식 있음, {{count}}개 중 {{index}}번째",
@@ -3474,5 +3476,17 @@
       "cloud": "프라이빗 클라우드 채팅",
       "live": "지원팀과 실시간 채팅"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

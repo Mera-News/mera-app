@@ -2892,7 +2892,9 @@
       "stories": "Mga Kuwento",
       "saved": "Naka-save",
       "stats": "Aktibidad",
-      "inbox": "Inbox"
+      "inbox": "Inbox",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} sa {{count}}",
     "pillNewA11y": "{{label}}, may bagong update, {{index}} sa {{count}}",
@@ -3497,5 +3499,17 @@
       "cloud": "Chat sa Pribadong cloud",
       "live": "Live chat sa aming team"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

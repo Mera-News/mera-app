@@ -2892,7 +2892,9 @@
       "stories": "கதைகள்",
       "saved": "சேமித்தவை",
       "stats": "செயல்பாடு",
-      "inbox": "உள்பெட்டி"
+      "inbox": "உள்பெட்டி",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{count}}இல் {{index}}",
     "pillNewA11y": "{{label}}, புதிய புதுப்பிப்புகள், {{count}}இல் {{index}}",
@@ -3497,5 +3499,17 @@
       "cloud": "தனிப்பட்ட கிளவுடில் அரட்டை",
       "live": "எங்கள் குழுவுடன் நேரடி அரட்டை"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

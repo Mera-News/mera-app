@@ -3002,7 +3002,9 @@
       "stories": "Príbehy",
       "saved": "Uložené",
       "stats": "Aktivita",
-      "inbox": "Doručené"
+      "inbox": "Doručené",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} z {{count}}",
     "pillNewA11y": "{{label}}, nové aktualizácie, {{index}} z {{count}}",
@@ -3643,5 +3645,17 @@
       "cloud": "Chat v súkromnom cloude",
       "live": "Živý chat s naším tímom"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

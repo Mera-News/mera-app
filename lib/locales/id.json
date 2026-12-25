@@ -2870,7 +2870,9 @@
       "stories": "Cerita",
       "saved": "Tersimpan",
       "stats": "Aktivitas",
-      "inbox": "Kotak masuk"
+      "inbox": "Kotak masuk",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} dari {{count}}",
     "pillNewA11y": "{{label}}, ada pembaruan, {{index}} dari {{count}}",
@@ -3474,5 +3476,17 @@
       "cloud": "Chat di Cloud pribadi",
       "live": "Live chat dengan tim kami"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }

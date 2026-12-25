@@ -2947,7 +2947,9 @@
       "stories": "כתבות",
       "saved": "שמורים",
       "stats": "פעילות",
-      "inbox": "דואר נכנס"
+      "inbox": "דואר נכנס",
+      "aboutYou": "About you",
+      "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} מתוך {{count}}",
     "pillNewA11y": "{{label}}, עדכונים חדשים, {{index}} מתוך {{count}}",
@@ -3570,5 +3572,17 @@
       "cloud": "צ'אט בענן פרטי",
       "live": "צ'אט חי עם הצוות שלנו"
     }
+  },
+  "factCard": {
+    "high": "{{n}} high",
+    "medium": "{{n}} medium",
+    "low": "{{n}} low",
+    "unread": "{{n}} unread",
+    "newest": "Newest {{time}}",
+    "nothingNew": "Nothing new",
+    "lastNew": "Last new one {{time}}",
+    "ends": "ends {{date}}",
+    "highOnly": "High only",
+    "mediumUp": "Medium and high"
   }
 }
