@@ -22,6 +22,8 @@ export const BLANK_TOKEN = '{blank}';
 const FONT = 30;
 // 1.5 times the size: no script's marks (Devanagari matras, Thai vowels) are ever clipped.
 const LINE = 45;
+/** The largest text setting grows the sentence, the examples under it and the badge this far, no further (owner). */
+export const SHEET_MAX_SCALE = 1.4;
 
 /** The text before and after the blank. A template with no token puts the blank last. */
 export function splitSentence(template: string): { before: string; after: string } {
@@ -71,7 +73,7 @@ export default function BlankSentence({
     return (
         <View style={styles.root} testID={testID}>
             {before ? (
-                <Text style={text} {...hidden} testID={testID ? `${testID}-text` : undefined}>
+                <Text style={text} maxFontSizeMultiplier={SHEET_MAX_SCALE} {...hidden} testID={testID ? `${testID}-text` : undefined}>
                     {before}
                 </Text>
             ) : null}
@@ -87,6 +89,7 @@ export default function BlankSentence({
                         // Its own full-width line now: long text and hints wrap and the field grows,
                         // instead of scrolling out of view. Return still submits.
                         multiline
+                        maxFontSizeMultiplier={SHEET_MAX_SCALE}
                         scrollEnabled={false}
                         submitBehavior="submit"
                         value={value}
@@ -124,7 +127,7 @@ export default function BlankSentence({
                 ) : null}
             </View>
             {after ? (
-                <Text style={text} {...hidden}>
+                <Text style={text} maxFontSizeMultiplier={SHEET_MAX_SCALE} {...hidden}>
                     {after}
                 </Text>
             ) : null}

@@ -12,6 +12,7 @@ import MeraLogo from '@/components/custom/MeraLogo';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
+import { SHEET_MAX_SCALE } from './BlankSentence';
 
 export default function ProtocolBadge() {
     const { t } = useTranslation();
@@ -30,8 +31,8 @@ export default function ProtocolBadge() {
                 </View>
             </View>
             <View style={styles.words}>
-                <Text style={[styles.title, { color: colors.ink2 }, dir.text]}>{title}</Text>
-                <Text style={[styles.body, { color: colors.ink3 }, dir.text]}>{body}</Text>
+                <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.title, { color: colors.ink2 }, dir.text]}>{title}</Text>
+                <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.body, { color: colors.ink3 }, dir.text]}>{body}</Text>
             </View>
         </View>
     );

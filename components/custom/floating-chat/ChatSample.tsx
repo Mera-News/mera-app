@@ -4,6 +4,7 @@
 // up and in, so one person slowly becomes another. With motion off (Lite, Reduce Motion) the whole set
 // fades slowly instead. It takes no touch itself: the host wraps it in the tap that opens the chat.
 
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { usePageActive } from '@/components/custom/nav/page-active';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { useMotionAllowed } from '@/lib/motion-gate';
@@ -24,6 +25,8 @@ const ORDER = [3, 0, 5, 2, 4, 1];
 /** Motion off: the whole set, this often, fading out and then in. */
 const STILL_MS = 8000;
 const LINE = 27;
+/** A translation slower than this leaves the English example up: never an empty space. */
+const TRANSLATE_WAIT_MS = 2000;
 
 /** Built at call time, so a test's cut-down Reanimated mock only needs what a render reaches. */
 function lineMotion(motion: boolean) {
@@ -45,11 +48,18 @@ function lineMotion(motion: boolean) {
   };
 }
 
-/** English lines as-is; otherwise every line translated, or null when any failed. */
-async function inAppLanguage(lines: string[], lang: string): Promise<string[] | null> {
+/** Every line in the app language, or the whole set in English (the phone cannot translate, or is too slow). */
+async function inAppLanguage(lines: string[], lang: string): Promise<string[]> {
   if (lang === 'en') return lines;
-  const out = await Promise.all(lines.map((l) => translateText(l, lang, { priority: 50 })));
-  return out.every((l): l is string => !!l) ? out : null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const translated = Promise.all(lines.map((l) => translateText(l, lang, { priority: 50 }))).then(
+    (out) => (out.every((l): l is string => !!l) ? out : lines),
+    () => lines,
+  );
+  const slow = new Promise<string[]>((resolve) => {
+    timer = setTimeout(() => resolve(lines), TRANSLATE_WAIT_MS);
+  });
+  return Promise.race([translated, slow]).finally(() => clearTimeout(timer));
 }
 
 export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
@@ -70,8 +80,7 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
   const pageActive = usePageActive();
   const looking = focused && pageActive;
 
-  // A set is used only once EVERY line is in the app language (owner): the current lines stay up
-  // meanwhile, and a set whose translation fails is skipped for the next seed.
+  // A set is one language (owner): the current lines stay up while the next one translates.
   useEffect(() => {
     if (!looking) return;
     let alive = true;
@@ -86,7 +95,6 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
           seed.current += 97;
           const lines = await inAppLanguage(sampleLines(kind, seed.current), lang);
           if (!alive) return;
-          if (!lines) return next(0);
           set = { lines, step: 0, of };
         }
         // The first set, a new language and the motion-off fade take every row at once.
@@ -117,10 +125,13 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
     };
   }, [kind, lang, looking, motion]);
 
-  // Each row keeps one line's height, so nothing below ever moves.
-  const height = LINE * fontScale;
+  // Each row keeps its height, so nothing below ever moves. At large text a row is two lines and wraps,
+  // so every line keeps one size and none is cut; at normal size a long line shrinks to its one line.
+  const scale = Math.min(fontScale, SHEET_MAX_SCALE);
+  const large = scale > 1.2;
+  const height = LINE * scale * (large ? 2 : 1);
   // Holds the block's place until the first set is ready.
-  if (!shown) return <View style={{ height: 18 * fontScale + 8 + (kind === 'profile' ? 6 : 5) * (height + 4) }} />;
+  if (!shown) return <View style={{ height: 18 * scale + 8 + (kind === 'profile' ? 6 : 5) * (height + 4) }} />;
   const label = t(kind === 'profile' ? 'chatSample.profileLabel' : 'chatSample.storiesLabel');
   const { entering, exiting } = lineMotion(motion);
   return (
@@ -133,7 +144,7 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
       style={styles.wrap}
       testID="chat-sample"
     >
-      <Text style={[styles.label, { color: colors.ink3 }]}>{label}</Text>
+      <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: colors.ink3 }]}>{label}</Text>
       {shown.lines.map((line, i) => (
         <View key={i} style={[styles.row, { height }]}>
           <Animated.Text
@@ -141,8 +152,9 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
             entering={line.gen > 0 ? entering : undefined}
             exiting={exiting}
             style={[styles.line, { color: colors.ink2 }]}
-            numberOfLines={1}
-            adjustsFontSizeToFit
+            numberOfLines={large ? 2 : 1}
+            adjustsFontSizeToFit={!large}
+            maxFontSizeMultiplier={SHEET_MAX_SCALE}
             minimumFontScale={0.8}
             testID="chat-sample-line"
           >

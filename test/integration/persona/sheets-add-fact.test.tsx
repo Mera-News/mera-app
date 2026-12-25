@@ -112,6 +112,10 @@ it('opens with onboarding’s "About me:" blank and the cycling example profile'
     expect(badge.props.accessible).toBe(true);
     expect(badge.props.accessibilityLabel).toBe('Secured with Mera Protocol, Your profile stays on your phone');
     expect(badge.props.onPress).toBeUndefined();
+    // Largest text: the sentence, the blank and the badge stop growing at one cap.
+    for (const node of [screen.getByText('About me:', { includeHiddenElements: true }), input(), screen.getByText('Secured with Mera Protocol', { includeHiddenElements: true })]) {
+        expect(node.props.maxFontSizeMultiplier).toBe(1.4);
+    }
     // It goes when the examples go.
     await fireEvent.changeText(input(), 'i teach');
     expect(screen.queryByTestId('protocol-badge')).toBeNull();

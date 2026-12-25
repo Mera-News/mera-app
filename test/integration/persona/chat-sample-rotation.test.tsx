@@ -4,9 +4,20 @@ import React from 'react';
 import { act, render, screen } from '@testing-library/react-native';
 
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { initI18nEn } from '@/test/helpers';
 
 const mockMotion = { allowed: true };
+const mockTranslate = jest.fn<Promise<string | null>, [string]>();
+jest.mock('@/lib/translation-service', () => ({
+    ...jest.requireActual('@/lib/translation-service'),
+    translateText: (text: string) => mockTranslate(text),
+}));
+const mockWindow = { fontScale: 1 };
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+    __esModule: true,
+    default: () => ({ width: 375, height: 812, scale: 3, fontScale: mockWindow.fontScale }),
+}));
 jest.mock('@/lib/motion-gate', () => ({
     ...jest.requireActual('@/lib/motion-gate'),
     useMotionAllowed: () => mockMotion.allowed,
@@ -28,8 +39,35 @@ beforeEach(() => {
     jest.useFakeTimers();
     mockSet = 0;
     mockMotion.allowed = true;
+    mockWindow.fontScale = 1;
+    mockTranslate.mockReset();
+    useAppLanguageStore.setState({ appLanguage: 'en' });
 });
 afterEach(() => jest.useRealTimers());
+
+it.each([
+    ['the phone cannot translate', () => Promise.resolve(null)],
+    ['the translator never answers', () => new Promise<string | null>(() => {})],
+])('shows the English example when %s, and does not ask over and over', async (_, answer) => {
+    useAppLanguageStore.setState({ appLanguage: 'ar' });
+    mockTranslate.mockImplementation(answer);
+    await render(<ChatSample kind="profile" />);
+    await wait(2100);
+    expect(lines()).toHaveLength(6);
+    for (const line of lines()) expect(line).toMatch(/^set\d line\d$/);
+    // The set on screen and at most the next one: a failure starts no new ask.
+    expect(mockTranslate.mock.calls.length).toBeLessThanOrEqual(12);
+});
+
+it('at large text every line has one size and may wrap, and the growth is capped', async () => {
+    mockWindow.fontScale = 3.1;
+    await render(<ChatSample kind="profile" />);
+    await wait(1);
+    for (const line of screen.getAllByTestId('chat-sample-line', { includeHiddenElements: true })) {
+        expect(line.props).toMatchObject({ numberOfLines: 2, adjustsFontSizeToFit: false, maxFontSizeMultiplier: 1.4 });
+    }
+    expect(screen.getByText('Example', { includeHiddenElements: true }).props.maxFontSizeMultiplier).toBe(1.4);
+});
 
 it('changes one fact every 1.8 s, so each stays 10.8 s, and keeps what it told a screen reader', async () => {
     const view = await render(<ChatSample kind="profile" />);
