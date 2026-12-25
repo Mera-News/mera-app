@@ -97,12 +97,13 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
     const renderItem = ({ item }: { item: Fact }) => {
         const row = numbers?.rows.get(item.id);
         const stats = factStats(row, numbers?.read, numbers?.topics.get(item.id));
-        const meta = item.metadata as { topics?: unknown[]; topics_empty_since?: number } | undefined;
+        const meta = item.metadata as { topics?: unknown[]; topics_settled?: boolean; topics_empty_since?: number } | undefined;
         const progress = factProgress({
             topicsStatus: item.topicsStatus,
             topicsUpdatedAt: item.topicsUpdatedAt,
             createdAt: item.createdAt,
             hasTopics: !!meta?.topics?.length || !!stats?.topics,
+            settled: !!meta?.topics_settled,
             emptyTopics: meta?.topics_empty_since != null,
             stats,
             articles: articleCount(row),

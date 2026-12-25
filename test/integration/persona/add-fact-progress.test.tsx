@@ -9,7 +9,7 @@ import { resetFeedRuns } from '@/components/custom/facts/use-feed-runs';
 import ProfileHub from '@/components/custom/you/ProfileHub';
 import { addFact, deleteFact } from '@/lib/database/services/fact-service';
 import { beginTopicGeneration, completeTopicGeneration, failTopicGeneration, settleEmptyTopicGeneration } from '@/lib/database/services/topic-generation-status-service';
-import { getByFact } from '@/lib/database/services/topic-service';
+import { createTopics, getByFact } from '@/lib/database/services/topic-service';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
@@ -223,10 +223,21 @@ it('gives up on a sync that never starts, after ten seconds', async () => {
     }
 });
 
+it('is still Finding topics while a new fact’s topics are saved and the run is not settled', async () => {
+    const fact = await pending('I garden');
+    await act(() => new Promise((r) => setTimeout(r, 5)));
+    useSchedulerStore.getState().loadLastRunTimes({ 'feed-sync': Date.now() });
+    await act(async () => void (await createTopics([{ factId: fact.id, text: 'allotments', weight: 1, provenance: 'llm' }])));
+    await show();
+    await says(fact.id, 'Finding topics');
+    await act(() => new Promise((r) => setTimeout(r, 300)));
+    expect(screen.queryByText(EMPTY)).toBeNull();
+});
+
 it.each(['pending', 'error', 'done'])('keeps an old fact with topics off the first steps (%s)', (topicsStatus) => {
     const restamped = new Date().toISOString();
     const base = {
-        hasTopics: true, emptyTopics: false, topicsStatus, topicsUpdatedAt: restamped,
+        hasTopics: true, emptyTopics: false, settled: true, topicsStatus, topicsUpdatedAt: restamped,
         createdAt: new Date(Date.now() - 86_400_000).toISOString(), stats: null, articles: 0, online: true,
         running: false, lastRun: Date.now() - 60_000, doneStart: null, missedStart: null,
     };
