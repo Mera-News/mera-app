@@ -7,9 +7,11 @@ import Animated, { Easing, type SharedValue, useAnimatedStyle, useSharedValue, w
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { useMotionAllowed } from '@/lib/motion-gate';
-import { useColors } from '@/lib/theme/tokens';
+import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
 const END_MS = 3750;
+/** The drawing's gather curve, cubic-bezier(.5,0,.1,1), at every tenth. */
+const GATHER = [0, 0.017, 0.091, 0.321, 0.641, 0.807, 0.897, 0.95, 0.98, 0.996, 1];
 /** Which part arrives when (ms): the field, the number, the line under it, then the two groups. */
 export const CUE = { field: 150, number: 550, never: 950, news: 1500, newsText: 2050, ai: 2750, aiText: 3350 } as const;
 
@@ -28,7 +30,8 @@ export function Cue({ clock, from, dx = 0, dy = 0, style, children }: { clock: S
     const moving = useAnimatedStyle(() => {
         const at = (start: number, ms: number) => Math.min(1, Math.max(0, (clock.get() - start) / ms));
         const p = at(from, 800);
-        const left = travels ? 1 - p * p * (3 - 2 * p) : 0;
+        const i = Math.min(9, Math.floor(p * 10));
+        const left = travels ? 1 - GATHER[i] - (GATHER[i + 1] - GATHER[i]) * (p * 10 - i) : 0;
         return { opacity: at(travels ? from - 300 : from, travels ? 300 : 400), transform: [{ translateX: dx * left }, { translateY: dy * left }] };
     });
     return <Animated.View style={[style, moving]}>{children}</Animated.View>;
@@ -36,27 +39,47 @@ export function Cue({ clock, from, dx = 0, dy = 0, style, children }: { clock: S
 
 const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants', pointerEvents: 'none' } as const;
 
-const TILE = { source: require('@/assets/images/setup-trial/field.png') as ImageSourcePropType, width: 134, height: 144 };
+/** All 250,000 points in one picture, 402x432 pt; scaled up on a wider screen, never repeated. */
+const FIELD = require('@/assets/images/setup-trial/field.png') as ImageSourcePropType;
+const FIELD_WIDTH = 402;
+const FIELD_HEIGHT = 432;
+const WIPE_MS = 950;
+/** Set from the drawing's grey levels (mean and spread) in T1.png and T1light.png. */
+const GRAIN = { dark: { wash: 0.08, dots: 0.31 }, light: { wash: 0.04, dots: 0.29 } } as const;
 
 /** The field behind the number, wiping in from the top, faded at both ends, darkened behind the number. */
 export function TrialField({ clock, width, height, numberY }: { clock: SharedValue<number>; width: number; height: number; numberY: number }) {
     const c = useColors();
-    const hidden = (): number => {
-        'worklet';
-        const p = Math.min(1, Math.max(0, (clock.get() - CUE.field) / 950));
-        return height * (1 - p * p * (3 - 2 * p));
-    };
-    const window = useAnimatedStyle(() => ({ transform: [{ translateY: -hidden() }] }));
-    const content = useAnimatedStyle(() => ({ transform: [{ translateY: hidden() }] }));
-    const cols = Math.ceil(width / TILE.width);
-    const tiles = cols * Math.ceil(height / TILE.height);
+    const mode = useThemeMode();
+    // The wipe: a window slides down while its content slides up as far, so the picture stands still.
+    // Both read the clock themselves: Reanimated does not see a shared value through a helper function.
+    const slide = useAnimatedStyle(() => {
+        const p = Math.min(1, Math.max(0, (clock.get() - CUE.field) / WIPE_MS));
+        return { transform: [{ translateY: -height * (1 - p * p * (3 - 2 * p)) }] };
+    });
+    const hold = useAnimatedStyle(() => {
+        const p = Math.min(1, Math.max(0, (clock.get() - CUE.field) / WIPE_MS));
+        return { transform: [{ translateY: height * (1 - p * p * (3 - 2 * p)) }] };
+    });
+    const grain = GRAIN[mode];
+    const pictureWidth = Math.max(width, FIELD_WIDTH);
     return (
         <View {...HIDDEN} style={[styles.field, { height }]} testID="setup-trial-field">
-            <Animated.View style={[styles.clip, window]}>
-                <Animated.View style={[styles.tiles, { width: cols * TILE.width }, content]}>
-                    {Array.from({ length: tiles }, (_, i) => (
-                        <Image key={i} source={TILE.source} fadeDuration={0} style={{ width: TILE.width, height: TILE.height, tintColor: c.ink, opacity: 0.42 }} />
-                    ))}
+            <Animated.View style={[styles.clip, slide]}>
+                <Animated.View style={hold}>
+                    {/* The drawing's grain is soft: a faint wash under the dots, the dots themselves faint. */}
+                    <View style={[StyleSheet.absoluteFill, { backgroundColor: c.ink, opacity: grain.wash }]} />
+                    <Image
+                        source={FIELD}
+                        fadeDuration={0}
+                        style={{
+                            width: pictureWidth,
+                            height: (pictureWidth * FIELD_HEIGHT) / FIELD_WIDTH,
+                            marginLeft: (width - pictureWidth) / 2,
+                            tintColor: c.ink,
+                            opacity: grain.dots,
+                        }}
+                    />
                 </Animated.View>
             </Animated.View>
             <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
@@ -92,15 +115,37 @@ const NEWS = [
     require('@/assets/images/setup-trial/news-5.png'),
     require('@/assets/images/setup-trial/news-6.png'),
     require('@/assets/images/setup-trial/news-7.png'),
+    require('@/assets/images/setup-trial/news-8.png'),
+    require('@/assets/images/setup-trial/news-9.png'),
+    require('@/assets/images/setup-trial/news-10.png'),
+    require('@/assets/images/setup-trial/news-11.png'),
+    require('@/assets/images/setup-trial/news-12.png'),
+    require('@/assets/images/setup-trial/news-13.png'),
+    require('@/assets/images/setup-trial/news-14.png'),
+    require('@/assets/images/setup-trial/news-15.png'),
+    require('@/assets/images/setup-trial/news-16.png'),
+    require('@/assets/images/setup-trial/news-17.png'),
+    require('@/assets/images/setup-trial/news-18.png'),
+    require('@/assets/images/setup-trial/news-19.png'),
+    require('@/assets/images/setup-trial/news-20.png'),
+    require('@/assets/images/setup-trial/news-21.png'),
+    require('@/assets/images/setup-trial/news-22.png'),
+    require('@/assets/images/setup-trial/news-23.png'),
 ] as ImageSourcePropType[];
 const AI = [
     require('@/assets/images/setup-trial/ai-0.png'),
     require('@/assets/images/setup-trial/ai-1.png'),
     require('@/assets/images/setup-trial/ai-2.png'),
     require('@/assets/images/setup-trial/ai-3.png'),
+    require('@/assets/images/setup-trial/ai-4.png'),
+    require('@/assets/images/setup-trial/ai-5.png'),
+    require('@/assets/images/setup-trial/ai-6.png'),
+    require('@/assets/images/setup-trial/ai-7.png'),
+    require('@/assets/images/setup-trial/ai-8.png'),
+    require('@/assets/images/setup-trial/ai-9.png'),
 ] as ImageSourcePropType[];
-/** Where each layer of points starts: [across the screen's width, pt up into the field]. */
-const FROM: readonly (readonly [number, number])[] = [[-0.05, 330], [0.6, 250], [0.25, 120], [0.45, 370], [0.02, 190], [0.7, 90], [0.15, 280], [0.55, 40]];
+/** Where layer `i` starts, scattered over the field: [across, from -0.45 to 0.45 of the width; pt up]. */
+const from = (i: number): readonly [number, number] => [((i * 0.618) % 1) * 0.9 - 0.45, 30 + ((i * 0.414) % 1) * 350];
 
 /** One group of points, gathering from the field into its round. */
 export function TrialGroup({ clock, group, width }: { clock: SharedValue<number>; group: 'news' | 'ai'; width: number }) {
@@ -110,7 +155,7 @@ export function TrialGroup({ clock, group, width }: { clock: SharedValue<number>
     return (
         <View {...HIDDEN} style={size} testID={`setup-trial-${group}`}>
             {(news ? NEWS : AI).map((source, i) => (
-                <Cue key={i} clock={clock} from={news ? CUE.news : CUE.ai} dx={FROM[i][0] * width} dy={-FROM[i][1] - (news ? 0 : 100)} style={StyleSheet.absoluteFill}>
+                <Cue key={i} clock={clock} from={news ? CUE.news : CUE.ai} dx={from(i)[0] * width} dy={-from(i)[1] - (news ? 0 : 100)} style={StyleSheet.absoluteFill}>
                     <Image source={source} fadeDuration={0} style={[size, { tintColor: news ? c.ink : c.accentMark }]} />
                 </Cue>
             ))}
@@ -121,5 +166,4 @@ export function TrialGroup({ clock, group, width }: { clock: SharedValue<number>
 const styles = StyleSheet.create({
     field: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
     clip: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
-    tiles: { flexDirection: 'row', flexWrap: 'wrap' },
 });
