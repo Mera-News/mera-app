@@ -734,7 +734,10 @@
         "saveFailed": "Kunne ikke gemme det faktum. Prøv igen.",
         "sentenceMore": "Lad os tilføje en til. Om mig: {blank}",
         "secured": "Sikret med {{protocol}}",
-        "securedBody": "Din profil bliver på din telefon"
+        "securedBody": "Din profil bliver på din telefon",
+        "didYouMean": "Mente du",
+        "keepMine": "Behold min",
+        "useThis": "Brug denne"
       },
       "sources": {
         "sentence": "Publikationer jeg stoler på {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Henter nyheder",
         "watchingStory": "Mera holder øje med denne historie for dig.",
         "watchingNews": "Mera holder øje med nyhederne for dig.",
-        "stillLooking": "Leder stadig"
+        "stillLooking": "Leder stadig",
+        "moreAfter": "Mere nyt til dig, når opsætningen er færdig."
       },
       "moments": {
         "firstFollow": "Fantastisk, du fulgte din første historie!",
@@ -792,6 +796,19 @@
         "noCard": "Intet kort nødvendigt til prøveperioden.",
         "published_one": "artikel udgivet i hele verden i dag",
         "published_other": "artikler udgivet i hele verden i dag"
+      },
+      "profilePage": {
+        "line": "Din profil finder du her"
+      },
+      "ending": {
+        "title": "Alt er klar",
+        "start": "Begynd at læse",
+        "ask": "Spørg Mera om en artikel",
+        "follow": "Fortæl Mera om en historie at følge",
+        "addFacts": "Tilføj mere om dig selv når som helst",
+        "search": "Søg i nyhederne",
+        "save": "Gem artikler til senere",
+        "browse": "Læs fra ethvert land eller medie"
       }
     }
   },

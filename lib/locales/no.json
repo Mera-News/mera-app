@@ -734,7 +734,10 @@
         "saveFailed": "Kunne ikke lagre dette faktumet. Prøv igjen.",
         "sentenceMore": "La oss legge til én til. Om meg: {blank}",
         "secured": "Sikret med {{protocol}}",
-        "securedBody": "Profilen din blir på telefonen din"
+        "securedBody": "Profilen din blir på telefonen din",
+        "didYouMean": "Mente du",
+        "keepMine": "Behold min versjon",
+        "useThis": "Bruk denne"
       },
       "sources": {
         "sentence": "Utgivelser jeg stoler på {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Henter nyheter",
         "watchingStory": "Mera vil følge med på denne saken for deg.",
         "watchingNews": "Mera vil følge med på nyhetene for deg.",
-        "stillLooking": "Leter fortsatt"
+        "stillLooking": "Leter fortsatt",
+        "moreAfter": "Mer nyheter til deg når oppsettet er ferdig."
       },
       "moments": {
         "firstFollow": "Flott, du fulgte din første sak!",
@@ -792,6 +796,19 @@
         "noCard": "Du trenger ikke bankkort for prøveperioden.",
         "published_one": "artikkel publisert over hele verden i dag",
         "published_other": "artikler publisert over hele verden i dag"
+      },
+      "profilePage": {
+        "line": "Profilen din ligger her"
+      },
+      "ending": {
+        "title": "Du er klar",
+        "start": "Begynn å lese",
+        "ask": "Spør Mera om en artikkel",
+        "follow": "Fortell Mera om en sak du vil følge",
+        "addFacts": "Legg til mer om deg når som helst",
+        "search": "Søk i nyhetene",
+        "save": "Lagre artikler til senere",
+        "browse": "Les fra alle land og medier"
       }
     }
   },

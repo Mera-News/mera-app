@@ -800,7 +800,10 @@
         "saveFailed": "Tento fakt sa nepodarilo uložiť. Skúste to znova.",
         "sentenceMore": "Pridajme ešte jeden. O mne: {blank}",
         "secured": "Ochrana: {{protocol}}",
-        "securedBody": "Váš profil zostáva vo vašom telefóne"
+        "securedBody": "Váš profil zostáva vo vašom telefóne",
+        "didYouMean": "Mysleli ste",
+        "keepMine": "Ponechať moje",
+        "useThis": "Použiť toto"
       },
       "sources": {
         "sentence": "Médiá, ktorým dôverujem {blank}",
@@ -826,7 +829,8 @@
         "fetching": "Sťahujem správy",
         "watchingStory": "Mera bude tento príbeh sledovať za vás.",
         "watchingNews": "Mera bude za vás sledovať správy.",
-        "stillLooking": "Stále hľadám"
+        "stillLooking": "Stále hľadám",
+        "moreAfter": "Ďalšie správy pre vás po nastavení."
       },
       "moments": {
         "firstFollow": "Skvelé, sledujete svoj prvý príbeh!",
@@ -860,6 +864,19 @@
         "published_few": "články publikované dnes na celom svete",
         "published_many": "článkov publikovaných dnes na celom svete",
         "published_other": "článkov publikovaných dnes na celom svete"
+      },
+      "profilePage": {
+        "line": "Váš profil nájdete tu"
+      },
+      "ending": {
+        "title": "Všetko je pripravené",
+        "start": "Začať čítať",
+        "ask": "Pýtajte sa asistenta Mera na ľubovoľný článok",
+        "follow": "Povedzte asistentovi Mera o príbehu na sledovanie",
+        "addFacts": "Kedykoľvek pridajte viac o sebe",
+        "search": "Hľadajte v správach",
+        "save": "Ukladajte články na neskôr",
+        "browse": "Čítajte správy z ľubovoľnej krajiny alebo zdroja"
       }
     }
   },

@@ -833,7 +833,10 @@
         "saveFailed": "Ma stajniex nisalvaw dan il-fatt. Erġa' pprova.",
         "sentenceMore": "Ejja nżidu wieħed ieħor. Dwari: {blank}",
         "secured": "Protett b'{{protocol}}",
-        "securedBody": "Il-profil tiegħek jibqa' fuq it-telefon tiegħek"
+        "securedBody": "Il-profil tiegħek jibqa' fuq it-telefon tiegħek",
+        "didYouMean": "Ridt tgħid",
+        "keepMine": "Żomm tiegħi",
+        "useThis": "Uża dan"
       },
       "sources": {
         "sentence": "Pubblikazzjonijiet li nafdaw {blank}",
@@ -859,7 +862,8 @@
         "fetching": "Qed niġbed l-aħbarijiet",
         "watchingStory": "Mera se tkompli tara din l-istorja għalik.",
         "watchingNews": "Mera se tkompli tara l-aħbarijiet għalik.",
-        "stillLooking": "Għadni qed infittex"
+        "stillLooking": "Għadni qed infittex",
+        "moreAfter": "Aktar aħbarijiet għalik wara li tlesti l-ewwel issetjar."
       },
       "moments": {
         "firstFollow": "Sabiħ, segwejt l-ewwel storja tiegħek!",
@@ -894,6 +898,19 @@
         "published_few": "artikli ppubblikati madwar id-dinja illum",
         "published_many": "artiklu ppubblikat madwar id-dinja illum",
         "published_other": "artiklu ppubblikat madwar id-dinja illum"
+      },
+      "profilePage": {
+        "line": "Il-profil tiegħek jinsab hawn"
+      },
+      "ending": {
+        "title": "Kollox lest",
+        "start": "Ibda taqra",
+        "ask": "Staqsi lil Mera dwar kull artikolu",
+        "follow": "Għid lil Mera storja li trid tsegwi",
+        "addFacts": "Żid aktar dwarek meta trid",
+        "search": "Fittex fl-aħbarijiet",
+        "save": "Salva artikoli biex taqrahom aktar tard",
+        "browse": "Aqra minn kull pajjiż jew pubblikazzjoni"
       }
     }
   },

@@ -734,7 +734,10 @@
         "saveFailed": "Nem sikerült menteni ezt a tényt. Próbáld újra.",
         "sentenceMore": "Adjunk hozzá még egyet. Rólam: {blank}",
         "secured": "Védelem: {{protocol}}",
-        "securedBody": "A profilod a telefonodon marad"
+        "securedBody": "A profilod a telefonodon marad",
+        "didYouMean": "Erre gondoltál",
+        "keepMine": "Az enyém marad",
+        "useThis": "Ezt használom"
       },
       "sources": {
         "sentence": "Megbízom ezekben a kiadványokban: {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Hírek letöltése",
         "watchingStory": "A Mera figyelni fogja helyetted ezt a történetet.",
         "watchingNews": "A Mera figyelni fogja helyetted a híreket.",
-        "stillLooking": "Még keresem"
+        "stillLooking": "Még keresem",
+        "moreAfter": "A beállítás után több hírt is kapsz."
       },
       "moments": {
         "firstFollow": "Szuper, már az első történetet követed!",
@@ -792,6 +796,19 @@
         "noCard": "A próbaidőszakhoz nem kell bankkártya.",
         "published_one": "cikk jelent meg ma világszerte",
         "published_other": "cikk jelent meg ma világszerte"
+      },
+      "profilePage": {
+        "line": "A profilod itt található"
+      },
+      "ending": {
+        "title": "Minden kész",
+        "start": "Olvasás indítása",
+        "ask": "Kérdezz Merától bármelyik cikkről",
+        "follow": "Mondd el Mera asszisztensnek, mit kövessen",
+        "addFacts": "Bármikor többet is megadhatsz magadról",
+        "search": "Hírek keresése",
+        "save": "Cikkek mentése későbbre",
+        "browse": "Böngéssz bármely ország vagy kiadó hírei között"
       }
     }
   },

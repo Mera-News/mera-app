@@ -734,7 +734,10 @@
         "saveFailed": "Imeshindwa kuhifadhi ukweli huu. Jaribu tena.",
         "sentenceMore": "Tuongeze moja zaidi. Kuhusu mimi: {blank}",
         "secured": "Imelindwa kwa {{protocol}}",
-        "securedBody": "Wasifu wako unabaki kwenye simu yako"
+        "securedBody": "Wasifu wako unabaki kwenye simu yako",
+        "didYouMean": "Labda ulimaanisha",
+        "keepMine": "Endelea na yangu",
+        "useThis": "Tumia hii"
       },
       "sources": {
         "sentence": "Machapisho ninayoamini {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Inapakua habari",
         "watchingStory": "Mera itaendelea kufuatilia habari hii kwa ajili yako.",
         "watchingNews": "Mera itaendelea kufuatilia habari kwa ajili yako.",
-        "stillLooking": "Bado inatafuta"
+        "stillLooking": "Bado inatafuta",
+        "moreAfter": "Utapata habari zinazokufaa baada ya usanidi."
       },
       "moments": {
         "firstFollow": "Vizuri sana, umefuata habari yako ya kwanza!",
@@ -792,6 +796,19 @@
         "noCard": "Huhitaji kadi ya benki kwa jaribio.",
         "published_one": "makala iliyochapishwa duniani kote leo",
         "published_other": "makala zilizochapishwa duniani kote leo"
+      },
+      "profilePage": {
+        "line": "Wasifu wako upo hapa"
+      },
+      "ending": {
+        "title": "Uko tayari",
+        "start": "Anza kusoma",
+        "ask": "Muulize Mera kuhusu makala yoyote",
+        "follow": "Mwambie Mera mada unayotaka kufuatilia",
+        "addFacts": "Ongeza taarifa zaidi wakati wowote",
+        "search": "Tafuta habari",
+        "save": "Hifadhi makala za kusoma baadaye",
+        "browse": "Soma habari za nchi yoyote au chapisho lolote"
       }
     }
   },

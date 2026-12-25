@@ -734,7 +734,10 @@
         "saveFailed": "Kunde inte spara det här faktumet. Försök igen.",
         "sentenceMore": "Låt oss lägga till en till. Om mig: {blank}",
         "secured": "Säkrad med {{protocol}}",
-        "securedBody": "Din profil stannar i telefonen"
+        "securedBody": "Din profil stannar i telefonen",
+        "didYouMean": "Menade du",
+        "keepMine": "Behåll min version",
+        "useThis": "Använd den här"
       },
       "sources": {
         "sentence": "Publikationer jag litar på {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Hämtar nyheter",
         "watchingStory": "Mera kommer att fortsätta bevaka den här historien åt dig.",
         "watchingNews": "Mera kommer att fortsätta bevaka nyheterna åt dig.",
-        "stillLooking": "Söker fortfarande"
+        "stillLooking": "Söker fortfarande",
+        "moreAfter": "Mer nyheter för dig när installationen är klar."
       },
       "moments": {
         "firstFollow": "Fantastiskt, du följde din första historia!",
@@ -792,6 +796,19 @@
         "noCard": "Inget kort behövs för provperioden.",
         "published_one": "artikel publicerad över hela världen idag",
         "published_other": "artiklar publicerade över hela världen idag"
+      },
+      "profilePage": {
+        "line": "Din profil finns här"
+      },
+      "ending": {
+        "title": "Allt är klart",
+        "start": "Börja läsa",
+        "ask": "Fråga Mera om valfri artikel",
+        "follow": "Berätta för Mera om en historia att följa",
+        "addFacts": "Lägg till mer om dig när som helst",
+        "search": "Sök i nyheterna",
+        "save": "Spara artiklar till senare",
+        "browse": "Läs från valfritt land eller nyhetskälla"
       }
     }
   },

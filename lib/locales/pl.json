@@ -427,7 +427,10 @@
         "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie.",
         "sentenceMore": "Dodajmy jeszcze jeden fakt. O mnie: {blank}",
         "secured": "Ochrona: {{protocol}}",
-        "securedBody": "Twój profil zostaje na Twoim telefonie"
+        "securedBody": "Twój profil zostaje na Twoim telefonie",
+        "didYouMean": "Czy chodziło o",
+        "keepMine": "Zostaw oryginał",
+        "useThis": "Użyj tego"
       },
       "sources": {
         "sentence": "Wydawcy, którym ufam {blank}",
@@ -453,7 +456,8 @@
         "moreInFeed": "Więcej wiadomości dla ciebie znajdziesz w Strumieniu.",
         "heading": "Kilka nagłówków",
         "fetching": "Pobieram wiadomości",
-        "stillLooking": "Wciąż szukam"
+        "stillLooking": "Wciąż szukam",
+        "moreAfter": "Więcej wiadomości dla Ciebie po zakończeniu konfiguracji."
       },
       "moments": {
         "firstFollow": "Świetnie, Twoja pierwsza historia jest już śledzona!",
@@ -487,6 +491,19 @@
         "published_few": "artykuły opublikowane dziś na całym świecie",
         "published_many": "artykułów opublikowanych dziś na całym świecie",
         "published_other": "artykułów opublikowanych dziś na całym świecie"
+      },
+      "profilePage": {
+        "line": "Twój profil znajdziesz tutaj"
+      },
+      "ending": {
+        "title": "Wszystko gotowe",
+        "start": "Zacznij czytać",
+        "ask": "Zapytaj Mera o dowolny artykuł",
+        "follow": "Powiedz Mera, jaką historię śledzić",
+        "addFacts": "Dodaj więcej o sobie w dowolnym momencie",
+        "search": "Szukaj wiadomości",
+        "save": "Zapisuj artykuły na później",
+        "browse": "Czytaj wiadomości z dowolnego kraju lub wydawcy"
       }
     }
   },

@@ -761,7 +761,10 @@
         "saveFailed": "Nevarēja saglabāt šo faktu. Mēģini vēlreiz.",
         "sentenceMore": "Pievienosim vēl vienu. Par mani: {blank}",
         "secured": "Aizsardzība: {{protocol}}",
-        "securedBody": "Tavs profils paliek tavā tālrunī"
+        "securedBody": "Tavs profils paliek tavā tālrunī",
+        "didYouMean": "Vai tu domāji par to?",
+        "keepMine": "Paturēt manu",
+        "useThis": "Izmantot šo"
       },
       "sources": {
         "sentence": "Izdevumi, kuriem uzticos: {blank}",
@@ -787,7 +790,8 @@
         "fetching": "Ielādē ziņas",
         "watchingStory": "Mera turpinās sekot šim stāstam tavā vietā.",
         "watchingNews": "Mera turpinās sekot ziņām tavā vietā.",
-        "stillLooking": "Joprojām meklē"
+        "stillLooking": "Joprojām meklē",
+        "moreAfter": "Pēc iestatīšanas tev parādīsies vairāk ziņu."
       },
       "moments": {
         "firstFollow": "Lieliski, tu sekoji savam pirmajam stāstam!",
@@ -820,6 +824,19 @@
         "published_zero": "rakstu šodien publicēti visā pasaulē",
         "published_one": "raksts šodien publicēts visā pasaulē",
         "published_other": "raksti šodien publicēti visā pasaulē"
+      },
+      "profilePage": {
+        "line": "Tavs profils atrodas šeit"
+      },
+      "ending": {
+        "title": "Viss gatavs",
+        "start": "Sākt lasīt",
+        "ask": "Jautāt Mera par jebkuru rakstu",
+        "follow": "Pastāsti Mera, kuram stāstam sekot",
+        "addFacts": "Pievienot vairāk par sevi jebkurā laikā",
+        "search": "Meklēt ziņas",
+        "save": "Saglabāt rakstus vēlākai lasīšanai",
+        "browse": "Lasīt ziņas no jebkuras valsts vai izdevuma"
       }
     }
   },

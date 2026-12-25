@@ -734,7 +734,10 @@
         "saveFailed": "Tókst ekki að vista þessa staðreynd. Reyndu aftur.",
         "sentenceMore": "Bætum við einu í viðbót. Um mig: {blank}",
         "secured": "Vernd: {{protocol}}",
-        "securedBody": "Prófíllinn þinn er geymdur í símanum þínum"
+        "securedBody": "Prófíllinn þinn er geymdur í símanum þínum",
+        "didYouMean": "Áttirðu við",
+        "keepMine": "Halda mína útgáfu",
+        "useThis": "Nota þetta"
       },
       "sources": {
         "sentence": "Fjölmiðlar sem ég treysti {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Sæki fréttir",
         "watchingStory": "Mera mun fylgjast með þessari frétt fyrir þig.",
         "watchingNews": "Mera mun fylgjast með fréttunum fyrir þig.",
-        "stillLooking": "Leita enn"
+        "stillLooking": "Leita enn",
+        "moreAfter": "Fleiri fréttir fyrir þig koma eftir uppsetninguna."
       },
       "moments": {
         "firstFollow": "Frábært, þú fylgdist með fyrstu frétt þinni!",
@@ -792,6 +796,19 @@
         "noCard": "Þú þarft ekki greiðslukort fyrir prufuna.",
         "published_one": "grein birt um allan heim í dag",
         "published_other": "greinar birtar um allan heim í dag"
+      },
+      "profilePage": {
+        "line": "Prófíllinn þinn er hér"
+      },
+      "ending": {
+        "title": "Allt klárt",
+        "start": "Byrja að lesa",
+        "ask": "Spyrja Mera um hvaða grein sem er",
+        "follow": "Segðu Mera frá frétt til að fylgjast með",
+        "addFacts": "Bættu við meira um þig hvenær sem er",
+        "search": "Leita í fréttum",
+        "save": "Vista greinar til að lesa seinna",
+        "browse": "Lesa fréttir frá hvaða landi eða miðli sem er"
       }
     }
   },

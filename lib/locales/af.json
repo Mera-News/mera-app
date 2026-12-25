@@ -734,7 +734,10 @@
         "saveFailed": "Kon nie hierdie feit stoor nie. Probeer weer.",
         "sentenceMore": "Kom ons voeg nog een by. Oor my: {blank}",
         "secured": "Beveilig met {{protocol}}",
-        "securedBody": "Jou profiel bly op jou foon"
+        "securedBody": "Jou profiel bly op jou foon",
+        "didYouMean": "Het jy bedoel",
+        "keepMine": "Hou my eie",
+        "useThis": "Gebruik hierdie"
       },
       "sources": {
         "sentence": "Publikasies wat ek vertrou {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Nuus word gelaai",
         "watchingStory": "Mera sal hierdie storie vir jou dophou.",
         "watchingNews": "Mera sal die nuus vir jou dophou.",
-        "stillLooking": "Soek nog steeds"
+        "stillLooking": "Soek nog steeds",
+        "moreAfter": "Meer nuus vir jou na die opstelling."
       },
       "moments": {
         "firstFollow": "Wonderlik, jy het jou eerste storie gevolg!",
@@ -792,6 +796,19 @@
         "noCard": "Geen kaart nodig vir die proef nie.",
         "published_one": "artikel wat vandag wêreldwyd gepubliseer is",
         "published_other": "artikels wat vandag wêreldwyd gepubliseer is"
+      },
+      "profilePage": {
+        "line": "Jou profiel is hier"
+      },
+      "ending": {
+        "title": "Alles is gereed",
+        "start": "Begin lees",
+        "ask": "Vra Mera oor enige artikel",
+        "follow": "Vertel Mera van 'n verhaal wat jy wil volg",
+        "addFacts": "Voeg enige tyd meer oor jouself by",
+        "search": "Soek die nuus",
+        "save": "Stoor artikels vir later",
+        "browse": "Volg enige land of publikasie"
       }
     }
   },

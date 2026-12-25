@@ -734,7 +734,10 @@
         "saveFailed": "Nuk mundëm ta ruajmë këtë fakt. Provo përsëri.",
         "sentenceMore": "Le të shtojmë edhe një. Për mua: {blank}",
         "secured": "Të siguruar me {{protocol}}",
-        "securedBody": "Profili yt qëndron në telefonin tënd"
+        "securedBody": "Profili yt qëndron në telefonin tënd",
+        "didYouMean": "Ndoshta do të thoje",
+        "keepMine": "Mbaj versionin tim",
+        "useThis": "Përdor këtë"
       },
       "sources": {
         "sentence": "Publikimet që besoj {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Po marr lajmet",
         "watchingStory": "Mera do ta ndjekë këtë histori për ty.",
         "watchingNews": "Mera do t'i ndjekë lajmet për ty.",
-        "stillLooking": "Ende po kërkoj"
+        "stillLooking": "Ende po kërkoj",
+        "moreAfter": "Më shumë lajme për ty pas konfigurimit."
       },
       "moments": {
         "firstFollow": "Shkëlqyeshëm, ndoqe historinë e parë!",
@@ -792,6 +796,19 @@
         "noCard": "Nuk të duhet kartë pagese për provën.",
         "published_one": "artikull i publikuar në mbarë botën sot",
         "published_other": "artikuj të publikuar në mbarë botën sot"
+      },
+      "profilePage": {
+        "line": "Profili yt është këtu"
+      },
+      "ending": {
+        "title": "Je gati",
+        "start": "Fillo leximin",
+        "ask": "Pyet Mera për çdo artikull",
+        "follow": "Trego Mera një temë për ta ndjekur",
+        "addFacts": "Shto më shumë për veten kurdo",
+        "search": "Kërko lajme",
+        "save": "Ruaj artikujt për më vonë",
+        "browse": "Shfleto lajme nga çdo vend ose botues"
       }
     }
   },

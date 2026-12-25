@@ -734,7 +734,10 @@
         "saveFailed": "Ne eblis konservi ĉi tiun faktron. Provu denove.",
         "sentenceMore": "Ni aldonu ankoraŭ unu. Pri mi: {blank}",
         "secured": "Sekurigita per {{protocol}}",
-        "securedBody": "Via profilo restas en via telefono"
+        "securedBody": "Via profilo restas en via telefono",
+        "didYouMean": "Ĉu vi volis diri",
+        "keepMine": "Konservi mian",
+        "useThis": "Uzi ĉi tion"
       },
       "sources": {
         "sentence": "Gazetoj, kiujn mi fidas {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Alportante novaĵojn",
         "watchingStory": "Mera daŭre observos ĉi tiun rakonton por vi.",
         "watchingNews": "Mera daŭre observos la novaĵojn por vi.",
-        "stillLooking": "Ankoraŭ serĉante"
+        "stillLooking": "Ankoraŭ serĉante",
+        "moreAfter": "Pli da novaĵoj venos al vi post la agordo."
       },
       "moments": {
         "firstFollow": "Mirinde, vi sekvis vian unuan rakonton!",
@@ -792,6 +796,19 @@
         "noCard": "Por la provo ne necesas bankkarto.",
         "published_one": "artikolo publikigita tutmonde hodiaŭ",
         "published_other": "artikoloj publikigitaj tutmonde hodiaŭ"
+      },
+      "profilePage": {
+        "line": "Via profilo troviĝas ĉi tie"
+      },
+      "ending": {
+        "title": "Ĉio pretas",
+        "start": "Komenci legi",
+        "ask": "Demandi Mera pri ajna artikolo",
+        "follow": "Diru al Mera, kion vi volas sekvi",
+        "addFacts": "Aldoni pli pri vi iam ajn",
+        "search": "Serĉi en la novaĵoj",
+        "save": "Konservi artikolojn por poste",
+        "browse": "Legi novaĵojn el ajna lando aŭ gazeto"
       }
     }
   },

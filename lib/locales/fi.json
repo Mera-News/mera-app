@@ -734,7 +734,10 @@
         "saveFailed": "Tätä tietoa ei voitu tallentaa. Yritä uudelleen.",
         "sentenceMore": "Lisätään vielä yksi. Minusta: {blank}",
         "secured": "Suoja: {{protocol}}",
-        "securedBody": "Profiilisi pysyy puhelimellasi"
+        "securedBody": "Profiilisi pysyy puhelimellasi",
+        "didYouMean": "Tarkoitit:",
+        "keepMine": "Pidä omani",
+        "useThis": "Käytä tätä"
       },
       "sources": {
         "sentence": "Julkaisut, joihin luotan: {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Haetaan uutisia",
         "watchingStory": "Mera seuraa tätä juttua puolestasi.",
         "watchingNews": "Mera seuraa uutisia puolestasi.",
-        "stillLooking": "Haetaan yhä"
+        "stillLooking": "Haetaan yhä",
+        "moreAfter": "Näytämme sinulle lisää uutisia, kun asetukset on tehty."
       },
       "moments": {
         "firstFollow": "Hienoa, seuraat ensimmäistä aihettasi!",
@@ -792,6 +796,19 @@
         "noCard": "Kokeiluun ei tarvita korttia.",
         "published_one": "artikkeli julkaistu tänään ympäri maailmaa",
         "published_other": "artikkelia julkaistu tänään ympäri maailmaa"
+      },
+      "profilePage": {
+        "line": "Profiilisi löytyy täältä"
+      },
+      "ending": {
+        "title": "Kaikki on valmista",
+        "start": "Aloita lukeminen",
+        "ask": "Kysy Meralta mistä tahansa jutusta",
+        "follow": "Kerro Meralle, mitä aiheita seuraat",
+        "addFacts": "Lisää tietoja itsestäsi milloin tahansa",
+        "search": "Hae uutisia",
+        "save": "Tallenna juttuja myöhempää lukemista varten",
+        "browse": "Selaa minkä tahansa maan tai julkaisun uutisia"
       }
     }
   },

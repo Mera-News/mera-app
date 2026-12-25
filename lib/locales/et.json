@@ -734,7 +734,10 @@
         "saveFailed": "Seda fakti ei õnnestunud salvestada. Proovi uuesti.",
         "sentenceMore": "Lisame veel ühe. Minust: {blank}",
         "secured": "Kaitse: {{protocol}}",
-        "securedBody": "Sinu profiil jääb telefoni"
+        "securedBody": "Sinu profiil jääb telefoni",
+        "didYouMean": "Kas mõtlesid",
+        "keepMine": "Jäta oma sõna alles",
+        "useThis": "Kasuta seda"
       },
       "sources": {
         "sentence": "Usaldan väljaandeid {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Uudiste laadimine",
         "watchingStory": "Mera jälgib seda lugu sinu eest edasi.",
         "watchingNews": "Mera jälgib sinu eest edasi uudiseid.",
-        "stillLooking": "Otsin veel"
+        "stillLooking": "Otsin veel",
+        "moreAfter": "Rohkem uudiseid sinu jaoks tuleb pärast seadistust."
       },
       "moments": {
         "firstFollow": "Super, jälgisid esimest lugu!",
@@ -792,6 +796,19 @@
         "noCard": "Pangakaarti pole prooviks vaja.",
         "published_one": "artikkel avaldati täna üle maailma",
         "published_other": "artiklit avaldati täna üle maailma"
+      },
+      "profilePage": {
+        "line": "Sinu profiil on siin"
+      },
+      "ending": {
+        "title": "Kõik on valmis",
+        "start": "Alusta lugemist",
+        "ask": "Küsi Mera käest iga artikli kohta",
+        "follow": "Ütle Mera'le lugu, mida jälgida",
+        "addFacts": "Lisa enda kohta rohkem igal ajal",
+        "search": "Otsi uudiseid",
+        "save": "Salvesta artikleid hiljemaks",
+        "browse": "Loe mis tahes riigi või väljaande uudiseid"
       }
     }
   },

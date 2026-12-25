@@ -764,7 +764,10 @@
         "saveFailed": "Non se puido gardar este dato. Tenta de novo.",
         "sentenceMore": "Engadamos un máis. Sobre min: {blank}",
         "secured": "Asegurado con {{protocol}}",
-        "securedBody": "O teu perfil queda no teu teléfono"
+        "securedBody": "O teu perfil queda no teu teléfono",
+        "didYouMean": "Querías dicir",
+        "keepMine": "Manter o meu",
+        "useThis": "Usar este"
       },
       "sources": {
         "sentence": "Publicacións nas que confío {blank}",
@@ -790,7 +793,8 @@
         "fetching": "Buscando noticias",
         "watchingStory": "Mera vai seguir esta historia por ti.",
         "watchingNews": "Mera vai seguir as noticias por ti.",
-        "stillLooking": "Aínda buscando"
+        "stillLooking": "Aínda buscando",
+        "moreAfter": "Máis noticias para ti cando remates a configuración."
       },
       "moments": {
         "firstFollow": "Ben feito, seguiches a túa primeira historia!",
@@ -822,6 +826,19 @@
         "noCard": "Non fai falta tarxeta para a proba.",
         "published_one": "artigo publicado hoxe en todo o mundo",
         "published_other": "artigos publicados hoxe en todo o mundo"
+      },
+      "profilePage": {
+        "line": "O teu perfil está aquí"
+      },
+      "ending": {
+        "title": "Xa está todo listo",
+        "start": "Comezar a ler",
+        "ask": "Pregunta a Mera sobre calquera artigo",
+        "follow": "Cóntalle a Mera unha historia para seguir",
+        "addFacts": "Engade máis sobre ti cando queiras",
+        "search": "Buscar noticias",
+        "save": "Garda artigos para ler máis tarde",
+        "browse": "Le noticias de calquera país ou medio"
       }
     }
   },

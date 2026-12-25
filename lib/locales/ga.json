@@ -833,7 +833,10 @@
         "saveFailed": "Níorbh fhéidir an fhíric seo a shábháil. Bain triail eile as.",
         "sentenceMore": "Cuirimis ceann eile leis. Fúmsa: {blank}",
         "secured": "Daingnithe le {{protocol}}",
-        "securedBody": "Fanann do phróifíl ar do ghuthán"
+        "securedBody": "Fanann do phróifíl ar do ghuthán",
+        "didYouMean": "An é seo atá i gceist agat?",
+        "keepMine": "Coinnigh mo chuid",
+        "useThis": "Úsáid seo"
       },
       "sources": {
         "sentence": "Foilseacháin a bhfuil muinín agam astu {blank}",
@@ -859,7 +862,8 @@
         "fetching": "Nuacht á fáil",
         "watchingStory": "Coinneoidh Mera súil ar an scéal seo duit.",
         "watchingNews": "Coinneoidh Mera súil ar an nuacht duit.",
-        "stillLooking": "Fós ag cuardach"
+        "stillLooking": "Fós ag cuardach",
+        "moreAfter": "Tuilleadh nuachta duit tar éis an tsocraithe."
       },
       "moments": {
         "firstFollow": "Iontach, lean tú do chéad scéal!",
@@ -894,6 +898,19 @@
         "published_few": "alt foilsithe ar fud an domhain inniu",
         "published_many": "alt foilsithe ar fud an domhain inniu",
         "published_other": "alt foilsithe ar fud an domhain inniu"
+      },
+      "profilePage": {
+        "line": "Tá do phróifíl anseo"
+      },
+      "ending": {
+        "title": "Tá tú réidh",
+        "start": "Tosaigh ag léamh",
+        "ask": "Cuir ceist ar Mera faoi aon alt",
+        "follow": "Inis do Mera cad ba mhaith leat a leanúint",
+        "addFacts": "Inis tuilleadh fút féin am ar bith",
+        "search": "Cuardaigh an nuacht",
+        "save": "Sábháil altanna le léamh níos déanaí",
+        "browse": "Léigh foilseacháin ó thíortha ar bith"
       }
     }
   },

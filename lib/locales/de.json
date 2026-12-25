@@ -367,7 +367,10 @@
         "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal.",
         "sentenceMore": "Lass uns noch einen hinzufügen. Über mich: {blank}",
         "secured": "Gesichert mit {{protocol}}",
-        "securedBody": "Dein Profil bleibt auf deinem Handy"
+        "securedBody": "Dein Profil bleibt auf deinem Handy",
+        "didYouMean": "Meintest du",
+        "keepMine": "Meinen behalten",
+        "useThis": "Übernehmen"
       },
       "sources": {
         "sentence": "Publikationen, denen ich vertraue {blank}",
@@ -393,7 +396,8 @@
         "moreInFeed": "Weitere Neuigkeiten für dich findest du in deinen Nachrichten.",
         "heading": "Ein paar Schlagzeilen",
         "fetching": "Ich hole die Neuigkeiten",
-        "stillLooking": "Ich suche noch"
+        "stillLooking": "Ich suche noch",
+        "moreAfter": "Mehr News für dich kommen nach der Einrichtung."
       },
       "moments": {
         "firstFollow": "Toll, du hast deiner ersten Geschichte gefolgt!",
@@ -425,6 +429,19 @@
         "noCard": "Für den Test brauchst du keine Zahlungskarte.",
         "published_one": "Artikel heute weltweit veröffentlicht",
         "published_other": "Artikel heute weltweit veröffentlicht"
+      },
+      "profilePage": {
+        "line": "Dein Profil findest du hier"
+      },
+      "ending": {
+        "title": "Du bist startklar",
+        "start": "Los geht's",
+        "ask": "Frag Mera nach jedem Artikel",
+        "follow": "Sag Mera, welcher Geschichte du folgen willst",
+        "addFacts": "Füge jederzeit mehr über dich hinzu",
+        "search": "News durchsuchen",
+        "save": "Artikel für später speichern",
+        "browse": "Lies Nachrichten aus jedem Land oder Medium"
       }
     }
   },

@@ -1,0 +1,1622 @@
+{
+  "en": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Did you mean",
+          "keepMine": "Keep mine",
+          "useThis": "Use this"
+        },
+        "news": {
+          "moreAfter": "More news for you after onboarding."
+        },
+        "profilePage": {
+          "line": "Your profile lives here"
+        },
+        "ending": {
+          "title": "You're all set",
+          "start": "Start reading",
+          "ask": "Ask Mera about any article",
+          "follow": "Tell Mera a story to follow",
+          "addFacts": "Add more about yourself anytime",
+          "search": "Search the news",
+          "save": "Save articles for later",
+          "browse": "Read any country or publication"
+        }
+      }
+    }
+  },
+  "af": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Het jy bedoel",
+          "keepMine": "Hou my eie",
+          "useThis": "Gebruik hierdie"
+        },
+        "news": {
+          "moreAfter": "Meer nuus vir jou na die opstelling."
+        },
+        "profilePage": {
+          "line": "Jou profiel is hier"
+        },
+        "ending": {
+          "title": "Alles is gereed",
+          "start": "Begin lees",
+          "ask": "Vra Mera oor enige artikel",
+          "follow": "Vertel Mera van 'n verhaal wat jy wil volg",
+          "addFacts": "Voeg enige tyd meer oor jouself by",
+          "search": "Soek die nuus",
+          "save": "Stoor artikels vir later",
+          "browse": "Volg enige land of publikasie"
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "هل تقصد",
+          "keepMine": "احتفظ بكلامي",
+          "useThis": "استخدم هذا"
+        },
+        "news": {
+          "moreAfter": "المزيد من الأخبار لك بعد الإعداد."
+        },
+        "profilePage": {
+          "line": "ملفك الشخصي يظهر هنا"
+        },
+        "ending": {
+          "title": "كل شيء جاهز",
+          "start": "ابدأ القراءة",
+          "ask": "اسأل ميرا عن أي مقال",
+          "follow": "أخبر ميرا عن قصة تود متابعتها",
+          "addFacts": "أضف المزيد عن نفسك في أي وقت",
+          "search": "ابحث في الأخبار",
+          "save": "احفظ المقالات لتقرأها لاحقاً",
+          "browse": "اقرأ أخبار أي دولة أو صحيفة"
+        }
+      }
+    }
+  },
+  "be": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Вы мелі на ўвазе",
+          "keepMine": "Мой варыянт",
+          "useThis": "Выкарыстаць"
+        },
+        "news": {
+          "moreAfter": "Больш навін для вас з'явіцца пасля налады."
+        },
+        "profilePage": {
+          "line": "Ваш профіль захоўваецца тут"
+        },
+        "ending": {
+          "title": "Усё гатова",
+          "start": "Пачаць чытаць",
+          "ask": "Спытайце Мера пра любы артыкул",
+          "follow": "Раскажыце Мера пра гісторыю, за якой хочаце сачыць",
+          "addFacts": "Дадавайце больш пра сябе ў любы час",
+          "search": "Шукаць навіны",
+          "save": "Захоўвайце артыкулы на потым",
+          "browse": "Чытайце навіны любой краіны або выдання"
+        }
+      }
+    }
+  },
+  "bg": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Искаше да кажеш",
+          "keepMine": "Запази моя текст",
+          "useThis": "Използвай това"
+        },
+        "news": {
+          "moreAfter": "Още новини за теб ще има след настройката."
+        },
+        "profilePage": {
+          "line": "Профилът ти е тук"
+        },
+        "ending": {
+          "title": "Всичко е готово",
+          "start": "Започни да четеш",
+          "ask": "Питай Мера за всяка статия",
+          "follow": "Кажи на Мера коя история да следиш",
+          "addFacts": "Добави още за себе си по всяко време",
+          "search": "Търси в новините",
+          "save": "Запазвай статии за по-късно",
+          "browse": "Чети новини от всяка държава или издание"
+        }
+      }
+    }
+  },
+  "bn": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "আপনি কি বোঝাতে চেয়েছেন",
+          "keepMine": "আমারটা রাখুন",
+          "useThis": "এটা ব্যবহার করুন"
+        },
+        "news": {
+          "moreAfter": "প্রাথমিক সেটআপ শেষ হলে আপনার জন্য আরও খবর আসবে।"
+        },
+        "profilePage": {
+          "line": "আপনার প্রোফাইল এখানে পাবেন"
+        },
+        "ending": {
+          "title": "সব প্রস্তুত",
+          "start": "পড়া শুরু করুন",
+          "ask": "যেকোনো লেখা নিয়ে মেরাকে জিজ্ঞাসা করুন",
+          "follow": "অনুসরণ করার জন্য মেরাকে একটা বিষয় বলুন",
+          "addFacts": "যেকোনো সময় নিজের সম্পর্কে আরও তথ্য যোগ করুন",
+          "search": "খবর খুঁজুন",
+          "save": "পরে পড়ার জন্য লেখা সংরক্ষণ করুন",
+          "browse": "যেকোনো দেশ বা প্রকাশনার খবর পড়ুন"
+        }
+      }
+    }
+  },
+  "ca": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Vols dir",
+          "keepMine": "Mantén les meves",
+          "useThis": "Usa-ho"
+        },
+        "news": {
+          "moreAfter": "Més notícies per a tu quan acabis la configuració."
+        },
+        "profilePage": {
+          "line": "Aquí hi ha el teu perfil"
+        },
+        "ending": {
+          "title": "Ja ho tens tot a punt",
+          "start": "Comença a llegir",
+          "ask": "Pregunta a Mera sobre qualsevol article",
+          "follow": "Digues a Mera quina història vols seguir",
+          "addFacts": "Afegeix més coses sobre tu quan vulguis",
+          "search": "Cerca notícies",
+          "save": "Guarda articles per llegir més tard",
+          "browse": "Llegeix de qualsevol país o publicació"
+        }
+      }
+    }
+  },
+  "cs": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Myslel jsi",
+          "keepMine": "Ponechat svoje",
+          "useThis": "Použít tohle"
+        },
+        "news": {
+          "moreAfter": "Další zprávy pro tebe přijdou až po nastavení."
+        },
+        "profilePage": {
+          "line": "Tvůj profil najdeš tady"
+        },
+        "ending": {
+          "title": "Vše je nastaveno",
+          "start": "Začít číst",
+          "ask": "Zeptej se Mery na libovolný článek",
+          "follow": "Řekni Mera, co sledovat",
+          "addFacts": "O sobě můžeš kdykoli přidat víc",
+          "search": "Hledat ve zprávách",
+          "save": "Ulož si články na později",
+          "browse": "Čti zprávy z libovolné země nebo od libovolného zdroje"
+        }
+      }
+    }
+  },
+  "cy": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ydych chi'n golygu",
+          "keepMine": "Cadw fy un i",
+          "useThis": "Defnyddio hwn"
+        },
+        "news": {
+          "moreAfter": "Mwy o newyddion i chi ar ôl y gosodiad."
+        },
+        "profilePage": {
+          "line": "Mae eich proffil yma"
+        },
+        "ending": {
+          "title": "Rydych chi'n barod",
+          "start": "Dechrau darllen",
+          "ask": "Gofynnwch i Mera am unrhyw erthygl",
+          "follow": "Dywedwch wrth Mera am stori i'w dilyn",
+          "addFacts": "Ychwanegwch fwy amdanoch chi unrhyw bryd",
+          "search": "Chwilio'r newyddion",
+          "save": "Cadw erthyglau i'w darllen nes ymlaen",
+          "browse": "Darllen newyddion o unrhyw wlad neu gyhoeddiad"
+        }
+      }
+    }
+  },
+  "da": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Mente du",
+          "keepMine": "Behold min",
+          "useThis": "Brug denne"
+        },
+        "news": {
+          "moreAfter": "Mere nyt til dig, når opsætningen er færdig."
+        },
+        "profilePage": {
+          "line": "Din profil finder du her"
+        },
+        "ending": {
+          "title": "Alt er klar",
+          "start": "Begynd at læse",
+          "ask": "Spørg Mera om en artikel",
+          "follow": "Fortæl Mera om en historie at følge",
+          "addFacts": "Tilføj mere om dig selv når som helst",
+          "search": "Søg i nyhederne",
+          "save": "Gem artikler til senere",
+          "browse": "Læs fra ethvert land eller medie"
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Meintest du",
+          "keepMine": "Meinen behalten",
+          "useThis": "Übernehmen"
+        },
+        "news": {
+          "moreAfter": "Mehr News für dich kommen nach der Einrichtung."
+        },
+        "profilePage": {
+          "line": "Dein Profil findest du hier"
+        },
+        "ending": {
+          "title": "Du bist startklar",
+          "start": "Los geht's",
+          "ask": "Frag Mera nach jedem Artikel",
+          "follow": "Sag Mera, welcher Geschichte du folgen willst",
+          "addFacts": "Füge jederzeit mehr über dich hinzu",
+          "search": "News durchsuchen",
+          "save": "Artikel für später speichern",
+          "browse": "Lies Nachrichten aus jedem Land oder Medium"
+        }
+      }
+    }
+  },
+  "el": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Εννοούσες",
+          "keepMine": "Κράτα το δικό μου",
+          "useThis": "Χρησιμοποίησε το"
+        },
+        "news": {
+          "moreAfter": "Περισσότερα νέα για σένα μετά τη ρύθμιση."
+        },
+        "profilePage": {
+          "line": "Το προφίλ σου βρίσκεται εδώ"
+        },
+        "ending": {
+          "title": "Όλα έτοιμα",
+          "start": "Ξεκίνα να διαβάζεις",
+          "ask": "Ρώτα τη Μέρα για κάθε άρθρο",
+          "follow": "Πες στη Μέρα μια ιστορία που θέλεις να παρακολουθείς",
+          "addFacts": "Πρόσθεσε κι άλλα για σένα όποτε θέλεις",
+          "search": "Αναζήτησε ειδήσεις",
+          "save": "Αποθήκευσε άρθρα για αργότερα",
+          "browse": "Διάβασε ειδήσεις από κάθε χώρα ή πηγή"
+        }
+      }
+    }
+  },
+  "eo": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ĉu vi volis diri",
+          "keepMine": "Konservi mian",
+          "useThis": "Uzi ĉi tion"
+        },
+        "news": {
+          "moreAfter": "Pli da novaĵoj venos al vi post la agordo."
+        },
+        "profilePage": {
+          "line": "Via profilo troviĝas ĉi tie"
+        },
+        "ending": {
+          "title": "Ĉio pretas",
+          "start": "Komenci legi",
+          "ask": "Demandi Mera pri ajna artikolo",
+          "follow": "Diru al Mera, kion vi volas sekvi",
+          "addFacts": "Aldoni pli pri vi iam ajn",
+          "search": "Serĉi en la novaĵoj",
+          "save": "Konservi artikolojn por poste",
+          "browse": "Legi novaĵojn el ajna lando aŭ gazeto"
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Quisiste decir:",
+          "keepMine": "Mantener la mía",
+          "useThis": "Usar esta"
+        },
+        "news": {
+          "moreAfter": "Más noticias para ti cuando termines la configuración."
+        },
+        "profilePage": {
+          "line": "Tu perfil está aquí"
+        },
+        "ending": {
+          "title": "Todo listo",
+          "start": "Empezar a leer",
+          "ask": "Pregunta a Mera sobre cualquier artículo",
+          "follow": "Cuéntale a Mera qué noticias quieres seguir",
+          "addFacts": "Añade más sobre ti cuando quieras",
+          "search": "Busca en las noticias",
+          "save": "Guarda artículos para leerlos luego",
+          "browse": "Lee noticias de cualquier país o medio"
+        }
+      }
+    }
+  },
+  "et": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Kas mõtlesid",
+          "keepMine": "Jäta oma sõna alles",
+          "useThis": "Kasuta seda"
+        },
+        "news": {
+          "moreAfter": "Rohkem uudiseid sinu jaoks tuleb pärast seadistust."
+        },
+        "profilePage": {
+          "line": "Sinu profiil on siin"
+        },
+        "ending": {
+          "title": "Kõik on valmis",
+          "start": "Alusta lugemist",
+          "ask": "Küsi Mera käest iga artikli kohta",
+          "follow": "Ütle Mera'le lugu, mida jälgida",
+          "addFacts": "Lisa enda kohta rohkem igal ajal",
+          "search": "Otsi uudiseid",
+          "save": "Salvesta artikleid hiljemaks",
+          "browse": "Loe mis tahes riigi või väljaande uudiseid"
+        }
+      }
+    }
+  },
+  "fa": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "منظورت این بود",
+          "keepMine": "متن خودم",
+          "useThis": "از همین استفاده کن"
+        },
+        "news": {
+          "moreAfter": "خبرهای بیشتری بعد از راه‌اندازی برایت می‌آید."
+        },
+        "profilePage": {
+          "line": "پروفایلت اینجاست"
+        },
+        "ending": {
+          "title": "همه‌چیز آماده است",
+          "start": "شروع به خواندن",
+          "ask": "از میرا درباره هر مقاله بپرس",
+          "follow": "یک داستان برای میرا تعریف کن تا او پیگیرش شود",
+          "addFacts": "هر وقت خواستی، درباره خودت بیشتر بگو",
+          "search": "خبرها را جستجو کن",
+          "save": "مقاله‌ها را برای بعد ذخیره کن",
+          "browse": "خبرهای هر کشور یا رسانه‌ای را بخوان"
+        }
+      }
+    }
+  },
+  "fi": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Tarkoitit:",
+          "keepMine": "Pidä omani",
+          "useThis": "Käytä tätä"
+        },
+        "news": {
+          "moreAfter": "Näytämme sinulle lisää uutisia, kun asetukset on tehty."
+        },
+        "profilePage": {
+          "line": "Profiilisi löytyy täältä"
+        },
+        "ending": {
+          "title": "Kaikki on valmista",
+          "start": "Aloita lukeminen",
+          "ask": "Kysy Meralta mistä tahansa jutusta",
+          "follow": "Kerro Meralle, mitä aiheita seuraat",
+          "addFacts": "Lisää tietoja itsestäsi milloin tahansa",
+          "search": "Hae uutisia",
+          "save": "Tallenna juttuja myöhempää lukemista varten",
+          "browse": "Selaa minkä tahansa maan tai julkaisun uutisia"
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Vouliez-vous dire",
+          "keepMine": "Garder le mien",
+          "useThis": "Utiliser ceci"
+        },
+        "news": {
+          "moreAfter": "D'autres actualités pour vous après la configuration."
+        },
+        "profilePage": {
+          "line": "Vous trouverez votre profil ici"
+        },
+        "ending": {
+          "title": "Tout est prêt",
+          "start": "Commencer la lecture",
+          "ask": "Demandez à Mera sur n'importe quel article",
+          "follow": "Dites à Mera quelle histoire suivre",
+          "addFacts": "Ajoutez d'autres infos sur vous à tout moment",
+          "search": "Rechercher dans l'actualité",
+          "save": "Enregistrez des articles pour plus tard",
+          "browse": "Lisez l'actualité de n'importe quel pays ou média"
+        }
+      }
+    }
+  },
+  "ga": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "An é seo atá i gceist agat?",
+          "keepMine": "Coinnigh mo chuid",
+          "useThis": "Úsáid seo"
+        },
+        "news": {
+          "moreAfter": "Tuilleadh nuachta duit tar éis an tsocraithe."
+        },
+        "profilePage": {
+          "line": "Tá do phróifíl anseo"
+        },
+        "ending": {
+          "title": "Tá tú réidh",
+          "start": "Tosaigh ag léamh",
+          "ask": "Cuir ceist ar Mera faoi aon alt",
+          "follow": "Inis do Mera cad ba mhaith leat a leanúint",
+          "addFacts": "Inis tuilleadh fút féin am ar bith",
+          "search": "Cuardaigh an nuacht",
+          "save": "Sábháil altanna le léamh níos déanaí",
+          "browse": "Léigh foilseacháin ó thíortha ar bith"
+        }
+      }
+    }
+  },
+  "gl": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Querías dicir",
+          "keepMine": "Manter o meu",
+          "useThis": "Usar este"
+        },
+        "news": {
+          "moreAfter": "Máis noticias para ti cando remates a configuración."
+        },
+        "profilePage": {
+          "line": "O teu perfil está aquí"
+        },
+        "ending": {
+          "title": "Xa está todo listo",
+          "start": "Comezar a ler",
+          "ask": "Pregunta a Mera sobre calquera artigo",
+          "follow": "Cóntalle a Mera unha historia para seguir",
+          "addFacts": "Engade máis sobre ti cando queiras",
+          "search": "Buscar noticias",
+          "save": "Garda artigos para ler máis tarde",
+          "browse": "Le noticias de calquera país ou medio"
+        }
+      }
+    }
+  },
+  "gu": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "શું તમારો મતલબ હતો",
+          "keepMine": "મારું જ રાખો",
+          "useThis": "આ વાપરો"
+        },
+        "news": {
+          "moreAfter": "સેટઅપ પછી તમને વધુ સમાચાર મળશે."
+        },
+        "profilePage": {
+          "line": "તમારી પ્રોફાઇલ અહીં છે"
+        },
+        "ending": {
+          "title": "બધું તૈયાર છે",
+          "start": "વાંચવા શરૂ કરો",
+          "ask": "કોઈ પણ લેખ વિશે મેરાને પૂછો",
+          "follow": "મેરાને કોઈ સ્ટોરી ફોલો કરવા કહો",
+          "addFacts": "તમારા વિશે વધુ ગમે ત્યારે ઉમેરો",
+          "search": "સમાચાર શોધો",
+          "save": "લેખ પછીથી વાંચવા માટે સાચવો",
+          "browse": "કોઈ પણ દેશ કે પ્રકાશનના સમાચાર વાંચો"
+        }
+      }
+    }
+  },
+  "he": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "אולי התכוונת:",
+          "keepMine": "השאר שלי",
+          "useThis": "השתמש בזה"
+        },
+        "news": {
+          "moreAfter": "עוד חדשות בשבילך יגיעו אחרי ההגדרה הראשונית."
+        },
+        "profilePage": {
+          "line": "הפרופיל שלך נמצא כאן"
+        },
+        "ending": {
+          "title": "הכול מוכן",
+          "start": "התחל לקרוא",
+          "ask": "שאל את מירה על כל כתבה",
+          "follow": "ספר למירה על סיפור שתרצה לעקוב אחריו",
+          "addFacts": "הוסף פרטים נוספים על עצמך בכל עת",
+          "search": "חפש חדשות",
+          "save": "שמור כתבות לקריאה בהמשך",
+          "browse": "קרא חדשות מכל מדינה או אתר"
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "क्या आपका मतलब था",
+          "keepMine": "अपने मूल शब्द रखें",
+          "useThis": "इसे रखें"
+        },
+        "news": {
+          "moreAfter": "सेटअप पूरा होने के बाद आपके लिए और खबरें आएँगी।"
+        },
+        "profilePage": {
+          "line": "आपकी प्रोफ़ाइल यहाँ मिलेगी"
+        },
+        "ending": {
+          "title": "सब तैयार है",
+          "start": "पढ़ना शुरू करें",
+          "ask": "मेरा से किसी भी लेख के बारे में पूछें",
+          "follow": "मेरा से कोई कहानी बताएँ जिसे आप फ़ॉलो करना चाहते हैं",
+          "addFacts": "कभी भी अपने बारे में और जोड़ें",
+          "search": "खबरें खोजें",
+          "save": "लेख बाद के लिए सहेजें",
+          "browse": "किसी भी देश या प्रकाशन की खबरें पढ़ें"
+        }
+      }
+    }
+  },
+  "hr": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Jesi li mislio:",
+          "keepMine": "Zadrži moje",
+          "useThis": "Koristi ovo"
+        },
+        "news": {
+          "moreAfter": "Više vijesti za tebe nakon postavljanja."
+        },
+        "profilePage": {
+          "line": "Svoj profil možeš pronaći ovdje"
+        },
+        "ending": {
+          "title": "Sve je spremno",
+          "start": "Počni čitati",
+          "ask": "Pitaj Mera o bilo kojem članku",
+          "follow": "Reci asistentu Mera koju priču želiš pratiti",
+          "addFacts": "Dodaj više o sebi kad god želiš",
+          "search": "Pretraži vijesti",
+          "save": "Spremi članke za kasnije",
+          "browse": "Čitaj vijesti iz bilo koje zemlje ili medija"
+        }
+      }
+    }
+  },
+  "ht": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Eske ou te vle di",
+          "keepMine": "Kenbe pa m",
+          "useThis": "Itilize sa a"
+        },
+        "news": {
+          "moreAfter": "Gen plis nouvèl pou ou apre konfigirasyon an."
+        },
+        "profilePage": {
+          "line": "Ou jwenn pwofil ou isit la"
+        },
+        "ending": {
+          "title": "Ou fin pare!",
+          "start": "Kòmanse",
+          "ask": "Mande Mera sou nenpòt atik",
+          "follow": "Di Mera yon istwa pou swiv",
+          "addFacts": "Ajoute plis sou tèt ou nenpòt lè",
+          "search": "Chache nouvèl",
+          "save": "Sove atik pou pita",
+          "browse": "Li nouvèl nenpòt peyi oswa jounal"
+        }
+      }
+    }
+  },
+  "hu": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Erre gondoltál",
+          "keepMine": "Az enyém marad",
+          "useThis": "Ezt használom"
+        },
+        "news": {
+          "moreAfter": "A beállítás után több hírt is kapsz."
+        },
+        "profilePage": {
+          "line": "A profilod itt található"
+        },
+        "ending": {
+          "title": "Minden kész",
+          "start": "Olvasás indítása",
+          "ask": "Kérdezz Merától bármelyik cikkről",
+          "follow": "Mondd el Mera asszisztensnek, mit kövessen",
+          "addFacts": "Bármikor többet is megadhatsz magadról",
+          "search": "Hírek keresése",
+          "save": "Cikkek mentése későbbre",
+          "browse": "Böngéssz bármely ország vagy kiadó hírei között"
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Maksud Anda",
+          "keepMine": "Simpan milik saya",
+          "useThis": "Pakai ini"
+        },
+        "news": {
+          "moreAfter": "Berita lainnya untuk Anda muncul setelah pengaturan selesai."
+        },
+        "profilePage": {
+          "line": "Profil Anda ada di sini"
+        },
+        "ending": {
+          "title": "Semua sudah siap",
+          "start": "Mulai membaca",
+          "ask": "Tanyakan apa saja tentang artikel ke Mera",
+          "follow": "Beri tahu Mera cerita yang ingin Anda ikuti",
+          "addFacts": "Tambah info tentang diri Anda kapan saja",
+          "search": "Cari berita",
+          "save": "Simpan artikel untuk nanti",
+          "browse": "Baca berita dari negara atau media mana pun"
+        }
+      }
+    }
+  },
+  "is": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Áttirðu við",
+          "keepMine": "Halda mína útgáfu",
+          "useThis": "Nota þetta"
+        },
+        "news": {
+          "moreAfter": "Fleiri fréttir fyrir þig koma eftir uppsetninguna."
+        },
+        "profilePage": {
+          "line": "Prófíllinn þinn er hér"
+        },
+        "ending": {
+          "title": "Allt klárt",
+          "start": "Byrja að lesa",
+          "ask": "Spyrja Mera um hvaða grein sem er",
+          "follow": "Segðu Mera frá frétt til að fylgjast með",
+          "addFacts": "Bættu við meira um þig hvenær sem er",
+          "search": "Leita í fréttum",
+          "save": "Vista greinar til að lesa seinna",
+          "browse": "Lesa fréttir frá hvaða landi eða miðli sem er"
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Forse intendevi",
+          "keepMine": "Tieni la mia",
+          "useThis": "Usa questa"
+        },
+        "news": {
+          "moreAfter": "Altre notizie per te dopo la configurazione."
+        },
+        "profilePage": {
+          "line": "Qui trovi il tuo profilo"
+        },
+        "ending": {
+          "title": "Tutto pronto",
+          "start": "Inizia a leggere",
+          "ask": "Chiedi a Mera qualsiasi cosa su un articolo",
+          "follow": "Dì a Mera quale storia vuoi seguire",
+          "addFacts": "Aggiungi altro su di te quando vuoi",
+          "search": "Cerca nelle notizie",
+          "save": "Salva gli articoli per dopo",
+          "browse": "Leggi notizie di ogni paese o testata"
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "こういう意味ですか",
+          "keepMine": "自分の言葉",
+          "useThis": "これを使う"
+        },
+        "news": {
+          "moreAfter": "設定が終わると、興味に合ったニュースがもっと届きます。"
+        },
+        "profilePage": {
+          "line": "プロフィールはここにあります"
+        },
+        "ending": {
+          "title": "準備ができました",
+          "start": "読みはじめる",
+          "ask": "記事のことをメラに聞く",
+          "follow": "追いかけたいニュースをメラに伝える",
+          "addFacts": "自分の情報は、いつでも追加できます",
+          "search": "ニュースを検索する",
+          "save": "記事を後で読むために保存する",
+          "browse": "好きな国やニュースサイトの記事を読めます"
+        }
+      }
+    }
+  },
+  "ka": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "იქნებ გულისხმობდით",
+          "keepMine": "ჩემი დარჩეს",
+          "useThis": "ეს გამოიყენეთ"
+        },
+        "news": {
+          "moreAfter": "მეტი სიახლე თქვენთვის დაყენების შემდეგ გამოჩნდება."
+        },
+        "profilePage": {
+          "line": "თქვენი პროფილი აქ არის"
+        },
+        "ending": {
+          "title": "ყველაფერი მზადაა",
+          "start": "წაკითხვის დაწყება",
+          "ask": "ჰკითხეთ მერას ნებისმიერ სტატიაზე",
+          "follow": "უთხარით მერას სიუჟეტი თვალყურის სადევნებლად",
+          "addFacts": "დაამატეთ მეტი თქვენს შესახებ ნებისმიერ დროს",
+          "search": "სიახლეების ძიება",
+          "save": "შეინახეთ სტატიები მოგვიანებით წასაკითხად",
+          "browse": "ნებისმიერი ქვეყნის ან გამოცემის სიახლეების ნახვა"
+        }
+      }
+    }
+  },
+  "kn": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "ನೀವು ಹೇಳಲು ಬಯಸಿದ್ದು",
+          "keepMine": "ನನ್ನದೇ ಇರಲಿ",
+          "useThis": "ಇದನ್ನು ಬಳಸಿ"
+        },
+        "news": {
+          "moreAfter": "ಸೆಟಪ್ ಮುಗಿದ ನಂತರ ನಿಮಗಾಗಿ ಇನ್ನಷ್ಟು ಸುದ್ದಿಗಳು ಇಲ್ಲಿ ಬರುತ್ತವೆ"
+        },
+        "profilePage": {
+          "line": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಇಲ್ಲಿ ಕಾಣಬಹುದು"
+        },
+        "ending": {
+          "title": "ನೀವು ಸಿದ್ಧರಾಗಿದ್ದೀರಿ",
+          "start": "ಓದಲು ಶುರು ಮಾಡಿ",
+          "ask": "ಯಾವುದೇ ಲೇಖನದ ಬಗ್ಗೆ ಮೇರಾ ಅವರನ್ನು ಕೇಳಿ",
+          "follow": "ಅನುಸರಿಸಲು ಒಂದು ಸುದ್ದಿ ವಿಷಯವನ್ನು ಮೇರಾ ಜೊತೆ ಹಂಚಿಕೊಳ್ಳಿ",
+          "addFacts": "ನಿಮ್ಮ ಬಗ್ಗೆ ಯಾವಾಗ ಬೇಕಾದರೂ ಮಾಹಿತಿ ಸೇರಿಸಿ",
+          "search": "ಸುದ್ದಿಯನ್ನು ಹುಡುಕಿ",
+          "save": "ಲೇಖನಗಳನ್ನು ನಂತರ ಓದಲು ಉಳಿಸಿ",
+          "browse": "ಯಾವುದೇ ದೇಶ ಅಥವಾ ಪ್ರಕಟಣೆಯ ಸುದ್ದಿ ಓದಿ"
+        }
+      }
+    }
+  },
+  "lt": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Turbūt turėjote omenyje",
+          "keepMine": "Palikti savo",
+          "useThis": "Naudoti šį"
+        },
+        "news": {
+          "moreAfter": "Daugiau naujienų pamatysite, kai baigsite nustatymą."
+        },
+        "profilePage": {
+          "line": "Jūsų profilis yra čia"
+        },
+        "ending": {
+          "title": "Viskas paruošta",
+          "start": "Pradėti skaityti",
+          "ask": "Klauskite Mera apie bet kurį straipsnį",
+          "follow": "Pasakykite Mera, kurias temas sekti",
+          "addFacts": "Daugiau apie save galite pridėti bet kada",
+          "search": "Ieškoti naujienų",
+          "save": "Išsaugoti straipsnius vėliau skaityti",
+          "browse": "Skaityti bet kurios šalies ar leidinio naujienas"
+        }
+      }
+    }
+  },
+  "lv": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Vai tu domāji par to?",
+          "keepMine": "Paturēt manu",
+          "useThis": "Izmantot šo"
+        },
+        "news": {
+          "moreAfter": "Pēc iestatīšanas tev parādīsies vairāk ziņu."
+        },
+        "profilePage": {
+          "line": "Tavs profils atrodas šeit"
+        },
+        "ending": {
+          "title": "Viss gatavs",
+          "start": "Sākt lasīt",
+          "ask": "Jautāt Mera par jebkuru rakstu",
+          "follow": "Pastāsti Mera, kuram stāstam sekot",
+          "addFacts": "Pievienot vairāk par sevi jebkurā laikā",
+          "search": "Meklēt ziņas",
+          "save": "Saglabāt rakstus vēlākai lasīšanai",
+          "browse": "Lasīt ziņas no jebkuras valsts vai izdevuma"
+        }
+      }
+    }
+  },
+  "mk": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Можеби мислеше:",
+          "keepMine": "Задржи го моето",
+          "useThis": "Користи го"
+        },
+        "news": {
+          "moreAfter": "Повеќе вести за тебе по поставувањето."
+        },
+        "profilePage": {
+          "line": "Твојот профил е тука"
+        },
+        "ending": {
+          "title": "Сè е спремно",
+          "start": "Почни да читаш",
+          "ask": "Прашај Мера за која било статија",
+          "follow": "Кажи на Мера која приказна да ја следи",
+          "addFacts": "Додај повеќе за себе кога сакаш",
+          "search": "Пребарај вести",
+          "save": "Зачувај статии за подоцна",
+          "browse": "Читај вести од која било земја или портал"
+        }
+      }
+    }
+  },
+  "mr": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "तुम्हाला असे म्हणायचे होते का",
+          "keepMine": "माझेच ठेवा",
+          "useThis": "हे वापरा"
+        },
+        "news": {
+          "moreAfter": "सेटअप पूर्ण झाल्यावर तुमच्यासाठी आणखी बातम्या येतील."
+        },
+        "profilePage": {
+          "line": "तुमची प्रोफाइल इथे आहे"
+        },
+        "ending": {
+          "title": "तुम्ही तयार आहात",
+          "start": "सुरू करा",
+          "ask": "कोणत्याही लेखाबद्दल मेराला विचारा",
+          "follow": "मेराला कोणत्या बातम्या फॉलो करायच्या ते सांगा",
+          "addFacts": "कधीही स्वतःबद्दल अधिक माहिती जोडा",
+          "search": "बातम्या शोधा",
+          "save": "लेख नंतर वाचण्यासाठी जतन करा",
+          "browse": "कोणत्याही देशाच्या किंवा वेबसाइटच्या बातम्या वाचा"
+        }
+      }
+    }
+  },
+  "ms": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Maksud anda",
+          "keepMine": "Simpan milik saya",
+          "useThis": "Guna ini"
+        },
+        "news": {
+          "moreAfter": "Lebih banyak berita untuk anda selepas persediaan."
+        },
+        "profilePage": {
+          "line": "Profil anda ada di sini"
+        },
+        "ending": {
+          "title": "Anda sudah sedia",
+          "start": "Mula membaca",
+          "ask": "Tanya Mera tentang mana-mana artikel",
+          "follow": "Beritahu Mera cerita yang anda mahu ikuti",
+          "addFacts": "Tambah lagi tentang diri anda bila-bila masa",
+          "search": "Cari berita",
+          "save": "Simpan artikel untuk dibaca kemudian",
+          "browse": "Baca berita mana-mana negara atau penerbitan"
+        }
+      }
+    }
+  },
+  "mt": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ridt tgħid",
+          "keepMine": "Żomm tiegħi",
+          "useThis": "Uża dan"
+        },
+        "news": {
+          "moreAfter": "Aktar aħbarijiet għalik wara li tlesti l-ewwel issetjar."
+        },
+        "profilePage": {
+          "line": "Il-profil tiegħek jinsab hawn"
+        },
+        "ending": {
+          "title": "Kollox lest",
+          "start": "Ibda taqra",
+          "ask": "Staqsi lil Mera dwar kull artikolu",
+          "follow": "Għid lil Mera storja li trid tsegwi",
+          "addFacts": "Żid aktar dwarek meta trid",
+          "search": "Fittex fl-aħbarijiet",
+          "save": "Salva artikoli biex taqrahom aktar tard",
+          "browse": "Aqra minn kull pajjiż jew pubblikazzjoni"
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Bedoel je",
+          "keepMine": "Behoud mijn tekst",
+          "useThis": "Gebruik dit"
+        },
+        "news": {
+          "moreAfter": "Je krijgt meer nieuws op maat zodra je alles hebt ingesteld."
+        },
+        "profilePage": {
+          "line": "Je profiel vind je hier"
+        },
+        "ending": {
+          "title": "Je bent helemaal klaar",
+          "start": "Begin met lezen",
+          "ask": "Vraag Mera iets over elk artikel",
+          "follow": "Vertel Mera over een verhaal dat je wilt volgen",
+          "addFacts": "Voeg op elk moment meer over jezelf toe",
+          "search": "Zoek in het nieuws",
+          "save": "Bewaar artikelen om later te lezen",
+          "browse": "Lees nieuws uit elk land of van elke site"
+        }
+      }
+    }
+  },
+  "no": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Mente du",
+          "keepMine": "Behold min versjon",
+          "useThis": "Bruk denne"
+        },
+        "news": {
+          "moreAfter": "Mer nyheter til deg når oppsettet er ferdig."
+        },
+        "profilePage": {
+          "line": "Profilen din ligger her"
+        },
+        "ending": {
+          "title": "Du er klar",
+          "start": "Begynn å lese",
+          "ask": "Spør Mera om en artikkel",
+          "follow": "Fortell Mera om en sak du vil følge",
+          "addFacts": "Legg til mer om deg når som helst",
+          "search": "Søk i nyhetene",
+          "save": "Lagre artikler til senere",
+          "browse": "Les fra alle land og medier"
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Czy chodziło o",
+          "keepMine": "Zostaw oryginał",
+          "useThis": "Użyj tego"
+        },
+        "news": {
+          "moreAfter": "Więcej wiadomości dla Ciebie po zakończeniu konfiguracji."
+        },
+        "profilePage": {
+          "line": "Twój profil znajdziesz tutaj"
+        },
+        "ending": {
+          "title": "Wszystko gotowe",
+          "start": "Zacznij czytać",
+          "ask": "Zapytaj Mera o dowolny artykuł",
+          "follow": "Powiedz Mera, jaką historię śledzić",
+          "addFacts": "Dodaj więcej o sobie w dowolnym momencie",
+          "search": "Szukaj wiadomości",
+          "save": "Zapisuj artykuły na później",
+          "browse": "Czytaj wiadomości z dowolnego kraju lub wydawcy"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Você quis dizer:",
+          "keepMine": "Manter o meu",
+          "useThis": "Usar este"
+        },
+        "news": {
+          "moreAfter": "Mais notícias para você depois da configuração."
+        },
+        "profilePage": {
+          "line": "Seu perfil fica aqui"
+        },
+        "ending": {
+          "title": "Tudo pronto!",
+          "start": "Começar a ler",
+          "ask": "Pergunte à Mera sobre qualquer artigo",
+          "follow": "Peça à Mera para acompanhar uma história",
+          "addFacts": "Adicione mais sobre você quando quiser",
+          "search": "Pesquisar notícias",
+          "save": "Salvar artigos para depois",
+          "browse": "Ler notícias de qualquer país ou veículo"
+        }
+      }
+    }
+  },
+  "ro": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ai vrut să spui:",
+          "keepMine": "Păstrez textul meu",
+          "useThis": "Folosește asta"
+        },
+        "news": {
+          "moreAfter": "Mai multe știri pentru tine după configurare."
+        },
+        "profilePage": {
+          "line": "Profilul tău se află aici"
+        },
+        "ending": {
+          "title": "Totul e gata",
+          "start": "Începe să citești",
+          "ask": "Întreabă Mera despre orice articol",
+          "follow": "Spune-i Merei o poveste de urmărit",
+          "addFacts": "Adaugă oricând mai multe despre tine",
+          "search": "Caută în știri",
+          "save": "Salvează articole pentru mai târziu",
+          "browse": "Citește știri din orice țară sau publicație"
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Вы имели в виду:",
+          "keepMine": "Оставить своё",
+          "useThis": "Использовать"
+        },
+        "news": {
+          "moreAfter": "После настройки для вас появится больше новостей."
+        },
+        "profilePage": {
+          "line": "Ваш профиль находится здесь"
+        },
+        "ending": {
+          "title": "Всё готово",
+          "start": "Начать чтение",
+          "ask": "Задайте вопрос ассистенту Мера о любой статье",
+          "follow": "Расскажите ассистенту Мера, за какой историей следить",
+          "addFacts": "Дополняйте сведения о себе в любое время",
+          "search": "Ищите новости",
+          "save": "Сохраняйте статьи на потом",
+          "browse": "Читайте новости любой страны или издания"
+        }
+      }
+    }
+  },
+  "sl": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ali si mislil?",
+          "keepMine": "Ohrani svojo različico",
+          "useThis": "Uporabi to"
+        },
+        "news": {
+          "moreAfter": "Več novic zate po nastavitvi."
+        },
+        "profilePage": {
+          "line": "Tvoj profil je tukaj"
+        },
+        "ending": {
+          "title": "Vse je pripravljeno",
+          "start": "Začni brati",
+          "ask": "Vprašaj asistenta Mera o katerem koli članku",
+          "follow": "Povej asistentu Mera zgodbo za spremljanje",
+          "addFacts": "Dodaj več o sebi kadarkoli",
+          "search": "Išči novice",
+          "save": "Shrani članke za pozneje",
+          "browse": "Preberi novice iz katere koli države ali medija"
+        }
+      }
+    }
+  },
+  "sq": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ndoshta do të thoje",
+          "keepMine": "Mbaj versionin tim",
+          "useThis": "Përdor këtë"
+        },
+        "news": {
+          "moreAfter": "Më shumë lajme për ty pas konfigurimit."
+        },
+        "profilePage": {
+          "line": "Profili yt është këtu"
+        },
+        "ending": {
+          "title": "Je gati",
+          "start": "Fillo leximin",
+          "ask": "Pyet Mera për çdo artikull",
+          "follow": "Trego Mera një temë për ta ndjekur",
+          "addFacts": "Shto më shumë për veten kurdo",
+          "search": "Kërko lajme",
+          "save": "Ruaj artikujt për më vonë",
+          "browse": "Shfleto lajme nga çdo vend ose botues"
+        }
+      }
+    }
+  },
+  "sv": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Menade du",
+          "keepMine": "Behåll min version",
+          "useThis": "Använd den här"
+        },
+        "news": {
+          "moreAfter": "Mer nyheter för dig när installationen är klar."
+        },
+        "profilePage": {
+          "line": "Din profil finns här"
+        },
+        "ending": {
+          "title": "Allt är klart",
+          "start": "Börja läsa",
+          "ask": "Fråga Mera om valfri artikel",
+          "follow": "Berätta för Mera om en historia att följa",
+          "addFacts": "Lägg till mer om dig när som helst",
+          "search": "Sök i nyheterna",
+          "save": "Spara artiklar till senare",
+          "browse": "Läs från valfritt land eller nyhetskälla"
+        }
+      }
+    }
+  },
+  "sw": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Labda ulimaanisha",
+          "keepMine": "Endelea na yangu",
+          "useThis": "Tumia hii"
+        },
+        "news": {
+          "moreAfter": "Utapata habari zinazokufaa baada ya usanidi."
+        },
+        "profilePage": {
+          "line": "Wasifu wako upo hapa"
+        },
+        "ending": {
+          "title": "Uko tayari",
+          "start": "Anza kusoma",
+          "ask": "Muulize Mera kuhusu makala yoyote",
+          "follow": "Mwambie Mera mada unayotaka kufuatilia",
+          "addFacts": "Ongeza taarifa zaidi wakati wowote",
+          "search": "Tafuta habari",
+          "save": "Hifadhi makala za kusoma baadaye",
+          "browse": "Soma habari za nchi yoyote au chapisho lolote"
+        }
+      }
+    }
+  },
+  "ta": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "நீங்கள் சொல்ல வந்தது இதுவா?",
+          "keepMine": "என்னுடையது",
+          "useThis": "இதுவே"
+        },
+        "news": {
+          "moreAfter": "அமைப்பு முடிந்ததும் உங்களுக்குப் பொருத்தமான மேலும் செய்திகள் காட்டப்படும்."
+        },
+        "profilePage": {
+          "line": "உங்கள் சுயவிவரத்தை இங்கே காணலாம்"
+        },
+        "ending": {
+          "title": "எல்லாம் தயார்",
+          "start": "வாசிக்கத் தொடங்குங்கள்",
+          "ask": "எந்தக் கட்டுரை பற்றியும் மேரா உதவியுடன் கேளுங்கள்",
+          "follow": "நீங்கள் பின்தொடர விரும்பும் தலைப்பை மேரா உதவியுடன் சொல்லுங்கள்",
+          "addFacts": "உங்களைப் பற்றிய மேலும் தகவல்களை எப்போது வேண்டுமானாலும் சேர்க்கலாம்",
+          "search": "செய்திகளைத் தேடுங்கள்",
+          "save": "கட்டுரைகளைப் பின்னர் படிக்கச் சேமியுங்கள்",
+          "browse": "எந்த நாட்டின் அல்லது எந்தச் செய்தித் தளத்தின் செய்திகளையும் வாசியுங்கள்"
+        }
+      }
+    }
+  },
+  "te": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "మీ ఉద్దేశం ఇదేనా",
+          "keepMine": "నా మాటలు ఉంచండి",
+          "useThis": "దీన్ని ఉపయోగించండి"
+        },
+        "news": {
+          "moreAfter": "మీ కోసం మరిన్ని వార్తలు సెటప్ తర్వాత వస్తాయి."
+        },
+        "profilePage": {
+          "line": "మీ ప్రొఫైల్ ఇక్కడ ఉంటుంది"
+        },
+        "ending": {
+          "title": "అంతా సిద్ధం",
+          "start": "చదవడం మొదలుపెట్టండి",
+          "ask": "ఏ కథనం గురించైనా మేరాను అడగండి",
+          "follow": "అనుసరించడానికి మేరాకు ఒక అంశం చెప్పండి",
+          "addFacts": "ఎప్పుడైనా మీ గురించి మరిన్ని వివరాలు జోడించండి",
+          "search": "వార్తలను వెతకండి",
+          "save": "కథనాలను తర్వాత చదవడానికి సేవ్ చేయండి",
+          "browse": "ఏ దేశం లేదా పత్రిక వార్తలైనా చదవండి"
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "คุณหมายถึง",
+          "keepMine": "บันทึกของฉัน",
+          "useThis": "ใช้อันนี้"
+        },
+        "news": {
+          "moreAfter": "ข่าวที่เหมาะกับคุณจะแสดงหลังตั้งค่าเสร็จ"
+        },
+        "profilePage": {
+          "line": "โปรไฟล์ของคุณอยู่ที่แท็บนี้"
+        },
+        "ending": {
+          "title": "พร้อมแล้ว",
+          "start": "เริ่มอ่าน",
+          "ask": "ถาม เมร่า เกี่ยวกับบทความใดก็ได้",
+          "follow": "บอก เมร่า เรื่องที่อยากติดตาม",
+          "addFacts": "เพิ่มข้อมูลเกี่ยวกับตัวเองได้ทุกเมื่อ",
+          "search": "ค้นหาข่าว",
+          "save": "บันทึกบทความไว้อ่านทีหลัง",
+          "browse": "อ่านข่าวจากประเทศหรือสำนักข่าวไหนก็ได้"
+        }
+      }
+    }
+  },
+  "tl": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ibig mo bang sabihin",
+          "keepMine": "Gamitin ang akin",
+          "useThis": "Gamitin ito"
+        },
+        "news": {
+          "moreAfter": "Mas marami pang balita para sa iyo pagkatapos ng setup."
+        },
+        "profilePage": {
+          "line": "Nandito ang profile mo"
+        },
+        "ending": {
+          "title": "Handa ka na",
+          "start": "Simulan ang pagbabasa",
+          "ask": "Magtanong kay Mera tungkol sa anumang artikulo",
+          "follow": "Sabihin kay Mera ang mga kuwentong gusto mong sundan",
+          "addFacts": "Magdagdag ng higit pang detalye tungkol sa iyo anumang oras",
+          "search": "Maghanap ng balita",
+          "save": "I-save ang mga artikulo para mamaya",
+          "browse": "Magbasa ng balita mula sa anumang bansa o publikasyon"
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Bunu mu kastettiniz",
+          "keepMine": "Benimki kalsın",
+          "useThis": "Bunu kullanın"
+        },
+        "news": {
+          "moreAfter": "Kurulum bittikten sonra sizin için daha fazla haber gelecek."
+        },
+        "profilePage": {
+          "line": "Profiliniz burada yer alır"
+        },
+        "ending": {
+          "title": "Her şey hazır",
+          "start": "Okumaya başlayın",
+          "ask": "Mera'ya herhangi bir makale hakkında sorun",
+          "follow": "Mera'ya takip etmek istediğiniz bir haberi anlatın",
+          "addFacts": "İstediğiniz zaman daha fazla bilgi ekleyin",
+          "search": "Haberlerde arayın",
+          "save": "Makaleleri sonra okumak için kaydedin",
+          "browse": "Herhangi bir ülkenin ya da yayının haberlerine göz atın"
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Можливо, ви мали на увазі",
+          "keepMine": "Залишити своє",
+          "useThis": "Використати це"
+        },
+        "news": {
+          "moreAfter": "Більше новин для вас після налаштування."
+        },
+        "profilePage": {
+          "line": "Ваш профіль тут"
+        },
+        "ending": {
+          "title": "Все готово",
+          "start": "Почати читати",
+          "ask": "Запитайте Мера про будь-яку статтю",
+          "follow": "Розкажіть Мера про історію, за якою стежити",
+          "addFacts": "Додавайте більше про себе будь-коли",
+          "search": "Шукайте новини",
+          "save": "Зберігайте статті на потім",
+          "browse": "Читайте новини будь-якої країни або видання"
+        }
+      }
+    }
+  },
+  "ur": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "آپ کا مطلب یہ تھا",
+          "keepMine": "میرے الفاظ رکھیں",
+          "useThis": "یہ استعمال کریں"
+        },
+        "news": {
+          "moreAfter": "سیٹ اپ مکمل ہونے کے بعد آپ کے لیے مزید خبریں آئیں گی۔"
+        },
+        "profilePage": {
+          "line": "آپ کی پروفائل یہاں ملے گی"
+        },
+        "ending": {
+          "title": "سب تیار ہے",
+          "start": "پڑھنا شروع کریں",
+          "ask": "میرا سے کسی بھی مضمون کے بارے میں پوچھیں",
+          "follow": "میرا کو فالو کرنے کے لیے کوئی کہانی بتائیں",
+          "addFacts": "اپنے بارے میں کبھی بھی مزید بتائیں",
+          "search": "خبریں تلاش کریں",
+          "save": "بعد میں پڑھنے کے لیے مضامین محفوظ کریں",
+          "browse": "کسی بھی ملک یا نیوز ویب سائٹ کی خبریں دیکھیں"
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Ý bạn là",
+          "keepMine": "Giữ bản gốc",
+          "useThis": "Dùng cái này"
+        },
+        "news": {
+          "moreAfter": "Sau khi thiết lập xong, bạn sẽ thấy thêm tin tức."
+        },
+        "profilePage": {
+          "line": "Hồ sơ của bạn nằm ở đây"
+        },
+        "ending": {
+          "title": "Bạn đã sẵn sàng",
+          "start": "Bắt đầu đọc",
+          "ask": "Hỏi Mera về bất kỳ bài báo nào",
+          "follow": "Cho Mera biết một chủ đề bạn muốn theo dõi",
+          "addFacts": "Thêm thông tin về bạn bất cứ lúc nào",
+          "search": "Tìm kiếm tin tức",
+          "save": "Lưu bài báo để đọc sau",
+          "browse": "Đọc tin từ bất kỳ quốc gia hay tờ báo nào"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "你是想说",
+          "keepMine": "保留我的",
+          "useThis": "用这个"
+        },
+        "news": {
+          "moreAfter": "完成设置后，你会看到更多新闻。"
+        },
+        "profilePage": {
+          "line": "你的个人资料在这里"
+        },
+        "ending": {
+          "title": "一切就绪",
+          "start": "开始阅读",
+          "ask": "向梅拉提问任何文章相关的问题",
+          "follow": "告诉梅拉一个你想关注的报道",
+          "addFacts": "随时补充更多关于你的信息",
+          "search": "搜索新闻",
+          "save": "保存文章以便稍后阅读",
+          "browse": "浏览任何国家或媒体的新闻"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "你是不是要說",
+          "keepMine": "保留我的",
+          "useThis": "使用這個"
+        },
+        "news": {
+          "moreAfter": "完成設定後，就能看到更多新聞。"
+        },
+        "profilePage": {
+          "line": "你的個人檔案在這裡"
+        },
+        "ending": {
+          "title": "都準備好了",
+          "start": "開始閱讀",
+          "ask": "問梅拉關於任何文章的問題",
+          "follow": "告訴梅拉要追蹤的報導",
+          "addFacts": "隨時告訴梅拉更多關於你的事",
+          "search": "搜尋新聞",
+          "save": "儲存文章以便稍後閱讀",
+          "browse": "閱讀任何國家或媒體的新聞"
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "혹시 이런 뜻인가요?",
+          "keepMine": "내 문장 유지",
+          "useThis": "이걸로 저장"
+        },
+        "news": {
+          "moreAfter": "설정이 끝나면 더 많은 뉴스를 보여 드려요."
+        },
+        "profilePage": {
+          "line": "프로필은 여기에 있어요"
+        },
+        "ending": {
+          "title": "준비가 끝났어요",
+          "start": "읽기 시작하기",
+          "ask": "아무 기사든 메라에게 물어보기",
+          "follow": "메라에게 팔로우할 주제 알려주기",
+          "addFacts": "내 정보는 언제든 더 추가할 수 있어요",
+          "search": "뉴스 검색하기",
+          "save": "기사를 나중에 읽도록 저장하기",
+          "browse": "어느 나라나 언론사 뉴스든 둘러보기"
+        }
+      }
+    }
+  },
+  "sk": {
+    "onboarding": {
+      "v2": {
+        "facts": {
+          "didYouMean": "Mysleli ste",
+          "keepMine": "Ponechať moje",
+          "useThis": "Použiť toto"
+        },
+        "news": {
+          "moreAfter": "Ďalšie správy pre vás po nastavení."
+        },
+        "profilePage": {
+          "line": "Váš profil nájdete tu"
+        },
+        "ending": {
+          "title": "Všetko je pripravené",
+          "start": "Začať čítať",
+          "ask": "Pýtajte sa asistenta Mera na ľubovoľný článok",
+          "follow": "Povedzte asistentovi Mera o príbehu na sledovanie",
+          "addFacts": "Kedykoľvek pridajte viac o sebe",
+          "search": "Hľadajte v správach",
+          "save": "Ukladajte články na neskôr",
+          "browse": "Čítajte správy z ľubovoľnej krajiny alebo zdroja"
+        }
+      }
+    }
+  }
+}

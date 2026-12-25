@@ -354,7 +354,10 @@
         "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
         "sentenceMore": "Thêm một điều nữa nhé. Về tôi: {blank}",
         "secured": "Được bảo vệ bởi {{protocol}}",
-        "securedBody": "Hồ sơ của bạn được lưu trên điện thoại"
+        "securedBody": "Hồ sơ của bạn được lưu trên điện thoại",
+        "didYouMean": "Ý bạn là",
+        "keepMine": "Giữ bản gốc",
+        "useThis": "Dùng cái này"
       },
       "sources": {
         "sentence": "Các báo tôi tin cậy {blank}",
@@ -380,7 +383,8 @@
         "moreInFeed": "Còn nhiều tin tức khác dành cho bạn trong Bảng tin.",
         "heading": "Vài tin nổi bật",
         "fetching": "Đang lấy tin",
-        "stillLooking": "Vẫn đang tìm"
+        "stillLooking": "Vẫn đang tìm",
+        "moreAfter": "Sau khi thiết lập xong, bạn sẽ thấy thêm tin tức."
       },
       "moments": {
         "firstFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện đầu tiên!",
@@ -411,6 +415,19 @@
         "without": "Tiếp tục không dùng Mera AI",
         "noCard": "Không cần thẻ thanh toán để dùng thử.",
         "published_other": "bài báo được đăng trên toàn thế giới hôm nay"
+      },
+      "profilePage": {
+        "line": "Hồ sơ của bạn nằm ở đây"
+      },
+      "ending": {
+        "title": "Bạn đã sẵn sàng",
+        "start": "Bắt đầu đọc",
+        "ask": "Hỏi Mera về bất kỳ bài báo nào",
+        "follow": "Cho Mera biết một chủ đề bạn muốn theo dõi",
+        "addFacts": "Thêm thông tin về bạn bất cứ lúc nào",
+        "search": "Tìm kiếm tin tức",
+        "save": "Lưu bài báo để đọc sau",
+        "browse": "Đọc tin từ bất kỳ quốc gia hay tờ báo nào"
       }
     }
   },

@@ -389,7 +389,10 @@
         "saveFailed": "Não foi possível salvar este fato. Tente novamente.",
         "sentenceMore": "Vamos adicionar mais um. Sobre mim: {blank}",
         "secured": "Protegido com {{protocol}}",
-        "securedBody": "Seu perfil fica no seu celular"
+        "securedBody": "Seu perfil fica no seu celular",
+        "didYouMean": "Você quis dizer:",
+        "keepMine": "Manter o meu",
+        "useThis": "Usar este"
       },
       "sources": {
         "sentence": "Publicações em que confio {blank}",
@@ -415,7 +418,8 @@
         "moreInFeed": "Mais notícias para você no seu Feed.",
         "heading": "Algumas manchetes",
         "fetching": "Buscando notícias",
-        "stillLooking": "Ainda buscando"
+        "stillLooking": "Ainda buscando",
+        "moreAfter": "Mais notícias para você depois da configuração."
       },
       "moments": {
         "firstFollow": "Incrível, você seguiu sua primeira história!",
@@ -448,6 +452,19 @@
         "published_one": "artigo publicado em todo o mundo hoje",
         "published_many": "de artigos publicados em todo o mundo hoje",
         "published_other": "artigos publicados em todo o mundo hoje"
+      },
+      "profilePage": {
+        "line": "Seu perfil fica aqui"
+      },
+      "ending": {
+        "title": "Tudo pronto!",
+        "start": "Começar a ler",
+        "ask": "Pergunte à Mera sobre qualquer artigo",
+        "follow": "Peça à Mera para acompanhar uma história",
+        "addFacts": "Adicione mais sobre você quando quiser",
+        "search": "Pesquisar notícias",
+        "save": "Salvar artigos para depois",
+        "browse": "Ler notícias de qualquer país ou veículo"
       }
     }
   },

@@ -367,7 +367,10 @@
         "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
         "sentenceMore": "Nog een feitje erbij. Over mij: {blank}",
         "secured": "Beveiligd met {{protocol}}",
-        "securedBody": "Je profiel blijft op je telefoon"
+        "securedBody": "Je profiel blijft op je telefoon",
+        "didYouMean": "Bedoel je",
+        "keepMine": "Behoud mijn tekst",
+        "useThis": "Gebruik dit"
       },
       "sources": {
         "sentence": "Uitgevers die ik vertrouw {blank}",
@@ -393,7 +396,8 @@
         "moreInFeed": "Er is meer nieuws voor je in je Feed.",
         "heading": "Een paar koppen",
         "fetching": "Ik haal het nieuws op",
-        "stillLooking": "Ik zoek nog"
+        "stillLooking": "Ik zoek nog",
+        "moreAfter": "Je krijgt meer nieuws op maat zodra je alles hebt ingesteld."
       },
       "moments": {
         "firstFollow": "Geweldig, je volgt je eerste verhaal!",
@@ -425,6 +429,19 @@
         "noCard": "Geen betaalkaart nodig voor de proefperiode.",
         "published_one": "artikel wereldwijd vandaag gepubliceerd",
         "published_other": "artikelen wereldwijd vandaag gepubliceerd"
+      },
+      "profilePage": {
+        "line": "Je profiel vind je hier"
+      },
+      "ending": {
+        "title": "Je bent helemaal klaar",
+        "start": "Begin met lezen",
+        "ask": "Vraag Mera iets over elk artikel",
+        "follow": "Vertel Mera over een verhaal dat je wilt volgen",
+        "addFacts": "Voeg op elk moment meer over jezelf toe",
+        "search": "Zoek in het nieuws",
+        "save": "Bewaar artikelen om later te lezen",
+        "browse": "Lees nieuws uit elk land of van elke site"
       }
     }
   },

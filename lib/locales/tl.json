@@ -734,7 +734,10 @@
         "saveFailed": "Hindi na-save ang detalyeng ito. Subukan ulit.",
         "sentenceMore": "Magdagdag pa tayo ng isa. Tungkol sa akin: {blank}",
         "secured": "Protektado gamit ang {{protocol}}",
-        "securedBody": "Nananatili sa iyong telepono ang iyong profile"
+        "securedBody": "Nananatili sa iyong telepono ang iyong profile",
+        "didYouMean": "Ibig mo bang sabihin",
+        "keepMine": "Gamitin ang akin",
+        "useThis": "Gamitin ito"
       },
       "sources": {
         "sentence": "Mga publikasyong pinagkakatiwalaan ko {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Kinukuha ang balita",
         "watchingStory": "Babantayan ng Mera ang kuwentong ito para sa iyo.",
         "watchingNews": "Babantayan ng Mera ang balita para sa iyo.",
-        "stillLooking": "Hinahanap pa rin"
+        "stillLooking": "Hinahanap pa rin",
+        "moreAfter": "Mas marami pang balita para sa iyo pagkatapos ng setup."
       },
       "moments": {
         "firstFollow": "Ang galing, nakasunod ka na sa iyong unang kuwento!",
@@ -792,6 +796,19 @@
         "noCard": "Hindi kailangan ng credit card para sa trial.",
         "published_one": "artikulo ang nalathala sa buong mundo ngayong araw",
         "published_other": "na artikulo ang nalathala sa buong mundo ngayong araw"
+      },
+      "profilePage": {
+        "line": "Nandito ang profile mo"
+      },
+      "ending": {
+        "title": "Handa ka na",
+        "start": "Simulan ang pagbabasa",
+        "ask": "Magtanong kay Mera tungkol sa anumang artikulo",
+        "follow": "Sabihin kay Mera ang mga kuwentong gusto mong sundan",
+        "addFacts": "Magdagdag ng higit pang detalye tungkol sa iyo anumang oras",
+        "search": "Maghanap ng balita",
+        "save": "I-save ang mga artikulo para mamaya",
+        "browse": "Magbasa ng balita mula sa anumang bansa o publikasyon"
       }
     }
   },

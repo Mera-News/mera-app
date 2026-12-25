@@ -767,7 +767,10 @@
         "saveFailed": "Nu am putut salva acest fapt. Încearcă din nou.",
         "sentenceMore": "Hai să mai adăugăm unul. Despre mine: {blank}",
         "secured": "Protejat cu {{protocol}}",
-        "securedBody": "Profilul tău rămâne pe telefonul tău"
+        "securedBody": "Profilul tău rămâne pe telefonul tău",
+        "didYouMean": "Ai vrut să spui:",
+        "keepMine": "Păstrez textul meu",
+        "useThis": "Folosește asta"
       },
       "sources": {
         "sentence": "Publicații în care am încredere {blank}",
@@ -793,7 +796,8 @@
         "fetching": "Se preiau știrile",
         "watchingStory": "Mera va urmări în continuare acest subiect pentru tine.",
         "watchingNews": "Mera va urmări în continuare știrile pentru tine.",
-        "stillLooking": "Încă se caută"
+        "stillLooking": "Încă se caută",
+        "moreAfter": "Mai multe știri pentru tine după configurare."
       },
       "moments": {
         "firstFollow": "Minunat, ai urmărit primul subiect!",
@@ -826,6 +830,19 @@
         "published_one": "articol publicat azi în toată lumea",
         "published_few": "articole publicate azi în toată lumea",
         "published_other": "de articole publicate azi în toată lumea"
+      },
+      "profilePage": {
+        "line": "Profilul tău se află aici"
+      },
+      "ending": {
+        "title": "Totul e gata",
+        "start": "Începe să citești",
+        "ask": "Întreabă Mera despre orice articol",
+        "follow": "Spune-i Merei o poveste de urmărit",
+        "addFacts": "Adaugă oricând mai multe despre tine",
+        "search": "Caută în știri",
+        "save": "Salvează articole pentru mai târziu",
+        "browse": "Citește știri din orice țară sau publicație"
       }
     }
   },

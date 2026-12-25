@@ -367,7 +367,10 @@
         "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene.",
         "sentenceMore": "Bir tane daha ekleyelim. Hakkımda: {blank}",
         "secured": "Koruma: {{protocol}}",
-        "securedBody": "Profilin telefonunda kalır"
+        "securedBody": "Profilin telefonunda kalır",
+        "didYouMean": "Bunu mu kastettiniz",
+        "keepMine": "Benimki kalsın",
+        "useThis": "Bunu kullanın"
       },
       "sources": {
         "sentence": "Güvendiğim yayınlar {blank}",
@@ -393,7 +396,8 @@
         "moreInFeed": "Akışında senin için daha fazla haber var.",
         "heading": "Birkaç manşet",
         "fetching": "Haberleri getiriyorum",
-        "stillLooking": "Hâlâ arıyorum"
+        "stillLooking": "Hâlâ arıyorum",
+        "moreAfter": "Kurulum bittikten sonra sizin için daha fazla haber gelecek."
       },
       "moments": {
         "firstFollow": "Harika, ilk haberini takip ettin!",
@@ -425,6 +429,19 @@
         "noCard": "Deneme için kart gerekmez.",
         "published_one": "makale dünya genelinde bugün yayımlandı",
         "published_other": "makale dünya genelinde bugün yayımlandı"
+      },
+      "profilePage": {
+        "line": "Profiliniz burada yer alır"
+      },
+      "ending": {
+        "title": "Her şey hazır",
+        "start": "Okumaya başlayın",
+        "ask": "Mera'ya herhangi bir makale hakkında sorun",
+        "follow": "Mera'ya takip etmek istediğiniz bir haberi anlatın",
+        "addFacts": "İstediğiniz zaman daha fazla bilgi ekleyin",
+        "search": "Haberlerde arayın",
+        "save": "Makaleleri sonra okumak için kaydedin",
+        "browse": "Herhangi bir ülkenin ya da yayının haberlerine göz atın"
       }
     }
   },

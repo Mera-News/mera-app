@@ -767,7 +767,10 @@
         "saveFailed": "No s'ha pogut desar aquest fet. Torna-ho a provar.",
         "sentenceMore": "N'afegim un més. Sobre mi: {blank}",
         "secured": "Protegit amb {{protocol}}",
-        "securedBody": "El teu perfil es queda al telèfon"
+        "securedBody": "El teu perfil es queda al telèfon",
+        "didYouMean": "Vols dir",
+        "keepMine": "Mantén les meves",
+        "useThis": "Usa-ho"
       },
       "sources": {
         "sentence": "Publicacions en què confio {blank}",
@@ -793,7 +796,8 @@
         "fetching": "Carregant notícies",
         "watchingStory": "Mera continuarà seguint aquesta notícia per a tu.",
         "watchingNews": "Mera continuarà seguint les notícies per a tu.",
-        "stillLooking": "Encara buscant"
+        "stillLooking": "Encara buscant",
+        "moreAfter": "Més notícies per a tu quan acabis la configuració."
       },
       "moments": {
         "firstFollow": "Fantàstic, has seguit la teva primera notícia!",
@@ -826,6 +830,19 @@
         "published_one": "article publicat arreu del món avui",
         "published_many": "d'articles publicats arreu del món avui",
         "published_other": "articles publicats arreu del món avui"
+      },
+      "profilePage": {
+        "line": "Aquí hi ha el teu perfil"
+      },
+      "ending": {
+        "title": "Ja ho tens tot a punt",
+        "start": "Comença a llegir",
+        "ask": "Pregunta a Mera sobre qualsevol article",
+        "follow": "Digues a Mera quina història vols seguir",
+        "addFacts": "Afegeix més coses sobre tu quan vulguis",
+        "search": "Cerca notícies",
+        "save": "Guarda articles per llegir més tard",
+        "browse": "Llegeix de qualsevol país o publicació"
       }
     }
   },

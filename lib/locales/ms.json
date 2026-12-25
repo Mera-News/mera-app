@@ -705,7 +705,10 @@
         "saveFailed": "Tidak dapat menyimpan fakta ini. Cuba lagi.",
         "sentenceMore": "Mari tambah satu lagi. Tentang saya: {blank}",
         "secured": "Dilindungi dengan {{protocol}}",
-        "securedBody": "Profil anda kekal di telefon anda"
+        "securedBody": "Profil anda kekal di telefon anda",
+        "didYouMean": "Maksud anda",
+        "keepMine": "Simpan milik saya",
+        "useThis": "Guna ini"
       },
       "sources": {
         "sentence": "Penerbitan yang saya percaya {blank}",
@@ -731,7 +734,8 @@
         "fetching": "Mengambil berita",
         "watchingStory": "Mera akan terus memantau cerita ini untuk anda.",
         "watchingNews": "Mera akan terus memantau berita untuk anda.",
-        "stillLooking": "Masih mencari"
+        "stillLooking": "Masih mencari",
+        "moreAfter": "Lebih banyak berita untuk anda selepas persediaan."
       },
       "moments": {
         "firstFollow": "Hebat, anda telah mengikuti cerita pertama anda!",
@@ -762,6 +766,19 @@
         "without": "Teruskan tanpa Mera AI",
         "noCard": "Kad tidak diperlukan untuk percubaan.",
         "published_other": "artikel diterbitkan di seluruh dunia hari ini"
+      },
+      "profilePage": {
+        "line": "Profil anda ada di sini"
+      },
+      "ending": {
+        "title": "Anda sudah sedia",
+        "start": "Mula membaca",
+        "ask": "Tanya Mera tentang mana-mana artikel",
+        "follow": "Beritahu Mera cerita yang anda mahu ikuti",
+        "addFacts": "Tambah lagi tentang diri anda bila-bila masa",
+        "search": "Cari berita",
+        "save": "Simpan artikel untuk dibaca kemudian",
+        "browse": "Baca berita mana-mana negara atau penerbitan"
       }
     }
   },

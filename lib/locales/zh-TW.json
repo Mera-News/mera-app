@@ -352,7 +352,10 @@
         "saveFailed": "無法儲存這項事實。請再試一次。",
         "sentenceMore": "再補充一項吧。關於我：{blank}",
         "secured": "已透過{{protocol}}加密保護",
-        "securedBody": "你的個人資料會留在你的手機上"
+        "securedBody": "你的個人資料會留在你的手機上",
+        "didYouMean": "你是不是要說",
+        "keepMine": "保留我的",
+        "useThis": "使用這個"
       },
       "sources": {
         "sentence": "我信任的媒體{blank}",
@@ -378,7 +381,8 @@
         "moreInFeed": "你的資訊流裡還有更多新聞給你。",
         "heading": "幾則頭條",
         "fetching": "正在抓新聞",
-        "stillLooking": "還在找"
+        "stillLooking": "還在找",
+        "moreAfter": "完成設定後，就能看到更多新聞。"
       },
       "moments": {
         "firstFollow": "太棒了，你追蹤了第一則報導！",
@@ -409,6 +413,19 @@
         "without": "不用梅拉 AI 繼續",
         "noCard": "試用不需要信用卡。",
         "published_other": "篇文章今天在全球發布"
+      },
+      "profilePage": {
+        "line": "你的個人檔案在這裡"
+      },
+      "ending": {
+        "title": "都準備好了",
+        "start": "開始閱讀",
+        "ask": "問梅拉關於任何文章的問題",
+        "follow": "告訴梅拉要追蹤的報導",
+        "addFacts": "隨時告訴梅拉更多關於你的事",
+        "search": "搜尋新聞",
+        "save": "儲存文章以便稍後閱讀",
+        "browse": "閱讀任何國家或媒體的新聞"
       }
     }
   },

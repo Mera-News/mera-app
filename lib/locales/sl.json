@@ -800,7 +800,10 @@
         "saveFailed": "Tega dejstva ni bilo mogoče shraniti. Poskusite znova.",
         "sentenceMore": "Dodajmo še eno. O meni: {blank}",
         "secured": "Zaščita: {{protocol}}",
-        "securedBody": "Vaš profil ostane na vašem telefonu"
+        "securedBody": "Vaš profil ostane na vašem telefonu",
+        "didYouMean": "Ali si mislil?",
+        "keepMine": "Ohrani svojo različico",
+        "useThis": "Uporabi to"
       },
       "sources": {
         "sentence": "Mediji, ki jim zaupam, {blank}",
@@ -826,7 +829,8 @@
         "fetching": "Pridobivanje novic",
         "watchingStory": "Mera bo to zgodbo namesto vas še naprej spremljala.",
         "watchingNews": "Mera bo namesto vas še naprej spremljala novice.",
-        "stillLooking": "Še vedno iščemo"
+        "stillLooking": "Še vedno iščemo",
+        "moreAfter": "Več novic zate po nastavitvi."
       },
       "moments": {
         "firstFollow": "Super, sledite prvi zgodbi!",
@@ -860,6 +864,19 @@
         "published_two": "članka, objavljena po vsem svetu danes",
         "published_few": "članki, objavljeni po vsem svetu danes",
         "published_other": "člankov, objavljenih po vsem svetu danes"
+      },
+      "profilePage": {
+        "line": "Tvoj profil je tukaj"
+      },
+      "ending": {
+        "title": "Vse je pripravljeno",
+        "start": "Začni brati",
+        "ask": "Vprašaj asistenta Mera o katerem koli članku",
+        "follow": "Povej asistentu Mera zgodbo za spremljanje",
+        "addFacts": "Dodaj več o sebi kadarkoli",
+        "search": "Išči novice",
+        "save": "Shrani članke za pozneje",
+        "browse": "Preberi novice iz katere koli države ali medija"
       }
     }
   },

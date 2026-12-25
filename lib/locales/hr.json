@@ -767,7 +767,10 @@
         "saveFailed": "Nije moguće spremiti tu činjenicu. Pokušaj ponovno.",
         "sentenceMore": "Dodajmo još jednu. O meni: {blank}",
         "secured": "Zaštita: {{protocol}}",
-        "securedBody": "Vaš profil ostaje na vašem telefonu"
+        "securedBody": "Vaš profil ostaje na vašem telefonu",
+        "didYouMean": "Jesi li mislio:",
+        "keepMine": "Zadrži moje",
+        "useThis": "Koristi ovo"
       },
       "sources": {
         "sentence": "Izvori kojima vjerujem {blank}",
@@ -793,7 +796,8 @@
         "fetching": "Dohvaćam vijesti",
         "watchingStory": "Mera će pratiti ovu priču umjesto tebe.",
         "watchingNews": "Mera će pratiti vijesti umjesto tebe.",
-        "stillLooking": "Još uvijek tražim"
+        "stillLooking": "Još uvijek tražim",
+        "moreAfter": "Više vijesti za tebe nakon postavljanja."
       },
       "moments": {
         "firstFollow": "Super, pratiš svoju prvu priču!",
@@ -826,6 +830,19 @@
         "published_one": "članak objavljen diljem svijeta danas",
         "published_few": "članka objavljena diljem svijeta danas",
         "published_other": "članaka objavljeno diljem svijeta danas"
+      },
+      "profilePage": {
+        "line": "Svoj profil možeš pronaći ovdje"
+      },
+      "ending": {
+        "title": "Sve je spremno",
+        "start": "Počni čitati",
+        "ask": "Pitaj Mera o bilo kojem članku",
+        "follow": "Reci asistentu Mera koju priču želiš pratiti",
+        "addFacts": "Dodaj više o sebi kad god želiš",
+        "search": "Pretraži vijesti",
+        "save": "Spremi članke za kasnije",
+        "browse": "Čitaj vijesti iz bilo koje zemlje ili medija"
       }
     }
   },

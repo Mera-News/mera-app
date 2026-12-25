@@ -800,7 +800,10 @@
         "saveFailed": "Nepavyko išsaugoti šio fakto. Bandykite dar kartą.",
         "sentenceMore": "Pridėkime dar vieną. Apie mane: {blank}",
         "secured": "Apsauga: {{protocol}}",
-        "securedBody": "Tavo profilis lieka tavo telefone"
+        "securedBody": "Tavo profilis lieka tavo telefone",
+        "didYouMean": "Turbūt turėjote omenyje",
+        "keepMine": "Palikti savo",
+        "useThis": "Naudoti šį"
       },
       "sources": {
         "sentence": "Leidiniai, kuriais pasitikiu {blank}",
@@ -826,7 +829,8 @@
         "fetching": "Gaunamos naujienos",
         "watchingStory": "Mera ir toliau stebės šią istoriją jums.",
         "watchingNews": "Mera ir toliau stebės naujienas jums.",
-        "stillLooking": "Vis dar ieškoma"
+        "stillLooking": "Vis dar ieškoma",
+        "moreAfter": "Daugiau naujienų pamatysite, kai baigsite nustatymą."
       },
       "moments": {
         "firstFollow": "Puiku, sekėte pirmą istoriją!",
@@ -860,6 +864,19 @@
         "published_few": "straipsniai, paskelbti visame pasaulyje šiandien",
         "published_many": "straipsnių, paskelbtų visame pasaulyje šiandien",
         "published_other": "straipsnių, paskelbtų visame pasaulyje šiandien"
+      },
+      "profilePage": {
+        "line": "Jūsų profilis yra čia"
+      },
+      "ending": {
+        "title": "Viskas paruošta",
+        "start": "Pradėti skaityti",
+        "ask": "Klauskite Mera apie bet kurį straipsnį",
+        "follow": "Pasakykite Mera, kurias temas sekti",
+        "addFacts": "Daugiau apie save galite pridėti bet kada",
+        "search": "Ieškoti naujienų",
+        "save": "Išsaugoti straipsnius vėliau skaityti",
+        "browse": "Skaityti bet kurios šalies ar leidinio naujienas"
       }
     }
   },

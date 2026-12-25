@@ -352,7 +352,10 @@
         "saveFailed": "无法保存这条事实。请再试一次。",
         "sentenceMore": "再添一条吧。关于我：{blank}",
         "secured": "已通过{{protocol}}加密保护",
-        "securedBody": "你的个人资料保存在你的手机上"
+        "securedBody": "你的个人资料保存在你的手机上",
+        "didYouMean": "你是想说",
+        "keepMine": "保留我的",
+        "useThis": "用这个"
       },
       "sources": {
         "sentence": "我信任的媒体{blank}",
@@ -378,7 +381,8 @@
         "moreInFeed": "信息流里还有更多新闻等着你。",
         "heading": "几条头条",
         "fetching": "我在取新闻",
-        "stillLooking": "还在找"
+        "stillLooking": "还在找",
+        "moreAfter": "完成设置后，你会看到更多新闻。"
       },
       "moments": {
         "firstFollow": "太棒了，你关注了第一条报道！",
@@ -409,6 +413,19 @@
         "without": "不使用梅拉 AI 继续",
         "noCard": "试用无需绑定银行卡。",
         "published_other": "篇文章今天在全球发布"
+      },
+      "profilePage": {
+        "line": "你的个人资料在这里"
+      },
+      "ending": {
+        "title": "一切就绪",
+        "start": "开始阅读",
+        "ask": "向梅拉提问任何文章相关的问题",
+        "follow": "告诉梅拉一个你想关注的报道",
+        "addFacts": "随时补充更多关于你的信息",
+        "search": "搜索新闻",
+        "save": "保存文章以便稍后阅读",
+        "browse": "浏览任何国家或媒体的新闻"
       }
     }
   },

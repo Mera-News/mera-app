@@ -734,7 +734,10 @@
         "saveFailed": "Pa t ka sove detay sa a. Eseye ankò.",
         "sentenceMore": "Ann ajoute yon lòt. Sou mwen: {blank}",
         "secured": "Sekirize ak {{protocol}}",
-        "securedBody": "Pwofil ou rete sou telefon ou"
+        "securedBody": "Pwofil ou rete sou telefon ou",
+        "didYouMean": "Eske ou te vle di",
+        "keepMine": "Kenbe pa m",
+        "useThis": "Itilize sa a"
       },
       "sources": {
         "sentence": "Piblikasyon mwen fè konfyans {blank}",
@@ -760,7 +763,8 @@
         "fetching": "Ap chache nouvèl",
         "watchingStory": "Mera ap kontinye swiv istwa sa a pou ou.",
         "watchingNews": "Mera ap kontinye swiv nouvèl yo pou ou.",
-        "stillLooking": "Ap toujou chache"
+        "stillLooking": "Ap toujou chache",
+        "moreAfter": "Gen plis nouvèl pou ou apre konfigirasyon an."
       },
       "moments": {
         "firstFollow": "Super! Ou swiv premye istwa ou a!",
@@ -792,6 +796,19 @@
         "noCard": "Pa bezwen kat bank pou esè gratis la.",
         "published_one": "yon atik pibliye atravè mond lan jodi a",
         "published_other": "atik pibliye atravè mond lan jodi a"
+      },
+      "profilePage": {
+        "line": "Ou jwenn pwofil ou isit la"
+      },
+      "ending": {
+        "title": "Ou fin pare!",
+        "start": "Kòmanse",
+        "ask": "Mande Mera sou nenpòt atik",
+        "follow": "Di Mera yon istwa pou swiv",
+        "addFacts": "Ajoute plis sou tèt ou nenpòt lè",
+        "search": "Chache nouvèl",
+        "save": "Sove atik pou pita",
+        "browse": "Li nouvèl nenpòt peyi oswa jounal"
       }
     }
   },

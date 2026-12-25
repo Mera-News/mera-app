@@ -860,7 +860,10 @@
         "saveFailed": "Methu cadw'r ffaith hon. Rhowch gynnig arall arni.",
         "sentenceMore": "Gadewch i ni ychwanegu un arall. Amdanaf i: {blank}",
         "secured": "Wedi'i ddiogelu gyda {{protocol}}",
-        "securedBody": "Mae eich proffil yn aros ar eich ffôn"
+        "securedBody": "Mae eich proffil yn aros ar eich ffôn",
+        "didYouMean": "Ydych chi'n golygu",
+        "keepMine": "Cadw fy un i",
+        "useThis": "Defnyddio hwn"
       },
       "sources": {
         "sentence": "Cyhoeddiadau rwy'n ymddiried ynddynt {blank}",
@@ -886,7 +889,8 @@
         "fetching": "Yn casglu newyddion",
         "watchingStory": "Bydd Mera yn parhau i wylio'r stori hon i chi.",
         "watchingNews": "Bydd Mera yn parhau i wylio'r newyddion i chi.",
-        "stillLooking": "Dal yn chwilio"
+        "stillLooking": "Dal yn chwilio",
+        "moreAfter": "Mwy o newyddion i chi ar ôl y gosodiad."
       },
       "moments": {
         "firstFollow": "Gwych, rydych wedi dilyn eich stori gyntaf!",
@@ -922,6 +926,19 @@
         "published_few": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_many": "erthygl a gyhoeddwyd ledled y byd heddiw",
         "published_other": "erthygl a gyhoeddwyd ledled y byd heddiw"
+      },
+      "profilePage": {
+        "line": "Mae eich proffil yma"
+      },
+      "ending": {
+        "title": "Rydych chi'n barod",
+        "start": "Dechrau darllen",
+        "ask": "Gofynnwch i Mera am unrhyw erthygl",
+        "follow": "Dywedwch wrth Mera am stori i'w dilyn",
+        "addFacts": "Ychwanegwch fwy amdanoch chi unrhyw bryd",
+        "search": "Chwilio'r newyddion",
+        "save": "Cadw erthyglau i'w darllen nes ymlaen",
+        "browse": "Darllen newyddion o unrhyw wlad neu gyhoeddiad"
       }
     }
   },
