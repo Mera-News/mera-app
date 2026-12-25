@@ -29,6 +29,14 @@ const MIN_INTERVAL_MS = 60_000;
 // leaving `aiAccess` at 'unknown' for the first minute of every launch.
 let lastSyncAt: number | null = null;
 let inFlight: Promise<void> | null = null;
+/** Only the newest run writes its answer: an older one may have been asked before a purchase or trial. */
+let generation = 0;
+
+/** A newer billing answer is in (a confirmed purchase): runs still out must not write theirs. */
+export function supersedeEntitlementSync(): void {
+    generation++;
+    inFlight = null;
+}
 
 export interface SyncEntitlementOptions {
     /** Bypass the 60s debounce. Use after login, purchase, or a 402. */
@@ -50,6 +58,7 @@ export async function syncEntitlement(
 
     // Declared apart from its assignment: the run's own `finally` reads it.
     let run!: Promise<void>;
+    const mine = ++generation;
     run = (async () => {
         try {
             // Not awaited: the live chat switch never delays the entitlement. Required at call
@@ -68,6 +77,7 @@ export async function syncEntitlement(
                 fetchReadingPlans(),
                 syncPlanPromo(),
             ]);
+            if (mine !== generation) return;
             if (billing) {
                 useSubscriptionStore.getState().setServerBilling(billing);
                 // The device's memory of its own tier, for the cold start where
@@ -117,4 +127,5 @@ export async function syncEntitlement(
 export function resetEntitlementSyncState(): void {
     lastSyncAt = null;
     inFlight = null;
+    generation++;
 }

@@ -5,6 +5,10 @@ import logger from '@/lib/logger';
 import { noteBillingTier } from './subscription/plan-rise';
 import { getReadHold, hydrateReadHold, setReadHold } from '@/lib/subscription/read-hold';
 
+/** Apollo joins an identical read still out, and its answer is from before the purchase or trial that
+ *  prompted this one. So no billing read is joined. */
+const OWN_REQUEST = { queryDeduplication: false };
+
 const GET_USER_BILLING = gql`
   query GetUserBilling {
     userBilling {
@@ -64,7 +68,7 @@ export async function fetchUserBillingLapseState(): Promise<UserBillingInfo | nu
             // The error link runs before the catch below, so quiet needs both:
             // the missing-fields code is a breadcrumb, and no error here is a
             // Feed sync failure (lib/apollo-client.ts).
-            context: { noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED'] },
+            context: { ...OWN_REQUEST, noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED'] },
         });
         return data?.userBilling ?? null;
     } catch {
@@ -120,7 +124,7 @@ export async function fetchUserReading(): Promise<UserReading | null> {
             // The error link runs before the catch below, so quiet needs both:
             // the missing-fields code is a breadcrumb, and no error here is a
             // Feed sync failure (lib/apollo-client.ts).
-            context: { noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED'] },
+            context: { ...OWN_REQUEST, noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED'] },
         });
         const reading = data?.userBilling ?? null;
         if (!reading) return null;
@@ -152,6 +156,7 @@ export async function fetchUserBilling(): Promise<UserBillingInfo | null> {
         const { data } = await client.query<UserBillingResponse>({
             query: GET_USER_BILLING,
             fetchPolicy: 'no-cache',
+            context: OWN_REQUEST,
         });
         const billing = data?.userBilling ?? null;
         // A tier that rose since the last read applies now (plan-rise.ts).
@@ -278,6 +283,9 @@ export async function refreshUserBillingAfterPurchase(
         if (billing) {
             latest = billing;
             if (purchaseConfirmed(billing, before, options.purchasedTier)) {
+                // A sync sent before the purchase must not write the old plan back over this one.
+                // eslint-disable-next-line @typescript-eslint/no-require-imports
+                (require('@/lib/subscription/entitlement-sync') as typeof import('@/lib/subscription/entitlement-sync')).supersedeEntitlementSync();
                 return { billing, confirmed: true };
             }
         }
