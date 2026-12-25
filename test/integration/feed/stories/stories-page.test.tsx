@@ -133,7 +133,7 @@ it.each([
     i18next.addResourceBundle(language, 'translation', require(`@/lib/locales/${language}.json`), true, true);
     await i18next.changeLanguage(language);
     await render(<TrackedStoriesScreen />);
-    expect(await screen.findByText(line)).toBeTruthy();
+    expect(await screen.findByText(new RegExp(`· ${line}$`))).toBeTruthy();
     await act(async () => void (await i18next.changeLanguage('en')));
 });
 

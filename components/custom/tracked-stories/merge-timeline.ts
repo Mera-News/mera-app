@@ -132,6 +132,11 @@ export function foldTimeline(
     .sort((a, b) => b.head.pubDateMs - a.head.pubDateMs);
 }
 
+/** The number the story page shows: one per story, copies folded. Which copy leads does not change it. */
+export function timelineCount(story: { readonly memberSnapshots?: TrackedStoryMemberSnapshot[] }): number {
+  return foldTimeline(buildTimeline(story.memberSnapshots ?? []), null).length;
+}
+
 /**
  * A timeline card as the NewsArticle the compact card renders. `title` is the
  * ORIGINAL-language title and is left undefined when the snapshot has none:
