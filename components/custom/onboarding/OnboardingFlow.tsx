@@ -1,6 +1,7 @@
 // The setup, one page at a time: where the reader lives, what else they read, whom they trust, each answer a
 // tab in the Explore shown under the question; that preview then becomes the Explore page. Then stories, the
-// Stories page, the optional trial offer (only to a reader who can have it) and the reminder hours. It collects no facts: a reader adds them once Mera AI is on.
+// Stories page, the optional trial offer (only to a reader who can have it) and the reminder hours. The only fact it writes is the
+// home one (the country answer), for a reader with Mera AI on.
 // A floating Continue (flow/continue.ts) moves on. Mounted only by OnboardingScreen (the one chokepoint).
 //
 // Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on every
@@ -164,6 +165,11 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         lockedUntil.current = now + TAP_LOCK_MS;
         return true;
     }, []);
+
+    // Again once the new page is drawn: a slow redraw must not eat the lock.
+    useEffect(() => {
+        if (step) lockedUntil.current = Date.now() + TAP_LOCK_MS;
+    }, [step]);
 
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();

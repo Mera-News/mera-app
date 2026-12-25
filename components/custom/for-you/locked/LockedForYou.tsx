@@ -13,8 +13,8 @@
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
 // the app is in front, and only when motion is allowed; Lite and Reduce Motion hold STILL_MS.
 // A screen reader gets the whole narration once, as one label; the animated captions are hidden.
-import { router, type Href } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import { router, type Href, useNavigation } from 'expo-router';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
@@ -31,6 +31,7 @@ import { TAB_BAR_HEIGHT, useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { openForYouProfileWithAddFact, openFreeExplore, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
+import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 
 import { Fx } from './Fx';
 import { LockedStage } from './LockedStage';
@@ -80,11 +81,25 @@ export default function LockedForYou() {
 
   const unknown = offer === undefined;
 
+  // A start can succeed after it was reported failed (slow or lost answer): the plan turns on and this
+  // screen goes. If the reader is still here, go where an in-time start goes.
+  const navigation = useNavigation();
+  const late = useRef(false);
+  useEffect(
+    () => () => {
+      if (late.current && navigation.isFocused() && getMeraAi() === 'on') openForYouProfileWithAddFact();
+    },
+    [navigation],
+  );
+
   const onTry = async () => {
     if (busy) return;
+    late.current = false;
     // Asked for first: the pager mounts while the start is still finishing, and opens on Profile.
     setPendingPage('profile');
-    if ((await start()) === 'started') return openForYouProfileWithAddFact();
+    const result = await start();
+    if (result === 'started') return openForYouProfileWithAddFact();
+    late.current = result === 'offline';
     consumePendingPage('feed');
   };
 

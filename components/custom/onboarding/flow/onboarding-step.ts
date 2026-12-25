@@ -1,5 +1,5 @@
 // The setup pages, their order and their dots. Every page can be passed: nothing here is required.
-// Setup collects no facts (a fact is added once Mera AI is on, see onboarding-landing.ts). Pure: the
+// The only fact setup writes is the home one (see setup-tabs.ts). Pure: the
 // saved counts come from lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
 
 import type { OnboardingCounts } from '@/lib/onboarding-data/progress';

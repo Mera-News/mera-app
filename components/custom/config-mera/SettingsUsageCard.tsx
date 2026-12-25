@@ -7,6 +7,7 @@ import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/
 import { usePlanPromo } from '@/lib/subscription/plan-promo';
 import { startTrial, useServerTrialOffer, type TrialStartResult } from '@/lib/subscription/trial';
 import { usePlanAi } from '@/lib/subscription/use-mera-ai';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { toastManager } from '@/lib/toast-manager';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -108,7 +109,11 @@ const SettingsUsageCard: React.FC = () => {
             const result: TrialStartResult = await startTrial();
             if (result === 'started') openForYouProfileWithAddFact();
             else if (result === 'used') toastManager.showInfo(t('errors.somethingWentWrong'));
-            else toastManager.showInfo(t(result === 'offline' ? 'trial.offline' : 'trial.failed'));
+            else {
+                // 'offline' is also a start that ran out of time on a connected phone.
+                const lost = useNetworkStore.getState().isConnected ? 'errors.networkError' : 'trial.offline';
+                toastManager.showInfo(t(result === 'offline' ? lost : 'trial.failed'));
+            }
         } finally {
             setStarting(false);
         }

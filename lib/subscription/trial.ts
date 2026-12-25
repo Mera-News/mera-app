@@ -8,7 +8,9 @@
 //   after `phoneCanHaveTrial`: a reader who would be refused never sees one, so no reason is shown.
 // - `startTrial`: POST /api/auth/trial/start. One 10 s limit from the tap (phone tokens and request), so the
 //   buttons that wait always come back. It answers as soon as the server does; the plan read finishes behind.
-//   A request still out at the limit is not dropped: a late "started" still lands. No retry daemon.
+//   A request still out at the limit is not dropped: a late "started" still lands. No retry daemon. A Try
+//   after the limit sends a new one (the server answers a running trial with `started` again).
+// - A lost answer is healed by the offer read: a running trial while the plan says off turns it on.
 // - `scheduleTrialNotice`: one local notification 3 days before the end, route `trial-ending`.
 
 import { useEffect, useState } from 'react';
@@ -22,7 +24,7 @@ import logger from '@/lib/logger';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSubscriptionStore, type TrialOfferSnapshot } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
-import { hydrateMeraAi, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
+import { getPlanAi, hydrateMeraAi, TRIAL_ENDS_AT_KEY, TRIAL_OFFER_KEY, TRIAL_USED_KEY } from '@/lib/subscription/use-mera-ai';
 
 export type TrialStartResult = 'started' | 'used' | 'offline' | 'failed';
 
@@ -163,6 +165,9 @@ async function readTrialOffer(): Promise<TrialOfferSnapshot | null> {
     if (mine < appliedSeq) return offer;
     if (refused) useSubscriptionStore.setState({ trialUsedAt: new Date().toISOString() });
     await applyTrialOffer(offer, billing.entitlementExpiresAt != null, mine);
+    // Running at the server while this phone says Free: the answer to the start was lost.
+    const ends = useSubscriptionStore.getState().trialEndsAt;
+    if (!left() && ends && Date.parse(ends) > Date.now() && getPlanAi() === 'off') turnOn(left);
     return left() ? null : useSubscriptionStore.getState().trialOffer;
   } catch {
     return null;
@@ -249,13 +254,19 @@ export const trialOnOffer = (offer: TrialOfferSnapshot | null | undefined): bool
 
 let starting: Promise<TrialStartResult> | null = null;
 
-/** A tap while a start is still out joins it: there is never a second one. */
+/** A tap before the limit joins the start that is out. */
 export async function startTrial(): Promise<TrialStartResult> {
   if (!useNetworkStore.getState().isConnected) return 'offline';
-  starting ??= requestTrial().finally(() => {
-    starting = null;
-  });
-  return within(TRIAL_START_TIMEOUT_MS, starting, 'offline' as const);
+  const run = (starting ??= requestTrial().finally(() => {
+    if (starting === run) starting = null;
+  }));
+  const result = await within(TRIAL_START_TIMEOUT_MS, run, 'offline' as const);
+  if (result === 'offline') {
+    if (starting === run) starting = null;
+    // The server may have started it: ask.
+    void fetchTrialOffer();
+  }
+  return result;
 }
 
 /**
@@ -297,11 +308,9 @@ async function requestTrial(): Promise<TrialStartResult> {
     }
     if (data?.result !== 'started') return 'failed';
 
-    invalidateJwtCache();
     if (data.endsAt) await applyTrialOffer({ eligible: false, days: 30, endsAt: data.endsAt }, false);
-    // The server said started: on for the app now, the billing read below confirms it.
-    useSubscriptionStore.setState({ serverTier: 'individual' });
-    void finishStart(left);
+    if (left()) return 'failed';
+    turnOn(left);
     return 'started';
   } catch {
     // A transport failure or the give-up bound; an HTTP error comes back as `error` above.
@@ -309,6 +318,14 @@ async function requestTrial(): Promise<TrialStartResult> {
   } finally {
     if (timer) clearTimeout(timer);
   }
+}
+
+/** The server has the trial running: on for the app now, the billing read behind confirms it. */
+function turnOn(left: () => boolean): void {
+  const already = getPlanAi() === 'on';
+  invalidateJwtCache();
+  useSubscriptionStore.setState({ serverTier: 'individual' });
+  if (!already) void finishStart(left);
 }
 
 /** After "started": the billing read, the home fact for the saved country and a feed sync. */

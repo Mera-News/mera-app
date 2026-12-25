@@ -493,17 +493,23 @@ describe('startTrial', () => {
             mockDeviceCheckToken.mockReset().mockResolvedValue(null);
         });
 
-        it('slow phone tokens and a slow request together end at 10 s, a second Try joins, and a late success counts', async () => {
+        it('slow phone tokens and a slow request together end at 10 s, and a late success counts', async () => {
             mockDeviceCheckToken.mockImplementation(() => new Promise((resolve) => setTimeout(() => resolve('t'), 4_000)));
             const from = Date.now();
             expect(await advanceUntilDone(startTrial())).toBe('offline');
             expect(Date.now() - from).toBeLessThan(TRIAL_START_TIMEOUT_MS + 500);
-            expect(await advanceUntilDone(startTrial())).toBe('offline');
-            expect(starts).toHaveBeenCalledTimes(1);
             answer();
             await jest.advanceTimersByTimeAsync(1_000);
             expect(getMeraAi()).toBe('on');
             expect(starts).toHaveBeenCalledTimes(1);
+        });
+
+        it('a Try after the limit sends a new request, not the hung one', async () => {
+            expect(await advanceUntilDone(startTrial())).toBe('offline');
+            server.use(http.post('*/api/auth/trial/start', () => (starts(), HttpResponse.json({ result: 'started', endsAt: new Date(Date.now() + 86_400_000 * 30).toISOString() }))));
+            expect(await advanceUntilDone(startTrial())).toBe('started');
+            expect(starts).toHaveBeenCalledTimes(2);
+            answer();
         });
     });
 
@@ -511,6 +517,50 @@ describe('startTrial', () => {
         setScenario({ trial: 'eligible' });
         server.use(http.post('*/api/auth/trial/start', () => HttpResponse.error()));
         expect(await startTrial()).toBe('offline');
+    });
+});
+
+describe('a trial the server started stays visible', () => {
+    let trigger: jest.SpyInstance;
+    beforeEach(() => {
+        trigger = jest.spyOn(AppScheduler, 'trigger').mockResolvedValue(undefined as never);
+        useSubscriptionStore.setState({ serverTier: 'none' });
+        setScenario({ trial: 'eligible', tier: 'none' });
+    });
+    afterEach(() => trigger.mockRestore());
+
+    it('when the answer to the start is lost', async () => {
+        server.use(
+            http.post('*/api/auth/trial/start', () => {
+                setScenario({ trial: 'running', tier: 'individual' });
+                return HttpResponse.error();
+            }),
+        );
+        expect(await startTrial()).toBe('offline');
+        await waitFor(() => expect(getMeraAi()).toBe('on'));
+        await waitFor(() => expect(trigger).toHaveBeenCalledTimes(1));
+    });
+
+    it('when an offer read shows it running while the plan says off', async () => {
+        setScenario({ trial: 'running', tier: 'individual' });
+        await fetchTrialOffer();
+        expect(getMeraAi()).toBe('on');
+        await waitFor(() => expect(trigger).toHaveBeenCalledTimes(1));
+    });
+
+    it('not for the next account when the reader signs out during the start', async () => {
+        let release: () => void = () => undefined;
+        const held = new Promise<void>((resolve) => (release = resolve));
+        const cancel = (notifications as unknown as { cancelScheduledNotificationAsync: jest.Mock }).cancelScheduledNotificationAsync;
+        cancel.mockImplementationOnce(() => held);
+        const calls = cancel.mock.calls.length;
+        const start = startTrial();
+        await waitFor(() => expect(cancel.mock.calls.length).toBeGreaterThan(calls));
+        useUserStore.setState({ userId: 'someone-else' });
+        useSubscriptionStore.getState().reset();
+        release();
+        expect(await start).toBe('failed');
+        expect(useSubscriptionStore.getState().serverTier).toBeNull();
     });
 });
 

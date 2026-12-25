@@ -236,6 +236,21 @@ describe('For You while Mera AI is off', () => {
     }
   });
 
+  it('a start that succeeds after the reader was told otherwise opens Profile all the same', async () => {
+    setAccess('none', { eligible: true });
+    server.use(
+      http.post('*/api/auth/trial/start', () => {
+        setScenario({ trial: 'running', tier: 'individual' });
+        return HttpResponse.error();
+      }),
+    );
+    const view = await render(<FeedPages />);
+    await fireEvent.press(view.getByTestId('feed-locked-try'));
+    await waitFor(() => expect(view.getByTestId('tab-pages')).toBeTruthy());
+    await waitFor(() => expect(useAppSheet.getState().sheet).toEqual({ kind: 'fact' }));
+    expect(usePendingPageStore.getState().request?.page).toBe('profile');
+  });
+
   it('used: turns Try into Enable Mera AI, and never says why', async () => {
     setAccess('none', { eligible: true });
     // The offer read said eligible a moment ago; the start answers that another account used it.

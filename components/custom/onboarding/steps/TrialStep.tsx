@@ -4,7 +4,7 @@
 // still offers the trial.
 // Nothing here tracks who sees or taps it.
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -75,8 +75,12 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
         onDone();
     };
 
-    const small = height < 800;
-    const fieldHeight = small ? 344 : 432;
+    // More than a screen of text (large text): the picture shrinks first; the buttons never scroll.
+    const [tight, setTight] = useState(false);
+    const viewport = useRef(0);
+    const small = height < 800 || tight;
+    const blockHeight = tight ? 0 : small ? 344 : 432;
+    const fieldHeight = tight ? 300 : small ? 366 : 432;
     const count = articleCount ? new Intl.NumberFormat(i18n.language).format(articleCount) : null;
     const text = (size: number, color: string, weight: '500' | '600' | '700') =>
         ({ lineHeight: Math.ceil(size * 1.4), fontSize: size, color, fontWeight: weight, textAlign: 'center' }) as const;
@@ -106,9 +110,20 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
     );
 
     return (
-        <ScrollView style={styles.fill} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 12 }]} testID="onboarding-trial">
+        <View style={styles.fill}>
+        <ScrollView
+            style={styles.fill}
+            contentContainerStyle={styles.content}
+            onLayout={(e) => {
+                viewport.current = e.nativeEvent.layout.height;
+            }}
+            onContentSizeChange={(_w, content) => {
+                if (viewport.current && content > viewport.current + 1) setTight(true);
+            }}
+            testID="onboarding-trial"
+        >
             <TrialField clock={clock} width={width} height={fieldHeight} />
-            <View style={{ minHeight: fieldHeight, paddingTop: insets.top }}>
+            <View style={{ minHeight: blockHeight, paddingTop: insets.top }}>
                 <View style={[styles.bar, { flexDirection: dir.row }]}>
                     <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.back')} style={styles.back} testID="onboarding-back">
                         <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-left" size={28} color={c.ink2} style={{ transform: [{ scaleX: dir.mirror }] }} />
@@ -122,7 +137,7 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
                 <Text {...scale} accessibilityRole="header" style={[text(28, c.ink, '700'), styles.side]}>
                     {t('onboarding.v2.trial.title')}
                 </Text>
-                <View style={[styles.hero, styles.side]}>
+                <View style={[styles.hero, styles.side, tight && styles.heroTight]}>
                     <Cue clock={clock} from={CUE.number}>
                       <View accessible testID="setup-trial-figure">
                         {count ? (
@@ -146,7 +161,8 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
                 {row('news')}
                 {row('ai')}
             </View>
-            <View style={styles.buttons}>
+        </ScrollView>
+            <View style={[styles.buttons, { paddingBottom: insets.bottom + 12 }]}>
                 {noticeText ? (
                     <Text {...scale} accessibilityLiveRegion="polite" style={text(14, c.ink, '500')} testID="setup-trial-notice">
                         {noticeText}
@@ -167,7 +183,7 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
                 ) : null}
                 <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={busy} onPress={onWithout} />
             </View>
-        </ScrollView>
+        </View>
     );
 }
 
@@ -179,6 +195,7 @@ const styles = StyleSheet.create({
     back: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center' },
     optional: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 2, marginHorizontal: 12 },
     hero: { flex: 1, justifyContent: 'center', gap: 6, paddingBottom: 40 },
+    heroTight: { paddingTop: 20, paddingBottom: 12 },
     number: { letterSpacing: -1, fontVariant: ['tabular-nums'] },
     rows: { flexGrow: 1, justifyContent: 'center', gap: 8, paddingVertical: 8 },
     row: { alignItems: 'center', paddingHorizontal: 4, gap: 4 },
@@ -187,6 +204,6 @@ const styles = StyleSheet.create({
     rowText: { flex: 1 },
     pair: { gap: 4 },
     pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 2 },
-    buttons: { paddingHorizontal: 20, gap: 12 },
+    buttons: { paddingHorizontal: 20, paddingTop: 8, gap: 12 },
     tryBlock: { gap: 6 },
 });

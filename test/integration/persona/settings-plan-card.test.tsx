@@ -10,6 +10,7 @@ import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { toastManager } from '@/lib/toast-manager';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { initI18nEn } from '@/test/helpers';
 
 const mockStartTrial = jest.fn();
@@ -103,4 +104,19 @@ it('Free with On this phone is still Free: Try free stays and there is no meter'
     await act(async () => undefined);
     expect(screen.queryByTestId('reading-meter', { includeHiddenElements: true })).toBeNull();
     expect(screen.queryByTestId('reading-mode', { includeHiddenElements: true })).toBeNull();
+});
+
+it.each([
+    ['a start that ran out of time', true, "Unable to connect to the server. Check your connection and try again."],
+    ['a phone with no connection', false, "No connection. Try again when you're back online."],
+])('%s says so truly', async (_name, isConnected, text) => {
+    const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined as never);
+    free(true);
+    useNetworkStore.setState({ isConnected });
+    mockStartTrial.mockResolvedValue('offline');
+    await render(<SettingsUsageCard />);
+    await fireEvent.press(await button());
+    await waitFor(() => expect(info.mock.calls).toEqual([[text]]));
+    info.mockRestore();
+    useNetworkStore.setState({ isConnected: true });
 });

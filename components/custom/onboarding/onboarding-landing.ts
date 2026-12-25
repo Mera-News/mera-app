@@ -1,4 +1,4 @@
-// Where onboarding ends. It collects no facts, so a reader with Mera AI on (a paid plan, the trial, or
+// Where onboarding ends. It asks for no facts (it writes only the home one), so a reader with Mera AI on (a paid plan, the trial, or
 // enforcement still off) lands on For You's Profile page with the Add a fact sheet over it, the same
 // as after Try free; a reader with Mera AI off lands on the locked For You screen, or on Explore if they
 // chose "Continue without Mera AI" on setup's trial page (not the same offer twice in a row). The Feed tab

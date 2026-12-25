@@ -14,9 +14,11 @@ interface HourChipsProps {
   format: (hour: number) => string;
   onSelect: (hour: number) => void;
   onAdd: () => void;
+  /** The wheel under "+ Add" is open. */
+  addOpen: boolean;
 }
 
-export default function HourChips({ hours, selected, format, onSelect, onAdd }: HourChipsProps) {
+export default function HourChips({ hours, selected, format, onSelect, onAdd, addOpen }: HourChipsProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -46,6 +48,7 @@ export default function HourChips({ hours, selected, format, onSelect, onAdd }: 
         onPress={onAdd}
         accessibilityRole="button"
         accessibilityLabel={t('onboarding.v2.notify.addA11y')}
+        accessibilityState={{ expanded: addOpen }}
         style={[styles.chip, { borderColor: colors.line, borderStyle: 'dashed' }]}
         testID="hour-picker-add"
       >

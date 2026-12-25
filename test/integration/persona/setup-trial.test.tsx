@@ -3,7 +3,7 @@
 // database. Faked: the trial start itself, the model and the reminder page.
 import React from 'react';
 import * as ReactNative from 'react-native';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
@@ -273,8 +273,20 @@ it('keeps the small layout up to 800 pt', async () => {
     const size = jest.spyOn(require('react-native/Libraries/Utilities/useWindowDimensions'), 'default' as never).mockReturnValue({ width: 360, height: 740, scale: 3, fontScale: 1 } as never);
     await openAt('trial');
     await onTrial();
-    expect(tree('setup-trial-field')).toHaveStyle({ height: 344 });
+    expect(tree('setup-trial-field')).toHaveStyle({ height: 366 });
     size.mockRestore();
+});
+
+it('with more than a screen of text the picture shrinks and both buttons stay outside the scroll', async () => {
+    await openAt('trial');
+    await onTrial();
+    const scroll = screen.getByTestId('onboarding-trial');
+    expect(within(scroll).queryByTestId('setup-trial-try')).toBeNull();
+    expect(within(scroll).queryByTestId('setup-trial-continue')).toBeNull();
+    expect(screen.getByTestId('setup-trial-continue')).toBeTruthy();
+    await fireEvent(scroll, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 500 } } });
+    await fireEvent(scroll, 'contentSizeChange', 390, 900);
+    expect(tree('setup-trial-field')).toHaveStyle({ height: 300 });
 });
 
 it('a screen reader gets each figure and its line as one stop, and no picture', async () => {

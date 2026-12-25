@@ -95,3 +95,22 @@ it('a stored time opens with the wheel closed and Continue there; removing the l
   await fireEvent.press(screen.getByTestId('hour-picker-remove'));
   expect(screen.getByTestId('hour-picker-save')).toBeTruthy();
 });
+
+it('a second tap on "+ Add" closes the wheel: the saved time stays and Continue is back', async () => {
+  mockSettings.osRefused = false;
+  const set = jest.fn();
+  await render(
+    <ContinueContext.Provider value={{ set }}>
+      <NotificationsStep {...props} />
+    </ContinueContext.Provider>,
+  );
+  await fireEvent.press(screen.getByTestId('hour-picker-save'));
+  const add = () => screen.getByTestId('hour-picker-add');
+  expect(add().props.accessibilityState).toEqual({ expanded: false });
+  await fireEvent.press(add());
+  expect(add().props.accessibilityState).toEqual({ expanded: true });
+  await fireEvent.press(add());
+  expect(screen.queryByTestId('hour-picker-save')).toBeNull();
+  expect(screen.getByTestId('hour-picker-8')).toBeTruthy();
+  expect(set.mock.calls.at(-1)?.[0]).not.toBeNull();
+});

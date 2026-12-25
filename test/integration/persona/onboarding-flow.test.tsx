@@ -110,7 +110,12 @@ const back = async () => {
     await act(async () => void backHandlers[backHandlers.length - 1]?.({} as never));
 };
 /** A second tap right behind the first. */
-const tapAgain = async (id: string) => act(async () => void fireEvent.press(screen.getByTestId(id)));
+const tapAgain = async (id: string) => {
+    // The clock holds still, so a stall between the taps cannot outlast the lock.
+    const still = jest.spyOn(Date, 'now').mockReturnValue(Date.now());
+    await act(async () => void fireEvent.press(screen.getByTestId(id)));
+    still.mockRestore();
+};
 /** Whether the setup is the screen on top; `blur` covers it with another. */
 let focused = true;
 const redraws = new Set<() => void>();
@@ -391,6 +396,23 @@ describe('a quick double tap', () => {
         await onPage('trust');
         await back();
         await act(async () => void backHandlers[backHandlers.length - 1]?.({} as never));
+        await onPage('alsoRead');
+    });
+
+    it('the lock counts from the drawn page, so a slow redraw does not let the second tap through', async () => {
+        await open();
+        await onPage('live');
+        await settle();
+        let now = Date.now();
+        const clock = jest.spyOn(Date, 'now').mockImplementation(() => now);
+        await act(async () => {
+            void fireEvent.press(screen.getByTestId('onboarding-skip'));
+            now += 400; // the redraw takes this long
+        });
+        await onPage('alsoRead');
+        now += 10;
+        await act(async () => void fireEvent.press(screen.getByTestId('onboarding-skip')));
+        clock.mockRestore();
         await onPage('alsoRead');
     });
 

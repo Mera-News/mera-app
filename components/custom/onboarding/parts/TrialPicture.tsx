@@ -45,8 +45,6 @@ const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: '
 const FIELD = require('@/assets/images/setup-trial/field.png') as ImageSourcePropType;
 const FIELD_WIDTH = 440;
 const FIELD_HEIGHT = 432;
-/** On a small phone the number sits higher, so the picture goes up with it. */
-const SMALL_LIFT = -66;
 const WIPE_MS = 950;
 /** The points' colour in the drawing. */
 const POINT = { dark: '#66666C', light: '#A2A2AA' } as const;
@@ -78,7 +76,8 @@ export function TrialField({ clock, width, height }: { clock: SharedValue<number
                             width: pictureWidth,
                             height: (pictureWidth * FIELD_HEIGHT) / FIELD_WIDTH,
                             marginLeft: (width - pictureWidth) / 2,
-                            marginTop: height < FIELD_HEIGHT ? SMALL_LIFT : 0,
+                            // A shorter field moves the picture up: its bottom fade is never cut off.
+                            marginTop: Math.min(0, height - FIELD_HEIGHT),
                             tintColor: POINT[mode],
                         }}
                     />

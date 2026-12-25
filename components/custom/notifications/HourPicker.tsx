@@ -1,6 +1,7 @@
 // When Mera may notify, for the onboarding step and Settings > Notifications (owner: one picker). One
 // hour wheel with Save under it; Save works at once for the hour shown, adds it and closes the
-// wheel. Saved hours show as chips ending in "+ Add", which reopens the wheel on the next free hour; a
+// wheel. Saved hours show as chips ending in "+ Add", which reopens the wheel on the next free hour (in
+// setup a second tap closes it); a
 // tapped chip offers Remove. It saves nothing itself: the host gets the new sorted list, and `onSave`
 // after each Save (onboarding asks for permission there).
 // Times show in the phone's 12 or 24 hour setting and the language's digits.
@@ -54,6 +55,8 @@ export default function HourPicker({ hours, onChange, onSave, onWheelChange }: H
 
   // "+ Add" reopens the wheel on the wheel's hour, or the next free hour after it when that one is taken.
   const add = () => {
+    // Setup only: its Continue is away while the wheel is open, so "+ Add" also closes it.
+    if (onWheelChange && wheelOpen) return setWheelOpen(false);
     const free = Array.from({ length: 24 }, (_, i) => (wheelHour + i) % 24).find((h) => !hours.includes(h));
     if (free === undefined) return;
     setWheelHour(free);
@@ -76,6 +79,7 @@ export default function HourPicker({ hours, onChange, onSave, onWheelChange }: H
           format={format}
           onSelect={(h) => setSelected(h === selected ? null : h)}
           onAdd={add}
+          addOpen={wheelOpen}
         />
       ) : null}
       {wheelOpen ? (
