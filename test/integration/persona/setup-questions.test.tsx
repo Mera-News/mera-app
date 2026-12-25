@@ -184,17 +184,11 @@ describe('editing the home', () => {
 });
 
 describe('the country blank', () => {
-    it('a focused blank offers Hide keyboard, which dismisses it and goes away with the keyboard', async () => {
-        const dismiss = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => undefined);
+    it('a check stands beside the blank and picks what Return would', async () => {
         await place('live');
-        const input = screen.getByTestId('onboarding-country-field-input');
-        expect(screen.queryByLabelText('Hide keyboard')).toBeNull();
-        await fireEvent(input, 'focus');
-        await fireEvent.press(screen.getByLabelText('Hide keyboard'));
-        expect(dismiss).toHaveBeenCalled();
-        await fireEvent(input, 'blur');
-        expect(screen.queryByLabelText('Hide keyboard')).toBeNull();
-        dismiss.mockRestore();
+        await open('onboarding-country', 'germ');
+        await fireEvent.press(screen.getByTestId('onboarding-country-field-check'));
+        await waitFor(() => expect(addCountry).toHaveBeenCalledWith('DE', { home: true }));
     });
 
     it('puts the phone’s region first among matches', async () => {

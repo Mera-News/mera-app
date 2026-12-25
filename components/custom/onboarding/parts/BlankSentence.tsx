@@ -31,7 +31,7 @@ export function splitSentence(template: string): { before: string; after: string
     return { before: (head ?? '').trim(), after: rest.join(' ').trim() };
 }
 
-interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' | 'autoFocus' | 'returnKeyType' | 'autoCapitalize' | 'onSubmitEditing'> {
+interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' | 'autoFocus' | 'returnKeyType' | 'autoCapitalize'> {
     template: string;
     value: string;
     onChangeText: (text: string) => void;
@@ -46,6 +46,8 @@ interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' |
     /** Drawn inside the blank before the field (Sources' publication chips). */
     lead?: React.ReactNode;
     testID?: string;
+    /** Return and the round check both call it. */
+    onSubmitEditing?: () => void;
 }
 
 export default function BlankSentence({
@@ -61,6 +63,7 @@ export default function BlankSentence({
     testID,
     onFocus,
     onBlur,
+    onSubmitEditing,
     ...inputProps
 }: BlankSentenceProps) {
     const { t } = useTranslation();
@@ -68,7 +71,8 @@ export default function BlankSentence({
     const dir = useOnboardingDirection();
     const [focused, setFocused] = React.useState(false);
     // Typed text is a draft: a Restart tap must not drop it (a no-op on the restart-blocked onboarding route).
-    useRestartHold(editable && !!value.trim(), 'draft:blank-sentence', 'hard');
+    const filled = !!value.trim();
+    useRestartHold(editable && filled, 'draft:blank-sentence', 'hard');
     const { before, after } = splitSentence(template);
     const text = [styles.text, { color: colors.ink }, dir.text];
     const hidden = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
@@ -80,7 +84,7 @@ export default function BlankSentence({
                     {before}
                 </Text>
             ) : null}
-            <View style={[styles.line, { flexDirection: dir.row }]}>
+            <View style={[styles.line, { flexDirection: dir.row }]} testID={testID ? `${testID}-line` : undefined}>
                 <View
                     style={[styles.blank, { flexDirection: dir.row, borderBottomColor: focused ? colors.ink : colors.ink3 }]}
                     testID={testID ? `${testID}-blank` : undefined}
@@ -119,18 +123,28 @@ export default function BlankSentence({
                         }}
                         style={[styles.input, { color: colors.ink }, dir.text]}
                         testID={testID ? `${testID}-input` : undefined}
+                        onSubmitEditing={() => onSubmitEditing?.()}
                         {...inputProps}
                     />
                 </View>
-                {focused ? (
+                {editable ? (
                     <Pressable
-                        onPress={Keyboard.dismiss}
+                        // Not dismissing after the handler: the publication list closes on blur, and each handler
+                        // puts the keyboard away itself once it takes the words.
+                        onPress={() => (filled && onSubmitEditing ? onSubmitEditing() : Keyboard.dismiss())}
+                        disabled={!filled && !focused}
                         accessibilityRole="button"
-                        accessibilityLabel={t('onboarding.v2.top.hideKeyboard')}
-                        style={styles.hide}
-                        testID={testID ? `${testID}-hide-keyboard` : undefined}
+                        accessibilityLabel={t('common.done')}
+                        accessibilityState={{ disabled: !filled && !focused }}
+                        style={styles.check}
+                        testID={testID ? `${testID}-check` : undefined}
                     >
-                        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="keyboard-hide" size={24} color={colors.ink2} />
+                        <View
+                            style={[styles.circle, { borderColor: filled ? colors.ink : colors.ink3 }, filled && { backgroundColor: colors.ink }]}
+                            testID={testID ? `${testID}-check-circle` : undefined}
+                        >
+                            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={22} color={filled ? colors.base : colors.ink3} />
+                        </View>
                     </Pressable>
                 ) : null}
             </View>
@@ -174,7 +188,8 @@ const styles = StyleSheet.create({
     line: { alignItems: 'flex-end', gap: 12 },
     blank: { flex: 1, alignItems: 'center', borderBottomWidth: 2, gap: 6, flexWrap: 'wrap' },
     input: { flex: 1, minWidth: 80, fontSize: FONT, lineHeight: LINE, fontWeight: '600', paddingVertical: 2, paddingHorizontal: 0 },
-    hide: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+    check: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+    circle: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
     caret: { width: 2, height: FONT },
     hint: { position: 'absolute', left: 0, right: 0, bottom: 2 },
 });
