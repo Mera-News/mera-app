@@ -111,6 +111,18 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
 
     return (
         <View style={styles.fill}>
+            {/* The field and the bar stand still: scrolled text never reaches the status bar. */}
+            <TrialField clock={clock} width={width} height={fieldHeight} />
+            <View style={[styles.bar, { flexDirection: dir.row, marginTop: insets.top }]}>
+                <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.back')} style={styles.back} testID="onboarding-back">
+                    <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-left" size={28} color={c.ink2} style={{ transform: [{ scaleX: dir.mirror }] }} />
+                </Pressable>
+                <View style={[styles.optional, { borderColor: c.line, backgroundColor: c.base }]}>
+                    <Text {...scale} style={text(14, c.ink, '600')}>
+                        {t('onboarding.v2.trial.optional')}
+                    </Text>
+                </View>
+            </View>
         <ScrollView
             style={styles.fill}
             contentContainerStyle={styles.content}
@@ -122,18 +134,7 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
             }}
             testID="onboarding-trial"
         >
-            <TrialField clock={clock} width={width} height={fieldHeight} />
-            <View style={{ minHeight: blockHeight, paddingTop: insets.top }}>
-                <View style={[styles.bar, { flexDirection: dir.row }]}>
-                    <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.back')} style={styles.back} testID="onboarding-back">
-                        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-left" size={28} color={c.ink2} style={{ transform: [{ scaleX: dir.mirror }] }} />
-                    </Pressable>
-                    <View style={[styles.optional, { borderColor: c.line, backgroundColor: c.base }]}>
-                        <Text {...scale} style={text(14, c.ink, '600')}>
-                            {t('onboarding.v2.trial.optional')}
-                        </Text>
-                    </View>
-                </View>
+            <View style={{ minHeight: Math.max(0, blockHeight - insets.top - ROUND_SIZE) }}>
                 <Text {...scale} accessibilityRole="header" style={[text(28, c.ink, '700'), styles.side]}>
                     {t('onboarding.v2.trial.title')}
                 </Text>

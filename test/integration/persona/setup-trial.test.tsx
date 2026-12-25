@@ -284,6 +284,9 @@ it('with more than a screen of text the picture shrinks and both buttons stay ou
     expect(within(scroll).queryByTestId('setup-trial-try')).toBeNull();
     expect(within(scroll).queryByTestId('setup-trial-continue')).toBeNull();
     expect(screen.getByTestId('setup-trial-continue')).toBeTruthy();
+    // Nor does the way back ride up under the status bar.
+    expect(within(scroll).queryByTestId('onboarding-back')).toBeNull();
+    expect(screen.getByTestId('onboarding-back')).toBeTruthy();
     await fireEvent(scroll, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 500 } } });
     await fireEvent(scroll, 'contentSizeChange', 390, 900);
     expect(tree('setup-trial-field')).toHaveStyle({ height: 300 });
