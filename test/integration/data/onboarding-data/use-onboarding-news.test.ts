@@ -5,7 +5,7 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { __resetWorldTopicsSupport } from '@/lib/article-service';
 import { addFact } from '@/lib/database/services/fact-service';
-import { stampChecked } from '@/lib/database/services/tracked-story-service';
+import { getTrackedStoryById, stampChecked } from '@/lib/database/services/tracked-story-service';
 import { followOnboardingStory, saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { __resetOnboardingBackgroundForTests } from '@/lib/onboarding-data/background';
 import { useOnboardingNews } from '@/lib/onboarding-data/use-onboarding-news';
@@ -114,4 +114,65 @@ it('a follow with no news keeps looking until a sync that started after it has f
         await stampChecked(follow()!.storyId!);
     });
     await waitFor(() => expect(follow()?.status).toBe('empty'));
+});
+
+describe('the articles a new follow brings in', () => {
+    const ago = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
+    const at = (h: number, over: Partial<ForYouSuggestion> = {}) => row({ createdAt: ago(h), firstPubDate: ago(h), ...over });
+
+    /** Follow a story, and record every list of article ids the page drew, repeats left out. */
+    async function follow() {
+        useSchedulerStore.setState({ taskStartedAt: {}, taskLastRun: {} });
+        useForYouStore.setState({ suggestions: [] });
+        const drawn: string[][] = [];
+        const { result } = await renderHook(() => {
+            const news = useOnboardingNews();
+            const ids = (news.groups.find((g) => g.kind === 'follow')?.cards ?? []).map((c) => (c.kind === 'row' ? c.suggestion._id : ''));
+            if (ids.length > 0 && ids.join() !== drawn.at(-1)?.join()) drawn.push(ids);
+            return news;
+        });
+        await act(async () => {
+            await followOnboardingStory({ label: 'Dutch election', searchText: 'Dutch election' });
+        });
+        const group = () => result.current.groups.find((g) => g.kind === 'follow');
+        await waitFor(() => expect(group()?.status).toBe('loading'));
+        const story = (await getTrackedStoryById(group()!.storyId!))!;
+        return { drawn, group, matchedTopics: [{ topicId: story.topicId!, text: 'Dutch election' }] };
+    }
+
+    it('come in once, as the final list, although they are fetched in batches', async () => {
+        const { drawn, group, matchedTopics } = await follow();
+        const started = Date.now();
+        await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': started } }));
+
+        const first = [at(5, { matchedTopics }), at(6, { matchedTopics, storyKey: 'k' })];
+        await setRows(first);
+        // The next batch: a newer article, and a newer copy of one already fetched.
+        const second = [at(1, { matchedTopics }), at(2, { matchedTopics, storyKey: 'k' })];
+        await setRows([...first, ...second]);
+
+        await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': null }, taskLastRun: { 'feed-sync': started + 2 } }));
+        await act(async () => {
+            while (Date.now() <= started) await new Promise((r) => setTimeout(r, 2));
+            await stampChecked(group()!.storyId!);
+        });
+        await waitFor(() => expect(group()?.status).toBe('ready'));
+        expect(drawn).toEqual([[second[0]._id, second[1]._id, first[0]._id]]);
+    });
+
+    it('stay where they are when the search is slow: later finds go below them', async () => {
+        const { drawn, group, matchedTopics } = await follow();
+        const first = [at(5, { matchedTopics }), at(6, { matchedTopics, storyKey: 'k' })];
+        await setRows(first);
+        const now = Date.now();
+        jest.spyOn(Date, 'now').mockImplementation(() => now + 8_000);
+        await waitFor(() => expect(group()?.status).toBe('ready'));
+
+        const newer = at(1, { matchedTopics });
+        await setRows([...first, newer, at(2, { matchedTopics, storyKey: 'k' })]);
+        // Opening one marks it read: it keeps its place too.
+        await setRows([{ ...first[0], status: 'already_read' }, first[1], newer]);
+        const ids = first.map((r) => r._id);
+        expect(drawn).toEqual([ids, [...ids, newer._id]]);
+    });
 });
