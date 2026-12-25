@@ -8,15 +8,12 @@ import type { OnboardingCounts } from './onboarding-step';
 export interface StepProps {
     userId: string;
     counts: OnboardingCounts;
-    /** The derived news groups, for steps that read them ("I read" seeds its outlets from them). */
+    /** The derived news groups, for the step that shows a follow's news. */
     news: OnboardingNews;
-    /** Which of the two follow or fact pages this is; absent (read as 1) on every other step. */
+    /** Which of the two fact pages this is; absent (read as 1) on every other step. */
     nth?: 1 | 2;
     /** Move to the next page. A step calls it only after its own save resolved. */
     onDone: () => void;
-    /** For a step with inline news (country, follow): false until its news is on screen (cards, or an
-     *  empty or failed group), so Continue stays hidden until then. */
-    newsSettled?: boolean;
     /** The hottest stories to follow, asked once the country's headlines are in (follow pages read it). */
     hotTopics?: HotTopics;
 }
