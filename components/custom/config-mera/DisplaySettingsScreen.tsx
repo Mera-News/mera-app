@@ -1,6 +1,6 @@
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import { setFeedMinimap, useFeedMinimap } from '@/components/custom/feed/feed-view-prefs';
-import { TAB_LABEL_KEYS, tabOrderFor } from '@/components/custom/nav/page-registry';
+import { TAB_LABEL_KEYS, TAB_ORDER } from '@/components/custom/nav/page-registry';
 import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Pressable } from '@/components/ui/pressable';
@@ -13,7 +13,6 @@ import MeraButtonLookPicker from '@/components/custom/mera-button/MeraButtonLook
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { useStartupTabStore } from '@/lib/stores/startup-tab-store';
 import { useTextScaleStore } from '@/lib/stores/text-scale-store';
-import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useAppearanceSetting } from '@/lib/theme/theme-store';
 import { useColors, type ThemeMode } from '@/lib/theme/tokens';
 import { TEXT_SCALE_LABEL_KEYS, TEXT_SCALE_STEPS, type TextScale } from '@/lib/algorithms/scale';
@@ -52,7 +51,6 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const setTextScale = useTextScaleStore((s) => s.setScale);
   const blurImages = useBlurImagesStore((s) => s.blurImages);
   const setBlurImages = useBlurImagesStore((s) => s.setBlurImages);
-  const startupTabs = tabOrderFor(useMeraAi());
   const startupTab = useStartupTabStore((s) => s.startupTab);
   const setStartupTab = useStartupTabStore((s) => s.setStartupTab);
   const minimap = useFeedMinimap();
@@ -202,7 +200,7 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
 
       <BottomSheet testID="startup-tab-sheet" open={pickerOpen} onClose={() => setPickerOpen(false)}>
         <Group>
-          {startupTabs.map((tab) => {
+          {TAB_ORDER.map((tab) => {
             const label = t(TAB_LABEL_KEYS[tab]);
             const active = tab === startupTab;
             return (

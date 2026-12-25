@@ -7,7 +7,7 @@
 //   mounts as the access flips and takes the one-shot Profile request.
 // - No trial on offer: "Enable Mera AI" opens the RevenueCat paywall. Why there is none is never said.
 // - Offer not known yet: the button's place is held empty, so an offer never appears and goes away.
-// - "No, I'll use the free version", always there under the main button, opens Stories.
+// - "No, I'll use the free version", always there under the main button, opens Explore.
 // - Offline and failed say so, above the buttons so these stay put, and keep Try; there is no retry daemon.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and
@@ -163,8 +163,8 @@ export default function LockedForYou() {
           ) : (
             <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
           )}
-          {/* Off while the trial starts: its success would pull the reader back from Stories to Profile. */}
-          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary busy={busy} onPress={() => navigateToPage('stories')} />
+          {/* Off while the trial starts: its success would pull the reader back from Explore to Profile. */}
+          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary busy={busy} onPress={() => navigateToPage('world')} />
         </View>
         {/* The link's place is kept, so the buttons do not move when the phone check answers. */}
         <View style={{ minHeight: 44, marginTop: 8 }}>

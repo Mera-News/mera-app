@@ -65,27 +65,20 @@ it('declares For you, Stories, Explore, Library, Settings in that order, For you
 });
 
 const names = () => lastRender().map((t) => t.name);
-const FREE = ['stories', 'world', 'feed', 'library', 'you'];
+const ORDER = ['feed', 'stories', 'world', 'library', 'you'];
 
-it('opens a Free reader on Stories: Stories, Explore, For you, Library, Settings', async () => {
-  useSubscriptionStore.setState({ serverTier: 'none' });
-  await render(<AppLayout />);
-  expect(names()).toEqual(FREE);
-});
-
-it.each(['individual', null])('keeps For you first for server tier %s', async (serverTier) => {
+// Which tab opens is the route the gate replaces to (startup-tab.ts), never the trigger order.
+it.each(['none', 'individual', null])('has the same order, For you first, for server tier %s', async (serverTier) => {
   useSubscriptionStore.setState({ serverTier });
   await render(<AppLayout />);
-  expect(names()).toEqual(['feed', 'stories', 'world', 'library', 'you']);
+  expect(names()).toEqual(ORDER);
 });
 
-it('never reorders while mounted when access flips', async () => {
+it('keeps that order when access flips while mounted', async () => {
   useSubscriptionStore.setState({ serverTier: 'none' });
   await render(<AppLayout />);
-  mockTriggers.length = 0;
   await act(() => useSubscriptionStore.setState({ serverTier: 'individual' }));
-  await act(() => setTabDot('world', true));
-  expect(names()).toEqual(FREE);
+  expect(names()).toEqual(ORDER);
 });
 
 it('gives every tab item its name as the label, and says when it has a dot', async () => {

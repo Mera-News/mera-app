@@ -55,7 +55,7 @@ export const useStartupTabStore = create<StartupTabState>()((set) => ({
       let startupTab = parseStartupTab(raw);
       if (!raw) {
         await hydrateMeraAi();
-        if (getMeraAi() === 'off') startupTab = 'stories';
+        if (getMeraAi() === 'off') startupTab = 'world';
       }
       set(picks === before ? { startupTab, hydrated: true } : { hydrated: true });
     } catch (err) {

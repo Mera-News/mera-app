@@ -355,19 +355,19 @@ describe('the free version button on the locked screen', () => {
   it.each([
     ['the trial is on offer', true, 'feed-locked-try'],
     ['there is no trial', false, 'feed-locked-enable'],
-  ])('sits under the main button and opens Stories when %s', async (_name, eligible, main) => {
+  ])('sits under the main button and opens Explore when %s', async (_name, eligible, main) => {
     setAccess('none', { eligible });
     const view = await render(<FeedPages />);
     const buttons = view.getAllByRole('button').map((b) => b.props.testID);
     expect(buttons).toEqual([main, 'feed-locked-use-free']);
     const button = view.getByRole('button', { name: "No, I'll use the free version" });
     await fireEvent.press(button);
-    expect(consumePendingPage('stories')?.page).toBe('stories');
+    expect(consumePendingPage('world')?.page).toBe('world');
     expect(router.navigate).toHaveBeenCalledTimes(1);
-    expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain('stories');
+    expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain('world');
   });
 
-  it('waits while the trial starts, so the start cannot pull the reader back from Stories', async () => {
+  it('waits while the trial starts, so the start cannot pull the reader back from Explore', async () => {
     setAccess('none', { eligible: true });
     let start: () => void = () => undefined;
     const held = new Promise<void>((resolve) => (start = resolve));
@@ -379,12 +379,12 @@ describe('the free version button on the locked screen', () => {
     await act(async () => { void fireEvent.press(view.getByTestId('feed-locked-try')); });
     await fireEvent.press(view.getByTestId('feed-locked-use-free'));
     expect(router.navigate).not.toHaveBeenCalled();
-    expect(consumePendingPage('stories')).toBeNull();
+    expect(consumePendingPage('world')).toBeNull();
 
     await act(async () => start());
     await waitFor(() => expect(view.getByText('Something went wrong. Try again.')).toBeTruthy());
     await fireEvent.press(view.getByTestId('feed-locked-use-free'));
-    expect(consumePendingPage('stories')?.page).toBe('stories');
+    expect(consumePendingPage('world')?.page).toBe('world');
   });
 
   it('is never there for a paid plan or a running trial', async () => {

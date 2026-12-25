@@ -48,7 +48,7 @@ export function parseStartupTab(raw: string | null | undefined): StartupTab {
 }
 
 /**
- * Which tab route should open on launch: a stored pick, else Stories on Free,
+ * Which tab route should open on launch: a stored pick, else Explore on Free,
  * else World for a reader with no facts, no topics and no places (their Feed
  * has nothing to fetch; a place alone syncs, D1), else the default (the Feed,
  * D3). Read at cold launch only, straight from the DB, so no tab flashes.
@@ -58,12 +58,12 @@ export function parseStartupTab(raw: string | null | undefined): StartupTab {
  */
 export async function readStartupTab(): Promise<StartupTab> {
   try {
-    // Before every return: the tab bar reads access once, when it mounts. A failed read
-    // leaves it unknown and must not cost the reader their pick.
+    // Before every return, so For you mounts already knowing whether it is locked. A failed
+    // read leaves access unknown and must not cost the reader their pick.
     await hydrateMeraAi().catch(() => undefined);
     const stored = await getSetting(STARTUP_TAB_SETTING_KEY);
     if (stored) return parseStartupTab(stored);
-    if (getMeraAi() === 'off') return 'stories';
+    if (getMeraAi() === 'off') return 'world';
     if (
       !(await hasAnyFacts()) &&
       (await countActiveTopicsIncludingStaged()) === 0 &&

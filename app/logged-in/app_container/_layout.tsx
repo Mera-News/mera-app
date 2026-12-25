@@ -6,13 +6,12 @@ import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ModelDownloadBanner from '@/components/custom/ModelDownloadBanner';
 import { setTabDot, useTabDot } from '@/components/custom/nav/current-surface';
-import { TAB_LABEL_KEYS, tabOrderFor, type TabId } from '@/components/custom/nav/page-registry';
+import { TAB_LABEL_KEYS, TAB_ORDER, type TabId } from '@/components/custom/nav/page-registry';
 import { useStoriesDot } from '@/components/custom/tracked-stories/use-stories-dot';
 import { useStarredPublicationsSync } from '@/components/custom/cards/use-starred-publications-sync';
 import { observeUnreadCount } from '@/lib/database/services/notification-service';
 import { useChecksUnseen } from '@/lib/stores/fact-checks-store';
 import { useFloatingChatShown } from '@/lib/stores/floating-chat-store';
-import { getMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 import { type ReactElement, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -75,11 +74,9 @@ export default function AppLayout() {
     useEffect(() => setTabDot('library', checksUnseen), [checksUnseen]);
     const libraryDot = dot.library || unread;
 
-    // Trigger order defines both the tab order AND the initial route: the first
-    // one is selected on first mount, and Android Back on another tab returns to
-    // it (backBehavior 'initialRoute'). Read once per mount, never live:
-    // expo-router remounts the native tabs when the names change order.
-    const [order] = useState(() => tabOrderFor(getMeraAi()));
+    // Trigger order is the tab order, and Android Back on another tab returns to
+    // the first (backBehavior 'initialRoute'). Which tab OPENS is the route the
+    // gate replaces to (lib/navigation/startup-tab.ts), not this order.
     // Real Triggers with no wrapper: expo-router drops any other child type.
     const triggers: Record<TabId, ReactElement> = {
         feed: (
@@ -152,8 +149,7 @@ export default function AppLayout() {
                     disableHiddenAnimation
                 >
                     {/* Five tabs: For you, Stories, Explore, Library,
-                        Settings (folders feed, stories, world, library, you;
-                        Free readers get Stories, Explore, For you first),
+                        Settings (folders feed, stories, world, library, you),
                         each with its own Stack. `disableScrollToTop` because the
                         tab's visible page handles a re-tap in JS (TabPages +
                         nav/page-scroll: scroll up, then refresh where the page
@@ -161,7 +157,7 @@ export default function AppLayout() {
                         with a screen pushed in the tab's stack (One interest,
                         a View-all) pops back to the pages. SF Symbols and the
                         Material font only, so an icon change ships OTA. */}
-                    {order.map((tab) => triggers[tab])}
+                    {TAB_ORDER.map((tab) => triggers[tab])}
                 </NativeTabs>
             </ErrorBoundary>
             {/* No bell: notices live in Library > Inbox, and the Library

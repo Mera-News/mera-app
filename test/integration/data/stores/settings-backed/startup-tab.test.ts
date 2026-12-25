@@ -114,16 +114,16 @@ describe('readStartupTab (the cold-start router, before hydration)', () => {
 });
 
 describe('a Free reader', () => {
-  it('opens Stories with no pick, with or without facts', async () => {
+  it('opens Explore with no pick, with or without facts', async () => {
     free();
-    await expect(readStartupTab()).resolves.toBe('stories');
+    await expect(readStartupTab()).resolves.toBe('world');
     await addFact('I follow Formula 1 racing');
-    await expect(readStartupTab()).resolves.toBe('stories');
+    await expect(readStartupTab()).resolves.toBe('world');
   });
 
   it('is known from the stored last answer on a cold start', async () => {
     await setSetting('last_known_subscription_tier', 'none');
-    await expect(readStartupTab()).resolves.toBe('stories');
+    await expect(readStartupTab()).resolves.toBe('world');
   });
 
   it.each(['feed', 'library'])('keeps a pick of %s', async (tab) => {
@@ -168,10 +168,10 @@ describe('a Free reader', () => {
     expect(store.getState().startupTab).toBe('feed');
   });
 
-  it('is shown Stories by the picker, and a pick persists', async () => {
+  it('is shown Explore by the picker, and a pick persists', async () => {
     free();
     await store.getState().hydrate();
-    expect(store.getState()).toMatchObject({ startupTab: 'stories', hydrated: true });
+    expect(store.getState()).toMatchObject({ startupTab: 'world', hydrated: true });
 
     store.getState().setStartupTab('feed');
     expect(await persisted(KEY)).toBe('feed');
@@ -186,6 +186,14 @@ describe('a Free reader', () => {
     store.getState().setStartupTab('feed');
     await hydrating;
     expect(store.getState()).toMatchObject({ startupTab: 'feed', hydrated: true });
+  });
+});
+
+describe('a reader with Mera AI on', () => {
+  it('opens For you with no pick', async () => {
+    useSubscriptionStore.setState({ serverTier: 'individual' });
+    await addFact('I follow Formula 1 racing');
+    await expect(readStartupTab()).resolves.toBe('feed');
   });
 });
 
