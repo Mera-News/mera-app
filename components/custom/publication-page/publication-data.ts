@@ -17,6 +17,7 @@ import {
 } from '@/lib/database/services/publication-visit-service';
 import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
 import { setNotPreferredWithUndo } from '@/components/custom/publication-preferences/set-not-preferred';
+import { ensurePublicationTabs } from '@/lib/explore/publication-tabs';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { toastManager } from '@/lib/toast-manager';
 import { useTranslation } from 'react-i18next';
@@ -96,6 +97,8 @@ export function usePublicationPref(hints: PublicationNameHints, countryAlpha3?: 
             setBusy(true);
             const refused = () => toastManager.showInfo(t('you.sources.saveError'));
             const write = async (): Promise<boolean> => {
+                // The tabs are filled from the stars once: fill them before a star changes.
+                await ensurePublicationTabs();
                 // A tap can land before the profile answers, when `names` is only
                 // the name that opened the page.
                 const all = hints.publisherId

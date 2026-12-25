@@ -157,6 +157,17 @@ describe('follow and unfollow a publication', () => {
         expect(await getPreferenceKind('NOS')).toBe('none');
     });
 
+    it('Undo keeps a reorder made while the toast was up', async () => {
+        await tabService.addPublicationTab(PUB);
+        usePageOrderStore.setState({ stored: ['world', 'country:DE', 'pub:pub-1', 'country:NL'] });
+        const toast = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => undefined);
+        await removeExplorePageWithUndo({ kind: 'publication', id: 'pub:pub-1', pub: PUB }, 'Der Spiegel', i18n.t, ports(), []);
+        usePageOrderStore.setState({ stored: ['country:NL', 'country:DE', 'world'] });
+        await toast.mock.calls[0][0].onUndo();
+        expect(usePageOrderStore.getState().stored).toEqual(['country:NL', 'country:DE', 'pub:pub-1', 'world']);
+        toast.mockRestore();
+    });
+
     it('followWithTab gives both, and its undo takes back both', async () => {
         const res = await followWithTab(PUB);
         expect(res.changed).toBe(true);

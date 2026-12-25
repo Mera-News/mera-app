@@ -106,9 +106,16 @@ async function change(job: () => Promise<boolean>): Promise<boolean> {
     }
 }
 
+/** A tab kept by name takes its id once known: the publisher's source names may change later. */
+async function keepKnownIds(): Promise<void> {
+    const entries = await readOrMove();
+    const known = entries.map((e) => (e.publisherId ? e : { ...e, publisherId: idOf(e) }));
+    if (known.some((e, i) => e.publisherId !== entries[i].publisherId)) await save(known);
+}
+
 export async function ensurePublicationTabs(): Promise<void> {
     try {
-        await queued(readOrMove);
+        await queued(keepKnownIds);
     } catch (error) {
         // No row is left behind, so the next launch tries again.
         logger.captureException(new Error(`explore tabs not moved (${(error as Error)?.name})`), {

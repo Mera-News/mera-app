@@ -10,6 +10,7 @@ import { usePublicationPref } from '@/components/custom/publication-page/publica
 import { usePublicationPage } from '@/components/custom/publication-page/usePublicationPage';
 import { __resetPublisherOrderSupport } from '@/lib/article-service';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
+import { getSetting } from '@/lib/database/services/setting-service';
 import { getPreferenceKind, setPreferenceKind, setScopePreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { __resetPublicationProfileSession } from '@/lib/publication-profile-service';
 import { currentColors } from '@/lib/theme/tokens';
@@ -120,6 +121,19 @@ describe('the moves (usePublicationPage)', () => {
         await choose(page, 'prioritised');
         await waitFor(async () => expect(await getPreferenceKind(PUB.name)).toBe('boost'));
         await waitFor(() => expect(page.result.current.feedChoice).toBe('prioritised'));
+    });
+
+    it('a star taken off before the tabs were ever stored still leaves the tab', async () => {
+        await setPreferenceKind(PUB.name, 'boost', 'user');
+        await choose(await open(), 'none');
+        await waitFor(async () => expect(await getPreferenceKind(PUB.name)).toBe('none'));
+        expect(await getSetting('explore_publications')).toContain(PUB.name);
+    });
+
+    it('a new star there adds no tab', async () => {
+        await choose(await open(), 'prioritised');
+        await waitFor(async () => expect(await getPreferenceKind(PUB.name)).toBe('boost'));
+        expect(await getSetting('explore_publications')).toBe('[]');
     });
 
     it('Not preferred shows Undo with an onClosed for the purge', async () => {

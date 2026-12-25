@@ -1,6 +1,8 @@
 // The setup at its seam: the real flow with its real pages, tabs, preview lists, counts and rows on the
 // in-memory database; the server is the mock backend. Faked: the model, a follow's news (it would wait for a
 // feed sync), and the reminder page (it has its own test).
+import { rememberPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
+import { setPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import React from 'react';
 import { BackHandler, Keyboard, StyleSheet } from 'react-native';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -8,7 +10,7 @@ import * as expoRouter from 'expo-router';
 import { http, HttpResponse } from 'msw';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { followWithTab } from '@/components/custom/publication-preferences/follow-publication';
+import { ensurePublicationTabs } from '@/lib/explore/publication-tabs';
 import { dotNumber, nextStep, ONBOARDING_STEPS, previousStep, stepOfRow } from '@/components/custom/onboarding/flow/onboarding-step';
 import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
 import { AccountService } from '@/lib/account-service';
@@ -487,7 +489,10 @@ describe('a relaunch', () => {
         ['followIntro', 'follow'], ['follow1', 'follow'], ['follow2', 'follow'], ['notifications', 'notifications'],
     ] as [string, Step][])('in the middle of the old setup, at %s, goes on at %s with its answers', async (row, step) => {
         await saveOnboardingCountry('NL');
-        await followWithTab(PUB);
+        // The old setup wrote a star only; the launch's fill makes the tab.
+        rememberPublisherSourceNames(PUB.publisherId, [PUB.rawName]);
+        await setPreferenceKind(PUB.rawName, 'boost', 'user');
+        await ensurePublicationTabs();
         await story('Chess club');
         await setSetting('onboarding_step', row);
         await open();

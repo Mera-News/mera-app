@@ -19,6 +19,7 @@ import {
     addPublicationTab,
     ensurePublicationTabs,
     removePublicationTab,
+    resetPublicationTabs,
     usePublicationTabs,
 } from '@/lib/explore/publication-tabs';
 import logger from '@/lib/logger';
@@ -404,4 +405,26 @@ describe('a paired pod', () => {
         await ensurePublicationTabs();
         expect(await storedNames()).toEqual(['Alpha']);
     });
+});
+
+it('a tab kept by name takes the id once known, and survives the source names changing', async () => {
+    await setSetting(KEY, JSON.stringify([{ publisherId: null, rawName: 'Alpha', countryCode: null }]));
+    rememberPublisherSourceNames('pub-Alpha', ['Alpha']);
+    await ensurePublicationTabs();
+    expect((await stored())?.[0].publisherId).toBe('pub-Alpha');
+    rememberPublisherSourceNames('pub-Alpha', ['Alpha Renamed']);
+    const { names, hook } = await tabs();
+    await waitFor(() => expect(names()).toEqual(['Alpha']));
+    await hook.unmount();
+});
+
+it('the reset after a wipe stays on the phone: a paired pod is never written', async () => {
+    const sent = jest.fn(async () => ({}));
+    host.podCommand = sent;
+    // The control: an ordinary write does go to the pod.
+    await setSetting(KEY, '[]');
+    expect(sent).toHaveBeenCalled();
+    sent.mockClear();
+    await resetPublicationTabs();
+    expect(sent).not.toHaveBeenCalled();
 });

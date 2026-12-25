@@ -122,10 +122,19 @@ export type RemovablePage =
     | { readonly kind: 'country'; readonly id: WorldPageId; readonly alpha2: string }
     | { readonly kind: 'publication'; readonly id: string; readonly pub: FollowablePublication };
 
+/** Today's order (it may have changed while the toast was up) with `id` after the neighbour it had in `old`. */
+function putBack(id: string, old: readonly string[]): string[] {
+    const now = usePageOrderStore.getState().stored ?? [];
+    const out = [...new Set([...now, ...old])].filter((other) => other !== id);
+    const before = old.slice(0, old.indexOf(id)).reverse().find((other) => out.includes(other));
+    out.splice(before ? out.indexOf(before) + 1 : 0, 0, id);
+    return out;
+}
+
 /**
  * An Explore chip's ×: a publication's tab goes (its star and subscription stay), a country page goes
  * (a place country is hidden, its place stays). Either leaves the stored order, so a later re-add lands
- * at the end; Undo puts back the page and its slot. `shownIds`: the chips as they were.
+ * at the end; Undo puts it back beside its old neighbour. `shownIds`: the chips as they were.
  */
 export async function removeExplorePageWithUndo(
     page: RemovablePage,
@@ -159,7 +168,7 @@ export async function removeExplorePageWithUndo(
             undoTestID: 'explore-remove-undo',
             onUndo: async () => {
                 const done = await restore();
-                if (done) setWorldPageOrder(order);
+                if (done) setWorldPageOrder(putBack(page.id, order));
                 return done;
             },
         });
