@@ -2,6 +2,7 @@
 // relaunch. The database, the fact writers, the topics card and the news are real; the model and the topic
 // run are faked at their edges.
 import React from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
@@ -51,6 +52,11 @@ jest.mock('@/lib/chat-tools/tool-handlers', () => ({
     ...jest.requireActual('@/lib/chat-tools/tool-handlers'),
     triggerTopicGeneration: jest.fn(),
     retryTopicGeneration: (...args: unknown[]) => mockRetry(...args),
+}));
+const mockMore = jest.fn((): Promise<unknown> => new Promise(() => undefined));
+jest.mock('@/lib/database/services/topic-planning-service', () => ({
+    ...jest.requireActual('@/lib/database/services/topic-planning-service'),
+    generateMoreAndWait: () => mockMore(),
 }));
 jest.mock('@/lib/database/services/geo-derivation-service', () => ({
     ...jest.requireActual('@/lib/database/services/geo-derivation-service'),
@@ -303,6 +309,81 @@ it('finding for 8 s brings Continue; a failed run says so, tries again, and asks
     expect(mockRetry).toHaveBeenCalledTimes(2);
 });
 
+it('a "Find more" that never answers gives Continue back after 8 s', async () => {
+    await home();
+    await topicsLand(NL);
+    await open();
+    await topicsView();
+    await press(`chat-topics-more-${await idOf(NL)}`);
+    await waitFor(() => expect(action).toBeNull());
+    await waitFor(() => expect(action).toBeTruthy(), { timeout: 10_000 });
+});
+
+it("two homes in one sentence are added, never put in place of the reader's own home", async () => {
+    const own = 'Lives in Gammaville';
+    await addFact(own, {}, { attribute: CANONICAL_LOCATION_KEY }, { topicsStatus: 'pending' });
+    await topicsLand(own);
+    await open();
+    await topicsView();
+    await next();
+    await newsView();
+    await next();
+    await ask();
+    mockClean.mockResolvedValue([
+        { statement: 'Lives in Alphaville', same: true, skillId: 'topics/residence' },
+        { statement: 'Lives in Betaville', part: 1, skillId: 'topics/residence' },
+    ]);
+    await handIn('i live in Alphaville and Betaville');
+    await saved();
+    expect(await statements()).toEqual(['I live in Alphaville and Betaville', own]);
+});
+
+it('a screen reader is moved to each new fact and told what the page is doing', async () => {
+    const said = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => undefined);
+    await home();
+    await open();
+    await screen.findByTestId('onboarding-thinking');
+    await waitFor(() => expect(said).toHaveBeenCalledWith('Mera is finding topics'));
+    expect(focus).toHaveBeenCalledTimes(1);
+    const id = await idOf(NL);
+    await act(async () => failTopicGeneration(id, 'down'));
+    await waitFor(() => expect(said).toHaveBeenCalledWith("Couldn't find topics."), { timeout: 4000 });
+    await topicsLand(NL);
+    await waitFor(() => expect(said).toHaveBeenCalledWith('Mera will track these for you'), { timeout: 4000 });
+    await next();
+    await newsView();
+    expect(focus).toHaveBeenCalledTimes(2);
+    await next();
+    await ask();
+    expect(focus).toHaveBeenCalledTimes(3);
+    said.mockRestore();
+    focus.mockRestore();
+});
+
+it('words handed in outlast a relaunch before the save, unsaved; emptying or saving drops them', async () => {
+    let view = await toAsk();
+    mockClean.mockReturnValue(new Promise(() => undefined));
+    await handIn('zebra keeps bees');
+    view = await relaunch(view);
+    await ask();
+    expect(field().props.value).toBe('zebra keeps bees');
+    expect(screen.queryByTestId('setup-facts-waiting')).toBeNull();
+    expect(await statements()).toEqual([NL]);
+    await fireEvent.changeText(field(), '');
+    await waitFor(async () => expect((await readSetupFacts()).draft).toBeUndefined());
+    sameReading(BEES);
+    await handIn('zebra keeps bees');
+    await saved();
+    expect((await readSetupFacts()).draft).toBeUndefined();
+    await screen.findByRole('header');
+    // Taken back, they are a draft again.
+    expect(await back()).toBe(true);
+    await relaunch(view);
+    await ask();
+    expect(field().props.value).toBe('zebra keeps bees');
+});
+
 it('news: the watching line without articles; the articles when there are some', async () => {
     await home();
     await topicsLand(NL);
@@ -382,6 +463,10 @@ it("a home that replaced the country's comes back with Back", async () => {
     expect(await statements()).toEqual(['Lives in Alphaville']);
     expect(await back()).toBe(true);
     await waitFor(async () => expect(await statements()).toEqual([NL]));
+    // The home shown before is another row now: Back clears the words and then leaves the page.
+    await ask();
+    expect(await back()).toBe(true);
+    expect(await back()).toBe(false);
 });
 
 it('Back, then the same words again: a new fact, not the one that was going', async () => {

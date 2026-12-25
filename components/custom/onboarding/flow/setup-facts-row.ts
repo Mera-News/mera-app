@@ -18,6 +18,8 @@ export interface OpenFact {
 export interface SetupFactsRow {
     homeShown: boolean;
     open: OpenFact | null;
+    /** Words handed in, or taken back, and not saved yet: put back in the field, never saved by themselves. */
+    draft?: string;
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
@@ -41,7 +43,8 @@ export async function readSetupFacts(): Promise<SetupFactsRow> {
     try {
         const raw: unknown = JSON.parse((await getSetting(KEY)) ?? 'null');
         if (isObject(raw) && typeof raw.homeShown === 'boolean' && (raw.open === null || isOpenFact(raw.open))) {
-            return { homeShown: raw.homeShown, open: raw.open };
+            const { draft } = raw;
+            return { homeShown: raw.homeShown, open: raw.open, ...(typeof draft === 'string' && draft ? { draft } : {}) };
         }
     } catch {
         logger.warn('[onboarding] facts row not read');

@@ -4,7 +4,7 @@
 //   ASK     the cards so far above "About me:", and Continue on an empty field moves on.
 // The open fact is one settings row (flow/setup-facts-row), so a relaunch reopens the same place.
 import React, { useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -45,7 +45,7 @@ import { isTight } from '../flow/tight';
 import { factCommit, suggestionOf, useFactReadings, type FactReadings } from '../flow/use-fact-readings';
 import { useKeyboardHeight } from '../flow/use-keyboard-up';
 import { useOnReconnect } from '../flow/use-on-reconnect';
-import BlankSentence from '../parts/BlankSentence';
+import BlankSentence, { SHEET_MAX_SCALE } from '../parts/BlankSentence';
 import DidYouMean from '../parts/DidYouMean';
 import FactNews from '../parts/FactNews';
 import ProtocolBadge from '../parts/ProtocolBadge';
@@ -91,9 +91,9 @@ async function openingRow(country: string | null): Promise<SetupFactsRow> {
     let facts = await getFacts();
     if (saved.open) {
         const { id } = saved.open;
-        return facts.some((f) => f.id === id) ? saved : { homeShown: saved.homeShown, open: null };
+        return facts.some((f) => f.id === id) ? saved : { ...saved, open: null };
     }
-    const ask = { homeShown: saved.homeShown, open: null };
+    const ask = saved;
     if (saved.homeShown || facts.some((f) => !isHome(f))) return ask;
     if (!facts.length && country) {
         await Promise.race([
@@ -119,6 +119,14 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
     const facts = useHubFacts();
     const [row, setRow] = useState<SetupFactsRow | null>(null);
     const [words, setWords] = useState('');
+    // The reader's words outlast the page only once handed in or taken back.
+    const keepDraft = (draft: string) =>
+        setRow((current) => {
+            if (!current || (current.draft ?? '') === draft) return current;
+            const next = { ...current, draft: draft || undefined };
+            void writeSetupFacts(next);
+            return next;
+        });
     // The fact whose news this visit just left, for Back from the question.
     const [lastShown, setLastShown] = useState<OpenFact | null>(null);
     const [undoing, setUndoing] = useState(false);
@@ -135,6 +143,7 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
             .catch((): SetupFactsRow => ({ homeShown: false, open: null }))
             .then((next) => {
                 if (!live) return;
+                setWords(next.draft ?? '');
                 go(next);
             });
         return () => {
@@ -166,7 +175,7 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
         if (!row?.open) return;
         const { id, created, words: typed, home } = row.open;
         setWords(typed);
-        go({ ...row, open: null });
+        go({ ...row, open: null, draft: typed });
         if (!created) return;
         // The next save waits for this one, or it would be handed the fact that is going.
         setUndoing(true);
@@ -186,7 +195,7 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
         // Removing the home is final: it is not written again.
         setLastShown((shown) => (shown?.id === item.id ? null : shown));
         setRow((current) => {
-            const next = { homeShown: true, open: current?.open ?? null };
+            const next = { ...current, homeShown: true, open: current?.open ?? null };
             void writeSetupFacts(next);
             return next;
         });
@@ -204,14 +213,20 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
                 country={counts.country}
                 busy={undoing}
                 words={words}
-                setWords={setWords}
+                setWords={(next) => {
+                    setWords(next);
+                    // Kept in step with the field once there is one to keep.
+                    if (row.draft !== undefined) keepDraft(next);
+                }}
+                onHandIn={keepDraft}
                 cards={facts.map((f) => card(f, keyboard > 0 || (facts.length > 2 && f.id !== newest?.id)))}
                 hasHome={facts.some(isHome)}
                 onSaved={(next) => {
                     setWords('');
-                    go({ ...row, open: next });
+                    go({ ...row, open: next, draft: undefined });
                 }}
-                onShowNews={lastShown ? () => go({ ...row, open: lastShown }) : null}
+                // A home put back is another row: the one shown before is not offered again.
+                onShowNews={lastShown && facts.some((f) => f.id === lastShown.id) ? () => go({ ...row, open: lastShown }) : null}
                 onDone={onDone}
             />
         );
@@ -222,14 +237,17 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
     const home = open.words ? facts.find((f) => isHome(f) && f.id !== fact.id) : undefined;
     const top = home ? <View style={styles.sides}>{card(home, isTight(height, keyboard) || height < 700)}</View> : null;
     const heading = (
-        <View accessible accessibilityRole="header" style={styles.sides}>
+        <Heading key={`${fact.id}:${open.stage}`}>
             <TranslatableDynamic
+                // News has no scroller of its own around the heading: it must not push the news off.
+                numberOfLines={open.stage === 'news' ? 3 : undefined}
+                maxFontSizeMultiplier={SHEET_MAX_SCALE}
                 text={sentenceCase(fact.statement)}
                 textLanguage="en"
                 style={{ ...styles.heading, color: colors.ink, ...dir.text }}
                 failedGlyph="decorative"
             />
-        </View>
+        </Heading>
     );
 
     if (open.stage === 'news') {
@@ -263,6 +281,19 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
     );
 }
 
+/** Takes screen reader focus when it appears. */
+function Heading({ children }: { children: React.ReactNode }) {
+    const ref = useRef<React.ComponentRef<typeof View>>(null);
+    useEffect(() => {
+        if (ref.current) AccessibilityInfo.sendAccessibilityEvent(ref.current, 'focus');
+    }, []);
+    return (
+        <View ref={ref} accessible accessibilityRole="header" style={styles.sides}>
+            {children}
+        </View>
+    );
+}
+
 function Topics({
     fact,
     state,
@@ -290,17 +321,21 @@ function Topics({
     if (finding && !seen) setSeen(true);
     const settled = useThinkingDone(seen, !finding);
     const mark = finding || (seen && !settled);
-    const [slow, setSlow] = useState(false);
-    useEffect(() => {
-        if (!finding) return undefined;
-        const id = setTimeout(() => setSlow(true), FINDING_WAIT_MS);
-        return () => {
-            clearTimeout(id);
-            setSlow(false);
-        };
-    }, [finding]);
     const [findingMore, setFindingMore] = useState(false);
-    useContinue((mark ? slow : !findingMore || failed) ? { enabled: true, onPress: onContinue } : null);
+    // Once reached, Continue stays: a dropped connection or another run never takes it back.
+    const [slow, setSlow] = useState(false);
+    const busy = finding || findingMore;
+    useEffect(() => {
+        if (!busy) return undefined;
+        const id = setTimeout(() => setSlow(true), FINDING_WAIT_MS);
+        return () => clearTimeout(id);
+    }, [busy]);
+    useContinue(slow || failed || !(mark || findingMore) ? { enabled: true, onPress: onContinue } : null);
+
+    const status = t(mark ? 'onboarding.v2.topics.thinking' : failed ? 'chatTopics.failed' : 'onboarding.v2.topics.line');
+    useEffect(() => {
+        AccessibilityInfo.announceForAccessibility(status);
+    }, [status]);
 
     const retry = () => void retryTopicGeneration(fact.id, fact.statement, skillId);
     useOnReconnect(failed, retry);
@@ -359,6 +394,7 @@ function Ask({
     busy,
     words,
     setWords,
+    onHandIn,
     cards,
     hasHome,
     onSaved,
@@ -370,6 +406,7 @@ function Ask({
     busy: boolean;
     words: string;
     setWords: (words: string) => void;
+    onHandIn: (words: string) => void;
     cards: React.ReactNode[];
     hasHome: boolean;
     onSaved: (open: OpenFact) => void;
@@ -436,8 +473,10 @@ function Ask({
     };
 
     const handIn = () => {
-        if (startOnly || text.length < 2 || handed === text) return;
+        if (startOnly || text.length < 2) return;
         Keyboard.dismiss();
+        if (handed === text) return;
+        onHandIn(words);
         setLateFor(null);
         setHanded(text);
     };
@@ -472,6 +511,11 @@ function Ask({
             home: r.outcome === 'replaced' ? r.replaced : null,
         });
     };
+
+    // The question opening is said by moving to its field (no keyboard comes up).
+    useEffect(() => {
+        if (field.current) AccessibilityInfo.sendAccessibilityEvent(field.current, 'focus');
+    }, []);
 
     useCloseOnBack(!!box || !!conflict, takeAway);
     useCloseOnBack(!box && !conflict && !!words, () => {
