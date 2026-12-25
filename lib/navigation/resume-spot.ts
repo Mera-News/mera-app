@@ -168,6 +168,14 @@ function probeLocal(screen: SpotScreen): Promise<boolean> | undefined {
   }
 }
 
+/** `spot` without the fact pages when Mera AI is off: their route then only redirects to the locked
+ *  For you, so a pushed one never lands and the rebuild would fail. */
+function withoutLocked(spot: ResumeSpot): ResumeSpot {
+  const { getMeraAi } = require('@/lib/subscription/use-mera-ai') as typeof import('@/lib/subscription/use-mera-ai');
+  if (getMeraAi() !== 'off') return spot;
+  return { ...spot, tabStack: spot.tabStack.filter((s) => s.route !== 'interest' && s.route !== 'fact') };
+}
+
 // ── Capture ──
 
 /**
@@ -213,6 +221,7 @@ export async function restoreSpot(spot: ResumeSpot, opts: { signal?: AbortSignal
   emit();
   try {
     if (!spot || spot.v !== 1) return 'failed';
+    spot = withoutLocked(spot);
     let target = spot;
     let result: RestoreResult = 'restored';
 

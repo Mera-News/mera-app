@@ -10,6 +10,9 @@ import { useReportTabBarClearance } from '@/lib/navigation/tab-bar';
 import { useRestoreInProgress } from '@/lib/navigation/use-restore-state';
 import { useColors } from '@/lib/theme/tokens';
 
+// A link that opens a screen of this tab in a closed app has the tab's root under it, for Back.
+export const unstable_settings = { anchor: 'index' };
+
 export default function FeedStackLayout() {
   const colors = useColors();
   // Pushes use the platform's own transition (owner: library animations). A restore rebuilds the

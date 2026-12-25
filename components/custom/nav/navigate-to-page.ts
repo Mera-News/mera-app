@@ -140,10 +140,16 @@ export function navigateToTabScreen(
   screen: string,
   opts: NavigateToTabScreenOptions = {},
 ): void {
-  openTab(tab, useCurrentSurface.getState(), opts.replace);
   // Built at run time from a screen name, so typed routes cannot check it;
   // the route-files test asserts every caller's screen exists.
-  router.push({ pathname: `${tabRoute(tab)}/${screen}`, params: opts.params ?? {} } as Href);
+  const href = { pathname: `${tabRoute(tab)}/${screen}`, params: opts.params ?? {} } as Href;
+  if (opts.replace) {
+    // Opened cold: the tabs are not mounted yet, so a push after opening the tab would stack a second set of them.
+    router.replace(href, { withAnchor: true });
+    return;
+  }
+  openTab(tab, useCurrentSurface.getState(), false);
+  router.push(href);
 }
 
 /** The page `tab` has been asked for, left in place: a tab that mounts with one opens on it. */
