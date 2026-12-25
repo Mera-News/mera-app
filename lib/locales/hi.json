@@ -270,9 +270,9 @@
       "articles_zero": "अभी आपके लिए कोई लेख नहीं"
     },
     "improvingTranslation": "अनुवाद बेहतर हो रहा है",
-    "statsArticles_one": "{{formatted}} लेख आपके लिए चुना गया,",
-    "statsArticles_other": "{{formatted}} लेख आपके लिए चुने गए,",
-    "statsArticles_zero": "अभी आपके लिए कोई लेख नहीं चुना गया,"
+    "statsArticles_one": "{{formatted}} आपके लिए चुना गया,",
+    "statsArticles_other": "{{formatted}} आपके लिए चुने गए,",
+    "statsArticles_zero": "अभी इनमें से कोई आपके लिए नहीं चुना गया,"
   },
   "relevance": {
     "emergency": "आपातकालीन",

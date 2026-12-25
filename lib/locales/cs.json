@@ -353,11 +353,11 @@
       "articles_zero": "Zatím pro vás nejsou žádné články"
     },
     "improvingTranslation": "Vylepšování překladu",
-    "statsArticles_one": "{{formatted}} článek pro vás,",
-    "statsArticles_few": "{{formatted}} články pro vás,",
-    "statsArticles_many": "{{formatted}} články pro vás,",
-    "statsArticles_other": "{{formatted}} článků pro vás,",
-    "statsArticles_zero": "zatím pro vás žádné články,"
+    "statsArticles_one": "{{formatted}} z nich je pro vás,",
+    "statsArticles_few": "{{formatted}} z nich jsou pro vás,",
+    "statsArticles_many": "{{formatted}} z nich je pro vás,",
+    "statsArticles_other": "{{formatted}} z nich je pro vás,",
+    "statsArticles_zero": "zatím pro vás žádný z nich není,"
   },
   "relevance": {
     "emergency": "Naléhavé",

@@ -311,9 +311,9 @@
       "articles_zero": "Сè уште нема статии за тебе"
     },
     "improvingTranslation": "Преводот се подобрува",
-    "statsArticles_one": "{{formatted}} статија за тебе,",
-    "statsArticles_other": "{{formatted}} статии за тебе,",
-    "statsArticles_zero": "сè уште нема статии за тебе,"
+    "statsArticles_one": "{{formatted}} е за тебе,",
+    "statsArticles_other": "{{formatted}} се за тебе,",
+    "statsArticles_zero": "сè уште ниедна не е за тебе,"
   },
   "relevance": {
     "emergency": "Итно",

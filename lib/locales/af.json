@@ -311,9 +311,9 @@
       "articles_zero": "Nog geen artikels vir jou"
     },
     "improvingTranslation": "Verbeter tans vertaling",
-    "statsArticles_one": "{{formatted}} artikel vir jou,",
-    "statsArticles_other": "{{formatted}} artikels vir jou,",
-    "statsArticles_zero": "nog geen artikels vir jou nie,"
+    "statsArticles_one": "{{formatted}} is vir jou,",
+    "statsArticles_other": "{{formatted}} is vir jou,",
+    "statsArticles_zero": "niks is nog vir jou nie,"
   },
   "relevance": {
     "emergency": "Noodgeval",

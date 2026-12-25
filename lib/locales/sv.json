@@ -311,9 +311,9 @@
       "articles_zero": "Inga artiklar för dig än"
     },
     "improvingTranslation": "Översättningen förbättras",
-    "statsArticles_one": "{{formatted}} artikel för dig,",
-    "statsArticles_other": "{{formatted}} artiklar för dig,",
-    "statsArticles_zero": "inga artiklar för dig ännu,"
+    "statsArticles_one": "{{formatted}} är för dig,",
+    "statsArticles_other": "{{formatted}} är för dig,",
+    "statsArticles_zero": "inga är för dig ännu,"
   },
   "relevance": {
     "emergency": "Akut",

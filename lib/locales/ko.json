@@ -259,8 +259,8 @@
       "articles_zero": "아직 회원님을 위한 기사가 없어요"
     },
     "improvingTranslation": "번역 개선 중",
-    "statsArticles_other": "회원님을 위해 고른 기사가 {{formatted}}개이며,",
-    "statsArticles_zero": "회원님을 위해 고른 기사가 아직 없으며,"
+    "statsArticles_other": "그중 {{formatted}}개가 회원님께 추천되며,",
+    "statsArticles_zero": "그중 아직 회원님께 추천되는 것이 없으며,"
   },
   "relevance": {
     "emergency": "긴급",

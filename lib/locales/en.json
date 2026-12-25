@@ -311,9 +311,9 @@
       "articles_other": "{{formatted}} articles for you"
     },
     "improvingTranslation": "Improving translation",
-    "statsArticles_zero": "no articles for you yet,",
-    "statsArticles_one": "{{formatted}} article for you,",
-    "statsArticles_other": "{{formatted}} articles for you,"
+    "statsArticles_zero": "none are for you yet,",
+    "statsArticles_one": "{{formatted}} is for you,",
+    "statsArticles_other": "{{formatted}} are for you,"
   },
   "relevance": {
     "emergency": "Emergency",

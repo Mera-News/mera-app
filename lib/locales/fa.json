@@ -311,9 +311,9 @@
       "articles_zero": "هنوز مقاله‌ای برای شما وجود ندارد"
     },
     "improvingTranslation": "در حال بهبود ترجمه",
-    "statsArticles_one": "{{formatted}} مقاله برای شما،",
-    "statsArticles_other": "{{formatted}} مقاله برای شما،",
-    "statsArticles_zero": "هنوز مقاله‌ای برای شما نیست،"
+    "statsArticles_one": "{{formatted}} مورد برای شماست،",
+    "statsArticles_other": "{{formatted}} مورد برای شماست،",
+    "statsArticles_zero": "هنوز هیچ‌کدام برای شما نیست،"
   },
   "relevance": {
     "emergency": "اضطراری",

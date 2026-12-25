@@ -311,9 +311,9 @@
       "articles_zero": "તમારા માટે હજુ કોઈ લેખ નથી"
     },
     "improvingTranslation": "અનુવાદ સુધારી રહ્યાં છીએ",
-    "statsArticles_one": "{{formatted}} લેખ તમારા માટે,",
-    "statsArticles_other": "{{formatted}} લેખો તમારા માટે,",
-    "statsArticles_zero": "તમારા માટે હજી કોઈ લેખ નથી,"
+    "statsArticles_one": "{{formatted}} તમારા માટે છે,",
+    "statsArticles_other": "{{formatted}} તમારા માટે છે,",
+    "statsArticles_zero": "તમારા માટે હજી એક પણ નથી,"
   },
   "relevance": {
     "emergency": "કટોકટી",

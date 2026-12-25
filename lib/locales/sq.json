@@ -311,9 +311,9 @@
       "articles_zero": "Ende nuk ka artikuj për ty"
     },
     "improvingTranslation": "Përkthimi po përmirësohet",
-    "statsArticles_one": "{{formatted}} artikull për ty,",
-    "statsArticles_other": "{{formatted}} artikuj për ty,",
-    "statsArticles_zero": "ende pa artikuj për ty,"
+    "statsArticles_one": "{{formatted}} është për ty,",
+    "statsArticles_other": "{{formatted}} janë për ty,",
+    "statsArticles_zero": "asnjë nuk është ende për ty,"
   },
   "relevance": {
     "emergency": "Emergjencë",

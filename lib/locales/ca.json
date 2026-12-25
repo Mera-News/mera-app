@@ -332,10 +332,10 @@
       "articles_zero": "Encara no hi ha articles per a tu"
     },
     "improvingTranslation": "S’està millorant la traducció",
-    "statsArticles_one": "{{formatted}} article per a tu,",
-    "statsArticles_many": "{{formatted}} d'articles per a tu,",
-    "statsArticles_other": "{{formatted}} articles per a tu,",
-    "statsArticles_zero": "encara no hi ha articles per a tu,"
+    "statsArticles_one": "{{formatted}} és per a tu,",
+    "statsArticles_many": "{{formatted}} són per a tu,",
+    "statsArticles_other": "{{formatted}} són per a tu,",
+    "statsArticles_zero": "encara no n'hi ha cap per a tu,"
   },
   "relevance": {
     "emergency": "Emergència",

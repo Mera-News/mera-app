@@ -332,10 +332,10 @@
       "articles_zero": "Niciun articol pentru tine încă"
     },
     "improvingTranslation": "Se îmbunătățește traducerea",
-    "statsArticles_one": "{{formatted}} articol pentru tine,",
-    "statsArticles_few": "{{formatted}} articole pentru tine,",
-    "statsArticles_other": "{{formatted}} de articole pentru tine,",
-    "statsArticles_zero": "niciun articol pentru tine deocamdată,"
+    "statsArticles_one": "{{formatted}} este pentru tine,",
+    "statsArticles_few": "{{formatted}} sunt pentru tine,",
+    "statsArticles_other": "{{formatted}} sunt pentru tine,",
+    "statsArticles_zero": "niciunul nu este pentru tine deocamdată,"
   },
   "relevance": {
     "emergency": "Urgență",

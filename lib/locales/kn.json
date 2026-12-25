@@ -311,9 +311,9 @@
       "articles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಲೇಖನಗಳಿಲ್ಲ"
     },
     "improvingTranslation": "ಅನುವಾದವನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ",
-    "statsArticles_one": "ನಿಮಗಾಗಿ {{formatted}} ಲೇಖನ,",
-    "statsArticles_other": "ನಿಮಗಾಗಿ {{formatted}} ಲೇಖನಗಳು,",
-    "statsArticles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಲೇಖನಗಳಿಲ್ಲ,"
+    "statsArticles_one": "{{formatted}} ನಿಮಗಾಗಿ ಇದೆ,",
+    "statsArticles_other": "{{formatted}} ನಿಮಗಾಗಿ ಇವೆ,",
+    "statsArticles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೂ ಇಲ್ಲ,"
   },
   "relevance": {
     "emergency": "ತುರ್ತು",

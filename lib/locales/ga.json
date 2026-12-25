@@ -374,12 +374,12 @@
       "articles_zero": "Níl aon alt duit fós"
     },
     "improvingTranslation": "Aistriúchán á fheabhsú",
-    "statsArticles_one": "{{formatted}} alt duit,",
-    "statsArticles_two": "{{formatted}} alt duit,",
-    "statsArticles_few": "{{formatted}} alt duit,",
-    "statsArticles_many": "{{formatted}} n-alt duit,",
-    "statsArticles_other": "{{formatted}} alt duit,",
-    "statsArticles_zero": "níl aon alt duit fós,"
+    "statsArticles_one": "tá {{formatted}} cheann duit,",
+    "statsArticles_two": "tá {{formatted}} cheann duit,",
+    "statsArticles_few": "tá {{formatted}} cinn duit,",
+    "statsArticles_many": "tá {{formatted}} gcinn duit,",
+    "statsArticles_other": "tá {{formatted}} díobh duit,",
+    "statsArticles_zero": "níl aon cheann duit fós,"
   },
   "relevance": {
     "emergency": "Éigeantas",

@@ -311,9 +311,9 @@
       "articles_zero": "Pa gen atik pou ou kounye a"
     },
     "improvingTranslation": "Ap amelyore tradiksyon an",
-    "statsArticles_one": "{{formatted}} atik pou ou,",
-    "statsArticles_other": "{{formatted}} atik pou ou,",
-    "statsArticles_zero": "poko gen atik pou ou,"
+    "statsArticles_one": "{{formatted}} ladan yo pou ou,",
+    "statsArticles_other": "{{formatted}} ladan yo pou ou,",
+    "statsArticles_zero": "poko gen youn ladan yo ki pou ou,"
   },
   "relevance": {
     "emergency": "Ijans",

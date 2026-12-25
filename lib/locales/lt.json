@@ -353,11 +353,11 @@
       "articles_zero": "Straipsnių jums dar nėra"
     },
     "improvingTranslation": "Gerinamas vertimas",
-    "statsArticles_one": "{{formatted}} straipsnis jums,",
-    "statsArticles_few": "{{formatted}} straipsniai jums,",
-    "statsArticles_many": "{{formatted}} straipsniai jums,",
-    "statsArticles_other": "{{formatted}} straipsnių jums,",
-    "statsArticles_zero": "kol kas straipsnių jums nėra,"
+    "statsArticles_one": "{{formatted}} skirtas jums,",
+    "statsArticles_few": "{{formatted}} skirti jums,",
+    "statsArticles_many": "{{formatted}} skirta jums,",
+    "statsArticles_other": "{{formatted}} skirta jums,",
+    "statsArticles_zero": "kol kas nė vienas neskirtas jums,"
   },
   "relevance": {
     "emergency": "Skubu",

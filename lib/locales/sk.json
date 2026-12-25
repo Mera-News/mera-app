@@ -353,11 +353,11 @@
       "articles_zero": "Zatiaľ pre vás žiadne články"
     },
     "improvingTranslation": "Vylepšovanie prekladu",
-    "statsArticles_one": "{{formatted}} článok pre vás,",
-    "statsArticles_few": "{{formatted}} články pre vás,",
-    "statsArticles_many": "{{formatted}} články pre vás,",
-    "statsArticles_other": "{{formatted}} článkov pre vás,",
-    "statsArticles_zero": "zatiaľ pre vás nie sú žiadne články,"
+    "statsArticles_one": "{{formatted}} je pre vás,",
+    "statsArticles_few": "{{formatted}} sú pre vás,",
+    "statsArticles_many": "{{formatted}} je pre vás,",
+    "statsArticles_other": "{{formatted}} je pre vás,",
+    "statsArticles_zero": "zatiaľ pre vás nie je žiadny,"
   },
   "relevance": {
     "emergency": "Naliehavé",

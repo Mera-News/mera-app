@@ -1,0 +1,450 @@
+{
+  "en": {
+    "feed": {
+      "statsArticles_zero": "none are for you yet,",
+      "statsArticles_one": "{{formatted}} is for you,",
+      "statsArticles_other": "{{formatted}} are for you,"
+    }
+  },
+  "ca": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} és per a tu,",
+      "statsArticles_many": "{{formatted}} són per a tu,",
+      "statsArticles_other": "{{formatted}} són per a tu,",
+      "statsArticles_zero": "encara no n'hi ha cap per a tu,"
+    }
+  },
+  "bg": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} е за теб,",
+      "statsArticles_other": "{{formatted}} са за теб,",
+      "statsArticles_zero": "засега нито една не е за теб,"
+    }
+  },
+  "af": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} is vir jou,",
+      "statsArticles_other": "{{formatted}} is vir jou,",
+      "statsArticles_zero": "niks is nog vir jou nie,"
+    }
+  },
+  "cy": {
+    "feed": {
+      "statsArticles_zero": "does dim un ohonyn nhw i chi eto,",
+      "statsArticles_one": "mae {{formatted}} ohonyn nhw i chi,",
+      "statsArticles_two": "mae {{formatted}} ohonyn nhw i chi,",
+      "statsArticles_few": "mae {{formatted}} ohonyn nhw i chi,",
+      "statsArticles_many": "mae {{formatted}} ohonyn nhw i chi,",
+      "statsArticles_other": "mae {{formatted}} ohonyn nhw i chi,"
+    }
+  },
+  "ar": {
+    "feed": {
+      "statsArticles_zero": "لم يُختر لك منها شيء بعد،",
+      "statsArticles_one": "اختيرت لك منها واحدة،",
+      "statsArticles_two": "اختيرت لك منها اثنتان،",
+      "statsArticles_few": "اختيرت لك منها {{formatted}}،",
+      "statsArticles_many": "اختيرت لك منها {{formatted}}،",
+      "statsArticles_other": "اختيرت لك منها {{formatted}}،"
+    }
+  },
+  "da": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} er til dig,",
+      "statsArticles_other": "{{formatted}} er til dig,",
+      "statsArticles_zero": "ingen er til dig endnu,"
+    }
+  },
+  "bn": {
+    "feed": {
+      "statsArticles_one": "তার মধ্যে {{formatted}} টি আপনার জন্য,",
+      "statsArticles_other": "তার মধ্যে {{formatted}} টি আপনার জন্য,",
+      "statsArticles_zero": "তার মধ্যে এখনও কোনোটিই আপনার জন্য নয়,"
+    }
+  },
+  "el": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} είναι για σένα,",
+      "statsArticles_other": "{{formatted}} είναι για σένα,",
+      "statsArticles_zero": "κανένα δεν είναι για σένα ακόμα,"
+    }
+  },
+  "de": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} ist für dich,",
+      "statsArticles_other": "{{formatted}} sind für dich,",
+      "statsArticles_zero": "noch ist keiner für dich,"
+    }
+  },
+  "be": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} з іх для вас,",
+      "statsArticles_few": "{{formatted}} з іх для вас,",
+      "statsArticles_many": "{{formatted}} з іх для вас,",
+      "statsArticles_other": "{{formatted}} з іх для вас,",
+      "statsArticles_zero": "пакуль ніводнага з іх для вас няма,"
+    }
+  },
+  "cs": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} z nich je pro vás,",
+      "statsArticles_few": "{{formatted}} z nich jsou pro vás,",
+      "statsArticles_many": "{{formatted}} z nich je pro vás,",
+      "statsArticles_other": "{{formatted}} z nich je pro vás,",
+      "statsArticles_zero": "zatím pro vás žádný z nich není,"
+    }
+  },
+  "es": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} es para ti,",
+      "statsArticles_many": "{{formatted}} son para ti,",
+      "statsArticles_other": "{{formatted}} son para ti,",
+      "statsArticles_zero": "ninguno es para ti todavía,"
+    }
+  },
+  "eo": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} el ili estas por vi,",
+      "statsArticles_other": "{{formatted}} el ili estas por vi,",
+      "statsArticles_zero": "ankoraŭ neniu el ili estas por vi,"
+    }
+  },
+  "et": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} neist on sinu jaoks,",
+      "statsArticles_other": "{{formatted}} neist on sinu jaoks,",
+      "statsArticles_zero": "neist pole sinu jaoks veel ühtegi,"
+    }
+  },
+  "fi": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} on sinulle,",
+      "statsArticles_other": "{{formatted}} on sinulle,",
+      "statsArticles_zero": "yksikään ei ole vielä sinulle,"
+    }
+  },
+  "ht": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} ladan yo pou ou,",
+      "statsArticles_other": "{{formatted}} ladan yo pou ou,",
+      "statsArticles_zero": "poko gen youn ladan yo ki pou ou,"
+    }
+  },
+  "fr": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} est pour vous,",
+      "statsArticles_many": "{{formatted}} sont pour vous,",
+      "statsArticles_other": "{{formatted}} sont pour vous,",
+      "statsArticles_zero": "aucun n'est pour vous pour l'instant,"
+    }
+  },
+  "gl": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} é para ti,",
+      "statsArticles_other": "{{formatted}} son para ti,",
+      "statsArticles_zero": "aínda ningún é para ti,"
+    }
+  },
+  "fa": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} مورد برای شماست،",
+      "statsArticles_other": "{{formatted}} مورد برای شماست،",
+      "statsArticles_zero": "هنوز هیچ‌کدام برای شما نیست،"
+    }
+  },
+  "ga": {
+    "feed": {
+      "statsArticles_one": "tá {{formatted}} cheann duit,",
+      "statsArticles_two": "tá {{formatted}} cheann duit,",
+      "statsArticles_few": "tá {{formatted}} cinn duit,",
+      "statsArticles_many": "tá {{formatted}} gcinn duit,",
+      "statsArticles_other": "tá {{formatted}} díobh duit,",
+      "statsArticles_zero": "níl aon cheann duit fós,"
+    }
+  },
+  "hi": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} आपके लिए चुना गया,",
+      "statsArticles_other": "{{formatted}} आपके लिए चुने गए,",
+      "statsArticles_zero": "अभी इनमें से कोई आपके लिए नहीं चुना गया,"
+    }
+  },
+  "id": {
+    "feed": {
+      "statsArticles_other": "{{formatted}} untuk Anda,",
+      "statsArticles_zero": "belum ada yang untuk Anda,"
+    }
+  },
+  "hu": {
+    "feed": {
+      "statsArticles_one": "ebből {{formatted}} neked szól,",
+      "statsArticles_other": "ebből {{formatted}} neked szól,",
+      "statsArticles_zero": "ebből még egy sem szól neked,"
+    }
+  },
+  "hr": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} je za tebe,",
+      "statsArticles_few": "{{formatted}} su za tebe,",
+      "statsArticles_other": "{{formatted}} je za tebe,",
+      "statsArticles_zero": "još ih nema za tebe,"
+    }
+  },
+  "he": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} מיועדת לך,",
+      "statsArticles_two": "{{formatted}} מיועדות לך,",
+      "statsArticles_other": "{{formatted}} מיועדות לך,",
+      "statsArticles_zero": "אף אחת עדיין לא מיועדת לך,"
+    }
+  },
+  "ja": {
+    "feed": {
+      "statsArticles_other": "そのうち{{formatted}}件があなた向けで、",
+      "statsArticles_zero": "そのうちあなた向けのものはまだなく、"
+    }
+  },
+  "gu": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} તમારા માટે છે,",
+      "statsArticles_other": "{{formatted}} તમારા માટે છે,",
+      "statsArticles_zero": "તમારા માટે હજી એક પણ નથી,"
+    }
+  },
+  "is": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} er fyrir þig,",
+      "statsArticles_other": "{{formatted}} eru fyrir þig,",
+      "statsArticles_zero": "engar eru fyrir þig enn,"
+    }
+  },
+  "it": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} è per te,",
+      "statsArticles_many": "{{formatted}} sono per te,",
+      "statsArticles_other": "{{formatted}} sono per te,",
+      "statsArticles_zero": "per ora nessuno è per te,"
+    }
+  },
+  "ms": {
+    "feed": {
+      "statsArticles_other": "{{formatted}} sesuai untuk anda,",
+      "statsArticles_zero": "belum ada yang sesuai untuk anda,"
+    }
+  },
+  "kn": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} ನಿಮಗಾಗಿ ಇದೆ,",
+      "statsArticles_other": "{{formatted}} ನಿಮಗಾಗಿ ಇವೆ,",
+      "statsArticles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೂ ಇಲ್ಲ,"
+    }
+  },
+  "ka": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} თქვენთვისაა,",
+      "statsArticles_other": "{{formatted}} თქვენთვისაა,",
+      "statsArticles_zero": "ჯერ არც ერთი არ არის თქვენთვის,"
+    }
+  },
+  "ko": {
+    "feed": {
+      "statsArticles_other": "그중 {{formatted}}개가 회원님께 추천되며,",
+      "statsArticles_zero": "그중 아직 회원님께 추천되는 것이 없으며,"
+    }
+  },
+  "mk": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} е за тебе,",
+      "statsArticles_other": "{{formatted}} се за тебе,",
+      "statsArticles_zero": "сè уште ниедна не е за тебе,"
+    }
+  },
+  "no": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} er for deg,",
+      "statsArticles_other": "{{formatted}} er for deg,",
+      "statsArticles_zero": "ingen er for deg ennå,"
+    }
+  },
+  "lv": {
+    "feed": {
+      "statsArticles_zero": "{{formatted}} no tiem ir domāti tev,",
+      "statsArticles_one": "{{formatted}} no tiem ir domāts tev,",
+      "statsArticles_other": "{{formatted}} no tiem ir domāti tev,"
+    }
+  },
+  "mr": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} तुमच्यासाठी आहे,",
+      "statsArticles_other": "{{formatted}} तुमच्यासाठी आहेत,",
+      "statsArticles_zero": "तुमच्यासाठी अजून एकही नाही,"
+    }
+  },
+  "mt": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} hu għalik,",
+      "statsArticles_two": "{{formatted}} huma għalik,",
+      "statsArticles_few": "{{formatted}} huma għalik,",
+      "statsArticles_many": "{{formatted}} huma għalik,",
+      "statsArticles_other": "{{formatted}} huma għalik,",
+      "statsArticles_zero": "għad m'hemm xejn għalik,"
+    }
+  },
+  "pt-BR": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} é para você,",
+      "statsArticles_many": "{{formatted}} são para você,",
+      "statsArticles_other": "{{formatted}} são para você,",
+      "statsArticles_zero": "nenhum é para você ainda,"
+    }
+  },
+  "nl": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} is voor je,",
+      "statsArticles_other": "{{formatted}} zijn voor je,",
+      "statsArticles_zero": "nog geen enkele is voor je,"
+    }
+  },
+  "pl": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} jest dla Ciebie,",
+      "statsArticles_few": "{{formatted}} są dla Ciebie,",
+      "statsArticles_many": "{{formatted}} jest dla Ciebie,",
+      "statsArticles_other": "{{formatted}} jest dla Ciebie,",
+      "statsArticles_zero": "na razie żaden nie jest dla Ciebie,"
+    }
+  },
+  "lt": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} skirtas jums,",
+      "statsArticles_few": "{{formatted}} skirti jums,",
+      "statsArticles_many": "{{formatted}} skirta jums,",
+      "statsArticles_other": "{{formatted}} skirta jums,",
+      "statsArticles_zero": "kol kas nė vienas neskirtas jums,"
+    }
+  },
+  "ro": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} este pentru tine,",
+      "statsArticles_few": "{{formatted}} sunt pentru tine,",
+      "statsArticles_other": "{{formatted}} sunt pentru tine,",
+      "statsArticles_zero": "niciunul nu este pentru tine deocamdată,"
+    }
+  },
+  "sq": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} është për ty,",
+      "statsArticles_other": "{{formatted}} janë për ty,",
+      "statsArticles_zero": "asnjë nuk është ende për ty,"
+    }
+  },
+  "ru": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} из них подходит вам,",
+      "statsArticles_few": "{{formatted}} из них подходят вам,",
+      "statsArticles_many": "{{formatted}} из них подходят вам,",
+      "statsArticles_other": "{{formatted}} из них подходят вам,",
+      "statsArticles_zero": "пока ни одна из них не подходит вам,"
+    }
+  },
+  "sv": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} är för dig,",
+      "statsArticles_other": "{{formatted}} är för dig,",
+      "statsArticles_zero": "inga är för dig ännu,"
+    }
+  },
+  "ta": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} உங்களுக்கானது,",
+      "statsArticles_other": "{{formatted}} உங்களுக்கானவை,",
+      "statsArticles_zero": "இதுவரை எதுவும் உங்களுக்கானதாக இல்லை,"
+    }
+  },
+  "tl": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} ang para sa iyo,",
+      "statsArticles_other": "{{formatted}} ang para sa iyo,",
+      "statsArticles_zero": "wala pang para sa iyo,"
+    }
+  },
+  "sk": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} je pre vás,",
+      "statsArticles_few": "{{formatted}} sú pre vás,",
+      "statsArticles_many": "{{formatted}} je pre vás,",
+      "statsArticles_other": "{{formatted}} je pre vás,",
+      "statsArticles_zero": "zatiaľ pre vás nie je žiadny,"
+    }
+  },
+  "sl": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} je za vas,",
+      "statsArticles_two": "{{formatted}} sta za vas,",
+      "statsArticles_few": "{{formatted}} so za vas,",
+      "statsArticles_other": "{{formatted}} jih je za vas,",
+      "statsArticles_zero": "zaenkrat še noben ni za vas,"
+    }
+  },
+  "sw": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} kati ya hizo iko kwa ajili yako,",
+      "statsArticles_other": "{{formatted}} kati ya hizo ziko kwa ajili yako,",
+      "statsArticles_zero": "bado hakuna hata moja kati ya hizo kwa ajili yako,"
+    }
+  },
+  "tr": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} tanesi sana göre,",
+      "statsArticles_other": "{{formatted}} tanesi sana göre,",
+      "statsArticles_zero": "henüz hiçbiri sana göre değil,"
+    }
+  },
+  "te": {
+    "feed": {
+      "statsArticles_one": "మీ కోసం {{formatted}} ఉంది,",
+      "statsArticles_other": "మీ కోసం {{formatted}} ఉన్నాయి,",
+      "statsArticles_zero": "ఇంకా ఏవీ మీ కోసం లేవు,"
+    }
+  },
+  "ur": {
+    "feed": {
+      "statsArticles_one": "ان میں سے {{formatted}} آپ کے لیے ہے،",
+      "statsArticles_other": "ان میں سے {{formatted}} آپ کے لیے ہیں،",
+      "statsArticles_zero": "ان میں سے ابھی کوئی آپ کے لیے نہیں ہے،"
+    }
+  },
+  "th": {
+    "feed": {
+      "statsArticles_other": "มี {{formatted}} รายการที่คัดมาให้คุณ,",
+      "statsArticles_zero": "ยังไม่มีรายการที่คัดมาให้คุณ,"
+    }
+  },
+  "uk": {
+    "feed": {
+      "statsArticles_one": "{{formatted}} підібрана для вас,",
+      "statsArticles_few": "{{formatted}} підібрані для вас,",
+      "statsArticles_many": "{{formatted}} підібрано для вас,",
+      "statsArticles_other": "{{formatted}} підібрано для вас,",
+      "statsArticles_zero": "поки що жодна не підібрана для вас,"
+    }
+  },
+  "zh-CN": {
+    "feed": {
+      "statsArticles_other": "{{formatted}} 篇适合你，",
+      "statsArticles_zero": "暂时还没有适合你的，"
+    }
+  },
+  "vi": {
+    "feed": {
+      "statsArticles_other": "{{formatted}} trong số đó dành cho bạn,",
+      "statsArticles_zero": "trong số đó chưa có gì dành cho bạn,"
+    }
+  },
+  "zh-TW": {
+    "feed": {
+      "statsArticles_other": "其中{{formatted}}篇是為你挑選的，",
+      "statsArticles_zero": "目前還沒有一篇是為你挑選的，"
+    }
+  }
+}

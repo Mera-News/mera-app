@@ -311,9 +311,9 @@
       "articles_zero": "Hakuna makala kwa ajili yako bado"
     },
     "improvingTranslation": "Inaboresha tafsiri",
-    "statsArticles_one": "makala {{formatted}} kwa ajili yako,",
-    "statsArticles_other": "makala {{formatted}} kwa ajili yako,",
-    "statsArticles_zero": "bado hakuna makala kwa ajili yako,"
+    "statsArticles_one": "{{formatted}} kati ya hizo iko kwa ajili yako,",
+    "statsArticles_other": "{{formatted}} kati ya hizo ziko kwa ajili yako,",
+    "statsArticles_zero": "bado hakuna hata moja kati ya hizo kwa ajili yako,"
   },
   "relevance": {
     "emergency": "Dharura",

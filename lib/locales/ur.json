@@ -311,9 +311,9 @@
       "articles_zero": "آپ کے لیے ابھی کوئی مضمون نہیں"
     },
     "improvingTranslation": "ترجمہ بہتر ہو رہا ہے",
-    "statsArticles_one": "آپ کے لیے {{formatted}} مضمون،",
-    "statsArticles_other": "آپ کے لیے {{formatted}} مضامین،",
-    "statsArticles_zero": "آپ کے لیے ابھی کوئی مضمون نہیں،"
+    "statsArticles_one": "ان میں سے {{formatted}} آپ کے لیے ہے،",
+    "statsArticles_other": "ان میں سے {{formatted}} آپ کے لیے ہیں،",
+    "statsArticles_zero": "ان میں سے ابھی کوئی آپ کے لیے نہیں ہے،"
   },
   "relevance": {
     "emergency": "ہنگامی",

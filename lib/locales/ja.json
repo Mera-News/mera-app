@@ -259,8 +259,8 @@
       "articles_zero": "まだあなた向けの記事はありません"
     },
     "improvingTranslation": "翻訳を改善しています",
-    "statsArticles_other": "{{formatted}}件の記事があなたのために選ばれており、",
-    "statsArticles_zero": "あなたのための記事はまだありません、"
+    "statsArticles_other": "そのうち{{formatted}}件があなた向けで、",
+    "statsArticles_zero": "そのうちあなた向けのものはまだなく、"
   },
   "relevance": {
     "emergency": "緊急",

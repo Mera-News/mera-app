@@ -331,9 +331,9 @@
       "articles_zero": "Aínda non hai artigos para ti"
     },
     "improvingTranslation": "Mellorando a tradución",
-    "statsArticles_one": "{{formatted}} artigo para ti,",
-    "statsArticles_other": "{{formatted}} artigos para ti,",
-    "statsArticles_zero": "ningún artigo para ti todavía,"
+    "statsArticles_one": "{{formatted}} é para ti,",
+    "statsArticles_other": "{{formatted}} son para ti,",
+    "statsArticles_zero": "aínda ningún é para ti,"
   },
   "relevance": {
     "emergency": "Emerxencia",

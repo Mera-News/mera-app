@@ -311,9 +311,9 @@
       "articles_zero": "तुमच्यासाठी अजून कोणतेही लेख नाहीत"
     },
     "improvingTranslation": "भाषांतर सुधारत आहे",
-    "statsArticles_one": "तुमच्यासाठी {{formatted}} लेख,",
-    "statsArticles_other": "तुमच्यासाठी {{formatted}} लेख,",
-    "statsArticles_zero": "तुमच्यासाठी अजून कोणतेही लेख नाहीत,"
+    "statsArticles_one": "{{formatted}} तुमच्यासाठी आहे,",
+    "statsArticles_other": "{{formatted}} तुमच्यासाठी आहेत,",
+    "statsArticles_zero": "तुमच्यासाठी अजून एकही नाही,"
   },
   "relevance": {
     "emergency": "आणीबाणी",

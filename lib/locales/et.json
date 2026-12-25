@@ -311,9 +311,9 @@
       "articles_zero": "Sinu jaoks pole veel artikleid"
     },
     "improvingTranslation": "Tõlke täiustamine",
-    "statsArticles_one": "{{formatted}} artikkel sinu jaoks,",
-    "statsArticles_other": "{{formatted}} artiklit sinu jaoks,",
-    "statsArticles_zero": "sinu jaoks pole veel artikleid,"
+    "statsArticles_one": "{{formatted}} neist on sinu jaoks,",
+    "statsArticles_other": "{{formatted}} neist on sinu jaoks,",
+    "statsArticles_zero": "neist pole sinu jaoks veel ühtegi,"
   },
   "relevance": {
     "emergency": "Erakorraline",

@@ -374,12 +374,12 @@
       "articles_zero": "Għad m'hemm l-ebda artiklu għalik"
     },
     "improvingTranslation": "It-traduzzjoni qed titjieb",
-    "statsArticles_one": "{{formatted}} artiklu għalik,",
-    "statsArticles_two": "{{formatted}} artikli għalik,",
-    "statsArticles_few": "{{formatted}} artikli għalik,",
-    "statsArticles_many": "{{formatted}}-il artiklu għalik,",
-    "statsArticles_other": "{{formatted}} artiklu għalik,",
-    "statsArticles_zero": "għad m'hemm l-ebda artiklu għalik,"
+    "statsArticles_one": "{{formatted}} hu għalik,",
+    "statsArticles_two": "{{formatted}} huma għalik,",
+    "statsArticles_few": "{{formatted}} huma għalik,",
+    "statsArticles_many": "{{formatted}} huma għalik,",
+    "statsArticles_other": "{{formatted}} huma għalik,",
+    "statsArticles_zero": "għad m'hemm xejn għalik,"
   },
   "relevance": {
     "emergency": "Emerġenza",

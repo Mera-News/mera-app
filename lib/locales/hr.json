@@ -332,10 +332,10 @@
       "articles_zero": "Još nema članaka za tebe"
     },
     "improvingTranslation": "Poboljšavanje prijevoda",
-    "statsArticles_one": "{{formatted}} članak za tebe,",
-    "statsArticles_few": "{{formatted}} članka za tebe,",
-    "statsArticles_other": "{{formatted}} članaka za tebe,",
-    "statsArticles_zero": "još nema članaka za tebe,"
+    "statsArticles_one": "{{formatted}} je za tebe,",
+    "statsArticles_few": "{{formatted}} su za tebe,",
+    "statsArticles_other": "{{formatted}} je za tebe,",
+    "statsArticles_zero": "još ih nema za tebe,"
   },
   "relevance": {
     "emergency": "Hitno",

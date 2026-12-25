@@ -293,8 +293,8 @@
       "articles_zero": "Tiada artikel untuk anda lagi"
     },
     "improvingTranslation": "Menambah baik terjemahan",
-    "statsArticles_other": "{{formatted}} artikel untuk anda,",
-    "statsArticles_zero": "belum ada artikel untuk anda,"
+    "statsArticles_other": "{{formatted}} sesuai untuk anda,",
+    "statsArticles_zero": "belum ada yang sesuai untuk anda,"
   },
   "relevance": {
     "emergency": "Kecemasan",

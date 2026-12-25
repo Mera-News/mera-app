@@ -311,9 +311,9 @@
       "articles_zero": "Ingen artikler for deg ennå"
     },
     "improvingTranslation": "Forbedrer oversettelsen",
-    "statsArticles_one": "{{formatted}} artikkel til deg,",
-    "statsArticles_other": "{{formatted}} artikler til deg,",
-    "statsArticles_zero": "ingen artikler til deg ennå,"
+    "statsArticles_one": "{{formatted}} er for deg,",
+    "statsArticles_other": "{{formatted}} er for deg,",
+    "statsArticles_zero": "ingen er for deg ennå,"
   },
   "relevance": {
     "emergency": "Nødsituasjon",

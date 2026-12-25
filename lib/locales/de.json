@@ -270,9 +270,9 @@
       "articles_zero": "Noch keine Artikel für dich"
     },
     "improvingTranslation": "Übersetzung wird verbessert",
-    "statsArticles_one": "{{formatted}} Artikel für dich,",
-    "statsArticles_other": "{{formatted}} Artikel für dich,",
-    "statsArticles_zero": "noch keine Artikel für dich,"
+    "statsArticles_one": "{{formatted}} ist für dich,",
+    "statsArticles_other": "{{formatted}} sind für dich,",
+    "statsArticles_zero": "noch ist keiner für dich,"
   },
   "relevance": {
     "emergency": "Notfall",

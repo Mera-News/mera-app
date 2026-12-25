@@ -329,9 +329,9 @@
       "articles_other": "{{formatted}} raksti tev"
     },
     "improvingTranslation": "Tulkojums tiek uzlabots",
-    "statsArticles_zero": "{{formatted}} rakstu tev pagaidām,",
-    "statsArticles_one": "{{formatted}} raksts tev,",
-    "statsArticles_other": "{{formatted}} raksti tev,"
+    "statsArticles_zero": "{{formatted}} no tiem ir domāti tev,",
+    "statsArticles_one": "{{formatted}} no tiem ir domāts tev,",
+    "statsArticles_other": "{{formatted}} no tiem ir domāti tev,"
   },
   "relevance": {
     "emergency": "Ārkārtas",

@@ -260,8 +260,8 @@
       "articles_zero": "Chưa có bài báo nào dành cho bạn"
     },
     "improvingTranslation": "Đang cải thiện bản dịch",
-    "statsArticles_other": "{{formatted}} bài báo dành cho bạn,",
-    "statsArticles_zero": "chưa có bài báo nào dành cho bạn,"
+    "statsArticles_other": "{{formatted}} trong số đó dành cho bạn,",
+    "statsArticles_zero": "trong số đó chưa có gì dành cho bạn,"
   },
   "relevance": {
     "emergency": "Khẩn cấp",

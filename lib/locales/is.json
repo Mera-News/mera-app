@@ -311,9 +311,9 @@
       "articles_zero": "Engar greinar fyrir þig ennþá"
     },
     "improvingTranslation": "Verið að bæta þýðinguna",
-    "statsArticles_one": "{{formatted}} fréttagrein fyrir þig,",
-    "statsArticles_other": "{{formatted}} fréttagreinar fyrir þig,",
-    "statsArticles_zero": "engar fréttagreinar fyrir þig enn,"
+    "statsArticles_one": "{{formatted}} er fyrir þig,",
+    "statsArticles_other": "{{formatted}} eru fyrir þig,",
+    "statsArticles_zero": "engar eru fyrir þig enn,"
   },
   "relevance": {
     "emergency": "Brýnt",

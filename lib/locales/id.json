@@ -259,8 +259,8 @@
       "articles_zero": "Belum ada artikel untuk Anda"
     },
     "improvingTranslation": "Menyempurnakan terjemahan",
-    "statsArticles_other": "{{formatted}} artikel berita untuk Anda,",
-    "statsArticles_zero": "belum ada artikel berita untuk Anda,"
+    "statsArticles_other": "{{formatted}} untuk Anda,",
+    "statsArticles_zero": "belum ada yang untuk Anda,"
   },
   "relevance": {
     "emergency": "Darurat",

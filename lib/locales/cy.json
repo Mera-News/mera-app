@@ -392,12 +392,12 @@
       "articles_other": "{{formatted}} erthygl i chi"
     },
     "improvingTranslation": "Yn gwella’r cyfieithiad",
-    "statsArticles_zero": "dim erthyglau i chi eto,",
-    "statsArticles_one": "{{formatted}} erthygl i chi,",
-    "statsArticles_two": "{{formatted}} erthygl i chi,",
-    "statsArticles_few": "{{formatted}} erthygl i chi,",
-    "statsArticles_many": "{{formatted}} erthygl i chi,",
-    "statsArticles_other": "{{formatted}} erthygl i chi,"
+    "statsArticles_zero": "does dim un ohonyn nhw i chi eto,",
+    "statsArticles_one": "mae {{formatted}} ohonyn nhw i chi,",
+    "statsArticles_two": "mae {{formatted}} ohonyn nhw i chi,",
+    "statsArticles_few": "mae {{formatted}} ohonyn nhw i chi,",
+    "statsArticles_many": "mae {{formatted}} ohonyn nhw i chi,",
+    "statsArticles_other": "mae {{formatted}} ohonyn nhw i chi,"
   },
   "relevance": {
     "emergency": "Argyfwng",

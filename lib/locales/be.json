@@ -353,11 +353,11 @@
       "articles_zero": "Артыкулаў для вас пакуль няма"
     },
     "improvingTranslation": "Паляпшэнне перакладу",
-    "statsArticles_one": "{{formatted}} навіна для вас,",
-    "statsArticles_few": "{{formatted}} навіны для вас,",
-    "statsArticles_many": "{{formatted}} навін для вас,",
-    "statsArticles_other": "{{formatted}} навін для вас,",
-    "statsArticles_zero": "навін для вас пакуль няма,"
+    "statsArticles_one": "{{formatted}} з іх для вас,",
+    "statsArticles_few": "{{formatted}} з іх для вас,",
+    "statsArticles_many": "{{formatted}} з іх для вас,",
+    "statsArticles_other": "{{formatted}} з іх для вас,",
+    "statsArticles_zero": "пакуль ніводнага з іх для вас няма,"
   },
   "relevance": {
     "emergency": "Тэрміновае",

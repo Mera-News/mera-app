@@ -311,9 +311,9 @@
       "articles_zero": "Ankoraŭ neniuj artikoloj por vi"
     },
     "improvingTranslation": "Plibonigado de la traduko",
-    "statsArticles_one": "{{formatted}} artikolo por vi,",
-    "statsArticles_other": "{{formatted}} artikoloj por vi,",
-    "statsArticles_zero": "ankoraŭ neniuj artikoloj por vi,"
+    "statsArticles_one": "{{formatted}} el ili estas por vi,",
+    "statsArticles_other": "{{formatted}} el ili estas por vi,",
+    "statsArticles_zero": "ankoraŭ neniu el ili estas por vi,"
   },
   "relevance": {
     "emergency": "Krizo",

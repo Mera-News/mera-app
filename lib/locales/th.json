@@ -259,8 +259,8 @@
       "articles_zero": "ยังไม่มีบทความสำหรับคุณ"
     },
     "improvingTranslation": "กำลังปรับปรุงคำแปล",
-    "statsArticles_other": "{{formatted}} บทความข่าวในฟีดที่คัดมาให้คุณ,",
-    "statsArticles_zero": "ยังไม่มีบทความข่าวในฟีดที่คัดมาให้คุณ,"
+    "statsArticles_other": "มี {{formatted}} รายการที่คัดมาให้คุณ,",
+    "statsArticles_zero": "ยังไม่มีรายการที่คัดมาให้คุณ,"
   },
   "relevance": {
     "emergency": "เหตุฉุกเฉิน",

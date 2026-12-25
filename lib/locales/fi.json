@@ -311,9 +311,9 @@
       "articles_zero": "Ei vielä artikkeleita sinulle"
     },
     "improvingTranslation": "Käännöstä parannetaan",
-    "statsArticles_one": "{{formatted}} artikkeli sinulle,",
-    "statsArticles_other": "{{formatted}} artikkelia sinulle,",
-    "statsArticles_zero": "ei vielä artikkeleita sinulle,"
+    "statsArticles_one": "{{formatted}} on sinulle,",
+    "statsArticles_other": "{{formatted}} on sinulle,",
+    "statsArticles_zero": "yksikään ei ole vielä sinulle,"
   },
   "relevance": {
     "emergency": "Hätätilanne",

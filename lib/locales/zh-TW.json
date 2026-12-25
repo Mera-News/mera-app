@@ -259,8 +259,8 @@
       "articles_zero": "目前還沒有為你精選的文章"
     },
     "improvingTranslation": "正在改善翻譯",
-    "statsArticles_other": "{{formatted}}則新聞為你挑選，",
-    "statsArticles_zero": "目前還沒有為你挑選的新聞，"
+    "statsArticles_other": "其中{{formatted}}篇是為你挑選的，",
+    "statsArticles_zero": "目前還沒有一篇是為你挑選的，"
   },
   "relevance": {
     "emergency": "緊急",

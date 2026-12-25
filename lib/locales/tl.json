@@ -311,9 +311,9 @@
       "articles_zero": "Wala pang artikulo para sa iyo"
     },
     "improvingTranslation": "Pinapahusay ang salin",
-    "statsArticles_one": "{{formatted}} artikulo para sa iyo,",
-    "statsArticles_other": "{{formatted}} na artikulo para sa iyo,",
-    "statsArticles_zero": "wala pang artikulo para sa iyo,"
+    "statsArticles_one": "{{formatted}} ang para sa iyo,",
+    "statsArticles_other": "{{formatted}} ang para sa iyo,",
+    "statsArticles_zero": "wala pang para sa iyo,"
   },
   "relevance": {
     "emergency": "Emergency",

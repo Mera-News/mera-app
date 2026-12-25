@@ -311,9 +311,9 @@
       "articles_zero": "თქვენთვის ჯერ სტატია არ არის"
     },
     "improvingTranslation": "თარგმანი უმჯობესდება",
-    "statsArticles_one": "{{formatted}} სტატია თქვენთვის,",
-    "statsArticles_other": "{{formatted}} სტატია თქვენთვის,",
-    "statsArticles_zero": "ჯერ არ არის სტატიები თქვენთვის,"
+    "statsArticles_one": "{{formatted}} თქვენთვისაა,",
+    "statsArticles_other": "{{formatted}} თქვენთვისაა,",
+    "statsArticles_zero": "ჯერ არც ერთი არ არის თქვენთვის,"
   },
   "relevance": {
     "emergency": "საგანგებო",

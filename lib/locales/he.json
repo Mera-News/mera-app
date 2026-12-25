@@ -332,10 +332,10 @@
       "articles_zero": "אין עדיין כתבות בשבילך"
     },
     "improvingTranslation": "התרגום משתפר",
-    "statsArticles_one": "{{formatted}} כתבה בשבילך,",
-    "statsArticles_two": "{{formatted}} כתבות בשבילך,",
-    "statsArticles_other": "{{formatted}} כתבות בשבילך,",
-    "statsArticles_zero": "אין עדיין כתבות בשבילך,"
+    "statsArticles_one": "{{formatted}} מיועדת לך,",
+    "statsArticles_two": "{{formatted}} מיועדות לך,",
+    "statsArticles_other": "{{formatted}} מיועדות לך,",
+    "statsArticles_zero": "אף אחת עדיין לא מיועדת לך,"
   },
   "relevance": {
     "emergency": "חירום",

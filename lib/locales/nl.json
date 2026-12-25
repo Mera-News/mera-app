@@ -270,9 +270,9 @@
       "articles_zero": "Nog geen artikelen voor jou"
     },
     "improvingTranslation": "Vertaling wordt verbeterd",
-    "statsArticles_one": "{{formatted}} artikel voor je,",
-    "statsArticles_other": "{{formatted}} artikelen voor je,",
-    "statsArticles_zero": "nog geen artikelen voor je,"
+    "statsArticles_one": "{{formatted}} is voor je,",
+    "statsArticles_other": "{{formatted}} zijn voor je,",
+    "statsArticles_zero": "nog geen enkele is voor je,"
   },
   "relevance": {
     "emergency": "Noodgeval",

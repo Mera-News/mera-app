@@ -311,9 +311,9 @@
       "articles_zero": "এখনও আপনার জন্য কোনো সংবাদ নেই"
     },
     "improvingTranslation": "অনুবাদ উন্নত করা হচ্ছে",
-    "statsArticles_one": "আপনার জন্য {{formatted}}টি সংবাদ,",
-    "statsArticles_other": "আপনার জন্য {{formatted}}টি সংবাদ,",
-    "statsArticles_zero": "আপনার জন্য এখনও কোনো সংবাদ নেই,"
+    "statsArticles_one": "তার মধ্যে {{formatted}} টি আপনার জন্য,",
+    "statsArticles_other": "তার মধ্যে {{formatted}} টি আপনার জন্য,",
+    "statsArticles_zero": "তার মধ্যে এখনও কোনোটিই আপনার জন্য নয়,"
   },
   "relevance": {
     "emergency": "জরুরি",

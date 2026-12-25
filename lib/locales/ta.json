@@ -311,9 +311,9 @@
       "articles_zero": "உங்களுக்காக இன்னும் கட்டுரைகள் எதுவும் இல்லை"
     },
     "improvingTranslation": "மொழிபெயர்ப்பு மேம்படுத்தப்படுகிறது",
-    "statsArticles_one": "உங்களுக்கான {{formatted}} செய்திக் கட்டுரை,",
-    "statsArticles_other": "உங்களுக்கான {{formatted}} செய்திக் கட்டுரைகள்,",
-    "statsArticles_zero": "இதுவரை உங்களுக்கான செய்திக் கட்டுரைகள் எதுவும் இல்லை,"
+    "statsArticles_one": "{{formatted}} உங்களுக்கானது,",
+    "statsArticles_other": "{{formatted}} உங்களுக்கானவை,",
+    "statsArticles_zero": "இதுவரை எதுவும் உங்களுக்கானதாக இல்லை,"
   },
   "relevance": {
     "emergency": "அவசரம்",

@@ -311,9 +311,9 @@
       "articles_zero": "Ingen artikler til dig endnu"
     },
     "improvingTranslation": "Oversættelsen forbedres",
-    "statsArticles_one": "{{formatted}} artikel til dig,",
-    "statsArticles_other": "{{formatted}} artikler til dig,",
-    "statsArticles_zero": "ingen artikler til dig endnu,"
+    "statsArticles_one": "{{formatted}} er til dig,",
+    "statsArticles_other": "{{formatted}} er til dig,",
+    "statsArticles_zero": "ingen er til dig endnu,"
   },
   "relevance": {
     "emergency": "Akut",

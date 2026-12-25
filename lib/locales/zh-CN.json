@@ -259,8 +259,8 @@
       "articles_zero": "暂时还没有为你准备的文章"
     },
     "improvingTranslation": "正在改进翻译",
-    "statsArticles_other": "为你挑选的 {{formatted}} 篇新闻报道，",
-    "statsArticles_zero": "暂时还没有为你挑选的新闻报道，"
+    "statsArticles_other": "{{formatted}} 篇适合你，",
+    "statsArticles_zero": "暂时还没有适合你的，"
   },
   "relevance": {
     "emergency": "紧急",

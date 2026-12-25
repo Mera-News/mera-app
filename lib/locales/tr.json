@@ -270,9 +270,9 @@
       "articles_zero": "Henüz senin için makale yok"
     },
     "improvingTranslation": "Çeviri iyileştiriliyor",
-    "statsArticles_one": "senin için {{formatted}} haber,",
-    "statsArticles_other": "senin için {{formatted}} haber,",
-    "statsArticles_zero": "şimdilik senin için haber yok,"
+    "statsArticles_one": "{{formatted}} tanesi sana göre,",
+    "statsArticles_other": "{{formatted}} tanesi sana göre,",
+    "statsArticles_zero": "henüz hiçbiri sana göre değil,"
   },
   "relevance": {
     "emergency": "Acil",

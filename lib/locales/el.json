@@ -311,9 +311,9 @@
       "articles_zero": "Δεν υπάρχουν άρθρα για σένα ακόμα"
     },
     "improvingTranslation": "Βελτίωση μετάφρασης",
-    "statsArticles_one": "{{formatted}} άρθρο για σένα,",
-    "statsArticles_other": "{{formatted}} άρθρα για σένα,",
-    "statsArticles_zero": "δεν υπάρχουν άρθρα για σένα ακόμα,"
+    "statsArticles_one": "{{formatted}} είναι για σένα,",
+    "statsArticles_other": "{{formatted}} είναι για σένα,",
+    "statsArticles_zero": "κανένα δεν είναι για σένα ακόμα,"
   },
   "relevance": {
     "emergency": "Επείγον",

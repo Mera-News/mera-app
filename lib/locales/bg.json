@@ -311,9 +311,9 @@
       "articles_zero": "Още няма статии за теб"
     },
     "improvingTranslation": "Преводът се подобрява",
-    "statsArticles_one": "{{formatted}} статия за теб,",
-    "statsArticles_other": "{{formatted}} статии за теб,",
-    "statsArticles_zero": "засега няма статии за теб,"
+    "statsArticles_one": "{{formatted}} е за теб,",
+    "statsArticles_other": "{{formatted}} са за теб,",
+    "statsArticles_zero": "засега нито една не е за теб,"
   },
   "relevance": {
     "emergency": "Спешно",

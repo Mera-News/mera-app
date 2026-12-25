@@ -353,11 +353,11 @@
       "articles_zero": "Za vas še ni nobenega članka"
     },
     "improvingTranslation": "Izboljševanje prevoda",
-    "statsArticles_one": "{{formatted}} članek za vas,",
-    "statsArticles_two": "{{formatted}} članka za vas,",
-    "statsArticles_few": "{{formatted}} članki za vas,",
-    "statsArticles_other": "{{formatted}} člankov za vas,",
-    "statsArticles_zero": "zaenkrat še ni člankov za vas,"
+    "statsArticles_one": "{{formatted}} je za vas,",
+    "statsArticles_two": "{{formatted}} sta za vas,",
+    "statsArticles_few": "{{formatted}} so za vas,",
+    "statsArticles_other": "{{formatted}} jih je za vas,",
+    "statsArticles_zero": "zaenkrat še noben ni za vas,"
   },
   "relevance": {
     "emergency": "Nujno",

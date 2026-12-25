@@ -311,9 +311,9 @@
       "articles_zero": "Még nincs cikk neked"
     },
     "improvingTranslation": "Fordítás javítása folyamatban",
-    "statsArticles_one": "{{formatted}} cikk neked,",
-    "statsArticles_other": "{{formatted}} cikk neked,",
-    "statsArticles_zero": "még nincs cikk neked,"
+    "statsArticles_one": "ebből {{formatted}} neked szól,",
+    "statsArticles_other": "ebből {{formatted}} neked szól,",
+    "statsArticles_zero": "ebből még egy sem szól neked,"
   },
   "relevance": {
     "emergency": "Sürgős",
