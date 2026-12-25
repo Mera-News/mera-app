@@ -62,6 +62,8 @@ export interface SourceRowProps {
     readonly testID: string;
     /** Show `rawName` as written: a name looked up for display is sent to the server. */
     readonly verbatim?: boolean;
+    /** Where the text stops growing with the system size (setup's rows). */
+    readonly maxScale?: number;
 }
 
 /** A town: its province and country under its name, and the name never leaves the phone for display. */
@@ -97,6 +99,7 @@ export default function SourceRow({
     accessibilityActions,
     onAccessibilityAction,
     testID,
+    maxScale,
 }: SourceRowProps) {
     const { t } = useTranslation();
     const c = useColors();
@@ -110,7 +113,7 @@ export default function SourceRow({
     const frame = [styles.row, { borderBottomColor: c.line, flexDirection: dir.row }];
     const flag = flagAlpha2 ? flagForAlpha2(flagAlpha2) : '';
     const title = (
-        <Text style={[styles.name, country ? styles.fixed : null, { color: notPreferred ? c.ink3 : c.ink }, dir.text]} numberOfLines={1}>
+        <Text style={[styles.name, country ? styles.fixed : null, { color: notPreferred ? c.ink3 : c.ink }, dir.text]} numberOfLines={1} maxFontSizeMultiplier={maxScale}>
             {flag ? `${flag} ` : ''}
             {shown}
         </Text>
@@ -118,7 +121,7 @@ export default function SourceRow({
     const name = country ? (
         <View style={styles.flex}>
             {title}
-            <Text style={[styles.country, { color: c.ink3 }, dir.text]} numberOfLines={1} testID={`${testID}-country`}>
+            <Text style={[styles.country, { color: c.ink3 }, dir.text]} numberOfLines={1} maxFontSizeMultiplier={maxScale} testID={`${testID}-country`}>
                 {[flagForAlpha2(alpha3ToAlpha2(country.alpha3)), country.name].filter(Boolean).join(' ')}
             </Text>
         </View>

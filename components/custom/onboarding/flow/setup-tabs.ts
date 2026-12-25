@@ -13,7 +13,7 @@ import { deleteUserLocation } from '@/lib/database/services/location-persona-act
 import { getAll as getAllLocations, setPlaceRemoved } from '@/lib/database/services/location-service';
 import { removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addBrowseCountry, getBrowseCountries, removeBrowseCountry } from '@/lib/explore/browse-countries';
-import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { explorePlaceId, getBrowsePlaces, type ExplorePlace } from '@/lib/explore/browse-places';
 import { addPlacePage, removePlacePage } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
@@ -69,12 +69,24 @@ function report(error: unknown, method: string): void {
 
 /** Also un-hides the country: one hidden before would stay hidden. */
 async function saveHome(code: string): Promise<void> {
-    if ((await getSuppressedScopeIds()).includes(`country:${alpha2ToAlpha3(code)}`)) {
+    const hidden = await getSuppressedScopeIds();
+    const isHidden = (c: string) => hidden.includes(`country:${alpha2ToAlpha3(c)}`);
+    const leftHidden = (await getAllLocations())
+        .filter(isCountryRow)
+        .map((row) => row.countryCode.toUpperCase())
+        .filter((c) => c !== code && isHidden(c));
+    if (isHidden(code)) {
         const browsed = (await getBrowseCountries()).includes(code);
         await addWorldCountry(code);
         if (!browsed) await removeBrowseCountry(code);
     }
     await saveOnboardingCountry(code);
+    // A home whose tab was taken off and is now left behind must not stay hidden for good.
+    for (const old of leftHidden) {
+        await addWorldCountry(old);
+        // Not removeBrowseCountry: this one tells the pages.
+        await removeWorldCountry(old);
+    }
 }
 
 /** × in setup takes back both, as picking set both. A tab that cannot go puts the star back. */
@@ -121,14 +133,25 @@ export function useSetupTabs(homeCountry: string | null): SetupTabs {
 
     const activeId: PageId = pages.find((p) => p.id === chosen)?.id ?? pages[0]?.id ?? 'world';
 
-    // Question 2's towns, so question 1 neither shows nor replaces one.
-    // shortcut: forgotten on a relaunch, when a town of the home country reads as home; store the answer if that matters.
+    // Question 1's town as picked in this session (null: a country alone), and question 2's towns.
+    const homePick = useRef<PageId | null | undefined>(undefined);
     const alsoTowns = useRef(new Set<PageId>());
-    // The oldest town of the country: a later one there is question 2's.
-    const homeTown = (code: string): TownPage | undefined =>
-        pages
-            .filter((p): p is TownPage => p.kind === 'place' && p.place.countryCode === code && !alsoTowns.current.has(p.id))
-            .at(-1);
+    // The countries question 2 had named when setup opened. 'unread': guess no town.
+    const [browsed, setBrowsed] = useState<readonly string[] | 'unread' | null>(null);
+    useEffect(() => {
+        getBrowseCountries().then(setBrowsed, (error) => {
+            report(error, 'read');
+            setBrowsed('unread');
+        });
+    }, []);
+    const homeTown = (code: string): TownPage | undefined => {
+        const towns = pages.filter((p): p is TownPage => p.kind === 'place' && p.place.countryCode === code);
+        if (homePick.current !== undefined) return towns.find((p) => p.id === homePick.current);
+        // After a relaunch: question 2 puts its country in the browse countries, so there it is not known which
+        // question a town answered. Elsewhere the oldest town is question 1's.
+        if (!Array.isArray(browsed) || browsed.includes(code)) return undefined;
+        return towns.filter((p) => !alsoTowns.current.has(p.id)).at(-1);
+    };
 
     // What the callbacks read, so two taps in one tick see each other.
     const ids = useRef<PageId[]>([]);
@@ -201,7 +224,7 @@ export function useSetupTabs(homeCountry: string | null): SetupTabs {
         pages,
         activeId,
         countries,
-        loaded,
+        loaded: loaded && browsed !== null,
         open,
         homeTown,
         addCountry: (alpha2, { home, town }) => {
@@ -209,20 +232,34 @@ export function useSetupTabs(homeCountry: string | null): SetupTabs {
             if (!alpha2ToAlpha3(code)) return Promise.resolve(false);
             const townPage: TownPage | null = town ? { kind: 'place', id: explorePlaceId(town) as PageId, place: town } : null;
             const before = home && homeCountry ? homeTown(homeCountry)?.id : undefined;
-            const old = before === townPage?.id ? undefined : before;
-            if (townPage) {
-                if (home) alsoTowns.current.delete(townPage.id);
-                else alsoTowns.current.add(townPage.id);
-            }
+            const old = before && before !== townPage?.id && !alsoTowns.current.has(before) ? before : undefined;
+            const picked = homePick.current;
+            if (home) homePick.current = townPage?.id ?? null;
+            const newAlso = !home && !!townPage && !alsoTowns.current.has(townPage.id);
+            if (newAlso) alsoTowns.current.add(townPage.id);
             const country = countryTab(code);
             return add(
                 townPage ? [townPage, country] : [country],
                 home,
                 async () => {
-                    if (home) await saveHome(code);
-                    else await addBrowseCountry(code).then(() => addWorldCountry(code));
-                    if (town) await addPlacePage(town);
-                    if (old) await removePlacePage(old);
+                    let added: PageId | null = null;
+                    try {
+                        // The town first: if the country then fails it comes out again, and the two never disagree.
+                        if (town && townPage) {
+                            const had = (await getBrowsePlaces()).some((p) => explorePlaceId(p) === townPage.id);
+                            await addPlacePage(town);
+                            if (!had) added = townPage.id;
+                        }
+                        if (home) await saveHome(code);
+                        else await addBrowseCountry(code).then(() => addWorldCountry(code));
+                    } catch (error) {
+                        if (home) homePick.current = picked;
+                        if (newAlso) alsoTowns.current.delete(townPage.id);
+                        if (added) await removePlacePage(added);
+                        throw error;
+                    }
+                    // The answer is saved: an old town that will not go is only a spare tab.
+                    if (old) await removePlacePage(old).catch((error) => report(error, 'add'));
                 },
                 old,
             );

@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Dimensions, Keyboard, TextInput } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { HttpResponse, http, delay } from 'msw';
+import { HttpResponse, graphql, http, delay } from 'msw';
 
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
@@ -205,8 +205,10 @@ describe('the country blank', () => {
 
     it('a typo with no match says so', async () => {
         await place('live');
+        server.use(graphql.query('PlaceSearch', () => HttpResponse.json({ data: { placeSearch: [] } })));
         await open('onboarding-country', 'zzzzqq');
-        expect(screen.getByText('No country found')).toBeTruthy();
+        // With town tabs on the line waits for the town search.
+        await waitFor(() => expect(screen.getByText('No country found')).toBeTruthy());
     });
 });
 

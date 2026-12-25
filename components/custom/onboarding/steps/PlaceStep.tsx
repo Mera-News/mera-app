@@ -13,7 +13,7 @@ import { localizedCountryName, searchSourceCountries, type SourceCountryHit } fr
 import { PlaceRow } from '@/components/custom/publication-preferences/SourceRow';
 import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
-import { searchTowns } from '@/lib/explore/place-pages';
+import { foldedName, searchTowns } from '@/lib/explore/place-pages';
 import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
 import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -31,6 +31,8 @@ import SuggestOverlay, { SuggestNote, SuggestRow, useAnchor } from '../parts/Sug
 const TOWN_CAP = 5;
 /** The server rejects a shorter place query. */
 const MIN_TOWN_QUERY = 2;
+/** A slow town search holds "No country found" back no longer than this. */
+const NO_MATCH_MS = 1000;
 
 /** The phone's region as a suggestion; null when it reports none or an unknown one. */
 function phoneCountry(language: string): SourceCountryHit | null {
@@ -88,12 +90,23 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
             cancelled = true;
         };
     }, [typedTown, asking]);
-    // Only the answer to what is typed now.
-    const current = search?.query === query ? search.towns : null;
-    const towns = current?.slice(0, TOWN_CAP) ?? [];
-    // Never "no country" while a town may still come.
-    const searching = PLACE_TABS_ENABLED && query.length >= MIN_TOWN_QUERY && !current;
-    const noMatch = !!query && found.length === 0 && !towns.length && !searching;
+    const answeredNow = search?.query === query;
+    const named = foldedName(query);
+    const namesOf = (place: ExplorePlace) => [place.city, place.normalized].map(foldedName);
+    // Until the new answer lands, the last rows that still fit the words stay.
+    const towns =
+        query.length < MIN_TOWN_QUERY || !search
+            ? []
+            : (answeredNow ? search.towns : search.towns.filter((p) => namesOf(p).some((n) => n.startsWith(named)))).slice(0, TOWN_CAP);
+    const searching = PLACE_TABS_ENABLED && asking && query.length >= MIN_TOWN_QUERY && !answeredNow;
+    const [slow, setSlow] = useState('');
+    useEffect(() => {
+        if (!searching) return undefined;
+        const id = setTimeout(() => setSlow(query), NO_MATCH_MS);
+        return () => clearTimeout(id);
+    }, [searching, query]);
+    // Never "no country" while a town may still come, for a moment.
+    const noMatch = !!query && found.length === 0 && !towns.length && (!searching || slow === query);
     const open = asking && focused && (rows.length > 0 || towns.length > 0 || noMatch);
 
     const close = () => {
@@ -108,7 +121,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
             setTyped('');
         }
     });
-    useContinue(!open && (live ? !!answered && !editing && newsSettled : true) ? { enabled: true, onPress: onDone } : null);
+    useContinue(!open && !searching && (live ? !!answered && !editing && newsSettled : true) ? { enabled: true, onPress: onDone } : null);
 
     const pick = async (hit: SourceCountryHit) => {
         picking.current = true;
@@ -134,7 +147,8 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
         picking.current = true;
         close();
         const id = explorePlaceId(place);
-        if (live ? id === town?.id : tabs.pages.some((p) => p.id === id)) {
+        // "Also read" saves even a town that has a tab: that it answers question 2 is what keeps it.
+        if (live && id === town?.id) {
             tabs.open(id as PageId);
         } else if (!(await tabs.addCountry(place.countryCode, { home: live, town: place }))) {
             toastManager.showError(t('onboarding.v2.country.saveFailed'), '');
@@ -143,6 +157,27 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
         setTyped('');
         setEditing(false);
     };
+
+    // A country named in full, in the app's language or English.
+    const inFull = (hit: SourceCountryHit) =>
+        [hit.name, ...(countries.getName(hit.alpha2, 'en', { select: 'all' }) ?? [])].some((n) => n.toLowerCase() === query.toLowerCase());
+    const full = PLACE_TABS_ENABLED ? rows.find(inFull) : undefined;
+    /** Return: a country or town named in full, else the first row. */
+    const enter = () => {
+        const exactTown = answeredNow ? search.towns.find((p) => namesOf(p).includes(named)) : undefined;
+        if (full) void pick(full);
+        else if (exactTown) void pickTown(exactTown);
+        else if (rows[0]) void pick(rows[0]);
+        else if (towns[0]) void pickTown(towns[0]);
+    };
+    // A Return ahead of the town search waits for its answer: a town named in full beats a country that only
+    // starts that way.
+    const [held, setHeld] = useState<string | null>(null);
+    useEffect(() => {
+        if (held === null || held !== query || searching) return;
+        setHeld(null);
+        enter();
+    });
 
     const template = live ? t('onboarding.v2.country.sentence') : t('onboarding.v2.alsoRead.sentence');
 
@@ -177,6 +212,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                     template={template}
                     value={typed}
                     onChangeText={(text) => {
+                        setHeld(null);
                         setTyped(text);
                         setFocused(true);
                     }}
@@ -186,10 +222,13 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                     returnKeyType="done"
                     onSubmitEditing={() => {
                         if (!query) return;
-                        if (rows[0]) void pick(rows[0]);
-                        else if (towns[0]) void pickTown(towns[0]);
+                        if (!searching || full) return enter();
+                        // The blur that follows must not drop the words.
+                        picking.current = true;
+                        setHeld(query);
                     }}
                     onFocus={() => {
+                        setHeld(null);
                         picking.current = false;
                         setFocused(true);
                     }}
@@ -219,7 +258,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                     ))}
                     {towns.map((place, i) => (
                         <View key={explorePlaceId(place)} style={styles.town}>
-                            <PlaceRow town={place} onPress={() => void pickTown(place)} testID={`${prefix}-town-${i}`} />
+                            <PlaceRow town={place} maxScale={SHEET_MAX_SCALE} onPress={() => void pickTown(place)} testID={`${prefix}-town-${i}`} />
                         </View>
                     ))}
                 </SuggestOverlay>

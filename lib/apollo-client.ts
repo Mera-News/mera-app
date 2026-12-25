@@ -193,6 +193,9 @@ function resendThrottled(
     });
 }
 
+// Searches that say so themselves when they fail: no general message and no feed banner.
+const answeredByCaller = (operation: string | undefined) => operation === 'PlaceSearch';
+
 // Create error link to handle GraphQL errors (Apollo Client v4 syntax)
 const errorLink = new ErrorLink(({ error, operation, forward }) => {
     // Note: the "active subscription required" 402 (PAYMENT_REQUIRED) is NOT
@@ -325,7 +328,7 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
             // fetch (OS wake) publishes no status by design, and the reader
             // must not open the app to a failure banner for a fetch they never
             // started. Same synchronous read as the other background gates.
-            if (!operation.getContext().noSyncStatus && AppState.currentState === 'active') {
+            if (!operation.getContext().noSyncStatus && !answeredByCaller(operation.operationName) && AppState.currentState === 'active') {
                 useForYouStore.getState().setSyncStatusMessage({
                     state: 'failed',
                     headlineKey: 'sync.syncFailed',
@@ -479,7 +482,7 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
         // Also suppressed once the server is known-unreachable: the global
         // offline band now covers that state persistently, so a per-query toast
         // on top of it is noise saying the same thing.
-        if (isConnected && useNetworkStore.getState().serverReachable) {
+        if (isConnected && useNetworkStore.getState().serverReachable && !answeredByCaller(operation.operationName)) {
             toastManager.showNetworkError();
         }
     }
