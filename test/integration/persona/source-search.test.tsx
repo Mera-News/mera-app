@@ -192,43 +192,53 @@ describe('You > Sources, more', () => {
 });
 
 describe('explore host', () => {
-    const exploreDraft = (followed: boolean | undefined) => ({
-        follow: { isFollowed: jest.fn(() => followed), toggle: jest.fn() },
+    const exploreDraft = (tab = false) => ({
+        isTab: jest.fn(() => tab),
+        remove: jest.fn(),
         hasCountry: () => false,
         addCountry: jest.fn(),
         add: jest.fn(),
     });
 
-    it('an unfollowed hit shows a + like a country, and the + adds it; there is no star', async () => {
+    it('a hit with no tab shows a + like a country, and the + adds it; there is no star', async () => {
         server.use(answer([hit]));
-        const draft = exploreDraft(undefined);
+        const draft = exploreDraft();
         await render(<SourcesList query="spiegel" items={[]} host="explore" draft={draft} />);
         await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
         expect(screen.queryByTestId('sources-hit-pub-1-star')).toBeNull();
         await press(screen.getByTestId('sources-hit-pub-1-add'));
         expect(draft.add).toHaveBeenCalledWith(expect.objectContaining({ publisherId: 'pub-1', rawName: 'Der Spiegel', countryCode: 'DEU' }));
-        expect(draft.follow.toggle).not.toHaveBeenCalled();
     });
 
     it('a hit from a preferred country is still added, never sent to the country help', async () => {
         await upsertScopePreference({ scopeKind: 'country', scopeValue: 'DEU', label: 'Germany', weight: 0.5 });
         server.use(answer([hit]));
-        const draft = exploreDraft(undefined);
+        const draft = exploreDraft();
         await render(<SourcesList query="spiegel" items={[]} host="explore" draft={draft} />);
         await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
         await press(screen.getByTestId('sources-hit-pub-1-add'));
         expect(draft.add).toHaveBeenCalled();
     });
 
-    it('a followed hit keeps its lit star, which unfollows in the draft, even from a preferred country', async () => {
-        await upsertScopePreference({ scopeKind: 'country', scopeValue: 'DEU', label: 'Germany', weight: 0.5 });
+    it('a hit that is a tab shows the minus, never a star, even starred', async () => {
+        await setPreferenceKind('Der Spiegel', 'boost');
         server.use(answer([hit]));
         const draft = exploreDraft(true);
         await render(<SourcesList query="spiegel" items={[]} host="explore" draft={draft} />);
         await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
         expect(screen.queryByTestId('sources-hit-pub-1-add')).toBeNull();
-        await press(screen.getByTestId('sources-hit-pub-1'));
-        expect(draft.follow.toggle).toHaveBeenCalledWith(expect.objectContaining({ publisherId: 'pub-1' }), true);
+        expect(screen.queryByTestId('sources-hit-pub-1-star')).toBeNull();
+        await press(screen.getByTestId('sources-hit-pub-1-remove'));
+        expect(draft.remove).toHaveBeenCalledWith('pub-1');
         expect(draft.add).not.toHaveBeenCalled();
+    });
+
+    it('a Not preferred publication found by search can still be a tab', async () => {
+        await setPreferenceKind('Der Spiegel', 'mute');
+        server.use(answer([hit]));
+        const draft = exploreDraft();
+        await render(<SourcesList query="spiegel" items={[]} host="explore" draft={draft} />);
+        await press(await screen.findByTestId('sources-hit-pub-1-add', {}, SLOW));
+        expect(draft.add).toHaveBeenCalled();
     });
 });

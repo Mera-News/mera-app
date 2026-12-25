@@ -2,8 +2,8 @@
 // publication search, every state named (too short, searching, failed, none), because a search that shows
 // nothing reads as broken. Sources also finds countries above the hits and opens pages. Nothing typed is stored.
 // Explore's setup sheet (host 'explore') searches publications AND countries with a `draft`: a country's +
-// adds it to the draft, an unfollowed publication's + adds it through `draft.add` (the sheet commits and
-// closes), a followed one keeps its lit star to unfollow in the draft, and a country already a page is hidden.
+// adds it to the draft, a publication's + adds its tab through `draft.add` (the sheet commits and closes),
+// one that is a tab shows the minus, never a star, and a country already a page is hidden.
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,7 @@ import { searchSourceCountries, localizedCountryName } from './country-search';
 import { InheritedStarHelp } from './PublicationControlRow';
 import type { FollowablePublication } from './follow-publication';
 import SourceRow from './SourceRow';
-import { usePublicationRowPrefs, type FollowDraft } from './use-publication-row-prefs';
+import { usePublicationRowPrefs } from './use-publication-row-prefs';
 
 /** The server rejects a shorter query (BadRequestException). */
 const MIN_QUERY_LENGTH = 2;
@@ -53,10 +53,11 @@ export type SourceItem =
 
 export type SourcesHost = 'settings' | 'explore';
 
-/** Explore's draft: follows through `follow`, countries through `hasCountry` / `addCountry` (alpha-2), and
- *  `add` for an unfollowed publication's +. */
+/** Explore's draft: publication tabs through `isTab` / `add` / `remove`, countries through `hasCountry` /
+ *  `addCountry` (alpha-2). */
 export interface ExploreSourcesDraft {
-    readonly follow: FollowDraft;
+    readonly isTab: (publisherId: string) => boolean;
+    readonly remove: (publisherId: string) => void;
     readonly add: (pub: FollowablePublication) => void;
     readonly hasCountry: (alpha2: string) => boolean;
     readonly addCountry: (alpha2: string, name: string) => void;
@@ -82,7 +83,7 @@ export default function SourcesList({
     const settings = host === 'settings';
     const explore = host === 'explore';
     // A tagged row leaves Settings' list when unstarred, so the unstar offers Undo there.
-    const prefs = usePublicationRowPrefs({ undoUnstar: settings, draft: explore ? draft?.follow : undefined });
+    const prefs = usePublicationRowPrefs({ undoUnstar: settings });
     const trimmed = useDebouncedValue(query, 300).trim();
     const [results, setResults] = useState<PublisherSearchHit[]>([]);
     const [searching, setSearching] = useState(false);
@@ -134,14 +135,29 @@ export default function SourcesList({
     ) => {
         const row = prefs.publisherRow({ publisherId: p.publisherId ?? p.key, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames });
         const pub = { publisherId: p.publisherId ?? p.key, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames };
-        const add = explore && draft && !row.starred ? () => draft.add(pub) : undefined;
+        const country = withCountry && p.countryCode ? { alpha3: p.countryCode, name: localizedCountryName(p.countryCode, appLanguage) } : null;
+        if (explore && draft) {
+            // Tabs only: the star is for the Feed, and this sheet neither shows nor changes it.
+            const tab = draft.isTab(pub.publisherId);
+            return (
+                <SourceRow
+                    key={p.key}
+                    rawName={p.rawName}
+                    country={country}
+                    subscribed={row.subscribed}
+                    notPreferred={row.notPreferred}
+                    onAdd={tab ? undefined : () => draft.add(pub)}
+                    onRemove={tab ? () => draft.remove(pub.publisherId) : undefined}
+                    removeLook="minus"
+                    testID={testID}
+                />
+            );
+        }
         return (
             <SourceRow
                 key={p.key}
                 {...row}
-                onStar={add ? undefined : row.onStar}
-                onAdd={add}
-                country={withCountry && p.countryCode ? { alpha3: p.countryCode, name: localizedCountryName(p.countryCode, appLanguage) } : null}
+                country={country}
                 onNotPreferred={settings ? row.onNotPreferred : undefined}
                 rawName={p.rawName}
                 onPress={settings ? () => openPublicationPage({ publisherId: p.publisherId, rawName: p.rawName, countryCode: p.countryCode }) : undefined}

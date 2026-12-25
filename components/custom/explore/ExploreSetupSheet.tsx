@@ -2,7 +2,7 @@
 // from ___"); with nothing typed, the reader's pages as onboarding's source rows (drag the grip to reorder,
 // the first is where Explore opens; a red minus removes; World has none), then "Add" suggestions. Typing
 // searches publications and countries (SourcesList, host 'explore'). A country's + adds its page to the
-// draft and the sheet stays open; a publication's + (owner: one look for both) follows it by committing the
+// draft and the sheet stays open; a publication's + (owner: one look for both) makes it a tab by committing the
 // whole draft and closing, the same path as Done. Otherwise nothing saves before Done: the draft
 // (explore-setup-draft.ts) is dropped on any other close. Mounted per open, so each open starts from the
 // saved pages.
@@ -21,6 +21,7 @@ import SourceRow from '@/components/custom/publication-preferences/SourceRow';
 import SourcesList, { type ExploreSourcesDraft } from '@/components/custom/publication-preferences/SourcesList';
 import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { useRestartHold } from '@/lib/app-restart';
+import { publicationPageId } from '@/components/custom/nav/page-registry';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { hapticLight } from '@/lib/haptics';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -28,11 +29,10 @@ import { useColors } from '@/lib/theme/tokens';
 
 import {
     addCountry,
-    draftFollows,
+    addTab,
     initialDraft,
     removePage,
     reorder,
-    toggleFollow,
     type DraftPage,
     type ExploreDraft,
 } from './explore-setup-draft';
@@ -47,7 +47,8 @@ interface Props {
     readonly pages: readonly DraftPage[];
     /** The reader's place countries, alpha-3, home first (useWorldPages' `countries`). */
     readonly placeCountries: readonly string[];
-    readonly followed: readonly FollowablePublication[];
+    /** The publication tabs as saved. */
+    readonly tabs: readonly FollowablePublication[];
     /** Muted publisher ids and normalized names: never suggested. */
     readonly muted: ReadonlySet<string>;
     readonly onDone: (draft: ExploreDraft) => void;
@@ -55,7 +56,7 @@ interface Props {
     readonly onClosed: () => void;
 }
 
-export default function ExploreSetupSheet({ visible, pages, placeCountries, followed, muted, onDone, onClose, onClosed }: Props) {
+export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs, muted, onDone, onClose, onClosed }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
     const appLanguage = useAppLanguage();
@@ -66,23 +67,21 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, foll
 
     const countryName = useCallback((alpha2: string) => localizedCountryName(alpha2ToAlpha3(alpha2) ?? alpha2, appLanguage), [appLanguage]);
     const pageAlpha2s = useMemo(() => new Set(draft.pages.flatMap((p) => (p.kind === 'country' ? [p.alpha2] : []))), [draft.pages]);
-    const followedIds = useMemo(() => {
-        const ids = new Set(followed.map((p) => p.publisherId));
+    const tabIds = useMemo(() => {
+        const ids = new Set(tabs.map((p) => p.publisherId));
         for (const p of draft.pages) if (p.kind === 'publication') ids.add(p.pub.publisherId);
         return ids;
-    }, [followed, draft.pages]);
-    const countries = suggestedCountries(placeCountries, followed.map((p) => p.countryCode), pageAlpha2s);
-    const pubs = useSuggestedPublications(placeCountries[0] ?? null, followedIds, muted);
+    }, [tabs, draft.pages]);
+    const countries = suggestedCountries(placeCountries, tabs.map((p) => p.countryCode), pageAlpha2s);
+    const pubs = useSuggestedPublications(placeCountries[0] ?? null, tabIds, muted);
 
     const sourcesDraft: ExploreSourcesDraft = useMemo(
         () => ({
-            follow: {
-                isFollowed: (id) => draftFollows(draft, id),
-                toggle: (pub, starredNow) => setDraft((d) => toggleFollow(d, pub, pub.rawName, starredNow)),
-            },
+            isTab: (id) => draft.pages.some((p) => p.id === publicationPageId(id)),
+            remove: (id) => setDraft((d) => removePage(d, publicationPageId(id))),
             hasCountry: (alpha2) => pageAlpha2s.has(alpha2.toUpperCase()),
             addCountry: (alpha2, name) => setDraft((d) => addCountry(d, alpha2, name)),
-            add: (pub) => onDone(toggleFollow(draft, pub, pub.rawName, false)),
+            add: (pub) => onDone(addTab(draft, pub, pub.rawName)),
         }),
         [draft, pageAlpha2s, onDone],
     );
@@ -124,7 +123,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, foll
                             <SourceRow
                                 key={`p:${o.id}`}
                                 rawName={o.name}
-                                onAdd={() => onDone(toggleFollow(draft, { publisherId: o.id, rawName: o.name, countryCode: o.countryCode }, o.name, false))}
+                                onAdd={() => onDone(addTab(draft, { publisherId: o.id, rawName: o.name, countryCode: o.countryCode }, o.name))}
                                 testID={`explore-setup-suggest-pub-${o.id}`}
                             />
                         ))}

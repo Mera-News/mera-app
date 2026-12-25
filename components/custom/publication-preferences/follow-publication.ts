@@ -1,7 +1,7 @@
-// Following a publication (owner): followed IS Preferred, and Subscribed always counts as followed
-// (Subscribed implies Preferred). The one writer pair for the source rows' star, the Explore setup
-// sheet, an Explore chip's × and the publication page's preference control, so a publication's chip
-// appears and goes in Explore the same way from every one of them.
+// Starring a publication (owner): followed IS Preferred, and Subscribed always counts as followed
+// (Subscribed implies Preferred). The star is for the Feed; Explore's tab is a list of its own
+// (lib/explore/publication-tabs). `followPublication` / `unfollowPublication` change the star only,
+// an Explore chip's × changes the tab only, and setup and an add link set both.
 //  - follow: a boost under EVERY name the publication is known by (fetched first: a write under part
 //    of its names reaches part of its news, so a failed fetch refuses the write by throwing).
 //  - unfollow: clears those boosts AND cancels an active subscription; its `undo` restores both. The
@@ -46,17 +46,24 @@ export function isFollowed(level: SourcePrefUiLevel, subscribed: boolean): boole
     return level === 'prioritised' || subscribed;
 }
 
+const tabs = () =>
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    require('@/lib/explore/publication-tabs') as typeof import('@/lib/explore/publication-tabs');
+
 function allNames(pub: FollowablePublication): Promise<string[]> {
     return sourceNames().fetchPublicationPrefNames({ publisherId: pub.publisherId, publisherName: pub.rawName, sourceNames: pub.sourceNames });
 }
 
 /** Preferred under every name. Throws when the names cannot be had. */
 export async function followPublication(pub: FollowablePublication): Promise<SetSourcePrefResult> {
+    // The tabs are filled from the stars once: fill them before a star changes.
+    await tabs().ensurePublicationTabs();
     return prefActions().setSourcePrefFromUi({ kind: 'publisher', names: await allNames(pub) }, 'prioritised');
 }
 
 /** Not followed: no boost and no active subscription. Throws when the names cannot be had. */
 export async function unfollowPublication(pub: FollowablePublication): Promise<UnfollowResult> {
+    await tabs().ensurePublicationTabs();
     const subs = subscriptions();
     const res = await prefActions().setSourcePrefFromUi({ kind: 'publisher', names: await allNames(pub) }, 'none');
     const row = await subs.findByPublisherId(pub.publisherId);
@@ -88,28 +95,53 @@ export async function unfollowPublication(pub: FollowablePublication): Promise<U
     return { applied: res.applied || !!cancelled, undo };
 }
 
+/**
+ * Setup and an add link: the star and the Explore tab, both or neither (throws). `changed` is false when
+ * both were there; `undo` takes back only what this call added.
+ */
+export async function followWithTab(pub: FollowablePublication): Promise<{ changed: boolean; undo: () => Promise<boolean> }> {
+    const res = await followPublication(pub);
+    const unstar = () => prefActions().revertSourcePrefChange(res);
+    let added = false;
+    try {
+        if (!res.applied) throw new Error('follow not applied');
+        added = await tabs().addPublicationTab(pub);
+    } catch (error) {
+        await unstar();
+        throw error;
+    }
+    const undo = async (): Promise<boolean> => {
+        const tabGone = added && (await tabs().removePublicationTab(pub.publisherId));
+        const starGone = await unstar();
+        return tabGone || starGone;
+    };
+    return { changed: added || !!res.changeLogIds?.length, undo };
+}
+
 export type RemovablePage =
     | { readonly kind: 'country'; readonly id: WorldPageId; readonly alpha2: string }
     | { readonly kind: 'publication'; readonly id: string; readonly pub: FollowablePublication };
 
 /**
- * An Explore chip's ×: a publication is unfollowed (Subscribed goes too), a country page goes (a
- * place country is hidden, its place stays). Either leaves the stored order, so a later re-add lands
- * at the end; Undo puts back the page, its slot and, for a publication, its subscription.
+ * An Explore chip's ×: a publication's tab goes (its star and subscription stay), a country page goes
+ * (a place country is hidden, its place stays). Either leaves the stored order, so a later re-add lands
+ * at the end; Undo puts back the page and its slot. `shownIds`: the chips as they were.
  */
 export async function removeExplorePageWithUndo(
     page: RemovablePage,
     shownAs: string,
     t: TFunction,
     ports: { removeCountry: (alpha2: string) => Promise<void>; addCountry: (alpha2: string) => Promise<void> },
+    shownIds: readonly string[],
 ): Promise<void> {
     const stored = usePageOrderStore.getState().stored;
+    // A page the stored order does not hold yet has its place only in what was shown.
+    const order = stored?.includes(page.id) ? stored : [...new Set([...shownIds, ...(stored ?? [])])];
     try {
         let restore: () => Promise<boolean>;
         if (page.kind === 'publication') {
-            const res = await unfollowPublication(page.pub);
-            if (!res.applied) return;
-            restore = res.undo;
+            if (!(await tabs().removePublicationTab(page.pub.publisherId))) return;
+            restore = () => tabs().addPublicationTab(page.pub);
         } else {
             await ports.removeCountry(page.alpha2);
             // shortcut: Undo of a place country adds a browse row too (addWorldCountry un-hides by adding);
@@ -127,7 +159,7 @@ export async function removeExplorePageWithUndo(
             undoTestID: 'explore-remove-undo',
             onUndo: async () => {
                 const done = await restore();
-                if (done && stored) setWorldPageOrder(stored);
+                if (done) setWorldPageOrder(order);
                 return done;
             },
         });

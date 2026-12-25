@@ -145,7 +145,7 @@ function KeptList({ page, tabs, language, list, onSettled }: KeptListProps) {
             {...list}
             key={`${language}:${attempt}`}
             publisherId={page.pub.publisherId}
-            sourceNames={page.pub.sourceNames}
+            sourceNames={page.pub.sourceNames ?? [page.pub.rawName]}
             order="TOP_HEADLINES"
             onSettled={settled}
         />

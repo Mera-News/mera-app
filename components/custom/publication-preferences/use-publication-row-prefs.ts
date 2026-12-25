@@ -36,16 +36,6 @@ export interface StoredCountry {
 }
 
 /**
- * A follow draft (the Explore setup sheet: nothing saves before Done). `isFollowed` answers for a
- * publication the draft changed (undefined: the stored state shows); `toggle` gets the row and
- * whether its star is lit now, and writes nothing.
- */
-export interface FollowDraft {
-    readonly isFollowed: (publisherId: string) => boolean | undefined;
-    readonly toggle: (pub: RowPublisher, starredNow: boolean) => void;
-}
-
-/**
  * Star and Not preferred for a list of rows, on ONE observation of the
  * preference rows (a row per publication would be one per list item). Spread
  * `publisherRow` or `storedCountryRow` onto a `SourceRow` (or the country page's
@@ -53,9 +43,9 @@ export interface FollowDraft {
  * `undoUnstar`: a list whose rows leave when unstarred (You > Sources) offers Undo, as Not preferred does.
  * The star is FOLLOWED (owner): Preferred or Subscribed (Subscribed implies Preferred). A star writes
  * through `followPublication`; an unstar through `unfollowPublication`, which also cancels the
- * subscription (Undo restores both). With a `draft` the star only toggles the draft.
+ * subscription (Undo restores both). The star is for the Feed: it never adds or removes an Explore tab.
  */
-export function usePublicationRowPrefs({ undoUnstar = false, draft }: { undoUnstar?: boolean; draft?: FollowDraft } = {}) {
+export function usePublicationRowPrefs({ undoUnstar = false }: { undoUnstar?: boolean } = {}) {
     const { t } = useTranslation();
     const appLanguage = useAppLanguage();
     const [rows, setRows] = useState<readonly PrefRowLike[]>([]);
@@ -115,21 +105,14 @@ export function usePublicationRowPrefs({ undoUnstar = false, draft }: { undoUnst
                 return null;
             }
         };
-        const stored = isFollowed(level, isSubscribed);
-        const starred = draft?.isFollowed(p.publisherId) ?? stored;
+        const starred = isFollowed(level, isSubscribed);
         return {
             starred,
             subscribed: isSubscribed,
-            // In Explore a country's star does not follow its publications, so it shows nothing there.
-            inheritedFrom: draft ? null : country,
+            inheritedFrom: country,
             notPreferred: level === 'muted',
             busy: busy.has(p.publisherId),
             onStar: (shownAs: string) => {
-                // The draft first: in Explore a publication from a preferred country is its own chip.
-                if (draft) {
-                    draft.toggle(p, starred);
-                    return;
-                }
                 if (country) {
                     setHelpCountry(country);
                     return;
@@ -137,7 +120,7 @@ export function usePublicationRowPrefs({ undoUnstar = false, draft }: { undoUnst
                 const pub = { publisherId: p.publisherId, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames };
                 void run(p.publisherId, async () => {
                     try {
-                        if (!stored) return (await followPublication(pub)).applied;
+                        if (!starred) return (await followPublication(pub)).applied;
                         const res = await unfollowPublication(pub);
                         if (res.applied && undoUnstar) {
                             toastManager.showUndoToast({

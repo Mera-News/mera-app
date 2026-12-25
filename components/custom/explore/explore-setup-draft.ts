@@ -1,8 +1,8 @@
 // The Explore setup sheet's draft, as pure functions (owner: nothing saves before Done or a publication's +; closing the sheet
 // drops the draft). The draft is the page list as it will be, in order; Done diffs it against the list the
-// sheet opened with: countries gone are removed, publications gone are unfollowed, new countries are
-// added, new publications are followed, then the order is saved. So a country removed and added back, or
-// a publication followed and unfollowed, in one draft writes nothing. World is reorderable, never removed.
+// sheet opened with: countries gone are removed, publication tabs gone are removed, new countries and tabs
+// are added, then the order is saved. So a page removed and added back in one draft writes nothing. Tabs
+// only: a star is never touched here. World is reorderable, never removed.
 import { countryPageId, publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 
@@ -15,12 +15,10 @@ export interface ExploreDraft {
     readonly initial: readonly DraftPage[];
     /** The pages as they will be, in order. The first is where Explore opens. */
     readonly pages: readonly DraftPage[];
-    /** Followed publications with no page (no chip) that the reader unstarred in the search. */
-    readonly unfollowOnly: ReadonlyMap<string, FollowablePublication>;
 }
 
 export function initialDraft(pages: readonly DraftPage[]): ExploreDraft {
-    return { initial: pages, pages, unfollowOnly: new Map() };
+    return { initial: pages, pages };
 }
 
 /** Move the item at `from` to position `to`. */
@@ -47,44 +45,26 @@ export function addCountry(d: ExploreDraft, alpha2: string, label: string): Expl
     return { ...d, pages: [...d.pages, { kind: 'country', id, label, alpha2: alpha2.toUpperCase() }] };
 }
 
-/** A publication's star in the draft: lit means a page in the list, or followed with no page. Undefined: the
- *  draft has not touched it, so the stored state shows. */
-export function draftFollows(d: ExploreDraft, publisherId: string): boolean | undefined {
-    const id = publicationPageId(publisherId);
-    if (d.pages.some((p) => p.id === id)) return true;
-    if (d.initial.some((p) => p.id === id) || d.unfollowOnly.has(publisherId)) return false;
-    return undefined;
-}
-
-/** The star tapped while it showed `starredNow`. */
-export function toggleFollow(d: ExploreDraft, pub: FollowablePublication, label: string, starredNow: boolean): ExploreDraft {
+export function addTab(d: ExploreDraft, pub: FollowablePublication, label: string): ExploreDraft {
     const id = publicationPageId(pub.publisherId);
-    if (starredNow) {
-        if (d.pages.some((p) => p.id === id)) return removePage(d, id);
-        return { ...d, unfollowOnly: new Map(d.unfollowOnly).set(pub.publisherId, pub) };
-    }
-    if (d.unfollowOnly.has(pub.publisherId)) {
-        const next = new Map(d.unfollowOnly);
-        next.delete(pub.publisherId);
-        return { ...d, unfollowOnly: next };
-    }
+    if (d.pages.some((p) => p.id === id)) return d;
     return { ...d, pages: [...d.pages, { kind: 'publication', id, label, pub }] };
 }
 
 export interface ExploreCommitPorts {
     readonly removeCountry: (alpha2: string) => Promise<void>;
     readonly addCountry: (alpha2: string) => Promise<void>;
-    readonly follow: (pub: FollowablePublication) => Promise<unknown>;
-    readonly unfollow: (pub: FollowablePublication) => Promise<unknown>;
+    readonly addTab: (pub: FollowablePublication) => Promise<unknown>;
+    readonly removeTab: (publisherId: string) => Promise<unknown>;
     readonly saveOrder: (ids: readonly string[]) => void;
 }
 
 export interface ExploreCommitResult {
-    /** Writes that failed (a publication's names could not be had). */
+    /** Writes that failed. */
     readonly failed: number;
 }
 
-/** Done: removals, unfollows, country adds, follows, then the order. One failure never stops the rest. */
+/** Done: removals, adds, then the order. One failure never stops the rest. */
 export async function commitExploreDraft(d: ExploreDraft, ports: ExploreCommitPorts): Promise<ExploreCommitResult> {
     const before = new Set(d.initial.map((p) => p.id));
     const after = new Set(d.pages.map((p) => p.id));
@@ -98,16 +78,15 @@ export async function commitExploreDraft(d: ExploreDraft, ports: ExploreCommitPo
     };
     const gone = d.initial.filter((p) => !after.has(p.id));
     for (const p of gone) if (p.kind === 'country') await attempt(() => ports.removeCountry(p.alpha2));
-    for (const p of gone) if (p.kind === 'publication') await attempt(() => ports.unfollow(p.pub));
-    for (const pub of d.unfollowOnly.values()) await attempt(() => ports.unfollow(pub));
+    for (const p of gone) if (p.kind === 'publication') await attempt(() => ports.removeTab(p.pub.publisherId));
     const added = d.pages.filter((p) => !before.has(p.id));
     for (const p of added) if (p.kind === 'country') await attempt(() => ports.addCountry(p.alpha2));
-    for (const p of added) if (p.kind === 'publication') await attempt(() => ports.follow(p.pub));
+    for (const p of added) if (p.kind === 'publication') await attempt(() => ports.addTab(p.pub));
     ports.saveOrder(d.pages.map((p) => p.id));
     return { failed };
 }
 
 /** True when Done would write something. */
 export function draftChanged(d: ExploreDraft): boolean {
-    return d.unfollowOnly.size > 0 || d.initial.map((p) => p.id).join('\n') !== d.pages.map((p) => p.id).join('\n');
+    return d.initial.map((p) => p.id).join('\n') !== d.pages.map((p) => p.id).join('\n');
 }

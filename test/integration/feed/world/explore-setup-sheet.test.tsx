@@ -37,7 +37,7 @@ const PAGES: DraftPage[] = [
 it('a suggested publication + commits the draft so far and closes, like Done', async () => {
     const onDone = jest.fn<void, [ExploreDraft]>();
     await render(
-        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD', 'DEU']} followed={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
+        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD', 'DEU']} tabs={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
     );
     expect(screen.getByTestId('explore-setup-sheet')).toBeTruthy();
     // No big hint; the field still has its spoken name.
@@ -65,8 +65,19 @@ it('a suggested publication + commits the draft so far and closes, like Done', a
 it('Done hands the draft over', async () => {
     const onDone = jest.fn<void, [ExploreDraft]>();
     await render(
-        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD']} followed={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
+        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD']} tabs={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
     );
     await fireEvent.press(screen.getByTestId('explore-setup-done'));
     expect(onDone.mock.calls[0][0].pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'pub:p1']);
+});
+
+it('a tab taken off with the minus is off the draft Done hands over', async () => {
+    const onDone = jest.fn<void, [ExploreDraft]>();
+    const pages: DraftPage[] = [PAGES[0], { kind: 'publication', id: 'pub:p2', label: 'NOS', pub: { publisherId: 'p2', rawName: 'NOS' } }];
+    await render(
+        <ExploreSetupSheet visible pages={pages} placeCountries={['NLD']} tabs={[{ publisherId: 'p2', rawName: 'NOS' }]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
+    );
+    await fireEvent.press(screen.getByTestId('explore-setup-page-pub:p2-remove'));
+    await fireEvent.press(screen.getByTestId('explore-setup-done'));
+    expect(onDone.mock.calls[0][0].pages.map((p) => p.id)).toEqual(['world']);
 });

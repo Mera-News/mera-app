@@ -7,9 +7,11 @@ import * as expoRouter from 'expo-router';
 
 import { useExplorePages } from '@/components/custom/explore/use-explore-pages';
 import { useSetupTabs } from '@/components/custom/onboarding/flow/setup-tabs';
+import * as tabService from '@/lib/explore/publication-tabs';
+import { getPreferenceKind, setPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { getAll as getAllLocations } from '@/lib/database/services/location-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
-import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
+import { rememberPublisherSourceNames, resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
 import { addBrowseCountry, getBrowseCountries } from '@/lib/explore/browse-countries';
 import { addSuppressedScopeId, getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
 import { loadPageOrders, resetPageOrders, usePageOrderStore } from '@/lib/navigation/page-order';
@@ -89,6 +91,59 @@ it('home, then also-read, then a publication: newest first, World last, the last
     expect(active(h)).toBe('pub:pub-zz');
     await waitFor(() => expect(h.result.current.explore.pages.map((p) => p.id)).toEqual(want));
     expect(JSON.parse((await getSetting('nav_order_world'))!)).toEqual(want);
+});
+
+const star = () => getPreferenceKind('Zzmarker Gazette');
+const tabRow = async () => (await getSetting('explore_publications')) ?? '[]';
+
+it('picking a publication sets the star and the tab, and × takes back both', async () => {
+    const h = await mount();
+    expect(await run(() => h.result.current.tabs.addPublication(PUB))).toBe(true);
+    await expectIds(h, ['pub:pub-zz', 'world']);
+    expect(await star()).toBe('boost');
+    expect(await tabRow()).toContain('pub-zz');
+    await remove(h, 'pub:pub-zz');
+    await expectIds(h, ['world']);
+    expect(await star()).toBe('none');
+    expect(await tabRow()).not.toContain('pub-zz');
+});
+
+it('a tab that cannot be saved: false, and no star is left', async () => {
+    const fail = jest.spyOn(tabService, 'addPublicationTab').mockRejectedValueOnce(new Error('not saved'));
+    const h = await mount();
+    expect(await run(() => h.result.current.tabs.addPublication(PUB))).toBe(false);
+    await expectIds(h, ['world']);
+    expect(await star()).toBe('none');
+    expect(toast).toHaveBeenCalledWith("Couldn't save that. Try again.");
+    fail.mockRestore();
+});
+
+it('× that cannot save the tabs keeps both the tab and the star', async () => {
+    const h = await mount();
+    await run(() => h.result.current.tabs.addPublication(PUB));
+    const fail = jest.spyOn(tabService, 'removePublicationTab').mockRejectedValueOnce(new Error('not saved'));
+    await remove(h, 'pub:pub-zz');
+    await expectIds(h, ['pub:pub-zz', 'world']);
+    expect(await star()).toBe('boost');
+    fail.mockRestore();
+});
+
+it('tabs and their order from before the tabs were stored stay', async () => {
+    rememberPublisherSourceNames('pub-aa', ['Alpha']);
+    rememberPublisherSourceNames('pub-bb', ['Bravo']);
+    await setPreferenceKind('Alpha', 'boost');
+    await setPreferenceKind('Bravo', 'boost');
+    await setSetting('nav_order_world', JSON.stringify(['pub:pub-bb', 'pub:pub-aa', 'world']));
+    await loadPageOrders();
+    const seen: string[][] = [];
+    const explore = await renderHook(() => {
+        const e = useExplorePages();
+        if (e.loaded) seen.push(e.pages.map((p) => p.id));
+    });
+    await waitFor(() => expect(seen.length).toBeGreaterThan(0));
+    // Never "loaded" before the tabs are read.
+    for (const pages of seen) expect(pages).toEqual(['pub:pub-bb', 'pub:pub-aa', 'world']);
+    await explore.unmount();
 });
 
 it('writes the order before the data: a new tab is never at the end', async () => {

@@ -8,7 +8,7 @@ import * as expoRouter from 'expo-router';
 import { http, HttpResponse } from 'msw';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { followPublication } from '@/components/custom/publication-preferences/follow-publication';
+import { followWithTab } from '@/components/custom/publication-preferences/follow-publication';
 import { dotNumber, nextStep, ONBOARDING_STEPS, previousStep, stepOfRow } from '@/components/custom/onboarding/flow/onboarding-step';
 import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
 import { AccountService } from '@/lib/account-service';
@@ -487,7 +487,7 @@ describe('a relaunch', () => {
         ['followIntro', 'follow'], ['follow1', 'follow'], ['follow2', 'follow'], ['notifications', 'notifications'],
     ] as [string, Step][])('in the middle of the old setup, at %s, goes on at %s with its answers', async (row, step) => {
         await saveOnboardingCountry('NL');
-        await followPublication(PUB);
+        await followWithTab(PUB);
         await story('Chess club');
         await setSetting('onboarding_step', row);
         await open();

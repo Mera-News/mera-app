@@ -1,8 +1,8 @@
 // The "Add to Mera News" link a publisher puts on its site:
 // https://mera.news/add/<publisherId> (a universal link once the binary claims it,
 // plans/ready_to_implement/native_build_plans/) and meraapp://add/<publisherId>.
-// Opening it makes that publisher a preferred source, opens its page and shows an
-// Undo toast. Everything happens on the device: nothing is sent or counted.
+// Opening it makes that publisher a preferred source and an Explore tab, opens its
+// page and shows an Undo toast. Everything happens on the device: nothing is sent or counted.
 //
 // A link never acts ahead of the startup gate (identity, onboarding, PIN, paywall):
 // routed straight to a screen, a cold link would skip every one of them. So
@@ -64,33 +64,29 @@ export async function openPendingAddSource(isCancelled: () => boolean): Promise<
 }
 
 /**
- * Prefer the publisher under every name it is known by, then (when `navigate`) open
- * its page. Already preferred: the page only, no toast. A failed lookup or write
- * leaves nothing half-written and says so. Never throws.
+ * Prefer the publisher under every name it is known by and give it an Explore tab,
+ * then (when `navigate`) open its page. Already both: the page only, no toast. A
+ * failed lookup or write leaves nothing half-written and says so. Never throws.
  */
 export async function addSourceFromLink(publisherId: string, navigate: boolean): Promise<void> {
     /* eslint-disable @typescript-eslint/no-require-imports */
     const { toastManager } = require('@/lib/toast-manager') as typeof import('@/lib/toast-manager');
     const i18n = (require('@/lib/i18n') as typeof import('@/lib/i18n')).default;
-    const prefs = require('@/lib/database/services/publication-pref-ui-actions') as typeof import('@/lib/database/services/publication-pref-ui-actions');
+    const { followWithTab } = require('@/components/custom/publication-preferences/follow-publication') as typeof import('@/components/custom/publication-preferences/follow-publication');
     const sourceNames = require('@/lib/database/services/publisher-source-names') as typeof import('@/lib/database/services/publisher-source-names');
     /* eslint-enable @typescript-eslint/no-require-imports */
     try {
         const names = await sourceNames.fetchPublicationPrefNames({ publisherId });
-        const res = await prefs.setSourcePrefFromUi({ kind: 'publisher', names }, 'prioritised');
-        if (!res.applied) {
-            await prefs.revertSourcePrefChange(res);
-            toastManager.showInfo(i18n.t('you.sources.addFromLinkFailed'));
-            return;
-        }
+        // The link carries an id only: the tab is named as the star rows are, by a source name.
+        const res = await followWithTab({ publisherId, rawName: names[0], sourceNames: names });
         if (navigate) openPublicationPage({ publisherId });
-        if (!res.changeLogIds?.length) return;
+        if (!res.changed) return;
         toastManager.showUndoToast({
             title: i18n.t('you.sources.addedFromLink'),
             undoLabel: i18n.t('articleMenu.undo'),
             undoTestID: 'add-source-undo',
             undoneTitle: i18n.t('feedbackTree.undoneTitle'),
-            onUndo: () => prefs.revertSourcePrefChange(res),
+            onUndo: res.undo,
         });
     } catch {
         // Offline, or the publisher is unknown to the server: nothing was written.

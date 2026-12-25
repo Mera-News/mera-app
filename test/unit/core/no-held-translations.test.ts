@@ -13,7 +13,7 @@ import path from 'path';
 const ROOT = path.resolve(__dirname, '../../..');
 
 const BASELINE: Record<string, { count: number; why: string }> = {
-  'components/custom/publication-page/add-source-from-link.ts': { count: 5, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
+  'components/custom/publication-page/add-source-from-link.ts': { count: 4, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
   'components/custom/notifications/notification-actions.ts': { count: 2, why: 'the ended-facts Undo answer, resolved into a toast shown at once; a language switch closes open toasts' },
   'lib/browser/open-site.ts': { count: 1, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
   'lib/intercom.ts': { count: 4, why: 'resolved into a dialog shown at once; a language switch closes open dialogs' },

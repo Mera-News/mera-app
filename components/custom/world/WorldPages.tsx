@@ -8,10 +8,9 @@ import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/pa
 import TabPages from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import {
-    followPublication,
     removeExplorePageWithUndo,
-    unfollowPublication,
 } from '@/components/custom/publication-preferences/follow-publication';
+import { addPublicationTab, removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
 import { setWorldPageOrder } from '@/lib/navigation/page-order';
@@ -34,8 +33,8 @@ import { countryPillLabel } from './world-arrange';
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
 
 /**
- * The Explore tab: World, the country pages and one page per followed
- * publication, in the reader's order (`useExplorePages`). A World or country
+ * The Explore tab: World, the country pages and one page per publication
+ * tab, in the reader's order (`useExplorePages`). A World or country
  * page is a `ScopeArticleList` (server-paginated top headlines, nothing scored
  * or stored), always the last 24 hours; a publication page is its latest news
  * (`PublicationArticleList`).
@@ -55,7 +54,7 @@ const DEFAULT_WINDOW: ExploreWindowHours = 24;
  */
 export function WorldPages() {
     const { t } = useTranslation();
-    const { pages, loaded, countries, followed, muted } = useExplorePages();
+    const { pages, loaded, countries, tabs, muted } = useExplorePages();
     const countriesKey = countries.join(',');
     const listEndClearance = useListEndClearance();
     const online = useIsOnline();
@@ -130,17 +129,19 @@ export function WorldPages() {
     );
 
     const openSetup = useCallback(() => {
+        // A draft taken before the tabs are read would save an order without them.
+        if (!loaded) return;
         setSetupKey((k) => k + 1);
         setSetupOpen(true);
-    }, []);
+    }, [loaded]);
     const onDone = useCallback((draft: ExploreDraft) => {
         // A second tap (Done or a +) while the sheet slides out must not commit twice.
         if (commitRef.current) return;
         commitRef.current = commitExploreDraft(draft, {
             removeCountry: removeWorldCountry,
             addCountry: addWorldCountry,
-            follow: followPublication,
-            unfollow: unfollowPublication,
+            addTab: addPublicationTab,
+            removeTab: removePublicationTab,
             saveOrder: setWorldPageOrder,
         });
         setSetupOpen(false);
@@ -167,7 +168,13 @@ export function WorldPages() {
                 page.kind === 'publication'
                     ? { kind: 'publication' as const, id: page.id, pub: page.pub }
                     : { kind: 'country' as const, id: page.world.id, alpha2: alpha2OfPage(page.id) ?? '' };
-            void removeExplorePageWithUndo(removable, label, t, { removeCountry: removeWorldCountry, addCountry: addWorldCountry });
+            void removeExplorePageWithUndo(
+                removable,
+                label,
+                t,
+                { removeCountry: removeWorldCountry, addCountry: addWorldCountry },
+                pages.map((p) => p.id),
+            );
         },
         [pages, pageLabel, t],
     );
@@ -207,7 +214,7 @@ export function WorldPages() {
                         // An app-language or sort change is a fresh list.
                         key={`${page.pub.publisherId}:${language}:${sort}`}
                         publisherId={page.pub.publisherId}
-                        sourceNames={page.pub.sourceNames}
+                        sourceNames={page.pub.sourceNames ?? [page.pub.rawName]}
                         order={sort === 'latest' ? 'NEWEST' : 'TOP_HEADLINES'}
                         onActive={markActive}
                         active={active}
@@ -287,7 +294,7 @@ export function WorldPages() {
                     visible={setupOpen}
                     pages={draftPages}
                     placeCountries={countries}
-                    followed={followed}
+                    tabs={tabs}
                     muted={muted}
                     onDone={onDone}
                     onClose={() => setSetupOpen(false)}

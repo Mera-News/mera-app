@@ -5,12 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import { publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
 import {
-    followPublication,
+    followWithTab,
     unfollowPublication,
     type FollowablePublication,
 } from '@/components/custom/publication-preferences/follow-publication';
 import { deleteUserLocation } from '@/lib/database/services/location-persona-actions';
 import { getAll as getAllLocations, setPlaceRemoved } from '@/lib/database/services/location-service';
+import { removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addBrowseCountry, getBrowseCountries, removeBrowseCountry } from '@/lib/explore/browse-countries';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
@@ -68,6 +69,17 @@ async function saveHome(code: string): Promise<void> {
         if (!browsed) await removeBrowseCountry(code);
     }
     await saveOnboardingCountry(code);
+}
+
+/** × in setup takes back both, as picking set both. A tab that cannot go puts the star back. */
+async function removePublication(pub: FollowablePublication): Promise<void> {
+    const res = await unfollowPublication(pub);
+    try {
+        await removePublicationTab(pub.publisherId);
+    } catch (error) {
+        await res.undo();
+        throw error;
+    }
 }
 
 async function removeCountry(code: string): Promise<void> {
@@ -175,10 +187,9 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
         },
         addPublication: async (pub) => {
             const id = publicationPageId(pub.publisherId);
-            // Already followed: it only moves to the front.
-            const followed = stored.some((p) => p.id === id) && !gone.includes(id);
+            // One already there only moves to the front.
             const saved = await add({ kind: 'publication', id, pub }, false, async () => {
-                if (!followed && !(await followPublication(pub)).applied) throw new Error('follow not applied');
+                await followWithTab(pub);
             });
             if (!saved) toastManager.showInfo(t('you.sources.saveError'));
             return saved;
@@ -198,7 +209,7 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
             setWorldPageOrder(storedOrder().filter((other) => other !== id));
             try {
                 await write(async () => {
-                    if (page.kind === 'publication') await unfollowPublication(page.pub);
+                    if (page.kind === 'publication') await removePublication(page.pub);
                     else await removeCountry(id.slice('country:'.length));
                 });
             } catch (error) {
