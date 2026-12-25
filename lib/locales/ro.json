@@ -223,12 +223,6 @@
     "statsZeroFetched": "Mera nu a putut aduce încă niciun articol. Va continua să încerce. Dacă se repetă, contactează suportul.",
     "statsZeroAnalysedTail": "dar Mera nu a putut analiza încă niciunul pentru tine. Va continua să încerce. Dacă se repetă, contactează suportul.",
     "statsZeroRelevantTail": "dar niciunul nu pare relevant deocamdată. Verifică profilul tău sau contactează suportul.",
-    "view": {
-      "a11y": "Vizualizare: {{view}}. Schimbă vizualizarea",
-      "continuous": "Feed continuu",
-      "sectioned": "Feed pe secțiuni",
-      "title": "Vizualizare"
-    },
     "syncFailed": {
       "start": "Nu am putut începe reîmprospătarea feedului tău. Trage în jos pentru a încerca din nou.",
       "fetch": "Nu am putut căuta articole noi. Trage în jos pentru a încerca din nou.",
@@ -255,12 +249,10 @@
       "upgradeBodyIndividual_other": "Professional citește de {{count}} ori mai mult în fiecare zi."
     },
     "show": {
-      "title": "Arată",
       "all": "Toate",
       "picks": "Alegerile Mera",
       "unread": "Necitite de Mera",
       "a11y": "Se arată {{show}}",
-      "sectionedNote": "Disponibil în vizualizarea continuă",
       "announce_one": "Se arată {{show}}, {{formatted}} articol",
       "announce_few": "Se arată {{show}}, {{formatted}} articole",
       "announce_other": "Se arată {{show}}, {{formatted}} de articole",
@@ -576,17 +568,9 @@
     "pageRemoved": "{{name}} a fost eliminat din Explorare."
   },
   "forYou": {
-    "headlineSectionGlobal": "Titluri din lume",
-    "headlineSectionCountry": "Titluri din {{country}}",
-    "nextSection": "Urmează: {{title}}",
-    "sectionPrefix": "Știri despre:",
     "emptySection": {
-      "awaiting": "Caut știri despre asta. Apar după următoarea actualizare.",
-      "none": "Nicio știre de aici nu se potrivește încă suficient de bine ca să fie afișată."
-    },
-    "sectionViewAll_one": "Vezi {{count}} știre",
-    "sectionViewAll_few": "Vezi toate cele {{count}} știri",
-    "sectionViewAll_other": "Vezi toate cele {{count}} de știri"
+      "awaiting": "Caut știri despre asta. Apar după următoarea actualizare."
+    }
   },
   "feedStatus": {
     "idle": "La zi",
@@ -624,7 +608,6 @@
     "updatesBadge_one": "{{count}} nou",
     "updatesBadge_other": "{{count}} noi",
     "endedLabel": "Încheiată",
-    "emptyCta": "Mergi la Flux",
     "trackChatSeed": "Vreau să urmăresc această poveste.",
     "alreadyTrackingTitle": "Deja urmărești asta",
     "alreadyTrackingBody": "Nu poți urmări această poveste de două ori. Dacă oprești urmărirea, se șterge tot ce a fost salvat pentru ea.",
@@ -1830,22 +1813,14 @@
     "pleaseWait": "Te rugăm să aștepți"
   },
   "facts": {
-    "screenTitle": "Fapte",
-    "screenSubtitle": "Profilul tău cuprinde ce te afectează. Restul doar urmărești. Atinge un fapt ca să vezi subiectele și știrile lui.",
     "addFact": "Adaugă un fapt",
     "page": {
       "edit": "Editează",
       "impactfulEmpty": "Încă nu există știri pentru acest fapt în ultimele 48 de ore.",
-      "impactfulHint": "Știri alese de Mera pentru tine din cauza acestui fapt.",
       "menuA11y": "Editează sau șterge acest fapt",
       "new": "Nou",
       "nextInterest": "Următorul fapt",
-      "reach_one": "{{count}} știre în ultimele 48 de ore",
-      "reach_few": "{{count}} știri în ultimele 48 de ore",
-      "reach_other": "{{count}} de știri în ultimele 48 de ore",
-      "recentTab": "Articole recente",
       "removeChipA11y": "Elimină {{text}}",
-      "showLessHint": "Mera arată mai puține știri despre acestea. Elimină una ca să o vezi ca înainte.",
       "showLessOf": "Arată mai puțin din",
       "showLessPlaceholder": "Adaugă un subiect",
       "stillLooking": "Mera caută mai multe subiecte",
@@ -1859,8 +1834,6 @@
       "filterSuggested": "Sugerate",
       "filterDiscarded": "Eliminate",
       "filterA11y": "Arată știrile {{filter}}",
-      "allHint": "Fiecare știre găsită de acest fapt în ultimele 48 de ore.",
-      "discardedHint": "Găsite prin acest fapt și lăsate afară din flux: irelevante, ascunse de filtrele tale sau deja citite.",
       "discardedEmpty": "Nimic lăsat afară din flux pentru acest fapt încă.",
       "deleteTopicA11y": "Șterge {{topic}}",
       "deleteTopicTitle": "Ștergi subiectul?",
@@ -1943,10 +1916,8 @@
     "appearanceLight": "Luminos",
     "appearanceTitle": "Aspect",
     "blurHint": "Estompează imaginile articolelor în toată aplicația.",
-    "minimapHint": "O bandă de linii scurte în stânga Fluxului: albe pentru cardurile pe care le-ai văzut, portocalii pentru cele noi. Trage de ea ca să sari.",
     "minimapTitle": "Minihartă a fluxului",
     "openOn": "Se deschide pe",
-    "sectionFeed": "Flux",
     "meraButtonTitle": "Butonul Mera",
     "meraButtonHint": "Alege culoarea butonului Mera plutitor. Rămâne aceeași în modul luminos și în cel întunecat."
   },
@@ -2019,7 +1990,7 @@
             "steps": {
               "0": "Vorbești cu Mera și ea ascultă lucrurile care rămân valabile.",
               "1": "Îi spui direct: „M-am mutat la Lisabona.”",
-              "2": "Le adaugi sau le elimini singur în Pentru tine, pe pagina Profil."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -2044,11 +2015,11 @@
           },
           "importance": {
             "headline": "Unele fapte contează mai mult decât altele",
-            "body": "În Pentru tine, deschide Profilul, apoi faptele tale, și atinge orice știe Mera despre tine ca să setezi nivelul din flux, să-l reformulezi sau să-l elimini. Dezactivarea unui lucru este mai blândă decât ștergerea, și de obicei este prima mișcare mai bună.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Cum schimb cât de important este unul dintre faptele mele?"
           },
           "your-profile": {
-            "body": "Tot ce folosește Mera ca să afle ce te afectează, într-un singur loc. Atinge fiecare element.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Profilul tău",
             "reveal": {
               "facts": {
@@ -2064,7 +2035,7 @@
                 "text": "Teme pe care le-ai dezactivat în interiorul unui fapt. Mera arată mai puține povești despre ele."
               },
               "sources": {
-                "label": "Surse",
+                "label": "Publications",
                 "text": "Publicațiile pe care le preferi, cele pe care le-ai ascuns din feed și cele pentru care plătești."
               }
             }
@@ -2090,9 +2061,9 @@
         "subtitle": "Aici trăiesc poveștile zilei și aici se mișcă.",
         "slides": {
           "two-lists": {
-            "headline": "Două moduri de vizualizare, un singur Feed",
-            "body": "Feedul arată poveștile pe care Mera le-a ales pentru tine. Feedul continuu este o listă lungă, cu cele mai relevante aproape de început. Feedul pe secțiuni grupează aceleași povești după fapt. Poveștile, dintr-un gest de glisare, păstrează poveștile în dezvoltare pe care le urmărești.",
-            "ask": "Care este diferența dintre feedul continuu și cel pe secțiuni?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Nimic nu dispare niciodată",
@@ -2136,22 +2107,8 @@
           },
           "quiet-by-design": {
             "headline": "Un feed liniștit, intenționat",
-            "body": "Mera nu îți numără nimic în timp ce citești. Atinge ambele ca să vezi cum rămâne fiecare vizualizare liniștită.",
-            "ask": "De ce Feedul nu arată câte știri au sosit?",
-            "reveal": {
-              "feed": {
-                "label": "Feedul",
-                "text": "Butonul Mera se mișcă în timp ce Mera citește și stă nemișcat în rest. Este singurul semn că ceva este adus."
-              },
-              "continuous": {
-                "label": "Feedul continuu",
-                "text": "Pictograma Mera din partea de sus își schimbă culoarea în timp ce Mera citește și rămâne nemișcată în rest. Este singurul semn că ceva este adus."
-              },
-              "sectioned": {
-                "label": "Feedul pe secțiuni",
-                "text": "Aceleași povești grupate după fapt, câte o secțiune pentru fiecare fapt din profilul tău, cu poveștile necitite primele."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Că s-a terminat e în regulă",
@@ -2339,8 +2296,8 @@
             "headline": "Unde stau sursele",
             "body": "Un singur ecran pentru fiecare publicație pe care ai ales-o.",
             "steps": {
-              "0": "Pentru tine, apoi Profil, apoi Publicații.",
-              "1": "„Nepreferat” din meniul ••• al unui articol intră în vigoare imediat, cu Anulează, iar publicația apare apoi în Surse."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Unde îmi gestionez sursele pe care le văd?"
           },
@@ -2373,7 +2330,7 @@
             "steps": {
               "0": "Stea: afișat mai sus.",
               "1": "Nepreferat: ascuns din fluxul tău.",
-              "2": "Poți șterge oricare dintre ele din Surse."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2393,12 +2350,12 @@
         "subtitle": "Cum funcționează de fapt „nu mă interesează”.",
         "slides": {
           "three-shelves": {
-            "headline": "Trei rafturi pe un singur ecran",
-            "body": "Ecranul Nu mă interesează ține tot ce i-ai cerut Mera să țină deoparte.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Cuvinte și lucruri pe care le-ai ascuns.",
-              "1": "Subiecte pe care le vezi mai rar.",
-              "2": "Surse marcate ca Nepreferat."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Unde pot vedea tot ce am filtrat?"
           },
@@ -2411,7 +2368,7 @@
             "body": "Vrei să nu mai auzi despre un anumit loc. Ce funcționează cu adevărat?",
             "choose": {
               "type-it": {
-                "label": "Scrie numele locului în ecranul filtrelor",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Asta se salvează ca cuvinte, nu ca loc. Util, dar mai vag decât ai vrut."
               },
               "from-an-article": {
@@ -2422,14 +2379,14 @@
           },
           "typed-is-words-only": {
             "headline": "Filtrele scrise sunt cuvinte",
-            "body": "Poți adăuga unul de mână și este cu adevărat util: prinde o expresie oriunde apare. Nu poate fi însă un loc sau o sursă, pentru că un nume scris de tine ar corespunde aproape niciodată exact celui salvat."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Unele se estompează, altele rămân",
             "body": "Depinde cât de ferm ai spus-o, nu de unde a venit.",
             "beforeAfter": {
               "before": "Un filtru moale, „un pic mai puțin din asta”, se retrage după treizeci de zile. Gusturile se schimbă.",
-              "after": "Unul ferm (comutatorul tare când adaugi un filtru de mână sau când ai pus o sursă pe mut) nu expiră deloc și rămâne până îl scoți tu."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Revin vreodată lucrurile pe care le filtrez?"
           }
@@ -2492,10 +2449,10 @@
           },
           "take-it-back": {
             "headline": "Și cea mai mare parte se poate anula",
-            "body": "Ca să vezi înregistrarea, deschide Setări, apoi Protocolul Mera, apoi Modificări ale profilului tău.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "O schimbare de pondere, un subiect adăugat, un filtru eliminat: acestea au un buton Revino care readuce lucrurile exact cum erau.",
-              "after": "Câteva nu pot fi anulate și o spun: ștergerea unui fapt în timpul unei curățări sau eliminarea unui loc aruncă ce ar fi fost necesar pentru a-l restaura. Acestea rămân în jurnal fără buton Revino alături."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Cum anulez ceva ce a schimbat Mera la profilul meu?"
           }
@@ -2548,8 +2505,8 @@
             "ask": "Ce poate citi serverul Mera atunci când căutarea web în conversație este pornită?"
           },
           "the-change-log": {
-            "headline": "Jurnalul de schimbări este și aici",
-            "body": "Modificări ale profilului tău, pe același ecran. Fiecare schimbare la profilul tău, în ordine, cea mai nouă prima, cu Revino la cele care pot fi anulate. Dacă feedul tău a ajuns undeva ciudat, aici afli când s-a întâmplat.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Cum văd ce a schimbat profilul meu?"
           }
         }
@@ -2981,7 +2938,6 @@
   "interests": {
     "emptyTitle": "Mera nu știe încă nimic despre tine",
     "learnAbout": "Află ce intră în profilul tău",
-    "backToInterests": "Înapoi la feedul tău",
     "findingStories": "Mera caută povești pentru acest fapt. Primele apar aici în câteva secunde."
   },
   "world": {
@@ -3133,12 +3089,7 @@
     "profile": {
       "facts": "Fapte",
       "sources": "Publicații",
-      "viewAll": "Vezi toate cele {{count}}",
       "factsEmpty": "Nimic încă. Spune-i lui Mera despre viața ta și apare aici.",
-      "sourcesEmpty": "Nimic ajustat. Mera tratează fiecare publicație la fel.",
-      "adjusted_one": "{{count}} ajustată",
-      "adjusted_few": "{{count}} ajustate",
-      "adjusted_other": "{{count}} ajustate",
       "changes": "Modificări ale profilului tău",
       "topicCount_one": "{{count}} subiect",
       "topicCount_few": "{{count}} subiecte",
@@ -3309,7 +3260,7 @@
   "explainer": {
     "feed": {
       "p1": "Știri alese pentru tine din faptele pe care Mera le știe despre tine. Fiecare card arată ce fapt l-a adus și de ce e aici.",
-      "p2": "Feed-ul continuu arată toate poveștile într-o singură listă. Feed-ul pe secțiuni grupează aceleași povești după fapt. Poveștile păstrează cele pe care le urmărești."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Povești pe care ai ales să le urmărești. Fiecare adună articole noi pe măsură ce se dezvoltă și arată ce e nou de când te-ai uitat ultima dată.",
@@ -3387,10 +3338,7 @@
     "storiesLabel": "Știri de exemplu"
   },
   "feedAlgorithm": {
-    "screenTitle": "Algoritmul fluxului",
-    "intro": "Alege cum se adaugă știrile noi în flux. După o schimbare, fluxul tău începe din nou de sus.",
-    "autoTitle": "Adaugă știrile noi pe măsură ce sosesc",
-    "autoHint": "Pornit: știrile noi se adaugă în flux sub ce citești. Oprit: așteaptă până atingi butonul pentru știri noi sau reîmprospătezi."
+    "autoTitle": "Adaugă știrile noi pe măsură ce sosesc"
   },
   "browser": {
     "close": "Închide",

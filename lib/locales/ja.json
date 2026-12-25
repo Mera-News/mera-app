@@ -173,12 +173,6 @@
     "statsSyncAnalysing_other": "{{formatted}}件の記事をあなたのために分析しています、",
     "statsSyncFrom_one": "過去24時間に公開された{{formatted}}件から。",
     "statsSyncFrom_other": "過去24時間に公開された{{formatted}}件から。",
-    "view": {
-      "a11y": "表示：{{view}}。表示を変更",
-      "continuous": "連続フィード",
-      "sectioned": "セクション別フィード",
-      "title": "表示"
-    },
     "statsZeroFetched": "メラはまだ記事を取得できていません。引き続き試します。このような状態が続く場合は、サポートにお問い合わせください。",
     "statsZeroAnalysedTail": "まだメラはあなたのために1件も分析できていません。引き続き試します。このような状態が続く場合は、サポートにお問い合わせください。",
     "statsZeroRelevantTail": "まだ関連しそうなものはありません。プロフィールを確認するか、サポートにお問い合わせください。",
@@ -202,12 +196,10 @@
       "upgradeBodyIndividual_other": "プロフェッショナルは毎日{{count}}倍多く読みます。"
     },
     "show": {
-      "title": "表示",
       "all": "すべて",
       "picks": "メラのおすすめ",
       "unread": "メラがまだ読んでいない",
       "a11y": "{{show}}を表示中",
-      "sectionedNote": "連続フィードで利用できます",
       "announce_other": "{{show}}を表示中、{{formatted}}件の記事",
       "emptyPicks": "メラはまだ、あなたにおすすめを選んでいません。",
       "emptyUnread": "メラはここにあるすべてを読みました。",
@@ -1083,16 +1075,9 @@
     "pageRemoved": "{{name}}を探索から削除しました"
   },
   "forYou": {
-    "headlineSectionGlobal": "世界のニュース",
-    "headlineSectionCountry": "{{country}}のニュース",
-    "nextSection": "次へ：{{title}}",
-    "sectionPrefix": "関連ニュース：",
     "emptySection": {
-      "awaiting": "この話題の記事を探しています。次の更新後に表示されます。",
-      "none": "表示できるほど近い記事はまだありません。"
-    },
-    "sectionViewAll_one": "{{count}}件のストーリーを表示",
-    "sectionViewAll_other": "すべて{{count}}件のストーリーを表示"
+      "awaiting": "この話題の記事を探しています。次の更新後に表示されます。"
+    }
   },
   "feedStatus": {
     "idle": "最新の状態です",
@@ -1127,7 +1112,6 @@
     "untrackAction": "フォロー解除",
     "updatesBadge": "新着{{count}}件",
     "endedLabel": "終了",
-    "emptyCta": "フィードに移動",
     "trackChatSeed": "このストーリーをフォローしたいです。",
     "alreadyTrackingTitle": "このストーリーをすでにフォロー中です",
     "alreadyTrackingBody": "同じストーリーを2回フォローすることはできません。フォローを解除すると、このストーリーのすべての保存内容が削除されます。",
@@ -1521,21 +1505,14 @@
     "pleaseWait": "しばらくお待ちください"
   },
   "facts": {
-    "screenTitle": "ファクト",
-    "screenSubtitle": "プロフィールには、あなたに影響することを入れます。それ以外は、フォローしてください。ファクトをタップすると、そのトピックとストーリーが見られます。",
     "addFact": "ファクトを追加",
     "page": {
       "edit": "編集",
       "impactfulEmpty": "このファクトに関するストーリーは、過去48時間ではまだありません。",
-      "impactfulHint": "このファクトがあるため、メラがあなたのために選んだストーリーです。",
       "menuA11y": "このファクトを編集または削除",
       "new": "新着",
       "nextInterest": "次のファクト",
-      "reach_one": "過去48時間に{{count}}件のストーリー",
-      "reach_other": "過去48時間に{{count}}件のストーリー",
-      "recentTab": "最近の記事",
       "removeChipA11y": "{{text}}を削除",
-      "showLessHint": "メラはこれらに関するストーリーを減らします。1つ削除すると、以前のように表示されます。",
       "showLessOf": "次を減らす",
       "showLessPlaceholder": "トピックを追加",
       "stillLooking": "メラはさらにトピックを探しています",
@@ -1548,8 +1525,6 @@
       "filterSuggested": "おすすめ",
       "filterDiscarded": "除外済み",
       "filterA11y": "ストーリーを表示: {{filter}}",
-      "allHint": "このファクトが過去48時間に見つけたストーリーすべて。",
-      "discardedHint": "このファクトから見つかりフィードから除外されたもの。関連性がない、フィルターで非表示、または既読です。",
       "discardedEmpty": "このファクトについて、フィードから除外されたストーリーはまだありません。",
       "deleteTopicA11y": "{{topic}}を削除",
       "deleteTopicTitle": "トピックを削除しますか？",
@@ -1632,10 +1607,8 @@
     "appearanceLight": "ライト",
     "appearanceTitle": "外観",
     "blurHint": "アプリ全体で記事の画像をやわらかくします。",
-    "minimapHint": "フィードの左側に並ぶ短い線の帯です。見たカードは白、新しいカードはオレンジで表示されます。ドラッグすると、その位置へ移動します。",
     "minimapTitle": "フィードのミニマップ",
     "openOn": "開く画面",
-    "sectionFeed": "フィード",
     "meraButtonTitle": "メラボタン",
     "meraButtonHint": "フローティングのメラボタンの色を選びます。ライトモードとダークモードでも同じ色のままです。"
   },
@@ -1821,7 +1794,7 @@
             "steps": {
               "0": "メラと話すと、長く続く大事な情報を聞き取ります。",
               "1": "あなたは外出します。\"私はリスボンに移りました。\"",
-              "2": "「あなた向け」のプロフィールページで、自分で追加または削除できます。"
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1846,11 +1819,11 @@
           },
           "importance": {
             "headline": "一部の事実は他のものより重要です",
-            "body": "「あなた向け」でプロフィールを開き、事実を開いてください。メラが知っていることをタップすると、フィードでの優先度を設定したり、言い換えたり、削除したりできます。削除するより下げる方が穏やかで、たいてい最初にやるべきことです。",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "私の事実の1つの重要性をどのように変更しますか?"
           },
           "your-profile": {
-            "body": "メラがあなたに影響することを見つけるために使うものを、ひとつの場所にまとめました。それぞれタップしてください。",
+            "body": "Everything メラ uses to find what affects you. Tap each one.",
             "headline": "あなたのプロフィール",
             "reveal": {
               "facts": {
@@ -1866,7 +1839,7 @@
                 "text": "ファクトの中で下げたトピックです。メラはそれらに関するストーリーを減らします。"
               },
               "sources": {
-                "label": "ソース",
+                "label": "Publications",
                 "text": "優先している公開元、フィードから非表示にした公開元、購読している公開元。"
               }
             }
@@ -1892,9 +1865,9 @@
         "subtitle": "1日のストーリーが住む場所とそれらがどのように移動するか。",
         "slides": {
           "two-lists": {
-            "headline": "2つの表示、1つのフィード",
-            "body": "フィードには、メラがあなたのために選んだストーリーが表示されます。連続フィードは1本の長いリストで、最も関連性の高いものが上に来ます。セクション別フィードは、同じストーリーをファクトごとにまとめます。スワイプで開く「ストーリー」には、フォロー中の展開中のストーリーが残ります。",
-            "ask": "連続フィードとセクション別フィードの違いは何ですか？"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories メラ picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "何も削除されません",
@@ -1942,23 +1915,8 @@
           },
           "quiet-by-design": {
             "headline": "あえて静かなフィード",
-            "body": "メラは、あなたが読んでいる間に話しかけてきたりはしません。両方をタップして、それぞれの表示がどのように静かに保たれているかを確認してください。",
-            "ask": "フィードには、入ってきた記事の件数がなぜ表示されないのですか。",
-            "reveal": {
-              "feed": {
-                "label": "フィード",
-                "text": "メラが読み込んでいる間だけメラボタンが動き、それ以外は止まっています。何かを取得していることを示す唯一の合図です。"
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "連続フィード",
-                "text": "上部のメラアイコンは、メラが読み込んでいる間だけ色が変わり、それ以外は動きません。何かを取得していることを示す唯一の合図です。"
-              },
-              "sectioned": {
-                "label": "セクション別フィード",
-                "text": "同じストーリーを、プロフィールのファクトごとにまとめて表示します。ファクトごとにセクションがあり、未読のストーリーが先に出ます。"
-              }
-            }
+            "body": "While メラ reads, the メラ mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when メラ is reading?"
           }
         }
       },
@@ -2142,8 +2100,8 @@
             "headline": "ソースが住む場所",
             "body": "選んだすべての公開元が一つの画面に表示されます。",
             "steps": {
-              "0": "「あなた向け」、プロフィール、媒体の順にタップします。",
-              "1": "記事の•••メニューの「表示しない」はすぐに反映され、元に戻すこともでき、その公開元はソースに表示されるようになります。"
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "どこで見るソースを管理しますか?"
           },
@@ -2176,7 +2134,7 @@
             "steps": {
               "0": "星: 上位に表示されます。",
               "1": "表示しない: フィードから非表示になります。",
-              "2": "どちらも、ソースで解除できます。"
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2196,12 +2154,12 @@
         "subtitle": "\"興味がない\"実際にはどのように機能するかのです。",
         "slides": {
           "three-shelves": {
-            "headline": "1つのスクリーン上の3つの棚",
-            "body": "「興味がない」の画面には、メラに抑えておくよう頼んだものがすべて入っています。",
+            "headline": "Three places to look",
+            "body": "What you asked メラ to keep back is in three places.",
             "steps": {
-              "0": "非表示にしたことと言葉。",
-              "1": "トピックはあまり見ません。",
-              "2": "「表示しない」に設定したソース。"
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "私がフィルタリングしたすべてを見ることができますか?"
           },
@@ -2214,7 +2172,7 @@
             "body": "1つの特定の場所について聞きたくないでしょう。実際に何が機能しますか?",
             "choose": {
               "type-it": {
-                "label": "フィルタスクリーンに場所の名前を入力します",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "それは文字として保存され、場所ではなく、保存されます。有用ですが、あなたが意図したより幅広いです。"
               },
               "from-an-article": {
@@ -2225,14 +2183,14 @@
           },
           "typed-is-words-only": {
             "headline": "タイプされたフィルターは言葉です",
-            "body": "1つを手で追加して、本当に有用で、フレーズが順番に表示される場所でキャッチするフレーズにキャッチします。それは場所またはソースにすることができません。保存されたものが保存される名前にほぼ決して並ぶことができないためです。"
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "一部の相手は一部です",
             "body": "どのくらいしっかり言ったかに依存し、どこから来たものではありません。",
             "beforeAfter": {
               "before": "柔らかいフィルター、\"これについてはもう少し\"は30日後に一歩下がります。味は移動します。",
-              "after": "堅い1つ (フィルターを手で追加するときのハードスイッチまたはソースをミュートする) は有効期限がなく、削除するまでとどまります。"
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "フィルタリングしたことは戻りますか?"
           }
@@ -2295,10 +2253,10 @@
           },
           "take-it-back": {
             "headline": "そのほとんどはそれを取り戻すことができます",
-            "body": "記録は、設定を開き、「メラ・プロトコル」、「プロフィールの変更」の順に進むと見られます。",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "体重の変化、追加されたトピック、削除したフィルター。これらは正確に戻すものを携帯します。",
-              "after": "元に戻せないものもあり、その旨が表示されます。クリーンアップ中にファクトを削除したり場所を削除したりすると、復元に必要な情報が失われるためです。それらはログに、元に戻すボタンなしで残ります。"
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "メラがあなたのプロフィールについて行った変更を、元に戻すにはどうすればよいですか？"
           }
@@ -2351,8 +2309,8 @@
             "ask": "チャット内のウェブ検索がオンのとき、メラのサーバーは何を読み取れるのでしょうか？"
           },
           "the-change-log": {
-            "headline": "変更ログはここに住んでいます",
-            "body": "プロフィールの変更。同じスクリーンで。あなたのプロフィールへのすべての変更。順序では。最新のまず。元に戻すとペアを持つ人で。あなたのフィードがどこか奇妙にドリフトしたなら、これはそれが起こったとき見つける場所です。",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "あなたのプロフィールを変更しているものを見ることができますか?"
           }
         }
@@ -2904,7 +2862,6 @@
   "interests": {
     "emptyTitle": "メラはまだあなたのことを知りません",
     "learnAbout": "プロフィールに入るものを知る",
-    "backToInterests": "フィードに戻る",
     "findingStories": "メラがこのファクトのストーリーを探しています。最初のものが数秒以内にここに表示されます。"
   },
   "world": {
@@ -3039,11 +2996,7 @@
     "profile": {
       "facts": "ファクト",
       "sources": "媒体",
-      "viewAll": "{{count}}件をすべて表示",
       "factsEmpty": "まだありません。メラに生活のことを伝えると、ここに表示されます。",
-      "sourcesEmpty": "調整されていません。メラはすべての媒体を同じように扱います。",
-      "adjusted_one": "{{count}}件を調整済み",
-      "adjusted_other": "{{count}}件を調整済み",
       "changes": "プロフィールの変更",
       "topicCount_one": "トピック{{count}}件",
       "topicCount_other": "トピック{{count}}件"
@@ -3213,7 +3166,7 @@
   "explainer": {
     "feed": {
       "p1": "あなたについてメラが知っているファクトから選んだニュースです。各カードには、どのファクトでこの記事が表示されたか、そしてなぜここにあるのかが書かれています。",
-      "p2": "連続フィードは、すべてのストーリーを1つのリストに表示します。セクション別フィードは、同じストーリーをファクトごとにまとめます。ストーリーには、あなたがフォローしているものが表示されます。"
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "あなたがフォローすると決めたストーリーです。各ストーリーは、展開するにつれて新しい記事を集め続け、前回見てから何が新しくなったかを表示します。",
@@ -3291,10 +3244,7 @@
     "storiesLabel": "ニュースの例"
   },
   "feedAlgorithm": {
-    "screenTitle": "フィードのアルゴリズム",
-    "intro": "新しいストーリーをフィードにどう追加するかを選べます。変更するとフィードは一番上から読み直されます。",
-    "autoTitle": "新しいストーリーを届きしだい追加",
-    "autoHint": "オン：新しいストーリーは、今読んでいる位置より下に追加されます。オフ：「新しいストーリー」ボタンをタップするか、フィードを更新するまで追加されません。"
+    "autoTitle": "新しいストーリーを届きしだい追加"
   },
   "browser": {
     "close": "閉じる",

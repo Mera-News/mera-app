@@ -217,12 +217,6 @@
     "statsZeroFetched": "Mera bado haijaweza kupata makala yoyote. Itaendelea kujaribu. Hili likiendelea, wasiliana na huduma kwa wateja.",
     "statsZeroAnalysedTail": "lakini Mera bado haijaweza kuchambua yoyote kwa ajili yako. Itaendelea kujaribu. Hili likiendelea, wasiliana na huduma kwa wateja.",
     "statsZeroRelevantTail": "lakini bado hakuna inayoonekana kuwa na umuhimu. Kagua wasifu wako au wasiliana na huduma kwa wateja.",
-    "view": {
-      "a11y": "Mwonekano: {{view}}. Badilisha mwonekano",
-      "continuous": "Mlisho endelevu",
-      "sectioned": "Mlisho wa sehemu",
-      "title": "Mwonekano"
-    },
     "syncFailed": {
       "start": "Imeshindikana kuanza kuonyesha upya mlisho wako. Vuta chini ili ujaribu tena.",
       "fetch": "Imeshindikana kutafuta makala mpya. Vuta chini ili ujaribu tena.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "Professional inasoma mara {{count}} zaidi kila siku."
     },
     "show": {
-      "title": "Onyesha",
       "all": "Zote",
       "picks": "Chaguo za Mera",
       "unread": "Ambazo Mera haijasoma",
       "a11y": "Inaonyesha {{show}}",
-      "sectionedNote": "Inapatikana kwenye mwonekano endelevu",
       "announce_one": "Inaonyesha {{show}}, makala {{formatted}}",
       "announce_other": "Inaonyesha {{show}}, makala {{formatted}}",
       "emptyPicks": "Mera bado haijakuchagulia chochote.",
@@ -551,16 +543,9 @@
     "pageRemoved": "{{name}} imeondolewa kwenye Gundua"
   },
   "forYou": {
-    "headlineSectionGlobal": "Habari kutoka duniani",
-    "headlineSectionCountry": "Habari kutoka {{country}}",
-    "nextSection": "Ijayo: {{title}}",
-    "sectionPrefix": "Habari kuhusu:",
     "emptySection": {
-      "awaiting": "Tunatafuta habari kuhusu hili. Zitaonekana baada ya kuonyesha upya ijayo.",
-      "none": "Bado hakuna habari hapa inayolingana vya kutosha kuonyeshwa."
-    },
-    "sectionViewAll_one": "Tazama habari {{count}}",
-    "sectionViewAll_other": "Tazama habari zote {{count}}"
+      "awaiting": "Tunatafuta habari kuhusu hili. Zitaonekana baada ya kuonyesha upya ijayo."
+    }
   },
   "feedStatus": {
     "idle": "Imesasishwa",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "Mpya {{count}}",
     "updatesBadge_other": "Mpya {{count}}",
     "endedLabel": "Imekwisha",
-    "emptyCta": "Nenda kwenye Mlisho",
     "trackChatSeed": "Nataka kufuatilia hadithi hii.",
     "alreadyTrackingTitle": "Tayari unafuatilia hii",
     "alreadyTrackingBody": "Huwezi kufuatilia hadithi hii mara mbili. Kuacha kuifuatilia kutafuta kila kilichohifadhiwa kwa ajili yake.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "Tafadhali subiri"
   },
   "facts": {
-    "screenTitle": "Taarifa",
-    "screenSubtitle": "Wasifu wako ni kwa mambo yanayokugusa. Mengine yote, fuata tu. Gusa taarifa ili uone mada na habari zake.",
     "addFact": "Ongeza taarifa",
     "page": {
       "edit": "Hariri",
       "impactfulEmpty": "Bado hakuna habari za taarifa hii katika saa 48 zilizopita.",
-      "impactfulHint": "Habari ambazo Mera amekuchagulia kwa sababu ya taarifa hii.",
       "menuA11y": "Hariri au futa taarifa hii",
       "new": "Mpya",
       "nextInterest": "Taarifa inayofuata",
-      "reach_one": "Habari {{count}} katika saa 48 zilizopita",
-      "reach_other": "Habari {{count}} katika saa 48 zilizopita",
-      "recentTab": "Makala za hivi karibuni",
       "removeChipA11y": "Ondoa {{text}}",
-      "showLessHint": "Mera anaonyesha habari chache kuhusu hizi. Ondoa moja ili uone kama awali.",
       "showLessOf": "Onyesha kidogo cha",
       "showLessPlaceholder": "Ongeza mada",
       "stillLooking": "Mera bado anatafuta mada zaidi",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "Zilizopendekezwa",
       "filterDiscarded": "Zilizotupwa",
       "filterA11y": "Onyesha habari {{filter}}",
-      "allHint": "Kila habari ambayo taarifa hii imepata katika saa 48 zilizopita.",
-      "discardedHint": "Zilipatikana kupitia taarifa hii lakini hazikuingia kwenye mlisho wako: si muhimu, zimefichwa na vichujio vyako, au tayari umezisoma.",
       "discardedEmpty": "Hakuna kilichoachwa nje ya mlisho wako kwa taarifa hii bado.",
       "deleteTopicA11y": "Futa {{topic}}",
       "deleteTopicTitle": "Futa mada?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "Mwanga",
     "appearanceTitle": "Mwonekano",
     "blurHint": "Hufifisha picha za habari kwenye programu nzima.",
-    "minimapHint": "Mstari wa mistari mifupi upande wa kushoto wa Mlisho: nyeupe kwa kadi ulizoziona, chungwa kwa mpya. Buruta ili kuruka.",
     "minimapTitle": "Ramani ndogo ya Mlisho",
     "openOn": "Fungua kwenye",
-    "sectionFeed": "Mlisho",
     "meraButtonTitle": "Kitufe cha Mera",
     "meraButtonHint": "Chagua rangi ya kitufe kinachoelea cha Mera. Kinabaki kile kile katika hali ya mwanga na giza."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "Unazungumza na Mera nayo inasikiliza mambo yanayodumu.",
               "1": "Unaliambia wazi: \"Nilihamia Lisbon.\"",
-              "2": "Wewe mwenyewe unaziongeza au kuziondoa kwenye Kwa ajili yako, kwenye ukurasa wa Wasifu."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "Baadhi ya ukweli una uzito zaidi kuliko mwingine",
-            "body": "Kwenye Kwa ajili yako, fungua Wasifu, kisha ukweli wako, na gusa chochote ambacho Mera inakujua ili kuweka kiwango chake cha mlisho, kuandika upya, au kukiondoa. Kupunguza kitu ni laini zaidi kuliko kukifuta, na mara nyingi ndiyo hatua bora ya kwanza.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Ninawezaje kubadilisha jinsi ukweli mmoja ulivyo muhimu?"
           },
           "your-profile": {
-            "body": "Kila kitu Mera inachotumia kupata yanayokuathiri, sehemu moja. Gusa kila kimoja.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Wasifu wako",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "Mada ulizokataa ndani ya ukweli. Mera inaonyesha hadithi chache kuzihusu."
               },
               "sources": {
-                "label": "Vyanzo",
+                "label": "Publications",
                 "text": "Machapisho unayopendelea, yale uliyoficha kwenye mipasho yako, na yale unayolipia."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "Ndipo habari za siku zinapokaa, na jinsi zinavyosonga.",
         "slides": {
           "two-lists": {
-            "headline": "Mionekano miwili, mpasho mmoja",
-            "body": "Mpasho unaonyesha habari ambazo Mera imekuchagulia. Mpasho endelevu ni orodha moja ndefu, yenye zinazohusiana zaidi juu. Mpasho uliogawanywa unakusanya habari zile zile kwa ukweli. Habari, kwa kutelezesha kidole tu, zina hadithi zinazoendelea unazofuata.",
-            "ask": "Tofauti kati ya Mpasho endelevu na Mpasho uliogawanywa ni ipi?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Hakuna kinachoondolewa kamwe",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Mpasho tulivu kwa makusudi",
-            "body": "Mera haikuhesabu wakati unasoma. Gusa zote mbili ili kuona jinsi kila mtazamo unavyobaki tulivu.",
-            "ask": "Kwa nini Mpasho hauonyeshi habari ngapi zimeingia?",
-            "reveal": {
-              "feed": {
-                "label": "Mpasho",
-                "text": "Kitufe cha Mera kinasogea wakati Mera inasoma na kubaki kimya wakati mwingine wote. Ndicho ishara pekee kwamba kuna kitu kinachopakuliwa."
-              },
-              "continuous": {
-                "label": "Mpasho endelevu",
-                "text": "Ikoni ya Mera juu inabadilisha rangi wakati Mera inasoma na kubaki kimya wakati mwingine wote. Ndicho ishara pekee kwamba kuna kitu kinachopakuliwa."
-              },
-              "sectioned": {
-                "label": "Mpasho uliogawanywa",
-                "text": "Habari zile zile zilizopangwa kwa ukweli, sehemu moja kwa kila ukweli kwenye wasifu wako, na habari ambazo hazijasomwa kwanza."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Kuishiwa ni sawa",
@@ -2289,8 +2248,8 @@
             "headline": "Vyanzo vinapatikana wapi",
             "body": "Skrini moja kwa kila chombo cha habari ulichochagua.",
             "steps": {
-              "0": "Kwa ajili yako, kisha Wasifu, kisha Machapisho.",
-              "1": "“Si kipendwa” kwenye menyu ya ••• ya makala inaanza mara moja, pamoja na Tendua, kisha chombo hicho kinaonekana kwenye Vyanzo."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Ninasimamiaje vyanzo ninavyoona?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "Nyota: inaonyeshwa juu zaidi.",
               "1": "Si kipendwa: imefichwa kwenye mlisho wako.",
-              "2": "Unaweza kuondoa yoyote kati ya hizo mbili kwenye Vyanzo."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "“Sitaki kuona” kinavyofanya kazi kweli.",
         "slides": {
           "three-shelves": {
-            "headline": "Rafu tatu kwenye skrini moja",
-            "body": "Skrini ya Sitaki kuona ina kila kitu ulichomwomba Mera kuzuia.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Maneno na mambo uliyoficha.",
-              "1": "Mada unazoona kidogo.",
-              "2": "Vyanzo ulivyoweka kuwa Si kipendwa."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Ninaweza kuona wapi kila kitu nilichochuja?"
           },
@@ -2361,7 +2320,7 @@
             "body": "Unataka kuacha kusikia kuhusu mahali fulani hasa. Ni kipi kinachofanya kazi kweli?",
             "choose": {
               "type-it": {
-                "label": "Andika jina la mahali kwenye skrini ya kichujio",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Hilo huhifadhiwa kama maneno badala ya mahali. Ni muhimu, lakini ni pana kuliko ulivyokusudia."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Vichujio vilivyoandikwa ni maneno tu",
-            "body": "Unaweza kuongeza kimoja kwa mkono na ni cha manufaa kweli: kinakamata kifungu cha maneno popote kinapotokea. Hakiwezi kuwa mahali au chanzo, kwa sababu jina ulilolichapa halingelingana kabisa na lililohifadhiwa."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Vingine hufifia, vingine hubaki",
             "body": "Inategemea jinsi ulivyosema kwa uthabiti, si mahali kilipotoka.",
             "beforeAfter": {
               "before": "Kichujio laini, “kidogo tu cha hiki”, huacha nafasi baada ya siku thelathini. Ladha hubadilika.",
-              "after": "Kichujio kigumu (swichi ngumu unapoongeza kichujio kwa mkono, au kunyamazisha chanzo) hakina tarehe ya mwisho kabisa na hubaki hadi uiondoe mwenyewe."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Je, vitu ninavyochuja huwahi kurudi?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Na mengi yanaweza kurejeshwa",
-            "body": "Ili kuona rekodi, fungua Mipangilio, kisha Itifaki ya Mera, kisha Mabadiliko kwenye wasifu wako.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Mabadiliko ya uzito, mada iliyoongezwa, au kichujio ulichoondoa: haya yana Rejesha linalorudisha mambo kama yalivyokuwa kabisa.",
-              "after": "Mengine hayawezi kutenduliwa na yanasema hivyo: kufuta ukweli wakati wa usafishaji, au kuondoa mahali, kunatupa kile ambacho kingehitajika kukirejesha. Hayo yanabaki kwenye rekodi bila Rejesha kando yake."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Ninawezaje kutengua kitu ambacho Mera amebadilisha kuhusu wasifu wangu?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "Seva za Mera zinaweza kusoma nini wakati utafutaji wa wavuti kwenye mazungumzo umewashwa?"
           },
           "the-change-log": {
-            "headline": "Rekodi ya mabadiliko pia iko hapa",
-            "body": "Mabadiliko kwenye wasifu wako, kwenye skrini hiyo hiyo. Kila mabadiliko ya wasifu wako kwa mpangilio, mapya kwanza, pamoja na Rejesha kwenye yale yanayoweza kutenduliwa. Ikiwa mpasho wako umeelekea mahali pa ajabu, hapa ndipo utajua ilitokea lini.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Ninawezaje kuona kitu kinachobadilisha wasifu wangu?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "Mera bado hakujui",
     "learnAbout": "Jifunze kinachoingia kwenye wasifu wako",
-    "backToInterests": "Rudi kwenye Mlisho wako",
     "findingStories": "Mera inatafuta habari za ukweli huu. Za kwanza zitaonekana hapa ndani ya sekunde chache."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "Mambo",
       "sources": "Machapisho",
-      "viewAll": "Ona zote {{count}}",
       "factsEmpty": "Bado hakuna kitu. Mwambie Mera kuhusu maisha yako nayo itaonekana hapa.",
-      "sourcesEmpty": "Hakuna lililobadilishwa. Mera inavichukulia machapisho yote sawa.",
-      "adjusted_one": "{{count}} kimerekebishwa",
-      "adjusted_other": "{{count}} zimerekebishwa",
       "changes": "Mabadiliko kwenye wasifu wako",
       "topicCount_one": "mada {{count}}",
       "topicCount_other": "mada {{count}}"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Habari zilizochaguliwa kwa ajili yako kutokana na ukweli ambao Mera inakujua nao. Kila kadi inaonyesha ukweli uliolete na kwa nini iko hapa.",
-      "p2": "Mlisho endelevu unaonyesha hadithi zote kwenye orodha moja. Mlisho uliogawanywa unapanga hadithi zile zile kwa ukweli. Hadithi zinashikilia zile unazofuatilia."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Hadithi ulizochagua kufuatilia. Kila moja huendelea kukusanya makala mpya inapobadilika, na inaonyesha kilicho kipya tangu ulipoangalia mara ya mwisho.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "Habari za mfano"
   },
   "feedAlgorithm": {
-    "screenTitle": "Algoriti ya mpasho",
-    "intro": "Chagua jinsi habari mpya zinavyoingia kwenye Mpasho wako. Baada ya mabadiliko, Mpasho wako unaanza upya kutoka juu.",
-    "autoTitle": "Ongeza habari mpya zinapowasili",
-    "autoHint": "Ikiwashwa: habari mpya zinaingia kwenye Mpasho wako chini ya unachosoma. Ikizimwa: zinasubiri hadi ugonge kitufe cha habari mpya au uonyeshe upya."
+    "autoTitle": "Ongeza habari mpya zinapowasili"
   },
   "browser": {
     "close": "Funga",

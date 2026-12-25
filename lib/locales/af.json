@@ -217,12 +217,6 @@
     "statsZeroFetched": "Mera kon nog geen artikels haal nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
     "statsZeroAnalysedTail": "maar Mera kon nog geen vir jou ontleed nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
     "statsZeroRelevantTail": "maar niks lyk nog relevant nie. Hersien jou profiel of kontak ondersteuning.",
-    "view": {
-      "a11y": "Aansig: {{view}}. Verander die aansig",
-      "continuous": "Deurlopende voer",
-      "sectioned": "Afdeling-voer",
-      "title": "Aansig"
-    },
     "syncFailed": {
       "start": "Kon nie begin om jou voer te verfris nie. Trek af om weer te probeer.",
       "fetch": "Kon nie vir nuwe artikels soek nie. Trek af om weer te probeer.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "Professioneel lees elke dag {{count}} keer meer."
     },
     "show": {
-      "title": "Wys",
       "all": "Alles",
       "picks": "Mera se keuses",
       "unread": "Nie deur Mera gelees nie",
       "a11y": "Wys {{show}}",
-      "sectionedNote": "Beskikbaar in die Deurlopende aansig",
       "announce_one": "Wys {{show}}, {{formatted}} artikel",
       "announce_other": "Wys {{show}}, {{formatted}} artikels",
       "emptyPicks": "Mera het nog niks vir jou gekies nie.",
@@ -551,16 +543,9 @@
     "pageRemoved": "{{name}} is uit Verken verwyder"
   },
   "forYou": {
-    "headlineSectionGlobal": "Koppe uit die wêreld",
-    "headlineSectionCountry": "Koppe uit {{country}}",
-    "nextSection": "Volgende: {{title}}",
-    "sectionPrefix": "Nuus oor:",
     "emptySection": {
-      "awaiting": "Ons soek berigte oor hierdie onderwerp. Hulle verskyn na die volgende verversing.",
-      "none": "Geen berig hier pas nog nou genoeg om te wys nie."
-    },
-    "sectionViewAll_one": "Sien {{count}} berig",
-    "sectionViewAll_other": "Sien alle {{count}} berigte"
+      "awaiting": "Ons soek berigte oor hierdie onderwerp. Hulle verskyn na die volgende verversing."
+    }
   },
   "feedStatus": {
     "idle": "Op datum",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} nuut",
     "updatesBadge_other": "{{count}} nuut",
     "endedLabel": "Afgehandel",
-    "emptyCta": "Gaan na Voer",
     "trackChatSeed": "Ek wil hierdie berig volg.",
     "alreadyTrackingTitle": "Jy volg dit al",
     "alreadyTrackingBody": "Jy kan nie hierdie berig twee keer volg nie. As jy ophou volg, word alles wat daarvoor gestoor is, uitgevee.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "Wag asseblief"
   },
   "facts": {
-    "screenTitle": "Feite",
-    "screenSubtitle": "Jou profiel is vir wat jou raak. Al die res volg jy net. Tik op 'n feit om die onderwerpe en stories daarvan te sien.",
     "addFact": "Voeg 'n feit by",
     "page": {
       "edit": "Wysig",
       "impactfulEmpty": "Nog geen stories vir hierdie feit in die afgelope 48 uur nie.",
-      "impactfulHint": "Stories wat Mera vir jou gekies het vanweë hierdie feit.",
       "menuA11y": "Wysig of verwyder hierdie feit",
       "new": "Nuut",
       "nextInterest": "Volgende feit",
-      "reach_one": "{{count}} storie in die afgelope 48 uur",
-      "reach_other": "{{count}} stories in die afgelope 48 uur",
-      "recentTab": "Onlangse artikels",
       "removeChipA11y": "Verwyder {{text}}",
-      "showLessHint": "Mera wys minder stories hieroor. Verwyder een om dit weer soos voorheen te sien.",
       "showLessOf": "Wys minder van",
       "showLessPlaceholder": "Voeg 'n onderwerp by",
       "stillLooking": "Mera soek nog na meer onderwerpe",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "Voorgestel",
       "filterDiscarded": "Weggegooi",
       "filterA11y": "Wys {{filter}} stories",
-      "allHint": "Elke storie wat hierdie feit in die afgelope 48 uur gevind het.",
-      "discardedHint": "Gevind deur hierdie feit en uit jou stroom gelaat. Dit is nie relevant nie, versteek deur jou filters, of reeds gelees.",
       "discardedEmpty": "Niks is nog uit jou stroom gelaat vir hierdie feit nie.",
       "deleteTopicA11y": "Verwyder {{topic}}",
       "deleteTopicTitle": "Verwyder onderwerp?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "Lig",
     "appearanceTitle": "Voorkoms",
     "blurHint": "Verselt artikelbeelde regdeur die app.",
-    "minimapHint": "'n Strook kort lyntjies langs die linkerkant van die Voer: wit vir kaarte wat jy gesien het, oranje vir nuwes. Sleep dit om te spring.",
     "minimapTitle": "Voer-minikaart",
     "openOn": "Maak oop op",
-    "sectionFeed": "Voer",
     "meraButtonTitle": "Mera-knoppie",
     "meraButtonHint": "Kies die kleur van die swewende Mera-knoppie. Dit bly dieselfde in lig- en donkermodus."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "Jy praat met Mera en dit luister na die blywende dele.",
               "1": "Jy sê dit uitdruklik: \"Ek het na Lissabon getrek.\"",
-              "2": "Jy voeg hulle self by of verwyder hulle in Vir jou, op die Profiel-bladsy."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "Sommige feite is belangriker as ander",
-            "body": "In Vir jou, maak Profiel oop, dan jou feite, en tik op enigiets wat Mera oor jou weet om die stroomvlak te stel, dit anders te formuleer, of dit te verwyder. Om iets af te skakel is sagter as om dit uit te vee, en gewoonlik die beter eerste stap.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Hoe verander ek hoe belangrik een van my feite is?"
           },
           "your-profile": {
-            "body": "Alles wat Mera gebruik om uit te vind wat jou raak, op een plek. Tik op elkeen.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Jou profiel",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "Onderwerpe wat jy binne 'n feit afgeskakel het. Mera wys minder stories daaroor."
               },
               "sources": {
-                "label": "Bronne",
+                "label": "Publications",
                 "text": "Publikasies wat jy verkies, die wat jy uit jou stroom versteek het, en die wat jy betaal."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "Waar die dag se stories bly, en hoe hulle beweeg.",
         "slides": {
           "two-lists": {
-            "headline": "Twee aansigte, een Stroom",
-            "body": "Die Stroom wys die stories wat Mera vir jou gekies het. Deurlopende stroom is een lang lys, die mees relevante naby die bokant. Verdeelde stroom groepeer dieselfde stories volgens feit. Stories, een swaai weg, hou die ontwikkelende stories wat jy volg.",
-            "ask": "Wat is die verskil tussen Deurlopende en Verdeelde stroom?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Niks word ooit verwyder nie",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "'n Stil stroom met opset",
-            "body": "Mera tel nie teen jou terwyl jy lees nie. Tik op albei om te sien hoe elke aansig stil bly.",
-            "ask": "Hoekom wys die Stroom nie hoeveel stories ingekom het nie?",
-            "reveal": {
-              "feed": {
-                "label": "Die Stroom",
-                "text": "Die Mera-knoppie beweeg terwyl Mera lees en bly stil die res van die tyd. Dit is die enigste teken dat iets opgehaal word."
-              },
-              "continuous": {
-                "label": "Deurlopende stroom",
-                "text": "Die Mera-ikoon bo-aan verander van kleur terwyl Mera lees en bly stil die res van die tyd. Dit is die enigste teken dat iets opgehaal word."
-              },
-              "sectioned": {
-                "label": "Verdeelde stroom",
-                "text": "Dieselfde stories gegroepeer volgens feit, een afdeling vir elke feit in jou profiel, met ongelese stories eerste."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Opraak is reg",
@@ -2289,8 +2248,8 @@
             "headline": "Waar bronne woon",
             "body": "Een skerm vir elke publikasie wat jy gekies het.",
             "steps": {
-              "0": "Vir jou, dan Profiel, dan Publikasies.",
-              "1": "\"Nie voorkeur\" in 'n artikel se ••• kieslys werk dadelik, met Ontdoen, en die publikasie wys dan in Bronne."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Waar bestuur ek watter bronne ek sien?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "Ster: word hoër bo gewys.",
               "1": "Nie voorkeur: word uit jou stroom weggesteek.",
-              "2": "Jy kan enige een in Bronne wis."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "Hoe \"nie geïnteresseerd\" eintlik werk.",
         "slides": {
           "three-shelves": {
-            "headline": "Drie rakke op een skerm",
-            "body": "Die Nie geïnteresseerd-skerm hou alles wat jy Mera gevra het om terug te hou.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Woorde en dinge wat jy weggesteek het.",
-              "1": "Onderwerpe wat jy minder sien.",
-              "2": "Bronne wat jy as Nie voorkeur gemerk het."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Waar kan ek alles sien wat ek uitgefilter het?"
           },
@@ -2361,7 +2320,7 @@
             "body": "Jy wil ophou om oor een bepaalde plek te hoor. Wat werk regtig?",
             "choose": {
               "type-it": {
-                "label": "Tik die pleknaam in die filterskerm",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Dit word as woorde gestoor eerder as as 'n plek. Nuttig, maar losser as wat jy bedoel het."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Getikte filters is woorde",
-            "body": "Jy kan een met die hand byvoeg en dit is werklik nuttig: dit vang 'n frase waar dit ook al opduik. Dit kan net nie 'n plek of 'n bron wees nie, want 'n naam wat jy getik het, sal byna nooit presies by die gestoorde een pas nie."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Sommige verdwyn, sommige bly",
             "body": "Dit hang af van hoe stewig jy dit gesê het, nie van waar dit vandaan kom nie.",
             "beforeAfter": {
               "before": "'n Sagte filter, \"'n bietjie minder hiervan\", tree na dertig dae opsy. Smaak verander.",
-              "after": "'n Vaste een (die harde skakelaar wanneer jy 'n filter met die hand byvoeg, of 'n bron demp) het glad geen vervaldatum nie en bly tot jy dit self verwyder."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Kom die dinge wat ek uitfilter ooit terug?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "En die meeste daarvan kan teruggeneem word",
-            "body": "Om die rekord te sien, maak Instellings oop, dan Mera Protokol, dan Veranderinge aan jou profiel.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "'n Gewigsverandering, 'n bygevoegde onderwerp, 'n filter wat jy verwyder het: hierdie het 'n Herstel wat dinge presies terugsit soos hulle was.",
-              "after": "Sommige kan nie ongedaan gemaak word nie en sê dit: 'n feit uitvee tydens 'n opruiming, of 'n plek verwyder, gooi weg wat nodig sou wees om dit te herstel. Dié staan in die logboek sonder 'n Herstel langs hulle."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Hoe maak ek iets ongedaan wat Mera aan my profiel verander het?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "Wat kan Mera se bediener lees wanneer websoektog in klets aan is?"
           },
           "the-change-log": {
-            "headline": "Die veranderingslogboek is hier ook",
-            "body": "Veranderinge aan jou profiel, op dieselfde skerm. Elke verandering aan jou profiel in volgorde, nuutste eerste, met 'n Herstel by die wat ongedaan gemaak kan word. As jou nuusstroom na iets vreemds gedryf het, is dit hier waar jy uitvind wanneer dit gebeur het.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Hoe sien ek wat my profiel verander?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "Mera weet nog nie iets van jou nie",
     "learnAbout": "Leer wat in jou profiel kom",
-    "backToInterests": "Terug na jou voer",
     "findingStories": "Mera soek berigte oor hierdie feit. Die eerste verskyn hier binne 'n paar sekondes."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "Feite",
       "sources": "Publikasies",
-      "viewAll": "Bekyk alle {{count}}",
       "factsEmpty": "Nog niks. Vertel Mera van jou lewe en dit verskyn hier.",
-      "sourcesEmpty": "Niks aangepas nie. Mera behandel elke publikasie gelyk.",
-      "adjusted_one": "{{count}} aangepas",
-      "adjusted_other": "{{count}} aangepas",
       "changes": "Veranderinge aan jou profiel",
       "topicCount_one": "{{count}} onderwerp",
       "topicCount_other": "{{count}} onderwerpe"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Nuus wat vir jou gekies is uit die feite wat Mera van jou ken. Elke kaartjie sê watter feit dit gebring het en hoekom dit hier is.",
-      "p2": "Deurlopende voer wys elke verhaal in een lys. Verdeelde voer groepeer dieselfde verhale volgens feit. Verhale hou die verhale wat jy volg."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Verhale wat jy gekies het om te volg. Elkeen versamel nuwe artikels soos dit ontwikkel, en wys wat nuut is sedert jy laas gekyk het.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "Voorbeeldverhale"
   },
   "feedAlgorithm": {
-    "screenTitle": "Voedalgoritme",
-    "intro": "Kies hoe nuwe stories by jou Voer ingaan. Ná 'n verandering begin jou Voer weer van bo af.",
-    "autoTitle": "Voeg nuwe verhale by soos hulle aankom",
-    "autoHint": "Aan: nuwe verhale sluit by jou Voer aan onder wat jy lees. Af: hulle wag totdat jy op die knoppie vir nuwe verhale tik of verfris."
+    "autoTitle": "Voeg nuwe verhale by soos hulle aankom"
   },
   "browser": {
     "close": "Maak toe",

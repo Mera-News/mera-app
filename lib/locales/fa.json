@@ -217,12 +217,6 @@
     "statsZeroFetched": "میرا هنوز نتونسته هیچ مقاله‌ای رو بیاره. دوباره تلاش می‌کنه. اگه این مشکل ادامه داشت، با پشتیبانی تماس بگیرید.",
     "statsZeroAnalysedTail": "ولی میرا هنوز نتونسته هیچ‌کدوم رو برای شما بررسی کنه. دوباره تلاش می‌کنه. اگه این مشکل ادامه داشت، با پشتیبانی تماس بگیرید.",
     "statsZeroRelevantTail": "ولی هنوز هیچ‌کدوم مرتبط به نظر نمی‌رسه. پروفایل‌تان را بررسی کنید یا با پشتیبانی تماس بگیرید.",
-    "view": {
-      "a11y": "نمایش: {{view}}. تغییر نمایش",
-      "continuous": "فید پیوسته",
-      "sectioned": "فید بخش‌بندی‌شده",
-      "title": "نمایش"
-    },
     "syncFailed": {
       "start": "شروع تازه‌سازی فید شما انجام نشد. برای تلاش دوباره، صفحه را به پایین بکشید.",
       "fetch": "نتونستم دنبال مقاله‌های جدید بگردم. برای تلاش دوباره، صفحه را به پایین بکشید.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "پلن حرفه‌ای هر روز {{count}} برابر بیشتر می‌خونه."
     },
     "show": {
-      "title": "نمایش",
       "all": "همه",
       "picks": "انتخاب‌های میرا",
       "unread": "توسط میرا خونده نشده",
       "a11y": "در حال نمایش {{show}}",
-      "sectionedNote": "در نمای پیوسته موجوده",
       "announce_one": "در حال نمایش {{show}}، {{formatted}} مقاله",
       "announce_other": "در حال نمایش {{show}}، {{formatted}} مقاله",
       "emptyPicks": "میرا هنوز چیزی برای شما انتخاب نکرده.",
@@ -551,16 +543,9 @@
     "pageRemoved": "{{name}} از کاوش حذف شد"
   },
   "forYou": {
-    "headlineSectionGlobal": "تیترهای جهان",
-    "headlineSectionCountry": "تیترهای {{country}}",
-    "nextSection": "بعدی: {{title}}",
-    "sectionPrefix": "خبر درباره:",
     "emptySection": {
-      "awaiting": "دنبال خبرهای مربوط به این هستیم. بعد از بروزرسانی بعدی نشان داده می‌شوند.",
-      "none": "هنوز خبری اینجا به این نزدیکی نیست که نشان داده شود."
-    },
-    "sectionViewAll_one": "مشاهده {{count}} خبر",
-    "sectionViewAll_other": "مشاهده همه {{count}} خبر"
+      "awaiting": "دنبال خبرهای مربوط به این هستیم. بعد از بروزرسانی بعدی نشان داده می‌شوند."
+    }
   },
   "feedStatus": {
     "idle": "به‌روز است",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} مورد جدید",
     "updatesBadge_other": "{{count}} مورد جدید",
     "endedLabel": "پایان‌یافته",
-    "emptyCta": "رفتن به خوراک",
     "trackChatSeed": "می‌خواهم این داستان را دنبال کنم.",
     "alreadyTrackingTitle": "این داستان را از قبل دنبال می‌کنید",
     "alreadyTrackingBody": "نمی‌توانید یک داستان را دو بار دنبال کنید. اگر دنبال کردنش را متوقف کنید، همه چیزهایی که برایش ذخیره شده پاک می‌شود.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "لطفاً صبر کنید"
   },
   "facts": {
-    "screenTitle": "اطلاعات",
-    "screenSubtitle": "پروفایل شما برای چیزهایی است که روی شما اثر دارند. بقیه را فقط دنبال کنید. برای دیدن موضوع‌ها و خبرهای هر مورد، روی آن بزنید.",
     "addFact": "افزودن اطلاعات",
     "page": {
       "edit": "ویرایش",
       "impactfulEmpty": "در ۴۸ ساعت گذشته هنوز خبری برای این مورد نیست.",
-      "impactfulHint": "خبرهایی که میرا به دلیل این مورد برای شما انتخاب کرده.",
       "menuA11y": "ویرایش یا حذف این مورد",
       "new": "جدید",
       "nextInterest": "مورد بعدی",
-      "reach_one": "{{count}} خبر در ۴۸ ساعت گذشته",
-      "reach_other": "{{count}} خبر در ۴۸ ساعت گذشته",
-      "recentTab": "مقاله‌های اخیر",
       "removeChipA11y": "حذف {{text}}",
-      "showLessHint": "میرا خبرهای کمتری درباره این موارد نشان می‌دهد. با حذف یکی از آن‌ها، دوباره مثل قبل نشان داده می‌شود.",
       "showLessOf": "کمتر نشان بده از",
       "showLessPlaceholder": "افزودن موضوع",
       "stillLooking": "میرا در حال جستجوی موضوع‌های بیشتر است",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "پیشنهادی",
       "filterDiscarded": "کنار گذاشته‌شده",
       "filterA11y": "نمایش خبرهای {{filter}}",
-      "allHint": "همه خبرهایی که این مورد در ۴۸ ساعت گذشته پیدا کرده.",
-      "discardedHint": "از طریق این مورد پیدا شده و از فید شما کنار گذاشته شده. یا مرتبط نیست، یا با فیلترهای شما پنهان شده، یا قبلاً خوانده شده.",
       "discardedEmpty": "هنوز چیزی برای این مورد از فید شما کنار گذاشته نشده.",
       "deleteTopicA11y": "حذف {{topic}}",
       "deleteTopicTitle": "موضوع حذف شود؟",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "روشن",
     "appearanceTitle": "ظاهر",
     "blurHint": "تصاویر مقاله‌ها را در کل برنامه نرم می‌کند.",
-    "minimapHint": "نواری از خطوط کوتاه در سمت چپ فید: سفید برای کارت‌هایی که دیده‌اید، نارنجی برای کارت‌های جدید. برای پرش، آن را بکشید.",
     "minimapTitle": "نقشه کوچک فید",
     "openOn": "باز شدن روی",
-    "sectionFeed": "فید",
     "meraButtonTitle": "دکمه میرا",
     "meraButtonHint": "رنگ دکمه شناور میرا را انتخاب کنید. در حالت روشن و تاریک یکسان می‌ماند."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "با میرا حرف می‌زنید و او قسمت‌های پایدار را گوش می‌کند.",
               "1": "صریح می‌گویید: «به لیسبون نقل مکان کردم.»",
-              "2": "خودتان در بخش برای شما، در صفحهٔ پروفایل، آن‌ها را اضافه یا حذف می‌کنید."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "بعضی واقعیت‌ها از بقیه مهم‌ترند",
-            "body": "در بخش برای شما، پروفایل و سپس واقعیت‌هایتان را باز کنید و روی هر چیزی که میرا دربارهٔ شما می‌داند بزنید تا سطح خوراکش را تنظیم کنید، آن را بازنویسی کنید یا حذفش کنید. کم‌اهمیت کردن یک مورد ملایم‌تر از حذف آن است و معمولاً حرکت اول بهتری است.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "چطور اهمیت یکی از واقعیت‌هایم را تغییر دهم؟"
           },
           "your-profile": {
-            "body": "هر چیزی که میرا برای پیدا کردن آنچه بر شما اثر می‌گذارد استفاده می‌کند، همه در یک جا. هر کدام را لمس کنید.",
+            "body": "Everything میرا uses to find what affects you. Tap each one.",
             "headline": "پروفایل شما",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "موضوع‌هایی داخل یک واقعیت که آن‌ها را کم‌اهمیت کرده‌اید. میرا خبرهای کمتری درباره‌شان نشان می‌دهد."
               },
               "sources": {
-                "label": "منابع",
+                "label": "Publications",
                 "text": "نشریه‌هایی که ترجیح می‌دهید، آن‌هایی که از فیدتان پنهان کرده‌اید و آن‌هایی که برایشان پول می‌دهید."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "جایی که خبرهای روز در آن زندگی می‌کنند و چطور حرکت می‌کنند.",
         "slides": {
           "two-lists": {
-            "headline": "دو نما، یک فید",
-            "body": "فید، خبرهایی را نشان می‌دهد که میرا برای شما انتخاب کرده. فید پیوسته یک فهرست بلند است که مرتبط‌ترین خبرها نزدیک بالاست. فید بخش‌بندی‌شده همان خبرها را بر اساس واقعیت گروه‌بندی می‌کند. خبرها، با یک کشیدن انگشت، خبرهای در حال گسترش را که دنبال می‌کنید نگه می‌دارد.",
-            "ask": "تفاوت فید پیوسته و فید بخش‌بندی‌شده چیست؟"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories میرا picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "هیچ‌چیز هرگز حذف نمی‌شود",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "فیدی آرام، عمداً",
-            "body": "میرا هنگام خواندن شما را نمی‌شمارد. هر دو را لمس کنید تا ببینید هر نما چطور آرام می‌ماند.",
-            "ask": "چرا فید نشان نمی‌دهد چند خبر رسیده است؟",
-            "reveal": {
-              "feed": {
-                "label": "فید",
-                "text": "دکمه میرا وقتی میرا می‌خواند حرکت می‌کند و بقیه وقت ثابت می‌ماند. این تنها نشانه‌ای است که چیزی دریافت می‌شود."
-              },
-              "continuous": {
-                "label": "فید پیوسته",
-                "text": "آیکون میرا در بالا وقتی میرا می‌خواند رنگش عوض می‌شود و بقیه وقت ثابت می‌ماند. این تنها نشانه‌ای است که چیزی دریافت می‌شود."
-              },
-              "sectioned": {
-                "label": "فید بخش‌بندی‌شده",
-                "text": "همان خبرها بر اساس واقعیت گروه‌بندی شده‌اند، یک بخش برای هر واقعیت در پروفایلتان، با خبرهای خوانده‌نشده در اول."
-              }
-            }
+            "body": "While میرا reads, the میرا mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when میرا is reading?"
           },
           "caught-up": {
             "headline": "تمام شدن خبرها اشکالی ندارد",
@@ -2289,8 +2248,8 @@
             "headline": "منابع کجا هستند",
             "body": "یک صفحه برای هر رسانه‌ای که انتخاب کرده‌اید.",
             "steps": {
-              "0": "برای شما، سپس پروفایل، سپس رسانه‌ها.",
-              "1": "«ترجیح داده نمی‌شود» در منوی ••• یک مقاله فوراً اعمال می‌شود، با گزینهٔ بازگردانی، و رسانه بعد در منابع دیده می‌شود."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "کجا منابعی را که می‌بینم مدیریت کنم؟"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "ستاره: بالاتر نشان داده می‌شود.",
               "1": "ترجیح داده نمی‌شود: از خوراکتان پنهان می‌شود.",
-              "2": "هرکدام را می‌توانید در منابع پاک کنید."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "«علاقه‌ای ندارم» در واقع چطور کار می‌کند.",
         "slides": {
           "three-shelves": {
-            "headline": "سه قفسه روی یک صفحه",
-            "body": "صفحهٔ «علاقه‌ای ندارم» همه چیزهایی را دارد که از میرا خواسته‌اید کنار بگذارد.",
+            "headline": "Three places to look",
+            "body": "What you asked میرا to keep back is in three places.",
             "steps": {
-              "0": "کلمات و چیزهایی که پنهان کرده‌اید.",
-              "1": "موضوعاتی که کمتر می‌بینید.",
-              "2": "منابعی که «ترجیح داده نمی‌شود» علامت زده‌اید."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "کجا می‌توانم همه چیزهایی را که فیلتر کرده‌ام ببینم؟"
           },
@@ -2361,7 +2320,7 @@
             "body": "می‌خواهید دیگر دربارهٔ یک مکان خاص نشنوید. واقعاً چه کاری جواب می‌دهد؟",
             "choose": {
               "type-it": {
-                "label": "نام مکان را در صفحهٔ فیلتر تایپ کنید",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "این به‌عنوان کلمات ذخیره می‌شود، نه به‌عنوان یک مکان. مفید است، اما شل‌تر از چیزی است که می‌خواستید."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "فیلترهای تایپی کلمه‌اند",
-            "body": "می‌توانید یکی را دستی اضافه کنید و واقعاً مفید است: هر جا که یک عبارت پیدا شود آن را می‌گیرد. فقط نمی‌تواند مکان یا منبع باشد، چون نامی که تایپ کرده‌اید تقریباً هرگز دقیقاً با نامی که ذخیره شده جور درنمی‌آید."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "بعضی محو می‌شوند، بعضی می‌مانند",
             "body": "این بستگی دارد به اینکه چقدر محکم گفته باشید، نه به اینکه از کجا آمده.",
             "beforeAfter": {
               "before": "یک فیلتر نرم، «کمی کمتر از این»، بعد از سی روز کنار می‌رود. سلیقه‌ها عوض می‌شوند.",
-              "after": "یک فیلتر محکم (کلید سخت وقتی فیلتری را دستی اضافه می‌کنید، یا بی‌صدا کردن یک منبع) هیچ تاریخ انقضایی ندارد و تا وقتی خودتان حذفش نکنید می‌ماند."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "آیا چیزهایی که فیلتر کرده‌ام هرگز برمی‌گردند؟"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "و بیشتر آن‌ها قابل بازگشت هستند",
-            "body": "برای دیدن این ثبت، تنظیمات را باز کنید، سپس پروتکل میرا، و بعد تغییرات پروفایلت.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "تغییر وزن، افزودن یک موضوع یا حذف یک فیلتر: این‌ها دکمه «بازگرداندن» دارند که همه چیز را دقیقاً به حالت قبل برمی‌گرداند.",
-              "after": "چند مورد قابل برگشت نیستند و این را صریحاً می‌گویند: حذف یک اطلاعات در جریان پاکسازی، یا حذف یک مکان، چیزی را دور می‌ریزد که برای بازگرداندنش لازم است. این موارد در گزارش هستند و کنارشان دکمه بازگرداندن نیست."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "چطور چیزی را که میرا درباره پروفایلم تغییر داده لغو کنم؟"
           }
@@ -2498,8 +2457,8 @@
             "ask": "وقتی جست‌وجوی وب در گفتگو روشن است، سرور میرا چه چیزی را می‌تواند بخواند؟"
           },
           "the-change-log": {
-            "headline": "گزارش تغییرات هم اینجاست",
-            "body": "تغییرات پروفایلت روی همین صفحه است. هر تغییر در پروفایل شما به ترتیب و از جدید به قدیم، با دکمه بازگرداندن برای مواردی که قابل لغو هستند. اگر خوراک شما به جای عجیبی رفته، اینجا می‌فهمید کی اتفاق افتاده.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "چطور ببینم چه چیزی پروفایل مرا تغییر داده است؟"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "میرا هنوز چیزی درباره شما نمی‌داند",
     "learnAbout": "ببینید چه چیزهایی در پروفایلتان قرار می‌گیرد",
-    "backToInterests": "به فیدتان برگردید",
     "findingStories": "میرا برای این موضوع داستان پیدا می‌کند. اولین‌ها تا چند ثانیه دیگر اینجا ظاهر می‌شوند."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "واقعیت‌ها",
       "sources": "رسانه‌ها",
-      "viewAll": "دیدن همه {{count}}",
       "factsEmpty": "هنوز چیزی نیست. درباره زندگی‌تان به میرا بگویید تا اینجا نشان داده شود.",
-      "sourcesEmpty": "چیزی تنظیم نشده. میرا با همهٔ رسانه‌ها یکسان رفتار می‌کند.",
-      "adjusted_one": "{{count}} تنظیم‌شده",
-      "adjusted_other": "{{count}} تنظیم‌شده",
       "changes": "تغییرات پروفایل شما",
       "topicCount_one": "{{count}} موضوع",
       "topicCount_other": "{{count}} موضوع"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "خبرهایی که بر اساس واقعیت‌هایی که میرا درباره‌ی شما می‌داند برایتان انتخاب شده‌اند. هر کارت نشان می‌دهد کدام واقعیت آن را آورده و چرا اینجاست.",
-      "p2": "فید پیوسته همه‌ی داستان‌ها را در یک فهرست نشان می‌دهد. فید بخش‌بندی‌شده همان داستان‌ها را بر اساس واقعیت گروه‌بندی می‌کند. داستان‌ها آن‌هایی را نگه می‌دارد که دنبال می‌کنید."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "داستان‌هایی که انتخاب کرده‌اید دنبال کنید. هر کدام با پیشرفت خبر، مقاله‌های تازه جمع می‌کند و نشان می‌دهد از آخرین بار که نگاه کرده‌اید چه چیز تازه‌ای آمده است.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "خبرهای نمونه"
   },
   "feedAlgorithm": {
-    "screenTitle": "الگوریتم فید",
-    "intro": "انتخاب کنید خبرهای تازه چطور به فید شما بیایند. بعد از هر تغییر، فید شما از ابتدا دوباره شروع می‌شود.",
-    "autoTitle": "افزودن خبرهای تازه به محض رسیدن",
-    "autoHint": "روشن: خبرهای تازه زیر چیزی که می‌خوانید به فیدتان اضافه می‌شوند. خاموش: تا وقتی روی دکمه خبرهای تازه بزنید یا صفحه را تازه کنید، صبر می‌کنند."
+    "autoTitle": "افزودن خبرهای تازه به محض رسیدن"
   },
   "browser": {
     "close": "بستن",

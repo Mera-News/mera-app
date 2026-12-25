@@ -173,12 +173,6 @@
     "statsSyncAnalysing_other": "正在为你分析 {{formatted}} 篇文章，",
     "statsSyncFrom_one": "来自过去24小时内发布的 {{formatted}} 篇。",
     "statsSyncFrom_other": "来自过去24小时内发布的 {{formatted}} 篇。",
-    "view": {
-      "a11y": "视图：{{view}}。更改视图",
-      "continuous": "连续信息流",
-      "sectioned": "分段信息流",
-      "title": "视图"
-    },
     "statsZeroFetched": "梅拉还没能获取任何文章。它会继续尝试。如果这种情况持续发生，请联系支持团队。",
     "statsZeroAnalysedTail": "但梅拉暂时还无法为你分析任何文章。它会继续尝试。如果这种情况持续发生，请联系支持团队。",
     "statsZeroRelevantTail": "但暂时还没有相关内容。请检查你的资料，或联系支持团队。",
@@ -202,12 +196,10 @@
       "upgradeBodyIndividual_other": "专业版每天的阅读量是个人版的 {{count}} 倍。"
     },
     "show": {
-      "title": "显示",
       "all": "全部",
       "picks": "梅拉精选",
       "unread": "梅拉未阅读",
       "a11y": "正在显示{{show}}",
-      "sectionedNote": "可在连续信息流中使用",
       "announce_other": "正在显示{{show}}，共 {{formatted}} 篇文章",
       "emptyPicks": "梅拉还没有为你挑选任何内容。",
       "emptyUnread": "梅拉已阅读这里的所有内容。",
@@ -1083,16 +1075,9 @@
     "pageRemoved": "已从探索中移除{{name}}"
   },
   "forYou": {
-    "headlineSectionGlobal": "全球新闻",
-    "headlineSectionCountry": "{{country}}新闻",
-    "nextSection": "下一个：{{title}}",
-    "sectionPrefix": "关于：",
     "emptySection": {
-      "awaiting": "正在寻找相关新闻，下次刷新后会显示。",
-      "none": "暂时还没有与此足够贴近、可以显示的新闻。"
-    },
-    "sectionViewAll_one": "查看 {{count}} 条报道",
-    "sectionViewAll_other": "查看全部 {{count}} 条报道"
+      "awaiting": "正在寻找相关新闻，下次刷新后会显示。"
+    }
   },
   "feedStatus": {
     "idle": "已是最新",
@@ -1127,7 +1112,6 @@
     "untrackAction": "取消关注",
     "updatesBadge": "{{count}} 条更新",
     "endedLabel": "已结束",
-    "emptyCta": "前往信息流",
     "trackChatSeed": "我想关注这则报道。",
     "alreadyTrackingTitle": "你已在关注此报道",
     "alreadyTrackingBody": "你不能关注同一则报道两次。取消关注会删除为此报道保存的所有内容。",
@@ -1521,21 +1505,14 @@
     "pleaseWait": "请稍候"
   },
   "facts": {
-    "screenTitle": "事实",
-    "screenSubtitle": "档案用于记录影响你的事情。其他的，只需关注。点按一条事实，即可查看它的话题和报道。",
     "addFact": "添加事实",
     "page": {
       "edit": "编辑",
       "impactfulEmpty": "过去48小时内还没有与此事实相关的报道。",
-      "impactfulHint": "梅拉因此事实为你挑选的报道。",
       "menuA11y": "编辑或删除此事实",
       "new": "新",
       "nextInterest": "下一条事实",
-      "reach_one": "过去48小时内 {{count}} 条报道",
-      "reach_other": "过去48小时内 {{count}} 条报道",
-      "recentTab": "最近的文章",
       "removeChipA11y": "移除{{text}}",
-      "showLessHint": "梅拉会减少显示与这些相关的报道。移除一个即可恢复之前的显示。",
       "showLessOf": "减少显示",
       "showLessPlaceholder": "添加主题",
       "stillLooking": "梅拉正在寻找更多主题",
@@ -1548,8 +1525,6 @@
       "filterSuggested": "推荐",
       "filterDiscarded": "已排除",
       "filterA11y": "显示{{filter}}报道",
-      "allHint": "过去48小时内，此事实找到的全部报道。",
-      "discardedHint": "通过此事实找到，但未出现在你的信息流中：不相关、被你的筛选条件隐藏，或已阅读。",
       "discardedEmpty": "此事实暂时还没有被排除在你的信息流之外的内容。",
       "deleteTopicA11y": "删除{{topic}}",
       "deleteTopicTitle": "删除主题？",
@@ -1632,10 +1607,8 @@
     "appearanceLight": "浅色",
     "appearanceTitle": "外观",
     "blurHint": "在整个应用中柔化文章图片。",
-    "minimapHint": "信息流左侧的一排短线：白色代表你已看过的卡片，橙色代表新卡片。拖动即可快速跳转。",
     "minimapTitle": "信息流小地图",
     "openOn": "打开于",
-    "sectionFeed": "信息流",
     "meraButtonTitle": "梅拉按钮",
     "meraButtonHint": "选择悬浮梅拉按钮的颜色。在浅色和深色模式下，它都保持不变。"
   },
@@ -1821,7 +1794,7 @@
             "steps": {
               "0": "你和梅拉交谈，它会留意其中长期有效的信息。",
               "1": "您直言不讳：\"我搬到了里斯本。\"",
-              "2": "你可以在“为你”页面的个人资料中自行添加或删除。"
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1846,11 +1819,11 @@
           },
           "importance": {
             "headline": "某些事实比其他更重要",
-            "body": "在“为你”中打开个人资料，再打开你的事实，然后点按梅拉对你了解的任何内容，即可设置其信息流级别、改写或删除。调低比删除更温和，通常也是更好的第一步。",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "我如何改变我的其中一个事实有多重要？"
           },
           "your-profile": {
-            "body": "梅拉用来找出影响你的内容的所有东西，都放在这一处。点按每一项即可查看。",
+            "body": "Everything 梅拉 uses to find what affects you. Tap each one.",
             "headline": "你的资料",
             "reveal": {
               "facts": {
@@ -1866,7 +1839,7 @@
                 "text": "你在某个事实中拒绝的主题。梅拉会减少显示与之相关的报道。"
               },
               "sources": {
-                "label": "来源",
+                "label": "Publications",
                 "text": "你优先关注的媒体、你在信息流中隐藏的媒体，以及你付费订阅的媒体。"
               }
             }
@@ -1892,9 +1865,9 @@
         "subtitle": "当天的故事住在哪里，以及它们如何移动。",
         "slides": {
           "two-lists": {
-            "headline": "两种视图，一个信息流",
-            "body": "信息流显示梅拉为你挑选的报道。连续信息流是一个很长的列表，最相关的排在顶部。分段信息流按事实将相同的报道分组。滑动即可查看的报道页面，保存你正在关注、仍在发展的报道。",
-            "ask": "连续信息流和分段信息流有什么区别？"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories 梅拉 picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "永远不会移除任何东西",
@@ -1942,23 +1915,8 @@
           },
           "quiet-by-design": {
             "headline": "刻意保持安静的信息流",
-            "body": "梅拉在你阅读时不会对你进行计数。点按两者，看看每种视图如何保持安静。",
-            "ask": "信息流为什么不显示进来了多少条报道？",
-            "reveal": {
-              "feed": {
-                "label": "信息流",
-                "text": "梅拉按钮只在梅拉读取内容时移动，其余时间保持静止。这是唯一表明有内容正在加载的提示。"
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "连续信息流",
-                "text": "顶部的梅拉图标在梅拉阅读时会改变颜色，其余时间保持静止。这是唯一表明正在获取内容的标志。"
-              },
-              "sectioned": {
-                "label": "分段信息流",
-                "text": "相同的报道按事实分组，档案中的每条事实各占一个分区，未读的报道排在前面。"
-              }
-            }
+            "body": "While 梅拉 reads, the 梅拉 mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when 梅拉 is reading?"
           }
         }
       },
@@ -2142,8 +2100,8 @@
             "headline": "来源的住处",
             "body": "每个你选中的媒体都在同一个页面中。",
             "steps": {
-              "0": "在“为你”中点按个人资料，再点按媒体。",
-              "1": "文章 ••• 菜单中的“不想看”会立即生效，并可撤销，之后该媒体会显示在来源中。"
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "我在哪里管理我看到的来源？"
           },
@@ -2176,7 +2134,7 @@
             "steps": {
               "0": "星标：排在更靠前的位置。",
               "1": "不想看：从你的信息流中隐藏。",
-              "2": "你可以在来源中清除任一项。"
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2196,12 +2154,12 @@
         "subtitle": "\"不感兴趣\"实际上如何工作。",
         "slides": {
           "three-shelves": {
-            "headline": "一个屏幕上的三个货架",
-            "body": "“不感兴趣”页面会保存你要求梅拉暂时搁置的所有内容。",
+            "headline": "Three places to look",
+            "body": "What you asked 梅拉 to keep back is in three places.",
             "steps": {
-              "0": "您隐藏的单词和东西。",
-              "1": "您看到较少的话题。",
-              "2": "你标为不想看的来源。"
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "我在哪里可以看到我过滤掉的所有内容？"
           },
@@ -2214,7 +2172,7 @@
             "body": "您想停止听到一个特定的地方。什么实际上有效？",
             "choose": {
               "type-it": {
-                "label": "在过滤器屏幕上输入地点名称",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "这被存储为单词而不是地点。有用，但比您打算的更松散。"
               },
               "from-an-article": {
@@ -2225,14 +2183,14 @@
           },
           "typed-is-words-only": {
             "headline": "键入的过滤器仅是单词",
-            "body": "您可以手动添加一个，它非常有用：它在任何地方捕获短语。它根本不能是地点或来源，因为您输入的名称几乎永远不会与存储的名称完全一致。"
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "某些褪色，某些停留",
             "body": "这取决于您说它有多坚定，而不是它来自哪里。",
             "beforeAfter": {
               "before": "软过滤器\"这个有点少\"，在三十天后退一步。品味前进。",
-              "after": "一个坚定的那个（添加过滤器时的硬开关，或使来源沉默）根本没有到期日期，并保持直到您自己移除它。"
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "我过滤出的东西是否曾经回来？"
           }
@@ -2295,10 +2253,10 @@
           },
           "take-it-back": {
             "headline": "大部分都可以收回",
-            "body": "要查看记录，请打开设置，然后打开梅拉协议，再打开你的资料变更。",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "重量变化、添加的话题、您移除的过滤器：这些带有还原程序，将事物恢复到他们完全是的。",
-              "after": "少数人无法撤销并说所以：在清理过程中删除事实，或移除地点会扔掉恢复所需的内容。这些在日志中坐着，没有还原在他们旁边。"
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "我如何撤销梅拉对我的资料所做的事情？"
           }
@@ -2351,8 +2309,8 @@
             "ask": "聊天中的网络搜索开启时，梅拉的服务器能读取哪些内容？"
           },
           "the-change-log": {
-            "headline": "变更日志也住在这里",
-            "body": "你的资料变更，在同一屏幕。您档案中每个更改的顺序，最新的第一个，带有反向的可以撤销的。如果您的资讯已经漂流到某个奇怪的地方，这是您找到它什么时候发生的地方。",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "我如何看到什么一直在改变我的资料？"
           }
         }
@@ -2904,7 +2862,6 @@
   "interests": {
     "emptyTitle": "梅拉还不了解你",
     "learnAbout": "了解档案里该放什么",
-    "backToInterests": "返回信息流",
     "findingStories": "梅拉正在为这条事实寻找报道。第一批报道会在几秒钟内出现在这里。"
   },
   "world": {
@@ -3039,11 +2996,7 @@
     "profile": {
       "facts": "事实",
       "sources": "媒体",
-      "viewAll": "查看全部 {{count}} 项",
       "factsEmpty": "还没有内容。告诉梅拉你的生活，它就会显示在这里。",
-      "sourcesEmpty": "尚未调整。梅拉对每家媒体一视同仁。",
-      "adjusted_one": "已调整 {{count}} 项",
-      "adjusted_other": "已调整 {{count}} 项",
       "changes": "你的资料变更",
       "topicCount_one": "{{count}} 个主题",
       "topicCount_other": "{{count}} 个主题"
@@ -3213,7 +3166,7 @@
   "explainer": {
     "feed": {
       "p1": "根据梅拉了解你的事实为你挑选的新闻。每张卡片都会说明是哪个事实带来了它，以及它为什么会出现在这里。",
-      "p2": "连续信息流将所有报道放在一个列表中。分段信息流按事实将相同的报道分组。报道页面保存你关注的内容。"
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "你选择关注的报道。每条报道都会随着事态发展继续收集新文章，并显示自你上次查看以来的新内容。",
@@ -3291,10 +3244,7 @@
     "storiesLabel": "示例新闻"
   },
   "feedAlgorithm": {
-    "screenTitle": "信息流排序",
-    "intro": "选择新报道如何加入您的信息流。更改后，您的信息流会从顶部重新开始。",
-    "autoTitle": "有新报道时立即添加",
-    "autoHint": "开启：新报道会加入信息流，显示在您正在阅读的内容下方。关闭：新报道会等到您点按“新报道”按钮或刷新后再显示。"
+    "autoTitle": "有新报道时立即添加"
   },
   "browser": {
     "close": "关闭",

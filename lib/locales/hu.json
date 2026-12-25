@@ -217,12 +217,6 @@
     "statsZeroFetched": "Mera még egyetlen cikket sem tudott letölteni. Továbbra is próbálkozik. Ha ez tartósan így marad, keress minket az ügyfélszolgálaton.",
     "statsZeroAnalysedTail": "de Mera még egyet sem tudott elemezni neked. Továbbra is próbálkozik. Ha ez tartósan így marad, keress minket az ügyfélszolgálaton.",
     "statsZeroRelevantTail": "de még egy sem tűnik relevánsnak. Nézd át a profilodat, vagy keress minket az ügyfélszolgálaton.",
-    "view": {
-      "a11y": "Nézet: {{view}}. Nézet módosítása",
-      "continuous": "Folyamatos hírfolyam",
-      "sectioned": "Szakaszos hírfolyam",
-      "title": "Nézet"
-    },
     "syncFailed": {
       "start": "A hírfolyam frissítését nem sikerült elindítani. Húzd le a frissítéshez, és próbáld újra.",
       "fetch": "Nem sikerült új cikkeket keresni. Húzd le, és próbáld újra.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "A Professional naponta {{count}}-szor többet olvas."
     },
     "show": {
-      "title": "Megjelenítés",
       "all": "Összes",
       "picks": "Mera válogatása",
       "unread": "Mera még nem olvasta",
       "a11y": "Megjelenítve: {{show}}",
-      "sectionedNote": "A Folyamatos nézetben érhető el",
       "announce_one": "Megjelenítve: {{show}}, {{formatted}} cikk",
       "announce_other": "Megjelenítve: {{show}}, {{formatted}} cikk",
       "emptyPicks": "Mera még nem válogatott neked semmit.",
@@ -551,16 +543,9 @@
     "pageRemoved": "A {{name}} eltávolítva a Felfedezésből"
   },
   "forYou": {
-    "headlineSectionGlobal": "Hírek a világból",
-    "headlineSectionCountry": "Hírek innen: {{country}}",
-    "nextSection": "Következő: {{title}}",
-    "sectionPrefix": "Hírek erről:",
     "emptySection": {
-      "awaiting": "Ezekről keresünk híreket. A következő frissítés után jelennek meg.",
-      "none": "Még nincs olyan cikk, ami elég szorosan illene ide."
-    },
-    "sectionViewAll_one": "{{count}} hír megtekintése",
-    "sectionViewAll_other": "Mind a {{count}} hír megtekintése"
+      "awaiting": "Ezekről keresünk híreket. A következő frissítés után jelennek meg."
+    }
   },
   "feedStatus": {
     "idle": "Naprakész",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} új",
     "updatesBadge_other": "{{count}} új",
     "endedLabel": "Lezárult",
-    "emptyCta": "Ugrás a hírfolyamra",
     "trackChatSeed": "Szeretném követni ezt a történetet.",
     "alreadyTrackingTitle": "Ezt már követed",
     "alreadyTrackingBody": "Ugyanazt a történetet nem követheted kétszer. Ha abbahagyod a követését, minden hozzá mentett elem törlődik.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "Kérlek, várj"
   },
   "facts": {
-    "screenTitle": "Tények",
-    "screenSubtitle": "A profilod azt tartalmazza, ami érint téged. Minden mást csak kövess. Koppints egy tényre, hogy lásd a témáit és a cikkeit.",
     "addFact": "Tény hozzáadása",
     "page": {
       "edit": "Szerkesztés",
       "impactfulEmpty": "Az elmúlt 48 órában még nincs cikk ehhez a tényhez.",
-      "impactfulHint": "Azok a cikkek, amelyeket a Mera ennek a ténynek a miatt választott ki neked.",
       "menuA11y": "Tény szerkesztése vagy törlése",
       "new": "Új",
       "nextInterest": "Következő tény",
-      "reach_one": "{{count}} cikk az elmúlt 48 órában",
-      "reach_other": "{{count}} cikk az elmúlt 48 órában",
-      "recentTab": "Friss cikkek",
       "removeChipA11y": "{{text}} eltávolítása",
-      "showLessHint": "A Mera ezekből kevesebb cikket mutat. Távolíts el egyet, hogy újra úgy lásd, mint korábban.",
       "showLessOf": "Kevesebb ebből",
       "showLessPlaceholder": "Téma hozzáadása",
       "stillLooking": "A Mera további témákat keres",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "Javasolt",
       "filterDiscarded": "Elvetett",
       "filterA11y": "{{filter}} cikkek mutatása",
-      "allHint": "Minden cikk, amelyet ez a tény talált az elmúlt 48 órában.",
-      "discardedHint": "Ezzel a ténnyel találtuk, de kimaradt a hírfolyamodból: nem releváns, a szűrőid elrejtették, vagy már elolvastad.",
       "discardedEmpty": "Ehhez a ténnyel még nincs kihagyott cikk a hírfolyamodból.",
       "deleteTopicA11y": "{{topic}} törlése",
       "deleteTopicTitle": "Törlöd a témát?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "Világos",
     "appearanceTitle": "Megjelenés",
     "blurHint": "Az alkalmazásban lágyítja a cikkek képeit.",
-    "minimapHint": "Rövid vonalak sávja a Hírfolyam bal oldalán: fehér a látott kártyáknál, narancssárga az újaknál. Húzással is ugrálhatsz.",
     "minimapTitle": "Hírfolyam minitérképe",
     "openOn": "Megnyitás itt:",
-    "sectionFeed": "Hírfolyam",
     "meraButtonTitle": "Mera gomb",
     "meraButtonHint": "Válaszd ki a lebegő Mera gomb színét. Világos és sötét módban is ugyanaz marad."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "Beszélgetsz a Mera-val, és az figyeli a tartós részleteket.",
               "1": "Kimondod: \"Lisszabonba költöztem.\"",
-              "2": "A Neked fülön, a Profil oldalon adhatod hozzá vagy távolíthatod el őket."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "Egyes tények fontosabbak másoknál",
-            "body": "A Neked fülön nyisd meg a Profilt, majd a tényeidet, és koppints arra, amit a Mera tud rólad, hogy beállítsd a hírfolyamban való szintjét, átírd, vagy eltávolítsd. Lejjebb venni kíméletesebb, mint törölni, és általában ez a jobb első lépés.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Hogyan változtathatom meg, mennyire fontos az egyik tényem?"
           },
           "your-profile": {
-            "body": "Minden, amit a Mera felhasznál, hogy megtalálja, mi hat rád, egy helyen. Koppints mindegyikre.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "A profilod",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "A tényeken belül lehalkított témák. A Mera kevesebb történetet mutat róluk."
               },
               "sources": {
-                "label": "Források",
+                "label": "Publications",
                 "text": "A kedvelt kiadványaid, azok, amelyeket elrejtettél a hírfolyamodból, és azok, amelyekért fizetsz."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "Itt élnek a nap történetei, és így mozognak.",
         "slides": {
           "two-lists": {
-            "headline": "Két nézet, egy hírfolyam",
-            "body": "A hírfolyam azokat a történeteket mutatja, amiket a Mera neked választott. A folyamatos hírfolyam egy hosszú lista, a legrelevánsabb a tetején. A szekcionált hírfolyam ugyanazokat a történeteket tényenként csoportosítja. A Történetek, egy húzással elérhető, megtartja a követett, alakuló történeteket.",
-            "ask": "Mi a különbség a folyamatos és a szekcionált hírfolyam között?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Semmi sem tűnik el",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Szándékosan csendes hírfolyam",
-            "body": "A Mera olvasás közben nem számolgat neked. Koppints mindkettőre, és nézd meg, hogyan maradnak csendesek a nézetek.",
-            "ask": "Miért nem mutatja a hírfolyam, hány történet érkezett?",
-            "reveal": {
-              "feed": {
-                "label": "A hírfolyam",
-                "text": "A Mera gomb mozog, amíg a Mera olvas, a többi időben mozdulatlan. Ez az egyetlen jel, hogy valami letöltődik."
-              },
-              "continuous": {
-                "label": "Folyamatos hírfolyam",
-                "text": "A tetején lévő Mera ikon színt vált, amíg a Mera olvas, a többi időben mozdulatlan. Ez az egyetlen jel, hogy valami letöltődik."
-              },
-              "sectioned": {
-                "label": "Szekcionált hírfolyam",
-                "text": "Ugyanazok a történetek tényenként csoportosítva, minden tény a profilodból egy szekciót kap, az olvasatlan történetekkel elöl."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Az is rendben van, ha elfogy",
@@ -2289,8 +2248,8 @@
             "headline": "Hol vannak a források",
             "body": "Egy képernyő minden kiválasztott kiadónak.",
             "steps": {
-              "0": "A Neked fül, majd a Profil, majd a Kiadványok.",
-              "1": "A „Nem előnyben részesített” egy cikk ••• menüjében azonnal érvénybe lép, a Visszavonás gombbal, a kiadó pedig ezután a Forrásokban jelenik meg."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Hol kezelhetem, mely forrásokat látom?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "Csillag: feljebb jelenik meg.",
               "1": "Nem előnyben részesített: elrejtve a hírfolyamából.",
-              "2": "Bármelyiket törölheted a Forrásoknál."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "Hogyan működik valójában a „nem érdekel”.",
         "slides": {
           "three-shelves": {
-            "headline": "Három polc egy képernyőn",
-            "body": "A Nem érdekel képernyőn minden megtalálható, amit visszatartani kértél a Mera-tól.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Szavak és dolgok, amelyeket elrejtettél.",
-              "1": "Témák, amelyekből kevesebbet lát.",
-              "2": "Források, amelyeket Nem előnyben részesítettként jelöltél meg."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Hol láthatom az összes kiszűrt dolgot?"
           },
@@ -2361,7 +2320,7 @@
             "body": "Szeretnéd nem hallani egy bizonyos helyről. Mi működik valóban?",
             "choose": {
               "type-it": {
-                "label": "Írja be a helynevet a szűrő képernyőn",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Ez szavakként tárolódik, nem helyként. Hasznos, de lazább, mint szándékozta."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "A begépelt szűrők szavak",
-            "body": "Kézzel is hozzáadhatsz egyet, és valóban hasznos: egy kifejezést elkap bárhol, ahol felbukkan. Helyet vagy forrást nem lehet belőle csinálni, mert a te általad beírt név szinte soha nem egyezne pontosan a tárolttal."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Van, ami elhalványul, van, ami marad",
             "body": "Ez azon múlik, mennyire határozottan mondta, nem azon, honnan származik.",
             "beforeAfter": {
               "before": "A lágy szűrő, „kicsit kevesebb ebből”, harminc nap után háttérbe lép. Az ízlés változik.",
-              "after": "A kemény szűrő (a kemény kapcsoló, amikor kézzel adsz hozzá szűrőt, vagy egy forrást némítasz el) egyáltalán nem jár le, és addig marad, amíg te magad el nem távolítod."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Visszajönnek valaha azok, amiket kiszűrök?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "A legtöbb dolog pedig visszavonható",
-            "body": "A napló megtekintéséhez nyisd meg a Beállításokat, majd a Mera Protokollt, majd a Változások a profilodon pontot.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Egy súlymódosítás, egy hozzáadott téma vagy egy eltávolított szűrő: ezeknél van Visszavonás gomb, amely pontosan visszaállítja az eredeti állapotot.",
-              "after": "Néhány dolog nem vonható vissza, és ezt ki is mondja: egy tény törlése takarítás közben, vagy egy hely eltávolítása, mert ezzel elvész az, ami a visszaállításhoz kellene. Ezek a naplóban vannak, Visszavonás gomb nélkül."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Hogyan vonhatok vissza valamit, amit Mera megváltoztatott a profilomon?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "Mit olvashat el a Mera szervere, amikor a webes keresés a chatben be van kapcsolva?"
           },
           "the-change-log": {
-            "headline": "A változásnapló is itt van",
-            "body": "A Változások a profilodon ugyanazon a képernyőn található. Minden változás a profilodon sorrendben, a legújabb elöl, a visszavonható elemeknél Visszavonás gombbal. Ha a hírfolyamod valami furcsa irányba sodródott, itt derülhet ki, mikor történt.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Hogyan láthatom, mi változtatta a profilomat?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "A Mera még nem ismer téged",
     "learnAbout": "Tudd meg, mi kerül a profilodba",
-    "backToInterests": "Vissza a hírfolyamhoz",
     "findingStories": "A Mera történeteket keres ehhez a tényhez. Az első találatok néhány másodpercen belül megjelennek itt."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "Tények",
       "sources": "Kiadványok",
-      "viewAll": "Mind a {{count}} megtekintése",
       "factsEmpty": "Még nincs semmi. Mesélj Mera-nak az életedről, és itt fog megjelenni.",
-      "sourcesEmpty": "Nincs módosítva. A Mera minden kiadványt egyformán kezel.",
-      "adjusted_one": "{{count}} módosítva",
-      "adjusted_other": "{{count}} módosítva",
       "changes": "Profilod módosításai",
       "topicCount_one": "{{count}} téma",
       "topicCount_other": "{{count}} téma"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "A Mera a rólad szóló tények alapján válogatja neked a híreket. Minden kártya megmutatja, melyik tény hozta ide és miért.",
-      "p2": "A folyamatos hírfolyam egy listában mutatja az összes történetet. A szakaszos hírfolyam ugyanazokat a történeteket tényenként csoportosítja. A Történetek fül azokat tartalmazza, amelyeket követsz."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Olyan történetek, amelyeket követni választottál. Mindegyik új cikkeket gyűjt, ahogy fejlődik, és megmutatja, mi újság, mióta utoljára néztél rá.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "Példa cikkek"
   },
   "feedAlgorithm": {
-    "screenTitle": "Hírfolyam algoritmus",
-    "intro": "Válaszd ki, hogyan kerüljenek be az új cikkek a hírfolyamodba. Módosítás után a hírfolyam elölről indul.",
-    "autoTitle": "Új cikkek hozzáadása, amint érkeznek",
-    "autoHint": "Bekapcsolva: az új cikkek a jelenleg olvasottak alá kerülnek. Kikapcsolva: megvárják, amíg megérinted az új cikkek gombot vagy frissítesz."
+    "autoTitle": "Új cikkek hozzáadása, amint érkeznek"
   },
   "browser": {
     "close": "Bezárás",

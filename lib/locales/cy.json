@@ -241,12 +241,6 @@
     "statsZeroFetched": "Ni all Mera nôl unrhyw erthyglau eto. Bydd yn parhau i geisio. Os bydd hyn yn parhau, cysylltwch â'r tîm cymorth.",
     "statsZeroAnalysedTail": "ond ni all Mera ddadansoddi unrhyw rai i chi eto. Bydd yn parhau i geisio. Os bydd hyn yn parhau, cysylltwch â'r tîm cymorth.",
     "statsZeroRelevantTail": "ond does dim un yn edrych yn berthnasol eto. Adolygwch eich proffil neu cysylltwch â'r tîm cymorth.",
-    "view": {
-      "a11y": "Golwg: {{view}}. Newid y golwg",
-      "continuous": "Porthiant parhaus",
-      "sectioned": "Porthiant wedi'i rannu'n adrannau",
-      "title": "Golwg"
-    },
     "syncFailed": {
       "start": "Methu dechrau adnewyddu eich Porthiant. Tynnwch i lawr i geisio eto.",
       "fetch": "Methu chwilio am erthyglau newydd. Tynnwch i lawr i geisio eto.",
@@ -282,12 +276,10 @@
       "upgradeBodyIndividual_other": "Mae Professional yn darllen {{count}} gwaith yn fwy bob dydd."
     },
     "show": {
-      "title": "Dangos",
       "all": "Pob un",
       "picks": "Dewisiadau Mera",
       "unread": "Heb ei ddarllen gan Mera",
       "a11y": "Yn dangos {{show}}",
-      "sectionedNote": "Ar gael yn y golwg parhaus",
       "announce_zero": "Yn dangos {{show}}, {{formatted}} erthygl",
       "announce_one": "Yn dangos {{show}}, {{formatted}} erthygl",
       "announce_two": "Yn dangos {{show}}, {{formatted}} erthygl",
@@ -651,20 +643,9 @@
     "pageRemoved": "Tynnwyd {{name}} o Archwilio"
   },
   "forYou": {
-    "headlineSectionGlobal": "Penawdau o'r byd",
-    "headlineSectionCountry": "Penawdau o {{country}}",
-    "nextSection": "Nesaf: {{title}}",
-    "sectionPrefix": "Newyddion am:",
     "emptySection": {
-      "awaiting": "Yn chwilio am straeon am hyn. Byddant yn ymddangos ar ôl y diweddariad nesaf.",
-      "none": "Does dim stori yma eto sy'n ddigon agos i'w dangos."
-    },
-    "sectionViewAll_zero": "Gweld pob stori",
-    "sectionViewAll_one": "Gweld {{count}} stori",
-    "sectionViewAll_two": "Gweld {{count}} stori",
-    "sectionViewAll_few": "Gweld {{count}} stori",
-    "sectionViewAll_many": "Gweld {{count}} o straeon",
-    "sectionViewAll_other": "Gweld pob {{count}} stori"
+      "awaiting": "Yn chwilio am straeon am hyn. Byddant yn ymddangos ar ôl y diweddariad nesaf."
+    }
   },
   "feedStatus": {
     "idle": "Yn gyfredol",
@@ -702,7 +683,6 @@
     "updatesBadge_one": "{{count}} newydd",
     "updatesBadge_other": "{{count}} newydd",
     "endedLabel": "Wedi gorffen",
-    "emptyCta": "Ewch i'r Porthiant",
     "trackChatSeed": "Rydw i eisiau dilyn y stori hon.",
     "alreadyTrackingTitle": "Rydych eisoes yn dilyn hyn",
     "alreadyTrackingBody": "Allwch chi ddim dilyn y stori hon ddwywaith. Bydd stopio ei dilyn yn dileu popeth sydd wedi ei gadw ar ei chyfer.",
@@ -1968,25 +1948,14 @@
     "pleaseWait": "Arhoswch ychydig"
   },
   "facts": {
-    "screenTitle": "Ffeithiau",
-    "screenSubtitle": "Mae eich proffil ar gyfer beth sy'n effeithio arnoch chi. Dilyn popeth arall yn unig. Tapiwch ffaith i weld ei phynciau a'i straeon.",
     "addFact": "Ychwanegwch ffaith",
     "page": {
       "edit": "Golygu",
       "impactfulEmpty": "Dim straeon ar gyfer y ffaith hon yn y 48 awr diwethaf eto.",
-      "impactfulHint": "Straeon mae Mera wedi'u dewis i ti oherwydd y ffaith hon.",
       "menuA11y": "Golygu neu ddileu'r ffaith hon",
       "new": "Newydd",
       "nextInterest": "Ffaith nesaf",
-      "reach_zero": "{{count}} stori yn y 48 awr diwethaf",
-      "reach_one": "{{count}} stori yn y 48 awr diwethaf",
-      "reach_two": "{{count}} stori yn y 48 awr diwethaf",
-      "reach_few": "{{count}} stori yn y 48 awr diwethaf",
-      "reach_many": "{{count}} stori yn y 48 awr diwethaf",
-      "reach_other": "{{count}} stori yn y 48 awr diwethaf",
-      "recentTab": "Erthyglau diweddar",
       "removeChipA11y": "Tynnu {{text}}",
-      "showLessHint": "Mae Mera yn dangos llai o straeon am y rhain. Tynnwch un i'w weld fel o'r blaen.",
       "showLessOf": "Dangos llai o",
       "showLessPlaceholder": "Ychwanegwch bwnc",
       "stillLooking": "Mae Mera yn chwilio am fwy o bynciau",
@@ -2003,8 +1972,6 @@
       "filterSuggested": "Awgrymwyd",
       "filterDiscarded": "Wedi'u taflu",
       "filterA11y": "Dangos straeon {{filter}}",
-      "allHint": "Pob stori mae'r ffaith hon wedi'i chanfod yn y 48 awr diwethaf.",
-      "discardedHint": "Wedi'u canfod drwy'r ffaith hon ac wedi'u gadael allan o dy borthiant: nid yn berthnasol, wedi'u cuddio gan dy hidlwyr, neu eisoes wedi'u darllen.",
       "discardedEmpty": "Dim byd wedi'i adael allan o dy borthiant ar gyfer y ffaith hon eto.",
       "deleteTopicA11y": "Dileu {{topic}}",
       "deleteTopicTitle": "Dileu'r pwnc?",
@@ -2087,10 +2054,8 @@
     "appearanceLight": "Golau",
     "appearanceTitle": "Ymddangosiad",
     "blurHint": "Yn meddalu delweddau erthyglau ar draws yr ap.",
-    "minimapHint": "Stribed o linellau byr ar hyd chwith y Porthiant: gwyn ar gyfer cardiau rydych wedi'u gweld, oren ar gyfer rhai newydd. Llusgwch i neidio.",
     "minimapTitle": "Map bach y Porthiant",
     "openOn": "Agor ar",
-    "sectionFeed": "Porthiant",
     "meraButtonTitle": "Botwm Mera",
     "meraButtonHint": "Dewiswch liw'r botwm Mera arnofiol. Mae'n aros yr un fath mewn modd golau a thywyll."
   },
@@ -2169,7 +2134,7 @@
             "steps": {
               "0": "Rydych yn siarad â Mera ac mae'n gwrando am y pethau parhaol.",
               "1": "Rydych yn dweud wrtho'n blwmp ac yn blaen: \"Symudais i Lisbon.\"",
-              "2": "Rydych chi'n eu hychwanegu neu'n eu tynnu eich hun yn Ar eich cyfer, ar dudalen Proffil."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -2194,11 +2159,11 @@
           },
           "importance": {
             "headline": "Mae rhai ffeithiau yn bwysicach nag eraill",
-            "body": "Yn Ar eich cyfer, agorwch Proffil, yna eich ffeithiau, a thapiwch unrhyw beth mae Mera yn ei wybod amdanoch i osod ei lefel porthiant, ei ailysgrifennu, neu ei dynnu. Mae troi rhywbeth i lawr yn fwy tyner na'i ddileu, ac fel arfer dyna'r cam cyntaf gorau.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Sut ydw i'n newid pa mor bwysig yw un o fy ffeithiau?"
           },
           "your-profile": {
-            "body": "Popeth mae Mera yn ei ddefnyddio i ddod o hyd i'r hyn sy'n effeithio arnoch, mewn un lle. Tapiwch bob un.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Eich proffil",
             "reveal": {
               "facts": {
@@ -2214,7 +2179,7 @@
                 "text": "Pynciau rydych wedi'u diffodd o fewn ffaith. Mae Mera yn dangos llai o straeon amdanynt."
               },
               "sources": {
-                "label": "Ffynonellau",
+                "label": "Publications",
                 "text": "Cyhoeddiadau rydych yn eu ffafrio, y rhai rydych wedi'u cuddio o'ch porthiant, a'r rhai rydych yn talu amdanynt."
               }
             }
@@ -2240,9 +2205,9 @@
         "subtitle": "Lle mae straeon y dydd yn byw, a sut maen nhw'n symud.",
         "slides": {
           "two-lists": {
-            "headline": "Dau olwg, un Porthiant",
-            "body": "Mae'r Porthiant yn dangos y straeon mae Mera wedi'u dewis i chi. Mae porthiant parhaus yn un rhestr hir, a'r mwyaf perthnasol yn agos at y brig. Mae porthiant adrannol yn grwpio'r un straeon yn ôl ffaith. Mae Straeon, un swipe i ffwrdd, yn cadw'r straeon sy'n datblygu rydych chi'n eu dilyn.",
-            "ask": "Beth yw'r gwahaniaeth rhwng porthiant Parhaus a Phorthiant adrannol?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Ni chaiff dim ei ddileu byth",
@@ -2286,22 +2251,8 @@
           },
           "quiet-by-design": {
             "headline": "Porthiant tawel yn fwriadol",
-            "body": "Nid yw Mera yn cyfrif arnoch wrth i chi ddarllen. Tapiwch y ddau i weld sut mae pob golwg yn aros yn dawel.",
-            "ask": "Pam nad yw'r Porthiant yn dangos faint o straeon a ddaeth i mewn?",
-            "reveal": {
-              "feed": {
-                "label": "Y Porthiant",
-                "text": "Mae botwm Mera yn symud tra bod Mera yn darllen ac yn aros yn llonydd weddill yr amser. Dyma'r unig arwydd bod unrhyw beth yn cael ei nôl."
-              },
-              "continuous": {
-                "label": "Porthiant parhaus",
-                "text": "Mae eicon Mera ar y brig yn newid lliw tra bod Mera yn darllen ac yn aros yn llonydd weddill yr amser. Dyma'r unig arwydd bod unrhyw beth yn cael ei nôl."
-              },
-              "sectioned": {
-                "label": "Porthiant adrannol",
-                "text": "Yr un straeon wedi'u grwpio yn ôl ffaith, un adran ar gyfer pob ffaith yn eich proffil, gyda straeon heb eu darllen yn gyntaf."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Mae rhedeg allan yn iawn",
@@ -2489,8 +2440,8 @@
             "headline": "Ble mae ffynonellau",
             "body": "Un sgrin ar gyfer pob cyhoeddiad a ddewisoch.",
             "steps": {
-              "0": "Ar eich cyfer, yna Proffil, yna Cyhoeddiadau.",
-              "1": "Mae \"Heb ei ffafrio\" yn newislen ••• erthygl yn cael effaith ar unwaith, gyda Dadwneud, ac yna mae'r cyhoeddiad yn ymddangos yn Ffynonellau."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Ble ydw i'n rheoli pa ffynonellau rydw i'n eu gweld?"
           },
@@ -2523,7 +2474,7 @@
             "steps": {
               "0": "Seren: yn cael ei dangos yn uwch i fyny.",
               "1": "Heb ei ffafrio: wedi'i guddio o'ch porthiant.",
-              "2": "Gallwch glirio'r naill na'r llall yn Ffynonellau."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2543,12 +2494,12 @@
         "subtitle": "Sut mae \"Ddim â diddordeb\" yn gweithio mewn gwirionedd.",
         "slides": {
           "three-shelves": {
-            "headline": "Tair silff ar un sgrin",
-            "body": "Mae'r sgrin Ddim â diddordeb yn dal popeth rydych wedi gofyn i Mera ei gadw draw.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Geiriau a phethau rydych wedi'u cuddio.",
-              "1": "Pynciau rydych yn eu gweld yn llai.",
-              "2": "Ffynonellau rydych wedi'u marcio yn Heb ei ffafrio."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Ble gallaf weld popeth rydw i wedi'i hidlo allan?"
           },
@@ -2561,7 +2512,7 @@
             "body": "Rydych eisiau peidio â chlywed am le penodol. Beth sydd wir yn gweithio?",
             "choose": {
               "type-it": {
-                "label": "Teipiwch enw'r lle yn sgrin yr hidlydd",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Mae hynny'n cael ei storio fel geiriau yn hytrach na lle. Defnyddiol, ond yn llacach nag y bwriadoch."
               },
               "from-an-article": {
@@ -2572,14 +2523,14 @@
           },
           "typed-is-words-only": {
             "headline": "Geiriau yw hidlwyr a deipiwyd",
-            "body": "Gallwch ychwanegu un â llaw ac mae'n ddefnyddiol go iawn: mae'n dal ymadrodd lle bynnag y mae'n ymddangos. Ni all fod yn lle nac yn ffynhonnell, oherwydd prin y byddai enw a deipiwyd yn cyd-fynd yn union â'r un sydd wedi'i storio."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Mae rhai yn pylu, mae rhai yn aros",
             "body": "Mae'n dibynnu ar ba mor gadarn y dywedoch hynny, nid ar ble y daeth.",
             "beforeAfter": {
               "before": "Mae hidlydd meddal, \"ychydig yn llai o hyn\", yn camu o'r neilltu ar ôl deng niwrnod ar hugain. Mae chwaeth yn symud ymlaen.",
-              "after": "Mae un cadarn (y switsh caled pan fyddwch yn ychwanegu hidlydd â llaw, neu dawelu ffynhonnell) heb unrhyw ddyddiad dod i ben o gwbl, ac mae'n aros nes i chi ei dynnu eich hun."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "A yw'r pethau rydw i'n eu hidlo allan byth yn dod yn ôl?"
           }
@@ -2642,10 +2593,10 @@
           },
           "take-it-back": {
             "headline": "Ac mae'r rhan fwyaf ohono'n bosibl i'w ddadwneud",
-            "body": "I weld y cofnod, agor Gosodiadau, yna Mera Protocol, yna Newidiadau i'ch proffil.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Mae newid pwysau, pwnc ychwanegol, neu hidlydd a dynnoch chi i gyd yn cynnwys Dadwneud sy'n rhoi pethau yn ôl yn union fel roedden nhw.",
-              "after": "Ni ellir dadwneud ychydig ohonynt ac mae'r app yn dweud hynny: mae dileu ffaith yn ystod glanhau, neu dynnu lle, yn taflu'r hyn fyddai ei angen i'w hadfer. Mae'r rhain yn aros yn y log heb Ddadwneud wrth eu hymyl."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Sut mae dadwneud rhywbeth mae Mera wedi'i newid am fy mhroffil?"
           }
@@ -2698,8 +2649,8 @@
             "ask": "Beth all gweinydd Mera ei ddarllen pan fydd chwilio'r we mewn sgwrs ymlaen?"
           },
           "the-change-log": {
-            "headline": "Mae'r log newidiadau yma hefyd",
-            "body": "Newidiadau i'ch proffil, ar yr un sgrin. Pob newid i'ch proffil mewn trefn, y newydd yn gyntaf, gyda Dadwneud ar y rhai y gellir eu dadwneud. Os yw eich porthiant wedi crwydro i rywle rhyfedd, dyma lle cewch wybod pryd y digwyddodd.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Sut mae gweld beth sydd wedi bod yn newid fy mhroffil?"
           }
         }
@@ -3146,7 +3097,6 @@
   "interests": {
     "emptyTitle": "Nid yw Mera yn eich adnabod eto",
     "learnAbout": "Dysgu beth sy'n mynd i'ch proffil",
-    "backToInterests": "Yn ôl i'ch Ffrwd",
     "findingStories": "Mae Mera yn chwilio am straeon ar gyfer y ffaith hon. Bydd y cyntaf yn ymddangos yma mewn ychydig eiliadau."
   },
   "world": {
@@ -3346,15 +3296,7 @@
     "profile": {
       "facts": "Ffeithiau",
       "sources": "Cyhoeddiadau",
-      "viewAll": "Gweld pob {{count}}",
       "factsEmpty": "Dim eto. Dywedwch wrth Mera am eich bywyd a bydd yn ymddangos yma.",
-      "sourcesEmpty": "Dim wedi'i addasu. Mae Mera yn trin pob cyhoeddiad yn gyfartal.",
-      "adjusted_zero": "{{count}} wedi'u haddasu",
-      "adjusted_one": "{{count}} wedi'i addasu",
-      "adjusted_two": "{{count}} wedi'i addasu",
-      "adjusted_few": "{{count}} wedi'i addasu",
-      "adjusted_many": "{{count}} wedi'i addasu",
-      "adjusted_other": "{{count}} wedi'u haddasu",
       "changes": "Newidiadau i'ch proffil",
       "topicCount_zero": "{{count}} o bynciau",
       "topicCount_one": "{{count}} pwnc",
@@ -3528,7 +3470,7 @@
   "explainer": {
     "feed": {
       "p1": "Newyddion wedi'u dewis i chi o'r ffeithiau y mae Mera yn eu gwybod amdanoch. Mae pob cerdyn yn dweud pa ffaith ddaeth ag ef yma a pham.",
-      "p2": "Mae'r porthiant parhaus yn dangos pob stori mewn un rhestr. Mae'r porthiant wedi'i rannu yn grwpio'r un straeon fesul ffaith. Mae Straeon yn dal y rhai rydych yn eu dilyn."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Straeon rydych wedi dewis eu dilyn. Mae pob un yn parhau i gasglu erthyglau newydd wrth iddi ddatblygu, ac yn dangos beth sy'n newydd ers i chi edrych ddiwethaf.",
@@ -3606,10 +3548,7 @@
     "storiesLabel": "Straeon enghreifftiol"
   },
   "feedAlgorithm": {
-    "screenTitle": "Algorithm y porthiant",
-    "intro": "Dewiswch sut mae straeon newydd yn ymuno â'ch Porthiant. Ar ôl newid, bydd eich Porthiant yn dechrau eto o'r brig.",
-    "autoTitle": "Ychwanegu straeon newydd wrth iddyn nhw gyrraedd",
-    "autoHint": "Ymlaen: mae straeon newydd yn ymuno â'ch Porthiant o dan yr hyn rydych chi'n ei ddarllen. I ffwrdd: maen nhw'n aros nes i chi dapio'r botwm straeon newydd neu adnewyddu."
+    "autoTitle": "Ychwanegu straeon newydd wrth iddyn nhw gyrraedd"
   },
   "browser": {
     "close": "Cau",

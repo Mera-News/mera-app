@@ -185,12 +185,6 @@
     "statsSyncFrom_few": "из {{formatted}}, опубликованных за последние 24 часа.",
     "statsSyncFrom_many": "из {{formatted}}, опубликованных за последние 24 часа.",
     "statsSyncFrom_other": "из {{formatted}}, опубликованных за последние 24 часа.",
-    "view": {
-      "a11y": "Вид: {{view}}. Изменить вид",
-      "continuous": "Непрерывная лента",
-      "sectioned": "Лента по разделам",
-      "title": "Вид"
-    },
     "statsZeroFetched": "Мера пока не смогла загрузить ни одной статьи. Она будет продолжать попытки. Если это повторяется, обратитесь в поддержку.",
     "statsZeroAnalysedTail": "но Мера пока не смогла проанализировать для вас ни одной. Она будет продолжать попытки. Если это повторяется, обратитесь в поддержку.",
     "statsZeroRelevantTail": "но пока ни одна не кажется подходящей. Проверьте свой профиль или обратитесь в поддержку.",
@@ -223,12 +217,10 @@
       "upgradeBodyIndividual_other": "Профессиональный читает в {{count}} раза больше каждый день."
     },
     "show": {
-      "title": "Показ",
       "all": "Все",
       "picks": "Выбор Меры",
       "unread": "Не прочитано Мерой",
       "a11y": "Показано: {{show}}",
-      "sectionedNote": "Доступно в режиме «Непрерывная лента»",
       "announce_one": "Показано: {{show}}, {{formatted}} статья",
       "announce_few": "Показано: {{show}}, {{formatted}} статьи",
       "announce_many": "Показано: {{show}}, {{formatted}} статей",
@@ -1164,18 +1156,9 @@
     "pageRemoved": "{{name}} удалено из Обзора"
   },
   "forYou": {
-    "headlineSectionGlobal": "Новости со всего мира",
-    "headlineSectionCountry": "Новости из {{country}}",
-    "nextSection": "Далее: {{title}}",
-    "sectionPrefix": "Новости о:",
     "emptySection": {
-      "awaiting": "Ищем материалы на эту тему. Они появятся после следующего обновления.",
-      "none": "Пока ни один материал не подходит к этой теме достаточно близко."
-    },
-    "sectionViewAll_one": "Показать {{count}} историю",
-    "sectionViewAll_few": "Показать {{count}} истории",
-    "sectionViewAll_many": "Показать все {{count}} историй",
-    "sectionViewAll_other": "Показать все {{count}} историй"
+      "awaiting": "Ищем материалы на эту тему. Они появятся после следующего обновления."
+    }
   },
   "feedStatus": {
     "idle": "Обновлено",
@@ -1210,7 +1193,6 @@
     "untrackAction": "Перестать отслеживать",
     "updatesBadge": "{{count}} новых",
     "endedLabel": "Завершено",
-    "emptyCta": "Перейти в ленту",
     "trackChatSeed": "Я хочу отслеживать эту историю.",
     "alreadyTrackingTitle": "Вы уже отслеживаете это",
     "alreadyTrackingBody": "Вы не можете отслеживать одну и ту же историю дважды. Если перестать отслеживать, всё сохранённое для неё будет удалено.",
@@ -1633,23 +1615,14 @@
     "pleaseWait": "Подождите"
   },
   "facts": {
-    "screenTitle": "Факты",
-    "screenSubtitle": "Профиль нужен для того, что на вас влияет. Всё остальное просто отслеживайте. Нажмите на факт, чтобы увидеть его темы и истории.",
     "addFact": "Добавить факт",
     "page": {
       "edit": "Изменить",
       "impactfulEmpty": "За последние 48 часов по этому факту пока нет историй.",
-      "impactfulHint": "Истории, которые Мера подобрала для вас из-за этого факта.",
       "menuA11y": "Изменить или удалить этот факт",
       "new": "Новое",
       "nextInterest": "Следующий факт",
-      "reach_one": "{{count}} история за последние 48 часов",
-      "reach_few": "{{count}} истории за последние 48 часов",
-      "reach_many": "{{count}} историй за последние 48 часов",
-      "reach_other": "{{count}} историй за последние 48 часов",
-      "recentTab": "Недавние статьи",
       "removeChipA11y": "Удалить {{text}}",
-      "showLessHint": "Мера будет показывать меньше историй на эти темы. Удалите одну, чтобы снова видеть как прежде.",
       "showLessOf": "Показывать меньше",
       "showLessPlaceholder": "Добавить тему",
       "stillLooking": "Мера ищет ещё темы",
@@ -1664,8 +1637,6 @@
       "filterSuggested": "Подобранные",
       "filterDiscarded": "Отброшенные",
       "filterA11y": "Показать истории: {{filter}}",
-      "allHint": "Все истории, которые нашёл этот факт за последние 48 часов.",
-      "discardedHint": "Найдены через этот факт и не попали в вашу ленту: не релевантны, скрыты вашими фильтрами или уже прочитаны.",
       "discardedEmpty": "По этому факту пока ничего не пропущено в вашей ленте.",
       "deleteTopicA11y": "Удалить {{topic}}",
       "deleteTopicTitle": "Удалить тему?",
@@ -1748,10 +1719,8 @@
     "appearanceLight": "Светлая",
     "appearanceTitle": "Оформление",
     "blurHint": "Смягчает изображения статей во всём приложении.",
-    "minimapHint": "Полоска коротких линий слева от Ленты: белые для карточек, которые вы видели, оранжевые для новых. Перетащите её, чтобы перейти.",
     "minimapTitle": "Мини-карта ленты",
     "openOn": "Открывать на",
-    "sectionFeed": "Лента",
     "meraButtonTitle": "Кнопка Мера",
     "meraButtonHint": "Выберите цвет плавающей кнопки Мера. В светлой и тёмной теме она остаётся одинаковой."
   },
@@ -1940,7 +1909,7 @@
             "steps": {
               "0": "Вы говорите с Мерой, и она выделяет устойчивые детали.",
               "1": "Вы говорите прямо: 'Я переехал в Лиссабон.'",
-              "2": "Вы сами добавляете их или удаляете в разделе «Для вас» на странице профиля."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1965,11 +1934,11 @@
           },
           "importance": {
             "headline": "Некоторые факты важнее других",
-            "body": "В разделе «Для вас» откройте профиль, затем свои факты, и нажмите на любой, который Мера о вас знает, чтобы задать уровень в ленте, переформулировать его или удалить. Снизить приоритет мягче, чем удалить, и обычно это лучший первый шаг.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Как мне изменить, как важен один из моих фактов?"
           },
           "your-profile": {
-            "body": "Всё, что Мера использует, чтобы находить то, что на вас влияет, в одном месте. Нажмите на каждый пункт.",
+            "body": "Everything Мера uses to find what affects you. Tap each one.",
             "headline": "Ваш профиль",
             "reveal": {
               "facts": {
@@ -1985,7 +1954,7 @@
                 "text": "Темы, которые вы отклонили внутри факта. Мера будет показывать меньше историй о них."
               },
               "sources": {
-                "label": "Источники",
+                "label": "Publications",
                 "text": "Издания в приоритете, те, что вы скрыли из вашей ленты, и те, за которые вы платите."
               }
             }
@@ -2011,9 +1980,9 @@
         "subtitle": "Где живут дневные истории и как они движутся.",
         "slides": {
           "two-lists": {
-            "headline": "Два вида, одна Лента",
-            "body": "В Ленте показаны истории, которые Мера подобрала для вас. Непрерывная лента: один длинный список, самые важные наверху. Лента по разделам группирует те же истории по фактам. «Истории» открываются свайпом и хранят развивающиеся истории, за которыми вы следите.",
-            "ask": "В чём разница между непрерывной лентой и лентой по разделам?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Мера picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Ничто никогда не удаляется",
@@ -2061,23 +2030,8 @@
           },
           "quiet-by-design": {
             "headline": "Намеренно тихая лента",
-            "body": "Мера не отвлекает вас во время чтения. Нажмите на оба варианта, чтобы увидеть, как каждый остаётся тихим.",
-            "ask": "Почему Лента не показывает, сколько историй поступило?",
-            "reveal": {
-              "feed": {
-                "label": "Лента",
-                "text": "Кнопка Мера двигается, пока Мера читает, и стоит на месте всё остальное время. Это единственный признак того, что что-то загружается."
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "Непрерывная лента",
-                "text": "Значок Мера вверху меняет цвет, пока Мера читает, и остаётся неподвижным в остальное время. Это единственный признак того, что что-то загружается."
-              },
-              "sectioned": {
-                "label": "Лента по разделам",
-                "text": "Те же истории, сгруппированные по фактам: отдельный раздел для каждого факта в вашем профиле, сначала непрочитанные."
-              }
-            }
+            "body": "While Мера reads, the Мера mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Мера is reading?"
           }
         }
       },
@@ -2261,8 +2215,8 @@
             "headline": "Где живут источники",
             "body": "Один экран для всех изданий, которые вы выбрали.",
             "steps": {
-              "0": "Для вас, затем Профиль, затем Издания.",
-              "1": "«Не показывать» в меню ••• статьи срабатывает сразу, с кнопкой «Отменить», а издание затем появляется в разделе «Источники»."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Где я управляю, какие источники я вижу?"
           },
@@ -2295,7 +2249,7 @@
             "steps": {
               "0": "Звезда: показывается выше.",
               "1": "«Не показывать»: скрыто из вашей ленты.",
-              "2": "Любой из этих пунктов можно сбросить в разделе «Источники»."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2315,12 +2269,12 @@
         "subtitle": "Как 'не интересует' на самом деле работает.",
         "slides": {
           "three-shelves": {
-            "headline": "Три полки на одном экране",
-            "body": "Экран «Не интересует» хранит всё, что вы попросили Меру скрывать.",
+            "headline": "Three places to look",
+            "body": "What you asked Мера to keep back is in three places.",
             "steps": {
-              "0": "Слова и вещи вы скрыли.",
-              "1": "Темы вы видите реже.",
-              "2": "Источники, которые вы отметили как «Не показывать»."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Где я могу увидеть всё, что я отфильтровал?"
           },
@@ -2333,7 +2287,7 @@
             "body": "Вы хотите остановить слышание об одном конкретном месте. Что на самом деле работает?",
             "choose": {
               "type-it": {
-                "label": "Введите название места на экран фильтра",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Это сохраняется как слова вместо как место. Полезно, но слабее чем вы означали."
               },
               "from-an-article": {
@@ -2344,14 +2298,14 @@
           },
           "typed-is-words-only": {
             "headline": "Введённые фильтры это только слова",
-            "body": "Вы можете добавить одно вручную и это генуинно полезно: это ловит фразу везде, где она появляется. Это просто не может быть место или источник, потому что имя вы введёте почти никогда не выравнится точно с сохранённым."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Некоторые исчезают, некоторые остаются",
             "body": "Это зависит от того, как твёрдо вы это сказали, не откуда это пришло.",
             "beforeAfter": {
               "before": "Мягкий фильтр, 'немного меньше этого', отходит в сторону после тридцати дней. Вкусы движутся дальше.",
-              "after": "Твёрдый (жёсткий переключатель, когда вы добавляете фильтр вручную, или приглушение источника) не имеет выхода вообще и остаётся пока вы не удалите его."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Вещи, которые я отфильтрую, когда-нибудь возвращаются?"
           }
@@ -2414,10 +2368,10 @@
           },
           "take-it-back": {
             "headline": "И большинство его можно взять назад",
-            "body": "Откройте Настройки, затем Протокол Мера, затем Изменения в вашем профиле.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Изменение веса, добавленная тема, фильтр вы удалили: эти несут отмену, которая помещает вещи назад точно, как они были.",
-              "after": "Некоторые действия отменить нельзя, и об этом сказано прямо: удаление факта при очистке или удаление места стирает то, что нужно для восстановления. В журнале рядом с ними нет кнопки отмены."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Как отменить то, что Мера изменила в моём профиле?"
           }
@@ -2470,8 +2424,8 @@
             "ask": "Что сервер Мера может прочитать, когда включён веб-поиск в чате?"
           },
           "the-change-log": {
-            "headline": "Журнал изменения живёт здесь тоже",
-            "body": "Изменения в вашем профиле, на том же экране. Каждое изменение вашего профиля в порядке, новейший первый, с отменой на тех, что могут быть отменены. Если ваша лента дрейфовала куда-то странное, это где вы видите, когда это произошло.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Как я вижу, что изменяло мой профиль?"
           }
         }
@@ -3043,7 +2997,6 @@
   "interests": {
     "emptyTitle": "Мера пока ничего о вас не знает",
     "learnAbout": "Узнайте, что входит в ваш профиль",
-    "backToInterests": "Назад в Ленту",
     "findingStories": "Мера подбирает истории для этого факта. Первые появятся здесь через несколько секунд."
   },
   "world": {
@@ -3211,13 +3164,7 @@
     "profile": {
       "facts": "Факты",
       "sources": "Издания",
-      "viewAll": "Показать все ({{count}})",
       "factsEmpty": "Пока пусто. Расскажите Мере о своей жизни, и это появится здесь.",
-      "sourcesEmpty": "Ничего не настроено. Мера относится ко всем изданиям одинаково.",
-      "adjusted_one": "{{count}} изменение",
-      "adjusted_few": "{{count}} изменения",
-      "adjusted_many": "{{count}} изменений",
-      "adjusted_other": "{{count}} изменений",
       "changes": "Изменения в вашем профиле",
       "topicCount_one": "{{count}} тема",
       "topicCount_few": "{{count}} темы",
@@ -3389,7 +3336,7 @@
   "explainer": {
     "feed": {
       "p1": "Новости, подобранные для вас по фактам, которые Мера знает о вас. В каждой карточке написано, какой факт её привёл и почему она здесь.",
-      "p2": "Непрерывная лента показывает все истории одним списком. Лента по разделам группирует одинаковые истории по фактам. В разделе «Истории» собраны те, за которыми вы следите."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Истории, за которыми вы решили следить. Каждая продолжает собирать новые статьи по мере развития и показывает, что появилось с вашего последнего просмотра.",
@@ -3467,10 +3414,7 @@
     "storiesLabel": "Примеры сюжетов"
   },
   "feedAlgorithm": {
-    "screenTitle": "Алгоритм ленты",
-    "intro": "Выберите, как новые истории попадают в ленту. После изменения лента начинается сначала, с самого верха.",
-    "autoTitle": "Добавлять новые истории по мере появления",
-    "autoHint": "Вкл.: новые истории появляются в ленте ниже того, что вы читаете. Выкл.: они ждут, пока вы не нажмёте кнопку с новыми историями или не обновите ленту."
+    "autoTitle": "Добавлять новые истории по мере появления"
   },
   "browser": {
     "close": "Закрыть",

@@ -173,12 +173,6 @@
     "statsSyncAnalysing_other": "{{formatted}} लेख आपके लिए विश्लेषित किए जा रहे हैं,",
     "statsSyncFrom_one": "पिछले 24 घंटों में प्रकाशित {{formatted}} में से।",
     "statsSyncFrom_other": "पिछले 24 घंटों में प्रकाशित {{formatted}} में से।",
-    "view": {
-      "a11y": "दृश्य: {{view}}। दृश्य बदलें",
-      "continuous": "कंटिन्यूअस फ़ीड",
-      "sectioned": "सेक्शन वाली फ़ीड",
-      "title": "दृश्य"
-    },
     "statsZeroFetched": "मेरा ऐप अभी तक कोई लेख नहीं ला सका। वह कोशिश करता रहेगा। अगर ऐसा बार-बार हो, तो सहायता टीम से संपर्क करें।",
     "statsZeroAnalysedTail": "लेकिन मेरा ऐप अभी आपके लिए कोई लेख विश्लेषित नहीं कर सका। वह कोशिश करता रहेगा। अगर ऐसा बार-बार हो, तो सहायता टीम से संपर्क करें।",
     "statsZeroRelevantTail": "लेकिन अभी कोई भी खबर आपके लिए प्रासंगिक नहीं लग रही। अपनी प्रोफ़ाइल की समीक्षा करें या सहायता टीम से संपर्क करें।",
@@ -205,12 +199,10 @@
       "upgradeBodyIndividual_other": "प्रोफेशनल हर दिन {{count}} गुना ज़्यादा पढ़ता है।"
     },
     "show": {
-      "title": "दिखाएँ",
       "all": "सभी",
       "picks": "मेरा ऐप की पसंद",
       "unread": "मेरा ऐप ने नहीं पढ़ा",
       "a11y": "{{show}} दिखाए जा रहे हैं",
-      "sectionedNote": "कंटिन्यूअस फ़ीड में उपलब्ध",
       "announce_one": "{{show}} दिखाया जा रहा है, {{formatted}} लेख",
       "announce_other": "{{show}} दिखाए जा रहे हैं, {{formatted}} लेख",
       "emptyPicks": "मेरा ऐप ने अभी आपके लिए कुछ नहीं चुना है।",
@@ -1102,16 +1094,9 @@
     "pageRemoved": "{{name}} को एक्सप्लोर से हटा दिया गया"
   },
   "forYou": {
-    "headlineSectionGlobal": "विश्व की सुर्खियाँ",
-    "headlineSectionCountry": "{{country}} की सुर्खियाँ",
-    "nextSection": "अगला: {{title}}",
-    "sectionPrefix": "इस बारे में समाचार:",
     "emptySection": {
-      "awaiting": "इस बारे में ख़बरें खोजी जा रही हैं। वे अगले रीफ़्रेश के बाद दिखेंगी।",
-      "none": "अभी तक कोई ख़बर इससे इतनी मेल नहीं खाती कि यहाँ दिखे।"
-    },
-    "sectionViewAll_one": "{{count}} स्टोरी देखें",
-    "sectionViewAll_other": "सभी {{count}} स्टोरीज़ देखें"
+      "awaiting": "इस बारे में ख़बरें खोजी जा रही हैं। वे अगले रीफ़्रेश के बाद दिखेंगी।"
+    }
   },
   "feedStatus": {
     "idle": "अप टू डेट",
@@ -1148,7 +1133,6 @@
     "updatesBadge_one": "{{count}} नया",
     "updatesBadge_other": "{{count}} नए",
     "endedLabel": "समाप्त",
-    "emptyCta": "फ़ीड पर जाएं",
     "trackChatSeed": "मैं इस स्टोरी को फ़ॉलो करना चाहता हूँ।",
     "alreadyTrackingTitle": "आप पहले से इसे फ़ॉलो कर रहे हैं",
     "alreadyTrackingBody": "आप एक स्टोरी को दो बार फ़ॉलो नहीं कर सकते। इसे अनफ़ॉलो करने से इसके लिए सहेजी गई सभी चीज़ें हट जाएंगी।",
@@ -1547,21 +1531,14 @@
     "pleaseWait": "कृपया प्रतीक्षा करें"
   },
   "facts": {
-    "screenTitle": "आपके तथ्य",
-    "screenSubtitle": "आपकी प्रोफ़ाइल उन चीज़ों के लिए है जो आप पर असर डालती हैं। बाकी सब बस फ़ॉलो करें। कोई तथ्य टैप करें और उसके विषय और स्टोरीज़ देखें।",
     "addFact": "तथ्य जोड़ें",
     "page": {
       "edit": "संपादित करें",
       "impactfulEmpty": "पिछले 48 घंटों में इस तथ्य की अभी तक कोई स्टोरी नहीं।",
-      "impactfulHint": "वे स्टोरीज़ जो इस तथ्य की वजह से मेरा ऐप ने आपके लिए चुनीं।",
       "menuA11y": "इस तथ्य को संपादित या हटाएं",
       "new": "नया",
       "nextInterest": "अगला तथ्य",
-      "reach_one": "पिछले 48 घंटों में {{count}} स्टोरी",
-      "reach_other": "पिछले 48 घंटों में {{count}} स्टोरीज़",
-      "recentTab": "हाल के लेख",
       "removeChipA11y": "{{text}} हटाएं",
-      "showLessHint": "मेरा ऐप इन पर कम स्टोरीज़ दिखाता है। किसी एक को हटा दें, तो वह पहले की तरह दिखेगा।",
       "showLessOf": "इनमें से कम दिखाएं",
       "showLessPlaceholder": "एक विषय जोड़ें",
       "stillLooking": "मेरा ऐप और विषय ढूँढ रहा है",
@@ -1574,8 +1551,6 @@
       "filterSuggested": "सुझाई गई",
       "filterDiscarded": "हटाई गई",
       "filterA11y": "स्टोरीज़ दिखाएं: {{filter}}",
-      "allHint": "पिछले 48 घंटों में इस तथ्य से मिली हर स्टोरी।",
-      "discardedHint": "इस तथ्य से मिली और आपके फ़ीड से हटाई गई स्टोरीज़: प्रासंगिक नहीं, आपके फ़िल्टर से छिपी हुई, या पहले से पढ़ी हुई।",
       "discardedEmpty": "इस तथ्य के लिए अभी तक आपके फ़ीड से कुछ नहीं हटाया गया है।",
       "deleteTopicA11y": "{{topic}} हटाएं",
       "deleteTopicTitle": "विषय हटाएं?",
@@ -1658,10 +1633,8 @@
     "appearanceLight": "लाइट",
     "appearanceTitle": "दिखावट",
     "blurHint": "पूरे ऐप में लेख की तस्वीरों को हल्का धुंधला करता है।",
-    "minimapHint": "फ़ीड के बाईं ओर छोटी लाइनों की पट्टी: देखे गए कार्ड के लिए सफ़ेद, नए कार्ड के लिए नारंगी। खींचकर सीधे पहुंचें।",
     "minimapTitle": "फ़ीड मिनीमैप",
     "openOn": "इस पर खोलें",
-    "sectionFeed": "फ़ीड",
     "meraButtonTitle": "मेरा ऐप बटन",
     "meraButtonHint": "तैरते हुए मेरा ऐप बटन का रंग चुनें। यह लाइट और डार्क मोड में एक जैसा रहता है।"
   },
@@ -1848,7 +1821,7 @@
             "steps": {
               "0": "आप मेरा ऐप से बात करते हैं, और वह टिकने वाली बातों पर ध्यान देता है।",
               "1": "आप सीधे कहते हैं: “मैं Lisbon चला गया हूँ।”",
-              "2": "आप इन्हें खुद आपके लिए में, प्रोफ़ाइल पेज पर जोड़ या हटा सकते हैं।"
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1873,11 +1846,11 @@
           },
           "importance": {
             "headline": "कुछ तथ्य दूसरों से अधिक मायने रखते हैं",
-            "body": "आपके लिए में प्रोफ़ाइल खोलें, फिर अपने तथ्य खोलें, और मेरा आपके बारे में जो भी जानता है उस पर टैप करें ताकि उसका फ़ीड स्तर सेट कर सकें, उसे दोबारा लिख सकें, या हटा सकें। किसी चीज़ को कम करना उसे मिटाने से नरम है, और आमतौर पर पहला बेहतर कदम है।",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "मैं अपने तथ्य में से एक कितना महत्वपूर्ण है यह कैसे बदलूँ?"
           },
           "your-profile": {
-            "body": "वह सब कुछ जिससे मेरा ऐप यह ढूंढता है कि क्या आप पर असर डालता है, एक ही जगह पर। हर एक पर टैप करें।",
+            "body": "Everything मेरा uses to find what affects you. Tap each one.",
             "headline": "आपकी प्रोफ़ाइल",
             "reveal": {
               "facts": {
@@ -1893,7 +1866,7 @@
                 "text": "तथ्य के अंदर आपने जिन विषयों को मना किया। मेरा ऐप उनके बारे में कम स्टोरीज़ दिखाता है।"
               },
               "sources": {
-                "label": "स्रोत",
+                "label": "Publications",
                 "text": "आपके पसंदीदा प्रकाशन, वे जिन्हें आपने फ़ीड से छिपाया है, और वे जिनके लिए आप भुगतान करते हैं।"
               }
             }
@@ -1919,9 +1892,9 @@
         "subtitle": "जहाँ दिन की कहानियाँ रहती हैं, और वे कैसे चलती हैं।",
         "slides": {
           "two-lists": {
-            "headline": "दो दृश्य, एक फ़ीड",
-            "body": "फ़ीड में वे स्टोरीज़ दिखती हैं जो मेरा ऐप ने आपके लिए चुनी हैं। कंटिन्यूअस फ़ीड एक लंबी सूची है, जिसमें सबसे काम की स्टोरी ऊपर होती है। सेक्शन वाली फ़ीड वही स्टोरीज़ तथ्य के हिसाब से समूहित करती है। स्टोरीज़ में, एक स्वाइप दूर, वे स्टोरीज़ होती हैं जिन्हें आप फ़ॉलो करते हैं।",
-            "ask": "कंटिन्यूअस फ़ीड और सेक्शन वाली फ़ीड में क्या अंतर है?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories मेरा picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "कुछ भी कभी नहीं निकाला जाता है",
@@ -1969,23 +1942,8 @@
           },
           "quiet-by-design": {
             "headline": "जानबूझकर शांत रखी गई फीड",
-            "body": "पढ़ते समय मेरा ऐप आपकी गिनती नहीं करता। दोनों पर टैप करें और देखें कि हर व्यू कैसे शांत रहता है।",
-            "ask": "फीड यह क्यों नहीं दिखाती कि कितनी ख़बरें आईं?",
-            "reveal": {
-              "feed": {
-                "label": "फीड",
-                "text": "मेरा ऐप बटन तब हिलता है जब मेरा ऐप पढ़ रहा होता है, और बाकी समय स्थिर रहता है। कुछ लाया जा रहा है, इसका यही एकमात्र संकेत है।"
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "कंटिन्यूअस फ़ीड",
-                "text": "ऊपर का मेरा ऐप आइकन तब रंग बदलता है जब मेरा ऐप पढ़ रहा होता है, और बाकी समय स्थिर रहता है। सिर्फ़ यही संकेत है कि कुछ लाया जा रहा है।"
-              },
-              "sectioned": {
-                "label": "सेक्शन वाली फ़ीड",
-                "text": "वही स्टोरीज़ तथ्य के हिसाब से समूहित, आपकी प्रोफ़ाइल में हर तथ्य के लिए एक सेक्शन, और बिना पढ़ी स्टोरीज़ सबसे ऊपर।"
-              }
-            }
+            "body": "While मेरा reads, the मेरा mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when मेरा is reading?"
           }
         }
       },
@@ -2169,8 +2127,8 @@
             "headline": "स्रोत कहाँ रहते हैं",
             "body": "आपके चुने हुए हर प्रकाशन के लिए एक स्क्रीन।",
             "steps": {
-              "0": "आपके लिए, फिर प्रोफ़ाइल, फिर प्रकाशन।",
-              "1": "लेख के ••• मेनू से \"पसंदीदा नहीं\" तुरंत लागू होता है, पूर्ववत करने का विकल्प साथ रहता है, और प्रकाशन फिर स्रोत में दिखता है।"
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "मैं अपने स्रोत प्रबंधित कहाँ करूँ?"
           },
@@ -2203,7 +2161,7 @@
             "steps": {
               "0": "स्टार: ऊपर दिखाया जाता है।",
               "1": "पसंदीदा नहीं: आपकी फ़ीड से छिपा हुआ।",
-              "2": "आप स्रोत में जाकर इनमें से किसी को भी साफ़ कर सकते हैं।"
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2223,12 +2181,12 @@
         "subtitle": "'रुचि नहीं' वास्तव में कैसे काम करता है।",
         "slides": {
           "three-shelves": {
-            "headline": "एक स्क्रीन पर तीन अलमारियाँ",
-            "body": "“रुचि नहीं” स्क्रीन में वह सब है जो आपने मेरा ऐप से रोककर रखने को कहा है।",
+            "headline": "Three places to look",
+            "body": "What you asked मेरा to keep back is in three places.",
             "steps": {
-              "0": "शब्द और चीज़ें आपने छिपाई हैं।",
-              "1": "विषय आप कम देखते हैं।",
-              "2": "वे स्रोत जिन्हें आपने पसंदीदा नहीं चिह्नित किया है।"
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "मैं सब कुछ कहाँ देख सकता हूँ मैंने फ़िल्टर किया है?"
           },
@@ -2241,7 +2199,7 @@
             "body": "आप एक विशेष जगह के बारे में सुनना बंद करना चाहते हैं। क्या वास्तव में काम करता है?",
             "choose": {
               "type-it": {
-                "label": "फ़िल्टर स्क्रीन में जगह का नाम टाइप करें",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "वह शब्द के रूप में बचाई जाती है न कि जगह के रूप में। उपयोगी, लेकिन आप जिसका मतलब चाहते थे उससे ढीला।"
               },
               "from-an-article": {
@@ -2252,14 +2210,14 @@
           },
           "typed-is-words-only": {
             "headline": "टाइप किए गए फ़िल्टर शब्द हैं",
-            "body": "आप खुद कोई वाक्यांश जोड़ सकते हैं, और यह सच में उपयोगी है: यह वाक्यांश जहाँ भी आए, उसे पकड़ लेता है। लेकिन यह जगह या स्रोत नहीं हो सकता, क्योंकि आपका टाइप किया नाम लगभग कभी भी सहेजे गए नाम से ठीक नहीं मिलेगा।"
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "कुछ फीका, कुछ रहते हैं",
             "body": "यह कितनी दृढ़ता से निर्भर करता है कि आप इसे कहा, नहीं जहाँ यह से आया।",
             "beforeAfter": {
               "before": "एक मुलायम फ़िल्टर, 'इसमें से थोड़ा कम', तीस दिनों के बाद अलग हो जाता है। स्वाद आगे बढ़ता है।",
-              "after": "एक दृढ़ एक (कठोर स्विच जब आप हाथ से एक फ़िल्टर जोड़ते हैं, या एक स्रोत म्यूट करते हैं) कोई समय सीमा नहीं है और तब तक रहता है जब तक आप इसे निकालें।"
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "क्या चीज़ें मैं फ़िल्टर किया कभी वापस आते हैं?"
           }
@@ -2322,10 +2280,10 @@
           },
           "take-it-back": {
             "headline": "और इसमें से अधिकांश को वापस लिया जा सकता है",
-            "body": "रिकॉर्ड सेटिंग्स खोलें, फिर मेरा प्रोटोकॉल, फिर आपकी प्रोफ़ाइल में बदलाव में मिलता है।",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "वज़न का बदलाव, जोड़ा गया विषय, या हटाया गया फ़िल्टर: इनके साथ एक वापस लें होता है, जो चीज़ों को ठीक वैसा ही कर देता है जैसी वे थीं।",
-              "after": "कुछ बदलाव वापस नहीं लिए जा सकते, और यह साफ़ बताया जाता है: सफ़ाई के दौरान कोई तथ्य हटाना, या कोई जगह हटाना, वह जानकारी मिटा देता है जो उसे वापस लाने के लिए चाहिए। ये लॉग में बिना वापस लें के दिखते हैं।"
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "मेरा ऐप ने मेरी प्रोफ़ाइल के बारे में जो बदला, उसे मैं कैसे पूर्ववत करूँ?"
           }
@@ -2378,8 +2336,8 @@
             "ask": "चैट में वेब खोज चालू होने पर मेरा ऐप का सर्वर क्या पढ़ सकता है?"
           },
           "the-change-log": {
-            "headline": "परिवर्तन लॉग भी यहाँ रहता है",
-            "body": "आपकी प्रोफ़ाइल में बदलाव, एक ही स्क्रीन पर। हर परिवर्तन आपकी प्रोफ़ाइल पर क्रम में, सबसे नए पहले, उन पर एक पूर्ववत के साथ जो किया जा सकता है। यदि आपकी फ़ीड कहीं विचित्र में बहाव है, यह जहाँ है आप पता चलता है कब यह हुआ।",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "मैं क्या देख सकता हूँ मेरी प्रोफ़ाइल बदल रहा है?"
           }
         }
@@ -2931,7 +2889,6 @@
   "interests": {
     "emptyTitle": "मेरा ऐप अभी आपके बारे में कुछ नहीं जानता",
     "learnAbout": "जानें कि प्रोफ़ाइल में क्या जाता है",
-    "backToInterests": "अपनी फ़ीड पर वापस जाएं",
     "findingStories": "मेरा ऐप इस तथ्य के लिए स्टोरीज़ ढूंढ रहा है। पहली कुछ सेकंड में यहां दिखेंगी।"
   },
   "world": {
@@ -3067,11 +3024,7 @@
     "profile": {
       "facts": "तथ्य",
       "sources": "प्रकाशन",
-      "viewAll": "सभी {{count}} देखें",
       "factsEmpty": "अभी कुछ नहीं है। मेरा ऐप को अपनी ज़िंदगी के बारे में बताएं, और वह यहां दिखेगा।",
-      "sourcesEmpty": "कोई बदलाव नहीं किया गया। मेरा हर प्रकाशन को एक जैसा मानता है।",
-      "adjusted_one": "{{count}} बदला गया",
-      "adjusted_other": "{{count}} बदले गए",
       "changes": "आपकी प्रोफ़ाइल में बदलाव",
       "topicCount_one": "{{count}} विषय",
       "topicCount_other": "{{count}} विषय"
@@ -3241,7 +3194,7 @@
   "explainer": {
     "feed": {
       "p1": "मेरा ऐप के पास आपके बारे में जो तथ्य हैं, उनके आधार पर आपके लिए चुनी गई खबरें। हर कार्ड बताता है कि कौन सा तथ्य इसे लाया और यह यहाँ क्यों है।",
-      "p2": "कंटिन्यूअस फ़ीड सारी स्टोरीज़ एक ही सूची में दिखाती है। सेक्शन वाली फ़ीड वही स्टोरीज़ तथ्य के हिसाब से समूहित करती है। स्टोरीज़ में वे रहती हैं जिन्हें आप फ़ॉलो करते हैं।"
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "वे स्टोरीज़ जिन्हें आपने फ़ॉलो करना चुना। हर एक विकसित होते समय नए लेख जोड़ती रहती है, और दिखाती है कि आपके आखिरी बार देखने के बाद क्या नया है।",
@@ -3319,10 +3272,7 @@
     "storiesLabel": "उदाहरण खबरें"
   },
   "feedAlgorithm": {
-    "screenTitle": "फ़ीड एल्गोरिदम",
-    "intro": "चुनें कि नई स्टोरीज़ आपकी फ़ीड में कैसे जुड़ें। बदलाव के बाद आपकी फ़ीड ऊपर से फिर शुरू होगी।",
-    "autoTitle": "नई स्टोरीज़ आते ही जोड़ें",
-    "autoHint": "चालू: नई स्टोरीज़ आपकी फ़ीड में वहाँ से नीचे जुड़ती हैं जहाँ आप पढ़ रहे हैं। बंद: वे तब तक रुकी रहती हैं जब तक आप नई स्टोरीज़ वाले बटन पर टैप न करें या रीफ़्रेश न करें।"
+    "autoTitle": "नई स्टोरीज़ आते ही जोड़ें"
   },
   "browser": {
     "close": "बंद करें",

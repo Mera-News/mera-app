@@ -173,12 +173,6 @@
     "statsSyncAnalysing_other": "기사 {{formatted}}개를 분석하고 있으며,",
     "statsSyncFrom_one": "지난 24시간 동안 게재된 {{formatted}}개 중에서입니다.",
     "statsSyncFrom_other": "지난 24시간 동안 게재된 {{formatted}}개 중에서입니다.",
-    "view": {
-      "a11y": "보기: {{view}}. 보기 방식 변경",
-      "continuous": "연속 피드",
-      "sectioned": "섹션 피드",
-      "title": "보기"
-    },
     "statsZeroFetched": "메라가 아직 기사를 가져오지 못했습니다. 계속 시도할 것입니다. 이런 상황이 계속되면 고객 지원팀에 문의해 주세요.",
     "statsZeroAnalysedTail": "메라가 아직 회원님을 위해 기사를 분석하지 못했습니다. 계속 시도할 것입니다. 이런 상황이 계속되면 고객 지원팀에 문의해 주세요.",
     "statsZeroRelevantTail": "아직 관련 있어 보이는 기사는 없습니다. 프로필을 확인하거나 고객 지원팀에 문의해 주세요.",
@@ -202,12 +196,10 @@
       "upgradeBodyIndividual_other": "프로페셔널은 매일 {{count}}배 더 많이 읽습니다."
     },
     "show": {
-      "title": "보기",
       "all": "전체",
       "picks": "메라의 추천",
       "unread": "메라가 읽지 않음",
       "a11y": "{{show}} 표시 중",
-      "sectionedNote": "연속 피드 보기에서 사용할 수 있습니다",
       "announce_other": "{{show}} 표시 중, 기사 {{formatted}}개",
       "emptyPicks": "메라가 아직 회원님을 위해 고른 기사가 없습니다.",
       "emptyUnread": "여기 있는 기사는 메라가 모두 읽었습니다.",
@@ -1083,16 +1075,9 @@
     "pageRemoved": "{{name}} 페이지를 탐색에서 삭제했어요"
   },
   "forYou": {
-    "headlineSectionGlobal": "전 세계 뉴스",
-    "headlineSectionCountry": "{{country}} 뉴스",
-    "nextSection": "다음: {{title}}",
-    "sectionPrefix": "관련 뉴스:",
     "emptySection": {
-      "awaiting": "이 주제의 기사를 찾고 있습니다. 다음 새로고침 후에 표시됩니다.",
-      "none": "아직 이 주제와 충분히 맞는 기사가 없습니다."
-    },
-    "sectionViewAll_one": "스토리 {{count}}개 보기",
-    "sectionViewAll_other": "스토리 {{count}}개 전체 보기"
+      "awaiting": "이 주제의 기사를 찾고 있습니다. 다음 새로고침 후에 표시됩니다."
+    }
   },
   "feedStatus": {
     "idle": "최신 상태입니다",
@@ -1127,7 +1112,6 @@
     "untrackAction": "팔로우 취소",
     "updatesBadge": "새 소식 {{count}}개",
     "endedLabel": "종료됨",
-    "emptyCta": "피드로 이동",
     "trackChatSeed": "이 스토리를 팔로우하고 싶어요.",
     "alreadyTrackingTitle": "이미 팔로우 중입니다",
     "alreadyTrackingBody": "같은 스토리를 두 번 팔로우할 수 없습니다. 팔로우를 취소하면 이 스토리에 저장된 모든 내용이 삭제됩니다.",
@@ -1521,21 +1505,14 @@
     "pleaseWait": "잠시 기다려 주세요"
   },
   "facts": {
-    "screenTitle": "사실",
-    "screenSubtitle": "프로필에는 회원님에게 영향을 주는 것을 넣어요. 그 밖의 것은 팔로우하세요. 사실을 누르면 토픽과 스토리를 볼 수 있어요.",
     "addFact": "사실 추가",
     "page": {
       "edit": "편집",
       "impactfulEmpty": "지난 48시간 동안 이 사실과 관련된 스토리가 아직 없습니다.",
-      "impactfulHint": "이 사실 때문에 메라가 회원님을 위해 고른 스토리입니다.",
       "menuA11y": "이 사실 편집 또는 삭제",
       "new": "새로",
       "nextInterest": "다음 사실",
-      "reach_one": "지난 48시간 동안 스토리 {{count}}개",
-      "reach_other": "지난 48시간 동안 스토리 {{count}}개",
-      "recentTab": "최근 기사",
       "removeChipA11y": "{{text}} 삭제",
-      "showLessHint": "메라가 이와 관련된 스토리를 덜 보여 줍니다. 항목을 삭제하면 이전처럼 보입니다.",
       "showLessOf": "덜 보기",
       "showLessPlaceholder": "토픽 추가",
       "stillLooking": "메라가 토픽을 더 찾고 있습니다",
@@ -1548,8 +1525,6 @@
       "filterSuggested": "추천",
       "filterDiscarded": "제외됨",
       "filterA11y": "스토리 보기: {{filter}}",
-      "allHint": "지난 48시간 동안 이 사실로 찾은 모든 스토리입니다.",
-      "discardedHint": "이 사실로 찾았지만 피드에서 제외된 스토리입니다. 관련이 없거나, 필터로 숨겼거나, 이미 읽은 스토리입니다.",
       "discardedEmpty": "이 사실로 피드에서 제외된 스토리가 아직 없습니다.",
       "deleteTopicA11y": "{{topic}} 삭제",
       "deleteTopicTitle": "토픽을 삭제할까요?",
@@ -1632,10 +1607,8 @@
     "appearanceLight": "라이트",
     "appearanceTitle": "화면 모드",
     "blurHint": "앱 전체에서 기사 이미지를 부드럽게 흐리게 표시합니다.",
-    "minimapHint": "피드 왼쪽에 짧은 줄이 늘어선 막대입니다. 본 카드는 흰색, 새 카드는 주황색입니다. 끌어서 이동하세요.",
     "minimapTitle": "피드 미니맵",
     "openOn": "시작 화면",
-    "sectionFeed": "피드",
     "meraButtonTitle": "메라 버튼",
     "meraButtonHint": "떠 있는 메라 버튼의 색을 고르세요. 라이트 모드와 다크 모드에서도 같은 색을 유지합니다."
   },
@@ -1821,7 +1794,7 @@
             "steps": {
               "0": "메라와 대화하면 오래 남는 정보를 알아듣습니다.",
               "1": "직접 말씀하십시오: '나는 리스본으로 이사했습니다.'",
-              "2": "프로필 페이지의 맞춤에서 직접 추가하거나 삭제할 수 있어요."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1846,11 +1819,11 @@
           },
           "importance": {
             "headline": "어떤 팩트는 다른 팩트보다 더 중요합니다",
-            "body": "맞춤에서 프로필을 연 뒤 내 사실을 누르고, 메라가 나에 대해 아는 항목을 탭하면 피드 수준을 정하거나 표현을 바꾸거나 삭제할 수 있어요. 항목을 지우기보다 낮추는 편이 더 부드럽고, 보통 먼저 해볼 만한 방법이에요.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "내 팩트의 중요도를 어떻게 변경하나요?"
           },
           "your-profile": {
-            "body": "메라가 회원님에게 영향을 주는 것을 찾는 데 쓰는 모든 것을 한곳에 모았어요. 각각을 눌러 보세요.",
+            "body": "Everything 메라 uses to find what affects you. Tap each one.",
             "headline": "회원님의 프로필",
             "reveal": {
               "facts": {
@@ -1866,7 +1839,7 @@
                 "text": "사실 안에서 거절한 토픽입니다. 메라가 이와 관련된 스토리를 덜 보여 줍니다."
               },
               "sources": {
-                "label": "소스",
+                "label": "Publications",
                 "text": "선호하는 매체, 피드에서 숨긴 매체, 구독 중인 매체."
               }
             }
@@ -1892,9 +1865,9 @@
         "subtitle": "하루의 스토리가 있는 곳과 그들이 어떻게 움직이는지.",
         "slides": {
           "two-lists": {
-            "headline": "두 가지 보기, 하나의 피드",
-            "body": "피드에는 메라가 회원님을 위해 고른 스토리가 나옵니다. 연속 피드는 가장 관련 있는 스토리가 위쪽에 오는 하나의 긴 목록입니다. 섹션 피드는 같은 스토리를 사실별로 묶어 보여 줍니다. 한 번 밀면 나오는 스토리에는 회원님이 팔로우한 전개 중인 스토리가 모여 있습니다.",
-            "ask": "연속 피드와 섹션 피드는 무엇이 다른가요?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories 메라 picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "절대 제거되지 않는 것",
@@ -1942,23 +1915,8 @@
           },
           "quiet-by-design": {
             "headline": "일부러 조용하게 둔 피드",
-            "body": "메라는 읽는 동안 회원님을 방해하지 않습니다. 두 가지를 모두 눌러 각 보기가 어떻게 조용한지 확인하세요.",
-            "ask": "피드에는 왜 들어온 기사 수가 표시되지 않나요?",
-            "reveal": {
-              "feed": {
-                "label": "피드",
-                "text": "메라 버튼은 메라가 읽는 동안에만 움직이고 나머지 시간에는 멈춰 있습니다. 무언가를 가져오는 중이라는 유일한 표시입니다."
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "연속 피드",
-                "text": "메라가 읽는 동안에는 상단 메라 아이콘의 색이 바뀌고, 나머지 시간에는 가만히 있습니다. 무언가를 가져오고 있다는 유일한 신호입니다."
-              },
-              "sectioned": {
-                "label": "섹션 피드",
-                "text": "같은 스토리를 프로필의 사실별로 묶어서 보여 줘요. 사실마다 섹션이 있고, 읽지 않은 스토리가 먼저 나와요."
-              }
-            }
+            "body": "While 메라 reads, the 메라 mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when 메라 is reading?"
           }
         }
       },
@@ -2142,8 +2100,8 @@
             "headline": "출처가 있는 곳",
             "body": "내가 고른 모든 매체를 한 화면에서 볼 수 있어요.",
             "steps": {
-              "0": "맞춤, 프로필, 언론사 순으로 누르세요.",
-              "1": "기사의 ••• 메뉴에서 \"선호 안 함\"을 누르면 바로 적용되고, 실행 취소할 수 있으며, 그 매체는 소스에 나타나요."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "어디에서 어떤 출처를 볼지 관리합니까?"
           },
@@ -2176,7 +2134,7 @@
             "steps": {
               "0": "별표: 위쪽에 표시돼요.",
               "1": "선호 안 함: 내 피드에서 숨겨요.",
-              "2": "소스에서 둘 중 하나를 지울 수 있어요."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2196,12 +2154,12 @@
         "subtitle": "'관심 없음'이 실제로 어떻게 작동하는지.",
         "slides": {
           "three-shelves": {
-            "headline": "한 화면에 세 개의 선반",
-            "body": "관심 없음 화면에는 메라에게 보관하도록 요청한 모든 것이 보관됩니다.",
+            "headline": "Three places to look",
+            "body": "What you asked 메라 to keep back is in three places.",
             "steps": {
-              "0": "숨긴 단어와 것들.",
-              "1": "덜 본 주제.",
-              "2": "선호 안 함으로 표시한 소스."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "필터링한 모든 것을 어디에서 볼 수 있습니까?"
           },
@@ -2214,7 +2172,7 @@
             "body": "한 특정 장소에 대해 더 이상 듣고 싶지 않습니다. 실제로 무엇이 작동합니까?",
             "choose": {
               "type-it": {
-                "label": "필터 화면에 장소 이름을 입력",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "그것은 장소가 아니라 단어로 저장됩니다. 유용하지만 의도한 것보다 느슨합니다."
               },
               "from-an-article": {
@@ -2225,14 +2183,14 @@
           },
           "typed-is-words-only": {
             "headline": "입력된 필터는 단어입니다",
-            "body": "손으로 하나를 추가할 수 있으며, 실제로 유용합니다. 그것이 나타나는 어디든 문구를 잡습니다. 그것은 단순히 장소나 출처가 될 수 없는데, 왜냐하면 당신이 입력한 이름이 거의 저장된 이름과 정확히 일치하지 않기 때문입니다."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "일부는 사라지고, 일부는 남습니다",
             "body": "얼마나 단단히 말했는지에 달려 있습니다.",
             "beforeAfter": {
               "before": "부드러운 필터, '이것을 조금 덜 원해'는 30일 후 옆으로 들어갑니다. 취향이 움직입니다.",
-              "after": "단단한 것(손으로 필터를 추가하거나 출처를 음소거할 때의 하드 스위치)은 만료 날짜가 없으며 제거할 때까지 남습니다."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "필터링한 것이 다시 돌아옵니까?"
           }
@@ -2295,10 +2253,10 @@
           },
           "take-it-back": {
             "headline": "그리고 대부분은 다시 가져올 수 있습니다",
-            "body": "기록은 설정에서 메라 프로토콜을 열고 프로필 변경 사항에서 볼 수 있습니다.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "무게 변화, 추가된 주제, 제거한 필터: 이것들은 정확히 원래대로 돌려놓는 되돌리기를 수행합니다.",
-              "after": "일부는 실행 취소할 수 없으며 그렇게 말합니다. 정리 중 팩트를 삭제하거나 장소를 제거하면 복원하는 데 필요한 것을 버립니다. 그들은 옆에 되돌리기 없이 로그에 앉습니다."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "메라가 프로필에 대해 변경한 것을 어떻게 실행 취소하나요?"
           }
@@ -2351,8 +2309,8 @@
             "ask": "채팅에서 웹 검색이 켜져 있으면 메라 서버는 무엇을 읽을 수 있을까요?"
           },
           "the-change-log": {
-            "headline": "변경 로그도 여기에 있습니다",
-            "body": "프로필 변경 사항, 같은 화면에 있습니다. 프로필의 모든 변경, 가장 최신 순서, 실행 취소할 수 있는 것에 되돌리기가 있습니다. 피드가 어딘가 이상하게 표류했다면, 여기서 언제 일어났는지 알아볼 수 있습니다.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "프로필을 변경한 것을 어떻게 보나요?"
           }
         }
@@ -2904,7 +2862,6 @@
   "interests": {
     "emptyTitle": "메라가 아직 회원님을 잘 몰라요",
     "learnAbout": "프로필에 무엇을 넣는지 알아보기",
-    "backToInterests": "피드로 돌아가기",
     "findingStories": "이 사실에 맞는 스토리를 찾고 있어요. 첫 스토리가 몇 초 안에 여기에 나타나요."
   },
   "world": {
@@ -3039,11 +2996,7 @@
     "profile": {
       "facts": "사실",
       "sources": "언론사",
-      "viewAll": "{{count}}개 모두 보기",
       "factsEmpty": "아직 없어요. 메라에게 일상을 알려 주면 여기에 나타나요.",
-      "sourcesEmpty": "조정된 언론사가 없어요. 메라는 모든 언론사를 똑같이 다뤄요.",
-      "adjusted_one": "{{count}}개 조정됨",
-      "adjusted_other": "{{count}}개 조정됨",
       "changes": "프로필 변경 사항",
       "topicCount_one": "토픽 {{count}}개",
       "topicCount_other": "토픽 {{count}}개"
@@ -3213,7 +3166,7 @@
   "explainer": {
     "feed": {
       "p1": "회원님의 사실을 바탕으로 메라가 고른 뉴스입니다. 각 카드에는 어떤 사실 때문에 나왔는지, 왜 여기 있는지가 적혀 있습니다.",
-      "p2": "연속 피드는 모든 스토리를 한 목록으로 보여 줍니다. 섹션 피드는 같은 스토리를 사실별로 묶어 보여 줍니다. 스토리에는 팔로우한 스토리가 모여 있습니다."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "회원님이 팔로우하기로 한 스토리입니다. 각 스토리는 전개되면서 새 기사를 계속 모으고, 마지막으로 확인한 뒤의 새 소식을 보여 줍니다.",
@@ -3291,10 +3244,7 @@
     "storiesLabel": "뉴스 예시"
   },
   "feedAlgorithm": {
-    "screenTitle": "피드 알고리즘",
-    "intro": "새 기사가 피드에 추가되는 방식을 고르세요. 변경하면 피드가 맨 위에서부터 다시 시작됩니다.",
-    "autoTitle": "새 기사가 도착하는 대로 추가",
-    "autoHint": "켜짐: 새 기사가 지금 읽고 있는 기사 아래쪽에 추가됩니다. 꺼짐: 새 기사 버튼을 탭하거나 피드를 새로고침할 때까지 추가되지 않습니다."
+    "autoTitle": "새 기사가 도착하는 대로 추가"
   },
   "browser": {
     "close": "닫기",

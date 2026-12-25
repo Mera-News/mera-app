@@ -226,6 +226,13 @@ describe('tutorial copy', () => {
     expect(protocol?.slides.some((s) => s.id === 'inject-noise')).toBe(true);
   });
 
+  it('names no removed page or view', () => {
+    const REMOVED =
+      /sectioned|continuous feed|two views|profile page|open profile|then profile|not interested screen|filter screen|add one by hand|mera protocol, then changes|on the same screen|\bin sources\b|swipe away|\brevert\b/i;
+    const keys = [...TUTORIAL_CHAPTERS.flatMap(keysForChapter), 'explainer.feed.p2'];
+    expect(keys.filter((key) => REMOVED.test(lookupKey(en, key) ?? ''))).toEqual([]);
+  });
+
   it('carries both plural forms for the counted strings', () => {
     for (const base of ['tutorials.slideCount', 'tutorials.advancedLockedBody']) {
       expect(typeof lookupKey(en, `${base}_one`)).toBe('string');

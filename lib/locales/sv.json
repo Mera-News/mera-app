@@ -217,12 +217,6 @@
     "statsZeroFetched": "Mera kunde inte hämta några artiklar ännu. Den fortsätter att försöka. Om det här fortsätter, kontakta supporten.",
     "statsZeroAnalysedTail": "men Mera kunde inte analysera några åt dig ännu. Den fortsätter att försöka. Om det här fortsätter, kontakta supporten.",
     "statsZeroRelevantTail": "men ingen verkar relevant ännu. Granska din profil eller kontakta supporten.",
-    "view": {
-      "a11y": "Vy: {{view}}. Ändra vy",
-      "continuous": "Löpande flöde",
-      "sectioned": "Flöde indelat i avsnitt",
-      "title": "Vy"
-    },
     "syncFailed": {
       "start": "Det gick inte att börja uppdatera ditt flöde. Dra nedåt för att försöka igen.",
       "fetch": "Det gick inte att leta efter nya artiklar. Dra nedåt för att försöka igen.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "Professional läser {{count}} gånger mer varje dag."
     },
     "show": {
-      "title": "Visa",
       "all": "Alla",
       "picks": "Meras val",
       "unread": "Inte lästa av Mera",
       "a11y": "Visar {{show}}",
-      "sectionedNote": "Finns i den löpande vyn",
       "announce_one": "Visar {{show}}, {{formatted}} artikel",
       "announce_other": "Visar {{show}}, {{formatted}} artiklar",
       "emptyPicks": "Mera har inte valt något åt dig ännu.",
@@ -551,16 +543,9 @@
     "pageRemoved": "Tog bort {{name}} från Utforska"
   },
   "forYou": {
-    "headlineSectionGlobal": "Rubriker från världen",
-    "headlineSectionCountry": "Rubriker från {{country}}",
-    "nextSection": "Nästa: {{title}}",
-    "sectionPrefix": "Nyheter om:",
     "emptySection": {
-      "awaiting": "Letar efter nyheter om detta. De dyker upp efter nästa uppdatering.",
-      "none": "Ingen nyhet här passar tillräckligt bra än för att visas."
-    },
-    "sectionViewAll_one": "Visa {{count}} nyhet",
-    "sectionViewAll_other": "Visa alla {{count}} nyheter"
+      "awaiting": "Letar efter nyheter om detta. De dyker upp efter nästa uppdatering."
+    }
   },
   "feedStatus": {
     "idle": "Uppdaterat",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} ny",
     "updatesBadge_other": "{{count}} nya",
     "endedLabel": "Avslutad",
-    "emptyCta": "Gå till flödet",
     "trackChatSeed": "Jag vill följa den här berättelsen.",
     "alreadyTrackingTitle": "Du följer redan den här",
     "alreadyTrackingBody": "Du kan inte följa samma berättelse två gånger. Om du slutar följa den raderas allt som sparats för den.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "Vänta lite"
   },
   "facts": {
-    "screenTitle": "Fakta",
-    "screenSubtitle": "Din profil är till för sådant som påverkar dig. Allt annat följer du bara. Tryck på ett faktum för att se dess ämnen och nyheter.",
     "addFact": "Lägg till ett faktum",
     "page": {
       "edit": "Redigera",
       "impactfulEmpty": "Inga nyheter om det här faktumet de senaste 48 timmarna ännu.",
-      "impactfulHint": "Nyheter Mera valt åt dig på grund av det här faktumet.",
       "menuA11y": "Redigera eller ta bort det här faktumet",
       "new": "Nytt",
       "nextInterest": "Nästa faktum",
-      "reach_one": "{{count}} nyhet de senaste 48 timmarna",
-      "reach_other": "{{count}} nyheter de senaste 48 timmarna",
-      "recentTab": "Senaste artiklarna",
       "removeChipA11y": "Ta bort {{text}}",
-      "showLessHint": "Mera visar färre nyheter om dessa. Ta bort ett för att se det som förut.",
       "showLessOf": "Visa mindre av",
       "showLessPlaceholder": "Lägg till ett ämne",
       "stillLooking": "Mera letar efter fler ämnen",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "Föreslagna",
       "filterDiscarded": "Kasserade",
       "filterA11y": "Visa {{filter}} nyheter",
-      "allHint": "Varje nyhet det här faktumet hittade de senaste 48 timmarna.",
-      "discardedHint": "Hittade via det här faktumet men utelämnade från ditt flöde: inte relevanta, dolda av dina filter eller redan lästa.",
       "discardedEmpty": "Inget har utelämnats från ditt flöde för det här faktumet ännu.",
       "deleteTopicA11y": "Ta bort {{topic}}",
       "deleteTopicTitle": "Ta bort ämnet?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "Ljust",
     "appearanceTitle": "Utseende",
     "blurHint": "Mjukar upp artikelbilder i hela appen.",
-    "minimapHint": "En remsa med korta streck längs vänstra kanten av flödet: vita för kort du sett, orange för nya. Dra för att hoppa.",
     "minimapTitle": "Flödeskarta",
     "openOn": "Öppna på",
-    "sectionFeed": "Flöde",
     "meraButtonTitle": "Mera-knappen",
     "meraButtonHint": "Välj färg för den flytande Mera-knappen. Den är densamma i ljust och mörkt läge."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "Du pratar med Mera och den lyssnar efter det som varar.",
               "1": "Du säger det rakt ut: \"Jag flyttade till Lissabon.\"",
-              "2": "Du lägger till eller tar bort dem själv under För dig, på profilsidan."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "Vissa fakta väger tyngre än andra",
-            "body": "Under För dig öppnar du Profil och sedan dina fakta. Tryck på det Mera vet om dig för att ställa in dess nivå i flödet, skriva om det eller ta bort det. Att tona ner något är snällare än att radera det, och oftast det bättre första steget.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Hur ändrar jag hur viktigt ett av mina fakta är?"
           },
           "your-profile": {
-            "body": "Allt Mera använder för att hitta det som påverkar dig, på ett ställe. Tryck på var och en.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Din profil",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "Ämnen du har tackat nej till inuti ett faktum. Mera visar färre artiklar om dem."
               },
               "sources": {
-                "label": "Källor",
+                "label": "Publications",
                 "text": "Publikationer du föredrar, de du dolt från ditt flöde och de du betalar för."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "Här finns dagens artiklar och hur de rör sig.",
         "slides": {
           "two-lists": {
-            "headline": "Två vyer, ett flöde",
-            "body": "Flödet visar artiklarna Mera valt ut åt dig. Kontinuerligt flöde är en enda lång lista, med det mest relevanta högst upp. Sektionsflöde grupperar samma artiklar efter faktum. Berättelser, ett svep bort, behåller de pågående händelser du följer.",
-            "ask": "Vad är skillnaden mellan Kontinuerligt flöde och Sektionsflöde?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Inget tas bort någonsin",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Ett lugnt flöde med avsikt",
-            "body": "Mera räknar inte på dig medan du läser. Tryck på båda för att se hur varje vy förblir lugn.",
-            "ask": "Varför visar flödet inte hur många artiklar som kom in?",
-            "reveal": {
-              "feed": {
-                "label": "Flödet",
-                "text": "Mera-knappen rör sig medan Mera läser och står still resten av tiden. Det är det enda tecknet på att något hämtas."
-              },
-              "continuous": {
-                "label": "Kontinuerligt flöde",
-                "text": "Mera-ikonen högst upp byter färg medan Mera läser och står still resten av tiden. Det är det enda tecknet på att något hämtas."
-              },
-              "sectioned": {
-                "label": "Sektionsflöde",
-                "text": "Samma artiklar grupperade efter faktum, en sektion för varje faktum i din profil, med olästa artiklar först."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Att ta slut är lugnt",
@@ -2289,8 +2248,8 @@
             "headline": "Var källorna finns",
             "body": "En skärm för varje publikation du valde.",
             "steps": {
-              "0": "För dig, sedan Profil, sedan Publikationer.",
-              "1": "\"Inte prioriterad\" i en artikels meny ••• gäller direkt, med Ångra, och publikationen visas sedan i Källor."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Var hanterar jag vilka källor jag ser?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "Stjärna: visas högre upp.",
               "1": "Inte prioriterad: dold från ditt flöde.",
-              "2": "Du kan ta bort endera i Källor."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "Hur \"inte intresserad\" faktiskt fungerar.",
         "slides": {
           "three-shelves": {
-            "headline": "Tre hyllor på en skärm",
-            "body": "Skärmen Inte intresserad innehåller allt du bett Mera hålla tillbaka.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Ord och saker du dolt.",
-              "1": "Ämnen du ser mindre av.",
-              "2": "Källor du markerat som Inte prioriterad."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Var kan jag se allt jag filtrerat bort?"
           },
@@ -2361,7 +2320,7 @@
             "body": "Du vill sluta höra om en viss plats. Vad fungerar faktiskt?",
             "choose": {
               "type-it": {
-                "label": "Skriv platsnamnet i filterskärmen",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Det sparas som ord snarare än som en plats. Användbart, men lösare än du menade."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Skrivna filter är ord",
-            "body": "Du kan lägga till ett för hand och det är verkligen användbart: det fångar en fras var den än dyker upp. Det kan bara inte vara en plats eller en källa, eftersom ett namn du skrivit nästan aldrig skulle stämma exakt med det sparade."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Vissa bleknar, vissa stannar",
             "body": "Det beror på hur bestämt du sa det, inte på var det kom ifrån.",
             "beforeAfter": {
               "before": "Ett mjukt filter, \"lite mindre av detta\", träder åt sidan efter trettio dagar. Smaken förändras.",
-              "after": "Ett fast filter (den hårda omkopplaren när du lägger till ett filter för hand, eller när du tystar en källa) har inget utgångsdatum alls och stannar tills du själv tar bort det."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Kommer det jag filtrerat bort någonsin tillbaka?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Och det mesta kan tas tillbaka",
-            "body": "För att se loggen öppnar du Inställningar, sedan Mera-protokollen, sedan Ändringar i din profil.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "En viktändring, ett tillagt ämne eller ett filter som du tog bort: de här har en Ångra-knapp som återställer allt exakt som det var.",
-              "after": "Några går inte att ångra, och det står det: att ta bort ett faktum vid en städning, eller ta bort en plats, slänger det som behövs för att återställa den. De finns kvar i loggen utan någon Ångra-knapp bredvid."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Hur ångrar jag något som Mera ändrade i min profil?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "Vad kan Meras server läsa när webbsökning i chatten är på?"
           },
           "the-change-log": {
-            "headline": "Ändringsloggen finns här också",
-            "body": "Ändringar i din profil, på samma skärm. Varje ändring i din profil i ordning, nyast först, med en Ångra-knapp på de som kan tas tillbaka. Om ditt flöde har glidit iväg åt något konstigt är det här du tar reda på när det hände.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Hur ser jag vad som har ändrat min profil?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "Mera vet inget om dig än",
     "learnAbout": "Läs om vad som finns i din profil",
-    "backToInterests": "Tillbaka till ditt flöde",
     "findingStories": "Mera letar efter berättelser om den här faktan. De första dyker upp här om några sekunder."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "Fakta",
       "sources": "Publikationer",
-      "viewAll": "Visa alla {{count}}",
       "factsEmpty": "Inget ännu. Berätta för Mera om ditt liv så visas det här.",
-      "sourcesEmpty": "Inga justerade. Mera behandlar alla publikationer lika.",
-      "adjusted_one": "{{count}} justerad",
-      "adjusted_other": "{{count}} justerade",
       "changes": "Ändringar i din profil",
       "topicCount_one": "{{count}} ämne",
       "topicCount_other": "{{count}} ämnen"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Nyheter som valts ut åt dig utifrån de fakta Mera känner till om dig. Varje kort visar vilket faktum som gjorde att den visas och varför den finns där.",
-      "p2": "Löpande flöde visar alla berättelser i en lista. Indelat flöde grupperar samma berättelser efter faktum. Berättelser innehåller de du följer."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Berättelser du valt att följa. Varje berättelse samlar nya artiklar allteftersom den utvecklas och visar vad som är nytt sedan du senast tittade.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "Exempelnyheter"
   },
   "feedAlgorithm": {
-    "screenTitle": "Flödesalgoritm",
-    "intro": "Välj hur nya nyheter kommer in i ditt flöde. Efter en ändring börjar ditt flöde om från början.",
-    "autoTitle": "Lägg till nya nyheter när de kommer",
-    "autoHint": "På: nya nyheter visas i ditt flöde under det du läser. Av: de väntar tills du trycker på knappen för nya nyheter eller uppdaterar."
+    "autoTitle": "Lägg till nya nyheter när de kommer"
   },
   "browser": {
     "close": "Stäng",

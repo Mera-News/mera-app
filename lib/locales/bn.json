@@ -217,12 +217,6 @@
     "statsZeroFetched": "মেরা এখনও কোনো নিবন্ধ আনতে পারেনি। এটি চেষ্টা চালিয়ে যাবে। এমন চলতে থাকলে সহায়তায় যোগাযোগ করুন।",
     "statsZeroAnalysedTail": "তবে মেরা এখনও আপনার জন্য কোনোটি বিশ্লেষণ করতে পারেনি। এটি চেষ্টা চালিয়ে যাবে। এমন চলতে থাকলে সহায়তায় যোগাযোগ করুন।",
     "statsZeroRelevantTail": "তবে এখনও কোনোটিই প্রাসঙ্গিক মনে হচ্ছে না। আপনার প্রোফাইল দেখুন অথবা সহায়তায় যোগাযোগ করুন।",
-    "view": {
-      "a11y": "ভিউ: {{view}}। ভিউ বদলান",
-      "continuous": "অবিচ্ছিন্ন ফিড",
-      "sectioned": "বিভাগ অনুযায়ী ফিড",
-      "title": "ভিউ"
-    },
     "syncFailed": {
       "start": "আপনার ফিড রিফ্রেশ শুরু করা যায়নি। আবার চেষ্টা করতে নিচে টানুন।",
       "fetch": "নতুন নিবন্ধ খোঁজা যায়নি। আবার চেষ্টা করতে নিচে টানুন।",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "প্রফেশনাল প্রতিদিন {{count}} গুণ বেশি পড়ে।"
     },
     "show": {
-      "title": "দেখান",
       "all": "সব",
       "picks": "মেরার বাছাই",
       "unread": "মেরা এখনও পড়েনি",
       "a11y": "{{show}} দেখানো হচ্ছে",
-      "sectionedNote": "অবিচ্ছিন্ন ভিউতে পাওয়া যায়",
       "announce_one": "{{show}} দেখানো হচ্ছে, {{formatted}} টি নিবন্ধ",
       "announce_other": "{{show}} দেখানো হচ্ছে, {{formatted}} টি নিবন্ধ",
       "emptyPicks": "মেরা এখনও আপনার জন্য কিছু বাছাই করেনি।",
@@ -551,16 +543,9 @@
     "pageRemoved": "Explore থেকে {{name}} সরানো হয়েছে"
   },
   "forYou": {
-    "headlineSectionGlobal": "বিশ্বের শিরোনাম",
-    "headlineSectionCountry": "{{country}}র শিরোনাম",
-    "nextSection": "এরপর: {{title}}",
-    "sectionPrefix": "এ নিয়ে খবর:",
     "emptySection": {
-      "awaiting": "এ বিষয়ের খবর খুঁজছি। পরের রিফ্রেশের পর এগুলো দেখা যাবে।",
-      "none": "এখনো এত মিললে এমন কোনো খবর নেই যা দেখানো যায়।"
-    },
-    "sectionViewAll_one": "{{count}}টি খবর দেখুন",
-    "sectionViewAll_other": "সব {{count}}টি খবর দেখুন"
+      "awaiting": "এ বিষয়ের খবর খুঁজছি। পরের রিফ্রেশের পর এগুলো দেখা যাবে।"
+    }
   },
   "feedStatus": {
     "idle": "হালনাগাদ আছে",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} নতুন",
     "updatesBadge_other": "{{count}} নতুন",
     "endedLabel": "শেষ হয়েছে",
-    "emptyCta": "ফিডে যান",
     "trackChatSeed": "আমি এই খবরটি অনুসরণ করতে চাই।",
     "alreadyTrackingTitle": "এটা আপনি আগে থেকেই অনুসরণ করছেন",
     "alreadyTrackingBody": "একই খবর দুবার অনুসরণ করা যায় না। এটির অনুসরণ বন্ধ করলে এর জন্য সংরক্ষিত সব মুছে যাবে।",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "একটু অপেক্ষা করুন"
   },
   "facts": {
-    "screenTitle": "তথ্য",
-    "screenSubtitle": "আপনার প্রোফাইল শুধু সেইসব বিষয় নিয়ে, যা আপনাকে প্রভাবিত করে। বাকি সবকিছু আপনি শুধু অনুসরণ করুন। কোনো তথ্যে ট্যাপ করলে তার টপিক ও খবর দেখতে পাবেন।",
     "addFact": "একটি তথ্য যোগ করুন",
     "page": {
       "edit": "সম্পাদনা",
       "impactfulEmpty": "গত ৪৮ ঘণ্টায় এই তথ্যের জন্য এখনো কোনো খবর নেই।",
-      "impactfulHint": "এই তথ্যের কারণে মেরা আপনার জন্য যেসব খবর বেছেছে।",
       "menuA11y": "এই তথ্য সম্পাদনা বা মুছুন",
       "new": "নতুন",
       "nextInterest": "পরবর্তী তথ্য",
-      "reach_one": "গত ৪৮ ঘণ্টায় {{count}}টি খবর",
-      "reach_other": "গত ৪৮ ঘণ্টায় {{count}}টি খবর",
-      "recentTab": "সাম্প্রতিক লেখা",
       "removeChipA11y": "{{text}} সরান",
-      "showLessHint": "মেরা এগুলো নিয়ে কম খবর দেখাবে। একটি সরিয়ে দিলে আগের মতো দেখাবে।",
       "showLessOf": "এর কম দেখান",
       "showLessPlaceholder": "একটি টপিক যোগ করুন",
       "stillLooking": "মেরা আরও টপিক খুঁজছে",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "পরামর্শ দেওয়া",
       "filterDiscarded": "বাদ দেওয়া",
       "filterA11y": "{{filter}} খবর দেখান",
-      "allHint": "গত ৪৮ ঘণ্টায় এই তথ্য থেকে পাওয়া প্রতিটি খবর।",
-      "discardedHint": "এই তথ্যের মাধ্যমে পাওয়া, কিন্তু আপনার ফিড থেকে বাদ দেওয়া খবর: প্রাসঙ্গিক নয়, আপনার ফিল্টারে আটকানো, কিংবা আগেই পড়া।",
       "discardedEmpty": "এই তথ্যের জন্য এখনো আপনার ফিড থেকে কিছু বাদ পড়েনি।",
       "deleteTopicA11y": "{{topic}} মুছুন",
       "deleteTopicTitle": "টপিকটি মুছবেন?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "লাইট",
     "appearanceTitle": "চেহারা",
     "blurHint": "পুরো অ্যাপ জুড়ে প্রবন্ধের ছবি নরম করে দেখাবে।",
-    "minimapHint": "ফিডের বাঁ দিকে ছোট ছোট রেখার একটা সারি: যেসব কার্ড দেখেছেন সেগুলো সাদা, নতুনগুলো কমলা। লাফিয়ে যেতে টেনে সরান।",
     "minimapTitle": "ফিড মিনিম্যাপ",
     "openOn": "খুলবে",
-    "sectionFeed": "ফিড",
     "meraButtonTitle": "মেরা বাটন",
     "meraButtonHint": "ভাসমান মেরা বাটনের রং বেছে নিন। লাইট বা ডার্ক মোডে এটা একই থাকে।"
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "আপনি মেরার সাথে কথা বলেন, আর সে দীর্ঘস্থায়ী বিষয়গুলো শুনে রাখে।",
               "1": "আপনি সরাসরি বলেন: \"আমি লিসবনে চলে গেছি।\"",
-              "2": "আপনি নিজেই আপনার জন্য অংশে, প্রোফাইল পাতায় এগুলো যোগ বা সরিয়ে দেন।"
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "কিছু তথ্য অন্যগুলোর চেয়ে বেশি গুরুত্বপূর্ণ",
-            "body": "আপনার জন্য অংশে প্রোফাইল খুলুন, তারপর আপনার তথ্যগুলোতে যান, আর মেরা আপনার সম্পর্কে যা জানে তার যেকোনোটিতে ট্যাপ করে ফিডের স্তর ঠিক করুন, শব্দ বদলান বা সরিয়ে দিন। কিছু বাতিল করা মুছে ফেলার চেয়ে নরম, আর সাধারণত প্রথমে সেটাই ভালো পদক্ষেপ।",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "একটি তথ্যের গুরুত্ব কীভাবে বদলাব?"
           },
           "your-profile": {
-            "body": "মেরা যা দিয়ে আপনাকে প্রভাবিত করে এমন সব কিছু, এক জায়গায়। প্রতিটিতে ট্যাপ করুন।",
+            "body": "Everything মেরা uses to find what affects you. Tap each one.",
             "headline": "আপনার প্রোফাইল",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "একটি তথ্যের ভেতরে যেসব বিষয় আপনি বাদ দিয়েছেন। মেরা সেসব বিষয়ে কম খবর দেখায়।"
               },
               "sources": {
-                "label": "উৎস",
+                "label": "Publications",
                 "text": "আপনার পছন্দের প্রকাশনা, যেগুলো আপনি ফিড থেকে লুকিয়েছেন, আর যেগুলোর জন্য আপনি অর্থ দেন।"
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "দিনের খবরগুলো কোথায় থাকে, আর সেগুলো কীভাবে সরে।",
         "slides": {
           "two-lists": {
-            "headline": "দুটি দৃশ্য, একটি ফিড",
-            "body": "ফিড মেরার বাছাই করা খবর দেখায়। কন্টিনিউয়াস ফিড হলো একটি লম্বা তালিকা, যেখানে সবচেয়ে প্রাসঙ্গিক খবর উপরের দিকে থাকে। সেকশনড ফিড একই খবরগুলো তথ্য অনুযায়ী ভাগ করে। স্টোরিজ, এক সোয়াইপ দূরে, আপনার অনুসরণ করা চলমান খবরগুলো রাখে।",
-            "ask": "কন্টিনিউয়াস আর সেকশনড ফিডের পার্থক্য কী?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories মেরা picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "কিছুই কখনো মুছে যায় না",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "ইচ্ছাকৃতভাবে শান্ত একটি ফিড",
-            "body": "পড়ার সময় মেরা আপনাকে গোনে না। দুটোতেই ট্যাপ করে দেখুন প্রতিটি দৃশ্য কীভাবে শান্ত থাকে।",
-            "ask": "ফিড কেন কতগুলো খবর এসেছে তা দেখায় না?",
-            "reveal": {
-              "feed": {
-                "label": "ফিড",
-                "text": "মেরা পড়ার সময় মেরা বোতাম নড়ে, বাকি সময় স্থির থাকে। কিছু আনা হচ্ছে, এটির একমাত্র চিহ্ন এটিই।"
-              },
-              "continuous": {
-                "label": "কন্টিনিউয়াস ফিড",
-                "text": "মেরা পড়ার সময় উপরের মেরা আইকনের রং বদলায়, বাকি সময় স্থির থাকে। কিছু আনা হচ্ছে, এটির একমাত্র চিহ্ন এটিই।"
-              },
-              "sectioned": {
-                "label": "সেকশনড ফিড",
-                "text": "একই খবর তথ্য অনুযায়ী ভাগ করা, আপনার প্রোফাইলের প্রতিটি তথ্যের জন্য একটি সেকশন, আর না পড়া খবর আগে।"
-              }
-            }
+            "body": "While মেরা reads, the মেরা mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when মেরা is reading?"
           },
           "caught-up": {
             "headline": "ফুরিয়ে গেলে সমস্যা নেই",
@@ -2289,8 +2248,8 @@
             "headline": "সূত্রগুলো কোথায় থাকে",
             "body": "আপনার বেছে নেওয়া প্রতিটি প্রকাশনার জন্য একটি স্ক্রিন।",
             "steps": {
-              "0": "আপনার জন্য, তারপর প্রোফাইল, তারপর প্রকাশনা।",
-              "1": "নিবন্ধের ••• মেনুর \"পছন্দ নয়\" সঙ্গে সঙ্গে কাজ করে, সঙ্গে ফিরিয়ে নিন থাকে, এবং তারপর প্রকাশনাটি সূত্রে দেখা যায়।"
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "কোন সূত্রগুলো আমি দেখব তা কোথায় পরিচালনা করব?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "তারকা: উপরের দিকে দেখানো হয়।",
               "1": "পছন্দ নয়: আপনার ফিড থেকে লুকানো।",
-              "2": "সূত্রে গিয়ে যেকোনো একটি সরাতে পারেন।"
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "\"আগ্রহী নই\" আসলে কীভাবে কাজ করে।",
         "slides": {
           "three-shelves": {
-            "headline": "একটি স্ক্রিনে তিনটি তাক",
-            "body": "\"আগ্রহী নই\" স্ক্রিনে আপনি মেরাকে যা আটকে রাখতে বলেছেন সবকিছু থাকে।",
+            "headline": "Three places to look",
+            "body": "What you asked মেরা to keep back is in three places.",
             "steps": {
-              "0": "শব্দ এবং বিষয় যা আপনি লুকিয়েছেন।",
-              "1": "বিষয় যা আপনি কম দেখেন।",
-              "2": "সূত্র যেগুলো আপনি পছন্দ নয় হিসেবে চিহ্নিত করেছেন।"
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "আমি যা ছেঁকে বাদ দিয়েছি সবকিছু কোথায় দেখতে পারি?"
           },
@@ -2361,7 +2320,7 @@
             "body": "আপনি একটি নির্দিষ্ট জায়গার কথা শোনা বন্ধ করতে চান। আসলে কী কাজ করে?",
             "choose": {
               "type-it": {
-                "label": "ফিল্টার স্ক্রিনে জায়গার নাম লিখুন",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "সেটি জায়গা হিসেবে নয়, শব্দ হিসেবে সংরক্ষিত হয়। কাজের, তবে আপনি যা চেয়েছিলেন তার চেয়ে ঢিলেঢালা।"
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "লেখা ফিল্টার শুধু শব্দ",
-            "body": "আপনি নিজে হাতে একটি যোগ করতে পারেন এবং এটি সত্যিই কাজের: এটি একটি বাক্যাংশ যেখানেই আসুক ধরে ফেলে। তবে এটি কোনো জায়গা বা সূত্র হতে পারে না, কারণ আপনার লেখা একটি নাম প্রায় কখনোই সংরক্ষিত নামের সঙ্গে হুবহু মিলবে না।"
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "কিছু মিলিয়ে যায়, কিছু থেকে যায়",
             "body": "এটি নির্ভর করে আপনি কতটা জোর দিয়ে বলেছেন, সেটি কোথা থেকে এসেছে তার ওপর নয়।",
             "beforeAfter": {
               "before": "একটি নরম ফিল্টার, \"এটা একটু কম\", ত্রিশ দিন পরে সরে যায়। রুচি বদলায়।",
-              "after": "একটি দৃঢ় ফিল্টার (নিজে হাতে ফিল্টার যোগ করার সময় কঠোর সুইচ, বা একটি সূত্র নিঃশব্দ করা) কখনো শেষ হয় না এবং আপনি নিজে সরানো পর্যন্ত থাকে।"
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "আমি যা ছেঁকে বাদ দিই তা কি কখনো ফিরে আসে?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "আর এর বেশিরভাগই ফিরিয়ে নেওয়া যায়",
-            "body": "রেকর্ড দেখতে সেটিংস খুলুন, তারপর মেরা প্রোটোকল, তারপর আপনার প্রোফাইলের পরিবর্তন।",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "ওজন বদল, যোগ করা বিষয়, সরানো ফিল্টার: এগুলোর সাথে একটি ফিরিয়ে নিন বোতাম থাকে, যা সবকিছু ঠিক আগের অবস্থায় ফিরিয়ে দেয়।",
-              "after": "কিছু পরিবর্তন ফেরানো যায় না, এবং সেটা স্পষ্ট করে বলা থাকে: পরিষ্কার করার সময় কোনো তথ্য মুছে ফেলা বা একটি জায়গা সরিয়ে দেওয়া, যা ফিরিয়ে আনার জন্য দরকারি তথ্যও মুছে দেয়। সেগুলো লগে থাকে, পাশে কোনো ফিরিয়ে নিন বোতাম থাকে না।"
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "মেরা আমার প্রোফাইলের কিছু বদলালে আমি কীভাবে তা ফিরিয়ে নেব?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "চ্যাটে ওয়েব সার্চ চালু থাকলে মেরার সার্ভার কী পড়তে পারে?"
           },
           "the-change-log": {
-            "headline": "পরিবর্তনের লগও এখানেই থাকে",
-            "body": "আপনার প্রোফাইলের পরিবর্তন, একই স্ক্রিনে। আপনার প্রোফাইলের প্রতিটি পরিবর্তন ক্রম অনুযায়ী, নতুনটি আগে, আর যেগুলো ফেরানো যায় সেগুলোর পাশে একটি ফিরিয়ে নিন বোতাম। আপনার ফিড কোনো অদ্ভুত দিকে সরে গেলে কখন হলো তা এখান থেকেই জানা যায়।",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "কী আমার প্রোফাইল বদলাচ্ছে তা আমি কীভাবে দেখব?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "মেরা এখনও আপনার সম্পর্কে কিছু জানে না",
     "learnAbout": "আপনার প্রোফাইলে কী যায় জানুন",
-    "backToInterests": "আপনার ফিডে ফিরে যান",
     "findingStories": "মেরা এই তথ্যের জন্য গল্প খুঁজছে। প্রথমগুলো কয়েক সেকেন্ডের মধ্যে এখানে আসবে।"
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "তথ্য",
       "sources": "প্রকাশনা",
-      "viewAll": "সব {{count}}টি দেখুন",
       "factsEmpty": "এখনও কিছু নেই। আপনার জীবন সম্পর্কে মেরাকে বলুন, তাহলে এখানে দেখা যাবে।",
-      "sourcesEmpty": "কোনোটি বদলানো হয়নি। মেরা সব প্রকাশনাকে একইভাবে দেখে।",
-      "adjusted_one": "{{count}}টি বদলানো",
-      "adjusted_other": "{{count}}টি বদলানো",
       "changes": "আপনার প্রোফাইলের পরিবর্তন",
       "topicCount_one": "{{count}}টি বিষয়",
       "topicCount_other": "{{count}}টি বিষয়"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "আপনার সম্পর্কে মেরা যেসব তথ্য জানে সেগুলোর ভিত্তিতে আপনার জন্য বাছাই করা খবর। প্রতিটি কার্ডে বলা থাকে কোন তথ্যের কারণে এটি এসেছে এবং কেন এসেছে।",
-      "p2": "সব খবর এক তালিকায় ক্রমাগত ফিডে দেখানো হয়। বিভাগ ভিত্তিক ফিডে একই ধরনের খবর তথ্য অনুযায়ী ভাগ করা থাকে। খবরের ধারাগুলোতে থাকে আপনি যেগুলো অনুসরণ করেন।"
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "আপনি যেগুলো অনুসরণ করতে বেছেছেন সেই খবরগুলো। প্রতিটি খবর বিকাশের সাথে সাথে নতুন নিবন্ধ জমা করতে থাকে, এবং আপনি শেষবার দেখার পর থেকে কী নতুন তা দেখায়।",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "উদাহরণ খবর"
   },
   "feedAlgorithm": {
-    "screenTitle": "ফিড অ্যালগরিদম",
-    "intro": "নতুন খবর কীভাবে আপনার ফিডে যুক্ত হবে তা বেছে নিন। পরিবর্তনের পর আপনার ফিড আবার শুরু থেকে দেখাবে।",
-    "autoTitle": "নতুন খবর আসার সাথে সাথে যোগ করুন",
-    "autoHint": "চালু থাকলে নতুন খবর আপনি যা পড়ছেন তার নিচে ফিডে যোগ হবে। বন্ধ থাকলে নতুন খবরের বোতামে ট্যাপ বা রিফ্রেশ না করা পর্যন্ত অপেক্ষা করবে।"
+    "autoTitle": "নতুন খবর আসার সাথে সাথে যোগ করুন"
   },
   "browser": {
     "close": "বন্ধ করুন",

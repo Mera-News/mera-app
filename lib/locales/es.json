@@ -173,12 +173,6 @@
     "statsSyncAnalysing_other": "{{formatted}} artículos se están analizando para ti,",
     "statsSyncFrom_one": "de {{formatted}} publicado en las últimas 24 horas.",
     "statsSyncFrom_other": "de {{formatted}} publicados en las últimas 24 horas.",
-    "view": {
-      "a11y": "Vista: {{view}}. Cambiar la vista",
-      "continuous": "Feed continuo",
-      "sectioned": "Feed por secciones",
-      "title": "Vista"
-    },
     "statsZeroFetched": "Mera aún no pudo obtener ningún artículo. Seguirá intentándolo. Si esto sigue pasando, contacta con soporte.",
     "statsZeroAnalysedTail": "pero Mera aún no pudo analizar ninguno para ti. Seguirá intentándolo. Si esto sigue pasando, contacta con soporte.",
     "statsZeroRelevantTail": "pero ninguno parece relevante todavía. Revisa tu perfil o contacta con soporte.",
@@ -207,12 +201,10 @@
       "upgradeBodyIndividual_other": "Profesional lee {{count}} veces más cada día."
     },
     "show": {
-      "title": "Mostrar",
       "all": "Todos",
       "picks": "Selección de Mera",
       "unread": "No leídos por Mera",
       "a11y": "Mostrando {{show}}",
-      "sectionedNote": "Disponible en el Feed continuo",
       "announce_one": "Mostrando {{show}}, {{formatted}} artículo",
       "announce_other": "Mostrando {{show}}, {{formatted}} artículos",
       "emptyPicks": "Mera aún no ha elegido nada para ti.",
@@ -1107,16 +1099,9 @@
     "pageRemoved": "{{name}} se quitó de Explorar"
   },
   "forYou": {
-    "headlineSectionGlobal": "Titulares del mundo",
-    "headlineSectionCountry": "Titulares de {{country}}",
-    "nextSection": "Siguiente: {{title}}",
-    "sectionPrefix": "Noticias sobre:",
     "emptySection": {
-      "awaiting": "Buscando noticias sobre esto. Aparecerán tras la próxima actualización.",
-      "none": "Todavía no hay ninguna noticia que encaje lo bastante con esto."
-    },
-    "sectionViewAll_one": "Ver {{count}} historia",
-    "sectionViewAll_other": "Ver todas las {{count}} historias"
+      "awaiting": "Buscando noticias sobre esto. Aparecerán tras la próxima actualización."
+    }
   },
   "feedStatus": {
     "idle": "Al día",
@@ -1155,7 +1140,6 @@
     "alreadyTrackingTitle": "Ya estás siguiendo esto",
     "alreadyTrackingBody": "No puedes seguir esta historia dos veces. Dejar de seguirla eliminaría todo lo guardado para ella.",
     "goToStoryAction": "Ir a la historia",
-    "emptyCta": "Ir a Noticias",
     "followChatIntro": "Cuéntame qué te gustaría seguir y lo configuraré.",
     "removeMemberAction": "No es parte de esta historia",
     "removeMemberConfirmTitle": "¿Quitar este artículo?",
@@ -1553,21 +1537,14 @@
     "pleaseWait": "Espera un momento"
   },
   "facts": {
-    "screenTitle": "Hechos",
-    "screenSubtitle": "Tu perfil es para lo que te afecta. Lo demás, sígalo. Toca un hecho para ver sus temas y sus historias.",
     "addFact": "Añadir un hecho",
     "page": {
       "edit": "Editar",
       "impactfulEmpty": "Aún no hay historias de este hecho en las últimas 48 horas.",
-      "impactfulHint": "Historias que Mera eligió para ti por este hecho.",
       "menuA11y": "Editar o eliminar este hecho",
       "new": "Nuevo",
       "nextInterest": "Siguiente hecho",
-      "reach_one": "{{count}} historia en las últimas 48 horas",
-      "reach_other": "{{count}} historias en las últimas 48 horas",
-      "recentTab": "Artículos recientes",
       "removeChipA11y": "Quitar {{text}}",
-      "showLessHint": "Mera muestra menos historias sobre estos. Quita uno para verlo como antes.",
       "showLessOf": "Mostrar menos de",
       "showLessPlaceholder": "Añade un tema",
       "stillLooking": "Mera está buscando más temas",
@@ -1580,8 +1557,6 @@
       "filterSuggested": "Sugeridas",
       "filterDiscarded": "Descartadas",
       "filterA11y": "Mostrar historias: {{filter}}",
-      "allHint": "Todas las historias que este hecho encontró en las últimas 48 horas.",
-      "discardedHint": "Encontradas a través de este hecho y dejadas fuera de tu feed: no son relevantes, las ocultan tus filtros o ya se leyeron.",
       "discardedEmpty": "Aún no hay nada dejado fuera de tu feed para este hecho.",
       "deleteTopicA11y": "Eliminar {{topic}}",
       "deleteTopicTitle": "¿Eliminar tema?",
@@ -1664,10 +1639,8 @@
     "appearanceLight": "Claro",
     "appearanceTitle": "Apariencia",
     "blurHint": "Suaviza las imágenes de los artículos en toda la app.",
-    "minimapHint": "Una franja de líneas cortas a la izquierda del Feed: blancas para las tarjetas que ya viste, naranjas para las nuevas. Arrástrala para saltar.",
     "minimapTitle": "Minimapa del Feed",
     "openOn": "Abrir en",
-    "sectionFeed": "Feed",
     "meraButtonTitle": "Botón de Mera",
     "meraButtonHint": "Elige el color del botón flotante de Mera. Se mantiene igual en el modo claro y en el oscuro."
   },
@@ -1854,7 +1827,7 @@
             "steps": {
               "0": "Hablas con Mera y ella escucha los trozos duraderos.",
               "1": "Le dices directamente: 'Me mudé a Lisboa.'",
-              "2": "Las añades o quitas tú mismo en Para ti, en la página de Perfil."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1879,11 +1852,11 @@
           },
           "importance": {
             "headline": "Algunos datos importan más que otros",
-            "body": "En Para ti, abre Perfil y luego tus datos, y toca cualquier cosa que Mera sepa de ti para cambiar su nivel en el feed, reformularla o quitarla. Bajar su peso es más suave que borrarla, y normalmente es mejor primer paso.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "¿Cómo cambio la importancia de uno de mis datos?"
           },
           "your-profile": {
-            "body": "Todo lo que Mera usa para encontrar lo que te afecta, en un solo lugar. Toca cada elemento.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Tu perfil",
             "reveal": {
               "facts": {
@@ -1899,7 +1872,7 @@
                 "text": "Temas que rechazaste dentro de un hecho. Mera muestra menos historias sobre ellos."
               },
               "sources": {
-                "label": "Fuentes",
+                "label": "Publications",
                 "text": "Publicaciones que prefieres, las que ocultaste de tus Noticias y las que pagas."
               }
             }
@@ -1925,9 +1898,9 @@
         "subtitle": "Dónde viven las historias del día, y cómo se mueven.",
         "slides": {
           "two-lists": {
-            "headline": "Dos vistas, un Feed",
-            "body": "El Feed muestra las historias que Mera eligió para ti. El feed continuo es una sola lista larga, con lo más relevante arriba. El feed por secciones agrupa las mismas historias por hecho. Historias, a un deslizamiento, guarda las historias en desarrollo que sigues.",
-            "ask": "¿Cuál es la diferencia entre Feed continuo y Feed por secciones?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Nada se elimina nunca",
@@ -1975,23 +1948,8 @@
           },
           "quiet-by-design": {
             "headline": "Un feed silencioso a propósito",
-            "body": "Mera no te llena de contadores mientras lees. Toca ambos para ver cómo se mantiene tranquila cada vista.",
-            "ask": "¿Por qué Noticias no muestra cuántas historias han entrado?",
-            "reveal": {
-              "feed": {
-                "label": "Noticias",
-                "text": "El botón de Mera se mueve mientras Mera lee y se queda quieto el resto del tiempo. Es la única señal de que se está descargando algo."
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "Feed continuo",
-                "text": "El icono de Mera de arriba cambia de color mientras Mera lee y se queda quieto el resto del tiempo. Es la única señal de que se está obteniendo algo."
-              },
-              "sectioned": {
-                "label": "Feed por secciones",
-                "text": "Las mismas historias agrupadas por hecho, con una sección para cada hecho de tu perfil y las no leídas primero."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           }
         }
       },
@@ -2175,8 +2133,8 @@
             "headline": "Dónde viven las fuentes",
             "body": "Una sola pantalla para cada publicación que elegiste.",
             "steps": {
-              "0": "Para ti, luego Perfil, luego Publicaciones.",
-              "1": "\"No preferida\" en el menú ••• de un artículo surte efecto al momento, con Deshacer, y después la publicación aparece en Fuentes."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "¿Dónde gestiono qué fuentes veo?"
           },
@@ -2209,7 +2167,7 @@
             "steps": {
               "0": "Estrella: se muestra más arriba.",
               "1": "No preferida: oculta de tus Noticias.",
-              "2": "Puedes quitar cualquiera de las dos en Fuentes."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2229,12 +2187,12 @@
         "subtitle": "Cómo funciona realmente 'no interesado'.",
         "slides": {
           "three-shelves": {
-            "headline": "Tres estantes en una pantalla",
-            "body": "La pantalla No interesado contiene todo lo que has pedido que Mera guarde.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Palabras y cosas que has ocultado.",
-              "1": "Temas que ves menos.",
-              "2": "Fuentes que marcaste como No preferida."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "¿Dónde puedo ver todo lo que he filtrado?"
           },
@@ -2247,7 +2205,7 @@
             "body": "Quieres dejar de escuchar sobre un lugar particular. ¿Qué realmente funciona?",
             "choose": {
               "type-it": {
-                "label": "Escribe el nombre del lugar en la pantalla de filtro",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Eso se almacena como palabras en lugar de como un lugar. Útil, pero más suelto de lo que quiso decir."
               },
               "from-an-article": {
@@ -2258,14 +2216,14 @@
           },
           "typed-is-words-only": {
             "headline": "Los filtros escritos son solo palabras",
-            "body": "Puedes agregar uno a mano y es genuinamente útil: atrapa una frase donde quiera que aparezca. Simplemente no puede ser un lugar o una fuente, porque un nombre que escribiste casi nunca se alinearía exactamente con el almacenado."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Algunos se desvanecen, algunos se quedan",
             "body": "Depende de cuán firmemente lo dijergas, no de dónde vino.",
             "beforeAfter": {
               "before": "Un filtro suave, 'un poco menos de esto', se aparta después de treinta días. Los gustos avanzan.",
-              "after": "Uno firme (el cambio duro cuando agregas un filtro a mano, o silencias una fuente) no tiene caducidad en absoluto y se queda hasta que lo quites tú mismo."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "¿Las cosas que filtro alguna vez vuelven?"
           }
@@ -2328,10 +2286,10 @@
           },
           "take-it-back": {
             "headline": "Y la mayoría se puede devolver",
-            "body": "Para ver el registro, abre Ajustes, luego Mera Protocol y luego Cambios en tu perfil.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Un cambio de peso, un tema agregado, un filtro que removiste: estos llevan un Revertir que pone las cosas exactamente como estaban.",
-              "after": "Algunos no se pueden deshacer y lo dicen: eliminar un dato durante una limpieza, o quitar un lugar, tira lo que se necesitaría para restaurarlo. Esos se sientan en el registro sin Revertir al lado."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "¿Cómo deshago algo que Mera cambió en mi perfil?"
           }
@@ -2384,8 +2342,8 @@
             "ask": "¿Qué puede leer el servidor de Mera cuando la búsqueda web en el chat está activada?"
           },
           "the-change-log": {
-            "headline": "El registro de cambios vive aquí también",
-            "body": "Cambios en tu perfil, en la misma pantalla. Cada cambio a tu perfil en orden, más nuevo primero, con un Revertir en los que se pueden deshacer. Si tu feed ha derivado a algún lugar extraño, aquí es donde descubres cuándo sucedió.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "¿Cómo veo qué ha estado cambiando mi perfil?"
           }
         }
@@ -2937,7 +2895,6 @@
   "interests": {
     "emptyTitle": "Mera todavía no te conoce",
     "learnAbout": "Descubre qué va en tu perfil",
-    "backToInterests": "Volver a tu feed",
     "findingStories": "Mera está buscando historias para este hecho. Las primeras aparecen aquí en unos segundos."
   },
   "world": {
@@ -3073,11 +3030,7 @@
     "profile": {
       "facts": "Hechos",
       "sources": "Publicaciones",
-      "viewAll": "Ver los {{count}}",
       "factsEmpty": "Todavía nada. Cuéntale a Mera sobre tu vida y aparecerá aquí.",
-      "sourcesEmpty": "No se ha ajustado ninguna. Mera trata todas las publicaciones por igual.",
-      "adjusted_one": "{{count}} ajustado",
-      "adjusted_other": "{{count}} ajustados",
       "changes": "Cambios en tu perfil",
       "topicCount_one": "{{count}} tema",
       "topicCount_other": "{{count}} temas"
@@ -3247,7 +3200,7 @@
   "explainer": {
     "feed": {
       "p1": "Noticias elegidas para ti a partir de los hechos que Mera sabe sobre ti. Cada tarjeta indica qué hecho la trajo y por qué está aquí.",
-      "p2": "El feed continuo muestra todas las historias en una sola lista. El feed por secciones agrupa las mismas historias por hecho. Historias guarda las que sigues."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Historias que elegiste seguir. Cada una sigue recopilando artículos nuevos a medida que avanza, y muestra lo nuevo desde la última vez que la miraste.",
@@ -3325,10 +3278,7 @@
     "storiesLabel": "Historias de ejemplo"
   },
   "feedAlgorithm": {
-    "screenTitle": "Algoritmo del Feed",
-    "intro": "Elige cómo se agregan las historias nuevas a tu Feed. Después de un cambio, tu Feed vuelve a empezar desde arriba.",
-    "autoTitle": "Agregar historias nuevas a medida que llegan",
-    "autoHint": "Activado: las historias nuevas se agregan a tu Feed debajo de lo que estás leyendo. Desactivado: esperan hasta que toques el botón de historias nuevas o actualices tu Feed."
+    "autoTitle": "Agregar historias nuevas a medida que llegan"
   },
   "browser": {
     "close": "Cerrar",

@@ -173,12 +173,6 @@
     "statsSyncAnalysing_other": "{{formatted}} makale senin için analiz ediliyor,",
     "statsSyncFrom_one": "son 24 saatte yayımlanan {{formatted}} arasından.",
     "statsSyncFrom_other": "son 24 saatte yayımlanan {{formatted}} arasından.",
-    "view": {
-      "a11y": "Görünüm: {{view}}. Görünümü değiştir",
-      "continuous": "Sürekli akış",
-      "sectioned": "Bölümlü akış",
-      "title": "Görünüm"
-    },
     "statsZeroFetched": "Mera henüz hiç makale getiremedi. Denemeye devam edecek. Bu durum sürerse destek ekibiyle iletişime geç.",
     "statsZeroAnalysedTail": "ama Mera henüz senin için hiçbirini analiz edemedi. Denemeye devam edecek. Bu durum sürerse destek ekibiyle iletişime geç.",
     "statsZeroRelevantTail": "ama henüz hiçbiri alakalı görünmüyor. Profilini gözden geçir veya destek ekibiyle iletişime geç.",
@@ -205,12 +199,10 @@
       "upgradeBodyIndividual_other": "Profesyonel her gün {{count}} kat daha fazla okur."
     },
     "show": {
-      "title": "Göster",
       "all": "Tümü",
       "picks": "Mera'nın seçtikleri",
       "unread": "Mera tarafından okunmadı",
       "a11y": "{{show}} gösteriliyor",
-      "sectionedNote": "Sürekli akışta kullanılabilir",
       "announce_one": "{{show}} gösteriliyor, {{formatted}} makale",
       "announce_other": "{{show}} gösteriliyor, {{formatted}} makale",
       "emptyPicks": "Mera senin için henüz bir şey seçmedi.",
@@ -1102,16 +1094,9 @@
     "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı"
   },
   "forYou": {
-    "headlineSectionGlobal": "Dünya haberleri",
-    "headlineSectionCountry": "{{country}} haberleri",
-    "nextSection": "Sonraki: {{title}}",
-    "sectionPrefix": "Haberler:",
     "emptySection": {
-      "awaiting": "Bununla ilgili haberler aranıyor. Bir sonraki yenilemeden sonra görünecekler.",
-      "none": "Henüz buraya yeterince uyan bir haber yok."
-    },
-    "sectionViewAll_one": "{{count}} haberi gör",
-    "sectionViewAll_other": "Tüm {{count}} haberi gör"
+      "awaiting": "Bununla ilgili haberler aranıyor. Bir sonraki yenilemeden sonra görünecekler."
+    }
   },
   "feedStatus": {
     "idle": "Güncel",
@@ -1148,7 +1133,6 @@
     "updatesBadge_one": "{{count}} yeni",
     "updatesBadge_other": "{{count}} yeni",
     "endedLabel": "Sona erdi",
-    "emptyCta": "Akışa Git",
     "trackChatSeed": "Bu haberi takip etmek istiyorum.",
     "alreadyTrackingTitle": "Bunu zaten takip ediyorsun",
     "alreadyTrackingBody": "Bu haberi iki kez takip edemezsin. Takibi bırakmak, bunun için kaydedilmiş her şeyi silecektir.",
@@ -1547,21 +1531,14 @@
     "pleaseWait": "Lütfen bekleyin"
   },
   "facts": {
-    "screenTitle": "Bilgilerin",
-    "screenSubtitle": "Profiliniz sizi ilgilendirenler içindir. Gerisi için takip etmeniz yeterli. Konularını ve haberlerini görmek için bir gerçeğe dokunun.",
     "addFact": "Bilgi ekle",
     "page": {
       "edit": "Düzenle",
       "impactfulEmpty": "Son 48 saatte bu bilgi için henüz haber yok.",
-      "impactfulHint": "Bu bilgi yüzünden sizin için seçilen haberler.",
       "menuA11y": "Bu bilgiyi düzenle ya da sil",
       "new": "Yeni",
       "nextInterest": "Sonraki gerçek",
-      "reach_one": "Son 48 saatte {{count}} haber",
-      "reach_other": "Son 48 saatte {{count}} haber",
-      "recentTab": "Son makaleler",
       "removeChipA11y": "{{text}} kaldır",
-      "showLessHint": "Mera bunlarla ilgili daha az haber gösterir. Birini kaldırırsanız eskisi gibi görünür.",
       "showLessOf": "Daha az göster",
       "showLessPlaceholder": "Bir konu ekleyin",
       "stillLooking": "Mera daha fazla konu arıyor",
@@ -1574,8 +1551,6 @@
       "filterSuggested": "Önerilen",
       "filterDiscarded": "Dışarıda bırakılan",
       "filterA11y": "Haberleri göster: {{filter}}",
-      "allHint": "Bu bilginin son 48 saatte bulduğu her haber.",
-      "discardedHint": "Bu bilgi üzerinden bulundu ve akışınızın dışında bırakıldı: ilgili değil, filtreleriniz tarafından gizlendi ya da zaten okundu.",
       "discardedEmpty": "Bu bilgi için akışınızın dışında bırakılan bir şey henüz yok.",
       "deleteTopicA11y": "{{topic}} sil",
       "deleteTopicTitle": "Konu silinsin mi?",
@@ -1658,10 +1633,8 @@
     "appearanceLight": "Açık",
     "appearanceTitle": "Görünüm",
     "blurHint": "Uygulama genelinde makale görsellerini yumuşatır.",
-    "minimapHint": "Akışın solunda kısa çizgilerden oluşan bir şerit: görülen kartlar beyaz, yeniler turuncu. Atlamak için sürükleyin.",
     "minimapTitle": "Akış mini haritası",
     "openOn": "Açılış sayfası",
-    "sectionFeed": "Akış",
     "meraButtonTitle": "Mera düğmesi",
     "meraButtonHint": "Yüzen Mera düğmesinin rengini seçin. Açık ve koyu modda aynı kalır."
   },
@@ -1848,7 +1821,7 @@
             "steps": {
               "0": "Sen Mera'yla konuşuyorsun ve o dayanıklı bitleri dinliyor.",
               "1": "Bunu açık söylüyorsun: \"Lizbon'a taşındım.\"",
-              "2": "Bunları Sana Özel bölümünde, Profil sayfasında kendin ekleyip kaldırırsın."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1873,11 +1846,11 @@
           },
           "importance": {
             "headline": "Bazı gerçekler diğerlerinden daha önemli",
-            "body": "Sana Özel bölümünde Profil'i, ardından gerçeklerini aç ve Mera hakkında bir şey biliyorsa ona dokunarak akış düzeyini ayarla, yeniden yaz veya kaldır. Bir şeyi azaltmak silmekten daha nazik bir yoldur ve genellikle ilk tercih olmalıdır.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Gerçeklerinden birinin ne kadar önemli olduğunu nasıl değiştirebilirim?"
           },
           "your-profile": {
-            "body": "Mera’nın sizi ilgilendireni bulmak için kullandığı her şey tek bir yerde. Her birine dokunun.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Profiliniz",
             "reveal": {
               "facts": {
@@ -1893,7 +1866,7 @@
                 "text": "Bir bilginin içinde reddettiğiniz konular. Mera bunlarla ilgili daha az haber gösterir."
               },
               "sources": {
-                "label": "Kaynaklar",
+                "label": "Publications",
                 "text": "Tercih ettiğiniz, Akışınızdan gizlediğiniz ve ücretini ödediğiniz yayınlar."
               }
             }
@@ -1919,9 +1892,9 @@
         "subtitle": "Günün hikayelerinin yaşadığı ve nasıl hareket ettiği.",
         "slides": {
           "two-lists": {
-            "headline": "İki görünüm, tek Akış",
-            "body": "Akış, Mera'nın sizin için seçtiği haberleri gösterir. Sürekli akış, en ilgili olanlar üstte olan tek uzun bir listedir. Bölümlü akış aynı haberleri bilgiye göre gruplar. Bir kaydırma uzaklıkta olan Haberler, takip ettiğiniz gelişmekte olan haberleri tutar.",
-            "ask": "Sürekli akış ile Bölümlü akış arasındaki fark nedir?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Hiçbir şey hiçbir zaman kaldırılmaz",
@@ -1969,23 +1942,8 @@
           },
           "quiet-by-design": {
             "headline": "Bilerek sessiz bir akış",
-            "body": "Mera, siz okurken size sayaç göstermez. Her görünümün nasıl sakin kaldığını görmek için ikisine de dokunun.",
-            "ask": "Akış neden kaç haberin geldiğini göstermiyor?",
-            "reveal": {
-              "feed": {
-                "label": "Akış",
-                "text": "Mera düğmesi, Mera okurken hareket eder ve geri kalan zamanda sabit durur. Bir şeyin getirildiğini gösteren tek işaret budur."
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "Sürekli akış",
-                "text": "Mera okurken üstteki Mera simgesi renk değiştirir, geri kalan zamanda sabit durur. Bir şeyin getirildiğini gösteren tek işaret budur."
-              },
-              "sectioned": {
-                "label": "Bölümlü akış",
-                "text": "Aynı haberler gerçeğe göre gruplanmış: profilinizdeki her gerçek için bir bölüm, okunmamış haberler önce."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           }
         }
       },
@@ -2169,8 +2127,8 @@
             "headline": "Kaynaklar nerede yaşıyor",
             "body": "Seçtiğiniz her yayın için tek bir ekran.",
             "steps": {
-              "0": "Sana Özel, ardından Profil, ardından Yayınlar.",
-              "1": "Bir makalenin ••• menüsündeki \"Tercih edilmeyen\" hemen uygulanır, Geri Al seçeneği sunulur ve yayın Kaynaklar bölümünde görünür."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Hangi kaynakları gördüğümü nereden yönetirim?"
           },
@@ -2203,7 +2161,7 @@
             "steps": {
               "0": "Yıldız: daha yukarıda gösterilir.",
               "1": "Tercih edilmeyen: Akışınızdan gizlenir.",
-              "2": "Bunlardan birini veya ikisini de Kaynaklar bölümünden kaldırabilirsiniz."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2223,12 +2181,12 @@
         "subtitle": "\"İlgilenmiyorum\" nasıl gerçekten çalışıyor.",
         "slides": {
           "three-shelves": {
-            "headline": "Bir ekrandaki üç raf",
-            "body": "İlgilenmiyorum ekranı onu tutmak istediğiniz her şeyi tutar.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Kelimeler ve gizlediğiniz şeyler.",
-              "1": "Daha az gördüğü konular.",
-              "2": "Tercih edilmeyen olarak işaretlediğiniz kaynaklar."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Filtreleyenin tümünü nerede görebilirim?"
           },
@@ -2241,7 +2199,7 @@
             "body": "Belirli bir yer hakkında duymak istemediğiniz duymak istermisiniz. Gerçekten ne çalışıyor?",
             "choose": {
               "type-it": {
-                "label": "Filtre ekranına yer adını yazın",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Bu kelimeler yerine depolanır. Faydalı ama gevşek istediğinden."
               },
               "from-an-article": {
@@ -2252,14 +2210,14 @@
           },
           "typed-is-words-only": {
             "headline": "Yazılan filtreler sözcüklerdir",
-            "body": "Bir tanesini elle ekleyebilir ve gerçekten faydalıdır: herhangi bir yerde görünen bir ifadeyi yakalar. Yalnızca yer veya kaynak olamaz, çünkü yazılan ad depolananla neredeyse hiçbir zaman sıralanmaz."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Bazı solarlar, bazıları kalır",
             "body": "Nereye geldiğine bağlı değil, ne kadar sıkı söylediğinize bağlıdır.",
             "beforeAfter": {
               "before": "Bir yumuşak filtre, \"Bu konuda biraz daha az\", otuz gün sonra ayakkabı girer. Beğeniler taşır.",
-              "after": "Sert bir (elle filtre eklediğinizde veya kaynağı sessize aldığınızda sert anahtar) hiç son tarihi olmaz ve siz onu kendiniz kaldırıncaya kadar kalır."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Filtrelediğim şeyler geri gelir mi?"
           }
@@ -2322,10 +2280,10 @@
           },
           "take-it-back": {
             "headline": "Çoğu geri alınabilir",
-            "body": "Kaydı görmek için Ayarlar'ı, ardından Mera Protokolü'nü, ardından Profilinizdeki değişiklikleri açın.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Ağırlık değişikliği, eklenen konu, kaldırdığı filtre: bunlar tam olarak nasıl geri koydukları bir Geri Al taşıyoruz.",
-              "after": "Birkaçı geri alınamaz ve söyleyin: temizleme sırasında bir gerçeği silmek veya yer kaldırma, geri koymak için gerekli olanları atar. Onlar hiçbir Geri Al yanında oturum günlüğünde oturuyoruz."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Profilimdeki Mera değiştirdiği bir şeyi nasıl geri alabilirim?"
           }
@@ -2378,8 +2336,8 @@
             "ask": "Sohbette web araması açıkken Mera'nın sunucusu neyi okuyabilir?"
           },
           "the-change-log": {
-            "headline": "Değişim günlüğü burada da yaşıyor",
-            "body": "Profilinizdeki değişiklikler, aynı ekranda. Her profil değişiklik sipariş, en yeni ilk, geri alanlar Geri Al ile. Akışın garip yere sürüklenmişse, orada olmuş oldu bulmak.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Profilimi neyin değiştirdiğini nasıl görebilirim?"
           }
         }
@@ -2931,7 +2889,6 @@
   "interests": {
     "emptyTitle": "Mera sizi henüz tanımıyor",
     "learnAbout": "Profilinize neyin gireceğini öğrenin",
-    "backToInterests": "Akışınıza dönün",
     "findingStories": "Mera bu gerçek için haberler buluyor. İlk haberler birkaç saniye içinde burada görünür."
   },
   "world": {
@@ -3067,11 +3024,7 @@
     "profile": {
       "facts": "Gerçekler",
       "sources": "Yayınlar",
-      "viewAll": "{{count}} öğenin tümünü gör",
       "factsEmpty": "Henüz bir şey yok. Mera’ya hayatınızı anlatın, burada görünsün.",
-      "sourcesEmpty": "Hiçbiri ayarlanmadı. Mera tüm yayınlara eşit davranır.",
-      "adjusted_one": "{{count}} ayarlandı",
-      "adjusted_other": "{{count}} ayarlandı",
       "changes": "Profilinizdeki değişiklikler",
       "topicCount_one": "{{count}} konu",
       "topicCount_other": "{{count}} konu"
@@ -3241,7 +3194,7 @@
   "explainer": {
     "feed": {
       "p1": "Bilgilerinize dayanarak sizin için seçilen haberler. Her kart, hangi bilginin bu haberi getirdiğini ve neden burada olduğunu gösterir.",
-      "p2": "Sürekli akış tüm haberleri tek bir listede gösterir. Bölümlü akış aynı haberleri bilgiye göre gruplar. Haberler, takip ettiğiniz hikayeleri tutar."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Takip etmeyi seçtiğiniz haberler. Her biri geliştikçe yeni makaleler toplamaya devam eder ve son bakışınızdan beri neyin yeni olduğunu gösterir.",
@@ -3319,10 +3272,7 @@
     "storiesLabel": "Örnek haberler"
   },
   "feedAlgorithm": {
-    "screenTitle": "Akış algoritması",
-    "intro": "Yeni hikayelerin Akışına nasıl ekleneceğini seç. Bir değişiklikten sonra Akışın en baştan başlar.",
-    "autoTitle": "Yeni hikayeleri geldikçe ekle",
-    "autoHint": "Açık: Yeni hikayeler, Akışında okuduğun yerin altına eklenir. Kapalı: Yeni hikayeler düğmesine dokunana veya Akışını yenileyene kadar bekler."
+    "autoTitle": "Yeni hikayeleri geldikçe ekle"
   },
   "browser": {
     "close": "Kapat",

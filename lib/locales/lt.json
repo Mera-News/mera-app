@@ -229,12 +229,6 @@
     "statsZeroFetched": "Mera dar nepavyko gauti nė vieno straipsnio. Ji bandys toliau. Jei taip vyksta nuolat, kreipkitės į pagalbos tarnybą.",
     "statsZeroAnalysedTail": "bet Mera dar negalėjo jums išanalizuoti nė vieno. Ji bandys toliau. Jei taip vyksta nuolat, kreipkitės į pagalbos tarnybą.",
     "statsZeroRelevantTail": "bet kol kas nė vienas neatrodo aktualus. Peržiūrėkite savo profilį arba kreipkitės į pagalbos tarnybą.",
-    "view": {
-      "a11y": "Rodinys: {{view}}. Keisti rodinį",
-      "continuous": "Nenutrūkstamas srautas",
-      "sectioned": "Srautas pagal skyrius",
-      "title": "Rodinys"
-    },
     "syncFailed": {
       "start": "Nepavyko pradėti jūsų srauto atnaujinimo. Patraukite žemyn, kad bandytumėte dar kartą.",
       "fetch": "Nepavyko ieškoti naujų straipsnių. Patraukite žemyn, kad bandytumėte dar kartą.",
@@ -264,12 +258,10 @@
       "upgradeBodyIndividual_other": "Professional skaito {{count}} kartų daugiau kasdien."
     },
     "show": {
-      "title": "Rodyti",
       "all": "Visi",
       "picks": "Mera pasirinkimai",
       "unread": "Mera neperskaitė",
       "a11y": "Rodoma: {{show}}",
-      "sectionedNote": "Galima nenutrūkstamame rodinyje",
       "announce_one": "Rodoma: {{show}}, {{formatted}} straipsnis",
       "announce_few": "Rodoma: {{show}}, {{formatted}} straipsniai",
       "announce_many": "Rodoma: {{show}}, {{formatted}} straipsnių",
@@ -601,18 +593,9 @@
     "pageRemoved": "{{name}} pašalintas iš Naršyti"
   },
   "forYou": {
-    "headlineSectionGlobal": "Pagrindinės naujienos pasaulyje",
-    "headlineSectionCountry": "Pagrindinės naujienos: {{country}}",
-    "nextSection": "Toliau: {{title}}",
-    "sectionPrefix": "Naujienos apie:",
     "emptySection": {
-      "awaiting": "Ieškau straipsnių apie tai. Jie pasirodys po kito atnaujinimo.",
-      "none": "Čia dar nėra straipsnio, kuris pakankamai tiksliai atitiktų temą, kad būtų rodomas."
-    },
-    "sectionViewAll_one": "Peržiūrėti {{count}} straipsnį",
-    "sectionViewAll_few": "Peržiūrėti {{count}} straipsnius",
-    "sectionViewAll_many": "Peržiūrėti {{count}} straipsnio",
-    "sectionViewAll_other": "Peržiūrėti visus {{count}} straipsnių"
+      "awaiting": "Ieškau straipsnių apie tai. Jie pasirodys po kito atnaujinimo."
+    }
   },
   "feedStatus": {
     "idle": "Atnaujinta",
@@ -650,7 +633,6 @@
     "updatesBadge_one": "{{count}} naujas",
     "updatesBadge_other": "{{count}} naujų",
     "endedLabel": "Baigta",
-    "emptyCta": "Eiti į srautą",
     "trackChatSeed": "Noriu sekti šią istoriją.",
     "alreadyTrackingTitle": "Šią istoriją jau sekate",
     "alreadyTrackingBody": "Tos pačios istorijos sekti du kartus negalima. Nustojus ją sekti, visa jai išsaugota informacija bus ištrinta.",
@@ -1876,23 +1858,14 @@
     "pleaseWait": "Palaukite"
   },
   "facts": {
-    "screenTitle": "Faktai",
-    "screenSubtitle": "Jūsų profilis skirtas tam, kas jus veikia. Viską kita tiesiog sekite. Palieskite faktą, kad pamatytumėte jo temas ir naujienas.",
     "addFact": "Pridėti faktą",
     "page": {
       "edit": "Redaguoti",
       "impactfulEmpty": "Per paskutines 48 valandas šiam faktui naujienų dar nėra.",
-      "impactfulHint": "Naujienos, kurias Mera parinko jums dėl šio fakto.",
       "menuA11y": "Redaguoti arba ištrinti šį faktą",
       "new": "Naujas",
       "nextInterest": "Kitas faktas",
-      "reach_one": "{{count}} naujiena per paskutines 48 valandas",
-      "reach_few": "{{count}} naujienos per paskutines 48 valandas",
-      "reach_many": "{{count}} naujienos per paskutines 48 valandas",
-      "reach_other": "{{count}} naujienų per paskutines 48 valandas",
-      "recentTab": "Naujausi straipsniai",
       "removeChipA11y": "Pašalinti: {{text}}",
-      "showLessHint": "Mera rodo mažiau naujienų apie tai. Pašalinkite vieną, kad vėl matytumėte kaip anksčiau.",
       "showLessOf": "Rodyti mažiau apie",
       "showLessPlaceholder": "Pridėti temą",
       "stillLooking": "Mera ieško daugiau temų",
@@ -1907,8 +1880,6 @@
       "filterSuggested": "Siūlomos",
       "filterDiscarded": "Atmestos",
       "filterA11y": "Rodyti {{filter}} naujienas",
-      "allHint": "Kiekviena naujiena, kurią šis faktas rado per paskutines 48 valandas.",
-      "discardedHint": "Rasta per šį faktą, bet nerodoma jūsų sraute: neaktuali, paslėpta filtrais arba jau perskaityta.",
       "discardedEmpty": "Dėl šio fakto kol kas nieko nepaslėpta nuo jūsų srauto.",
       "deleteTopicA11y": "Ištrinti: {{topic}}",
       "deleteTopicTitle": "Ištrinti temą?",
@@ -1991,10 +1962,8 @@
     "appearanceLight": "Šviesus",
     "appearanceTitle": "Išvaizda",
     "blurHint": "Visoje programoje sušvelnina straipsnių nuotraukas.",
-    "minimapHint": "Trumpų linijų juosta kairėje Srauto pusėje. Baltos linijos rodo matytas korteles, oranžinės naujas. Vilkite ją, kad peršoktumėte.",
     "minimapTitle": "Srauto mini žemėlapis",
     "openOn": "Atidaryti su",
-    "sectionFeed": "Srautas",
     "meraButtonTitle": "Mera mygtukas",
     "meraButtonHint": "Pasirinkite plaukiojančio Mera mygtuko spalvą. Ji išlieka ta pati šviesiame ir tamsiame režime."
   },
@@ -2069,7 +2038,7 @@
             "steps": {
               "0": "Kalbate su Mera, o ji klausosi ilgalaikių dalykų.",
               "1": "Pasakote tiesiai: „Persikrausčiau į Lisabona.“",
-              "2": "Pridedi ar pašalini juos pats skiltyje Tau, Profilio puslapyje."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -2094,11 +2063,11 @@
           },
           "importance": {
             "headline": "Kai kurie faktai svarbesni nei kiti",
-            "body": "Skiltyje Tau atidaryk Profilį, tada savo faktus, ir palieski bet ką, ką Mera apie tave žino, kad nustatytum jo srovės lygį, perrašytum ar pašalintum. Atsisakyti kažko švelniau nei ištrinti, ir dažniausiai tai geresnis pirmas žingsnis.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Kaip pakeisti, kiek svarbus man yra vienas iš mano faktų?"
           },
           "your-profile": {
-            "body": "Viskas, ką Mera naudoja, kad surastų, kas jus veikia, vienoje vietoje. Palieskite kiekvieną.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Jūsų profilis",
             "reveal": {
               "facts": {
@@ -2114,7 +2083,7 @@
                 "text": "Temos, kurias išjungėte fakto viduje. Mera rodo mažiau istorijų apie jas."
               },
               "sources": {
-                "label": "Šaltiniai",
+                "label": "Publications",
                 "text": "Leidiniai, kuriuos pasirenkate, tie, kuriuos paslėpėte iš srauto, ir tie, kuriems mokate."
               }
             }
@@ -2140,9 +2109,9 @@
         "subtitle": "Čia gyvena dienos istorijos ir čia jos juda.",
         "slides": {
           "two-lists": {
-            "headline": "Du rodiniai, vienas srautas",
-            "body": "Sraute rodomos istorijos, kurias Mera parinko jums. Nuolatinis srautas yra vienas ilgas sąrašas, svarbiausios istorijos viršuje. Skirstytas srautas sugrupuoja tas pačias istorijas pagal faktą. Istorijos, pabraukus į šoną, rodo sekamas besivystančias istorijas.",
-            "ask": "Kuo skiriasi nuolatinis ir skirstytas srautas?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Niekas niekada nepašalinama",
@@ -2186,22 +2155,8 @@
           },
           "quiet-by-design": {
             "headline": "Tylus srautas tyčia",
-            "body": "Mera neskaičiuoja jums skaitant. Palieskite abu, kad pamatytumėte, kaip kiekvienas rodinys išlieka tylus.",
-            "ask": "Kodėl srautas nerodo, kiek istorijų atkeliavo?",
-            "reveal": {
-              "feed": {
-                "label": "Srautas",
-                "text": "Mera mygtukas juda, kol Mera skaito, o likusį laiką stovi vietoje. Tai vienintelis ženklas, kad kažkas atsisiunčiama."
-              },
-              "continuous": {
-                "label": "Nuolatinis srautas",
-                "text": "Viršuje esanti Mera piktograma keičia spalvą, kol Mera skaito, o likusį laiką stovi vietoje. Tai vienintelis ženklas, kad kažkas atsisiunčiama."
-              },
-              "sectioned": {
-                "label": "Skirstytas srautas",
-                "text": "Tos pačios istorijos sugrupuotos pagal faktą, po vieną skyrių kiekvienam faktui jūsų profilyje, o neperskaitytos istorijos pirmos."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Baigti yra gerai",
@@ -2389,8 +2344,8 @@
             "headline": "Kur gyvena šaltiniai",
             "body": "Vienas ekranas kiekvienam pasirinktam leidiniui.",
             "steps": {
-              "0": "Tau, tada Profilis, tada Leidiniai.",
-              "1": "„Nepageidaujama“ straipsnio meniu ••• įsigalioja iš karto, su Atšaukti, o leidinys tada rodomas Šaltiniuose."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Kur tvarkyti, kuriuos šaltinius matau?"
           },
@@ -2423,7 +2378,7 @@
             "steps": {
               "0": "Žvaigždutė: rodoma aukščiau.",
               "1": "Nepageidaujama: paslėpta iš tavo srauto.",
-              "2": "Bet kurį iš jų galite panaikinti Šaltiniuose."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2443,12 +2398,12 @@
         "subtitle": "Kaip iš tikrųjų veikia „nedomina“.",
         "slides": {
           "three-shelves": {
-            "headline": "Trys lentynos viename ekrane",
-            "body": "Ekrane Nedomina yra viskas, ką esate paprašę Mera sulaikyti.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Žodžiai ir dalykai, kuriuos paslėpei.",
-              "1": "Temos, kurias matai rečiau.",
-              "2": "Šaltiniai, pažymėti kaip Nepageidaujama."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Kur matyti visa, ką atsijojau?"
           },
@@ -2461,7 +2416,7 @@
             "body": "Norite nebegirdėti apie vieną konkrečią vietą. Kas iš tikrųjų veikia?",
             "choose": {
               "type-it": {
-                "label": "Įrašyti vietovės pavadinimą filtro ekrane",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Tai įrašoma kaip žodžiai, o ne kaip vieta. Naudinga, bet platesnė, nei norėjote."
               },
               "from-an-article": {
@@ -2472,14 +2427,14 @@
           },
           "typed-is-words-only": {
             "headline": "Įrašyti filtrai yra žodžiai",
-            "body": "Ranka gali pridėti vieną, ir jis tikrai naudingas: pagauna frazę, kur ji beatsirastų. Tik jis negali būti vieta ar šaltinis, nes įvestas vardas beveik niekada tiksliai nesutaptų su įrašytu."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Vieni išblėsta, kiti lieka",
             "body": "Priklauso nuo to, kaip tvirtai tai pasakei, o ne nuo to, iš kur tai kilo.",
             "beforeAfter": {
               "before": "Švelnus filtras, „šito šiek tiek mažiau“, po trisdešimties dienų pasitraukia. Skoniai keičiasi.",
-              "after": "Tvirtas filtras (kietasis jungiklis, kai filtrą pridedi ranka, arba šaltinio nutildymas) neturi galiojimo pabaigos ir lieka, kol pats jo nepašalinsi."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Ar tai, ką atsijojau, kada nors grįžta?"
           }
@@ -2542,10 +2497,10 @@
           },
           "take-it-back": {
             "headline": "Ir didžiąją dalį galima atšaukti",
-            "body": "Norint pamatyti įrašą, atidarykite Nustatymai, tada Mera protokolas, tada Profilio pakeitimai.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Svorio pakeitimas, pridėta tema, pašalintas filtras: prie šių yra Atšaukti, kuris grąžina viską tiksliai taip, kaip buvo.",
-              "after": "Kai kurių negalima atšaukti, ir apie tai pasakoma: pašalinus faktą valymo metu arba pašalinus vietą, prarandama tai, kas reikalinga atkurti. Tokie įrašai žurnale pateikiami be Atšaukti mygtuko."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Kaip atšaukti tai, ką Mera pakeitė mano profilyje?"
           }
@@ -2598,8 +2553,8 @@
             "ask": "Ką Mera serveris gali perskaityti, kai interneto paieška pokalbyje įjungta?"
           },
           "the-change-log": {
-            "headline": "Pakeitimų žurnalas taip pat čia",
-            "body": "Profilio pakeitimai yra tame pačiame ekrane. Kiekvienas jūsų profilio pakeitimas eilės tvarka, naujausias viršuje, o prie tų, kuriuos galima atšaukti, yra Atšaukti. Jei jūsų srautas nuklydo kažkur keistai, čia sužinosite, kada tai įvyko.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Kaip pamatyti, kas keitė mano profilį?"
           }
         }
@@ -3036,7 +2991,6 @@
   "interests": {
     "emptyTitle": "Mera dar nieko apie jus nežino",
     "learnAbout": "Sužinokite, kas įeina į jūsų profilį",
-    "backToInterests": "Grįžti į jūsų srautą",
     "findingStories": "Mera ieško istorijų šiam faktui. Pirmosios pasirodys čia po kelių sekundžių."
   },
   "world": {
@@ -3204,13 +3158,7 @@
     "profile": {
       "facts": "Faktai",
       "sources": "Leidiniai",
-      "viewAll": "Rodyti visus {{count}}",
       "factsEmpty": "Kol kas nieko. Papasakokite Mera apie savo gyvenimą, ir tai bus rodoma čia.",
-      "sourcesEmpty": "Nieko nepakeista. Mera vertina visus leidinius vienodai.",
-      "adjusted_one": "{{count}} pakoreguotas",
-      "adjusted_few": "{{count}} pakoreguoti",
-      "adjusted_many": "{{count}} pakoreguotų",
-      "adjusted_other": "{{count}} pakoreguotų",
       "changes": "Profilio pakeitimai",
       "topicCount_one": "{{count}} tema",
       "topicCount_few": "{{count}} temos",
@@ -3382,7 +3330,7 @@
   "explainer": {
     "feed": {
       "p1": "Naujienos parinktos pagal faktus, kuriuos Mera apie jus žino. Kiekvienoje kortelėje nurodyta, kuris faktas ją atvedė ir kodėl ji čia.",
-      "p2": "Nepertraukiamas srautas rodo visas istorijas viename sąraše. Srautas pagal skyrius sugrupuoja tas pačias istorijas pagal faktus. Istorijos laiko tas, kurias seki."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Istorijos, kurias pasirinkote sekti. Kiekviena toliau renka naujus straipsnius, kai vystosi, ir rodo, kas naujo nuo jūsų paskutinio apsilankymo.",
@@ -3460,10 +3408,7 @@
     "storiesLabel": "Pavyzdinės naujienos"
   },
   "feedAlgorithm": {
-    "screenTitle": "Srauto algoritmas",
-    "intro": "Pasirinkite, kaip naujos naujienos patenka į jūsų srautą. Pakeitus, srautas vėl prasideda nuo viršaus.",
-    "autoTitle": "Pridėti naujas naujienas, kai jos atkeliauja",
-    "autoHint": "Įjungta: naujos naujienos patenka į srautą žemiau to, ką skaitote. Išjungta: jos laukia, kol paspausite naujų naujienų mygtuką arba atnaujinsite."
+    "autoTitle": "Pridėti naujas naujienas, kai jos atkeliauja"
   },
   "browser": {
     "close": "Uždaryti",

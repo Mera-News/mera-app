@@ -217,12 +217,6 @@
     "statsZeroFetched": "मेरा अजून कोणतेही लेख आणू शकले नाही. ते प्रयत्न करत राहील. हे वारंवार होत राहिल्यास सपोर्टशी संपर्क साधा.",
     "statsZeroAnalysedTail": "पण मेरा अजून तुमच्यासाठी कोणतेही लेख विश्लेषित करू शकले नाही. ते प्रयत्न करत राहील. हे वारंवार होत राहिल्यास सपोर्टशी संपर्क साधा.",
     "statsZeroRelevantTail": "पण अजून एकही संबंधित वाटत नाही. तुमची प्रोफाइल तपासा किंवा सपोर्टशी संपर्क साधा.",
-    "view": {
-      "a11y": "दृश्य: {{view}}. दृश्य बदला",
-      "continuous": "सलग फीड",
-      "sectioned": "विभागानुसार फीड",
-      "title": "दृश्य"
-    },
     "syncFailed": {
       "start": "तुमचा फीड रिफ्रेश सुरू करता आला नाही. पुन्हा प्रयत्न करण्यासाठी खाली ओढा.",
       "fetch": "नवीन लेख शोधता आले नाहीत. पुन्हा प्रयत्न करण्यासाठी खाली ओढा.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "प्रोफेशनल दररोज {{count}} पट जास्त वाचतो."
     },
     "show": {
-      "title": "दाखवा",
       "all": "सर्व",
       "picks": "मेरा ची निवड",
       "unread": "मेरा ने न वाचलेले",
       "a11y": "{{show}} दाखवत आहे",
-      "sectionedNote": "सलग दृश्यात उपलब्ध",
       "announce_one": "{{show}} दाखवत आहे, {{formatted}} लेख",
       "announce_other": "{{show}} दाखवत आहे, {{formatted}} लेख",
       "emptyPicks": "मेरा ने तुमच्यासाठी अजून काहीही निवडलेले नाही.",
@@ -551,16 +543,9 @@
     "pageRemoved": "{{name}} एक्सप्लोरमधून काढले"
   },
   "forYou": {
-    "headlineSectionGlobal": "जगभरातील ठळक बातम्या",
-    "headlineSectionCountry": "{{country}} मधील ठळक बातम्या",
-    "nextSection": "पुढे: {{title}}",
-    "sectionPrefix": "यावरील बातम्या:",
     "emptySection": {
-      "awaiting": "यासंबंधीच्या बातम्या शोधत आहोत. पुढच्या रिफ्रेशनंतर त्या दिसतील.",
-      "none": "इथे अजून कोणतीही बातमी इतकी जुळणारी नाही की ती दाखवता येईल."
-    },
-    "sectionViewAll_one": "{{count}} बातमी पहा",
-    "sectionViewAll_other": "सर्व {{count}} बातम्या पहा"
+      "awaiting": "यासंबंधीच्या बातम्या शोधत आहोत. पुढच्या रिफ्रेशनंतर त्या दिसतील."
+    }
   },
   "feedStatus": {
     "idle": "अद्ययावत आहे",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} नवीन",
     "updatesBadge_other": "{{count}} नवीन",
     "endedLabel": "संपली",
-    "emptyCta": "फीडवर जा",
     "trackChatSeed": "मला ही बातमी फॉलो करायची आहे.",
     "alreadyTrackingTitle": "तुम्ही हे आधीच फॉलो करत आहात",
     "alreadyTrackingBody": "ही बातमी दोनदा फॉलो करता येत नाही. ती फॉलो करणे थांबवल्यास त्यासाठी जतन केलेली सर्व माहिती मिटेल.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "कृपया थांबा"
   },
   "facts": {
-    "screenTitle": "तथ्ये",
-    "screenSubtitle": "तुमची प्रोफाइल तुमच्यावर परिणाम करणाऱ्या गोष्टींसाठी आहे. बाकी सगळे फक्त फॉलो करा. त्याचे विषय आणि बातम्या पाहण्यासाठी एका तथ्यावर टॅप करा.",
     "addFact": "तथ्य जोडा",
     "page": {
       "edit": "संपादित करा",
       "impactfulEmpty": "गेल्या 48 तासांत या तथ्यासाठी अजून बातम्या नाहीत.",
-      "impactfulHint": "या तथ्यामुळे मेराने तुमच्यासाठी निवडलेल्या बातम्या.",
       "menuA11y": "हे तथ्य संपादित करा किंवा हटवा",
       "new": "नवीन",
       "nextInterest": "पुढचे तथ्य",
-      "reach_one": "गेल्या 48 तासांत {{count}} बातमी",
-      "reach_other": "गेल्या 48 तासांत {{count}} बातम्या",
-      "recentTab": "अलीकडील लेख",
       "removeChipA11y": "{{text}} काढा",
-      "showLessHint": "मेरा यावरील बातम्या कमी दाखवते. एक काढा म्हणजे तो पूर्वीप्रमाणे दिसेल.",
       "showLessOf": "यापैकी कमी दाखवा",
       "showLessPlaceholder": "विषय जोडा",
       "stillLooking": "मेरा आणखी विषय शोधत आहे",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "सुचवलेल्या",
       "filterDiscarded": "वगळलेल्या",
       "filterA11y": "{{filter}} बातम्या दाखवा",
-      "allHint": "गेल्या 48 तासांत या तथ्याला सापडलेली प्रत्येक बातमी.",
-      "discardedHint": "या तथ्यामुळे सापडल्या, पण तुमच्या फीडमधून वगळल्या गेल्या. त्या संबंधित नाहीत, तुमच्या फिल्टरने लपवलेल्या किंवा आधीच वाचलेल्या आहेत.",
       "discardedEmpty": "या तथ्यासाठी अजून तुमच्या फीडमधून काहीच वगळले नाही.",
       "deleteTopicA11y": "{{topic}} हटवा",
       "deleteTopicTitle": "विषय हटवायचा?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "लाइट",
     "appearanceTitle": "दिसणे",
     "blurHint": "संपूर्ण अॅपमधील लेखांच्या प्रतिमा मऊ करते.",
-    "minimapHint": "फीडच्या डाव्या बाजूला लहान रेषांची पट्टी असते: तुम्ही पाहिलेल्या कार्डसाठी पांढरी, नव्यांसाठी नारंगी. उडी मारण्यासाठी ती ओढा.",
     "minimapTitle": "फीड मिनिमॅप",
     "openOn": "यावर उघडा",
-    "sectionFeed": "फीड",
     "meraButtonTitle": "मेरा बटण",
     "meraButtonHint": "तरंगत्या मेरा बटणाचा रंग निवडा. तो लाइट आणि डार्क मोडमध्ये सारखाच राहतो."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "तुम्ही मेराशी बोलता आणि ते टिकणाऱ्या गोष्टी ऐकून घेते.",
               "1": "तुम्ही थेट सांगता: \"मी लिस्बनला राहायला गेलो.\"",
-              "2": "तुम्ही ते स्वतः तुमच्यासाठी मध्ये, प्रोफाइल पृष्ठावर जोडता किंवा काढता।"
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "काही तथ्ये इतरांपेक्षा जास्त महत्त्वाची असतात",
-            "body": "तुमच्यासाठी मध्ये प्रोफाइल उघडा, मग तुमची तथ्ये, आणि मेरा तुमच्याबद्दल जे काही जाणतो त्यावर टॅप करा आणि त्याचा फीड स्तर ठरवा, शब्द बदला किंवा काढून टाका। एखादी गोष्ट कमी करणे ती हटवण्यापेक्षा सौम्य असते, आणि सहसा पहिले चांगले पाऊल असते।",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "माझ्या एखाद्या तथ्याचे महत्त्व मी कसे बदलू?"
           },
           "your-profile": {
-            "body": "तुमच्यावर परिणाम करणारे काय शोधण्यासाठी मेरा जे वापरते ते सर्व एकाच ठिकाणी। प्रत्येकावर टॅप करा।",
+            "body": "Everything मेरा uses to find what affects you. Tap each one.",
             "headline": "तुमची प्रोफाइल",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "तथ्यातील तुम्ही नाकारलेले विषय। मेरा त्यांच्याबद्दलच्या कमी बातम्या दाखवते।"
               },
               "sources": {
-                "label": "स्रोत",
+                "label": "Publications",
                 "text": "तुम्हाला आवडणारी प्रकाशने, तुमच्या फीडमधून लपवलेली प्रकाशने आणि तुम्ही पैसे देता ती प्रकाशने।"
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "दिवसभरच्या बातम्या कुठे राहतात आणि त्या कशा हलतात।",
         "slides": {
           "two-lists": {
-            "headline": "दोन दृश्ये, एक फीड",
-            "body": "फीड मेरा तुमच्यासाठी निवडलेल्या बातम्या दाखवते। Continuous feed ही एक लांब यादी असते, ज्यात सर्वात संबंधित बातम्या वरच्या बाजूला असतात। Sectioned feed त्याच बातम्या तथ्यांनुसार गटात लावते। Stories, एका स्वाइपच्या अंतरावर, तुम्ही फॉलो करत असलेल्या विकसित होणाऱ्या बातम्या ठेवते।",
-            "ask": "Continuous feed आणि Sectioned feed मध्ये काय फरक आहे?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories मेरा picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "काहीही कधीच काढले जात नाही",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "हेतुपुरस्सर शांत फीड",
-            "body": "तुम्ही वाचत असताना मेरा तुमच्यावर आकडे मोजत नाही। प्रत्येक दृश्य किती शांत राहते ते पाहण्यासाठी दोन्ही टॅप करा।",
-            "ask": "फीड किती बातम्या आल्या हे का दाखवत नाही?",
-            "reveal": {
-              "feed": {
-                "label": "फीड",
-                "text": "मेरा वाचत असताना मेरा बटण हलते आणि बाकी वेळ स्थिर राहते। काहीतरी आणले जात आहे याचा हा एकमेव संकेत आहे।"
-              },
-              "continuous": {
-                "label": "सतत फीड",
-                "text": "वर असलेले मेरा चिन्ह मेरा वाचत असताना रंग बदलते आणि बाकी वेळ स्थिर राहते। काहीतरी आणले जात आहे याचा हा एकमेव संकेत आहे।"
-              },
-              "sectioned": {
-                "label": "विभागानुसार फीड",
-                "text": "त्याच बातम्या तथ्यांनुसार गटात लावलेल्या, तुमच्या प्रोफाइलमधील प्रत्येक तथ्यासाठी एक विभाग, न वाचलेल्या बातम्या आधी।"
-              }
-            }
+            "body": "While मेरा reads, the मेरा mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when मेरा is reading?"
           },
           "caught-up": {
             "headline": "यादी संपणे ठीक आहे",
@@ -2289,8 +2248,8 @@
             "headline": "स्रोत कुठे असतात",
             "body": "तुम्ही निवडलेल्या प्रत्येक प्रकाशनासाठी एक स्क्रीन.",
             "steps": {
-              "0": "तुमच्यासाठी, मग प्रोफाइल, मग प्रकाशने।",
-              "1": "लेखाच्या ••• मेनूमधील \"नापसंत\" लगेच लागू होते, पूर्ववत करा पर्यायासह, आणि मग प्रकाशन स्रोत मध्ये दिसते."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "मला कोणते स्रोत दिसतात ते मी कुठे व्यवस्थापित करू?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "तारा: वर दाखवले जाते.",
               "1": "नापसंत: तुमच्या फीडमधून लपवले जाते.",
-              "2": "तुम्ही स्रोत मध्ये यापैकी कोणताही एक काढू शकता."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "\"नको आहे\" खरोखर कसे काम करते.",
         "slides": {
           "three-shelves": {
-            "headline": "एकाच स्क्रीनवर तीन कप्पे",
-            "body": "\"नको आहे\" स्क्रीनमध्ये तुम्ही मेरा ला रोखून ठेवायला सांगितलेले सर्व काही असते.",
+            "headline": "Three places to look",
+            "body": "What you asked मेरा to keep back is in three places.",
             "steps": {
-              "0": "तुम्ही लपवलेले शब्द आणि गोष्टी.",
-              "1": "तुम्ही कमी पाहता ते विषय.",
-              "2": "तुम्ही नापसंत म्हणून चिन्हांकित केलेले स्रोत."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "मी गाळलेले सर्व काही कुठे पाहू शकतो?"
           },
@@ -2361,7 +2320,7 @@
             "body": "तुम्हाला एका विशिष्ट ठिकाणाबद्दल ऐकणे थांबवायचे आहे. प्रत्यक्षात काय काम करते?",
             "choose": {
               "type-it": {
-                "label": "गाळणी स्क्रीनमध्ये ठिकाणाचे नाव टाइप करा",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "ते ठिकाण म्हणून नव्हे तर शब्द म्हणून साठवले जाते. उपयुक्त आहे, पण तुम्हाला हवे होते त्यापेक्षा सैल आहे."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "टाइप केलेल्या गाळण्या शब्द आहेत",
-            "body": "तुम्ही एक हाताने जोडू शकता आणि ते खरोखर उपयुक्त आहे: ते एखादा वाक्यांश जिथे दिसेल तिथे पकडते. ते ठिकाण किंवा स्रोत असू शकत नाही, कारण तुम्ही टाइप केलेले नाव साठवलेल्या नावाशी क्वचितच अचूक जुळेल."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "काही कमी होतात, काही राहतात",
             "body": "ते तुम्ही किती ठामपणे सांगितले यावर अवलंबून असते, ते कुठून आले यावर नाही.",
             "beforeAfter": {
               "before": "सौम्य गाळणी, \"याचे थोडे कमी\", तीस दिवसांनी बाजूला होते. आवडी बदलतात.",
-              "after": "ठाम गाळणी (तुम्ही हाताने गाळणी जोडता किंवा स्रोत नापसंत करता तेव्हाचा कडक स्विच) यास कालबाह्यता नसते आणि तुम्ही स्वतः काढेपर्यंत राहते."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "मी गाळलेल्या गोष्टी कधी परत येतात का?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "आणि त्यातील बहुतेक गोष्टी परत घेता येतात",
-            "body": "नोंद पाहण्यासाठी, सेटिंग्ज उघडा, मग मेरा प्रोटोकॉल, मग तुमच्या प्रोफाइलमधील बदल.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "वजनातील बदल, जोडलेला विषय, काढलेला फिल्टर: यांच्यावर रिव्हर्ट बटण असते जे गोष्टी अगदी जशा होत्या तशा परत आणते.",
-              "after": "काही गोष्टी परत करता येत नाहीत आणि तसे स्पष्टपणे सांगितले जाते: साफसफाई दरम्यान तथ्य हटवणे, किंवा एखादे ठिकाण काढणे, यामुळे ते पुनर्संचयित करण्यासाठी लागणारी माहिती नष्ट होते. अशा गोष्टी लॉगमध्ये असतात पण शेजारी रिव्हर्ट नसते."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "मेरा ने माझ्या प्रोफाइलबद्दल केलेला बदल मी कसा पूर्ववत करू?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "चॅटमध्ये वेब शोध चालू असताना मेराच्या सर्व्हरला काय वाचता येते?"
           },
           "the-change-log": {
-            "headline": "बदल लॉग इथेही आहे",
-            "body": "तुमच्या प्रोफाइलमधील बदल, याच स्क्रीनवर. तुमच्या प्रोफाइलमधील प्रत्येक बदल क्रमाने, सर्वात नवीन आधी, आणि जे पूर्ववत करता येतात त्यांच्यावर रिव्हर्ट. तुमचा फीड कुठे विचित्र वळला असेल, तर तो कधी झाला ते इथे कळते.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "माझे प्रोफाइल कोण बदलत आहे हे मी कसे पाहू?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "मेराला अजून तुमच्याबद्दल माहिती नाही",
     "learnAbout": "तुमच्या प्रोफाइलमध्ये काय असते ते जाणून घ्या",
-    "backToInterests": "तुमच्या फीडकडे परत जा",
     "findingStories": "मेरा या तथ्यासाठी कथा शोधत आहे. पहिल्या कथा काही सेकंदात इथे दिसतील."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "तथ्ये",
       "sources": "प्रकाशने",
-      "viewAll": "सर्व {{count}} पहा",
       "factsEmpty": "अजून काही नाही. मेराला तुमच्या आयुष्याबद्दल सांगा, ते इथे दिसेल.",
-      "sourcesEmpty": "काहीही बदललेले नाही. मेरा सर्व प्रकाशनांना सारखेच हाताळतो.",
-      "adjusted_one": "{{count}} बदललेला",
-      "adjusted_other": "{{count}} बदललेले",
       "changes": "तुमच्या प्रोफाइलमधील बदल",
       "topicCount_one": "{{count}} विषय",
       "topicCount_other": "{{count}} विषय"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "तुमच्यासाठी निवडलेल्या बातम्या, मेरा तुमच्याबद्दल माहित असलेल्या माहितीवरून निवडते. प्रत्येक कार्डावर कोणत्या माहितीमुळे ती बातमी आली आणि ती का दिसत आहे ते लिहिले आहे.",
-      "p2": "सतत फीड सर्व बातम्या एकाच यादीत दाखवते. विभागवार फीड त्याच बातम्या माहितीनुसार गटात ठेवते. बातम्या विभागात तुम्ही फॉलो करत असलेल्या बातम्या असतात."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "तुम्ही फॉलो करायचे ठरवलेल्या बातम्या. प्रत्येक बातमी विकसित होताना नवीन लेख गोळा करत राहते आणि तुम्ही शेवटचे पाहिल्यानंतर काय नवीन आहे ते दाखवते.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "उदाहरण बातम्या"
   },
   "feedAlgorithm": {
-    "screenTitle": "फीड अल्गोरिदम",
-    "intro": "तुमच्या फीडमध्ये नवीन बातम्या कशा येतील ते निवडा. बदल केल्यानंतर तुमचा फीड पुन्हा वरून सुरू होईल.",
-    "autoTitle": "नवीन बातम्या आल्या की जोडा",
-    "autoHint": "सुरू असल्यास नवीन बातम्या तुम्ही वाचत असलेल्या बातमीच्या खाली तुमच्या फीडमध्ये येतील. बंद असल्यास नवीन बातम्यांचं बटण दाबेपर्यंत किंवा रिफ्रेश करेपर्यंत त्या थांबतील."
+    "autoTitle": "नवीन बातम्या आल्या की जोडा"
   },
   "browser": {
     "close": "बंद करा",

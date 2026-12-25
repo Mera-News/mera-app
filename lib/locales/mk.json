@@ -217,12 +217,6 @@
     "statsZeroFetched": "Мера сè уште не успеа да симне статии. Ќе продолжи да се обидува. Ако ова продолжи, контактирај ја поддршката.",
     "statsZeroAnalysedTail": "но Мера сè уште не успеа да анализира ниедна за тебе. Ќе продолжи да се обидува. Ако ова продолжи, контактирај ја поддршката.",
     "statsZeroRelevantTail": "но ниедна сè уште не изгледа релевантна. Прегледај го профилот или контактирај ја поддршката.",
-    "view": {
-      "a11y": "Приказ: {{view}}. Промени го приказот",
-      "continuous": "Континуиран фид",
-      "sectioned": "Фид по делови",
-      "title": "Приказ"
-    },
     "syncFailed": {
       "start": "Не можевме да почнеме со освежување на твојот фид. Повлечи надолу за да се обидеш повторно.",
       "fetch": "Не можевме да бараме нови статии. Повлечи надолу за да се обидеш повторно.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "Професионалниот план чита {{count}} пати повеќе на ден."
     },
     "show": {
-      "title": "Прикажи",
       "all": "Сите",
       "picks": "Изборот на Мера",
       "unread": "Не е прочитано од Мера",
       "a11y": "Се прикажува {{show}}",
-      "sectionedNote": "Достапно во континуираниот приказ",
       "announce_one": "Се прикажува {{show}}, {{formatted}} статија",
       "announce_other": "Се прикажува {{show}}, {{formatted}} статии",
       "emptyPicks": "Мера сè уште ништо не избра за тебе.",
@@ -551,16 +543,9 @@
     "pageRemoved": "{{name}} е отстранет од Истражи"
   },
   "forYou": {
-    "headlineSectionGlobal": "Најважни вести од светот",
-    "headlineSectionCountry": "Најважни вести од {{country}}",
-    "nextSection": "Следно: {{title}}",
-    "sectionPrefix": "Вести за:",
     "emptySection": {
-      "awaiting": "Барам вести за ова. Ќе се појават по следното освежување.",
-      "none": "Ниедна вест тука сè уште не е доволно блиска за да се прикаже."
-    },
-    "sectionViewAll_one": "Прикажи {{count}} вест",
-    "sectionViewAll_other": "Прикажи ги сите {{count}} вести"
+      "awaiting": "Барам вести за ова. Ќе се појават по следното освежување."
+    }
   },
   "feedStatus": {
     "idle": "Ажурирано",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} нова",
     "updatesBadge_other": "{{count}} нови",
     "endedLabel": "Завршено",
-    "emptyCta": "Оди во фидот",
     "trackChatSeed": "Сакам да ја следам оваа приказна.",
     "alreadyTrackingTitle": "Веќе ја следиш ова",
     "alreadyTrackingBody": "Не можеш да ја следиш оваа приказна двапати. Ако престанеш да ја следиш, ќе се избрише сè што е зачувано за неа.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "Почекај"
   },
   "facts": {
-    "screenTitle": "Факти",
-    "screenSubtitle": "Твојот профил е за она што влијае на тебе. Сè друго само следи. Допри факт за да ги видиш темите и вестите.",
     "addFact": "Додај факт",
     "page": {
       "edit": "Уреди",
       "impactfulEmpty": "Сè уште нема вести за овој факт во последните 48 часа.",
-      "impactfulHint": "Вести што Мера ги избра за вас поради овој факт.",
       "menuA11y": "Уреди или избриши го овој факт",
       "new": "Ново",
       "nextInterest": "Следен факт",
-      "reach_one": "{{count}} вест во последните 48 часа",
-      "reach_other": "{{count}} вести во последните 48 часа",
-      "recentTab": "Неодамнешни статии",
       "removeChipA11y": "Отстрани {{text}}",
-      "showLessHint": "Мера прикажува помалку вести за овие. Отстрани една за да ја видиш како порано.",
       "showLessOf": "Прикажи помалку за",
       "showLessPlaceholder": "Додај тема",
       "stillLooking": "Мера бара уште теми",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "Предложени",
       "filterDiscarded": "Отфрлени",
       "filterA11y": "Прикажи {{filter}} вести",
-      "allHint": "Секоја вест што овој факт ја најде во последните 48 часа.",
-      "discardedHint": "Најдени преку овој факт и исклучени од твоите вести: не се релевантни, скриени со твоите филтри или веќе прочитани.",
       "discardedEmpty": "Ништо исклучено од твоите вести за овој факт сè уште нема.",
       "deleteTopicA11y": "Избриши {{topic}}",
       "deleteTopicTitle": "Да се избрише темата?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "Светла",
     "appearanceTitle": "Изглед",
     "blurHint": "Ги омекнува сликите од статиите низ целата апликација.",
-    "minimapHint": "Лента со кратки линии лево во Фидот: бели за картичките што ги имаш видено, портокалови за нови. Повлечи за брз скок.",
     "minimapTitle": "Мини-мапа на Фидот",
     "openOn": "Отвори на",
-    "sectionFeed": "Фид",
     "meraButtonTitle": "Копче Мера",
     "meraButtonHint": "Избери боја за лебдечкото копче Мера. Останува иста во светлиот и темниот режим."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "Разговарате со Мера и таа ги слуша трајните работи.",
               "1": "Ти директно кажуваш: „Се преселив во Лисабон.“",
-              "2": "Вие ги додавате или отстранувате сами во За вас, на страницата Профил."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "Некои факти значат повеќе од други",
-            "body": "Во За вас, отворете Профил, па вашите факти, и допрете што било што Мера знае за вас за да го поставите нивото во лентата, да го преформулирате или да го отстраните. Намалувањето е поблаго од бришење и обично е подобар прв чекор.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Како да ја променам важноста на еден од моите факти?"
           },
           "your-profile": {
-            "body": "Сè што Мера користи за да најде што те погодува, на едно место. Допри секое.",
+            "body": "Everything Мера uses to find what affects you. Tap each one.",
             "headline": "Вашиот профил",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "Теми што ги имаш исклучено во рамки на некој факт. Мера покажува помалку вести за нив."
               },
               "sources": {
-                "label": "Извори",
+                "label": "Publications",
                 "text": "Медиумите што ги претпочиташ, оние што ги имаш скриено од твојот фид и оние за кои плаќаш."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "Каде живеат приказните од денот и како се движат.",
         "slides": {
           "two-lists": {
-            "headline": "Два прегледа, еден фид",
-            "body": "Фидот ги прикажува приказните што Мера ги избрала за вас. Континуиран фид е една долга листа, со најрелевантните најгоре. Фид по секции ги групира истите приказни по факт. Приказни, со еден потег настрана, ги чува развојните приказни што ги следите.",
-            "ask": "Која е разликата помеѓу Континуиран и Фид по секции?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Мера picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Ништо никогаш не се брише",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Намерно тих фид",
-            "body": "Мера не те брои додека читаш. Допри и двете за да видиш како секој приказ останува тих.",
-            "ask": "Зошто Фидот не покажува колку приказни пристигнале?",
-            "reveal": {
-              "feed": {
-                "label": "Фидот",
-                "text": "Копчето Мера се движи додека Мера чита и мирува останатото време. Тоа е единствениот знак дека нешто се вчитува."
-              },
-              "continuous": {
-                "label": "Континуиран фид",
-                "text": "Иконата Мера горе ја менува бојата додека Мера чита и мирува останатото време. Тоа е единствениот знак дека нешто се вчитува."
-              },
-              "sectioned": {
-                "label": "Фид по секции",
-                "text": "Истите приказни групирани по факт, по една секција за секој факт во вашиот профил, со непрочитаните приказни први."
-              }
-            }
+            "body": "While Мера reads, the Мера mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Мера is reading?"
           },
           "caught-up": {
             "headline": "Исцрпувањето е во ред",
@@ -2289,8 +2248,8 @@
             "headline": "Каде се изворите",
             "body": "Еден екран за секое издание што си го избрал.",
             "steps": {
-              "0": "За вас, па Профил, па Медиуми.",
-              "1": "„Не е претпочитано“ во менито ••• на статија стапува во сила веднаш, со Врати, а изданието потоа се прикажува во Извори."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Каде да управувам со тоа кои извори ги гледам?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "Ѕвезда: прикажано погоре.",
               "1": "Не е претпочитано: скриено од твојата содржина.",
-              "2": "Едното можеш да го избришеш во Извори."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "Како всушност работи „не ме интересира“.",
         "slides": {
           "three-shelves": {
-            "headline": "Три полици на еден екран",
-            "body": "Екранот Не ме интересира ги содржи сè што си побарал Мера да го задржи настрана.",
+            "headline": "Three places to look",
+            "body": "What you asked Мера to keep back is in three places.",
             "steps": {
-              "0": "Зборови и работи што си ги скрил.",
-              "1": "Теми што ги гледаш помалку.",
-              "2": "Извори што си ги означил како Не е претпочитано."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Каде можам да ги видам сите работи што сум ги филтрирал?"
           },
@@ -2361,7 +2320,7 @@
             "body": "Сакаш да престанеш да слушаш за едно одредено место. Што навистина функционира?",
             "choose": {
               "type-it": {
-                "label": "Напиши го името на местото на екранот за филтри",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Тоа се зачувува како зборови, а не како место. Корисно, но поолабаво отколку што мислеше."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Напишаните филтри се зборови",
-            "body": "Можеш да додадеш еден рачно и е навистина корисно: фаќа фраза каде и да се појави. Едноставно не може да биде место или извор, бидејќи име што ти го напишал речиси никогаш нема точно да се совпадне со зачуваното."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Некои избледуваат, некои остануваат",
             "body": "Зависи колку цврсто го рече, не од тоа одакде дошол.",
             "beforeAfter": {
               "before": "Мек филтер, „малку помалку од ова“, се повлекува по триесет дена. Вкусовите се менуваат.",
-              "after": "Цврст филтер (тврдиот прекинувач кога додаваш филтер рачно, или кога исклучуваш извор) нема рок на истекување и останува додека сам не го отстраниш."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Дали работите што ги филтрирам некогаш се враќаат?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "И најголемиот дел може да се врати",
-            "body": "За да го видиш записот, отвори Поставки, па Мера Протокол, па Промени во твојот профил.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Промена на тежина, додадена тема или отстранет филтер: овие имаат Врати што ги враќа работите точно како што биле.",
-              "after": "Некои не може да се поништат и тоа јасно го кажуваат: бришење податок при чистење или отстранување место ја фрла информацијата потребна за враќање. Тие стојат во дневникот без Врати до себе."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Како да поништам нешто што Мера го промени во мојот профил?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "Што може серверот на Мера да прочита кога е вклучено веб пребарување во разговор?"
           },
           "the-change-log": {
-            "headline": "Дневникот на промени е и тука",
-            "body": "Промени во твојот профил, на истиот екран. Секоја промена на твојот профил по ред, најновата прва, со Врати кај оние што може да се поништат. Ако твојата содржина одела некаде чудно, тука ќе дознаеш кога се случило.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Како да видам што го менува мојот профил?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "Мера сè уште не знае за тебе",
     "learnAbout": "Дознај што влегува во твојот профил",
-    "backToInterests": "Назад на твојот фид",
     "findingStories": "Мера бара приказни за овој факт. Првите ќе се појават овде за неколку секунди."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "Факти",
       "sources": "Медиуми",
-      "viewAll": "Прикажи ги сите {{count}}",
       "factsEmpty": "Ништо уште. Кажете ѝ на Мера за вашиот живот и ќе се појави тука.",
-      "sourcesEmpty": "Ништо не е приспособено. Мера сите медиуми ги третира исто.",
-      "adjusted_one": "{{count}} прилагоден",
-      "adjusted_other": "{{count}} прилагодени",
       "changes": "Промени во вашиот профил",
       "topicCount_one": "{{count}} тема",
       "topicCount_other": "{{count}} теми"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Вести избрани за тебе според фактите што Мера ги знае за тебе. Секоја картичка покажува кој факт ја донел и зошто е овде.",
-      "p2": "Континуираната лента ги прикажува сите приказни во една листа. Лентата по делови ги групира истите приказни по факт. Приказни ги содржи оние што ги следиш."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Приказни што сте избрале да ги следите. Секоја продолжува да собира нови статии како се развива и покажува што е ново од последниот пат кога ја гледавте.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "Примерни вести"
   },
   "feedAlgorithm": {
-    "screenTitle": "Алгоритам за фидот",
-    "intro": "Избери како нови вести да се додаваат во твојот фид. По промената, фидот повторно почнува од врвот.",
-    "autoTitle": "Додавај нови вести штом ќе пристигнат",
-    "autoHint": "Вклучено: нови вести се додаваат во фидот под она што го читаш. Исклучено: чекаат додека не го допреш копчето за нови вести или не го освежиш фидот."
+    "autoTitle": "Додавај нови вести штом ќе пристигнат"
   },
   "browser": {
     "close": "Затвори",

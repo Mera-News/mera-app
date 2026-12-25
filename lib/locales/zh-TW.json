@@ -173,12 +173,6 @@
     "statsSyncAnalysing_other": "{{formatted}} 篇文章正在為你分析，",
     "statsSyncFrom_one": "來自過去 24 小時內發佈的 {{formatted}} 篇。",
     "statsSyncFrom_other": "來自過去 24 小時內發佈的 {{formatted}} 篇。",
-    "view": {
-      "a11y": "檢視：{{view}}。更改檢視方式",
-      "continuous": "連續資訊流",
-      "sectioned": "分區資訊流",
-      "title": "檢視"
-    },
     "statsZeroFetched": "梅拉還無法擷取任何文章。它會持續嘗試。如果一直這樣，請聯絡客服。",
     "statsZeroAnalysedTail": "但梅拉還無法為你分析任何文章。它會持續嘗試。如果一直這樣，請聯絡客服。",
     "statsZeroRelevantTail": "但目前還看不出相關的內容。請檢視你的個人資料，或聯絡客服。",
@@ -202,12 +196,10 @@
       "upgradeBodyIndividual_other": "專業版每天的閱讀量是個人版的 {{count}} 倍。"
     },
     "show": {
-      "title": "顯示",
       "all": "全部",
       "picks": "梅拉的精選",
       "unread": "梅拉尚未閱讀",
       "a11y": "正在顯示{{show}}",
-      "sectionedNote": "僅適用於連續資訊流",
       "announce_other": "正在顯示{{show}}，共 {{formatted}} 篇文章",
       "emptyPicks": "梅拉還沒有為你挑選任何文章。",
       "emptyUnread": "梅拉已閱讀這裡的所有文章。",
@@ -1083,16 +1075,9 @@
     "pageRemoved": "已從探索移除{{name}}"
   },
   "forYou": {
-    "headlineSectionGlobal": "全球新聞",
-    "headlineSectionCountry": "{{country}}新聞",
-    "nextSection": "下一個：{{title}}",
-    "sectionPrefix": "關於：",
     "emptySection": {
-      "awaiting": "正在尋找相關新聞，下次重新整理後會顯示。",
-      "none": "暫時還沒有與此足夠貼近、可以顯示的新聞。"
-    },
-    "sectionViewAll_one": "查看 {{count}} 則報導",
-    "sectionViewAll_other": "查看全部 {{count}} 則報導"
+      "awaiting": "正在尋找相關新聞，下次重新整理後會顯示。"
+    }
   },
   "feedStatus": {
     "idle": "已是最新",
@@ -1127,7 +1112,6 @@
     "untrackAction": "取消追蹤",
     "updatesBadge": "{{count}} 則更新",
     "endedLabel": "已結束",
-    "emptyCta": "前往資訊流",
     "trackChatSeed": "我想追蹤這則報導。",
     "alreadyTrackingTitle": "你已在追蹤此報導",
     "alreadyTrackingBody": "你不能追蹤同一則報導兩次。取消追蹤會刪除為此報導保存的所有內容。",
@@ -1521,21 +1505,14 @@
     "pleaseWait": "請稍候"
   },
   "facts": {
-    "screenTitle": "事實",
-    "screenSubtitle": "檔案是放影響你的事情的地方。其他的，只要關注就好。點按一項事實，就能看到它的主題和報導。",
     "addFact": "新增事實",
     "page": {
       "edit": "編輯",
       "impactfulEmpty": "過去 48 小時內還沒有與這項事實相關的報導。",
-      "impactfulHint": "因為這項事實，梅拉為你挑選的報導。",
       "menuA11y": "編輯或刪除此事實",
       "new": "新",
       "nextInterest": "下一項事實",
-      "reach_one": "過去 48 小時內 {{count}} 則報導",
-      "reach_other": "過去 48 小時內 {{count}} 則報導",
-      "recentTab": "最近的文章",
       "removeChipA11y": "移除{{text}}",
-      "showLessHint": "梅拉減少顯示與這些有關的報導。移除一項，即可恢復原本的顯示。",
       "showLessOf": "減少顯示",
       "showLessPlaceholder": "新增主題",
       "stillLooking": "梅拉正在尋找更多主題",
@@ -1548,8 +1525,6 @@
       "filterSuggested": "推薦",
       "filterDiscarded": "已排除",
       "filterA11y": "顯示{{filter}}報導",
-      "allHint": "過去 48 小時內，這項事實找到的所有報導。",
-      "discardedHint": "透過這項事實找到，但未出現在你的資訊流中：不相關、被你的篩選條件隱藏，或已讀取。",
       "discardedEmpty": "這項事實目前還沒有被排除在你的資訊流之外的內容。",
       "deleteTopicA11y": "刪除{{topic}}",
       "deleteTopicTitle": "刪除主題？",
@@ -1632,10 +1607,8 @@
     "appearanceLight": "淺色",
     "appearanceTitle": "外觀",
     "blurHint": "讓整個 App 中的文章圖片更柔和。",
-    "minimapHint": "資訊流左側的一排短線：白色代表你看過的卡片，橘色代表新卡片。拖曳即可跳轉。",
     "minimapTitle": "資訊流縮圖",
     "openOn": "開啟時顯示",
-    "sectionFeed": "資訊流",
     "meraButtonTitle": "梅拉按鈕",
     "meraButtonHint": "選擇浮動梅拉按鈕的顏色。在淺色與深色模式下，它都保持不變。"
   },
@@ -1821,7 +1794,7 @@
             "steps": {
               "0": "你和梅拉聊天，它會聽取那些長期有效的內容。",
               "1": "你直接說：「我搬到里斯本。」",
-              "2": "你可以在「為你」的「個人檔案」頁面中自行新增或移除。"
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1846,11 +1819,11 @@
           },
           "importance": {
             "headline": "某些資訊比其他的重要",
-            "body": "在「為你」中打開「個人檔案」，再點進關於你的資訊，然後點按梅拉對你的任何了解，就能設定資訊流層級、改寫或移除。降低權重比刪除溫和，通常也是較好的第一步。",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "我如何改變我某項資訊的重要性？"
           },
           "your-profile": {
-            "body": "梅拉用來找出影響你的內容的所有東西，都集中在一個地方。點按每一項即可查看。",
+            "body": "Everything 梅拉 uses to find what affects you. Tap each one.",
             "headline": "你的個人資料",
             "reveal": {
               "facts": {
@@ -1866,7 +1839,7 @@
                 "text": "你在某項事實中減少顯示的主題。梅拉會減少顯示與它們有關的報導。"
               },
               "sources": {
-                "label": "來源",
+                "label": "Publications",
                 "text": "你設為優先的出版物、從你的資訊流中隱藏的出版物，以及你付費訂閱的出版物。"
               }
             }
@@ -1892,9 +1865,9 @@
         "subtitle": "今天故事的位置以及它們如何移動。",
         "slides": {
           "two-lists": {
-            "headline": "兩種檢視，一個資訊流",
-            "body": "資訊流顯示梅拉為你挑選的報導。連續資訊流是一長串清單，最相關的內容在最上方。分區資訊流會依事實，把相同的報導分組。報導頁則放著你追蹤中、仍在發展的報導，只要滑動一下就能看到。",
-            "ask": "連續資訊流和分區資訊流有什麼不同？"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories 梅拉 picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "永遠不會移除任何東西",
@@ -1942,23 +1915,8 @@
           },
           "quiet-by-design": {
             "headline": "刻意保持安靜的資訊流",
-            "body": "你閱讀時，梅拉不會對你進行計數。點按兩者，看看每種檢視方式如何保持安靜。",
-            "ask": "資訊流為什麼不顯示進來了多少則報導？",
-            "reveal": {
-              "feed": {
-                "label": "資訊流",
-                "text": "梅拉讀取內容時，梅拉按鈕會移動，其餘時間都保持靜止。這是唯一顯示有內容正在擷取的跡象。"
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "連續資訊流",
-                "text": "梅拉讀取內容時，頂部的梅拉圖示會變色，其餘時間都保持不動。這是唯一顯示有內容正在擷取的跡象。"
-              },
-              "sectioned": {
-                "label": "分區資訊流",
-                "text": "同一批報導會依事實分組，檔案裡的每項事實各有一個區段，未讀的報導排在前面。"
-              }
-            }
+            "body": "While 梅拉 reads, the 梅拉 mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when 梅拉 is reading?"
           }
         }
       },
@@ -2142,8 +2100,8 @@
             "headline": "來源住在哪裡",
             "body": "你選過的每個出版物都集中在同一個畫面。",
             "steps": {
-              "0": "依序前往「為你」、「個人檔案」、「媒體」。",
-              "1": "在文章的 ••• 選單中選擇「不想看」會立即生效並可復原，該出版物之後會顯示在「來源」中。"
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "我在哪裡管理我看到的來源？"
           },
@@ -2176,7 +2134,7 @@
             "steps": {
               "0": "星號：排得比較前面。",
               "1": "不想看：從你的資訊流中隱藏。",
-              "2": "你可以在「來源」中清除任一項設定。"
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2196,12 +2154,12 @@
         "subtitle": "「不感興趣」實際上如何運作。",
         "slides": {
           "three-shelves": {
-            "headline": "一個螢幕上的三個架子",
-            "body": "「不感興趣」畫面保存了你要求梅拉先擋下來的所有內容。",
+            "headline": "Three places to look",
+            "body": "What you asked 梅拉 to keep back is in three places.",
             "steps": {
-              "0": "你隱藏的字詞和東西。",
-              "1": "你看到較少的主題。",
-              "2": "你標為不想看的來源。"
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "我在哪裡可以看到我篩選掉的所有東西？"
           },
@@ -2214,7 +2172,7 @@
             "body": "你想停止聽到一個特定地點。什麼實際上有效？",
             "choose": {
               "type-it": {
-                "label": "將地點名稱輸入到篩選螢幕中",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "那被儲存為字詞而非地點。有用，但不如你的意思寬鬆。"
               },
               "from-an-article": {
@@ -2225,14 +2183,14 @@
           },
           "typed-is-words-only": {
             "headline": "輸入的篩選只是字詞",
-            "body": "你可以手動新增一個，它真的很有用：它在任何地方都捕捉到短語。它只是不能是地點或來源，因為你輸入的名稱幾乎永遠不會精確對齐儲存的名稱。"
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "有些褪色，有些停留",
             "body": "這取決於你說得有多堅定，而不是它來自何處。",
             "beforeAfter": {
               "before": "一個軟篩選，「有點少」，在三十天後退讓。品味向前進。",
-              "after": "一個堅定的（當你手動新增篩選時或使其源沉默時的硬開關）根本沒有到期日，停留直到你自己移除它。"
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "我篩選掉的東西會回來嗎？"
           }
@@ -2295,10 +2253,10 @@
           },
           "take-it-back": {
             "headline": "而大多數可以被拿回",
-            "body": "紀錄保存在「設定」中，依序點選「梅拉協定」、「個人資料的變更」。",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "重量改變、新增的主題、你移除的篩選：這些帶有一個復原，將事物放回完全相同的原樣。",
-              "after": "幾個不能被復原並說所以：在清理期間刪除事實，或移除地點，丟棄恢復它所需的東西。那些在日誌中坐著，旁邊沒有復原。"
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "我要如何復原梅拉對我的個人資料所做的變更？"
           }
@@ -2351,8 +2309,8 @@
             "ask": "當聊天中的網路搜尋開啟時，梅拉的伺服器能讀取哪些內容？"
           },
           "the-change-log": {
-            "headline": "改變日誌也在這裡",
-            "body": "個人資料的變更，在同一個螢幕。每個改變到你的設定檔按順序，最新的首先，以及復原在可以復原的那些上。如果你的動態已漂移到某個奇怪的地方，這是你找出何時發生的位置。",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "我如何查看什麼一直在改變我的設定檔？"
           }
         }
@@ -2904,7 +2862,6 @@
   "interests": {
     "emptyTitle": "梅拉還不了解你",
     "learnAbout": "了解檔案裡該放什麼",
-    "backToInterests": "返回資訊流",
     "findingStories": "梅拉正在為這項事實尋找報導。第一批報導會在幾秒內出現在這裡。"
   },
   "world": {
@@ -3039,11 +2996,7 @@
     "profile": {
       "facts": "事實",
       "sources": "媒體",
-      "viewAll": "查看全部 {{count}} 項",
       "factsEmpty": "還沒有內容。告訴梅拉你的生活，它就會顯示在這裡。",
-      "sourcesEmpty": "尚未調整任何媒體。梅拉對每家媒體一視同仁。",
-      "adjusted_one": "已調整 {{count}} 項",
-      "adjusted_other": "已調整 {{count}} 項",
       "changes": "個人資料的變更",
       "topicCount_one": "{{count}} 個主題",
       "topicCount_other": "{{count}} 個主題"
@@ -3213,7 +3166,7 @@
   "explainer": {
     "feed": {
       "p1": "根據梅拉對你的了解，為你挑選的新聞。每張卡片都會說明是哪項事實讓它出現，以及它為什麼會在這裡。",
-      "p2": "連續資訊流會把每則報導放在同一個清單中。分區資訊流會依事實將相同的報導分組。報導頁面則保存你追蹤的報導。"
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "你選擇追蹤的報導。每則報導都會隨著發展持續收集新文章，並顯示你上次查看後的新內容。",
@@ -3291,10 +3244,7 @@
     "storiesLabel": "範例新聞"
   },
   "feedAlgorithm": {
-    "screenTitle": "資訊流演算法",
-    "intro": "選擇新報導如何加入你的資訊流。變更後，你的資訊流會從頂端重新開始。",
-    "autoTitle": "有新報導時立即加入",
-    "autoHint": "開啟：新報導會加入你的資訊流，顯示在你正在閱讀的內容下方。關閉：新報導會等到你輕觸「新報導」按鈕或重新整理後才加入。"
+    "autoTitle": "有新報導時立即加入"
   },
   "browser": {
     "close": "關閉",

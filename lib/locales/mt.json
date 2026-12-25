@@ -235,12 +235,6 @@
     "statsZeroFetched": "Mera għadha ma setgħetx tiġbed artikli. Se tkompli tipprova. Jekk dan jibqa' jiġri, ikkuntattja l-appoġġ.",
     "statsZeroAnalysedTail": "iżda Mera għadha ma setgħetx tanalizza xejn għalik. Se tkompli tipprova. Jekk dan jibqa' jiġri, ikkuntattja l-appoġġ.",
     "statsZeroRelevantTail": "iżda xi wħud minnhom għadhom ma jidhrux rilevanti. Iħares lejn il-profil tiegħek jew ikkuntattja l-appoġġ.",
-    "view": {
-      "a11y": "Ara: {{view}}. Ibdel il-vista",
-      "continuous": "Feed kontinwu",
-      "sectioned": "Feed maqsum f'taqsimiet",
-      "title": "Vista"
-    },
     "syncFailed": {
       "start": "Ma stajniex nibdew inġeddu l-Feed tiegħek. Ġibed 'l isfel biex tipprova mill-ġdid.",
       "fetch": "Ma stajniex infittxu artikli ġodda. Ġibed 'l isfel biex tipprova mill-ġdid.",
@@ -273,12 +267,10 @@
       "upgradeBodyIndividual_other": "Professjonali jaqra {{count}} darba aktar kuljum."
     },
     "show": {
-      "title": "Uri",
       "all": "Kollha",
       "picks": "Għażliet ta' Mera",
       "unread": "Mhux maqrija minn Mera",
       "a11y": "Qed juri {{show}}",
-      "sectionedNote": "Disponibbli fil-vista Kontinwa",
       "announce_one": "Qed juri {{show}}, {{formatted}} artiklu",
       "announce_two": "Qed juri {{show}}, {{formatted}} artikli",
       "announce_few": "Qed juri {{show}}, {{formatted}} artikli",
@@ -626,19 +618,9 @@
     "pageRemoved": "Tneħħa {{name}} minn Explore"
   },
   "forYou": {
-    "headlineSectionGlobal": "Aħbarijiet mid-dinja",
-    "headlineSectionCountry": "Aħbarijiet minn {{country}}",
-    "nextSection": "Li jmiss: {{title}}",
-    "sectionPrefix": "Aħbarijiet dwar:",
     "emptySection": {
-      "awaiting": "Qed infittex storji dwar dan. Jidhru wara l-aġġornament li jmiss.",
-      "none": "Ma hemm l-ebda storja għadha li taqbel biżżejjed biex tintwera hawn."
-    },
-    "sectionViewAll_one": "Ara {{count}} storja",
-    "sectionViewAll_two": "Ara {{count}} storjtejn",
-    "sectionViewAll_few": "Ara {{count}} storji",
-    "sectionViewAll_many": "Ara {{count}} storja",
-    "sectionViewAll_other": "Ara l-{{count}} storja kollha"
+      "awaiting": "Qed infittex storji dwar dan. Jidhru wara l-aġġornament li jmiss."
+    }
   },
   "feedStatus": {
     "idle": "Aġġornat",
@@ -676,7 +658,6 @@
     "updatesBadge_one": "{{count}} ġdid",
     "updatesBadge_other": "{{count}} ġodda",
     "endedLabel": "Spiċċa",
-    "emptyCta": "Mur għall-Feed",
     "trackChatSeed": "Irrid nisegwi din l-istorja.",
     "alreadyTrackingTitle": "Diġà qed tisegwi dan",
     "alreadyTrackingBody": "Ma tistax tisegwi din l-istorja darbtejn. Jekk toqfos tisegwiha, jitneħħa kollox li nħażen għaliha.",
@@ -1922,24 +1903,14 @@
     "pleaseWait": "Jekk jogħġbok stenna"
   },
   "facts": {
-    "screenTitle": "Fatti",
-    "screenSubtitle": "Il-profil tiegħek huwa għal dak li jaffettwak. Kollox ieħor, segwi biss. Ittikkja fatt biex tara s-suġġetti u l-istejjer tiegħu.",
     "addFact": "Żid fatt",
     "page": {
       "edit": "Editja",
       "impactfulEmpty": "Għadu ma hemm l-ebda storja għal dan il-fatt fl-aħħar 48 siegħa.",
-      "impactfulHint": "Stejjer li Mera għażlet għalik minħabba dan il-fatt.",
       "menuA11y": "Editja jew ħassar dan il-fatt",
       "new": "Ġdid",
       "nextInterest": "Il-fatt li jmiss",
-      "reach_one": "{{count}} storja fl-aħħar 48 siegħa",
-      "reach_two": "{{count}} storja fl-aħħar 48 siegħa",
-      "reach_few": "{{count}} stejjer fl-aħħar 48 siegħa",
-      "reach_many": "{{count}} stejjer fl-aħħar 48 siegħa",
-      "reach_other": "{{count}} stejjer fl-aħħar 48 siegħa",
-      "recentTab": "Artikli reċenti",
       "removeChipA11y": "Ineħħi {{text}}",
-      "showLessHint": "Mera turi inqas stejjer dwar dawn. Ineħħi wieħed biex tarah kif kien qabel.",
       "showLessOf": "Uri inqas minn",
       "showLessPlaceholder": "Żid suġġett",
       "stillLooking": "Mera qed tfittex aktar suġġetti",
@@ -1955,8 +1926,6 @@
       "filterSuggested": "Issuġġeriti",
       "filterDiscarded": "Miċħuda",
       "filterA11y": "Uri l-istejjer {{filter}}",
-      "allHint": "Kull storja sabet dan il-fatt fl-aħħar 48 siegħa.",
-      "discardedHint": "Instabu permezz ta' dan il-fatt u ħarġu mill-feed tiegħek: mhumiex relevanti, moħbija mill-filtri tiegħek, jew diġà maqrija.",
       "discardedEmpty": "Għadu ma hemm xejn maħrġ mill-feed tiegħek għal dan il-fatt.",
       "deleteTopicA11y": "Ħassar {{topic}}",
       "deleteTopicTitle": "Titħassar is-suġġett?",
@@ -2039,10 +2008,8 @@
     "appearanceLight": "Ċar",
     "appearanceTitle": "Aspett",
     "blurHint": "Ittaffi l-immaġini tal-artikoli madwar l-app.",
-    "minimapHint": "Strixxa ta' linji qosra fuq ix-xellug tal-Feed: abjad għall-kartolini li rajt, oranġjo għal dawk ġodda. Iġbedha biex tmur direttament.",
     "minimapTitle": "Minimappa tal-Feed",
     "openOn": "Iftaħ fuq",
-    "sectionFeed": "Feed",
     "meraButtonTitle": "Buttuna Mera",
     "meraButtonHint": "Agħżel il-kulur tal-buttuna Mera li tintlaħaq. Tibqa' l-istess fil-modalità ċara u skura."
   },
@@ -2119,7 +2086,7 @@
             "steps": {
               "0": "Titkellem ma' Mera u hija tisma' għall-affarijiet li jibqgħu.",
               "1": "Tgħidha b'mod dirett: \"Mort togħdija f'Lisbona.\"",
-              "2": "Inti tzidhom jew tneħħihom innifsek f'For you, fil-paġna tal-Profil."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -2144,11 +2111,11 @@
           },
           "importance": {
             "headline": "Xi fatti huma aktar importanti minn oħrajn",
-            "body": "F'For you, iftaħ il-Profil, imbagħad il-fatti tiegħek, u agħfas kull ħaġa li Mera jaf dwarek biex tagħżel il-livell tagħha fil-feed, tikteb-ha mill-ġdid, jew tneħħiha. Li tnaqqas xi ħaġa huwa aktar ġentili milli tħassarha, u ġeneralment huwa l-aħjar pass l-ewwel.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Kif nibdel kemm hu importanti wieħed mill-fatti tiegħi?"
           },
           "your-profile": {
-            "body": "Kull ħaġa li Mera tuża biex issib x'jaffettwak, f'post wieħed. Ittappja kull waħda.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Il-profil tiegħek",
             "reveal": {
               "facts": {
@@ -2164,7 +2131,7 @@
                 "text": "Suġġetti li ċaħadt ġewwa fatt. Mera turi inqas stejjer dwarhom."
               },
               "sources": {
-                "label": "Sorsi",
+                "label": "Publications",
                 "text": "Pubblikazzjonijiet li tippreferi, dawk li ħbejt mill-feed tiegħek, u dawk li tħallas għalihom."
               }
             }
@@ -2190,9 +2157,9 @@
         "subtitle": "Fejn jinsabu l-istejjer tal-ġurnata, u kif jiċċaqalqu.",
         "slides": {
           "two-lists": {
-            "headline": "Żewġ viżti, Feed wieħed",
-            "body": "Il-Feed juri l-istejjer li Mera għażlet għalik. Feed kontinwu huwa lista twila waħda, bl-aktar rilevanti qrib il-quċċata. Feed bi taqsimiet iqassam l-istess stejjer skont il-fatt. Stejjer, b'swipe 'il bogħod, iżomm l-istejjer li qed jiżviluppaw li segwejt.",
-            "ask": "X'inhi d-differenza bejn Feed kontinwu u Feed bi taqsimiet?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Xejn ma jitneħħa qatt",
@@ -2236,22 +2203,8 @@
           },
           "quiet-by-design": {
             "headline": "Feed kwiet b'intenzjoni",
-            "body": "Mera ma tagħmilx għadd magħek waqt li taqra. Ittappja t-tnejn biex tara kif kull viżta tibqa' kwiet.",
-            "ask": "Għalfejn il-Feed ma juriex kemm stejjer waslu?",
-            "reveal": {
-              "feed": {
-                "label": "Il-Feed",
-                "text": "Il-buttuna Mera timxi waqt li Mera taqra u tibqa' sieqfa l-bqija taż-żmien. Hija l-unika sinjal li xi ħaġa qed tinġieb."
-              },
-              "continuous": {
-                "label": "Feed kontinwu",
-                "text": "L-ikona Mera fil-quċċata tibdel il-kulur waqt li Mera taqra u tibqa' sieqfa l-bqija taż-żmien. Hija l-unika sinjal li xi ħaġa qed tinġieb."
-              },
-              "sectioned": {
-                "label": "Feed bi taqsimiet",
-                "text": "L-istess stejjer maqsuma skont il-fatt, b'taqsima waħda għal kull fatt fil-profil tiegħek, bl-istejjer mhux maqrija l-ewwel."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Li tispiċċa hu tajjeb",
@@ -2439,8 +2392,8 @@
             "headline": "Fejn jinsabu s-sorsi",
             "body": "Skrin wieħed għal kull pubblikazzjoni li għażilt.",
             "steps": {
-              "0": "F'For you, imbagħad Profile, imbagħad Pubblikazzjonijiet.",
-              "1": "\"Mhux preferut\" fil-menu ••• ta' artikolu jidħol fis-seħħ minnufih, b'Annulla, u l-pubblikazzjoni tidher imbagħad fis-Sorsi."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Fejn nimmaniġġja liema sorsi nara?"
           },
@@ -2473,7 +2426,7 @@
             "steps": {
               "0": "Stilla: murija aktar 'il fuq.",
               "1": "Mhux preferut: moħbija mill-feed tiegħek.",
-              "2": "Tista' tneħħi xi wieħed minnhom fis-Sorsi."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2493,12 +2446,12 @@
         "subtitle": "Kif jaħdem \"mhux interessat\" verament.",
         "slides": {
           "three-shelves": {
-            "headline": "Tliet xkaffi f'skrin wieħed",
-            "body": "Is-skrin Mhux interessat fih dak kollu li talbet lil Mera jżomm lura.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Kliem u affarijiet li moħbi.",
-              "1": "Suġġetti li tara inqas minnhom.",
-              "2": "Sorsi mmarkati bħala Mhux preferut."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Fejn nista' nara dak kollu li ffiltrajt?"
           },
@@ -2511,7 +2464,7 @@
             "body": "Trid tieqaf tisma' dwar post partikolari. X'jaħdem verament?",
             "choose": {
               "type-it": {
-                "label": "Ikteb l-isem tal-post fuq is-skrin tal-filtri",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Dan jinħażen bħala kliem u mhux bħala post. Utli, imma iktar mhux maħsub minnek."
               },
               "from-an-article": {
@@ -2522,14 +2475,14 @@
           },
           "typed-is-words-only": {
             "headline": "Il-filtri miktubin huma kliem biss",
-            "body": "Tista' tgħid wieħed bl-id u huwa utli ħafna: jaqbad frażi kull fejn tidher. Ma jistax ikun post jew sors, għax isem li tikteb b'idejk x'aktarx qatt ma jaqbel eżatt mal-wieħed maħżun."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Xi wħud jisfumaw, xi wħud jibqgħu",
             "body": "Dan jiddependi kemm qal b'saħħa, mhux minn fejn ġej.",
             "beforeAfter": {
               "before": "Filtru ratà, \"ftit inqas minn dan\", jieqaf wara tletin jum. It-togħmiet jinbdlu.",
-              "after": "Wieħed b'saħħa (is-swiċċ iebes meta żżid filtru b'idejk, jew meta tgħalleq sors) ma għandu l-ebda skadenza u jibqa' sakemm tneħħih int stess."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Jerġgħu jidhru dejjem l-affarijiet li ffiltrajt?"
           }
@@ -2592,10 +2545,10 @@
           },
           "take-it-back": {
             "headline": "U ħafna minnu jista' jitneħħa",
-            "body": "Biex tara r-rekord, iftaħ Settings, imbagħad Mera Protocol, imbagħad Bidliet fil-profil tiegħek.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Bidla fil-piż, suġġett miżjud, jew filtru li tneħħa: dawn għandhom Annulla li jerġa' jqiegħed kollox eżattament kif kien.",
-              "after": "Ftit minnhom ma jistgħux jiġu annullati u jgħidu dan: it-tneħħija ta' fatt waqt tindif, jew it-tneħħija ta' post, titfa' dak li kien ikun meħtieġ biex jerġa' jinġieb lura. Dawn jibqgħu fil-log mingħajr Annulla viċin tagħhom."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Kif nerġa' nneħħi xi ħaġa li Mera bidlet fuq il-profil tiegħi?"
           }
@@ -2648,8 +2601,8 @@
             "ask": "X'jista' jaqra s-server ta' Mera meta t-tfittxija fuq il-web fil-chat tkun mixgħula?"
           },
           "the-change-log": {
-            "headline": "Il-log tal-bidliet hawn ukoll",
-            "body": "Bidliet fil-profil tiegħek, fuq l-istess screen. Kull bidla fil-profil tiegħek f'ordni, l-aktar ġdida l-ewwel, b'Annulla fuq dawk li jistgħu jitneħħew. Jekk il-feed tiegħek ġie mdaħħal f'post stramb, hawn tiskopri meta seħħ.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Kif nara x'qed ibiddel il-profil tiegħi?"
           }
         }
@@ -3091,7 +3044,6 @@
   "interests": {
     "emptyTitle": "Mera għadu ma jafx dwarek",
     "learnAbout": "Itgħallem x jidħol fil-profil tiegħek",
-    "backToInterests": "Lura għall-Feed tiegħek",
     "findingStories": "Mera qed tfittex stejjer għal dan il-fatt. L-ewwel wħud jidhru hawn f'ftit sekondi."
   },
   "world": {
@@ -3275,14 +3227,7 @@
     "profile": {
       "facts": "Fatti",
       "sources": "Pubblikazzjonijiet",
-      "viewAll": "Ara l-{{count}} kollha",
       "factsEmpty": "Għad xejn. Għid lil Mera dwar ħajtek u jidher hawn.",
-      "sourcesEmpty": "Ebda waħda ma ġiet aġġustata. Mera jittratta kull pubblikazzjoni bl-istess mod.",
-      "adjusted_one": "{{count}} mibdul",
-      "adjusted_two": "{{count}} mibdula",
-      "adjusted_few": "{{count}} mibdula",
-      "adjusted_many": "{{count}} mibdul",
-      "adjusted_other": "{{count}} mibdula",
       "changes": "Bidliet fil-profil tiegħek",
       "topicCount_one": "{{count}} suġġett",
       "topicCount_two": "{{count}} suġġetti",
@@ -3455,7 +3400,7 @@
   "explainer": {
     "feed": {
       "p1": "Aħbarijiet magħżula għalik mill-fatti li Mera taf dwarek. Kull karta tgħid liema fatt wassal biha u għalfejn hi hawn.",
-      "p2": "Il-feed kontinwu juri kull storja f'lista waħda. Il-feed b'taqsimiet jgħaqqad l-istejjer tal-istess fatt flimkien. Stejjer iżomm dawk li tsegwi."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Stejjer li għażilt li tsegwi. Kull waħda tibqa' tiġbor artikli ġodda hekk kif tiżviluppa, u turi x'inhu ġdid mindu ħarist l-aħħar darba.",
@@ -3533,10 +3478,7 @@
     "storiesLabel": "Storjiet ta' eżempju"
   },
   "feedAlgorithm": {
-    "screenTitle": "Algoritmu tal-Feed",
-    "intro": "Agħżel kif storjiet ġodda jidħlu fil-Feed tiegħek. Wara bidla, il-Feed tiegħek jibda mill-bidu.",
-    "autoTitle": "Żid storjiet ġodda hekk kif jaslu",
-    "autoHint": "Fuq: storjiet ġodda jidħlu fil-Feed taħt dak li qed taqra. Mitfi: jistennew sakemm tikklikkja l-buttuna tal-istorjiet ġodda jew terġa' tgħabbi l-Feed."
+    "autoTitle": "Żid storjiet ġodda hekk kif jaslu"
   },
   "browser": {
     "close": "Agħlaq",

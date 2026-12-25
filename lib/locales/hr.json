@@ -223,12 +223,6 @@
     "statsZeroFetched": "Mera još nije uspjela dohvatiti nijedan članak. Nastavit će pokušavati. Ako se ovo ponavlja, obrati se podršci.",
     "statsZeroAnalysedTail": "ali Mera još nije uspjela analizirati nijedan za tebe. Nastavit će pokušavati. Ako se ovo ponavlja, obrati se podršci.",
     "statsZeroRelevantTail": "ali za sada nijedan ne izgleda relevantno. Provjeri svoj profil ili se obrati podršci.",
-    "view": {
-      "a11y": "Prikaz: {{view}}. Promijeni prikaz",
-      "continuous": "Kontinuirani feed",
-      "sectioned": "Feed po odjeljcima",
-      "title": "Prikaz"
-    },
     "syncFailed": {
       "start": "Nismo mogli pokrenuti osvježavanje tvog feeda. Povuci prema dolje za novi pokušaj.",
       "fetch": "Nismo mogli tražiti nove članke. Povuci prema dolje za novi pokušaj.",
@@ -255,12 +249,10 @@
       "upgradeBodyIndividual_other": "Profesionalni plan čita {{count}} puta više dnevno."
     },
     "show": {
-      "title": "Prikaži",
       "all": "Sve",
       "picks": "Izbor aplikacije Mera",
       "unread": "Nije pročitala Mera",
       "a11y": "Prikazuje se: {{show}}",
-      "sectionedNote": "Dostupno u kontinuiranom prikazu",
       "announce_one": "Prikazuje se {{show}}, {{formatted}} članak",
       "announce_few": "Prikazuje se {{show}}, {{formatted}} članka",
       "announce_other": "Prikazuje se {{show}}, {{formatted}} članaka",
@@ -576,17 +568,9 @@
     "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži"
   },
   "forYou": {
-    "headlineSectionGlobal": "Naslovi iz svijeta",
-    "headlineSectionCountry": "Naslovi iz {{country}}",
-    "nextSection": "Sljedeće: {{title}}",
-    "sectionPrefix": "Vijesti o:",
     "emptySection": {
-      "awaiting": "Tražimo priče o ovoj temi. Pojavit će se nakon sljedećeg osvježavanja.",
-      "none": "Nijedna priča ovdje još ne odgovara dovoljno dobro da bi se prikazala."
-    },
-    "sectionViewAll_one": "Prikaži {{count}} priču",
-    "sectionViewAll_few": "Prikaži {{count}} priče",
-    "sectionViewAll_other": "Prikaži svih {{count}} priča"
+      "awaiting": "Tražimo priče o ovoj temi. Pojavit će se nakon sljedećeg osvježavanja."
+    }
   },
   "feedStatus": {
     "idle": "Ažurno",
@@ -624,7 +608,6 @@
     "updatesBadge_one": "{{count}} novo",
     "updatesBadge_other": "{{count}} novih",
     "endedLabel": "Završeno",
-    "emptyCta": "Idi na vijesti",
     "trackChatSeed": "Želim pratiti ovu priču.",
     "alreadyTrackingTitle": "Ovu priču već pratiš",
     "alreadyTrackingBody": "Istu priču ne možeš pratiti dvaput. Ako prestaneš, izbrisat će se sve što je spremljeno za nju.",
@@ -1830,22 +1813,14 @@
     "pleaseWait": "Pričekaj"
   },
   "facts": {
-    "screenTitle": "Činjenice",
-    "screenSubtitle": "Tvoj profil obuhvaća ono što te doista zanima. Sve ostalo samo prati. Dodirni činjenicu da vidiš njezine teme i priče.",
     "addFact": "Dodaj činjenicu",
     "page": {
       "edit": "Uredi",
       "impactfulEmpty": "Za ovu činjenicu još nema priča u posljednjih 48 sati.",
-      "impactfulHint": "Priče koje je Mera izabrala za tebe zbog ove činjenice.",
       "menuA11y": "Uredi ili izbriši ovu činjenicu",
       "new": "Novo",
       "nextInterest": "Sljedeća činjenica",
-      "reach_one": "{{count}} priča u posljednjih 48 sati",
-      "reach_few": "{{count}} priče u posljednjih 48 sati",
-      "reach_other": "{{count}} priča u posljednjih 48 sati",
-      "recentTab": "Nedavni članci",
       "removeChipA11y": "Ukloni {{text}}",
-      "showLessHint": "Mera prikazuje manje priča o ovima. Ukloni jednu da je vidiš kao prije.",
       "showLessOf": "Prikazuj manje o",
       "showLessPlaceholder": "Dodaj temu",
       "stillLooking": "Mera traži još tema",
@@ -1859,8 +1834,6 @@
       "filterSuggested": "Predloženo",
       "filterDiscarded": "Odbačeno",
       "filterA11y": "Prikaži priče: {{filter}}",
-      "allHint": "Svaka priča koju je ova činjenica pronašla u posljednjih 48 sati.",
-      "discardedHint": "Pronađeno kroz ovu činjenicu i izostavljeno iz tvog feeda: nije relevantno, skriveno tvojim filtrima ili već pročitano.",
       "discardedEmpty": "Za ovu činjenicu još ništa nije izostavljeno iz tvog feeda.",
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrisati temu?",
@@ -1943,10 +1916,8 @@
     "appearanceLight": "Svijetlo",
     "appearanceTitle": "Izgled",
     "blurHint": "Umekšava slike članaka u cijeloj aplikaciji.",
-    "minimapHint": "Traka kratkih linija uz lijevi rub feeda: bijelo za kartice koje si vidio, narančasto za nove. Povuci je za skok.",
     "minimapTitle": "Mini karta feeda",
     "openOn": "Otvori na",
-    "sectionFeed": "Feed",
     "meraButtonTitle": "Gumb Mera",
     "meraButtonHint": "Odaberi boju plutajućeg gumba Mera. Ostaje ista u svijetlom i tamnom načinu."
   },
@@ -2019,7 +1990,7 @@
             "steps": {
               "0": "Razgovaraš s Mera, a ona bilježi trajne podatke.",
               "1": "Izravno joj kažeš: \"Preselio sam se u Lisabon.\"",
-              "2": "Dodaješ ili uklanjaš ih ručno u odjeljku Za tebe, na stranici Profil."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -2044,11 +2015,11 @@
           },
           "importance": {
             "headline": "Neke činjenice važnije su od drugih",
-            "body": "U odjeljku Za tebe otvori Profil, zatim svoje činjenice, pa dodirni bilo koju činjenicu koju Mera ima o tebi da podesiš njezinu razinu u feedu, preformuliraš je ili je ukloniš. Smanjiti važnost nečemu blaže je od brisanja i obično je bolji prvi korak.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Kako promijeniti koliko je neka moja činjenica važna?"
           },
           "your-profile": {
-            "body": "Sve što Mera koristi da pronađe što utječe na tebe, na jednom mjestu. Dodirni svaku stavku.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Tvoj profil",
             "reveal": {
               "facts": {
@@ -2064,7 +2035,7 @@
                 "text": "Teme koje si isključio unutar neke činjenice. Mera prikazuje manje priča o njima."
               },
               "sources": {
-                "label": "Izvori",
+                "label": "Publications",
                 "text": "Mediji koje preferiraš, oni koje si sakrio iz feeda i oni za koje plaćaš."
               }
             }
@@ -2090,9 +2061,9 @@
         "subtitle": "Ovdje žive dnevne priče i ovdje se kreću.",
         "slides": {
           "two-lists": {
-            "headline": "Dva prikaza, jedan feed",
-            "body": "Feed prikazuje priče koje je Mera odabrala za tebe. Kontinuirani feed jedan je dugi popis, a najrelevantnije su pri vrhu. Feed po odjeljcima grupira iste priče po činjenici. Priče, jednim potezom prstom dalje, sadrže priče u razvoju koje pratiš.",
-            "ask": "Koja je razlika između kontinuiranog feeda i feeda po odjeljcima?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Ništa se nikad ne briše",
@@ -2136,22 +2107,8 @@
           },
           "quiet-by-design": {
             "headline": "Namjerno tih feed",
-            "body": "Mera te ne broji dok čitaš. Dodirni oba da vidiš kako svaki prikaz ostaje tih.",
-            "ask": "Zašto feed ne pokazuje koliko je priča stiglo?",
-            "reveal": {
-              "feed": {
-                "label": "Feed",
-                "text": "Gumb Mera se miče dok Mera čita, a inače miruje. To je jedini znak da se nešto dohvaća."
-              },
-              "continuous": {
-                "label": "Kontinuirani feed",
-                "text": "Ikona Mera na vrhu mijenja boju dok Mera čita, a inače miruje. To je jedini znak da se nešto dohvaća."
-              },
-              "sectioned": {
-                "label": "Feed po odjeljcima",
-                "text": "Iste priče grupirane po činjenici, jedan odjeljak za svaku činjenicu u tvom profilu, a nepročitane priče prve."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Kad nestane, to je u redu",
@@ -2339,8 +2296,8 @@
             "headline": "Gdje su izvori",
             "body": "Jedan zaslon za svaki medij koji si odabrao.",
             "steps": {
-              "0": "Za tebe, zatim Profil, pa Izvori.",
-              "1": "\"Nije preferirano\" u izborniku ••• članka odmah djeluje, uz Poništi, a medij se tada prikazuje u Izvorima."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Gdje upravljam kojim izvorima vidim?"
           },
@@ -2373,7 +2330,7 @@
             "steps": {
               "0": "Zvjezdica: prikazuje se više.",
               "1": "Nije preferirano: skriveno iz tvog feeda.",
-              "2": "Oboje možeš poništiti u Izvorima."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2393,12 +2350,12 @@
         "subtitle": "Kako \"nije mi zanimljivo\" zapravo radi.",
         "slides": {
           "three-shelves": {
-            "headline": "Tri police na jednom zaslonu",
-            "body": "Zaslon Nije zanimljivo drži sve što si tražio da Mera zadrži podalje.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Riječi i stvari koje si sakrio.",
-              "1": "Teme koje vidiš manje.",
-              "2": "Izvori koje si označio kao Nije preferirano."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Gdje mogu vidjeti sve što sam filtrirao?"
           },
@@ -2411,7 +2368,7 @@
             "body": "Želiš prestati čuti o jednom određenom mjestu. Što stvarno djeluje?",
             "choose": {
               "type-it": {
-                "label": "Upiši naziv mjesta na zaslonu filtera",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "To se sprema kao riječi, a ne kao mjesto. Korisno, ali labavije nego što si htio."
               },
               "from-an-article": {
@@ -2422,14 +2379,14 @@
           },
           "typed-is-words-only": {
             "headline": "Upisani filteri su riječi",
-            "body": "Možeš dodati ručno i stvarno je korisno: hvata frazu gdje god se pojavi. Jednostavno ne može biti mjesto ili izvor, jer se ime koje upišeš gotovo nikad ne bi točno poklopilo s pohranjenim."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Neki nestaju, neki ostaju",
             "body": "Ovisi o tome koliko si čvrsto rekao, a ne o tome odakle dolazi.",
             "beforeAfter": {
               "before": "Mekani filter, \"malo manje ovoga\", ustupa mjesto nakon trideset dana. Ukusi se mijenjaju.",
-              "after": "Čvrsti filter (tvrdi prekidač kad ručno dodaš filter ili utišaš izvor) nema rok isteka i ostaje dok ga sam ne ukloniš."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Vraćaju li se stvari koje filtriram?"
           }
@@ -2492,10 +2449,10 @@
           },
           "take-it-back": {
             "headline": "Većinu toga možeš i poništiti",
-            "body": "Za pregled zapisa otvori Postavke, zatim Mera Protokol, pa Promjene tvog profila.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Promjena težine, dodana tema ili uklonjen filtar: uz njih stoji Vrati, koji sve vraća točno kako je bilo.",
-              "after": "Nekoliko stvari ne može se poništiti i to je jasno označeno: brisanje činjenice tijekom čišćenja ili uklanjanje mjesta uklanja podatke potrebne za vraćanje. Takve stavke ostaju u dnevniku bez gumba Vrati pokraj sebe."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Kako poništiti nešto što je Mera promijenila u mom profilu?"
           }
@@ -2548,8 +2505,8 @@
             "ask": "Što poslužitelj Mera može pročitati kad je web pretraga u razgovoru uključena?"
           },
           "the-change-log": {
-            "headline": "Dnevnik promjena je i ovdje",
-            "body": "Promjene tvog profila su na istom zaslonu. Svaka promjena profila po redu, najnovija prva, s gumbom Vrati uz one koje se mogu poništiti. Ako je tvoj feed skrenuo na neobično mjesto, ovdje saznaješ kada se to dogodilo.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Kako vidjeti što je mijenjalo moj profil?"
           }
         }
@@ -2981,7 +2938,6 @@
   "interests": {
     "emptyTitle": "Mera te još ne poznaje",
     "learnAbout": "Saznaj što ide u tvoj profil",
-    "backToInterests": "Natrag na tvoj feed",
     "findingStories": "Mera traži priče za ovu činjenicu. Prve se pojavljuju ovdje za nekoliko sekundi."
   },
   "world": {
@@ -3133,12 +3089,7 @@
     "profile": {
       "facts": "Činjenice",
       "sources": "Izvori",
-      "viewAll": "Prikaži svih {{count}}",
       "factsEmpty": "Još ništa. Reci Mera o svom životu i pojavit će se ovdje.",
-      "sourcesEmpty": "Nijedan nije prilagođen. Mera prema svim izvorima postupa jednako.",
-      "adjusted_one": "{{count}} prilagođen",
-      "adjusted_few": "{{count}} prilagođena",
-      "adjusted_other": "{{count}} prilagođenih",
       "changes": "Promjene vašeg profila",
       "topicCount_one": "{{count}} tema",
       "topicCount_few": "{{count}} teme",
@@ -3309,7 +3260,7 @@
   "explainer": {
     "feed": {
       "p1": "Vijesti odabrane za tebe prema činjenicama koje Mera zna o tebi. Svaka kartica kaže koja je činjenica donijela vijest i zašto je tu.",
-      "p2": "Kontinuirani feed prikazuje sve priče na jednom popisu. Feed po odjeljcima grupira iste priče prema činjenici. Priče sadrži one koje pratiš."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Priče koje si odlučio pratiti. Svaka i dalje skuplja nove članke kako se razvija i pokazuje što je novo otkad si je zadnji put pogledao.",
@@ -3387,10 +3338,7 @@
     "storiesLabel": "Primjer priča"
   },
   "feedAlgorithm": {
-    "screenTitle": "Algoritam feeda",
-    "intro": "Odaberi kako nove priče ulaze u tvoj feed. Nakon promjene, tvoj feed kreće ponovno s vrha.",
-    "autoTitle": "Dodaj nove priče čim stignu",
-    "autoHint": "Uključeno: nove priče ulaze u tvoj feed ispod onoga što čitaš. Isključeno: čekaju dok ne dodirneš gumb za nove priče ili ne osvježiš."
+    "autoTitle": "Dodaj nove priče čim stignu"
   },
   "browser": {
     "close": "Zatvori",

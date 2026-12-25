@@ -223,12 +223,6 @@
     "statsZeroFetched": "Mera vēl nav varējusi ielādēt nevienu rakstu. Tā turpinās mēģināt. Ja tas atkārtojas, sazinies ar atbalstu.",
     "statsZeroAnalysedTail": "bet Mera vēl nav varējusi analizēt nevienu tev. Tā turpinās mēģināt. Ja tas atkārtojas, sazinies ar atbalstu.",
     "statsZeroRelevantTail": "bet neviens vēl neizskatās atbilstošs. Pārskati savu profilu vai sazinies ar atbalstu.",
-    "view": {
-      "a11y": "Skats: {{view}}. Mainīt skatu",
-      "continuous": "Nepārtraukta plūsma",
-      "sectioned": "Sadalīta plūsma",
-      "title": "Skats"
-    },
     "syncFailed": {
       "start": "Neizdevās sākt plūsmas atsvaidzināšanu. Velc uz leju, lai mēģinātu vēlreiz.",
       "fetch": "Neizdevās meklēt jaunus rakstus. Velc uz leju, lai mēģinātu vēlreiz.",
@@ -255,12 +249,10 @@
       "upgradeBodyIndividual_other": "Professional lasa {{count}} reizes vairāk katru dienu."
     },
     "show": {
-      "title": "Rādīt",
       "all": "Visi",
       "picks": "Mera izvēle",
       "unread": "Nav izlasījusi Mera",
       "a11y": "Rāda: {{show}}",
-      "sectionedNote": "Pieejams nepārtrauktajā skatā",
       "announce_zero": "Rāda: {{show}}, {{formatted}} rakstu",
       "announce_one": "Rāda: {{show}}, {{formatted}} raksts",
       "announce_other": "Rāda: {{show}}, {{formatted}} raksti",
@@ -576,17 +568,9 @@
     "pageRemoved": "{{name}} noņemts no sadaļas Izpēte"
   },
   "forYou": {
-    "headlineSectionGlobal": "Ziņas no pasaules",
-    "headlineSectionCountry": "Ziņas no {{country}}",
-    "nextSection": "Nākamais: {{title}}",
-    "sectionPrefix": "Ziņas par:",
     "emptySection": {
-      "awaiting": "Meklējam stāstus par šo tēmu. Tie parādīsies pēc nākamā atjaunināšanas.",
-      "none": "Šeit vēl nav neviena stāsta, kas pietiekami atbilst, lai to parādītu."
-    },
-    "sectionViewAll_zero": "Skatīt visus {{count}} stāstus",
-    "sectionViewAll_one": "Skatīt {{count}} stāstu",
-    "sectionViewAll_other": "Skatīt visus {{count}} stāstus"
+      "awaiting": "Meklējam stāstus par šo tēmu. Tie parādīsies pēc nākamā atjaunināšanas."
+    }
   },
   "feedStatus": {
     "idle": "Atjaunots",
@@ -624,7 +608,6 @@
     "updatesBadge_one": "{{count}} jauns",
     "updatesBadge_other": "{{count}} jauni",
     "endedLabel": "Beidzies",
-    "emptyCta": "Doties uz plūsmu",
     "trackChatSeed": "Vēlos sekot šim stāstam.",
     "alreadyTrackingTitle": "Tu jau seko šim",
     "alreadyTrackingBody": "Šim stāstam nevar sekot divreiz. Pārtraucot sekošanu, tiks dzēsts viss šim stāstam saglabātais.",
@@ -1830,22 +1813,14 @@
     "pleaseWait": "Lūdzu, uzgaidi"
   },
   "facts": {
-    "screenTitle": "Fakti",
-    "screenSubtitle": "Tavs profils attiecas uz to, kas ietekmē tevi. Pārējo vienkārši seko. Pieskaries faktam, lai redzētu tā tēmas un stāstus.",
     "addFact": "Pievienot faktu",
     "page": {
       "edit": "Rediģēt",
       "impactfulEmpty": "Pēdējo 48 stundu laikā šim faktam vēl nav stāstu.",
-      "impactfulHint": "Stāsti, ko Mera izvēlējās tev šī fakta dēļ.",
       "menuA11y": "Rediģēt vai dzēst šo faktu",
       "new": "Jauns",
       "nextInterest": "Nākamais fakts",
-      "reach_zero": "{{count}} stāstu pēdējo 48 stundu laikā",
-      "reach_one": "{{count}} stāsts pēdējo 48 stundu laikā",
-      "reach_other": "{{count}} stāsti pēdējo 48 stundu laikā",
-      "recentTab": "Jaunākie raksti",
       "removeChipA11y": "Noņemt {{text}}",
-      "showLessHint": "Mera rāda mazāk stāstu par šīm tēmām. Noņem vienu, lai redzētu kā iepriekš.",
       "showLessOf": "Rādīt mazāk par",
       "showLessPlaceholder": "Pievienot tēmu",
       "stillLooking": "Mera meklē vēl tēmas",
@@ -1859,8 +1834,6 @@
       "filterSuggested": "Ieteiktie",
       "filterDiscarded": "Atmestie",
       "filterA11y": "Rādīt stāstus: {{filter}}",
-      "allHint": "Katrs stāsts, ko šis fakts atrada pēdējo 48 stundu laikā.",
-      "discardedHint": "Atrasti caur šo faktu un atstāti ārpus tavas plūsmas: nav būtiski, paslēpti ar tavu filtru vai jau izlasīti.",
       "discardedEmpty": "Šim faktam vēl nav nekā, kas būtu atstāts ārpus tavas plūsmas.",
       "deleteTopicA11y": "Dzēst {{topic}}",
       "deleteTopicTitle": "Dzēst tēmu?",
@@ -1943,10 +1916,8 @@
     "appearanceLight": "Gaišs",
     "appearanceTitle": "Izskats",
     "blurHint": "Visā lietotnē mīkstina raksta attēlus.",
-    "minimapHint": "Īsu līniju josla Plūsmas kreisajā malā: baltas kartes, ko esi redzējis, oranžas jaunām. Velc, lai pārietu.",
     "minimapTitle": "Plūsmas minikarte",
     "openOn": "Atvērt",
-    "sectionFeed": "Plūsma",
     "meraButtonTitle": "Mera poga",
     "meraButtonHint": "Izvēlies peldošās Mera pogas krāsu. Tā paliek vienāda gaišajā un tumšajā režīmā."
   },
@@ -2019,7 +1990,7 @@
             "steps": {
               "0": "Tu runā ar Mera, un tā klausās pēc pastāvīgajām detaļām.",
               "1": "Tu to pasaki tieši: \"Pārcēlos uz Lisabonu.\"",
-              "2": "Tu pats tos pievieno vai noņem sadaļā Tev, lapā Profils."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -2044,11 +2015,11 @@
           },
           "importance": {
             "headline": "Daži fakti ir svarīgāki par citiem",
-            "body": "Sadaļā Tev atver Profilu, tad savus faktus, un pieskaries jebkam, ko Mera par tevi zina, lai iestatītu tā plūsmas līmeni, pārformulētu to vai noņemtu. Noraidīt ir maigāk nekā dzēst, un parasti tas ir labākais pirmais solis.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Kā mainīt, cik svarīgs ir viens no maniem faktiem?"
           },
           "your-profile": {
-            "body": "Viss, ko Mera izmanto, lai atrastu, kas ietekmē jūs, vienuviet. Pieskarieties katram.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Tavs profils",
             "reveal": {
               "facts": {
@@ -2064,7 +2035,7 @@
                 "text": "Tēmas, no kurām tu atteicies faktā. Mera rāda mazāk stāstu par tām."
               },
               "sources": {
-                "label": "Avoti",
+                "label": "Publications",
                 "text": "Izdevumi, kurus dod priekšroku, tie, ko paslēpi no savas plūsmas, un tie, par kuriem maksā."
               }
             }
@@ -2090,9 +2061,9 @@
         "subtitle": "Kur dzīvo dienas stāsti un kā tie pārvietojas.",
         "slides": {
           "two-lists": {
-            "headline": "Divi skati, viena plūsma",
-            "body": "Plūsmā tiek rādīti stāsti, ko Mera izvēlējusies jums. Nepārtrauktā plūsma ir viens garš saraksts, kur vispiemērotākie ir augšā. Sadalītā plūsma sagrupē tos pašus stāstus pēc fakta. Stāsti, viena pārvilkšana tālāk, glabā attīstības stāstus, kurus sekojat.",
-            "ask": "Kas atšķiras nepārtrauktā un sadalītā plūsma?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Nekas nekad netiek noņemts",
@@ -2136,22 +2107,8 @@
           },
           "quiet-by-design": {
             "headline": "Apzināti kluss plūsma",
-            "body": "Mera nerāda skaitļus, kamēr lasāt. Pieskaries abiem, lai redzētu, kā katrs skats paliek kluss.",
-            "ask": "Kāpēc plūsmā nerāda, cik stāstu ienāca?",
-            "reveal": {
-              "feed": {
-                "label": "Plūsma",
-                "text": "Mera poga kustas, kamēr Mera lasa, un pārējā laikā paliek nekustīga. Tā ir vienīgā zīme, ka kaut kas tiek ielādēts."
-              },
-              "continuous": {
-                "label": "Nepārtrauktā plūsma",
-                "text": "Mera ikona augšā maina krāsu, kamēr Mera lasa, un pārējā laikā paliek nekustīga. Tā ir vienīgā zīme, ka kaut kas tiek ielādēts."
-              },
-              "sectioned": {
-                "label": "Sadalītā plūsma",
-                "text": "Tie paši stāsti, sagrupēti pēc fakta, katram faktam jūsu profilā viena sadaļa, un vispirms neizlasītie stāsti."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Beigšanās ir kārtībā",
@@ -2339,8 +2296,8 @@
             "headline": "Kur atrodas avoti",
             "body": "Viens ekrāns katram izdevumam, ko izvēlējāties.",
             "steps": {
-              "0": "Sadaļā Tev, tad Profils, tad Publikācijas.",
-              "1": "\"Nav izvēlēts\" rakstu izvēlnē ••• stājas spēkā uzreiz, ar Atsaukt, un izdevums tad parādās sadaļā Avoti."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Kur pārvaldīt, kurus avotus redzu?"
           },
@@ -2373,7 +2330,7 @@
             "steps": {
               "0": "Zvaigzne: rādīts augstāk.",
               "1": "Nav izvēlēts: paslēpts no jūsu plūsmas.",
-              "2": "Jebkuru var notīrīt sadaļā Avoti."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2393,12 +2350,12 @@
         "subtitle": "Kā patiesībā darbojas \"nav interesanti\".",
         "slides": {
           "three-shelves": {
-            "headline": "Trīs plaukti vienā ekrānā",
-            "body": "Ekrānā Nav interesanti glabājas viss, ko esi lūdzis Mera paturēt prom.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Vārdi un lietas, ko esi paslēpis.",
-              "1": "Tēmas, ko redzat retāk.",
-              "2": "Avoti, ko atzīmējāt kā Nav izvēlēts."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Kur varu redzēt visu, ko esmu filtrējis?"
           },
@@ -2411,7 +2368,7 @@
             "body": "Tu vēlies pārstāt dzirdēt par vienu konkrētu vietu. Kas patiesībā darbojas?",
             "choose": {
               "type-it": {
-                "label": "Ierakstīt vietas nosaukumu filtra ekrānā",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Tas tiek saglabāts kā vārdi, nevis kā vieta. Noderīgi, bet vaļīgāk, nekā domājāt."
               },
               "from-an-article": {
@@ -2422,14 +2379,14 @@
           },
           "typed-is-words-only": {
             "headline": "Ierakstītie filtri ir vārdi",
-            "body": "Vari pievienot vienu ar roku, un tas patiešām noder: tas notver frāzi jebkurā vietā, kur tā parādās. Tas tikai nevar būt vieta vai avots, jo nosaukums, ko ierakstījāt, gandrīz nekad precīzi nesakristu ar saglabāto."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Daži izgaist, daži paliek",
             "body": "Tas atkarīgs no tā, cik stingri to pateicāt, nevis no tā, kur tas radies.",
             "beforeAfter": {
               "before": "Vājš filtrs, \"nedaudz mazāk tā\", pēc trīsdesmit dienām atkāpjas. Gaume mainās.",
-              "after": "Stingrs filtrs (cietais slēdzis, kad pievieno filtru ar roku, vai avota izslēgšana) nekad neizbeidzas un paliek, kamēr to pats neizņem."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Vai lietas, ko filtrēju, kādreiz atgriežas?"
           }
@@ -2492,10 +2449,10 @@
           },
           "take-it-back": {
             "headline": "Un lielāko daļu var atsaukt",
-            "body": "Lai redzētu ierakstu, atver Iestatījumi, pēc tam Mera protokols, pēc tam Izmaiņas jūsu profilā.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Svara izmaiņa, pievienota tēma, noņemts filtrs: šiem ir Atsaukt poga, kas atjauno lietas tieši tā, kā tās bija.",
-              "after": "Dažas lietas nevar atsaukt, un par to tiek teikts: faktu dzēšana tīrīšanas laikā vai vietas noņemšana izmet to, kas būtu vajadzīgs atjaunošanai. Šie ieraksti žurnālā ir bez Atsaukt pogas blakus."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Kā atsaukt kaut ko, ko Mera mainīja manā profilā?"
           }
@@ -2548,8 +2505,8 @@
             "ask": "Ko Mera serveris var izlasīt, kad tērzēšanā ir ieslēgta tīmekļa meklēšana?"
           },
           "the-change-log": {
-            "headline": "Izmaiņu žurnāls ir arī šeit",
-            "body": "Izmaiņas jūsu profilā ir tajā pašā ekrānā. Katra izmaiņa tavā profilā secībā, jaunākās pirmās, ar Atsaukt pie tām, ko var atsaukt. Ja tava plūsma ir nogājusi kaut kur dīvainā virzienā, šeit uzzini, kad tas notika.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Kā redzēt, kas ir mainījis manu profilu?"
           }
         }
@@ -2981,7 +2938,6 @@
   "interests": {
     "emptyTitle": "Mera par tevi vēl neko nezina",
     "learnAbout": "Uzzini, kas ietilpst tavā profilā",
-    "backToInterests": "Atpakaļ uz plūsmu",
     "findingStories": "Mera meklē stāstus šim faktam. Pirmie parādīsies šeit dažu sekunžu laikā."
   },
   "world": {
@@ -3133,12 +3089,7 @@
     "profile": {
       "facts": "Fakti",
       "sources": "Publikācijas",
-      "viewAll": "Skatīt visus {{count}}",
       "factsEmpty": "Vēl nekas. Pastāsti Mera par savu dzīvi, un tas parādīsies šeit.",
-      "sourcesEmpty": "Nekas nav pielāgots. Mera visas publikācijas traktē vienādi.",
-      "adjusted_zero": "{{count}} pielāgotu",
-      "adjusted_one": "{{count}} pielāgots",
-      "adjusted_other": "{{count}} pielāgoti",
       "changes": "Izmaiņas jūsu profilā",
       "topicCount_zero": "{{count}} tēmu",
       "topicCount_one": "{{count}} tēma",
@@ -3309,7 +3260,7 @@
   "explainer": {
     "feed": {
       "p1": "Ziņas, ko izvēlējāmies tev no faktiem, ko Mera par tevi zina. Katrā kartītē redzams, kurš fakts to atnesa un kāpēc tā ir šeit.",
-      "p2": "Nepārtrauktā plūsma rāda visas ziņas vienā sarakstā. Sadalītā plūsma grupē tās pa faktiem. Stāsti glabā tos, kam sekojat."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Stāsti, kuriem izvēlējies sekot. Katrs turpina vākt jaunus rakstus, kamēr stāsts attīstās, un rāda, kas ir jauns kopš pēdējās reizes.",
@@ -3387,10 +3338,7 @@
     "storiesLabel": "Parauga stāsti"
   },
   "feedAlgorithm": {
-    "screenTitle": "Plūsmas algoritms",
-    "intro": "Izvēlies, kā jaunie stāsti pievienojas tavai plūsmai. Pēc izmaiņas plūsma sāksies no augšas.",
-    "autoTitle": "Pievienot jaunos stāstus, kad tie parādās",
-    "autoHint": "Ieslēgts: jaunie stāsti pievienojas zem tā, ko lasi. Izslēgts: tie gaida, līdz pieskaries jaunu stāstu pogai vai atsvaidzini."
+    "autoTitle": "Pievienot jaunos stāstus, kad tie parādās"
   },
   "browser": {
     "close": "Aizvērt",

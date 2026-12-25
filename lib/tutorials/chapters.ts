@@ -21,12 +21,10 @@
 // ── Accuracy ────────────────────────────────────────────────────────────────
 // Every factual claim in the copy was verified against current source before it
 // was written. The load-bearing ones, with where they were checked:
-//   • Tabs are icon-only — teach glyphs and positions, never names. Four tabs:
-//     Feed (the Feed, with a Continuous and a Sectioned view, and Stories),
-//     World (World and one page per country), Library (Saved, Fact checks,
-//     History) and You (Profile, Settings). The chapter id `explore` and its
-//     slide ids are kept: hero animation ids and stored progress derive from
-//     them; its copy teaches World.
+//   • Five tabs: For you (Feed, About you, Config), Stories, Explore, Library
+//     and Settings. There is one Feed, and each fact has its own page under
+//     About you. The chapter id `explore` and its slide ids are kept: hero
+//     animation ids and stored progress derive from them.
 //   • The Feed has NO in-list dividers any more — nothing is ever removed, and a
 //     read card SINKS to the bottom of a single unbroken list instead of being
 //     cut off by a labelled boundary (`components/custom/feed/feed-entries.ts:1-34`).
@@ -46,12 +44,9 @@
 //     the MEDIUM band is dropped at score-persist time
 //     (`lib/feed-ordering/importance-filter.ts`), and topic-matched stories
 //     are never dropped that way.
-//   • The Feed tab's header is the page strip (Feed, Stories); there is no pen,
-//     no quick settings and no bell. Feed cards carry no timestamp and no NEW
-//     badge. Mera's reading shows only in the Mera icon's colour at the top
-//     of the Feed; tapping it shows the counts card. Chapter `feed` must not
-//     teach a permanent counter or a bar, and must not claim a story's age is
-//     visible on the Feed.
+//   • Feed cards carry no timestamp and no NEW badge. While a run scores, the
+//     Mera mark on the Feed bar moves and a line fills under the header.
+//     Chapter `feed` must not claim a story's age is visible on the Feed.
 //   • "Read" = opened, or ≥75% on screen for 1.5s
 //     (`components/custom/feed/use-visible-index.ts` DWELL_READ_SECONDS = 1.5).
 //   • Explore's pages (World, countries, followed publications) are added and
@@ -192,7 +187,6 @@ export const TUTORIAL_CHAPTERS: readonly TutorialChapter[] = [
         hasAsk: true,
       },
       {
-        // The Profile page's ? opens here (openTutorial('facts', 'your-profile')).
         id: 'your-profile',
         visual: { placeholder: { kind: 'icon', name: 'person' } },
         interaction: {
@@ -261,13 +255,6 @@ export const TUTORIAL_CHAPTERS: readonly TutorialChapter[] = [
       {
         id: 'quiet-by-design',
         visual: { placeholder: { kind: 'icon', name: 'spa' } },
-        interaction: {
-          kind: 'tap-to-reveal',
-          targets: [
-            { id: 'continuous', icon: 'view-agenda' },
-            { id: 'sectioned', icon: 'grid-view' },
-          ],
-        },
         hasAsk: true,
       },
       {

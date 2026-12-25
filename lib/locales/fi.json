@@ -217,12 +217,6 @@
     "statsZeroFetched": "Mera ei ole vielä voinut hakea yhtään artikkelia. Se yrittää edelleen. Jos tämä toistuu, ota yhteyttä tukeen.",
     "statsZeroAnalysedTail": "mutta Mera ei ole vielä voinut analysoida yhtään sinulle. Se yrittää edelleen. Jos tämä toistuu, ota yhteyttä tukeen.",
     "statsZeroRelevantTail": "mutta mikään ei vaikuta vielä merkitykselliseltä. Tarkista profiilisi tai ota yhteyttä tukeen.",
-    "view": {
-      "a11y": "Näkymä: {{view}}. Vaihda näkymää",
-      "continuous": "Jatkuva syöte",
-      "sectioned": "Osioitu syöte",
-      "title": "Näkymä"
-    },
     "syncFailed": {
       "start": "Syötteen päivitystä ei voitu aloittaa. Vedä alas yrittääksesi uudelleen.",
       "fetch": "Uusia artikkeleita ei voitu etsiä. Vedä alas yrittääksesi uudelleen.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "Ammattilainen lukee {{count}} kertaa enemmän joka päivä."
     },
     "show": {
-      "title": "Näytä",
       "all": "Kaikki",
       "picks": "Meran valinnat",
       "unread": "Mera ei ole lukenut",
       "a11y": "Näytetään: {{show}}",
-      "sectionedNote": "Saatavilla jatkuvassa näkymässä",
       "announce_one": "Näytetään {{show}}, {{formatted}} artikkeli",
       "announce_other": "Näytetään {{show}}, {{formatted}} artikkelia",
       "emptyPicks": "Mera ei ole vielä valinnut sinulle mitään.",
@@ -551,16 +543,9 @@
     "pageRemoved": "{{name}} poistettiin Tutustu-osiosta"
   },
   "forYou": {
-    "headlineSectionGlobal": "Maailman uutisotsikot",
-    "headlineSectionCountry": "Uutisotsikot maasta {{country}}",
-    "nextSection": "Seuraava: {{title}}",
-    "sectionPrefix": "Uutisia aiheesta:",
     "emptySection": {
-      "awaiting": "Etsin tähän liittyviä uutisia. Ne ilmestyvät seuraavan päivityksen jälkeen.",
-      "none": "Tähän ei ole vielä uutista, joka sopisi riittävän hyvin näytettäväksi."
-    },
-    "sectionViewAll_one": "Näytä {{count}} uutinen",
-    "sectionViewAll_other": "Näytä kaikki {{count}} uutista"
+      "awaiting": "Etsin tähän liittyviä uutisia. Ne ilmestyvät seuraavan päivityksen jälkeen."
+    }
   },
   "feedStatus": {
     "idle": "Ajan tasalla",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} uusi",
     "updatesBadge_other": "{{count}} uutta",
     "endedLabel": "Päättynyt",
-    "emptyCta": "Siirry syötteeseen",
     "trackChatSeed": "Haluan seurata tätä uutista.",
     "alreadyTrackingTitle": "Seuraat tätä jo",
     "alreadyTrackingBody": "Tätä uutista ei voi seurata kahdesti. Seurannan lopettaminen poistaisi kaiken tähän tallennetun.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "Odota hetki"
   },
   "facts": {
-    "screenTitle": "Faktat",
-    "screenSubtitle": "Profiilisi kertoo siitä, mikä vaikuttaa sinuun. Muuhun voit vain seurata. Napauta faktaa nähdäksesi sen aiheet ja uutiset.",
     "addFact": "Lisää fakta",
     "page": {
       "edit": "Muokkaa",
       "impactfulEmpty": "Tälle faktalle ei ole vielä uutisia viimeisen 48 tunnin ajalta.",
-      "impactfulHint": "Uutiset, jotka Mera valitsi sinulle tämän faktan perusteella.",
       "menuA11y": "Muokkaa tai poista tämä fakta",
       "new": "Uusi",
       "nextInterest": "Seuraava fakta",
-      "reach_one": "{{count}} uutinen viimeisen 48 tunnin aikana",
-      "reach_other": "{{count}} uutista viimeisen 48 tunnin aikana",
-      "recentTab": "Viimeisimmät artikkelit",
       "removeChipA11y": "Poista {{text}}",
-      "showLessHint": "Mera näyttää näistä vähemmän uutisia. Poista yksi nähdäksesi sen kuten ennen.",
       "showLessOf": "Näytä vähemmän aiheesta",
       "showLessPlaceholder": "Lisää aihe",
       "stillLooking": "Mera etsii lisää aiheita",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "Ehdotetut",
       "filterDiscarded": "Hylätyt",
       "filterA11y": "Näytä {{filter}} uutiset",
-      "allHint": "Jokainen uutinen, jonka tämä fakta löysi viimeisen 48 tunnin aikana.",
-      "discardedHint": "Löytyi tämän faktan kautta, mutta jätettiin syötteestäsi pois: ei relevantti, suodattimesi piilottama tai jo luettu.",
       "discardedEmpty": "Tältä faktalta ei ole vielä mitään jätetty syötteestäsi pois.",
       "deleteTopicA11y": "Poista {{topic}}",
       "deleteTopicTitle": "Poistetaanko aihe?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "Vaalea",
     "appearanceTitle": "Teema",
     "blurHint": "Pehmentää artikkelikuvia koko sovelluksessa.",
-    "minimapHint": "Lyhyiden viivojen palkki Syötteen vasemmassa reunassa: valkoinen nähdyille korteille, oranssi uusille. Vedä sitä hypätäksesi.",
     "minimapTitle": "Syötteen minikartta",
     "openOn": "Avaa välilehdeltä",
-    "sectionFeed": "Syöte",
     "meraButtonTitle": "Mera-painike",
     "meraButtonHint": "Valitse kelluvan Mera-painikkeen väri. Se pysyy samana vaalealla ja tummalla teemalla."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "Puhut Meralle, ja se kuuntelee pysyviä asioita.",
               "1": "Kerrot suoraan: \"Muutin Lissaboniin.\"",
-              "2": "Lisäät tai poistat ne itse Sinulle-osiossa, Profiili-sivulla."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "Jotkin tosiasiat ovat tärkeämpiä kuin toiset",
-            "body": "Avaa Sinulle-osiossa Profiili ja sitten faktasi, ja napauta mitä tahansa, mitä Mera tietää sinusta, niin voit asettaa sen syötetason, muotoilla sen uudelleen tai poistaa sen. Asian vähentäminen on lempeämpää kuin sen poistaminen, ja yleensä parempi ensimmäinen askel.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Miten muutan jonkin tosiasiani tärkeyttä?"
           },
           "your-profile": {
-            "body": "Kaikki, mitä Mera käyttää selvittääkseen, mikä vaikuttaa sinuun, yhdessä paikassa. Napauta jokaista.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Profiilisi",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "Tosiasian sisältä hylkäämäsi aiheet. Mera näyttää niistä vähemmän juttuja."
               },
               "sources": {
-                "label": "Lähteet",
+                "label": "Publications",
                 "text": "Suosimasi julkaisut, syötteestäsi piilottamasi julkaisut ja ne, joista maksat."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "Päivän jutut ja niiden liikkuminen.",
         "slides": {
           "two-lists": {
-            "headline": "Kaksi näkymää, yksi syöte",
-            "body": "Syöte näyttää jutut, jotka Mera valitsi sinulle. Jatkuva syöte on yksi pitkä lista, jossa tärkein on lähellä ylhäällä. Osioitu syöte ryhmittelee samat jutut tosiasioittain. Jutut, yhden pyyhkäisyn päässä, pitää ajan tasalla kehittyvät seuraamasi aiheet.",
-            "ask": "Mitä eroa on jatkuvalla ja osioidulla syötteellä?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Mitään ei koskaan poisteta",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Tarkoituksella hiljainen syöte",
-            "body": "Mera ei laske lukemistasi, kun luet. Napauta molempia nähdäksesi, miten kumpikin näkymä pysyy hiljaisena.",
-            "ask": "Miksi syöte ei näytä, kuinka monta juttua tuli?",
-            "reveal": {
-              "feed": {
-                "label": "Syöte",
-                "text": "Mera-painike liikkuu, kun Mera lukee, ja pysyy paikallaan muuna aikana. Se on ainoa merkki siitä, että jotain haetaan."
-              },
-              "continuous": {
-                "label": "Jatkuva syöte",
-                "text": "Mera-kuvake yläreunassa vaihtaa väriä, kun Mera lukee, ja pysyy paikallaan muuna aikana. Se on ainoa merkki siitä, että jotain haetaan."
-              },
-              "sectioned": {
-                "label": "Osioitu syöte",
-                "text": "Samat jutut ryhmiteltynä tosiasioittain, yksi osio jokaista profiilisi tosiasiaa kohti, lukemattomat jutut ensin."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Loppuminen on ihan hyvä",
@@ -2289,8 +2248,8 @@
             "headline": "Missä lähteet ovat",
             "body": "Yksi näkymä kaikille valitsemillesi julkaisuille.",
             "steps": {
-              "0": "Sinulle-osiossa, sitten Profiili, sitten Julkaisut.",
-              "1": "\"Ei suosittu\" artikkelin ••• valikosta tulee voimaan heti, Kumoa-painikkeen kanssa, ja julkaisu näkyy sen jälkeen kohdassa Lähteet."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Mistä hallitsen, mitä lähteitä näen?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "Tähti: näytetään ylempänä.",
               "1": "Ei suosittu: piilotettu syötteestäsi.",
-              "2": "Voit poistaa kummankin Lähteet-kohdassa."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "Miten ”ei kiinnosta” oikeasti toimii.",
         "slides": {
           "three-shelves": {
-            "headline": "Kolme hyllyä yhdellä näytöllä",
-            "body": "Ei kiinnosta -näyttö sisältää kaiken, mitä olet pyytänyt Meraa pidättämään.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Sanat ja asiat, jotka olet piilottanut.",
-              "1": "Aiheet, joita näet vähemmän.",
-              "2": "Lähteet, jotka merkitsit Ei suositussa."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Mistä näen kaiken, mitä olen suodattanut pois?"
           },
@@ -2361,7 +2320,7 @@
             "body": "Haluat lakata kuulemasta tietystä paikasta. Mikä oikeasti toimii?",
             "choose": {
               "type-it": {
-                "label": "Kirjoita paikan nimi suodatinnäyttöön",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Se tallentuu sanoina eikä paikkana. Hyödyllinen, mutta löysempi kuin halusit."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Kirjoitetut suodattimet ovat sanoja",
-            "body": "Voit lisätä yhden käsin, ja se on todella hyödyllinen: se tavoittaa fraasin missä tahansa se esiintyy. Se ei voi kuitenkaan olla paikka tai lähde, koska kirjoittamasi nimi osuisi harvoin tarkasti tallennettuun."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Osa haalistuu, osa pysyy",
             "body": "Riippuu siitä, kuinka tiukasti sanoit sen, ei siitä, mistä se tuli.",
             "beforeAfter": {
               "before": "Pehmeä suodatin, ”vähän vähemmän tätä”, väistyy kolmenkymmenen päivän jälkeen. Mieltymykset muuttuvat.",
-              "after": "Tiukka suodatin (kova kytkin, kun lisäät suodattimen käsin, tai lähteen mykistäminen) ei vanhene lainkaan ja pysyy, kunnes poistat sen itse."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Palaavatko suodattamani asiat koskaan?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Suurimman osan voi myös perua",
-            "body": "Kirjauksen näet avaamalla Asetukset, sitten Mera-protokolla ja sitten Muutokset profiilissasi.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Painon muutos, lisätty aihe tai poistettu suodatin: näissä on Peru-painike, joka palauttaa asiat täsmälleen entiselleen.",
-              "after": "Muutamaa asiaa ei voi perua, ja se sanotaan suoraan: esimerkiksi tiedon poistaminen siivouksessa tai paikan poistaminen hävittää sen, mitä palauttamiseen tarvittaisiin. Ne näkyvät lokissa ilman Peru-painiketta vieressään."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Miten voin perua jotain, minkä Mera muutti profiilistani?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "Mitä Meran palvelin voi lukea, kun verkkohaku keskustelussa on päällä?"
           },
           "the-change-log": {
-            "headline": "Muutosloki on myös täällä",
-            "body": "Muutokset profiilissasi on samalla näkymällä. Jokainen muutos profiiliisi järjestyksessä, uusin ensin, ja muutokset, jotka voi perua, saavat Peru-painikkeen. Jos syötteesi on ajautunut johonkin outoon, täältä näet milloin se tapahtui.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Miten näen, mikä on muuttanut profiiliani?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "Mera ei vielä tiedä sinusta mitään",
     "learnAbout": "Lue, mitä profiiliisi kuuluu",
-    "backToInterests": "Takaisin syötteeseesi",
     "findingStories": "Mera etsii juttuja tälle asialle. Ensimmäiset ilmestyvät tänne muutamassa sekunnissa."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "Faktat",
       "sources": "Julkaisut",
-      "viewAll": "Näytä kaikki {{count}}",
       "factsEmpty": "Ei vielä mitään. Kerro Meralle elämästäsi, niin se näkyy täällä.",
-      "sourcesEmpty": "Ei säädettyjä. Mera kohtelee kaikkia julkaisuja samalla tavalla.",
-      "adjusted_one": "{{count}} muokattu",
-      "adjusted_other": "{{count}} muokattua",
       "changes": "Muutokset profiiliisi",
       "topicCount_one": "{{count}} aihe",
       "topicCount_other": "{{count}} aihetta"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Sinulle valitut uutiset tiedoistasi, jotka Mera tuntee. Jokaisessa kortissa kerrotaan, mikä tieto toi sen ja miksi se on täällä.",
-      "p2": "Jatkuva syöte näyttää kaikki jutut yhdessä listassa. Osioitu syöte ryhmittelee samat jutut tiedon mukaan. Jutut-välilehti sisältää seuraamasi jutut."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Juttuja, jotka valitsit seurattaviksi. Jokainen kerää uusia artikkeleita kehityksen mukana ja näyttää, mitä on uutta sen jälkeen kun viimeksi katsoit.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "Esimerkkijutut"
   },
   "feedAlgorithm": {
-    "screenTitle": "Syötteen algoritmi",
-    "intro": "Valitse, miten uudet jutut tulevat syötteeseesi. Muutoksen jälkeen syöte alkaa alusta.",
-    "autoTitle": "Lisää uudet jutut heti kun ne saapuvat",
-    "autoHint": "Päällä: uudet jutut tulevat syötteeseesi lukemasi jutun alapuolelle. Pois: ne odottavat, kunnes napautat uusien juttujen painiketta tai päivität syötteen."
+    "autoTitle": "Lisää uudet jutut heti kun ne saapuvat"
   },
   "browser": {
     "close": "Sulje",

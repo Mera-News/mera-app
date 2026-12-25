@@ -23,7 +23,6 @@ describe('the profile rule in en.json', () => {
     const facts = en.tutorials.chapters.facts;
     expect(facts.subtitle).toBe(RULE);
     expect(facts.slides['profile-or-story'].body).toBe(RULE);
-    expect(en.facts.screenSubtitle).toContain(RULE);
   });
 
   it('never names "interests" as a place to put something', () => {

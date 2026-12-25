@@ -177,12 +177,6 @@
     "statsSyncAnalysing_other": "{{formatted}} articles sont en cours d'analyse pour vous,",
     "statsSyncFrom_one": "sur {{formatted}} publié au cours des 24 dernières heures.",
     "statsSyncFrom_other": "sur {{formatted}} publiés au cours des 24 dernières heures.",
-    "view": {
-      "a11y": "Affichage : {{view}}. Changer l'affichage",
-      "continuous": "Fil continu",
-      "sectioned": "Fil par sections",
-      "title": "Affichage"
-    },
     "statsZeroFetched": "Mera n'a pas encore pu récupérer d'articles. Mera continuera d'essayer. Si cela continue, contactez le support.",
     "statsZeroAnalysedTail": "mais Mera n'a pas encore pu en analyser pour vous. Mera continuera d'essayer. Si cela continue, contactez le support.",
     "statsZeroRelevantTail": "mais aucun ne semble pertinent pour l'instant. Vérifiez votre profil ou contactez le support.",
@@ -211,12 +205,10 @@
       "upgradeBodyIndividual_other": "Professionnel lit {{count}} fois plus chaque jour."
     },
     "show": {
-      "title": "Afficher",
       "all": "Tous",
       "picks": "Choix de Mera",
       "unread": "Pas encore lu par Mera",
       "a11y": "Affichage : {{show}}",
-      "sectionedNote": "Disponible dans la vue Fil continu",
       "announce_one": "Affichage : {{show}}, {{formatted}} article",
       "announce_other": "Affichage : {{show}}, {{formatted}} articles",
       "emptyPicks": "Mera n'a encore rien sélectionné pour vous.",
@@ -1111,16 +1103,9 @@
     "pageRemoved": "{{name}} retiré d'Explorer"
   },
   "forYou": {
-    "headlineSectionGlobal": "Titres du monde",
-    "headlineSectionCountry": "Titres de {{country}}",
-    "nextSection": "Suivant : {{title}}",
-    "sectionPrefix": "Actualités sur :",
     "emptySection": {
-      "awaiting": "Recherche d'articles sur ce sujet. Ils apparaîtront après la prochaine actualisation.",
-      "none": "Aucun article ne correspond encore assez à ce sujet pour être affiché."
-    },
-    "sectionViewAll_one": "Voir {{count}} histoire",
-    "sectionViewAll_other": "Voir toutes les {{count}} histoires"
+      "awaiting": "Recherche d'articles sur ce sujet. Ils apparaîtront après la prochaine actualisation."
+    }
   },
   "feedStatus": {
     "idle": "À jour",
@@ -1159,7 +1144,6 @@
     "alreadyTrackingTitle": "Vous suivez déjà ceci",
     "alreadyTrackingBody": "Vous ne pouvez pas suivre cette actualité deux fois. L'arrêter supprimerait tout ce qui est enregistré pour elle.",
     "goToStoryAction": "Aller à l'actualité",
-    "emptyCta": "Aller au Fil d'actu",
     "followChatIntro": "Dites-moi ce que vous voulez suivre et je le mettrai en place.",
     "removeMemberAction": "Ne fait pas partie de cette actualité",
     "removeMemberConfirmTitle": "Retirer cet article ?",
@@ -1558,21 +1542,14 @@
     "pleaseWait": "Veuillez patienter"
   },
   "facts": {
-    "screenTitle": "Faits",
-    "screenSubtitle": "Votre profil sert à ce qui vous concerne. Tout le reste, suivez-le. Appuyez sur un fait pour voir ses sujets et ses histoires.",
     "addFact": "Ajouter un fait",
     "page": {
       "edit": "Modifier",
       "impactfulEmpty": "Aucune histoire pour ce fait dans les 48 dernières heures pour l'instant.",
-      "impactfulHint": "Histoires que Mera a choisies pour vous grâce à ce fait.",
       "menuA11y": "Modifier ou supprimer ce fait",
       "new": "Nouveau",
       "nextInterest": "Fait suivant",
-      "reach_one": "{{count}} histoire dans les 48 dernières heures",
-      "reach_other": "{{count}} histoires dans les 48 dernières heures",
-      "recentTab": "Articles récents",
       "removeChipA11y": "Supprimer {{text}}",
-      "showLessHint": "Mera affiche moins d'histoires à ce sujet. Supprimez-en un pour le revoir comme avant.",
       "showLessOf": "Afficher moins de",
       "showLessPlaceholder": "Ajouter un sujet",
       "stillLooking": "Mera cherche d'autres sujets",
@@ -1585,8 +1562,6 @@
       "filterSuggested": "Suggérées",
       "filterDiscarded": "Écartées",
       "filterA11y": "Afficher les histoires : {{filter}}",
-      "allHint": "Toutes les histoires trouvées grâce à ce fait au cours des 48 dernières heures.",
-      "discardedHint": "Trouvées grâce à ce fait et écartées de votre fil : non pertinentes, masquées par vos filtres ou déjà lues.",
       "discardedEmpty": "Rien n'a encore été écarté de votre fil pour ce fait.",
       "deleteTopicA11y": "Supprimer {{topic}}",
       "deleteTopicTitle": "Supprimer le sujet ?",
@@ -1669,10 +1644,8 @@
     "appearanceLight": "Clair",
     "appearanceTitle": "Apparence",
     "blurHint": "Adoucit les images d'articles dans toute l'application.",
-    "minimapHint": "Une bande de petites lignes à gauche du fil : blanches pour les cartes vues, orange pour les nouvelles. Faites-la glisser pour sauter.",
     "minimapTitle": "Mini-carte du fil",
     "openOn": "Ouvrir sur",
-    "sectionFeed": "Fil d'actu",
     "meraButtonTitle": "Bouton Mera",
     "meraButtonHint": "Choisissez la couleur du bouton Mera flottant. Elle reste la même en mode clair et en mode sombre."
   },
@@ -1859,7 +1832,7 @@
             "steps": {
               "0": "Vous parlez à Mera et elle écoute les bits durables.",
               "1": "Vous le dites franchement : \"Je me suis installé à Lisbonne.\"",
-              "2": "Vous les ajoutez ou les retirez vous-même dans Pour vous, sur la page Profil."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1884,11 +1857,11 @@
           },
           "importance": {
             "headline": "Certains faits comptent plus que d'autres",
-            "body": "Dans Pour vous, ouvrez Profil, puis vos faits, et touchez ce que Mera sait de vous pour régler son niveau dans le fil, le reformuler ou le supprimer. Réduire l'importance d'un fait est plus doux que le supprimer, et c'est souvent le meilleur premier geste.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Comment je change l'importance d'un de mes faits ?"
           },
           "your-profile": {
-            "body": "Tout ce que Mera utilise pour trouver ce qui vous concerne, au même endroit. Appuyez sur chaque élément.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Votre profil",
             "reveal": {
               "facts": {
@@ -1904,7 +1877,7 @@
                 "text": "Sujets que vous avez refusés dans un fait. Mera affiche moins d'histoires à leur sujet."
               },
               "sources": {
-                "label": "Sources",
+                "label": "Publications",
                 "text": "Les publications que vous préférez, celles que vous avez masquées de votre fil d'actu et celles que vous payez."
               }
             }
@@ -1930,9 +1903,9 @@
         "subtitle": "Où vivent les histoires du jour et comment elles se déplacent.",
         "slides": {
           "two-lists": {
-            "headline": "Deux affichages, un seul Fil",
-            "body": "Le Fil affiche les histoires que Mera a choisies pour vous. Le fil continu est une longue liste, les plus pertinentes en haut. Le fil par sections regroupe les mêmes histoires par fait. Histoires, à un glissement de doigt, garde les histoires en cours que vous suivez.",
-            "ask": "Quelle est la différence entre le fil continu et le fil par sections ?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Rien n'est jamais supprimé",
@@ -1980,23 +1953,8 @@
           },
           "quiet-by-design": {
             "headline": "Un fil volontairement silencieux",
-            "body": "Mera ne vous sollicite pas pendant que vous lisez. Touchez les deux pour voir comment chaque affichage reste discret.",
-            "ask": "Pourquoi le fil n'affiche-t-il pas le nombre d'articles arrivés ?",
-            "reveal": {
-              "feed": {
-                "label": "Fil d'actu",
-                "text": "Le bouton Mera bouge pendant que Mera lit et reste immobile le reste du temps. C'est le seul signe qu'une récupération est en cours."
-              },
-              "dashboard": {},
-              "continuous": {
-                "label": "Fil continu",
-                "text": "Le bouton Mera en haut change de couleur pendant que Mera lit et reste immobile le reste du temps. C'est le seul signe qu'une récupération est en cours."
-              },
-              "sectioned": {
-                "label": "Fil par sections",
-                "text": "Les mêmes histoires regroupées par fait, avec une section pour chaque fait de votre profil, et les histoires non lues en premier."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           }
         }
       },
@@ -2180,8 +2138,8 @@
             "headline": "Où vivent les sources",
             "body": "Un seul écran pour toutes les publications que vous avez choisies.",
             "steps": {
-              "0": "Pour vous, puis Profil, puis Publications.",
-              "1": "« Non préférée » dans le menu ••• d'un article prend effet immédiatement, avec Annuler, et la publication apparaît ensuite dans Sources."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Où je gère quelles sources je vois ?"
           },
@@ -2214,7 +2172,7 @@
             "steps": {
               "0": "Étoile : affichée plus haut.",
               "1": "Non préférée : masquée de votre fil d'actu.",
-              "2": "Vous pouvez annuler l'un ou l'autre dans Sources."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2234,12 +2192,12 @@
         "subtitle": "Comment \"pas intéressé\" fonctionne réellement.",
         "slides": {
           "three-shelves": {
-            "headline": "Trois étagères sur un écran",
-            "body": "L'écran Non intéressé contient tout ce que vous avez demandé à Mera de tenir en arrière.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Mots et choses que vous avez cachées.",
-              "1": "Sujets que vous voyez moins de.",
-              "2": "Sources que vous avez marquées comme non préférées."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Où je peux voir tout ce que j'ai filtré ?"
           },
@@ -2252,7 +2210,7 @@
             "body": "Vous voulez arrêter d'entendre parler d'un endroit particulier. Qu'est-ce qui fonctionne réellement ?",
             "choose": {
               "type-it": {
-                "label": "Tapez le nom du lieu dans l'écran du filtre",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Cela s'enregistre comme des mots plutôt que comme un lieu. Utile, mais plus lâche que vous le signifiiez."
               },
               "from-an-article": {
@@ -2263,14 +2221,14 @@
           },
           "typed-is-words-only": {
             "headline": "Les filtres dactylographiés sont des mots",
-            "body": "Vous pouvez en ajouter un à la main et c'est réellement utile : il attrape une phrase partout où elle s'affiche. Il ne peut simplement pas être un lieu ou une source, car un nom que vous avez dactylographié ne s'alignerait presque jamais avec le stocké."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Certains s'effacent, certains restent",
             "body": "Cela dépend de la fermeté avec laquelle vous l'avez dit, pas d'où il venait.",
             "beforeAfter": {
               "before": "Un filtre doux, \"un peu moins de cela\", s'écarte après trente jours. Les goûts bougent.",
-              "after": "Un ferme (le commutateur dur quand vous ajoutez un filtre à la main, ou mettez une source en sourdine) n'a pas d'expiration du tout et reste jusqu'à ce que vous le supprimiez vous-même."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Les choses que je filtre sortent jamais ?"
           }
@@ -2333,10 +2291,10 @@
           },
           "take-it-back": {
             "headline": "Et la plupart de cela peut être repris",
-            "body": "L'enregistrement vit dans Paramètres, Mera Protocol, Modifications de votre profil.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "Un changement de poids, un sujet ajouté, un filtre que vous avez supprimé : ceux-ci portent un Rétablir qui met les choses exactement comme elles étaient.",
-              "after": "Un peu ne peut pas être défait et le disent : supprimer un fait pendant un nettoyage, ou en supprimant un endroit, jette ce qui serait nécessaire pour le restaurer. Ceux-ci s'asseyent dans le journal sans Rétablir à côté d'eux."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Comment j'annuler quelque chose Mera a changé sur mon profil ?"
           }
@@ -2389,8 +2347,8 @@
             "ask": "Que peut lire le serveur de Mera quand la recherche Web en chat est activée ?"
           },
           "the-change-log": {
-            "headline": "Le journal de changement vit ici aussi",
-            "body": "Modifications de votre profil, sur le même écran. Chaque changement apporté à votre profil, dans l'ordre, le plus récent d'abord, avec un Rétablir sur ceux qui peuvent être annulés. Si votre fil a dérivé vers quelque chose d'étrange, c'est ici que vous découvrez quand cela s'est produit.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Comment je vois ce qui a changé mon profil ?"
           }
         }
@@ -2942,7 +2900,6 @@
   "interests": {
     "emptyTitle": "Mera ne vous connaît pas encore",
     "learnAbout": "Découvrir ce qui entre dans votre profil",
-    "backToInterests": "Retour à votre fil",
     "findingStories": "Mera cherche des histoires pour ce fait. Les premières apparaissent ici dans quelques secondes."
   },
   "world": {
@@ -3078,11 +3035,7 @@
     "profile": {
       "facts": "Faits",
       "sources": "Publications",
-      "viewAll": "Tout afficher ({{count}})",
       "factsEmpty": "Rien pour l'instant. Parlez à Mera de votre vie et cela apparaîtra ici.",
-      "sourcesEmpty": "Aucune modification. Mera traite toutes les publications de la même façon.",
-      "adjusted_one": "{{count}} modifié",
-      "adjusted_other": "{{count}} modifiés",
       "changes": "Modifications de votre profil",
       "topicCount_one": "{{count}} sujet",
       "topicCount_other": "{{count}} sujets"
@@ -3252,7 +3205,7 @@
   "explainer": {
     "feed": {
       "p1": "Des actualités choisies pour vous à partir des faits que Mera connaît sur vous. Chaque carte indique le fait qui l'a amenée et pourquoi elle est là.",
-      "p2": "Le fil continu affiche toutes les histoires dans une seule liste. Le fil par sections regroupe les mêmes histoires par fait. Histoires garde celles que vous suivez."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Les histoires que vous avez choisi de suivre. Chacune continue de réunir de nouveaux articles à mesure qu'elle évolue, et montre ce qui est nouveau depuis votre dernière visite.",
@@ -3330,10 +3283,7 @@
     "storiesLabel": "Exemples de sujets"
   },
   "feedAlgorithm": {
-    "screenTitle": "Algorithme du Fil d'actu",
-    "intro": "Choisissez comment les nouveaux articles s'ajoutent à votre Fil d'actu. Après un changement, votre Fil d'actu repart du haut.",
-    "autoTitle": "Ajouter les nouveaux articles dès leur arrivée",
-    "autoHint": "Activé : les nouveaux articles s'ajoutent à votre Fil d'actu sous ce que vous lisez. Désactivé : ils attendent que vous appuyiez sur le bouton des nouveaux articles ou que vous actualisiez."
+    "autoTitle": "Ajouter les nouveaux articles dès leur arrivée"
   },
   "browser": {
     "close": "Fermer",

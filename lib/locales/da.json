@@ -217,12 +217,6 @@
     "statsZeroFetched": "Mera kunne ikke hente nogen artikler endnu. Den prøver igen. Hvis det bliver ved, så kontakt support.",
     "statsZeroAnalysedTail": "men Mera kunne ikke analysere nogen til dig endnu. Den prøver igen. Hvis det bliver ved, så kontakt support.",
     "statsZeroRelevantTail": "men ingen ser relevante ud endnu. Gennemgå din profil eller kontakt support.",
-    "view": {
-      "a11y": "Visning: {{view}}. Skift visning",
-      "continuous": "Løbende feed",
-      "sectioned": "Opdelt feed",
-      "title": "Visning"
-    },
     "syncFailed": {
       "start": "Vi kunne ikke begynde at opdatere dit feed. Træk nedad for at prøve igen.",
       "fetch": "Vi kunne ikke lede efter nye artikler. Træk nedad for at prøve igen.",
@@ -246,12 +240,10 @@
       "upgradeBodyIndividual_other": "Professional læser {{count}} gange mere hver dag."
     },
     "show": {
-      "title": "Vis",
       "all": "Alle",
       "picks": "Meras udvalg",
       "unread": "Ikke læst af Mera",
       "a11y": "Viser {{show}}",
-      "sectionedNote": "Findes i den løbende visning",
       "announce_one": "Viser {{show}}, {{formatted}} artikel",
       "announce_other": "Viser {{show}}, {{formatted}} artikler",
       "emptyPicks": "Mera har endnu ikke valgt noget til dig.",
@@ -551,16 +543,9 @@
     "pageRemoved": "{{name}} er fjernet fra Udforsk"
   },
   "forYou": {
-    "headlineSectionGlobal": "Overskrifter fra hele verden",
-    "headlineSectionCountry": "Overskrifter fra {{country}}",
-    "nextSection": "Næste: {{title}}",
-    "sectionPrefix": "Nyheder om:",
     "emptySection": {
-      "awaiting": "Vi leder efter historier om dette. De dukker op efter næste opdatering.",
-      "none": "Ingen historie her passer tæt nok endnu til at blive vist."
-    },
-    "sectionViewAll_one": "Se {{count}} historie",
-    "sectionViewAll_other": "Se alle {{count}} historier"
+      "awaiting": "Vi leder efter historier om dette. De dukker op efter næste opdatering."
+    }
   },
   "feedStatus": {
     "idle": "Opdateret",
@@ -598,7 +583,6 @@
     "updatesBadge_one": "{{count}} ny",
     "updatesBadge_other": "{{count}} nye",
     "endedLabel": "Afsluttet",
-    "emptyCta": "Gå til Feed",
     "trackChatSeed": "Jeg vil gerne følge denne historie.",
     "alreadyTrackingTitle": "Du følger allerede denne",
     "alreadyTrackingBody": "Du kan ikke følge den samme historie to gange. Hvis du stopper, slettes alt, der er gemt for den.",
@@ -1784,21 +1768,14 @@
     "pleaseWait": "Vent venligst"
   },
   "facts": {
-    "screenTitle": "Fakta",
-    "screenSubtitle": "Din profil handler om det, der påvirker dig. Alt andet følger du bare. Tryk på et faktum for at se emner og historier.",
     "addFact": "Tilføj et faktum",
     "page": {
       "edit": "Rediger",
       "impactfulEmpty": "Ingen historier om dette faktum de sidste 48 timer endnu.",
-      "impactfulHint": "Historier Mera har valgt til dig på grund af dette faktum.",
       "menuA11y": "Rediger eller slet dette faktum",
       "new": "Ny",
       "nextInterest": "Næste faktum",
-      "reach_one": "{{count}} historie de sidste 48 timer",
-      "reach_other": "{{count}} historier de sidste 48 timer",
-      "recentTab": "Seneste artikler",
       "removeChipA11y": "Fjern {{text}}",
-      "showLessHint": "Mera viser færre historier om disse. Fjern et emne for at se det som før.",
       "showLessOf": "Vis mindre af",
       "showLessPlaceholder": "Tilføj et emne",
       "stillLooking": "Mera leder efter flere emner",
@@ -1811,8 +1788,6 @@
       "filterSuggested": "Foreslåede",
       "filterDiscarded": "Kasserede",
       "filterA11y": "Vis {{filter}} historier",
-      "allHint": "Alle historier dette faktum fandt de sidste 48 timer.",
-      "discardedHint": "Fundet via dette faktum og holdt ude af dit feed: ikke relevant, skjult af dine filtre eller allerede læst.",
       "discardedEmpty": "Intet er holdt ude af dit feed for dette faktum endnu.",
       "deleteTopicA11y": "Slet {{topic}}",
       "deleteTopicTitle": "Slet emne?",
@@ -1895,10 +1870,8 @@
     "appearanceLight": "Lys",
     "appearanceTitle": "Udseende",
     "blurHint": "Blødgør artikelbilleder i hele appen.",
-    "minimapHint": "En stribe af korte streger ned ad venstre side af feedet: hvid for kort, du har set, orange for nye. Træk i den for at hoppe.",
     "minimapTitle": "Feed-minikort",
     "openOn": "Åbn på",
-    "sectionFeed": "Feed",
     "meraButtonTitle": "Mera-knap",
     "meraButtonHint": "Vælg farven på den svævende Mera-knap. Den er den samme i lys og mørk tilstand."
   },
@@ -1969,7 +1942,7 @@
             "steps": {
               "0": "Du taler med Mera, og den lytter efter de varige ting.",
               "1": "Du siger det direkte: \"Jeg er flyttet til Lissabon.\"",
-              "2": "Du tilføjer eller fjerner dem selv under Til dig, på profilsiden."
+              "2": "You add or remove them yourself in For you, under About you."
             }
           },
           "to-topics": {
@@ -1994,11 +1967,11 @@
           },
           "importance": {
             "headline": "Nogle fakta betyder mere end andre",
-            "body": "Under Til dig åbner du Profil og derefter dine fakta, og trykker på det, Mera ved om dig, for at sætte feedniveau, omformulere det eller fjerne det. At nedprioritere noget er mildere end at slette det, og er som regel det bedre første skridt.",
+            "body": "In For you, open About you and tap a fact. Its Config tab sets how much of its news you see, and the menu at the top edits or removes it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "Hvordan ændrer jeg, hvor vigtigt et af mine fakta er?"
           },
           "your-profile": {
-            "body": "Alt det Mera bruger til at finde ud af, hvad der påvirker dig, samlet ét sted. Tryk på hver enkelt.",
+            "body": "Everything Mera uses to find what affects you. Tap each one.",
             "headline": "Din profil",
             "reveal": {
               "facts": {
@@ -2014,7 +1987,7 @@
                 "text": "Emner, du har fravalgt inde i et fakta. Mera viser færre historier om dem."
               },
               "sources": {
-                "label": "Kilder",
+                "label": "Publications",
                 "text": "Medier du foretrækker, dem du har skjult fra dit feed, og dem du betaler for."
               }
             }
@@ -2040,9 +2013,9 @@
         "subtitle": "Her bor dagens historier, og her kan du se, hvordan de bevæger sig.",
         "slides": {
           "two-lists": {
-            "headline": "To visninger, ét feed",
-            "body": "Feedet viser de historier, Mera har valgt til dig. Kontinuerligt feed er én lang liste, med de mest relevante øverst. Opdelt feed grupperer de samme historier efter fakta. Historier, et swipe væk, viser de løbende historier, du følger.",
-            "ask": "Hvad er forskellen på Kontinuerligt feed og Opdelt feed?"
+            "headline": "One Feed",
+            "body": "The Feed shows the stories Mera picked for you, the most relevant near the top. Each fact also has its own page under About you. Stories, in its own tab, keeps the developing stories you follow.",
+            "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
             "headline": "Intet bliver nogensinde fjernet",
@@ -2086,22 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Et roligt feed med vilje",
-            "body": "Mera tæller ikke noget op, mens du læser. Tryk på begge for at se, hvordan hver visning holder sig rolig.",
-            "ask": "Hvorfor viser feedet ikke, hvor mange historier der er kommet ind?",
-            "reveal": {
-              "feed": {
-                "label": "Feedet",
-                "text": "Mera-knappen bevæger sig, mens Mera læser, og står stille resten af tiden. Det er det eneste tegn på, at noget hentes."
-              },
-              "continuous": {
-                "label": "Kontinuerligt feed",
-                "text": "Mera-ikonet øverst skifter farve, mens Mera læser, og står stille resten af tiden. Det er det eneste tegn på, at noget hentes."
-              },
-              "sectioned": {
-                "label": "Opdelt feed",
-                "text": "De samme historier grupperet efter fakta, ét afsnit for hvert fakta i din profil, med ulæste historier først."
-              }
-            }
+            "body": "While Mera reads, the Mera mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
+            "ask": "How can I tell when Mera is reading?"
           },
           "caught-up": {
             "headline": "Det er fint at løbe tør",
@@ -2289,8 +2248,8 @@
             "headline": "Hvor kilder findes",
             "body": "Én skærm for alle de udgivere, du har valgt.",
             "steps": {
-              "0": "Til dig, derefter Profil, derefter Medier.",
-              "1": "\"Ikke foretrukket\" i en artikels ••• menu træder i kraft med det samme, med Fortryd, og udgiveren vises derefter under Kilder."
+              "0": "For you, then Config, then Publications.",
+              "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Publications."
             },
             "ask": "Hvor administrerer jeg, hvilke kilder jeg ser?"
           },
@@ -2323,7 +2282,7 @@
             "steps": {
               "0": "Stjerne: vises højere oppe.",
               "1": "Ikke foretrukket: skjult fra dit feed.",
-              "2": "Du kan fjerne en af dem under Kilder."
+              "2": "You can clear either one in Publications."
             },
             "sort": {
               "buckets": {
@@ -2343,12 +2302,12 @@
         "subtitle": "Hvordan \"ikke interesseret\" faktisk virker.",
         "slides": {
           "three-shelves": {
-            "headline": "Tre hylder på én skærm",
-            "body": "Skærmen Ikke interesseret rummer alt, du har bedt Mera holde tilbage.",
+            "headline": "Three places to look",
+            "body": "What you asked Mera to keep back is in three places.",
             "steps": {
-              "0": "Ord og ting, du har skjult.",
-              "1": "Emner du ser mindre af.",
-              "2": "Kilder du har markeret som Ikke foretrukket."
+              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "1": "Topics you see less of: open a fact, then Topics, Show less of.",
+              "2": "Publications you marked Not preferred: For you, Config, Publications."
             },
             "ask": "Hvor kan jeg se alt, jeg har filtreret fra?"
           },
@@ -2361,7 +2320,7 @@
             "body": "Du vil holde op med at høre om et bestemt sted. Hvad virker egentlig?",
             "choose": {
               "type-it": {
-                "label": "Skriv stedsnavnet ind på filterskærmen",
+                "label": "Type the place name under Show less of on a fact",
                 "feedback": "Det gemmes som ord og ikke som et sted. Nyttigt, men løsere, end du mente."
               },
               "from-an-article": {
@@ -2372,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Skrevne filtre er ord",
-            "body": "Du kan tilføje et selv, og det er virkelig nyttigt: det fanger en frase, hvor den end dukker op. Det kan bare ikke være et sted eller en kilde, for et navn, du skrev, ville næsten aldrig passe præcist med det gemte."
+            "body": "What you type under Show less of on a fact is genuinely useful: it catches a phrase wherever it turns up. It simply cannot be a place or a source, because a name you typed would almost never line up exactly with the stored one."
           },
           "soft-fades-hard-stays": {
             "headline": "Nogle forsvinder, nogle bliver",
             "body": "Det afhænger af, hvor fast du sagde det, ikke af hvor det kom fra.",
             "beforeAfter": {
               "before": "Et blødt filter, \"lidt mindre af dette\", træder til side efter tredive dage. Smagen ændrer sig.",
-              "after": "Et fast filter (den hårde kontakt, når du tilføjer et filter manuelt, eller når du dæmper en kilde) har slet ingen udløbsdato og bliver, indtil du selv fjerner det."
+              "after": "A firm one, a publication marked Not preferred, or anything you typed under Show less of has no expiry and stays until you remove it yourself."
             },
             "ask": "Kommer de ting, jeg filtrerer fra, nogensinde tilbage?"
           }
@@ -2442,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Og det meste kan tages tilbage",
-            "body": "For at se registret åbner du Indstillinger, derefter Mera Protocol og derefter Ændringer i din profil.",
+            "body": "To see the record, open For you, then Config, then Changes to your profile.",
             "beforeAfter": {
-              "before": "En vægtændring, et tilføjet emne eller et filter, du har fjernet: Disse har en Fortryd-knap, der sætter tingene tilbage, præcis som de var.",
-              "after": "Nogle få kan ikke fortrydes, og det står der: At slette et faktum under oprydning eller fjerne et sted kasserer det, der skulle til for at genskabe det. Disse står i registret uden en Fortryd-knap ved siden af."
+              "before": "A weight change, an added topic, a filter you removed: these carry an Undo that puts things back exactly as they were.",
+              "after": "A few cannot be undone and say so: deleting a fact during a cleanup, or removing a place, throws away what would be needed to restore it. Those sit in the log with no Undo beside them."
             },
             "ask": "Hvordan fortryder jeg noget, Mera har ændret ved min profil?"
           }
@@ -2498,8 +2457,8 @@
             "ask": "Hvad kan Meras server læse, når websøgning i chat er slået til?"
           },
           "the-change-log": {
-            "headline": "Ændringsloggen findes også her",
-            "body": "Ændringer i din profil, på samme skærm. Hver ændring af din profil i rækkefølge, nyeste først, med en Fortryd-knap ved dem, der kan fortrydes. Hvis dit feed er drevet hen et underligt sted, er det her, du finder ud af, hvornår det skete.",
+            "headline": "Where the change log is",
+            "body": "Open For you, then Config, then Changes to your profile. Every change to your profile is there, newest first, with Undo on the ones that can be undone. If your feed has drifted somewhere odd, this is where you find out when it happened.",
             "ask": "Hvordan ser jeg, hvad der har ændret min profil?"
           }
         }
@@ -2926,7 +2885,6 @@
   "interests": {
     "emptyTitle": "Mera kender dig ikke endnu",
     "learnAbout": "Find ud af hvad der står i din profil",
-    "backToInterests": "Tilbage til dit feed",
     "findingStories": "Mera finder historier til denne fakta. De første dukker op her om et par sekunder."
   },
   "world": {
@@ -3062,11 +3020,7 @@
     "profile": {
       "facts": "Fakta",
       "sources": "Medier",
-      "viewAll": "Se alle {{count}}",
       "factsEmpty": "Intet endnu. Fortæl Mera om dit liv, så vises det her.",
-      "sourcesEmpty": "Ingen justeret. Mera behandler alle medier ens.",
-      "adjusted_one": "{{count}} justeret",
-      "adjusted_other": "{{count}} justeret",
       "changes": "Ændringer i din profil",
       "topicCount_one": "{{count}} emne",
       "topicCount_other": "{{count}} emner"
@@ -3236,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Nyheder udvalgt til dig ud fra de oplysninger, Mera kender om dig. Hvert kort viser, hvilken oplysning der førte det hertil, og hvorfor det er her.",
-      "p2": "Løbende feed viser alle historier på én liste. Opdelt feed grupperer de samme historier efter oplysning. Historier indeholder dem, du følger."
+      "p2": "Every story is in one Feed. Stories holds the ones you follow."
     },
     "stories": {
       "p1": "Historier, du har valgt at følge. Hver af dem samler nye artikler, efterhånden som den udvikler sig, og viser, hvad der er nyt siden sidste gang, du kiggede.",
@@ -3314,10 +3268,7 @@
     "storiesLabel": "Eksempelhistorier"
   },
   "feedAlgorithm": {
-    "screenTitle": "Feed-algoritme",
-    "intro": "Vælg, hvordan nye historier kommer ind i dit feed. Efter en ændring starter dit feed forfra.",
-    "autoTitle": "Tilføj nye historier, når de kommer",
-    "autoHint": "Til: nye historier kommer ind i dit feed under det, du læser. Fra: de venter, indtil du trykker på knappen for nye historier eller opdaterer."
+    "autoTitle": "Tilføj nye historier, når de kommer"
   },
   "browser": {
     "close": "Luk",
