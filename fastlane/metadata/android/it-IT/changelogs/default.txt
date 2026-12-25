@@ -1,1 +1,6 @@
-Con il piano Gratuito, l'app ora si apre su Storie. Puoi cambiarlo in Impostazioni, sotto Visualizzazione. Inoltre, correzione di alcuni bug.
+• Suggerimenti migliori per le storie da seguire
+• Con Mera AI, scegli quando iniziano ad arrivare le notizie su un viaggio o un evento in arrivo
+• Vedi in Esplora quante pubblicazioni trattano una notizia
+• Con il piano Gratuito, l'app ora si apre su Storie. Puoi cambiarlo in Impostazioni, sotto Visualizzazione
+• Chiedi aiuto su Reddit dal menu Assistenza
+• Un aspetto più fluido e correzioni di bug

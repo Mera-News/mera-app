@@ -1,1 +1,6 @@
-No plan Gratuíto, a app ábrese agora en Historias. Cámbiao en Axustes, baixo Pantalla. Ademais, corrección de erros.
+• Mellores suxestións de historias para seguir
+• Con Mera AI, escolle cando deben comezar as historias sobre unha viaxe ou evento próximo
+• Mira cantas publicacións cobren unha historia en Explorar
+• No plan Gratuíto, a app ábrese agora en Historias. Cámbiao en Axustes, baixo Pantalla
+• Pide axuda en Reddit desde o menú de Asistencia
+• Un aspecto máis suave e corrección de erros

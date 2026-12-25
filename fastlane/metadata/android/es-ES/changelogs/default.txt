@@ -1,1 +1,6 @@
-En Gratis, la app ahora se abre en Historias. Cámbialo en Ajustes, en Pantalla. Además, correcciones de errores.
+• Mejores sugerencias de historias para seguir
+• Con Mera AI, elige cuándo deben empezar a llegar las historias sobre un viaje o evento próximo
+• Mira cuántas publicaciones cubren una historia en Explorar
+• En Gratis, la app ahora se abre en Historias. Cámbialo en Ajustes, en Pantalla
+• Pide ayuda en Reddit desde el menú de Soporte
+• Un aspecto más fluido y correcciones de errores

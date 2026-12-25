@@ -1,1 +1,6 @@
-Bij Gratis opent de app nu op Verhalen. Wijzig dit in Instellingen, onder Weergave. Plus bugfixes.
+• Betere suggesties voor verhalen om te volgen
+• Met Mera AI kies je wanneer verhalen over een aankomende reis of gebeurtenis moeten beginnen
+• Zie in Verkennen hoeveel publicaties over een verhaal berichten
+• Bij Gratis opent de app nu op Verhalen. Wijzig dit in Instellingen, onder Weergave
+• Vraag hulp op Reddit via het Support-menu
+• Een soepelere look en bugfixes

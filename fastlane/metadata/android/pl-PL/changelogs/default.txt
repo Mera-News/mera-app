@@ -1,1 +1,6 @@
-W planie Darmowy aplikacja otwiera się teraz na karcie Historie. Zmienisz to w Ustawieniach, w sekcji Wyświetlacz. Dodatkowo poprawki błędów.
+• Lepsze propozycje historii do śledzenia
+• Z Mera AI wybierz, od kiedy mają zacząć się pojawiać historie o zbliżającej się podróży lub wydarzeniu
+• Zobacz w Odkrywaj, ile publikacji relacjonuje daną historię
+• W planie Darmowy aplikacja otwiera się teraz na karcie Historie. Zmienisz to w Ustawieniach, w sekcji Wyświetlacz.
+• Zapytaj o pomoc na Reddit w menu Pomoc
+• Płynniejszy wygląd i poprawki błędów

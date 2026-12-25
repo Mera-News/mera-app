@@ -1,1 +1,6 @@
-Avec le forfait Gratuit, l'app s'ouvre désormais sur Actualités. Modifiez-le dans Paramètres, sous Affichage. Plus des corrections de bugs.
+• Meilleures suggestions d'actualités à suivre
+• Avec Mera AI, choisissez quand les actualités sur un prochain voyage ou événement doivent commencer
+• Voyez combien de publications couvrent une actualité dans Explorer
+• Avec le forfait Gratuit, l'app s'ouvre désormais sur Actualités. Modifiez-le dans Paramètres, sous Affichage
+• Demandez de l'aide sur Reddit depuis le menu Assistance
+• Un aspect plus fluide et des corrections de bugs

@@ -1,1 +1,6 @@
-En el pla Gratuït, l'app ara s'obre a Històries. Canvia-ho a Configuració, dins de Pantalla. A més, correccions d'errors.
+• Millors suggeriments d'històries per seguir
+• Amb Mera IA, tria quan han de començar les històries sobre un viatge o esdeveniment que s'acosta
+• Consulta a Explora quantes publicacions cobreixen una notícia
+• En el pla Gratuït, l'app ara s'obre a Històries. Canvia-ho a Configuració, dins de Pantalla
+• Demana ajuda a Reddit des del menú de Suport
+• Un aspecte més fluid i correccions d'errors

@@ -1,1 +1,6 @@
-Ücretsiz planda uygulama artık Haberler ile açılıyor. Bunu Ayarlar altındaki Görünüm bölümünden değiştirebilirsiniz. Ayrıca hata düzeltmeleri de var.
+• Takip edilecek haberler için daha iyi öneriler
+• Mera AI ile yaklaşan bir gezi veya etkinlikle ilgili haberlerin ne zaman başlayacağını seçin
+• Keşfet'te bir haberi kaç yayının ele aldığını görün
+• Ücretsiz planda uygulama artık Haberler ile açılıyor. Bunu Ayarlar altındaki Görünüm bölümünden değiştirebilirsiniz.
+• Destek menüsünden Reddit'te yardım isteyin
+• Daha akıcı bir görünüm ve hata düzeltmeleri

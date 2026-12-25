@@ -1,1 +1,6 @@
-Pri načrtu Brezplačno se aplikacija zdaj odpre v Zgodbah. To spremenite v Nastavitvah, v razdelku Prikaz. Poleg tega odprave napak.
+• Boljši predlogi zgodb, ki jim lahko sledite
+• Z Mera AI izberite, kdaj naj se začnejo zgodbe o prihajajočem potovanju ali dogodku
+• V Raziskuj poglejte, koliko medijev poroča o zgodbi
+• Pri načrtu Brezplačno se aplikacija zdaj odpre v Zgodbah. To spremenite v Nastavitvah, v razdelku Prikaz.
+• Pomoč na Redditu poiščite v meniju Podpora
+• Bolj gladek videz in odprave napak

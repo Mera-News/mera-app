@@ -1,1 +1,6 @@
-Bezmaksas plānā lietotne tagad atveras sadaļā Stāsti. Mainīt to var sadaļā Iestatījumi, apakšsadaļā Attēlojums. Kā arī kļūdu labojumi.
+• Labāki ieteikumi sekojamiem stāstiem.
+• Ar Mera AI izvēlieties, no kura datuma sākt rādīt stāstus par gaidāmu braucienu vai notikumu.
+• Sadaļā Pārlūkot redziet, cik izdevumi par stāstu ziņo.
+• Bezmaksas plānā lietotne tagad atveras sadaļā Stāsti. Mainīt to var sadaļā Iestatījumi, apakšsadaļā Attēlojums.
+• Jautājiet palīdzību Reddit no izvēlnes Atbalsts.
+• Vienmērīgāks izskats un kļūdu labojumi.

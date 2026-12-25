@@ -1,1 +1,6 @@
-Ilmaisella paketilla sovellus avautuu nyt Juttuihin. Voit vaihtaa tämän Asetukset-valikon Näyttö-kohdasta. Lisäksi virheenkorjauksia.
+• Parempia ehdotuksia seurattaviin juttuihin
+• Mera AI:n avulla voit valita, milloin tulevaa matkaa tai tapahtumaa koskevat jutut alkavat
+• Tutustu-kohdasta näet, kuinka monta julkaisua uutisoi jutusta
+• Ilmaisella paketilla sovellus avautuu nyt Juttuihin. Voit vaihtaa tämän Asetukset-valikon Näyttö-kohdasta.
+• Pyydä apua Redditissä Tuki-valikosta
+• Sujuvampi ulkoasu ja virheenkorjauksia

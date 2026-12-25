@@ -1,1 +1,6 @@
-Tasuta versioonis avaneb rakendus nüüd lehel Lood. Muuda seda seadetes jaotises Kuvar. Lisaks vigade parandused.
+• Paremad soovitused jälgitavate lugude kohta.
+• Mera AI abil vali, millal peaksid algama lood eelseisva reisi või sündmuse kohta.
+• Vaata rakenduse jaotisest Avasta, mitu väljaannet mingit lugu kajastab.
+• Tasuta versioonis avaneb rakendus nüüd lehel Lood. Muuda seda seadetes jaotises Kuvar.
+• Küsi abi Redditis menüüst Tugi.
+• Sujuvam välimus ja veaparandused.

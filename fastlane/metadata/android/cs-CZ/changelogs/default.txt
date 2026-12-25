@@ -1,1 +1,6 @@
-Ve verzi Zdarma se aplikace nyní otevírá na Příbězích. Změňte to v Nastavení v části Zobrazení. Také opravy chyb.
+• Lepší návrhy příběhů, které můžete sledovat
+• S Mera AI si vyberte, kdy mají začít přicházet příběhy o připravované cestě nebo události
+• V sekci Prozkoumat uvidíte, kolik publikací o příběhu informuje
+• Ve verzi Zdarma se aplikace nyní otevírá na Příbězích. Změňte to v Nastavení v části Zobrazení
+• Požádejte o pomoc na Redditu prostřednictvím nabídky Podpora
+• Plynulejší vzhled a opravy chyb

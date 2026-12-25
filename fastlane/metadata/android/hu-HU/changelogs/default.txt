@@ -1,1 +1,6 @@
-Az Ingyenes csomagon mostantól az alkalmazás a Történetek résznél indul. Módosíthatja a Beállítások menü Megjelenítés részében. Emellett hibajavításokat is tartalmaz.
+• Jobb javaslatok a követendő történetekhez
+• A Mera AI segítségével megadhatja, mikor kezdjenek el érkezni a közelgő utazásról vagy eseményről szóló történetek
+• Nézze meg, hány kiadvány ír egy történetről a Felfedezésben
+• Az Ingyenes csomagon mostantól az alkalmazás a Történetek résznél indul. Módosíthatja a Beállítások menü Megjelenítés részében.
+• Kérjen segítséget a Redditen a Támogatás menüből
+• Simább megjelenés és hibajavítások

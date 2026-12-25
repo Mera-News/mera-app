@@ -1,1 +1,6 @@
-Nemokamame plane programa dabar atsidaro skiltyje Istorijos. Pakeisti galite Nustatymuose, skiltyje Ekranas. Taip pat klaidų taisymai.
+• Geresni pasiūlymai, kurias naujienų istorijas sekti
+• Su Mera AI pasirinkite datą, nuo kurios pradės ateiti naujienos apie artėjančią kelionę ar renginį
+• Skiltyje Naršyti matykite, kiek leidinių rašo apie istoriją
+• Nemokamame plane programa dabar atsidaro skiltyje Istorijos. Pakeisti galite Nustatymuose, skiltyje Ekranas.
+• Pagalbos meniu pasirinkite, kad paprašytumėte pagalbos platformoje „Reddit“
+• Sklandesnis vaizdas ir klaidų taisymai

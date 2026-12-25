@@ -1,1 +1,6 @@
-On Free, the app now opens on Stories. Change it in Settings, under Display. Plus bug fixes.
+• Better suggestions for stories to follow
+• With Mera AI, choose when stories about a coming trip or event should start
+• See how many publications cover a story in Explore
+• On Free, the app now opens on Stories. Change it in Settings, under Display
+• Ask for help on Reddit from the support menu
+• A smoother look and bug fixes

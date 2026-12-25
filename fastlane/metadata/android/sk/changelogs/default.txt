@@ -1,1 +1,6 @@
-Pri pláne Zadarmo sa aplikácia teraz otvára v sekcii Príbehy. Zmeniť to môžete v Nastaveniach v časti Zobrazenie. Plus opravy chýb.
+• Lepšie návrhy príbehov na sledovanie
+• S Mera AI si vyberiete dátum, od ktorého majú začať prichádzať správy o nadchádzajúcej ceste alebo udalosti
+• Pozrite si v sekcii Objavovať, koľko publikácií informuje o jednom príbehu
+• Pri pláne Zadarmo sa aplikácia teraz otvára v sekcii Príbehy. Zmeniť to môžete v Nastaveniach v časti Zobrazenie
+• Požiadajte o pomoc na Reddite v ponuke Podpora
+• Plynulejší vzhľad a opravy chýb

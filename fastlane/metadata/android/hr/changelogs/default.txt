@@ -1,1 +1,6 @@
-Na planu Besplatni aplikacija se sada otvara na Pričama. Promijeni to u Postavkama, pod Prikaz. Uz to ispravci grešaka.
+• Bolji prijedlozi priča koje možeš pratiti
+• Uz Mera AI odaberi kada da počnu priče o nadolazećem putovanju ili događaju
+• Pogledaj koliko publikacija izvještava o nekoj priči u Istraži
+• Na planu Besplatni aplikacija se sada otvara na Pričama. Promijeni to u Postavkama, pod Prikaz
+• Zatraži pomoć na Redditu iz izbornika Podrška
+• Glađi izgled i ispravci grešaka
