@@ -49,13 +49,13 @@ describe('readNavShape + spotFromShape', () => {
     });
   });
 
-  it('restores Settings > Feed algorithm pushed in the You stack, with no params', () => {
-    const shape = readNavShape(state({ tab: 'you', tabStack: [{ name: 'feed-algorithm', params: { junk: 'x' } }] }));
+  it('restores a Settings screen pushed in the You stack, with no params', () => {
+    const shape = readNavShape(state({ tab: 'you', tabStack: [{ name: 'display', params: { junk: 'x' } }] }));
     expect(spotFromShape(shape, 'settings')).toEqual({
       v: 1,
       tab: 'you',
       page: 'settings',
-      tabStack: [{ route: 'feed-algorithm', params: {} }],
+      tabStack: [{ route: 'display', params: {} }],
       rootStack: [],
     });
   });
@@ -116,7 +116,7 @@ describe('parseResumeSpot', () => {
     tab: 'feed',
     page: 'profile',
     tabStack: [
-      { route: 'facts', params: {} },
+      { route: 'sources', params: {} },
       { route: 'fact', params: { factId: 'f1' } },
     ],
     rootStack: [{ route: 'publication', params: { name: 'The Hindu', country: 'IND' } }],
@@ -158,9 +158,14 @@ describe('parseResumeSpot', () => {
     }
   });
 
-  it('keeps a spot on the removed Places screen, whose old route redirects to Profile', () => {
-    const raw = { v: 1, tab: 'feed', page: 'profile', tabStack: [{ route: 'locations', params: {} }], rootStack: [] };
-    expect(parseResumeSpot(raw)).toEqual(raw);
+  it.each([
+    ['feed', 'profile', 'facts', {}, 'profile'],
+    ['feed', 'profile', 'locations', {}, 'profile'],
+    ['you', 'settings', 'feed-algorithm', {}, 'config'],
+    ['feed', 'feed', 'interest', { factId: 'headline-global' }, 'feed'],
+  ])('turns a saved %s > %s > %s into its For you page, keeping what was above', (tab, page, route, params, instead) => {
+    const raw = { v: 1, tab, page, tabStack: [{ route, params }], rootStack: spot.rootStack };
+    expect(parseResumeSpot(raw)).toEqual({ v: 1, tab: 'feed', page: instead, tabStack: [], rootStack: spot.rootStack });
   });
 
   it('keeps only the path from an older bundle marker that carries a scroll (owner: no scroll restore)', () => {

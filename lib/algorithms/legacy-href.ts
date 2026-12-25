@@ -35,9 +35,9 @@ const INBOX: LegacyTarget = { pathname: `${TABS}/library`, page: 'notifications'
 
 /** Profile's screens, each at `${from}/<screen>` before, in the For you stack now. */
 const profileScreens = (from: string): Record<string, Rule> => ({
-  [`${from}/facts`]: () => ({ pathname: `${TABS}/feed/facts` }),
+  // Facts and Places have no screen of their own any more: their old links open Profile.
+  [`${from}/facts`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
   [`${from}/fact`]: (p) => ({ pathname: `${TABS}/feed/fact`, params: pick(p, ['factId', 'statement']) }),
-  // Places has no screen of its own any more: its old links open Profile.
   [`${from}/locations`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
   [`${from}/sources`]: () => ({ pathname: `${TABS}/feed/sources` }),
   [`${from}/activity`]: () => ({ pathname: `${TABS}/feed/activity` }),
@@ -66,6 +66,10 @@ const RULES: Readonly<Record<string, Rule>> = {
   // Profile tab (OTA 0aa67414) and then the You stack.
   ...profileScreens(`${TABS}/profile`),
   ...profileScreens(`${TABS}/you`),
+  [`${TABS}/feed/facts`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
+  [`${TABS}/feed/locations`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
+  // Settings > Feed algorithm is For you's Config page.
+  [`${TABS}/you/feed-algorithm`]: () => ({ pathname: `${TABS}/feed`, page: 'config' }),
   '/logged-in/fact-feed': (p) => ({
     pathname: `${TABS}/feed/interest`,
     params: pick(p, ['factId', 'statement', 'via']),

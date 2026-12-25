@@ -1,7 +1,7 @@
-// Moved into the You tab's stack (navx). Kept so old links and restored
-// screens still open it there.
-import { TabScreenRedirect } from '@/components/custom/nav/LegacyRedirect';
+// Old route: the Facts list is the About you page now. Kept so old links and restored screens
+// land there.
+import { PageRedirect } from '@/components/custom/nav/LegacyRedirect';
 
 export default function LegacyRoute() {
-  return <TabScreenRedirect tab="feed" screen="facts" />;
+  return <PageRedirect page="profile" />;
 }

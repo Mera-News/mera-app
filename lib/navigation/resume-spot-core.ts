@@ -11,6 +11,7 @@
 // whole spot null (not restorable), so a new pushed screen is never restorable
 // until it is added here with its params.
 
+import { isHeadlineSectionId } from '@/lib/news-harness/feed-select/ownership';
 import { tabOfStaticPage, type PageId, type TabId } from '@/lib/navigation/page-order';
 
 export const RESUME_SPOT_VERSION = 1;
@@ -58,11 +59,11 @@ export const TAB_ROUTES: Readonly<Record<TabId, Readonly<Record<string, ParamSch
     interest: { required: ['factId'], optional: ['statement', 'via'] },
     // Profile's screens.
     fact: { required: ['factId'], optional: ['statement'] },
+    // `facts`, `locations` and `you/feed-algorithm` are gone: read only from an older build's spot (`pageInstead`).
     facts: NO_PARAMS,
     sources: NO_PARAMS,
     activity: NO_PARAMS,
     'mera-protocol': NO_PARAMS,
-    // Removed Places screen: its route is a redirect to Profile, kept so a saved spot is not dropped.
     locations: NO_PARAMS,
   },
   stories: {},
@@ -121,6 +122,15 @@ function cleanScreens(
   return out;
 }
 
+/** The page that took over a removed screen an older build could save. Its route only redirects,
+ *  so a rebuild that pushed it would never see it land and would fail. */
+function pageInstead({ route, params }: SpotScreen): PageId | null {
+  if (route === 'facts' || route === 'locations') return 'profile';
+  if (route === 'feed-algorithm') return 'config';
+  if ((route === 'interest' || route === 'fact') && isHeadlineSectionId(params.factId)) return 'feed';
+  return null;
+}
+
 /** A spot from untrusted JSON (the restart marker), or null when it is not a
  *  valid spot of THIS version. An older bundle's `scroll` key is dropped. */
 export function parseResumeSpot(raw: unknown): ResumeSpot | null {
@@ -131,6 +141,12 @@ export function parseResumeSpot(raw: unknown): ResumeSpot | null {
   const tabStack = cleanScreens(r.tabStack, TAB_ROUTES[r.tab]);
   const rootStack = cleanScreens(r.rootStack, ROOT_ROUTES);
   if (!tabStack || !rootStack) return null;
+  const instead = tabStack.map(pageInstead).find((p) => p !== null);
+  if (instead) {
+    const tab = tabOfStaticPage(instead);
+    const kept = tab === r.tab ? tabStack.filter((s) => !pageInstead(s)) : [];
+    return { v: RESUME_SPOT_VERSION, tab, page: instead, tabStack: kept, rootStack };
+  }
   const page = (r.page as PageId | null) ?? null;
   return {
     v: RESUME_SPOT_VERSION,

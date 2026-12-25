@@ -28,7 +28,11 @@ describe('normalizeLegacyHref', () => {
       `${TABS}/profile/fact?factId=f1&statement=F1&x=y`,
       { pathname: `${TABS}/feed/fact`, params: { factId: 'f1', statement: 'F1' } },
     ],
-    [`${TABS}/you/facts`, { pathname: `${TABS}/feed/facts` }],
+    // Facts, Places and Settings > Feed algorithm are For you pages.
+    [`${TABS}/you/facts`, { pathname: `${TABS}/feed`, page: 'profile' }],
+    [`${TABS}/feed/facts`, { pathname: `${TABS}/feed`, page: 'profile' }],
+    [`${TABS}/feed/locations`, { pathname: `${TABS}/feed`, page: 'profile' }],
+    [`${TABS}/you/feed-algorithm`, { pathname: `${TABS}/feed`, page: 'config' }],
     [`${TABS}/you/locations`, { pathname: `${TABS}/feed`, page: 'profile' }],
     [`${TABS}/you/sources`, { pathname: `${TABS}/feed/sources` }],
     [`${TABS}/you/activity`, { pathname: `${TABS}/feed/activity` }],
