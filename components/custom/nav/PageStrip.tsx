@@ -218,8 +218,8 @@ const Pill: React.FC<PillProps> = ({
   const useDot = pill.useDot ?? noDot;
   const dot = useDot();
   const label = dot.visible
-    ? t('nav.pillNewA11y', { label: pill.label, index: position, count })
-    : t('nav.pillA11y', { label: pill.label, index: position, count });
+    ? t('nav.pillNewA11y', { label: pill.a11yLabel ?? pill.label, index: position, count })
+    : t('nav.pillA11y', { label: pill.a11yLabel ?? pill.label, index: position, count });
   const flag = pill.flagAlpha2 ? flagEmoji(pill.flagAlpha2) : '';
   const colors = useColors();
   const ink = chip ? (active ? colors.base : colors.ink) : active ? colors.ink : colors.ink3;
@@ -270,7 +270,7 @@ const Pill: React.FC<PillProps> = ({
     </View>
   );
 
-  const removeLabel = t('nav.arrange.removeA11y', { name: pill.label });
+  const removeLabel = t('nav.arrange.removeA11y', { name: pill.a11yLabel ?? pill.label });
   const actions = onRemove ? [{ name: 'remove', label: removeLabel }] : undefined;
   const onAction = (e: AccessibilityActionEvent) => {
     if (e.nativeEvent.actionName === 'remove') onRemove?.(pill.id);

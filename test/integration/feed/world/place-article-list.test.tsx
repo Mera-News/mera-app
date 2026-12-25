@@ -7,13 +7,21 @@ import { useNetworkStore } from '@/lib/stores/network-store';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
 
+const mockDrawers = new Set<unknown>();
 jest.mock('react-native-reanimated', () => {
     const { FlatList, View } = jest.requireActual('react-native');
     const R = jest.requireActual('react');
     return {
         useSharedValue: (v: unknown) => R.useRef({ value: v }).current,
         __esModule: true,
-        default: { View, FlatList },
+        default: {
+            View,
+            // Every row drawer the list was handed.
+            FlatList: (props: any) => {
+                mockDrawers.add(props.renderItem);
+                return R.createElement(FlatList, props);
+            },
+        },
         useAnimatedScrollHandler: () => () => {},
         useComposedEventHandler: () => () => {},
         runOnJS: (f: unknown) => f,
@@ -164,6 +172,28 @@ it('offline asks for nothing and loads when the link returns', async () => {
     await waitFor(() => expect(screen.getByTestId('row-a')).toBeTruthy());
 });
 
+it('a page that was never the visible one sends nothing until it is', async () => {
+    pages = [[['a', 'CITY']]];
+    const at = (active: boolean) => <PlaceArticleList place={hilversum} active={active} headerHeight={0} bottomClearance={0} />;
+    const view = await render(at(false));
+    await act(() => new Promise((r) => setTimeout(r, 30)));
+    expect(requests).toEqual([]);
+    expect(screen.getByTestId('explore-pub-loading')).toBeTruthy();
+    await view.rerender(at(true));
+    await screen.findByTestId('row-a');
+    // Once seen it stays loaded.
+    await view.rerender(at(false));
+    expect(screen.getByTestId('row-a')).toBeTruthy();
+    expect(requests).toHaveLength(1);
+});
+
+it('a province spelled like its town but for an accent gets no title of its own', async () => {
+    pages = [[['a', 'CITY'], ['c', 'REGION']]];
+    await show({ countryCode: 'CH', region: 'Zurich', city: 'Z\u00fcrich', normalized: 'zurich' });
+    await screen.findByTestId('row-c');
+    expect(texts()).toEqual(['Z\u00fcrich', 'a', 'c']);
+});
+
 describe('the publication list, which shares the empty states', () => {
     const showPublication = () => render(<PublicationArticleList publisherId="p1" active headerHeight={0} bottomClearance={0} />);
     const answer = (failed: boolean) =>
@@ -200,6 +230,31 @@ describe('the publication list, which shares the empty states', () => {
         await screen.findByTestId('explore-pub-error');
         expect(screen.getByTestId('explore-pub-retry')).toBeTruthy();
         expect(screen.queryByText(NONE)).toBeNull();
+    });
+
+    it('a next page does not rebuild the row drawer', async () => {
+        let asked = 0;
+        server.use(
+            graphql.query('GetArticlesForPublisher', () => {
+                const n = asked++;
+                return HttpResponse.json({
+                    data: {
+                        articlesForPublisher: {
+                            __typename: 'ArticlesForPublicationSourceResponse',
+                            articles: [article(`p${n}`)],
+                            pageInfo: { __typename: 'PageInfo', endCursor: n ? null : 'c0', hasNextPage: !n, pageSize: 20 },
+                            itemCursors: [],
+                        },
+                    },
+                });
+            }),
+        );
+        await showPublication();
+        await screen.findByTestId('row-p0');
+        mockDrawers.clear();
+        await act(async () => { screen.getByTestId('explore-pub-list-p1').props.onEndReached?.(); });
+        await screen.findByTestId('row-p1');
+        expect(mockDrawers.size).toBe(1);
     });
 
     it('a load that succeeded empty says there is no news', async () => {

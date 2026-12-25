@@ -1,14 +1,16 @@
 // Town tabs in Explore, through WorldPages: the sheet's search and suggestions, Done, × and Undo, and what
 // must never carry a town (a request, a log, a testID). Real: WorldPages, the sheet, the place search, the
 // stored rows, Apollo and MSW. Faked: the switch, the pager, the lists, the country pages, gestures' sheet.
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
 import { useFocusEffect } from 'expo-router';
 import React from 'react';
 
+import { useExplorePages } from '@/components/custom/explore/use-explore-pages';
 import database from '@/lib/database';
+import { findTown } from '@/lib/explore/place-pages';
 import { addBrowsePlace, getBrowsePlaces } from '@/lib/explore/browse-places';
 import logger from '@/lib/logger';
-import { loadPageOrders, resetPageOrders, usePageOrderStore } from '@/lib/navigation/page-order';
+import { loadPageOrders, resetPageOrders, setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
 import * as settingService from '@/lib/database/services/setting-service';
 import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { toastManager } from '@/lib/toast-manager';
@@ -275,4 +277,157 @@ it('a town never reaches a log, a testID or the publication name lookup', async 
     expect(said.join('\n')).not.toMatch(/markerton/i);
     expect(names.mock.calls.flat().join()).not.toMatch(/markerton/i);
     logs.forEach((s) => s.mockRestore());
+});
+
+const tabOf = async (...places: (typeof DEVENTER)[]) => {
+    for (const place of places) await addBrowsePlace(place);
+    await render(<WorldPages />);
+};
+/** A search that answers only when released. */
+const heldSearch = () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    server.use(
+        graphql.query('PlaceSearch', async () => {
+            await gate;
+            return HttpResponse.json({ data: { placeSearch: rows } });
+        }),
+    );
+    return () => release();
+};
+const homeFact = (statement: string) =>
+    database.write(async () => {
+        await database.get<any>('facts').create((f: any) => {
+            f.statement = statement;
+            f.createdAt = new Date();
+            f.updatedAt = new Date();
+        });
+    });
+
+it('a town taken off with its minus is gone after Done', async () => {
+    await tabOf(DEVENTER);
+    await waitFor(() => expect(labels()).toContain('Deventer'));
+    await openSheet();
+    await fireEvent.press(screen.getByTestId('explore-setup-page-place-3-remove'));
+    await done();
+    await waitFor(async () => expect(await getBrowsePlaces()).toEqual([]));
+});
+
+it('Done waits for a tapped town that is still being looked up', async () => {
+    await oldPlaceRow('Deventer', 'Overijssel', 'NL');
+    const release = heldSearch();
+    await render(<WorldPages />);
+    await openSheet();
+    await fireEvent.press(await screen.findByTestId('explore-setup-suggest-place-0-add'));
+    await done();
+    expect(screen.getByTestId('explore-setup-sheet')).toBeTruthy();
+    await act(async () => release());
+    await waitFor(() => expect(screen.queryByTestId('explore-setup-suggest-place-0')).toBeNull());
+    await done();
+    await waitFor(async () => expect(await getBrowsePlaces()).toEqual([DEVENTER]));
+});
+
+it('switch off: Done in the sheet keeps where the towns were', async () => {
+    mockOn = false;
+    await addBrowsePlace(DEVENTER);
+    const stored = ['place:NL|overijssel|deventer', 'world', 'country:NL'];
+    await settingService.setSetting('nav_order_world', JSON.stringify(stored));
+    await act(() => loadPageOrders());
+    await render(<WorldPages />);
+    await openSheet();
+    await done();
+    expect(usePageOrderStore.getState().stored).toEqual(stored);
+});
+
+it('a failed town search says so, and old towns never show for a new query', async () => {
+    server.use(graphql.query('SearchPublishers', () => HttpResponse.json({ data: { searchPublishers: { __typename: 'SearchPublishersResponse', publishers: [], pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 20 } } } })));
+    await render(<WorldPages />);
+    await openSheet();
+    await type('Deven');
+    await screen.findByTestId('sources-place-0');
+    failSearch = true;
+    await type('Qqqq');
+    await waitFor(() => expect(screen.getByText('Search is unavailable right now')).toBeTruthy());
+    expect(screen.queryByTestId('sources-place-0')).toBeNull();
+    expect(screen.queryByText("We don't have this publisher yet")).toBeNull();
+});
+
+it('two towns of one name are told apart by province', async () => {
+    const other = { ...DEVENTER, region: 'Gelderland' };
+    const undo = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => {});
+    await tabOf(DEVENTER, other);
+    await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands', 'Deventer', 'Deventer']));
+    expect(mockPills.map((p: any) => p.a11yLabel)).toEqual([undefined, undefined, 'Deventer, Overijssel', 'Deventer, Gelderland']);
+    await act(async () => { void fireEvent.press(screen.getByTestId('remove-2')); });
+    await waitFor(() => expect(undo).toHaveBeenCalled());
+    expect(undo.mock.calls[0][0].title).toContain('Deventer, Overijssel');
+});
+
+it('suggests two towns of one name, each with its province in the + label', async () => {
+    await oldPlaceRow('Deventer', 'Overijssel', 'NL');
+    await oldPlaceRow('Deventer', 'Gelderland', 'NL');
+    rows = [row('Deventer', 'Overijssel', 'NL'), row('Deventer', 'Gelderland', 'NL')];
+    await render(<WorldPages />);
+    await openSheet();
+    const add = await screen.findByTestId('explore-setup-suggest-place-1-add');
+    expect(screen.getByTestId('explore-setup-suggest-place-0-add').props.accessibilityLabel).toContain('Overijssel');
+    expect(add.props.accessibilityLabel).toContain('Gelderland');
+    await fireEvent.press(screen.getByTestId('explore-setup-suggest-place-0-add'));
+    await waitFor(() => expect(screen.queryByTestId('explore-setup-suggest-place-1')).toBeNull());
+    expect(screen.getByTestId('explore-setup-suggest-place-0-add').props.accessibilityLabel).toContain('Gelderland');
+});
+
+it('suggests the towns of the home and second-home facts, sending nothing', async () => {
+    await homeFact('Lives in Jordaan, Amsterdam, North Holland, Netherlands, EU');
+    await homeFact('Has a second home in Deventer, Netherlands');
+    await homeFact('Lives in the Netherlands');
+    await homeFact('Works in Rotterdam, Netherlands');
+    await render(<WorldPages />);
+    await openSheet();
+    await screen.findByTestId('explore-setup-suggest-place-1');
+    expect(screen.getByText('Amsterdam')).toBeTruthy();
+    expect(screen.getByText('Deventer')).toBeTruthy();
+    expect(screen.queryByTestId('explore-setup-suggest-place-2')).toBeNull();
+    expect(screen.queryByText(/Jordaan|Rotterdam/)).toBeNull();
+    expect(searches).toEqual([]);
+});
+
+it('findTown takes the named town only, in its own country', async () => {
+    const seattle = { ...row('Seattle', 'Washington', 'US'), search_keys: ['seattle', 'washington'] };
+    rows = [seattle];
+    expect(await findTown({ countryCode: 'US', region: null, city: 'Washington' })).toBe('none');
+    // A second name of a town, not its province's, still counts.
+    rows = [{ ...row('Den Haag', 'South Holland', 'NL'), search_keys: ['den haag', 'the hague'] }];
+    expect(await findTown({ countryCode: 'NL', region: null, city: 'The Hague' })).toMatchObject({ city: 'Den Haag' });
+    // The town's own name wins over another town's second name.
+    rows = [seattle, row('Washington', 'Utah', 'US')];
+    expect(await findTown({ countryCode: 'US', region: null, city: 'Washington' })).toMatchObject({ region: 'Utah' });
+    rows = [row('Deventer', 'Overijssel', 'BE')];
+    expect(await findTown({ countryCode: 'NL', region: null, city: 'Deventer' })).toBe('none');
+});
+
+it('the tabs are not loaded before the town list is read', async () => {
+    const real = settingService.getSetting;
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const read = jest.spyOn(settingService, 'getSetting').mockImplementation(async (key) => {
+        if (key === 'explore_browse_places') await gate;
+        return real(key);
+    });
+    const { result } = await renderHook(() => useExplorePages());
+    await act(() => new Promise((r) => setTimeout(r, 50)));
+    expect(result.current.loaded).toBe(false);
+    await act(async () => release());
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    read.mockRestore();
+});
+
+it('a failed order write reports no town id', async () => {
+    const report = jest.spyOn(logger, 'captureException').mockImplementation(() => '');
+    const write = jest.spyOn(settingService, 'setSetting').mockRejectedValue(new Error('cannot write place:NL|overijssel|deventer'));
+    await act(async () => setWorldPageOrder(['place:NL|overijssel|deventer']));
+    await waitFor(() => expect(report).toHaveBeenCalled());
+    expect(String((report.mock.calls[0][0] as Error).message)).not.toMatch(/deventer/i);
+    write.mockRestore();
+    report.mockRestore();
 });

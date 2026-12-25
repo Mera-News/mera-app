@@ -144,6 +144,8 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
     });
     const onScroll = useComposedEventHandler([scrollHandler ?? null, tick]);
 
+    // Only a titled list reads its neighbours: any other keeps one row drawer as pages load.
+    const titled = headingOf ? articles : null;
     const renderItem: ListRenderItem<NewsArticle> = useCallback(
         ({ item, index }) => {
             const card = (
@@ -155,7 +157,7 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
                     subjectExtras={{ origin: 'article', surface: 'explore' }}
                 />
             );
-            const heading = headingOf?.(item as T, (articles[index - 1] as T | undefined) ?? null);
+            const heading = headingOf?.(item as T, (titled?.[index - 1] as T | undefined) ?? null);
             if (!heading) return card;
             return (
                 <>
@@ -166,7 +168,7 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
                 </>
             );
         },
-        [openArticle, onPreviewPress, headingOf, articles, colors],
+        [openArticle, onPreviewPress, headingOf, titled, colors],
     );
 
     const empty =

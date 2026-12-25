@@ -98,6 +98,18 @@ export async function commitExploreDraft(d: ExploreDraft, ports: ExploreCommitPo
     return { failed };
 }
 
+/** `ids` with the stored town tabs they lack, each after the page it followed: with town tabs off the
+ *  draft holds none, and Done must not forget where they were. */
+export function withStoredTowns(stored: readonly string[], ids: readonly string[]): string[] {
+    const out = [...ids];
+    stored.forEach((id, i) => {
+        if (!id.startsWith('place:') || out.includes(id)) return;
+        const before = stored.slice(0, i).reverse().find((other) => out.includes(other));
+        out.splice(before ? out.indexOf(before) + 1 : 0, 0, id);
+    });
+    return out;
+}
+
 /** True when Done would write something. */
 export function draftChanged(d: ExploreDraft): boolean {
     return d.initial.map((p) => p.id).join('\n') !== d.pages.map((p) => p.id).join('\n');

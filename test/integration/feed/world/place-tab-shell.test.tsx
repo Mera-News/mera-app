@@ -42,3 +42,21 @@ it('its chip has its position in the testID, never the town', async () => {
     expect(screen.getByTestId('page-pill-place-2-remove')).toBeTruthy();
     expect(JSON.stringify(screen.toJSON()).match(/"testID":"[^"]*"/g)!.join()).not.toMatch(/deventer/i);
 });
+
+it('a chip with a fuller name is read and removed by that name', async () => {
+    await render(
+        <PageStrip
+            tabLabel="Explore"
+            pages={[{ id: ID, label: 'Deventer', a11yLabel: 'Deventer, Overijssel', icon: 'place' }]}
+            activeId={ID}
+            onSelect={() => {}}
+            removable={() => true}
+            onRemovePill={() => {}}
+            inlineRemove
+        />,
+    );
+    expect(screen.getByTestId('page-pill-place-1-remove').props.accessibilityLabel).toContain('Deventer, Overijssel');
+    expect(screen.getByTestId('page-pill-place-1').props.accessibilityLabel).toContain('Deventer, Overijssel');
+    // The chip still shows the town alone.
+    expect(screen.getByText('Deventer', { includeHiddenElements: true })).toBeTruthy();
+});

@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ArticleList, type ListProps } from '@/components/custom/explore/PublicationArticleList';
 import { ArticleService, type PlacedArticle } from '@/lib/article-service';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { foldedName } from '@/lib/explore/place-pages';
 import { makeUsePublicationArticles } from '@/lib/hooks/use-publication-articles';
 import { useNetworkStore } from '@/lib/stores/network-store';
 
@@ -35,13 +36,16 @@ export function PlaceArticleList(props: Props) {
 function PlaceList({ place, ...rest }: Props) {
     const { t } = useTranslation();
     const [usePlaceArticles] = useState(() => makeUsePlaceArticles(place));
-    const result = usePlaceArticles(explorePlaceId(place), 'NEWEST');
+    // The pager mounts the neighbours too: nothing is sent until this page is the one on screen.
+    const [seen, setSeen] = useState(rest.active);
+    if (rest.active && !seen) setSeen(true);
+    const result = usePlaceArticles(seen ? explorePlaceId(place) : null, 'NEWEST');
     const headingOf = useCallback(
         (item: PlacedArticle, previous: PlacedArticle | null) => {
             if (item.placeLevel === previous?.placeLevel) return null;
             if (item.placeLevel === 'CITY') return place.city;
             // A province named like its town needs no second title.
-            return place.region === place.city ? null : place.region;
+            return place.region && foldedName(place.region) === foldedName(place.city) ? null : place.region;
         },
         [place.city, place.region],
     );

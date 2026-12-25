@@ -37,6 +37,8 @@ export interface PagePill {
   readonly id: PageId;
   /** Resolved label (a country page passes the country name). */
   readonly label: string;
+  /** Read and named in "Remove" instead of `label`, when the chip's words are not enough. */
+  readonly a11yLabel?: string;
   /** Flag on a country pill; hidden from accessibility (the label names it). */
   readonly flagAlpha2?: string;
   /** A glyph before the label (Feed, Stories; a publication chip's newspaper). */

@@ -126,6 +126,8 @@ export default function SourceRow({
         title
     );
     const named = country ? `${shown}, ${country.name}` : shown;
+    // A town's + and minus say which town: two can share a name.
+    const controlName = verbatim ? named : shown;
 
     if (!onPress && onStar) {
         return (
@@ -221,7 +223,7 @@ export default function SourceRow({
             {onRemove ? (
                 <RowControl
                     testID={`${testID}-remove`}
-                    label={removeLook === 'minus' ? t('nav.arrange.removeA11y', { name: shown }) : t('you.fact.places.remove', { place: shown })}
+                    label={removeLook === 'minus' ? t('nav.arrange.removeA11y', { name: controlName }) : t('you.fact.places.remove', { place: shown })}
                     selected={false}
                     busy={busy}
                     onPress={() => onRemove(shown)}
@@ -236,7 +238,7 @@ export default function SourceRow({
             {onAdd ? (
                 <RowControl
                     testID={`${testID}-add`}
-                    label={t('nav.arrange.addA11y', { name: shown })}
+                    label={t('nav.arrange.addA11y', { name: controlName })}
                     selected={false}
                     busy={busy}
                     onPress={() => onAdd(shown)}

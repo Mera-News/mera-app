@@ -1,5 +1,5 @@
 import ExploreSetupSheet from '@/components/custom/explore/ExploreSetupSheet';
-import { commitExploreDraft, type DraftPage, type ExploreCommitResult, type ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
+import { commitExploreDraft, withStoredTowns, type DraftPage, type ExploreCommitResult, type ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PageSortChip, { type ExploreSort } from '@/components/custom/explore/PageSortChip';
 import PublicationArticleList, { CountryLatestList } from '@/components/custom/explore/PublicationArticleList';
@@ -11,11 +11,11 @@ import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import {
     removeExplorePageWithUndo,
 } from '@/components/custom/publication-preferences/follow-publication';
-import { addPlacePage, removePlacePage } from '@/lib/explore/place-pages';
+import { addPlacePage, foldedName, removePlacePage } from '@/lib/explore/place-pages';
 import { addPublicationTab, removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
-import { setWorldPageOrder } from '@/lib/navigation/page-order';
+import { setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
 import { toastManager } from '@/lib/toast-manager';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { router } from 'expo-router';
@@ -24,7 +24,7 @@ import { useTranslation } from 'react-i18next';
 import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
 import type { CanonicalTopic, CanonicalTopicFacet } from '@/lib/generated/graphql-types';
-import { WORLD_TOPIC_PILL_ENABLED } from '@/lib/config/feature-gates';
+import { PLACE_TABS_ENABLED, WORLD_TOPIC_PILL_ENABLED } from '@/lib/config/feature-gates';
 import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
@@ -111,6 +111,16 @@ export function WorldPages() {
         },
         [t, displayNames, appLanguage],
     );
+    // Two town tabs of one name are read and removed by town and province.
+    const twinName = useCallback(
+        (p: ExplorePage): string | undefined => {
+            if (p.kind !== 'place' || !p.place.region) return undefined;
+            const name = foldedName(p.place.city);
+            const twin = pages.some((o) => o.kind === 'place' && o.id !== p.id && foldedName(o.place.city) === name);
+            return twin ? `${p.place.city}, ${p.place.region}` : undefined;
+        },
+        [pages],
+    );
     const pills: PagePill[] = useMemo(
         () =>
             pages.map((p): PagePill =>
@@ -118,9 +128,9 @@ export function WorldPages() {
                     ? { id: p.id, label: pageLabel(p) }
                     : p.kind === 'country'
                       ? { id: p.id, label: pageLabel(p), flagAlpha2: alpha2OfPage(p.id) ?? undefined }
-                      : { id: p.id, label: pageLabel(p), icon: p.kind === 'place' ? 'place' : 'newspaper' },
+                      : { id: p.id, label: pageLabel(p), a11yLabel: twinName(p), icon: p.kind === 'place' ? 'place' : 'newspaper' },
             ),
-        [pages, pageLabel],
+        [pages, pageLabel, twinName],
     );
     const draftPages: DraftPage[] = useMemo(
         () =>
@@ -152,7 +162,8 @@ export function WorldPages() {
             addPlace: addPlacePage,
             addTab: addPublicationTab,
             removeTab: removePublicationTab,
-            saveOrder: setWorldPageOrder,
+            saveOrder: (ids) =>
+                setWorldPageOrder(PLACE_TABS_ENABLED ? ids : withStoredTowns(usePageOrderStore.getState().stored ?? [], ids)),
         });
         setSetupOpen(false);
     }, []);
@@ -173,7 +184,7 @@ export function WorldPages() {
         (id: PageId) => {
             const page = pages.find((p) => p.id === id);
             if (!page || page.kind === 'world') return;
-            const label = pageLabel(page);
+            const label = twinName(page) ?? pageLabel(page);
             const removable =
                 page.kind === 'publication'
                     ? { kind: 'publication' as const, id: page.id, pub: page.pub }
@@ -188,7 +199,7 @@ export function WorldPages() {
                 pages.map((p) => p.id),
             );
         },
-        [pages, pageLabel, t],
+        [pages, pageLabel, twinName, t],
     );
     const title = useCallback(
         (id: PageId) => {

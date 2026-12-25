@@ -9,8 +9,9 @@ import { baseLang } from '@/lib/algorithms/geo-language-priority';
 import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
 import { alpha3ToAlpha2 } from '@/components/custom/locations/location-display';
 import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
+import { getFacts } from '@/lib/database/services/fact-service';
 import { getAll as getAllLocations } from '@/lib/database/services/location-service';
-import { foldedName, type OwnTown } from '@/lib/explore/place-pages';
+import { foldedName, townOfHome, type OwnTown } from '@/lib/explore/place-pages';
 import type { NewsPublisher } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
 import SourceService from '@/lib/source-service';
@@ -63,20 +64,34 @@ export function useSuggestedPublications(firstCountryAlpha3: string | null, tabI
     return useMemo(() => suggestedPublications(fill, languageBase, tabIds, muted), [fill, languageBase, tabIds, muted]);
 }
 
-/** The towns of the reader's Places, read once per open of the sheet. Nothing is sent. Only rows from the
- *  old setup hold a town. */
+const townName = (t: OwnTown) => `${t.countryCode}|${foldedName(t.city)}`;
+export const townKey = (t: OwnTown) => `${townName(t)}|${foldedName(t.region ?? '')}`;
+
+/** Two provinces are two towns; a town with no province is the one of the same name that has one. */
+function distinctTowns(towns: readonly OwnTown[]): OwnTown[] {
+    const byKey = new Map(towns.map((t) => [townKey(t), t]));
+    const placed = new Set([...byKey.values()].filter((t) => t.region).map(townName));
+    return [...byKey.values()].filter((t) => t.region || !placed.has(townName(t)));
+}
+
+/** The towns of the reader's Places (only rows from the old setup hold one) and of their home and
+ *  second-home facts, read once per open of the sheet. Nothing is sent. */
 export function useOwnTowns(): readonly OwnTown[] {
     const [towns, setTowns] = useState<readonly OwnTown[]>([]);
     useEffect(() => {
         if (!PLACE_TABS_ENABLED) return undefined;
         let live = true;
-        getAllLocations().then(
-            (rows) => {
-                const byName = new Map<string, OwnTown>();
+        Promise.all([getAllLocations(), getFacts()]).then(
+            ([rows, facts]) => {
+                const found: OwnTown[] = [];
                 for (const { countryCode, region, city } of rows) {
-                    if (city) byName.set(`${countryCode}|${foldedName(city)}`, { countryCode: countryCode.toUpperCase(), region, city });
+                    if (city) found.push({ countryCode: countryCode.toUpperCase(), region, city });
                 }
-                if (live) setTowns([...byName.values()]);
+                for (const fact of facts) {
+                    const town = townOfHome(fact.statement);
+                    if (town) found.push(town);
+                }
+                if (live) setTowns(distinctTowns(found));
             },
             () => logger.warn('[explore] towns not read'),
         );

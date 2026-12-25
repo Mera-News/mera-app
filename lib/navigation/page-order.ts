@@ -139,8 +139,11 @@ export function setWorldPageOrder(ids: readonly string[]): void {
   usePageOrderStore.setState({ stored: next });
   settings()
     .setSetting(WORLD_ORDER_SETTING_KEY, JSON.stringify(next))
+    // The type alone: the database's own words can quote the row, and it holds town ids.
     .catch((err: unknown) =>
-      logger.captureException(err, { tags: { module: 'page-order', method: 'setWorldPageOrder' } }),
+      logger.captureException(new Error(`page order not saved (${(err as Error)?.name})`), {
+        tags: { module: 'page-order', method: 'setWorldPageOrder' },
+      }),
     );
 }
 

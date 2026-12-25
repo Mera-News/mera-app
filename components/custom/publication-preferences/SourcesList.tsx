@@ -19,7 +19,7 @@ import { VStack } from '@/components/ui/vstack';
 import type { PublisherSearchHit } from '@/lib/generated/graphql-types';
 import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
-import { searchTowns } from '@/lib/explore/place-pages';
+import { searchTownsResult } from '@/lib/explore/place-pages';
 import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
 import logger from '@/lib/logger';
 import SourceService from '@/lib/source-service';
@@ -129,22 +129,22 @@ export default function SourcesList({
     }, [trimmed, attempt]);
 
     const wantsTowns = PLACE_TABS_ENABLED && explore && !!draft && trimmed.length >= MIN_QUERY_LENGTH;
-    // Null until answered.
-    const [towns, setTowns] = useState<readonly ExplorePlace[] | null>(null);
+    // The answer and what it answered; null towns: the search failed.
+    const [townSearch, setTownSearch] = useState<{ query: string; towns: readonly ExplorePlace[] | null } | null>(null);
     useEffect(() => {
-        if (!wantsTowns) {
-            setTowns(null);
-            return undefined;
-        }
+        if (!wantsTowns) return undefined;
         let cancelled = false;
-        void searchTowns(trimmed).then((found) => {
-            if (!cancelled) setTowns(found);
+        void searchTownsResult(trimmed).then((towns) => {
+            if (!cancelled) setTownSearch({ query: trimmed, towns });
         });
         return () => {
             cancelled = true;
         };
     }, [trimmed, wantsTowns, attempt]);
-    const townHits = draft ? (towns ?? []).filter((town) => !draft.hasPlace(town)).slice(0, TOWN_CAP) : [];
+    // Only the answer to what is typed now: old hits never show.
+    const townAnswer = wantsTowns && townSearch?.query === query.trim() ? townSearch : null;
+    const townsFailed = townAnswer?.towns === null;
+    const townHits = draft ? (townAnswer?.towns ?? []).filter((town) => !draft.hasPlace(town)).slice(0, TOWN_CAP) : [];
 
     const countryHits = useMemo(
         () => (trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
@@ -222,7 +222,7 @@ export default function SourcesList({
                     <Text size="sm" className="text-ink-2">{t('subscriptions.searchInFlight')}</Text>
                 </HStack>
             ) : null}
-            {failed && !searching ? (
+            {(failed || townsFailed) && !searching ? (
                 <VStack space="sm" className="items-start">
                     <Text size="sm" className="text-ink-2">{t('subscriptions.searchError')}</Text>
                     {/* The 44 pt floor on the wrapping View (a sm Button is ~31 pt); hitSlop carries the touch to it. */}
@@ -233,7 +233,7 @@ export default function SourcesList({
                     </View>
                 </VStack>
             ) : null}
-            {!failed && !searching && searched && results.length === 0 && countryHits.length === 0 && townHits.length === 0 && (!wantsTowns || towns) ? (
+            {!failed && !searching && searched && results.length === 0 && countryHits.length === 0 && townHits.length === 0 && (!wantsTowns || townAnswer?.towns) ? (
                 <Text size="sm" className="text-ink-2">{t('subscriptions.searchNoResults')}</Text>
             ) : null}
             {tooShort ? null : (

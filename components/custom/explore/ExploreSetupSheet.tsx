@@ -24,7 +24,7 @@ import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { useRestartHold } from '@/lib/app-restart';
 import { pageTag, publicationPageId } from '@/components/custom/nav/page-registry';
 import { explorePlaceId, isCountryItself } from '@/lib/explore/browse-places';
-import { findTown, foldedName, type OwnTown } from '@/lib/explore/place-pages';
+import { findTown, type OwnTown } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { hapticLight } from '@/lib/haptics';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -40,10 +40,9 @@ import {
     type DraftPage,
     type ExploreDraft,
 } from './explore-setup-draft';
-import { suggestedCountries, useOwnTowns, useSuggestedPublications } from './explore-suggestions';
+import { suggestedCountries, townKey, useOwnTowns, useSuggestedPublications } from './explore-suggestions';
 
 const TOWN_SUGGESTIONS = 3;
-const townKey = (t: OwnTown) => `${t.countryCode}|${foldedName(t.city)}`;
 
 /** A drag starts after a short hold on the grip, so a scroll that starts there still scrolls. */
 const DRAG_HOLD_MS = 150;
@@ -90,7 +89,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
     const tabTowns = new Set(
         draft.pages.flatMap((p) =>
             p.kind === 'place'
-                ? [p.id, ...[p.place.city, p.place.normalized].map((name) => townKey({ ...p.place, city: name }))]
+                ? [p.id, ...[p.place.city, p.place.normalized].flatMap((city) => [townKey({ ...p.place, city }), townKey({ ...p.place, city, region: null })])]
                 : [],
         ),
     );
@@ -112,6 +111,14 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
         if (found !== 'none') setDraft((d) => addPlace(d, found));
     };
 
+    // Done and a publication's + wait for a tapped town, or the draft goes without it.
+    const commit = useCallback(
+        (next: ExploreDraft) => {
+            if (!finding) onDone(next);
+        },
+        [finding, onDone],
+    );
+
     const sourcesDraft: ExploreSourcesDraft = useMemo(
         () => ({
             isTab: (id) => draft.pages.some((p) => p.id === publicationPageId(id)),
@@ -120,12 +127,12 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
             addCountry: (alpha2, name) => setDraft((d) => addCountry(d, alpha2, name)),
             hasPlace: (place) => draft.pages.some((p) => p.id === explorePlaceId(place)),
             addPlace: (place) => setDraft((d) => addPlace(d, place)),
-            add: (pub) => onDone(addTab(draft, pub, pub.rawName)),
+            add: (pub) => commit(addTab(draft, pub, pub.rawName)),
         }),
-        [draft, pageAlpha2s, onDone],
+        [draft, pageAlpha2s, commit],
     );
 
-    const footer = <SheetButton kind="fill" label={t('common.done')} onPress={() => onDone(draft)} testID="explore-setup-done" />;
+    const footer = <SheetButton kind="fill" label={t('common.done')} onPress={() => commit(draft)} testID="explore-setup-done" />;
 
     return (
         <TallSheet visible={visible} onClose={onClose} onClosed={onClosed} footer={footer} testID="explore-setup-sheet">
@@ -160,7 +167,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
                         ))}
                         {townNote ? (
                             <Text style={[styles.note, { color: colors.ink3 }]} testID="explore-setup-place-note">
-                                {t(townNote === 'none' ? 'subscriptions.searchNoResults' : 'subscriptions.searchError')}
+                                {t(townNote === 'none' ? 'you.sources.saveError' : 'subscriptions.searchError')}
                             </Text>
                         ) : null}
                         {countries.map((a2) => (
@@ -176,7 +183,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
                             <SourceRow
                                 key={`p:${o.id}`}
                                 rawName={o.name}
-                                onAdd={() => onDone(addTab(draft, { publisherId: o.id, rawName: o.name, countryCode: o.countryCode }, o.name))}
+                                onAdd={() => commit(addTab(draft, { publisherId: o.id, rawName: o.name, countryCode: o.countryCode }, o.name))}
                                 testID={`explore-setup-suggest-pub-${o.id}`}
                             />
                         ))}
