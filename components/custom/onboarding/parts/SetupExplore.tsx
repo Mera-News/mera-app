@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import PageSortChip from '@/components/custom/explore/PageSortChip';
+import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
 import ScopeArticleList, { type ScopeListStatus } from '@/components/custom/explore/ScopeArticleList';
 import { CHIP_ROW_INSET } from '@/components/custom/nav/chip-row';
@@ -50,7 +51,9 @@ export default function SetupExplore({ tabs, page, bottomClearance, onSettled }:
             tabs.pages.map((p): PagePill =>
                 p.kind === 'publication'
                     ? { id: p.id, label: displayNames[p.pub.rawName] ?? p.pub.rawName, icon: 'newspaper' }
-                    : p.kind === 'world'
+                    : p.kind === 'place'
+                      ? { id: p.id, label: p.place.city, icon: 'place' }
+                      : p.kind === 'world'
                       ? { id: p.id, label: t(PAGE_META.world.labelKey) }
                       : { id: p.id, label: countryPillLabel(p.world.scope, appLanguage), flagAlpha2: alpha2OfPage(p.id) ?? undefined },
             ),
@@ -149,6 +152,8 @@ function KeptList({ page, tabs, language, list, onSettled }: KeptListProps) {
             order="TOP_HEADLINES"
             onSettled={settled}
         />
+    ) : page.kind === 'place' ? (
+        <PlaceArticleList {...list} key={`${language}:${attempt}`} place={page.place} onSettled={settled} />
     ) : (
         <ScopeArticleList
             {...list}

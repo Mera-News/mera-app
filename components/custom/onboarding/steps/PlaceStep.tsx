@@ -2,13 +2,19 @@
 // its list only; the tabs and their news under it belong to the flow.
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated from 'react-native-reanimated';
 
+import type { PageId } from '@/components/custom/nav/page-registry';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { localizedCountryName, searchSourceCountries, type SourceCountryHit } from '@/components/custom/publication-preferences/country-search';
+import { PlaceRow } from '@/components/custom/publication-preferences/SourceRow';
+import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
+import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { searchTowns } from '@/lib/explore/place-pages';
+import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
 import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -21,6 +27,10 @@ import type { OnboardingCounts } from '../flow/onboarding-step';
 import type { SetupTabs } from '../flow/setup-tabs';
 import BlankSentence, { BLANK_TOKEN, SHEET_MAX_SCALE, splitSentence } from '../parts/BlankSentence';
 import SuggestOverlay, { SuggestNote, SuggestRow, useAnchor } from '../parts/SuggestOverlay';
+
+const TOWN_CAP = 5;
+/** The server rejects a shorter place query. */
+const MIN_TOWN_QUERY = 2;
 
 /** The phone's region as a suggestion; null when it reports none or an unknown one. */
 function phoneCountry(language: string): SourceCountryHit | null {
@@ -54,8 +64,9 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
 
     const hasTab = (code: string) => tabs.pages.some((p) => p.id === `country:${code}`);
     const home = live ? (picked ?? counts.country) : null;
-    // A home taken off by its tab's × empties the blank.
-    const answered = home && (!tabs.loaded || hasTab(home)) ? home : null;
+    const town = home ? tabs.homeTown?.(home) : undefined;
+    // A home taken off by its tabs' × empties the blank.
+    const answered = home && (!tabs.loaded || hasTab(home) || town) ? home : null;
     const asking = !answered || editing;
 
     const query = typed.trim();
@@ -65,8 +76,25 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
     const ranked = phone ? [...found.filter((h) => h.alpha2 === phone.alpha2), ...found.filter((h) => h.alpha2 !== phone.alpha2)] : found;
     // Typed, a country that already has a tab is shown too; at rest only the phone's, while it is new.
     const rows = query ? ranked : phone && phone.alpha2 !== answered ? [phone] : [];
-    const noMatch = !!query && found.length === 0;
-    const open = asking && focused && (rows.length > 0 || noMatch);
+    const typedTown = useDebouncedValue(query, 300);
+    const [search, setSearch] = useState<{ query: string; towns: ExplorePlace[] } | null>(null);
+    useEffect(() => {
+        if (!PLACE_TABS_ENABLED || !asking || typedTown.length < MIN_TOWN_QUERY) return undefined;
+        let cancelled = false;
+        void searchTowns(typedTown).then((towns) => {
+            if (!cancelled) setSearch({ query: typedTown, towns });
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [typedTown, asking]);
+    // Only the answer to what is typed now.
+    const current = search?.query === query ? search.towns : null;
+    const towns = current?.slice(0, TOWN_CAP) ?? [];
+    // Never "no country" while a town may still come.
+    const searching = PLACE_TABS_ENABLED && query.length >= MIN_TOWN_QUERY && !current;
+    const noMatch = !!query && found.length === 0 && !towns.length && !searching;
+    const open = asking && focused && (rows.length > 0 || towns.length > 0 || noMatch);
 
     const close = () => {
         setFocused(false);
@@ -85,8 +113,9 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
     const pick = async (hit: SourceCountryHit) => {
         picking.current = true;
         close();
-        // Already there (the home itself, or for "also read" any tab): open it, write nothing.
-        if (live ? hit.alpha2 === answered : hasTab(hit.alpha2)) {
+        // Already there (the home itself, or for "also read" any tab): open it, write nothing. A home answered
+        // with a town is not the same answer as the country alone.
+        if (live ? hit.alpha2 === answered && !town : hasTab(hit.alpha2)) {
             tabs.open(`country:${hit.alpha2}`);
             setTyped('');
             setEditing(false);
@@ -101,10 +130,24 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
         setEditing(false);
     };
 
+    const pickTown = async (place: ExplorePlace) => {
+        picking.current = true;
+        close();
+        const id = explorePlaceId(place);
+        if (live ? id === town?.id : tabs.pages.some((p) => p.id === id)) {
+            tabs.open(id as PageId);
+        } else if (!(await tabs.addCountry(place.countryCode, { home: live, town: place }))) {
+            toastManager.showError(t('onboarding.v2.country.saveFailed'), '');
+            return;
+        } else if (live) setPicked(place.countryCode);
+        setTyped('');
+        setEditing(false);
+    };
+
     const template = live ? t('onboarding.v2.country.sentence') : t('onboarding.v2.alsoRead.sentence');
 
     if (!asking && answered) {
-        const name = countryInSentence(answered, language);
+        const name = town?.place.city ?? countryInSentence(answered, language);
         const statement = template.replace(BLANK_TOKEN, name);
         const { before, after } = splitSentence(template);
         const words = [styles.statement, { color: colors.ink }, dir.text];
@@ -141,7 +184,11 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                     autoCapitalize="words"
                     autoFocus={editing}
                     returnKeyType="done"
-                    onSubmitEditing={() => query && rows[0] && void pick(rows[0])}
+                    onSubmitEditing={() => {
+                        if (!query) return;
+                        if (rows[0]) void pick(rows[0]);
+                        else if (towns[0]) void pickTown(towns[0]);
+                    }}
                     onFocus={() => {
                         picking.current = false;
                         setFocused(true);
@@ -170,6 +217,11 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                             {hit.name}
                         </SuggestRow>
                     ))}
+                    {towns.map((place, i) => (
+                        <View key={explorePlaceId(place)} style={styles.town}>
+                            <PlaceRow town={place} onPress={() => void pickTown(place)} testID={`${prefix}-town-${i}`} />
+                        </View>
+                    ))}
                 </SuggestOverlay>
             ) : null}
         </>
@@ -177,6 +229,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
 }
 
 const styles = StyleSheet.create({
+    town: { paddingHorizontal: 12 },
     // The question's own layout (BlankSentence), so the answer stays where it was typed.
     statementFrame: { gap: 8, minHeight: 44 },
     blank: { borderBottomWidth: 2, paddingVertical: 2 },

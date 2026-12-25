@@ -13,6 +13,8 @@ import { deleteUserLocation } from '@/lib/database/services/location-persona-act
 import { getAll as getAllLocations, setPlaceRemoved } from '@/lib/database/services/location-service';
 import { removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addBrowseCountry, getBrowseCountries, removeBrowseCountry } from '@/lib/explore/browse-countries';
+import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { addPlacePage, removePlacePage } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
 import { addWorldCountry, deriveWorldPages, removeWorldCountry } from '@/lib/explore/world-pages';
@@ -23,30 +25,31 @@ import { toastManager } from '@/lib/toast-manager';
 
 import { saveOnboardingCountry } from './deps';
 
-/** Setup shows no town tabs: it neither lists nor removes one. */
-export type SetupPage = Exclude<ExplorePage, { readonly kind: 'place' }>;
+type TownPage = Extract<ExplorePage, { readonly kind: 'place' }>;
 
 export interface SetupTabs {
     /** Display order, World last. */
-    readonly pages: readonly SetupPage[];
+    readonly pages: readonly ExplorePage[];
     readonly activeId: PageId;
     /** Alpha-3 Places, for the lists, as WorldPages passes them. */
     readonly countries: readonly string[];
     readonly loaded: boolean;
     open(id: PageId): void;
-    /** False: not saved. */
-    addCountry(alpha2: string, opts: { home: boolean }): Promise<boolean>;
+    /** False: not saved. A `town` gets its own tab before its country's; as the home, both replace the old answer. */
+    addCountry(alpha2: string, opts: { home: boolean; town?: ExplorePlace }): Promise<boolean>;
+    /** The town question 1 answered with in that country. */
+    homeTown?(alpha2: string): TownPage | undefined;
     addPublication(pub: FollowablePublication): Promise<boolean>;
     remove(id: PageId): Promise<void>;
 }
 
 interface Pending {
-    readonly page: SetupPage;
+    readonly page: ExplorePage;
     readonly home: boolean;
 }
 
 /** The tab of a country not yet read back from the database. */
-function countryTab(code: string): SetupPage {
+function countryTab(code: string): ExplorePage {
     const world = deriveWorldPages({
         locations: [],
         deviceCountryAlpha2: null,
@@ -95,7 +98,7 @@ async function removeCountry(code: string): Promise<void> {
     await removeWorldCountry(code);
 }
 
-export function useSetupTabs(_homeCountry: string | null): SetupTabs {
+export function useSetupTabs(homeCountry: string | null): SetupTabs {
     const { t } = useTranslation();
     const { pages: stored, loaded, countries } = useExplorePages();
     const order = usePageOrderStore((s) => s.stored);
@@ -104,8 +107,8 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
     const [chosen, setChosen] = useState<PageId | null>(null);
 
     const pages = useMemo(() => {
-        const all = new Map<string, SetupPage>();
-        for (const p of stored) if (p.kind !== 'place') all.set(p.id, p);
+        const all = new Map<string, ExplorePage>();
+        for (const p of stored) all.set(p.id, p);
         for (const { page } of pending) if (!all.has(page.id)) all.set(page.id, page);
         for (const id of gone) all.delete(id);
         const rank = (id: string) => {
@@ -117,6 +120,15 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
     }, [stored, pending, gone, order]);
 
     const activeId: PageId = pages.find((p) => p.id === chosen)?.id ?? pages[0]?.id ?? 'world';
+
+    // Question 2's towns, so question 1 neither shows nor replaces one.
+    // shortcut: forgotten on a relaunch, when a town of the home country reads as home; store the answer if that matters.
+    const alsoTowns = useRef(new Set<PageId>());
+    // The oldest town of the country: a later one there is question 2's.
+    const homeTown = (code: string): TownPage | undefined =>
+        pages
+            .filter((p): p is TownPage => p.kind === 'place' && p.place.countryCode === code && !alsoTowns.current.has(p.id))
+            .at(-1);
 
     // What the callbacks read, so two taps in one tick see each other.
     const ids = useRef<PageId[]>([]);
@@ -153,27 +165,34 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
         setChosen(id);
     };
 
-    /** Shows `page` first and open, orders it before its data is written, and undoes both if that fails. */
-    const add = async (page: SetupPage, home: boolean, save: () => Promise<void>): Promise<boolean> => {
+    /** Shows `added` first, the first of them open, orders them before the data is written, takes `old` out, and
+     *  undoes it all if that fails. */
+    const add = async (added: readonly ExplorePage[], home: boolean, save: () => Promise<void>, old?: PageId): Promise<boolean> => {
         const before = usePageOrderStore.getState().stored;
         const wasActive = active.current;
-        const others = [...new Set([...storedOrder(), ...ids.current])].filter((id) => id !== page.id && id !== 'world');
-        setWorldPageOrder([page.id, ...others, 'world']);
+        const first = added.map((p) => p.id);
+        const out = (id: string) => first.includes(id as PageId) || id === old;
+        const others = [...new Set([...storedOrder(), ...ids.current])].filter((id) => !out(id) && id !== 'world');
+        setWorldPageOrder([...first, ...others, 'world']);
         const mine = usePageOrderStore.getState().stored;
-        ids.current = [page.id, ...ids.current.filter((id) => id !== page.id)];
-        setGone((prev) => prev.filter((id) => id !== page.id));
-        setPending((prev) => [...prev.filter((p) => p.page.id !== page.id && !(home && p.home)), { page, home }]);
-        open(page.id);
+        ids.current = [...first, ...ids.current.filter((id) => !out(id))];
+        setGone((prev) => [...prev.filter((id) => !first.includes(id)), ...(old ? [old] : [])]);
+        setPending((prev) => [
+            ...prev.filter((p) => !out(p.page.id) && !(home && p.home)),
+            ...added.map((page) => ({ page, home })),
+        ]);
+        open(first[0]);
         try {
             await write(save);
             return true;
         } catch (error) {
             report(error, 'add');
-            setPending((prev) => prev.filter((p) => p.page !== page));
-            // A later change keeps its order; only this tab leaves it.
+            setPending((prev) => prev.filter((p) => !added.includes(p.page)));
+            if (old) setGone((prev) => prev.filter((id) => id !== old));
+            // A later change keeps its order; only these tabs leave it.
             if (usePageOrderStore.getState().stored === mine) setWorldPageOrder(before ?? []);
-            else if (!before?.includes(page.id)) setWorldPageOrder(storedOrder().filter((id) => id !== page.id));
-            setChosen((now) => (now === page.id ? wasActive : now));
+            else setWorldPageOrder(storedOrder().filter((id) => !first.includes(id as PageId) || before?.includes(id)));
+            setChosen((now) => (now && first.includes(now) ? wasActive : now));
             return false;
         }
     };
@@ -184,15 +203,34 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
         countries,
         loaded,
         open,
-        addCountry: (alpha2, { home }) => {
+        homeTown,
+        addCountry: (alpha2, { home, town }) => {
             const code = alpha2.trim().toUpperCase();
             if (!alpha2ToAlpha3(code)) return Promise.resolve(false);
-            return add(countryTab(code), home, () => (home ? saveHome(code) : addBrowseCountry(code).then(() => addWorldCountry(code))));
+            const townPage: TownPage | null = town ? { kind: 'place', id: explorePlaceId(town) as PageId, place: town } : null;
+            const before = home && homeCountry ? homeTown(homeCountry)?.id : undefined;
+            const old = before === townPage?.id ? undefined : before;
+            if (townPage) {
+                if (home) alsoTowns.current.delete(townPage.id);
+                else alsoTowns.current.add(townPage.id);
+            }
+            const country = countryTab(code);
+            return add(
+                townPage ? [townPage, country] : [country],
+                home,
+                async () => {
+                    if (home) await saveHome(code);
+                    else await addBrowseCountry(code).then(() => addWorldCountry(code));
+                    if (town) await addPlacePage(town);
+                    if (old) await removePlacePage(old);
+                },
+                old,
+            );
         },
         addPublication: async (pub) => {
             const id = publicationPageId(pub.publisherId);
             // One already there only moves to the front.
-            const saved = await add({ kind: 'publication', id, pub }, false, async () => {
+            const saved = await add([{ kind: 'publication', id, pub }], false, async () => {
                 await followWithTab(pub);
             });
             if (!saved) toastManager.showInfo(t('you.sources.saveError'));
@@ -204,6 +242,10 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
             if (id === 'world' || at < 0 || !page) return;
             const before = usePageOrderStore.getState().stored;
             const wasActive = active.current;
+            const code = page.kind === 'place' ? page.place.countryCode : id.slice('country:'.length);
+            const town = homeTown(code);
+            // × on the home town after its country's: nothing shows the answer now, so it is taken back.
+            const answerGone = page.kind === 'place' && town?.id === id && !ids.current.includes(`country:${code}`);
             const rest = ids.current.filter((other) => other !== id);
             const next = [rest[at], rest[at - 1]].find((other) => other && other !== 'world') ?? 'world';
             ids.current = rest;
@@ -214,7 +256,16 @@ export function useSetupTabs(_homeCountry: string | null): SetupTabs {
             try {
                 await write(async () => {
                     if (page.kind === 'publication') await removePublication(page.pub);
-                    else await removeCountry(id.slice('country:'.length));
+                    else if (page.kind === 'place') {
+                        await removePlacePage(id);
+                        if (!answerGone) return;
+                        // Unhides it first, so no block on the country is left behind.
+                        await addWorldCountry(code);
+                        await removeCountry(code);
+                    }
+                    // Its town still has a tab: the country's goes, the answer stays.
+                    else if (town) await removeWorldCountry(code);
+                    else await removeCountry(code);
                 });
             } catch (error) {
                 report(error, 'remove');
