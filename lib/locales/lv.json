@@ -65,7 +65,7 @@
       "terms": "Lietošanas noteikumi",
       "faq": "BUJ",
       "deviceId": "Šī tālruņa ID tiek izmantots, lai tavs konts būtu drošībā.",
-      "protected": "Aizsargāts: {{protocol}}"
+      "protected": "Aizsargā {{protocol}}"
     }
   },
   "account": {
@@ -269,7 +269,7 @@
       "publishedToday_zero": "{{formatted}} rakstu publicēti šodien.",
       "publishedToday_one": "{{formatted}} raksts publicēts šodien.",
       "publishedToday_other": "{{formatted}} raksti publicēti šodien.",
-      "readKept_zero": "Mera izlasīja {{read}}, un tev vēl svarīgi ir {{formatted}}.",
+      "readKept_zero": "Mera izlasīja {{read}}, un pagaidām tev svarīgi ir {{formatted}}.",
       "readKept_one": "Mera izlasīja {{read}} un atstāja tikai {{formatted}}, kas ir svarīgs tev.",
       "readKept_other": "Mera izlasīja {{read}} un atstāja tikai {{formatted}}, kas ir svarīgi tev.",
       "upsell_zero": "Jaunini, lai ietaupītu vēl vairāk laika, ļaujot Mera izlasīt arī {{formatted}}.",
@@ -638,7 +638,7 @@
     "followingAll_zero": "Seko {{count}} stāstiem",
     "followingAll_one": "Seko {{count}} stāstam",
     "followingAll_other": "Seko {{count}} stāstiem",
-    "followingSome_zero": "Seko {{done}} no {{count}} stāstu",
+    "followingSome_zero": "Seko {{done}} no {{count}} stāstiem",
     "followingSome_one": "Seko {{done}} no {{count}} stāsta",
     "followingSome_other": "Seko {{done}} no {{count}} stāstiem",
     "followFailedAll": "Nevarēja sekot šiem stāstiem. Pārbaudi savienojumu un mēģini vēlreiz.",
@@ -753,8 +753,8 @@
         "sentenceMore": "Pievienosim vēl vienu. Par mani: {blank}",
         "secured": "Aizsardzība: {{protocol}}",
         "securedBody": "Tavs profils paliek tavā tālrunī",
-        "didYouMean": "Vai tu domāji par to?",
-        "keepMine": "Paturēt manu",
+        "didYouMean": "Varbūt tu domāji",
+        "keepMine": "Paturēt manējo",
         "useThis": "Izmantot šo"
       },
       "sources": {
@@ -796,7 +796,7 @@
         "sentence": "Vēl kāda vieta, kuras ziņas lasu: {blank}"
       },
       "explorePage": {
-        "line": "Šeit atradīsi lapu „Pārlūkot”."
+        "line": "Šeit atradīsi lapu „Pārlūkot”"
       },
       "storiesPage": {
         "line": "Tavi sekotie stāsti atrodas šeit"
@@ -854,7 +854,7 @@
     "factRemovedBody": "Mera nevarēja atrast ziņu tēmas priekš \"{{statement}}\", tāpēc šo faktu noņēma. Tas vairs netiks izmantots tērzēšanā vai tavā plūsmā. Vari to pievienot atpakaļ citādi formulētu.",
     "factRemovedAction": "Pievienot atpakaļ",
     "factRemovedDraft": "Atceries par mani: {{statement}}",
-    "factsEndedTitle_zero": "Beidzies {{count}} fakti",
+    "factsEndedTitle_zero": "Beigušies {{count}} fakti",
     "factsEndedTitle_one": "Beidzies {{count}} fakts",
     "factsEndedTitle_other": "Beidzies {{count}} fakti",
     "factsEndedBody_zero": "Beigu datumi ir pagājuši, tāpēc Mera noņēma \"{{statements}}\" un to tēmas. Jau saņemtie raksti paliek.",
@@ -3493,13 +3493,13 @@
     "starters": {
       "work": "Mans darbs: {blank}",
       "study": "Ko studēju: {blank}",
-      "commute": "Mans transporta veids: {blank}",
+      "commute": "Mans ikdienas transports: {blank}",
       "club": "Mans sporta klubs: {blank}",
       "travel": "Ceļojuma galamērķis: {blank}",
       "workIn": "Nozare vai darba vieta: {blank}",
       "from": "Mana izcelsme: {blank}",
-      "rent": "Īrētā mājokļa vieta: {blank}",
-      "own": "Mans mājoklis, kas man pieder: {blank}"
+      "rent": "Īrēju mājokli šeit: {blank}",
+      "own": "Man pieder mājoklis šeit: {blank}"
     }
   },
   "meraAiLock": {

@@ -65,7 +65,7 @@
       "terms": "Mga tuntunin ng paggamit",
       "faq": "FAQ",
       "deviceId": "Ginagamit ang ID ng telepono na ito para mapanatiling ligtas ang account mo.",
-      "protected": "Protektado gamit ang {{protocol}}"
+      "protected": "Protektado ng {{protocol}}"
     }
   },
   "account": {
@@ -260,7 +260,7 @@
       "readKept_other": "Nabasa ni Mera ang {{read}} at {{formatted}} lang ang itinago niyang mahalaga sa iyo.",
       "upsell_one": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
       "upsell_other": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
-      "readKept_zero": "Nabasa ni Mera ang {{read}} at {{formatted}} lang ang itinago niyang mahalaga sa iyo."
+      "readKept_zero": "Nabasa ni Mera ang {{read}} at {{formatted}} pa ang mahalaga sa iyo."
     },
     "noteHeldToday": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} ngayong araw.",
     "noteHeldTomorrow": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} bukas.",
@@ -601,7 +601,7 @@
     "cardTitle": "Pumili ng kuwentong susundan",
     "moreOptions": "Higit pang opsyon",
     "moreOptionsLoading": "Naghahanap ng higit pang opsyon",
-    "moreOptionsAdded_one": "Nakadagdag ng {{count}} na opsyon",
+    "moreOptionsAdded_one": "Nagdagdag ng {{count}} pang opsyon",
     "moreOptionsAdded_other": "Nakadagdag ng {{count}} na opsyon",
     "moreOptionsNone": "Walang bagong opsyon para sa kuwentong ito",
     "moreOptionsFailed": "Hindi na-load ang higit pang opsyon. Subukan ulit.",
@@ -779,7 +779,7 @@
         "title": "Makatipid pa ng mas maraming oras",
         "optional": "Opsyonal",
         "publishedNoCount": "Mga artikulong nalathala sa buong mundo ngayong araw",
-        "never": "Hindi mo na mababasa ang lahat ng ito",
+        "never": "Hindi mo mababasa ang lahat ng ito",
         "withNews": "Mera News, libre",
         "withNewsLine": "Magbasa ng balita sa sarili mong oras",
         "withAi": "Kasama ang Mera AI",
@@ -796,7 +796,7 @@
         "title": "Handa ka na",
         "start": "Simulan ang pagbabasa",
         "ask": "Magtanong kay Mera tungkol sa anumang artikulo",
-        "follow": "Sabihin kay Mera ang mga kuwentong gusto mong sundan",
+        "follow": "Sabihin kay Mera ang kuwentong gusto mong sundan",
         "addFacts": "Magdagdag ng higit pang detalye tungkol sa iyo anumang oras",
         "search": "Maghanap ng balita",
         "save": "I-save ang mga artikulo para mamaya",
@@ -1389,7 +1389,7 @@
     "actionSetFactPlaces": "Baguhin kung saan galing ang balita para dito"
   },
   "publicationVisits": {
-    "badge_one": "Binisita mo ang {{publication}} {{count}} beses sa nakalipas na 30 araw",
+    "badge_one": "Binisita mo ang {{publication}} nang {{count}} beses sa nakalipas na 30 araw",
     "badge_other": "Binisita mo ang {{publication}} {{count}} beses sa nakalipas na 30 araw",
     "tooltipA11y": "Tungkol sa kasaysayan ng pagbasa",
     "tooltipIntro": "Sinusubaybayan ng Mera ang mga gawi mo sa pagbasa para sa iyo. Nasa device mo ang talaang iyon, at hindi ito nakikita ng mga server ng Mera.",
@@ -1684,7 +1684,7 @@
     "titleReplace": "I-update ang fact na ito?",
     "replace": "I-update",
     "replacesLabel": "Mga ia-update",
-    "replacesTopics_one": "at ang {{count}} na topic nito",
+    "replacesTopics_one": "at ang {{count}} na paksa nito",
     "replacesTopics_other": "at ang {{count}} na topic nito",
     "replacesNoUndo": "Tatanggalin ng pag-update ang lumang fact at ang mga topic nito. Hindi na ito mababawi.",
     "replacesLoading": "Tinitingnan kung ano ang ia-update nito",
@@ -2640,7 +2640,7 @@
     "failedA11y": "Hindi nahanap ang mga paksa",
     "emptyDeletable": "Wala pang paksa. Susubukan ulit ito ni Mera ngayong araw at tatanggalin ang fact na ito kung wala itong makita.",
     "failed": "Hindi nahanap ang mga paksa.",
-    "added_one": "Nakadagdag ng {{count}} na paksa",
+    "added_one": "Naidagdag ang {{count}} na paksa",
     "added_other": "Nakadagdag ng {{count}} na paksa",
     "nothingNew": "Wala pang bagong idadagdag ngayon",
     "moreFailed": "Hindi nahanap ang mga paksa. Subukan ulit.",
@@ -3426,13 +3426,13 @@
     "starters": {
       "work": "Ang trabaho ko ay {blank}",
       "study": "Ang pinag-aaralan ko ay {blank}",
-      "commute": "Paano ako bumibiyahe: {blank}",
+      "commute": "Bumibiyahe ako gamit ang {blank}",
       "club": "Ang sports club ko ay {blank}",
       "travel": "Ang pupuntahan ko ay {blank}",
-      "workIn": "Ang larangan o lugar ng trabaho ko ay {blank}",
-      "from": "Ang pinanggalingan ko ay {blank}",
-      "rent": "Lokasyon ng bahay na inuupahan ko: {blank}",
-      "own": "Lokasyon ng sarili kong bahay: {blank}"
+      "workIn": "Nagtatrabaho ako sa {blank}",
+      "from": "Taga-{blank} ako",
+      "rent": "Umuupa ako ng bahay sa {blank}",
+      "own": "May sarili akong bahay sa {blank}"
     }
   },
   "meraAiLock": {

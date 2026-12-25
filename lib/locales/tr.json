@@ -65,7 +65,7 @@
       "terms": "Hizmet Şartları",
       "faq": "SSS",
       "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır.",
-      "protected": "Korunuyorsunuz: {{protocol}}"
+      "protected": "{{protocol}} ile korunuyorsun"
     }
   },
   "account": {
@@ -360,9 +360,9 @@
         "sentenceMore": "Bir tane daha ekleyelim. Hakkımda: {blank}",
         "secured": "Koruma: {{protocol}}",
         "securedBody": "Profilin telefonunda kalır",
-        "didYouMean": "Bunu mu kastettiniz",
+        "didYouMean": "Bunu mu kastettin",
         "keepMine": "Benimki kalsın",
-        "useThis": "Bunu kullanın"
+        "useThis": "Bunu kullan"
       },
       "sources": {
         "sentence": "Güvendiğim yayınlar {blank}",
@@ -389,7 +389,7 @@
         "heading": "Birkaç manşet",
         "fetching": "Haberleri getiriyorum",
         "stillLooking": "Hâlâ arıyorum",
-        "moreAfter": "Kurulum bittikten sonra sizin için daha fazla haber gelecek."
+        "moreAfter": "Kurulum bittikten sonra senin için daha fazla haber gelecek."
       },
       "moments": {
         "firstFollow": "Harika, ilk haberini takip ettin!",
@@ -414,7 +414,7 @@
         "publishedNoCount": "Dünya genelinde bugün yayımlanan makaleler",
         "never": "Bunların hepsini hiçbir zaman okuyamazsın",
         "withNews": "Mera News, ücretsiz",
-        "withNewsLine": "Haberleri kendi zamanında oku",
+        "withNewsLine": "Haberleri istediğin zaman oku",
         "withAi": "Mera AI ile",
         "withAiLine": "Haberleri senin için okur ve süzer",
         "without": "Mera AI olmadan devam et",
@@ -423,17 +423,17 @@
         "published_other": "makale dünya genelinde bugün yayımlandı"
       },
       "profilePage": {
-        "line": "Profiliniz burada yer alır"
+        "line": "Profilin burada yer alır"
       },
       "ending": {
         "title": "Her şey hazır",
-        "start": "Okumaya başlayın",
-        "ask": "Mera'ya herhangi bir makale hakkında sorun",
-        "follow": "Mera'ya takip etmek istediğiniz bir haberi anlatın",
-        "addFacts": "İstediğiniz zaman daha fazla bilgi ekleyin",
-        "search": "Haberlerde arayın",
-        "save": "Makaleleri sonra okumak için kaydedin",
-        "browse": "Herhangi bir ülkenin ya da yayının haberlerine göz atın"
+        "start": "Okumaya başla",
+        "ask": "Mera'ya herhangi bir makale hakkında sor",
+        "follow": "Mera'ya takip etmek istediğin haberi anlat",
+        "addFacts": "İstediğin zaman daha fazla bilgi ekle",
+        "search": "Haberlerde ara",
+        "save": "Makaleleri sonra okumak için kaydet",
+        "browse": "Herhangi bir ülkenin ya da yayının haberlerine göz at"
       }
     }
   },
@@ -3428,7 +3428,7 @@
       "study": "Okuduğum bölüm: {blank}",
       "commute": "Ulaşım aracım: {blank}",
       "club": "Spor kulübüm: {blank}",
-      "travel": "Seyahat yerim: {blank}",
+      "travel": "Seyahat edeceğim yer: {blank}",
       "workIn": "Çalıştığım alan: {blank}",
       "from": "Memleketim: {blank}",
       "rent": "Kirada yaşadığım yer: {blank}",

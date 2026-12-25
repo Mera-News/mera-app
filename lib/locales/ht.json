@@ -260,7 +260,7 @@
       "readKept_other": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou.",
       "upsell_one": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
       "upsell_other": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
-      "readKept_zero": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou."
+      "readKept_zero": "Mera li {{read}} epi gen {{formatted}} ladan yo ki enpòtan pou ou pou kounye a."
     },
     "noteHeldToday": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} jodi a.",
     "noteHeldTomorrow": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} demen.",
@@ -313,7 +313,7 @@
     "improvingTranslation": "Ap amelyore tradiksyon an",
     "statsArticles_one": "{{formatted}} atik pou ou,",
     "statsArticles_other": "{{formatted}} atik pou ou,",
-    "statsArticles_zero": "pa gen atik pou ou ankò,"
+    "statsArticles_zero": "poko gen atik pou ou,"
   },
   "relevance": {
     "emergency": "Ijans",
@@ -727,7 +727,7 @@
         "sentenceMore": "Ann ajoute yon lòt. Sou mwen: {blank}",
         "secured": "Sekirize ak {{protocol}}",
         "securedBody": "Pwofil ou rete sou telefon ou",
-        "didYouMean": "Eske ou te vle di",
+        "didYouMean": "Èske ou te vle di",
         "keepMine": "Kenbe pa m",
         "useThis": "Itilize sa a"
       },
@@ -781,12 +781,12 @@
         "publishedNoCount": "Atik ki pibliye atravè mond lan jodi a",
         "never": "Ou p ap janm ka li tout bagay sa a",
         "withNews": "Mera News, gratis",
-        "withNewsLine": "Li nouvèl lè ou vle, nan pwòp vitès ou.",
+        "withNewsLine": "Li nouvèl yo lè ou vle",
         "withAi": "Ak Mera AI",
-        "withAiLine": "Li epi filtre nouvèl yo pou ou.",
+        "withAiLine": "L ap li ak filtre nouvèl pou ou",
         "without": "Kontinye san Mera AI",
         "noCard": "Pa bezwen kat bank pou esè gratis la.",
-        "published_one": "yon atik pibliye atravè mond lan jodi a",
+        "published_one": "atik pibliye atravè mond lan jodi a",
         "published_other": "atik pibliye atravè mond lan jodi a"
       },
       "profilePage": {
@@ -794,7 +794,7 @@
       },
       "ending": {
         "title": "Ou fin pare!",
-        "start": "Kòmanse",
+        "start": "Kòmanse li",
         "ask": "Mande Mera sou nenpòt atik",
         "follow": "Di Mera yon istwa pou swiv",
         "addFacts": "Ajoute plis sou tèt ou nenpòt lè",
