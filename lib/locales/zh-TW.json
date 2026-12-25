@@ -353,7 +353,8 @@
         "field": "要追蹤的報導",
         "pickOne": "請選出你要的那一個。",
         "saveFailed": "無法追蹤這則報導。請試試另一則。",
-        "sentenceMore": "再追蹤一則吧。我想追蹤{blank}"
+        "sentenceMore": "再追蹤一則吧。我想追蹤{blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "梅拉建議",
@@ -407,6 +408,15 @@
       "topics": {
         "line": "梅拉會為你追蹤這些主題",
         "thinking": "梅拉正在找主題"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

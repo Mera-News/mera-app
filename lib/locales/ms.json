@@ -707,7 +707,8 @@
         "field": "Cerita untuk diikuti",
         "pickOne": "Pilih yang anda maksudkan.",
         "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain.",
-        "sentenceMore": "Mari tambah satu lagi. Saya mahu mengikuti {blank}"
+        "sentenceMore": "Mari tambah satu lagi. Saya mahu mengikuti {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Dicadangkan oleh Mera",
@@ -761,6 +762,15 @@
       "topics": {
         "line": "Mera akan menjejaki ini untuk anda",
         "thinking": "Mera sedang mencari topik"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

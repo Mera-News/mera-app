@@ -738,7 +738,8 @@
         "field": "داستانی برای دنبال کردن",
         "pickOne": "همان موردی را انتخاب کنید که مدنظرتان است.",
         "saveFailed": "دنبال کردنش ممکن نشد. یکی دیگر را امتحان کنید.",
-        "sentenceMore": "یکی دیگر هم اضافه کنیم. می‌خواهم {blank} را دنبال کنم"
+        "sentenceMore": "یکی دیگر هم اضافه کنیم. می‌خواهم {blank} را دنبال کنم",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "پیشنهاد میرا",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "میرا این موضوع‌ها را برای شما دنبال می‌کند",
         "thinking": "میرا در حال پیدا کردن موضوع‌هاست"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -738,7 +738,8 @@
         "field": "ಅನುಸರಿಸಲು ಒಂದು ಕಥೆ",
         "pickOne": "ನೀವು ಅರ್ಥೈಸಿದ್ದನ್ನು ಆರಿಸಿ.",
         "saveFailed": "ಅದನ್ನು ಅನುಸರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇನ್ನೊಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
-        "sentenceMore": "ಇನ್ನೊಂದನ್ನು ಸೇರಿಸೋಣ. ನಾನು {blank} ಅನ್ನು ಅನುಸರಿಸಲು ಬಯಸುತ್ತೇನೆ"
+        "sentenceMore": "ಇನ್ನೊಂದನ್ನು ಸೇರಿಸೋಣ. ನಾನು {blank} ಅನ್ನು ಅನುಸರಿಸಲು ಬಯಸುತ್ತೇನೆ",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "ಮೇರಾ ಸೂಚಿಸಿದೆ",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "ಮೇರಾ ಇವುಗಳನ್ನು ನಿಮಗಾಗಿ ಗಮನಿಸುತ್ತದೆ",
         "thinking": "ಮೇರಾ ವಿಷಯಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

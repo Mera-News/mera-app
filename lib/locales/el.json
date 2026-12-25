@@ -738,7 +738,8 @@
         "field": "Μια ιστορία για να ακολουθήσεις",
         "pickOne": "Επίλεξε αυτή που εννοείς.",
         "saveFailed": "Δεν μπόρεσα να την ακολουθήσω. Δοκίμασε μια άλλη.",
-        "sentenceMore": "Ας προσθέσουμε ακόμα μία. Θέλω να ακολουθήσω {blank}"
+        "sentenceMore": "Ας προσθέσουμε ακόμα μία. Θέλω να ακολουθήσω {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Προτείνεται από τη Μέρα",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Η Μέρα θα παρακολουθεί αυτά για σένα",
         "thinking": "Η Μέρα βρίσκει θέματα"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

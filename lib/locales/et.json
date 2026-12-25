@@ -738,7 +738,8 @@
         "field": "Lugu, mida jälgida",
         "pickOne": "Vali see, mida silmas pead.",
         "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud.",
-        "sentenceMore": "Lisame veel ühe. Tahan jälgida {blank}"
+        "sentenceMore": "Lisame veel ühe. Tahan jälgida {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera soovitab",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera jälgib neid sinu eest",
         "thinking": "Mera otsib teemasid"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

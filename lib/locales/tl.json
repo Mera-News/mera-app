@@ -738,7 +738,8 @@
         "field": "Kuwentong susundan",
         "pickOne": "Piliin ang tinutukoy mo.",
         "saveFailed": "Hindi ito nasundan. Subukan ang iba.",
-        "sentenceMore": "Magdagdag pa tayo ng isa. Gusto kong sundan ang {blank}"
+        "sentenceMore": "Magdagdag pa tayo ng isa. Gusto kong sundan ang {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Iminungkahi ng Mera",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Ito ang babantayan ng Mera para sa iyo",
         "thinking": "Naghahanap ng mga paksa ang Mera"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

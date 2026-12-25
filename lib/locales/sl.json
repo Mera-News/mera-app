@@ -800,7 +800,8 @@
         "field": "Zgodba za spremljanje",
         "pickOne": "Izberite tisto, ki jo mislite.",
         "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo.",
-        "sentenceMore": "Dodajmo še eno. Želim spremljati {blank}"
+        "sentenceMore": "Dodajmo še eno. Želim spremljati {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Predlaga Mera",
@@ -854,6 +855,15 @@
       "topics": {
         "line": "Mera bo to namesto vas spremljala",
         "thinking": "Mera išče teme"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

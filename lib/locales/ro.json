@@ -769,7 +769,8 @@
         "field": "O poveste de urmărit",
         "pickOne": "Alege-o pe cea la care te referi.",
         "saveFailed": "Nu am putut urmări asta. Încearcă altceva.",
-        "sentenceMore": "Hai să mai adăugăm una. Vreau să urmăresc {blank}"
+        "sentenceMore": "Hai să mai adăugăm una. Vreau să urmăresc {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Sugerat de Mera",
@@ -823,6 +824,15 @@
       "topics": {
         "line": "Mera va urmări acestea pentru tine",
         "thinking": "Mera caută subiecte"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -738,7 +738,8 @@
         "field": "فالو کرنے کے لیے ایک کہانی",
         "pickOne": "وہ ایک چنیں جو آپ کا مطلب ہے۔",
         "saveFailed": "وہ فالو نہیں ہو سکی۔ کوئی اور آزمائیں۔",
-        "sentenceMore": "ایک اور شامل کرتے ہیں۔ میں {blank} فالو کرنا چاہتا ہوں"
+        "sentenceMore": "ایک اور شامل کرتے ہیں۔ میں {blank} فالو کرنا چاہتا ہوں",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "میرا کی تجویز",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "میرا یہ آپ کے لیے ٹریک کرے گا",
         "thinking": "میرا موضوعات ڈھونڈ رہا ہے"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

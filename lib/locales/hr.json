@@ -769,7 +769,8 @@
         "field": "Priča koju želiš pratiti",
         "pickOne": "Odaberi onu koju misliš.",
         "saveFailed": "Nije moguće pratiti to. Pokušaj s nečim drugim.",
-        "sentenceMore": "Dodajmo još jednu. Želim pratiti {blank}"
+        "sentenceMore": "Dodajmo još jednu. Želim pratiti {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Predložila Mera",
@@ -823,6 +824,15 @@
       "topics": {
         "line": "Mera će ovo pratiti umjesto tebe",
         "thinking": "Mera traži teme"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

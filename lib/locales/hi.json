@@ -367,7 +367,8 @@
         "field": "फ़ॉलो करने वाली स्टोरी",
         "pickOne": "वह चुनें जो आपका मतलब है।",
         "saveFailed": "मेरा ऐप यह फ़ॉलो नहीं कर सका। कोई और कहानी आज़माएं।",
-        "sentenceMore": "चलिए एक और कहानी जोड़ते हैं। मुझे {blank} फ़ॉलो करना है"
+        "sentenceMore": "चलिए एक और कहानी जोड़ते हैं। मुझे {blank} फ़ॉलो करना है",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "मेरा सुझाव",
@@ -421,6 +422,15 @@
       "topics": {
         "line": "मेरा आपके लिए इन्हें ट्रैक करेगी",
         "thinking": "मेरा विषय खोज रही है"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -353,7 +353,8 @@
         "field": "팔로우할 스토리",
         "pickOne": "원하시는 것을 골라 주세요.",
         "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요.",
-        "sentenceMore": "하나 더 팔로우해 볼까요? {blank} 팔로우하고 싶어요"
+        "sentenceMore": "하나 더 팔로우해 볼까요? {blank} 팔로우하고 싶어요",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "메라 추천",
@@ -407,6 +408,15 @@
       "topics": {
         "line": "메라가 회원님을 위해 이 토픽을 추적합니다",
         "thinking": "메라가 토픽을 찾는 중"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

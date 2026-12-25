@@ -738,7 +738,8 @@
         "field": "অনুসরণ করার একটি গল্প",
         "pickOne": "যেটি বোঝাচ্ছেন সেটি বেছে নিন।",
         "saveFailed": "এটি অনুসরণ করা যায়নি। অন্যটি চেষ্টা করুন।",
-        "sentenceMore": "আরেকটি যোগ করা যাক। আমি অনুসরণ করতে চাই {blank}"
+        "sentenceMore": "আরেকটি যোগ করা যাক। আমি অনুসরণ করতে চাই {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "মেরার পরামর্শ",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "মেরা এগুলো আপনার জন্য নজরে রাখবে",
         "thinking": "মেরা বিষয় খুঁজছে"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

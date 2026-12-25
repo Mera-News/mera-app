@@ -738,7 +738,8 @@
         "field": "అనుసరించడానికి ఒక కథ",
         "pickOne": "మీరు ఉద్దేశించినదాన్ని ఎంచుకోండి.",
         "saveFailed": "దాన్ని అనుసరించలేకపోయాం. మరొకటి ప్రయత్నించండి.",
-        "sentenceMore": "ఇంకొకటి జోడిద్దాం. నేను {blank}ని అనుసరించాలనుకుంటున్నాను"
+        "sentenceMore": "ఇంకొకటి జోడిద్దాం. నేను {blank}ని అనుసరించాలనుకుంటున్నాను",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "మేరా సూచించినది",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "ఈ అంశాలను మేరా మీ కోసం ట్రాక్ చేస్తుంది",
         "thinking": "మేరా అంశాలను కనుగొంటోంది"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

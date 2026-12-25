@@ -353,7 +353,8 @@
         "field": "フォローするストーリー",
         "pickOne": "入力した内容に一番近いものを選んでください。",
         "saveFailed": "フォローできませんでした。別のものをお試しください。",
-        "sentenceMore": "ストーリーをもうひとつ追加しましょう。{blank}をフォローしたいです"
+        "sentenceMore": "ストーリーをもうひとつ追加しましょう。{blank}をフォローしたいです",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "メラのおすすめ",
@@ -407,6 +408,15 @@
       "topics": {
         "line": "メラがこれらを追跡します",
         "thinking": "メラがトピックを探しています"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

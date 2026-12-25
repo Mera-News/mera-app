@@ -738,7 +738,8 @@
         "field": "Frétt til að fylgjast með",
         "pickOne": "Veldu þá sem þú átt við.",
         "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað.",
-        "sentenceMore": "Bætum við einu í viðbót. Ég vil fylgjast með {blank}"
+        "sentenceMore": "Bætum við einu í viðbót. Ég vil fylgjast með {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Stungið upp á af Mera",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera mun fylgjast með þessu fyrir þig",
         "thinking": "Mera er að finna efni"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

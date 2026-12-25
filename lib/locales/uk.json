@@ -417,7 +417,8 @@
         "field": "Історія для відстеження",
         "pickOne": "Оберіть той, що ви мали на увазі.",
         "saveFailed": "Не вдалося відстежити це. Спробуйте іншу.",
-        "sentenceMore": "Давайте додамо ще одну історію. Я хочу відстежувати {blank}"
+        "sentenceMore": "Давайте додамо ще одну історію. Я хочу відстежувати {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Запропоновано Мерою",
@@ -471,6 +472,15 @@
       "topics": {
         "line": "Мера відстежуватиме це для вас",
         "thinking": "Мера шукає теми"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

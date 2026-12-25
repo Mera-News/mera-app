@@ -353,7 +353,8 @@
         "field": "要关注的报道",
         "pickOne": "请选出你指的那一个。",
         "saveFailed": "无法关注该报道。请换一条试试。",
-        "sentenceMore": "再添一个吧。我想关注{blank}"
+        "sentenceMore": "再添一个吧。我想关注{blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "梅拉推荐",
@@ -407,6 +408,15 @@
       "topics": {
         "line": "梅拉会为你追踪这些话题",
         "thinking": "梅拉正在查找话题"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

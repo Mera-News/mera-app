@@ -367,7 +367,8 @@
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
         "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal.",
-        "sentenceMore": "Nog één verhaal erbij. Ik wil {blank} volgen"
+        "sentenceMore": "Nog één verhaal erbij. Ik wil {blank} volgen",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
@@ -421,6 +422,15 @@
       "topics": {
         "line": "Mera houdt deze voor je in de gaten",
         "thinking": "Mera zoekt onderwerpen"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

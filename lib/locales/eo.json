@@ -738,7 +738,8 @@
         "field": "Temo por sekvi",
         "pickOne": "Elektu la unu, kiun vi celas.",
         "saveFailed": "Ne eblis sekvi tion. Provu alian.",
-        "sentenceMore": "Ni aldonu ankoraŭ unu. Mi volas sekvi {blank}"
+        "sentenceMore": "Ni aldonu ankoraŭ unu. Mi volas sekvi {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Proponite de Mera",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera spuros ĉi tiujn por vi",
         "thinking": "Mera serĉas temojn"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -738,7 +738,8 @@
         "field": "Egy történet, amit követni szeretnék",
         "pickOne": "Válaszd ki a keresettet.",
         "saveFailed": "Ezt nem sikerült követni. Próbálj másikat.",
-        "sentenceMore": "Adjunk hozzá még egyet. Szeretném követni: {blank}"
+        "sentenceMore": "Adjunk hozzá még egyet. Szeretném követni: {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "A Mera javasolta",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "A Mera ezeket követi helyetted",
         "thinking": "A Mera témákat keres"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

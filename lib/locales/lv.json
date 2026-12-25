@@ -769,7 +769,8 @@
         "field": "Stāsts, kam sekot",
         "pickOne": "Izvēlies to, ko domā.",
         "saveFailed": "Nevarēja sekot. Izvēlies citu.",
-        "sentenceMore": "Pievienosim vēl vienu. Es gribu sekot {blank}"
+        "sentenceMore": "Pievienosim vēl vienu. Es gribu sekot {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera ieteikta",
@@ -823,6 +824,15 @@
       "topics": {
         "line": "Mera sekos šīm tēmām tavā vietā",
         "thinking": "Mera meklē tēmas"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

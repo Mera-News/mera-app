@@ -738,7 +738,8 @@
         "field": "फॉलो करायची बातमी",
         "pickOne": "तुम्हाला जे हवे आहे ते निवडा.",
         "saveFailed": "ते फॉलो करता आले नाही. दुसरे निवडा.",
-        "sentenceMore": "आणखी एक जोडूया. मला {blank} फॉलो करायचे आहे"
+        "sentenceMore": "आणखी एक जोडूया. मला {blank} फॉलो करायचे आहे",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "मेराने सुचवले",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "मेरा हे तुमच्यासाठी ट्रॅक करेल",
         "thinking": "मेरा विषय शोधत आहे"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

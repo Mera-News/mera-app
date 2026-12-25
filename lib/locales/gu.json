@@ -738,7 +738,8 @@
         "field": "ફોલો કરવા માટેની સ્ટોરી",
         "pickOne": "જે અર્થ હોય તે પસંદ કરો.",
         "saveFailed": "તે ફોલો ન થઈ શક્યું. બીજું અજમાવો.",
-        "sentenceMore": "ચાલો એક વધુ ઉમેરીએ. હું {blank} ફોલો કરવા માંગુ છું"
+        "sentenceMore": "ચાલો એક વધુ ઉમેરીએ. હું {blank} ફોલો કરવા માંગુ છું",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "મેરા દ્વારા સૂચવેલ",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "મેરા આ તમારા માટે ટ્રૅક કરશે",
         "thinking": "મેરા વિષયો શોધી રહ્યું છે"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

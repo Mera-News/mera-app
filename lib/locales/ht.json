@@ -738,7 +738,8 @@
         "field": "Yon istwa pou swiv",
         "pickOne": "Chwazi sa ou vle di a.",
         "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt.",
-        "sentenceMore": "Ann ajoute yon lòt. Mwen vle swiv {blank}"
+        "sentenceMore": "Ann ajoute yon lòt. Mwen vle swiv {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera sijere",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera ap swiv bagay sa yo pou ou",
         "thinking": "Mera ap chache sijè"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -862,7 +862,8 @@
         "field": "Stori i'w dilyn",
         "pickOne": "Dewiswch yr un rydych yn ei olygu.",
         "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall.",
-        "sentenceMore": "Gadewch i ni ychwanegu un arall. Rwyf eisiau dilyn {blank}"
+        "sentenceMore": "Gadewch i ni ychwanegu un arall. Rwyf eisiau dilyn {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Awgrymwyd gan Mera",
@@ -916,6 +917,15 @@
       "topics": {
         "line": "Bydd Mera yn olrhain y rhain i chi",
         "thinking": "Mae Mera yn dod o hyd i bynciau"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

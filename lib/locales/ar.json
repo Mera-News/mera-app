@@ -440,7 +440,8 @@
         "field": "قصة تريد متابعتها",
         "pickOne": "اختر ما تقصده.",
         "saveFailed": "تعذّرت متابعة ذلك. جرّب قصة أخرى.",
-        "sentenceMore": "لنضف قصة أخرى. أريد متابعة {blank}"
+        "sentenceMore": "لنضف قصة أخرى. أريد متابعة {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "مقترح من ميرا",
@@ -494,6 +495,15 @@
       "topics": {
         "line": "ستتابع ميرا هذه المواضيع لأجلك",
         "thinking": "تبحث ميرا عن مواضيع"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

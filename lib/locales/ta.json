@@ -738,7 +738,8 @@
         "field": "பின்தொடர ஒரு செய்தி",
         "pickOne": "நீங்கள் சொல்வதைத் தேர்வு செய்யுங்கள்.",
         "saveFailed": "அதைப் பின்தொடர முடியவில்லை. வேறொன்றை முயற்சிக்கவும்.",
-        "sentenceMore": "இன்னொன்றைச் சேர்ப்போம். நான் பின்தொடர விரும்புகிறேன் {blank}"
+        "sentenceMore": "இன்னொன்றைச் சேர்ப்போம். நான் பின்தொடர விரும்புகிறேன் {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "மேரா பரிந்துரைத்தது",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "இவற்றை மேரா உங்களுக்காகக் கண்காணிக்கும்",
         "thinking": "தலைப்புகளை மேரா கண்டுபிடித்துக்கொண்டிருக்கிறது"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

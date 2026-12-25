@@ -738,7 +738,8 @@
         "field": "Një histori për të ndjekur",
         "pickOne": "Zgjidh atë që ke parasysh.",
         "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër.",
-        "sentenceMore": "Le të shtojmë edhe një. Dua të ndjek {blank}"
+        "sentenceMore": "Le të shtojmë edhe një. Dua të ndjek {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Sugjeruar nga Mera",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera do t'i ndjekë këto për ty",
         "thinking": "Mera po gjen tema"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

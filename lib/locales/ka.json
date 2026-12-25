@@ -738,7 +738,8 @@
         "field": "ამბავი, რომელსაც მივყვები",
         "pickOne": "აირჩიეთ ის, რაც გულისხმობთ.",
         "saveFailed": "ამის მიყოლა ვერ მოხერხდა. სცადეთ სხვა.",
-        "sentenceMore": "დავამატოთ კიდევ ერთი. მინდა მივყვე {blank}"
+        "sentenceMore": "დავამატოთ კიდევ ერთი. მინდა მივყვე {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "მერას შემოთავაზებით",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "მერა ამ თემებს თქვენთვის თვალს ადევნებს",
         "thinking": "მერა თემებს პოულობს"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -738,7 +738,8 @@
         "field": "'n Storie om te volg",
         "pickOne": "Kies die een wat jy bedoel.",
         "saveFailed": "Kon nie daardie volg nie. Probeer 'n ander een.",
-        "sentenceMore": "Kom ons voeg nog een by. Ek wil {blank} volg"
+        "sentenceMore": "Kom ons voeg nog een by. Ek wil {blank} volg",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Deur Mera voorgestel",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera sal hierdie vir jou dophou",
         "thinking": "Mera soek onderwerpe"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

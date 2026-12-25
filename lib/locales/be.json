@@ -800,7 +800,8 @@
         "field": "Гісторыя для сачэння",
         "pickOne": "Выберыце тую, што маеце на ўвазе.",
         "saveFailed": "Не атрымалася гэта захаваць. Паспрабуйце іншую.",
-        "sentenceMore": "Давайце дадамо яшчэ адну. Я хачу сачыць за {blank}"
+        "sentenceMore": "Давайце дадамо яшчэ адну. Я хачу сачыць за {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Прапанавала Мера",
@@ -854,6 +855,15 @@
       "topics": {
         "line": "Мера будзе адсочваць гэтыя тэмы для вас",
         "thinking": "Мера шукае тэмы"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

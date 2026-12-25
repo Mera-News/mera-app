@@ -738,7 +738,8 @@
         "field": "Juttu, jota seurata",
         "pickOne": "Valitse se, jonka tarkoitat.",
         "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista.",
-        "sentenceMore": "Lisätään vielä yksi. Haluan seurata {blank}"
+        "sentenceMore": "Lisätään vielä yksi. Haluan seurata {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Meran ehdottama",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera seuraa näitä puolestasi",
         "thinking": "Mera etsii aiheita"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

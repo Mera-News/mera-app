@@ -738,7 +738,8 @@
         "field": "Приказна за следење",
         "pickOne": "Избери ја онаа што ја мислиш.",
         "saveFailed": "Не можевме да го следиме тоа. Обиди се со друго.",
-        "sentenceMore": "Ајде да додадеме уште една. Сакам да следам {blank}"
+        "sentenceMore": "Ајде да додадеме уште една. Сакам да следам {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Предложено од Мера",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Мера ќе ги следи овие за тебе",
         "thinking": "Мера ги пронаоѓа темите"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

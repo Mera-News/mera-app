@@ -738,7 +738,8 @@
         "field": "Habari ya kufuatilia",
         "pickOne": "Chagua ile unayomaanisha.",
         "saveFailed": "Imeshindwa kufuatilia hiyo. Jaribu nyingine.",
-        "sentenceMore": "Tuongeze moja zaidi. Nataka kufuatilia {blank}"
+        "sentenceMore": "Tuongeze moja zaidi. Nataka kufuatilia {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Imependekezwa na Mera",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera itafuatilia haya kwa ajili yako",
         "thinking": "Mera inatafuta mada"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

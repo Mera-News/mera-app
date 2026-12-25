@@ -738,7 +738,8 @@
         "field": "En historie at følge",
         "pickOne": "Vælg den, du mener.",
         "saveFailed": "Kunne ikke følge den. Prøv en anden.",
-        "sentenceMore": "Lad os tilføje en til. Jeg vil følge {blank}"
+        "sentenceMore": "Lad os tilføje en til. Jeg vil følge {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Foreslået af Mera",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Mera vil holde øje med disse for dig",
         "thinking": "Mera finder emner"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

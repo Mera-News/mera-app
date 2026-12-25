@@ -355,7 +355,8 @@
         "field": "Một câu chuyện để theo dõi",
         "pickOne": "Hãy chọn mục bạn muốn.",
         "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác.",
-        "sentenceMore": "Thêm một câu chuyện nữa nhé. Tôi muốn theo dõi {blank}"
+        "sentenceMore": "Thêm một câu chuyện nữa nhé. Tôi muốn theo dõi {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
@@ -409,6 +410,15 @@
       "topics": {
         "line": "Mera sẽ theo dõi những mục này cho bạn",
         "thinking": "Mera đang tìm chủ đề"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -367,7 +367,8 @@
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
         "saveFailed": "Bunu takip edemedik. Başka bir haberi dene.",
-        "sentenceMore": "Bir tane daha ekleyelim. Ben {blank} takip etmek istiyorum"
+        "sentenceMore": "Bir tane daha ekleyelim. Ben {blank} takip etmek istiyorum",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
@@ -421,6 +422,15 @@
       "topics": {
         "line": "Mera bunları senin için takip edecek",
         "thinking": "Mera konuları buluyor"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -831,7 +831,8 @@
         "field": "Scéal le leanúint",
         "pickOne": "Roghnaigh an ceann atá i gceist agat.",
         "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile.",
-        "sentenceMore": "Cuirimis ceann eile leis. Ba mhaith liom leanúint {blank}"
+        "sentenceMore": "Cuirimis ceann eile leis. Ba mhaith liom leanúint {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Molta ag Mera",
@@ -885,6 +886,15 @@
       "topics": {
         "line": "Rianóidh Mera iad seo duit",
         "thinking": "Tá Mera ag aimsiú topaicí"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

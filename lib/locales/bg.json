@@ -738,7 +738,8 @@
         "field": "История за следене",
         "pickOne": "Избери точно тази, която имаш предвид.",
         "saveFailed": "Не успях да я последвам. Опитай с друга.",
-        "sentenceMore": "Нека добавим още една. Искам да следя {blank}"
+        "sentenceMore": "Нека добавим още една. Искам да следя {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Предложено от Мера",
@@ -792,6 +793,15 @@
       "topics": {
         "line": "Мера ще следи тези теми вместо теб",
         "thinking": "Мера търси теми"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

@@ -769,7 +769,8 @@
         "field": "כתבה לעקיבה",
         "pickOne": "בחר את זו שהתכוונת אליה.",
         "saveFailed": "לא הצלחנו לעקוב אחרי זה. נסה משהו אחר.",
-        "sentenceMore": "בוא נוסיף עוד אחד. אני רוצה לעקוב אחרי {blank}"
+        "sentenceMore": "בוא נוסיף עוד אחד. אני רוצה לעקוב אחרי {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "הוצע על ידי מירה",
@@ -823,6 +824,15 @@
       "topics": {
         "line": "מירה תעקוב אחרי אלה בשבילך",
         "thinking": "מירה מחפשת נושאים"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

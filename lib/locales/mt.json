@@ -831,7 +831,8 @@
         "field": "Storja biex tissegwi",
         "pickOne": "Agħżel dik li tfisser.",
         "saveFailed": "Ma rnexxiex nissegwi dik. Ipprova oħra.",
-        "sentenceMore": "Ejja nżidu waħda oħra. Nixtieq nissegwi {blank}"
+        "sentenceMore": "Ejja nżidu waħda oħra. Nixtieq nissegwi {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Issuġġerit minn Mera",
@@ -885,6 +886,15 @@
       "topics": {
         "line": "Mera se tkompli tara dawn għalik",
         "thinking": "Mera qed tfittex suġġetti"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

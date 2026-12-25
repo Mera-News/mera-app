@@ -373,7 +373,8 @@
         "field": "Une histoire à suivre",
         "pickOne": "Choisissez celui que vous voulez dire.",
         "saveFailed": "Impossible de suivre ce sujet. Essayez-en un autre.",
-        "sentenceMore": "Ajoutons-en une autre. Je veux suivre {blank}"
+        "sentenceMore": "Ajoutons-en une autre. Je veux suivre {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Suggéré par Mera",
@@ -427,6 +428,15 @@
       "topics": {
         "line": "Mera suivra ces sujets pour vous",
         "thinking": "Mera cherche des sujets"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

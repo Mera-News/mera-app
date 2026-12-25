@@ -800,7 +800,8 @@
         "field": "Příběh ke sledování",
         "pickOne": "Vyber ten, který myslíš.",
         "saveFailed": "Nepodařilo se to sledovat. Zkus jiný.",
-        "sentenceMore": "Přidejme ještě jeden. Chci sledovat {blank}"
+        "sentenceMore": "Přidejme ještě jeden. Chci sledovat {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
@@ -854,6 +855,15 @@
       "topics": {
         "line": "Mera pro vás bude sledovat tato témata",
         "thinking": "Mera hledá témata"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },

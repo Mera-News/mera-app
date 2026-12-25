@@ -769,7 +769,8 @@
         "field": "Unha historia para seguir",
         "pickOne": "Escolle a que queres dicir.",
         "saveFailed": "Non se puido seguir esa. Proba con outra.",
-        "sentenceMore": "Engadamos un máis. Quero seguir {blank}"
+        "sentenceMore": "Engadamos un máis. Quero seguir {blank}",
+        "another": "Follow another story {blank}"
       },
       "facts": {
         "suggestedByMera": "Suxerido por Mera",
@@ -823,6 +824,15 @@
       "topics": {
         "line": "Mera vai seguir estes temas por ti",
         "thinking": "Mera está atopando temas"
+      },
+      "alsoRead": {
+        "sentence": "I also read news from {blank}"
+      },
+      "explorePage": {
+        "line": "You'll find your Explore here"
+      },
+      "storiesPage": {
+        "line": "Your followed stories live here"
       }
     }
   },
