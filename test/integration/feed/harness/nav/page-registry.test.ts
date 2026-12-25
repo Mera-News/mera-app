@@ -34,8 +34,11 @@ describe('page-registry', () => {
     expect(withHelp.sort()).toEqual(['feed', 'notifications', 'stories', 'world']);
   });
 
-  it('For you has Feed and Profile, Stories one page, Library four with Inbox, Settings one', () => {
-    expect(DEFAULT_PAGE_ORDER.feed).toEqual(['feed', 'profile']);
+  it('For you has Feed, About you and Config, Stories one page, Library four with Inbox, Settings one', () => {
+    expect(DEFAULT_PAGE_ORDER.feed).toEqual(['feed', 'profile', 'config']);
+    const en = require('@/lib/locales/en.json');
+    expect([PAGE_META.profile.labelKey, PAGE_META.config.labelKey]).toEqual(['nav.page.aboutYou', 'nav.page.config']);
+    expect([en.nav.page.aboutYou, en.nav.page.config]).toEqual(['About you', 'Config']);
     expect(DEFAULT_PAGE_ORDER.stories).toEqual(['stories']);
     // History left the pills (a pushed screen now); Stats reads Activity.
     expect(DEFAULT_PAGE_ORDER.library).toEqual(['saved', 'checks', 'stats', 'notifications']);
@@ -76,7 +79,7 @@ describe('page-registry', () => {
     expect(tabForSurface('facts')).toBe('feed');
     expect(tabForSurface('activity')).toBe('feed');
     expect(tabForSurface('settings:notifications')).toBe('you');
-    expect(tabForSurface('settings:feed-algorithm')).toBe('you');
+    expect(tabForSurface('config')).toBe('feed');
     expect(tabForSurface('settings:backup')).toBe('you');
     expect(tabForSurface('checks')).toBe('library');
     for (const screen of LIBRARY_SCREENS) expect(tabForSurface(screen)).toBe('library');

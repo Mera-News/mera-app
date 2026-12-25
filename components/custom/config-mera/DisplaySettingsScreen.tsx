@@ -1,5 +1,4 @@
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
-import { setFeedMinimap, useFeedMinimap } from '@/components/custom/feed/feed-view-prefs';
 import { TAB_LABEL_KEYS, TAB_ORDER } from '@/components/custom/nav/page-registry';
 import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
@@ -36,8 +35,8 @@ export const TEXT_SIZE_LABEL_KEYS = [
 /**
  * Settings > Display (FinalSettings #6, #7): Text (size, preview, one helper
  * line), Visuals (Appearance once the light theme is live, Blur images, Lite
- * mode), Feed (the minimap), When Mera opens (Open on, a small picker), and
- * System check last (owner Y7).
+ * mode), When Mera opens (Open on, a small picker), and System check last
+ * (owner Y7).
  */
 const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const { t } = useTranslation();
@@ -53,7 +52,6 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const setBlurImages = useBlurImagesStore((s) => s.setBlurImages);
   const startupTab = useStartupTabStore((s) => s.startupTab);
   const setStartupTab = useStartupTabStore((s) => s.setStartupTab);
-  const minimap = useFeedMinimap();
   const appearance = useAppearanceSetting();
   const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -167,15 +165,6 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               title={t('display.liteModeTitle')}
               subtitle={t('display.liteModeDescription')}
               trailing={toggle(liteMode, (on) => setPerformanceOverride(on ? 'lite' : 'full'), 'lite-mode-switch')}
-            />
-          </Group>
-
-          <GroupLabel>{t('display.sectionFeed')}</GroupLabel>
-          <Group>
-            <Row
-              title={t('display.minimapTitle')}
-              subtitle={t('display.minimapHint')}
-              trailing={toggle(minimap, setFeedMinimap, 'feed-minimap-switch')}
             />
           </Group>
 

@@ -5,7 +5,6 @@ import path from 'path';
 // not just above the tab bar. A new Profile or Settings scroll page that forgets this fails here.
 const PAGES = [
   'components/custom/config-mera/DisplaySettingsScreen.tsx',
-  'components/custom/config-mera/FeedAlgorithmScreen.tsx',
   'components/custom/config-mera/PageLanguagesScreen.tsx',
   'components/custom/config-mera/NotificationSettingsScreen.tsx',
   'components/custom/config-mera/MeraProtocolSettingsScreen.tsx',
@@ -13,6 +12,8 @@ const PAGES = [
   'components/custom/persona-audit/PersonaAuditScreen.tsx',
   'components/custom/publication-preferences/PublicationPreferencesScreen.tsx',
   'components/custom/you/YouPages.tsx',
+  'components/custom/you/ProfileHub.tsx',
+  'components/custom/you/ConfigPage.tsx',
 ];
 
 describe('Profile and Settings scroll pages end above the Mera button', () => {

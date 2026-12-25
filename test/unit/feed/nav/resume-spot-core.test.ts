@@ -151,6 +151,13 @@ describe('parseResumeSpot', () => {
     expect(parseResumeSpot({ v: 1, tab: 'you', page: null, tabStack: [{ route: 'facts', params: {} }], rootStack: [] })).toBeNull();
   });
 
+  it('keeps a spot on either new For you page, under its stored id', () => {
+    for (const page of ['profile', 'config']) {
+      const raw = { v: 1, tab: 'feed', page, tabStack: [], rootStack: [] };
+      expect(parseResumeSpot(raw)).toEqual(raw);
+    }
+  });
+
   it('keeps a spot on the removed Places screen, whose old route redirects to Profile', () => {
     const raw = { v: 1, tab: 'feed', page: 'profile', tabStack: [{ route: 'locations', params: {} }], rootStack: [] };
     expect(parseResumeSpot(raw)).toEqual(raw);

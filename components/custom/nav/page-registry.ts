@@ -12,7 +12,7 @@
 //
 // Page ids are stable strings used everywhere (order rows, hints, focus):
 // feed, stories, world, country:<ALPHA2>, pub:<newsPublisherId>, saved, checks,
-// stats, profile, settings, notifications. A country page id is ALWAYS alpha-2; the explore
+// stats, profile (shown as About you), config, settings, notifications. A country page id is ALWAYS alpha-2; the explore
 // scope ids stay `country:<ALPHA3>` and only lib/explore/world-pages.ts
 // converts between the two.
 
@@ -124,7 +124,9 @@ export const PAGE_META: Readonly<Record<FixedPageId, PageMeta>> = {
   checks: { tab: 'library', labelKey: 'factCheck.dashboard.listTitle', keepMounted: false, explainer: null },
   // The pill reads Activity; the id stays `stats`.
   stats: { tab: 'library', labelKey: 'nav.page.stats', keepMounted: false, explainer: null },
-  profile: { tab: 'feed', labelKey: 'tabs.profile', keepMounted: false, explainer: null },
+  // The pill reads About you; the id stays `profile` for old links and stored spots.
+  profile: { tab: 'feed', labelKey: 'nav.page.aboutYou', keepMounted: false, explainer: null },
+  config: { tab: 'feed', labelKey: 'nav.page.config', keepMounted: false, explainer: null },
   settings: { tab: 'you', labelKey: 'tabs.settings', keepMounted: false, explainer: null },
   // The inbox (NotificationsScreen embedded), Library's last page. Not
   // `settings:notifications`, the notification SETTINGS screen pushed in the
@@ -208,7 +210,6 @@ export type SurfaceId =
   | 'settings:display'
   | 'settings:browser'
   | 'settings:page-languages'
-  | 'settings:feed-algorithm'
   | 'settings:mera-protocol'
   | 'settings:notifications'
   | 'settings:app-lock'
@@ -224,7 +225,6 @@ const YOU_STACK_SURFACES: ReadonlySet<string> = new Set([
   'settings:display',
   'settings:browser',
   'settings:page-languages',
-  'settings:feed-algorithm',
   'settings:mera-protocol',
   'settings:notifications',
   'settings:app-lock',

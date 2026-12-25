@@ -1,14 +1,6 @@
-import MeraAiRouteGate from '@/components/custom/for-you/locked/MeraAiRouteGate';
-import TabStackScreen from '@/components/custom/nav/TabStackScreen';
-import FactsScreen from '@/components/custom/facts/FactsScreen';
-import { router } from 'expo-router';
+// The Facts screen is gone: every fact is a card on For you > About you.
+import { PageRedirect } from '@/components/custom/nav/LegacyRedirect';
 
 export default function FactsScreenRoute() {
-  return (
-    <MeraAiRouteGate>
-      <TabStackScreen surface="facts" backdrop testID="facts-screen">
-        <FactsScreen onBack={() => router.back()} />
-      </TabStackScreen>
-    </MeraAiRouteGate>
-  );
+  return <PageRedirect page="profile" />;
 }

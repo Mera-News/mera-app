@@ -1,11 +1,8 @@
-// The Profile page's data, one small hook per group. Each reads the same
-// source as the screen its row opens, so Profile never disagrees with the
-// screen behind it.
+// The reader's facts, for every screen that lists them in About you's order.
 
 import { useEffect, useState } from 'react';
 
 import { observeFacts } from '@/lib/database/services/fact-service';
-import { observeByFact } from '@/lib/database/services/topic-service';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 
 /** Newest first, and `id` breaks a tie: two facts saved from one card can
@@ -25,16 +22,4 @@ export function useHubFacts(): readonly Fact[] | null {
         return () => sub.unsubscribe();
     }, []);
     return facts;
-}
-
-/** A fact's live, active topic texts (the topics table). */
-export function useActiveTopicTexts(factId: string): readonly string[] {
-    const [texts, setTexts] = useState<readonly string[]>([]);
-    useEffect(() => {
-        const sub = observeByFact(factId).subscribe((rows) =>
-            setTexts(rows.filter((r) => r.status === 'active').map((r) => r.text)),
-        );
-        return () => sub.unsubscribe();
-    }, [factId]);
-    return texts;
 }

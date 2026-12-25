@@ -1,5 +1,5 @@
-// The For you tab's pages: Feed (two views, FeedPage) and Profile
-// (ProfileHub), a fixed group (only World is arranged). No bell: the inbox is
+// The For you tab's pages: Feed (FeedPage), About you (ProfileHub, id
+// `profile`) and Config (ConfigPage), a fixed group (only World is arranged). No bell: the inbox is
 // Library's. The Feed page is keep-mounted in the pager (PAGE_META), so its
 // reading session survives any swipe.
 //
@@ -11,6 +11,7 @@ import FeedPage from '@/components/custom/feed/FeedPage';
 import { PAGE_META, tabForSurface } from '@/components/custom/nav/page-registry';
 import TabPages from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
+import ConfigPage from '@/components/custom/you/ConfigPage';
 import ProfileHub from '@/components/custom/you/ProfileHub';
 import { setTabDot, useCurrentSurface } from '@/components/custom/nav/current-surface';
 import LockedForYou from '@/components/custom/for-you/locked/LockedForYou';
@@ -77,13 +78,15 @@ export function FeedPages() {
         return <FeedPage active={active} header={header} />;
       case 'profile':
         return <ProfileHub header={header} active={active} />;
+      case 'config':
+        return <ConfigPage header={header} />;
       default:
         return null;
     }
   }, []);
 
   // The scoring progress along the header's bottom edge, the Feed page's only
-  // (it fades out with the swipe to Profile).
+  // (it fades out with the swipe to About you).
   const feedIndex = Math.max(0, pills.findIndex((p) => p.id === 'feed'));
   const headerEdge = useMemo(() => <FeedHeaderProgress pageIndex={feedIndex} />, [feedIndex]);
 
@@ -97,6 +100,8 @@ export function FeedPages() {
         pages={pills}
         renderPage={renderPage}
         headerEdge={headerEdge}
+        // Three names in long languages shrink, then scroll.
+        fullWidth
         testID="feed-pages"
       />
     </View>

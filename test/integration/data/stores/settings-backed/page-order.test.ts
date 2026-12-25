@@ -57,7 +57,7 @@ describe('applyPageOrder against DEFAULT_PAGE_ORDER', () => {
   });
 
   it('an empty stored list reads as the defaults', () => {
-    expect(applyPageOrder([], DEFAULT_PAGE_ORDER.feed)).toEqual(['feed', 'profile']);
+    expect(applyPageOrder([], DEFAULT_PAGE_ORDER.feed)).toEqual(['feed', 'profile', 'config']);
   });
 
   it.each(['feed', 'stories', 'library', 'you'] as const)('a seeded nav_order_%s row reads through parsePageOrder and applyPageOrder', async (tab) => {

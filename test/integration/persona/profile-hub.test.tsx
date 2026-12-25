@@ -1,23 +1,158 @@
-// For you > Profile (ProfileHub) on the in-memory database: no intro line, "+ Add a fact" on the
-// Facts label opens the Add a fact sheet, and the publications row reads Publications.
-import { fireEvent, render, screen } from '@testing-library/react-native';
+// For you > About you (ProfileHub) on the in-memory database: "+ Add a fact", then every fact as a
+// card with its unread numbers, no fold, and the empty, blocked and delete states.
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import React from 'react';
 
-import ProfileHub from '@/components/custom/you/ProfileHub';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
+import ProfileHub from '@/components/custom/you/ProfileHub';
+import { addFact, getFacts } from '@/lib/database/services/fact-service';
+import { setPreferenceKind } from '@/lib/database/services/publication-preference-service';
+import { createTopics } from '@/lib/database/services/topic-service';
+import { settleDialog, useDialogQueue } from '@/lib/dialog';
+import { buildFactRows } from '@/lib/stores/fact-rows-selector';
+import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
+import { useUserStore } from '@/lib/stores/user-store';
 import { initI18nEn } from '@/test/helpers';
 
+jest.mock('expo-router', () => ({
+    ...jest.requireActual('expo-router/react-navigation'),
+    router: { push: jest.fn(), back: jest.fn() },
+    useIsFocused: () => true,
+}));
 jest.mock('@/components/custom/sheets/sheet-store', () => ({ openAddFactSheet: jest.fn() }));
 jest.mock('@/components/custom/floating-chat/ChatSample', () => () => null);
+jest.mock('@/lib/stores/fact-rows-selector', () => {
+    const actual = jest.requireActual('@/lib/stores/fact-rows-selector');
+    return { ...actual, buildFactRows: jest.fn(actual.buildFactRows) };
+});
 
+const passes = jest.mocked(buildFactRows);
 const header = { scrollHandler: () => undefined, headerHeight: 0, hidden: { value: 0 }, reveal: () => undefined } as never;
 
-beforeAll(initI18nEn);
+const story = (id: string, topicId: string, publication: string, title: string) =>
+    ({
+        _id: id,
+        articleId: id,
+        status: 'complete',
+        relevance: 0.9,
+        reason: 'because',
+        title_en: title,
+        title_original: null,
+        language_code: 'en',
+        country_code: null,
+        publication_name: publication,
+        image_url: null,
+        clusters: [],
+        userTopicIds: [],
+        matchedTopics: [{ topicId, text: 'cycling' }],
+        firstPubDate: new Date(Date.now() - 60_000).toISOString(),
+        createdAt: new Date(Date.now() - 60_000).toISOString(),
+    }) as unknown as ForYouSuggestion;
 
-it('has no intro line, opens Add a fact from the Facts label, and names Publications', async () => {
+const press = (testID: string) => act(async () => void fireEvent.press(screen.getByTestId(testID)));
+const answer = (yes: boolean) =>
+    act(async () => settleDialog(useDialogQueue.getState().queue[0].id, yes));
+
+beforeAll(initI18nEn);
+afterEach(async () => {
+    await act(async () => useForYouStore.setState({ suggestions: [] }));
+    useUserStore.setState({ userPersona: null });
+});
+
+it('opens Add a fact from the first row', async () => {
     await render(<ProfileHub header={header} active />);
-    expect(screen.queryByText('What Mera knows about you. It stays on this phone.')).toBeNull();
-    fireEvent.press(screen.getByTestId('profile-facts-add'));
+    await press('profile-facts-add');
     expect(openAddFactSheet).toHaveBeenCalledTimes(1);
-    expect(screen.getByText('Publications')).toBeTruthy();
+});
+
+it('says what goes here while there is no fact', async () => {
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText('Nothing yet. Tell Mera about your life and it shows up here.'));
+    expect(screen.getByText('Learn what goes in your profile')).toBeTruthy();
+    expect(screen.getByTestId('profile-facts-sample')).toBeTruthy();
+});
+
+it('keeps the blocked notice on top', async () => {
+    useUserStore.setState({ userPersona: { blockedByLlm: true, blockedByLlmReason: 'Repeated abuse' } as never });
+    await render(<ProfileHub header={header} active />);
+    expect(screen.getByText(/Repeated abuse/)).toBeTruthy();
+});
+
+it('lists all 30 facts with one pass, newest first, and opens one', async () => {
+    for (let i = 0; i < 30; i++) await addFact(`Fact number ${i}`);
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText('Fact number 29'));
+    // No fold: the oldest is a scroll away. Jest has no layout, so the list is told its size.
+    const list = screen.getByTestId('profile-hub');
+    const size = { width: 390, height: 844 };
+    for (let y = 0; y <= 3000; y += 600) {
+        await act(async () => {
+            fireEvent(list, 'layout', { nativeEvent: { layout: { x: 0, y: 0, ...size } } });
+            fireEvent(list, 'contentSizeChange', 390, 3600);
+            fireEvent.scroll(list, {
+                nativeEvent: { contentOffset: { x: 0, y }, contentSize: { width: 390, height: 3600 }, layoutMeasurement: size },
+            });
+            await new Promise((r) => setTimeout(r, 60));
+        });
+    }
+    await waitFor(() => screen.getByText('Fact number 0'));
+    await waitFor(() => expect(passes).toHaveBeenCalled());
+    expect(passes).toHaveBeenCalledTimes(1);
+    const [newest] = await getFacts().then((f) => f.filter((x) => x.statement === 'Fact number 29'));
+    await press(`fact-card-${newest.id}`);
+    expect(router.push).toHaveBeenCalledWith(
+        expect.objectContaining({ pathname: '/logged-in/app_container/feed/interest' }),
+    );
+});
+
+it('asks before the minus removes a card', async () => {
+    const fact = await addFact('I sail at weekends');
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByTestId(`fact-card-${fact.id}`));
+    const remove = () =>
+        act(async () => {
+            const card = screen.getByTestId(`fact-card-${fact.id}`);
+            fireEvent(card, 'accessibilityAction', { nativeEvent: { actionName: 'remove' } });
+        });
+    await remove();
+    await answer(false);
+    expect(await getFacts()).toHaveLength(1);
+    await remove();
+    await answer(true);
+    await waitFor(() => expect(screen.queryByTestId(`fact-card-${fact.id}`)).toBeNull());
+});
+
+it('counts again when the reader comes back after hiding a publication', async () => {
+    const fact = await addFact('I cycle to work');
+    const [topic] = await createTopics([{ factId: fact.id, text: 'cycling', weight: 1 }]);
+    await act(async () =>
+        useForYouStore.setState({
+            suggestions: [
+                story('a', topic.id, 'Paper A', 'Mayor opens new cycle bridge'),
+                story('b', topic.id, 'Paper B', 'Harbour strike halts container ships'),
+            ],
+        }),
+    );
+    const view = await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText(/2 unread/));
+    await view.rerender(<ProfileHub header={header} active={false} />);
+    await act(() => setPreferenceKind('Paper B', 'mute'));
+    await view.rerender(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText(/1 unread/));
+});
+
+it('says Mera is reading only while a run is under way', async () => {
+    const fact = await addFact('I row on the Amstel');
+    const [topic] = await createTopics([{ factId: fact.id, text: 'rowing', weight: 1 }]);
+    const waiting = { ...story('w', topic.id, 'Paper A', 'Regatta moves to the autumn'), status: 'unscored', relevance: 0 };
+    await act(async () => useForYouStore.setState({ suggestions: [waiting as never] }));
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText(/1 unread/));
+    expect(screen.queryByText(/Mera is reading/)).toBeNull();
+    await act(async () =>
+        useForYouStore.setState({ syncStatusMessage: { state: 'fetching', headlineKey: '', isRecoverable: true } as never }),
+    );
+    expect(screen.getAllByText('Mera is reading').length).toBeGreaterThan(0);
+    await act(async () => useForYouStore.setState({ syncStatusMessage: null }));
 });

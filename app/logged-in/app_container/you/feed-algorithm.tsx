@@ -1,11 +1,6 @@
-import TabStackScreen from '@/components/custom/nav/TabStackScreen';
-import FeedAlgorithmScreen from '@/components/custom/config-mera/FeedAlgorithmScreen';
-import { router } from 'expo-router';
+// The Feed algorithm screen is gone: its switch is on For you > Config.
+import { PageRedirect } from '@/components/custom/nav/LegacyRedirect';
 
 export default function FeedAlgorithmScreenRoute() {
-  return (
-    <TabStackScreen surface="settings:feed-algorithm">
-      <FeedAlgorithmScreen onBack={() => router.back()} />
-    </TabStackScreen>
-  );
+  return <PageRedirect page="config" />;
 }

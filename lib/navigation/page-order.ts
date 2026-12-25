@@ -34,6 +34,7 @@ export type StaticPageId =
   | 'checks'
   | 'stats'
   | 'profile'
+  | 'config'
   | 'settings'
   | 'notifications';
 /** A country page in World. The suffix is ISO alpha-2 (`country:DE`). */
@@ -47,7 +48,7 @@ export type StaticTabId = Exclude<TabId, 'world'>;
 /** The fixed page order of every tab but World. World's pages are derived at
  *  run time (lib/explore/world-pages.ts), with `world` first. */
 export const DEFAULT_PAGE_ORDER: Readonly<Record<StaticTabId, readonly StaticPageId[]>> = {
-  feed: ['feed', 'profile'],
+  feed: ['feed', 'profile', 'config'],
   stories: ['stories'],
   library: ['saved', 'checks', 'stats', 'notifications'],
   you: ['settings'],
