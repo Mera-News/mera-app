@@ -8,7 +8,9 @@
 import { router } from 'expo-router';
 
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
+import type { PageId } from '@/components/custom/nav/page-registry';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
+import { usePageOrderStore } from '@/lib/navigation/page-order';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 
 export const PAYWALL_ROUTE = '/logged-in/preferences/manage-subscription?plans=1';
@@ -17,6 +19,11 @@ export const PAYWALL_ROUTE = '/logged-in/preferences/manage-subscription?plans=1
 export function routeBlockedEntry(_from: string): void {
   if (useSubscriptionStore.getState().trialOffer?.eligible === true) navigateToPage('feed');
   else router.push(PAYWALL_ROUTE);
+}
+
+/** Where a reader goes to read for free: Explore, on the first of their tabs. */
+export function openFreeExplore(): void {
+  navigateToPage((usePageOrderStore.getState().stored?.[0] as PageId | undefined) ?? 'world');
 }
 
 /** After the trial starts: For You's Profile page, then the Add a fact sheet over it. */

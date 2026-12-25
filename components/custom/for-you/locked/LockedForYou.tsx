@@ -21,16 +21,14 @@ import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 
 import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MeraLogo from '@/components/custom/MeraLogo';
-import { consumePendingPage, navigateToPage, setPendingPage } from '@/components/custom/nav/navigate-to-page';
-import type { PageId } from '@/components/custom/nav/page-registry';
+import { consumePendingPage, setPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
-import { usePageOrderStore } from '@/lib/navigation/page-order';
 import { TAB_BAR_HEIGHT, useTabBarClearance } from '@/lib/navigation/tab-bar';
-import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
+import { openForYouProfileWithAddFact, openFreeExplore, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -154,7 +152,7 @@ export default function LockedForYou() {
             <Button testID="feed-locked-enable" label={t('meraAiLock.enable')} onPress={() => router.push(PAYWALL_ROUTE)} />
           )}
           {/* Off while the trial starts: its success would pull the reader back from Explore to Profile. */}
-          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary busy={busy} onPress={() => navigateToPage((usePageOrderStore.getState().stored?.[0] as PageId | undefined) ?? 'world')} />
+          <Button testID="feed-locked-use-free" label={t('meraAiLock.useFree')} secondary busy={busy} onPress={openFreeExplore} />
         </View>
         {/* The link's place is kept, so the buttons do not move when the phone check answers. */}
         <View style={{ minHeight: 44, marginTop: 8 }}>

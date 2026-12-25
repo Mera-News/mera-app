@@ -7,6 +7,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
 import { writeOnboardingStep } from '@/components/custom/onboarding/flow/deps';
+import { land } from '@/components/custom/onboarding/onboarding-landing';
+import { usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import { getSetting } from '@/lib/database/services/setting-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { startTrial } from '@/lib/subscription/trial';
@@ -54,7 +56,7 @@ const offer = (eligible: boolean, paid = false) =>
 const count = (n: number) => mockGql('GetRecentArticleCount', { recentArticleCount: n });
 
 /** Opens setup on a stored step, as after a relaunch. */
-async function openAt(step: 'follow' | 'trial') {
+async function openAt(step: 'trial' | 'notifications') {
     await writeOnboardingStep(step);
     await render(
         <GestureHandlerRootView>
@@ -71,6 +73,7 @@ beforeEach(() => {
     start.mockReset();
     useSubscriptionStore.setState({ serverTier: 'free', tier: null, serverPaid: null, trialOffer: null, trialEndsAt: null, trialUsedAt: null });
     server.use(offer(true), count(152843));
+    usePendingPageStore.setState({ request: null });
 });
 afterEach(async () => {
     cleanup();
@@ -142,4 +145,42 @@ it.each([
     expect(screen.queryByTestId('setup-trial-try') !== null).toBe(tryStays);
     await press('setup-trial-continue');
     await onReminder();
+});
+
+/** The page setup's end asks for, past the Feed route: null leaves the reader on the Feed's first page. */
+const landsOn = async () => {
+    usePendingPageStore.setState({ request: null });
+    await land();
+    return usePendingPageStore.getState().request?.page ?? null;
+};
+
+describe('where setup ends', () => {
+    const goOnWithout = async () => {
+        await openAt('trial');
+        await press('setup-trial-continue');
+        await onReminder();
+        // Killed on the reminder and opened again.
+        cleanup();
+        await openAt('notifications');
+        await onReminder();
+    };
+
+    it('is Explore after "Continue without Mera AI", across a relaunch, and only once', async () => {
+        await goOnWithout();
+        expect(await landsOn()).toBe('world');
+        expect(await landsOn()).toBeNull();
+    });
+
+    it('is as with a plan for a reader who got one after all', async () => {
+        await goOnWithout();
+        useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
+        expect(await landsOn()).toBe('profile');
+    });
+
+    it('is as before for a reader who never saw the trial page', async () => {
+        server.use(offer(false));
+        await openAt('trial');
+        await onReminder();
+        expect(await landsOn()).toBeNull();
+    });
 });

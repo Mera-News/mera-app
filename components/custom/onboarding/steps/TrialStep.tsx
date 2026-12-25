@@ -1,6 +1,7 @@
 // Setup's optional offer of Mera AI, shown only to a reader the locked For You screen would offer the trial.
 // Try starts it on our server (no store purchase, no card) and setup goes on; on a failure the reader stays
-// and reads why. "Continue without Mera AI" records nothing: For You still offers the trial later.
+// and reads why. "Continue without Mera AI" only notes, on this device, that setup ends on Explore; For You
+// still offers the trial.
 // Nothing here tracks who sees or taps it.
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef } from 'react';
@@ -14,6 +15,7 @@ import type { TrialOfferSnapshot } from '@/lib/stores/subscription-store';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
+import { markContinuedWithoutAi } from '../onboarding-landing';
 import { SHEET_MAX_SCALE } from '../parts/BlankSentence';
 import { ROUND_SIZE } from '../parts/TopBar';
 import { CUE, Cue, TrialField, TrialGroup, useTrialClock } from '../parts/TrialPicture';
@@ -56,6 +58,12 @@ export default function TrialStep({ offer, offered, gone, articleCount, onBack, 
         if (busy) return;
         pressed.current = true;
         if ((await start()) === 'started' && mounted.current) onDone();
+    };
+
+    const onWithout = () => {
+        if (!tapped()) return;
+        void markContinuedWithoutAi();
+        onDone();
     };
 
     const small = height < 700;
@@ -143,7 +151,7 @@ export default function TrialStep({ offer, offered, gone, articleCount, onBack, 
                         </Text>
                     </View>
                 ) : null}
-                <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={busy} onPress={() => tapped() && onDone()} />
+                <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={busy} onPress={onWithout} />
             </View>
         </ScrollView>
     );
