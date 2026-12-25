@@ -4,7 +4,7 @@
 // tapped chip offers Remove. It saves nothing itself: the host gets the new sorted list, and `onSave`
 // after each Save (onboarding asks for permission there).
 // Times show in the phone's 12 or 24 hour setting and the language's digits.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -23,15 +23,24 @@ interface HourPickerProps {
   hours: readonly number[];
   onChange: (hours: number[]) => void;
   onSave?: () => void;
+  /** Given by the setup step, whose own Continue stands down while the wheel is open. With it, times
+   *  already stored also start the wheel closed. */
+  onWheelChange?: (open: boolean) => void;
 }
 
-export default function HourPicker({ hours, onChange, onSave }: HourPickerProps) {
+export default function HourPicker({ hours, onChange, onSave, onWheelChange }: HourPickerProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const language = useAppLanguage();
   const [wheelHour, setWheelHour] = useState(WHEEL_START);
   const [selected, setSelected] = useState<number | null>(null);
-  const [wheelOpen, setWheelOpen] = useState(true);
+  // Null until the reader saves or adds.
+  const [asked, setWheelOpen] = useState<boolean | null>(null);
+  // With no time there are no chips and no "+ Add", so the wheel stands.
+  const wheelOpen = hours.length === 0 || (asked ?? !onWheelChange);
+  useEffect(() => {
+    onWheelChange?.(wheelOpen);
+  }, [wheelOpen, onWheelChange]);
 
   const format = (h: number) =>
     formatClockTime(new Date(2000, 0, 1, h).getTime(), language) ?? `${h}:00`;

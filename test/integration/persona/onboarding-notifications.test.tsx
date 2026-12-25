@@ -2,10 +2,11 @@
 // Open Device Settings, which runs the settings hook's own trip to phone Settings (the hook finishes turning
 // on when the reader comes back allowed). The hook is faked at the step's seam.
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { ContinueContext } from '@/components/custom/onboarding/flow/continue';
 import NotificationsStep from '@/components/custom/onboarding/steps/NotificationsStep';
+import { AccountService } from '@/lib/account-service';
 import { initI18nEn } from '@/test/helpers';
 
 const mockSettings = {
@@ -54,4 +55,43 @@ it('without a refusal there is no Open Device Settings', async () => {
   mockSettings.osRefused = false;
   await open();
   expect(screen.queryByTestId('onboarding-open-settings')).toBeNull();
+});
+
+it('only one main button: Continue is away while the time wheel is open', async () => {
+  mockSettings.osRefused = false;
+  const set = jest.fn();
+  await render(
+    <ContinueContext.Provider value={{ set }}>
+      <NotificationsStep {...props} />
+    </ContinueContext.Provider>,
+  );
+  const continues = () => set.mock.calls.at(-1)?.[0] != null;
+  expect(continues()).toBe(false);
+
+  await fireEvent.press(screen.getByTestId('hour-picker-save'));
+  expect(continues()).toBe(true);
+
+  await fireEvent.press(screen.getByTestId('hour-picker-add'));
+  expect(screen.getByTestId('hour-picker-save')).toBeTruthy();
+  expect(continues()).toBe(false);
+
+  await fireEvent.press(screen.getByTestId('hour-picker-save'));
+  expect(continues()).toBe(true);
+});
+
+it('a stored time opens with the wheel closed and Continue there; removing the last one brings the wheel back', async () => {
+  mockSettings.osRefused = false;
+  jest.mocked(AccountService.getUserPersona).mockResolvedValueOnce({ preferredNotificationWindow: [7] } as never);
+  const set = jest.fn();
+  await render(
+    <ContinueContext.Provider value={{ set }}>
+      <NotificationsStep {...props} />
+    </ContinueContext.Provider>,
+  );
+  await waitFor(() => expect(screen.queryByTestId('hour-picker-save')).toBeNull());
+  expect(set.mock.calls.at(-1)?.[0]).not.toBeNull();
+
+  await fireEvent.press(screen.getByTestId(/^hour-picker-\d+$/));
+  await fireEvent.press(screen.getByTestId('hour-picker-remove'));
+  expect(screen.getByTestId('hour-picker-save')).toBeTruthy();
 });

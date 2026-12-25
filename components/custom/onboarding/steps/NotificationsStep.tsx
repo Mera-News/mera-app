@@ -1,6 +1,7 @@
 // Step 5, notifications (boards 17, 17d): "Remind me to catch up on my news at" over the shared HourPicker
 // (Settings > Notifications draws the same one). The first Save, only while the phone has not decided, asks
-// it for permission. The floating Continue then finishes to the Feed. A refused permission keeps the hours
+// it for permission. The floating Continue then finishes to the Feed; it is away while the wheel is open, so
+// there is one main button. A refused permission keeps the hours
 // (they reach the server either way), says so in one quiet line with Open Device Settings under it, and
 // Continue still finishes. Skip in the top bar finishes with no hours. Mera never guesses times from use.
 import React, { useEffect, useRef, useState } from 'react';
@@ -27,6 +28,7 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
   const toast = useToast();
   const [hours, setHours] = useState<number[]>([]);
   const edited = useRef(false);
+  const [wheelOpen, setWheelOpen] = useState(true);
   const settings = useNotificationSettings({ isOnboarding: true, toast });
 
   // A stored window replaces the empty start, never what the reader has already changed.
@@ -61,14 +63,14 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
   };
 
   // After a Save the floating Continue finishes to the Feed; the hours are kept whatever the phone said.
-  useContinue(hours.length > 0 ? { enabled: !settings.isEnabling, onPress: () => onFinish(sorted(hours)) } : null);
+  useContinue(hours.length > 0 && !wheelOpen ? { enabled: !settings.isEnabling, onPress: () => onFinish(sorted(hours)) } : null);
 
   return (
     <View style={styles.root} testID="onboarding-notifications">
       <Text style={[styles.sentence, { color: colors.ink }, dir.text]}>
         {t('onboarding.v2.notify.sentence')}
       </Text>
-      <HourPicker hours={hours} onChange={change} onSave={ask} />
+      <HourPicker hours={hours} onChange={change} onSave={ask} onWheelChange={setWheelOpen} />
       {settings.osRefused ? (
         <View style={styles.root}>
           <Text style={[styles.faint, { color: colors.ink2 }, dir.text]} testID="onboarding-notify-denied">
