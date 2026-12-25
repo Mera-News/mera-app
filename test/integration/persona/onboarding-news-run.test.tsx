@@ -1,10 +1,11 @@
 // The run: what a follow page shows while its headlines are on the way, and how it hands over to them.
 import React from 'react';
-import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { OnboardingNewsGroup } from '@/components/custom/onboarding/flow/deps';
 import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
+import NewsRun from '@/components/custom/onboarding/parts/NewsRun';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
@@ -24,7 +25,7 @@ const group = (over: Partial<OnboardingNewsGroup> = {}): OnboardingNewsGroup => 
     key: 'follow:s1', kind: 'follow', storyId: 's1', subject: 'x', status: 'loading', createdAt: 0, cards: [], ...over,
 });
 const ready = group({ status: 'ready', cards: [card] });
-const ui = (g: OnboardingNewsGroup) => <NewsPage kind="follow" group={g} testID="p" />;
+const ui = (g: OnboardingNewsGroup) => <NewsPage kind="follow" title="Alpha story" group={g} testID="p" />;
 const tick = (ms: number) => act(async () => void jest.advanceTimersByTime(ms));
 const hidden = { includeHiddenElements: true };
 
@@ -91,6 +92,13 @@ it('a failed sync shows the failure line', async () => {
     await render(ui(group()));
     await act(async () => useForYouStore.setState({ syncStatusMessage: { state: 'failed', headlineKey: '', isRecoverable: false, errorCode: 'unknown' } }));
     expect(screen.getByText("Can't reach the news")).toBeTruthy();
+});
+
+it('nothing found reads out the line a caller gives instead of the story one', async () => {
+    const run = (nothing: React.ReactNode) => <NewsRun nothing={nothing} problem={null} nothingSpoken="Nothing here yet">{null}</NewsRun>;
+    const view = await render(run(null));
+    await view.rerender(run(<Text>x</Text>));
+    expect(said()).toEqual(['Fetching news', 'Nothing here yet']);
 });
 
 it('nothing found: the run goes and Mera keeps watching', async () => {

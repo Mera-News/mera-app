@@ -1,6 +1,7 @@
 // The setup story step at its seam: ask, the pick's card with its news, ask again. The real follow writers
 // and cards on the in-memory database; the model faked at flow/deps, the news groups handed in as the flow does.
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { firstValueFrom } from 'rxjs';
@@ -11,6 +12,8 @@ import type { HotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import StoriesStep from '@/components/custom/onboarding/steps/StoriesStep';
 import { observeActive } from '@/lib/database/services/tracked-story-service';
 import logger from '@/lib/logger';
+import { useForYouStore } from '@/lib/stores/for-you-store';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import { toastManager } from '@/lib/toast-manager';
 import { deleteTrackedStoryById } from '@/lib/tracking/track-actions';
@@ -87,58 +90,78 @@ beforeEach(async () => {
     mockFollow.mockReset();
     onDone.mockClear();
 });
+afterEach(() => {
+    useNetworkStore.setState({ isConnected: true, serverReachable: true });
+    useForYouStore.setState({ syncStatusMessage: null });
+});
 
-it('a pick puts its card in place of the question, with that story\'s news; Continue waits for the answer', async () => {
+const header = () => screen.getByRole('header');
+
+it('a pick shows its name over its news and no card; Continue is there while it loads and brings the card', async () => {
     const view = await open();
     expect(action).toBeNull();
     await pick('Alpha story');
     expect(question(/I want to follow/)).toBeNull();
-    await waitFor(() => expect(cards()).toHaveLength(1));
-    expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
+    expect(header()).toHaveTextContent('Alpha story');
+    expect(StyleSheet.flatten(header().props.style)).toMatchObject({ fontSize: 30, lineHeight: 45, fontWeight: '600' });
+    expect(cards()).toEqual([]);
     expect(screen.getByTestId('onboarding-news-loading')).toBeTruthy();
-    expect(action).toBeNull();
+    expect(action).toMatchObject({ enabled: true });
     await view.rerender(tree([group(await idOf('Alpha story'), 'ready', ['a1'])]));
     expect(screen.getByTestId('onboarding-card-a1')).toBeTruthy();
+    expect(screen.getByTestId('onboarding-news-more')).toHaveTextContent('More news for you after onboarding.');
+    expect(screen.queryByText(/A few headlines|Amazing/)).toBeNull();
+    await next();
+    expect(screen.queryByTestId('onboarding-news-follow')).toBeNull();
+    await waitFor(() => expect(cards()).toHaveLength(1));
+    expect(question(/Follow another story/)).toBeTruthy();
+});
+
+it.each([
+    ['found', 'ready', 'onboarding-card-a1', null],
+    ['none found', 'empty', 'onboarding-news-watching', null],
+    ['offline', 'offline', 'onboarding-news-loading', /You're offline/],
+    ['failed sync', 'error', 'onboarding-news-loading', /Can't reach the news/],
+])('news %s: its line shows, with Continue', async (_, status, testID, line) => {
+    if (status === 'offline') useNetworkStore.setState({ isConnected: false });
+    if (status === 'error')
+        useForYouStore.setState({ syncStatusMessage: { state: 'failed', headlineKey: '', isRecoverable: false, errorCode: 'unknown' } });
+    const view = await open();
+    await pick('Alpha story');
+    await view.rerender(tree([group(await idOf('Alpha story'), status, status === 'ready' ? ['a1'] : [])]));
+    expect(await screen.findByTestId(testID)).toBeTruthy();
+    if (line) expect(screen.getByText(line)).toBeTruthy();
+    expect(header()).toHaveTextContent('Alpha story');
     expect(action).toMatchObject({ enabled: true });
 });
 
-it('the second story shows its own news, never the first one\'s while its group is not there yet', async () => {
+it('the second story shows its own name and news, never the first one\'s while its group is not there yet', async () => {
     const view = await open();
     await pick('Alpha story');
     const first = group(await idOf('Alpha story'), 'ready', ['a1']);
     await view.rerender(tree([first]));
     await next();
     await pick('Beta story');
+    expect(header()).toHaveTextContent('Beta story');
     expect(screen.queryByTestId('onboarding-card-a1')).toBeNull();
     expect(screen.getByTestId('onboarding-news-loading')).toBeTruthy();
-    expect(action).toBeNull();
     await view.rerender(tree([first, group(await idOf('Beta story'), 'empty')]));
     expect(screen.getByTestId('onboarding-news-watching')).toBeTruthy();
-    expect(action).toMatchObject({ enabled: true });
 });
 
-it('cards fold from three, only the first two get the Amazing line, and the empty Continue moves on', async () => {
-    const view = await open();
-    const finish = async (label: string) => {
-        await view.rerender(tree([group(await idOf(label), 'empty')]));
-        await waitFor(() => expect(action).toBeTruthy());
-    };
+it('cards fold from three, and the empty Continue moves on', async () => {
+    await open();
     await pick('Alpha story');
-    await finish('Alpha story');
     await next();
     expect(question(/Follow another story/)).toBeTruthy();
     expect(action).toMatchObject({ enabled: true });
     await pick('Beta story');
-    await waitFor(() => expect(full()).toHaveLength(2));
-    expect(screen.getByText('Amazing, you followed your second story!')).toBeTruthy();
-    await finish('Beta story');
     await next();
+    await waitFor(() => expect(full()).toHaveLength(2));
     await pick('Gamma story');
+    await next();
     await waitFor(() => expect(cards()).toHaveLength(3));
     expect(full()).toHaveLength(1);
-    expect(screen.queryByText(/Amazing/)).toBeNull();
-    await finish('Gamma story');
-    await next();
     expect(onDone).not.toHaveBeenCalled();
     await next();
     expect(onDone).toHaveBeenCalled();
@@ -158,10 +181,9 @@ it('a typed list takes Continue away, and Back closes it first', async () => {
 
 it('Back in the news undoes the pick and keeps the words; after Continue it returns to the news; a third is not caught', async () => {
     await followOnboardingStory({ label: 'Alpha story', searchText: 'Alpha story' });
-    const view = await open();
+    await open();
     await fireEvent.changeText(field(), 'Chess club');
     await pick('Chess club');
-    await view.rerender(tree([group(await idOf('Chess club'), 'empty')]));
     await next();
     expect(await back()).toBe(true);
     expect(screen.getByTestId('onboarding-news-follow')).toBeTruthy();
@@ -188,15 +210,14 @@ it('the minus unfollows at once, down to the first question; a relaunch opens on
     await waitFor(() => expect(cards()).toHaveLength(1));
     expect(question(/Follow another story/)).toBeTruthy();
     await pick('Beta story');
+    await next();
     await waitFor(() => expect(cards()).toHaveLength(2));
     const press = async (i: number) => {
         const id = (await stories())[i].id;
         await act(async () => void fireEvent.press(screen.getByTestId(`tracked-story-unfollow-${id}`)));
     };
-    // The open news' own story: back to the question.
     await press(1);
-    await waitFor(() => expect(question(/Follow another story/)).toBeTruthy());
-    expect(screen.queryByTestId('onboarding-news-follow')).toBeNull();
+    await waitFor(() => expect(cards()).toHaveLength(1));
     await press(0);
     await waitFor(() => expect(question(/I want to follow/)).toBeTruthy());
     expect(await stories()).toEqual([]);
@@ -220,7 +241,9 @@ it('no story text reaches a log, a breadcrumb or a testID', async () => {
     const spies = Object.keys(target).filter((k) => typeof target[k] === 'function').map((k) => jest.spyOn(target, k));
     await open();
     await pick(MARK);
+    await next();
     await waitFor(() => expect(cards()).toHaveLength(1));
+    await back();
     await back();
     expect(spies.flatMap((s) => s.mock.calls).map(String).join()).not.toContain(MARK);
     expect(screen.queryAllByTestId(/Zebra/i)).toEqual([]);

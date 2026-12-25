@@ -71,10 +71,10 @@ const highlight = () => {
     return `rgba(${r}, ${g}, ${b}, 0.38)`;
 };
 
-it('follow: the story itself on a highlighter right under the success line, no "Sample news for", compact cards', async () => {
+it('follow in setup: the title is the one header, no "A few headlines", compact cards, more after onboarding', async () => {
     await page({
         kind: 'follow',
-        moment: 'Amazing, you followed your first story!',
+        title: 'Alpha story',
         group: group({
             key: 'follow:s1',
             kind: 'follow',
@@ -85,11 +85,18 @@ it('follow: the story itself on a highlighter right under the success line, no "
             ],
         }),
     });
-    expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
-    expect(screen.queryByText(/Sample news for/)).toBeNull();
-    expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
+    expect(screen.getAllByRole('header')[0]).toHaveTextContent('Alpha story');
+    expect(screen.queryByText('A few headlines')).toBeNull();
+    expect(screen.getByTestId('onboarding-news-more')).toHaveTextContent('More news for you after onboarding.');
     expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
+});
+
+it('follow in a sheet keeps "A few headlines" and the Feed line', async () => {
+    const cards = [{ kind: 'row', key: 'r1', suggestion: row('r1') }] as OnboardingNewsGroup['cards'];
+    await page({ kind: 'follow', embedded: true, group: group({ kind: 'follow', cards }) });
+    expect(screen.getByRole('header')).toHaveTextContent('A few headlines');
+    expect(screen.getByTestId('onboarding-news-more')).toHaveTextContent('More news for you in your Feed.');
 });
 
 it('a followed story with its cards shows no stage pill while the pipeline runs', async () => {
@@ -210,11 +217,9 @@ it('a tap opens nothing and says the article can be read in the app', async () =
 });
 
 describe('a story or fact page waiting on its news', () => {
-    it('loading: the moving mark where the list will be, under the success line and title', async () => {
-        await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'loading' }) });
-        expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
-        expect(screen.getAllByRole('header')).toHaveLength(1);
-        expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
+    it('loading: the run where the list will be, under the title', async () => {
+        await page({ kind: 'follow', title: 'Alpha story', group: group({ kind: 'follow', status: 'loading' }) });
+        expect(screen.getByRole('header')).toHaveTextContent('Alpha story');
         const wait = screen.getByTestId('onboarding-news-loading');
         // A followed story is only fetched: no "(1/3)" stage count.
         expect(wait.props.accessibilityLabel).toBe('Fetching news');
@@ -230,9 +235,8 @@ describe('a story or fact page waiting on its news', () => {
         expect(screen.queryByText(/Fetching news|Writing|Scoring|\(\d\/3\)/)).toBeNull();
     });
 
-    it('loaded with none: the pick stays, no heading, no "Nothing yet", one centred line under it', async () => {
-        const view = await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'empty' }) });
-        expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
+    it('loaded with none in a sheet: no heading, no "Nothing yet", one centred line under it', async () => {
+        const view = await page({ kind: 'follow', embedded: true, group: group({ kind: 'follow', status: 'empty' }) });
         // No "A few headlines" over an empty line (a heading over nothing).
         expect(screen.queryByRole('header')).toBeNull();
         expect(screen.queryByText('A few headlines')).toBeNull();

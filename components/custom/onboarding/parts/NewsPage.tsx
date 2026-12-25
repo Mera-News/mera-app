@@ -21,6 +21,7 @@ import Animated, { LinearTransition } from 'react-native-reanimated';
 
 import type { OnboardingNewsGroup } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
+import { SHEET_MAX_SCALE } from './BlankSentence';
 import { cardKey, CompactNewsCard } from './NewsCard';
 import { useNewsProblem } from './news-problem';
 import NewsRun from './NewsRun';
@@ -28,8 +29,8 @@ import NewsRun from './NewsRun';
 interface NewsPageProps {
   kind: 'follow' | 'fact';
   group: OnboardingNewsGroup | undefined;
-  /** A success line at the top of the page. */
-  moment?: string;
+  /** The followed story's name, the page's header, in the reader's language. */
+  title?: string;
   /** A fact page: whether the preview shows cards or its settled empty line (not the loader). */
   onShownChange?: (shown: boolean) => void;
   /** Inside a sheet's own scroller (the Follow a story sheet): no scroller or Continue clearance of its own. */
@@ -41,7 +42,7 @@ interface NewsPageProps {
  *  transition, off in Lite and under Reduce Motion (nothing moves there). */
 const CARD_TRANSITION = LinearTransition.duration(150);
 
-export default function NewsPage({ kind, group, moment, onShownChange, embedded, testID }: NewsPageProps) {
+export default function NewsPage({ kind, group, title, onShownChange, embedded, testID }: NewsPageProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -98,7 +99,7 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
   );
   const more = (
     <Text style={[styles.more, { color: colors.ink3 }]} testID="onboarding-news-more">
-      {t('onboarding.v2.news.moreInFeed')}
+      {t(kind === 'follow' && !embedded ? 'onboarding.v2.news.moreAfter' : 'onboarding.v2.news.moreInFeed')}
     </Text>
   );
   // Rows on the phone but none Mera kept, and nothing reading: nothing more is coming for now.
@@ -111,17 +112,21 @@ export default function NewsPage({ kind, group, moment, onShownChange, embedded,
   return (
     <View style={embedded ? styles.grow : styles.root} testID={testID}>
       <View style={[styles.header, embedded && styles.sidesEmbedded]}>
-        {moment ? (
-          <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text>
-        ) : null}
         {inline ? (
-          // The question already shows what the reader picked, so the news area only needs a small
-          // heading (owner); none over the empty line (a heading over nothing).
-          watching ? null : (
+          title ? (
+            <Text
+              accessibilityRole="header"
+              maxFontSizeMultiplier={SHEET_MAX_SCALE}
+              style={[styles.title, { color: colors.ink }, dir.text]}
+            >
+              {title}
+            </Text>
+          ) : embedded && !watching ? (
+            // A sheet: a small heading, none over the empty line (a heading over nothing).
             <Text accessibilityRole="header" style={[styles.compactHeading, { color: colors.ink }, dir.text]}>
               {t('onboarding.v2.news.heading')}
             </Text>
-          )
+          ) : null
         ) : subject ? (
           // The reader's pick, right under the success line in every state, so they see it was recorded
           // (owner). A row, not a Text: the translated subject can draw a shimmer View while it translates.
@@ -201,7 +206,8 @@ const styles = StyleSheet.create({
   watching: { fontSize: 17, lineHeight: 24, textAlign: 'center' },
   flex: { flex: 1 },
   header: { paddingTop: 16, paddingHorizontal: 20, gap: 6 },
-  moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
+  // The question's size (BlankSentence).
+  title: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
   // The Heading size of the type scale.
   heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
   compactHeading: { fontSize: 17, lineHeight: 24, fontWeight: '600' },

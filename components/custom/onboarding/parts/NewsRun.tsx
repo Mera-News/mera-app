@@ -41,6 +41,7 @@ export default function NewsRun({
     children,
     nothing,
     problem,
+    nothingSpoken,
     embedded,
 }: {
     /** The cards, or null while there are none. */
@@ -49,6 +50,8 @@ export default function NewsRun({
     nothing: React.ReactNode;
     /** The offline or failure line, already translated. */
     problem: string | null;
+    /** Read out when nothing was found; the story line by default. */
+    nothingSpoken?: string;
     embedded?: boolean;
 }) {
     const { t } = useTranslation();
@@ -101,7 +104,7 @@ export default function NewsRun({
     const spoken = arrived
         ? t('onboarding.v2.news.heading')
         : gone
-          ? t('onboarding.v2.news.watchingStory')
+          ? (nothingSpoken ?? t('onboarding.v2.news.watchingStory'))
           : (problem ?? t('onboarding.v2.news.fetching'));
     const last = useRef('');
     useEffect(() => {

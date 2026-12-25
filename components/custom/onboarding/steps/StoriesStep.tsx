@@ -1,8 +1,8 @@
 // Setup's story step, one page for any number of stories:
 //   ASK   the question with its suggestions; once a story is followed, its card sits above "Follow another
 //         story" and Continue moves on (never while a typed list is open).
-//   NEWS  after a pick the whole question gives way to the card, with today's news for that story under it.
-//         Continue (once that news has answered) goes back to ASK.
+//   NEWS  after a pick the question gives way to the story's name, with today's news for it under it.
+//         Continue, there from the start, goes back to ASK.
 // Back undoes the last pick of this visit only; "−" stops following at once.
 import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -28,15 +28,13 @@ import { useFollowRows, type FollowChoice } from '../flow/use-follow-rows';
 import { useKeyboardHeight } from '../flow/use-keyboard-up';
 import BlankSentence from '../parts/BlankSentence';
 import NewsPage from '../parts/NewsPage';
-import { useNewsProblem } from '../parts/news-problem';
 import PickList from '../parts/PickList';
 
 /** Room for the floating Continue under the question. */
 const CONTINUE_CLEARANCE = 86;
-const MOMENTS = ['onboarding.v2.moments.firstFollow', 'onboarding.v2.moments.secondFollow'] as const;
 
 /** The last pick of this visit, the one Back can still undo. `words` is what the blank held before it. */
-type Pick = { id: string; created: boolean; words: string };
+type Pick = { id: string; created: boolean; words: string; label: string };
 
 export default function StoriesStep({ counts, news, onDone, hotTopics }: StepProps) {
   // The story records mutate in place: the compiler would cache what it drew the first time.
@@ -46,7 +44,6 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
   const { height } = useWindowDimensions();
   const keyboard = useKeyboardHeight();
   const motion = useMotionAllowed();
-  const problem = useNewsProblem();
   const stored = useStoredFollows();
 
   // Oldest first; null until the first read, so a relaunch never flashes the first question.
@@ -73,7 +70,7 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
       if (result === 'skipped') throw new Error('follow skipped');
       const id = await followedStoryId(choice.search);
       if (!id) throw new Error('follow not found');
-      setLast({ id, created: result === 'followed', words });
+      setLast({ id, created: result === 'followed', words, label: choice.label });
       setWords('');
       setOnNews(true);
     } catch (error) {
@@ -118,25 +115,20 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
 
   // By the story, never `pageGroup`: with no match that answers with another story's news.
   const group = showingNews ? news.groups.find((g) => g.kind === 'follow' && g.storyId === last.id) : undefined;
-  const answered =
-    problem !== null ||
-    (!!group && (group.cards.length > 0 || group.status === 'empty' || group.status === 'error' || group.status === 'offline'));
   const hasCards = !!stories?.length;
   useContinue(
     showingNews
-      ? answered ? { enabled: true, onPress: () => setOnNews(false) } : null
+      ? { enabled: true, onPress: () => setOnNews(false) }
       : hasCards && !rows.matching ? { enabled: true, onPress: onDone } : null,
   );
 
   if (!stories) return null;
 
   const tight = isTight(height, keyboard);
-  const nth = showingNews ? stories.findIndex((s) => s.id === last.id) : -1;
-  const moment = last?.created && nth >= 0 ? MOMENTS[nth] : undefined;
 
   return (
     <View style={styles.root} testID="onboarding-stories">
-      {hasCards ? (
+      {hasCards && !showingNews ? (
         <ScrollView
           style={styles.shrink}
           contentContainerStyle={styles.cards}
@@ -158,7 +150,7 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
       ) : null}
       {showingNews ? (
         <Animated.View key="news" style={styles.fill} entering={appearIn()}>
-          <NewsPage kind="follow" group={group} moment={moment ? t(moment) : undefined} testID="onboarding-news-follow" />
+          <NewsPage kind="follow" group={group} title={last.label} testID="onboarding-news-follow" />
         </Animated.View>
       ) : (
         <ScrollView
