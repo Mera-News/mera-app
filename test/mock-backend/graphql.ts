@@ -202,6 +202,11 @@ ops.push({
     },
 });
 
+query<'articlesForPlace'>('GetArticlesForPlace', (c) => {
+    const page = articlePage(c, articlesForCountry(c.variables.countryCode));
+    return { articlesForPlace: { ...page, levels: page.articles.map(() => 'CITY' as never) } };
+});
+
 const headlinesPage = (c: Ctx) => {
     const leaders = storyLeaders(articlesForCountry(c.variables.countryCode));
     const page = pageOf(isEmpty(c) ? [] : leaders, c.variables.first, c.variables.after);
