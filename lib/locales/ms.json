@@ -65,7 +65,8 @@
       "privacy": "Dasar privasi",
       "terms": "Syarat penggunaan",
       "faq": "Soalan lazim",
-      "deviceId": "ID telefon ini digunakan untuk memastikan akaun anda selamat."
+      "deviceId": "ID telefon ini digunakan untuk memastikan akaun anda selamat.",
+      "protected": "Dilindungi oleh {{protocol}}"
     }
   },
   "account": {

@@ -65,7 +65,8 @@
       "privacy": "Informativa sulla privacy",
       "terms": "Termini di servizio",
       "faq": "FAQ",
-      "deviceId": "L'ID di questo telefono serve a proteggere il tuo account."
+      "deviceId": "L'ID di questo telefono serve a proteggere il tuo account.",
+      "protected": "Protetto da {{protocol}}"
     }
   },
   "account": {

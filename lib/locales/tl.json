@@ -65,7 +65,8 @@
       "privacy": "Patakaran sa privacy",
       "terms": "Mga tuntunin ng paggamit",
       "faq": "FAQ",
-      "deviceId": "Ginagamit ang ID ng telepono na ito para mapanatiling ligtas ang account mo."
+      "deviceId": "Ginagamit ang ID ng telepono na ito para mapanatiling ligtas ang account mo.",
+      "protected": "Protektado gamit ang {{protocol}}"
     }
   },
   "account": {

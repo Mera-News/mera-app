@@ -65,7 +65,8 @@
       "privacy": "Politika tal-privatezza",
       "terms": "Termini tal-użu",
       "faq": "FAQ",
-      "deviceId": "L-ID ta' dan it-telefon jintuża biex jibqa' l-kont tiegħek sigur."
+      "deviceId": "L-ID ta' dan it-telefon jintuża biex jibqa' l-kont tiegħek sigur.",
+      "protected": "Protett b'{{protocol}}"
     }
   },
   "account": {

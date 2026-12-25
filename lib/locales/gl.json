@@ -65,7 +65,8 @@
       "privacy": "Política de privacidade",
       "terms": "Condicións de uso",
       "faq": "Preguntas frecuentes",
-      "deviceId": "O ID deste teléfono úsase para manter a túa conta segura."
+      "deviceId": "O ID deste teléfono úsase para manter a túa conta segura.",
+      "protected": "Protexido por {{protocol}}"
     }
   },
   "account": {

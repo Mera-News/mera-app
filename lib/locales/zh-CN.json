@@ -65,7 +65,8 @@
       "privacy": "隐私政策",
       "terms": "服务条款",
       "faq": "常见问题",
-      "deviceId": "这部手机的 ID 仅用于保障你的帐号安全。"
+      "deviceId": "这部手机的 ID 仅用于保障你的帐号安全。",
+      "protected": "已由{{protocol}}保护"
     }
   },
   "account": {

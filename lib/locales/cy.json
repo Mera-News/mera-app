@@ -65,7 +65,8 @@
       "privacy": "Polisi preifatrwydd",
       "terms": "Telerau defnyddio",
       "faq": "Cwestiynau cyffredin",
-      "deviceId": "Mae ID y ffôn hwn yn cael ei ddefnyddio i gadw eich cyfrif yn ddiogel."
+      "deviceId": "Mae ID y ffôn hwn yn cael ei ddefnyddio i gadw eich cyfrif yn ddiogel.",
+      "protected": "Wedi'i warchod gan {{protocol}}"
     }
   },
   "account": {

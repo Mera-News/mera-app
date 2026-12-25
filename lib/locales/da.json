@@ -65,7 +65,8 @@
       "privacy": "Privatlivspolitik",
       "terms": "Brugsvilkår",
       "faq": "Ofte stillede spørgsmål",
-      "deviceId": "Telefonens ID bruges til at holde din konto sikker."
+      "deviceId": "Telefonens ID bruges til at holde din konto sikker.",
+      "protected": "Beskyttet af {{protocol}}"
     }
   },
   "account": {

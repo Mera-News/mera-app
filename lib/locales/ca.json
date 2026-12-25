@@ -65,7 +65,8 @@
       "privacy": "Política de privadesa",
       "terms": "Condicions d'ús",
       "faq": "Preguntes freqüents",
-      "deviceId": "L'ID d'aquest telèfon serveix per mantenir el teu compte segur."
+      "deviceId": "L'ID d'aquest telèfon serveix per mantenir el teu compte segur.",
+      "protected": "Protegit per {{protocol}}"
     }
   },
   "account": {

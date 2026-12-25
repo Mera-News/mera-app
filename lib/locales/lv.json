@@ -65,7 +65,8 @@
       "privacy": "Privātuma politika",
       "terms": "Lietošanas noteikumi",
       "faq": "BUJ",
-      "deviceId": "Šī tālruņa ID tiek izmantots, lai tavs konts būtu drošībā."
+      "deviceId": "Šī tālruņa ID tiek izmantots, lai tavs konts būtu drošībā.",
+      "protected": "Aizsargāts: {{protocol}}"
     }
   },
   "account": {

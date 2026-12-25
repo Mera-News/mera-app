@@ -65,7 +65,8 @@
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d'utilisation",
       "faq": "FAQ",
-      "deviceId": "L'identifiant de ce téléphone sert uniquement à protéger votre compte."
+      "deviceId": "L'identifiant de ce téléphone sert uniquement à protéger votre compte.",
+      "protected": "Protégé par {{protocol}}"
     }
   },
   "account": {

@@ -65,7 +65,8 @@
       "privacy": "Privaatsuspoliitika",
       "terms": "Kasutustingimused",
       "faq": "KKK",
-      "deviceId": "Seadme ID-d kasutatakse sinu konto turvalisena hoidmiseks."
+      "deviceId": "Seadme ID-d kasutatakse sinu konto turvalisena hoidmiseks.",
+      "protected": "Kaitstud: {{protocol}}"
     }
   },
   "account": {

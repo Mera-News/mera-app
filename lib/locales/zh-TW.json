@@ -65,7 +65,8 @@
       "privacy": "隱私政策",
       "terms": "服務條款",
       "faq": "常見問題",
-      "deviceId": "這支手機的 ID 只用來保障你的帳號安全。"
+      "deviceId": "這支手機的 ID 只用來保障你的帳號安全。",
+      "protected": "已受{{protocol}}保護"
     }
   },
   "account": {

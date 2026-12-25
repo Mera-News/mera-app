@@ -65,7 +65,8 @@
       "privacy": "Politika zasebnosti",
       "terms": "Pogoji uporabe",
       "faq": "Pogosta vprašanja",
-      "deviceId": "ID tega telefona se uporablja za varovanje vašega računa."
+      "deviceId": "ID tega telefona se uporablja za varovanje vašega računa.",
+      "protected": "Zaščita: {{protocol}}"
     }
   },
   "account": {

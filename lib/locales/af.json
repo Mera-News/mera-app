@@ -65,7 +65,8 @@
       "privacy": "Privaatheidsbeleid",
       "terms": "Gebruiksvoorwaardes",
       "faq": "Gereelde vrae",
-      "deviceId": "Hierdie foon se ID word gebruik om jou rekening veilig te hou."
+      "deviceId": "Hierdie foon se ID word gebruik om jou rekening veilig te hou.",
+      "protected": "Beskerm deur {{protocol}}"
     }
   },
   "account": {

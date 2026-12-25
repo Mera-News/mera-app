@@ -65,7 +65,8 @@
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "faq": "FAQ",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "This phone's ID is used to keep your account safe.",
+      "protected": "Protected by {{protocol}}"
     }
   },
   "account": {

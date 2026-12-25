@@ -65,7 +65,8 @@
       "privacy": "Privateca politiko",
       "terms": "Uzkondiĉoj",
       "faq": "Oftaj demandoj",
-      "deviceId": "La identigilo de ĉi tiu telefono estas uzata por gardi vian konton sekura."
+      "deviceId": "La identigilo de ĉi tiu telefono estas uzata por gardi vian konton sekura.",
+      "protected": "Protektita per {{protocol}}"
     }
   },
   "account": {

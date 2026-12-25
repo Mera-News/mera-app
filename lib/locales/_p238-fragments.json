@@ -1,0 +1,422 @@
+{
+  "en": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protected by {{protocol}}"
+      }
+    }
+  },
+  "cy": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Wedi'i warchod gan {{protocol}}"
+      }
+    }
+  },
+  "af": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Beskerm deur {{protocol}}"
+      }
+    }
+  },
+  "de": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Geschützt durch {{protocol}}"
+      }
+    }
+  },
+  "ca": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protegit per {{protocol}}"
+      }
+    }
+  },
+  "ar": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "محمي بواسطة {{protocol}}"
+      }
+    }
+  },
+  "da": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Beskyttet af {{protocol}}"
+      }
+    }
+  },
+  "fa": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "محافظت‌شده با {{protocol}}"
+      }
+    }
+  },
+  "eo": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protektita per {{protocol}}"
+      }
+    }
+  },
+  "bn": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} দ্বারা সুরক্ষিত"
+      }
+    }
+  },
+  "gl": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protexido por {{protocol}}"
+      }
+    }
+  },
+  "be": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Абарона: {{protocol}}"
+      }
+    }
+  },
+  "fr": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protégé par {{protocol}}"
+      }
+    }
+  },
+  "et": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Kaitstud: {{protocol}}"
+      }
+    }
+  },
+  "es": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protegido por {{protocol}}"
+      }
+    }
+  },
+  "cs": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Chráněno: {{protocol}}"
+      }
+    }
+  },
+  "ga": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Cosanta ag {{protocol}}"
+      }
+    }
+  },
+  "bg": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Защита: {{protocol}}"
+      }
+    }
+  },
+  "el": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Προστασία: {{protocol}}"
+      }
+    }
+  },
+  "fi": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Suojattu: {{protocol}}"
+      }
+    }
+  },
+  "hi": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} द्वारा सुरक्षित"
+      }
+    }
+  },
+  "gu": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} દ્વારા સુરક્ષિત"
+      }
+    }
+  },
+  "he": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "מוגן על ידי {{protocol}}"
+      }
+    }
+  },
+  "ht": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Pwoteje pa {{protocol}}"
+      }
+    }
+  },
+  "ja": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}}で保護されています"
+      }
+    }
+  },
+  "hu": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Védett: {{protocol}}"
+      }
+    }
+  },
+  "id": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Dilindungi oleh {{protocol}}"
+      }
+    }
+  },
+  "it": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protetto da {{protocol}}"
+      }
+    }
+  },
+  "hr": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Zaštićeno: {{protocol}}"
+      }
+    }
+  },
+  "is": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Vernduð: {{protocol}}"
+      }
+    }
+  },
+  "kn": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} ಮೂಲಕ ರಕ್ಷಿತ"
+      }
+    }
+  },
+  "mk": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Заштитено со {{protocol}}"
+      }
+    }
+  },
+  "nl": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Beschermd door {{protocol}}"
+      }
+    }
+  },
+  "mr": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} द्वारे संरक्षित"
+      }
+    }
+  },
+  "ka": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} გიცავთ"
+      }
+    }
+  },
+  "ko": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} 보호됨"
+      }
+    }
+  },
+  "no": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Beskyttet av {{protocol}}"
+      }
+    }
+  },
+  "lt": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Apsaugota: {{protocol}}"
+      }
+    }
+  },
+  "pt-BR": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protegido por {{protocol}}"
+      }
+    }
+  },
+  "ms": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Dilindungi oleh {{protocol}}"
+      }
+    }
+  },
+  "lv": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Aizsargāts: {{protocol}}"
+      }
+    }
+  },
+  "ro": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protejat de {{protocol}}"
+      }
+    }
+  },
+  "mt": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protett b'{{protocol}}"
+      }
+    }
+  },
+  "ru": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Защищено: {{protocol}}"
+      }
+    }
+  },
+  "pl": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Chroniony przez: {{protocol}}"
+      }
+    }
+  },
+  "sw": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Inalindwa na {{protocol}}"
+      }
+    }
+  },
+  "sq": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Të mbrojtur nga {{protocol}}"
+      }
+    }
+  },
+  "sv": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Skyddad av {{protocol}}"
+      }
+    }
+  },
+  "sk": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Chránené: {{protocol}}"
+      }
+    }
+  },
+  "sl": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Zaščita: {{protocol}}"
+      }
+    }
+  },
+  "te": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} ద్వారా రక్షితం"
+      }
+    }
+  },
+  "th": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "คุ้มครองด้วย {{protocol}}"
+      }
+    }
+  },
+  "tl": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Protektado gamit ang {{protocol}}"
+      }
+    }
+  },
+  "zh-CN": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "已由{{protocol}}保护"
+      }
+    }
+  },
+  "vi": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Được bảo vệ bởi {{protocol}}"
+      }
+    }
+  },
+  "uk": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Захищено: {{protocol}}"
+      }
+    }
+  },
+  "zh-TW": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "已受{{protocol}}保護"
+      }
+    }
+  },
+  "ta": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} மூலம் பாதுகாக்கப்படுகிறது"
+      }
+    }
+  },
+  "ur": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "{{protocol}} کی حفاظت میں"
+      }
+    }
+  },
+  "tr": {
+    "auth": {
+      "firstLaunch": {
+        "protected": "Korunuyorsunuz: {{protocol}}"
+      }
+    }
+  }
+}

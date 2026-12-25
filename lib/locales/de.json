@@ -65,7 +65,8 @@
       "privacy": "Datenschutzrichtlinie",
       "terms": "Nutzungsbedingungen",
       "faq": "FAQ",
-      "deviceId": "Die ID dieses Telefons hilft, dein Konto sicher zu halten."
+      "deviceId": "Die ID dieses Telefons hilft, dein Konto sicher zu halten.",
+      "protected": "Geschützt durch {{protocol}}"
     }
   },
   "account": {

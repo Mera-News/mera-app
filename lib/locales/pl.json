@@ -65,7 +65,8 @@
       "privacy": "Polityka Prywatności",
       "terms": "Warunki Korzystania",
       "faq": "FAQ",
-      "deviceId": "ID tego telefonu służy do zabezpieczenia Twojego konta."
+      "deviceId": "ID tego telefonu służy do zabezpieczenia Twojego konta.",
+      "protected": "Chroniony przez: {{protocol}}"
     }
   },
   "account": {

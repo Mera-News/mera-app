@@ -65,7 +65,8 @@
       "privacy": "Zásady ochrany osobných údajov",
       "terms": "Podmienky používania",
       "faq": "Časté otázky",
-      "deviceId": "ID tohto telefónu sa používa na bezpečné uchovanie vášho účtu."
+      "deviceId": "ID tohto telefónu sa používa na bezpečné uchovanie vášho účtu.",
+      "protected": "Chránené: {{protocol}}"
     }
   },
   "account": {

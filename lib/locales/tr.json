@@ -65,7 +65,8 @@
       "privacy": "Gizlilik Politikası",
       "terms": "Hizmet Şartları",
       "faq": "SSS",
-      "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır."
+      "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır.",
+      "protected": "Korunuyorsunuz: {{protocol}}"
     }
   },
   "account": {

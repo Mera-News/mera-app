@@ -65,7 +65,8 @@
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "faq": "FAQ",
-      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda."
+      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda.",
+      "protected": "Dilindungi oleh {{protocol}}"
     }
   },
   "account": {

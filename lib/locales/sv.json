@@ -65,7 +65,8 @@
       "privacy": "Integritetspolicy",
       "terms": "Användarvillkor",
       "faq": "Vanliga frågor",
-      "deviceId": "Telefonens ID används för att hålla ditt konto säkert."
+      "deviceId": "Telefonens ID används för att hålla ditt konto säkert.",
+      "protected": "Skyddad av {{protocol}}"
     }
   },
   "account": {

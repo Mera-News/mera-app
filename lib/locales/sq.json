@@ -65,7 +65,8 @@
       "privacy": "Politika e privatësisë",
       "terms": "Kushtet e përdorimit",
       "faq": "Pyetje të shpeshta",
-      "deviceId": "ID-ja e këtij telefoni përdoret për ta mbajtur llogarinë tënde të sigurt."
+      "deviceId": "ID-ja e këtij telefoni përdoret për ta mbajtur llogarinë tënde të sigurt.",
+      "protected": "Të mbrojtur nga {{protocol}}"
     }
   },
   "account": {

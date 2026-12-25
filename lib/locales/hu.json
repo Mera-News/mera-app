@@ -65,7 +65,8 @@
       "privacy": "Adatvédelmi szabályzat",
       "terms": "Felhasználási feltételek",
       "faq": "GYIK",
-      "deviceId": "A telefonod azonosítóját a fiókod biztonsága érdekében használjuk."
+      "deviceId": "A telefonod azonosítóját a fiókod biztonsága érdekében használjuk.",
+      "protected": "Védett: {{protocol}}"
     }
   },
   "account": {

@@ -65,7 +65,8 @@
       "privacy": "Privatumo politika",
       "terms": "Naudojimo sąlygos",
       "faq": "DUK",
-      "deviceId": "Šio telefono ID naudojamas jūsų paskyrai apsaugoti."
+      "deviceId": "Šio telefono ID naudojamas jūsų paskyrai apsaugoti.",
+      "protected": "Apsaugota: {{protocol}}"
     }
   },
   "account": {

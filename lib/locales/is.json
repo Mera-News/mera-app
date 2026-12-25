@@ -65,7 +65,8 @@
       "privacy": "Persónuverndarstefna",
       "terms": "Notkunarskilmálar",
       "faq": "Algengar spurningar",
-      "deviceId": "Auðkenni þessa síma er notað til að halda aðganginum þínum öruggum."
+      "deviceId": "Auðkenni þessa síma er notað til að halda aðganginum þínum öruggum.",
+      "protected": "Vernduð: {{protocol}}"
     }
   },
   "account": {

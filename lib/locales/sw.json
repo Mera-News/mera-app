@@ -65,7 +65,8 @@
       "privacy": "Sera ya faragha",
       "terms": "Sharti za matumizi",
       "faq": "Maswali (FAQ)",
-      "deviceId": "Kitambulisho cha simu hii hutumika kulinda akaunti yako."
+      "deviceId": "Kitambulisho cha simu hii hutumika kulinda akaunti yako.",
+      "protected": "Inalindwa na {{protocol}}"
     }
   },
   "account": {

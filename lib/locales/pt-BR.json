@@ -65,7 +65,8 @@
       "privacy": "Política de Privacidade",
       "terms": "Termos de Serviço",
       "faq": "Perguntas frequentes",
-      "deviceId": "O ID deste celular é usado para manter sua conta segura."
+      "deviceId": "O ID deste celular é usado para manter sua conta segura.",
+      "protected": "Protegido por {{protocol}}"
     }
   },
   "account": {
