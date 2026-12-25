@@ -80,12 +80,15 @@ describe('stored choices', () => {
 });
 
 describe('the chip', () => {
-  it('says the word alone with no numbers yet, then the word and number', async () => {
+  it('dec22 P237: says each choice with no number, on the chip and in the menu', async () => {
+    setFeedShowCounts({ ...COUNTS, unread: { n: 4 } });
     await render(<FeedShowChip />);
     expect(screen.getByText('All', HIDDEN)).toBeTruthy();
-    await act(() => setFeedShowCounts(COUNTS));
-    expect(screen.getByText('All 68', HIDDEN)).toBeTruthy();
     expect(label()).toBe('Showing All');
+    await openChoiceMenu('feed-show', ['all', 'picks', 'unread']);
+    expect(screen.getByTestId('feed-show-picks').props.accessibilityLabel).toBe("Mera's picks");
+    expect(screen.getByTestId('feed-show-unread').props.accessibilityLabel).toBe('Not read by Mera');
+    expect(screen.queryByText(/\d/, HIDDEN)).toBeNull();
   });
 
   it('offers Not read by Mera only while it holds a story, and never Discarded', async () => {
@@ -94,7 +97,6 @@ describe('the chip', () => {
     await openChoiceMenu('feed-show', ['all', 'picks']);
     expect(screen.queryByTestId('feed-show-unread')).toBeNull();
     expect(screen.queryByTestId('feed-show-discarded')).toBeNull();
-    expect(screen.getByTestId('feed-show-picks').props.accessibilityLabel).toBe("Mera's picks, 12 stories");
     await view.unmount();
 
     setFeedShowCounts({ ...COUNTS, unread: { n: 4 } });
