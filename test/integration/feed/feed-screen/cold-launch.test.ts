@@ -4,8 +4,10 @@
 import { setSetting } from '@/lib/database/services/setting-service';
 import { FEED_CARD_STATE_SETTING_KEY, FEED_ORDER_SETTING_KEY } from '@/lib/stores/feed-order-store';
 import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
-import { setAppState } from '@/test/helpers';
-import { HIGH, act, hydrateSuggestions, renderFeed, resetFeedStores, seedComplete, waitFor } from './support';
+import { useDatabaseStore } from '@/lib/stores/database-store';
+import { useFeedScreen } from '@/components/custom/feed/useFeedScreen';
+import { renderHookInScreen, setAppState } from '@/test/helpers';
+import { HIGH, act, header, hydrateSuggestions, renderFeed, resetFeedStores, seedArticles, seedComplete, waitFor } from './support';
 
 jest.setTimeout(20_000);
 
@@ -58,4 +60,20 @@ it('after a cold launch the scrolled-past cards sink below the new one, and a ta
   expect(feed.ids()[0]).toBe('new1');
   expect(feed.ids().slice(1, 3)).toEqual(expect.arrayContaining(['past1', 'past2']));
   expect(feed.ids()[3]).toBe('tapped');
+});
+
+it('stored stories read before the saved order are still loading: no empty block and no counts card', async () => {
+  await seedArticles([{ id: 'stored', title: 'Ferry strike disrupts the island crossings' }]);
+  await hydrateSuggestions();
+  const { result } = await renderHookInScreen(() => useFeedScreen({ isFocused: true, header }));
+  await act(async () => {});
+  // The list shows nothing yet, so it must not read as "a filter with nothing in it".
+  expect(result.current.listData).toHaveLength(0);
+  expect(result.current.warmup).not.toBe('ready');
+  expect(result.current.hasRows).toBe(false);
+
+  await act(() => useDatabaseStore.getState().setReady(true));
+  await waitFor(() => expect(result.current.listData).toHaveLength(1));
+  expect(result.current.warmup).toBe('ready');
+  expect(result.current.hasRows).toBe(true);
 });

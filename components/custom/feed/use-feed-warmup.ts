@@ -11,10 +11,9 @@ const SKELETON_DELAY_MS = 200;
 const CANDIDATES_WAIT_MS = 20_000;
 
 export interface FeedWarmupInput {
-    /** The persisted order store has hydrated (true even when hydrate failed). */
-    orderHydrated: boolean;
-    /** The opened-stories store has hydrated. */
-    openedHydrated: boolean;
+    /** The saved order and the opened stories are loaded and the list is built from them (true even
+     *  when a load failed). */
+    seeded: boolean;
     /** How many local candidates the store holds right now. */
     candidateCount: number;
     /** Rows the list would render right now. */
@@ -38,14 +37,14 @@ export type FeedWarmupPhase = 'blank' | 'skeleton' | 'ready';
  *
  * It resolves on real signals, never on order length alone (persisted ids
  * whose items aged out would keep it forever):
- *  - both stores hydrated (they report hydrated even when hydrate fails), and
+ *  - the list is seeded (its stores report loaded even when a load fails), and
  *  - candidates loaded: the local read has FINISHED and, if it found any,
  *    ingest has run. A genuinely empty database resolves the moment its read
  *    returns; CANDIDATES_WAIT_MS is only the cap for a read that never does.
  * Once any row renders, it is ready for good.
  */
 export function useFeedWarmup(input: FeedWarmupInput): FeedWarmupPhase {
-    const { orderHydrated, openedHydrated, candidateCount, renderedCount, ingested, suggestionsHydrated, announcement } =
+    const { seeded, candidateCount, renderedCount, ingested, suggestionsHydrated, announcement } =
         input;
 
     const [waitedOut, setWaitedOut] = useState(false);
@@ -65,7 +64,7 @@ export function useFeedWarmup(input: FeedWarmupInput): FeedWarmupPhase {
     const warming =
         !everReady.current &&
         renderedCount === 0 &&
-        (!orderHydrated || !openedHydrated || !candidatesLoaded);
+        (!seeded || !candidatesLoaded);
     if (!warming) everReady.current = true;
 
     const phase: FeedWarmupPhase = !warming ? 'ready' : delayPassed ? 'skeleton' : 'blank';

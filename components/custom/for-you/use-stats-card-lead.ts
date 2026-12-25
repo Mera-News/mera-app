@@ -4,6 +4,7 @@ import { useFeedCounts } from '@/lib/hooks/use-feed-counts';
 import { useStoryCounts } from './use-story-counts';
 import { useFeedStatusMode } from '@/lib/hooks/use-feed-status-mode';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useFeedSyncAttempted } from '@/components/custom/FeedSyncIndicator';
 import { useIsConnected } from '@/lib/stores/network-store';
 import { useForYouScoringError, useForYouSyncStatusMessage } from '@/lib/stores/selectors';
 import { useForYouStore } from '@/lib/stores/for-you-store';
@@ -98,7 +99,8 @@ export function useStatsCardLead() {
     const offline = useIsConnected() === false;
     const syncFailure = syncFailureOf(useForYouSyncStatusMessage());
     const outageLanes = useOutageLanes();
-    const state = cardState({ mode, noFacts, offline, articleCount, analysedCount, relevantCount: storyCount, syncFailure, outageLanes });
+    const attempted = useFeedSyncAttempted();
+    const state = cardState({ mode, noFacts, offline, articleCount, analysedCount, relevantCount: storyCount, syncFailure, attempted, outageLanes });
     const zeroText = useStateText(state, syncFailure);
     const stateLabel = tAny(a11yStateKey(mode));
     // The bar's one short line; the key is computed from the state, hence the cast.

@@ -1296,11 +1296,13 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // F2: while the local cache is still loading on launch, the list is empty for
   // a reason that is NOT "nothing to show". Draw nothing for 200ms, then a
   // static skeleton, and never the "preparing your feed" or "caught up" cards.
+  // Unread rows need no saved order, so they count before the snapshot is seeded, while `listData` is
+  // still held empty: until then the list is loading, never "a filter with nothing in it".
+  const seeded = partitionSnapshot.seeded;
   const warmup = useFeedWarmup({
-    orderHydrated,
-    openedHydrated,
+    seeded,
     candidateCount: candidates.length,
-    renderedCount: allRowsCount,
+    renderedCount: seeded ? allRowsCount : 0,
     ingested: ingestedCandidates,
     suggestionsHydrated,
     announcement: t('feed.loadingA11y'),
@@ -1319,7 +1321,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     !errorMessage &&
     !noFacts &&
     lastProcessingRunFinishedAt !== null;
-  const hasRows = allRowsCount > 0;
+  const hasRows = seeded && allRowsCount > 0;
 
   // Tail rows Mera has since scored (and scored stories sharing a member with
   // one) are withheld until the next session, which is when they land: the

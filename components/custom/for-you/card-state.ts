@@ -103,6 +103,8 @@ export interface CardStateInput {
   readonly analysedCount: number;
   readonly relevantCount: number;
   readonly syncFailure: SyncFailure | null;
+  /** A refresh has ended in this launch, whatever its result: only then can an empty Feed be the news's fault. */
+  readonly attempted: boolean;
   /** Down lanes that apply to this reader (`outageLanesOf`); absent means none. */
   readonly outageLanes?: readonly OutageLane[];
 }
@@ -115,7 +117,10 @@ export function cardState(i: CardStateInput): CardState | null {
   if (i.noFacts || (i.mode !== 'idle' && i.mode !== 'deferred')) return null;
   const zero: CardState | null =
     i.articleCount === 0
-      ? 'fetched'
+      ? // Stored stories with no published count: the count is read after them on a launch.
+        i.relevantCount > 0
+        ? null
+        : 'fetched'
       : i.analysedCount === 0
         ? i.mode === 'idle'
           ? 'analysed'
@@ -123,7 +128,8 @@ export function cardState(i: CardStateInput): CardState | null {
         : i.relevantCount === 0
           ? 'relevant'
           : null;
-  return zero && i.offline ? 'offline' : zero;
+  if (zero && i.offline) return 'offline';
+  return zero === 'fetched' && !i.attempted ? null : zero;
 }
 
 /** Whether the Feed has an issue to lead with: the limit, a scoring error, or a failed refresh that has a line. */

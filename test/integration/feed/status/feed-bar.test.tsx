@@ -1,12 +1,13 @@
 // The Feed bar (owner): a slim bar over the list, no box. Collapsed it says how many stories; the
 // counts sentence is one tap down. Faked at the edges: reanimated, the logo, the glass, the story count.
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { DashboardStatsCard } from '@/components/custom/for-you/DashboardStatsCard';
 import { resetStatusCard, setStatusCardExpanded } from '@/components/custom/for-you/feed-status-card';
 import { addFact } from '@/lib/database/services/fact-service';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { COLORS } from '@/lib/theme/tokens';
 import { initI18nEn } from '@/test/helpers';
@@ -42,6 +43,7 @@ jest.mock('@/components/ui/shimmer', () => {
 jest.mock('@/lib/mera-protocol-toolkit/core/systemRequirements', () => ({
   checkRequirements: jest.fn(() => Promise.resolve({ supported: false })),
 }));
+let mockStories = 19;
 let mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 39, readCount: 0 };
 jest.mock('@/lib/hooks/use-feed-counts', () => ({
   ...jest.requireActual('@/lib/hooks/use-feed-counts'),
@@ -50,7 +52,7 @@ jest.mock('@/lib/hooks/use-feed-counts', () => ({
 
 jest.mock('@/components/custom/for-you/use-story-counts', () => ({
   ...jest.requireActual('@/components/custom/for-you/use-story-counts'),
-  useStoryCounts: () => ({ storyCount: 19, storyReadCount: 4 }),
+  useStoryCounts: () => ({ storyCount: mockStories, storyReadCount: 4 }),
 }));
 
 jest.setTimeout(60_000);
@@ -64,6 +66,8 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
+  mockStories = 19;
+  useSchedulerStore.setState({ taskCurrentStatus: {} });
   mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 39, readCount: 0 };
   useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
 });
@@ -95,8 +99,21 @@ it('the bar has no fill, border or radius, only a hairline under it', async () =
   expect(style.borderBottomWidth).toBe(StyleSheet.hairlineWidth);
 });
 
+it('with nothing yet, says it cannot reach the news only once a refresh has ended', async () => {
+  mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
+  mockStories = 0;
+  await addFact('I follow racing');
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  await act(async () => {});
+  expect(screen.getByTestId('feed-status-lead', H)).not.toHaveTextContent("Can't reach the news");
+  await act(() => useSchedulerStore.setState({ taskCurrentStatus: { 'feed-sync': 'failed' } }));
+  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent("Can't reach the news");
+});
+
 it('a stuck state keeps the bar to one short line; the full message waits in the panel', async () => {
   mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
+  mockStories = 0;
+  useSchedulerStore.setState({ taskCurrentStatus: { 'feed-sync': 'completed' } });
   // The test database is emptied between tests; the zero states need a fact.
   await addFact('I follow racing');
   setStatusCardExpanded(true); // the panel mounts only while open

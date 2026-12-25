@@ -119,6 +119,13 @@ export function useFeedSyncRunning(): boolean {
     return useSchedulerStore((s) => s.taskCurrentStatus[FEED_SYNC_TASK] === 'running');
 }
 
+const ENDED: ReadonlySet<string | null | undefined> = new Set(['completed', 'failed', 'retrying']);
+
+/** A feed-sync has ended since the app started, whatever its result (the status is memory-only). */
+export function useFeedSyncAttempted(): boolean {
+    return useSchedulerStore((s) => ENDED.has(s.taskCurrentStatus[FEED_SYNC_TASK]));
+}
+
 export interface FeedSyncRefresh {
     /** Bind straight to `<RefreshControl refreshing={...} />`. */
     readonly refreshing: boolean;
