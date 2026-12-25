@@ -183,10 +183,6 @@ interface ArticleCompactCardBaseProps {
   similarVariant?: 'similar' | 'reports';
   /** false: no relative age. Default true. */
   showRecency?: boolean;
-  /** A row inside a grouped list (the Sectioned view's preview): no plate,
-   *  margin, radius or root Pressable, just the same content and inner padding
-   *  in a plain View. The caller draws the container and owns any press. */
-  grouped?: boolean;
 }
 
 const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
@@ -220,7 +216,6 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   similarCount: similarCountProp,
   similarVariant = 'similar',
   showRecency = true,
-  grouped = false,
 }) => {
   const { t } = useTranslation();
   // The similar-articles line is off (owner) until it says something the order does not.
@@ -314,12 +309,8 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
     <Card
       variant="elevated"
       size="sm"
-      className={
-        grouped
-          ? 'bg-transparent rounded-none'
-          // Inside the card box (FlatCardSurface), which owns the fill, edge and radius.
-          : 'bg-transparent rounded-none'
-      }
+      // Inside the card box (FlatCardSurface), which owns the fill, edge and radius.
+      className="bg-transparent rounded-none"
     >
       {/* No fixed minHeight: the card wraps its content. It was 128, which
             left visible dead space under a short 2-line headline. */}
@@ -498,9 +489,6 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   // Neither English nor a language the reader knows: not shown.
   if (!pick) return null;
 
-  // A grouped row with no press is display only; with one it is its own button (the Sectioned preview).
-  if (grouped && !onPress) return <View>{surface}</View>;
-
   const card = (
     <PressableCard
       testID={testID}
@@ -512,7 +500,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       accessibilityActions={accessibilityActions}
       onAccessibilityAction={onAccessibilityAction}
     >
-      {grouped ? surface : <FlatCardSurface className="mb-3">{surface}</FlatCardSurface>}
+      <FlatCardSurface className="mb-3">{surface}</FlatCardSurface>
     </PressableCard>
   );
   if (!zoomHref) return card;

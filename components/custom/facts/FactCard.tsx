@@ -129,7 +129,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
                     <View testID={`fact-card-chips-${fact.id}`} style={[styles.row, { flexDirection: dir.row }]}>
                         <Text style={[middle, dir.text]}>{t('factCard.nothingNew')}</Text>
                     </View>
-                ) : shown && chips.length === 0 ? null : ( // unread, none scored, not reading: the line says it
+                ) : ( // Unread, none scored, not reading: the row stays, empty, so the list never jumps.
                     <View testID={`fact-card-chips-${fact.id}`} style={[styles.row, { flexDirection: dir.row }]}>
                         {chips.map((chip) => (
                             <View

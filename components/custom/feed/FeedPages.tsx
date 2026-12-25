@@ -4,7 +4,7 @@
 // reading session survives any swipe.
 //
 // The Feed page's header carries the scoring progress along its bottom edge;
-// it fades out on the other pages. The View chip lives on the counts card.
+// it fades out on the other pages. The Show chip lives on the Feed bar.
 
 import FeedHeaderProgress from '@/components/custom/feed/FeedHeaderProgress';
 import FeedPage from '@/components/custom/feed/FeedPage';

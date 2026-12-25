@@ -124,9 +124,11 @@ it('minus removes without opening, by touch and by the screen reader action; ids
     expect(onPress).not.toHaveBeenCalled();
 });
 
-it('unread, none scored and not reading: no empty chip row, the line stays', async () => {
+it('unread, none scored and not reading: the row keeps its height, empty, and the line says it', async () => {
     await card(fact(), stats({ ...NONE, unread: 4 }));
-    expect(screen.queryByTestId('fact-card-chips-f1')).toBeNull();
+    const row = screen.getByTestId('fact-card-chips-f1');
+    expect(StyleSheet.flatten(row.props.style).minHeight).toBe(28);
+    expect(row.children).toHaveLength(0);
     expect(line()).toBe('4 unread · 15 topics');
 });
 

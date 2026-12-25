@@ -1,5 +1,5 @@
 // A "+ Add a fact" / "+ Follow a story" row: a page's way to open its add sheet
-// (Sectioned after its last section, Stories over its followed stories). One
+// (About you over its facts, Stories over its followed stories). One
 // look for both, a surface panel like the cards around it.
 
 import TapPressable from '@/components/custom/cards/TapPressable';

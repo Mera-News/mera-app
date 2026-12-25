@@ -1,4 +1,4 @@
-// The Sectioned view, the fact feed and the fact page judge the 7-day keep of
+// The fact feed and the fact page judge the 7-day keep of
 // unread High rows (D7, D21) with the same read snapshot as the Feed. Card
 // states are read ONCE per mount (order store when hydrated, else the
 // persisted blob), so a view mark never rebuilds the lists; opened ids and the

@@ -82,7 +82,7 @@ it('keeps the blocked notice on top', async () => {
 it('lists all 30 facts with one pass, newest first, and opens one', async () => {
     for (let i = 0; i < 30; i++) await addFact(`Fact number ${i}`);
     await render(<ProfileHub header={header} active />);
-    await waitFor(() => screen.getByText('Fact number 29'));
+    await waitFor(() => screen.getByText('Fact number 29'), { timeout: 10_000 });
     // No fold: the oldest is a scroll away. Jest has no layout, so the list is told its size.
     const list = screen.getByTestId('profile-hub');
     const size = { width: 390, height: 844 };
@@ -95,8 +95,9 @@ it('lists all 30 facts with one pass, newest first, and opens one', async () => 
             });
             await new Promise((r) => setTimeout(r, 60));
         });
+        if (screen.queryByText('Fact number 0')) break;
     }
-    await waitFor(() => screen.getByText('Fact number 0'));
+    await waitFor(() => screen.getByText('Fact number 0'), { timeout: 10_000 });
     await waitFor(() => expect(passes).toHaveBeenCalled());
     expect(passes).toHaveBeenCalledTimes(1);
     const [newest] = await getFacts().then((f) => f.filter((x) => x.statement === 'Fact number 29'));
@@ -104,7 +105,8 @@ it('lists all 30 facts with one pass, newest first, and opens one', async () => 
     expect(router.push).toHaveBeenCalledWith(
         expect.objectContaining({ pathname: '/logged-in/app_container/feed/interest' }),
     );
-});
+    // 30 saves and real waits for the list's batches: slow beside other suites.
+}, 30_000);
 
 it('asks before the minus removes a card', async () => {
     const fact = await addFact('I sail at weekends');

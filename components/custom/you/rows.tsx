@@ -151,27 +151,6 @@ export const Badge: React.FC<{
     );
 };
 
-/** "View all 4 ›", centred under a group's rows. */
-export const ViewAll: React.FC<{ readonly label: string; readonly onPress: () => void; readonly testID?: string }> = ({
-    label,
-    onPress,
-    testID,
-}) => {
-    const colors = useColors();
-    return (
-        <Pressable
-            testID={testID}
-            onPress={onPress}
-            accessibilityRole="button"
-            accessibilityLabel={label}
-            style={{ height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 2 }}
-        >
-            <Text style={{ color: colors.accentText, fontSize: 14, fontWeight: '600' }}>{label}</Text>
-            <ForwardChevron size={16} color={colors.accentText} />
-        </Pressable>
-    );
-};
-
 /** The grey line under a page title. */
 export const Help: React.FC<{ readonly children: React.ReactNode }> = ({ children }) => {
     const colors = useColors();

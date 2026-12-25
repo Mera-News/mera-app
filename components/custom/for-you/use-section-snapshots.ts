@@ -48,6 +48,8 @@ export function snapshotsEqual(a: SectionSnapshots, b: SectionSnapshots): boolea
 export function useSectionSnapshots(
   screen: string,
   deps: readonly unknown[] = [],
+  /** False reads nothing and watches nothing; the last answer stays until it is true again. */
+  enabled = true,
 ): SectionSnapshots | null {
   const [snapshots, setSnapshots] = useState<SectionSnapshots | null>(null);
   const [version, setVersion] = useState(0);
@@ -56,6 +58,7 @@ export function useSectionSnapshots(
 
   // Table changes bump a version, debounced.
   useEffect(() => {
+    if (!enabled) return undefined;
     const bump = () => {
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => {
@@ -75,10 +78,10 @@ export function useSectionSnapshots(
       locations.unsubscribe();
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [screen]);
+  }, [screen, enabled]);
 
   useEffect(() => {
-    if (!isFocused) return;
+    if (!isFocused || !enabled) return;
     let cancelled = false;
     loadSectionSnapshots()
       .then((s) => {
@@ -91,7 +94,7 @@ export function useSectionSnapshots(
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isFocused, version, screen, ...deps]);
+  }, [isFocused, enabled, version, screen, ...deps]);
 
   return snapshots;
 }

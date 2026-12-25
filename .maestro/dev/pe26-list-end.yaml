@@ -1,6 +1,6 @@
 # Dev flow: PE26, a You-tab scroll page clears the floating Mera button at its end, so every row can
 # be scrolled out from under it. Captures Display, Settings, Notifications, Manage subscription and
-# Facts scrolled to the end (pe26-*-end: the last row's right edge must sit above the Mera button;
+# About you scrolled to the end (pe26-*-end: the last row's right edge must sit above the Mera button;
 # judged by eye with persona's contracts test as the gate), and taps Display's last row, which must
 # open System check, not the chat.
 # Red until persona's PE26 fix lands. Run in the P4-end device run.
@@ -70,8 +70,6 @@ appId: ${APP_ID}
 - back
 - tapOn:
     id: "page-pill-profile"
-- tapOn:
-    id: "profile-facts-view-all"
 - runFlow:
     file: ../flows/end-capture.yaml
-    env: { SHOT: pe26-facts-end }
+    env: { SHOT: pe26-about-you-end }

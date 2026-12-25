@@ -1,10 +1,10 @@
 // The Feed's reading preferences, kept on this phone (settings rows):
-//   feed_minimap  'true' | absent             Settings > Display > Minimap
+//   feed_minimap  'true' | absent             For you > Config > Feed minimap
 //   feed_show     'all' | 'picks'             the Feed bar's Show chip.
 //                 'unread' and 'discarded' are never
 //                 written: they last until the next cold launch, which opens
 //                 on All (owner, R7).
-//   feed_algo     JSON FeedAlgoPrefs           Settings > Feed algorithm
+//   feed_algo     JSON FeedAlgoPrefs           For you > Config, automatic insert
 //                 (parsed per field by the client's parseFeedAlgo; its DB
 //                 sweep reads the same row itself).
 //
@@ -117,13 +117,13 @@ export function setFeedShow(show: FeedShow): void {
   write(FEED_SHOW_SETTING_KEY, show === 'picks' ? 'picks' : 'all');
 }
 
-/** Settings > Display > Minimap. */
+/** For you > Config > Feed minimap. */
 export function setFeedMinimap(on: boolean): void {
   useFeedViewPrefs.setState({ minimap: on });
   write(FEED_MINIMAP_SETTING_KEY, on ? 'true' : 'false');
 }
 
-/** Settings > Feed algorithm: merge one or more choices and write the whole row. */
+/** For you > Config: merge one or more choices and write the whole row. */
 export function setFeedAlgo(patch: Partial<FeedAlgoPrefs>): void {
   const algo = { ...useFeedViewPrefs.getState().algo, ...patch };
   useFeedViewPrefs.setState({ algo });

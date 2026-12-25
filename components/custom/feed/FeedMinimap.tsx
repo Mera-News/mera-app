@@ -1,4 +1,4 @@
-// FinalFeed #12, Settings > Display > Minimap: every card is a short line down
+// FinalFeed #12, For you > Config > Feed minimap: every card is a short line down
 // the left, white once seen and longer orange while new. The frame is the rows
 // on screen; the strip scrolls with the Feed so the frame stays in view, and a
 // drag (or a tap) jumps the list there.

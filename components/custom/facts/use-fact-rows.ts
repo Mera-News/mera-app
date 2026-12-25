@@ -54,7 +54,7 @@ async function loadCardStates(): Promise<Record<string, CardStateRecord>> {
 /** Null until the first pass. */
 // `_sessionKey`: nothing is held past an activation, so no key is needed; callers keep passing theirs.
 export function useFactRows(_sessionKey: string, active: boolean): FactRows | null {
-  const snapshots = useSectionSnapshots('FactRows');
+  const snapshots = useSectionSnapshots('FactRows', [], active);
   const suggestions = useForYouSuggestions();
   const openedIds = useOpenedStoriesStore((s) => s.ids);
   const lastRunAt = useForYouLastProcessingRunFinishedAt();

@@ -248,7 +248,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // read unread.
   const orderHydrated = useFeedOrderStore((s) => s.hydrated);
   const openedHydrated = useOpenedStoriesStore((s) => s.hydrated);
-  // The reader's Feed algorithm (Settings > Feed algorithm): automatic insert,
+  // The reader's Feed algorithm (For you > Config): automatic insert,
   // or new picks held behind the pill. A change starts a new session (below).
   const algo = useFeedAlgo();
   // One read snapshot for the Feed's list and its Discarded section, so the two agree.
@@ -1343,7 +1343,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   /** What the pill offers: picks held or withheld until the next session, and those that landed out of order. */
   const held = layout.heldCount + withheldScored + buried;
 
-  // With automatic insert off (Settings > Feed algorithm), hold new picks for the whole
+  // With automatic insert off (For you > Config), hold new picks for the whole
   // session once the first run has finished: the Feed does not insert them while the
   // reader is looking. On (the default), picks join below the screen as they arrive. They wait behind the NewStoriesPill
   // and land only on a new session (pill tap, pull, a long background return, a Show or

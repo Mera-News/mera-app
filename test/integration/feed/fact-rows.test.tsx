@@ -6,6 +6,7 @@ import { addFact } from '@/lib/database/services/fact-service';
 import { setSetting } from '@/lib/database/services/setting-service';
 import { createTopics, stampTopicSignals } from '@/lib/database/services/topic-service';
 import { buildFactRows } from '@/lib/stores/fact-rows-selector';
+import { loadSectionSnapshots } from '@/lib/stores/section-snapshots';
 import { FEED_CARD_STATE_SETTING_KEY } from '@/lib/stores/feed-order-store';
 import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { renderHookInScreen } from '@/test/helpers';
@@ -16,7 +17,13 @@ jest.mock('@/lib/stores/fact-rows-selector', () => {
   return { ...actual, buildFactRows: jest.fn(actual.buildFactRows) };
 });
 
+jest.mock('@/lib/stores/section-snapshots', () => {
+  const actual = jest.requireActual('@/lib/stores/section-snapshots');
+  return { ...actual, loadSectionSnapshots: jest.fn(actual.loadSectionSnapshots) };
+});
+
 const passes = jest.mocked(buildFactRows);
+const personaReads = jest.mocked(loadSectionSnapshots);
 
 const TITLES: Record<string, string> = {
   a: 'Mayor opens new cycle bridge',
@@ -96,6 +103,29 @@ it('makes no pass while closed, and none before it was ever opened', async () =>
   await settle();
   expect(passes).not.toHaveBeenCalled();
   expect(unread(result.current, factId)).toBe(1);
+});
+
+it('reads nothing while the page is hidden, once when it opens, and again on the way back', async () => {
+  const { factId, topicId } = await addFactWithTopic('I row on the Amstel', 'rowing');
+  await setRows([story('a', topicId)]);
+  const { result, rerender } = await renderHookInScreen((p: { active: boolean }) => useFactRows('s1', p.active), {
+    initialProps: { active: false },
+  });
+  await settle();
+  expect(personaReads).not.toHaveBeenCalled();
+
+  await rerender({ active: true });
+  await waitFor(() => expect(result.current?.topics.get(factId)?.count).toBe(1));
+  await settle();
+  expect(personaReads).toHaveBeenCalledTimes(1);
+
+  await rerender({ active: false });
+  await act(() => createTopics([{ factId, text: 'regatta', weight: 1 }]));
+  await settle();
+  expect(personaReads).toHaveBeenCalledTimes(1);
+  await rerender({ active: true });
+  await waitFor(() => expect(result.current?.topics.get(factId)?.count).toBe(2));
+  expect(personaReads).toHaveBeenCalledTimes(2);
 });
 
 it('drops the low stories of a fact whose level was raised', async () => {
