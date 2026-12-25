@@ -279,6 +279,21 @@ describe('hand-ins that did nothing', () => {
         expect(screen.getByTestId('fact-choice-add-0')).toBeTruthy();
     });
 
+    it.each([['the check', () => press('onboarding-fact-check')], ['Return', () => act(async () => { await fireEvent(input('onboarding-fact'), 'submitEditing', { nativeEvent: {} }); })]])(
+        'a two-character fact is read by Mera on %s, not while typing',
+        async (_how, handIn) => {
+            mockClean.mockResolvedValue([{ statement: 'Works as a teacher', skillId: 'topics/job' }]);
+            await sheet(openAddFactSheet);
+            await type('onboarding-fact', '\u6559\u5e2b');
+            await wait(700);
+            expect(mockClean).not.toHaveBeenCalled();
+            await handIn();
+            await wait(100);
+            expect(mockClean).toHaveBeenCalledTimes(1);
+            expect(screen.getByTestId('fact-choice-option-0-0').props.accessibilityLabel).toBe('Works as a teacher');
+        },
+    );
+
     it.each(['I live in', 'a'])('Add a fact: "%s" alone leaves the check unfilled', async (words) => {
         await sheet(openAddFactSheet);
         await type('onboarding-fact', words);

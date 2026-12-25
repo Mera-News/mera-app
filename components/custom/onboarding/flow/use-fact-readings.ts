@@ -48,13 +48,15 @@ export function useFactReadings({ text, asking, now, country, facts }: Args): Fa
     const code = country ?? '';
     const modelCountry = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
     // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
-    // cancels the one in flight, so only the latest answer shows.
+    // cancels the one in flight, so only the latest answer shows. Handed in, two characters are enough ("教師").
+    const short = now === text && text.length < MATCH_MIN_CHARS;
     const cleanInput = useMemo(
-        () => (asking && modelCountry && reach !== 'none' ? { typed: text, country: modelCountry } : null),
-        [asking, modelCountry, reach, text],
+        // `handed` makes it a new question, so it reads as loading at once and nothing is saved ahead of it.
+        () => (asking && modelCountry && reach !== 'none' ? { typed: text, country: modelCountry, ...(short ? { handed: true } : {}) } : null),
+        [asking, modelCountry, reach, text, short],
     );
     const versions = useOnboardingSuggest(cleanFact, cleanInput, {
-        minChars: MATCH_MIN_CHARS,
+        minChars: short ? 2 : MATCH_MIN_CHARS,
         debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
     });
 
@@ -73,7 +75,7 @@ export function useFactReadings({ text, asking, now, country, facts }: Args): Fa
         factChoiceFor(statement, facts, { typed: text, skillId }).attribute !== null;
     // Each row lands on its own: only a home reading carries the home key and the replace. The reader's words
     // are a home too when every reading of them is one (their words are not English, so none can be read here).
-    const home = readings.length > 0 && all.every((v) => lands(v.statement, v.skillId));
+    const home = !split && readings.length > 0 && readings.every((v) => lands(v.statement, v.skillId));
     const roles = options.map((o) => {
         const reading = readingFor(o);
         if (reading) return { landing: lands(o, reading.skillId), skillId: reading.skillId, asTyped: false };
