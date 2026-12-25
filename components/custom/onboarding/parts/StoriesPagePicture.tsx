@@ -27,7 +27,7 @@ export default function StoriesPagePicture() {
             <View style={styles.header}>
                 <PageStrip variant="title" tabLabel={title} title={title} pages={[]} activeId="stories" onSelect={noop} />
             </View>
-            <TrackedStoriesScreen active={false} />
+            <TrackedStoriesScreen active={false} inSetup />
         </View>
     );
 }

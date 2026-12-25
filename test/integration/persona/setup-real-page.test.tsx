@@ -10,7 +10,9 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import RealPagePanel from '@/components/custom/onboarding/parts/RealPagePanel';
 import StoriesPagePicture from '@/components/custom/onboarding/parts/StoriesPagePicture';
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
+import TrackedStoriesScreen from '@/components/custom/tracked-stories/TrackedStoriesScreen';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
+import { deleteTrackedStoryById } from '@/lib/tracking/track-actions';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { initI18nEn } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
@@ -27,11 +29,6 @@ jest.mock('@/components/custom/onboarding/flow/hot-topics', () => ({
 }));
 const mockOpened = jest.fn();
 jest.mock('@/components/custom/tracked-stories/use-stories-unopened', () => ({ markStoriesOpened: () => mockOpened() }));
-const mockOpenTrending = jest.fn();
-jest.mock('@/components/custom/sheets/sheet-store', () => ({
-    ...jest.requireActual('@/components/custom/sheets/sheet-store'),
-    openFollowTrendingSheet: () => mockOpenTrending(),
-}));
 const hidden = { includeHiddenElements: true };
 const onContinue = jest.fn();
 const panel = (tab: 'world' | 'stories' = 'stories', line = 'Your followed stories live here') => (
@@ -51,8 +48,37 @@ afterEach(async () => {
     jest.restoreAllMocks();
 });
 
+const follow = () =>
+    trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'Port strike in Rotterdam' });
+
+it('offers Trending now in setup only while no story is followed', async () => {
+    await render(
+        <GestureHandlerRootView>
+            <StoriesPagePicture />
+        </GestureHandlerRootView>,
+    );
+    await waitFor(() => expect(screen.getByTestId('stories-trending-title', hidden)).toBeTruthy());
+
+    const followed = await follow();
+    await waitFor(() => expect(screen.queryByTestId('stories-trending-title', hidden)).toBeNull());
+
+    await deleteTrackedStoryById(followed.id);
+    await waitFor(() => expect(screen.getByTestId('stories-trending-title', hidden)).toBeTruthy());
+});
+
+it('keeps Trending now on the Stories tab itself with a story followed', async () => {
+    await follow();
+    await render(
+        <GestureHandlerRootView>
+            <TrackedStoriesScreen active={false} />
+        </GestureHandlerRootView>,
+    );
+    await waitFor(() => expect(screen.getByText('Port strike in Rotterdam')).toBeTruthy());
+    await waitFor(() => expect(screen.getByTestId('stories-trending-title')).toBeTruthy());
+});
+
 it('over the Stories page only Continue can be read or tapped', async () => {
-    await trackStory({ articleId: 'a1', title: 'Port strike', originSurface: 'chat', topicText: 'Port strike in Rotterdam' });
+    await follow();
     const push = jest.spyOn(router, 'push');
     await render(
         <GestureHandlerRootView>
@@ -66,9 +92,7 @@ it('over the Stories page only Continue can be read or tapped', async () => {
 
     await fireEvent.press(screen.getByText('Port strike in Rotterdam', hidden));
     await fireEvent.press(screen.getByTestId(/^tracked-story-unfollow-/, hidden));
-    await fireEvent.press(screen.getByTestId('stories-trending-0', hidden));
     expect(push).not.toHaveBeenCalled();
-    expect(mockOpenTrending).not.toHaveBeenCalled();
     expect(mockOpened).not.toHaveBeenCalled();
 
     await fireEvent.press(screen.getByTestId('onboarding-continue'));

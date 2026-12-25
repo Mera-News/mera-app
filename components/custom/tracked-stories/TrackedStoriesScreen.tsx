@@ -45,12 +45,15 @@ interface TrackedStoriesScreenProps {
     readonly headerHeight?: number;
     /** False while this is not the visible page of the focused Stories tab. */
     readonly active?: boolean;
+    /** Setup's picture of the page: with a story followed, Trending now is left off. */
+    readonly inSetup?: boolean;
 }
 
 const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     scrollHandler,
     headerHeight = 0,
     active = true,
+    inSetup = false,
 }) => {
     const { t } = useTranslation();
     useEffect(() => {
@@ -134,6 +137,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                         {counts ? (
                             <Trending
                                 country={counts.country}
+                                hideNow={inSetup && stories.length > 0}
                                 isFollowed={isTrendingFollowed}
                                 onFollow={followTrending}
                             />
@@ -194,6 +198,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
 
 interface TrendingProps {
     readonly country: string | null;
+    readonly hideNow: boolean;
     readonly isFollowed: (text: string) => boolean;
     readonly onFollow: (label: string, search: string) => void;
 }
@@ -201,18 +206,20 @@ interface TrendingProps {
 /** Trending now (today's most covered stories) and Trending this year (the long-running ones), without
  *  what is followed. A story in both shows in Trending now. The year's list waits until Trending now
  *  has settled, so it is never pushed down after it appears. */
-const Trending: React.FC<TrendingProps> = ({ country, isFollowed, onFollow }) => {
+const Trending: React.FC<TrendingProps> = ({ country, hideNow, isFollowed, onFollow }) => {
     const { t } = useTranslation();
     const { rows: today, settled } = useTrendingNow(country);
     const year = useTrendingThisYear(country);
     return (
         <>
-            <TrendingRows
-                title={t('trackedStories.trendingNow')}
-                id="trending"
-                rows={today.filter((label) => !isFollowed(label)).map((label) => ({ name: label, searchText: label }))}
-                onFollow={onFollow}
-            />
+            {hideNow ? null : (
+                <TrendingRows
+                    title={t('trackedStories.trendingNow')}
+                    id="trending"
+                    rows={today.filter((label) => !isFollowed(label)).map((label) => ({ name: label, searchText: label }))}
+                    onFollow={onFollow}
+                />
+            )}
             {settled ? (
                 <TrendingRows
                     title={t('trackedStories.trendingThisYear')}
