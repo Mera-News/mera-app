@@ -14,7 +14,7 @@ import { configureRevenueCat } from '@/lib/revenuecat';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { SUPPORTED_LANGUAGES } from '@/lib/supported-languages';
 import { refreshFreeLiveChat } from '@/lib/subscription/live-chat';
-import { initI18nEn } from '@/test/helpers';
+import { initI18nEn, useFakeClock } from '@/test/helpers';
 import { installOnDeviceLlm } from '@/test/helpers/on-device-llm';
 
 jest.mock('@/modules/mera-on-device-llm', () => require('@/test/helpers/on-device-llm').onDeviceLlmModule);
@@ -67,6 +67,8 @@ async function viewPlans(): Promise<Record<string, string>> {
 }
 
 beforeEach(async () => {
+    // The purchase hold arms a ceiling timer; a real clock would keep the worker alive.
+    useFakeClock(Date.now(), { advanceTimers: true });
     await initI18nEn();
     configureRevenueCat();
     sdk.overridePreferredLocale = jest.fn(async () => {});
