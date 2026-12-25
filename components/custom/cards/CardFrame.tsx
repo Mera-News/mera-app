@@ -1,0 +1,104 @@
+// The card a followed story and a fact share: a surface box, its body, and a remove ⊘ at the end.
+
+import PressableCard from '@/components/custom/cards/PressableCard';
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { useColors } from '@/lib/theme/tokens';
+import { MaterialIcons } from '@expo/vector-icons';
+import React from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+interface CardFrameProps {
+    /** What screen readers hear for the whole card. */
+    readonly label: string;
+    /** Without it the card is not a button. */
+    readonly onPress?: () => void;
+    readonly onLongPress?: () => void;
+    readonly onRemove: () => void;
+    readonly removeLabel: string;
+    /** The name screen readers give the remove action on a card that is a button. */
+    readonly removeActionName: string;
+    readonly removeTestID: string;
+    readonly testID?: string;
+    readonly children: React.ReactNode;
+}
+
+const CardFrame: React.FC<CardFrameProps> = ({
+    label,
+    onPress,
+    onLongPress,
+    onRemove,
+    removeLabel,
+    removeActionName,
+    removeTestID,
+    testID,
+    children,
+}) => {
+    const dir = useOnboardingDirection();
+    const c = useColors();
+    const card = (
+        <View
+            style={[
+                styles.card,
+                { flexDirection: dir.row, backgroundColor: c.surface, borderColor: c.line },
+                dir.flip && styles.flipped,
+            ]}
+        >
+            {onPress ? (
+                children
+            ) : (
+                <View accessible accessibilityLabel={label} testID={testID} style={{ flex: 1, minWidth: 0 }}>
+                    {children}
+                </View>
+            )}
+            {/* Inside a button row the whole row is one accessibility element, so screen readers use
+                its remove action instead. */}
+            <Pressable
+                onPress={onRemove}
+                accessible={!onPress}
+                importantForAccessibility={onPress ? 'no' : 'yes'}
+                accessibilityRole="button"
+                accessibilityLabel={removeLabel}
+                style={styles.remove}
+                testID={removeTestID}
+            >
+                <MaterialIcons name="remove-circle-outline" size={20} color={c.ink3} />
+            </Pressable>
+        </View>
+    );
+
+    if (!onPress) return card;
+    return (
+        <PressableCard
+            onPress={onPress}
+            onLongPress={onLongPress}
+            // The row is ONE accessibility element; removing reaches screen readers as its action.
+            accessibilityActions={[{ name: 'remove', label: removeActionName }]}
+            onAccessibilityAction={(e) => {
+                if (e.nativeEvent.actionName === 'remove') onRemove();
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            testID={testID}
+        >
+            {card}
+        </PressableCard>
+    );
+};
+
+const styles = StyleSheet.create({
+    card: {
+        alignItems: 'center',
+        gap: 8,
+        marginBottom: 12,
+        borderRadius: 14,
+        borderWidth: StyleSheet.hairlineWidth,
+        paddingLeft: 16,
+        paddingRight: 6,
+        paddingVertical: 12,
+    },
+    flipped: { paddingLeft: 6, paddingRight: 16 },
+    // A 44pt frame given back by negative margins, never hitSlop.
+    remove: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+});
+
+export default CardFrame;

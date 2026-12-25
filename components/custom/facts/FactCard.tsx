@@ -1,0 +1,164 @@
+// One fact on About you. It answers "should I read anything here?": the fact, its unread stories as
+// chips by level (never a zero), then one line.
+
+import CardFrame from '@/components/custom/cards/CardFrame';
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import { Text } from '@/components/ui/text';
+import { formatTimeAgo } from '@/lib/algorithms/time-ago';
+import { factEndsAt, factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
+import { factFeedLevel } from '@/lib/database/services/fact-service';
+import type { Fact } from '@/lib/mera-protocol-toolkit/types';
+import { useMotionAllowed } from '@/lib/motion-gate';
+import { formatDayMonth } from '@/lib/stats/visited-publications';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { primaryStatement } from '@/lib/stores/fact-rows-selector';
+import { useColors } from '@/lib/theme/tokens';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import type { FactStats } from './fact-stats';
+import { sentenceCase } from './sentence-case';
+
+interface FactCardProps {
+    readonly fact: Fact;
+    /** Null until the numbers are known. */
+    readonly stats: FactStats | null;
+    /** Unread stories are being scored now; the list decides. */
+    readonly reading: boolean;
+    readonly onPress: () => void;
+    readonly onRemove: () => void;
+}
+
+const dayMs = (day: string) => new Date(`${day}T00:00:00`).getTime();
+
+const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRemove }) => {
+    // The record mutates in place: the compiler would cache what it read the first time.
+    'use no memo';
+    const { t } = useTranslation();
+    const language = useAppLanguage();
+    const dir = useOnboardingDirection();
+    const c = useColors();
+    const motion = useMotionAllowed();
+    const title = sentenceCase(primaryStatement(fact.statement));
+    const startsAt = isFactWaiting(fact) ? factStartsAt(fact) : null;
+    const endsAt = factEndsAt(fact);
+    const level = factFeedLevel(fact.metadata);
+    const shown = startsAt ? null : stats;
+    const unread = shown?.unread ?? 0;
+
+    const chips = [
+        { n: shown?.high ?? 0, text: 'factCard.high' as const, dot: c.accentMark },
+        { n: shown?.medium ?? 0, text: 'factCard.medium' as const, dot: c.warning },
+        { n: shown?.low ?? 0, text: 'factCard.low' as const, dot: c.ink3 },
+    ]
+        .filter((chip) => chip.n > 0)
+        .map(({ n, text, dot }) => ({ words: t(text, { n }), dot }));
+    const noneScored = reading && unread > 0 && chips.length === 0;
+    const nothingNew = !!shown && unread === 0;
+
+    // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
+    const timed = (key: 'factCard.newest' | 'factCard.lastNew', ms: number | null) => {
+        if (ms === null) return null;
+        const time = formatTimeAgo(t, ms);
+        const text = t(key, { time });
+        return text.startsWith(time) ? text : t(key, { time: time.charAt(0).toLowerCase() + time.slice(1) });
+    };
+    const scope =
+        level === 'high'
+            ? t('factCard.highOnly')
+            : level === 'medium'
+              ? t('factCard.mediumUp')
+              : shown?.topics
+                ? t('you.profile.topicCount', { count: shown.topics })
+                : null;
+    const ends = endsAt ? t('factCard.ends', { date: formatDayMonth(dayMs(endsAt), language) }) : null;
+    let parts: (string | null)[] = [];
+    if (startsAt) {
+        parts = [t('you.fact.starts.on', { date: formatDayMonth(dayMs(startsAt), language) })];
+    } else if (shown) {
+        const fresh = nothingNew
+            ? timed('factCard.lastNew', shown.lastNewMs)
+            : noneScored
+              ? null
+              : reading
+                ? t('onboarding.v2.news.reading')
+                : endsAt
+                  ? null
+                  : timed('factCard.newest', shown.newestMs);
+        parts = [unread > 0 ? t('factCard.unread', { n: unread }) : null, fresh, scope, ends];
+    }
+    const line = parts.filter(Boolean).join(' · ');
+    const second = noneScored
+        ? [t('onboarding.v2.news.reading')]
+        : nothingNew
+          ? [t('factCard.nothingNew')]
+          : chips.map((chip) => chip.words);
+    const remove = t('articleFeedback.actionDeleteFact');
+    const small = { color: c.ink3, fontSize: 12, lineHeight: 17 };
+    const middle = { color: c.ink2, fontSize: 14, lineHeight: 19 };
+
+    return (
+        <CardFrame
+            label={[title, ...second, line].filter(Boolean).join(', ')}
+            onPress={onPress}
+            onRemove={onRemove}
+            removeLabel={`${remove}, ${title}`}
+            removeActionName={remove}
+            removeTestID={`fact-card-remove-${fact.id}`}
+            testID={`fact-card-${fact.id}`}
+        >
+            <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+                <TranslatableDynamic
+                    text={title}
+                    numberOfLines={2}
+                    style={{ color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600', ...dir.text }}
+                />
+                {startsAt ? null : noneScored ? (
+                    <View testID={`fact-card-chips-${fact.id}`} style={[styles.row, { flexDirection: dir.row }]}>
+                        <ActivityIndicator
+                            testID={`fact-card-spinner-${fact.id}`}
+                            size="small"
+                            color={c.ink3}
+                            animating={motion}
+                            hidesWhenStopped={false}
+                        />
+                        <Text style={[middle, dir.text]}>{t('onboarding.v2.news.reading')}</Text>
+                    </View>
+                ) : nothingNew ? (
+                    <Text style={[middle, dir.text]}>{t('factCard.nothingNew')}</Text>
+                ) : (
+                    <View testID={`fact-card-chips-${fact.id}`} style={[styles.row, { flexDirection: dir.row }]}>
+                        {chips.map((chip) => (
+                            <View
+                                key={chip.words}
+                                style={[styles.chip, { flexDirection: dir.row, borderColor: c.line, backgroundColor: c.base }]}
+                            >
+                                <View style={[styles.dot, { backgroundColor: chip.dot }]} />
+                                <Text style={{ color: c.ink, fontSize: 13, lineHeight: 18 }}>{chip.words}</Text>
+                            </View>
+                        ))}
+                    </View>
+                )}
+                <Text testID={`fact-card-line-${fact.id}`} numberOfLines={1} style={[small, dir.text]}>
+                    {line}
+                </Text>
+            </View>
+        </CardFrame>
+    );
+};
+
+const styles = StyleSheet.create({
+    row: { flexWrap: 'wrap', alignItems: 'center', gap: 6, minHeight: 28 },
+    chip: {
+        alignItems: 'center',
+        gap: 6,
+        minHeight: 28,
+        paddingHorizontal: 10,
+        borderRadius: 14,
+        borderWidth: StyleSheet.hairlineWidth,
+    },
+    dot: { width: 7, height: 7, borderRadius: 4 },
+});
+
+export default FactCard;

@@ -4,7 +4,7 @@
 // ("Followed since <date>" while it has none). No publication: a story is not the outlet it was
 // followed from. `folded` is the title on one line and ⊘.
 
-import PressableCard from '@/components/custom/cards/PressableCard';
+import CardFrame from '@/components/custom/cards/CardFrame';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { HStack } from '@/components/ui/hstack';
@@ -17,10 +17,9 @@ import { formatDayMonth } from '@/lib/stats/visited-publications';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { readKeepFor } from '@/lib/tracking/story-keep';
-import { MaterialIcons } from '@expo/vector-icons';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { latestMember, timelineCount } from './merge-timeline';
 
 /** The row tag for each keep setting other than the default. */
@@ -157,71 +156,24 @@ const FollowedStoryCard: React.FC<FollowedStoryCardProps> = ({
         </VStack>
     );
 
-    const card = (
-        <View
-            style={[
-                styles.card,
-                { flexDirection: dir.row, backgroundColor: c.surface, borderColor: c.line },
-                dir.flip && styles.flipped,
-            ]}
-        >
-            {onPress ? (
-                body
-            ) : (
-                <View accessible accessibilityLabel={label} style={{ flex: 1, minWidth: 0 }}>
-                    {body}
-                </View>
-            )}
-            {/* Inside a button row the whole row is one accessibility element, so screen readers use
-                its 'untrack' action instead. */}
-            <Pressable
-                onPress={onRemove}
-                accessible={!onPress}
-                importantForAccessibility={onPress ? 'no' : 'yes'}
-                accessibilityRole="button"
-                accessibilityLabel={`${t('trackedStories.stopFollowing')}, ${title}`}
-                style={styles.remove}
-                testID={`tracked-story-unfollow-${story.id}`}
-            >
-                <MaterialIcons name="remove-circle-outline" size={20} color={c.ink3} />
-            </Pressable>
-        </View>
-    );
-
-    if (!onPress) return card;
     return (
-        <PressableCard
+        <CardFrame
+            label={label}
             onPress={onPress}
             onLongPress={onLongPress}
-            // The row is ONE accessibility element; Stop following reaches screen readers as its action.
-            accessibilityActions={[{ name: 'untrack', label: t('trackedStories.stopFollowing') }]}
-            onAccessibilityAction={(e) => {
-                if (e.nativeEvent.actionName === 'untrack') onRemove();
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={label}
+            onRemove={onRemove}
+            removeLabel={`${t('trackedStories.stopFollowing')}, ${title}`}
+            removeActionName={t('trackedStories.stopFollowing')}
+            removeTestID={`tracked-story-unfollow-${story.id}`}
         >
-            {card}
-        </PressableCard>
+            {body}
+        </CardFrame>
     );
 };
 
 const styles = StyleSheet.create({
-    card: {
-        alignItems: 'center',
-        gap: 8,
-        marginBottom: 12,
-        borderRadius: 14,
-        borderWidth: StyleSheet.hairlineWidth,
-        paddingLeft: 16,
-        paddingRight: 6,
-        paddingVertical: 12,
-    },
-    flipped: { paddingLeft: 6, paddingRight: 16 },
     badge: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 4, paddingVertical: 3, marginTop: 2 },
     dot: { width: 6, height: 6, borderRadius: 3 },
-    // A 44pt frame given back by negative margins, never hitSlop.
-    remove: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });
 
 export default FollowedStoryCard;
