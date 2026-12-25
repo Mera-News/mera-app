@@ -248,10 +248,13 @@ function secrets(): Record<string, string> {
 }
 
 /** Settings rows still on disk. The cleared feed store re-persists its zeroed counters
- *  (`feed_metadata`: counts, no identity) a moment after the reset, so that one row is not residue. */
+ *  (`feed_metadata`: counts, no identity) a moment after the reset, so that one row is not residue.
+ *  Nor is an EMPTY Explore tabs list, which the reset writes; one naming a publication still is. */
 async function leftoverSettings(): Promise<string[]> {
     const rows = await database.get<SettingModel>('settings').query().fetch();
-    return rows.map((r) => r.key).filter((k) => k !== 'feed_metadata');
+    return rows
+        .filter((r) => r.key !== 'feed_metadata' && !(r.key === 'explore_publications' && r.value === '[]'))
+        .map((r) => r.key);
 }
 
 /** The outcome shared by every sign-out: nothing of the account is left but the device credentials. */

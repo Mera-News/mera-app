@@ -52,10 +52,6 @@ const onDeviceModel: OnDeviceModel = {
 
 /** The app's own entries in hydrateAllStores; each one settles on its own and a failure is reported. */
 async function hydrateAppState(): Promise<void> {
-  // The Explore tabs' one-time move. Not awaited: no first screen needs it. It runs after the publisher
-  // names are loaded (the client loads them beside this function, so ask for them here).
-  const { ensurePublicationTabs } = require('@/lib/explore/publication-tabs');
-  void require('@/lib/database/services/publisher-source-names').hydratePublisherSourceNames().then(ensurePublicationTabs);
   const results = await Promise.allSettled([
     require('@/lib/stores/display-prefs-store').useDisplayPrefsStore.getState().hydrate(),
     require('@/lib/stores/text-scale-store').useTextScaleStore.getState().hydrate(),
@@ -113,6 +109,8 @@ async function resetAppState(): Promise<void> {
       require('@/lib/logger').default.captureException(error, { tags: { module: 'app-host', step: 'apollo-clear' } }),
     );
   require('@/lib/headline-titles/headline-title-store').resetHeadlineTitles();
+  // The Explore tabs row went with the database. Written empty here, behind any move still running.
+  await require('@/lib/explore/publication-tabs').resetPublicationTabs();
   // LAST, and deliberately so: the device's memory of its last resolved subscription tier. Without
   // it, user B on user A's device inherits A's tier and walks past the pre-onboarding entitlement
   // gate as a subscriber. The tier is written by a fire-and-forget `recordResolvedTier()` that reads

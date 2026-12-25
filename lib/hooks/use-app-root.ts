@@ -185,6 +185,12 @@ export function useAppRoot() {
       afterHydrate: () => {
         applyLanguage(useAppLanguageStore.getState().appLanguage);
 
+        // The Explore tabs' one-time move, here because the publisher names are loaded by now.
+        // Required at call time, so module evaluation order stays as above.
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        void (require('@/lib/explore/publication-tabs') as typeof import('@/lib/explore/publication-tabs'))
+          .ensurePublicationTabs();
+
         // On cloud processing, delete retired and unknown model files. The
         // current model stays, so switching back to On this phone needs no
         // 3 GB download. Safe on cold start: no llama context is loaded yet.

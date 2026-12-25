@@ -117,6 +117,11 @@ export async function ensurePublicationTabs(): Promise<void> {
     }
 }
 
+/** After a wipe: an empty list, behind any move still running, so the old account's cannot land in the
+ *  new database. Local only: a wipe never writes to a pod. */
+export const resetPublicationTabs = (): Promise<void> =>
+    queued(() => setSetting.local(KEY, '[]')).catch(() => undefined);
+
 /** True when the tab is new. */
 export function addPublicationTab(pub: FollowablePublication): Promise<boolean> {
     return change(async () => {
@@ -131,6 +136,8 @@ export function addPublicationTab(pub: FollowablePublication): Promise<boolean> 
 }
 
 /** True when the tab was there. */
+// shortcut: a kept name not yet tied to this publisher survives, so its tab can come back once it is;
+// store ids as they are learned if readers see it.
 export function removePublicationTab(publisherId: string): Promise<boolean> {
     return change(async () => {
         const entries = await readOrMove();
@@ -141,8 +148,8 @@ export function removePublicationTab(publisherId: string): Promise<boolean> {
     });
 }
 
-/** Live. While there is no list: the tabs worked out from the stars, as before. */
-export function usePublicationTabs(): readonly FollowablePublication[] {
+/** Live; null until first read. While there is no list: the tabs worked out from the stars, as before. */
+export function usePublicationTabs(): readonly FollowablePublication[] | null {
     const { publications } = useAdjustedSources();
     const [row, setRow] = useState<{ value: string | null }>();
 
@@ -157,7 +164,7 @@ export function usePublicationTabs(): readonly FollowablePublication[] {
     }, []);
 
     return useMemo(() => {
-        if (!row) return [];
+        if (!row) return null;
         const entries = parse(row.value);
         if (entries) return toTabs(entries);
         return starred(publications)

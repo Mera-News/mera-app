@@ -11,6 +11,7 @@ import {
     rememberPublisherSourceNames,
     __clearPublisherSourceNames,
 } from '@/lib/database/services/publisher-source-names';
+import * as prefService from '@/lib/database/services/publication-preference-service';
 import { upsertPreference } from '@/lib/database/services/publication-preference-service';
 import { upsertSubscription } from '@/lib/database/services/user-publication-subscription-service';
 import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
@@ -21,12 +22,19 @@ import {
     usePublicationTabs,
 } from '@/lib/explore/publication-tabs';
 import logger from '@/lib/logger';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import * as publisherNames from '@/lib/database/services/publisher-source-names';
+import { inferenceQueue } from '@/lib/inference/InferenceQueue';
 import { platform } from '@/lib/platform';
 import { applySnapshot } from '@/lib/sync/apply';
 import { COMMAND_REGISTRY_VERSION } from '@/lib/sync/command';
 import { buildSnapshot } from '@/lib/sync/snapshot';
 import appSchema from '@/lib/database/schema';
+import { useAppRoot } from '@/lib/hooks/use-app-root';
+import { clearAllStores } from '@/lib/stores';
+import * as expoRouter from 'expo-router';
 import { exportDevice, importInto, rawRows } from '../backup/support';
+import { flush } from '../stores/hydrate-and-wipe/support';
 
 const KEY = 'explore_publications';
 const host = platform('test') as { podCommand?: unknown };
@@ -59,7 +67,7 @@ const others = async () => [
 
 async function tabs() {
     const hook = await renderHook(() => usePublicationTabs());
-    return { hook, names: () => hook.result.current.map((p) => p.rawName) };
+    return { hook, names: () => hook.result.current?.map((p) => p.rawName) };
 }
 
 let reports: jest.SpyInstance;
@@ -149,12 +157,56 @@ describe('the one-time move', () => {
         await hook.unmount();
     });
 
-    it('is run by the app start', async () => {
-        await starKnown('Alpha');
+    it('is run by the app start, after the publisher names are loaded', async () => {
+        // On disk: a star by name only, and the names that give it its publisher.
         await hydratePublisherSourceNames();
+        rememberPublisherSourceNames('pub-x', ['Daily X']);
         await persistPublisherSourceNames();
-        await (platform('test') as { hydrateHostState: () => Promise<void> }).hydrateHostState();
-        await waitFor(async () => expect(await storedNames()).toEqual(['Alpha']));
+        __clearPublisherSourceNames();
+        await star('Daily X');
+        (expoRouter as unknown as { useNavigationContainerRef: () => unknown }).useNavigationContainerRef = () => ({
+            isReady: () => false,
+        });
+
+        // The real boot and hydrate; the scheduler's own runs are not under test and outlive the file.
+        jest.spyOn(AppScheduler, 'init').mockResolvedValue(undefined);
+        const hydrated = jest.spyOn(AppScheduler, 'onStoresHydrated').mockImplementation(() => undefined);
+        jest.spyOn(inferenceQueue, 'start').mockResolvedValue(undefined);
+        let loadNames!: () => void;
+        const namesHeld = new Promise<void>((r) => (loadNames = r));
+        const realHydrate = publisherNames.hydratePublisherSourceNames;
+        const hydrate = jest.spyOn(publisherNames, 'hydratePublisherSourceNames').mockImplementation(async () => {
+            await namesHeld;
+            await realHydrate();
+        });
+
+        const root = await renderHook(() => useAppRoot());
+        await flush();
+        expect(await stored()).toBeNull(); // the names are still loading
+        await act(async () => loadNames());
+        await waitFor(async () => expect(await stored()).toEqual([{ publisherId: 'pub-x', rawName: 'Daily X', countryCode: null }]));
+        await waitFor(() => expect(hydrated).toHaveBeenCalled());
+        expect(hydrate).toHaveBeenCalledTimes(1);
+        await root.unmount();
+        await flush();
+        jest.restoreAllMocks();
+    });
+
+    it('stores nothing when the stars cannot be read', async () => {
+        await starKnown('Alpha');
+        const read = jest.spyOn(prefService, 'getActive').mockRejectedValueOnce(new Error('disk'));
+        await ensurePublicationTabs();
+        read.mockRestore();
+        expect(await stored()).toBeNull();
+        await ensurePublicationTabs();
+        expect(await storedNames()).toEqual(['Alpha']);
+    });
+
+    it('keeps the tab of a publication that is Subscribed and Not preferred', async () => {
+        await subscribe('pub-Delta', 'Delta');
+        await hide('Delta');
+        await ensurePublicationTabs();
+        expect(await storedNames()).toEqual(['Delta']);
     });
 });
 
@@ -175,7 +227,7 @@ describe('a star with no known publisher', () => {
             await persistPublisherSourceNames();
         });
         await waitFor(() => expect(names()).toEqual(['Daily X']));
-        expect(hook.result.current[0]).toMatchObject({ publisherId: 'pub-x', sourceNames: ['Daily X', 'X Online'] });
+        expect(hook.result.current?.[0]).toMatchObject({ publisherId: 'pub-x', sourceNames: ['Daily X', 'X Online'] });
 
         await expect(addPublicationTab({ publisherId: 'pub-x', rawName: 'Daily X' })).resolves.toBe(false);
         await expect(removePublicationTab('pub-x')).resolves.toBe(true);
@@ -221,6 +273,18 @@ describe('adding and removing', () => {
         expect(String(error!.message) + error!.stack).not.toContain('Bravo: disk');
     });
 
+    it('is null until the row is read', async () => {
+        const seen: unknown[] = [];
+        const hook = await renderHook(() => {
+            const list = usePublicationTabs();
+            seen.push(list);
+            return list;
+        });
+        expect(seen[0]).toBeNull();
+        await waitFor(() => expect(hook.result.current).toEqual([]));
+        await hook.unmount();
+    });
+
     it('shows the row live', async () => {
         await ensurePublicationTabs();
         const { names, hook } = await tabs();
@@ -229,6 +293,42 @@ describe('adding and removing', () => {
         });
         await waitFor(() => expect(names()).toEqual(['Bravo']));
         await hook.unmount();
+    });
+});
+
+describe('a wipe', () => {
+    afterEach(flush);
+
+    it('during the move leaves no tab of the old account', async () => {
+        await starKnown('Alpha');
+        const real = prefService.getActive;
+        let release!: () => void;
+        let reading!: () => void;
+        const held = new Promise<void>((r) => (release = r));
+        const read = new Promise<void>((r) => (reading = r));
+        const spy = jest.spyOn(prefService, 'getActive').mockImplementationOnce(async () => {
+            const rows = await real();
+            reading();
+            await held;
+            return rows;
+        });
+
+        const move = ensurePublicationTabs();
+        await read;
+        const wipe = clearAllStores();
+        await waitFor(async () => expect(await rawRows('publication_preferences')).toEqual([]));
+        release();
+        await Promise.all([move, wipe]);
+        spy.mockRestore();
+
+        expect(await stored()).toEqual([]);
+    });
+
+    it('leaves an empty list, so a star then add is a new tab', async () => {
+        await clearAllStores();
+        await starKnown('Bravo');
+        await expect(addPublicationTab(mine('Bravo'))).resolves.toBe(true);
+        expect(await storedNames()).toEqual(['Bravo']);
     });
 });
 
