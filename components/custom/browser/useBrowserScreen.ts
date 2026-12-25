@@ -460,7 +460,8 @@ export function useBrowserScreen(p: BrowserParams) {
     }
   }, []);
   const reload = useCallback(() => view.current?.reload(), []);
-  const openExternal = useCallback(() => void Linking.openURL(navRef.current.url), []);
+  // iOS rejects with the address in its text, so it must not go unhandled.
+  const openExternal = useCallback(() => void Linking.openURL(navRef.current.url).catch(() => {}), []);
   const share = useCallback(() => void Share.share({ message: appendReferrer(stripReferrer(navRef.current.url), 'share') }), []);
   const deleteSiteData = useCallback(() => {
     wipeOnClose.current = true;
