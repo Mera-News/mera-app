@@ -345,7 +345,7 @@
         "field": "เรื่องที่จะติดตาม",
         "pickOne": "เลือกอันที่คุณหมายถึง",
         "saveFailed": "ติดตามเรื่องนั้นไม่ได้ ลองเรื่องอื่นดูนะ",
-        "another": "Follow another story {blank}"
+        "another": "ติดตามอีกเรื่องหนึ่ง {blank}"
       },
       "facts": {
         "suggestedByMera": "เมร่าแนะนำ",
@@ -391,13 +391,13 @@
         "thinking": "เมร่ากำลังหาหัวข้อ"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "ฉันยังอ่านข่าวจาก {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "คุณจะพบ สำรวจ ได้ที่นี่"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "เรื่องที่คุณติดตามจะอยู่ที่ เรื่องราว"
       }
     }
   },
@@ -1013,7 +1013,7 @@
     "restoreFailedAppStore": "เชื่อมต่อกับ App Store ไม่ได้ ลองอีกครั้ง",
     "restoreFailedPlayStore": "เชื่อมต่อกับ Google Play ไม่ได้ ลองอีกครั้ง",
     "redeemCode": "แลกรับโค้ด",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "แลกรับโค้ดบน Android",
     "redeemAndroidBody": "Google Play รับโค้ดโปรโมชันระหว่างการซื้อ แตะดูแพ็กเกจ เลือกแพ็กเกจ เปิดวิธีการชำระเงินในหน้าจอของ Google แตะแลกรับโค้ด แล้วกรอกโค้ดของคุณ",
     "billedElsewhere": "ค่าแพ็กเกจของคุณเรียกเก็บผ่านสโตร์ที่คุณซื้อแพ็กเกจ คุณเปลี่ยนแพ็กเกจหรือยกเลิกได้ที่นั่น"
   },
@@ -1795,7 +1795,7 @@
             "steps": {
               "0": "คุณคุยกับ เมร่า แล้วมันจะคอยฟังสิ่งที่คงอยู่ยาวนาน",
               "1": "คุณบอกมันออกมาเลย: 'ฉันย้ายไปลิสบอน'",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "คุณเพิ่มหรือลบได้เองที่ สำหรับคุณ ภายใต้ เกี่ยวกับคุณ"
             }
           },
           "to-topics": {
@@ -1820,11 +1820,11 @@
           },
           "importance": {
             "headline": "ข้อมูลบางส่วนสำคัญมากกว่า",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "เปิด สำหรับคุณ แล้วไปที่ เกี่ยวกับคุณ และแตะข้อเท็จจริง ในส่วน การตั้งค่า แสดงให้ฉันดู จะกำหนดว่าคุณเห็นข่าวของข้อเท็จจริงนั้นมากแค่ไหน เมนูด้านบนใช้แก้ไขหรือลบได้ ลองลดระดับลงก่อนที่จะลบ",
             "ask": "ฉันเปลี่ยนระดับความสำคัญของข้อมูลตัวหนึ่งของฉันได้อย่างไร?"
           },
           "your-profile": {
-            "body": "Everything เมร่า uses to find what affects you. Tap each one.",
+            "body": "ทุกอย่างที่เมร่าใช้ค้นหาสิ่งที่ส่งผลต่อคุณ แตะแต่ละรายการ",
             "headline": "โปรไฟล์ของคุณ",
             "reveal": {
               "facts": {
@@ -1840,7 +1840,7 @@
                 "text": "หัวข้อที่คุณปฏิเสธภายในข้อเท็จจริง เมร่า จะแสดงเรื่องเกี่ยวกับหัวข้อเหล่านี้น้อยลง"
               },
               "sources": {
-                "label": "Publications",
+                "label": "แหล่งข่าว",
                 "text": "สำนักข่าวในรายการโปรด สำนักข่าวที่คุณซ่อนจากฟีด และสำนักข่าวที่คุณจ่ายเงินให้"
               }
             }
@@ -1866,9 +1866,9 @@
         "subtitle": "ที่สตรีย์วันใหญ่อยู่ และพวกเขาเลื่อนไป",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories เมร่า picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "ฟีดเดียว",
+            "body": "ฟีดแสดงเรื่องราวที่เมร่าเลือกให้คุณ โดยเรื่องที่เกี่ยวข้องที่สุดจะอยู่ด้านบน ข้อเท็จจริงแต่ละอย่างมีหน้าของตัวเองภายใต้ เกี่ยวกับคุณ แท็บ เรื่องราว เก็บเรื่องที่คุณติดตามไว้",
+            "ask": "ฉันจะหาเรื่องราวของข้อเท็จจริงหนึ่งอย่างได้ที่ไหน"
           },
           "nothing-removed": {
             "headline": "ไม่มีการลบเลย",
@@ -1916,8 +1916,8 @@
           },
           "quiet-by-design": {
             "headline": "ฟีดที่เงียบโดยตั้งใจ",
-            "body": "While เมร่า reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when เมร่า is reading?"
+            "body": "ขณะที่เมร่ากำลังอ่าน สัญลักษณ์ของเมร่าด้านบนของฟีดจะเคลื่อนไหว และมีเส้นบางๆ เติมเต็มใต้หัวข้อ ทั้งสองอย่างจะหยุดเมื่ออ่านเสร็จ",
+            "ask": "ฉันจะรู้ได้อย่างไรว่าเมร่ากำลังอ่านอยู่"
           }
         }
       },
@@ -2101,8 +2101,8 @@
             "headline": "แหล่งข่าวอยู่ที่ไหน",
             "body": "หน้าเดียวสำหรับทุกสำนักข่าวที่คุณเลือกไว้",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "สำหรับคุณ แล้วไปที่ การตั้งค่า แล้วไปที่ แหล่งข่าว",
+              "1": "การกด \"ไม่แสดง\" ในเมนู ••• ของบทความจะมีผลทันที และสามารถกดเลิกทำได้ จากนั้นแหล่งข่าวนั้นจะแสดงใน แหล่งข่าว"
             },
             "ask": "ฉันจัดการแหล่งข่าวที่เห็นไป?"
           },
@@ -2135,7 +2135,7 @@
             "steps": {
               "0": "ดาว: แสดงขึ้นไปอยู่ด้านบน",
               "1": "ไม่แสดง: ซ่อนจากฟีดของคุณ",
-              "2": "You can clear either one in Publications."
+              "2": "คุณลบอย่างใดอย่างหนึ่งได้ในแหล่งข่าว"
             },
             "sort": {
               "buckets": {
@@ -2155,12 +2155,12 @@
         "subtitle": "'ไม่สนใจ' ทำงานอย่างไร",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "มีสามที่ให้ดู",
+            "body": "สิ่งที่คุณซ่อนไว้มีอยู่สามที่",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "คำและสิ่งที่คุณซ่อนไว้ อยู่ที่ สำหรับคุณ การตั้งค่า การเปลี่ยนแปลงในโปรไฟล์ของคุณ",
+              "1": "หัวข้อที่คุณเห็นน้อยลง เปิดข้อเท็จจริง แล้วไปที่ หัวข้อ แล้วไปที่ แสดงน้อยลงของ",
+              "2": "แหล่งข่าวที่คุณทำเครื่องหมายว่าไม่แสดง อยู่ที่ สำหรับคุณ การตั้งค่า แหล่งข่าว"
             },
             "ask": "ฉันเห็นทุกอย่างที่ฉันกรองออกไป?"
           },
@@ -2173,7 +2173,7 @@
             "body": "คุณต้องการหยุดการได้ยินเกี่ยวกับสถานที่หนึ่งโดยเฉพาะ สิ่งใดที่ทำงานจริง ๆ?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "เปิดข้อเท็จจริงแล้วพิมพ์สถานที่ภายใต้ แสดงน้อยลงของ",
                 "feedback": "ที่ได้เก็บไว้เป็นคำแทนสถานที่ มีประโยชน์ แต่หลวมกว่าความหมาย"
               },
               "from-an-article": {
@@ -2184,14 +2184,14 @@
           },
           "typed-is-words-only": {
             "headline": "ตัวกรองพิมพ์คำ",
-            "body": "Open a fact and type a phrase under Show less of. เมร่า catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "เปิดข้อเท็จจริงแล้วพิมพ์วลีภายใต้ แสดงน้อยลงของ เมร่าจะจับคำเหล่านั้นทุกที่ที่ปรากฏ แต่ไม่สามารถจับคู่สถานที่หรือแหล่งข่าวได้ เพราะชื่อที่พิมพ์มักไม่ตรงกับชื่อที่บันทึกไว้เป๊ะ"
           },
           "soft-fades-hard-stays": {
             "headline": "บางส่วนซีดจางบ้างอยู่",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "ระยะเวลาของแต่ละอย่างขึ้นอยู่กับวิธีที่คุณขอ",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to เมร่า in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "คำขอแบบอ่อน \"น้อยลงอีกหน่อย\" ที่บอกเมร่าในแชตหรือบนเรื่องราว จะหมดอายุหลัง 30 วัน",
+              "after": "\"ไม่แสดงสิ่งนี้เลย\" สิ่งใดก็ตามที่พิมพ์ภายใต้ แสดงน้อยลงของ และแหล่งข่าวที่ไม่แสดง จะคงอยู่จนกว่าคุณจะลบออก"
             },
             "ask": "สิ่งที่ฉันกรองออกไปเคยกลับมาไหม?"
           }
@@ -2254,10 +2254,10 @@
           },
           "take-it-back": {
             "headline": "และส่วนใหญ่ที่สามารถทำให้กลับมา",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "หากต้องการดูการเปลี่ยนแปลงของคุณ ให้เปิด สำหรับคุณ แล้วไปที่ การตั้งค่า แล้วไปที่ การเปลี่ยนแปลงในโปรไฟล์ของคุณ",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. เมร่า warns you first."
+              "before": "แสดงหัวข้อนี้มากขึ้น แสดงน้อยลงของ หัวข้อใหม่ หรือตัวกรองที่ถูกลบ แตะ เลิกทำ แล้วทุกอย่างจะกลับไปเหมือนเดิม",
+              "after": "การลบหรือแก้ไขข้อเท็จจริงไม่สามารถเลิกทำได้ เมร่าจะเตือนคุณก่อน"
             },
             "ask": "ฉันจะย้อนการเปลี่ยนแปลงที่ เมร่า ทำกับโปรไฟล์ของฉันได้อย่างไร?"
           }
@@ -2310,8 +2310,8 @@
             "ask": "เมื่อเปิดค้นหาเว็บในแชท เซิร์ฟเวอร์ของเมร่าอ่านอะไรได้บ้าง?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "บันทึกการเปลี่ยนแปลงอยู่ที่ไหน",
+            "body": "เปิด สำหรับคุณ แล้วไปที่ การตั้งค่า แล้วไปที่ การเปลี่ยนแปลงในโปรไฟล์ของคุณ การเปลี่ยนแปลงล่าสุดจะอยู่ด้านบนสุด แตะ เลิกทำ เพื่อย้อนการเปลี่ยนแปลงหนึ่งรายการ ดูที่นี่หากฟีดของคุณเริ่มรู้สึกไม่ถูกต้อง",
             "ask": "ฉันเห็นว่าอะไรบ้างที่ได้เปลี่ยนโปรไฟล์ของฉัน?"
           }
         }
@@ -2830,8 +2830,8 @@
       "saved": "บันทึกแล้ว",
       "stats": "กิจกรรม",
       "inbox": "กล่องรับ",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "เกี่ยวกับคุณ",
+      "config": "การตั้งค่า"
     },
     "pillA11y": "{{label}} {{index}} จาก {{count}}",
     "pillNewA11y": "{{label}} มีอัปเดตใหม่ {{index}} จาก {{count}}",
@@ -3167,7 +3167,7 @@
   "explainer": {
     "feed": {
       "p1": "ข่าวที่เลือกให้คุณจากข้อเท็จจริงที่ เมร่า รู้เกี่ยวกับคุณ การ์ดแต่ละใบบอกว่าข้อเท็จจริงใดนำข่าวนั้นมา และเหตุผลที่มันอยู่ตรงนี้",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "ทุกเรื่องราวอยู่ในฟีดเดียว แท็บ เรื่องราว เก็บเรื่องที่คุณติดตามไว้"
     },
     "stories": {
       "p1": "เรื่องที่คุณเลือกติดตาม แต่ละเรื่องจะรวบรวมบทความใหม่ไปเรื่อย ๆ เมื่อเรื่องพัฒนาขึ้น และแสดงสิ่งที่ใหม่ตั้งแต่ครั้งล่าสุดที่คุณเปิดดู",
@@ -3429,15 +3429,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} สูง",
+    "medium": "{{n}} กลาง",
+    "low": "{{n}} ต่ำ",
+    "unread": "{{n}} ยังไม่ได้อ่าน",
+    "newest": "ข่าวล่าสุด {{time}}",
+    "nothingNew": "ไม่มีข่าวใหม่",
+    "lastNew": "ข่าวใหม่ล่าสุด {{time}}",
+    "ends": "สิ้นสุด {{date}}",
+    "highOnly": "เฉพาะข่าวสำคัญสูง",
+    "mediumUp": "กลางและสูง"
   }
 }

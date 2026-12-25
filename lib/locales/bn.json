@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "অ্যাপ স্টোরে পৌঁছানো যায়নি। আবার চেষ্টা করুন।",
     "restoreFailedPlayStore": "গুগল প্লেতে পৌঁছানো যায়নি। আবার চেষ্টা করুন।",
     "redeemCode": "কোড রিডিম করুন",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Android-এ কোড রিডিম করুন",
     "redeemAndroidBody": "Google Play কেনাকাটার ভেতরেই প্রোমো কোড নেয়। “View plans” ট্যাপ করুন, একটি প্ল্যান বেছে নিন, Google-এর স্ক্রিনে পেমেন্ট পদ্ধতি খুলুন, “Redeem code” ট্যাপ করুন এবং আপনার কোড লিখুন।",
     "billedElsewhere": "আপনি যে অ্যাপ স্টোর থেকে প্ল্যানটি কিনেছেন, সেটির মাধ্যমেই এর বিল হয়। আপনি সেখানেই এটি পরিবর্তন বা বাতিল করতে পারবেন।"
   },
@@ -722,7 +722,7 @@
         "field": "অনুসরণ করার একটি গল্প",
         "pickOne": "যেটি বোঝাচ্ছেন সেটি বেছে নিন।",
         "saveFailed": "এটি অনুসরণ করা যায়নি। অন্যটি চেষ্টা করুন।",
-        "another": "Follow another story {blank}"
+        "another": "আরেকটি গল্প অনুসরণ করুন {blank}"
       },
       "facts": {
         "suggestedByMera": "মেরার পরামর্শ",
@@ -768,13 +768,13 @@
         "thinking": "মেরা বিষয় খুঁজছে"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "আমি {blank} থেকেও খবর পড়ি"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "আপনার অন্বেষণ এখানে পাবেন"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "আপনার অনুসরণ করা গল্পগুলো এখানে থাকে"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "আপনি মেরার সাথে কথা বলেন, আর সে দীর্ঘস্থায়ী বিষয়গুলো শুনে রাখে।",
               "1": "আপনি সরাসরি বলেন: \"আমি লিসবনে চলে গেছি।\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "আপনি নিজে আপনার জন্য পাতায়, আপনার সম্পর্কে অংশের নিচে এগুলো যোগ বা মুছতে পারেন।"
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "কিছু তথ্য অন্যগুলোর চেয়ে বেশি গুরুত্বপূর্ণ",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "আপনার জন্য খুলুন, তারপর আপনার সম্পর্কে, এবং একটি তথ্যে ট্যাপ করুন। সেটিংস-এর অধীনে আমাকে দেখাও ঠিক করে দেয় তার খবর আপনি কতটা দেখবেন। উপরের মেনু থেকে এটি সম্পাদনা বা মুছে ফেলা যায়। মুছে ফেলার আগে একটি কম স্তর চেষ্টা করুন।",
             "ask": "একটি তথ্যের গুরুত্ব কীভাবে বদলাব?"
           },
           "your-profile": {
-            "body": "Everything মেরা uses to find what affects you. Tap each one.",
+            "body": "আপনাকে কী প্রভাবিত করে তা খুঁজে পেতে মেরা যা কিছু ব্যবহার করে, সবই এখানে। প্রতিটিতে ট্যাপ করুন।",
             "headline": "আপনার প্রোফাইল",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "একটি তথ্যের ভেতরে যেসব বিষয় আপনি বাদ দিয়েছেন। মেরা সেসব বিষয়ে কম খবর দেখায়।"
               },
               "sources": {
-                "label": "Publications",
+                "label": "প্রকাশনা",
                 "text": "আপনার পছন্দের প্রকাশনা, যেগুলো আপনি ফিড থেকে লুকিয়েছেন, আর যেগুলোর জন্য আপনি অর্থ দেন।"
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "দিনের খবরগুলো কোথায় থাকে, আর সেগুলো কীভাবে সরে।",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories মেরা picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "একটাই ফিড",
+            "body": "ফিড দেখায় মেরা আপনার জন্য যে গল্পগুলো বেছেছে, সবচেয়ে প্রাসঙ্গিকগুলো উপরের দিকে থাকে। প্রতিটি তথ্যের নিজস্ব পাতা আছে আপনার সম্পর্কে অংশের নিচে। গল্প ট্যাবে থাকে আপনি যেগুলো অনুসরণ করেন।",
+            "ask": "একটি তথ্যের গল্পগুলো কোথায় পাব?"
           },
           "nothing-removed": {
             "headline": "কিছুই কখনো মুছে যায় না",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "ইচ্ছাকৃতভাবে শান্ত একটি ফিড",
-            "body": "While মেরা reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when মেরা is reading?"
+            "body": "মেরা পড়ার সময় ফিডের উপরে এর চিহ্ন নড়াচড়া করে, আর শিরোনামের নিচে একটি পাতলা রেখা ভরে যায়। কাজ শেষ হলে দুটোই থেমে যায়।",
+            "ask": "মেরা কখন পড়ছে তা আমি কীভাবে বুঝব?"
           },
           "caught-up": {
             "headline": "ফুরিয়ে গেলে সমস্যা নেই",
@@ -2248,8 +2248,8 @@
             "headline": "সূত্রগুলো কোথায় থাকে",
             "body": "আপনার বেছে নেওয়া প্রতিটি প্রকাশনার জন্য একটি স্ক্রিন।",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "আপনার জন্য, তারপর সেটিংস, তারপর প্রকাশনা।",
+              "1": "কোনো নিবন্ধের ••• মেনুতে \"পছন্দের নয়\" সঙ্গে সঙ্গে কাজ করে, আর পূর্বাবস্থায় ফিরুন দিয়ে ফেরানো যায়। এরপর প্রকাশনাটি প্রকাশনা-তে দেখানো হয়।"
             },
             "ask": "কোন সূত্রগুলো আমি দেখব তা কোথায় পরিচালনা করব?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "তারকা: উপরের দিকে দেখানো হয়।",
               "1": "পছন্দ নয়: আপনার ফিড থেকে লুকানো।",
-              "2": "You can clear either one in Publications."
+              "2": "আপনি প্রকাশনা থেকে যেকোনো একটি সাফ করতে পারেন।"
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "\"আগ্রহী নই\" আসলে কীভাবে কাজ করে।",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "দেখার জন্য তিনটি জায়গা",
+            "body": "আপনি যা আটকে রেখেছেন তা তিনটি জায়গায় আছে।",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "যা লুকিয়েছেন সেই শব্দ ও বিষয়: আপনার জন্য, সেটিংস, আপনার প্রোফাইলের পরিবর্তন।",
+              "1": "যে টপিক কম দেখেন: একটি তথ্য খুলুন, তারপর টপিক, তারপর এর কম দেখান।",
+              "2": "যে প্রকাশনাগুলো পছন্দের নয় হিসেবে চিহ্নিত করেছেন: আপনার জন্য, সেটিংস, প্রকাশনা।"
             },
             "ask": "আমি যা ছেঁকে বাদ দিয়েছি সবকিছু কোথায় দেখতে পারি?"
           },
@@ -2320,7 +2320,7 @@
             "body": "আপনি একটি নির্দিষ্ট জায়গার কথা শোনা বন্ধ করতে চান। আসলে কী কাজ করে?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "একটি তথ্য খুলুন এবং এর কম দেখান-এর অধীনে জায়গাটি টাইপ করুন",
                 "feedback": "সেটি জায়গা হিসেবে নয়, শব্দ হিসেবে সংরক্ষিত হয়। কাজের, তবে আপনি যা চেয়েছিলেন তার চেয়ে ঢিলেঢালা।"
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "লেখা ফিল্টার শুধু শব্দ",
-            "body": "Open a fact and type a phrase under Show less of. মেরা catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "একটি তথ্য খুলুন এবং এর কম দেখান-এর অধীনে একটি বাক্যাংশ টাইপ করুন। সেই শব্দগুলো যেখানেই আসুক মেরা ধরে ফেলে। জায়গা বা সূত্র মেলাতে পারে না, কারণ টাইপ করা নাম প্রায়ই সংরক্ষিত নামের হুবহু মিল হয় না।"
           },
           "soft-fades-hard-stays": {
             "headline": "কিছু মিলিয়ে যায়, কিছু থেকে যায়",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "এটি কতক্ষণ থাকে তা নির্ভর করে আপনি কীভাবে চেয়েছেন তার ওপর।",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to মেরা in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "নরম \"এটা একটু কম\", চ্যাটে বা কোনো গল্পে মেরাকে বললে, ৩০ দিন পর থেমে যায়।",
+              "after": "\"এটি কখনো দেখাবেন না\", এর কম দেখান-এর অধীনে টাইপ করা যা কিছু এবং পছন্দের নয় প্রকাশনাগুলো আপনি সরিয়ে না দেওয়া পর্যন্ত থাকে।"
             },
             "ask": "আমি যা ছেঁকে বাদ দিই তা কি কখনো ফিরে আসে?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "আর এর বেশিরভাগই ফিরিয়ে নেওয়া যায়",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "আপনার পরিবর্তনগুলো দেখতে, আপনার জন্য, তারপর সেটিংস, তারপর আপনার প্রোফাইলের পরিবর্তন খুলুন।",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. মেরা warns you first."
+              "before": "একটি বিষয় বেশি দেখান, এর কম দেখান, নতুন টপিক বা সরানো ফিল্টার: পূর্বাবস্থায় ফিরুন-এ ট্যাপ করলে আগের মতো ফিরে যায়।",
+              "after": "কোনো তথ্য মুছে ফেললে বা আপডেট করলে তা পূর্বাবস্থায় ফেরানো যায় না। মেরা আগে আপনাকে সতর্ক করে।"
             },
             "ask": "মেরা আমার প্রোফাইলের কিছু বদলালে আমি কীভাবে তা ফিরিয়ে নেব?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "চ্যাটে ওয়েব সার্চ চালু থাকলে মেরার সার্ভার কী পড়তে পারে?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "পরিবর্তনের লগ কোথায়",
+            "body": "আপনার জন্য, তারপর সেটিংস, তারপর আপনার প্রোফাইলের পরিবর্তন খুলুন। সবচেয়ে নতুন পরিবর্তনটি সবার উপরে থাকে। কোনো পরিবর্তন উল্টাতে পূর্বাবস্থায় ফিরুন-এ ট্যাপ করুন। ফিড ভুল মনে হতে শুরু করলে এখানে দেখুন।",
             "ask": "কী আমার প্রোফাইল বদলাচ্ছে তা আমি কীভাবে দেখব?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "সংরক্ষিত",
       "stats": "কার্যকলাপ",
       "inbox": "ইনবক্স",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "আপনার সম্পর্কে",
+      "config": "সেটিংস"
     },
     "pillA11y": "{{label}}, {{count}} এর মধ্যে {{index}}",
     "pillNewA11y": "{{label}}, নতুন আপডেট, {{count}} এর মধ্যে {{index}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "আপনার সম্পর্কে মেরা যেসব তথ্য জানে সেগুলোর ভিত্তিতে আপনার জন্য বাছাই করা খবর। প্রতিটি কার্ডে বলা থাকে কোন তথ্যের কারণে এটি এসেছে এবং কেন এসেছে।",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "সব গল্প একটাই ফিডে থাকে। গল্প ট্যাবে থাকে আপনি যেগুলো অনুসরণ করেন।"
     },
     "stories": {
       "p1": "আপনি যেগুলো অনুসরণ করতে বেছেছেন সেই খবরগুলো। প্রতিটি খবর বিকাশের সাথে সাথে নতুন নিবন্ধ জমা করতে থাকে, এবং আপনি শেষবার দেখার পর থেকে কী নতুন তা দেখায়।",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} বেশি",
+    "medium": "{{n}} মাঝারি",
+    "low": "{{n}} কম",
+    "unread": "{{n}}টি অপঠিত",
+    "newest": "সবচেয়ে নতুন {{time}}",
+    "nothingNew": "নতুন কিছু নেই",
+    "lastNew": "শেষ নতুনটি {{time}}",
+    "ends": "শেষ হবে {{date}}",
+    "highOnly": "শুধু বেশি গুরুত্বপূর্ণ",
+    "mediumUp": "মাঝারি ও বেশি"
   }
 }

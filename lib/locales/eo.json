@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Ne povis atingi la App Store. Provu denove.",
     "restoreFailedPlayStore": "Ne povis atingi Google Play. Provu denove.",
     "redeemCode": "Uzi kodon",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Aktivigi kodon en Android",
     "redeemAndroidBody": "Google Play akceptas promokodojn ene de la aĉeto. Tuŝu Vidi planojn, elektu planon, malfermu la pagmanieron sur la ekrano de Google, tuŝu Elspezi kodon kaj enigu vian kodon.",
     "billedElsewhere": "Via abono estas fakturata per la aplikaĵbutiko, kie vi aĉetis ĝin. Vi povas ŝanĝi aŭ nuligi ĝin tie."
   },
@@ -242,7 +242,7 @@
     "show": {
       "all": "Ĉiuj",
       "picks": "Elektoj de Mera",
-      "unread": "Ankoraŭ ne legitaj de Mera",
+      "unread": "Ne legitaj de Mera",
       "a11y": "Montras {{show}}",
       "announce_one": "Montras {{show}}, {{formatted}} artikolo",
       "announce_other": "Montras {{show}}, {{formatted}} artikoloj",
@@ -722,7 +722,7 @@
         "field": "Temo por sekvi",
         "pickOne": "Elektu la unu, kiun vi celas.",
         "saveFailed": "Ne eblis sekvi tion. Provu alian.",
-        "another": "Follow another story {blank}"
+        "another": "Mi volas sekvi alian {blank}"
       },
       "facts": {
         "suggestedByMera": "Proponite de Mera",
@@ -768,13 +768,13 @@
         "thinking": "Mera serĉas temojn"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Mi ankaŭ legas novaĵojn el {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Ĉi tie troviĝas via Esplori"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Viaj sekvataj rakontoj troviĝas ĉi tie"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "Vi parolas kun Mera kaj ĝi aŭskultas la daŭrajn detalojn.",
               "1": "Vi diras rekte: \"Mi translokiĝis al Lisbono.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Vi mem aldonas aŭ forigas ilin en Por vi, sub Pri vi."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "Kelkaj faktoj gravas pli ol aliaj",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Malfermu Por vi, poste Pri vi, kaj tuŝu fakton. Sub Agordoj, Montru al mi difinas, kiom da ĝiaj novaĵoj vi vidas. La menuo supre redaktas aŭ forigas ĝin. Provu pli malaltan nivelon antaŭ ol forigi ĝin.",
             "ask": "Kiel mi ŝanĝas, kiom grava estas unu el miaj faktoj?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Ĉio, per kio Mera trovas, kio vin koncernas. Tuŝu ĉiun el ili.",
             "headline": "Via profilo",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "Temoj, kiujn vi malŝaltis ene de fakto. Mera montras malpli da artikoloj pri ili."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publikaĵoj",
                 "text": "Gazetoj, kiujn vi preferas, tiuj, kiujn vi kaŝis el via fluo, kaj tiuj, por kiuj vi pagas."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "Kie la artikoloj de la tago troviĝas, kaj kiel ili moviĝas.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Unu Fluo",
+            "body": "La Fluo montras la rakontojn, kiujn Mera elektis por vi, la plej gravajn proksime al la supro. Ĉiu fakto havas propran paĝon sub Pri vi. La langeto Rakontoj enhavas la rakontojn, kiujn vi sekvas.",
+            "ask": "Kie mi trovas la rakontojn por unu fakto?"
           },
           "nothing-removed": {
             "headline": "Nenio iam forigiĝas",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Trankvila fluo intence",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Dum Mera legas, ĝia marko supre en la Fluo moviĝas, kaj maldika linio plenigas sub la kapo. Ambaŭ ĉesas kiam ĝi finiĝas.",
+            "ask": "Kiel mi povas scii, kiam Mera legas?"
           },
           "caught-up": {
             "headline": "Elĉerpiĝi estas bone",
@@ -2248,8 +2248,8 @@
             "headline": "Kie troviĝas fontoj",
             "body": "Unu ekrano por ĉiu gazetejo, kiun vi elektis.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Por vi, poste Agordoj, poste Publikaĵoj.",
+              "1": "\"Ne preferata\" en la menuo ••• de artikolo funkcias tuj, kun Malfari. La publikaĵo poste aperas en Publikaĵoj."
             },
             "ask": "Kie mi administras, kiujn fontojn mi vidas?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "Stelo: montrata pli supre.",
               "1": "Ne preferata: kaŝita el via fluo.",
-              "2": "You can clear either one in Publications."
+              "2": "Vi povas forigi ajnan el ili en Publikaĵoj."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "Kiel “ne interesas” efektive funkcias.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tri lokoj por serĉi",
+            "body": "Tio, kion vi retenas, troviĝas en tri lokoj.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Vortoj kaj aferoj, kiujn vi kaŝis: Por vi, Agordoj, Ŝanĝoj al via profilo.",
+              "1": "Temoj, kiujn vi vidas malpli: malfermu faktoon, poste Temoj, poste Montru malpli de.",
+              "2": "Publikaĵoj, kiujn vi markis Ne preferata: Por vi, Agordoj, Publikaĵoj."
             },
             "ask": "Kie mi povas vidi ĉion, kion mi filtris?"
           },
@@ -2320,7 +2320,7 @@
             "body": "Vi volas ĉesi aŭdi pri unu certa loko. Kio efektive funkcias?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Malfermu faktoon kaj tajpu la lokon sub Montru malpli de",
                 "feedback": "Tio konserviĝas kiel vortoj prefere ol kiel loko. Utila, sed pli malstrikta ol vi intencis."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Tajpitaj filtriloj estas vortoj",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Malfermu faktoon kaj tajpu frazon sub Montru malpli de. Mera kaptas tiujn vortojn kie ajn ili aperas. Ĝi ne povas kongrui kun loko aŭ fonto, ĉar tajpita nomo malofte estas la ĝuste konservita."
           },
           "soft-fades-hard-stays": {
             "headline": "Iuj forvelkas, iuj restas",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Kiom longe ĉiu daŭras dependas de tio, kiel vi petis.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Milda \"iom malpli de ĉi tio\", dirita al Mera en babilo aŭ ĉe rakonto, ĉesas post 30 tagoj.",
+              "after": "\"Neniam montru ĉi tion\", ĉio tajpita sub Montru malpli de kaj Ne preferataj publikaĵoj restas, ĝis vi forigas ilin."
             },
             "ask": "Ĉu la aferoj, kiujn mi filtras, iam revenas?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Kaj plejparto el tio povas esti malfarita",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Por vidi viajn ŝanĝojn, malfermu Por vi, poste Agordoj, poste Ŝanĝoj al via profilo.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Montri pli da temo, Montru malpli de, nova temo aŭ forigita filtrilo: tuŝu Malfari kaj ĝi revenas kiel antaŭe.",
+              "after": "Forigi aŭ ĝisdatigi faktoon ne eblas malfari. Mera avertas vin unue."
             },
             "ask": "Kiel mi malfaras ion, kion Mera ŝanĝis en mia profilo?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "Kion la servilo de Mera povas legi, kiam retserĉo en babilado estas ŝaltita?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Kie troviĝas la protokolo de ŝanĝoj",
+            "body": "Malfermu Por vi, poste Agordoj, poste Ŝanĝoj al via profilo. La plej nova ŝanĝo estas unue. Tuŝu Malfari por inversigi unu. Rigardu ĉi tie, se via Fluo komencas ŝajni malĝusta.",
             "ask": "Kiel mi vidas, kio ŝanĝas mian profilon?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "Konservitaj",
       "stats": "Agado",
       "inbox": "Enirkesto",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Pri vi",
+      "config": "Agordoj"
     },
     "pillA11y": "{{label}}, {{index}} el {{count}}",
     "pillNewA11y": "{{label}}, novaj ĝisdatigoj, {{index}} el {{count}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Novaĵoj elektitaj por vi el la faktoj, kiujn Mera scias pri vi. Ĉiu karto diras, kiu fakto alportis ĝin kaj kial ĝi estas ĉi tie.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Ĉiu rakonto troviĝas en unu Fluo. Rakontoj enhavas tiujn, kiujn vi sekvas."
     },
     "stories": {
       "p1": "Rakontoj, kiujn vi elektis sekvi. Ĉiu daŭre kolektas novajn artikolojn dum ĝi evoluas, kaj montras, kio estas nova depost la lasta fojo, kiam vi rigardis ĝin.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "Alta: {{n}}",
+    "medium": "Meza: {{n}}",
+    "low": "Malalta: {{n}}",
+    "unread": "Nelegitaj: {{n}}",
+    "newest": "Plej nova {{time}}",
+    "nothingNew": "Nenio nova",
+    "lastNew": "Lasta nova {{time}}",
+    "ends": "finiĝas {{date}}",
+    "highOnly": "Nur altaj",
+    "mediumUp": "Mezaj kaj altaj"
   }
 }

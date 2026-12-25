@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Не атрымалася звязацца з App Store. Паспрабуйце яшчэ раз.",
     "restoreFailedPlayStore": "Не атрымалася звязацца з Google Play. Паспрабуйце яшчэ раз.",
     "redeemCode": "Актываваць код",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Як актываваць код на Android",
     "redeemAndroidBody": "Google Play прымае промакоды непасрэдна пры пакупцы. Націсніце «Паглядзець тарыфы», абярыце тарыф, адкрыйце спосаб аплаты на экране Google, націсніце «Актываваць код» і ўвядзіце свой код.",
     "billedElsewhere": "Аплата вашай падпіскі праходзіць праз краму праграм, у якой вы яе купілі. Змяніць або скасаваць яе можна там."
   },
@@ -260,7 +260,7 @@
     "show": {
       "all": "Усе",
       "picks": "Выбар Мера",
-      "unread": "Яшчэ не прачытала Мера",
+      "unread": "Не чытала Мера",
       "a11y": "Паказваецца: {{show}}",
       "announce_one": "Паказваецца: {{show}}, {{formatted}} артыкул",
       "announce_few": "Паказваецца: {{show}}, {{formatted}} артыкулы",
@@ -782,7 +782,7 @@
         "field": "Гісторыя для сачэння",
         "pickOne": "Выберыце тую, што маеце на ўвазе.",
         "saveFailed": "Не атрымалася гэта захаваць. Паспрабуйце іншую.",
-        "another": "Follow another story {blank}"
+        "another": "Сачыць за іншай гісторыяй {blank}"
       },
       "facts": {
         "suggestedByMera": "Прапанавала Мера",
@@ -828,13 +828,13 @@
         "thinking": "Мера шукае тэмы"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Я таксама чытаю навіны ў {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Свой Агляд вы знойдзеце тут"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Вашыя адсочаныя гісторыі захоўваюцца тут"
       }
     }
   },
@@ -2038,7 +2038,7 @@
             "steps": {
               "0": "Вы размаўляеце з Мера, і яна ловіць тое, што застаецца надоўга.",
               "1": "Вы кажаце прама: «Я пераехаў у Вільню».",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Вы самі дадаеце або выдаляеце іх у «Для вас», у раздзеле «Пра вас»."
             }
           },
           "to-topics": {
@@ -2063,11 +2063,11 @@
           },
           "importance": {
             "headline": "Адны факты важныя больш за іншыя",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Адкрыйце «Для вас», потым «Пра вас» і націсніце на факт. У «Наладах» пункт «Паказваць» вызначае, колькі навін па ім вы бачыце. Меню ўверсе змяняе або выдаляе факт. Спачатку паспрабуйце ніжэйшы ўзровень, а потым выдаляйце.",
             "ask": "Як змяніць важнасць аднаго з маіх фактаў?"
           },
           "your-profile": {
-            "body": "Everything Мера uses to find what affects you. Tap each one.",
+            "body": "Усё, што Мера выкарыстоўвае, каб знайсці, што на вас уплывае. Націсніце на кожны пункт.",
             "headline": "Ваш профіль",
             "reveal": {
               "facts": {
@@ -2083,7 +2083,7 @@
                 "text": "Тэмы, ад якіх вы адмовіліся ў межах факта. Мера паказвае менш навін пра іх."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Выданні",
                 "text": "Выданні, якім вы аддаяце перавагу, тыя, што схавалі са стужкі, і тыя, за якія вы плаціце."
               }
             }
@@ -2109,9 +2109,9 @@
         "subtitle": "Дзе жывуць навіны дня і як яны рухаюцца.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Мера picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Адна Стужка",
+            "body": "У «Стужцы» паказаны навіны, якія Мера выбрала для вас, найбольш важныя ўверсе. Кожны факт мае сваю старонку ў «Пра вас». Укладка «Гісторыі» змяшчае навіны, на якія вы падпісаліся.",
+            "ask": "Дзе знайсці навіны па адным факце?"
           },
           "nothing-removed": {
             "headline": "Нічога ніколі не выдаляецца",
@@ -2155,8 +2155,8 @@
           },
           "quiet-by-design": {
             "headline": "Ціхая стужка наўмысна",
-            "body": "While Мера reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Мера is reading?"
+            "body": "Пакуль Мера чытае, значок уверсе «Стужкі» рухаецца, а пад загалоўкам запаўняецца тонкая лінія. Абедзве прыкметы спыняюцца, калі чытанне скончана.",
+            "ask": "Як зразумець, што Мера чытае?"
           },
           "caught-up": {
             "headline": "Нармальна, калі новае заканчваецца",
@@ -2344,8 +2344,8 @@
             "headline": "Дзе знаходзяцца крыніцы",
             "body": "Адзін экран для кожнага выдання, якое вы абралі.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "«Для вас», потым «Налады», потым «Выданні».",
+              "1": "Пункт «Не пераважаць» у меню ••• артыкула працуе адразу, з магчымасцю адмяніць. Выданне пасля з'яўляецца ў «Выданнях»."
             },
             "ask": "Дзе кіраваць тым, якія крыніцы я бачу?"
           },
@@ -2378,7 +2378,7 @@
             "steps": {
               "0": "Зорка: паказваецца вышэй.",
               "1": "Не пераважаць: схавана са стужкі.",
-              "2": "You can clear either one in Publications."
+              "2": "Абедзве можна скасаваць у «Выданнях»."
             },
             "sort": {
               "buckets": {
@@ -2398,12 +2398,12 @@
         "subtitle": "Як насамрэч працуе «не цікава».",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Тры месцы для пошуку",
+            "body": "Тое, што вы адфільтравалі, знаходзіцца ў трох месцах.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Словы і тэмы, якія вы схавалі: «Для вас», «Налады», «Змены вашага профілю».",
+              "1": "Тэмы, якія вы бачыце менш: адкрыйце факт, потым «Тэмы», потым «Паказваць менш пра».",
+              "2": "Выданні, пазначаныя як «Не пераважаць»: «Для вас», «Налады», «Выданні»."
             },
             "ask": "Дзе можна ўбачыць усё, што я адфільтраваў?"
           },
@@ -2416,7 +2416,7 @@
             "body": "Вы хочаце перастаць чуць пра адно канкрэтнае месца. Што насамрэч працуе?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Адкрыйце факт і ўпішыце месца ў «Паказваць менш пра»",
                 "feedback": "Гэта захоўваецца як словы, а не як месца. Карысна, але шырэй, чым вы мелі на ўвазе."
               },
               "from-an-article": {
@@ -2427,14 +2427,14 @@
           },
           "typed-is-words-only": {
             "headline": "Фільтры, набраныя ўручную, гэта словы",
-            "body": "Open a fact and type a phrase under Show less of. Мера catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Адкрыйце факт і ўпішыце фразу ў «Паказваць менш пра». Мера знаходзіць гэтыя словы ўсюды, дзе яны сустрэнуцца. Фільтр не можа супаставіць месца або выданне, бо напісаная назва рэдка супадае з захаванай дакладна."
           },
           "soft-fades-hard-stays": {
             "headline": "Нешта згасае, нешта застаецца",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Колькі доўга дзейнічае кожнае, залежыць ад таго, як вы папрасілі.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Мера in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Мяккае «трошкі менш гэтага», якое вы напісалі ў чат Мера ці на гісторыі, спыняецца праз 30 дзён.",
+              "after": "«Ніколі не паказваць гэта»: усё, што ўпісана ў «Паказваць менш пра», і выданні ў «Не пераважаць» застаюцца, пакуль вы іх не выдаліце."
             },
             "ask": "Ці вяртаецца тое, што я адфільтраваў?"
           }
@@ -2497,10 +2497,10 @@
           },
           "take-it-back": {
             "headline": "І большасць можна адмяніць",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Каб убачыць змены, адкрыйце «Для вас», потым «Налады», потым «Змены вашага профілю».",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Мера warns you first."
+              "before": "«Паказваць больш тэмы», «Паказваць менш пра», новая тэма або выдалены фільтр: націсніце «Адмяніць», і ўсё вернецца як было.",
+              "after": "Выдаліць або абнавіць факт нельга адмяніць. Мера папярэдзіць вас загадзя."
             },
             "ask": "Як адмяніць тое, што Мера змяніла ў маім профілі?"
           }
@@ -2553,8 +2553,8 @@
             "ask": "Што сервер Мера можа прачытаць, калі пошук у сеціве ў чаце ўключаны?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Дзе журнал змен",
+            "body": "Адкрыйце «Для вас», потым «Налады», потым «Змены вашага профілю». Самая новая змена ідзе першай. Націсніце «Адмяніць», каб адмяніць адну. Глядзіце сюды, калі Стужка пачне здавацца няправільнай.",
             "ask": "Як паглядзець, што мяняла мой профіль?"
           }
         }
@@ -2958,8 +2958,8 @@
       "saved": "Захаванае",
       "stats": "Актыўнасць",
       "inbox": "Уваходныя",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Пра вас",
+      "config": "Налады"
     },
     "pillA11y": "{{label}}, {{index}} з {{count}}",
     "pillNewA11y": "{{label}}, новыя абнаўленні, {{index}} з {{count}}",
@@ -3330,7 +3330,7 @@
   "explainer": {
     "feed": {
       "p1": "Навіны, адабраныя для вас па фактах, якія Мера ведае пра вас. Кожная картка паказвае, які факт яе прынёс і чаму яна тут.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Кожная навіна ёсць у адной «Стужцы». У «Гісторыях» змяшчаюцца тыя, на якія вы падпісаліся."
     },
     "stories": {
       "p1": "Гісторыі, за якімі вы вырашылі сачыць. Кожная працягвае збіраць новыя артыкулы па меры развіцця і паказвае, што з'явілася пасля вашага апошняга прагляду.",
@@ -3592,15 +3592,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "Высокі: {{n}}",
+    "medium": "Сярэдні: {{n}}",
+    "low": "Нізкі: {{n}}",
+    "unread": "Непрачытаных: {{n}}",
+    "newest": "Найноўшае {{time}}",
+    "nothingNew": "Нічога новага",
+    "lastNew": "Апошняе новае {{time}}",
+    "ends": "заканчваецца {{date}}",
+    "highOnly": "Толькі высокі",
+    "mediumUp": "Сярэдні і высокі"
   }
 }

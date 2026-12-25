@@ -2,221 +2,221 @@
   "af": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Oor jou",
+        "config": "Instellings"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} hoog",
+      "medium": "{{n}} gemiddeld",
+      "low": "{{n}} laag",
+      "unread": "{{n}} ongelees",
+      "newest": "Nuutste {{time}}",
+      "nothingNew": "Niks nuuts nie",
+      "lastNew": "Laaste nuwe een {{time}}",
+      "ends": "eindig {{date}}",
+      "highOnly": "Slegs hoog",
+      "mediumUp": "Gemiddeld en hoog"
     }
   },
   "ar": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "عنك",
+        "config": "الإعدادات"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} مرتفع",
+      "medium": "{{n}} متوسط",
+      "low": "{{n}} منخفض",
+      "unread": "غير مقروء: {{n}}",
+      "newest": "الأحدث {{time}}",
+      "nothingNew": "لا جديد",
+      "lastNew": "آخر جديد {{time}}",
+      "ends": "ينتهي {{date}}",
+      "highOnly": "المرتفع فقط",
+      "mediumUp": "متوسط ومرتفع"
     }
   },
   "be": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Пра вас",
+        "config": "Налады"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Высокі: {{n}}",
+      "medium": "Сярэдні: {{n}}",
+      "low": "Нізкі: {{n}}",
+      "unread": "Непрачытаных: {{n}}",
+      "newest": "Найноўшае {{time}}",
+      "nothingNew": "Нічога новага",
+      "lastNew": "Апошняе новае {{time}}",
+      "ends": "заканчваецца {{date}}",
+      "highOnly": "Толькі высокі",
+      "mediumUp": "Сярэдні і высокі"
     }
   },
   "bg": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Профил",
+        "config": "Настройки"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} високо",
+      "medium": "{{n}} средно",
+      "low": "{{n}} ниско",
+      "unread": "Непрочетени: {{n}}",
+      "newest": "Най-новата {{time}}",
+      "nothingNew": "Нищо ново",
+      "lastNew": "Последната нова {{time}}",
+      "ends": "завършва на {{date}}",
+      "highOnly": "Само високо",
+      "mediumUp": "Средно и високо"
     }
   },
   "bn": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "আপনার সম্পর্কে",
+        "config": "সেটিংস"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} বেশি",
+      "medium": "{{n}} মাঝারি",
+      "low": "{{n}} কম",
+      "unread": "{{n}}টি অপঠিত",
+      "newest": "সবচেয়ে নতুন {{time}}",
+      "nothingNew": "নতুন কিছু নেই",
+      "lastNew": "শেষ নতুনটি {{time}}",
+      "ends": "শেষ হবে {{date}}",
+      "highOnly": "শুধু বেশি গুরুত্বপূর্ণ",
+      "mediumUp": "মাঝারি ও বেশি"
     }
   },
   "ca": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Sobre tu",
+        "config": "Configuració"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} alta",
+      "medium": "{{n}} mitjana",
+      "low": "{{n}} baixa",
+      "unread": "{{n}} sense llegir",
+      "newest": "Més recent {{time}}",
+      "nothingNew": "Res de nou",
+      "lastNew": "Última novetat {{time}}",
+      "ends": "acaba el {{date}}",
+      "highOnly": "Només prioritat alta",
+      "mediumUp": "Mitjana i alta prioritat"
     }
   },
   "cs": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "O tobě",
+        "config": "Nastavení"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Vysoká: {{n}}",
+      "medium": "Střední: {{n}}",
+      "low": "Nízká: {{n}}",
+      "unread": "Nepřečtené: {{n}}",
+      "newest": "Nejnovější {{time}}",
+      "nothingNew": "Nic nového",
+      "lastNew": "Poslední novinka {{time}}",
+      "ends": "končí {{date}}",
+      "highOnly": "Jen vysoká",
+      "mediumUp": "Střední a vysoká"
     }
   },
   "cy": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Amdanoch chi",
+        "config": "Gosodiadau"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} uchel",
+      "medium": "{{n}} canolig",
+      "low": "{{n}} isel",
+      "unread": "{{n}} heb eu darllen",
+      "newest": "Y diweddaraf {{time}}",
+      "nothingNew": "Dim byd newydd",
+      "lastNew": "Yr un newydd olaf {{time}}",
+      "ends": "yn dod i ben {{date}}",
+      "highOnly": "Uchel yn unig",
+      "mediumUp": "Canolig ac uchel"
     }
   },
   "da": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Om dig",
+        "config": "Indstillinger"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Høj: {{n}}",
+      "medium": "Middel: {{n}}",
+      "low": "Lav: {{n}}",
+      "unread": "Ulæst: {{n}}",
+      "newest": "Nyeste: {{time}}",
+      "nothingNew": "Intet nyt",
+      "lastNew": "Seneste nyhed: {{time}}",
+      "ends": "slutter {{date}}",
+      "highOnly": "Kun høj",
+      "mediumUp": "Middel og høj"
     }
   },
   "de": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Über dich",
+        "config": "Einstellungen"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} hoch",
+      "medium": "{{n}} mittel",
+      "low": "{{n}} niedrig",
+      "unread": "{{n}} ungelesen",
+      "newest": "Neueste: {{time}}",
+      "nothingNew": "Nichts Neues",
+      "lastNew": "Letzte Neuigkeit: {{time}}",
+      "ends": "endet am {{date}}",
+      "highOnly": "Nur hoch",
+      "mediumUp": "Mittel und hoch"
     }
   },
   "el": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Σχετικά με σένα",
+        "config": "Ρυθμίσεις"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Υψηλό: {{n}}",
+      "medium": "Μέτριο: {{n}}",
+      "low": "Χαμηλό: {{n}}",
+      "unread": "Αδιάβαστα: {{n}}",
+      "newest": "Νεότερη {{time}}",
+      "nothingNew": "Τίποτα νέο",
+      "lastNew": "Τελευταία νέα {{time}}",
+      "ends": "λήγει {{date}}",
+      "highOnly": "Μόνο τα υψηλά",
+      "mediumUp": "Μέτρια και υψηλά"
     }
   },
   "en": {
@@ -242,961 +242,961 @@
   "eo": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Pri vi",
+        "config": "Agordoj"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Alta: {{n}}",
+      "medium": "Meza: {{n}}",
+      "low": "Malalta: {{n}}",
+      "unread": "Nelegitaj: {{n}}",
+      "newest": "Plej nova {{time}}",
+      "nothingNew": "Nenio nova",
+      "lastNew": "Lasta nova {{time}}",
+      "ends": "finiĝas {{date}}",
+      "highOnly": "Nur altaj",
+      "mediumUp": "Mezaj kaj altaj"
     }
   },
   "es": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Sobre ti",
+        "config": "Ajustes"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Alto: {{n}}",
+      "medium": "Medio: {{n}}",
+      "low": "Bajo: {{n}}",
+      "unread": "{{n}} sin leer",
+      "newest": "Más reciente: {{time}}",
+      "nothingNew": "Nada nuevo",
+      "lastNew": "Última novedad: {{time}}",
+      "ends": "termina el {{date}}",
+      "highOnly": "Solo prioridad alta",
+      "mediumUp": "Prioridad media y alta"
     }
   },
   "et": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Sinust",
+        "config": "Seaded"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} kõrge",
+      "medium": "{{n}} keskmine",
+      "low": "{{n}} madal",
+      "unread": "{{n}} lugemata",
+      "newest": "Uusim {{time}}",
+      "nothingNew": "Uudiseid pole",
+      "lastNew": "Viimane uudis {{time}}",
+      "ends": "lõpeb {{date}}",
+      "highOnly": "Ainult kõrge",
+      "mediumUp": "Keskmine ja kõrge"
     }
   },
   "fa": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "دربارهٔ تو",
+        "config": "تنظیمات"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} زیاد",
+      "medium": "{{n}} متوسط",
+      "low": "{{n}} کم",
+      "unread": "{{n}} نخوانده",
+      "newest": "جدیدترین {{time}}",
+      "nothingNew": "چیز تازه‌ای نیست",
+      "lastNew": "آخرین خبر تازه {{time}}",
+      "ends": "تا {{date}}",
+      "highOnly": "فقط اولویت زیاد",
+      "mediumUp": "متوسط و زیاد"
     }
   },
   "fi": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Tietoa sinusta",
+        "config": "Asetukset"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} korkea",
+      "medium": "{{n}} keskitaso",
+      "low": "{{n}} matala",
+      "unread": "{{n}} lukematonta",
+      "newest": "Uusin {{time}}",
+      "nothingNew": "Ei uutta",
+      "lastNew": "Viimeisin uusi {{time}}",
+      "ends": "päättyy {{date}}",
+      "highOnly": "Vain korkea",
+      "mediumUp": "Keskitaso ja korkea"
     }
   },
   "fr": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "À propos de vous",
+        "config": "Réglages"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Élevé : {{n}}",
+      "medium": "Moyen : {{n}}",
+      "low": "Faible : {{n}}",
+      "unread": "Non lus : {{n}}",
+      "newest": "Le plus récent {{time}}",
+      "nothingNew": "Rien de nouveau",
+      "lastNew": "Dernier ajout {{time}}",
+      "ends": "se termine le {{date}}",
+      "highOnly": "Priorité haute seulement",
+      "mediumUp": "Priorités moyenne et élevée"
     }
   },
   "ga": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Fút féin",
+        "config": "Cumraíocht"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} ard",
+      "medium": "{{n}} meán",
+      "low": "{{n}} íseal",
+      "unread": "{{n}} neamhléite",
+      "newest": "Is nuaí {{time}}",
+      "nothingNew": "Gan aon rud nua",
+      "lastNew": "An ceann nua is deireanaí {{time}}",
+      "ends": "críochnaíonn {{date}}",
+      "highOnly": "Ard amháin",
+      "mediumUp": "Meán agus ard"
     }
   },
   "gl": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Sobre ti",
+        "config": "Axustes"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} alto",
+      "medium": "{{n}} medio",
+      "low": "{{n}} baixo",
+      "unread": "{{n}} sen ler",
+      "newest": "A máis recente {{time}}",
+      "nothingNew": "Nada novo",
+      "lastNew": "Última nova {{time}}",
+      "ends": "remata o {{date}}",
+      "highOnly": "Só alto",
+      "mediumUp": "Medio e alto"
     }
   },
   "gu": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "તમારા વિશે",
+        "config": "ગોઠવણી"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} વધારે",
+      "medium": "{{n}} મધ્યમ",
+      "low": "{{n}} ઓછું",
+      "unread": "{{n}} ન વાંચેલા",
+      "newest": "સૌથી નવું {{time}}",
+      "nothingNew": "કંઈ નવું નથી",
+      "lastNew": "છેલ્લું નવું {{time}}",
+      "ends": "{{date}}એ પૂરું થાય છે",
+      "highOnly": "ફક્ત વધારે",
+      "mediumUp": "મધ્યમ અને વધારે"
     }
   },
   "he": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "עליך",
+        "config": "הגדרות"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "גבוה: {{n}}",
+      "medium": "בינוני: {{n}}",
+      "low": "נמוך: {{n}}",
+      "unread": "לא נקראו: {{n}}",
+      "newest": "הכי חדשה {{time}}",
+      "nothingNew": "אין חדשות",
+      "lastNew": "הידיעה החדשה האחרונה {{time}}",
+      "ends": "מסתיים {{date}}",
+      "highOnly": "רק גבוה",
+      "mediumUp": "בינוני וגבוה"
     }
   },
   "hi": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "आपके बारे में",
+        "config": "सेटिंग्स"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} उच्च",
+      "medium": "{{n}} मध्यम",
+      "low": "{{n}} कम",
+      "unread": "{{n}} बिना पढ़ी",
+      "newest": "सबसे नई {{time}}",
+      "nothingNew": "कुछ नया नहीं",
+      "lastNew": "आखिरी नई {{time}}",
+      "ends": "{{date}} को खत्म होगा",
+      "highOnly": "सिर्फ़ उच्च",
+      "mediumUp": "मध्यम और उच्च"
     }
   },
   "hr": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "O tebi",
+        "config": "Postavke"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Visoko: {{n}}",
+      "medium": "Srednje: {{n}}",
+      "low": "Nisko: {{n}}",
+      "unread": "Nepročitano: {{n}}",
+      "newest": "Najnovije: {{time}}",
+      "nothingNew": "Ništa novo",
+      "lastNew": "Zadnja nova: {{time}}",
+      "ends": "završava {{date}}",
+      "highOnly": "Samo visoko",
+      "mediumUp": "Srednje i visoko"
     }
   },
   "ht": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Sou ou",
+        "config": "Paramèt"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} wo",
+      "medium": "{{n}} mwayen",
+      "low": "{{n}} ba",
+      "unread": "{{n}} pa li",
+      "newest": "Dènye nouvèl: {{time}}",
+      "nothingNew": "Pa gen anyen nouvo",
+      "lastNew": "Dènye nouvo a: {{time}}",
+      "ends": "fini {{date}}",
+      "highOnly": "Wo sèlman",
+      "mediumUp": "Mwayen ak wo"
     }
   },
   "hu": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Rólad",
+        "config": "Beállítások"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} magas",
+      "medium": "{{n}} közepes",
+      "low": "{{n}} alacsony",
+      "unread": "{{n}} olvasatlan",
+      "newest": "Legfrissebb {{time}}",
+      "nothingNew": "Nincs új hír",
+      "lastNew": "Legutóbbi új hír {{time}}",
+      "ends": "véget ér: {{date}}",
+      "highOnly": "Csak magas",
+      "mediumUp": "Közepes és magas"
     }
   },
   "id": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Tentang Anda",
+        "config": "Pengaturan"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} tinggi",
+      "medium": "{{n}} sedang",
+      "low": "{{n}} rendah",
+      "unread": "{{n}} belum dibaca",
+      "newest": "Terbaru {{time}}",
+      "nothingNew": "Tidak ada yang baru",
+      "lastNew": "Yang baru terakhir {{time}}",
+      "ends": "berakhir {{date}}",
+      "highOnly": "Hanya yang tinggi",
+      "mediumUp": "Sedang dan tinggi"
     }
   },
   "is": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Um þig",
+        "config": "Stillingar"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} hátt",
+      "medium": "{{n}} miðlungs",
+      "low": "{{n}} lágt",
+      "unread": "Ólesið: {{n}}",
+      "newest": "Nýjasta frétt {{time}}",
+      "nothingNew": "Ekkert nýtt",
+      "lastNew": "Síðasta nýja frétt {{time}}",
+      "ends": "lýkur {{date}}",
+      "highOnly": "Aðeins hátt",
+      "mediumUp": "Miðlungs og hátt"
     }
   },
   "it": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Su di te",
+        "config": "Impostazioni"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Alta: {{n}}",
+      "medium": "Media: {{n}}",
+      "low": "Bassa: {{n}}",
+      "unread": "Non lette: {{n}}",
+      "newest": "Più recente {{time}}",
+      "nothingNew": "Niente di nuovo",
+      "lastNew": "Ultima notizia {{time}}",
+      "ends": "finisce {{date}}",
+      "highOnly": "Solo alta",
+      "mediumUp": "Media e alta"
     }
   },
   "ja": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "あなたについて",
+        "config": "設定"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "高 {{n}}件",
+      "medium": "中 {{n}}件",
+      "low": "低 {{n}}件",
+      "unread": "未読 {{n}}件",
+      "newest": "最新は{{time}}",
+      "nothingNew": "新しい記事はありません",
+      "lastNew": "最後の新着は{{time}}",
+      "ends": "{{date}}まで",
+      "highOnly": "重要度「高」のみ",
+      "mediumUp": "中と高"
     }
   },
   "ka": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "თქვენს შესახებ",
+        "config": "პარამეტრები"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} მაღალი",
+      "medium": "{{n}} საშუალო",
+      "low": "{{n}} დაბალი",
+      "unread": "{{n}} წაუკითხავი",
+      "newest": "უახლესი {{time}}",
+      "nothingNew": "ახალი არაფერია",
+      "lastNew": "ბოლო ახალი {{time}}",
+      "ends": "მთავრდება {{date}}",
+      "highOnly": "მხოლოდ მაღალი",
+      "mediumUp": "საშუალო და მაღალი"
     }
   },
   "kn": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "ನಿಮ್ಮ ಬಗ್ಗೆ",
+        "config": "ಸಂರಚನೆ"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} ಹೆಚ್ಚು",
+      "medium": "{{n}} ಮಧ್ಯಮ",
+      "low": "{{n}} ಕಡಿಮೆ",
+      "unread": "{{n}} ಓದಿಲ್ಲ",
+      "newest": "ಇತ್ತೀಚಿನದು {{time}}",
+      "nothingNew": "ಹೊಸದು ಏನೂ ಇಲ್ಲ",
+      "lastNew": "ಕೊನೆಯ ಹೊಸದು {{time}}",
+      "ends": "{{date}} ರಂದು ಕೊನೆಗೊಳ್ಳುತ್ತದೆ",
+      "highOnly": "ಹೆಚ್ಚು ಮಾತ್ರ",
+      "mediumUp": "ಮಧ್ಯಮ ಮತ್ತು ಹೆಚ್ಚು"
     }
   },
   "ko": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "내 정보",
+        "config": "피드 설정"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "높음 {{n}}개",
+      "medium": "중간 {{n}}개",
+      "low": "낮음 {{n}}개",
+      "unread": "읽지 않음 {{n}}개",
+      "newest": "최신 {{time}}",
+      "nothingNew": "새 소식 없음",
+      "lastNew": "마지막 새 소식 {{time}}",
+      "ends": "{{date}}에 끝나요",
+      "highOnly": "높음만 보기",
+      "mediumUp": "중간 이상 보기"
     }
   },
   "lt": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Apie jus",
+        "config": "Nustatymai"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Aukštas: {{n}}",
+      "medium": "Vidutinis: {{n}}",
+      "low": "Žemas: {{n}}",
+      "unread": "Neskaityta: {{n}}",
+      "newest": "Naujausia {{time}}",
+      "nothingNew": "Nieko naujo",
+      "lastNew": "Paskutinė nauja {{time}}",
+      "ends": "baigiasi {{date}}",
+      "highOnly": "Tik aukšto prioriteto",
+      "mediumUp": "Vidutinio ir aukšto prioriteto"
     }
   },
   "lv": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Par tevi",
+        "config": "Iestatījumi"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Augsts: {{n}}",
+      "medium": "Vidējs: {{n}}",
+      "low": "Zems: {{n}}",
+      "unread": "Nelasīti: {{n}}",
+      "newest": "Jaunākais {{time}}",
+      "nothingNew": "Nekas jauns",
+      "lastNew": "Pēdējais jaunais {{time}}",
+      "ends": "beidzas {{date}}",
+      "highOnly": "Tikai augsts",
+      "mediumUp": "Vidējs un augsts"
     }
   },
   "mk": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Про тебе",
+        "config": "Поставки"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} високо",
+      "medium": "{{n}} средно",
+      "low": "{{n}} ниско",
+      "unread": "Непрочитани: {{n}}",
+      "newest": "Најнова {{time}}",
+      "nothingNew": "Нема нови",
+      "lastNew": "Последна нова {{time}}",
+      "ends": "завршува на {{date}}",
+      "highOnly": "Само високо",
+      "mediumUp": "Средно и високо"
     }
   },
   "mr": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "तुमच्याबद्दल",
+        "config": "सेटिंग्ज"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} जास्त",
+      "medium": "{{n}} मध्यम",
+      "low": "{{n}} कमी",
+      "unread": "{{n}} न वाचलेल्या",
+      "newest": "सर्वात नवीन {{time}}",
+      "nothingNew": "काहीही नवीन नाही",
+      "lastNew": "शेवटची नवीन बातमी {{time}}",
+      "ends": "{{date}} रोजी संपते",
+      "highOnly": "फक्त जास्त",
+      "mediumUp": "मध्यम आणि जास्त"
     }
   },
   "ms": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Tentang anda",
+        "config": "Tetapan"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} tinggi",
+      "medium": "{{n}} sederhana",
+      "low": "{{n}} rendah",
+      "unread": "{{n}} belum dibaca",
+      "newest": "Terbaru {{time}}",
+      "nothingNew": "Tiada yang baharu",
+      "lastNew": "Yang baharu terakhir {{time}}",
+      "ends": "tamat {{date}}",
+      "highOnly": "Tinggi sahaja",
+      "mediumUp": "Sederhana dan tinggi"
     }
   },
   "mt": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Dwarek",
+        "config": "Għażliet"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} għoli",
+      "medium": "{{n}} medju",
+      "low": "{{n}} baxx",
+      "unread": "{{n}} mhux maqrija",
+      "newest": "L-aktar ġdida {{time}}",
+      "nothingNew": "Xejn ġdid",
+      "lastNew": "L-aħħar ġdida {{time}}",
+      "ends": "jispiċċa {{date}}",
+      "highOnly": "Għoli biss",
+      "mediumUp": "Medju u għoli"
     }
   },
   "nl": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Over jou",
+        "config": "Instellingen"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} hoog",
+      "medium": "{{n}} gemiddeld",
+      "low": "{{n}} laag",
+      "unread": "{{n}} ongelezen",
+      "newest": "Nieuwste {{time}}",
+      "nothingNew": "Niets nieuws",
+      "lastNew": "Laatste nieuwe {{time}}",
+      "ends": "eindigt {{date}}",
+      "highOnly": "Alleen hoog",
+      "mediumUp": "Gemiddeld en hoog"
     }
   },
   "no": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Om deg",
+        "config": "Innstillinger"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} høy",
+      "medium": "{{n}} middels",
+      "low": "{{n}} lav",
+      "unread": "Uleste: {{n}}",
+      "newest": "Nyeste {{time}}",
+      "nothingNew": "Ingenting nytt",
+      "lastNew": "Siste nye {{time}}",
+      "ends": "slutter {{date}}",
+      "highOnly": "Bare høy",
+      "mediumUp": "Middels og høy"
     }
   },
   "pl": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "O Tobie",
+        "config": "Ustawienia"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Wysoka: {{n}}",
+      "medium": "Średnia: {{n}}",
+      "low": "Niska: {{n}}",
+      "unread": "Nieprzeczytanych: {{n}}",
+      "newest": "Najnowsza: {{time}}",
+      "nothingNew": "Nic nowego",
+      "lastNew": "Ostatnia nowość: {{time}}",
+      "ends": "kończy się {{date}}",
+      "highOnly": "Tylko wysokie",
+      "mediumUp": "Średnie i wysokie"
     }
   },
   "pt-BR": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Sobre você",
+        "config": "Ajustes"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Alto: {{n}}",
+      "medium": "Médio: {{n}}",
+      "low": "Baixo: {{n}}",
+      "unread": "Não lidas: {{n}}",
+      "newest": "Mais recente {{time}}",
+      "nothingNew": "Nada novo",
+      "lastNew": "Última nova {{time}}",
+      "ends": "termina em {{date}}",
+      "highOnly": "Só alto",
+      "mediumUp": "Médio e alto"
     }
   },
   "ro": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Despre tine",
+        "config": "Setări"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} ridicat",
+      "medium": "{{n}} mediu",
+      "low": "{{n}} scăzut",
+      "unread": "Necitite: {{n}}",
+      "newest": "Cea mai recentă {{time}}",
+      "nothingNew": "Nimic nou",
+      "lastNew": "Ultima noutate {{time}}",
+      "ends": "se termină {{date}}",
+      "highOnly": "Doar prioritate ridicată",
+      "mediumUp": "Mediu și ridicat"
     }
   },
   "ru": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "О вас",
+        "config": "Настройки"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Высокий: {{n}}",
+      "medium": "Средний: {{n}}",
+      "low": "Низкий: {{n}}",
+      "unread": "Не прочитано: {{n}}",
+      "newest": "Свежая новость {{time}}",
+      "nothingNew": "Ничего нового",
+      "lastNew": "Последняя новость {{time}}",
+      "ends": "до {{date}}",
+      "highOnly": "Только важные",
+      "mediumUp": "Средние и важные"
     }
   },
   "sk": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "O vás",
+        "config": "Nastavenia"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Vysoká: {{n}}",
+      "medium": "Stredná: {{n}}",
+      "low": "Nízka: {{n}}",
+      "unread": "Neprečítané: {{n}}",
+      "newest": "Najnovší {{time}}",
+      "nothingNew": "Nič nové",
+      "lastNew": "Posledný nový {{time}}",
+      "ends": "končí {{date}}",
+      "highOnly": "Len vysoká priorita",
+      "mediumUp": "Stredná a vysoká"
     }
   },
   "sl": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "O vas",
+        "config": "Nastavitve"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Visoko: {{n}}",
+      "medium": "Srednje: {{n}}",
+      "low": "Nizko: {{n}}",
+      "unread": "Neprebrano: {{n}}",
+      "newest": "Najnovejše {{time}}",
+      "nothingNew": "Nič novega",
+      "lastNew": "Zadnja novica {{time}}",
+      "ends": "konča se {{date}}",
+      "highOnly": "Samo visoko",
+      "mediumUp": "Srednje in visoko"
     }
   },
   "sq": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Rreth teje",
+        "config": "Cilësimet"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} E lartë",
+      "medium": "{{n}} Mesatare",
+      "low": "{{n}} E ulët",
+      "unread": "Të palexuara: {{n}}",
+      "newest": "Lajmi më i ri {{time}}",
+      "nothingNew": "Asgjë e re",
+      "lastNew": "Lajmi i fundit i ri {{time}}",
+      "ends": "përfundon më {{date}}",
+      "highOnly": "Vetëm të larta",
+      "mediumUp": "Mesatare dhe e lartë"
     }
   },
   "sv": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Om dig",
+        "config": "Inställningar"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Hög: {{n}}",
+      "medium": "{{n}} medel",
+      "low": "Låg: {{n}}",
+      "unread": "Olästa: {{n}}",
+      "newest": "Senaste {{time}}",
+      "nothingNew": "Inget nytt",
+      "lastNew": "Senaste nya {{time}}",
+      "ends": "slutar {{date}}",
+      "highOnly": "Endast hög",
+      "mediumUp": "Medel och hög"
     }
   },
   "sw": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Kuhusu wewe",
+        "config": "Mipangilio"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} juu",
+      "medium": "{{n}} wastani",
+      "low": "{{n}} chini",
+      "unread": "Hujasoma: {{n}}",
+      "newest": "Mpya zaidi {{time}}",
+      "nothingNew": "Hakuna mpya",
+      "lastNew": "Mpya ya mwisho {{time}}",
+      "ends": "inaisha {{date}}",
+      "highOnly": "Juu pekee",
+      "mediumUp": "Wastani na juu"
     }
   },
   "ta": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "உங்களைப் பற்றி",
+        "config": "அமைப்புகள்"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} அதிகம்",
+      "medium": "{{n}} நடுத்தரம்",
+      "low": "{{n}} குறைவு",
+      "unread": "{{n}} படிக்காதவை",
+      "newest": "சமீபத்தியது {{time}}",
+      "nothingNew": "புதிதாக எதுவும் இல்லை",
+      "lastNew": "கடைசிப் புதியது {{time}}",
+      "ends": "{{date}} அன்று முடியும்",
+      "highOnly": "அதிகம் மட்டும்",
+      "mediumUp": "நடுத்தரம் மற்றும் அதிகம்"
     }
   },
   "te": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "మీ గురించి",
+        "config": "అమరికలు"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} ఎక్కువ",
+      "medium": "{{n}} మధ్యస్థం",
+      "low": "{{n}} తక్కువ",
+      "unread": "చదవనివి: {{n}}",
+      "newest": "తాజాది {{time}}",
+      "nothingNew": "కొత్తవి ఏమీ లేవు",
+      "lastNew": "చివరి కొత్త కథనం {{time}}",
+      "ends": "{{date}}న ముగుస్తుంది",
+      "highOnly": "ఎక్కువ మాత్రమే",
+      "mediumUp": "మధ్యస్థం మరియు ఎక్కువ"
     }
   },
   "th": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "เกี่ยวกับคุณ",
+        "config": "การตั้งค่า"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} สูง",
+      "medium": "{{n}} กลาง",
+      "low": "{{n}} ต่ำ",
+      "unread": "{{n}} ยังไม่ได้อ่าน",
+      "newest": "ข่าวล่าสุด {{time}}",
+      "nothingNew": "ไม่มีข่าวใหม่",
+      "lastNew": "ข่าวใหม่ล่าสุด {{time}}",
+      "ends": "สิ้นสุด {{date}}",
+      "highOnly": "เฉพาะข่าวสำคัญสูง",
+      "mediumUp": "กลางและสูง"
     }
   },
   "tl": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Tungkol sa iyo",
+        "config": "Pagsasaayos"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} mataas",
+      "medium": "{{n}} katamtaman",
+      "low": "{{n}} mababa",
+      "unread": "{{n}} hindi pa nababasa",
+      "newest": "Pinakabago {{time}}",
+      "nothingNew": "Walang bago",
+      "lastNew": "Huling bago {{time}}",
+      "ends": "nagtatapos {{date}}",
+      "highOnly": "Mataas na prayoridad lang",
+      "mediumUp": "Katamtaman at mataas"
     }
   },
   "tr": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Hakkınızda",
+        "config": "Ayarlar"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} yüksek",
+      "medium": "{{n}} orta",
+      "low": "{{n}} düşük",
+      "unread": "{{n}} okunmamış",
+      "newest": "En yeni {{time}}",
+      "nothingNew": "Yeni bir şey yok",
+      "lastNew": "Son yeni haber {{time}}",
+      "ends": "{{date}} tarihinde bitiyor",
+      "highOnly": "Yalnızca yüksek",
+      "mediumUp": "Orta ve yüksek"
     }
   },
   "uk": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Про вас",
+        "config": "Налаштування"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "Висока: {{n}}",
+      "medium": "Середня: {{n}}",
+      "low": "Низька: {{n}}",
+      "unread": "Непрочитано: {{n}}",
+      "newest": "Найновіша {{time}}",
+      "nothingNew": "Нового немає",
+      "lastNew": "Остання нова {{time}}",
+      "ends": "закінчується {{date}}",
+      "highOnly": "Лише висока",
+      "mediumUp": "Середня і висока"
     }
   },
   "ur": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "آپ کے بارے میں",
+        "config": "ترتیبات"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} زیادہ",
+      "medium": "{{n}} درمیانہ",
+      "low": "{{n}} کم",
+      "unread": "{{n}} غیر پڑھی",
+      "newest": "تازہ ترین {{time}}",
+      "nothingNew": "کوئی نئی خبر نہیں",
+      "lastNew": "آخری نئی خبر {{time}}",
+      "ends": "{{date}} کو ختم ہوگا",
+      "highOnly": "صرف زیادہ",
+      "mediumUp": "درمیانہ اور زیادہ"
     }
   },
   "vi": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "Về bạn",
+        "config": "Cấu hình"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} cao",
+      "medium": "{{n}} trung bình",
+      "low": "{{n}} thấp",
+      "unread": "{{n}} chưa đọc",
+      "newest": "Mới nhất {{time}}",
+      "nothingNew": "Không có gì mới",
+      "lastNew": "Tin mới cuối cùng {{time}}",
+      "ends": "kết thúc {{date}}",
+      "highOnly": "Chỉ tin ưu tiên cao",
+      "mediumUp": "Tin ưu tiên trung bình và cao"
     }
   },
   "zh-CN": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "关于你",
+        "config": "设置"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} 条高优先级",
+      "medium": "{{n}} 条中优先级",
+      "low": "{{n}} 条低优先级",
+      "unread": "{{n}} 条未读",
+      "newest": "最新 {{time}}",
+      "nothingNew": "没有新内容",
+      "lastNew": "上一条新内容 {{time}}",
+      "ends": "截止 {{date}}",
+      "highOnly": "仅看高优先级",
+      "mediumUp": "中和高优先级"
     }
   },
   "zh-TW": {
     "nav": {
       "page": {
-        "aboutYou": "About you",
-        "config": "Config"
+        "aboutYou": "關於你",
+        "config": "設定"
       }
     },
     "factCard": {
-      "high": "{{n}} high",
-      "medium": "{{n}} medium",
-      "low": "{{n}} low",
-      "unread": "{{n}} unread",
-      "newest": "Newest {{time}}",
-      "nothingNew": "Nothing new",
-      "lastNew": "Last new one {{time}}",
-      "ends": "ends {{date}}",
-      "highOnly": "High only",
-      "mediumUp": "Medium and high"
+      "high": "{{n}} 則高",
+      "medium": "{{n}} 則中",
+      "low": "{{n}} 則低",
+      "unread": "{{n}} 則未讀",
+      "newest": "最新 {{time}}",
+      "nothingNew": "沒有新報導",
+      "lastNew": "上一則新報導 {{time}}",
+      "ends": "{{date}} 結束",
+      "highOnly": "只看高優先",
+      "mediumUp": "中與高"
     }
   }
 }

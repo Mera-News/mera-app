@@ -3,16 +3,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Ek lees ook nuus uit {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Jy vind jou Verken hier"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Volg nog 'n verhaal {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Jou gevolgde verhale is hier"
         }
       }
     }
@@ -21,16 +21,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "أقرأ أيضا أخبارا من {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "ستجد استكشافك هنا"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "أريد متابعة قصة أخرى {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "القصص التي تتابعها تظهر هنا"
         }
       }
     }
@@ -39,16 +39,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Я таксама чытаю навіны ў {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Свой Агляд вы знойдзеце тут"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Сачыць за іншай гісторыяй {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Вашыя адсочаныя гісторыі захоўваюцца тут"
         }
       }
     }
@@ -57,16 +57,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Чета новини и от {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Тук ще намериш раздела Разгледай"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Искам да следя друга история {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Следваните ти истории са тук"
         }
       }
     }
@@ -75,16 +75,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "আমি {blank} থেকেও খবর পড়ি"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "আপনার অন্বেষণ এখানে পাবেন"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "আরেকটি গল্প অনুসরণ করুন {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "আপনার অনুসরণ করা গল্পগুলো এখানে থাকে"
         }
       }
     }
@@ -93,16 +93,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "També llegeixo notícies de {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Aquí tens la teva Explora"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Segueix una altra història {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Aquí hi ha les teves Històries seguides"
         }
       }
     }
@@ -111,16 +111,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Také čtu zprávy z {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Záložku Prozkoumat najdeš tady"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Chci sledovat další {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Sledované Příběhy najdeš tady"
         }
       }
     }
@@ -129,16 +129,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Rwyf hefyd yn darllen newyddion o {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Fe welwch eich Archwilio yma"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Dilyn stori arall {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Mae'r straeon rydych chi'n eu dilyn yma"
         }
       }
     }
@@ -147,16 +147,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Jeg læser også nyheder fra {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Du finder dit Udforsk her"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Jeg vil følge endnu en {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Dine fulgte historier findes her"
         }
       }
     }
@@ -165,16 +165,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Ich lese auch Nachrichten aus {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Hier findest du dein Entdecken"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Folge einer weiteren Geschichte {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Deine gefolgten Geschichten findest du hier"
         }
       }
     }
@@ -183,16 +183,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Διαβάζω και ειδήσεις από {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Εδώ θα βρεις την Εξερεύνησή σου"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Θέλω να ακολουθήσω κι άλλη ιστορία {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Εδώ είναι οι ιστορίες που ακολουθείς"
         }
       }
     }
@@ -219,16 +219,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Mi ankaŭ legas novaĵojn el {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Ĉi tie troviĝas via Esplori"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Mi volas sekvi alian {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Viaj sekvataj rakontoj troviĝas ĉi tie"
         }
       }
     }
@@ -237,16 +237,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "También leo noticias de {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Aquí encontrarás tu sección Explorar"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Seguir otra historia {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Tus historias seguidas están aquí"
         }
       }
     }
@@ -255,16 +255,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Loen ka uudiseid riigist {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Sinu Avasta on siin"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Tahan jälgida veel ühte lugu {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Sinu jälgitud lood on siin"
         }
       }
     }
@@ -273,16 +273,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "من از {blank} هم خبر می‌خوانم"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "کاوش‌ت را اینجا پیدا می‌کنی"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "داستان دیگری را هم دنبال کن {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "داستان‌های دنبال‌شده‌ت اینجا هستند"
         }
       }
     }
@@ -291,16 +291,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Luen myös uutisia maasta {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Tutustu-välilehti löytyy tästä"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Haluan seurata toista juttua {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Seuraamasi jutut löytyvät täältä"
         }
       }
     }
@@ -309,16 +309,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Je lis aussi des actus en {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Vous retrouverez Explorer ici"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Suivre une autre actu {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Vos actualités suivies se trouvent ici"
         }
       }
     }
@@ -327,16 +327,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Léann mé freisin nuacht ó {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Gheobhaidh tú d'Iniúch anseo"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Lean scéal eile {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Tá do scéalta leanta anseo"
         }
       }
     }
@@ -345,16 +345,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Tamén leo noticias de {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Aquí atoparás o teu Explorar"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Quero seguir outra historia {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Aquí están as túas Historias seguidas"
         }
       }
     }
@@ -363,16 +363,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "હું {blank}ના સમાચાર પણ વાંચું છું"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "તમને અહીં તમારું શોધો મળશે"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "બીજી એક વાર્તા ફોલો કરો {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "તમારી ફોલો કરેલી વાર્તાઓ અહીં રહે છે"
         }
       }
     }
@@ -381,16 +381,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "אני קורא גם חדשות מ{blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "תמצא את הגילוי שלך כאן"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "אני רוצה לעקוב גם אחרי {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "הכתבות שאתה עוקב אחריהן נמצאות כאן"
         }
       }
     }
@@ -399,16 +399,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "मुझे {blank} की खबरें भी पढ़ना पसंद है"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "आपका एक्सप्लोर यहाँ मिलेगा"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "एक और स्टोरी फ़ॉलो करें {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "आपकी फ़ॉलो की गई स्टोरीज़ यहाँ मिलेंगी"
         }
       }
     }
@@ -417,16 +417,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Također čitam vijesti u {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Stranicu Istraži pronaći ćeš ovdje"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Želim pratiti još jednu priču {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Tvoje praćene priče žive ovdje"
         }
       }
     }
@@ -435,16 +435,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Mwen li nouvèl tou nan {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Ou ap jwenn Eksplore ou a isit la"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Swiv yon lòt istwa {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Istwa ou swiv yo ap rete isit la"
         }
       }
     }
@@ -453,16 +453,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Más országok híreit is olvasom: {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Itt találod a Felfedezést"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Egy másik történetet is követnék: {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Itt vannak a követett történeteid"
         }
       }
     }
@@ -471,16 +471,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Saya juga membaca berita dari {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Anda bisa menemukan Jelajahi di sini"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Ikuti cerita lain {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Cerita yang Anda ikuti ada di sini"
         }
       }
     }
@@ -489,16 +489,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Ég les líka fréttir frá {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Þú finnur Skoða-flipann hér"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Ég vil líka fylgjast með {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Sögurnar sem þú fylgist með eru hér"
         }
       }
     }
@@ -507,16 +507,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Leggo anche notizie in {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Qui trovi la tua Esplora"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Segui un'altra storia {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Qui trovi le tue Storie seguite"
         }
       }
     }
@@ -525,16 +525,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "{blank}のニュースも読みます"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "あなたの探索はここで見つかります"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "ほかのストーリーもフォロー {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "フォローしたストーリーはここにあります"
         }
       }
     }
@@ -543,16 +543,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "სიახლეებს ასევე ვკითხულობ {blank}-დან"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "თქვენს აღმოჩენას აქ იპოვით"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "კიდევ ერთი სიუჟეტის მიყოლა {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "აქ არის თქვენი მიყოლილი სიუჟეტები"
         }
       }
     }
@@ -561,16 +561,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "ನಾನು {blank} ನಿಂದಲೂ ಸುದ್ದಿಗಳನ್ನು ಓದುತ್ತೇನೆ"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "ನಿಮ್ಮ ಅನ್ವೇಷಿಸಿ ಇಲ್ಲಿ ಸಿಗುತ್ತದೆ"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "ಇನ್ನೊಂದು ಕಥೆಯನ್ನು ಅನುಸರಿಸಿ {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "ನೀವು ಅನುಸರಿಸಿದ ಕಥೆಗಳು ಇಲ್ಲಿ ಇರುತ್ತವೆ"
         }
       }
     }
@@ -579,16 +579,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "다른 나라 뉴스도 읽어요: {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "회원님의 탐색은 여기에 있어요"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "다른 스토리 팔로우하기: {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "팔로우한 스토리는 여기에 있어요"
         }
       }
     }
@@ -597,16 +597,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Taip pat skaitau naujienas šalyje {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Čia rasite skirtuką Naršyti"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Noriu sekti dar {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Jūsų sekamos istorijos yra čia"
         }
       }
     }
@@ -615,16 +615,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Es arī lasu ziņas no {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Šeit atradīsi cilni Pārlūkot"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Sekot vēl vienam {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Tavi sekotie stāsti atrodas šeit"
         }
       }
     }
@@ -633,16 +633,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Читам вести и од {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Твоето Истражи е тука"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Следи уште една приказна {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Твоите следени Приказни се тука"
         }
       }
     }
@@ -651,16 +651,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "मी {blank} मधील बातम्याही वाचतो"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "तुमचा शोधा इथे मिळेल"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "आणखी एक कथा फॉलो करा {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "तुमच्या फॉलो केलेल्या कथा इथे असतात"
         }
       }
     }
@@ -669,16 +669,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Saya juga membaca berita dari {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Anda akan jumpa Teroka anda di sini"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Ikuti cerita lain {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Cerita yang anda ikuti ada di sini"
         }
       }
     }
@@ -687,16 +687,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Naqra wkoll l-aħbarijiet minn {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Hawn issib l-Esplora tiegħek"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Nixtieq nissegwi stejjer oħra {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Hawn jinsabu l-istejjer li qed tissegwi"
         }
       }
     }
@@ -705,16 +705,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Ik lees ook nieuws uit {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Hier vind je Verkennen"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Volg nog een verhaal {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Je gevolgde verhalen staan hier"
         }
       }
     }
@@ -723,16 +723,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Jeg leser også nyheter fra {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Du finner Utforsk her"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Følg en annen sak {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Sakene du følger ligger her"
         }
       }
     }
@@ -741,16 +741,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Czytam też wiadomości z {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Tu znajdziesz zakładkę Odkrywaj"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Chcę śledzić kolejną historię {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Śledzone historie znajdziesz tutaj"
         }
       }
     }
@@ -759,16 +759,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Também leio notícias em {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Você encontra o Explorar aqui"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Seguir outra história sobre {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Suas histórias seguidas ficam aqui"
         }
       }
     }
@@ -777,16 +777,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Citesc și știri din {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Aici găsești tab-ul Explorează"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Urmărește încă o poveste {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Poveștile urmărite se află aici"
         }
       }
     }
@@ -795,16 +795,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Я также читаю новости в {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Здесь будет ваш раздел «Обзор»"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Я хочу следить и за {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Здесь находятся истории, на которые вы подписались"
         }
       }
     }
@@ -813,16 +813,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Čítam aj správy v {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Sekciu Objavovať nájdete tu"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Chcem sledovať ďalší príbeh {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Vaše sledované príbehy nájdete tu"
         }
       }
     }
@@ -831,16 +831,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Berem tudi novice iz {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Tukaj najdete svoj zavihek Raziskuj"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Spremljajte še eno zgodbo {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Zgodbe, ki jih spremljate, so tukaj"
         }
       }
     }
@@ -849,16 +849,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Lexoj lajme edhe nga {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Do ta gjesh Eksploro-n këtu"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Ndiq një histori tjetër {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Historitë e ndjekura janë këtu"
         }
       }
     }
@@ -867,16 +867,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Jag läser också nyheter från {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Här hittar du Utforska"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Följ ytterligare en berättelse {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Dina följda berättelser finns här"
         }
       }
     }
@@ -885,16 +885,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Pia nasoma habari kutoka {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Utapata Gundua yako hapa"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Fuatilia habari nyingine {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Habari unazofuatilia zipo hapa"
         }
       }
     }
@@ -903,16 +903,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "நான் {blank}-இலிருந்தும் செய்திகளைப் படிக்கிறேன்"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "உங்கள் ஆராய் இங்கே இருக்கும்"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "இன்னொரு கதையைப் பின்தொடர {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "நீங்கள் பின்தொடரும் கதைகள் இங்கே இருக்கும்"
         }
       }
     }
@@ -921,16 +921,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "నేను {blank} నుండి కూడా వార్తలు చదువుతాను"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "మీ అన్వేషించు ఇక్కడ కనిపిస్తుంది"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "మరో కథనాన్ని అనుసరించు {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "మీరు అనుసరించిన కథనాలు ఇక్కడ ఉంటాయి"
         }
       }
     }
@@ -939,16 +939,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "ฉันยังอ่านข่าวจาก {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "คุณจะพบ สำรวจ ได้ที่นี่"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "ติดตามอีกเรื่องหนึ่ง {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "เรื่องที่คุณติดตามจะอยู่ที่ เรื่องราว"
         }
       }
     }
@@ -957,16 +957,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Nagbabasa rin ako ng balita mula sa {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Nandito ang iyong Tuklasin"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Sundan ang isa pang kuwento {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Nandito ang mga sinusundan mong Mga Kuwento"
         }
       }
     }
@@ -975,16 +975,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Ayrıca {blank} ülkesinden de haber okuyorum"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Keşfet'i burada bulacaksınız"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Başka bir haberi takip etmek istiyorum {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Takip ettiğiniz haberler burada yer alır"
         }
       }
     }
@@ -993,16 +993,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Я також читаю новини з {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Тут ви знайдете свій Огляд"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Відстежити ще одну історію {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Тут зберігаються ваші відстежені історії"
         }
       }
     }
@@ -1011,16 +1011,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "میں {blank} کی خبریں بھی پڑھتا ہوں"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "آپ کو یہاں \"دریافت کریں\" ملے گا"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "ایک اور کہانی {blank} فالو کریں"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "آپ کی فالو کی ہوئی کہانیاں یہاں ہیں"
         }
       }
     }
@@ -1029,16 +1029,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "Tôi cũng đọc tin tức từ {blank}"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "Bạn sẽ thấy mục Khám phá ở đây"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "Theo dõi một câu chuyện khác {blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "Những câu chuyện bạn theo dõi nằm ở đây"
         }
       }
     }
@@ -1047,16 +1047,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "我还读{blank}的新闻"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "你的探索内容在这里"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "我还想关注{blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "你关注的报道都在这里"
         }
       }
     }
@@ -1065,16 +1065,16 @@
     "onboarding": {
       "v2": {
         "alsoRead": {
-          "sentence": "I also read news from {blank}"
+          "sentence": "我也會看{blank}的新聞"
         },
         "explorePage": {
-          "line": "You'll find your Explore here"
+          "line": "你的探索都在這裡"
         },
         "follow": {
-          "another": "Follow another story {blank}"
+          "another": "我還想追蹤{blank}"
         },
         "storiesPage": {
-          "line": "Your followed stories live here"
+          "line": "你追蹤的報導都在這裡"
         }
       }
     }

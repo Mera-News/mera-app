@@ -1,0 +1,422 @@
+{
+  "en": {
+    "feed": {
+      "show": {
+        "unread": "Not read by Mera"
+      }
+    }
+  },
+  "af": {
+    "feed": {
+      "show": {
+        "unread": "Mera: nie gelees"
+      }
+    }
+  },
+  "ar": {
+    "feed": {
+      "show": {
+        "unread": "لم تقرأها ميرا"
+      }
+    }
+  },
+  "be": {
+    "feed": {
+      "show": {
+        "unread": "Не чытала Мера"
+      }
+    }
+  },
+  "bg": {
+    "feed": {
+      "show": {
+        "unread": "Мера не е чела"
+      }
+    }
+  },
+  "bn": {
+    "feed": {
+      "show": {
+        "unread": "মেরা এখনও পড়েনি"
+      }
+    }
+  },
+  "ca": {
+    "feed": {
+      "show": {
+        "unread": "No llegits per Mera"
+      }
+    }
+  },
+  "cs": {
+    "feed": {
+      "show": {
+        "unread": "Mera nečetla"
+      }
+    }
+  },
+  "cy": {
+    "feed": {
+      "show": {
+        "unread": "Heb ddarllen Mera"
+      }
+    }
+  },
+  "da": {
+    "feed": {
+      "show": {
+        "unread": "Ikke læst af Mera"
+      }
+    }
+  },
+  "de": {
+    "feed": {
+      "show": {
+        "unread": "Ungelesen von Mera"
+      }
+    }
+  },
+  "el": {
+    "feed": {
+      "show": {
+        "unread": "Δεν διάβασε η Μέρα"
+      }
+    }
+  },
+  "eo": {
+    "feed": {
+      "show": {
+        "unread": "Ne legitaj de Mera"
+      }
+    }
+  },
+  "es": {
+    "feed": {
+      "show": {
+        "unread": "No leídos por Mera"
+      }
+    }
+  },
+  "et": {
+    "feed": {
+      "show": {
+        "unread": "Mera ei ole lugenud"
+      }
+    }
+  },
+  "fa": {
+    "feed": {
+      "show": {
+        "unread": "توسط میرا خونده نشده"
+      }
+    }
+  },
+  "fi": {
+    "feed": {
+      "show": {
+        "unread": "Mera ei ole lukenut"
+      }
+    }
+  },
+  "fr": {
+    "feed": {
+      "show": {
+        "unread": "Non lu par Mera"
+      }
+    }
+  },
+  "ga": {
+    "feed": {
+      "show": {
+        "unread": "Gan léamh ag Mera"
+      }
+    }
+  },
+  "gl": {
+    "feed": {
+      "show": {
+        "unread": "Non lidos por Mera"
+      }
+    }
+  },
+  "gu": {
+    "feed": {
+      "show": {
+        "unread": "મેરાએ વાંચ્યા નથી"
+      }
+    }
+  },
+  "he": {
+    "feed": {
+      "show": {
+        "unread": "לא נקראו על ידי מירה"
+      }
+    }
+  },
+  "hi": {
+    "feed": {
+      "show": {
+        "unread": "मेरा ऐप ने नहीं पढ़ा"
+      }
+    }
+  },
+  "hr": {
+    "feed": {
+      "show": {
+        "unread": "Nije pročitala Mera"
+      }
+    }
+  },
+  "ht": {
+    "feed": {
+      "show": {
+        "unread": "Mera poko li"
+      }
+    }
+  },
+  "hu": {
+    "feed": {
+      "show": {
+        "unread": "Mera nem olvasta"
+      }
+    }
+  },
+  "id": {
+    "feed": {
+      "show": {
+        "unread": "Belum dibaca Mera"
+      }
+    }
+  },
+  "is": {
+    "feed": {
+      "show": {
+        "unread": "Ólesið af Mera"
+      }
+    }
+  },
+  "it": {
+    "feed": {
+      "show": {
+        "unread": "Non lette da Mera"
+      }
+    }
+  },
+  "ja": {
+    "feed": {
+      "show": {
+        "unread": "メラがまだ読んでいない"
+      }
+    }
+  },
+  "ka": {
+    "feed": {
+      "show": {
+        "unread": "მერა: წაუკითხავი"
+      }
+    }
+  },
+  "kn": {
+    "feed": {
+      "show": {
+        "unread": "ಮೇರಾ ಇನ್ನೂ ಓದಿಲ್ಲ"
+      }
+    }
+  },
+  "ko": {
+    "feed": {
+      "show": {
+        "unread": "메라가 읽지 않음"
+      }
+    }
+  },
+  "lt": {
+    "feed": {
+      "show": {
+        "unread": "Mera neperskaitė"
+      }
+    }
+  },
+  "lv": {
+    "feed": {
+      "show": {
+        "unread": "Nav izlasījusi Mera"
+      }
+    }
+  },
+  "mk": {
+    "feed": {
+      "show": {
+        "unread": "Нечитано од Мера"
+      }
+    }
+  },
+  "mr": {
+    "feed": {
+      "show": {
+        "unread": "मेरा ने न वाचलेले"
+      }
+    }
+  },
+  "ms": {
+    "feed": {
+      "show": {
+        "unread": "Belum Mera baca"
+      }
+    }
+  },
+  "mt": {
+    "feed": {
+      "show": {
+        "unread": "Ma qrattx Mera"
+      }
+    }
+  },
+  "nl": {
+    "feed": {
+      "show": {
+        "unread": "Mera: niet gelezen"
+      }
+    }
+  },
+  "no": {
+    "feed": {
+      "show": {
+        "unread": "Ikke lest av Mera"
+      }
+    }
+  },
+  "pl": {
+    "feed": {
+      "show": {
+        "unread": "Mera nie przeczytała"
+      }
+    }
+  },
+  "pt-BR": {
+    "feed": {
+      "show": {
+        "unread": "Não lidos pelo Mera"
+      }
+    }
+  },
+  "ro": {
+    "feed": {
+      "show": {
+        "unread": "Necitite de Mera"
+      }
+    }
+  },
+  "ru": {
+    "feed": {
+      "show": {
+        "unread": "Не прочитано Мерой"
+      }
+    }
+  },
+  "sk": {
+    "feed": {
+      "show": {
+        "unread": "Mera ešte nečítala"
+      }
+    }
+  },
+  "sl": {
+    "feed": {
+      "show": {
+        "unread": "Mera jih še ni prebrala"
+      }
+    }
+  },
+  "sq": {
+    "feed": {
+      "show": {
+        "unread": "Pa lexuar nga Mera"
+      }
+    }
+  },
+  "sv": {
+    "feed": {
+      "show": {
+        "unread": "Inte lästa av Mera"
+      }
+    }
+  },
+  "sw": {
+    "feed": {
+      "show": {
+        "unread": "Mera hajasoma"
+      }
+    }
+  },
+  "ta": {
+    "feed": {
+      "show": {
+        "unread": "மேரா படிக்காதவை"
+      }
+    }
+  },
+  "te": {
+    "feed": {
+      "show": {
+        "unread": "మేరా ఇంకా చదవనివి"
+      }
+    }
+  },
+  "th": {
+    "feed": {
+      "show": {
+        "unread": "ยังไม่ได้อ่านโดยเมร่า"
+      }
+    }
+  },
+  "tl": {
+    "feed": {
+      "show": {
+        "unread": "Di nabasa ni Mera"
+      }
+    }
+  },
+  "tr": {
+    "feed": {
+      "show": {
+        "unread": "Mera okumadı"
+      }
+    }
+  },
+  "uk": {
+    "feed": {
+      "show": {
+        "unread": "Мера не читала"
+      }
+    }
+  },
+  "ur": {
+    "feed": {
+      "show": {
+        "unread": "میرا نے نہیں پڑھے"
+      }
+    }
+  },
+  "vi": {
+    "feed": {
+      "show": {
+        "unread": "Mera chưa đọc"
+      }
+    }
+  },
+  "zh-CN": {
+    "feed": {
+      "show": {
+        "unread": "梅拉未阅读"
+      }
+    }
+  },
+  "zh-TW": {
+    "feed": {
+      "show": {
+        "unread": "梅拉尚未閱讀"
+      }
+    }
+  }
+}

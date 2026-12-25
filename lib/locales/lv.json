@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Neizdevās sazināties ar App Store. Mēģini vēlreiz.",
     "restoreFailedPlayStore": "Neizdevās sazināties ar Google Play. Mēģini vēlreiz.",
     "redeemCode": "Izmantot kodu",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Koda izmantošana Android ierīcē",
     "redeemAndroidBody": "Google Play pieņem promo kodus pirkuma laikā. Pieskarieties Skatīt plānus, izvēlieties plānu, atveriet maksājuma metodi Google ekrānā, pieskarieties Izmantot kodu un ievadiet savu kodu.",
     "billedElsewhere": "Maksa par tavu plānu tiek iekasēta lietotņu veikalā, kurā to iegādājies. Tur vari to mainīt vai atcelt."
   },
@@ -752,7 +752,7 @@
         "field": "Stāsts, kam sekot",
         "pickOne": "Izvēlies to, ko domā.",
         "saveFailed": "Nevarēja sekot. Izvēlies citu.",
-        "another": "Follow another story {blank}"
+        "another": "Sekot vēl vienam {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera ieteikta",
@@ -798,13 +798,13 @@
         "thinking": "Mera meklē tēmas"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Es arī lasu ziņas no {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Šeit atradīsi cilni Pārlūkot"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Tavi sekotie stāsti atrodas šeit"
       }
     }
   },
@@ -1990,7 +1990,7 @@
             "steps": {
               "0": "Tu runā ar Mera, un tā klausās pēc pastāvīgajām detaļām.",
               "1": "Tu to pasaki tieši: \"Pārcēlos uz Lisabonu.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Tu pats vari tos pievienot vai noņemt sadaļā Tev, zem Par tevi."
             }
           },
           "to-topics": {
@@ -2015,11 +2015,11 @@
           },
           "importance": {
             "headline": "Daži fakti ir svarīgāki par citiem",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Atver sadaļu Tev, pēc tam Par tevi, un pieskaries faktam. Iestatījumos opcija Rādīt man nosaka, cik daudz ziņu par to redzi. Izvēlne augšā ļauj to rediģēt vai noņemt. Pirms noņemšanas pamēģini zemāku līmeni.",
             "ask": "Kā mainīt, cik svarīgs ir viens no maniem faktiem?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Viss, ko Mera izmanto, lai atrastu to, kas tevi ietekmē. Pieskaries katram.",
             "headline": "Tavs profils",
             "reveal": {
               "facts": {
@@ -2035,7 +2035,7 @@
                 "text": "Tēmas, no kurām tu atteicies faktā. Mera rāda mazāk stāstu par tām."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publikācijas",
                 "text": "Izdevumi, kurus dod priekšroku, tie, ko paslēpi no savas plūsmas, un tie, par kuriem maksā."
               }
             }
@@ -2061,9 +2061,9 @@
         "subtitle": "Kur dzīvo dienas stāsti un kā tie pārvietojas.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Viena plūsma",
+            "body": "Plūsma rāda stāstus, ko Mera izvēlējusies tev, vispiemērotākie ir augšā. Katram faktam ir sava lapa sadaļā Par tevi. Cilnē Stāsti ir stāsti, kuriem tu seko.",
+            "ask": "Kur atrast stāstus par vienu faktu?"
           },
           "nothing-removed": {
             "headline": "Nekas nekad netiek noņemts",
@@ -2107,8 +2107,8 @@
           },
           "quiet-by-design": {
             "headline": "Apzināti kluss plūsma",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Kamēr Mera lasa, tās zīme plūsmas augšdaļā kustas un zem galvenes piepildās plāna līnija. Abas apstājas, kad tā ir pabeigusi.",
+            "ask": "Kā atpazīt, kad Mera lasa?"
           },
           "caught-up": {
             "headline": "Beigšanās ir kārtībā",
@@ -2296,8 +2296,8 @@
             "headline": "Kur atrodas avoti",
             "body": "Viens ekrāns katram izdevumam, ko izvēlējāties.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Tev, pēc tam Iestatījumi, pēc tam Publikācijas.",
+              "1": "\"Nav iecienīts\" rakstu izvēlnē ••• darbojas uzreiz, ar Atsaukt. Publikācija pēc tam parādās sadaļā Publikācijas."
             },
             "ask": "Kur pārvaldīt, kurus avotus redzu?"
           },
@@ -2330,7 +2330,7 @@
             "steps": {
               "0": "Zvaigzne: rādīts augstāk.",
               "1": "Nav izvēlēts: paslēpts no jūsu plūsmas.",
-              "2": "You can clear either one in Publications."
+              "2": "Jebkuru no tām vari notīrīt sadaļā Publikācijas."
             },
             "sort": {
               "buckets": {
@@ -2350,12 +2350,12 @@
         "subtitle": "Kā patiesībā darbojas \"nav interesanti\".",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Trīs vietas, kur skatīties",
+            "body": "Tas, ko esi paslēpis, atrodas trīs vietās.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Vārdi un lietas, ko paslēpi: Tev, Iestatījumi, Izmaiņas jūsu profilā.",
+              "1": "Tēmas, ko redzi retāk: atver faktu, pēc tam Tēmas, pēc tam Rādīt mazāk par.",
+              "2": "Publikācijas, ko atzīmēji kā Nav iecienīts: Tev, Iestatījumi, Publikācijas."
             },
             "ask": "Kur varu redzēt visu, ko esmu filtrējis?"
           },
@@ -2368,7 +2368,7 @@
             "body": "Tu vēlies pārstāt dzirdēt par vienu konkrētu vietu. Kas patiesībā darbojas?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Atver faktu un ieraksti vietu zem Rādīt mazāk par",
                 "feedback": "Tas tiek saglabāts kā vārdi, nevis kā vieta. Noderīgi, bet vaļīgāk, nekā domājāt."
               },
               "from-an-article": {
@@ -2379,14 +2379,14 @@
           },
           "typed-is-words-only": {
             "headline": "Ierakstītie filtri ir vārdi",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Atver faktu un zem Rādīt mazāk par ieraksti frāzi. Mera atpazīst šos vārdus, lai kur tie parādītos. Tā nevar atpazīt vietu vai avotu, jo ierakstītais nosaukums reti sakrīt ar saglabāto precīzi."
           },
           "soft-fades-hard-stays": {
             "headline": "Daži izgaist, daži paliek",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Cik ilgi tas darbojas, atkarīgs no tā, kā to lūdzi.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Maigs \"nedaudz mazāk tā\", ko pastāsti Mera tērzēšanā vai stāstā, beidzas pēc 30 dienām.",
+              "after": "\"Nekad nerādīt šo\", viss, kas ierakstīts zem Rādīt mazāk par, un publikācijas, kas atzīmētas kā Nav iecienīts, paliek, līdz tu tos noņem."
             },
             "ask": "Vai lietas, ko filtrēju, kādreiz atgriežas?"
           }
@@ -2449,10 +2449,10 @@
           },
           "take-it-back": {
             "headline": "Un lielāko daļu var atsaukt",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Lai redzētu izmaiņas, atver Tev, pēc tam Iestatījumi, pēc tam Izmaiņas jūsu profilā.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Rādīt vairāk par tēmu, Rādīt mazāk par, jauna tēma vai noņemts filtrs: pieskaries Atsaukt, un viss atgriežas, kā bija.",
+              "after": "Faktu dzēšanu vai atjaunināšanu nevar atsaukt. Mera vispirms tevi brīdina."
             },
             "ask": "Kā atsaukt kaut ko, ko Mera mainīja manā profilā?"
           }
@@ -2505,8 +2505,8 @@
             "ask": "Ko Mera serveris var izlasīt, kad tērzēšanā ir ieslēgta tīmekļa meklēšana?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Kur atrodas izmaiņu žurnāls",
+            "body": "Atver Tev, pēc tam Iestatījumi, pēc tam Izmaiņas jūsu profilā. Jaunākā izmaiņa ir pirmā. Lai atceltu kādu, pieskaries Atsaukt. Skaties šeit, ja plūsma sāk šķist nepareiza.",
             "ask": "Kā redzēt, kas ir mainījis manu profilu?"
           }
         }
@@ -2905,8 +2905,8 @@
       "saved": "Saglabātie",
       "stats": "Aktivitāte",
       "inbox": "Iesūtne",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Par tevi",
+      "config": "Iestatījumi"
     },
     "pillA11y": "{{label}}, {{index}} no {{count}}",
     "pillNewA11y": "{{label}}, jaunumi, {{index}} no {{count}}",
@@ -3260,7 +3260,7 @@
   "explainer": {
     "feed": {
       "p1": "Ziņas, ko izvēlējāmies tev no faktiem, ko Mera par tevi zina. Katrā kartītē redzams, kurš fakts to atnesa un kāpēc tā ir šeit.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Katrs stāsts ir vienā plūsmā. Cilnē Stāsti ir tie, kuriem tu seko."
     },
     "stories": {
       "p1": "Stāsti, kuriem izvēlējies sekot. Katrs turpina vākt jaunus rakstus, kamēr stāsts attīstās, un rāda, kas ir jauns kopš pēdējās reizes.",
@@ -3522,15 +3522,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "Augsts: {{n}}",
+    "medium": "Vidējs: {{n}}",
+    "low": "Zems: {{n}}",
+    "unread": "Nelasīti: {{n}}",
+    "newest": "Jaunākais {{time}}",
+    "nothingNew": "Nekas jauns",
+    "lastNew": "Pēdējais jaunais {{time}}",
+    "ends": "beidzas {{date}}",
+    "highOnly": "Tikai augsts",
+    "mediumUp": "Vidējs un augsts"
   }
 }

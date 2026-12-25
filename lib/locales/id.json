@@ -345,7 +345,7 @@
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pilih yang Anda maksud.",
         "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain.",
-        "another": "Follow another story {blank}"
+        "another": "Ikuti cerita lain {blank}"
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
@@ -391,13 +391,13 @@
         "thinking": "Mera sedang mencari topik"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Saya juga membaca berita dari {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Anda bisa menemukan Jelajahi di sini"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Cerita yang Anda ikuti ada di sini"
       }
     }
   },
@@ -1012,7 +1012,7 @@
     "restoreFailedAppStore": "Tidak bisa menghubungi App Store. Coba lagi.",
     "restoreFailedPlayStore": "Tidak bisa menghubungi Google Play. Coba lagi.",
     "redeemCode": "Tukarkan kode",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Tukarkan kode di Android",
     "redeemAndroidBody": "Google Play menerima kode promo di dalam proses pembelian. Ketuk Lihat paket, pilih paket, buka metode pembayaran di layar Google, ketuk Tukarkan kode, lalu masukkan kode Anda.",
     "billedElsewhere": "Paket Anda ditagih melalui toko aplikasi tempat Anda membelinya. Anda dapat mengubah atau membatalkannya di sana."
   },
@@ -1794,7 +1794,7 @@
             "steps": {
               "0": "Anda berbicara dengan Mera dan itu mendengarkan untuk bit yang tahan lama.",
               "1": "Anda memberitahunya dengan terang-terangan: 'Saya pindah ke Lisbon.'",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Anda menambah atau menghapusnya sendiri di Untuk Anda, pada bagian Tentang Anda."
             }
           },
           "to-topics": {
@@ -1819,11 +1819,11 @@
           },
           "importance": {
             "headline": "Beberapa fakta lebih penting dari yang lain",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Buka Untuk Anda, lalu Tentang Anda, dan ketuk sebuah fakta. Di Pengaturan, Tampilkan menentukan seberapa banyak berita tentangnya yang Anda lihat. Menu di bagian atas mengedit atau menghapusnya. Coba tingkat yang lebih rendah sebelum Anda menghapusnya.",
             "ask": "Bagaimana cara saya mengubah seberapa penting salah satu fakta saya?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Semua yang digunakan Mera untuk menemukan apa yang memengaruhi Anda. Ketuk masing-masing.",
             "headline": "Profil Anda",
             "reveal": {
               "facts": {
@@ -1839,7 +1839,7 @@
                 "text": "Topik yang Anda tolak di dalam sebuah fakta. Mera menampilkan lebih sedikit cerita tentang topik itu."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publikasi",
                 "text": "Publikasi yang Anda utamakan, yang Anda sembunyikan dari umpan Anda, dan yang Anda bayar."
               }
             }
@@ -1865,9 +1865,9 @@
         "subtitle": "Di mana cerita hari itu tinggal, dan bagaimana mereka bergerak.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Satu Umpan",
+            "body": "Umpan menampilkan cerita yang dipilih Mera untuk Anda, dengan yang paling relevan di atas. Setiap fakta punya halamannya sendiri di Tentang Anda. Tab Cerita berisi cerita yang Anda ikuti.",
+            "ask": "Di mana saya menemukan cerita untuk satu fakta?"
           },
           "nothing-removed": {
             "headline": "Tidak ada yang pernah dihapus",
@@ -1915,8 +1915,8 @@
           },
           "quiet-by-design": {
             "headline": "Umpan yang sengaja dibuat tenang",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Saat Mera membaca, tandanya di bagian atas Umpan bergerak dan garis tipis terisi di bawah header. Keduanya berhenti ketika selesai.",
+            "ask": "Bagaimana saya tahu kapan Mera sedang membaca?"
           }
         }
       },
@@ -2100,8 +2100,8 @@
             "headline": "Di mana sumber tinggal",
             "body": "Satu layar untuk setiap publikasi yang Anda pilih.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Untuk Anda, lalu Pengaturan, lalu Publikasi.",
+              "1": "\"Jangan tampilkan\" di menu ••• sebuah artikel langsung berlaku, dengan Urungkan. Publikasi itu kemudian muncul di Publikasi."
             },
             "ask": "Di mana saya mengelola sumber mana yang saya lihat?"
           },
@@ -2134,7 +2134,7 @@
             "steps": {
               "0": "Bintang: ditampilkan lebih tinggi.",
               "1": "Jangan tampilkan: disembunyikan dari umpan Anda.",
-              "2": "You can clear either one in Publications."
+              "2": "Anda bisa menghapus salah satunya di Publikasi."
             },
             "sort": {
               "buckets": {
@@ -2154,12 +2154,12 @@
         "subtitle": "Bagaimana 'tidak tertarik' benar-benar bekerja.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tiga tempat untuk melihat",
+            "body": "Hal yang Anda sembunyikan ada di tiga tempat.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Kata dan hal yang Anda sembunyikan: Untuk Anda, Pengaturan, Perubahan pada profil Anda.",
+              "1": "Topik yang ingin Anda lihat lebih sedikit: buka sebuah fakta, lalu Topik, lalu Tampilkan lebih sedikit.",
+              "2": "Publikasi yang Anda tandai Jangan tampilkan: Untuk Anda, Pengaturan, Publikasi."
             },
             "ask": "Di mana saya dapat melihat semua yang telah saya saring?"
           },
@@ -2172,7 +2172,7 @@
             "body": "Anda ingin berhenti mendengar tentang satu tempat tertentu. Apa yang sebenarnya berhasil?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Buka sebuah fakta dan ketik tempatnya di bawah Tampilkan lebih sedikit",
                 "feedback": "Itu disimpan sebagai kata-kata daripada sebagai tempat. Berguna, tetapi lebih longgar daripada yang Anda maksudkan."
               },
               "from-an-article": {
@@ -2183,14 +2183,14 @@
           },
           "typed-is-words-only": {
             "headline": "Filter yang diketik hanya kata-kata",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Buka sebuah fakta dan ketik sebuah frasa di bawah Tampilkan lebih sedikit. Mera menangkap kata-kata itu di mana pun muncul. Mera tidak bisa mencocokkan tempat atau sumber, karena nama yang diketik jarang persis sama dengan yang tersimpan."
           },
           "soft-fades-hard-stays": {
             "headline": "Beberapa memudar, beberapa tetap",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Lama berlakunya bergantung pada cara Anda memintanya.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "\"Kurangi sedikit hal ini\" yang Anda sampaikan ke Mera di chat atau pada sebuah cerita berhenti setelah 30 hari.",
+              "after": "\"Jangan pernah tampilkan ini\", apa pun yang diketik di bawah Tampilkan lebih sedikit dan publikasi yang ditandai Jangan tampilkan tetap ada sampai Anda menghapusnya."
             },
             "ask": "Apakah hal-hal yang saya saring keluar pernah kembali?"
           }
@@ -2253,10 +2253,10 @@
           },
           "take-it-back": {
             "headline": "Dan sebagian besar dapat diambil kembali",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Untuk melihat perubahan Anda, buka Untuk Anda, lalu Pengaturan, lalu Perubahan pada profil Anda.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Tampilkan lebih banyak dari suatu topik, Tampilkan lebih sedikit, topik baru atau filter yang dihapus: ketuk Urungkan dan semuanya kembali seperti semula.",
+              "after": "Menghapus atau memperbarui fakta tidak bisa diurungkan. Mera memperingatkan Anda terlebih dahulu."
             },
             "ask": "Bagaimana cara saya membatalkan sesuatu yang Mera ubah tentang profil saya?"
           }
@@ -2309,8 +2309,8 @@
             "ask": "Apa yang dapat dibaca server Mera saat pencarian web dalam chat aktif?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Di mana catatan perubahan",
+            "body": "Buka Untuk Anda, lalu Pengaturan, lalu Perubahan pada profil Anda. Perubahan terbaru ada di urutan pertama. Ketuk Urungkan untuk membalik satu perubahan. Lihat di sini jika Umpan Anda mulai terasa keliru.",
             "ask": "Bagaimana cara melihat apa yang telah mengubah profil saya?"
           }
         }
@@ -2829,8 +2829,8 @@
       "saved": "Tersimpan",
       "stats": "Aktivitas",
       "inbox": "Kotak masuk",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Tentang Anda",
+      "config": "Pengaturan"
     },
     "pillA11y": "{{label}}, {{index}} dari {{count}}",
     "pillNewA11y": "{{label}}, ada pembaruan, {{index}} dari {{count}}",
@@ -3166,7 +3166,7 @@
   "explainer": {
     "feed": {
       "p1": "Berita yang dipilih untuk Anda dari fakta yang Mera ketahui tentang Anda. Setiap kartu menunjukkan fakta mana yang membawanya ke sini dan alasannya.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Setiap cerita ada di satu Umpan. Cerita menyimpan yang Anda ikuti."
     },
     "stories": {
       "p1": "Cerita yang Anda pilih untuk diikuti. Setiap cerita terus mengumpulkan artikel baru saat berkembang, dan menampilkan apa yang baru sejak terakhir Anda melihatnya.",
@@ -3428,15 +3428,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} tinggi",
+    "medium": "{{n}} sedang",
+    "low": "{{n}} rendah",
+    "unread": "{{n}} belum dibaca",
+    "newest": "Terbaru {{time}}",
+    "nothingNew": "Tidak ada yang baru",
+    "lastNew": "Yang baru terakhir {{time}}",
+    "ends": "berakhir {{date}}",
+    "highOnly": "Hanya yang tinggi",
+    "mediumUp": "Sedang dan tinggi"
   }
 }

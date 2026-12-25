@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "به App Store نرسیدیم. دوباره امتحان کنید.",
     "restoreFailedPlayStore": "به Google Play نرسیدیم. دوباره امتحان کنید.",
     "redeemCode": "استفاده از کد",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "استفاده از کد در اندروید",
     "redeemAndroidBody": "Google Play کدهای تخفیف را داخل خرید می‌پذیرد. روی «مشاهده طرح‌ها» بزنید، یک طرح را انتخاب کنید، روش پرداخت را در صفحه گوگل باز کنید، روی «استفاده از کد» بزنید و کدتان را وارد کنید.",
     "billedElsewhere": "صورتحساب طرح شما از طریق همان فروشگاه برنامه‌ای صادر می‌شود که طرح را از آن خریده‌اید. همان‌جا می‌توانید آن را تغییر دهید یا لغو کنید."
   },
@@ -722,7 +722,7 @@
         "field": "داستانی برای دنبال کردن",
         "pickOne": "همان موردی را انتخاب کنید که مدنظرتان است.",
         "saveFailed": "دنبال کردنش ممکن نشد. یکی دیگر را امتحان کنید.",
-        "another": "Follow another story {blank}"
+        "another": "داستان دیگری را هم دنبال کن {blank}"
       },
       "facts": {
         "suggestedByMera": "پیشنهاد میرا",
@@ -768,13 +768,13 @@
         "thinking": "میرا در حال پیدا کردن موضوع‌هاست"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "من از {blank} هم خبر می‌خوانم"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "کاوش‌ت را اینجا پیدا می‌کنی"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "داستان‌های دنبال‌شده‌ت اینجا هستند"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "با میرا حرف می‌زنید و او قسمت‌های پایدار را گوش می‌کند.",
               "1": "صریح می‌گویید: «به لیسبون نقل مکان کردم.»",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "خودت آن‌ها را در برای شما، زیر دربارهٔ تو اضافه یا حذف می‌کنی."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "بعضی واقعیت‌ها از بقیه مهم‌ترند",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "برای شما و سپس دربارهٔ تو را باز کن و روی یک مورد بزن. زیر تنظیمات، گزینهٔ نمایش مشخص می‌کند چقدر از خبرهای آن را می‌بینی. منوی بالا آن را ویرایش یا حذف می‌کند. پیش از حذف، یک سطح پایین‌تر را امتحان کن.",
             "ask": "چطور اهمیت یکی از واقعیت‌هایم را تغییر دهم؟"
           },
           "your-profile": {
-            "body": "Everything میرا uses to find what affects you. Tap each one.",
+            "body": "هر چیزی که میرا برای پیدا کردن آنچه روی تو اثر می‌گذارد استفاده می‌کند. هر کدام را بزن.",
             "headline": "پروفایل شما",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "موضوع‌هایی داخل یک واقعیت که آن‌ها را کم‌اهمیت کرده‌اید. میرا خبرهای کمتری درباره‌شان نشان می‌دهد."
               },
               "sources": {
-                "label": "Publications",
+                "label": "رسانه‌ها",
                 "text": "نشریه‌هایی که ترجیح می‌دهید، آن‌هایی که از فیدتان پنهان کرده‌اید و آن‌هایی که برایشان پول می‌دهید."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "جایی که خبرهای روز در آن زندگی می‌کنند و چطور حرکت می‌کنند.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories میرا picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "یک فید",
+            "body": "فید داستان‌هایی را نشان می‌دهد که میرا برای تو انتخاب کرده، با مرتبط‌ترین‌ها در بالا. هر مورد صفحهٔ خودش را زیر دربارهٔ تو دارد. برگهٔ داستان‌ها، داستان‌هایی را که دنبال می‌کنی نگه می‌دارد.",
+            "ask": "داستان‌های یک مورد را کجا پیدا می‌کنم؟"
           },
           "nothing-removed": {
             "headline": "هیچ‌چیز هرگز حذف نمی‌شود",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "فیدی آرام، عمداً",
-            "body": "While میرا reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when میرا is reading?"
+            "body": "وقتی میرا در حال خواندن است، نشانش در بالای فید حرکت می‌کند و یک خط باریک زیر سربرگ پر می‌شود. وقتی کارش تمام شد، هر دو متوقف می‌شوند.",
+            "ask": "از کجا بفهمم میرا در حال خواندن است؟"
           },
           "caught-up": {
             "headline": "تمام شدن خبرها اشکالی ندارد",
@@ -2248,8 +2248,8 @@
             "headline": "منابع کجا هستند",
             "body": "یک صفحه برای هر رسانه‌ای که انتخاب کرده‌اید.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "برای شما، سپس تنظیمات، سپس رسانه‌ها.",
+              "1": "«ترجیح داده نمی‌شود» در منوی ••• یک مقاله فوراً اعمال می‌شود و بازگرداندن هم دارد. آن رسانه بعد در رسانه‌ها نشان داده می‌شود."
             },
             "ask": "کجا منابعی را که می‌بینم مدیریت کنم؟"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "ستاره: بالاتر نشان داده می‌شود.",
               "1": "ترجیح داده نمی‌شود: از خوراکتان پنهان می‌شود.",
-              "2": "You can clear either one in Publications."
+              "2": "هر کدام از این دو را می‌توانی در رسانه‌ها پاک کنی."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "«علاقه‌ای ندارم» در واقع چطور کار می‌کند.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "سه جا برای نگاه کردن",
+            "body": "آنچه پنهان کرده‌ای در سه جا است.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "کلمه‌ها و چیزهایی که پنهان کرده‌ای: برای شما، تنظیمات، تغییرات پروفایلت.",
+              "1": "موضوع‌هایی که کمتر می‌بینی: یک مورد را باز کن، سپس موضوع‌ها، سپس کمتر نشان بده از.",
+              "2": "رسانه‌هایی که «ترجیح داده نمی‌شود» علامت زده‌ای: برای شما، تنظیمات، رسانه‌ها."
             },
             "ask": "کجا می‌توانم همه چیزهایی را که فیلتر کرده‌ام ببینم؟"
           },
@@ -2320,7 +2320,7 @@
             "body": "می‌خواهید دیگر دربارهٔ یک مکان خاص نشنوید. واقعاً چه کاری جواب می‌دهد؟",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "یک مورد را باز کن و مکان را زیر کمتر نشان بده از تایپ کن",
                 "feedback": "این به‌عنوان کلمات ذخیره می‌شود، نه به‌عنوان یک مکان. مفید است، اما شل‌تر از چیزی است که می‌خواستید."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "فیلترهای تایپی کلمه‌اند",
-            "body": "Open a fact and type a phrase under Show less of. میرا catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "یک مورد را باز کن و عبارتی را زیر کمتر نشان بده از تایپ کن. میرا آن کلمه‌ها را هر جا ظاهر شوند پیدا می‌کند. نمی‌تواند مکان یا منبع را تطبیق دهد، چون نامی که تایپ می‌کنی به‌ندرت دقیقاً همان نامی است که ذخیره شده."
           },
           "soft-fades-hard-stays": {
             "headline": "بعضی محو می‌شوند، بعضی می‌مانند",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "مدت هر کدام به این بستگی دارد که چطور درخواست کرده باشی.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to میرا in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "یک «کمی کمتر از این» ملایم که در گفتگو یا روی یک داستان به میرا گفته شود، بعد از ۳۰ روز متوقف می‌شود.",
+              "after": "«هرگز این را نشان نده»، هر چیزی که زیر کمتر نشان بده از تایپ شده و رسانه‌های ترجیح داده نمی‌شود، تا زمانی که حذفشان کنی باقی می‌مانند."
             },
             "ask": "آیا چیزهایی که فیلتر کرده‌ام هرگز برمی‌گردند؟"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "و بیشتر آن‌ها قابل بازگشت هستند",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "برای دیدن تغییراتت، برای شما، سپس تنظیمات، سپس تغییرات پروفایلت را باز کن.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. میرا warns you first."
+              "before": "نمایش بیشتر یک موضوع، کمتر نشان بده از، یک موضوع جدید یا یک فیلتر حذف‌شده: بازگرداندن را بزن و همان‌طور که قبلاً بود برمی‌گردد.",
+              "after": "حذف یا به‌روزرسانی یک مورد قابل بازگرداندن نیست. میرا پیش از آن به تو هشدار می‌دهد."
             },
             "ask": "چطور چیزی را که میرا درباره پروفایلم تغییر داده لغو کنم؟"
           }
@@ -2457,8 +2457,8 @@
             "ask": "وقتی جست‌وجوی وب در گفتگو روشن است، سرور میرا چه چیزی را می‌تواند بخواند؟"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "گزارش تغییرات کجاست",
+            "body": "برای شما را باز کن، سپس تنظیمات، سپس تغییرات پروفایلت. جدیدترین تغییر اول می‌آید. برای برگرداندن یکی، بازگرداندن را بزن. اگر فیدت عجیب به نظر رسید، اینجا را نگاه کن.",
             "ask": "چطور ببینم چه چیزی پروفایل مرا تغییر داده است؟"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "ذخیره‌شده‌ها",
       "stats": "فعالیت",
       "inbox": "صندوق ورودی",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "دربارهٔ تو",
+      "config": "تنظیمات"
     },
     "pillA11y": "{{label}}، {{index}} از {{count}}",
     "pillNewA11y": "{{label}}، به‌روزرسانی‌های جدید، {{index}} از {{count}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "خبرهایی که بر اساس واقعیت‌هایی که میرا درباره‌ی شما می‌داند برایتان انتخاب شده‌اند. هر کارت نشان می‌دهد کدام واقعیت آن را آورده و چرا اینجاست.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "همهٔ داستان‌ها در یک فید هستند. داستان‌ها آن‌هایی را نگه می‌دارد که دنبالشان می‌کنی."
     },
     "stories": {
       "p1": "داستان‌هایی که انتخاب کرده‌اید دنبال کنید. هر کدام با پیشرفت خبر، مقاله‌های تازه جمع می‌کند و نشان می‌دهد از آخرین بار که نگاه کرده‌اید چه چیز تازه‌ای آمده است.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} زیاد",
+    "medium": "{{n}} متوسط",
+    "low": "{{n}} کم",
+    "unread": "{{n}} نخوانده",
+    "newest": "جدیدترین {{time}}",
+    "nothingNew": "چیز تازه‌ای نیست",
+    "lastNew": "آخرین خبر تازه {{time}}",
+    "ends": "تا {{date}}",
+    "highOnly": "فقط اولویت زیاد",
+    "mediumUp": "متوسط و زیاد"
   }
 }

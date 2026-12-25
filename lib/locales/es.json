@@ -361,7 +361,7 @@
         "field": "Una historia para seguir",
         "pickOne": "Elige la que quieres decir.",
         "saveFailed": "No pudimos seguir eso. Prueba con otra.",
-        "another": "Follow another story {blank}"
+        "another": "Seguir otra historia {blank}"
       },
       "facts": {
         "suggestedByMera": "Sugerido por Mera",
@@ -407,13 +407,13 @@
         "thinking": "Mera está buscando temas"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "También leo noticias de {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Aquí encontrarás tu sección Explorar"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Tus historias seguidas están aquí"
       }
     }
   },
@@ -1034,7 +1034,7 @@
     "restoreFailedAppStore": "No se pudo conectar con la App Store. Inténtalo de nuevo.",
     "restoreFailedPlayStore": "No se pudo conectar con Google Play. Inténtalo de nuevo.",
     "redeemCode": "Canjear un código",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Canjear un código en Android",
     "redeemAndroidBody": "Google Play aplica los códigos promocionales durante la compra. Toca Ver planes, elige un plan, abre el método de pago en la pantalla de Google, toca Canjear código e introduce tu código.",
     "billedElsewhere": "Tu plan se factura a través de la tienda de apps donde lo compraste. Puedes cambiarlo o cancelarlo allí."
   },
@@ -1827,7 +1827,7 @@
             "steps": {
               "0": "Hablas con Mera y ella escucha los trozos duraderos.",
               "1": "Le dices directamente: 'Me mudé a Lisboa.'",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Tú mismo los añades o quitas en Para ti, dentro de Sobre ti."
             }
           },
           "to-topics": {
@@ -1852,11 +1852,11 @@
           },
           "importance": {
             "headline": "Algunos datos importan más que otros",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Abre Para ti, después Sobre ti, y toca un hecho. En Ajustes, Mostrarme define cuántas noticias de ese tema ves. El menú de arriba lo edita o lo elimina. Prueba con un nivel más bajo antes de quitarlo.",
             "ask": "¿Cómo cambio la importancia de uno de mis datos?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Todo lo que Mera usa para encontrar lo que te afecta. Toca cada uno.",
             "headline": "Tu perfil",
             "reveal": {
               "facts": {
@@ -1872,7 +1872,7 @@
                 "text": "Temas que rechazaste dentro de un hecho. Mera muestra menos historias sobre ellos."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publicaciones",
                 "text": "Publicaciones que prefieres, las que ocultaste de tus Noticias y las que pagas."
               }
             }
@@ -1898,9 +1898,9 @@
         "subtitle": "Dónde viven las historias del día, y cómo se mueven.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Todo en Noticias",
+            "body": "Noticias muestra las historias que Mera eligió para ti, las más relevantes arriba. Cada hecho tiene su propia página en Sobre ti. La pestaña Historias guarda las historias que sigues.",
+            "ask": "¿Dónde encuentro las historias de un solo hecho?"
           },
           "nothing-removed": {
             "headline": "Nada se elimina nunca",
@@ -1948,8 +1948,8 @@
           },
           "quiet-by-design": {
             "headline": "Un feed silencioso a propósito",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Mientras Mera lee, su marca arriba de Noticias se mueve y una línea fina se llena debajo del encabezado. Ambas cosas se detienen cuando termina.",
+            "ask": "¿Cómo sé cuándo Mera está leyendo?"
           }
         }
       },
@@ -2133,8 +2133,8 @@
             "headline": "Dónde viven las fuentes",
             "body": "Una sola pantalla para cada publicación que elegiste.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Para ti, después Ajustes, después Publicaciones.",
+              "1": "«No preferida» en el menú ••• de un artículo funciona al instante, con Deshacer. La publicación entonces aparece en Publicaciones."
             },
             "ask": "¿Dónde gestiono qué fuentes veo?"
           },
@@ -2167,7 +2167,7 @@
             "steps": {
               "0": "Estrella: se muestra más arriba.",
               "1": "No preferida: oculta de tus Noticias.",
-              "2": "You can clear either one in Publications."
+              "2": "Puedes quitar cualquiera de las dos en Publicaciones."
             },
             "sort": {
               "buckets": {
@@ -2187,12 +2187,12 @@
         "subtitle": "Cómo funciona realmente 'no interesado'.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tres lugares donde mirar",
+            "body": "Lo que dejas fuera está en tres lugares.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Palabras y cosas que ocultaste: Para ti, Ajustes, Cambios en tu perfil.",
+              "1": "Temas que ves menos: abre un hecho, después Temas, después Mostrar menos de.",
+              "2": "Publicaciones marcadas como No preferida: Para ti, Ajustes, Publicaciones."
             },
             "ask": "¿Dónde puedo ver todo lo que he filtrado?"
           },
@@ -2205,7 +2205,7 @@
             "body": "Quieres dejar de escuchar sobre un lugar particular. ¿Qué realmente funciona?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Abre un hecho y escribe el lugar en Mostrar menos de",
                 "feedback": "Eso se almacena como palabras en lugar de como un lugar. Útil, pero más suelto de lo que quiso decir."
               },
               "from-an-article": {
@@ -2216,14 +2216,14 @@
           },
           "typed-is-words-only": {
             "headline": "Los filtros escritos son solo palabras",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Abre un hecho y escribe una frase en Mostrar menos de. Mera detecta esas palabras dondequiera que aparezcan. No puede identificar un lugar ni una fuente, porque un nombre escrito rara vez coincide exactamente con el guardado."
           },
           "soft-fades-hard-stays": {
             "headline": "Algunos se desvanecen, algunos se quedan",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Cuánto dura cada uno depende de cómo lo pediste.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Un «un poco menos de esto» suave, dicho a Mera en el chat o en una historia, deja de aplicarse a los 30 días.",
+              "after": "«Nunca mostrar esto», todo lo que escribas en Mostrar menos de y las publicaciones No preferidas se quedan hasta que los quites."
             },
             "ask": "¿Las cosas que filtro alguna vez vuelven?"
           }
@@ -2286,10 +2286,10 @@
           },
           "take-it-back": {
             "headline": "Y la mayoría se puede devolver",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Para ver tus cambios, abre Para ti, después Ajustes, después Cambios en tu perfil.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Mostrar más de, Mostrar menos de, un tema nuevo o un filtro quitado: toca Deshacer y vuelve a como estaba.",
+              "after": "Borrar o actualizar un hecho no se puede deshacer. Mera te avisa antes."
             },
             "ask": "¿Cómo deshago algo que Mera cambió en mi perfil?"
           }
@@ -2342,8 +2342,8 @@
             "ask": "¿Qué puede leer el servidor de Mera cuando la búsqueda web en el chat está activada?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Dónde está el registro de cambios",
+            "body": "Abre Para ti, después Ajustes, después Cambios en tu perfil. El cambio más reciente aparece primero. Toca Deshacer para revertir uno. Mira aquí si tus noticias empiezan a parecerte raras.",
             "ask": "¿Cómo veo qué ha estado cambiando mi perfil?"
           }
         }
@@ -2862,8 +2862,8 @@
       "saved": "Guardados",
       "stats": "Actividad",
       "inbox": "Bandeja de entrada",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Sobre ti",
+      "config": "Ajustes"
     },
     "pillA11y": "{{label}}, {{index}} de {{count}}",
     "pillNewA11y": "{{label}}, novedades, {{index}} de {{count}}",
@@ -3200,7 +3200,7 @@
   "explainer": {
     "feed": {
       "p1": "Noticias elegidas para ti a partir de los hechos que Mera sabe sobre ti. Cada tarjeta indica qué hecho la trajo y por qué está aquí.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Cada historia está en Noticias. Historias guarda las que sigues."
     },
     "stories": {
       "p1": "Historias que elegiste seguir. Cada una sigue recopilando artículos nuevos a medida que avanza, y muestra lo nuevo desde la última vez que la miraste.",
@@ -3462,15 +3462,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "Alto: {{n}}",
+    "medium": "Medio: {{n}}",
+    "low": "Bajo: {{n}}",
+    "unread": "{{n}} sin leer",
+    "newest": "Más reciente: {{time}}",
+    "nothingNew": "Nada nuevo",
+    "lastNew": "Última novedad: {{time}}",
+    "ends": "termina el {{date}}",
+    "highOnly": "Solo prioridad alta",
+    "mediumUp": "Prioridad media y alta"
   }
 }

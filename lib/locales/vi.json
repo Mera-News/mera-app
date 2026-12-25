@@ -347,7 +347,7 @@
         "field": "Một câu chuyện để theo dõi",
         "pickOne": "Hãy chọn mục bạn muốn.",
         "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác.",
-        "another": "Follow another story {blank}"
+        "another": "Theo dõi một câu chuyện khác {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
@@ -393,13 +393,13 @@
         "thinking": "Mera đang tìm chủ đề"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Tôi cũng đọc tin tức từ {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Bạn sẽ thấy mục Khám phá ở đây"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Những câu chuyện bạn theo dõi nằm ở đây"
       }
     }
   },
@@ -1016,7 +1016,7 @@
     "restoreFailedAppStore": "Không thể kết nối với App Store. Hãy thử lại.",
     "restoreFailedPlayStore": "Không thể kết nối với Google Play. Hãy thử lại.",
     "redeemCode": "Đổi mã",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Đổi mã trên Android",
     "redeemAndroidBody": "Google Play nhận mã khuyến mãi ngay trong lúc mua. Chạm vào Xem gói, chọn một gói, mở phương thức thanh toán trên màn hình của Google, chạm vào Đổi mã rồi nhập mã của bạn.",
     "billedElsewhere": "Gói của bạn được thanh toán qua cửa hàng ứng dụng nơi bạn đã mua. Bạn có thể thay đổi hoặc hủy gói tại đó."
   },
@@ -1798,7 +1798,7 @@
             "steps": {
               "0": "Bạn nói chuyện với Mera và nó nghe những phần bền vững.",
               "1": "Bạn nói rõ ràng: 'Tôi chuyển đến Lisbon.'",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Bạn tự thêm hoặc xóa chúng trong Dành cho bạn, ở mục Về bạn."
             }
           },
           "to-topics": {
@@ -1823,11 +1823,11 @@
           },
           "importance": {
             "headline": "Một số thông tin quan trọng hơn những thông tin khác",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Mở Dành cho bạn, rồi Về bạn, và nhấn vào một dữ kiện. Trong Cấu hình, Hiển thị sẽ đặt mức độ tin tức về nó mà bạn thấy. Menu ở trên cùng dùng để chỉnh sửa hoặc xóa dữ kiện. Hãy thử mức thấp hơn trước khi xóa.",
             "ask": "Làm thế nào để tôi thay đổi mức độ quan trọng của một trong những thông tin của tôi?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Mọi thứ Mera dùng để tìm những gì ảnh hưởng đến bạn. Nhấn vào từng mục.",
             "headline": "Hồ sơ của bạn",
             "reveal": {
               "facts": {
@@ -1843,7 +1843,7 @@
                 "text": "Các chủ đề bạn đã từ chối bên trong một dữ kiện. Mera sẽ hiện ít câu chuyện về chúng hơn."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Nguồn tin",
                 "text": "Các nguồn bạn ưu tiên, các nguồn bạn đã ẩn khỏi Bảng tin, và các nguồn bạn trả phí."
               }
             }
@@ -1869,9 +1869,9 @@
         "subtitle": "Nơi câu chuyện của ngày sống, và cách chúng chuyển động.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Một bảng tin",
+            "body": "Bảng tin hiển thị các câu chuyện Mera chọn cho bạn, phù hợp nhất ở phía trên. Mỗi dữ kiện có trang riêng trong Về bạn. Thẻ Câu chuyện giữ những câu chuyện bạn theo dõi.",
+            "ask": "Tôi tìm câu chuyện của một dữ kiện ở đâu?"
           },
           "nothing-removed": {
             "headline": "Không bao giờ có gì bị xóa",
@@ -1919,8 +1919,8 @@
           },
           "quiet-by-design": {
             "headline": "Bảng tin yên tĩnh có chủ đích",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Khi Mera đọc, biểu tượng của nó ở đầu Bảng tin sẽ chuyển động và một đường mảnh sẽ chạy dưới tiêu đề. Cả hai dừng lại khi xong.",
+            "ask": "Làm sao tôi biết Mera đang đọc?"
           }
         }
       },
@@ -2104,8 +2104,8 @@
             "headline": "Nơi các nguồn sống",
             "body": "Một màn hình cho mọi nguồn bạn đã chọn.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Dành cho bạn, rồi Cấu hình, rồi Nguồn tin.",
+              "1": "\"Không hiển thị\" trong menu ••• của một bài viết có hiệu lực ngay, kèm Hoàn tác. Nguồn tin đó sau đó sẽ xuất hiện trong Nguồn tin."
             },
             "ask": "Tôi quản lý những nguồn nào tôi thấy ở đâu?"
           },
@@ -2138,7 +2138,7 @@
             "steps": {
               "0": "Dấu sao: hiển thị cao hơn.",
               "1": "Không hiển thị: ẩn khỏi Bảng tin.",
-              "2": "You can clear either one in Publications."
+              "2": "Bạn có thể bỏ một trong hai trong Nguồn tin."
             },
             "sort": {
               "buckets": {
@@ -2158,12 +2158,12 @@
         "subtitle": "Làm thế nào 'không quan tâm' thực sự hoạt động.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Ba nơi để xem",
+            "body": "Những gì bạn đã lọc ra nằm ở ba nơi.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Từ và nội dung bạn đã ẩn: Dành cho bạn, Cấu hình, Thay đổi đối với hồ sơ của bạn.",
+              "1": "Chủ đề bạn muốn thấy ít hơn: mở một dữ kiện, rồi Chủ đề, rồi Hiện ít hơn về.",
+              "2": "Nguồn tin bạn đánh dấu Không hiển thị: Dành cho bạn, Cấu hình, Nguồn tin."
             },
             "ask": "Nơi tôi có thể thấy mọi thứ tôi đã lọc ra?"
           },
@@ -2176,7 +2176,7 @@
             "body": "Bạn muốn ngừng nghe về một nơi cụ thể. Điều gì thực sự hoạt động?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Mở một dữ kiện và nhập địa điểm trong mục Hiện ít hơn về",
                 "feedback": "Nó được lưu trữ như từ chứ không phải như một nơi. Hữu ích, nhưng lỏng lẻo hơn bạn có ý định."
               },
               "from-an-article": {
@@ -2187,14 +2187,14 @@
           },
           "typed-is-words-only": {
             "headline": "Bộ lọc được gõ là từ",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Mở một dữ kiện và nhập một cụm từ trong mục Hiện ít hơn về. Mera sẽ nhận diện những từ đó bất cứ nơi nào chúng xuất hiện. Mera không thể khớp địa điểm hay nguồn tin, vì tên bạn gõ hiếm khi trùng đúng với tên được lưu."
           },
           "soft-fades-hard-stays": {
             "headline": "Một số phai, một số ở lại",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Thời gian một yêu cầu kéo dài phụ thuộc vào cách bạn đã yêu cầu.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Một yêu cầu nhẹ \"ít hơn về điều này\", nói với Mera trong trò chuyện hoặc trên một câu chuyện, sẽ dừng sau 30 ngày.",
+              "after": "\"Không bao giờ hiển thị\", mọi nội dung nhập trong Hiện ít hơn về và các Nguồn tin Không hiển thị sẽ giữ nguyên cho đến khi bạn xóa chúng."
             },
             "ask": "Những thứ tôi lọc ra khi nào quay lại?"
           }
@@ -2257,10 +2257,10 @@
           },
           "take-it-back": {
             "headline": "Và hầu hết nó có thể được lấy lại",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Để xem các thay đổi của bạn, mở Dành cho bạn, rồi Cấu hình, rồi Thay đổi đối với hồ sơ của bạn.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Hiện nhiều hơn về, Hiện ít hơn về, một chủ đề mới hoặc một bộ lọc đã xóa: nhấn Hoàn tác và mọi thứ quay lại như cũ.",
+              "after": "Việc xóa hoặc cập nhật một dữ kiện không thể hoàn tác. Mera sẽ cảnh báo bạn trước."
             },
             "ask": "Làm cách nào để tôi hoàn tác điều gì đó Mera đã thay đổi về hồ sơ của tôi?"
           }
@@ -2313,8 +2313,8 @@
             "ask": "Khi tìm kiếm web trong trò chuyện được bật, máy chủ của Mera có thể đọc những gì?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Nhật ký thay đổi nằm ở đâu",
+            "body": "Mở Dành cho bạn, rồi Cấu hình, rồi Thay đổi đối với hồ sơ của bạn. Thay đổi mới nhất nằm trên cùng. Nhấn Hoàn tác để đảo ngược một thay đổi. Hãy xem ở đây nếu bảng tin của bạn bắt đầu thấy không đúng.",
             "ask": "Làm thế nào để tôi thấy những gì thay đổi hồ sơ của tôi?"
           }
         }
@@ -2833,8 +2833,8 @@
       "saved": "Đã lưu",
       "stats": "Hoạt động",
       "inbox": "Hộp thư",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Về bạn",
+      "config": "Cấu hình"
     },
     "pillA11y": "{{label}}, {{index}} trên {{count}}",
     "pillNewA11y": "{{label}}, có nội dung mới, {{index}} trên {{count}}",
@@ -3170,7 +3170,7 @@
   "explainer": {
     "feed": {
       "p1": "Tin tức được chọn cho bạn dựa trên các dữ kiện Mera biết về bạn. Mỗi thẻ cho biết dữ kiện nào đã đưa nó đến và vì sao nó có mặt ở đây.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Mọi câu chuyện đều nằm trong một Bảng tin. Thẻ Câu chuyện giữ những câu chuyện bạn theo dõi."
     },
     "stories": {
       "p1": "Các câu chuyện bạn chọn theo dõi. Mỗi câu chuyện tiếp tục nhận bài viết mới khi nó phát triển, và cho thấy những gì mới kể từ lần cuối bạn xem.",
@@ -3432,15 +3432,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} cao",
+    "medium": "{{n}} trung bình",
+    "low": "{{n}} thấp",
+    "unread": "{{n}} chưa đọc",
+    "newest": "Mới nhất {{time}}",
+    "nothingNew": "Không có gì mới",
+    "lastNew": "Tin mới cuối cùng {{time}}",
+    "ends": "kết thúc {{date}}",
+    "highOnly": "Chỉ tin ưu tiên cao",
+    "mediumUp": "Tin ưu tiên trung bình và cao"
   }
 }

@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "એપ સ્ટોર સુધી પહોંચી શક્યા નથી. ફરી પ્રયાસ કરો.",
     "restoreFailedPlayStore": "ગૂગલ પ્લે સુધી પહોંચી શક્યા નથી. ફરી પ્રયાસ કરો.",
     "redeemCode": "કોડ રિડીમ કરો",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Android પર કોડ રિડીમ કરો",
     "redeemAndroidBody": "Google Play પ્રોમો કોડ ખરીદી દરમિયાન સ્વીકારે છે. પ્લાન જુઓ પર ટૅપ કરો, એક પ્લાન પસંદ કરો, Google ની સ્ક્રીન પર ચુકવણીની પદ્ધતિ ખોલો, કોડ રિડીમ કરો પર ટૅપ કરો અને તમારો કોડ દાખલ કરો.",
     "billedElsewhere": "તમે જે ઍપ સ્ટોરમાંથી પ્લાન ખરીદ્યો છે, તેના દ્વારા તેનું બિલ થાય છે. તમે તેને ત્યાં બદલી અથવા રદ કરી શકો છો."
   },
@@ -722,7 +722,7 @@
         "field": "ફોલો કરવા માટેની સ્ટોરી",
         "pickOne": "જે અર્થ હોય તે પસંદ કરો.",
         "saveFailed": "તે ફોલો ન થઈ શક્યું. બીજું અજમાવો.",
-        "another": "Follow another story {blank}"
+        "another": "બીજી એક વાર્તા ફોલો કરો {blank}"
       },
       "facts": {
         "suggestedByMera": "મેરા દ્વારા સૂચવેલ",
@@ -768,13 +768,13 @@
         "thinking": "મેરા વિષયો શોધી રહ્યું છે"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "હું {blank}ના સમાચાર પણ વાંચું છું"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "તમને અહીં તમારું શોધો મળશે"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "તમારી ફોલો કરેલી વાર્તાઓ અહીં રહે છે"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "તમે મેરા સાથે વાત કરો છો અને તે કાયમી બાબતો સાંભળે છે.",
               "1": "તમે સીધું કહો છો: \"હું લિસ્બન ગયો.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "તમે તેમને જાતે તમારા માટે, તમારા વિશે હેઠળ ઉમેરી કે દૂર કરી શકો છો."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "કેટલીક હકીકતો બીજી કરતાં વધારે મહત્વની હોય છે",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "તમારા માટે ખોલો, પછી તમારા વિશે, અને એક હકીકત પર ટૅપ કરો. ગોઠવણી હેઠળ, મને બતાવો તેના સમાચારમાંથી તમે કેટલા જુઓ છો તે નક્કી કરે છે. ટોચનો મેનૂ તેને સુધારે કે દૂર કરે છે. દૂર કરતા પહેલાં નીચલા સ્તરને અજમાવી જુઓ.",
             "ask": "મારી કોઈ હકીકતનું મહત્વ હું કેવી રીતે બદલું?"
           },
           "your-profile": {
-            "body": "Everything મેરા uses to find what affects you. Tap each one.",
+            "body": "મેરા તમને અસર કરતી બાબતો શોધવા માટે જે વાપરે છે તે બધું. દરેક પર ટૅપ કરો.",
             "headline": "તમારી પ્રોફાઇલ",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "હકીકતની અંદર તમે ઘટાડેલા વિષયો. મેરા તેમના વિશે ઓછી વાર્તાઓ બતાવે છે."
               },
               "sources": {
-                "label": "Publications",
+                "label": "પ્રકાશનો",
                 "text": "તમે પસંદ કરો છો તે પ્રકાશનો, જે તમે ફીડમાંથી છુપાવ્યા છે તે, અને જેના માટે તમે પૈસા ચૂકવો છો તે."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "દિવસની વાર્તાઓ ક્યાં રહે છે, અને તે કેવી રીતે ખસે છે.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories મેરા picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "એક ફીડ",
+            "body": "ફીડમાં મેરા તમારા માટે પસંદ કરેલી વાર્તાઓ બતાવે છે, સૌથી સંબંધિત ઉપર. દરેક હકીકતનું પોતાનું પેજ તમારા વિશે હેઠળ હોય છે. વાર્તાઓ ટૅબમાં તમે ફોલો કરો છો તે વાર્તાઓ હોય છે.",
+            "ask": "એક હકીકતની વાર્તાઓ ક્યાં મળશે?"
           },
           "nothing-removed": {
             "headline": "કશું ક્યારેય દૂર થતું નથી",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "ઇરાદાપૂર્વક શાંત ફીડ",
-            "body": "While મેરા reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when મેરા is reading?"
+            "body": "મેરા વાંચે ત્યારે ફીડની ટોચે તેનું ચિહ્ન હલે છે અને હેડરની નીચે એક પાતળી રેખા ભરાય છે. પૂરું થાય ત્યારે બંને અટકી જાય છે.",
+            "ask": "મેરા ક્યારે વાંચી રહ્યું છે તે હું કેવી રીતે જાણું?"
           },
           "caught-up": {
             "headline": "બધું પૂરું થઈ જવું ઠીક છે",
@@ -2248,8 +2248,8 @@
             "headline": "સ્રોત ક્યાં રહે છે",
             "body": "તમે પસંદ કરેલા દરેક પ્રકાશન માટે એક સ્ક્રીન.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "તમારા માટે, પછી ગોઠવણી, પછી પ્રકાશનો.",
+              "1": "લેખના ••• મેનૂમાં \"પસંદગીમાં નથી\" તરત કામ કરે છે, પૂર્વવત કરોની સાથે. પ્રકાશન પછી પ્રકાશનોમાં દેખાય છે."
             },
             "ask": "હું કયા સ્રોત જોઉં છું તે ક્યાં મેનેજ કરું?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "સ્ટાર: ઉપર બતાવવામાં આવે છે.",
               "1": "પસંદગીમાં નથી: ફીડમાંથી છુપાવેલું.",
-              "2": "You can clear either one in Publications."
+              "2": "પ્રકાશનોમાં તમે બંનેમાંથી કોઈ પણ એક સાફ કરી શકો છો."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "\"રસ નથી\" ખરેખર કેવી રીતે કામ કરે છે.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "જોવા માટે ત્રણ જગ્યાઓ",
+            "body": "તમે જે રોકી રાખ્યું છે તે ત્રણ જગ્યાએ છે.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "છુપાવેલા શબ્દો અને વસ્તુઓ: તમારા માટે, ગોઠવણી, તમારી પ્રોફાઇલમાં ફેરફાર.",
+              "1": "ઓછું જોવા માંગતા વિષયો: એક હકીકત ખોલો, પછી વિષયો, પછી આનું ઓછું બતાવો.",
+              "2": "પસંદગીમાં નથી તરીકે ચિહ્નિત પ્રકાશનો: તમારા માટે, ગોઠવણી, પ્રકાશનો."
             },
             "ask": "મેં ફિલ્ટર કરેલી બધી વસ્તુઓ ક્યાં જોઈ શકું?"
           },
@@ -2320,7 +2320,7 @@
             "body": "તમે કોઈ ચોક્કસ સ્થળ વિશે સાંભળવાનું બંધ કરવા માંગો છો. ખરેખર શું કામ કરે છે?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "એક હકીકત ખોલો અને આનું ઓછું બતાવો હેઠળ સ્થળ લખો",
                 "feedback": "તે સ્થળ તરીકે નહીં પણ શબ્દો તરીકે સંગ્રહાય છે. ઉપયોગી છે, પણ તમે ઇચ્છો તેના કરતાં વધુ ઢીલું."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "ટાઇપ કરેલા ફિલ્ટર શબ્દો છે",
-            "body": "Open a fact and type a phrase under Show less of. મેરા catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "એક હકીકત ખોલો અને આનું ઓછું બતાવો હેઠળ એક શબ્દસમૂહ લખો. મેરા તે શબ્દો જ્યાં પણ આવે ત્યાં પકડે છે. તે સ્થળ કે સ્રોત સાથે મેળ ખાઈ શકતું નથી, કારણ કે લખેલું નામ ભાગ્યે જ સંગ્રહિત નામ જેવું હોય છે."
           },
           "soft-fades-hard-stays": {
             "headline": "કેટલાક ઝાંખા પડે છે, કેટલાક રહે છે",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "એક કેટલો સમય ચાલે તે તમે કેવી રીતે પૂછ્યું તેના પર આધાર રાખે છે.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to મેરા in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "ચેટમાં અથવા વાર્તા પર મેરાને કહેલું નરમ \"આનું થોડું ઓછું\", 30 દિવસ પછી બંધ થાય છે.",
+              "after": "\"ક્યારેય આ ન બતાવો\", આનું ઓછું બતાવો હેઠળ લખેલી કોઈ પણ વસ્તુ અને પસંદગીમાં નથી પ્રકાશનો તમે દૂર ન કરો ત્યાં સુધી રહે છે."
             },
             "ask": "મેં ફિલ્ટર કરેલી વસ્તુઓ ક્યારેય પાછી આવે છે?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "અને મોટા ભાગનું પાછું લઈ શકાય છે",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "તમારા ફેરફારો જોવા માટે, તમારા માટે, ગોઠવણી, પછી તમારી પ્રોફાઇલમાં ફેરફાર ખોલો.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. મેરા warns you first."
+              "before": "એક વિષય વધુ બતાવો, આનું ઓછું બતાવો, નવો વિષય કે દૂર કરેલો ફિલ્ટર: પૂર્વવત કરો ટૅપ કરો અને તે પહેલાંની જેમ પાછું આવી જશે.",
+              "after": "હકીકત દૂર કરવી કે અપડેટ કરવી પૂર્વવત થઈ શકતી નથી. મેરા પહેલાં ચેતવણી આપે છે."
             },
             "ask": "મેરાએ મારી પ્રોફાઇલમાં કરેલો ફેરફાર હું કેવી રીતે પાછો લઉં?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "ચેટમાં વેબ સર્ચ ચાલુ હોય ત્યારે મેરાનું સર્વર શું વાંચી શકે છે?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "ફેરફારોનો લૉગ ક્યાં છે",
+            "body": "તમારા માટે, ગોઠવણી, પછી તમારી પ્રોફાઇલમાં ફેરફાર ખોલો. સૌથી નવો ફેરફાર પહેલો આવે છે. એકને ઉલટાવવા માટે પૂર્વવત કરો ટૅપ કરો. જો તમારી ફીડ ખોટી લાગવા માંડે તો અહીં જુઓ.",
             "ask": "મારી પ્રોફાઇલ કોણ બદલી રહ્યું છે તે હું કેવી રીતે જોઉં?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "સાચવેલા",
       "stats": "પ્રવૃત્તિ",
       "inbox": "ઇનબોક્સ",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "તમારા વિશે",
+      "config": "ગોઠવણી"
     },
     "pillA11y": "{{label}}, {{count}} માંથી {{index}}",
     "pillNewA11y": "{{label}}, નવા અપડેટ, {{count}} માંથી {{index}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "તમારા વિશે મેરા જાણે છે તે હકીકતોના આધારે તમારા માટે પસંદ કરેલા સમાચાર. દરેક કાર્ડ બતાવે છે કે કઈ હકીકતે તેને લાવ્યું અને તે અહીં કેમ છે.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "દરેક વાર્તા એક ફીડમાં છે. વાર્તાઓ ટૅબમાં તમે ફોલો કરો છો તે રહે છે."
     },
     "stories": {
       "p1": "તમે ફોલો કરવાનું પસંદ કરેલી સ્ટોરીઓ. દરેક સ્ટોરી વિકસે તેમ નવા લેખ ઉમેરાતા રહે છે, અને તમે છેલ્લે જોયું ત્યારથી શું નવું છે તે બતાવે છે.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} વધારે",
+    "medium": "{{n}} મધ્યમ",
+    "low": "{{n}} ઓછું",
+    "unread": "{{n}} ન વાંચેલા",
+    "newest": "સૌથી નવું {{time}}",
+    "nothingNew": "કંઈ નવું નથી",
+    "lastNew": "છેલ્લું નવું {{time}}",
+    "ends": "{{date}}એ પૂરું થાય છે",
+    "highOnly": "ફક્ત વધારે",
+    "mediumUp": "મધ્યમ અને વધારે"
   }
 }

@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Non se puido conectar coa App Store. Téntao de novo.",
     "restoreFailedPlayStore": "Non se puido conectar con Google Play. Téntao de novo.",
     "redeemCode": "Canjear un código",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Canxear un código en Android",
     "redeemAndroidBody": "Google Play admite códigos promocionais dentro da compra. Toca en Ver planos, escolle un plan, abre o método de pago na pantalla de Google, toca en Canjear código e introduce o teu código.",
     "billedElsewhere": "O teu plan cóbrase a través da tenda de aplicacións onde o compraches. Podes cambialo ou cancelalo alí."
   },
@@ -752,7 +752,7 @@
         "field": "Unha historia para seguir",
         "pickOne": "Escolle a que queres dicir.",
         "saveFailed": "Non se puido seguir esa. Proba con outra.",
-        "another": "Follow another story {blank}"
+        "another": "Quero seguir outra historia {blank}"
       },
       "facts": {
         "suggestedByMera": "Suxerido por Mera",
@@ -798,13 +798,13 @@
         "thinking": "Mera está atopando temas"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Tamén leo noticias de {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Aquí atoparás o teu Explorar"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Aquí están as túas Historias seguidas"
       }
     }
   },
@@ -1990,7 +1990,7 @@
             "steps": {
               "0": "Falas con Mera e escoita as cousas duradeiras.",
               "1": "Dicíslo directamente: \"Mudeime a Lisboa.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Ti engádeas ou quítaas mesmo en Para ti, baixo Sobre ti."
             }
           },
           "to-topics": {
@@ -2015,11 +2015,11 @@
           },
           "importance": {
             "headline": "Algúns feitos importan máis que outros",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Abre Para ti, despois Sobre ti, e toca un dato. En Axustes, Mostrarme define canta noticia súa ves. O menú de arriba edita ou elimina o dato. Proba un nivel máis baixo antes de eliminalo.",
             "ask": "Como cambio a importancia dun dos meus feitos?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Todo o que Mera usa para atopar o que che afecta. Toca cada un.",
             "headline": "O teu perfil",
             "reveal": {
               "facts": {
@@ -2035,7 +2035,7 @@
                 "text": "Temas que baixaches dentro dun feito. Mera mostra menos historias sobre eles."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publicacións",
                 "text": "As publicacións que prefires, as que ocultaches do teu feed e as que pagas."
               }
             }
@@ -2061,9 +2061,9 @@
         "subtitle": "Onde viven as noticias do día e como se moven.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Un só Feed",
+            "body": "O Feed mostra as historias que Mera escolleu para ti, as máis relevantes arriba. Cada dato ten a súa propia páxina en Sobre ti. A pestana Historias garda as historias que segues.",
+            "ask": "Onde atopo as historias dun dato?"
           },
           "nothing-removed": {
             "headline": "Non se elimina nada",
@@ -2107,8 +2107,8 @@
           },
           "quiet-by-design": {
             "headline": "Un feed tranquilo a propósito",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Mentres Mera le, a súa marca na parte superior do Feed móvese e unha liña fina enche debaixo do encabezado. Ambas cousas paran cando remata.",
+            "ask": "Como sei cando Mera está lendo?"
           },
           "caught-up": {
             "headline": "Acabar é normal",
@@ -2296,8 +2296,8 @@
             "headline": "Onde están as fontes",
             "body": "Unha pantalla para cada publicación que escolleches.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Para ti, despois Axustes, despois Publicacións.",
+              "1": "A opción \"Non preferida\" no menú ••• dun artigo funciona ao momento, con Desfacer. A publicación aparece despois en Publicacións."
             },
             "ask": "Onde xestiono que fontes vexo?"
           },
@@ -2330,7 +2330,7 @@
             "steps": {
               "0": "Estrela: móstrase máis arriba.",
               "1": "Non preferida: oculta no teu feed.",
-              "2": "You can clear either one in Publications."
+              "2": "Podes quitar calquera das dúas en Publicacións."
             },
             "sort": {
               "buckets": {
@@ -2350,12 +2350,12 @@
         "subtitle": "Como funciona realmente «non me interesa».",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tres lugares onde mirar",
+            "body": "O que deixas fóra está en tres lugares.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Palabras e cousas que agochaches: Para ti, Axustes, Cambios no teu perfil.",
+              "1": "Temas que ves menos: abre un dato, despois Temas, despois Mostrar menos de.",
+              "2": "Publicacións que marcaches como Non preferida: Para ti, Axustes, Publicacións."
             },
             "ask": "Onde vexo todo o que filtrei?"
           },
@@ -2368,7 +2368,7 @@
             "body": "Queres deixar de escoitar sobre un lugar concreto. Que funciona de verdade?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Abre un dato e escribe o lugar debaixo de Mostrar menos de",
                 "feedback": "Iso gárdase como palabras e non como un lugar. Útil, pero máis vago do que querías."
               },
               "from-an-article": {
@@ -2379,14 +2379,14 @@
           },
           "typed-is-words-only": {
             "headline": "Os filtros escritos son palabras",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Abre un dato e escribe unha frase debaixo de Mostrar menos de. Mera detecta esas palabras onde queira que aparezan. Non pode coincidir cun lugar ou unha fonte, porque un nome escrito raramente é igual ao gardado."
           },
           "soft-fades-hard-stays": {
             "headline": "Algúns desvanécense, outros quedan",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Canto dura depende de como o pediches.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Un \"un pouco menos disto\" suave, dito a Mera no chat ou nunha historia, deixa de aplicarse despois de 30 días.",
+              "after": "\"Non mostrar isto\", o que escribas en Mostrar menos de e as publicacións Non preferidas quedan ata que as quites."
             },
             "ask": "Volven as cousas que filtro?"
           }
@@ -2449,10 +2449,10 @@
           },
           "take-it-back": {
             "headline": "E a maioría pódese desfacer",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Para ver os teus cambios, abre Para ti, despois Axustes, despois Cambios no teu perfil.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Mostrar máis dun tema, Mostrar menos de, un tema novo ou un filtro eliminado: toca Desfacer e volve ao que era.",
+              "after": "Eliminar ou actualizar un dato non se pode desfacer. Mera avísache antes."
             },
             "ask": "Como desfago algo que Mera cambiou no meu perfil?"
           }
@@ -2505,8 +2505,8 @@
             "ask": "Que pode ler o servidor de Mera cando a busca na web no chat está activada?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Onde está o rexistro de cambios",
+            "body": "Abre Para ti, despois Axustes, despois Cambios no teu perfil. O cambio máis recente vai primeiro. Toca Desfacer para revertir un. Mira aquí se o teu feed comeza a parecerche mal.",
             "ask": "Como vexo o que está cambiando o meu perfil?"
           }
         }
@@ -2905,8 +2905,8 @@
       "saved": "Gardados",
       "stats": "Actividade",
       "inbox": "Entrada",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Sobre ti",
+      "config": "Axustes"
     },
     "pillA11y": "{{label}}, {{index}} de {{count}}",
     "pillNewA11y": "{{label}}, novidades, {{index}} de {{count}}",
@@ -3260,7 +3260,7 @@
   "explainer": {
     "feed": {
       "p1": "Noticias escollidas para ti a partir dos datos que Mera sabe sobre ti. Cada tarxeta indica que dato a trouxo e por que está aquí.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Todas as historias están nun só Feed. Historias garda as que segues."
     },
     "stories": {
       "p1": "Historias que escolliches seguir. Cada unha segue recollendo novos artigos a medida que avanza, e mostra o que hai de novo desde a última vez que a miraches.",
@@ -3522,15 +3522,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} alto",
+    "medium": "{{n}} medio",
+    "low": "{{n}} baixo",
+    "unread": "{{n}} sen ler",
+    "newest": "A máis recente {{time}}",
+    "nothingNew": "Nada novo",
+    "lastNew": "Última nova {{time}}",
+    "ends": "remata o {{date}}",
+    "highOnly": "Só alto",
+    "mediumUp": "Medio e alto"
   }
 }

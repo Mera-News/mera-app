@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "ایپ اسٹور تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
     "restoreFailedPlayStore": "گوگل پلے تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
     "redeemCode": "کوڈ استعمال کریں",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "اینڈرائیڈ پر کوڈ استعمال کریں",
     "redeemAndroidBody": "Google Play خریداری کے دوران پرومو کوڈ قبول کرتا ہے۔ پلانز دیکھیں پر ٹیپ کریں، کوئی پلان چنیں، Google کی اسکرین پر ادائیگی کا طریقہ کھولیں، کوڈ ریڈیم کریں پر ٹیپ کریں اور اپنا کوڈ درج کریں۔",
     "billedElsewhere": "آپ کے پلان کا بل اسی ایپ اسٹور کے ذریعے کیا جاتا ہے جہاں سے آپ نے اسے خریدا تھا۔ آپ اسے وہیں تبدیل یا منسوخ کر سکتے ہیں۔"
   },
@@ -722,7 +722,7 @@
         "field": "فالو کرنے کے لیے ایک کہانی",
         "pickOne": "وہ ایک چنیں جو آپ کا مطلب ہے۔",
         "saveFailed": "وہ فالو نہیں ہو سکی۔ کوئی اور آزمائیں۔",
-        "another": "Follow another story {blank}"
+        "another": "ایک اور کہانی {blank} فالو کریں"
       },
       "facts": {
         "suggestedByMera": "میرا کی تجویز",
@@ -768,13 +768,13 @@
         "thinking": "میرا موضوعات ڈھونڈ رہا ہے"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "میں {blank} کی خبریں بھی پڑھتا ہوں"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "آپ کو یہاں \"دریافت کریں\" ملے گا"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "آپ کی فالو کی ہوئی کہانیاں یہاں ہیں"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "آپ میرا سے بات کرتے ہیں اور وہ پائیدار باتیں سنتا ہے۔",
               "1": "آپ صاف بتاتے ہیں: “میں لزبن منتقل ہو گیا ہوں۔”",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "آپ انہیں خود آپ کے لیے میں، آپ کے بارے میں کے تحت شامل یا ہٹا سکتے ہیں۔"
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "کچھ حقائق دوسروں سے زیادہ اہم ہوتے ہیں",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "آپ کے لیے کھولیں، پھر آپ کے بارے میں، اور ایک حقیقت پر ٹیپ کریں۔ ترتیبات کے تحت، مجھے دکھائیں سے طے ہوتا ہے کہ اس کی کتنی خبریں آپ کو نظر آئیں۔ اوپر والا مینیو اسے ترمیم یا ختم کرتا ہے۔ ہٹانے سے پہلے کوئی کم سطح آزما کر دیکھیں۔",
             "ask": "میں اپنے کسی حقیقت کی اہمیت کیسے بدلوں؟"
           },
           "your-profile": {
-            "body": "Everything میرا uses to find what affects you. Tap each one.",
+            "body": "یہ وہ سب کچھ ہے جو میرا آپ پر اثر ڈالنے والی باتیں ڈھونڈنے کے لیے استعمال کرتا ہے۔ ہر ایک پر ٹیپ کریں۔",
             "headline": "آپ کی پروفائل",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "وہ موضوعات جنہیں آپ نے کسی حقیقت کے اندر کم کر دیا ہے۔ میرا ان کے بارے میں کم خبریں دکھاتا ہے۔"
               },
               "sources": {
-                "label": "Publications",
+                "label": "اخبارات",
                 "text": "وہ اشاعتیں جنہیں آپ ترجیح دیتے ہیں، جنہیں آپ نے اپنی فیڈ سے چھپایا ہے، اور جن کے لیے آپ ادائیگی کرتے ہیں۔"
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "دن کی کہانیاں کہاں رہتی ہیں، اور وہ کیسے آگے بڑھتی ہیں۔",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories میرا picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "ایک فیڈ",
+            "body": "فیڈ میں میرا کی آپ کے لیے چنی ہوئی کہانیاں دکھائی جاتی ہیں، سب سے متعلقہ اوپر ہوتی ہیں۔ ہر حقیقت کا اپنا صفحہ آپ کے بارے میں کے تحت ہوتا ہے۔ کہانیوں والے ٹیب میں وہ کہانیاں ہوتی ہیں جنہیں آپ فالو کرتے ہیں۔",
+            "ask": "ایک حقیقت کی کہانیاں کہاں ملیں گی؟"
           },
           "nothing-removed": {
             "headline": "کچھ بھی کبھی نہیں ہٹایا جاتا",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "جان بوجھ کر خاموش فیڈ",
-            "body": "While میرا reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when میرا is reading?"
+            "body": "جب میرا پڑھ رہا ہوتا ہے، تو فیڈ کے اوپر اس کا نشان حرکت کرتا ہے اور ہیڈر کے نیچے ایک باریک لکیر بھرتی ہے۔ کام ختم ہونے پر دونوں رک جاتے ہیں۔",
+            "ask": "میرا پڑھ رہا ہے یا نہیں، یہ کیسے پتا چلے؟"
           },
           "caught-up": {
             "headline": "ختم ہو جانا ٹھیک ہے",
@@ -2248,8 +2248,8 @@
             "headline": "ذرائع کہاں ہیں",
             "body": "ہر اس اشاعت کے لیے ایک اسکرین جو آپ نے چنی ہے۔",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "آپ کے لیے، پھر ترتیبات، پھر اخبارات۔",
+              "1": "کسی مضمون کے ••• مینیو میں \"ترجیح نہیں\" فوراً اثر کرتا ہے، اور اس کے ساتھ واپس کریں بھی ملتا ہے۔ اس کے بعد وہ اخبار اخبارات میں دکھائی دیتا ہے۔"
             },
             "ask": "میں جو ذرائع دیکھتا ہوں وہ کہاں سے منظم کروں؟"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "ستارہ: اوپر دکھایا جاتا ہے۔",
               "1": "پسندیدہ نہیں: فیڈ سے چھپا ہوا۔",
-              "2": "You can clear either one in Publications."
+              "2": "آپ دونوں میں سے کسی کو بھی اخبارات میں صاف کر سکتے ہیں۔"
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "\"دلچسپی نہیں\" دراصل کیسے کام کرتا ہے۔",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "دیکھنے کی تین جگہیں",
+            "body": "جو چیزیں آپ نے روک رکھی ہیں وہ تین جگہوں پر ہیں۔",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "چھپائے ہوئے الفاظ اور چیزیں: آپ کے لیے، ترتیبات، آپ کی پروفائل میں تبدیلیاں۔",
+              "1": "موضوعات جنہیں آپ کم دیکھنا چاہتے ہیں: ایک حقیقت کھولیں، پھر موضوعات، پھر ان میں سے کم دکھائیں۔",
+              "2": "اخبارات جنہیں آپ نے ترجیح نہیں کے طور پر نشان زد کیا: آپ کے لیے، ترتیبات، اخبارات۔"
             },
             "ask": "وہ سب کچھ کہاں دیکھوں جو میں نے چھانٹا ہے؟"
           },
@@ -2320,7 +2320,7 @@
             "body": "آپ کسی خاص جگہ کے بارے میں سننا بند کرنا چاہتے ہیں۔ کون سا طریقہ واقعی کام کرتا ہے؟",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "ایک حقیقت کھولیں اور ان میں سے کم دکھائیں کے تحت جگہ کا نام لکھیں",
                 "feedback": "یہ جگہ کے طور پر نہیں بلکہ الفاظ کے طور پر محفوظ ہوتا ہے۔ مفید ہے، مگر آپ کی مراد سے زیادہ ڈھیلا۔"
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "لکھے ہوئے فلٹر الفاظ ہیں",
-            "body": "Open a fact and type a phrase under Show less of. میرا catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "ایک حقیقت کھولیں اور ان میں سے کم دکھائیں کے تحت کوئی جملہ لکھیں۔ میرا وہ الفاظ جہاں بھی آئیں پکڑ لیتا ہے۔ یہ کسی جگہ یا اخبار سے میل نہیں کھا سکتا، کیونکہ لکھا ہوا نام شاذ ہی محفوظ شدہ نام جیسا ہوتا ہے۔"
           },
           "soft-fades-hard-stays": {
             "headline": "کچھ ختم ہو جاتے ہیں، کچھ رہتے ہیں",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "یہ کتنی دیر رہتا ہے، اس کا انحصار اس پر ہے کہ آپ نے کیسے کہا۔",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to میرا in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "نرم \"اس میں تھوڑا کم دکھائیں\"، جو چیٹ میں یا کسی کہانی پر میرا کو بتایا گیا ہو، 30 دن بعد ختم ہو جاتا ہے۔",
+              "after": "\"یہ کبھی نہ دکھائیں\"، ان میں سے کم دکھائیں اور ترجیح نہیں والے اخبارات میں لکھی ہوئی ہر چیز اس وقت تک رہتی ہے جب تک آپ اسے ہٹا نہ دیں۔"
             },
             "ask": "کیا جو چیزیں میں چھانتا ہوں وہ کبھی واپس آتی ہیں؟"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "اور زیادہ تر کو واپس بھی لیا جا سکتا ہے",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "اپنی تبدیلیاں دیکھنے کے لیے آپ کے لیے، پھر ترتیبات، پھر آپ کی پروفائل میں تبدیلیاں کھولیں۔",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. میرا warns you first."
+              "before": "کسی موضوع کی خبریں زیادہ دکھائیں، ان میں سے کم دکھائیں، نیا موضوع یا ہٹایا ہوا فلٹر: واپس کریں پر ٹیپ کریں تو وہ پہلے جیسا ہو جاتا ہے۔",
+              "after": "کسی حقیقت کو حذف یا تبدیل کرنا واپس نہیں ہو سکتا۔ میرا پہلے آپ کو خبردار کرتا ہے۔"
             },
             "ask": "میرا نے میری پروفائل کے بارے میں جو تبدیل کیا اسے کیسے واپس کروں؟"
           }
@@ -2457,8 +2457,8 @@
             "ask": "جب چیٹ میں ویب سرچ آن ہو تو میرا کا سرور کیا پڑھ سکتا ہے؟"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "تبدیلیوں کا لاگ کہاں ہے",
+            "body": "آپ کے لیے، پھر ترتیبات، پھر آپ کی پروفائل میں تبدیلیاں کھولیں۔ سب سے نئی تبدیلی سب سے اوپر ہوتی ہے۔ کسی ایک کو الٹنے کے لیے واپس کریں پر ٹیپ کریں۔ اگر آپ کی فیڈ غلط لگنے لگے تو یہاں دیکھیں۔",
             "ask": "میری پروفائل کو کیا بدل رہا ہے، یہ کیسے دیکھوں؟"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "محفوظ",
       "stats": "سرگرمی",
       "inbox": "ان باکس",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "آپ کے بارے میں",
+      "config": "ترتیبات"
     },
     "pillA11y": "{{label}}، {{count}} میں سے {{index}}",
     "pillNewA11y": "{{label}}، نئی اپڈیٹس، {{count}} میں سے {{index}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "آپ کے لیے چنی گئی خبریں، ان حقیقتوں کی بنیاد پر جو میرا آپ کے بارے میں جانتا ہے۔ ہر کارڈ بتاتا ہے کہ کون سی حقیقت نے اسے یہاں دکھایا اور کیوں۔",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "ہر کہانی ایک ہی فیڈ میں ہوتی ہے۔ کہانیاں میں وہ ہیں جنہیں آپ فالو کرتے ہیں۔"
     },
     "stories": {
       "p1": "وہ کہانیاں جنہیں آپ نے فالو کرنے کے لیے چنا۔ ہر کہانی ترقی کے ساتھ نئے مضامین جمع کرتی رہتی ہے، اور دکھاتی ہے کہ آپ کے آخری بار دیکھنے کے بعد کیا نیا ہے۔",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} زیادہ",
+    "medium": "{{n}} درمیانہ",
+    "low": "{{n}} کم",
+    "unread": "{{n}} غیر پڑھی",
+    "newest": "تازہ ترین {{time}}",
+    "nothingNew": "کوئی نئی خبر نہیں",
+    "lastNew": "آخری نئی خبر {{time}}",
+    "ends": "{{date}} کو ختم ہوگا",
+    "highOnly": "صرف زیادہ",
+    "mediumUp": "درمیانہ اور زیادہ"
   }
 }

@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Nuk u arrit App Store. Provo përsëri.",
     "restoreFailedPlayStore": "Nuk u arrit Google Play. Provo përsëri.",
     "redeemCode": "Përdor një kod",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Përdor një kod në Android",
     "redeemAndroidBody": "Google Play i pranon kodet promocionale brenda blerjes. Prek Shiko planet, zgjidh një plan, hap metodën e pagesës në ekranin e Google, prek Shpenzo kodin dhe shkruaj kodin tënd.",
     "billedElsewhere": "Plani yt faturohet përmes dyqanit të aplikacioneve ku e ke blerë. Mund ta ndryshosh ose ta anulosh atje."
   },
@@ -242,7 +242,7 @@
     "show": {
       "all": "Të gjitha",
       "picks": "Zgjedhjet e Mera",
-      "unread": "Të palexuara nga Mera",
+      "unread": "Pa lexuar nga Mera",
       "a11y": "Duke shfaqur {{show}}",
       "announce_one": "Duke shfaqur {{show}}, {{formatted}} artikull",
       "announce_other": "Duke shfaqur {{show}}, {{formatted}} artikuj",
@@ -722,7 +722,7 @@
         "field": "Një histori për të ndjekur",
         "pickOne": "Zgjidh atë që ke parasysh.",
         "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër.",
-        "another": "Follow another story {blank}"
+        "another": "Ndiq një histori tjetër {blank}"
       },
       "facts": {
         "suggestedByMera": "Sugjeruar nga Mera",
@@ -768,13 +768,13 @@
         "thinking": "Mera po gjen tema"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Lexoj lajme edhe nga {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Do ta gjesh Eksploro-n këtu"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Historitë e ndjekura janë këtu"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "Flet me Mera dhe ajo dëgjon pjesët e qëndrueshme.",
               "1": "Ia thua drejtpërdrejt: \"U zhvendosa në Lisbonë.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Ti i shton ose i heq vetë te Për ty, nën Rreth teje."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "Disa fakte kanë më shumë peshë se të tjerat",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Hap Për ty, pastaj Rreth teje, dhe prek një fakt. Te Cilësimet, Shfaq përcakton sa nga lajmet e tij sheh. Menuja lart e redakton ose e heq. Provo një nivel më të ulët para se ta heqësh.",
             "ask": "Si ndryshoj sa e rëndësishëm është një nga faktet e mia?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Gjithçka që Mera përdor për të gjetur ato që të prekin. Prek secilën prej tyre.",
             "headline": "Profili yt",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "Tema që ke refuzuar brenda një fakti. Mera tregon më pak histori për to."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Botimet",
                 "text": "Botimet që preferon, ato që i fshehe nga feed-i yt dhe ato për të cilat paguan."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "Ku jetojnë historitë e ditës dhe si lëvizin.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Lajmet në një vend",
+            "body": "Lajme tregon historitë që Mera zgjodhi për ty, më të lidhurat lart. Çdo fakt ka faqen e vet nën Rreth teje. Skeda Histori mban historitë që ndjek.",
+            "ask": "Ku gjej historitë për një fakt?"
           },
           "nothing-removed": {
             "headline": "Asgjë nuk hiqet kurrë",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Një feed i qetë qëllimisht",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Ndërsa Mera lexon, shenja e saj lart te Lajme lëviz dhe një vijë e hollë mbushet nën titull. Të dyja ndalojnë kur mbaron.",
+            "ask": "Si e kuptoj kur Mera po lexon?"
           },
           "caught-up": {
             "headline": "Mbarimi është në rregull",
@@ -2248,8 +2248,8 @@
             "headline": "Ku jetojnë burimet",
             "body": "Një ekran për çdo botues që ke zgjedhur.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Për ty, pastaj Cilësimet, pastaj Botimet.",
+              "1": "\"Jo e preferuar\" te menuja ••• e një artikulli funksionon menjëherë, me Anulo. Botimi shfaqet më pas te Botimet."
             },
             "ask": "Ku menaxhoj cilët burime shoh?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "Yll: shfaqet më lart.",
               "1": "Jo e preferuar: fshehur nga rrjedha jote.",
-              "2": "You can clear either one in Publications."
+              "2": "Mund ta heqësh çdonjërën nga Botimet."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "Si funksionon në të vërtetë \"nuk më intereson\".",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tre vende për të parë",
+            "body": "Ajo që ke mbajtur larg është në tre vende.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Fjalë dhe gjëra të fshehura: Për ty, Cilësimet, Ndryshimet në profilin tënd.",
+              "1": "Temat që sheh më pak: hap një fakt, pastaj Temat, pastaj Shfaq më pak nga.",
+              "2": "Botimet e shënuara Jo e preferuar: Për ty, Cilësimet, Botimet."
             },
             "ask": "Ku mund të shoh gjithçka që kam filtruar?"
           },
@@ -2320,7 +2320,7 @@
             "body": "Dëshiron të pushosh së dëgjuari për një vend të caktuar. Çfarë funksionon vërtet?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Hap një fakt dhe shkruaj vendin nën Shfaq më pak nga",
                 "feedback": "Kjo ruhet si fjalë e jo si vend. E dobishme, por më e lirë nga ajo që do."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Filtrat e shkruar janë fjalë",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Hap një fakt dhe shkruaj një frazë nën Shfaq më pak nga. Mera i kap ato fjalë kudo që dalin. Nuk mund të përputhet me një vend ose një burim, sepse një emër i shkruar me dorë rrallë është emri i saktë i ruajtur."
           },
           "soft-fades-hard-stays": {
             "headline": "Disa zbehen, disa mbeten",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Sa zgjat një i tillë varet nga mënyra si e ke kërkuar.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Një \"pak më pak nga kjo\" i butë, i thënë Mera-s në bisedë ose te një histori, ndalon pas 30 ditësh.",
+              "after": "\"Mos e shfaq kurrë këtë\", çfarëdo që shkruhet nën Shfaq më pak nga dhe botimet Jo të preferuara qëndrojnë derisa t'i heqësh."
             },
             "ask": "A kthehen ndonjëherë gjërat që filtroj?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Dhe shumica e tyre mund të kthehen mbrapsht",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Për të parë ndryshimet e tua, hap Për ty, pastaj Cilësimet, pastaj Ndryshimet në profilin tënd.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Shiko më shumë nga, Shfaq më pak nga, një temë e re ose një filtër i hequr: prek Anulo dhe kthehet si ishte.",
+              "after": "Fshirja ose përditësimi i një fakti nuk mund të anulohet. Mera të paralajmëron së pari."
             },
             "ask": "Si e zhbëj diçka që Mera ndryshoi në profilin tim?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "Çfarë mund të lexojë serveri i Mera kur kërkimi në internet në bisedë është i ndezur?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Ku është regjistri i ndryshimeve",
+            "body": "Hap Për ty, pastaj Cilësimet, pastaj Ndryshimet në profilin tënd. Ndryshimi më i ri është i pari. Prek Anulo për ta kthyer një. Shiko këtu nëse lajmet e tua fillojnë të duken gabim.",
             "ask": "Si shoh çfarë ka ndryshuar profilin tim?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "Të ruajtura",
       "stats": "Aktiviteti",
       "inbox": "Kutia hyrëse",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Rreth teje",
+      "config": "Cilësimet"
     },
     "pillA11y": "{{label}}, {{index}} nga {{count}}",
     "pillNewA11y": "{{label}}, përditësime të reja, {{index}} nga {{count}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Lajme të zgjedhura për ty nga faktet që Mera di për ty. Çdo kartelë tregon cili fakt e solli dhe pse është këtu.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Çdo histori është në Lajme. Histori mban ato që ndjek."
     },
     "stories": {
       "p1": "Histori që zgjodhe të ndjekësh. Çdo histori mbledh artikuj të rinj ndërsa zhvillohet, dhe tregon çfarë është e re që nga hera e fundit që e shikove.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} E lartë",
+    "medium": "{{n}} Mesatare",
+    "low": "{{n}} E ulët",
+    "unread": "Të palexuara: {{n}}",
+    "newest": "Lajmi më i ri {{time}}",
+    "nothingNew": "Asgjë e re",
+    "lastNew": "Lajmi i fundit i ri {{time}}",
+    "ends": "përfundon më {{date}}",
+    "highOnly": "Vetëm të larta",
+    "mediumUp": "Mesatare dhe e lartë"
   }
 }

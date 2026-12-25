@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "ಆ್ಯಪ್ ಸ್ಟೋರ್ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "restoreFailedPlayStore": "ಗೂಗಲ್ ಪ್ಲೇ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "redeemCode": "ಕೋಡ್ ರಿಡೀಮ್ ಮಾಡಿ",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "ಆಂಡ್ರಾಯ್ಡ್‌ನಲ್ಲಿ ಕೋಡ್ ರಿಡೀಮ್ ಮಾಡಿ",
     "redeemAndroidBody": "Google Play ಖರೀದಿಯ ಸಮಯದಲ್ಲಿ ಪ್ರೋಮೋ ಕೋಡ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ. 'ಯೋಜನೆಗಳನ್ನು ನೋಡಿ' ಟ್ಯಾಪ್ ಮಾಡಿ, ಒಂದು ಯೋಜನೆ ಆಯ್ಕೆಮಾಡಿ, Google ಪರದೆಯಲ್ಲಿ ಪಾವತಿ ವಿಧಾನ ತೆರೆಯಿರಿ, 'ಕೋಡ್ ರಿಡೀಮ್ ಮಾಡಿ' ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಕೋಡ್ ನಮೂದಿಸಿ.",
     "billedElsewhere": "ನೀವು ಪ್ಲಾನ್ ಖರೀದಿಸಿದ ಸ್ಟೋರ್ ಮೂಲಕವೇ ಅದಕ್ಕೆ ಬಿಲ್ ಮಾಡಲಾಗುತ್ತದೆ. ನೀವು ಅಲ್ಲಿಯೇ ಅದನ್ನು ಬದಲಾಯಿಸಬಹುದು ಅಥವಾ ರದ್ದುಮಾಡಬಹುದು."
   },
@@ -722,7 +722,7 @@
         "field": "ಅನುಸರಿಸಲು ಒಂದು ಕಥೆ",
         "pickOne": "ನೀವು ಅರ್ಥೈಸಿದ್ದನ್ನು ಆರಿಸಿ.",
         "saveFailed": "ಅದನ್ನು ಅನುಸರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇನ್ನೊಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
-        "another": "Follow another story {blank}"
+        "another": "ಇನ್ನೊಂದು ಕಥೆಯನ್ನು ಅನುಸರಿಸಿ {blank}"
       },
       "facts": {
         "suggestedByMera": "ಮೇರಾ ಸೂಚಿಸಿದೆ",
@@ -768,13 +768,13 @@
         "thinking": "ಮೇರಾ ವಿಷಯಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "ನಾನು {blank} ನಿಂದಲೂ ಸುದ್ದಿಗಳನ್ನು ಓದುತ್ತೇನೆ"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "ನಿಮ್ಮ ಅನ್ವೇಷಿಸಿ ಇಲ್ಲಿ ಸಿಗುತ್ತದೆ"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "ನೀವು ಅನುಸರಿಸಿದ ಕಥೆಗಳು ಇಲ್ಲಿ ಇರುತ್ತವೆ"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "ನೀವು ಮೇರಾ ಜೊತೆ ಮಾತನಾಡುತ್ತೀರಿ, ಅದು ಶಾಶ್ವತ ವಿಷಯಗಳನ್ನು ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತದೆ.",
               "1": "ನೀವು ನೇರವಾಗಿ ಹೇಳುತ್ತೀರಿ: \"ನಾನು ಲಿಸ್ಬನ್‌ಗೆ ಹೋದೆ.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "ನೀವೇ ನಿಮಗಾಗಿ ವಿಭಾಗದಲ್ಲಿ, ನಿಮ್ಮ ಬಗ್ಗೆ ಅಡಿಯಲ್ಲಿ ಅವುಗಳನ್ನು ಸೇರಿಸಬಹುದು ಅಥವಾ ತೆಗೆದುಹಾಕಬಹುದು."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "ಕೆಲವು ಸಂಗತಿಗಳು ಇತರರಿಗಿಂತ ಹೆಚ್ಚು ಮುಖ್ಯ",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "ನಿಮಗಾಗಿ ತೆರೆಯಿರಿ, ನಂತರ ನಿಮ್ಮ ಬಗ್ಗೆ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಒಂದು ಮಾಹಿತಿಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ಸಂರಚನೆ ಅಡಿಯಲ್ಲಿ, ನನಗೆ ತೋರಿಸಿ ಅದರ ಎಷ್ಟು ಸುದ್ದಿ ನಿಮಗೆ ಕಾಣಿಸಬೇಕು ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ. ಮೇಲಿನ ಮೆನು ಅದನ್ನು ತಿದ್ದಲು ಅಥವಾ ತೆಗೆದುಹಾಕಲು ಬಳಸಬಹುದು. ತೆಗೆದುಹಾಕುವ ಮೊದಲು ಕಡಿಮೆ ಮಟ್ಟವನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
             "ask": "ನನ್ನ ಒಂದು ಸಂಗತಿಯ ಮಹತ್ವವನ್ನು ನಾನು ಹೇಗೆ ಬದಲಾಯಿಸುವುದು?"
           },
           "your-profile": {
-            "body": "Everything ಮೇರಾ uses to find what affects you. Tap each one.",
+            "body": "ನಿಮ್ಮ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ವಿಷಯಗಳನ್ನು ಹುಡುಕಲು ಮೇರಾ ಬಳಸುವ ಎಲ್ಲವೂ ಇಲ್ಲಿವೆ. ಪ್ರತಿಯೊಂದರ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.",
             "headline": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "ಒಂದು ಸಂಗತಿಯೊಳಗೆ ನೀವು ಬೇಡವೆಂದ ವಿಷಯಗಳು. ಅವುಗಳ ಬಗ್ಗೆ ಮೇರಾ ಕಡಿಮೆ ಸುದ್ದಿಗಳನ್ನು ತೋರಿಸುತ್ತದೆ."
               },
               "sources": {
-                "label": "Publications",
+                "label": "ಪ್ರಕಟಣೆಗಳು",
                 "text": "ನೀವು ಆದ್ಯತೆ ನೀಡುವ ಪ್ರಕಟಣೆಗಳು, ನಿಮ್ಮ ಫೀಡ್‌ನಿಂದ ಮರೆಮಾಡಿದವು ಮತ್ತು ನೀವು ಹಣ ಪಾವತಿಸುವವು."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "ದಿನದ ಸುದ್ದಿಗಳು ಎಲ್ಲಿ ಇರುತ್ತವೆ ಮತ್ತು ಅವು ಹೇಗೆ ಚಲಿಸುತ್ತವೆ.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories ಮೇರಾ picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "ಒಂದೇ ಫೀಡ್",
+            "body": "ಫೀಡ್‌ನಲ್ಲಿ ಮೇರಾ ನಿಮಗಾಗಿ ಆಯ್ಕೆ ಮಾಡಿದ ಕಥೆಗಳು ಕಾಣಿಸುತ್ತವೆ, ಹೆಚ್ಚು ಪ್ರಸ್ತುತವಾದವು ಮೇಲ್ಭಾಗದಲ್ಲಿ ಇರುತ್ತವೆ. ಪ್ರತಿಯೊಂದು ಮಾಹಿತಿಗೆ ನಿಮ್ಮ ಬಗ್ಗೆ ಅಡಿಯಲ್ಲಿ ತನ್ನದೇ ಪುಟವಿದೆ. ಕಥೆಗಳು ಟ್ಯಾಬ್‌ನಲ್ಲಿ ನೀವು ಅನುಸರಿಸುವ ಕಥೆಗಳಿವೆ.",
+            "ask": "ಒಂದು ಮಾಹಿತಿಯ ಕಥೆಗಳನ್ನು ನಾನು ಎಲ್ಲಿ ಕಾಣಬಹುದು?"
           },
           "nothing-removed": {
             "headline": "ಯಾವುದನ್ನೂ ಎಂದಿಗೂ ತೆಗೆದುಹಾಕುವುದಿಲ್ಲ",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ಶಾಂತ ಫೀಡ್",
-            "body": "While ಮೇರಾ reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when ಮೇರಾ is reading?"
+            "body": "ಮೇರಾ ಓದುತ್ತಿರುವಾಗ, ಫೀಡ್‌ನ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ ಅದರ ಗುರುತು ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಹೆಡರ್ ಕೆಳಗೆ ಒಂದು ತೆಳುವಾದ ಗೆರೆ ತುಂಬುತ್ತದೆ. ಓದುವಿಕೆ ಮುಗಿದಾಗ ಇವೆರಡೂ ನಿಲ್ಲುತ್ತವೆ.",
+            "ask": "ಮೇರಾ ಓದುತ್ತಿದೆ ಎಂದು ನಾನು ಹೇಗೆ ತಿಳಿಯಬಹುದು?"
           },
           "caught-up": {
             "headline": "ಮುಗಿದು ಹೋದರೆ ಪರವಾಗಿಲ್ಲ",
@@ -2248,8 +2248,8 @@
             "headline": "ಮೂಲಗಳು ಎಲ್ಲಿ ಇರುತ್ತವೆ",
             "body": "ನೀವು ಆರಿಸಿದ ಪ್ರತಿ ಪ್ರಕಾಶಕರಿಗೂ ಒಂದು ಪರದೆ.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "ನಿಮಗಾಗಿ, ನಂತರ ಸಂರಚನೆ, ನಂತರ ಪ್ರಕಟಣೆಗಳು.",
+              "1": "ಲೇಖನದ ••• ಮೆನುವಿನಲ್ಲಿರುವ \"ಆದ್ಯತೆ ಇಲ್ಲ\" ರದ್ದುಮಾಡಿ ಆಯ್ಕೆಯೊಂದಿಗೆ ತಕ್ಷಣ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ನಂತರ ಆ ಪ್ರಕಟಣೆ ಪ್ರಕಟಣೆಗಳು ವಿಭಾಗದಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ."
             },
             "ask": "ನಾನು ನೋಡುವ ಮೂಲಗಳನ್ನು ಎಲ್ಲಿ ನಿರ್ವಹಿಸುವುದು?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "ನಕ್ಷತ್ರ: ಮೇಲಕ್ಕೆ ತೋರಿಸಲಾಗುತ್ತದೆ.",
               "1": "ಆದ್ಯತೆ ಇಲ್ಲ: ಫೀಡ್‌ನಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ.",
-              "2": "You can clear either one in Publications."
+              "2": "ಪ್ರಕಟಣೆಗಳು ವಿಭಾಗದಲ್ಲಿ ಇವೆರಡರಲ್ಲಿ ಯಾವುದನ್ನಾದರೂ ತೆರವುಗೊಳಿಸಬಹುದು."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "\"ಆಸಕ್ತಿ ಇಲ್ಲ\" ನಿಜವಾಗಿ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "ನೋಡಲು ಮೂರು ಸ್ಥಳಗಳು",
+            "body": "ನೀವು ತಡೆಹಿಡಿದಿರುವುದು ಮೂರು ಸ್ಥಳಗಳಲ್ಲಿದೆ.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "ನೀವು ಮರೆಮಾಡಿದ ಪದಗಳು ಮತ್ತು ವಿಷಯಗಳು: ನಿಮಗಾಗಿ, ಸಂರಚನೆ, ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿನ ಬದಲಾವಣೆಗಳು.",
+              "1": "ನೀವು ಕಡಿಮೆ ನೋಡುವ ವಿಷಯಗಳು: ಒಂದು ಮಾಹಿತಿಯನ್ನು ತೆರೆಯಿರಿ, ನಂತರ ವಿಷಯಗಳು, ನಂತರ ಇವುಗಳನ್ನು ಕಡಿಮೆ ತೋರಿಸಿ.",
+              "2": "ನೀವು ಆದ್ಯತೆ ಇಲ್ಲ ಎಂದು ಗುರುತಿಸಿದ ಪ್ರಕಟಣೆಗಳು: ನಿಮಗಾಗಿ, ಸಂರಚನೆ, ಪ್ರಕಟಣೆಗಳು."
             },
             "ask": "ನಾನು ಫಿಲ್ಟರ್ ಮಾಡಿದ ಎಲ್ಲವನ್ನೂ ಎಲ್ಲಿ ನೋಡಬಹುದು?"
           },
@@ -2320,7 +2320,7 @@
             "body": "ನೀವು ಒಂದು ನಿರ್ದಿಷ್ಟ ಸ್ಥಳದ ಬಗ್ಗೆ ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಲು ಬಯಸುತ್ತೀರಿ. ನಿಜವಾಗಿ ಯಾವುದು ಕೆಲಸ ಮಾಡುತ್ತದೆ?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "ಒಂದು ಮಾಹಿತಿಯನ್ನು ತೆರೆದು ಇವುಗಳನ್ನು ಕಡಿಮೆ ತೋರಿಸಿ ಅಡಿಯಲ್ಲಿ ಸ್ಥಳವನ್ನು ಟೈಪ್ ಮಾಡಿ",
                 "feedback": "ಅದು ಸ್ಥಳವಾಗಿ ಅಲ್ಲ, ಪದಗಳಾಗಿ ಉಳಿಯುತ್ತದೆ. ಉಪಯುಕ್ತ, ಆದರೆ ನೀವು ಉದ್ದೇಶಿಸಿದ್ದಕ್ಕಿಂತ ಸಡಿಲ."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "ಟೈಪ್ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳು ಪದಗಳು ಮಾತ್ರ",
-            "body": "Open a fact and type a phrase under Show less of. ಮೇರಾ catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "ಒಂದು ಮಾಹಿತಿಯನ್ನು ತೆರೆದು ಇವುಗಳನ್ನು ಕಡಿಮೆ ತೋರಿಸಿ ಅಡಿಯಲ್ಲಿ ಒಂದು ಪದಗುಚ್ಛವನ್ನು ಟೈಪ್ ಮಾಡಿ. ಆ ಪದಗಳು ಎಲ್ಲಿ ಕಂಡುಬಂದರೂ ಮೇರಾ ಅವುಗಳನ್ನು ಹಿಡಿಯುತ್ತದೆ. ಟೈಪ್ ಮಾಡಿದ ಹೆಸರು ಸಾಮಾನ್ಯವಾಗಿ ಸಂಗ್ರಹವಾಗಿರುವ ಹೆಸರಿಗೆ ನಿಖರವಾಗಿ ಹೊಂದುವುದಿಲ್ಲವಾದ್ದರಿಂದ, ಅದು ಸ್ಥಳ ಅಥವಾ ಪ್ರಕಟಣೆಯನ್ನು ಹೊಂದಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
           },
           "soft-fades-hard-stays": {
             "headline": "ಕೆಲವು ಮಸುಕಾಗುತ್ತವೆ, ಕೆಲವು ಉಳಿಯುತ್ತವೆ",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "ಒಂದು ಎಷ್ಟು ಕಾಲ ಉಳಿಯುತ್ತದೆ ಎಂಬುದು ನೀವು ಹೇಗೆ ಕೇಳಿದಿರಿ ಎಂಬುದರ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದೆ.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to ಮೇರಾ in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "ಚಾಟ್‌ನಲ್ಲಿ ಅಥವಾ ಕಥೆಯ ಮೇಲೆ ಮೇರಾಗೆ ಹೇಳಿದ ಸೌಮ್ಯವಾದ \"ಇದರಲ್ಲಿ ಸ್ವಲ್ಪ ಕಡಿಮೆ ತೋರಿಸು\", 30 ದಿನಗಳ ನಂತರ ನಿಲ್ಲುತ್ತದೆ.",
+              "after": "\"ಇದನ್ನು ಎಂದಿಗೂ ತೋರಿಸಬೇಡ\", ಇವುಗಳನ್ನು ಕಡಿಮೆ ತೋರಿಸಿ ಅಡಿಯಲ್ಲಿ ಟೈಪ್ ಮಾಡಿದ ಯಾವುದೇ ವಿಷಯ ಮತ್ತು ಆದ್ಯತೆ ಇಲ್ಲ ಪ್ರಕಟಣೆಗಳು ನೀವು ತೆಗೆದುಹಾಕುವವರೆಗೂ ಉಳಿಯುತ್ತವೆ."
             },
             "ask": "ನಾನು ಫಿಲ್ಟರ್ ಮಾಡಿದ ವಿಷಯಗಳು ಎಂದಾದರೂ ಮರಳಿ ಬರುತ್ತವೆಯೇ?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "ಹೆಚ್ಚಿನದನ್ನು ಹಿಂದಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳಬಹುದು",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ನೋಡಲು, ನಿಮಗಾಗಿ ತೆರೆಯಿರಿ, ನಂತರ ಸಂರಚನೆ, ನಂತರ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿನ ಬದಲಾವಣೆಗಳು.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. ಮೇರಾ warns you first."
+              "before": "ಒಂದು ವಿಷಯದ ಸುದ್ದಿ ಹೆಚ್ಚು ತೋರಿಸಿ, ಇವುಗಳನ್ನು ಕಡಿಮೆ ತೋರಿಸಿ, ಹೊಸ ವಿಷಯ ಅಥವಾ ತೆಗೆದ ಫಿಲ್ಟರ್: ರದ್ದುಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅದು ಹಿಂದಿನಂತೆಯೇ ಮರಳುತ್ತದೆ.",
+              "after": "ಒಂದು ಮಾಹಿತಿಯನ್ನು ಅಳಿಸುವುದು ಅಥವಾ ನವೀಕರಿಸುವುದನ್ನು ರದ್ದುಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮೇರಾ ಮೊದಲು ನಿಮಗೆ ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತದೆ."
             },
             "ask": "ಮೇರಾ ನನ್ನ ಪ್ರೊಫೈಲ್ ಬಗ್ಗೆ ಬದಲಿಸಿದ್ದನ್ನು ನಾನು ಹೇಗೆ ರದ್ದುಮಾಡುವುದು?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "ಚಾಟ್‌ನಲ್ಲಿ ವೆಬ್ ಹುಡುಕಾಟ ಆನ್ ಇರುವಾಗ ಮೇರಾ ಸರ್ವರ್ ಏನನ್ನು ಓದಬಲ್ಲದು?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "ಬದಲಾವಣೆ ದಾಖಲೆ ಎಲ್ಲಿದೆ",
+            "body": "ನಿಮಗಾಗಿ, ನಂತರ ಸಂರಚನೆ, ನಂತರ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿನ ಬದಲಾವಣೆಗಳು ತೆರೆಯಿರಿ. ಇತ್ತೀಚಿನ ಬದಲಾವಣೆ ಮೊದಲು ಇರುತ್ತದೆ. ಒಂದನ್ನು ಹಿಂದಕ್ಕೆ ತಿರುಗಿಸಲು ರದ್ದುಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ. ನಿಮ್ಮ ಫೀಡ್ ತಪ್ಪಾಗಿ ಅನಿಸಲು ಪ್ರಾರಂಭಿಸಿದರೆ ಇಲ್ಲಿ ನೋಡಿ.",
             "ask": "ನನ್ನ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಯಾವುದು ಬದಲಿಸುತ್ತಿದೆ ಎಂದು ನಾನು ಹೇಗೆ ನೋಡುವುದು?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "ಉಳಿಸಿದವು",
       "stats": "ಚಟುವಟಿಕೆ",
       "inbox": "ಇನ್ಬಾಕ್ಸ್",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "ನಿಮ್ಮ ಬಗ್ಗೆ",
+      "config": "ಸಂರಚನೆ"
     },
     "pillA11y": "{{label}}, {{count}} ರಲ್ಲಿ {{index}}",
     "pillNewA11y": "{{label}}, ಹೊಸ ನವೀಕರಣಗಳು, {{count}} ರಲ್ಲಿ {{index}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "ನೀವು ಮೇರಾಗೆ ತಿಳಿದಿರುವ ಮಾಹಿತಿಗಳ ಆಧಾರದ ಮೇಲೆ ನಿಮಗಾಗಿ ಆಯ್ಕೆ ಮಾಡಿದ ಸುದ್ದಿ. ಪ್ರತಿ ಕಾರ್ಡ್ ಯಾವ ಮಾಹಿತಿಯಿಂದ ಬಂತು ಮತ್ತು ಅದು ಏಕೆ ಇಲ್ಲಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "ಪ್ರತಿ ಕಥೆಯೂ ಒಂದೇ ಫೀಡ್‌ನಲ್ಲಿದೆ. ಕಥೆಗಳು ನೀವು ಅನುಸರಿಸುವ ಕಥೆಗಳನ್ನು ಇಡುತ್ತದೆ."
     },
     "stories": {
       "p1": "ನೀವು ಅನುಸರಿಸಲು ಆಯ್ಕೆ ಮಾಡಿದ ಕಥೆಗಳು. ಪ್ರತಿಯೊಂದೂ ಬೆಳೆದಂತೆ ಹೊಸ ಲೇಖನಗಳನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಕೊನೆಯ ಬಾರಿ ನೋಡಿದ ನಂತರ ಏನು ಹೊಸದು ಎಂದು ತೋರಿಸುತ್ತದೆ.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} ಹೆಚ್ಚು",
+    "medium": "{{n}} ಮಧ್ಯಮ",
+    "low": "{{n}} ಕಡಿಮೆ",
+    "unread": "{{n}} ಓದಿಲ್ಲ",
+    "newest": "ಇತ್ತೀಚಿನದು {{time}}",
+    "nothingNew": "ಹೊಸದು ಏನೂ ಇಲ್ಲ",
+    "lastNew": "ಕೊನೆಯ ಹೊಸದು {{time}}",
+    "ends": "{{date}} ರಂದು ಕೊನೆಗೊಳ್ಳುತ್ತದೆ",
+    "highOnly": "ಹೆಚ್ಚು ಮಾತ್ರ",
+    "mediumUp": "ಮಧ್ಯಮ ಮತ್ತು ಹೆಚ್ಚು"
   }
 }

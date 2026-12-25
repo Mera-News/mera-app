@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Hindi maabot ang App Store. Subukan ulit.",
     "restoreFailedPlayStore": "Hindi maabot ang Google Play. Subukan ulit.",
     "redeemCode": "I-redeem ang code",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "I-redeem ang code sa Android",
     "redeemAndroidBody": "Tinatanggap ng Google Play ang mga promo code sa loob ng pagbili. I-tap ang Tingnan ang mga plano, pumili ng plano, buksan ang paraan ng pagbabayad sa screen ng Google, i-tap ang I-redeem ang code, at ilagay ang iyong code.",
     "billedElsewhere": "Sinisingil ang plan mo sa pamamagitan ng store kung saan mo ito binili. Puwede mo itong baguhin o kanselahin doon."
   },
@@ -242,7 +242,7 @@
     "show": {
       "all": "Lahat",
       "picks": "Mga pinili ni Mera",
-      "unread": "Hindi pa nababasa ni Mera",
+      "unread": "Di nabasa ni Mera",
       "a11y": "Ipinapakita ang {{show}}",
       "announce_one": "Ipinapakita ang {{show}}, {{formatted}} artikulo",
       "announce_other": "Ipinapakita ang {{show}}, {{formatted}} na artikulo",
@@ -722,7 +722,7 @@
         "field": "Kuwentong susundan",
         "pickOne": "Piliin ang tinutukoy mo.",
         "saveFailed": "Hindi ito nasundan. Subukan ang iba.",
-        "another": "Follow another story {blank}"
+        "another": "Sundan ang isa pang kuwento {blank}"
       },
       "facts": {
         "suggestedByMera": "Iminungkahi ng Mera",
@@ -768,13 +768,13 @@
         "thinking": "Naghahanap ng mga paksa ang Mera"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Nagbabasa rin ako ng balita mula sa {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Nandito ang iyong Tuklasin"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Nandito ang mga sinusundan mong Mga Kuwento"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "Kausap mo ang Mera at pinakikinggan nito ang mga bagay na tumatagal.",
               "1": "Sinasabi mo nang diretso: \"Lumipat ako sa Lisbon.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Ikaw mismo ang nagdaragdag o nagtatanggal nito sa Para sa iyo, sa ilalim ng Tungkol sa iyo."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "May mga katotohanang mas mahalaga kaysa sa iba",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Buksan ang Para sa iyo, pagkatapos ang Tungkol sa iyo, at i-tap ang isang katotohanan. Sa ilalim ng Pagsasaayos, itinatakda ng Ipakita sa akin kung gaano karami ang balita nito na makikita mo. Ina-edit o inaalis ito ng menu sa itaas. Subukan muna ang mas mababang antas bago mo ito alisin.",
             "ask": "Paano ko babaguhin kung gaano kahalaga ang isa sa mga katotohanan ko?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Lahat ng ginagamit ng Mera para hanapin ang mga nakakaapekto sa iyo. I-tap ang bawat isa.",
             "headline": "Ang iyong profile",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "Mga paksang tinanggihan mo sa loob ng isang katotohanan. Mas kaunting kuwento tungkol sa mga ito ang ipapakita ng Mera."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Mga Publikasyon",
                 "text": "Mga publikasyong gusto mo, ang mga itinago mo sa iyong feed, at ang mga binabayaran mo."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "Dito nakatira ang mga kuwento ng araw, at kung paano sila gumagalaw.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Isang Feed",
+            "body": "Ipinapakita ng Feed ang mga kuwentong pinili ng Mera para sa iyo, na ang pinakanauugnay ay nasa itaas. May sariling pahina ang bawat katotohanan sa ilalim ng Tungkol sa iyo. Nasa tab na Mga Kuwento ang mga kuwentong sinusundan mo.",
+            "ask": "Saan ko makikita ang mga kuwento para sa isang katotohanan?"
           },
           "nothing-removed": {
             "headline": "Walang tinatanggal kailanman",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Tahimik na feed, sadya",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Habang nagbabasa ang Mera, gumagalaw ang marka nito sa itaas ng Feed at may manipis na linyang pumupuno sa ilalim ng header. Tumitigil ang dalawa kapag tapos na ito.",
+            "ask": "Paano ko malalaman kapag nagbabasa ang Mera?"
           },
           "caught-up": {
             "headline": "Ayos lang kapag naubos na",
@@ -2248,8 +2248,8 @@
             "headline": "Nasaan ang mga pinagmulan",
             "body": "Isang screen para sa bawat pahayagang pinili mo.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Para sa iyo, pagkatapos Pagsasaayos, pagkatapos Mga Publikasyon.",
+              "1": "Gumagana agad ang \"Hindi gusto\" sa menu na ••• ng artikulo, may kasamang I-undo. Lalabas pagkatapos ang publikasyon sa Mga Publikasyon."
             },
             "ask": "Saan ko mapamamahalaan kung aling mga pinagmulan ang nakikita ko?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "Bituin: mas mataas ang pagpapakita.",
               "1": "Hindi gusto: nakatago sa iyong feed.",
-              "2": "You can clear either one in Publications."
+              "2": "Maaari mong alisin ang alinman sa dalawa sa Mga Publikasyon."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "Paano talaga gumagana ang \"hindi interesado\".",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tatlong lugar na titingnan",
+            "body": "Ang mga itinago mo ay nasa tatlong lugar.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Mga salita at bagay na itinago mo: Para sa iyo, Pagsasaayos, Mga pagbabago sa profile mo.",
+              "1": "Mga paksang mas kaunti mong nakikita: buksan ang isang katotohanan, pagkatapos Mga paksa, pagkatapos Ipakita nang mas kaunti ang.",
+              "2": "Mga publikasyong minarkahan mong Hindi gusto: Para sa iyo, Pagsasaayos, Mga Publikasyon."
             },
             "ask": "Saan ko makikita ang lahat ng na-filter ko?"
           },
@@ -2320,7 +2320,7 @@
             "body": "Gusto mong tumigil sa pagkarinig tungkol sa isang partikular na lugar. Ano ba talaga ang gumagana?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Buksan ang isang katotohanan at i-type ang lugar sa ilalim ng Ipakita nang mas kaunti ang",
                 "feedback": "Naitatago iyon bilang mga salita at hindi bilang lugar. Kapaki-pakinabang, pero mas maluwag kaysa sa gusto mo."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Ang na-type na filter ay mga salita lang",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Buksan ang isang katotohanan at i-type ang isang parirala sa ilalim ng Ipakita nang mas kaunti ang. Hinuhuli ng Mera ang mga salitang iyon saanman ito lumitaw. Hindi nito kayang itugma ang isang lugar o pinagmulan, dahil bihirang eksaktong kapareho ng nakaimbak ang pangalang i-type mo."
           },
           "soft-fades-hard-stays": {
             "headline": "May kumukupas, may nananatili",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Depende sa paraan ng pagtatanong mo kung gaano katagal ang isa.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Ang malambot na \"medyo mas kaunti nito\", na sinabi mo sa Mera sa chat o sa isang kuwento, ay humihinto pagkalipas ng 30 araw.",
+              "after": "Ang \"Huwag ipakita ito\" at anumang i-type sa ilalim ng Ipakita nang mas kaunti ang, pati ang mga publikasyong Hindi gusto, ay mananatili hanggang alisin mo ang mga ito."
             },
             "ask": "Bumabalik ba ang mga bagay na na-filter ko?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "At karamihan dito ay maibabalik",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Para makita ang mga pagbabago mo, buksan ang Para sa iyo, pagkatapos Pagsasaayos, pagkatapos Mga pagbabago sa profile mo.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Ipakita nang mas marami ang, Ipakita nang mas kaunti ang, bagong paksa o inalis na filter: i-tap ang I-undo at babalik ito sa dati.",
+              "after": "Hindi na maibabalik ang pagtanggal o pag-update ng isang katotohanan. Binabalaan ka muna ng Mera."
             },
             "ask": "Paano ko babawiin ang isang bagay na binago ni Mera sa aking profile?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "Ano ang puwedeng mabasa ng server ng Mera kapag naka-on ang paghahanap sa web sa chat?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Nasaan ang talaan ng mga pagbabago",
+            "body": "Buksan ang Para sa iyo, pagkatapos Pagsasaayos, pagkatapos Mga pagbabago sa profile mo. Ang pinakabagong pagbabago ang nasa itaas. I-tap ang I-undo para baligtarin ang isa. Tumingin dito kung parang mali na ang iyong feed.",
             "ask": "Paano ko makikita kung ano ang bumabago sa aking profile?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "Naka-save",
       "stats": "Aktibidad",
       "inbox": "Inbox",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Tungkol sa iyo",
+      "config": "Pagsasaayos"
     },
     "pillA11y": "{{label}}, {{index}} sa {{count}}",
     "pillNewA11y": "{{label}}, may bagong update, {{index}} sa {{count}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Balitang pinili para sa iyo mula sa mga impormasyong alam ni Mera tungkol sa iyo. Sinasabi ng bawat card kung aling impormasyon ang nagdala nito at kung bakit ito nandito.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Nasa iisang Feed ang bawat kuwento. Ang Mga Kuwento ang naglalaman ng mga sinusundan mo."
     },
     "stories": {
       "p1": "Mga kuwentong pinili mong sundan. Patuloy na nangongolekta ng bagong artikulo ang bawat isa habang umuunlad ito, at ipinapakita kung ano ang bago mula noong huli mong tiningnan.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} mataas",
+    "medium": "{{n}} katamtaman",
+    "low": "{{n}} mababa",
+    "unread": "{{n}} hindi pa nababasa",
+    "newest": "Pinakabago {{time}}",
+    "nothingNew": "Walang bago",
+    "lastNew": "Huling bago {{time}}",
+    "ends": "nagtatapos {{date}}",
+    "highOnly": "Mataas na prayoridad lang",
+    "mediumUp": "Katamtaman at mataas"
   }
 }

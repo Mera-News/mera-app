@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Níorbh fhéidir teacht ar an App Store. Bain triail eile as.",
     "restoreFailedPlayStore": "Níorbh fhéidir teacht ar Google Play. Bain triail eile as.",
     "redeemCode": "Fuascail cód",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Fuascail cód ar Android",
     "redeemAndroidBody": "Glacann Google Play le códanna promóisin taobh istigh den cheannach. Tapáil Féach ar phleananna, roghnaigh plean, oscail an modh íocaíochta ar scáileán Google, tapáil Réadaigh cód agus cuir isteach do chód.",
     "billedElsewhere": "Gearrtar táille as do phlean tríd an siopa aipeanna inar cheannaigh tú é. Is féidir leat é a athrú nó a chealú ansin."
   },
@@ -269,7 +269,7 @@
     "show": {
       "all": "Uile",
       "picks": "Roghanna Mera",
-      "unread": "Nach bhfuil léite ag Mera",
+      "unread": "Gan léamh ag Mera",
       "a11y": "Ag taispeáint {{show}}",
       "announce_one": "Ag taispeáint {{show}}, {{formatted}} alt",
       "announce_two": "Ag taispeáint {{show}}, {{formatted}} alt",
@@ -812,7 +812,7 @@
         "field": "Scéal le leanúint",
         "pickOne": "Roghnaigh an ceann atá i gceist agat.",
         "saveFailed": "Níorbh fhéidir é sin a leanúint. Bain triail as ceann eile.",
-        "another": "Follow another story {blank}"
+        "another": "Lean scéal eile {blank}"
       },
       "facts": {
         "suggestedByMera": "Molta ag Mera",
@@ -858,13 +858,13 @@
         "thinking": "Tá Mera ag aimsiú topaicí"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Léann mé freisin nuacht ó {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Gheobhaidh tú d'Iniúch anseo"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Tá do scéalta leanta anseo"
       }
     }
   },
@@ -2086,7 +2086,7 @@
             "steps": {
               "0": "Labhraíonn tú le Mera agus éisteann sé leis na píosaí buana.",
               "1": "Insíonn tú dó go díreach: \"Bhog mé go Lisboa.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Cuireann tú leo nó baineann tú díobh iad féin ar an scáileán Duitse, faoi Fhút féin."
             }
           },
           "to-topics": {
@@ -2111,11 +2111,11 @@
           },
           "importance": {
             "headline": "Tá roinnt fíricí níos tábhachtaí ná cinn eile",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Oscail Duitse, ansin Fút féin, agus tapáil fíric. Faoi Cumraíocht, socraíonn Taispeáin dom cé mhéad de na scéalta a fheiceann tú. Déanann an roghchlár ag barr an scáileáin é a chur in eagar nó a bhaint. Bain triail as leibhéal níos ísle sula mbainfidh tú é.",
             "ask": "Conas a athraím cé chomh tábhachtach is atá ceann de mo fhíricí?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Gach rud a úsáideann Mera chun teacht ar an méid a bhaineann leat. Tapáil gach ceann acu.",
             "headline": "Do phróifíl",
             "reveal": {
               "facts": {
@@ -2131,7 +2131,7 @@
                 "text": "Topaicí a dhiúltaigh tú laistigh de fhíric. Taispeánann Mera scéalta níos lú fúthu."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Foilseacháin",
                 "text": "Foilseacháin is fearr leat, na cinn a cheilt tú ó do fhotha, agus na cinn a íocann tú astu."
               }
             }
@@ -2157,9 +2157,9 @@
         "subtitle": "Cónaíonn scéalta an lae anseo, agus seo mar a bhogann siad.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Sruth amháin",
+            "body": "Taispeánann an tSruth na scéalta a roghnaigh Mera duit, na cinn is ábhartha ag an mbarr. Tá leathanach ar leith ag gach fíric faoi Fút féin. Coinníonn an cluaisín Scéalta na scéalta a leanann tú.",
+            "ask": "Cá bhfaighim na scéalta do fhíric amháin?"
           },
           "nothing-removed": {
             "headline": "Ní bhaintear aon rud riamh",
@@ -2203,8 +2203,8 @@
           },
           "quiet-by-design": {
             "headline": "Fotha ciúin d'aon turas",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Agus Mera ag léamh, bogann a marc ag barr an tSrutha agus líonann líne tanaí faoin gceannteideal. Stopann an dá rud nuair a bhíonn sé críochnaithe.",
+            "ask": "Conas a fheicim nuair a bhíonn Mera ag léamh?"
           },
           "caught-up": {
             "headline": "Is ceart go leor a bheith rite",
@@ -2392,8 +2392,8 @@
             "headline": "Cá bhfuil foinsí",
             "body": "Scáileán amháin do gach foilsitheoir a roghnaigh tú.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Duitse, ansin Cumraíocht, ansin Foilseacháin.",
+              "1": "Oibríonn \"Níor fhearr leat\" i roghchlár ••• an ailt láithreach, le Cealaigh. Taispeánann an foilseachán ansin i bhFoilseacháin."
             },
             "ask": "Cá bhfeicim cé na foinsí a fheicim a bhainistiú?"
           },
@@ -2426,7 +2426,7 @@
             "steps": {
               "0": "Réalta: taispeántar níos airde.",
               "1": "Níl sé roghnaithe: ceilte ó do fhotha.",
-              "2": "You can clear either one in Publications."
+              "2": "Is féidir leat an ceann acu a ghlanadh i bhFoilseacháin."
             },
             "sort": {
               "buckets": {
@@ -2446,12 +2446,12 @@
         "subtitle": "Conas a oibríonn \"níl suim agam\" i ndáiríre.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Trí áit le breathnú",
+            "body": "Tá an rud a choinníonn tú siar in trí áit.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Focail agus rudaí a d'fholaigh tú: Duitse, Cumraíocht, Athruithe ar do phróifíl.",
+              "1": "Topaicí a fheiceann tú níos lú de: oscail fíric, ansin Topaicí, ansin Taispeáin níos lú de.",
+              "2": "Foilseacháin a mharcáil tú Níor fhearr leat: Duitse, Cumraíocht, Foilseacháin."
             },
             "ask": "Cá bhfeicim gach rud a scag mé amach?"
           },
@@ -2464,7 +2464,7 @@
             "body": "Ba mhaith leat deireadh a chur le cloisteáil faoi áit ar leith. Cad a oibríonn i ndáiríre?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Oscail fíric agus scríobh an áit faoi Taispeáin níos lú de",
                 "feedback": "Stórálann sin mar fhocail seachas mar áit. Úsáideach, ach níos scaoilte ná mar a bhí i gceist agat."
               },
               "from-an-article": {
@@ -2475,14 +2475,14 @@
           },
           "typed-is-words-only": {
             "headline": "Is focail iad scagairí scríofa",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Oscail fíric agus scríobh frása faoi Taispeáin níos lú de. Aimsíonn Mera na focail sin in aon áit a bhfeictear iad. Ní féidir leis áit nó foinse a mheaitseáil, mar is annamh gurb é an t-ainm scríofa an t-ainm beacht atá stóráilte."
           },
           "soft-fades-hard-stays": {
             "headline": "Imíonn cuid acu, fanann cuid",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Braitheann an fhad a mhaireann ceann acu ar an gcaoi ar iarr tú é.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Stopann \"beagán níos lú de seo\" bog, a insítear do Mera sa chomhrá nó ar scéal, tar éis 30 lá.",
+              "after": "\"Ná taispeáin seo riamh\", fanann aon rud a scríobhtar faoi Taispeáin níos lú de agus foilseacháin Níor fhearr leat go dtí go mbainfidh tú iad."
             },
             "ask": "An dtagann rudaí a scagaim amach ar ais riamh?"
           }
@@ -2545,10 +2545,10 @@
           },
           "take-it-back": {
             "headline": "Agus is féidir an chuid is mó de a chúlghairm",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Chun d'athruithe a fheiceáil, oscail Duitse, ansin Cumraíocht, ansin Athruithe ar do phróifíl.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Feic níos mó d'ábhar, Taispeáin níos lú de, topaic nua nó scagaire bainte: tapáil Cealaigh agus filleann sé mar a bhí.",
+              "after": "Ní féidir fíric a scriosadh nó a nuashonrú a chealú. Tugann Mera rabhadh duit roimh ré."
             },
             "ask": "Conas rud a d'athraigh Mera ar mo phróifíl a chur ar ais?"
           }
@@ -2601,8 +2601,8 @@
             "ask": "Cad is féidir le freastalaí Mera a léamh nuair a bhíonn cuardach gréasáin sa chomhrá ar siúl?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Cá bhfuil logchomhad na n-athruithe",
+            "body": "Oscail Duitse, ansin Cumraíocht, ansin Athruithe ar do phróifíl. Is é an t-athrú is nuaí atá ar an gcéad dul síos. Tapáil Cealaigh chun ceann a chur ar ais. Breathnaigh anseo má thosaíonn do shruth ag mothú mícheart.",
             "ask": "Conas a fheicim cad atá ag athrú mo phróifíle?"
           }
         }
@@ -3011,8 +3011,8 @@
       "saved": "Sábháilte",
       "stats": "Gníomhaíocht",
       "inbox": "Ionchas",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Fút féin",
+      "config": "Cumraíocht"
     },
     "pillA11y": "{{label}}, {{index}} as {{count}}",
     "pillNewA11y": "{{label}}, nuashonruithe nua, {{index}} as {{count}}",
@@ -3400,7 +3400,7 @@
   "explainer": {
     "feed": {
       "p1": "Nuacht roghnaithe duit as na fíricí a bhfuil a fhios ag Mera fút. Insíonn gach cárta cén fhíric a thug é agus cén fáth a bhfuil sé anseo.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Tá gach scéal i Sruth amháin. Coinníonn Scéalta na cinn a leanann tú."
     },
     "stories": {
       "p1": "Scéalta a roghnaigh tú le leanúint. Bailíonn gach ceann acu alt nua de réir mar a fhorbraíonn sé, agus taispeánann sé cad atá nua ó d'fhéachaint dheireanach.",
@@ -3662,15 +3662,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} ard",
+    "medium": "{{n}} meán",
+    "low": "{{n}} íseal",
+    "unread": "{{n}} neamhléite",
+    "newest": "Is nuaí {{time}}",
+    "nothingNew": "Gan aon rud nua",
+    "lastNew": "An ceann nua is deireanaí {{time}}",
+    "ends": "críochnaíonn {{date}}",
+    "highOnly": "Ard amháin",
+    "mediumUp": "Meán agus ard"
   }
 }

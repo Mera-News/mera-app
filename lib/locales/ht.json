@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Nou pa t kapab rive jwenn App Store. Eseye ankò.",
     "restoreFailedPlayStore": "Nou pa t kapab rive jwenn Google Play. Eseye ankò.",
     "redeemCode": "Itilize yon kòd",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Itilize yon kòd sou Android",
     "redeemAndroidBody": "Google Play aksepte kòd promo andedan achat la. Tape Gade plan yo, chwazi yon plan, louvri metòd peman an sou ekran Google a, tape Itilize kòd la epi antre kòd ou a.",
     "billedElsewhere": "Yo fakire plan ou atravè magazen kote ou te achte l la. Se la ou ka chanje l oswa anile l."
   },
@@ -722,7 +722,7 @@
         "field": "Yon istwa pou swiv",
         "pickOne": "Chwazi sa ou vle di a.",
         "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt.",
-        "another": "Follow another story {blank}"
+        "another": "Swiv yon lòt istwa {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera sijere",
@@ -768,13 +768,13 @@
         "thinking": "Mera ap chache sijè"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Mwen li nouvèl tou nan {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Ou ap jwenn Eksplore ou a isit la"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Istwa ou swiv yo ap rete isit la"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "Ou pale ak Mera epi li koute pou bagay ki dire yo.",
               "1": "Ou di l dirèkteman: \"Mwen demenaje Lisbon.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Ou menm ajoute oswa retire yo nan Pou ou, anba Sou ou."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "Gen kèk reyalite ki pi enpòtan pase lòt",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Louvri Pou ou, apre sa Sou ou, epi peze yon reyalite. Anba Paramèt, Montre m fikse konbyen nouvèl sou li ou wè. Meni ki anwo a modifye oswa retire li. Eseye yon nivo ki pi ba anvan ou retire li.",
             "ask": "Kijan pou m chanje enpòtans yon reyalite nan mwen?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Tout bagay Mera itilize pou jwenn sa ki afekte ou. Peze chak youn.",
             "headline": "Pwofil ou",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "Sijè ou dekline nan yon reyalite. Mera montre mwens istwa sou yo."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Piblikasyon",
                 "text": "Piblikasyon ou prefere yo, sila ou kache nan fil nouvèl ou an, ak sila ou peye pou yo."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "Kote istwa jou a ap rete, ak kijan yo deplase.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Yon sèl Fil",
+            "body": "Fil la montre istwa Mera chwazi pou ou, ki pi enpòtan yo anwo. Chak reyalite gen pwòp paj li anba Sou ou. Onglet Istwa a kenbe istwa ou swiv yo.",
+            "ask": "Ki kote mwen jwenn istwa pou yon sèl reyalite?"
           },
           "nothing-removed": {
             "headline": "Pa gen anyen ki janm retire",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Yon fil ki trankil dèzanmen",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Pandan Mera ap li, mak li anwo Fil la bouje epi yon liy mens ranpli anba antèt la. De bagay sa yo sispann lè li fini.",
+            "ask": "Ki jan mwen ka konnen lè Mera ap li?"
           },
           "caught-up": {
             "headline": "Fini a se yon bagay ki nòmal",
@@ -2248,8 +2248,8 @@
             "headline": "Kote sous yo ye",
             "body": "Yon sèl ekran pou tout piblikasyon ou chwazi yo.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Pou ou, apre sa Paramèt, apre sa Piblikasyon.",
+              "1": "\"Pa prefere\" nan meni ••• yon atik la mache imedyatman, ak Anile. Piblikasyon an parèt apre sa nan Piblikasyon."
             },
             "ask": "Ki kote m jere ki sous mwen wè?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "Zetwal: montre pi wo.",
               "1": "Pa preferans: kache nan fil ou.",
-              "2": "You can clear either one in Publications."
+              "2": "Ou ka efase youn nan de yo nan Piblikasyon."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "Ki jan \"pa enterese m\" aktyèlman fonksyone.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Twa kote pou gade",
+            "body": "Sa ou kache yo nan twa kote.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Mo ak bagay ou kache yo: Pou ou, Paramèt, Chanjman nan pwofil ou.",
+              "1": "Sijè ou wè mwens yo: louvri yon reyalite, apre sa Sijè, apre sa Montre mwens nan.",
+              "2": "Piblikasyon ou make kòm Pa prefere yo: Pou ou, Paramèt, Piblikasyon."
             },
             "ask": "Ki kote m ka wè tout bagay mwen filtre?"
           },
@@ -2320,7 +2320,7 @@
             "body": "Ou vle sispann tande pale de yon kote patikilye. Ki sa ki reyèlman mache?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Louvri yon reyalite epi tape kote a anba Montre mwens nan",
                 "feedback": "Sa rete kòm mo olye yon kote. Itil, men pi laj pase sa ou te vle."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Filt ki tape yo se mo sèlman",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Louvri yon reyalite epi tape yon fraz anba Montre mwens nan. Mera kenbe mo sa yo kote yo parèt. Li pa ka matche yon kote oswa yon sous, paske yon non ou tape rarman se egzakteman non ki estoke a."
           },
           "soft-fades-hard-stays": {
             "headline": "Gen kèk ki disparèt, gen kèk ki rete",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Konbyen tan yonn dure depann de jan ou te mande li.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Yon \"yon ti kras mwens nan sa\" ki dous, ou di Mera nan chat oswa sou yon istwa, sispann apre 30 jou.",
+              "after": "\"Pa janm montre sa\", tout sa ou tape anba Montre mwens nan ak Piblikasyon Pa prefere yo rete jouk ou retire yo."
             },
             "ask": "Eske bagay mwen filtre yo janm retounen?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Epi pifò bagay ka retire",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Pou wè chanjman ou yo, louvri Pou ou, apre sa Paramèt, apre sa Chanjman nan pwofil ou.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Montre plis yon sijè, Montre mwens nan, yon nouvo sijè oswa yon filtre ki retire: peze Anile epi li retounen jan li te ye a.",
+              "after": "Efase oswa mete yon reyalite ajou pa ka anile. Mera avèti ou anvan."
             },
             "ask": "Kijan pou m defè yon bagay Mera chanje sou pwofil mwen?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "Kisa sèvè Mera a ka li lè rechèch entènèt nan chat la aktive?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Ki kote jounal chanjman an ye",
+            "body": "Louvri Pou ou, apre sa Paramèt, apre sa Chanjman nan pwofil ou. Dènye chanjman an parèt premye. Peze Anile pou defè yonn. Gade isit la si fil ou kòmanse sanble pa bon.",
             "ask": "Kijan pou m wè ki bagay ki ap chanje pwofil mwen?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "Sovgade",
       "stats": "Aktivite",
       "inbox": "Bwat",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Sou ou",
+      "config": "Paramèt"
     },
     "pillA11y": "{{label}}, {{index}} sou {{count}}",
     "pillNewA11y": "{{label}}, nouvo mizajou, {{index}} sou {{count}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Nouvèl chwazi pou ou apati fè Mera konnen sou ou. Chak kat montre ki fè ki pote li e poukisa li la.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Chak istwa nan yon sèl Fil. Istwa kenbe sa ou swiv yo."
     },
     "stories": {
       "p1": "Istwa ou te chwazi pou swiv. Chak youn kontinye ranmase nouvo atik pandan l ap devlope, epi li montre sa ki nouvo depi dènyèman ou gade li.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} wo",
+    "medium": "{{n}} mwayen",
+    "low": "{{n}} ba",
+    "unread": "{{n}} pa li",
+    "newest": "Dènye nouvèl: {{time}}",
+    "nothingNew": "Pa gen anyen nouvo",
+    "lastNew": "Dènye nouvo a: {{time}}",
+    "ends": "fini {{date}}",
+    "highOnly": "Wo sèlman",
+    "mediumUp": "Mwayen ak wo"
   }
 }

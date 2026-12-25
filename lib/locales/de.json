@@ -201,7 +201,7 @@
     "show": {
       "all": "Alle",
       "picks": "Auswahl von Mera",
-      "unread": "Noch nicht von Mera gelesen",
+      "unread": "Ungelesen von Mera",
       "a11y": "Zeigt {{show}}",
       "announce_one": "Zeigt {{show}}, {{formatted}} Artikel",
       "announce_other": "Zeigt {{show}}, {{formatted}} Artikel",
@@ -359,7 +359,7 @@
         "field": "Eine Geschichte zum Folgen",
         "pickOne": "Wähle die Option, die du meinst.",
         "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte.",
-        "another": "Follow another story {blank}"
+        "another": "Folge einer weiteren Geschichte {blank}"
       },
       "facts": {
         "suggestedByMera": "Von Mera vorgeschlagen",
@@ -405,13 +405,13 @@
         "thinking": "Mera findet gerade Themen"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Ich lese auch Nachrichten aus {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Hier findest du dein Entdecken"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Deine gefolgten Geschichten findest du hier"
       }
     }
   },
@@ -1030,7 +1030,7 @@
     "restoreFailedAppStore": "Der App Store ist nicht erreichbar. Versuche es erneut.",
     "restoreFailedPlayStore": "Google Play ist nicht erreichbar. Versuche es erneut.",
     "redeemCode": "Code einlösen",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Code auf Android einlösen",
     "redeemAndroidBody": "Google Play nimmt Promo-Codes direkt beim Kauf entgegen. Tippe auf Tarife anzeigen, wähle einen Tarif, öffne die Zahlungsmethode auf Googles Bildschirm, tippe auf Code einlösen und gib deinen Code ein.",
     "billedElsewhere": "Dein Abo wird über den Store abgerechnet, in dem du es gekauft hast. Dort kannst du es ändern oder kündigen."
   },
@@ -1819,7 +1819,7 @@
             "steps": {
               "0": "Du sprichst mit Mera und es hört auf die dauerhaften Bits.",
               "1": "Du sagst es offen: 'Ich bin nach Lissabon gezogen.'",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Du fügst sie selbst hinzu oder entfernst sie unter Für dich bei Über dich."
             }
           },
           "to-topics": {
@@ -1844,11 +1844,11 @@
           },
           "importance": {
             "headline": "Einige Fakten sind wichtiger als andere",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Öffne Für dich, dann Über dich, und tippe auf einen Fakt. Unter Einstellungen bestimmst du mit Zeigen, wie viele Nachrichten dazu du siehst. Das Menü oben bearbeitet oder entfernt ihn. Probier zuerst eine niedrigere Stufe, bevor du ihn entfernst.",
             "ask": "Wie ändere ich, wie wichtig einer meiner Fakten ist?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Alles, womit Mera herausfindet, was dich betrifft. Tippe jeden Punkt an.",
             "headline": "Dein Profil",
             "reveal": {
               "facts": {
@@ -1864,7 +1864,7 @@
                 "text": "Themen, die du innerhalb eines Fakts abgelehnt hast. Mera zeigt dazu weniger Geschichten."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publikationen",
                 "text": "Veröffentlichungen, die du bevorzugst, die, die du aus deinen Nachrichten ausgeblendet hast, und die, für die du bezahlst."
               }
             }
@@ -1890,9 +1890,9 @@
         "subtitle": "Wo die heutigen Geschichten leben und wie sie sich bewegen.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Eine Nachrichtenliste",
+            "body": "Nachrichten zeigt dir die Geschichten, die Mera für dich ausgesucht hat, die wichtigsten ganz oben. Jeder Fakt hat unter Über dich seine eigene Seite. Der Reiter Geschichten enthält die Geschichten, denen du folgst.",
+            "ask": "Wo finde ich die Geschichten zu einem Fakt?"
           },
           "nothing-removed": {
             "headline": "Nichts wird je entfernt",
@@ -1940,8 +1940,8 @@
           },
           "quiet-by-design": {
             "headline": "Ein bewusst ruhiger Feed",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Während Mera liest, bewegt sich ihr Zeichen oben in den Nachrichten, und unter der Kopfzeile füllt sich eine dünne Linie. Beides hört auf, wenn sie fertig ist.",
+            "ask": "Woran erkenne ich, dass Mera liest?"
           }
         }
       },
@@ -2125,8 +2125,8 @@
             "headline": "Wo Quellen leben",
             "body": "Ein Bildschirm für jede Veröffentlichung, die du ausgewählt hast.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Für dich, dann Einstellungen, dann Publikationen.",
+              "1": "„Nicht bevorzugt“ im Menü ••• eines Artikels wirkt sofort, mit Rückgängig. Die Publikation erscheint danach unter Publikationen."
             },
             "ask": "Wo verwalte ich, welche Quellen ich sehe?"
           },
@@ -2159,7 +2159,7 @@
             "steps": {
               "0": "Stern: weiter oben angezeigt.",
               "1": "Nicht bevorzugt: aus deinen Nachrichten ausgeblendet.",
-              "2": "You can clear either one in Publications."
+              "2": "Du kannst beides unter Publikationen wieder entfernen."
             },
             "sort": {
               "buckets": {
@@ -2179,12 +2179,12 @@
         "subtitle": "Wie 'nicht interessiert' tatsächlich funktioniert.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Drei Orte zum Nachschauen",
+            "body": "Was du zurückhältst, steht an drei Orten.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Wörter und Dinge, die du versteckt hast: Für dich, Einstellungen, Änderungen an deinem Profil.",
+              "1": "Themen, die du seltener siehst: Öffne einen Fakt, dann Themen, dann Weniger anzeigen von.",
+              "2": "Publikationen, die du als Nicht bevorzugt markiert hast: Für dich, Einstellungen, Publikationen."
             },
             "ask": "Wo kann ich alles sehen, das ich gefiltert habe?"
           },
@@ -2197,7 +2197,7 @@
             "body": "Du möchtest aufhören, über einen bestimmten Ort zu hören. Was funktioniert tatsächlich?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Öffne einen Fakt und tippe den Ort unter Weniger anzeigen von ein",
                 "feedback": "Das wird als Wörter statt als Ort gespeichert. Nützlich, aber lockerer als du gemeint hast."
               },
               "from-an-article": {
@@ -2208,14 +2208,14 @@
           },
           "typed-is-words-only": {
             "headline": "Typisierte Filter sind Wörter",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Öffne einen Fakt und tippe unter Weniger anzeigen von eine Wendung ein. Mera erkennt diese Wörter überall, wo sie auftauchen. Orte oder Quellen kann sie nicht zuordnen, weil ein getippter Name selten genau dem gespeicherten entspricht."
           },
           "soft-fades-hard-stays": {
             "headline": "Einige verblassen, einige bleiben",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Wie lange etwas gilt, hängt davon ab, wie du es gesagt hast.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Ein sanftes „etwas weniger davon“, das du Mera im Chat oder bei einer Geschichte sagst, endet nach 30 Tagen.",
+              "after": "„Das nie anzeigen“, alles, was du unter Weniger anzeigen von eintippst, und Publikationen als Nicht bevorzugt bleiben, bis du sie entfernst."
             },
             "ask": "Kommen die Dinge, die ich filtere, je zurück?"
           }
@@ -2278,10 +2278,10 @@
           },
           "take-it-back": {
             "headline": "Und die meisten davon können zurückgenommen werden",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Um deine Änderungen zu sehen, öffne Für dich, dann Einstellungen, dann Änderungen an deinem Profil.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Mehr von einem Thema anzeigen, Weniger anzeigen von, ein neues Thema oder ein entfernter Filter: Tippe auf Rückgängig, und alles ist wieder so wie vorher.",
+              "after": "Das Löschen oder Ändern eines Fakts lässt sich nicht rückgängig machen. Mera warnt dich vorher."
             },
             "ask": "Wie mache ich etwas Mera rückgängig das mein Profil änderte?"
           }
@@ -2334,8 +2334,8 @@
             "ask": "Was kann der Server von Mera lesen, wenn Websuche im Chat an ist?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Wo du das Änderungsprotokoll findest",
+            "body": "Öffne Für dich, dann Einstellungen, dann Änderungen an deinem Profil. Die neueste Änderung steht oben. Tippe auf Rückgängig, um eine zurückzunehmen. Schau hier nach, wenn sich deine Nachrichten falsch anfühlen.",
             "ask": "Wie sehe ich was mein Profil ändert gewesen?"
           }
         }
@@ -2854,8 +2854,8 @@
       "saved": "Gespeichert",
       "stats": "Aktivität",
       "inbox": "Posteingang",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Über dich",
+      "config": "Einstellungen"
     },
     "pillA11y": "{{label}}, {{index}} von {{count}}",
     "pillNewA11y": "{{label}}, neue Updates, {{index}} von {{count}}",
@@ -3192,7 +3192,7 @@
   "explainer": {
     "feed": {
       "p1": "Nachrichten, die anhand der Fakten ausgewählt werden, die Mera über dich kennt. Jede Karte zeigt, welcher Fakt sie gebracht hat und warum sie hier ist.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Jede Geschichte steht in den Nachrichten. Unter Geschichten findest du die, denen du folgst."
     },
     "stories": {
       "p1": "Geschichten, denen du folgst. Jede sammelt weiter neue Artikel, während sie sich entwickelt, und zeigt, was seit deinem letzten Blick neu ist.",
@@ -3454,15 +3454,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} hoch",
+    "medium": "{{n}} mittel",
+    "low": "{{n}} niedrig",
+    "unread": "{{n}} ungelesen",
+    "newest": "Neueste: {{time}}",
+    "nothingNew": "Nichts Neues",
+    "lastNew": "Letzte Neuigkeit: {{time}}",
+    "ends": "endet am {{date}}",
+    "highOnly": "Nur hoch",
+    "mediumUp": "Mittel und hoch"
   }
 }

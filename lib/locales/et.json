@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "App Store'iga ei õnnestunud ühendust luua. Proovi uuesti.",
     "restoreFailedPlayStore": "Google Play'ga ei õnnestunud ühendust luua. Proovi uuesti.",
     "redeemCode": "Lunasta kood",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Koodi lunastamine Androidis",
     "redeemAndroidBody": "Google Play võtab promokoodid ostu käigus vastu. Puuduta valikut Vaata pakette, vali pakett ja ava makseviis Google'i ekraanil, puuduta valikut Lunasta kood ja sisesta oma kood.",
     "billedElsewhere": "Sinu paketi arve esitatakse selle rakenduste poe kaudu, kust selle ostsid. Seal saad seda muuta või tühistada."
   },
@@ -722,7 +722,7 @@
         "field": "Lugu, mida jälgida",
         "pickOne": "Vali see, mida silmas pead.",
         "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud.",
-        "another": "Follow another story {blank}"
+        "another": "Tahan jälgida veel ühte lugu {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera soovitab",
@@ -768,13 +768,13 @@
         "thinking": "Mera otsib teemasid"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Loen ka uudiseid riigist {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Sinu Avasta on siin"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Sinu jälgitud lood on siin"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "Sa räägid Meraga ja see kuulab püsivaid asju.",
               "1": "Sa ütled otse: \"Kolisin Lissaboni.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Lisad või eemaldad need ise jaotises Sinu jaoks, all Sinust."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "Mõned faktid on olulisemad kui teised",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Ava Sinu jaoks, seejärel Sinust ja puuduta faktil. Seadetes määrab Näita, kui palju selle uudiseid näed. Ülaosas olev menüü muudab faktit või eemaldab selle. Proovi enne eemaldamist madalamat taset.",
             "ask": "Kuidas muuta, kui oluline on üks mu faktidest?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Kõik, mida Mera kasutab, et leida, mis sind mõjutab. Puuduta igaühte.",
             "headline": "Sinu profiil",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "Teemad, mille oled faktist välja lülitanud. Mera näitab nende kohta vähem lugusid."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Väljaanded",
                 "text": "Väljaanded, mida eelistad, need, mille oled uudisvoost peitnud, ja need, mille eest maksad."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "Siin elavad päeva lood ja siit need liiguvad.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Üks voog",
+            "body": "Voog näitab lugusid, mille Mera sinu jaoks valis, kõige olulisemad on üleval. Igal faktil on oma leht jaotises Sinust. Lood-vahekaart hoiab lugusid, mida jälgid.",
+            "ask": "Kust leian ühe fakti lood?"
           },
           "nothing-removed": {
             "headline": "Midagi ei eemaldata kunagi",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Tahtlikult vaikne voog",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Kui Mera loeb, liigub tema märk voo ülaosas ja päise all täitub õhuke joon. Mõlemad peatuvad, kui ta on lõpetanud.",
+            "ask": "Kuidas ma tean, millal Mera loeb?"
           },
           "caught-up": {
             "headline": "Lõpuni jõudmine on okei",
@@ -2248,8 +2248,8 @@
             "headline": "Kus allikad elavad",
             "body": "Üks ekraan iga väljaande jaoks, mille valisid.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Sinu jaoks, seejärel Seaded, seejärel Väljaanded.",
+              "1": "Artikli menüüs ••• valik \"Mitte eelistatud\" jõustub kohe ja seda saab tagasi võtta. Väljaanne kuvatakse seejärel jaotises Väljaanded."
             },
             "ask": "Kust ma haldan, milliseid allikaid näen?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "Täht: näidatakse kõrgemal.",
               "1": "Pole eelistatud: peidetud sinu voost.",
-              "2": "You can clear either one in Publications."
+              "2": "Kumbagi neist saad tühjendada jaotises Väljaanded."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "Kuidas „ei huvita“ tegelikult töötab.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Kolm kohta, kust vaadata",
+            "body": "Kõik, mida oled välja jätnud, on kolmes kohas.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Sõnad ja asjad, mille peitsid: Sinu jaoks, Seaded, Muudatused su profiilis.",
+              "1": "Teemad, mida näed vähem: ava fakt, seejärel Teemad, seejärel Näita vähem.",
+              "2": "Väljaanded, mille märkisid mitte eelistatuks: Sinu jaoks, Seaded, Väljaanded."
             },
             "ask": "Kust näen kõike, mille olen välja filtreerinud?"
           },
@@ -2320,7 +2320,7 @@
             "body": "Tahad lakata ühest kindlast kohast kuulmast. Mis tegelikult töötab?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Ava fakt ja kirjuta koht välja Näita vähem alla",
                 "feedback": "See salvestatakse sõnadena, mitte kohana. Kasulik, aga lõdvem, kui tahtsid."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Kirjutatud filtrid on sõnad",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Ava fakt ja kirjuta fraas välja Näita vähem alla. Mera tabab need sõnad alati, kui need ilmuvad. Mera ei saa sobitada kohta ega allikat, sest kirjutatud nimi on harva täpselt sama, mis salvestatud."
           },
           "soft-fades-hard-stays": {
             "headline": "Mõned kaovad, mõned jäävad",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Kui kaua üks jääb kehtima, sõltub sellest, kuidas küsisid.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Pehme \"natuke vähem sellest\", mis öeldakse Merale vestluses või loos, lakkab kehtimast pärast 30 päeva.",
+              "after": "\"Ära kunagi näita seda\", kõik jaotises Näita vähem kirjutatu ja valitud Mitte eelistatud väljaanded jäävad kuni eemaldad need."
             },
             "ask": "Kas filtreeritud asjad kunagi tagasi tulevad?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Enamiku saab ka tagasi võtta",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Oma muudatusi näed, kui avad Sinu jaoks, seejärel Seaded, seejärel Muudatused su profiilis.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Näita teemat rohkem, Näita vähem, uus teema või eemaldatud filter: puuduta Võta tagasi ja kõik läheb tagasi nii, nagu oli.",
+              "after": "Fakti kustutamist või muutmist ei saa tagasi võtta. Mera hoiatab sind enne."
             },
             "ask": "Kuidas tühistada midagi, mida Mera minu profiilis muutis?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "Mida saab Mera server lugeda, kui vestluses on veebiotsing sees?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Kus on muudatuste logi",
+            "body": "Ava Sinu jaoks, seejärel Seaded, seejärel Muudatused su profiilis. Uusim muudatus on esimene. Puuduta Võta tagasi, et üks muudatus tühistada. Vaata siia, kui su voog hakkab tundma valesti.",
             "ask": "Kuidas näen, mis on minu profiili muutnud?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "Salvestatud",
       "stats": "Tegevus",
       "inbox": "Postkast",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Sinust",
+      "config": "Seaded"
     },
     "pillA11y": "{{label}}, {{index}} / {{count}}",
     "pillNewA11y": "{{label}}, uusi uuendused, {{index}} / {{count}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Uudised, mis on valitud sinu kohta Merale teadaolevate faktide põhjal. Iga kaart ütleb, milline fakt selle tõi ja miks see siin on.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Kõik lood on ühes voos. Lood hoiab neid, mida jälgid."
     },
     "stories": {
       "p1": "Lood, mille oled valinud jälgimiseks. Iga lugu kogub arenedes uusi artikleid ja näitab, mis on uut sinu viimasest vaatamisest alates.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} kõrge",
+    "medium": "{{n}} keskmine",
+    "low": "{{n}} madal",
+    "unread": "{{n}} lugemata",
+    "newest": "Uusim {{time}}",
+    "nothingNew": "Uudiseid pole",
+    "lastNew": "Viimane uudis {{time}}",
+    "ends": "lõpeb {{date}}",
+    "highOnly": "Ainult kõrge",
+    "mediumUp": "Keskmine ja kõrge"
   }
 }

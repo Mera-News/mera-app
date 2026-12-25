@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Ni bilo mogoče doseči App Store. Poskusite znova.",
     "restoreFailedPlayStore": "Ni bilo mogoče doseči Google Play. Poskusite znova.",
     "redeemCode": "Unovčite kodo",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Unovčite kodo na Androidu",
     "redeemAndroidBody": "Google Play sprejme promocijske kode med nakupom. Tapnite Ogled načrtov, izberite načrt, na zaslonu Googla odprite način plačila, tapnite Unovči kodo in vnesite svojo kodo.",
     "billedElsewhere": "Vaša naročnina se zaračunava prek trgovine z aplikacijami, v kateri ste jo kupili. Tam jo lahko spremenite ali prekličete."
   },
@@ -782,7 +782,7 @@
         "field": "Zgodba za spremljanje",
         "pickOne": "Izberite tisto, ki jo mislite.",
         "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo.",
-        "another": "Follow another story {blank}"
+        "another": "Spremljajte še eno zgodbo {blank}"
       },
       "facts": {
         "suggestedByMera": "Predlaga Mera",
@@ -828,13 +828,13 @@
         "thinking": "Mera išče teme"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Berem tudi novice iz {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Tukaj najdete svoj zavihek Raziskuj"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Zgodbe, ki jih spremljate, so tukaj"
       }
     }
   },
@@ -2038,7 +2038,7 @@
             "steps": {
               "0": "Pogovarjate se z Mera, ta pa prisluhne trajnim podatkom.",
               "1": "Povete neposredno: »Preselil sem se v Lizbono.«",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Dodate ali odstranite jih sami v razdelku Zate, pod O vas."
             }
           },
           "to-topics": {
@@ -2063,11 +2063,11 @@
           },
           "importance": {
             "headline": "Nekatera dejstva so pomembnejša od drugih",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Odprite Zate, nato O vas, in tapnite dejstvo. Pod Nastavitve vam Pokaži mi določa, koliko njegovih novic vidite. Meni na vrhu ga uredi ali odstrani. Preizkusite nižjo stopnjo, preden ga odstranite.",
             "ask": "Kako spremenim, kako pomembno je eno od mojih dejstev?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Vse, kar Mera uporablja, da najde, kaj vpliva na vas. Tapnite vsakega.",
             "headline": "Tvoj profil",
             "reveal": {
               "facts": {
@@ -2083,7 +2083,7 @@
                 "text": "Teme, ki ste jih zavrnili znotraj dejstva. Mera pokaže manj zgodb o njih."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Mediji",
                 "text": "Mediji, ki jih raje berete, tisti, ki ste jih skrili iz vira, in tisti, za katere plačujete."
               }
             }
@@ -2109,9 +2109,9 @@
         "subtitle": "Tu žive dnevne zgodbe in kako se premikajo.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Enoten vir",
+            "body": "Vir prikazuje zgodbe, ki jih je Mera izbrala za vas, z najpomembnejšimi zgoraj. Vsako dejstvo ima svojo stran pod O vas. Zavihek Zgodbe hrani zgodbe, ki jih spremljate.",
+            "ask": "Kje najdem zgodbe za eno dejstvo?"
           },
           "nothing-removed": {
             "headline": "Nič se nikoli ne odstrani",
@@ -2155,8 +2155,8 @@
           },
           "quiet-by-design": {
             "headline": "Namerno tih vir",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Medtem ko Mera bere, se njen znak na vrhu Vira premika, pod glavo pa se zapolni tanka črta. Oboje preneha, ko je branje končano.",
+            "ask": "Kako vem, kdaj Mera bere?"
           },
           "caught-up": {
             "headline": "Konec novic je v redu",
@@ -2344,8 +2344,8 @@
             "headline": "Kje so viri",
             "body": "En zaslon za vsako objavo, ki ste jo izbrali.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Zate, nato Nastavitve, nato Mediji.",
+              "1": "Možnost »Ni prednostno« v meniju ••• pri članku deluje takoj, z Razveljavi. Medij se nato prikaže v Mediji."
             },
             "ask": "Kje upravljam, katere vire vidim?"
           },
@@ -2378,7 +2378,7 @@
             "steps": {
               "0": "Zvezdica: prikaže se više.",
               "1": "Ni prednostno: skrito v vašem viru.",
-              "2": "You can clear either one in Publications."
+              "2": "Oboje lahko počistite v Mediji."
             },
             "sort": {
               "buckets": {
@@ -2398,12 +2398,12 @@
         "subtitle": "Kako „ne zanima me“ dejansko deluje.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tri mesta za iskanje",
+            "body": "Kar ste zadržali, je na treh mestih.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Besede in stvari, ki ste jih skrili: Zate, Nastavitve, Spremembe vašega profila.",
+              "1": "Teme, ki jih vidite manj: odprite dejstvo, nato Teme, nato Prikaži manj o.",
+              "2": "Mediji, ki ste jih označili kot Ni prednostno: Zate, Nastavitve, Mediji."
             },
             "ask": "Kje lahko vidim vse, kar sem filtriral?"
           },
@@ -2416,7 +2416,7 @@
             "body": "Želite nehati slišati o določenem kraju. Kaj dejansko deluje?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Odprite dejstvo in vpišite kraj pod Prikaži manj o",
                 "feedback": "To se shrani kot besede in ne kot kraj. Uporabno, vendar bolj ohlapno, kot ste mislili."
               },
               "from-an-article": {
@@ -2427,14 +2427,14 @@
           },
           "typed-is-words-only": {
             "headline": "Vpisani filtri so besede",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Odprite dejstvo in vpišite frazo pod Prikaži manj o. Mera zazna te besede, kjerkoli se pojavijo. Ne more ujemati kraja ali vira, ker se vpisano ime redko ujema z natančno shranjenim."
           },
           "soft-fades-hard-stays": {
             "headline": "Nekateri zbledijo, nekateri ostanejo",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Kako dolgo ena traja, je odvisno od tega, kako ste prosili.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Blago »malo manj tega«, ki ga v klepetu ali pod zgodbo sporočite aplikaciji Mera, preneha veljati po 30 dneh.",
+              "after": "»Nikoli ne pokaži tega«, vse, kar vpišete pod Prikaži manj o, in mediji, označeni kot Ni prednostno, ostanejo, dokler jih ne odstranite."
             },
             "ask": "Ali se stvari, ki jih filtriram, kdaj vrnejo?"
           }
@@ -2497,10 +2497,10 @@
           },
           "take-it-back": {
             "headline": "In večino lahko povrneš nazaj",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Da vidite svoje spremembe, odprite Zate, nato Nastavitve, nato Spremembe vašega profila.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Prikaži več o, Prikaži manj o, nova tema ali odstranjen filter: tapnite Razveljavi in vse se vrne, kot je bilo.",
+              "after": "Dejstva ni mogoče razveljaviti, ko ga izbrišete ali posodobite. Mera vas najprej opozori."
             },
             "ask": "Kako razveljavim nekaj, kar je Mera spremenila v mojem profilu?"
           }
@@ -2553,8 +2553,8 @@
             "ask": "Kaj lahko strežnik Mera prebere, ko je spletno iskanje v klepetu vklopljeno?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Kje je dnevnik sprememb",
+            "body": "Odprite Zate, nato Nastavitve, nato Spremembe vašega profila. Najnovejša sprememba je prva. Tapnite Razveljavi, da jo obrnete. Poglejte tukaj, če se vam vir zdi napačen.",
             "ask": "Kako vidim, kaj je spreminjalo moj profil?"
           }
         }
@@ -2958,8 +2958,8 @@
       "saved": "Shranjeno",
       "stats": "Dejavnost",
       "inbox": "Nabiralnik",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "O vas",
+      "config": "Nastavitve"
     },
     "pillA11y": "{{label}}, {{index}} od {{count}}",
     "pillNewA11y": "{{label}}, nove posodobitve, {{index}} od {{count}}",
@@ -3330,7 +3330,7 @@
   "explainer": {
     "feed": {
       "p1": "Novice, izbrane za vas na podlagi dejstev, ki jih Mera pozna o vas. Vsaka kartica pove, katero dejstvo jo je prineslo in zakaj je tukaj.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Vse zgodbe so v enem Viru. Zgodbe hrani tiste, ki jih spremljate."
     },
     "stories": {
       "p1": "Zgodbe, za katere ste se odločili slediti. Vsaka zbira nove članke, ko se razvija, in prikaže, kaj je novega, odkar ste nazadnje pogledali.",
@@ -3592,15 +3592,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "Visoko: {{n}}",
+    "medium": "Srednje: {{n}}",
+    "low": "Nizko: {{n}}",
+    "unread": "Neprebrano: {{n}}",
+    "newest": "Najnovejše {{time}}",
+    "nothingNew": "Nič novega",
+    "lastNew": "Zadnja novica {{time}}",
+    "ends": "konča se {{date}}",
+    "highOnly": "Samo visoko",
+    "mediumUp": "Srednje in visoko"
   }
 }

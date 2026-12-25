@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "యాప్ స్టోర్‌ను చేరుకోలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
     "restoreFailedPlayStore": "Google Play ను చేరుకోలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
     "redeemCode": "కోడ్ రీడీమ్ చేయండి",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "ఆండ్రాయిడ్‌లో కోడ్ రీడీమ్ చేయడం",
     "redeemAndroidBody": "ప్రోమో కోడ్‌లను కొనుగోలు సమయంలోనే Google Play స్వీకరిస్తుంది. ప్లాన్‌లను చూడండి నొక్కి, ఒక ప్లాన్ ఎంచుకోండి, Google స్క్రీన్‌లో చెల్లింపు పద్ధతిని తెరిచి, కోడ్‌ను రీడీమ్ చేయి నొక్కి, మీ కోడ్‌ను నమోదు చేయండి.",
     "billedElsewhere": "మీరు ప్లాన్ కొన్న స్టోర్ ద్వారానే మీకు బిల్ చేయబడుతుంది. మీరు దాన్ని అక్కడే మార్చవచ్చు లేదా రద్దు చేయవచ్చు."
   },
@@ -722,7 +722,7 @@
         "field": "అనుసరించడానికి ఒక కథ",
         "pickOne": "మీరు ఉద్దేశించినదాన్ని ఎంచుకోండి.",
         "saveFailed": "దాన్ని అనుసరించలేకపోయాం. మరొకటి ప్రయత్నించండి.",
-        "another": "Follow another story {blank}"
+        "another": "మరో కథనాన్ని అనుసరించు {blank}"
       },
       "facts": {
         "suggestedByMera": "మేరా సూచించినది",
@@ -768,13 +768,13 @@
         "thinking": "మేరా అంశాలను కనుగొంటోంది"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "నేను {blank} నుండి కూడా వార్తలు చదువుతాను"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "మీ అన్వేషించు ఇక్కడ కనిపిస్తుంది"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "మీరు అనుసరించిన కథనాలు ఇక్కడ ఉంటాయి"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "మీరు మేరాతో మాట్లాడతారు, అది శాశ్వతమైన విషయాలను వింటుంది.",
               "1": "మీరు నేరుగా చెబుతారు: \"నేను లిస్బన్‌కు మారాను.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "మీరు మీ కోసం పేజీలో, మీ గురించి కింద వీటిని మీరే జోడించవచ్చు లేదా తీసివేయవచ్చు."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "కొన్ని వాస్తవాలు ఇతరాల కంటే ఎక్కువ ముఖ్యం",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "మీ కోసం, ఆ తర్వాత మీ గురించి తెరిచి, ఒక వాస్తవంపై ట్యాప్ చేయండి. అమరికలు కింద, నాకు చూపించు దాని వార్తలను మీరు ఎంత చూస్తారో సెట్ చేస్తుంది. పైన ఉన్న మెనూ దాన్ని సవరిస్తుంది లేదా తీసివేస్తుంది. తీసివేసే ముందు తక్కువ స్థాయిని ప్రయత్నించి చూడండి.",
             "ask": "ఒక వాస్తవం ఎంత ముఖ్యమో నేను ఎలా మార్చాలి?"
           },
           "your-profile": {
-            "body": "Everything మేరా uses to find what affects you. Tap each one.",
+            "body": "మీపై ప్రభావం చూపే వాటిని కనుగొనడానికి మేరా ఉపయోగించేవన్నీ ఇవి. ప్రతిదానిపై ట్యాప్ చేయండి.",
             "headline": "మీ ప్రొఫైల్",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "ఒక వాస్తవంలో మీరు తిరస్కరించిన అంశాలు. వాటి గురించి మేరా తక్కువ వార్తలు చూపిస్తుంది."
               },
               "sources": {
-                "label": "Publications",
+                "label": "ప్రచురణలు",
                 "text": "మీకు నచ్చిన ప్రచురణలు, మీ ఫీడ్ నుండి దాచినవి, మరియు మీరు చెల్లించేవి."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "రోజు కథనాలు ఎక్కడ ఉంటాయో, అవి ఎలా కదులుతాయో.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories మేరా picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "ఒకే ఫీడ్",
+            "body": "ఫీడ్‌లో మేరా మీ కోసం ఎంచుకున్న కథనాలు కనిపిస్తాయి, ఎక్కువ సంబంధితమైనవి పైన ఉంటాయి. ప్రతి వాస్తవానికి మీ గురించి కింద దాని స్వంత పేజీ ఉంటుంది. కథనాలు ట్యాబ్‌లో మీరు అనుసరించే కథనాలు ఉంటాయి.",
+            "ask": "ఒక వాస్తవం కోసం కథనాలను నేను ఎక్కడ చూడాలి?"
           },
           "nothing-removed": {
             "headline": "ఏదీ ఎప్పటికీ తొలగించబడదు",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "ఉద్దేశపూర్వకంగా నిశ్శబ్ద ఫీడ్",
-            "body": "While మేరా reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when మేరా is reading?"
+            "body": "మేరా చదువుతున్నప్పుడు, ఫీడ్ పైన దాని గుర్తు కదులుతుంది, హెడర్ కింద ఒక సన్నని గీత నిండుతుంది. అది పూర్తయినప్పుడు రెండూ ఆగిపోతాయి.",
+            "ask": "మేరా చదువుతోందో నాకు ఎలా తెలుస్తుంది?"
           },
           "caught-up": {
             "headline": "అయిపోవడం సరే",
@@ -2248,8 +2248,8 @@
             "headline": "మూలాలు ఎక్కడ ఉంటాయి",
             "body": "మీరు ఎంచుకున్న ప్రతి ప్రచురణకు ఒకే స్క్రీన్.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "మీ కోసం, ఆ తర్వాత అమరికలు, ఆ తర్వాత ప్రచురణలు.",
+              "1": "కథనం యొక్క ••• మెనూలో \"ఇష్టపడనిది\" వెంటనే అమలవుతుంది, దానితో పాటు రద్దు చేయండి కూడా ఉంటుంది. ఆ ప్రచురణ ప్రచురణలలో కనిపిస్తుంది."
             },
             "ask": "నేను ఏ మూలాలను చూస్తానో ఎక్కడ నిర్వహించాలి?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "నక్షత్రం: పైన చూపబడుతుంది.",
               "1": "ప్రాధాన్యత లేదు: మీ ఫీడ్ నుండి దాచబడుతుంది.",
-              "2": "You can clear either one in Publications."
+              "2": "ఈ రెండింటిలో ఏదైనా మీరు ప్రచురణలలో తీసివేయవచ్చు."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "\"ఆసక్తి లేదు\" నిజంగా ఎలా పనిచేస్తుందో.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "చూడడానికి మూడు చోట్లు",
+            "body": "మీరు వెనక్కి ఉంచినవి మూడు చోట్ల ఉంటాయి.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "దాచిన పదాలు, విషయాలు: మీ కోసం, అమరికలు, మీ ప్రొఫైల్‌లో మార్పులు.",
+              "1": "మీరు తక్కువగా చూసే అంశాలు: ఒక వాస్తవాన్ని తెరిచి, ఆ తర్వాత అంశాలు, ఆ తర్వాత వీటిని తక్కువగా చూపు.",
+              "2": "ఇష్టపడనిదిగా గుర్తు పెట్టిన ప్రచురణలు: మీ కోసం, అమరికలు, ప్రచురణలు."
             },
             "ask": "నేను వడపోసినవన్నీ ఎక్కడ చూడగలను?"
           },
@@ -2320,7 +2320,7 @@
             "body": "ఒక నిర్దిష్ట ప్రదేశం గురించి వినడం ఆపాలనుకుంటున్నారు. నిజంగా ఏది పనిచేస్తుంది?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "ఒక వాస్తవాన్ని తెరిచి, వీటిని తక్కువగా చూపు కింద ప్రదేశాన్ని టైప్ చేయండి",
                 "feedback": "అది ప్రదేశంగా కాకుండా పదాలుగా నిల్వ అవుతుంది. ఉపయోగకరమే, కానీ మీరు అనుకున్నదానికంటే వదులుగా ఉంటుంది."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "టైప్ చేసిన ఫిల్టర్లు పదాలు మాత్రమే",
-            "body": "Open a fact and type a phrase under Show less of. మేరా catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "ఒక వాస్తవాన్ని తెరిచి, వీటిని తక్కువగా చూపు కింద ఒక పదబంధాన్ని టైప్ చేయండి. అవి ఎక్కడ కనిపించినా మేరా ఆ పదాలను పట్టుకుంటుంది. ప్రదేశం లేదా మూలాన్ని అది సరిపోల్చలేకపోతుంది, ఎందుకంటే టైప్ చేసిన పేరు సేవ్ అయిన దానితో అరుదుగా సరిగ్గా ఒకేలా ఉంటుంది."
           },
           "soft-fades-hard-stays": {
             "headline": "కొన్ని మసకబారతాయి, కొన్ని ఉంటాయి",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "ఒకటి ఎంత కాలం ఉంటుందో అది మీరు ఎలా అడిగారనే దానిపై ఆధారపడి ఉంటుంది.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to మేరా in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "మేరాకు చాట్‌లో లేదా ఒక కథనంపై చెప్పిన మృదువైన \"దీన్ని కొంచెం తక్కువగా\" అనే మాట 30 రోజుల తర్వాత ఆగిపోతుంది.",
+              "after": "\"ఇది ఎప్పుడూ చూపవద్దు\", వీటిని తక్కువగా చూపు కింద టైప్ చేసిన ఏదైనా, ఇష్టపడనిదిగా గుర్తు పెట్టిన ప్రచురణలు మీరు వాటిని తీసివేసే వరకు ఉంటాయి."
             },
             "ask": "నేను వడపోసిన విషయాలు ఎప్పుడైనా తిరిగి వస్తాయా?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "మరియు వాటిలో చాలా వాటిని వెనక్కి తీసుకోవచ్చు",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "మీ మార్పులు చూడడానికి, మీ కోసం పేజీ తెరిచి, ఆ తర్వాత అమరికలు, ఆ తర్వాత మీ ప్రొఫైల్‌లో మార్పులు తెరవండి.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. మేరా warns you first."
+              "before": "ఒక అంశాన్ని ఎక్కువగా చూపించు, వీటిని తక్కువగా చూపు, కొత్త అంశం, లేదా తీసివేసిన ఫిల్టర్: రద్దు చేయండి పై ట్యాప్ చేస్తే అది మునుపటిలా తిరిగి వస్తుంది.",
+              "after": "వాస్తవాన్ని తీసివేయడం లేదా అప్‌డేట్ చేయడం రద్దు చేయలేము. మేరా ముందుగా మిమ్మల్ని హెచ్చరిస్తుంది."
             },
             "ask": "మేరా నా ప్రొఫైల్ గురించి మార్చినదాన్ని నేను ఎలా రద్దు చేయాలి?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "చాట్‌లో వెబ్ సెర్చ్ ఆన్‌లో ఉన్నప్పుడు మేరా సర్వర్ ఏమి చదవగలదు?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "మార్పుల లాగ్ ఎక్కడ ఉంది",
+            "body": "మీ కోసం, ఆ తర్వాత అమరికలు, ఆ తర్వాత మీ ప్రొఫైల్‌లో మార్పులు తెరవండి. కొత్త మార్పు మొదట ఉంటుంది. ఒకదాన్ని తిప్పికొట్టడానికి రద్దు చేయండి పై ట్యాప్ చేయండి. మీ ఫీడ్ తప్పుగా అనిపిస్తే ఇక్కడ చూడండి.",
             "ask": "నా ప్రొఫైల్‌ను ఏది మారుస్తోందో నేను ఎలా చూడాలి?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "సేవ్ చేసినవి",
       "stats": "కార్యకలాపం",
       "inbox": "ఇన్‌బాక్స్",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "మీ గురించి",
+      "config": "అమరికలు"
     },
     "pillA11y": "{{label}}, {{count}}లో {{index}}",
     "pillNewA11y": "{{label}}, కొత్త అప్‌డేట్‌లు, {{count}}లో {{index}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "మేరాకు మీ గురించి తెలిసిన వాస్తవాల ఆధారంగా మీ కోసం ఎంచుకున్న వార్తలు. ప్రతి కార్డ్ ఏ వాస్తవం దాన్ని తెచ్చిందో, అది ఎందుకు ఇక్కడ ఉందో చూపిస్తుంది.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "ప్రతి కథనం ఒకే ఫీడ్‌లో ఉంటుంది. కథనాలు ట్యాబ్‌లో మీరు అనుసరించేవి ఉంటాయి."
     },
     "stories": {
       "p1": "మీరు అనుసరించడానికి ఎంచుకున్న కథలు. ప్రతి కథ అభివృద్ధి చెందుతున్నప్పుడు కొత్త ఆర్టికల్స్ సేకరిస్తూ ఉంటుంది. మీరు చివరిసారి చూసినప్పటి నుండి కొత్తగా ఏమి ఉందో చూపిస్తుంది.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} ఎక్కువ",
+    "medium": "{{n}} మధ్యస్థం",
+    "low": "{{n}} తక్కువ",
+    "unread": "చదవనివి: {{n}}",
+    "newest": "తాజాది {{time}}",
+    "nothingNew": "కొత్తవి ఏమీ లేవు",
+    "lastNew": "చివరి కొత్త కథనం {{time}}",
+    "ends": "{{date}}న ముగుస్తుంది",
+    "highOnly": "ఎక్కువ మాత్రమే",
+    "mediumUp": "మధ్యస్థం మరియు ఎక్కువ"
   }
 }

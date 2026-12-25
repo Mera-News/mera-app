@@ -201,7 +201,7 @@
     "show": {
       "all": "Alles",
       "picks": "Keuzes van Mera",
-      "unread": "Nog niet gelezen door Mera",
+      "unread": "Mera: niet gelezen",
       "a11y": "Toont {{show}}",
       "announce_one": "Toont {{show}}, {{formatted}} artikel",
       "announce_other": "Toont {{show}}, {{formatted}} artikelen",
@@ -359,7 +359,7 @@
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
         "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal.",
-        "another": "Follow another story {blank}"
+        "another": "Volg nog een verhaal {blank}"
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
@@ -405,13 +405,13 @@
         "thinking": "Mera zoekt onderwerpen"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Ik lees ook nieuws uit {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Hier vind je Verkennen"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Je gevolgde verhalen staan hier"
       }
     }
   },
@@ -1030,7 +1030,7 @@
     "restoreFailedAppStore": "De App Store kon niet worden bereikt. Probeer het opnieuw.",
     "restoreFailedPlayStore": "Google Play kon niet worden bereikt. Probeer het opnieuw.",
     "redeemCode": "Code inwisselen",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Een code inwisselen op Android",
     "redeemAndroidBody": "Google Play accepteert promotiecodes tijdens de aankoop. Tik op Abonnementen bekijken, kies een abonnement, open de betaalmethode op het scherm van Google, tik op Code inwisselen en voer je code in.",
     "billedElsewhere": "Je abonnement wordt betaald via de store waar je het hebt gekocht. Daar kun je het wijzigen of opzeggen."
   },
@@ -1819,7 +1819,7 @@
             "steps": {
               "0": "Je praat met Mera en het luistert naar de duurzame bits.",
               "1": "Je zegt het ronduit: 'Ik ben naar Lissabon verhuisd.'",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Je voegt ze zelf toe of verwijdert ze in Voor jou, onder Over jou."
             }
           },
           "to-topics": {
@@ -1844,11 +1844,11 @@
           },
           "importance": {
             "headline": "Sommige feiten zijn belangrijker dan andere",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Open Voor jou, dan Over jou, en tik op een feit. Onder Instellingen bepaalt Toon hoeveel nieuws je ervan ziet. Het menu bovenaan past het aan of verwijdert het. Probeer een lager niveau voordat je het verwijdert.",
             "ask": "Hoe wijzig ik hoe belangrijk één van mijn feiten is?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Alles wat Mera gebruikt om te vinden wat jou raakt. Tik op elk onderdeel.",
             "headline": "Je profiel",
             "reveal": {
               "facts": {
@@ -1864,7 +1864,7 @@
                 "text": "Onderwerpen die je binnen een feit hebt afgewezen. Mera toont er minder verhalen over."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publicaties",
                 "text": "Publicaties die je voorkeur hebben, die je uit je feed hebt verborgen en waarvoor je betaalt."
               }
             }
@@ -1890,9 +1890,9 @@
         "subtitle": "Waar de verhalen van vandaag leven en hoe ze zich bewegen.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Eén Feed",
+            "body": "De Feed toont de verhalen die Mera voor jou heeft gekozen, de meest relevante bovenaan. Elk feit heeft zijn eigen pagina onder Over jou. Het tabblad Verhalen bevat de verhalen die je volgt.",
+            "ask": "Waar vind ik de verhalen voor één feit?"
           },
           "nothing-removed": {
             "headline": "Niets wordt ooit verwijderd",
@@ -1940,8 +1940,8 @@
           },
           "quiet-by-design": {
             "headline": "Een bewust rustige feed",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Terwijl Mera leest, beweegt het teken bovenaan de Feed en vult een dunne lijn zich onder de kop. Beide stoppen als het klaar is.",
+            "ask": "Hoe zie ik dat Mera aan het lezen is?"
           }
         }
       },
@@ -2125,8 +2125,8 @@
             "headline": "Waar bronnen leven",
             "body": "Eén scherm voor elke publicatie die je hebt gekozen.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Voor jou, dan Instellingen, dan Publicaties.",
+              "1": "\"Liever niet\" in het ••• menu van een artikel werkt meteen, met Ongedaan maken. De publicatie staat daarna in Publicaties."
             },
             "ask": "Waar beheer ik welke bronnen ik zie?"
           },
@@ -2159,7 +2159,7 @@
             "steps": {
               "0": "Ster: hoger weergegeven.",
               "1": "Liever niet: verborgen uit je feed.",
-              "2": "You can clear either one in Publications."
+              "2": "Je kunt beide weer wissen in Publicaties."
             },
             "sort": {
               "buckets": {
@@ -2179,12 +2179,12 @@
         "subtitle": "Hoe 'niet geïnteresseerd' werkelijk werkt.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Drie plekken om te kijken",
+            "body": "Wat je hebt tegengehouden staat op drie plekken.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Woorden en dingen die je hebt verborgen: Voor jou, Instellingen, Wijzigingen in je profiel.",
+              "1": "Onderwerpen die je minder ziet: open een feit, dan Onderwerpen, dan Minder van.",
+              "2": "Publicaties die je als Liever niet hebt gemarkeerd: Voor jou, Instellingen, Publicaties."
             },
             "ask": "Waar kan ik alles zien wat ik heb gefilterd?"
           },
@@ -2197,7 +2197,7 @@
             "body": "Je wilt niet meer over één bepaalde plaats horen. Wat werkelijk werkt?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Open een feit en typ de plaats onder Minder van",
                 "feedback": "Dat wordt opgeslagen als woorden in plaats van als plaats. Nuttig, maar losser dan je bedoelde."
               },
               "from-an-article": {
@@ -2208,14 +2208,14 @@
           },
           "typed-is-words-only": {
             "headline": "Getypte filters zijn woorden",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Open een feit en typ een woordgroep onder Minder van. Mera herkent die woorden overal waar ze voorkomen. Het kan geen plaats of bron herkennen, want een getypte naam is zelden de exacte opgeslagen naam."
           },
           "soft-fades-hard-stays": {
             "headline": "Sommige vervagen, sommige blijven",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Hoe lang er één duurt hangt af van hoe je het hebt gevraagd.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Een zacht \"iets minder hiervan\", aan Mera doorgegeven in de chat of bij een verhaal, stopt na 30 dagen.",
+              "after": "\"Nooit tonen\", alles wat je typt onder Minder van en Publicaties die Liever niet zijn, blijft staan tot je ze verwijdert."
             },
             "ask": "Keren de dingen die ik filter ooit terug?"
           }
@@ -2278,10 +2278,10 @@
           },
           "take-it-back": {
             "headline": "En de meeste kunnen teruggenomen worden",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Om je wijzigingen te zien, open je Voor jou, dan Instellingen, dan Wijzigingen in je profiel.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Meer van een onderwerp tonen, Minder van, een nieuw onderwerp of een verwijderd filter: tik op Ongedaan maken en het gaat terug zoals het was.",
+              "after": "Een feit verwijderen of bijwerken kan niet ongedaan worden gemaakt. Mera waarschuwt je eerst."
             },
             "ask": "Hoe maak ik iets ongedaan dat Mera over mijn profiel veranderde?"
           }
@@ -2334,8 +2334,8 @@
             "ask": "Wat kan de server van Mera lezen als websearch in chat aanstaat?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Waar het wijzigingslog staat",
+            "body": "Open Voor jou, dan Instellingen, dan Wijzigingen in je profiel. De nieuwste wijziging staat bovenaan. Tik op Ongedaan maken om er een terug te draaien. Kijk hier als je Feed verkeerd aanvoelt.",
             "ask": "Hoe zie ik wat mijn profiel verandert?"
           }
         }
@@ -2854,8 +2854,8 @@
       "saved": "Opgeslagen",
       "stats": "Activiteit",
       "inbox": "Inbox",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Over jou",
+      "config": "Instellingen"
     },
     "pillA11y": "{{label}}, {{index}} van {{count}}",
     "pillNewA11y": "{{label}}, nieuwe updates, {{index}} van {{count}}",
@@ -3192,7 +3192,7 @@
   "explainer": {
     "feed": {
       "p1": "Nieuws dat voor je is gekozen op basis van de feiten die Mera over je kent. Elke kaart laat zien welk feit het heeft gebracht en waarom het er staat.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Elk verhaal staat in één Feed. Verhalen bevat de verhalen die je volgt."
     },
     "stories": {
       "p1": "Verhalen die je hebt gekozen om te volgen. Elk verzamelt nieuwe artikelen naarmate het zich ontwikkelt, en laat zien wat er nieuw is sinds je het voor het laatst bekeek.",
@@ -3454,15 +3454,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} hoog",
+    "medium": "{{n}} gemiddeld",
+    "low": "{{n}} laag",
+    "unread": "{{n}} ongelezen",
+    "newest": "Nieuwste {{time}}",
+    "nothingNew": "Niets nieuws",
+    "lastNew": "Laatste nieuwe {{time}}",
+    "ends": "eindigt {{date}}",
+    "highOnly": "Alleen hoog",
+    "mediumUp": "Gemiddeld en hoog"
   }
 }

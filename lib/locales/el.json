@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Δεν ήταν δυνατή η σύνδεση με το App Store. Δοκίμασε ξανά.",
     "restoreFailedPlayStore": "Δεν ήταν δυνατή η σύνδεση με το Google Play. Δοκίμασε ξανά.",
     "redeemCode": "Εξαργύρωση κωδικού",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Εξαργύρωση κωδικού σε Android",
     "redeemAndroidBody": "Το Google Play δέχεται κωδικούς προσφοράς μέσα στη διαδικασία αγοράς. Πατήστε Προβολή προγραμμάτων, επιλέξτε ένα πρόγραμμα, ανοίξτε τον τρόπο πληρωμής στην οθόνη της Google, πατήστε Εξαργύρωση κωδικού και εισαγάγετε τον κωδικό σας.",
     "billedElsewhere": "Η συνδρομή σου χρεώνεται μέσω του καταστήματος εφαρμογών από όπου την αγόρασες. Μπορείς να την αλλάξεις ή να την ακυρώσεις εκεί."
   },
@@ -242,7 +242,7 @@
     "show": {
       "all": "Όλα",
       "picks": "Οι επιλογές της Μέρα",
-      "unread": "Δεν έχει διαβαστεί από τη Μέρα",
+      "unread": "Δεν διάβασε η Μέρα",
       "a11y": "Εμφανίζονται {{show}}",
       "announce_one": "Εμφανίζονται {{show}}, {{formatted}} άρθρο",
       "announce_other": "Εμφανίζονται {{show}}, {{formatted}} άρθρα",
@@ -722,7 +722,7 @@
         "field": "Μια ιστορία για να ακολουθήσεις",
         "pickOne": "Επίλεξε αυτή που εννοείς.",
         "saveFailed": "Δεν μπόρεσα να την ακολουθήσω. Δοκίμασε μια άλλη.",
-        "another": "Follow another story {blank}"
+        "another": "Θέλω να ακολουθήσω κι άλλη ιστορία {blank}"
       },
       "facts": {
         "suggestedByMera": "Προτείνεται από τη Μέρα",
@@ -768,13 +768,13 @@
         "thinking": "Η Μέρα βρίσκει θέματα"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Διαβάζω και ειδήσεις από {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Εδώ θα βρεις την Εξερεύνησή σου"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Εδώ είναι οι ιστορίες που ακολουθείς"
       }
     }
   },
@@ -1942,7 +1942,7 @@
             "steps": {
               "0": "Μιλάς με τη Μέρα και εκείνη ακούει για τα σταθερά στοιχεία.",
               "1": "Της το λες καθαρά: «Μετακόμισα στη Λισαβόνα.»",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Τα προσθέτεις ή τα αφαιρείς μόνος σου στο Για σένα, κάτω από το Σχετικά με σένα."
             }
           },
           "to-topics": {
@@ -1967,11 +1967,11 @@
           },
           "importance": {
             "headline": "Κάποια γεγονότα έχουν περισσότερη σημασία από άλλα",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Άνοιξε το Για σένα, μετά το Σχετικά με σένα, και πάτα ένα στοιχείο. Στις Ρυθμίσεις, το Δείξε μου ορίζει πόσα νέα του βλέπεις. Το μενού επάνω σού επιτρέπει να το αλλάξεις ή να το αφαιρέσεις. Δοκίμασε πρώτα ένα χαμηλότερο επίπεδο, πριν το αφαιρέσεις.",
             "ask": "Πώς αλλάζω τη σημασία ενός από τα γεγονότα μου?"
           },
           "your-profile": {
-            "body": "Everything Μέρα uses to find what affects you. Tap each one.",
+            "body": "Όλα όσα χρησιμοποιεί η Μέρα για να βρει τι σε επηρεάζει. Πάτα το καθένα.",
             "headline": "Το προφίλ σου",
             "reveal": {
               "facts": {
@@ -1987,7 +1987,7 @@
                 "text": "Θέματα που απέρριψες μέσα σε ένα γεγονός. Η Μέρα δείχνει λιγότερες ιστορίες γι' αυτά."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Μέσα ενημέρωσης",
                 "text": "Εκδόσεις που προτιμάς, αυτές που έκρυψες από τη ροή σου και αυτές για τις οποίες πληρώνεις."
               }
             }
@@ -2013,9 +2013,9 @@
         "subtitle": "Εκεί ζουν οι ιστορίες της ημέρας και πώς κινούνται.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Μέρα picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Μία Ροή",
+            "body": "Η Ροή δείχνει τις ιστορίες που διάλεξε η Μέρα για σένα, με τις πιο σχετικές πρώτες. Κάθε στοιχείο έχει τη δική του σελίδα στο Σχετικά με σένα. Η καρτέλα Ιστορίες περιέχει τις ιστορίες που ακολουθείς.",
+            "ask": "Πού βρίσκω τις ιστορίες για ένα στοιχείο?"
           },
           "nothing-removed": {
             "headline": "Τίποτα δεν αφαιρείται ποτέ",
@@ -2059,8 +2059,8 @@
           },
           "quiet-by-design": {
             "headline": "Ήσυχη ροή επίτηδες",
-            "body": "While Μέρα reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Μέρα is reading?"
+            "body": "Όσο διαβάζει η Μέρα, το σήμα της πάνω στη Ροή κινείται και μια λεπτή γραμμή γεμίζει κάτω από την κεφαλίδα. Και τα δύο σταματούν όταν τελειώσει.",
+            "ask": "Πώς καταλαβαίνω πότε διαβάζει η Μέρα?"
           },
           "caught-up": {
             "headline": "Το τέλος της λίστας είναι εντάξει",
@@ -2248,8 +2248,8 @@
             "headline": "Πού βρίσκονται οι πηγές",
             "body": "Μία οθόνη για κάθε εκδότη που επέλεξες.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Για σένα, μετά Ρυθμίσεις, μετά Μέσα ενημέρωσης.",
+              "1": "Το «Μη προτιμώμενο» στο μενού ••• ενός άρθρου ισχύει αμέσως, με Αναίρεση. Το μέσο ενημέρωσης εμφανίζεται έπειτα στα Μέσα ενημέρωσης."
             },
             "ask": "Πού διαχειρίζομαι ποιες πηγές βλέπω?"
           },
@@ -2282,7 +2282,7 @@
             "steps": {
               "0": "Αστέρι: εμφανίζεται πιο ψηλά.",
               "1": "Όχι προτιμητέο: κρύβεται από τη ροή σου.",
-              "2": "You can clear either one in Publications."
+              "2": "Μπορείς να αφαιρέσεις οποιοδήποτε από τα δύο στα Μέσα ενημέρωσης."
             },
             "sort": {
               "buckets": {
@@ -2302,12 +2302,12 @@
         "subtitle": "Πώς λειτουργεί πραγματικά το «Δεν με ενδιαφέρει».",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Τρία μέρη για έλεγχο",
+            "body": "Όσα κρατάς μακριά βρίσκονται σε τρία μέρη.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Λέξεις και πράγματα που έκρυψες: Για σένα, Ρυθμίσεις, Αλλαγές στο προφίλ σου.",
+              "1": "Θέματα που βλέπεις λιγότερο: άνοιξε ένα στοιχείο, μετά Θέματα, μετά Δείξε λιγότερα για.",
+              "2": "Μέσα ενημέρωσης που σημείωσες ως Μη προτιμώμενο: Για σένα, Ρυθμίσεις, Μέσα ενημέρωσης."
             },
             "ask": "Πού μπορώ να δω όλα όσα έχω φιλτράρει?"
           },
@@ -2320,7 +2320,7 @@
             "body": "Θέλεις να σταματήσεις να ακούς για έναν συγκεκριμένο τόπο. Τι πραγματικά λειτουργεί?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Άνοιξε ένα στοιχείο και γράψε τον τόπο κάτω από το Δείξε λιγότερα για",
                 "feedback": "Αυτό αποθηκεύεται ως λέξεις και όχι ως τόπος. Χρήσιμο, αλλά πιο χαλαρό από όσο ήθελες."
               },
               "from-an-article": {
@@ -2331,14 +2331,14 @@
           },
           "typed-is-words-only": {
             "headline": "Τα πληκτρολογημένα φίλτρα είναι λέξεις",
-            "body": "Open a fact and type a phrase under Show less of. Μέρα catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Άνοιξε ένα στοιχείο και γράψε μια φράση κάτω από το Δείξε λιγότερα για. Η Μέρα πιάνει αυτές τις λέξεις όπου κι αν εμφανιστούν. Δεν μπορεί να ταιριάξει τόπο ή πηγή, γιατί ένα όνομα που γράφεις σπάνια είναι ακριβώς αυτό που έχει αποθηκευτεί."
           },
           "soft-fades-hard-stays": {
             "headline": "Κάποια ξεθωριάζουν, κάποια μένουν",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Το πόσο κρατά το καθένα εξαρτάται από το πώς το ζήτησες.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Μέρα in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Ένα ήπιο «λίγο λιγότερο από αυτό», που λες στη Μέρα στη συνομιλία ή σε μια ιστορία, σταματά μετά από 30 ημέρες.",
+              "after": "Το «Να μην εμφανιστεί ξανά», ό,τι γράφεις κάτω από το Δείξε λιγότερα για και τα Μη προτιμώμενα μέσα ενημέρωσης μένουν μέχρι να τα αφαιρέσεις."
             },
             "ask": "Επιστρέφουν ποτέ όσα φιλτράρω?"
           }
@@ -2401,10 +2401,10 @@
           },
           "take-it-back": {
             "headline": "Και τα περισσότερα μπορούν να ανακληθούν",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Για να δεις τις αλλαγές σου, άνοιξε Για σένα, μετά Ρυθμίσεις, μετά Αλλαγές στο προφίλ σου.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Μέρα warns you first."
+              "before": "Περισσότερα από ένα θέμα, Δείξε λιγότερα για, ένα νέο θέμα ή ένα αφαιρεμένο φίλτρο: πάτα Αναίρεση και επιστρέφει όπως ήταν.",
+              "after": "Η διαγραφή ή η ενημέρωση ενός στοιχείου δεν αναιρείται. Η Μέρα σε προειδοποιεί πρώτα."
             },
             "ask": "Πώς ακυρώνω κάτι που άλλαξε η Μέρα στο προφίλ μου?"
           }
@@ -2457,8 +2457,8 @@
             "ask": "Τι μπορεί να διαβάσει ο διακομιστής της Μέρα όταν είναι ενεργή η αναζήτηση στο web στη συνομιλία?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Πού βρίσκεται το αρχείο αλλαγών",
+            "body": "Άνοιξε Για σένα, μετά Ρυθμίσεις, μετά Αλλαγές στο προφίλ σου. Η πιο πρόσφατη αλλαγή είναι πρώτη. Πάτα Αναίρεση για να ακυρώσεις μία. Κοίτα εδώ αν η Ροή σου αρχίσει να σου φαίνεται λάθος.",
             "ask": "Πώς βλέπω τι αλλάζει το προφίλ μου?"
           }
         }
@@ -2852,8 +2852,8 @@
       "saved": "Αποθηκευμένα",
       "stats": "Δραστηριότητα",
       "inbox": "Εισερχόμενα",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Σχετικά με σένα",
+      "config": "Ρυθμίσεις"
     },
     "pillA11y": "{{label}}, {{index}} από {{count}}",
     "pillNewA11y": "{{label}}, νέες ενημερώσεις, {{index}} από {{count}}",
@@ -3190,7 +3190,7 @@
   "explainer": {
     "feed": {
       "p1": "Ειδήσεις επιλεγμένες για εσάς από τα στοιχεία που γνωρίζει η Μέρα για εσάς. Κάθε κάρτα δείχνει ποιο στοιχείο την έφερε και γιατί βρίσκεται εδώ.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Κάθε ιστορία βρίσκεται σε μία Ροή. Οι Ιστορίες περιέχουν αυτές που ακολουθείς."
     },
     "stories": {
       "p1": "Ιστορίες που επέλεξες να παρακολουθείς. Κάθε μία συλλέγει νέα άρθρα καθώς εξελίσσεται και δείχνει τι είναι νέο από την τελευταία φορά που την είδες.",
@@ -3452,15 +3452,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "Υψηλό: {{n}}",
+    "medium": "Μέτριο: {{n}}",
+    "low": "Χαμηλό: {{n}}",
+    "unread": "Αδιάβαστα: {{n}}",
+    "newest": "Νεότερη {{time}}",
+    "nothingNew": "Τίποτα νέο",
+    "lastNew": "Τελευταία νέα {{time}}",
+    "ends": "λήγει {{date}}",
+    "highOnly": "Μόνο τα υψηλά",
+    "mediumUp": "Μέτρια και υψηλά"
   }
 }

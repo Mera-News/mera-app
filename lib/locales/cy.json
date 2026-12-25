@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Doedd dim modd cyrraedd yr App Store. Rhowch gynnig arall arni.",
     "restoreFailedPlayStore": "Doedd dim modd cyrraedd Google Play. Rhowch gynnig arall arni.",
     "redeemCode": "Defnyddio cod",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Adbrynu cod ar Android",
     "redeemAndroidBody": "Mae Google Play yn derbyn codau hyrwyddo o fewn y pryniant. Tapiwch Gweld cynlluniau, dewiswch gynllun, agorwch y dull talu ar sgrin Google, tapiwch Adbrynu cod a rhowch eich cod.",
     "billedElsewhere": "Codir tâl am eich cynllun drwy'r siop apiau lle gwnaethoch ei brynu. Gallwch ei newid neu ei ganslo yno."
   },
@@ -278,7 +278,7 @@
     "show": {
       "all": "Pob un",
       "picks": "Dewisiadau Mera",
-      "unread": "Heb ei ddarllen gan Mera",
+      "unread": "Heb ddarllen Mera",
       "a11y": "Yn dangos {{show}}",
       "announce_zero": "Yn dangos {{show}}, {{formatted}} erthygl",
       "announce_one": "Yn dangos {{show}}, {{formatted}} erthygl",
@@ -842,7 +842,7 @@
         "field": "Stori i'w dilyn",
         "pickOne": "Dewiswch yr un rydych yn ei olygu.",
         "saveFailed": "Methu dilyn hynny. Rhowch gynnig ar un arall.",
-        "another": "Follow another story {blank}"
+        "another": "Dilyn stori arall {blank}"
       },
       "facts": {
         "suggestedByMera": "Awgrymwyd gan Mera",
@@ -888,13 +888,13 @@
         "thinking": "Mae Mera yn dod o hyd i bynciau"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Rwyf hefyd yn darllen newyddion o {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Fe welwch eich Archwilio yma"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Mae'r straeon rydych chi'n eu dilyn yma"
       }
     }
   },
@@ -2134,7 +2134,7 @@
             "steps": {
               "0": "Rydych yn siarad â Mera ac mae'n gwrando am y pethau parhaol.",
               "1": "Rydych yn dweud wrtho'n blwmp ac yn blaen: \"Symudais i Lisbon.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Chi eich hun sy'n eu hychwanegu neu'u tynnu yn I chi, o dan Amdanoch chi."
             }
           },
           "to-topics": {
@@ -2159,11 +2159,11 @@
           },
           "importance": {
             "headline": "Mae rhai ffeithiau yn bwysicach nag eraill",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Agorwch I chi, yna Amdanoch chi, a thapiwch ffaith. Dan Gosodiadau, mae Dangos i mi yn gosod faint o'i newyddion rydych chi'n ei weld. Mae'r ddewislen ar y brig yn golygu neu'n tynnu'r ffaith. Rhowch gynnig ar lefel is cyn i chi ei thynnu.",
             "ask": "Sut ydw i'n newid pa mor bwysig yw un o fy ffeithiau?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Popeth mae Mera yn ei ddefnyddio i ganfod beth sy'n effeithio arnoch chi. Tapiwch bob un.",
             "headline": "Eich proffil",
             "reveal": {
               "facts": {
@@ -2179,7 +2179,7 @@
                 "text": "Pynciau rydych wedi'u diffodd o fewn ffaith. Mae Mera yn dangos llai o straeon amdanynt."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Cyhoeddiadau",
                 "text": "Cyhoeddiadau rydych yn eu ffafrio, y rhai rydych wedi'u cuddio o'ch porthiant, a'r rhai rydych yn talu amdanynt."
               }
             }
@@ -2205,9 +2205,9 @@
         "subtitle": "Lle mae straeon y dydd yn byw, a sut maen nhw'n symud.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Un Ffrwd",
+            "body": "Mae'r Ffrwd yn dangos y straeon mae Mera wedi'u dewis i chi, y rhai mwyaf perthnasol ar y brig. Mae gan bob ffaith ei thudalen ei hun o dan Amdanoch chi. Mae'r tab Straeon yn dal y straeon rydych chi'n eu dilyn.",
+            "ask": "Ble mae'r straeon ar gyfer un ffaith?"
           },
           "nothing-removed": {
             "headline": "Ni chaiff dim ei ddileu byth",
@@ -2251,8 +2251,8 @@
           },
           "quiet-by-design": {
             "headline": "Porthiant tawel yn fwriadol",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Tra bod Mera yn darllen, mae ei farc ar frig y Ffrwd yn symud ac mae llinell denau yn llenwi o dan y pennyn. Mae'r ddau yn stopio pan fydd wedi gorffen.",
+            "ask": "Sut alla i weld pryd mae Mera yn darllen?"
           },
           "caught-up": {
             "headline": "Mae rhedeg allan yn iawn",
@@ -2440,8 +2440,8 @@
             "headline": "Ble mae ffynonellau",
             "body": "Un sgrin ar gyfer pob cyhoeddiad a ddewisoch.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "I chi, yna Gosodiadau, yna Cyhoeddiadau.",
+              "1": "Mae \"Heb ei ffafrio\" yn y ddewislen ••• ar erthygl yn gweithio ar unwaith, gyda Dadwneud. Wedyn mae'r cyhoeddiad yn ymddangos yn Cyhoeddiadau."
             },
             "ask": "Ble ydw i'n rheoli pa ffynonellau rydw i'n eu gweld?"
           },
@@ -2474,7 +2474,7 @@
             "steps": {
               "0": "Seren: yn cael ei dangos yn uwch i fyny.",
               "1": "Heb ei ffafrio: wedi'i guddio o'ch porthiant.",
-              "2": "You can clear either one in Publications."
+              "2": "Gallwch glirio'r naill na'r llall yn Cyhoeddiadau."
             },
             "sort": {
               "buckets": {
@@ -2494,12 +2494,12 @@
         "subtitle": "Sut mae \"Ddim â diddordeb\" yn gweithio mewn gwirionedd.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tri lle i edrych",
+            "body": "Mae'r hyn rydych chi wedi'i gadw yn ôl mewn tri lle.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Geiriau a phethau rydych wedi'u cuddio: I chi, Gosodiadau, Newidiadau i'ch proffil.",
+              "1": "Pynciau rydych chi'n eu gweld llai ohonynt: agorwch ffaith, yna Pynciau, yna Dangos llai o.",
+              "2": "Cyhoeddiadau rydych wedi'u nodi fel Heb ei ffafrio: I chi, Gosodiadau, Cyhoeddiadau."
             },
             "ask": "Ble gallaf weld popeth rydw i wedi'i hidlo allan?"
           },
@@ -2512,7 +2512,7 @@
             "body": "Rydych eisiau peidio â chlywed am le penodol. Beth sydd wir yn gweithio?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Agorwch ffaith a theipiwch y lle dan Dangos llai o",
                 "feedback": "Mae hynny'n cael ei storio fel geiriau yn hytrach na lle. Defnyddiol, ond yn llacach nag y bwriadoch."
               },
               "from-an-article": {
@@ -2523,14 +2523,14 @@
           },
           "typed-is-words-only": {
             "headline": "Geiriau yw hidlwyr a deipiwyd",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Agorwch ffaith a theipiwch ymadrodd dan Dangos llai o. Mae Mera yn dal y geiriau hynny ble bynnag y byddant yn ymddangos. Ni all gyfateb lle neu ffynhonnell, gan nad yw enw wedi'i deipio fel arfer yn union yr un a gadwyd."
           },
           "soft-fades-hard-stays": {
             "headline": "Mae rhai yn pylu, mae rhai yn aros",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Mae hyd pob un yn dibynnu ar sut y gofynnoch.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Mae \"ychydig llai o hyn\" meddal, a ddywedwyd wrth Mera mewn sgwrs neu ar stori, yn stopio ar ôl 30 diwrnod.",
+              "after": "\"Byth dangos hyn\", unrhyw beth wedi'i deipio dan Dangos llai o a chyhoeddiadau Heb ei ffafrio yn aros nes i chi eu tynnu."
             },
             "ask": "A yw'r pethau rydw i'n eu hidlo allan byth yn dod yn ôl?"
           }
@@ -2593,10 +2593,10 @@
           },
           "take-it-back": {
             "headline": "Ac mae'r rhan fwyaf ohono'n bosibl i'w ddadwneud",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "I weld eich newidiadau, agorwch I chi, yna Gosodiadau, yna Newidiadau i'ch proffil.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Dangos mwy o bwnc, Dangos llai o, pwnc newydd neu hidlydd a dynnwyd: tapiwch Dadwneud ac mae'n mynd yn ôl fel yr oedd.",
+              "after": "Ni ellir dadwneud dileu neu ddiweddaru ffaith. Mae Mera yn eich rhybuddio yn gyntaf."
             },
             "ask": "Sut mae dadwneud rhywbeth mae Mera wedi'i newid am fy mhroffil?"
           }
@@ -2649,8 +2649,8 @@
             "ask": "Beth all gweinydd Mera ei ddarllen pan fydd chwilio'r we mewn sgwrs ymlaen?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Ble mae'r log newidiadau",
+            "body": "Agorwch I chi, yna Gosodiadau, yna Newidiadau i'ch proffil. Y newid diweddaraf sydd gyntaf. Tapiwch Dadwneud i wrthdroi un. Edrychwch yma os yw eich ffrwd yn dechrau teimlo'n anghywir.",
             "ask": "Sut mae gweld beth sydd wedi bod yn newid fy mhroffil?"
           }
         }
@@ -3064,8 +3064,8 @@
       "saved": "Wedi'u cadw",
       "stats": "Gweithgarwch",
       "inbox": "Mewnflwch",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Amdanoch chi",
+      "config": "Gosodiadau"
     },
     "pillA11y": "{{label}}, {{index}} o {{count}}",
     "pillNewA11y": "{{label}}, diweddariadau newydd, {{index}} o {{count}}",
@@ -3470,7 +3470,7 @@
   "explainer": {
     "feed": {
       "p1": "Newyddion wedi'u dewis i chi o'r ffeithiau y mae Mera yn eu gwybod amdanoch. Mae pob cerdyn yn dweud pa ffaith ddaeth ag ef yma a pham.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Mae pob stori mewn un Ffrwd. Mae Straeon yn dal y rhai rydych chi'n eu dilyn."
     },
     "stories": {
       "p1": "Straeon rydych wedi dewis eu dilyn. Mae pob un yn parhau i gasglu erthyglau newydd wrth iddi ddatblygu, ac yn dangos beth sy'n newydd ers i chi edrych ddiwethaf.",
@@ -3732,15 +3732,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} uchel",
+    "medium": "{{n}} canolig",
+    "low": "{{n}} isel",
+    "unread": "{{n}} heb eu darllen",
+    "newest": "Y diweddaraf {{time}}",
+    "nothingNew": "Dim byd newydd",
+    "lastNew": "Yr un newydd olaf {{time}}",
+    "ends": "yn dod i ben {{date}}",
+    "highOnly": "Uchel yn unig",
+    "mediumUp": "Canolig ac uchel"
   }
 }

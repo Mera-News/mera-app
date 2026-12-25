@@ -1,0 +1,302 @@
+{
+  "en": {
+    "subscription": {
+      "redeemAndroidTitle": "Redeem a code on Android"
+    }
+  },
+  "af": {
+    "subscription": {
+      "redeemAndroidTitle": "Wissel 'n kode op Android in"
+    }
+  },
+  "ar": {
+    "subscription": {
+      "redeemAndroidTitle": "استرداد رمز على أندرويد"
+    }
+  },
+  "be": {
+    "subscription": {
+      "redeemAndroidTitle": "Як актываваць код на Android"
+    }
+  },
+  "bg": {
+    "subscription": {
+      "redeemAndroidTitle": "Приложи код на Android"
+    }
+  },
+  "bn": {
+    "subscription": {
+      "redeemAndroidTitle": "Android-এ কোড রিডিম করুন"
+    }
+  },
+  "ca": {
+    "subscription": {
+      "redeemAndroidTitle": "Bescanvia un codi a Android"
+    }
+  },
+  "cs": {
+    "subscription": {
+      "redeemAndroidTitle": "Uplatnit kód na Androidu"
+    }
+  },
+  "cy": {
+    "subscription": {
+      "redeemAndroidTitle": "Adbrynu cod ar Android"
+    }
+  },
+  "da": {
+    "subscription": {
+      "redeemAndroidTitle": "Indløs en kode på Android"
+    }
+  },
+  "de": {
+    "subscription": {
+      "redeemAndroidTitle": "Code auf Android einlösen"
+    }
+  },
+  "el": {
+    "subscription": {
+      "redeemAndroidTitle": "Εξαργύρωση κωδικού σε Android"
+    }
+  },
+  "eo": {
+    "subscription": {
+      "redeemAndroidTitle": "Aktivigi kodon en Android"
+    }
+  },
+  "es": {
+    "subscription": {
+      "redeemAndroidTitle": "Canjear un código en Android"
+    }
+  },
+  "et": {
+    "subscription": {
+      "redeemAndroidTitle": "Koodi lunastamine Androidis"
+    }
+  },
+  "fa": {
+    "subscription": {
+      "redeemAndroidTitle": "استفاده از کد در اندروید"
+    }
+  },
+  "fi": {
+    "subscription": {
+      "redeemAndroidTitle": "Lunasta koodi Androidilla"
+    }
+  },
+  "fr": {
+    "subscription": {
+      "redeemAndroidTitle": "Utiliser un code sur Android"
+    }
+  },
+  "ga": {
+    "subscription": {
+      "redeemAndroidTitle": "Fuascail cód ar Android"
+    }
+  },
+  "gl": {
+    "subscription": {
+      "redeemAndroidTitle": "Canxear un código en Android"
+    }
+  },
+  "gu": {
+    "subscription": {
+      "redeemAndroidTitle": "Android પર કોડ રિડીમ કરો"
+    }
+  },
+  "he": {
+    "subscription": {
+      "redeemAndroidTitle": "מימוש קוד באנדרואיד"
+    }
+  },
+  "hi": {
+    "subscription": {
+      "redeemAndroidTitle": "Android पर कोड रिडीम करें"
+    }
+  },
+  "hr": {
+    "subscription": {
+      "redeemAndroidTitle": "Unovči kod na Androidu"
+    }
+  },
+  "ht": {
+    "subscription": {
+      "redeemAndroidTitle": "Itilize yon kòd sou Android"
+    }
+  },
+  "hu": {
+    "subscription": {
+      "redeemAndroidTitle": "Kód beváltása Androidon"
+    }
+  },
+  "id": {
+    "subscription": {
+      "redeemAndroidTitle": "Tukarkan kode di Android"
+    }
+  },
+  "is": {
+    "subscription": {
+      "redeemAndroidTitle": "Innleystu kóða á Android"
+    }
+  },
+  "it": {
+    "subscription": {
+      "redeemAndroidTitle": "Riscatta un codice su Android"
+    }
+  },
+  "ja": {
+    "subscription": {
+      "redeemAndroidTitle": "Androidでコードを使用"
+    }
+  },
+  "ka": {
+    "subscription": {
+      "redeemAndroidTitle": "კოდის გააქტიურება Android-ზე"
+    }
+  },
+  "kn": {
+    "subscription": {
+      "redeemAndroidTitle": "ಆಂಡ್ರಾಯ್ಡ್‌ನಲ್ಲಿ ಕೋಡ್ ರಿಡೀಮ್ ಮಾಡಿ"
+    }
+  },
+  "ko": {
+    "subscription": {
+      "redeemAndroidTitle": "안드로이드에서 코드 사용하기"
+    }
+  },
+  "lt": {
+    "subscription": {
+      "redeemAndroidTitle": "Įvesti kodą Android telefone"
+    }
+  },
+  "lv": {
+    "subscription": {
+      "redeemAndroidTitle": "Koda izmantošana Android ierīcē"
+    }
+  },
+  "mk": {
+    "subscription": {
+      "redeemAndroidTitle": "Искористи код на Android"
+    }
+  },
+  "mr": {
+    "subscription": {
+      "redeemAndroidTitle": "Android वर कोड वापरा"
+    }
+  },
+  "ms": {
+    "subscription": {
+      "redeemAndroidTitle": "Tebus kod di Android"
+    }
+  },
+  "mt": {
+    "subscription": {
+      "redeemAndroidTitle": "Irdimi kodiċi fuq Android"
+    }
+  },
+  "nl": {
+    "subscription": {
+      "redeemAndroidTitle": "Een code inwisselen op Android"
+    }
+  },
+  "no": {
+    "subscription": {
+      "redeemAndroidTitle": "Løs inn en kode på Android"
+    }
+  },
+  "pl": {
+    "subscription": {
+      "redeemAndroidTitle": "Zrealizuj kod na Androidzie"
+    }
+  },
+  "pt-BR": {
+    "subscription": {
+      "redeemAndroidTitle": "Resgatar um código no Android"
+    }
+  },
+  "ro": {
+    "subscription": {
+      "redeemAndroidTitle": "Folosește un cod pe Android"
+    }
+  },
+  "ru": {
+    "subscription": {
+      "redeemAndroidTitle": "Активировать код на Android"
+    }
+  },
+  "sk": {
+    "subscription": {
+      "redeemAndroidTitle": "Uplatniť kód na Androide"
+    }
+  },
+  "sl": {
+    "subscription": {
+      "redeemAndroidTitle": "Unovčite kodo na Androidu"
+    }
+  },
+  "sq": {
+    "subscription": {
+      "redeemAndroidTitle": "Përdor një kod në Android"
+    }
+  },
+  "sv": {
+    "subscription": {
+      "redeemAndroidTitle": "Lös in en kod på Android"
+    }
+  },
+  "sw": {
+    "subscription": {
+      "redeemAndroidTitle": "Tumia msimbo kwenye Android"
+    }
+  },
+  "ta": {
+    "subscription": {
+      "redeemAndroidTitle": "Android இல் குறியீட்டைப் பயன்படுத்தவும்"
+    }
+  },
+  "te": {
+    "subscription": {
+      "redeemAndroidTitle": "ఆండ్రాయిడ్‌లో కోడ్ రీడీమ్ చేయడం"
+    }
+  },
+  "th": {
+    "subscription": {
+      "redeemAndroidTitle": "แลกรับโค้ดบน Android"
+    }
+  },
+  "tl": {
+    "subscription": {
+      "redeemAndroidTitle": "I-redeem ang code sa Android"
+    }
+  },
+  "tr": {
+    "subscription": {
+      "redeemAndroidTitle": "Android'de kod kullan"
+    }
+  },
+  "uk": {
+    "subscription": {
+      "redeemAndroidTitle": "Як активувати код на Android"
+    }
+  },
+  "ur": {
+    "subscription": {
+      "redeemAndroidTitle": "اینڈرائیڈ پر کوڈ استعمال کریں"
+    }
+  },
+  "vi": {
+    "subscription": {
+      "redeemAndroidTitle": "Đổi mã trên Android"
+    }
+  },
+  "zh-CN": {
+    "subscription": {
+      "redeemAndroidTitle": "在安卓手机上兑换代码"
+    }
+  },
+  "zh-TW": {
+    "subscription": {
+      "redeemAndroidTitle": "在 Android 上兌換代碼"
+    }
+  }
+}

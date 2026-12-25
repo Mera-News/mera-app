@@ -108,7 +108,7 @@
     "restoreFailedAppStore": "Nepodarilo sa spojiť s App Store. Skúste to znova.",
     "restoreFailedPlayStore": "Nepodarilo sa spojiť s Google Play. Skúste to znova.",
     "redeemCode": "Uplatniť kód",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Uplatniť kód na Androide",
     "redeemAndroidBody": "Google Play prijíma promo kódy priamo pri nákupe. Klepnite na Zobraziť plány, vyberte plán, na obrazovke Googlu otvorte spôsob platby, klepnite na Uplatniť kód a zadajte svoj kód.",
     "billedElsewhere": "Platba za predplatné prebieha cez obchod s aplikáciami, v ktorom ste ho kúpili. Tam ho môžete zmeniť alebo zrušiť."
   },
@@ -782,7 +782,7 @@
         "field": "Príbeh na sledovanie",
         "pickOne": "Vyberte ten, ktorý myslíte.",
         "saveFailed": "Tento sa nepodarilo sledovať. Skúste iný.",
-        "another": "Follow another story {blank}"
+        "another": "Chcem sledovať ďalší príbeh {blank}"
       },
       "facts": {
         "suggestedByMera": "Navrhla Mera",
@@ -828,13 +828,13 @@
         "thinking": "Mera hľadá témy"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Čítam aj správy v {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Sekciu Objavovať nájdete tu"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Vaše sledované príbehy nájdete tu"
       }
     }
   },
@@ -2038,7 +2038,7 @@
             "steps": {
               "0": "Rozprávate sa s Mera a ona počúva trvalé informácie.",
               "1": "Poviete to priamo: „Presťahoval som sa do Lisabonu.“",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Pridávate ich alebo odstraňujete sami v sekcii Pre vás, pod O vás."
             }
           },
           "to-topics": {
@@ -2063,11 +2063,11 @@
           },
           "importance": {
             "headline": "Niektoré fakty sú dôležitejšie než iné",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Otvorte Pre vás, potom O vás, a klepnite na fakt. Pod položkou Nastavenia nastavíte pomocou Ukáž mi, koľko jeho správ uvidíte. Ponuka hore slúži na úpravu alebo odstránenie. Skúste nižšiu úroveň skôr, než ho odstránite.",
             "ask": "Ako zmením, aký dôležitý je jeden z mojich faktov?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Všetko, čím Mera zisťuje, čo sa vás týka. Klepnite na každú položku.",
             "headline": "Váš profil",
             "reveal": {
               "facts": {
@@ -2083,7 +2083,7 @@
                 "text": "Témy, ktoré ste vypli v rámci faktu. Mera ukazuje menej správ o nich."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Publikácie",
                 "text": "Vydavatelia, ktorým dávate prednosť, tí, ktoré ste skryli zo svojho kanála, a tí, za ktoré platíte."
               }
             }
@@ -2109,9 +2109,9 @@
         "subtitle": "Kde žijú dnešné správy a ako sa pohybujú.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Jeden Kanál",
+            "body": "Kanál zobrazuje príbehy, ktoré pre vás vybrala Mera, najdôležitejšie hore. Každý fakt má vlastnú stránku v sekcii O vás. Karta Príbehy obsahuje príbehy, ktoré sledujete.",
+            "ask": "Kde nájdem príbehy pre jeden fakt?"
           },
           "nothing-removed": {
             "headline": "Nič sa nikdy neodstráni",
@@ -2155,8 +2155,8 @@
           },
           "quiet-by-design": {
             "headline": "Úmyselne tichý kanál",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Keď Mera číta, jej značka hore v Kanáli sa hýbe a pod hlavičkou sa plní tenká čiara. Obe sa zastavia, keď je hotovo.",
+            "ask": "Ako spoznám, že Mera číta?"
           },
           "caught-up": {
             "headline": "Keď dôjdu, je to v poriadku",
@@ -2344,8 +2344,8 @@
             "headline": "Kde sú zdroje",
             "body": "Jedna obrazovka pre každé vydavateľstvo, ktoré ste vybrali.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Pre vás, potom Nastavenia, potom Publikácie.",
+              "1": "„Neuprednostňované“ v ponuke ••• pri článku funguje okamžite, s možnosťou Späť. Publikácia sa potom zobrazí v Publikáciách."
             },
             "ask": "Kde spravujem, ktoré zdroje vidím?"
           },
@@ -2378,7 +2378,7 @@
             "steps": {
               "0": "Hviezdička: zobrazuje sa vyššie.",
               "1": "Nie je uprednostnené: skryté z vášho kanála.",
-              "2": "You can clear either one in Publications."
+              "2": "Obe môžete zrušiť v Publikáciách."
             },
             "sort": {
               "buckets": {
@@ -2398,12 +2398,12 @@
         "subtitle": "Ako naozaj funguje \"nezaujíma ma\".",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Tri miesta na pozeranie",
+            "body": "To, čo ste zadržali, je na troch miestach.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Slová a veci, ktoré ste skryli: Pre vás, Nastavenia, Zmeny vášho profilu.",
+              "1": "Témy, ktoré vidíte menej: otvorte fakt, potom Témy, potom Zobraziť menej o.",
+              "2": "Publikácie označené ako Neuprednostňované: Pre vás, Nastavenia, Publikácie."
             },
             "ask": "Kde môžem vidieť všetko, čo som odfiltroval?"
           },
@@ -2416,7 +2416,7 @@
             "body": "Chcete prestať počuť o jednom konkrétnom mieste. Čo naozaj funguje?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Otvorte fakt a napíšte miesto pod Zobraziť menej o",
                 "feedback": "To sa uloží ako slová, nie ako miesto. Užitočné, ale voľnejšie, než ste chceli."
               },
               "from-an-article": {
@@ -2427,14 +2427,14 @@
           },
           "typed-is-words-only": {
             "headline": "Napísané filtre sú slová",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Otvorte fakt a napíšte frázu pod Zobraziť menej o. Mera zachytí tieto slová, kdekoľvek sa objavia. Nedokáže však zachytiť miesto ani zdroj, lebo napísané meno sa len zriedka zhoduje presne s uloženým."
           },
           "soft-fades-hard-stays": {
             "headline": "Niektoré vyblednú, niektoré zostanú",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "To, ako dlho niečo platí, závisí od toho, ako ste o to požiadali.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Slabé „trochu menej z tohto“, zadané cez chat Mera alebo pri príbehu, prestane platiť po 30 dňoch.",
+              "after": "„Nikdy to neukazuj“, všetko napísané pod Zobraziť menej o a Neuprednostňované publikácie zostanú, kým ich neodstránite."
             },
             "ask": "Vrátia sa niekedy veci, ktoré odfiltrujem?"
           }
@@ -2497,10 +2497,10 @@
           },
           "take-it-back": {
             "headline": "A väčšinu z toho sa dá vrátiť späť",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Ak chcete vidieť zmeny, otvorte Pre vás, potom Nastavenia, potom Zmeny vášho profilu.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Zobrazovať viac z témy, Zobraziť menej o, nová téma alebo odstránený filter: klepnite na Späť a všetko sa vráti do pôvodného stavu.",
+              "after": "Odstránenie alebo úprava faktu sa nedá vrátiť späť. Mera vás na to najprv upozorní."
             },
             "ask": "Ako vrátim späť niečo, čo Mera zmenila v mojom profile?"
           }
@@ -2553,8 +2553,8 @@
             "ask": "Čo môže server Mera prečítať, keď je zapnuté webové vyhľadávanie v chate?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Kde je zoznam zmien",
+            "body": "Otvorte Pre vás, potom Nastavenia, potom Zmeny vášho profilu. Najnovšia zmena je prvá. Klepnutím na Späť zrušíte jednu z nich. Pozrite sa sem, ak sa vám kanál začne zdať zlý.",
             "ask": "Ako zistím, čo mení môj profil?"
           }
         }
@@ -2958,8 +2958,8 @@
       "saved": "Uložené",
       "stats": "Aktivita",
       "inbox": "Doručené",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "O vás",
+      "config": "Nastavenia"
     },
     "pillA11y": "{{label}}, {{index}} z {{count}}",
     "pillNewA11y": "{{label}}, nové aktualizácie, {{index}} z {{count}}",
@@ -3330,7 +3330,7 @@
   "explainer": {
     "feed": {
       "p1": "Správy vybrané pre vás z faktov, ktoré o vás aplikácia Mera pozná. Každá karta ukazuje, ktorý fakt ju priniesol a prečo tu je.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Každý príbeh je v jednom Kanáli. Karta Príbehy obsahuje príbehy, ktoré sledujete."
     },
     "stories": {
       "p1": "Príbehy, ktoré ste si vybrali na sledovanie. Každý z nich zbiera nové články, ako sa vyvíja, a ukazuje, čo je nové od vašej poslednej návštevy.",
@@ -3592,15 +3592,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "Vysoká: {{n}}",
+    "medium": "Stredná: {{n}}",
+    "low": "Nízka: {{n}}",
+    "unread": "Neprečítané: {{n}}",
+    "newest": "Najnovší {{time}}",
+    "nothingNew": "Nič nové",
+    "lastNew": "Posledný nový {{time}}",
+    "ends": "končí {{date}}",
+    "highOnly": "Len vysoká priorita",
+    "mediumUp": "Stredná a vysoká"
   }
 }

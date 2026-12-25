@@ -432,7 +432,7 @@
         "field": "قصة تريد متابعتها",
         "pickOne": "اختر ما تقصده.",
         "saveFailed": "تعذّرت متابعة ذلك. جرّب قصة أخرى.",
-        "another": "Follow another story {blank}"
+        "another": "أريد متابعة قصة أخرى {blank}"
       },
       "facts": {
         "suggestedByMera": "مقترح من ميرا",
@@ -478,13 +478,13 @@
         "thinking": "تبحث ميرا عن مواضيع"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "أقرأ أيضا أخبارا من {blank}"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "ستجد استكشافك هنا"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "القصص التي تتابعها تظهر هنا"
       }
     }
   },
@@ -1123,7 +1123,7 @@
     "restoreFailedAppStore": "تعذّر الوصول إلى App Store. حاول مرة أخرى.",
     "restoreFailedPlayStore": "تعذّر الوصول إلى Google Play. حاول مرة أخرى.",
     "redeemCode": "استرداد رمز",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "استرداد رمز على أندرويد",
     "redeemAndroidBody": "يتيح لك Google Play إدخال رموز الترويج أثناء الشراء. اضغط على عرض الخطط، واختر خطة، وافتح طريقة الدفع على شاشة Google، ثم اضغط على استرداد الرمز وأدخل رمزك.",
     "billedElsewhere": "تُحاسَب على خطتك عبر متجر التطبيقات الذي اشتريتها منه. يمكنك تغييرها أو إلغاؤها هناك."
   },
@@ -1978,7 +1978,7 @@
             "steps": {
               "0": "تتحدث إلى ميرا، فيلتقط الأجزاء الدائمة.",
               "1": "تخبره مباشرة: انتقلت إلى لشبونة.",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "تضيفها أو تحذفها بنفسك من لك، تحت عنك."
             }
           },
           "to-topics": {
@@ -2003,11 +2003,11 @@
           },
           "importance": {
             "headline": "بعض الحقائق أهم من غيرها",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "افتح لك، ثم عنك، واضغط على حقيقة. ضمن الإعدادات، يحدد خيار أظهر لي مقدار الأخبار المتعلقة بها التي تراها. تتيح القائمة في الأعلى تعديلها أو حذفها. جرّب مستوى أقل قبل أن تحذفها.",
             "ask": "كيف أغيير مدى أهمية إحدى حقائقي؟"
           },
           "your-profile": {
-            "body": "Everything ميرا uses to find what affects you. Tap each one.",
+            "body": "كل ما تستخدمه ميرا لمعرفة ما يؤثر فيك. اضغط على كل واحد منها.",
             "headline": "ملفك الشخصي",
             "reveal": {
               "facts": {
@@ -2023,7 +2023,7 @@
                 "text": "مواضيع رفضتها داخل حقيقة ما. يعرض ميرا قصصًا أقل عنها."
               },
               "sources": {
-                "label": "Publications",
+                "label": "المنشورات",
                 "text": "المنشورات التي فضّلتها، والتي أخفيتها من خلاصتك، والتي تدفع ثمنها."
               }
             }
@@ -2049,9 +2049,9 @@
         "subtitle": "حيث تعيش قصص اليوم، وكيف تتحرك.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories ميرا picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "خلاصة واحدة",
+            "body": "تعرض الخلاصة القصص التي اختارتها ميرا لك، والأكثر صلة في الأعلى. لكل حقيقة صفحتها الخاصة ضمن عنك. تحتوي علامة تبويب القصص على القصص التي تتابعها.",
+            "ask": "أين أجد القصص الخاصة بحقيقة واحدة؟"
           },
           "nothing-removed": {
             "headline": "لا يُزال شيء أبدًا",
@@ -2099,8 +2099,8 @@
           },
           "quiet-by-design": {
             "headline": "خلاصة هادئة عن قصد",
-            "body": "While ميرا reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when ميرا is reading?"
+            "body": "أثناء قراءة ميرا، تتحرك علامتها في أعلى الخلاصة، ويمتلئ خط رفيع أسفل الرأس. يتوقفان عندما تنتهي.",
+            "ask": "كيف أعرف متى تكون ميرا تقرأ؟"
           }
         }
       },
@@ -2284,8 +2284,8 @@
             "headline": "حيث تعيش المصادر",
             "body": "شاشة واحدة لكل منشور اخترته.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "لك، ثم الإعدادات، ثم المنشورات.",
+              "1": "«غير مفضل» في قائمة ••• الخاصة بالمقال يعمل فوراً، مع خيار تراجع. تظهر المنشورة بعد ذلك في المنشورات."
             },
             "ask": "أين أتولى أي مصادر أرى؟"
           },
@@ -2318,7 +2318,7 @@
             "steps": {
               "0": "النجمة: تظهر أعلى.",
               "1": "غير مفضل: مخفي من خلاصتك.",
-              "2": "You can clear either one in Publications."
+              "2": "يمكنك إلغاء أيٍّ منهما من المنشورات."
             },
             "sort": {
               "buckets": {
@@ -2338,12 +2338,12 @@
         "subtitle": "كيف تعمل لا أهتم فعلاً.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "ثلاثة أماكن للبحث",
+            "body": "ما تستبعده موجود في ثلاثة أماكن.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "الكلمات والأشياء التي أخفيتها: لك، الإعدادات، التغييرات على ملفك الشخصي.",
+              "1": "المواضيع التي تراها أقل: افتح حقيقة، ثم المواضيع، ثم أظهر أقل من.",
+              "2": "المنشورات التي وسمتها بـ«غير مفضل»: لك، الإعدادات، المنشورات."
             },
             "ask": "أين أرى كل شيء صفيت خارجًا؟"
           },
@@ -2356,7 +2356,7 @@
             "body": "تريد التوقف عن سماع مكان واحد معين. ما يعمل فعلاً؟",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "افتح حقيقة واكتب المكان ضمن أظهر أقل من",
                 "feedback": "يُخزن كلمات بدلاً من مكان. مفيد، لكن أفضل من ما قصدت."
               },
               "from-an-article": {
@@ -2367,14 +2367,14 @@
           },
           "typed-is-words-only": {
             "headline": "التصفيات المكتوبة هي كلمات فقط",
-            "body": "Open a fact and type a phrase under Show less of. ميرا catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "افتح حقيقة واكتب عبارة ضمن أظهر أقل من. تلتقط ميرا هذه الكلمات أينما وردت. لا تستطيع مطابقة مكان أو مصدر، لأن الاسم المكتوب نادراً ما يطابق الاسم المحفوظ تماماً."
           },
           "soft-fades-hard-stays": {
             "headline": "البعض يتلاشى، البعض يبقى",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "تعتمد مدة كل واحد منها على طريقة طلبك.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to ميرا in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "التفضيل اللطيف «أقل قليلاً من هذا»، الذي تخبر به ميرا في المحادثة أو على قصة، يتوقف بعد 30 يوماً.",
+              "after": "«لا تُظهر هذا أبداً»، وأي شيء مكتوب ضمن أظهر أقل من، والمنشورات غير المفضلة، يبقى حتى تزيله."
             },
             "ask": "هل الأشياء التي أصفيها تعود فعلاً؟"
           }
@@ -2437,10 +2437,10 @@
           },
           "take-it-back": {
             "headline": "ومعظمه يمكن أخذه",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "لرؤية تغييراتك، افتح لك، ثم الإعدادات، ثم التغييرات على ملفك الشخصي.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. ميرا warns you first."
+              "before": "عرض المزيد من موضوع، أو أظهر أقل من، أو موضوع جديد، أو فلتر مُزال: اضغط تراجع فيعود كما كان.",
+              "after": "لا يمكن التراجع عن حذف الحقيقة أو تحديثها. تنبهك ميرا أولاً."
             },
             "ask": "كيف أتراجع عن شيء غيّره ميرا في ملفي الشخصي؟"
           }
@@ -2493,8 +2493,8 @@
             "ask": "ماذا يستطيع خادم ميرا أن يقرأ عندما يكون البحث على الويب في الدردشة مفعّلًا؟"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "أين سجل التغييرات",
+            "body": "افتح لك، ثم الإعدادات، ثم التغييرات على ملفك الشخصي. أحدث تغيير يظهر أولاً. اضغط تراجع لعكس أي تغيير. ابحث هنا إذا بدأت خلاصتك تبدو غير صحيحة.",
             "ask": "كيف أرى ما تغيير ملفي الشخصي؟"
           }
         }
@@ -3053,8 +3053,8 @@
       "saved": "المحفوظات",
       "stats": "النشاط",
       "inbox": "الوارد",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "عنك",
+      "config": "الإعدادات"
     },
     "pillA11y": "{{label}}، {{index}} من {{count}}",
     "pillNewA11y": "{{label}}، تحديثات جديدة، {{index}} من {{count}}",
@@ -3459,7 +3459,7 @@
   "explainer": {
     "feed": {
       "p1": "أخبار مختارة لك من الحقائق التي يعرفها ميرا عنك. تُظهر كل بطاقة الحقيقة التي جلبتها، وسبب وجودها هنا.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "كل قصة موجودة في خلاصة واحدة. وتضم القصص ما تتابعه."
     },
     "stories": {
       "p1": "قصص اخترت متابعتها. تواصل كل قصة جمع المقالات الجديدة مع تطورها، وتعرض ما هو جديد منذ آخر مرة نظرت فيها.",
@@ -3721,15 +3721,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} مرتفع",
+    "medium": "{{n}} متوسط",
+    "low": "{{n}} منخفض",
+    "unread": "غير مقروء: {{n}}",
+    "newest": "الأحدث {{time}}",
+    "nothingNew": "لا جديد",
+    "lastNew": "آخر جديد {{time}}",
+    "ends": "ينتهي {{date}}",
+    "highOnly": "المرتفع فقط",
+    "mediumUp": "متوسط ومرتفع"
   }
 }

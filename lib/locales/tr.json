@@ -201,7 +201,7 @@
     "show": {
       "all": "Tümü",
       "picks": "Mera'nın seçtikleri",
-      "unread": "Mera tarafından okunmadı",
+      "unread": "Mera okumadı",
       "a11y": "{{show}} gösteriliyor",
       "announce_one": "{{show}} gösteriliyor, {{formatted}} makale",
       "announce_other": "{{show}} gösteriliyor, {{formatted}} makale",
@@ -359,7 +359,7 @@
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
         "saveFailed": "Bunu takip edemedik. Başka bir haberi dene.",
-        "another": "Follow another story {blank}"
+        "another": "Başka bir haberi takip etmek istiyorum {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
@@ -405,13 +405,13 @@
         "thinking": "Mera konuları buluyor"
       },
       "alsoRead": {
-        "sentence": "I also read news from {blank}"
+        "sentence": "Ayrıca {blank} ülkesinden de haber okuyorum"
       },
       "explorePage": {
-        "line": "You'll find your Explore here"
+        "line": "Keşfet'i burada bulacaksınız"
       },
       "storiesPage": {
-        "line": "Your followed stories live here"
+        "line": "Takip ettiğiniz haberler burada yer alır"
       }
     }
   },
@@ -1030,7 +1030,7 @@
     "restoreFailedAppStore": "App Store'a ulaşılamadı. Tekrar dene.",
     "restoreFailedPlayStore": "Google Play'e ulaşılamadı. Tekrar dene.",
     "redeemCode": "Kod kullan",
-    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidTitle": "Android'de kod kullan",
     "redeemAndroidBody": "Google Play, promosyon kodlarını satın alma işlemi sırasında kabul eder. Planları görüntüle'ye dokunun, bir plan seçin, Google ekranında ödeme yöntemini açın, Kodu kullan'a dokunup kodunuzu girin.",
     "billedElsewhere": "Planınızın ödemesi, satın aldığınız uygulama mağazası üzerinden alınır. Planınızı oradan değiştirebilir veya iptal edebilirsiniz."
   },
@@ -1821,7 +1821,7 @@
             "steps": {
               "0": "Sen Mera'yla konuşuyorsun ve o dayanıklı bitleri dinliyor.",
               "1": "Bunu açık söylüyorsun: \"Lizbon'a taşındım.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "Bunları Sizin için ekranında, Hakkınızda bölümünün altından kendiniz ekleyebilir ya da kaldırabilirsiniz."
             }
           },
           "to-topics": {
@@ -1846,11 +1846,11 @@
           },
           "importance": {
             "headline": "Bazı gerçekler diğerlerinden daha önemli",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Sizin için, ardından Hakkınızda bölümünü açın ve bir bilgiye dokunun. Ayarlar altında Göster, o konudaki haberlerin ne kadarını göreceğinizi belirler. Üstteki menü bilgiyi düzenler ya da kaldırır. Kaldırmadan önce daha düşük bir düzey deneyin.",
             "ask": "Gerçeklerinden birinin ne kadar önemli olduğunu nasıl değiştirebilirim?"
           },
           "your-profile": {
-            "body": "Everything Mera uses to find what affects you. Tap each one.",
+            "body": "Mera'nın sizi neyin etkilediğini bulmak için kullandığı her şey. Her birine dokunun.",
             "headline": "Profiliniz",
             "reveal": {
               "facts": {
@@ -1866,7 +1866,7 @@
                 "text": "Bir bilginin içinde reddettiğiniz konular. Mera bunlarla ilgili daha az haber gösterir."
               },
               "sources": {
-                "label": "Publications",
+                "label": "Yayınlar",
                 "text": "Tercih ettiğiniz, Akışınızdan gizlediğiniz ve ücretini ödediğiniz yayınlar."
               }
             }
@@ -1892,9 +1892,9 @@
         "subtitle": "Günün hikayelerinin yaşadığı ve nasıl hareket ettiği.",
         "slides": {
           "two-lists": {
-            "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
-            "ask": "Where do I find the stories for one fact?"
+            "headline": "Tek Akış",
+            "body": "Akış, Mera'nın sizin için seçtiği haberleri gösterir ve en ilgili olanlar en üstte yer alır. Her bilginin Hakkınızda altında kendi sayfası vardır. Haberler sekmesinde takip ettiğiniz haberler bulunur.",
+            "ask": "Tek bir bilgiyle ilgili haberleri nerede bulurum?"
           },
           "nothing-removed": {
             "headline": "Hiçbir şey hiçbir zaman kaldırılmaz",
@@ -1942,8 +1942,8 @@
           },
           "quiet-by-design": {
             "headline": "Bilerek sessiz bir akış",
-            "body": "While Mera reads, its mark at the top of the Feed moves and a thin line fills under the header. Both stop when it is done.",
-            "ask": "How can I tell when Mera is reading?"
+            "body": "Mera okurken Akış'ın üstündeki işareti hareket eder ve başlığın altında ince bir çizgi dolar. İş bittiğinde ikisi de durur.",
+            "ask": "Mera'nın okuduğunu nasıl anlarım?"
           }
         }
       },
@@ -2127,8 +2127,8 @@
             "headline": "Kaynaklar nerede yaşıyor",
             "body": "Seçtiğiniz her yayın için tek bir ekran.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
-              "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
+              "0": "Sizin için, ardından Ayarlar, ardından Yayınlar.",
+              "1": "Bir haberin ••• menüsündeki \"Tercih edilmeyen\" seçeneği hemen çalışır ve Geri al seçeneği sunar. Yayın daha sonra Yayınlar bölümünde görünür."
             },
             "ask": "Hangi kaynakları gördüğümü nereden yönetirim?"
           },
@@ -2161,7 +2161,7 @@
             "steps": {
               "0": "Yıldız: daha yukarıda gösterilir.",
               "1": "Tercih edilmeyen: Akışınızdan gizlenir.",
-              "2": "You can clear either one in Publications."
+              "2": "İkisini de Yayınlar bölümünden kaldırabilirsiniz."
             },
             "sort": {
               "buckets": {
@@ -2181,12 +2181,12 @@
         "subtitle": "\"İlgilenmiyorum\" nasıl gerçekten çalışıyor.",
         "slides": {
           "three-shelves": {
-            "headline": "Three places to look",
-            "body": "What you keep back is in three places.",
+            "headline": "Bakabileceğiniz üç yer",
+            "body": "Gizlediklerinizin tamamı üç yerde tutulur.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
-              "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "0": "Gizlediğiniz sözcükler ve şeyler: Sizin için, Ayarlar, Profilinizdeki değişiklikler.",
+              "1": "Daha az gösterilen konular: bir bilgiyi açın, ardından Konular, ardından Daha az göster.",
+              "2": "Tercih edilmeyen olarak işaretlediğiniz yayınlar: Sizin için, Ayarlar, Yayınlar."
             },
             "ask": "Filtreleyenin tümünü nerede görebilirim?"
           },
@@ -2199,7 +2199,7 @@
             "body": "Belirli bir yer hakkında duymak istemediğiniz duymak istermisiniz. Gerçekten ne çalışıyor?",
             "choose": {
               "type-it": {
-                "label": "Open a fact and type the place under Show less of",
+                "label": "Bir bilgiyi açın ve yeri Daha az göster altına yazın",
                 "feedback": "Bu kelimeler yerine depolanır. Faydalı ama gevşek istediğinden."
               },
               "from-an-article": {
@@ -2210,14 +2210,14 @@
           },
           "typed-is-words-only": {
             "headline": "Yazılan filtreler sözcüklerdir",
-            "body": "Open a fact and type a phrase under Show less of. Mera catches those words wherever they turn up. It cannot match a place or a source, because a typed name is rarely the exact stored one."
+            "body": "Bir bilgiyi açın ve Daha az göster altına bir ifade yazın. Mera, bu sözcükleri geçtikleri her yerde yakalar. Yer ya da kaynak adlarını eşleştiremez, çünkü yazdığınız bir ad çoğu zaman kayıtlı olanın aynısı olmaz."
           },
           "soft-fades-hard-stays": {
             "headline": "Bazı solarlar, bazıları kalır",
-            "body": "How long one lasts depends on how you asked.",
+            "body": "Birinin ne kadar süreceği, nasıl istediğinize bağlıdır.",
             "beforeAfter": {
-              "before": "A soft \"a bit less of this\", told to Mera in chat or on a story, stops after 30 days.",
-              "after": "\"Never show this\", anything typed under Show less of and Not preferred publications stay until you remove them."
+              "before": "Sohbette ya da bir haberde Mera'ya söylenen yumuşak bir \"bunun biraz daha azını\" isteği, 30 gün sonra durur.",
+              "after": "\"Bunu hiç gösterme\", Daha az göster altına yazılan her şey ve Tercih edilmeyen yayınlar, siz kaldırana kadar kalır."
             },
             "ask": "Filtrelediğim şeyler geri gelir mi?"
           }
@@ -2280,10 +2280,10 @@
           },
           "take-it-back": {
             "headline": "Çoğu geri alınabilir",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "Değişikliklerinizi görmek için Sizin için, ardından Ayarlar, ardından Profilinizdeki değişiklikler bölümünü açın.",
             "beforeAfter": {
-              "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
-              "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
+              "before": "Konuyu daha çok göster, Daha az göster, yeni bir konu veya kaldırılan bir filtre için Geri al'a dokunun, her şey eski haline döner.",
+              "after": "Bir bilgiyi silmek ya da güncellemek geri alınamaz. Mera önce sizi uyarır."
             },
             "ask": "Profilimdeki Mera değiştirdiği bir şeyi nasıl geri alabilirim?"
           }
@@ -2336,8 +2336,8 @@
             "ask": "Sohbette web araması açıkken Mera'nın sunucusu neyi okuyabilir?"
           },
           "the-change-log": {
-            "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "headline": "Değişiklik günlüğü nerede",
+            "body": "Sizin için, ardından Ayarlar, ardından Profilinizdeki değişiklikler bölümünü açın. En yeni değişiklik en üstte yer alır. Birini geri almak için Geri al'a dokunun. Akışınız yanlış gelmeye başlarsa buraya bakın.",
             "ask": "Profilimi neyin değiştirdiğini nasıl görebilirim?"
           }
         }
@@ -2856,8 +2856,8 @@
       "saved": "Kaydedilenler",
       "stats": "Etkinlik",
       "inbox": "Gelen kutusu",
-      "aboutYou": "About you",
-      "config": "Config"
+      "aboutYou": "Hakkınızda",
+      "config": "Ayarlar"
     },
     "pillA11y": "{{label}}, {{count}} içinde {{index}}",
     "pillNewA11y": "{{label}}, yeni güncellemeler, {{count}} içinde {{index}}",
@@ -3194,7 +3194,7 @@
   "explainer": {
     "feed": {
       "p1": "Bilgilerinize dayanarak sizin için seçilen haberler. Her kart, hangi bilginin bu haberi getirdiğini ve neden burada olduğunu gösterir.",
-      "p2": "Every story is in one Feed. Stories holds the ones you follow."
+      "p2": "Her haber tek bir Akış'ta yer alır. Haberler, takip ettiklerinizi tutar."
     },
     "stories": {
       "p1": "Takip etmeyi seçtiğiniz haberler. Her biri geliştikçe yeni makaleler toplamaya devam eder ve son bakışınızdan beri neyin yeni olduğunu gösterir.",
@@ -3456,15 +3456,15 @@
     }
   },
   "factCard": {
-    "high": "{{n}} high",
-    "medium": "{{n}} medium",
-    "low": "{{n}} low",
-    "unread": "{{n}} unread",
-    "newest": "Newest {{time}}",
-    "nothingNew": "Nothing new",
-    "lastNew": "Last new one {{time}}",
-    "ends": "ends {{date}}",
-    "highOnly": "High only",
-    "mediumUp": "Medium and high"
+    "high": "{{n}} yüksek",
+    "medium": "{{n}} orta",
+    "low": "{{n}} düşük",
+    "unread": "{{n}} okunmamış",
+    "newest": "En yeni {{time}}",
+    "nothingNew": "Yeni bir şey yok",
+    "lastNew": "Son yeni haber {{time}}",
+    "ends": "{{date}} tarihinde bitiyor",
+    "highOnly": "Yalnızca yüksek",
+    "mediumUp": "Orta ve yüksek"
   }
 }
