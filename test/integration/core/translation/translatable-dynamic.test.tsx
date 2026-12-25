@@ -4,6 +4,7 @@
 // and the detail screen marks a machine translation with a plain glyph.
 // The translation service is faked at its edge; the store, i18n and popover are real.
 import React from 'react';
+import * as Sentry from '@sentry/react-native';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import TranslatableDynamic, { type TranslatableDisplayState } from '@/components/custom/TranslatableDynamic';
@@ -188,6 +189,15 @@ describe('pending and failure fall back to English', () => {
         expect(screen.getAllByText(EN)).toHaveLength(1);
         expect(screen.queryByText(HI)).toBeNull();
         expect(screen.queryByTestId('translatable-failed')).toBeNull();
+    });
+
+    it('a failed translation logs the length, never the text', async () => {
+        mockNextOutcome = async () => ({ status: 'failed' });
+        await mount(detail());
+        await findFailed();
+        const calls = jest.mocked(Sentry.addBreadcrumb).mock.calls;
+        expect(calls.length).toBeGreaterThan(0);
+        expect(JSON.stringify(calls)).not.toContain(EN.slice(0, 20));
     });
 
     it('a failed card text shows English and a glyph hidden from accessibility, and says so to its card', async () => {
