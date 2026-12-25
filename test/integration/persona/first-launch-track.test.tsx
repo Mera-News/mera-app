@@ -61,11 +61,13 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
 
     await openDisclaimer();
 
-    // Only the line at first (no eyebrow); the terms, links and I agree fade in after 2.5 s.
-    expect(screen.getByText("Hi, I'm Mera, and I find the news that matters to you while keeping your private data on your phone.")).toBeTruthy();
-    expect(screen.queryByText('DISCLAIMER')).toBeNull();
+    // The picture and its two lines at first; the terms, links and I agree fade in after 2.5 s.
+    expect(screen.queryByText(/^Hi, I'm Mera/)).toBeNull();
     // 28 pt on a 40 pt line: 1.4 times the size keeps every script whole.
-    expect(StyleSheet.flatten(screen.getByText(/^Hi, I'm Mera/).props.style)).toMatchObject({ fontSize: 28, lineHeight: 40, fontWeight: '600' });
+    expect(StyleSheet.flatten(screen.getByText('Your profile stays on your phone').props.style)).toMatchObject({ fontSize: 28, lineHeight: 40, fontWeight: '600' });
+    expect(screen.getByText('Protected by Mera Protocol')).toBeTruthy();
+    // The picture says nothing the text does not: hidden from screen readers.
+    expect(screen.queryByTestId('sign-in-picture')).toBeNull();
     expect(screen.queryByTestId('consent-accept')).toBeNull();
 
     await fireEvent.press(await showDisclaimerLinks());

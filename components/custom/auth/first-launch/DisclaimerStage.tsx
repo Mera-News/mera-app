@@ -1,8 +1,11 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { cancelAnimation, Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 
 import { deviceFailureKey } from '@/components/custom/auth/device-sign-in-copy';
 import { PhoneUnsupported } from '@/components/custom/auth/stages/parts';
@@ -19,6 +22,7 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import MeraLogo from '@/components/custom/MeraLogo';
 
 import { signInWithPhone, type DeviceSignInSuccess } from '../useAuthScreen';
+import SignInPicture, { AREA_HEIGHT, END_MS, Fade } from './SignInPicture';
 
 const LINKS_DELAY_MS = 2500;
 
@@ -28,12 +32,13 @@ interface DisclaimerStageProps {
 }
 
 /**
-  * Screen 05, Meet Mera and agree: the live mark and Mera's line, centred. The bottom block (links, terms line
-  * and "I agree") is laid out from the first frame at opacity 0, so the line
-  * never moves, and fades in after 2.5 s (at once with a screen reader, Lite or
-  * Reduce Motion). "I agree" is today's phone sign-in
-  * (signInWithPhone) with its working, retry, not-bound and unsupported states.
-  */
+ * Meet Mera and agree: the picture (SignInPicture), "Your profile stays on your phone" and the quiet
+ * protocol line. The bottom block (links, terms line and "I agree") is laid out from the first frame at
+ * opacity 0, so nothing moves, and fades in after 2.5 s (at once with a screen reader, Lite or Reduce
+ * Motion, where the picture is finished at once too). "I agree" is the phone sign-in (signInWithPhone)
+ * with its working, retry, not-bound and unsupported states. The picture takes only the room the words
+ * and the button leave; with none left (the largest text) the page scrolls.
+ */
 export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerStageProps) {
     const { t } = useTranslation();
     const colors = useColors();
@@ -43,26 +48,41 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
 
     const motion = useMotionAllowed();
     const [more, setMore] = useState(!motion);
+    const [running, setRunning] = useState(motion);
+    const clock = useSharedValue(motion ? 0 : END_MS);
+    const screen = useWindowDimensions();
+    const onboardingDir = useOnboardingDirection();
+    const [areaHeight, setAreaHeight] = useState<number | null>(null);
     const [working, setWorking] = useState(false);
     const [failure, setFailure] = useState<DeviceSignInFailureReason | null>(null);
     const [unsupported, setUnsupported] = useState(false);
 
     useEffect(() => {
-        if (!motion) return;
+        const finish = () => {
+            clock.set(END_MS);
+            setRunning(false);
+            setMore(true);
+        };
+        if (!motion) {
+            finish();
+            return;
+        }
         let cancelled = false;
-        let id: ReturnType<typeof setTimeout> | undefined;
+        const ids: ReturnType<typeof setTimeout>[] = [];
         AccessibilityInfo.isScreenReaderEnabled()
             .catch(() => false)
             .then((on) => {
                 if (cancelled) return;
-                if (on) setMore(true);
-                else id = setTimeout(() => setMore(true), LINKS_DELAY_MS);
+                if (on) return finish();
+                clock.set(withTiming(END_MS, { duration: END_MS, easing: Easing.linear }));
+                ids.push(setTimeout(() => setMore(true), LINKS_DELAY_MS), setTimeout(() => setRunning(false), END_MS));
             });
         return () => {
             cancelled = true;
-            if (id) clearTimeout(id);
+            ids.forEach(clearTimeout);
+            cancelAnimation(clock);
         };
-    }, [motion]);
+    }, [motion, clock]);
 
     const agree = async () => {
         if (working) return;
@@ -162,20 +182,40 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
         </>
     );
 
+    // A short phone (the drawing's 375x667) takes the smaller statement.
+    const short = screen.height < 700;
+
     return (
-        <View
-            style={[styles.root, { paddingBottom: insets.bottom + 16, paddingTop: insets.top }]}
+        <ScrollView
             testID="auth-disclaimer"
+            alwaysBounceVertical={false}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[styles.root, { paddingBottom: insets.bottom + 16 }]}
         >
-            <View style={styles.center}>
-                {/* Board 05, Meet Mera and agree: the big live mark, then Mera's one line (none on the language screens). */}
-                <View {...DECORATIVE_ICON_A11Y}>
-                    <MeraLogo size={96} animated scrollCards />
-                </View>
-                <Text accessibilityRole="header" style={[styles.line, text, { color: colors.ink }]}>
-                    {t('auth.firstLaunch.disclaimerBody')}
-                </Text>
+            {/* 389: what the drawing leaves under the picture on a short phone. */}
+            <View
+                testID="sign-in-area"
+                style={[styles.area, { maxHeight: Math.max(0, Math.min(AREA_HEIGHT, screen.height - 389)) }]}
+                onLayout={(e) => setAreaHeight(e.nativeEvent.layout.height)}
+            >
+                {areaHeight !== null ? (
+                    <SignInPicture clock={clock} width={screen.width} height={areaHeight} safeTop={insets.top} running={running} />
+                ) : null}
             </View>
+            <Fade clock={clock} from={600} ms={400} style={short ? styles.statementShort : styles.statement}>
+                <Text accessibilityRole="header" style={[short ? styles.lineShort : styles.line, text, { color: colors.ink }]}>
+                    {t('onboarding.v2.facts.securedBody')}
+                </Text>
+            </Fade>
+            <Fade clock={clock} from={3000} ms={400} style={[styles.protocol, { flexDirection: onboardingDir.row }]}>
+                <View {...DECORATIVE_ICON_A11Y}>
+                    <MeraLogo size={20} color={colors.ink2} />
+                </View>
+                <Text style={[styles.protocolText, text, { color: colors.ink2 }]}>
+                    {t('auth.firstLaunch.protected', { protocol: t('meraProtocol.title') })}
+                </Text>
+            </Fade>
+            <View style={styles.spacer} />
 
             {more ? (
                 <Appear style={styles.bottom} testID="auth-disclaimer-more">
@@ -191,15 +231,22 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
                     {block}
                 </View>
             )}
-        </View>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     // The main button's 20 pt margins, as on every onboarding page.
-    root: { flex: 1, paddingHorizontal: 20 },
-    center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24, paddingHorizontal: 16 },
+    root: { flexGrow: 1, paddingHorizontal: 20 },
+    // The picture runs to the screen's edges and is the first thing to give way: it only takes free room.
+    area: { flexGrow: 1000, flexBasis: 0, marginHorizontal: -20 },
+    spacer: { flexGrow: 1 },
+    statement: { marginTop: 14 },
+    statementShort: { marginTop: 6 },
     line: { fontSize: 28, lineHeight: 40, fontWeight: '600', textAlign: 'center' },
+    lineShort: { fontSize: 24, lineHeight: 34, fontWeight: '600', textAlign: 'center' },
+    protocol: { marginTop: 12, marginBottom: 16, alignItems: 'center', justifyContent: 'center', gap: 7 },
+    protocolText: { flexShrink: 1, fontSize: 13, lineHeight: 20, fontWeight: '600' },
     bottom: { gap: 12, alignItems: 'center' },
     hidden: { opacity: 0 },
     links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
