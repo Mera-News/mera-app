@@ -729,7 +729,10 @@
         "saveFailed": "Couldn't save this fact. Try again.",
         "sentenceMore": "Let's add one more. About me: {blank}",
         "secured": "Secured with {{protocol}}",
-        "securedBody": "Your profile stays on your phone"
+        "securedBody": "Your profile stays on your phone",
+        "didYouMean": "Did you mean",
+        "keepMine": "Keep mine",
+        "useThis": "Use this"
       },
       "sources": {
         "sentence": "Publications I trust {blank}",
@@ -755,7 +758,8 @@
         "fetching": "Fetching news",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you.",
-        "stillLooking": "Still looking"
+        "stillLooking": "Still looking",
+        "moreAfter": "More news for you after onboarding."
       },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
@@ -786,6 +790,19 @@
         "withAiLine": "Reads and filters news for you",
         "without": "Continue without Mera AI",
         "noCard": "No card needed for the trial."
+      },
+      "profilePage": {
+        "line": "Your profile lives here"
+      },
+      "ending": {
+        "title": "You're all set",
+        "start": "Start reading",
+        "ask": "Ask Mera about any article",
+        "follow": "Tell Mera a story to follow",
+        "addFacts": "Add more about yourself anytime",
+        "search": "Search the news",
+        "save": "Save articles for later",
+        "browse": "Read any country or publication"
       }
     }
   },
