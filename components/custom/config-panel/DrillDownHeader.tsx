@@ -44,6 +44,8 @@ interface DrillDownHeaderProps {
     /** Blocks leaving while something must not be interrupted (a language
      *  switch). Announced as disabled, not merely dimmed. */
     readonly backDisabled?: boolean;
+    /** False: no hairline, so the header sits on the page surface. */
+    readonly border?: boolean;
 }
 
 /**
@@ -61,11 +63,12 @@ const DrillDownHeader: React.FC<DrillDownHeaderProps> = ({
     rightAction,
     backTestID,
     backDisabled = false,
+    border = true,
 }) => {
     const { t } = useTranslation();
     const colors = useColors();
     return (
-        <HStack className="px-4 items-center border-b border-line" style={{ minHeight: ROW_HEIGHT }}>
+        <HStack className={`px-4 items-center${border ? ' border-b border-line' : ''}`} style={{ minHeight: ROW_HEIGHT }}>
             {/* A numeric 44pt frame pulled back by negative margins to the old
                 29pt box (22pt glyph + 3.5pt padding, 3.5pt left of the row's
                 padding), so nothing reflows and the arrow does not move. The

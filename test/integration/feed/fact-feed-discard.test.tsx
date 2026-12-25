@@ -1,4 +1,4 @@
-// The fact screen lists every fetched story: unread ones with the not-read line, a story that falls below
+// Setup's preview of a fact's list shows every fetched story: unread ones with the not-read line, a story that falls below
 // Mera's bar keeps its place a second with its chip and then leaves for the collapsed Discarded section.
 // Faked: the section snapshots, the reading hold and the motion gate (the store and the selector are real).
 import React from 'react';
@@ -14,7 +14,7 @@ jest.mock('@/lib/motion-gate', () => ({ ...jest.requireActual('@/lib/motion-gate
 let mockHeld: { held: boolean; resetAt: number | null } = { held: false, resetAt: null };
 jest.mock('@/components/custom/cards/use-read-held', () => ({ useReadHeld: () => mockHeld }));
 // One object for every call, as the real hook holds its snapshot between changes. Two facts, so a story
-// can move from one to the other and the Next footer has somewhere to go.
+// can move from one to the other.
 const mockSnapshots = {
   topics: new Map([
     ['t1', { factId: 'f1', weight: 0.8, highPriority: false, status: 'active' }],
@@ -32,15 +32,13 @@ const mockSnapshots = {
   hasTopics: true,
 };
 jest.mock('@/components/custom/for-you/use-section-snapshots', () => ({ useSectionSnapshots: () => mockSnapshots }));
-// The real card, counting its mounts and keeping its last props per article.
+// The real card, counting its mounts per article.
 const mockMounts: Record<string, number> = {};
-const mockProps: Record<string, Record<string, unknown>> = {};
 jest.mock('@/components/custom/cards/ArticleSuggestionCard', () => {
   const actual = jest.requireActual('@/components/custom/cards/ArticleSuggestionCard');
   const R = jest.requireActual('react');
   const Counted = (p: { suggestion: { _id: string } }) => {
     const id = p.suggestion._id;
-    mockProps[id] = p as unknown as Record<string, unknown>;
     R.useEffect(() => {
       mockMounts[id] = (mockMounts[id] ?? 0) + 1;
     }, []);
@@ -215,8 +213,6 @@ it('the preview counts shown stories only, never discarded or leaving ones', asy
 });
 
 const sail = { matchedTopics: [{ topicId: 't2', text: 'sailing' }], factIds: ['f2'] } as Partial<ForYouSuggestion>;
-const openFull = () => render(<FactFeedScreen factId="f1" statement="I cycle to work" />);
-
 it('a leaving story keeps its card mounted, hides it from VoiceOver and shows the copy that was on screen', async () => {
   // b (Paper b) fronts the story on screen over its unread copy b2; once both are discarded b2, now
   // with an image, fronts the discarded story.
@@ -255,34 +251,9 @@ it('a leaving row that never mounts its animation still goes, and then counts as
   expect(screen.getByTestId('fact-feed-discarded-toggle')).toHaveTextContent(/Discarded by Mera · 1/);
 });
 
-it('Next skips a fact that holds only unread stories, as Interests does', async () => {
-  await setRows([row('a', 5), unread('v', 5, sail)]);
-  await openFull();
-  expect(screen.queryByTestId('fact-feed-next')).toBeNull();
-  expect(screen.getByTestId('fact-feed-back-to-interests')).toBeTruthy();
-});
-
-it('a fact opened directly with every story discarded says so above the Discarded section', async () => {
-  await setRows([below('a', 5), below('c', 15)]);
-  await openFull();
-  expect(screen.getByTestId(/^fact-feed-empty/)).toBeTruthy();
-  expect(screen.getByTestId('fact-feed-discarded-toggle')).toHaveTextContent(/Discarded by Mera · 2/);
-});
-
 it('the hold line counts unread articles, every copy of a story included', async () => {
   mockHeld = { held: true, resetAt: Date.now() + 3_600_000 };
   await setRows([unread('b', 5), unread('b2', 6), unread('u1', 7), row('s1', 60)]);
   await open();
   expect(screen.getByTestId('fact-feed-hold-line')).toHaveTextContent(/3 articles below are still unread\./);
-});
-
-it('a discarded story never carries the NEW badge', async () => {
-  const { useSectionVisitsStore } = jest.requireActual('@/lib/stores/section-visits-store');
-  useSectionVisitsStore.setState({ visits: { f1: NOW - 3 * 3_600_000 }, hydrated: true, hydrate: async () => {}, markVisited: () => {} });
-  await setRows([row('a', 5), below('d', 30)]);
-  await openFull();
-  await advance(0);
-  await fireEvent.press(screen.getByTestId('fact-feed-discarded-toggle'));
-  expect(mockProps.a.isNew).toBe(true);
-  expect(mockProps.d.isNew).toBe(false);
 });

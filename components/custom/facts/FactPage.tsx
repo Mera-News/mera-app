@@ -1,65 +1,67 @@
-// The ONE page for a fact (FinalProfile #6-#10, FinalFeed #6/#7), opened from
-// Profile > Facts (You stack, starts on Topics) and from the Feed's sectioned
-// headers (Feed stack, starts on Recent articles, Next interest at the end).
+// The ONE page for a fact: the fact in the header, then Articles, Topics and Config. Every way in
+// opens it inside the For you stack, on Articles.
 //
-// Counts are STORIES everywhere (owner Y1). Impactful is this fact's section
-// from the Feed's own `buildFactRows`, so it matches the sectioned header;
-// Not impactful and the per-topic counts come from `fact-page-model`.
-// Turning a topic down happens only here: its ••• or the Show less of field.
-import { ArticleSuggestionCompactCard } from '@/components/custom/cards/ArticleSuggestionCompactCard';
+// Counts are STORIES everywhere (owner Y1), from this fact's row of the Feed's own selector, so the
+// tab, All and the fact card agree. Turning a topic down happens only here: its trash button or the
+// Show less of field.
 import { StatusIndicator } from '@/components/custom/chat/StatusIndicator';
-import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
-import { sectionTitle } from '@/components/custom/for-you/section-title';
+import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
+import { useFactStories } from '@/components/custom/for-you/useFactStories';
 import MeraLogo from '@/components/custom/MeraLogo';
-import { clearHeaderBottom, reportHeaderBottom } from '@/components/custom/nav/current-surface';
 import { openSectionedFeed } from '@/components/custom/feed/feed-view-prefs';
-import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
+import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
+import { clearHeaderBottom, reportHeaderBottom } from '@/components/custom/nav/current-surface';
+import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import { useHubFacts } from '@/components/custom/you/use-hub-data';
+import { Group, GroupLabel, Row } from '@/components/custom/you/rows';
+import { appearIn } from '@/components/ui/appear/presets';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Pressable } from '@/components/ui/pressable';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { StepSlider } from '@/components/ui/step-slider';
 import { Switch } from '@/components/ui/switch';
-import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import { Text } from '@/components/ui/text';
+import { formatTimeAgo } from '@/lib/algorithms/time-ago';
+import { useRestartHold } from '@/lib/app-restart';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
+import { isFactTopicsAuto, setFactTopicsAuto } from '@/lib/database/services/fact-service';
+import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import logger from '@/lib/logger';
-import { toastManager } from '@/lib/toast-manager';
-import { isSuggestionOpened, sectionKindOf, type FactRowGroup } from '@/lib/stores/fact-rows-selector';
+import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
-import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
+import { toastManager } from '@/lib/toast-manager';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TextInput, View } from 'react-native';
+import { AccessibilityInfo, findNodeHandle, TextInput, View, type ViewInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { appearIn } from '@/components/ui/appear/presets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRestartHold } from '@/lib/app-restart';
-import { factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
-import { isFactTopicsAuto, setFactTopicsAuto } from '@/lib/database/services/fact-service';
-import { filterStories, type Story, type StoryFilter } from './fact-page-model';
 import AddTopicModal from './AddTopicModal';
 import { dayLabel, FactEndRow } from './FactEndRow';
-import { FactStartRow } from './FactStartRow';
 import { FactPlacesRow } from './FactPlacesRow';
+import { FactStartRow } from './FactStartRow';
+import { factStats } from './fact-stats';
+import { listItems, storiesPerTopic, type StoryFilter, type StoryItem } from './fact-page-model';
 import { sentenceCase } from './sentence-case';
 import { useFactPage, type TopicRow } from './useFactPage';
+import { useFactRows } from './use-fact-rows';
 
 export interface FactPageProps {
     readonly factId: string;
-    /** Which stack opened it: the Feed shows the Next interest footer and
-     *  starts on Recent articles; You starts on Topics. */
-    readonly from: 'feed' | 'you';
     /** Title shown before the facts load (no flash). */
     readonly statement?: string;
-    /** Arrived through the previous fact's Next footer (Feed only). */
+    /** Arrived through the previous fact's Next row: screen-reader focus moves to the title. */
     readonly arrivedFromNext?: boolean;
 }
+
+/** How long "Mera is finding stories" may promise before the honest line. */
+const FINDING_STORIES_MS = 15_000;
 
 const FEED_LEVELS = ['low', 'medium', 'high'] as const;
 const FEED_LEVEL_LINE = {
@@ -68,31 +70,21 @@ const FEED_LEVEL_LINE = {
     high: 'facts.page.feedLevelHigh',
 } as const;
 const STORY_FILTERS: readonly StoryFilter[] = ['all', 'suggested', 'discarded'];
-type Item =
-    | { kind: 'topic'; topic: TopicRow }
-    | { kind: 'story'; story: FactRowGroup | Story; left: boolean };
+type Item = StoryItem | { kind: 'topic'; key: string; topic: TopicRow };
 
-const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => {
+const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFromNext = false }) => {
     const { t, i18n } = useTranslation();
     const colors = useColors();
     const themeMode = useThemeMode();
     const insets = useSafeAreaInsets();
+    const listEndClearance = useListEndClearance();
     const { scrollHandler } = useCollapsibleHeader();
     const active = useIsFocusedSafe();
     const {
         tab,
         setTab,
-        filter,
-        setFilter,
         fact,
         topics,
-        impactful,
-        leftOut,
-        topicStories,
-        total,
-        filterCount,
-        filterLabel,
-        nextFact,
         displayStatement,
         setMenuOpen,
         menuOpen,
@@ -125,27 +117,72 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
         phrase,
         setPhrase,
         addPhrase,
-        openedIds,
-        openSuggestion,
-        markOpenedByLink,
-    } = useFactPage({ factId, from, statement });
+    } = useFactPage({ factId, statement });
     const startsAt = fact && isFactWaiting(fact) ? factStartsAt(fact) : null;
     // An unsent "Show less of" phrase is lost to a reload.
     useRestartHold(phrase.trim() !== '', 'draft:show-less', 'hard');
 
     // ── Header bottom for the Mera button's top corners ────────────────────
     const [headerBottom, setHeaderBottom] = useState(0);
-    const headerOwner = `fact:${factId}`;
+    const headerOwner = `interest:${factId}`;
     useEffect(() => {
         if (active && headerBottom > 0) reportHeaderBottom(headerOwner, headerBottom);
         return active ? () => clearHeaderBottom(headerOwner) : undefined;
     }, [active, headerBottom, headerOwner]);
 
+    // ── Stories ────────────────────────────────────────────────────────────
+    const factRows = useFactRows(factId, active);
+    const row = factRows?.rows.get(factId);
+    const { groups, discarded, items, renderItem: renderStory, holdLine } = useFactStories({ factId, row });
+    const [filter, setFilter] = useState<StoryFilter>('all');
+    const topicStories = useMemo(() => storiesPerTopic([...groups, ...discarded]), [groups, discarded]);
+    const total = groups.length + discarded.length;
+    const filterCount = (f: StoryFilter) => (f === 'all' ? total : f === 'suggested' ? groups.length : discarded.length);
+    const filterLabel = (f: StoryFilter) =>
+        f === 'all' ? t('facts.page.filterAll') : f === 'suggested' ? t('facts.page.filterSuggested') : t('facts.page.filterDiscarded');
+    const lastNewMs = factRows ? (factStats(row, factRows.read, factRows.topics.get(factId))?.lastNewMs ?? null) : null;
+    const ago = lastNewMs === null ? null : formatTimeAgo(t, lastNewMs);
+    // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
+    const updated = ago && t('trackedStories.updatedAgo', { time: ago });
+    const statLine =
+        startsAt && total === 0
+            ? t('you.fact.starts.on', { date: dayLabel(startsAt, i18n.language) })
+            : [
+                  t('trackedStories.articlesCount', { count: total }),
+                  !updated || updated.startsWith(ago) ? updated : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) }),
+              ]
+                  .filter(Boolean)
+                  .join(' · ');
+
+    // A fact still waiting for its first stories says so for 15s, then the honest line.
+    const waiting = row?.emptyReason === 'awaiting-first-run';
+    const [findingExpired, setFindingExpired] = useState(false);
+    useEffect(() => {
+        const timer = setTimeout(() => setFindingExpired(true), FINDING_STORIES_MS);
+        return () => clearTimeout(timer);
+    }, []);
+
+    // The next fact in About you's order that has stories.
+    const facts = useHubFacts();
+    const nextFact = useMemo(() => {
+        const idx = facts?.findIndex((f) => f.id === factId) ?? -1;
+        return idx === -1 ? null : (facts?.slice(idx + 1).find((f) => factRows?.rows.get(f.id)?.groups.length) ?? null);
+    }, [facts, factRows, factId]);
+
+    // Screen-reader focus moves to the new title after a Next hop.
+    const titleRef = useRef<ViewInstance>(null);
+    useEffect(() => {
+        if (!arrivedFromNext) return;
+        const handle = findNodeHandle(titleRef.current);
+        if (handle) AccessibilityInfo.setAccessibilityFocus(handle);
+    }, [arrivedFromNext, factId]);
+
     // ── List ───────────────────────────────────────────────────────────────
     const data: Item[] = useMemo(() => {
-        if (tab === 'topics') return topics.map((topic) => ({ kind: 'topic' as const, topic }));
-        return filterStories(filter, impactful, leftOut).map(({ story, left }) => ({ kind: 'story' as const, story, left }));
-    }, [tab, filter, topics, impactful, leftOut]);
+        if (tab === 'articles') return listItems(filter, items);
+        if (tab === 'topics') return topics.map((topic) => ({ kind: 'topic' as const, key: topic.id, topic }));
+        return [];
+    }, [tab, filter, items, topics]);
 
     const renderItem = useCallback(
         ({ item }: { item: Item }) => {
@@ -182,87 +219,66 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 );
                 return isNew ? <Animated.View entering={appearIn()}>{row}</Animated.View> : row;
             }
-            const s = item.story.data;
-            return (
-                <View style={{ marginHorizontal: 8 }}>
-                    <ArticleSuggestionCompactCard
-                        suggestion={s}
-                        similarCount={item.story.members.length}
-                        onPress={openSuggestion}
-                        onOpenedByLink={markOpenedByLink}
-                        surface="sectioned"
-                        read={isSuggestionOpened(s, openedIds)}
-                    />
-                </View>
-            );
+            return <View style={{ marginHorizontal: 12 }}>{renderStory(item)}</View>;
         },
-        [knownIds, topicStories, startsAt, colors, t, openSuggestion, markOpenedByLink, openedIds, askDeleteTopic],
-    );
-
-    // The level is a filter: say which suggestions it shows, not just its name.
+        [knownIds, topicStories, startsAt, colors, t, renderStory, askDeleteTopic],
+    );    // The level is a filter: say which suggestions it shows, not just its name.
     const feedLevelLine = t(FEED_LEVEL_LINE[feedLevel]);
 
     const header = (
-        <View style={{ paddingHorizontal: 14, gap: 10, paddingBottom: 10 }}>
-            <View style={{ gap: 4 }}>
-                <Text style={{ color: colors.ink, fontSize: 20, lineHeight: 26, fontWeight: '700' }} accessibilityRole="header">
-                    {displayStatement}
-                </Text>
-                <Text testID="fact-reach" style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
-                    {startsAt ? t('you.fact.starts.on', { date: dayLabel(startsAt, i18n.language) }) : t('facts.page.reach', { count: total })}
-                </Text>
-            </View>
-            {fact ? <FactPlacesRow factId={factId} fact={fact} /> : null}
-            {fact ? <FactStartRow factId={factId} fact={fact} /> : null}
-            {fact ? <FactEndRow factId={factId} fact={fact} /> : null}
-            <Group>
-                <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}>
-                    <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{t('facts.page.showMe')}</Text>
-                    <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{feedLevelLine}</Text>
-                    <StepSlider
-                        testID="fact-feed-level"
-                        value={FEED_LEVELS.indexOf(feedLevel)}
-                        min={0}
-                        max={2}
-                        step={1}
-                        onChange={(i) => void setFeedLevel(FEED_LEVELS[i])}
-                        formatValue={(i) => t(`locations.weight.${FEED_LEVELS[i]}`)}
-                        lowLabel={t('locations.weight.low')}
-                        midLabel={t('locations.weight.medium')}
-                        highLabel={t('locations.weight.high')}
-                        accessibilityLabel={`${t('facts.page.showMe')}, ${feedLevelLine}`}
-                    />
-                </View>
-                {fact ? (
-                    <Row
-                        testID="fact-topics-auto-row"
-                        title={t('facts.page.topicsAuto')}
-                        trailing={
-                            <Switch
-                                testID="fact-topics-auto"
-                                value={isFactTopicsAuto(fact)}
-                                onToggle={(on: boolean) => {
-                                    // A paired pod can refuse the write; the switch snaps back, so say why.
-                                    setFactTopicsAuto(fact.id, on).catch(() => toastManager.showInfo(t('you.sources.saveError')));
-                                }}
-                                size="md"
-                                accessibilityLabel={t('facts.page.topicsAuto')}
-                            />
-                        }
-                    />
-                ) : null}
-            </Group>
+        <View style={{ paddingHorizontal: 14, gap: 12, paddingBottom: 12 }}>
             <SegmentedControl
                 testID="fact-tabs"
+                stretch
                 accessibilityLabel={t('facts.page.title')}
                 value={tab}
                 onChange={setTab}
                 options={[
+                    { value: 'articles', label: `${t('common.articles')} ${total}` },
                     { value: 'topics', label: `${t('facts.page.topicsTab')} ${topics.length}` },
-                    { value: 'recent', label: `${t('facts.page.recentTab')} ${total}` },
+                    { value: 'config', label: t('nav.page.config') },
                 ]}
-                style={{ alignSelf: 'center' }}
             />
+            {tab === 'articles' ? (
+                <>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        <Text testID="fact-reach" numberOfLines={1} style={{ flex: 1, color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
+                            {statLine}
+                        </Text>
+                        <InlineChoiceChip<StoryFilter>
+                            testID="fact-filter"
+                            options={STORY_FILTERS}
+                            value={filter}
+                            labelOf={(f) => `${filterLabel(f)} ${filterCount(f)}`}
+                            a11yLabelOf={(f) => t('facts.page.filterA11y', { filter: filterLabel(f) })}
+                            onChange={setFilter}
+                        />
+                    </View>
+                    {holdLine ? (
+                        <Text size="sm" className="text-ink-2" testID="fact-feed-hold-line">
+                            {holdLine}
+                        </Text>
+                    ) : null}
+                </>
+            ) : null}
+            {tab === 'topics' && fact ? (
+                <Row
+                    testID="fact-topics-auto-row"
+                    title={t('facts.page.topicsAuto')}
+                    trailing={
+                        <Switch
+                            testID="fact-topics-auto"
+                            value={isFactTopicsAuto(fact)}
+                            onToggle={(on: boolean) => {
+                                // A paired pod can refuse the write; the switch snaps back, so say why.
+                                setFactTopicsAuto(fact.id, on).catch(() => toastManager.showInfo(t('you.sources.saveError')));
+                            }}
+                            size="md"
+                            accessibilityLabel={t('facts.page.topicsAuto')}
+                        />
+                    }
+                />
+            ) : null}
             {tab === 'topics' && status === 'error' ? (
                 <Pressable
                     testID="fact-topics-retry"
@@ -279,25 +295,28 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                     <StatusIndicator status="error" label={`${t('chatTopics.failed')} ${t('configPanel.retryTopicGeneration')}`} />
                 </Pressable>
             ) : null}
-            {tab === 'recent' ? (
+            {tab === 'config' ? (
                 <>
-                    <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
-                        <InlineChoiceChip<StoryFilter>
-                            testID="fact-filter"
-                            options={STORY_FILTERS}
-                            value={filter}
-                            labelOf={(f) => `${filterLabel(f)} ${filterCount(f)}`}
-                            a11yLabelOf={(f) => t('facts.page.filterA11y', { filter: filterLabel(f) })}
-                            onChange={setFilter}
+                    <View style={{ paddingHorizontal: 16 }}>
+                        <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{t('facts.page.showMe')}</Text>
+                        <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{feedLevelLine}</Text>
+                        <StepSlider
+                            testID="fact-feed-level"
+                            value={FEED_LEVELS.indexOf(feedLevel)}
+                            min={0}
+                            max={2}
+                            step={1}
+                            onChange={(i) => void setFeedLevel(FEED_LEVELS[i])}
+                            formatValue={(i) => t(`locations.weight.${FEED_LEVELS[i]}`)}
+                            lowLabel={t('locations.weight.low')}
+                            midLabel={t('locations.weight.medium')}
+                            highLabel={t('locations.weight.high')}
+                            accessibilityLabel={`${t('facts.page.showMe')}, ${feedLevelLine}`}
                         />
                     </View>
-                    <Help>
-                        {filter === 'all'
-                            ? t('facts.page.allHint')
-                            : filter === 'suggested'
-                              ? t('facts.page.impactfulHint')
-                              : t('facts.page.discardedHint')}
-                    </Help>
+                    {fact ? <FactStartRow factId={factId} fact={fact} /> : null}
+                    {fact ? <FactEndRow factId={factId} fact={fact} /> : null}
+                    {fact ? <FactPlacesRow factId={factId} fact={fact} /> : null}
                 </>
             ) : null}
         </View>
@@ -385,46 +404,46 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                     fontSize: 15,
                 }}
             />
-            <Help>{t('facts.page.showLessHint')}</Help>
         </View>
     );
 
-    const recentFooter =
-        tab === 'recent' && filterCount(filter) === 0 ? (
-            <View style={{ paddingHorizontal: 18, paddingTop: 24 }} testID={`fact-${filter}-empty`}>
-                <Text style={{ color: colors.ink2, fontSize: 14, lineHeight: 20 }}>
-                    {filter === 'discarded' ? t('facts.page.discardedEmpty') : t('facts.page.impactfulEmpty')}
-                </Text>
-            </View>
-        ) : null;
-
-    const nextFooter = nextFact ? (
-        <View style={{ paddingHorizontal: 14, paddingTop: 16 }}>
-            <Group>
-                <Row
-                    testID="fact-next-interest"
-                    title={sectionTitle(t, nextFact)}
-                    // A headline section's title is app copy, already in the app
-                    // language; only a fact statement is data for the translator.
-                    translatable={sectionKindOf(nextFact) === 'fact'}
-                    subtitle={t('facts.page.nextInterest')}
-                    onPress={() =>
-                        router.replace({
-                            pathname: '/logged-in/app_container/feed/interest',
-                            params: { factId: nextFact.factId, statement: sectionTitle(t, nextFact), via: 'next' },
-                        })
-                    }
-                />
-            </Group>
-        </View>
-    ) : from === 'feed' ? (
-        // The last interest: the way back is the sectioned Feed.
-        <View style={{ paddingHorizontal: 14, paddingTop: 16 }}>
-            <Group>
-                <Row testID="fact-back-to-feed" title={t('trackedStories.emptyCta')} onPress={openSectionedFeed} />
-            </Group>
-        </View>
-    ) : null;
+    // Nothing until the rows are read, so "no stories" never flashes before the stories.
+    const articlesFooter = (
+        <>
+            {factRows && data.length === 0 ? (
+                waiting && total === 0 ? (
+                    <ForYouEmptyState
+                        icon="hourglass-empty"
+                        body={findingExpired ? t('forYou.emptySection.awaiting') : t('interests.findingStories')}
+                        testID="fact-feed-empty-section"
+                    />
+                ) : (
+                    <View style={{ paddingHorizontal: 18, paddingTop: 24 }} testID={`fact-${filter}-empty`}>
+                        <Text style={{ color: colors.ink2, fontSize: 14, lineHeight: 20, textAlign: 'center' }}>
+                            {filter === 'discarded' ? t('facts.page.discardedEmpty') : t('facts.page.impactfulEmpty')}
+                        </Text>
+                    </View>
+                )
+            ) : null}
+            {nextFact ? (
+                <View style={{ paddingHorizontal: 14, paddingTop: 16 }}>
+                    <Row
+                        testID="fact-next-interest"
+                        title={sentenceCase(nextFact.statement)}
+                        translatable
+                        subtitle={t('facts.page.nextInterest')}
+                        // `replace`: hopping from fact to fact must not build a back stack.
+                        onPress={() =>
+                            router.replace({
+                                pathname: '/logged-in/app_container/feed/interest',
+                                params: { factId: nextFact.id, statement: nextFact.statement, via: 'next' },
+                            })
+                        }
+                    />
+                </View>
+            ) : null}
+        </>
+    );
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.base }}>
@@ -433,8 +452,17 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 onLayout={(e) => setHeaderBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
             >
                 <DrillDownHeader
-                    title={t('facts.page.title')}
-                    onBack={() => (from === 'feed' && !router.canGoBack() ? openSectionedFeed() : router.back())}
+                    title={displayStatement}
+                    border={false}
+                    titleContent={
+                        <View ref={titleRef} accessible accessibilityRole="header" style={{ paddingVertical: 8 }}>
+                            <TranslatableDynamic
+                                text={displayStatement}
+                                style={{ color: colors.ink, fontSize: 17, lineHeight: 23, fontWeight: '600' }}
+                            />
+                        </View>
+                    }
+                    onBack={() => (router.canGoBack() ? router.back() : openSectionedFeed())}
                     rightAction={
                         <Pressable
                             testID="fact-menu"
@@ -452,7 +480,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
             <Animated.FlatList
                 testID="fact-page-list"
                 data={data}
-                keyExtractor={(item) => (item.kind === 'topic' ? item.topic.id : item.story.data._id)}
+                keyExtractor={(item) => item.key}
                 renderItem={renderItem}
                 ListHeaderComponent={header}
                 ListEmptyComponent={
@@ -462,10 +490,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                     ) : undefined
                 }
                 ListFooterComponent={
-                    <>
-                        {tab === 'topics' ? topicsFooter : recentFooter}
-                        {nextFooter}
-                    </>
+                    tab === 'topics' ? topicsFooter : tab === 'articles' ? articlesFooter : undefined
                 }
                 onScroll={scrollHandler}
                 scrollEventThrottle={16}
@@ -474,7 +499,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 }}
                 keyboardShouldPersistTaps="handled"
                 initialNumToRender={10}
-                contentContainerStyle={{ paddingTop: SUBPAGE_TOP_GAP, paddingBottom: insets.bottom + 120 }}
+                contentContainerStyle={{ paddingTop: 4, paddingBottom: listEndClearance }}
                 showsVerticalScrollIndicator={false}
             />
             </View>

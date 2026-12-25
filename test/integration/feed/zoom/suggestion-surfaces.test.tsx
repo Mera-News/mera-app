@@ -1,10 +1,9 @@
-// The fact page's compact rows and the fact feed's cards zoom into the article (Link, iOS 18+): a tap
+// The fact page's cards zoom into the article (Link, iOS 18+): a tap
 // pushes the suggestion once and runs the sectioned open bookkeeping once. Faked: expo-router's Link (asChild contract), the data edges.
 import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import FactPage from '@/components/custom/facts/FactPage';
-import FactFeedScreen from '@/components/custom/for-you/FactFeedScreen';
 import { initI18nEn } from '@/test/helpers';
 
 const mockPush = jest.fn();
@@ -52,7 +51,6 @@ const story = {
 jest.mock('@/lib/stores/fact-rows-selector', () => ({
   ...jest.requireActual('@/lib/stores/fact-rows-selector'),
   buildFactRows: () => ({ rows: [{ factId: 'f1', statement: 's', groups: [story] }] }),
-  leftOutStories: () => [],
 }));
 jest.mock('@/lib/database/services/topic-planning-service', () => ({
   generateMoreAndWait: jest.fn(),
@@ -71,17 +69,20 @@ jest.mock('@/lib/database/services/topic-decline-service', () => ({
   ...jest.requireActual('@/lib/database/services/topic-decline-service'),
   listDeclinedTopics: () => require('rxjs').of([]),
 }));
-jest.mock('@/components/custom/for-you/use-section-snapshots', () => ({ useSectionSnapshots: () => ({}) }));
-jest.mock('@/components/custom/feed/use-session-geo-context', () => ({
-  useSessionGeoLanguageContext: () => ({}),
-  withLiveMutes: (held: unknown) => held,
+// One object each, as the real hooks hold theirs between changes.
+const mockSnapshots = {};
+const mockList = () => (mockStories ??= [story.data]);
+let mockStories: unknown[] | undefined;
+jest.mock('@/components/custom/for-you/use-section-snapshots', () => ({ useSectionSnapshots: () => mockSnapshots }));
+jest.mock('@/lib/user-context/user-geo-language-context', () => ({
+  useUserGeoLanguageContext: () => null,
+  loadUserGeoLanguageContext: async () => null,
 }));
-jest.mock('@/lib/user-context/user-geo-language-context', () => ({ useUserGeoLanguageContext: () => ({}) }));
 jest.mock('@/lib/hooks/use-open-suggestion', () => ({
   useOpenSuggestion: () => mockImperative,
   useMarkSuggestionOpened: () => mockMark,
 }));
-jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => [story.data] }));
+jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => mockList() }));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
   const { View } = require('react-native');
   return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
@@ -95,10 +96,10 @@ jest.mock('@/components/custom/facts/FactPlacesRow', () => ({ FactPlacesRow: () 
 beforeAll(initI18nEn);
 beforeEach(() => jest.clearAllMocks());
 
-it('a fact page story row pushes its suggestion once, with the bookkeeping once and no imperative open', async () => {
+it('a fact page card pushes its suggestion once, with the bookkeeping once and no imperative open', async () => {
   const view = await render(
     <GestureHandlerRootView>
-      <FactPage factId="f1" from="feed" statement="s" />
+      <FactPage factId="f1" statement="s" />
     </GestureHandlerRootView>,
   );
   await act(async () => {});
@@ -107,25 +108,6 @@ it('a fact page story row pushes its suggestion once, with the bookkeeping once 
   await fireEvent(row, 'pressIn', at(10, 10));
   await fireEvent(row, 'pressOut', at(10, 10));
   await fireEvent.press(row);
-  expect(mockMark).toHaveBeenCalledTimes(1);
-  expect(mockMark).toHaveBeenCalledWith(expect.objectContaining({ _id: 'sug-1' }));
-  expect(mockPush).toHaveBeenCalledTimes(1);
-  expect(mockPush).toHaveBeenCalledWith({ pathname: '/logged-in/suggestion-detail', params: { articleSuggestionId: 'sug-1' } });
-  expect(mockImperative).not.toHaveBeenCalled();
-});
-
-it('a fact feed card pushes its suggestion once, with the bookkeeping once and no imperative open', async () => {
-  const view = await render(
-    <GestureHandlerRootView>
-      <FactFeedScreen factId="f1" statement="s" />
-    </GestureHandlerRootView>,
-  );
-  await act(async () => {});
-  const card = view.getByTestId('card-sug-1');
-  const at = (x: number, y: number) => ({ nativeEvent: { pageX: x, pageY: y } });
-  await fireEvent(card, 'pressIn', at(10, 10));
-  await fireEvent(card, 'pressOut', at(10, 10));
-  await fireEvent.press(card);
   expect(mockMark).toHaveBeenCalledTimes(1);
   expect(mockMark).toHaveBeenCalledWith(expect.objectContaining({ _id: 'sug-1' }));
   expect(mockPush).toHaveBeenCalledTimes(1);

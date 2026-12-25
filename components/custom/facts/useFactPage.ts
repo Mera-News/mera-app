@@ -1,38 +1,28 @@
 import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
-import { useSessionGeoLanguageContext, withLiveMutes } from '@/components/custom/feed/use-session-geo-context';
-import { useReadSnapshot } from '@/components/custom/feed/use-read-snapshot';
-import { useSectionSnapshots } from '@/components/custom/for-you/use-section-snapshots';
-import { deleteFact, factFeedLevel, observeFact, setFactFeedLevel, type FactFeedLevel } from '@/lib/database/services/fact-service';
+import { factFeedLevel, observeFact, setFactFeedLevel, type FactFeedLevel } from '@/lib/database/services/fact-service';
 import { removeFactFromTap } from '@/lib/chat-session/fact-removal';
 import { TOPICS_ASK_REMOVAL } from '@/lib/database/services/topic-generation-status-service';
 import { addSuppression, getActive as getActiveSuppressions, retireSuppression } from '@/lib/database/services/suppression-service';
 import { deleteTopicWithDecline, listDeclinedTopics, recordDecline, removeDecline } from '@/lib/database/services/topic-decline-service';
 import { generateMoreAndWait, holdFactOnScreen, promisesRemoval } from '@/lib/database/services/topic-planning-service';
 import { createTopics, normalizeTopicText, observeByFact, reactivate, retire } from '@/lib/database/services/topic-service';
-import { showDialog } from '@/lib/dialog';
-import { useMarkSuggestionOpened, useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
 import logger from '@/lib/logger';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { DEFAULT_HARNESS_CONFIG } from '@/lib/news-harness/core/config';
-import { buildFactRows } from '@/lib/stores/fact-rows-selector';
-import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
-import { useSectionVisitsStore } from '@/lib/stores/section-visits-store';
-import { useForYouSuggestions } from '@/lib/stores/selectors';
 import { toastManager } from '@/lib/toast-manager';
-import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { confirmDeleteFact } from './delete-fact';
 import { setConfirmTopicDelete, shouldConfirmTopicDelete } from './topic-delete-confirm';
-import { leftOutStories, storiesPerTopic, type Story, type StoryFilter } from './fact-page-model';
 import { sentenceCase } from './sentence-case';
 
 const GENERATE_MORE_TOPIC_COUNT = 10;
 /** A typed Show less of phrase: a soft filter that never expires (owner Y4). */
 const SOFT_STRENGTH = 0.5;
 
-type Tab = 'topics' | 'recent';
+type Tab = 'articles' | 'topics' | 'config';
 interface TopicRow {
     readonly id: string;
     readonly text: string;
@@ -43,17 +33,10 @@ interface Chip {
     readonly remove: () => Promise<void>;
 }
 
-interface UseFactPageArgs {
-    readonly factId: string;
-    readonly from: 'feed' | 'you';
-    readonly statement: string;
-}
-
-export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
+export function useFactPage({ factId, statement }: { readonly factId: string; readonly statement: string }) {
     const { t } = useTranslation();
 
-    const [tab, setTab] = useState<Tab>(from === 'feed' ? 'recent' : 'topics');
-    const [filter, setFilter] = useState<StoryFilter>('all');
+    const [tab, setTab] = useState<Tab>('articles');
 
     // ── The fact and its topics ────────────────────────────────────────────
     const [fact, setFact] = useState<Fact | null>(null);
@@ -87,47 +70,6 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
         return () => sub.unsubscribe();
     }, [factId]);
 
-    // ── Stories ────────────────────────────────────────────────────────────
-    const suggestions = useForYouSuggestions();
-    const openedIds = useOpenedStoriesStore((s) => s.ids);
-    useEffect(() => {
-        void useOpenedStoriesStore.getState().hydrate();
-    }, []);
-    const snapshots = useSectionSnapshots('FactPage');
-    const liveCtx = useUserGeoLanguageContext();
-    const heldCtx = useSessionGeoLanguageContext(liveCtx, factId);
-    const geoCtx = useMemo(() => withLiveMutes(heldCtx, liveCtx), [heldCtx, liveCtx]);
-    // ONE buildFactRows pass (the expensive selector), for Impactful and for
-    // the Next interest footer.
-    const readSnapshot = useReadSnapshot(suggestions, openedIds);
-    const rows = useMemo(
-        () => (snapshots ? buildFactRows(suggestions, snapshots, openedIds, Date.now(), DEFAULT_HARNESS_CONFIG, geoCtx, null, readSnapshot).rows : []),
-        [snapshots, suggestions, openedIds, geoCtx, readSnapshot],
-    );
-    const impactful = useMemo(() => {
-        const groups = rows.find((r) => r.factId === factId)?.groups ?? [];
-        return [...groups].sort((a, b) => b.pubDateMs - a.pubDateMs);
-    }, [rows, factId]);
-    const leftOut = useMemo(() => leftOutStories(suggestions, factId, Date.now(), geoCtx, readSnapshot), [suggestions, factId, geoCtx, readSnapshot]);
-    const topicStories = useMemo(() => storiesPerTopic([...impactful, ...leftOut]), [impactful, leftOut]);
-    const total = impactful.length + leftOut.length;
-    const filterCount = (f: StoryFilter) => (f === 'all' ? total : f === 'suggested' ? impactful.length : leftOut.length);
-    const filterLabel = (f: StoryFilter) =>
-        f === 'all' ? t('facts.page.filterAll') : f === 'suggested' ? t('facts.page.filterSuggested') : t('facts.page.filterDiscarded');
-
-    const nextFact = useMemo(() => {
-        if (from !== 'feed') return null;
-        const idx = rows.findIndex((r) => r.factId === factId);
-        return idx === -1 ? null : rows.slice(idx + 1).find((r) => r.groups.length > 0) ?? null;
-    }, [from, rows, factId]);
-
-    // Section visits: the sectioned Feed's "new since you looked" reads them.
-    useEffect(() => {
-        if (from !== 'feed') return undefined;
-        void useSectionVisitsStore.getState().hydrate().then(() => useSectionVisitsStore.getState().markVisited(factId));
-        return () => useSectionVisitsStore.getState().markVisited(factId);
-    }, [from, factId]);
-
     // ── Header: menu, title block, influence ───────────────────────────────
     const displayStatement = sentenceCase(fact?.statement ?? statement);
     const [menuOpen, setMenuOpen] = useState(false);
@@ -140,23 +82,7 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
             openMeraChat({ kind: 'persona' }, { draft: t('meraDraft.changeInterest', { statement: displayStatement }) });
             return;
         }
-        const ok = await showDialog({
-            title: t('configPanel.deleteFactTitle'),
-            body: `${t('configPanel.deleteFactConfirm')}\n\n${displayStatement}`,
-            warning: t('configPanel.deleteFactWarning'),
-            confirmLabel: t('configPanel.yesDelete'),
-            cancelLabel: t('common.cancel'),
-            destructive: true,
-        });
-        if (!ok) return;
-        try {
-            await deleteFact(fact.id);
-            toastManager.showSuccess(t('configPanel.factDeletedTitle'), t('configPanel.factDeletedDescription'));
-            if (router.canGoBack()) router.back();
-        } catch (error) {
-            logger.error('[FactPage] deleteFact failed', error, { factId: fact.id });
-            toastManager.showError(t('configPanel.deleteFailedTitle'), t('configPanel.deleteFailedDescription'));
-        }
+        if ((await confirmDeleteFact(fact, t)) && router.canGoBack()) router.back();
     }, [fact, displayStatement, t]);
 
     // Feed level: the lowest band this fact's stories show at. Optimistic mirror of the stored level.
@@ -334,23 +260,11 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
 
     const emptyLine = fact && promisesRemoval(fact) ? t('chatTopics.emptyDeletable') : t('chatTopics.none');
 
-    const openSuggestion = useOpenSuggestion('sectioned');
-    const markOpenedByLink = useMarkSuggestionOpened('sectioned');
-
     return {
         tab,
         setTab,
-        filter,
-        setFilter,
         fact,
         topics,
-        impactful,
-        leftOut,
-        topicStories,
-        total,
-        filterCount,
-        filterLabel,
-        nextFact,
         displayStatement,
         setMenuOpen,
         menuOpen,
@@ -383,9 +297,6 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
         phrase,
         setPhrase,
         addPhrase,
-        openedIds,
-        openSuggestion,
-        markOpenedByLink,
     };
 }
 

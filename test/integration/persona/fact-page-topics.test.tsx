@@ -48,6 +48,7 @@ jest.mock('@/lib/user-context/user-geo-language-context', () => ({ useUserGeoLan
 jest.mock('@/lib/hooks/use-open-suggestion', () => ({ useOpenSuggestion: () => jest.fn(), useMarkSuggestionOpened: () => jest.fn() }));
 jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => [] }));
 jest.mock('@/components/custom/MeraLogo', () => () => null);
+jest.mock('@/components/custom/nav/InlineChoiceChip', () => () => null);
 // The preset cannot load RN's Modal, and none of these are under test.
 jest.mock('@/components/ui/bottom-sheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/components/ui/confirm-dialog', () => ({ ConfirmDialog: () => null }));
@@ -75,13 +76,14 @@ beforeEach(() => {
     jest.spyOn(toastManager, 'showError').mockImplementation(() => {});
 });
 
-const open = async () => {
+const open = async (tab: 'articles' | 'topics' | 'config' = 'topics') => {
     const view = await render(
         <GestureHandlerRootView>
-            <FactPage factId="f1" from="you" statement="s" />
+            <FactPage factId="f1" statement="s" />
         </GestureHandlerRootView>,
     );
     await act(async () => {});
+    await act(async () => { fireEvent.press(view.getByTestId(`fact-tabs-${tab}`)); });
     return view;
 };
 const emptyText = (view: Awaited<ReturnType<typeof open>>) => view.getByTestId('fact-topics-empty').props.children;
@@ -123,16 +125,17 @@ describe('a fact waiting for its start day', () => {
 
     it('says when its stories start, not how many there are, and still lists its topics', async () => {
         mockFact = { ...mockFact, metadata: { starts_at: ['2099-01-12'] } };
-        const view = await open();
+        const view = await open('articles');
         expect(view.getByTestId('fact-reach').props.children).toBe('Stories start on January 12, 2099');
+        await act(async () => { fireEvent.press(view.getByTestId('fact-tabs-topics')); });
         expect(view.getByText('Rio carnival')).toBeTruthy();
         expect(view.queryByText(/^0 stories/)).toBeNull();
     });
 
     it('counts stories again once the day is here', async () => {
         mockFact = { ...mockFact, metadata: { starts_at: ['2026-01-12'] } };
-        const view = await open();
-        expect(view.getByTestId('fact-reach').props.children).toMatch(/^0 stories/);
+        const view = await open('articles');
+        expect(view.getByTestId('fact-reach').props.children).toBe('0 articles');
     });
 });
 
@@ -175,7 +178,7 @@ describe('Suggest more', () => {
 describe('Feed level', () => {
     it('starts at Low for a fact with no level, and a step up writes Medium', async () => {
         mockSetLevel.mockResolvedValue(undefined);
-        const view = await open();
+        const view = await open('config');
         const slider = view.getByTestId('fact-feed-level');
         expect(slider.props.accessibilityValue).toEqual({ text: 'Low' });
         expect(view.getByText("All priority suggestions")).toBeTruthy();
@@ -188,14 +191,14 @@ describe('Feed level', () => {
 
     it('reads a stored level', async () => {
         mockFact = { ...mockFact, metadata: { topics_empty_since: 1, feed_level: 'high' } };
-        const view = await open();
+        const view = await open('config');
         expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'High' });
         expect(view.getByText("High priority suggestions only")).toBeTruthy();
     });
 
     it('a refused write puts the slider back on Low', async () => {
         mockSetLevel.mockRejectedValue(new Error('write failed'));
-        const view = await open();
+        const view = await open('config');
         await act(async () => {
             fireEvent(view.getByTestId('fact-feed-level'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
         });
