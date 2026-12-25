@@ -10,7 +10,8 @@
 // - Offline (the device link is down, decided before asking), it shows this
 //   publication's articles already on the device: feed rows whose source name
 //   is one of `sourceNames`. That list is complete as it stands (`hasMore`
-//   false) and is replaced by the server's once the link returns.
+//   false) and is replaced by the server's once the link returns. A list with
+//   no source names has nothing on the device: a refresh offline keeps its rows.
 // - A server that predates `order` answers top headlines to a NEWEST request
 //   (ArticleService falls back once per session); `orderApplied` says so.
 //
@@ -230,6 +231,8 @@ export function makeUsePublicationArticles(ports: PublicationArticlesPorts) {
     }, [publisherId, order, pageSize, state, hasMore]);
 
     const refresh = useCallback(async () => {
+      // Offline with no source names, starting over would only empty the list.
+      if (articles.length > 0 && namesRef.current.length === 0 && ports.isOffline()) return;
       // Nothing loaded to keep on screen (first load failed, offline, idle):
       // start over, which shows the loading state.
       if (state !== 'ready' || !publisherId || ports.isOffline()) {
@@ -252,7 +255,7 @@ export function makeUsePublicationArticles(ports: PublicationArticlesPorts) {
       } finally {
         if (generationRef.current === generation) setRefreshing(false);
       }
-    }, [publisherId, order, pageSize, state]);
+    }, [publisherId, order, pageSize, state, articles.length]);
 
     return { articles, state, loadMoreState, hasMore, orderApplied, isLocal, refreshing, loadMore, refresh };
   };
