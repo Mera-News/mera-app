@@ -210,10 +210,6 @@
     "noFactsBody": "Tryck på Mera-knappen och berätta om ditt liv. Då hittar den nyheterna som påverkar dig.",
     "noteWait": "Vänta medan Mera skriver skälet.",
     "opened": "Öppnad",
-    "statsSyncAnalysing_one": "{{formatted}} artikel analyseras åt dig,",
-    "statsSyncAnalysing_other": "{{formatted}} artiklar analyseras åt dig,",
-    "statsSyncFrom_one": "från {{formatted}} artikel publicerad de senaste 24 timmarna.",
-    "statsSyncFrom_other": "från {{formatted}} artiklar publicerade de senaste 24 timmarna.",
     "statsZeroFetched": "Mera kunde inte hämta några artiklar ännu. Den fortsätter att försöka. Om det här fortsätter, kontakta supporten.",
     "statsZeroAnalysedTail": "men Mera kunde inte analysera några åt dig ännu. Den fortsätter att försöka. Om det här fortsätter, kontakta supporten.",
     "statsZeroRelevantTail": "men ingen verkar relevant ännu. Granska din profil eller kontakta supporten.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Berätta för Mera var du bor för att starta ditt flöde.",
     "statsStories_one": "{{formatted}} artikel för dig,",
     "statsStories_other": "{{formatted}} artiklar för dig,",
-    "statsSyncStories_one": "{{formatted}} artikel för dig hittills.",
-    "statsSyncStories_other": "{{formatted}} artiklar för dig hittills.",
     "newStoriesPill_one": "{{count}} ny artikel",
     "newStoriesPill_other": "{{count}} nya artiklar",
     "newStoriesPillA11y_one": "Visa {{count}} ny artikel",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} kunde inte laddas ner"
   },
   "sheets": {
-    "addAnother": "Lägg till en till",
     "following": "Följer {{story}}",
     "somethingElse": "Något annat?",
     "alreadyFollowingIn": "Du följer redan i <story>{{name}}</story>",

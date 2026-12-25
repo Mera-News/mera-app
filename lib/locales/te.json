@@ -210,10 +210,6 @@
     "noFactsBody": "మేరా బటన్‌ను నొక్కి మీ జీవితం గురించి చెప్పండి. మీపై ప్రభావం చూపే వార్తలను అది కనుగొంటుంది.",
     "noteWait": "మేరా కారణాన్ని రాసే వరకు దయచేసి వేచి ఉండండి.",
     "opened": "తెరవబడింది",
-    "statsSyncAnalysing_one": "{{formatted}} కథనం మీ కోసం విశ్లేషించబడుతోంది,",
-    "statsSyncAnalysing_other": "{{formatted}} కథనాలు మీ కోసం విశ్లేషించబడుతున్నాయి,",
-    "statsSyncFrom_one": "గత 24 గంటల్లో ప్రచురితమైన {{formatted}} నుండి.",
-    "statsSyncFrom_other": "గత 24 గంటల్లో ప్రచురితమైన {{formatted}} నుండి.",
     "statsZeroFetched": "మేరా ఇంకా ఏ కథనాలనూ తీసుకురాలేకపోయింది. అది మళ్ళీ ప్రయత్నిస్తూనే ఉంటుంది. ఇలాగే కొనసాగితే సహాయ బృందాన్ని సంప్రదించండి.",
     "statsZeroAnalysedTail": "కానీ మేరా ఇంకా మీ కోసం ఏదీ విశ్లేషించలేకపోయింది. అది మళ్ళీ ప్రయత్నిస్తూనే ఉంటుంది. ఇలాగే కొనసాగితే సహాయ బృందాన్ని సంప్రదించండి.",
     "statsZeroRelevantTail": "కానీ ఇంకా ఏదీ సంబంధితంగా కనిపించడం లేదు. మీ ప్రొఫైల్‌ను సమీక్షించండి లేదా సహాయ బృందాన్ని సంప్రదించండి.",
@@ -307,8 +303,6 @@
     "homeChipHint": "మీ ఫీడ్ మొదలుపెట్టడానికి మీరు ఎక్కడ నివసిస్తారో మేరాకు చెప్పండి.",
     "statsStories_one": "మీ కోసం {{formatted}} కథనం,",
     "statsStories_other": "మీ కోసం {{formatted}} కథనాలు,",
-    "statsSyncStories_one": "ఇప్పటివరకు మీ కోసం {{formatted}} కథనం.",
-    "statsSyncStories_other": "ఇప్పటివరకు మీ కోసం {{formatted}} కథనాలు.",
     "newStoriesPill_one": "{{count}} కొత్త కథనం",
     "newStoriesPill_other": "{{count}} కొత్త కథనాలు",
     "newStoriesPillA11y_one": "{{count}} కొత్త కథనాన్ని చూపండి",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} డౌన్‌లోడ్ కాలేదు"
   },
   "sheets": {
-    "addAnother": "మరొకటి జోడించు",
     "following": "{{story}} ను అనుసరిస్తున్నారు",
     "somethingElse": "ఇంకేదైనా?",
     "alreadyFollowingIn": "ఇప్పటికే <story>{{name}}</story> లో అనుసరిస్తున్నారు",

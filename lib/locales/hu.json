@@ -210,10 +210,6 @@
     "noFactsBody": "Koppints a Mera gombra, és mesélj az életedről. Megkeresi a hireket, amelyek érintenek téged.",
     "noteWait": "Kérjük, várj, amíg Mera megírja az indoklást.",
     "opened": "Megnyitva",
-    "statsSyncAnalysing_one": "{{formatted}} cikk elemzése folyamatban neked,",
-    "statsSyncAnalysing_other": "{{formatted}} cikk elemzése folyamatban neked,",
-    "statsSyncFrom_one": "az elmúlt 24 órában megjelent {{formatted}} cikkből.",
-    "statsSyncFrom_other": "az elmúlt 24 órában megjelent {{formatted}} cikkből.",
     "statsZeroFetched": "Mera még egyetlen cikket sem tudott letölteni. Továbbra is próbálkozik. Ha ez tartósan így marad, keress minket az ügyfélszolgálaton.",
     "statsZeroAnalysedTail": "de Mera még egyet sem tudott elemezni neked. Továbbra is próbálkozik. Ha ez tartósan így marad, keress minket az ügyfélszolgálaton.",
     "statsZeroRelevantTail": "de még egy sem tűnik relevánsnak. Nézd át a profilodat, vagy keress minket az ügyfélszolgálaton.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Mondd meg a Mera-nak, hol élsz, hogy elinduljon a hírfolyamod.",
     "statsStories_one": "{{formatted}} történet neked,",
     "statsStories_other": "{{formatted}} történet neked,",
-    "statsSyncStories_one": "{{formatted}} történet neked eddig.",
-    "statsSyncStories_other": "{{formatted}} történet neked eddig.",
     "newStoriesPill_one": "{{count}} új történet",
     "newStoriesPill_other": "{{count}} új történet",
     "newStoriesPillA11y_one": "{{count}} új történet megjelenítése",
@@ -3393,7 +3387,6 @@
     "failed": "A(z) {{language}} nyelv letöltése nem sikerült"
   },
   "sheets": {
-    "addAnother": "Másik hozzáadása",
     "following": "Követed: {{story}}",
     "somethingElse": "Valami más?",
     "alreadyFollowingIn": "Már követed ebben: <story>{{name}}</story>",

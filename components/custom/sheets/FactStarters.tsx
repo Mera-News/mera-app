@@ -1,8 +1,8 @@
 // Fill-in-the-blank starts under the empty "About me:" blank. Five show; one changes every 3 seconds, in
 // place, until each of the rest has had a turn and the first five are back. A touch stops it. With motion
-// off every start shows at once, still.
+// off or a screen reader on, every start shows at once, still.
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -48,14 +48,23 @@ interface Props {
     hasHome: boolean;
     /** Kept mounted while hidden, so a round that has rested stays rested. */
     hidden: boolean;
+    /** The field's name, said where the gap is. */
+    fieldLabel: string;
     onPick: (value: string, cursor: number) => void;
 }
 
-export default function FactStarters({ hasHome, hidden, onPick }: Props) {
+export default function FactStarters({ hasHome, hidden, fieldLabel, onPick }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
-    const motion = useMotionAllowed();
+    const allowed = useMotionAllowed();
+    const [screenReader, setScreenReader] = useState(false);
+    useEffect(() => {
+        void AccessibilityInfo.isScreenReaderEnabled().then(setScreenReader, () => undefined);
+        const sub = AccessibilityInfo.addEventListener('screenReaderChanged', setScreenReader);
+        return () => sub?.remove();
+    }, []);
+    const motion = allowed && !screenReader;
     const [step, setStep] = useState(0);
     const [stopped, setStopped] = useState(false);
 
@@ -85,12 +94,13 @@ export default function FactStarters({ hasHome, hidden, onPick }: Props) {
                 return (
                     <Pressable
                         key={i}
+                        // On touch down, so the row cannot change under the finger.
+                        onPressIn={() => setStopped(true)}
                         onPress={() => {
-                            setStopped(true);
                             onPick(value, cursor);
                         }}
                         accessibilityRole="button"
-                        accessibilityLabel={value.trim()}
+                        accessibilityLabel={[before, fieldLabel, after].filter(Boolean).join(' ')}
                         style={[styles.row, { borderBottomColor: colors.line }]}
                         testID={`fact-starter-${i}`}
                     >

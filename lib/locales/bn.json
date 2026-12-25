@@ -210,10 +210,6 @@
     "noFactsBody": "মেরা বোতামে ট্যাপ করে আপনার জীবন সম্পর্কে বলুন। এটি আপনাকে প্রভাবিত করে এমন খবর খুঁজে দেবে।",
     "noteWait": "মেরা কারণটি লেখা পর্যন্ত অপেক্ষা করুন।",
     "opened": "খোলা হয়েছে",
-    "statsSyncAnalysing_one": "আপনার জন্য {{formatted}} টি নিবন্ধ বিশ্লেষণ করা হচ্ছে,",
-    "statsSyncAnalysing_other": "আপনার জন্য {{formatted}} টি নিবন্ধ বিশ্লেষণ করা হচ্ছে,",
-    "statsSyncFrom_one": "গত ২৪ ঘণ্টায় প্রকাশিত {{formatted}} টি থেকে।",
-    "statsSyncFrom_other": "গত ২৪ ঘণ্টায় প্রকাশিত {{formatted}} টি থেকে।",
     "statsZeroFetched": "মেরা এখনও কোনো নিবন্ধ আনতে পারেনি। এটি চেষ্টা চালিয়ে যাবে। এমন চলতে থাকলে সহায়তায় যোগাযোগ করুন।",
     "statsZeroAnalysedTail": "তবে মেরা এখনও আপনার জন্য কোনোটি বিশ্লেষণ করতে পারেনি। এটি চেষ্টা চালিয়ে যাবে। এমন চলতে থাকলে সহায়তায় যোগাযোগ করুন।",
     "statsZeroRelevantTail": "তবে এখনও কোনোটিই প্রাসঙ্গিক মনে হচ্ছে না। আপনার প্রোফাইল দেখুন অথবা সহায়তায় যোগাযোগ করুন।",
@@ -307,8 +303,6 @@
     "homeChipHint": "ফিড শুরু করতে মেরাকে বলুন আপনি কোথায় থাকেন।",
     "statsStories_one": "আপনার জন্য {{formatted}}টি খবর,",
     "statsStories_other": "আপনার জন্য {{formatted}}টি খবর,",
-    "statsSyncStories_one": "এখন পর্যন্ত আপনার জন্য {{formatted}}টি খবর।",
-    "statsSyncStories_other": "এখন পর্যন্ত আপনার জন্য {{formatted}}টি খবর।",
     "newStoriesPill_one": "{{count}}টি নতুন খবর",
     "newStoriesPill_other": "{{count}}টি নতুন খবর",
     "newStoriesPillA11y_one": "{{count}}টি নতুন খবর দেখান",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} ডাউনলোড হয়নি"
   },
   "sheets": {
-    "addAnother": "আরও যোগ করুন",
     "following": "{{story}} অনুসরণ করা হচ্ছে",
     "somethingElse": "অন্য কিছু?",
     "alreadyFollowingIn": "ইতিমধ্যে <story>{{name}}</story>-এ অনুসরণ করছেন",

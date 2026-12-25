@@ -169,10 +169,6 @@
     "noFactsBody": "Tippe auf den Mera-Button und erzähl von deinem Leben. Mera findet die Nachrichten, die dich betreffen.",
     "noteWait": "Bitte warte, während Mera den Grund formuliert.",
     "opened": "Geöffnet",
-    "statsSyncAnalysing_one": "{{formatted}} Artikel wird für dich analysiert,",
-    "statsSyncAnalysing_other": "{{formatted}} Artikel werden für dich analysiert,",
-    "statsSyncFrom_one": "aus {{formatted}}, die in den letzten 24 Stunden veröffentlicht wurden.",
-    "statsSyncFrom_other": "aus {{formatted}}, die in den letzten 24 Stunden veröffentlicht wurden.",
     "statsZeroFetched": "Mera konnte noch keine Artikel laden. Mera versucht es weiter. Wenn das immer wieder passiert, wende dich an den Support.",
     "statsZeroAnalysedTail": "aber Mera konnte noch nichts davon für dich auswerten. Mera versucht es weiter. Wenn das immer wieder passiert, wende dich an den Support.",
     "statsZeroRelevantTail": "aber bisher wirkt nichts davon relevant. Prüfe dein Profil oder wende dich an den Support.",
@@ -268,9 +264,6 @@
     "statsStories_zero": "noch keine Geschichten für dich,",
     "statsStories_one": "{{formatted}} Geschichte für dich,",
     "statsStories_other": "{{formatted}} Geschichten für dich,",
-    "statsSyncStories_zero": "Noch keine Geschichten für dich.",
-    "statsSyncStories_one": "{{formatted}} Geschichte ist bisher für dich ausgewählt.",
-    "statsSyncStories_other": "{{formatted}} Geschichten sind bisher für dich ausgewählt.",
     "newStoriesPill_one": "{{count}} neue Meldung",
     "newStoriesPill_other": "{{count}} neue Meldungen",
     "newStoriesPillA11y_one": "{{count}} neue Meldung anzeigen",
@@ -3395,7 +3388,6 @@
     "failed": "{{language}} wurde nicht heruntergeladen"
   },
   "sheets": {
-    "addAnother": "Weitere hinzufügen",
     "following": "Du folgst {{story}}",
     "somethingElse": "Etwas anderes?",
     "alreadyFollowingIn": "Du folgst schon <story>{{name}}</story>",

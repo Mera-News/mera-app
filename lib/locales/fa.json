@@ -210,10 +210,6 @@
     "noFactsBody": "روی دکمه میرا بزنید و از زندگی‌تان برایش بگویید. خبرهایی که روی شما اثر دارند را پیدا می‌کند.",
     "noteWait": "لطفاً صبر کنید تا میرا دلیل را بنویسد.",
     "opened": "باز شده",
-    "statsSyncAnalysing_one": "{{formatted}} مقاله دارد برای شما بررسی می‌شود،",
-    "statsSyncAnalysing_other": "{{formatted}} مقاله دارد برای شما بررسی می‌شود،",
-    "statsSyncFrom_one": "از {{formatted}} مقاله‌ای که توی ۲۴ ساعت گذشته منتشر شده.",
-    "statsSyncFrom_other": "از {{formatted}} مقاله‌ای که توی ۲۴ ساعت گذشته منتشر شده.",
     "statsZeroFetched": "میرا هنوز نتونسته هیچ مقاله‌ای رو بیاره. دوباره تلاش می‌کنه. اگه این مشکل ادامه داشت، با پشتیبانی تماس بگیرید.",
     "statsZeroAnalysedTail": "ولی میرا هنوز نتونسته هیچ‌کدوم رو برای شما بررسی کنه. دوباره تلاش می‌کنه. اگه این مشکل ادامه داشت، با پشتیبانی تماس بگیرید.",
     "statsZeroRelevantTail": "ولی هنوز هیچ‌کدوم مرتبط به نظر نمی‌رسه. پروفایل‌تان را بررسی کنید یا با پشتیبانی تماس بگیرید.",
@@ -307,8 +303,6 @@
     "homeChipHint": "محل زندگی‌تان را به میرا بگویید تا فید شما شروع شود.",
     "statsStories_one": "{{formatted}} داستان برای شما،",
     "statsStories_other": "{{formatted}} داستان برای شما،",
-    "statsSyncStories_one": "تا الان {{formatted}} داستان برای شما.",
-    "statsSyncStories_other": "تا الان {{formatted}} داستان برای شما.",
     "newStoriesPill_one": "{{count}} داستان جدید",
     "newStoriesPill_other": "{{count}} داستان جدید",
     "newStoriesPillA11y_one": "نمایش {{count}} داستان جدید",
@@ -3393,7 +3387,6 @@
     "failed": "دانلود {{language}} انجام نشد"
   },
   "sheets": {
-    "addAnother": "افزودن یکی دیگر",
     "following": "در حال دنبال کردن {{story}}",
     "somethingElse": "چیز دیگری؟",
     "alreadyFollowingIn": "از قبل در <story>{{name}}</story> دنبال می‌شود",

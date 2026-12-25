@@ -2,17 +2,19 @@
 // holds (the topics status, the topics, the feed sync's times, the connection, the reading hold).
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 
+import { factProgress } from '@/components/custom/facts/fact-progress';
 import { resetFeedRuns } from '@/components/custom/facts/use-feed-runs';
 import ProfileHub from '@/components/custom/you/ProfileHub';
 import { addFact, deleteFact } from '@/lib/database/services/fact-service';
-import { beginTopicGeneration, completeTopicGeneration, failTopicGeneration } from '@/lib/database/services/topic-generation-status-service';
+import { beginTopicGeneration, completeTopicGeneration, failTopicGeneration, settleEmptyTopicGeneration } from '@/lib/database/services/topic-generation-status-service';
 import { getByFact } from '@/lib/database/services/topic-service';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { resetReadHold, setReadHold } from '@/lib/subscription/read-hold';
+import i18n from '@/lib/i18n';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('expo-router', () => ({
@@ -89,7 +91,8 @@ it('does not count a sync that began before the topics', async () => {
 
 it.each([
     ['failed', "Couldn't load articles"],
-    ['skipped', EMPTY],
+    // Ended without fetching (a no-op run): nobody looked, so it must not say there are no stories.
+    ['skipped', "Couldn't load articles"],
 ] as const)('ends a %s sync in a sentence, not a spinner', async (how, words) => {
     const fact = await pending('I fish');
     await show();
@@ -172,4 +175,91 @@ it('says when Mera reads again while unread stories wait and today’s reading i
     );
     await show();
     await waitFor(() => screen.getByText(/^1 unread · Mera reads again at [^.]*(\.m\.)?$/), { timeout: 5000 });
+});
+
+/** A story Mera read and put below the gate: listed on the fact's page under Discarded. */
+const story = (id: string, topicId: string, extra: object) =>
+    ({
+        _id: id, articleId: id, title_en: 'Regatta moves', language_code: 'en', publication_name: 'Paper A', clusters: [],
+        userTopicIds: [], matchedTopics: [{ topicId, text: 'rowing' }], firstPubDate: new Date().toISOString(),
+        createdAt: new Date().toISOString(), ...extra,
+    }) as never;
+
+it('says Nothing new, not No stories, when the fact’s page still lists discarded stories', async () => {
+    const fact = await pending('I swim');
+    await topicsLand(fact.id);
+    const [topic] = await getByFact(fact.id);
+    await act(() => new Promise((r) => setTimeout(r, 5)));
+    useSchedulerStore.getState().loadLastRunTimes({ 'feed-sync': Date.now() });
+    await act(async () => useForYouStore.setState({ suggestions: [story('d', topic.id, { status: 'complete', relevance: 0.1 })] }));
+    await show();
+    await says(fact.id, 'Nothing new');
+    expect(screen.queryByText(EMPTY)).toBeNull();
+});
+
+it('offers Try again when the topics came back empty', async () => {
+    const fact = await pending('I juggle');
+    await show();
+    await act(() => settleEmptyTopicGeneration(fact.id, 'I juggle'));
+    await says(fact.id, "Couldn't find topics.");
+    await act(async () => void fireEvent.press(screen.getByTestId(`fact-card-retry-${fact.id}`)));
+    expect(mockRetry).toHaveBeenCalledWith(fact.id, 'I juggle');
+});
+
+it('gives up on a sync that never starts, after ten seconds', async () => {
+    jest.useFakeTimers({ advanceTimers: true });
+    try {
+        const fact = await pending('I dive');
+        await show();
+        await topicsLand(fact.id);
+        await says(fact.id, 'Fetching news');
+        await act(() => jest.advanceTimersByTimeAsync(10_000));
+        await says(fact.id, "Couldn't load articles");
+        // It starts after all: the card goes on.
+        await act(async () => useSchedulerStore.getState().reserveTask('feed-sync'));
+        await says(fact.id, 'Fetching news');
+    } finally {
+        jest.useRealTimers();
+    }
+});
+
+it.each(['pending', 'error', 'done'])('keeps an old fact with topics off the first steps (%s)', (topicsStatus) => {
+    const restamped = new Date().toISOString();
+    const base = {
+        hasTopics: true, emptyTopics: false, topicsStatus, topicsUpdatedAt: restamped,
+        createdAt: new Date(Date.now() - 86_400_000).toISOString(), stats: null, articles: 0, online: true,
+        running: false, lastRun: Date.now() - 60_000, doneStart: null, missedStart: null,
+    };
+    // First render, numbers not read yet.
+    expect(factProgress(base)).toBeNull();
+    if (topicsStatus !== 'done') expect(factProgress({ ...base, stats: { lastNewMs: null } })).toBe('empty');
+});
+
+it('keeps the card one height: Try again takes no more than the line, two lines of "no stories" no more than the chips', async () => {
+    const fact = await pending('I weave');
+    await show();
+    await act(() => failTopicGeneration(fact.id, 'no'));
+    await says(fact.id, "Couldn't find topics.");
+    const retry = StyleSheet.flatten(screen.getByTestId(`fact-card-retry-${fact.id}`).props.style);
+    expect(retry.minHeight).toBe(44);
+    expect(retry.minHeight + 2 * retry.marginVertical).toBe(17);
+    await topicsLand(fact.id);
+    await syncStarts();
+    await syncEnds('done');
+    await says(fact.id, EMPTY);
+    // Two lines of 17 in a row 28 high: 3 given back above and below.
+    expect(StyleSheet.flatten(within(card(fact.id)).getByText(EMPTY).props.style).marginVertical).toBe(-3);
+});
+
+it('trims the Urdu full stop inside the reading line', async () => {
+    i18n.addResource('en', 'translation', 'feedStatus.readsAgain', 'Mera reads again at {{time}}۔');
+    const fact = await pending('I hike');
+    await topicsLand(fact.id);
+    const [topic] = await getByFact(fact.id);
+    await act(() => setReadHold({ resetAt: Date.now() + 3 * 3_600_000 }));
+    await act(async () => useForYouStore.setState({ suggestions: [story('u', topic.id, { status: 'unscored', relevance: 0 })] }));
+    await show();
+    await waitFor(() => screen.getByText(/1 unread · Mera reads again at /), { timeout: 5000 });
+    expect(screen.queryByText(/۔/)).toBeNull();
+    i18n.addResource('en', 'translation', 'feedStatus.readsAgain', 'Mera reads again at {{time}}.');
 });

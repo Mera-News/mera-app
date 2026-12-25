@@ -210,10 +210,6 @@
     "noFactsBody": "Tap the Mera button and tell it about your life. It finds the news that affects you.",
     "noteWait": "Please wait while Mera writes the reason.",
     "opened": "Opened",
-    "statsSyncAnalysing_one": "{{formatted}} article is being analysed for you,",
-    "statsSyncAnalysing_other": "{{formatted}} articles are being analysed for you,",
-    "statsSyncFrom_one": "from {{formatted}} published in the last 24 hours.",
-    "statsSyncFrom_other": "from {{formatted}} published in the last 24 hours.",
     "statsZeroFetched": "Mera couldn't fetch any articles yet. It will keep trying. If this keeps happening, contact support.",
     "statsZeroAnalysedTail": "but Mera couldn't analyse any for you yet. It will keep trying. If this keeps happening, contact support.",
     "statsZeroRelevantTail": "but none look relevant yet. Review your profile or contact support.",
@@ -309,9 +305,6 @@
     "statsStories_zero": "no stories for you yet,",
     "statsStories_one": "{{formatted}} story for you,",
     "statsStories_other": "{{formatted}} stories for you,",
-    "statsSyncStories_zero": "No stories for you yet.",
-    "statsSyncStories_one": "{{formatted}} story for you so far.",
-    "statsSyncStories_other": "{{formatted}} stories for you so far.",
     "newStoriesPill_one": "{{count}} new story",
     "newStoriesPill_other": "{{count}} new stories",
     "newStoriesPillA11y_one": "Show {{count}} new story",
@@ -3404,7 +3397,6 @@
     "failed": "{{language}} didn't download"
   },
   "sheets": {
-    "addAnother": "Add another",
     "following": "Following {{story}}",
     "somethingElse": "Something else?",
     "alreadyFollowingIn": "Already following in <story>{{name}}</story>",

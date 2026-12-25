@@ -7,18 +7,18 @@ import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 interface FeedRuns {
     /** Start of the run that last finished; null after a relaunch. */
     doneStart: number | null;
-    /** A later run that ended without fetching. */
-    missed: { start: number; failed: boolean } | null;
+    /** Start of a later run that ended without fetching. */
+    missedStart: number | null;
 }
 
-export const useFeedRuns = create<FeedRuns>(() => ({ doneStart: null, missed: null }));
-export const resetFeedRuns = () => useFeedRuns.setState({ doneStart: null, missed: null });
+export const useFeedRuns = create<FeedRuns>(() => ({ doneStart: null, missedStart: null }));
+export const resetFeedRuns = () => useFeedRuns.setState({ doneStart: null, missedStart: null });
 
 useSchedulerStore.subscribe((s, prev) => {
     const start = prev.taskStartedAt['feed-sync'];
     const status = s.taskCurrentStatus['feed-sync'];
     // No status: a reservation dropped or a stale flag cleared, so no run ended.
     if (start == null || s.taskStartedAt['feed-sync'] != null || status == null) return;
-    if (s.taskLastRun['feed-sync'] !== prev.taskLastRun['feed-sync']) useFeedRuns.setState({ doneStart: start, missed: null });
-    else useFeedRuns.setState({ missed: { start, failed: status !== 'completed' } });
+    if (s.taskLastRun['feed-sync'] !== prev.taskLastRun['feed-sync']) useFeedRuns.setState({ doneStart: start, missedStart: null });
+    else useFeedRuns.setState({ missedStart: start });
 });

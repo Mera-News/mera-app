@@ -210,10 +210,6 @@
     "noFactsBody": "Trykk på Mera-knappen og fortell om livet ditt. Den finner nyhetene som påvirker deg.",
     "noteWait": "Vent litt mens Mera skriver begrunnelsen.",
     "opened": "Åpnet",
-    "statsSyncAnalysing_one": "{{formatted}} artikkel analyseres for deg,",
-    "statsSyncAnalysing_other": "{{formatted}} artikler analyseres for deg,",
-    "statsSyncFrom_one": "fra {{formatted}} publisert de siste 24 timene.",
-    "statsSyncFrom_other": "fra {{formatted}} publisert de siste 24 timene.",
     "statsZeroFetched": "Mera har ikke klart å hente noen artikler ennå. Den fortsetter å prøve. Hvis dette fortsetter, kontakt support.",
     "statsZeroAnalysedTail": "men Mera har ikke klart å analysere noen for deg ennå. Den fortsetter å prøve. Hvis dette fortsetter, kontakt support.",
     "statsZeroRelevantTail": "men ingen virker relevante ennå. Gå gjennom profilen din eller kontakt support.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Fortell Mera hvor du bor for å starte feeden din.",
     "statsStories_one": "{{formatted}} sak til deg,",
     "statsStories_other": "{{formatted}} saker til deg,",
-    "statsSyncStories_one": "{{formatted}} sak til deg så langt.",
-    "statsSyncStories_other": "{{formatted}} saker til deg så langt.",
     "newStoriesPill_one": "{{count}} ny sak",
     "newStoriesPill_other": "{{count}} nye saker",
     "newStoriesPillA11y_one": "Vis {{count}} ny sak",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} ble ikke lastet ned"
   },
   "sheets": {
-    "addAnother": "Legg til en til",
     "following": "Følger {{story}}",
     "somethingElse": "Noe annet?",
     "alreadyFollowingIn": "Du følger allerede <story>{{name}}</story>",

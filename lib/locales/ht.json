@@ -210,10 +210,6 @@
     "noFactsBody": "Peze bouton Mera a epi di li sou lavi ou. Li jwenn nouvèl ki afekte ou.",
     "noteWait": "Tanpri tann pandan Mera ap ekri rezon an.",
     "opened": "Louvri",
-    "statsSyncAnalysing_one": "{{formatted}} atik ap analize pou ou,",
-    "statsSyncAnalysing_other": "{{formatted}} atik yo ap analize pou ou,",
-    "statsSyncFrom_one": "sot nan {{formatted}} ki pibliye nan 24 dènye èdtan yo.",
-    "statsSyncFrom_other": "sot nan {{formatted}} ki pibliye nan 24 dènye èdtan yo.",
     "statsZeroFetched": "Mera pa t ka chaje okenn atik toujou. Li ap kontinye eseye. Si sa kontinye rive, kontakte sipò.",
     "statsZeroAnalysedTail": "men Mera pa t ka analize okenn pou ou toujou. Li ap kontinye eseye. Si sa kontinye rive, kontakte sipò.",
     "statsZeroRelevantTail": "men pa gen youn ki sanble ki gen rapò toujou. Revize pwofil ou oswa kontakte sipò.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Di Mera kote w ap viv pou kòmanse fil nouvèl ou an.",
     "statsStories_one": "{{formatted}} istwa pou ou,",
     "statsStories_other": "{{formatted}} istwa pou ou,",
-    "statsSyncStories_one": "{{formatted}} istwa pou ou jouk kounye a.",
-    "statsSyncStories_other": "{{formatted}} istwa pou ou jouk kounye a.",
     "newStoriesPill_one": "{{count}} nouvo istwa",
     "newStoriesPill_other": "{{count}} nouvo istwa yo",
     "newStoriesPillA11y_one": "Montre {{count}} nouvo istwa",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} pa t telechaje"
   },
   "sheets": {
-    "addAnother": "Ajoute yon lòt",
     "following": "Ap swiv {{story}}",
     "somethingElse": "Yon lòt bagay?",
     "alreadyFollowingIn": "Ou deja swiv nan <story>{{name}}</story>",

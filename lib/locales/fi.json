@@ -210,10 +210,6 @@
     "noFactsBody": "Napauta Mera-painiketta ja kerro elämästäsi. Se löytää sinuun vaikuttavat uutiset.",
     "noteWait": "Odota, kun Mera kirjoittaa perustelun.",
     "opened": "Avattu",
-    "statsSyncAnalysing_one": "{{formatted}} artikkeli analysoidaan sinulle,",
-    "statsSyncAnalysing_other": "{{formatted}} artikkelia analysoidaan sinulle,",
-    "statsSyncFrom_one": "viimeisen 24 tunnin aikana julkaistusta {{formatted}} artikkelista.",
-    "statsSyncFrom_other": "viimeisen 24 tunnin aikana julkaistuista {{formatted}} artikkelista.",
     "statsZeroFetched": "Mera ei ole vielä voinut hakea yhtään artikkelia. Se yrittää edelleen. Jos tämä toistuu, ota yhteyttä tukeen.",
     "statsZeroAnalysedTail": "mutta Mera ei ole vielä voinut analysoida yhtään sinulle. Se yrittää edelleen. Jos tämä toistuu, ota yhteyttä tukeen.",
     "statsZeroRelevantTail": "mutta mikään ei vaikuta vielä merkitykselliseltä. Tarkista profiilisi tai ota yhteyttä tukeen.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Kerro Meralle, missä asut, niin syötteesi alkaa.",
     "statsStories_one": "{{formatted}} juttu sinulle,",
     "statsStories_other": "{{formatted}} juttua sinulle,",
-    "statsSyncStories_one": "Sinulle on tähän mennessä {{formatted}} juttu.",
-    "statsSyncStories_other": "Sinulle on tähän mennessä {{formatted}} juttua.",
     "newStoriesPill_one": "{{count}} uusi juttu",
     "newStoriesPill_other": "{{count}} uutta juttua",
     "newStoriesPillA11y_one": "Näytä {{count}} uusi juttu",
@@ -3393,7 +3387,6 @@
     "failed": "Kielen {{language}} lataus epäonnistui"
   },
   "sheets": {
-    "addAnother": "Lisää toinen",
     "following": "Seuraat juttua {{story}}",
     "somethingElse": "Jotain muuta?",
     "alreadyFollowingIn": "Seuraat jo aihetta <story>{{name}}</story>",

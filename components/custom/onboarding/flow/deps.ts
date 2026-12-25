@@ -87,7 +87,14 @@ export interface StoredFact {
 
 /** The reader's facts, oldest first: the fact pages read their saved answer and the idea chips skip what is saved. */
 export function useStoredFacts(): StoredFact[] {
-    const [rows, setRows] = useState<StoredFact[]>([]);
+    return useReadFacts() ?? NONE;
+}
+
+const NONE: StoredFact[] = [];
+
+/** `useStoredFacts`, null until the first read lands. */
+export function useReadFacts(): StoredFact[] | null {
+    const [rows, setRows] = useState<StoredFact[] | null>(null);
     useEffect(() => {
         const sub = observeFacts().subscribe((facts) =>
             setRows([...facts].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((f) => ({ id: f.id, statement: f.statement, attribute: f.questionnaireAttribute ?? null }))),

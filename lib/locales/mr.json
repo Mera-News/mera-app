@@ -210,10 +210,6 @@
     "noFactsBody": "मेरा बटण दाबा आणि तुमच्या आयुष्याबद्दल सांगा. ते तुमच्यावर परिणाम करणाऱ्या बातम्या शोधेल.",
     "noteWait": "मेरा कारण लिहित असताना कृपया थांबा.",
     "opened": "उघडले",
-    "statsSyncAnalysing_one": "{{formatted}} लेख तुमच्यासाठी विश्लेषित केला जात आहे,",
-    "statsSyncAnalysing_other": "{{formatted}} लेख तुमच्यासाठी विश्लेषित केले जात आहेत,",
-    "statsSyncFrom_one": "गेल्या 24 तासांत प्रकाशित {{formatted}} लेखांपैकी.",
-    "statsSyncFrom_other": "गेल्या 24 तासांत प्रकाशित {{formatted}} लेखांपैकी.",
     "statsZeroFetched": "मेरा अजून कोणतेही लेख आणू शकले नाही. ते प्रयत्न करत राहील. हे वारंवार होत राहिल्यास सपोर्टशी संपर्क साधा.",
     "statsZeroAnalysedTail": "पण मेरा अजून तुमच्यासाठी कोणतेही लेख विश्लेषित करू शकले नाही. ते प्रयत्न करत राहील. हे वारंवार होत राहिल्यास सपोर्टशी संपर्क साधा.",
     "statsZeroRelevantTail": "पण अजून एकही संबंधित वाटत नाही. तुमची प्रोफाइल तपासा किंवा सपोर्टशी संपर्क साधा.",
@@ -307,8 +303,6 @@
     "homeChipHint": "तुमची फीड सुरू करण्यासाठी तुम्ही कुठे राहता ते मेरा ला सांगा.",
     "statsStories_one": "तुमच्यासाठी {{formatted}} बातमी,",
     "statsStories_other": "तुमच्यासाठी {{formatted}} बातम्या,",
-    "statsSyncStories_one": "आतापर्यंत तुमच्यासाठी {{formatted}} बातमी.",
-    "statsSyncStories_other": "आतापर्यंत तुमच्यासाठी {{formatted}} बातम्या.",
     "newStoriesPill_one": "{{count}} नवीन बातमी",
     "newStoriesPill_other": "{{count}} नवीन बातम्या",
     "newStoriesPillA11y_one": "{{count}} नवीन बातमी दाखवा",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} डाउनलोड होऊ शकली नाही"
   },
   "sheets": {
-    "addAnother": "आणखी जोडा",
     "following": "{{story}} चे अनुसरण करत आहात",
     "somethingElse": "आणखी काही?",
     "alreadyFollowingIn": "<story>{{name}}</story> मध्ये आधीपासून फॉलो करत आहात",

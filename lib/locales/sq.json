@@ -210,10 +210,6 @@
     "noFactsBody": "Prek butonin Mera dhe më trego për jetën tënde. Ajo gjen lajmet që të prekin.",
     "noteWait": "Të lutem prit derisa Mera të shkruajë arsyen.",
     "opened": "Hapur",
-    "statsSyncAnalysing_one": "{{formatted}} artikull po analizohet për ty,",
-    "statsSyncAnalysing_other": "{{formatted}} artikuj po analizohen për ty,",
-    "statsSyncFrom_one": "nga {{formatted}} i publikuar në 24 orët e fundit.",
-    "statsSyncFrom_other": "nga {{formatted}} të publikuar në 24 orët e fundit.",
     "statsZeroFetched": "Mera nuk arriti të marrë asnjë artikull ende. Do të vazhdojë të provojë. Nëse kjo ndodh vazhdimisht, kontakto mbështetjen.",
     "statsZeroAnalysedTail": "por Mera nuk arriti të analizojë asnjë për ty ende. Do të vazhdojë të provojë. Nëse kjo ndodh vazhdimisht, kontakto mbështetjen.",
     "statsZeroRelevantTail": "por asnjë nuk duket i rëndësishëm ende. Shiko profilin tënd ose kontakto mbështetjen.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Thuaji Mera ku jeton për të nisur feed-in tënd.",
     "statsStories_one": "{{formatted}} lajm për ty,",
     "statsStories_other": "{{formatted}} lajme për ty,",
-    "statsSyncStories_one": "{{formatted}} lajm për ty deri tani.",
-    "statsSyncStories_other": "{{formatted}} lajme për ty deri tani.",
     "newStoriesPill_one": "{{count}} lajm i ri",
     "newStoriesPill_other": "{{count}} lajme të reja",
     "newStoriesPillA11y_one": "Shfaq {{count}} lajm të ri",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} nuk u shkarkua"
   },
   "sheets": {
-    "addAnother": "Shto një tjetër",
     "following": "Po ndjek {{story}}",
     "somethingElse": "Diçka tjetër?",
     "alreadyFollowingIn": "Tashmë po e ndiqni te <story>{{name}}</story>",

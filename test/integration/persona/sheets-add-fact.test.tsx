@@ -4,6 +4,7 @@
 // with its fill-in-the-blank starts, nothing saved before Add and no onboarding slot written, Add closing the
 // sheet onto About you, and a close before Add saving nothing.
 import React from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
@@ -11,6 +12,7 @@ import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import { openAddFactSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { resetPendingPage, usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import FactStarters from '@/components/custom/sheets/FactStarters';
+import * as factService from '@/lib/database/services/fact-service';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -68,7 +70,7 @@ const typeAndSubmit = async (text: string) => {
     await fireEvent.changeText(input(), text);
     await fireEvent(input(), 'submitEditing');
 };
-const starters = () => screen.getAllByTestId(/^fact-starter-\d/).map((n) => n.props.accessibilityLabel);
+const starters = () => screen.getAllByTestId(/^fact-starter-\d/).map((n) => n.props.accessibilityLabel.replace(' A fact about you', ''));
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
@@ -127,7 +129,7 @@ it('changes one row at a time until every start had a turn, then rests on the fi
     jest.useFakeTimers({ advanceTimers: false, doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
     try {
         await render(
-            <FactStarters hasHome hidden={false} onPick={() => undefined} />,
+            <FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />,
         );
         const first = ['I work as', 'I study', 'I commute by', 'My sports club is', 'I’m travelling to'];
         expect(starters()).toEqual(first);
@@ -177,4 +179,34 @@ it('closing before Add saves nothing, and the sheet can open again once gone', a
     await act(async () => openAddFactSheet());
     expect(await screen.findByTestId('onboarding-fact-input')).toBeTruthy();
     expect(input().props.value).toBe('');
+});
+
+it('draws no start before the facts are read, so "I live in" never flashes past a home', async () => {
+    // The facts never arrive.
+    await render(tree());
+    const spy = jest.spyOn(factService, 'observeFacts').mockReturnValue({ subscribe: () => ({ unsubscribe: () => undefined }) } as never);
+    await act(async () => openAddFactSheet());
+    await screen.findByTestId('onboarding-fact-input');
+    expect(screen.queryByTestId('fact-starters')).toBeNull();
+    spy.mockRestore();
+});
+
+it('a screen reader gets all nine, still, each naming its gap', async () => {
+    jest.mocked(AccessibilityInfo.isScreenReaderEnabled).mockResolvedValueOnce(true);
+    await render(<FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />);
+    await waitFor(() => expect(starters()).toHaveLength(9));
+    expect(screen.getByTestId('fact-starter-0').props.accessibilityLabel).toBe('I work as A fact about you');
+});
+
+it('stops the cycle as a finger lands, so a row never changes under it', async () => {
+    jest.useFakeTimers({ advanceTimers: false, doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
+    try {
+        await render(<FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />);
+        const first = starters();
+        await act(async () => void fireEvent(screen.getByTestId('fact-starter-2'), 'pressIn'));
+        await act(async () => jest.advanceTimersByTime(9000));
+        expect(starters()).toEqual(first);
+    } finally {
+        jest.useRealTimers();
+    }
 });

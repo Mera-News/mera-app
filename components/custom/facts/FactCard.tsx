@@ -3,6 +3,7 @@
 
 import CardFrame from '@/components/custom/cards/CardFrame';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { useSyncBlocked } from '@/components/custom/FeedSyncIndicator';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
@@ -33,6 +34,8 @@ interface FactCardProps {
     readonly onRemove: () => void;
     /** Set while the fact has no story yet (fact-progress). */
     readonly progress?: FactProgress | null;
+    /** It waits for a feed sync and none is running. */
+    readonly syncWaits?: boolean;
     /** Today's reading is used up and stories wait: when Mera reads again. */
     readonly readsAt?: string | null;
     readonly onRetry?: () => void;
@@ -51,7 +54,7 @@ const WORDS = {
 
 const dayMs = (day: string) => new Date(`${day}T00:00:00`).getTime();
 
-const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRemove, progress, readsAt, onRetry, announce }) => {
+const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRemove, progress, syncWaits, readsAt, onRetry, announce }) => {
     // The record mutates in place: the compiler would cache what it read the first time.
     'use no memo';
     const { t } = useTranslation();
@@ -75,7 +78,9 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
         .map(({ n, text, dot }) => ({ words: t(text, { n }), dot }));
     const noneScored = reading && unread > 0 && chips.length === 0;
     const nothingNew = !!shown && unread === 0;
-    const step = startsAt ? null : (progress ?? null);
+    // A paused or signed-out scheduler skips the sync silently: say so instead of spinning.
+    const blocked = useSyncBlocked(!!syncWaits);
+    const step = startsAt ? null : blocked && progress === 'fetching' ? 'unloaded' : (progress ?? null);
     const busy = step === 'offline' || step === 'finding' || step === 'fetching';
     const stepWords = step ? t(WORDS[step]) : null;
     // What a screen reader hears: once per step, and only on a card that was seen working.
@@ -115,7 +120,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
         parts = [t('you.fact.starts.on', { date: formatDayMonth(dayMs(startsAt), language) })];
     } else if (shown && readsAt && unread > 0) {
         // The sentence has its own full stop; inside this line it has none.
-        const reads = t('feedStatus.readsAgain', { time: readsAt }).replace(/[.。।]\s*$/, '');
+        const reads = t('feedStatus.readsAgain', { time: readsAt }).replace(/[.。।۔]\s*$/, '');
         parts = [t('factCard.unread', { n: unread }), reads, ends];
     } else if (shown) {
         const fresh = nothingNew
@@ -174,7 +179,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, onPress, onRe
                                 hidesWhenStopped={false}
                             />
                         ) : null}
-                        <Text style={[busy ? middle : small, styles.words, dir.text]}>{stepWords}</Text>
+                        <Text style={[busy ? middle : small, styles.words, !busy && styles.sentence, dir.text]}>{stepWords}</Text>
                     </Animated.View>
                 ) : noneScored ? (
                     <View testID={`fact-card-chips-${fact.id}`} style={[styles.row, { flexDirection: dir.row }]}>
@@ -241,8 +246,11 @@ const styles = StyleSheet.create({
     },
     dot: { width: 7, height: 7, borderRadius: 4 },
     words: { flexShrink: 1 },
+    // A second line (de, fr, el, is) fits the row's 28 without cutting; larger text grows the card.
+    sentence: { marginVertical: -3 },
     line: { minHeight: 17 },
-    retry: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
+    // A 44pt frame that takes only the line's 17, given back by negative margins.
+    retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', marginVertical: -13.5 },
 });
 
 export default FactCard;

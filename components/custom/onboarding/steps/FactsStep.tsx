@@ -47,7 +47,7 @@ import {
   useOnboardingModelReach,
   useOnboardingSuggest,
   usePickSlots,
-  useStoredFacts,
+  useReadFacts,
   writeSlot,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
@@ -84,7 +84,8 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
   const reach = useOnboardingModelReach();
   const code = counts.country ?? '';
   const modelCountry = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
-  const allStored = useStoredFacts();
+  const read = useReadFacts();
+  const allStored = read ?? [];
   // The country step's fact is the country, not one of these pages' answers.
   const stored = allStored.filter((f) => !isCountryStepFact(f, code || null));
   const slot = nth === 2 ? 'fact2' : 'fact1';
@@ -284,8 +285,10 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
       {/* What people tell Mera, cycling, the same examples as an empty Profile (owner). */}
       {inSheet ? (
         <FactStarters
-          hidden={!startOnly}
+          // Until the facts are read a home is unknown, and "I live in" would flash.
+          hidden={!startOnly || !read}
           hasHome={allStored.some((f) => isHomeEntry({ statement: f.statement, questionnaire_attribute: f.attribute ?? '' }))}
+          fieldLabel={t('onboarding.v2.facts.field')}
           onPick={pickStarter}
         />
       ) : stage === 'pick' && !text ? (

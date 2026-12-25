@@ -210,10 +210,6 @@
     "noFactsBody": "Ýttu á Mera hnappinn og segðu frá lífi þínu. Mera finnur fréttirnar sem varða þig.",
     "noteWait": "Vinsamlegast bíddu á meðan Mera skrifar skýringuna.",
     "opened": "Opnað",
-    "statsSyncAnalysing_one": "{{formatted}} grein er verið að greina fyrir þig,",
-    "statsSyncAnalysing_other": "{{formatted}} greinar eru verið að greina fyrir þig,",
-    "statsSyncFrom_one": "úr {{formatted}} grein sem birt var síðasta sólarhringinn.",
-    "statsSyncFrom_other": "úr {{formatted}} greinum sem birtar voru síðasta sólarhringinn.",
     "statsZeroFetched": "Mera gat ekki sótt neinar greinar enn. Appið heldur áfram að reyna. Ef þetta heldur áfram, hafðu samband við þjónustuverið.",
     "statsZeroAnalysedTail": "en Mera gat ekki greint neinar fyrir þig enn. Appið heldur áfram að reyna. Ef þetta heldur áfram, hafðu samband við þjónustuverið.",
     "statsZeroRelevantTail": "en engin virðist mikilvæg enn. Skoðaðu prófílinn þinn eða hafðu samband við þjónustuverið.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Segðu Mera hvar þú býrð til að hefja strauminn þinn.",
     "statsStories_one": "{{formatted}} frétt fyrir þig,",
     "statsStories_other": "{{formatted}} fréttir fyrir þig,",
-    "statsSyncStories_one": "{{formatted}} frétt fyrir þig hingað til.",
-    "statsSyncStories_other": "{{formatted}} fréttir fyrir þig hingað til.",
     "newStoriesPill_one": "{{count}} ný frétt",
     "newStoriesPill_other": "{{count}} nýjar fréttir",
     "newStoriesPillA11y_one": "Sýna {{count}} nýja frétt",
@@ -3393,7 +3387,6 @@
     "failed": "Ekki tókst að sækja {{language}}"
   },
   "sheets": {
-    "addAnother": "Bæta við öðru",
     "following": "Fylgist með {{story}}",
     "somethingElse": "Eitthvað annað?",
     "alreadyFollowingIn": "Þú fylgist nú þegar með í <story>{{name}}</story>",

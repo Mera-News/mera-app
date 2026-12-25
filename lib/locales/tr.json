@@ -169,10 +169,6 @@
     "noFactsBody": "Mera düğmesine dokunup hayatınızı anlatın. Sizi ilgilendiren haberleri Mera bulur.",
     "noteWait": "Mera nedenini yazarken lütfen bekleyin.",
     "opened": "Açıldı",
-    "statsSyncAnalysing_one": "{{formatted}} makale senin için analiz ediliyor,",
-    "statsSyncAnalysing_other": "{{formatted}} makale senin için analiz ediliyor,",
-    "statsSyncFrom_one": "son 24 saatte yayımlanan {{formatted}} arasından.",
-    "statsSyncFrom_other": "son 24 saatte yayımlanan {{formatted}} arasından.",
     "statsZeroFetched": "Mera henüz hiç makale getiremedi. Denemeye devam edecek. Bu durum sürerse destek ekibiyle iletişime geç.",
     "statsZeroAnalysedTail": "ama Mera henüz senin için hiçbirini analiz edemedi. Denemeye devam edecek. Bu durum sürerse destek ekibiyle iletişime geç.",
     "statsZeroRelevantTail": "ama henüz hiçbiri alakalı görünmüyor. Profilini gözden geçir veya destek ekibiyle iletişime geç.",
@@ -268,9 +264,6 @@
     "statsStories_zero": "şimdilik senin için haber yok",
     "statsStories_one": "senin için {{formatted}} haber",
     "statsStories_other": "senin için {{formatted}} haber",
-    "statsSyncStories_zero": "Şimdilik senin için haber yok.",
-    "statsSyncStories_one": "Şimdiye kadar senin için {{formatted}} haber var.",
-    "statsSyncStories_other": "Şimdiye kadar senin için {{formatted}} haber var.",
     "newStoriesPill_one": "{{count}} yeni haber",
     "newStoriesPill_other": "{{count}} yeni haber",
     "newStoriesPillA11y_one": "{{count}} yeni haberi göster",
@@ -3397,7 +3390,6 @@
     "failed": "{{language}} indirilemedi"
   },
   "sheets": {
-    "addAnother": "Bir tane daha ekle",
     "following": "{{story}} takip ediliyor",
     "somethingElse": "Başka bir şey mi?",
     "alreadyFollowingIn": "Zaten <story>{{name}}</story> içinde takip ediliyor",

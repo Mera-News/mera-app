@@ -5,7 +5,7 @@ import { useIsFeedProcessing } from '@/components/custom/FeedSyncIndicator';
 import { confirmDeleteFact } from '@/components/custom/facts/delete-fact';
 import FactCard from '@/components/custom/facts/FactCard';
 import { factProgress } from '@/components/custom/facts/fact-progress';
-import { factStats } from '@/components/custom/facts/fact-stats';
+import { articleCount, factStats } from '@/components/custom/facts/fact-stats';
 import { openFactPage } from '@/components/custom/facts/open-fact-page';
 import { useFactRows } from '@/components/custom/facts/use-fact-rows';
 import { useFeedRuns } from '@/components/custom/facts/use-feed-runs';
@@ -95,7 +95,23 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
     };
 
     const renderItem = ({ item }: { item: Fact }) => {
-        const stats = factStats(numbers?.rows.get(item.id), numbers?.read, numbers?.topics.get(item.id));
+        const row = numbers?.rows.get(item.id);
+        const stats = factStats(row, numbers?.read, numbers?.topics.get(item.id));
+        const meta = item.metadata as { topics?: unknown[]; topics_empty_since?: number } | undefined;
+        const progress = factProgress({
+            topicsStatus: item.topicsStatus,
+            topicsUpdatedAt: item.topicsUpdatedAt,
+            createdAt: item.createdAt,
+            hasTopics: !!meta?.topics?.length || !!stats?.topics,
+            emptyTopics: meta?.topics_empty_since != null,
+            stats,
+            articles: articleCount(row),
+            online,
+            running: syncing,
+            lastRun,
+            doneStart: runs.doneStart,
+            missedStart: runs.missedStart,
+        });
         return (
             <Animated.View
                 entering={first && !first.has(item.id) ? appearIn() : undefined}
@@ -105,17 +121,8 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                     fact={item}
                     stats={stats}
                     reading={!!stats?.waiting && running && !readHeld.held && online}
-                    progress={factProgress({
-                        topicsStatus: item.topicsStatus,
-                        topicsUpdatedAt: item.topicsUpdatedAt,
-                        stats,
-                        online,
-                        running: syncing,
-                        scoring: running && !readHeld.held,
-                        lastRun,
-                        doneStart: runs.doneStart,
-                        missed: runs.missed,
-                    })}
+                    progress={progress}
+                    syncWaits={progress === 'fetching' && !syncing}
                     readsAt={stats?.waiting && readHeld.held ? limitUnlockTime(readHeld.resetAt) : null}
                     onRetry={() => void retryTopicGeneration(item.id, item.statement)}
                     announce={active}

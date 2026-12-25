@@ -210,10 +210,6 @@
     "noFactsBody": "I-tap ang Mera button at ikuwento ang tungkol sa buhay mo. Hahanapin nito ang balitang nakaaapekto sa iyo.",
     "noteWait": "Pakihintay habang sinusulat ni Mera ang dahilan.",
     "opened": "Nabuksan",
-    "statsSyncAnalysing_one": "{{formatted}} artikulo ang sinusuri para sa iyo,",
-    "statsSyncAnalysing_other": "{{formatted}} na artikulo ang sinusuri para sa iyo,",
-    "statsSyncFrom_one": "mula sa {{formatted}} artikulong na-publish sa nakalipas na 24 oras.",
-    "statsSyncFrom_other": "mula sa {{formatted}} na artikulong na-publish sa nakalipas na 24 oras.",
     "statsZeroFetched": "Wala pang nakuhang artikulo si Mera. Patuloy itong susubok. Kung paulit-ulit ito, makipag-ugnayan sa support.",
     "statsZeroAnalysedTail": "pero wala pang nasuring artikulo para sa iyo si Mera. Patuloy itong susubok. Kung paulit-ulit ito, makipag-ugnayan sa support.",
     "statsZeroRelevantTail": "pero wala pang mukhang kaugnay. Suriin ang profile mo o makipag-ugnayan sa support.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Sabihin kay Mera kung saan ka nakatira para masimulan ang iyong feed.",
     "statsStories_one": "{{formatted}} kwento para sa iyo,",
     "statsStories_other": "{{formatted}} na kwento para sa iyo,",
-    "statsSyncStories_one": "{{formatted}} kwento para sa iyo sa ngayon.",
-    "statsSyncStories_other": "{{formatted}} na kwento para sa iyo sa ngayon.",
     "newStoriesPill_one": "{{count}} bagong kwento",
     "newStoriesPill_other": "{{count}} bagong kwento",
     "newStoriesPillA11y_one": "Ipakita ang {{count}} bagong kwento",
@@ -3393,7 +3387,6 @@
     "failed": "Hindi na-download ang {{language}}"
   },
   "sheets": {
-    "addAnother": "Magdagdag pa",
     "following": "Sinusundan ang {{story}}",
     "somethingElse": "Iba pa?",
     "alreadyFollowingIn": "Sinusundan na sa <story>{{name}}</story>",

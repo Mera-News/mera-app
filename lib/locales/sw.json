@@ -210,10 +210,6 @@
     "noFactsBody": "Gusa kitufe cha Mera na umwambie kuhusu maisha yako. Kitapata habari zinazokuhusu.",
     "noteWait": "Tafadhali subiri Mera iandike sababu.",
     "opened": "Imefunguliwa",
-    "statsSyncAnalysing_one": "{{formatted}} makala inachambuliwa kwa ajili yako,",
-    "statsSyncAnalysing_other": "{{formatted}} makala zinachambuliwa kwa ajili yako,",
-    "statsSyncFrom_one": "kutoka {{formatted}} zilizochapishwa ndani ya saa 24 zilizopita.",
-    "statsSyncFrom_other": "kutoka {{formatted}} zilizochapishwa ndani ya saa 24 zilizopita.",
     "statsZeroFetched": "Mera bado haijaweza kupata makala yoyote. Itaendelea kujaribu. Hili likiendelea, wasiliana na huduma kwa wateja.",
     "statsZeroAnalysedTail": "lakini Mera bado haijaweza kuchambua yoyote kwa ajili yako. Itaendelea kujaribu. Hili likiendelea, wasiliana na huduma kwa wateja.",
     "statsZeroRelevantTail": "lakini bado hakuna inayoonekana kuwa na umuhimu. Kagua wasifu wako au wasiliana na huduma kwa wateja.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Mwambie Mera unapoishi ili kuanza mlisho wako.",
     "statsStories_one": "habari {{formatted}} kwa ajili yako,",
     "statsStories_other": "habari {{formatted}} kwa ajili yako,",
-    "statsSyncStories_one": "Habari {{formatted}} kwa ajili yako hadi sasa.",
-    "statsSyncStories_other": "Habari {{formatted}} kwa ajili yako hadi sasa.",
     "newStoriesPill_one": "Habari {{count}} mpya",
     "newStoriesPill_other": "Habari {{count}} mpya",
     "newStoriesPillA11y_one": "Onyesha habari {{count}} mpya",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} haikupakuliwa"
   },
   "sheets": {
-    "addAnother": "Ongeza nyingine",
     "following": "Unafuata {{story}}",
     "somethingElse": "Kitu kingine?",
     "alreadyFollowingIn": "Tayari unafuata katika <story>{{name}}</story>",

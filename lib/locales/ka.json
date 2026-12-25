@@ -210,10 +210,6 @@
     "noFactsBody": "შეეხეთ მერას ღილაკს და უამბეთ თქვენს ცხოვრებაზე. ის იპოვის სიახლეებს, რომლებიც თქვენზე აისახება.",
     "noteWait": "გთხოვთ, მოიცადოთ, სანამ მერა მიზეზს წერს.",
     "opened": "გახსნილი",
-    "statsSyncAnalysing_one": "{{formatted}} სტატია თქვენთვის ანალიზდება,",
-    "statsSyncAnalysing_other": "{{formatted}} სტატია თქვენთვის ანალიზდება,",
-    "statsSyncFrom_one": "ბოლო 24 საათში გამოქვეყნებული {{formatted}}-დან.",
-    "statsSyncFrom_other": "ბოლო 24 საათში გამოქვეყნებული {{formatted}}-დან.",
     "statsZeroFetched": "მერამ ჯერ ვერ ჩამოტვირთა არცერთი სტატია. ის განაგრძობს ცდას. თუ ეს კვლავ მეორდება, დაუკავშირდით მხარდაჭერას.",
     "statsZeroAnalysedTail": "მაგრამ მერამ თქვენთვის ჯერ ვერცერთი ვერ გააანალიზა. ის განაგრძობს ცდას. თუ ეს კვლავ მეორდება, დაუკავშირდით მხარდაჭერას.",
     "statsZeroRelevantTail": "მაგრამ ჯერ არცერთი არ ჩანს შესაბამისი. გადახედეთ თქვენს პროფილს ან დაუკავშირდით მხარდაჭერას.",
@@ -307,8 +303,6 @@
     "homeChipHint": "უთხარით მერას, სად ცხოვრობთ, რომ თქვენი ლენტა დაიწყოს.",
     "statsStories_one": "{{formatted}} ამბავი თქვენთვის,",
     "statsStories_other": "{{formatted}} ამბავი თქვენთვის,",
-    "statsSyncStories_one": "{{formatted}} ამბავი თქვენთვის ამ ეტაპზე.",
-    "statsSyncStories_other": "{{formatted}} ამბავი თქვენთვის ამ ეტაპზე.",
     "newStoriesPill_one": "{{count}} ახალი ამბავი",
     "newStoriesPill_other": "{{count}} ახალი ამბავი",
     "newStoriesPillA11y_one": "აჩვენე {{count}} ახალი ამბავი",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} ვერ ჩამოიტვირთა"
   },
   "sheets": {
-    "addAnother": "კიდევ ერთის დამატება",
     "following": "მიჰყვებით: {{story}}",
     "somethingElse": "სხვა რამ?",
     "alreadyFollowingIn": "უკვე მიჰყვები <story>{{name}}</story>-ს",

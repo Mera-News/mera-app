@@ -210,10 +210,6 @@
     "noFactsBody": "Πάτα το κουμπί της Μέρα και πες της για τη ζωή σου. Θα βρει τις ειδήσεις που σε αφορούν.",
     "noteWait": "Περίμενε όσο η Μέρα γράφει τον λόγο.",
     "opened": "Ανοίχτηκε",
-    "statsSyncAnalysing_one": "{{formatted}} άρθρο αναλύεται για σένα,",
-    "statsSyncAnalysing_other": "{{formatted}} άρθρα αναλύονται για σένα,",
-    "statsSyncFrom_one": "από {{formatted}} άρθρο που δημοσιεύτηκε τις τελευταίες 24 ώρες.",
-    "statsSyncFrom_other": "από {{formatted}} άρθρα που δημοσιεύτηκαν τις τελευταίες 24 ώρες.",
     "statsZeroFetched": "Η Μέρα δεν κατάφερε ακόμα να φέρει άρθρα. Θα συνεχίσει να προσπαθεί. Αν συμβαίνει ξανά και ξανά, επικοινώνησε με την υποστήριξη.",
     "statsZeroAnalysedTail": "αλλά η Μέρα δεν έχει αναλύσει ακόμα κανένα για σένα. Θα συνεχίσει να προσπαθεί. Αν συμβαίνει ξανά και ξανά, επικοινώνησε με την υποστήριξη.",
     "statsZeroRelevantTail": "αλλά καμία δεν φαίνεται σχετική ακόμα. Έλεγξε το προφίλ σου ή επικοινώνησε με την υποστήριξη.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Πες στη Μέρα πού ζεις για να ξεκινήσει η ροή σου.",
     "statsStories_one": "{{formatted}} ιστορία για σένα,",
     "statsStories_other": "{{formatted}} ιστορίες για σένα,",
-    "statsSyncStories_one": "{{formatted}} ιστορία για σένα μέχρι τώρα.",
-    "statsSyncStories_other": "{{formatted}} ιστορίες για σένα μέχρι τώρα.",
     "newStoriesPill_one": "{{count}} νέα ιστορία",
     "newStoriesPill_other": "{{count}} νέες ιστορίες",
     "newStoriesPillA11y_one": "Εμφάνισε {{count}} νέα ιστορία",
@@ -3393,7 +3387,6 @@
     "failed": "Η γλώσσα {{language}} δεν μπόρεσε να ληφθεί"
   },
   "sheets": {
-    "addAnother": "Προσθήκη άλλου",
     "following": "Ακολουθείτε το {{story}}",
     "somethingElse": "Κάτι άλλο?",
     "alreadyFollowingIn": "Ήδη ακολουθείς στο <story>{{name}}</story>",

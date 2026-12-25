@@ -169,10 +169,6 @@
     "noFactsBody": "Tik op de Mera-knop en vertel over je leven. Mera zoekt het nieuws dat jou raakt.",
     "noteWait": "Even wachten terwijl Mera de reden schrijft.",
     "opened": "Geopend",
-    "statsSyncAnalysing_one": "{{formatted}} artikel wordt voor je geanalyseerd,",
-    "statsSyncAnalysing_other": "{{formatted}} artikelen worden voor je geanalyseerd,",
-    "statsSyncFrom_one": "uit {{formatted}} gepubliceerd in de afgelopen 24 uur.",
-    "statsSyncFrom_other": "uit {{formatted}} gepubliceerd in de afgelopen 24 uur.",
     "statsZeroFetched": "Mera kon nog geen artikelen ophalen. Het blijft het proberen. Als dit blijft gebeuren, neem dan contact op met support.",
     "statsZeroAnalysedTail": "maar Mera kon er voor jou nog geen analyseren. Het blijft het proberen. Als dit blijft gebeuren, neem dan contact op met support.",
     "statsZeroRelevantTail": "maar nog niets lijkt relevant. Bekijk je profiel of neem contact op met support.",
@@ -268,9 +264,6 @@
     "statsStories_zero": "nog geen verhalen voor je,",
     "statsStories_one": "{{formatted}} verhaal voor je,",
     "statsStories_other": "{{formatted}} verhalen voor je,",
-    "statsSyncStories_zero": "Nog geen verhalen voor je.",
-    "statsSyncStories_one": "{{formatted}} verhaal is tot nu toe voor je gevonden.",
-    "statsSyncStories_other": "{{formatted}} verhalen zijn tot nu toe voor je gevonden.",
     "newStoriesPill_one": "{{count}} nieuw bericht",
     "newStoriesPill_other": "{{count}} nieuwe berichten",
     "newStoriesPillA11y_one": "Toon {{count}} nieuw bericht",
@@ -3395,7 +3388,6 @@
     "failed": "{{language}} is niet gedownload"
   },
   "sheets": {
-    "addAnother": "Nog een toevoegen",
     "following": "Je volgt {{story}}",
     "somethingElse": "Iets anders?",
     "alreadyFollowingIn": "Je volgt dit al in <story>{{name}}</story>",

@@ -169,10 +169,6 @@
     "noFactsBody": "Tocca il pulsante Mera e raccontami della tua vita. Trovo le notizie che ti riguardano.",
     "noteWait": "Attendi mentre Mera scrive il motivo.",
     "opened": "Aperto",
-    "statsSyncAnalysing_one": "{{formatted}} articolo è in analisi per te,",
-    "statsSyncAnalysing_other": "{{formatted}} articoli sono in analisi per te,",
-    "statsSyncFrom_one": "da {{formatted}} pubblicato nelle ultime 24 ore.",
-    "statsSyncFrom_other": "da {{formatted}} pubblicati nelle ultime 24 ore.",
     "statsZeroFetched": "Mera non è ancora riuscita a recuperare nessun articolo. Continuerà a provare. Se succede ancora, contatta l'assistenza.",
     "statsZeroAnalysedTail": "ma Mera non è ancora riuscita ad analizzarne nessuno per te. Continuerà a provare. Se succede ancora, contatta l'assistenza.",
     "statsZeroRelevantTail": "ma nessuno sembra ancora rilevante. Controlla il tuo profilo o contatta l'assistenza.",
@@ -270,9 +266,6 @@
     "statsStories_zero": "nessuna storia per te ancora,",
     "statsStories_one": "{{formatted}} storia per te,",
     "statsStories_other": "{{formatted}} storie per te,",
-    "statsSyncStories_zero": "Nessuna storia per te ancora.",
-    "statsSyncStories_one": "{{formatted}} storia per te finora.",
-    "statsSyncStories_other": "{{formatted}} storie per te finora.",
     "newStoriesPill_one": "{{count}} nuova notizia",
     "newStoriesPill_other": "{{count}} nuove notizie",
     "newStoriesPillA11y_one": "Mostra {{count}} nuova notizia",
@@ -3403,7 +3396,6 @@
     "failed": "Download di {{language}} non riuscito"
   },
   "sheets": {
-    "addAnother": "Aggiungi un altro",
     "following": "Stai seguendo {{story}}",
     "somethingElse": "Qualcos'altro?",
     "alreadyFollowingIn": "Segui già in <story>{{name}}</story>",

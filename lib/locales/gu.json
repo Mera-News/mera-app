@@ -210,10 +210,6 @@
     "noFactsBody": "મેરા બટન દબાવો અને તેને તમારા જીવન વિશે કહો. તે તમને અસર કરતા સમાચાર શોધી આપશે.",
     "noteWait": "મેરા કારણ લખે ત્યાં સુધી કૃપા કરીને રાહ જુઓ.",
     "opened": "ખોલ્યું",
-    "statsSyncAnalysing_one": "{{formatted}} લેખ તમારા માટે વિશ્લેષિત થઈ રહ્યો છે,",
-    "statsSyncAnalysing_other": "{{formatted}} લેખ તમારા માટે વિશ્લેષિત થઈ રહ્યા છે,",
-    "statsSyncFrom_one": "છેલ્લા 24 કલાકમાં પ્રકાશિત {{formatted}} માંથી.",
-    "statsSyncFrom_other": "છેલ્લા 24 કલાકમાં પ્રકાશિત {{formatted}} માંથી.",
     "statsZeroFetched": "મેરા હજી સુધી કોઈ લેખ લાવી શક્યું નથી. તે પ્રયાસ ચાલુ રાખશે. જો આવું વારંવાર થાય તો સપોર્ટનો સંપર્ક કરો.",
     "statsZeroAnalysedTail": "પણ મેરા હજી સુધી તમારા માટે કોઈનું વિશ્લેષણ કરી શક્યું નથી. તે પ્રયાસ ચાલુ રાખશે. જો આવું વારંવાર થાય તો સપોર્ટનો સંપર્ક કરો.",
     "statsZeroRelevantTail": "પણ હજી કોઈ સંબંધિત લાગતું નથી. તમારી પ્રોફાઇલ તપાસો અથવા સપોર્ટનો સંપર્ક કરો.",
@@ -307,8 +303,6 @@
     "homeChipHint": "તમારી ફીડ શરૂ કરવા મેરાને કહો કે તમે ક્યાં રહો છો.",
     "statsStories_one": "તમારા માટે {{formatted}} વાર્તા,",
     "statsStories_other": "તમારા માટે {{formatted}} વાર્તાઓ,",
-    "statsSyncStories_one": "અત્યાર સુધી તમારા માટે {{formatted}} વાર્તા છે.",
-    "statsSyncStories_other": "અત્યાર સુધી તમારા માટે {{formatted}} વાર્તાઓ છે.",
     "newStoriesPill_one": "{{count}} નવી વાર્તા",
     "newStoriesPill_other": "{{count}} નવી વાર્તાઓ",
     "newStoriesPillA11y_one": "{{count}} નવી વાર્તા બતાવો",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} ડાઉનલોડ થઈ નહીં"
   },
   "sheets": {
-    "addAnother": "બીજું ઉમેરો",
     "following": "{{story}} ને અનુસરી રહ્યા છો",
     "somethingElse": "બીજું કંઈક?",
     "alreadyFollowingIn": "<story>{{name}}</story> માં પહેલેથી ફોલો કરી રહ્યા છો",

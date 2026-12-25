@@ -169,10 +169,6 @@
     "noFactsBody": "メラボタンをタップして、あなたの生活について教えてください。あなたに影響するニュースを見つけます。",
     "noteWait": "メラが理由を書いている間、お待ちください。",
     "opened": "開いた",
-    "statsSyncAnalysing_one": "{{formatted}}件の記事をあなたのために分析しています、",
-    "statsSyncAnalysing_other": "{{formatted}}件の記事をあなたのために分析しています、",
-    "statsSyncFrom_one": "過去24時間に公開された{{formatted}}件から。",
-    "statsSyncFrom_other": "過去24時間に公開された{{formatted}}件から。",
     "statsZeroFetched": "メラはまだ記事を取得できていません。引き続き試します。このような状態が続く場合は、サポートにお問い合わせください。",
     "statsZeroAnalysedTail": "まだメラはあなたのために1件も分析できていません。引き続き試します。このような状態が続く場合は、サポートにお問い合わせください。",
     "statsZeroRelevantTail": "まだ関連しそうなものはありません。プロフィールを確認するか、サポートにお問い合わせください。",
@@ -256,8 +252,6 @@
     "homeChipHint": "フィードを始めるために、メラにお住まいの地域を教えてください。",
     "statsStories_zero": "あなたのためのストーリーはまだありません、",
     "statsStories_other": "{{formatted}}件のストーリーがあなたのために選ばれており、",
-    "statsSyncStories_zero": "あなたのためのストーリーはまだありません。",
-    "statsSyncStories_other": "今のところ{{formatted}}件のストーリーがあなたのために選ばれています。",
     "newStoriesPill_one": "新着記事 {{count}} 件",
     "newStoriesPill_other": "新着記事 {{count}} 件",
     "newStoriesPillA11y_one": "新着記事 {{count}} 件を表示",
@@ -3369,7 +3363,6 @@
     "failed": "{{language}}をダウンロードできませんでした"
   },
   "sheets": {
-    "addAnother": "もう一つ追加",
     "following": "{{story}}をフォロー中",
     "somethingElse": "ほかには?",
     "alreadyFollowingIn": "すでに<story>{{name}}</story>をフォローしています",

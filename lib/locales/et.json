@@ -210,10 +210,6 @@
     "noFactsBody": "Puuduta Mera nuppu ja räägi sellele oma elust. See leiab sinu jaoks uudised, mis sind mõjutavad.",
     "noteWait": "Palun oota, kuni Mera põhjendust kirjutab.",
     "opened": "Avatud",
-    "statsSyncAnalysing_one": "{{formatted}} artikkel analüüsitakse sinu jaoks,",
-    "statsSyncAnalysing_other": "{{formatted}} artiklit analüüsitakse sinu jaoks,",
-    "statsSyncFrom_one": "{{formatted}} artiklist, mis ilmus viimase 24 tunni jooksul.",
-    "statsSyncFrom_other": "{{formatted}} artiklist, mis ilmusid viimase 24 tunni jooksul.",
     "statsZeroFetched": "Mera ei suutnud veel ühtegi artiklit tuua. See proovib edasi. Kui see kordub, võta ühendust toega.",
     "statsZeroAnalysedTail": "aga Mera ei suutnud sinu jaoks veel ühtegi analüüsida. See proovib edasi. Kui see kordub, võta ühendust toega.",
     "statsZeroRelevantTail": "aga ükski neist ei tundu veel asjakohane. Vaata üle oma profiil või võta ühendust toega.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Ütle Merale, kus elad, et voog käivitada.",
     "statsStories_one": "{{formatted}} lugu sinu jaoks,",
     "statsStories_other": "{{formatted}} lugu sinu jaoks,",
-    "statsSyncStories_one": "{{formatted}} lugu sinu jaoks seni.",
-    "statsSyncStories_other": "{{formatted}} lugu sinu jaoks seni.",
     "newStoriesPill_one": "{{count}} uus lugu",
     "newStoriesPill_other": "{{count}} uut lugu",
     "newStoriesPillA11y_one": "Näita {{count}} uut lugu",
@@ -3393,7 +3387,6 @@
     "failed": "Keele {{language}} allalaadimine ebaõnnestus"
   },
   "sheets": {
-    "addAnother": "Lisa veel üks",
     "following": "Jälgid teemat {{story}}",
     "somethingElse": "Midagi muud?",
     "alreadyFollowingIn": "Juba jälgid lugu <story>{{name}}</story>",

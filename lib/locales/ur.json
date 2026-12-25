@@ -210,10 +210,6 @@
     "noFactsBody": "میرا بٹن دبائیں اور اسے اپنی زندگی کے بارے میں بتائیں۔ یہ وہ خبریں ڈھونڈ لاتا ہے جو آپ پر اثر ڈالتی ہیں۔",
     "noteWait": "براہ کرم انتظار کریں جب تک میرا وجہ لکھتا ہے۔",
     "opened": "کھولا گیا",
-    "statsSyncAnalysing_one": "{{formatted}} مضمون آپ کے لیے تجزیہ ہو رہا ہے،",
-    "statsSyncAnalysing_other": "{{formatted}} مضامین آپ کے لیے تجزیہ ہو رہے ہیں،",
-    "statsSyncFrom_one": "پچھلے 24 گھنٹوں میں شائع ہونے والے {{formatted}} میں سے۔",
-    "statsSyncFrom_other": "پچھلے 24 گھنٹوں میں شائع ہونے والے {{formatted}} میں سے۔",
     "statsZeroFetched": "میرا ابھی تک کوئی مضمون حاصل نہیں کر سکا۔ یہ کوشش جاری رکھے گا۔ اگر ایسا بار بار ہو تو سپورٹ سے رابطہ کریں۔",
     "statsZeroAnalysedTail": "لیکن میرا ابھی تک آپ کے لیے کوئی تجزیہ نہیں کر سکا۔ یہ کوشش جاری رکھے گا۔ اگر ایسا بار بار ہو تو سپورٹ سے رابطہ کریں۔",
     "statsZeroRelevantTail": "لیکن ابھی تک کوئی متعلقہ نہیں لگ رہا۔ اپنی پروفائل دیکھیں یا سپورٹ سے رابطہ کریں۔",
@@ -307,8 +303,6 @@
     "homeChipHint": "اپنی فیڈ شروع کرنے کے لیے میرا کو بتائیں کہ آپ کہاں رہتے ہیں۔",
     "statsStories_one": "آپ کے لیے {{formatted}} کہانی،",
     "statsStories_other": "آپ کے لیے {{formatted}} کہانیاں،",
-    "statsSyncStories_one": "اب تک آپ کے لیے {{formatted}} کہانی ہے۔",
-    "statsSyncStories_other": "اب تک آپ کے لیے {{formatted}} کہانیاں ہیں۔",
     "newStoriesPill_one": "{{count}} نئی کہانی",
     "newStoriesPill_other": "{{count}} نئی کہانیاں",
     "newStoriesPillA11y_one": "{{count}} نئی کہانی دکھائیں",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} ڈاؤن لوڈ نہیں ہو سکی"
   },
   "sheets": {
-    "addAnother": "ایک اور شامل کریں",
     "following": "{{story}} کی پیروی کی جا رہی ہے",
     "somethingElse": "کچھ اور؟",
     "alreadyFollowingIn": "پہلے سے <story>{{name}}</story> میں فالو کر رہے ہیں",

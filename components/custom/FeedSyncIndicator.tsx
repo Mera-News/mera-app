@@ -129,17 +129,23 @@ const BLOCKED_SYNC_MS = 10_000;
  *  none could start. A run still going past the wait shows as processing, so it is never cut short. */
 export function useFeedSyncAttempted(): boolean {
     const ended = useSchedulerStore((s) => ENDED.has(s.taskCurrentStatus[FEED_SYNC_TASK]));
+    const blocked = useSyncBlocked(!ended);
+    return ended || blocked;
+}
+
+/** True once a sync has been waited for that long online, with none to show. */
+export function useSyncBlocked(waiting: boolean): boolean {
     const online = useNetworkStore((s) => s.isConnected);
     const [blocked, setBlocked] = useState(false);
     useEffect(() => {
-        if (ended || !online) return undefined;
+        if (!waiting || !online) return undefined;
         const id = setTimeout(() => setBlocked(true), BLOCKED_SYNC_MS);
         return () => {
             clearTimeout(id);
             setBlocked(false);
         };
-    }, [ended, online]);
-    return ended || blocked;
+    }, [waiting, online]);
+    return blocked;
 }
 
 export interface FeedSyncRefresh {

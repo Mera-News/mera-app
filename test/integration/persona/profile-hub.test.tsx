@@ -80,7 +80,11 @@ it('keeps the blocked notice on top', async () => {
 });
 
 it('lists all 30 facts with one pass, newest first, and opens one', async () => {
-    for (let i = 0; i < 30; i++) await addFact(`Fact number ${i}`);
+    // Apart in time: the list sorts by it, and a shared millisecond falls back to the random id.
+    for (let i = 0; i < 30; i++) {
+        await addFact(`Fact number ${i}`);
+        await new Promise((r) => setTimeout(r, 2));
+    }
     await render(<ProfileHub header={header} active />);
     await waitFor(() => screen.getByText('Fact number 29'), { timeout: 10_000 });
     // No fold: the oldest is a scroll away. Jest has no layout, so the list is told its size.

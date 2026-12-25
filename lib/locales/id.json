@@ -169,10 +169,6 @@
     "noFactsBody": "Ketuk tombol Mera dan ceritakan tentang hidup Anda. Mera akan menemukan berita yang berdampak pada Anda.",
     "noteWait": "Mohon tunggu sementara Mera menulis alasannya.",
     "opened": "Dibuka",
-    "statsSyncAnalysing_one": "{{formatted}} artikel sedang dianalisis untuk Anda,",
-    "statsSyncAnalysing_other": "{{formatted}} artikel sedang dianalisis untuk Anda,",
-    "statsSyncFrom_one": "dari {{formatted}} yang diterbitkan dalam 24 jam terakhir.",
-    "statsSyncFrom_other": "dari {{formatted}} yang diterbitkan dalam 24 jam terakhir.",
     "statsZeroFetched": "Mera belum bisa mengambil artikel apa pun. Mera akan terus mencoba. Jika hal ini terus terjadi, hubungi dukungan.",
     "statsZeroAnalysedTail": "tetapi Mera belum bisa menganalisisnya untuk Anda. Mera akan terus mencoba. Jika hal ini terus terjadi, hubungi dukungan.",
     "statsZeroRelevantTail": "tetapi belum ada yang terlihat relevan. Tinjau profil Anda atau hubungi dukungan.",
@@ -256,8 +252,6 @@
     "homeChipHint": "Beri tahu Mera tempat tinggal Anda untuk memulai feed Anda.",
     "statsStories_zero": "belum ada cerita untuk Anda,",
     "statsStories_other": "{{formatted}} cerita untuk Anda,",
-    "statsSyncStories_zero": "Belum ada cerita untuk Anda.",
-    "statsSyncStories_other": "{{formatted}} cerita untuk Anda sejauh ini.",
     "newStoriesPill_one": "{{count}} berita baru",
     "newStoriesPill_other": "{{count}} berita baru",
     "newStoriesPillA11y_one": "Tampilkan {{count}} berita baru",
@@ -3369,7 +3363,6 @@
     "failed": "{{language}} tidak terunduh"
   },
   "sheets": {
-    "addAnother": "Tambah lagi",
     "following": "Mengikuti {{story}}",
     "somethingElse": "Yang lain?",
     "alreadyFollowingIn": "Sudah mengikuti di <story>{{name}}</story>",

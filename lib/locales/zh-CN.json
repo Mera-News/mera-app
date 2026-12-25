@@ -169,10 +169,6 @@
     "noFactsBody": "点按梅拉按钮，告诉梅拉你的生活。它会找出影响你的新闻。",
     "noteWait": "请稍候，梅拉正在撰写推荐理由。",
     "opened": "已打开",
-    "statsSyncAnalysing_one": "正在为你分析 {{formatted}} 篇文章，",
-    "statsSyncAnalysing_other": "正在为你分析 {{formatted}} 篇文章，",
-    "statsSyncFrom_one": "来自过去24小时内发布的 {{formatted}} 篇。",
-    "statsSyncFrom_other": "来自过去24小时内发布的 {{formatted}} 篇。",
     "statsZeroFetched": "梅拉还没能获取任何文章。它会继续尝试。如果这种情况持续发生，请联系支持团队。",
     "statsZeroAnalysedTail": "但梅拉暂时还无法为你分析任何文章。它会继续尝试。如果这种情况持续发生，请联系支持团队。",
     "statsZeroRelevantTail": "但暂时还没有相关内容。请检查你的资料，或联系支持团队。",
@@ -256,8 +252,6 @@
     "homeChipHint": "告诉梅拉您住在哪里，开始您的动态。",
     "statsStories_zero": "暂时还没有为你挑选的报道，",
     "statsStories_other": "为你挑选的 {{formatted}} 条报道，",
-    "statsSyncStories_zero": "暂时还没有为你挑选的报道。",
-    "statsSyncStories_other": "目前已为你挑出 {{formatted}} 条报道。",
     "newStoriesPill_one": "{{count}} 条新内容",
     "newStoriesPill_other": "{{count}} 条新内容",
     "newStoriesPillA11y_one": "显示 {{count}} 条新内容",
@@ -3369,7 +3363,6 @@
     "failed": "{{language}}未能下载"
   },
   "sheets": {
-    "addAnother": "再添加一个",
     "following": "正在关注{{story}}",
     "somethingElse": "还有别的吗？",
     "alreadyFollowingIn": "已在 <story>{{name}}</story> 中关注",

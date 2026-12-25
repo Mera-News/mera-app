@@ -173,10 +173,6 @@
     "noFactsBody": "Appuyez sur le bouton Mera et parlez-moi de votre vie. Je trouve les actualités qui vous concernent.",
     "noteWait": "Veuillez patienter pendant que Mera rédige la raison.",
     "opened": "Ouvert",
-    "statsSyncAnalysing_one": "{{formatted}} article est en cours d'analyse pour vous,",
-    "statsSyncAnalysing_other": "{{formatted}} articles sont en cours d'analyse pour vous,",
-    "statsSyncFrom_one": "sur {{formatted}} publié au cours des 24 dernières heures.",
-    "statsSyncFrom_other": "sur {{formatted}} publiés au cours des 24 dernières heures.",
     "statsZeroFetched": "Mera n'a pas encore pu récupérer d'articles. Mera continuera d'essayer. Si cela continue, contactez le support.",
     "statsZeroAnalysedTail": "mais Mera n'a pas encore pu en analyser pour vous. Mera continuera d'essayer. Si cela continue, contactez le support.",
     "statsZeroRelevantTail": "mais aucun ne semble pertinent pour l'instant. Vérifiez votre profil ou contactez le support.",
@@ -274,9 +270,6 @@
     "statsStories_zero": "aucune histoire retenue pour vous pour l'instant,",
     "statsStories_one": "{{formatted}} histoire retenue pour vous,",
     "statsStories_other": "{{formatted}} histoires retenues pour vous,",
-    "statsSyncStories_zero": "Aucune histoire retenue pour vous pour l'instant.",
-    "statsSyncStories_one": "Pour l'instant, {{formatted}} histoire est retenue pour vous.",
-    "statsSyncStories_other": "Pour l'instant, {{formatted}} histoires sont retenues pour vous.",
     "newStoriesPill_one": "{{count}} nouvel article",
     "newStoriesPill_other": "{{count}} nouveaux articles",
     "newStoriesPillA11y_one": "Afficher {{count}} nouvel article",
@@ -3408,7 +3401,6 @@
     "failed": "{{language}} n'a pas été téléchargé"
   },
   "sheets": {
-    "addAnother": "En ajouter un autre",
     "following": "Vous suivez {{story}}",
     "somethingElse": "Autre chose ?",
     "alreadyFollowingIn": "Vous suivez déjà <story>{{name}}</story>",

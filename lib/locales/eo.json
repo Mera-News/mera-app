@@ -210,10 +210,6 @@
     "noFactsBody": "Tuŝu la butonon Mera kaj rakontu al ĝi pri via vivo. Ĝi trovas la novaĵojn, kiuj koncernas vin.",
     "noteWait": "Bonvolu atendi, dum Mera skribas la kialon.",
     "opened": "Malfermita",
-    "statsSyncAnalysing_one": "{{formatted}} artikolo estas analizata por vi,",
-    "statsSyncAnalysing_other": "{{formatted}} artikoloj estas analizataj por vi,",
-    "statsSyncFrom_one": "el {{formatted}} aperinta en la lastaj 24 horoj.",
-    "statsSyncFrom_other": "el {{formatted}} aperintaj en la lastaj 24 horoj.",
     "statsZeroFetched": "Mera ankoraŭ ne povis akiri iujn artikolojn. Ĝi daŭre provos. Se tio daŭre okazas, kontaktu subtenon.",
     "statsZeroAnalysedTail": "sed Mera ankoraŭ ne povis analizi iujn por vi. Ĝi daŭre provos. Se tio daŭre okazas, kontaktu subtenon.",
     "statsZeroRelevantTail": "sed neniu ankoraŭ ŝajnas grava. Kontrolu vian profilon aŭ kontaktu subtenon.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Diru al Mera kie vi loĝas por komenci vian fluon.",
     "statsStories_one": "{{formatted}} rakonto por vi,",
     "statsStories_other": "{{formatted}} rakontoj por vi,",
-    "statsSyncStories_one": "{{formatted}} rakonto por vi ĝis nun.",
-    "statsSyncStories_other": "{{formatted}} rakontoj por vi ĝis nun.",
     "newStoriesPill_one": "{{count}} nova rakonto",
     "newStoriesPill_other": "{{count}} novaj rakontoj",
     "newStoriesPillA11y_one": "Montru {{count}} novan rakonton",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} ne elŝutiĝis"
   },
   "sheets": {
-    "addAnother": "Aldoni alian",
     "following": "Sekvante {{story}}",
     "somethingElse": "Io alia?",
     "alreadyFollowingIn": "Jam sekvata en <story>{{name}}</story>",

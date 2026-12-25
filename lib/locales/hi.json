@@ -169,10 +169,6 @@
     "noFactsBody": "मेरा ऐप बटन दबाएं और उसे अपनी ज़िंदगी के बारे में बताएं। वह आप पर असर डालने वाली खबरें ढूंढता है।",
     "noteWait": "मेरा ऐप कारण लिख रहा है, कृपया तब तक रुकें।",
     "opened": "खोला गया",
-    "statsSyncAnalysing_one": "{{formatted}} लेख आपके लिए विश्लेषित किया जा रहा है,",
-    "statsSyncAnalysing_other": "{{formatted}} लेख आपके लिए विश्लेषित किए जा रहे हैं,",
-    "statsSyncFrom_one": "पिछले 24 घंटों में प्रकाशित {{formatted}} में से।",
-    "statsSyncFrom_other": "पिछले 24 घंटों में प्रकाशित {{formatted}} में से।",
     "statsZeroFetched": "मेरा ऐप अभी तक कोई लेख नहीं ला सका। वह कोशिश करता रहेगा। अगर ऐसा बार-बार हो, तो सहायता टीम से संपर्क करें।",
     "statsZeroAnalysedTail": "लेकिन मेरा ऐप अभी आपके लिए कोई लेख विश्लेषित नहीं कर सका। वह कोशिश करता रहेगा। अगर ऐसा बार-बार हो, तो सहायता टीम से संपर्क करें।",
     "statsZeroRelevantTail": "लेकिन अभी कोई भी खबर आपके लिए प्रासंगिक नहीं लग रही। अपनी प्रोफ़ाइल की समीक्षा करें या सहायता टीम से संपर्क करें।",
@@ -268,9 +264,6 @@
     "statsStories_zero": "अभी आपके लिए कोई स्टोरी नहीं चुनी गई,",
     "statsStories_one": "{{formatted}} स्टोरी आपके लिए चुनी गई,",
     "statsStories_other": "{{formatted}} स्टोरीज़ आपके लिए चुनी गईं,",
-    "statsSyncStories_zero": "आपके लिए अभी कोई स्टोरी नहीं है।",
-    "statsSyncStories_one": "अभी तक आपके लिए {{formatted}} स्टोरी चुनी गई है।",
-    "statsSyncStories_other": "अभी तक आपके लिए {{formatted}} स्टोरीज़ चुनी गई हैं।",
     "newStoriesPill_one": "{{count}} नई स्टोरी",
     "newStoriesPill_other": "{{count}} नई स्टोरियां",
     "newStoriesPillA11y_one": "{{count}} नई स्टोरी दिखाएं",
@@ -3397,7 +3390,6 @@
     "failed": "{{language}} डाउनलोड नहीं हो सका"
   },
   "sheets": {
-    "addAnother": "एक और जोड़ें",
     "following": "{{story}} को फ़ॉलो कर रहे हैं",
     "somethingElse": "कुछ और?",
     "alreadyFollowingIn": "<story>{{name}}</story> में पहले से फ़ॉलो कर रहे हैं",

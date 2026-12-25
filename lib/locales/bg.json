@@ -210,10 +210,6 @@
     "noFactsBody": "Докосни бутона Мера и ѝ разкажи за живота си. Тя ще намери новините, които те засягат.",
     "noteWait": "Моля, почакай, докато Мера пише причината.",
     "opened": "Отворено",
-    "statsSyncAnalysing_one": "{{formatted}} статия се анализира за теб,",
-    "statsSyncAnalysing_other": "{{formatted}} статии се анализират за теб,",
-    "statsSyncFrom_one": "от {{formatted}} статия, публикувана през последните 24 часа.",
-    "statsSyncFrom_other": "от {{formatted}} статии, публикувани през последните 24 часа.",
     "statsZeroFetched": "Мера още не успя да вземе нито една статия. Ще продължи да опитва. Ако това продължава, свържи се с поддръжката.",
     "statsZeroAnalysedTail": "но Мера още не успя да анализира нито една за теб. Ще продължи да опитва. Ако това продължава, свържи се с поддръжката.",
     "statsZeroRelevantTail": "но още нито една не изглежда подходяща. Провери профила си или се свържи с поддръжката.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Кажи на Мера къде живееш, за да започне емисията ти.",
     "statsStories_one": "{{formatted}} история за теб,",
     "statsStories_other": "{{formatted}} истории за теб,",
-    "statsSyncStories_one": "{{formatted}} история за теб досега.",
-    "statsSyncStories_other": "{{formatted}} истории за теб досега.",
     "newStoriesPill_one": "{{count}} нова история",
     "newStoriesPill_other": "{{count}} нови истории",
     "newStoriesPillA11y_one": "Покажи {{count}} нова история",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} не се изтегли"
   },
   "sheets": {
-    "addAnother": "Добави още един",
     "following": "Следиш {{story}}",
     "somethingElse": "Нещо друго?",
     "alreadyFollowingIn": "Вече следваш в <story>{{name}}</story>",

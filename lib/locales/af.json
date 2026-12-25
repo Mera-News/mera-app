@@ -210,10 +210,6 @@
     "noFactsBody": "Tik op die Mera-knoppie en vertel dit van jou lewe. Dit vind die nuus wat jou raak.",
     "noteWait": "Wag asseblief terwyl Mera die rede skryf.",
     "opened": "Oop",
-    "statsSyncAnalysing_one": "{{formatted}} artikel word vir jou ontleed,",
-    "statsSyncAnalysing_other": "{{formatted}} artikels word vir jou ontleed,",
-    "statsSyncFrom_one": "uit {{formatted}} wat in die laaste 24 uur gepubliseer is.",
-    "statsSyncFrom_other": "uit {{formatted}} wat in die laaste 24 uur gepubliseer is.",
     "statsZeroFetched": "Mera kon nog geen artikels haal nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
     "statsZeroAnalysedTail": "maar Mera kon nog geen vir jou ontleed nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
     "statsZeroRelevantTail": "maar niks lyk nog relevant nie. Hersien jou profiel of kontak ondersteuning.",
@@ -307,8 +303,6 @@
     "homeChipHint": "Vertel Mera waar jy woon om jou Nuusvoer te begin.",
     "statsStories_one": "{{formatted}} storie vir jou,",
     "statsStories_other": "{{formatted}} stories vir jou,",
-    "statsSyncStories_one": "{{formatted}} storie vir jou tot dusver.",
-    "statsSyncStories_other": "{{formatted}} stories vir jou tot dusver.",
     "newStoriesPill_one": "{{count}} nuwe storie",
     "newStoriesPill_other": "{{count}} nuwe stories",
     "newStoriesPillA11y_one": "Wys {{count}} nuwe storie",
@@ -3393,7 +3387,6 @@
     "failed": "{{language}} kon nie afgelaai word nie"
   },
   "sheets": {
-    "addAnother": "Voeg nog een by",
     "following": "Volg {{story}}",
     "somethingElse": "Iets anders?",
     "alreadyFollowingIn": "Jy volg reeds in <story>{{name}}</story>",
