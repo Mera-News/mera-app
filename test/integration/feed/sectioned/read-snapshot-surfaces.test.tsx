@@ -1,4 +1,4 @@
-// The Sectioned view, fact feed and fact page build their read snapshot from the persisted card
+// The facts' cards and the fact page build their read snapshot from the persisted card
 // state (D21): an unread High at 3 days stays in the window, a viewed one does not.
 import { act, renderHook } from '@testing-library/react-native';
 import { resetFeedViewPrefs } from '@/components/custom/feed/feed-view-prefs';

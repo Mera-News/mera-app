@@ -9,9 +9,9 @@ import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import { useFactStories } from '@/components/custom/for-you/useFactStories';
 import MeraLogo from '@/components/custom/MeraLogo';
-import { openSectionedFeed } from '@/components/custom/feed/feed-view-prefs';
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import { clearHeaderBottom, reportHeaderBottom } from '@/components/custom/nav/current-surface';
+import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { useHubFacts } from '@/components/custom/you/use-hub-data';
 import { Group, GroupLabel, Row } from '@/components/custom/you/rows';
@@ -462,7 +462,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                             />
                         </View>
                     }
-                    onBack={() => (router.canGoBack() ? router.back() : openSectionedFeed())}
+                    onBack={() => (router.canGoBack() ? router.back() : navigateToPage('feed'))}
                     rightAction={
                         <Pressable
                             testID="fact-menu"

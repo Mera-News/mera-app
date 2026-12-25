@@ -216,7 +216,7 @@ export function useScopeArticleList({
     // calls, so both entry points share one guard and one spinner.
     const listRef = useRef<Animated.FlatList<TopHeadline>>(null);
     // UI-thread shared value (not a plain ref) — set inside the worklet tick
-    // handler below, same as DashboardSectionsFeed's `lastOffsetShared`.
+    // handler below.
     const lastOffsetShared = useSharedValue(0);
     // The tab's re-tap reaches only the visible page (TabPages, page-scroll).
     usePageScrollTarget(listRef, {

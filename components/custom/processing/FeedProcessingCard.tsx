@@ -18,9 +18,8 @@ import { useProcessingSnapshot } from './use-processing-snapshot';
  *
  * ## It is EXACTLY `PROCESSING_CARD_HEIGHT`, and that is not decoration
  *
- * This view lives inside a list under `maintainVisibleContentPosition`, and
- * `for-you/DashboardSectionsFeed.tsx` carries a written record of a
- * pull-to-refresh bug traced to MVCP interacting with constant re-derivation. A
+ * This view lives inside a list under `maintainVisibleContentPosition`, where a
+ * pull-to-refresh bug was traced to MVCP interacting with constant re-derivation. A
  * list item whose height changes as it loads re-opens that bug class. So: a
  * fixed height, never a `minHeight`, no `layout` transition, and a
  * `numberOfLines` clamp on every string inside so the longest locale cannot

@@ -77,7 +77,7 @@ afterEach(() => resetStatusCard());
 it('collapsed, the bar says the story count and shows the chip, with no counts sentence', async () => {
   await render(<DashboardStatsCard testID="feed-status-card" />);
   expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent('19 stories for you');
-  expect(screen.getByTestId('feed-view-chip-slot', H)).toBeTruthy();
+  expect(screen.getByTestId('feed-show-toggle', H)).toBeTruthy();
   expect(screen.getByTestId('feed-status-card-toggle')).toHaveProp('accessibilityState', { expanded: false });
   // The details stay mounted but hidden from accessibility while shut.
   expect(screen.queryByText(/were published/)).toBeNull();
@@ -149,4 +149,13 @@ it('the normal line is one line too', async () => {
   await render(<DashboardStatsCard testID="feed-status-card" />);
   expect(screen.getByTestId('feed-status-lead', H)).toHaveProp('numberOfLines', 1);
   expect(screen.queryByTestId('feed-status-message', H)).toBeNull();
+});
+
+// The sentence gives way first (flex 1, one line); the chip keeps its width up to 60 % of the bar,
+// and its label does not grow with the reader's text size.
+it('a long sentence and the largest text leave the chip whole', async () => {
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  const slot = StyleSheet.flatten(screen.getByTestId('feed-bar-show', H).props.style);
+  expect(slot).toMatchObject({ flexShrink: 0, maxWidth: '60%' });
+  expect(screen.getByText('All', H).props).toMatchObject({ numberOfLines: 1, maxFontSizeMultiplier: 1 });
 });

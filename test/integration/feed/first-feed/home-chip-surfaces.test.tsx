@@ -11,7 +11,7 @@ jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: ()
 beforeAll(initI18nEn);
 
 it('FeedNoFacts offers the chip with its hint', async () => {
-  await render(<FeedNoFacts view="continuous" />);
+  await render(<FeedNoFacts />);
   expect(await screen.findByTestId('home-country-chip')).toBeTruthy();
   expect(screen.getByText('Tell Mera where you live to start your feed.')).toBeTruthy();
   expect(screen.getByText('I live in the Netherlands')).toBeTruthy();

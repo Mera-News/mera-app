@@ -8,6 +8,7 @@ import { View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import FeedScreen from '@/components/custom/feed/FeedScreen';
+import { setFeedShow, useFeedViewPrefs } from '@/components/custom/feed/feed-view-prefs';
 import { newFeedRowSession } from '@/components/custom/feed/feed-row-display';
 import { setNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
 import type { FeedListItem } from '@/lib/stores/feed-list-selector';
@@ -266,6 +267,14 @@ it('only a leaving card carries a zIndex, so iOS keeps the list anchored on the 
   const cellStyle = screen.getByTestId('feed-list').props.CellRendererComponentStyle as (a: { item: { id: string }; index: number }) => { zIndex: number } | undefined;
   expect(cellStyle({ item: pick, index: 0 })).toBeUndefined();
   expect(cellStyle({ item: u1, index: 1 })?.zIndex).toBeGreaterThan(0);
+});
+
+it('Show all articles on the empty picks list puts Show on All', async () => {
+  setFeedShow('picks');
+  feed({ listData: [], picksCount: 0, show: 'picks' });
+  await show();
+  await fireEvent.press(screen.getByTestId('feed-show-empty-show-all'));
+  expect(useFeedViewPrefs.getState().show).toBe('all');
 });
 
 it('no Discarded section when nothing is discarded', async () => {

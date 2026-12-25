@@ -22,8 +22,8 @@ const PROCESSING_STAGE_COUNT = STAGE_IDS.length;
  * `minHeight`.
  *
  * The Feed is an insert-only list under `maintainVisibleContentPosition` that
- * grows upward, and `DashboardSectionsFeed.tsx` carries a written record of a
- * pull-to-refresh bug traced to MVCP interacting with constant re-derivation. A
+ * grows upward, and a
+ * pull-to-refresh bug was traced to MVCP interacting with constant re-derivation. A
  * list item whose height changes as it loads re-opens that bug class, so every
  * string inside this card carries a `numberOfLines` clamp and the rotating
  * headline sits in a fixed two-line box: the longest locale must not be able to

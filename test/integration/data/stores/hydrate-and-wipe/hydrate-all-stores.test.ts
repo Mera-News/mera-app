@@ -106,7 +106,6 @@ async function seedEverySetting(): Promise<void> {
   );
   await setSetting('nav_order_world', JSON.stringify(['country:DE', 'world']));
   await setSetting('mera_button_corner', 'tl');
-  await setSetting('feed_view', 'sectioned');
   await setSetting('feed_minimap', 'true');
   await setSetting('feed_algo', JSON.stringify({ autoInsert: false, keepDays: 3 }));
   await setSetting('backup_cadence', 'daily');
@@ -146,7 +145,6 @@ describe('hydrateAllStores: seeded settings come back', () => {
     expect(usePageOrderStore.getState()).toMatchObject({ stored: ['country:DE', 'world'], hydrated: true });
     expect(useMeraCornerStore.getState()).toMatchObject({ corner: 'tl', hydrated: true });
     expect(useFeedViewPrefs.getState()).toMatchObject({
-      view: 'sectioned',
       minimap: true,
       // The stored field; a field an older build wrote is ignored.
       algo: { autoInsert: false },

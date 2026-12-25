@@ -1243,8 +1243,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   }, [partitionSnapshot, listData, show, t, appLanguage, rowNode]);
 
   // Compose the collapsible-header handler with a scroll-tick notifier (drives
-  // deferred TranslatableDynamic translation as items enter the viewport) —
-  // mirrors DashboardSectionsFeed's composition.
+  // deferred TranslatableDynamic translation as items enter the viewport).
   const tickHandler = useAnimatedScrollHandler({
     onScroll: (e) => {
       // Only a real offset change ticks: a programmatic setContentOffset to

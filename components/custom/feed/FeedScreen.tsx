@@ -130,8 +130,7 @@ import { planRatio, useReadingPlans } from '@/lib/subscription/reading-plans';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 
-/** Gap between the collapsing header's bottom edge and the first card.
- *  Matches the Interests page's (`DashboardSectionsFeed`, +12). */
+/** Gap between the collapsing header's bottom edge and the first card. */
 const CONTENT_TOP_GAP = PAGE_CONTENT_GAP;
 
 /** The Discarded section's toggle row, after every story. Not a story: told apart by identity,
@@ -147,9 +146,8 @@ const LEAVING_Z = { zIndex: 1 } as const;
 // ── Arrival transition ──────────────────────────────────────────────────────
 //
 // ENTERING ONLY. No `exiting` and no `layout` on a list item: a layout
-// animation under `maintainVisibleContentPosition` is how the pull-to-refresh
-// bug class documented in `for-you/DashboardSectionsFeed.tsx` gets re-opened,
-// and the feed is insert-only anyway, so nothing ever leaves mid-session.
+// animation under `maintainVisibleContentPosition` re-opens a pull-to-refresh
+// bug class (the list jumps as it re-derives), and the feed is insert-only anyway, so nothing ever leaves mid-session.
 //
 // It fires for CARDS THAT JUST ARRIVED and for nothing else. A FlatList mounts
 // and unmounts cells as the reader scrolls, so an unconditional `entering`
@@ -606,7 +604,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     [onListHeaderLayout],
   );
   const headerNode = useMemo(() => {
-    const item = noFacts ? <FeedNoFacts view="continuous" /> : cardItem;
+    const item = noFacts ? <FeedNoFacts /> : cardItem;
     if (!item && !processingOnTop) return null;
     return (
       <View onLayout={onHeaderLayout}>
@@ -709,9 +707,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         contentContainerStyle={{
           // `headerHeight` alone puts the first card flush against the header's
           // bottom edge — on a fresh launch the top card reads as if it is part
-          // of the header. Interests (+12) and World (+8) carry the same
-          // kind of gap; matching Interests keeps the Feed tab's pages
-          // identical at the top.
+          // of the header.
           paddingTop: headerHeight + topGap,
           // Sides set separately, never with paddingHorizontal: the minimap
           // inset must not depend on which of the two Yoga lets win. The

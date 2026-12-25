@@ -194,19 +194,18 @@ describe('clearAllStores: module mirrors', () => {
     const algo = { autoInsert: false };
     await setSetting('feed_algo', JSON.stringify(algo));
     await loadFeedViewPrefs();
-    expect(useFeedViewPrefs.getState()).toEqual({ view: 'sectioned', minimap: true, show: 'picks', algo });
+    expect(useFeedViewPrefs.getState()).toEqual({ minimap: true, show: 'picks', algo });
 
     await clearAllStores();
     expect(useFeedViewPrefs.getState()).toEqual({
-      view: 'continuous',
       minimap: false,
       show: 'all',
       algo: { autoInsert: true },
     });
 
-    await setSetting('feed_view', 'sectioned');
+    await setSetting('feed_show', 'picks');
     await loadFeedViewPrefs();
-    expect(useFeedViewPrefs.getState().view).toBe('sectioned');
+    expect(useFeedViewPrefs.getState().show).toBe('picks');
   });
 
   it('clears the last-known subscription tier', async () => {

@@ -7,7 +7,7 @@ import { Platform } from 'react-native';
 import React from 'react';
 import ReadHoldUpgradeButton from '@/components/custom/for-you/ReadHoldUpgradeButton';
 import { FeedStatusActions } from '@/components/custom/for-you/FeedStatusDetails';
-import { resetFeedViewPrefs, setFeedShow, setFeedView } from '@/components/custom/feed/feed-view-prefs';
+import { resetFeedViewPrefs, setFeedShow, useFeedViewPrefs } from '@/components/custom/feed/feed-view-prefs';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
@@ -104,18 +104,12 @@ describe('the level-2 actions at the hold', () => {
         expect(view.queryByTestId('feed-status-see-plans')).toBeNull();
     });
 
-    it('offer Show all articles under Mera\'s picks and the Sectioned view, not under All', async () => {
+    it('offers Show all articles under Mera\'s picks, not under All, and it puts Show on All', async () => {
         const view = await render(<FeedStatusActions mode="limited" />);
         expect(view.queryByTestId('feed-status-show-all')).toBeNull();
-        for (const apply of [() => setFeedShow('picks')]) {
-            resetFeedViewPrefs();
-            apply();
-            await view.rerender(<FeedStatusActions mode="limited" />);
-            expect(view.getByTestId('feed-status-show-all')).toBeTruthy();
-        }
-        resetFeedViewPrefs();
-        setFeedView('sectioned');
+        setFeedShow('picks');
         await view.rerender(<FeedStatusActions mode="limited" />);
-        expect(view.getByTestId('feed-status-show-all')).toBeTruthy();
+        await fireEvent.press(view.getByTestId('feed-status-show-all'));
+        expect(useFeedViewPrefs.getState().show).toBe('all');
     });
 });

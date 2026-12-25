@@ -19,7 +19,7 @@ beforeAll(initI18nEn);
 beforeEach(() => useFloatingChatStore.getState().collapse());
 
 it('opens the Mera chat', async () => {
-    await render(<FeedNoFacts view="continuous" />);
+    await render(<FeedNoFacts />);
     expect(useFloatingChatStore.getState().isExpanded).toBe(false);
 
     await fireEvent.press(screen.getByTestId('feed-no-facts-mera'));
@@ -29,7 +29,7 @@ it('opens the Mera chat', async () => {
 });
 
 it('the example profile under the card opens the same chat', async () => {
-    await render(<FeedNoFacts view="continuous" />);
+    await render(<FeedNoFacts />);
     expect(screen.getByTestId('chat-sample-profile')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('feed-no-facts-sample'));

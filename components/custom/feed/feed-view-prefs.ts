@@ -1,8 +1,7 @@
 // The Feed's reading preferences, kept on this phone (settings rows):
-//   feed_view     'continuous' | 'sectioned'  the View chip (FinalFeed #3)
 //   feed_minimap  'true' | absent             Settings > Display > Minimap
-//   feed_show     'all' | 'picks'             the View chip's Show section
-//                 (Continuous only). 'unread' and 'discarded' are never
+//   feed_show     'all' | 'picks'             the Feed bar's Show chip.
+//                 'unread' and 'discarded' are never
 //                 written: they last until the next cold launch, which opens
 //                 on All (owner, R7).
 //   feed_algo     JSON FeedAlgoPrefs           Settings > Feed algorithm
@@ -11,8 +10,8 @@
 //
 // None is a counter (invariant 9). All are backed up with the other
 // preferences. `loadFeedViewPrefs` is awaited by the startup gate beside the
-// page orders, so the Feed never opens Continuous and then jumps to
-// Sectioned. `resetFeedViewPrefs` runs in clearAllStores: the database reset
+// page orders, so the Feed never opens on All and then jumps to Mera's
+// picks. `resetFeedViewPrefs` runs in clearAllStores: the database reset
 // takes the rows, not this memory.
 
 import type { FeedShow, FeedShowCount } from '@/components/custom/feed/not-read-tail';
@@ -25,21 +24,18 @@ import {
 import logger from '@/lib/logger';
 import { create } from 'zustand';
 
-export type FeedView = 'continuous' | 'sectioned';
 export type { FeedShow };
 
-const FEED_VIEW_SETTING_KEY = 'feed_view';
 const FEED_MINIMAP_SETTING_KEY = 'feed_minimap';
 const FEED_SHOW_SETTING_KEY = 'feed_show';
 
 interface FeedViewPrefsState {
-  view: FeedView;
   minimap: boolean;
   show: FeedShow;
   algo: FeedAlgoPrefs;
 }
 
-const DEFAULTS: FeedViewPrefsState = { view: 'continuous', minimap: false, show: 'all', algo: FEED_ALGO_DEFAULTS };
+const DEFAULTS: FeedViewPrefsState = { minimap: false, show: 'all', algo: FEED_ALGO_DEFAULTS };
 
 /** Each Show option's name. */
 export const FEED_SHOW_LABEL_KEY = {
@@ -51,13 +47,12 @@ export const FEED_SHOW_LABEL_KEY = {
 
 export const useFeedViewPrefs = create<FeedViewPrefsState>()(() => DEFAULTS);
 
-export const useFeedView = (): FeedView => useFeedViewPrefs((s) => s.view);
 export const useFeedMinimap = (): boolean => useFeedViewPrefs((s) => s.minimap);
 export const useFeedShow = (): FeedShow => useFeedViewPrefs((s) => s.show);
 export const useFeedAlgo = (): FeedAlgoPrefs => useFeedViewPrefs((s) => s.algo);
 
-/** Each Show option's card count, published by the mounted Continuous list
- *  for the View chip's menu (null while it is not mounted). Never `discarded`:
+/** Each Show option's card count, published by the mounted Feed list
+ *  for the Show chip (null while it is not mounted). Never `discarded`:
  *  discarded stories show only at the end of the Feed, never as a Show option.
  *  Never stored. */
 export type FeedShowCounts = Partial<Record<FeedShow, FeedShowCount>>;
@@ -68,11 +63,6 @@ export const useFeedShowCounts = (): FeedShowCounts | null => useFeedShowCountsS
 
 export function setFeedShowCounts(counts: FeedShowCounts | null): void {
   useFeedShowCountsStore.setState({ counts });
-}
-
-/** Unknown or absent reads as the default, so an older or newer row is safe. */
-function parseFeedView(raw: string | null | undefined): FeedView {
-  return raw === 'sectioned' ? 'sectioned' : 'continuous';
 }
 
 /** Only 'picks' is kept across launches; anything else opens on All. */
@@ -96,15 +86,13 @@ export function loadFeedViewPrefs(): Promise<void> {
   loadPromise = (async () => {
     try {
       const { getSetting } = settings();
-      const [view, minimap, show, algo] = await Promise.all([
-        getSetting(FEED_VIEW_SETTING_KEY),
+      const [minimap, show, algo] = await Promise.all([
         getSetting(FEED_MINIMAP_SETTING_KEY),
         getSetting(FEED_SHOW_SETTING_KEY),
         getSetting(FEED_ALGO_SETTING_KEY),
       ]);
       if (started !== generation) return;
       useFeedViewPrefs.setState({
-        view: parseFeedView(view),
         minimap: minimap === 'true',
         show: parseFeedShow(show),
         algo: parseFeedAlgo(algo),
@@ -122,12 +110,7 @@ function write(key: string, value: string): void {
     .catch((err: unknown) => logger.captureException(err, { tags: { module: 'feed-view-prefs', key } }));
 }
 
-export function setFeedView(view: FeedView): void {
-  useFeedViewPrefs.setState({ view });
-  write(FEED_VIEW_SETTING_KEY, view);
-}
-
-/** The Show section. 'unread' and 'discarded' are written as 'all', so a
+/** The Show choice. 'unread' and 'discarded' are written as 'all', so a
  *  cold launch opens on All while 'picks' survives it. */
 export function setFeedShow(show: FeedShow): void {
   useFeedViewPrefs.setState({ show });
@@ -145,14 +128,6 @@ export function setFeedAlgo(patch: Partial<FeedAlgoPrefs>): void {
   const algo = { ...useFeedViewPrefs.getState().algo, ...patch };
   useFeedViewPrefs.setState({ algo });
   write(FEED_ALGO_SETTING_KEY, JSON.stringify(algo));
-}
-
-/** The fact page's last "Go to Feed": the Feed page, sectioned view. */
-export function openSectionedFeed(): void {
-  setFeedView('sectioned');
-  // Lazy: the startup loader imports this file, and the nav graph pulls the router.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  (require('@/components/custom/nav/navigate-to-page') as typeof import('@/components/custom/nav/navigate-to-page')).navigateToPage('feed');
 }
 
 export function resetFeedViewPrefs(): void {

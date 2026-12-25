@@ -1,5 +1,5 @@
-// ONE empty-state layout for the Library pages (Saved, Checks, Visited, Stats),
-// Stories and an empty interest section (F22). There were four
+// ONE empty-state layout for the Library pages (Saved, Checks, Visited, Stats)
+// and Stories (F22). There were four
 // layouts on one screen: different icon sizes and greys, a title on one and
 // not the others, and a stray button on another.
 //
@@ -115,20 +115,20 @@ const HomeChipBlock: React.FC = () => {
 };
 
 /**
- * The Feed's "No facts yet" block (FinalFeed #8, #9), both views: a COMPACT
+ * The Feed's "No facts yet" block (FinalFeed #8, #9): a COMPACT
  * card the size of the counts card (owner): the Mera mark, the title, the
  * instruction (it WRAPS, never truncates: it is the point of the card) and a
  * text link to the tutorial on adding facts ("Your facts shape your feed").
  * Under it the same shortcuts as the nothing-new Feed (World, the reader's
  * country when there is one, Saved and Stories by their own rules), with no
- * "While Mera reads" header: nothing is processing. Continuous keeps the top
- * headlines under it (OWNER_QUESTIONS C4); Sectioned shows it alone.
+ * "While Mera reads" header: nothing is processing. The top headlines stay
+ * under it (OWNER_QUESTIONS C4).
  */
-export const FeedNoFacts: React.FC<{ readonly view: 'continuous' | 'sectioned' }> = ({ view }) => {
+export const FeedNoFacts: React.FC = () => {
   const { t } = useTranslation();
   const c = useColors();
   return (
-    <View style={{ gap: 12 }} testID={`feed-no-facts-${view}`}>
+    <View style={{ gap: 12 }} testID="feed-no-facts">
       <View className="px-4 py-3" style={{ borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: c.line, backgroundColor: c.surface }}>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           {/* Readers tap this mark because the line beside it says to tap the Mera button. */}

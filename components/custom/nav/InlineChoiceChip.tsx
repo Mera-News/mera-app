@@ -1,4 +1,4 @@
-// One choice chip: Keep articles for, Explore's sort, the Feed's View and the
+// One choice chip: Keep articles for, Explore's sort, the Feed's Show and the
 // other small choices. A 34pt pill "24h ⌄" that grows into its own menu: the
 // pill's shape, place and colour widen into the panel, the current value stays
 // put and becomes its row, and the other options show above and below it. A pick
@@ -84,25 +84,6 @@ const focusOn = (view: ViewInstance | null) => {
   if (tag) AccessibilityInfo.setAccessibilityFocus(tag);
 };
 
-/** A titled group of rows under the main ones (the Feed's "Show"). */
-export interface ChoiceSection {
-  readonly title: string;
-  readonly options: readonly string[];
-  readonly value: string;
-  readonly labelOf: (option: string) => string;
-  readonly a11yLabelOf: (option: string) => string;
-  readonly onChange: (option: string) => void;
-  /** Rows: `${testID}-${option}`; note: `${testID}-note`. */
-  readonly testID: string;
-  /** Rows are inert and dimmed. */
-  readonly disabled?: boolean;
-  /** A muted line under the title. */
-  readonly note?: string;
-  /** A quieter number after a row's label ("30"), or undefined for none.
-   *  Visual only: `a11yLabelOf` says it. */
-  readonly countOf?: (option: string) => string | undefined;
-}
-
 export interface InlineChoiceChipProps<T extends string | number> {
   readonly options: readonly T[];
   readonly value: T;
@@ -115,22 +96,18 @@ export interface InlineChoiceChipProps<T extends string | number> {
   /** Chip: `${testID}-toggle`; menu: `${testID}-options`; rows: `${testID}-${option}`. */
   readonly testID: string;
   /** An option's glyph. Given, the chip shows ONLY the chosen option's glyph
-   *  and the ⌄ (a GitHub-style view picker: the Feed's View chip), with a
+   *  and the ⌄ (a GitHub-style view picker), with a
    *  round glass fill while pressed or open, and each menu row leads with its
    *  glyph. */
   readonly iconOf?: (option: T) => keyof typeof MaterialIcons.glyphMap;
-  /** A small muted title over the menu's rows ("View"). */
+  /** A small muted title over the menu's rows. */
   readonly menuTitle?: string;
   /** Which chip edge stays put while the menu grows, and which side its rows
    *  align to: `trailing` (default; a chip at the row's end) or `leading`.
    *  Mirrored in RTL. */
   readonly menuAlign?: 'leading' | 'trailing';
-  /** Groups of rows after the main ones, in the same panel. */
-  readonly sections?: readonly ChoiceSection[];
   /** The role of every row (default `menuitem`; `radio` for a choice group). */
   readonly rowRole?: 'menuitem' | 'radio';
-  /** An 8pt accent dot at the glyph's top-right; never changes the chip's width. */
-  readonly marker?: boolean;
   /** Appended to the chip's spoken label only (not the rows'). */
   readonly a11ySuffix?: string;
   /** Told true when the menu opens, false when it closes or the chip unmounts. */
@@ -177,9 +154,7 @@ export default function InlineChoiceChip<T extends string | number>({
   iconOf,
   menuTitle,
   menuAlign = 'trailing',
-  sections,
   rowRole = 'menuitem',
-  marker = false,
   a11ySuffix = '',
   onOpenChange,
   glyphOf,
@@ -375,9 +350,7 @@ export default function InlineChoiceChip<T extends string | number>({
     a11y: string,
     onPick: () => void,
     extra: {
-      disabled?: boolean;
       icon?: keyof typeof MaterialIcons.glyphMap;
-      count?: string;
       glyph?: React.ReactNode;
       ink?: string;
     } = {},
@@ -398,15 +371,6 @@ export default function InlineChoiceChip<T extends string | number>({
         {label}
       </Text>
     );
-    const count = extra.count ? (
-      <Text
-        maxFontSizeMultiplier={MAX_FONT_SCALE.content}
-        style={[styles.rowLabel, styles.rowCount, { color: colors.muted }]}
-        testID={`${group}-${option}-count`}
-      >
-        {extra.count}
-      </Text>
-    ) : null;
     return (
       <Pressable
         key={String(option)}
@@ -427,12 +391,11 @@ export default function InlineChoiceChip<T extends string | number>({
           }
           close();
         }}
-        disabled={extra.disabled}
         accessibilityRole={rowRole}
         accessibilityLabel={a11y}
-        accessibilityState={{ checked, disabled: extra.disabled ?? false }}
+        accessibilityState={{ checked }}
         testID={`${group}-${option}`}
-        style={[styles.row, extra.disabled ? styles.disabled : null]}
+        style={styles.row}
       >
         <Animated.View
           style={[styles.value, trailing ? styles.valueEnd : null, travels ? null : fadeStyle]}
@@ -440,7 +403,6 @@ export default function InlineChoiceChip<T extends string | number>({
         >
           {extra.icon ? <MaterialIcons name={extra.icon} size={20} color={travels ? colors.ink : colors.ink2} /> : null}
           {extra.glyph}
-          {trailing ? count : null}
           <Animated.View
             style={[
               styles.valueText,
@@ -451,7 +413,6 @@ export default function InlineChoiceChip<T extends string | number>({
           >
             {text}
           </Animated.View>
-          {trailing ? null : count}
         </Animated.View>
         <Animated.View style={[styles.tick, fadeStyle]} {...HIDDEN}>
           {checked ? <MaterialIcons name="check" size={TICK} color={colors.accentMark} /> : null}
@@ -513,14 +474,6 @@ export default function InlineChoiceChip<T extends string | number>({
           <MaterialIcons name="expand-more" size={caretSize} color={colors.muted} />
         </Animated.View>
       </View>
-      {marker ? (
-        <View
-          pointerEvents="none"
-          style={[styles.marker, { backgroundColor: colors.accentMark }]}
-          testID={`${testID}-marker`}
-          {...HIDDEN}
-        />
-      ) : null}
       <Pressable
         ref={toggleRef}
         onPress={open}
@@ -591,28 +544,6 @@ export default function InlineChoiceChip<T extends string | number>({
                           ink: inkOf?.(o),
                         }),
                       )}
-                      {sections?.map((sec) => (
-                        <View key={sec.testID}>
-                          {heading(sec.title)}
-                          {sec.note ? (
-                            <Animated.View style={fadeStyle}>
-                              <Text
-                                maxFontSizeMultiplier={MAX_FONT_SCALE.content}
-                                style={[styles.note, trailing ? styles.textEnd : null, { color: colors.muted }]}
-                                testID={`${sec.testID}-note`}
-                              >
-                                {sec.note}
-                              </Text>
-                            </Animated.View>
-                          ) : null}
-                          {sec.options.map((o) =>
-                            row(sec.testID, o, sec.value, sec.labelOf(o), sec.a11yLabelOf(o), () => sec.onChange(o), {
-                              disabled: sec.disabled,
-                              count: sec.countOf?.(o),
-                            }),
-                          )}
-                        </View>
-                      ))}
                     </View>
                   </ScrollView>
                 </Animated.View>
@@ -640,7 +571,7 @@ const styles = StyleSheet.create({
   frame: { height: FRAME, marginVertical: -(FRAME - PILL) / 2, justifyContent: 'center' },
   disabled: { opacity: DISABLED_OPACITY },
   // Board .wchip: 13pt in a fixed 34pt pill; 18 leading so no script clips.
-  label: { fontSize: 13, lineHeight: 18 },
+  label: { fontSize: 13, lineHeight: 18, flexShrink: 1 },
   pill: {
     height: PILL,
     borderRadius: 999,
@@ -703,16 +634,5 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 4,
   },
-  note: { fontSize: 12, lineHeight: 17, paddingHorizontal: ROW_PAD, paddingBottom: 4 },
-  // Over the glyph's top-right inside the 44pt chip; absolute, so no width.
-  marker: {
-    position: 'absolute',
-    top: 8,
-    left: 22,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
   rowLabel: { fontSize: ROW_TYPE, lineHeight: 21 },
-  rowCount: { fontVariant: ['tabular-nums'] },
 });

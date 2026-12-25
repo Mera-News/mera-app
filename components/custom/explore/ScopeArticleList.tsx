@@ -97,7 +97,7 @@ interface ScopeArticleListProps {
     readonly headerHeight?: number;
     /** The tab's collapsible-header worklet scroll handler — composed
      *  here with this list's own scroll-tick handler via
-     *  `useComposedEventHandler` (mirrors DashboardSectionsFeed). Absent outside
+     *  `useComposedEventHandler`. Absent outside
      *  a tab (onboarding has no collapsing header). */
     readonly scrollHandler?: ReturnType<typeof useAnimatedScrollHandler>;
     /** False while this page is a warmed or cached neighbour in the World
@@ -350,8 +350,8 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
 
     // Compose the collapsible-header handler (from TabPages) with a
     // scroll-tick notifier (drives deferred TranslatableDynamic translation as
-    // items enter the viewport) and the tab-press-refresh offset — mirrors
-    // DashboardSectionsFeed.tsx:172-186. UI thread only: no bridge crossing,
+    // items enter the viewport) and the tab-press-refresh offset.
+    // UI thread only: no bridge crossing,
     // no re-render, so this replaces the old plain-JS `onScroll` entirely
     // rather than running alongside it (the list can only take one `onScroll`
     // prop).

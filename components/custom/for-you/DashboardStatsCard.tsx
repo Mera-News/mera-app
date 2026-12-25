@@ -1,10 +1,10 @@
-// The Feed bar (owner, round 3): the FIRST item of the Feed list in both views
+// The Feed bar (owner, round 3): the FIRST item of the Feed list
 // (`useStatsCardItem`, the list header), so it scrolls away and a page swipe
 // carries it like any row. When it shows and whether it is open live in
 // feed-status-card.ts. There is never an overlay and never two. A slim row,
 // no box, a hairline under it: the Mera mark in ink (`StatusMark`, moving while
 // a run is in flight: the Feed header has no status icon, so this is the
-// Feed's "working"; never red, owner), one status line, then the View chip at
+// Feed's "working"; never red, owner), one status line, then the Show chip at
 // the end. The line has NO chevron (owner: two dropdown glyphs side by side
 // read oddly): the line itself is the button, and the open state is the
 // panel below it.
@@ -20,7 +20,7 @@
 //
 // No announcement here: FeedScreen announces the capped and error states.
 
-import FeedViewChip from '@/components/custom/feed/FeedViewChip';
+import FeedShowChip from '@/components/custom/feed/FeedShowChip';
 import { Pressable } from '@/components/ui/pressable';
 import React, { useCallback, useMemo, useState } from 'react';
 import { setStatusCardExpanded, statsCardShown, useFeedStatusCard } from './feed-status-card';
@@ -202,8 +202,8 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                             style={StyleSheet.absoluteFill}
                         />
                     </View>
-                    <View style={styles.chip}>
-                        <FeedViewChip />
+                    <View style={styles.chip} testID="feed-bar-show">
+                        <FeedShowChip />
                     </View>
                 </View>
                 {state === 'outage' ? (
@@ -239,7 +239,8 @@ const styles = StyleSheet.create({
     leadMain: { flex: 1, minWidth: 0, justifyContent: 'center' },
     row: { flexDirection: 'row', alignItems: 'center', gap: MARK_GAP, paddingLeft: BAR_PAD, minHeight: 44 },
     texts: { flex: 1, minWidth: 0 },
-    chip: { paddingHorizontal: 8 },
+    // The sentence gives way first; the chip keeps its width.
+    chip: { paddingHorizontal: 8, flexShrink: 0, maxWidth: '60%' },
     // Under the bar, on its text column.
     holdBlock: { paddingLeft: BAR_PAD + MARK_SIZE + MARK_GAP, paddingRight: BAR_PAD, paddingBottom: 12, gap: 12 },
     gapBar: { flexDirection: 'row', height: 4, borderRadius: 2, overflow: 'hidden' },

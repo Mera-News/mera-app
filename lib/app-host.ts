@@ -63,7 +63,7 @@ async function hydrateAppState(): Promise<void> {
     require('@/lib/navigation/page-order').loadPageOrders(),
     // The Mera button's saved corner, so the button never paints in the default corner and jumps.
     require('@/components/custom/mera-button/corner').hydrateMeraButtonCorner(),
-    // The Feed's view and minimap rows, the same memoised load the startup gate awaits.
+    // The Feed's Show and minimap rows, the same memoised load the startup gate awaits.
     require('@/components/custom/feed/feed-view-prefs').loadFeedViewPrefs(),
     // The backup preferences mirror, then the OS task re-synced to the hydrated cadence: the only
     // moment the cadence is known to be right. Never rejects.

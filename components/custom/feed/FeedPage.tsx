@@ -1,23 +1,11 @@
-// The Feed page: one page, two views (FinalFeed #2, #3, #5).
-//
-// Exactly ONE list is mounted: the view the reader chose (`feed_view`, loaded
-// before first render by the startup gate). A switch writes the choice first,
-// then swaps the list, so the kept list always follows the stored choice and a
-// view the reader did not choose never stays mounted. The page itself is
-// keep-mounted in the pager (PAGE_META.feed), so the chosen list survives
-// swipes and tab switches.
-//
-// The counts card is each list's first item (useStatsCardItem); the View
-// chip sits in the tab header, by the ?.
+// The Feed page: FeedScreen, kept mounted in the pager (PAGE_META.feed).
 
-import InterestsPage from '@/components/custom/for-you/InterestsPage';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import React, { useEffect } from 'react';
 import { useIsFocused } from 'expo-router';
 import { resetStatusCard } from '@/components/custom/for-you/feed-status-card';
 
 import FeedScreen from './FeedScreen';
-import { useFeedView } from './feed-view-prefs';
 
 interface FeedPageProps {
   readonly active: boolean;
@@ -30,13 +18,8 @@ const FeedPage: React.FC<FeedPageProps> = ({ active, header }) => {
   useEffect(() => {
     if (!(active && focused)) resetStatusCard();
   }, [active, focused]);
-  const view = useFeedView();
 
-  return view === 'sectioned' ? (
-    <InterestsPage active={active} header={header} />
-  ) : (
-    <FeedScreen active={active} header={header} />
-  );
+  return <FeedScreen active={active} header={header} />;
 };
 
 export default FeedPage;

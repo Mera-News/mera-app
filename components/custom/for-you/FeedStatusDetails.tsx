@@ -39,7 +39,7 @@ import Animated, { FadeInDown, FadeOutUp, useReducedMotion } from 'react-native-
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { navigateToTabScreen } from '@/components/custom/nav/navigate-to-page';
-import { setFeedShow, setFeedView, useFeedShow, useFeedView } from '@/components/custom/feed/feed-view-prefs';
+import { setFeedShow, useFeedShow } from '@/components/custom/feed/feed-view-prefs';
 import { syncFailureKey, syncFailureOf } from './card-state';
 import { pickScoringProgress } from './status-ink';
 import { useLastProcessedLabel } from './use-last-processed-label';
@@ -213,11 +213,8 @@ export const FeedStatusActions: React.FC<{ readonly mode: FeedStatusMode }> = ({
     const { onRefresh } = useFeedSyncRefresh();
     const colors = useColors();
     const styles = useStyles();
-    // Show all articles only while a filter hides the not-read tail: the
-    // Sectioned view, Mera's picks or Discarded.
-    const view = useFeedView();
-    const show = useFeedShow();
-    const tailHidden = view !== 'continuous' || show === 'picks';
+    // Show all articles only while Mera's picks hides the not-read tail.
+    const tailHidden = useFeedShow() === 'picks';
     // Resolved once: whether this phone can run Mera's reading itself.
     const [canReadOnPhone, setCanReadOnPhone] = React.useState(false);
     React.useEffect(() => {
@@ -262,10 +259,7 @@ export const FeedStatusActions: React.FC<{ readonly mode: FeedStatusMode }> = ({
                     {tailHidden
                         ? pill(
                               t('feed.show.showAll'),
-                              () => {
-                                  setFeedView('continuous');
-                                  setFeedShow('all');
-                              },
+                              () => setFeedShow('all'),
                               'feed-status-show-all',
                               true,
                           )
