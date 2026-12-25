@@ -245,9 +245,7 @@
       "emptyPicks": "Mera poko chwazi anyen pou ou.",
       "emptyUnread": "Mera li tout bagay ki la a.",
       "showAll": "Montre tout atik yo",
-      "discarded": "Mera te jete",
-      "optionA11y_one": "{{show}}, {{formatted}} istwa",
-      "optionA11y_other": "{{show}}, {{formatted}} istwa"
+      "discarded": "Mera te jete"
     },
     "readHold": {
       "waitingToday_one": "Mera fin itilize lekti jodi a. {{formatted}} atik anba a poko li. Mera li ankò jodi a {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} lòt rapò",
     "moreReports_other": "{{count}} lòt rapò yo",
     "homeChipHint": "Di Mera kote w ap viv pou kòmanse fil nouvèl ou an.",
-    "statsStories_one": "{{formatted}} istwa pou ou,",
-    "statsStories_other": "{{formatted}} istwa pou ou,",
     "newStoriesPill_one": "{{count}} nouvo istwa",
     "newStoriesPill_other": "{{count}} nouvo istwa yo",
     "newStoriesPillA11y_one": "Montre {{count}} nouvo istwa",
     "newStoriesPillA11y_other": "Montre {{count}} nouvo istwa yo",
     "bar": {
-      "stories_one": "{{formatted}} istwa pou ou",
-      "stories_other": "{{formatted}} istwa pou ou",
       "cantReach": "Pa ka jwenn nouvèl yo",
       "articles_one": "{{formatted}} atik pou ou",
       "articles_other": "{{formatted}} atik pou ou",
-      "articles_zero": "Pa gen atik pou ou kounye a",
-      "stories_zero": "{{formatted}} istwa pou ou"
+      "articles_zero": "Pa gen atik pou ou kounye a"
     },
     "improvingTranslation": "Ap amelyore tradiksyon an",
     "statsArticles_one": "{{formatted}} atik pou ou,",
     "statsArticles_other": "{{formatted}} atik pou ou,",
-    "statsArticles_zero": "pa gen atik pou ou ankò,",
-    "statsStories_zero": "{{formatted}} istwa pou ou,"
+    "statsArticles_zero": "pa gen atik pou ou ankò,"
   },
   "relevance": {
     "emergency": "Ijans",

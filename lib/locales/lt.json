@@ -265,11 +265,7 @@
       "emptyPicks": "Mera dar nieko jums nepasirinko.",
       "emptyUnread": "Mera čia viską yra perskaičiusi.",
       "showAll": "Rodyti visus straipsnius",
-      "discarded": "Mera atmetė",
-      "optionA11y_one": "{{show}}, {{formatted}} naujiena",
-      "optionA11y_few": "{{show}}, {{formatted}} naujienos",
-      "optionA11y_many": "{{show}}, {{formatted}} naujienų",
-      "optionA11y_other": "{{show}}, {{formatted}} naujienų"
+      "discarded": "Mera atmetė"
     },
     "readHold": {
       "waitingToday_one": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnis žemiau dar neperskaitytas. Mera vėl skaitys šiandien {{time}}.",
@@ -338,10 +334,6 @@
     "moreReports_many": "dar {{count}} pranešimų",
     "moreReports_other": "dar {{count}} pranešimų",
     "homeChipHint": "Nurodykite Mera, kur gyvenate, kad pradėtumėte srautą.",
-    "statsStories_one": "{{formatted}} istorija jums,",
-    "statsStories_few": "{{formatted}} istorijos jums,",
-    "statsStories_many": "{{formatted}} istorijų jums,",
-    "statsStories_other": "{{formatted}} istorijų jums,",
     "statsSyncStories_few": "{{formatted}} istorijos jums kol kas.",
     "statsSyncStories_many": "{{formatted}} istorijų jums kol kas.",
     "newStoriesPill_one": "{{count}} nauja istorija",
@@ -353,25 +345,19 @@
     "newStoriesPillA11y_many": "Rodyti {{count}} naujų istorijų",
     "newStoriesPillA11y_other": "Rodyti {{count}} naujų istorijų",
     "bar": {
-      "stories_one": "{{formatted}} istorija jums",
-      "stories_few": "{{formatted}} istorijos jums",
-      "stories_many": "{{formatted}} istorijų jums",
-      "stories_other": "{{formatted}} istorijų jums",
       "cantReach": "Nepavyksta pasiekti naujienų",
       "articles_one": "{{formatted}} straipsnis jums",
       "articles_few": "{{formatted}} straipsniai jums",
       "articles_many": "{{formatted}} straipsniai jums",
       "articles_other": "{{formatted}} straipsnių jums",
-      "articles_zero": "Straipsnių jums dar nėra",
-      "stories_zero": "{{formatted}} istorijų jums"
+      "articles_zero": "Straipsnių jums dar nėra"
     },
     "improvingTranslation": "Gerinamas vertimas",
     "statsArticles_one": "{{formatted}} straipsnis jums,",
     "statsArticles_few": "{{formatted}} straipsniai jums,",
     "statsArticles_many": "{{formatted}} straipsniai jums,",
     "statsArticles_other": "{{formatted}} straipsnių jums,",
-    "statsArticles_zero": "kol kas straipsnių jums nėra,",
-    "statsStories_zero": "{{formatted}} istorijų jums,"
+    "statsArticles_zero": "kol kas straipsnių jums nėra,"
   },
   "relevance": {
     "emergency": "Skubu",

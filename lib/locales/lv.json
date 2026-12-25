@@ -255,10 +255,7 @@
       "emptyPicks": "Mera vēl nav tev neko izvēlējusies.",
       "emptyUnread": "Mera šeit ir izlasījusi visu.",
       "showAll": "Rādīt visus rakstus",
-      "discarded": "Mera atmeta",
-      "optionA11y_zero": "{{show}}, {{formatted}} ziņu",
-      "optionA11y_one": "{{show}}, {{formatted}} ziņa",
-      "optionA11y_other": "{{show}}, {{formatted}} ziņas"
+      "discarded": "Mera atmeta"
     },
     "readHold": {
       "waitingToday_zero": "Mera ir izmantojusi šodienas lasīšanas limitu. {{formatted}} rakstu zemāk joprojām nav izlasīti. Mera lasīs atkal šodien plkst. {{time}}.",
@@ -319,9 +316,6 @@
     "moreReports_one": "{{count}} papildu ziņojums",
     "moreReports_other": "{{count}} papildu ziņojumi",
     "homeChipHint": "Pasaki Mera, kur tu dzīvo, lai sāktu savu plūsmu.",
-    "statsStories_zero": "{{formatted}} stāstu tev pagaidām,",
-    "statsStories_one": "{{formatted}} stāsts tev,",
-    "statsStories_other": "{{formatted}} stāsti tev,",
     "newStoriesPill_zero": "{{count}} jaunu stāstu",
     "newStoriesPill_one": "{{count}} jauns stāsts",
     "newStoriesPill_other": "{{count}} jauni stāsti",
@@ -329,9 +323,6 @@
     "newStoriesPillA11y_one": "Rādīt {{count}} jaunu stāstu",
     "newStoriesPillA11y_other": "Rādīt {{count}} jaunus stāstus",
     "bar": {
-      "stories_zero": "Pagaidām tev ir {{formatted}} stāstu",
-      "stories_one": "{{formatted}} stāsts tev",
-      "stories_other": "{{formatted}} stāsti tev",
       "cantReach": "Nevar sasniegt ziņas",
       "articles_zero": "Pagaidām tev ir {{formatted}} rakstu",
       "articles_one": "{{formatted}} raksts tev",

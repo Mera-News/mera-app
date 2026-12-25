@@ -275,12 +275,7 @@
       "emptyPicks": "Níor roghnaigh Mera rud ar bith duit go fóill.",
       "emptyUnread": "Tá gach rud anseo léite ag Mera.",
       "showAll": "Taispeáin gach alt",
-      "discarded": "Diúltaithe ag Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} scéal",
-      "optionA11y_two": "{{show}}, {{formatted}} scéal",
-      "optionA11y_few": "{{show}}, {{formatted}} scéal",
-      "optionA11y_many": "{{show}}, {{formatted}} scéal",
-      "optionA11y_other": "{{show}}, {{formatted}} scéal"
+      "discarded": "Diúltaithe ag Mera"
     },
     "readHold": {
       "waitingToday_one": "Tá léamh an lae caite ag Mera. Tá {{formatted}} alt thíos fós gan léamh. Léann Mera arís inniu ag {{time}}.",
@@ -356,11 +351,6 @@
     "moreReports_many": "{{count}} tuairisc eile",
     "moreReports_other": "{{count}} tuairisc eile",
     "homeChipHint": "Inis do Mera cá bhfuil tú i do chónaí chun do fhotha a thosú.",
-    "statsStories_one": "{{formatted}} scéal duit,",
-    "statsStories_two": "{{formatted}} scéal duit,",
-    "statsStories_few": "{{formatted}} scéal duit,",
-    "statsStories_many": "{{formatted}} scéal duit,",
-    "statsStories_other": "{{formatted}} scéal duit,",
     "statsSyncStories_two": "{{formatted}} scéal duit go dtí seo.",
     "statsSyncStories_few": "{{formatted}} scéal duit go dtí seo.",
     "statsSyncStories_many": "{{formatted}} scéal duit go dtí seo.",
@@ -375,19 +365,13 @@
     "newStoriesPillA11y_many": "Taispeán {{count}} scéal nua",
     "newStoriesPillA11y_other": "Taispeán {{count}} scéal nua",
     "bar": {
-      "stories_one": "{{formatted}} scéal duit",
-      "stories_two": "{{formatted}} scéal duit",
-      "stories_few": "{{formatted}} scéal duit",
-      "stories_many": "{{formatted}} scéal duit",
-      "stories_other": "{{formatted}} scéal duit",
       "cantReach": "Ní féidir an nuacht a bhaint amach",
       "articles_one": "{{formatted}} alt duit",
       "articles_two": "{{formatted}} alt duit",
       "articles_few": "{{formatted}} alt duit",
       "articles_many": "{{formatted}} alt duit",
       "articles_other": "{{formatted}} alt duit",
-      "articles_zero": "Níl aon alt duit fós",
-      "stories_zero": "{{formatted}} scéal duit"
+      "articles_zero": "Níl aon alt duit fós"
     },
     "improvingTranslation": "Aistriúchán á fheabhsú",
     "statsArticles_one": "{{formatted}} alt duit,",
@@ -395,8 +379,7 @@
     "statsArticles_few": "{{formatted}} alt duit,",
     "statsArticles_many": "{{formatted}} alt duit,",
     "statsArticles_other": "{{formatted}} alt duit,",
-    "statsArticles_zero": "níl aon alt duit fós,",
-    "statsStories_zero": "{{formatted}} scéal duit,"
+    "statsArticles_zero": "níl aon alt duit fós,"
   },
   "relevance": {
     "emergency": "Éigeantas",

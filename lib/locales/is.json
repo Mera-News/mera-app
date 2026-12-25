@@ -245,9 +245,7 @@
       "emptyPicks": "Mera hefur ekki valið neitt fyrir þig enn.",
       "emptyUnread": "Mera hefur lesið allt hér.",
       "showAll": "Sýna allar greinar",
-      "discarded": "Hent af Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} frétt",
-      "optionA11y_other": "{{show}}, {{formatted}} fréttir"
+      "discarded": "Hent af Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera hefur notað lestur dagsins. {{formatted}} grein hér fyrir neðan er enn ólesin. Mera les aftur í dag klukkan {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} skýrsla í viðbót",
     "moreReports_other": "{{count}} skýrslur í viðbót",
     "homeChipHint": "Segðu Mera hvar þú býrð til að hefja strauminn þinn.",
-    "statsStories_one": "{{formatted}} frétt fyrir þig,",
-    "statsStories_other": "{{formatted}} fréttir fyrir þig,",
     "newStoriesPill_one": "{{count}} ný frétt",
     "newStoriesPill_other": "{{count}} nýjar fréttir",
     "newStoriesPillA11y_one": "Sýna {{count}} nýja frétt",
     "newStoriesPillA11y_other": "Sýna {{count}} nýjar fréttir",
     "bar": {
-      "stories_one": "{{formatted}} frétt fyrir þig",
-      "stories_other": "{{formatted}} fréttir fyrir þig",
       "cantReach": "Næ ekki sambandi við fréttirnar",
       "articles_one": "{{formatted}} grein fyrir þig",
       "articles_other": "{{formatted}} greinar fyrir þig",
-      "articles_zero": "Engar greinar fyrir þig ennþá",
-      "stories_zero": "{{formatted}} fréttir fyrir þig"
+      "articles_zero": "Engar greinar fyrir þig ennþá"
     },
     "improvingTranslation": "Verið að bæta þýðinguna",
     "statsArticles_one": "{{formatted}} fréttagrein fyrir þig,",
     "statsArticles_other": "{{formatted}} fréttagreinar fyrir þig,",
-    "statsArticles_zero": "engar fréttagreinar fyrir þig enn,",
-    "statsStories_zero": "{{formatted}} fréttir fyrir þig,"
+    "statsArticles_zero": "engar fréttagreinar fyrir þig enn,"
   },
   "relevance": {
     "emergency": "Brýnt",

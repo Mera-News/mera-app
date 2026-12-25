@@ -265,11 +265,7 @@
       "emptyPicks": "Mera zate zaenkrat še ni nič izbrala.",
       "emptyUnread": "Mera je tukaj vse prebrala.",
       "showAll": "Pokaži vse članke",
-      "discarded": "Mera je zavrgla",
-      "optionA11y_one": "{{show}}, {{formatted}} zgodba",
-      "optionA11y_two": "{{show}}, {{formatted}} zgodbi",
-      "optionA11y_few": "{{show}}, {{formatted}} zgodbe",
-      "optionA11y_other": "{{show}}, {{formatted}} zgodb"
+      "discarded": "Mera je zavrgla"
     },
     "readHold": {
       "waitingToday_one": "Mera je porabila današnje branje. Spodaj je še {{formatted}} neprebran članek. Mera bo spet brala danes ob {{time}}.",
@@ -338,10 +334,6 @@
     "moreReports_few": "{{count}} poročila več",
     "moreReports_other": "{{count}} poročil več",
     "homeChipHint": "Povejte Mera, kje živite, da zaženete svoj vir.",
-    "statsStories_one": "{{formatted}} zgodba za vas,",
-    "statsStories_two": "{{formatted}} zgodbi za vas,",
-    "statsStories_few": "{{formatted}} zgodbe za vas,",
-    "statsStories_other": "{{formatted}} zgodb za vas,",
     "statsSyncStories_two": "{{formatted}} zgodbi za vas doslej.",
     "statsSyncStories_few": "{{formatted}} zgodbe za vas doslej.",
     "newStoriesPill_one": "{{count}} nova zgodba",
@@ -353,25 +345,19 @@
     "newStoriesPillA11y_few": "Pokaži {{count}} nove zgodbe",
     "newStoriesPillA11y_other": "Pokaži {{count}} novih zgodb",
     "bar": {
-      "stories_one": "{{formatted}} zgodba za vas",
-      "stories_two": "{{formatted}} zgodbi za vas",
-      "stories_few": "{{formatted}} zgodbe za vas",
-      "stories_other": "{{formatted}} zgodb za vas",
       "cantReach": "Novic ni mogoče naložiti",
       "articles_one": "{{formatted}} članek za vas",
       "articles_two": "{{formatted}} članka za vas",
       "articles_few": "{{formatted}} članki za vas",
       "articles_other": "{{formatted}} člankov za vas",
-      "articles_zero": "Za vas še ni nobenega članka",
-      "stories_zero": "{{formatted}} zgodb za vas"
+      "articles_zero": "Za vas še ni nobenega članka"
     },
     "improvingTranslation": "Izboljševanje prevoda",
     "statsArticles_one": "{{formatted}} članek za vas,",
     "statsArticles_two": "{{formatted}} članka za vas,",
     "statsArticles_few": "{{formatted}} članki za vas,",
     "statsArticles_other": "{{formatted}} člankov za vas,",
-    "statsArticles_zero": "zaenkrat še ni člankov za vas,",
-    "statsStories_zero": "{{formatted}} zgodb za vas,"
+    "statsArticles_zero": "zaenkrat še ni člankov za vas,"
   },
   "relevance": {
     "emergency": "Nujno",

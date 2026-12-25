@@ -208,10 +208,7 @@
       "emptyUnread": "Mera ha letto tutto qui.",
       "showAll": "Mostra tutti gli articoli",
       "discarded": "Scartati da Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} storia",
-      "optionA11y_other": "{{show}}, {{formatted}} storie",
-      "announce_many": "Visualizzazione di {{show}}, {{formatted}} articoli",
-      "optionA11y_many": "{{show}}, {{formatted}} storie"
+      "announce_many": "Visualizzazione di {{show}}, {{formatted}} articoli"
     },
     "readHold": {
       "waitingToday_one": "Mera ha usato la lettura di oggi. {{formatted}} articolo qui sotto non è ancora stato letto. Mera legge di nuovo oggi alle {{time}}.",
@@ -271,23 +268,16 @@
     "moreReports_one": "{{count}} altro servizio",
     "moreReports_other": "{{count}} altri servizi",
     "homeChipHint": "Dì a Mera dove vivi per iniziare il tuo Feed.",
-    "statsStories_zero": "nessuna storia per te ancora,",
-    "statsStories_one": "{{formatted}} storia per te,",
-    "statsStories_other": "{{formatted}} storie per te,",
     "newStoriesPill_one": "{{count}} nuova notizia",
     "newStoriesPill_other": "{{count}} nuove notizie",
     "newStoriesPillA11y_one": "Mostra {{count}} nuova notizia",
     "newStoriesPillA11y_other": "Mostra {{count}} nuove notizie",
     "bar": {
-      "stories_zero": "Nessuna notizia per te per ora",
-      "stories_one": "{{formatted}} notizia per te",
-      "stories_other": "{{formatted}} notizie per te",
       "cantReach": "Impossibile raggiungere le notizie al momento",
       "articles_one": "{{formatted}} articolo per te",
       "articles_many": "{{formatted}} di articoli per te",
       "articles_other": "{{formatted}} articoli per te",
-      "articles_zero": "Ancora nessun articolo per te",
-      "stories_many": "{{formatted}} notizie per te"
+      "articles_zero": "Ancora nessun articolo per te"
     },
     "improvingTranslation": "Miglioramento della traduzione",
     "statsArticles_one": "{{formatted}} articolo per te,",
@@ -297,7 +287,6 @@
     "moreReports_many": "{{count}} altri servizi",
     "newStoriesPill_many": "{{count}} nuove notizie",
     "newStoriesPillA11y_many": "Mostra {{count}} nuove notizie",
-    "statsStories_many": "{{formatted}} storie per te,",
     "statsAnalysed_many": "{{formatted}} sono stati analizzati per te,",
     "statsPublishedPending_many": "{{formatted}} articoli sono stati pubblicati nelle ultime 24 ore.",
     "statsPublished_many": "{{formatted}} articoli sono stati pubblicati nelle ultime 24 ore,",

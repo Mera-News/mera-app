@@ -265,11 +265,7 @@
       "emptyPicks": "Mera pre vás zatiaľ nič nevybrala.",
       "emptyUnread": "Mera tu všetko prečítala.",
       "showAll": "Zobraziť všetky články",
-      "discarded": "Mera vyradila",
-      "optionA11y_one": "{{show}}, {{formatted}} správa",
-      "optionA11y_few": "{{show}}, {{formatted}} správy",
-      "optionA11y_many": "{{show}}, {{formatted}} správ",
-      "optionA11y_other": "{{show}}, {{formatted}} správ"
+      "discarded": "Mera vyradila"
     },
     "readHold": {
       "waitingToday_one": "Mera vyčerpala dnešné čítanie. {{formatted}} článok nižšie ešte nebol prečítaný. Mera bude čítať znova dnes o {{time}}.",
@@ -338,10 +334,6 @@
     "moreReports_many": "{{count}} ďalších správ",
     "moreReports_other": "{{count}} ďalších správ",
     "homeChipHint": "Povedzte Mera, kde bývate, a spustite svoj kanál.",
-    "statsStories_one": "{{formatted}} príbeh pre vás,",
-    "statsStories_few": "{{formatted}} príbehy pre vás,",
-    "statsStories_many": "{{formatted}} príbehov pre vás,",
-    "statsStories_other": "{{formatted}} príbehov pre vás,",
     "statsSyncStories_few": "{{formatted}} príbehy pre vás zatiaľ.",
     "statsSyncStories_many": "{{formatted}} príbehov pre vás zatiaľ.",
     "newStoriesPill_one": "{{count}} nový príbeh",
@@ -353,25 +345,19 @@
     "newStoriesPillA11y_many": "Zobraziť {{count}} nových príbehov",
     "newStoriesPillA11y_other": "Zobraziť {{count}} nových príbehov",
     "bar": {
-      "stories_one": "{{formatted}} príbeh pre vás",
-      "stories_few": "{{formatted}} príbehy pre vás",
-      "stories_many": "{{formatted}} príbehov pre vás",
-      "stories_other": "{{formatted}} príbehov pre vás",
       "cantReach": "Nepodarilo sa načítať správy",
       "articles_one": "{{formatted}} článok pre vás",
       "articles_few": "{{formatted}} články pre vás",
       "articles_many": "{{formatted}} články pre vás",
       "articles_other": "{{formatted}} článkov pre vás",
-      "articles_zero": "Zatiaľ pre vás žiadne články",
-      "stories_zero": "{{formatted}} príbehov pre vás"
+      "articles_zero": "Zatiaľ pre vás žiadne články"
     },
     "improvingTranslation": "Vylepšovanie prekladu",
     "statsArticles_one": "{{formatted}} článok pre vás,",
     "statsArticles_few": "{{formatted}} články pre vás,",
     "statsArticles_many": "{{formatted}} články pre vás,",
     "statsArticles_other": "{{formatted}} článkov pre vás,",
-    "statsArticles_zero": "zatiaľ pre vás nie sú žiadne články,",
-    "statsStories_zero": "{{formatted}} príbehov pre vás,"
+    "statsArticles_zero": "zatiaľ pre vás nie sú žiadne články,"
   },
   "relevance": {
     "emergency": "Naliehavé",

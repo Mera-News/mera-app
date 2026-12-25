@@ -224,11 +224,7 @@
       "emptyPicks": "Мера пока ничего не выбрала для вас.",
       "emptyUnread": "Мера прочитала всё здесь.",
       "showAll": "Показать все статьи",
-      "discarded": "Отклонено Мерой",
-      "optionA11y_one": "{{show}}, {{formatted}} история",
-      "optionA11y_few": "{{show}}, {{formatted}} истории",
-      "optionA11y_many": "{{show}}, {{formatted}} историй",
-      "optionA11y_other": "{{show}}, {{formatted}} истории"
+      "discarded": "Отклонено Мерой"
     },
     "readHold": {
       "waitingToday_one": "Мера использовала сегодняшнее чтение. {{formatted}} статья ниже ещё не прочитана. Мера снова читает сегодня в {{time}}.",
@@ -307,11 +303,6 @@
     "homeChipHint": "Скажите Мере, где вы живёте, чтобы начать свою ленту.",
     "moreReports_few": "Ещё {{count}} отчёта",
     "moreReports_many": "Ещё {{count}} отчётов",
-    "statsStories_zero": "в вашей Ленте пока нет историй,",
-    "statsStories_one": "{{formatted}} история в вашей Ленте,",
-    "statsStories_few": "{{formatted}} истории в вашей Ленте,",
-    "statsStories_many": "{{formatted}} историй в вашей Ленте,",
-    "statsStories_other": "{{formatted}} истории в вашей Ленте,",
     "statsSyncStories_few": "Для вас пока отобраны {{formatted}} истории.",
     "statsSyncStories_many": "Для вас пока отобраны {{formatted}} историй.",
     "newStoriesPill_one": "{{count}} новый материал",
@@ -319,17 +310,12 @@
     "newStoriesPillA11y_one": "Показать {{count}} новый материал",
     "newStoriesPillA11y_other": "Показать {{count}} новых материалов",
     "bar": {
-      "stories_zero": "Для вас пока нет материалов",
-      "stories_one": "{{formatted}} материал для вас",
-      "stories_other": "{{formatted}} материалов для вас",
       "cantReach": "Сейчас не получается загрузить новости",
       "articles_one": "{{formatted}} статья для вас",
       "articles_few": "{{formatted}} статьи для вас",
       "articles_many": "{{formatted}} статей для вас",
       "articles_other": "{{formatted}} статей для вас",
-      "articles_zero": "Для вас пока нет статей",
-      "stories_few": "{{formatted}} материала для вас",
-      "stories_many": "{{formatted}} материалов для вас"
+      "articles_zero": "Для вас пока нет статей"
     },
     "improvingTranslation": "Улучшаем перевод",
     "statsArticles_one": "{{formatted}} статья в вашей Ленте,",

@@ -245,9 +245,7 @@
       "emptyPicks": "मेरा ने तुमच्यासाठी अजून काहीही निवडलेले नाही.",
       "emptyUnread": "मेरा ने इथले सर्व वाचले आहे.",
       "showAll": "सर्व लेख दाखवा",
-      "discarded": "मेरा ने वगळलेले",
-      "optionA11y_one": "{{show}}, {{formatted}} बातमी",
-      "optionA11y_other": "{{show}}, {{formatted}} बातम्या"
+      "discarded": "मेरा ने वगळलेले"
     },
     "readHold": {
       "waitingToday_one": "मेराने आजचे वाचन वापरले आहे. खाली {{formatted}} लेख अजून न वाचलेला आहे. मेरा आज {{time}} वाजता पुन्हा वाचेल.",
@@ -302,26 +300,20 @@
     "moreReports_one": "आणखी {{count}} अहवाल",
     "moreReports_other": "आणखी {{count}} अहवाल",
     "homeChipHint": "तुमची फीड सुरू करण्यासाठी तुम्ही कुठे राहता ते मेरा ला सांगा.",
-    "statsStories_one": "तुमच्यासाठी {{formatted}} बातमी,",
-    "statsStories_other": "तुमच्यासाठी {{formatted}} बातम्या,",
     "newStoriesPill_one": "{{count}} नवीन बातमी",
     "newStoriesPill_other": "{{count}} नवीन बातम्या",
     "newStoriesPillA11y_one": "{{count}} नवीन बातमी दाखवा",
     "newStoriesPillA11y_other": "{{count}} नवीन बातम्या दाखवा",
     "bar": {
-      "stories_one": "तुमच्यासाठी {{formatted}} बातमी",
-      "stories_other": "तुमच्यासाठी {{formatted}} बातम्या",
       "cantReach": "बातम्यांपर्यंत पोहोचता येत नाही",
       "articles_one": "{{formatted}} लेख तुमच्यासाठी",
       "articles_other": "{{formatted}} लेख तुमच्यासाठी",
-      "articles_zero": "तुमच्यासाठी अजून कोणतेही लेख नाहीत",
-      "stories_zero": "तुमच्यासाठी {{formatted}} बातम्या"
+      "articles_zero": "तुमच्यासाठी अजून कोणतेही लेख नाहीत"
     },
     "improvingTranslation": "भाषांतर सुधारत आहे",
     "statsArticles_one": "तुमच्यासाठी {{formatted}} लेख,",
     "statsArticles_other": "तुमच्यासाठी {{formatted}} लेख,",
-    "statsArticles_zero": "तुमच्यासाठी अजून कोणतेही लेख नाहीत,",
-    "statsStories_zero": "तुमच्यासाठी {{formatted}} बातम्या,"
+    "statsArticles_zero": "तुमच्यासाठी अजून कोणतेही लेख नाहीत,"
   },
   "relevance": {
     "emergency": "आणीबाणी",

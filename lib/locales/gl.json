@@ -255,10 +255,7 @@
       "emptyPicks": "Mera aínda non escolleu nada para ti.",
       "emptyUnread": "Mera leu todo o que hai aquí.",
       "showAll": "Mostrar todos os artigos",
-      "discarded": "Descartado por Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} noticia",
-      "optionA11y_many": "{{show}}, {{formatted}} de noticias",
-      "optionA11y_other": "{{show}}, {{formatted}} noticias"
+      "discarded": "Descartado por Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera usou a lectura de hoxe. {{formatted}} artigo aquí abaixo segue sen ler. Mera volverá ler hoxe ás {{time}}.",
@@ -320,9 +317,6 @@
     "moreReports_many": "{{count}} de informes máis",
     "moreReports_other": "{{count}} informes máis",
     "homeChipHint": "Dille a Mera onde vives para comezar o teu feed.",
-    "statsStories_one": "{{formatted}} historia para ti,",
-    "statsStories_many": "{{formatted}} de historias para ti,",
-    "statsStories_other": "{{formatted}} historias para ti,",
     "statsSyncStories_many": "{{formatted}} de historias para ti ata agora.",
     "newStoriesPill_one": "{{count}} nova historia",
     "newStoriesPill_many": "{{count}} de novas historias",
@@ -331,20 +325,15 @@
     "newStoriesPillA11y_many": "Mostrar {{count}} de novas historias",
     "newStoriesPillA11y_other": "Mostrar {{count}} novas historias",
     "bar": {
-      "stories_one": "{{formatted}} historia para ti",
-      "stories_many": "{{formatted}} de historias para ti",
-      "stories_other": "{{formatted}} historias para ti",
       "cantReach": "Non se pode acceder ás noticias",
       "articles_one": "{{formatted}} artigo para ti",
       "articles_other": "{{formatted}} artigos para ti",
-      "articles_zero": "Aínda non hai artigos para ti",
-      "stories_zero": "{{formatted}} de historias para ti"
+      "articles_zero": "Aínda non hai artigos para ti"
     },
     "improvingTranslation": "Mellorando a tradución",
     "statsArticles_one": "{{formatted}} artigo para ti,",
     "statsArticles_other": "{{formatted}} artigos para ti,",
-    "statsArticles_zero": "ningún artigo para ti todavía,",
-    "statsStories_zero": "{{formatted}} de historias para ti,"
+    "statsArticles_zero": "ningún artigo para ti todavía,"
   },
   "relevance": {
     "emergency": "Emerxencia",

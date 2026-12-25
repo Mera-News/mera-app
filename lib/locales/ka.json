@@ -245,9 +245,7 @@
       "emptyPicks": "მერამ თქვენთვის ჯერ არაფერი შეარჩია.",
       "emptyUnread": "მერამ აქ ყველაფერი წაიკითხა.",
       "showAll": "ყველა სტატიის ჩვენება",
-      "discarded": "მერამ უარყო",
-      "optionA11y_one": "{{show}}, {{formatted}} ამბავი",
-      "optionA11y_other": "{{show}}, {{formatted}} ამბავი"
+      "discarded": "მერამ უარყო"
     },
     "readHold": {
       "waitingToday_one": "მერამ დღევანდელი კითხვის ლიმიტი ამოწურა. ქვემოთ {{formatted}} სტატია ჯერ კიდევ წაუკითხავია. მერა დღეს {{time}}-ზე ისევ წაიკითხავს.",
@@ -302,26 +300,20 @@
     "moreReports_one": "კიდევ {{count}} რეპორტაჟი",
     "moreReports_other": "კიდევ {{count}} რეპორტაჟი",
     "homeChipHint": "უთხარით მერას, სად ცხოვრობთ, რომ თქვენი ლენტა დაიწყოს.",
-    "statsStories_one": "{{formatted}} ამბავი თქვენთვის,",
-    "statsStories_other": "{{formatted}} ამბავი თქვენთვის,",
     "newStoriesPill_one": "{{count}} ახალი ამბავი",
     "newStoriesPill_other": "{{count}} ახალი ამბავი",
     "newStoriesPillA11y_one": "აჩვენე {{count}} ახალი ამბავი",
     "newStoriesPillA11y_other": "აჩვენე {{count}} ახალი ამბავი",
     "bar": {
-      "stories_one": "{{formatted}} ამბავი თქვენთვის",
-      "stories_other": "{{formatted}} ამბავი თქვენთვის",
       "cantReach": "სიახლეებთან კავშირი ვერ მოხერხდა",
       "articles_one": "{{formatted}} სტატია თქვენთვის",
       "articles_other": "{{formatted}} სტატია თქვენთვის",
-      "articles_zero": "თქვენთვის ჯერ სტატია არ არის",
-      "stories_zero": "{{formatted}} ამბავი თქვენთვის"
+      "articles_zero": "თქვენთვის ჯერ სტატია არ არის"
     },
     "improvingTranslation": "თარგმანი უმჯობესდება",
     "statsArticles_one": "{{formatted}} სტატია თქვენთვის,",
     "statsArticles_other": "{{formatted}} სტატია თქვენთვის,",
-    "statsArticles_zero": "ჯერ არ არის სტატიები თქვენთვის,",
-    "statsStories_zero": "{{formatted}} ამბავი თქვენთვის,"
+    "statsArticles_zero": "ჯერ არ არის სტატიები თქვენთვის,"
   },
   "relevance": {
     "emergency": "საგანგებო",

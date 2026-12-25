@@ -245,9 +245,7 @@
       "emptyPicks": "Wala pang napili si Mera para sa iyo.",
       "emptyUnread": "Nabasa na ni Mera ang lahat dito.",
       "showAll": "Ipakita ang lahat ng artikulo",
-      "discarded": "Itinapon ni Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} balita",
-      "optionA11y_other": "{{show}}, {{formatted}} na balita"
+      "discarded": "Itinapon ni Mera"
     },
     "readHold": {
       "waitingToday_one": "Ginamit na ni Mera ang pagbasa ngayong araw. {{formatted}} artikulo sa ibaba ang hindi pa nababasa. Magbabasa ulit si Mera ngayong araw ng {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} pang ulat",
     "moreReports_other": "{{count}} pang ulat",
     "homeChipHint": "Sabihin kay Mera kung saan ka nakatira para masimulan ang iyong feed.",
-    "statsStories_one": "{{formatted}} kwento para sa iyo,",
-    "statsStories_other": "{{formatted}} na kwento para sa iyo,",
     "newStoriesPill_one": "{{count}} bagong kwento",
     "newStoriesPill_other": "{{count}} bagong kwento",
     "newStoriesPillA11y_one": "Ipakita ang {{count}} bagong kwento",
     "newStoriesPillA11y_other": "Ipakita ang {{count}} bagong kwento",
     "bar": {
-      "stories_one": "{{formatted}} kwento para sa iyo",
-      "stories_other": "{{formatted}} na kwento para sa iyo",
       "cantReach": "Hindi maabot ang balita",
       "articles_one": "{{formatted}} artikulo para sa iyo",
       "articles_other": "{{formatted}} na artikulo para sa iyo",
-      "articles_zero": "Wala pang artikulo para sa iyo",
-      "stories_zero": "{{formatted}} na kwento para sa iyo"
+      "articles_zero": "Wala pang artikulo para sa iyo"
     },
     "improvingTranslation": "Pinapahusay ang salin",
     "statsArticles_one": "{{formatted}} artikulo para sa iyo,",
     "statsArticles_other": "{{formatted}} na artikulo para sa iyo,",
-    "statsArticles_zero": "wala pang artikulo para sa iyo,",
-    "statsStories_zero": "{{formatted}} na kwento para sa iyo,"
+    "statsArticles_zero": "wala pang artikulo para sa iyo,"
   },
   "relevance": {
     "emergency": "Emergency",

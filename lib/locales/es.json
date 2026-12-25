@@ -208,10 +208,7 @@
       "emptyUnread": "Mera ha leído todo lo de aquí.",
       "showAll": "Mostrar todos los artículos",
       "discarded": "Descartados por Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} historia",
-      "optionA11y_other": "{{show}}, {{formatted}} historias",
-      "announce_many": "Mostrando {{show}}, {{formatted}} artículos",
-      "optionA11y_many": "{{show}}, {{formatted}} historias"
+      "announce_many": "Mostrando {{show}}, {{formatted}} artículos"
     },
     "readHold": {
       "waitingToday_one": "Mera ha usado la lectura de hoy. {{formatted}} artículo de abajo aún no ha sido leído. Mera vuelve a leer hoy a las {{time}}.",
@@ -271,23 +268,16 @@
     "moreReports_one": "{{count}} informe más",
     "moreReports_other": "{{count}} informes más",
     "homeChipHint": "Dile a Mera dónde vives para empezar tu feed.",
-    "statsStories_zero": "todavía no hay historias para ti,",
-    "statsStories_one": "{{formatted}} historia elegida para ti,",
-    "statsStories_other": "{{formatted}} historias elegidas para ti,",
     "newStoriesPill_one": "{{count}} noticia nueva",
     "newStoriesPill_other": "{{count}} noticias nuevas",
     "newStoriesPillA11y_one": "Mostrar {{count}} noticia nueva",
     "newStoriesPillA11y_other": "Mostrar {{count}} noticias nuevas",
     "bar": {
-      "stories_zero": "Aún no hay noticias para ti",
-      "stories_one": "{{formatted}} noticia para ti",
-      "stories_other": "{{formatted}} noticias para ti",
       "cantReach": "No se puede acceder a las noticias ahora",
       "articles_one": "{{formatted}} artículo para ti",
       "articles_many": "{{formatted}} de artículos para ti",
       "articles_other": "{{formatted}} artículos para ti",
-      "articles_zero": "No hay artículos para ti todavía",
-      "stories_many": "{{formatted}} noticias para ti"
+      "articles_zero": "No hay artículos para ti todavía"
     },
     "improvingTranslation": "Mejorando la traducción",
     "statsArticles_one": "{{formatted}} noticia elegida para ti,",
@@ -297,7 +287,6 @@
     "moreReports_many": "{{count}} informes más",
     "newStoriesPill_many": "{{count}} noticias nuevas",
     "newStoriesPillA11y_many": "Mostrar {{count}} noticias nuevas",
-    "statsStories_many": "{{formatted}} historias elegidas para ti,",
     "statsAnalysed_many": "{{formatted}} fueron analizados para ti,",
     "statsPublishedPending_many": "{{formatted}} artículos fueron publicados en las últimas 24 horas.",
     "statsPublished_many": "{{formatted}} artículos fueron publicados en las últimas 24 horas,",

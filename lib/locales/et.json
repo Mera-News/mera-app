@@ -245,9 +245,7 @@
       "emptyPicks": "Mera ei ole sinu jaoks veel midagi valinud.",
       "emptyUnread": "Mera on siin kõik läbi lugenud.",
       "showAll": "Näita kõiki artikleid",
-      "discarded": "Mera eemaldatud",
-      "optionA11y_one": "{{show}}, {{formatted}} lugu",
-      "optionA11y_other": "{{show}}, {{formatted}} lugu"
+      "discarded": "Mera eemaldatud"
     },
     "readHold": {
       "waitingToday_one": "Mera on tänase lugemise ära kasutanud. Allpool on {{formatted}} artikkel, mida pole veel loetud. Mera loeb täna uuesti kell {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "veel {{count}} aruanne",
     "moreReports_other": "veel {{count}} aruannet",
     "homeChipHint": "Ütle Merale, kus elad, et voog käivitada.",
-    "statsStories_one": "{{formatted}} lugu sinu jaoks,",
-    "statsStories_other": "{{formatted}} lugu sinu jaoks,",
     "newStoriesPill_one": "{{count}} uus lugu",
     "newStoriesPill_other": "{{count}} uut lugu",
     "newStoriesPillA11y_one": "Näita {{count}} uut lugu",
     "newStoriesPillA11y_other": "Näita {{count}} uut lugu",
     "bar": {
-      "stories_one": "{{formatted}} lugu sinu jaoks",
-      "stories_other": "{{formatted}} lugu sinu jaoks",
       "cantReach": "Uudiseid ei saa laadida",
       "articles_one": "{{formatted}} artikkel sinu jaoks",
       "articles_other": "{{formatted}} artiklit sinu jaoks",
-      "articles_zero": "Sinu jaoks pole veel artikleid",
-      "stories_zero": "{{formatted}} lugu sinu jaoks"
+      "articles_zero": "Sinu jaoks pole veel artikleid"
     },
     "improvingTranslation": "Tõlke täiustamine",
     "statsArticles_one": "{{formatted}} artikkel sinu jaoks,",
     "statsArticles_other": "{{formatted}} artiklit sinu jaoks,",
-    "statsArticles_zero": "sinu jaoks pole veel artikleid,",
-    "statsStories_zero": "{{formatted}} lugu sinu jaoks,"
+    "statsArticles_zero": "sinu jaoks pole veel artikleid,"
   },
   "relevance": {
     "emergency": "Erakorraline",

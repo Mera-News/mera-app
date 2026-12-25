@@ -245,9 +245,7 @@
       "emptyPicks": "মেরা এখনও আপনার জন্য কিছু বাছাই করেনি।",
       "emptyUnread": "মেরা এখানে সবকিছু পড়ে ফেলেছে।",
       "showAll": "সব নিবন্ধ দেখান",
-      "discarded": "মেরা বাদ দিয়েছে",
-      "optionA11y_one": "{{show}}, {{formatted}} টি খবর",
-      "optionA11y_other": "{{show}}, {{formatted}} টি খবর"
+      "discarded": "মেরা বাদ দিয়েছে"
     },
     "readHold": {
       "waitingToday_one": "মেরা আজকের পড়া শেষ করেছে। নিচের {{formatted}} টি নিবন্ধ এখনও পড়া হয়নি। মেরা আজ {{time}} এ আবার পড়বে।",
@@ -302,26 +300,20 @@
     "moreReports_one": "আরও {{count}}টি প্রতিবেদন",
     "moreReports_other": "আরও {{count}}টি প্রতিবেদন",
     "homeChipHint": "ফিড শুরু করতে মেরাকে বলুন আপনি কোথায় থাকেন।",
-    "statsStories_one": "আপনার জন্য {{formatted}}টি খবর,",
-    "statsStories_other": "আপনার জন্য {{formatted}}টি খবর,",
     "newStoriesPill_one": "{{count}}টি নতুন খবর",
     "newStoriesPill_other": "{{count}}টি নতুন খবর",
     "newStoriesPillA11y_one": "{{count}}টি নতুন খবর দেখান",
     "newStoriesPillA11y_other": "{{count}}টি নতুন খবর দেখান",
     "bar": {
-      "stories_one": "আপনার জন্য {{formatted}}টি খবর",
-      "stories_other": "আপনার জন্য {{formatted}}টি খবর",
       "cantReach": "খবরে পৌঁছানো যাচ্ছে না",
       "articles_one": "{{formatted}}টি সংবাদ আপনার জন্য",
       "articles_other": "{{formatted}}টি সংবাদ আপনার জন্য",
-      "articles_zero": "এখনও আপনার জন্য কোনো সংবাদ নেই",
-      "stories_zero": "আপনার জন্য {{formatted}}টি খবর"
+      "articles_zero": "এখনও আপনার জন্য কোনো সংবাদ নেই"
     },
     "improvingTranslation": "অনুবাদ উন্নত করা হচ্ছে",
     "statsArticles_one": "আপনার জন্য {{formatted}}টি সংবাদ,",
     "statsArticles_other": "আপনার জন্য {{formatted}}টি সংবাদ,",
-    "statsArticles_zero": "আপনার জন্য এখনও কোনো সংবাদ নেই,",
-    "statsStories_zero": "আপনার জন্য {{formatted}}টি খবর,"
+    "statsArticles_zero": "আপনার জন্য এখনও কোনো সংবাদ নেই,"
   },
   "relevance": {
     "emergency": "জরুরি",

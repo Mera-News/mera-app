@@ -265,11 +265,7 @@
       "emptyPicks": "Мера пакуль нічога для вас не выбрала.",
       "emptyUnread": "Мера тут прачытала ўсё.",
       "showAll": "Паказаць усе артыкулы",
-      "discarded": "Адкінута Мерай",
-      "optionA11y_one": "{{show}}, {{formatted}} навіна",
-      "optionA11y_few": "{{show}}, {{formatted}} навіны",
-      "optionA11y_many": "{{show}}, {{formatted}} навін",
-      "optionA11y_other": "{{show}}, {{formatted}} навін"
+      "discarded": "Адкінута Мерай"
     },
     "readHold": {
       "waitingToday_one": "Мера выкарыстала сённяшняе чытанне. {{formatted}} артыкул ніжэй яшчэ не прачытаны. Мера будзе чытаць зноў сёння ў {{time}}.",
@@ -338,10 +334,6 @@
     "moreReports_many": "яшчэ {{count}} справаздач",
     "moreReports_other": "яшчэ {{count}} справаздачы",
     "homeChipHint": "Скажыце Мера, дзе вы жывяце, каб пачаць стужку.",
-    "statsStories_one": "{{formatted}} навіна для вас,",
-    "statsStories_few": "{{formatted}} навіны для вас,",
-    "statsStories_many": "{{formatted}} навін для вас,",
-    "statsStories_other": "{{formatted}} навіны для вас,",
     "statsSyncStories_few": "{{formatted}} навіны для вас пакуль.",
     "statsSyncStories_many": "{{formatted}} навін для вас пакуль.",
     "newStoriesPill_one": "{{count}} новая навіна",
@@ -353,25 +345,19 @@
     "newStoriesPillA11y_many": "Паказаць {{count}} новых навін",
     "newStoriesPillA11y_other": "Паказаць {{count}} новыя навіны",
     "bar": {
-      "stories_one": "{{formatted}} навіна для вас",
-      "stories_few": "{{formatted}} навіны для вас",
-      "stories_many": "{{formatted}} навін для вас",
-      "stories_other": "{{formatted}} навіны для вас",
       "cantReach": "Не ўдаецца дайсці да навін",
       "articles_one": "{{formatted}} артыкул для вас",
       "articles_few": "{{formatted}} артыкулы для вас",
       "articles_many": "{{formatted}} артыкулаў для вас",
       "articles_other": "{{formatted}} артыкулаў для вас",
-      "articles_zero": "Артыкулаў для вас пакуль няма",
-      "stories_zero": "{{formatted}} навін для вас"
+      "articles_zero": "Артыкулаў для вас пакуль няма"
     },
     "improvingTranslation": "Паляпшэнне перакладу",
     "statsArticles_one": "{{formatted}} навіна для вас,",
     "statsArticles_few": "{{formatted}} навіны для вас,",
     "statsArticles_many": "{{formatted}} навін для вас,",
     "statsArticles_other": "{{formatted}} навін для вас,",
-    "statsArticles_zero": "навін для вас пакуль няма,",
-    "statsStories_zero": "{{formatted}} навін для вас,"
+    "statsArticles_zero": "навін для вас пакуль няма,"
   },
   "relevance": {
     "emergency": "Тэрміновае",

@@ -245,9 +245,7 @@
       "emptyPicks": "Mera ei ole vielä valinnut sinulle mitään.",
       "emptyUnread": "Mera on lukenut kaiken täältä.",
       "showAll": "Näytä kaikki artikkelit",
-      "discarded": "Meran hylkäämät",
-      "optionA11y_one": "{{show}}, {{formatted}} uutinen",
-      "optionA11y_other": "{{show}}, {{formatted}} uutista"
+      "discarded": "Meran hylkäämät"
     },
     "readHold": {
       "waitingToday_one": "Mera on käyttänyt tämän päivän lukuajan. Alla oleva {{formatted}} artikkeli on vielä lukematta. Mera lukee taas tänään kello {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} raportti lisää",
     "moreReports_other": "{{count}} raporttia lisää",
     "homeChipHint": "Kerro Meralle, missä asut, niin syötteesi alkaa.",
-    "statsStories_one": "{{formatted}} juttu sinulle,",
-    "statsStories_other": "{{formatted}} juttua sinulle,",
     "newStoriesPill_one": "{{count}} uusi juttu",
     "newStoriesPill_other": "{{count}} uutta juttua",
     "newStoriesPillA11y_one": "Näytä {{count}} uusi juttu",
     "newStoriesPillA11y_other": "Näytä {{count}} uutta juttua",
     "bar": {
-      "stories_one": "{{formatted}} juttu sinulle",
-      "stories_other": "{{formatted}} juttua sinulle",
       "cantReach": "Uutisiin ei saada yhteyttä",
       "articles_one": "{{formatted}} artikkeli sinulle",
       "articles_other": "{{formatted}} artikkelia sinulle",
-      "articles_zero": "Ei vielä artikkeleita sinulle",
-      "stories_zero": "{{formatted}} juttua sinulle"
+      "articles_zero": "Ei vielä artikkeleita sinulle"
     },
     "improvingTranslation": "Käännöstä parannetaan",
     "statsArticles_one": "{{formatted}} artikkeli sinulle,",
     "statsArticles_other": "{{formatted}} artikkelia sinulle,",
-    "statsArticles_zero": "ei vielä artikkeleita sinulle,",
-    "statsStories_zero": "{{formatted}} juttua sinulle,"
+    "statsArticles_zero": "ei vielä artikkeleita sinulle,"
   },
   "relevance": {
     "emergency": "Hätätilanne",

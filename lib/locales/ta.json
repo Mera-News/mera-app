@@ -245,9 +245,7 @@
       "emptyPicks": "மேரா இன்னும் உங்களுக்காக எதையும் தேர்ந்தெடுக்கவில்லை.",
       "emptyUnread": "இங்குள்ள எல்லாவற்றையும் மேரா படித்துவிட்டது.",
       "showAll": "எல்லாக் கட்டுரைகளையும் காட்டு",
-      "discarded": "மேராவால் நிராகரிக்கப்பட்டவை",
-      "optionA11y_one": "{{show}}, {{formatted}} செய்தி",
-      "optionA11y_other": "{{show}}, {{formatted}} செய்திகள்"
+      "discarded": "மேராவால் நிராகரிக்கப்பட்டவை"
     },
     "readHold": {
       "waitingToday_one": "மேரா இன்றைய வாசிப்பை முடித்துவிட்டது. கீழே உள்ள {{formatted}} கட்டுரை இன்னும் படிக்கப்படவில்லை. மேரா இன்று {{time}} மணிக்கு மீண்டும் படிக்கும்.",
@@ -302,26 +300,20 @@
     "moreReports_one": "இன்னும் {{count}} அறிக்கை",
     "moreReports_other": "இன்னும் {{count}} அறிக்கைகள்",
     "homeChipHint": "உங்கள் ஊட்டத்தைத் தொடங்க நீங்கள் வசிக்கும் இடத்தை மேராவிடம் சொல்லுங்கள்.",
-    "statsStories_one": "உங்களுக்கான {{formatted}} செய்தி,",
-    "statsStories_other": "உங்களுக்கான {{formatted}} செய்திகள்,",
     "newStoriesPill_one": "{{count}} புதிய செய்தி",
     "newStoriesPill_other": "{{count}} புதிய செய்திகள்",
     "newStoriesPillA11y_one": "{{count}} புதிய செய்தியைக் காட்டு",
     "newStoriesPillA11y_other": "{{count}} புதிய செய்திகளைக் காட்டு",
     "bar": {
-      "stories_one": "உங்களுக்கான {{formatted}} செய்தி",
-      "stories_other": "உங்களுக்கான {{formatted}} செய்திகள்",
       "cantReach": "செய்திகளை அடைய முடியவில்லை",
       "articles_one": "உங்களுக்காக {{formatted}} கட்டுரை",
       "articles_other": "உங்களுக்காக {{formatted}} கட்டுரைகள்",
-      "articles_zero": "உங்களுக்காக இன்னும் கட்டுரைகள் எதுவும் இல்லை",
-      "stories_zero": "உங்களுக்கான {{formatted}} செய்திகள்"
+      "articles_zero": "உங்களுக்காக இன்னும் கட்டுரைகள் எதுவும் இல்லை"
     },
     "improvingTranslation": "மொழிபெயர்ப்பு மேம்படுத்தப்படுகிறது",
     "statsArticles_one": "உங்களுக்கான {{formatted}} செய்திக் கட்டுரை,",
     "statsArticles_other": "உங்களுக்கான {{formatted}} செய்திக் கட்டுரைகள்,",
-    "statsArticles_zero": "இதுவரை உங்களுக்கான செய்திக் கட்டுரைகள் எதுவும் இல்லை,",
-    "statsStories_zero": "உங்களுக்கான {{formatted}} செய்திகள்,"
+    "statsArticles_zero": "இதுவரை உங்களுக்கான செய்திக் கட்டுரைகள் எதுவும் இல்லை,"
   },
   "relevance": {
     "emergency": "அவசரம்",

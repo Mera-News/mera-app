@@ -224,11 +224,7 @@
       "emptyPicks": "Мера ще нічого не вибрала для вас.",
       "emptyUnread": "Мера прочитала тут усе.",
       "showAll": "Показати всі статті",
-      "discarded": "Відхилено Мерою",
-      "optionA11y_one": "{{show}}, {{formatted}} історія",
-      "optionA11y_few": "{{show}}, {{formatted}} історії",
-      "optionA11y_many": "{{show}}, {{formatted}} історій",
-      "optionA11y_other": "{{show}}, {{formatted}} історії"
+      "discarded": "Відхилено Мерою"
     },
     "readHold": {
       "waitingToday_one": "Мера вже використала сьогоднішнє читання. {{formatted}} стаття нижче ще не прочитана. Мера знову читатиме сьогодні о {{time}}.",
@@ -307,11 +303,6 @@
     "homeChipHint": "Скажіть Мері, де ви живете, щоб почати вашу стрічку.",
     "moreReports_few": "Ще {{count}} звіти",
     "moreReports_many": "Ще {{count}} звітів",
-    "statsStories_zero": "поки що жодної історії для вас,",
-    "statsStories_one": "{{formatted}} історія підібрана для вас,",
-    "statsStories_few": "{{formatted}} історії підібрані для вас,",
-    "statsStories_many": "{{formatted}} історій підібрано для вас,",
-    "statsStories_other": "{{formatted}} історії підібрані для вас,",
     "statsSyncStories_few": "{{formatted}} історії для вас поки що.",
     "statsSyncStories_many": "{{formatted}} історій для вас поки що.",
     "newStoriesPill_one": "{{count}} нова новина",
@@ -319,17 +310,12 @@
     "newStoriesPillA11y_one": "Показати {{count}} нову новину",
     "newStoriesPillA11y_other": "Показати {{count}} нових новин",
     "bar": {
-      "stories_zero": "Для вас поки немає новин",
-      "stories_one": "{{formatted}} новина для вас",
-      "stories_other": "{{formatted}} новин для вас",
       "cantReach": "Не вдається завантажити новини",
       "articles_one": "{{formatted}} стаття для вас",
       "articles_few": "{{formatted}} статті для вас",
       "articles_many": "{{formatted}} статей для вас",
       "articles_other": "{{formatted}} статей для вас",
-      "articles_zero": "Для вас поки немає статей",
-      "stories_few": "{{formatted}} новини для вас",
-      "stories_many": "{{formatted}} новин для вас"
+      "articles_zero": "Для вас поки немає статей"
     },
     "improvingTranslation": "Покращуємо переклад",
     "statsArticles_one": "{{formatted}} новина підібрана для вас,",

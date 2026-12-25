@@ -245,9 +245,7 @@
       "emptyPicks": "Mera még nem válogatott neked semmit.",
       "emptyUnread": "Mera itt mindent elolvasott.",
       "showAll": "Összes cikk megjelenítése",
-      "discarded": "Mera által elvetve",
-      "optionA11y_one": "{{show}}, {{formatted}} hír",
-      "optionA11y_other": "{{show}}, {{formatted}} hír"
+      "discarded": "Mera által elvetve"
     },
     "readHold": {
       "waitingToday_one": "Mera felhasználta a mai olvasási keretet. Az alábbi {{formatted}} cikk még olvasatlan. Mera ma {{time}}-kor olvas újra.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} további jelentés",
     "moreReports_other": "{{count}} további jelentés",
     "homeChipHint": "Mondd meg a Mera-nak, hol élsz, hogy elinduljon a hírfolyamod.",
-    "statsStories_one": "{{formatted}} történet neked,",
-    "statsStories_other": "{{formatted}} történet neked,",
     "newStoriesPill_one": "{{count}} új történet",
     "newStoriesPill_other": "{{count}} új történet",
     "newStoriesPillA11y_one": "{{count}} új történet megjelenítése",
     "newStoriesPillA11y_other": "{{count}} új történet megjelenítése",
     "bar": {
-      "stories_one": "{{formatted}} történet neked",
-      "stories_other": "{{formatted}} történet neked",
       "cantReach": "Nem sikerül elérni a híreket.",
       "articles_one": "{{formatted}} cikk neked",
       "articles_other": "{{formatted}} cikk neked",
-      "articles_zero": "Még nincs cikk neked",
-      "stories_zero": "{{formatted}} történet neked"
+      "articles_zero": "Még nincs cikk neked"
     },
     "improvingTranslation": "Fordítás javítása folyamatban",
     "statsArticles_one": "{{formatted}} cikk neked,",
     "statsArticles_other": "{{formatted}} cikk neked,",
-    "statsArticles_zero": "még nincs cikk neked,",
-    "statsStories_zero": "{{formatted}} történet neked,"
+    "statsArticles_zero": "még nincs cikk neked,"
   },
   "relevance": {
     "emergency": "Sürgős",

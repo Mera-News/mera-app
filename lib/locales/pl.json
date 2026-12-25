@@ -224,11 +224,7 @@
       "emptyPicks": "Mera nie wybrała dla Ciebie jeszcze niczego.",
       "emptyUnread": "Mera przeczytała tutaj wszystko.",
       "showAll": "Pokaż wszystkie artykuły",
-      "discarded": "Odrzucone przez Merę",
-      "optionA11y_one": "{{show}}, {{formatted}} historia",
-      "optionA11y_few": "{{show}}, {{formatted}} historie",
-      "optionA11y_many": "{{show}}, {{formatted}} historii",
-      "optionA11y_other": "{{show}}, {{formatted}} historii"
+      "discarded": "Odrzucone przez Merę"
     },
     "readHold": {
       "waitingToday_one": "Mera wykorzystała dzisiejsze czytanie. {{formatted}} artykuł poniżej jest nadal nieprzeczytany. Mera czyta ponownie dzisiaj o {{time}}.",
@@ -307,11 +303,6 @@
     "homeChipHint": "Powiedz Merze, gdzie mieszkasz, aby zacząć swój Strumień.",
     "moreReports_few": "{{count}} kolejne raporty",
     "moreReports_many": "{{count}} kolejnych raportów",
-    "statsStories_zero": "brak historii dla Ciebie na razie",
-    "statsStories_one": "{{formatted}} historia dla Ciebie",
-    "statsStories_few": "{{formatted}} historie dla Ciebie",
-    "statsStories_many": "{{formatted}} historii dla Ciebie",
-    "statsStories_other": "{{formatted}} historie dla Ciebie",
     "statsSyncStories_few": "{{formatted}} historie są na razie dla Ciebie.",
     "statsSyncStories_many": "{{formatted}} historii jest na razie dla Ciebie.",
     "newStoriesPill_one": "{{count}} nowy artykuł",
@@ -319,17 +310,12 @@
     "newStoriesPillA11y_one": "Pokaż {{count}} nowy artykuł",
     "newStoriesPillA11y_other": "Pokaż {{count}} nowości",
     "bar": {
-      "stories_zero": "Na razie brak artykułów dla Ciebie",
-      "stories_one": "{{formatted}} artykuł dla Ciebie",
-      "stories_other": "Artykuły dla Ciebie: {{formatted}}",
       "cantReach": "Nie można teraz połączyć się z wiadomościami",
       "articles_one": "{{formatted}} artykuł dla Ciebie",
       "articles_few": "{{formatted}} artykuły dla Ciebie",
       "articles_many": "{{formatted}} artykułów dla Ciebie",
       "articles_other": "{{formatted}} artykułów dla Ciebie",
-      "articles_zero": "Na razie brak artykułów dla Ciebie",
-      "stories_few": "Artykuły dla Ciebie: {{formatted}}",
-      "stories_many": "Artykułów dla Ciebie: {{formatted}}"
+      "articles_zero": "Na razie brak artykułów dla Ciebie"
     },
     "improvingTranslation": "Ulepszanie tłumaczenia",
     "statsArticles_one": "{{formatted}} artykuł dla Ciebie,",

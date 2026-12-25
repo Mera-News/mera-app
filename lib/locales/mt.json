@@ -275,12 +275,7 @@
       "emptyPicks": "Mera għadha ma għażlet xejn għalik.",
       "emptyUnread": "Mera qrat kollox hawn.",
       "showAll": "Uri l-artikli kollha",
-      "discarded": "Miċħuda minn Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} storja",
-      "optionA11y_two": "{{show}}, {{formatted}} stejjer",
-      "optionA11y_few": "{{show}}, {{formatted}} stejjer",
-      "optionA11y_many": "{{show}}, {{formatted}} stejjer",
-      "optionA11y_other": "{{show}}, {{formatted}} stejjer"
+      "discarded": "Miċħuda minn Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera użat l-qari tal-lum kollu. {{formatted}} artiklu hawn taħt għadu ma nqarax. Mera terġa' taqra illum f'{{time}}.",
@@ -356,11 +351,6 @@
     "moreReports_many": "{{count}} rapport ieħor",
     "moreReports_other": "{{count}} rapporti oħra",
     "homeChipHint": "Għid lil Mera fejn tgħix biex tibda l-feed tiegħek.",
-    "statsStories_one": "{{formatted}} storja għalik,",
-    "statsStories_two": "{{formatted}} stejjer għalik,",
-    "statsStories_few": "{{formatted}} stejjer għalik,",
-    "statsStories_many": "{{formatted}} storja għalik,",
-    "statsStories_other": "{{formatted}} stejjer għalik,",
     "statsSyncStories_two": "{{formatted}} storja għalik s'issa.",
     "statsSyncStories_few": "{{formatted}} stejjer għalik s'issa.",
     "statsSyncStories_many": "{{formatted}} storja għalik s'issa.",
@@ -375,19 +365,13 @@
     "newStoriesPillA11y_many": "Uri {{count}} storja ġdida",
     "newStoriesPillA11y_other": "Uri {{count}} stejjer ġodda",
     "bar": {
-      "stories_one": "{{formatted}} storja għalik",
-      "stories_two": "{{formatted}} stejjer għalik",
-      "stories_few": "{{formatted}} stejjer għalik",
-      "stories_many": "{{formatted}} storja għalik",
-      "stories_other": "{{formatted}} stejjer għalik",
       "cantReach": "Ma nistgħux nilħqu l-aħbarijiet",
       "articles_one": "{{formatted}} artiklu għalik",
       "articles_two": "{{formatted}} artikli għalik",
       "articles_few": "{{formatted}} artikli għalik",
       "articles_many": "{{formatted}} artiklu għalik",
       "articles_other": "{{formatted}} artiklu għalik",
-      "articles_zero": "Għad m'hemm l-ebda artiklu għalik",
-      "stories_zero": "{{formatted}} storja għalik"
+      "articles_zero": "Għad m'hemm l-ebda artiklu għalik"
     },
     "improvingTranslation": "It-traduzzjoni qed titjieb",
     "statsArticles_one": "{{formatted}} artiklu għalik,",
@@ -395,8 +379,7 @@
     "statsArticles_few": "{{formatted}} artikli għalik,",
     "statsArticles_many": "{{formatted}} artiklu għalik,",
     "statsArticles_other": "{{formatted}} artiklu għalik,",
-    "statsArticles_zero": "għad m'hemm l-ebda artiklu għalik,",
-    "statsStories_zero": "{{formatted}} storja għalik,"
+    "statsArticles_zero": "għad m'hemm l-ebda artiklu għalik,"
   },
   "relevance": {
     "emergency": "Emerġenza",

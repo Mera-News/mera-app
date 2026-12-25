@@ -200,8 +200,7 @@
       "emptyPicks": "Mera belum memilih apa pun untuk Anda.",
       "emptyUnread": "Mera sudah membaca semua di sini.",
       "showAll": "Tampilkan semua artikel",
-      "discarded": "Dibuang oleh Mera",
-      "optionA11y_other": "{{show}}, {{formatted}} cerita"
+      "discarded": "Dibuang oleh Mera"
     },
     "readHold": {
       "waitingToday_other": "Mera sudah memakai pembacaan hari ini. {{formatted}} artikel di bawah masih belum dibaca. Mera membaca lagi hari ini pukul {{time}}.",
@@ -250,15 +249,11 @@
     "moreReports_one": "{{count}} laporan lagi",
     "moreReports_other": "{{count}} laporan lagi",
     "homeChipHint": "Beri tahu Mera tempat tinggal Anda untuk memulai feed Anda.",
-    "statsStories_zero": "belum ada cerita untuk Anda,",
-    "statsStories_other": "{{formatted}} cerita untuk Anda,",
     "newStoriesPill_one": "{{count}} berita baru",
     "newStoriesPill_other": "{{count}} berita baru",
     "newStoriesPillA11y_one": "Tampilkan {{count}} berita baru",
     "newStoriesPillA11y_other": "Tampilkan {{count}} berita baru",
     "bar": {
-      "stories_zero": "Belum ada berita untuk Anda",
-      "stories_other": "{{formatted}} berita untuk Anda",
       "cantReach": "Tidak dapat menjangkau berita saat ini",
       "articles_other": "{{formatted}} artikel untuk Anda",
       "articles_zero": "Belum ada artikel untuk Anda"

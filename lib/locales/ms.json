@@ -237,8 +237,7 @@
       "emptyPicks": "Mera belum memilih apa-apa untuk anda lagi.",
       "emptyUnread": "Mera telah membaca semua di sini.",
       "showAll": "Papar semua artikel",
-      "discarded": "Dibuang oleh Mera",
-      "optionA11y_other": "{{show}}, {{formatted}} cerita"
+      "discarded": "Dibuang oleh Mera"
     },
     "readHold": {
       "waitingToday_other": "Mera telah menggunakan bacaan hari ini. {{formatted}} artikel di bawah masih belum dibaca. Mera akan membaca semula hari ini pada {{time}}.",
@@ -286,20 +285,16 @@
     },
     "moreReports_other": "{{count}} laporan lagi",
     "homeChipHint": "Beritahu Mera di mana anda tinggal untuk mula suapan anda.",
-    "statsStories_other": "{{formatted}} cerita untuk anda,",
     "newStoriesPill_other": "{{count}} cerita baharu",
     "newStoriesPillA11y_other": "Tunjukkan {{count}} cerita baharu",
     "bar": {
-      "stories_other": "{{formatted}} cerita untuk anda",
       "cantReach": "Tidak dapat mencapai berita",
       "articles_other": "{{formatted}} artikel untuk anda",
-      "articles_zero": "Tiada artikel untuk anda lagi",
-      "stories_zero": "{{formatted}} cerita untuk anda"
+      "articles_zero": "Tiada artikel untuk anda lagi"
     },
     "improvingTranslation": "Menambah baik terjemahan",
     "statsArticles_other": "{{formatted}} artikel untuk anda,",
-    "statsArticles_zero": "belum ada artikel untuk anda,",
-    "statsStories_zero": "{{formatted}} cerita untuk anda,"
+    "statsArticles_zero": "belum ada artikel untuk anda,"
   },
   "relevance": {
     "emergency": "Kecemasan",

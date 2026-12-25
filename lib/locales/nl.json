@@ -204,9 +204,7 @@
       "emptyPicks": "Mera heeft nog niets voor je gekozen.",
       "emptyUnread": "Mera heeft hier alles gelezen.",
       "showAll": "Alle artikelen tonen",
-      "discarded": "Afgewezen door Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} verhaal",
-      "optionA11y_other": "{{show}}, {{formatted}} verhalen"
+      "discarded": "Afgewezen door Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera heeft het lezen voor vandaag gebruikt. {{formatted}} artikel hieronder is nog niet gelezen. Mera leest vandaag weer om {{time}}.",
@@ -261,17 +259,11 @@
     "moreReports_one": "{{count}} extra bericht",
     "moreReports_other": "{{count}} extra berichten",
     "homeChipHint": "Vertel Mera waar je woont om je feed te starten.",
-    "statsStories_zero": "nog geen verhalen voor je,",
-    "statsStories_one": "{{formatted}} verhaal voor je,",
-    "statsStories_other": "{{formatted}} verhalen voor je,",
     "newStoriesPill_one": "{{count}} nieuw bericht",
     "newStoriesPill_other": "{{count}} nieuwe berichten",
     "newStoriesPillA11y_one": "Toon {{count}} nieuw bericht",
     "newStoriesPillA11y_other": "Toon {{count}} nieuwe berichten",
     "bar": {
-      "stories_zero": "Nog geen verhalen voor jou",
-      "stories_one": "{{formatted}} verhaal voor jou",
-      "stories_other": "{{formatted}} verhalen voor jou",
       "cantReach": "Geen verbinding met het nieuws",
       "articles_one": "{{formatted}} artikel voor jou",
       "articles_other": "{{formatted}} artikelen voor jou",

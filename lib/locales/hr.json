@@ -255,10 +255,7 @@
       "emptyPicks": "Mera ti još nije ništa odabrala.",
       "emptyUnread": "Mera je ovdje sve pročitala.",
       "showAll": "Prikaži sve članke",
-      "discarded": "Odbacila Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} vijest",
-      "optionA11y_few": "{{show}}, {{formatted}} vijesti",
-      "optionA11y_other": "{{show}}, {{formatted}} vijesti"
+      "discarded": "Odbacila Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera je potrošila današnje čitanje. {{formatted}} članak ispod još nije pročitan. Mera ponovno čita danas u {{time}}.",
@@ -320,9 +317,6 @@
     "moreReports_few": "{{count}} izvještaja više",
     "moreReports_other": "{{count}} izvještaja više",
     "homeChipHint": "Reci asistentu Mera gdje živiš da pokreneš svoj feed.",
-    "statsStories_one": "{{formatted}} priča za tebe,",
-    "statsStories_few": "{{formatted}} priče za tebe,",
-    "statsStories_other": "{{formatted}} priča za tebe,",
     "statsSyncStories_few": "{{formatted}} priče za tebe za sada.",
     "newStoriesPill_one": "{{count}} nova priča",
     "newStoriesPill_few": "{{count}} nove priče",
@@ -331,22 +325,17 @@
     "newStoriesPillA11y_few": "Prikaži {{count}} nove priče",
     "newStoriesPillA11y_other": "Prikaži {{count}} novih priča",
     "bar": {
-      "stories_one": "{{formatted}} priča za tebe",
-      "stories_few": "{{formatted}} priče za tebe",
-      "stories_other": "{{formatted}} priča za tebe",
       "cantReach": "Vijesti nisu dostupne",
       "articles_one": "{{formatted}} članak za tebe",
       "articles_few": "{{formatted}} članka za tebe",
       "articles_other": "{{formatted}} članaka za tebe",
-      "articles_zero": "Još nema članaka za tebe",
-      "stories_zero": "{{formatted}} priča za tebe"
+      "articles_zero": "Još nema članaka za tebe"
     },
     "improvingTranslation": "Poboljšavanje prijevoda",
     "statsArticles_one": "{{formatted}} članak za tebe,",
     "statsArticles_few": "{{formatted}} članka za tebe,",
     "statsArticles_other": "{{formatted}} članaka za tebe,",
-    "statsArticles_zero": "još nema članaka za tebe,",
-    "statsStories_zero": "{{formatted}} priča za tebe,"
+    "statsArticles_zero": "još nema članaka za tebe,"
   },
   "relevance": {
     "emergency": "Hitno",

@@ -245,9 +245,7 @@
       "emptyPicks": "Mera hasn't picked anything for you yet.",
       "emptyUnread": "Mera has read everything here.",
       "showAll": "Show all articles",
-      "discarded": "Discarded by Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} story",
-      "optionA11y_other": "{{show}}, {{formatted}} stories"
+      "discarded": "Discarded by Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera has used today's reading. {{formatted}} article below is still unread. Mera reads again today at {{time}}.",
@@ -302,17 +300,11 @@
     "moreReports_one": "{{count}} more report",
     "moreReports_other": "{{count}} more reports",
     "homeChipHint": "Tell Mera where you live to start your feed.",
-    "statsStories_zero": "no stories for you yet,",
-    "statsStories_one": "{{formatted}} story for you,",
-    "statsStories_other": "{{formatted}} stories for you,",
     "newStoriesPill_one": "{{count}} new story",
     "newStoriesPill_other": "{{count}} new stories",
     "newStoriesPillA11y_one": "Show {{count}} new story",
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
       "cantReach": "Can't reach the news",
       "articles_zero": "No articles for you yet",
       "articles_one": "{{formatted}} article for you",

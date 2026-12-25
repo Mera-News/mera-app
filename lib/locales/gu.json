@@ -245,9 +245,7 @@
       "emptyPicks": "મેરાએ તમારા માટે હજી કંઈ પસંદ કર્યું નથી.",
       "emptyUnread": "મેરાએ અહીંનું બધું વાંચી લીધું છે.",
       "showAll": "બધા લેખ બતાવો",
-      "discarded": "મેરાએ કાઢી નાખ્યા",
-      "optionA11y_one": "{{show}}, {{formatted}} સ્ટોરી",
-      "optionA11y_other": "{{show}}, {{formatted}} સ્ટોરી"
+      "discarded": "મેરાએ કાઢી નાખ્યા"
     },
     "readHold": {
       "waitingToday_one": "મેરાએ આજનું વાંચન વાપર્યું છે. નીચે {{formatted}} લેખ હજી વંચાયો નથી. મેરા આજે {{time}} વાગ્યે ફરી વાંચશે.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} વધુ અહેવાલ",
     "moreReports_other": "{{count}} વધુ અહેવાલો",
     "homeChipHint": "તમારી ફીડ શરૂ કરવા મેરાને કહો કે તમે ક્યાં રહો છો.",
-    "statsStories_one": "તમારા માટે {{formatted}} વાર્તા,",
-    "statsStories_other": "તમારા માટે {{formatted}} વાર્તાઓ,",
     "newStoriesPill_one": "{{count}} નવી વાર્તા",
     "newStoriesPill_other": "{{count}} નવી વાર્તાઓ",
     "newStoriesPillA11y_one": "{{count}} નવી વાર્તા બતાવો",
     "newStoriesPillA11y_other": "{{count}} નવી વાર્તાઓ બતાવો",
     "bar": {
-      "stories_one": "તમારા માટે {{formatted}} વાર્તા",
-      "stories_other": "તમારા માટે {{formatted}} વાર્તાઓ",
       "cantReach": "સમાચાર સુધી પહોંચી શકાતું નથી",
       "articles_one": "{{formatted}} લેખ તમારા માટે",
       "articles_other": "{{formatted}} લેખ તમારા માટે",
-      "articles_zero": "તમારા માટે હજુ કોઈ લેખ નથી",
-      "stories_zero": "તમારા માટે {{formatted}} વાર્તાઓ"
+      "articles_zero": "તમારા માટે હજુ કોઈ લેખ નથી"
     },
     "improvingTranslation": "અનુવાદ સુધારી રહ્યાં છીએ",
     "statsArticles_one": "{{formatted}} લેખ તમારા માટે,",
     "statsArticles_other": "{{formatted}} લેખો તમારા માટે,",
-    "statsArticles_zero": "તમારા માટે હજી કોઈ લેખ નથી,",
-    "statsStories_zero": "તમારા માટે {{formatted}} વાર્તાઓ,"
+    "statsArticles_zero": "તમારા માટે હજી કોઈ લેખ નથી,"
   },
   "relevance": {
     "emergency": "કટોકટી",

@@ -204,9 +204,7 @@
       "emptyPicks": "Mera senin için henüz bir şey seçmedi.",
       "emptyUnread": "Mera buradaki her şeyi okudu.",
       "showAll": "Tüm makaleleri göster",
-      "discarded": "Mera tarafından elendi",
-      "optionA11y_one": "{{show}}, {{formatted}} haber",
-      "optionA11y_other": "{{show}}, {{formatted}} haber"
+      "discarded": "Mera tarafından elendi"
     },
     "readHold": {
       "waitingToday_one": "Mera bugünkü okumasını kullandı. Aşağıdaki {{formatted}} makale hâlâ okunmadı. Mera bugün {{time}} saatinde yeniden okur.",
@@ -261,17 +259,11 @@
     "moreReports_one": "{{count}} rapor daha",
     "moreReports_other": "{{count}} rapor daha",
     "homeChipHint": "Akışını başlatmak için Mera'ya nerede yaşadığını söyle.",
-    "statsStories_zero": "şimdilik senin için haber yok",
-    "statsStories_one": "senin için {{formatted}} haber",
-    "statsStories_other": "senin için {{formatted}} haber",
     "newStoriesPill_one": "{{count}} yeni haber",
     "newStoriesPill_other": "{{count}} yeni haber",
     "newStoriesPillA11y_one": "{{count}} yeni haberi göster",
     "newStoriesPillA11y_other": "{{count}} yeni haberi göster",
     "bar": {
-      "stories_zero": "Henüz sizin için haber yok",
-      "stories_one": "Sizin için {{formatted}} haber",
-      "stories_other": "Sizin için {{formatted}} haber",
       "cantReach": "Haberlere şu an ulaşılamıyor",
       "articles_one": "{{formatted}} makale senin için",
       "articles_other": "{{formatted}} makale senin için",

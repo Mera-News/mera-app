@@ -200,8 +200,7 @@
       "emptyPicks": "メラはまだ、あなたにおすすめを選んでいません。",
       "emptyUnread": "メラはここにあるすべてを読みました。",
       "showAll": "すべての記事を表示",
-      "discarded": "メラが除外した",
-      "optionA11y_other": "{{show}}、{{formatted}}件のストーリー"
+      "discarded": "メラが除外した"
     },
     "readHold": {
       "waitingToday_other": "メラは今日の読書を使い切りました。下の{{formatted}}件の記事はまだ未読です。メラは今日の{{time}}にまた読み始めます。",
@@ -250,15 +249,11 @@
     "moreReports_one": "ほかに{{count}}件の記事",
     "moreReports_other": "ほかに{{count}}件の記事",
     "homeChipHint": "フィードを始めるために、メラにお住まいの地域を教えてください。",
-    "statsStories_zero": "あなたのためのストーリーはまだありません、",
-    "statsStories_other": "{{formatted}}件のストーリーがあなたのために選ばれており、",
     "newStoriesPill_one": "新着記事 {{count}} 件",
     "newStoriesPill_other": "新着記事 {{count}} 件",
     "newStoriesPillA11y_one": "新着記事 {{count}} 件を表示",
     "newStoriesPillA11y_other": "新着記事 {{count}} 件を表示",
     "bar": {
-      "stories_zero": "おすすめの記事はまだありません",
-      "stories_other": "おすすめの記事 {{formatted}} 件",
       "cantReach": "ニュースを取得できません",
       "articles_other": "{{formatted}}件のあなた向けの記事",
       "articles_zero": "まだあなた向けの記事はありません"

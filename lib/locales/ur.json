@@ -245,9 +245,7 @@
       "emptyPicks": "میرا نے ابھی تک آپ کے لیے کچھ نہیں چنا۔",
       "emptyUnread": "میرا نے یہاں سب کچھ پڑھ لیا ہے۔",
       "showAll": "تمام مضامین دکھائیں",
-      "discarded": "میرا نے ردّ کیے",
-      "optionA11y_one": "{{show}}، {{formatted}} خبر",
-      "optionA11y_other": "{{show}}، {{formatted}} خبریں"
+      "discarded": "میرا نے ردّ کیے"
     },
     "readHold": {
       "waitingToday_one": "میرا نے آج کی پڑھائی استعمال کر لی ہے۔ نیچے {{formatted}} مضمون ابھی تک نہیں پڑھا گیا۔ میرا آج {{time}} پر دوبارہ پڑھے گا۔",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} مزید رپورٹ",
     "moreReports_other": "{{count}} مزید رپورٹس",
     "homeChipHint": "اپنی فیڈ شروع کرنے کے لیے میرا کو بتائیں کہ آپ کہاں رہتے ہیں۔",
-    "statsStories_one": "آپ کے لیے {{formatted}} کہانی،",
-    "statsStories_other": "آپ کے لیے {{formatted}} کہانیاں،",
     "newStoriesPill_one": "{{count}} نئی کہانی",
     "newStoriesPill_other": "{{count}} نئی کہانیاں",
     "newStoriesPillA11y_one": "{{count}} نئی کہانی دکھائیں",
     "newStoriesPillA11y_other": "{{count}} نئی کہانیاں دکھائیں",
     "bar": {
-      "stories_one": "آپ کے لیے {{formatted}} کہانی",
-      "stories_other": "آپ کے لیے {{formatted}} کہانیاں",
       "cantReach": "خبروں تک رسائی نہیں ہو سکی",
       "articles_one": "{{formatted}} مضمون آپ کے لیے",
       "articles_other": "{{formatted}} مضامین آپ کے لیے",
-      "articles_zero": "آپ کے لیے ابھی کوئی مضمون نہیں",
-      "stories_zero": "آپ کے لیے {{formatted}} کہانیاں"
+      "articles_zero": "آپ کے لیے ابھی کوئی مضمون نہیں"
     },
     "improvingTranslation": "ترجمہ بہتر ہو رہا ہے",
     "statsArticles_one": "آپ کے لیے {{formatted}} مضمون،",
     "statsArticles_other": "آپ کے لیے {{formatted}} مضامین،",
-    "statsArticles_zero": "آپ کے لیے ابھی کوئی مضمون نہیں،",
-    "statsStories_zero": "آپ کے لیے {{formatted}} کہانیاں،"
+    "statsArticles_zero": "آپ کے لیے ابھی کوئی مضمون نہیں،"
   },
   "relevance": {
     "emergency": "ہنگامی",

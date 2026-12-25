@@ -255,10 +255,7 @@
       "emptyPicks": "Mera encara no ha triat res per a tu.",
       "emptyUnread": "Mera ha llegit tot el que hi ha aquí.",
       "showAll": "Mostra tots els articles",
-      "discarded": "Descartats per Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} notícia",
-      "optionA11y_many": "{{show}}, {{formatted}} de notícies",
-      "optionA11y_other": "{{show}}, {{formatted}} notícies"
+      "discarded": "Descartats per Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera ha fet servir la lectura d'avui. {{formatted}} article de sota encara no s'ha llegit. Mera tornarà a llegir avui a les {{time}}.",
@@ -320,9 +317,6 @@
     "moreReports_many": "{{count}} de reportatges més",
     "moreReports_other": "{{count}} informes més",
     "homeChipHint": "Digues a Mera on vius per començar el teu feed.",
-    "statsStories_one": "{{formatted}} notícia per a tu,",
-    "statsStories_many": "{{formatted}} de notícies per a tu,",
-    "statsStories_other": "{{formatted}} notícies per a tu,",
     "statsSyncStories_many": "{{formatted}} de notícies per a tu de moment.",
     "newStoriesPill_one": "{{count}} notícia nova",
     "newStoriesPill_many": "{{count}} de notícies noves",
@@ -331,22 +325,17 @@
     "newStoriesPillA11y_many": "Mostra {{count}} de notícies noves",
     "newStoriesPillA11y_other": "Mostra {{count}} notícies noves",
     "bar": {
-      "stories_one": "{{formatted}} notícia per a tu",
-      "stories_many": "{{formatted}} de notícies per a tu",
-      "stories_other": "{{formatted}} notícies per a tu",
       "cantReach": "No es poden carregar les notícies",
       "articles_one": "{{formatted}} article per a tu",
       "articles_many": "{{formatted}} d'articles per a tu",
       "articles_other": "{{formatted}} articles per a tu",
-      "articles_zero": "Encara no hi ha articles per a tu",
-      "stories_zero": "{{formatted}} de notícies per a tu"
+      "articles_zero": "Encara no hi ha articles per a tu"
     },
     "improvingTranslation": "S’està millorant la traducció",
     "statsArticles_one": "{{formatted}} article per a tu,",
     "statsArticles_many": "{{formatted}} d'articles per a tu,",
     "statsArticles_other": "{{formatted}} articles per a tu,",
-    "statsArticles_zero": "encara no hi ha articles per a tu,",
-    "statsStories_zero": "{{formatted}} de notícies per a tu,"
+    "statsArticles_zero": "encara no hi ha articles per a tu,"
   },
   "relevance": {
     "emergency": "Emergència",

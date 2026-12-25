@@ -245,9 +245,7 @@
       "emptyPicks": "Η Μέρα δεν έχει επιλέξει ακόμα τίποτα για σένα.",
       "emptyUnread": "Η Μέρα έχει διαβάσει τα πάντα εδώ.",
       "showAll": "Εμφάνισε όλα τα άρθρα",
-      "discarded": "Απορρίφθηκε από τη Μέρα",
-      "optionA11y_one": "{{show}}, {{formatted}} είδηση",
-      "optionA11y_other": "{{show}}, {{formatted}} ειδήσεις"
+      "discarded": "Απορρίφθηκε από τη Μέρα"
     },
     "readHold": {
       "waitingToday_one": "Η Μέρα έχει χρησιμοποιήσει την ανάγνωση του σήμερα. {{formatted}} άρθρο παρακάτω είναι ακόμα αδιάβαστο. Η Μέρα διαβάζει ξανά σήμερα στις {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} ακόμη αναφορά",
     "moreReports_other": "{{count}} ακόμη αναφορές",
     "homeChipHint": "Πες στη Μέρα πού ζεις για να ξεκινήσει η ροή σου.",
-    "statsStories_one": "{{formatted}} ιστορία για σένα,",
-    "statsStories_other": "{{formatted}} ιστορίες για σένα,",
     "newStoriesPill_one": "{{count}} νέα ιστορία",
     "newStoriesPill_other": "{{count}} νέες ιστορίες",
     "newStoriesPillA11y_one": "Εμφάνισε {{count}} νέα ιστορία",
     "newStoriesPillA11y_other": "Εμφάνισε {{count}} νέες ιστορίες",
     "bar": {
-      "stories_one": "{{formatted}} ιστορία για σένα",
-      "stories_other": "{{formatted}} ιστορίες για σένα",
       "cantReach": "Δεν είναι δυνατή η σύνδεση με τις ειδήσεις",
       "articles_one": "{{formatted}} άρθρο για σένα",
       "articles_other": "{{formatted}} άρθρα για σένα",
-      "articles_zero": "Δεν υπάρχουν άρθρα για σένα ακόμα",
-      "stories_zero": "{{formatted}} ιστορίες για σένα"
+      "articles_zero": "Δεν υπάρχουν άρθρα για σένα ακόμα"
     },
     "improvingTranslation": "Βελτίωση μετάφρασης",
     "statsArticles_one": "{{formatted}} άρθρο για σένα,",
     "statsArticles_other": "{{formatted}} άρθρα για σένα,",
-    "statsArticles_zero": "δεν υπάρχουν άρθρα για σένα ακόμα,",
-    "statsStories_zero": "{{formatted}} ιστορίες για σένα,"
+    "statsArticles_zero": "δεν υπάρχουν άρθρα για σένα ακόμα,"
   },
   "relevance": {
     "emergency": "Επείγον",

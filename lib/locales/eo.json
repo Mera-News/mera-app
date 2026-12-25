@@ -245,9 +245,7 @@
       "emptyPicks": "Mera ankoraŭ elektis nenion por vi.",
       "emptyUnread": "Mera legis ĉion ĉi tie.",
       "showAll": "Montri ĉiujn artikolojn",
-      "discarded": "Forĵetita de Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} novaĵo",
-      "optionA11y_other": "{{show}}, {{formatted}} novaĵoj"
+      "discarded": "Forĵetita de Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera uzis la hodiaŭan legadon. {{formatted}} artikolo sube ankoraŭ ne estas legita. Mera legos denove hodiaŭ je {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} plia raporto",
     "moreReports_other": "{{count}} pliaj raportoj",
     "homeChipHint": "Diru al Mera kie vi loĝas por komenci vian fluon.",
-    "statsStories_one": "{{formatted}} rakonto por vi,",
-    "statsStories_other": "{{formatted}} rakontoj por vi,",
     "newStoriesPill_one": "{{count}} nova rakonto",
     "newStoriesPill_other": "{{count}} novaj rakontoj",
     "newStoriesPillA11y_one": "Montru {{count}} novan rakonton",
     "newStoriesPillA11y_other": "Montru {{count}} novajn rakontojn",
     "bar": {
-      "stories_one": "{{formatted}} rakonto por vi",
-      "stories_other": "{{formatted}} rakontoj por vi",
       "cantReach": "Ne eblas atingi la novaĵojn",
       "articles_one": "{{formatted}} artikolo por vi",
       "articles_other": "{{formatted}} artikoloj por vi",
-      "articles_zero": "Ankoraŭ neniuj artikoloj por vi",
-      "stories_zero": "{{formatted}} rakontoj por vi"
+      "articles_zero": "Ankoraŭ neniuj artikoloj por vi"
     },
     "improvingTranslation": "Plibonigado de la traduko",
     "statsArticles_one": "{{formatted}} artikolo por vi,",
     "statsArticles_other": "{{formatted}} artikoloj por vi,",
-    "statsArticles_zero": "ankoraŭ neniuj artikoloj por vi,",
-    "statsStories_zero": "{{formatted}} rakontoj por vi,"
+    "statsArticles_zero": "ankoraŭ neniuj artikoloj por vi,"
   },
   "relevance": {
     "emergency": "Krizo",

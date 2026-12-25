@@ -200,8 +200,7 @@
       "emptyPicks": "梅拉还没有为你挑选任何内容。",
       "emptyUnread": "梅拉已阅读这里的所有内容。",
       "showAll": "显示所有文章",
-      "discarded": "梅拉已排除",
-      "optionA11y_other": "{{show}}，{{formatted}} 条报道"
+      "discarded": "梅拉已排除"
     },
     "readHold": {
       "waitingToday_other": "梅拉已用完今日阅读量。下方还有 {{formatted}} 篇文章未阅读。梅拉将于今天 {{time}} 再次阅读。",
@@ -250,15 +249,11 @@
     "moreReports_one": "另有 {{count}} 篇报道",
     "moreReports_other": "另有 {{count}} 篇报道",
     "homeChipHint": "告诉梅拉您住在哪里，开始您的动态。",
-    "statsStories_zero": "暂时还没有为你挑选的报道，",
-    "statsStories_other": "为你挑选的 {{formatted}} 条报道，",
     "newStoriesPill_one": "{{count}} 条新内容",
     "newStoriesPill_other": "{{count}} 条新内容",
     "newStoriesPillA11y_one": "显示 {{count}} 条新内容",
     "newStoriesPillA11y_other": "显示 {{count}} 条新内容",
     "bar": {
-      "stories_zero": "您暂时还没有推荐内容",
-      "stories_other": "为您推荐 {{formatted}} 条内容",
       "cantReach": "无法获取新闻",
       "articles_other": "{{formatted}} 篇文章为你准备",
       "articles_zero": "暂时还没有为你准备的文章"

@@ -245,9 +245,7 @@
       "emptyPicks": "Mera het nog niks vir jou gekies nie.",
       "emptyUnread": "Mera het alles hier gelees.",
       "showAll": "Wys alle artikels",
-      "discarded": "Verwerp deur Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} storie",
-      "optionA11y_other": "{{show}}, {{formatted}} stories"
+      "discarded": "Verwerp deur Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera het vandag se lees gebruik. {{formatted}} artikel hieronder is nog ongelees. Mera lees weer vandag om {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} meer verslag",
     "moreReports_other": "{{count}} meer verslae",
     "homeChipHint": "Vertel Mera waar jy woon om jou Nuusvoer te begin.",
-    "statsStories_one": "{{formatted}} storie vir jou,",
-    "statsStories_other": "{{formatted}} stories vir jou,",
     "newStoriesPill_one": "{{count}} nuwe storie",
     "newStoriesPill_other": "{{count}} nuwe stories",
     "newStoriesPillA11y_one": "Wys {{count}} nuwe storie",
     "newStoriesPillA11y_other": "Wys {{count}} nuwe stories",
     "bar": {
-      "stories_one": "{{formatted}} storie vir jou",
-      "stories_other": "{{formatted}} stories vir jou",
       "cantReach": "Kan nie die nuus bereik nie",
       "articles_one": "{{formatted}} artikel vir jou",
       "articles_other": "{{formatted}} artikels vir jou",
-      "articles_zero": "Nog geen artikels vir jou",
-      "stories_zero": "{{formatted}} stories vir jou"
+      "articles_zero": "Nog geen artikels vir jou"
     },
     "improvingTranslation": "Verbeter tans vertaling",
     "statsArticles_one": "{{formatted}} artikel vir jou,",
     "statsArticles_other": "{{formatted}} artikels vir jou,",
-    "statsArticles_zero": "nog geen artikels vir jou nie,",
-    "statsStories_zero": "{{formatted}} stories vir jou,"
+    "statsArticles_zero": "nog geen artikels vir jou nie,"
   },
   "relevance": {
     "emergency": "Noodgeval",

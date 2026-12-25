@@ -245,9 +245,7 @@
       "emptyPicks": "Мера още не е избрала нищо за теб.",
       "emptyUnread": "Мера е прочела всичко тук.",
       "showAll": "Покажи всички статии",
-      "discarded": "Отхвърлено от Мера",
-      "optionA11y_one": "{{show}}, {{formatted}} новина",
-      "optionA11y_other": "{{show}}, {{formatted}} новини"
+      "discarded": "Отхвърлено от Мера"
     },
     "readHold": {
       "waitingToday_one": "Мера е използвала днешното четене. {{formatted}} статия по-долу все още не е прочетена. Мера ще чете отново днес в {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "още {{count}} доклад",
     "moreReports_other": "още {{count}} доклада",
     "homeChipHint": "Кажи на Мера къде живееш, за да започне емисията ти.",
-    "statsStories_one": "{{formatted}} история за теб,",
-    "statsStories_other": "{{formatted}} истории за теб,",
     "newStoriesPill_one": "{{count}} нова история",
     "newStoriesPill_other": "{{count}} нови истории",
     "newStoriesPillA11y_one": "Покажи {{count}} нова история",
     "newStoriesPillA11y_other": "Покажи {{count}} нови истории",
     "bar": {
-      "stories_one": "{{formatted}} история за теб",
-      "stories_other": "{{formatted}} истории за теб",
       "cantReach": "Не може да се достигнат новините",
       "articles_one": "{{formatted}} статия за теб",
       "articles_other": "{{formatted}} статии за теб",
-      "articles_zero": "Още няма статии за теб",
-      "stories_zero": "{{formatted}} истории за теб"
+      "articles_zero": "Още няма статии за теб"
     },
     "improvingTranslation": "Преводът се подобрява",
     "statsArticles_one": "{{formatted}} статия за теб,",
     "statsArticles_other": "{{formatted}} статии за теб,",
-    "statsArticles_zero": "засега няма статии за теб,",
-    "statsStories_zero": "{{formatted}} истории за теб,"
+    "statsArticles_zero": "засега няма статии за теб,"
   },
   "relevance": {
     "emergency": "Спешно",

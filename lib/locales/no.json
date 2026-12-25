@@ -245,9 +245,7 @@
       "emptyPicks": "Mera har ikke valgt noe for deg ennå.",
       "emptyUnread": "Mera har lest alt her.",
       "showAll": "Vis alle artikler",
-      "discarded": "Forkastet av Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} sak",
-      "optionA11y_other": "{{show}}, {{formatted}} saker"
+      "discarded": "Forkastet av Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera har brukt dagens lesing. {{formatted}} artikkel under er fortsatt ulest. Mera leser igjen i dag kl. {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} rapport til",
     "moreReports_other": "{{count}} rapporter til",
     "homeChipHint": "Fortell Mera hvor du bor for å starte feeden din.",
-    "statsStories_one": "{{formatted}} sak til deg,",
-    "statsStories_other": "{{formatted}} saker til deg,",
     "newStoriesPill_one": "{{count}} ny sak",
     "newStoriesPill_other": "{{count}} nye saker",
     "newStoriesPillA11y_one": "Vis {{count}} ny sak",
     "newStoriesPillA11y_other": "Vis {{count}} nye saker",
     "bar": {
-      "stories_one": "{{formatted}} sak til deg",
-      "stories_other": "{{formatted}} saker til deg",
       "cantReach": "Får ikke kontakt med nyhetene",
       "articles_one": "{{formatted}} artikkel for deg",
       "articles_other": "{{formatted}} artikler for deg",
-      "articles_zero": "Ingen artikler for deg ennå",
-      "stories_zero": "{{formatted}} saker til deg"
+      "articles_zero": "Ingen artikler for deg ennå"
     },
     "improvingTranslation": "Forbedrer oversettelsen",
     "statsArticles_one": "{{formatted}} artikkel til deg,",
     "statsArticles_other": "{{formatted}} artikler til deg,",
-    "statsArticles_zero": "ingen artikler til deg ennå,",
-    "statsStories_zero": "{{formatted}} saker til deg,"
+    "statsArticles_zero": "ingen artikler til deg ennå,"
   },
   "relevance": {
     "emergency": "Nødsituasjon",

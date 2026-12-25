@@ -255,10 +255,7 @@
       "emptyPicks": "Mera nu a ales încă nimic pentru tine.",
       "emptyUnread": "Mera a citit tot ce este aici.",
       "showAll": "Arată toate articolele",
-      "discarded": "Eliminate de Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} știre",
-      "optionA11y_few": "{{show}}, {{formatted}} știri",
-      "optionA11y_other": "{{show}}, {{formatted}} de știri"
+      "discarded": "Eliminate de Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera a folosit citirea de azi. {{formatted}} articol de mai jos încă nu a fost citit. Mera citește din nou azi la {{time}}.",
@@ -320,9 +317,6 @@
     "moreReports_few": "{{count}} rapoarte în plus",
     "moreReports_other": "{{count}} de rapoarte în plus",
     "homeChipHint": "Spune-i lui Mera unde locuiești ca să-ți pornești fluxul.",
-    "statsStories_one": "{{formatted}} știre pentru tine,",
-    "statsStories_few": "{{formatted}} știri pentru tine,",
-    "statsStories_other": "{{formatted}} de știri pentru tine,",
     "statsSyncStories_few": "{{formatted}} știri pentru tine până acum.",
     "newStoriesPill_one": "{{count}} știre nouă",
     "newStoriesPill_few": "{{count}} știri noi",
@@ -331,22 +325,17 @@
     "newStoriesPillA11y_few": "Afișează {{count}} știri noi",
     "newStoriesPillA11y_other": "Afișează {{count}} de știri noi",
     "bar": {
-      "stories_one": "{{formatted}} știre pentru tine",
-      "stories_few": "{{formatted}} știri pentru tine",
-      "stories_other": "{{formatted}} de știri pentru tine",
       "cantReach": "Nu ne putem conecta la știri",
       "articles_one": "{{formatted}} articol pentru tine",
       "articles_few": "{{formatted}} articole pentru tine",
       "articles_other": "{{formatted}} de articole pentru tine",
-      "articles_zero": "Niciun articol pentru tine încă",
-      "stories_zero": "{{formatted}} de știri pentru tine"
+      "articles_zero": "Niciun articol pentru tine încă"
     },
     "improvingTranslation": "Se îmbunătățește traducerea",
     "statsArticles_one": "{{formatted}} articol pentru tine,",
     "statsArticles_few": "{{formatted}} articole pentru tine,",
     "statsArticles_other": "{{formatted}} de articole pentru tine,",
-    "statsArticles_zero": "niciun articol pentru tine deocamdată,",
-    "statsStories_zero": "{{formatted}} de știri pentru tine,"
+    "statsArticles_zero": "niciun articol pentru tine deocamdată,"
   },
   "relevance": {
     "emergency": "Urgență",

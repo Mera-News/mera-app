@@ -200,8 +200,7 @@
       "emptyPicks": "เมร่ายังไม่ได้เลือกอะไรให้คุณ",
       "emptyUnread": "เมร่าอ่านทุกอย่างที่นี่แล้ว",
       "showAll": "แสดงบทความทั้งหมด",
-      "discarded": "คัดออกโดยเมร่า",
-      "optionA11y_other": "{{show}} {{formatted}} เรื่อง"
+      "discarded": "คัดออกโดยเมร่า"
     },
     "readHold": {
       "waitingToday_other": "เมร่าใช้การอ่านของวันนี้ไปแล้ว มี {{formatted}} บทความด้านล่างที่ยังไม่ได้อ่าน เมร่าจะกลับมาอ่านอีกครั้งวันนี้เวลา {{time}}",
@@ -250,15 +249,11 @@
     "moreReports_one": "มีอีก {{count}} รายงาน",
     "moreReports_other": "มีอีก {{count}} รายงาน",
     "homeChipHint": "บอกเมร่าว่าคุณอยู่ที่ไหนเพื่อเริ่มฟีดของคุณ.",
-    "statsStories_zero": "ยังไม่มีเรื่องในฟีดที่คัดมาให้คุณ,",
-    "statsStories_other": "{{formatted}} เรื่องในฟีดที่คัดมาให้คุณ,",
     "newStoriesPill_one": "มีข่าวใหม่ {{count}} เรื่อง",
     "newStoriesPill_other": "มีข่าวใหม่ {{count}} เรื่อง",
     "newStoriesPillA11y_one": "แสดงข่าวใหม่ {{count}} เรื่อง",
     "newStoriesPillA11y_other": "แสดงข่าวใหม่ {{count}} เรื่อง",
     "bar": {
-      "stories_zero": "ยังไม่มีข่าวสำหรับคุณ",
-      "stories_other": "ข่าวสำหรับคุณ {{formatted}} เรื่อง",
       "cantReach": "ตอนนี้เข้าถึงข่าวไม่ได้",
       "articles_other": "{{formatted}} บทความสำหรับคุณ",
       "articles_zero": "ยังไม่มีบทความสำหรับคุณ"

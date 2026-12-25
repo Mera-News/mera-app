@@ -200,8 +200,7 @@
       "emptyPicks": "梅拉還沒有為你挑選任何文章。",
       "emptyUnread": "梅拉已閱讀這裡的所有文章。",
       "showAll": "顯示所有文章",
-      "discarded": "梅拉已排除",
-      "optionA11y_other": "{{show}}，{{formatted}} 則報導"
+      "discarded": "梅拉已排除"
     },
     "readHold": {
       "waitingToday_other": "梅拉已用完今日的閱讀額度。下方有 {{formatted}} 篇文章尚未閱讀。梅拉將於今天 {{time}} 再次閱讀。",
@@ -250,15 +249,11 @@
     "moreReports_one": "另有 {{count}} 則報導",
     "moreReports_other": "另有 {{count}} 則報導",
     "homeChipHint": "告訴梅拉您住在哪裡，開始您的動態。",
-    "statsStories_zero": "目前還沒有為你挑選的報導，",
-    "statsStories_other": "{{formatted}}則報導為你挑選，",
     "newStoriesPill_one": "{{count}} 則新新聞",
     "newStoriesPill_other": "{{count}} 則新新聞",
     "newStoriesPillA11y_one": "顯示 {{count}} 則新新聞",
     "newStoriesPillA11y_other": "顯示 {{count}} 則新新聞",
     "bar": {
-      "stories_zero": "目前還沒有為你推薦的新聞",
-      "stories_other": "為你推薦 {{formatted}} 則新聞",
       "cantReach": "無法取得新聞",
       "articles_other": "為你精選{{formatted}}篇文章",
       "articles_zero": "目前還沒有為你精選的文章"

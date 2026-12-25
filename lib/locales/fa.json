@@ -245,9 +245,7 @@
       "emptyPicks": "میرا هنوز چیزی برای شما انتخاب نکرده.",
       "emptyUnread": "میرا همه چیز اینجا رو خونده.",
       "showAll": "نمایش همه مقاله‌ها",
-      "discarded": "حذف‌شده توسط میرا",
-      "optionA11y_one": "{{show}}، {{formatted}} خبر",
-      "optionA11y_other": "{{show}}، {{formatted}} خبر"
+      "discarded": "حذف‌شده توسط میرا"
     },
     "readHold": {
       "waitingToday_one": "میرا سهمیه خوندن امروزش رو مصرف کرده. {{formatted}} مقاله پایین هنوز خونده نشده. میرا امروز ساعت {{time}} دوباره می‌خونه.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} گزارش دیگر",
     "moreReports_other": "{{count}} گزارش دیگر",
     "homeChipHint": "محل زندگی‌تان را به میرا بگویید تا فید شما شروع شود.",
-    "statsStories_one": "{{formatted}} داستان برای شما،",
-    "statsStories_other": "{{formatted}} داستان برای شما،",
     "newStoriesPill_one": "{{count}} داستان جدید",
     "newStoriesPill_other": "{{count}} داستان جدید",
     "newStoriesPillA11y_one": "نمایش {{count}} داستان جدید",
     "newStoriesPillA11y_other": "نمایش {{count}} داستان جدید",
     "bar": {
-      "stories_one": "{{formatted}} داستان برای شما",
-      "stories_other": "{{formatted}} داستان برای شما",
       "cantReach": "به اخبار دسترسی نیست",
       "articles_one": "{{formatted}} مقاله برای شما",
       "articles_other": "{{formatted}} مقاله برای شما",
-      "articles_zero": "هنوز مقاله‌ای برای شما وجود ندارد",
-      "stories_zero": "{{formatted}} داستان برای شما"
+      "articles_zero": "هنوز مقاله‌ای برای شما وجود ندارد"
     },
     "improvingTranslation": "در حال بهبود ترجمه",
     "statsArticles_one": "{{formatted}} مقاله برای شما،",
     "statsArticles_other": "{{formatted}} مقاله برای شما،",
-    "statsArticles_zero": "هنوز مقاله‌ای برای شما نیست،",
-    "statsStories_zero": "{{formatted}} داستان برای شما،"
+    "statsArticles_zero": "هنوز مقاله‌ای برای شما نیست،"
   },
   "relevance": {
     "emergency": "اضطراری",

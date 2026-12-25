@@ -255,10 +255,7 @@
       "emptyPicks": "מירה עדיין לא בחרה עבורך שום דבר.",
       "emptyUnread": "מירה קראה הכול כאן.",
       "showAll": "הצג את כל הכתבות",
-      "discarded": "נפסל על ידי מירה",
-      "optionA11y_one": "{{show}}, {{formatted}} ידיעה",
-      "optionA11y_two": "{{show}}, {{formatted}} ידיעות",
-      "optionA11y_other": "{{show}}, {{formatted}} ידיעות"
+      "discarded": "נפסל על ידי מירה"
     },
     "readHold": {
       "waitingToday_one": "מירה השתמשה בקריאה של היום. {{formatted}} כתבה למטה עדיין לא נקראה. מירה תקרא שוב היום בשעה {{time}}.",
@@ -320,9 +317,6 @@
     "moreReports_two": "{{count}} דיווחים נוספים",
     "moreReports_other": "{{count}} דיווחים נוספים",
     "homeChipHint": "ספר למירה איפה אתה גר כדי להתחיל את הפיד שלך.",
-    "statsStories_one": "{{formatted}} סיפור בשבילך,",
-    "statsStories_two": "{{formatted}} סיפורים בשבילך,",
-    "statsStories_other": "{{formatted}} סיפורים בשבילך,",
     "statsSyncStories_two": "{{formatted}} סיפורים בשבילך עד כה.",
     "newStoriesPill_one": "{{count}} סיפור חדש",
     "newStoriesPill_two": "{{count}} סיפורים חדשים",
@@ -331,22 +325,17 @@
     "newStoriesPillA11y_two": "הצג {{count}} סיפורים חדשים",
     "newStoriesPillA11y_other": "הצג {{count}} סיפורים חדשים",
     "bar": {
-      "stories_one": "{{formatted}} סיפור בשבילך",
-      "stories_two": "{{formatted}} סיפורים בשבילך",
-      "stories_other": "{{formatted}} סיפורים בשבילך",
       "cantReach": "לא מצליחים להגיע לחדשות",
       "articles_one": "{{formatted}} כתבה בשבילך",
       "articles_two": "{{formatted}} כתבות בשבילך",
       "articles_other": "{{formatted}} כתבות בשבילך",
-      "articles_zero": "אין עדיין כתבות בשבילך",
-      "stories_zero": "{{formatted}} סיפורים בשבילך"
+      "articles_zero": "אין עדיין כתבות בשבילך"
     },
     "improvingTranslation": "התרגום משתפר",
     "statsArticles_one": "{{formatted}} כתבה בשבילך,",
     "statsArticles_two": "{{formatted}} כתבות בשבילך,",
     "statsArticles_other": "{{formatted}} כתבות בשבילך,",
-    "statsArticles_zero": "אין עדיין כתבות בשבילך,",
-    "statsStories_zero": "{{formatted}} סיפורים בשבילך,"
+    "statsArticles_zero": "אין עדיין כתבות בשבילך,"
   },
   "relevance": {
     "emergency": "חירום",

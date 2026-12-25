@@ -265,11 +265,7 @@
       "emptyPicks": "Mera pro vás zatím nic nevybrala.",
       "emptyUnread": "Mera tady přečetla všechno.",
       "showAll": "Zobrazit všechny články",
-      "discarded": "Mera vyřadila",
-      "optionA11y_one": "{{show}}, {{formatted}} zpráva",
-      "optionA11y_few": "{{show}}, {{formatted}} zprávy",
-      "optionA11y_many": "{{show}}, {{formatted}} zprávy",
-      "optionA11y_other": "{{show}}, {{formatted}} zpráv"
+      "discarded": "Mera vyřadila"
     },
     "readHold": {
       "waitingToday_one": "Mera vyčerpala dnešní čtení. {{formatted}} článek níže je stále nepřečtený. Mera bude číst znovu dnes v {{time}}.",
@@ -338,10 +334,6 @@
     "moreReports_many": "{{count}} další zprávy",
     "moreReports_other": "{{count}} dalších zpráv",
     "homeChipHint": "Řekněte Mera, kde bydlíte, a začněte si plnit zdroj.",
-    "statsStories_one": "{{formatted}} článek pro vás,",
-    "statsStories_few": "{{formatted}} články pro vás,",
-    "statsStories_many": "{{formatted}} článku pro vás,",
-    "statsStories_other": "{{formatted}} článků pro vás,",
     "statsSyncStories_few": "{{formatted}} články pro vás zatím.",
     "statsSyncStories_many": "{{formatted}} článku pro vás zatím.",
     "newStoriesPill_one": "{{count}} nový článek",
@@ -353,25 +345,19 @@
     "newStoriesPillA11y_many": "Zobrazit {{count}} nového článku",
     "newStoriesPillA11y_other": "Zobrazit {{count}} nových článků",
     "bar": {
-      "stories_one": "{{formatted}} článek pro vás",
-      "stories_few": "{{formatted}} články pro vás",
-      "stories_many": "{{formatted}} článku pro vás",
-      "stories_other": "{{formatted}} článků pro vás",
       "cantReach": "Nelze se připojit ke zprávám",
       "articles_one": "{{formatted}} článek pro vás",
       "articles_few": "{{formatted}} články pro vás",
       "articles_many": "{{formatted}} články pro vás",
       "articles_other": "{{formatted}} článků pro vás",
-      "articles_zero": "Zatím pro vás nejsou žádné články",
-      "stories_zero": "{{formatted}} článku pro vás"
+      "articles_zero": "Zatím pro vás nejsou žádné články"
     },
     "improvingTranslation": "Vylepšování překladu",
     "statsArticles_one": "{{formatted}} článek pro vás,",
     "statsArticles_few": "{{formatted}} články pro vás,",
     "statsArticles_many": "{{formatted}} články pro vás,",
     "statsArticles_other": "{{formatted}} článků pro vás,",
-    "statsArticles_zero": "zatím pro vás žádné články,",
-    "statsStories_zero": "{{formatted}} článku pro vás,"
+    "statsArticles_zero": "zatím pro vás žádné články,"
   },
   "relevance": {
     "emergency": "Naléhavé",

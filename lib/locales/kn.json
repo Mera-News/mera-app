@@ -245,9 +245,7 @@
       "emptyPicks": "ಮೇರಾ ನಿಮಗಾಗಿ ಇನ್ನೂ ಏನನ್ನೂ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ.",
       "emptyUnread": "ಇಲ್ಲಿರುವ ಎಲ್ಲವನ್ನೂ ಮೇರಾ ಓದಿದೆ.",
       "showAll": "ಎಲ್ಲಾ ಲೇಖನಗಳನ್ನು ತೋರಿಸಿ",
-      "discarded": "ಮೇರಾ ತಿರಸ್ಕರಿಸಿದೆ",
-      "optionA11y_one": "{{show}}, {{formatted}} ಸುದ್ದಿ",
-      "optionA11y_other": "{{show}}, {{formatted}} ಸುದ್ದಿಗಳು"
+      "discarded": "ಮೇರಾ ತಿರಸ್ಕರಿಸಿದೆ"
     },
     "readHold": {
       "waitingToday_one": "ಮೇರಾ ಇಂದಿನ ಓದುವಿಕೆಯನ್ನು ಬಳಸಿದೆ. ಕೆಳಗಿನ {{formatted}} ಲೇಖನ ಇನ್ನೂ ಓದಿಲ್ಲ. ಮೇರಾ ಇಂದು {{time}} ಕ್ಕೆ ಮತ್ತೆ ಓದುತ್ತದೆ.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} ಇನ್ನೊಂದು ವರದಿ",
     "moreReports_other": "{{count}} ಇನ್ನೂ ವರದಿಗಳು",
     "homeChipHint": "ನಿಮ್ಮ ಫೀಡ್ ಆರಂಭಿಸಲು ನೀವು ಎಲ್ಲಿ ವಾಸಿಸುತ್ತೀರಿ ಎಂದು ಮೇರಾಗೆ ತಿಳಿಸಿ.",
-    "statsStories_one": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿ,",
-    "statsStories_other": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿಗಳು,",
     "newStoriesPill_one": "{{count}} ಹೊಸ ಸುದ್ದಿ",
     "newStoriesPill_other": "{{count}} ಹೊಸ ಸುದ್ದಿಗಳು",
     "newStoriesPillA11y_one": "{{count}} ಹೊಸ ಸುದ್ದಿ ತೋರಿಸಿ",
     "newStoriesPillA11y_other": "{{count}} ಹೊಸ ಸುದ್ದಿಗಳನ್ನು ತೋರಿಸಿ",
     "bar": {
-      "stories_one": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿ",
-      "stories_other": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿಗಳು",
       "cantReach": "ಸುದ್ದಿಗಳನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ",
       "articles_one": "{{formatted}} ಲೇಖನ ನಿಮಗಾಗಿ",
       "articles_other": "{{formatted}} ಲೇಖನಗಳು ನಿಮಗಾಗಿ",
-      "articles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಲೇಖನಗಳಿಲ್ಲ",
-      "stories_zero": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿಗಳು"
+      "articles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಲೇಖನಗಳಿಲ್ಲ"
     },
     "improvingTranslation": "ಅನುವಾದವನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ",
     "statsArticles_one": "ನಿಮಗಾಗಿ {{formatted}} ಲೇಖನ,",
     "statsArticles_other": "ನಿಮಗಾಗಿ {{formatted}} ಲೇಖನಗಳು,",
-    "statsArticles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಲೇಖನಗಳಿಲ್ಲ,",
-    "statsStories_zero": "ನಿಮಗಾಗಿ {{formatted}} ಸುದ್ದಿಗಳು,"
+    "statsArticles_zero": "ನಿಮಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ಲೇಖನಗಳಿಲ್ಲ,"
   },
   "relevance": {
     "emergency": "ತುರ್ತು",

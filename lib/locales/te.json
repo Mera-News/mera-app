@@ -245,9 +245,7 @@
       "emptyPicks": "మేరా మీ కోసం ఇంకా ఏదీ ఎంచుకోలేదు.",
       "emptyUnread": "మేరా ఇక్కడ ఉన్నవన్నీ చదివేసింది.",
       "showAll": "అన్ని కథనాలను చూపించు",
-      "discarded": "మేరా తీసివేసినవి",
-      "optionA11y_one": "{{show}}, {{formatted}} వార్త",
-      "optionA11y_other": "{{show}}, {{formatted}} వార్తలు"
+      "discarded": "మేరా తీసివేసినవి"
     },
     "readHold": {
       "waitingToday_one": "మేరా ఈ రోజు చదవడం పూర్తి చేసింది. కింద {{formatted}} కథనం ఇంకా చదవబడలేదు. మేరా మళ్ళీ ఈ రోజు {{time}} కి చదువుతుంది.",
@@ -302,26 +300,20 @@
     "moreReports_one": "మరో {{count}} నివేదిక",
     "moreReports_other": "మరో {{count}} నివేదికలు",
     "homeChipHint": "మీ ఫీడ్ మొదలుపెట్టడానికి మీరు ఎక్కడ నివసిస్తారో మేరాకు చెప్పండి.",
-    "statsStories_one": "మీ కోసం {{formatted}} కథనం,",
-    "statsStories_other": "మీ కోసం {{formatted}} కథనాలు,",
     "newStoriesPill_one": "{{count}} కొత్త కథనం",
     "newStoriesPill_other": "{{count}} కొత్త కథనాలు",
     "newStoriesPillA11y_one": "{{count}} కొత్త కథనాన్ని చూపండి",
     "newStoriesPillA11y_other": "{{count}} కొత్త కథనాలను చూపండి",
     "bar": {
-      "stories_one": "మీ కోసం {{formatted}} కథనం",
-      "stories_other": "మీ కోసం {{formatted}} కథనాలు",
       "cantReach": "వార్తలను చేరుకోలేకపోతోంది",
       "articles_one": "{{formatted}} కథనం మీ కోసం",
       "articles_other": "{{formatted}} కథనాలు మీ కోసం",
-      "articles_zero": "మీ కోసం ఇంకా కథనాలు లేవు",
-      "stories_zero": "మీ కోసం {{formatted}} కథనాలు"
+      "articles_zero": "మీ కోసం ఇంకా కథనాలు లేవు"
     },
     "improvingTranslation": "అనువాదాన్ని మెరుగుపరుస్తున్నాం",
     "statsArticles_one": "మీ కోసం {{formatted}} కథనం,",
     "statsArticles_other": "మీ కోసం {{formatted}} కథనాలు,",
-    "statsArticles_zero": "మీ కోసం ఇంకా కథనాలు లేవు,",
-    "statsStories_zero": "మీ కోసం {{formatted}} కథనాలు,"
+    "statsArticles_zero": "మీ కోసం ఇంకా కథనాలు లేవు,"
   },
   "relevance": {
     "emergency": "అత్యవసరం",

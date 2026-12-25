@@ -245,9 +245,7 @@
       "emptyPicks": "Мера сè уште ништо не избра за тебе.",
       "emptyUnread": "Мера ги прочита сите статии овде.",
       "showAll": "Прикажи ги сите статии",
-      "discarded": "Отфрлено од Мера",
-      "optionA11y_one": "{{show}}, {{formatted}} вест",
-      "optionA11y_other": "{{show}}, {{formatted}} вести"
+      "discarded": "Отфрлено од Мера"
     },
     "readHold": {
       "waitingToday_one": "Мера го искористи денешното читање. {{formatted}} статија подолу сè уште не е прочитана. Мера повторно чита денес во {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "Уште {{count}} извештај",
     "moreReports_other": "Уште {{count}} извештаи",
     "homeChipHint": "Кажи му на Мера каде живееш за да започне твојата лента.",
-    "statsStories_one": "{{formatted}} приказна за тебе,",
-    "statsStories_other": "{{formatted}} приказни за тебе,",
     "newStoriesPill_one": "{{count}} нова приказна",
     "newStoriesPill_other": "{{count}} нови приказни",
     "newStoriesPillA11y_one": "Прикажи {{count}} нова приказна",
     "newStoriesPillA11y_other": "Прикажи {{count}} нови приказни",
     "bar": {
-      "stories_one": "{{formatted}} приказна за тебе",
-      "stories_other": "{{formatted}} приказни за тебе",
       "cantReach": "Не можам да стигнам до вестите",
       "articles_one": "{{formatted}} статија за тебе",
       "articles_other": "{{formatted}} статии за тебе",
-      "articles_zero": "Сè уште нема статии за тебе",
-      "stories_zero": "{{formatted}} приказни за тебе"
+      "articles_zero": "Сè уште нема статии за тебе"
     },
     "improvingTranslation": "Преводот се подобрува",
     "statsArticles_one": "{{formatted}} статија за тебе,",
     "statsArticles_other": "{{formatted}} статии за тебе,",
-    "statsArticles_zero": "сè уште нема статии за тебе,",
-    "statsStories_zero": "{{formatted}} приказни за тебе,"
+    "statsArticles_zero": "сè уште нема статии за тебе,"
   },
   "relevance": {
     "emergency": "Итно",

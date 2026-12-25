@@ -245,9 +245,7 @@
       "emptyPicks": "Mera bado haijakuchagulia chochote.",
       "emptyUnread": "Mera imesoma kila kitu hapa.",
       "showAll": "Onyesha makala zote",
-      "discarded": "Zilizotupwa na Mera",
-      "optionA11y_one": "{{show}}, habari {{formatted}}",
-      "optionA11y_other": "{{show}}, habari {{formatted}}"
+      "discarded": "Zilizotupwa na Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado haijasomwa. Mera itasoma tena leo saa {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "Ripoti {{count}} zaidi",
     "moreReports_other": "Ripoti {{count}} zaidi",
     "homeChipHint": "Mwambie Mera unapoishi ili kuanza mlisho wako.",
-    "statsStories_one": "habari {{formatted}} kwa ajili yako,",
-    "statsStories_other": "habari {{formatted}} kwa ajili yako,",
     "newStoriesPill_one": "Habari {{count}} mpya",
     "newStoriesPill_other": "Habari {{count}} mpya",
     "newStoriesPillA11y_one": "Onyesha habari {{count}} mpya",
     "newStoriesPillA11y_other": "Onyesha habari {{count}} mpya",
     "bar": {
-      "stories_one": "Habari {{formatted}} kwa ajili yako",
-      "stories_other": "Habari {{formatted}} kwa ajili yako",
       "cantReach": "Haiwezi kufikia habari",
       "articles_one": "{{formatted}} makala kwa ajili yako",
       "articles_other": "{{formatted}} makala kwa ajili yako",
-      "articles_zero": "Hakuna makala kwa ajili yako bado",
-      "stories_zero": "Habari {{formatted}} kwa ajili yako"
+      "articles_zero": "Hakuna makala kwa ajili yako bado"
     },
     "improvingTranslation": "Inaboresha tafsiri",
     "statsArticles_one": "makala {{formatted}} kwa ajili yako,",
     "statsArticles_other": "makala {{formatted}} kwa ajili yako,",
-    "statsArticles_zero": "bado hakuna makala kwa ajili yako,",
-    "statsStories_zero": "habari {{formatted}} kwa ajili yako,"
+    "statsArticles_zero": "bado hakuna makala kwa ajili yako,"
   },
   "relevance": {
     "emergency": "Dharura",

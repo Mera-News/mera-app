@@ -245,9 +245,7 @@
       "emptyPicks": "Mera nuk ka zgjedhur ende asgjë për ty.",
       "emptyUnread": "Mera ka lexuar gjithçka këtu.",
       "showAll": "Shfaq të gjithë artikujt",
-      "discarded": "Hedhur poshtë nga Mera",
-      "optionA11y_one": "{{show}}, {{formatted}} lajm",
-      "optionA11y_other": "{{show}}, {{formatted}} lajme"
+      "discarded": "Hedhur poshtë nga Mera"
     },
     "readHold": {
       "waitingToday_one": "Mera ka përdorur leximin e sotëm. {{formatted}} artikull më poshtë është ende i palexuar. Mera lexon përsëri sot në {{time}}.",
@@ -302,26 +300,20 @@
     "moreReports_one": "{{count}} raport tjetër",
     "moreReports_other": "{{count}} raporte të tjera",
     "homeChipHint": "Thuaji Mera ku jeton për të nisur feed-in tënd.",
-    "statsStories_one": "{{formatted}} lajm për ty,",
-    "statsStories_other": "{{formatted}} lajme për ty,",
     "newStoriesPill_one": "{{count}} lajm i ri",
     "newStoriesPill_other": "{{count}} lajme të reja",
     "newStoriesPillA11y_one": "Shfaq {{count}} lajm të ri",
     "newStoriesPillA11y_other": "Shfaq {{count}} lajme të reja",
     "bar": {
-      "stories_one": "{{formatted}} lajm për ty",
-      "stories_other": "{{formatted}} lajme për ty",
       "cantReach": "Nuk mund të arrihen lajmet",
       "articles_one": "{{formatted}} artikull për ty",
       "articles_other": "{{formatted}} artikuj për ty",
-      "articles_zero": "Ende nuk ka artikuj për ty",
-      "stories_zero": "{{formatted}} lajme për ty"
+      "articles_zero": "Ende nuk ka artikuj për ty"
     },
     "improvingTranslation": "Përkthimi po përmirësohet",
     "statsArticles_one": "{{formatted}} artikull për ty,",
     "statsArticles_other": "{{formatted}} artikuj për ty,",
-    "statsArticles_zero": "ende pa artikuj për ty,",
-    "statsStories_zero": "{{formatted}} lajme për ty,"
+    "statsArticles_zero": "ende pa artikuj për ty,"
   },
   "relevance": {
     "emergency": "Emergjencë",

@@ -201,8 +201,7 @@
       "emptyPicks": "Mera chưa chọn gì cho bạn.",
       "emptyUnread": "Mera đã đọc hết mọi thứ ở đây.",
       "showAll": "Hiển thị tất cả bài viết",
-      "discarded": "Mera đã loại bỏ",
-      "optionA11y_other": "{{show}}, {{formatted}} câu chuyện"
+      "discarded": "Mera đã loại bỏ"
     },
     "readHold": {
       "waitingToday_other": "Mera đã dùng hết lượt đọc hôm nay. {{formatted}} bài bên dưới vẫn chưa được đọc. Mera sẽ đọc lại hôm nay lúc {{time}}.",
@@ -251,16 +250,11 @@
     "moreReports_one": "{{count}} bài viết khác",
     "moreReports_other": "{{count}} bài viết khác",
     "homeChipHint": "Cho Mera biết bạn sống ở đâu để bắt đầu bảng tin của bạn.",
-    "statsStories_zero": "chưa có câu chuyện nào dành cho bạn,",
-    "statsStories_other": "{{formatted}} câu chuyện dành cho bạn,",
     "newStoriesPill_one": "{{count}} tin mới",
     "newStoriesPill_other": "{{count}} tin mới",
     "newStoriesPillA11y_one": "Hiển thị {{count}} tin mới",
     "newStoriesPillA11y_other": "Hiển thị {{count}} tin mới",
     "bar": {
-      "stories_zero": "Chưa có tin nào dành cho bạn",
-      "stories_one": "{{formatted}} tin dành cho bạn",
-      "stories_other": "{{formatted}} tin dành cho bạn",
       "cantReach": "Hiện không thể tải tin tức",
       "articles_other": "{{formatted}} bài báo dành cho bạn",
       "articles_zero": "Chưa có bài báo nào dành cho bạn"
