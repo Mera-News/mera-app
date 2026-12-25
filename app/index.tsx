@@ -1,5 +1,6 @@
 import { Box } from "@/components/ui/box";
 import LaunchLogo from "@/components/custom/auth/LaunchLogo";
+import { useStartColors } from "@/components/custom/launch/use-start-colors";
 import { authClient } from "@/lib/auth-client";
 import { enforceInstallBoundary, wasInstallBoundaryReset } from "@/lib/security/install-boundary";
 import { resolveLaunchRoute, type LaunchRoute } from "@/lib/algorithms/launch-route";
@@ -17,6 +18,7 @@ import { useEffect, useState } from "react";
 export default function Index() {
   const { data: session } = authClient.useSession();
   const [route, setRoute] = useState<LaunchRoute | null>(null);
+  const start = useStartColors();
 
   useEffect(() => {
     let cancelled = false;
@@ -79,11 +81,10 @@ export default function Index() {
     return <Redirect href={route as any} />;
   }
 
-  // The page colour from the first JS frame, the same as every tab's.
   return (
-    <Box className="flex-1 justify-center items-center bg-page">
+    <Box className="flex-1 justify-center items-center" style={{ backgroundColor: start.base }}>
       {/* Working (cone and scrolling cards) while the app starts. */}
-      <LaunchLogo working />
+      <LaunchLogo working color={start.ink} />
     </Box>
   );
 }

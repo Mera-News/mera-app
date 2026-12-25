@@ -4,7 +4,8 @@ import { ActivityIndicator, View } from 'react-native';
 import ForceUpdateScreen from '@/components/custom/ForceUpdateScreen';
 import { useNativeUpdateGate } from '@/components/custom/useNativeUpdateGate';
 import { releaseSplash } from '@/lib/splash-hold';
-import { useColors } from '@/lib/theme/tokens';
+import { COLORS } from '@/lib/theme/tokens';
+import { StatusBar } from 'expo-status-bar';
 
 /**
  * Mandatory-update gate — the app's FIRST-priority gate, ahead of the payment /
@@ -23,7 +24,6 @@ import { useColors } from '@/lib/theme/tokens';
  */
 export default function NativeUpdateGate({ children }: { children: ReactNode }) {
     const { status, storeUrl } = useNativeUpdateGate();
-    const c = useColors();
 
     if (status === 'blocked') {
         // The update screen replaces the app, so no route will ever release
@@ -33,15 +33,16 @@ export default function NativeUpdateGate({ children }: { children: ReactNode }) 
     }
 
     if (status === 'checking') {
-        // Neutral black splash while we decide, so the paywall/approval flow
+        // Neutral dark splash (in both themes, like the whole start) while we decide, so the paywall/approval flow
         // never flashes ahead of an update.
         //
         // DELIBERATELY a flat page and a spinner, nothing animated: this is the
         // cold-start path, and a reanimated or svg animation for the few hundred
         // ms of a version check would pull that graph in ahead of the app itself.
         return (
-            <View className="flex-1 bg-page items-center justify-center">
-                <ActivityIndicator size="small" color={c.ink} />
+            <View className="flex-1 items-center justify-center" style={{ backgroundColor: COLORS.dark.base }}>
+                <StatusBar style="light" />
+                <ActivityIndicator size="small" color={COLORS.dark.ink} />
             </View>
         );
     }

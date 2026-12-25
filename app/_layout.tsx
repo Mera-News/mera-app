@@ -50,7 +50,7 @@ import { Directory, Paths } from 'expo-file-system';
 import { useModelLifecycle } from '@/lib/hooks/useModelLifecycle';
 import { useAppStateStore, useIsNavigationReady } from '@/lib/stores/app-state-store';
 import { setCurrentPathname } from '@/lib/nav-state';
-import { holdSplash, isSplashHeld, SplashReleaser } from '@/lib/splash-hold';
+import { holdSplash, isSplashHeld, SplashReleaser, useStartScreen } from '@/lib/splash-hold';
 import RestoreCover from '@/components/custom/launch/RestoreCover';
 import { getNavigationTheme } from '@/lib/navigation/navigation-theme';
 import { initNetworkListener } from '@/lib/stores/network-store';
@@ -99,6 +99,8 @@ import { useAppRoot } from '@/lib/hooks/use-app-root';
 // truly quiescent (nothing in the background).
 function AppRoot() {
   const { themeMode, navigationTheme } = useAppRoot();
+  // Dark until the app shows, in the light theme too (lib/splash-hold.ts).
+  const shownMode = useStartScreen() ? 'dark' : themeMode;
 
   return (
     <ErrorBoundary
@@ -107,13 +109,13 @@ function AppRoot() {
     >
       <DatabaseProvider database={database}>
         <ApolloProvider client={client}>
-          <StatusBar style={themeMode === 'light' ? 'dark' : 'light'} />
+          <StatusBar style={shownMode === 'light' ? 'dark' : 'light'} />
           <ThemeProvider value={navigationTheme}>
             <View style={{ flex: 1 }}>
             <Stack
               screenOptions={{
                 headerShown: false,
-                contentStyle: { backgroundColor: COLORS[themeMode].base },
+                contentStyle: { backgroundColor: COLORS[shownMode].base },
                 animation: 'default',
                 // iOS's native fade is 500 ms untimed (owner: snappy). iOS only; the push ignores it.
                 animationDuration: 150,

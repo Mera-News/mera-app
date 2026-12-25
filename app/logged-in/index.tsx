@@ -2,6 +2,7 @@ import { Box } from "@/components/ui/box";
 import ErrorBoundary from "@/components/custom/ErrorBoundary";
 import { FullScreenErrorFallback } from "@/components/custom/ErrorFallback";
 import LaunchLogo from "@/components/custom/auth/LaunchLogo";
+import { useStartColors } from "@/components/custom/launch/use-start-colors";
 import IdentitySwitchFailedScreen from "@/components/custom/auth/IdentitySwitchFailedScreen";
 import { useLoggedInGate } from "@/components/custom/auth/useLoggedInGate";
 import { releaseSplash } from "@/lib/splash-hold";
@@ -18,6 +19,7 @@ export default function LoggedInIndex() {
 
 function LoggedInGate() {
     const { wipeFailed, handleRetry } = useLoggedInGate();
+    const start = useStartColors();
 
     // Fail closed. Nothing was stamped and nothing was routed, so this screen
     // is still mounted and is the only thing the user can see. It reads no
@@ -31,12 +33,10 @@ function LoggedInGate() {
     }
 
     // Spinner while (and after) routing — the replace() unmounts this screen.
-    // The page colour every tab paints. Never on the fail-closed branch above:
-    // that screen reads nothing.
     return (
-        <Box className="flex-1 justify-center items-center bg-page">
+        <Box className="flex-1 justify-center items-center" style={{ backgroundColor: start.base }}>
             {/* The same working logo as the launch gate before it. */}
-            <LaunchLogo working />
+            <LaunchLogo working color={start.ink} />
         </Box>
     );
 }

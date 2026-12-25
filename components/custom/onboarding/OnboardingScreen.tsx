@@ -3,6 +3,7 @@ import { Box } from "@/components/ui/box";
 import LoadingMark from "@/components/custom/onboarding/mark/LoadingMark";
 import IdentitySwitchFailedScreen from "@/components/custom/auth/IdentitySwitchFailedScreen";
 import { useOnboardingGate } from "@/components/custom/onboarding/useOnboardingGate";
+import { releaseSplash } from "@/lib/splash-hold";
 import { useColors } from "@/lib/theme/tokens";
 
 interface OnboardingScreenProps {
@@ -55,6 +56,8 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ userId, sessionUser
     // handler was called, so this component is still what the user is looking
     // at, and it must not be a spinner that never resolves.
     if (wipeFailed) {
+        // No step will ever draw, so nothing else ends the launch look (lib/splash-hold.ts).
+        releaseSplash('identity-switch-failed');
         return <IdentitySwitchFailedScreen onRetry={handleRetry} />;
     }
 

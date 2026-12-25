@@ -20,7 +20,7 @@ let handoffFrameDone = false;
  * of one size in one box, so nothing moves or resizes. Reduce Motion and Lite
  * mode: MeraLogo holds both still; the switch is then instant.
  */
-export default function LaunchLogo({ working }: { working: boolean }) {
+export default function LaunchLogo({ working, color }: { working: boolean; color?: string }) {
     const reduceMotion = useReducedMotion();
     const motion = useMotionAllowed();
     const [armed, setArmed] = useState(handoffFrameDone);
@@ -60,11 +60,11 @@ export default function LaunchLogo({ working }: { working: boolean }) {
     return (
         <View style={{ width: SIZE, height: SIZE }}>
             <Animated.View style={[StyleSheet.absoluteFill, calmStyle]}>
-                <MeraLogo size={SIZE} animated />
+                <MeraLogo size={SIZE} color={color} animated />
             </Animated.View>
             {workMounted ? (
                 <Animated.View style={[StyleSheet.absoluteFill, workStyle]}>
-                    <MeraLogo size={SIZE} animated scrollCards />
+                    <MeraLogo size={SIZE} color={color} animated scrollCards />
                 </Animated.View>
             ) : null}
         </View>

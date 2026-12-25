@@ -14,6 +14,11 @@
 // /pin-lock, onboarding, deep links). The gates release for the screens they
 // render in place (IdentitySwitchFailedScreen, ForceUpdateScreen).
 //
+// THE START STAYS DARK (owner) in a light theme too: everything drawn before
+// the app shows (the gates' logo, onboarding's loading logo, the status bar)
+// reads `isStartScreen`, which ends with the same releases, never with the cap,
+// since the cap uncovers a gate. Onboarding ends it itself, once a step is drawn.
+//
 // IT CAN NEVER HANG. A hard cap hides it regardless, so a missed release costs
 // a few seconds of splash, never a stuck app.
 //
@@ -27,7 +32,7 @@
 
 import * as SplashScreen from 'expo-splash-screen';
 import { usePathname } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 
 /** The most the splash may be held past JS start. */
@@ -51,8 +56,11 @@ function holdsSplash(): boolean {
  *  user came for has rendered yet. */
 export const STARTUP_GATE_PATHNAMES: readonly string[] = ['/', '/logged-in'];
 
+const ONBOARDING_PATHNAME = '/logged-in/onboarding';
+
 let held = false;
 let released = false;
+let startOver = false;
 let capTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** The splash's short fade into the app (iOS; Android's own exit already fades). */
@@ -62,6 +70,15 @@ const SPLASH_FADE_MS = 120;
  *  splash's fade is the one the reader sees, and iOS takes one picture of the screen for it. */
 export function isSplashHeld(): boolean {
   return held && !released;
+}
+
+/** The app has not shown yet in this JS context: what is on screen keeps the splash's dark look. */
+export function isStartScreen(): boolean {
+  return !startOver;
+}
+
+export function useStartScreen(): boolean {
+  return useSyncExternalStore(subscribeRestoreLook, isStartScreen);
 }
 
 function hideNow(): void {
@@ -160,7 +177,12 @@ export function subscribeRestoreLook(listener: () => void): () => void {
  * underneath, and the 4s cap went through the same path so it never fired
  * either.
  */
-export function releaseSplash(_reason: string): void {
+export function releaseSplash(reason: string): void {
+  if (reason !== 'cap' && !startOver) {
+    startOver = true;
+    // Gates release while rendering: the readers must not update inside that render.
+    queueMicrotask(() => lookListeners.forEach((l) => l()));
+  }
   if (!holdsSplash() || released) return;
   released = true;
   if (capTimer) {
@@ -187,6 +209,8 @@ export function SplashReleaser(): null {
   useEffect(() => {
     // The rebuild navigates through tabs and screens the reader is not meant to watch.
     if (restoreLook === 'running') return;
+    // Its loading logo is still the start; the flow releases with its first step.
+    if (pathname === ONBOARDING_PATHNAME) return;
     if (isPastStartupGates(pathname)) releaseSplash(`route:${pathname}`);
   }, [pathname]);
   return null;
@@ -196,6 +220,7 @@ export function SplashReleaser(): null {
 export function __resetSplashHoldForTests(): void {
   held = false;
   released = false;
+  startOver = false;
   restoreLook = 'none';
   restoreBoot = null;
   lookListeners.clear();

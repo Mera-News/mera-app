@@ -24,6 +24,7 @@ import { OnboardingStage } from '@/lib/generated/graphql-types';
 import { reconcileAppLanguageWithPersona } from '@/lib/language-sync';
 import logger from '@/lib/logger';
 import { ensurePushTokenRegistered } from '@/lib/notification-service';
+import { releaseSplash } from '@/lib/splash-hold';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
@@ -155,6 +156,12 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         if (step || stored === undefined || !counts) return;
         setStep(stored ?? firstUnmetStep(counts));
     }, [step, stored, counts]);
+
+    // The launch look (the held splash, the dark loading logo) ends with the first step on screen.
+    const stepReady = !!step && !!counts;
+    useEffect(() => {
+        if (stepReady) releaseSplash('onboarding');
+    }, [stepReady]);
 
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();
