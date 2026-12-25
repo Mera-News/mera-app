@@ -276,7 +276,7 @@ describe('I also read news from', () => {
         dismiss.mockRestore();
     });
 
-    it('the list takes no height over the tabs; tight, it is in the flow at 88 at most', async () => {
+    it('the list takes no height over the tabs; tight, it is in the flow, as tall as its rows up to two', async () => {
         const window = Dimensions.get('window');
         const view = await place('alsoRead');
         await open('onboarding-also', 'germ');
@@ -286,7 +286,7 @@ describe('I also read news from', () => {
         await place('alsoRead');
         await open('onboarding-also', 'germ');
         expect(flat('onboarding-also-list').position).toBeUndefined();
-        expect(flat('onboarding-also-list-scroll').maxHeight).toBe(88);
+        expect(flat('onboarding-also-list-scroll').maxHeight).toBe(44);
         Dimensions.set({ window });
     });
 });

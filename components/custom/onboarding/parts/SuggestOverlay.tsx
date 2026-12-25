@@ -1,5 +1,5 @@
 // A setup question's suggestions. They lie over the tabs from the question's bottom edge and take no room;
-// with a tight window they take about two rows of the layout instead. It must be a SIBLING of the question:
+// with a tight window they take two rows of the layout instead. It must be a SIBLING of the question:
 // Android gives no touches to a child that hangs outside its parent.
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent, type LayoutRectangle } from 'react-native';
@@ -25,12 +25,27 @@ export default function SuggestOverlay({ anchor, testID, children }: { anchor: L
     const colors = useColors();
     const { height } = useWindowDimensions();
     const tight = isTight(height, useKeyboardHeight());
+    // Whole rows only: a town row is taller than a country row, and grows with the text size.
+    const [heights, setHeights] = useState<Record<string, number>>({});
+    const rows = React.Children.toArray(children) as React.ReactElement[];
+    const maxHeight = rows.slice(0, tight ? 2 : 6).reduce((sum, row) => sum + (heights[String(row.key)] ?? ROW), 0);
     const over = anchor ? { position: 'absolute' as const, top: anchor.y + anchor.height, left: anchor.x, width: anchor.width } : null;
     if (!tight && !over) return null;
     return (
         <Appear testID={testID} style={[tight ? null : [over, styles.over], styles.list, { backgroundColor: colors.base, borderColor: colors.line }]}>
-            <ScrollView style={{ maxHeight: tight ? 2 * ROW : 6 * ROW }} keyboardShouldPersistTaps="handled" nestedScrollEnabled testID={`${testID}-scroll`}>
-                {children}
+            <ScrollView style={{ maxHeight }} keyboardShouldPersistTaps="handled" nestedScrollEnabled testID={`${testID}-scroll`}>
+                {rows.map((row, i) => (
+                    <View
+                        key={row.key}
+                        testID={`${testID}-row-${i}`}
+                        onLayout={({ nativeEvent }) => {
+                            const h = nativeEvent.layout.height;
+                            setHeights((all) => (all[String(row.key)] === h ? all : { ...all, [String(row.key)]: h }));
+                        }}
+                    >
+                        {row}
+                    </View>
+                ))}
             </ScrollView>
         </Appear>
     );

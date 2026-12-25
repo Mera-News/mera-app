@@ -307,7 +307,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
             ) : null}
             {tab === 'config' ? (
                 <>
-                    <View style={{ paddingHorizontal: 16 }}>
+                    <View>
                         <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{t('facts.page.showMe')}</Text>
                         <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{feedLevelLine}</Text>
                         <StepSlider

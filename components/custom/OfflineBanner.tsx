@@ -19,6 +19,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
  * request — must not flash a warning at the user.
  */
 export const SHOW_DELAY_MS = 2_000;
+/** The band lies over the header, Back and the tabs, so it goes again; the Feed's status line keeps saying it. */
+export const SHOWN_MS = 6_000;
 
 /**
  * Global connectivity band.
@@ -39,8 +41,8 @@ export const SHOW_DELAY_MS = 2_000;
  * cannot tell "there is a link" apart from "that link actually reaches the
  * open internet" — see `probeInternetReachable()` in network-store.ts.
  *
- * Not dismissible: it self-clears the instant connectivity returns, so a
- * dismiss control would only be a way to hide a true statement.
+ * Not dismissible: it clears itself after `SHOWN_MS`, or the instant
+ * connectivity returns.
  *
  * Mounted once at the root layout so it covers /login and /pin-lock too.
  */
@@ -53,15 +55,19 @@ const OfflineBanner: React.FC = () => {
 
 
     useEffect(() => {
-        // Asymmetric on purpose: delayed show, hide AT ONCE (a short fade, no
-        // delay). Lingering on a "we can't connect" message while the feed is
+        // Asymmetric on purpose: delayed show, hide AT ONCE on recovery (a short
+        // fade, no delay). Lingering on a "we can't connect" message while the feed is
         // visibly loading is worse than never having shown it.
         if (healthy) {
             setVisible(false);
             return;
         }
-        const timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
-        return () => clearTimeout(timer);
+        const shows = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
+        const goes = setTimeout(() => setVisible(false), SHOW_DELAY_MS + SHOWN_MS);
+        return () => {
+            clearTimeout(shows);
+            clearTimeout(goes);
+        };
     }, [healthy]);
 
     // Disambiguate WHY, once per unhealthy episode. A confirmed-offline device
@@ -98,7 +104,7 @@ const OfflineBanner: React.FC = () => {
                 pointerEvents="none"
             >
                 <Icon as={AlertCircleIcon} size="sm" className="text-warning-400" />
-                <Text size="sm" className="text-warning-400">
+                <Text size="sm" className="flex-1 text-warning-400">
                     {t(shownKey)}
                 </Text>
             </HStack>

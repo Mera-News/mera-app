@@ -31,7 +31,7 @@ export const SimilarArticlesRow: React.FC<{ count: number; testID?: string; vari
   const colors = useColors();
   const shown = count >= 1;
   return (
-    <Box testID={testID} style={{ height: ROW_HEIGHT }} className="w-full items-end justify-center">
+    <Box testID={testID} style={{ minHeight: ROW_HEIGHT }} className="w-full items-end justify-center">
       <HStack
         space="xs"
         className="items-center"
