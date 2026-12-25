@@ -2,7 +2,7 @@
 // the folded card and the card that is not a button.
 import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, StyleSheet } from 'react-native';
 
 import FactCard from '@/components/custom/facts/FactCard';
 import { useFactCards } from '@/components/custom/facts/use-fact-cards';
@@ -101,4 +101,22 @@ it('without a press and nothing to retry, the card still reads as one element', 
     const body = screen.getByTestId('fact-card-f1');
     expect(body.props.accessible).toBe(true);
     expect(body.props.accessibilityLabel).toContain('9 unread');
+});
+
+// Jest measures no layout, so these pin the two style rules the card's height rests on.
+it('without a press the body is laid out in a row, so its height is the card\'s height', async () => {
+    await render(<FactCard fact={fact} stats={null} reading={false} progress="failed" onRetry={jest.fn()} onRemove={jest.fn()} />);
+    // In a column its `flex: 1` is a height of nothing, and the body hangs out of the card.
+    expect(StyleSheet.flatten(screen.getByTestId('fact-card-f1').props.style).flexDirection).toBe('row');
+});
+
+it.each([
+    [1, -13.5],
+    [2, -5],
+    [3.1, -5],
+])('at text scale %s "Try again" takes the height of the line it replaces', async (fontScale, margin) => {
+    const size = jest.spyOn(require('react-native/Libraries/Utilities/useWindowDimensions'), 'default').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+    await render(<FactCard fact={fact} stats={null} reading={false} progress="failed" onRetry={jest.fn()} onRemove={jest.fn()} />);
+    expect(StyleSheet.flatten(screen.getByTestId('fact-card-retry-f1').props.style).marginVertical).toBe(margin);
+    size.mockRestore();
 });

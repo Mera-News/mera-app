@@ -6,6 +6,7 @@ import { useOnboardingDirection } from '@/components/custom/onboarding/flow/dire
 import { useSyncBlocked } from '@/components/custom/FeedSyncIndicator';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
+import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
 import { factEndsAt, factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
 import { factFeedLevel } from '@/lib/database/services/fact-service';
@@ -17,7 +18,7 @@ import { primaryStatement } from '@/lib/stores/fact-rows-selector';
 import { useColors } from '@/lib/theme/tokens';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { appearIn } from '@/components/ui/appear/presets';
 import type { FactProgress } from './fact-progress';
@@ -55,6 +56,8 @@ const WORDS = {
     empty: 'facts.page.impactfulEmpty',
 } as const satisfies Record<FactProgress, string>;
 
+/** The line height of the card's last line. */
+const LINE = 17;
 const dayMs = (day: string) => new Date(`${day}T00:00:00`).getTime();
 
 const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = false, onPress, onRemove, progress, syncWaits, readsAt, onRetry, announce }) => {
@@ -65,6 +68,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
     const dir = useOnboardingDirection();
     const c = useColors();
     const motion = useMotionAllowed();
+    const { fontScale } = useWindowDimensions();
     const title = sentenceCase(primaryStatement(fact.statement));
     const startsAt = isFactWaiting(fact) ? factStartsAt(fact) : null;
     const endsAt = factEndsAt(fact);
@@ -146,7 +150,7 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
           ? [t('factCard.nothingNew')]
           : chips.map((chip) => chip.words);
     const remove = t('articleFeedback.actionDeleteFact');
-    const small = { color: c.ink3, fontSize: 12, lineHeight: 17 };
+    const small = { color: c.ink3, fontSize: 12, lineHeight: LINE };
     const middle = { color: c.ink2, fontSize: 14, lineHeight: 19 };
 
     return (
@@ -220,7 +224,14 @@ const FactCard: React.FC<FactCardProps> = ({ fact, stats, reading, folded = fals
                         accessibilityRole="button"
                         accessibilityLabel={retry.label}
                         testID={`fact-card-retry-${fact.id}`}
-                        style={[styles.retry, { alignSelf: dir.flip ? 'flex-end' : 'flex-start' }]}
+                        // The 44pt frame takes only the height of the line it replaces, at any text size.
+                        style={[
+                            styles.retry,
+                            {
+                                alignSelf: dir.flip ? 'flex-end' : 'flex-start',
+                                marginVertical: (LINE * Math.min(fontScale, MAX_FONT_SCALE.content) - 44) / 2,
+                            },
+                        ]}
                     >
                         <View style={[styles.chip, { borderColor: c.line, backgroundColor: c.base }]}>
                             <Text style={{ color: c.ink, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>{retry.label}</Text>
@@ -251,9 +262,8 @@ const styles = StyleSheet.create({
     words: { flexShrink: 1 },
     // A second line (de, fr, el, is) fits the row's 28 without cutting; larger text grows the card.
     sentence: { marginVertical: -3 },
-    line: { minHeight: 17 },
-    // A 44pt frame that takes only the line's 17, given back by negative margins.
-    retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', marginVertical: -13.5 },
+    line: { minHeight: LINE },
+    retry: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
 });
 
 export default FactCard;

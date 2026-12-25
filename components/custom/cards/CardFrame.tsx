@@ -49,7 +49,14 @@ const CardFrame: React.FC<CardFrameProps> = ({
             {onPress ? (
                 children
             ) : (
-                <View accessible={!extraAction} accessibilityLabel={label} testID={testID} style={{ flex: 1, minWidth: 0 }}>
+                <View
+                    accessible={!extraAction}
+                    accessibilityLabel={label}
+                    testID={testID}
+                    // A row, as in the button card: the body's `flex: 1` is then its width. In a column it
+                    // is a height of nothing, and the body hangs out of the card.
+                    style={{ flex: 1, minWidth: 0, flexDirection: dir.row }}
+                >
                     {children}
                 </View>
             )}

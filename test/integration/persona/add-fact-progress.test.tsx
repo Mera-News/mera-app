@@ -253,7 +253,8 @@ it('keeps the card one height: Try again takes no more than the line, two lines 
     await says(fact.id, "Couldn't find topics.");
     const retry = StyleSheet.flatten(screen.getByTestId(`fact-card-retry-${fact.id}`).props.style);
     expect(retry.minHeight).toBe(44);
-    expect(retry.minHeight + 2 * retry.marginVertical).toBe(17);
+    // The line's 17 at the test's text size, which is 2.
+    expect(retry.minHeight + 2 * retry.marginVertical).toBe(34);
     await topicsLand(fact.id);
     await syncStarts();
     await syncEnds('done');
