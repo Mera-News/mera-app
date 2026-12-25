@@ -29,7 +29,7 @@ export function CompactNewsCard({ card, tappable = true }: { card: RowCard; tapp
         <ArticleCompactCardBase
             testID={`onboarding-card-${cardKey(card)}`}
             recyclingKey={cardKey(card)}
-            articleId={s._id}
+            articleId={s.articleId}
             onPress={tappable ? readLater : undefined}
             imageUrl={s.image_url}
             titleEnglish={s.title_en}

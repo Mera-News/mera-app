@@ -256,7 +256,7 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
             }
 
             // Retry on rate-limit with exponential backoff before logging
-            if (errorCode === 'TOO_MANY_REQUESTS') {
+            if (errorCode === 'TOO_MANY_REQUESTS' && !operation.getContext().bestEffort) {
                 const attempt = (operation.getContext().throttleRetryCount as number | undefined) ?? 0;
                 if (attempt < MAX_THROTTLE_RETRIES) {
                     // Honour the server's own instruction when it sent one.
@@ -288,7 +288,8 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
             // (GRAPHQL_VALIDATION_FAILED): the app keeps raw names and stops
             // asking for the session, so capturing it is noise per launch.
             const expectedCodes = operation.getContext().expectedErrorCodes as readonly string[] | undefined;
-            if (errorCode && Array.isArray(expectedCodes) && expectedCodes.includes(errorCode)) {
+            const expected = !!errorCode && Array.isArray(expectedCodes) && expectedCodes.includes(errorCode);
+            if (expected || operation.getContext().bestEffort) {
                 logger.addBreadcrumb(
                     'GraphQL expected error',
                     'apollo-error-link',
@@ -356,7 +357,7 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
         if (!isCancellation) {
             if (typeof statusCode === 'number' && statusCode < 500) {
                 recordServerReachable();
-            } else {
+            } else if (!operation.getContext().bestEffort) {
                 recordServerTransportFailure();
             }
         }
@@ -371,7 +372,7 @@ const errorLink = new ErrorLink(({ error, operation, forward }) => {
         // failure that never produced a response would otherwise read the
         // PREVIOUS attempt's headers out of the context. ServerError carries
         // its own response and cannot go stale.
-        if (statusCode === StatusCodes.TOO_MANY_REQUESTS) {
+        if (statusCode === StatusCodes.TOO_MANY_REQUESTS && !operation.getContext().bestEffort) {
             const attempt = (operation.getContext().throttleRetryCount as number | undefined) ?? 0;
             if (attempt < MAX_THROTTLE_RETRIES) {
                 const retryAfterMs = parseRetryAfterMs(

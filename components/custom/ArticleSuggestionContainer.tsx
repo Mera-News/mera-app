@@ -130,7 +130,7 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
         : (article?.title ?? undefined);
     const sourceLanguage = (suggestion?.language_code ?? article?.original_language_code) ?? undefined;
     // The server's title as it was when the page opened: nothing changes while reading.
-    const serverTitle = useShownHeadline(suggestion?._id ?? article?._id, 'hold').title;
+    const serverTitle = useShownHeadline(suggestion?.articleId ?? article?._id, 'hold').title;
     const appLanguage = useAppLanguage();
     const metaPubDate = timestamp
         ?? suggestion?.firstPubDate

@@ -5,6 +5,9 @@ import { AccessibilityInfo, Dimensions } from 'react-native';
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import { ArticleCompactCardBase } from '@/components/custom/cards/ArticleCompactCardBase';
 import { ArticleCardBase } from '@/components/custom/cards/ArticleCardBase';
+import ArticleSuggestionCard from '@/components/custom/cards/ArticleSuggestionCard';
+import ArticleSuggestionCompactCard from '@/components/custom/cards/ArticleSuggestionCompactCard';
+import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { resetHeadlineTitles, setHeadlineTitles } from '@/lib/headline-titles/headline-title-store';
 import { __resetTranslationStateForTests } from '@/lib/translation-service';
 import { __resetLanguageModelsForTests, refreshModels } from '@/lib/translation/language-models';
@@ -160,4 +163,61 @@ it('is as today with no articleId and with the switch off (no titles)', async ()
     expect(title()).toEqual(today);
     expect(boxStyle()?.minHeight).toBeUndefined();
     expect(fades()).toHaveLength(0);
+});
+
+const OTHER_ID = 'b0000000000000000000000b';
+
+it('follows the article a recycled card is given and the app language', async () => {
+    await act(async () => setHeadlineTitles('de', { [ID]: 'Titel eins', [OTHER_ID]: 'Titel zwei' }));
+    const view = await render(<Card id={ID} />);
+    expect(screen.getByText('Titel eins')).toBeTruthy();
+
+    await view.rerender(<Card id={OTHER_ID} />);
+    expect(screen.getByText('Titel zwei')).toBeTruthy();
+
+    await act(async () => useAppLanguageStore.setState({ appLanguage: 'nl', cache: new Map() }));
+    expect(screen.queryByText('Titel zwei')).toBeNull();
+});
+
+it('ignores a measurement that answers after the card moved to another article', async () => {
+    const pending: ((...n: number[]) => void)[] = [];
+    MockNativeMethods.measureInWindow.mockImplementation((cb: (...n: number[]) => void) => pending.push(cb));
+    const view = await render(<Card id={ID} />);
+    await settle();
+    await land('Titel eins');
+    const stale = [...pending];
+    pending.length = 0;
+
+    await view.rerender(<Card id={OTHER_ID} />);
+    await settle();
+    await act(async () => setHeadlineTitles('de', { [OTHER_ID]: 'Titel zwei' }));
+    await settle();
+    await act(async () => pending.forEach((cb) => cb(0, 100, 300, 50)));
+    expect(boxStyle()).toEqual(expect.objectContaining({ minHeight: 50 }));
+
+    await act(async () => stale.forEach((cb) => cb(0, 100, 300, 72)));
+    expect(screen.getByText('Titel zwei')).toBeTruthy();
+    expect(boxStyle()).toEqual(expect.objectContaining({ minHeight: 50 }));
+});
+
+it.each([
+    ['card', ArticleSuggestionCard],
+    ['compact card', ArticleSuggestionCompactCard],
+])('asks for the title by the article id, not the row id, on the suggestion %s', async (_name, Suggestion) => {
+    await act(async () => setHeadlineTitles('de', { [ID]: 'Server Titel' }));
+    const suggestion = {
+        _id: 'saved-row-1',
+        articleId: ID,
+        clusters: [],
+        relevance: 0.5,
+        reason: '',
+        title_en: 'English headline',
+        title_original: 'Nederlandse kop',
+        language_code: 'nl',
+        createdAt: '2026-12-25T00:00:00.000Z',
+        firstPubDate: '2026-12-25T00:00:00.000Z',
+        userTopicIds: [],
+    } as unknown as ForYouSuggestion;
+    await render(<Suggestion suggestion={suggestion} onPress={() => {}} />);
+    expect(await screen.findByText('Server Titel')).toBeTruthy();
 });

@@ -25,6 +25,8 @@ const notify = (): void => useStore.setState((s) => ({ version: s.version + 1 })
 /** The language the map holds, and a count of the times its content was thrown away. */
 let held: string | null = null;
 let epoch = 0;
+/** How many times the account's titles were reset. */
+let resets = 0;
 let loading: Promise<void> = Promise.resolve();
 let subscribed = false;
 
@@ -43,6 +45,9 @@ export const currentAppLanguage = (): string => languageStore().getState().appLa
 
 /** Changes when the language or the account does: an answer asked for before is then stale. */
 export const headlineTitlesEpoch = (): number => epoch;
+
+/** Changes on a reset only: an answer to a request sent before it belongs to the last account. */
+export const headlineTitlesResets = (): number => resets;
 
 function adopt(language: string): void {
     if (language === held) return;
@@ -103,7 +108,8 @@ export function getHeadlineTitle(articleId: string | null | undefined): string |
 
 export function setHeadlineTitles(language: string, incoming: Record<string, string>): void {
     if (language !== currentAppLanguage()) return;
-    adopt(language);
+    // An answer can be first to name the language: the stored titles still load, under these.
+    if (language !== held) void load(language);
     const { rememberTranslation } =
         require('@/lib/database/services/translation-cache-service') as typeof import('@/lib/database/services/translation-cache-service');
     let added = false;
@@ -150,6 +156,7 @@ export async function hydrateHeadlineTitles(): Promise<void> {
 export function resetHeadlineTitles(): void {
     held = null;
     epoch += 1;
+    resets += 1;
     loading = Promise.resolve();
     titles().clear();
     expected.clear();

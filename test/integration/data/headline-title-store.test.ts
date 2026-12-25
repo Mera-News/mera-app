@@ -11,6 +11,8 @@ import {
     __resetTranslationCacheBufferForTests,
     flushTranslationCacheWrites,
 } from '@/lib/database/services/translation-cache-service';
+import { hydrateAllStores } from '@/lib/database/hydrate-stores';
+import { clearAllStores } from '@/lib/stores';
 import { translationCacheKey, useAppLanguageStore } from '@/lib/stores/app-language-store';
 
 const A = 'a0000000000000000000000a';
@@ -106,7 +108,30 @@ it('never shows a text translation as a title, nor a title under a text', async 
     await useAppLanguageStore.getState().hydrateTranslationCache('de');
     const { cache } = useAppLanguageStore.getState();
     expect(cache.get(translationCacheKey(A, 'en'))).toBe('eine Notiz');
-    for (const [key, value] of cache) {
-        if (value === 'Brücke offen') expect(key).toBe(translationCacheKey(B, 'article'));
-    }
+    expect([...cache.values()]).not.toContain('Brücke offen');
+});
+
+it('keeps the stored titles when an answer lands before they are loaded', async () => {
+    setHeadlineTitles('de', { [A]: 'Brücke offen' });
+    await flushTranslationCacheWrites();
+    resetHeadlineTitles();
+
+    const late = hydrateHeadlineTitles();
+    setHeadlineTitles('de', { [B]: 'Tram fährt' });
+    await late;
+
+    expect(getHeadlineTitle(A)).toBe('Brücke offen');
+    expect(getHeadlineTitle(B)).toBe('Tram fährt');
+});
+
+it('is loaded by the app at start and emptied with the account', async () => {
+    setHeadlineTitles('de', { [A]: 'Brücke offen' });
+    await flushTranslationCacheWrites();
+    resetHeadlineTitles();
+
+    await hydrateAllStores();
+    expect(getHeadlineTitle(A)).toBe('Brücke offen');
+
+    await clearAllStores();
+    expect(getHeadlineTitle(A)).toBeUndefined();
 });

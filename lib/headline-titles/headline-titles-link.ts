@@ -2,8 +2,9 @@
 // has and the ids it does not. The phone asks for exactly that list, never one of its own, so the
 // ask tells the server nothing it did not send a moment before.
 import { ApolloLink, gql, Observable, type ApolloClient } from '@apollo/client';
+import { CombinedGraphQLErrors } from '@apollo/client/errors';
 import logger from '@/lib/logger';
-import { currentAppLanguage, expectHeadlineTitles, headlineTitlesEpoch, setHeadlineTitles } from './headline-title-store';
+import { currentAppLanguage, expectHeadlineTitles, headlineTitlesEpoch, headlineTitlesResets, setHeadlineTitles } from './headline-title-store';
 
 const OPERATION = 'HeadlineTitles';
 const REPEAT_AFTER_MS = 15_000;
@@ -16,10 +17,20 @@ const HEADLINE_TITLES = gql(`
 `);
 
 type Row = { articleId: string; title: string | null };
-type Ask = (articleIds: string[]) => Promise<Row[]>;
+/** The server's daily cap: how long to leave it alone. */
+type Refused = { pauseMs: number };
+type Ask = (articleIds: string[]) => Promise<Row[] | Refused>;
+
+function refusal(error: unknown): Refused | null {
+    if (!CombinedGraphQLErrors.is(error)) return null;
+    const found = error.errors.find((e) => e.extensions?.code === 'TOO_MANY_REQUESTS');
+    if (!found) return null;
+    const seconds = found.extensions?.retryAfterSeconds;
+    return { pauseMs: typeof seconds === 'number' && seconds > 0 ? seconds * 1000 : Infinity };
+}
 
 /** Never throws: a failed ask is an empty answer. */
-export async function askHeadlineTitles(client: ApolloClient, articleIds: string[]): Promise<Row[]> {
+export async function askHeadlineTitles(client: ApolloClient, articleIds: string[]): Promise<Row[] | Refused> {
     try {
         const { data } = await client.query<{ headlineTitles: Row[] }>({
             query: HEADLINE_TITLES,
@@ -33,9 +44,9 @@ export async function askHeadlineTitles(client: ApolloClient, articleIds: string
             },
         });
         return data?.headlineTitles ?? [];
-    } catch {
+    } catch (error) {
         logger.addBreadcrumb('ask failed', 'headline-titles', { count: articleIds.length }, 'info');
-        return [];
+        return refusal(error) ?? [];
     }
 }
 
@@ -50,10 +61,19 @@ function read(extension: unknown): { language: string; titles: Record<string, st
 }
 
 export function createHeadlineTitlesLink({ ask }: { ask: Ask }): ApolloLink {
+    // Set by a refusal; a reset (another reader) lifts it.
+    let pause = { until: 0, resets: 0 };
+    const paused = (): boolean => pause.resets === headlineTitlesResets() && Date.now() < pause.until;
+
     // `epoch` moves on a language change or a reset: what was asked before it is then dropped.
     const run = async (ids: string[], language: string, epoch: number, again: boolean): Promise<void> => {
         const rows = await ask(ids);
         if (epoch !== headlineTitlesEpoch()) return;
+        if (!Array.isArray(rows)) {
+            pause = { until: Date.now() + rows.pauseMs, resets: headlineTitlesResets() };
+            expectHeadlineTitles(ids, false);
+            return;
+        }
         const got: Record<string, string> = {};
         const answered = new Set<string>();
         for (const row of rows) {
@@ -66,7 +86,9 @@ export function createHeadlineTitlesLink({ ask }: { ask: Ask }): ApolloLink {
         expectHeadlineTitles(again ? ids.filter((id) => answered.has(id)) : ids, false);
         if (!again || open.length === 0) return;
         setTimeout(() => {
-            if (epoch === headlineTitlesEpoch()) start(open, language, epoch, false);
+            if (epoch !== headlineTitlesEpoch()) return;
+            if (paused()) expectHeadlineTitles(open, false);
+            else start(open, language, epoch, false);
         }, REPEAT_AFTER_MS);
     };
 
@@ -85,7 +107,7 @@ export function createHeadlineTitlesLink({ ask }: { ask: Ask }): ApolloLink {
         const found = read(extension);
         if (!found) return;
         setHeadlineTitles(found.language, found.titles);
-        if (found.missing.length === 0 || found.language !== currentAppLanguage()) return;
+        if (paused() || found.missing.length === 0 || found.language !== currentAppLanguage()) return;
         expectHeadlineTitles(found.missing, true);
         start(found.missing, found.language, headlineTitlesEpoch(), true);
     };
@@ -93,11 +115,12 @@ export function createHeadlineTitlesLink({ ask }: { ask: Ask }): ApolloLink {
     return new ApolloLink((operation, forward) => {
         if (operation.operationName === OPERATION) return forward(operation);
         return new Observable((observer) => {
+            const sent = headlineTitlesResets();
             const subscription = forward(operation).subscribe({
                 next: (result) => {
                     observer.next(result);
                     try {
-                        apply(result.extensions?.headlineTitles);
+                        if (sent === headlineTitlesResets()) apply(result.extensions?.headlineTitles);
                     } catch (error) {
                         report(error);
                     }

@@ -147,7 +147,7 @@ const ArticleSuggestionCompactCardImpl: React.FC<ArticleSuggestionCompactCardPro
     <>
       <ArticleCompactCardBase
         testID={`card-${suggestion._id}`}
-        articleId={suggestion._id}
+        articleId={suggestion.articleId}
         imageUrl={suggestion.image_url}
         titleEnglish={suggestion.title_en}
         titleOriginal={suggestion.title_original ?? undefined}

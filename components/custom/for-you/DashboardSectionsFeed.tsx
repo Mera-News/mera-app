@@ -67,7 +67,7 @@ function PreviewRow({ suggestion, onOpenedByLink }: { readonly suggestion: ForYo
     <ArticleCompactCardBase
       grouped
       testID="section-preview-row"
-      articleId={suggestion._id}
+      articleId={suggestion.articleId}
       zoomHref={suggestionHref({ suggestionId: suggestion._id })}
       onPress={() => onOpenedByLink(suggestion)}
       imageUrl={suggestion.image_url}

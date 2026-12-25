@@ -8,6 +8,7 @@ import TrackedStoriesScreen from '@/components/custom/tracked-stories/TrackedSto
 import { flushTranslationCacheWrites } from '@/lib/database/services/translation-cache-service';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { resetHeadlineTitles, setHeadlineTitles } from '@/lib/headline-titles/headline-title-store';
 import { getTranslationQueueStats } from '@/lib/translation-queue';
 import { __resetTranslationStateForTests } from '@/lib/translation-service';
 import { __resetLanguageModelsForTests, refreshModels } from '@/lib/translation/language-models';
@@ -73,7 +74,25 @@ it('hi -> pt -> hi: the Hindi label is shown as written in hi, translated in pt'
     expect(await screen.findByText(PORTUGUESE)).toBeTruthy();
 
     // A real switch empties the in-memory cache.
-    act(() => { useAppLanguageStore.setState({ appLanguage: 'hi', cache: new Map() }); });
+    await act(async () => { useAppLanguageStore.setState({ appLanguage: 'hi', cache: new Map() }); });
     expect(await screen.findByText(HINDI)).toBeTruthy();
     expect(screen.queryByText(PORTUGUESE)).toBeNull();
+});
+
+it('shows the server title for a followed story\'s latest headline', async () => {
+    const articleId = 'a0000000000000000000000a';
+    await trackStory({
+        articleId,
+        title: 'Russia talks resume',
+        originSurface: 'detail',
+        topicText: 'z',
+        llmHeadline: 'Talks',
+        labelLanguage: 'en',
+        initialSnapshot: { articleId, title: 'Russia talks resume', languageCode: 'en', pubDateMs: Date.now() } as never,
+    });
+    useAppLanguageStore.setState({ appLanguage: 'pt' });
+    setHeadlineTitles('pt', { [articleId]: 'As conversas recomeçam' });
+    await render(<TrackedStoriesScreen />);
+    expect(await screen.findByText('As conversas recomeçam')).toBeTruthy();
+    resetHeadlineTitles();
 });

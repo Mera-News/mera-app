@@ -7,9 +7,11 @@ import {
     resetHeadlineTitles,
     setHeadlineTitles,
 } from '@/lib/headline-titles/headline-title-store';
+import { askHeadlineTitles } from '@/lib/headline-titles/headline-titles-link';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
-import { advanceUntil, http, HttpResponse, server, useFakeClock } from '@/test/helpers';
+import { advanceUntil, advanceUntilDone, http, HttpResponse, server, useFakeClock } from '@/test/helpers';
 import { client, recordRequests, resetLinkState, spyLogger } from './kit';
 
 const A = 'a0000000000000000000000a';
@@ -194,4 +196,77 @@ it.each([
     expect(getHeadlineTitle(A)).toBeUndefined();
     expect(asked).toEqual([]);
     expect(seen).toHaveLength(1);
+});
+
+it.each([
+    ['no answer', () => HttpResponse.error()],
+    ['a 503', () => new HttpResponse(null, { status: 503 })],
+    ['a server fault', () => HttpResponse.json({ errors: [{ message: 'no', extensions: { code: 'INTERNAL_SERVER_ERROR' } }] })],
+])('two title asks that end in %s say nothing about the server and send no event', async (_name, fail) => {
+    const { capture, message } = spyLogger();
+    answer = fail;
+
+    await advanceUntilDone(askHeadlineTitles(client, [A]), 60_000, 500);
+    await advanceUntilDone(askHeadlineTitles(client, [B]), 60_000, 500);
+
+    expect(useNetworkStore.getState().serverReachable).toBe(true);
+    expect(capture).not.toHaveBeenCalled();
+    expect(message).not.toHaveBeenCalled();
+});
+
+it('drops the titles of an answer whose request was sent before a reset', async () => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    let sent = false;
+    server.use(
+        http.post('*/graphql', async ({ request }) => {
+            const body = (await request.clone().json()) as { operationName: string };
+            if (body.operationName !== 'LinkProbe') return undefined;
+            sent = true;
+            await held;
+            return HttpResponse.json({
+                data: { probe: 'ok' },
+                extensions: { headlineTitles: { language: 'de', titles: { [A]: 'alt' }, missing: [B] } },
+            });
+        }),
+    );
+    const result = page();
+    await advanceUntil(() => sent);
+
+    resetHeadlineTitles();
+    release();
+    await advanceUntilDone(result, 60_000, 500);
+    await settle();
+
+    expect(getHeadlineTitle(A)).toBeUndefined();
+    expect(asked).toEqual([]);
+});
+
+it('stops asking when the server says too many, for as long as it says or for the session', async () => {
+    const { capture } = spyLogger();
+    let retryAfterSeconds: number | undefined = 60;
+    answer = () =>
+        HttpResponse.json({ errors: [{ message: 'no', extensions: { code: 'TOO_MANY_REQUESTS', retryAfterSeconds } }] });
+
+    await page();
+    await advanceUntil(() => asked.length === 1);
+    await settle();
+    expect([A, B, C].map(isHeadlineExpected)).toEqual([false, false, false]);
+    await page();
+    await pass(30_000);
+    expect(asked).toHaveLength(1);
+
+    await pass(31_000);
+    retryAfterSeconds = undefined;
+    await page();
+    await advanceUntil(() => asked.length === 2);
+    await pass(86_400_000);
+    await page();
+    await pass(60_000);
+
+    expect(asked).toHaveLength(2);
+    expect([A, B, C].map(isHeadlineExpected)).toEqual([false, false, false]);
+    expect(useNetworkStore.getState().serverReachable).toBe(true);
+    expect(useForYouStore.getState().syncStatusMessage).toBeNull();
+    expect(capture).not.toHaveBeenCalled();
 });
