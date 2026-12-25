@@ -28,6 +28,7 @@ jest.mock('@/lib/chat-tools/tool-handlers', () => ({ retryTopicGeneration: (...a
 jest.mock('@/lib/database/services/fact-service', () => ({
     ...jest.requireActual('@/lib/database/services/fact-service'),
     observeFact: () => require('rxjs').of(mockFact),
+    observeFacts: () => require('rxjs').of([]),
     setFactFeedLevel: (...a: unknown[]) => mockSetLevel(...a),
     setFactTopicsAuto: (...a: unknown[]) => mockSetAuto(...a),
 }));
@@ -46,7 +47,7 @@ jest.mock('@/components/custom/feed/use-session-geo-context', () => ({
 }));
 jest.mock('@/lib/user-context/user-geo-language-context', () => ({ useUserGeoLanguageContext: () => ({}) }));
 jest.mock('@/lib/hooks/use-open-suggestion', () => ({ useOpenSuggestion: () => jest.fn(), useMarkSuggestionOpened: () => jest.fn() }));
-jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => [] }));
+jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => [], useForYouLastProcessingRunFinishedAt: () => null }));
 jest.mock('@/components/custom/MeraLogo', () => () => null);
 jest.mock('@/components/custom/nav/InlineChoiceChip', () => () => null);
 // The preset cannot load RN's Modal, and none of these are under test.
@@ -135,7 +136,7 @@ describe('a fact waiting for its start day', () => {
     it('counts stories again once the day is here', async () => {
         mockFact = { ...mockFact, metadata: { starts_at: ['2026-01-12'] } };
         const view = await open('articles');
-        expect(view.getByTestId('fact-reach').props.children).toBe('0 articles');
+        expect(view.queryByTestId('fact-reach')).toBeNull();
     });
 });
 

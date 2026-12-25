@@ -31,6 +31,7 @@ import { isFactTopicsAuto, setFactTopicsAuto } from '@/lib/database/services/fac
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import logger from '@/lib/logger';
+import { primaryStatement } from '@/lib/stores/fact-rows-selector';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
@@ -117,7 +118,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
         phrase,
         setPhrase,
         addPhrase,
-    } = useFactPage({ factId, statement });
+    } = useFactPage({ factId, statement, active });
     const startsAt = fact && isFactWaiting(fact) ? factStartsAt(fact) : null;
     // An unsent "Show less of" phrase is lost to a reload.
     useRestartHold(phrase.trim() !== '', 'draft:show-less', 'hard');
@@ -144,10 +145,12 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const ago = lastNewMs === null ? null : formatTimeAgo(t, lastNewMs);
     // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
     const updated = ago && t('trackedStories.updatedAgo', { time: ago });
+    // No number until the rows are read, and no zero one after.
+    const counted = !!factRows && total > 0;
     const statLine =
         startsAt && total === 0
             ? t('you.fact.starts.on', { date: dayLabel(startsAt, i18n.language) })
-            : [
+            : counted && [
                   t('trackedStories.articlesCount', { count: total }),
                   !updated || updated.startsWith(ago) ? updated : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) }),
               ]
@@ -179,10 +182,10 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
 
     // ── List ───────────────────────────────────────────────────────────────
     const data: Item[] = useMemo(() => {
-        if (tab === 'articles') return listItems(filter, items);
+        if (tab === 'articles') return listItems(filter, items, discarded);
         if (tab === 'topics') return topics.map((topic) => ({ kind: 'topic' as const, key: topic.id, topic }));
         return [];
-    }, [tab, filter, items, topics]);
+    }, [tab, filter, items, discarded, topics]);
 
     const renderItem = useCallback(
         ({ item }: { item: Item }) => {
@@ -234,7 +237,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                 value={tab}
                 onChange={setTab}
                 options={[
-                    { value: 'articles', label: `${t('common.articles')} ${total}` },
+                    { value: 'articles', label: factRows ? `${t('common.articles')} ${total}` : t('common.articles') },
                     { value: 'topics', label: `${t('facts.page.topicsTab')} ${topics.length}` },
                     { value: 'config', label: t('nav.page.config') },
                 ]}
@@ -242,17 +245,24 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
             {tab === 'articles' ? (
                 <>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                        <Text testID="fact-reach" numberOfLines={1} style={{ flex: 1, color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
-                            {statLine}
-                        </Text>
-                        <InlineChoiceChip<StoryFilter>
-                            testID="fact-filter"
-                            options={STORY_FILTERS}
-                            value={filter}
-                            labelOf={(f) => `${filterLabel(f)} ${filterCount(f)}`}
-                            a11yLabelOf={(f) => t('facts.page.filterA11y', { filter: filterLabel(f) })}
-                            onChange={setFilter}
-                        />
+                        <View style={{ flex: 1 }}>
+                            {statLine ? (
+                                <Text testID="fact-reach" numberOfLines={1} style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>
+                                    {statLine}
+                                </Text>
+                            ) : null}
+                        </View>
+                        {/* A filter other than All stays reachable even when nothing is left. */}
+                        {factRows && (counted || filter !== 'all') ? (
+                            <InlineChoiceChip<StoryFilter>
+                                testID="fact-filter"
+                                options={STORY_FILTERS}
+                                value={filter}
+                                labelOf={(f) => `${filterLabel(f)} ${filterCount(f)}`}
+                                a11yLabelOf={(f) => t('facts.page.filterA11y', { filter: filterLabel(f) })}
+                                onChange={setFilter}
+                            />
+                        ) : null}
                     </View>
                     {holdLine ? (
                         <Text size="sm" className="text-ink-2" testID="fact-feed-hold-line">
@@ -429,7 +439,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                 <View style={{ paddingHorizontal: 14, paddingTop: 16 }}>
                     <Row
                         testID="fact-next-interest"
-                        title={sentenceCase(nextFact.statement)}
+                        title={sentenceCase(primaryStatement(nextFact.statement))}
                         translatable
                         subtitle={t('facts.page.nextInterest')}
                         // `replace`: hopping from fact to fact must not build a back stack.

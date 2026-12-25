@@ -60,6 +60,7 @@ jest.mock('@/lib/database/services/topic-planning-service', () => ({
 jest.mock('@/lib/database/services/fact-service', () => ({
   ...jest.requireActual('@/lib/database/services/fact-service'),
   observeFact: () => require('rxjs').of({ id: 'f1', statement: 's', metadata: {}, weight: null, topicsStatus: 'done' }),
+  observeFacts: () => require('rxjs').of([]),
 }));
 jest.mock('@/lib/database/services/topic-service', () => ({
   ...jest.requireActual('@/lib/database/services/topic-service'),
@@ -82,7 +83,7 @@ jest.mock('@/lib/hooks/use-open-suggestion', () => ({
   useOpenSuggestion: () => mockImperative,
   useMarkSuggestionOpened: () => mockMark,
 }));
-jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => mockList() }));
+jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => mockList(), useForYouLastProcessingRunFinishedAt: () => null }));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
   const { View } = require('react-native');
   return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };

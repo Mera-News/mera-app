@@ -54,7 +54,7 @@ const mockSnapshots = {
   ]),
   hasTopics: true,
 };
-jest.mock('@/components/custom/for-you/use-section-snapshots', () => ({ useSectionSnapshots: () => mockSnapshots }));
+jest.mock('@/components/custom/for-you/use-section-snapshots', () => ({ useSectionSnapshots: () => (mockHoldRows ? null : mockSnapshots) }));
 jest.mock('@/components/custom/for-you/locked/MeraAiRouteGate', () => ({ __esModule: true, default: ({ children }: { children: React.ReactNode }) => children }));
 jest.mock('@/components/custom/nav/LegacyRedirect', () => {
   const { Text } = require('react-native');
@@ -62,8 +62,10 @@ jest.mock('@/components/custom/nav/LegacyRedirect', () => {
 });
 let mockStatement = 'I cycle to work';
 let mockGone = false;
+let mockHoldRows = false;
 jest.mock('@/lib/database/services/fact-service', () => ({
   ...jest.requireActual('@/lib/database/services/fact-service'),
+  observeFacts: () => require('rxjs').of([]),
   observeFact: (id: string) => require('rxjs').of(mockGone ? null : { id, statement: mockStatement, metadata: {}, topicsStatus: 'done' }),
 }));
 jest.mock('@/lib/database/services/topic-planning-service', () => ({
@@ -71,12 +73,13 @@ jest.mock('@/lib/database/services/topic-planning-service', () => ({
   holdFactOnScreen: () => () => {},
   promisesRemoval: () => false,
 }));
+let mockNext = 'I sail at weekends';
 // About you's order: newest fact first.
 jest.mock('@/components/custom/you/use-hub-data', () => ({
   useHubFacts: () => [
     { id: 'f1', statement: 'I cycle to work' },
     { id: 'f3', statement: 'I keep bees' },
-    { id: 'f2', statement: 'I sail at weekends' },
+    { id: 'f2', statement: mockNext },
   ],
 }));
 const mockProps: Record<string, Record<string, unknown>> = {};
@@ -150,6 +153,8 @@ beforeEach(() => {
   mockParams = {};
   mockStatement = 'I cycle to work';
   mockGone = false;
+  mockHoldRows = false;
+  useForYouStore.setState({ lastProcessingRunFinishedAt: null });
   for (const k of Object.keys(mockProps)) delete mockProps[k];
   useSectionVisitsStore.setState({ visits: {}, hydrated: true, hydrate: async () => {}, markVisited: () => {} });
   jest.useFakeTimers();
@@ -272,5 +277,50 @@ it('a fact that no longer exists still draws its page, with the title it was ope
   mockGone = true;
   await open('gone');
   expect(screen.getByText('I cycle to work')).toBeTruthy();
-  expect(chip('All 0')).toBeTruthy();
+  expect(screen.queryByText(/^All 0|0 articles/, { includeHiddenElements: true })).toBeNull();
+});
+
+it('shows no numbers before the rows are read', async () => {
+  mockHoldRows = true;
+  await setRows([row('a', 5)]);
+  await open();
+  expect(screen.getByText('Articles')).toBeTruthy();
+  expect(screen.queryByTestId('fact-reach')).toBeNull();
+  expect(screen.queryByTestId('fact-filter', { includeHiddenElements: true })).toBeNull();
+});
+
+it('an old quiet fact says there are no stories, with no zero line or chip', async () => {
+  useForYouStore.setState({ lastProcessingRunFinishedAt: NOW });
+  await open();
+  expect(screen.getByText('No stories for this fact in the last 48 hours yet.')).toBeTruthy();
+  expect(screen.queryByTestId('fact-reach')).toBeNull();
+  expect(screen.queryByTestId('fact-filter', { includeHiddenElements: true })).toBeNull();
+});
+
+it('a filter that empties the list can still be changed back', async () => {
+  await setRows([below('d', 10)]);
+  await open();
+  await pickFilter('discarded');
+  await setRows([]);
+  await act(async () => void (await jest.advanceTimersByTimeAsync(1800)));
+  expect(chip('Discarded 0')).toBeTruthy();
+});
+
+it('on All, a story Mera discards fades where it is', async () => {
+  await setRows([row('a', 5), row('b', 10)]);
+  await open();
+  await setRows([row('a', 5), below('b', 10)]);
+  expect(screen.queryByTestId('fact-feed-leaving', { includeHiddenElements: true })).toBeNull();
+  expect(cards()).toEqual(['card-a', 'card-b']);
+  await act(async () => void (await jest.advanceTimersByTimeAsync(1800)));
+  expect(cards()).toEqual(['card-a', 'card-b']);
+});
+
+it('the Next row names the fact by its first part', async () => {
+  mockNext = 'I sail at weekends; a small boat';
+  await setRows([row('a', 5), row('v', 5, sail)]);
+  await open();
+  expect(screen.getByTestId('fact-next-interest')).toHaveTextContent(/I sail at weekends/);
+  expect(screen.queryByText(/a small boat/)).toBeNull();
+  mockNext = 'I sail at weekends';
 });

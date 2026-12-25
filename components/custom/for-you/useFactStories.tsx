@@ -195,13 +195,15 @@ export function useFactStories({
           </Pressable>
         );
       }
-      // Faded on purpose, the owner's design: the contrast floor does not apply to discarded cards.
-      if (item.kind === 'discarded') return <View style={{ opacity: 0.6 }}>{renderCard(item.group, true)}</View>;
-      // One wrapper for every story row, so a row that starts leaving keeps its mounted card.
+      // One wrapper for every story row, so a row that starts leaving or is discarded keeps its
+      // mounted card. Faded on purpose, the owner's design: the contrast floor does not apply.
+      const faded = item.kind === 'discarded';
       return (
-        <LeavingCard id={item.key} leaving={item.leaving} onGone={onGone}>
-          {renderCard(item.group, false)}
-        </LeavingCard>
+        <View style={faded ? { opacity: 0.6 } : null}>
+          <LeavingCard id={item.key} leaving={item.kind === 'group' && item.leaving} onGone={onGone}>
+            {renderCard(item.group, faded)}
+          </LeavingCard>
+        </View>
       );
     },
     [renderCard, discardedOpen, onGone, t, colors.ink2],

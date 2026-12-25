@@ -123,3 +123,14 @@ it('minus removes without opening, by touch and by the screen reader action; ids
     expect(onRemove).toHaveBeenCalledTimes(2);
     expect(onPress).not.toHaveBeenCalled();
 });
+
+it('unread, none scored and not reading: no empty chip row, the line stays', async () => {
+    await card(fact(), stats({ ...NONE, unread: 4 }));
+    expect(screen.queryByTestId('fact-card-chips-f1')).toBeNull();
+    expect(line()).toBe('4 unread · 15 topics');
+});
+
+it('a quiet card is as tall as one with chips', async () => {
+    await card(fact(), stats({ ...NONE }));
+    expect(StyleSheet.flatten(screen.getByTestId('fact-card-chips-f1').props.style).minHeight).toBe(28);
+});

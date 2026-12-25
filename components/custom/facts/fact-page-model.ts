@@ -2,6 +2,7 @@
 // of the Feed's own `buildFactRows`.
 
 import type { FactListItem } from '@/components/custom/for-you/fact-list-rows';
+import type { FactRowGroup } from '@/lib/stores/fact-rows-selector';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 /** A story: its newest article and the rest. */
@@ -35,9 +36,30 @@ export type StoryFilter = 'all' | 'suggested' | 'discarded';
 
 export type StoryItem = Exclude<FactListItem, { kind: 'discarded-header' }>;
 
-/** One list for the filter, newest published first. A leaving story counts as shown until it is gone. */
-export function listItems(filter: StoryFilter, items: readonly FactListItem[]): StoryItem[] {
-    return items
+const idsOf = (g: Story) => [g.data, ...g.members].map((s) => s._id);
+
+/**
+ * One list for the filter, newest published first. A leaving story counts as shown until it is gone,
+ * except under All: one Mera discards is still listed there, so it becomes its discarded item at once,
+ * under the key it keeps, and fades where it is.
+ */
+export function listItems(filter: StoryFilter, items: readonly FactListItem[], discarded: readonly FactRowGroup[]): StoryItem[] {
+    let shown = items;
+    if (filter === 'all') {
+        const byKey = new Map<string, FactListItem>();
+        const asDiscarded = (group: FactRowGroup) => byKey.set(group.data._id, { kind: 'discarded', key: group.data._id, group });
+        for (const it of items) {
+            if (it.kind === 'discarded') asDiscarded(it.group);
+            else if (it.kind === 'group' && it.leaving) {
+                const ids = new Set(idsOf(it.group));
+                const covered = discarded.filter((d) => idsOf(d).some((i) => ids.has(i)));
+                if (covered.length) covered.forEach(asDiscarded);
+                else byKey.set(it.key, it);
+            } else byKey.set(it.key, it);
+        }
+        shown = [...byKey.values()];
+    }
+    return shown
         .filter(
             (it): it is StoryItem =>
                 it.kind !== 'discarded-header' && (filter === 'all' || (filter === 'discarded') === (it.kind === 'discarded')),

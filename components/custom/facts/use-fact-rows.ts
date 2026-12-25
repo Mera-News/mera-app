@@ -4,7 +4,6 @@
 // reads it once per mount).
 import { useEffect, useMemo, useState } from 'react';
 
-import { useSessionGeoLanguageContext, withLiveMutes } from '@/components/custom/feed/use-session-geo-context';
 import { useSectionSnapshots } from '@/components/custom/for-you/use-section-snapshots';
 import { getSetting } from '@/lib/database/services/setting-service';
 import { getAllTopicSnapshots } from '@/lib/database/services/topic-service';
@@ -14,7 +13,7 @@ import logger from '@/lib/logger';
 import { DEFAULT_HARNESS_CONFIG } from '@/lib/news-harness/core/config';
 import { buildFactRows, type FactRow } from '@/lib/stores/fact-rows-selector';
 import { FEED_CARD_STATE_SETTING_KEY, useFeedOrderStore, type CardStateRecord } from '@/lib/stores/feed-order-store';
-import { useForYouSuggestions } from '@/lib/stores/selectors';
+import { useForYouLastProcessingRunFinishedAt, useForYouSuggestions } from '@/lib/stores/selectors';
 import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import type { SectionSnapshots } from '@/lib/stores/section-snapshots';
 import { loadUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
@@ -53,10 +52,12 @@ async function loadCardStates(): Promise<Record<string, CardStateRecord>> {
 }
 
 /** Null until the first pass. */
-export function useFactRows(sessionKey: string, active: boolean): FactRows | null {
+// `_sessionKey`: nothing is held past an activation, so no key is needed; callers keep passing theirs.
+export function useFactRows(_sessionKey: string, active: boolean): FactRows | null {
   const snapshots = useSectionSnapshots('FactRows');
   const suggestions = useForYouSuggestions();
   const openedIds = useOpenedStoriesStore((s) => s.ids);
+  const lastRunAt = useForYouLastProcessingRunFinishedAt();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [last, setLast] = useState<FactRows | null>(null);
 
@@ -82,20 +83,16 @@ export function useFactRows(sessionKey: string, active: boolean): FactRows | nul
     };
   }, [active, snapshots]);
 
-  const liveCtx = loaded?.ctx ?? null;
-  const heldCtx = useSessionGeoLanguageContext(liveCtx, sessionKey);
-  const ctx = useMemo(() => withLiveMutes(heldCtx, liveCtx), [heldCtx, liveCtx]);
-
   const fresh = useMemo((): FactRows | null => {
     if (!loaded) return null;
     const read = buildReadSnapshot(loaded.cardStates, openedIds, suggestions);
-    const { rows } = buildFactRows(suggestions, loaded.snapshots, openedIds, Date.now(), DEFAULT_HARNESS_CONFIG, ctx, null, read, {
+    const { rows } = buildFactRows(suggestions, loaded.snapshots, openedIds, Date.now(), DEFAULT_HARNESS_CONFIG, loaded.ctx, lastRunAt, read, {
       includeReasonPending: true,
       includeUnscored: true,
       withDiscarded: true,
     });
     return { rows: new Map(rows.map((r) => [r.factId, r])), read, topics: loaded.topics };
-  }, [loaded, suggestions, openedIds, ctx]);
+  }, [loaded, suggestions, openedIds, lastRunAt]);
   if (fresh && fresh !== last) setLast(fresh);
 
   return fresh ?? last;

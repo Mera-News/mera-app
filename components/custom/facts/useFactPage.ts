@@ -1,5 +1,5 @@
 import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
-import { factFeedLevel, observeFact, setFactFeedLevel, type FactFeedLevel } from '@/lib/database/services/fact-service';
+import { factFeedLevel, observeFact, observeFacts, setFactFeedLevel, type FactFeedLevel } from '@/lib/database/services/fact-service';
 import { removeFactFromTap } from '@/lib/chat-session/fact-removal';
 import { TOPICS_ASK_REMOVAL } from '@/lib/database/services/topic-generation-status-service';
 import { addSuppression, getActive as getActiveSuppressions, retireSuppression } from '@/lib/database/services/suppression-service';
@@ -33,7 +33,16 @@ interface Chip {
     readonly remove: () => Promise<void>;
 }
 
-export function useFactPage({ factId, statement }: { readonly factId: string; readonly statement: string }) {
+export function useFactPage({
+    factId,
+    statement,
+    active,
+}: {
+    readonly factId: string;
+    readonly statement: string;
+    /** The page is in front. */
+    readonly active: boolean;
+}) {
     const { t } = useTranslation();
 
     const [tab, setTab] = useState<Tab>('articles');
@@ -44,6 +53,36 @@ export function useFactPage({ factId, statement }: { readonly factId: string; re
         const sub = observeFact(factId).subscribe(setFact);
         return () => sub.unsubscribe();
     }, [factId]);
+
+    // The fact can go while its page is open: Edit replaces it under a new id (one batch, so the one
+    // fact not seen before is its replacement), or it is deleted elsewhere. `leaving` is this page's
+    // own delete, which goes back by itself.
+    const leaving = useRef(false);
+    const [gone, setGone] = useState<{ next: Fact | null } | null>(null);
+    useEffect(() => {
+        let known: Set<string> | null = null;
+        const sub = observeFacts().subscribe((all) => {
+            if (all.some((f) => f.id === factId)) {
+                known = new Set(all.map((f) => f.id));
+            } else if (known) {
+                const fresh = all.filter((f) => !known?.has(f.id));
+                known = null;
+                if (!leaving.current) setGone({ next: fresh.length === 1 ? fresh[0] : null });
+            }
+        });
+        return () => sub.unsubscribe();
+    }, [factId]);
+    // Only once in front: the chat that did it may be the screen on top.
+    useEffect(() => {
+        if (!gone || !active) return;
+        setGone(null);
+        if (gone.next) {
+            router.replace({
+                pathname: '/logged-in/app_container/feed/interest',
+                params: { factId: gone.next.id, statement: gone.next.statement },
+            });
+        } else if (router.canGoBack()) router.back();
+    }, [gone, active]);
 
     // A fact being viewed is never auto-deleted under the reader.
     useEffect(() => holdFactOnScreen(factId), [factId]);
@@ -82,7 +121,9 @@ export function useFactPage({ factId, statement }: { readonly factId: string; re
             openMeraChat({ kind: 'persona' }, { draft: t('meraDraft.changeInterest', { statement: displayStatement }) });
             return;
         }
-        if ((await confirmDeleteFact(fact, t)) && router.canGoBack()) router.back();
+        leaving.current = true;
+        if (!(await confirmDeleteFact(fact, t))) leaving.current = false;
+        else if (router.canGoBack()) router.back();
     }, [fact, displayStatement, t]);
 
     // Feed level: the lowest band this fact's stories show at. Optimistic mirror of the stored level.
@@ -255,7 +296,9 @@ export function useFactPage({ factId, statement }: { readonly factId: string; re
         topics.length === 0 && status === 'done' && (fact?.metadata as Record<string, unknown> | undefined)?.[TOPICS_ASK_REMOVAL] === true;
     const seeWhatToSave = useCallback(async () => {
         if (!fact) return;
-        if ((await removeFactFromTap(fact.id, fact.statement)) && router.canGoBack()) router.back();
+        leaving.current = true;
+        if (!(await removeFactFromTap(fact.id, fact.statement))) leaving.current = false;
+        else if (router.canGoBack()) router.back();
     }, [fact]);
 
     const emptyLine = fact && promisesRemoval(fact) ? t('chatTopics.emptyDeletable') : t('chatTopics.none');
