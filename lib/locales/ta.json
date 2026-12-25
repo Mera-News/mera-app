@@ -769,6 +769,19 @@
       },
       "storiesPage": {
         "line": "நீங்கள் பின்தொடரும் கதைகள் இங்கே இருக்கும்"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With மேரா நியூஸ்",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With மேரா AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without மேரா AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

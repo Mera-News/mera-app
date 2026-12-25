@@ -769,6 +769,19 @@
       },
       "storiesPage": {
         "line": "तुमच्या फॉलो केलेल्या कथा इथे असतात"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With मेरा न्यूज",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With मेरा AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without मेरा AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

@@ -392,6 +392,19 @@
       },
       "storiesPage": {
         "line": "팔로우한 스토리는 여기에 있어요"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With 메라 뉴스",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With 메라 AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without 메라 AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

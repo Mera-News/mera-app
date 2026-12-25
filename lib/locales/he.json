@@ -799,6 +799,19 @@
       },
       "storiesPage": {
         "line": "הכתבות שאתה עוקב אחריהן נמצאות כאן"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With מירה ניוז",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With מירה AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without מירה AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

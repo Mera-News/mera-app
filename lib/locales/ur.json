@@ -769,6 +769,19 @@
       },
       "storiesPage": {
         "line": "آپ کی فالو کی ہوئی کہانیاں یہاں ہیں"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With میرا نیوز",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With میرا AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without میرا AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

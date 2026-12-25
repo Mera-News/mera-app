@@ -769,6 +769,19 @@
       },
       "storiesPage": {
         "line": "మీరు అనుసరించిన కథనాలు ఇక్కడ ఉంటాయి"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With మేరా న్యూస్",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With మేరా AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without మేరా AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

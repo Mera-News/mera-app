@@ -16,7 +16,7 @@
 import { router, type Href } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 import { cancelAnimation, Easing, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -31,14 +31,13 @@ import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { usePageOrderStore } from '@/lib/navigation/page-order';
 import { TAB_BAR_HEIGHT, useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { openForYouProfileWithAddFact, PAYWALL_ROUTE } from '@/lib/subscription/mera-ai-navigation';
-import { startTrial, useServerTrialOffer } from '@/lib/subscription/trial';
+import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useColors } from '@/lib/theme/tokens';
 
 import { Fx } from './Fx';
 import { LockedStage } from './LockedStage';
 import { CAPTIONS, LOOP_MS, STILL_MS } from './locked-timeline';
-
-type Notice = 'offline' | 'failed' | 'used';
+import { TrialButton as Button, useTrialStart } from './trial-offer';
 
 const CAPTION_LINE = 30;
 const MAX_SCALE = 1.6;
@@ -79,27 +78,16 @@ export default function LockedForYou() {
   const motion = useMotionAllowed();
   const clock = useLoopClock();
   const offer = useServerTrialOffer();
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<Notice | null>(null);
+  const { busy, noticeText, start } = useTrialStart();
 
   const unknown = offer === undefined;
-  const noticeText = notice ? t(notice === 'used' ? 'errors.somethingWentWrong' : `trial.${notice}`) : null;
-  // accessibilityLiveRegion is Android only.
-  useEffect(() => {
-    if (noticeText && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(noticeText);
-  }, [noticeText]);
 
   const onTry = async () => {
     if (busy) return;
-    setBusy(true);
-    setNotice(null);
     // Asked for first: the pager mounts while the start is still finishing, and opens on Profile.
     setPendingPage('profile');
-    const result = await startTrial();
-    setBusy(false);
-    if (result === 'started') return openForYouProfileWithAddFact();
+    if ((await start()) === 'started') return openForYouProfileWithAddFact();
     consumePendingPage('feed');
-    setNotice(result);
   };
 
   const narration = CAPTIONS.map((c) => t(c.key)).join('. ');
@@ -153,7 +141,7 @@ export default function LockedForYou() {
             </Text>
           ) : null}
           {/* The offer is spent before the plan arrives: while busy it stays Try. */}
-          {unknown || busy || offer?.eligible ? (
+          {unknown || busy || trialOnOffer(offer) ? (
             <View
               pointerEvents={unknown ? 'none' : 'auto'}
               accessibilityElementsHidden={unknown}
@@ -218,31 +206,5 @@ function StillBlock() {
       <Text style={line}>{t('meraAiLock.stillReads')}</Text>
       <Text style={line}>{t('meraAiLock.stillTalk')}</Text>
     </View>
-  );
-}
-
-function Button({ testID, label, busy = false, secondary = false, onPress }: { testID: string; label: string; busy?: boolean; secondary?: boolean; onPress: () => void }) {
-  const colors = useColors();
-  return (
-    <Pressable onPress={onPress} disabled={busy} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ busy, disabled: busy }} testID={testID}>
-      {/* Static style on an inner View: a function style on a Pressable is dropped on device. */}
-      <View
-        style={{
-          // Grows with large text and long languages; one line stays 52 tall.
-          minHeight: 52,
-          paddingHorizontal: 16,
-          paddingVertical: 8,
-          borderRadius: 26,
-          borderWidth: 1,
-          borderColor: secondary ? colors.ink : colors.accent,
-          backgroundColor: secondary ? undefined : colors.accent,
-          alignItems: 'center',
-          justifyContent: 'center',
-          opacity: busy ? 0.7 : 1,
-        }}
-      >
-        <Text style={{ textAlign: 'center', color: secondary ? colors.ink : colors.onAccent, fontSize: 17, lineHeight: 24, fontWeight: '600' }}>{label}</Text>
-      </View>
-    </Pressable>
   );
 }

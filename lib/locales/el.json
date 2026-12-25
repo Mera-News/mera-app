@@ -769,6 +769,19 @@
       },
       "storiesPage": {
         "line": "Εδώ είναι οι ιστορίες που ακολουθείς"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With Μέρα Νιουζ",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With Μέρα AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without Μέρα AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

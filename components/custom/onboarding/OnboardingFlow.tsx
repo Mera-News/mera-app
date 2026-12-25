@@ -1,6 +1,6 @@
 // The setup, one page at a time: where the reader lives, what else they read, whom they trust, each answer a
 // tab in the Explore shown under the question; that preview then becomes the Explore page. Then stories, the
-// Stories page and the reminder hours. It collects no facts: a reader adds them once Mera AI is on.
+// Stories page, the optional trial offer (only to a reader who can have it) and the reminder hours. It collects no facts: a reader adds them once Mera AI is on.
 // A floating Continue (flow/continue.ts) moves on. Mounted only by OnboardingScreen (the one chokepoint).
 //
 // Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on every
@@ -22,6 +22,7 @@ import { HEADER_TOP_PAD } from '@/components/custom/nav/PageStrip';
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { Appear } from '@/components/ui/appear';
 import { AccountService } from '@/lib/account-service';
+import { ArticleService } from '@/lib/article-service';
 import { authClient } from '@/lib/auth-client';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
 import { reconcileAppLanguageWithPersona } from '@/lib/language-sync';
@@ -30,6 +31,8 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import { loadPageOrders } from '@/lib/navigation/page-order';
 import { ensurePushTokenRegistered } from '@/lib/notification-service';
 import { releaseSplash } from '@/lib/splash-hold';
+import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
+import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
@@ -61,6 +64,7 @@ import { flushPendingNotificationHours, savePendingNotificationHours } from './p
 import NotificationsStep from './steps/NotificationsStep';
 import PlaceStep from './steps/PlaceStep';
 import StoriesStep from './steps/StoriesStep';
+import TrialStep, { type TrialStepProps } from './steps/TrialStep';
 import TrustStep from './steps/TrustStep';
 
 /** Bound on the finish's session lookup: better-auth's transport has no timeout of its own. */
@@ -101,6 +105,18 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     /** Null while the row is read. */
     const [stored, setStored] = useState<OnboardingStepId | null>(null);
     const follows = counts?.follows ?? 0;
+
+    // Asked for as setup opens, so the trial page never waits. It is offered to whom the locked For You
+    // screen would offer it: Mera AI off and an eligible offer.
+    const offer = useServerTrialOffer();
+    const meraAi = useMeraAi();
+    const trial = meraAi === 'off' && trialOnOffer(offer);
+    /** Settled that there is no trial here, for a reader resuming on its page. */
+    const noTrial = !trial && (offer !== undefined || meraAi === 'on');
+    const [articleCount, setArticleCount] = useState<number | null>(null);
+    useEffect(() => {
+        if (trial) void ArticleService.getRecentArticleCount().then(setArticleCount);
+    }, [trial]);
 
     // Start Mera and the persona load behind whatever step opens (both idempotent), then read the row.
     useEffect(() => {
@@ -153,7 +169,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         if (!tapped()) return true;
         Keyboard.dismiss();
         if (registry.closeTop()) return true;
-        const prev = step ? previousStep(step, follows) : null;
+        const prev = step ? previousStep(step, follows, trial) : null;
         if (prev) {
             goTo(prev);
         } else {
@@ -161,7 +177,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             router.push('/logged-in/preferences/language');
         }
         return true;
-    }, [registry, step, follows, goTo, tapped]);
+    }, [registry, step, follows, trial, goTo, tapped]);
 
     // Only while the setup is on top: the language screen over it has its own Back.
     useFocusEffect(
@@ -199,7 +215,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     );
 
     const next = () => {
-        const to = step && nextStep(step, follows);
+        const to = step && nextStep(step, follows, trial);
         if (to) goTo(to);
     };
 
@@ -216,6 +232,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     onBack={back}
                                     tapped={tapped}
                                     onFinish={(hours) => void finish(hours)}
+                                    trial={{ offer, offered: trial, gone: noTrial, articleCount }}
                                 />
                             </View>
                         </GestureDetector>
@@ -237,10 +254,11 @@ interface PageProps {
     onBack: () => void;
     tapped: () => boolean;
     onFinish: (hours: number[]) => void;
+    trial: Pick<TrialStepProps, 'offer' | 'offered' | 'gone' | 'articleCount'>;
 }
 
 /** The page on screen. Its own component, so the tabs start once Explore's stored order is known. */
-function Page({ step, stepProps, onBack, tapped, onFinish }: PageProps) {
+function Page({ step, stepProps, onBack, tapped, onFinish, trial }: PageProps) {
     const { t } = useTranslation();
     const insets = useSafeAreaInsets();
     const keyboard = useKeyboardHeight();
@@ -263,13 +281,13 @@ function Page({ step, stepProps, onBack, tapped, onFinish }: PageProps) {
                 // Android's RN height leaves out the nav bar, which Continue's keyboard frame includes.
                 style={[
                     styles.fill,
-                    // The Stories page keeps its own safe area.
-                    { paddingTop: step === 'storiesPage' ? 0 : insets.top, paddingBottom: keyboard > 0 ? keyboard + (Platform.OS === 'android' ? insets.bottom : 0) : 0 },
+                    // The Stories page keeps its own safe area; the trial page's picture runs under the status bar.
+                    { paddingTop: step === 'storiesPage' || step === 'trial' ? 0 : insets.top, paddingBottom: keyboard > 0 ? keyboard + (Platform.OS === 'android' ? insets.bottom : 0) : 0 },
                 ]}
                 {...(real ? BEHIND_PANEL : null)}
                 testID="onboarding-page"
             >
-                <Appear show={!real} animateOnMount={false}>
+                <Appear show={!real && step !== 'trial'} animateOnMount={false}>
                     <TopBar
                         page={dotNumber(step) ?? 1}
                         onBack={onBack}
@@ -304,6 +322,10 @@ function Page({ step, stepProps, onBack, tapped, onFinish }: PageProps) {
                 ) : step === 'storiesPage' ? (
                     <Appear key={step} style={styles.fill}>
                         <StoriesPagePicture />
+                    </Appear>
+                ) : step === 'trial' ? (
+                    <Appear key={step} style={styles.fill}>
+                        <TrialStep {...trial} onBack={onBack} onDone={onDone} tapped={tapped} />
                     </Appear>
                 ) : (
                     <ScrollView

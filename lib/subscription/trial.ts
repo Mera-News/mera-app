@@ -239,13 +239,27 @@ async function deviceCheckToken(): Promise<string | null> {
   }
 }
 
+/** The one rule for showing "Try": the locked For You screen and setup's trial page (both only while
+ *  Mera AI is off). */
+export const trialOnOffer = (offer: TrialOfferSnapshot | null | undefined): boolean => offer?.eligible === true;
+
+let starting: Promise<TrialStartResult> | null = null;
+
+/** A tap while a start is still out (setup's page left and reopened) waits for that one. */
+export function startTrial(): Promise<TrialStartResult> {
+  starting ??= requestTrial().finally(() => {
+    starting = null;
+  });
+  return starting;
+}
+
 /**
  * Ask the server to start the trial. `used`: this account or this phone had one. `offline`: the
  * request never got an answer (no network, or past 10 s). `failed`: the server refused or erred.
  * On `started` it refreshes billing, drops the cached JWT, writes the home fact for the saved
  * country and schedules the reminder. Never throws.
  */
-export async function startTrial(): Promise<TrialStartResult> {
+async function requestTrial(): Promise<TrialStartResult> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const { userId } = useUserStore.getState();
   const left = () => useUserStore.getState().userId !== userId;

@@ -77,6 +77,7 @@ const MARK: Record<(typeof ONBOARDING_STEPS)[number], string> = {
     explorePage: 'setup-tab-arrow-world',
     follow: 'onboarding-stories',
     storiesPage: 'setup-tab-arrow-stories',
+    trial: 'onboarding-trial',
     notifications: 'page-notifications',
 };
 type Step = keyof typeof MARK;
@@ -192,12 +193,17 @@ afterAll(() => jest.mocked(expoRouter.useFocusEffect).mockReset());
 
 describe('the step rules', () => {
     it('five dots, none on the two real pages; the Stories page only with a story', () => {
-        expect(ONBOARDING_STEPS.map(dotNumber)).toEqual([1, 2, 3, null, 4, null, 5]);
+        expect(ONBOARDING_STEPS.map(dotNumber)).toEqual([1, 2, 3, null, 4, null, null, 5]);
         expect(nextStep('follow', 0)).toBe('notifications');
         expect(nextStep('follow', 1)).toBe('storiesPage');
         expect(previousStep('notifications', 0)).toBe('follow');
         expect(previousStep('notifications', 2)).toBe('storiesPage');
         expect(previousStep('live', 0)).toBeNull();
+        // The trial page, only where a trial is on offer.
+        expect(nextStep('storiesPage', 1, true)).toBe('trial');
+        expect(nextStep('follow', 0, true)).toBe('trial');
+        expect(previousStep('notifications', 2, true)).toBe('trial');
+        expect(previousStep('trial', 0, true)).toBe('follow');
         expect(nextStep('notifications', 1)).toBeNull();
     });
 
@@ -467,7 +473,8 @@ describe('Back', () => {
 });
 
 describe('a relaunch', () => {
-    it.each([...ONBOARDING_STEPS])('at %s opens there, with its tabs, the newest one open', async (step) => {
+    // The trial page opens only for a reader who can have it: setup-trial.test.tsx.
+    it.each(ONBOARDING_STEPS.filter((s) => s !== 'trial'))('at %s opens there, with its tabs, the newest one open', async (step) => {
         await saveOnboardingCountry('NL');
         await addBrowseCountry('DE');
         await story('Chess club');

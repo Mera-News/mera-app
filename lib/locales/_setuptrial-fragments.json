@@ -1,0 +1,1142 @@
+{
+  "af": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With ميرا نيوز",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With ميرا AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without ميرا AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "be": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Мера Ньюз",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Мера AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Мера AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "bg": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Мера Нюз",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Мера AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Мера AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "bn": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With মেরা নিউজ",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With মেরা AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without মেরা AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ca": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "cs": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "cy": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "da": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "el": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Μέρα Νιουζ",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Μέρα AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Μέρα AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "en": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "eo": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "et": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "fa": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With میرا نیوز",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With میرا AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without میرا AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "fi": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ga": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "gl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "gu": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With મેરા ન્યૂઝ",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With મેરા AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without મેરા AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "he": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With מירה ניוז",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With מירה AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without מירה AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With मेरा न्यूज़",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With मेरा AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without मेरा AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "hr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ht": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "hu": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "is": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With メラニュース",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With メラ AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without メラ AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ka": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With მერა ნიუზი",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With მერა AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without მერა AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "kn": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With ಮೇರಾ ನ್ಯೂಸ್",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With ಮೇರಾ AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without ಮೇರಾ AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With 메라 뉴스",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With 메라 AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without 메라 AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "lt": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "lv": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "mk": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Мера Њуз",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Мера AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Мера AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "mr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With मेरा न्यूज",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With मेरा AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without मेरा AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ms": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "mt": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "no": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ro": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Мера Ньюс",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Мера AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Мера AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "sk": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "sl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "sq": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "sv": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "sw": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ta": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With மேரா நியூஸ்",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With மேரா AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without மேரா AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "te": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With మేరా న్యూస్",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With మేరా AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without మేరా AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With เมร่า นิวส์",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With เมร่า AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without เมร่า AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "tl": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Мера Ньюз",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Мера AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Мера AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "ur": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With میرا نیوز",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With میرا AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without میرا AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With Mera News",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With Mera AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without Mera AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With 梅拉新闻",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With 梅拉 AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without 梅拉 AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "trial": {
+          "title": "Save even more time",
+          "optional": "Optional",
+          "published": "articles published worldwide today",
+          "publishedNoCount": "Articles published worldwide today",
+          "never": "You will never read all this",
+          "withNews": "With 梅拉新聞",
+          "withNewsLine": "Free. Read in your own time",
+          "withAi": "With 梅拉 AI",
+          "withAiLine": "Reads and filters it for you",
+          "without": "Continue without 梅拉 AI",
+          "noCard": "No card needed for the trial."
+        }
+      }
+    }
+  }
+}

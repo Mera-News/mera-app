@@ -1,0 +1,169 @@
+// Setup's optional offer of Mera AI, shown only to a reader the locked For You screen would offer the trial.
+// Try starts it on our server (no store purchase, no card) and setup goes on; on a failure the reader stays
+// and reads why. "Continue without Mera AI" records nothing: For You still offers the trial later.
+// Nothing here tracks who sees or taps it.
+import { MaterialIcons } from '@expo/vector-icons';
+import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import { TrialButton, useTrialStart } from '@/components/custom/for-you/locked/trial-offer';
+import type { TrialOfferSnapshot } from '@/lib/stores/subscription-store';
+import { useColors } from '@/lib/theme/tokens';
+
+import { useOnboardingDirection } from '../flow/direction';
+import { SHEET_MAX_SCALE } from '../parts/BlankSentence';
+import { ROUND_SIZE } from '../parts/TopBar';
+import { CUE, Cue, TrialField, TrialGroup, useTrialClock } from '../parts/TrialPicture';
+
+export interface TrialStepProps {
+    /** Undefined while the first read is out: Try's place is held empty. */
+    offer: TrialOfferSnapshot | null | undefined;
+    offered: boolean;
+    /** There is no trial for this reader: the page is left at once. */
+    gone: boolean;
+    /** Articles published in the last 24 hours, or null while not known. */
+    articleCount: number | null;
+    onBack: () => void;
+    onDone: () => void;
+    tapped: () => boolean;
+}
+
+export default function TrialStep({ offer, offered, gone, articleCount, onBack, onDone, tapped }: TrialStepProps) {
+    const { t, i18n } = useTranslation();
+    const c = useColors();
+    const dir = useOnboardingDirection();
+    const insets = useSafeAreaInsets();
+    const { width, height } = useWindowDimensions();
+    const clock = useTrialClock();
+    const { busy, noticeText, start } = useTrialStart();
+    const pressed = useRef(false);
+    const mounted = useRef(true);
+    useEffect(() => {
+        mounted.current = true;
+        return () => {
+            mounted.current = false;
+        };
+    }, []);
+    // Only before a tap: a refused start turns the offer off, and its message must be read.
+    useEffect(() => {
+        if (gone && !pressed.current) onDone();
+    }, [gone, onDone]);
+
+    const onTry = async () => {
+        if (busy) return;
+        pressed.current = true;
+        if ((await start()) === 'started' && mounted.current) onDone();
+    };
+
+    const small = height < 700;
+    const fieldHeight = small ? 344 : 432;
+    const count = articleCount ? new Intl.NumberFormat(i18n.language).format(articleCount) : null;
+    const text = (size: number, color: string, weight: '500' | '600' | '700') =>
+        ({ lineHeight: Math.ceil(size * 1.4), fontSize: size, color, fontWeight: weight, textAlign: 'center' }) as const;
+    const scale = { maxFontSizeMultiplier: SHEET_MAX_SCALE };
+    const unknown = offer === undefined;
+    const tryShown = unknown || busy || offered;
+
+    const row = (group: 'news' | 'ai') => (
+        <View style={[styles.row, { flexDirection: dir.row }]}>
+            <View style={[styles.art, small && styles.artSmall]}>
+                <TrialGroup clock={clock} group={group} width={width} />
+            </View>
+            <Cue clock={clock} from={group === 'news' ? CUE.newsText : CUE.aiText} style={styles.rowText}>
+                <View style={[styles.pill, { alignSelf: dir.rtl ? 'flex-end' : 'flex-start' }, group === 'news' ? { borderColor: c.ink } : { borderColor: c.accent, backgroundColor: c.accent }]}>
+                    <Text {...scale} style={text(14, group === 'news' ? c.ink : c.onAccent, '600')}>
+                        {t(group === 'news' ? 'onboarding.v2.trial.withNews' : 'onboarding.v2.trial.withAi')}
+                    </Text>
+                </View>
+                <Text {...scale} style={[text(small ? 15 : 16, c.ink, '500'), { textAlign: dir.rtl ? 'right' : 'left' }]}>
+                    {t(group === 'news' ? 'onboarding.v2.trial.withNewsLine' : 'onboarding.v2.trial.withAiLine')}
+                </Text>
+            </Cue>
+        </View>
+    );
+
+    return (
+        <ScrollView style={styles.fill} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 12 }]} testID="onboarding-trial">
+            <TrialField clock={clock} width={width} height={fieldHeight} numberY={insets.top + (small ? 130 : 160)} />
+            <View style={{ minHeight: fieldHeight, paddingTop: insets.top }}>
+                <View style={[styles.bar, { flexDirection: dir.row }]}>
+                    <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.back')} style={styles.back} testID="onboarding-back">
+                        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-left" size={28} color={c.ink2} style={{ transform: [{ scaleX: dir.mirror }] }} />
+                    </Pressable>
+                    <View style={[styles.optional, { borderColor: c.line, backgroundColor: c.base }]}>
+                        <Text {...scale} style={text(14, c.ink, '600')}>
+                            {t('onboarding.v2.trial.optional')}
+                        </Text>
+                    </View>
+                </View>
+                <Text {...scale} accessibilityRole="header" style={[text(28, c.ink, '700'), styles.side]}>
+                    {t('onboarding.v2.trial.title')}
+                </Text>
+                <View style={[styles.hero, styles.side]}>
+                    <Cue clock={clock} from={CUE.number}>
+                        {count ? (
+                            <Text {...scale} numberOfLines={1} adjustsFontSizeToFit style={[text(small ? 46 : 58, c.ink, '700'), styles.number]} testID="setup-trial-count">
+                                {count}
+                            </Text>
+                        ) : null}
+                        <Text {...scale} style={text(count ? 17 : 22, c.ink, '600')}>
+                            {t(count ? 'onboarding.v2.trial.published' : 'onboarding.v2.trial.publishedNoCount')}
+                        </Text>
+                    </Cue>
+                    <Cue clock={clock} from={CUE.never}>
+                        <Text {...scale} style={text(16, c.ink2, '500')}>
+                            {t('onboarding.v2.trial.never')}
+                        </Text>
+                    </Cue>
+                </View>
+            </View>
+            <View style={styles.rows}>
+                {row('news')}
+                {row('ai')}
+            </View>
+            <View style={styles.buttons}>
+                {noticeText ? (
+                    <Text {...scale} accessibilityLiveRegion="polite" style={text(14, c.ink, '500')} testID="setup-trial-notice">
+                        {noticeText}
+                    </Text>
+                ) : null}
+                {tryShown ? (
+                    <View
+                        pointerEvents={unknown ? 'none' : 'auto'}
+                        accessibilityElementsHidden={unknown}
+                        importantForAccessibility={unknown ? 'no-hide-descendants' : 'auto'}
+                        style={[styles.tryBlock, { opacity: unknown ? 0 : 1 }]}
+                    >
+                        <TrialButton testID="setup-trial-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={() => void onTry()} />
+                        <Text {...scale} style={text(14, c.ink3, '500')}>
+                            {t('onboarding.v2.trial.noCard')}
+                        </Text>
+                    </View>
+                ) : null}
+                <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={busy} onPress={() => tapped() && onDone()} />
+            </View>
+        </ScrollView>
+    );
+}
+
+const styles = StyleSheet.create({
+    fill: { flex: 1 },
+    content: { flexGrow: 1 },
+    side: { paddingHorizontal: 20 },
+    bar: { alignItems: 'center', justifyContent: 'space-between', minHeight: ROUND_SIZE, paddingHorizontal: 8 },
+    back: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center' },
+    optional: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 2, marginHorizontal: 12 },
+    hero: { flex: 1, justifyContent: 'center', gap: 6, paddingBottom: 40 },
+    number: { letterSpacing: -1, fontVariant: ['tabular-nums'] },
+    rows: { flexGrow: 1, justifyContent: 'center', gap: 8, paddingVertical: 8 },
+    row: { alignItems: 'center', paddingHorizontal: 8, gap: 8 },
+    art: { width: 156, alignItems: 'center' },
+    artSmall: { width: 140 },
+    rowText: { flex: 1, gap: 4 },
+    pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 2 },
+    buttons: { paddingHorizontal: 20, gap: 12 },
+    tryBlock: { gap: 6 },
+});

@@ -769,6 +769,19 @@
       },
       "storiesPage": {
         "line": "আপনার অনুসরণ করা গল্পগুলো এখানে থাকে"
+      },
+      "trial": {
+        "title": "Save even more time",
+        "optional": "Optional",
+        "published": "articles published worldwide today",
+        "publishedNoCount": "Articles published worldwide today",
+        "never": "You will never read all this",
+        "withNews": "With মেরা নিউজ",
+        "withNewsLine": "Free. Read in your own time",
+        "withAi": "With মেরা AI",
+        "withAiLine": "Reads and filters it for you",
+        "without": "Continue without মেরা AI",
+        "noCard": "No card needed for the trial."
       }
     }
   },

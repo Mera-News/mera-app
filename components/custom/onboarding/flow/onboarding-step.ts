@@ -6,7 +6,7 @@ import type { OnboardingCounts } from '@/lib/onboarding-data/progress';
 
 export type { OnboardingCounts };
 
-export const ONBOARDING_STEPS = ['live', 'alsoRead', 'trust', 'explorePage', 'follow', 'storiesPage', 'notifications'] as const;
+export const ONBOARDING_STEPS = ['live', 'alsoRead', 'trust', 'explorePage', 'follow', 'storiesPage', 'trial', 'notifications'] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
 
 /** Ids an older build stored: a reader who updates in the middle of the old setup goes on from here. */
@@ -19,7 +19,7 @@ const OLD_STEPS = new Map<string, OnboardingStepId>([
     ['follow2', 'follow'],
 ]);
 
-/** One dot per page with a top bar; the two "lives here" pages have none. */
+/** One dot per page with a top bar; the two "lives here" pages and the trial offer have none. */
 const DOTTED: readonly OnboardingStepId[] = ['live', 'alsoRead', 'trust', 'follow', 'notifications'];
 export const DOT_COUNT = DOTTED.length;
 
@@ -28,21 +28,22 @@ export function dotNumber(step: OnboardingStepId): number | null {
     return DOTTED.indexOf(step) + 1 || null;
 }
 
-/** The neighbour in the list; the Stories page is passed over while no story is followed. */
-function neighbour(step: OnboardingStepId, by: 1 | -1, follows: number): OnboardingStepId | null {
-    const at = ONBOARDING_STEPS.indexOf(step) + by;
-    const to = ONBOARDING_STEPS[at] ?? null;
-    return to === 'storiesPage' && follows === 0 ? ONBOARDING_STEPS[at + by] : to;
+/** The neighbour in the list; the Stories page is passed over while no story is followed, the trial page
+ *  while the reader has no trial to be offered. */
+function neighbour(step: OnboardingStepId, by: 1 | -1, follows: number, trial: boolean): OnboardingStepId | null {
+    let at = ONBOARDING_STEPS.indexOf(step) + by;
+    while ((ONBOARDING_STEPS[at] === 'storiesPage' && follows === 0) || (ONBOARDING_STEPS[at] === 'trial' && !trial)) at += by;
+    return ONBOARDING_STEPS[at] ?? null;
 }
 
 /** Where Continue and Skip lead; null at the last page. */
-export function nextStep(step: OnboardingStepId, follows: number): OnboardingStepId | null {
-    return neighbour(step, 1, follows);
+export function nextStep(step: OnboardingStepId, follows: number, trial = false): OnboardingStepId | null {
+    return neighbour(step, 1, follows, trial);
 }
 
 /** Where Back leads; null at the first page. */
-export function previousStep(step: OnboardingStepId, follows: number): OnboardingStepId | null {
-    return neighbour(step, -1, follows);
+export function previousStep(step: OnboardingStepId, follows: number, trial = false): OnboardingStepId | null {
+    return neighbour(step, -1, follows, trial);
 }
 
 /** The page a stored row opens: this build's own, an older build's nearest one, else the first. */
