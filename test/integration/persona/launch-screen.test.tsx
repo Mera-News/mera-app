@@ -1,14 +1,15 @@
 // The launch: the always-dark native splash, its short fade, and the screen under it.
 // Mocked: expo-splash-screen, a native edge, and the logo's drawing, which shows its colour.
-import { render, renderHook, screen, act } from '@testing-library/react-native';
+import { render, renderHook, screen, act, waitFor } from '@testing-library/react-native';
 import { usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { Platform, StyleSheet } from 'react-native';
 
 import LoggedInIndex from '@/app/logged-in/index';
+import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import LoadingMark from '@/components/custom/onboarding/mark/LoadingMark';
 import appJson from '@/app.json';
-import { __resetSplashHoldForTests, holdSplash, isSplashHeld, releaseSplash, SplashReleaser, useStartScreen } from '@/lib/splash-hold';
+import { __resetSplashHoldForTests, holdSplash, isSplashHeld, isStartScreen, releaseSplash, SplashReleaser, useStartScreen } from '@/lib/splash-hold';
 import { useThemeStore } from '@/lib/theme/theme-store';
 import { COLORS } from '@/lib/theme/tokens';
 
@@ -66,6 +67,8 @@ describe('in the light theme', () => {
         expect(look()).toEqual(dark);
         await act(async () => releaseSplash('route:/logged-in/app_container/feed'));
         expect(look()).toEqual(dark);
+        await waitFor(() => expect(isStartScreen()).toBe(false));
+        expect(look()).toEqual(dark);
         await screen.unmount();
 
         // A later gate (after a sign-in) follows the theme.
@@ -85,6 +88,14 @@ describe('in the light theme', () => {
         pathIs('/logged-in/app_container/feed');
         await start.rerender({});
         await act(async () => {});
-        expect(start.result.current).toBe(false);
+        // The fade into the app only begins here: the status bar stays readable on what is still dark.
+        expect(start.result.current).toBe(true);
+        await waitFor(() => expect(start.result.current).toBe(false));
+    });
+
+    it('a crash on the start ends it too', async () => {
+        const start = await renderHook(() => useStartScreen());
+        await render(<FullScreenErrorFallback error={new Error('x')} resetError={jest.fn()} />);
+        await waitFor(() => expect(start.result.current).toBe(false));
     });
 });

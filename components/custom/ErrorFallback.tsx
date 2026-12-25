@@ -1,10 +1,11 @@
 import { MaterialIcons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Button, ButtonText } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
+import { releaseSplash } from '@/lib/splash-hold';
 import { useColors } from '@/lib/theme/tokens';
 
 interface ErrorFallbackProps {
@@ -18,6 +19,8 @@ export const FullScreenErrorFallback: React.FC<ErrorFallbackProps> = ({
 }) => {
   const { t } = useTranslation();
   const c = useColors();
+  // A crash on a start screen: no route or step will end the dark start.
+  useEffect(() => releaseSplash('crash'), []);
   return (
     // No fill of its own: this renders INSIDE the route that failed, on the
     // page colour its stack paints.

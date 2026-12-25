@@ -61,10 +61,16 @@ const ONBOARDING_PATHNAME = '/logged-in/onboarding';
 let held = false;
 let released = false;
 let startOver = false;
+let startTimer: ReturnType<typeof setTimeout> | null = null;
 let capTimer: ReturnType<typeof setTimeout> | null = null;
 
 /** The splash's short fade into the app (iOS; Android's own exit already fades). */
 const SPLASH_FADE_MS = 120;
+
+/** From a release to the end of the dark look. The fade into the app (the splash's, or the gate's when the
+ *  cap uncovered it) begins only after the release, up to about 250 ms on a slow launch; a timer, so it always
+ *  ends. Late rather than early: a black status bar on the still dark screen cannot be read. */
+const START_FADE_MS = 300;
 
 /** The native splash is still up. A screen entering under it takes no animation of its own: the
  *  splash's fade is the one the reader sees, and iOS takes one picture of the screen for it. */
@@ -178,10 +184,11 @@ export function subscribeRestoreLook(listener: () => void): () => void {
  * either.
  */
 export function releaseSplash(reason: string): void {
-  if (reason !== 'cap' && !startOver) {
-    startOver = true;
-    // Gates release while rendering: the readers must not update inside that render.
-    queueMicrotask(() => lookListeners.forEach((l) => l()));
+  if (reason !== 'cap') {
+    startTimer ??= setTimeout(() => {
+      startOver = true;
+      lookListeners.forEach((l) => l());
+    }, START_FADE_MS);
   }
   if (!holdsSplash() || released) return;
   released = true;
@@ -221,6 +228,8 @@ export function __resetSplashHoldForTests(): void {
   held = false;
   released = false;
   startOver = false;
+  if (startTimer) clearTimeout(startTimer);
+  startTimer = null;
   restoreLook = 'none';
   restoreBoot = null;
   lookListeners.clear();
