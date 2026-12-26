@@ -1263,6 +1263,17 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const hasFacts = useHasFacts();
   // A followed story is something to read for too.
   const hasFollows = useStoriesFollowed();
+  // The reader deleted their last fact, and every stored article went with it. The order store never
+  // drops a row for an empty pool (a launch looks the same), so forget its rows in memory and the
+  // session: the list a restart would show. The saved order and everything stored stay as they are.
+  const hadFactsRef = useRef(false);
+  const emptied = suggestionsHydrated && suggestions.length === 0;
+  useEffect(() => {
+    if (hasFacts) hadFactsRef.current = true;
+    if (!emptied || hasFacts !== false || !hadFactsRef.current || listDataRef.current.length === 0) return;
+    useFeedOrderStore.setState({ itemsById: {} });
+    resetSession(false);
+  }, [emptied, hasFacts, resetSession]);
   const noFacts = hasFacts === false && hasFollows === false && suggestionsHydrated && partitionSnapshot.seeded && allRowsCount === 0;
   // Shared derivation (see components/custom/FeedSyncIndicator) — used here only
   // for the empty-state chain and the header auto-reveal. The header indicator
