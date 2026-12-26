@@ -109,6 +109,9 @@ export function useBrowserScreen(p: BrowserParams) {
   const [pageSource, setPageSource] = useState<string | null>(null);
   const pageNo = useRef(0);
   const [engine, setEngine] = useState<'cloud' | 'device'>('device');
+  // The cloud gave this page no article text: only the chip's icon turns to the phone. The info card stays with
+  // `engine`, as its phone words say that nothing left the phone.
+  const [phoneOnly, setPhoneOnly] = useState(false);
   const [tstate, setTstate] = useState<{ state: string; target: string } | null>(null);
   const [getting, setGetting] = useState<string | null>(null);
   const [options, setOptions] = useState<LanguageOption[]>([]);
@@ -195,7 +198,10 @@ export function useBrowserScreen(p: BrowserParams) {
         if (n.kind === 'getFailed') afterModels.current = { codes: [mlkitCodeOf(n.source), mlkitCodeOf(targetRef.current)], run: () => remountRef.current() };
       } else if (n.kind === 'engine') {
         setEngine(n.engine);
+        setPhoneOnly(false);
         pageNo.current = n.page;
+      } else if (n.kind === 'phoneOnly') {
+        if (n.page === pageNo.current) setPhoneOnly(true);
       } else if (n.kind === 'cloudFailed') {
         // Sticky with Try again (a reload translates the page afresh); the module's own error line never covers it.
         say({ text: t(CLOUD_FAIL_KEYS[n.reason]), action: 'reload', label: t('browser.state.retry') }, true, 'keep');
@@ -523,8 +529,8 @@ export function useBrowserScreen(p: BrowserParams) {
   const chipName = native(getting ?? translatedTo ?? pageSource ?? '');
   const chipPageName = native(pageSource ?? '');
   const chip = useMemo(
-    () => (chipOn ? { mode: chipMode, name: chipName, current: translatedTo, pageName: chipPageName, engine } : null),
-    [chipOn, chipMode, chipName, translatedTo, chipPageName, engine],
+    () => (chipOn ? { mode: chipMode, name: chipName, current: translatedTo, pageName: chipPageName, engine: phoneOnly ? ('device' as const) : engine } : null),
+    [chipOn, chipMode, chipName, translatedTo, chipPageName, engine, phoneOnly],
   );
 
   return {
@@ -549,6 +555,8 @@ export function useBrowserScreen(p: BrowserParams) {
     toggleLang,
     toggleMenu,
     toggleInfo,
+    /** Whether this page's text was sent to the cloud, for the info card. */
+    engine,
     /** The page's own language named in the app language, for the info card's title. */
     infoSource: pageSource ? language(pageSource) : '',
     onPick,

@@ -208,7 +208,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
       ) : null}
       {b.chip ? (
         <BrowserPanel open={b.panel === 'info'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-info-panel">
-          <BrowserInfoCard source={b.infoSource} engine={b.chip.engine} onClose={b.closePanel} />
+          <BrowserInfoCard source={b.infoSource} engine={b.engine} onClose={b.closePanel} />
         </BrowserPanel>
       ) : null}
       {/* The root deck steps aside over the browser; this one attaches with the modal, so it paints above it. */}

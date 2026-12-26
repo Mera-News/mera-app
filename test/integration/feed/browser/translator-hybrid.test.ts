@@ -2,7 +2,7 @@
 // Faked at the edges: the phone's translator, the model store and the client's cloud call.
 import { PAGE_EMPTY, PAGE_FAILED, PAGE_STALLED } from '@/lib/browser/browser-faults';
 import { __resetBrowserFaultsForTests } from '@/lib/browser/report-fault';
-import { CLOUD_REPLY_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
+import { CLOUD_CALL_MS, CLOUD_NODES_PER_PAGE, CLOUD_REPLY_MS, SECOND_ASK_WAIT_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
 import logger from '@/lib/logger';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { effectiveTranslationMode } from '@/lib/browser/effective-mode';
@@ -94,9 +94,9 @@ describe('hybrid routing', () => {
     expect(notes.filter((n) => n.kind === 'cloudFailed')).toEqual([]);
   });
 
-  it('a cloud failure keeps the phone\'s drafts and says nothing', async () => {
+  it('a cloud that stays down keeps the phone\'s drafts and says nothing', async () => {
     let fail!: (e: Error) => void;
-    mockCloud.mockImplementationOnce(() => new Promise((_, r) => (fail = r)));
+    mockCloud.mockRejectedValue(new Error('offline')).mockImplementationOnce(() => new Promise((_, r) => (fail = r)));
     const { tr, notes } = make();
     await tr.resolveSource(pg());
     expect(await tr.translate(texts, 'de', 'en', roles)).toEqual([{ draft: 'M:h' }, { draft: 'M:a' }, 'M:o']);
@@ -291,19 +291,25 @@ describe('what a page\'s cloud calls came to', () => {
     for (let b = 0; b < n; b++) {
       const t = Array.from({ length: 40 }, (_, i) => `geheim ${from}-${b}-${i}`);
       await tr.translate(t, 'de', 'en', t.map(() => 'article' as const));
-      await tr.refine?.(t, 'de', 'en', t.map(() => 'article' as const));
+      const refined = tr.refine?.(t, 'de', 'en', t.map(() => 'article' as const));
+      await jest.advanceTimersByTimeAsync(SECOND_ASK_WAIT_MS);
+      await refined;
     }
     return tr;
   };
   const calls = () => spy.mock.calls.map(([message, o]) => [message, { ...o, extra: { ...o?.extra, ms: typeof o?.extra?.ms } }]);
 
   beforeEach(() => {
+    jest.useFakeTimers();
     __resetBrowserFaultsForTests();
     endPageTranslation(); // the page of the test before this one
     spy.mockClear();
     useNetworkStore.setState({ isConnected: true });
   });
-  afterEach(() => useNetworkStore.setState({ isConnected: true }));
+  afterEach(() => {
+    jest.useRealTimers();
+    useNetworkStore.setState({ isConnected: true });
+  });
 
   it('reports a page whose every cloud batch failed, once, when the page ends', async () => {
     mockCloud.mockRejectedValue(failed('failed'));
@@ -345,6 +351,149 @@ describe('what a page\'s cloud calls came to', () => {
     for (let i = 0; i < 8; i++) await read(1, i);
     endPageTranslation();
     expect(spy).toHaveBeenCalledTimes(3);
+  });
+});
+
+// Owner report: "Sometimes, the llm translation is not happening." One lost call left the phone's words for good.
+describe('article text the cloud lost is asked once more', () => {
+  const FULL = [{ kind: 'engine', engine: 'cloud', page: expect.any(Number) }];
+  const PHONE = { kind: 'phoneOnly', page: expect.any(Number) };
+  const lost = () => Object.assign(new Error('x'), { reason: 'failed' });
+  const ok = async (t: string[]) => t.map((x) => `C:${x}`);
+  const hangs = (_t: string[], _s: string, _g: string, o: { signal: AbortSignal }) =>
+    new Promise<string[]>((_, no) => o.signal.addEventListener('abort', () => no(lost())));
+  const asked = () => mockCloud.mock.calls.map((c) => c[0]);
+  type Out = Awaited<ReturnType<ReturnType<typeof make>['tr']['translate']>>;
+  // What the reader ends with: the batch, then a refine for every draft in it, as the walker sends it.
+  const read = async (tr: ReturnType<typeof make>['tr'], t: string[], r: typeof roles) => {
+    const settle = async <T,>(p: Promise<T>) => {
+      let out: { v: T } | undefined;
+      p.then((v) => (out = { v }));
+      for (let ms = 0; !out && ms < 60_000; ms += 500) await jest.advanceTimersByTimeAsync(500);
+      return out!.v;
+    };
+    const first: Out = await settle(tr.translate(t, 'de', 'en', r));
+    const at = t.map((_, i) => i).filter((i) => first[i] !== null && typeof first[i] === 'object');
+    const second = at.length ? await settle(tr.refine!(at.map((i) => t[i]), 'de', 'en', at.map((i) => r[i]))) : [];
+    return first.map((x, i) => (x !== null && typeof x === 'object' ? second[at.indexOf(i)] ?? x.draft : x));
+  };
+  // Four calls' worth of paragraphs, and one other text.
+  const long = [...['a', 'b', 'c', 'd'].map((c) => c.repeat(1500)), 'o'];
+  const longRoles = [...Array(4).fill('article'), 'other'] as typeof roles;
+  const cloudText = [...long.slice(0, 4).map((x) => `C:${x}`), 'M:o'];
+
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it.each<[string, () => void]>([
+    ['every call failing before the phone answers', () => { mockCloud.mockImplementation(ok); for (let i = 0; i < 4; i++) mockCloud.mockRejectedValueOnce(lost()); }],
+    ['every call failing after the phone answered', () => { mockCloud.mockImplementation(ok); for (let i = 0; i < 4; i++) mockCloud.mockImplementationOnce(() => new Promise((_, no) => setTimeout(() => no(lost()), 300))); }],
+    ['one call of four failing', () => mockCloud.mockImplementation(ok).mockRejectedValueOnce(lost())],
+    ['one call out of time', () => mockCloud.mockImplementation(ok).mockImplementationOnce(hangs)],
+    ['one text coming back empty', () => mockCloud.mockImplementation(ok).mockResolvedValueOnce([null])],
+  ])('%s ends with the cloud\'s text everywhere', async (_n, arrange) => {
+    arrange();
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    expect(await read(tr, long, longRoles)).toEqual(cloudText);
+    expect(asked().flat()).not.toContain('o');
+    expect(notes).toEqual(FULL);
+  });
+
+  it('asks again for a text that stands twice in the batch', async () => {
+    mockCloud.mockImplementation(ok).mockRejectedValueOnce(lost());
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    expect(await read(tr, ['a', 'a'], ['article', 'article'])).toEqual(['C:a', 'C:a']);
+  });
+
+  it('covers a phone that translated nothing: the original waits for the second answer', async () => {
+    ml.mockImplementation(async (t: string[]) => t.map(() => null));
+    mockCloud.mockImplementation(async (t: string[]) => (asked().length === 1 ? Promise.reject(lost()) : ok(t)));
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    expect(await read(tr, texts, roles)).toEqual(['C:h', 'C:a', 'C:o']);
+  });
+
+  it('with neither the phone nor the cloud, the reader is told', async () => {
+    ml.mockImplementation(async (t: string[]) => t.map(() => null));
+    mockCloud.mockRejectedValue(lost());
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    expect(await read(tr, ['h', 'a'], ['headline', 'article'])).toEqual(['h', 'a']);
+    expect(notes).toEqual([...FULL, { kind: 'cloudFailed', reason: 'failed' }]);
+  });
+
+  it('a pair with no phone model: the cloud\'s missing article text is asked again, other text is not', async () => {
+    (detectLanguage as jest.Mock).mockResolvedValue('xx');
+    mockCloud.mockImplementation(ok).mockResolvedValueOnce([null, 'C:a', null]);
+    const { tr } = make();
+    await tr.resolveSource(pg('xx'));
+    expect(await read(tr, texts, roles)).toEqual(['C:h', 'C:a', null]);
+    expect(asked()).toEqual([['h', 'a', 'o'], ['h']]);
+  });
+
+  it('asks once more and never again, then the chip is told only the phone translated; later text brings the cloud back', async () => {
+    mockCloud.mockRejectedValue(lost());
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    expect(await read(tr, texts, roles)).toEqual(['M:h', 'M:a', 'M:o']);
+    expect(await read(tr, texts, roles)).toEqual(['M:h', 'M:a', 'M:o']); // the same text under another batch
+    expect(asked().slice(0, 2)).toEqual([['h', 'a'], ['h', 'a']]);
+    expect(asked().length).toBe(3); // the second batch's own first ask; no third ask from a refine
+    expect(notes).toEqual([...FULL, PHONE]);
+    const next = make();
+    mockCloud.mockReset().mockRejectedValue(lost());
+    await next.tr.resolveSource(pg());
+    await read(next.tr, ['h'], ['headline']);
+    mockCloud.mockImplementation(ok);
+    expect(await read(next.tr, ['later'], ['article'])).toEqual(['C:later']);
+    expect(next.notes).toEqual([...FULL, PHONE, ...FULL]);
+  });
+
+  it('a second ask that works keeps the cloud on the chip', async () => {
+    mockCloud.mockImplementation(ok).mockRejectedValueOnce(lost());
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    await read(tr, texts, roles);
+    expect(notes).toEqual(FULL);
+  });
+
+  it('text never sent (the page cap, or a cloud given up on) gets no second ask', async () => {
+    mockCloud.mockImplementation(ok);
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    for (let i = 0; i < CLOUD_NODES_PER_PAGE; i += 40) await read(tr, Array.from({ length: 40 }, (_, k) => `n${i + k}`), Array(40).fill('article'));
+    mockCloud.mockClear();
+    expect(await tr.translate(['over'], 'de', 'en', ['article'])).toEqual(['M:over']); // final: no refine to wait for
+    expect(mockCloud).not.toHaveBeenCalled();
+    mockCloud.mockRejectedValue(lost());
+    await tr.resolveSource(pg());
+    for (const t of ['a', 'b']) await read(tr, [t], ['article']);
+    mockCloud.mockClear();
+    expect(await tr.translate(['c'], 'de', 'en', ['article'])).toEqual(['M:c']);
+    expect(mockCloud).not.toHaveBeenCalled();
+  });
+
+  it('two calls out of time still answer inside the module\'s window, and leaving the page asks nothing more', async () => {
+    mockCloud.mockImplementation(hangs);
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    await tr.translate(['a'], 'de', 'en', ['article']);
+    let out: unknown;
+    void tr.refine!(['a'], 'de', 'en', ['article']).then((r) => (out = r));
+    await jest.advanceTimersByTimeAsync(CLOUD_REPLY_MS);
+    expect(out).toEqual([null]);
+    expect(mockCloud).toHaveBeenCalledTimes(2);
+    await tr.resolveSource(pg());
+    await tr.translate(['b'], 'de', 'en', ['article']);
+    void tr.refine!(['b'], 'de', 'en', ['article']);
+    notes.length = 0;
+    await jest.advanceTimersByTimeAsync(CLOUD_CALL_MS + 10);
+    endPageTranslation();
+    await jest.advanceTimersByTimeAsync(60_000);
+    expect(mockCloud).toHaveBeenCalledTimes(3);
+    expect(notes).toEqual([]);
   });
 });
 

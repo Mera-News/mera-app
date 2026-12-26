@@ -1,6 +1,6 @@
 // On the ML Kit path a missing model downloads with no status line in the browser (the download toast
 // says it, the chip spins). The Apple path keeps its line: language-chip.test.tsx asserts it.
-import { act, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import { renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
@@ -36,6 +36,7 @@ jest.mock('@/lib/lang-packs', () => ({
   detectLanguage: jest.fn(),
   mlkitLanguages: () => mockModels.mlkit,
   downloadedModels: async () => [...mockModels.have],
+  mlkitTranslate: async (t: string[]) => t.map((x) => `M:${x}`),
   downloadModel: (code: string) =>
     new Promise<void>((res, rej) => {
       mockModels.release = (ok) => (ok ? (mockModels.have.add(code), res()) : rej(new Error('offline')));
@@ -66,6 +67,11 @@ jest.mock('mera-news-browser', () => {
 const view = () => (require('mera-news-browser') as any).__view as { props: any; mounts: number };
 const PAGE = { url: 'https://pub.com/story', declaredLanguage: 'fr', sample: 'Bonjour' };
 const mount = () => renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" />);
+
+// The client's cloud call, the network edge.
+const mockCloud = jest.fn();
+jest.mock('@/lib/llm/translate-page', () => ({ TRANSLATE_MAX_ITEMS: 40, TRANSLATE_MAX_CHARS: 4000, translatePageCloud: (...a: unknown[]) => mockCloud(...a) }));
+jest.mock('@/lib/llm/on-device-gate', () => ({ cloudAllowed: async () => true }));
 
 // The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
 jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));
@@ -135,4 +141,33 @@ describe('ML Kit path', () => {
     });
     expect(view().mounts).toBe(before);
   });
+
+  // The page's article text went out and nothing came back: the chip says the phone, with no line under the bar,
+  // and the card keeps saying that text was sent. "Nothing from it leaves your phone" would be false here.
+  it('the chip turns to the phone when the cloud gave no article text, and back when it does', async () => {
+    useBrowserSettingsStore.setState({ translationMode: 'hybrid' });
+    mockModels.have = new Set(['en', 'fr']);
+    mockCloud.mockRejectedValue(Object.assign(new Error('x'), { reason: 'failed' }));
+    await mount();
+    await waitFor(() => expect(view().props).not.toBeNull());
+    const read = async (text: string) => {
+      await act(async () => {
+        const tr = view().props.translation;
+        const [first] = await tr.translate([text], 'fr', 'en', ['article']);
+        if (first.draft) await tr.refine([text], 'fr', 'en', ['article']);
+        view().props.onTranslationState({ state: 'done', source: 'fr', target: 'en' });
+      });
+    };
+    await act(async () => void (await view().props.translation.resolveSource(PAGE)));
+    await act(async () => view().props.onTranslationState({ state: 'translating', source: 'fr', target: 'en' }));
+    expect(screen.getByTestId('browser-lang-engine-cloud')).toBeTruthy();
+    await read('Bonjour');
+    expect(screen.getByTestId('browser-lang-engine-device')).toBeTruthy();
+    expect(screen.queryByTestId('browser-status')).toBeNull();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-info')));
+    expect(screen.getByTestId('browser-info-cloud')).toBeTruthy();
+    mockCloud.mockImplementation(async (t: string[]) => t.map((x) => `C:${x}`));
+    await read('Plus tard');
+    expect(screen.getByTestId('browser-lang-engine-cloud')).toBeTruthy();
+  }, 15_000);
 });
