@@ -2,7 +2,7 @@ import BrowserLanguagePanel from '@/components/custom/browser/BrowserLanguagePan
 import BrowserMenu from '@/components/custom/browser/BrowserMenu';
 import BrowserAskPanel from '@/components/custom/browser/BrowserAskPanel';
 import BrowserInfoCard from '@/components/custom/browser/BrowserInfoCard';
-import { BAR_RADIUS, BrowserPanel } from '@/components/custom/browser/BrowserPanel';
+import { BAR_RADIUS, BrowserPanel, BrowserStrip, useBarEdge } from '@/components/custom/browser/BrowserPanel';
 import LanguageChip from '@/components/custom/browser/LanguageChip';
 import PageScan from '@/components/custom/browser/PageScan';
 import TranslatingSweep from '@/components/custom/browser/TranslatingSweep';
@@ -13,7 +13,7 @@ import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
 import { systemReduceMotion } from '@/lib/motion-gate';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
-import { useColors, useThemeMode } from '@/lib/theme/tokens';
+import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { BrowserView } from 'mera-news-browser';
 import { useNavigation } from 'expo-router';
@@ -47,11 +47,11 @@ const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof M
   );
 };
 
-/** Top bar (which says when the page is translating), one status line while there is something else to say, then the page. */
+/** Top bar (which says when the page is translating), the page, and one status line over its top while there is something else to say. */
 const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const { t } = useTranslation();
   const colors = useColors();
-  const dark = useThemeMode() === 'dark';
+  const barEdge = useBarEdge();
   const insets = useSafeAreaInsets();
   const b = useBrowserScreen(params);
   const gpc = useBrowserSettingsStore((s) => s.gpc);
@@ -81,6 +81,9 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const [presented, setPresented] = useState(false);
   useEffect(() => navigation.addListener('transitionEnd', (e) => { if (!e.data.closing) setPresented(true); }), [navigation]);
 
+  // The swipe up that puts the status line away, for screen readers.
+  const dismissable = { accessibilityActions: [{ name: 'dismiss', label: t('conflict.dismiss') }], onAccessibilityAction: b.closeStatus };
+
   return (
     // Its own gesture root, so the edge swipe never depends on how the route is presented.
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.base }} testID="browser-screen">
@@ -94,8 +97,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           backgroundColor: colors.surface,
           borderBottomLeftRadius: BAR_RADIUS,
           borderBottomRightRadius: BAR_RADIUS,
-          borderBottomWidth: StyleSheet.hairlineWidth,
-          borderColor: dark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.10)',
+          ...barEdge,
           overflow: 'hidden',
           zIndex: 2,
           elevation: 2,
@@ -131,25 +133,25 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
         <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
         </View>
       </View>
-      <Appear show={b.statusVisible}>
-        {b.status ? (
-          <View testID="browser-status" accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, minHeight: 36 }}>
-            <Text style={{ flex: 1, color: colors.ink2, fontSize: 14, lineHeight: 20 }}>{b.status.text}</Text>
-            {b.status.action ? (
-              <Pressable
-                testID="browser-status-action"
-                accessibilityRole="button"
-                onPress={() => b.onStatusAction()}
-                style={{ minHeight: FRAME, justifyContent: 'center' }}
-              >
-                <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>
-                  {b.status.label}
-                </Text>
-              </Pressable>
-            ) : null}
-          </View>
-        ) : null}
-      </Appear>
+      <BrowserStrip show={b.statusVisible && !!b.status} top={barBottom} covered={!!b.panel} onClose={b.closeStatus} testID="browser-status">
+        <View testID="browser-status" accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 4, minHeight: FRAME }}>
+          <Text {...dismissable} style={{ flex: 1, color: colors.ink2, fontSize: 14, lineHeight: 20 }}>{b.status?.text}</Text>
+          {b.status?.action ? (
+            // Long labels (de, kn, largest text) wrap here, so the message keeps more than half the line.
+            <Pressable
+              {...dismissable}
+              testID="browser-status-action"
+              accessibilityRole="button"
+              onPress={() => b.onStatusAction()}
+              style={{ minHeight: FRAME, maxWidth: '45%', justifyContent: 'center' }}
+            >
+              <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>
+                {b.status.label}
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
+      </BrowserStrip>
       <GestureDetector gesture={edgeSwipe}>
         <View testID="browser-page" style={{ flex: 1 }} importantForAccessibility={b.panel ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={!!b.panel}>
           {b.setup ? (

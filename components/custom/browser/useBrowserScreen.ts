@@ -156,6 +156,12 @@ export function useBrowserScreen(p: BrowserParams) {
         }, STATUS_MS);
   }, []);
 
+  const closeStatus = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    statusKind.current = null;
+    setStatusVisible(false);
+  }, []);
+
   const language = useCallback((code: string) => getLocalizedLanguageName(code, appLanguage) ?? code, [appLanguage]);
 
   // Container and cookie level are decided once, before the view mounts.
@@ -605,9 +611,9 @@ export function useBrowserScreen(p: BrowserParams) {
     onStatusAction: () => {
       if (status?.action === 'get') return void getLanguage();
       view.current?.reload();
-      statusKind.current = null;
-      setStatusVisible(false);
+      closeStatus();
     },
+    closeStatus,
     reload,
     openExternal,
     share,

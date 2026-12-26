@@ -1,7 +1,7 @@
 // The browser screen: the approved controls, and a handoff to another app.
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import { Linking } from 'react-native';
+import { Linking, StyleSheet } from 'react-native';
 import { finishOpening, renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { getSetting } from '@/lib/database/services/setting-service';
@@ -168,6 +168,94 @@ describe('BrowserScreen', () => {
     await act(async () => viewProps().onPopupBlocked({ url: 'https://ads.example' }));
     expect(screen.getByTestId('browser-status')).toBeTruthy();
     expect(screen.getByText('Blocked a pop-up')).toBeTruthy();
+  });
+
+  // Owner: a message comes down over the page as the menu does. It must never move or resize the page.
+  describe('a message', () => {
+    const HIDDEN = { includeHiddenElements: true };
+    // What takes room in the screen's column: a view laid over the others does not.
+    const inFlow = () =>
+      (screen.getByTestId('browser-screen').children as any[])
+        .filter((c) => c.props.testID !== 'toast-deck' && StyleSheet.flatten(c.props.style)?.position !== 'absolute') // the deck is in its own window
+        .map((c) => c.props.testID);
+    const status = () => screen.queryByTestId('browser-status', HIDDEN);
+    const say = async (name: 'onPopupBlocked' | 'onLoadError' = 'onPopupBlocked') => {
+      await waitFor(() => expect(viewProps()).not.toBeNull());
+      await act(async () => viewProps()[name]({ url: 'https://ads.example', crashed: false }));
+      expect(status()).toBeTruthy();
+    };
+    const swipe = (translationY: number) =>
+      act(() =>
+        fireGestureHandler(getByGestureTestId('browser-status-swipe'), [
+          { state: State.BEGAN, translationY: 0 },
+          { state: State.ACTIVE, translationY: 0 },
+          { state: State.ACTIVE, translationY },
+          { state: State.END, translationY },
+        ]),
+      );
+
+    it('lies over the page and never moves it, announces itself, and traps no screen reader', async () => {
+      await mount();
+      expect(inFlow()).toEqual(['browser-bar', 'browser-page']);
+      await say();
+      expect(inFlow()).toEqual(['browser-bar', 'browser-page']);
+      expect(status()!.props.accessibilityLiveRegion).toBe('polite');
+      const layer = screen.getByTestId('browser-status-layer');
+      expect(layer.props.pointerEvents).toBe('box-none'); // the page takes every touch outside the strip
+      expect(screen.queryByTestId('browser-status-card-scrim', HIDDEN)).toBeNull();
+      expect(screen.getByTestId('browser-status-card').props.accessibilityViewIsModal).toBeFalsy();
+      expect(screen.getByTestId('browser-page')).toBeTruthy(); // still in reach of a screen reader
+    });
+
+    it('goes by itself after three seconds', async () => {
+      await mount();
+      await waitFor(() => expect(viewProps()).not.toBeNull());
+      jest.useFakeTimers();
+      try {
+        await say();
+        await act(async () => jest.advanceTimersByTime(2900));
+        expect(status()).toBeTruthy();
+        await act(async () => jest.advanceTimersByTime(200));
+        expect(status()).toBeNull();
+      } finally {
+        jest.useRealTimers();
+      }
+    });
+
+    it('that stays keeps its action, and goes with a swipe up or a screen reader\'s Dismiss', async () => {
+      await mount();
+      viewHandle().reload.mockClear();
+      await say('onLoadError');
+      await act(async () => fireEvent.press(screen.getByTestId('browser-status-action')));
+      expect(viewHandle().reload).toHaveBeenCalledTimes(1);
+      expect(status()).toBeNull();
+
+      await say('onLoadError');
+      await swipe(12); // down
+      expect(status()).toBeTruthy();
+      await swipe(-30);
+      expect(status()).toBeNull();
+
+      await say('onLoadError');
+      const words = screen.getByText("This page didn't load.");
+      expect(words.props.accessibilityActions).toEqual([{ name: 'dismiss', label: 'Dismiss' }]);
+      await act(async () => fireEvent(words, 'accessibilityAction', { nativeEvent: { actionName: 'dismiss' } }));
+      expect(status()).toBeNull();
+      expect(viewHandle().reload).toHaveBeenCalledTimes(1);
+    });
+
+    it('lies under an open drawer, out of a screen reader\'s reach, and is there again when it closes', async () => {
+      await mount();
+      await say('onLoadError');
+      await act(async () => fireEvent.press(screen.getByTestId('browser-more')));
+      const layers = (screen.getByTestId('browser-screen').children as any[]).map((c) => c.props.testID ?? '');
+      expect(layers.indexOf('browser-status-layer')).toBeLessThan(layers.indexOf('browser-menu-layer'));
+      expect(screen.queryByTestId('browser-status')).toBeNull();
+      expect(status()).toBeTruthy();
+      await act(async () => fireEvent.press(screen.getByTestId('browser-menu-scrim')));
+      expect(screen.queryByTestId('browser-menu')).toBeNull();
+      expect(screen.getByTestId('browser-status')).toBeTruthy();
+    });
   });
 
   it('opens the menu with its storage line', async () => {
