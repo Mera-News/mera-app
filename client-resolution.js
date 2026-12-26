@@ -1,6 +1,7 @@
 // Where mera-news-client is installed. Babel, Metro, Jest and the scripts read it from here only.
 // MERA_CLIENT_ROOT points Jest and the scripts at another copy (a planted scratch copy in a test);
 // a bundle must never carry one, so Metro refuses it and Babel refuses it in a production build.
+/* global __dirname */
 const path = require('path');
 
 const APP_ROOT = __dirname;

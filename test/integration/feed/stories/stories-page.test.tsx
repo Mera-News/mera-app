@@ -47,7 +47,7 @@ jest.mock('@/components/custom/sheets/SheetFollowed', () => {
     const { Text } = jest.requireActual('react-native');
     return {
         __esModule: true,
-        default: ({ label, onFetched }: { label: string; onFetched?: (f: boolean) => void }) => {
+        default: function MockSheetFollowed({ label, onFetched }: { label: string; onFetched?: (f: boolean) => void }) {
             R.useEffect(() => onFetched?.(true), [onFetched]);
             return R.createElement(Text, null, `Following ${label}`);
         },

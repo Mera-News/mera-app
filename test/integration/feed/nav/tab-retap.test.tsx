@@ -44,9 +44,10 @@ function List({ tab }: { tab: string }) {
   return null;
 }
 
-const screen = (tab: TabId, page: PageId) => () => (
-  <TabPages tab={tab} pages={[{ id: page, label: page }]} renderPage={() => <List tab={tab} />} />
-);
+const screen = (tab: TabId, page: PageId) =>
+  function Screen() {
+    return <TabPages tab={tab} pages={[{ id: page, label: page }]} renderPage={() => <List tab={tab} />} />;
+  };
 
 async function mount(order: TabId[]) {
   await renderRouter(

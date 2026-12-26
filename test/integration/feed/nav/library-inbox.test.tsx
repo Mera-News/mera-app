@@ -24,7 +24,9 @@ jest.mock('@/components/custom/notifications/HygieneSuggestionCard', () => ({
 }));
 jest.mock('@/components/custom/notifications/NotificationRow', () => {
   const { Text } = require('react-native');
-  return ({ n }: { n: { id: string } }) => <Text testID={`row-${n.id}`}>{n.id}</Text>;
+  return function MockRow({ n }: { n: { id: string } }) {
+    return <Text testID={`row-${n.id}`}>{n.id}</Text>;
+  };
 });
 jest.mock('@/components/custom/nav/page-scroll', () => ({ usePageScrollTarget: () => undefined }));
 jest.mock('@/components/custom/nav/use-tracked-scroll', () => ({
@@ -43,12 +45,14 @@ jest.mock('@/components/custom/nav/TabPages', () => {
     const dot = pill.useDot?.();
     return dot?.visible ? <Text testID={`pill-dot-${pill.id}`}>•</Text> : null;
   }
-  return ({ pages, renderPage }: { pages: { id: string }[]; renderPage: (p: unknown) => React.ReactNode }) => (
+  return function MockTabPages({ pages, renderPage }: { pages: { id: string }[]; renderPage: (p: unknown) => React.ReactNode }) {
+    return (
     <View>
       {pages.map((p) => <Dot key={p.id} pill={p} />)}
       {renderPage({ pageId: 'notifications', active: false, header: { scrollHandler: () => undefined, headerHeight: 0 } })}
     </View>
-  );
+    );
+  };
 });
 
 const header = { scrollHandler: () => undefined, headerHeight: 0 } as never;
