@@ -21,12 +21,15 @@ import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useUserStore } from '@/lib/stores/user-store';
+import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
+import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, findNodeHandle, View, type ViewInstance } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import ConfigRows from './ConfigRows';
+import { Group, Row } from './rows';
 import { useHubFacts } from './use-hub-data';
 
 interface ProfileHubProps {
@@ -35,9 +38,16 @@ interface ProfileHubProps {
     readonly active: boolean;
 }
 
+/** Facts shown while folded; one fact past them is shown rather than a row for it. */
+const FOLDED = 5;
+/** Opened by the reader, until the next launch. */
+let openedThisRun = false;
+const rememberOpened = () => { openedThisRun = true; };
+export const __resetProfileFoldForTests = () => { openedThisRun = false; };
+
 /**
- * For you > Profile: "+ Add a fact", every fact as a card, home first, then newest first, then the
- * Config rows.
+ * For you > Profile: "+ Add a fact", the facts as cards, home first, then newest first (the first
+ * five, then "Show N more"), then the Config rows.
  * No name, monogram or greeting (Mera never knows the name). With no facts an
  * example profile stands under the empty words; a tap on it opens the chat.
  */
@@ -64,15 +74,25 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
 
     const facts = useHubFacts();
     const cardOf = useFactCards('about-you', active);
+    const [opened, setOpened] = useState(openedThisRun);
+    const folded = !opened && !!facts && facts.length > FOLDED + 1;
+    const colors = useColors();
+    const open = () => {
+        rememberOpened();
+        setOpened(true);
+    };
     // Only a card added while the page is up fades in: the first list is drawn at rest.
     const [first, setFirst] = useState<ReadonlySet<string> | null>(null);
     if (!first && facts) setFirst(new Set(facts.map((f) => f.id)));
 
     // A new card lands at or under the top (home stays first): show it, wherever the list was left.
     const newest = facts?.reduce<Fact | undefined>((a, f) => (!a || f.createdAt > a.createdAt ? f : a), undefined)?.id;
+    const added = newest && first && !first.has(newest) ? newest : undefined;
+    // A new card must not land in the folded part.
+    if (added && folded && facts.findIndex((f) => f.id === added) >= FOLDED) open();
     useEffect(() => {
-        if (newest && first && !first.has(newest)) listRef.current?.scrollToOffset({ offset: 0, animated: false });
-    }, [newest, first]);
+        if (added) listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    }, [added]);
 
     const remove = async (fact: Fact) => {
         if (!(await confirmDeleteFact(fact, t))) return;
@@ -94,7 +114,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
         <Animated.FlatList
             ref={listRef}
             testID="profile-hub"
-            data={facts ?? []}
+            data={(folded ? facts.slice(0, FOLDED) : facts) ?? []}
             keyExtractor={(f) => f.id}
             renderItem={renderItem}
             // A fact record mutates in place: a new list is the only sign of it.
@@ -116,7 +136,25 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                     <AddRow label={t('facts.addFact')} onPress={openAddFactSheet} testID="profile-facts-add" />
                 </View>
             }
-            ListFooterComponent={facts ? <ConfigRows /> : undefined}
+            ListFooterComponent={
+                facts ? (
+                    <>
+                        {folded ? (
+                            <Group card>
+                                <Row
+                                    testID="profile-facts-more"
+                                    title={t('factCheck.showMoreSources', { count: facts.length - FOLDED })}
+                                    onPress={open}
+                                    expanded={false}
+                                    hideChevron
+                                    trailing={<MaterialIcons name="expand-more" size={18} color={colors.ink3} />}
+                                />
+                            </Group>
+                        ) : null}
+                        <ConfigRows />
+                    </>
+                ) : undefined
+            }
             ListEmptyComponent={
                 facts ? (
                     <>

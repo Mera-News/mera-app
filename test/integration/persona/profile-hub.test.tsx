@@ -1,12 +1,12 @@
 // For you > About you (ProfileHub) on the in-memory database: "+ Add a fact", then every fact as a
-// card with its unread numbers, no fold, and the empty, blocked and delete states.
+// card with its unread numbers (the first five, then "Show N more"), and the empty, blocked and delete states.
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import React from 'react';
 
 import FactCard from '@/components/custom/facts/FactCard';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
-import ProfileHub from '@/components/custom/you/ProfileHub';
+import ProfileHub, { __resetProfileFoldForTests } from '@/components/custom/you/ProfileHub';
 import { addFact, getFacts } from '@/lib/database/services/fact-service';
 import { setPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { createTopics } from '@/lib/database/services/topic-service';
@@ -67,6 +67,7 @@ const answer = (yes: boolean) =>
 
 beforeAll(initI18nEn);
 afterEach(async () => {
+    __resetProfileFoldForTests();
     await act(async () => useForYouStore.setState({ suggestions: [] }));
     useUserStore.setState({ userPersona: null });
 });
@@ -119,7 +120,8 @@ it('lists all 30 facts with one pass, newest first, and opens one', async () => 
     }
     await render(<ProfileHub header={header} active />);
     await waitFor(() => screen.getByText('Fact number 29'), { timeout: 10_000 });
-    // No fold: the oldest is a scroll away. Jest has no layout, so the list is told its size.
+    await press('profile-facts-more');
+    // Opened: the oldest is a scroll away. Jest has no layout, so the list is told its size.
     const list = screen.getByTestId('profile-hub');
     const size = { width: 390, height: 844 };
     for (let y = 0; y <= 3000; y += 600) {
@@ -193,4 +195,58 @@ it('says Mera is reading only while a run is under way', async () => {
     );
     expect(screen.getAllByText('Mera is reading').length).toBeGreaterThan(0);
     await act(async () => useForYouStore.setState({ syncStatusMessage: null }));
+});
+
+/** Adds facts oldest first, apart in time so the order is fixed. */
+async function addFacts(statements: string[]) {
+    for (const statement of statements) {
+        await addFact(statement);
+        await new Promise((r) => setTimeout(r, 2));
+    }
+}
+const numbered = (n: number) => Array.from({ length: n }, (_, i) => `Fact number ${i}`);
+const more = () => screen.queryByTestId('profile-facts-more');
+
+it('shows all six facts, with no row for the one more', async () => {
+    await addFacts(numbered(6));
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText('Fact number 0'));
+    expect(more()).toBeNull();
+});
+
+it('folds after five, opens in place, and stays open until the next launch', async () => {
+    await addFacts(numbered(8));
+    const view = await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText('Fact number 3'));
+    expect(screen.queryByText('Fact number 2')).toBeNull();
+    expect(screen.getByText('Show 3 more')).toBeTruthy();
+    const row = screen.getByTestId('profile-facts-more');
+    expect(row.props.accessibilityLabel).toBe('Show 3 more');
+    expect(row.props.accessibilityState).toMatchObject({ expanded: false });
+    const ids = drawn();
+    expect(ids.indexOf('profile-facts-more')).toBeLessThan(ids.indexOf('config-publications'));
+
+    await press('profile-facts-more');
+    await waitFor(() => screen.getByText('Fact number 0'));
+    expect(more()).toBeNull();
+
+    await view.unmount();
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText('Fact number 0'));
+    expect(more()).toBeNull();
+
+    await screen.unmount();
+    __resetProfileFoldForTests();
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByTestId('profile-facts-more'));
+});
+
+it('opens when a fact just added would land in the folded part', async () => {
+    // Homes stand first, so a new fact behind five of them is the sixth.
+    await addFacts(['Lives in Porto', 'Lives in Faro', 'Lives in Braga', 'Lives in Lagos', 'Lives in Evora', 'I swim', 'I row']);
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByTestId('profile-facts-more'));
+    await act(async () => void (await addFact('I sail')));
+    await waitFor(() => screen.getByText('I sail'));
+    expect(more()).toBeNull();
 });

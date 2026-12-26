@@ -69,6 +69,8 @@ export interface RowProps {
     readonly disabled?: boolean;
     /** What a press does, when the title and subtitle do not say. */
     readonly accessibilityHint?: string;
+    /** A row that opens something in place. */
+    readonly expanded?: boolean;
 }
 
 export const Row: React.FC<RowProps> = ({
@@ -87,6 +89,7 @@ export const Row: React.FC<RowProps> = ({
     testID,
     disabled = false,
     accessibilityHint,
+    expanded,
 }) => {
     const colors = useColors();
     const { t } = useTranslation();
@@ -122,7 +125,7 @@ export const Row: React.FC<RowProps> = ({
             testID={testID}
             onPress={onPress}
             disabled={disabled}
-            accessibilityState={{ disabled }}
+            accessibilityState={{ disabled, expanded }}
             accessibilityHint={accessibilityHint}
             accessibilityRole="button"
             accessibilityLabel={[title, beta ? t('common.beta') : null, subtitle, value].filter(Boolean).join(', ')}
