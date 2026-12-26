@@ -1,5 +1,5 @@
-// A layer over a real-looking page: it takes every touch, and its one line, Continue and the tab it
-// names sit at the bottom. The page stays readable above it.
+// A layer over a real-looking page: it takes every touch and dims the page, and its one line, Continue
+// and the tab it names sit at the bottom at full strength.
 import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, findNodeHandle, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { TabId } from '@/components/custom/nav/page-registry';
 import { Appear } from '@/components/ui/appear';
+import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
@@ -24,6 +25,7 @@ export default function RealPagePanel({ tab, line, onContinue }: RealPagePanelPr
     const c = useColors();
     const dir = useOnboardingDirection();
     const insets = useSafeAreaInsets();
+    const motion = useMotionAllowed();
     const lineRef = useRef<React.ElementRef<typeof Text>>(null);
     useEffect(() => {
         const tag = findNodeHandle(lineRef.current);
@@ -32,6 +34,14 @@ export default function RealPagePanel({ tab, line, onContinue }: RealPagePanelPr
     const label = t('onboarding.v2.top.continue');
     return (
         <View style={[StyleSheet.absoluteFill, styles.layer]} accessibilityViewIsModal testID="setup-real-page">
+            {/* Without motion it is dim from the first frame. */}
+            <Appear
+                animateOnMount={motion}
+                style={[StyleSheet.absoluteFill, { backgroundColor: c.pageDim }]}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+                testID="setup-real-page-dim"
+            />
             <Appear style={[styles.panel, { backgroundColor: c.surface, borderColor: c.line, paddingBottom: insets.bottom + 8 }]}>
                 <Text
                     ref={lineRef}

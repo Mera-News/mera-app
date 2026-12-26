@@ -156,3 +156,15 @@ it('in Arabic the "Follow a story" row on the Stories picture mirrors', async ()
     const row = screen.getByTestId('stories-follow-story', hidden).queryAll(() => true);
     expect(row.map((n) => StyleSheet.flatten(n.props.style)?.flexDirection)).toContain('row-reverse');
 });
+
+it('dims the whole page behind the tip, out of the screen reader’s reach, under Continue', async () => {
+    await render(panel());
+    const dim = screen.getByTestId('setup-real-page-dim', hidden);
+    expect(StyleSheet.flatten(dim.props.style)).toMatchObject({ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 });
+    expect(StyleSheet.flatten(dim.props.style).backgroundColor).toMatch(/^rgba\(0,0,0,0\.\d+\)$/);
+    expect(screen.queryByTestId('setup-real-page-dim')).toBeNull();
+    // Drawn before the tip, so the tip and its tab bar stay over it.
+    expect(screen.getByTestId('setup-real-page').children[0]).toBe(dim);
+    await fireEvent.press(screen.getByTestId('onboarding-continue'));
+    expect(onContinue).toHaveBeenCalled();
+});

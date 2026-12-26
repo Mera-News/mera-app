@@ -49,6 +49,8 @@ export interface ThemeColors {
     helpRing: string;
     /** The dim behind a sheet or dialog. */
     scrim: string;
+    /** The dim over a page shown only to be looked at (setup's "lives here" pages). */
+    pageDim: string;
     /** A sheet's or dialog's fill. */
     modalBase: string;
     /** A floating panel: toasts, notices and menus (FinalInbox). */
@@ -101,6 +103,7 @@ export const COLORS: Record<ThemeMode, ThemeColors> = {
         trackBorder: '#3C3C3C',
         helpRing: '#909090',
         scrim: 'rgba(0,0,0,0.45)',
+        pageDim: 'rgba(0,0,0,0.6)',
         modalBase: '#1F1F1F',
         panel: '#262626',
         panelBorder: '#3C3C3C',
@@ -136,6 +139,7 @@ export const COLORS: Record<ThemeMode, ThemeColors> = {
         trackBorder: '#D6D6DC',
         helpRing: '#5F5F66',
         scrim: 'rgba(0,0,0,0.45)',
+        pageDim: 'rgba(0,0,0,0.45)',
         modalBase: '#EEEEF2',
         panel: '#F7F7F9',
         panelBorder: '#D6D6DC',
