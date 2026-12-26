@@ -184,6 +184,8 @@ const HEADER_PAD = HEADER_METRICS.chrome / 2 - BORDER;
 const HEADER_ICON = HEADER_METRICS.icon;
 const HEADER_OPTION_PAD = HEADER_METRICS.pad;
 const HEADER_GAP = HEADER_METRICS.gap;
+/** An option is a 44pt tap around its 38pt fill, the overhang taken from the track's padding. */
+const HEADER_REACH = (44 - HEADER_OPTION_HEIGHT) / 2;
 /** The "something new" dot: a filled badge on the icon's top-right corner
  *  (on the name's, with no icon), ringed in what is under it, so it takes no
  *  room in the option and the fit rule never counts it. */
@@ -268,7 +270,7 @@ function HeaderTrack<T extends string>({
             const next = boxesRef.current.slice();
             next[i] = { x, width };
             boxesRef.current = next;
-            fillY.value = y;
+            fillY.value = y + HEADER_REACH;
             if (!(next.length === options.length && next.every(Boolean))) return;
             setMeasured(true);
             // Options report one by one in the same tick: apply the set once.
@@ -469,7 +471,7 @@ function HeaderOption<T extends string>({
             {stillFill ? (
                 <View
                     pointerEvents="none"
-                    style={[StyleSheet.absoluteFill, styles.headerFill, { backgroundColor: colors.accent }]}
+                    style={[styles.headerStillFill, styles.headerFill, { backgroundColor: colors.accent }]}
                 />
             ) : null}
             <View
@@ -545,7 +547,13 @@ const styles = StyleSheet.create({
     optionStretch: { flex: 1 },
     label: { fontSize: 14, fontWeight: '600', flexShrink: 1 },
     headerTrack: { alignSelf: 'center', padding: HEADER_PAD, borderRadius: (HEADER_OPTION_HEIGHT + HEADER_PAD * 2 + BORDER * 2) / 2 },
-    headerOption: { height: HEADER_OPTION_HEIGHT, justifyContent: 'center', flexShrink: 0 },
+    headerOption: {
+        height: HEADER_OPTION_HEIGHT + 2 * HEADER_REACH,
+        marginVertical: -HEADER_REACH,
+        justifyContent: 'center',
+        flexShrink: 0,
+    },
+    headerStillFill: { position: 'absolute', left: 0, right: 0, top: HEADER_REACH, bottom: HEADER_REACH },
     // Only the picked option gives way (its label ellipsizes) when even the
     // compact track is wider than the space, at the largest text sizes.
     headerOptionPicked: { flexShrink: 1 },

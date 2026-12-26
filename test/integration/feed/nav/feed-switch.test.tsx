@@ -1,8 +1,10 @@
 // The For you tab's Feed / Profile switch: the small centred track, an icon before each name.
 import { render } from '@testing-library/react-native';
 import React from 'react';
+import { StyleSheet } from 'react-native';
 
 import FeedPages from '@/components/custom/feed/FeedPages';
+import { HEADER_TRACK_HEIGHT, SegmentedControl } from '@/components/ui/segmented-control';
 import { initI18nEn } from '@/test/helpers';
 
 const mockTabPages = jest.fn((_props: Record<string, unknown>) => null);
@@ -20,4 +22,16 @@ it('is the centred track, not the full-width one, with the two icons', async () 
         ['feed', 'newspaper'],
         ['profile', 'person-outline'],
     ]);
+});
+
+// The Library's switch is the same control.
+it('each tab of a header switch takes a 44pt tap, inside the track, which stays its height', async () => {
+    const view = await render(
+        <SegmentedControl size="header" testID="t" accessibilityLabel="x" value="a" onChange={() => undefined} options={[{ value: 'a', label: 'A' }]} />,
+    );
+    const option = StyleSheet.flatten(view.getByTestId('t-a').parent!.props.style);
+    expect(option.height).toBeGreaterThanOrEqual(44);
+    expect((option.height as number) + 2 * (option.marginVertical as number)).toBe(38);
+    // Padding and border hold the overhang, so no parent clips it and nothing outside is covered.
+    expect(option.height).toBeLessThanOrEqual(HEADER_TRACK_HEIGHT);
 });
