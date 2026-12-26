@@ -53,13 +53,16 @@ the app version set to 1.3.8 for that build only, so its bundles differ from the
 
 ### 1.5.1 (iOS build 122, Android versionCode 69)
 
-Built from the `Version 1.5.1` commit. Changes since the 1.5.0 builds:
+Built from the `release/1.5.1` branch. Changes since the 1.5.0 builds:
 
 - A new first setup over the real Explore and Stories pages, with an optional Mera AI trial page and, with Mera AI, a page for facts about you. Nothing in it is required.
 - Explore has its own tabs for countries and publications.
 - For you has Feed and Profile pages. Profile holds your facts and the Feed settings, and each fact has one page.
 - A new welcome page.
-- Explore tabs for towns.
+- Explore tabs for towns, and tabs you reorder by holding and dragging.
+- Suggested stories to follow come from published headlines; the built-in examples are gone.
+- Web pages translate more of the article, and stay translated when a page rewrites its own text.
+- Faster encryption for chat, in native code.
 - The Feed shows one count of relevant articles.
 - On the Free plan the app opens on Explore.
 - A new picture on the sign-in page.
