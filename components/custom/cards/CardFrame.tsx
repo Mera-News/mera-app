@@ -19,6 +19,8 @@ interface CardFrameProps {
     readonly removeActionName: string;
     readonly removeTestID: string;
     readonly testID?: string;
+    /** The spoken body of a card that is not a button, for moving a screen reader to it. */
+    readonly bodyRef?: React.ComponentProps<typeof View>['ref'];
     /** A button inside the body, offered to screen readers as an action too. */
     readonly extraAction?: { readonly name: string; readonly label: string; readonly onPress: () => void };
     readonly children: React.ReactNode;
@@ -33,6 +35,7 @@ const CardFrame: React.FC<CardFrameProps> = ({
     removeActionName,
     removeTestID,
     testID,
+    bodyRef,
     extraAction,
     children,
 }) => {
@@ -50,6 +53,7 @@ const CardFrame: React.FC<CardFrameProps> = ({
                 children
             ) : (
                 <View
+                    ref={bodyRef}
                     accessible={!extraAction}
                     accessibilityLabel={label}
                     testID={testID}

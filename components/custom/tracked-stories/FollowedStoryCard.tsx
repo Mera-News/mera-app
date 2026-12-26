@@ -54,6 +54,8 @@ interface FollowedStoryCardProps {
     readonly onPress?: () => void;
     readonly onLongPress?: () => void;
     readonly onRemove: () => void;
+    /** The card's spoken body, for moving a screen reader to it. */
+    readonly bodyRef?: React.ComponentProps<typeof View>['ref'];
 }
 
 const FollowedStoryCard: React.FC<FollowedStoryCardProps> = ({
@@ -63,6 +65,7 @@ const FollowedStoryCard: React.FC<FollowedStoryCardProps> = ({
     onPress,
     onLongPress,
     onRemove,
+    bodyRef,
 }) => {
     // The record mutates in place: the compiler would cache what it read the first time.
     'use no memo';
@@ -162,6 +165,7 @@ const FollowedStoryCard: React.FC<FollowedStoryCardProps> = ({
             onPress={onPress}
             onLongPress={onLongPress}
             onRemove={onRemove}
+            bodyRef={bodyRef}
             removeLabel={`${t('trackedStories.stopFollowing')}, ${title}`}
             removeActionName={t('trackedStories.stopFollowing')}
             removeTestID={`tracked-story-unfollow-${story.id}`}

@@ -1,17 +1,18 @@
-// Setup's story step, one page for any number of stories:
+// Setup's story step. Setup takes two stories at most (following is unlimited everywhere else):
 //   ASK   the question with its suggestions; once a story is followed, its card sits above "Follow another
-//         story" and Continue moves on (never while a typed list is open).
-//   NEWS  after a pick the question gives way to the story's name, with today's news for it under it.
-//         Continue, there from the start, goes back to ASK.
+//         story" and Continue moves on (never while a typed list is open). With two, the cards and Continue only.
+//   NEWS  after the first pick the question gives way to the story's name, with today's news for it under it.
+//         Continue, there from the start, goes back to ASK. With a card already there, a pick goes straight
+//         to its card: the card fills in as the story's news arrives, and nothing waits for it.
 // Back undoes the last pick of this visit only; "−" stops following at once.
 import React, { useEffect, useRef, useState } from 'react';
-import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, findNodeHandle, Keyboard, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import FollowedStoryCard from '@/components/custom/tracked-stories/FollowedStoryCard';
-import { appearIn } from '@/components/ui/appear/presets';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { observeActive } from '@/lib/database/services/tracked-story-service';
 import type TrackedStoryModel from '@/lib/database/models/TrackedStory';
 import logger from '@/lib/logger';
@@ -32,11 +33,14 @@ import PickList from '../parts/PickList';
 
 /** Room for the floating Continue under the question. */
 const CONTINUE_CLEARANCE = 86;
+/** Setup offers no more than this; stories already followed beyond it all stay. */
+const MAX_STORIES = 2;
 /** Continue appears under the finger that picked: a double tap must not press it. */
 const DOUBLE_TAP_MS = 350;
 
-/** The last pick of this visit, the one Back can still undo. `words` is what the blank held before it. */
-type Pick = { id: string; created: boolean; words: string; label: string };
+/** The last pick of this visit, the one Back can still undo. `words` is what the blank held before it,
+ *  `news` whether it opened its news page. */
+type Pick = { id: string; created: boolean; words: string; label: string; news: boolean };
 
 export default function StoriesStep({ counts, news, onDone, hotTopics }: StepProps) {
   // The story records mutate in place: the compiler would cache what it drew the first time.
@@ -66,9 +70,21 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
     if (!saving.current && Date.now() - tappedAt.current >= DOUBLE_TAP_MS) go();
   };
   const showingNews = onNews && !!last;
+  const full = (stories?.length ?? 0) >= MAX_STORIES;
+
+  // The card a pick went straight to: it takes the screen reader's place once it is drawn.
+  const landed = useRef<React.ComponentRef<typeof View>>(null);
+  useEffect(() => {
+    if (!last || last.news) return;
+    AccessibilityInfo.announceForAccessibility(t('sheets.following', { story: last.label }));
+    const tag = findNodeHandle(landed.current);
+    if (tag) AccessibilityInfo.setAccessibilityFocus(tag);
+  }, [last, t]);
 
   const pick = async (choice: FollowChoice) => {
-    if (saving.current) return;
+    if (saving.current || full) return;
+    // Read before the save: the new story lands in the list while it is still going.
+    const news = !stories?.length;
     saving.current = true;
     Keyboard.dismiss();
     try {
@@ -76,9 +92,9 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
       if (result === 'skipped') throw new Error('follow skipped');
       const id = await followedStoryId(choice.search);
       if (!id) throw new Error('follow not found');
-      setLast({ id, created: result === 'followed', words, label: choice.label });
+      setLast({ id, created: result === 'followed', words, label: choice.label, news });
       setWords('');
-      setOnNews(true);
+      setOnNews(news);
       tappedAt.current = Date.now();
     } catch (error) {
       logger.warn('[onboarding] follow not saved', { error: String(error) });
@@ -91,7 +107,7 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
   const rows = useFollowRows({
     country: counts.country,
     value: words,
-    open: !showingNews,
+    open: !showingNews && !full,
     stored,
     hotTopics,
     onPick: (choice) => void pick(choice),
@@ -105,16 +121,18 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
     void deleteTrackedStoryById(id);
   };
 
-  // Two closers, not one: Back takes a closer off the stack, so each state registers its own. An open
-  // typed list registers after them, so it closes first.
-  useCloseOnBack(showingNews, () => {
+  const undo = () => {
     if (!last) return;
     if (last.created) void deleteTrackedStoryById(last.id);
     setWords(last.words);
     setLast(null);
     setOnNews(false);
-  });
-  useCloseOnBack(!!last && !onNews, () => setOnNews(true));
+  };
+  // Separate closers: Back takes a closer off the stack, so each state registers its own. An open
+  // typed list registers after them, so it closes first.
+  useCloseOnBack(showingNews, undo);
+  useCloseOnBack(!!last?.news && !onNews, () => setOnNews(true));
+  useCloseOnBack(!!last && !last.news, undo);
   useCloseOnBack(rows.matching, () => {
     Keyboard.dismiss();
     setWords('');
@@ -132,22 +150,28 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
   if (!stories) return null;
 
   const tight = isTight(height, keyboard);
+  const clearance = { paddingBottom: CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) };
 
   return (
     <View style={styles.root} testID="onboarding-stories">
       {hasCards && !showingNews ? (
         <ScrollView
-          style={styles.shrink}
-          contentContainerStyle={styles.cards}
+          style={full ? styles.fill : styles.shrink}
+          contentContainerStyle={[styles.cards, full && clearance]}
           keyboardShouldPersistTaps="handled"
           onScroll={notifyScrollTick}
           scrollEventThrottle={16}
           onContentSizeChange={notifyScrollTick}
         >
           {stories.map((story, i) => (
-            <Animated.View key={story.id} layout={motion ? LinearTransition.duration(150) : undefined}>
+            <Animated.View
+              key={story.id}
+              entering={motion && last?.id === story.id && !last.news ? appearIn() : undefined}
+              layout={motion ? LinearTransition.duration(150) : undefined}
+            >
               <FollowedStoryCard
                 story={story}
+                bodyRef={last?.id === story.id ? landed : undefined}
                 folded={tight || (stories.length > 2 && i < stories.length - 1)}
                 onRemove={() => unfollow(story.id)}
               />
@@ -159,10 +183,10 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
         <Animated.View key="news" style={styles.fill} entering={appearIn()}>
           <NewsPage kind="follow" group={group} title={last.label} testID="onboarding-news-follow" />
         </Animated.View>
-      ) : (
+      ) : full ? null : (
+        <Animated.View style={styles.ask} exiting={motion ? appearOut() : undefined}>
         <ScrollView
-          style={styles.ask}
-          contentContainerStyle={[styles.askContent, hasCards && { paddingBottom: CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) }]}
+          contentContainerStyle={[styles.askContent, hasCards && styles.below, hasCards && clearance]}
           keyboardShouldPersistTaps="handled"
         >
           <BlankSentence
@@ -188,6 +212,7 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
             />
           ) : null}
         </ScrollView>
+        </Animated.View>
       )}
     </View>
   );
@@ -201,4 +226,6 @@ const styles = StyleSheet.create({
   // The question and two rows stay in view however many cards sit above.
   ask: { flexGrow: 1, flexShrink: 1, minHeight: 220 },
   askContent: { paddingHorizontal: 20, gap: 18 },
+  // The same space over the question under the cards as between its own parts.
+  below: { paddingTop: 18 },
 });

@@ -1,7 +1,7 @@
 // The setup story step at its seam: ask, the pick's card with its news, ask again. The real follow writers
 // and cards on the in-memory database; the model faked at flow/deps, the news groups handed in as the flow does.
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { firstValueFrom } from 'rxjs';
@@ -149,36 +149,79 @@ it('a double tap on a suggestion does not press the Continue it brought in', asy
     expect(screen.queryByTestId('onboarding-news-follow')).toBeNull();
 });
 
-it('the second story shows its own name and news, never the first one\'s while its group is not there yet', async () => {
-    const view = await open();
+const second = async (label: string) => {
+    await act(async () => void fireEvent.press(screen.queryByTestId('onboarding-follow-pick-own') ?? screen.getByText(label)));
+    await waitFor(() => expect(cards()).toHaveLength(2));
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
+};
+
+it('the second pick opens no news page: its card joins the first and the question goes', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    await open();
     await pick('Alpha story');
-    const first = group(await idOf('Alpha story'), 'ready', ['a1']);
-    await view.rerender(tree([first]));
     await next();
-    await pick('Beta story');
-    expect(header()).toHaveTextContent('Beta story');
-    expect(screen.queryByTestId('onboarding-card-a1')).toBeNull();
-    expect(screen.getByTestId('onboarding-news-loading')).toBeTruthy();
-    await view.rerender(tree([first, group(await idOf('Beta story'), 'empty')]));
-    expect(screen.getByTestId('onboarding-news-watching')).toBeTruthy();
+    await second('Beta story');
+    expect(screen.queryByTestId('onboarding-news-follow')).toBeNull();
+    await waitFor(() => expect(screen.queryByTestId('onboarding-follow-field-input')).toBeNull());
+    expect(screen.getAllByText(/Followed since/, { includeHiddenElements: true })).toHaveLength(2);
+    // No news is waited for: Continue is there at once.
+    expect(action).toMatchObject({ enabled: true });
+    expect(announce).toHaveBeenCalledWith('Following Beta story');
+    announce.mockRestore();
 });
 
-it('cards fold from three, and the empty Continue moves on', async () => {
+it('Back after the second pick undoes it and brings the question back with the words', async () => {
+    await followOnboardingStory({ label: 'Alpha story', searchText: 'Alpha story' });
+    await open();
+    await fireEvent.changeText(field(), 'Chess club');
+    await second('Chess club');
+    expect(await back()).toBe(true);
+    await waitFor(() => expect(field().props.value).toBe('Chess club'));
+    await waitFor(() => expect(cards()).toHaveLength(1));
+    expect((await stories()).map((s) => s.topicText)).toEqual(['Alpha story']);
+});
+
+const fieldGone = () => screen.queryByTestId('onboarding-follow-field-input') === null;
+
+it('two is the most: the question goes with the second story and comes back after "−"', async () => {
     await open();
     await pick('Alpha story');
     await next();
     expect(question(/Follow another story/)).toBeTruthy();
     expect(action).toMatchObject({ enabled: true });
-    await pick('Beta story');
-    await next();
-    await waitFor(() => expect(full()).toHaveLength(2));
-    await pick('Gamma story');
-    await next();
-    await waitFor(() => expect(cards()).toHaveLength(3));
-    expect(full()).toHaveLength(1);
-    expect(onDone).not.toHaveBeenCalled();
+    await second('Beta story');
+    expect(full()).toHaveLength(2);
+    expect(fieldGone()).toBe(true);
+    expect(question(/Follow another story|I want to follow/)).toBeNull();
+    expect(screen.queryByText('Gamma story')).toBeNull();
+    const id = await idOf('Beta story');
+    await act(async () => void fireEvent.press(screen.getByTestId(`tracked-story-unfollow-${id}`)));
+    await waitFor(() => expect(question(/Follow another story/)).toBeTruthy());
+    expect(screen.getByText('Gamma story')).toBeTruthy();
     await next();
     expect(onDone).toHaveBeenCalled();
+});
+
+it('two picks in one breath do not make a third story', async () => {
+    await followOnboardingStory({ label: 'Alpha story', searchText: 'Alpha story' });
+    await open();
+    await waitFor(() => expect(cards()).toHaveLength(1));
+    await act(async () => {
+        void fireEvent.press(screen.getByText('Beta story'));
+        void fireEvent.press(screen.getByText('Gamma story'));
+    });
+    await waitFor(() => expect(cards()).toHaveLength(2));
+    expect(await stories()).toHaveLength(2);
+});
+
+it('three stories already followed: cards and Continue, no question, none removed', async () => {
+    for (const l of ['Alpha story', 'Beta story', 'Gamma story']) await followOnboardingStory({ label: l, searchText: l });
+    await render(tree());
+    await waitFor(() => expect(cards()).toHaveLength(3));
+    expect(fieldGone()).toBe(true);
+    expect(full()).toHaveLength(1);
+    expect(action).toMatchObject({ enabled: true });
+    expect(await stories()).toHaveLength(3);
 });
 
 it('a typed list takes Continue away, and Back closes it first', async () => {
@@ -193,8 +236,7 @@ it('a typed list takes Continue away, and Back closes it first', async () => {
     expect(await back()).toBe(false);
 });
 
-it('Back in the news undoes the pick and keeps the words; after Continue it returns to the news; a third is not caught', async () => {
-    await followOnboardingStory({ label: 'Alpha story', searchText: 'Alpha story' });
+it('Back in the news undoes the first pick and keeps the words', async () => {
     await open();
     await fireEvent.changeText(field(), 'Chess club');
     await pick('Chess club');
@@ -203,18 +245,15 @@ it('Back in the news undoes the pick and keeps the words; after Continue it retu
     expect(screen.getByTestId('onboarding-news-follow')).toBeTruthy();
     expect(await back()).toBe(true);
     expect(field().props.value).toBe('Chess club');
-    await waitFor(async () => expect((await stories()).map((s) => s.topicText)).toEqual(['Alpha story']));
-    // The typed list is open again and closes first; the earlier story is then out of Back's reach.
-    expect(await back()).toBe(true);
-    expect(await back()).toBe(false);
+    await waitFor(async () => expect(await stories()).toEqual([]));
 });
 
 it('Back from a pick that was already followed leaves it followed', async () => {
     await followOnboardingStory({ label: 'Alpha story', searchText: 'Alpha story' });
     await open();
     await fireEvent.changeText(field(), 'Alpha story');
-    await pick('Alpha story');
-    expect(await back()).toBe(true);
+    await act(async () => void fireEvent.press(screen.getByTestId('onboarding-follow-pick-own')));
+    await back();
     expect((await stories()).map((s) => s.topicText)).toEqual(['Alpha story']);
 });
 
@@ -223,9 +262,7 @@ it('the minus unfollows at once, down to the first question; a relaunch opens on
     await open();
     await waitFor(() => expect(cards()).toHaveLength(1));
     expect(question(/Follow another story/)).toBeTruthy();
-    await pick('Beta story');
-    await next();
-    await waitFor(() => expect(cards()).toHaveLength(2));
+    await second('Beta story');
     const press = async (i: number) => {
         const id = (await stories())[i].id;
         await act(async () => void fireEvent.press(screen.getByTestId(`tracked-story-unfollow-${id}`)));
@@ -238,10 +275,12 @@ it('the minus unfollows at once, down to the first question; a relaunch opens on
     expect(action).toBeNull();
 });
 
-it('a follow that is not saved says so and keeps the rows and the words', async () => {
+it.each([0, 1])('a follow that is not saved says so and keeps the rows and the words, with %i card(s) on the page', async (held) => {
     const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
+    if (held) await followOnboardingStory({ label: 'Alpha story', searchText: 'Alpha story' });
     mockFollow.mockResolvedValue('skipped');
     await open();
+    await waitFor(() => expect(cards()).toHaveLength(held));
     await fireEvent.changeText(field(), 'Chess club');
     await act(async () => void fireEvent.press(screen.getByTestId('onboarding-follow-pick-own')));
     await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
