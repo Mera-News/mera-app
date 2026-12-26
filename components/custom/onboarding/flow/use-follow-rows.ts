@@ -82,13 +82,13 @@ export function useFollowRows({
   const names = useMemo(() => (matching ? namesFromPool(text, pool) : []), [matching, text, pool]);
   const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
   const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
-    .filter((r) => !names.some((n) => norm(n) === norm(r.label)))
+    .filter((r) => !names.some((n) => norm(n.label) === norm(r.label)))
     .sort((a, b) => Number(same(b)) - Number(same(a)) || a.label.length - b.label.length);
   const loading = cacheHit ? false : completions.loading;
   const [top] = meraRows.some(same) ? meraRows.splice(0, 1) : [null];
   const rows: PickRowItem[] = [
     ...(top ? [] : [{ key: 'own', label: text, onPress: () => onPick({ label: text, search: text }), testID: 'onboarding-follow-pick-own' }]),
-    ...[...(top ? [top] : []), ...names.map((name) => ({ label: name, search: name })), ...meraRows].map((r, i) => ({
+    ...[...(top ? [top] : []), ...names, ...meraRows].map((r, i) => ({
       key: `mera-${i}`,
       label: r.label,
       fromMera: true,

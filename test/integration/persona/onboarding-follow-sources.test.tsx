@@ -10,7 +10,8 @@ import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
 import type { HotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import { toastManager } from '@/lib/toast-manager';
-import { initI18nEn } from '@/test/helpers';
+import { resetFollowPool } from '@/lib/onboarding-ai/follow-pool';
+import { initI18nEn, mockGql, server } from '@/test/helpers';
 
 // What the sheet shows after a pick has its own suite (sheets-follow).
 jest.mock('@/components/custom/sheets/SheetFollowed', () => () => null);
@@ -103,6 +104,17 @@ describe('follow ask page', () => {
         await waitFor(() => expect(action).toMatchObject({ enabled: true }));
         await pressContinue();
         expect(onDone).toHaveBeenCalled();
+    });
+
+    it("a name from the phone's headlines is followed by a search without its year, as Mera's own rows are", async () => {
+        resetFollowPool();
+        server.use(mockGql('GetHeadlineTitles', { worldHeadlines: { headlines: [{ article: { title: 'Vienna hosts Eurovision 2027 final', title_en_internal_only: 'Vienna hosts Eurovision 2027 final', original_language_code: 'en' } }] } }));
+        await openFollow();
+        await fireEvent.changeText(field(), 'eurovis');
+        await waitFor(() => expect(pickLabels()).toContainEqual(['onboarding-follow-pick-0', 'Eurovision 2027, Suggested by Mera']));
+        await fireEvent.press(screen.getByTestId('onboarding-follow-pick-0'));
+        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Eurovision 2027', searchText: 'Eurovision' }));
+        resetFollowPool();
     });
 
     it('offers no hot story the reader already follows (case and spacing ignored)', async () => {

@@ -170,7 +170,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                             onPress={() => openMeraChat(chatContextFor('profile'))}
                             style={{ paddingVertical: 20 }}
                         >
-                            <ChatSample kind="profile" />
+                            <ChatSample />
                         </TapPressable>
                     </>
                 ) : undefined

@@ -11,7 +11,7 @@ jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: ()
 // The sample animates (reanimated) and translates; the hosts' taps are what is under test.
 jest.mock('@/components/custom/floating-chat/ChatSample', () => {
     const { View } = require('react-native');
-    return { __esModule: true, default: ({ kind }: { kind: string }) => <View testID={`chat-sample-${kind}`} /> };
+    return { __esModule: true, default: () => <View testID="chat-sample" /> };
 });
 jest.mock('@/components/custom/for-you/LoopScene', () => ({ __esModule: true, default: () => null }));
 
@@ -30,7 +30,7 @@ it('opens the Mera chat', async () => {
 
 it('the example profile under the card opens the same chat', async () => {
     await render(<FeedNoFacts />);
-    expect(screen.getByTestId('chat-sample-profile')).toBeTruthy();
+    expect(screen.getByTestId('chat-sample')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('feed-no-facts-sample'));
 

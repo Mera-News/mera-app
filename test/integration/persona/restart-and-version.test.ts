@@ -1607,7 +1607,8 @@ describe('restarts and the version floor', () => {
             server.use(mockGqlError('AppVersionInfo', 'INTERNAL_SERVER_ERROR'));
             await expect(gateVerdict()).resolves.toBe('blocked');
             expect(await AsyncStorage.getItem(KEY)).toContain('9.0.0');
-        });
+            // 2.7 to 5 s on a busy machine, against the 5 s default.
+        }, 20_000);
 
         it('a "too old" answer while the app is in use blocks, and is asked for no more', async () => {
             floor('1.0.0');

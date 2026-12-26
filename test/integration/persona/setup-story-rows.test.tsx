@@ -5,7 +5,6 @@ import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
-import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
 import { ContinueContext } from '@/components/custom/onboarding/flow/continue';
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
 import { useHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
@@ -81,13 +80,12 @@ describe('before anything is typed', () => {
     it.each([
         ['Mera does not answer', group('ready', ['Rents rise again', 'Rail strike ends'])],
         ['there are no headlines at all', group('offline', [])],
-    ])('offers no story when %s, and none of the built-in examples', async (_, country) => {
+    ])('offers no story when %s', async (_, country) => {
         server.use(...model('no'));
         const field = await open(country);
         await waitFor(() => expect(loading('onboarding-follow-hot')).toBeNull(), { timeout: 10_000 });
         await act(async () => void (await new Promise((r) => setTimeout(r, 50))));
         expect(hotRows()).toEqual([]);
-        for (const example of SAMPLE_LISTS.STORIES) expect(screen.queryByText(example)).toBeNull();
         // The reader can still type.
         expect(field.props.editable).not.toBe(false);
     });
@@ -100,7 +98,7 @@ describe('while the reader types', () => {
                 meant: ['Glastonbury'],
                 options: [
                     { headline: 1, label: 'Glastonbury Tor supermoon', search: 'Glastonbury Tor supermoon' },
-                    { headline: 2, label: 'Glastonbury Tickets', search: 'Glastonbury Tickets' },
+                    { headline: 1, label: 'Glastonbury Tickets', search: 'Glastonbury Tickets' },
                     { headline: 9, label: 'Glastonbury Lineup', search: 'Glastonbury Lineup' },
                 ],
             }),

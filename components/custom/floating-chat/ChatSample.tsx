@@ -1,5 +1,5 @@
 // The faint example on an empty page (owner design; it left the chat): what a
-// reader could tell Mera (Profile, the Feed with no facts) or follow (Stories).
+// reader could tell Mera (Profile, setup, the Feed with no facts).
 // A label and a few lines, changing one at a time (canvas C): the old line fades up and out, the new one
 // up and in, so one person slowly becomes another. With motion off (Lite, Reduce Motion) the whole set
 // fades slowly instead. It takes no touch itself: the host wraps it in the tap that opens the chat.
@@ -8,14 +8,12 @@ import { BLANK_TOKEN, SHEET_MAX_SCALE } from '@/components/custom/onboarding/par
 import { usePageActive } from '@/components/custom/nav/page-active';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { useMotionAllowed } from '@/lib/motion-gate';
-import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
-import { translateText } from '@/lib/translation-service';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeOut, Keyframe, ReduceMotion } from 'react-native-reanimated';
-import { sampleProfile, sampleStories, type ChatSampleKind } from './chat-samples';
+import { sampleProfile } from './chat-samples';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 /** One fact changes this often; with six, each stays 10.8 s. */
@@ -25,8 +23,6 @@ const ORDER = [3, 0, 5, 2, 4, 1];
 /** Motion off: the whole set, this often, fading out and then in. */
 const STILL_MS = 8000;
 const LINE = 27;
-/** A translation slower than this leaves the English example up: never an empty space. */
-const TRANSLATE_WAIT_MS = 2000;
 
 /** Built at call time, so a test's cut-down Reanimated mock only needs what a render reaches. */
 export function lineMotion(motion: boolean) {
@@ -48,24 +44,9 @@ export function lineMotion(motion: boolean) {
   };
 }
 
-/** Every line in the app language, or the whole set in English (the phone cannot translate, or is too slow). */
-async function inAppLanguage(lines: string[], lang: string): Promise<string[]> {
-  if (lang === 'en') return lines;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const translated = Promise.all(lines.map((l) => translateText(l, lang, { priority: 50 }))).then(
-    (out) => (out.every((l): l is string => !!l) ? out : lines),
-    () => lines,
-  );
-  const slow = new Promise<string[]>((resolve) => {
-    timer = setTimeout(() => resolve(lines), TRANSLATE_WAIT_MS);
-  });
-  return Promise.race([translated, slow]).finally(() => clearTimeout(timer));
-}
-
-export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
+export default function ChatSample() {
   const { t, i18n } = useTranslation();
   const colors = useColors();
-  const lang = useAppLanguageStore((s) => s.appLanguage);
   // `gen` counts a row's changes: a new key is what fades the old line out and the new one in.
   const [shown, setShown] = useState<{ lines: { text: string; gen: number }[]; spoken: string; of: string } | null>(null);
   const motion = useMotionAllowed();
@@ -80,27 +61,21 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
   const pageActive = usePageActive();
   const looking = focused && pageActive;
 
-  // A set is one language (owner): the current lines stay up while the next one translates.
+  // A set is one language (owner): the current lines stay up until the next set is ready.
   useEffect(() => {
     if (!looking) return;
-    let alive = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const of = `${kind}:${lang}:${i18n.language}`;
+    const of = i18n.language;
     // A different first sample each open.
     if (seed.current === 0) seed.current = Date.now() % 100000;
     const next = (delay: number) => {
-      timer = setTimeout(async () => {
+      timer = setTimeout(() => {
         let set = queue.current?.of === of ? queue.current : null;
         if (!set) {
           seed.current += 97;
-          // The profile lines come worded from the dictionary; only story names need the translator.
-          const lines =
-            kind === 'profile'
-              ? sampleProfile(seed.current).map(({ start, end }) =>
-                  t(`sheets.starters.${start}`).replace(BLANK_TOKEN, t(`sheets.starterEnds.${start}.${end}` as never) as string),
-                )
-              : await inAppLanguage(sampleStories(seed.current), lang);
-          if (!alive) return;
+          const lines = sampleProfile(seed.current).map(({ start, end }) =>
+            t(`sheets.starters.${start}`).replace(BLANK_TOKEN, t(`sheets.starterEnds.${start}.${end}` as never) as string),
+          );
           set = { lines, step: 0, of };
         }
         // The first set, a new language and the motion-off fade take every row at once.
@@ -126,10 +101,9 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
     };
     next(shownOf.current === of ? (motion ? STEP_MS : STILL_MS) : 0);
     return () => {
-      alive = false;
       clearTimeout(timer);
     };
-  }, [kind, lang, looking, motion, t, i18n.language]);
+  }, [looking, motion, t, i18n.language]);
 
   // Each row keeps its height, so nothing below ever moves. At large text a row is two lines and wraps,
   // so every line keeps one size and none is cut; at normal size a long line shrinks to its one line.
@@ -137,8 +111,8 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
   const large = scale > 1.2;
   const height = LINE * scale * (large ? 2 : 1);
   // Holds the block's place until the first set is ready.
-  if (!shown) return <View style={{ height: 18 * scale + 8 + (kind === 'profile' ? 6 : 5) * (height + 4) }} />;
-  const label = t(kind === 'profile' ? 'chatSample.profileLabel' : 'chatSample.storiesLabel');
+  if (!shown) return <View style={{ height: 18 * scale + 8 + 6 * (height + 4) }} />;
+  const label = t('chatSample.profileLabel');
   const { entering, exiting } = lineMotion(motion);
   return (
     // The fade is on a wrapper: `wrap` holds the sample's own 0.8 opacity.

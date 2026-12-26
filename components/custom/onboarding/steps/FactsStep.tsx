@@ -255,7 +255,7 @@ export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding'
           onPick={pickStarter}
         />
       ) : stage === 'pick' && !text ? (
-        <ChatSample kind="profile" />
+        <ChatSample />
       ) : null}
       {stage === 'pick' && !text ? <ProtocolBadge /> : null}
       {writingCard ? (

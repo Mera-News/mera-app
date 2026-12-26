@@ -169,7 +169,7 @@ export const FeedNoFacts: React.FC = () => {
         onPress={() => openMeraChat({ kind: 'persona' })}
         style={{ paddingVertical: 12 }}
       >
-        <ChatSample kind="profile" />
+        <ChatSample />
       </TapPressable>
       {/* One tap gives a zero-fact reader a country; the chip renders nothing with no region or a home on file. */}
       <HomeChipBlock />
