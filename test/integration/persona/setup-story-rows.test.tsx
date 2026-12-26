@@ -10,7 +10,7 @@ import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
 import { useHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import StoriesStep from '@/components/custom/onboarding/steps/StoriesStep';
 import { resetFollowPool } from '@/lib/onboarding-ai/follow-pool';
-import { gatewayCalls, initI18nEn, mockGateway, mockGql, server, signInFixtureAccount } from '@/test/helpers';
+import { gatewayCalls, graphql, HttpResponse, initI18nEn, mockGateway, mockGql, server, signInFixtureAccount } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 let mockKeyboard = 0;
@@ -123,6 +123,26 @@ describe('while the reader types', () => {
         await waitFor(() => expect(typedAsks()).toHaveLength(1));
         await waitFor(() => expect(loading('onboarding-follow-pick')).toBeNull(), { timeout: 10_000 });
         expect(typedRows()).toEqual(['wimbled']);
+    });
+
+    it('asks for failing headlines when the page opens and once more while they type, never at each word', async () => {
+        // An error the server answers with: the app sends a dropped request again by itself, which is not this page asking.
+        const refused = graphql.query('GetHeadlineTitles', ({ variables }) => {
+            asked.push(variables);
+            return HttpResponse.json({ errors: [{ message: 'down', extensions: { code: 'INTERNAL_SERVER_ERROR' } }] });
+        });
+        server.use(refused, ...model({ options: [] }));
+        const field = await open();
+        await waitFor(() => expect(asked).toHaveLength(2));
+        await fireEvent(field, 'focus');
+        for (const words of ['hou', 'hous', 'housi', 'housin', 'housing']) {
+            await act(async () => void fireEvent.changeText(field, words));
+            // Past the typing pause, so each one may ask.
+            await act(async () => void (await new Promise((r) => setTimeout(r, 700))));
+        }
+        expect(typedRows()).toEqual(['housing']);
+        // The country's and the world's list, twice.
+        expect(asked).toHaveLength(4);
     });
 
     it('a Mera that never answers leaves their own words, with no spinner, after about 6 seconds', async () => {
