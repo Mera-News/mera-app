@@ -13,7 +13,9 @@
 //    country has its flag, a publication a newspaper glyph), never text tabs,
 //    in one scrolling row that fades by distance from either screen edge, per
 //    chip on the UI thread (no JS per scroll frame). A + chip ends the row
-//    (the setup sheet). A long press shows × on every removable chip.
+//    (the setup sheet). A long press shows × on every removable chip and,
+//    with `onReorder`, a grip on every chip (in its side padding, so no chip
+//    changes width), and lifts the held one to be dragged (use-chip-drag).
 //    `inlineRemove` (setup) puts that × inside each removable chip, always.
 //  - No ? in the header (owner): it crowded the row's controls.
 //  - New content is a 7pt dot, never a count.
@@ -26,8 +28,9 @@ import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { HEADER_TRACK_HEIGHT, SegmentedControl } from '@/components/ui/segmented-control';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { GestureDetector } from 'react-native-gesture-handler';
 import { Platform, StyleSheet, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   LinearTransition,
@@ -41,13 +44,15 @@ import Animated, {
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { useMotionAllowed } from '@/lib/motion-gate';
 
-import { CHIP_ROW_INSET, chipOpacity, revealOffset } from './chip-row';
+import { CHIP_ROW_INSET, chipOpacity, LONG_PRESS_MS, revealOffset, type ChipFrame } from './chip-row';
 import { headerSideSlots, SIDE_SLOT } from './header-slots';
 import { RingButton } from './HelpButton';
+import { moveItem } from '@/lib/navigation/page-order';
 import { useColors } from '@/lib/theme/tokens';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
 import { pageTag, type PageId } from './page-registry';
 import type { PageDot, PagePill } from './types';
+import { DRAG_MS, useChipDrag } from './use-chip-drag';
 
 const GLYPH_HIDDEN = {
   accessible: false,
@@ -69,10 +74,11 @@ const PILL_GAP = 6;
 const CHIP_EDGE_PX = 1;
 /** The + chip's touch grows to 44pt across (it is 34pt). */
 const ADD_HIT_SLOP = { left: 5, right: 5 };
-const LONG_PRESS_MS = 400;
 /** The inline ×'s touch width: the chip's end pad, the glyph and the gap before it. */
 const INLINE_X_WIDTH = 36;
 const INLINE_X_SIZE = 14;
+/** The grip, drawn over the chip's 14pt start padding. */
+const GRIP_SIZE = 16;
 /** The tab header's side padding (TabPages). World's row cancels it, so its
  *  scroller spans the screen and a pill fades out before the screen edge. */
 export const HEADER_SIDE_PAD = 6;
@@ -121,6 +127,8 @@ interface PageStripProps {
   readonly removing?: boolean;
   readonly removable?: (id: PageId) => boolean;
   readonly onRemovePill?: (id: PageId) => void;
+  /** Explore: a held chip can be dragged; called with the new order on the drop. */
+  readonly onReorder?: (ids: PageId[]) => void;
   /** Explore: the + chip after the last chip (opens the setup sheet). */
   readonly onAdd?: () => void;
   /** Setup: every removable chip carries × after its name, always. */
@@ -131,6 +139,7 @@ interface PageStripProps {
 
 const NO_DOT: PageDot = { visible: false };
 const noDot = () => NO_DOT;
+const noLayout = () => {};
 
 interface PillProps {
   readonly pill: PagePill;
@@ -148,6 +157,10 @@ interface PillProps {
   readonly removing?: boolean;
   /** × inside the chip; the chip also fades in and out and closes up. */
   readonly inline?: boolean;
+  /** Set on a chip that can be dragged: one place earlier or later (VoiceOver). */
+  readonly onMove?: (id: PageId, by: -1 | 1) => void;
+  /** `gap`: held, so its place stays empty; `room`: another chip is; `held`: the copy under the finger. */
+  readonly drag?: 'gap' | 'room' | 'held';
 }
 
 type RowFade = { scrollX: SharedValue<number>; viewport: SharedValue<number> };
@@ -212,11 +225,14 @@ const Pill: React.FC<PillProps> = ({
   onRemove,
   removing = false,
   inline = false,
+  onMove,
+  drag,
 }) => {
   const { t } = useTranslation();
   const motion = useMotionAllowed();
   const inlineX = inline && !!onRemove;
-  const tag = pageTag(pill.id, position);
+  const held = drag === 'held';
+  const tag = held ? 'held' : pageTag(pill.id, position);
   const useDot = pill.useDot ?? noDot;
   const dot = useDot();
   const label = dot.visible
@@ -226,13 +242,21 @@ const Pill: React.FC<PillProps> = ({
   const colors = useColors();
   const ink = chip ? (active ? colors.base : colors.ink) : active ? colors.ink : colors.ink3;
   const chipLook = chip
-    ? [styles.chip, { borderColor: active ? colors.ink : colors.line, backgroundColor: active ? colors.ink : 'transparent' }]
+    ? [
+        styles.chip,
+        { borderColor: active ? colors.ink : held ? colors.ink2 : colors.line, backgroundColor: active ? colors.ink : held ? colors.line : 'transparent' },
+      ]
     : styles.pill;
 
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
   const visual = (
     <View style={[chipLook, inlineX && styles.chipWithX]} testID={`page-pill-${tag}-chip`}>
+      {removing && onMove ? (
+        <View style={styles.grip} testID={`page-pill-${tag}-grip`}>
+          <MaterialIcons name="drag-indicator" size={GRIP_SIZE} color={active ? ink : colors.ink3} />
+        </View>
+      ) : null}
       <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
         {chip && pill.icon ? <MaterialIcons name={pill.icon} size={13} color={ink} /> : null}
@@ -273,9 +297,16 @@ const Pill: React.FC<PillProps> = ({
   );
 
   const removeLabel = t('nav.arrange.removeA11y', { name: pill.a11yLabel ?? pill.label });
-  const actions = onRemove ? [{ name: 'remove', label: removeLabel }] : undefined;
+  const actions = [
+    ...(onMove && position > 1 ? [{ name: 'earlier', label: t('nav.arrange.moveEarlier') }] : []),
+    ...(onMove && position < count ? [{ name: 'later', label: t('nav.arrange.moveLater') }] : []),
+    ...(onRemove ? [{ name: 'remove', label: removeLabel }] : []),
+  ];
   const onAction = (e: AccessibilityActionEvent) => {
-    if (e.nativeEvent.actionName === 'remove') onRemove?.(pill.id);
+    const { actionName } = e.nativeEvent;
+    if (actionName === 'earlier') onMove?.(pill.id, -1);
+    else if (actionName === 'later') onMove?.(pill.id, 1);
+    else if (actionName === 'remove') onRemove?.(pill.id);
   };
   const showX = removing && !!onRemove;
 
@@ -289,7 +320,7 @@ const Pill: React.FC<PillProps> = ({
   const frame = (
     <Animated.View
       style={[{ paddingVertical: PILL_FRAME_PAD }, fade ? fadeStyle : null]}
-      onLayout={inline ? undefined : onFrame}
+      onLayout={inline || onMove ? undefined : onFrame}
       testID={`page-pill-${tag}-frame`}
     >
       <View pointerEvents="none" {...GLYPH_HIDDEN}>
@@ -302,8 +333,8 @@ const Pill: React.FC<PillProps> = ({
         accessibilityRole={ROLES.pill}
         accessibilityState={{ selected: active }}
         accessibilityLabel={label}
-        accessibilityActions={actions}
-        onAccessibilityAction={actions ? onAction : undefined}
+        accessibilityActions={actions.length ? actions : undefined}
+        onAccessibilityAction={actions.length ? onAction : undefined}
         testID={`page-pill-${tag}`}
         // The inline × has the chip's end to itself.
         style={inlineX ? [StyleSheet.absoluteFill, { end: INLINE_X_WIDTH }] : StyleSheet.absoluteFill}
@@ -323,7 +354,8 @@ const Pill: React.FC<PillProps> = ({
           accessibilityRole="button"
           accessibilityLabel={removeLabel}
           hitSlop={8}
-          style={[styles.removeX, { backgroundColor: colors.ink }]}
+          // The held chip is drawn larger: its × comes down, clear of the scroller's edge.
+          style={[styles.removeX, held && styles.removeXHeld, { backgroundColor: colors.ink }]}
           testID={`page-pill-${tag}-remove`}
         >
           <MaterialIcons name="close" size={12} color={colors.base} />
@@ -332,14 +364,15 @@ const Pill: React.FC<PillProps> = ({
     </Animated.View>
   );
 
-  if (!inline) return frame;
+  if (held || (!inline && !onMove)) return frame;
   // A wrapper of its own: the frame's animated style already drives opacity.
   return (
     <Animated.View
-      entering={appearIn()}
-      exiting={appearOut()}
-      layout={motion ? LinearTransition.duration(150) : undefined}
+      entering={inline ? appearIn() : undefined}
+      exiting={inline ? appearOut() : undefined}
+      layout={motion && (inline || drag === 'room') ? LinearTransition.duration(inline ? 150 : DRAG_MS) : undefined}
       onLayout={onFrame}
+      style={drag === 'gap' ? styles.gap : undefined}
     >
       {frame}
     </Animated.View>
@@ -366,6 +399,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   removing = false,
   removable,
   onRemovePill,
+  onReorder,
   onAdd,
   progress,
   fullWidth = false,
@@ -379,7 +413,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   // The track's space: the row less its side controls, measured.
   const [trackSpace, setTrackSpace] = useState<number | null>(null);
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
-  const layouts = useRef<Partial<Record<string, { x: number; width: number }>>>({});
+  const layouts = useRef<Partial<Record<string, ChipFrame>>>({});
   const activeRef = useRef(activeId);
   // The edge fade reads these on the UI thread.
   const scrollX = useSharedValue(0);
@@ -388,6 +422,21 @@ const PageStrip: React.FC<PageStripProps> = ({
     onScroll: (e) => {
       scrollX.value = e.contentOffset.x;
     },
+  });
+  const content = useSharedValue(0);
+  const ids = pages.map((p) => p.id);
+  const chipDrag = useChipDrag({ ids, onLift: onLongPressPill, onReorder, scrollRef, scrollX, viewport, content });
+  const { frames, heldId } = chipDrag;
+  // The chips' places in the drawn order, for the drag: again after every render, because removing the
+  // last chip moves no other and so reports no layout.
+  const drawnIds = useRef<readonly PageId[]>(ids);
+  const syncFrames = useCallback(() => {
+    const places = drawnIds.current.map((id) => layouts.current[id]);
+    frames.set(places.every((p) => p !== undefined) ? places : []);
+  }, [frames]);
+  useLayoutEffect(() => {
+    drawnIds.current = chipDrag.order;
+    syncFrames();
   });
   // Both rows fade a tab the scroller's edge cuts, so text tabs that do not fit
   // (Feed's three on an SE) read as a row that scrolls, not as a clipped word.
@@ -413,30 +462,41 @@ const PageStrip: React.FC<PageStripProps> = ({
   const onPillLayout = useCallback(
     (id: PageId, x: number, width: number) => {
       layouts.current[id] = { x, width };
+      syncFrames();
       // Setup adds the open chip itself, so it has no layout when it opens. A frame later the row has
       // its new content width.
       if (inlineRemove && id === activeRef.current) requestAnimationFrame(() => reveal(id));
     },
-    [inlineRemove, reveal],
+    [inlineRemove, reveal, syncFrames],
   );
 
-  const pills = pages.map((p, i) => (
-    <Pill
-      key={p.id}
-      pill={p}
-      active={p.id === activeId}
-      position={i + 1}
-      count={pages.length}
-      onSelect={onSelect}
-      onLongPress={onLongPressPill}
-      onLayout={onPillLayout}
-      fade={fade}
-      chip={!segmented}
-      onRemove={onRemovePill && removable?.(p.id) ? onRemovePill : undefined}
-      removing={removing}
-      inline={inlineRemove}
-    />
-  ));
+  const onMove = chipDrag.enabled
+    ? (id: PageId, by: -1 | 1) => onReorder?.(moveItem(ids, ids.indexOf(id), ids.indexOf(id) + by))
+    : undefined;
+  const pillFor = (id: PageId, i: number, drag: PillProps['drag']) => {
+    const p = pages.find((page) => page.id === id);
+    if (!p) return null;
+    return (
+      <Pill
+        key={id}
+        pill={p}
+        active={id === activeId}
+        position={i + 1}
+        count={pages.length}
+        onSelect={onSelect}
+        onLongPress={onLongPressPill}
+        onLayout={drag === 'held' ? noLayout : onPillLayout}
+        fade={drag === 'held' ? undefined : fade}
+        chip={!segmented}
+        onRemove={onRemovePill && removable?.(id) ? onRemovePill : undefined}
+        removing={removing}
+        inline={inlineRemove}
+        onMove={onMove}
+        drag={drag}
+      />
+    );
+  };
+  const pills = chipDrag.order.map((id, i) => pillFor(id, i, !heldId ? undefined : id === heldId ? 'gap' : 'room'));
 
   if (variant === 'title') {
     return (
@@ -456,6 +516,25 @@ const PageStrip: React.FC<PageStripProps> = ({
 
   if (!segmented) {
     const drawn = picture ? ({ pointerEvents: 'none', ...GLYPH_HIDDEN } as const) : null;
+    /* The row's own padding (not the scroller's), so each pill's layout x is its place in the scrolled content. */
+    const row = (
+      <View
+        style={[styles.pills, styles.chipGap, styles.rowPad]}
+        accessibilityRole={ROLES.row}
+        onLayout={(e) => content.set(e.nativeEvent.layout.width)}
+        testID="page-strip-pills"
+      >
+        {pills}
+        {onAdd ? (
+          drawn ? <View {...drawn}><AddChip onPress={onAdd} fade={fade} /></View> : <AddChip onPress={onAdd} fade={fade} />
+        ) : null}
+        {heldId ? (
+          <Animated.View pointerEvents="none" {...GLYPH_HIDDEN} style={[styles.held, chipDrag.heldStyle]}>
+            {pillFor(heldId, ids.indexOf(heldId), 'held')}
+          </Animated.View>
+        ) : null}
+      </View>
+    );
     return (
       <View pointerEvents="box-none" testID="page-strip">
         {title || onSearch ? (
@@ -489,6 +568,8 @@ const PageStrip: React.FC<PageStripProps> = ({
             keyboardShouldPersistTaps="handled"
             onScroll={onScroll}
             scrollEventThrottle={16}
+            // A held chip owns the finger; the row then scrolls only by itself, at its edges.
+            scrollEnabled={!heldId}
             onLayout={(e) => {
               viewport.value = e.nativeEvent.layout.width;
             }}
@@ -497,14 +578,7 @@ const PageStrip: React.FC<PageStripProps> = ({
             }}
             testID="page-strip-scroll"
           >
-            {/* The row's own padding (not the scroller's), so each pill's
-                layout x is its place in the scrolled content. */}
-            <View style={[styles.pills, styles.chipGap, styles.rowPad]} accessibilityRole={ROLES.row} testID="page-strip-pills">
-              {pills}
-              {onAdd ? (
-                drawn ? <View {...drawn}><AddChip onPress={onAdd} fade={fade} /></View> : <AddChip onPress={onAdd} fade={fade} />
-              ) : null}
-            </View>
+            {chipDrag.enabled ? <GestureDetector gesture={chipDrag.gesture}>{row}</GestureDetector> : row}
           </Animated.ScrollView>
         </View>
       </View>
@@ -594,6 +668,9 @@ const styles = StyleSheet.create({
     borderWidth: CHIP_EDGE_PX,
     justifyContent: 'center',
   },
+  grip: { position: 'absolute', start: -2, top: (PILL_HEIGHT - GRIP_SIZE) / 2 },
+  gap: { opacity: 0 },
+  held: { position: 'absolute', top: 0, start: 0 },
   chipGap: { gap: 8 },
   chipLabel: { fontSize: 15, lineHeight: 21 },
   chipWithX: { paddingEnd: INLINE_X_WIDTH - INLINE_X_SIZE - 6 },
@@ -628,6 +705,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  removeXHeld: { top: 2 },
 });
 
 export default PageStrip;

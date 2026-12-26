@@ -137,6 +137,29 @@ it('a tap slide takes no touches until it lands', async () => {
   expect(touches(1)).toBe('auto');
 });
 
+it('a page whose place changes stays put, with no slide, and takes touches', async () => {
+  const order = (ids: string[], open: string) => (
+    <GestureHandlerRootView><PagePager
+      testID="pager"
+      index={ids.indexOf(open)}
+      count={ids.length}
+      keep={[]}
+      enabled
+      keyOf={(i) => ids[i]}
+      renderPanel={() => null}
+      onIndexChange={changes}
+      progress={{ value: 0 } as never}
+    /></GestureHandlerRootView>
+  );
+  await render(order(['p0', 'p1', 'p2'], 'p0'));
+  await layout(400);
+  mockDurations.length = 0;
+  await screen.rerender(order(['p2', 'p0', 'p1'], 'p0'));
+  expect(mockDurations).toEqual([]);
+  expect(touches(0)).toBe('auto');
+  expect(changes).not.toHaveBeenCalled();
+});
+
 it('a tap and a finished swipe change the page at the same speed', async () => {
   await mount();
   mockDurations.length = 0;

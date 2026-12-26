@@ -124,11 +124,13 @@ const PagePager: React.FC<PagePagerProps> = ({
   // The page a tap slide leaves stays mounted until the slide lands. Decided
   // while rendering the new index, so the old page is never dropped for a
   // frame (and its scroll position kept).
-  const [shown, setShown] = useState({ index, leaving: -1 });
+  // The same page at a new index (a reorder) is no page change: no slide.
+  const activeKey = keyOf(index);
+  const [shown, setShown] = useState({ index, key: activeKey, leaving: -1 });
   if (shown.index !== index) {
-    const slides = !landing.current && !reduceMotion && width > 0 && !sliding.current;
-    setShown({ index, leaving: slides ? shown.index : -1 });
-  }
+    const slides = shown.key !== activeKey && !landing.current && !reduceMotion && width > 0 && !sliding.current;
+    setShown({ index, key: activeKey, leaving: slides ? shown.index : -1 });
+  } else if (shown.key !== activeKey) setShown({ ...shown, key: activeKey });
   const leaving = shown.index === index ? shown.leaving : -1;
 
   // What the UI thread reads mid-gesture. RNGH applies a NEW gesture's
@@ -144,7 +146,7 @@ const PagePager: React.FC<PagePagerProps> = ({
   const endSlide = useCallback((id: number) => {
     if (id !== slideId.current) return;
     sliding.current = false;
-    setShown((s) => ({ index: s.index, leaving: -1 }));
+    setShown((s) => ({ ...s, leaving: -1 }));
     setMoving(false);
   }, []);
   // Before the sync below, so a slide it starts is not snapped back.
@@ -371,10 +373,16 @@ function Panel({
   accessibilityElementsHidden: boolean;
   importantForAccessibility: 'auto' | 'no-hide-descendants';
 }) {
+  // A shared value, so a reorder moves the panel and the row's own offset in one UI-thread batch: the
+  // open page never shows a frame out of place.
+  const slot = useSharedValue(i);
+  useLayoutEffect(() => {
+    slot.value = i;
+  }, [i, slot]);
   const place = useAnimatedStyle(() => {
-    const p = transitPanel(i, transit.value);
+    const p = transitPanel(slot.value, transit.value);
     return { opacity: p.hidden || covered ? 0 : 1, transform: [{ translateX: p.slot * step }] };
-  }, [i, step, covered]);
+  }, [step, covered]);
   return (
     <Animated.View
       {...rest}

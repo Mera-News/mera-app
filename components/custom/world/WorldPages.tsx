@@ -36,6 +36,9 @@ import { countryPillLabel } from './world-arrange';
 
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
 
+const saveOrder = (ids: readonly string[]) =>
+    setWorldPageOrder(PLACE_TABS_ENABLED ? ids : withStoredTowns(usePageOrderStore.getState().stored ?? [], ids));
+
 /**
  * The Explore tab: World, the country pages, the town tabs and one page per
  * publication tab, in the reader's order (`useExplorePages`). A World or country
@@ -50,8 +53,8 @@ const DEFAULT_WINDOW: ExploreWindowHours = 24;
  * that ignores the order latches country pages back to Headlines.
  *
  * The + chip opens the setup sheet (a draft, written on Done or on a
- * publication's +). A long press on a chip shows × on every chip but World;
- * × removes with Undo.
+ * publication's +). A long press on a chip shows × on every chip but World
+ * (× removes with Undo) and lifts the chip, which can be dragged to a new place.
  *
  * The search icon in the header opens the full-screen Search route, a root
  * push, so this tab stays mounted underneath and Cancel lands where it was.
@@ -166,8 +169,7 @@ export function WorldPages() {
             addPlace: addPlacePage,
             addTab: addPublicationTab,
             removeTab: removePublicationTab,
-            saveOrder: (ids) =>
-                setWorldPageOrder(PLACE_TABS_ENABLED ? ids : withStoredTowns(usePageOrderStore.getState().stored ?? [], ids)),
+            saveOrder,
         });
         setSetupOpen(false);
     }, []);
@@ -325,6 +327,8 @@ export function WorldPages() {
                 title={title}
                 removablePage={(id) => id !== 'world'}
                 onRemovePage={onRemovePage}
+                // Before the tabs are read, an order saved here would be one without them.
+                onReorderPages={loaded ? saveOrder : undefined}
                 onAddPages={openSetup}
                 testID="world-pages"
             />

@@ -103,6 +103,15 @@ export function placeTab(order: readonly string[], id: string): string[] {
   return [...order.slice(0, at), id, ...order.slice(at)];
 }
 
+/** Move the item at `from` to position `to`. */
+export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
+  if (from === to || from < 0 || from >= list.length) return [...list];
+  const out = [...list];
+  const [item] = out.splice(from, 1);
+  out.splice(Math.max(0, Math.min(to, out.length)), 0, item);
+  return out;
+}
+
 /** Stored order over the defaults: unknown ids dropped, duplicates dropped,
  *  missing ids placed by `placeTab`, in default order. */
 export function applyPageOrder<T extends string>(
@@ -152,7 +161,7 @@ export function loadPageOrders(): Promise<void> {
   return loadPromise;
 }
 
-/** Save World's order (the Explore setup sheet's Done, a chip's ×). Optimistic: the store
+/** Save World's order (the Explore setup sheet's Done, a dragged tab, a chip's ×). Optimistic: the store
  *  updates at once and the row is written in the background. */
 export function setWorldPageOrder(ids: readonly string[]): void {
   const next = [...new Set(ids)];

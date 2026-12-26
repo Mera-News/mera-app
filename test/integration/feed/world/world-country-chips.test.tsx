@@ -9,20 +9,6 @@ import PageStrip from '@/components/custom/nav/PageStrip';
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { useColors } from '@/lib/theme/tokens';
 
-jest.mock('react-native-reanimated', () => {
-  const { View, ScrollView } = require('react-native');
-  const React = require('react');
-  return {
-    __esModule: true,
-    default: { View, ScrollView },
-    useAnimatedRef: () => React.useRef(null),
-    useSharedValue: (v: unknown) => React.useRef({ value: v }).current,
-    useAnimatedStyle: () => ({}),
-    useAnimatedScrollHandler: () => () => {},
-  };
-});
-// PageStrip reads only the track height from it; the control's animations need a native runtime.
-jest.mock('@/components/ui/segmented-control', () => ({ HEADER_TRACK_HEIGHT: 46 }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
 
 const PAGES = [

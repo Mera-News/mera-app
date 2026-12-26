@@ -18,7 +18,8 @@
 //  - One collapsing header for all pages, as the Dashboard had: a page change
 //    reveals it and resets its scroll origin (pages keep their own offsets).
 //  - Explore's remove mode (owner): a long press on a chip shows × on every
-//    removable chip; a tap outside the chips, a chip tap, a page change or
+//    removable chip and a grip on every chip, and the held one can be dragged
+//    (use-chip-drag), one after another; a tap outside the chips, a chip tap, a page change or
 //    leaving the tab ends it. Nothing else changes while it is on.
 
 import StatusBarScrim from '@/components/custom/StatusBarScrim';
@@ -66,6 +67,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   onSearch,
   removablePage,
   onRemovePage,
+  onReorderPages,
   onAddPages,
   leading,
   trailing,
@@ -88,7 +90,10 @@ const TabPages: React.FC<TabPagesProps> = ({
   const ids = useMemo(() => pages.map((p) => p.id), [pages]);
   const [chosenId, setChosenId] = useState<PageId | null>(() => peekPendingPage(tab));
   const lastIndexRef = useRef(0);
-  const activeId = survivingPage(ids, chosenId ?? ids[0] ?? null, lastIndexRef.current);
+  // The page open when the reader moved a tab. With none picked yet the first page shows, and another
+  // may just have become first. A ref: the saved order can render before a state set beside it.
+  const keptRef = useRef<PageId | null>(null);
+  const activeId = survivingPage(ids, chosenId ?? keptRef.current ?? ids[0] ?? null, lastIndexRef.current);
   const index = activeId ? Math.max(0, ids.indexOf(activeId)) : 0;
   lastIndexRef.current = index;
   // Explore's remove mode: × on the removable chips.
@@ -353,6 +358,14 @@ const TabPages: React.FC<TabPagesProps> = ({
             removable={canRemove ? removablePage : undefined}
             onLongPressPill={canRemove ? () => setRemoving(true) : undefined}
             onRemovePill={onRemovePage}
+            onReorder={
+              onReorderPages
+                ? (next) => {
+                    keptRef.current = activeId;
+                    onReorderPages(next);
+                  }
+                : undefined
+            }
             onAdd={onAddPages}
           />
         </View>

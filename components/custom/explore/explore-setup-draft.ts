@@ -6,7 +6,7 @@
 import { countryPageId, publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
-import { placeTab } from '@/lib/navigation/page-order';
+import { moveItem, placeTab } from '@/lib/navigation/page-order';
 
 export type DraftPage =
     | { readonly kind: 'world'; readonly id: 'world'; readonly label: string }
@@ -22,15 +22,6 @@ export interface ExploreDraft {
 
 export function initialDraft(pages: readonly DraftPage[]): ExploreDraft {
     return { initial: pages, pages };
-}
-
-/** Move the item at `from` to position `to`. */
-export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
-    if (from === to || from < 0 || from >= list.length) return [...list];
-    const out = [...list];
-    const [item] = out.splice(from, 1);
-    out.splice(Math.max(0, Math.min(to, out.length)), 0, item);
-    return out;
 }
 
 export function reorder(d: ExploreDraft, from: number, to: number): ExploreDraft {

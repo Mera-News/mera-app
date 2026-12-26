@@ -64,6 +64,8 @@ export interface TabPagesProps {
   /** Explore: chips a long press can remove (× on the chip). World never is. */
   readonly removablePage?: (id: PageId) => boolean;
   readonly onRemovePage?: (id: PageId) => void;
+  /** Explore: a held chip can be dragged; called with the new order on the drop. */
+  readonly onReorderPages?: (ids: PageId[]) => void;
   /** Explore: the + chip after the last chip (opens the setup sheet). */
   readonly onAddPages?: () => void;
   /** Drawn at the header row's start (the Feed's View chip). */

@@ -38,3 +38,55 @@ export function revealOffset(
   target = Math.min(max, Math.max(0, target));
   return target === scrollX ? null : target;
 }
+
+/** A hold this long lifts a chip and shows × on the row. */
+export const LONG_PRESS_MS = 400;
+/** A held chip's finger this close to the row's edge, having moved toward it, scrolls the row. */
+const EDGE_ZONE = 48;
+const EDGE_MOVE = 8;
+
+/** A chip's place in the row's content, physical (x from the left in either direction). */
+export interface ChipFrame {
+  readonly x: number;
+  readonly width: number;
+}
+
+/** The chip at content `x`, or -1. */
+export function chipAt(frames: readonly ChipFrame[], x: number): number {
+  'worklet';
+  return frames.findIndex((f) => x >= f.x && x <= f.x + f.width);
+}
+
+/**
+ * Where the chip lifted from `from` goes after moving `dx`: past every neighbour its front edge covers
+ * half of. `frames` are the places at the lift, in reading order, so the answer never flickers while the
+ * others make room.
+ */
+export function dropIndex(frames: readonly ChipFrame[], from: number, dx: number, rtl: boolean): number {
+  'worklet';
+  const left = frames[from].x + dx;
+  const right = left + frames[from].width;
+  let to = 0;
+  frames.forEach((f, i) => {
+    if (i === from) return;
+    const middle = f.x + f.width / 2;
+    const isLeft = f.x < frames[from].x ? middle <= left : middle < right;
+    if (isLeft !== rtl) to += 1;
+  });
+  return to;
+}
+
+/** The x the chip from `from` has once the row is drawn with it at `to`. */
+export function landingX(frames: readonly ChipFrame[], from: number, to: number, rtl: boolean): number {
+  'worklet';
+  const slot = frames[to];
+  return to > from !== rtl ? slot.x + slot.width - frames[from].width : slot.x;
+}
+
+/** Which way a held chip scrolls the row: 1 right, -1 left, 0 not. `at` is the finger inside the row. */
+export function edgeDirection(at: number, moved: number, viewport: number): number {
+  'worklet';
+  if (moved > EDGE_MOVE && at > viewport - EDGE_ZONE) return 1;
+  if (moved < -EDGE_MOVE && at < EDGE_ZONE) return -1;
+  return 0;
+}
