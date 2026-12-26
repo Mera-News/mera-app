@@ -18,6 +18,15 @@
  */
 export type LocalIdentityState = 'present' | 'absent' | 'unknown';
 
+/** The expo client writes `{}`, or empty values, once the server or a sign-out cleared the session. */
+function isEmptyJar(raw: string): boolean {
+  try {
+    return !Object.values(JSON.parse(raw) ?? {}).some((c) => !!(c as { value?: string } | null)?.value);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Reads the two things that make this device "signed in": the previously routed
  * userId (settings) and the better-auth cookie (keychain). Both survive a dead
@@ -47,7 +56,7 @@ export async function readLocalIdentityState(): Promise<LocalIdentityState> {
       require('@/lib/utils/secure-store-adapter') as typeof import('@/lib/utils/secure-store-adapter');
     const cookie = await secureStore.getItemAsync(`${slug}_cookie`);
     cookieReadCompleted = true;
-    if (cookie) return 'present';
+    if (cookie && !isEmptyJar(cookie)) return 'present';
   } catch {
     // ditto
   }

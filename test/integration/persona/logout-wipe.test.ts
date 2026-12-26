@@ -842,6 +842,23 @@ describe('local identity state (what feeds the launch route)', () => {
         await expect(launchRoute.readLocalIdentityState()).resolves.toBe('present');
     });
 
+    // The expo client writes `{}` when the server clears a dead session, a reinstall's old one included.
+    // Read as signed in, the start page and the gate sent each other the reader, who saw the logo for good.
+    it.each(['{}', '{"better-auth.session_token":{"value":"","expires":null}}'])(
+        'a cookie jar with no live cookie (%s) and no cached id: absent, so sign-in opens',
+        async (jar) => {
+            await secureStore.setItemAsync(key('cookie'), jar);
+
+            await expect(launchRoute.readLocalIdentityState()).resolves.toBe('absent');
+        },
+    );
+
+    it('an emptied cookie jar never signs out a phone that knows its reader', async () => {
+        await settings.setSetting('cached_user_id', ME);
+        await secureStore.setItemAsync(key('cookie'), '{}');
+        await expect(launchRoute.readLocalIdentityState()).resolves.toBe('present');
+    });
+
     it('keychain read THROWS and nothing else found: unknown, never absent', async () => {
         failSecureStore(key('cookie'), 'get');
         await expect(launchRoute.readLocalIdentityState()).resolves.toBe('unknown');
