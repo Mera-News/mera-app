@@ -252,6 +252,7 @@ const styles = StyleSheet.create({
     row: { flexWrap: 'wrap', alignItems: 'center', gap: 6, minHeight: 28 },
     chip: {
         alignItems: 'center',
+        justifyContent: 'center',
         gap: 6,
         minHeight: 28,
         paddingHorizontal: 10,

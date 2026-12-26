@@ -140,7 +140,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                 facts ? (
                     <>
                         {folded ? (
-                            <Group card>
+                            <Group card testID="profile-facts-fold" style={{ marginBottom: 12 }}>
                                 <Row
                                     testID="profile-facts-more"
                                     title={t('factCheck.showMoreSources', { count: facts.length - FOLDED })}

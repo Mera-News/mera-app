@@ -223,6 +223,8 @@ it('folds after five, opens in place, and stays open until the next launch', asy
     const row = screen.getByTestId('profile-facts-more');
     expect(row.props.accessibilityLabel).toBe('Show 3 more');
     expect(row.props.accessibilityState).toMatchObject({ expanded: false });
+    // 12 pt under the facts, 24 pt before the settings (their own 12 and this 12).
+    expect(screen.getByTestId('profile-facts-fold').props.style).toEqual(expect.arrayContaining([{ marginBottom: 12 }]));
     const ids = drawn();
     expect(ids.indexOf('profile-facts-more')).toBeLessThan(ids.indexOf('config-publications'));
 

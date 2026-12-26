@@ -94,6 +94,9 @@ it('without a press: not a button, and remove and Try again are each reachable',
     expect(screen.getByTestId('fact-card-remove-f1').props.accessible).not.toBe(false);
     await fireEvent.press(retry);
     expect(onRetry).toHaveBeenCalled();
+    // The pill is a column with a minimum height: it centres its words itself.
+    const pill = screen.getByText('Try again').parent!;
+    expect(StyleSheet.flatten(pill.props.style)).toMatchObject({ minHeight: 28, justifyContent: 'center' });
 });
 
 it('without a press and nothing to retry, the card still reads as one element', async () => {
