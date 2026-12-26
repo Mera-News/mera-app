@@ -29,7 +29,7 @@ const LINE = 27;
 const TRANSLATE_WAIT_MS = 2000;
 
 /** Built at call time, so a test's cut-down Reanimated mock only needs what a render reaches. */
-function lineMotion(motion: boolean) {
+export function lineMotion(motion: boolean) {
   if (!motion) {
     return {
       entering: FadeIn.duration(800).delay(800).reduceMotion(ReduceMotion.Never),

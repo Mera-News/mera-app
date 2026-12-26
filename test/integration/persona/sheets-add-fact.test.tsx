@@ -3,6 +3,7 @@
 // (flow/deps, fact-commit), as onboarding-facts.test does. Covers what the sheet decides: the onboarding input
 // with its fill-in-the-blank starts, nothing saved before Add and no onboarding slot written, Add closing the
 // sheet onto About you, and a close before Add saving nothing.
+import i18n from 'i18next';
 import React from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -71,6 +72,10 @@ const typeAndSubmit = async (text: string) => {
     await fireEvent(input(), 'submitEditing');
 };
 const starters = () => screen.getAllByTestId(/^fact-starter-\d/).map((n) => n.props.accessibilityLabel.replace(' A fact about you', ''));
+const lines = () => screen.getAllByTestId(/^fact-starter-\d/);
+/** Endings are not in en.json until the texts are in; a test adds the ones it needs. */
+const addEndings = (name: string, ends: string[]) =>
+    ['a', 'b', 'c', 'd'].forEach((k, i) => i18n.addResource('en', 'translation', `sheets.starterEnds.${name}.${k}`, ends[i] ?? ''));
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
@@ -132,14 +137,40 @@ it('changes one row at a time until every start had a turn, then rests on the fi
             <FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />,
         );
         const first = ['I work as', 'I study', 'I commute by', 'My sports club is', 'I’m travelling to'];
+        const tick = () => act(async () => jest.advanceTimersByTime(1800));
         expect(starters()).toEqual(first);
-        await act(async () => jest.advanceTimersByTime(3000));
+        // The first round changes endings only.
+        for (let i = 0; i < 5; i++) await tick();
+        expect(starters()).toEqual(first);
+        await tick();
         expect(starters()).toEqual(['I work as', 'I study', 'I work in', 'My sports club is', 'I’m travelling to']);
-        for (let i = 0; i < 12; i++) await act(async () => jest.advanceTimersByTime(3000));
+        for (let i = 0; i < 20; i++) await tick();
         expect(starters()).toEqual(first);
     } finally {
         jest.useRealTimers();
     }
+});
+
+it('a tap gives the start without the ending, the cursor where a blank in the middle was', async () => {
+    addEndings('club', ['Ajax']);
+    i18n.addResource('en', 'translation', 'sheets.starters.club', 'At {blank} I play');
+    const onPick = jest.fn();
+    await render(<FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={onPick} />);
+    expect(screen.getAllByText('At Ajax I play', { includeHiddenElements: true }).length).toBeGreaterThan(0);
+    await act(async () => fireEvent.press(lines()[3]));
+    expect(onPick).toHaveBeenCalledWith('At  I play', 3);
+    addEndings('club', []);
+    i18n.addResource('en', 'translation', 'sheets.starters.club', 'My sports club is {blank}');
+});
+
+it('with no home, the place leads as an ending, and a tap leaves it out', async () => {
+    const onPick = jest.fn();
+    await render(<FactStarters hasHome={false} place="Amsterdam" hidden={false} fieldLabel="A fact about you" onPick={onPick} />);
+    expect(screen.getByText('I live in Amsterdam', { includeHiddenElements: true })).toBeTruthy();
+    // A start with no endings shows alone.
+    expect(screen.getByText('I study', { includeHiddenElements: true })).toBeTruthy();
+    await act(async () => fireEvent.press(lines()[0]));
+    expect(onPick).toHaveBeenCalledWith('I live in ', 10);
 });
 
 it('Add saves once, closes the sheet at once and lands on About you, with no onboarding slot', async () => {
@@ -195,6 +226,7 @@ it('a screen reader gets all nine, still, each naming its gap', async () => {
     jest.mocked(AccessibilityInfo.isScreenReaderEnabled).mockResolvedValueOnce(true);
     await render(<FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />);
     await waitFor(() => expect(starters()).toHaveLength(9));
+    expect(screen.getByText('Example', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.getByTestId('fact-starter-0').props.accessibilityLabel).toBe('I work as A fact about you');
 });
 
