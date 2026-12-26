@@ -235,3 +235,28 @@ const host: PlatformHost = {
 };
 
 registerPlatform(host);
+
+/**
+ * Lends the client the phone's own X25519 (modules/mera-x25519), once it has answered the first RFC 7748
+ * section 5.2 vector correctly. Silent otherwise: an older build has no module, and JS answers there.
+ * index.js calls it, not this file, so Jest does not load the native lookup before every test file.
+ */
+export function lendNativeX25519(): void {
+  try {
+    const native: { x25519(secret: Uint8Array, publicKey: Uint8Array): Uint8Array } | null =
+      require('expo-modules-core').requireOptionalNativeModule('MeraX25519');
+    if (!native) return;
+    const { bytesToHex, hexToBytes, setNativeX25519 } =
+      require('@/lib/e2ee/e2ee-crypto') as typeof import('@/lib/e2ee/e2ee-crypto');
+    const x25519 = (secret: Uint8Array, publicKey: Uint8Array) => native.x25519(secret, publicKey);
+    const answer = x25519(
+      hexToBytes('a546e36bf0527c9d3b16154b82465edd62144c0ac1fc5a18506a2244ba449ac4'),
+      hexToBytes('e6db6867583030db3594c1a424b15f7c726624ec26b3353b10a903a6d0ab1c4c'),
+    );
+    if (bytesToHex(answer) === 'c3da55379de9c6908e94ea4df28d084f32eccf03491c71f754b4075577a28552') {
+      setNativeX25519(x25519);
+    }
+  } catch {
+    // The module refused the vector: JS keeps answering.
+  }
+}

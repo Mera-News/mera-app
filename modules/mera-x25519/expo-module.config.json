@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MeraX25519Module"]
+  },
+  "android": {
+    "modules": ["news.mera.x25519.MeraX25519Module"]
+  }
+}
