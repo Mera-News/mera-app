@@ -247,8 +247,10 @@ function lookUp(from: number[], to: number[], v: number): number {
 export function penAt(r: Route, t: number): number {
     return lookUp(r.times, r.lengths, t);
 }
-export function pointAt(r: Route, length: number): [number, number] {
-    return [lookUp(r.lengths, r.xs, length), lookUp(r.lengths, r.ys, length)];
+/** Where the pen is. */
+export function pointAt({ times, xs, ys }: Route, t: number): [number, number] {
+    const i = bisect(times, t), d = times[i + 1] - times[i], m = d ? clamp((t - times[i]) / d) : 0;
+    return [mix(xs[i], xs[i + 1], m), mix(ys[i], ys[i + 1], m)];
 }
 /** When the pen gets that far. */
 export const timeAt = (r: Route, length: number) => lookUp(r.lengths, r.times, length);
@@ -542,13 +544,18 @@ export function fieldAt(s: Scene, r: Route | null, t: number, c: Camera, f: Fiel
     if (r && t < REST_MS + WAKE + 15) {
         const { reach, index } = GRID, side = 2 * reach + 1;
         let ax = 0, ay = 0, some = false;
-        for (let a = 0; a <= WAKE && t - a >= 0; a += 15) {
+        for (let a = 0; a <= WAKE && t - a >= 0; a += a < 150 ? 15 : 30) {
             if (t - a > REST_MS + 15) continue;
-            const p = pointAt(r, penAt(r, Math.max(120, t - a)));
+            // Older stretches are wide and faint, so they are taken two at a time.
+            const step = a > 150 ? 30 : 15;
+            // As bright as this stretch can still be; from here on nobody sees it.
+            const old = Math.max(0, a - step), most = Math.exp(-old / 340) * (1 - old / WAKE);
+            if (most < 0.02) break;
+            const p = pointAt(r, Math.max(120, t - a));
             const bx = c.x + (p[0] - 512) * c.k, by = c.y + (p[1] - 512) * c.k;
             const vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
             if (some && l2 > 0.16) {
-                const weight = Math.min(1, Math.sqrt(l2) / c.k / 7);
+                const weight = Math.min(1, (Math.sqrt(l2) / c.k / 7) * (15 / step));
                 // Past this distance a stretch this old adds nothing you can see.
                 const far = Math.min(150, 6 + a * 0.1 + 2 * (15 + a * 0.035));
                 const j0 = Math.max(-reach, Math.ceil((Math.min(ay, by) - far - cy) / (P * ROW))), j1 = Math.min(reach, Math.floor((Math.max(ay, by) + far - cy) / (P * ROW)));
@@ -557,12 +564,12 @@ export function fieldAt(s: Scene, r: Route | null, t: number, c: Camera, f: Fiel
                     const i0 = Math.max(-reach, Math.ceil((Math.min(ax, bx) - far - s.cx) / P - odd)), i1 = Math.min(reach, Math.floor((Math.max(ax, bx) + far - s.cx) / P - odd));
                     for (let i = i0; i <= i1; i++) {
                         const n = index[(j + reach) * side + i + reach];
-                        if (n < 0) continue;
+                        if (n < 0 || weight * most <= f.e[n]) continue;
                         const x = s.cx + (i + odd) * P;
                         const at = clamp(((x - ax) * vx + (y - ay) * vy) / l2);
                         const ox = x - ax - vx * at, oy = y - ay - vy * at, d = Math.sqrt(ox * ox + oy * oy);
                         if (d > far) continue;
-                        const age = a - 15 + 15 * at;
+                        const age = a - step + step * at;
                         const v = weight * bell((d - 6 - age * 0.1) / (15 + age * 0.035)) * Math.exp(-age / 340) * (1 - age / WAKE);
                         if (v > f.e[n]) { f.e[n] = v; f.ex[n] = ox / (d || 1); f.ey[n] = oy / (d || 1); }
                     }

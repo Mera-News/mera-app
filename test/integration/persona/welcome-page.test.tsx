@@ -17,7 +17,7 @@ jest.mock('expo-status-bar', () => {
     return { StatusBar: ({ style }: { style: string }) => <View testID={`status-bar-${style}`} /> };
 });
 
-const { lineAt, lineWritten, pointAt, penAt, routeOf, sceneOf, BUTTON_MS, END_MS, LOOP_MS } = film;
+const { lineAt, lineWritten, pointAt, routeOf, sceneOf, BUTTON_MS, END_MS, LOOP_MS } = film;
 
 // The UI thread, driven by hand: frames come only while the page asks for them.
 type Frame = (info: { timeSincePreviousFrame: number | null }) => void;
@@ -53,7 +53,7 @@ const ticks = (count: number, ms = 16) =>
     });
 
 interface Track { a: number; k: number[] | { t: number; s: number[] }[] }
-interface Layer { nm: string; ks: { p: Track; s: Track }; shapes: unknown[] }
+interface Layer { nm: string; ind: number; parent?: number; ks: { p: Track; s: Track }; shapes: unknown[] }
 /** What a Lottie track says at this time, as the phones' players work it out: straight between two keys. */
 function at(track: Track, ms: number): number[] {
     if (!track.a) return track.k as number[];
@@ -251,6 +251,15 @@ it('a page that changes under the film goes to the end, and has its film again',
     expect(running).toBe(true);
 });
 
+it('a button that moves up under the finished film, for a sign-in message, leaves the film alone', async () => {
+    await open();
+    await play(5000);
+    const first = reel().source;
+    await act(async () => void screen.getByTestId('welcome-button', hidden).props.onLayout({ nativeEvent: { layout: { y: 700, height: 52 } } }));
+    await wait(1);
+    expect(reel().source).toBe(first);
+});
+
 describe.each([['iPhone', PHONE], ['iPhone SE', SMALL], ['iPhone SE with the largest text', LARGE]])('on %s', (_, page) => {
     it.each(['en', 'ar'])('the button and the legal lines answer from the fourth second (%s)', async (appLanguage) => {
         const was = useAppLanguageStore.getState().appLanguage;
@@ -291,16 +300,23 @@ describe.each([['iPhone', PHONE], ['iPhone SE', SMALL], ['iPhone SE with the lar
         expect(half(END_MS)).toBeCloseTo(102 * s.u, 1);
         expect(middle(END_MS)[0]).toBeCloseTo(page.width / 2, 0);
         for (let ms = 0; ms <= 3200; ms += 100) {
-            const [x, y] = pointAt(r, penAt(r, ms)), dot = at(named('dot').ks.p, ms);
+            const [x, y] = pointAt(r, ms), dot = at(named('dot').ks.p, ms);
             expect(Math.hypot(dot[0] - x, dot[1] - y)).toBeLessThan(1);
         }
-        // Every track that is animated is back where the loop began. The slack is the field's own.
+        // Every track that is animated is back where the loop began. The slack is the field's own: up to 9, for how far a shape is turned.
         const tracks: Track[] = [];
         JSON.parse(text, (_key, v) => (v?.a === 1 && tracks.push(v), v));
-        for (const t of tracks) at(t, END_MS).forEach((v, n) => expect(Math.abs(v - at(t, END_MS + LOOP_MS)[n])).toBeLessThan(7));
+        // Android's player finds a layer's parent by number, and a layer without one is number 0: two alike lose their parents.
+        const numbers = layers.map((l) => l.ind);
+        expect(numbers.every(Number.isInteger)).toBe(true);
+        expect(new Set(numbers).size).toBe(layers.length);
+        for (const l of layers) if (l.nm !== 'tile' && l.nm !== 'null') expect(numbers).toContain(l.parent);
+        // Two keys at one time are 0 / 0 there.
+        for (const t of tracks) (t.k as { t: number }[]).reduce((was, k) => (expect(k.t).toBeGreaterThan(was), k.t), -1);
+        for (const t of tracks) at(t, END_MS).forEach((v, n) => expect(Math.abs(v - at(t, END_MS + LOOP_MS)[n])).toBeLessThanOrEqual(9));
         // What old phones must draw, and what is handed to the player.
         expect(named('field').shapes.length).toBeLessThanOrEqual(300);
-        expect(text.length).toBeLessThan(650_000);
+        expect(text.length).toBeLessThan(600_000);
         expect(text).not.toMatch(/null,|NaN|undefined/);
     });
 });

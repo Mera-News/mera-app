@@ -16,37 +16,41 @@ const FPS = 60;
 const frameOf = (ms: number) => (ms * FPS) / 1000;
 /** The last frame, which is the loop's first again. */
 const OP = frameOf(END_MS + LOOP_MS);
-const round = (v: number, d = 2) => Number(v.toFixed(d));
+// toFixed is ten times slower on a phone.
+const round = (v: number, d = 2) => { const p = 10 ** d; return Math.round(v * p) / p; };
 
-/** Drops every key that a straight line between its neighbours already gives, to within `slack`. */
-function thin(keys: Key[], slack: number): Key[] {
-    const out: Key[] = [keys[0]];
-    let from = 0;
-    while (from < keys.length - 1) {
-        const [t0, v0] = keys[from], lo = v0.map(() => -Infinity), hi = v0.map(() => Infinity);
-        let to = from + 1;
-        for (let n = from + 1; n < keys.length; n++) {
-            const [t, v] = keys[n], dt = t - t0;
-            if (v.every((x, i) => (x - v0[i]) / dt >= lo[i] && (x - v0[i]) / dt <= hi[i])) to = n;
-            let open = true;
-            v.forEach((x, i) => {
-                lo[i] = Math.max(lo[i], (x - slack - v0[i]) / dt);
-                hi[i] = Math.min(hi[i], (x + slack - v0[i]) / dt);
-                if (lo[i] > hi[i]) open = false;
-            });
-            if (!open) break;
+/** Which keys to keep: a straight line between two of them gives every one it passes, to within `slack`. A row per number of the value. */
+function thin(times: number[], rows: number[][], slack: number): number[] {
+    const out = [0], count = times.length, lo: number[] = [], hi: number[] = [];
+    for (let from = 0; from < count - 1;) {
+        let to = from + 1, open = true;
+        rows.forEach((_, c) => { lo[c] = -Infinity; hi[c] = Infinity; });
+        for (let n = from + 1; n < count && open; n++) {
+            const dt = times[n] - times[from], room = slack / dt;
+            let fits = true;
+            for (let c = 0; c < rows.length; c++) {
+                const row = rows[c], slope = (row[n] - row[from]) / dt;
+                let a = lo[c], b = hi[c];
+                if (slope < a || slope > b) fits = false;
+                if (slope - room > a) lo[c] = a = slope - room;
+                if (slope + room < b) hi[c] = b = slope + room;
+                if (a > b) open = false;
+            }
+            if (fits) to = n;
         }
-        out.push(keys[to]);
+        out.push(to);
         from = to;
     }
     return out;
 }
 const fixed = (v: number | number[]): Json => ({ a: 0, k: v });
-function track(keys: Key[], slack: number, digits = 2): Json {
-    const k = thin(keys, slack);
-    if (k.every(([, v]) => v.every((x, i) => Math.abs(x - k[0][1][i]) <= slack / 2))) return fixed(k[0][1].length === 1 ? round(k[0][1][0], digits) : k[0][1].map((x) => round(x, digits)));
-    return { a: 1, k: k.map(([t, v]) => ({ t: round(t), s: v.map((x) => round(x, digits)) })) };
+/** An animated value, or a fixed one if it never moves. */
+function moving(times: number[], rows: number[][], slack: number, digits: number, twice = false): Json {
+    const kept = thin(times, rows, slack), value = (n: number) => (twice ? [rows[0], rows[0]] : rows).map((row) => round(row[n], digits));
+    if (kept.every((n) => rows.every((row) => Math.abs(row[n] - row[0]) <= slack / 2))) return fixed(rows.length === 1 && !twice ? value(0)[0] : value(0));
+    return { a: 1, k: kept.map((n) => ({ t: round(times[n]), s: value(n) })) };
 }
+const track = (keys: Key[], slack: number, digits = 2) => moving(keys.map(([t]) => t), keys[0][1].map((_, c) => keys.map(([, v]) => v[c])), slack, digits);
 /** A value sampled once a frame over [a, b] ms, both ends included. */
 function sampled(a: number, b: number, value: (ms: number) => number[]): Key[] {
     const out: Key[] = [];
@@ -59,7 +63,14 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 
 const paint = (ty: 'fl' | 'st', color: Json, more?: Json): Json => ({ ty, c: color, o: fixed(100), ...more });
 /** Straight corners from "M x y L x y ..." */
 function polyline(d: string, closed = false): Json {
-    const v = [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]), o = v.map(() => [0, 0]);
+    const v: number[][] = [];
+    for (const m of d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)) {
+        const p = [Number(m[1]), Number(m[2])], a = v[v.length - 2], b = v[v.length - 1];
+        // Straight on from the two before: the corner between them is none.
+        if (a && Math.abs((b[0] - a[0]) * (p[1] - b[1]) - (b[1] - a[1]) * (p[0] - b[0])) < 0.02 * Math.hypot(p[0] - a[0], p[1] - a[1]) && (b[0] - a[0]) * (p[0] - b[0]) + (b[1] - a[1]) * (p[1] - b[1]) > 0) v.pop();
+        v.push(p);
+    }
+    const o = v.map(() => [0, 0]);
     return { ty: 'sh', ks: fixed({ c: closed, v, i: o, o } as never) };
 }
 function layer(nm: string, shapes: Json[], ks: Json, ip = 0, op = OP, parent?: number): Json {
@@ -76,40 +87,38 @@ const MOTES: Json[][] = (() => {
 })();
 
 function* field(s: Scene, r: Route, ink: string): Generator<void, Json[]> {
-    const f = emptyField(), n = GRID.kind.length, light = ink.toUpperCase() !== WHITE;
-    const at: Key[][] = [], size: Key[][] = [], alpha: Key[][] = [], turn: Key[][] = [], tint: number[] = [];
-    for (let i = 0; i < n; i++) { at.push([]); size.push([]); alpha.push([]); turn.push([]); tint.push(-1); }
-    const times: number[] = [];
-    for (let t = 0; t < 4300; t += 100 / 3) times.push(t);
-    for (let t = 4300; t < END_MS; t += 100) times.push(t);
-    for (let t = END_MS; t < END_MS + LOOP_MS; t += 200) times.push(t);
-    times.push(END_MS + LOOP_MS);
-    for (const t of times) {
-        const c = cameraAt(s, t), { y: cy, zoom } = fieldFrame(c);
-        fieldAt(s, r, t, c, f);
-        const frame = frameOf(t);
+    const f = emptyField(), n = GRID.kind.length, light = ink.toUpperCase() !== WHITE, rows = () => GRID.kind.map((): number[] => []);
+    const x = rows(), y = rows(), size = rows(), alpha = rows(), turn = rows(), tint = GRID.kind.map(() => -1), born = GRID.kind.map(() => -1);
+    const times: number[] = [], frames: number[] = [];
+    for (let t = 0; t <= END_MS + LOOP_MS; t += t < 4300 ? 50 : t < END_MS ? 100 : 200) times.push(t);
+    for (let k = 0; k < times.length; k++) {
+        const c = cameraAt(s, times[k]), { y: cy, zoom } = fieldFrame(c);
+        fieldAt(s, r, times[k], c, f);
+        frames.push(frameOf(times[k]));
         for (let i = 0; i < n; i++) {
             const on = f.size[i] > 0;
-            size[i].push([frame, [on ? (f.size[i] / zoom) * 10 : 0]]);
-            alpha[i].push([frame, [on ? f.alpha[i] * 100 : alpha[i].at(-1)?.[1][0] ?? 0]]);
-            turn[i].push([frame, [on ? (f.turn[i] * 180) / Math.PI : 0]]);
-            at[i].push([frame, on ? [(f.x[i] - s.cx) / zoom, (f.y[i] - cy) / zoom] : at[i].at(-1)?.[1] ?? [0, 0]]);
+            if (on && born[i] < 0) born[i] = k;
+            size[i].push(on ? (f.size[i] / zoom) * 10 : 0);
+            turn[i].push(on ? (f.turn[i] * 180) / Math.PI : 0);
+            // Out of sight it stays where it was.
+            alpha[i].push(on ? f.alpha[i] * 100 : k ? alpha[i][k - 1] : 0);
+            x[i].push(on ? (f.x[i] - s.cx) / zoom : k ? x[i][k - 1] : 0);
+            y[i].push(on ? (f.y[i] - cy) / zoom : k ? y[i][k - 1] : 0);
             // The last moment it is seen on the tile; past it a light page's shapes are ink.
-            if (on && f.onTile[i]) tint[i] = frame;
+            if (on && f.onTile[i]) tint[i] = frames[k];
         }
         yield;
     }
-    const out: Json[] = [];
+    const out: Json[] = [], white = rgb(WHITE), dark = rgb(ink);
     for (let i = 0; i < n; i++) {
         yield;
-        if (size[i].every(([, v]) => v[0] < 0.5)) continue;
-        const first = at[i].find((_, k) => size[i][k][1][0] > 0)![1];
-        for (let k = 0; k < at[i].length && !size[i][k][1][0]; k++) at[i][k] = [at[i][k][0], first];
-        const white = rgb(WHITE), dark = rgb(ink);
+        if (size[i].every((v) => v < 0.5)) continue;
+        x[i].fill(x[i][born[i]], 0, born[i]);
+        y[i].fill(y[i][born[i]], 0, born[i]);
         const color = !light || tint[i] >= OP ? fixed(white) : tint[i] < 0 ? fixed(dark) : track([[0, white], [tint[i], white], [tint[i] + 0.5, dark], [OP, dark]], 0.001, 3);
         const kind = GRID.kind[i];
         out.push(group([...MOTES[kind], kind % 2 ? paint('st', color, { w: fixed(1.6), lc: 1, lj: 1, ml: 4 }) : paint('fl', color, { r: 1 })], {
-            p: track(at[i], 1.1, 1), s: track(size[i].map(([t, v]) => [t, [v[0], v[0]]]), 6, 0), r: kind ? track(turn[i], 9, 0) : fixed(0), o: track(alpha[i], 3, 0),
+            p: moving(frames, [x[i], y[i]], 1.1, 1), s: moving(frames, [size[i]], 6, 0, true), r: kind ? moving(frames, [turn[i]], 9, 0) : fixed(0), o: moving(frames, [alpha[i]], 3, 0),
         }));
     }
     return out;
@@ -117,13 +126,14 @@ function* field(s: Scene, r: Route, ink: string): Generator<void, Json[]> {
 
 function* lottie(s: Scene, r: Route, ink: string): Generator<void, Json> {
     // The camera stands still from here on.
-    const { u } = s, moving = 3420;
-    const camera = (value: (c: Camera) => number[], slack: number, digits?: number) => track(sampled(0, moving, (t) => value(cameraAt(s, t))), slack, digits);
+    const { u } = s, still = 3420;
+    const camera = (value: (c: Camera) => number[], slack: number, digits?: number) => track(sampled(0, still, (t) => value(cameraAt(s, t))), slack, digits);
+    // The numbers of the first two layers.
     const CAMERA = 1, FIELD = 2;
     const line = (nm: string, d: string, g: { ip: number; op: number; trims: [Json, Json][]; color: Json; width: Json; cap: number }) =>
         layer(nm, g.trims.map(([a, b]) => group([polyline(d), { ty: 'tm', s: a, e: b, o: fixed(0), m: 1 }, paint('st', g.color, { w: g.width, lc: g.cap, lj: 2, ml: 4 })])), {}, g.ip, g.op, CAMERA);
 
-    const icon = (a: number) => track(sampled(a, moving, (t) => { const c = cameraAt(s, t); return [penWidth(c) / c.k]; }), 0.3);
+    const icon = (a: number) => track(sampled(a, still, (t) => { const c = cameraAt(s, t); return [penWidth(c) / c.k]; }), 0.3);
     const stroke = (g: Segment, n: number): Json => {
         const t0 = n ? timeAt(r, g.from) : 0, t1 = timeAt(r, g.from + g.length), pct = 100 / g.length, slack = Math.min(3, 60 / g.length);
         const head = sampled(t0, t1, (t) => [Math.min(100, Math.max(0, penAt(r, t) - g.from) * pct)]);
@@ -166,25 +176,26 @@ function* lottie(s: Scene, r: Route, ink: string): Generator<void, Json> {
         color: grown((x) => rgb(GREY).map((g) => mix(g, 1, x)), 0.01, 3), width: grown((x) => [mix(10, 16, x)], 0.1),
     });
     const dot = layer('dot', [group([{ ty: 'el', p: fixed([0, 0]), s: fixed([32, 32]) }, paint('fl', fixed(rgb(WHITE)), { r: 1 })])], {
-        p: track(sampled(0, REST_MS + 20, (t) => pointAt(r, penAt(r, t))), 0.5), s: track(sampled(0, 300, (t) => { const x = 100 * mix(0.3, 1, during(t, 0, 300, OUT)); return [x, x]; }), 1),
+        p: track(sampled(0, REST_MS + 20, (t) => pointAt(r, t)), 0.5), s: track(sampled(0, 300, (t) => { const x = 100 * mix(0.3, 1, during(t, 0, 300, OUT)); return [x, x]; }), 1),
     }, 0, OP, CAMERA);
     const tile = layer('tile', [group([curve(squircle(0, 0, 512)), paint('fl', fixed(rgb(TILE)), { r: 1 })])], {
         p: camera((c) => [c.x * u, c.y * u], 0.15), s: camera((c) => { const x = (tileHalf(s, c) / 5.12) * u; return [x, x]; }, 0.05, 3),
     });
-    const parent = (ind: number, ks: Json): Json => ({ ty: 3, ind, nm: 'null', ks: { o: fixed(0), r: fixed(0), a: fixed([0, 0]), ...ks }, ip: 0, op: OP, st: 0, bm: 0 });
+    const parent = (ks: Json): Json => ({ ty: 3, nm: 'null', ks: { o: fixed(0), r: fixed(0), a: fixed([0, 0]), ...ks }, ip: 0, op: OP, st: 0, bm: 0 });
     const shapes = yield* field(s, r, ink);
     return {
         v: '5.7.0', fr: FPS, ip: 0, op: OP, w: Math.ceil(s.width * u), h: Math.ceil(s.height * u), assets: [],
         layers: [
-            parent(CAMERA, { a: fixed([512, 512]), p: camera((c) => [c.x * u, c.y * u], 0.15), s: camera((c) => [c.k * 100 * u, c.k * 100 * u], 0.05, 3) }),
-            parent(FIELD, {
+            parent({ a: fixed([512, 512]), p: camera((c) => [c.x * u, c.y * u], 0.15), s: camera((c) => [c.k * 100 * u, c.k * 100 * u], 0.05, 3) }),
+            parent({
                 p: camera((c) => [s.cx * u, fieldFrame(c).y * u], 0.2),
                 s: camera((c) => { const z = 100 * u * fieldFrame(c).zoom; return [z, z]; }, 0.1, 3),
             }),
             dot, ...over, light, beam, ...links, ...cards,
             layer('field', shapes, {}, 0, OP, FIELD),
             tile,
-        ],
+            // Every layer needs its own number: Android's player keeps them by it, and leaves out a parent otherwise.
+        ].map((l, n) => ({ ...l, ind: n + 1 })),
     };
 }
 /** squircle's flat list as one closed Lottie path. */

@@ -159,7 +159,8 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     const [boxes, setBoxes] = useState<Partial<Record<Part, Box>>>({});
     const measure = (part: Part) => (e: LayoutChangeEvent) => {
         const { y, height } = e.nativeEvent.layout;
-        setBoxes((b) => (b[part]?.y === y && b[part]?.height === height ? b : { ...b, [part]: { y, height } }));
+        // A sign-in message moves the button up; the finished film has no more use for its place.
+        setBoxes((b) => ((b[part]?.y === y && b[part]?.height === height) || (part === 'button' && ended && b.button) ? b : { ...b, [part]: { y, height } }));
     };
     // One line as wide as the drawing's; below TITLE_MIN it wraps instead. `lines` is null until it fits.
     const [title, setTitle] = useState<{ size: number; lines: Line[] | null }>({ size: TITLE_SIZE, lines: null });
