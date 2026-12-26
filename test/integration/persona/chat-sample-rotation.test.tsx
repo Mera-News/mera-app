@@ -3,6 +3,7 @@
 import React from 'react';
 import { act, render, screen } from '@testing-library/react-native';
 
+import en from '@/lib/locales/en.json';
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { initI18nEn } from '@/test/helpers';
@@ -24,7 +25,8 @@ jest.mock('@/lib/motion-gate', () => ({
 }));
 let mockSet = 0;
 jest.mock('@/components/custom/floating-chat/chat-samples', () => ({
-    sampleLines: () => {
+    ...jest.requireActual('@/components/custom/floating-chat/chat-samples'),
+    sampleStories: () => {
         const set = mockSet++;
         return [0, 1, 2, 3, 4, 5].map((i) => `set${set} line${i}`);
     },
@@ -51,7 +53,7 @@ it.each([
 ])('shows the English example when %s, and does not ask over and over', async (_, answer) => {
     useAppLanguageStore.setState({ appLanguage: 'ar' });
     mockTranslate.mockImplementation(answer);
-    await render(<ChatSample kind="profile" />);
+    await render(<ChatSample kind="stories" />);
     await wait(2100);
     expect(lines()).toHaveLength(6);
     for (const line of lines()) expect(line).toMatch(/^set\d line\d$/);
@@ -61,16 +63,16 @@ it.each([
 
 it('at large text every line has one size and may wrap, and the growth is capped', async () => {
     mockWindow.fontScale = 3.1;
-    await render(<ChatSample kind="profile" />);
+    await render(<ChatSample kind="stories" />);
     await wait(1);
     for (const line of screen.getAllByTestId('chat-sample-line', { includeHiddenElements: true })) {
         expect(line.props).toMatchObject({ numberOfLines: 2, adjustsFontSizeToFit: false, maxFontSizeMultiplier: 1.4 });
     }
-    expect(screen.getByText('Example', { includeHiddenElements: true }).props.maxFontSizeMultiplier).toBe(1.4);
+    expect(screen.getByText('Example stories', { includeHiddenElements: true }).props.maxFontSizeMultiplier).toBe(1.4);
 });
 
 it('changes one fact every 1.8 s, so each stays 10.8 s, and keeps what it told a screen reader', async () => {
-    const view = await render(<ChatSample kind="profile" />);
+    const view = await render(<ChatSample kind="stories" />);
     await wait(1);
     const first = [0, 1, 2, 3, 4, 5].map((i) => `set0 line${i}`);
     expect(lines()).toEqual(first);
@@ -93,10 +95,26 @@ it('changes one fact every 1.8 s, so each stays 10.8 s, and keeps what it told a
 
 it('with motion off the whole set changes together, every 8 s', async () => {
     mockMotion.allowed = false;
-    await render(<ChatSample kind="profile" />);
+    await render(<ChatSample kind="stories" />);
     await wait(1);
     await wait(7900);
     expect(lines()[3]).toBe('set0 line3');
     await wait(200);
     expect(lines()).toEqual([0, 1, 2, 3, 4, 5].map((i) => `set1 line${i}`));
+});
+
+it('the profile example is the About me set: a setup starter and one of its endings, in the app language', async () => {
+    await render(<ChatSample kind="profile" />);
+    await wait(1);
+    const { starters, starterEnds } = en.sheets;
+    const all = Object.entries(starterEnds).flatMap(([key, ends]) =>
+        Object.values(ends).map((end) => starters[key as keyof typeof starters].replace('{blank}', end)),
+    );
+    expect(lines()).toHaveLength(6);
+    for (let i = 0; i < 6; i++) {
+        for (const line of lines()) expect(all).toContain(line);
+        expect(new Set(lines()).size).toBe(6);
+        await wait(1800);
+    }
+    expect(mockTranslate).not.toHaveBeenCalled();
 });

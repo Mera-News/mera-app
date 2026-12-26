@@ -3,7 +3,7 @@
 // scroll hook; reanimated's scroll handler is handed back as plain functions, and expo-router's segments
 // and the screen reader flag are native edges driven here.
 import React from 'react';
-import { AccessibilityInfo, Dimensions } from 'react-native';
+import { AccessibilityInfo } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { withSpring } from 'react-native-reanimated';
@@ -142,16 +142,14 @@ it('the follow tip goes with the Stories tab, before the next tab has reported a
   expect(screen.queryByText('meraButton.tooltipStories', { includeHiddenElements: true })).toBeNull();
 });
 
-// On a short phone the bubble lies over About you's example lines.
-it('leaves the hint off About you on a short phone only', async () => {
-  const window = Dimensions.get('window');
-  reportSurface('profile');
+// Elsewhere the bubble lies over that page's rows (Profile, Settings).
+it('shows the "tell Mera" hint on the Feed only; the button stays', async () => {
+  reportSurface('feed');
   await mountHost();
   await waitFor(() => expect(tip()).toBeTruthy());
-  await act(async () => Dimensions.set({ window: { ...window, width: 375, height: 667 } }));
-  expect(tip()).toBeNull();
-  expect(button()).toBeTruthy();
-  await act(async () => reportSurface('feed'));
-  expect(tip()).toBeTruthy();
-  await act(async () => Dimensions.set({ window }));
+  for (const page of ['profile', 'settings'] as const) {
+    await act(async () => reportSurface(page));
+    expect(tip()).toBeNull();
+    expect(button()).toBeTruthy();
+  }
 });

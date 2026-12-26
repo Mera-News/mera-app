@@ -4,7 +4,7 @@
 // up and in, so one person slowly becomes another. With motion off (Lite, Reduce Motion) the whole set
 // fades slowly instead. It takes no touch itself: the host wraps it in the tap that opens the chat.
 
-import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
+import { BLANK_TOKEN, SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { usePageActive } from '@/components/custom/nav/page-active';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { useMotionAllowed } from '@/lib/motion-gate';
@@ -15,7 +15,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, FadeIn, FadeOut, Keyframe, ReduceMotion } from 'react-native-reanimated';
-import { sampleLines, type ChatSampleKind } from './chat-samples';
+import { sampleProfile, sampleStories, type ChatSampleKind } from './chat-samples';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 /** One fact changes this often; with six, each stays 10.8 s. */
@@ -63,7 +63,7 @@ async function inAppLanguage(lines: string[], lang: string): Promise<string[]> {
 }
 
 export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const colors = useColors();
   const lang = useAppLanguageStore((s) => s.appLanguage);
   // `gen` counts a row's changes: a new key is what fades the old line out and the new one in.
@@ -85,7 +85,7 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
     if (!looking) return;
     let alive = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const of = `${kind}:${lang}`;
+    const of = `${kind}:${lang}:${i18n.language}`;
     // A different first sample each open.
     if (seed.current === 0) seed.current = Date.now() % 100000;
     const next = (delay: number) => {
@@ -93,7 +93,13 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
         let set = queue.current?.of === of ? queue.current : null;
         if (!set) {
           seed.current += 97;
-          const lines = await inAppLanguage(sampleLines(kind, seed.current), lang);
+          // The profile lines come worded from the dictionary; only story names need the translator.
+          const lines =
+            kind === 'profile'
+              ? sampleProfile(seed.current).map(({ start, end }) =>
+                  t(`sheets.starters.${start}`).replace(BLANK_TOKEN, t(`sheets.starterEnds.${start}.${end}` as never) as string),
+                )
+              : await inAppLanguage(sampleStories(seed.current), lang);
           if (!alive) return;
           set = { lines, step: 0, of };
         }
@@ -123,7 +129,7 @@ export default function ChatSample({ kind }: { kind: ChatSampleKind }) {
       alive = false;
       clearTimeout(timer);
     };
-  }, [kind, lang, looking, motion]);
+  }, [kind, lang, looking, motion, t, i18n.language]);
 
   // Each row keeps its height, so nothing below ever moves. At large text a row is two lines and wraps,
   // so every line keeps one size and none is cut; at normal size a long line shrinks to its one line.

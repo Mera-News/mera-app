@@ -11,22 +11,11 @@ import { useTranslation } from 'react-i18next';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { BLANK_TOKEN, SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { lineMotion } from '@/components/custom/floating-chat/ChatSample';
+import { STARTERS } from '@/components/custom/floating-chat/chat-samples';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
-const KEYS = [
-    'sheets.starters.travel',
-    'sheets.starters.commute',
-    'sheets.starters.have',
-    'sheets.starters.drive',
-    'sheets.starters.club',
-    'sheets.starters.fly',
-    'sheets.starters.phone',
-    'sheets.starters.train',
-    'sheets.starters.grow',
-    'sheets.starters.work',
-    'sheets.starters.study',
-] as const;
+const KEYS = STARTERS.map((s) => `sheets.starters.${s}` as const);
 /** Asked only while no home is on file. */
 const LIVE = 'onboarding.v2.country.sentence';
 type StarterKey = (typeof KEYS)[number] | typeof LIVE;
