@@ -9,6 +9,13 @@ import { APEX_Y, CARD_PITCH, CARD_ROWS, DOT, STILL_CARD_COLUMNS } from '@/compon
 
 /** The film's end, then one seamless loop. */
 export const END_MS = 5000;
+export const FPS = 60;
+/**
+ * Moments of the film that between them use every shader it needs. The clock begins one frame below zero for
+ * each, and there the canvas draws the moment under the first picture, which hides it. Metal compiles a shader
+ * on the main thread, half a second for the first ones: so it does that before the film and not in it.
+ */
+export const WARM_UP = [100, 400, 1500, 2000, 2700, 3200, 3900, 4800];
 export const LOOP_MS = 8000;
 /** The button and the legal lines answer from here. */
 export const BUTTON_MS = 4000;
@@ -72,8 +79,9 @@ const RING: Bezier = [0.12, 0.42, 0.5, 1];
 export const CLOSE_MS = 2960;
 export const REST_MS = 3200;
 const ZOOM = [2330, 3400] as const;
-const SINK_AT = [CLOSE_MS - 20, 4050] as const;
-export const OPEN_AT = [3960, 4460] as const;
+const SINK_AT = [CLOSE_MS - 20, BUTTON_MS] as const;
+/** The line opens into the button, which is whole when it starts to answer. */
+export const OPEN_AT = [BUTTON_MS - 280, BUTTON_MS] as const;
 
 // ── The page ────────────────────────────────────────────────────────────────
 
@@ -81,6 +89,8 @@ export const OPEN_AT = [3960, 4460] as const;
 const K0 = 1.5, K1 = 0.75, K2 = 204 / 1024, WALL_Y = 322;
 export const ICON_Y = 282;
 const FIELD_Y = 425;
+/** The first frame's dot, in the middle of the page. */
+export const START_DOT = { y: FIELD_Y, r: 16 * 0.3 * K0 };
 /** The title's top while the page is still inside the tile, and the room from its box to its line. */
 const TITLE_START_TOP = 644, LINE_GAP = 7;
 
@@ -263,7 +273,13 @@ export function writtenAt(s: Scene, pen: { times: number[]; xs: number[] }, t: n
     return clamp((s.rtl ? s.title.x + s.title.width - x : x - s.title.x) / s.title.width);
 }
 
-/** How far, in points, the title's window slides aside to hide what the pen has not uncovered yet. */
+/** A title of several lines is written one line after the other. */
+export function lineWritten(written: number, index: number, count: number): number {
+    'worklet';
+    return clamp(written * count - index);
+}
+
+/** How far, in points, a title line's window slides aside to hide what the pen has not uncovered yet. */
 export function titleSlide(s: Scene, written: number): number {
     'worklet';
     if (written >= 1) return 0;

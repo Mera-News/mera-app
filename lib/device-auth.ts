@@ -783,8 +783,9 @@ function classify(error: unknown): DeviceSignInResult {
     });
     return { status: 'failed', reason: 'attestation-unavailable' };
   }
-  if (error instanceof TypeError) {
-    // fetch rejects with TypeError on transport failure (offline, DNS).
+  if (error instanceof TypeError || (error instanceof Error && error.message.startsWith('fetch failed'))) {
+    // Transport failure (offline, DNS): a TypeError from React Native's fetch, while
+    // Expo's, the global one, rejects with its own unexported FetchError.
     return { status: 'failed', reason: 'network' };
   }
 

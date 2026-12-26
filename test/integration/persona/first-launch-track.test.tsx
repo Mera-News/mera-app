@@ -78,6 +78,17 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     expect(router.replace).toHaveBeenCalledWith('/logged-in');
 });
 
+it('builds the welcome page under the language list, out of reach until Continue', async () => {
+    await render(<AuthScreen />);
+    await screen.findByTestId('auth-language-stage', undefined, { timeout: 3000 });
+    await screen.findByTestId('auth-disclaimer', { includeHiddenElements: true });
+    expect(screen.queryByTestId('auth-disclaimer')).toBeNull();
+    expect(screen.queryByTestId('consent-accept')).toBeNull();
+    await fireEvent.press(screen.getByTestId('auth-language-en'));
+    await fireEvent.press(await screen.findByTestId('auth-language-continue'));
+    expect(await screen.findByTestId('consent-accept')).toBeTruthy();
+});
+
 it('a failed sign-in shows the line and Try again, and the retry signs in', async () => {
     let attempts = 0;
     server.use(

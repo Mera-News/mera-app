@@ -1,12 +1,13 @@
-// The welcome film's last frame as one still Svg: what Reduce Motion, Lite and a phone where Skia does
-// not draw see. Decoration only, so no screen reader reads it.
+// The welcome film's first and last frames as still Svgs. The last is what Reduce Motion, Lite and a phone
+// where Skia does not draw see; the first stands in until the canvas has drawn. Decoration only, so no
+// screen reader reads them.
 import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 import Svg, { Circle, G, Path, Rect, ClipPath } from 'react-native-svg';
 
 import { CARD_ROWS, DOT, HEX_D, SPOTLIGHT_D, STILL_CARD_COLUMNS } from '@/components/custom/mera-logo-geometry';
 
-import { cameraAt, emptyField, END_MS, fieldAt, GREY, GRID, placed, squircle, tileHalf, TILE, WHITE, type Scene } from './welcome-film';
+import { cameraAt, emptyField, END_MS, fieldAt, GREY, GRID, placed, squircle, START_DOT, tileHalf, TILE, WHITE, type Scene } from './welcome-film';
 
 export const squirclePath = (cx: number, cy: number, half: number): string => {
     const p = squircle(cx, cy, half);
@@ -17,9 +18,9 @@ export const squirclePath = (cx: number, cy: number, half: number): string => {
 };
 
 /** One path per step of brightness, so a few dozen views draw the few hundred shapes. */
-function fieldPaths(scene: Scene): { alpha: string; d: string }[] {
+function fieldPaths(scene: Scene, t: number): { alpha: string; d: string }[] {
     const f = emptyField(), byAlpha = new Map<string, string>();
-    fieldAt(scene, null, END_MS, cameraAt(scene, END_MS), f);
+    fieldAt(scene, null, t, cameraAt(scene, t), f);
     GRID.kind.forEach((kind, n) => {
         if (!f.size[n]) return;
         const alpha = f.alpha[n].toFixed(2);
@@ -30,7 +31,7 @@ function fieldPaths(scene: Scene): { alpha: string; d: string }[] {
 
 /** `field` off: only the icon, under the live canvas, in case that canvas stays empty. */
 export default function WelcomeStill({ scene, ink, field }: { scene: Scene; ink: string; field: boolean }) {
-    const paths = useMemo(() => (field ? fieldPaths(scene) : []), [scene, field]);
+    const paths = useMemo(() => (field ? fieldPaths(scene, END_MS) : []), [scene, field]);
     const c = cameraAt(scene, END_MS);
     return (
         <Svg
@@ -57,6 +58,17 @@ export default function WelcomeStill({ scene, ink, field }: { scene: Scene; ink:
                 <Path d={HEX_D} stroke={WHITE} strokeWidth="24" strokeLinejoin="round" />
                 <Circle cx={DOT.x} cy={DOT.y} r={DOT.r} fill={WHITE} />
             </G>
+        </Svg>
+    );
+}
+
+/** The film at 0: the page inside the tile, the field and the dot. */
+export function WelcomeStart({ scene }: { scene: Scene }) {
+    const paths = useMemo(() => fieldPaths(scene, 0), [scene]);
+    return (
+        <Svg style={styles.layer} width={scene.width * scene.u} height={scene.height * scene.u} viewBox={`0 0 ${scene.width} ${scene.height}`}>
+            {paths.map(({ alpha, d }) => <Path key={alpha} d={d} fill={WHITE} fillOpacity={alpha} fillRule="evenodd" />)}
+            <Circle cx={scene.cx} cy={START_DOT.y} r={START_DOT.r} fill={WHITE} />
         </Svg>
     );
 }

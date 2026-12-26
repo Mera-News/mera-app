@@ -29,7 +29,7 @@ it('every key it can return exists in en.json', () => {
 
 describe('deviceFailureKey', () => {
     it.each([
-        ['network', 'auth.phoneCheckTemporary'],
+        ['network', 'errors.networkError'],
         ['attestation-unavailable', 'auth.phoneCheckTemporary'],
         ['attestation-denied', 'auth.deviceSignInDenied'],
         ['unknown', 'auth.deviceSignInFailed'],
