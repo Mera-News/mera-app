@@ -92,6 +92,44 @@ describe('a RevenueCat tier rise lifts the read hold', () => {
         expect(fetchSpy.mock.calls.length).toBe(before + 1);
     });
 
+    it('a webhook minutes late: looks every 60s until the server has the plan, then stops', async () => {
+        fakeClock(NOW);
+        await heldOnStarter();
+        useSubscriptionStore.getState().setCustomerInfo(FREE);
+        useSubscriptionStore.getState().setCustomerInfo(INDIVIDUAL);
+        await jest.advanceTimersByTimeAsync(3 * STORE_RISE_RESYNC_MS + 1_000);
+        expect(isReadHeld()).toBe(true);
+        expect(fetchSpy).toHaveBeenCalledTimes(4);
+
+        setScenario({ tier: 'individual', readingUsed: 0.2 });
+        await jest.advanceTimersByTimeAsync(STORE_RISE_RESYNC_MS);
+        await waitFor(() => expect(isReadHeld()).toBe(false));
+        await jest.advanceTimersByTimeAsync(5 * STORE_RISE_RESYNC_MS);
+        expect(fetchSpy).toHaveBeenCalledTimes(5);
+    });
+
+    it('a webhook that never lands: ten more looks after the second one, no more', async () => {
+        fakeClock(NOW);
+        await heldOnStarter();
+        useSubscriptionStore.getState().setCustomerInfo(FREE);
+        useSubscriptionStore.getState().setCustomerInfo(INDIVIDUAL);
+        await jest.advanceTimersByTimeAsync(20 * STORE_RISE_RESYNC_MS);
+        expect(fetchSpy).toHaveBeenCalledTimes(2 + 10);
+    });
+
+    it('a sign-out or account change between two looks ends them', async () => {
+        fakeClock(NOW);
+        await heldOnStarter();
+        useSubscriptionStore.getState().setCustomerInfo(FREE);
+        useSubscriptionStore.getState().setCustomerInfo(INDIVIDUAL);
+        await jest.advanceTimersByTimeAsync(2 * STORE_RISE_RESYNC_MS + 1_000);
+        expect(fetchSpy).toHaveBeenCalledTimes(3);
+        useSubscriptionStore.getState().reset();
+        useSubscriptionStore.getState().setCustomerInfo(INDIVIDUAL);
+        await jest.advanceTimersByTimeAsync(5 * STORE_RISE_RESYNC_MS);
+        expect(fetchSpy).toHaveBeenCalledTimes(3);
+    });
+
     it('the cold start reads nothing extra: the first payload and the anonymous-to-identified step', async () => {
         fakeClock(NOW);
         await heldOnStarter();

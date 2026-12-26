@@ -118,6 +118,26 @@ describe('how long it is used', () => {
         expect(hits(seen, '/token')).toBe(2);
     });
 
+    it('a decoder that wants padded base64 reads the life of a token of any length', async () => {
+        const real = globalThis.atob;
+        const strict = jest.spyOn(globalThis, 'atob').mockImplementation((text) => {
+            if (text.length % 4 || /[-_]/.test(text)) throw new Error('not base64');
+            return real(text);
+        });
+        try {
+            const seen = await signedIn((n) => mintJwt({ id: 'x'.repeat(n + 1) }));
+            for (let length = 1; length <= 3; length += 1) {
+                await tokenId();
+                await pass(MIN);
+                expect(await tokenId()).toBe('x'.repeat(length));
+                expect(hits(seen, '/token')).toBe(length);
+                invalidateJwtCache();
+            }
+        } finally {
+            strict.mockRestore();
+        }
+    });
+
     it('an unreadable token is still handed out, for 30 seconds', async () => {
         const seen = await signedIn(() => 'opaque');
         expect(await getJwtToken()).toBe('opaque');

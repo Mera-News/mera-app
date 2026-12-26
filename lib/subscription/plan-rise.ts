@@ -58,8 +58,10 @@ export function noteBillingTier(tier: string | null | undefined): void {
   void setReadHold({ resetAt: null });
 }
 
-/** The second look after a store-side rise: the webhook that tells the server can lag the store. */
+/** Between looks after a store-side rise: the webhook that tells the server can lag the store. */
 export const STORE_RISE_RESYNC_MS = 60_000;
+/** Looks after the second one, while the server is still behind. A sandbox purchase never reaches production. */
+const STORE_RISE_MORE_LOOKS = 10;
 let resyncTimer: ReturnType<typeof setTimeout> | null = null;
 
 function forceEntitlementSync(): void {
@@ -69,22 +71,36 @@ function forceEntitlementSync(): void {
   void syncEntitlement({ force: true });
 }
 
+function storeOutranksServer(): boolean {
+  // Lazy: the subscription store imports this module.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { useSubscriptionStore } = require('@/lib/stores/subscription-store') as typeof import('@/lib/stores/subscription-store');
+  const { tier, serverTier } = useSubscriptionStore.getState();
+  return tierMultiplier(tier) > tierMultiplier(serverTier);
+}
+
+function lookAgain(more: number): void {
+  resyncTimer = setTimeout(() => {
+    resyncTimer = null;
+    if (more > 0 && !storeOutranksServer()) return;
+    forceEntitlementSync();
+    if (more < STORE_RISE_MORE_LOOKS) lookAgain(more + 1);
+  }, STORE_RISE_RESYNC_MS);
+}
+
 /**
  * RevenueCat reports a higher plan than it did a moment ago (a purchase, an
  * offer code, a grant). Only a billing read can end the read hold and the
- * server decides the tier, so read it now and once more after
- * `STORE_RISE_RESYNC_MS`. One pending second look at a time.
+ * server decides the tier, so read it now, once more after `STORE_RISE_RESYNC_MS`,
+ * and on from there while the server is behind the store. One pending look at a time.
  */
 export function noteStoreTierRise(): void {
   forceEntitlementSync();
   cancelStoreTierResync();
-  resyncTimer = setTimeout(() => {
-    resyncTimer = null;
-    forceEntitlementSync();
-  }, STORE_RISE_RESYNC_MS);
+  lookAgain(0);
 }
 
-/** Drops a pending second look (logout or account switch). */
+/** Drops the pending look, and with it the rest (logout or account switch). */
 export function cancelStoreTierResync(): void {
   if (resyncTimer) clearTimeout(resyncTimer);
   resyncTimer = null;

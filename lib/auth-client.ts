@@ -155,7 +155,8 @@ function keepJwt(token: string, askedAt: number): KeptJwt {
     let tier: string | null = null;
     let life = DOUBTFUL_KEPT_MS;
     try {
-        const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const claims = JSON.parse(atob(part.padEnd(Math.ceil(part.length / 4) * 4, '=')));
         const ms = (claims.exp - claims.iat) * 1000;
         if (typeof claims.tier === 'string' && ms > 0) {
             tier = claims.tier;
