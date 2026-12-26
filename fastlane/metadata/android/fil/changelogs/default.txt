@@ -1,6 +1,4 @@
-• Mas magagandang mungkahi ng mga kuwentong puwedeng sundan
-• Gamit ang Mera AI, piliin kung kailan dapat magsimulang dumating ang mga kuwento tungkol sa paparating na biyahe o event
-• Tingnan sa Tuklasin kung ilang publikasyon ang nag-uulat tungkol sa isang kuwento
-• Sa Libre, bumubukas na ngayon ang app sa Mga Kuwento. Baguhin ito sa Mga setting, sa ilalim ng Pagpapakita.
-• Humingi ng tulong sa Reddit mula sa menu ng Suporta
-• Mas makinis na itsura at mga pag-aayos ng bug
+• Idagdag ang iyong bayan sa Tuklasin, katabi ng mga bansa at publikasyon
+• Pindutin nang matagal ang isang tab sa Tuklasin at hilahin ito sa bagong puwesto
+• Mas buo at mas maaasahan na ang pagsasalin ng mga pahina sa web
+• Mula na sa mga totoong ulo ng balita ang mga mungkahing kuwento habang nagta-type ka

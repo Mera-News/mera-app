@@ -1,6 +1,4 @@
-• Meilleures suggestions d'actualités à suivre
-• Avec Mera AI, choisissez quand les actualités sur un prochain voyage ou événement doivent commencer
-• Voyez combien de publications couvrent une actualité dans Explorer
-• Avec le forfait Gratuit, l'app s'ouvre désormais sur Actualités. Modifiez-le dans Paramètres, sous Affichage
-• Demandez de l'aide sur Reddit depuis le menu Assistance
-• Un aspect plus fluide et des corrections de bugs
+• Ajoutez votre ville à Explorer, à côté des pays et des publications
+• Maintenez un onglet dans Explorer et faites-le glisser vers un nouvel emplacement
+• Les pages web se traduisent de manière plus complète et plus fiable
+• Les suggestions d'actualités pendant que vous tapez proviennent désormais de vrais titres

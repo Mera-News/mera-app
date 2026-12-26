@@ -1,6 +1,4 @@
-• Saran cerita yang lebih baik untuk diikuti
-• Dengan Mera AI, pilih tanggal mulai cerita tentang perjalanan atau acara yang akan datang
-• Lihat berapa banyak publikasi yang memberitakan sebuah cerita di Jelajahi
-• Di paket Gratis, aplikasi kini dibuka di Cerita. Ubah di Pengaturan, pada bagian Tampilan
-• Minta bantuan di Reddit dari menu Dukungan
-• Tampilan yang lebih halus dan perbaikan bug
+• Tambahkan kota Anda ke Jelajahi, di samping negara dan publikasi
+• Tahan sebuah tab di Jelajahi lalu seret ke tempat baru
+• Halaman web diterjemahkan lebih lengkap dan lebih andal
+• Saran cerita saat Anda mengetik kini berasal dari judul berita sungguhan

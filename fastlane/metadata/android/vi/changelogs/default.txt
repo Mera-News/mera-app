@@ -1,6 +1,4 @@
-• Gợi ý tốt hơn về những câu chuyện để theo dõi
-• Với Mera AI, chọn thời điểm bắt đầu nhận tin về chuyến đi hoặc sự kiện sắp tới
-• Xem có bao nhiêu báo đưa tin về một câu chuyện trong Khám phá
-• Ở gói Miễn phí, ứng dụng giờ mở ở Câu chuyện. Đổi trong Cài đặt, mục Hiển thị
-• Nhờ hỗ trợ trên Reddit từ menu Hỗ trợ
-• Giao diện mượt mà hơn và sửa lỗi
+• Thêm thị trấn của bạn vào Khám phá, bên cạnh quốc gia và báo chí
+• Nhấn giữ một thẻ trong Khám phá, rồi kéo đến vị trí mới
+• Trang web được dịch đầy đủ hơn và ổn định hơn
+• Gợi ý câu chuyện khi bạn đang gõ nay được lấy từ các tiêu đề tin thật

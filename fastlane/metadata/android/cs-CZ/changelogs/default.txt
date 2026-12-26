@@ -1,6 +1,4 @@
-• Lepší návrhy příběhů, které můžete sledovat
-• S Mera AI si vyberte, kdy mají začít přicházet příběhy o připravované cestě nebo události
-• V sekci Prozkoumat uvidíte, kolik publikací o příběhu informuje
-• Ve verzi Zdarma se aplikace nyní otevírá na Příbězích. Změňte to v Nastavení v části Zobrazení
-• Požádejte o pomoc na Redditu prostřednictvím nabídky Podpora
-• Plynulejší vzhled a opravy chyb
+• Přidejte své město do sekce Prozkoumat vedle zemí a médií
+• Podržte záložku v sekci Prozkoumat a přetáhněte ji na nové místo
+• Webové stránky se překládají úplněji a spolehlivěji
+• Návrhy příběhů při psaní nyní pocházejí ze skutečných titulků

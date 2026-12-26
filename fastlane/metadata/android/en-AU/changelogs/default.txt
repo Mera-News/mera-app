@@ -1,6 +1,4 @@
-• Better suggestions for stories to follow
-• With Mera AI, choose when stories about a coming trip or event should start
-• See how many publications cover a story in Explore
-• On Free, the app now opens on Stories. Change it in Settings, under Display
-• Ask for help on Reddit from the support menu
-• A smoother look and bug fixes
+• Add your town to Explore, next to countries and publications
+• Hold a tab in Explore and drag it to a new place
+• Web pages translate more fully and more reliably
+• Story suggestions as you type now come from real headlines

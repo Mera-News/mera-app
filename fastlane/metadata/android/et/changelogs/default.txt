@@ -1,6 +1,4 @@
-• Paremad soovitused jälgitavate lugude kohta.
-• Mera AI abil vali, millal peaksid algama lood eelseisva reisi või sündmuse kohta.
-• Vaata rakenduse jaotisest Avasta, mitu väljaannet mingit lugu kajastab.
-• Tasuta versioonis avaneb rakendus nüüd lehel Lood. Muuda seda seadetes jaotises Kuvar.
-• Küsi abi Redditis menüüst Tugi.
-• Sujuvam välimus ja veaparandused.
+• Lisa oma linn jaotisse Avasta riikide ja väljaannete kõrvale
+• Hoia jaotises Avasta sakki all ja lohista see uude kohta
+• Veebilehed tõlgitakse täielikumalt ja usaldusväärsemalt
+• Lugude soovitused kirjutamise ajal pärinevad nüüd päris pealkirjadest

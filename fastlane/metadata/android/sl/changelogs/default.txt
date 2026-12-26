@@ -1,6 +1,4 @@
-• Boljši predlogi zgodb, ki jim lahko sledite
-• Z Mera AI izberite, kdaj naj se začnejo zgodbe o prihajajočem potovanju ali dogodku
-• V Raziskuj poglejte, koliko medijev poroča o zgodbi
-• Pri načrtu Brezplačno se aplikacija zdaj odpre v Zgodbah. To spremenite v Nastavitvah, v razdelku Prikaz.
-• Pomoč na Redditu poiščite v meniju Podpora
-• Bolj gladek videz in odprave napak
+• V razdelek Raziskuj dodajte svoj kraj, poleg držav in publikacij
+• Pridržite zavihek v razdelku Raziskuj in ga povlecite na novo mesto
+• Spletne strani se prevajajo popolneje in zanesljiveje
+• Predlogi zgodb med tipkanjem zdaj izhajajo iz resničnih naslovov novic

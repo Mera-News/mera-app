@@ -1,6 +1,4 @@
-• Lepsze propozycje historii do śledzenia
-• Z Mera AI wybierz, od kiedy mają zacząć się pojawiać historie o zbliżającej się podróży lub wydarzeniu
-• Zobacz w Odkrywaj, ile publikacji relacjonuje daną historię
-• W planie Darmowy aplikacja otwiera się teraz na karcie Historie. Zmienisz to w Ustawieniach, w sekcji Wyświetlacz.
-• Zapytaj o pomoc na Reddit w menu Pomoc
-• Płynniejszy wygląd i poprawki błędów
+• Dodaj swoje miasto do Odkrywaj, obok krajów i publikacji
+• Przytrzymaj kartę w Odkrywaj i przeciągnij ją w nowe miejsce
+• Tłumaczenie stron internetowych jest teraz pełniejsze i bardziej niezawodne
+• Podpowiedzi historii podczas pisania pochodzą teraz z prawdziwych nagłówków

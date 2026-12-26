@@ -1,6 +1,4 @@
-• Mapendekezo bora ya habari za kufuata
-• Ukiwa na Mera AI, chagua tarehe ambayo habari kuhusu safari au tukio lijalo zitaanza kufika
-• Tazama idadi ya vyombo vya habari vinavyoripoti habari fulani katika Gundua
-• Kwenye mpango wa Bure, programu sasa hufunguka kwenye Habari. Badilisha kwenye Mipangilio, chini ya Onyesho.
-• Omba msaada kwenye Reddit kupitia menyu ya Msaada
-• Mwonekano laini zaidi na marekebisho ya hitilafu
+• Ongeza mji wako kwenye Gundua, kando ya nchi na vyombo vya habari
+• Shikilia kichupo katika Gundua na ukiburute hadi mahali papya
+• Kurasa za wavuti hutafsiriwa kikamilifu zaidi na kwa uhakika zaidi
+• Mapendekezo ya habari unapoandika sasa yanatokana na vichwa halisi vya habari

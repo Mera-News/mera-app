@@ -1,6 +1,4 @@
-• Labāki ieteikumi sekojamiem stāstiem.
-• Ar Mera AI izvēlieties, no kura datuma sākt rādīt stāstus par gaidāmu braucienu vai notikumu.
-• Sadaļā Pārlūkot redziet, cik izdevumi par stāstu ziņo.
-• Bezmaksas plānā lietotne tagad atveras sadaļā Stāsti. Mainīt to var sadaļā Iestatījumi, apakšsadaļā Attēlojums.
-• Jautājiet palīdzību Reddit no izvēlnes Atbalsts.
-• Vienmērīgāks izskats un kļūdu labojumi.
+• Pievienojiet savu pilsētu sadaļai Pārlūkot līdzās valstīm un izdevumiem
+• Turiet nospiestu cilni sadaļā Pārlūkot un velciet to uz jaunu vietu
+• Tīmekļa lapas tiek tulkotas pilnīgāk un uzticamāk
+• Stāstu ieteikumi rakstīšanas laikā tagad tiek veidoti no īstiem virsrakstiem

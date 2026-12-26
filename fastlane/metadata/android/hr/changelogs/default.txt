@@ -1,6 +1,4 @@
-• Bolji prijedlozi priča koje možeš pratiti
-• Uz Mera AI odaberi kada da počnu priče o nadolazećem putovanju ili događaju
-• Pogledaj koliko publikacija izvještava o nekoj priči u Istraži
-• Na planu Besplatni aplikacija se sada otvara na Pričama. Promijeni to u Postavkama, pod Prikaz
-• Zatraži pomoć na Redditu iz izbornika Podrška
-• Glađi izgled i ispravci grešaka
+• Dodaj svoj grad u Istraži, uz države i publikacije
+• Drži karticu u Istraži i povuci je na novo mjesto
+• Web stranice se prevode potpunije i pouzdanije
+• Prijedlozi priča dok tipkaš sada dolaze iz stvarnih naslova

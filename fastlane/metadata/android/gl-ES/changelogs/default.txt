@@ -1,6 +1,4 @@
-• Mellores suxestións de historias para seguir
-• Con Mera AI, escolle cando deben comezar as historias sobre unha viaxe ou evento próximo
-• Mira cantas publicacións cobren unha historia en Explorar
-• No plan Gratuíto, a app ábrese agora en Historias. Cámbiao en Axustes, baixo Pantalla
-• Pide axuda en Reddit desde o menú de Asistencia
-• Un aspecto máis suave e corrección de erros
+• Engade a túa localidade a Explorar, xunto aos países e ás publicacións
+• Mantén premida unha lapela en Explorar e arrástraa a un novo lugar
+• As páxinas web tradúcense de forma máis completa e fiable
+• As suxestións de historias mentres escribes agora proveñen de titulares reais

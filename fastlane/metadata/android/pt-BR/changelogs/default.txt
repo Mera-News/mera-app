@@ -1,6 +1,4 @@
-• Melhores sugestões de histórias para seguir
-• Com o Mera AI, escolha a partir de quando as notícias sobre uma viagem ou evento futuro começam a chegar
-• Veja em Explorar quantas publicações cobrem uma notícia
-• No plano Gratuito, o app agora abre em Histórias. Altere em Configurações, em Exibição
-• Peça ajuda no Reddit pelo menu Suporte
-• Visual mais suave e correções de erros
+• Adicione sua cidade em Explorar, ao lado de países e publicações
+• Segure uma aba em Explorar e arraste-a para um novo lugar
+• Páginas da web são traduzidas de forma mais completa e confiável
+• As sugestões de histórias enquanto você digita agora vêm de manchetes reais

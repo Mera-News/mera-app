@@ -1,6 +1,4 @@
-• Parempia ehdotuksia seurattaviin juttuihin
-• Mera AI:n avulla voit valita, milloin tulevaa matkaa tai tapahtumaa koskevat jutut alkavat
-• Tutustu-kohdasta näet, kuinka monta julkaisua uutisoi jutusta
-• Ilmaisella paketilla sovellus avautuu nyt Juttuihin. Voit vaihtaa tämän Asetukset-valikon Näyttö-kohdasta.
-• Pyydä apua Redditissä Tuki-valikosta
-• Sujuvampi ulkoasu ja virheenkorjauksia
+• Lisää kaupunkisi Tutustu-osioon maiden ja julkaisujen viereen
+• Paina Tutustu-osion välilehteä pitkään ja vedä se uuteen paikkaan
+• Verkkosivut käännetään kattavammin ja luotettavammin
+• Kirjoittaessa näkyvät juttuehdotukset perustuvat nyt oikeisiin uutisotsikoihin
