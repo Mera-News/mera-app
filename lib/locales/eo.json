@@ -64,8 +64,8 @@
       "privacy": "Privateca politiko",
       "terms": "Uzkondiĉoj",
       "faq": "Oftaj demandoj",
-      "deviceId": "La identigilo de ĉi tiu telefono estas uzata por gardi vian konton sekura.",
-      "protected": "Protektita per {{protocol}}"
+      "protected": "Protektita per {{protocol}}",
+      "welcome": "Bonvenon al Mera News"
     }
   },
   "account": {

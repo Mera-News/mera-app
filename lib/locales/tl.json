@@ -64,8 +64,8 @@
       "privacy": "Patakaran sa privacy",
       "terms": "Mga tuntunin ng paggamit",
       "faq": "FAQ",
-      "deviceId": "Ginagamit ang ID ng telepono na ito para mapanatiling ligtas ang account mo.",
-      "protected": "Protektado ng {{protocol}}"
+      "protected": "Protektado ng {{protocol}}",
+      "welcome": "Maligayang pagdating sa Mera News"
     }
   },
   "account": {

@@ -64,8 +64,8 @@
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "faq": "FAQ",
-      "deviceId": "This phone's ID is used to keep your account safe.",
-      "protected": "Protected by {{protocol}}"
+      "protected": "Protected by {{protocol}}",
+      "welcome": "Welcome to Mera News"
     }
   },
   "account": {

@@ -64,8 +64,8 @@
       "privacy": "Adatvédelmi szabályzat",
       "terms": "Felhasználási feltételek",
       "faq": "GYIK",
-      "deviceId": "A telefonod azonosítóját a fiókod biztonsága érdekében használjuk.",
-      "protected": "Védett: {{protocol}}"
+      "protected": "Védett: {{protocol}}",
+      "welcome": "Üdvözöl a Mera News"
     }
   },
   "account": {

@@ -64,8 +64,8 @@
       "privacy": "Politik konfidansyalite",
       "terms": "Kondisyon itilizasyon",
       "faq": "Kesyon ki pose souvan",
-      "deviceId": "ID telefòn sa a itilize pou kenbe kont ou an an sekirite.",
-      "protected": "Pwoteje pa {{protocol}}"
+      "protected": "Pwoteje pa {{protocol}}",
+      "welcome": "Byenveni nan Mera News"
     }
   },
   "account": {

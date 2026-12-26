@@ -64,8 +64,8 @@
       "privacy": "Privātuma politika",
       "terms": "Lietošanas noteikumi",
       "faq": "BUJ",
-      "deviceId": "Šī tālruņa ID tiek izmantots, lai tavs konts būtu drošībā.",
-      "protected": "Aizsargā {{protocol}}"
+      "protected": "Aizsargā {{protocol}}",
+      "welcome": "Laipni lūdzam Mera News"
     }
   },
   "account": {

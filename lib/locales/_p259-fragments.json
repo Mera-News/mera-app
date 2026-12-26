@@ -1,0 +1,422 @@
+{
+  "en": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Welcome to Mera News"
+      }
+    }
+  },
+  "bn": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "মেরা নিউজে স্বাগতম"
+      }
+    }
+  },
+  "cs": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Vítejte v Mera News"
+      }
+    }
+  },
+  "ar": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "أهلاً بك في ميرا نيوز"
+      }
+    }
+  },
+  "cy": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Croeso i Mera News"
+      }
+    }
+  },
+  "af": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Welkom by Mera News"
+      }
+    }
+  },
+  "ca": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Et donem la benvinguda a Mera News"
+      }
+    }
+  },
+  "da": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Velkommen til Mera News"
+      }
+    }
+  },
+  "de": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Willkommen bei Mera News"
+      }
+    }
+  },
+  "be": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Вітаем у Мера Ньюз"
+      }
+    }
+  },
+  "fa": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "به میرا نیوز خوش آمدید"
+      }
+    }
+  },
+  "fr": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Bienvenue sur Mera News"
+      }
+    }
+  },
+  "bg": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Добре дошли в Мера Нюз"
+      }
+    }
+  },
+  "eo": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Bonvenon al Mera News"
+      }
+    }
+  },
+  "es": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Te damos la bienvenida a Mera News"
+      }
+    }
+  },
+  "id": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Selamat datang di Mera News"
+      }
+    }
+  },
+  "et": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Tere tulemast rakendusse Mera News"
+      }
+    }
+  },
+  "ga": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Fáilte go Mera News"
+      }
+    }
+  },
+  "el": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Καλώς ήρθες στη Μέρα Νιουζ"
+      }
+    }
+  },
+  "ht": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Byenveni nan Mera News"
+      }
+    }
+  },
+  "he": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "ברוכים הבאים למירה ניוז"
+      }
+    }
+  },
+  "fi": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Tervetuloa Mera News -sovellukseen"
+      }
+    }
+  },
+  "gu": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "મેરા ન્યૂઝમાં તમારું સ્વાગત છે"
+      }
+    }
+  },
+  "hi": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "मेरा न्यूज़ में आपका स्वागत है"
+      }
+    }
+  },
+  "ja": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "メラニュースへようこそ"
+      }
+    }
+  },
+  "kn": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "ಮೇರಾ ನ್ಯೂಸ್‌ಗೆ ಸ್ವಾಗತ"
+      }
+    }
+  },
+  "lt": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Sveiki atvykę į Mera News"
+      }
+    }
+  },
+  "ko": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "메라 뉴스에 오신 걸 환영해요"
+      }
+    }
+  },
+  "hr": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Dobro došli u Mera News"
+      }
+    }
+  },
+  "gl": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Dámosche a benvida a Mera News"
+      }
+    }
+  },
+  "ms": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Selamat datang ke Mera News"
+      }
+    }
+  },
+  "it": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Ti diamo il benvenuto in Mera News"
+      }
+    }
+  },
+  "no": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Velkommen til Mera News"
+      }
+    }
+  },
+  "hu": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Üdvözöl a Mera News"
+      }
+    }
+  },
+  "lv": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Laipni lūdzam Mera News"
+      }
+    }
+  },
+  "nl": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Welkom bij Mera News"
+      }
+    }
+  },
+  "mr": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "मेरा न्यूजमध्ये स्वागत आहे"
+      }
+    }
+  },
+  "is": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Velkomin í Mera News"
+      }
+    }
+  },
+  "pl": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Witamy w Mera News"
+      }
+    }
+  },
+  "pt-BR": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Boas-vindas ao Mera News"
+      }
+    }
+  },
+  "ru": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Добро пожаловать в Мера Ньюс"
+      }
+    }
+  },
+  "sk": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Vitajte v Mera News"
+      }
+    }
+  },
+  "sv": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Välkommen till Mera News"
+      }
+    }
+  },
+  "sw": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Karibu Mera News"
+      }
+    }
+  },
+  "ro": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Bun venit la Mera News"
+      }
+    }
+  },
+  "th": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "ยินดีต้อนรับสู่ เมร่า นิวส์"
+      }
+    }
+  },
+  "sl": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Dobrodošli v Mera News"
+      }
+    }
+  },
+  "mk": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Добредојде во Мера Њуз"
+      }
+    }
+  },
+  "uk": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Ласкаво просимо до Мера Ньюз"
+      }
+    }
+  },
+  "tl": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Maligayang pagdating sa Mera News"
+      }
+    }
+  },
+  "sq": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Mirë se erdhe në Mera News"
+      }
+    }
+  },
+  "te": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "మేరా న్యూస్‌కు స్వాగతం"
+      }
+    }
+  },
+  "vi": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Chào mừng bạn đến với Mera News"
+      }
+    }
+  },
+  "zh-CN": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "欢迎来到梅拉新闻"
+      }
+    }
+  },
+  "ta": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "மேரா நியூஸ் உங்களை வரவேற்கிறது"
+      }
+    }
+  },
+  "ka": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "მერა ნიუზი მოგესალმებათ"
+      }
+    }
+  },
+  "zh-TW": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "歡迎來到梅拉新聞"
+      }
+    }
+  },
+  "ur": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "میرا نیوز میں خوش آمدید"
+      }
+    }
+  },
+  "mt": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Merħba f'Mera News"
+      }
+    }
+  },
+  "tr": {
+    "auth": {
+      "firstLaunch": {
+        "welcome": "Mera News'a hoş geldiniz"
+      }
+    }
+  }
+}

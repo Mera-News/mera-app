@@ -64,8 +64,8 @@
       "privacy": "개인정보 처리방침",
       "terms": "서비스 이용약관",
       "faq": "자주 묻는 질문",
-      "deviceId": "이 휴대폰의 ID는 회원님의 계정을 안전하게 지키는 데만 쓰여요.",
-      "protected": "{{protocol}} 보호됨"
+      "protected": "{{protocol}} 보호됨",
+      "welcome": "메라 뉴스에 오신 걸 환영해요"
     }
   },
   "account": {

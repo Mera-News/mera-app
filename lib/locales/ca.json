@@ -64,8 +64,8 @@
       "privacy": "Política de privadesa",
       "terms": "Condicions d'ús",
       "faq": "Preguntes freqüents",
-      "deviceId": "L'ID d'aquest telèfon serveix per mantenir el teu compte segur.",
-      "protected": "Protegit per {{protocol}}"
+      "protected": "Protegit per {{protocol}}",
+      "welcome": "Et donem la benvinguda a Mera News"
     }
   },
   "account": {

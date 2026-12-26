@@ -64,8 +64,8 @@
       "privacy": "Gizlilik Politikası",
       "terms": "Hizmet Şartları",
       "faq": "SSS",
-      "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır.",
-      "protected": "{{protocol}} ile korunuyorsun"
+      "protected": "{{protocol}} ile korunuyorsun",
+      "welcome": "Mera News'a hoş geldiniz"
     }
   },
   "account": {

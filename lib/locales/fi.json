@@ -64,8 +64,8 @@
       "privacy": "Tietosuojakäytäntö",
       "terms": "Käyttöehdot",
       "faq": "UKK",
-      "deviceId": "Tämän puhelimen tunnusta käytetään tilisi suojaamiseen.",
-      "protected": "Suojattu: {{protocol}}"
+      "protected": "Suojattu: {{protocol}}",
+      "welcome": "Tervetuloa Mera News -sovellukseen"
     }
   },
   "account": {

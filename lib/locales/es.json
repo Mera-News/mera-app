@@ -64,8 +64,8 @@
       "privacy": "Política de privacidad",
       "terms": "Términos del servicio",
       "faq": "Preguntas frecuentes",
-      "deviceId": "El ID de este teléfono sirve solo para mantener tu cuenta segura.",
-      "protected": "Protegido por {{protocol}}"
+      "protected": "Protegido por {{protocol}}",
+      "welcome": "Te damos la bienvenida a Mera News"
     }
   },
   "account": {

@@ -64,8 +64,8 @@
       "privacy": "Privaatsuspoliitika",
       "terms": "Kasutustingimused",
       "faq": "KKK",
-      "deviceId": "Seadme ID-d kasutatakse sinu konto turvalisena hoidmiseks.",
-      "protected": "Kaitstud: {{protocol}}"
+      "protected": "Kaitstud: {{protocol}}",
+      "welcome": "Tere tulemast rakendusse Mera News"
     }
   },
   "account": {

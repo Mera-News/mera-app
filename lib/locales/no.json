@@ -64,8 +64,8 @@
       "privacy": "Personvernerklæring",
       "terms": "Bruksvilkår",
       "faq": "Ofte stilte spørsmål",
-      "deviceId": "Denne telefonens ID brukes til å holde kontoen din trygg.",
-      "protected": "Beskyttet av {{protocol}}"
+      "protected": "Beskyttet av {{protocol}}",
+      "welcome": "Velkommen til Mera News"
     }
   },
   "account": {

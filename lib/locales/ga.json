@@ -64,8 +64,8 @@
       "privacy": "Beartas príobháideachta",
       "terms": "Téarmaí úsáide",
       "faq": "Ceisteanna coitianta",
-      "deviceId": "Úsáidtear ID an fhóin seo chun do chuntas a choinneáil sábháilte.",
-      "protected": "Cosanta ag {{protocol}}"
+      "protected": "Cosanta ag {{protocol}}",
+      "welcome": "Fáilte go Mera News"
     }
   },
   "account": {

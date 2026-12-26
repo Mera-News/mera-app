@@ -64,8 +64,8 @@
       "privacy": "Informativa sulla privacy",
       "terms": "Termini di servizio",
       "faq": "FAQ",
-      "deviceId": "L'ID di questo telefono serve a proteggere il tuo account.",
-      "protected": "Protetto da {{protocol}}"
+      "protected": "Protetto da {{protocol}}",
+      "welcome": "Ti diamo il benvenuto in Mera News"
     }
   },
   "account": {

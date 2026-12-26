@@ -64,8 +64,8 @@
       "privacy": "Privatumo politika",
       "terms": "Naudojimo sąlygos",
       "faq": "DUK",
-      "deviceId": "Šio telefono ID naudojamas jūsų paskyrai apsaugoti.",
-      "protected": "Apsaugota: {{protocol}}"
+      "protected": "Apsaugota: {{protocol}}",
+      "welcome": "Sveiki atvykę į Mera News"
     }
   },
   "account": {

@@ -64,8 +64,8 @@
       "privacy": "Zásady ochrany osobních údajů",
       "terms": "Podmínky použití",
       "faq": "Časté otázky",
-      "deviceId": "ID tohoto telefonu slouží k bezpečnému uchování vašeho účtu.",
-      "protected": "Chráněno: {{protocol}}"
+      "protected": "Chráněno: {{protocol}}",
+      "welcome": "Vítejte v Mera News"
     }
   },
   "account": {

@@ -64,8 +64,8 @@
       "privacy": "Privacybeleid",
       "terms": "Servicevoorwaarden",
       "faq": "FAQ",
-      "deviceId": "Het ID van deze telefoon wordt alleen gebruikt om je account veilig te houden.",
-      "protected": "Beschermd door {{protocol}}"
+      "protected": "Beschermd door {{protocol}}",
+      "welcome": "Welkom bij Mera News"
     }
   },
   "account": {

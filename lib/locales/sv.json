@@ -64,8 +64,8 @@
       "privacy": "Integritetspolicy",
       "terms": "Användarvillkor",
       "faq": "Vanliga frågor",
-      "deviceId": "Telefonens ID används för att hålla ditt konto säkert.",
-      "protected": "Skyddad av {{protocol}}"
+      "protected": "Skyddad av {{protocol}}",
+      "welcome": "Välkommen till Mera News"
     }
   },
   "account": {

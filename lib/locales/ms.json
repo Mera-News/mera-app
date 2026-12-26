@@ -64,8 +64,8 @@
       "privacy": "Dasar privasi",
       "terms": "Syarat penggunaan",
       "faq": "Soalan lazim",
-      "deviceId": "ID telefon ini digunakan untuk memastikan akaun anda selamat.",
-      "protected": "Dilindungi oleh {{protocol}}"
+      "protected": "Dilindungi oleh {{protocol}}",
+      "welcome": "Selamat datang ke Mera News"
     }
   },
   "account": {

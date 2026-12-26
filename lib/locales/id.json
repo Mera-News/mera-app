@@ -64,8 +64,8 @@
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "faq": "FAQ",
-      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda.",
-      "protected": "Dilindungi oleh {{protocol}}"
+      "protected": "Dilindungi oleh {{protocol}}",
+      "welcome": "Selamat datang di Mera News"
     }
   },
   "account": {
