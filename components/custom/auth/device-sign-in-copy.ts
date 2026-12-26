@@ -36,11 +36,12 @@ export function consentNoticeKey(path: DeviceSignInPath): ConsentNoticeKey | nul
     }
 }
 
-/** The line under a failed phone sign-in. A bad connection or a busy server is
+/** The line under a failed phone sign-in. A bad connection says so; a busy server is
  *  temporary; a refusal and an unknown error each have their own line. */
 export function deviceFailureKey(reason: DeviceSignInFailureReason) {
     switch (reason) {
         case 'network':
+            return 'errors.networkError' as const;
         case 'attestation-unavailable':
             return 'auth.phoneCheckTemporary' as const;
         case 'attestation-denied':

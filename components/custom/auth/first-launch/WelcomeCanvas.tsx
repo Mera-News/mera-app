@@ -1,10 +1,10 @@
 // The welcome film's one Skia canvas: the tile, the field, the title's line and the mark, recorded as a
 // picture on the UI thread. Only welcome-canvas-loader may import this file: Skia is loaded for this page
 // alone, and a binary without it must still show the page.
-import { BlendMode, Canvas, ClipOp, FillType, FilterMode, MipmapMode, PaintStyle, Picture, Skia, StrokeCap, StrokeJoin, type SkCanvas, type SkColor, type SkPath, type SkRect, type SkRSXform } from '@shopify/react-native-skia';
-import React, { useMemo } from 'react';
+import { BlendMode, Canvas, ClipOp, FillType, FilterMode, MipmapMode, PaintStyle, Picture, Skia, StrokeCap, StrokeJoin, type SkCanvas, type SkColor, type SkPath, type SkPicture, type SkRect, type SkRSXform } from '@shopify/react-native-skia';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useDerivedValue, useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { useAnimatedReaction, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { APEX_Y, HEX_D, SPOTLIGHT_D } from '@/components/custom/mera-logo-geometry';
@@ -40,7 +40,7 @@ const svgPath = (d: string): SkPath => {
 };
 
 /** Everything the frames need, made once per layout. */
-export function kitOf(scene: Scene, route: Route, ink: string) {
+export function kitOf(scene: Scene, route: Route, ink: string, pill: string) {
     const fill = Skia.Paint(), stroke = Skia.Paint(), plain = Skia.Paint();
     fill.setAntiAlias(true);
     stroke.setAntiAlias(true);
@@ -59,7 +59,7 @@ export function kitOf(scene: Scene, route: Route, ink: string) {
         atlas: sprites(),
         beam: svgPath(SPOTLIGHT_D),
         lit: svgPath(LIT_PATH),
-        ink: Skia.Color(ink), white: Skia.Color(WHITE), tile: Skia.Color(TILE), grey: Skia.Color(GREY),
+        ink: Skia.Color(ink), pill: Skia.Color(pill), white: Skia.Color(WHITE), tile: Skia.Color(TILE), grey: Skia.Color(GREY),
         under: { times: route.times.slice(route.under[0], route.under[1] + 1), xs: route.xs.slice(route.under[0], route.under[1] + 1) },
     };
 }
@@ -111,11 +111,12 @@ export function drawFilm(canvas: SkCanvas, scene: Scene, route: Route, kit: Kit,
     }
     const tile = corner.close().build();
 
-    // The title's line, until it opens into the button: that pill is a view, and covers the line at once.
-    const written = writtenAt(scene, kit.under, t), line = t < OPEN_AT[0] + 100 && written > 0 ? barAt(scene, c, t, written) : null;
-    const lineRect = line ? Skia.RRectXY(Skia.XYWHRect(line.x, line.y - line.height / 2, line.width, line.height), line.height / 2, line.height / 2) : null;
+    // The title's line, which sinks and opens into the button. The real button stands over it from OPEN_AT's end.
+    const written = writtenAt(scene, kit.under, t), line = clock < END_MS && written > 0 ? barAt(scene, c, t, written) : null;
+    const opened = during(t, OPEN_AT[0], OPEN_AT[1], OUT), thick = line ? mix(line.height, scene.button.height, opened) : 0;
+    const lineRect = line ? Skia.RRectXY(Skia.XYWHRect(line.x, line.y - thick / 2, line.width, thick), thick / 2, thick / 2) : null;
     if (lineRect) {
-        fill.setColor(kit.ink);
+        fill.setColor(blend(kit.ink, kit.pill, opened));
         canvas.drawRRect(lineRect, fill);
     }
     fill.setColor(kit.tile);
@@ -192,27 +193,54 @@ export function drawFilm(canvas: SkCanvas, scene: Scene, route: Route, kit: Kit,
     canvas.restore();
 }
 
-export interface WelcomeCanvasProps { clock: SharedValue<number>; scene: Scene; route: Route; ink: string; onFail: () => void }
+export interface WelcomeCanvasProps {
+    clock: SharedValue<number>;
+    /** Set once the first frame is recorded. */
+    drawn: SharedValue<boolean>;
+    scene: Scene;
+    route: Route;
+    ink: string;
+    /** The button's colour, which the line takes as it opens. */
+    pill: string;
+    onFail: () => void;
+}
 
-export default function WelcomeCanvas({ clock, scene, route, ink, onFail }: WelcomeCanvasProps) {
-    const kit = useMemo(() => kitOf(scene, route, ink), [scene, route, ink]);
+/** One frame with nothing in it, until the UI thread has recorded the first. */
+function nothing(): SkPicture {
+    const recorder = Skia.PictureRecorder();
+    recorder.beginRecording(Skia.XYWHRect(0, 0, 1, 1));
+    return recorder.finishRecordingAsPicture();
+}
+
+export default memo(function WelcomeCanvas({ clock, drawn, scene, route, ink, pill, onFail }: WelcomeCanvasProps) {
+    // React Compiler rebuilds the kit on every render of the page (it sees the worklet use it), and a new
+    // kit stops the film for as long as the UI thread takes to receive it.
+    'use no memo';
+    const kit = useMemo(() => kitOf(scene, route, ink, pill), [scene, route, ink, pill]);
     const buffers = useSharedValue<Buffers | null>(null);
-    // A 120 Hz screen draws every other frame: nothing here is fast enough to need more.
-    const frame = useDerivedValue(() => Math.floor((clock.get() * FPS) / 1000 + 1e-6));
-    const picture = useDerivedValue(() => {
-        const canvas = kit.recorder.beginRecording(kit.bounds);
-        try {
-            let b = buffers.get();
-            if (!b) {
-                b = newBuffers();
-                buffers.set(b);
+    const first = useMemo(nothing, []);
+    const picture = useSharedValue(first);
+    // A reaction, not a derived value: that one records its first frame on the JS thread and then copies
+    // the buffers over. A 120 Hz screen draws every other frame: nothing here is fast enough to need more.
+    useAnimatedReaction(
+        () => Math.floor((clock.get() * FPS) / 1000 + 1e-6),
+        (frame) => {
+            const canvas = kit.recorder.beginRecording(kit.bounds);
+            try {
+                let b = buffers.get();
+                if (!b) {
+                    b = newBuffers();
+                    buffers.set(b);
+                }
+                drawFilm(canvas, scene, route, kit, b, (frame * 1000) / FPS);
+                drawn.set(true);
+            } catch {
+                scheduleOnRN(onFail);
             }
-            drawFilm(canvas, scene, route, kit, b, (frame.get() * 1000) / FPS);
-        } catch {
-            scheduleOnRN(onFail);
-        }
-        return kit.recorder.finishRecordingAsPicture();
-    });
+            picture.set(kit.recorder.finishRecordingAsPicture());
+        },
+        [kit, scene, route, clock, drawn, onFail],
+    );
     return (
         <View testID="welcome-canvas" pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.layer}>
             <Canvas style={{ width: scene.width * scene.u, height: scene.height * scene.u }}>
@@ -220,6 +248,6 @@ export default function WelcomeCanvas({ clock, scene, route, ink, onFail }: Welc
             </Canvas>
         </View>
     );
-}
+});
 
 const styles = StyleSheet.create({ layer: { position: 'absolute', left: 0, top: 0 } });

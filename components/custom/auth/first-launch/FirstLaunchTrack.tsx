@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BackHandler, StyleSheet, View } from 'react-native';
 
 import { Appear } from '@/components/ui/appear';
+import { useColors } from '@/lib/theme/tokens';
 
 import type { DeviceSignInSuccess } from '../useAuthScreen';
 import DisclaimerStage from './DisclaimerStage';
@@ -18,21 +20,40 @@ interface FirstLaunchTrackProps {
 
 type Step = 'language' | 'disclaimer';
 
+/** The welcome page is built this long after the language list, once that has settled. */
+const AHEAD_MS = 400;
+
 /**
  * The first-launch track for a device with no remembered account: the language
  * list, then the disclaimer whose "I agree" is the phone sign-in. Page languages download
  * when a page first needs them, or all at once from Settings (owner: not in first launch). Flat ground,
  * no logo, no tour. Android Back leaves the app on the language list (nothing
  * is behind it) and returns to it from the disclaimer.
+ *
+ * The welcome page is built under the list while the reader chooses, its film waiting on a drawn first
+ * frame: loading Skia, laying the page out and drawing once take most of a second after the tap otherwise.
  */
 export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, onSignedIn }: FirstLaunchTrackProps) {
+    const { i18n } = useTranslation();
+    const colors = useColors();
     const [step, setStep] = useState<Step>('language');
+    const [ahead, setAhead] = useState(false);
+    // Each visit plays the film from its start.
+    const [visit, setVisit] = useState(0);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setAhead(true), AHEAD_MS);
+        return () => clearTimeout(timer);
+    }, []);
 
     useEffect(() => {
         // useLanguageSwitch registers its own handler while a pick runs; it is added later, so it answers first.
         const sub = BackHandler.addEventListener('hardwareBackPress', () => {
             if (step === 'language') BackHandler.exitApp();
-            else setStep('language');
+            else {
+                setStep('language');
+                setVisit((n) => n + 1);
+            }
             return true;
         });
         return () => sub.remove();
@@ -45,12 +66,20 @@ export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, on
 
     return (
         <View style={styles.root} testID="auth-first-launch">
-            <Appear key={step} style={styles.root}>
-                {step === 'language' ? (
-                    <LanguageStage canUsePhone={canUsePhone} onContinue={proceed} starting={starting} />
-                ) : (
-                    <DisclaimerStage canUsePhone={canUsePhone} onSignedIn={onSignedIn} />
-                )}
+            {ahead || step === 'disclaimer' ? (
+                <View
+                    style={StyleSheet.absoluteFill}
+                    pointerEvents={step === 'language' ? 'none' : 'auto'}
+                    accessibilityElementsHidden={step === 'language'}
+                    importantForAccessibility={step === 'language' ? 'no-hide-descendants' : 'auto'}
+                >
+                    {/* The text is measured once per language. */}
+                    <DisclaimerStage key={`${i18n.language}-${visit}`} playing={step === 'disclaimer'} canUsePhone={canUsePhone} onSignedIn={onSignedIn} />
+                </View>
+            ) : null}
+            {/* Covered, not hidden: Android draws nothing for a view at opacity 0. */}
+            <Appear show={step === 'language'} style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]}>
+                <LanguageStage canUsePhone={canUsePhone} onContinue={proceed} starting={starting} />
             </Appear>
         </View>
     );

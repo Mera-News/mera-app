@@ -796,6 +796,15 @@ describe('server error handling', () => {
         await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'network' });
     });
 
+    it("reads Expo's own fetch failure, which is no TypeError, as the network, and does not report it", async () => {
+        const { FetchError } = jest.requireActual('expo/src/winter/fetch/FetchErrors');
+        // Jest runs on Node's fetch, and the auth client keeps the one it found: raised from the next step instead.
+        mockAttest.generateKey.mockRejectedValueOnce(new FetchError('Could not connect to the server.'));
+
+        await expect(signInWithDevice()).resolves.toEqual({ status: 'failed', reason: 'network' });
+        expect(log.captureException).not.toHaveBeenCalled();
+    });
+
     it('every failure logs ONE structured line, with no nonce in it (F4)', async () => {
         await seed({ [KEY_SLOT]: 'stored-key', [PROVEN_SLOT]: 'stored-key' });
         server.use(http.post(SIGN_IN('ios'), () => rejection(400, 'DEVICE_ATTESTATION_FAILED')));

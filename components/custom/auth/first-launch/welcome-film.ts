@@ -72,8 +72,9 @@ const RING: Bezier = [0.12, 0.42, 0.5, 1];
 export const CLOSE_MS = 2960;
 export const REST_MS = 3200;
 const ZOOM = [2330, 3400] as const;
-const SINK_AT = [CLOSE_MS - 20, 4050] as const;
-export const OPEN_AT = [3960, 4460] as const;
+const SINK_AT = [CLOSE_MS - 20, BUTTON_MS] as const;
+/** The line opens into the button, which is whole when it starts to answer. */
+export const OPEN_AT = [BUTTON_MS - 280, BUTTON_MS] as const;
 
 // ── The page ────────────────────────────────────────────────────────────────
 
@@ -81,6 +82,8 @@ export const OPEN_AT = [3960, 4460] as const;
 const K0 = 1.5, K1 = 0.75, K2 = 204 / 1024, WALL_Y = 322;
 export const ICON_Y = 282;
 const FIELD_Y = 425;
+/** The first frame's dot, in the middle of the page. */
+export const START_DOT = { y: FIELD_Y, r: 16 * 0.3 * K0 };
 /** The title's top while the page is still inside the tile, and the room from its box to its line. */
 const TITLE_START_TOP = 644, LINE_GAP = 7;
 
@@ -263,7 +266,13 @@ export function writtenAt(s: Scene, pen: { times: number[]; xs: number[] }, t: n
     return clamp((s.rtl ? s.title.x + s.title.width - x : x - s.title.x) / s.title.width);
 }
 
-/** How far, in points, the title's window slides aside to hide what the pen has not uncovered yet. */
+/** A title of several lines is written one line after the other. */
+export function lineWritten(written: number, index: number, count: number): number {
+    'worklet';
+    return clamp(written * count - index);
+}
+
+/** How far, in points, a title line's window slides aside to hide what the pen has not uncovered yet. */
 export function titleSlide(s: Scene, written: number): number {
     'worklet';
     if (written >= 1) return 0;
