@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "That still did not work. Sign out and start over to clear this device.",
     "identitySwitchRetry": "Try again",
     "identitySwitchSignOut": "Sign out and start over",
-    "deviceSignInWorking": "Signing you in",
+    "deviceSignInWorking": "Getting Mera News ready",
     "deviceSignInFailed": "Something went wrong. Try again.",
     "deviceSignInDenied": "We couldn't verify this device. Try again.",
     "tryAgain": "Try again",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "The download didn't finish. Check your connection and try again."
     },
     "phoneCheckTemporary": "We couldn't check this phone right now. Try again in a minute.",
-    "phoneUnsupportedAndroid": "Mera needs Google Play on this phone to sign you in. Phones without it aren't supported.",
-    "phoneUnsupportedIos": "This iPhone can't use phone sign-in.",
+    "phoneUnsupportedAndroid": "Mera News needs Google Play on this phone. Phones without it aren't supported.",
+    "phoneUnsupportedIos": "This iPhone isn't supported.",
     "supportedPhones": "Supported phones",
     "phoneNotSupported": "This phone isn't supported",
     "deviceNotBound": "This phone isn't linked to your account. Go back to contact support or reset this phone.",
@@ -220,7 +220,7 @@
       "download": "Found new articles, but couldn't download them. Pull down to try again.",
       "score": "Downloaded new articles, but couldn't work out which ones matter to you. Pull down to try again.",
       "storage": "Downloaded new articles, but couldn't save them on your phone. Pull down to try again.",
-      "session": "Couldn't refresh your Feed because your session expired. Sign in again to continue."
+      "session": "Couldn't refresh your Feed. Open Mera News again to load new stories."
     },
     "notRead": {
       "line": "Mera hasn't read this yet.",
@@ -1487,7 +1487,7 @@
     "upToDate": "Your feed is up to date",
     "waitingForConnection": "Waiting for connection…",
     "serverUnavailable": "Server unavailable: retrying shortly",
-    "sessionExpired": "Session expired: please sign in again",
+    "sessionExpired": "Please continue with this phone again",
     "noTopics": "Add topics to see your news",
     "storageFull": "Free up device storage and try again",
     "syncFailed": "We couldn't load the latest content. Pull to refresh."
@@ -3087,7 +3087,7 @@
       "on": "On",
       "onThisPhone": "On this phone",
       "privateCloud": "Private cloud",
-      "signedInPhone": "Signed in with this phone",
+      "signedInPhone": "Connected with this phone",
       "version": "Version {{version}} · Mera Labs B.V.",
       "yourData": "Your data",
       "readingToday": "Mera's reading today",
@@ -3240,8 +3240,8 @@
     "resetTitle": "Reset this phone?",
     "resetBody": "This signs you out and clears Mera's data on this phone, including what you've told Mera. Your account isn't deleted, and downloaded AI models stay. If you use backup, your recovery code brings your data back.",
     "resetConfirm": "Reset",
-    "signIn": "Sign in with this phone",
-    "signInBody": "Something went wrong signing in on this phone. Your data here is safe. Sign in again, or contact support."
+    "signIn": "Continue with this phone",
+    "signInBody": "Something went wrong on this phone. Your data here is safe. Continue, or contact support."
   },
   "relatedSort": {
     "relevance": "Best match",

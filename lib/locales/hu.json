@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Ez sem működött. Jelentkezz ki, és kezdd elölről, hogy kiürítsd ezt az eszközt.",
     "identitySwitchRetry": "Próbáld újra",
     "identitySwitchSignOut": "Kijelentkezés és újrakezdés",
-    "deviceSignInWorking": "Bejelentkezés folyamatban",
+    "deviceSignInWorking": "Mera News előkészítése folyamatban",
     "deviceSignInFailed": "Valami hiba történt. Próbáld újra.",
     "deviceSignInDenied": "Nem tudtuk ellenőrizni ezt az eszközt. Próbáld újra.",
     "tryAgain": "Próbáld újra",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "A letöltés nem fejeződött be. Ellenőrizd a kapcsolatot, és próbáld újra."
     },
     "phoneCheckTemporary": "Most nem tudtuk ellenőrizni ezt a telefont. Próbáld újra egy perc múlva.",
-    "phoneUnsupportedAndroid": "A bejelentkezéshez a Mera-nak Google Play-re van szüksége ezen a telefonon. A Google Play nélküli telefonok nem támogatottak.",
-    "phoneUnsupportedIos": "Ez az iPhone nem tud telefonos bejelentkezést használni.",
+    "phoneUnsupportedAndroid": "A Mera News működéséhez szükség van a Google Play-re ezen a telefonon. A Google Play nélküli telefonok nem támogatottak.",
+    "phoneUnsupportedIos": "Ez az iPhone nem támogatott.",
     "supportedPhones": "Támogatott telefonok",
     "phoneNotSupported": "Ez a telefon nem támogatott",
     "deviceNotBound": "Ez a telefon nincs a fiókodhoz kötve. Menj vissza, hogy kapcsolatba lépj az ügyfélszolgálattal, vagy állítsd vissza ezt a telefont.",
@@ -220,7 +220,7 @@
       "download": "Új cikkeket találtunk, de nem sikerült letölteni őket. Húzd le, és próbáld újra.",
       "score": "Új cikkek letöltődtek, de nem sikerült kitalálni, melyek fontosak neked. Húzd le, és próbáld újra.",
       "storage": "Új cikkek letöltődtek, de nem sikerült elmenteni őket a telefonodra. Húzd le, és próbáld újra.",
-      "session": "A hírfolyam frissítése nem sikerült, mert lejárt a munkamenet. Jelentkezz be újra a folytatáshoz."
+      "session": "Nem sikerült frissíteni a hírfolyamodat. Az új hírek betöltéséhez nyisd meg újra a Mera News alkalmazást."
     },
     "notRead": {
       "line": "Mera ezt még nem olvasta el.",
@@ -1480,7 +1480,7 @@
     "upToDate": "A hírfolyamod naprakész",
     "waitingForConnection": "Várakozás a kapcsolatra…",
     "serverUnavailable": "A szerver nem elérhető: hamarosan újrapróbáljuk",
-    "sessionExpired": "A munkamenet lejárt: jelentkezz be újra",
+    "sessionExpired": "Folytasd újra ezzel a telefonnal",
     "noTopics": "Adj hozzá témákat, hogy lásd a híreidet",
     "storageFull": "Szabadíts fel tárhelyet az eszközödön, és próbáld újra",
     "syncFailed": "Nem tudtuk betölteni a legfrissebb tartalmat. Húzd lefelé a frissítéshez."
@@ -3080,7 +3080,7 @@
       "on": "Be",
       "onThisPhone": "Ezen a telefonon",
       "privateCloud": "Privát felhő",
-      "signedInPhone": "Bejelentkezve ezzel a telefonnal",
+      "signedInPhone": "Összekapcsolva ezzel a telefonnal",
       "version": "{{version}} verzió · Mera Labs B.V.",
       "yourData": "Az adataid",
       "readingToday": "Mera mai olvasása",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Visszaállítod ezt a telefont?",
     "resetBody": "Ez kijelentkeztet, és törli a Mera adatait ezen a telefonon, beleértve azt is, amit a Merának mondtál. A fiókod nem törlődik, és a letöltött AI-modellek megmaradnak. Ha használsz biztonsági mentést, a helyreállítási kódoddal visszahozhatod az adataidat.",
     "resetConfirm": "Visszaállítás",
-    "signIn": "Bejelentkezés ezzel a telefonnal",
-    "signInBody": "Valami nem sikerült a bejelentkezésnél ezen a telefonon. Az itteni adataid biztonságban vannak. Jelentkezz be újra, vagy lépj kapcsolatba az ügyfélszolgálattal."
+    "signIn": "Folytatás ezzel a telefonnal",
+    "signInBody": "Valami nem sikerült ezen a telefonon. Az itteni adataid biztonságban vannak. Folytasd ezzel a telefonnal, vagy lépj kapcsolatba az ügyfélszolgálattal."
   },
   "relatedSort": {
     "relevance": "Legjobb találat",

@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Dal ddim wedi gweithio. Allgofnodwch a dechreuwch eto i glirio'r ddyfais hon.",
     "identitySwitchRetry": "Rhowch gynnig arall arni",
     "identitySwitchSignOut": "Allgofnodi a dechrau eto",
-    "deviceSignInWorking": "Yn eich mewngofnodi",
+    "deviceSignInWorking": "Yn paratoi Mera News",
     "deviceSignInFailed": "Aeth rhywbeth o'i le. Rhowch gynnig arall arni.",
     "deviceSignInDenied": "Doedd dim modd gwirio'r ddyfais hon. Rhowch gynnig arall arni.",
     "tryAgain": "Rhowch gynnig arall arni",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Ni orffennodd y lawrlwytho. Gwiriwch eich cysylltiad a rhowch gynnig arall arni."
     },
     "phoneCheckTemporary": "Doedd dim modd gwirio'r ffôn hwn ar hyn o bryd. Rhowch gynnig arall arni ymhen munud.",
-    "phoneUnsupportedAndroid": "Mae angen Google Play ar Mera ar y ffôn hwn i'ch mewngofnodi. Nid yw ffonau hebddo'n cael eu cefnogi.",
-    "phoneUnsupportedIos": "Ni all yr iPhone hwn ddefnyddio mewngofnodi ffôn.",
+    "phoneUnsupportedAndroid": "Mae angen Google Play ar Mera News ar y ffôn hwn. Nid yw ffonau hebddo'n cael eu cefnogi.",
+    "phoneUnsupportedIos": "Nid yw'r iPhone hwn yn cael ei gefnogi.",
     "supportedPhones": "Ffonau a gefnogir",
     "phoneNotSupported": "Nid yw'r ffôn hwn yn cael ei gefnogi",
     "deviceNotBound": "Nid yw'r ffôn hwn wedi'i gysylltu â'ch cyfrif. Ewch yn ôl i gysylltu â chymorth neu ailosod y ffôn hwn.",
@@ -244,7 +244,7 @@
       "download": "Daethpwyd o hyd i erthyglau newydd, ond methu eu lawrlwytho. Tynnwch i lawr i geisio eto.",
       "score": "Lawrlwythwyd erthyglau newydd, ond methu penderfynu pa rai sy'n bwysig i chi. Tynnwch i lawr i geisio eto.",
       "storage": "Lawrlwythwyd erthyglau newydd, ond methu eu cadw ar eich ffôn. Tynnwch i lawr i geisio eto.",
-      "session": "Methu adnewyddu eich Porthiant gan fod eich sesiwn wedi dod i ben. Mewngofnodwch eto i barhau."
+      "session": "Methu adnewyddu eich Porthiant. Agorwch Mera News eto i lwytho straeon newydd."
     },
     "notRead": {
       "line": "Nid yw Mera wedi darllen hwn eto.",
@@ -1628,7 +1628,7 @@
     "upToDate": "Mae eich porthiant yn gyfredol",
     "waitingForConnection": "Yn aros am gysylltiad…",
     "serverUnavailable": "Nid yw'r gweinydd ar gael: yn ceisio eto'n fuan",
-    "sessionExpired": "Mae'r sesiwn wedi dod i ben: mewngofnodwch eto",
+    "sessionExpired": "Parhewch gyda'r ffôn hwn eto, os gwelwch yn dda",
     "noTopics": "Ychwanegwch bynciau i weld eich newyddion",
     "storageFull": "Rhyddhewch le storio ar y ddyfais a rhowch gynnig arall arni",
     "syncFailed": "Doedd dim modd llwytho'r cynnwys diweddaraf. Tynnwch i lawr i adnewyddu."
@@ -3360,7 +3360,7 @@
       "on": "Ymlaen",
       "onThisPhone": "Ar y ffôn hwn",
       "privateCloud": "Cwmwl preifat",
-      "signedInPhone": "Wedi mewngofnodi gyda'r ffôn hwn",
+      "signedInPhone": "Wedi cysylltu â'r ffôn hwn",
       "version": "Fersiwn {{version}} · Mera Labs B.V.",
       "yourData": "Eich data",
       "readingToday": "Darllen Mera heddiw",
@@ -3513,8 +3513,8 @@
     "resetTitle": "Ailosod y ffôn hwn?",
     "resetBody": "Mae hyn yn eich allgofnodi ac yn clirio data Mera ar y ffôn hwn, gan gynnwys yr hyn rydych wedi'i ddweud wrth Mera. Nid yw eich cyfrif yn cael ei ddileu, ac mae modelau AI sydd wedi'u lawrlwytho yn aros. Os ydych yn defnyddio copi wrth gefn, bydd eich cod adfer yn dod â'ch data yn ôl.",
     "resetConfirm": "Ailosod",
-    "signIn": "Mewngofnodi gyda'r ffôn hwn",
-    "signInBody": "Aeth rhywbeth o'i le wrth fewngofnodi ar y ffôn hwn. Mae eich data yma'n ddiogel. Mewngofnodwch eto, neu cysylltwch â'r gefnogaeth."
+    "signIn": "Parhau gyda'r ffôn hwn",
+    "signInBody": "Aeth rhywbeth o'i le ar y ffôn hwn. Mae eich data yma'n ddiogel. Parhewch, neu cysylltwch â'r gefnogaeth."
   },
   "relatedSort": {
     "relevance": "Y cyfatebiaeth orau",

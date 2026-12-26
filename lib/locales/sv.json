@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Det fungerade fortfarande inte. Logga ut och börja om för att rensa enheten.",
     "identitySwitchRetry": "Försök igen",
     "identitySwitchSignOut": "Logga ut och börja om",
-    "deviceSignInWorking": "Loggar in dig",
+    "deviceSignInWorking": "Förbereder Mera News",
     "deviceSignInFailed": "Något gick fel. Försök igen.",
     "deviceSignInDenied": "Vi kunde inte verifiera den här enheten. Försök igen.",
     "tryAgain": "Försök igen",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Nedladdningen blev inte klar. Kontrollera anslutningen och försök igen."
     },
     "phoneCheckTemporary": "Vi kunde inte kontrollera telefonen just nu. Försök igen om en minut.",
-    "phoneUnsupportedAndroid": "Mera behöver Google Play på telefonen för att logga in dig. Telefoner utan det stöds inte.",
-    "phoneUnsupportedIos": "Den här iPhonen kan inte använda telefoninloggning.",
+    "phoneUnsupportedAndroid": "Mera News behöver Google Play på telefonen. Telefoner utan Google Play stöds inte.",
+    "phoneUnsupportedIos": "Den här iPhonen stöds inte.",
     "supportedPhones": "Telefoner som stöds",
     "phoneNotSupported": "Den här telefonen stöds inte",
     "deviceNotBound": "Den här telefonen är inte kopplad till ditt konto. Gå tillbaka för att kontakta support eller återställ telefonen.",
@@ -220,7 +220,7 @@
       "download": "Nya artiklar hittades, men det gick inte att hämta dem. Dra nedåt för att försöka igen.",
       "score": "Nya artiklar hämtades, men det gick inte att avgöra vilka som är viktiga för dig. Dra nedåt för att försöka igen.",
       "storage": "Nya artiklar hämtades, men det gick inte att spara dem på din telefon. Dra nedåt för att försöka igen.",
-      "session": "Det gick inte att uppdatera ditt flöde eftersom din session har gått ut. Logga in igen för att fortsätta."
+      "session": "Det gick inte att uppdatera ditt flöde. Öppna Mera News igen för att läsa nya artiklar."
     },
     "notRead": {
       "line": "Mera har inte läst den här ännu.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Ditt flöde är uppdaterat",
     "waitingForConnection": "Väntar på anslutning…",
     "serverUnavailable": "Servern är inte tillgänglig, försöker igen snart",
-    "sessionExpired": "Sessionen har gått ut, logga in igen",
+    "sessionExpired": "Fortsätt med den här telefonen igen",
     "noTopics": "Lägg till ämnen för att se dina nyheter",
     "storageFull": "Frigör lagringsutrymme på enheten och försök igen",
     "syncFailed": "Vi kunde inte hämta det senaste innehållet. Dra ner för att uppdatera."
@@ -3080,7 +3080,7 @@
       "on": "På",
       "onThisPhone": "På den här telefonen",
       "privateCloud": "Privat moln",
-      "signedInPhone": "Inloggad med den här telefonen",
+      "signedInPhone": "Ansluten med den här telefonen",
       "version": "Version {{version}} · Mera Labs B.V.",
       "yourData": "Dina data",
       "readingToday": "Meras läsning idag",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Återställa telefonen?",
     "resetBody": "Detta loggar ut dig och rensar Meras data på telefonen, inklusive det du har berättat för Mera. Ditt konto raderas inte och nedladdade AI-modeller finns kvar. Om du använder säkerhetskopiering får du tillbaka dina data med din återställningskod.",
     "resetConfirm": "Återställ",
-    "signIn": "Logga in med den här telefonen",
-    "signInBody": "Något gick fel när du loggade in på den här telefonen. Dina data här är säkra. Logga in igen eller kontakta supporten."
+    "signIn": "Fortsätt med den här telefonen",
+    "signInBody": "Något gick fel på den här telefonen. Dina uppgifter här är säkra. Fortsätt eller kontakta supporten."
   },
   "relatedSort": {
     "relevance": "Bäst matchning",

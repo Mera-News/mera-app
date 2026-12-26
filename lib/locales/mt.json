@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Għadu ma ħadmitx. Oħroġ u ibda mill-ġdid biex tnaddaf dan l-apparat.",
     "identitySwitchRetry": "Erġa' pprova",
     "identitySwitchSignOut": "Oħroġ u ibda mill-ġdid",
-    "deviceSignInWorking": "Qed nidħlu fil-kont tiegħek",
+    "deviceSignInWorking": "Qed inħejju Mera News",
     "deviceSignInFailed": "Xi ħaġa marret ħażin. Erġa' pprova.",
     "deviceSignInDenied": "Ma stajniex nivverifikaw dan l-apparat. Erġa' pprova.",
     "tryAgain": "Erġa' pprova",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "It-tniżżil ma lestiex. Iċċekkja l-konnessjoni tiegħek u erġa' pprova."
     },
     "phoneCheckTemporary": "Ma stajniex niċċekkjaw dan it-telefon issa. Erġa' pprova f'minuta.",
-    "phoneUnsupportedAndroid": "Mera teħtieġ Google Play fuq dan it-telefon biex tidħol. It-telefowns mingħajru ma jiġux appoġġjati.",
-    "phoneUnsupportedIos": "Dan l-iPhone ma jistax juża d-dħul bit-telefon.",
+    "phoneUnsupportedAndroid": "Mera News teħtieġ Google Play fuq dan it-telefon. It-telefowns mingħajru mhumiex appoġġjati.",
+    "phoneUnsupportedIos": "Dan l-iPhone mhuwiex appoġġjat.",
     "supportedPhones": "Telefowns appoġġjati",
     "phoneNotSupported": "Dan it-telefon mhux appoġġjat",
     "deviceNotBound": "Dan it-telefon mhuwiex marbut mal-kont tiegħek. Mur lura biex tikkuntattja l-appoġġ jew ireset dan it-telefon.",
@@ -238,7 +238,7 @@
       "download": "Sibna artikli ġodda, imma ma stajniex nniżżluhom. Ġibed 'l isfel biex tipprova mill-ġdid.",
       "score": "Niżżilna artikli ġodda, imma ma stajniex naraw liema huma importanti għalik. Ġibed 'l isfel biex tipprova mill-ġdid.",
       "storage": "Niżżilna artikli ġodda, imma ma stajniex naħżnuhom fuq it-telefon tiegħek. Ġibed 'l isfel biex tipprova mill-ġdid.",
-      "session": "Ma stajniex nġeddu l-Feed tiegħek għax is-sessjoni tiegħek skadiet. Idħol mill-ġdid biex tkompli."
+      "session": "Ma stajniex nġeddu l-Feed tiegħek. Erġa' iftaħ Mera News biex tgħabbi aħbarijiet ġodda."
     },
     "notRead": {
       "line": "Mera għadha ma qrathiex dan.",
@@ -1594,7 +1594,7 @@
     "upToDate": "Il-feed tiegħek huwa aġġornat",
     "waitingForConnection": "Qed nistennew konnessjoni…",
     "serverUnavailable": "Is-server mhux disponibbli: qed nerġgħu nippruvaw dalwaqt",
-    "sessionExpired": "Is-sessjoni skadiet: jekk jogħġbok idħol mill-ġdid",
+    "sessionExpired": "Jekk jogħġbok erġa' kompli b'dan it-telefon",
     "noTopics": "Żid suġġetti biex tara l-aħbarijiet tiegħek",
     "storageFull": "Ħieles spazju fuq it-tagħmir u erġa' ipprova",
     "syncFailed": "Ma stajniex ngħabbu l-aktar kontenut reċenti. Iġbed biex terġa' tgħabbi."
@@ -3293,7 +3293,7 @@
       "on": "Mixgħul",
       "onThisPhone": "Fuq dan it-telefon",
       "privateCloud": "Cloud privat",
-      "signedInPhone": "Iddaħħal permezz ta' dan it-telefon",
+      "signedInPhone": "Imqabbad b'dan it-telefon",
       "version": "Verżjoni {{version}} · Mera Labs B.V.",
       "yourData": "Id-data tiegħek",
       "readingToday": "Il-qari ta' Mera illum",
@@ -3446,8 +3446,8 @@
     "resetTitle": "Tħassar dan it-telefon?",
     "resetBody": "Dan joħroġek mill-kont u jneħħi d-dejta ta' Mera fuq dan it-telefon, inkluż dak li għidt lil Mera. Il-kont tiegħek ma jitneħħiex, u l-mudelli tal-AI li nniżżilt jibqgħu. Jekk tuża backup, il-kodiċi ta' rkupru tiegħek iġib lura d-dejta tiegħek.",
     "resetConfirm": "Ħassar",
-    "signIn": "Idħol b'dan it-telefon",
-    "signInBody": "Xi ħaġa marret ħażin meta daħalt fuq dan it-telefon. Id-dejta tiegħek hawn hi sigura. Idħol mill-ġdid, jew ikkuntattja l-appoġġ."
+    "signIn": "Kompli b'dan it-telefon",
+    "signInBody": "Xi ħaġa marret ħażin fuq dan it-telefon. Id-dejta tiegħek hawn hija sigura. Kompli, jew ikkuntattja l-appoġġ."
   },
   "relatedSort": {
     "relevance": "L-aqwa tqabbil",

@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Hindi pa rin ito gumana. Mag-sign out at magsimula ulit para mabura ang device na ito.",
     "identitySwitchRetry": "Subukan ulit",
     "identitySwitchSignOut": "Mag-sign out at magsimula ulit",
-    "deviceSignInWorking": "Sini-sign in ka na",
+    "deviceSignInWorking": "Inihahanda ang Mera News",
     "deviceSignInFailed": "May nangyaring mali. Subukan ulit.",
     "deviceSignInDenied": "Hindi namin ma-verify ang device na ito. Subukan ulit.",
     "tryAgain": "Subukan ulit",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Hindi natapos ang download. Tingnan ang koneksyon mo at subukan ulit."
     },
     "phoneCheckTemporary": "Hindi namin ma-check ang telepono na ito ngayon. Subukan ulit sa loob ng isang minuto.",
-    "phoneUnsupportedAndroid": "Kailangan ng Mera ang Google Play sa telepono na ito para ma-sign in ka. Hindi sinusuportahan ang mga telepono na wala nito.",
-    "phoneUnsupportedIos": "Hindi magagamit ng iPhone na ito ang phone sign-in.",
+    "phoneUnsupportedAndroid": "Kailangan ng Mera News ang Google Play sa telepono na ito. Hindi sinusuportahan ang mga teleponong wala nito.",
+    "phoneUnsupportedIos": "Hindi sinusuportahan ang iPhone na ito.",
     "supportedPhones": "Mga sinusuportahang telepono",
     "phoneNotSupported": "Hindi sinusuportahan ang telepono na ito",
     "deviceNotBound": "Hindi naka-link ang telepono na ito sa account mo. Bumalik para makipag-ugnayan sa support o i-reset ang telepono na ito.",
@@ -220,7 +220,7 @@
       "download": "Nakakita ng bagong artikulo, pero hindi ma-download. Hilahin pababa para subukan ulit.",
       "score": "Na-download ang mga bagong artikulo, pero hindi malaman kung alin ang mahalaga sa iyo. Hilahin pababa para subukan ulit.",
       "storage": "Na-download ang mga bagong artikulo, pero hindi mai-save sa telepono mo. Hilahin pababa para subukan ulit.",
-      "session": "Hindi ma-refresh ang Feed mo dahil nag-expire ang session mo. Mag-sign in ulit para magpatuloy."
+      "session": "Hindi ma-refresh ang Feed mo. Buksan ulit ang Mera News para mag-load ng mga bagong balita."
     },
     "notRead": {
       "line": "Hindi pa ito nabasa ni Mera.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Kumpleto na ang feed mo",
     "waitingForConnection": "Naghihintay ng koneksyon…",
     "serverUnavailable": "Hindi available ang server: susubukan ulit maya-maya",
-    "sessionExpired": "Nag-expire na ang session: mag-sign in ulit, pakiusap",
+    "sessionExpired": "Magpatuloy ulit gamit ang telepono na ito",
     "noTopics": "Magdagdag ng mga paksa para makita ang balita mo",
     "storageFull": "Magbakante ng storage ng device at subukan ulit",
     "syncFailed": "Hindi namin na-load ang pinakabagong content. Hilahin pababa para mag-refresh."
@@ -3080,7 +3080,7 @@
       "on": "On",
       "onThisPhone": "Sa telepono na ito",
       "privateCloud": "Pribadong cloud",
-      "signedInPhone": "Naka-sign in gamit ang telepono na ito",
+      "signedInPhone": "Nakakonekta sa telepono na ito",
       "version": "Bersyon {{version}} · Mera Labs B.V.",
       "yourData": "Ang data mo",
       "readingToday": "Pagbasa ng Mera ngayong araw",
@@ -3233,8 +3233,8 @@
     "resetTitle": "I-reset ang telepono na ito?",
     "resetBody": "Mag-si-sign out ka at buburahin ang data ni Mera sa telepono na ito, kasama ang mga sinabi mo kay Mera. Hindi made-delete ang account mo at mananatili ang mga na-download na AI model. Kung gumagamit ka ng backup, ibabalik ng recovery code mo ang data mo.",
     "resetConfirm": "I-reset",
-    "signIn": "Mag-sign in gamit ang telepono na ito",
-    "signInBody": "May nangyaring mali habang nagsa-sign in sa telepono na ito. Ligtas ang data mo rito. Mag-sign in ulit, o makipag-ugnayan sa support."
+    "signIn": "Magpatuloy gamit ang telepono na ito",
+    "signInBody": "May nangyaring mali sa telepono na ito. Ligtas ang data mo rito. Magpatuloy, o makipag-ugnayan sa support."
   },
   "relatedSort": {
     "relevance": "Pinakatugma",

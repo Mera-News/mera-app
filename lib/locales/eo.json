@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Tio ankoraŭ ne funkciis. Elsalutu kaj komencu denove por purigi ĉi tiun aparaton.",
     "identitySwitchRetry": "Provi denove",
     "identitySwitchSignOut": "Elsalutu kaj komencu denove",
-    "deviceSignInWorking": "Ni salutas vin",
+    "deviceSignInWorking": "Mera News prepariĝas",
     "deviceSignInFailed": "Io misfunkciis. Provu denove.",
     "deviceSignInDenied": "Ni ne povis kontroli ĉi tiun aparaton. Provu denove.",
     "tryAgain": "Provi denove",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "La elŝuto ne finiĝis. Kontrolu vian konekton kaj provu denove."
     },
     "phoneCheckTemporary": "Ni ne povis kontroli ĉi tiun telefonon nun. Provu denove post minuto.",
-    "phoneUnsupportedAndroid": "Mera bezonas Google Play en ĉi tiu telefono por ensalutigi vin. Telefonoj sen ĝi ne estas subtenataj.",
-    "phoneUnsupportedIos": "Ĉi tiu iPhone ne povas uzi telefonan salutadon.",
+    "phoneUnsupportedAndroid": "Mera News bezonas Google Play en ĉi tiu telefono. Telefonoj sen ĝi ne estas subtenataj.",
+    "phoneUnsupportedIos": "Ĉi tiu iPhone ne estas subtenata.",
     "supportedPhones": "Subtenataj telefonoj",
     "phoneNotSupported": "Ĉi tiu telefono ne estas subtenata",
     "deviceNotBound": "Ĉi tiu telefono ne estas ligita al via konto. Iru reen por kontakti subtenon aŭ restarigu ĉi tiun telefonon.",
@@ -220,7 +220,7 @@
       "download": "Trovis novajn artikolojn, sed ne povis elŝuti ilin. Tiru malsupren por provi denove.",
       "score": "Elŝutis novajn artikolojn, sed ne povis decidi, kiuj gravas por vi. Tiru malsupren por provi denove.",
       "storage": "Elŝutis novajn artikolojn, sed ne povis konservi ilin en via telefono. Tiru malsupren por provi denove.",
-      "session": "Ne povis aktualigi vian novaĵfluon, ĉar via seanco eksvalidiĝis. Ensalutu denove por daŭrigi."
+      "session": "Ne eblis aktualigi vian novaĵfluon. Malfermu Mera News denove por ŝarĝi novajn artikolojn."
     },
     "notRead": {
       "line": "Mera ankoraŭ ne legis ĉi tion.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Via fluo estas ĝisdata",
     "waitingForConnection": "Atendas konekton…",
     "serverUnavailable": "Servilo ne disponeblas: reprovos baldaŭ",
-    "sessionExpired": "Seanco eksvalidiĝis: bonvolu ensaluti denove",
+    "sessionExpired": "Bonvolu denove daŭrigi per ĉi tiu telefono",
     "noTopics": "Aldonu temojn por vidi viajn novaĵojn",
     "storageFull": "Liberigu memoron de la aparato kaj reprovu",
     "syncFailed": "Ni ne povis ŝargi la plej novan enhavon. Tiru por refreŝigi."
@@ -3080,7 +3080,7 @@
       "on": "Ŝaltita",
       "onThisPhone": "En ĉi tiu telefono",
       "privateCloud": "Privata nubo",
-      "signedInPhone": "Ensalutita per ĉi tiu telefono",
+      "signedInPhone": "Konektita per ĉi tiu telefono",
       "version": "Versio {{version}} · Mera Labs B.V.",
       "yourData": "Viaj datumoj",
       "readingToday": "Legado de Mera hodiaŭ",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Ĉu restarigi ĉi tiun telefonon?",
     "resetBody": "Ĉi tio elsalutigas vin kaj forviŝas la datumojn de Mera en ĉi tiu telefono, inkluzive de tio, kion vi rakontis al Mera. Via konto ne forviŝiĝas, kaj elŝutitaj AI-modeloj restas. Se vi uzas savkopiadon, via rehava kodo restarigas viajn datumojn.",
     "resetConfirm": "Restarigi",
-    "signIn": "Ensaluti per ĉi tiu telefono",
-    "signInBody": "Io misfunkciis dum ensalutado en ĉi tiu telefono. Viaj datumoj ĉi tie estas sekuraj. Ensalutu denove, aŭ kontaktu subtenon."
+    "signIn": "Daŭrigi per ĉi tiu telefono",
+    "signInBody": "Io misfunkciis en ĉi tiu telefono. Viaj datumoj ĉi tie estas sekuraj. Daŭrigu, aŭ kontaktu subtenon."
   },
   "relatedSort": {
     "relevance": "Plej bona kongruo",

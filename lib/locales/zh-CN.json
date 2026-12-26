@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "仍然失败。请退出登录并重新开始，以清除此设备。",
     "identitySwitchRetry": "重试",
     "identitySwitchSignOut": "退出登录并重新开始",
-    "deviceSignInWorking": "正在登录",
+    "deviceSignInWorking": "正在准备梅拉新闻",
     "deviceSignInFailed": "出了点问题。请重试。",
     "deviceSignInDenied": "无法验证此设备。请重试。",
     "tryAgain": "重试",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "下载未完成。请检查网络连接后重试。"
     },
     "phoneCheckTemporary": "暂时无法检查这部手机。请一分钟后重试。",
-    "phoneUnsupportedAndroid": "梅拉需要这部手机上有 Google Play 才能为你登录。没有 Google Play 的手机不受支持。",
-    "phoneUnsupportedIos": "这部 iPhone 无法使用手机登录。",
+    "phoneUnsupportedAndroid": "梅拉新闻需要这部手机上有 Google Play 才能使用。没有 Google Play 的手机暂不支持。",
+    "phoneUnsupportedIos": "这部 iPhone 暂不支持。",
     "supportedPhones": "支持的手机",
     "phoneNotSupported": "这部手机不受支持",
     "deviceNotBound": "这部手机未关联你的账户。请返回联系支持团队，或重置这部手机。",
@@ -179,7 +179,7 @@
       "download": "已找到新文章，但无法下载。下拉即可重试。",
       "score": "已下载新文章，但无法判断哪些对你重要。下拉即可重试。",
       "storage": "已下载新文章，但无法保存到你的手机上。下拉即可重试。",
-      "session": "由于会话已过期，无法刷新信息流。请重新登录以继续。"
+      "session": "无法刷新你的信息流。请重新打开梅拉新闻，加载新内容。"
     },
     "notRead": {
       "line": "梅拉还没有阅读这篇文章。",
@@ -979,7 +979,7 @@
     "upToDate": "您的资讯已是最新",
     "waitingForConnection": "等待网络连接…",
     "serverUnavailable": "服务器不可用，即将重试",
-    "sessionExpired": "会话已过期，请重新登录",
+    "sessionExpired": "请再次用这部手机继续",
     "noTopics": "添加话题以查看您的新闻",
     "storageFull": "请释放设备存储空间后重试",
     "syncFailed": "无法加载最新内容，下拉可刷新。"
@@ -3054,7 +3054,7 @@
       "on": "开",
       "onThisPhone": "在这部手机上",
       "privateCloud": "私有云",
-      "signedInPhone": "使用这部手机登录",
+      "signedInPhone": "已关联这部手机",
       "version": "版本 {{version}} · Mera Labs B.V.",
       "yourData": "你的数据",
       "readingToday": "梅拉今日阅读量",
@@ -3207,8 +3207,8 @@
     "resetTitle": "要重置这部手机吗？",
     "resetBody": "这会让你退出登录，并清除梅拉在这部手机上的数据，包括你告诉梅拉的内容。你的账户不会被删除，已下载的 AI 模型也会保留。如果你使用了备份，可以用恢复代码找回数据。",
     "resetConfirm": "重置",
-    "signIn": "用这部手机登录",
-    "signInBody": "在这部手机上登录时出了问题。这部手机上的数据是安全的。请重新登录，或联系支持团队。"
+    "signIn": "用这部手机继续",
+    "signInBody": "这部手机出了点问题。这里的数据是安全的。你可以继续，也可以联系支持团队。"
   },
   "relatedSort": {
     "relevance": "最佳匹配",

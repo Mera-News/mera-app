@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Tämä ei vieläkään onnistunut. Kirjaudu ulos ja aloita alusta, jotta laite tyhjenee.",
     "identitySwitchRetry": "Yritä uudelleen",
     "identitySwitchSignOut": "Kirjaudu ulos ja aloita alusta",
-    "deviceSignInWorking": "Kirjaudutaan sisään",
+    "deviceSignInWorking": "Mera News valmistautuu",
     "deviceSignInFailed": "Jotain meni pieleen. Yritä uudelleen.",
     "deviceSignInDenied": "Emme pystyneet vahvistamaan tätä laitetta. Yritä uudelleen.",
     "tryAgain": "Yritä uudelleen",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Lataus ei valmistunut. Tarkista yhteytesi ja yritä uudelleen."
     },
     "phoneCheckTemporary": "Emme pystyneet tarkistamaan tätä puhelinta juuri nyt. Yritä uudelleen minuutin päästä.",
-    "phoneUnsupportedAndroid": "Mera tarvitsee tällä puhelimella Google Playn, jotta voit kirjautua sisään. Ilman sitä puhelin ei ole tuettu.",
-    "phoneUnsupportedIos": "Tämä iPhone ei voi käyttää puhelimella kirjautumista.",
+    "phoneUnsupportedAndroid": "Mera News tarvitsee tähän puhelimeen Google Playn. Puhelimia, joissa sitä ei ole, ei tueta.",
+    "phoneUnsupportedIos": "Tätä iPhonea ei tueta.",
     "supportedPhones": "Tuetut puhelimet",
     "phoneNotSupported": "Tätä puhelinta ei tueta",
     "deviceNotBound": "Tätä puhelinta ei ole liitetty tiliisi. Palaa takaisin ottaaksesi yhteyttä tukeen tai nollaa tämä puhelin.",
@@ -220,7 +220,7 @@
       "download": "Löytyi uusia artikkeleita, mutta niitä ei voitu ladata. Vedä alas yrittääksesi uudelleen.",
       "score": "Uudet artikkelit ladattiin, mutta niiden merkitystä sinulle ei voitu selvittää. Vedä alas yrittääksesi uudelleen.",
       "storage": "Uudet artikkelit ladattiin, mutta niitä ei voitu tallentaa puhelimeesi. Vedä alas yrittääksesi uudelleen.",
-      "session": "Syötettä ei voitu päivittää, koska istuntosi on vanhentunut. Kirjaudu uudelleen jatkaaksesi."
+      "session": "Syötettä ei voitu päivittää. Sulje Mera News ja avaa se uudelleen, niin näet uudet uutiset."
     },
     "notRead": {
       "line": "Mera ei ole vielä lukenut tätä.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Syötteesi on ajan tasalla",
     "waitingForConnection": "Odotetaan yhteyttä…",
     "serverUnavailable": "Palvelin ei ole käytettävissä, yritetään pian uudelleen.",
-    "sessionExpired": "Istunto vanheni, kirjaudu uudelleen sisään",
+    "sessionExpired": "Jatka uudelleen tällä puhelimella",
     "noTopics": "Lisää aiheita, niin näet uutisesi",
     "storageFull": "Vapauta laitteen tallennustilaa ja yritä uudelleen",
     "syncFailed": "Uusimman sisällön lataaminen ei onnistunut. Vedä alas päivittääksesi."
@@ -3080,7 +3080,7 @@
       "on": "Päällä",
       "onThisPhone": "Tässä puhelimessa",
       "privateCloud": "Yksityinen pilvi",
-      "signedInPhone": "Kirjautunut sisään tällä puhelimella",
+      "signedInPhone": "Yhdistetty tähän puhelimeen",
       "version": "Versio {{version}} · Mera Labs B.V.",
       "yourData": "Tietosi",
       "readingToday": "Meran lukeminen tänään",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Nollataanko tämä puhelin?",
     "resetBody": "Tämä kirjaa sinut ulos ja tyhjentää Meran tiedot tästä puhelimesta, mukaan lukien tiedot, jotka olet kertonut Meralle. Tiliäsi ei poisteta ja ladatut tekoälymallit säilyvät. Jos käytät varmuuskopiota, palautuskoodisi palauttaa tietosi.",
     "resetConfirm": "Nollaa",
-    "signIn": "Kirjaudu sisään tällä puhelimella",
-    "signInBody": "Kirjautumisessa tähän puhelimeen tapahtui virhe. Tietosi täällä ovat turvassa. Kirjaudu uudelleen sisään tai ota yhteyttä tukeen."
+    "signIn": "Jatka tällä puhelimella",
+    "signInBody": "Tässä puhelimessa tapahtui virhe. Tietosi ovat täällä turvassa. Jatka tällä puhelimella tai ota yhteyttä tukeen."
   },
   "relatedSort": {
     "relevance": "Parhaiten osuvat",

@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "See ei õnnestunud ikka veel. Seadme tühjendamiseks logi välja ja alusta otsast.",
     "identitySwitchRetry": "Proovi uuesti",
     "identitySwitchSignOut": "Logi välja ja alusta otsast",
-    "deviceSignInWorking": "Logime sind sisse",
+    "deviceSignInWorking": "Mera News valmistub",
     "deviceSignInFailed": "Midagi läks valesti. Proovi uuesti.",
     "deviceSignInDenied": "Seadet ei õnnestunud kinnitada. Proovi uuesti.",
     "tryAgain": "Proovi uuesti",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Allalaadimine ei lõppenud. Kontrolli ühendust ja proovi uuesti."
     },
     "phoneCheckTemporary": "Me ei saanud seda telefoni praegu kontrollida. Proovi minuti pärast uuesti.",
-    "phoneUnsupportedAndroid": "Mera vajab selles telefonis sisselogimiseks Google Play teenust. Ilma selleta telefone ei toetata.",
-    "phoneUnsupportedIos": "See iPhone ei saa kasutada telefoniga sisselogimist.",
+    "phoneUnsupportedAndroid": "Mera News vajab selles telefonis Google Play teenust. Ilma selleta telefone ei toetata.",
+    "phoneUnsupportedIos": "Seda iPhone'i ei toetata.",
     "supportedPhones": "Toetatud telefonid",
     "phoneNotSupported": "Seda telefoni ei toetata",
     "deviceNotBound": "See telefon pole sinu kontoga seotud. Mine tagasi, et võtta ühendust toega, või lähtesta see telefon.",
@@ -220,7 +220,7 @@
       "download": "Leidsime uusi artikleid, aga ei õnnestunud neid alla laadida. Proovi uuesti, tõmmates alla.",
       "score": "Laadisime uued artiklid alla, aga ei õnnestunud välja selgitada, millised on sulle olulised. Proovi uuesti, tõmmates alla.",
       "storage": "Laadisime uued artiklid alla, aga ei õnnestunud neid telefoni salvestada. Proovi uuesti, tõmmates alla.",
-      "session": "Sinu voo värskendamine ei õnnestunud, sest sessioon aegus. Logi sisse uuesti, et jätkata."
+      "session": "Sinu voo värskendamine ei õnnestunud. Ava Mera News uuesti, et laadida uued lood."
     },
     "notRead": {
       "line": "Mera ei ole seda veel lugenud.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Sinu voog on ajakohane",
     "waitingForConnection": "Ootan ühendust…",
     "serverUnavailable": "Server pole saadaval, proovin varsti uuesti.",
-    "sessionExpired": "Sessioon aegus, palun logi uuesti sisse.",
+    "sessionExpired": "Palun jätka selle telefoniga uuesti.",
     "noTopics": "Lisa teemad, et näha oma uudiseid",
     "storageFull": "Vabasta seadme mälu ja proovi uuesti.",
     "syncFailed": "Uusimat sisu ei õnnestunud laadida. Värskendamiseks tõmba alla."
@@ -3080,7 +3080,7 @@
       "on": "Sees",
       "onThisPhone": "Selles telefonis",
       "privateCloud": "Privaatne pilv",
-      "signedInPhone": "Sisse logitud selle telefoniga",
+      "signedInPhone": "Ühendatud selle telefoniga",
       "version": "Versioon {{version}} · Mera Labs B.V.",
       "yourData": "Sinu andmed",
       "readingToday": "Mera lugemine täna",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Lähtestada see telefon?",
     "resetBody": "See logib sind välja ja kustutab selles telefonis Mera andmed, sealhulgas selle, mida oled Merale rääkinud. Sinu kontot ei kustutata ja allalaaditud tehisintellekti mudelid jäävad alles. Kui kasutad varundust, toob taastekood sinu andmed tagasi.",
     "resetConfirm": "Lähtesta",
-    "signIn": "Logi sisse selle telefoniga",
-    "signInBody": "Selles telefonis sisselogimisel läks midagi valesti. Sinu andmed siin on kaitstud. Logi uuesti sisse või võta ühendust toega."
+    "signIn": "Jätka selle telefoniga",
+    "signInBody": "Selles telefonis läks midagi valesti. Sinu andmed siin on kaitstud. Jätka või võta ühendust toega."
   },
   "relatedSort": {
     "relevance": "Parim vaste",

@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Masih tidak berjaya. Log keluar dan mulakan semula untuk mengosongkan peranti ini.",
     "identitySwitchRetry": "Cuba lagi",
     "identitySwitchSignOut": "Log keluar dan mulakan semula",
-    "deviceSignInWorking": "Sedang log masuk anda",
+    "deviceSignInWorking": "Sedang menyediakan Mera News",
     "deviceSignInFailed": "Ada yang tidak kena. Cuba lagi.",
     "deviceSignInDenied": "Kami tidak dapat mengesahkan peranti ini. Cuba lagi.",
     "tryAgain": "Cuba lagi",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Muat turun tidak selesai. Semak sambungan anda dan cuba lagi."
     },
     "phoneCheckTemporary": "Kami tidak dapat menyemak telefon ini buat masa ini. Cuba lagi dalam seminit.",
-    "phoneUnsupportedAndroid": "Mera memerlukan Google Play pada telefon ini untuk log masuk anda. Telefon tanpa Google Play tidak disokong.",
-    "phoneUnsupportedIos": "iPhone ini tidak boleh menggunakan log masuk telefon.",
+    "phoneUnsupportedAndroid": "Mera News memerlukan Google Play pada telefon ini. Telefon tanpa Google Play tidak disokong.",
+    "phoneUnsupportedIos": "iPhone ini tidak disokong.",
     "supportedPhones": "Telefon yang disokong",
     "phoneNotSupported": "Telefon ini tidak disokong",
     "deviceNotBound": "Telefon ini tidak dipautkan dengan akaun anda. Kembali untuk hubungi sokongan atau tetapkan semula telefon ini.",
@@ -216,7 +216,7 @@
       "download": "Artikel baharu dijumpai, tetapi tidak dapat dimuat turun. Tarik ke bawah untuk cuba semula.",
       "score": "Artikel baharu telah dimuat turun, tetapi tidak dapat menentukan yang mana penting untuk anda. Tarik ke bawah untuk cuba semula.",
       "storage": "Artikel baharu telah dimuat turun, tetapi tidak dapat disimpan pada telefon anda. Tarik ke bawah untuk cuba semula.",
-      "session": "Tidak dapat menyegarkan Suapan anda kerana sesi anda telah tamat. Log masuk semula untuk meneruskan."
+      "session": "Tidak dapat menyegarkan Suapan anda. Buka semula Mera News untuk memuatkan berita baharu."
     },
     "notRead": {
       "line": "Mera belum membaca ini lagi.",
@@ -1446,7 +1446,7 @@
     "upToDate": "Suapan anda sudah terkini",
     "waitingForConnection": "Menunggu sambungan…",
     "serverUnavailable": "Pelayan tidak tersedia: akan cuba semula sebentar lagi",
-    "sessionExpired": "Sesi tamat: sila log masuk semula",
+    "sessionExpired": "Sila teruskan dengan telefon ini sekali lagi",
     "noTopics": "Tambah topik untuk melihat berita anda",
     "storageFull": "Kosongkan storan peranti dan cuba lagi",
     "syncFailed": "Kami tidak dapat memuat kandungan terkini. Tarik ke bawah untuk muat semula."
@@ -3013,7 +3013,7 @@
       "on": "Hidup",
       "onThisPhone": "Pada telefon ini",
       "privateCloud": "Awan persendirian",
-      "signedInPhone": "Log masuk dengan telefon ini",
+      "signedInPhone": "Disambungkan dengan telefon ini",
       "version": "Versi {{version}} · Mera Labs B.V.",
       "yourData": "Data anda",
       "readingToday": "Bacaan Mera hari ini",
@@ -3166,8 +3166,8 @@
     "resetTitle": "Tetapkan semula telefon ini?",
     "resetBody": "Ini akan log keluar anda dan memadam data Mera pada telefon ini, termasuk apa yang telah anda beritahu Mera. Akaun anda tidak dipadam, dan model AI yang dimuat turun kekal. Jika anda guna sandaran, kod pemulihan anda akan memulihkan data anda.",
     "resetConfirm": "Tetapkan semula",
-    "signIn": "Log masuk dengan telefon ini",
-    "signInBody": "Sesuatu tidak kena semasa log masuk pada telefon ini. Data anda di sini selamat. Log masuk semula, atau hubungi sokongan."
+    "signIn": "Teruskan dengan telefon ini",
+    "signInBody": "Sesuatu tidak kena pada telefon ini. Data anda di sini selamat. Teruskan, atau hubungi sokongan."
   },
   "relatedSort": {
     "relevance": "Padanan terbaik",

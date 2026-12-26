@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Níor oibrigh sé sin fós ach oiread. Logáil amach agus tosaigh as an nua chun an gléas seo a ghlanadh.",
     "identitySwitchRetry": "Bain triail eile as",
     "identitySwitchSignOut": "Logáil amach agus tosaigh as an nua",
-    "deviceSignInWorking": "Á logáil isteach tú",
+    "deviceSignInWorking": "Mera News á ullmhú",
     "deviceSignInFailed": "Tharla rud éigin mícheart. Bain triail eile as.",
     "deviceSignInDenied": "Ní raibh muid in ann an gléas seo a fhíorú. Bain triail eile as.",
     "tryAgain": "Bain triail eile as",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Níor críochnaigh an íoslódáil. Seiceáil do nasc agus bain triail eile as."
     },
     "phoneCheckTemporary": "Ní raibh muid in ann an fón seo a sheiceáil faoi láthair. Bain triail eile as ceann nóiméad.",
-    "phoneUnsupportedAndroid": "Teastaíonn Google Play ar an bhfón seo chun Mera a logáil isteach leat. Ní thacaítear le fóin gan é.",
-    "phoneUnsupportedIos": "Ní féidir leis an iPhone seo sínithe isteach a dhéanamh ar an bhfón.",
+    "phoneUnsupportedAndroid": "Teastaíonn Google Play ó Mera News ar an bhfón seo. Ní thacaítear le fóin gan é.",
+    "phoneUnsupportedIos": "Ní thacaítear leis an iPhone seo.",
     "supportedPhones": "Fóin a dtacaítear leo",
     "phoneNotSupported": "Ní thacaítear leis an bhfón seo",
     "deviceNotBound": "Níl an fón seo nasctha le do chuntas. Gabh ar ais chun teagmháil a dhéanamh le tacaíocht nó athshocraigh an fón seo.",
@@ -238,7 +238,7 @@
       "download": "Fuarthas alt nua, ach níorbh fhéidir iad a íoslódáil. Tarraing anuas chun triail eile a bhaint as.",
       "score": "Íoslódáladh alt nua, ach níorbh fhéidir a fháil amach cé acu a bhfuil tábhacht leo duit. Tarraing anuas chun triail eile a bhaint as.",
       "storage": "Íoslódáladh alt nua, ach níorbh fhéidir iad a shábháil ar do fhón. Tarraing anuas chun triail eile a bhaint as.",
-      "session": "Níorbh fhéidir do Fhotha a athnuachan toisc gur imigh do sheisiún in éag. Logáil isteach arís chun leanúint ar aghaidh."
+      "session": "Níorbh fhéidir d'Fhotha a athnuachan. Oscail Mera News arís chun scéalta nua a lódáil."
     },
     "notRead": {
       "line": "Níor léigh Mera seo fós.",
@@ -1594,7 +1594,7 @@
     "upToDate": "Tá do fotha cothrom le dáta",
     "waitingForConnection": "Ag fanacht le nasc…",
     "serverUnavailable": "Níl an freastalaí ar fáil: ag triail arís gan mhoill",
-    "sessionExpired": "Tá do sheisiún imithe in éag: logáil isteach arís, le do thoil",
+    "sessionExpired": "Lean ar aghaidh leis an bhfón seo arís, le do thoil",
     "noTopics": "Cuir ábhair leis chun do nuacht a fheiceáil",
     "storageFull": "Saor spás stórála ar do ghléas agus bain triail eile as",
     "syncFailed": "Níorbh fhéidir an t-ábhar is déanaí a luchtú. Tarraing síos chun athnuachan."
@@ -3293,7 +3293,7 @@
       "on": "Air",
       "onThisPhone": "Ar an bhfón seo",
       "privateCloud": "Scamall príobháideach",
-      "signedInPhone": "Sínithe isteach leis an bhfón seo",
+      "signedInPhone": "Ceangailte leis an bhfón seo",
       "version": "Leagan {{version}} · Mera Labs B.V.",
       "yourData": "Do chuid sonraí",
       "readingToday": "Léamh Mera inniu",
@@ -3446,8 +3446,8 @@
     "resetTitle": "Athshocraigh an fón seo?",
     "resetBody": "Logálann sé amach thú agus glanann sé sonraí Mera ar an bhfón seo, lena n-áirítear an méid a dúirt tú le Mera. Ní scriostar do chuntas, agus fanann na samhlacha AI a íoslódáladh. Má úsáideann tú cúltaca, filleann do chód athshlánaithe do shonraí.",
     "resetConfirm": "Athshocraigh",
-    "signIn": "Logáil isteach ar an bhfón seo",
-    "signInBody": "Chuaigh rud éigin mícheart le logáil isteach ar an bhfón seo. Tá do shonraí sábháilte anseo. Logáil isteach arís, nó déan teagmháil leis an tacaíocht."
+    "signIn": "Lean ar aghaidh leis an bhfón seo",
+    "signInBody": "Chuaigh rud éigin mícheart ar an bhfón seo. Tá do shonraí anseo slán. Lean ar aghaidh, nó déan teagmháil leis an tacaíocht."
   },
   "relatedSort": {
     "relevance": "Is fearr a mheaitseálann",

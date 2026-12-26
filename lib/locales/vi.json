@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Vẫn không thành công. Hãy đăng xuất và bắt đầu lại để dọn sạch thiết bị này.",
     "identitySwitchRetry": "Thử lại",
     "identitySwitchSignOut": "Đăng xuất và bắt đầu lại",
-    "deviceSignInWorking": "Đang đăng nhập",
+    "deviceSignInWorking": "Đang chuẩn bị Mera News",
     "deviceSignInFailed": "Đã xảy ra lỗi. Hãy thử lại.",
     "deviceSignInDenied": "Không thể xác minh thiết bị này. Hãy thử lại.",
     "tryAgain": "Thử lại",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Tải xuống chưa hoàn tất. Hãy kiểm tra kết nối rồi thử lại."
     },
     "phoneCheckTemporary": "Hiện chưa thể kiểm tra điện thoại này. Hãy thử lại sau một phút.",
-    "phoneUnsupportedAndroid": "Mera cần Google Play trên điện thoại này để đăng nhập cho bạn. Điện thoại không có Google Play chưa được hỗ trợ.",
-    "phoneUnsupportedIos": "iPhone này không thể dùng đăng nhập bằng điện thoại.",
+    "phoneUnsupportedAndroid": "Mera News cần Google Play trên điện thoại này. Điện thoại không có Google Play chưa được hỗ trợ.",
+    "phoneUnsupportedIos": "iPhone này chưa được hỗ trợ.",
     "supportedPhones": "Điện thoại được hỗ trợ",
     "phoneNotSupported": "Điện thoại này không được hỗ trợ",
     "deviceNotBound": "Điện thoại này chưa được liên kết với tài khoản của bạn. Hãy quay lại để liên hệ bộ phận hỗ trợ hoặc đặt lại điện thoại này.",
@@ -179,7 +179,7 @@
       "download": "Đã tìm thấy bài viết mới, nhưng không thể tải xuống. Kéo xuống để thử lại.",
       "score": "Đã tải bài viết mới, nhưng không thể xác định bài nào quan trọng với bạn. Kéo xuống để thử lại.",
       "storage": "Đã tải bài viết mới, nhưng không thể lưu vào điện thoại của bạn. Kéo xuống để thử lại.",
-      "session": "Không thể làm mới Bảng tin vì phiên của bạn đã hết hạn. Đăng nhập lại để tiếp tục."
+      "session": "Không thể làm mới Bảng tin. Hãy mở lại Mera News để tải tin mới."
     },
     "notRead": {
       "line": "Mera chưa đọc nội dung này.",
@@ -982,7 +982,7 @@
     "upToDate": "Bản tin của bạn đã cập nhật",
     "waitingForConnection": "Đang chờ kết nối…",
     "serverUnavailable": "Máy chủ không khả dụng, sẽ thử lại sau",
-    "sessionExpired": "Phiên đã hết hạn, vui lòng đăng nhập lại",
+    "sessionExpired": "Vui lòng tiếp tục với điện thoại này một lần nữa",
     "noTopics": "Thêm chủ đề để xem tin tức của bạn",
     "storageFull": "Hãy giải phóng dung lượng thiết bị và thử lại",
     "syncFailed": "Chúng tôi không thể tải nội dung mới nhất. Kéo để làm mới."
@@ -3057,7 +3057,7 @@
       "on": "Bật",
       "onThisPhone": "Trên điện thoại này",
       "privateCloud": "Đám mây riêng",
-      "signedInPhone": "Đăng nhập bằng điện thoại này",
+      "signedInPhone": "Đã kết nối với điện thoại này",
       "version": "Phiên bản {{version}} · Mera Labs B.V.",
       "yourData": "Dữ liệu của bạn",
       "readingToday": "Lượt đọc hôm nay của Mera",
@@ -3210,8 +3210,8 @@
     "resetTitle": "Đặt lại điện thoại này?",
     "resetBody": "Bạn sẽ bị đăng xuất và dữ liệu của Mera trên điện thoại này sẽ bị xóa, bao gồm cả những gì bạn đã kể với Mera. Tài khoản của bạn không bị xóa và các mô hình AI đã tải xuống vẫn được giữ lại. Nếu bạn dùng tính năng sao lưu, mã khôi phục sẽ giúp bạn lấy lại dữ liệu.",
     "resetConfirm": "Đặt lại",
-    "signIn": "Đăng nhập bằng điện thoại này",
-    "signInBody": "Đã xảy ra lỗi khi đăng nhập trên điện thoại này. Dữ liệu của bạn trên điện thoại này vẫn an toàn. Hãy đăng nhập lại, hoặc liên hệ bộ phận hỗ trợ."
+    "signIn": "Tiếp tục với điện thoại này",
+    "signInBody": "Đã xảy ra lỗi trên điện thoại này. Dữ liệu của bạn trên điện thoại này vẫn an toàn. Hãy tiếp tục, hoặc liên hệ bộ phận hỗ trợ."
   },
   "relatedSort": {
     "relevance": "Khớp tốt nhất",

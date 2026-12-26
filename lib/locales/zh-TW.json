@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "仍然失敗。請登出並重新開始，以清除此裝置。",
     "identitySwitchRetry": "再試一次",
     "identitySwitchSignOut": "登出並重新開始",
-    "deviceSignInWorking": "正在登入",
+    "deviceSignInWorking": "正在準備梅拉新聞",
     "deviceSignInFailed": "發生錯誤。請再試一次。",
     "deviceSignInDenied": "無法驗證此裝置。請再試一次。",
     "tryAgain": "再試一次",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "下載未完成。請檢查網路連線後再試一次。"
     },
     "phoneCheckTemporary": "暫時無法檢查這支手機。請一分鐘後再試。",
-    "phoneUnsupportedAndroid": "梅拉需要這支手機上有 Google Play 才能為你登入。不支援沒有 Google Play 的手機。",
-    "phoneUnsupportedIos": "這支 iPhone 無法使用手機登入。",
+    "phoneUnsupportedAndroid": "梅拉新聞需要這支手機上有 Google Play。不支援沒有 Google Play 的手機。",
+    "phoneUnsupportedIos": "不支援這支 iPhone。",
     "supportedPhones": "支援的手機",
     "phoneNotSupported": "這支手機不支援",
     "deviceNotBound": "這支手機未連結你的帳號。請返回聯絡支援團隊，或重設這支手機。",
@@ -179,7 +179,7 @@
       "download": "已找到新文章，但無法下載。下拉即可重試。",
       "score": "已下載新文章，但無法判斷哪些對你重要。下拉即可重試。",
       "storage": "已下載新文章，但無法儲存到你的手機。下拉即可重試。",
-      "session": "由於工作階段已過期，無法重新整理資訊流。請重新登入以繼續。"
+      "session": "無法重新整理資訊流。請重新開啟梅拉新聞，以載入最新報導。"
     },
     "notRead": {
       "line": "梅拉還沒有閱讀這篇。",
@@ -979,7 +979,7 @@
     "upToDate": "您的動態已是最新",
     "waitingForConnection": "等待連線中…",
     "serverUnavailable": "伺服器無法連線，即將重試",
-    "sessionExpired": "工作階段已過期，請重新登入",
+    "sessionExpired": "請再次使用這支手機繼續",
     "noTopics": "新增主題以查看您的新聞",
     "storageFull": "請釋放裝置儲存空間後再試",
     "syncFailed": "無法載入最新內容。下拉以重新整理。"
@@ -3054,7 +3054,7 @@
       "on": "開",
       "onThisPhone": "在這支手機上",
       "privateCloud": "私有雲",
-      "signedInPhone": "已使用這支手機登入",
+      "signedInPhone": "已與這支手機連結",
       "version": "版本 {{version}} · Mera Labs B.V.",
       "yourData": "你的資料",
       "readingToday": "梅拉今日的閱讀",
@@ -3207,8 +3207,8 @@
     "resetTitle": "要重設這支手機嗎？",
     "resetBody": "這會讓你登出，並清除梅拉在這支手機上的資料，包括你告訴梅拉的內容。你的帳號不會被刪除，已下載的 AI 模型也會保留。如果你使用了備份，可以用復原代碼找回資料。",
     "resetConfirm": "重設",
-    "signIn": "使用這支手機登入",
-    "signInBody": "在這支手機上登入時出了問題。這支手機上的資料很安全。請重新登入，或聯絡支援團隊。"
+    "signIn": "使用這支手機繼續",
+    "signInBody": "這支手機出了點問題。這裡的資料很安全。請繼續，或聯絡支援團隊。"
   },
   "relatedSort": {
     "relevance": "最符合",

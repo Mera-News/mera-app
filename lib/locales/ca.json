@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Encara no ha funcionat. Tanca la sessió i comença de nou per netejar aquest dispositiu.",
     "identitySwitchRetry": "Torna-ho a provar",
     "identitySwitchSignOut": "Tanca la sessió i comença de nou",
-    "deviceSignInWorking": "Iniciant la sessió",
+    "deviceSignInWorking": "Preparant Mera News",
     "deviceSignInFailed": "Hi ha hagut un problema. Torna-ho a provar.",
     "deviceSignInDenied": "No hem pogut verificar aquest dispositiu. Torna-ho a provar.",
     "tryAgain": "Torna-ho a provar",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "La descàrrega no s'ha completat. Revisa la connexió i torna-ho a provar."
     },
     "phoneCheckTemporary": "Ara mateix no podem comprovar aquest telèfon. Torna-ho a provar d'aquí a un minut.",
-    "phoneUnsupportedAndroid": "Mera necessita Google Play en aquest telèfon per iniciar la sessió. Els telèfons sense Google Play no són compatibles.",
-    "phoneUnsupportedIos": "Aquest iPhone no pot fer servir l'inici de sessió amb telèfon.",
+    "phoneUnsupportedAndroid": "Mera News necessita Google Play en aquest telèfon. Els telèfons sense Google Play no són compatibles.",
+    "phoneUnsupportedIos": "Aquest iPhone no és compatible.",
     "supportedPhones": "Telèfons compatibles",
     "phoneNotSupported": "Aquest telèfon no és compatible",
     "deviceNotBound": "Aquest telèfon no està vinculat al teu compte. Torna enrere per contactar amb suport o restableix aquest telèfon.",
@@ -226,7 +226,7 @@
       "download": "S'han trobat articles nous, però no s'han pogut baixar. Estira cap avall per tornar-ho a provar.",
       "score": "S'han baixat articles nous, però no s'ha pogut saber quins són importants per a tu. Estira cap avall per tornar-ho a provar.",
       "storage": "S'han baixat articles nous, però no s'han pogut desar al telèfon. Estira cap avall per tornar-ho a provar.",
-      "session": "No s'ha pogut actualitzar el teu Feed perquè la sessió ha caducat. Torna a iniciar sessió per continuar."
+      "session": "No s'ha pogut actualitzar el teu Feed. Torna a obrir Mera News per carregar notícies noves."
     },
     "notRead": {
       "line": "Mera encara no ha llegit això.",
@@ -1518,7 +1518,7 @@
     "upToDate": "El teu feed està al dia",
     "waitingForConnection": "Esperant la connexió…",
     "serverUnavailable": "Servidor no disponible: es tornarà a provar d'aquí poc",
-    "sessionExpired": "La sessió ha caducat: torna a iniciar sessió",
+    "sessionExpired": "Continua de nou amb aquest telèfon, si us plau",
     "noTopics": "Afegeix temes per veure les teves notícies",
     "storageFull": "Allibera espai al dispositiu i torna-ho a provar",
     "syncFailed": "No hem pogut carregar el contingut més recent. Estira per actualitzar."
@@ -3151,7 +3151,7 @@
       "on": "Activat",
       "onThisPhone": "En aquest telèfon",
       "privateCloud": "Núvol privat",
-      "signedInPhone": "Sessió iniciada amb aquest telèfon",
+      "signedInPhone": "Connectat amb aquest telèfon",
       "version": "Versió {{version}} · Mera Labs B.V.",
       "yourData": "Les teves dades",
       "readingToday": "La lectura de Mera avui",
@@ -3304,8 +3304,8 @@
     "resetTitle": "Restablir aquest telèfon?",
     "resetBody": "Això tanca la sessió i esborra les dades de Mera en aquest telèfon, incloent el que has explicat a Mera. El compte no s'elimina i els models d'IA descarregats es conserven. Si uses la còpia de seguretat, el teu codi de recuperació tornarà a portar les teves dades.",
     "resetConfirm": "Restableix",
-    "signIn": "Inicia sessió amb aquest telèfon",
-    "signInBody": "Alguna cosa ha fallat en iniciar sessió en aquest telèfon. Les teves dades aquí estan segures. Torna a iniciar sessió o contacta amb suport."
+    "signIn": "Continua amb aquest telèfon",
+    "signInBody": "Alguna cosa ha fallat en aquest telèfon. Les teves dades aquí estan segures. Continua, o contacta amb suport."
   },
   "relatedSort": {
     "relevance": "Millor coincidència",

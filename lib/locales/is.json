@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Það virkaði enn ekki. Skráðu þig út og byrjaðu upp á nýtt til að hreinsa tækið.",
     "identitySwitchRetry": "Reyndu aftur",
     "identitySwitchSignOut": "Skráðu þig út og byrjaðu upp á nýtt",
-    "deviceSignInWorking": "Við skráum þig inn",
+    "deviceSignInWorking": "Verið er að undirbúa Mera News",
     "deviceSignInFailed": "Eitthvað fór úrskeiðis. Reyndu aftur.",
     "deviceSignInDenied": "Við gátum ekki staðfest þetta tæki. Reyndu aftur.",
     "tryAgain": "Reyndu aftur",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Niðurhalinu lauk ekki. Athugaðu tenginguna og reyndu aftur."
     },
     "phoneCheckTemporary": "Við gátum ekki athugað þennan síma núna. Reyndu aftur eftir smá stund.",
-    "phoneUnsupportedAndroid": "Mera þarf Google Play í þessum síma til að skrá þig inn. Símar án þess eru ekki studdir.",
-    "phoneUnsupportedIos": "Þessi iPhone getur ekki notað innskráningu með síma.",
+    "phoneUnsupportedAndroid": "Mera News þarf Google Play í þessum síma. Símar án þess eru ekki studdir.",
+    "phoneUnsupportedIos": "Þessi iPhone er ekki studdur.",
     "supportedPhones": "Studdir símar",
     "phoneNotSupported": "Þessi sími er ekki studdur",
     "deviceNotBound": "Þessi sími er ekki tengdur aðganginum þínum. Farðu til baka til að hafa samband við þjónustuver eða endurstilltu þennan síma.",
@@ -220,7 +220,7 @@
       "download": "Fann nýjar greinar, en ekki tókst að sækja þær. Dragðu niður til að reyna aftur.",
       "score": "Sótti nýjar greinar, en ekki tókst að finna út hverjar skipta þig máli. Dragðu niður til að reyna aftur.",
       "storage": "Sótti nýjar greinar, en ekki tókst að vista þær í símanum þínum. Dragðu niður til að reyna aftur.",
-      "session": "Ekki tókst að endurnýja strauminn þinn því innskráningin rann út. Skráðu þig inn aftur til að halda áfram."
+      "session": "Ekki tókst að endurnýja strauminn þinn. Opnaðu Mera News aftur til að sækja nýjar fréttir."
     },
     "notRead": {
       "line": "Mera hefur ekki lesið þetta enn.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Straumurinn þinn er uppfærður",
     "waitingForConnection": "Bíð eftir tengingu…",
     "serverUnavailable": "Þjónn ekki tiltækur: reyni aftur fljótlega",
-    "sessionExpired": "Setan er runnin út: skráðu þig inn aftur",
+    "sessionExpired": "Haltu áfram með þennan síma aftur",
     "noTopics": "Bættu við efnum til að sjá fréttirnar þínar",
     "storageFull": "Losaðu um geymslupláss í tækinu og reyndu aftur",
     "syncFailed": "Við gátum ekki sótt nýjasta efnið. Dragðu niður til að endurhlaða."
@@ -3080,7 +3080,7 @@
       "on": "Kveikt",
       "onThisPhone": "Í þessum síma",
       "privateCloud": "Einkaský",
-      "signedInPhone": "Skráð inn með þessum síma",
+      "signedInPhone": "Tengt við þennan síma",
       "version": "Útgáfa {{version}} · Mera Labs B.V.",
       "yourData": "Gögnin þín",
       "readingToday": "Lestur Mera í dag",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Endurstilla þennan síma?",
     "resetBody": "Þetta skráir þig út og hreinsar gögn Mera í þessum síma, þar með talið það sem þú hefur sagt Mera. Aðgangurinn þinn er ekki eytt og niðurhalin gervigreindarlíkön haldast. Ef þú notar öryggisafrit koma gögnin þín aftur með endurheimtarkóðanum þínum.",
     "resetConfirm": "Endurstilla",
-    "signIn": "Skrá inn með þessum síma",
-    "signInBody": "Eitthvað fór úrskeiðis við innskráningu í þessum síma. Gögnin þín hér eru örugg. Skráðu þig inn aftur eða hafðu samband við þjónustuver."
+    "signIn": "Halda áfram með þennan síma",
+    "signInBody": "Eitthvað fór úrskeiðis í þessum síma. Gögnin þín hér eru örugg. Haltu áfram eða hafðu samband við þjónustuver."
   },
   "relatedSort": {
     "relevance": "Besta samsvörun",

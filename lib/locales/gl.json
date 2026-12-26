@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Aínda así non funcionou. Pecha sesión e comeza de novo para limpar este dispositivo.",
     "identitySwitchRetry": "Téntao de novo",
     "identitySwitchSignOut": "Pechar sesión e comezar de novo",
-    "deviceSignInWorking": "Iniciando sesión",
+    "deviceSignInWorking": "A preparar Mera News",
     "deviceSignInFailed": "Algo saíu mal. Téntao de novo.",
     "deviceSignInDenied": "Non puidemos verificar este dispositivo. Téntao de novo.",
     "tryAgain": "Téntao de novo",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "A descarga non rematou. Comproba a conexión e téntao de novo."
     },
     "phoneCheckTemporary": "Non puidemos comprobar este teléfono agora. Téntao de novo dentro dun minuto.",
-    "phoneUnsupportedAndroid": "Mera necesita Google Play neste teléfono para iniciar sesión. Os teléfonos sen el non son compatibles.",
-    "phoneUnsupportedIos": "Este iPhone non pode usar o inicio de sesión por teléfono.",
+    "phoneUnsupportedAndroid": "Mera News necesita Google Play neste teléfono. Os teléfonos sen el non son compatibles.",
+    "phoneUnsupportedIos": "Este iPhone non é compatible.",
     "supportedPhones": "Teléfonos compatibles",
     "phoneNotSupported": "Este teléfono non é compatible",
     "deviceNotBound": "Este teléfono non está vinculado á túa conta. Volve para contactar con atención ao cliente ou restablece este teléfono.",
@@ -226,7 +226,7 @@
       "download": "Atopáronse novos artigos, pero non se puideron descargar. Desliza cara abaixo para tentalo de novo.",
       "score": "Descargáronse novos artigos, pero non se puido saber cales che importan. Desliza cara abaixo para tentalo de novo.",
       "storage": "Descargáronse novos artigos, pero non se puideron gardar no teu teléfono. Desliza cara abaixo para tentalo de novo.",
-      "session": "Non se puido actualizar o teu Feed porque a sesión caducou. Inicia sesión de novo para continuar."
+      "session": "Non se puido actualizar o teu Feed. Abre Mera News de novo para cargar as novas noticias."
     },
     "notRead": {
       "line": "Mera aínda non leu isto.",
@@ -1514,7 +1514,7 @@
     "upToDate": "O teu feed está actualizado",
     "waitingForConnection": "Agardando pola conexión…",
     "serverUnavailable": "Servidor non dispoñible: volvendo intentar en breve",
-    "sessionExpired": "A sesión caducou: inicia sesión de novo",
+    "sessionExpired": "Por favor, segue de novo con este teléfono",
     "noTopics": "Engade temas para ver as túas noticias",
     "storageFull": "Libera almacenamento do dispositivo e téntao de novo",
     "syncFailed": "Non puidemos cargar o contido máis recente. Arrastra para actualizar."
@@ -3147,7 +3147,7 @@
       "on": "Activado",
       "onThisPhone": "Neste teléfono",
       "privateCloud": "Nube privada",
-      "signedInPhone": "Sesión iniciada con este teléfono",
+      "signedInPhone": "Conectado con este teléfono",
       "version": "Versión {{version}} · Mera Labs B.V.",
       "yourData": "Os teus datos",
       "readingToday": "A lectura de Mera hoxe",
@@ -3300,8 +3300,8 @@
     "resetTitle": "Restablecer este teléfono?",
     "resetBody": "Isto pecha a túa sesión e borra os datos de Mera neste teléfono, incluído o que lle contaches a Mera. A túa conta non se elimina e os modelos de IA descargados mantéñense. Se usas copia de seguranza, o teu código de recuperación devolve os teus datos.",
     "resetConfirm": "Restablecer",
-    "signIn": "Iniciar sesión neste teléfono",
-    "signInBody": "Algo saíu mal ao iniciar sesión neste teléfono. Os teus datos aquí están seguros. Inicia sesión de novo, ou contacta co soporte."
+    "signIn": "Seguir con este teléfono",
+    "signInBody": "Algo saíu mal neste teléfono. Os teus datos aquí están seguros. Segue con este teléfono ou contacta co soporte."
   },
   "relatedSort": {
     "relevance": "Mellor coincidencia",

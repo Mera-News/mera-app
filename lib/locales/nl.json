@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Het is nog steeds niet gelukt. Log uit en begin opnieuw om dit apparaat leeg te maken.",
     "identitySwitchRetry": "Opnieuw proberen",
     "identitySwitchSignOut": "Uitloggen en opnieuw beginnen",
-    "deviceSignInWorking": "Je wordt aangemeld",
+    "deviceSignInWorking": "Mera News wordt klaargemaakt",
     "deviceSignInFailed": "Er is iets misgegaan. Probeer het opnieuw.",
     "deviceSignInDenied": "We konden dit apparaat niet verifiëren. Probeer het opnieuw.",
     "tryAgain": "Opnieuw proberen",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Het downloaden is niet gelukt. Controleer je verbinding en probeer het opnieuw."
     },
     "phoneCheckTemporary": "We konden deze telefoon nu niet controleren. Probeer het over een minuut opnieuw.",
-    "phoneUnsupportedAndroid": "Mera heeft Google Play op deze telefoon nodig om je in te loggen. Telefoons zonder Google Play worden niet ondersteund.",
-    "phoneUnsupportedIos": "Deze iPhone kan niet inloggen met een telefoonnummer.",
+    "phoneUnsupportedAndroid": "Mera News heeft Google Play nodig op deze telefoon. Telefoons zonder Google Play worden niet ondersteund.",
+    "phoneUnsupportedIos": "Deze iPhone wordt niet ondersteund.",
     "supportedPhones": "Ondersteunde telefoons",
     "phoneNotSupported": "Deze telefoon wordt niet ondersteund",
     "deviceNotBound": "Deze telefoon is niet gekoppeld aan je account. Ga terug om contact op te nemen met support of deze telefoon te resetten.",
@@ -179,7 +179,7 @@
       "download": "Nieuwe artikelen gevonden, maar kon ze niet downloaden. Trek omlaag om het opnieuw te proberen.",
       "score": "Nieuwe artikelen gedownload, maar kon niet bepalen welke belangrijk voor je zijn. Trek omlaag om het opnieuw te proberen.",
       "storage": "Nieuwe artikelen gedownload, maar kon ze niet op je telefoon opslaan. Trek omlaag om het opnieuw te proberen.",
-      "session": "Kon je Feed niet vernieuwen omdat je sessie is verlopen. Log opnieuw in om verder te gaan."
+      "session": "Kon je Feed niet vernieuwen. Open Mera News opnieuw om nieuwe verhalen te laden."
     },
     "notRead": {
       "line": "Mera heeft dit nog niet gelezen.",
@@ -996,7 +996,7 @@
     "upToDate": "Je feed is actueel",
     "waitingForConnection": "Wachten op verbinding…",
     "serverUnavailable": "Server niet beschikbaar: binnenkort opnieuw proberen",
-    "sessionExpired": "Sessie verlopen: log opnieuw in",
+    "sessionExpired": "Ga nog een keer door met deze telefoon",
     "noTopics": "Voeg onderwerpen toe om je nieuws te zien",
     "storageFull": "Maak opslagruimte vrij op je apparaat en probeer het opnieuw",
     "syncFailed": "We konden de nieuwste inhoud niet laden. Trek omlaag om te vernieuwen."
@@ -3080,7 +3080,7 @@
       "on": "Aan",
       "onThisPhone": "Op deze telefoon",
       "privateCloud": "Privécloud",
-      "signedInPhone": "Ingelogd met deze telefoon",
+      "signedInPhone": "Verbonden met deze telefoon",
       "version": "Versie {{version}} · Mera Labs B.V.",
       "yourData": "Je gegevens",
       "readingToday": "Het lezen van Mera vandaag",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Deze telefoon resetten?",
     "resetBody": "Je wordt uitgelogd en de gegevens van Mera op deze telefoon worden gewist, ook wat je Mera hebt verteld. Je account wordt niet verwijderd en gedownloade AI-modellen blijven staan. Gebruik je back-ups, dan haal je je gegevens terug met je herstelcode.",
     "resetConfirm": "Resetten",
-    "signIn": "Inloggen met deze telefoon",
-    "signInBody": "Er ging iets mis bij het inloggen op deze telefoon. Je gegevens op deze telefoon zijn veilig. Log opnieuw in of neem contact op met support."
+    "signIn": "Doorgaan met deze telefoon",
+    "signInBody": "Er ging iets mis op deze telefoon. Je gegevens hier zijn veilig. Ga door, of neem contact op met support."
   },
   "relatedSort": {
     "relevance": "Beste match",

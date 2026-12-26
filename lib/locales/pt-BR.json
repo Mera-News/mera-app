@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Ainda não funcionou. Saia e comece de novo para limpar este aparelho.",
     "identitySwitchRetry": "Tentar novamente",
     "identitySwitchSignOut": "Sair e começar de novo",
-    "deviceSignInWorking": "Fazendo login",
+    "deviceSignInWorking": "Preparando o Mera News",
     "deviceSignInFailed": "Algo deu errado. Tente novamente.",
     "deviceSignInDenied": "Não foi possível verificar este dispositivo. Tente novamente.",
     "tryAgain": "Tentar novamente",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "O download não terminou. Verifique sua conexão e tente de novo."
     },
     "phoneCheckTemporary": "Não foi possível verificar este celular agora. Tente novamente em um minuto.",
-    "phoneUnsupportedAndroid": "A Mera precisa do Google Play neste celular para entrar com você. Celulares sem ele não são compatíveis.",
-    "phoneUnsupportedIos": "Este iPhone não pode usar o login por celular.",
+    "phoneUnsupportedAndroid": "O Mera News precisa do Google Play neste celular. Celulares sem ele não são compatíveis.",
+    "phoneUnsupportedIos": "Este iPhone não é compatível.",
     "supportedPhones": "Celulares compatíveis",
     "phoneNotSupported": "Este celular não é compatível",
     "deviceNotBound": "Este celular não está vinculado à sua conta. Volte para falar com o suporte ou redefinir este celular.",
@@ -179,7 +179,7 @@
       "download": "Novos artigos foram encontrados, mas não foi possível baixá-los. Puxe para baixo para tentar de novo.",
       "score": "Novos artigos foram baixados, mas não foi possível identificar quais importam para você. Puxe para baixo para tentar de novo.",
       "storage": "Novos artigos foram baixados, mas não foi possível salvá-los no seu celular. Puxe para baixo para tentar de novo.",
-      "session": "Não foi possível atualizar seu Feed porque sua sessão expirou. Faça login novamente para continuar."
+      "session": "Não foi possível atualizar seu Feed. Abra o Mera News de novo para carregar notícias novas."
     },
     "notRead": {
       "line": "O Mera ainda não leu isto.",
@@ -1021,7 +1021,7 @@
     "upToDate": "Seu feed está atualizado",
     "waitingForConnection": "Aguardando conexão…",
     "serverUnavailable": "Servidor indisponível: tentando novamente em breve",
-    "sessionExpired": "Sessão expirada: por favor, faça login novamente",
+    "sessionExpired": "Por favor, continue com este celular de novo",
     "noTopics": "Adicione tópicos para ver suas notícias",
     "storageFull": "Libere armazenamento no dispositivo e tente novamente",
     "syncFailed": "Não conseguimos carregar o conteúdo mais recente. Puxe para atualizar."
@@ -3148,7 +3148,7 @@
       "on": "Ativado",
       "onThisPhone": "Neste celular",
       "privateCloud": "Nuvem privada",
-      "signedInPhone": "Conectado com este celular",
+      "signedInPhone": "Conectado a este celular",
       "version": "Versão {{version}} · Mera Labs B.V.",
       "yourData": "Seus dados",
       "readingToday": "Leitura do Mera hoje",
@@ -3301,8 +3301,8 @@
     "resetTitle": "Redefinir este celular?",
     "resetBody": "Você vai sair da conta e os dados da Mera neste celular serão apagados, incluindo o que você contou à Mera. Sua conta não é excluída e os modelos de IA baixados continuam aqui. Se você usa backup, seu código de recuperação traz seus dados de volta.",
     "resetConfirm": "Redefinir",
-    "signIn": "Entrar com este celular",
-    "signInBody": "Algo deu errado ao entrar neste celular. Seus dados neste celular estão seguros. Entre de novo ou fale com o suporte."
+    "signIn": "Continuar com este celular",
+    "signInBody": "Algo deu errado neste celular. Seus dados aqui estão seguros. Continue ou fale com o suporte."
   },
   "relatedSort": {
     "relevance": "Melhor correspondência",

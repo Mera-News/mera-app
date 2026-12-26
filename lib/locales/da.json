@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Det virker stadig ikke. Log ud og start forfra for at rydde enheden.",
     "identitySwitchRetry": "Prøv igen",
     "identitySwitchSignOut": "Log ud og start forfra",
-    "deviceSignInWorking": "Logger dig ind",
+    "deviceSignInWorking": "Klargører Mera News",
     "deviceSignInFailed": "Noget gik galt. Prøv igen.",
     "deviceSignInDenied": "Vi kunne ikke bekræfte denne enhed. Prøv igen.",
     "tryAgain": "Prøv igen",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Downloadet blev ikke færdigt. Tjek din forbindelse og prøv igen."
     },
     "phoneCheckTemporary": "Vi kunne ikke tjekke denne telefon lige nu. Prøv igen om et minut.",
-    "phoneUnsupportedAndroid": "Mera har brug for Google Play på denne telefon for at logge dig ind. Telefoner uden det understøttes ikke.",
-    "phoneUnsupportedIos": "Denne iPhone kan ikke bruge telefonlogin.",
+    "phoneUnsupportedAndroid": "Mera News kræver Google Play på denne telefon. Telefoner uden det understøttes ikke.",
+    "phoneUnsupportedIos": "Denne iPhone understøttes ikke.",
     "supportedPhones": "Understøttede telefoner",
     "phoneNotSupported": "Denne telefon understøttes ikke",
     "deviceNotBound": "Denne telefon er ikke knyttet til din konto. Gå tilbage for at kontakte support, eller nulstil denne telefon.",
@@ -220,7 +220,7 @@
       "download": "Vi fandt nye artikler, men kunne ikke hente dem. Træk nedad for at prøve igen.",
       "score": "Vi hentede nye artikler, men kunne ikke finde ud af, hvilke der betyder noget for dig. Træk nedad for at prøve igen.",
       "storage": "Vi hentede nye artikler, men kunne ikke gemme dem på din telefon. Træk nedad for at prøve igen.",
-      "session": "Vi kunne ikke opdatere dit feed, fordi din session er udløbet. Log ind igen for at fortsætte."
+      "session": "Vi kunne ikke opdatere dit feed. Åbn Mera News igen for at hente nye historier."
     },
     "notRead": {
       "line": "Mera har ikke læst dette endnu.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Dit feed er opdateret",
     "waitingForConnection": "Venter på forbindelse…",
     "serverUnavailable": "Serveren er ikke tilgængelig: prøver igen snart",
-    "sessionExpired": "Sessionen er udløbet: log venligst ind igen",
+    "sessionExpired": "Fortsæt venligst med denne telefon igen",
     "noTopics": "Tilføj emner for at se dine nyheder",
     "storageFull": "Frigør lagerplads på enheden, og prøv igen",
     "syncFailed": "Vi kunne ikke hente det seneste indhold. Træk for at opdatere."
@@ -3080,7 +3080,7 @@
       "on": "Til",
       "onThisPhone": "På denne telefon",
       "privateCloud": "Privat sky",
-      "signedInPhone": "Logget ind med denne telefon",
+      "signedInPhone": "Forbundet med denne telefon",
       "version": "Version {{version}} · Mera Labs B.V.",
       "yourData": "Dine data",
       "readingToday": "Meras læsning i dag",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Nulstil denne telefon?",
     "resetBody": "Dette logger dig ud og rydder Meras data på denne telefon, inklusive det, du har fortalt Mera. Din konto slettes ikke, og downloadede AI-modeller bliver. Hvis du bruger backup, får din gendannelseskode dine data tilbage.",
     "resetConfirm": "Nulstil",
-    "signIn": "Log ind med denne telefon",
-    "signInBody": "Noget gik galt under login på denne telefon. Dine data her er i sikkerhed. Log ind igen, eller kontakt support."
+    "signIn": "Fortsæt med denne telefon",
+    "signInBody": "Noget gik galt på denne telefon. Dine data her er i sikkerhed. Fortsæt, eller kontakt support."
   },
   "relatedSort": {
     "relevance": "Bedste match",

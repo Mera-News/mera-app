@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "여전히 해결되지 않았습니다. 로그아웃한 다음 처음부터 다시 시작하여 이 기기를 정리하세요.",
     "identitySwitchRetry": "다시 시도",
     "identitySwitchSignOut": "로그아웃하고 다시 시작",
-    "deviceSignInWorking": "로그인하는 중",
+    "deviceSignInWorking": "메라 뉴스를 준비하는 중",
     "deviceSignInFailed": "문제가 발생했습니다. 다시 시도해 주세요.",
     "deviceSignInDenied": "이 기기를 확인할 수 없습니다. 다시 시도해 주세요.",
     "tryAgain": "다시 시도",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "다운로드가 완료되지 않았어요. 연결을 확인하고 다시 시도해 주세요."
     },
     "phoneCheckTemporary": "지금은 이 휴대폰을 확인할 수 없습니다. 1분 뒤에 다시 시도해 주세요.",
-    "phoneUnsupportedAndroid": "메라에 로그인하려면 이 휴대폰에 Google Play가 필요합니다. Google Play가 없는 휴대폰은 지원되지 않습니다.",
-    "phoneUnsupportedIos": "이 iPhone에서는 휴대폰 로그인을 사용할 수 없습니다.",
+    "phoneUnsupportedAndroid": "메라 뉴스를 사용하려면 이 휴대폰에 Google Play가 필요합니다. Google Play가 없는 휴대폰은 지원되지 않습니다.",
+    "phoneUnsupportedIos": "이 iPhone은 지원되지 않습니다.",
     "supportedPhones": "지원되는 휴대폰",
     "phoneNotSupported": "이 휴대폰은 지원되지 않습니다",
     "deviceNotBound": "이 휴대폰은 계정에 연결되어 있지 않습니다. 돌아가서 지원팀에 문의하거나 이 휴대폰을 초기화하세요.",
@@ -179,7 +179,7 @@
       "download": "새 기사를 찾았지만 다운로드할 수 없습니다. 아래로 당겨 다시 시도해 주세요.",
       "score": "새 기사를 다운로드했지만 나에게 중요한 기사를 판단할 수 없습니다. 아래로 당겨 다시 시도해 주세요.",
       "storage": "새 기사를 다운로드했지만 휴대전화에 저장할 수 없습니다. 아래로 당겨 다시 시도해 주세요.",
-      "session": "세션이 만료되어 피드를 새로고침할 수 없습니다. 계속하려면 다시 로그인해 주세요."
+      "session": "피드를 새로 고칠 수 없습니다. 메라 뉴스를 다시 열어 새 기사를 불러오세요."
     },
     "notRead": {
       "line": "메라가 아직 읽지 않았습니다.",
@@ -979,7 +979,7 @@
     "upToDate": "피드가 최신 상태입니다",
     "waitingForConnection": "연결 대기 중…",
     "serverUnavailable": "서버를 사용할 수 없습니다. 곧 재시도합니다",
-    "sessionExpired": "세션이 만료되었습니다. 다시 로그인해 주세요",
+    "sessionExpired": "이 휴대폰으로 다시 계속해 주세요",
     "noTopics": "토픽을 추가하여 뉴스를 확인하세요",
     "storageFull": "기기 저장 공간을 확보하고 다시 시도해 주세요",
     "syncFailed": "최신 콘텐츠를 불러올 수 없습니다. 당겨서 새로고침해 주세요."
@@ -3054,7 +3054,7 @@
       "on": "켬",
       "onThisPhone": "이 휴대폰에",
       "privateCloud": "프라이빗 클라우드",
-      "signedInPhone": "이 휴대폰으로 로그인됨",
+      "signedInPhone": "이 휴대폰과 연결됨",
       "version": "버전 {{version}} · Mera Labs B.V.",
       "yourData": "회원님의 데이터",
       "readingToday": "오늘 메라가 읽은 양",
@@ -3207,8 +3207,8 @@
     "resetTitle": "이 휴대폰을 초기화할까요?",
     "resetBody": "로그아웃되고 이 휴대폰에 있는 메라 데이터가 삭제됩니다. 메라에게 알려 준 내용도 포함됩니다. 계정은 삭제되지 않으며 다운로드한 AI 모델은 그대로 남습니다. 백업을 사용 중이라면 복구 코드로 데이터를 되찾을 수 있습니다.",
     "resetConfirm": "초기화",
-    "signIn": "이 휴대폰으로 로그인",
-    "signInBody": "이 휴대폰에서 로그인하는 중에 문제가 발생했습니다. 이 휴대폰의 데이터는 안전합니다. 다시 로그인하거나 지원팀에 문의하세요."
+    "signIn": "이 휴대폰으로 계속하기",
+    "signInBody": "이 휴대폰에서 문제가 발생했습니다. 이 휴대폰의 데이터는 안전합니다. 계속하거나 지원팀에 문의하세요."
   },
   "relatedSort": {
     "relevance": "최고 일치도",

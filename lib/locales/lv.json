@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Tas joprojām neizdevās. Izrakstries un sāc no jauna, lai notīrītu šo ierīci.",
     "identitySwitchRetry": "Mēģināt vēlreiz",
     "identitySwitchSignOut": "Izrakstīties un sākt no jauna",
-    "deviceSignInWorking": "Notiek pierakstīšanās",
+    "deviceSignInWorking": "Notiek Mera News sagatavošana",
     "deviceSignInFailed": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
     "deviceSignInDenied": "Mēs nevarējām pārbaudīt šo ierīci. Mēģini vēlreiz.",
     "tryAgain": "Mēģināt vēlreiz",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Lejupielāde nepabeigta. Pārbaudi savienojumu un mēģini vēlreiz."
     },
     "phoneCheckTemporary": "Šobrīd nevarējām pārbaudīt šo tālruni. Mēģini vēlreiz pēc minūtes.",
-    "phoneUnsupportedAndroid": "Lai pierakstītu tevi, Mera šajā tālrunī ir vajadzīgs Google Play. Tālruņi bez tā netiek atbalstīti.",
-    "phoneUnsupportedIos": "Šis iPhone nevar izmantot pierakstīšanos ar tālruni.",
+    "phoneUnsupportedAndroid": "Mera News šajā tālrunī ir vajadzīgs Google Play. Tālruņi bez tā netiek atbalstīti.",
+    "phoneUnsupportedIos": "Šis iPhone netiek atbalstīts.",
     "supportedPhones": "Atbalstītie tālruņi",
     "phoneNotSupported": "Šis tālrunis netiek atbalstīts",
     "deviceNotBound": "Šis tālrunis nav saistīts ar tavu kontu. Atgriezies un sazinies ar atbalstu vai atiestati šo tālruni.",
@@ -226,7 +226,7 @@
       "download": "Atradām jaunus rakstus, bet neizdevās tos lejupielādēt. Velc uz leju, lai mēģinātu vēlreiz.",
       "score": "Lejupielādējām jaunus rakstus, bet neizdevās noteikt, kuri tev ir svarīgi. Velc uz leju, lai mēģinātu vēlreiz.",
       "storage": "Lejupielādējām jaunus rakstus, bet neizdevās tos saglabāt tavā tālrunī. Velc uz leju, lai mēģinātu vēlreiz.",
-      "session": "Neizdevās atsvaidzināt plūsmu, jo sesija beidzās. Piesakies vēlreiz, lai turpinātu."
+      "session": "Neizdevās atsvaidzināt plūsmu. Atver Mera News vēlreiz, lai ielādētu jaunas ziņas."
     },
     "notRead": {
       "line": "Mera šo vēl nav izlasījusi.",
@@ -1514,7 +1514,7 @@
     "upToDate": "Tava plūsma ir atjaunota",
     "waitingForConnection": "Gaidām savienojumu…",
     "serverUnavailable": "Serveris nav pieejams, drīz mēģināsim vēlreiz",
-    "sessionExpired": "Sesija beidzās, lūdzu, pieraksties vēlreiz",
+    "sessionExpired": "Lūdzu, vēlreiz turpini ar šo tālruni",
     "noTopics": "Pievieno tēmas, lai redzētu savas ziņas",
     "storageFull": "Atbrīvo ierīces atmiņu un mēģini vēlreiz",
     "syncFailed": "Mēs nevarējām ielādēt jaunāko saturu. Velc uz leju, lai atsvaidzinātu."
@@ -3147,7 +3147,7 @@
       "on": "Ieslēgts",
       "onThisPhone": "Šajā tālrunī",
       "privateCloud": "Privātais mākonis",
-      "signedInPhone": "Pierakstīts ar šo tālruni",
+      "signedInPhone": "Savienots ar šo tālruni",
       "version": "Versija {{version}} · Mera Labs B.V.",
       "yourData": "Tavi dati",
       "readingToday": "Mera lasīšana šodien",
@@ -3300,8 +3300,8 @@
     "resetTitle": "Atiestatīt šo tālruni?",
     "resetBody": "Tas izrakstīs tevi un notīrīs Mera datus šajā tālrunī, tostarp to, ko esi stāstījis Mera. Tavs konts netiks dzēsts, un lejupielādētie MI modeļi paliks. Ja izmanto dublējumu, atkopšanas kods atjaunos tavus datus.",
     "resetConfirm": "Atiestatīt",
-    "signIn": "Pieteikties ar šo tālruni",
-    "signInBody": "Šajā tālrunī pieteikšanās noritēja nepareizi. Tavi dati šeit ir droši. Pieteikies vēlreiz vai sazinies ar atbalstu."
+    "signIn": "Turpināt ar šo tālruni",
+    "signInBody": "Šajā tālrunī kaut kas nogāja greizi. Tavi dati šeit ir drošībā. Turpini vai sazinies ar atbalstu."
   },
   "relatedSort": {
     "relevance": "Labākā atbilstība",

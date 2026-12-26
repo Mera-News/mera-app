@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Das hat wieder nicht funktioniert. Melde dich ab und starte neu, um dieses Gerät zu leeren.",
     "identitySwitchRetry": "Erneut versuchen",
     "identitySwitchSignOut": "Abmelden und neu starten",
-    "deviceSignInWorking": "Du wirst angemeldet",
+    "deviceSignInWorking": "Mera News wird vorbereitet",
     "deviceSignInFailed": "Etwas ist schiefgelaufen. Versuche es erneut.",
     "deviceSignInDenied": "Dieses Gerät konnte nicht bestätigt werden. Versuche es erneut.",
     "tryAgain": "Erneut versuchen",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Der Download wurde nicht abgeschlossen. Prüfe deine Verbindung und versuch es noch einmal."
     },
     "phoneCheckTemporary": "Wir konnten dieses Telefon gerade nicht prüfen. Versuche es in einer Minute erneut.",
-    "phoneUnsupportedAndroid": "Mera braucht Google Play auf diesem Telefon, um dich anzumelden. Telefone ohne Google Play werden nicht unterstützt.",
-    "phoneUnsupportedIos": "Dieses iPhone kann die Anmeldung mit Telefon nicht nutzen.",
+    "phoneUnsupportedAndroid": "Mera News braucht Google Play auf diesem Telefon. Telefone ohne Google Play werden nicht unterstützt.",
+    "phoneUnsupportedIos": "Dieses iPhone wird nicht unterstützt.",
     "supportedPhones": "Unterstützte Telefone",
     "phoneNotSupported": "Dieses Telefon wird nicht unterstützt",
     "deviceNotBound": "Dieses Telefon ist nicht mit deinem Konto verknüpft. Geh zurück, um dich an den Support zu wenden oder dieses Telefon zurückzusetzen.",
@@ -179,7 +179,7 @@
       "download": "Neue Artikel gefunden, aber sie konnten nicht heruntergeladen werden. Zum erneuten Versuchen nach unten ziehen.",
       "score": "Neue Artikel heruntergeladen, aber es konnte nicht ermittelt werden, welche für dich wichtig sind. Zum erneuten Versuchen nach unten ziehen.",
       "storage": "Neue Artikel heruntergeladen, aber sie konnten nicht auf deinem Handy gespeichert werden. Zum erneuten Versuchen nach unten ziehen.",
-      "session": "Deine Nachrichten konnten nicht aktualisiert werden, weil deine Sitzung abgelaufen ist. Melde dich erneut an, um weiterzumachen."
+      "session": "Dein Feed konnte nicht aktualisiert werden. Öffne Mera News erneut, um neue Meldungen zu laden."
     },
     "notRead": {
       "line": "Mera hat das noch nicht gelesen.",
@@ -996,7 +996,7 @@
     "upToDate": "Dein Feed ist aktuell",
     "waitingForConnection": "Auf Verbindung wird gewartet…",
     "serverUnavailable": "Server nicht verfügbar: wird in Kürze erneut versucht",
-    "sessionExpired": "Sitzung abgelaufen: bitte melde dich erneut an",
+    "sessionExpired": "Bitte mach mit diesem Telefon erneut weiter",
     "noTopics": "Füge Themen hinzu, um deine Nachrichten zu sehen",
     "storageFull": "Gib Gerätespeicher frei und versuche es erneut",
     "syncFailed": "Die neuesten Inhalte konnten nicht geladen werden. Zum Aktualisieren nach unten ziehen."
@@ -3080,7 +3080,7 @@
       "on": "An",
       "onThisPhone": "Auf diesem Telefon",
       "privateCloud": "Private Cloud",
-      "signedInPhone": "Mit diesem Telefon angemeldet",
+      "signedInPhone": "Mit diesem Telefon verbunden",
       "version": "Version {{version}} · Mera Labs B.V.",
       "yourData": "Deine Daten",
       "readingToday": "Mera liest heute",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Dieses Telefon zurücksetzen?",
     "resetBody": "Du wirst abgemeldet und die Daten von Mera auf diesem Telefon werden gelöscht, auch alles, was du Mera erzählt hast. Dein Konto wird nicht gelöscht und heruntergeladene KI-Modelle bleiben erhalten. Wenn du Backups nutzt, holst du deine Daten mit deinem Wiederherstellungscode zurück.",
     "resetConfirm": "Zurücksetzen",
-    "signIn": "Mit diesem Telefon anmelden",
-    "signInBody": "Beim Anmelden auf diesem Telefon ist etwas schiefgelaufen. Deine Daten auf diesem Telefon sind sicher. Melde dich neu an oder wende dich an den Support."
+    "signIn": "Mit diesem Telefon weitermachen",
+    "signInBody": "Auf diesem Telefon ist etwas schiefgelaufen. Deine Daten hier sind sicher. Mach mit diesem Telefon weiter oder wende dich an den Support."
   },
   "relatedSort": {
     "relevance": "Beste Übereinstimmung",

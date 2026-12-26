@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Ni to nije uspjelo. Odjavi se i počni ispočetka kako bi se uređaj očistio.",
     "identitySwitchRetry": "Pokušaj ponovno",
     "identitySwitchSignOut": "Odjavi se i počni ispočetka",
-    "deviceSignInWorking": "Prijavljujemo te",
+    "deviceSignInWorking": "Pripremamo Mera News",
     "deviceSignInFailed": "Nešto je pošlo po zlu. Pokušaj ponovno.",
     "deviceSignInDenied": "Nismo mogli provjeriti ovaj uređaj. Pokušaj ponovno.",
     "tryAgain": "Pokušaj ponovno",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Preuzimanje nije završilo. Provjeri vezu i pokušaj ponovno."
     },
     "phoneCheckTemporary": "Trenutno ne možemo provjeriti ovaj telefon. Pokušaj ponovno za minutu.",
-    "phoneUnsupportedAndroid": "Mera treba Google Play na ovom telefonu da bi te prijavila. Telefoni bez njega nisu podržani.",
-    "phoneUnsupportedIos": "Ovaj iPhone ne može koristiti prijavu telefonom.",
+    "phoneUnsupportedAndroid": "Mera News treba Google Play na ovom telefonu. Telefoni bez njega nisu podržani.",
+    "phoneUnsupportedIos": "Ovaj iPhone nije podržan.",
     "supportedPhones": "Podržani telefoni",
     "phoneNotSupported": "Ovaj telefon nije podržan",
     "deviceNotBound": "Ovaj telefon nije povezan s tvojim računom. Vrati se da kontaktiraš podršku ili resetiraj ovaj telefon.",
@@ -226,7 +226,7 @@
       "download": "Pronašli smo nove članke, ali ih nismo mogli preuzeti. Povuci prema dolje za novi pokušaj.",
       "score": "Preuzeli smo nove članke, ali nismo mogli odrediti koji su ti važni. Povuci prema dolje za novi pokušaj.",
       "storage": "Preuzeli smo nove članke, ali ih nismo mogli spremiti na tvoj telefon. Povuci prema dolje za novi pokušaj.",
-      "session": "Nismo mogli osvježiti tvoj feed jer je tvoja sesija istekla. Prijavi se ponovno za nastavak."
+      "session": "Nismo mogli osvježiti tvoj feed. Ponovno otvori Mera News da učitaš nove priče."
     },
     "notRead": {
       "line": "Mera ovo još nije pročitala.",
@@ -1518,7 +1518,7 @@
     "upToDate": "Tvoj feed je ažuran",
     "waitingForConnection": "Čekam vezu…",
     "serverUnavailable": "Poslužitelj nije dostupan: pokušat ćemo ponovo uskoro",
-    "sessionExpired": "Sesija je istekla: prijavi se ponovo",
+    "sessionExpired": "Molim te, nastavi ponovno s ovim telefonom",
     "noTopics": "Dodaj teme da vidiš svoje vijesti",
     "storageFull": "Oslobodi memoriju uređaja i pokušaj ponovo",
     "syncFailed": "Nismo mogli učitati najnoviji sadržaj. Povuci prema dolje za osvježavanje."
@@ -3151,7 +3151,7 @@
       "on": "Uključeno",
       "onThisPhone": "Na ovom telefonu",
       "privateCloud": "Privatni oblak",
-      "signedInPhone": "Prijavljeni ste ovim telefonom",
+      "signedInPhone": "Povezano s ovim telefonom",
       "version": "Verzija {{version}} · Mera Labs B.V.",
       "yourData": "Vaši podaci",
       "readingToday": "Čitanje koje Mera obavlja danas",
@@ -3304,8 +3304,8 @@
     "resetTitle": "Resetirati ovaj telefon?",
     "resetBody": "Ovo te odjavljuje i briše podatke koje Mera ima na ovom telefonu, uključujući ono što si rekao Mera. Tvoj račun se ne briše, a preuzeti AI modeli ostaju. Ako koristiš sigurnosnu kopiju, tvoj kod za oporavak vraća podatke.",
     "resetConfirm": "Resetiraj",
-    "signIn": "Prijavi se s ovim telefonom",
-    "signInBody": "Nešto je pošlo po zlu pri prijavi na ovom telefonu. Tvoji podaci ovdje su sigurni. Prijavi se ponovno ili kontaktiraj podršku."
+    "signIn": "Nastavi s ovim telefonom",
+    "signInBody": "Nešto je pošlo po zlu na ovom telefonu. Tvoji podaci ovdje su sigurni. Nastavi ili kontaktiraj podršku."
   },
   "relatedSort": {
     "relevance": "Najbolje podudaranje",

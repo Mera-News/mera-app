@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Prapë nuk funksionoi. Dil nga llogaria dhe fillo nga e para për të pastruar këtë pajisje.",
     "identitySwitchRetry": "Provo përsëri",
     "identitySwitchSignOut": "Dil dhe fillo nga e para",
-    "deviceSignInWorking": "Po të hyjmë në llogari",
+    "deviceSignInWorking": "Po e përgatisim Mera News",
     "deviceSignInFailed": "Diçka shkoi keq. Provo përsëri.",
     "deviceSignInDenied": "Nuk arritëm ta verifikojmë këtë pajisje. Provo përsëri.",
     "tryAgain": "Provo përsëri",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Shkarkimi nuk u përfundua. Kontrollo lidhjen dhe provo përsëri."
     },
     "phoneCheckTemporary": "Nuk arritëm ta kontrollojmë këtë telefon tani. Provo përsëri pas një minute.",
-    "phoneUnsupportedAndroid": "Mera ka nevojë për Google Play në këtë telefon për të të identifikuar. Telefonat pa të nuk mbështeten.",
-    "phoneUnsupportedIos": "Ky iPhone nuk mund të përdorë hyrjen me telefon.",
+    "phoneUnsupportedAndroid": "Mera News ka nevojë për Google Play në këtë telefon. Telefonat pa të nuk mbështeten.",
+    "phoneUnsupportedIos": "Ky iPhone nuk mbështetet.",
     "supportedPhones": "Telefonat e mbështetur",
     "phoneNotSupported": "Ky telefon nuk mbështetet",
     "deviceNotBound": "Ky telefon nuk është i lidhur me llogarinë tënde. Kthehu për të kontaktuar mbështetjen ose rivendos këtë telefon.",
@@ -220,7 +220,7 @@
       "download": "U gjetën artikuj të rinj, por nuk u arrit t'i shkarkojmë. Tërhiq poshtë për të provuar përsëri.",
       "score": "U shkarkuan artikuj të rinj, por nuk u arrit të kuptohet cilët kanë rëndësi për ty. Tërhiq poshtë për të provuar përsëri.",
       "storage": "U shkarkuan artikuj të rinj, por nuk u arrit t'i ruajmë në telefonin tënd. Tërhiq poshtë për të provuar përsëri.",
-      "session": "Nuk u arrit të rifreskohet Feed-i yt sepse sesioni skadoi. Hyr përsëri për të vazhduar."
+      "session": "Nuk arritëm ta rifreskojmë Feed-in tënd. Mbyll Mera News dhe hape përsëri për të ngarkuar lajmet e reja."
     },
     "notRead": {
       "line": "Mera nuk e ka lexuar këtë ende.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Feed-i yt është i përditësuar",
     "waitingForConnection": "Po presim lidhjen…",
     "serverUnavailable": "Serveri nuk është në dispozicion: provojmë përsëri pak më vonë",
-    "sessionExpired": "Sesioni ka skaduar: hyr përsëri, të lutem",
+    "sessionExpired": "Të lutem, vazhdo përsëri me këtë telefon",
     "noTopics": "Shto tema për të parë lajmet e tua",
     "storageFull": "Liro hapësirën e pajisjes dhe provo përsëri",
     "syncFailed": "Nuk arritëm të ngarkojmë përmbajtjen më të fundit. Tërhiq poshtë për ta rifreskuar."
@@ -3080,7 +3080,7 @@
       "on": "Aktiv",
       "onThisPhone": "Në këtë telefon",
       "privateCloud": "Cloud privat",
-      "signedInPhone": "Hyrë me këtë telefon",
+      "signedInPhone": "E lidhur me këtë telefon",
       "version": "Versioni {{version}} · Mera Labs B.V.",
       "yourData": "Të dhënat e tua",
       "readingToday": "Leximi i Mera sot",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Të rivendosim këtë telefon?",
     "resetBody": "Kjo të nxjerr nga llogaria dhe pastron të dhënat e Mera-s në këtë telefon, përfshirë atë që i ke thënë Mera-s. Llogaria jote nuk fshihet dhe modelet AI të shkarkuara mbeten. Nëse përdor rezervimin, kodi yt i rimarrjes të kthen të dhënat.",
     "resetConfirm": "Rivendos",
-    "signIn": "Hyr me këtë telefon",
-    "signInBody": "Diçka shkoi keq gjatë hyrjes në këtë telefon. Të dhënat e tua këtu janë të sigurta. Hyr përsëri, ose kontakto mbështetjen."
+    "signIn": "Vazhdo me këtë telefon",
+    "signInBody": "Diçka shkoi keq në këtë telefon. Të dhënat e tua këtu janë të sigurta. Vazhdo, ose kontakto mbështetjen."
   },
   "relatedSort": {
     "relevance": "Përputhja më e mirë",

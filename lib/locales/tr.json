@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Yine olmadı. Bu cihazı temizlemek için çıkış yap ve baştan başla.",
     "identitySwitchRetry": "Tekrar dene",
     "identitySwitchSignOut": "Çıkış yap ve baştan başla",
-    "deviceSignInWorking": "Giriş yapılıyor",
+    "deviceSignInWorking": "Mera News hazırlanıyor",
     "deviceSignInFailed": "Bir sorun oluştu. Tekrar deneyin.",
     "deviceSignInDenied": "Bu cihaz doğrulanamadı. Tekrar deneyin.",
     "tryAgain": "Tekrar dene",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "İndirme tamamlanmadı. Bağlantınızı kontrol edip tekrar deneyin."
     },
     "phoneCheckTemporary": "Bu telefon şu anda kontrol edilemedi. Bir dakika sonra tekrar dene.",
-    "phoneUnsupportedAndroid": "Mera'nın seni giriş yaptırabilmesi için bu telefonda Google Play gerekir. Google Play olmayan telefonlar desteklenmiyor.",
-    "phoneUnsupportedIos": "Bu iPhone telefonla giriş yapamaz.",
+    "phoneUnsupportedAndroid": "Mera News için bu telefonda Google Play gerekiyor. Google Play olmayan telefonlar desteklenmiyor.",
+    "phoneUnsupportedIos": "Bu iPhone desteklenmiyor.",
     "supportedPhones": "Desteklenen telefonlar",
     "phoneNotSupported": "Bu telefon desteklenmiyor",
     "deviceNotBound": "Bu telefon hesabınıza bağlı değil. Destekle iletişime geçmek veya bu telefonu sıfırlamak için geri dönün.",
@@ -179,7 +179,7 @@
       "download": "Yeni makaleler bulundu ama indirilemedi. Tekrar denemek için aşağı çek.",
       "score": "Yeni makaleler indirildi ama hangilerinin senin için önemli olduğu belirlenemedi. Tekrar denemek için aşağı çek.",
       "storage": "Yeni makaleler indirildi ama telefonuna kaydedilemedi. Tekrar denemek için aşağı çek.",
-      "session": "Oturumunun süresi dolduğu için Akışın yenilenemedi. Devam etmek için tekrar giriş yap."
+      "session": "Akışınız yenilenemedi. Yeni haberleri yüklemek için Mera News uygulamasını yeniden açın."
     },
     "notRead": {
       "line": "Mera bunu henüz okumadı.",
@@ -996,7 +996,7 @@
     "upToDate": "Haber akışın güncel",
     "waitingForConnection": "Bağlantı bekleniyor…",
     "serverUnavailable": "Sunucu kullanılamıyor, kısa süre içinde yeniden deneniyor",
-    "sessionExpired": "Oturum süresi doldu, lütfen tekrar giriş yap",
+    "sessionExpired": "Lütfen bu telefonla tekrar devam edin",
     "noTopics": "Haberlerini görmek için konu ekle",
     "storageFull": "Cihaz depolama alanını boşalt ve tekrar dene",
     "syncFailed": "En son içerik yüklenemedi. Yenilemek için aşağı çek."
@@ -3080,7 +3080,7 @@
       "on": "Açık",
       "onThisPhone": "Bu telefonda",
       "privateCloud": "Özel bulut",
-      "signedInPhone": "Bu telefonla giriş yapıldı",
+      "signedInPhone": "Bu telefona bağlı",
       "version": "Sürüm {{version}} · Mera Labs B.V.",
       "yourData": "Verileriniz",
       "readingToday": "Mera'nın bugünkü okuması",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Bu telefon sıfırlansın mı?",
     "resetBody": "Oturumunuz kapatılır ve Mera'ya anlattıklarınız dahil bu telefondaki Mera verileri silinir. Hesabınız silinmez ve indirilen yapay zeka modelleri kalır. Yedekleme kullanıyorsanız verilerinizi kurtarma kodunuzla geri alabilirsiniz.",
     "resetConfirm": "Sıfırla",
-    "signIn": "Bu telefonla giriş yap",
-    "signInBody": "Bu telefonda giriş yaparken bir sorun oluştu. Bu telefondaki verileriniz güvende. Yeniden giriş yapın veya destekle iletişime geçin."
+    "signIn": "Bu telefonla devam et",
+    "signInBody": "Bu telefonda bir sorun oluştu. Buradaki verileriniz güvende. Devam edin veya destekle iletişime geçin."
   },
   "relatedSort": {
     "relevance": "En iyi eşleşme",

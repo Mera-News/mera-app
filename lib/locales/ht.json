@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Sa toujou pa mache. Dekonekte epi rekòmanse pou efase aparèy sa a.",
     "identitySwitchRetry": "Eseye ankò",
     "identitySwitchSignOut": "Dekonekte epi rekòmanse",
-    "deviceSignInWorking": "Nou ap konekte ou",
+    "deviceSignInWorking": "N ap prepare Mera News",
     "deviceSignInFailed": "Gen yon erè. Eseye ankò.",
     "deviceSignInDenied": "Nou pa t kapab verifye aparèy sa a. Eseye ankò.",
     "tryAgain": "Eseye ankò",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Telechajman an pa t fini. Verifye koneksyon ou epi eseye ankò."
     },
     "phoneCheckTemporary": "Nou pa t kapab verifye telefòn sa a kounye a. Eseye ankò nan yon minit.",
-    "phoneUnsupportedAndroid": "Mera bezwen Google Play sou telefòn sa a pou konekte w. Telefòn ki pa gen li pa sipòte.",
-    "phoneUnsupportedIos": "Iphone sa a pa ka itilize konneksyon pa telefòn.",
+    "phoneUnsupportedAndroid": "Mera News bezwen Google Play sou telefòn sa a. Telefòn ki pa genyen li pa sipòte.",
+    "phoneUnsupportedIos": "iPhone sa a pa sipòte.",
     "supportedPhones": "Telefòn ki sipòte",
     "phoneNotSupported": "Telefòn sa a pa sipòte",
     "deviceNotBound": "Telefòn sa a pa lye ak kont ou. Retounen pou kontakte sipò oswa reyinisyalize telefòn sa a.",
@@ -220,7 +220,7 @@
       "download": "Nou jwenn nouvo atik, men nou pa t ka telechaje yo. Gwote pou eseye ankò.",
       "score": "Nou telechaje nouvo atik, men nou pa t ka konprann ki sa ki enpòtan pou ou. Gwote pou eseye ankò.",
       "storage": "Nou telechaje nouvo atik, men nou pa t ka sove yo sou telefòn ou. Gwote pou eseye ankò.",
-      "session": "Nou pa t ka rafrechi fil nouvèl ou paske sesyon ou a fini. Konekte ankò pou kontinye."
+      "session": "Nou pa t ka rafrechi fil nouvèl ou. Louvri Mera News ankò pou chaje nouvo istwa."
     },
     "notRead": {
       "line": "Mera poko li sa a.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Fil nouvèl ou a alè",
     "waitingForConnection": "N ap tann koneksyon an…",
     "serverUnavailable": "Sèvè a pa disponib, n ap eseye ankò talè",
-    "sessionExpired": "Sesyon an fini, tanpri konekte ankò",
+    "sessionExpired": "Tanpri kontinye ak telefòn sa a ankò",
     "noTopics": "Ajoute sijè pou wè nouvèl ou yo",
     "storageFull": "Libere espas nan aparèy la epi eseye ankò",
     "syncFailed": "Nou pa t kapab chaje dènye kontni yo. Tire pou rafrechi."
@@ -3080,7 +3080,7 @@
       "on": "Aktive",
       "onThisPhone": "Sou telefòn sa a",
       "privateCloud": "Nwaj prive",
-      "signedInPhone": "Konekte ak telefòn sa a",
+      "signedInPhone": "Lye ak telefòn sa a",
       "version": "Vèsyon {{version}} · Mera Labs B.V.",
       "yourData": "Done ou yo",
       "readingToday": "Lekti Mera jodi a",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Reyinisyalize telefòn sa a?",
     "resetBody": "Sa a dekonekte ou epi efase done Mera sou telefòn sa a, ladan l sa ou te di Mera. Kont ou a pa efase, e modèl IA ki telechaje yo rete. Si ou itilize sovgad, kòd rekipere ou a ap ramennen done ou yo.",
     "resetConfirm": "Reyinisyalize",
-    "signIn": "Konekte ak telefòn sa a",
-    "signInBody": "Yon bagay pa mache lè ou t ap konekte sou telefòn sa a. Done ou yo la a an sekirite. Konekte ankò, oswa kontakte sipò."
+    "signIn": "Kontinye ak telefòn sa a",
+    "signInBody": "Yon bagay pa mache sou telefòn sa a. Done ou yo la a an sekirite. Kontinye, oswa kontakte sipò."
   },
   "relatedSort": {
     "relevance": "Pi bon koresponn",

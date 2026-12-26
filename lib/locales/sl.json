@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Tudi to ni uspelo. Odjavite se in začnite znova, da počistite to napravo.",
     "identitySwitchRetry": "Poskusi znova",
     "identitySwitchSignOut": "Odjava in ponovni začetek",
-    "deviceSignInWorking": "Prijavljamo vas",
+    "deviceSignInWorking": "Pripravljamo Mera News",
     "deviceSignInFailed": "Nekaj je šlo narobe. Poskusite znova.",
     "deviceSignInDenied": "Te naprave nismo mogli preveriti. Poskusite znova.",
     "tryAgain": "Poskusi znova",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Prenos ni bil dokončan. Preverite povezavo in poskusite znova."
     },
     "phoneCheckTemporary": "Trenutno ne moremo preveriti tega telefona. Poskusite znova čez minuto.",
-    "phoneUnsupportedAndroid": "Mera za prijavo potrebuje Google Play v tem telefonu. Telefoni brez njega niso podprti.",
-    "phoneUnsupportedIos": "Ta iPhone ne more uporabljati prijave s telefonom.",
+    "phoneUnsupportedAndroid": "Mera News na tem telefonu potrebuje Google Play. Telefoni brez njega niso podprti.",
+    "phoneUnsupportedIos": "Ta iPhone ni podprt.",
     "supportedPhones": "Podprti telefoni",
     "phoneNotSupported": "Ta telefon ni podprt",
     "deviceNotBound": "Ta telefon ni povezan z vašim računom. Vrnite se in stopite v stik s podporo ali ponastavite ta telefon.",
@@ -232,7 +232,7 @@
       "download": "Najdeni so novi članki, vendar jih ni bilo mogoče prenesti. Povlecite navzdol in poskusite znova.",
       "score": "Novi članki so preneseni, vendar ni bilo mogoče ugotoviti, kateri so za vas pomembni. Povlecite navzdol in poskusite znova.",
       "storage": "Novi članki so preneseni, vendar jih ni bilo mogoče shraniti v vaš telefon. Povlecite navzdol in poskusite znova.",
-      "session": "Vira ni bilo mogoče osvežiti, ker je vaša seja potekla. Za nadaljevanje se znova prijavite."
+      "session": "Vira ni bilo mogoče osvežiti. Znova odprite Mera News, da naložite nove zgodbe."
     },
     "notRead": {
       "line": "Mera tega še ni prebrala.",
@@ -1556,7 +1556,7 @@
     "upToDate": "Vaš vir je posodobljen",
     "waitingForConnection": "Čakam na povezavo…",
     "serverUnavailable": "Strežnik ni na voljo: kmalu poskusim znova",
-    "sessionExpired": "Seja je potekla: prijavite se znova",
+    "sessionExpired": "Prosimo, znova nadaljujte s tem telefonom",
     "noTopics": "Dodajte teme, da boste videli novice",
     "storageFull": "Sprostite prostor v napravi in poskusite znova",
     "syncFailed": "Najnovejših vsebin ni bilo mogoče naložiti. Povlecite za osvežitev."
@@ -3222,7 +3222,7 @@
       "on": "Vklopljeno",
       "onThisPhone": "V tem telefonu",
       "privateCloud": "Zasebni oblak",
-      "signedInPhone": "Prijavljeni s tem telefonom",
+      "signedInPhone": "Povezano s tem telefonom",
       "version": "Različica {{version}} · Mera Labs B.V.",
       "yourData": "Vaši podatki",
       "readingToday": "Branje Mera danes",
@@ -3375,8 +3375,8 @@
     "resetTitle": "Ponastavim ta telefon?",
     "resetBody": "S tem se odjavite in izbrišete podatke Mere na tem telefonu, vključno z vsem, kar ste povedali Mera. Vaš račun ni izbrisan, preneseni modeli umetne inteligence ostanejo. Če uporabljate varnostno kopijo, vam vaša obnovitvena koda vrne podatke.",
     "resetConfirm": "Ponastavi",
-    "signIn": "Prijava s tem telefonom",
-    "signInBody": "Pri prijavi na tem telefonu je nekaj šlo narobe. Vaši podatki tukaj so varni. Ponovno se prijavite ali se obrnite na podporo."
+    "signIn": "Nadaljujte s tem telefonom",
+    "signInBody": "Na tem telefonu je nekaj šlo narobe. Vaši podatki tukaj so varni. Nadaljujte ali se obrnite na podporo."
   },
   "relatedSort": {
     "relevance": "Najboljše ujemanje",

@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Tot nu a funcționat. Deconectează-te și începe din nou pentru a curăța acest dispozitiv.",
     "identitySwitchRetry": "Încearcă din nou",
     "identitySwitchSignOut": "Deconectează-te și începe din nou",
-    "deviceSignInWorking": "Te conectăm",
+    "deviceSignInWorking": "Pregătim Mera News",
     "deviceSignInFailed": "Ceva n-a mers bine. Încearcă din nou.",
     "deviceSignInDenied": "Nu am putut verifica acest dispozitiv. Încearcă din nou.",
     "tryAgain": "Încearcă din nou",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Descărcarea nu s-a terminat. Verifică conexiunea și încearcă din nou."
     },
     "phoneCheckTemporary": "Nu am putut verifica acest telefon acum. Încearcă din nou peste un minut.",
-    "phoneUnsupportedAndroid": "Mera are nevoie de Google Play pe acest telefon ca să te conecteze. Telefoanele fără el nu sunt acceptate.",
-    "phoneUnsupportedIos": "Acest iPhone nu poate folosi conectarea prin telefon.",
+    "phoneUnsupportedAndroid": "Mera News are nevoie de Google Play pe acest telefon. Telefoanele fără el nu sunt acceptate.",
+    "phoneUnsupportedIos": "Acest iPhone nu este acceptat.",
     "supportedPhones": "Telefoane compatibile",
     "phoneNotSupported": "Acest telefon nu este compatibil",
     "deviceNotBound": "Acest telefon nu este legat de contul tău. Întoarce-te ca să contactezi suportul sau resetează acest telefon.",
@@ -226,7 +226,7 @@
       "download": "Am găsit articole noi, dar nu le-am putut descărca. Trage în jos pentru a încerca din nou.",
       "score": "Am descărcat articole noi, dar nu am putut stabili care contează pentru tine. Trage în jos pentru a încerca din nou.",
       "storage": "Am descărcat articole noi, dar nu le-am putut salva pe telefonul tău. Trage în jos pentru a încerca din nou.",
-      "session": "Nu am putut reîmprospăta feedul tău pentru că sesiunea a expirat. Autentifică-te din nou pentru a continua."
+      "session": "Nu am putut reîmprospăta feedul tău. Deschide din nou Mera News ca să încarci știri noi."
     },
     "notRead": {
       "line": "Mera nu a citit încă acest articol.",
@@ -1518,7 +1518,7 @@
     "upToDate": "Feedul tău este la zi",
     "waitingForConnection": "Aștept conexiunea…",
     "serverUnavailable": "Serverul nu este disponibil: încerc din nou în scurt timp",
-    "sessionExpired": "Sesiunea a expirat: te rugăm să te conectezi din nou",
+    "sessionExpired": "Continuă din nou cu acest telefon, te rog",
     "noTopics": "Adaugă subiecte ca să vezi știrile tale",
     "storageFull": "Eliberează spațiu de stocare de pe dispozitiv și încearcă din nou",
     "syncFailed": "Nu am putut încărca cel mai recent conținut. Trage în jos pentru a reîmprospăta."
@@ -3151,7 +3151,7 @@
       "on": "Activat",
       "onThisPhone": "Pe acest telefon",
       "privateCloud": "Cloud privat",
-      "signedInPhone": "Conectat cu acest telefon",
+      "signedInPhone": "Legat de acest telefon",
       "version": "Versiunea {{version}} · Mera Labs B.V.",
       "yourData": "Datele tale",
       "readingToday": "Lectura lui Mera azi",
@@ -3304,8 +3304,8 @@
     "resetTitle": "Resetezi telefonul?",
     "resetBody": "Asta te deconectează și șterge datele Mera de pe acest telefon, inclusiv ce i-ai spus Merei. Contul tău nu se șterge, iar modelele AI descărcate rămân. Dacă folosești backup, codul de recuperare îți readuce datele.",
     "resetConfirm": "Resetează",
-    "signIn": "Conectează-te cu acest telefon",
-    "signInBody": "Ceva nu a mers la conectarea pe acest telefon. Datele tale de aici sunt în siguranță. Conectează-te din nou sau contactează suportul."
+    "signIn": "Continuă cu acest telefon",
+    "signInBody": "Ceva nu a mers pe acest telefon. Datele tale de aici sunt în siguranță. Continuă sau contactează suportul."
   },
   "relatedSort": {
     "relevance": "Cea mai bună potrivire",

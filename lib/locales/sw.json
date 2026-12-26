@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Bado haikufanya kazi. Toka kisha uanze upya ili kusafisha kifaa hiki.",
     "identitySwitchRetry": "Jaribu tena",
     "identitySwitchSignOut": "Toka kisha uanze upya",
-    "deviceSignInWorking": "Tunakuingiza",
+    "deviceSignInWorking": "Tunaandaa Mera News",
     "deviceSignInFailed": "Kuna tatizo. Jaribu tena.",
     "deviceSignInDenied": "Hatukuweza kuthibitisha kifaa hiki. Jaribu tena.",
     "tryAgain": "Jaribu tena",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Upakuaji haukukamilika. Angalia muunganisho wako kisha ujaribu tena."
     },
     "phoneCheckTemporary": "Hatukuweza kukagua simu hii kwa sasa. Jaribu tena baada ya dakika moja.",
-    "phoneUnsupportedAndroid": "Mera inahitaji Google Play kwenye simu hii ili kukuingiza. Simu zisizo nayo hazitumiki.",
-    "phoneUnsupportedIos": "iPhone hii haiwezi kutumia kuingia kwa simu.",
+    "phoneUnsupportedAndroid": "Mera News inahitaji Google Play kwenye simu hii. Simu zisizo nayo hazitumiki.",
+    "phoneUnsupportedIos": "iPhone hii haitumiki.",
     "supportedPhones": "Simu zinazotumika",
     "phoneNotSupported": "Simu hii haitumiki",
     "deviceNotBound": "Simu hii haijaunganishwa na akaunti yako. Rudi ili uwasiliane na msaada au uweke upya simu hii.",
@@ -220,7 +220,7 @@
       "download": "Makala mpya zimepatikana, lakini imeshindikana kuzipakua. Vuta chini ili ujaribu tena.",
       "score": "Makala mpya zimepakuliwa, lakini imeshindikana kubaini zipi zinakuhusu. Vuta chini ili ujaribu tena.",
       "storage": "Makala mpya zimepakuliwa, lakini imeshindikana kuzihifadhi kwenye simu yako. Vuta chini ili ujaribu tena.",
-      "session": "Imeshindikana kuonyesha upya mlisho wako kwa sababu kipindi chako kimeisha. Ingia tena ili uendelee."
+      "session": "Imeshindwa kuonyesha upya Mlisho wako. Fungua Mera News tena ili kupakia habari mpya."
     },
     "notRead": {
       "line": "Mera bado haijasoma hii.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Mlisho wako umesasishwa",
     "waitingForConnection": "Inasubiri muunganisho…",
     "serverUnavailable": "Seva haipatikani: tunajaribu tena hivi punde",
-    "sessionExpired": "Muda wa kipindi umeisha: tafadhali ingia tena",
+    "sessionExpired": "Tafadhali endelea na simu hii tena",
     "noTopics": "Ongeza mada ili uone habari zako",
     "storageFull": "Futa nafasi kwenye kifaa chako kisha ujaribu tena",
     "syncFailed": "Hatukuweza kupakia maudhui ya hivi karibuni. Vuta chini ili uonyeshe upya."
@@ -3080,7 +3080,7 @@
       "on": "Imewashwa",
       "onThisPhone": "Kwenye simu hii",
       "privateCloud": "Wingu binafsi",
-      "signedInPhone": "Umeingia ukitumia simu hii",
+      "signedInPhone": "Imeunganishwa na simu hii",
       "version": "Toleo {{version}} · Mera Labs B.V.",
       "yourData": "Data yako",
       "readingToday": "Usomaji wa Mera leo",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Weka upya simu hii?",
     "resetBody": "Hatua hii inakutoa kwenye akaunti na kufuta data ya Mera kwenye simu hii, ikijumuisha ulichomwambia Mera. Akaunti yako haifutwi, na miundo ya AI iliyopakuliwa itabaki. Ukitumia nakala rudufu, msimbo wako wa urejeshaji utarudisha data yako.",
     "resetConfirm": "Weka upya",
-    "signIn": "Ingia kwa simu hii",
-    "signInBody": "Kuna hitilafu wakati wa kuingia kwenye simu hii. Data yako hapa iko salama. Ingia tena, au wasiliana na usaidizi."
+    "signIn": "Endelea na simu hii",
+    "signInBody": "Kuna hitilafu kwenye simu hii. Taarifa zako hapa ziko salama. Endelea, au wasiliana na usaidizi."
   },
   "relatedSort": {
     "relevance": "Inayolingana zaidi",

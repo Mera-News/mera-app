@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Ani to nefungovalo. Odhlaste se a začněte znovu, aby se zařízení vyčistilo.",
     "identitySwitchRetry": "Zkusit znovu",
     "identitySwitchSignOut": "Odhlásit se a začít znovu",
-    "deviceSignInWorking": "Přihlašujeme vás",
+    "deviceSignInWorking": "Připravujeme Mera News",
     "deviceSignInFailed": "Něco se pokazilo. Zkuste to znovu.",
     "deviceSignInDenied": "Toto zařízení nemůžeme ověřit. Zkuste to znovu.",
     "tryAgain": "Zkusit znovu",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Stahování se nedokončilo. Zkontrolujte připojení a zkuste to znovu."
     },
     "phoneCheckTemporary": "Tento telefon teď nemůžeme zkontrolovat. Zkuste to za chvíli.",
-    "phoneUnsupportedAndroid": "Mera na tomto telefonu potřebuje Google Play, aby vás mohla přihlásit. Telefony bez něj nejsou podporované.",
-    "phoneUnsupportedIos": "Tento iPhone nemůže používat přihlášení pomocí telefonu.",
+    "phoneUnsupportedAndroid": "Mera News na tomto telefonu potřebuje Google Play. Telefony bez něj nejsou podporované.",
+    "phoneUnsupportedIos": "Tento iPhone není podporovaný.",
     "supportedPhones": "Podporované telefony",
     "phoneNotSupported": "Tento telefon není podporovaný",
     "deviceNotBound": "Tento telefon není propojen s vaším účtem. Vraťte se zpět a kontaktujte podporu, nebo resetujte tento telefon.",
@@ -232,7 +232,7 @@
       "download": "Nové články jsou tu, ale nepodařilo se je stáhnout. Stáhněte dolů a zkuste to znovu.",
       "score": "Nové články jsou staženy, ale nepodařilo se zjistit, které jsou pro vás důležité. Stáhněte dolů a zkuste to znovu.",
       "storage": "Nové články jsou staženy, ale nepodařilo se je uložit do telefonu. Stáhněte dolů a zkuste to znovu.",
-      "session": "Kanál nešlo obnovit, protože vaše relace vypršela. Pro pokračování se znovu přihlaste."
+      "session": "Nepodařilo se obnovit váš kanál. Otevřete Mera News znovu, aby se načetly nové články."
     },
     "notRead": {
       "line": "Mera tohle zatím nečetla.",
@@ -1556,7 +1556,7 @@
     "upToDate": "Tvůj přehled je aktuální",
     "waitingForConnection": "Čekám na připojení…",
     "serverUnavailable": "Server není dostupný: zkusím to brzy znovu",
-    "sessionExpired": "Relace vypršela, přihlaste se prosím znovu.",
+    "sessionExpired": "Pokračujte prosím znovu s tímto telefonem.",
     "noTopics": "Přidejte témata, ať uvidíte své zprávy",
     "storageFull": "Uvolněte místo v zařízení a zkuste to znovu",
     "syncFailed": "Nepodařilo se načíst nejnovější obsah. Stáhněte prstem dolů pro obnovení."
@@ -3222,7 +3222,7 @@
       "on": "Zapnuto",
       "onThisPhone": "V tomto telefonu",
       "privateCloud": "Soukromý cloud",
-      "signedInPhone": "Přihlášeno pomocí tohoto telefonu",
+      "signedInPhone": "Propojeno s tímto telefonem",
       "version": "Verze {{version}} · Mera Labs B.V.",
       "yourData": "Vaše data",
       "readingToday": "Čtení Mera dnes",
@@ -3375,8 +3375,8 @@
     "resetTitle": "Resetovat tento telefon?",
     "resetBody": "Tím vás odhlásíme a smažeme data Mera v tomto telefonu, včetně toho, co jste Meře řekl. Váš účet se nesmaže a stažené AI modely zůstanou. Pokud používáte zálohu, váš obnovovací kód vrátí data zpět.",
     "resetConfirm": "Resetovat",
-    "signIn": "Přihlásit se v tomto telefonu",
-    "signInBody": "Při přihlašování v tomto telefonu něco selhalo. Vaše data tu jsou v bezpečí. Přihlaste se znovu, nebo kontaktujte podporu."
+    "signIn": "Pokračovat s tímto telefonem",
+    "signInBody": "Na tomto telefonu se něco pokazilo. Vaše data tu jsou v bezpečí. Pokračujte, nebo kontaktujte podporu."
   },
   "relatedSort": {
     "relevance": "Nejlepší shoda",

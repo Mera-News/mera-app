@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Dit werk steeds nie. Meld af en begin weer om hierdie toestel skoon te maak.",
     "identitySwitchRetry": "Probeer weer",
     "identitySwitchSignOut": "Meld af en begin weer",
-    "deviceSignInWorking": "Ons meld jou aan",
+    "deviceSignInWorking": "Besig om Mera News voor te berei",
     "deviceSignInFailed": "Iets het verkeerd gegaan. Probeer weer.",
     "deviceSignInDenied": "Ons kon nie hierdie toestel verifieer nie. Probeer weer.",
     "tryAgain": "Probeer weer",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Die aflaai het nie voltooi nie. Kyk jou verbinding en probeer weer."
     },
     "phoneCheckTemporary": "Ons kon nie hierdie foon nou nagaan nie. Probeer weer oor 'n minuut.",
-    "phoneUnsupportedAndroid": "Mera het Google Play op hierdie foon nodig om jou aan te meld. Fone sonder dit word nie ondersteun nie.",
-    "phoneUnsupportedIos": "Hierdie iPhone kan nie foonaanmelding gebruik nie.",
+    "phoneUnsupportedAndroid": "Mera News het Google Play op hierdie foon nodig. Fone sonder dit word nie ondersteun nie.",
+    "phoneUnsupportedIos": "Hierdie iPhone word nie ondersteun nie.",
     "supportedPhones": "Ondersteunde fone",
     "phoneNotSupported": "Hierdie foon word nie ondersteun nie",
     "deviceNotBound": "Hierdie foon is nie aan jou rekening gekoppel nie. Gaan terug om ondersteuning te kontak of stel hierdie foon terug.",
@@ -220,7 +220,7 @@
       "download": "Nuwe artikels gevind, maar kon dit nie aflaai nie. Trek af om weer te probeer.",
       "score": "Nuwe artikels afgelaai, maar kon nie uitvind watter vir jou saak maak nie. Trek af om weer te probeer.",
       "storage": "Nuwe artikels afgelaai, maar kon dit nie op jou foon stoor nie. Trek af om weer te probeer.",
-      "session": "Kon nie jou Nuusvoer verfris nie omdat jou sessie verval het. Meld weer aan om voort te gaan."
+      "session": "Kon nie jou Nuusvoer verfris nie. Maak Mera News weer oop om nuwe stories te laai."
     },
     "notRead": {
       "line": "Mera het dit nog nie gelees nie.",
@@ -1480,7 +1480,7 @@
     "upToDate": "Jou stroom is op datum",
     "waitingForConnection": "Wag vir verbinding…",
     "serverUnavailable": "Bediener nie beskikbaar nie: probeer weer binnekort",
-    "sessionExpired": "Sessie verval: meld asseblief weer aan",
+    "sessionExpired": "Gaan asseblief weer voort met hierdie foon",
     "noTopics": "Voeg onderwerpe by om jou nuus te sien",
     "storageFull": "Maak toestelberging vry en probeer weer",
     "syncFailed": "Ons kon nie die nuutste inhoud laai nie. Trek af om te verfris."
@@ -3080,7 +3080,7 @@
       "on": "Aan",
       "onThisPhone": "Op hierdie foon",
       "privateCloud": "Privaat wolk",
-      "signedInPhone": "Aangeteken met hierdie foon",
+      "signedInPhone": "Gekoppel aan hierdie foon",
       "version": "Weergawe {{version}} · Mera Labs B.V.",
       "yourData": "Jou data",
       "readingToday": "Mera se lees vandag",
@@ -3233,8 +3233,8 @@
     "resetTitle": "Hierdie foon terugstel?",
     "resetBody": "Dit meld jou af en vee Mera se data op hierdie foon uit, insluitend wat jy aan Mera gesê het. Jou rekening word nie uitgevee nie, en afgelaaide KI-modelle bly. As jy rugsteun gebruik, bring jou herstelkode jou data terug.",
     "resetConfirm": "Stel terug",
-    "signIn": "Meld aan met hierdie foon",
-    "signInBody": "Iets het verkeerd gegaan met aanmelding op hierdie foon. Jou data hier is veilig. Meld weer aan, of kontak ondersteuning."
+    "signIn": "Gaan voort met hierdie foon",
+    "signInBody": "Iets het verkeerd gegaan op hierdie foon. Jou data hier is veilig. Gaan voort, of kontak ondersteuning."
   },
   "relatedSort": {
     "relevance": "Beste passing",

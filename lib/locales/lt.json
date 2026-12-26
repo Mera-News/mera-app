@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Vis dar nepavyko. Atsijunkite ir pradėkite iš naujo, kad išvalytumėte šį įrenginį.",
     "identitySwitchRetry": "Bandyti dar kartą",
     "identitySwitchSignOut": "Atsijungti ir pradėti iš naujo",
-    "deviceSignInWorking": "Jus prisijungiame",
+    "deviceSignInWorking": "Ruošiame Mera News",
     "deviceSignInFailed": "Kažkas nepavyko. Bandykite dar kartą.",
     "deviceSignInDenied": "Nepavyko patvirtinti šio įrenginio. Bandykite dar kartą.",
     "tryAgain": "Bandyti dar kartą",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Atsisiuntimas nebaigtas. Patikrinkite ryšį ir bandykite dar kartą."
     },
     "phoneCheckTemporary": "Šiuo metu nepavyko patikrinti šio telefono. Bandykite po minutės.",
-    "phoneUnsupportedAndroid": "Mera prisijungimui šiame telefone reikia Google Play. Telefonai be jo nepalaikomi.",
-    "phoneUnsupportedIos": "Šiuo iPhone negalima naudoti prisijungimo per telefoną.",
+    "phoneUnsupportedAndroid": "Mera News šiame telefone reikia Google Play. Telefonai be jo nepalaikomi.",
+    "phoneUnsupportedIos": "Šis iPhone nepalaikomas.",
     "supportedPhones": "Palaikomi telefonai",
     "phoneNotSupported": "Šis telefonas nepalaikomas",
     "deviceNotBound": "Šis telefonas nesusietas su jūsų paskyra. Grįžkite, kad susisiektumėte su palaikymo komanda, arba iš naujo nustatykite šį telefoną.",
@@ -232,7 +232,7 @@
       "download": "Rasta naujų straipsnių, bet nepavyko jų atsisiųsti. Patraukite žemyn, kad bandytumėte dar kartą.",
       "score": "Atsisiųsti nauji straipsniai, bet nepavyko suprasti, kurie jums svarbūs. Patraukite žemyn, kad bandytumėte dar kartą.",
       "storage": "Atsisiųsti nauji straipsniai, bet nepavyko jų išsaugoti telefone. Patraukite žemyn, kad bandytumėte dar kartą.",
-      "session": "Nepavyko atnaujinti srauto, nes baigėsi jūsų sesija. Prisijunkite dar kartą, kad tęstumėte."
+      "session": "Nepavyko atnaujinti jūsų srauto. Atidarykite Mera News iš naujo, kad įkeltumėte naujienas."
     },
     "notRead": {
       "line": "Mera dar nepaskaitė to.",
@@ -1556,7 +1556,7 @@
     "upToDate": "Jūsų srautas atnaujintas",
     "waitingForConnection": "Laukiame ryšio…",
     "serverUnavailable": "Serveris nepasiekiamas: netrukus bandysime dar kartą",
-    "sessionExpired": "Sesija baigėsi: prisijunkite dar kartą",
+    "sessionExpired": "Prašome dar kartą tęsti su šiuo telefonu",
     "noTopics": "Pridėkite temų, kad matytumėte naujienas",
     "storageFull": "Atlaisvinkite įrenginio saugyklą ir bandykite dar kartą",
     "syncFailed": "Nepavyko įkelti naujausio turinio. Patraukite, kad atnaujintumėte."
@@ -3222,7 +3222,7 @@
       "on": "Įjungta",
       "onThisPhone": "Šiame telefone",
       "privateCloud": "Privatus debesis",
-      "signedInPhone": "Prisijungta su šiuo telefonu",
+      "signedInPhone": "Susieta su šiuo telefonu",
       "version": "Versija {{version}} · Mera Labs B.V.",
       "yourData": "Jūsų duomenys",
       "readingToday": "Mera skaitymas šiandien",
@@ -3375,8 +3375,8 @@
     "resetTitle": "Iš naujo nustatyti šį telefoną?",
     "resetBody": "Tai jus atjungs ir ištrins Mera duomenis šiame telefone, įskaitant tai, ką esate papasakoję Mera. Jūsų paskyra neištrinama, o atsisiųsti DI modeliai lieka. Jei naudojate atsarginę kopiją, atkūrimo kodas grąžins jūsų duomenis.",
     "resetConfirm": "Iš naujo nustatyti",
-    "signIn": "Prisijungti su šiuo telefonu",
-    "signInBody": "Prisijungiant šiame telefone kažkas nepavyko. Jūsų duomenys čia saugūs. Prisijunkite dar kartą arba susisiekite su palaikymo komanda."
+    "signIn": "Tęsti su šiuo telefonu",
+    "signInBody": "Šiame telefone kažkas nepavyko. Jūsų duomenys čia saugūs. Tęskite arba susisiekite su palaikymo komanda."
   },
   "relatedSort": {
     "relevance": "Geriausias atitikimas",

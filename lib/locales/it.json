@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Non ha ancora funzionato. Esci e ricomincia per pulire questo dispositivo.",
     "identitySwitchRetry": "Riprova",
     "identitySwitchSignOut": "Esci e ricomincia",
-    "deviceSignInWorking": "Accesso in corso",
+    "deviceSignInWorking": "Preparazione di Mera News in corso",
     "deviceSignInFailed": "Si è verificato un problema. Riprova.",
     "deviceSignInDenied": "Impossibile verificare questo dispositivo. Riprova.",
     "tryAgain": "Riprova",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Il download non è stato completato. Controlla la connessione e riprova."
     },
     "phoneCheckTemporary": "Non è stato possibile verificare questo telefono ora. Riprova tra un minuto.",
-    "phoneUnsupportedAndroid": "Mera ha bisogno di Google Play su questo telefono per farti accedere. I telefoni senza Google Play non sono supportati.",
-    "phoneUnsupportedIos": "Questo iPhone non può usare l'accesso con il telefono.",
+    "phoneUnsupportedAndroid": "Mera News ha bisogno di Google Play su questo telefono. I telefoni senza Google Play non sono supportati.",
+    "phoneUnsupportedIos": "Questo iPhone non è supportato.",
     "supportedPhones": "Telefoni supportati",
     "phoneNotSupported": "Questo telefono non è supportato",
     "deviceNotBound": "Questo telefono non è collegato al tuo account. Torna indietro per contattare l'assistenza o reimpostare questo telefono.",
@@ -179,7 +179,7 @@
       "download": "Trovati nuovi articoli, ma impossibile scaricarli. Trascina verso il basso per riprovare.",
       "score": "Nuovi articoli scaricati, ma impossibile capire quali ti interessano. Trascina verso il basso per riprovare.",
       "storage": "Nuovi articoli scaricati, ma impossibile salvarli sul telefono. Trascina verso il basso per riprovare.",
-      "session": "Impossibile aggiornare le tue Notizie perché la sessione è scaduta. Accedi di nuovo per continuare."
+      "session": "Impossibile aggiornare le tue Notizie. Apri di nuovo Mera News per caricare le storie nuove."
     },
     "notRead": {
       "line": "Mera non ha ancora letto questo.",
@@ -1021,7 +1021,7 @@
     "upToDate": "Il tuo feed è aggiornato",
     "waitingForConnection": "In attesa di connessione…",
     "serverUnavailable": "Server non disponibile: nuovo tentativo a breve",
-    "sessionExpired": "Sessione scaduta. Effettua di nuovo l'accesso",
+    "sessionExpired": "Continua di nuovo con questo telefono",
     "noTopics": "Aggiungi argomenti per vedere le tue notizie",
     "storageFull": "Libera spazio sul dispositivo e riprova",
     "syncFailed": "Impossibile caricare i contenuti più recenti. Trascina per aggiornare."
@@ -3148,7 +3148,7 @@
       "on": "Attivo",
       "onThisPhone": "Su questo telefono",
       "privateCloud": "Cloud privato",
-      "signedInPhone": "Accesso con questo telefono",
+      "signedInPhone": "Collegato a questo telefono",
       "version": "Versione {{version}} · Mera Labs B.V.",
       "yourData": "I tuoi dati",
       "readingToday": "La lettura di oggi di Mera",
@@ -3301,8 +3301,8 @@
     "resetTitle": "Reimpostare questo telefono?",
     "resetBody": "Verrai disconnesso e i dati di Mera su questo telefono verranno cancellati, compreso quello che hai detto a Mera. Il tuo account non viene eliminato e i modelli di IA scaricati restano. Se usi il backup, il tuo codice di recupero riporta i tuoi dati.",
     "resetConfirm": "Reimposta",
-    "signIn": "Accedi con questo telefono",
-    "signInBody": "Qualcosa è andato storto durante l'accesso su questo telefono. I tuoi dati su questo telefono sono al sicuro. Accedi di nuovo oppure contatta l'assistenza."
+    "signIn": "Continua con questo telefono",
+    "signInBody": "Qualcosa è andato storto su questo telefono. I tuoi dati qui sono al sicuro. Continua oppure contatta l'assistenza."
   },
   "relatedSort": {
     "relevance": "Miglior corrispondenza",

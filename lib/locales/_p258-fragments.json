@@ -1,0 +1,1442 @@
+{
+  "en": {
+    "auth": {
+      "deviceSignInWorking": "Getting Mera News ready",
+      "phoneUnsupportedAndroid": "Mera News needs Google Play on this phone. Phones without it aren't supported.",
+      "phoneUnsupportedIos": "This iPhone isn't supported."
+    },
+    "gate": {
+      "signIn": "Continue with this phone",
+      "signInBody": "Something went wrong on this phone. Your data here is safe. Continue, or contact support."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Couldn't refresh your Feed. Open Mera News again to load new stories."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Please continue with this phone again"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Connected with this phone"
+      }
+    }
+  },
+  "af": {
+    "auth": {
+      "deviceSignInWorking": "Besig om Mera News voor te berei",
+      "phoneUnsupportedAndroid": "Mera News het Google Play op hierdie foon nodig. Fone sonder dit word nie ondersteun nie.",
+      "phoneUnsupportedIos": "Hierdie iPhone word nie ondersteun nie."
+    },
+    "gate": {
+      "signIn": "Gaan voort met hierdie foon",
+      "signInBody": "Iets het verkeerd gegaan op hierdie foon. Jou data hier is veilig. Gaan voort, of kontak ondersteuning."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Kon nie jou Nuusvoer verfris nie. Maak Mera News weer oop om nuwe stories te laai."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Gaan asseblief weer voort met hierdie foon"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Gekoppel aan hierdie foon"
+      }
+    }
+  },
+  "bg": {
+    "auth": {
+      "deviceSignInWorking": "Подготвяме Мера Нюз",
+      "phoneUnsupportedAndroid": "Мера Нюз има нужда от Google Play на този телефон. Телефони без него не се поддържат.",
+      "phoneUnsupportedIos": "Този iPhone не се поддържа."
+    },
+    "gate": {
+      "signIn": "Продължи с този телефон",
+      "signInBody": "Нещо се обърка на този телефон. Данните ти тук са в безопасност. Продължи с този телефон или се свържи с поддръжката."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Не успяхме да обновим емисията ти. Отвори Мера Нюз отново, за да се заредят нови статии."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Моля, продължи отново с този телефон"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Свързан с този телефон"
+      }
+    }
+  },
+  "ar": {
+    "auth": {
+      "deviceSignInWorking": "جارٍ تجهيز ميرا نيوز",
+      "phoneUnsupportedAndroid": "يحتاج ميرا نيوز إلى Google Play على هذا الهاتف. الهواتف التي لا تحتويه غير مدعومة.",
+      "phoneUnsupportedIos": "هذا الآيفون غير مدعوم."
+    },
+    "gate": {
+      "signIn": "المتابعة بهذا الهاتف",
+      "signInBody": "حدث خطأ على هذا الهاتف. بياناتك هنا بأمان. تابع، أو تواصل مع الدعم."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "تعذّر تحديث الخلاصة. أعد فتح ميرا نيوز لتحميل الأخبار الجديدة."
+      }
+    },
+    "sync": {
+      "sessionExpired": "يرجى المتابعة بهذا الهاتف مجددًا"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "متصل بهذا الهاتف"
+      }
+    }
+  },
+  "bn": {
+    "auth": {
+      "deviceSignInWorking": "মেরা নিউজ প্রস্তুত করা হচ্ছে",
+      "phoneUnsupportedAndroid": "মেরা নিউজ চালাতে এই ফোনে গুগল প্লে লাগবে। যেসব ফোনে এটি নেই, সেগুলো সমর্থিত নয়।",
+      "phoneUnsupportedIos": "এই আইফোন সমর্থিত নয়।"
+    },
+    "gate": {
+      "signIn": "এই ফোন দিয়ে চালিয়ে যান",
+      "signInBody": "এই ফোনে কিছু একটা সমস্যা হয়েছে। এখানে আপনার ডেটা নিরাপদ আছে। চালিয়ে যান, অথবা সহায়তার সাথে যোগাযোগ করুন।"
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "আপনার ফিড রিফ্রেশ করা যায়নি। নতুন খবর দেখতে মেরা নিউজ আবার খুলুন।"
+      }
+    },
+    "sync": {
+      "sessionExpired": "দয়া করে আবার এই ফোন দিয়ে চালিয়ে যান"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "এই ফোনের সাথে যুক্ত"
+      }
+    }
+  },
+  "cy": {
+    "auth": {
+      "deviceSignInWorking": "Yn paratoi Mera News",
+      "phoneUnsupportedAndroid": "Mae angen Google Play ar Mera News ar y ffôn hwn. Nid yw ffonau hebddo'n cael eu cefnogi.",
+      "phoneUnsupportedIos": "Nid yw'r iPhone hwn yn cael ei gefnogi."
+    },
+    "gate": {
+      "signIn": "Parhau gyda'r ffôn hwn",
+      "signInBody": "Aeth rhywbeth o'i le ar y ffôn hwn. Mae eich data yma'n ddiogel. Parhewch, neu cysylltwch â'r gefnogaeth."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Methu adnewyddu eich Porthiant. Agorwch Mera News eto i lwytho straeon newydd."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Parhewch gyda'r ffôn hwn eto, os gwelwch yn dda"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Wedi cysylltu â'r ffôn hwn"
+      }
+    }
+  },
+  "ca": {
+    "auth": {
+      "deviceSignInWorking": "Preparant Mera News",
+      "phoneUnsupportedAndroid": "Mera News necessita Google Play en aquest telèfon. Els telèfons sense Google Play no són compatibles.",
+      "phoneUnsupportedIos": "Aquest iPhone no és compatible."
+    },
+    "gate": {
+      "signIn": "Continua amb aquest telèfon",
+      "signInBody": "Alguna cosa ha fallat en aquest telèfon. Les teves dades aquí estan segures. Continua, o contacta amb suport."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "No s'ha pogut actualitzar el teu Feed. Torna a obrir Mera News per carregar notícies noves."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Continua de nou amb aquest telèfon, si us plau"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Connectat amb aquest telèfon"
+      }
+    }
+  },
+  "da": {
+    "auth": {
+      "deviceSignInWorking": "Klargører Mera News",
+      "phoneUnsupportedAndroid": "Mera News kræver Google Play på denne telefon. Telefoner uden det understøttes ikke.",
+      "phoneUnsupportedIos": "Denne iPhone understøttes ikke."
+    },
+    "gate": {
+      "signIn": "Fortsæt med denne telefon",
+      "signInBody": "Noget gik galt på denne telefon. Dine data her er i sikkerhed. Fortsæt, eller kontakt support."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Vi kunne ikke opdatere dit feed. Åbn Mera News igen for at hente nye historier."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Fortsæt venligst med denne telefon igen"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Forbundet med denne telefon"
+      }
+    }
+  },
+  "cs": {
+    "auth": {
+      "deviceSignInWorking": "Připravujeme Mera News",
+      "phoneUnsupportedAndroid": "Mera News na tomto telefonu potřebuje Google Play. Telefony bez něj nejsou podporované.",
+      "phoneUnsupportedIos": "Tento iPhone není podporovaný."
+    },
+    "gate": {
+      "signIn": "Pokračovat s tímto telefonem",
+      "signInBody": "Na tomto telefonu se něco pokazilo. Vaše data tu jsou v bezpečí. Pokračujte, nebo kontaktujte podporu."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nepodařilo se obnovit váš kanál. Otevřete Mera News znovu, aby se načetly nové články."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Pokračujte prosím znovu s tímto telefonem."
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Propojeno s tímto telefonem"
+      }
+    }
+  },
+  "be": {
+    "auth": {
+      "deviceSignInWorking": "Рыхтуем Мера Ньюз",
+      "phoneUnsupportedAndroid": "Мера Ньюз патрабуе Google Play на гэтым тэлефоне. Тэлефоны без яго не падтрымліваюцца.",
+      "phoneUnsupportedIos": "Гэты iPhone не падтрымліваецца."
+    },
+    "gate": {
+      "signIn": "Працягнуць з гэтым тэлефонам",
+      "signInBody": "Нешта пайшло не так на гэтым тэлефоне. Вашы даныя тут у бяспецы. Працягніце або звярніцеся ў службу падтрымкі."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Не ўдалося абнавіць вашу стужку. Адкрыйце Мера Ньюз яшчэ раз, каб загрузіць новыя навіны."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Калі ласка, працягніце з гэтым тэлефонам яшчэ раз"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Падлучана з гэтым тэлефонам"
+      }
+    }
+  },
+  "de": {
+    "auth": {
+      "deviceSignInWorking": "Mera News wird vorbereitet",
+      "phoneUnsupportedAndroid": "Mera News braucht Google Play auf diesem Telefon. Telefone ohne Google Play werden nicht unterstützt.",
+      "phoneUnsupportedIos": "Dieses iPhone wird nicht unterstützt."
+    },
+    "gate": {
+      "signIn": "Mit diesem Telefon weitermachen",
+      "signInBody": "Auf diesem Telefon ist etwas schiefgelaufen. Deine Daten hier sind sicher. Mach mit diesem Telefon weiter oder wende dich an den Support."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Dein Feed konnte nicht aktualisiert werden. Öffne Mera News erneut, um neue Meldungen zu laden."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Bitte mach mit diesem Telefon erneut weiter"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Mit diesem Telefon verbunden"
+      }
+    }
+  },
+  "es": {
+    "auth": {
+      "deviceSignInWorking": "Preparando Mera News",
+      "phoneUnsupportedAndroid": "Mera News necesita Google Play en este teléfono. Los teléfonos sin Google Play no son compatibles.",
+      "phoneUnsupportedIos": "Este iPhone no es compatible."
+    },
+    "gate": {
+      "signIn": "Continuar con este teléfono",
+      "signInBody": "Algo salió mal en este teléfono. Tus datos aquí están a salvo. Continúa o contacta con soporte."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "No pudimos actualizar tus Noticias. Vuelve a abrir Mera News para cargar historias nuevas."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Continúa de nuevo con este teléfono"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Conectado con este teléfono"
+      }
+    }
+  },
+  "eo": {
+    "auth": {
+      "deviceSignInWorking": "Mera News prepariĝas",
+      "phoneUnsupportedAndroid": "Mera News bezonas Google Play en ĉi tiu telefono. Telefonoj sen ĝi ne estas subtenataj.",
+      "phoneUnsupportedIos": "Ĉi tiu iPhone ne estas subtenata."
+    },
+    "gate": {
+      "signIn": "Daŭrigi per ĉi tiu telefono",
+      "signInBody": "Io misfunkciis en ĉi tiu telefono. Viaj datumoj ĉi tie estas sekuraj. Daŭrigu, aŭ kontaktu subtenon."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Ne eblis aktualigi vian novaĵfluon. Malfermu Mera News denove por ŝarĝi novajn artikolojn."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Bonvolu denove daŭrigi per ĉi tiu telefono"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Konektita per ĉi tiu telefono"
+      }
+    }
+  },
+  "fr": {
+    "auth": {
+      "deviceSignInWorking": "Préparation de Mera News en cours",
+      "phoneUnsupportedAndroid": "Mera News a besoin de Google Play sur ce téléphone. Les téléphones qui n'en ont pas ne sont pas pris en charge.",
+      "phoneUnsupportedIos": "Cet iPhone n'est pas pris en charge."
+    },
+    "gate": {
+      "signIn": "Continuer avec ce téléphone",
+      "signInBody": "Un problème est survenu sur ce téléphone. Vos données ici sont en sécurité. Continuez, ou contactez l'assistance."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Impossible d'actualiser votre Fil d'actu. Ouvrez à nouveau Mera News pour charger de nouveaux articles."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Veuillez continuer à nouveau avec ce téléphone"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Lié à ce téléphone"
+      }
+    }
+  },
+  "fa": {
+    "auth": {
+      "deviceSignInWorking": "در حال آماده‌سازی میرا نیوز",
+      "phoneUnsupportedAndroid": "میرا نیوز برای کار روی این گوشی به Google Play نیاز دارد. گوشی‌های بدون آن پشتیبانی نمی‌شوند.",
+      "phoneUnsupportedIos": "این آیفون پشتیبانی نمی‌شود."
+    },
+    "gate": {
+      "signIn": "ادامه با این گوشی",
+      "signInBody": "روی این گوشی مشکلی پیش آمد. اطلاعات شما اینجا در امان است. ادامه دهید یا با پشتیبانی تماس بگیرید."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "فید شما تازه نشد. میرا نیوز را دوباره باز کنید تا خبرهای تازه بارگذاری شود."
+      }
+    },
+    "sync": {
+      "sessionExpired": "لطفاً دوباره با این گوشی ادامه دهید"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "با این گوشی متصل شده‌اید"
+      }
+    }
+  },
+  "et": {
+    "auth": {
+      "deviceSignInWorking": "Mera News valmistub",
+      "phoneUnsupportedAndroid": "Mera News vajab selles telefonis Google Play teenust. Ilma selleta telefone ei toetata.",
+      "phoneUnsupportedIos": "Seda iPhone'i ei toetata."
+    },
+    "gate": {
+      "signIn": "Jätka selle telefoniga",
+      "signInBody": "Selles telefonis läks midagi valesti. Sinu andmed siin on kaitstud. Jätka või võta ühendust toega."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Sinu voo värskendamine ei õnnestunud. Ava Mera News uuesti, et laadida uued lood."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Palun jätka selle telefoniga uuesti."
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Ühendatud selle telefoniga"
+      }
+    }
+  },
+  "ga": {
+    "auth": {
+      "deviceSignInWorking": "Mera News á ullmhú",
+      "phoneUnsupportedAndroid": "Teastaíonn Google Play ó Mera News ar an bhfón seo. Ní thacaítear le fóin gan é.",
+      "phoneUnsupportedIos": "Ní thacaítear leis an iPhone seo."
+    },
+    "gate": {
+      "signIn": "Lean ar aghaidh leis an bhfón seo",
+      "signInBody": "Chuaigh rud éigin mícheart ar an bhfón seo. Tá do shonraí anseo slán. Lean ar aghaidh, nó déan teagmháil leis an tacaíocht."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Níorbh fhéidir d'Fhotha a athnuachan. Oscail Mera News arís chun scéalta nua a lódáil."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Lean ar aghaidh leis an bhfón seo arís, le do thoil"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Ceangailte leis an bhfón seo"
+      }
+    }
+  },
+  "el": {
+    "auth": {
+      "deviceSignInWorking": "Ετοιμάζεται η Μέρα Νιουζ",
+      "phoneUnsupportedAndroid": "Η Μέρα Νιουζ χρειάζεται το Google Play σε αυτό το τηλέφωνο. Τα τηλέφωνα χωρίς αυτό δεν υποστηρίζονται.",
+      "phoneUnsupportedIos": "Αυτό το iPhone δεν υποστηρίζεται."
+    },
+    "gate": {
+      "signIn": "Συνέχεια με αυτό το τηλέφωνο",
+      "signInBody": "Κάτι πήγε στραβά σε αυτό το τηλέφωνο. Τα δεδομένα σου εδώ είναι ασφαλή. Συνέχισε ή επικοινώνησε με την υποστήριξη."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Δεν ήταν δυνατή η ανανέωση της ροής σου. Άνοιξε ξανά τη Μέρα Νιουζ για να φορτώσουν νέες ειδήσεις."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Παρακαλώ, συνέχισε ξανά με αυτό το τηλέφωνο"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Συνδεδεμένος με αυτό το τηλέφωνο"
+      }
+    }
+  },
+  "gl": {
+    "auth": {
+      "deviceSignInWorking": "A preparar Mera News",
+      "phoneUnsupportedAndroid": "Mera News necesita Google Play neste teléfono. Os teléfonos sen el non son compatibles.",
+      "phoneUnsupportedIos": "Este iPhone non é compatible."
+    },
+    "gate": {
+      "signIn": "Seguir con este teléfono",
+      "signInBody": "Algo saíu mal neste teléfono. Os teus datos aquí están seguros. Segue con este teléfono ou contacta co soporte."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Non se puido actualizar o teu Feed. Abre Mera News de novo para cargar as novas noticias."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Por favor, segue de novo con este teléfono"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Conectado con este teléfono"
+      }
+    }
+  },
+  "id": {
+    "auth": {
+      "deviceSignInWorking": "Menyiapkan Mera News",
+      "phoneUnsupportedAndroid": "Mera News memerlukan Google Play di ponsel ini. Ponsel tanpa Google Play tidak didukung.",
+      "phoneUnsupportedIos": "iPhone ini tidak didukung."
+    },
+    "gate": {
+      "signIn": "Lanjutkan dengan ponsel ini",
+      "signInBody": "Terjadi masalah di ponsel ini. Data Anda di ponsel ini aman. Lanjutkan, atau hubungi dukungan."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Tidak dapat memuat ulang Umpan Anda. Buka lagi Mera News untuk memuat berita baru."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Silakan lanjutkan dengan ponsel ini lagi"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Terhubung dengan ponsel ini"
+      }
+    }
+  },
+  "he": {
+    "auth": {
+      "deviceSignInWorking": "מכינים את מירה ניוז",
+      "phoneUnsupportedAndroid": "מירה ניוז צריכה את Google Play בטלפון הזה. טלפונים בלי Google Play אינם נתמכים.",
+      "phoneUnsupportedIos": "האייפון הזה אינו נתמך."
+    },
+    "gate": {
+      "signIn": "המשך עם הטלפון הזה",
+      "signInBody": "משהו השתבש בטלפון הזה. הנתונים שלך כאן בטוחים. המשך עם הטלפון הזה, או פנה לתמיכה."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "לא הצלחנו לרענן את הפיד שלך. פתח את מירה ניוז שוב כדי לטעון כתבות חדשות."
+      }
+    },
+    "sync": {
+      "sessionExpired": "יש להמשיך שוב עם הטלפון הזה"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "מחובר עם הטלפון הזה"
+      }
+    }
+  },
+  "gu": {
+    "auth": {
+      "deviceSignInWorking": "મેરા ન્યૂઝ તૈયાર કરી રહ્યા છીએ",
+      "phoneUnsupportedAndroid": "મેરા ન્યૂઝને આ ફોન પર ગૂગલ પ્લેની જરૂર છે. તે વગરના ફોન સપોર્ટેડ નથી.",
+      "phoneUnsupportedIos": "આ આઇફોન સપોર્ટેડ નથી."
+    },
+    "gate": {
+      "signIn": "આ ફોન સાથે આગળ વધો",
+      "signInBody": "આ ફોન પર કંઈક ખોટું થયું. અહીંનો તમારો ડેટા સુરક્ષિત છે. આગળ વધો, અથવા સપોર્ટનો સંપર્ક કરો."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "તમારું ફીડ તાજું કરી શક્યા નહીં. નવી સ્ટોરી લોડ કરવા મેરા ન્યૂઝ ફરી ખોલો."
+      }
+    },
+    "sync": {
+      "sessionExpired": "કૃપા કરીને આ ફોન સાથે ફરી આગળ વધો"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "આ ફોન સાથે જોડાયેલ"
+      }
+    }
+  },
+  "fi": {
+    "auth": {
+      "deviceSignInWorking": "Mera News valmistautuu",
+      "phoneUnsupportedAndroid": "Mera News tarvitsee tähän puhelimeen Google Playn. Puhelimia, joissa sitä ei ole, ei tueta.",
+      "phoneUnsupportedIos": "Tätä iPhonea ei tueta."
+    },
+    "gate": {
+      "signIn": "Jatka tällä puhelimella",
+      "signInBody": "Tässä puhelimessa tapahtui virhe. Tietosi ovat täällä turvassa. Jatka tällä puhelimella tai ota yhteyttä tukeen."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Syötettä ei voitu päivittää. Sulje Mera News ja avaa se uudelleen, niin näet uudet uutiset."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Jatka uudelleen tällä puhelimella"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Yhdistetty tähän puhelimeen"
+      }
+    }
+  },
+  "ht": {
+    "auth": {
+      "deviceSignInWorking": "N ap prepare Mera News",
+      "phoneUnsupportedAndroid": "Mera News bezwen Google Play sou telefòn sa a. Telefòn ki pa genyen li pa sipòte.",
+      "phoneUnsupportedIos": "iPhone sa a pa sipòte."
+    },
+    "gate": {
+      "signIn": "Kontinye ak telefòn sa a",
+      "signInBody": "Yon bagay pa mache sou telefòn sa a. Done ou yo la a an sekirite. Kontinye, oswa kontakte sipò."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nou pa t ka rafrechi fil nouvèl ou. Louvri Mera News ankò pou chaje nouvo istwa."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Tanpri kontinye ak telefòn sa a ankò"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Lye ak telefòn sa a"
+      }
+    }
+  },
+  "hr": {
+    "auth": {
+      "deviceSignInWorking": "Pripremamo Mera News",
+      "phoneUnsupportedAndroid": "Mera News treba Google Play na ovom telefonu. Telefoni bez njega nisu podržani.",
+      "phoneUnsupportedIos": "Ovaj iPhone nije podržan."
+    },
+    "gate": {
+      "signIn": "Nastavi s ovim telefonom",
+      "signInBody": "Nešto je pošlo po zlu na ovom telefonu. Tvoji podaci ovdje su sigurni. Nastavi ili kontaktiraj podršku."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nismo mogli osvježiti tvoj feed. Ponovno otvori Mera News da učitaš nove priče."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Molim te, nastavi ponovno s ovim telefonom"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Povezano s ovim telefonom"
+      }
+    }
+  },
+  "hi": {
+    "auth": {
+      "deviceSignInWorking": "मेरा न्यूज़ तैयार हो रहा है",
+      "phoneUnsupportedAndroid": "मेरा न्यूज़ को इस फ़ोन पर Google Play चाहिए। जिन फ़ोन में यह नहीं है, वे समर्थित नहीं हैं।",
+      "phoneUnsupportedIos": "यह iPhone समर्थित नहीं है।"
+    },
+    "gate": {
+      "signIn": "इस फ़ोन से जारी रखें",
+      "signInBody": "इस फ़ोन पर कुछ गड़बड़ हो गई। इस फ़ोन पर आपका डेटा सुरक्षित है। जारी रखें, या सहायता टीम से संपर्क करें।"
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "आपकी फ़ीड रीफ़्रेश नहीं हो सकी। नई खबरें लोड करने के लिए मेरा न्यूज़ फिर से खोलें।"
+      }
+    },
+    "sync": {
+      "sessionExpired": "कृपया इस फ़ोन से फिर से जारी रखें"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "इस फ़ोन से जुड़ा हुआ"
+      }
+    }
+  },
+  "ja": {
+    "auth": {
+      "deviceSignInWorking": "メラニュースの準備をしています",
+      "phoneUnsupportedAndroid": "メラニュースを使うには、この電話にGoogle Playが必要です。Google Playがない電話は対応していません。",
+      "phoneUnsupportedIos": "このiPhoneには対応していません。"
+    },
+    "gate": {
+      "signIn": "この電話で続ける",
+      "signInBody": "この電話で問題が発生しました。この電話のデータは安全です。この電話で続けるか、サポートに問い合わせてください。"
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "フィードを更新できませんでした。メラニュースをもう一度開いて、新しい記事を読み込んでください。"
+      }
+    },
+    "sync": {
+      "sessionExpired": "もう一度この電話で続けてください。"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "この電話で接続済み"
+      }
+    }
+  },
+  "it": {
+    "auth": {
+      "deviceSignInWorking": "Preparazione di Mera News in corso",
+      "phoneUnsupportedAndroid": "Mera News ha bisogno di Google Play su questo telefono. I telefoni senza Google Play non sono supportati.",
+      "phoneUnsupportedIos": "Questo iPhone non è supportato."
+    },
+    "gate": {
+      "signIn": "Continua con questo telefono",
+      "signInBody": "Qualcosa è andato storto su questo telefono. I tuoi dati qui sono al sicuro. Continua oppure contatta l'assistenza."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Impossibile aggiornare le tue Notizie. Apri di nuovo Mera News per caricare le storie nuove."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Continua di nuovo con questo telefono"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Collegato a questo telefono"
+      }
+    }
+  },
+  "is": {
+    "auth": {
+      "deviceSignInWorking": "Verið er að undirbúa Mera News",
+      "phoneUnsupportedAndroid": "Mera News þarf Google Play í þessum síma. Símar án þess eru ekki studdir.",
+      "phoneUnsupportedIos": "Þessi iPhone er ekki studdur."
+    },
+    "gate": {
+      "signIn": "Halda áfram með þennan síma",
+      "signInBody": "Eitthvað fór úrskeiðis í þessum síma. Gögnin þín hér eru örugg. Haltu áfram eða hafðu samband við þjónustuver."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Ekki tókst að endurnýja strauminn þinn. Opnaðu Mera News aftur til að sækja nýjar fréttir."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Haltu áfram með þennan síma aftur"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Tengt við þennan síma"
+      }
+    }
+  },
+  "lv": {
+    "auth": {
+      "deviceSignInWorking": "Notiek Mera News sagatavošana",
+      "phoneUnsupportedAndroid": "Mera News šajā tālrunī ir vajadzīgs Google Play. Tālruņi bez tā netiek atbalstīti.",
+      "phoneUnsupportedIos": "Šis iPhone netiek atbalstīts."
+    },
+    "gate": {
+      "signIn": "Turpināt ar šo tālruni",
+      "signInBody": "Šajā tālrunī kaut kas nogāja greizi. Tavi dati šeit ir drošībā. Turpini vai sazinies ar atbalstu."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Neizdevās atsvaidzināt plūsmu. Atver Mera News vēlreiz, lai ielādētu jaunas ziņas."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Lūdzu, vēlreiz turpini ar šo tālruni"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Savienots ar šo tālruni"
+      }
+    }
+  },
+  "ko": {
+    "auth": {
+      "deviceSignInWorking": "메라 뉴스를 준비하는 중",
+      "phoneUnsupportedAndroid": "메라 뉴스를 사용하려면 이 휴대폰에 Google Play가 필요합니다. Google Play가 없는 휴대폰은 지원되지 않습니다.",
+      "phoneUnsupportedIos": "이 iPhone은 지원되지 않습니다."
+    },
+    "gate": {
+      "signIn": "이 휴대폰으로 계속하기",
+      "signInBody": "이 휴대폰에서 문제가 발생했습니다. 이 휴대폰의 데이터는 안전합니다. 계속하거나 지원팀에 문의하세요."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "피드를 새로 고칠 수 없습니다. 메라 뉴스를 다시 열어 새 기사를 불러오세요."
+      }
+    },
+    "sync": {
+      "sessionExpired": "이 휴대폰으로 다시 계속해 주세요"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "이 휴대폰과 연결됨"
+      }
+    }
+  },
+  "ms": {
+    "auth": {
+      "deviceSignInWorking": "Sedang menyediakan Mera News",
+      "phoneUnsupportedAndroid": "Mera News memerlukan Google Play pada telefon ini. Telefon tanpa Google Play tidak disokong.",
+      "phoneUnsupportedIos": "iPhone ini tidak disokong."
+    },
+    "gate": {
+      "signIn": "Teruskan dengan telefon ini",
+      "signInBody": "Sesuatu tidak kena pada telefon ini. Data anda di sini selamat. Teruskan, atau hubungi sokongan."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Tidak dapat menyegarkan Suapan anda. Buka semula Mera News untuk memuatkan berita baharu."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Sila teruskan dengan telefon ini sekali lagi"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Disambungkan dengan telefon ini"
+      }
+    }
+  },
+  "ka": {
+    "auth": {
+      "deviceSignInWorking": "მერა ნიუზი მზადდება",
+      "phoneUnsupportedAndroid": "ამ ტელეფონზე მერა ნიუზს Google Play სჭირდება. ტელეფონები, რომლებზეც ის არ არის, მხარდაჭერილი არ არის.",
+      "phoneUnsupportedIos": "ეს iPhone მხარდაჭერილი არ არის."
+    },
+    "gate": {
+      "signIn": "ამ ტელეფონით გაგრძელება",
+      "signInBody": "ამ ტელეფონზე რაღაც არ იმუშავა. თქვენი მონაცემები აქ დაცულია. გააგრძელეთ ამ ტელეფონით, ან დაუკავშირდით მხარდაჭერას."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "თქვენი ლენტის განახლება ვერ მოხერხდა. ახალი ამბების ჩასატვირთად ისევ გახსენით მერა ნიუზი."
+      }
+    },
+    "sync": {
+      "sessionExpired": "გთხოვთ, ისევ გააგრძელეთ ამ ტელეფონით"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "დაკავშირებულია ამ ტელეფონთან"
+      }
+    }
+  },
+  "hu": {
+    "auth": {
+      "deviceSignInWorking": "Mera News előkészítése folyamatban",
+      "phoneUnsupportedAndroid": "A Mera News működéséhez szükség van a Google Play-re ezen a telefonon. A Google Play nélküli telefonok nem támogatottak.",
+      "phoneUnsupportedIos": "Ez az iPhone nem támogatott."
+    },
+    "gate": {
+      "signIn": "Folytatás ezzel a telefonnal",
+      "signInBody": "Valami nem sikerült ezen a telefonon. Az itteni adataid biztonságban vannak. Folytasd ezzel a telefonnal, vagy lépj kapcsolatba az ügyfélszolgálattal."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nem sikerült frissíteni a hírfolyamodat. Az új hírek betöltéséhez nyisd meg újra a Mera News alkalmazást."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Folytasd újra ezzel a telefonnal"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Összekapcsolva ezzel a telefonnal"
+      }
+    }
+  },
+  "lt": {
+    "auth": {
+      "deviceSignInWorking": "Ruošiame Mera News",
+      "phoneUnsupportedAndroid": "Mera News šiame telefone reikia Google Play. Telefonai be jo nepalaikomi.",
+      "phoneUnsupportedIos": "Šis iPhone nepalaikomas."
+    },
+    "gate": {
+      "signIn": "Tęsti su šiuo telefonu",
+      "signInBody": "Šiame telefone kažkas nepavyko. Jūsų duomenys čia saugūs. Tęskite arba susisiekite su palaikymo komanda."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nepavyko atnaujinti jūsų srauto. Atidarykite Mera News iš naujo, kad įkeltumėte naujienas."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Prašome dar kartą tęsti su šiuo telefonu"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Susieta su šiuo telefonu"
+      }
+    }
+  },
+  "mk": {
+    "auth": {
+      "deviceSignInWorking": "Се подготвува Мера Њуз",
+      "phoneUnsupportedAndroid": "Мера Њуз бара Google Play на овој телефон. Телефоните без него не се поддржани.",
+      "phoneUnsupportedIos": "Овој iPhone не е поддржан."
+    },
+    "gate": {
+      "signIn": "Продолжи со овој телефон",
+      "signInBody": "Нешто тргна наопаку на овој телефон. Твоите податоци овде се безбедни. Продолжи или контактирај ја поддршката."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Не можевме да го освежиме твојот фид. Отвори ја Мера Њуз повторно за да се вчитаат нови вести."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Те молиме, продолжи повторно со овој телефон"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Поврзано со овој телефон"
+      }
+    }
+  },
+  "mt": {
+    "auth": {
+      "deviceSignInWorking": "Qed inħejju Mera News",
+      "phoneUnsupportedAndroid": "Mera News teħtieġ Google Play fuq dan it-telefon. It-telefowns mingħajru mhumiex appoġġjati.",
+      "phoneUnsupportedIos": "Dan l-iPhone mhuwiex appoġġjat."
+    },
+    "gate": {
+      "signIn": "Kompli b'dan it-telefon",
+      "signInBody": "Xi ħaġa marret ħażin fuq dan it-telefon. Id-dejta tiegħek hawn hija sigura. Kompli, jew ikkuntattja l-appoġġ."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Ma stajniex nġeddu l-Feed tiegħek. Erġa' iftaħ Mera News biex tgħabbi aħbarijiet ġodda."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Jekk jogħġbok erġa' kompli b'dan it-telefon"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Imqabbad b'dan it-telefon"
+      }
+    }
+  },
+  "pt-BR": {
+    "auth": {
+      "deviceSignInWorking": "Preparando o Mera News",
+      "phoneUnsupportedAndroid": "O Mera News precisa do Google Play neste celular. Celulares sem ele não são compatíveis.",
+      "phoneUnsupportedIos": "Este iPhone não é compatível."
+    },
+    "gate": {
+      "signIn": "Continuar com este celular",
+      "signInBody": "Algo deu errado neste celular. Seus dados aqui estão seguros. Continue ou fale com o suporte."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Não foi possível atualizar seu Feed. Abra o Mera News de novo para carregar notícias novas."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Por favor, continue com este celular de novo"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Conectado a este celular"
+      }
+    }
+  },
+  "no": {
+    "auth": {
+      "deviceSignInWorking": "Klargjør Mera News",
+      "phoneUnsupportedAndroid": "Mera News trenger Google Play på denne telefonen. Telefoner uten det støttes ikke.",
+      "phoneUnsupportedIos": "Denne iPhonen støttes ikke."
+    },
+    "gate": {
+      "signIn": "Fortsett med denne telefonen",
+      "signInBody": "Noe gikk galt på denne telefonen. Dataene dine her er trygge. Fortsett, eller kontakt kundestøtte."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Kunne ikke oppdatere feeden din. Åpne Mera News på nytt for å laste inn nye saker."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Fortsett med denne telefonen igjen."
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Koblet til denne telefonen"
+      }
+    }
+  },
+  "mr": {
+    "auth": {
+      "deviceSignInWorking": "मेरा न्यूज तयार होत आहे",
+      "phoneUnsupportedAndroid": "मेरा न्यूजसाठी या फोनवर गूगल प्ले आवश्यक आहे. ते नसलेले फोन समर्थित नाहीत.",
+      "phoneUnsupportedIos": "हा आयफोन समर्थित नाही."
+    },
+    "gate": {
+      "signIn": "या फोनसह पुढे जा",
+      "signInBody": "या फोनवर काहीतरी चुकले. इथला तुमचा डेटा सुरक्षित आहे. पुढे जा, किंवा सपोर्टशी संपर्क साधा."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "तुमचा फीड रिफ्रेश होऊ शकला नाही. नव्या बातम्या लोड करण्यासाठी मेरा न्यूज पुन्हा उघडा."
+      }
+    },
+    "sync": {
+      "sessionExpired": "कृपया या फोनसह पुन्हा पुढे जा"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "या फोनशी जोडलेले"
+      }
+    }
+  },
+  "nl": {
+    "auth": {
+      "deviceSignInWorking": "Mera News wordt klaargemaakt",
+      "phoneUnsupportedAndroid": "Mera News heeft Google Play nodig op deze telefoon. Telefoons zonder Google Play worden niet ondersteund.",
+      "phoneUnsupportedIos": "Deze iPhone wordt niet ondersteund."
+    },
+    "gate": {
+      "signIn": "Doorgaan met deze telefoon",
+      "signInBody": "Er ging iets mis op deze telefoon. Je gegevens hier zijn veilig. Ga door, of neem contact op met support."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Kon je Feed niet vernieuwen. Open Mera News opnieuw om nieuwe verhalen te laden."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Ga nog een keer door met deze telefoon"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Verbonden met deze telefoon"
+      }
+    }
+  },
+  "pl": {
+    "auth": {
+      "deviceSignInWorking": "Przygotowujemy Mera News",
+      "phoneUnsupportedAndroid": "Mera News potrzebuje Google Play na tym telefonie. Telefony bez niego nie są obsługiwane.",
+      "phoneUnsupportedIos": "Ten iPhone nie jest obsługiwany."
+    },
+    "gate": {
+      "signIn": "Kontynuuj na tym telefonie",
+      "signInBody": "Coś poszło nie tak na tym telefonie. Twoje dane są tu bezpieczne. Kontynuuj albo skontaktuj się z pomocą."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nie udało się odświeżyć Strumienia. Otwórz ponownie Mera News, aby wczytać nowe artykuły."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Kontynuuj ponownie na tym telefonie"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Połączono z tym telefonem"
+      }
+    }
+  },
+  "kn": {
+    "auth": {
+      "deviceSignInWorking": "ಮೇರಾ ನ್ಯೂಸ್ ಸಿದ್ಧಗೊಳಿಸಲಾಗುತ್ತಿದೆ",
+      "phoneUnsupportedAndroid": "ಮೇರಾ ನ್ಯೂಸ್‌ಗೆ ಈ ಫೋನ್‌ನಲ್ಲಿ ಗೂಗಲ್ ಪ್ಲೇ ಬೇಕು. ಅದಿಲ್ಲದ ಫೋನ್‌ಗಳನ್ನು ಬೆಂಬಲಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "phoneUnsupportedIos": "ಈ ಐಫೋನ್ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ."
+    },
+    "gate": {
+      "signIn": "ಈ ಫೋನ್‌ನೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+      "signInBody": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಏನೋ ತಪ್ಪಾಗಿದೆ. ಇಲ್ಲಿರುವ ನಿಮ್ಮ ಡೇಟಾ ಸುರಕ್ಷಿತವಾಗಿದೆ. ಮುಂದುವರಿಯಿರಿ, ಅಥವಾ ಸಹಾಯ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "ನಿಮ್ಮ ಫೀಡ್ ರಿಫ್ರೆಶ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಹೊಸ ಸುದ್ದಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಮೇರಾ ನ್ಯೂಸ್ ಅನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ."
+      }
+    },
+    "sync": {
+      "sessionExpired": "ದಯವಿಟ್ಟು ಈ ಫೋನ್‌ನೊಂದಿಗೆ ಮತ್ತೆ ಮುಂದುವರಿಯಿರಿ"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "ಈ ಫೋನ್‌ನೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಲಾಗಿದೆ"
+      }
+    }
+  },
+  "ro": {
+    "auth": {
+      "deviceSignInWorking": "Pregătim Mera News",
+      "phoneUnsupportedAndroid": "Mera News are nevoie de Google Play pe acest telefon. Telefoanele fără el nu sunt acceptate.",
+      "phoneUnsupportedIos": "Acest iPhone nu este acceptat."
+    },
+    "gate": {
+      "signIn": "Continuă cu acest telefon",
+      "signInBody": "Ceva nu a mers pe acest telefon. Datele tale de aici sunt în siguranță. Continuă sau contactează suportul."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nu am putut reîmprospăta feedul tău. Deschide din nou Mera News ca să încarci știri noi."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Continuă din nou cu acest telefon, te rog"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Legat de acest telefon"
+      }
+    }
+  },
+  "ru": {
+    "auth": {
+      "deviceSignInWorking": "Настраиваем Мера Ньюс",
+      "phoneUnsupportedAndroid": "Для Мера Ньюс нужен Google Play на этом телефоне. Телефоны без него не поддерживаются.",
+      "phoneUnsupportedIos": "Этот iPhone не поддерживается."
+    },
+    "gate": {
+      "signIn": "Продолжить с этим телефоном",
+      "signInBody": "Что-то пошло не так на этом телефоне. Ваши данные здесь в безопасности. Продолжите или свяжитесь с поддержкой."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Не удалось обновить Ленту. Откройте Мера Ньюс заново, чтобы загрузить новые материалы."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Пожалуйста, продолжите с этим телефоном ещё раз"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Привязано к этому телефону"
+      }
+    }
+  },
+  "sl": {
+    "auth": {
+      "deviceSignInWorking": "Pripravljamo Mera News",
+      "phoneUnsupportedAndroid": "Mera News na tem telefonu potrebuje Google Play. Telefoni brez njega niso podprti.",
+      "phoneUnsupportedIos": "Ta iPhone ni podprt."
+    },
+    "gate": {
+      "signIn": "Nadaljujte s tem telefonom",
+      "signInBody": "Na tem telefonu je nekaj šlo narobe. Vaši podatki tukaj so varni. Nadaljujte ali se obrnite na podporo."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Vira ni bilo mogoče osvežiti. Znova odprite Mera News, da naložite nove zgodbe."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Prosimo, znova nadaljujte s tem telefonom"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Povezano s tem telefonom"
+      }
+    }
+  },
+  "sk": {
+    "auth": {
+      "deviceSignInWorking": "Pripravujeme Mera News",
+      "phoneUnsupportedAndroid": "Mera News na tomto telefóne potrebuje Google Play. Telefóny bez neho nie sú podporované.",
+      "phoneUnsupportedIos": "Tento iPhone nie je podporovaný."
+    },
+    "gate": {
+      "signIn": "Pokračovať cez tento telefón",
+      "signInBody": "Na tomto telefóne sa niečo pokazilo. Vaše údaje tu sú v bezpečí. Pokračujte alebo kontaktujte podporu."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nepodarilo sa obnoviť váš prehľad. Otvorte Mera News znova, aby sa načítali nové správy."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Prosím, pokračujte znova cez tento telefón"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Pripojené cez tento telefón"
+      }
+    }
+  },
+  "sv": {
+    "auth": {
+      "deviceSignInWorking": "Förbereder Mera News",
+      "phoneUnsupportedAndroid": "Mera News behöver Google Play på telefonen. Telefoner utan Google Play stöds inte.",
+      "phoneUnsupportedIos": "Den här iPhonen stöds inte."
+    },
+    "gate": {
+      "signIn": "Fortsätt med den här telefonen",
+      "signInBody": "Något gick fel på den här telefonen. Dina uppgifter här är säkra. Fortsätt eller kontakta supporten."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Det gick inte att uppdatera ditt flöde. Öppna Mera News igen för att läsa nya artiklar."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Fortsätt med den här telefonen igen"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Ansluten med den här telefonen"
+      }
+    }
+  },
+  "sw": {
+    "auth": {
+      "deviceSignInWorking": "Tunaandaa Mera News",
+      "phoneUnsupportedAndroid": "Mera News inahitaji Google Play kwenye simu hii. Simu zisizo nayo hazitumiki.",
+      "phoneUnsupportedIos": "iPhone hii haitumiki."
+    },
+    "gate": {
+      "signIn": "Endelea na simu hii",
+      "signInBody": "Kuna hitilafu kwenye simu hii. Taarifa zako hapa ziko salama. Endelea, au wasiliana na usaidizi."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Imeshindwa kuonyesha upya Mlisho wako. Fungua Mera News tena ili kupakia habari mpya."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Tafadhali endelea na simu hii tena"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Imeunganishwa na simu hii"
+      }
+    }
+  },
+  "tl": {
+    "auth": {
+      "deviceSignInWorking": "Inihahanda ang Mera News",
+      "phoneUnsupportedAndroid": "Kailangan ng Mera News ang Google Play sa telepono na ito. Hindi sinusuportahan ang mga teleponong wala nito.",
+      "phoneUnsupportedIos": "Hindi sinusuportahan ang iPhone na ito."
+    },
+    "gate": {
+      "signIn": "Magpatuloy gamit ang telepono na ito",
+      "signInBody": "May nangyaring mali sa telepono na ito. Ligtas ang data mo rito. Magpatuloy, o makipag-ugnayan sa support."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Hindi ma-refresh ang Feed mo. Buksan ulit ang Mera News para mag-load ng mga bagong balita."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Magpatuloy ulit gamit ang telepono na ito"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Nakakonekta sa telepono na ito"
+      }
+    }
+  },
+  "tr": {
+    "auth": {
+      "deviceSignInWorking": "Mera News hazırlanıyor",
+      "phoneUnsupportedAndroid": "Mera News için bu telefonda Google Play gerekiyor. Google Play olmayan telefonlar desteklenmiyor.",
+      "phoneUnsupportedIos": "Bu iPhone desteklenmiyor."
+    },
+    "gate": {
+      "signIn": "Bu telefonla devam et",
+      "signInBody": "Bu telefonda bir sorun oluştu. Buradaki verileriniz güvende. Devam edin veya destekle iletişime geçin."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Akışınız yenilenemedi. Yeni haberleri yüklemek için Mera News uygulamasını yeniden açın."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Lütfen bu telefonla tekrar devam edin"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Bu telefona bağlı"
+      }
+    }
+  },
+  "ta": {
+    "auth": {
+      "deviceSignInWorking": "மேரா நியூஸ் தயாராகிறது",
+      "phoneUnsupportedAndroid": "மேரா நியூஸுக்கு இந்த ஃபோனில் கூகிள் ப்ளே தேவை. அது இல்லாத ஃபோன்களுக்கு ஆதரவு இல்லை.",
+      "phoneUnsupportedIos": "இந்த ஐபோனுக்கு ஆதரவு இல்லை."
+    },
+    "gate": {
+      "signIn": "இந்த ஃபோனுடன் தொடர்",
+      "signInBody": "இந்த ஃபோனில் ஏதோ தவறு நடந்தது. இங்குள்ள உங்கள் தரவு பாதுகாப்பாக உள்ளது. தொடருங்கள், அல்லது ஆதரவைத் தொடர்புகொள்ளுங்கள்."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "உங்கள் ஃபீடைப் புதுப்பிக்க முடியவில்லை. புதிய செய்திகளைப் பார்க்க மேரா நியூஸை மீண்டும் திறக்கவும்."
+      }
+    },
+    "sync": {
+      "sessionExpired": "இந்த ஃபோனுடன் மீண்டும் தொடரவும்"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "இந்த ஃபோனுடன் இணைக்கப்பட்டுள்ளது"
+      }
+    }
+  },
+  "vi": {
+    "auth": {
+      "deviceSignInWorking": "Đang chuẩn bị Mera News",
+      "phoneUnsupportedAndroid": "Mera News cần Google Play trên điện thoại này. Điện thoại không có Google Play chưa được hỗ trợ.",
+      "phoneUnsupportedIos": "iPhone này chưa được hỗ trợ."
+    },
+    "gate": {
+      "signIn": "Tiếp tục với điện thoại này",
+      "signInBody": "Đã xảy ra lỗi trên điện thoại này. Dữ liệu của bạn trên điện thoại này vẫn an toàn. Hãy tiếp tục, hoặc liên hệ bộ phận hỗ trợ."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Không thể làm mới Bảng tin. Hãy mở lại Mera News để tải tin mới."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Vui lòng tiếp tục với điện thoại này một lần nữa"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Đã kết nối với điện thoại này"
+      }
+    }
+  },
+  "th": {
+    "auth": {
+      "deviceSignInWorking": "กำลังเตรียมเมร่า นิวส์",
+      "phoneUnsupportedAndroid": "เมร่า นิวส์ต้องใช้ Google Play บนโทรศัพท์เครื่องนี้ ไม่รองรับโทรศัพท์ที่ไม่มี Google Play",
+      "phoneUnsupportedIos": "ไม่รองรับ iPhone เครื่องนี้"
+    },
+    "gate": {
+      "signIn": "ดำเนินการต่อด้วยโทรศัพท์เครื่องนี้",
+      "signInBody": "เกิดข้อผิดพลาดบนโทรศัพท์เครื่องนี้ ข้อมูลของคุณบนเครื่องนี้ปลอดภัย ดำเนินการต่อ หรือติดต่อฝ่ายสนับสนุน"
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "รีเฟรชฟีดของคุณไม่ได้ เปิดเมร่า นิวส์อีกครั้งเพื่อโหลดข่าวใหม่"
+      }
+    },
+    "sync": {
+      "sessionExpired": "กรุณาดำเนินการต่อด้วยโทรศัพท์เครื่องนี้อีกครั้ง"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "เชื่อมต่อกับโทรศัพท์เครื่องนี้แล้ว"
+      }
+    }
+  },
+  "zh-CN": {
+    "auth": {
+      "deviceSignInWorking": "正在准备梅拉新闻",
+      "phoneUnsupportedAndroid": "梅拉新闻需要这部手机上有 Google Play 才能使用。没有 Google Play 的手机暂不支持。",
+      "phoneUnsupportedIos": "这部 iPhone 暂不支持。"
+    },
+    "gate": {
+      "signIn": "用这部手机继续",
+      "signInBody": "这部手机出了点问题。这里的数据是安全的。你可以继续，也可以联系支持团队。"
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "无法刷新你的信息流。请重新打开梅拉新闻，加载新内容。"
+      }
+    },
+    "sync": {
+      "sessionExpired": "请再次用这部手机继续"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "已关联这部手机"
+      }
+    }
+  },
+  "sq": {
+    "auth": {
+      "deviceSignInWorking": "Po e përgatisim Mera News",
+      "phoneUnsupportedAndroid": "Mera News ka nevojë për Google Play në këtë telefon. Telefonat pa të nuk mbështeten.",
+      "phoneUnsupportedIos": "Ky iPhone nuk mbështetet."
+    },
+    "gate": {
+      "signIn": "Vazhdo me këtë telefon",
+      "signInBody": "Diçka shkoi keq në këtë telefon. Të dhënat e tua këtu janë të sigurta. Vazhdo, ose kontakto mbështetjen."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Nuk arritëm ta rifreskojmë Feed-in tënd. Mbyll Mera News dhe hape përsëri për të ngarkuar lajmet e reja."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Të lutem, vazhdo përsëri me këtë telefon"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "E lidhur me këtë telefon"
+      }
+    }
+  },
+  "te": {
+    "auth": {
+      "deviceSignInWorking": "మేరా న్యూస్‌ను సిద్ధం చేస్తున్నాం",
+      "phoneUnsupportedAndroid": "మేరా న్యూస్‌కు ఈ ఫోన్‌లో Google Play అవసరం. అది లేని ఫోన్లకు మద్దతు లేదు.",
+      "phoneUnsupportedIos": "ఈ ఐఫోన్‌కు మద్దతు లేదు."
+    },
+    "gate": {
+      "signIn": "ఈ ఫోన్‌తో కొనసాగించు",
+      "signInBody": "ఈ ఫోన్‌లో ఏదో తప్పు జరిగింది. ఇక్కడ మీ డేటా సురక్షితంగా ఉంది. కొనసాగించండి, లేదా సపోర్ట్‌ను సంప్రదించండి."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "మీ ఫీడ్‌ను రిఫ్రెష్ చేయలేకపోయాం. కొత్త కథనాలు లోడ్ చేయడానికి మేరా న్యూస్‌ను మళ్లీ తెరవండి."
+      }
+    },
+    "sync": {
+      "sessionExpired": "దయచేసి ఈ ఫోన్‌తో మళ్లీ కొనసాగించండి"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "ఈ ఫోన్‌తో అనుసంధానమై ఉంది"
+      }
+    }
+  },
+  "ur": {
+    "auth": {
+      "deviceSignInWorking": "میرا نیوز تیار ہو رہا ہے",
+      "phoneUnsupportedAndroid": "میرا نیوز کے لیے اس فون پر گوگل پلے ضروری ہے۔ جن فونز میں یہ نہیں ہے وہ سپورٹ نہیں کیے جاتے۔",
+      "phoneUnsupportedIos": "یہ آئی فون سپورٹ نہیں کیا جاتا۔"
+    },
+    "gate": {
+      "signIn": "اس فون کے ساتھ جاری رکھیں",
+      "signInBody": "اس فون پر کچھ غلط ہو گیا۔ یہاں آپ کا ڈیٹا محفوظ ہے۔ جاری رکھیں، یا سپورٹ سے رابطہ کریں۔"
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "آپ کی فیڈ ریفریش نہیں ہو سکی۔ نئی خبریں لوڈ کرنے کے لیے میرا نیوز دوبارہ کھولیں۔"
+      }
+    },
+    "sync": {
+      "sessionExpired": "براہ کرم اس فون کے ساتھ دوبارہ جاری رکھیں"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "اس فون سے منسلک"
+      }
+    }
+  },
+  "zh-TW": {
+    "auth": {
+      "deviceSignInWorking": "正在準備梅拉新聞",
+      "phoneUnsupportedAndroid": "梅拉新聞需要這支手機上有 Google Play。不支援沒有 Google Play 的手機。",
+      "phoneUnsupportedIos": "不支援這支 iPhone。"
+    },
+    "gate": {
+      "signIn": "使用這支手機繼續",
+      "signInBody": "這支手機出了點問題。這裡的資料很安全。請繼續，或聯絡支援團隊。"
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "無法重新整理資訊流。請重新開啟梅拉新聞，以載入最新報導。"
+      }
+    },
+    "sync": {
+      "sessionExpired": "請再次使用這支手機繼續"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "已與這支手機連結"
+      }
+    }
+  },
+  "uk": {
+    "auth": {
+      "deviceSignInWorking": "Готуємо Мера Ньюз",
+      "phoneUnsupportedAndroid": "Мера Ньюз потребує Google Play на цьому телефоні. Телефони без нього не підтримуються.",
+      "phoneUnsupportedIos": "Цей iPhone не підтримується."
+    },
+    "gate": {
+      "signIn": "Продовжити з цим телефоном",
+      "signInBody": "На цьому телефоні щось пішло не так. Ваші дані тут у безпеці. Продовжіть або зверніться до підтримки."
+    },
+    "feed": {
+      "syncFailed": {
+        "session": "Не вдалося оновити Стрічку. Закрийте Мера Ньюз і відкрийте його знову, щоб завантажити нові новини."
+      }
+    },
+    "sync": {
+      "sessionExpired": "Будь ласка, продовжіть з цим телефоном ще раз"
+    },
+    "you": {
+      "settings": {
+        "signedInPhone": "Пов'язано з цим телефоном"
+      }
+    }
+  }
+}

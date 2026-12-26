@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "Cela n'a toujours pas fonctionné. Déconnectez-vous et recommencez pour nettoyer cet appareil.",
     "identitySwitchRetry": "Réessayer",
     "identitySwitchSignOut": "Se déconnecter et recommencer",
-    "deviceSignInWorking": "Connexion en cours",
+    "deviceSignInWorking": "Préparation de Mera News en cours",
     "deviceSignInFailed": "Un problème est survenu. Réessayez.",
     "deviceSignInDenied": "Impossible de vérifier cet appareil. Réessayez.",
     "tryAgain": "Réessayer",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Le téléchargement n'a pas abouti. Vérifiez votre connexion et réessayez."
     },
     "phoneCheckTemporary": "Impossible de vérifier ce téléphone pour le moment. Réessayez dans une minute.",
-    "phoneUnsupportedAndroid": "Mera a besoin de Google Play sur ce téléphone pour vous connecter. Les téléphones qui n'en ont pas ne sont pas pris en charge.",
-    "phoneUnsupportedIos": "Cet iPhone ne peut pas utiliser la connexion par téléphone.",
+    "phoneUnsupportedAndroid": "Mera News a besoin de Google Play sur ce téléphone. Les téléphones qui n'en ont pas ne sont pas pris en charge.",
+    "phoneUnsupportedIos": "Cet iPhone n'est pas pris en charge.",
     "supportedPhones": "Téléphones pris en charge",
     "phoneNotSupported": "Ce téléphone n'est pas pris en charge",
     "deviceNotBound": "Ce téléphone n'est pas associé à votre compte. Revenez en arrière pour contacter l'assistance ou réinitialiser ce téléphone.",
@@ -183,7 +183,7 @@
       "download": "De nouveaux articles ont été trouvés, mais impossible de les télécharger. Tirez vers le bas pour réessayer.",
       "score": "De nouveaux articles ont été téléchargés, mais impossible de déterminer ceux qui comptent pour vous. Tirez vers le bas pour réessayer.",
       "storage": "De nouveaux articles ont été téléchargés, mais impossible de les enregistrer sur votre téléphone. Tirez vers le bas pour réessayer.",
-      "session": "Impossible d'actualiser votre Fil d'actu, car votre session a expiré. Reconnectez-vous pour continuer."
+      "session": "Impossible d'actualiser votre Fil d'actu. Ouvrez à nouveau Mera News pour charger de nouveaux articles."
     },
     "notRead": {
       "line": "Mera n'a pas encore lu cet article.",
@@ -1021,7 +1021,7 @@
     "upToDate": "Votre fil est à jour",
     "waitingForConnection": "En attente de connexion…",
     "serverUnavailable": "Serveur indisponible : nouvelle tentative sous peu",
-    "sessionExpired": "Session expirée : veuillez vous reconnecter",
+    "sessionExpired": "Veuillez continuer à nouveau avec ce téléphone",
     "noTopics": "Ajoutez des sujets pour voir vos actualités",
     "storageFull": "Libérez de l'espace sur l'appareil et réessayez",
     "syncFailed": "Nous n'avons pas pu charger les derniers contenus. Tirez pour actualiser."
@@ -3148,7 +3148,7 @@
       "on": "Activé",
       "onThisPhone": "Sur ce téléphone",
       "privateCloud": "Cloud privé",
-      "signedInPhone": "Connecté avec ce téléphone",
+      "signedInPhone": "Lié à ce téléphone",
       "version": "Version {{version}} · Mera Labs B.V.",
       "yourData": "Vos données",
       "readingToday": "Lecture de Mera aujourd'hui",
@@ -3301,8 +3301,8 @@
     "resetTitle": "Réinitialiser ce téléphone ?",
     "resetBody": "Vous serez déconnecté et les données de Mera sur ce téléphone seront effacées, y compris ce que vous avez dit à Mera. Votre compte n'est pas supprimé et les modèles d'IA téléchargés sont conservés. Si vous utilisez la sauvegarde, votre code de récupération restaure vos données.",
     "resetConfirm": "Réinitialiser",
-    "signIn": "Se connecter avec ce téléphone",
-    "signInBody": "Un problème est survenu lors de la connexion sur ce téléphone. Vos données sur ce téléphone sont en sécurité. Reconnectez-vous ou contactez l'assistance."
+    "signIn": "Continuer avec ce téléphone",
+    "signInBody": "Un problème est survenu sur ce téléphone. Vos données ici sont en sécurité. Continuez, ou contactez l'assistance."
   },
   "relatedSort": {
     "relevance": "Meilleure correspondance",

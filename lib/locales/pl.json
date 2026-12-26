@@ -31,7 +31,7 @@
     "identitySwitchFailedExhausted": "To nadal nie zadziałało. Wyloguj się i zacznij od nowa, aby wyczyścić to urządzenie.",
     "identitySwitchRetry": "Spróbuj ponownie",
     "identitySwitchSignOut": "Wyloguj się i zacznij od nowa",
-    "deviceSignInWorking": "Logowanie",
+    "deviceSignInWorking": "Przygotowujemy Mera News",
     "deviceSignInFailed": "Coś poszło nie tak. Spróbuj ponownie.",
     "deviceSignInDenied": "Nie udało się zweryfikować tego urządzenia. Spróbuj ponownie.",
     "tryAgain": "Spróbuj ponownie",
@@ -52,8 +52,8 @@
       "downloadFailedBody": "Pobieranie nie zostało ukończone. Sprawdź połączenie i spróbuj ponownie."
     },
     "phoneCheckTemporary": "Nie udało się teraz sprawdzić tego telefonu. Spróbuj ponownie za minutę.",
-    "phoneUnsupportedAndroid": "Mera potrzebuje Google Play na tym telefonie, żeby Cię zalogować. Telefony bez niego nie są obsługiwane.",
-    "phoneUnsupportedIos": "Ten iPhone nie może logować się telefonem.",
+    "phoneUnsupportedAndroid": "Mera News potrzebuje Google Play na tym telefonie. Telefony bez niego nie są obsługiwane.",
+    "phoneUnsupportedIos": "Ten iPhone nie jest obsługiwany.",
     "supportedPhones": "Obsługiwane telefony",
     "phoneNotSupported": "Ten telefon nie jest obsługiwany",
     "deviceNotBound": "Ten telefon nie jest połączony z Twoim kontem. Wróć, aby skontaktować się z pomocą albo zresetować ten telefon.",
@@ -191,7 +191,7 @@
       "download": "Znaleziono nowe artykuły, ale nie udało się ich pobrać. Pociągnij w dół, aby spróbować ponownie.",
       "score": "Pobrano nowe artykuły, ale nie udało się ustalić, które są dla Ciebie ważne. Pociągnij w dół, aby spróbować ponownie.",
       "storage": "Pobrano nowe artykuły, ale nie udało się zapisać ich na telefonie. Pociągnij w dół, aby spróbować ponownie.",
-      "session": "Nie udało się odświeżyć Strumienia, bo Twoja sesja wygasła. Zaloguj się ponownie, aby kontynuować."
+      "session": "Nie udało się odświeżyć Strumienia. Otwórz ponownie Mera News, aby wczytać nowe artykuły."
     },
     "notRead": {
       "line": "Mera jeszcze tego nie przeczytała.",
@@ -1062,7 +1062,7 @@
     "upToDate": "Twój kanał jest aktualny",
     "waitingForConnection": "Oczekiwanie na połączenie…",
     "serverUnavailable": "Serwer niedostępny: ponawiam wkrótce",
-    "sessionExpired": "Sesja wygasła: zaloguj się ponownie",
+    "sessionExpired": "Kontynuuj ponownie na tym telefonie",
     "noTopics": "Dodaj tematy, aby zobaczyć swoje wiadomości",
     "storageFull": "Zwolnij miejsce na urządzeniu i spróbuj ponownie",
     "syncFailed": "Nie udało się załadować najnowszych treści. Pociągnij, aby odświeżyć."
@@ -3232,7 +3232,7 @@
       "on": "Wł.",
       "onThisPhone": "Na tym telefonie",
       "privateCloud": "Prywatna chmura",
-      "signedInPhone": "Zalogowany tym telefonem",
+      "signedInPhone": "Połączono z tym telefonem",
       "version": "Wersja {{version}} · Mera Labs B.V.",
       "yourData": "Twoje dane",
       "readingToday": "Dzisiejsze czytanie Mery",
@@ -3385,8 +3385,8 @@
     "resetTitle": "Zresetować ten telefon?",
     "resetBody": "Nastąpi wylogowanie, a dane Mera na tym telefonie zostaną usunięte, w tym to, co przekazano Mera. Twoje konto nie zostanie usunięte, a pobrane modele AI zostaną. Jeśli korzystasz z kopii zapasowej, odzyskasz dane za pomocą kodu odzyskiwania.",
     "resetConfirm": "Resetuj",
-    "signIn": "Zaloguj się tym telefonem",
-    "signInBody": "Coś poszło nie tak podczas logowania na tym telefonie. Twoje dane na tym telefonie są bezpieczne. Zaloguj się ponownie albo skontaktuj się z pomocą."
+    "signIn": "Kontynuuj na tym telefonie",
+    "signInBody": "Coś poszło nie tak na tym telefonie. Twoje dane są tu bezpieczne. Kontynuuj albo skontaktuj się z pomocą."
   },
   "relatedSort": {
     "relevance": "Najlepsze dopasowanie",
