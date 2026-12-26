@@ -189,7 +189,7 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
 }
 
 const styles = StyleSheet.create({
-    label: { fontSize: 13, lineHeight: 18, fontWeight: '600', marginBottom: 4 },
+    label: { fontSize: 13, lineHeight: 19, fontWeight: '600', marginBottom: 4 },
     row: { minHeight: 44, justifyContent: 'center' },
     text: { fontSize: 18, lineHeight: 27, fontWeight: '500' },
     sizer: { flexDirection: 'row' },
