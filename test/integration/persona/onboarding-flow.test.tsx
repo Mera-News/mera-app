@@ -342,6 +342,14 @@ describe('the whole way', () => {
         await waitFor(() => expect(AccountService.advanceOnboardingStage).toHaveBeenCalledWith('user-1', OnboardingStage.Finished));
     });
 
+    it('Skip has no fixed height, so the largest text is not clipped', async () => {
+        await open(jest.fn());
+        await onPage('live');
+        const style = StyleSheet.flatten(screen.getByTestId('onboarding-skip').props.style);
+        expect(style.height).toBeUndefined();
+        expect(style.minHeight).toBe(44);
+    });
+
     it('Skip everywhere: World alone, no Stories page, nothing saved, and it ends', async () => {
         const onComplete = jest.fn();
         await open(onComplete);

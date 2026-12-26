@@ -84,6 +84,6 @@ const styles = StyleSheet.create({
     dot: { width: 6, height: 6, borderRadius: 3 },
     current: { width: 18 },
     spacer: { flex: 1 },
-    skip: { minWidth: ROUND_SIZE, height: ROUND_SIZE, paddingStart: 16, paddingEnd: 8, alignItems: 'center', justifyContent: 'center' },
+    skip: { minWidth: ROUND_SIZE, minHeight: ROUND_SIZE, paddingStart: 16, paddingEnd: 8, alignItems: 'center', justifyContent: 'center' },
     skipText: { fontSize: 14, lineHeight: 20 },
 });
