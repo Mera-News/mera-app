@@ -33,9 +33,14 @@ public class MeraX25519Module: Module {
 
     // A 65-byte uncompressed public key in, the shared point out in the same form.
     Function("secp256k1") { (secret: Data, publicKey: Data) throws -> Data in
+      var scalar = [UInt8](secret)
       var point = [UInt8](repeating: 0, count: 65)
-      guard secret.count == 32, publicKey.count == 65,
-        mera_secp256k1_point(&point, [UInt8](secret), [UInt8](publicKey)) == 1
+      defer {
+        mera_secp256k1_wipe(&scalar, scalar.count)
+        mera_secp256k1_wipe(&point, point.count)
+      }
+      guard scalar.count == 32, publicKey.count == 65,
+        mera_secp256k1_point(&point, scalar, [UInt8](publicKey)) == 1
       else {
         throw Secp256k1Exception()
       }

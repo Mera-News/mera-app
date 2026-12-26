@@ -41,6 +41,11 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
+// Turning it on is a decision, taken after the test on real phones: change this line with the constant.
+it('ships switched off', () => {
+  expect(REDPILL_NATIVE).toBe(false);
+});
+
 it('never looks at the module while it is off', () => {
   const native = phoneHas(point);
   lendNativeSecp256k1(false);

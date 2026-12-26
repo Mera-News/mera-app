@@ -29,3 +29,7 @@ int mera_secp256k1_point(uint8_t out[65], const uint8_t secret[32], const uint8_
   secp256k1_memclear_explicit(out, 65);
   return 0;
 }
+
+void mera_secp256k1_wipe(void *bytes, size_t length) {
+  secp256k1_memclear_explicit(bytes, length);
+}

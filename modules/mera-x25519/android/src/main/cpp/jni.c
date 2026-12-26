@@ -10,8 +10,10 @@ Java_news_mera_x25519_MeraX25519Module_point(JNIEnv *env, jobject self, jbyteArr
   uint8_t s[32], p[65], out[65];
   (*env)->GetByteArrayRegion(env, secret, 0, 32, (jbyte *)s);
   (*env)->GetByteArrayRegion(env, peer, 0, 65, (jbyte *)p);
-  if (!mera_secp256k1_point(out, s, p)) return NULL;
-  jbyteArray answer = (*env)->NewByteArray(env, 65);
+  int ok = mera_secp256k1_point(out, s, p);
+  mera_secp256k1_wipe(s, sizeof s);
+  jbyteArray answer = ok ? (*env)->NewByteArray(env, 65) : NULL;
   if (answer) (*env)->SetByteArrayRegion(env, answer, 0, 65, (jbyte *)out);
+  mera_secp256k1_wipe(out, sizeof out);
   return answer;
 }
