@@ -1,7 +1,7 @@
 // The browser screen: the approved controls, and a handoff to another app.
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import { Linking, StyleSheet } from 'react-native';
+import { AppState, Linking, Platform, StyleSheet } from 'react-native';
 import { finishOpening, renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { getSetting } from '@/lib/database/services/setting-service';
@@ -242,6 +242,84 @@ describe('BrowserScreen', () => {
       await act(async () => fireEvent(words, 'accessibilityAction', { nativeEvent: { actionName: 'dismiss' } }));
       expect(status()).toBeNull();
       expect(viewHandle().reload).toHaveBeenCalledTimes(1);
+    });
+
+    // The view's events in the order the engines send them. iOS (measured on WebKit): a failed load puts the
+    // address back before the error, and only a progress tick follows. Android: the error comes in the middle.
+    describe('about one page', () => {
+      type Tick = [path: string, loading: boolean, progress: number];
+      const nav = async (...ticks: Tick[]) => {
+        for (const [path, loading, progress] of ticks)
+          await act(async () => viewProps().onNavigation({ url: path && `https://pub.com${path}`, loading, progress, canGoBack: true, canGoForward: false }));
+      };
+      const fails = () => act(async () => viewProps().onLoadError({ url: 'https://pub.com/dead', crashed: false }));
+      const DONE = (path: string): Tick => [path, false, 1];
+      const open = async () => {
+        await mount();
+        await waitFor(() => expect(viewProps()).not.toBeNull());
+        await nav(['/a', true, 0.1], DONE('/a'));
+      };
+      const os = Platform.OS;
+      afterEach(() => { Platform.OS = os; });
+
+      it.each<[string, Tick[]]>([
+        ['another page', [['/c', true, 0.1]]],
+        ['the same link again', [['/dead', true, 0.1]]],
+      ])('iOS: a load error outlives its own load, a hash change and a reload, and goes with %s', async (_n, next) => {
+        await open();
+        await nav(['/a', false, 0.1], ['/dead', true, 0.1], ['/a', false, 0.1]);
+        await fails();
+        await nav(DONE('/a'), DONE('/a#part'), ['/a', true, 0.1], DONE('/a'));
+        expect(status()).toBeTruthy();
+        await nav(...next);
+        expect(status()).toBeNull();
+      });
+
+      it('iOS: a page cut off half way, with no event after its error, loses it on the next page', async () => {
+        await open();
+        await nav(['/dead', true, 0.1], DONE('/dead'));
+        await fails();
+        expect(status()).toBeTruthy();
+        await nav(['/c', true, 0.1]);
+        expect(status()).toBeNull();
+      });
+
+      it('iOS: a first page that never loaded keeps its error through the empty address', async () => {
+        await mount();
+        await waitFor(() => expect(viewProps()).not.toBeNull());
+        await nav(['/dead', true, 0.1], ['', false, 0.1]);
+        await fails();
+        await nav(['', false, 1]);
+        expect(status()).toBeTruthy();
+      });
+
+      it.each<[string, Tick[], Tick[]]>([
+        ['after the load began', [['/a', false, 0.1], ['/dead', true, 0]], [['/dead', true, 0.8], DONE('/dead')]],
+        ['before the load began', [['/a', false, 0.1]], [['/a', false, 0.3], ['/dead', true, 0], DONE('/dead')]],
+        ['before a redirect shows', [['/go', true, 0]], [['/go', true, 0.3], ['/dead', true, 0.8], DONE('/dead')]],
+      ])('Android: a load error that comes %s outlives its own load and goes with the way back', async (_n, before, after) => {
+        Platform.OS = 'android';
+        await open();
+        await nav(...before);
+        await fails();
+        await nav(...after, DONE('/dead'));
+        expect(status()).toBeTruthy();
+        await nav(['/a', true, 0]);
+        expect(status()).toBeNull();
+      });
+
+      it('"Finished subscribing?" stays on the next page', async () => {
+        const listen = jest.spyOn(AppState, 'addEventListener');
+        jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
+        await renderInModal(<BrowserScreen url="https://pub.com/a" publicationName="The Pub" purpose="subscribe" />);
+        await waitFor(() => expect(viewProps()).not.toBeNull());
+        await act(async () => { await viewProps().onExternalUrl({ url: 'bankapp://pay', reason: 'scheme', userGesture: true }); });
+        await act(async () => listen.mock.calls.forEach(([, cb]) => (cb as (s: string) => void)('active')));
+        expect(screen.getByText('Finished subscribing?')).toBeTruthy();
+        await nav(['/b', true, 0.1], DONE('/b'));
+        expect(screen.getByText('Finished subscribing?')).toBeTruthy();
+        listen.mockRestore();
+      });
     });
 
     it('lies under an open drawer, out of a screen reader\'s reach, and is there again when it closes', async () => {

@@ -27,7 +27,7 @@ import { capabilities, siteKeyOf, wipeSite, type BrowserViewHandle, type Contain
 import type { ScanDirection } from '@/components/custom/browser/PageScan';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, AppState, BackHandler, Linking, Share } from 'react-native';
+import { AccessibilityInfo, AppState, BackHandler, Linking, Platform, Share } from 'react-native';
 
 export interface BrowserParams {
   url: string;
@@ -42,6 +42,7 @@ export type Panel = 'menu' | 'lang' | 'ask' | 'info' | null;
 export interface ExternalRequest { url: string; reason: 'scheme' | 'handoff' | 'download'; userGesture?: boolean }
 export type MenuLevel = 'main' | 'cookies' | 'delete';
 export interface Status { text: string; action?: StatusAction; label?: string }
+interface About { page: string; settled: boolean }
 
 const STATUS_MS = 3000;
 // The view paints black until the page's first layout. WebKit holds load progress at 0.5 or less until then.
@@ -122,6 +123,11 @@ export function useBrowserScreen(p: BrowserParams) {
   const away = useRef(false);
   const awaySubscribe = useRef(false);
   const statusKind = useRef<'keep' | null>(null);
+  // The page the message is about: it goes when another one opens. Null: about no page (a download, a purchase).
+  // settled false: that page's own load is still reporting, so its address is not final.
+  const about = useRef<About | null>(null);
+  // The document the translator last looked at. Its notes are about this one, whatever the view reported by then.
+  const docUrl = useRef(p.url);
   // The bar's word changes silently: say it once per run, on both platforms (a live region is Android only).
   // Each state is said once per page: late hydration can flip a page back from refining to translating.
   const announced = useRef<Set<string>>(new Set());
@@ -143,9 +149,10 @@ export function useBrowserScreen(p: BrowserParams) {
     latest.current = { setup, panel };
   }, [setup, panel]);
 
-  const say = useCallback((s: Status, sticky = false, kind: 'keep' | null = null) => {
+  const say = useCallback((s: Status, sticky = false, kind: 'keep' | null = null, page: About | null = null) => {
     if (timer.current) clearTimeout(timer.current);
     statusKind.current = kind;
+    about.current = page;
     setStatus(s);
     setStatusVisible(true);
     timer.current = sticky
@@ -159,6 +166,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const closeStatus = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     statusKind.current = null;
+    about.current = null;
     setStatusVisible(false);
   }, []);
 
@@ -192,7 +200,7 @@ export function useBrowserScreen(p: BrowserParams) {
         setPageSource(n.source); // the chip shows beside the Get line: an installed language may still do
         // Sticky until the reader acts: Get is the one place Apple's download sheet may appear.
         missingPack.current = { source: n.source, target: n.target };
-        say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true, 'keep');
+        say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true, 'keep', { page: pageKey(docUrl.current), settled: true });
       } else if (n.kind === 'gettingModel') {
         // ML Kit path: no prompt, no Get and no line here; the download toast says it and the chip spins.
         setPageSource(n.source);
@@ -210,7 +218,7 @@ export function useBrowserScreen(p: BrowserParams) {
         if (n.page === pageNo.current) setPhoneOnly(true);
       } else if (n.kind === 'cloudFailed') {
         // Sticky with Try again (a reload translates the page afresh); the module's own error line never covers it.
-        say({ text: t(CLOUD_FAIL_KEYS[n.reason]), action: 'reload', label: t('browser.state.retry') }, true, 'keep');
+        say({ text: t(CLOUD_FAIL_KEYS[n.reason]), action: 'reload', label: t('browser.state.retry') }, true, 'keep', { page: pageKey(docUrl.current), settled: true });
       } else {
         if (n.kind === 'cannotTranslate' && n.source) setPageSource(n.source); // this pair only: the chip stays so the reader can pick another
         say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
@@ -228,7 +236,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const translator = useMemo(
     () =>
       setup
-        ? withRefineWatch(refined, createPageTranslator({
+        ? watched(refined, docUrl, createPageTranslator({
             target,
             appLanguage,
             enabled: true,
@@ -460,8 +468,11 @@ export function useBrowserScreen(p: BrowserParams) {
   );
 
   // The view reports load progress through onNavigation: a tick that changes nothing must not re-render the screen.
-  const onNavigation = useCallback((e: { url: string; canGoBack: boolean; canGoForward: boolean; progress?: number }) => {
+  const onNavigation = useCallback((e: { url: string; canGoBack: boolean; canGoForward: boolean; loading?: boolean; progress?: number }) => {
     const { progress = 0 } = e;
+    const a = about.current;
+    if (a && !a.settled) about.current = { page: pageKey(e.url), settled: e.loading === false && progress === 1 };
+    else if (a && e.url && pageKey(e.url) !== a.page) closeStatus();
     setCover((c) => (c === null || progress > FIRST_LAYOUT_PROGRESS ? null : progress));
     const prev = navRef.current;
     if (prev.url === e.url && prev.canGoBack === e.canGoBack && prev.canGoForward === e.canGoForward) return;
@@ -487,7 +498,7 @@ export function useBrowserScreen(p: BrowserParams) {
       offUrl.current = null;
       setTranslationOn(true);
     }
-  }, []);
+  }, [closeStatus]);
   const covered = cover !== null && !!setup;
   useEffect(() => {
     if (!covered) return;
@@ -604,7 +615,9 @@ export function useBrowserScreen(p: BrowserParams) {
     onLoadError: (e: { crashed: boolean }) => {
       setCover(null);
       if (e.crashed) reportBrowserFault(PAGE_CRASHED, { stage: 'page', crashes: ++crashes });
-      say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true, 'keep');
+      // iOS puts the address back before it reports the error, so any other address after it is a new load. On
+      // Android the failed load still reports its own address, until its finished event.
+      say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true, 'keep', { page: pageKey(navRef.current.url), settled: Platform.OS === 'ios' });
     },
     onExternalUrl,
     viewKey,
@@ -634,12 +647,17 @@ export function scanStep(prev: string | null, next: string, refinedAny: boolean,
 
 let crashes = 0; // pages given up on in this launch
 
-/** The translator with its refine watched: any string back means the cloud's text landed on this page. */
-function withRefineWatch(refined: { current: boolean }, t: TranslationOptions): TranslationOptions {
+/** The translator watched: which document it was asked about, and whether a refine brought any string back, which
+ *  means the cloud's text landed on this page. */
+function watched(refined: { current: boolean }, docUrl: { current: string }, t: TranslationOptions): TranslationOptions {
   const refine = t.refine;
   if (!refine) return t;
   return {
     ...t,
+    resolveSource: (info) => {
+      docUrl.current = info.url;
+      return t.resolveSource(info);
+    },
     refine: async (...args) => {
       const out = await refine(...args);
       if (out.some((x) => x != null)) refined.current = true;

@@ -80,6 +80,7 @@ const loadPage = async (url: string, declaredLanguage: string) => {
     view().props.onTranslationState({ state: skip ? 'skipped' : 'translating', source: source ?? undefined, target: tr.target });
   });
 };
+const go = (url: string) => act(async () => view().props.onNavigation({ url, loading: true, progress: 0.1, canGoBack: true, canGoForward: false }));
 const open = async () => {
   await act(async () => fireEvent.press(screen.getByTestId('browser-lang-chip')));
   await waitFor(() => expect(screen.getAllByRole('radio').length).toBeGreaterThan(1));
@@ -181,6 +182,8 @@ describe('picking a language', () => {
     expect(prepare).toHaveBeenCalledWith({ sourceLangCode: 'fr', targetLangCode: 'hi' });
     expect(screen.getByText('Getting हिन्दी for this phone')).toBeTruthy();
     expect(view().props.translation.target).toBe('en');
+    await go('https://pub.com/next'); // the download runs on whatever page is open
+    expect(screen.getByText('Getting हिन्दी for this phone')).toBeTruthy();
     await act(async () => done({ status: 'prepared' }));
     await waitFor(() => expect(view().props.translation.target).toBe('hi'));
     expect(view().mounts).toBe(1);
@@ -220,6 +223,19 @@ describe('picking a language', () => {
     await act(async () => fireEvent.press(screen.getByTestId('browser-lang-en')));
     await waitFor(() => expect(view().mounts).toBe(2));
     expect(view().props.translation.enabled).toBe(true);
+  });
+
+  it('drops the Get line when another page opens, not when its own page does', async () => {
+    packs.mockImplementation(async () => 'downloadable');
+    await mount();
+    await go('https://pub.com/before');
+    await loadPage('https://pub.com/fr-page', 'fr'); // Android may say so before the view reports the address
+    expect(await screen.findByText(/Get English on this phone/)).toBeTruthy();
+    await go('https://pub.com/fr-page');
+    await go('https://pub.com/fr-page#part');
+    expect(screen.getByText(/Get English on this phone/)).toBeTruthy();
+    await go('https://pub.com/next');
+    expect(screen.queryByText(/Get English on this phone/)).toBeNull();
   });
 
   it('drops the Get line when another installed language is picked', async () => {
@@ -534,6 +550,10 @@ describe('cloud mode', () => {
     });
     expect(await screen.findByText("You're offline. Showing the original.")).toBeTruthy();
     expect(screen.getByText('Try again')).toBeTruthy();
+    await go('https://pub.com/story');
+    expect(screen.getByText('Try again')).toBeTruthy();
+    await go('https://pub.com/next');
+    expect(screen.queryByText('Try again')).toBeNull();
   });
 
   // The chip says where this page was translated, from the translator's per-page decision.
