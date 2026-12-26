@@ -17,7 +17,7 @@ import { formatTimeAgo } from '@/lib/algorithms/time-ago';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
-import { isRevertible, sourceLabelKey } from './action-display';
+import { isRevertible, sourceLabelKey, undoNeedsTarget } from './action-display';
 import { changeSummary, type ChangeContext } from './change-summary';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 
@@ -28,6 +28,16 @@ interface PersonaAuditScreenProps {
 interface Day {
     readonly label: string;
     readonly rows: PersonaChangeLogModel[];
+}
+
+/** The row's `targetId`, or '' when it has none or its JSON is unreadable. */
+function targetIdOf(row: PersonaChangeLogModel): string {
+    try {
+        const id = (JSON.parse(row.actionJson) as { targetId?: unknown }).targetId;
+        return typeof id === 'string' ? id : '';
+    } catch {
+        return '';
+    }
 }
 
 /** Day headers: Today, then the date in the app language. */
@@ -45,7 +55,8 @@ function dayLabel(date: Date, today: string, language: string | undefined): stri
  * Changes to your profile (FinalProfile #16): every change in plain words,
  * by day, each with its source and age, and Undo where it can be undone
  * (behind a confirm). Not every change can be: deleting a fact or a place
- * has no inverse (`isRevertible`).
+ * has no inverse (`isRevertible`), and neither has a
+ * change to something since deleted (`undoNeedsTarget`).
  */
 const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
     const endClearance = useListEndClearance();
@@ -74,14 +85,11 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
         let live = true;
         const ids: string[] = [];
         for (const row of rows) {
-            try {
-                const id = (JSON.parse(row.actionJson) as { targetId?: unknown }).targetId;
-                if (typeof id !== 'string' || !id) continue;
-                if (row.actionType === ACTION_NAMES.SET_PUBLICATION_PREF) usePublicationDisplayStore.getState().request(id);
-                else ids.push(id);
-            } catch {
-                // A row with unreadable JSON renders as its action label.
-            }
+            // A row with no readable target renders as its action label.
+            const id = targetIdOf(row);
+            if (!id) continue;
+            if (row.actionType === ACTION_NAMES.SET_PUBLICATION_PREF) usePublicationDisplayStore.getState().request(id);
+            else ids.push(id);
         }
         getChangeTargets(ids)
             .then((next) => live && setTargets(next))
@@ -123,6 +131,13 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
             setRevertingId(row.id);
             void hapticLight();
             try {
+                // The target may have been deleted since the row was drawn: same toast, nothing to report.
+                const id = targetIdOf(row);
+                if (undoNeedsTarget(row.actionType) && !(await getChangeTargets([id])).has(id)) {
+                    setTargets((prev) => new Map([...prev].filter(([key]) => key !== id)));
+                    toastManager.showError(t('personaAudit.revertFailedTitle'), t('personaAudit.revertFailedBody'));
+                    return;
+                }
                 await revertChange(row.id);
                 toastManager.showSuccess(t('personaAudit.revertSuccessTitle'), t('personaAudit.revertSuccessBody'));
             } catch (error) {
@@ -142,7 +157,9 @@ const PersonaAuditScreen: React.FC<PersonaAuditScreenProps> = ({ onBack }) => {
 
     const renderRow = (row: PersonaChangeLogModel) => {
         const reverted = row.reverted;
-        const canUndo = !reverted && isRevertible(row.actionType);
+        // A deleted target stays listed, with nothing to undo.
+        const canUndo =
+            !reverted && isRevertible(row.actionType) && (!undoNeedsTarget(row.actionType) || targets.has(targetIdOf(row)));
         const source = t(`personaAudit.sources.${sourceLabelKey(row.source)}` as never);
         const meta = [source, reverted ? t('personaAudit.revertedBadge') : null, formatTimeAgo(t, row.createdAt.getTime())]
             .filter(Boolean)

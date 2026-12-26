@@ -94,6 +94,26 @@ export function isRevertible(actionType: string): boolean {
     );
 }
 
+/** Actions whose undo writes a topic, fact or filter row. Once that row is deleted there is nothing
+ *  to undo. (Source preferences rebuild their row, and a place weight restores nothing.) */
+const UNDO_NEEDS_TARGET: ReadonlySet<string> = new Set([
+    ACTION_NAMES.SET_TOPIC_WEIGHT,
+    ACTION_NAMES.SET_HIGH_PRIORITY,
+    ACTION_NAMES.ADD_TOPIC,
+    ACTION_NAMES.ADD_NEGATIVE_TOPIC,
+    ACTION_NAMES.RETIRE_TOPIC,
+    ACTION_NAMES.SUPPRESS_TOPIC,
+    ACTION_NAMES.SET_FACT_WEIGHT,
+    ACTION_NAMES.SET_FACT_PLACES,
+    ACTION_NAMES.SET_FACT_NEWS_STOPPED,
+    ACTION_NAMES.ADD_SUPPRESSION,
+    ACTION_NAMES.RETIRE_SUPPRESSION,
+]);
+
+export function undoNeedsTarget(actionType: string): boolean {
+    return UNDO_NEEDS_TARGET.has(actionType);
+}
+
 /** i18n key under `personaAudit.sources` for a change-log source. */
 export function sourceLabelKey(source: PersonaChangeLogSource | string): string {
     switch (source) {
