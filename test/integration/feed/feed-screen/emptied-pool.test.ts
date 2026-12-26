@@ -5,7 +5,9 @@ import { createTopics } from '@/lib/database/services/topic-service';
 import { useFeedOrderStore } from '@/lib/stores/feed-order-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { setAppState } from '@/test/helpers';
-import { HIGH, act, arrive, hydrateSuggestions, renderFeed, resetFeedStores, seedComplete, waitFor } from './support';
+import {
+  HIGH, act, arrive, hydrateSuggestions, renderFeed, resetFeedStores, seedArticles, seedComplete, settleWrites, waitFor,
+} from './support';
 
 beforeEach(async () => {
   setAppState('active');
@@ -18,6 +20,32 @@ async function factWithTopic(statement: string, text: string) {
   const [topic] = await createTopics([{ factId: fact.id, text, weight: 1, provenance: 'llm' }]);
   return { fact, found: { matchedTopics: [{ topicId: topic.id, text }] } };
 }
+
+it('takes one deleted fact\'s cards off once the Feed is not on screen, and keeps the rest in place', async () => {
+  const racing = await factWithTopic('I follow Formula 1 racing', 'Formula 1');
+  const bees = await factWithTopic('I keep bees', 'Beekeeping');
+  const both = { matchedTopics: [...racing.found.matchedTopics, ...bees.found.matchedTopics] };
+  await seedComplete([['p1', HIGH, racing.found], ['p2', HIGH, bees.found], ['p3', HIGH, both], ['p4', HIGH, bees.found]]);
+  // One Mera has not read yet, listed under the scored ones.
+  await seedArticles([{ id: 'u1', title: 'Grid penalties are redrawn (u1)', ...racing.found }]);
+  await settleWrites();
+  await hydrateSuggestions();
+  const feed = await renderFeed();
+  await waitFor(() => expect(feed.ids()).toEqual(['p1', 'p2', 'p3', 'p4', 'u1']));
+  await act(async () => useFeedOrderStore.getState().markViewed('p2'));
+
+  // On screen: nothing leaves under the reader's finger.
+  await act(() => deleteFact(racing.fact.id));
+  expect(feed.ids()).toEqual(['p1', 'p2', 'p3', 'p4', 'u1']);
+
+  await act(async () => feed.focus(false));
+  await waitFor(() => expect(feed.ids()).toEqual(['p2', 'p3', 'p4']));
+  await act(async () => feed.focus(true));
+  // Seen before, so it has sunk on the way back, as any seen card does.
+  expect(feed.ids()).toEqual(['p3', 'p4', 'p2']);
+  expect(useFeedOrderStore.getState().order).toEqual(['p2', 'p3', 'p4']);
+  expect(useFeedOrderStore.getState().cardStates.p2?.state).toBe('viewed');
+}, 30_000);
 
 it('keeps the list when one of two facts goes, and drops every card with the last one', async () => {
   const racing = await factWithTopic('I follow Formula 1 racing', 'Formula 1');

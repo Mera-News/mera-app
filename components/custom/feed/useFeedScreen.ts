@@ -246,6 +246,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // rebuilt once both stores have loaded: built before, every viewed High would
   // read unread.
   const orderHydrated = useFeedOrderStore((s) => s.hydrated);
+  const purgedGone = useFeedOrderStore((s) => s.purgedGone);
   const openedHydrated = useOpenedStoriesStore((s) => s.hydrated);
   // The reader's Feed algorithm (For you > Profile): automatic insert,
   // or new picks held behind the pill. A change starts a new session (below).
@@ -322,10 +323,13 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     for (const it of folded.tail) if (it.memberIds.every(departs)) out.add(it.id);
     return out.size > 0 ? out : NO_IDS;
   }, [show, suggestions, allCandidates, folded]);
-  const tail = useMemo(
-    () => (gone.size > 0 ? folded.tail.filter((it) => !(gone.has(it.id) && departing.has(it.id))) : folded.tail),
-    [folded, gone, departing],
-  );
+  const tail = useMemo(() => {
+    const rows = gone.size > 0 ? folded.tail.filter((it) => !(gone.has(it.id) && departing.has(it.id))) : folded.tail;
+    if (purgedGone.size === 0) return rows;
+    // The tail keeps a row that left the pool, so a purge has to reach it here.
+    const stored = new Set(suggestions.map((s) => s.articleId));
+    return rows.filter((it) => !it.memberIds.every((m) => purgedGone.has(m) && !stored.has(m)));
+  }, [folded, gone, departing, purgedGone, suggestions]);
   const leavingIds = useMemo(() => {
     const out = new Set([...departing].filter((id) => !gone.has(id)));
     return out.size > 0 ? out : NO_IDS;
@@ -794,6 +798,17 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       setIngestedEpoch(sessionEpoch);
     }
   }, [candidates, isFocused, orderHydrated, openedHydrated, deepestSeenIdRef, extendPinFromLayout, sessionEpoch]);
+
+  // Cards whose stored articles a fact delete destroyed leave while the Feed is off screen, or as it
+  // comes back, never under the reader's finger. Declared after the ingest above: run first, that
+  // would lay the old candidates straight back.
+  const purgePending = useFeedOrderStore((s) => s.purgedPending.size > 0);
+  const shownRef = useRef(false);
+  useEffect(() => {
+    const arriving = isFocused && !shownRef.current;
+    shownRef.current = isFocused;
+    if (purgePending && orderHydrated && (!isFocused || arriving)) useFeedOrderStore.getState().dropPurged();
+  }, [purgePending, orderHydrated, isFocused]);
 
   const data = useMemo(
     () => order.map((id) => itemsById[id]).filter((it): it is FeedListItem => !!it),
