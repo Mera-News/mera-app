@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Minu elukoht: {blank}",
-        "field": "Riik",
-        "noMatch": "Riiki ei leitud",
         "saveFailed": "Riigi salvestamine ei õnnestunud. Proovi uuesti.",
         "townField": "Linn või riik",
-        "townNoMatch": "Linna ega riiki ei leitud"
+        "townNoMatch": "Linna ega riiki ei leitud",
+        "newsSentence": "Näita mulle uudiseid: {blank}"
       },
       "follow": {
         "sentence": "Tahan jälgida {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Kasuta seda"
       },
       "sources": {
-        "sentence": "Usaldan väljaandeid {blank}",
+        "sentence": "Väljaanded, mida loen: {blank}",
         "field": "Väljaanne, mida loed",
         "pickA11y": "Lisa {{name}} oma allikate hulka",
         "unpickA11y": "Eemalda {{name}} oma allikate hulgast"
@@ -768,9 +767,7 @@
         "line": "Mera jälgib neid sinu eest",
         "thinking": "Mera otsib teemasid"
       },
-      "alsoRead": {
-        "sentence": "Teine koht, mille uudiseid loen: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Leiad siit lehe „Avasta“."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Miks Maailm pole isikupärastatud?"
           },
           "the-chips": {
-            "headline": "Üks leht riigi kohta",
+            "headline": "Üks leht koha kohta",
             "body": "Mera loob need lehed sinu eest ja sina saad neid muuta.",
             "steps": {
               "0": "Maailm tuleb esimesena, kui sa seda ei liiguta.",
-              "1": "Seejärel sinu enda riik ja sinu kohtade riigid ning pärast neid kõik riigid, mille lisasid ise."
+              "1": "Seejärel sinu enda riik ja sinu valitud riigid ja linnad ning pärast neid kõik, mille lisasid ise."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Päritolu: {blank}",
       "rent": "Minu üürikodu asukoht: {blank}",
       "own": "Minu oma kodu asukoht: {blank}"
+    },
+    "starterHint": "Lisab lause alguse, et saaksid selle ise lõpetada",
+    "starterEnds": {
+      "work": {
+        "a": "õde",
+        "b": "õpetaja",
+        "c": "elektrik",
+        "d": "tarkvaraarendaja"
+      },
+      "study": {
+        "a": "arhitektuur",
+        "b": "meditsiin",
+        "c": "õigusteadus",
+        "d": "majandus"
+      },
+      "commute": {
+        "a": "rong",
+        "b": "jalgratas",
+        "c": "auto",
+        "d": "buss"
+      },
+      "club": {
+        "a": "Ajax",
+        "b": "Arsenal",
+        "c": "FC Barcelona",
+        "d": "FC Flora"
+      },
+      "travel": {
+        "a": "Lissabon",
+        "b": "Kyoto",
+        "c": "Kairo",
+        "d": "Istanbul"
+      },
+      "workIn": {
+        "a": "tervishoid",
+        "b": "ehitus",
+        "c": "haridus",
+        "d": "turundus"
+      },
+      "from": {
+        "a": "Pärnu",
+        "b": "Narva",
+        "c": "Viljandi",
+        "d": "Kuressaare"
+      },
+      "rent": {
+        "a": "Tartu",
+        "b": "Haapsalu",
+        "c": "Võru",
+        "d": "Jõhvi"
+      },
+      "own": {
+        "a": "Paide",
+        "b": "Valga",
+        "c": "Kohtla-Järve",
+        "d": "Otepää"
+      }
     }
   },
   "meraAiLock": {

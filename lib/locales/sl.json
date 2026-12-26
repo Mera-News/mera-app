@@ -768,11 +768,10 @@
       },
       "country": {
         "sentence": "Kje živim: {blank}",
-        "field": "Država",
-        "noMatch": "Države ni mogoče najti",
         "saveFailed": "Vaše države ni bilo mogoče shraniti. Poskusite znova.",
         "townField": "Mesto ali država",
-        "townNoMatch": "Mesta ali države ni mogoče najti"
+        "townNoMatch": "Mesta ali države ni mogoče najti",
+        "newsSentence": "Pokaži mi novice iz: {blank}"
       },
       "follow": {
         "sentence": "Želim spremljati {blank}",
@@ -794,7 +793,7 @@
         "useThis": "Uporabi to"
       },
       "sources": {
-        "sentence": "Mediji, ki jim zaupam, {blank}",
+        "sentence": "Mediji, ki jih berem: {blank}",
         "field": "Medij, ki ga berete",
         "pickA11y": "Dodaj {{name}} med vire",
         "unpickA11y": "Odstrani {{name}} iz virov"
@@ -828,9 +827,7 @@
         "line": "Mera bo to namesto vas spremljala",
         "thinking": "Mera išče teme"
       },
-      "alsoRead": {
-        "sentence": "Še en kraj, katerega novice berem: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Tukaj najdete stran „Raziskuj“."
       },
@@ -2330,11 +2327,11 @@
             "ask": "Zakaj Svet ni prilagojen?"
           },
           "the-chips": {
-            "headline": "Ena stran za vsako državo",
+            "headline": "Ena stran za vsak kraj",
             "body": "Mera zgradi strani za vas, lahko pa jih spremenite.",
             "steps": {
               "0": "Svet je prvi, razen če ga premaknete.",
-              "1": "Nato vaša država in države vaših krajev, po njih pa vsaka država, ki ste jo dodali sami."
+              "1": "Nato vaša država ter države in mesta, ki ste jih izbrali, po njih pa vsi kraji, ki ste jih dodali sami."
             }
           },
           "the-plus-chip": {
@@ -3577,6 +3574,63 @@
       "from": "Moje poreklo: {blank}",
       "rent": "Lokacija najetega doma: {blank}",
       "own": "Imam lastni dom, kraj: {blank}"
+    },
+    "starterHint": "Vnese začetek stavka, da ga lahko dokončate",
+    "starterEnds": {
+      "work": {
+        "a": "medicinska sestra",
+        "b": "učitelj",
+        "c": "električar",
+        "d": "programer"
+      },
+      "study": {
+        "a": "arhitektura",
+        "b": "medicina",
+        "c": "pravo",
+        "d": "ekonomija"
+      },
+      "commute": {
+        "a": "vlak",
+        "b": "kolo",
+        "c": "avto",
+        "d": "avtobus"
+      },
+      "club": {
+        "a": "Olimpija",
+        "b": "Real Madrid",
+        "c": "Bayern München",
+        "d": "Manchester United"
+      },
+      "travel": {
+        "a": "Lizbona",
+        "b": "Kjoto",
+        "c": "Dubrovnik",
+        "d": "Istanbul"
+      },
+      "workIn": {
+        "a": "zdravstvo",
+        "b": "gradbeništvo",
+        "c": "izobraževanje",
+        "d": "turizem"
+      },
+      "from": {
+        "a": "Prekmurje",
+        "b": "Primorska",
+        "c": "Gorenjska",
+        "d": "Dolenjska"
+      },
+      "rent": {
+        "a": "Celje",
+        "b": "Novo mesto",
+        "c": "Ptuj",
+        "d": "Velenje"
+      },
+      "own": {
+        "a": "Ljubljana",
+        "b": "Maribor",
+        "c": "Kranj",
+        "d": "Koper"
+      }
     }
   },
   "meraAiLock": {

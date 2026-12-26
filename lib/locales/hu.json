@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Lakóhelyem: {blank}",
-        "field": "Ország",
-        "noMatch": "Nincs ilyen ország",
         "saveFailed": "Nem sikerült menteni az országodat. Próbáld újra.",
         "townField": "Város vagy ország",
-        "townNoMatch": "Nincs ilyen város vagy ország"
+        "townNoMatch": "Nincs ilyen város vagy ország",
+        "newsSentence": "Hírek innen: {blank}"
       },
       "follow": {
         "sentence": "Szeretném követni: {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Ezt használom"
       },
       "sources": {
-        "sentence": "Megbízom ezekben a kiadványokban: {blank}",
+        "sentence": "Olvasott kiadványaim: {blank}",
         "field": "Egy kiadvány, amit olvasol",
         "pickA11y": "{{name}} hozzáadása a forrásaidhoz",
         "unpickA11y": "{{name}} eltávolítása a forrásaidból"
@@ -768,9 +767,7 @@
         "line": "A Mera ezeket követi helyetted",
         "thinking": "A Mera témákat keres"
       },
-      "alsoRead": {
-        "sentence": "Egy másik hely, amelynek híreit olvasom: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Itt találod a „Felfedezés” lapot."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Miért nem személyre szabott a Világ?"
           },
           "the-chips": {
-            "headline": "Egy oldal országonként",
+            "headline": "Minden helyhez egy oldal",
             "body": "A Mera elkészíti neked az oldalakat, és módosíthatod őket.",
             "steps": {
               "0": "A Világ jön először, hacsak nem helyezed máshová.",
-              "1": "Utána a saját országod és a helyeid országai következnek, majd minden általad hozzáadott ország."
+              "1": "Utána a saját országod és a kiválasztott országok és városok következnek, majd minden általad hozzáadott hely."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Származási helyem: {blank}",
       "rent": "Bérelt lakásom helye: {blank}",
       "own": "Saját lakásom helye: {blank}"
+    },
+    "starterHint": "Beírja a mondat elejét, hogy befejezhesd",
+    "starterEnds": {
+      "work": {
+        "a": "nővér",
+        "b": "tanár",
+        "c": "villanyszerelő",
+        "d": "szoftverfejlesztő"
+      },
+      "study": {
+        "a": "építészet",
+        "b": "orvostudomány",
+        "c": "jog",
+        "d": "közgazdaságtan"
+      },
+      "commute": {
+        "a": "vonat",
+        "b": "kerékpár",
+        "c": "autó",
+        "d": "villamos"
+      },
+      "club": {
+        "a": "Ferencvárosi TC",
+        "b": "Real Madrid",
+        "c": "Bayern München",
+        "d": "Újpest FC"
+      },
+      "travel": {
+        "a": "Lisszabon",
+        "b": "Kiotó",
+        "c": "Fokváros",
+        "d": "Mexikóváros"
+      },
+      "workIn": {
+        "a": "egészségügy",
+        "b": "építőipar",
+        "c": "vendéglátás",
+        "d": "oktatás"
+      },
+      "from": {
+        "a": "Szeged",
+        "b": "Pécs",
+        "c": "Győr",
+        "d": "Miskolc"
+      },
+      "rent": {
+        "a": "Veszprém",
+        "b": "Nyíregyháza",
+        "c": "Székesfehérvár",
+        "d": "Kecskemét"
+      },
+      "own": {
+        "a": "Sopron",
+        "b": "Eger",
+        "c": "Szombathely",
+        "d": "Kaposvár"
+      }
     }
   },
   "meraAiLock": {

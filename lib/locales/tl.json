@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Nakatira ako sa {blank}",
-        "field": "Bansa",
-        "noMatch": "Walang nahanap na bansa",
         "saveFailed": "Hindi na-save ang bansa mo. Subukan ulit.",
         "townField": "Bayan o bansa",
-        "townNoMatch": "Walang nahanap na bayan o bansa"
+        "townNoMatch": "Walang nahanap na bayan o bansa",
+        "newsSentence": "Ipakita sa akin ang balita mula sa {blank}"
       },
       "follow": {
         "sentence": "Gusto kong sundan ang {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Gamitin ito"
       },
       "sources": {
-        "sentence": "Mga publikasyong pinagkakatiwalaan ko {blank}",
+        "sentence": "Mga publikasyong binabasa ko {blank}",
         "field": "Isang publikasyong binabasa mo",
         "pickA11y": "Idagdag ang {{name}} sa iyong mga source",
         "unpickA11y": "Alisin ang {{name}} sa iyong mga source"
@@ -768,9 +767,7 @@
         "line": "Ito ang babantayan ng Mera para sa iyo",
         "thinking": "Naghahanap ng mga paksa ang Mera"
       },
-      "alsoRead": {
-        "sentence": "Nagbabasa rin ako ng balita mula sa {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Makikita mo rito ang pahinang “Tuklasin”."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Bakit hindi personalized ang Mundo?"
           },
           "the-chips": {
-            "headline": "Isang pahina bawat bansa",
+            "headline": "Isang pahina bawat lugar",
             "body": "Ginagawa ng Mera ang mga pahina para sa iyo, at maaari mo itong baguhin.",
             "steps": {
               "0": "Nauuna ang Mundo maliban kung ililipat mo ito.",
-              "1": "Sumunod ang sarili mong bansa at ang mga bansa ng iyong mga lugar, at pagkatapos nito, anumang bansang idinagdag mo mismo."
+              "1": "Sumunod ang sarili mong bansa at ang mga bansa at bayan na pinili mo, at pagkatapos nito, anumang idinagdag mo mismo."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Taga-{blank} ako",
       "rent": "Umuupa ako ng bahay sa {blank}",
       "own": "May sarili akong bahay sa {blank}"
+    },
+    "starterHint": "Inilalagay ang simula para matapos mo ang pangungusap",
+    "starterEnds": {
+      "work": {
+        "a": "pagiging nars",
+        "b": "pagtuturo",
+        "c": "pagiging elektrisyan",
+        "d": "pagiging software engineer"
+      },
+      "study": {
+        "a": "arkitektura",
+        "b": "medisina",
+        "c": "abogasya",
+        "d": "ekonomiks"
+      },
+      "commute": {
+        "a": "jeep",
+        "b": "MRT",
+        "c": "motorsiklo",
+        "d": "bus"
+      },
+      "club": {
+        "a": "Barangay Ginebra",
+        "b": "Creamline Cool Smashers",
+        "c": "San Miguel Beermen",
+        "d": "Meralco Bolts"
+      },
+      "travel": {
+        "a": "Boracay",
+        "b": "Baguio",
+        "c": "Siargao",
+        "d": "Tokyo"
+      },
+      "workIn": {
+        "a": "healthcare",
+        "b": "konstruksiyon",
+        "c": "Calamba",
+        "d": "edukasyon"
+      },
+      "from": {
+        "a": "Batangas",
+        "b": "Pampanga",
+        "c": "Cebu",
+        "d": "Davao"
+      },
+      "rent": {
+        "a": "Pasig",
+        "b": "Marikina",
+        "c": "Bacolod",
+        "d": "Iloilo"
+      },
+      "own": {
+        "a": "Antipolo",
+        "b": "Lipa",
+        "c": "Dumaguete",
+        "d": "San Fernando"
+      }
     }
   },
   "meraAiLock": {

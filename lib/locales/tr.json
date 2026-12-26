@@ -341,11 +341,10 @@
       },
       "country": {
         "sentence": "Yaşadığım yer: {blank}",
-        "field": "Ülke",
-        "noMatch": "Ülke bulunamadı",
         "saveFailed": "Ülkeni kaydedemedik. Tekrar dene.",
         "townField": "Şehir veya ülke",
-        "townNoMatch": "Şehir veya ülke bulunamadı"
+        "townNoMatch": "Şehir veya ülke bulunamadı",
+        "newsSentence": "Haberlerini görmek istediğim yer: {blank}"
       },
       "follow": {
         "sentence": "Ben {blank} takip etmek istiyorum",
@@ -367,7 +366,7 @@
         "useThis": "Bunu kullan"
       },
       "sources": {
-        "sentence": "Güvendiğim yayınlar {blank}",
+        "sentence": "Okuduğum yayınlar {blank}",
         "field": "Okuduğun bir yayın",
         "pickA11y": "{{name}} kaynaklarına ekle",
         "unpickA11y": "{{name}} kaynaklarından çıkar"
@@ -401,9 +400,7 @@
         "line": "Mera bunları senin için takip edecek",
         "thinking": "Mera konuları buluyor"
       },
-      "alsoRead": {
-        "sentence": "Haberlerini okuduğum bir başka yer: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "“Keşfet” sayfasını burada bulacaksın."
       },
@@ -2107,11 +2104,11 @@
             "ask": "Dünya neden kişiselleştirilmiyor?"
           },
           "the-chips": {
-            "headline": "Her ülke için bir sayfa",
+            "headline": "Her yer için bir sayfa",
             "body": "Sayfaları Mera sizin için oluşturur, siz de değiştirebilirsiniz.",
             "steps": {
               "0": "Siz taşımadıkça Dünya en başta gelir.",
-              "1": "Sonra kendi ülkeniz ve yerlerinizin ülkeleri, ardından kendiniz eklediğiniz ülkeler gelir."
+              "1": "Sonra kendi ülkeniz ile seçtiğiniz ülkeler ve şehirler, ardından kendiniz ekledikleriniz gelir."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Memleketim: {blank}",
       "rent": "Kirada yaşadığım yer: {blank}",
       "own": "Kendi evimin olduğu yer: {blank}"
+    },
+    "starterHint": "Cümleyi tamamlayabilmeniz için başlangıcını alana yazar",
+    "starterEnds": {
+      "work": {
+        "a": "hemşire",
+        "b": "öğretmen",
+        "c": "elektrikçi",
+        "d": "yazılım mühendisi"
+      },
+      "study": {
+        "a": "mimarlık",
+        "b": "tıp",
+        "c": "hukuk",
+        "d": "iktisat"
+      },
+      "commute": {
+        "a": "metro",
+        "b": "bisiklet",
+        "c": "araba",
+        "d": "otobüs"
+      },
+      "club": {
+        "a": "Galatasaray",
+        "b": "Fenerbahçe",
+        "c": "Beşiktaş",
+        "d": "Trabzonspor"
+      },
+      "travel": {
+        "a": "Kapadokya",
+        "b": "Roma",
+        "c": "Tokyo",
+        "d": "Saraybosna"
+      },
+      "workIn": {
+        "a": "sağlık",
+        "b": "inşaat",
+        "c": "turizm",
+        "d": "eğitim"
+      },
+      "from": {
+        "a": "Trabzon",
+        "b": "Gaziantep",
+        "c": "Konya",
+        "d": "Edirne"
+      },
+      "rent": {
+        "a": "Eskişehir",
+        "b": "Ankara",
+        "c": "İzmir",
+        "d": "Bursa"
+      },
+      "own": {
+        "a": "Antalya",
+        "b": "Samsun",
+        "c": "Kayseri",
+        "d": "Denizli"
+      }
     }
   },
   "meraAiLock": {

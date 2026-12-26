@@ -341,11 +341,10 @@
       },
       "country": {
         "sentence": "Wo ich wohne: {blank}",
-        "field": "Land",
-        "noMatch": "Kein Land gefunden",
         "saveFailed": "Dein Land konnte nicht gespeichert werden. Versuch es noch einmal.",
         "townField": "Ort oder Land",
-        "townNoMatch": "Kein Ort oder Land gefunden"
+        "townNoMatch": "Kein Ort oder Land gefunden",
+        "newsSentence": "Zeig mir Nachrichten aus: {blank}"
       },
       "follow": {
         "sentence": "Ich möchte {blank} folgen",
@@ -367,7 +366,7 @@
         "useThis": "Übernehmen"
       },
       "sources": {
-        "sentence": "Publikationen, denen ich vertraue {blank}",
+        "sentence": "Publikationen, die ich lese: {blank}",
         "field": "Eine Publikation, die du liest",
         "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
         "unpickA11y": "{{name}} aus deinen Quellen entfernen"
@@ -401,9 +400,7 @@
         "line": "Mera wird diese Themen für dich verfolgen",
         "thinking": "Mera findet gerade Themen"
       },
-      "alsoRead": {
-        "sentence": "Ich lese auch Nachrichten aus: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Hier findest du „Entdecken“."
       },
@@ -2107,11 +2104,11 @@
             "ask": "Warum ist Welt nicht personalisiert?"
           },
           "the-chips": {
-            "headline": "Eine Seite pro Land",
+            "headline": "Eine Seite pro Ort",
             "body": "Mera erstellt die Seiten für dich, und du kannst sie ändern.",
             "steps": {
               "0": "Welt steht zuerst, solange du es nicht verschiebst.",
-              "1": "Dann dein eigenes Land und die Länder deiner Orte, danach alle Länder, die du selbst hinzugefügt hast."
+              "1": "Dann dein eigenes Land und die Länder und Orte, die du gewählt hast, und danach alle, die du selbst hinzugefügt hast."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Woher ich komme: {blank}",
       "rent": "Wo ich zur Miete wohne: {blank}",
       "own": "Wo ich Wohneigentum habe: {blank}"
+    },
+    "starterHint": "Setzt den Anfang ein, damit du den Satz beenden kannst",
+    "starterEnds": {
+      "work": {
+        "a": "Krankenpfleger",
+        "b": "Lehrer",
+        "c": "Elektriker",
+        "d": "Softwareentwickler"
+      },
+      "study": {
+        "a": "Architektur",
+        "b": "Medizin",
+        "c": "Jura",
+        "d": "Wirtschaft"
+      },
+      "commute": {
+        "a": "Zug",
+        "b": "Fahrrad",
+        "c": "Auto",
+        "d": "Bus"
+      },
+      "club": {
+        "a": "Bayern München",
+        "b": "Borussia Dortmund",
+        "c": "Rapid Wien",
+        "d": "der FC Basel"
+      },
+      "travel": {
+        "a": "Lissabon",
+        "b": "Kyoto",
+        "c": "Kapstadt",
+        "d": "Mexiko-Stadt"
+      },
+      "workIn": {
+        "a": "Gesundheitswesen",
+        "b": "Bauwesen",
+        "c": "München",
+        "d": "Bildung"
+      },
+      "from": {
+        "a": "Hannover",
+        "b": "Leipzig",
+        "c": "Graz",
+        "d": "Dresden"
+      },
+      "rent": {
+        "a": "Berlin",
+        "b": "Wien",
+        "c": "Zürich",
+        "d": "Köln"
+      },
+      "own": {
+        "a": "Bremen",
+        "b": "Salzburg",
+        "c": "Bern",
+        "d": "Augsburg"
+      }
     }
   },
   "meraAiLock": {

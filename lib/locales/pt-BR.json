@@ -360,11 +360,10 @@
       },
       "country": {
         "sentence": "Onde eu moro: {blank}",
-        "field": "País",
-        "noMatch": "Nenhum país encontrado",
         "saveFailed": "Não foi possível salvar seu país. Tente novamente.",
         "townField": "Cidade ou país",
-        "townNoMatch": "Não encontramos nenhuma cidade ou país"
+        "townNoMatch": "Não encontramos nenhuma cidade ou país",
+        "newsSentence": "Notícias de: {blank}"
       },
       "follow": {
         "sentence": "Quero seguir {blank}",
@@ -386,7 +385,7 @@
         "useThis": "Usar este"
       },
       "sources": {
-        "sentence": "Publicações em que confio {blank}",
+        "sentence": "Publicações que eu leio: {blank}",
         "field": "Um veículo que você lê",
         "pickA11y": "Adicionar {{name}} às suas fontes",
         "unpickA11y": "Remover {{name}} das suas fontes"
@@ -420,9 +419,7 @@
         "line": "A Mera vai acompanhar estes temas para você",
         "thinking": "A Mera está encontrando temas"
       },
-      "alsoRead": {
-        "sentence": "Outro lugar cujas notícias eu acompanho: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Aqui você encontra a aba “Explorar”"
       },
@@ -2148,11 +2145,11 @@
             "ask": "Por que Mundo não é personalizado?"
           },
           "the-chips": {
-            "headline": "Uma página por país",
+            "headline": "Uma página por lugar",
             "body": "O Mera monta as páginas para você, e você pode mudá-las.",
             "steps": {
               "0": "Mundo vem primeiro, a menos que você o mova.",
-              "1": "Depois o seu próprio país e os países dos seus lugares, e depois deles, qualquer país que você mesmo adicionou."
+              "1": "Depois o seu próprio país e os países e cidades que você escolheu, e depois deles, qualquer lugar que você mesmo adicionou."
             }
           },
           "the-plus-chip": {
@@ -3503,6 +3500,63 @@
       "from": "De onde eu sou: {blank}",
       "rent": "Local da casa que eu alugo: {blank}",
       "own": "Local da casa própria: {blank}"
+    },
+    "starterHint": "Preenche o começo para você completar a frase",
+    "starterEnds": {
+      "work": {
+        "a": "enfermeiro",
+        "b": "professor",
+        "c": "eletricista",
+        "d": "desenvolvedor de software"
+      },
+      "study": {
+        "a": "arquitetura",
+        "b": "medicina",
+        "c": "direito",
+        "d": "economia"
+      },
+      "commute": {
+        "a": "trem",
+        "b": "bicicleta",
+        "c": "carro",
+        "d": "ônibus"
+      },
+      "club": {
+        "a": "o Flamengo",
+        "b": "o Corinthians",
+        "c": "o Boca Juniors",
+        "d": "o Real Madrid"
+      },
+      "travel": {
+        "a": "Lisboa",
+        "b": "Quioto",
+        "c": "Cidade do Cabo",
+        "d": "Cidade do México"
+      },
+      "workIn": {
+        "a": "saúde",
+        "b": "construção",
+        "c": "Curitiba",
+        "d": "educação"
+      },
+      "from": {
+        "a": "Recife",
+        "b": "Porto Alegre",
+        "c": "Belo Horizonte",
+        "d": "Salvador"
+      },
+      "rent": {
+        "a": "Florianópolis",
+        "b": "Brasília",
+        "c": "Campinas",
+        "d": "Goiânia"
+      },
+      "own": {
+        "a": "Santos",
+        "b": "Niterói",
+        "c": "Sorocaba",
+        "d": "Londrina"
+      }
     }
   },
   "meraAiLock": {

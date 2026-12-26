@@ -768,11 +768,10 @@
       },
       "country": {
         "sentence": "Kde bydlím: {blank}",
-        "field": "Země",
-        "noMatch": "Žádná země nenalezena",
         "saveFailed": "Nepodařilo se uložit tvou zemi. Zkus to znovu.",
         "townField": "Město nebo země",
-        "townNoMatch": "Nenalezeno žádné město ani země"
+        "townNoMatch": "Nenalezeno žádné město ani země",
+        "newsSentence": "Ukažte mi zprávy z místa: {blank}"
       },
       "follow": {
         "sentence": "Chci sledovat {blank}",
@@ -794,7 +793,7 @@
         "useThis": "Použít tohle"
       },
       "sources": {
-        "sentence": "Zdroje, kterým věřím {blank}",
+        "sentence": "Zdroje, které čtu: {blank}",
         "field": "Zdroj, který čteš",
         "pickA11y": "Přidat {{name}} mezi své zdroje",
         "unpickA11y": "Odebrat {{name}} ze svých zdrojů"
@@ -828,9 +827,7 @@
         "line": "Mera pro vás bude sledovat tato témata",
         "thinking": "Mera hledá témata"
       },
-      "alsoRead": {
-        "sentence": "Další místo, jehož zprávy čtu: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Stránku „Prozkoumat“ najdeš tady."
       },
@@ -2330,11 +2327,11 @@
             "ask": "Proč Svět není personalizovaný?"
           },
           "the-chips": {
-            "headline": "Jedna stránka pro každou zemi",
+            "headline": "Jedna stránka pro každé místo",
             "body": "Mera stránky vytváří za vás a můžete je změnit.",
             "steps": {
               "0": "Svět je první, pokud ho nepřesunete.",
-              "1": "Potom vaše vlastní země a země vašich míst, a za nimi případné země, které jste přidal sám."
+              "1": "Potom vaše vlastní země a vybrané země a města, a za nimi případná místa, která jste přidal sám."
             }
           },
           "the-plus-chip": {
@@ -3577,6 +3574,63 @@
       "from": "Místo mého původu: {blank}",
       "rent": "Lokalita mého nájemního bydlení: {blank}",
       "own": "Lokalita mého vlastního domova: {blank}"
+    },
+    "starterHint": "Doplní začátek věty, abyste ji mohli dokončit",
+    "starterEnds": {
+      "work": {
+        "a": "zdravotní sestra",
+        "b": "učitel",
+        "c": "elektrikář",
+        "d": "softwarový inženýr"
+      },
+      "study": {
+        "a": "architektura",
+        "b": "medicína",
+        "c": "právo",
+        "d": "ekonomie"
+      },
+      "commute": {
+        "a": "tramvaj",
+        "b": "metro",
+        "c": "kolo",
+        "d": "vlak"
+      },
+      "club": {
+        "a": "Sparta Praha",
+        "b": "Bayern Mnichov",
+        "c": "Liverpool",
+        "d": "Real Madrid"
+      },
+      "travel": {
+        "a": "Řím",
+        "b": "Lisabon",
+        "c": "Barcelona",
+        "d": "Kjóto"
+      },
+      "workIn": {
+        "a": "zdravotnictví",
+        "b": "stavebnictví",
+        "c": "Brno",
+        "d": "vzdělávání"
+      },
+      "from": {
+        "a": "Ostrava",
+        "b": "Plzeň",
+        "c": "Olomouc",
+        "d": "Hradec Králové"
+      },
+      "rent": {
+        "a": "Praha",
+        "b": "Liberec",
+        "c": "České Budějovice",
+        "d": "Ústí nad Labem"
+      },
+      "own": {
+        "a": "Pardubice",
+        "b": "Zlín",
+        "c": "Jihlava",
+        "d": "Opava"
+      }
     }
   },
   "meraAiLock": {

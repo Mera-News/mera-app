@@ -738,11 +738,10 @@
       },
       "country": {
         "sentence": "Lloc de residència: {blank}",
-        "field": "País",
-        "noMatch": "No s'ha trobat cap país",
         "saveFailed": "No s'ha pogut desar el teu país. Torna-ho a provar.",
-        "townField": "Poble o país",
-        "townNoMatch": "No s'ha trobat cap poble ni país"
+        "townField": "Població o país",
+        "townNoMatch": "No s'ha trobat cap població ni país",
+        "newsSentence": "Mostra'm notícies d'aquest lloc: {blank}"
       },
       "follow": {
         "sentence": "Vull seguir {blank}",
@@ -764,7 +763,7 @@
         "useThis": "Usa-ho"
       },
       "sources": {
-        "sentence": "Publicacions en què confio {blank}",
+        "sentence": "Publicacions que llegeixo: {blank}",
         "field": "Una publicació que llegeixes",
         "pickA11y": "Afegeix {{name}} a les teves fonts",
         "unpickA11y": "Treu {{name}} de les teves fonts"
@@ -798,9 +797,7 @@
         "line": "Mera ho seguirà per a tu",
         "thinking": "Mera està trobant temes"
       },
-      "alsoRead": {
-        "sentence": "Un altre lloc del qual llegeixo les notícies: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Aquí hi trobaràs la pàgina «Explora»."
       },
@@ -2281,11 +2278,11 @@
             "ask": "Per què Món no és personalitzat?"
           },
           "the-chips": {
-            "headline": "Una pàgina per país",
+            "headline": "Una pàgina per lloc",
             "body": "Mera crea les pàgines per a tu, i pots canviar-les.",
             "steps": {
               "0": "Món va primer tret que el moguis.",
-              "1": "Després el teu país i els països dels teus llocs, i després de tot això, qualsevol país que hagis afegit tu mateix."
+              "1": "Després el teu país i els països i les poblacions que has triat, i després de tot això, qualsevol lloc que hagis afegit tu mateix."
             }
           },
           "the-plus-chip": {
@@ -3506,6 +3503,63 @@
       "from": "D'on sóc: {blank}",
       "rent": "Lloc de l'habitatge que lloguo: {blank}",
       "own": "Lloc de l'habitatge que tinc en propietat: {blank}"
+    },
+    "starterHint": "Omple l'inici de la frase perquè puguis acabar-la tu",
+    "starterEnds": {
+      "work": {
+        "a": "infermer",
+        "b": "professor",
+        "c": "electricista",
+        "d": "enginyer de programari"
+      },
+      "study": {
+        "a": "arquitectura",
+        "b": "medicina",
+        "c": "dret",
+        "d": "economia"
+      },
+      "commute": {
+        "a": "tren",
+        "b": "bicicleta",
+        "c": "cotxe",
+        "d": "autobús"
+      },
+      "club": {
+        "a": "el FC Barcelona",
+        "b": "el Girona FC",
+        "c": "el RCD Mallorca",
+        "d": "el València CF"
+      },
+      "travel": {
+        "a": "Lisboa",
+        "b": "Kyoto",
+        "c": "Ciutat del Cap",
+        "d": "Ciutat de Mèxic"
+      },
+      "workIn": {
+        "a": "sanitat",
+        "b": "construcció",
+        "c": "Tarragona",
+        "d": "educació"
+      },
+      "from": {
+        "a": "Girona",
+        "b": "Manresa",
+        "c": "Mallorca",
+        "d": "Alacant"
+      },
+      "rent": {
+        "a": "Reus",
+        "b": "Terrassa",
+        "c": "Lleida",
+        "d": "Castelló"
+      },
+      "own": {
+        "a": "Sitges",
+        "b": "Vic",
+        "c": "Olot",
+        "d": "Figueres"
+      }
     }
   },
   "meraAiLock": {

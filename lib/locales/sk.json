@@ -768,11 +768,10 @@
       },
       "country": {
         "sentence": "Kde bývam: {blank}",
-        "field": "Krajina",
-        "noMatch": "Krajina sa nenašla",
         "saveFailed": "Vašu krajinu sa nepodarilo uložiť. Skúste to znova.",
         "townField": "Mesto alebo krajina",
-        "townNoMatch": "Nenašlo sa žiadne mesto ani krajina"
+        "townNoMatch": "Nenašlo sa žiadne mesto ani krajina",
+        "newsSentence": "Ukážte mi správy z miesta: {blank}"
       },
       "follow": {
         "sentence": "Chcem sledovať {blank}",
@@ -794,7 +793,7 @@
         "useThis": "Použiť toto"
       },
       "sources": {
-        "sentence": "Médiá, ktorým dôverujem {blank}",
+        "sentence": "Médiá, ktoré čítam: {blank}",
         "field": "Médium, ktoré čítate",
         "pickA11y": "Pridať {{name}} do vašich zdrojov",
         "unpickA11y": "Odstrániť {{name}} zo zdrojov"
@@ -828,9 +827,7 @@
         "line": "Mera bude tieto témy sledovať za vás",
         "thinking": "Mera hľadá témy"
       },
-      "alsoRead": {
-        "sentence": "Ďalšie miesto, ktorého správy čítam: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Tu nájdete stránku „Objavovať“."
       },
@@ -2330,11 +2327,11 @@
             "ask": "Prečo Svet nie je prispôsobený?"
           },
           "the-chips": {
-            "headline": "Jedna stránka za krajinu",
+            "headline": "Jedna stránka pre každé miesto",
             "body": "Mera vytvára stránky za vás a môžete ich zmeniť.",
             "steps": {
               "0": "Svet je prvý, pokiaľ ho nepresuniete.",
-              "1": "Potom vaša vlastná krajina a krajiny vašich miest a až potom všetky krajiny, ktoré ste pridali sami."
+              "1": "Potom vaša vlastná krajina a krajiny a mestá, ktoré ste vybrali, a až potom všetky, ktoré ste pridali sami."
             }
           },
           "the-plus-chip": {
@@ -3577,6 +3574,63 @@
       "from": "Miesto pôvodu: {blank}",
       "rent": "Miesto môjho nájomného bývania: {blank}",
       "own": "Miesto, kde mám vlastný domov: {blank}"
+    },
+    "starterHint": "Vloží začiatok vety, ktorú potom môžete dokončiť.",
+    "starterEnds": {
+      "work": {
+        "a": "zdravotná sestra",
+        "b": "učiteľka",
+        "c": "elektrikár",
+        "d": "softvérový inžinier"
+      },
+      "study": {
+        "a": "architektúra",
+        "b": "medicína",
+        "c": "právo",
+        "d": "ekonómia"
+      },
+      "commute": {
+        "a": "vlak",
+        "b": "električka",
+        "c": "bicykel",
+        "d": "autobus"
+      },
+      "club": {
+        "a": "Slovan Bratislava",
+        "b": "Sparta Praha",
+        "c": "Real Madrid",
+        "d": "Bayern Mníchov"
+      },
+      "travel": {
+        "a": "Lisabon",
+        "b": "Kjóto",
+        "c": "Kapské Mesto",
+        "d": "Mexiko"
+      },
+      "workIn": {
+        "a": "zdravotníctvo",
+        "b": "stavebníctvo",
+        "c": "Košice",
+        "d": "školstvo"
+      },
+      "from": {
+        "a": "Banská Bystrica",
+        "b": "Trenčín",
+        "c": "Michalovce",
+        "d": "Levoča"
+      },
+      "rent": {
+        "a": "Bratislava",
+        "b": "Brno",
+        "c": "Žilina",
+        "d": "Nitra"
+      },
+      "own": {
+        "a": "Trnava",
+        "b": "Prešov",
+        "c": "Poprad",
+        "d": "Zvolen"
+      }
     }
   },
   "meraAiLock": {

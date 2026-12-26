@@ -824,11 +824,10 @@
       },
       "country": {
         "sentence": "Rwy'n byw yn y wlad hon: {blank}",
-        "field": "Gwlad",
-        "noMatch": "Ni chafwyd hyd i wlad",
         "saveFailed": "Methu cadw eich gwlad. Rhowch gynnig arall arni.",
-        "townField": "Tref neu wlad",
-        "townNoMatch": "Ni chafwyd hyd i dref na gwlad"
+        "townField": "Dinas, tref neu wlad",
+        "townNoMatch": "Ni chafwyd hyd i ddinas, dref na gwlad",
+        "newsSentence": "Dangoswch newyddion o'r lle hwn i mi: {blank}"
       },
       "follow": {
         "sentence": "Rwyf eisiau dilyn {blank}",
@@ -850,7 +849,7 @@
         "useThis": "Defnyddio hwn"
       },
       "sources": {
-        "sentence": "Cyhoeddiadau rwy'n ymddiried ynddynt {blank}",
+        "sentence": "Cyhoeddiadau rwy'n eu darllen {blank}",
         "field": "Cyhoeddiad rydych yn ei ddarllen",
         "pickA11y": "Ychwanegu {{name}} at eich ffynonellau",
         "unpickA11y": "Tynnu {{name}} o'ch ffynonellau"
@@ -884,9 +883,7 @@
         "line": "Bydd Mera yn olrhain y rhain i chi",
         "thinking": "Mae Mera yn dod o hyd i bynciau"
       },
-      "alsoRead": {
-        "sentence": "Rwy'n darllen newyddion o'r wlad hon hefyd: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Fe welwch y dudalen “Archwilio” yma"
       },
@@ -2424,11 +2421,11 @@
             "ask": "Pam nad yw'r Byd wedi'i bersonoli?"
           },
           "the-chips": {
-            "headline": "Un dudalen fesul gwlad",
+            "headline": "Un dudalen fesul lle",
             "body": "Mae Mera yn creu'r tudalennau i chi, a gallwch eu newid.",
             "steps": {
               "0": "Y Byd sy'n dod gyntaf oni bai eich bod yn ei symud.",
-              "1": "Yna eich gwlad eich hun a gwledydd eich lleoedd, ac ar ôl y rheini, unrhyw wlad a ychwanegoch eich hun."
+              "1": "Yna eich gwlad eich hun a'r gwledydd a'r dinasoedd a ddewisoch, ac ar ôl y rheini, unrhyw rai a ychwanegoch eich hun."
             }
           },
           "the-plus-chip": {
@@ -3715,6 +3712,63 @@
       "from": "Y lle rwy'n dod ohono: {blank}",
       "rent": "Lleoliad y cartref rwy'n ei rentu: {blank}",
       "own": "Lleoliad y cartref rwy'n berchen arno: {blank}"
+    },
+    "starterHint": "Yn llenwi'r dechrau er mwyn i chi allu gorffen y frawddeg",
+    "starterEnds": {
+      "work": {
+        "a": "nyrs",
+        "b": "athro",
+        "c": "trydanwr",
+        "d": "peiriannydd meddalwedd"
+      },
+      "study": {
+        "a": "pensaernïaeth",
+        "b": "meddygaeth",
+        "c": "y gyfraith",
+        "d": "economeg"
+      },
+      "commute": {
+        "a": "ar y trên",
+        "b": "ar feic",
+        "c": "yn y car",
+        "d": "ar y bws"
+      },
+      "club": {
+        "a": "Wrecsam",
+        "b": "Scarlets",
+        "c": "Lerpwl",
+        "d": "Boca Juniors"
+      },
+      "travel": {
+        "a": "Llydaw",
+        "b": "Rhufain",
+        "c": "Efrog Newydd",
+        "d": "Patagonia"
+      },
+      "workIn": {
+        "a": "gofal iechyd",
+        "b": "adeiladu",
+        "c": "Aberystwyth",
+        "d": "addysg"
+      },
+      "from": {
+        "a": "Caernarfon",
+        "b": "Sir Benfro",
+        "c": "Ynys Môn",
+        "d": "Trelew"
+      },
+      "rent": {
+        "a": "Bangor",
+        "b": "Caerfyrddin",
+        "c": "Wrecsam",
+        "d": "Y Drenewydd"
+      },
+      "own": {
+        "a": "Llanelli",
+        "b": "Pwllheli",
+        "c": "Dolgellau",
+        "d": "Y Bala"
+      }
     }
   },
   "meraAiLock": {

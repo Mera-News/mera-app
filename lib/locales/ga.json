@@ -798,11 +798,10 @@
       },
       "country": {
         "sentence": "Áit a bhfuil mo chónaí: {blank}",
-        "field": "Tír",
-        "noMatch": "Níor aimsíodh tír",
         "saveFailed": "Níorbh fhéidir do thír a shábháil. Bain triail eile as.",
         "townField": "Baile nó tír",
-        "townNoMatch": "Níor aimsíodh baile ná tír"
+        "townNoMatch": "Níor aimsíodh baile ná tír",
+        "newsSentence": "Taispeáin nuacht dom ón áit seo: {blank}"
       },
       "follow": {
         "sentence": "Ba mhaith liom leanúint {blank}",
@@ -824,7 +823,7 @@
         "useThis": "Úsáid seo"
       },
       "sources": {
-        "sentence": "Foilseacháin a bhfuil muinín agam astu {blank}",
+        "sentence": "Foilseacháin a léann mé: {blank}",
         "field": "Foilseachán a léann tú",
         "pickA11y": "Cuir {{name}} le do fhoinsí",
         "unpickA11y": "Bain {{name}} de do fhoinsí"
@@ -858,9 +857,7 @@
         "line": "Rianóidh Mera iad seo duit",
         "thinking": "Tá Mera ag aimsiú topaicí"
       },
-      "alsoRead": {
-        "sentence": "Áit eile a leanaim nuacht ina leith: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Gheobhaidh tú an leathanach “Iniúch” anseo"
       },
@@ -2379,11 +2376,11 @@
             "ask": "Cén fáth nach bhfuil An Domhan pearsantaithe?"
           },
           "the-chips": {
-            "headline": "Leathanach amháin do gach tír",
+            "headline": "Leathanach amháin do gach áit",
             "body": "Tógann Mera na leathanaigh duit, agus is féidir leat iad a athrú.",
             "steps": {
               "0": "Tagann An Domhan ar dtús mura bhogann tú é.",
-              "1": "Ina dhiaidh sin do thír féin agus tíortha do shuíomh, agus tar éis sin, aon tír a chuir tú leis féin."
+              "1": "Ina dhiaidh sin do thír féin agus na tíortha agus na bailte a roghnaigh tú, agus tar éis sin, aon cheann a chuir tú féin leis."
             }
           },
           "the-plus-chip": {
@@ -3648,6 +3645,63 @@
       "from": "M’áit dhúchais: {blank}",
       "rent": "Áit an tí atá ar cíos agam: {blank}",
       "own": "Áit mo thí féin: {blank}"
+    },
+    "starterHint": "Líonann sé seo isteach an tús ionas gur féidir leat an abairt a chríochnú",
+    "starterEnds": {
+      "work": {
+        "a": "altra",
+        "b": "múinteoir",
+        "c": "leictreoir",
+        "d": "innealtóir bogearraí"
+      },
+      "study": {
+        "a": "ailtireacht",
+        "b": "leigheas",
+        "c": "dlí",
+        "d": "eacnamaíocht"
+      },
+      "commute": {
+        "a": "traein",
+        "b": "rothar",
+        "c": "carr",
+        "d": "bus"
+      },
+      "club": {
+        "a": "Shamrock Rovers",
+        "b": "Cuala",
+        "c": "Laighin",
+        "d": "Liverpool"
+      },
+      "travel": {
+        "a": "Liospóin",
+        "b": "an Róimh",
+        "c": "Páras",
+        "d": "Nua-Eabhrac"
+      },
+      "workIn": {
+        "a": "cúram sláinte",
+        "b": "tógáil",
+        "c": "oideachas",
+        "d": "miondíol"
+      },
+      "from": {
+        "a": "Gaillimh",
+        "b": "Dún na nGall",
+        "c": "Corcaigh",
+        "d": "Ciarraí"
+      },
+      "rent": {
+        "a": "Luimneach",
+        "b": "Port Láirge",
+        "c": "Sligeach",
+        "d": "Baile Átha Luain"
+      },
+      "own": {
+        "a": "Cill Chainnigh",
+        "b": "Inis",
+        "c": "Trá Lí",
+        "d": "Droichead Átha"
+      }
     }
   },
   "meraAiLock": {

@@ -738,11 +738,10 @@
       },
       "country": {
         "sentence": "Gdje živim: {blank}",
-        "field": "Država",
-        "noMatch": "Nije pronađena država",
         "saveFailed": "Nije moguće spremiti tvoju državu. Pokušaj ponovno.",
         "townField": "Mjesto ili država",
-        "townNoMatch": "Nije pronađeno nijedno mjesto ni država"
+        "townNoMatch": "Nije pronađeno nijedno mjesto ni država",
+        "newsSentence": "Pokaži mi vijesti iz: {blank}"
       },
       "follow": {
         "sentence": "Želim pratiti {blank}",
@@ -764,7 +763,7 @@
         "useThis": "Koristi ovo"
       },
       "sources": {
-        "sentence": "Izvori kojima vjerujem {blank}",
+        "sentence": "Izvori koje čitam: {blank}",
         "field": "Izvor koji čitaš",
         "pickA11y": "Dodaj {{name}} među svoje izvore",
         "unpickA11y": "Ukloni {{name}} iz svojih izvora"
@@ -798,9 +797,7 @@
         "line": "Mera će ovo pratiti umjesto tebe",
         "thinking": "Mera traži teme"
       },
-      "alsoRead": {
-        "sentence": "Još jedno mjesto čije vijesti pratim: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Ovdje ćeš pronaći stranicu „Istraži“."
       },
@@ -2281,11 +2278,11 @@
             "ask": "Zašto Svijet nije personaliziran?"
           },
           "the-chips": {
-            "headline": "Jedna stranica po zemlji",
+            "headline": "Jedna stranica po mjestu",
             "body": "Mera ti sama slaže stranice, a ti ih možeš mijenjati.",
             "steps": {
               "0": "Svijet je prvi osim ako ga ne pomakneš.",
-              "1": "Zatim tvoja zemlja i zemlje tvojih mjesta, a nakon njih sve zemlje koje si sam dodao."
+              "1": "Zatim tvoja zemlja te zemlje i mjesta koje si odabrao, a nakon njih sve što si sam dodao."
             }
           },
           "the-plus-chip": {
@@ -3506,6 +3503,63 @@
       "from": "Odakle sam: {blank}",
       "rent": "Mjesto gdje iznajmljujem dom: {blank}",
       "own": "Mjesto gdje imam vlastiti dom: {blank}"
+    },
+    "starterHint": "Upisuje početak da možeš dovršiti rečenicu",
+    "starterEnds": {
+      "work": {
+        "a": "medicinska sestra",
+        "b": "učiteljica",
+        "c": "električar",
+        "d": "programer"
+      },
+      "study": {
+        "a": "arhitektura",
+        "b": "medicina",
+        "c": "pravo",
+        "d": "ekonomija"
+      },
+      "commute": {
+        "a": "vlak",
+        "b": "bicikl",
+        "c": "tramvaj",
+        "d": "autobus"
+      },
+      "club": {
+        "a": "Dinamo Zagreb",
+        "b": "Hajduk Split",
+        "c": "Real Madrid",
+        "d": "Bayern München"
+      },
+      "travel": {
+        "a": "Dubrovnik",
+        "b": "Lisabon",
+        "c": "Kyoto",
+        "d": "Cape Town"
+      },
+      "workIn": {
+        "a": "zdravstvo",
+        "b": "građevinarstvo",
+        "c": "Osijek",
+        "d": "obrazovanje"
+      },
+      "from": {
+        "a": "iz Zagreba",
+        "b": "iz Splita",
+        "c": "iz Osijeka",
+        "d": "iz Rijeke"
+      },
+      "rent": {
+        "a": "Varaždin",
+        "b": "Pula",
+        "c": "Zadar",
+        "d": "Šibenik"
+      },
+      "own": {
+        "a": "Karlovac",
+        "b": "Slavonski Brod",
+        "c": "Makarska",
+        "d": "Čakovec"
+      }
     }
   },
   "meraAiLock": {

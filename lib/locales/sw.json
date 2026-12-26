@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Ninaishi {blank}",
-        "field": "Nchi",
-        "noMatch": "Hakuna nchi iliyopatikana",
         "saveFailed": "Imeshindwa kuhifadhi nchi yako. Jaribu tena.",
         "townField": "Mji au nchi",
-        "townNoMatch": "Hakuna mji au nchi iliyopatikana"
+        "townNoMatch": "Hakuna mji au nchi iliyopatikana",
+        "newsSentence": "Nionyeshe habari kutoka {blank}"
       },
       "follow": {
         "sentence": "Nataka kufuatilia {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Tumia hii"
       },
       "sources": {
-        "sentence": "Machapisho ninayoamini {blank}",
+        "sentence": "Machapisho ninayosoma {blank}",
         "field": "Chapisho unalosoma",
         "pickA11y": "Ongeza {{name}} kwenye vyanzo vyako",
         "unpickA11y": "Ondoa {{name}} kwenye vyanzo vyako"
@@ -768,9 +767,7 @@
         "line": "Mera itafuatilia haya kwa ajili yako",
         "thinking": "Mera inatafuta mada"
       },
-      "alsoRead": {
-        "sentence": "Pia nasoma habari kutoka {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Utapata ukurasa wa “Gundua” hapa."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Kwa nini Dunia haibinafsishwi?"
           },
           "the-chips": {
-            "headline": "Ukurasa mmoja kwa kila nchi",
+            "headline": "Ukurasa mmoja kwa kila eneo",
             "body": "Mera inatengeneza kurasa hizi kwa ajili yako, na unaweza kuzibadilisha.",
             "steps": {
               "0": "Dunia inakuja kwanza isipokuwa ukiisogeza.",
-              "1": "Kisha nchi yako mwenyewe na nchi za maeneo yako, na baada ya hizo, nchi yoyote uliyoongeza mwenyewe."
+              "1": "Kisha nchi yako mwenyewe pamoja na nchi na miji uliyochagua, na baada ya hizo, yoyote uliyoongeza mwenyewe."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Ninakotoka: {blank}",
       "rent": "Nyumba ninayopanga iko: {blank}",
       "own": "Nyumba ninayomiliki iko: {blank}"
+    },
+    "starterHint": "Inajaza mwanzo wa sentensi ili uweze kumaliza sentensi",
+    "starterEnds": {
+      "work": {
+        "a": "muuguzi",
+        "b": "mwalimu",
+        "c": "fundi umeme",
+        "d": "mhandisi wa programu"
+      },
+      "study": {
+        "a": "usanifu majengo",
+        "b": "tiba",
+        "c": "sheria",
+        "d": "uchumi"
+      },
+      "commute": {
+        "a": "treni",
+        "b": "baiskeli",
+        "c": "gari",
+        "d": "basi"
+      },
+      "club": {
+        "a": "Simba SC",
+        "b": "Yanga SC",
+        "c": "Gor Mahia",
+        "d": "Vipers SC"
+      },
+      "travel": {
+        "a": "Nairobi",
+        "b": "Mombasa",
+        "c": "Arusha",
+        "d": "Zanzibar"
+      },
+      "workIn": {
+        "a": "afya",
+        "b": "ujenzi",
+        "c": "Mwanza",
+        "d": "elimu"
+      },
+      "from": {
+        "a": "Kampala",
+        "b": "Tanga",
+        "c": "Dodoma",
+        "d": "Moshi"
+      },
+      "rent": {
+        "a": "Kisumu",
+        "b": "Eldoret",
+        "c": "Nakuru",
+        "d": "Iringa"
+      },
+      "own": {
+        "a": "Lamu",
+        "b": "Morogoro",
+        "c": "Musoma",
+        "d": "Bukoba"
+      }
     }
   },
   "meraAiLock": {

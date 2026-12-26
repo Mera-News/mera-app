@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Jetoj në {blank}",
-        "field": "Vendi",
-        "noMatch": "Nuk u gjet asnjë vend",
         "saveFailed": "Nuk mundëm ta ruajmë vendin tënd. Provo përsëri.",
         "townField": "Qyteti ose vendi",
-        "townNoMatch": "Nuk u gjet asnjë qytet ose vend"
+        "townNoMatch": "Nuk u gjet asnjë qytet ose vend",
+        "newsSentence": "Më trego lajme nga {blank}"
       },
       "follow": {
         "sentence": "Dua të ndjek {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Përdor këtë"
       },
       "sources": {
-        "sentence": "Publikimet që besoj {blank}",
+        "sentence": "Publikimet që lexoj {blank}",
         "field": "Një publikim që lexon",
         "pickA11y": "Shto {{name}} te burimet e tua",
         "unpickA11y": "Hiq {{name}} nga burimet e tua"
@@ -768,9 +767,7 @@
         "line": "Mera do t'i ndjekë këto për ty",
         "thinking": "Mera po gjen tema"
       },
-      "alsoRead": {
-        "sentence": "Lexoj lajme edhe nga {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Këtu e gjen faqen “Eksploro”."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Pse Bota nuk është e personalizuar?"
           },
           "the-chips": {
-            "headline": "Një faqe për çdo vend",
+            "headline": "Një faqe për çdo vend ose qytet",
             "body": "Mera i ndërton faqet për ty, dhe ti mund t'i ndryshosh.",
             "steps": {
               "0": "Bota vjen e para përveç nëse e zhvendos.",
-              "1": "Pastaj vendi yt dhe vendet e vendeve të tua, dhe pas tyre çdo vend që ke shtuar vetë."
+              "1": "Pastaj vendi yt dhe vendet dhe qytetet që zgjodhe, dhe pas tyre çdo vend ose qytet që ke shtuar vetë."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Origjina ime: {blank}",
       "rent": "Shtëpia që marr me qira: {blank}",
       "own": "Shtëpia që zotëroj: {blank}"
+    },
+    "starterHint": "Shton fillimin, që ta përfundosh ti fjalinë",
+    "starterEnds": {
+      "work": {
+        "a": "infermiere",
+        "b": "mësues",
+        "c": "elektricist",
+        "d": "inxhinier softueri"
+      },
+      "study": {
+        "a": "arkitekturë",
+        "b": "mjekësi",
+        "c": "drejtësi",
+        "d": "ekonomi"
+      },
+      "commute": {
+        "a": "tren",
+        "b": "biçikletë",
+        "c": "makinë",
+        "d": "autobus"
+      },
+      "club": {
+        "a": "Partizani",
+        "b": "Vllaznia",
+        "c": "Barcelona",
+        "d": "Juventus"
+      },
+      "travel": {
+        "a": "Lisbonë",
+        "b": "Kioto",
+        "c": "Kopenhagë",
+        "d": "Qyteti i Meksikos"
+      },
+      "workIn": {
+        "a": "shëndetësi",
+        "b": "ndërtim",
+        "c": "Tiranë",
+        "d": "arsim"
+      },
+      "from": {
+        "a": "Elbasan",
+        "b": "Shkodër",
+        "c": "Korçë",
+        "d": "Gjirokastër"
+      },
+      "rent": {
+        "a": "Durrës",
+        "b": "Vlorë",
+        "c": "Fier",
+        "d": "Lezhë"
+      },
+      "own": {
+        "a": "Kukës",
+        "b": "Berat",
+        "c": "Sarandë",
+        "d": "Pogradec"
+      }
     }
   },
   "meraAiLock": {

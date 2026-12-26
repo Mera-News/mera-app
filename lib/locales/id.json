@@ -329,11 +329,10 @@
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
-        "field": "Negara",
-        "noMatch": "Negara tidak ditemukan",
         "saveFailed": "Tidak dapat menyimpan negara Anda. Coba lagi.",
         "townField": "Kota atau negara",
-        "townNoMatch": "Kota atau negara tidak ditemukan"
+        "townNoMatch": "Kota atau negara tidak ditemukan",
+        "newsSentence": "Tampilkan berita dari {blank}"
       },
       "follow": {
         "sentence": "Saya ingin mengikuti {blank}",
@@ -355,7 +354,7 @@
         "useThis": "Pakai ini"
       },
       "sources": {
-        "sentence": "Penerbit yang saya percayai {blank}",
+        "sentence": "Media yang saya baca {blank}",
         "field": "Publikasi yang Anda baca",
         "pickA11y": "Tambahkan {{name}} ke sumber Anda",
         "unpickA11y": "Hapus {{name}} dari sumber Anda"
@@ -389,9 +388,7 @@
         "line": "Mera akan memantau ini untuk Anda",
         "thinking": "Mera sedang mencari topik"
       },
-      "alsoRead": {
-        "sentence": "Saya juga membaca berita dari {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Halaman “Jelajahi” ada di sini."
       },
@@ -2082,11 +2079,11 @@
             "ask": "Mengapa Dunia tidak dipersonalisasi?"
           },
           "the-chips": {
-            "headline": "Satu halaman per negara",
+            "headline": "Satu halaman per tempat",
             "body": "Mera membuat halamannya untuk Anda, dan Anda bisa mengubahnya.",
             "steps": {
               "0": "Dunia selalu di urutan pertama kecuali Anda memindahkannya.",
-              "1": "Lalu negara Anda sendiri dan negara dari tempat Anda, dan setelah itu, negara mana pun yang Anda tambahkan sendiri."
+              "1": "Lalu negara Anda sendiri dan negara serta kota yang Anda pilih, dan setelah itu, negara atau kota mana pun yang Anda tambahkan sendiri."
             }
           },
           "the-plus-chip": {
@@ -3409,6 +3406,63 @@
       "from": "Saya berasal dari {blank}",
       "rent": "Saya menyewa rumah di {blank}",
       "own": "Saya punya rumah sendiri di {blank}"
+    },
+    "starterHint": "Mengisi awal kalimat agar Anda bisa melengkapinya",
+    "starterEnds": {
+      "work": {
+        "a": "perawat",
+        "b": "guru",
+        "c": "teknisi listrik",
+        "d": "insinyur perangkat lunak"
+      },
+      "study": {
+        "a": "arsitektur",
+        "b": "kedokteran",
+        "c": "hukum",
+        "d": "ekonomi"
+      },
+      "commute": {
+        "a": "kereta",
+        "b": "sepeda",
+        "c": "motor",
+        "d": "bus"
+      },
+      "club": {
+        "a": "Persija Jakarta",
+        "b": "Persib Bandung",
+        "c": "Johor Darul Ta'zim",
+        "d": "Real Madrid"
+      },
+      "travel": {
+        "a": "Bali",
+        "b": "Yogyakarta",
+        "c": "Tokyo",
+        "d": "Kuala Lumpur"
+      },
+      "workIn": {
+        "a": "bidang kesehatan",
+        "b": "bidang konstruksi",
+        "c": "Surabaya",
+        "d": "bidang pendidikan"
+      },
+      "from": {
+        "a": "Medan",
+        "b": "Makassar",
+        "c": "Palembang",
+        "d": "Kuching"
+      },
+      "rent": {
+        "a": "Bandung",
+        "b": "Semarang",
+        "c": "Malang",
+        "d": "Denpasar"
+      },
+      "own": {
+        "a": "Solo",
+        "b": "Padang",
+        "c": "Batam",
+        "d": "Pontianak"
+      }
     }
   },
   "meraAiLock": {

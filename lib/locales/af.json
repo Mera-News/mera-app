@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Ek woon in {blank}",
-        "field": "Land",
-        "noMatch": "Geen land gevind nie",
         "saveFailed": "Kon nie jou land stoor nie. Probeer weer.",
-        "townField": "Dorp of land",
-        "townNoMatch": "Geen dorp of land gevind nie"
+        "townField": "Stad of land",
+        "townNoMatch": "Geen stad of land gevind nie",
+        "newsSentence": "Wys my nuus uit {blank}"
       },
       "follow": {
         "sentence": "Ek wil {blank} volg",
@@ -734,7 +733,7 @@
         "useThis": "Gebruik hierdie"
       },
       "sources": {
-        "sentence": "Publikasies wat ek vertrou {blank}",
+        "sentence": "Publikasies wat ek lees {blank}",
         "field": "'n Publikasie wat jy lees",
         "pickA11y": "Voeg {{name}} by jou bronne",
         "unpickA11y": "Verwyder {{name}} uit jou bronne"
@@ -768,9 +767,7 @@
         "line": "Mera sal hierdie vir jou dophou",
         "thinking": "Mera soek onderwerpe"
       },
-      "alsoRead": {
-        "sentence": "Ek lees ook nuus uit {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Hier vind jy die bladsy “Verken”"
       },
@@ -2232,11 +2229,11 @@
             "ask": "Waarom is Wêreld nie gepersonaliseer nie?"
           },
           "the-chips": {
-            "headline": "Een bladsy per land",
+            "headline": "Een bladsy per plek",
             "body": "Mera bou die bladsye vir jou, en jy kan dit verander.",
             "steps": {
               "0": "Wêreld kom eerste tensy jy dit skuif.",
-              "1": "Dan jou eie land en die lande van jou plekke, en ná daardie enige land wat jy self bygevoeg het."
+              "1": "Dan jou eie land en die lande en dorpe wat jy gekies het, en ná daardie enige wat jy self bygevoeg het."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Waar ek vandaan kom: {blank}",
       "rent": "Waar ek 'n huis huur: {blank}",
       "own": "Waar ek 'n huis besit: {blank}"
+    },
+    "starterHint": "Vul die begin in sodat jy die sin kan voltooi",
+    "starterEnds": {
+      "work": {
+        "a": "verpleegster",
+        "b": "onderwyser",
+        "c": "elektrisiën",
+        "d": "sagteware-ingenieur"
+      },
+      "study": {
+        "a": "argitektuur",
+        "b": "medisyne",
+        "c": "regte",
+        "d": "ekonomie"
+      },
+      "commute": {
+        "a": "trein",
+        "b": "fiets",
+        "c": "motor",
+        "d": "bus"
+      },
+      "club": {
+        "a": "Kaizer Chiefs",
+        "b": "Orlando Pirates",
+        "c": "Ajax",
+        "d": "Arsenal"
+      },
+      "travel": {
+        "a": "Lissabon",
+        "b": "Kyoto",
+        "c": "Kaapstad",
+        "d": "Mexikostad"
+      },
+      "workIn": {
+        "a": "gesondheidsorg",
+        "b": "konstruksie",
+        "c": "Johannesburg",
+        "d": "onderwys"
+      },
+      "from": {
+        "a": "Stellenbosch",
+        "b": "Bloemfontein",
+        "c": "Gqeberha",
+        "d": "Mbombela"
+      },
+      "rent": {
+        "a": "George",
+        "b": "Paarl",
+        "c": "Middelburg",
+        "d": "Potchefstroom"
+      },
+      "own": {
+        "a": "Pietermaritzburg",
+        "b": "Mosselbaai",
+        "c": "Worcester",
+        "d": "Upington"
+      }
     }
   },
   "meraAiLock": {

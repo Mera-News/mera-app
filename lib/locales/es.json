@@ -360,11 +360,10 @@
       },
       "country": {
         "sentence": "Vivo en {blank}",
-        "field": "País",
-        "noMatch": "No se encontró ningún país",
         "saveFailed": "No pudimos guardar tu país. Inténtalo de nuevo.",
         "townField": "Ciudad o país",
-        "townNoMatch": "No se encontró ninguna ciudad ni ningún país"
+        "townNoMatch": "No se encontró ninguna ciudad ni ningún país",
+        "newsSentence": "Muéstrame noticias de {blank}"
       },
       "follow": {
         "sentence": "Quiero seguir {blank}",
@@ -386,7 +385,7 @@
         "useThis": "Usar esta"
       },
       "sources": {
-        "sentence": "Publicaciones en las que confío {blank}",
+        "sentence": "Publicaciones que leo: {blank}",
         "field": "Una publicación que lees",
         "pickA11y": "Añadir {{name}} a tus fuentes",
         "unpickA11y": "Quitar {{name}} de tus fuentes"
@@ -420,9 +419,7 @@
         "line": "Mera seguirá estos temas por ti",
         "thinking": "Mera está buscando temas"
       },
-      "alsoRead": {
-        "sentence": "También leo noticias de {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Aquí encontrarás la página «Explorar»"
       },
@@ -2148,11 +2145,11 @@
             "ask": "¿Por qué Mundo no está personalizado?"
           },
           "the-chips": {
-            "headline": "Una página por país",
+            "headline": "Una página por lugar",
             "body": "Mera arma las páginas por ti, y puedes cambiarlas.",
             "steps": {
               "0": "Mundo va primero, a menos que lo muevas.",
-              "1": "Después tu propio país y los países de tus lugares, y luego cualquier país que hayas agregado tú."
+              "1": "Después tu propio país y los países y ciudades que elegiste, y luego cualquier lugar que hayas agregado tú."
             }
           },
           "the-plus-chip": {
@@ -3503,6 +3500,63 @@
       "from": "De dónde soy: {blank}",
       "rent": "Alquilo una vivienda en: {blank}",
       "own": "Tengo una vivienda en propiedad en: {blank}"
+    },
+    "starterHint": "Rellena el inicio para que puedas terminar la frase",
+    "starterEnds": {
+      "work": {
+        "a": "enfermera",
+        "b": "profesor",
+        "c": "electricista",
+        "d": "ingeniero de software"
+      },
+      "study": {
+        "a": "arquitectura",
+        "b": "medicina",
+        "c": "derecho",
+        "d": "economía"
+      },
+      "commute": {
+        "a": "tren",
+        "b": "bici",
+        "c": "coche",
+        "d": "autobús"
+      },
+      "club": {
+        "a": "el Real Madrid",
+        "b": "Boca Juniors",
+        "c": "el Club América",
+        "d": "Colo-Colo"
+      },
+      "travel": {
+        "a": "Lisboa",
+        "b": "Roma",
+        "c": "Kioto",
+        "d": "Cartagena de Indias"
+      },
+      "workIn": {
+        "a": "salud",
+        "b": "construcción",
+        "c": "Sevilla",
+        "d": "educación"
+      },
+      "from": {
+        "a": "Córdoba",
+        "b": "Guadalajara",
+        "c": "Monterrey",
+        "d": "Quito"
+      },
+      "rent": {
+        "a": "Málaga",
+        "b": "Bogotá",
+        "c": "Medellín",
+        "d": "Madrid"
+      },
+      "own": {
+        "a": "Zaragoza",
+        "b": "Lima",
+        "c": "Puebla",
+        "d": "Valladolid"
+      }
     }
   },
   "meraAiLock": {

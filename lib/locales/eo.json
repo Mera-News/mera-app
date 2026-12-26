@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Mi loĝas en {blank}",
-        "field": "Lando",
-        "noMatch": "Neniu lando trovita",
         "saveFailed": "Ne eblis konservi vian landon. Provu denove.",
         "townField": "Urbo aŭ lando",
-        "townNoMatch": "Neniu urbo aŭ lando trovita"
+        "townNoMatch": "Neniu urbo aŭ lando trovita",
+        "newsSentence": "Montru al mi novaĵojn el {blank}"
       },
       "follow": {
         "sentence": "Mi volas sekvi {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Uzi ĉi tion"
       },
       "sources": {
-        "sentence": "Gazetoj, kiujn mi fidas {blank}",
+        "sentence": "Gazetoj, kiujn mi legas {blank}",
         "field": "Gazeto, kiun vi legas",
         "pickA11y": "Aldoni {{name}} al viaj fontoj",
         "unpickA11y": "Forigi {{name}} el viaj fontoj"
@@ -768,9 +767,7 @@
         "line": "Mera spuros ĉi tiujn por vi",
         "thinking": "Mera serĉas temojn"
       },
-      "alsoRead": {
-        "sentence": "Mi ankaŭ legas novaĵojn el {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Vi trovos la paĝon “Esplori” ĉi tie."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Kial Mondo ne estas persone adaptita?"
           },
           "the-chips": {
-            "headline": "Unu paĝo por ĉiu lando",
+            "headline": "Unu paĝo por ĉiu loko",
             "body": "Mera kreas la paĝojn por vi, kaj vi povas ŝanĝi ilin.",
             "steps": {
               "0": "Mondo venas unue, krom se vi movas ĝin.",
-              "1": "Poste via propra lando kaj la landoj de viaj lokoj, kaj post tiuj, ĉiu lando, kiun vi mem aldonis."
+              "1": "Poste via propra lando kaj la landoj kaj urboj, kiujn vi elektis, kaj post tiuj, ĉiu loko, kiun vi mem aldonis."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Mi devenas el {blank}",
       "rent": "Mi lupagas hejmon en {blank}",
       "own": "Mi posedas hejmon en {blank}"
+    },
+    "starterHint": "Enmetas la komencon, por ke vi povu fini la frazon",
+    "starterEnds": {
+      "work": {
+        "a": "flegistino",
+        "b": "instruisto",
+        "c": "elektristo",
+        "d": "programisto"
+      },
+      "study": {
+        "a": "arkitekturo",
+        "b": "medicino",
+        "c": "juro",
+        "d": "ekonomiko"
+      },
+      "commute": {
+        "a": "trajno",
+        "b": "biciklo",
+        "c": "aŭto",
+        "d": "buso"
+      },
+      "club": {
+        "a": "Ajax",
+        "b": "Arsenal",
+        "c": "FC Barcelona",
+        "d": "Mumbai Indians"
+      },
+      "travel": {
+        "a": "Lisbono",
+        "b": "Kioto",
+        "c": "Kaburbo",
+        "d": "Meksikurbo"
+      },
+      "workIn": {
+        "a": "sanservo",
+        "b": "konstruado",
+        "c": "Roterdamo",
+        "d": "edukado"
+      },
+      "from": {
+        "a": "Groningeno",
+        "b": "Glasgovo",
+        "c": "Lagoso",
+        "d": "Keralo"
+      },
+      "rent": {
+        "a": "Utrehto",
+        "b": "Berlino",
+        "c": "Dublino",
+        "d": "Toronto"
+      },
+      "own": {
+        "a": "Porto",
+        "b": "Leeds",
+        "c": "Antverpeno",
+        "d": "Puneo"
+      }
     }
   },
   "meraAiLock": {

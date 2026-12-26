@@ -798,11 +798,10 @@
       },
       "country": {
         "sentence": "Fejn ngħix: {blank}",
-        "field": "Pajjiż",
-        "noMatch": "Ma nstab l-ebda pajjiż",
         "saveFailed": "Ma stajniex nisalvaw il-pajjiż tiegħek. Erġa' pprova.",
         "townField": "Belt jew pajjiż",
-        "townNoMatch": "Ma nstabet l-ebda belt jew pajjiż"
+        "townNoMatch": "Ma nstabet l-ebda belt jew pajjiż",
+        "newsSentence": "Urini aħbarijiet minn: {blank}"
       },
       "follow": {
         "sentence": "Nixtieq nissegwi {blank}",
@@ -824,7 +823,7 @@
         "useThis": "Uża dan"
       },
       "sources": {
-        "sentence": "Pubblikazzjonijiet li nafdaw {blank}",
+        "sentence": "Pubblikazzjonijiet li naqra {blank}",
         "field": "Pubblikazzjoni li taqra",
         "pickA11y": "Żid lil {{name}} fis-sorsi tiegħek",
         "unpickA11y": "Neħħi lil {{name}} mis-sorsi tiegħek"
@@ -858,9 +857,7 @@
         "line": "Mera se tkompli tara dawn għalik",
         "thinking": "Mera qed tfittex suġġetti"
       },
-      "alsoRead": {
-        "sentence": "Naqra wkoll aħbarijiet minn: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Hawnhekk issib il-paġna “Esplora”."
       },
@@ -2379,11 +2376,11 @@
             "ask": "Għaliex Dinja mhijiex personalizzata?"
           },
           "the-chips": {
-            "headline": "Paġna waħda għal kull pajjiż",
+            "headline": "Paġna waħda għal kull post",
             "body": "Mera tibni l-paġni għalik, u tista' tbiddilhom.",
             "steps": {
               "0": "Dinja tiġi l-ewwel sakemm ma tbiddilhiex il-post.",
-              "1": "Imbagħad il-pajjiż tiegħek stess u l-pajjiżi tal-postijiet tiegħek, u wara dawn, kull pajjiż li żidt int."
+              "1": "Imbagħad il-pajjiż tiegħek stess u l-pajjiżi u l-ibliet li għażilt, u wara dawn, kull post li żidt int."
             }
           },
           "the-plus-chip": {
@@ -3648,6 +3645,63 @@
       "from": "Jien minn {blank}",
       "rent": "Il-lokalità tad-dar li nikri: {blank}",
       "own": "Il-lokalità tad-dar li nippossjedi: {blank}"
+    },
+    "starterHint": "Jimla l-bidu biex tkun tista' tlesti s-sentenza",
+    "starterEnds": {
+      "work": {
+        "a": "infermier",
+        "b": "għalliem",
+        "c": "elettriċista",
+        "d": "inġinier tas-softwer"
+      },
+      "study": {
+        "a": "arkitettura",
+        "b": "mediċina",
+        "c": "liġi",
+        "d": "ekonomija"
+      },
+      "commute": {
+        "a": "karozza tal-linja",
+        "b": "rota",
+        "c": "karozza",
+        "d": "mutur"
+      },
+      "club": {
+        "a": "Ħamrun Spartans",
+        "b": "Hibernians",
+        "c": "Floriana FC",
+        "d": "Juventus"
+      },
+      "travel": {
+        "a": "Ruma",
+        "b": "Londra",
+        "c": "Katanja",
+        "d": "Brussell"
+      },
+      "workIn": {
+        "a": "saħħa",
+        "b": "kostruzzjoni",
+        "c": "Ħal Qormi",
+        "d": "edukazzjoni"
+      },
+      "from": {
+        "a": "Birkirkara",
+        "b": "Għawdex",
+        "c": "Marsaskala",
+        "d": "Ħaż-Żebbuġ"
+      },
+      "rent": {
+        "a": "Tas-Sliema",
+        "b": "San Ġiljan",
+        "c": "Il-Gżira",
+        "d": "L-Imsida"
+      },
+      "own": {
+        "a": "Il-Mosta",
+        "b": "In-Naxxar",
+        "c": "Ħ'Attard",
+        "d": "Iż-Żurrieq"
+      }
     }
   },
   "meraAiLock": {

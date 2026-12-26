@@ -682,11 +682,10 @@
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",
-        "field": "Negara",
-        "noMatch": "Tiada negara ditemui",
         "saveFailed": "Tidak dapat menyimpan negara anda. Cuba lagi.",
         "townField": "Bandar atau negara",
-        "townNoMatch": "Tiada bandar atau negara ditemui"
+        "townNoMatch": "Tiada bandar atau negara ditemui",
+        "newsSentence": "Tunjukkan berita dari {blank}"
       },
       "follow": {
         "sentence": "Saya mahu mengikuti {blank}",
@@ -708,7 +707,7 @@
         "useThis": "Guna ini"
       },
       "sources": {
-        "sentence": "Penerbitan yang saya percaya {blank}",
+        "sentence": "Penerbitan yang saya baca {blank}",
         "field": "Penerbitan yang anda baca",
         "pickA11y": "Tambah {{name}} ke sumber anda",
         "unpickA11y": "Buang {{name}} daripada sumber anda"
@@ -742,9 +741,7 @@
         "line": "Mera akan menjejaki ini untuk anda",
         "thinking": "Mera sedang mencari topik"
       },
-      "alsoRead": {
-        "sentence": "Saya juga membaca berita dari {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Anda akan jumpa halaman \"Teroka\" di sini."
       },
@@ -2187,11 +2184,11 @@
             "ask": "Mengapa Dunia tidak diperibadikan?"
           },
           "the-chips": {
-            "headline": "Satu halaman bagi setiap negara",
+            "headline": "Satu halaman bagi setiap tempat",
             "body": "Mera membina halaman untuk anda, dan anda boleh mengubahnya.",
             "steps": {
               "0": "Dunia datang dahulu melainkan anda mengalihkannya.",
-              "1": "Kemudian negara anda sendiri dan negara tempat-tempat anda, dan selepas itu, mana-mana negara yang anda tambah sendiri."
+              "1": "Kemudian negara anda sendiri dan negara serta bandar yang anda pilih, dan selepas itu, mana-mana tempat yang anda tambah sendiri."
             }
           },
           "the-plus-chip": {
@@ -3368,6 +3365,63 @@
       "from": "Saya berasal dari {blank}",
       "rent": "Saya menyewa rumah di {blank}",
       "own": "Saya memiliki rumah di {blank}"
+    },
+    "starterHint": "Mengisi permulaan ayat supaya anda boleh melengkapkannya",
+    "starterEnds": {
+      "work": {
+        "a": "jururawat",
+        "b": "guru",
+        "c": "juruelektrik",
+        "d": "jurutera perisian"
+      },
+      "study": {
+        "a": "seni bina",
+        "b": "perubatan",
+        "c": "undang-undang",
+        "d": "ekonomi"
+      },
+      "commute": {
+        "a": "kereta api",
+        "b": "basikal",
+        "c": "kereta",
+        "d": "bas"
+      },
+      "club": {
+        "a": "Liverpool",
+        "b": "Persija Jakarta",
+        "c": "Johor Darul Ta'zim",
+        "d": "Barcelona"
+      },
+      "travel": {
+        "a": "Kuala Lumpur",
+        "b": "Bali",
+        "c": "Kyoto",
+        "d": "Lisbon"
+      },
+      "workIn": {
+        "a": "penjagaan kesihatan",
+        "b": "pembinaan",
+        "c": "Ipoh",
+        "d": "pendidikan"
+      },
+      "from": {
+        "a": "Melaka",
+        "b": "Kota Kinabalu",
+        "c": "Medan",
+        "d": "Kelantan"
+      },
+      "rent": {
+        "a": "Shah Alam",
+        "b": "Seremban",
+        "c": "Bandung",
+        "d": "Surabaya"
+      },
+      "own": {
+        "a": "Johor Bahru",
+        "b": "Petaling Jaya",
+        "c": "Yogyakarta",
+        "d": "Malang"
+      }
     }
   },
   "meraAiLock": {

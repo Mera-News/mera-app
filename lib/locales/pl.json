@@ -395,11 +395,10 @@
       },
       "country": {
         "sentence": "Miejsce zamieszkania: {blank}",
-        "field": "Kraj",
-        "noMatch": "Nie znaleziono kraju",
         "saveFailed": "Nie udało się zapisać Twojego kraju. Spróbuj ponownie.",
         "townField": "Miasto lub kraj",
-        "townNoMatch": "Nie znaleziono miasta ani kraju"
+        "townNoMatch": "Nie znaleziono miasta ani kraju",
+        "newsSentence": "Pokaż wiadomości z miejsca: {blank}"
       },
       "follow": {
         "sentence": "Chcę śledzić {blank}",
@@ -421,7 +420,7 @@
         "useThis": "Użyj tego"
       },
       "sources": {
-        "sentence": "Wydawcy, którym ufam {blank}",
+        "sentence": "Portale, które czytam: {blank}",
         "field": "Wydawca, którego czytasz",
         "pickA11y": "Dodaj {{name}} do swoich źródeł",
         "unpickA11y": "Usuń {{name}} ze swoich źródeł"
@@ -455,9 +454,7 @@
         "line": "Mera będzie śledzić te tematy dla Ciebie",
         "thinking": "Mera szuka tematów"
       },
-      "alsoRead": {
-        "sentence": "Inne miejsce, z którego czytam wiadomości: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Tutaj znajdziesz stronę „Odkrywaj”."
       },
@@ -2205,11 +2202,11 @@
             "ask": "Dlaczego Świat nie jest spersonalizowany?"
           },
           "the-chips": {
-            "headline": "Jedna strona na kraj",
+            "headline": "Jedna strona na miejsce",
             "body": "Mera tworzy strony za ciebie, a ty możesz je zmieniać.",
             "steps": {
               "0": "Świat jest pierwszy, dopóki go nie przesuniesz.",
-              "1": "Potem twój kraj i kraje twoich miejsc, a po nich każdy kraj, który dodałeś sam."
+              "1": "Potem twój kraj i wybrane przez ciebie kraje i miasta, a po nich te, które dodałeś sam."
             }
           },
           "the-plus-chip": {
@@ -3587,6 +3584,63 @@
       "from": "Moje miejsce pochodzenia: {blank}",
       "rent": "Lokalizacja wynajmowanego mieszkania: {blank}",
       "own": "Lokalizacja mieszkania na własność: {blank}"
+    },
+    "starterHint": "Wstawia początek zdania, aby można było je samodzielnie dokończyć",
+    "starterEnds": {
+      "work": {
+        "a": "pielęgniarka",
+        "b": "nauczyciel",
+        "c": "elektryk",
+        "d": "programista"
+      },
+      "study": {
+        "a": "architektura",
+        "b": "medycyna",
+        "c": "prawo",
+        "d": "ekonomia"
+      },
+      "commute": {
+        "a": "pociąg",
+        "b": "rower",
+        "c": "samochód",
+        "d": "autobus"
+      },
+      "club": {
+        "a": "Legia Warszawa",
+        "b": "Lech Poznań",
+        "c": "Wisła Kraków",
+        "d": "Górnik Zabrze"
+      },
+      "travel": {
+        "a": "Rzym",
+        "b": "Lizbona",
+        "c": "Kioto",
+        "d": "Kapsztad"
+      },
+      "workIn": {
+        "a": "opieka zdrowotna",
+        "b": "budownictwo",
+        "c": "Gdańsk",
+        "d": "edukacja"
+      },
+      "from": {
+        "a": "Poznań",
+        "b": "Wrocław",
+        "c": "Lublin",
+        "d": "Podlasie"
+      },
+      "rent": {
+        "a": "Kraków",
+        "b": "Łódź",
+        "c": "Gdynia",
+        "d": "Katowice"
+      },
+      "own": {
+        "a": "Sopot",
+        "b": "Toruń",
+        "c": "Białystok",
+        "d": "Szczecin"
+      }
     }
   },
   "meraAiLock": {

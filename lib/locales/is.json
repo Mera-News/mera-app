@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Ég bý í: {blank}",
-        "field": "Land",
-        "noMatch": "Ekkert land fannst",
         "saveFailed": "Tókst ekki að vista landið þitt. Reyndu aftur.",
         "townField": "Bær eða land",
-        "townNoMatch": "Hvorki bær né land fannst"
+        "townNoMatch": "Hvorki bær né land fannst",
+        "newsSentence": "Sýndu mér fréttir frá: {blank}"
       },
       "follow": {
         "sentence": "Ég vil fylgjast með {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Nota þetta"
       },
       "sources": {
-        "sentence": "Fjölmiðlar sem ég treysti {blank}",
+        "sentence": "Fjölmiðlar sem ég les: {blank}",
         "field": "Miðill sem þú lest",
         "pickA11y": "Bæta {{name}} við heimildir þínar",
         "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum"
@@ -768,9 +767,7 @@
         "line": "Mera mun fylgjast með þessu fyrir þig",
         "thinking": "Mera er að finna efni"
       },
-      "alsoRead": {
-        "sentence": "Annar staður sem ég les fréttir frá: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Þú finnur „Skoða“ hér."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Af hverju er Heimurinn ekki sérsniðinn?"
           },
           "the-chips": {
-            "headline": "Ein síða fyrir hvert land",
+            "headline": "Ein síða fyrir hvern stað",
             "body": "Mera býr síðurnar til fyrir þig og þú getur breytt þeim.",
             "steps": {
               "0": "Heimurinn kemur fyrst nema þú færir hann.",
-              "1": "Síðan land þitt og lönd staðanna þinna, og á eftir þeim þau lönd sem þú hefur bætt við handvirkt."
+              "1": "Síðan land þitt og löndin og bæirnir sem þú valdir, og á eftir þeim þeir staðir sem þú hefur bætt við handvirkt."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Uppruni: {blank}",
       "rent": "Staðsetning leiguhúsnæðisins míns: {blank}",
       "own": "Mitt eigið heimili: {blank}"
+    },
+    "starterHint": "Setur upphafið inn svo þú getir klárað setninguna",
+    "starterEnds": {
+      "work": {
+        "a": "hjúkrunarfræðingur",
+        "b": "kennari",
+        "c": "rafvirki",
+        "d": "hugbúnaðarverkfræðingur"
+      },
+      "study": {
+        "a": "arkitektúr",
+        "b": "læknisfræði",
+        "c": "lögfræði",
+        "d": "hagfræði"
+      },
+      "commute": {
+        "a": "rafhlaupahjól",
+        "b": "hjól",
+        "c": "bíll",
+        "d": "strætó"
+      },
+      "club": {
+        "a": "Valur",
+        "b": "Liverpool",
+        "c": "Breiðablik",
+        "d": "Real Madrid"
+      },
+      "travel": {
+        "a": "Lissabon",
+        "b": "Kýótó",
+        "c": "Höfðaborg",
+        "d": "Mexíkóborg"
+      },
+      "workIn": {
+        "a": "heilbrigðisþjónusta",
+        "b": "byggingariðnaður",
+        "c": "Akureyri",
+        "d": "menntun"
+      },
+      "from": {
+        "a": "Ísafjörður",
+        "b": "Selfoss",
+        "c": "Egilsstaðir",
+        "d": "Seyðisfjörður"
+      },
+      "rent": {
+        "a": "Reykjavík",
+        "b": "Hafnarfjörður",
+        "c": "Kópavogur",
+        "d": "Keflavík"
+      },
+      "own": {
+        "a": "Húsavík",
+        "b": "Akranes",
+        "c": "Vestmannaeyjar",
+        "d": "Ólafsvík"
+      }
     }
   },
   "meraAiLock": {

@@ -738,11 +738,10 @@
       },
       "country": {
         "sentence": "Locuiesc în {blank}",
-        "field": "Țară",
-        "noMatch": "Nu am găsit nicio țară",
         "saveFailed": "Nu am putut salva țara. Încearcă din nou.",
         "townField": "Oraș sau țară",
-        "townNoMatch": "Nu am găsit niciun oraș sau nicio țară"
+        "townNoMatch": "Nu am găsit niciun oraș sau nicio țară",
+        "newsSentence": "Arată-mi știri din {blank}"
       },
       "follow": {
         "sentence": "Vreau să urmăresc {blank}",
@@ -764,7 +763,7 @@
         "useThis": "Folosește asta"
       },
       "sources": {
-        "sentence": "Publicații în care am încredere {blank}",
+        "sentence": "Publicații pe care le citesc: {blank}",
         "field": "O publicație pe care o citești",
         "pickA11y": "Adaugă {{name}} la sursele tale",
         "unpickA11y": "Elimină {{name}} din sursele tale"
@@ -798,9 +797,7 @@
         "line": "Mera va urmări acestea pentru tine",
         "thinking": "Mera caută subiecte"
       },
-      "alsoRead": {
-        "sentence": "Citesc și știri din {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Aici găsești pagina „Explorează”."
       },
@@ -2281,11 +2278,11 @@
             "ask": "De ce Lumea nu este personalizată?"
           },
           "the-chips": {
-            "headline": "O pagină pentru fiecare țară",
+            "headline": "O pagină pentru fiecare loc",
             "body": "Mera îți construiește paginile, iar tu le poți schimba.",
             "steps": {
               "0": "Lumea vine prima, dacă nu o muți tu.",
-              "1": "Apoi propria ta țară și țările locurilor tale, iar după acestea orice țară adăugată de tine."
+              "1": "Apoi propria ta țară și țările și orașele pe care le-ai ales, iar după acestea orice ai adăugat tu."
             }
           },
           "the-plus-chip": {
@@ -3506,6 +3503,63 @@
       "from": "Sunt din {blank}",
       "rent": "Închiriez o locuință în {blank}",
       "own": "Am o casă proprie în {blank}"
+    },
+    "starterHint": "Completează începutul ca să poți termina propoziția",
+    "starterEnds": {
+      "work": {
+        "a": "asistentă medicală",
+        "b": "profesor",
+        "c": "electrician",
+        "d": "programator"
+      },
+      "study": {
+        "a": "arhitectură",
+        "b": "medicină",
+        "c": "drept",
+        "d": "economie"
+      },
+      "commute": {
+        "a": "cu trenul",
+        "b": "cu bicicleta",
+        "c": "cu mașina",
+        "d": "cu autobuzul"
+      },
+      "club": {
+        "a": "Real Madrid",
+        "b": "Bayern München",
+        "c": "CFR Cluj",
+        "d": "Zimbru Chișinău"
+      },
+      "travel": {
+        "a": "Italia",
+        "b": "Grecia",
+        "c": "Spania",
+        "d": "Austria"
+      },
+      "workIn": {
+        "a": "sănătate",
+        "b": "construcții",
+        "c": "educație",
+        "d": "Craiova"
+      },
+      "from": {
+        "a": "Brașov",
+        "b": "Iași",
+        "c": "Oradea",
+        "d": "Suceava"
+      },
+      "rent": {
+        "a": "Constanța",
+        "b": "Timișoara",
+        "c": "Ploiești",
+        "d": "Cluj-Napoca"
+      },
+      "own": {
+        "a": "Sibiu",
+        "b": "Galați",
+        "c": "Pitești",
+        "d": "Bistrița"
+      }
     }
   },
   "meraAiLock": {

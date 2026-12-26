@@ -330,11 +330,10 @@
       },
       "country": {
         "sentence": "Tôi sống ở {blank}",
-        "field": "Quốc gia",
-        "noMatch": "Không tìm thấy quốc gia nào",
         "saveFailed": "Ứng dụng chưa thể lưu quốc gia của bạn. Hãy thử lại.",
         "townField": "Thành phố hoặc quốc gia",
-        "townNoMatch": "Không tìm thấy thành phố hoặc quốc gia nào"
+        "townNoMatch": "Không tìm thấy thành phố hoặc quốc gia nào",
+        "newsSentence": "Cho tôi xem tin tức từ {blank}"
       },
       "follow": {
         "sentence": "Tôi muốn theo dõi {blank}",
@@ -356,7 +355,7 @@
         "useThis": "Dùng cái này"
       },
       "sources": {
-        "sentence": "Các báo tôi tin cậy {blank}",
+        "sentence": "Các báo tôi đọc {blank}",
         "field": "Một báo bạn đọc",
         "pickA11y": "Thêm {{name}} vào nguồn của bạn",
         "unpickA11y": "Xóa {{name}} khỏi nguồn của bạn"
@@ -390,9 +389,7 @@
         "line": "Mera sẽ theo dõi những mục này cho bạn",
         "thinking": "Mera đang tìm chủ đề"
       },
-      "alsoRead": {
-        "sentence": "Tôi cũng đọc tin tức từ {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Bạn sẽ tìm thấy trang “Khám phá” ở đây."
       },
@@ -2085,11 +2082,11 @@
             "ask": "Vì sao Thế giới không được cá nhân hóa?"
           },
           "the-chips": {
-            "headline": "Mỗi quốc gia một trang",
+            "headline": "Mỗi địa điểm một trang",
             "body": "Mera tạo các trang cho bạn, và bạn có thể thay đổi chúng.",
             "steps": {
               "0": "Thế giới luôn đứng đầu trừ khi bạn di chuyển nó.",
-              "1": "Tiếp theo là quốc gia của bạn và các quốc gia của những địa điểm bạn đã thêm, rồi đến những quốc gia bạn tự thêm."
+              "1": "Tiếp theo là quốc gia của bạn và các quốc gia và thành phố bạn đã chọn, rồi đến những địa điểm bạn tự thêm."
             }
           },
           "the-plus-chip": {
@@ -3412,6 +3409,63 @@
       "from": "Tôi đến từ {blank}",
       "rent": "Tôi thuê nhà ở {blank}",
       "own": "Tôi có nhà riêng ở {blank}"
+    },
+    "starterHint": "Điền phần đầu câu để bạn có thể hoàn thành câu",
+    "starterEnds": {
+      "work": {
+        "a": "y tá",
+        "b": "giáo viên",
+        "c": "thợ điện",
+        "d": "kỹ sư phần mềm"
+      },
+      "study": {
+        "a": "kiến trúc",
+        "b": "y khoa",
+        "c": "luật",
+        "d": "kinh tế"
+      },
+      "commute": {
+        "a": "xe máy",
+        "b": "xe đạp",
+        "c": "ô tô",
+        "d": "xe buýt"
+      },
+      "club": {
+        "a": "Hà Nội FC",
+        "b": "Sông Lam Nghệ An",
+        "c": "Hoàng Anh Gia Lai",
+        "d": "Thể Công Viettel"
+      },
+      "travel": {
+        "a": "Đà Lạt",
+        "b": "Phú Quốc",
+        "c": "Bangkok",
+        "d": "Tokyo"
+      },
+      "workIn": {
+        "a": "y tế",
+        "b": "xây dựng",
+        "c": "Cần Thơ",
+        "d": "giáo dục"
+      },
+      "from": {
+        "a": "Huế",
+        "b": "Nam Định",
+        "c": "Thanh Hóa",
+        "d": "Vinh"
+      },
+      "rent": {
+        "a": "Hà Nội",
+        "b": "Đà Nẵng",
+        "c": "Hải Phòng",
+        "d": "Vũng Tàu"
+      },
+      "own": {
+        "a": "Biên Hòa",
+        "b": "Nha Trang",
+        "c": "Quy Nhơn",
+        "d": "Bắc Ninh"
+      }
     }
   },
   "meraAiLock": {

@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Jag bor i {blank}",
-        "field": "Land",
-        "noMatch": "Inget land hittades",
         "saveFailed": "Kunde inte spara ditt land. Försök igen.",
         "townField": "Stad eller land",
-        "townNoMatch": "Ingen stad eller något land hittades"
+        "townNoMatch": "Hittade ingen stad eller något land",
+        "newsSentence": "Visa mig nyheter från {blank}"
       },
       "follow": {
         "sentence": "Jag vill följa {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Använd den här"
       },
       "sources": {
-        "sentence": "Publikationer jag litar på {blank}",
+        "sentence": "Publikationer jag läser: {blank}",
         "field": "En publikation du läser",
         "pickA11y": "Lägg till {{name}} i dina källor",
         "unpickA11y": "Ta bort {{name}} från dina källor"
@@ -768,9 +767,7 @@
         "line": "Mera kommer att bevaka dessa åt dig",
         "thinking": "Mera letar efter ämnen"
       },
-      "alsoRead": {
-        "sentence": "Jag läser också nyheter från {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Här hittar du sidan ”Utforska”."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Varför är Världen inte personlig?"
           },
           "the-chips": {
-            "headline": "En sida per land",
+            "headline": "En sida per plats",
             "body": "Mera bygger sidorna åt dig, och du kan ändra dem.",
             "steps": {
               "0": "Världen kommer först om du inte flyttar den.",
-              "1": "Sedan ditt eget land och länderna för dina platser, och efter dem alla länder du lagt till själv."
+              "1": "Sedan ditt eget land och de länder och städer du valt, och efter dem alla platser du lagt till själv."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Var jag kommer ifrån: {blank}",
       "rent": "Var jag hyr mitt boende: {blank}",
       "own": "Var jag äger mitt boende: {blank}"
+    },
+    "starterHint": "Fyller i starten så att du kan avsluta meningen",
+    "starterEnds": {
+      "work": {
+        "a": "sjuksköterska",
+        "b": "lärare",
+        "c": "elektriker",
+        "d": "mjukvaruutvecklare"
+      },
+      "study": {
+        "a": "arkitektur",
+        "b": "medicin",
+        "c": "juridik",
+        "d": "nationalekonomi"
+      },
+      "commute": {
+        "a": "tåg",
+        "b": "cykel",
+        "c": "bil",
+        "d": "buss"
+      },
+      "club": {
+        "a": "Djurgården",
+        "b": "IFK Göteborg",
+        "c": "HJK",
+        "d": "Malmö FF"
+      },
+      "travel": {
+        "a": "Lissabon",
+        "b": "Kyoto",
+        "c": "Kapstaden",
+        "d": "Mexico City"
+      },
+      "workIn": {
+        "a": "sjukvård",
+        "b": "bygg",
+        "c": "utbildning",
+        "d": "Göteborg"
+      },
+      "from": {
+        "a": "Luleå",
+        "b": "Kalmar",
+        "c": "Visby",
+        "d": "Malmö"
+      },
+      "rent": {
+        "a": "Uppsala",
+        "b": "Linköping",
+        "c": "Örebro",
+        "d": "Sundsvall"
+      },
+      "own": {
+        "a": "Borås",
+        "b": "Västerås",
+        "c": "Jönköping",
+        "d": "Karlstad"
+      }
     }
   },
   "meraAiLock": {

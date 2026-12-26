@@ -735,11 +735,10 @@
       },
       "country": {
         "sentence": "Vivo en {blank}",
-        "field": "País",
-        "noMatch": "Non se atopou ningún país",
         "saveFailed": "Non se puido gardar o teu país. Tenta de novo.",
-        "townField": "Cidade ou país",
-        "townNoMatch": "Non se atopou ningunha cidade nin ningún país"
+        "townField": "Localidade ou país",
+        "townNoMatch": "Non se atopou ningunha localidade nin ningún país",
+        "newsSentence": "Móstrame noticias deste lugar: {blank}"
       },
       "follow": {
         "sentence": "Quero seguir {blank}",
@@ -761,7 +760,7 @@
         "useThis": "Usar este"
       },
       "sources": {
-        "sentence": "Publicacións nas que confío {blank}",
+        "sentence": "Publicacións que leo: {blank}",
         "field": "Unha publicación que lees",
         "pickA11y": "Engadir {{name}} ás túas fontes",
         "unpickA11y": "Quitar {{name}} das túas fontes"
@@ -795,9 +794,7 @@
         "line": "Mera vai seguir estes temas por ti",
         "thinking": "Mera está atopando temas"
       },
-      "alsoRead": {
-        "sentence": "Tamén leo noticias de {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Aquí atoparás a páxina «Explorar»."
       },
@@ -2277,11 +2274,11 @@
             "ask": "Por que Mundo non está personalizado?"
           },
           "the-chips": {
-            "headline": "Unha páxina por país",
+            "headline": "Unha páxina por lugar",
             "body": "Mera crea as páxinas por ti, e podes cambialas.",
             "steps": {
               "0": "Mundo aparece primeiro, salvo que o movas.",
-              "1": "Despois o teu propio país e os países dos teus lugares, e logo calquera país que engadiches ti."
+              "1": "Despois o teu propio país e os países e localidades que escolliches, e logo os que engadiches ti."
             }
           },
           "the-plus-chip": {
@@ -3502,6 +3499,63 @@
       "from": "De onde son: {blank}",
       "rent": "Localización da casa que alugo: {blank}",
       "own": "Localización da casa que é miña: {blank}"
+    },
+    "starterHint": "Escribe o comezo para que poidas completar a frase",
+    "starterEnds": {
+      "work": {
+        "a": "enfermeiro",
+        "b": "profesor",
+        "c": "electricista",
+        "d": "programador"
+      },
+      "study": {
+        "a": "arquitectura",
+        "b": "medicina",
+        "c": "dereito",
+        "d": "economía"
+      },
+      "commute": {
+        "a": "tren",
+        "b": "bicicleta",
+        "c": "coche",
+        "d": "autobús"
+      },
+      "club": {
+        "a": "o Real Madrid",
+        "b": "o Sporting de Xixón",
+        "c": "o Benfica",
+        "d": "o Flamengo"
+      },
+      "travel": {
+        "a": "Vigo",
+        "b": "Lisboa",
+        "c": "Quioto",
+        "d": "Cidade do Cabo"
+      },
+      "workIn": {
+        "a": "sanidade",
+        "b": "construción",
+        "c": "Lugo",
+        "d": "educación"
+      },
+      "from": {
+        "a": "Ferrol",
+        "b": "Santiago de Compostela",
+        "c": "Betanzos",
+        "d": "Viveiro"
+      },
+      "rent": {
+        "a": "Ourense",
+        "b": "Carballo",
+        "c": "Vilagarcía",
+        "d": "Monforte"
+      },
+      "own": {
+        "a": "Pontevedra",
+        "b": "Lalín",
+        "c": "Ribadeo",
+        "d": "Noia"
+      }
     }
   },
   "meraAiLock": {

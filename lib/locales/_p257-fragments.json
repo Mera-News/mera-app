@@ -1,0 +1,1682 @@
+{
+  "en": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Show me news from {blank}",
+          "townField": "City or country",
+          "townNoMatch": "No city or country found"
+        },
+        "sources": {
+          "sentence": "Publications I read {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "One page per place",
+              "steps": {
+                "1": "Then your own country and the countries and cities you picked, and after those, any you added yourself."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "af": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Wys my nuus uit {blank}",
+          "townField": "Stad of land",
+          "townNoMatch": "Geen stad of land gevind nie"
+        },
+        "sources": {
+          "sentence": "Publikasies wat ek lees {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Een bladsy per plek",
+              "steps": {
+                "1": "Dan jou eie land en die lande en dorpe wat jy gekies het, en ná daardie enige wat jy self bygevoeg het."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "bg": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Покажи ми новини от {blank}",
+          "townField": "Град или държава",
+          "townNoMatch": "Не намерих такъв град или такава държава"
+        },
+        "sources": {
+          "sentence": "Издания, които чета: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "По една страница за всяко място",
+              "steps": {
+                "1": "След това са твоята държава и държавите и градовете, които си избрал, а след тях всяко място, което си добавил сам."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "أرني الأخبار من: {blank}",
+          "townField": "المدينة أو البلد",
+          "townNoMatch": "لم نجد أي مدينة أو بلد"
+        },
+        "sources": {
+          "sentence": "المنشورات التي أقرؤها {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "صفحة لكل مكان",
+              "steps": {
+                "1": "ثم بلدك والدول والمدن التي اخترتها، وبعدها أي مكان أضفته بنفسك."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "da": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Vis mig nyheder fra {blank}",
+          "townField": "By eller land",
+          "townNoMatch": "Ingen byer eller lande fundet"
+        },
+        "sources": {
+          "sentence": "Publikationer jeg læser: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "En side pr. sted",
+              "steps": {
+                "1": "Derefter dit eget land og de lande og byer, du har valgt, og efter dem eventuelle steder, du selv har tilføjet."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ca": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Mostra'm notícies d'aquest lloc: {blank}",
+          "townField": "Població o país",
+          "townNoMatch": "No s'ha trobat cap població ni país"
+        },
+        "sources": {
+          "sentence": "Publicacions que llegeixo: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Una pàgina per lloc",
+              "steps": {
+                "1": "Després el teu país i els països i les poblacions que has triat, i després de tot això, qualsevol lloc que hagis afegit tu mateix."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "bn": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "আমাকে {blank} থেকে খবর দেখান",
+          "townField": "শহর বা দেশ",
+          "townNoMatch": "কোনো শহর বা দেশ পাওয়া যায়নি"
+        },
+        "sources": {
+          "sentence": "যে প্রকাশনাগুলো আমি পড়ি {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "প্রতি জায়গার জন্য একটি পৃষ্ঠা",
+              "steps": {
+                "1": "এরপর আপনার নিজের দেশ এবং আপনার বেছে নেওয়া দেশ ও শহরগুলো, আর তারপর আপনি নিজে যোগ করা যেকোনো জায়গা।"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Zeig mir Nachrichten aus: {blank}",
+          "townField": "Ort oder Land",
+          "townNoMatch": "Kein Ort oder Land gefunden"
+        },
+        "sources": {
+          "sentence": "Publikationen, die ich lese: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Eine Seite pro Ort",
+              "steps": {
+                "1": "Dann dein eigenes Land und die Länder und Orte, die du gewählt hast, und danach alle, die du selbst hinzugefügt hast."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "be": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Паказвайце мне навіны адсюль: {blank}",
+          "townField": "Горад або краіна",
+          "townNoMatch": "Горад або краіна не знойдзены"
+        },
+        "sources": {
+          "sentence": "Выданні, якія я чытаю: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Адна старонка на кожнае месца",
+              "steps": {
+                "1": "Затым ваша краіна, а таксама краіны і гарады, якія вы абралі, а пасля іх любыя, якія вы дадалі самі."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "et": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Näita mulle uudiseid: {blank}",
+          "townField": "Linn või riik",
+          "townNoMatch": "Linna ega riiki ei leitud"
+        },
+        "sources": {
+          "sentence": "Väljaanded, mida loen: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Üks leht koha kohta",
+              "steps": {
+                "1": "Seejärel sinu enda riik ja sinu valitud riigid ja linnad ning pärast neid kõik, mille lisasid ise."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "cs": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Ukažte mi zprávy z místa: {blank}",
+          "townField": "Město nebo země",
+          "townNoMatch": "Nenalezeno žádné město ani země"
+        },
+        "sources": {
+          "sentence": "Zdroje, které čtu: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Jedna stránka pro každé místo",
+              "steps": {
+                "1": "Potom vaše vlastní země a vybrané země a města, a za nimi případná místa, která jste přidal sám."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "eo": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Montru al mi novaĵojn el {blank}",
+          "townField": "Urbo aŭ lando",
+          "townNoMatch": "Neniu urbo aŭ lando trovita"
+        },
+        "sources": {
+          "sentence": "Gazetoj, kiujn mi legas {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Unu paĝo por ĉiu loko",
+              "steps": {
+                "1": "Poste via propra lando kaj la landoj kaj urboj, kiujn vi elektis, kaj post tiuj, ĉiu loko, kiun vi mem aldonis."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fi": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Näytä uutisia alueelta: {blank}",
+          "townField": "Kaupunki tai maa",
+          "townNoMatch": "Kaupunkia tai maata ei löytynyt"
+        },
+        "sources": {
+          "sentence": "Julkaisut, joita luen: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Yksi sivu per paikka",
+              "steps": {
+                "1": "Sen jälkeen oma maasi sekä valitsemasi maat ja kaupungit, ja niiden jälkeen mahdolliset itse lisäämäsi paikat."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Muéstrame noticias de {blank}",
+          "townField": "Ciudad o país",
+          "townNoMatch": "No se encontró ninguna ciudad ni ningún país"
+        },
+        "sources": {
+          "sentence": "Publicaciones que leo: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Una página por lugar",
+              "steps": {
+                "1": "Después tu propio país y los países y ciudades que elegiste, y luego cualquier lugar que hayas agregado tú."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "cy": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Dangoswch newyddion o'r lle hwn i mi: {blank}",
+          "townField": "Dinas, tref neu wlad",
+          "townNoMatch": "Ni chafwyd hyd i ddinas, dref na gwlad"
+        },
+        "sources": {
+          "sentence": "Cyhoeddiadau rwy'n eu darllen {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Un dudalen fesul lle",
+              "steps": {
+                "1": "Yna eich gwlad eich hun a'r gwledydd a'r dinasoedd a ddewisoch, ac ar ôl y rheini, unrhyw rai a ychwanegoch eich hun."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ga": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Taispeáin nuacht dom ón áit seo: {blank}",
+          "townField": "Baile nó tír",
+          "townNoMatch": "Níor aimsíodh baile ná tír"
+        },
+        "sources": {
+          "sentence": "Foilseacháin a léann mé: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Leathanach amháin do gach áit",
+              "steps": {
+                "1": "Ina dhiaidh sin do thír féin agus na tíortha agus na bailte a roghnaigh tú, agus tar éis sin, aon cheann a chuir tú féin leis."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fa": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "اخبار {blank} را نشانم بده",
+          "townField": "شهر یا کشور",
+          "townNoMatch": "شهر یا کشوری پیدا نشد"
+        },
+        "sources": {
+          "sentence": "رسانه‌هایی که می‌خوانم {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "یک صفحه برای هر مکان",
+              "steps": {
+                "1": "بعد کشور خودتان و کشورها و شهرهایی که انتخاب کرده‌اید می‌آیند و پس از آن‌ها هر مکانی که خودتان اضافه کرده‌اید."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "el": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Δείξε μου ειδήσεις: {blank}",
+          "townField": "Πόλη ή χώρα",
+          "townNoMatch": "Δεν βρέθηκε πόλη ή χώρα"
+        },
+        "sources": {
+          "sentence": "Εκδοτικές πηγές που διαβάζω {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Μία σελίδα ανά τόπο",
+              "steps": {
+                "1": "Μετά έρχεται η δική σου χώρα και οι χώρες και οι πόλεις που διάλεξες, και μετά από αυτές όσες πρόσθεσες μόνος σου."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "gl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Móstrame noticias deste lugar: {blank}",
+          "townField": "Localidade ou país",
+          "townNoMatch": "Non se atopou ningunha localidade nin ningún país"
+        },
+        "sources": {
+          "sentence": "Publicacións que leo: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Unha páxina por lugar",
+              "steps": {
+                "1": "Despois o teu propio país e os países e localidades que escolliches, e logo os que engadiches ti."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "gu": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "મને સમાચાર બતાવો: {blank}",
+          "townField": "શહેર અથવા દેશ",
+          "townNoMatch": "કોઈ શહેર કે દેશ મળ્યો નહીં"
+        },
+        "sources": {
+          "sentence": "હું વાંચું છું તે પ્રકાશનો {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "દરેક સ્થળ માટે એક પેજ",
+              "steps": {
+                "1": "પછી તમારો પોતાનો દેશ અને તમે પસંદ કરેલા દેશો તથા શહેરો, અને તે પછી તમે જાતે ઉમેરેલું કોઈ પણ સ્થળ."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Montrez-moi l'actualité pour {blank}",
+          "townField": "Ville ou pays",
+          "townNoMatch": "Aucune ville ni aucun pays trouvé"
+        },
+        "sources": {
+          "sentence": "Publications que je lis : {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Une page par lieu",
+              "steps": {
+                "1": "Ensuite votre propre pays ainsi que les pays et les villes que vous avez choisis, puis tous les lieux que vous avez ajoutés vous-même."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Pokaži mi vijesti iz: {blank}",
+          "townField": "Mjesto ili država",
+          "townNoMatch": "Nije pronađeno nijedno mjesto ni država"
+        },
+        "sources": {
+          "sentence": "Izvori koje čitam: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Jedna stranica po mjestu",
+              "steps": {
+                "1": "Zatim tvoja zemlja te zemlje i mjesta koje si odabrao, a nakon njih sve što si sam dodao."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Tampilkan berita dari {blank}",
+          "townField": "Kota atau negara",
+          "townNoMatch": "Kota atau negara tidak ditemukan"
+        },
+        "sources": {
+          "sentence": "Media yang saya baca {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Satu halaman per tempat",
+              "steps": {
+                "1": "Lalu negara Anda sendiri dan negara serta kota yang Anda pilih, dan setelah itu, negara atau kota mana pun yang Anda tambahkan sendiri."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hu": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Hírek innen: {blank}",
+          "townField": "Város vagy ország",
+          "townNoMatch": "Nincs ilyen város vagy ország"
+        },
+        "sources": {
+          "sentence": "Olvasott kiadványaim: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Minden helyhez egy oldal",
+              "steps": {
+                "1": "Utána a saját országod és a kiválasztott országok és városok következnek, majd minden általad hozzáadott hely."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ht": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Montre m nouvèl ki soti nan {blank}",
+          "townField": "Vil oswa peyi",
+          "townNoMatch": "Pa jwenn okenn vil oswa peyi"
+        },
+        "sources": {
+          "sentence": "Piblikasyon mwen li {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Yon paj pou chak kote",
+              "steps": {
+                "1": "Apre sa peyi pa ou ak peyi ak vil ou chwazi yo, epi apre yo, nenpòt sa ou ajoute tèt ou."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "he": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "הראו לי חדשות: {blank}",
+          "townField": "עיר או מדינה",
+          "townNoMatch": "לא נמצאה עיר או מדינה"
+        },
+        "sources": {
+          "sentence": "כלי תקשורת שאני קורא {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "עמוד אחד לכל מקום",
+              "steps": {
+                "1": "אחר כך המדינה שלכם והמדינות והערים שבחרתם, ואחריהם כל מקום שהוספתם בעצמכם."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "मुझे {blank} की खबरें दिखाएं",
+          "townField": "शहर या देश",
+          "townNoMatch": "कोई शहर या देश नहीं मिला"
+        },
+        "sources": {
+          "sentence": "मेरे पढ़े हुए प्रकाशन {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "हर जगह का एक पेज",
+              "steps": {
+                "1": "फिर आपका अपना देश और आपकी चुनी हुई जगहें, और उनके बाद आपके जोड़े हुए देश या शहर।"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "lv": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Vieta, kuras ziņas man rādīt: {blank}",
+          "townField": "Pilsēta vai valsts",
+          "townNoMatch": "Pilsēta vai valsts nav atrasta"
+        },
+        "sources": {
+          "sentence": "Izdevumi, kurus lasu: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Viena lapa katrai vietai",
+              "steps": {
+                "1": "Pēc tam tava valsts un tevis izvēlētās valstis un pilsētas, un aiz tām jebkura, ko esi pievienojis pats."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Mostrami le notizie di: {blank}",
+          "townField": "Località o Paese",
+          "townNoMatch": "Non abbiamo trovato località o Paesi"
+        },
+        "sources": {
+          "sentence": "Testate che leggo: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Una pagina per luogo",
+              "steps": {
+                "1": "Poi il tuo Paese e i Paesi e le città che hai scelto, e dopo questi, ogni luogo che hai aggiunto tu."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "is": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Sýndu mér fréttir frá: {blank}",
+          "townField": "Bær eða land",
+          "townNoMatch": "Hvorki bær né land fannst"
+        },
+        "sources": {
+          "sentence": "Fjölmiðlar sem ég les: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Ein síða fyrir hvern stað",
+              "steps": {
+                "1": "Síðan land þitt og löndin og bæirnir sem þú valdir, og á eftir þeim þeir staðir sem þú hefur bætt við handvirkt."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "{blank}のニュースを見せて",
+          "townField": "街または国",
+          "townNoMatch": "街または国が見つかりません"
+        },
+        "sources": {
+          "sentence": "私がよく読むメディアは{blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "1か所につき1ページ",
+              "steps": {
+                "1": "次に、あなたの国と、選んだ国や町が続き、その後に自分で追加した場所が続きます。"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "{blank} 뉴스 보여 주세요",
+          "townField": "도시 또는 국가",
+          "townNoMatch": "일치하는 도시나 국가가 없어요"
+        },
+        "sources": {
+          "sentence": "제가 읽는 매체 {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "장소마다 페이지 하나씩",
+              "steps": {
+                "1": "그다음에는 내 나라와 내가 고른 나라와 도시가 오고, 그 뒤에 직접 추가한 곳이 이어집니다."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "lt": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Rodyti naujienas: {blank}",
+          "townField": "Miestas arba šalis",
+          "townNoMatch": "Tokio miesto ar šalies nerasta"
+        },
+        "sources": {
+          "sentence": "Leidiniai, kuriuos skaitau: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Po puslapį kiekvienai vietai",
+              "steps": {
+                "1": "Tada jūsų šalis ir jūsų pasirinktos šalys bei miestai, o po jų bet kuri vieta, kurią patys pridėjote."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "mk": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Покажи ми вести од {blank}",
+          "townField": "Град или земја",
+          "townNoMatch": "Не е најден град или земја"
+        },
+        "sources": {
+          "sentence": "Издања што ги читам: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Една страница по место",
+              "steps": {
+                "1": "Потоа твојата земја и земјите и градовите што ги избра, а по нив било кое место што го додаде сам."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ka": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "მაჩვენე სიახლეები: {blank}",
+          "townField": "ქალაქი ან ქვეყანა",
+          "townNoMatch": "ქალაქი ან ქვეყანა ვერ მოიძებნა"
+        },
+        "sources": {
+          "sentence": "გამოცემები, რომლებსაც ვკითხულობ: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "თითო ადგილს ერთი გვერდი",
+              "steps": {
+                "1": "შემდეგ თქვენი ქვეყანა და თქვენ მიერ არჩეული ქვეყნები და ქალაქები, ხოლო ამის შემდეგ ნებისმიერი ქვეყანა ან ქალაქი, რომელიც თავად დაამატეთ."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "mt": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Urini aħbarijiet minn: {blank}",
+          "townField": "Belt jew pajjiż",
+          "townNoMatch": "Ma nstabet l-ebda belt jew pajjiż"
+        },
+        "sources": {
+          "sentence": "Pubblikazzjonijiet li naqra {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Paġna waħda għal kull post",
+              "steps": {
+                "1": "Imbagħad il-pajjiż tiegħek stess u l-pajjiżi u l-ibliet li għażilt, u wara dawn, kull post li żidt int."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "no": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Vis meg nyheter fra {blank}",
+          "townField": "By eller land",
+          "townNoMatch": "Fant ikke noen by eller noe land"
+        },
+        "sources": {
+          "sentence": "Utgivelser jeg leser {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "En side per sted",
+              "steps": {
+                "1": "Deretter ditt eget land og landene og byene du valgte, og etter disse alle steder du har lagt til selv."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ms": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Tunjukkan berita dari {blank}",
+          "townField": "Bandar atau negara",
+          "townNoMatch": "Tiada bandar atau negara ditemui"
+        },
+        "sources": {
+          "sentence": "Penerbitan yang saya baca {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Satu halaman bagi setiap tempat",
+              "steps": {
+                "1": "Kemudian negara anda sendiri dan negara serta bandar yang anda pilih, dan selepas itu, mana-mana tempat yang anda tambah sendiri."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "kn": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "ನನಗೆ ಸುದ್ದಿ ತೋರಿಸಿ: {blank}",
+          "townField": "ಊರು ಅಥವಾ ದೇಶ",
+          "townNoMatch": "ಊರು ಅಥವಾ ದೇಶ ಸಿಗಲಿಲ್ಲ"
+        },
+        "sources": {
+          "sentence": "ನಾನು ಓದುವ ಪ್ರಕಟಣೆಗಳು {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "ಪ್ರತಿ ಸ್ಥಳಕ್ಕೆ ಒಂದು ಪುಟ",
+              "steps": {
+                "1": "ನಂತರ ನಿಮ್ಮ ಸ್ವಂತ ದೇಶ ಮತ್ತು ನೀವು ಆರಿಸಿದ ದೇಶಗಳು ಮತ್ತು ಪಟ್ಟಣಗಳು, ಅವುಗಳ ನಂತರ ನೀವೇ ಸೇರಿಸಿದ ಯಾವುದೇ ಸ್ಥಳ ಬರುತ್ತದೆ."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "mr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "{blank} मधील बातम्या मला दाखवा",
+          "townField": "शहर किंवा देश",
+          "townNoMatch": "कोणतेही शहर किंवा देश सापडला नाही"
+        },
+        "sources": {
+          "sentence": "मी वाचतो ती प्रकाशने {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "प्रत्येक ठिकाणासाठी एक पान",
+              "steps": {
+                "1": "त्यानंतर तुमचा स्वतःचा देश आणि तुम्ही निवडलेले देश आणि शहरे, आणि त्यानंतर तुम्ही स्वतः जोडलेली कोणतीही ठिकाणे."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Laat me nieuws zien uit {blank}",
+          "townField": "Plaats of land",
+          "townNoMatch": "Geen plaats of land gevonden"
+        },
+        "sources": {
+          "sentence": "Media die ik lees: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Eén pagina per plek",
+              "steps": {
+                "1": "Daarna je eigen land en de landen en plaatsen die je hebt gekozen, en daarna alles wat je zelf hebt toegevoegd."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Notícias de: {blank}",
+          "townField": "Cidade ou país",
+          "townNoMatch": "Não encontramos nenhuma cidade ou país"
+        },
+        "sources": {
+          "sentence": "Publicações que eu leio: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Uma página por lugar",
+              "steps": {
+                "1": "Depois o seu próprio país e os países e cidades que você escolheu, e depois deles, qualquer lugar que você mesmo adicionou."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ro": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Arată-mi știri din {blank}",
+          "townField": "Oraș sau țară",
+          "townNoMatch": "Nu am găsit niciun oraș sau nicio țară"
+        },
+        "sources": {
+          "sentence": "Publicații pe care le citesc: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "O pagină pentru fiecare loc",
+              "steps": {
+                "1": "Apoi propria ta țară și țările și orașele pe care le-ai ales, iar după acestea orice ai adăugat tu."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Pokaż wiadomości z miejsca: {blank}",
+          "townField": "Miasto lub kraj",
+          "townNoMatch": "Nie znaleziono miasta ani kraju"
+        },
+        "sources": {
+          "sentence": "Portale, które czytam: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Jedna strona na miejsce",
+              "steps": {
+                "1": "Potem twój kraj i wybrane przez ciebie kraje i miasta, a po nich te, które dodałeś sam."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sv": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Visa mig nyheter från {blank}",
+          "townField": "Stad eller land",
+          "townNoMatch": "Hittade ingen stad eller något land"
+        },
+        "sources": {
+          "sentence": "Publikationer jag läser: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "En sida per plats",
+              "steps": {
+                "1": "Sedan ditt eget land och de länder och städer du valt, och efter dem alla platser du lagt till själv."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sw": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Nionyeshe habari kutoka {blank}",
+          "townField": "Mji au nchi",
+          "townNoMatch": "Hakuna mji au nchi iliyopatikana"
+        },
+        "sources": {
+          "sentence": "Machapisho ninayosoma {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Ukurasa mmoja kwa kila eneo",
+              "steps": {
+                "1": "Kisha nchi yako mwenyewe pamoja na nchi na miji uliyochagua, na baada ya hizo, yoyote uliyoongeza mwenyewe."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sk": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Ukážte mi správy z miesta: {blank}",
+          "townField": "Mesto alebo krajina",
+          "townNoMatch": "Nenašlo sa žiadne mesto ani krajina"
+        },
+        "sources": {
+          "sentence": "Médiá, ktoré čítam: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Jedna stránka pre každé miesto",
+              "steps": {
+                "1": "Potom vaša vlastná krajina a krajiny a mestá, ktoré ste vybrali, a až potom všetky, ktoré ste pridali sami."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Pokaži mi novice iz: {blank}",
+          "townField": "Mesto ali država",
+          "townNoMatch": "Mesta ali države ni mogoče najti"
+        },
+        "sources": {
+          "sentence": "Mediji, ki jih berem: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Ena stran za vsak kraj",
+              "steps": {
+                "1": "Nato vaša država ter države in mesta, ki ste jih izbrali, po njih pa vsi kraji, ki ste jih dodali sami."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Покажи мне новости отсюда: {blank}",
+          "townField": "Город или страна",
+          "townNoMatch": "Не удалось найти город или страну"
+        },
+        "sources": {
+          "sentence": "Издания, которые я читаю: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Одна страница на место",
+              "steps": {
+                "1": "Дальше ваша страна и выбранные вами страны и города, а после них те, что вы добавили сами."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sq": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Më trego lajme nga {blank}",
+          "townField": "Qyteti ose vendi",
+          "townNoMatch": "Nuk u gjet asnjë qytet ose vend"
+        },
+        "sources": {
+          "sentence": "Publikimet që lexoj {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Një faqe për çdo vend ose qytet",
+              "steps": {
+                "1": "Pastaj vendi yt dhe vendet dhe qytetet që zgjodhe, dhe pas tyre çdo vend ose qytet që ke shtuar vetë."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "แสดงข่าวจาก {blank} ให้ฉันดู",
+          "townField": "เมืองหรือประเทศ",
+          "townNoMatch": "ไม่พบเมืองหรือประเทศ"
+        },
+        "sources": {
+          "sentence": "สื่อที่ฉันอ่าน {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "หนึ่งหน้าต่อหนึ่งสถานที่",
+              "steps": {
+                "1": "ต่อมาคือประเทศของคุณและประเทศกับเมืองที่คุณเลือก แล้วจึงเป็นสถานที่ที่คุณเพิ่มเอง"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Haberlerini görmek istediğim yer: {blank}",
+          "townField": "Şehir veya ülke",
+          "townNoMatch": "Şehir veya ülke bulunamadı"
+        },
+        "sources": {
+          "sentence": "Okuduğum yayınlar {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Her yer için bir sayfa",
+              "steps": {
+                "1": "Sonra kendi ülkeniz ile seçtiğiniz ülkeler ve şehirler, ardından kendiniz ekledikleriniz gelir."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ta": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "இந்த இடத்தின் செய்திகளை எனக்குக் காட்டுங்கள்: {blank}",
+          "townField": "ஊர் அல்லது நாடு",
+          "townNoMatch": "ஊரோ நாடோ எதுவும் கிடைக்கவில்லை"
+        },
+        "sources": {
+          "sentence": "நான் படிக்கும் வெளியீடுகள் {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "ஒவ்வொரு இடத்துக்கும் ஒரு பக்கம்",
+              "steps": {
+                "1": "அதன் பிறகு உங்கள் சொந்த நாடும் நீங்கள் தேர்ந்தெடுத்த நாடுகளும் ஊர்களும், அவற்றுக்குப் பிறகு நீங்களாகச் சேர்த்த எவையும்."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Ipakita sa akin ang balita mula sa {blank}",
+          "townField": "Bayan o bansa",
+          "townNoMatch": "Walang nahanap na bayan o bansa"
+        },
+        "sources": {
+          "sentence": "Mga publikasyong binabasa ko {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Isang pahina bawat lugar",
+              "steps": {
+                "1": "Sumunod ang sarili mong bansa at ang mga bansa at bayan na pinili mo, at pagkatapos nito, anumang idinagdag mo mismo."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Cho tôi xem tin tức từ {blank}",
+          "townField": "Thành phố hoặc quốc gia",
+          "townNoMatch": "Không tìm thấy thành phố hoặc quốc gia nào"
+        },
+        "sources": {
+          "sentence": "Các báo tôi đọc {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Mỗi địa điểm một trang",
+              "steps": {
+                "1": "Tiếp theo là quốc gia của bạn và các quốc gia và thành phố bạn đã chọn, rồi đến những địa điểm bạn tự thêm."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "te": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "నాకు {blank} నుండి వార్తలు చూపించండి",
+          "townField": "ఊరు లేదా దేశం",
+          "townNoMatch": "ఏ ఊరూ, ఏ దేశమూ కనబడలేదు"
+        },
+        "sources": {
+          "sentence": "నేను చదివే ప్రచురణలు {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "ప్రతి ప్రదేశానికి ఒక పేజీ",
+              "steps": {
+                "1": "ఆ తర్వాత మీ స్వంత దేశం, మీరు ఎంచుకున్న దేశాలు మరియు పట్టణాలు, ఆపైన మీరు చేర్చిన ఏ ప్రదేశమైనా."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "显示来自{blank}的新闻",
+          "townField": "城市或国家",
+          "townNoMatch": "未找到城市或国家"
+        },
+        "sources": {
+          "sentence": "我常看的媒体{blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "每个地点一个页面",
+              "steps": {
+                "1": "接着是你所在的国家，以及你选的国家和城市，最后是你自己添加的地点。"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "Покажи мені новини звідси: {blank}",
+          "townField": "Місто або країна",
+          "townNoMatch": "Місто або країну не знайдено"
+        },
+        "sources": {
+          "sentence": "Видання, які я читаю: {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "Одна сторінка на місце",
+              "steps": {
+                "1": "Далі ваша країна та міста і країни, які ви вибрали, а після них будь-які місця, які ви додали самі."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "顯示{blank}的新聞",
+          "townField": "城鎮或國家",
+          "townNoMatch": "找不到城鎮或國家"
+        },
+        "sources": {
+          "sentence": "我常看的媒體{blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "每個地點一個頁面",
+              "steps": {
+                "1": "接著是你所在的國家，以及你選的國家和城鎮，最後是你自己新增的地點。"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "ur": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "newsSentence": "مجھے {blank} کی خبریں دکھائیں",
+          "townField": "شہر یا ملک",
+          "townNoMatch": "کوئی شہر یا ملک نہیں ملا"
+        },
+        "sources": {
+          "sentence": "وہ اشاعتیں جو میں پڑھتا ہوں {blank}"
+        }
+      }
+    },
+    "tutorials": {
+      "chapters": {
+        "explore": {
+          "slides": {
+            "the-chips": {
+              "headline": "ہر جگہ کے لیے ایک صفحہ",
+              "steps": {
+                "1": "پھر آپ کا اپنا ملک اور وہ ملک اور شہر جو آپ نے چنے، اور ان کے بعد وہ جگہیں جو آپ نے خود شامل کی ہوں۔"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

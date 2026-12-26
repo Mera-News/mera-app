@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Jeg bor i {blank}",
-        "field": "Land",
-        "noMatch": "Fant ikke noe land",
         "saveFailed": "Kunne ikke lagre landet ditt. Prøv igjen.",
         "townField": "By eller land",
-        "townNoMatch": "Fant ikke noen by eller noe land"
+        "townNoMatch": "Fant ikke noen by eller noe land",
+        "newsSentence": "Vis meg nyheter fra {blank}"
       },
       "follow": {
         "sentence": "Jeg vil følge {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Bruk denne"
       },
       "sources": {
-        "sentence": "Utgivelser jeg stoler på {blank}",
+        "sentence": "Utgivelser jeg leser {blank}",
         "field": "En utgivelse du leser",
         "pickA11y": "Legg {{name}} til i kildene dine",
         "unpickA11y": "Fjern {{name}} fra kildene dine"
@@ -768,9 +767,7 @@
         "line": "Mera vil følge disse for deg",
         "thinking": "Mera finner emner"
       },
-      "alsoRead": {
-        "sentence": "Jeg leser også nyheter fra {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Her finner du siden «Utforsk»"
       },
@@ -2232,11 +2229,11 @@
             "ask": "Hvorfor er ikke Verden tilpasset?"
           },
           "the-chips": {
-            "headline": "En side per land",
+            "headline": "En side per sted",
             "body": "Mera lager sidene for deg, og du kan endre dem.",
             "steps": {
               "0": "Verden kommer først med mindre du flytter den.",
-              "1": "Deretter ditt eget land og landene for stedene dine, og etter disse alle land du har lagt til selv."
+              "1": "Deretter ditt eget land og landene og byene du valgte, og etter disse alle steder du har lagt til selv."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Hvor jeg er fra: {blank}",
       "rent": "Stedet der jeg leier bolig: {blank}",
       "own": "Stedet der jeg eier bolig: {blank}"
+    },
+    "starterHint": "Fyller inn starten, så du kan fullføre setningen",
+    "starterEnds": {
+      "work": {
+        "a": "sykepleier",
+        "b": "lærer",
+        "c": "elektriker",
+        "d": "programutvikler"
+      },
+      "study": {
+        "a": "arkitektur",
+        "b": "medisin",
+        "c": "jus",
+        "d": "økonomi"
+      },
+      "commute": {
+        "a": "tog",
+        "b": "sykkel",
+        "c": "bil",
+        "d": "buss"
+      },
+      "club": {
+        "a": "Rosenborg",
+        "b": "Vålerenga",
+        "c": "Liverpool",
+        "d": "Real Madrid"
+      },
+      "travel": {
+        "a": "Lisboa",
+        "b": "Kyoto",
+        "c": "Cape Town",
+        "d": "Mexico by"
+      },
+      "workIn": {
+        "a": "helse",
+        "b": "bygg",
+        "c": "Bergen",
+        "d": "utdanning"
+      },
+      "from": {
+        "a": "Trondheim",
+        "b": "Stavanger",
+        "c": "Tromsø",
+        "d": "Kristiansand"
+      },
+      "rent": {
+        "a": "Oslo",
+        "b": "Drammen",
+        "c": "Sandnes",
+        "d": "Hamar"
+      },
+      "own": {
+        "a": "Bodø",
+        "b": "Ålesund",
+        "c": "Fredrikstad",
+        "d": "Larvik"
+      }
     }
   },
   "meraAiLock": {

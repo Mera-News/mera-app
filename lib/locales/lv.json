@@ -734,11 +734,10 @@
       },
       "country": {
         "sentence": "Kur es dzīvoju: {blank}",
-        "field": "Valsts",
-        "noMatch": "Valsts nav atrasta",
         "saveFailed": "Nevarēja saglabāt tavu valsti. Mēģini vēlreiz.",
         "townField": "Pilsēta vai valsts",
-        "townNoMatch": "Pilsēta vai valsts nav atrasta"
+        "townNoMatch": "Pilsēta vai valsts nav atrasta",
+        "newsSentence": "Vieta, kuras ziņas man rādīt: {blank}"
       },
       "follow": {
         "sentence": "Es gribu sekot {blank}",
@@ -760,7 +759,7 @@
         "useThis": "Izmantot šo"
       },
       "sources": {
-        "sentence": "Izdevumi, kuriem uzticos: {blank}",
+        "sentence": "Izdevumi, kurus lasu: {blank}",
         "field": "Izdevums, ko lasi",
         "pickA11y": "Pievienot {{name}} tavos avotos",
         "unpickA11y": "Noņemt {{name}} no tavajiem avotiem"
@@ -794,9 +793,7 @@
         "line": "Mera sekos šīm tēmām tavā vietā",
         "thinking": "Mera meklē tēmas"
       },
-      "alsoRead": {
-        "sentence": "Vēl kāda vieta, kuras ziņas lasu: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Šeit atradīsi lapu „Pārlūkot”"
       },
@@ -2277,11 +2274,11 @@
             "ask": "Kāpēc Pasaule nav personalizēta?"
           },
           "the-chips": {
-            "headline": "Viena lapa katrai valstij",
+            "headline": "Viena lapa katrai vietai",
             "body": "Mera veido lapas tev, un tu vari tās mainīt.",
             "steps": {
               "0": "Pasaule ir pirmā, ja vien to nepārvieto.",
-              "1": "Pēc tam tava valsts un tavu vietu valstis, un aiz tām jebkura valsts, ko esi pievienojis pats."
+              "1": "Pēc tam tava valsts un tevis izvēlētās valstis un pilsētas, un aiz tām jebkura, ko esi pievienojis pats."
             }
           },
           "the-plus-chip": {
@@ -3502,6 +3499,63 @@
       "from": "Mana izcelsme: {blank}",
       "rent": "Īrēju mājokli šeit: {blank}",
       "own": "Man pieder mājoklis šeit: {blank}"
+    },
+    "starterHint": "Ievada sākumu, lai jūs varētu pabeigt teikumu",
+    "starterEnds": {
+      "work": {
+        "a": "medmāsa",
+        "b": "skolotāja",
+        "c": "elektriķis",
+        "d": "programmētājs"
+      },
+      "study": {
+        "a": "arhitektūru",
+        "b": "medicīnu",
+        "c": "tiesību zinātni",
+        "d": "ekonomiku"
+      },
+      "commute": {
+        "a": "vilciens",
+        "b": "velosipēds",
+        "c": "trolejbuss",
+        "d": "tramvajs"
+      },
+      "club": {
+        "a": "TTT Rīga",
+        "b": "VEF Rīga",
+        "c": "RFS",
+        "d": "BK Ventspils"
+      },
+      "travel": {
+        "a": "Roma",
+        "b": "Barselona",
+        "c": "Tenerife",
+        "d": "Tokija"
+      },
+      "workIn": {
+        "a": "veselības aprūpe",
+        "b": "būvniecība",
+        "c": "Valmiera",
+        "d": "izglītība"
+      },
+      "from": {
+        "a": "Liepāja",
+        "b": "Latgale",
+        "c": "Kurzeme",
+        "d": "Talsi"
+      },
+      "rent": {
+        "a": "Rīga",
+        "b": "Jelgava",
+        "c": "Daugavpils",
+        "d": "Ogre"
+      },
+      "own": {
+        "a": "Cēsis",
+        "b": "Sigulda",
+        "c": "Ventspils",
+        "d": "Jūrmala"
+      }
     }
   },
   "meraAiLock": {

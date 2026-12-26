@@ -768,11 +768,10 @@
       },
       "country": {
         "sentence": "Kur gyvenu: {blank}",
-        "field": "Šalis",
-        "noMatch": "Šalis nerasta",
         "saveFailed": "Nepavyko išsaugoti šalies. Bandykite dar kartą.",
         "townField": "Miestas arba šalis",
-        "townNoMatch": "Tokio miesto ar šalies nerasta"
+        "townNoMatch": "Tokio miesto ar šalies nerasta",
+        "newsSentence": "Rodyti naujienas: {blank}"
       },
       "follow": {
         "sentence": "Noriu sekti {blank}",
@@ -794,7 +793,7 @@
         "useThis": "Naudoti šį"
       },
       "sources": {
-        "sentence": "Leidiniai, kuriais pasitikiu {blank}",
+        "sentence": "Leidiniai, kuriuos skaitau: {blank}",
         "field": "Leidinys, kurį skaitai",
         "pickA11y": "Pridėti {{name}} prie šaltinių",
         "unpickA11y": "Pašalinti {{name}} iš šaltinių"
@@ -828,9 +827,7 @@
         "line": "Mera stebės šias temas jums",
         "thinking": "Mera ieško temų"
       },
-      "alsoRead": {
-        "sentence": "Kita vieta, kurios naujienas skaitau: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Čia rasite skirtuką Naršyti"
       },
@@ -2330,11 +2327,11 @@
             "ask": "Kodėl Pasaulis nepersonalizuotas?"
           },
           "the-chips": {
-            "headline": "Po puslapį kiekvienai šaliai",
+            "headline": "Po puslapį kiekvienai vietai",
             "body": "Mera sukuria puslapius jums, o jūs galite juos keisti.",
             "steps": {
               "0": "Pasaulis rodomas pirmas, nebent perkelsi jį.",
-              "1": "Tada jūsų šalis ir jūsų vietų šalys, o po jų bet kuri šalis, kurią patys pridėjote."
+              "1": "Tada jūsų šalis ir jūsų pasirinktos šalys bei miestai, o po jų bet kuri vieta, kurią patys pridėjote."
             }
           },
           "the-plus-chip": {
@@ -3577,6 +3574,63 @@
       "from": "Kilmės vieta: {blank}",
       "rent": "Būsto, kurį nuomojuosi, vieta: {blank}",
       "own": "Nuosavas būstas, vieta: {blank}"
+    },
+    "starterHint": "Įrašo pradžią, kad galėtum baigti sakinį",
+    "starterEnds": {
+      "work": {
+        "a": "slaugytoja",
+        "b": "mokytoja",
+        "c": "elektrikas",
+        "d": "programinės įrangos inžinierius"
+      },
+      "study": {
+        "a": "architektūra",
+        "b": "medicina",
+        "c": "teisė",
+        "d": "ekonomika"
+      },
+      "commute": {
+        "a": "traukinys",
+        "b": "dviratis",
+        "c": "automobilis",
+        "d": "autobusas"
+      },
+      "club": {
+        "a": "Žalgiris",
+        "b": "Rytas",
+        "c": "Arsenal",
+        "d": "Barselona"
+      },
+      "travel": {
+        "a": "Lisabona",
+        "b": "Kioto",
+        "c": "Keiptaunas",
+        "d": "Roma"
+      },
+      "workIn": {
+        "a": "sveikatos apsauga",
+        "b": "statyba",
+        "c": "Kaunas",
+        "d": "švietimas"
+      },
+      "from": {
+        "a": "Klaipėda",
+        "b": "Žemaitija",
+        "c": "Dzūkija",
+        "d": "Telšiai"
+      },
+      "rent": {
+        "a": "Vilnius",
+        "b": "Šiauliai",
+        "c": "Alytus",
+        "d": "Marijampolė"
+      },
+      "own": {
+        "a": "Panevėžys",
+        "b": "Utena",
+        "c": "Jonava",
+        "d": "Mažeikiai"
+      }
     }
   },
   "meraAiLock": {

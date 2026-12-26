@@ -1,0 +1,3662 @@
+{
+  "en": {
+    "sheets": {
+      "starterHint": "Fills in the start so you can finish the sentence",
+      "starterEnds": {
+        "work": {
+          "a": "a nurse",
+          "b": "a teacher",
+          "c": "an electrician",
+          "d": "a software engineer"
+        },
+        "study": {
+          "a": "architecture",
+          "b": "medicine",
+          "c": "law",
+          "d": "economics"
+        },
+        "commute": {
+          "a": "train",
+          "b": "bike",
+          "c": "car",
+          "d": "bus"
+        },
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "Mumbai Indians"
+        },
+        "travel": {
+          "a": "Lisbon",
+          "b": "Kyoto",
+          "c": "Cape Town",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "healthcare",
+          "b": "construction",
+          "c": "Rotterdam",
+          "d": "education"
+        },
+        "from": {
+          "a": "Groningen",
+          "b": "Glasgow",
+          "c": "Lagos",
+          "d": "Kerala"
+        },
+        "rent": {
+          "a": "Utrecht",
+          "b": "Berlin",
+          "c": "Dublin",
+          "d": "Toronto"
+        },
+        "own": {
+          "a": "Porto",
+          "b": "Leeds",
+          "c": "Antwerp",
+          "d": "Pune"
+        }
+      }
+    }
+  },
+  "cs": {
+    "sheets": {
+      "starterHint": "Doplní začátek věty, abyste ji mohli dokončit",
+      "starterEnds": {
+        "work": {
+          "a": "zdravotní sestra",
+          "b": "učitel",
+          "c": "elektrikář",
+          "d": "softwarový inženýr"
+        },
+        "study": {
+          "a": "architektura",
+          "b": "medicína",
+          "c": "právo",
+          "d": "ekonomie"
+        },
+        "commute": {
+          "a": "tramvaj",
+          "b": "metro",
+          "c": "kolo",
+          "d": "vlak"
+        },
+        "club": {
+          "a": "Sparta Praha",
+          "b": "Bayern Mnichov",
+          "c": "Liverpool",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Řím",
+          "b": "Lisabon",
+          "c": "Barcelona",
+          "d": "Kjóto"
+        },
+        "workIn": {
+          "a": "zdravotnictví",
+          "b": "stavebnictví",
+          "c": "Brno",
+          "d": "vzdělávání"
+        },
+        "from": {
+          "a": "Ostrava",
+          "b": "Plzeň",
+          "c": "Olomouc",
+          "d": "Hradec Králové"
+        },
+        "rent": {
+          "a": "Praha",
+          "b": "Liberec",
+          "c": "České Budějovice",
+          "d": "Ústí nad Labem"
+        },
+        "own": {
+          "a": "Pardubice",
+          "b": "Zlín",
+          "c": "Jihlava",
+          "d": "Opava"
+        }
+      }
+    }
+  },
+  "cy": {
+    "sheets": {
+      "starterHint": "Yn llenwi'r dechrau er mwyn i chi allu gorffen y frawddeg",
+      "starterEnds": {
+        "work": {
+          "a": "nyrs",
+          "b": "athro",
+          "c": "trydanwr",
+          "d": "peiriannydd meddalwedd"
+        },
+        "study": {
+          "a": "pensaernïaeth",
+          "b": "meddygaeth",
+          "c": "y gyfraith",
+          "d": "economeg"
+        },
+        "commute": {
+          "a": "ar y trên",
+          "b": "ar feic",
+          "c": "yn y car",
+          "d": "ar y bws"
+        },
+        "club": {
+          "a": "Wrecsam",
+          "b": "Scarlets",
+          "c": "Lerpwl",
+          "d": "Boca Juniors"
+        },
+        "travel": {
+          "a": "Llydaw",
+          "b": "Rhufain",
+          "c": "Efrog Newydd",
+          "d": "Patagonia"
+        },
+        "workIn": {
+          "a": "gofal iechyd",
+          "b": "adeiladu",
+          "c": "Aberystwyth",
+          "d": "addysg"
+        },
+        "from": {
+          "a": "Caernarfon",
+          "b": "Sir Benfro",
+          "c": "Ynys Môn",
+          "d": "Trelew"
+        },
+        "rent": {
+          "a": "Bangor",
+          "b": "Caerfyrddin",
+          "c": "Wrecsam",
+          "d": "Y Drenewydd"
+        },
+        "own": {
+          "a": "Llanelli",
+          "b": "Pwllheli",
+          "c": "Dolgellau",
+          "d": "Y Bala"
+        }
+      }
+    }
+  },
+  "bn": {
+    "sheets": {
+      "starterHint": "শুরুর অংশ বসিয়ে দেয়, তারপর আপনি বাকিটা লিখে বাক্যটি শেষ করতে পারেন",
+      "starterEnds": {
+        "work": {
+          "a": "নার্স",
+          "b": "শিক্ষক",
+          "c": "ইলেকট্রিশিয়ান",
+          "d": "সফটওয়্যার ইঞ্জিনিয়ার"
+        },
+        "study": {
+          "a": "স্থাপত্যবিদ্যা",
+          "b": "চিকিৎসাবিজ্ঞান",
+          "c": "আইন",
+          "d": "অর্থনীতি"
+        },
+        "commute": {
+          "a": "ট্রেন",
+          "b": "বাইক",
+          "c": "গাড়ি",
+          "d": "বাস"
+        },
+        "club": {
+          "a": "আবাহনী",
+          "b": "মোহনবাগান",
+          "c": "বসুন্ধরা কিংস",
+          "d": "ইস্টবেঙ্গল"
+        },
+        "travel": {
+          "a": "কক্সবাজার",
+          "b": "সুন্দরবন",
+          "c": "কিয়োটো",
+          "d": "কাঠমান্ডু"
+        },
+        "workIn": {
+          "a": "স্বাস্থ্যসেবা",
+          "b": "নির্মাণ শিল্প",
+          "c": "ঢাকা",
+          "d": "শিক্ষা"
+        },
+        "from": {
+          "a": "রাজশাহী",
+          "b": "চট্টগ্রাম",
+          "c": "খুলনা",
+          "d": "সিলেট"
+        },
+        "rent": {
+          "a": "বরিশাল",
+          "b": "কুমিল্লা",
+          "c": "গাজীপুর",
+          "d": "নারায়ণগঞ্জ"
+        },
+        "own": {
+          "a": "ময়মনসিংহ",
+          "b": "রংপুর",
+          "c": "যশোর",
+          "d": "ফরিদপুর"
+        }
+      }
+    }
+  },
+  "ar": {
+    "sheets": {
+      "starterHint": "يملأ بداية الجملة حتى تكملها بنفسك",
+      "starterEnds": {
+        "work": {
+          "a": "ممرض",
+          "b": "معلم",
+          "c": "كهربائي",
+          "d": "مبرمج"
+        },
+        "study": {
+          "a": "العمارة",
+          "b": "الطب",
+          "c": "القانون",
+          "d": "الاقتصاد"
+        },
+        "commute": {
+          "a": "القطار",
+          "b": "الدراجة",
+          "c": "السيارة",
+          "d": "الحافلة"
+        },
+        "club": {
+          "a": "الأهلي",
+          "b": "الهلال",
+          "c": "الوداد",
+          "d": "الترجي"
+        },
+        "travel": {
+          "a": "لشبونة",
+          "b": "كيوتو",
+          "c": "كيب تاون",
+          "d": "مكسيكو سيتي"
+        },
+        "workIn": {
+          "a": "الرعاية الصحية",
+          "b": "البناء",
+          "c": "التعليم",
+          "d": "التكنولوجيا"
+        },
+        "from": {
+          "a": "القاهرة",
+          "b": "جدة",
+          "c": "الإسكندرية",
+          "d": "الرباط"
+        },
+        "rent": {
+          "a": "الرياض",
+          "b": "دبي",
+          "c": "عمّان",
+          "d": "صفاقس"
+        },
+        "own": {
+          "a": "الدوحة",
+          "b": "مسقط",
+          "c": "بيروت",
+          "d": "أبوظبي"
+        }
+      }
+    }
+  },
+  "af": {
+    "sheets": {
+      "starterHint": "Vul die begin in sodat jy die sin kan voltooi",
+      "starterEnds": {
+        "work": {
+          "a": "verpleegster",
+          "b": "onderwyser",
+          "c": "elektrisiën",
+          "d": "sagteware-ingenieur"
+        },
+        "study": {
+          "a": "argitektuur",
+          "b": "medisyne",
+          "c": "regte",
+          "d": "ekonomie"
+        },
+        "commute": {
+          "a": "trein",
+          "b": "fiets",
+          "c": "motor",
+          "d": "bus"
+        },
+        "club": {
+          "a": "Kaizer Chiefs",
+          "b": "Orlando Pirates",
+          "c": "Ajax",
+          "d": "Arsenal"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kaapstad",
+          "d": "Mexikostad"
+        },
+        "workIn": {
+          "a": "gesondheidsorg",
+          "b": "konstruksie",
+          "c": "Johannesburg",
+          "d": "onderwys"
+        },
+        "from": {
+          "a": "Stellenbosch",
+          "b": "Bloemfontein",
+          "c": "Gqeberha",
+          "d": "Mbombela"
+        },
+        "rent": {
+          "a": "George",
+          "b": "Paarl",
+          "c": "Middelburg",
+          "d": "Potchefstroom"
+        },
+        "own": {
+          "a": "Pietermaritzburg",
+          "b": "Mosselbaai",
+          "c": "Worcester",
+          "d": "Upington"
+        }
+      }
+    }
+  },
+  "bg": {
+    "sheets": {
+      "starterHint": "Попълва началото, за да довършите изречението",
+      "starterEnds": {
+        "work": {
+          "a": "медицинска сестра",
+          "b": "учител",
+          "c": "електротехник",
+          "d": "софтуерен инженер"
+        },
+        "study": {
+          "a": "архитектура",
+          "b": "медицина",
+          "c": "право",
+          "d": "икономика"
+        },
+        "commute": {
+          "a": "влак",
+          "b": "колело",
+          "c": "кола",
+          "d": "автобус"
+        },
+        "club": {
+          "a": "Аякс",
+          "b": "Арсенал",
+          "c": "Барселона",
+          "d": "Левски"
+        },
+        "travel": {
+          "a": "Лисабон",
+          "b": "Киото",
+          "c": "Кейптаун",
+          "d": "Мексико Сити"
+        },
+        "workIn": {
+          "a": "здравеопазване",
+          "b": "строителство",
+          "c": "Варна",
+          "d": "образование"
+        },
+        "from": {
+          "a": "Пловдив",
+          "b": "Велико Търново",
+          "c": "Добруджа",
+          "d": "Родопите"
+        },
+        "rent": {
+          "a": "Русе",
+          "b": "Бургас",
+          "c": "Стара Загора",
+          "d": "Плевен"
+        },
+        "own": {
+          "a": "Габрово",
+          "b": "Враца",
+          "c": "Благоевград",
+          "d": "Шумен"
+        }
+      }
+    }
+  },
+  "be": {
+    "sheets": {
+      "starterHint": "Устаўляе пачатак, каб вы маглі дапісаць сказ",
+      "starterEnds": {
+        "work": {
+          "a": "медсястра",
+          "b": "настаўнік",
+          "c": "электрык",
+          "d": "праграміст"
+        },
+        "study": {
+          "a": "архітэктура",
+          "b": "медыцына",
+          "c": "права",
+          "d": "эканоміка"
+        },
+        "commute": {
+          "a": "цягнік",
+          "b": "веласіпед",
+          "c": "аўтобус",
+          "d": "трамвай"
+        },
+        "club": {
+          "a": "Барселона",
+          "b": "Дынама-Мінск",
+          "c": "БАТЭ",
+          "d": "Баварыя"
+        },
+        "travel": {
+          "a": "Лісабон",
+          "b": "Рым",
+          "c": "Прага",
+          "d": "Стамбул"
+        },
+        "workIn": {
+          "a": "медыцына",
+          "b": "будаўніцтва",
+          "c": "Полацк",
+          "d": "адукацыя"
+        },
+        "from": {
+          "a": "Віцебск",
+          "b": "Магілёў",
+          "c": "Мазыр",
+          "d": "Баранавічы"
+        },
+        "rent": {
+          "a": "Мінск",
+          "b": "Бабруйск",
+          "c": "Ліда",
+          "d": "Жодзіна"
+        },
+        "own": {
+          "a": "Орша",
+          "b": "Пінск",
+          "c": "Слуцк",
+          "d": "Смаргонь"
+        }
+      }
+    }
+  },
+  "da": {
+    "sheets": {
+      "starterHint": "Udfylder starten, så du kan afslutte sætningen",
+      "starterEnds": {
+        "work": {
+          "a": "sygeplejerske",
+          "b": "lærer",
+          "c": "elektriker",
+          "d": "softwareudvikler"
+        },
+        "study": {
+          "a": "arkitektur",
+          "b": "medicin",
+          "c": "jura",
+          "d": "økonomi"
+        },
+        "commute": {
+          "a": "tog",
+          "b": "metro",
+          "c": "bil",
+          "d": "bus"
+        },
+        "club": {
+          "a": "Brøndby IF",
+          "b": "FC København",
+          "c": "AGF",
+          "d": "FC Midtjylland"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Cape Town",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "sundhed",
+          "b": "bygge og anlæg",
+          "c": "transport",
+          "d": "uddannelse"
+        },
+        "from": {
+          "a": "Vejle",
+          "b": "Herning",
+          "c": "Kolding",
+          "d": "Randers"
+        },
+        "rent": {
+          "a": "Roskilde",
+          "b": "Silkeborg",
+          "c": "Næstved",
+          "d": "Viborg"
+        },
+        "own": {
+          "a": "Hillerød",
+          "b": "Holstebro",
+          "c": "Skive",
+          "d": "Svendborg"
+        }
+      }
+    }
+  },
+  "gu": {
+    "sheets": {
+      "starterHint": "શરૂઆત ફીલ્ડમાં ભરે છે જેથી તમે વાક્ય પૂરું કરી શકો",
+      "starterEnds": {
+        "work": {
+          "a": "નર્સ",
+          "b": "શિક્ષક",
+          "c": "ઇલેક્ટ્રિશિયન",
+          "d": "સોફ્ટવેર એન્જિનિયર"
+        },
+        "study": {
+          "a": "સ્થાપત્ય",
+          "b": "મેડિસિન",
+          "c": "કાયદો",
+          "d": "અર્થશાસ્ત્ર"
+        },
+        "commute": {
+          "a": "ટ્રેન",
+          "b": "બાઇક",
+          "c": "કાર",
+          "d": "બસ"
+        },
+        "club": {
+          "a": "ગુજરાત ટાઇટન્સ",
+          "b": "આર્સેનલ",
+          "c": "એફસી બાર્સેલોના",
+          "d": "મુંબઈ ઇન્ડિયન્સ"
+        },
+        "travel": {
+          "a": "લિસ્બન",
+          "b": "ક્યોટો",
+          "c": "કેપ ટાઉન",
+          "d": "મેક્સિકો સિટી"
+        },
+        "workIn": {
+          "a": "આરોગ્યસેવા",
+          "b": "બાંધકામ",
+          "c": "સુરત",
+          "d": "શિક્ષણ"
+        },
+        "from": {
+          "a": "અમદાવાદ",
+          "b": "વડોદરા",
+          "c": "ભાવનગર",
+          "d": "જામનગર"
+        },
+        "rent": {
+          "a": "રાજકોટ",
+          "b": "નડિયાદ",
+          "c": "ગાંધીનગર",
+          "d": "ભુજ"
+        },
+        "own": {
+          "a": "મહેસાણા",
+          "b": "આણંદ",
+          "c": "નવસારી",
+          "d": "પોરબંદર"
+        }
+      }
+    }
+  },
+  "hi": {
+    "sheets": {
+      "starterHint": "वाक्य की शुरुआत भर देता है, ताकि आप बाकी वाक्य पूरा कर सकें",
+      "starterEnds": {
+        "work": {
+          "a": "नर्स",
+          "b": "शिक्षक",
+          "c": "इलेक्ट्रीशियन",
+          "d": "सॉफ़्टवेयर इंजीनियर"
+        },
+        "study": {
+          "a": "वास्तुकला",
+          "b": "चिकित्सा",
+          "c": "कानून",
+          "d": "अर्थशास्त्र"
+        },
+        "commute": {
+          "a": "ट्रेन",
+          "b": "साइकिल",
+          "c": "कार",
+          "d": "बस"
+        },
+        "club": {
+          "a": "चेन्नई सुपर किंग्स",
+          "b": "आर्सेनल",
+          "c": "एफ़सी बार्सिलोना",
+          "d": "मुंबई इंडियंस"
+        },
+        "travel": {
+          "a": "लिस्बन",
+          "b": "क्योटो",
+          "c": "केप टाउन",
+          "d": "मेक्सिको सिटी"
+        },
+        "workIn": {
+          "a": "स्वास्थ्य सेवा",
+          "b": "निर्माण",
+          "c": "जयपुर",
+          "d": "शिक्षा"
+        },
+        "from": {
+          "a": "पटना",
+          "b": "इंदौर",
+          "c": "केरल",
+          "d": "कोलकाता"
+        },
+        "rent": {
+          "a": "नागपुर",
+          "b": "बेंगलुरु",
+          "c": "हैदराबाद",
+          "d": "लखनऊ"
+        },
+        "own": {
+          "a": "जोधपुर",
+          "b": "अमृतसर",
+          "c": "सूरत",
+          "d": "पुणे"
+        }
+      }
+    }
+  },
+  "ga": {
+    "sheets": {
+      "starterHint": "Líonann sé seo isteach an tús ionas gur féidir leat an abairt a chríochnú",
+      "starterEnds": {
+        "work": {
+          "a": "altra",
+          "b": "múinteoir",
+          "c": "leictreoir",
+          "d": "innealtóir bogearraí"
+        },
+        "study": {
+          "a": "ailtireacht",
+          "b": "leigheas",
+          "c": "dlí",
+          "d": "eacnamaíocht"
+        },
+        "commute": {
+          "a": "traein",
+          "b": "rothar",
+          "c": "carr",
+          "d": "bus"
+        },
+        "club": {
+          "a": "Shamrock Rovers",
+          "b": "Cuala",
+          "c": "Laighin",
+          "d": "Liverpool"
+        },
+        "travel": {
+          "a": "Liospóin",
+          "b": "an Róimh",
+          "c": "Páras",
+          "d": "Nua-Eabhrac"
+        },
+        "workIn": {
+          "a": "cúram sláinte",
+          "b": "tógáil",
+          "c": "oideachas",
+          "d": "miondíol"
+        },
+        "from": {
+          "a": "Gaillimh",
+          "b": "Dún na nGall",
+          "c": "Corcaigh",
+          "d": "Ciarraí"
+        },
+        "rent": {
+          "a": "Luimneach",
+          "b": "Port Láirge",
+          "c": "Sligeach",
+          "d": "Baile Átha Luain"
+        },
+        "own": {
+          "a": "Cill Chainnigh",
+          "b": "Inis",
+          "c": "Trá Lí",
+          "d": "Droichead Átha"
+        }
+      }
+    }
+  },
+  "hr": {
+    "sheets": {
+      "starterHint": "Upisuje početak da možeš dovršiti rečenicu",
+      "starterEnds": {
+        "work": {
+          "a": "medicinska sestra",
+          "b": "učiteljica",
+          "c": "električar",
+          "d": "programer"
+        },
+        "study": {
+          "a": "arhitektura",
+          "b": "medicina",
+          "c": "pravo",
+          "d": "ekonomija"
+        },
+        "commute": {
+          "a": "vlak",
+          "b": "bicikl",
+          "c": "tramvaj",
+          "d": "autobus"
+        },
+        "club": {
+          "a": "Dinamo Zagreb",
+          "b": "Hajduk Split",
+          "c": "Real Madrid",
+          "d": "Bayern München"
+        },
+        "travel": {
+          "a": "Dubrovnik",
+          "b": "Lisabon",
+          "c": "Kyoto",
+          "d": "Cape Town"
+        },
+        "workIn": {
+          "a": "zdravstvo",
+          "b": "građevinarstvo",
+          "c": "Osijek",
+          "d": "obrazovanje"
+        },
+        "from": {
+          "a": "iz Zagreba",
+          "b": "iz Splita",
+          "c": "iz Osijeka",
+          "d": "iz Rijeke"
+        },
+        "rent": {
+          "a": "Varaždin",
+          "b": "Pula",
+          "c": "Zadar",
+          "d": "Šibenik"
+        },
+        "own": {
+          "a": "Karlovac",
+          "b": "Slavonski Brod",
+          "c": "Makarska",
+          "d": "Čakovec"
+        }
+      }
+    }
+  },
+  "id": {
+    "sheets": {
+      "starterHint": "Mengisi awal kalimat agar Anda bisa melengkapinya",
+      "starterEnds": {
+        "work": {
+          "a": "perawat",
+          "b": "guru",
+          "c": "teknisi listrik",
+          "d": "insinyur perangkat lunak"
+        },
+        "study": {
+          "a": "arsitektur",
+          "b": "kedokteran",
+          "c": "hukum",
+          "d": "ekonomi"
+        },
+        "commute": {
+          "a": "kereta",
+          "b": "sepeda",
+          "c": "motor",
+          "d": "bus"
+        },
+        "club": {
+          "a": "Persija Jakarta",
+          "b": "Persib Bandung",
+          "c": "Johor Darul Ta'zim",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Bali",
+          "b": "Yogyakarta",
+          "c": "Tokyo",
+          "d": "Kuala Lumpur"
+        },
+        "workIn": {
+          "a": "bidang kesehatan",
+          "b": "bidang konstruksi",
+          "c": "Surabaya",
+          "d": "bidang pendidikan"
+        },
+        "from": {
+          "a": "Medan",
+          "b": "Makassar",
+          "c": "Palembang",
+          "d": "Kuching"
+        },
+        "rent": {
+          "a": "Bandung",
+          "b": "Semarang",
+          "c": "Malang",
+          "d": "Denpasar"
+        },
+        "own": {
+          "a": "Solo",
+          "b": "Padang",
+          "c": "Batam",
+          "d": "Pontianak"
+        }
+      }
+    }
+  },
+  "fi": {
+    "sheets": {
+      "starterHint": "Täyttää alun, jotta voit viimeistellä lauseen",
+      "starterEnds": {
+        "work": {
+          "a": "sairaanhoitaja",
+          "b": "opettaja",
+          "c": "sähköasentaja",
+          "d": "ohjelmistokehittäjä"
+        },
+        "study": {
+          "a": "arkkitehtuuri",
+          "b": "lääketiede",
+          "c": "oikeustiede",
+          "d": "taloustiede"
+        },
+        "commute": {
+          "a": "juna",
+          "b": "pyörä",
+          "c": "auto",
+          "d": "bussi"
+        },
+        "club": {
+          "a": "HJK",
+          "b": "Tappara",
+          "c": "Kärpät",
+          "d": "FC Barcelona"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kioto",
+          "c": "Kapkaupunki",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "terveydenhuolto",
+          "b": "rakennusala",
+          "c": "Vaasa",
+          "d": "koulutusala"
+        },
+        "from": {
+          "a": "Kuopiosta",
+          "b": "Joensuusta",
+          "c": "Lapista",
+          "d": "Pohjanmaalta"
+        },
+        "rent": {
+          "a": "Jyväskylä",
+          "b": "Espoo",
+          "c": "Rovaniemi",
+          "d": "Porvoo"
+        },
+        "own": {
+          "a": "Hämeenlinna",
+          "b": "Kotka",
+          "c": "Seinäjoki",
+          "d": "Pori"
+        }
+      }
+    }
+  },
+  "it": {
+    "sheets": {
+      "starterHint": "Inserisce l'inizio così puoi completare la frase",
+      "starterEnds": {
+        "work": {
+          "a": "infermiere",
+          "b": "insegnante",
+          "c": "elettricista",
+          "d": "sviluppatore di software"
+        },
+        "study": {
+          "a": "architettura",
+          "b": "medicina",
+          "c": "giurisprudenza",
+          "d": "economia"
+        },
+        "commute": {
+          "a": "in treno",
+          "b": "in bici",
+          "c": "in auto",
+          "d": "in autobus"
+        },
+        "club": {
+          "a": "la Juventus",
+          "b": "il Napoli",
+          "c": "il Lugano",
+          "d": "l'Inter"
+        },
+        "travel": {
+          "a": "Lisbona",
+          "b": "Kyoto",
+          "c": "Città del Capo",
+          "d": "Città del Messico"
+        },
+        "workIn": {
+          "a": "sanità",
+          "b": "edilizia",
+          "c": "Torino",
+          "d": "istruzione"
+        },
+        "from": {
+          "a": "Napoli",
+          "b": "Sicilia",
+          "c": "Lombardia",
+          "d": "Ticino"
+        },
+        "rent": {
+          "a": "Bologna",
+          "b": "Milano",
+          "c": "Firenze",
+          "d": "Genova"
+        },
+        "own": {
+          "a": "Padova",
+          "b": "Bari",
+          "c": "Verona",
+          "d": "Lecce"
+        }
+      }
+    }
+  },
+  "ht": {
+    "sheets": {
+      "starterHint": "Li ranpli kòmansman an pou ou ka fini fraz la",
+      "starterEnds": {
+        "work": {
+          "a": "enfimyè",
+          "b": "pwofesè",
+          "c": "elektrisyen",
+          "d": "enjenyè lojisyèl"
+        },
+        "study": {
+          "a": "achitekti",
+          "b": "medsin",
+          "c": "dwa",
+          "d": "ekonomi"
+        },
+        "commute": {
+          "a": "moto",
+          "b": "taptap",
+          "c": "bis",
+          "d": "bisiklèt"
+        },
+        "club": {
+          "a": "Violette",
+          "b": "Real Madrid",
+          "c": "FC Barcelona",
+          "d": "Inter Miami"
+        },
+        "travel": {
+          "a": "Jakmèl",
+          "b": "Miami",
+          "c": "Monreyal",
+          "d": "Pari"
+        },
+        "workIn": {
+          "a": "lasante",
+          "b": "konstriksyon",
+          "c": "Gonayiv",
+          "d": "edikasyon"
+        },
+        "from": {
+          "a": "Jeremi",
+          "b": "Ench",
+          "c": "Latibonit",
+          "d": "Pòdpè"
+        },
+        "rent": {
+          "a": "Delma",
+          "b": "Petyonvil",
+          "c": "Leyogàn",
+          "d": "Senmak"
+        },
+        "own": {
+          "a": "Kenskòf",
+          "b": "Miragwàn",
+          "c": "Ti Gwav",
+          "d": "Fòlibète"
+        }
+      }
+    }
+  },
+  "gl": {
+    "sheets": {
+      "starterHint": "Escribe o comezo para que poidas completar a frase",
+      "starterEnds": {
+        "work": {
+          "a": "enfermeiro",
+          "b": "profesor",
+          "c": "electricista",
+          "d": "programador"
+        },
+        "study": {
+          "a": "arquitectura",
+          "b": "medicina",
+          "c": "dereito",
+          "d": "economía"
+        },
+        "commute": {
+          "a": "tren",
+          "b": "bicicleta",
+          "c": "coche",
+          "d": "autobús"
+        },
+        "club": {
+          "a": "o Real Madrid",
+          "b": "o Sporting de Xixón",
+          "c": "o Benfica",
+          "d": "o Flamengo"
+        },
+        "travel": {
+          "a": "Vigo",
+          "b": "Lisboa",
+          "c": "Quioto",
+          "d": "Cidade do Cabo"
+        },
+        "workIn": {
+          "a": "sanidade",
+          "b": "construción",
+          "c": "Lugo",
+          "d": "educación"
+        },
+        "from": {
+          "a": "Ferrol",
+          "b": "Santiago de Compostela",
+          "c": "Betanzos",
+          "d": "Viveiro"
+        },
+        "rent": {
+          "a": "Ourense",
+          "b": "Carballo",
+          "c": "Vilagarcía",
+          "d": "Monforte"
+        },
+        "own": {
+          "a": "Pontevedra",
+          "b": "Lalín",
+          "c": "Ribadeo",
+          "d": "Noia"
+        }
+      }
+    }
+  },
+  "lv": {
+    "sheets": {
+      "starterHint": "Ievada sākumu, lai jūs varētu pabeigt teikumu",
+      "starterEnds": {
+        "work": {
+          "a": "medmāsa",
+          "b": "skolotāja",
+          "c": "elektriķis",
+          "d": "programmētājs"
+        },
+        "study": {
+          "a": "arhitektūru",
+          "b": "medicīnu",
+          "c": "tiesību zinātni",
+          "d": "ekonomiku"
+        },
+        "commute": {
+          "a": "vilciens",
+          "b": "velosipēds",
+          "c": "trolejbuss",
+          "d": "tramvajs"
+        },
+        "club": {
+          "a": "TTT Rīga",
+          "b": "VEF Rīga",
+          "c": "RFS",
+          "d": "BK Ventspils"
+        },
+        "travel": {
+          "a": "Roma",
+          "b": "Barselona",
+          "c": "Tenerife",
+          "d": "Tokija"
+        },
+        "workIn": {
+          "a": "veselības aprūpe",
+          "b": "būvniecība",
+          "c": "Valmiera",
+          "d": "izglītība"
+        },
+        "from": {
+          "a": "Liepāja",
+          "b": "Latgale",
+          "c": "Kurzeme",
+          "d": "Talsi"
+        },
+        "rent": {
+          "a": "Rīga",
+          "b": "Jelgava",
+          "c": "Daugavpils",
+          "d": "Ogre"
+        },
+        "own": {
+          "a": "Cēsis",
+          "b": "Sigulda",
+          "c": "Ventspils",
+          "d": "Jūrmala"
+        }
+      }
+    }
+  },
+  "ms": {
+    "sheets": {
+      "starterHint": "Mengisi permulaan ayat supaya anda boleh melengkapkannya",
+      "starterEnds": {
+        "work": {
+          "a": "jururawat",
+          "b": "guru",
+          "c": "juruelektrik",
+          "d": "jurutera perisian"
+        },
+        "study": {
+          "a": "seni bina",
+          "b": "perubatan",
+          "c": "undang-undang",
+          "d": "ekonomi"
+        },
+        "commute": {
+          "a": "kereta api",
+          "b": "basikal",
+          "c": "kereta",
+          "d": "bas"
+        },
+        "club": {
+          "a": "Liverpool",
+          "b": "Persija Jakarta",
+          "c": "Johor Darul Ta'zim",
+          "d": "Barcelona"
+        },
+        "travel": {
+          "a": "Kuala Lumpur",
+          "b": "Bali",
+          "c": "Kyoto",
+          "d": "Lisbon"
+        },
+        "workIn": {
+          "a": "penjagaan kesihatan",
+          "b": "pembinaan",
+          "c": "Ipoh",
+          "d": "pendidikan"
+        },
+        "from": {
+          "a": "Melaka",
+          "b": "Kota Kinabalu",
+          "c": "Medan",
+          "d": "Kelantan"
+        },
+        "rent": {
+          "a": "Shah Alam",
+          "b": "Seremban",
+          "c": "Bandung",
+          "d": "Surabaya"
+        },
+        "own": {
+          "a": "Johor Bahru",
+          "b": "Petaling Jaya",
+          "c": "Yogyakarta",
+          "d": "Malang"
+        }
+      }
+    }
+  },
+  "ko": {
+    "sheets": {
+      "starterHint": "시작 부분이 입력되어 문장을 이어서 완성할 수 있어요",
+      "starterEnds": {
+        "work": {
+          "a": "간호사",
+          "b": "교사",
+          "c": "전기 기술자",
+          "d": "소프트웨어 엔지니어"
+        },
+        "study": {
+          "a": "건축학",
+          "b": "의학",
+          "c": "법학",
+          "d": "경제학"
+        },
+        "commute": {
+          "a": "지하철",
+          "b": "자전거",
+          "c": "자동차",
+          "d": "버스"
+        },
+        "club": {
+          "a": "토트넘 홋스퍼",
+          "b": "바이에른 뮌헨",
+          "c": "울산 HD",
+          "d": "LG 트윈스"
+        },
+        "travel": {
+          "a": "리스본",
+          "b": "교토",
+          "c": "케이프타운",
+          "d": "멕시코시티"
+        },
+        "workIn": {
+          "a": "의료",
+          "b": "건설",
+          "c": "부산",
+          "d": "교육"
+        },
+        "from": {
+          "a": "전주",
+          "b": "강릉",
+          "c": "경주",
+          "d": "목포"
+        },
+        "rent": {
+          "a": "대전",
+          "b": "수원",
+          "c": "청주",
+          "d": "춘천"
+        },
+        "own": {
+          "a": "천안",
+          "b": "여수",
+          "c": "안동",
+          "d": "창원"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "sheets": {
+      "starterHint": "Preenche o começo para você completar a frase",
+      "starterEnds": {
+        "work": {
+          "a": "enfermeiro",
+          "b": "professor",
+          "c": "eletricista",
+          "d": "desenvolvedor de software"
+        },
+        "study": {
+          "a": "arquitetura",
+          "b": "medicina",
+          "c": "direito",
+          "d": "economia"
+        },
+        "commute": {
+          "a": "trem",
+          "b": "bicicleta",
+          "c": "carro",
+          "d": "ônibus"
+        },
+        "club": {
+          "a": "o Flamengo",
+          "b": "o Corinthians",
+          "c": "o Boca Juniors",
+          "d": "o Real Madrid"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Quioto",
+          "c": "Cidade do Cabo",
+          "d": "Cidade do México"
+        },
+        "workIn": {
+          "a": "saúde",
+          "b": "construção",
+          "c": "Curitiba",
+          "d": "educação"
+        },
+        "from": {
+          "a": "Recife",
+          "b": "Porto Alegre",
+          "c": "Belo Horizonte",
+          "d": "Salvador"
+        },
+        "rent": {
+          "a": "Florianópolis",
+          "b": "Brasília",
+          "c": "Campinas",
+          "d": "Goiânia"
+        },
+        "own": {
+          "a": "Santos",
+          "b": "Niterói",
+          "c": "Sorocaba",
+          "d": "Londrina"
+        }
+      }
+    }
+  },
+  "ja": {
+    "sheets": {
+      "starterHint": "文の書き出しを入力して、続きを書けるようにします",
+      "starterEnds": {
+        "work": {
+          "a": "看護師",
+          "b": "教師",
+          "c": "電気技師",
+          "d": "ソフトウェアエンジニア"
+        },
+        "study": {
+          "a": "建築",
+          "b": "医学",
+          "c": "法律",
+          "d": "経済学"
+        },
+        "commute": {
+          "a": "電車",
+          "b": "自転車",
+          "c": "車",
+          "d": "バス"
+        },
+        "club": {
+          "a": "読売ジャイアンツです",
+          "b": "阪神タイガースです",
+          "c": "浦和レッズです",
+          "d": "FC東京です"
+        },
+        "travel": {
+          "a": "京都",
+          "b": "沖縄",
+          "c": "北海道",
+          "d": "奈良"
+        },
+        "workIn": {
+          "a": "医療",
+          "b": "建設",
+          "c": "横浜",
+          "d": "教育"
+        },
+        "from": {
+          "a": "大阪",
+          "b": "神戸",
+          "c": "那覇",
+          "d": "熊本"
+        },
+        "rent": {
+          "a": "新潟",
+          "b": "静岡",
+          "c": "岡山",
+          "d": "松山"
+        },
+        "own": {
+          "a": "富山",
+          "b": "高松",
+          "c": "宇都宮",
+          "d": "金沢"
+        }
+      }
+    }
+  },
+  "mr": {
+    "sheets": {
+      "starterHint": "सुरुवातीचा भाग भरते, जेणेकरून तुम्ही वाक्य पूर्ण करू शकाल",
+      "starterEnds": {
+        "work": {
+          "a": "नर्स",
+          "b": "शिक्षक",
+          "c": "इलेक्ट्रिशियन",
+          "d": "सॉफ्टवेअर इंजिनिअर"
+        },
+        "study": {
+          "a": "आर्किटेक्चर",
+          "b": "वैद्यकशास्त्र",
+          "c": "कायदा",
+          "d": "अर्थशास्त्र"
+        },
+        "commute": {
+          "a": "ट्रेन",
+          "b": "सायकल",
+          "c": "कार",
+          "d": "बस"
+        },
+        "club": {
+          "a": "चेन्नई सुपर किंग्ज",
+          "b": "आर्सेनल",
+          "c": "एफसी बार्सिलोना",
+          "d": "मुंबई इंडियन्स"
+        },
+        "travel": {
+          "a": "लिस्बन",
+          "b": "क्योटो",
+          "c": "केप टाऊन",
+          "d": "मेक्सिको सिटी"
+        },
+        "workIn": {
+          "a": "आरोग्यसेवा",
+          "b": "बांधकाम",
+          "c": "नागपूर",
+          "d": "शिक्षण"
+        },
+        "from": {
+          "a": "नाशिक",
+          "b": "सांगली",
+          "c": "सातारा",
+          "d": "कोकण"
+        },
+        "rent": {
+          "a": "कोल्हापूर",
+          "b": "ठाणे",
+          "c": "सोलापूर",
+          "d": "अमरावती"
+        },
+        "own": {
+          "a": "पुणे",
+          "b": "जळगाव",
+          "c": "लातूर",
+          "d": "रत्नागिरी"
+        }
+      }
+    }
+  },
+  "sk": {
+    "sheets": {
+      "starterHint": "Vloží začiatok vety, ktorú potom môžete dokončiť.",
+      "starterEnds": {
+        "work": {
+          "a": "zdravotná sestra",
+          "b": "učiteľka",
+          "c": "elektrikár",
+          "d": "softvérový inžinier"
+        },
+        "study": {
+          "a": "architektúra",
+          "b": "medicína",
+          "c": "právo",
+          "d": "ekonómia"
+        },
+        "commute": {
+          "a": "vlak",
+          "b": "električka",
+          "c": "bicykel",
+          "d": "autobus"
+        },
+        "club": {
+          "a": "Slovan Bratislava",
+          "b": "Sparta Praha",
+          "c": "Real Madrid",
+          "d": "Bayern Mníchov"
+        },
+        "travel": {
+          "a": "Lisabon",
+          "b": "Kjóto",
+          "c": "Kapské Mesto",
+          "d": "Mexiko"
+        },
+        "workIn": {
+          "a": "zdravotníctvo",
+          "b": "stavebníctvo",
+          "c": "Košice",
+          "d": "školstvo"
+        },
+        "from": {
+          "a": "Banská Bystrica",
+          "b": "Trenčín",
+          "c": "Michalovce",
+          "d": "Levoča"
+        },
+        "rent": {
+          "a": "Bratislava",
+          "b": "Brno",
+          "c": "Žilina",
+          "d": "Nitra"
+        },
+        "own": {
+          "a": "Trnava",
+          "b": "Prešov",
+          "c": "Poprad",
+          "d": "Zvolen"
+        }
+      }
+    }
+  },
+  "mk": {
+    "sheets": {
+      "starterHint": "Го внесува почетокот за да ја довршиш реченицата",
+      "starterEnds": {
+        "work": {
+          "a": "медицинска сестра",
+          "b": "наставник",
+          "c": "електричар",
+          "d": "софтверски инженер"
+        },
+        "study": {
+          "a": "архитектура",
+          "b": "медицина",
+          "c": "право",
+          "d": "економија"
+        },
+        "commute": {
+          "a": "воз",
+          "b": "велосипед",
+          "c": "автомобил",
+          "d": "автобус"
+        },
+        "club": {
+          "a": "Вардар",
+          "b": "Пелистер",
+          "c": "Барселона",
+          "d": "Бајерн Минхен"
+        },
+        "travel": {
+          "a": "Лисабон",
+          "b": "Кјото",
+          "c": "Кејптаун",
+          "d": "Мексико Сити"
+        },
+        "workIn": {
+          "a": "здравството",
+          "b": "градежништвото",
+          "c": "Битола",
+          "d": "образованието"
+        },
+        "from": {
+          "a": "Охрид",
+          "b": "Прилеп",
+          "c": "Струмица",
+          "d": "Велес"
+        },
+        "rent": {
+          "a": "Скопје",
+          "b": "Куманово",
+          "c": "Тетово",
+          "d": "Кичево"
+        },
+        "own": {
+          "a": "Гостивар",
+          "b": "Кавадарци",
+          "c": "Неготино",
+          "d": "Свети Николе"
+        }
+      }
+    }
+  },
+  "ka": {
+    "sheets": {
+      "starterHint": "ავსებს დასაწყისს, რომ წინადადება დაასრულოთ",
+      "starterEnds": {
+        "work": {
+          "a": "მედდა",
+          "b": "მასწავლებელი",
+          "c": "ელექტრიკოსი",
+          "d": "პროგრამისტი"
+        },
+        "study": {
+          "a": "არქიტექტურა",
+          "b": "მედიცინა",
+          "c": "სამართალი",
+          "d": "ეკონომიკა"
+        },
+        "commute": {
+          "a": "მატარებელი",
+          "b": "ველოსიპედი",
+          "c": "მანქანა",
+          "d": "ავტობუსი"
+        },
+        "club": {
+          "a": "დინამო თბილისი",
+          "b": "არსენალი",
+          "c": "ბარსელონა",
+          "d": "რეალ მადრიდი"
+        },
+        "travel": {
+          "a": "პარიზი",
+          "b": "სტამბოლი",
+          "c": "რომი",
+          "d": "ვენა"
+        },
+        "workIn": {
+          "a": "ჯანდაცვა",
+          "b": "მშენებლობა",
+          "c": "ფოთი",
+          "d": "განათლება"
+        },
+        "from": {
+          "a": "ქუთაისი",
+          "b": "თბილისი",
+          "c": "ბათუმი",
+          "d": "რუსთავი"
+        },
+        "rent": {
+          "a": "ზუგდიდი",
+          "b": "მცხეთა",
+          "c": "ახალციხე",
+          "d": "ბორჯომი"
+        },
+        "own": {
+          "a": "გორი",
+          "b": "თელავი",
+          "c": "ოზურგეთი",
+          "d": "ყვარელი"
+        }
+      }
+    }
+  },
+  "ta": {
+    "sheets": {
+      "starterHint": "வாக்கியத்தை நீங்கள் முடிப்பதற்காக அதன் தொடக்கத்தை நிரப்பும்",
+      "starterEnds": {
+        "work": {
+          "a": "செவிலியர்",
+          "b": "ஆசிரியர்",
+          "c": "எலக்ட்ரீஷியன்",
+          "d": "மென்பொருள் பொறியாளர்"
+        },
+        "study": {
+          "a": "கட்டடக்கலை",
+          "b": "மருத்துவம்",
+          "c": "சட்டம்",
+          "d": "பொருளியல்"
+        },
+        "commute": {
+          "a": "மின்சார ரயில்",
+          "b": "பைக்",
+          "c": "மெட்ரோ",
+          "d": "பேருந்து"
+        },
+        "club": {
+          "a": "சென்னை சூப்பர் கிங்ஸ்",
+          "b": "ஜப்னா கிங்ஸ்",
+          "c": "சிலாங்கூர் எஃப்சி",
+          "d": "லயன் சிட்டி செய்லர்ஸ்"
+        },
+        "travel": {
+          "a": "ஊட்டி",
+          "b": "கொடைக்கானல்",
+          "c": "சிங்கப்பூர்",
+          "d": "பாங்காக்"
+        },
+        "workIn": {
+          "a": "சுகாதாரம்",
+          "b": "கட்டுமானம்",
+          "c": "கோயம்புத்தூர்",
+          "d": "கல்வி"
+        },
+        "from": {
+          "a": "மதுரை",
+          "b": "யாழ்ப்பாணம்",
+          "c": "பினாங்கு",
+          "d": "தஞ்சாவூர்"
+        },
+        "rent": {
+          "a": "சென்னை",
+          "b": "கொழும்பு",
+          "c": "கோலாலம்பூர்",
+          "d": "திருச்சி"
+        },
+        "own": {
+          "a": "சேலம்",
+          "b": "ஈப்போ",
+          "c": "மட்டக்களப்பு",
+          "d": "திருநெல்வேலி"
+        }
+      }
+    }
+  },
+  "uk": {
+    "sheets": {
+      "starterHint": "Вставляє початок речення, щоб ви могли його закінчити",
+      "starterEnds": {
+        "work": {
+          "a": "медсестра",
+          "b": "вчителька",
+          "c": "електрик",
+          "d": "програміст"
+        },
+        "study": {
+          "a": "архітектуру",
+          "b": "медицину",
+          "c": "право",
+          "d": "економіку"
+        },
+        "commute": {
+          "a": "потяг",
+          "b": "велосипед",
+          "c": "трамвай",
+          "d": "метро"
+        },
+        "club": {
+          "a": "Динамо Київ",
+          "b": "Реал Мадрид",
+          "c": "Баварія",
+          "d": "Ліверпуль"
+        },
+        "travel": {
+          "a": "Прага",
+          "b": "Лісабон",
+          "c": "Кіото",
+          "d": "Мехіко"
+        },
+        "workIn": {
+          "a": "охорона здоров'я",
+          "b": "будівництво",
+          "c": "Львів",
+          "d": "освіта"
+        },
+        "from": {
+          "a": "Полтава",
+          "b": "Чернівці",
+          "c": "Ужгород",
+          "d": "Буковина"
+        },
+        "rent": {
+          "a": "Київ",
+          "b": "Одеса",
+          "c": "Дніпро",
+          "d": "Тернопіль"
+        },
+        "own": {
+          "a": "Житомир",
+          "b": "Суми",
+          "c": "Рівне",
+          "d": "Луцьк"
+        }
+      }
+    }
+  },
+  "te": {
+    "sheets": {
+      "starterHint": "మీరు వాక్యాన్ని పూర్తి చేయగలిగేలా దాని ప్రారంభ భాగాన్ని నింపుతుంది",
+      "starterEnds": {
+        "work": {
+          "a": "నర్సు",
+          "b": "టీచర్",
+          "c": "ఎలక్ట్రీషియన్",
+          "d": "సాఫ్ట్‌వేర్ ఇంజనీర్"
+        },
+        "study": {
+          "a": "ఆర్కిటెక్చర్",
+          "b": "మెడిసిన్",
+          "c": "లా",
+          "d": "ఎకనామిక్స్"
+        },
+        "commute": {
+          "a": "రైలు",
+          "b": "బైక్",
+          "c": "కారు",
+          "d": "బస్సు"
+        },
+        "club": {
+          "a": "చెన్నై సూపర్ కింగ్స్",
+          "b": "రియల్ మాడ్రిడ్",
+          "c": "మాంచెస్టర్ యునైటెడ్",
+          "d": "సన్‌రైజర్స్ హైదరాబాద్"
+        },
+        "travel": {
+          "a": "దుబాయ్",
+          "b": "సింగపూర్",
+          "c": "పారిస్",
+          "d": "గోవా"
+        },
+        "workIn": {
+          "a": "ఆరోగ్య సంరక్షణ",
+          "b": "నిర్మాణం",
+          "c": "హైదరాబాద్",
+          "d": "విద్య"
+        },
+        "from": {
+          "a": "విజయవాడ",
+          "b": "తిరుపతి",
+          "c": "వరంగల్",
+          "d": "కాకినాడ"
+        },
+        "rent": {
+          "a": "బెంగళూరు",
+          "b": "చెన్నై",
+          "c": "పూణే",
+          "d": "ముంబై"
+        },
+        "own": {
+          "a": "నెల్లూరు",
+          "b": "కర్నూలు",
+          "c": "అనంతపురం",
+          "d": "ఒంగోలు"
+        }
+      }
+    }
+  },
+  "sl": {
+    "sheets": {
+      "starterHint": "Vnese začetek stavka, da ga lahko dokončate",
+      "starterEnds": {
+        "work": {
+          "a": "medicinska sestra",
+          "b": "učitelj",
+          "c": "električar",
+          "d": "programer"
+        },
+        "study": {
+          "a": "arhitektura",
+          "b": "medicina",
+          "c": "pravo",
+          "d": "ekonomija"
+        },
+        "commute": {
+          "a": "vlak",
+          "b": "kolo",
+          "c": "avto",
+          "d": "avtobus"
+        },
+        "club": {
+          "a": "Olimpija",
+          "b": "Real Madrid",
+          "c": "Bayern München",
+          "d": "Manchester United"
+        },
+        "travel": {
+          "a": "Lizbona",
+          "b": "Kjoto",
+          "c": "Dubrovnik",
+          "d": "Istanbul"
+        },
+        "workIn": {
+          "a": "zdravstvo",
+          "b": "gradbeništvo",
+          "c": "izobraževanje",
+          "d": "turizem"
+        },
+        "from": {
+          "a": "Prekmurje",
+          "b": "Primorska",
+          "c": "Gorenjska",
+          "d": "Dolenjska"
+        },
+        "rent": {
+          "a": "Celje",
+          "b": "Novo mesto",
+          "c": "Ptuj",
+          "d": "Velenje"
+        },
+        "own": {
+          "a": "Ljubljana",
+          "b": "Maribor",
+          "c": "Kranj",
+          "d": "Koper"
+        }
+      }
+    }
+  },
+  "sw": {
+    "sheets": {
+      "starterHint": "Inajaza mwanzo wa sentensi ili uweze kumaliza sentensi",
+      "starterEnds": {
+        "work": {
+          "a": "muuguzi",
+          "b": "mwalimu",
+          "c": "fundi umeme",
+          "d": "mhandisi wa programu"
+        },
+        "study": {
+          "a": "usanifu majengo",
+          "b": "tiba",
+          "c": "sheria",
+          "d": "uchumi"
+        },
+        "commute": {
+          "a": "treni",
+          "b": "baiskeli",
+          "c": "gari",
+          "d": "basi"
+        },
+        "club": {
+          "a": "Simba SC",
+          "b": "Yanga SC",
+          "c": "Gor Mahia",
+          "d": "Vipers SC"
+        },
+        "travel": {
+          "a": "Nairobi",
+          "b": "Mombasa",
+          "c": "Arusha",
+          "d": "Zanzibar"
+        },
+        "workIn": {
+          "a": "afya",
+          "b": "ujenzi",
+          "c": "Mwanza",
+          "d": "elimu"
+        },
+        "from": {
+          "a": "Kampala",
+          "b": "Tanga",
+          "c": "Dodoma",
+          "d": "Moshi"
+        },
+        "rent": {
+          "a": "Kisumu",
+          "b": "Eldoret",
+          "c": "Nakuru",
+          "d": "Iringa"
+        },
+        "own": {
+          "a": "Lamu",
+          "b": "Morogoro",
+          "c": "Musoma",
+          "d": "Bukoba"
+        }
+      }
+    }
+  },
+  "es": {
+    "sheets": {
+      "starterHint": "Rellena el inicio para que puedas terminar la frase",
+      "starterEnds": {
+        "work": {
+          "a": "enfermera",
+          "b": "profesor",
+          "c": "electricista",
+          "d": "ingeniero de software"
+        },
+        "study": {
+          "a": "arquitectura",
+          "b": "medicina",
+          "c": "derecho",
+          "d": "economía"
+        },
+        "commute": {
+          "a": "tren",
+          "b": "bici",
+          "c": "coche",
+          "d": "autobús"
+        },
+        "club": {
+          "a": "el Real Madrid",
+          "b": "Boca Juniors",
+          "c": "el Club América",
+          "d": "Colo-Colo"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Roma",
+          "c": "Kioto",
+          "d": "Cartagena de Indias"
+        },
+        "workIn": {
+          "a": "salud",
+          "b": "construcción",
+          "c": "Sevilla",
+          "d": "educación"
+        },
+        "from": {
+          "a": "Córdoba",
+          "b": "Guadalajara",
+          "c": "Monterrey",
+          "d": "Quito"
+        },
+        "rent": {
+          "a": "Málaga",
+          "b": "Bogotá",
+          "c": "Medellín",
+          "d": "Madrid"
+        },
+        "own": {
+          "a": "Zaragoza",
+          "b": "Lima",
+          "c": "Puebla",
+          "d": "Valladolid"
+        }
+      }
+    }
+  },
+  "ca": {
+    "sheets": {
+      "starterHint": "Omple l'inici de la frase perquè puguis acabar-la tu",
+      "starterEnds": {
+        "work": {
+          "a": "infermer",
+          "b": "professor",
+          "c": "electricista",
+          "d": "enginyer de programari"
+        },
+        "study": {
+          "a": "arquitectura",
+          "b": "medicina",
+          "c": "dret",
+          "d": "economia"
+        },
+        "commute": {
+          "a": "tren",
+          "b": "bicicleta",
+          "c": "cotxe",
+          "d": "autobús"
+        },
+        "club": {
+          "a": "el FC Barcelona",
+          "b": "el Girona FC",
+          "c": "el RCD Mallorca",
+          "d": "el València CF"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Kyoto",
+          "c": "Ciutat del Cap",
+          "d": "Ciutat de Mèxic"
+        },
+        "workIn": {
+          "a": "sanitat",
+          "b": "construcció",
+          "c": "Tarragona",
+          "d": "educació"
+        },
+        "from": {
+          "a": "Girona",
+          "b": "Manresa",
+          "c": "Mallorca",
+          "d": "Alacant"
+        },
+        "rent": {
+          "a": "Reus",
+          "b": "Terrassa",
+          "c": "Lleida",
+          "d": "Castelló"
+        },
+        "own": {
+          "a": "Sitges",
+          "b": "Vic",
+          "c": "Olot",
+          "d": "Figueres"
+        }
+      }
+    }
+  },
+  "ro": {
+    "sheets": {
+      "starterHint": "Completează începutul ca să poți termina propoziția",
+      "starterEnds": {
+        "work": {
+          "a": "asistentă medicală",
+          "b": "profesor",
+          "c": "electrician",
+          "d": "programator"
+        },
+        "study": {
+          "a": "arhitectură",
+          "b": "medicină",
+          "c": "drept",
+          "d": "economie"
+        },
+        "commute": {
+          "a": "cu trenul",
+          "b": "cu bicicleta",
+          "c": "cu mașina",
+          "d": "cu autobuzul"
+        },
+        "club": {
+          "a": "Real Madrid",
+          "b": "Bayern München",
+          "c": "CFR Cluj",
+          "d": "Zimbru Chișinău"
+        },
+        "travel": {
+          "a": "Italia",
+          "b": "Grecia",
+          "c": "Spania",
+          "d": "Austria"
+        },
+        "workIn": {
+          "a": "sănătate",
+          "b": "construcții",
+          "c": "educație",
+          "d": "Craiova"
+        },
+        "from": {
+          "a": "Brașov",
+          "b": "Iași",
+          "c": "Oradea",
+          "d": "Suceava"
+        },
+        "rent": {
+          "a": "Constanța",
+          "b": "Timișoara",
+          "c": "Ploiești",
+          "d": "Cluj-Napoca"
+        },
+        "own": {
+          "a": "Sibiu",
+          "b": "Galați",
+          "c": "Pitești",
+          "d": "Bistrița"
+        }
+      }
+    }
+  },
+  "lt": {
+    "sheets": {
+      "starterHint": "Įrašo pradžią, kad galėtum baigti sakinį",
+      "starterEnds": {
+        "work": {
+          "a": "slaugytoja",
+          "b": "mokytoja",
+          "c": "elektrikas",
+          "d": "programinės įrangos inžinierius"
+        },
+        "study": {
+          "a": "architektūra",
+          "b": "medicina",
+          "c": "teisė",
+          "d": "ekonomika"
+        },
+        "commute": {
+          "a": "traukinys",
+          "b": "dviratis",
+          "c": "automobilis",
+          "d": "autobusas"
+        },
+        "club": {
+          "a": "Žalgiris",
+          "b": "Rytas",
+          "c": "Arsenal",
+          "d": "Barselona"
+        },
+        "travel": {
+          "a": "Lisabona",
+          "b": "Kioto",
+          "c": "Keiptaunas",
+          "d": "Roma"
+        },
+        "workIn": {
+          "a": "sveikatos apsauga",
+          "b": "statyba",
+          "c": "Kaunas",
+          "d": "švietimas"
+        },
+        "from": {
+          "a": "Klaipėda",
+          "b": "Žemaitija",
+          "c": "Dzūkija",
+          "d": "Telšiai"
+        },
+        "rent": {
+          "a": "Vilnius",
+          "b": "Šiauliai",
+          "c": "Alytus",
+          "d": "Marijampolė"
+        },
+        "own": {
+          "a": "Panevėžys",
+          "b": "Utena",
+          "c": "Jonava",
+          "d": "Mažeikiai"
+        }
+      }
+    }
+  },
+  "de": {
+    "sheets": {
+      "starterHint": "Setzt den Anfang ein, damit du den Satz beenden kannst",
+      "starterEnds": {
+        "work": {
+          "a": "Krankenpfleger",
+          "b": "Lehrer",
+          "c": "Elektriker",
+          "d": "Softwareentwickler"
+        },
+        "study": {
+          "a": "Architektur",
+          "b": "Medizin",
+          "c": "Jura",
+          "d": "Wirtschaft"
+        },
+        "commute": {
+          "a": "Zug",
+          "b": "Fahrrad",
+          "c": "Auto",
+          "d": "Bus"
+        },
+        "club": {
+          "a": "Bayern München",
+          "b": "Borussia Dortmund",
+          "c": "Rapid Wien",
+          "d": "der FC Basel"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kapstadt",
+          "d": "Mexiko-Stadt"
+        },
+        "workIn": {
+          "a": "Gesundheitswesen",
+          "b": "Bauwesen",
+          "c": "München",
+          "d": "Bildung"
+        },
+        "from": {
+          "a": "Hannover",
+          "b": "Leipzig",
+          "c": "Graz",
+          "d": "Dresden"
+        },
+        "rent": {
+          "a": "Berlin",
+          "b": "Wien",
+          "c": "Zürich",
+          "d": "Köln"
+        },
+        "own": {
+          "a": "Bremen",
+          "b": "Salzburg",
+          "c": "Bern",
+          "d": "Augsburg"
+        }
+      }
+    }
+  },
+  "fa": {
+    "sheets": {
+      "starterHint": "با لمس این گزینه، شروع جمله در کادر قرار می‌گیرد تا خودتان جمله را کامل کنید",
+      "starterEnds": {
+        "work": {
+          "a": "پرستار",
+          "b": "معلم",
+          "c": "برق‌کار",
+          "d": "مهندس نرم‌افزار"
+        },
+        "study": {
+          "a": "معماری",
+          "b": "پزشکی",
+          "c": "حقوق",
+          "d": "اقتصاد"
+        },
+        "commute": {
+          "a": "قطار",
+          "b": "دوچرخه",
+          "c": "ماشین",
+          "d": "اتوبوس"
+        },
+        "club": {
+          "a": "پرسپولیس",
+          "b": "استقلال",
+          "c": "رئال مادرید",
+          "d": "لیورپول"
+        },
+        "travel": {
+          "a": "لیسبون",
+          "b": "کیوتو",
+          "c": "کیپ‌تاون",
+          "d": "مکزیکوسیتی"
+        },
+        "workIn": {
+          "a": "حوزه سلامت",
+          "b": "ساخت‌وساز",
+          "c": "اصفهان",
+          "d": "بخش آموزش"
+        },
+        "from": {
+          "a": "شیراز",
+          "b": "یزد",
+          "c": "رشت",
+          "d": "کرمان"
+        },
+        "rent": {
+          "a": "کرج",
+          "b": "اهواز",
+          "c": "همدان",
+          "d": "تبریز"
+        },
+        "own": {
+          "a": "ساری",
+          "b": "بوشهر",
+          "c": "اراک",
+          "d": "کاشان"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "sheets": {
+      "starterHint": "填入開頭，讓你接著完成句子",
+      "starterEnds": {
+        "work": {
+          "a": "護理師",
+          "b": "老師",
+          "c": "電工",
+          "d": "軟體工程師"
+        },
+        "study": {
+          "a": "建築",
+          "b": "醫學",
+          "c": "法律",
+          "d": "經濟學"
+        },
+        "commute": {
+          "a": "捷運",
+          "b": "腳踏車",
+          "c": "機車",
+          "d": "公車"
+        },
+        "club": {
+          "a": "兵工廠",
+          "b": "巴塞隆納",
+          "c": "中信兄弟",
+          "d": "富邦悍將"
+        },
+        "travel": {
+          "a": "東京",
+          "b": "首爾",
+          "c": "曼谷",
+          "d": "台南"
+        },
+        "workIn": {
+          "a": "醫療保健",
+          "b": "營建",
+          "c": "教育",
+          "d": "金融"
+        },
+        "from": {
+          "a": "花蓮",
+          "b": "嘉義",
+          "c": "宜蘭",
+          "d": "屏東"
+        },
+        "rent": {
+          "a": "台中",
+          "b": "台北",
+          "c": "新竹",
+          "d": "桃園"
+        },
+        "own": {
+          "a": "高雄",
+          "b": "彰化",
+          "c": "南投",
+          "d": "基隆"
+        }
+      }
+    }
+  },
+  "vi": {
+    "sheets": {
+      "starterHint": "Điền phần đầu câu để bạn có thể hoàn thành câu",
+      "starterEnds": {
+        "work": {
+          "a": "y tá",
+          "b": "giáo viên",
+          "c": "thợ điện",
+          "d": "kỹ sư phần mềm"
+        },
+        "study": {
+          "a": "kiến trúc",
+          "b": "y khoa",
+          "c": "luật",
+          "d": "kinh tế"
+        },
+        "commute": {
+          "a": "xe máy",
+          "b": "xe đạp",
+          "c": "ô tô",
+          "d": "xe buýt"
+        },
+        "club": {
+          "a": "Hà Nội FC",
+          "b": "Sông Lam Nghệ An",
+          "c": "Hoàng Anh Gia Lai",
+          "d": "Thể Công Viettel"
+        },
+        "travel": {
+          "a": "Đà Lạt",
+          "b": "Phú Quốc",
+          "c": "Bangkok",
+          "d": "Tokyo"
+        },
+        "workIn": {
+          "a": "y tế",
+          "b": "xây dựng",
+          "c": "Cần Thơ",
+          "d": "giáo dục"
+        },
+        "from": {
+          "a": "Huế",
+          "b": "Nam Định",
+          "c": "Thanh Hóa",
+          "d": "Vinh"
+        },
+        "rent": {
+          "a": "Hà Nội",
+          "b": "Đà Nẵng",
+          "c": "Hải Phòng",
+          "d": "Vũng Tàu"
+        },
+        "own": {
+          "a": "Biên Hòa",
+          "b": "Nha Trang",
+          "c": "Quy Nhơn",
+          "d": "Bắc Ninh"
+        }
+      }
+    }
+  },
+  "hu": {
+    "sheets": {
+      "starterHint": "Beírja a mondat elejét, hogy befejezhesd",
+      "starterEnds": {
+        "work": {
+          "a": "nővér",
+          "b": "tanár",
+          "c": "villanyszerelő",
+          "d": "szoftverfejlesztő"
+        },
+        "study": {
+          "a": "építészet",
+          "b": "orvostudomány",
+          "c": "jog",
+          "d": "közgazdaságtan"
+        },
+        "commute": {
+          "a": "vonat",
+          "b": "kerékpár",
+          "c": "autó",
+          "d": "villamos"
+        },
+        "club": {
+          "a": "Ferencvárosi TC",
+          "b": "Real Madrid",
+          "c": "Bayern München",
+          "d": "Újpest FC"
+        },
+        "travel": {
+          "a": "Lisszabon",
+          "b": "Kiotó",
+          "c": "Fokváros",
+          "d": "Mexikóváros"
+        },
+        "workIn": {
+          "a": "egészségügy",
+          "b": "építőipar",
+          "c": "vendéglátás",
+          "d": "oktatás"
+        },
+        "from": {
+          "a": "Szeged",
+          "b": "Pécs",
+          "c": "Győr",
+          "d": "Miskolc"
+        },
+        "rent": {
+          "a": "Veszprém",
+          "b": "Nyíregyháza",
+          "c": "Székesfehérvár",
+          "d": "Kecskemét"
+        },
+        "own": {
+          "a": "Sopron",
+          "b": "Eger",
+          "c": "Szombathely",
+          "d": "Kaposvár"
+        }
+      }
+    }
+  },
+  "he": {
+    "sheets": {
+      "starterHint": "ממלא את תחילת המשפט כדי שאפשר יהיה לסיים אותו",
+      "starterEnds": {
+        "work": {
+          "a": "אחות",
+          "b": "מורה",
+          "c": "חשמלאי",
+          "d": "מהנדס תוכנה"
+        },
+        "study": {
+          "a": "אדריכלות",
+          "b": "רפואה",
+          "c": "משפטים",
+          "d": "כלכלה"
+        },
+        "commute": {
+          "a": "רכבת",
+          "b": "אופניים",
+          "c": "מכונית",
+          "d": "אוטובוס"
+        },
+        "club": {
+          "a": "מכבי תל אביב",
+          "b": "ריאל מדריד",
+          "c": "ארסנל",
+          "d": "יובנטוס"
+        },
+        "travel": {
+          "a": "ליסבון",
+          "b": "קיוטו",
+          "c": "קייפטאון",
+          "d": "מקסיקו סיטי"
+        },
+        "workIn": {
+          "a": "בריאות",
+          "b": "בנייה",
+          "c": "חינוך",
+          "d": "באר שבע"
+        },
+        "from": {
+          "a": "נצרת",
+          "b": "אשדוד",
+          "c": "טבריה",
+          "d": "רמת גן"
+        },
+        "rent": {
+          "a": "ראשון לציון",
+          "b": "הרצליה",
+          "c": "נתניה",
+          "d": "רעננה"
+        },
+        "own": {
+          "a": "אילת",
+          "b": "כרמיאל",
+          "c": "עכו",
+          "d": "מודיעין"
+        }
+      }
+    }
+  },
+  "fr": {
+    "sheets": {
+      "starterHint": "Insère le début pour que vous puissiez terminer la phrase",
+      "starterEnds": {
+        "work": {
+          "a": "infirmière",
+          "b": "enseignant",
+          "c": "électricien",
+          "d": "développeur"
+        },
+        "study": {
+          "a": "architecture",
+          "b": "médecine",
+          "c": "droit",
+          "d": "économie"
+        },
+        "commute": {
+          "a": "train",
+          "b": "vélo",
+          "c": "voiture",
+          "d": "bus"
+        },
+        "club": {
+          "a": "l'Olympique de Marseille",
+          "b": "le Standard de Liège",
+          "c": "le CF Montréal",
+          "d": "le Club Africain"
+        },
+        "travel": {
+          "a": "Lisbonne",
+          "b": "Kyoto",
+          "c": "Marrakech",
+          "d": "Mexico"
+        },
+        "workIn": {
+          "a": "santé",
+          "b": "bâtiment",
+          "c": "Lyon",
+          "d": "éducation"
+        },
+        "from": {
+          "a": "Bretagne",
+          "b": "Québec",
+          "c": "Dakar",
+          "d": "Bordeaux"
+        },
+        "rent": {
+          "a": "Lille",
+          "b": "Bruxelles",
+          "c": "Genève",
+          "d": "Montréal"
+        },
+        "own": {
+          "a": "Nantes",
+          "b": "Namur",
+          "c": "Laval",
+          "d": "Lausanne"
+        }
+      }
+    }
+  },
+  "is": {
+    "sheets": {
+      "starterHint": "Setur upphafið inn svo þú getir klárað setninguna",
+      "starterEnds": {
+        "work": {
+          "a": "hjúkrunarfræðingur",
+          "b": "kennari",
+          "c": "rafvirki",
+          "d": "hugbúnaðarverkfræðingur"
+        },
+        "study": {
+          "a": "arkitektúr",
+          "b": "læknisfræði",
+          "c": "lögfræði",
+          "d": "hagfræði"
+        },
+        "commute": {
+          "a": "rafhlaupahjól",
+          "b": "hjól",
+          "c": "bíll",
+          "d": "strætó"
+        },
+        "club": {
+          "a": "Valur",
+          "b": "Liverpool",
+          "c": "Breiðablik",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kýótó",
+          "c": "Höfðaborg",
+          "d": "Mexíkóborg"
+        },
+        "workIn": {
+          "a": "heilbrigðisþjónusta",
+          "b": "byggingariðnaður",
+          "c": "Akureyri",
+          "d": "menntun"
+        },
+        "from": {
+          "a": "Ísafjörður",
+          "b": "Selfoss",
+          "c": "Egilsstaðir",
+          "d": "Seyðisfjörður"
+        },
+        "rent": {
+          "a": "Reykjavík",
+          "b": "Hafnarfjörður",
+          "c": "Kópavogur",
+          "d": "Keflavík"
+        },
+        "own": {
+          "a": "Húsavík",
+          "b": "Akranes",
+          "c": "Vestmannaeyjar",
+          "d": "Ólafsvík"
+        }
+      }
+    }
+  },
+  "pl": {
+    "sheets": {
+      "starterHint": "Wstawia początek zdania, aby można było je samodzielnie dokończyć",
+      "starterEnds": {
+        "work": {
+          "a": "pielęgniarka",
+          "b": "nauczyciel",
+          "c": "elektryk",
+          "d": "programista"
+        },
+        "study": {
+          "a": "architektura",
+          "b": "medycyna",
+          "c": "prawo",
+          "d": "ekonomia"
+        },
+        "commute": {
+          "a": "pociąg",
+          "b": "rower",
+          "c": "samochód",
+          "d": "autobus"
+        },
+        "club": {
+          "a": "Legia Warszawa",
+          "b": "Lech Poznań",
+          "c": "Wisła Kraków",
+          "d": "Górnik Zabrze"
+        },
+        "travel": {
+          "a": "Rzym",
+          "b": "Lizbona",
+          "c": "Kioto",
+          "d": "Kapsztad"
+        },
+        "workIn": {
+          "a": "opieka zdrowotna",
+          "b": "budownictwo",
+          "c": "Gdańsk",
+          "d": "edukacja"
+        },
+        "from": {
+          "a": "Poznań",
+          "b": "Wrocław",
+          "c": "Lublin",
+          "d": "Podlasie"
+        },
+        "rent": {
+          "a": "Kraków",
+          "b": "Łódź",
+          "c": "Gdynia",
+          "d": "Katowice"
+        },
+        "own": {
+          "a": "Sopot",
+          "b": "Toruń",
+          "c": "Białystok",
+          "d": "Szczecin"
+        }
+      }
+    }
+  },
+  "nl": {
+    "sheets": {
+      "starterHint": "Vult het begin in, zodat je de zin zelf kunt afmaken",
+      "starterEnds": {
+        "work": {
+          "a": "verpleegkundige",
+          "b": "leraar",
+          "c": "elektricien",
+          "d": "softwareontwikkelaar"
+        },
+        "study": {
+          "a": "architectuur",
+          "b": "geneeskunde",
+          "c": "rechten",
+          "d": "economie"
+        },
+        "commute": {
+          "a": "trein",
+          "b": "fiets",
+          "c": "tram",
+          "d": "auto"
+        },
+        "club": {
+          "a": "Feyenoord",
+          "b": "Club Brugge",
+          "c": "PSV",
+          "d": "Anderlecht"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kaapstad",
+          "d": "Mexico-Stad"
+        },
+        "workIn": {
+          "a": "gezondheidszorg",
+          "b": "bouw",
+          "c": "Arnhem",
+          "d": "onderwijs"
+        },
+        "from": {
+          "a": "Groningen",
+          "b": "Zwolle",
+          "c": "Paramaribo",
+          "d": "Brugge"
+        },
+        "rent": {
+          "a": "Utrecht",
+          "b": "Leiden",
+          "c": "Gent",
+          "d": "Breda"
+        },
+        "own": {
+          "a": "Den Haag",
+          "b": "Eindhoven",
+          "c": "Antwerpen",
+          "d": "Maastricht"
+        }
+      }
+    }
+  },
+  "tr": {
+    "sheets": {
+      "starterHint": "Cümleyi tamamlayabilmeniz için başlangıcını alana yazar",
+      "starterEnds": {
+        "work": {
+          "a": "hemşire",
+          "b": "öğretmen",
+          "c": "elektrikçi",
+          "d": "yazılım mühendisi"
+        },
+        "study": {
+          "a": "mimarlık",
+          "b": "tıp",
+          "c": "hukuk",
+          "d": "iktisat"
+        },
+        "commute": {
+          "a": "metro",
+          "b": "bisiklet",
+          "c": "araba",
+          "d": "otobüs"
+        },
+        "club": {
+          "a": "Galatasaray",
+          "b": "Fenerbahçe",
+          "c": "Beşiktaş",
+          "d": "Trabzonspor"
+        },
+        "travel": {
+          "a": "Kapadokya",
+          "b": "Roma",
+          "c": "Tokyo",
+          "d": "Saraybosna"
+        },
+        "workIn": {
+          "a": "sağlık",
+          "b": "inşaat",
+          "c": "turizm",
+          "d": "eğitim"
+        },
+        "from": {
+          "a": "Trabzon",
+          "b": "Gaziantep",
+          "c": "Konya",
+          "d": "Edirne"
+        },
+        "rent": {
+          "a": "Eskişehir",
+          "b": "Ankara",
+          "c": "İzmir",
+          "d": "Bursa"
+        },
+        "own": {
+          "a": "Antalya",
+          "b": "Samsun",
+          "c": "Kayseri",
+          "d": "Denizli"
+        }
+      }
+    }
+  },
+  "no": {
+    "sheets": {
+      "starterHint": "Fyller inn starten, så du kan fullføre setningen",
+      "starterEnds": {
+        "work": {
+          "a": "sykepleier",
+          "b": "lærer",
+          "c": "elektriker",
+          "d": "programutvikler"
+        },
+        "study": {
+          "a": "arkitektur",
+          "b": "medisin",
+          "c": "jus",
+          "d": "økonomi"
+        },
+        "commute": {
+          "a": "tog",
+          "b": "sykkel",
+          "c": "bil",
+          "d": "buss"
+        },
+        "club": {
+          "a": "Rosenborg",
+          "b": "Vålerenga",
+          "c": "Liverpool",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Kyoto",
+          "c": "Cape Town",
+          "d": "Mexico by"
+        },
+        "workIn": {
+          "a": "helse",
+          "b": "bygg",
+          "c": "Bergen",
+          "d": "utdanning"
+        },
+        "from": {
+          "a": "Trondheim",
+          "b": "Stavanger",
+          "c": "Tromsø",
+          "d": "Kristiansand"
+        },
+        "rent": {
+          "a": "Oslo",
+          "b": "Drammen",
+          "c": "Sandnes",
+          "d": "Hamar"
+        },
+        "own": {
+          "a": "Bodø",
+          "b": "Ålesund",
+          "c": "Fredrikstad",
+          "d": "Larvik"
+        }
+      }
+    }
+  },
+  "ur": {
+    "sheets": {
+      "starterHint": "شروع کا حصہ بھر دیتا ہے تاکہ آپ جملہ مکمل کر سکیں",
+      "starterEnds": {
+        "work": {
+          "a": "نرس",
+          "b": "استاد",
+          "c": "الیکٹریشن",
+          "d": "سافٹ ویئر انجینئر"
+        },
+        "study": {
+          "a": "آرکیٹیکچر",
+          "b": "طب",
+          "c": "قانون",
+          "d": "معاشیات"
+        },
+        "commute": {
+          "a": "ٹرین",
+          "b": "سائیکل",
+          "c": "گاڑی",
+          "d": "بس"
+        },
+        "club": {
+          "a": "لاہور قلندرز",
+          "b": "آرسنل",
+          "c": "ایف سی بارسلونا",
+          "d": "ممبئی انڈینز"
+        },
+        "travel": {
+          "a": "لزبن",
+          "b": "کیوٹو",
+          "c": "کیپ ٹاؤن",
+          "d": "میکسیکو سٹی"
+        },
+        "workIn": {
+          "a": "صحت",
+          "b": "تعمیرات",
+          "c": "راولپنڈی",
+          "d": "تعلیم"
+        },
+        "from": {
+          "a": "کراچی",
+          "b": "لاہور",
+          "c": "لکھنؤ",
+          "d": "پشاور"
+        },
+        "rent": {
+          "a": "ملتان",
+          "b": "فیصل آباد",
+          "c": "چٹاگانگ",
+          "d": "کوئٹہ"
+        },
+        "own": {
+          "a": "سیالکوٹ",
+          "b": "حیدرآباد",
+          "c": "سرگودھا",
+          "d": "گوجرانوالہ"
+        }
+      }
+    }
+  },
+  "el": {
+    "sheets": {
+      "starterHint": "Συμπληρώνει την αρχή ώστε να μπορείς να τελειώσεις την πρόταση",
+      "starterEnds": {
+        "work": {
+          "a": "νοσηλευτής",
+          "b": "δάσκαλος",
+          "c": "ηλεκτρολόγος",
+          "d": "μηχανικός λογισμικού"
+        },
+        "study": {
+          "a": "αρχιτεκτονική",
+          "b": "ιατρική",
+          "c": "νομική",
+          "d": "οικονομικά"
+        },
+        "commute": {
+          "a": "τρένο",
+          "b": "ποδήλατο",
+          "c": "αυτοκίνητο",
+          "d": "λεωφορείο"
+        },
+        "club": {
+          "a": "ο ΠΑΟΚ",
+          "b": "ο Παναθηναϊκός",
+          "c": "ο ΑΠΟΕΛ",
+          "d": "ο Ολυμπιακός"
+        },
+        "travel": {
+          "a": "Λισαβόνα",
+          "b": "Κιότο",
+          "c": "Κέιπ Τάουν",
+          "d": "Πόλη του Μεξικού"
+        },
+        "workIn": {
+          "a": "στην υγεία",
+          "b": "στην οικοδομή",
+          "c": "στο Ηράκλειο",
+          "d": "στην εκπαίδευση"
+        },
+        "from": {
+          "a": "Καλαμάτα",
+          "b": "Κέρκυρα",
+          "c": "Κρήτη",
+          "d": "Ρόδος"
+        },
+        "rent": {
+          "a": "Πάτρα",
+          "b": "Βόλος",
+          "c": "Λάρισα",
+          "d": "Ιωάννινα"
+        },
+        "own": {
+          "a": "Χανιά",
+          "b": "Τρίκαλα",
+          "c": "Κομοτηνή",
+          "d": "Σέρρες"
+        }
+      }
+    }
+  },
+  "tl": {
+    "sheets": {
+      "starterHint": "Inilalagay ang simula para matapos mo ang pangungusap",
+      "starterEnds": {
+        "work": {
+          "a": "pagiging nars",
+          "b": "pagtuturo",
+          "c": "pagiging elektrisyan",
+          "d": "pagiging software engineer"
+        },
+        "study": {
+          "a": "arkitektura",
+          "b": "medisina",
+          "c": "abogasya",
+          "d": "ekonomiks"
+        },
+        "commute": {
+          "a": "jeep",
+          "b": "MRT",
+          "c": "motorsiklo",
+          "d": "bus"
+        },
+        "club": {
+          "a": "Barangay Ginebra",
+          "b": "Creamline Cool Smashers",
+          "c": "San Miguel Beermen",
+          "d": "Meralco Bolts"
+        },
+        "travel": {
+          "a": "Boracay",
+          "b": "Baguio",
+          "c": "Siargao",
+          "d": "Tokyo"
+        },
+        "workIn": {
+          "a": "healthcare",
+          "b": "konstruksiyon",
+          "c": "Calamba",
+          "d": "edukasyon"
+        },
+        "from": {
+          "a": "Batangas",
+          "b": "Pampanga",
+          "c": "Cebu",
+          "d": "Davao"
+        },
+        "rent": {
+          "a": "Pasig",
+          "b": "Marikina",
+          "c": "Bacolod",
+          "d": "Iloilo"
+        },
+        "own": {
+          "a": "Antipolo",
+          "b": "Lipa",
+          "c": "Dumaguete",
+          "d": "San Fernando"
+        }
+      }
+    }
+  },
+  "mt": {
+    "sheets": {
+      "starterHint": "Jimla l-bidu biex tkun tista' tlesti s-sentenza",
+      "starterEnds": {
+        "work": {
+          "a": "infermier",
+          "b": "għalliem",
+          "c": "elettriċista",
+          "d": "inġinier tas-softwer"
+        },
+        "study": {
+          "a": "arkitettura",
+          "b": "mediċina",
+          "c": "liġi",
+          "d": "ekonomija"
+        },
+        "commute": {
+          "a": "karozza tal-linja",
+          "b": "rota",
+          "c": "karozza",
+          "d": "mutur"
+        },
+        "club": {
+          "a": "Ħamrun Spartans",
+          "b": "Hibernians",
+          "c": "Floriana FC",
+          "d": "Juventus"
+        },
+        "travel": {
+          "a": "Ruma",
+          "b": "Londra",
+          "c": "Katanja",
+          "d": "Brussell"
+        },
+        "workIn": {
+          "a": "saħħa",
+          "b": "kostruzzjoni",
+          "c": "Ħal Qormi",
+          "d": "edukazzjoni"
+        },
+        "from": {
+          "a": "Birkirkara",
+          "b": "Għawdex",
+          "c": "Marsaskala",
+          "d": "Ħaż-Żebbuġ"
+        },
+        "rent": {
+          "a": "Tas-Sliema",
+          "b": "San Ġiljan",
+          "c": "Il-Gżira",
+          "d": "L-Imsida"
+        },
+        "own": {
+          "a": "Il-Mosta",
+          "b": "In-Naxxar",
+          "c": "Ħ'Attard",
+          "d": "Iż-Żurrieq"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "sheets": {
+      "starterHint": "填入句子开头，方便你补完句子",
+      "starterEnds": {
+        "work": {
+          "a": "护士",
+          "b": "老师",
+          "c": "电工",
+          "d": "软件工程师"
+        },
+        "study": {
+          "a": "建筑学",
+          "b": "医学",
+          "c": "法律",
+          "d": "经济学"
+        },
+        "commute": {
+          "a": "地铁",
+          "b": "自行车",
+          "c": "开车",
+          "d": "公交车"
+        },
+        "club": {
+          "a": "北京国安",
+          "b": "阿森纳",
+          "c": "上海申花",
+          "d": "广东宏远"
+        },
+        "travel": {
+          "a": "里斯本",
+          "b": "京都",
+          "c": "开普敦",
+          "d": "墨西哥城"
+        },
+        "workIn": {
+          "a": "医疗行业",
+          "b": "建筑业",
+          "c": "深圳",
+          "d": "教育行业"
+        },
+        "from": {
+          "a": "成都",
+          "b": "青岛",
+          "c": "杭州",
+          "d": "云南"
+        },
+        "rent": {
+          "a": "南京",
+          "b": "广州",
+          "c": "西安",
+          "d": "厦门"
+        },
+        "own": {
+          "a": "大连",
+          "b": "长沙",
+          "c": "苏州",
+          "d": "福州"
+        }
+      }
+    }
+  },
+  "ru": {
+    "sheets": {
+      "starterHint": "Подставляет начало, чтобы вы могли закончить предложение",
+      "starterEnds": {
+        "work": {
+          "a": "медсестра",
+          "b": "учитель",
+          "c": "электрик",
+          "d": "инженер-программист"
+        },
+        "study": {
+          "a": "архитектуру",
+          "b": "медицину",
+          "c": "право",
+          "d": "экономику"
+        },
+        "commute": {
+          "a": "трамвай",
+          "b": "метро",
+          "c": "самокат",
+          "d": "мотоцикл"
+        },
+        "club": {
+          "a": "Зенит",
+          "b": "Динамо-Минск",
+          "c": "Аякс",
+          "d": "Барселона"
+        },
+        "travel": {
+          "a": "Стамбул",
+          "b": "Дубай",
+          "c": "Бангкок",
+          "d": "Анталья"
+        },
+        "workIn": {
+          "a": "здравоохранение",
+          "b": "строительство",
+          "c": "Новосибирск",
+          "d": "образование"
+        },
+        "from": {
+          "a": "Самара",
+          "b": "Тверь",
+          "c": "Ярославль",
+          "d": "Пермь"
+        },
+        "rent": {
+          "a": "Воронеж",
+          "b": "Омск",
+          "c": "Калининград",
+          "d": "Владивосток"
+        },
+        "own": {
+          "a": "Сочи",
+          "b": "Краснодар",
+          "c": "Челябинск",
+          "d": "Уфа"
+        }
+      }
+    }
+  },
+  "et": {
+    "sheets": {
+      "starterHint": "Lisab lause alguse, et saaksid selle ise lõpetada",
+      "starterEnds": {
+        "work": {
+          "a": "õde",
+          "b": "õpetaja",
+          "c": "elektrik",
+          "d": "tarkvaraarendaja"
+        },
+        "study": {
+          "a": "arhitektuur",
+          "b": "meditsiin",
+          "c": "õigusteadus",
+          "d": "majandus"
+        },
+        "commute": {
+          "a": "rong",
+          "b": "jalgratas",
+          "c": "auto",
+          "d": "buss"
+        },
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "FC Flora"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kairo",
+          "d": "Istanbul"
+        },
+        "workIn": {
+          "a": "tervishoid",
+          "b": "ehitus",
+          "c": "haridus",
+          "d": "turundus"
+        },
+        "from": {
+          "a": "Pärnu",
+          "b": "Narva",
+          "c": "Viljandi",
+          "d": "Kuressaare"
+        },
+        "rent": {
+          "a": "Tartu",
+          "b": "Haapsalu",
+          "c": "Võru",
+          "d": "Jõhvi"
+        },
+        "own": {
+          "a": "Paide",
+          "b": "Valga",
+          "c": "Kohtla-Järve",
+          "d": "Otepää"
+        }
+      }
+    }
+  },
+  "sq": {
+    "sheets": {
+      "starterHint": "Shton fillimin, që ta përfundosh ti fjalinë",
+      "starterEnds": {
+        "work": {
+          "a": "infermiere",
+          "b": "mësues",
+          "c": "elektricist",
+          "d": "inxhinier softueri"
+        },
+        "study": {
+          "a": "arkitekturë",
+          "b": "mjekësi",
+          "c": "drejtësi",
+          "d": "ekonomi"
+        },
+        "commute": {
+          "a": "tren",
+          "b": "biçikletë",
+          "c": "makinë",
+          "d": "autobus"
+        },
+        "club": {
+          "a": "Partizani",
+          "b": "Vllaznia",
+          "c": "Barcelona",
+          "d": "Juventus"
+        },
+        "travel": {
+          "a": "Lisbonë",
+          "b": "Kioto",
+          "c": "Kopenhagë",
+          "d": "Qyteti i Meksikos"
+        },
+        "workIn": {
+          "a": "shëndetësi",
+          "b": "ndërtim",
+          "c": "Tiranë",
+          "d": "arsim"
+        },
+        "from": {
+          "a": "Elbasan",
+          "b": "Shkodër",
+          "c": "Korçë",
+          "d": "Gjirokastër"
+        },
+        "rent": {
+          "a": "Durrës",
+          "b": "Vlorë",
+          "c": "Fier",
+          "d": "Lezhë"
+        },
+        "own": {
+          "a": "Kukës",
+          "b": "Berat",
+          "c": "Sarandë",
+          "d": "Pogradec"
+        }
+      }
+    }
+  },
+  "th": {
+    "sheets": {
+      "starterHint": "เติมส่วนต้นของประโยคให้ เพื่อให้คุณพิมพ์ต่อจนจบ",
+      "starterEnds": {
+        "work": {
+          "a": "พยาบาล",
+          "b": "ครู",
+          "c": "ช่างไฟฟ้า",
+          "d": "วิศวกรซอฟต์แวร์"
+        },
+        "study": {
+          "a": "สถาปัตยกรรม",
+          "b": "แพทย์",
+          "c": "นิติศาสตร์",
+          "d": "เศรษฐศาสตร์"
+        },
+        "commute": {
+          "a": "รถไฟ",
+          "b": "จักรยาน",
+          "c": "มอเตอร์ไซค์",
+          "d": "รถเมล์"
+        },
+        "club": {
+          "a": "บุรีรัมย์ ยูไนเต็ด",
+          "b": "ลิเวอร์พูล",
+          "c": "เรอัล มาดริด",
+          "d": "แมนเชสเตอร์ ยูไนเต็ด"
+        },
+        "travel": {
+          "a": "ภูเก็ต",
+          "b": "โตเกียว",
+          "c": "เกาะสมุย",
+          "d": "ปารีส"
+        },
+        "workIn": {
+          "a": "โรงพยาบาล",
+          "b": "ไซต์ก่อสร้าง",
+          "c": "นครราชสีมา",
+          "d": "โรงเรียน"
+        },
+        "from": {
+          "a": "สงขลา",
+          "b": "อุบลราชธานี",
+          "c": "ระยอง",
+          "d": "เชียงราย"
+        },
+        "rent": {
+          "a": "นนทบุรี",
+          "b": "ลำปาง",
+          "c": "ตรัง",
+          "d": "นครปฐม"
+        },
+        "own": {
+          "a": "ชลบุรี",
+          "b": "สุราษฎร์ธานี",
+          "c": "ราชบุรี",
+          "d": "อยุธยา"
+        }
+      }
+    }
+  },
+  "eo": {
+    "sheets": {
+      "starterHint": "Enmetas la komencon, por ke vi povu fini la frazon",
+      "starterEnds": {
+        "work": {
+          "a": "flegistino",
+          "b": "instruisto",
+          "c": "elektristo",
+          "d": "programisto"
+        },
+        "study": {
+          "a": "arkitekturo",
+          "b": "medicino",
+          "c": "juro",
+          "d": "ekonomiko"
+        },
+        "commute": {
+          "a": "trajno",
+          "b": "biciklo",
+          "c": "aŭto",
+          "d": "buso"
+        },
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "Mumbai Indians"
+        },
+        "travel": {
+          "a": "Lisbono",
+          "b": "Kioto",
+          "c": "Kaburbo",
+          "d": "Meksikurbo"
+        },
+        "workIn": {
+          "a": "sanservo",
+          "b": "konstruado",
+          "c": "Roterdamo",
+          "d": "edukado"
+        },
+        "from": {
+          "a": "Groningeno",
+          "b": "Glasgovo",
+          "c": "Lagoso",
+          "d": "Keralo"
+        },
+        "rent": {
+          "a": "Utrehto",
+          "b": "Berlino",
+          "c": "Dublino",
+          "d": "Toronto"
+        },
+        "own": {
+          "a": "Porto",
+          "b": "Leeds",
+          "c": "Antverpeno",
+          "d": "Puneo"
+        }
+      }
+    }
+  },
+  "kn": {
+    "sheets": {
+      "starterHint": "ಆರಂಭವನ್ನು ತುಂಬುತ್ತದೆ, ಆಗ ನೀವು ವಾಕ್ಯವನ್ನು ಮುಗಿಸಬಹುದು",
+      "starterEnds": {
+        "work": {
+          "a": "ನರ್ಸ್",
+          "b": "ಶಿಕ್ಷಕ",
+          "c": "ಎಲೆಕ್ಟ್ರಿಷಿಯನ್",
+          "d": "ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್"
+        },
+        "study": {
+          "a": "ವಾಸ್ತುಶಿಲ್ಪ",
+          "b": "ವೈದ್ಯಕೀಯ",
+          "c": "ಕಾನೂನು",
+          "d": "ಅರ್ಥಶಾಸ್ತ್ರ"
+        },
+        "commute": {
+          "a": "ರೈಲು",
+          "b": "ಬೈಕ್",
+          "c": "ಕಾರು",
+          "d": "ಬಸ್"
+        },
+        "club": {
+          "a": "ರಾಯಲ್ ಚಾಲೆಂಜರ್ಸ್ ಬೆಂಗಳೂರು",
+          "b": "ಚೆನ್ನೈ ಸೂಪರ್ ಕಿಂಗ್ಸ್",
+          "c": "ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ",
+          "d": "ಆರ್ಸೆನಲ್"
+        },
+        "travel": {
+          "a": "ಗೋವಾ",
+          "b": "ಮನಾಲಿ",
+          "c": "ಊಟಿ",
+          "d": "ದುಬೈ"
+        },
+        "workIn": {
+          "a": "ಆರೋಗ್ಯ ಸೇವೆ",
+          "b": "ನಿರ್ಮಾಣ",
+          "c": "ಶಿಕ್ಷಣ",
+          "d": "ಬೆಂಗಳೂರು"
+        },
+        "from": {
+          "a": "ಮೈಸೂರು",
+          "b": "ಹುಬ್ಬಳ್ಳಿ",
+          "c": "ಮಂಗಳೂರು",
+          "d": "ಉಡುಪಿ"
+        },
+        "rent": {
+          "a": "ಧಾರವಾಡ",
+          "b": "ಶಿವಮೊಗ್ಗ",
+          "c": "ತುಮಕೂರು",
+          "d": "ಹಾಸನ"
+        },
+        "own": {
+          "a": "ದಾವಣಗೆರೆ",
+          "b": "ವಿಜಯಪುರ",
+          "c": "ಕಲಬುರಗಿ",
+          "d": "ಚಿತ್ರದುರ್ಗ"
+        }
+      }
+    }
+  },
+  "sv": {
+    "sheets": {
+      "starterHint": "Fyller i starten så att du kan avsluta meningen",
+      "starterEnds": {
+        "work": {
+          "a": "sjuksköterska",
+          "b": "lärare",
+          "c": "elektriker",
+          "d": "mjukvaruutvecklare"
+        },
+        "study": {
+          "a": "arkitektur",
+          "b": "medicin",
+          "c": "juridik",
+          "d": "nationalekonomi"
+        },
+        "commute": {
+          "a": "tåg",
+          "b": "cykel",
+          "c": "bil",
+          "d": "buss"
+        },
+        "club": {
+          "a": "Djurgården",
+          "b": "IFK Göteborg",
+          "c": "HJK",
+          "d": "Malmö FF"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kapstaden",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "sjukvård",
+          "b": "bygg",
+          "c": "utbildning",
+          "d": "Göteborg"
+        },
+        "from": {
+          "a": "Luleå",
+          "b": "Kalmar",
+          "c": "Visby",
+          "d": "Malmö"
+        },
+        "rent": {
+          "a": "Uppsala",
+          "b": "Linköping",
+          "c": "Örebro",
+          "d": "Sundsvall"
+        },
+        "own": {
+          "a": "Borås",
+          "b": "Västerås",
+          "c": "Jönköping",
+          "d": "Karlstad"
+        }
+      }
+    }
+  }
+}

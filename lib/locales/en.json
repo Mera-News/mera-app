@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "I live in {blank}",
-        "field": "Country",
-        "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again.",
-        "townField": "Town or country",
-        "townNoMatch": "No town or country found"
+        "townField": "City or country",
+        "townNoMatch": "No city or country found",
+        "newsSentence": "Show me news from {blank}"
       },
       "follow": {
         "sentence": "I want to follow {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Use this"
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "Publications I read {blank}",
         "field": "A publication you read",
         "pickA11y": "Add {{name}} to your sources",
         "unpickA11y": "Remove {{name}} from your sources"
@@ -768,9 +767,7 @@
         "line": "Mera will track these for you",
         "thinking": "Mera is finding topics"
       },
-      "alsoRead": {
-        "sentence": "I also read news from {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "You'll find your Explore here"
       },
@@ -2239,11 +2236,11 @@
             "ask": "Why is World not personalised?"
           },
           "the-chips": {
-            "headline": "One page per country",
+            "headline": "One page per place",
             "body": "Mera builds the pages for you, and you can change them.",
             "steps": {
               "0": "World comes first unless you move it.",
-              "1": "Then your own country and the countries of your places, and after those, any country you added yourself."
+              "1": "Then your own country and the countries and cities you picked, and after those, any you added yourself."
             }
           },
           "the-plus-chip": {
@@ -3442,6 +3439,63 @@
       "from": "I’m from {blank}",
       "rent": "I rent a home in {blank}",
       "own": "I own a home in {blank}"
+    },
+    "starterHint": "Fills in the start so you can finish the sentence",
+    "starterEnds": {
+      "work": {
+        "a": "a nurse",
+        "b": "a teacher",
+        "c": "an electrician",
+        "d": "a software engineer"
+      },
+      "study": {
+        "a": "architecture",
+        "b": "medicine",
+        "c": "law",
+        "d": "economics"
+      },
+      "commute": {
+        "a": "train",
+        "b": "bike",
+        "c": "car",
+        "d": "bus"
+      },
+      "club": {
+        "a": "Ajax",
+        "b": "Arsenal",
+        "c": "FC Barcelona",
+        "d": "Mumbai Indians"
+      },
+      "travel": {
+        "a": "Lisbon",
+        "b": "Kyoto",
+        "c": "Cape Town",
+        "d": "Mexico City"
+      },
+      "workIn": {
+        "a": "healthcare",
+        "b": "construction",
+        "c": "Rotterdam",
+        "d": "education"
+      },
+      "from": {
+        "a": "Groningen",
+        "b": "Glasgow",
+        "c": "Lagos",
+        "d": "Kerala"
+      },
+      "rent": {
+        "a": "Utrecht",
+        "b": "Berlin",
+        "c": "Dublin",
+        "d": "Toronto"
+      },
+      "own": {
+        "a": "Porto",
+        "b": "Leeds",
+        "c": "Antwerp",
+        "d": "Pune"
+      }
     }
   },
   "meraAiLock": {

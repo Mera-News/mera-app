@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Asuinpaikkani: {blank}",
-        "field": "Maa",
-        "noMatch": "Maata ei löytynyt",
         "saveFailed": "Maata ei voitu tallentaa. Yritä uudelleen.",
         "townField": "Kaupunki tai maa",
-        "townNoMatch": "Kaupunkia tai maata ei löytynyt"
+        "townNoMatch": "Kaupunkia tai maata ei löytynyt",
+        "newsSentence": "Näytä uutisia alueelta: {blank}"
       },
       "follow": {
         "sentence": "Haluan seurata {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Käytä tätä"
       },
       "sources": {
-        "sentence": "Julkaisut, joihin luotan: {blank}",
+        "sentence": "Julkaisut, joita luen: {blank}",
         "field": "Julkaisu, jota luet",
         "pickA11y": "Lisää {{name}} lähteisiisi",
         "unpickA11y": "Poista {{name}} lähteistäsi"
@@ -768,9 +767,7 @@
         "line": "Mera seuraa näitä puolestasi",
         "thinking": "Mera etsii aiheita"
       },
-      "alsoRead": {
-        "sentence": "Toinen uutisalue: {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Löydät sivun ”Tutustu” täältä."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Miksi Maailmaa ei personoida?"
           },
           "the-chips": {
-            "headline": "Yksi sivu per maa",
+            "headline": "Yksi sivu per paikka",
             "body": "Mera rakentaa sivut puolestasi, ja voit muuttaa niitä.",
             "steps": {
               "0": "Maailma tulee ensimmäisenä, ellet siirrä sitä.",
-              "1": "Sen jälkeen oma maasi ja paikkojesi maat, ja niiden jälkeen mahdolliset itse lisäämäsi maat."
+              "1": "Sen jälkeen oma maasi sekä valitsemasi maat ja kaupungit, ja niiden jälkeen mahdolliset itse lisäämäsi paikat."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Kotoisin: {blank}",
       "rent": "Vuokra-asuntoni sijainti: {blank}",
       "own": "Omistusasuntoni sijainti: {blank}"
+    },
+    "starterHint": "Täyttää alun, jotta voit viimeistellä lauseen",
+    "starterEnds": {
+      "work": {
+        "a": "sairaanhoitaja",
+        "b": "opettaja",
+        "c": "sähköasentaja",
+        "d": "ohjelmistokehittäjä"
+      },
+      "study": {
+        "a": "arkkitehtuuri",
+        "b": "lääketiede",
+        "c": "oikeustiede",
+        "d": "taloustiede"
+      },
+      "commute": {
+        "a": "juna",
+        "b": "pyörä",
+        "c": "auto",
+        "d": "bussi"
+      },
+      "club": {
+        "a": "HJK",
+        "b": "Tappara",
+        "c": "Kärpät",
+        "d": "FC Barcelona"
+      },
+      "travel": {
+        "a": "Lissabon",
+        "b": "Kioto",
+        "c": "Kapkaupunki",
+        "d": "Mexico City"
+      },
+      "workIn": {
+        "a": "terveydenhuolto",
+        "b": "rakennusala",
+        "c": "Vaasa",
+        "d": "koulutusala"
+      },
+      "from": {
+        "a": "Kuopiosta",
+        "b": "Joensuusta",
+        "c": "Lapista",
+        "d": "Pohjanmaalta"
+      },
+      "rent": {
+        "a": "Jyväskylä",
+        "b": "Espoo",
+        "c": "Rovaniemi",
+        "d": "Porvoo"
+      },
+      "own": {
+        "a": "Hämeenlinna",
+        "b": "Kotka",
+        "c": "Seinäjoki",
+        "d": "Pori"
+      }
     }
   },
   "meraAiLock": {

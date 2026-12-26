@@ -708,11 +708,10 @@
       },
       "country": {
         "sentence": "Mwen rete nan {blank}",
-        "field": "Peyi",
-        "noMatch": "Pa jwenn okenn peyi",
         "saveFailed": "Pa t ka sove peyi ou an. Eseye ankò.",
         "townField": "Vil oswa peyi",
-        "townNoMatch": "Pa jwenn okenn vil oswa peyi"
+        "townNoMatch": "Pa jwenn okenn vil oswa peyi",
+        "newsSentence": "Montre m nouvèl ki soti nan {blank}"
       },
       "follow": {
         "sentence": "Mwen vle swiv {blank}",
@@ -734,7 +733,7 @@
         "useThis": "Itilize sa a"
       },
       "sources": {
-        "sentence": "Piblikasyon mwen fè konfyans {blank}",
+        "sentence": "Piblikasyon mwen li {blank}",
         "field": "Yon piblikasyon ou li",
         "pickA11y": "Ajoute {{name}} nan sous ou yo",
         "unpickA11y": "Retire {{name}} nan sous ou yo"
@@ -768,9 +767,7 @@
         "line": "Mera ap swiv bagay sa yo pou ou",
         "thinking": "Mera ap chache sijè"
       },
-      "alsoRead": {
-        "sentence": "Mwen li nouvèl tou nan {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Ou ap jwenn paj « Eksplore » la isit."
       },
@@ -2232,11 +2229,11 @@
             "ask": "Poukisa Mond lan pa pèsonalize?"
           },
           "the-chips": {
-            "headline": "Yon paj pou chak peyi",
+            "headline": "Yon paj pou chak kote",
             "body": "Mera fè paj yo pou ou, e ou ka chanje yo.",
             "steps": {
               "0": "Mond lan vini an premye sòf si ou deplase l.",
-              "1": "Apre sa peyi pa ou ak peyi kote ou abite yo, epi apre yo, nenpòt peyi ou ajoute tèt ou."
+              "1": "Apre sa peyi pa ou ak peyi ak vil ou chwazi yo, epi apre yo, nenpòt sa ou ajoute tèt ou."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Mwen soti nan {blank}",
       "rent": "Mwen lwe yon kay nan {blank}",
       "own": "Mwen posede yon kay nan {blank}"
+    },
+    "starterHint": "Li ranpli kòmansman an pou ou ka fini fraz la",
+    "starterEnds": {
+      "work": {
+        "a": "enfimyè",
+        "b": "pwofesè",
+        "c": "elektrisyen",
+        "d": "enjenyè lojisyèl"
+      },
+      "study": {
+        "a": "achitekti",
+        "b": "medsin",
+        "c": "dwa",
+        "d": "ekonomi"
+      },
+      "commute": {
+        "a": "moto",
+        "b": "taptap",
+        "c": "bis",
+        "d": "bisiklèt"
+      },
+      "club": {
+        "a": "Violette",
+        "b": "Real Madrid",
+        "c": "FC Barcelona",
+        "d": "Inter Miami"
+      },
+      "travel": {
+        "a": "Jakmèl",
+        "b": "Miami",
+        "c": "Monreyal",
+        "d": "Pari"
+      },
+      "workIn": {
+        "a": "lasante",
+        "b": "konstriksyon",
+        "c": "Gonayiv",
+        "d": "edikasyon"
+      },
+      "from": {
+        "a": "Jeremi",
+        "b": "Ench",
+        "c": "Latibonit",
+        "d": "Pòdpè"
+      },
+      "rent": {
+        "a": "Delma",
+        "b": "Petyonvil",
+        "c": "Leyogàn",
+        "d": "Senmak"
+      },
+      "own": {
+        "a": "Kenskòf",
+        "b": "Miragwàn",
+        "c": "Ti Gwav",
+        "d": "Fòlibète"
+      }
     }
   },
   "meraAiLock": {

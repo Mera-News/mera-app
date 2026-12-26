@@ -341,11 +341,10 @@
       },
       "country": {
         "sentence": "Ik woon in {blank}",
-        "field": "Land",
-        "noMatch": "Geen land gevonden",
         "saveFailed": "Je land kon niet worden opgeslagen. Probeer het opnieuw.",
         "townField": "Plaats of land",
-        "townNoMatch": "Geen plaats of land gevonden"
+        "townNoMatch": "Geen plaats of land gevonden",
+        "newsSentence": "Laat me nieuws zien uit {blank}"
       },
       "follow": {
         "sentence": "Ik wil {blank} volgen",
@@ -367,7 +366,7 @@
         "useThis": "Gebruik dit"
       },
       "sources": {
-        "sentence": "Uitgevers die ik vertrouw {blank}",
+        "sentence": "Media die ik lees: {blank}",
         "field": "Een publicatie die je leest",
         "pickA11y": "{{name}} toevoegen aan je bronnen",
         "unpickA11y": "{{name}} verwijderen uit je bronnen"
@@ -401,9 +400,7 @@
         "line": "Mera houdt deze voor je in de gaten",
         "thinking": "Mera zoekt onderwerpen"
       },
-      "alsoRead": {
-        "sentence": "Ik lees ook nieuws uit {blank}"
-      },
+      "alsoRead": {},
       "explorePage": {
         "line": "Je vindt hier de pagina „Verkennen”"
       },
@@ -2107,11 +2104,11 @@
             "ask": "Waarom is Wereld niet gepersonaliseerd?"
           },
           "the-chips": {
-            "headline": "Eén pagina per land",
+            "headline": "Eén pagina per plek",
             "body": "Mera maakt de pagina's voor je, en je kunt ze aanpassen.",
             "steps": {
               "0": "Wereld staat vooraan, tenzij je het verplaatst.",
-              "1": "Daarna je eigen land en de landen van je plaatsen, en daarna alle landen die je zelf hebt toegevoegd."
+              "1": "Daarna je eigen land en de landen en plaatsen die je hebt gekozen, en daarna alles wat je zelf hebt toegevoegd."
             }
           },
           "the-plus-chip": {
@@ -3435,6 +3432,63 @@
       "from": "Mijn herkomst: {blank}",
       "rent": "Locatie van de woning die ik huur: {blank}",
       "own": "Locatie van mijn eigen woning: {blank}"
+    },
+    "starterHint": "Vult het begin in, zodat je de zin zelf kunt afmaken",
+    "starterEnds": {
+      "work": {
+        "a": "verpleegkundige",
+        "b": "leraar",
+        "c": "elektricien",
+        "d": "softwareontwikkelaar"
+      },
+      "study": {
+        "a": "architectuur",
+        "b": "geneeskunde",
+        "c": "rechten",
+        "d": "economie"
+      },
+      "commute": {
+        "a": "trein",
+        "b": "fiets",
+        "c": "tram",
+        "d": "auto"
+      },
+      "club": {
+        "a": "Feyenoord",
+        "b": "Club Brugge",
+        "c": "PSV",
+        "d": "Anderlecht"
+      },
+      "travel": {
+        "a": "Lissabon",
+        "b": "Kyoto",
+        "c": "Kaapstad",
+        "d": "Mexico-Stad"
+      },
+      "workIn": {
+        "a": "gezondheidszorg",
+        "b": "bouw",
+        "c": "Arnhem",
+        "d": "onderwijs"
+      },
+      "from": {
+        "a": "Groningen",
+        "b": "Zwolle",
+        "c": "Paramaribo",
+        "d": "Brugge"
+      },
+      "rent": {
+        "a": "Utrecht",
+        "b": "Leiden",
+        "c": "Gent",
+        "d": "Breda"
+      },
+      "own": {
+        "a": "Den Haag",
+        "b": "Eindhoven",
+        "c": "Antwerpen",
+        "d": "Maastricht"
+      }
     }
   },
   "meraAiLock": {
