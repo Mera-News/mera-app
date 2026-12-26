@@ -1,0 +1,1742 @@
+{
+  "tr": {
+    "sheets": {
+      "starters": {
+        "club": "Tuttuğum takım: {blank}",
+        "travel": "Seyahat edeceğim yer: {blank}",
+        "workIn": "Çalıştığım alan: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Galatasaray",
+          "b": "Fenerbahçe",
+          "c": "Beşiktaş",
+          "d": "Trabzonspor"
+        },
+        "travel": {
+          "a": "Kapadokya",
+          "b": "Roma",
+          "c": "Tokyo",
+          "d": "Saraybosna"
+        },
+        "workIn": {
+          "a": "sağlık",
+          "b": "inşaat",
+          "c": "turizm",
+          "d": "eğitim"
+        }
+      }
+    }
+  },
+  "mk": {
+    "sheets": {
+      "starters": {
+        "club": "Навивам за {blank}",
+        "travel": "Патувам во {blank}",
+        "workIn": "Работам во {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Вардар",
+          "b": "Пелистер",
+          "c": "Барселона",
+          "d": "Бајерн Минхен"
+        },
+        "travel": {
+          "a": "Лисабон",
+          "b": "Кјото",
+          "c": "Кејптаун",
+          "d": "Мексико Сити"
+        },
+        "workIn": {
+          "a": "здравството",
+          "b": "градежништвото",
+          "c": "Битола",
+          "d": "образованието"
+        }
+      }
+    }
+  },
+  "sl": {
+    "sheets": {
+      "starters": {
+        "club": "Moj športni klub: {blank}",
+        "travel": "Moj cilj potovanja: {blank}",
+        "workIn": "Področje dela: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Olimpija",
+          "b": "Real Madrid",
+          "c": "Bayern München",
+          "d": "Manchester United"
+        },
+        "travel": {
+          "a": "Lizbona",
+          "b": "Kjoto",
+          "c": "Dubrovnik",
+          "d": "Istanbul"
+        },
+        "workIn": {
+          "a": "zdravstvo",
+          "b": "gradbeništvo",
+          "c": "izobraževanje",
+          "d": "turizem"
+        }
+      }
+    }
+  },
+  "hu": {
+    "sheets": {
+      "starters": {
+        "club": "Kedvenc csapatom: {blank}",
+        "travel": "Úti célom: {blank}",
+        "workIn": "Munkaterületem: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ferencvárosi TC",
+          "b": "Real Madrid",
+          "c": "Bayern München",
+          "d": "Újpest FC"
+        },
+        "travel": {
+          "a": "Lisszabon",
+          "b": "Kiotó",
+          "c": "Fokváros",
+          "d": "Mexikóváros"
+        },
+        "workIn": {
+          "a": "egészségügy",
+          "b": "építőipar",
+          "c": "vendéglátás",
+          "d": "oktatás"
+        }
+      }
+    }
+  },
+  "mr": {
+    "sheets": {
+      "starters": {
+        "club": "मी सपोर्ट करत असलेली टीम: {blank}",
+        "travel": "माझ्या प्रवासाचे गंतव्य: {blank}",
+        "workIn": "माझ्या कामाचे क्षेत्र किंवा ठिकाण: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "चेन्नई सुपर किंग्ज",
+          "b": "आर्सेनल",
+          "c": "एफसी बार्सिलोना",
+          "d": "मुंबई इंडियन्स"
+        },
+        "travel": {
+          "a": "लिस्बन",
+          "b": "क्योटो",
+          "c": "केप टाऊन",
+          "d": "मेक्सिको सिटी"
+        },
+        "workIn": {
+          "a": "आरोग्यसेवा",
+          "b": "बांधकाम",
+          "c": "नागपूर",
+          "d": "शिक्षण"
+        }
+      }
+    }
+  },
+  "lt": {
+    "sheets": {
+      "starters": {
+        "club": "Mano palaikoma komanda: {blank}",
+        "travel": "Kelionės kryptis: {blank}",
+        "workIn": "Mano darbo sritis arba vieta: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Žalgiris",
+          "b": "Rytas",
+          "c": "Arsenal",
+          "d": "Barselona"
+        },
+        "travel": {
+          "a": "Lisabona",
+          "b": "Kioto",
+          "c": "Keiptaunas",
+          "d": "Roma"
+        },
+        "workIn": {
+          "a": "sveikatos apsauga",
+          "b": "statyba",
+          "c": "Kaunas",
+          "d": "švietimas"
+        }
+      }
+    }
+  },
+  "is": {
+    "sheets": {
+      "starters": {
+        "club": "Uppáhaldsliðið mitt: {blank}",
+        "travel": "Næsti áfangastaður: {blank}",
+        "workIn": "Vinnusvið eða vinnustaður: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Valur",
+          "b": "Liverpool",
+          "c": "Breiðablik",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kýótó",
+          "c": "Höfðaborg",
+          "d": "Mexíkóborg"
+        },
+        "workIn": {
+          "a": "heilbrigðisþjónusta",
+          "b": "byggingariðnaður",
+          "c": "Akureyri",
+          "d": "menntun"
+        }
+      }
+    }
+  },
+  "bn": {
+    "sheets": {
+      "starters": {
+        "club": "আমি যে দলকে সমর্থন করি: {blank}",
+        "travel": "আমার ভ্রমণের গন্তব্য: {blank}",
+        "workIn": "আমার কাজের ক্ষেত্র বা জায়গা: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "আবাহনী",
+          "b": "মোহনবাগান",
+          "c": "বসুন্ধরা কিংস",
+          "d": "ইস্টবেঙ্গল"
+        },
+        "travel": {
+          "a": "কক্সবাজার",
+          "b": "সুন্দরবন",
+          "c": "কিয়োটো",
+          "d": "কাঠমান্ডু"
+        },
+        "workIn": {
+          "a": "স্বাস্থ্যসেবা",
+          "b": "নির্মাণ শিল্প",
+          "c": "ঢাকা",
+          "d": "শিক্ষা"
+        }
+      }
+    }
+  },
+  "nl": {
+    "sheets": {
+      "starters": {
+        "club": "Ik ben supporter van {blank}",
+        "travel": "Bestemming van mijn reis: {blank}",
+        "workIn": "Mijn werkveld of werkplek: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Feyenoord",
+          "b": "Club Brugge",
+          "c": "PSV",
+          "d": "Anderlecht"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kaapstad",
+          "d": "Mexico-Stad"
+        },
+        "workIn": {
+          "a": "gezondheidszorg",
+          "b": "bouw",
+          "c": "Arnhem",
+          "d": "onderwijs"
+        }
+      }
+    }
+  },
+  "ms": {
+    "sheets": {
+      "starters": {
+        "club": "Pasukan yang saya sokong ialah {blank}",
+        "travel": "Saya sedang menuju ke {blank}",
+        "workIn": "Bidang atau tempat kerja saya: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Liverpool",
+          "b": "Persija Jakarta",
+          "c": "Johor Darul Ta'zim",
+          "d": "Barcelona"
+        },
+        "travel": {
+          "a": "Kuala Lumpur",
+          "b": "Bali",
+          "c": "Kyoto",
+          "d": "Lisbon"
+        },
+        "workIn": {
+          "a": "penjagaan kesihatan",
+          "b": "pembinaan",
+          "c": "Ipoh",
+          "d": "pendidikan"
+        }
+      }
+    }
+  },
+  "ht": {
+    "sheets": {
+      "starters": {
+        "club": "Ekip mwen sipòte a se {blank}",
+        "travel": "Destinasyon vwayaj mwen: {blank}",
+        "workIn": "Mwen travay nan {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Violette",
+          "b": "Real Madrid",
+          "c": "FC Barcelona",
+          "d": "Inter Miami"
+        },
+        "travel": {
+          "a": "Jakmèl",
+          "b": "Miami",
+          "c": "Monreyal",
+          "d": "Pari"
+        },
+        "workIn": {
+          "a": "lasante",
+          "b": "konstriksyon",
+          "c": "Gonayiv",
+          "d": "edikasyon"
+        }
+      }
+    }
+  },
+  "ja": {
+    "sheets": {
+      "starters": {
+        "club": "私が応援しているチームは{blank}",
+        "travel": "これから旅行する先：{blank}",
+        "workIn": "働いている分野や場所：{blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "読売ジャイアンツです",
+          "b": "阪神タイガースです",
+          "c": "浦和レッズです",
+          "d": "FC東京です"
+        },
+        "travel": {
+          "a": "京都",
+          "b": "沖縄",
+          "c": "北海道",
+          "d": "奈良"
+        },
+        "workIn": {
+          "a": "医療",
+          "b": "建設",
+          "c": "横浜",
+          "d": "教育"
+        }
+      }
+    }
+  },
+  "de": {
+    "sheets": {
+      "starters": {
+        "club": "Mein Lieblingsverein ist {blank}",
+        "travel": "Mein Reiseziel: {blank}",
+        "workIn": "Wo ich arbeite: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Bayern München",
+          "b": "Borussia Dortmund",
+          "c": "Rapid Wien",
+          "d": "der FC Basel"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kapstadt",
+          "d": "Mexiko-Stadt"
+        },
+        "workIn": {
+          "a": "Gesundheitswesen",
+          "b": "Bauwesen",
+          "c": "München",
+          "d": "Bildung"
+        }
+      }
+    }
+  },
+  "mt": {
+    "sheets": {
+      "starters": {
+        "club": "It-tim li nappoġġja: {blank}",
+        "travel": "Se nivvjaġġa lejn {blank}",
+        "workIn": "Il-qasam jew il-post tax-xogħol tiegħi: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ħamrun Spartans",
+          "b": "Hibernians",
+          "c": "Floriana FC",
+          "d": "Juventus"
+        },
+        "travel": {
+          "a": "Ruma",
+          "b": "Londra",
+          "c": "Katanja",
+          "d": "Brussell"
+        },
+        "workIn": {
+          "a": "saħħa",
+          "b": "kostruzzjoni",
+          "c": "Ħal Qormi",
+          "d": "edukazzjoni"
+        }
+      }
+    }
+  },
+  "ru": {
+    "sheets": {
+      "starters": {
+        "club": "Я болею за {blank}",
+        "travel": "Пункт назначения поездки: {blank}",
+        "workIn": "Сфера или место работы: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Зенит",
+          "b": "Динамо-Минск",
+          "c": "Аякс",
+          "d": "Барселону"
+        },
+        "travel": {
+          "a": "Стамбул",
+          "b": "Дубай",
+          "c": "Бангкок",
+          "d": "Анталья"
+        },
+        "workIn": {
+          "a": "здравоохранение",
+          "b": "строительство",
+          "c": "Новосибирск",
+          "d": "образование"
+        }
+      }
+    }
+  },
+  "pl": {
+    "sheets": {
+      "starters": {
+        "club": "Mój klub sportowy: {blank}",
+        "travel": "Cel mojej podróży: {blank}",
+        "workIn": "Branża lub miejsce pracy: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Legia Warszawa",
+          "b": "Lech Poznań",
+          "c": "Wisła Kraków",
+          "d": "Górnik Zabrze"
+        },
+        "travel": {
+          "a": "Rzym",
+          "b": "Lizbona",
+          "c": "Kioto",
+          "d": "Kapsztad"
+        },
+        "workIn": {
+          "a": "opieka zdrowotna",
+          "b": "budownictwo",
+          "c": "Gdańsk",
+          "d": "edukacja"
+        }
+      }
+    }
+  },
+  "uk": {
+    "sheets": {
+      "starters": {
+        "club": "Я вболіваю за {blank}",
+        "travel": "Пункт призначення моєї подорожі: {blank}",
+        "workIn": "Сфера або місце роботи: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Динамо Київ",
+          "b": "Реал Мадрид",
+          "c": "Баварію",
+          "d": "Ліверпуль"
+        },
+        "travel": {
+          "a": "Прага",
+          "b": "Лісабон",
+          "c": "Кіото",
+          "d": "Мехіко"
+        },
+        "workIn": {
+          "a": "охорона здоров'я",
+          "b": "будівництво",
+          "c": "Львів",
+          "d": "освіта"
+        }
+      }
+    }
+  },
+  "fi": {
+    "sheets": {
+      "starters": {
+        "club": "Kannattamani joukkue: {blank}",
+        "travel": "Matkakohteeni: {blank}",
+        "workIn": "Työalani tai työpaikkani: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "HJK",
+          "b": "Tappara",
+          "c": "Kärpät",
+          "d": "FC Barcelona"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kioto",
+          "c": "Kapkaupunki",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "terveydenhuolto",
+          "b": "rakennusala",
+          "c": "Vaasa",
+          "d": "koulutusala"
+        }
+      }
+    }
+  },
+  "ta": {
+    "sheets": {
+      "starters": {
+        "club": "நான் ஆதரிக்கும் அணி: {blank}",
+        "travel": "நான் பயணம் செல்லும் இடம்: {blank}",
+        "workIn": "நான் பணியாற்றும் துறை அல்லது இடம்: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "சென்னை சூப்பர் கிங்ஸ்",
+          "b": "ஜப்னா கிங்ஸ்",
+          "c": "சிலாங்கூர் எஃப்சி",
+          "d": "லயன் சிட்டி செய்லர்ஸ்"
+        },
+        "travel": {
+          "a": "ஊட்டி",
+          "b": "கொடைக்கானல்",
+          "c": "சிங்கப்பூர்",
+          "d": "பாங்காக்"
+        },
+        "workIn": {
+          "a": "சுகாதாரம்",
+          "b": "கட்டுமானம்",
+          "c": "கோயம்புத்தூர்",
+          "d": "கல்வி"
+        }
+      }
+    }
+  },
+  "eo": {
+    "sheets": {
+      "starters": {
+        "club": "La teamo, kiun mi subtenas, estas {blank}",
+        "travel": "Mi vojaĝas al {blank}",
+        "workIn": "Mi laboras en {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "Mumbai Indians"
+        },
+        "travel": {
+          "a": "Lisbono",
+          "b": "Kioto",
+          "c": "Kaburbo",
+          "d": "Meksikurbo"
+        },
+        "workIn": {
+          "a": "sanservo",
+          "b": "konstruado",
+          "c": "Roterdamo",
+          "d": "edukado"
+        }
+      }
+    }
+  },
+  "ur": {
+    "sheets": {
+      "starters": {
+        "club": "میری پسندیدہ ٹیم {blank} ہے",
+        "travel": "میرے سفر کی منزل: {blank}",
+        "workIn": "میرے کام کا شعبہ یا جگہ: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "لاہور قلندرز",
+          "b": "آرسنل",
+          "c": "ایف سی بارسلونا",
+          "d": "ممبئی انڈینز"
+        },
+        "travel": {
+          "a": "لزبن",
+          "b": "کیوٹو",
+          "c": "کیپ ٹاؤن",
+          "d": "میکسیکو سٹی"
+        },
+        "workIn": {
+          "a": "صحت",
+          "b": "تعمیرات",
+          "c": "راولپنڈی",
+          "d": "تعلیم"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "sheets": {
+      "starters": {
+        "club": "我支持的球队是{blank}",
+        "travel": "我正要去{blank}",
+        "workIn": "我在{blank}工作"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "北京国安",
+          "b": "阿森纳",
+          "c": "上海申花",
+          "d": "广东宏远"
+        },
+        "travel": {
+          "a": "里斯本",
+          "b": "京都",
+          "c": "开普敦",
+          "d": "墨西哥城"
+        },
+        "workIn": {
+          "a": "医疗行业",
+          "b": "建筑业",
+          "c": "深圳",
+          "d": "教育行业"
+        }
+      }
+    }
+  },
+  "sk": {
+    "sheets": {
+      "starters": {
+        "club": "Fandím tímu {blank}",
+        "travel": "Cieľ cesty: {blank}",
+        "workIn": "Oblasť alebo miesto práce: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Slovan Bratislava",
+          "b": "Sparta Praha",
+          "c": "Real Madrid",
+          "d": "Bayern Mníchov"
+        },
+        "travel": {
+          "a": "Lisabon",
+          "b": "Kjóto",
+          "c": "Kapské Mesto",
+          "d": "Mexiko"
+        },
+        "workIn": {
+          "a": "zdravotníctvo",
+          "b": "stavebníctvo",
+          "c": "Košice",
+          "d": "školstvo"
+        }
+      }
+    }
+  },
+  "be": {
+    "sheets": {
+      "starters": {
+        "club": "Я заўзею за {blank}",
+        "travel": "Пункт прызначэння маёй паездкі: {blank}",
+        "workIn": "Сфера або месца працы: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Барселону",
+          "b": "Дынама-Мінск",
+          "c": "БАТЭ",
+          "d": "Баварыю"
+        },
+        "travel": {
+          "a": "Лісабон",
+          "b": "Рым",
+          "c": "Прага",
+          "d": "Стамбул"
+        },
+        "workIn": {
+          "a": "медыцына",
+          "b": "будаўніцтва",
+          "c": "Полацк",
+          "d": "адукацыя"
+        }
+      }
+    }
+  },
+  "en": {
+    "sheets": {
+      "starters": {
+        "club": "My sports club is {blank}",
+        "travel": "I’m travelling to {blank}",
+        "workIn": "I work in {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "Mumbai Indians"
+        },
+        "travel": {
+          "a": "Lisbon",
+          "b": "Kyoto",
+          "c": "Cape Town",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "healthcare",
+          "b": "construction",
+          "c": "Rotterdam",
+          "d": "education"
+        }
+      }
+    }
+  },
+  "ka": {
+    "sheets": {
+      "starters": {
+        "club": "გუნდი, რომელსაც ვგულშემატკივრობ: {blank}",
+        "travel": "მოგზაურობის მიმართულება: {blank}",
+        "workIn": "ჩემი სამუშაო სფერო ან ადგილი: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "დინამო თბილისი",
+          "b": "არსენალი",
+          "c": "ბარსელონა",
+          "d": "რეალ მადრიდი"
+        },
+        "travel": {
+          "a": "პარიზი",
+          "b": "სტამბოლი",
+          "c": "რომი",
+          "d": "ვენა"
+        },
+        "workIn": {
+          "a": "ჯანდაცვა",
+          "b": "მშენებლობა",
+          "c": "ფოთი",
+          "d": "განათლება"
+        }
+      }
+    }
+  },
+  "it": {
+    "sheets": {
+      "starters": {
+        "club": "La mia squadra del cuore è {blank}",
+        "travel": "Destinazione del mio viaggio: {blank}",
+        "workIn": "Settore o luogo di lavoro: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "la Juventus",
+          "b": "il Napoli",
+          "c": "il Lugano",
+          "d": "l'Inter"
+        },
+        "travel": {
+          "a": "Lisbona",
+          "b": "Kyoto",
+          "c": "Città del Capo",
+          "d": "Città del Messico"
+        },
+        "workIn": {
+          "a": "sanità",
+          "b": "edilizia",
+          "c": "Torino",
+          "d": "istruzione"
+        }
+      }
+    }
+  },
+  "hr": {
+    "sheets": {
+      "starters": {
+        "club": "Navijam za {blank}",
+        "travel": "Odredište puta: {blank}",
+        "workIn": "Područje ili mjesto rada: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Dinamo Zagreb",
+          "b": "Hajduk Split",
+          "c": "Real Madrid",
+          "d": "Bayern München"
+        },
+        "travel": {
+          "a": "Dubrovnik",
+          "b": "Lisabon",
+          "c": "Kyoto",
+          "d": "Cape Town"
+        },
+        "workIn": {
+          "a": "zdravstvo",
+          "b": "građevinarstvo",
+          "c": "Osijek",
+          "d": "obrazovanje"
+        }
+      }
+    }
+  },
+  "tl": {
+    "sheets": {
+      "starters": {
+        "club": "Ang team na sinusuportahan ko ay {blank}",
+        "travel": "Ang pupuntahan ko ay {blank}",
+        "workIn": "Nagtatrabaho ako sa {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Barangay Ginebra",
+          "b": "Creamline Cool Smashers",
+          "c": "San Miguel Beermen",
+          "d": "Meralco Bolts"
+        },
+        "travel": {
+          "a": "Boracay",
+          "b": "Baguio",
+          "c": "Siargao",
+          "d": "Tokyo"
+        },
+        "workIn": {
+          "a": "healthcare",
+          "b": "konstruksiyon",
+          "c": "Calamba",
+          "d": "edukasyon"
+        }
+      }
+    }
+  },
+  "et": {
+    "sheets": {
+      "starters": {
+        "club": "Elan kaasa klubile {blank}",
+        "travel": "Minu reisi sihtkoht: {blank}",
+        "workIn": "Töötan valdkonnas: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "FC Flora"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kairo",
+          "d": "Istanbul"
+        },
+        "workIn": {
+          "a": "tervishoid",
+          "b": "ehitus",
+          "c": "haridus",
+          "d": "turundus"
+        }
+      }
+    }
+  },
+  "kn": {
+    "sheets": {
+      "starters": {
+        "club": "ನಾನು ಬೆಂಬಲಿಸುವ ತಂಡ: {blank}",
+        "travel": "ನನ್ನ ಪ್ರಯಾಣದ ಗಮ್ಯಸ್ಥಳ: {blank}",
+        "workIn": "ನಾನು ಕೆಲಸ ಮಾಡುವ ಕ್ಷೇತ್ರ ಅಥವಾ ಸ್ಥಳ: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "ರಾಯಲ್ ಚಾಲೆಂಜರ್ಸ್ ಬೆಂಗಳೂರು",
+          "b": "ಚೆನ್ನೈ ಸೂಪರ್ ಕಿಂಗ್ಸ್",
+          "c": "ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ",
+          "d": "ಆರ್ಸೆನಲ್"
+        },
+        "travel": {
+          "a": "ಗೋವಾ",
+          "b": "ಮನಾಲಿ",
+          "c": "ಊಟಿ",
+          "d": "ದುಬೈ"
+        },
+        "workIn": {
+          "a": "ಆರೋಗ್ಯ ಸೇವೆ",
+          "b": "ನಿರ್ಮಾಣ",
+          "c": "ಶಿಕ್ಷಣ",
+          "d": "ಬೆಂಗಳೂರು"
+        }
+      }
+    }
+  },
+  "cy": {
+    "sheets": {
+      "starters": {
+        "club": "Y tîm dw i'n ei gefnogi: {blank}",
+        "travel": "Cyrchfan fy nhaith: {blank}",
+        "workIn": "Maes neu le fy ngwaith: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Wrecsam",
+          "b": "Scarlets",
+          "c": "Lerpwl",
+          "d": "Boca Juniors"
+        },
+        "travel": {
+          "a": "Llydaw",
+          "b": "Rhufain",
+          "c": "Efrog Newydd",
+          "d": "Patagonia"
+        },
+        "workIn": {
+          "a": "gofal iechyd",
+          "b": "adeiladu",
+          "c": "Aberystwyth",
+          "d": "addysg"
+        }
+      }
+    }
+  },
+  "sq": {
+    "sheets": {
+      "starters": {
+        "club": "Klubi im sportiv është {blank}",
+        "travel": "Destinacioni im: {blank}",
+        "workIn": "Fusha ose vendi i punës: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Partizani",
+          "b": "Vllaznia",
+          "c": "Barcelona",
+          "d": "Juventus"
+        },
+        "travel": {
+          "a": "Lisbonë",
+          "b": "Kioto",
+          "c": "Kopenhagë",
+          "d": "Qyteti i Meksikos"
+        },
+        "workIn": {
+          "a": "shëndetësi",
+          "b": "ndërtim",
+          "c": "Tiranë",
+          "d": "arsim"
+        }
+      }
+    }
+  },
+  "ga": {
+    "sheets": {
+      "starters": {
+        "club": "An fhoireann a dtacaím léi: {blank}",
+        "travel": "Mo cheann scríbe: {blank}",
+        "workIn": "Mo réimse oibre: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Shamrock Rovers",
+          "b": "Cuala",
+          "c": "Laighin",
+          "d": "Liverpool"
+        },
+        "travel": {
+          "a": "Liospóin",
+          "b": "an Róimh",
+          "c": "Páras",
+          "d": "Nua-Eabhrac"
+        },
+        "workIn": {
+          "a": "cúram sláinte",
+          "b": "tógáil",
+          "c": "oideachas",
+          "d": "miondíol"
+        }
+      }
+    }
+  },
+  "fr": {
+    "sheets": {
+      "starters": {
+        "club": "Mon club de cœur est {blank}",
+        "travel": "Destination de mon voyage : {blank}",
+        "workIn": "Secteur ou lieu de travail : {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "l'Olympique de Marseille",
+          "b": "le Standard de Liège",
+          "c": "le CF Montréal",
+          "d": "le Club Africain"
+        },
+        "travel": {
+          "a": "Lisbonne",
+          "b": "Kyoto",
+          "c": "Marrakech",
+          "d": "Mexico"
+        },
+        "workIn": {
+          "a": "santé",
+          "b": "bâtiment",
+          "c": "Lyon",
+          "d": "éducation"
+        }
+      }
+    }
+  },
+  "gu": {
+    "sheets": {
+      "starters": {
+        "club": "હું જે ટીમને સપોર્ટ કરું છું તે {blank} છે",
+        "travel": "મારી મુસાફરીનું સ્થળ: {blank}",
+        "workIn": "કામનું ક્ષેત્ર કે સ્થળ: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "ગુજરાત ટાઇટન્સ",
+          "b": "આર્સેનલ",
+          "c": "એફસી બાર્સેલોના",
+          "d": "મુંબઈ ઇન્ડિયન્સ"
+        },
+        "travel": {
+          "a": "લિસ્બન",
+          "b": "ક્યોટો",
+          "c": "કેપ ટાઉન",
+          "d": "મેક્સિકો સિટી"
+        },
+        "workIn": {
+          "a": "આરોગ્યસેવા",
+          "b": "બાંધકામ",
+          "c": "સુરત",
+          "d": "શિક્ષણ"
+        }
+      }
+    }
+  },
+  "el": {
+    "sheets": {
+      "starters": {
+        "club": "Η ομάδα που υποστηρίζω είναι {blank}",
+        "travel": "Ο προορισμός του ταξιδιού μου: {blank}",
+        "workIn": "Πού δουλεύω: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "ο ΠΑΟΚ",
+          "b": "ο Παναθηναϊκός",
+          "c": "ο ΑΠΟΕΛ",
+          "d": "ο Ολυμπιακός"
+        },
+        "travel": {
+          "a": "Λισαβόνα",
+          "b": "Κιότο",
+          "c": "Κέιπ Τάουν",
+          "d": "Πόλη του Μεξικού"
+        },
+        "workIn": {
+          "a": "στην υγεία",
+          "b": "στην οικοδομή",
+          "c": "στο Ηράκλειο",
+          "d": "στην εκπαίδευση"
+        }
+      }
+    }
+  },
+  "bg": {
+    "sheets": {
+      "starters": {
+        "club": "Отборът, за който викам, е {blank}",
+        "travel": "Пътувам до {blank}",
+        "workIn": "Моята сфера или място на работа: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Аякс",
+          "b": "Арсенал",
+          "c": "Барселона",
+          "d": "Левски"
+        },
+        "travel": {
+          "a": "Лисабон",
+          "b": "Киото",
+          "c": "Кейптаун",
+          "d": "Мексико Сити"
+        },
+        "workIn": {
+          "a": "здравеопазване",
+          "b": "строителство",
+          "c": "Варна",
+          "d": "образование"
+        }
+      }
+    }
+  },
+  "ro": {
+    "sheets": {
+      "starters": {
+        "club": "Țin cu {blank}",
+        "travel": "Călătoresc în {blank}",
+        "workIn": "Lucrez în {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Real Madrid",
+          "b": "Bayern München",
+          "c": "CFR Cluj",
+          "d": "Zimbru Chișinău"
+        },
+        "travel": {
+          "a": "Italia",
+          "b": "Grecia",
+          "c": "Spania",
+          "d": "Austria"
+        },
+        "workIn": {
+          "a": "sănătate",
+          "b": "construcții",
+          "c": "educație",
+          "d": "Craiova"
+        }
+      }
+    }
+  },
+  "hi": {
+    "sheets": {
+      "starters": {
+        "club": "मेरी पसंदीदा टीम {blank} है",
+        "travel": "मेरी यात्रा का गंतव्य: {blank}",
+        "workIn": "मेरे काम का क्षेत्र या स्थान: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "चेन्नई सुपर किंग्स",
+          "b": "आर्सेनल",
+          "c": "एफ़सी बार्सिलोना",
+          "d": "मुंबई इंडियंस"
+        },
+        "travel": {
+          "a": "लिस्बन",
+          "b": "क्योटो",
+          "c": "केप टाउन",
+          "d": "मेक्सिको सिटी"
+        },
+        "workIn": {
+          "a": "स्वास्थ्य सेवा",
+          "b": "निर्माण",
+          "c": "जयपुर",
+          "d": "शिक्षा"
+        }
+      }
+    }
+  },
+  "ca": {
+    "sheets": {
+      "starters": {
+        "club": "L'equip que animo és {blank}",
+        "travel": "Destinació del meu viatge: {blank}",
+        "workIn": "Lloc o àmbit de treball: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "el FC Barcelona",
+          "b": "el Girona FC",
+          "c": "el RCD Mallorca",
+          "d": "el València CF"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Kyoto",
+          "c": "Ciutat del Cap",
+          "d": "Ciutat de Mèxic"
+        },
+        "workIn": {
+          "a": "sanitat",
+          "b": "construcció",
+          "c": "Tarragona",
+          "d": "educació"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "sheets": {
+      "starters": {
+        "club": "Meu time do coração é {blank}",
+        "travel": "Destino da minha viagem: {blank}",
+        "workIn": "Área ou local de trabalho: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "o Flamengo",
+          "b": "o Corinthians",
+          "c": "o Boca Juniors",
+          "d": "o Real Madrid"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Quioto",
+          "c": "Cidade do Cabo",
+          "d": "Cidade do México"
+        },
+        "workIn": {
+          "a": "saúde",
+          "b": "construção",
+          "c": "Curitiba",
+          "d": "educação"
+        }
+      }
+    }
+  },
+  "ko": {
+    "sheets": {
+      "starters": {
+        "club": "제가 응원하는 팀: {blank}",
+        "travel": "여행 가는 곳: {blank}",
+        "workIn": "일하는 분야 또는 곳: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "토트넘 홋스퍼",
+          "b": "바이에른 뮌헨",
+          "c": "울산 HD",
+          "d": "LG 트윈스"
+        },
+        "travel": {
+          "a": "리스본",
+          "b": "교토",
+          "c": "케이프타운",
+          "d": "멕시코시티"
+        },
+        "workIn": {
+          "a": "의료",
+          "b": "건설",
+          "c": "부산",
+          "d": "교육"
+        }
+      }
+    }
+  },
+  "gl": {
+    "sheets": {
+      "starters": {
+        "club": "O equipo que apoio é {blank}",
+        "travel": "Destino da viaxe: {blank}",
+        "workIn": "Onde traballo: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "o Real Madrid",
+          "b": "o Sporting de Xixón",
+          "c": "o Benfica",
+          "d": "o Flamengo"
+        },
+        "travel": {
+          "a": "Vigo",
+          "b": "Lisboa",
+          "c": "Quioto",
+          "d": "Cidade do Cabo"
+        },
+        "workIn": {
+          "a": "sanidade",
+          "b": "construción",
+          "c": "Lugo",
+          "d": "educación"
+        }
+      }
+    }
+  },
+  "he": {
+    "sheets": {
+      "starters": {
+        "club": "קבוצת הספורט האהובה עליי היא {blank}",
+        "travel": "היעד של הנסיעה שלי: {blank}",
+        "workIn": "התחום או מקום העבודה שלי: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "מכבי תל אביב",
+          "b": "ריאל מדריד",
+          "c": "ארסנל",
+          "d": "יובנטוס"
+        },
+        "travel": {
+          "a": "ליסבון",
+          "b": "קיוטו",
+          "c": "קייפטאון",
+          "d": "מקסיקו סיטי"
+        },
+        "workIn": {
+          "a": "בריאות",
+          "b": "בנייה",
+          "c": "חינוך",
+          "d": "באר שבע"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "sheets": {
+      "starters": {
+        "club": "我支持的球隊是{blank}",
+        "travel": "我正前往{blank}",
+        "workIn": "我的工作領域：{blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "兵工廠",
+          "b": "巴塞隆納",
+          "c": "中信兄弟",
+          "d": "富邦悍將"
+        },
+        "travel": {
+          "a": "東京",
+          "b": "首爾",
+          "c": "曼谷",
+          "d": "台南"
+        },
+        "workIn": {
+          "a": "醫療保健",
+          "b": "營建",
+          "c": "教育",
+          "d": "金融"
+        }
+      }
+    }
+  },
+  "vi": {
+    "sheets": {
+      "starters": {
+        "club": "Đội bóng tôi hâm mộ là {blank}",
+        "travel": "Tôi đang đi du lịch đến {blank}",
+        "workIn": "Lĩnh vực hoặc nơi làm việc của tôi: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Hà Nội FC",
+          "b": "Sông Lam Nghệ An",
+          "c": "Hoàng Anh Gia Lai",
+          "d": "Thể Công Viettel"
+        },
+        "travel": {
+          "a": "Đà Lạt",
+          "b": "Phú Quốc",
+          "c": "Bangkok",
+          "d": "Tokyo"
+        },
+        "workIn": {
+          "a": "y tế",
+          "b": "xây dựng",
+          "c": "Cần Thơ",
+          "d": "giáo dục"
+        }
+      }
+    }
+  },
+  "fa": {
+    "sheets": {
+      "starters": {
+        "club": "تیم محبوب من: {blank}",
+        "travel": "مقصد سفر من: {blank}",
+        "workIn": "من در {blank} کار می‌کنم"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "پرسپولیس",
+          "b": "استقلال",
+          "c": "رئال مادرید",
+          "d": "لیورپول"
+        },
+        "travel": {
+          "a": "لیسبون",
+          "b": "کیوتو",
+          "c": "کیپ‌تاون",
+          "d": "مکزیکوسیتی"
+        },
+        "workIn": {
+          "a": "حوزه سلامت",
+          "b": "ساخت‌وساز",
+          "c": "اصفهان",
+          "d": "بخش آموزش"
+        }
+      }
+    }
+  },
+  "cs": {
+    "sheets": {
+      "starters": {
+        "club": "Tým, kterému fandím: {blank}",
+        "travel": "Cíl mé cesty: {blank}",
+        "workIn": "Oblast nebo místo práce: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Sparta Praha",
+          "b": "Bayern Mnichov",
+          "c": "Liverpool",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Řím",
+          "b": "Lisabon",
+          "c": "Barcelona",
+          "d": "Kjóto"
+        },
+        "workIn": {
+          "a": "zdravotnictví",
+          "b": "stavebnictví",
+          "c": "Brno",
+          "d": "vzdělávání"
+        }
+      }
+    }
+  },
+  "te": {
+    "sheets": {
+      "starters": {
+        "club": "నేను సపోర్ట్ చేసే టీమ్: {blank}",
+        "travel": "నా ప్రయాణ గమ్యం: {blank}",
+        "workIn": "నేను పనిచేసే రంగం లేదా ప్రదేశం: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "చెన్నై సూపర్ కింగ్స్",
+          "b": "రియల్ మాడ్రిడ్",
+          "c": "మాంచెస్టర్ యునైటెడ్",
+          "d": "సన్‌రైజర్స్ హైదరాబాద్"
+        },
+        "travel": {
+          "a": "దుబాయ్",
+          "b": "సింగపూర్",
+          "c": "పారిస్",
+          "d": "గోవా"
+        },
+        "workIn": {
+          "a": "ఆరోగ్య సంరక్షణ",
+          "b": "నిర్మాణం",
+          "c": "హైదరాబాద్",
+          "d": "విద్య"
+        }
+      }
+    }
+  },
+  "id": {
+    "sheets": {
+      "starters": {
+        "club": "Tim yang saya dukung adalah {blank}",
+        "travel": "Saya sedang bepergian ke {blank}",
+        "workIn": "Saya bekerja di {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Persija Jakarta",
+          "b": "Persib Bandung",
+          "c": "Johor Darul Ta'zim",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Bali",
+          "b": "Yogyakarta",
+          "c": "Tokyo",
+          "d": "Kuala Lumpur"
+        },
+        "workIn": {
+          "a": "bidang kesehatan",
+          "b": "bidang konstruksi",
+          "c": "Surabaya",
+          "d": "bidang pendidikan"
+        }
+      }
+    }
+  },
+  "lv": {
+    "sheets": {
+      "starters": {
+        "club": "Komanda, kuru atbalstu: {blank}",
+        "travel": "Ceļojuma galamērķis: {blank}",
+        "workIn": "Nozare vai darba vieta: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "TTT Rīga",
+          "b": "VEF Rīga",
+          "c": "RFS",
+          "d": "BK Ventspils"
+        },
+        "travel": {
+          "a": "Roma",
+          "b": "Barselona",
+          "c": "Tenerife",
+          "d": "Tokija"
+        },
+        "workIn": {
+          "a": "veselības aprūpe",
+          "b": "būvniecība",
+          "c": "Valmiera",
+          "d": "izglītība"
+        }
+      }
+    }
+  },
+  "no": {
+    "sheets": {
+      "starters": {
+        "club": "Jeg heier på {blank}",
+        "travel": "Reisemål: {blank}",
+        "workIn": "Arbeidsfelt eller arbeidssted: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Rosenborg",
+          "b": "Vålerenga",
+          "c": "Liverpool",
+          "d": "Real Madrid"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Kyoto",
+          "c": "Cape Town",
+          "d": "Mexico by"
+        },
+        "workIn": {
+          "a": "helse",
+          "b": "bygg",
+          "c": "Bergen",
+          "d": "utdanning"
+        }
+      }
+    }
+  },
+  "af": {
+    "sheets": {
+      "starters": {
+        "club": "Ek ondersteun {blank}",
+        "travel": "Waarheen ek reis: {blank}",
+        "workIn": "Waar ek werk: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Kaizer Chiefs",
+          "b": "Orlando Pirates",
+          "c": "Ajax",
+          "d": "Arsenal"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kaapstad",
+          "d": "Mexikostad"
+        },
+        "workIn": {
+          "a": "gesondheidsorg",
+          "b": "konstruksie",
+          "c": "Johannesburg",
+          "d": "onderwys"
+        }
+      }
+    }
+  },
+  "sw": {
+    "sheets": {
+      "starters": {
+        "club": "Timu ninayoshabikia ni {blank}",
+        "travel": "Ninaelekea {blank}",
+        "workIn": "Sehemu au sekta ninayofanyia kazi: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Simba SC",
+          "b": "Yanga SC",
+          "c": "Gor Mahia",
+          "d": "Vipers SC"
+        },
+        "travel": {
+          "a": "Nairobi",
+          "b": "Mombasa",
+          "c": "Arusha",
+          "d": "Zanzibar"
+        },
+        "workIn": {
+          "a": "afya",
+          "b": "ujenzi",
+          "c": "Mwanza",
+          "d": "elimu"
+        }
+      }
+    }
+  },
+  "da": {
+    "sheets": {
+      "starters": {
+        "club": "Jeg holder med {blank}",
+        "travel": "Mit rejsemål: {blank}",
+        "workIn": "Mit arbejdsområde: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Brøndby IF",
+          "b": "FC København",
+          "c": "AGF",
+          "d": "FC Midtjylland"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Cape Town",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "sundhed",
+          "b": "bygge og anlæg",
+          "c": "transport",
+          "d": "uddannelse"
+        }
+      }
+    }
+  },
+  "th": {
+    "sheets": {
+      "starters": {
+        "club": "ทีมที่ฉันเชียร์คือ {blank}",
+        "travel": "ฉันกำลังเดินทางไป {blank}",
+        "workIn": "ฉันทำงานที่ {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "บุรีรัมย์ ยูไนเต็ด",
+          "b": "ลิเวอร์พูล",
+          "c": "เรอัล มาดริด",
+          "d": "แมนเชสเตอร์ ยูไนเต็ด"
+        },
+        "travel": {
+          "a": "ภูเก็ต",
+          "b": "โตเกียว",
+          "c": "เกาะสมุย",
+          "d": "ปารีส"
+        },
+        "workIn": {
+          "a": "โรงพยาบาล",
+          "b": "ไซต์ก่อสร้าง",
+          "c": "นครราชสีมา",
+          "d": "โรงเรียน"
+        }
+      }
+    }
+  },
+  "sv": {
+    "sheets": {
+      "starters": {
+        "club": "Laget jag hejar på är {blank}",
+        "travel": "Mitt resmål: {blank}",
+        "workIn": "Mitt arbetsområde eller min arbetsplats: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Djurgården",
+          "b": "IFK Göteborg",
+          "c": "HJK",
+          "d": "Malmö FF"
+        },
+        "travel": {
+          "a": "Lissabon",
+          "b": "Kyoto",
+          "c": "Kapstaden",
+          "d": "Mexico City"
+        },
+        "workIn": {
+          "a": "sjukvård",
+          "b": "bygg",
+          "c": "utbildning",
+          "d": "Göteborg"
+        }
+      }
+    }
+  },
+  "es": {
+    "sheets": {
+      "starters": {
+        "club": "Mi equipo favorito es {blank}",
+        "travel": "Destino de mi viaje: {blank}",
+        "workIn": "Mi campo o lugar de trabajo: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "el Real Madrid",
+          "b": "Boca Juniors",
+          "c": "el Club América",
+          "d": "Colo-Colo"
+        },
+        "travel": {
+          "a": "Lisboa",
+          "b": "Roma",
+          "c": "Kioto",
+          "d": "Cartagena de Indias"
+        },
+        "workIn": {
+          "a": "salud",
+          "b": "construcción",
+          "c": "Sevilla",
+          "d": "educación"
+        }
+      }
+    }
+  },
+  "ar": {
+    "sheets": {
+      "starters": {
+        "club": "النادي الذي أشجعه هو {blank}",
+        "travel": "وجهة سفري: {blank}",
+        "workIn": "مجال عملي: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "الأهلي",
+          "b": "الهلال",
+          "c": "الوداد",
+          "d": "الترجي"
+        },
+        "travel": {
+          "a": "لشبونة",
+          "b": "كيوتو",
+          "c": "كيب تاون",
+          "d": "مكسيكو سيتي"
+        },
+        "workIn": {
+          "a": "الرعاية الصحية",
+          "b": "البناء",
+          "c": "التعليم",
+          "d": "التكنولوجيا"
+        }
+      }
+    }
+  }
+}
