@@ -9,11 +9,11 @@ import { StatusBar } from 'expo-status-bar';
 
 /**
  * Mandatory-update gate — the app's FIRST-priority gate, ahead of the payment /
- * subscription gate. It resolves the version check BEFORE rendering the app, so
- * an out-of-date install goes straight to the update screen and never sees the
- * paywall/approval flow underneath.
+ * subscription gate. It reads the server's last answer BEFORE rendering the app,
+ * so a known out-of-date install goes straight to the update screen. The server
+ * is asked in the background: a newly raised floor shows the app for a moment, once.
  *
- * - checking → neutral splash; the app (and its other gates) does not render yet.
+ * - checking → neutral splash while the stored answer is read.
  * - blocked  → ONLY the ForceUpdateScreen renders; the rest of the tree is
  *              unmounted and AppScheduler is suspended (no background work).
  * - allowed  → renders the app normally; OTA / store auto-update handle the rest.
@@ -37,8 +37,8 @@ export default function NativeUpdateGate({ children }: { children: ReactNode }) 
         // never flashes ahead of an update.
         //
         // DELIBERATELY a flat page and a spinner, nothing animated: this is the
-        // cold-start path, and a reanimated or svg animation for the few hundred
-        // ms of a version check would pull that graph in ahead of the app itself.
+        // cold-start path, and a reanimated or svg animation for the few ms of a
+        // storage read would pull that graph in ahead of the app itself.
         return (
             <View className="flex-1 items-center justify-center" style={{ backgroundColor: COLORS.dark.base }}>
                 <StatusBar style="light" />

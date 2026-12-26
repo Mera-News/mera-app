@@ -2,7 +2,10 @@
 // the version floor. Real app-restart, nav-state, AppState (the drivable one), settings rows in the in-memory
 // DB and the real Apollo client over MSW. Mocked: expo-updates only, an edge.
 import Constants from 'expo-constants';
-import { renderHook, waitFor } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { graphql, http, HttpResponse } from 'msw';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { useNativeUpdateGate } from '@/components/custom/useNativeUpdateGate';
 import OTASilentUpdater from '@/components/custom/OTASilentUpdater';
 import { AppVersionService } from '@/lib/app-version-service';
@@ -1445,10 +1448,15 @@ describe('restarts and the version floor', () => {
             expo.expoConfig = originalConfig;
         });
 
-        /** The update gate's own hook: its status once the check settles. */
+        /** The update gate's own hook: its status once the server's answer has been applied. */
         async function gateVerdict(): Promise<'blocked' | 'allowed'> {
             (globalThis as { __DEV__?: boolean }).__DEV__ = false;
+            const asked = jest.spyOn(AppVersionService, 'getVersionInfo');
             const hook = await renderHook(() => useNativeUpdateGate());
+            await act(async () => {
+                await (asked.mock.results[0].value as Promise<unknown>).catch(() => undefined);
+            });
+            asked.mockRestore();
             await waitFor(() => expect(hook.result.current.status).not.toBe('checking'));
             const verdict = hook.result.current.status;
             await hook.unmount();
@@ -1514,6 +1522,106 @@ describe('restarts and the version floor', () => {
             server.use(mockGqlError('AppVersionInfo', 'INTERNAL_SERVER_ERROR'));
             await expect(AppVersionService.getVersionInfo()).rejects.toBeDefined();
             await expect(gateVerdict()).resolves.toBe('allowed');
+        });
+
+        const KEY = 'app_version_info';
+        const stored = (minSupportedVersion: string) =>
+            AsyncStorage.setItem(KEY, JSON.stringify({ minSupportedVersion, storeUrl: 'https://example.com/store' }));
+        const offline = () => server.use(http.post('*/graphql', () => HttpResponse.error()));
+        /** Holds the server's answer back until called. */
+        function holdAnswer(minSupportedVersion: string): () => void {
+            let release!: () => void;
+            const held = new Promise<void>((r) => (release = r));
+            server.use(
+                graphql.query('AppVersionInfo', async () => {
+                    await held;
+                    return HttpResponse.json({ data: { appVersionInfo: { __typename: 'AppVersionInfo', minSupportedVersion, storeUrl: 'https://example.com/store' } } });
+                }),
+            );
+            return release;
+        }
+        async function mountGate() {
+            (globalThis as { __DEV__?: boolean }).__DEV__ = false;
+            const seen: string[] = [];
+            const hook = await renderHook(() => {
+                const gate = useNativeUpdateGate();
+                seen.push(gate.status);
+                return gate;
+            });
+            return { hook, seen, status: () => hook.result.current.status };
+        }
+
+        it('first launch: opens without waiting for the server, then blocks if the answer says too old', async () => {
+            const suspend = jest.spyOn(AppScheduler, 'suspend').mockImplementation(() => undefined);
+            const release = holdAnswer('9.0.0');
+            const { hook, status } = await mountGate();
+            await waitFor(() => expect(status()).toBe('allowed'));
+            expect(suspend).not.toHaveBeenCalled();
+            release();
+            await waitFor(() => expect(status()).toBe('blocked'));
+            expect(suspend).toHaveBeenCalledTimes(1);
+            expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toMatchObject({ minSupportedVersion: '9.0.0' });
+            await hook.unmount();
+            suspend.mockRestore();
+        });
+
+        it('a stored "too old" blocks at once, with no answer from the server', async () => {
+            await stored('9.0.0');
+            const release = holdAnswer('9.0.0');
+            const { hook, seen, status } = await mountGate();
+            await waitFor(() => expect(status()).toBe('blocked'));
+            expect(seen).not.toContain('allowed');
+            expect(hook.result.current.storeUrl).toBe('https://example.com/store');
+            release();
+            await hook.unmount();
+        });
+
+        it('a stored "too old" no longer blocks an updated app', async () => {
+            await stored('1.2.0');
+            offline();
+            await expect(gateVerdict()).resolves.toBe('allowed');
+        });
+
+        it('a floor the server has since lowered unblocks', async () => {
+            await stored('9.0.0');
+            const release = holdAnswer('1.0.0');
+            const { hook, status } = await mountGate();
+            await waitFor(() => expect(status()).toBe('blocked'));
+            release();
+            await waitFor(() => expect(status()).toBe('allowed'));
+            expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toMatchObject({ minSupportedVersion: '1.0.0' });
+            await hook.unmount();
+        });
+
+        it.each(['not json', '"9.0.0"', 'null', '{"minSupportedVersion":9}'])('a corrupt stored answer (%s) never blocks', async (raw) => {
+            await AsyncStorage.setItem(KEY, raw);
+            offline();
+            await expect(gateVerdict()).resolves.toBe('allowed');
+        });
+
+        it('no connection or a server error: the stored answer stands', async () => {
+            offline();
+            await expect(gateVerdict()).resolves.toBe('allowed');
+            await stored('9.0.0');
+            await expect(gateVerdict()).resolves.toBe('blocked');
+            server.use(mockGqlError('AppVersionInfo', 'INTERNAL_SERVER_ERROR'));
+            await expect(gateVerdict()).resolves.toBe('blocked');
+            expect(await AsyncStorage.getItem(KEY)).toContain('9.0.0');
+        });
+
+        it('a "too old" answer while the app is in use blocks, and is asked for no more', async () => {
+            floor('1.0.0');
+            const asked = jest.spyOn(AppVersionService, 'getVersionInfo');
+            const { hook, status } = await mountGate();
+            await waitFor(() => expect(status()).toBe('allowed'));
+            floor('9.0.0');
+            await act(async () => setAppState('active'));
+            await waitFor(() => expect(status()).toBe('blocked'));
+            const calls = asked.mock.calls.length;
+            await act(async () => setAppState('active'));
+            expect(asked.mock.calls.length).toBe(calls);
+            asked.mockRestore();
+            await hook.unmount();
         });
 
         it('an unreadable running version is never blocked', async () => {
