@@ -3427,10 +3427,12 @@
       "commute": "Samgöngumáti: {blank}",
       "club": "Uppáhaldsliðið mitt: {blank}",
       "travel": "Næsti áfangastaður: {blank}",
-      "workIn": "Vinnusvið eða vinnustaður: {blank}",
-      "from": "Uppruni: {blank}",
-      "rent": "Staðsetning leiguhúsnæðisins míns: {blank}",
-      "own": "Mitt eigið heimili: {blank}"
+      "have": "Gæludýrin mín: {blank}",
+      "drive": "Ég keyri {blank}",
+      "fly": "Ég flýg oft með {blank}",
+      "phone": "Snjallsíminn minn er {blank}",
+      "train": "Ég æfi fyrir {blank}",
+      "grow": "Ég rækta {blank}"
     },
     "starterHint": "Setur upphafið inn svo þú getir klárað setninguna",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Höfðaborg",
         "d": "Mexíkóborg"
       },
-      "workIn": {
-        "a": "heilbrigðisþjónusta",
-        "b": "byggingariðnaður",
-        "c": "Akureyri",
-        "d": "menntun"
+      "have": {
+        "a": "einn hundur",
+        "b": "einn köttur",
+        "c": "tvær kanínur",
+        "d": "fiskar í búri"
       },
-      "from": {
-        "a": "Ísafjörður",
-        "b": "Selfoss",
-        "c": "Egilsstaðir",
-        "d": "Seyðisfjörður"
+      "drive": {
+        "a": "rafmagnsbíl",
+        "b": "sendibíl",
+        "c": "mótorhjól",
+        "d": "húsbíl"
       },
-      "rent": {
-        "a": "Reykjavík",
-        "b": "Hafnarfjörður",
-        "c": "Kópavogur",
-        "d": "Keflavík"
+      "fly": {
+        "a": "Icelandair",
+        "b": "SAS",
+        "c": "easyJet",
+        "d": "Wizz Air"
       },
-      "own": {
-        "a": "Húsavík",
-        "b": "Akranes",
-        "c": "Vestmannaeyjar",
-        "d": "Ólafsvík"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maraþon",
+        "b": "þríþraut",
+        "c": "10 km hlaup",
+        "d": "langan hjólatúr"
+      },
+      "grow": {
+        "a": "tómata",
+        "b": "rósir",
+        "c": "kryddjurtir",
+        "d": "chilipipar"
       }
     }
   },

@@ -3427,10 +3427,12 @@
       "commute": "My vervoermiddel: {blank}",
       "club": "Ek ondersteun {blank}",
       "travel": "Waarheen ek reis: {blank}",
-      "workIn": "Waar ek werk: {blank}",
-      "from": "Waar ek vandaan kom: {blank}",
-      "rent": "Waar ek 'n huis huur: {blank}",
-      "own": "Waar ek 'n huis besit: {blank}"
+      "have": "My troeteldiere: {blank}",
+      "drive": "Ek ry {blank}",
+      "fly": "Ek vlieg dikwels met {blank}",
+      "phone": "My foon is {blank}",
+      "train": "Ek oefen vir {blank}",
+      "grow": "Ek kweek {blank}"
     },
     "starterHint": "Vul die begin in sodat jy die sin kan voltooi",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Kaapstad",
         "d": "Mexikostad"
       },
-      "workIn": {
-        "a": "gesondheidsorg",
-        "b": "konstruksie",
-        "c": "Johannesburg",
-        "d": "onderwys"
+      "have": {
+        "a": "'n hond",
+        "b": "'n kat",
+        "c": "twee konyne",
+        "d": "'n akwarium"
       },
-      "from": {
-        "a": "Stellenbosch",
-        "b": "Bloemfontein",
-        "c": "Gqeberha",
-        "d": "Mbombela"
+      "drive": {
+        "a": "'n elektriese motor",
+        "b": "'n kleinbus",
+        "c": "'n motorfiets",
+        "d": "'n kampeerwa"
       },
-      "rent": {
-        "a": "George",
-        "b": "Paarl",
-        "c": "Middelburg",
-        "d": "Potchefstroom"
+      "fly": {
+        "a": "FlySafair",
+        "b": "Airlink",
+        "c": "KLM",
+        "d": "Emirates"
       },
-      "own": {
-        "a": "Pietermaritzburg",
-        "b": "Mosselbaai",
-        "c": "Worcester",
-        "d": "Upington"
+      "phone": {
+        "a": "'n iPhone",
+        "b": "'n Samsung",
+        "c": "'n Pixel",
+        "d": "'n Xiaomi"
+      },
+      "train": {
+        "a": "'n maraton",
+        "b": "'n triatlon",
+        "c": "'n 10 km-wedloop",
+        "d": "'n lang fietsrit"
+      },
+      "grow": {
+        "a": "tamaties",
+        "b": "rose",
+        "c": "kruie",
+        "d": "brandrissies"
       }
     }
   },

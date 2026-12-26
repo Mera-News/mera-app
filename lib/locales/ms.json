@@ -3360,10 +3360,12 @@
       "commute": "Saya berulang-alik menggunakan {blank}",
       "club": "Pasukan yang saya sokong ialah {blank}",
       "travel": "Saya sedang menuju ke {blank}",
-      "workIn": "Bidang atau tempat kerja saya: {blank}",
-      "from": "Saya berasal dari {blank}",
-      "rent": "Saya menyewa rumah di {blank}",
-      "own": "Saya memiliki rumah di {blank}"
+      "have": "Haiwan peliharaan saya: {blank}",
+      "drive": "Kenderaan saya: {blank}",
+      "fly": "Saya kerap terbang dengan {blank}",
+      "phone": "Telefon saya ialah {blank}",
+      "train": "Saya sedang berlatih untuk {blank}",
+      "grow": "Saya suka menanam {blank}"
     },
     "starterHint": "Mengisi permulaan ayat supaya anda boleh melengkapkannya",
     "starterEnds": {
@@ -3397,29 +3399,41 @@
         "c": "Kyoto",
         "d": "Lisbon"
       },
-      "workIn": {
-        "a": "penjagaan kesihatan",
-        "b": "pembinaan",
-        "c": "Ipoh",
-        "d": "pendidikan"
+      "have": {
+        "a": "seekor anjing",
+        "b": "seekor kucing",
+        "c": "dua ekor arnab",
+        "d": "ikan dalam akuarium"
       },
-      "from": {
-        "a": "Melaka",
-        "b": "Kota Kinabalu",
-        "c": "Medan",
-        "d": "Kelantan"
+      "drive": {
+        "a": "sebuah kereta elektrik",
+        "b": "sebuah van",
+        "c": "sebuah motosikal",
+        "d": "sebuah van kembara"
       },
-      "rent": {
-        "a": "Shah Alam",
-        "b": "Seremban",
-        "c": "Bandung",
-        "d": "Surabaya"
+      "fly": {
+        "a": "AirAsia",
+        "b": "Garuda Indonesia",
+        "c": "Royal Brunei",
+        "d": "Scoot"
       },
-      "own": {
-        "a": "Johor Bahru",
-        "b": "Petaling Jaya",
-        "c": "Yogyakarta",
-        "d": "Malang"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maraton",
+        "b": "triatlon",
+        "c": "larian 10K",
+        "d": "kayuhan jarak jauh"
+      },
+      "grow": {
+        "a": "tomato",
+        "b": "bunga mawar",
+        "c": "herba",
+        "d": "cili"
       }
     }
   },

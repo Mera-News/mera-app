@@ -3495,10 +3495,12 @@
       "commute": "Mi medio de transporte: {blank}",
       "club": "Mi equipo favorito es {blank}",
       "travel": "Destino de mi viaje: {blank}",
-      "workIn": "Mi campo o lugar de trabajo: {blank}",
-      "from": "De dónde soy: {blank}",
-      "rent": "Alquilo una vivienda en: {blank}",
-      "own": "Tengo una vivienda en propiedad en: {blank}"
+      "have": "Mis mascotas: {blank}",
+      "drive": "Conduzco {blank}",
+      "fly": "Suelo volar con {blank}",
+      "phone": "Mi teléfono es {blank}",
+      "train": "Me estoy preparando para {blank}",
+      "grow": "En casa cultivo {blank}"
     },
     "starterHint": "Rellena el inicio para que puedas terminar la frase",
     "starterEnds": {
@@ -3532,29 +3534,41 @@
         "c": "Kioto",
         "d": "Cartagena de Indias"
       },
-      "workIn": {
-        "a": "salud",
-        "b": "construcción",
-        "c": "Sevilla",
-        "d": "educación"
+      "have": {
+        "a": "un perro",
+        "b": "un gato",
+        "c": "dos conejos",
+        "d": "peces de acuario"
       },
-      "from": {
-        "a": "Córdoba",
-        "b": "Guadalajara",
-        "c": "Monterrey",
-        "d": "Quito"
+      "drive": {
+        "a": "un coche eléctrico",
+        "b": "una furgoneta",
+        "c": "una moto",
+        "d": "una autocaravana"
       },
-      "rent": {
-        "a": "Málaga",
-        "b": "Bogotá",
-        "c": "Medellín",
-        "d": "Madrid"
+      "fly": {
+        "a": "Iberia",
+        "b": "Aeroméxico",
+        "c": "Vueling",
+        "d": "LATAM"
       },
-      "own": {
-        "a": "Zaragoza",
-        "b": "Lima",
-        "c": "Puebla",
-        "d": "Valladolid"
+      "phone": {
+        "a": "un iPhone",
+        "b": "un Samsung",
+        "c": "un Pixel",
+        "d": "un Xiaomi"
+      },
+      "train": {
+        "a": "un maratón",
+        "b": "un triatlón",
+        "c": "una carrera de 10K",
+        "d": "una ruta larga en bici"
+      },
+      "grow": {
+        "a": "tomates",
+        "b": "rosas",
+        "c": "hierbas aromáticas",
+        "d": "chiles"
       }
     }
   },

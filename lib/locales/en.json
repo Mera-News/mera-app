@@ -3432,12 +3432,14 @@
       "work": "I work as {blank}",
       "study": "I study {blank}",
       "commute": "I commute by {blank}",
-      "club": "My sports club is {blank}",
+      "club": "I support {blank}",
       "travel": "I’m travelling to {blank}",
-      "workIn": "I work in {blank}",
-      "from": "I’m from {blank}",
-      "rent": "I rent a home in {blank}",
-      "own": "I own a home in {blank}"
+      "have": "I have {blank}",
+      "drive": "I drive {blank}",
+      "fly": "I often fly with {blank}",
+      "phone": "My phone is {blank}",
+      "train": "I’m training for {blank}",
+      "grow": "I grow {blank}"
     },
     "starterHint": "Fills in the start so you can finish the sentence",
     "starterEnds": {
@@ -3471,29 +3473,41 @@
         "c": "Cape Town",
         "d": "Mexico City"
       },
-      "workIn": {
-        "a": "healthcare",
-        "b": "construction",
-        "c": "Rotterdam",
-        "d": "education"
+      "have": {
+        "a": "a dog",
+        "b": "a cat",
+        "c": "two rabbits",
+        "d": "an aquarium"
       },
-      "from": {
-        "a": "Groningen",
-        "b": "Glasgow",
-        "c": "Lagos",
-        "d": "Kerala"
+      "drive": {
+        "a": "an electric car",
+        "b": "a van",
+        "c": "a motorbike",
+        "d": "a camper van"
       },
-      "rent": {
-        "a": "Utrecht",
-        "b": "Berlin",
-        "c": "Dublin",
-        "d": "Toronto"
+      "fly": {
+        "a": "KLM",
+        "b": "Ryanair",
+        "c": "Emirates",
+        "d": "IndiGo"
       },
-      "own": {
-        "a": "Porto",
-        "b": "Leeds",
-        "c": "Antwerp",
-        "d": "Pune"
+      "phone": {
+        "a": "an iPhone",
+        "b": "a Samsung",
+        "c": "a Pixel",
+        "d": "a Xiaomi"
+      },
+      "train": {
+        "a": "a marathon",
+        "b": "a triathlon",
+        "c": "a 10K",
+        "d": "a long bike ride"
+      },
+      "grow": {
+        "a": "tomatoes",
+        "b": "roses",
+        "c": "herbs",
+        "d": "chillies"
       }
     }
   },

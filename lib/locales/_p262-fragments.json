@@ -1,0 +1,3416 @@
+{
+  "en": {
+    "sheets": {
+      "starters": {
+        "club": "I support {blank}",
+        "have": "I have {blank}",
+        "drive": "I drive {blank}",
+        "fly": "I often fly with {blank}",
+        "phone": "My phone is {blank}",
+        "train": "I’m training for {blank}",
+        "grow": "I grow {blank}"
+      },
+      "starterEnds": {
+        "have": {
+          "a": "a dog",
+          "b": "a cat",
+          "c": "two rabbits",
+          "d": "an aquarium"
+        },
+        "drive": {
+          "a": "an electric car",
+          "b": "a van",
+          "c": "a motorbike",
+          "d": "a camper van"
+        },
+        "fly": {
+          "a": "KLM",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "IndiGo"
+        },
+        "phone": {
+          "a": "an iPhone",
+          "b": "a Samsung",
+          "c": "a Pixel",
+          "d": "a Xiaomi"
+        },
+        "train": {
+          "a": "a marathon",
+          "b": "a triathlon",
+          "c": "a 10K",
+          "d": "a long bike ride"
+        },
+        "grow": {
+          "a": "tomatoes",
+          "b": "roses",
+          "c": "herbs",
+          "d": "chillies"
+        }
+      }
+    }
+  },
+  "af": {
+    "sheets": {
+      "starters": {
+        "club": "Ek ondersteun {blank}",
+        "have": "My troeteldiere: {blank}",
+        "drive": "Ek ry {blank}",
+        "fly": "Ek vlieg dikwels met {blank}",
+        "phone": "My foon is {blank}",
+        "train": "Ek oefen vir {blank}",
+        "grow": "Ek kweek {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Kaizer Chiefs",
+          "b": "Orlando Pirates",
+          "c": "Ajax",
+          "d": "Arsenal"
+        },
+        "have": {
+          "a": "'n hond",
+          "b": "'n kat",
+          "c": "twee konyne",
+          "d": "'n akwarium"
+        },
+        "drive": {
+          "a": "'n elektriese motor",
+          "b": "'n kleinbus",
+          "c": "'n motorfiets",
+          "d": "'n kampeerwa"
+        },
+        "fly": {
+          "a": "FlySafair",
+          "b": "Airlink",
+          "c": "KLM",
+          "d": "Emirates"
+        },
+        "phone": {
+          "a": "'n iPhone",
+          "b": "'n Samsung",
+          "c": "'n Pixel",
+          "d": "'n Xiaomi"
+        },
+        "train": {
+          "a": "'n maraton",
+          "b": "'n triatlon",
+          "c": "'n 10 km-wedloop",
+          "d": "'n lang fietsrit"
+        },
+        "grow": {
+          "a": "tamaties",
+          "b": "rose",
+          "c": "kruie",
+          "d": "brandrissies"
+        }
+      }
+    }
+  },
+  "ca": {
+    "sheets": {
+      "starters": {
+        "club": "L'equip que animo és {blank}",
+        "have": "A casa tinc {blank}",
+        "drive": "Normalment condueixo {blank}",
+        "fly": "Sovint volo amb {blank}",
+        "phone": "El meu mòbil és {blank}",
+        "train": "M'estic entrenant per a {blank}",
+        "grow": "Com a afició, cultivo {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "el FC Barcelona",
+          "b": "el Girona FC",
+          "c": "el RCD Mallorca",
+          "d": "el València CF"
+        },
+        "have": {
+          "a": "un gos",
+          "b": "un gat",
+          "c": "dos conills",
+          "d": "un aquari"
+        },
+        "drive": {
+          "a": "un cotxe elèctric",
+          "b": "una furgoneta",
+          "c": "una moto",
+          "d": "una autocaravana"
+        },
+        "fly": {
+          "a": "Vueling",
+          "b": "Ryanair",
+          "c": "Iberia",
+          "d": "easyJet"
+        },
+        "phone": {
+          "a": "un iPhone",
+          "b": "un Samsung",
+          "c": "un Pixel",
+          "d": "un Xiaomi"
+        },
+        "train": {
+          "a": "una marató",
+          "b": "un triatló",
+          "c": "una cursa de 10 km",
+          "d": "una sortida llarga amb bicicleta"
+        },
+        "grow": {
+          "a": "tomàquets",
+          "b": "roses",
+          "c": "herbes aromàtiques",
+          "d": "bitxos"
+        }
+      }
+    }
+  },
+  "bg": {
+    "sheets": {
+      "starters": {
+        "club": "Отборът, за който викам, е {blank}",
+        "have": "Моите любимци: {blank}",
+        "drive": "Карам {blank}",
+        "fly": "Често летя с {blank}",
+        "phone": "Моят телефон е {blank}",
+        "train": "Тренирам за {blank}",
+        "grow": "Отглеждам {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Аякс",
+          "b": "Арсенал",
+          "c": "Барселона",
+          "d": "Левски"
+        },
+        "have": {
+          "a": "куче",
+          "b": "котка",
+          "c": "два заека",
+          "d": "аквариум с рибки"
+        },
+        "drive": {
+          "a": "електрическа кола",
+          "b": "бус",
+          "c": "мотор",
+          "d": "кемпер"
+        },
+        "fly": {
+          "a": "Wizz Air",
+          "b": "Lufthansa",
+          "c": "Emirates",
+          "d": "Turkish Airlines"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "маратон",
+          "b": "триатлон",
+          "c": "10 км",
+          "d": "дълго каране с колело"
+        },
+        "grow": {
+          "a": "домати",
+          "b": "рози",
+          "c": "билки",
+          "d": "чили"
+        }
+      }
+    }
+  },
+  "cy": {
+    "sheets": {
+      "starters": {
+        "club": "Y tîm dw i'n ei gefnogi: {blank}",
+        "have": "Fy anifeiliaid anwes: {blank}",
+        "drive": "Y cerbyd rwy'n ei yrru: {blank}",
+        "fly": "Rwy'n hedfan yn aml gyda {blank}",
+        "phone": "Mae gen i ffôn {blank}",
+        "train": "Rwy'n ymarfer ar gyfer {blank}",
+        "grow": "Yn fy amser sbâr rwy'n tyfu {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Wrecsam",
+          "b": "Scarlets",
+          "c": "Lerpwl",
+          "d": "Boca Juniors"
+        },
+        "have": {
+          "a": "ci",
+          "b": "cath",
+          "c": "dwy gwningen",
+          "d": "pysgod trofannol"
+        },
+        "drive": {
+          "a": "car trydan",
+          "b": "fan",
+          "c": "beic modur",
+          "d": "fan wersylla"
+        },
+        "fly": {
+          "a": "Ryanair",
+          "b": "easyJet",
+          "c": "KLM",
+          "d": "Aerolíneas Argentinas"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "marathon",
+          "b": "triathlon",
+          "c": "ras 10K",
+          "d": "taith feics hir"
+        },
+        "grow": {
+          "a": "tomatos",
+          "b": "rhosod",
+          "c": "perlysiau",
+          "d": "tsilis"
+        }
+      }
+    }
+  },
+  "da": {
+    "sheets": {
+      "starters": {
+        "club": "Jeg holder med {blank}",
+        "have": "Mine kæledyr: {blank}",
+        "drive": "Jeg kører {blank}",
+        "fly": "Jeg flyver ofte med {blank}",
+        "phone": "Min telefon er {blank}",
+        "train": "Jeg træner til {blank}",
+        "grow": "I min have dyrker jeg {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Brøndby IF",
+          "b": "FC København",
+          "c": "AGF",
+          "d": "FC Midtjylland"
+        },
+        "have": {
+          "a": "en hund",
+          "b": "en kat",
+          "c": "to kaniner",
+          "d": "et akvarium"
+        },
+        "drive": {
+          "a": "en elbil",
+          "b": "en varevogn",
+          "c": "en motorcykel",
+          "d": "en autocamper"
+        },
+        "fly": {
+          "a": "SAS",
+          "b": "Norwegian",
+          "c": "Lufthansa",
+          "d": "Icelandair"
+        },
+        "phone": {
+          "a": "en iPhone",
+          "b": "en Samsung",
+          "c": "en Pixel",
+          "d": "en Xiaomi"
+        },
+        "train": {
+          "a": "et maraton",
+          "b": "en triatlon",
+          "c": "et 10 km-løb",
+          "d": "en lang cykeltur"
+        },
+        "grow": {
+          "a": "tomater",
+          "b": "roser",
+          "c": "urter",
+          "d": "chilier"
+        }
+      }
+    }
+  },
+  "de": {
+    "sheets": {
+      "starters": {
+        "club": "Mein Lieblingsverein ist {blank}",
+        "have": "Meine Haustiere: {blank}",
+        "drive": "Ich fahre {blank}",
+        "fly": "Ich fliege oft mit {blank}",
+        "phone": "Mein Handy ist {blank}",
+        "train": "Ich trainiere für {blank}",
+        "grow": "Bei mir wachsen {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Bayern München",
+          "b": "Borussia Dortmund",
+          "c": "Rapid Wien",
+          "d": "der FC Basel"
+        },
+        "have": {
+          "a": "ein Hund",
+          "b": "eine Katze",
+          "c": "zwei Kaninchen",
+          "d": "Fische im Aquarium"
+        },
+        "drive": {
+          "a": "ein Elektroauto",
+          "b": "einen Transporter",
+          "c": "ein Motorrad",
+          "d": "einen Campingbus"
+        },
+        "fly": {
+          "a": "Lufthansa",
+          "b": "Eurowings",
+          "c": "Swiss",
+          "d": "Austrian"
+        },
+        "phone": {
+          "a": "ein iPhone",
+          "b": "ein Samsung",
+          "c": "ein Pixel",
+          "d": "ein Xiaomi"
+        },
+        "train": {
+          "a": "einen Marathon",
+          "b": "einen Triathlon",
+          "c": "einen 10-km-Lauf",
+          "d": "eine lange Radtour"
+        },
+        "grow": {
+          "a": "Tomaten",
+          "b": "Rosen",
+          "c": "Kräuter",
+          "d": "Chilis"
+        }
+      }
+    }
+  },
+  "cs": {
+    "sheets": {
+      "starters": {
+        "club": "Tým, kterému fandím: {blank}",
+        "have": "Doma chovám {blank}",
+        "drive": "Jezdím {blank}",
+        "fly": "Často létám se společností {blank}",
+        "phone": "Můj telefon je {blank}",
+        "train": "Trénuji na {blank}",
+        "grow": "Pěstuji {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Sparta Praha",
+          "b": "Bayern Mnichov",
+          "c": "Liverpool",
+          "d": "Real Madrid"
+        },
+        "have": {
+          "a": "psa",
+          "b": "kočku",
+          "c": "dva králíky",
+          "d": "akvarijní rybičky"
+        },
+        "drive": {
+          "a": "elektromobilem",
+          "b": "dodávkou",
+          "c": "motorkou",
+          "d": "obytňákem"
+        },
+        "fly": {
+          "a": "KLM",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "Smartwings"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maraton",
+          "b": "triatlon",
+          "c": "desetikilometrový závod",
+          "d": "dlouhý cyklovýlet"
+        },
+        "grow": {
+          "a": "rajčata",
+          "b": "růže",
+          "c": "bylinky",
+          "d": "chilli papričky"
+        }
+      }
+    }
+  },
+  "ar": {
+    "sheets": {
+      "starters": {
+        "club": "النادي الذي أشجعه هو {blank}",
+        "have": "حيواناتي الأليفة: {blank}",
+        "drive": "أقود {blank}",
+        "fly": "غالباً ما أسافر مع {blank}",
+        "phone": "هاتفي هو {blank}",
+        "train": "أتدرب للمشاركة في {blank}",
+        "grow": "أزرع {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "الأهلي",
+          "b": "الهلال",
+          "c": "الوداد",
+          "d": "الترجي"
+        },
+        "have": {
+          "a": "كلب",
+          "b": "قطة",
+          "c": "أرنبان",
+          "d": "أسماك زينة"
+        },
+        "drive": {
+          "a": "سيارة كهربائية",
+          "b": "سيارة فان",
+          "c": "دراجة نارية",
+          "d": "سيارة تخييم"
+        },
+        "fly": {
+          "a": "طيران الإمارات",
+          "b": "الخطوط السعودية",
+          "c": "مصر للطيران",
+          "d": "الخطوط الملكية المغربية"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "ماراثون",
+          "b": "ترياثلون",
+          "c": "سباق 10 كم",
+          "d": "رحلة دراجة طويلة"
+        },
+        "grow": {
+          "a": "طماطم",
+          "b": "ورداً",
+          "c": "أعشاباً عطرية",
+          "d": "فلفلاً حاراً"
+        }
+      }
+    }
+  },
+  "be": {
+    "sheets": {
+      "starters": {
+        "club": "Я заўзею за {blank}",
+        "have": "Мае хатнія жывёлы: {blank}",
+        "drive": "Я ваджу {blank}",
+        "fly": "Я часта лятаю авіякампаніяй {blank}",
+        "phone": "Мой тэлефон: {blank}",
+        "train": "Я рыхтуюся да {blank}",
+        "grow": "Я вырошчваю {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Барселону",
+          "b": "Дынама-Мінск",
+          "c": "БАТЭ",
+          "d": "Баварыю"
+        },
+        "have": {
+          "a": "сабака",
+          "b": "кот",
+          "c": "два кролікі",
+          "d": "рыбкі"
+        },
+        "drive": {
+          "a": "электрамабіль",
+          "b": "фургон",
+          "c": "матацыкл",
+          "d": "аўтадом"
+        },
+        "fly": {
+          "a": "LOT",
+          "b": "Ryanair",
+          "c": "Wizz Air",
+          "d": "Turkish Airlines"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "марафону",
+          "b": "трыятлону",
+          "c": "забегу на 10 км",
+          "d": "доўгай велапаездкі"
+        },
+        "grow": {
+          "a": "памідоры",
+          "b": "ружы",
+          "c": "зеляніну",
+          "d": "перац чылі"
+        }
+      }
+    }
+  },
+  "eo": {
+    "sheets": {
+      "starters": {
+        "club": "La teamo, kiun mi subtenas, estas {blank}",
+        "have": "Miaj dorlotbestoj: {blank}",
+        "drive": "Mi stiras {blank}",
+        "fly": "Mi ofte flugas per {blank}",
+        "phone": "Mia telefono estas {blank}",
+        "train": "Mi trejniĝas por {blank}",
+        "grow": "Mi kultivas {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "Mumbai Indians"
+        },
+        "have": {
+          "a": "hundo",
+          "b": "kato",
+          "c": "du kunikloj",
+          "d": "kanario"
+        },
+        "drive": {
+          "a": "elektran aŭton",
+          "b": "kamioneton",
+          "c": "motorciklon",
+          "d": "kamperveturilon"
+        },
+        "fly": {
+          "a": "KLM",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "IndiGo"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratono",
+          "b": "triatlono",
+          "c": "10-kilometra kuro",
+          "d": "longa biciklado"
+        },
+        "grow": {
+          "a": "tomatojn",
+          "b": "rozojn",
+          "c": "spicherbojn",
+          "d": "kapsiketojn"
+        }
+      }
+    }
+  },
+  "el": {
+    "sheets": {
+      "starters": {
+        "club": "Η ομάδα που υποστηρίζω είναι {blank}",
+        "have": "Τα κατοικίδιά μου: {blank}",
+        "drive": "Οδηγώ {blank}",
+        "fly": "Πετάω συχνά με {blank}",
+        "phone": "Το κινητό μου είναι {blank}",
+        "train": "Προπονούμαι για {blank}",
+        "grow": "Στον κήπο μου φυτεύω {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "ο ΠΑΟΚ",
+          "b": "ο Παναθηναϊκός",
+          "c": "ο ΑΠΟΕΛ",
+          "d": "ο Ολυμπιακός"
+        },
+        "have": {
+          "a": "ένας σκύλος",
+          "b": "μια γάτα",
+          "c": "δύο κουνέλια",
+          "d": "ένα ενυδρείο"
+        },
+        "drive": {
+          "a": "ένα ηλεκτρικό αυτοκίνητο",
+          "b": "ένα βαν",
+          "c": "μια μηχανή",
+          "d": "ένα αυτοκινούμενο"
+        },
+        "fly": {
+          "a": "την Aegean",
+          "b": "τη Ryanair",
+          "c": "τη Sky Express",
+          "d": "την Cyprus Airways"
+        },
+        "phone": {
+          "a": "ένα iPhone",
+          "b": "ένα Samsung",
+          "c": "ένα Pixel",
+          "d": "ένα Xiaomi"
+        },
+        "train": {
+          "a": "έναν μαραθώνιο",
+          "b": "ένα τρίαθλο",
+          "c": "έναν αγώνα 10 χιλιομέτρων",
+          "d": "μια μεγάλη ποδηλατική διαδρομή"
+        },
+        "grow": {
+          "a": "ντομάτες",
+          "b": "τριανταφυλλιές",
+          "c": "μυρωδικά",
+          "d": "πιπεριές τσίλι"
+        }
+      }
+    }
+  },
+  "fr": {
+    "sheets": {
+      "starters": {
+        "club": "Mon club de cœur est {blank}",
+        "have": "Mes animaux : {blank}",
+        "drive": "Je conduis {blank}",
+        "fly": "Je prends souvent l'avion avec {blank}",
+        "phone": "Mon téléphone est {blank}",
+        "train": "Je m'entraîne pour {blank}",
+        "grow": "Je fais pousser {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "l'Olympique de Marseille",
+          "b": "le Standard de Liège",
+          "c": "le CF Montréal",
+          "d": "le Club Africain"
+        },
+        "have": {
+          "a": "un chien",
+          "b": "un chat",
+          "c": "deux lapins",
+          "d": "des poissons"
+        },
+        "drive": {
+          "a": "une voiture électrique",
+          "b": "une camionnette",
+          "c": "une moto",
+          "d": "un camping-car"
+        },
+        "fly": {
+          "a": "Air France",
+          "b": "Air Canada",
+          "c": "Brussels Airlines",
+          "d": "Royal Air Maroc"
+        },
+        "phone": {
+          "a": "un iPhone",
+          "b": "un Samsung",
+          "c": "un Pixel",
+          "d": "un Xiaomi"
+        },
+        "train": {
+          "a": "un marathon",
+          "b": "un triathlon",
+          "c": "un 10 km",
+          "d": "une longue sortie à vélo"
+        },
+        "grow": {
+          "a": "des tomates",
+          "b": "des roses",
+          "c": "des herbes aromatiques",
+          "d": "des piments"
+        }
+      }
+    }
+  },
+  "es": {
+    "sheets": {
+      "starters": {
+        "club": "Mi equipo favorito es {blank}",
+        "have": "Mis mascotas: {blank}",
+        "drive": "Conduzco {blank}",
+        "fly": "Suelo volar con {blank}",
+        "phone": "Mi teléfono es {blank}",
+        "train": "Me estoy preparando para {blank}",
+        "grow": "En casa cultivo {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "el Real Madrid",
+          "b": "Boca Juniors",
+          "c": "el Club América",
+          "d": "Colo-Colo"
+        },
+        "have": {
+          "a": "un perro",
+          "b": "un gato",
+          "c": "dos conejos",
+          "d": "peces de acuario"
+        },
+        "drive": {
+          "a": "un coche eléctrico",
+          "b": "una furgoneta",
+          "c": "una moto",
+          "d": "una autocaravana"
+        },
+        "fly": {
+          "a": "Iberia",
+          "b": "Aeroméxico",
+          "c": "Vueling",
+          "d": "LATAM"
+        },
+        "phone": {
+          "a": "un iPhone",
+          "b": "un Samsung",
+          "c": "un Pixel",
+          "d": "un Xiaomi"
+        },
+        "train": {
+          "a": "un maratón",
+          "b": "un triatlón",
+          "c": "una carrera de 10K",
+          "d": "una ruta larga en bici"
+        },
+        "grow": {
+          "a": "tomates",
+          "b": "rosas",
+          "c": "hierbas aromáticas",
+          "d": "chiles"
+        }
+      }
+    }
+  },
+  "et": {
+    "sheets": {
+      "starters": {
+        "club": "Elan kaasa klubile {blank}",
+        "have": "Minu lemmikloomad: {blank}",
+        "drive": "Ma sõidan {blank}",
+        "fly": "Ma lendan sageli {blank}",
+        "phone": "Minu telefon on {blank}",
+        "train": "Ma treenin {blank}",
+        "grow": "Ma kasvatan {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ajax",
+          "b": "Arsenal",
+          "c": "FC Barcelona",
+          "d": "FC Flora"
+        },
+        "have": {
+          "a": "koer",
+          "b": "kass",
+          "c": "kaks küülikut",
+          "d": "kalad akvaariumis"
+        },
+        "drive": {
+          "a": "elektriautoga",
+          "b": "kaubikuga",
+          "c": "mootorrattaga",
+          "d": "matkaautoga"
+        },
+        "fly": {
+          "a": "airBalticuga",
+          "b": "Finnairiga",
+          "c": "Lufthansaga",
+          "d": "Turkish Airlinesiga"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratoniks",
+          "b": "triatloniks",
+          "c": "10 km jooksuks",
+          "d": "pikaks rattasõiduks"
+        },
+        "grow": {
+          "a": "tomateid",
+          "b": "roose",
+          "c": "ürte",
+          "d": "tšillisid"
+        }
+      }
+    }
+  },
+  "fi": {
+    "sheets": {
+      "starters": {
+        "club": "Kannattamani joukkue: {blank}",
+        "have": "Lemmikkini: {blank}",
+        "drive": "Ajan {blank}",
+        "fly": "Lennän usein {blank}",
+        "phone": "Puhelimeni on {blank}",
+        "train": "Harjoittelen {blank}",
+        "grow": "Kasvatan {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "HJK",
+          "b": "Tappara",
+          "c": "Kärpät",
+          "d": "FC Barcelona"
+        },
+        "have": {
+          "a": "koira",
+          "b": "kissa",
+          "c": "kaksi kaniinia",
+          "d": "akvaariokalat"
+        },
+        "drive": {
+          "a": "sähköautoa",
+          "b": "pakettiautoa",
+          "c": "moottoripyörää",
+          "d": "matkailuautoa"
+        },
+        "fly": {
+          "a": "KLM:llä",
+          "b": "Ryanairilla",
+          "c": "Emiratesilla",
+          "d": "Finnairilla"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratonille",
+          "b": "triathlonille",
+          "c": "10 km:n kisaan",
+          "d": "pitkälle pyöräilylenkille"
+        },
+        "grow": {
+          "a": "tomaatteja",
+          "b": "ruusuja",
+          "c": "yrttejä",
+          "d": "chilejä"
+        }
+      }
+    }
+  },
+  "bn": {
+    "sheets": {
+      "starters": {
+        "club": "আমি যে দলকে সমর্থন করি: {blank}",
+        "have": "আমার পোষা প্রাণী: {blank}",
+        "drive": "আমি যা চালাই: {blank}",
+        "fly": "আমি প্রায়ই {blank} ফ্লাইটে যাতায়াত করি",
+        "phone": "আমার ফোনটি {blank}",
+        "train": "আমি যে ইভেন্টের জন্য অনুশীলন করছি: {blank}",
+        "grow": "আমি বাড়িতে {blank} গাছ লাগাই"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "আবাহনী",
+          "b": "মোহনবাগান",
+          "c": "বসুন্ধরা কিংস",
+          "d": "ইস্টবেঙ্গল"
+        },
+        "have": {
+          "a": "একটি কুকুর",
+          "b": "একটি বিড়াল",
+          "c": "দুটি খরগোশ",
+          "d": "অ্যাকোয়ারিয়ামের মাছ"
+        },
+        "drive": {
+          "a": "একটি ইলেকট্রিক গাড়ি",
+          "b": "একটি ভ্যান",
+          "c": "একটি মোটরসাইকেল",
+          "d": "একটি ক্যাম্পার ভ্যান"
+        },
+        "fly": {
+          "a": "বিমান বাংলাদেশ",
+          "b": "ইউএস-বাংলা",
+          "c": "এমিরেটস",
+          "d": "ইন্ডিগো"
+        },
+        "phone": {
+          "a": "আইফোন",
+          "b": "স্যামসাং",
+          "c": "পিক্সেল",
+          "d": "শাওমি"
+        },
+        "train": {
+          "a": "ম্যারাথন",
+          "b": "ট্রায়াথলন",
+          "c": "১০ কিলোমিটার দৌড়",
+          "d": "লম্বা সাইকেল রাইড"
+        },
+        "grow": {
+          "a": "টমেটো",
+          "b": "গোলাপ",
+          "c": "ভেষজ",
+          "d": "মরিচ"
+        }
+      }
+    }
+  },
+  "gl": {
+    "sheets": {
+      "starters": {
+        "club": "O equipo que apoio é {blank}",
+        "have": "As miñas mascotas: {blank}",
+        "drive": "Conduzo {blank}",
+        "fly": "Adoito voar con {blank}",
+        "phone": "O meu móbil é {blank}",
+        "train": "Estou a adestrar para {blank}",
+        "grow": "Na miña horta cultivo {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "o Real Madrid",
+          "b": "o Sporting de Xixón",
+          "c": "o Benfica",
+          "d": "o Flamengo"
+        },
+        "have": {
+          "a": "un can",
+          "b": "un gato",
+          "c": "dous coellos",
+          "d": "uns peixes"
+        },
+        "drive": {
+          "a": "un coche eléctrico",
+          "b": "unha furgoneta",
+          "c": "unha moto",
+          "d": "unha autocaravana"
+        },
+        "fly": {
+          "a": "Iberia",
+          "b": "Vueling",
+          "c": "TAP",
+          "d": "Emirates"
+        },
+        "phone": {
+          "a": "un iPhone",
+          "b": "un Samsung",
+          "c": "un Pixel",
+          "d": "un Xiaomi"
+        },
+        "train": {
+          "a": "un maratón",
+          "b": "un triatlón",
+          "c": "unha carreira de 10 km",
+          "d": "unha ruta longa en bici"
+        },
+        "grow": {
+          "a": "tomates",
+          "b": "rosas",
+          "c": "herbas aromáticas",
+          "d": "pementos picantes"
+        }
+      }
+    }
+  },
+  "fa": {
+    "sheets": {
+      "starters": {
+        "club": "تیم محبوب من: {blank}",
+        "have": "حیوان خانگی من: {blank}",
+        "drive": "من {blank} می‌رانم",
+        "fly": "من اغلب با {blank} پرواز می‌کنم",
+        "phone": "گوشی من {blank} است",
+        "train": "من برای {blank} تمرین می‌کنم",
+        "grow": "من در خانه {blank} پرورش می‌دهم"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "پرسپولیس",
+          "b": "استقلال",
+          "c": "رئال مادرید",
+          "d": "لیورپول"
+        },
+        "have": {
+          "a": "یک سگ",
+          "b": "یک گربه",
+          "c": "دو خرگوش",
+          "d": "ماهی آکواریومی"
+        },
+        "drive": {
+          "a": "یک خودروی برقی",
+          "b": "یک ون",
+          "c": "یک موتورسیکلت",
+          "d": "یک ون کمپینگ"
+        },
+        "fly": {
+          "a": "ایران ایر",
+          "b": "ماهان ایر",
+          "c": "کام ایر",
+          "d": "ترکیش ایرلاینز"
+        },
+        "phone": {
+          "a": "آیفون",
+          "b": "سامسونگ",
+          "c": "پیکسل",
+          "d": "شیائومی"
+        },
+        "train": {
+          "a": "یک ماراتن",
+          "b": "یک تریاتلون",
+          "c": "یک مسابقه ۱۰ کیلومتری",
+          "d": "یک دوچرخه‌سواری طولانی"
+        },
+        "grow": {
+          "a": "گوجه‌فرنگی",
+          "b": "گل رز",
+          "c": "سبزی‌های معطر",
+          "d": "فلفل تند"
+        }
+      }
+    }
+  },
+  "ht": {
+    "sheets": {
+      "starters": {
+        "club": "Ekip mwen sipòte a se {blank}",
+        "have": "Bèt kay mwen: {blank}",
+        "drive": "Mwen kondui {blank}",
+        "fly": "Mwen souvan vwayaje ak {blank}",
+        "phone": "Telefòn mwen se {blank}",
+        "train": "Mwen ap antrene pou {blank}",
+        "grow": "Mwen renmen plante {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Violette",
+          "b": "Real Madrid",
+          "c": "FC Barcelona",
+          "d": "Inter Miami"
+        },
+        "have": {
+          "a": "yon chen",
+          "b": "yon chat",
+          "c": "de lapen",
+          "d": "yon akwaryòm"
+        },
+        "drive": {
+          "a": "yon machin elektrik",
+          "b": "yon kamyonèt",
+          "c": "yon moto",
+          "d": "yon kamyonèt kanpin"
+        },
+        "fly": {
+          "a": "Sunrise Airways",
+          "b": "American Airlines",
+          "c": "JetBlue",
+          "d": "Air Caraïbes"
+        },
+        "phone": {
+          "a": "yon iPhone",
+          "b": "yon Samsung",
+          "c": "yon Pixel",
+          "d": "yon Xiaomi"
+        },
+        "train": {
+          "a": "yon maraton",
+          "b": "yon triyatlon",
+          "c": "yon kous 10 km",
+          "d": "yon long kous bisiklèt"
+        },
+        "grow": {
+          "a": "tomat",
+          "b": "woz",
+          "c": "fèy santi bon",
+          "d": "piman"
+        }
+      }
+    }
+  },
+  "ga": {
+    "sheets": {
+      "starters": {
+        "club": "An fhoireann a dtacaím léi: {blank}",
+        "have": "Peataí sa bhaile: {blank}",
+        "drive": "Tiomáinim {blank}",
+        "fly": "Is minic a eitlím le {blank}",
+        "phone": "M’fhón póca: {blank}",
+        "train": "Táim ag traenáil do {blank}",
+        "grow": "Fásaim {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Shamrock Rovers",
+          "b": "Cuala",
+          "c": "Laighin",
+          "d": "Liverpool"
+        },
+        "have": {
+          "a": "madra",
+          "b": "cat",
+          "c": "dhá choinín",
+          "d": "éisc in uisceadán"
+        },
+        "drive": {
+          "a": "carr leictreach",
+          "b": "veain",
+          "c": "gluaisrothar",
+          "d": "veain champála"
+        },
+        "fly": {
+          "a": "hAer Lingus",
+          "b": "Ryanair",
+          "c": "British Airways",
+          "d": "hEmirates"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "mharatón",
+          "b": "thríatlan",
+          "c": "rás 10 km",
+          "d": "thuras fada rothaíochta"
+        },
+        "grow": {
+          "a": "trátaí",
+          "b": "rósanna",
+          "c": "luibheanna",
+          "d": "piobair chilí"
+        }
+      }
+    }
+  },
+  "hr": {
+    "sheets": {
+      "starters": {
+        "club": "Navijam za {blank}",
+        "have": "Moji kućni ljubimci: {blank}",
+        "drive": "Vozim {blank}",
+        "fly": "Često letim avionom kompanije {blank}",
+        "phone": "Moj telefon je {blank}",
+        "train": "Treniram za {blank}",
+        "grow": "Kod kuće uzgajam {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Dinamo Zagreb",
+          "b": "Hajduk Split",
+          "c": "Real Madrid",
+          "d": "Bayern München"
+        },
+        "have": {
+          "a": "pas",
+          "b": "mačka",
+          "c": "dva kunića",
+          "d": "ribice"
+        },
+        "drive": {
+          "a": "električni auto",
+          "b": "kombi",
+          "c": "motocikl",
+          "d": "kamper"
+        },
+        "fly": {
+          "a": "KLM",
+          "b": "Ryanair",
+          "c": "Croatia Airlines",
+          "d": "Emirates"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maraton",
+          "b": "triatlon",
+          "c": "utrku na 10 km",
+          "d": "dugu biciklističku vožnju"
+        },
+        "grow": {
+          "a": "rajčice",
+          "b": "ruže",
+          "c": "začinsko bilje",
+          "d": "čili papričice"
+        }
+      }
+    }
+  },
+  "id": {
+    "sheets": {
+      "starters": {
+        "club": "Tim yang saya dukung adalah {blank}",
+        "have": "Saya memelihara {blank}",
+        "drive": "Saya biasa mengendarai {blank}",
+        "fly": "Saya sering terbang dengan {blank}",
+        "phone": "Ponsel saya adalah {blank}",
+        "train": "Saya sedang berlatih untuk {blank}",
+        "grow": "Saya menanam {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Persija Jakarta",
+          "b": "Persib Bandung",
+          "c": "Johor Darul Ta'zim",
+          "d": "Real Madrid"
+        },
+        "have": {
+          "a": "seekor anjing",
+          "b": "seekor kucing",
+          "c": "dua ekor kelinci",
+          "d": "ikan di akuarium"
+        },
+        "drive": {
+          "a": "mobil listrik",
+          "b": "mobil van",
+          "c": "sepeda motor",
+          "d": "campervan"
+        },
+        "fly": {
+          "a": "Garuda Indonesia",
+          "b": "Lion Air",
+          "c": "AirAsia",
+          "d": "Singapore Airlines"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maraton",
+          "b": "triatlon",
+          "c": "lari 10K",
+          "d": "gowes jarak jauh"
+        },
+        "grow": {
+          "a": "tomat",
+          "b": "mawar",
+          "c": "tanaman herbal",
+          "d": "cabai"
+        }
+      }
+    }
+  },
+  "it": {
+    "sheets": {
+      "starters": {
+        "club": "La mia squadra del cuore è {blank}",
+        "have": "Animali domestici: {blank}",
+        "drive": "Guido {blank}",
+        "fly": "Spesso volo con {blank}",
+        "phone": "Il mio telefono è {blank}",
+        "train": "Mi sto allenando per {blank}",
+        "grow": "Per hobby coltivo {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "la Juventus",
+          "b": "il Napoli",
+          "c": "il Lugano",
+          "d": "l'Inter"
+        },
+        "have": {
+          "a": "un cane",
+          "b": "un gatto",
+          "c": "due conigli",
+          "d": "dei pesci rossi"
+        },
+        "drive": {
+          "a": "un'auto elettrica",
+          "b": "un furgone",
+          "c": "una moto",
+          "d": "un camper"
+        },
+        "fly": {
+          "a": "ITA Airways",
+          "b": "Ryanair",
+          "c": "Swiss",
+          "d": "easyJet"
+        },
+        "phone": {
+          "a": "un iPhone",
+          "b": "un Samsung",
+          "c": "un Pixel",
+          "d": "un Xiaomi"
+        },
+        "train": {
+          "a": "una maratona",
+          "b": "un triathlon",
+          "c": "una 10K",
+          "d": "una lunga pedalata"
+        },
+        "grow": {
+          "a": "pomodori",
+          "b": "rose",
+          "c": "erbe aromatiche",
+          "d": "peperoncini"
+        }
+      }
+    }
+  },
+  "gu": {
+    "sheets": {
+      "starters": {
+        "club": "હું જે ટીમને સપોર્ટ કરું છું તે {blank} છે",
+        "have": "મારાં પાળેલાં પ્રાણીઓ: {blank}",
+        "drive": "હું {blank} ચલાવું છું",
+        "fly": "હું ઘણી વાર {blank}ની ફ્લાઇટમાં મુસાફરી કરું છું",
+        "phone": "મારો ફોન {blank} છે",
+        "train": "હું {blank} માટે પ્રેક્ટિસ કરું છું",
+        "grow": "હું શોખ માટે {blank} ઉગાડું છું"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "ગુજરાત ટાઇટન્સ",
+          "b": "આર્સેનલ",
+          "c": "એફસી બાર્સેલોના",
+          "d": "મુંબઈ ઇન્ડિયન્સ"
+        },
+        "have": {
+          "a": "એક કૂતરો",
+          "b": "એક બિલાડી",
+          "c": "બે સસલાં",
+          "d": "માછલીઓ"
+        },
+        "drive": {
+          "a": "એક ઇલેક્ટ્રિક કાર",
+          "b": "એક વાન",
+          "c": "એક મોટરસાઇકલ",
+          "d": "એક કૅમ્પર વાન"
+        },
+        "fly": {
+          "a": "ઇન્ડિગો",
+          "b": "ઍર ઇન્ડિયા",
+          "c": "એમિરેટ્સ",
+          "d": "કતાર એરવેઝ"
+        },
+        "phone": {
+          "a": "આઇફોન",
+          "b": "સેમસંગ",
+          "c": "પિક્સલ",
+          "d": "શાઓમી"
+        },
+        "train": {
+          "a": "મેરેથોન",
+          "b": "ટ્રાયથલોન",
+          "c": "10 કિલોમીટરની દોડ",
+          "d": "લાંબી સાઇકલ સવારી"
+        },
+        "grow": {
+          "a": "ટામેટાં",
+          "b": "ગુલાબ",
+          "c": "ફુદીનો",
+          "d": "મરચાં"
+        }
+      }
+    }
+  },
+  "is": {
+    "sheets": {
+      "starters": {
+        "club": "Uppáhaldsliðið mitt: {blank}",
+        "have": "Gæludýrin mín: {blank}",
+        "drive": "Ég keyri {blank}",
+        "fly": "Ég flýg oft með {blank}",
+        "phone": "Snjallsíminn minn er {blank}",
+        "train": "Ég æfi fyrir {blank}",
+        "grow": "Ég rækta {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Valur",
+          "b": "Liverpool",
+          "c": "Breiðablik",
+          "d": "Real Madrid"
+        },
+        "have": {
+          "a": "einn hundur",
+          "b": "einn köttur",
+          "c": "tvær kanínur",
+          "d": "fiskar í búri"
+        },
+        "drive": {
+          "a": "rafmagnsbíl",
+          "b": "sendibíl",
+          "c": "mótorhjól",
+          "d": "húsbíl"
+        },
+        "fly": {
+          "a": "Icelandair",
+          "b": "SAS",
+          "c": "easyJet",
+          "d": "Wizz Air"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maraþon",
+          "b": "þríþraut",
+          "c": "10 km hlaup",
+          "d": "langan hjólatúr"
+        },
+        "grow": {
+          "a": "tómata",
+          "b": "rósir",
+          "c": "kryddjurtir",
+          "d": "chilipipar"
+        }
+      }
+    }
+  },
+  "lv": {
+    "sheets": {
+      "starters": {
+        "club": "Komanda, kuru atbalstu: {blank}",
+        "have": "Mani mājdzīvnieki: {blank}",
+        "drive": "Es braucu ar {blank}",
+        "fly": "Es bieži lidoju ar {blank}",
+        "phone": "Mans telefons ir {blank}",
+        "train": "Es trenējos {blank}",
+        "grow": "Es audzēju {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "TTT Rīga",
+          "b": "VEF Rīga",
+          "c": "RFS",
+          "d": "BK Ventspils"
+        },
+        "have": {
+          "a": "suns",
+          "b": "kaķis",
+          "c": "divi truši",
+          "d": "akvārija zivtiņas"
+        },
+        "drive": {
+          "a": "elektroauto",
+          "b": "mikroautobusu",
+          "c": "motociklu",
+          "d": "kemperi"
+        },
+        "fly": {
+          "a": "airBaltic",
+          "b": "Ryanair",
+          "c": "Wizz Air",
+          "d": "Lufthansa"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratonam",
+          "b": "triatlonam",
+          "c": "10 km skrējienam",
+          "d": "garam velobraucienam"
+        },
+        "grow": {
+          "a": "tomātus",
+          "b": "rozes",
+          "c": "garšaugus",
+          "d": "čili piparus"
+        }
+      }
+    }
+  },
+  "ja": {
+    "sheets": {
+      "starters": {
+        "club": "私が応援しているチームは{blank}",
+        "have": "飼っているペット：{blank}",
+        "drive": "運転する乗り物：{blank}",
+        "fly": "よく利用する航空会社は{blank}",
+        "phone": "私のスマホは{blank}",
+        "train": "今{blank}に向けて練習しています",
+        "grow": "家で育てているのは{blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "読売ジャイアンツです",
+          "b": "阪神タイガースです",
+          "c": "浦和レッズです",
+          "d": "FC東京です"
+        },
+        "have": {
+          "a": "犬",
+          "b": "猫",
+          "c": "うさぎ2匹",
+          "d": "熱帯魚"
+        },
+        "drive": {
+          "a": "電気自動車",
+          "b": "バン",
+          "c": "バイク",
+          "d": "キャンピングカー"
+        },
+        "fly": {
+          "a": "ANAです",
+          "b": "JALです",
+          "c": "スカイマークです",
+          "d": "ピーチです"
+        },
+        "phone": {
+          "a": "iPhoneです",
+          "b": "Samsungです",
+          "c": "Pixelです",
+          "d": "Xiaomiです"
+        },
+        "train": {
+          "a": "マラソン",
+          "b": "トライアスロン",
+          "c": "10キロレース",
+          "d": "長距離サイクリング"
+        },
+        "grow": {
+          "a": "トマトです",
+          "b": "バラです",
+          "c": "ハーブです",
+          "d": "唐辛子です"
+        }
+      }
+    }
+  },
+  "hu": {
+    "sheets": {
+      "starters": {
+        "club": "Kedvenc csapatom: {blank}",
+        "have": "Háziállataim: {blank}",
+        "drive": "Amit vezetek: {blank}",
+        "fly": "Gyakori légitársaságom: {blank}",
+        "phone": "A telefonom: {blank}",
+        "train": "Sporteseményre készülök: {blank}",
+        "grow": "Otthon termesztek: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ferencvárosi TC",
+          "b": "Real Madrid",
+          "c": "Bayern München",
+          "d": "Újpest FC"
+        },
+        "have": {
+          "a": "egy kutya",
+          "b": "egy macska",
+          "c": "két nyúl",
+          "d": "akváriumi halak"
+        },
+        "drive": {
+          "a": "egy elektromos autó",
+          "b": "egy kisteherautó",
+          "c": "egy motorkerékpár",
+          "d": "egy lakóautó"
+        },
+        "fly": {
+          "a": "a KLM",
+          "b": "a Ryanair",
+          "c": "az Emirates",
+          "d": "a Wizz Air"
+        },
+        "phone": {
+          "a": "egy iPhone",
+          "b": "egy Samsung",
+          "c": "egy Pixel",
+          "d": "egy Xiaomi"
+        },
+        "train": {
+          "a": "egy maratonra",
+          "b": "egy triatlonra",
+          "c": "egy 10 kilométeres futásra",
+          "d": "egy hosszú kerékpártúrára"
+        },
+        "grow": {
+          "a": "paradicsomot",
+          "b": "rózsákat",
+          "c": "fűszernövényeket",
+          "d": "csilipaprikát"
+        }
+      }
+    }
+  },
+  "he": {
+    "sheets": {
+      "starters": {
+        "club": "קבוצת הספורט האהובה עליי היא {blank}",
+        "have": "חיות המחמד שלי: {blank}",
+        "drive": "אני נוהג {blank}",
+        "fly": "אני טס לעיתים קרובות עם {blank}",
+        "phone": "הטלפון שלי הוא {blank}",
+        "train": "אני מתאמן לקראת {blank}",
+        "grow": "בגינה שלי אני מגדל {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "מכבי תל אביב",
+          "b": "ריאל מדריד",
+          "c": "ארסנל",
+          "d": "יובנטוס"
+        },
+        "have": {
+          "a": "כלב",
+          "b": "חתול",
+          "c": "שני ארנבים",
+          "d": "דגים באקווריום"
+        },
+        "drive": {
+          "a": "במכונית חשמלית",
+          "b": "בטנדר",
+          "c": "באופנוע",
+          "d": "בקרוואן ממונע"
+        },
+        "fly": {
+          "a": "אל על",
+          "b": "ישראייר",
+          "c": "ארקיע",
+          "d": "ויז אייר"
+        },
+        "phone": {
+          "a": "אייפון",
+          "b": "סמסונג",
+          "c": "פיקסל",
+          "d": "שיאומי"
+        },
+        "train": {
+          "a": "מרתון",
+          "b": "טריאתלון",
+          "c": "ריצת 10 ק״מ",
+          "d": "רכיבת אופניים ארוכה"
+        },
+        "grow": {
+          "a": "עגבניות",
+          "b": "ורדים",
+          "c": "עשבי תיבול",
+          "d": "פלפלים חריפים"
+        }
+      }
+    }
+  },
+  "hi": {
+    "sheets": {
+      "starters": {
+        "club": "मेरी पसंदीदा टीम {blank} है",
+        "have": "मेरे पालतू जानवर: {blank}",
+        "drive": "मेरी सवारी: {blank}",
+        "fly": "मेरी ज़्यादातर उड़ानें {blank} से होती हैं",
+        "phone": "मेरा फ़ोन {blank} है",
+        "train": "मेरी फ़िटनेस ट्रेनिंग {blank} के लिए चल रही है",
+        "grow": "मुझे {blank} उगाना पसंद है"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "चेन्नई सुपर किंग्स",
+          "b": "आर्सेनल",
+          "c": "एफ़सी बार्सिलोना",
+          "d": "मुंबई इंडियंस"
+        },
+        "have": {
+          "a": "एक कुत्ता",
+          "b": "एक बिल्ली",
+          "c": "दो खरगोश",
+          "d": "एक्वेरियम की मछलियाँ"
+        },
+        "drive": {
+          "a": "एक इलेक्ट्रिक कार",
+          "b": "एक वैन",
+          "c": "एक मोटरसाइकिल",
+          "d": "एक कैंपर वैन"
+        },
+        "fly": {
+          "a": "इंडिगो",
+          "b": "एयर इंडिया",
+          "c": "अकासा एयर",
+          "d": "एमिरेट्स"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "एक मैराथन",
+          "b": "एक ट्रायथलॉन",
+          "c": "10K दौड़",
+          "d": "एक लंबी साइकिल राइड"
+        },
+        "grow": {
+          "a": "टमाटर",
+          "b": "गुलाब",
+          "c": "जड़ी-बूटियाँ",
+          "d": "हरी मिर्च"
+        }
+      }
+    }
+  },
+  "lt": {
+    "sheets": {
+      "starters": {
+        "club": "Mano palaikoma komanda: {blank}",
+        "have": "Mano augintiniai: {blank}",
+        "drive": "Vairuoju {blank}",
+        "fly": "Dažnai skraidau su {blank}",
+        "phone": "Mano telefonas yra {blank}",
+        "train": "Treniruojuosi {blank}",
+        "grow": "Auginu {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Žalgiris",
+          "b": "Rytas",
+          "c": "Arsenal",
+          "d": "Barselona"
+        },
+        "have": {
+          "a": "šuo",
+          "b": "katė",
+          "c": "du triušiai",
+          "d": "akvariumas su žuvimis"
+        },
+        "drive": {
+          "a": "elektromobilį",
+          "b": "furgoną",
+          "c": "motociklą",
+          "d": "kemperį"
+        },
+        "fly": {
+          "a": "airBaltic",
+          "b": "Lufthansa",
+          "c": "Wizz Air",
+          "d": "LOT"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratonui",
+          "b": "triatlonui",
+          "c": "10 km bėgimui",
+          "d": "ilgam dviračių žygiui"
+        },
+        "grow": {
+          "a": "pomidorus",
+          "b": "rožes",
+          "c": "prieskonines žoleles",
+          "d": "čili pipirus"
+        }
+      }
+    }
+  },
+  "ko": {
+    "sheets": {
+      "starters": {
+        "club": "제가 응원하는 팀: {blank}",
+        "have": "제 반려동물: {blank}",
+        "drive": "제가 타는 것: {blank}",
+        "fly": "자주 이용하는 항공사: {blank}",
+        "phone": "제 휴대폰은 {blank}",
+        "train": "준비 중인 대회: {blank}",
+        "grow": "제가 키우는 식물: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "토트넘 홋스퍼",
+          "b": "바이에른 뮌헨",
+          "c": "울산 HD",
+          "d": "LG 트윈스"
+        },
+        "have": {
+          "a": "강아지 한 마리",
+          "b": "고양이 한 마리",
+          "c": "토끼 두 마리",
+          "d": "열대어 여러 마리"
+        },
+        "drive": {
+          "a": "전기차",
+          "b": "밴",
+          "c": "오토바이",
+          "d": "캠핑카"
+        },
+        "fly": {
+          "a": "대한항공",
+          "b": "제주항공",
+          "c": "델타항공",
+          "d": "에미레이트항공"
+        },
+        "phone": {
+          "a": "아이폰이에요",
+          "b": "삼성이에요",
+          "c": "픽셀이에요",
+          "d": "샤오미예요"
+        },
+        "train": {
+          "a": "마라톤",
+          "b": "철인 3종 경기",
+          "c": "10km 달리기",
+          "d": "장거리 자전거 라이딩"
+        },
+        "grow": {
+          "a": "토마토",
+          "b": "장미",
+          "c": "허브",
+          "d": "고추"
+        }
+      }
+    }
+  },
+  "mt": {
+    "sheets": {
+      "starters": {
+        "club": "It-tim li nappoġġja: {blank}",
+        "have": "L-annimali tad-dar tiegħi: {blank}",
+        "drive": "Insuq {blank}",
+        "fly": "Spiss insiefer ma’ {blank}",
+        "phone": "It-telefown tiegħi huwa {blank}",
+        "train": "Qed nitħarreġ għal {blank}",
+        "grow": "Inkabbar {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Ħamrun Spartans",
+          "b": "Hibernians",
+          "c": "Floriana FC",
+          "d": "Juventus"
+        },
+        "have": {
+          "a": "kelb",
+          "b": "qattus",
+          "c": "żewġ fniek",
+          "d": "akkwarju"
+        },
+        "drive": {
+          "a": "karozza elettrika",
+          "b": "vann",
+          "c": "mutur",
+          "d": "camper van"
+        },
+        "fly": {
+          "a": "KM Malta Airlines",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "easyJet"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratona",
+          "b": "triathlon",
+          "c": "tellieqa ta’ 10K",
+          "d": "dawra twila bir-rota"
+        },
+        "grow": {
+          "a": "tadam",
+          "b": "ward",
+          "c": "ħxejjex aromatiċi",
+          "d": "bżar jaħraq"
+        }
+      }
+    }
+  },
+  "mk": {
+    "sheets": {
+      "starters": {
+        "club": "Навивам за {blank}",
+        "have": "Мои миленици: {blank}",
+        "drive": "Возам {blank}",
+        "fly": "Често летам со {blank}",
+        "phone": "Мојот телефон е {blank}",
+        "train": "Тренирам за {blank}",
+        "grow": "Одгледувам {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Вардар",
+          "b": "Пелистер",
+          "c": "Барселона",
+          "d": "Бајерн Минхен"
+        },
+        "have": {
+          "a": "едно куче",
+          "b": "една мачка",
+          "c": "два зајака",
+          "d": "аквариум со рибки"
+        },
+        "drive": {
+          "a": "електричен автомобил",
+          "b": "комби",
+          "c": "мотор",
+          "d": "кампер"
+        },
+        "fly": {
+          "a": "Wizz Air",
+          "b": "Turkish Airlines",
+          "c": "Air Serbia",
+          "d": "Austrian Airlines"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "маратон",
+          "b": "триатлон",
+          "c": "трка на 10 километри",
+          "d": "долга велосипедска тура"
+        },
+        "grow": {
+          "a": "домати",
+          "b": "рози",
+          "c": "билки",
+          "d": "чили пиперки"
+        }
+      }
+    }
+  },
+  "ms": {
+    "sheets": {
+      "starters": {
+        "club": "Pasukan yang saya sokong ialah {blank}",
+        "have": "Haiwan peliharaan saya: {blank}",
+        "drive": "Kenderaan saya: {blank}",
+        "fly": "Saya kerap terbang dengan {blank}",
+        "phone": "Telefon saya ialah {blank}",
+        "train": "Saya sedang berlatih untuk {blank}",
+        "grow": "Saya suka menanam {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Liverpool",
+          "b": "Persija Jakarta",
+          "c": "Johor Darul Ta'zim",
+          "d": "Barcelona"
+        },
+        "have": {
+          "a": "seekor anjing",
+          "b": "seekor kucing",
+          "c": "dua ekor arnab",
+          "d": "ikan dalam akuarium"
+        },
+        "drive": {
+          "a": "sebuah kereta elektrik",
+          "b": "sebuah van",
+          "c": "sebuah motosikal",
+          "d": "sebuah van kembara"
+        },
+        "fly": {
+          "a": "AirAsia",
+          "b": "Garuda Indonesia",
+          "c": "Royal Brunei",
+          "d": "Scoot"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maraton",
+          "b": "triatlon",
+          "c": "larian 10K",
+          "d": "kayuhan jarak jauh"
+        },
+        "grow": {
+          "a": "tomato",
+          "b": "bunga mawar",
+          "c": "herba",
+          "d": "cili"
+        }
+      }
+    }
+  },
+  "nl": {
+    "sheets": {
+      "starters": {
+        "club": "Ik ben supporter van {blank}",
+        "have": "Mijn huisdieren: {blank}",
+        "drive": "Mijn voertuig: {blank}",
+        "fly": "Ik vlieg vaak met {blank}",
+        "phone": "Mijn telefoon is {blank}",
+        "train": "Ik train voor {blank}",
+        "grow": "Ik kweek {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Feyenoord",
+          "b": "Club Brugge",
+          "c": "PSV",
+          "d": "Anderlecht"
+        },
+        "have": {
+          "a": "een hond",
+          "b": "een kat",
+          "c": "twee konijnen",
+          "d": "een aquarium met vissen"
+        },
+        "drive": {
+          "a": "een elektrische auto",
+          "b": "een bestelbus",
+          "c": "een motor",
+          "d": "een camper"
+        },
+        "fly": {
+          "a": "KLM",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "Brussels Airlines"
+        },
+        "phone": {
+          "a": "een iPhone",
+          "b": "een Samsung",
+          "c": "een Pixel",
+          "d": "een Xiaomi"
+        },
+        "train": {
+          "a": "een marathon",
+          "b": "een triatlon",
+          "c": "een loop van 10 km",
+          "d": "een lange fietstocht"
+        },
+        "grow": {
+          "a": "tomaten",
+          "b": "rozen",
+          "c": "kruiden",
+          "d": "chilipepers"
+        }
+      }
+    }
+  },
+  "no": {
+    "sheets": {
+      "starters": {
+        "club": "Jeg heier på {blank}",
+        "have": "Mine kjæledyr: {blank}",
+        "drive": "Jeg kjører {blank}",
+        "fly": "Jeg flyr ofte med {blank}",
+        "phone": "Telefonen min er {blank}",
+        "train": "Jeg trener til {blank}",
+        "grow": "Jeg dyrker {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Rosenborg",
+          "b": "Vålerenga",
+          "c": "Liverpool",
+          "d": "Real Madrid"
+        },
+        "have": {
+          "a": "en hund",
+          "b": "en katt",
+          "c": "to kaniner",
+          "d": "et akvarium"
+        },
+        "drive": {
+          "a": "en elbil",
+          "b": "en varebil",
+          "c": "en motorsykkel",
+          "d": "en bobil"
+        },
+        "fly": {
+          "a": "SAS",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "KLM"
+        },
+        "phone": {
+          "a": "en iPhone",
+          "b": "en Samsung",
+          "c": "en Pixel",
+          "d": "en Xiaomi"
+        },
+        "train": {
+          "a": "et maraton",
+          "b": "en triatlon",
+          "c": "et 10 km-løp",
+          "d": "en lang sykkeltur"
+        },
+        "grow": {
+          "a": "tomater",
+          "b": "roser",
+          "c": "urter",
+          "d": "chili"
+        }
+      }
+    }
+  },
+  "ro": {
+    "sheets": {
+      "starters": {
+        "club": "Țin cu {blank}",
+        "have": "Animale de companie: {blank}",
+        "drive": "Conduc {blank}",
+        "fly": "Zbor des cu {blank}",
+        "phone": "Telefonul meu este {blank}",
+        "train": "Mă antrenez pentru {blank}",
+        "grow": "Cultiv {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Real Madrid",
+          "b": "Bayern München",
+          "c": "CFR Cluj",
+          "d": "Zimbru Chișinău"
+        },
+        "have": {
+          "a": "un câine",
+          "b": "o pisică",
+          "c": "doi iepuri",
+          "d": "un acvariu cu pești"
+        },
+        "drive": {
+          "a": "o mașină electrică",
+          "b": "o dubă",
+          "c": "o motocicletă",
+          "d": "o autorulotă"
+        },
+        "fly": {
+          "a": "Wizz Air",
+          "b": "Tarom",
+          "c": "Lufthansa",
+          "d": "Ryanair"
+        },
+        "phone": {
+          "a": "un iPhone",
+          "b": "un Samsung",
+          "c": "un Pixel",
+          "d": "un Xiaomi"
+        },
+        "train": {
+          "a": "un maraton",
+          "b": "un triatlon",
+          "c": "o cursă de 10 km",
+          "d": "o cursă lungă cu bicicleta"
+        },
+        "grow": {
+          "a": "roșii",
+          "b": "trandafiri",
+          "c": "plante aromatice",
+          "d": "ardei iute"
+        }
+      }
+    }
+  },
+  "pl": {
+    "sheets": {
+      "starters": {
+        "club": "Jestem kibicem {blank}",
+        "have": "Moje zwierzaki: {blank}",
+        "drive": "Na co dzień jeżdżę {blank}",
+        "fly": "Często latam {blank}",
+        "phone": "Mój telefon to {blank}",
+        "train": "Trenuję do {blank}",
+        "grow": "W ogrodzie hoduję {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Legii Warszawa",
+          "b": "Lecha Poznań",
+          "c": "Wisły Kraków",
+          "d": "Górnika Zabrze"
+        },
+        "have": {
+          "a": "pies",
+          "b": "kot",
+          "c": "dwa króliki",
+          "d": "akwarium z rybkami"
+        },
+        "drive": {
+          "a": "elektrycznym samochodem",
+          "b": "furgonetką",
+          "c": "motocyklem",
+          "d": "kamperem"
+        },
+        "fly": {
+          "a": "liniami LOT",
+          "b": "liniami Ryanair",
+          "c": "liniami Lufthansa",
+          "d": "liniami Wizz Air"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratonu",
+          "b": "triathlonu",
+          "c": "biegu na 10 km",
+          "d": "długiej wycieczki rowerowej"
+        },
+        "grow": {
+          "a": "pomidory",
+          "b": "róże",
+          "c": "zioła",
+          "d": "papryczki chili"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "sheets": {
+      "starters": {
+        "club": "Meu time do coração é {blank}",
+        "have": "Pets lá de casa: {blank}",
+        "drive": "Meu veículo: {blank}",
+        "fly": "Costumo voar com {blank}",
+        "phone": "Meu celular é {blank}",
+        "train": "Estou treinando para {blank}",
+        "grow": "Em casa eu cultivo {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "o Flamengo",
+          "b": "o Corinthians",
+          "c": "o Boca Juniors",
+          "d": "o Real Madrid"
+        },
+        "have": {
+          "a": "um cachorro",
+          "b": "um gato",
+          "c": "dois coelhos",
+          "d": "um aquário"
+        },
+        "drive": {
+          "a": "um carro elétrico",
+          "b": "uma van",
+          "c": "uma moto",
+          "d": "um motorhome"
+        },
+        "fly": {
+          "a": "a LATAM",
+          "b": "a GOL",
+          "c": "a Azul",
+          "d": "a TAP"
+        },
+        "phone": {
+          "a": "um iPhone",
+          "b": "um Samsung",
+          "c": "um Pixel",
+          "d": "um Xiaomi"
+        },
+        "train": {
+          "a": "uma maratona",
+          "b": "um triatlo",
+          "c": "uma prova de 10K",
+          "d": "uma pedalada longa"
+        },
+        "grow": {
+          "a": "tomates",
+          "b": "rosas",
+          "c": "ervas aromáticas",
+          "d": "pimentas"
+        }
+      }
+    }
+  },
+  "mr": {
+    "sheets": {
+      "starters": {
+        "club": "मी सपोर्ट करत असलेली टीम: {blank}",
+        "have": "माझे पाळीव प्राणी: {blank}",
+        "drive": "मी {blank} चालवतो",
+        "fly": "मी अनेकदा {blank}ने विमान प्रवास करतो",
+        "phone": "माझा फोन {blank} आहे",
+        "train": "मी {blank}साठी सराव करत आहे",
+        "grow": "मी घरी {blank} लावतो"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "चेन्नई सुपर किंग्ज",
+          "b": "आर्सेनल",
+          "c": "एफसी बार्सिलोना",
+          "d": "मुंबई इंडियन्स"
+        },
+        "have": {
+          "a": "एक कुत्रा",
+          "b": "एक मांजर",
+          "c": "दोन ससे",
+          "d": "काही मासे"
+        },
+        "drive": {
+          "a": "इलेक्ट्रिक कार",
+          "b": "व्हॅन",
+          "c": "मोटरसायकल",
+          "d": "कॅम्पर व्हॅन"
+        },
+        "fly": {
+          "a": "इंडिगो",
+          "b": "एअर इंडिया",
+          "c": "अकासा एअर",
+          "d": "एमिरेट्स"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "मॅरेथॉन",
+          "b": "ट्रायथलॉन",
+          "c": "10 किमी शर्यती",
+          "d": "लांब सायकल राईड"
+        },
+        "grow": {
+          "a": "टोमॅटो",
+          "b": "गुलाब",
+          "c": "औषधी वनस्पती",
+          "d": "मिरच्या"
+        }
+      }
+    }
+  },
+  "sv": {
+    "sheets": {
+      "starters": {
+        "club": "Laget jag hejar på är {blank}",
+        "have": "Mina husdjur: {blank}",
+        "drive": "Jag kör {blank}",
+        "fly": "Jag flyger ofta med {blank}",
+        "phone": "Min telefon är {blank}",
+        "train": "Jag tränar inför {blank}",
+        "grow": "Jag odlar {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Djurgården",
+          "b": "IFK Göteborg",
+          "c": "HJK",
+          "d": "Malmö FF"
+        },
+        "have": {
+          "a": "en hund",
+          "b": "en katt",
+          "c": "två kaniner",
+          "d": "ett akvarium"
+        },
+        "drive": {
+          "a": "en elbil",
+          "b": "en skåpbil",
+          "c": "en motorcykel",
+          "d": "en husbil"
+        },
+        "fly": {
+          "a": "SAS",
+          "b": "Norwegian",
+          "c": "Ryanair",
+          "d": "Emirates"
+        },
+        "phone": {
+          "a": "en iPhone",
+          "b": "en Samsung",
+          "c": "en Pixel",
+          "d": "en Xiaomi"
+        },
+        "train": {
+          "a": "ett maraton",
+          "b": "en triathlon",
+          "c": "ett 10 km-lopp",
+          "d": "en lång cykeltur"
+        },
+        "grow": {
+          "a": "tomater",
+          "b": "rosor",
+          "c": "örter",
+          "d": "chili"
+        }
+      }
+    }
+  },
+  "ka": {
+    "sheets": {
+      "starters": {
+        "club": "გუნდი, რომელსაც ვგულშემატკივრობ: {blank}",
+        "have": "ჩემი შინაური ცხოველები: {blank}",
+        "drive": "ვატარებ {blank}",
+        "fly": "ხშირად ვფრინავ {blank}",
+        "phone": "ჩემი ტელეფონი არის {blank}",
+        "train": "ვვარჯიშობ {blank}",
+        "grow": "მცენარეები, რომლებიც მომყავს: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "დინამო თბილისი",
+          "b": "არსენალი",
+          "c": "ბარსელონა",
+          "d": "რეალ მადრიდი"
+        },
+        "have": {
+          "a": "ძაღლი",
+          "b": "კატა",
+          "c": "ორი კურდღელი",
+          "d": "აკვარიუმის თევზები"
+        },
+        "drive": {
+          "a": "ელექტრომობილს",
+          "b": "ფურგონს",
+          "c": "მოტოციკლს",
+          "d": "კემპერს"
+        },
+        "fly": {
+          "a": "ჯორჯიან ეარვეისით",
+          "b": "ვიზ ეარით",
+          "c": "თურქიშ ეარლაინსით",
+          "d": "პეგასუსით"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "მარათონისთვის",
+          "b": "ტრიათლონისთვის",
+          "c": "10-კილომეტრიანი რბოლისთვის",
+          "d": "გრძელი ველორბოლისთვის"
+        },
+        "grow": {
+          "a": "პომიდორი",
+          "b": "ვარდები",
+          "c": "მწვანილი",
+          "d": "ცხარე წიწაკა"
+        }
+      }
+    }
+  },
+  "ru": {
+    "sheets": {
+      "starters": {
+        "club": "Я болею за {blank}",
+        "have": "Мои питомцы: {blank}",
+        "drive": "Я вожу {blank}",
+        "fly": "Я часто летаю авиакомпанией {blank}",
+        "phone": "Мой телефон: {blank}",
+        "train": "Я готовлюсь к {blank}",
+        "grow": "Я выращиваю {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Зенит",
+          "b": "Динамо-Минск",
+          "c": "Аякс",
+          "d": "Барселону"
+        },
+        "have": {
+          "a": "собака",
+          "b": "кошка",
+          "c": "два кролика",
+          "d": "аквариум с рыбками"
+        },
+        "drive": {
+          "a": "электромобиль",
+          "b": "фургон",
+          "c": "мотоцикл",
+          "d": "кемпер"
+        },
+        "fly": {
+          "a": "Air Astana",
+          "b": "Uzbekistan Airways",
+          "c": "Emirates",
+          "d": "Turkish Airlines"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "марафону",
+          "b": "триатлону",
+          "c": "забегу на 10 км",
+          "d": "длинному велозаезду"
+        },
+        "grow": {
+          "a": "помидоры",
+          "b": "розы",
+          "c": "пряные травы",
+          "d": "перец чили"
+        }
+      }
+    }
+  },
+  "ta": {
+    "sheets": {
+      "starters": {
+        "club": "நான் ஆதரிக்கும் அணி: {blank}",
+        "have": "என் செல்லப்பிராணிகள்: {blank}",
+        "drive": "நான் ஓட்டும் வண்டி: {blank}",
+        "fly": "நான் அடிக்கடி பயணிக்கும் விமான நிறுவனம்: {blank}",
+        "phone": "என்னுடைய ஃபோன்: {blank}",
+        "train": "நான் தயாராகி வரும் விளையாட்டு நிகழ்வு: {blank}",
+        "grow": "நான் ஆசையாக வளர்க்கும் செடிகள்: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "சென்னை சூப்பர் கிங்ஸ்",
+          "b": "ஜப்னா கிங்ஸ்",
+          "c": "சிலாங்கூர் எஃப்சி",
+          "d": "லயன் சிட்டி செய்லர்ஸ்"
+        },
+        "have": {
+          "a": "ஒரு நாய்",
+          "b": "ஒரு பூனை",
+          "c": "இரண்டு முயல்கள்",
+          "d": "தொட்டி மீன்கள்"
+        },
+        "drive": {
+          "a": "எலக்ட்ரிக் கார்",
+          "b": "வேன்",
+          "c": "மோட்டார் சைக்கிள்",
+          "d": "கேம்பர் வேன்"
+        },
+        "fly": {
+          "a": "இண்டிகோ",
+          "b": "ஸ்ரீலங்கன் ஏர்லைன்ஸ்",
+          "c": "சிங்கப்பூர் ஏர்லைன்ஸ்",
+          "d": "எமிரேட்ஸ்"
+        },
+        "phone": {
+          "a": "ஐபோன்",
+          "b": "சாம்சங்",
+          "c": "பிக்சல்",
+          "d": "ஷாவ்மி"
+        },
+        "train": {
+          "a": "மாரத்தான்",
+          "b": "டிரையத்லான்",
+          "c": "10 கிலோமீட்டர் ஓட்டம்",
+          "d": "நீண்ட தூர சைக்கிள் பயணம்"
+        },
+        "grow": {
+          "a": "தக்காளி",
+          "b": "ரோஜா",
+          "c": "மூலிகைகள்",
+          "d": "மிளகாய்"
+        }
+      }
+    }
+  },
+  "sk": {
+    "sheets": {
+      "starters": {
+        "club": "Fandím tímu {blank}",
+        "have": "Doma chovám {blank}",
+        "drive": "Jazdím {blank}",
+        "fly": "Najčastejšie lietam so spoločnosťou {blank}",
+        "phone": "Môj telefón je {blank}",
+        "train": "Trénujem na {blank}",
+        "grow": "Pestujem {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Slovan Bratislava",
+          "b": "Sparta Praha",
+          "c": "Real Madrid",
+          "d": "Bayern Mníchov"
+        },
+        "have": {
+          "a": "psa",
+          "b": "mačku",
+          "c": "dva králiky",
+          "d": "akvarijné rybičky"
+        },
+        "drive": {
+          "a": "elektromobilom",
+          "b": "dodávkou",
+          "c": "motorkou",
+          "d": "obytným autom"
+        },
+        "fly": {
+          "a": "Lufthansa",
+          "b": "Wizz Air",
+          "c": "Emirates",
+          "d": "Austrian Airlines"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maratón",
+          "b": "triatlon",
+          "c": "beh na 10 km",
+          "d": "dlhú cyklotúru"
+        },
+        "grow": {
+          "a": "paradajky",
+          "b": "ruže",
+          "c": "bylinky",
+          "d": "čili papričky"
+        }
+      }
+    }
+  },
+  "tl": {
+    "sheets": {
+      "starters": {
+        "club": "Ang team na sinusuportahan ko ay {blank}",
+        "have": "May alaga akong {blank}",
+        "drive": "Ang minamaneho ko ay {blank}",
+        "fly": "Madalas akong lumipad sakay ng {blank}",
+        "phone": "Ang phone ko ay {blank}",
+        "train": "Nag-eensayo ako para sa {blank}",
+        "grow": "Nagtatanim ako ng {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Barangay Ginebra",
+          "b": "Creamline Cool Smashers",
+          "c": "San Miguel Beermen",
+          "d": "Meralco Bolts"
+        },
+        "have": {
+          "a": "isang aso",
+          "b": "isang pusa",
+          "c": "dalawang kuneho",
+          "d": "mga isda sa aquarium"
+        },
+        "drive": {
+          "a": "isang de-kuryenteng kotse",
+          "b": "isang van",
+          "c": "isang motorsiklo",
+          "d": "isang camper van"
+        },
+        "fly": {
+          "a": "Philippine Airlines",
+          "b": "Cebu Pacific",
+          "c": "AirAsia",
+          "d": "Emirates"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "isang marathon",
+          "b": "isang triathlon",
+          "c": "isang 10K",
+          "d": "isang mahabang bike ride"
+        },
+        "grow": {
+          "a": "kamatis",
+          "b": "rosas",
+          "c": "herbs",
+          "d": "sili"
+        }
+      }
+    }
+  },
+  "kn": {
+    "sheets": {
+      "starters": {
+        "club": "ನಾನು ಬೆಂಬಲಿಸುವ ತಂಡ: {blank}",
+        "have": "ನನ್ನ ಸಾಕುಪ್ರಾಣಿಗಳು: {blank}",
+        "drive": "ನಾನು ಓಡಿಸುವ ವಾಹನ: {blank}",
+        "fly": "ನಾನು ಹೆಚ್ಚಾಗಿ ಬಳಸುವ ವಿಮಾನಯಾನ ಸಂಸ್ಥೆ: {blank}",
+        "phone": "ನನ್ನ ಫೋನ್ {blank}",
+        "train": "ನನ್ನ ಮುಂದಿನ ಕ್ರೀಡಾ ಗುರಿ: {blank}",
+        "grow": "ನಾನು ಮನೆಯಲ್ಲಿ ಬೆಳೆಸುವ ಗಿಡಗಳು: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "ರಾಯಲ್ ಚಾಲೆಂಜರ್ಸ್ ಬೆಂಗಳೂರು",
+          "b": "ಚೆನ್ನೈ ಸೂಪರ್ ಕಿಂಗ್ಸ್",
+          "c": "ಬೆಂಗಳೂರು ಎಫ್‌ಸಿ",
+          "d": "ಆರ್ಸೆನಲ್"
+        },
+        "have": {
+          "a": "ಒಂದು ನಾಯಿ",
+          "b": "ಒಂದು ಬೆಕ್ಕು",
+          "c": "ಎರಡು ಮೊಲಗಳು",
+          "d": "ಅಕ್ವೇರಿಯಂನಲ್ಲಿರುವ ಮೀನುಗಳು"
+        },
+        "drive": {
+          "a": "ಎಲೆಕ್ಟ್ರಿಕ್ ಕಾರು",
+          "b": "ವ್ಯಾನ್",
+          "c": "ಮೋಟಾರ್ ಸೈಕಲ್",
+          "d": "ಕ್ಯಾಂಪರ್ ವ್ಯಾನ್"
+        },
+        "fly": {
+          "a": "ಇಂಡಿಗೋ",
+          "b": "ಏರ್ ಇಂಡಿಯಾ",
+          "c": "ಎಮಿರೇಟ್ಸ್",
+          "d": "ಆಕಾಸ ಏರ್"
+        },
+        "phone": {
+          "a": "ಐಫೋನ್ ಆಗಿದೆ",
+          "b": "ಸ್ಯಾಮ್‌ಸಂಗ್ ಆಗಿದೆ",
+          "c": "ಪಿಕ್ಸೆಲ್ ಆಗಿದೆ",
+          "d": "ಶಿಯೋಮಿ ಆಗಿದೆ"
+        },
+        "train": {
+          "a": "ಮ್ಯಾರಥಾನ್",
+          "b": "ಟ್ರಯಥ್ಲಾನ್",
+          "c": "10 ಕಿಲೋಮೀಟರ್ ಓಟ",
+          "d": "ದೀರ್ಘ ಸೈಕಲ್ ಸವಾರಿ"
+        },
+        "grow": {
+          "a": "ಟೊಮ್ಯಾಟೊ",
+          "b": "ಗುಲಾಬಿ",
+          "c": "ಸೊಪ್ಪು ಮತ್ತು ಗಿಡಮೂಲಿಕೆಗಳು",
+          "d": "ಹಸಿಮೆಣಸಿನಕಾಯಿ"
+        }
+      }
+    }
+  },
+  "tr": {
+    "sheets": {
+      "starters": {
+        "club": "Tuttuğum takım: {blank}",
+        "have": "Evcil hayvanlarım: {blank}",
+        "drive": "Sürdüğüm araç: {blank}",
+        "fly": "Sık uçtuğum havayolu: {blank}",
+        "phone": "Telefonum: {blank}",
+        "train": "Antrenman hedefim: {blank}",
+        "grow": "Yetiştirdiğim bitkiler: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Galatasaray",
+          "b": "Fenerbahçe",
+          "c": "Beşiktaş",
+          "d": "Trabzonspor"
+        },
+        "have": {
+          "a": "bir köpek",
+          "b": "bir kedi",
+          "c": "iki tavşan",
+          "d": "akvaryum balıkları"
+        },
+        "drive": {
+          "a": "elektrikli araba",
+          "b": "minivan",
+          "c": "motosiklet",
+          "d": "karavan"
+        },
+        "fly": {
+          "a": "Türk Hava Yolları",
+          "b": "Pegasus",
+          "c": "AJet",
+          "d": "SunExpress"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maraton",
+          "b": "triatlon",
+          "c": "10K koşusu",
+          "d": "uzun bir bisiklet turu"
+        },
+        "grow": {
+          "a": "domates",
+          "b": "gül",
+          "c": "aromatik otlar",
+          "d": "acı biber"
+        }
+      }
+    }
+  },
+  "sw": {
+    "sheets": {
+      "starters": {
+        "club": "Timu ninayoshabikia ni {blank}",
+        "have": "Ninafuga {blank}",
+        "drive": "Ninaendesha {blank}",
+        "fly": "Mara nyingi ninapanda ndege za {blank}",
+        "phone": "Simu yangu ni {blank}",
+        "train": "Ninafanya mazoezi kwa ajili ya {blank}",
+        "grow": "Bustanini ninapanda {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Simba SC",
+          "b": "Yanga SC",
+          "c": "Gor Mahia",
+          "d": "Vipers SC"
+        },
+        "have": {
+          "a": "mbwa mmoja",
+          "b": "paka mmoja",
+          "c": "sungura wawili",
+          "d": "samaki wa mapambo"
+        },
+        "drive": {
+          "a": "gari la umeme",
+          "b": "gari dogo la mizigo",
+          "c": "pikipiki",
+          "d": "gari la kupigia kambi"
+        },
+        "fly": {
+          "a": "Kenya Airways",
+          "b": "Air Tanzania",
+          "c": "RwandAir",
+          "d": "Uganda Airlines"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "mbio za marathon",
+          "b": "mashindano ya triathlon",
+          "c": "mbio za kilomita 10",
+          "d": "safari ndefu ya baiskeli"
+        },
+        "grow": {
+          "a": "nyanya",
+          "b": "maua ya waridi",
+          "c": "mimea ya viungo",
+          "d": "pilipili"
+        }
+      }
+    }
+  },
+  "sl": {
+    "sheets": {
+      "starters": {
+        "club": "Navijam za {blank}",
+        "have": "Moji hišni ljubljenčki: {blank}",
+        "drive": "Vozim {blank}",
+        "fly": "Pogosto letim z letalsko družbo {blank}",
+        "phone": "Moj telefon je {blank}",
+        "train": "Treniram za {blank}",
+        "grow": "Doma gojim {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Olimpijo",
+          "b": "Real Madrid",
+          "c": "Bayern München",
+          "d": "Manchester United"
+        },
+        "have": {
+          "a": "pes",
+          "b": "mačka",
+          "c": "dva zajca",
+          "d": "ribice v akvariju"
+        },
+        "drive": {
+          "a": "električni avto",
+          "b": "kombi",
+          "c": "motor",
+          "d": "kamper"
+        },
+        "fly": {
+          "a": "Lufthansa",
+          "b": "Austrian Airlines",
+          "c": "Croatia Airlines",
+          "d": "Wizz Air"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "maraton",
+          "b": "triatlon",
+          "c": "tek na 10 km",
+          "d": "dolgo kolesarsko turo"
+        },
+        "grow": {
+          "a": "paradižnike",
+          "b": "vrtnice",
+          "c": "zelišča",
+          "d": "čili paprike"
+        }
+      }
+    }
+  },
+  "sq": {
+    "sheets": {
+      "starters": {
+        "club": "Unë mbështes {blank}",
+        "have": "Kafshët e mia: {blank}",
+        "drive": "Unë ngas {blank}",
+        "fly": "Shpesh fluturoj me {blank}",
+        "phone": "Telefoni im është {blank}",
+        "train": "Po stërvitem për {blank}",
+        "grow": "Unë rris {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Partizanin",
+          "b": "Vllazninë",
+          "c": "Barcelonën",
+          "d": "Juventusin"
+        },
+        "have": {
+          "a": "një qen",
+          "b": "një mace",
+          "c": "dy lepuj",
+          "d": "peshq në akuarium"
+        },
+        "drive": {
+          "a": "një makinë elektrike",
+          "b": "një furgon",
+          "c": "një motoçikletë",
+          "d": "një kamper"
+        },
+        "fly": {
+          "a": "Wizz Air",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "Turkish Airlines"
+        },
+        "phone": {
+          "a": "një iPhone",
+          "b": "një Samsung",
+          "c": "një Pixel",
+          "d": "një Xiaomi"
+        },
+        "train": {
+          "a": "një maratonë",
+          "b": "një triatlon",
+          "c": "një garë 10 km",
+          "d": "një vozitje të gjatë me biçikletë"
+        },
+        "grow": {
+          "a": "domate",
+          "b": "trëndafila",
+          "c": "bimë aromatike",
+          "d": "speca djegës"
+        }
+      }
+    }
+  },
+  "uk": {
+    "sheets": {
+      "starters": {
+        "club": "Я вболіваю за {blank}",
+        "have": "Мої домашні улюбленці: {blank}",
+        "drive": "Я їжджу на {blank}",
+        "fly": "Я часто літаю рейсами {blank}",
+        "phone": "Мій телефон: {blank}",
+        "train": "Я готуюся до {blank}",
+        "grow": "Я вирощую {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Динамо Київ",
+          "b": "Реал Мадрид",
+          "c": "Баварію",
+          "d": "Ліверпуль"
+        },
+        "have": {
+          "a": "собака",
+          "b": "кіт",
+          "c": "два кролики",
+          "d": "рибки в акваріумі"
+        },
+        "drive": {
+          "a": "електромобілі",
+          "b": "фургоні",
+          "c": "мотоциклі",
+          "d": "кемпері"
+        },
+        "fly": {
+          "a": "KLM",
+          "b": "Ryanair",
+          "c": "Emirates",
+          "d": "Wizz Air"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "марафону",
+          "b": "триатлону",
+          "c": "забігу на 10 км",
+          "d": "довгого велопробігу"
+        },
+        "grow": {
+          "a": "помідори",
+          "b": "троянди",
+          "c": "пряні трави",
+          "d": "гострий перець"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "sheets": {
+      "starters": {
+        "club": "我支持的球队是{blank}",
+        "have": "我养了{blank}",
+        "drive": "我的代步车是{blank}",
+        "fly": "我经常乘坐{blank}出行",
+        "phone": "我的手机是{blank}",
+        "train": "我正在为{blank}训练",
+        "grow": "我在家种{blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "北京国安",
+          "b": "阿森纳",
+          "c": "上海申花",
+          "d": "广东宏远"
+        },
+        "have": {
+          "a": "一只狗",
+          "b": "一只猫",
+          "c": "两只兔子",
+          "d": "一缸热带鱼"
+        },
+        "drive": {
+          "a": "一辆电动汽车",
+          "b": "一辆面包车",
+          "c": "一辆摩托车",
+          "d": "一辆房车"
+        },
+        "fly": {
+          "a": "春秋航空",
+          "b": "南方航空",
+          "c": "海南航空",
+          "d": "中国国航"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "三星",
+          "c": "Pixel",
+          "d": "小米"
+        },
+        "train": {
+          "a": "一场马拉松",
+          "b": "一场铁人三项",
+          "c": "10公里跑",
+          "d": "一次长途骑行"
+        },
+        "grow": {
+          "a": "番茄",
+          "b": "玫瑰",
+          "c": "香草",
+          "d": "辣椒"
+        }
+      }
+    }
+  },
+  "vi": {
+    "sheets": {
+      "starters": {
+        "club": "Đội bóng tôi hâm mộ là {blank}",
+        "have": "Thú cưng của tôi là {blank}",
+        "drive": "Xe của tôi là {blank}",
+        "fly": "Tôi thường bay với {blank}",
+        "phone": "Điện thoại của tôi là {blank}",
+        "train": "Tôi đang tập luyện cho {blank}",
+        "grow": "Tôi trồng {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "Hà Nội FC",
+          "b": "Sông Lam Nghệ An",
+          "c": "Hoàng Anh Gia Lai",
+          "d": "Thể Công Viettel"
+        },
+        "have": {
+          "a": "một con chó",
+          "b": "một con mèo",
+          "c": "hai con thỏ",
+          "d": "cá cảnh"
+        },
+        "drive": {
+          "a": "một chiếc ô tô điện",
+          "b": "một chiếc xe tải nhỏ",
+          "c": "một chiếc xe máy",
+          "d": "một chiếc xe cắm trại"
+        },
+        "fly": {
+          "a": "Vietnam Airlines",
+          "b": "Vietjet Air",
+          "c": "Singapore Airlines",
+          "d": "Cathay Pacific"
+        },
+        "phone": {
+          "a": "một chiếc iPhone",
+          "b": "một chiếc Samsung",
+          "c": "một chiếc Pixel",
+          "d": "một chiếc Xiaomi"
+        },
+        "train": {
+          "a": "một giải marathon",
+          "b": "một cuộc thi ba môn phối hợp",
+          "c": "một giải chạy 10 km",
+          "d": "một chuyến đạp xe đường dài"
+        },
+        "grow": {
+          "a": "cà chua",
+          "b": "hoa hồng",
+          "c": "rau thơm",
+          "d": "ớt"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "sheets": {
+      "starters": {
+        "club": "我支持的球隊是{blank}",
+        "have": "我養了{blank}",
+        "drive": "我的代步車是{blank}",
+        "fly": "我常搭{blank}",
+        "phone": "我的手機是{blank}",
+        "train": "我正在為{blank}訓練",
+        "grow": "我在家種{blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "兵工廠",
+          "b": "巴塞隆納",
+          "c": "中信兄弟",
+          "d": "富邦悍將"
+        },
+        "have": {
+          "a": "一隻狗",
+          "b": "一隻貓",
+          "c": "兩隻兔子",
+          "d": "一缸熱帶魚"
+        },
+        "drive": {
+          "a": "一輛電動汽車",
+          "b": "一輛廂型車",
+          "c": "一台機車",
+          "d": "一台露營車"
+        },
+        "fly": {
+          "a": "中華航空",
+          "b": "長榮航空",
+          "c": "星宇航空",
+          "d": "台灣虎航"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "一場馬拉松",
+          "b": "一場鐵人三項",
+          "c": "10公里路跑",
+          "d": "一趟長途單車之旅"
+        },
+        "grow": {
+          "a": "番茄",
+          "b": "玫瑰",
+          "c": "各種香草",
+          "d": "辣椒"
+        }
+      }
+    }
+  },
+  "te": {
+    "sheets": {
+      "starters": {
+        "club": "నేను సపోర్ట్ చేసే టీమ్: {blank}",
+        "have": "నా పెంపుడు జంతువులు: {blank}",
+        "drive": "నేను నడిపేది: {blank}",
+        "fly": "నేను తరచుగా ప్రయాణించే ఎయిర్‌లైన్: {blank}",
+        "phone": "నా ఫోన్: {blank}",
+        "train": "నేను ప్రాక్టీస్ చేస్తున్న స్పోర్ట్స్ ఈవెంట్: {blank}",
+        "grow": "నేను ఇంట్లో పెంచే మొక్కలు: {blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "చెన్నై సూపర్ కింగ్స్",
+          "b": "రియల్ మాడ్రిడ్",
+          "c": "మాంచెస్టర్ యునైటెడ్",
+          "d": "సన్‌రైజర్స్ హైదరాబాద్"
+        },
+        "have": {
+          "a": "ఒక కుక్క",
+          "b": "ఒక పిల్లి",
+          "c": "రెండు కుందేళ్లు",
+          "d": "అక్వేరియంలో చేపలు"
+        },
+        "drive": {
+          "a": "ఒక ఎలక్ట్రిక్ కారు",
+          "b": "ఒక వ్యాన్",
+          "c": "ఒక మోటార్ సైకిల్",
+          "d": "ఒక క్యాంపర్ వ్యాన్"
+        },
+        "fly": {
+          "a": "ఇండిగో",
+          "b": "ఎయిర్ ఇండియా",
+          "c": "ఎమిరేట్స్",
+          "d": "ఖతార్ ఎయిర్‌వేస్"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "మారథాన్",
+          "b": "ట్రయాథ్లాన్",
+          "c": "10K రన్",
+          "d": "లాంగ్ బైక్ రైడ్"
+        },
+        "grow": {
+          "a": "టమాటాలు",
+          "b": "గులాబీలు",
+          "c": "పుదీనా",
+          "d": "మిరపకాయలు"
+        }
+      }
+    }
+  },
+  "ur": {
+    "sheets": {
+      "starters": {
+        "club": "میری پسندیدہ ٹیم {blank} ہے",
+        "have": "میرے پالتو جانور: {blank}",
+        "drive": "میں {blank} چلاتا ہوں",
+        "fly": "میں اکثر {blank} سے سفر کرتا ہوں",
+        "phone": "میرا فون {blank} ہے",
+        "train": "میں {blank} کے لیے ٹریننگ کر رہا ہوں",
+        "grow": "میں گھر پر {blank} اگاتا ہوں"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "لاہور قلندرز",
+          "b": "آرسنل",
+          "c": "ایف سی بارسلونا",
+          "d": "ممبئی انڈینز"
+        },
+        "have": {
+          "a": "ایک کتا",
+          "b": "ایک بلی",
+          "c": "دو خرگوش",
+          "d": "کچھ مچھلیاں"
+        },
+        "drive": {
+          "a": "ایک برقی گاڑی",
+          "b": "ایک وین",
+          "c": "ایک موٹر سائیکل",
+          "d": "ایک کیمپر وین"
+        },
+        "fly": {
+          "a": "ایئر بلو",
+          "b": "پی آئی اے",
+          "c": "ایمریٹس",
+          "d": "انڈیگو"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "ایک میراتھن",
+          "b": "ایک ٹرائی ایتھلون",
+          "c": "ایک 10K دوڑ",
+          "d": "ایک لمبی سائیکل سواری"
+        },
+        "grow": {
+          "a": "ٹماٹر",
+          "b": "گلاب",
+          "c": "جڑی بوٹیاں",
+          "d": "ہری مرچیں"
+        }
+      }
+    }
+  },
+  "th": {
+    "sheets": {
+      "starters": {
+        "club": "ทีมที่ฉันเชียร์คือ {blank}",
+        "have": "สัตว์เลี้ยงของฉันคือ{blank}",
+        "drive": "รถที่ฉันใช้คือ{blank}",
+        "fly": "ฉันมักบินกับ{blank}",
+        "phone": "ฉันใช้มือถือ {blank}",
+        "train": "ฉันกำลังซ้อมเพื่อลงแข่ง{blank}",
+        "grow": "ที่บ้านฉันปลูก{blank}"
+      },
+      "starterEnds": {
+        "club": {
+          "a": "บุรีรัมย์ ยูไนเต็ด",
+          "b": "ลิเวอร์พูล",
+          "c": "เรอัล มาดริด",
+          "d": "แมนเชสเตอร์ ยูไนเต็ด"
+        },
+        "have": {
+          "a": "สุนัขหนึ่งตัว",
+          "b": "แมวหนึ่งตัว",
+          "c": "กระต่ายสองตัว",
+          "d": "ปลาหนึ่งตู้"
+        },
+        "drive": {
+          "a": "รถยนต์ไฟฟ้า",
+          "b": "รถตู้",
+          "c": "มอเตอร์ไซค์",
+          "d": "รถตู้แคมป์ปิ้ง"
+        },
+        "fly": {
+          "a": "การบินไทย",
+          "b": "ไทยแอร์เอเชีย",
+          "c": "บางกอกแอร์เวย์ส",
+          "d": "นกแอร์"
+        },
+        "phone": {
+          "a": "iPhone",
+          "b": "Samsung",
+          "c": "Pixel",
+          "d": "Xiaomi"
+        },
+        "train": {
+          "a": "มาราธอน",
+          "b": "ไตรกีฬา",
+          "c": "วิ่ง 10 กิโลเมตร",
+          "d": "ปั่นจักรยานทางไกล"
+        },
+        "grow": {
+          "a": "มะเขือเทศ",
+          "b": "กุหลาบ",
+          "c": "สมุนไพร",
+          "d": "พริกขี้หนู"
+        }
+      }
+    }
+  }
+}

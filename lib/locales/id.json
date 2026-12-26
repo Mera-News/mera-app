@@ -3401,10 +3401,12 @@
       "commute": "Alat transportasi saya: {blank}",
       "club": "Tim yang saya dukung adalah {blank}",
       "travel": "Saya sedang bepergian ke {blank}",
-      "workIn": "Saya bekerja di {blank}",
-      "from": "Saya berasal dari {blank}",
-      "rent": "Saya menyewa rumah di {blank}",
-      "own": "Saya punya rumah sendiri di {blank}"
+      "have": "Saya memelihara {blank}",
+      "drive": "Saya biasa mengendarai {blank}",
+      "fly": "Saya sering terbang dengan {blank}",
+      "phone": "Ponsel saya adalah {blank}",
+      "train": "Saya sedang berlatih untuk {blank}",
+      "grow": "Saya menanam {blank}"
     },
     "starterHint": "Mengisi awal kalimat agar Anda bisa melengkapinya",
     "starterEnds": {
@@ -3438,29 +3440,41 @@
         "c": "Tokyo",
         "d": "Kuala Lumpur"
       },
-      "workIn": {
-        "a": "bidang kesehatan",
-        "b": "bidang konstruksi",
-        "c": "Surabaya",
-        "d": "bidang pendidikan"
+      "have": {
+        "a": "seekor anjing",
+        "b": "seekor kucing",
+        "c": "dua ekor kelinci",
+        "d": "ikan di akuarium"
       },
-      "from": {
-        "a": "Medan",
-        "b": "Makassar",
-        "c": "Palembang",
-        "d": "Kuching"
+      "drive": {
+        "a": "mobil listrik",
+        "b": "mobil van",
+        "c": "sepeda motor",
+        "d": "campervan"
       },
-      "rent": {
-        "a": "Bandung",
-        "b": "Semarang",
-        "c": "Malang",
-        "d": "Denpasar"
+      "fly": {
+        "a": "Garuda Indonesia",
+        "b": "Lion Air",
+        "c": "AirAsia",
+        "d": "Singapore Airlines"
       },
-      "own": {
-        "a": "Solo",
-        "b": "Padang",
-        "c": "Batam",
-        "d": "Pontianak"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maraton",
+        "b": "triatlon",
+        "c": "lari 10K",
+        "d": "gowes jarak jauh"
+      },
+      "grow": {
+        "a": "tomat",
+        "b": "mawar",
+        "c": "tanaman herbal",
+        "d": "cabai"
       }
     }
   },

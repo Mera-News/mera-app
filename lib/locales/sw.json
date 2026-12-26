@@ -3427,10 +3427,12 @@
       "commute": "Usafiri wangu: {blank}",
       "club": "Timu ninayoshabikia ni {blank}",
       "travel": "Ninaelekea {blank}",
-      "workIn": "Sehemu au sekta ninayofanyia kazi: {blank}",
-      "from": "Ninakotoka: {blank}",
-      "rent": "Nyumba ninayopanga iko: {blank}",
-      "own": "Nyumba ninayomiliki iko: {blank}"
+      "have": "Ninafuga {blank}",
+      "drive": "Ninaendesha {blank}",
+      "fly": "Mara nyingi ninapanda ndege za {blank}",
+      "phone": "Simu yangu ni {blank}",
+      "train": "Ninafanya mazoezi kwa ajili ya {blank}",
+      "grow": "Bustanini ninapanda {blank}"
     },
     "starterHint": "Inajaza mwanzo wa sentensi ili uweze kumaliza sentensi",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Arusha",
         "d": "Zanzibar"
       },
-      "workIn": {
-        "a": "afya",
-        "b": "ujenzi",
-        "c": "Mwanza",
-        "d": "elimu"
+      "have": {
+        "a": "mbwa mmoja",
+        "b": "paka mmoja",
+        "c": "sungura wawili",
+        "d": "samaki wa mapambo"
       },
-      "from": {
-        "a": "Kampala",
-        "b": "Tanga",
-        "c": "Dodoma",
-        "d": "Moshi"
+      "drive": {
+        "a": "gari la umeme",
+        "b": "gari dogo la mizigo",
+        "c": "pikipiki",
+        "d": "gari la kupigia kambi"
       },
-      "rent": {
-        "a": "Kisumu",
-        "b": "Eldoret",
-        "c": "Nakuru",
-        "d": "Iringa"
+      "fly": {
+        "a": "Kenya Airways",
+        "b": "Air Tanzania",
+        "c": "RwandAir",
+        "d": "Uganda Airlines"
       },
-      "own": {
-        "a": "Lamu",
-        "b": "Morogoro",
-        "c": "Musoma",
-        "d": "Bukoba"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "mbio za marathon",
+        "b": "mashindano ya triathlon",
+        "c": "mbio za kilomita 10",
+        "d": "safari ndefu ya baiskeli"
+      },
+      "grow": {
+        "a": "nyanya",
+        "b": "maua ya waridi",
+        "c": "mimea ya viungo",
+        "d": "pilipili"
       }
     }
   },

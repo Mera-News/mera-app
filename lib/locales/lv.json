@@ -3494,10 +3494,12 @@
       "commute": "Mans ikdienas transports: {blank}",
       "club": "Komanda, kuru atbalstu: {blank}",
       "travel": "Ceļojuma galamērķis: {blank}",
-      "workIn": "Nozare vai darba vieta: {blank}",
-      "from": "Mana izcelsme: {blank}",
-      "rent": "Īrēju mājokli šeit: {blank}",
-      "own": "Man pieder mājoklis šeit: {blank}"
+      "have": "Mani mājdzīvnieki: {blank}",
+      "drive": "Es braucu ar {blank}",
+      "fly": "Es bieži lidoju ar {blank}",
+      "phone": "Mans telefons ir {blank}",
+      "train": "Es trenējos {blank}",
+      "grow": "Es audzēju {blank}"
     },
     "starterHint": "Ievada sākumu, lai jūs varētu pabeigt teikumu",
     "starterEnds": {
@@ -3531,29 +3533,41 @@
         "c": "Tenerife",
         "d": "Tokija"
       },
-      "workIn": {
-        "a": "veselības aprūpe",
-        "b": "būvniecība",
-        "c": "Valmiera",
-        "d": "izglītība"
+      "have": {
+        "a": "suns",
+        "b": "kaķis",
+        "c": "divi truši",
+        "d": "akvārija zivtiņas"
       },
-      "from": {
-        "a": "Liepāja",
-        "b": "Latgale",
-        "c": "Kurzeme",
-        "d": "Talsi"
+      "drive": {
+        "a": "elektroauto",
+        "b": "mikroautobusu",
+        "c": "motociklu",
+        "d": "kemperi"
       },
-      "rent": {
-        "a": "Rīga",
-        "b": "Jelgava",
-        "c": "Daugavpils",
-        "d": "Ogre"
+      "fly": {
+        "a": "airBaltic",
+        "b": "Ryanair",
+        "c": "Wizz Air",
+        "d": "Lufthansa"
       },
-      "own": {
-        "a": "Cēsis",
-        "b": "Sigulda",
-        "c": "Ventspils",
-        "d": "Jūrmala"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratonam",
+        "b": "triatlonam",
+        "c": "10 km skrējienam",
+        "d": "garam velobraucienam"
+      },
+      "grow": {
+        "a": "tomātus",
+        "b": "rozes",
+        "c": "garšaugus",
+        "d": "čili piparus"
       }
     }
   },

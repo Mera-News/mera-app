@@ -3640,10 +3640,12 @@
       "commute": "Mo bhealach taistil: {blank}",
       "club": "An fhoireann a dtacaím léi: {blank}",
       "travel": "Mo cheann scríbe: {blank}",
-      "workIn": "Mo réimse oibre: {blank}",
-      "from": "M’áit dhúchais: {blank}",
-      "rent": "Áit an tí atá ar cíos agam: {blank}",
-      "own": "Áit mo thí féin: {blank}"
+      "have": "Peataí sa bhaile: {blank}",
+      "drive": "Tiomáinim {blank}",
+      "fly": "Is minic a eitlím le {blank}",
+      "phone": "M’fhón póca: {blank}",
+      "train": "Táim ag traenáil do {blank}",
+      "grow": "Fásaim {blank}"
     },
     "starterHint": "Líonann sé seo isteach an tús ionas gur féidir leat an abairt a chríochnú",
     "starterEnds": {
@@ -3677,29 +3679,41 @@
         "c": "Páras",
         "d": "Nua-Eabhrac"
       },
-      "workIn": {
-        "a": "cúram sláinte",
-        "b": "tógáil",
-        "c": "oideachas",
-        "d": "miondíol"
+      "have": {
+        "a": "madra",
+        "b": "cat",
+        "c": "dhá choinín",
+        "d": "éisc in uisceadán"
       },
-      "from": {
-        "a": "Gaillimh",
-        "b": "Dún na nGall",
-        "c": "Corcaigh",
-        "d": "Ciarraí"
+      "drive": {
+        "a": "carr leictreach",
+        "b": "veain",
+        "c": "gluaisrothar",
+        "d": "veain champála"
       },
-      "rent": {
-        "a": "Luimneach",
-        "b": "Port Láirge",
-        "c": "Sligeach",
-        "d": "Baile Átha Luain"
+      "fly": {
+        "a": "hAer Lingus",
+        "b": "Ryanair",
+        "c": "British Airways",
+        "d": "hEmirates"
       },
-      "own": {
-        "a": "Cill Chainnigh",
-        "b": "Inis",
-        "c": "Trá Lí",
-        "d": "Droichead Átha"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "mharatón",
+        "b": "thríatlan",
+        "c": "rás 10 km",
+        "d": "thuras fada rothaíochta"
+      },
+      "grow": {
+        "a": "trátaí",
+        "b": "rósanna",
+        "c": "luibheanna",
+        "d": "piobair chilí"
       }
     }
   },

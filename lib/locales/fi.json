@@ -3427,10 +3427,12 @@
       "commute": "Kulkuvälineeni: {blank}",
       "club": "Kannattamani joukkue: {blank}",
       "travel": "Matkakohteeni: {blank}",
-      "workIn": "Työalani tai työpaikkani: {blank}",
-      "from": "Kotoisin: {blank}",
-      "rent": "Vuokra-asuntoni sijainti: {blank}",
-      "own": "Omistusasuntoni sijainti: {blank}"
+      "have": "Lemmikkini: {blank}",
+      "drive": "Ajan {blank}",
+      "fly": "Lennän usein {blank}",
+      "phone": "Puhelimeni on {blank}",
+      "train": "Harjoittelen {blank}",
+      "grow": "Kasvatan {blank}"
     },
     "starterHint": "Täyttää alun, jotta voit viimeistellä lauseen",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Kapkaupunki",
         "d": "Mexico City"
       },
-      "workIn": {
-        "a": "terveydenhuolto",
-        "b": "rakennusala",
-        "c": "Vaasa",
-        "d": "koulutusala"
+      "have": {
+        "a": "koira",
+        "b": "kissa",
+        "c": "kaksi kaniinia",
+        "d": "akvaariokalat"
       },
-      "from": {
-        "a": "Kuopiosta",
-        "b": "Joensuusta",
-        "c": "Lapista",
-        "d": "Pohjanmaalta"
+      "drive": {
+        "a": "sähköautoa",
+        "b": "pakettiautoa",
+        "c": "moottoripyörää",
+        "d": "matkailuautoa"
       },
-      "rent": {
-        "a": "Jyväskylä",
-        "b": "Espoo",
-        "c": "Rovaniemi",
-        "d": "Porvoo"
+      "fly": {
+        "a": "KLM:llä",
+        "b": "Ryanairilla",
+        "c": "Emiratesilla",
+        "d": "Finnairilla"
       },
-      "own": {
-        "a": "Hämeenlinna",
-        "b": "Kotka",
-        "c": "Seinäjoki",
-        "d": "Pori"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratonille",
+        "b": "triathlonille",
+        "c": "10 km:n kisaan",
+        "d": "pitkälle pyöräilylenkille"
+      },
+      "grow": {
+        "a": "tomaatteja",
+        "b": "ruusuja",
+        "c": "yrttejä",
+        "d": "chilejä"
       }
     }
   },

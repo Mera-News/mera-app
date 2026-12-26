@@ -3427,10 +3427,12 @@
       "commute": "Wie ich pendle: {blank}",
       "club": "Mein Lieblingsverein ist {blank}",
       "travel": "Mein Reiseziel: {blank}",
-      "workIn": "Wo ich arbeite: {blank}",
-      "from": "Woher ich komme: {blank}",
-      "rent": "Wo ich zur Miete wohne: {blank}",
-      "own": "Wo ich Wohneigentum habe: {blank}"
+      "have": "Meine Haustiere: {blank}",
+      "drive": "Ich fahre {blank}",
+      "fly": "Ich fliege oft mit {blank}",
+      "phone": "Mein Handy ist {blank}",
+      "train": "Ich trainiere für {blank}",
+      "grow": "Bei mir wachsen {blank}"
     },
     "starterHint": "Setzt den Anfang ein, damit du den Satz beenden kannst",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Kapstadt",
         "d": "Mexiko-Stadt"
       },
-      "workIn": {
-        "a": "Gesundheitswesen",
-        "b": "Bauwesen",
-        "c": "München",
-        "d": "Bildung"
+      "have": {
+        "a": "ein Hund",
+        "b": "eine Katze",
+        "c": "zwei Kaninchen",
+        "d": "Fische im Aquarium"
       },
-      "from": {
-        "a": "Hannover",
-        "b": "Leipzig",
-        "c": "Graz",
-        "d": "Dresden"
+      "drive": {
+        "a": "ein Elektroauto",
+        "b": "einen Transporter",
+        "c": "ein Motorrad",
+        "d": "einen Campingbus"
       },
-      "rent": {
-        "a": "Berlin",
-        "b": "Wien",
-        "c": "Zürich",
-        "d": "Köln"
+      "fly": {
+        "a": "Lufthansa",
+        "b": "Eurowings",
+        "c": "Swiss",
+        "d": "Austrian"
       },
-      "own": {
-        "a": "Bremen",
-        "b": "Salzburg",
-        "c": "Bern",
-        "d": "Augsburg"
+      "phone": {
+        "a": "ein iPhone",
+        "b": "ein Samsung",
+        "c": "ein Pixel",
+        "d": "ein Xiaomi"
+      },
+      "train": {
+        "a": "einen Marathon",
+        "b": "einen Triathlon",
+        "c": "einen 10-km-Lauf",
+        "d": "eine lange Radtour"
+      },
+      "grow": {
+        "a": "Tomaten",
+        "b": "Rosen",
+        "c": "Kräuter",
+        "d": "Chilis"
       }
     }
   },

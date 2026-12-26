@@ -3427,10 +3427,12 @@
       "commute": "Jeg pendler med {blank}",
       "club": "Jeg heier på {blank}",
       "travel": "Reisemål: {blank}",
-      "workIn": "Arbeidsfelt eller arbeidssted: {blank}",
-      "from": "Hvor jeg er fra: {blank}",
-      "rent": "Stedet der jeg leier bolig: {blank}",
-      "own": "Stedet der jeg eier bolig: {blank}"
+      "have": "Mine kjæledyr: {blank}",
+      "drive": "Jeg kjører {blank}",
+      "fly": "Jeg flyr ofte med {blank}",
+      "phone": "Telefonen min er {blank}",
+      "train": "Jeg trener til {blank}",
+      "grow": "Jeg dyrker {blank}"
     },
     "starterHint": "Fyller inn starten, så du kan fullføre setningen",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Cape Town",
         "d": "Mexico by"
       },
-      "workIn": {
-        "a": "helse",
-        "b": "bygg",
-        "c": "Bergen",
-        "d": "utdanning"
+      "have": {
+        "a": "en hund",
+        "b": "en katt",
+        "c": "to kaniner",
+        "d": "et akvarium"
       },
-      "from": {
-        "a": "Trondheim",
-        "b": "Stavanger",
-        "c": "Tromsø",
-        "d": "Kristiansand"
+      "drive": {
+        "a": "en elbil",
+        "b": "en varebil",
+        "c": "en motorsykkel",
+        "d": "en bobil"
       },
-      "rent": {
-        "a": "Oslo",
-        "b": "Drammen",
-        "c": "Sandnes",
-        "d": "Hamar"
+      "fly": {
+        "a": "SAS",
+        "b": "Ryanair",
+        "c": "Emirates",
+        "d": "KLM"
       },
-      "own": {
-        "a": "Bodø",
-        "b": "Ålesund",
-        "c": "Fredrikstad",
-        "d": "Larvik"
+      "phone": {
+        "a": "en iPhone",
+        "b": "en Samsung",
+        "c": "en Pixel",
+        "d": "en Xiaomi"
+      },
+      "train": {
+        "a": "et maraton",
+        "b": "en triatlon",
+        "c": "et 10 km-løp",
+        "d": "en lang sykkeltur"
+      },
+      "grow": {
+        "a": "tomater",
+        "b": "roser",
+        "c": "urter",
+        "d": "chili"
       }
     }
   },

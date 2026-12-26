@@ -3425,12 +3425,14 @@
       "work": "Punoj si {blank}",
       "study": "Fusha e studimit: {blank}",
       "commute": "Mjeti i udhëtimit: {blank}",
-      "club": "Klubi im sportiv është {blank}",
+      "club": "Unë mbështes {blank}",
       "travel": "Destinacioni im: {blank}",
-      "workIn": "Fusha ose vendi i punës: {blank}",
-      "from": "Origjina ime: {blank}",
-      "rent": "Shtëpia që marr me qira: {blank}",
-      "own": "Shtëpia që zotëroj: {blank}"
+      "have": "Kafshët e mia: {blank}",
+      "drive": "Unë ngas {blank}",
+      "fly": "Shpesh fluturoj me {blank}",
+      "phone": "Telefoni im është {blank}",
+      "train": "Po stërvitem për {blank}",
+      "grow": "Unë rris {blank}"
     },
     "starterHint": "Shton fillimin, që ta përfundosh ti fjalinë",
     "starterEnds": {
@@ -3453,10 +3455,10 @@
         "d": "autobus"
       },
       "club": {
-        "a": "Partizani",
-        "b": "Vllaznia",
-        "c": "Barcelona",
-        "d": "Juventus"
+        "a": "Partizanin",
+        "b": "Vllazninë",
+        "c": "Barcelonën",
+        "d": "Juventusin"
       },
       "travel": {
         "a": "Lisbonë",
@@ -3464,29 +3466,41 @@
         "c": "Kopenhagë",
         "d": "Qyteti i Meksikos"
       },
-      "workIn": {
-        "a": "shëndetësi",
-        "b": "ndërtim",
-        "c": "Tiranë",
-        "d": "arsim"
+      "have": {
+        "a": "një qen",
+        "b": "një mace",
+        "c": "dy lepuj",
+        "d": "peshq në akuarium"
       },
-      "from": {
-        "a": "Elbasan",
-        "b": "Shkodër",
-        "c": "Korçë",
-        "d": "Gjirokastër"
+      "drive": {
+        "a": "një makinë elektrike",
+        "b": "një furgon",
+        "c": "një motoçikletë",
+        "d": "një kamper"
       },
-      "rent": {
-        "a": "Durrës",
-        "b": "Vlorë",
-        "c": "Fier",
-        "d": "Lezhë"
+      "fly": {
+        "a": "Wizz Air",
+        "b": "Ryanair",
+        "c": "Emirates",
+        "d": "Turkish Airlines"
       },
-      "own": {
-        "a": "Kukës",
-        "b": "Berat",
-        "c": "Sarandë",
-        "d": "Pogradec"
+      "phone": {
+        "a": "një iPhone",
+        "b": "një Samsung",
+        "c": "një Pixel",
+        "d": "një Xiaomi"
+      },
+      "train": {
+        "a": "një maratonë",
+        "b": "një triatlon",
+        "c": "një garë 10 km",
+        "d": "një vozitje të gjatë me biçikletë"
+      },
+      "grow": {
+        "a": "domate",
+        "b": "trëndafila",
+        "c": "bimë aromatike",
+        "d": "speca djegës"
       }
     }
   },

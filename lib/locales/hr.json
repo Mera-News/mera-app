@@ -3498,10 +3498,12 @@
       "commute": "Prijevoz kojim putujem: {blank}",
       "club": "Navijam za {blank}",
       "travel": "Odredište puta: {blank}",
-      "workIn": "Područje ili mjesto rada: {blank}",
-      "from": "Odakle sam: {blank}",
-      "rent": "Mjesto gdje iznajmljujem dom: {blank}",
-      "own": "Mjesto gdje imam vlastiti dom: {blank}"
+      "have": "Moji kućni ljubimci: {blank}",
+      "drive": "Vozim {blank}",
+      "fly": "Često letim avionom kompanije {blank}",
+      "phone": "Moj telefon je {blank}",
+      "train": "Treniram za {blank}",
+      "grow": "Kod kuće uzgajam {blank}"
     },
     "starterHint": "Upisuje početak da možeš dovršiti rečenicu",
     "starterEnds": {
@@ -3535,29 +3537,41 @@
         "c": "Kyoto",
         "d": "Cape Town"
       },
-      "workIn": {
-        "a": "zdravstvo",
-        "b": "građevinarstvo",
-        "c": "Osijek",
-        "d": "obrazovanje"
+      "have": {
+        "a": "pas",
+        "b": "mačka",
+        "c": "dva kunića",
+        "d": "ribice"
       },
-      "from": {
-        "a": "iz Zagreba",
-        "b": "iz Splita",
-        "c": "iz Osijeka",
-        "d": "iz Rijeke"
+      "drive": {
+        "a": "električni auto",
+        "b": "kombi",
+        "c": "motocikl",
+        "d": "kamper"
       },
-      "rent": {
-        "a": "Varaždin",
-        "b": "Pula",
-        "c": "Zadar",
-        "d": "Šibenik"
+      "fly": {
+        "a": "KLM",
+        "b": "Ryanair",
+        "c": "Croatia Airlines",
+        "d": "Emirates"
       },
-      "own": {
-        "a": "Karlovac",
-        "b": "Slavonski Brod",
-        "c": "Makarska",
-        "d": "Čakovec"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maraton",
+        "b": "triatlon",
+        "c": "utrku na 10 km",
+        "d": "dugu biciklističku vožnju"
+      },
+      "grow": {
+        "a": "rajčice",
+        "b": "ruže",
+        "c": "začinsko bilje",
+        "d": "čili papričice"
       }
     }
   },

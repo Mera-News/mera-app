@@ -3427,10 +3427,12 @@
       "commute": "Bumibiyahe ako gamit ang {blank}",
       "club": "Ang team na sinusuportahan ko ay {blank}",
       "travel": "Ang pupuntahan ko ay {blank}",
-      "workIn": "Nagtatrabaho ako sa {blank}",
-      "from": "Taga-{blank} ako",
-      "rent": "Umuupa ako ng bahay sa {blank}",
-      "own": "May sarili akong bahay sa {blank}"
+      "have": "May alaga akong {blank}",
+      "drive": "Ang minamaneho ko ay {blank}",
+      "fly": "Madalas akong lumipad sakay ng {blank}",
+      "phone": "Ang phone ko ay {blank}",
+      "train": "Nag-eensayo ako para sa {blank}",
+      "grow": "Nagtatanim ako ng {blank}"
     },
     "starterHint": "Inilalagay ang simula para matapos mo ang pangungusap",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Siargao",
         "d": "Tokyo"
       },
-      "workIn": {
-        "a": "healthcare",
-        "b": "konstruksiyon",
-        "c": "Calamba",
-        "d": "edukasyon"
+      "have": {
+        "a": "isang aso",
+        "b": "isang pusa",
+        "c": "dalawang kuneho",
+        "d": "mga isda sa aquarium"
       },
-      "from": {
-        "a": "Batangas",
-        "b": "Pampanga",
-        "c": "Cebu",
-        "d": "Davao"
+      "drive": {
+        "a": "isang de-kuryenteng kotse",
+        "b": "isang van",
+        "c": "isang motorsiklo",
+        "d": "isang camper van"
       },
-      "rent": {
-        "a": "Pasig",
-        "b": "Marikina",
-        "c": "Bacolod",
-        "d": "Iloilo"
+      "fly": {
+        "a": "Philippine Airlines",
+        "b": "Cebu Pacific",
+        "c": "AirAsia",
+        "d": "Emirates"
       },
-      "own": {
-        "a": "Antipolo",
-        "b": "Lipa",
-        "c": "Dumaguete",
-        "d": "San Fernando"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "isang marathon",
+        "b": "isang triathlon",
+        "c": "isang 10K",
+        "d": "isang mahabang bike ride"
+      },
+      "grow": {
+        "a": "kamatis",
+        "b": "rosas",
+        "c": "herbs",
+        "d": "sili"
       }
     }
   },

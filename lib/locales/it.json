@@ -3495,10 +3495,12 @@
       "commute": "Come mi sposto: {blank}",
       "club": "La mia squadra del cuore è {blank}",
       "travel": "Destinazione del mio viaggio: {blank}",
-      "workIn": "Settore o luogo di lavoro: {blank}",
-      "from": "Il mio luogo d'origine: {blank}",
-      "rent": "Posizione della casa in affitto: {blank}",
-      "own": "Posizione della casa di mia proprietà: {blank}"
+      "have": "Animali domestici: {blank}",
+      "drive": "Guido {blank}",
+      "fly": "Spesso volo con {blank}",
+      "phone": "Il mio telefono è {blank}",
+      "train": "Mi sto allenando per {blank}",
+      "grow": "Per hobby coltivo {blank}"
     },
     "starterHint": "Inserisce l'inizio così puoi completare la frase",
     "starterEnds": {
@@ -3532,29 +3534,41 @@
         "c": "Città del Capo",
         "d": "Città del Messico"
       },
-      "workIn": {
-        "a": "sanità",
-        "b": "edilizia",
-        "c": "Torino",
-        "d": "istruzione"
+      "have": {
+        "a": "un cane",
+        "b": "un gatto",
+        "c": "due conigli",
+        "d": "dei pesci rossi"
       },
-      "from": {
-        "a": "Napoli",
-        "b": "Sicilia",
-        "c": "Lombardia",
-        "d": "Ticino"
+      "drive": {
+        "a": "un'auto elettrica",
+        "b": "un furgone",
+        "c": "una moto",
+        "d": "un camper"
       },
-      "rent": {
-        "a": "Bologna",
-        "b": "Milano",
-        "c": "Firenze",
-        "d": "Genova"
+      "fly": {
+        "a": "ITA Airways",
+        "b": "Ryanair",
+        "c": "Swiss",
+        "d": "easyJet"
       },
-      "own": {
-        "a": "Padova",
-        "b": "Bari",
-        "c": "Verona",
-        "d": "Lecce"
+      "phone": {
+        "a": "un iPhone",
+        "b": "un Samsung",
+        "c": "un Pixel",
+        "d": "un Xiaomi"
+      },
+      "train": {
+        "a": "una maratona",
+        "b": "un triathlon",
+        "c": "una 10K",
+        "d": "una lunga pedalata"
+      },
+      "grow": {
+        "a": "pomodori",
+        "b": "rose",
+        "c": "erbe aromatiche",
+        "d": "peperoncini"
       }
     }
   },

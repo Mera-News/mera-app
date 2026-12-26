@@ -3495,10 +3495,12 @@
       "commute": "Meu meio de transporte: {blank}",
       "club": "Meu time do coração é {blank}",
       "travel": "Destino da minha viagem: {blank}",
-      "workIn": "Área ou local de trabalho: {blank}",
-      "from": "De onde eu sou: {blank}",
-      "rent": "Local da casa que eu alugo: {blank}",
-      "own": "Local da casa própria: {blank}"
+      "have": "Pets lá de casa: {blank}",
+      "drive": "Meu veículo: {blank}",
+      "fly": "Costumo voar com {blank}",
+      "phone": "Meu celular é {blank}",
+      "train": "Estou treinando para {blank}",
+      "grow": "Em casa eu cultivo {blank}"
     },
     "starterHint": "Preenche o começo para você completar a frase",
     "starterEnds": {
@@ -3532,29 +3534,41 @@
         "c": "Cidade do Cabo",
         "d": "Cidade do México"
       },
-      "workIn": {
-        "a": "saúde",
-        "b": "construção",
-        "c": "Curitiba",
-        "d": "educação"
+      "have": {
+        "a": "um cachorro",
+        "b": "um gato",
+        "c": "dois coelhos",
+        "d": "um aquário"
       },
-      "from": {
-        "a": "Recife",
-        "b": "Porto Alegre",
-        "c": "Belo Horizonte",
-        "d": "Salvador"
+      "drive": {
+        "a": "um carro elétrico",
+        "b": "uma van",
+        "c": "uma moto",
+        "d": "um motorhome"
       },
-      "rent": {
-        "a": "Florianópolis",
-        "b": "Brasília",
-        "c": "Campinas",
-        "d": "Goiânia"
+      "fly": {
+        "a": "a LATAM",
+        "b": "a GOL",
+        "c": "a Azul",
+        "d": "a TAP"
       },
-      "own": {
-        "a": "Santos",
-        "b": "Niterói",
-        "c": "Sorocaba",
-        "d": "Londrina"
+      "phone": {
+        "a": "um iPhone",
+        "b": "um Samsung",
+        "c": "um Pixel",
+        "d": "um Xiaomi"
+      },
+      "train": {
+        "a": "uma maratona",
+        "b": "um triatlo",
+        "c": "uma prova de 10K",
+        "d": "uma pedalada longa"
+      },
+      "grow": {
+        "a": "tomates",
+        "b": "rosas",
+        "c": "ervas aromáticas",
+        "d": "pimentas"
       }
     }
   },

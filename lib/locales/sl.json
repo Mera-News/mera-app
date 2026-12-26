@@ -3567,12 +3567,14 @@
       "work": "Moj poklic: {blank}",
       "study": "Smer študija: {blank}",
       "commute": "Prevozno sredstvo: {blank}",
-      "club": "Moj športni klub: {blank}",
+      "club": "Navijam za {blank}",
       "travel": "Moj cilj potovanja: {blank}",
-      "workIn": "Področje dela: {blank}",
-      "from": "Moje poreklo: {blank}",
-      "rent": "Lokacija najetega doma: {blank}",
-      "own": "Imam lastni dom, kraj: {blank}"
+      "have": "Moji hišni ljubljenčki: {blank}",
+      "drive": "Vozim {blank}",
+      "fly": "Pogosto letim z letalsko družbo {blank}",
+      "phone": "Moj telefon je {blank}",
+      "train": "Treniram za {blank}",
+      "grow": "Doma gojim {blank}"
     },
     "starterHint": "Vnese začetek stavka, da ga lahko dokončate",
     "starterEnds": {
@@ -3595,7 +3597,7 @@
         "d": "avtobus"
       },
       "club": {
-        "a": "Olimpija",
+        "a": "Olimpijo",
         "b": "Real Madrid",
         "c": "Bayern München",
         "d": "Manchester United"
@@ -3606,29 +3608,41 @@
         "c": "Dubrovnik",
         "d": "Istanbul"
       },
-      "workIn": {
-        "a": "zdravstvo",
-        "b": "gradbeništvo",
-        "c": "izobraževanje",
-        "d": "turizem"
+      "have": {
+        "a": "pes",
+        "b": "mačka",
+        "c": "dva zajca",
+        "d": "ribice v akvariju"
       },
-      "from": {
-        "a": "Prekmurje",
-        "b": "Primorska",
-        "c": "Gorenjska",
-        "d": "Dolenjska"
+      "drive": {
+        "a": "električni avto",
+        "b": "kombi",
+        "c": "motor",
+        "d": "kamper"
       },
-      "rent": {
-        "a": "Celje",
-        "b": "Novo mesto",
-        "c": "Ptuj",
-        "d": "Velenje"
+      "fly": {
+        "a": "Lufthansa",
+        "b": "Austrian Airlines",
+        "c": "Croatia Airlines",
+        "d": "Wizz Air"
       },
-      "own": {
-        "a": "Ljubljana",
-        "b": "Maribor",
-        "c": "Kranj",
-        "d": "Koper"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maraton",
+        "b": "triatlon",
+        "c": "tek na 10 km",
+        "d": "dolgo kolesarsko turo"
+      },
+      "grow": {
+        "a": "paradižnike",
+        "b": "vrtnice",
+        "c": "zelišča",
+        "d": "čili paprike"
       }
     }
   },

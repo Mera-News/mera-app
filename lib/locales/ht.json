@@ -3427,10 +3427,12 @@
       "commute": "Mwayen transpò mwen: {blank}",
       "club": "Ekip mwen sipòte a se {blank}",
       "travel": "Destinasyon vwayaj mwen: {blank}",
-      "workIn": "Mwen travay nan {blank}",
-      "from": "Mwen soti nan {blank}",
-      "rent": "Mwen lwe yon kay nan {blank}",
-      "own": "Mwen posede yon kay nan {blank}"
+      "have": "Bèt kay mwen: {blank}",
+      "drive": "Mwen kondui {blank}",
+      "fly": "Mwen souvan vwayaje ak {blank}",
+      "phone": "Telefòn mwen se {blank}",
+      "train": "Mwen ap antrene pou {blank}",
+      "grow": "Mwen renmen plante {blank}"
     },
     "starterHint": "Li ranpli kòmansman an pou ou ka fini fraz la",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Monreyal",
         "d": "Pari"
       },
-      "workIn": {
-        "a": "lasante",
-        "b": "konstriksyon",
-        "c": "Gonayiv",
-        "d": "edikasyon"
+      "have": {
+        "a": "yon chen",
+        "b": "yon chat",
+        "c": "de lapen",
+        "d": "yon akwaryòm"
       },
-      "from": {
-        "a": "Jeremi",
-        "b": "Ench",
-        "c": "Latibonit",
-        "d": "Pòdpè"
+      "drive": {
+        "a": "yon machin elektrik",
+        "b": "yon kamyonèt",
+        "c": "yon moto",
+        "d": "yon kamyonèt kanpin"
       },
-      "rent": {
-        "a": "Delma",
-        "b": "Petyonvil",
-        "c": "Leyogàn",
-        "d": "Senmak"
+      "fly": {
+        "a": "Sunrise Airways",
+        "b": "American Airlines",
+        "c": "JetBlue",
+        "d": "Air Caraïbes"
       },
-      "own": {
-        "a": "Kenskòf",
-        "b": "Miragwàn",
-        "c": "Ti Gwav",
-        "d": "Fòlibète"
+      "phone": {
+        "a": "yon iPhone",
+        "b": "yon Samsung",
+        "c": "yon Pixel",
+        "d": "yon Xiaomi"
+      },
+      "train": {
+        "a": "yon maraton",
+        "b": "yon triyatlon",
+        "c": "yon kous 10 km",
+        "d": "yon long kous bisiklèt"
+      },
+      "grow": {
+        "a": "tomat",
+        "b": "woz",
+        "c": "fèy santi bon",
+        "d": "piman"
       }
     }
   },

@@ -3569,10 +3569,12 @@
       "commute": "Mano transporto priemonė: {blank}",
       "club": "Mano palaikoma komanda: {blank}",
       "travel": "Kelionės kryptis: {blank}",
-      "workIn": "Mano darbo sritis arba vieta: {blank}",
-      "from": "Kilmės vieta: {blank}",
-      "rent": "Būsto, kurį nuomojuosi, vieta: {blank}",
-      "own": "Nuosavas būstas, vieta: {blank}"
+      "have": "Mano augintiniai: {blank}",
+      "drive": "Vairuoju {blank}",
+      "fly": "Dažnai skraidau su {blank}",
+      "phone": "Mano telefonas yra {blank}",
+      "train": "Treniruojuosi {blank}",
+      "grow": "Auginu {blank}"
     },
     "starterHint": "Įrašo pradžią, kad galėtum baigti sakinį",
     "starterEnds": {
@@ -3606,29 +3608,41 @@
         "c": "Keiptaunas",
         "d": "Roma"
       },
-      "workIn": {
-        "a": "sveikatos apsauga",
-        "b": "statyba",
-        "c": "Kaunas",
-        "d": "švietimas"
+      "have": {
+        "a": "šuo",
+        "b": "katė",
+        "c": "du triušiai",
+        "d": "akvariumas su žuvimis"
       },
-      "from": {
-        "a": "Klaipėda",
-        "b": "Žemaitija",
-        "c": "Dzūkija",
-        "d": "Telšiai"
+      "drive": {
+        "a": "elektromobilį",
+        "b": "furgoną",
+        "c": "motociklą",
+        "d": "kemperį"
       },
-      "rent": {
-        "a": "Vilnius",
-        "b": "Šiauliai",
-        "c": "Alytus",
-        "d": "Marijampolė"
+      "fly": {
+        "a": "airBaltic",
+        "b": "Lufthansa",
+        "c": "Wizz Air",
+        "d": "LOT"
       },
-      "own": {
-        "a": "Panevėžys",
-        "b": "Utena",
-        "c": "Jonava",
-        "d": "Mažeikiai"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratonui",
+        "b": "triatlonui",
+        "c": "10 km bėgimui",
+        "d": "ilgam dviračių žygiui"
+      },
+      "grow": {
+        "a": "pomidorus",
+        "b": "rožes",
+        "c": "prieskonines žoleles",
+        "d": "čili pipirus"
       }
     }
   },

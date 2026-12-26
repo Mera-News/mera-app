@@ -3427,10 +3427,12 @@
       "commute": "Ulaşım aracım: {blank}",
       "club": "Tuttuğum takım: {blank}",
       "travel": "Seyahat edeceğim yer: {blank}",
-      "workIn": "Çalıştığım alan: {blank}",
-      "from": "Memleketim: {blank}",
-      "rent": "Kirada yaşadığım yer: {blank}",
-      "own": "Kendi evimin olduğu yer: {blank}"
+      "have": "Evcil hayvanlarım: {blank}",
+      "drive": "Sürdüğüm araç: {blank}",
+      "fly": "Sık uçtuğum havayolu: {blank}",
+      "phone": "Telefonum: {blank}",
+      "train": "Antrenman hedefim: {blank}",
+      "grow": "Yetiştirdiğim bitkiler: {blank}"
     },
     "starterHint": "Cümleyi tamamlayabilmeniz için başlangıcını alana yazar",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Tokyo",
         "d": "Saraybosna"
       },
-      "workIn": {
-        "a": "sağlık",
-        "b": "inşaat",
-        "c": "turizm",
-        "d": "eğitim"
+      "have": {
+        "a": "bir köpek",
+        "b": "bir kedi",
+        "c": "iki tavşan",
+        "d": "akvaryum balıkları"
       },
-      "from": {
-        "a": "Trabzon",
-        "b": "Gaziantep",
-        "c": "Konya",
-        "d": "Edirne"
+      "drive": {
+        "a": "elektrikli araba",
+        "b": "minivan",
+        "c": "motosiklet",
+        "d": "karavan"
       },
-      "rent": {
-        "a": "Eskişehir",
-        "b": "Ankara",
-        "c": "İzmir",
-        "d": "Bursa"
+      "fly": {
+        "a": "Türk Hava Yolları",
+        "b": "Pegasus",
+        "c": "AJet",
+        "d": "SunExpress"
       },
-      "own": {
-        "a": "Antalya",
-        "b": "Samsun",
-        "c": "Kayseri",
-        "d": "Denizli"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maraton",
+        "b": "triatlon",
+        "c": "10K koşusu",
+        "d": "uzun bir bisiklet turu"
+      },
+      "grow": {
+        "a": "domates",
+        "b": "gül",
+        "c": "aromatik otlar",
+        "d": "acı biber"
       }
     }
   },

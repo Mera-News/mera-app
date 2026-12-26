@@ -3495,10 +3495,12 @@
       "commute": "Mes transports : {blank}",
       "club": "Mon club de cœur est {blank}",
       "travel": "Destination de mon voyage : {blank}",
-      "workIn": "Secteur ou lieu de travail : {blank}",
-      "from": "D’où je viens : {blank}",
-      "rent": "Logement que je prends en location : {blank}",
-      "own": "Logement dont je suis propriétaire : {blank}"
+      "have": "Mes animaux : {blank}",
+      "drive": "Je conduis {blank}",
+      "fly": "Je prends souvent l'avion avec {blank}",
+      "phone": "Mon téléphone est {blank}",
+      "train": "Je m'entraîne pour {blank}",
+      "grow": "Je fais pousser {blank}"
     },
     "starterHint": "Insère le début pour que vous puissiez terminer la phrase",
     "starterEnds": {
@@ -3532,29 +3534,41 @@
         "c": "Marrakech",
         "d": "Mexico"
       },
-      "workIn": {
-        "a": "santé",
-        "b": "bâtiment",
-        "c": "Lyon",
-        "d": "éducation"
+      "have": {
+        "a": "un chien",
+        "b": "un chat",
+        "c": "deux lapins",
+        "d": "des poissons"
       },
-      "from": {
-        "a": "Bretagne",
-        "b": "Québec",
-        "c": "Dakar",
-        "d": "Bordeaux"
+      "drive": {
+        "a": "une voiture électrique",
+        "b": "une camionnette",
+        "c": "une moto",
+        "d": "un camping-car"
       },
-      "rent": {
-        "a": "Lille",
-        "b": "Bruxelles",
-        "c": "Genève",
-        "d": "Montréal"
+      "fly": {
+        "a": "Air France",
+        "b": "Air Canada",
+        "c": "Brussels Airlines",
+        "d": "Royal Air Maroc"
       },
-      "own": {
-        "a": "Nantes",
-        "b": "Namur",
-        "c": "Laval",
-        "d": "Lausanne"
+      "phone": {
+        "a": "un iPhone",
+        "b": "un Samsung",
+        "c": "un Pixel",
+        "d": "un Xiaomi"
+      },
+      "train": {
+        "a": "un marathon",
+        "b": "un triathlon",
+        "c": "un 10 km",
+        "d": "une longue sortie à vélo"
+      },
+      "grow": {
+        "a": "des tomates",
+        "b": "des roses",
+        "c": "des herbes aromatiques",
+        "d": "des piments"
       }
     }
   },

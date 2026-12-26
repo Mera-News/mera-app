@@ -3494,10 +3494,12 @@
       "commute": "Medio de transporte: {blank}",
       "club": "O equipo que apoio é {blank}",
       "travel": "Destino da viaxe: {blank}",
-      "workIn": "Onde traballo: {blank}",
-      "from": "De onde son: {blank}",
-      "rent": "Localización da casa que alugo: {blank}",
-      "own": "Localización da casa que é miña: {blank}"
+      "have": "As miñas mascotas: {blank}",
+      "drive": "Conduzo {blank}",
+      "fly": "Adoito voar con {blank}",
+      "phone": "O meu móbil é {blank}",
+      "train": "Estou a adestrar para {blank}",
+      "grow": "Na miña horta cultivo {blank}"
     },
     "starterHint": "Escribe o comezo para que poidas completar a frase",
     "starterEnds": {
@@ -3531,29 +3533,41 @@
         "c": "Quioto",
         "d": "Cidade do Cabo"
       },
-      "workIn": {
-        "a": "sanidade",
-        "b": "construción",
-        "c": "Lugo",
-        "d": "educación"
+      "have": {
+        "a": "un can",
+        "b": "un gato",
+        "c": "dous coellos",
+        "d": "uns peixes"
       },
-      "from": {
-        "a": "Ferrol",
-        "b": "Santiago de Compostela",
-        "c": "Betanzos",
-        "d": "Viveiro"
+      "drive": {
+        "a": "un coche eléctrico",
+        "b": "unha furgoneta",
+        "c": "unha moto",
+        "d": "unha autocaravana"
       },
-      "rent": {
-        "a": "Ourense",
-        "b": "Carballo",
-        "c": "Vilagarcía",
-        "d": "Monforte"
+      "fly": {
+        "a": "Iberia",
+        "b": "Vueling",
+        "c": "TAP",
+        "d": "Emirates"
       },
-      "own": {
-        "a": "Pontevedra",
-        "b": "Lalín",
-        "c": "Ribadeo",
-        "d": "Noia"
+      "phone": {
+        "a": "un iPhone",
+        "b": "un Samsung",
+        "c": "un Pixel",
+        "d": "un Xiaomi"
+      },
+      "train": {
+        "a": "un maratón",
+        "b": "un triatlón",
+        "c": "unha carreira de 10 km",
+        "d": "unha ruta longa en bici"
+      },
+      "grow": {
+        "a": "tomates",
+        "b": "rosas",
+        "c": "herbas aromáticas",
+        "d": "pementos picantes"
       }
     }
   },

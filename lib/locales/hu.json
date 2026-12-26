@@ -3427,10 +3427,12 @@
       "commute": "Utazás módja: {blank}",
       "club": "Kedvenc csapatom: {blank}",
       "travel": "Úti célom: {blank}",
-      "workIn": "Munkaterületem: {blank}",
-      "from": "Származási helyem: {blank}",
-      "rent": "Bérelt lakásom helye: {blank}",
-      "own": "Saját lakásom helye: {blank}"
+      "have": "Háziállataim: {blank}",
+      "drive": "Amit vezetek: {blank}",
+      "fly": "Gyakori légitársaságom: {blank}",
+      "phone": "A telefonom: {blank}",
+      "train": "Sporteseményre készülök: {blank}",
+      "grow": "Otthon termesztek: {blank}"
     },
     "starterHint": "Beírja a mondat elejét, hogy befejezhesd",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Fokváros",
         "d": "Mexikóváros"
       },
-      "workIn": {
-        "a": "egészségügy",
-        "b": "építőipar",
-        "c": "vendéglátás",
-        "d": "oktatás"
+      "have": {
+        "a": "egy kutya",
+        "b": "egy macska",
+        "c": "két nyúl",
+        "d": "akváriumi halak"
       },
-      "from": {
-        "a": "Szeged",
-        "b": "Pécs",
-        "c": "Győr",
-        "d": "Miskolc"
+      "drive": {
+        "a": "egy elektromos autó",
+        "b": "egy kisteherautó",
+        "c": "egy motorkerékpár",
+        "d": "egy lakóautó"
       },
-      "rent": {
-        "a": "Veszprém",
-        "b": "Nyíregyháza",
-        "c": "Székesfehérvár",
-        "d": "Kecskemét"
+      "fly": {
+        "a": "a KLM",
+        "b": "a Ryanair",
+        "c": "az Emirates",
+        "d": "a Wizz Air"
       },
-      "own": {
-        "a": "Sopron",
-        "b": "Eger",
-        "c": "Szombathely",
-        "d": "Kaposvár"
+      "phone": {
+        "a": "egy iPhone",
+        "b": "egy Samsung",
+        "c": "egy Pixel",
+        "d": "egy Xiaomi"
+      },
+      "train": {
+        "a": "egy maratonra",
+        "b": "egy triatlonra",
+        "c": "egy 10 kilométeres futásra",
+        "d": "egy hosszú kerékpártúrára"
+      },
+      "grow": {
+        "a": "paradicsomot",
+        "b": "rózsákat",
+        "c": "fűszernövényeket",
+        "d": "csilipaprikát"
       }
     }
   },

@@ -3427,10 +3427,12 @@
       "commute": "Igapäevane liikumisviis: {blank}",
       "club": "Elan kaasa klubile {blank}",
       "travel": "Minu reisi sihtkoht: {blank}",
-      "workIn": "Töötan valdkonnas: {blank}",
-      "from": "Päritolu: {blank}",
-      "rent": "Minu üürikodu asukoht: {blank}",
-      "own": "Minu oma kodu asukoht: {blank}"
+      "have": "Minu lemmikloomad: {blank}",
+      "drive": "Ma sõidan {blank}",
+      "fly": "Ma lendan sageli {blank}",
+      "phone": "Minu telefon on {blank}",
+      "train": "Ma treenin {blank}",
+      "grow": "Ma kasvatan {blank}"
     },
     "starterHint": "Lisab lause alguse, et saaksid selle ise lõpetada",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Kairo",
         "d": "Istanbul"
       },
-      "workIn": {
-        "a": "tervishoid",
-        "b": "ehitus",
-        "c": "haridus",
-        "d": "turundus"
+      "have": {
+        "a": "koer",
+        "b": "kass",
+        "c": "kaks küülikut",
+        "d": "kalad akvaariumis"
       },
-      "from": {
-        "a": "Pärnu",
-        "b": "Narva",
-        "c": "Viljandi",
-        "d": "Kuressaare"
+      "drive": {
+        "a": "elektriautoga",
+        "b": "kaubikuga",
+        "c": "mootorrattaga",
+        "d": "matkaautoga"
       },
-      "rent": {
-        "a": "Tartu",
-        "b": "Haapsalu",
-        "c": "Võru",
-        "d": "Jõhvi"
+      "fly": {
+        "a": "airBalticuga",
+        "b": "Finnairiga",
+        "c": "Lufthansaga",
+        "d": "Turkish Airlinesiga"
       },
-      "own": {
-        "a": "Paide",
-        "b": "Valga",
-        "c": "Kohtla-Järve",
-        "d": "Otepää"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratoniks",
+        "b": "triatloniks",
+        "c": "10 km jooksuks",
+        "d": "pikaks rattasõiduks"
+      },
+      "grow": {
+        "a": "tomateid",
+        "b": "roose",
+        "c": "ürte",
+        "d": "tšillisid"
       }
     }
   },

@@ -3707,10 +3707,12 @@
       "commute": "Y ffordd rwy'n teithio i'r gwaith: {blank}",
       "club": "Y tîm dw i'n ei gefnogi: {blank}",
       "travel": "Cyrchfan fy nhaith: {blank}",
-      "workIn": "Maes neu le fy ngwaith: {blank}",
-      "from": "Y lle rwy'n dod ohono: {blank}",
-      "rent": "Lleoliad y cartref rwy'n ei rentu: {blank}",
-      "own": "Lleoliad y cartref rwy'n berchen arno: {blank}"
+      "have": "Fy anifeiliaid anwes: {blank}",
+      "drive": "Y cerbyd rwy'n ei yrru: {blank}",
+      "fly": "Rwy'n hedfan yn aml gyda {blank}",
+      "phone": "Mae gen i ffôn {blank}",
+      "train": "Rwy'n ymarfer ar gyfer {blank}",
+      "grow": "Yn fy amser sbâr rwy'n tyfu {blank}"
     },
     "starterHint": "Yn llenwi'r dechrau er mwyn i chi allu gorffen y frawddeg",
     "starterEnds": {
@@ -3744,29 +3746,41 @@
         "c": "Efrog Newydd",
         "d": "Patagonia"
       },
-      "workIn": {
-        "a": "gofal iechyd",
-        "b": "adeiladu",
-        "c": "Aberystwyth",
-        "d": "addysg"
+      "have": {
+        "a": "ci",
+        "b": "cath",
+        "c": "dwy gwningen",
+        "d": "pysgod trofannol"
       },
-      "from": {
-        "a": "Caernarfon",
-        "b": "Sir Benfro",
-        "c": "Ynys Môn",
-        "d": "Trelew"
+      "drive": {
+        "a": "car trydan",
+        "b": "fan",
+        "c": "beic modur",
+        "d": "fan wersylla"
       },
-      "rent": {
-        "a": "Bangor",
-        "b": "Caerfyrddin",
-        "c": "Wrecsam",
-        "d": "Y Drenewydd"
+      "fly": {
+        "a": "Ryanair",
+        "b": "easyJet",
+        "c": "KLM",
+        "d": "Aerolíneas Argentinas"
       },
-      "own": {
-        "a": "Llanelli",
-        "b": "Pwllheli",
-        "c": "Dolgellau",
-        "d": "Y Bala"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "marathon",
+        "b": "triathlon",
+        "c": "ras 10K",
+        "d": "taith feics hir"
+      },
+      "grow": {
+        "a": "tomatos",
+        "b": "rhosod",
+        "c": "perlysiau",
+        "d": "tsilis"
       }
     }
   },

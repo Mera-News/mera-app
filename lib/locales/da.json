@@ -3427,10 +3427,12 @@
       "commute": "Jeg pendler med {blank}",
       "club": "Jeg holder med {blank}",
       "travel": "Mit rejsemål: {blank}",
-      "workIn": "Mit arbejdsområde: {blank}",
-      "from": "Hvor jeg kommer fra: {blank}",
-      "rent": "Hvor jeg lejer min bolig: {blank}",
-      "own": "Hvor jeg ejer min bolig: {blank}"
+      "have": "Mine kæledyr: {blank}",
+      "drive": "Jeg kører {blank}",
+      "fly": "Jeg flyver ofte med {blank}",
+      "phone": "Min telefon er {blank}",
+      "train": "Jeg træner til {blank}",
+      "grow": "I min have dyrker jeg {blank}"
     },
     "starterHint": "Udfylder starten, så du kan afslutte sætningen",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Cape Town",
         "d": "Mexico City"
       },
-      "workIn": {
-        "a": "sundhed",
-        "b": "bygge og anlæg",
-        "c": "transport",
-        "d": "uddannelse"
+      "have": {
+        "a": "en hund",
+        "b": "en kat",
+        "c": "to kaniner",
+        "d": "et akvarium"
       },
-      "from": {
-        "a": "Vejle",
-        "b": "Herning",
-        "c": "Kolding",
-        "d": "Randers"
+      "drive": {
+        "a": "en elbil",
+        "b": "en varevogn",
+        "c": "en motorcykel",
+        "d": "en autocamper"
       },
-      "rent": {
-        "a": "Roskilde",
-        "b": "Silkeborg",
-        "c": "Næstved",
-        "d": "Viborg"
+      "fly": {
+        "a": "SAS",
+        "b": "Norwegian",
+        "c": "Lufthansa",
+        "d": "Icelandair"
       },
-      "own": {
-        "a": "Hillerød",
-        "b": "Holstebro",
-        "c": "Skive",
-        "d": "Svendborg"
+      "phone": {
+        "a": "en iPhone",
+        "b": "en Samsung",
+        "c": "en Pixel",
+        "d": "en Xiaomi"
+      },
+      "train": {
+        "a": "et maraton",
+        "b": "en triatlon",
+        "c": "et 10 km-løb",
+        "d": "en lang cykeltur"
+      },
+      "grow": {
+        "a": "tomater",
+        "b": "roser",
+        "c": "urter",
+        "d": "chilier"
       }
     }
   },

@@ -3577,12 +3577,14 @@
       "work": "Mój zawód: {blank}",
       "study": "Kierunek studiów: {blank}",
       "commute": "Środek transportu: {blank}",
-      "club": "Mój klub sportowy: {blank}",
+      "club": "Jestem kibicem {blank}",
       "travel": "Cel mojej podróży: {blank}",
-      "workIn": "Branża lub miejsce pracy: {blank}",
-      "from": "Moje miejsce pochodzenia: {blank}",
-      "rent": "Lokalizacja wynajmowanego mieszkania: {blank}",
-      "own": "Lokalizacja mieszkania na własność: {blank}"
+      "have": "Moje zwierzaki: {blank}",
+      "drive": "Na co dzień jeżdżę {blank}",
+      "fly": "Często latam {blank}",
+      "phone": "Mój telefon to {blank}",
+      "train": "Trenuję do {blank}",
+      "grow": "W ogrodzie hoduję {blank}"
     },
     "starterHint": "Wstawia początek zdania, aby można było je samodzielnie dokończyć",
     "starterEnds": {
@@ -3605,10 +3607,10 @@
         "d": "autobus"
       },
       "club": {
-        "a": "Legia Warszawa",
-        "b": "Lech Poznań",
-        "c": "Wisła Kraków",
-        "d": "Górnik Zabrze"
+        "a": "Legii Warszawa",
+        "b": "Lecha Poznań",
+        "c": "Wisły Kraków",
+        "d": "Górnika Zabrze"
       },
       "travel": {
         "a": "Rzym",
@@ -3616,29 +3618,41 @@
         "c": "Kioto",
         "d": "Kapsztad"
       },
-      "workIn": {
-        "a": "opieka zdrowotna",
-        "b": "budownictwo",
-        "c": "Gdańsk",
-        "d": "edukacja"
+      "have": {
+        "a": "pies",
+        "b": "kot",
+        "c": "dwa króliki",
+        "d": "akwarium z rybkami"
       },
-      "from": {
-        "a": "Poznań",
-        "b": "Wrocław",
-        "c": "Lublin",
-        "d": "Podlasie"
+      "drive": {
+        "a": "elektrycznym samochodem",
+        "b": "furgonetką",
+        "c": "motocyklem",
+        "d": "kamperem"
       },
-      "rent": {
-        "a": "Kraków",
-        "b": "Łódź",
-        "c": "Gdynia",
-        "d": "Katowice"
+      "fly": {
+        "a": "liniami LOT",
+        "b": "liniami Ryanair",
+        "c": "liniami Lufthansa",
+        "d": "liniami Wizz Air"
       },
-      "own": {
-        "a": "Sopot",
-        "b": "Toruń",
-        "c": "Białystok",
-        "d": "Szczecin"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratonu",
+        "b": "triathlonu",
+        "c": "biegu na 10 km",
+        "d": "długiej wycieczki rowerowej"
+      },
+      "grow": {
+        "a": "pomidory",
+        "b": "róże",
+        "c": "zioła",
+        "d": "papryczki chili"
       }
     }
   },

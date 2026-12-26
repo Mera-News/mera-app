@@ -3427,10 +3427,12 @@
       "commute": "Ik pendel per {blank}",
       "club": "Ik ben supporter van {blank}",
       "travel": "Bestemming van mijn reis: {blank}",
-      "workIn": "Mijn werkveld of werkplek: {blank}",
-      "from": "Mijn herkomst: {blank}",
-      "rent": "Locatie van de woning die ik huur: {blank}",
-      "own": "Locatie van mijn eigen woning: {blank}"
+      "have": "Mijn huisdieren: {blank}",
+      "drive": "Mijn voertuig: {blank}",
+      "fly": "Ik vlieg vaak met {blank}",
+      "phone": "Mijn telefoon is {blank}",
+      "train": "Ik train voor {blank}",
+      "grow": "Ik kweek {blank}"
     },
     "starterHint": "Vult het begin in, zodat je de zin zelf kunt afmaken",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Kaapstad",
         "d": "Mexico-Stad"
       },
-      "workIn": {
-        "a": "gezondheidszorg",
-        "b": "bouw",
-        "c": "Arnhem",
-        "d": "onderwijs"
+      "have": {
+        "a": "een hond",
+        "b": "een kat",
+        "c": "twee konijnen",
+        "d": "een aquarium met vissen"
       },
-      "from": {
-        "a": "Groningen",
-        "b": "Zwolle",
-        "c": "Paramaribo",
-        "d": "Brugge"
+      "drive": {
+        "a": "een elektrische auto",
+        "b": "een bestelbus",
+        "c": "een motor",
+        "d": "een camper"
       },
-      "rent": {
-        "a": "Utrecht",
-        "b": "Leiden",
-        "c": "Gent",
-        "d": "Breda"
+      "fly": {
+        "a": "KLM",
+        "b": "Ryanair",
+        "c": "Emirates",
+        "d": "Brussels Airlines"
       },
-      "own": {
-        "a": "Den Haag",
-        "b": "Eindhoven",
-        "c": "Antwerpen",
-        "d": "Maastricht"
+      "phone": {
+        "a": "een iPhone",
+        "b": "een Samsung",
+        "c": "een Pixel",
+        "d": "een Xiaomi"
+      },
+      "train": {
+        "a": "een marathon",
+        "b": "een triatlon",
+        "c": "een loop van 10 km",
+        "d": "een lange fietstocht"
+      },
+      "grow": {
+        "a": "tomaten",
+        "b": "rozen",
+        "c": "kruiden",
+        "d": "chilipepers"
       }
     }
   },

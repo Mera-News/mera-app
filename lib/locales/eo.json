@@ -3427,10 +3427,12 @@
       "commute": "Mia transportilo: {blank}",
       "club": "La teamo, kiun mi subtenas, estas {blank}",
       "travel": "Mi vojaĝas al {blank}",
-      "workIn": "Mi laboras en {blank}",
-      "from": "Mi devenas el {blank}",
-      "rent": "Mi lupagas hejmon en {blank}",
-      "own": "Mi posedas hejmon en {blank}"
+      "have": "Miaj dorlotbestoj: {blank}",
+      "drive": "Mi stiras {blank}",
+      "fly": "Mi ofte flugas per {blank}",
+      "phone": "Mia telefono estas {blank}",
+      "train": "Mi trejniĝas por {blank}",
+      "grow": "Mi kultivas {blank}"
     },
     "starterHint": "Enmetas la komencon, por ke vi povu fini la frazon",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Kaburbo",
         "d": "Meksikurbo"
       },
-      "workIn": {
-        "a": "sanservo",
-        "b": "konstruado",
-        "c": "Roterdamo",
-        "d": "edukado"
+      "have": {
+        "a": "hundo",
+        "b": "kato",
+        "c": "du kunikloj",
+        "d": "kanario"
       },
-      "from": {
-        "a": "Groningeno",
-        "b": "Glasgovo",
-        "c": "Lagoso",
-        "d": "Keralo"
+      "drive": {
+        "a": "elektran aŭton",
+        "b": "kamioneton",
+        "c": "motorciklon",
+        "d": "kamperveturilon"
       },
-      "rent": {
-        "a": "Utrehto",
-        "b": "Berlino",
-        "c": "Dublino",
-        "d": "Toronto"
+      "fly": {
+        "a": "KLM",
+        "b": "Ryanair",
+        "c": "Emirates",
+        "d": "IndiGo"
       },
-      "own": {
-        "a": "Porto",
-        "b": "Leeds",
-        "c": "Antverpeno",
-        "d": "Puneo"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratono",
+        "b": "triatlono",
+        "c": "10-kilometra kuro",
+        "d": "longa biciklado"
+      },
+      "grow": {
+        "a": "tomatojn",
+        "b": "rozojn",
+        "c": "spicherbojn",
+        "d": "kapsiketojn"
       }
     }
   },

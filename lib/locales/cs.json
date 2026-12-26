@@ -3569,10 +3569,12 @@
       "commute": "Můj dopravní prostředek: {blank}",
       "club": "Tým, kterému fandím: {blank}",
       "travel": "Cíl mé cesty: {blank}",
-      "workIn": "Oblast nebo místo práce: {blank}",
-      "from": "Místo mého původu: {blank}",
-      "rent": "Lokalita mého nájemního bydlení: {blank}",
-      "own": "Lokalita mého vlastního domova: {blank}"
+      "have": "Doma chovám {blank}",
+      "drive": "Jezdím {blank}",
+      "fly": "Často létám se společností {blank}",
+      "phone": "Můj telefon je {blank}",
+      "train": "Trénuji na {blank}",
+      "grow": "Pěstuji {blank}"
     },
     "starterHint": "Doplní začátek věty, abyste ji mohli dokončit",
     "starterEnds": {
@@ -3606,29 +3608,41 @@
         "c": "Barcelona",
         "d": "Kjóto"
       },
-      "workIn": {
-        "a": "zdravotnictví",
-        "b": "stavebnictví",
-        "c": "Brno",
-        "d": "vzdělávání"
+      "have": {
+        "a": "psa",
+        "b": "kočku",
+        "c": "dva králíky",
+        "d": "akvarijní rybičky"
       },
-      "from": {
-        "a": "Ostrava",
-        "b": "Plzeň",
-        "c": "Olomouc",
-        "d": "Hradec Králové"
+      "drive": {
+        "a": "elektromobilem",
+        "b": "dodávkou",
+        "c": "motorkou",
+        "d": "obytňákem"
       },
-      "rent": {
-        "a": "Praha",
-        "b": "Liberec",
-        "c": "České Budějovice",
-        "d": "Ústí nad Labem"
+      "fly": {
+        "a": "KLM",
+        "b": "Ryanair",
+        "c": "Emirates",
+        "d": "Smartwings"
       },
-      "own": {
-        "a": "Pardubice",
-        "b": "Zlín",
-        "c": "Jihlava",
-        "d": "Opava"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maraton",
+        "b": "triatlon",
+        "c": "desetikilometrový závod",
+        "d": "dlouhý cyklovýlet"
+      },
+      "grow": {
+        "a": "rajčata",
+        "b": "růže",
+        "c": "bylinky",
+        "d": "chilli papričky"
       }
     }
   },

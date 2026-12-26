@@ -3498,10 +3498,12 @@
       "commute": "Mitjà de transport habitual: {blank}",
       "club": "L'equip que animo és {blank}",
       "travel": "Destinació del meu viatge: {blank}",
-      "workIn": "Lloc o àmbit de treball: {blank}",
-      "from": "D'on sóc: {blank}",
-      "rent": "Lloc de l'habitatge que lloguo: {blank}",
-      "own": "Lloc de l'habitatge que tinc en propietat: {blank}"
+      "have": "A casa tinc {blank}",
+      "drive": "Normalment condueixo {blank}",
+      "fly": "Sovint volo amb {blank}",
+      "phone": "El meu mòbil és {blank}",
+      "train": "M'estic entrenant per a {blank}",
+      "grow": "Com a afició, cultivo {blank}"
     },
     "starterHint": "Omple l'inici de la frase perquè puguis acabar-la tu",
     "starterEnds": {
@@ -3535,29 +3537,41 @@
         "c": "Ciutat del Cap",
         "d": "Ciutat de Mèxic"
       },
-      "workIn": {
-        "a": "sanitat",
-        "b": "construcció",
-        "c": "Tarragona",
-        "d": "educació"
+      "have": {
+        "a": "un gos",
+        "b": "un gat",
+        "c": "dos conills",
+        "d": "un aquari"
       },
-      "from": {
-        "a": "Girona",
-        "b": "Manresa",
-        "c": "Mallorca",
-        "d": "Alacant"
+      "drive": {
+        "a": "un cotxe elèctric",
+        "b": "una furgoneta",
+        "c": "una moto",
+        "d": "una autocaravana"
       },
-      "rent": {
-        "a": "Reus",
-        "b": "Terrassa",
-        "c": "Lleida",
-        "d": "Castelló"
+      "fly": {
+        "a": "Vueling",
+        "b": "Ryanair",
+        "c": "Iberia",
+        "d": "easyJet"
       },
-      "own": {
-        "a": "Sitges",
-        "b": "Vic",
-        "c": "Olot",
-        "d": "Figueres"
+      "phone": {
+        "a": "un iPhone",
+        "b": "un Samsung",
+        "c": "un Pixel",
+        "d": "un Xiaomi"
+      },
+      "train": {
+        "a": "una marató",
+        "b": "un triatló",
+        "c": "una cursa de 10 km",
+        "d": "una sortida llarga amb bicicleta"
+      },
+      "grow": {
+        "a": "tomàquets",
+        "b": "roses",
+        "c": "herbes aromàtiques",
+        "d": "bitxos"
       }
     }
   },

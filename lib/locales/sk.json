@@ -3569,10 +3569,12 @@
       "commute": "Dojazd do práce: {blank}",
       "club": "Fandím tímu {blank}",
       "travel": "Cieľ cesty: {blank}",
-      "workIn": "Oblasť alebo miesto práce: {blank}",
-      "from": "Miesto pôvodu: {blank}",
-      "rent": "Miesto môjho nájomného bývania: {blank}",
-      "own": "Miesto, kde mám vlastný domov: {blank}"
+      "have": "Doma chovám {blank}",
+      "drive": "Jazdím {blank}",
+      "fly": "Najčastejšie lietam so spoločnosťou {blank}",
+      "phone": "Môj telefón je {blank}",
+      "train": "Trénujem na {blank}",
+      "grow": "Pestujem {blank}"
     },
     "starterHint": "Vloží začiatok vety, ktorú potom môžete dokončiť.",
     "starterEnds": {
@@ -3606,29 +3608,41 @@
         "c": "Kapské Mesto",
         "d": "Mexiko"
       },
-      "workIn": {
-        "a": "zdravotníctvo",
-        "b": "stavebníctvo",
-        "c": "Košice",
-        "d": "školstvo"
+      "have": {
+        "a": "psa",
+        "b": "mačku",
+        "c": "dva králiky",
+        "d": "akvarijné rybičky"
       },
-      "from": {
-        "a": "Banská Bystrica",
-        "b": "Trenčín",
-        "c": "Michalovce",
-        "d": "Levoča"
+      "drive": {
+        "a": "elektromobilom",
+        "b": "dodávkou",
+        "c": "motorkou",
+        "d": "obytným autom"
       },
-      "rent": {
-        "a": "Bratislava",
-        "b": "Brno",
-        "c": "Žilina",
-        "d": "Nitra"
+      "fly": {
+        "a": "Lufthansa",
+        "b": "Wizz Air",
+        "c": "Emirates",
+        "d": "Austrian Airlines"
       },
-      "own": {
-        "a": "Trnava",
-        "b": "Prešov",
-        "c": "Poprad",
-        "d": "Zvolen"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratón",
+        "b": "triatlon",
+        "c": "beh na 10 km",
+        "d": "dlhú cyklotúru"
+      },
+      "grow": {
+        "a": "paradajky",
+        "b": "ruže",
+        "c": "bylinky",
+        "d": "čili papričky"
       }
     }
   },

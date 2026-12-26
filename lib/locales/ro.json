@@ -3498,10 +3498,12 @@
       "commute": "Cum ajung la muncă: {blank}",
       "club": "Țin cu {blank}",
       "travel": "Călătoresc în {blank}",
-      "workIn": "Lucrez în {blank}",
-      "from": "Sunt din {blank}",
-      "rent": "Închiriez o locuință în {blank}",
-      "own": "Am o casă proprie în {blank}"
+      "have": "Animale de companie: {blank}",
+      "drive": "Conduc {blank}",
+      "fly": "Zbor des cu {blank}",
+      "phone": "Telefonul meu este {blank}",
+      "train": "Mă antrenez pentru {blank}",
+      "grow": "Cultiv {blank}"
     },
     "starterHint": "Completează începutul ca să poți termina propoziția",
     "starterEnds": {
@@ -3535,29 +3537,41 @@
         "c": "Spania",
         "d": "Austria"
       },
-      "workIn": {
-        "a": "sănătate",
-        "b": "construcții",
-        "c": "educație",
-        "d": "Craiova"
+      "have": {
+        "a": "un câine",
+        "b": "o pisică",
+        "c": "doi iepuri",
+        "d": "un acvariu cu pești"
       },
-      "from": {
-        "a": "Brașov",
-        "b": "Iași",
-        "c": "Oradea",
-        "d": "Suceava"
+      "drive": {
+        "a": "o mașină electrică",
+        "b": "o dubă",
+        "c": "o motocicletă",
+        "d": "o autorulotă"
       },
-      "rent": {
-        "a": "Constanța",
-        "b": "Timișoara",
-        "c": "Ploiești",
-        "d": "Cluj-Napoca"
+      "fly": {
+        "a": "Wizz Air",
+        "b": "Tarom",
+        "c": "Lufthansa",
+        "d": "Ryanair"
       },
-      "own": {
-        "a": "Sibiu",
-        "b": "Galați",
-        "c": "Pitești",
-        "d": "Bistrița"
+      "phone": {
+        "a": "un iPhone",
+        "b": "un Samsung",
+        "c": "un Pixel",
+        "d": "un Xiaomi"
+      },
+      "train": {
+        "a": "un maraton",
+        "b": "un triatlon",
+        "c": "o cursă de 10 km",
+        "d": "o cursă lungă cu bicicleta"
+      },
+      "grow": {
+        "a": "roșii",
+        "b": "trandafiri",
+        "c": "plante aromatice",
+        "d": "ardei iute"
       }
     }
   },

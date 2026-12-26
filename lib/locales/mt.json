@@ -3640,10 +3640,12 @@
       "commute": "Il-mezz tat-trasport tiegħi: {blank}",
       "club": "It-tim li nappoġġja: {blank}",
       "travel": "Se nivvjaġġa lejn {blank}",
-      "workIn": "Il-qasam jew il-post tax-xogħol tiegħi: {blank}",
-      "from": "Jien minn {blank}",
-      "rent": "Il-lokalità tad-dar li nikri: {blank}",
-      "own": "Il-lokalità tad-dar li nippossjedi: {blank}"
+      "have": "L-annimali tad-dar tiegħi: {blank}",
+      "drive": "Insuq {blank}",
+      "fly": "Spiss insiefer ma’ {blank}",
+      "phone": "It-telefown tiegħi huwa {blank}",
+      "train": "Qed nitħarreġ għal {blank}",
+      "grow": "Inkabbar {blank}"
     },
     "starterHint": "Jimla l-bidu biex tkun tista' tlesti s-sentenza",
     "starterEnds": {
@@ -3677,29 +3679,41 @@
         "c": "Katanja",
         "d": "Brussell"
       },
-      "workIn": {
-        "a": "saħħa",
-        "b": "kostruzzjoni",
-        "c": "Ħal Qormi",
-        "d": "edukazzjoni"
+      "have": {
+        "a": "kelb",
+        "b": "qattus",
+        "c": "żewġ fniek",
+        "d": "akkwarju"
       },
-      "from": {
-        "a": "Birkirkara",
-        "b": "Għawdex",
-        "c": "Marsaskala",
-        "d": "Ħaż-Żebbuġ"
+      "drive": {
+        "a": "karozza elettrika",
+        "b": "vann",
+        "c": "mutur",
+        "d": "camper van"
       },
-      "rent": {
-        "a": "Tas-Sliema",
-        "b": "San Ġiljan",
-        "c": "Il-Gżira",
-        "d": "L-Imsida"
+      "fly": {
+        "a": "KM Malta Airlines",
+        "b": "Ryanair",
+        "c": "Emirates",
+        "d": "easyJet"
       },
-      "own": {
-        "a": "Il-Mosta",
-        "b": "In-Naxxar",
-        "c": "Ħ'Attard",
-        "d": "Iż-Żurrieq"
+      "phone": {
+        "a": "iPhone",
+        "b": "Samsung",
+        "c": "Pixel",
+        "d": "Xiaomi"
+      },
+      "train": {
+        "a": "maratona",
+        "b": "triathlon",
+        "c": "tellieqa ta’ 10K",
+        "d": "dawra twila bir-rota"
+      },
+      "grow": {
+        "a": "tadam",
+        "b": "ward",
+        "c": "ħxejjex aromatiċi",
+        "d": "bżar jaħraq"
       }
     }
   },

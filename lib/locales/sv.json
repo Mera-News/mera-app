@@ -3427,10 +3427,12 @@
       "commute": "Mitt sätt att pendla: {blank}",
       "club": "Laget jag hejar på är {blank}",
       "travel": "Mitt resmål: {blank}",
-      "workIn": "Mitt arbetsområde eller min arbetsplats: {blank}",
-      "from": "Var jag kommer ifrån: {blank}",
-      "rent": "Var jag hyr mitt boende: {blank}",
-      "own": "Var jag äger mitt boende: {blank}"
+      "have": "Mina husdjur: {blank}",
+      "drive": "Jag kör {blank}",
+      "fly": "Jag flyger ofta med {blank}",
+      "phone": "Min telefon är {blank}",
+      "train": "Jag tränar inför {blank}",
+      "grow": "Jag odlar {blank}"
     },
     "starterHint": "Fyller i starten så att du kan avsluta meningen",
     "starterEnds": {
@@ -3464,29 +3466,41 @@
         "c": "Kapstaden",
         "d": "Mexico City"
       },
-      "workIn": {
-        "a": "sjukvård",
-        "b": "bygg",
-        "c": "utbildning",
-        "d": "Göteborg"
+      "have": {
+        "a": "en hund",
+        "b": "en katt",
+        "c": "två kaniner",
+        "d": "ett akvarium"
       },
-      "from": {
-        "a": "Luleå",
-        "b": "Kalmar",
-        "c": "Visby",
-        "d": "Malmö"
+      "drive": {
+        "a": "en elbil",
+        "b": "en skåpbil",
+        "c": "en motorcykel",
+        "d": "en husbil"
       },
-      "rent": {
-        "a": "Uppsala",
-        "b": "Linköping",
-        "c": "Örebro",
-        "d": "Sundsvall"
+      "fly": {
+        "a": "SAS",
+        "b": "Norwegian",
+        "c": "Ryanair",
+        "d": "Emirates"
       },
-      "own": {
-        "a": "Borås",
-        "b": "Västerås",
-        "c": "Jönköping",
-        "d": "Karlstad"
+      "phone": {
+        "a": "en iPhone",
+        "b": "en Samsung",
+        "c": "en Pixel",
+        "d": "en Xiaomi"
+      },
+      "train": {
+        "a": "ett maraton",
+        "b": "en triathlon",
+        "c": "ett 10 km-lopp",
+        "d": "en lång cykeltur"
+      },
+      "grow": {
+        "a": "tomater",
+        "b": "rosor",
+        "c": "örter",
+        "d": "chili"
       }
     }
   },

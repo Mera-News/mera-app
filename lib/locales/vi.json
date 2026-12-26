@@ -3404,10 +3404,12 @@
       "commute": "Phương tiện đi lại của tôi: {blank}",
       "club": "Đội bóng tôi hâm mộ là {blank}",
       "travel": "Tôi đang đi du lịch đến {blank}",
-      "workIn": "Lĩnh vực hoặc nơi làm việc của tôi: {blank}",
-      "from": "Tôi đến từ {blank}",
-      "rent": "Tôi thuê nhà ở {blank}",
-      "own": "Tôi có nhà riêng ở {blank}"
+      "have": "Thú cưng của tôi là {blank}",
+      "drive": "Xe của tôi là {blank}",
+      "fly": "Tôi thường bay với {blank}",
+      "phone": "Điện thoại của tôi là {blank}",
+      "train": "Tôi đang tập luyện cho {blank}",
+      "grow": "Tôi trồng {blank}"
     },
     "starterHint": "Điền phần đầu câu để bạn có thể hoàn thành câu",
     "starterEnds": {
@@ -3441,29 +3443,41 @@
         "c": "Bangkok",
         "d": "Tokyo"
       },
-      "workIn": {
-        "a": "y tế",
-        "b": "xây dựng",
-        "c": "Cần Thơ",
-        "d": "giáo dục"
+      "have": {
+        "a": "một con chó",
+        "b": "một con mèo",
+        "c": "hai con thỏ",
+        "d": "cá cảnh"
       },
-      "from": {
-        "a": "Huế",
-        "b": "Nam Định",
-        "c": "Thanh Hóa",
-        "d": "Vinh"
+      "drive": {
+        "a": "một chiếc ô tô điện",
+        "b": "một chiếc xe tải nhỏ",
+        "c": "một chiếc xe máy",
+        "d": "một chiếc xe cắm trại"
       },
-      "rent": {
-        "a": "Hà Nội",
-        "b": "Đà Nẵng",
-        "c": "Hải Phòng",
-        "d": "Vũng Tàu"
+      "fly": {
+        "a": "Vietnam Airlines",
+        "b": "Vietjet Air",
+        "c": "Singapore Airlines",
+        "d": "Cathay Pacific"
       },
-      "own": {
-        "a": "Biên Hòa",
-        "b": "Nha Trang",
-        "c": "Quy Nhơn",
-        "d": "Bắc Ninh"
+      "phone": {
+        "a": "một chiếc iPhone",
+        "b": "một chiếc Samsung",
+        "c": "một chiếc Pixel",
+        "d": "một chiếc Xiaomi"
+      },
+      "train": {
+        "a": "một giải marathon",
+        "b": "một cuộc thi ba môn phối hợp",
+        "c": "một giải chạy 10 km",
+        "d": "một chuyến đạp xe đường dài"
+      },
+      "grow": {
+        "a": "cà chua",
+        "b": "hoa hồng",
+        "c": "rau thơm",
+        "d": "ớt"
       }
     }
   },
