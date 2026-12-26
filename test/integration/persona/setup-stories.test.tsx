@@ -133,6 +133,8 @@ it.each([
     await view.rerender(tree([group(await idOf('Alpha story'), status, status === 'ready' ? ['a1'] : [])]));
     expect(await screen.findByTestId(testID)).toBeTruthy();
     if (line) expect(screen.getByText(line)).toBeTruthy();
+    // Never a promise of headlines above none.
+    expect(screen.queryByText(/A few headlines|Amazing/)).toBeNull();
     expect(header()).toHaveTextContent('Alpha story');
     expect(action).toMatchObject({ enabled: true });
 });

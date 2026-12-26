@@ -180,12 +180,8 @@ export function warmOnboardingModels(): void {
             }
             if (!(await builtInReady(language))) return;
             const name = SUPPORTED_LANGUAGES.find((l) => l.code === language)?.name ?? 'English';
-            // The follow completion is the first task a reader meets; Kev loads under useModelLifecycle.
-            const { system } = buildOnboardingPrompt(
-                { task: 'follow-complete', country: '', typed: '', picked: [], today: '' },
-                'device',
-                name,
-            );
+            // Naming what a typed story means is the first task a reader meets; Kev loads under useModelLifecycle.
+            const { system } = buildOnboardingPrompt({ task: 'follow-search', country: '', typed: '' }, 'device', name);
             prewarm(system);
         } catch (error) {
             logger.warn('[onboarding-ai] warm-up failed', { error: String(error) });
