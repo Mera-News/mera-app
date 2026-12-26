@@ -21,7 +21,7 @@ interface FirstLaunchTrackProps {
 type Step = 'language' | 'disclaimer';
 
 /** The welcome page is built this long after the language list, once that has settled. */
-const AHEAD_MS = 400;
+const AHEAD_MS = 150;
 
 /**
  * The first-launch track for a device with no remembered account: the language
@@ -77,10 +77,12 @@ export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, on
                     <DisclaimerStage key={`${i18n.language}-${visit}`} playing={step === 'disclaimer'} canUsePhone={canUsePhone} onSignedIn={onSignedIn} />
                 </View>
             ) : null}
-            {/* Covered, not hidden: Android draws nothing for a view at opacity 0. */}
-            <Appear show={step === 'language'} style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]}>
-                <LanguageStage canUsePhone={canUsePhone} onContinue={proceed} starting={starting} />
-            </Appear>
+            {/* Covered, not hidden: Android draws nothing for a view at opacity 0. Gone at once: a fade would hold up the film. */}
+            {step === 'language' ? (
+                <Appear style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]}>
+                    <LanguageStage canUsePhone={canUsePhone} onContinue={proceed} starting={starting} />
+                </Appear>
+            ) : null}
         </View>
     );
 }

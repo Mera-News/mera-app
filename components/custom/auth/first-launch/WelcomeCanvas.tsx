@@ -10,11 +10,10 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { APEX_Y, HEX_D, SPOTLIGHT_D } from '@/components/custom/mera-logo-geometry';
 
 import {
-    barAt, cameraAt, during, emptyField, END_MS, FIELD_SHAPES, fieldAt, GREY, GRID, IN_OUT, LIT_HOP, LIT_LENGTH, LIT_PATH, LOOK_DEG, lookAt, LOOP_MS, mix,
-    OPEN_AT, OUT, penAt, penWidth, placed, pointAt, REST_MS, squircle, TILE, tileHalf, WHITE, writtenAt, type Field, type Route, type Scene,
+    barAt, cameraAt, during, emptyField, END_MS, FIELD_SHAPES, fieldAt, FPS, GREY, GRID, IN_OUT, LIT_HOP, LIT_LENGTH, LIT_PATH, LOOK_DEG, lookAt, LOOP_MS, mix,
+    OPEN_AT, OUT, penAt, penWidth, placed, pointAt, REST_MS, squircle, TILE, tileHalf, WARM_UP, WHITE, writtenAt, type Field, type Route, type Scene,
 } from './welcome-film';
 
-const FPS = 60;
 /** The sprites: each field shape once, white, this many pixels to a unit. */
 const SPRITE = 96, CELL = 120;
 
@@ -232,6 +231,7 @@ export default memo(function WelcomeCanvas({ clock, drawn, scene, route, ink, pi
                     b = newBuffers();
                     buffers.set(b);
                 }
+                if (frame < 0) drawFilm(canvas, scene, route, kit, b, WARM_UP[WARM_UP.length + frame] ?? 0);
                 drawFilm(canvas, scene, route, kit, b, (frame * 1000) / FPS);
                 drawn.set(true);
             } catch {

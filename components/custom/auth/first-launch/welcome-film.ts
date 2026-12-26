@@ -9,6 +9,13 @@ import { APEX_Y, CARD_PITCH, CARD_ROWS, DOT, STILL_CARD_COLUMNS } from '@/compon
 
 /** The film's end, then one seamless loop. */
 export const END_MS = 5000;
+export const FPS = 60;
+/**
+ * Moments of the film that between them use every shader it needs. The clock begins one frame below zero for
+ * each, and there the canvas draws the moment under the first picture, which hides it. Metal compiles a shader
+ * on the main thread, half a second for the first ones: so it does that before the film and not in it.
+ */
+export const WARM_UP = [100, 400, 1500, 2000, 2700, 3200, 3900, 4800];
 export const LOOP_MS = 8000;
 /** The button and the legal lines answer from here. */
 export const BUTTON_MS = 4000;

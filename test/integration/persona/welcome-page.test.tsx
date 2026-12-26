@@ -10,7 +10,7 @@ import * as Reanimated from 'react-native-reanimated';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import DisclaimerStage from '@/components/custom/auth/first-launch/DisclaimerStage';
-import { lineWritten, routeOf, sceneOf } from '@/components/custom/auth/first-launch/welcome-film';
+import { lineWritten, routeOf, sceneOf, WARM_UP } from '@/components/custom/auth/first-launch/welcome-film';
 import * as motionGate from '@/lib/motion-gate';
 import { initI18nEn, setAppState, useFakeClock } from '@/test/helpers';
 
@@ -56,8 +56,14 @@ const play = (ms: number) =>
         for (let left = ms; left > 0 && running; left -= 50) frame({ timeSincePreviousFrame: Math.min(50, left) });
     });
 
+/** Frames of this length: how the page sees that its first picture is up, or that the screen still waits for it. */
+const ticks = (count: number, ms = 16) =>
+    act(async () => {
+        for (let n = 0; n < count && running; n++) frame({ timeSincePreviousFrame: ms });
+    });
+
 /** Opens the page and gives it an iPhone's layout, which Jest does not compute. */
-async function open({ canUsePhone = true, playing = true } = {}) {
+async function open({ canUsePhone = true, playing = true, shown = true } = {}) {
     await render(<DisclaimerStage playing={playing} canUsePhone={canUsePhone} onSignedIn={jest.fn()} />);
     const lay = (props: Record<string, unknown>, y: number, height: number) =>
         (props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { x: 0, y, width: 402, height } } });
@@ -69,6 +75,8 @@ async function open({ canUsePhone = true, playing = true } = {}) {
         lay(screen.getByTestId('welcome-button', hidden).props, 772, 52);
         title().props.onTextLayout({ nativeEvent: { lines: [{ y: 0, height: 48, width: 341 }] } });
     });
+    // Up to the film's first moment. Before its turn the page warms the canvas up as well.
+    if (shown) await ticks(playing ? 2 : WARM_UP.length + 1);
 }
 
 it('plays, answers from the fourth second, and goes on over the finished icon', async () => {
@@ -100,8 +108,12 @@ it('the status bar is light for as long as the tile is under it, however late th
     expect(screen.queryByTestId('status-bar-light')).toBeNull();
 });
 
-it('built ahead, it waits: no film, no timer, no status bar, until its turn', async () => {
-    await open({ playing: false });
+it('built ahead, it warms up and waits: no film, no timer, no status bar, until its turn', async () => {
+    await open({ playing: false, shown: false });
+    expect(running).toBe(true);
+    await ticks(WARM_UP.length);
+    expect(running).toBe(true);
+    await ticks(1);
     await wait(10_000);
     expect(running).toBe(false);
     expect(screen.queryByTestId('status-bar-light')).toBeNull();
@@ -125,6 +137,17 @@ it('with no frame drawn the film does not move, and the still page and its butto
     expect(screen.getByTestId('consent-accept')).toBeTruthy();
     expect(screen.getByTestId('welcome-still', hidden)).toBeTruthy();
     expect(screen.queryByTestId('welcome-canvas', hidden)).toBeNull();
+});
+
+it('the film does not run on while the screen still waits for its first picture', async () => {
+    await open({ shown: false });
+    await ticks(20, 400);
+    expect(screen.queryByTestId('consent-accept')).toBeNull();
+    await ticks(1);
+    await play(3950);
+    expect(screen.queryByTestId('consent-accept')).toBeNull();
+    await play(50);
+    expect(screen.getByTestId('consent-accept')).toBeTruthy();
 });
 
 it('a film that stalls on the way goes to its end', async () => {
@@ -197,6 +220,22 @@ it('every moving style reads the clock itself', async () => {
     spy.mockRestore();
 });
 
+it('from the tap to the title no view changes: one that does holds up the canvas on iOS', async () => {
+    const styles = jest.spyOn(Reanimated, 'useAnimatedStyle');
+    await open();
+    await play(50);
+    const seen = () => JSON.stringify(styles.mock.calls.map(([updater]) => (updater as () => unknown)()));
+    const first = seen(), renders = styles.mock.calls.length;
+    for (let at = 0; at < 2000; at += 50) {
+        await play(50);
+        expect(seen()).toBe(first);
+    }
+    expect(styles.mock.calls).toHaveLength(renders);
+    await play(400);
+    expect(seen()).not.toBe(first);
+    styles.mockRestore();
+});
+
 it('draws a tile over the whole page first, and the app icon alone at the end', () => {
     const { Skia } = require('@shopify/react-native-skia');
     const { drawFilm, kitOf, newBuffers } = require('@/components/custom/auth/first-launch/WelcomeCanvas');
@@ -204,10 +243,15 @@ it('draws a tile over the whole page first, and the app icon alone at the end', 
         const scene = sceneOf({ width: 402, height: 874, safeTop: 62, rtl, area: 430, title: { top: 430, height: 48, width: 341 }, button: { top: 772, height: 52, width: 362 } });
         const route = routeOf(scene), kit = kitOf(scene, route, '#FFFFFF', '#FFFFFF'), buffers = newBuffers();
         const surface = Skia.Surface.Make(402, 874)!;
-        const at = (clock: number) => {
+        const seen = (...clocks: number[]): Uint8Array => {
             surface.getCanvas().clear(Skia.Color('transparent'));
-            drawFilm(surface.getCanvas(), scene, route, kit, buffers, clock);
-            const pixels = surface.makeImageSnapshot().readPixels()!;
+            for (const clock of clocks) drawFilm(surface.getCanvas(), scene, route, kit, buffers, clock);
+            return surface.makeImageSnapshot().readPixels()!;
+        };
+        // What warms the canvas up does not show.
+        for (const moment of WARM_UP) expect(Buffer.compare(seen(moment, 0), seen(0))).toBe(0);
+        const at = (clock: number) => {
+            const pixels = seen(clock);
             return (x: number, y: number) => Array.from(pixels.slice((y * 402 + x) * 4, (y * 402 + x) * 4 + 4));
         };
         const first = at(0), pill = at(4000), loop = at(9000), again = at(17000);

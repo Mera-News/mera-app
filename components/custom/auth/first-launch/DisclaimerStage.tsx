@@ -24,8 +24,8 @@ import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { signInWithPhone, type DeviceSignInSuccess } from '../useAuthScreen';
 import type WelcomeCanvas from './WelcomeCanvas';
 import {
-    barAt, BUTTON_MS, cameraAt, DRAWING, during, END_MS, lineWritten, OPEN_AT, routeOf, sceneOf, sinking, STATUS_BAR_CLEAR_MS, TILE, tileHalf, titleDrop,
-    titleSlide, WHITE, writtenAt, type Scene,
+    barAt, BUTTON_MS, cameraAt, DRAWING, during, END_MS, FPS, lineWritten, OPEN_AT, routeOf, sceneOf, sinking, STATUS_BAR_CLEAR_MS, TILE, tileHalf, titleDrop,
+    titleSlide, WARM_UP, WHITE, writtenAt, type Scene,
 } from './welcome-film';
 import WelcomeStill, { WelcomeStart } from './WelcomeStill';
 
@@ -87,7 +87,7 @@ const loadCanvas = () => (require('./welcome-canvas-loader') as { default: typeo
  * Meet Mera and agree. The welcome film (welcome-film.ts: a line draws the news, the title and the app
  * icon) plays once and goes on as a quiet loop behind the page's own live text. The text is laid out from
  * the first frame in its final place; the film only uncovers it. Everything the page does goes by the film's
- * one clock, which starts once the first frame is drawn; a film that does not start, or stalls, gives way to
+ * one clock, which starts once the first frame is on screen; a film that does not start, or stalls, gives way to
  * the still page, so it never holds the reader. A tap goes to the end;
  * a screen reader starts there; Reduce Motion, Lite and a phone where Skia does not draw get the finished
  * still picture. "I agree" is the phone sign-in (signInWithPhone) with its working, retry, not-bound and
@@ -114,12 +114,15 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     const [ended, setEnded] = useState(!live);
     const [open, setOpen] = useState(!live);
     const [onTile, setOnTile] = useState(live);
-    const [begun, setBegun] = useState(false);
-    const clock = useSharedValue(live ? 0 : END_MS);
+    const begun = useRef(false);
+    const clock = useSharedValue(live ? (-WARM_UP.length * 1000) / FPS : END_MS);
     // What the page's own views go by: one frame behind the clock, as the canvas is on screen one frame later
     // than they are. It stops at the end of the film, so their styles rest while the loop goes on.
     const film = useSharedValue(live ? 0 : END_MS);
     const drawn = useSharedValue(false);
+    // Drawn is not on screen: the first drawings, with their shaders, can block the main thread for a second.
+    const shown = useSharedValue(false);
+    const [ready, setReady] = useState(false);
 
     const finish = useCallback(() => {
         clock.set(END_MS);
@@ -130,7 +133,7 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     }, [clock, film]);
     const fail = useCallback(() => setFilm(null), []);
     const cue = useCallback((at: number) => {
-        if (at === 0) setBegun(true);
+        if (at === 0) begun.current = true;
         else if (at === STATUS_BAR_CLEAR_MS) setOnTile(false);
         else if (at === BUTTON_MS) setOpen(true);
         else setEnded(true);
@@ -147,9 +150,12 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     }, [live, playing, finish]);
     useEffect(() => {
         if (!live || !playing || !active || ended) return;
-        const late = begun ? setTimeout(finish, BUTTON_MS + PATIENCE_MS) : setTimeout(fail, PATIENCE_MS);
+        let late = setTimeout(() => {
+            if (begun.current) late = setTimeout(finish, BUTTON_MS);
+            else fail();
+        }, PATIENCE_MS);
         return () => clearTimeout(late);
-    }, [live, playing, active, ended, begun, finish, fail]);
+    }, [live, playing, active, ended, finish, fail]);
 
     // ── Where things stand, once laid out ───────────────────────────────────
     const [boxes, setBoxes] = useState<Partial<Record<Part, Box>>>({});
@@ -187,16 +193,28 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     );
     const wordsEnd = words ? words.y + words.height : 0;
 
-    // ── The clock: runs only while this page is in front, and stops with it ─
+    // ── The clock: runs only while this page is in front, or is getting its first frame up under the list ─
     const frames = useFrameCallback(({ timeSincePreviousFrame }) => {
-        if (!drawn.get()) return;
+        if (!shown.get()) {
+            if (!drawn.get()) return;
+            const left = clock.get();
+            // One moment of the warm-up a frame; a tap does not wait for the rest of them.
+            if (left < 0) clock.set(playing ? 0 : Math.min(0, left + 1000 / FPS));
+            // Frames in step again after the drawing: it is up. The film starts with the next.
+            else if (timeSincePreviousFrame !== null && timeSincePreviousFrame < 50) {
+                shown.set(true);
+                scheduleOnRN(setReady, true);
+            }
+            return;
+        }
+        if (!playing) return;
         const was = clock.get(), at = was + Math.min(100, timeSincePreviousFrame ?? 16);
         clock.set(at);
-        film.set(Math.min(END_MS, was));
+        film.set(Math.min(END_MS, Math.max(was, at - 17)));
         if (was === 0) scheduleOnRN(cue, 0);
         for (const time of CUES) if (was < time && at >= time) scheduleOnRN(cue, time);
     }, false);
-    const running = playing && live && active && route !== null;
+    const running = (playing || !ready) && live && active && route !== null;
     useEffect(() => {
         frames.setActive(running);
         return () => frames.setActive(false);
@@ -205,7 +223,11 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     // ── How the film uncovers the text ──────────────────────────────────────
     // Every style reads the clock in its own body: Reanimated does not see a shared value through a helper.
     // Only opacity and transform: a layout property waits for React's own commits, and the film does not.
-    const startStyle = useAnimatedStyle(() => ({ opacity: film.get() < 100 ? 1 : 0 }));
+    // From the tap to the title no view changes: one that does while the canvas plays holds up the picture on
+    // iOS, by a third of a second at a time. So the drawn start goes as soon as the canvas has its own, before
+    // the tap as a rule, and the ground under both goes with the title.
+    const groundStyle = useAnimatedStyle(() => ({ opacity: !pen || film.get() < pen.times[0] + 100 ? 1 : 0 }));
+    const startStyle = useAnimatedStyle(() => ({ opacity: shown.get() ? 0 : 1 }));
     const wordsWindow = useAnimatedStyle(() => {
         const at = film.get();
         if (at >= END_MS) return { opacity: 1, transform: [{ translateY: 0 }] };
@@ -294,8 +316,8 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
                 <Pressable testID="welcome-page" accessible={false} disabled={ended} onPress={finish} style={[styles.root, { paddingBottom: insets.bottom + 16 }]}>
                     {/* The first frame, until the canvas has taken over from it. */}
                     {live && !ended ? (
-                        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: TILE }, startStyle]}>
-                            {scene ? <WelcomeStart scene={scene} /> : null}
+                        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: TILE }, groundStyle]}>
+                            <Animated.View style={[StyleSheet.absoluteFill, startStyle]}>{scene ? <WelcomeStart scene={scene} /> : null}</Animated.View>
                         </Animated.View>
                     ) : null}
                     <View testID="welcome-area" onLayout={measure('area')} style={[styles.area, { maxHeight: DRAWING.height * Math.min(MAX_SCALE, screen.width / DRAWING.width) }]} />
