@@ -6,8 +6,9 @@
 // renders, so a killed app woken headless by the OS would otherwise find its tasks undefined, and
 // expo-task-manager unregisters an undefined task. Metro resolves this file from "main" when the
 // bundle is built, so a change here ships by OTA.
-import { lendNativeX25519 } from './lib/app-host';
+import { lendNativeSecp256k1, lendNativeX25519 } from './lib/app-host';
 import './lib/background/define-tasks';
 import 'expo-router/entry';
 
 lendNativeX25519();
+lendNativeSecp256k1();

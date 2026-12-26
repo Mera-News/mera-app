@@ -24,6 +24,11 @@ other dependencies are distributed under permissive licenses (MIT, ISC,
 BSD-2-Clause, BSD-3-Clause) that require no additional notice beyond their
 own bundled license text in node_modules.
 
+libsecp256k1
+  Bundled, unmodified, in modules/mera-x25519/ios/secp256k1 and compiled into the
+  app. Copyright (c) 2013 Pieter Wuille, MIT License. The licence text is in that
+  folder's COPYING file.
+
 node-forge
   Licensed under "(BSD-3-Clause OR GPL-2.0)". This project elects to use
   node-forge under the BSD-3-Clause license.

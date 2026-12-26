@@ -261,3 +261,40 @@ export function lendNativeX25519(): void {
     // The module refused the vector: JS keeps answering.
   }
 }
+
+/**
+ * Off until the native secp256k1 has run on real phones: a crash in C at launch could not be repaired by an
+ * over-the-air update. While false nothing calls it, and Android does not load its library. Turning it on
+ * needs only this constant, so an over-the-air update can do it.
+ */
+export const REDPILL_NATIVE: boolean = false;
+
+/**
+ * The same for secp256k1, the RedPill envelope's curve: the module's bundled libsecp256k1 (mera_secp256k1.c)
+ * is lent once it has answered Wycheproof's ecdh_secp256k1_test case 1 correctly, y included.
+ */
+export function lendNativeSecp256k1(on = REDPILL_NATIVE): void {
+  if (!on) return;
+  try {
+    const native: { secp256k1(secret: Uint8Array, publicKey: Uint8Array): Uint8Array } | null =
+      require('expo-modules-core').requireOptionalNativeModule('MeraX25519');
+    if (!native) return;
+    const { bytesToHex, hexToBytes, setNativeSecp256k1 } =
+      require('@/lib/e2ee/e2ee-crypto') as typeof import('@/lib/e2ee/e2ee-crypto');
+    const secp256k1 = (secret: Uint8Array, publicKey: Uint8Array) => native.secp256k1(secret, publicKey);
+    const answer = secp256k1(
+      hexToBytes('f4b7ff7cccc98813a69fae3df222bfe3f4e28f764bf91b4a10d8096ce446b254'),
+      hexToBytes(
+        '04d8096af8a11e0b80037e1ee68246b5dcbb0aeb1cf1244fd767db80f3fa27da2b396812ea1686e7472e9692eaf3e958e50e9500d3b4c77243db1f2acd67ba9cc4',
+      ),
+    );
+    if (
+      bytesToHex(answer) ===
+      '04544dfae22af6af939042b1d85b71a1e49e9a5614123c4d6ad0c8af65baf87d650cc66ebf9eac44ef70ba76e9017c83afd19f6b7f522c60d76eed90b8a46ae738'
+    ) {
+      setNativeSecp256k1(secp256k1);
+    }
+  } catch {
+    // The module refused the vector, or an older build has only X25519: JS keeps answering.
+  }
+}
