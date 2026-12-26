@@ -710,7 +710,9 @@
         "sentence": "Lakóhelyem: {blank}",
         "field": "Ország",
         "noMatch": "Nincs ilyen ország",
-        "saveFailed": "Nem sikerült menteni az országodat. Próbáld újra."
+        "saveFailed": "Nem sikerült menteni az országodat. Próbáld újra.",
+        "townField": "Város vagy ország",
+        "townNoMatch": "Nincs ilyen város vagy ország"
       },
       "follow": {
         "sentence": "Szeretném követni: {blank}",

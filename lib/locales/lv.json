@@ -736,7 +736,9 @@
         "sentence": "Kur es dzīvoju: {blank}",
         "field": "Valsts",
         "noMatch": "Valsts nav atrasta",
-        "saveFailed": "Nevarēja saglabāt tavu valsti. Mēģini vēlreiz."
+        "saveFailed": "Nevarēja saglabāt tavu valsti. Mēģini vēlreiz.",
+        "townField": "Pilsēta vai valsts",
+        "townNoMatch": "Pilsēta vai valsts nav atrasta"
       },
       "follow": {
         "sentence": "Es gribu sekot {blank}",

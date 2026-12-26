@@ -331,7 +331,9 @@
         "sentence": "我住在{blank}",
         "field": "国家",
         "noMatch": "未找到国家",
-        "saveFailed": "无法保存你的国家。请再试一次。"
+        "saveFailed": "无法保存你的国家。请再试一次。",
+        "townField": "城市或国家",
+        "townNoMatch": "未找到城市或国家"
       },
       "follow": {
         "sentence": "我想关注{blank}",

@@ -800,7 +800,9 @@
         "sentence": "Áit a bhfuil mo chónaí: {blank}",
         "field": "Tír",
         "noMatch": "Níor aimsíodh tír",
-        "saveFailed": "Níorbh fhéidir do thír a shábháil. Bain triail eile as."
+        "saveFailed": "Níorbh fhéidir do thír a shábháil. Bain triail eile as.",
+        "townField": "Baile nó tír",
+        "townNoMatch": "Níor aimsíodh baile ná tír"
       },
       "follow": {
         "sentence": "Ba mhaith liom leanúint {blank}",

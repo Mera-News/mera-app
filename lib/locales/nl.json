@@ -343,7 +343,9 @@
         "sentence": "Ik woon in {blank}",
         "field": "Land",
         "noMatch": "Geen land gevonden",
-        "saveFailed": "Je land kon niet worden opgeslagen. Probeer het opnieuw."
+        "saveFailed": "Je land kon niet worden opgeslagen. Probeer het opnieuw.",
+        "townField": "Plaats of land",
+        "townNoMatch": "Geen plaats of land gevonden"
       },
       "follow": {
         "sentence": "Ik wil {blank} volgen",

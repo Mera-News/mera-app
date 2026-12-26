@@ -710,7 +710,9 @@
         "sentence": "Jag bor i {blank}",
         "field": "Land",
         "noMatch": "Inget land hittades",
-        "saveFailed": "Kunde inte spara ditt land. Försök igen."
+        "saveFailed": "Kunde inte spara ditt land. Försök igen.",
+        "townField": "Stad eller land",
+        "townNoMatch": "Ingen stad eller något land hittades"
       },
       "follow": {
         "sentence": "Jag vill följa {blank}",

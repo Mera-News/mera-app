@@ -397,7 +397,9 @@
         "sentence": "Miejsce zamieszkania: {blank}",
         "field": "Kraj",
         "noMatch": "Nie znaleziono kraju",
-        "saveFailed": "Nie udało się zapisać Twojego kraju. Spróbuj ponownie."
+        "saveFailed": "Nie udało się zapisać Twojego kraju. Spróbuj ponownie.",
+        "townField": "Miasto lub kraj",
+        "townNoMatch": "Nie znaleziono miasta ani kraju"
       },
       "follow": {
         "sentence": "Chcę śledzić {blank}",

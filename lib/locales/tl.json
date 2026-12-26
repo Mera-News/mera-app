@@ -710,7 +710,9 @@
         "sentence": "Nakatira ako sa {blank}",
         "field": "Bansa",
         "noMatch": "Walang nahanap na bansa",
-        "saveFailed": "Hindi na-save ang bansa mo. Subukan ulit."
+        "saveFailed": "Hindi na-save ang bansa mo. Subukan ulit.",
+        "townField": "Bayan o bansa",
+        "townNoMatch": "Walang nahanap na bayan o bansa"
       },
       "follow": {
         "sentence": "Gusto kong sundan ang {blank}",

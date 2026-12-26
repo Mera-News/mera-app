@@ -740,7 +740,9 @@
         "sentence": "Gdje živim: {blank}",
         "field": "Država",
         "noMatch": "Nije pronađena država",
-        "saveFailed": "Nije moguće spremiti tvoju državu. Pokušaj ponovno."
+        "saveFailed": "Nije moguće spremiti tvoju državu. Pokušaj ponovno.",
+        "townField": "Mjesto ili država",
+        "townNoMatch": "Nije pronađeno nijedno mjesto ni država"
       },
       "follow": {
         "sentence": "Želim pratiti {blank}",

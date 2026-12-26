@@ -710,7 +710,9 @@
         "sentence": "Mwen rete nan {blank}",
         "field": "Peyi",
         "noMatch": "Pa jwenn okenn peyi",
-        "saveFailed": "Pa t ka sove peyi ou an. Eseye ankò."
+        "saveFailed": "Pa t ka sove peyi ou an. Eseye ankò.",
+        "townField": "Vil oswa peyi",
+        "townNoMatch": "Pa jwenn okenn vil oswa peyi"
       },
       "follow": {
         "sentence": "Mwen vle swiv {blank}",

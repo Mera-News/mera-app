@@ -710,7 +710,9 @@
         "sentence": "Ek woon in {blank}",
         "field": "Land",
         "noMatch": "Geen land gevind nie",
-        "saveFailed": "Kon nie jou land stoor nie. Probeer weer."
+        "saveFailed": "Kon nie jou land stoor nie. Probeer weer.",
+        "townField": "Dorp of land",
+        "townNoMatch": "Geen dorp of land gevind nie"
       },
       "follow": {
         "sentence": "Ek wil {blank} volg",

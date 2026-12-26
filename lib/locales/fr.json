@@ -362,7 +362,9 @@
         "sentence": "Lieu de résidence : {blank}",
         "field": "Pays",
         "noMatch": "Aucun pays trouvé",
-        "saveFailed": "Impossible d'enregistrer votre pays. Réessayez."
+        "saveFailed": "Impossible d'enregistrer votre pays. Réessayez.",
+        "townField": "Ville ou pays",
+        "townNoMatch": "Aucune ville ni aucun pays trouvé"
       },
       "follow": {
         "sentence": "Je veux suivre {blank}",

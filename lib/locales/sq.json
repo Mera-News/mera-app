@@ -710,7 +710,9 @@
         "sentence": "Jetoj në {blank}",
         "field": "Vendi",
         "noMatch": "Nuk u gjet asnjë vend",
-        "saveFailed": "Nuk mundëm ta ruajmë vendin tënd. Provo përsëri."
+        "saveFailed": "Nuk mundëm ta ruajmë vendin tënd. Provo përsëri.",
+        "townField": "Qyteti ose vendi",
+        "townNoMatch": "Nuk u gjet asnjë qytet ose vend"
       },
       "follow": {
         "sentence": "Dua të ndjek {blank}",

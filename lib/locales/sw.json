@@ -710,7 +710,9 @@
         "sentence": "Ninaishi {blank}",
         "field": "Nchi",
         "noMatch": "Hakuna nchi iliyopatikana",
-        "saveFailed": "Imeshindwa kuhifadhi nchi yako. Jaribu tena."
+        "saveFailed": "Imeshindwa kuhifadhi nchi yako. Jaribu tena.",
+        "townField": "Mji au nchi",
+        "townNoMatch": "Hakuna mji au nchi iliyopatikana"
       },
       "follow": {
         "sentence": "Nataka kufuatilia {blank}",

@@ -826,7 +826,9 @@
         "sentence": "Rwy'n byw yn y wlad hon: {blank}",
         "field": "Gwlad",
         "noMatch": "Ni chafwyd hyd i wlad",
-        "saveFailed": "Methu cadw eich gwlad. Rhowch gynnig arall arni."
+        "saveFailed": "Methu cadw eich gwlad. Rhowch gynnig arall arni.",
+        "townField": "Tref neu wlad",
+        "townNoMatch": "Ni chafwyd hyd i dref na gwlad"
       },
       "follow": {
         "sentence": "Rwyf eisiau dilyn {blank}",

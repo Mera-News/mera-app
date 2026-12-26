@@ -331,7 +331,9 @@
         "sentence": "Saya tinggal di {blank}",
         "field": "Negara",
         "noMatch": "Negara tidak ditemukan",
-        "saveFailed": "Tidak dapat menyimpan negara Anda. Coba lagi."
+        "saveFailed": "Tidak dapat menyimpan negara Anda. Coba lagi.",
+        "townField": "Kota atau negara",
+        "townNoMatch": "Kota atau negara tidak ditemukan"
       },
       "follow": {
         "sentence": "Saya ingin mengikuti {blank}",

@@ -710,7 +710,9 @@
         "sentence": "Ég bý í: {blank}",
         "field": "Land",
         "noMatch": "Ekkert land fannst",
-        "saveFailed": "Tókst ekki að vista landið þitt. Reyndu aftur."
+        "saveFailed": "Tókst ekki að vista landið þitt. Reyndu aftur.",
+        "townField": "Bær eða land",
+        "townNoMatch": "Hvorki bær né land fannst"
       },
       "follow": {
         "sentence": "Ég vil fylgjast með {blank}",

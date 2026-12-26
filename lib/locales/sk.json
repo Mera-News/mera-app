@@ -770,7 +770,9 @@
         "sentence": "Kde bývam: {blank}",
         "field": "Krajina",
         "noMatch": "Krajina sa nenašla",
-        "saveFailed": "Vašu krajinu sa nepodarilo uložiť. Skúste to znova."
+        "saveFailed": "Vašu krajinu sa nepodarilo uložiť. Skúste to znova.",
+        "townField": "Mesto alebo krajina",
+        "townNoMatch": "Nenašlo sa žiadne mesto ani krajina"
       },
       "follow": {
         "sentence": "Chcem sledovať {blank}",

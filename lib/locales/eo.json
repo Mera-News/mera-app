@@ -710,7 +710,9 @@
         "sentence": "Mi loĝas en {blank}",
         "field": "Lando",
         "noMatch": "Neniu lando trovita",
-        "saveFailed": "Ne eblis konservi vian landon. Provu denove."
+        "saveFailed": "Ne eblis konservi vian landon. Provu denove.",
+        "townField": "Urbo aŭ lando",
+        "townNoMatch": "Neniu urbo aŭ lando trovita"
       },
       "follow": {
         "sentence": "Mi volas sekvi {blank}",

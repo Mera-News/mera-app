@@ -343,7 +343,9 @@
         "sentence": "Wo ich wohne: {blank}",
         "field": "Land",
         "noMatch": "Kein Land gefunden",
-        "saveFailed": "Dein Land konnte nicht gespeichert werden. Versuch es noch einmal."
+        "saveFailed": "Dein Land konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "townField": "Ort oder Land",
+        "townNoMatch": "Kein Ort oder Land gefunden"
       },
       "follow": {
         "sentence": "Ich möchte {blank} folgen",

@@ -362,7 +362,9 @@
         "sentence": "Vivo en {blank}",
         "field": "País",
         "noMatch": "No se encontró ningún país",
-        "saveFailed": "No pudimos guardar tu país. Inténtalo de nuevo."
+        "saveFailed": "No pudimos guardar tu país. Inténtalo de nuevo.",
+        "townField": "Ciudad o país",
+        "townNoMatch": "No se encontró ninguna ciudad ni ningún país"
       },
       "follow": {
         "sentence": "Quiero seguir {blank}",

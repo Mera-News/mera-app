@@ -331,7 +331,9 @@
         "sentence": "{blank}에 살아요",
         "field": "국가",
         "noMatch": "일치하는 국가가 없어요",
-        "saveFailed": "국가를 저장하지 못했어요. 다시 시도해 주세요."
+        "saveFailed": "국가를 저장하지 못했어요. 다시 시도해 주세요.",
+        "townField": "도시 또는 국가",
+        "townNoMatch": "일치하는 도시나 국가가 없어요"
       },
       "follow": {
         "sentence": "{blank} 팔로우하고 싶어요",

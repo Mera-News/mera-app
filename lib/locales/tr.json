@@ -343,7 +343,9 @@
         "sentence": "Yaşadığım yer: {blank}",
         "field": "Ülke",
         "noMatch": "Ülke bulunamadı",
-        "saveFailed": "Ülkeni kaydedemedik. Tekrar dene."
+        "saveFailed": "Ülkeni kaydedemedik. Tekrar dene.",
+        "townField": "Şehir veya ülke",
+        "townNoMatch": "Şehir veya ülke bulunamadı"
       },
       "follow": {
         "sentence": "Ben {blank} takip etmek istiyorum",

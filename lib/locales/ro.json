@@ -740,7 +740,9 @@
         "sentence": "Locuiesc în {blank}",
         "field": "Țară",
         "noMatch": "Nu am găsit nicio țară",
-        "saveFailed": "Nu am putut salva țara. Încearcă din nou."
+        "saveFailed": "Nu am putut salva țara. Încearcă din nou.",
+        "townField": "Oraș sau țară",
+        "townNoMatch": "Nu am găsit niciun oraș sau nicio țară"
       },
       "follow": {
         "sentence": "Vreau să urmăresc {blank}",

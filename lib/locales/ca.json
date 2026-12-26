@@ -740,7 +740,9 @@
         "sentence": "Lloc de residència: {blank}",
         "field": "País",
         "noMatch": "No s'ha trobat cap país",
-        "saveFailed": "No s'ha pogut desar el teu país. Torna-ho a provar."
+        "saveFailed": "No s'ha pogut desar el teu país. Torna-ho a provar.",
+        "townField": "Poble o país",
+        "townNoMatch": "No s'ha trobat cap poble ni país"
       },
       "follow": {
         "sentence": "Vull seguir {blank}",

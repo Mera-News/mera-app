@@ -332,7 +332,9 @@
         "sentence": "Tôi sống ở {blank}",
         "field": "Quốc gia",
         "noMatch": "Không tìm thấy quốc gia nào",
-        "saveFailed": "Ứng dụng chưa thể lưu quốc gia của bạn. Hãy thử lại."
+        "saveFailed": "Ứng dụng chưa thể lưu quốc gia của bạn. Hãy thử lại.",
+        "townField": "Thành phố hoặc quốc gia",
+        "townNoMatch": "Không tìm thấy thành phố hoặc quốc gia nào"
       },
       "follow": {
         "sentence": "Tôi muốn theo dõi {blank}",

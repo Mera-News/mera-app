@@ -710,7 +710,9 @@
         "sentence": "Minu elukoht: {blank}",
         "field": "Riik",
         "noMatch": "Riiki ei leitud",
-        "saveFailed": "Riigi salvestamine ei õnnestunud. Proovi uuesti."
+        "saveFailed": "Riigi salvestamine ei õnnestunud. Proovi uuesti.",
+        "townField": "Linn või riik",
+        "townNoMatch": "Linna ega riiki ei leitud"
       },
       "follow": {
         "sentence": "Tahan jälgida {blank}",

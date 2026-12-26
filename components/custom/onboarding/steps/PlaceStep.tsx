@@ -220,7 +220,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
                         setTyped(text);
                         setFocused(true);
                     }}
-                    fieldLabel={t('onboarding.v2.country.field')}
+                    fieldLabel={live ? t('onboarding.v2.country.townField') : t('onboarding.v2.country.field')}
                     autoCapitalize="words"
                     autoFocus={editing}
                     returnKeyType="done"
@@ -255,7 +255,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
             </Animated.View>
             {open ? (
                 <SuggestOverlay anchor={anchor} testID={`${prefix}-list`}>
-                    {noMatch ? <SuggestNote>{t('onboarding.v2.country.noMatch')}</SuggestNote> : null}
+                    {noMatch ? <SuggestNote>{live ? t('onboarding.v2.country.townNoMatch') : t('onboarding.v2.country.noMatch')}</SuggestNote> : null}
                     {rows.map((hit, index) => (
                         <SuggestRow
                             key={hit.alpha2}

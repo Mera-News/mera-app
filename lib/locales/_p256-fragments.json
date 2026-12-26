@@ -1,0 +1,602 @@
+{
+  "en": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Town or country",
+          "townNoMatch": "No town or country found"
+        }
+      }
+    }
+  },
+  "bn": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "শহর বা দেশ",
+          "townNoMatch": "কোনো শহর বা দেশ পাওয়া যায়নি"
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "المدينة أو البلد",
+          "townNoMatch": "لم نجد أي مدينة أو بلد"
+        }
+      }
+    }
+  },
+  "ca": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Poble o país",
+          "townNoMatch": "No s'ha trobat cap poble ni país"
+        }
+      }
+    }
+  },
+  "bg": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Град или държава",
+          "townNoMatch": "Не намерих такъв град или такава държава"
+        }
+      }
+    }
+  },
+  "af": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Dorp of land",
+          "townNoMatch": "Geen dorp of land gevind nie"
+        }
+      }
+    }
+  },
+  "cy": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Tref neu wlad",
+          "townNoMatch": "Ni chafwyd hyd i dref na gwlad"
+        }
+      }
+    }
+  },
+  "el": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Πόλη ή χώρα",
+          "townNoMatch": "Δεν βρέθηκε πόλη ή χώρα"
+        }
+      }
+    }
+  },
+  "et": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Linn või riik",
+          "townNoMatch": "Linna ega riiki ei leitud"
+        }
+      }
+    }
+  },
+  "cs": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Město nebo země",
+          "townNoMatch": "Nenalezeno žádné město ani země"
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Ort oder Land",
+          "townNoMatch": "Kein Ort oder Land gefunden"
+        }
+      }
+    }
+  },
+  "da": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "By eller land",
+          "townNoMatch": "Ingen byer eller lande fundet"
+        }
+      }
+    }
+  },
+  "eo": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Urbo aŭ lando",
+          "townNoMatch": "Neniu urbo aŭ lando trovita"
+        }
+      }
+    }
+  },
+  "fa": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "شهر یا کشور",
+          "townNoMatch": "شهر یا کشوری پیدا نشد"
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Ciudad o país",
+          "townNoMatch": "No se encontró ninguna ciudad ni ningún país"
+        }
+      }
+    }
+  },
+  "be": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Горад або краіна",
+          "townNoMatch": "Горад або краіна не знойдзены"
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "शहर या देश",
+          "townNoMatch": "कोई शहर या देश नहीं मिला"
+        }
+      }
+    }
+  },
+  "fi": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Kaupunki tai maa",
+          "townNoMatch": "Kaupunkia tai maata ei löytynyt"
+        }
+      }
+    }
+  },
+  "he": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "עיר או מדינה",
+          "townNoMatch": "לא נמצאה עיר או מדינה"
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Ville ou pays",
+          "townNoMatch": "Aucune ville ni aucun pays trouvé"
+        }
+      }
+    }
+  },
+  "ga": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Baile nó tír",
+          "townNoMatch": "Níor aimsíodh baile ná tír"
+        }
+      }
+    }
+  },
+  "gu": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "શહેર અથવા દેશ",
+          "townNoMatch": "કોઈ શહેર કે દેશ મળ્યો નહીં"
+        }
+      }
+    }
+  },
+  "ht": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Vil oswa peyi",
+          "townNoMatch": "Pa jwenn okenn vil oswa peyi"
+        }
+      }
+    }
+  },
+  "is": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Bær eða land",
+          "townNoMatch": "Hvorki bær né land fannst"
+        }
+      }
+    }
+  },
+  "gl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Cidade ou país",
+          "townNoMatch": "Non se atopou ningunha cidade nin ningún país"
+        }
+      }
+    }
+  },
+  "hu": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Város vagy ország",
+          "townNoMatch": "Nincs ilyen város vagy ország"
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Kota atau negara",
+          "townNoMatch": "Kota atau negara tidak ditemukan"
+        }
+      }
+    }
+  },
+  "hr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Mjesto ili država",
+          "townNoMatch": "Nije pronađeno nijedno mjesto ni država"
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "町または国",
+          "townNoMatch": "町または国が見つかりません"
+        }
+      }
+    }
+  },
+  "ms": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Bandar atau negara",
+          "townNoMatch": "Tiada bandar atau negara ditemui"
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "도시 또는 국가",
+          "townNoMatch": "일치하는 도시나 국가가 없어요"
+        }
+      }
+    }
+  },
+  "ka": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "ქვეყანა ან ქალაქი",
+          "townNoMatch": "ქვეყანა ან ქალაქი ვერ მოიძებნა"
+        }
+      }
+    }
+  },
+  "lv": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Pilsēta vai valsts",
+          "townNoMatch": "Pilsēta vai valsts nav atrasta"
+        }
+      }
+    }
+  },
+  "kn": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "ಪಟ್ಟಣ ಅಥವಾ ದೇಶ",
+          "townNoMatch": "ಪಟ್ಟಣ ಅಥವಾ ದೇಶ ಸಿಗಲಿಲ್ಲ"
+        }
+      }
+    }
+  },
+  "mk": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Град или земја",
+          "townNoMatch": "Не е најден град или земја"
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Città o Paese",
+          "townNoMatch": "Nessuna città o Paese trovato"
+        }
+      }
+    }
+  },
+  "no": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "By eller land",
+          "townNoMatch": "Fant ikke noen by eller noe land"
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Plaats of land",
+          "townNoMatch": "Geen plaats of land gevonden"
+        }
+      }
+    }
+  },
+  "lt": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Miestas arba šalis",
+          "townNoMatch": "Tokio miesto ar šalies nerasta"
+        }
+      }
+    }
+  },
+  "mt": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Belt jew pajjiż",
+          "townNoMatch": "Ma nstabet l-ebda belt jew pajjiż"
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Miasto lub kraj",
+          "townNoMatch": "Nie znaleziono miasta ani kraju"
+        }
+      }
+    }
+  },
+  "mr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "शहर किंवा देश",
+          "townNoMatch": "कोणतेही शहर किंवा देश सापडला नाही"
+        }
+      }
+    }
+  },
+  "ro": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Oraș sau țară",
+          "townNoMatch": "Nu am găsit niciun oraș sau nicio țară"
+        }
+      }
+    }
+  },
+  "sl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Mesto ali država",
+          "townNoMatch": "Mesta ali države ni mogoče najti"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Cidade ou país",
+          "townNoMatch": "Não encontramos nenhuma cidade ou país"
+        }
+      }
+    }
+  },
+  "sq": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Qyteti ose vendi",
+          "townNoMatch": "Nuk u gjet asnjë qytet ose vend"
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Город или страна",
+          "townNoMatch": "Не удалось найти город или страну"
+        }
+      }
+    }
+  },
+  "sw": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Mji au nchi",
+          "townNoMatch": "Hakuna mji au nchi iliyopatikana"
+        }
+      }
+    }
+  },
+  "sv": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Stad eller land",
+          "townNoMatch": "Ingen stad eller något land hittades"
+        }
+      }
+    }
+  },
+  "tl": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Bayan o bansa",
+          "townNoMatch": "Walang nahanap na bayan o bansa"
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "เมืองหรือประเทศ",
+          "townNoMatch": "ไม่พบเมืองหรือประเทศ"
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Şehir veya ülke",
+          "townNoMatch": "Şehir veya ülke bulunamadı"
+        }
+      }
+    }
+  },
+  "sk": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Mesto alebo krajina",
+          "townNoMatch": "Nenašlo sa žiadne mesto ani krajina"
+        }
+      }
+    }
+  },
+  "ur": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "شہر یا ملک",
+          "townNoMatch": "کوئی شہر یا ملک نہیں ملا"
+        }
+      }
+    }
+  },
+  "te": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "పట్టణం లేదా దేశం",
+          "townNoMatch": "ఏ పట్టణమూ, ఏ దేశమూ కనబడలేదు"
+        }
+      }
+    }
+  },
+  "ta": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "ஊர் அல்லது நாடு",
+          "townNoMatch": "ஊரோ நாடோ எதுவும் கிடைக்கவில்லை"
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Місто або країна",
+          "townNoMatch": "Місто або країну не знайдено"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "城鎮或國家",
+          "townNoMatch": "找不到城鎮或國家"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "城市或国家",
+          "townNoMatch": "未找到城市或国家"
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "country": {
+          "townField": "Thành phố hoặc quốc gia",
+          "townNoMatch": "Không tìm thấy thành phố hoặc quốc gia nào"
+        }
+      }
+    }
+  }
+}

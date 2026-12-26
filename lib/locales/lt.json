@@ -770,7 +770,9 @@
         "sentence": "Kur gyvenu: {blank}",
         "field": "Šalis",
         "noMatch": "Šalis nerasta",
-        "saveFailed": "Nepavyko išsaugoti šalies. Bandykite dar kartą."
+        "saveFailed": "Nepavyko išsaugoti šalies. Bandykite dar kartą.",
+        "townField": "Miestas arba šalis",
+        "townNoMatch": "Tokio miesto ar šalies nerasta"
       },
       "follow": {
         "sentence": "Noriu sekti {blank}",

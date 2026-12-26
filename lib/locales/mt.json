@@ -800,7 +800,9 @@
         "sentence": "Fejn ngħix: {blank}",
         "field": "Pajjiż",
         "noMatch": "Ma nstab l-ebda pajjiż",
-        "saveFailed": "Ma stajniex nisalvaw il-pajjiż tiegħek. Erġa' pprova."
+        "saveFailed": "Ma stajniex nisalvaw il-pajjiż tiegħek. Erġa' pprova.",
+        "townField": "Belt jew pajjiż",
+        "townNoMatch": "Ma nstabet l-ebda belt jew pajjiż"
       },
       "follow": {
         "sentence": "Nixtieq nissegwi {blank}",
