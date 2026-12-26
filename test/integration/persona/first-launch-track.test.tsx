@@ -53,32 +53,26 @@ async function openDisclaimer() {
     await screen.findByTestId('auth-disclaimer');
 }
 
-const showDisclaimerLinks = () => screen.findByTestId('consent-accept', undefined, { timeout: 4500 });
-
 it('language tap, Continue, the disclaimer, then I agree signs the phone in', async () => {
     const posts: unknown[] = [];
     server.use(http.post(DEV_SIGN_IN, () => void posts.push(1)));
 
     await openDisclaimer();
 
-    // The picture and its two lines at first; the terms, links and I agree fade in after 2.5 s.
-    expect(screen.queryByText(/^Hi, I'm Mera/)).toBeNull();
-    // 28 pt on a 40 pt line: 1.4 times the size keeps every script whole.
-    expect(StyleSheet.flatten(screen.getByText('Your profile stays on your phone').props.style)).toMatchObject({ fontSize: 28, lineHeight: 40, fontWeight: '600' });
+    // Jest has no Skia here, as in an app without the native module: the finished page, button and all.
+    expect(StyleSheet.flatten(screen.getByRole('header', { name: 'Welcome to Mera News' }).props.style)).toMatchObject({ fontSize: 33, fontWeight: '700' });
     expect(screen.getByText('Protected by Mera Protocol')).toBeTruthy();
-    // The picture says nothing the text does not: hidden from screen readers.
-    expect(screen.queryByTestId('sign-in-picture')).toBeNull();
-    expect(screen.queryByTestId('consent-accept')).toBeNull();
+    expect(screen.getByText('Your profile stays on your phone')).toBeTruthy();
+    expect(screen.queryByTestId('welcome-canvas', { includeHiddenElements: true })).toBeNull();
 
-    await fireEvent.press(await showDisclaimerLinks());
+    await fireEvent.press(screen.getByTestId('consent-accept'));
 
     await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 300));
     });
     expect(posts).toHaveLength(1);
     expect(screen.getByTestId('auth-disclaimer-privacy')).toBeTruthy();
-    // Two separate small lines, the phone's ID first.
-    expect(screen.getByText("This phone's ID is used to keep your account safe.")).toBeTruthy();
+    expect(screen.queryByText(/phone's ID/)).toBeNull();
     expect(screen.getByText('By tapping I agree, you accept the Terms of use and Privacy policy.')).toBeTruthy();
     expect(screen.queryByTestId('auth-consent-device-notice')).toBeNull();
     expect(router.replace).toHaveBeenCalledWith('/logged-in');
@@ -95,7 +89,7 @@ it('a failed sign-in shows the line and Try again, and the retry signs in', asyn
     );
     await openDisclaimer();
 
-    await fireEvent.press(await showDisclaimerLinks());
+    await fireEvent.press(screen.getByTestId('consent-accept'));
     expect(await screen.findByTestId('auth-device-failure')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('auth-device-retry'));

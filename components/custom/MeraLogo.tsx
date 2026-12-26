@@ -12,6 +12,7 @@ import Animated, {
     type SharedValue,
 } from 'react-native-reanimated';
 
+import { APEX_Y, CARD_PITCH, CARD_ROWS, DOT, HEX_D, SPOTLIGHT_D, STILL_CARD_COLUMNS } from '@/components/custom/mera-logo-geometry';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
@@ -42,12 +43,6 @@ const VB_Y = 146;
 const VB_W = 514;
 const VB_H = 732;
 const VIEW_BOX = `${VB_X} ${VB_Y} ${VB_W} ${VB_H}`;
-const HEX_D = 'M512 170 L745 304 L745 720 L512 854 L279 720 L279 304 Z';
-/** The background card grid: 150x110 cards on a 170 pitch, three rows. */
-const CARD_ROWS = [330, 465, 600] as const;
-const CARD_PITCH = 170;
-/** Still grid: the three columns the static glyph has always drawn. */
-const STILL_CARD_COLUMNS = [320, 490, 660] as const;
 /** Scrolling grid: one extra column each side, so moving it one pitch left
  *  lands on the starting picture and the loop wraps without a seam. */
 const SCROLL_CARD_COLUMNS = [150, 320, 490, 660, 830] as const;
@@ -56,11 +51,10 @@ const SCROLL_CARD_COLUMNS = [150, 320, 490, 660, 830] as const;
 const CARD_SCROLL_MS = 3200;
 const SWEEP_HALF_MS = 2000;
 const SWEEP_DEG = 15;
-const SPOTLIGHT_D = 'M512 760 L450 485 L574 485 Z';
 /** How far below the view's centre the cone apex (512, 760) sits, as a
  *  fraction of the view's size. `meet` centres the glyph horizontally, which
  *  puts x=512 at exactly the centre of a square view, so only y is off. */
-const APEX_BELOW_CENTRE = (760 - VB_Y) / VB_H - 0.5;
+const APEX_BELOW_CENTRE = (APEX_Y - VB_Y) / VB_H - 0.5;
 /** The cards' clip rectangle, in viewBox units. */
 const CLIP = { x0: 279, x1: 745, y0: 304, y1: 720 } as const;
 
@@ -157,7 +151,7 @@ const StaticSpotlight: React.FC<{ color: string }> = ({ color }) => (
 const Highlight: React.FC<{ color: string }> = ({ color }) => (
     <>
         <Rect x="490" y="465" width="150" height="110" rx="14" fill="none" stroke={color} strokeWidth="16" />
-        <Circle cx="512" cy="748" r="16" fill={color} />
+        <Circle cx={DOT.x} cy={DOT.y} r={DOT.r} fill={color} />
     </>
 );
 

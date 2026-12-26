@@ -18,7 +18,7 @@ appId: ${APP_ID}
     id: "auth-language-en"
 - tapOn:
     id: "auth-language-continue"
-# "I agree" fades in with the links after 2.5 s.
+# "I agree" comes with the links, 4 s into the welcome film.
 - extendedWaitUntil:
     visible:
       id: "consent-accept"
