@@ -27,7 +27,7 @@ beforeEach(async () => {
 it('cancelling a chunkDelayMs stream mid-way, 20 times, leaks no stream error', async () => {
   server.use(...mockGateway(() => ({ chunks: ['one ', 'two ', 'three ', 'four'], chunkDelayMs: 30 })));
   for (let i = 0; i < 20; i++) {
-    resetLimiter(); // the interactive lane spaces calls 1 s apart; this test is about the stream
+    resetLimiter(); // 20 streams outrun the chat route's burst; this test is about the stream
     const stop = new AbortController();
     const seen: string[] = [];
     const outcome = await (async () => {

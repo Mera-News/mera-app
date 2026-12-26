@@ -1,4 +1,5 @@
 
+import { _resetForTests as resetLimiter, GATEWAY_BURST, tryTakeImmediate } from '@/lib/llm/gateway-rate-limiter';
 import * as pipeline from '@/lib/services/scoring-pipeline';
 import { noteBillingTier, resetPlanRiseForTests } from '@/lib/subscription/plan-rise';
 import { resetReadHold } from '@/lib/subscription/read-hold';
@@ -50,6 +51,9 @@ afterEach(cleanupWorld);
 /** A run of three queued batches, then the meter refuses the first submit. */
 async function holdMidRun() {
   gateway();
+  // Spend the submit allowance, so the enqueue leaves all three batches queued.
+  resetLimiter();
+  for (let i = 0; i < GATEWAY_BURST; i++) tryTakeImmediate('submit');
   await seedAndEnqueue(ids(25));
   expect(await phases()).toEqual(['queued', 'queued', 'queued']);
   setReadMeter({ resetAt: RESET });

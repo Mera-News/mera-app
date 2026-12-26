@@ -207,7 +207,7 @@ export async function submitJobs(...groups: string[][]): Promise<string[]> {
     await seedArticles(group.map((id) => ({ id })));
     await drive(runBackgroundCycle('scoring-pass'));
   }
-  // The limiter spaces submits 1s apart: a later batch may still be queued after its pass.
+  // A submit the limiter holds back leaves a later batch queued after its pass.
   for (let i = 0; i < 10; i++) {
     const batches = (await getPipeline())?.run.batches ?? [];
     if (batches.length === groups.length && batches.every((b) => b.requestId)) break;

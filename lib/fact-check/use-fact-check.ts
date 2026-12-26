@@ -59,7 +59,7 @@ import type { FactCheckRow } from '@/lib/fact-check/fact-check-types';
 import {
     isTerminalStatus,
     POLL_CEILING_MS,
-    POLL_INTERVAL_MS,
+    pollDelayMs,
     PROGRESS_DELAY_MS,
     shouldShowProgress,
     type FactCheckPhase,
@@ -155,7 +155,7 @@ export function useFactCheck(articleId: string | null | undefined): UseFactCheck
 
     // ── The server poll layer ────────────────────────────────────────────
     // Only runs while a LOCAL non-terminal row already exists — see the file
-    // header. Bounded by POLL_INTERVAL_MS / POLL_CEILING_MS (fact-check-state.ts).
+    // header. Bounded by pollDelayMs / POLL_CEILING_MS (fact-check-state.ts).
     //
     // A terminal result never needs to be read out of this effect: landing it
     // means calling `requestFactCheck`, which UPSERTS the row, which the live
@@ -193,7 +193,7 @@ export function useFactCheck(articleId: string | null | undefined): UseFactCheck
                 setPollGaveUp(true);
                 return;
             }
-            timerId = setTimeout(poll, POLL_INTERVAL_MS);
+            timerId = setTimeout(poll, pollDelayMs(Date.now() - startedAt));
         };
 
         const poll = () => {

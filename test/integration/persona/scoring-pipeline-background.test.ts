@@ -3,8 +3,8 @@
 // step skips UI work while the app is not on screen. Real pipeline, DB, stores, limiter and gateway
 // mock; the task's window is the real `deadlineAt` arithmetic on the fake clock.
 //
-// The limiter spaces every gateway action 1s apart in fake time, which the fake clock pays 1:1 in
-// wall time, so a step that touches three batches takes seconds: the file raises the test timeout.
+// Once a route's burst is spent the limiter makes a call wait in fake time, which the fake clock pays
+// 1:1 in wall time, so the file raises the test timeout.
 // A slow download is a results GET that moves the clock (`slowResults`), the way a real one eats the
 // window.
 import logger from '@/lib/logger';

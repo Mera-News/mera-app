@@ -20,7 +20,7 @@ import {
 import { createTopics } from '@/lib/database/services/topic-service';
 import type { ArticleWithClusters } from '@/lib/generated/graphql-types';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
-import { _resetForTests as resetLimiter } from '@/lib/llm/gateway-rate-limiter';
+import { _resetForTests as resetLimiter, RESULTS_REFILL_MS } from '@/lib/llm/gateway-rate-limiter';
 import { __resetRouterForTests as resetModelFallback } from '@/lib/llm/router';
 import * as scoringPipeline from '@/lib/services/scoring-pipeline';
 import { __resetSuggestionsRefreshThrottleForTests } from '@/lib/services/SuggestionSyncService';
@@ -191,8 +191,8 @@ export async function passTime(ms: number): Promise<void> {
 /** Drive a pipeline call that waits on the limiter or the network to completion. */
 export const drive = <T>(p: Promise<T>): Promise<T> => advanceUntilDone(p);
 
-/** One limiter spacing later (MIN_GATEWAY_INTERVAL_MS), so the next gateway action gets a slot. */
-export function later(ms = 1_100): void {
+/** One refill of the slowest route later, so the next gateway action gets a slot. */
+export function later(ms = RESULTS_REFILL_MS + 50): void {
   jest.setSystemTime(Date.now() + ms);
 }
 

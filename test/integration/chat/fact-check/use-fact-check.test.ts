@@ -163,7 +163,7 @@ describe('useFactCheck: an older row nobody here asked for', () => {
 });
 
 describe('useFactCheck: the asked-only poll', () => {
-  it('polls an asked article with a waiting row at once and every 6s, re-asking through the billed query', async () => {
+  it('polls an asked article at once, every 2s for 30s and then every 6s, through the billed query', async () => {
     const wire = serveChecks({ ask: () => pendingRow(), reread: () => pendingRow() });
     await seedStored('a1', 'pending');
     await seedAsked('a1');
@@ -173,11 +173,19 @@ describe('useFactCheck: the asked-only poll', () => {
     expect(result.current.phase).toBe('processing');
     expect(opsOf(wire, ASK_OP)).toEqual(['a1']);
 
-    await tick(POLL_INTERVAL_MS - 1);
+    await tick(1_999);
     expect(opsOf(wire, ASK_OP)).toHaveLength(1);
     await tick(1);
     await flush();
     expect(opsOf(wire, ASK_OP)).toHaveLength(2);
+    for (let i = 0; i < 14; i++) await tick(2_000);
+    expect(opsOf(wire, ASK_OP)).toHaveLength(16); // t = 0, 2 ... 30s
+
+    await tick(POLL_INTERVAL_MS - 1);
+    expect(opsOf(wire, ASK_OP)).toHaveLength(16);
+    await tick(1);
+    await flush();
+    expect(opsOf(wire, ASK_OP)).toHaveLength(17);
     // The panel poll never uses the read-only operation.
     expect(opsOf(wire, REREAD_OP)).toEqual([]);
   });
@@ -230,9 +238,9 @@ describe('useFactCheck: the asked-only poll', () => {
     await tick(POLL_INTERVAL_MS);
     await flush();
     expect(result.current.phase).toBe('stalled');
-    // Every poll up to and including the one that gave up: t = 0, 6 ... 180s.
+    // Every poll up to and including the one that gave up: t = 0, 2 ... 30s, then 36 ... 180s.
     const polls = opsOf(wire, ASK_OP).length;
-    expect(polls).toBe(POLL_CEILING_MS / POLL_INTERVAL_MS + 1);
+    expect(polls).toBe(1 + 15 + (POLL_CEILING_MS - 30_000) / POLL_INTERVAL_MS);
 
     await tick(10 * POLL_INTERVAL_MS);
     expect(opsOf(wire, ASK_OP)).toHaveLength(polls);
@@ -258,7 +266,7 @@ describe('useFactCheck: the asked-only poll', () => {
     expect(opsOf(wire, ASK_OP)).toEqual([]); // the first poll was the one that failed
     expect(result.current.phase).toBe('processing');
 
-    await tick(POLL_INTERVAL_MS);
+    await tick(2_000);
     await flush();
 
     expect(opsOf(wire, ASK_OP)).toEqual(['a1']);
