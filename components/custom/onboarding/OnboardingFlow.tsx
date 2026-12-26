@@ -345,7 +345,7 @@ function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, showFact
     const keyboard = useKeyboardHeight();
     const motion = useMotionAllowed();
     const { counts, onDone } = stepProps;
-    const tabs = useSetupTabs();
+    const tabs = useSetupTabs(step === 'live' ? counts.country : null);
     // The tabs whose news has answered: ready, empty, failed or offline, so a reader with no news is never stuck.
     const [settled, setSettled] = useState<readonly PageId[]>([]);
     const onSettled = useCallback((id: PageId) => setSettled((prev) => (prev.includes(id) ? prev : [...prev, id])), []);

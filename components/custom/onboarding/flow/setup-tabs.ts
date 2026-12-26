@@ -151,7 +151,8 @@ async function removeCountry(code: string): Promise<void> {
     await removeWorldCountry(code);
 }
 
-export function useSetupTabs(): SetupTabs {
+/** `asked`: question 1's country while that question is on screen, so its answer is open there after a relaunch. */
+export function useSetupTabs(asked: string | null = null): SetupTabs {
     const { t } = useTranslation();
     const { pages: stored, loaded, countries } = useExplorePages();
     const order = usePageOrderStore((s) => s.stored);
@@ -167,8 +168,6 @@ export function useSetupTabs(): SetupTabs {
         return applyPageOrder(order, [...all.keys()]).map((id) => all.get(id)!);
     }, [stored, pending, gone, order]);
 
-    const activeId: PageId = pages.find((p) => p.id === chosen)?.id ?? pages[0]?.id ?? 'world';
-
     const [savedTown, setSavedTown] = useState<HomeTown | null>();
     // The country question 1 is answered with: the next answer's tab takes its place.
     const answered = useRef<PageId | null>(null);
@@ -180,6 +179,13 @@ export function useSetupTabs(): SetupTabs {
     }, []);
     const homeTown = (code: string): TownPage | undefined =>
         pages.find((p): p is TownPage => p.kind === 'place' && p.id === savedTown?.placeId && p.place.countryCode === code);
+    const answer = asked ? (homeTown(asked) ?? pages.find((p) => p.id === `country:${asked}`))?.id : undefined;
+    const activeId: PageId = pages.find((p) => p.id === chosen)?.id ?? answer ?? pages[0]?.id ?? 'world';
+    // It stays open on the next pages, as a fresh pick does.
+    const answerShown = loaded && savedTown !== undefined ? answer : undefined;
+    useEffect(() => {
+        if (answerShown) setChosen((now) => now ?? answerShown);
+    }, [answerShown]);
 
     // What the callbacks read, so two taps in one tick see each other.
     const ids = useRef<PageId[]>([]);

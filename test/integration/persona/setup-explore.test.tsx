@@ -126,9 +126,12 @@ it.each([
   const view = await render(<SetupExplore tabs={{ ...tabsOn('world'), pages: before }} page={false} bottomClearance={0} onSettled={jest.fn()} />);
   await view.rerender(<SetupExplore tabs={tabsOn(added.id)} page={false} bottomClearance={0} onSettled={jest.fn()} />);
   expect(scrollTo).not.toHaveBeenCalled();
-  await fireEvent(screen.getByTestId('page-strip-scroll'), 'layout', at(0, 300));
-  await fireEvent(screen.getByTestId(`page-pill-${added.id}-frame`), 'layout', at(410, 120));
-  await fireEvent(screen.getByTestId('page-strip-scroll'), 'contentSizeChange', contentWidth, 44);
+  // In one go: the chip scrolls a frame after its layout, by the row's width at that time.
+  await act(async () => {
+    void fireEvent(screen.getByTestId('page-strip-scroll'), 'layout', at(0, 300));
+    void fireEvent(screen.getByTestId('page-strip-scroll'), 'contentSizeChange', contentWidth, 44);
+    void fireEvent(screen.getByTestId(`page-pill-${added.id}-frame`), 'layout', at(410, 120));
+  });
   await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ x: expect.any(Number), animated: true }));
   // The whole chip is in the 300 wide row.
   const to = scrollTo.mock.calls[0][0].x;

@@ -77,8 +77,8 @@ export function parsePageOrder(raw: string | null | undefined): string[] | null 
 }
 
 /** `order` with a new Explore tab in it: the one rule for every way a tab is added. World is first, a
- *  country goes after the last country, a town after its own country (with no such tab, after the last
- *  country), a publication after the last publication or at the end. No tab already there moves. */
+ *  country goes before its own first town, else after the last country, a town after its own country (with
+ *  no such tab, after the last country), a publication after the last publication or at the end. No tab already there moves. */
 export function placeTab(order: readonly string[], id: string): string[] {
   if (order.includes(id)) return [...order];
   const last = (prefix: string) => order.map((other) => other.startsWith(prefix)).lastIndexOf(true);
@@ -92,7 +92,9 @@ export function placeTab(order: readonly string[], id: string): string[] {
   let at: number;
   if (id === 'world') at = 0;
   else if (id.startsWith('country:')) {
-    at = country < 0 ? order.indexOf('world') + 1 : after(country, `place:${order[country].slice('country:'.length)}|`);
+    const town = order.findIndex((other) => other.startsWith(`place:${id.slice('country:'.length)}|`));
+    if (town >= 0) at = town;
+    else at = country < 0 ? order.indexOf('world') + 1 : after(country, `place:${order[country].slice('country:'.length)}|`);
   } else if (id.startsWith('place:')) {
     const code = id.slice('place:'.length, id.indexOf('|'));
     const own = order.indexOf(`country:${code}`);

@@ -80,6 +80,7 @@ describe('placeTab', () => {
     ['the first country after World', ['world', 'pub:a'], 'country:DE', ['world', 'country:DE', 'pub:a']],
     ['a country with no World', ['pub:a'], 'country:DE', ['country:DE', 'pub:a']],
     ['a country before a town that has no country tab', ['world', AMS], 'country:NL', ['world', 'country:NL', AMS]],
+    ['a country back before its own towns, not after the last country', ['world', AMS, UTR, 'country:IT', COMO], 'country:NL', ['world', 'country:NL', AMS, UTR, 'country:IT', COMO]],
     ['a town after its country and that country’s towns', ['world', 'country:NL', AMS, 'country:DE'], UTR, ['world', 'country:NL', AMS, UTR, 'country:DE']],
     ['a town with no country tab after the last country and the towns there', ['world', 'country:NL', AMS, 'pub:a'], COMO, ['world', 'country:NL', AMS, COMO, 'pub:a']],
     ['a town with no country at all after World', ['world', 'pub:a'], COMO, ['world', COMO, 'pub:a']],

@@ -700,7 +700,7 @@ describe('a tab has its cross only on the page that added it', () => {
 
 describe('a relaunch', () => {
     // The trial page opens only for a reader who can have it: setup-trial.test.tsx.
-    it.each(ONBOARDING_STEPS.filter((s) => s !== 'trial'))('at %s opens there, with its tabs in their stored order, the first one open', async (step) => {
+    it.each(ONBOARDING_STEPS.filter((s) => s !== 'trial'))('at %s opens there, with its tabs in their stored order, the answer open at its question, else the first one', async (step) => {
         if (step === 'facts' || step === 'profilePage') {
             withAi();
             await addFact('I keep bees');
@@ -714,7 +714,7 @@ describe('a relaunch', () => {
         await onPage(step);
         if (['live', 'trust', 'explorePage'].includes(step)) {
             await waitFor(() => expect(chips()).toEqual(['country:DE', 'country:NL', 'world']));
-            expect(openChip()).toBe('country:DE');
+            await waitFor(() => expect(openChip()).toBe(step === 'live' ? 'country:NL' : 'country:DE'));
         }
         // Never a dead end: each page can be continued from where it opened.
         await screen.findByTestId('onboarding-continue');
@@ -736,6 +736,29 @@ describe('a relaunch', () => {
         await onPage(step);
         await screen.findByTestId('onboarding-continue');
         if (step === 'live' || step === 'trust') await waitFor(() => expect(chips()).toEqual(['world', 'country:NL', 'pub:p-alpha']));
+    });
+
+    it('the answer opened at its question stays open on the next page, as without a relaunch', async () => {
+        await saveOnboardingCountry('NL');
+        await setSetting('onboarding_step', 'live');
+        await open();
+        await onPage('live');
+        await waitFor(() => expect(openChip()).toBe('country:NL'));
+        await next();
+        await onPage('trust');
+        expect(openChip()).toBe('country:NL');
+    });
+
+    it('back at the question from a relaunch further on, the answer opens', async () => {
+        await saveOnboardingCountry('NL');
+        await setSetting('onboarding_step', 'trust');
+        await open();
+        await onPage('trust');
+        await waitFor(() => expect(chips()).toEqual(['world', 'country:NL']));
+        expect(openChip()).toBe('world');
+        await back();
+        await onPage('live');
+        await waitFor(() => expect(openChip()).toBe('country:NL'));
     });
 
     it.each([null, 'recap'])('with row %s opens the first page', async (row) => {

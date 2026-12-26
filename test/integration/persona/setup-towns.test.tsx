@@ -117,7 +117,7 @@ const continueRegistry = { set: (next: unknown) => { action = next; } };
 
 function Host() {
     const counts = useOnboardingCounts();
-    const setup = useSetupTabs();
+    const setup = useSetupTabs(counts?.country);
     const pages = useExplorePages().pages;
     React.useLayoutEffect(() => {
         tabs = setup;
@@ -200,6 +200,8 @@ it('a town picked: town and country tabs, the town open and in the blank, also a
     searches = [];
     await relaunch(view);
     await expectIds(['world', 'country:NL', Z]);
+    // The question is still on screen: its answer is open, not World.
+    expect(tabs.activeId).toBe(Z);
     await waitFor(() => expect(statement(MARK)).toBeTruthy());
     await wait(450);
     expect(searches).toEqual([]);
