@@ -334,6 +334,12 @@ afterEach(() => {
   } catch {
     // Mocked away or unloadable in this file.
   }
+  // A translation is written 1.5 s after it is read, which can be after the file has ended.
+  try {
+    require('@/lib/database/services/translation-cache-service').__resetTranslationCacheBufferForTests?.();
+  } catch {
+    // Mocked away or unloadable in this file.
+  }
   let actions;
   try {
     actions = require('@/lib/database/services/publication-pref-ui-actions');
