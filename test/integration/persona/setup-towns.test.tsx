@@ -17,6 +17,9 @@ import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
 import { loadPageOrders, resetPageOrders } from '@/lib/navigation/page-order';
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
 import { toastManager } from '@/lib/toast-manager';
+import { deleteFact, getFacts } from '@/lib/database/services/fact-service';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
+import { ensureCountryFact } from '@/lib/subscription/ensure-country-fact';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
 
@@ -34,6 +37,7 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
         saveOnboardingCountry: (code: string) => (mockFailHome ? Promise.reject(new Error('not saved')) : real.saveOnboardingCountry(code)),
     };
 });
+jest.mock('@/lib/chat-tools/tool-handlers', () => ({ ...jest.requireActual('@/lib/chat-tools/tool-handlers'), triggerTopicGeneration: jest.fn() }));
 jest.mock('@/components/custom/explore/ScopeArticleList', () => () => null);
 jest.mock('@/components/custom/explore/PublicationArticleList', () => () => null);
 const mockPlaceLists: string[] = [];
@@ -60,7 +64,7 @@ const row = (city: string, region: string | null, countryCode: string) => ({
     population: 1,
     search_keys: [city.toLowerCase()],
 });
-const TOWNS = [row('Zzmarkerton', 'North Holland', 'NL'), row('Qqville', 'North Holland', 'NL'), row('Wwburg', 'Bavaria', 'DE'), row('Luxembourg', null, 'LU'), row('Como', 'Lombardy', 'IT'), ...[1, 2, 3, 4, 5, 6, 7].map((n) => row(`Vvtown${n}`, null, 'NL'))];
+const TOWNS = [row('Amsterdam', 'North Holland', 'NL'), row('Paris', 'Île-de-France', 'FR'), row('Paris', 'Texas', 'US'), row('Zzmarkerton', 'North Holland', 'NL'), row('Qqville', 'North Holland', 'NL'), row('Wwburg', 'Bavaria', 'DE'), row('Luxembourg', null, 'LU'), row('Como', 'Lombardy', 'IT'), ...[1, 2, 3, 4, 5, 6, 7].map((n) => row(`Vvtown${n}`, null, 'NL'))];
 /** A query's answer is held until its release is called. */
 let held: Record<string, Promise<void>> = {};
 const hold = (query: string) => {
@@ -74,6 +78,7 @@ const useFocusEffect = expoRouter.useFocusEffect as unknown as jest.Mock;
 let searches: string[] = [];
 let failSearch = false;
 let logs: ReturnType<typeof quietLogger>;
+jest.setTimeout(30_000);
 beforeAll(initI18nEn);
 beforeEach(() => {
     mockOn = true;
@@ -275,18 +280,86 @@ it('a town of the home country in question 2 is not taken for the home town', as
     await expectIds([W, 'country:DE', Q, 'country:NL', 'world']);
 });
 
-it('switch off: stored towns show nowhere and no place request goes out', async () => {
-    mockOn = false;
-    await addBrowsePlace({ countryCode: 'NL', region: 'North Holland', city: MARK, normalized: 'zzmarkerton' });
-    await mount();
-    await type('live', 'Zzmarker');
-    await wait(450);
-    expect(screen.queryByTestId('onboarding-country-town-0')).toBeNull();
-    await pickCountry('Neth', 'NL');
-    await expectIds(['country:NL', 'world']);
-    expect(JSON.stringify(screen.toJSON())).not.toContain(MARK);
-    expect(searches).toEqual([]);
-    expect(mockPlaceLists).toEqual([]);
+describe('switch off: question 1 still takes a town', () => {
+    const AMS = 'Lives in Amsterdam, North Holland, Netherlands, EU';
+    const sentences = async () => (await getFacts()).map((f) => f.statement);
+    const home = () => waitFor(async () => expect(await sentences()).toEqual([AMS]));
+    beforeEach(async () => {
+        mockOn = false;
+        useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
+        for (const f of await getFacts()) await deleteFact(f.id);
+    });
+    afterEach(() => useSubscriptionStore.getState().reset());
+
+    it('Amsterdam: the country tab only, the town in the blank and in the home fact, also after a restart', async () => {
+        const view = await mount();
+        await pickTown('live', 'Amsterdam');
+        await expectIds(['country:NL', 'world']);
+        await waitFor(() => expect(statement('Amsterdam')).toBeTruthy());
+        await home();
+        expect(await homeCountries()).toContain('NL');
+        // Kept for the tab it gets once town tabs are on.
+        expect(await towns()).toEqual(['Amsterdam']);
+        expect(mockPlaceLists).toEqual([]);
+        await relaunch(view);
+        await expectIds(['country:NL', 'world']);
+        await waitFor(() => expect(statement('Amsterdam')).toBeTruthy());
+    });
+
+    it('two towns of one name are told apart', async () => {
+        await mount();
+        await type('live', 'Paris');
+        await waitFor(() => expect(screen.getByTestId('onboarding-country-town-1')).toBeTruthy());
+        expect(drawn(/Île-de-France, France/)).toBeTruthy();
+        expect(drawn(/Texas, United States/)).toBeTruthy();
+    });
+
+    it('question 2 stays countries only', async () => {
+        await mount('alsoRead');
+        await type('alsoRead', 'Amsterdam');
+        await wait(450);
+        expect(searches).toEqual([]);
+        expect(screen.queryByTestId('onboarding-also-town-0')).toBeNull();
+    });
+
+    it('a trial started later writes the same home, and nothing before it', async () => {
+        useSubscriptionStore.setState({ serverTier: 'none', serverPaid: false });
+        await mount();
+        await pickTown('live', 'Amsterdam');
+        expect(await sentences()).toEqual([]);
+        await act(() => ensureCountryFact());
+        await home();
+    });
+
+    it("a changed answer moves the app's own town sentence, to a country and back", async () => {
+        await mount();
+        await pickTown('live', 'Amsterdam');
+        await home();
+        await pickCountry('Germ', 'DE');
+        await waitFor(async () => expect(await sentences()).toEqual(['Lives in Germany']));
+        await pickTown('live', 'Amsterdam');
+        await home();
+        await pickCountry('Neth', 'NL');
+        await waitFor(async () => expect(await sentences()).toEqual(['Lives in the Netherlands']));
+        expect(await towns()).toEqual([]);
+    });
+
+    it('× on the country takes the town home back with it', async () => {
+        await mount();
+        await pickTown('live', 'Amsterdam');
+        await home();
+        await remove('country:NL');
+        await waitFor(async () => expect(await sentences()).toEqual([]));
+        expect(await towns()).toEqual([]);
+    });
+
+    it('a Return with a slow town search still takes a country', async () => {
+        await mount();
+        const release = hold('Neth');
+        await press('live', 'Neth');
+        await expectIds(['country:NL', 'world']);
+        await act(async () => release());
+    });
 });
 
 it('a town is in no log, breadcrumb, error or testID', async () => {
@@ -307,7 +380,7 @@ const q2ThenRelaunch = async (view: Awaited<ReturnType<typeof mount>>) => {
 };
 const towns = async () => (await getBrowsePlaces()).map((p) => p.city).sort();
 /** A town row's name is drawn under its label, hidden from screen readers. */
-const drawn = (text: string) => screen.queryByText(text, { includeHiddenElements: true });
+const drawn = (text: string | RegExp) => screen.queryByText(text, { includeHiddenElements: true });
 const field = (kind: 'live' | 'alsoRead' = 'live') => screen.getByTestId(`${PREFIX[kind]}-field-input`);
 const press = async (kind: 'live' | 'alsoRead', text: string) => {
     await type(kind, text);

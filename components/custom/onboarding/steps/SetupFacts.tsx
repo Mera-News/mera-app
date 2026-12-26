@@ -22,21 +22,19 @@ import { appearIn } from '@/components/ui/appear/presets';
 import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import { deleteFact, getFacts } from '@/lib/database/services/fact-service';
-import { getAll as getAllLocations } from '@/lib/database/services/location-service';
 import { holdFactOnScreen } from '@/lib/database/services/topic-planning-service';
 import logger from '@/lib/logger';
 import { isHomeEntry } from '@/lib/mera-harness/core/fact-normalise';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useMotionAllowed } from '@/lib/motion-gate';
-import { countryFactStatement, isCountryRow } from '@/lib/onboarding-data/progress';
-import { ensureCountryFact, inHomeQueue } from '@/lib/subscription/ensure-country-fact';
+import { answeredHome, ensureCountryFact, inHomeQueue, isAppHome, readHomeTown, type HomeTown } from '@/lib/subscription/ensure-country-fact';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
 import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
-import { factChoiceFor, isCountryStepFact, useReadFacts } from '../flow/deps';
+import { factChoiceFor, useReadFacts } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import { readSetupFacts, writeSetupFacts, type OpenFact, type SetupFactsRow } from '../flow/setup-facts-row';
 import type { StepProps } from '../flow/step-props';
@@ -64,18 +62,15 @@ const CONTINUE_CLEARANCE = 86;
 const isHome = (f: Fact) =>
     isHomeEntry({ statement: f.statement, questionnaire_attribute: f.questionnaireAttribute ?? '' });
 
-/** Question 1's answer. Not the flow's country: that follows the newest home fact. */
-const answeredCountry = async () => (await getAllLocations()).find(isCountryRow)?.countryCode.toUpperCase() ?? null;
-
 /** One write each way: the replaced home comes back in the same commit that removes the new fact. */
 async function takeBack(id: string, home: OpenFact['home']) {
     try {
         if (!home) return await deleteFact(id);
         await inHomeQueue(async () => {
-            // As it was, unless the reader has changed question 1 since and it was that country's sentence.
-            const now = await answeredCountry();
-            const moved = home.country && now && now !== home.country && home.statement === countryFactStatement(home.country);
-            const statement = (moved && countryFactStatement(now)) || home.statement;
+            // As it was, unless the reader has changed question 1 since and it was the app's sentence for that.
+            const now = await answeredHome();
+            const moved = !!now && home.statement === home.answer && now !== home.answer;
+            const statement = moved ? now : home.statement;
             return commitFactChoices([
                 { statement, questionnaire: { attribute: home.attribute ?? undefined }, skillId: 'topics/residence', replaces: id },
             ]);
@@ -430,6 +425,10 @@ function Ask({
     // A home that would replace one the reader wrote: the fact card says what is lost.
     const [conflict, setConflict] = useState<{ readings: FactReadings; before: string[] } | null>(null);
     const saving = useRef(false);
+    const [town, setTown] = useState<HomeTown | null>();
+    useEffect(() => {
+        void readHomeTown().then(setTown);
+    }, []);
     const readings = useFactReadings({ text, asking: !startOnly, now: handed, country, facts });
     const waiting = handed !== null && handed === text && !box && !conflict;
 
@@ -448,7 +447,7 @@ function Ask({
         if (saving.current) return;
         saving.current = true;
         try {
-            const { before, commit, old, country: answered, savedFacts } = await inHomeQueue(async () => {
+            const { before, commit, old, answer, savedFacts } = await inHomeQueue(async () => {
                 // What it replaces is chosen at the save's turn: a home may have landed while it waited.
                 const before = await getFacts();
                 const commit = factCommit(r, statement);
@@ -457,11 +456,11 @@ function Ask({
                     const { replacesFactId } = factChoiceFor(statement, stored, { typed: text, skillId: commit.skillId });
                     const home = before.find((f) => f.id === replacesFactId);
                     // Only the home the reading named, or the country's own: nothing goes unasked.
-                    const goes = home && (home.id === r.landing.replacesFactId || isCountryStepFact(home, country));
+                    const goes = home && (home.id === r.landing.replacesFactId || isAppHome(home, country, await readHomeTown()));
                     commit.replaces = goes ? home.id : undefined;
                 }
                 const old = before.find((f) => f.id === commit.replaces);
-                return { before, commit, old, country: await answeredCountry(), ...(await commitFactChoices([commit])) };
+                return { before, commit, old, answer: await answeredHome(), ...(await commitFactChoices([commit])) };
             });
             const id = savedFacts[0]?.id;
             if (!id) throw new Error('not saved');
@@ -472,7 +471,7 @@ function Ask({
                 created: !before.some((f) => f.id === id),
                 words: text,
                 skillId: commit.skillId,
-                home: old ? { statement: old.statement, attribute: old.questionnaireAttribute ?? null, country: answered } : null,
+                home: old ? { statement: old.statement, attribute: old.questionnaireAttribute ?? null, answer } : null,
             });
         } catch {
             logger.warn('[onboarding] fact not saved');
@@ -498,9 +497,9 @@ function Ask({
     useEffect(() => {
         if (!waiting || busy || saving.current) return;
         const late = lateFor === handed;
-        if (!read || (readings.loading && !late)) return;
+        if (!read || town === undefined || (readings.loading && !late)) return;
         const replaced = facts.find((f) => f.id === readings.landing.replacesFactId);
-        if (replaced && !readings.split && !isCountryStepFact({ statement: replaced.statement, questionnaireAttribute: replaced.attribute }, country)) {
+        if (replaced && !readings.split && !isAppHome({ statement: replaced.statement, questionnaireAttribute: replaced.attribute }, country, town)) {
             setConflict({ readings, before: facts.map((f) => f.id) });
             return;
         }
@@ -518,7 +517,7 @@ function Ask({
             created: !conflict.before.includes(r.factId),
             words: text,
             skillId: conflict.readings.roles[conflict.readings.options.indexOf(r.statement)]?.skillId ?? undefined,
-            home: r.outcome === 'replaced' && r.replaced ? { ...r.replaced, country: await answeredCountry().catch(() => null) } : null,
+            home: r.outcome === 'replaced' && r.replaced ? { ...r.replaced, answer: await answeredHome().catch(() => null) } : null,
         });
     };
 

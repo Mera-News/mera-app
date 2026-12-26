@@ -11,8 +11,8 @@ export interface OpenFact {
     created: boolean;
     words: string;
     skillId?: string;
-    /** The home this fact replaced, put back if it is taken back; `country` is question 1's answer then. */
-    home: { statement: string; attribute: string | null; country?: string | null } | null;
+    /** The home this fact replaced, put back if it is taken back; `answer` is the app's sentence for question 1 then. */
+    home: { statement: string; attribute: string | null; answer?: string | null } | null;
 }
 
 export interface SetupFactsRow {

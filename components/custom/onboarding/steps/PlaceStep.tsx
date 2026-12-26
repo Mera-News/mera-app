@@ -79,10 +79,12 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
     const ranked = phone ? [...found.filter((h) => h.alpha2 === phone.alpha2), ...found.filter((h) => h.alpha2 !== phone.alpha2)] : found;
     // Typed, a country that already has a tab is shown too; at rest only the phone's, while it is new.
     const rows = query ? ranked : phone && phone.alpha2 !== answered ? [phone] : [];
+    // Home takes a town while town tabs are off too: its country gets the tab. Question 2 would promise news.
+    const townsOn = live || PLACE_TABS_ENABLED;
     const typedTown = useDebouncedValue(query, 300);
     const [search, setSearch] = useState<{ query: string; towns: ExplorePlace[] } | null>(null);
     useEffect(() => {
-        if (!PLACE_TABS_ENABLED || !asking || typedTown.length < MIN_TOWN_QUERY) return undefined;
+        if (!townsOn || !asking || typedTown.length < MIN_TOWN_QUERY) return undefined;
         let cancelled = false;
         void searchTowns(typedTown).then((towns) => {
             if (!cancelled) setSearch({ query: typedTown, towns });
@@ -90,7 +92,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
         return () => {
             cancelled = true;
         };
-    }, [typedTown, asking]);
+    }, [typedTown, asking, townsOn]);
     const answeredNow = search?.query === query;
     const named = foldedName(query);
     const namesOf = (place: ExplorePlace) => [place.city, place.normalized].map(foldedName);
@@ -99,7 +101,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
         query.length < MIN_TOWN_QUERY || !search
             ? []
             : (answeredNow ? search.towns : search.towns.filter((p) => namesOf(p).some((n) => n.startsWith(named)))).slice(0, TOWN_CAP);
-    const searching = PLACE_TABS_ENABLED && asking && query.length >= MIN_TOWN_QUERY && !answeredNow;
+    const searching = townsOn && asking && query.length >= MIN_TOWN_QUERY && !answeredNow;
     const [slow, setSlow] = useState('');
     useEffect(() => {
         if (!searching) return undefined;
@@ -129,7 +131,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
         close();
         // Already there (the home itself, or for "also read" any tab): open it, write nothing. A home answered
         // with a town is not the same answer as the country alone.
-        if (live ? hit.alpha2 === answered && !town : hasTab(hit.alpha2)) {
+        if (live ? hit.alpha2 === answered && !town && !tabs.homeTownName?.(hit.alpha2) : hasTab(hit.alpha2)) {
             tabs.open(`country:${hit.alpha2}`);
             setTyped('');
             setEditing(false);
@@ -162,7 +164,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
     // A country named in full, in the app's language or English.
     const inFull = (hit: SourceCountryHit) =>
         [hit.name, ...(countries.getName(hit.alpha2, 'en', { select: 'all' }) ?? [])].some((n) => n.toLowerCase() === query.toLowerCase());
-    const full = PLACE_TABS_ENABLED ? rows.find(inFull) : undefined;
+    const full = townsOn ? rows.find(inFull) : undefined;
     /** Return: a country or town named in full, else the first row. */
     const enter = () => {
         const exactTown = answeredNow ? search.towns.find((p) => namesOf(p).includes(named)) : undefined;
@@ -175,7 +177,8 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
     // starts that way.
     const [held, setHeld] = useState<string | null>(null);
     useEffect(() => {
-        if (held === null || held !== query || searching) return;
+        // A slow or dead search does not hold a country back for good.
+        if (held === null || held !== query || (searching && (slow !== query || !rows.length))) return;
         setHeld(null);
         enter();
     });
@@ -183,7 +186,7 @@ export default function PlaceStep({ kind, tabs, counts, onDone, newsSettled }: P
     const template = live ? t('onboarding.v2.country.sentence') : t('onboarding.v2.alsoRead.sentence');
 
     if (!asking && answered) {
-        const name = town?.place.city ?? countryInSentence(answered, language);
+        const name = town?.place.city ?? tabs.homeTownName?.(answered) ?? countryInSentence(answered, language);
         const statement = template.replace(BLANK_TOKEN, name);
         const { before, after } = splitSentence(template);
         const words = [styles.statement, { color: colors.ink }, dir.text];

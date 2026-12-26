@@ -18,7 +18,7 @@ import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { countryFactStatement } from '@/lib/onboarding-data/progress';
-import { inHomeQueue } from '@/lib/subscription/ensure-country-fact';
+import { inHomeQueue, writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { toastManager } from '@/lib/toast-manager';
@@ -518,6 +518,28 @@ it.each([
     await topicsView().catch(() => screen.findByTestId('onboarding-thinking'));
     expect(await back()).toBe(true);
     await waitFor(async () => expect(await statements()).toEqual([old, BEES].sort()));
+});
+
+it('a replaced town home comes back with Back, and moves only when question 1 changed', async () => {
+    const town = 'Lives in Amsterdam, North Holland, Netherlands, EU';
+    await saveOnboardingCountry('NL');
+    await writeHomeTown({ countryCode: 'NL', region: 'North Holland', city: 'Amsterdam', normalized: 'amsterdam' });
+    await addFact(town, {}, { attribute: CANONICAL_LOCATION_KEY }, { topicsStatus: 'pending' });
+    await addFact(BEES);
+    const view = await open();
+    await ask();
+    const moved = countryFactStatement('DE')!;
+    mockClean.mockResolvedValue([{ statement: moved, same: true, skillId: 'topics/residence' }]);
+    // The app's own sentence is replaced without asking, as a country's is.
+    await handIn('i live in Germany');
+    await saved();
+    await view.unmount();
+    registry = createBackRegistry();
+    await open('DE');
+    await screen.findByRole('header', undefined, { timeout: 4000 });
+    expect(await back()).toBe(true);
+    await waitFor(async () => expect(await statements()).toEqual([town, BEES].sort()));
+    await writeHomeTown(null);
 });
 
 it('Back, then the same words again: a new fact, not the one that was going', async () => {
