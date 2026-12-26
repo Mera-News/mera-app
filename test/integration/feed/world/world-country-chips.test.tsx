@@ -1,13 +1,17 @@
 // World's page row is a row of country chips (canvas board 35-app-world):
 // every page is an outlined chip, the open one filled in ink. A restyle to
 // text tabs once took the chips away on World too.
-import { render, screen, within } from '@testing-library/react-native';
+import { render as bareRender, screen, within } from '@testing-library/react-native';
 import React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StyleSheet } from 'react-native';
 
 import PageStrip from '@/components/custom/nav/PageStrip';
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { useColors } from '@/lib/theme/tokens';
+
+// The strip always holds a gesture detector, which needs a root, as the app gives it.
+const render = (el: React.ReactElement) => bareRender(el, { wrapper: GestureHandlerRootView });
 
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
 

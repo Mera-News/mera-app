@@ -1,11 +1,15 @@
 // The setup chips row: × inside each removable chip, and no top row when there is nothing to put in it.
 // Without the prop the row is today's.
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render as bareRender, screen } from '@testing-library/react-native';
 import React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StyleSheet } from 'react-native';
 
 import PageStrip from '@/components/custom/nav/PageStrip';
 import type { PageId } from '@/components/custom/nav/page-registry';
+
+// The strip always holds a gesture detector, which needs a root, as the app gives it.
+const render = (el: React.ReactElement) => bareRender(el, { wrapper: GestureHandlerRootView });
 
 jest.mock('@/lib/motion-gate', () => ({ useMotionAllowed: () => false }));
 jest.mock('react-i18next', () => ({

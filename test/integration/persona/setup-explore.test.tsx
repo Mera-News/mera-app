@@ -3,6 +3,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import type { ExplorePage } from '@/components/custom/explore/use-explore-pages';
@@ -17,6 +18,25 @@ import { useNetworkStore } from '@/lib/stores/network-store';
 import { getTranslationQueueStats } from '@/lib/translation-queue';
 import { toastManager } from '@/lib/toast-manager';
 import { articlesForCountry, newsArticle, stableClusterId } from '@/test/mock-backend/fixtures/articles';
+
+// A device keeps a shared value across renders; the global mock does not.
+jest.mock('react-native-reanimated', () => {
+  const R = require('react');
+  const shared = (value: unknown) => {
+    const sv = { value, get: () => sv.value, set: (v: unknown) => void (sv.value = v) };
+    return sv;
+  };
+  return {
+    __esModule: true,
+    ...require('react-native-reanimated/mock'),
+    useComposedEventHandler: () => () => {},
+    useSharedValue: (v: unknown) => R.useRef(shared(v)).current,
+    makeMutable: shared,
+  };
+});
+
+// The strip always holds a gesture detector, which needs a root, as the app gives it.
+const draw = (el: React.ReactElement) => render(el, { wrapper: GestureHandlerRootView });
 import { graphql, initI18nEn, mockGql, server } from '@/test/helpers';
 
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
@@ -83,7 +103,7 @@ it.each([
   ['a publication', 'pub:d00000000000000000000001', 'explore-pub-list-d00000000000000000000001'],
 ])('%s: one request, for the open tab only, then ready', async (_n, id, testID) => {
   const onSettled = jest.fn();
-  await render(ui(id as PageId, onSettled));
+  await draw(ui(id as PageId, onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalledWith(id, 'ready'));
   expect(onSettled).toHaveBeenCalledTimes(1);
   expect(lists()).toHaveLength(1);
@@ -94,7 +114,7 @@ it.each([
 it.each(['world', 'pub:d00000000000000000000001'])('%s: a card tap shows the toast and opens nothing; no menu', async (id) => {
   const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
   const push = jest.spyOn(router, 'push');
-  await render(ui(id as PageId));
+  await draw(ui(id as PageId));
   const cards = await screen.findAllByTestId(/^card-/);
   await fireEvent.press(cards[0]);
   await fireEvent(cards[0], 'longPress');
@@ -104,7 +124,7 @@ it.each(['world', 'pub:d00000000000000000000001'])('%s: a card tap shows the toa
 });
 
 it('× removes only on the page that added the tab, World has none, and the chip itself opens', async () => {
-  const view = await render(ui('world'));
+  const view = await draw(ui('world'));
   await fireEvent.press(screen.getByLabelText('Remove Netherlands'));
   expect(remove).toHaveBeenCalledWith('country:NL');
   expect(screen.queryByLabelText('Remove NL Times')).toBeNull();
@@ -123,7 +143,7 @@ it.each([
   // The mock gives every ScrollView the same scrollTo.
   const { scrollTo } = new (ScrollView as unknown as new (props: object) => { scrollTo: jest.Mock })({});
   const at = (left: number, width: number) => ({ nativeEvent: { layout: { x: left, y: 0, width, height: 44 } } });
-  const view = await render(<SetupExplore tabs={{ ...tabsOn('world'), pages: before }} page={false} bottomClearance={0} onSettled={jest.fn()} />);
+  const view = await draw(<SetupExplore tabs={{ ...tabsOn('world'), pages: before }} page={false} bottomClearance={0} onSettled={jest.fn()} />);
   await view.rerender(<SetupExplore tabs={tabsOn(added.id)} page={false} bottomClearance={0} onSettled={jest.fn()} />);
   expect(scrollTo).not.toHaveBeenCalled();
   // In one go: the chip scrolls a frame after its layout, by the row's width at that time.
@@ -141,7 +161,7 @@ it.each([
 
 it('a list once loaded is kept: switching back and a later Place ask nothing', async () => {
   const onSettled = jest.fn();
-  const view = await render(ui('world', onSettled));
+  const view = await draw(ui('world', onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalledWith('world', 'ready'));
   await view.rerender(ui('country:NL', onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalledWith('country:NL', 'ready'));
@@ -154,7 +174,7 @@ it('a list that failed offline loads once the phone is back', async () => {
   useNetworkStore.setState({ isConnected: false });
   server.use(mockGql(/WorldHeadlines/, () => { throw new Error('down'); }));
   const onSettled = jest.fn();
-  await render(ui('world', onSettled));
+  await draw(ui('world', onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalledWith('world', 'offline'));
   server.resetHandlers();
   await act(async () => useNetworkStore.setState({ isConnected: true }));
@@ -162,13 +182,13 @@ it('a list that failed offline loads once the phone is back', async () => {
 });
 
 it('a chip and its x take one tap with the keyboard up', async () => {
-  await render(ui('world'));
+  await draw(ui('world'));
   expect(screen.getByTestId('page-strip-scroll').props.keyboardShouldPersistTaps).toBe('handled');
 });
 
 it('turning into the page asks nothing again, drops × and shows the title', async () => {
   const onSettled = jest.fn();
-  const view = await render(ui('country:NL', onSettled));
+  const view = await draw(ui('country:NL', onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalled());
   expect(screen.queryByText('Headlines')).toBeNull();
   const list = screen.getByTestId('explore-list');
@@ -196,7 +216,7 @@ it.each([
   }
   if (kind === 'error') server.use(mockGql(/Publisher|Publication(?!Display)/, () => { throw new Error('down'); }));
   const onSettled = jest.fn();
-  await render(ui('pub:d00000000000000000000001', onSettled));
+  await draw(ui('pub:d00000000000000000000001', onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalledWith('pub:d00000000000000000000001', status));
 });
 
@@ -224,13 +244,13 @@ it('an Odia headline reads from its English title, never the Odia one', async ()
       },
     })),
   );
-  await render(ui('world'));
+  await draw(ui('world'));
   expect(await screen.findByText('ओडिशा में बाढ़')).toBeTruthy();
   expect(screen.queryByText(odia)).toBeNull();
 });
 
 it('Arabic: the chips row mirrors itself', async () => {
   useAppLanguageStore.setState({ appLanguage: 'ar' });
-  await render(ui('world'));
+  await draw(ui('world'));
   expect(StyleSheet.flatten(screen.getByTestId('setup-explore-strip').props.style)).toMatchObject({ direction: 'rtl' });
 });

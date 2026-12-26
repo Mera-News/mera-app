@@ -1,12 +1,16 @@
 // A town's page id in the shell: it reads as a country page, and it stays out of testIDs.
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render as bareRender, screen } from '@testing-library/react-native';
 import React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { pageKeyFor } from '@/components/custom/mera-button/mera-pages';
 import { tabForSurface, type PageId } from '@/components/custom/nav/page-registry';
 import PageStrip from '@/components/custom/nav/PageStrip';
 import { deriveExplorePages } from '@/components/custom/explore/use-explore-pages';
 import { initI18nEn } from '@/test/helpers';
+
+// The strip always holds a gesture detector, which needs a root, as the app gives it.
+const render = (el: React.ReactElement) => bareRender(el, { wrapper: GestureHandlerRootView });
 
 const ID = 'place:NL|overijssel|deventer' as PageId;
 const place = { countryCode: 'NL', region: 'Overijssel', city: 'Deventer', normalized: 'deventer' };

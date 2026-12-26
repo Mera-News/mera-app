@@ -44,7 +44,7 @@ import Animated, {
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { useMotionAllowed } from '@/lib/motion-gate';
 
-import { CHIP_ROW_INSET, chipOpacity, LONG_PRESS_MS, revealOffset, type ChipFrame } from './chip-row';
+import { CHIP_GAP, CHIP_ROW_INSET, chipMaxWidth, chipOpacity, LONG_PRESS_MS, revealOffset, type ChipFrame } from './chip-row';
 import { headerSideSlots, SIDE_SLOT } from './header-slots';
 import { RingButton } from './HelpButton';
 import { moveItem } from '@/lib/navigation/page-order';
@@ -152,6 +152,8 @@ interface PillProps {
   readonly fade?: RowFade;
   /** Explore: an outlined chip, filled in ink when open. */
   readonly chip?: boolean;
+  /** `chip`: the widest it may be; a longer name is cut. */
+  readonly maxWidth?: number;
   /** Set on a removable chip: × while `removing`, and a VoiceOver action always. */
   readonly onRemove?: (id: PageId) => void;
   readonly removing?: boolean;
@@ -222,6 +224,7 @@ const Pill: React.FC<PillProps> = ({
   onLayout,
   fade,
   chip = false,
+  maxWidth,
   onRemove,
   removing = false,
   inline = false,
@@ -244,7 +247,7 @@ const Pill: React.FC<PillProps> = ({
   const chipLook = chip
     ? [
         styles.chip,
-        { borderColor: active ? colors.ink : held ? colors.ink2 : colors.line, backgroundColor: active ? colors.ink : held ? colors.line : 'transparent' },
+        { maxWidth, borderColor: active ? colors.ink : held ? colors.ink2 : colors.line, backgroundColor: active ? colors.ink : held ? colors.line : 'transparent' },
       ]
     : styles.pill;
 
@@ -260,7 +263,7 @@ const Pill: React.FC<PillProps> = ({
       <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
         {chip && pill.icon ? <MaterialIcons name={pill.icon} size={13} color={ink} /> : null}
-        <View>
+        <View style={styles.name}>
           <Text
             numberOfLines={1}
             // Fixed 34pt tab, so it never grows with Dynamic Type.
@@ -424,8 +427,27 @@ const PageStrip: React.FC<PageStripProps> = ({
     },
   });
   const content = useSharedValue(0);
+  // The row's width on JS, for the chips' cap.
+  const [rowWidth, setRowWidth] = useState(0);
   const ids = pages.map((p) => p.id);
-  const chipDrag = useChipDrag({ ids, onLift: onLongPressPill, onReorder, scrollRef, scrollX, viewport, content });
+  // A selection or a drop scrolls just enough to show its chip, and never past the content
+  // (revealOffset): no chip is stranded behind a blank band.
+  const contentWidth = useRef(0);
+  const show = useCallback(
+    (l: ChipFrame) => {
+      const to = revealOffset(l.x, l.width, scrollX.value, viewport.value, contentWidth.current);
+      if (to !== null) scrollRef.current?.scrollTo({ x: to, animated: true });
+    },
+    [scrollRef, scrollX, viewport],
+  );
+  const reveal = useCallback(
+    (id: PageId) => {
+      const l = layouts.current[id];
+      if (l) show(l);
+    },
+    [show],
+  );
+  const chipDrag = useChipDrag({ ids, onLift: onLongPressPill, onReorder, onDrop: show, scrollRef, scrollX, viewport, content });
   const { frames, heldId } = chipDrag;
   // The chips' places in the drawn order, for the drag: again after every render, because removing the
   // last chip moves no other and so reports no layout.
@@ -443,18 +465,6 @@ const PageStrip: React.FC<PageStripProps> = ({
   // A tab fully in view never fades (chipOpacity).
   const fade = { scrollX, viewport };
 
-  // A selection scrolls just enough to show its chip, and never past the
-  // content (revealOffset): no chip is stranded behind a blank band.
-  const contentWidth = useRef(0);
-  const reveal = useCallback(
-    (id: PageId) => {
-      const l = layouts.current[id];
-      if (!l) return;
-      const to = revealOffset(l.x, l.width, scrollX.value, viewport.value, contentWidth.current);
-      if (to !== null) scrollRef.current?.scrollTo({ x: to, animated: true });
-    },
-    [scrollRef, scrollX, viewport],
-  );
   useEffect(() => {
     activeRef.current = activeId;
     reveal(activeId);
@@ -488,6 +498,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         onLayout={drag === 'held' ? noLayout : onPillLayout}
         fade={drag === 'held' ? undefined : fade}
         chip={!segmented}
+        maxWidth={rowWidth ? chipMaxWidth(rowWidth) : undefined}
         onRemove={onRemovePill && removable?.(id) ? onRemovePill : undefined}
         removing={removing}
         inline={inlineRemove}
@@ -572,13 +583,14 @@ const PageStrip: React.FC<PageStripProps> = ({
             scrollEnabled={!heldId}
             onLayout={(e) => {
               viewport.value = e.nativeEvent.layout.width;
+              setRowWidth(e.nativeEvent.layout.width);
             }}
             onContentSizeChange={(w) => {
               contentWidth.current = w;
             }}
             testID="page-strip-scroll"
           >
-            {chipDrag.enabled ? <GestureDetector gesture={chipDrag.gesture}>{row}</GestureDetector> : row}
+            <GestureDetector gesture={chipDrag.gesture}>{row}</GestureDetector>
           </Animated.ScrollView>
         </View>
       </View>
@@ -671,7 +683,9 @@ const styles = StyleSheet.create({
   grip: { position: 'absolute', start: -2, top: (PILL_HEIGHT - GRIP_SIZE) / 2 },
   gap: { opacity: 0 },
   held: { position: 'absolute', top: 0, start: 0 },
-  chipGap: { gap: 8 },
+  chipGap: { gap: CHIP_GAP },
+  // Gives way first in a capped chip, so the name is cut and the glyphs are not.
+  name: { flexShrink: 1 },
   chipLabel: { fontSize: 15, lineHeight: 21 },
   chipWithX: { paddingEnd: INLINE_X_WIDTH - INLINE_X_SIZE - 6 },
   // The frame's whole height (46pt), over the chip's end; the name stays clear.

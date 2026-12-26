@@ -3,6 +3,15 @@
 
 /** The row's inset at both ends (the page side inset). */
 export const CHIP_ROW_INSET = 14;
+/** The gap between chips. */
+export const CHIP_GAP = 8;
+/** How much of the next chip a longest chip leaves showing. */
+const NEXT_CHIP_PEEK = 48;
+
+/** The widest a chip may be in a row `viewport` wide: whole in view, with the next one showing. */
+export function chipMaxWidth(viewport: number): number {
+  return viewport - CHIP_ROW_INSET - CHIP_GAP - NEXT_CHIP_PEEK;
+}
 /** A chip the viewport edge cuts is never fainter than this. */
 export const CHIP_MIN_OPACITY = 0.35;
 

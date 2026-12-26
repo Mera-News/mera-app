@@ -45,6 +45,8 @@ interface ChipDragOptions {
   readonly onLift?: (id: PageId) => void;
   /** Absent: nothing can be dragged. */
   readonly onReorder?: (ids: PageId[]) => void;
+  /** The dropped tab's place in the row's content. */
+  readonly onDrop?: (frame: ChipFrame) => void;
   readonly scrollRef: AnimatedRef<Animated.ScrollView>;
   readonly scrollX: SharedValue<number>;
   readonly viewport: SharedValue<number>;
@@ -52,7 +54,7 @@ interface ChipDragOptions {
   readonly content: SharedValue<number>;
 }
 
-export function useChipDrag({ ids, onLift, onReorder, scrollRef, scrollX, viewport, content }: ChipDragOptions) {
+export function useChipDrag({ ids, onLift, onReorder, onDrop, scrollRef, scrollX, viewport, content }: ChipDragOptions) {
   const motion = useMotionAllowed();
   const rtl = I18nManager.isRTL;
   const enabled = !!onReorder && ids.length > 1;
@@ -65,10 +67,14 @@ export function useChipDrag({ ids, onLift, onReorder, scrollRef, scrollX, viewpo
   const scale = useSharedValue(1);
 
   // The gesture is built once and calls the latest of these.
-  const latest = useRef<Record<'lift' | 'shift' | 'drop', (from: number, to: number) => void> | null>(null);
-  const lift = useCallback((from: number) => latest.current?.lift(from, from), []);
+  const latest = useRef<{
+    lift: (from: number) => void;
+    shift: (from: number, to: number) => void;
+    drop: (from: number, to: number, landed: ChipFrame) => void;
+  } | null>(null);
+  const lift = useCallback((from: number) => latest.current?.lift(from), []);
   const shift = useCallback((from: number, to: number) => latest.current?.shift(from, to), []);
-  const drop = useCallback((from: number, to: number) => latest.current?.drop(from, to), []);
+  const drop = useCallback((from: number, to: number, landed: ChipFrame) => latest.current?.drop(from, to, landed), []);
   // The tabs at the lift: `from` and `to` are places among these, whatever is added meanwhile.
   const start = useRef(ids);
 
@@ -113,8 +119,9 @@ export function useChipDrag({ ids, onLift, onReorder, scrollRef, scrollX, viewpo
       onLift?.(ids[from]);
     },
     shift: (from, to) => setDrag((d) => (d ? { id: d.id, order: moveItem(start.current, from, to) } : d)),
-    drop: (from, to) => {
+    drop: (from, to, landed) => {
       scrollAtEdge.setActive(false);
+      onDrop?.(landed);
       if (to !== from) onReorder?.(applyPageOrder(moveItem(start.current, from, to), ids));
       setDrag(null);
     },
@@ -124,6 +131,7 @@ export function useChipDrag({ ids, onLift, onReorder, scrollRef, scrollX, viewpo
     () =>
       Gesture.Pan()
         .withTestId('explore-tab-drag')
+        .enabled(enabled)
         .activateAfterLongPress(LONG_PRESS_MS)
         // The + chip and the gaps keep their own touches.
         .onTouchesDown((e, manager) => {
@@ -151,13 +159,14 @@ export function useChipDrag({ ids, onLift, onReorder, scrollRef, scrollX, viewpo
           const to = success ? h.to : h.from;
           if (!success) runOnJS(shift)(h.from, h.from);
           scale.set(withTiming(1, { duration: DRAG_MS }));
+          const x = landingX(h.frames, h.from, to, rtl);
           left.set(
-            withTiming(landingX(h.frames, h.from, to, rtl), { duration: DRAG_MS }, () => {
-              runOnJS(drop)(h.from, to);
+            withTiming(x, { duration: DRAG_MS }, () => {
+              runOnJS(drop)(h.from, to, { x, width: h.frames[h.from].width });
             }),
           );
         }),
-    [motion, rtl, frames, held, moved, left, width, scale, scrollX, follow, lift, shift, drop],
+    [enabled, motion, rtl, frames, held, moved, left, width, scale, scrollX, follow, lift, shift, drop],
   );
 
   // The copy sits at the row's reading start: its left edge there is 0, or the far side right to left.

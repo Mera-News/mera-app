@@ -1,8 +1,9 @@
 // Towns in setup: the real first question over the real setup tabs, Explore and the stored rows; the place search
 // faked at GraphQL. The lists and the switch are faked.
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render as bareRender, screen, waitFor } from '@testing-library/react-native';
 import * as expoRouter from 'expo-router';
 import React from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { useExplorePages } from '@/components/custom/explore/use-explore-pages';
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
@@ -23,6 +24,9 @@ import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { ensureCountryFact, readHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
+
+// The strip always holds a gesture detector, which needs a root, as the app gives it.
+const render = (el: React.ReactElement) => bareRender(el, { wrapper: GestureHandlerRootView });
 
 jest.mock('@/lib/onboarding-data/background', () => ({ kickOnboardingFeedSync: jest.fn(), startOnboardingBackgroundWork: jest.fn() }));
 let mockOn = true;

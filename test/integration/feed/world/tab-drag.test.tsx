@@ -3,7 +3,7 @@
 // (shared values kept across renders, styles run at render).
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { GestureHandlerRootView, State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
@@ -102,6 +102,11 @@ async function measure(): Promise<void> {
     }
 }
 
+const measure240 = async () => {
+    await measure();
+    await fireEvent(screen.getByTestId('page-strip-scroll'), 'layout', { nativeEvent: { layout: { x: 0, width: 240 } } });
+};
+
 /** Hold the chip at `from` and move it `dx`, the finger still down unless `end`. */
 const drag = (from: number, dx: number, end: State = State.END) =>
     act(async () => {
@@ -194,4 +199,26 @@ it('screen readers move a tab earlier and later, and remove it', async () => {
     expect(usePageOrderStore.getState().stored).toEqual(['country:NL', 'world', 'country:FR', 'pub:a']);
     await fireEvent(pill('country:NL'), 'accessibilityAction', { nativeEvent: { actionName: 'later' } });
     expect(usePageOrderStore.getState().stored).toEqual(IDS);
+});
+
+it('a drop past the edge scrolls the row just enough to show the whole tab; one already in view does not', async () => {
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as { scrollTo: () => void }, 'scrollTo').mockImplementation(() => undefined);
+    await fireEvent(screen.getByTestId('page-strip-scroll'), 'layout', { nativeEvent: { layout: { x: 0, width: 240 } } });
+    await fireEvent(screen.getByTestId('page-strip-scroll'), 'contentSizeChange', at(4) + 50, 46);
+    await drag(1, 0);
+    expect(scrollTo).not.toHaveBeenCalled();
+    await measure240();
+    await drag(1, 5000);
+    // The last place: x + width + inset - viewport.
+    expect(scrollTo).toHaveBeenCalledWith({ x: at(3) + WIDTH + 14 - 240, animated: true });
+    scrollTo.mockRestore();
+});
+
+it('a long name is cut to leave the next tab showing; the full name is still read', async () => {
+    const chip = StyleSheet.flatten(screen.getByTestId('page-pill-pub:a-chip', hidden).props.style);
+    // Row 390, less the inset (14), the gap (8) and 48 of the next tab.
+    expect(chip.maxWidth).toBe(320);
+    expect(screen.getByText('Alpha', hidden).props.numberOfLines).toBe(1);
+    expect(StyleSheet.flatten(screen.getByText('Alpha', hidden).parent!.props.style)).toMatchObject({ flexShrink: 1 });
+    expect(pill('pub:a').props.accessibilityLabel).toContain('Alpha');
 });
