@@ -41,9 +41,9 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-// Turning it on is a decision, taken after the test on real phones: change this line with the constant.
-it('ships switched off', () => {
-  expect(REDPILL_NATIVE).toBe(false);
+// Turning it off or on is a decision: change this line with the constant.
+it('ships switched on', () => {
+  expect(REDPILL_NATIVE).toBe(true);
 });
 
 it('never looks at the module while it is off', () => {

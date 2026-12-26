@@ -263,11 +263,10 @@ export function lendNativeX25519(): void {
 }
 
 /**
- * Off until the native secp256k1 has run on real phones: a crash in C at launch could not be repaired by an
- * over-the-air update. While false nothing calls it, and Android does not load its library. Turning it on
- * needs only this constant, so an over-the-air update can do it.
+ * The switch of the native secp256k1. On since it passed on real phones, an iPhone and an Android. False sends
+ * RedPill back to JS: nothing calls the library then, and Android does not load it. An over-the-air update can turn it.
  */
-export const REDPILL_NATIVE: boolean = false;
+export const REDPILL_NATIVE: boolean = true;
 
 /**
  * The same for secp256k1, the RedPill envelope's curve: the module's bundled libsecp256k1 (mera_secp256k1.c)
