@@ -89,7 +89,6 @@ const hidden = { includeHiddenElements: true };
 /** What stands for each page on screen. */
 const MARK: Record<(typeof ONBOARDING_STEPS)[number], string> = {
     live: 'onboarding-language',
-    alsoRead: 'onboarding-also-question',
     trust: 'onboarding-trust-question',
     explorePage: 'setup-tab-arrow-world',
     follow: 'onboarding-stories',
@@ -102,6 +101,7 @@ const MARK: Record<(typeof ONBOARDING_STEPS)[number], string> = {
 };
 type Step = keyof typeof MARK;
 const onPage = (step: Step) => screen.findByTestId(MARK[step], hidden);
+const dimmed = () => screen.queryByTestId('setup-real-page-dim', hidden) !== null;
 const dots = () => screen.queryByTestId('onboarding-step-dots')?.props.accessibilityLabel ?? null;
 const chips = () => screen.getAllByTestId(/^page-pill-(world|country:\w+|pub:p-alpha)$/, hidden).map((n) => (n.props.testID as string).slice('page-pill-'.length));
 const openChip = () => chips().find((id) => screen.getByTestId(`page-pill-${id}`, hidden).props.accessibilityState.selected);
@@ -231,7 +231,7 @@ describe('the step rules', () => {
         expect(back).toEqual(on);
         return on;
     };
-    const head = ['live', 'alsoRead', 'trust', 'explorePage', 'follow'];
+    const head = ['live', 'trust', 'explorePage', 'follow'];
 
     it('the order for each reader: a trial or none, Mera AI or none', () => {
         expect(way({ follows: 0, trial: false, ai: false, hasFacts: false })).toEqual([...head, 'notifications', 'ending']);
@@ -240,14 +240,14 @@ describe('the step rules', () => {
         expect(way({ follows: 0, trial: true, ai: true, hasFacts: false })).toEqual([...head, 'trial', 'facts', 'notifications', 'ending']);
     });
 
-    it('six dots with Mera AI, five without; none on the trial, the revealed pages or the ending', () => {
-        expect(ONBOARDING_STEPS.map((s) => dotNumber(s, true))).toEqual([1, 2, 3, null, 4, null, null, 5, null, 6, null]);
-        expect(ONBOARDING_STEPS.map((s) => dotNumber(s, false))).toEqual([1, 2, 3, null, 4, null, null, null, null, 5, null]);
-        expect([dotCount(true), dotCount(false)]).toEqual([6, 5]);
+    it('five dots with Mera AI, four without; none on the trial, the revealed pages or the ending', () => {
+        expect(ONBOARDING_STEPS.map((s) => dotNumber(s, true))).toEqual([1, 2, null, 3, null, null, 4, null, 5, null]);
+        expect(ONBOARDING_STEPS.map((s) => dotNumber(s, false))).toEqual([1, 2, null, 3, null, null, null, null, 4, null]);
+        expect([dotCount(true), dotCount(false)]).toEqual([5, 4]);
     });
 
     it.each([
-        ['world', 'live'], ['country', 'live'], ['sources', 'trust'],
+        ['world', 'live'], ['country', 'live'], ['sources', 'trust'], ['alsoRead', 'trust'],
         ['followIntro', 'follow'], ['follow1', 'follow'], ['follow2', 'follow'],
         ['notifications', 'notifications'], ['recap', 'live'], ['constructor', 'live'], [null, 'live'],
     ])('a stored %s opens %s', (row, step) => {
@@ -265,11 +265,11 @@ describe('the whole way', () => {
         await onPage('live');
         await screen.findAllByTestId(/^card-/);
         expect(chips()).toEqual(['world']);
-        expect(dots()).toBe('Step 1 of 5');
+        expect(dots()).toBe('Step 1 of 4');
         expect(screen.queryByTestId('onboarding-continue')).toBeNull();
         await type('onboarding-country-field', 'neth');
         await press('onboarding-country-NL');
-        await screen.findByLabelText('I live in the Netherlands');
+        await screen.findByLabelText('Show me news from the Netherlands');
         await screen.findByTestId('onboarding-continue');
         expect(chips()).toEqual(['country:NL', 'world']);
         expect(openChip()).toBe('country:NL');
@@ -278,42 +278,35 @@ describe('the whole way', () => {
         const requests = asked.length;
         const list = screen.getByTestId('explore-list');
         await next();
-        await onPage('alsoRead');
-        expect(dots()).toBe('Step 2 of 5');
-        expect(screen.getByTestId('explore-list')).toBe(list);
-        await next();
         await onPage('trust');
-        expect(dots()).toBe('Step 3 of 5');
+        expect(dots()).toBe('Step 2 of 4');
+        expect(screen.getByTestId('explore-list')).toBe(list);
         await next();
         await onPage('explorePage');
         expect(dots()).toBeNull();
         expect(screen.getByText("You'll find your Explore here")).toBeTruthy();
+        expect(dimmed()).toBe(true);
         expect(screen.getAllByTestId('explore-list', hidden)).toContain(list);
         expect(asked).toHaveLength(requests);
         // Behind the panel nothing is read out, on either phone.
         expect(screen.getByTestId('onboarding-page', hidden).props).toMatchObject({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' });
         expect(screen.getAllByRole('button').map((n) => n.props.testID)).toEqual(['onboarding-continue']);
 
-        // Back to add a second country and a publication.
+        // Back to add a publication.
         await back();
-        await back();
-        await onPage('alsoRead');
-        await type('onboarding-also-field', 'germany');
-        expect(screen.queryByTestId('onboarding-continue')).toBeNull();
-        await press('onboarding-also-0');
-        await next();
         await onPage('trust');
         await screen.findByTestId('onboarding-trust-hint', hidden);
         await type('onboarding-trust-field', 'a');
         await press('onboarding-trust-0');
-        await waitFor(() => expect(chips()).toEqual(['pub:p-alpha', 'country:DE', 'country:NL', 'world']));
+        await waitFor(() => expect(chips()).toEqual(['pub:p-alpha', 'country:NL', 'world']));
         expect(openChip()).toBe('pub:p-alpha');
         await next();
         await onPage('explorePage');
         await next();
 
         await onPage('follow');
-        expect(dots()).toBe('Step 4 of 5');
+        expect(dimmed()).toBe(false);
+        expect(dots()).toBe('Step 3 of 4');
         expect(screen.queryByTestId('onboarding-continue')).toBeNull();
         await type('onboarding-follow-field', 'Chess club');
         await press('onboarding-follow-pick-own');
@@ -323,10 +316,11 @@ describe('the whole way', () => {
         await next();
         await onPage('storiesPage');
         expect(screen.getByText('Your followed stories live here')).toBeTruthy();
+        expect(dimmed()).toBe(true);
         expect(dots()).toBeNull();
         await next();
         await onPage('notifications');
-        expect(dots()).toBe('Step 5 of 5');
+        expect(dots()).toBe('Step 4 of 4');
         expect(await getSetting('onboarding_step')).toBe('notifications');
         expect(await getSetting('onboarding_done')).toBe('false');
         await next();
@@ -340,8 +334,8 @@ describe('the whole way', () => {
         expect(await getSetting('onboarding_done')).toBe('true');
         expect(await getSetting('onboarding_step')).toBeNull();
         expect((await getAllLocations()).map((l) => l.countryCode)).toEqual(['NL']);
-        expect(await getBrowseCountries()).toEqual(['DE']);
-        expect(JSON.parse((await getSetting('nav_order_world'))!)).toEqual(['pub:p-alpha', 'country:DE', 'country:NL', 'world']);
+        expect(await getBrowseCountries()).toEqual([]);
+        expect(JSON.parse((await getSetting('nav_order_world'))!)).toEqual(['pub:p-alpha', 'country:NL', 'world']);
         expect(await getFacts()).toHaveLength(0);
         await waitFor(() => expect(sendHours).toHaveBeenCalledWith('user-1', expect.arrayContaining([expect.any(Number)])));
         expect(sendHours.mock.calls[0][1]).toHaveLength(2);
@@ -352,8 +346,6 @@ describe('the whole way', () => {
         const onComplete = jest.fn();
         await open(onComplete);
         await onPage('live');
-        await skip();
-        await onPage('alsoRead');
         await skip();
         await onPage('trust');
         await skip();
@@ -392,7 +384,7 @@ describe('the whole way', () => {
 });
 
 describe('with Mera AI', () => {
-    it('facts, About you, the reminder and the ending, six dots', async () => {
+    it('facts, About you, the reminder and the ending, five dots', async () => {
         withAi();
         await addFact('I keep bees');
         await setSetting('onboarding_step', 'follow');
@@ -400,14 +392,16 @@ describe('with Mera AI', () => {
         await onPage('follow');
         await skip();
         await onPage('facts');
-        expect(dots()).toBe('Step 5 of 6');
+        expect(dots()).toBe('Step 4 of 5');
         await next();
         await onPage('profilePage');
         expect(screen.getByText('Your profile lives here')).toBeTruthy();
+        expect(dimmed()).toBe(true);
         expect(dots()).toBeNull();
         await next();
         await onPage('notifications');
-        expect(dots()).toBe('Step 6 of 6');
+        expect(dots()).toBe('Step 5 of 5');
+        expect(dimmed()).toBe(false);
         await back();
         await onPage('profilePage');
     });
@@ -500,7 +494,7 @@ describe('the first page', () => {
         await press('onboarding-country-NL');
         await screen.findByTestId('onboarding-continue', undefined, { timeout: 20000 });
         await next();
-        await onPage('alsoRead');
+        await onPage('trust');
     });
 
     it('Back opens the language screen on top, never replacing the setup', async () => {
@@ -518,13 +512,13 @@ describe('a quick double tap', () => {
         await onPage('live');
         await skip();
         await tapAgain('onboarding-skip');
-        await onPage('alsoRead');
+        await onPage('trust');
         await press('onboarding-continue');
         await tapAgain('onboarding-continue');
-        await onPage('trust');
+        await onPage('explorePage');
         await back();
         await act(async () => void backHandlers[backHandlers.length - 1]?.({} as never));
-        await onPage('alsoRead');
+        await onPage('trust');
     });
 
     it('the lock counts from the drawn page, so a slow redraw does not let the second tap through', async () => {
@@ -537,11 +531,11 @@ describe('a quick double tap', () => {
             void fireEvent.press(screen.getByTestId('onboarding-skip'));
             now += 400; // the redraw takes this long
         });
-        await onPage('alsoRead');
+        await onPage('trust');
         now += 10;
         await act(async () => void fireEvent.press(screen.getByTestId('onboarding-skip')));
         clock.mockRestore();
-        await onPage('alsoRead');
+        await onPage('trust');
     });
 
     it('holds within one page too: a slow redraw of the story news does not skip the question', async () => {
@@ -611,8 +605,8 @@ describe('the Android Back on a screen over the setup', () => {
 
 describe('Back', () => {
     it.each([
-        ['with a story', ['notifications', 'storiesPage', 'follow', 'explorePage', 'trust', 'alsoRead', 'live']],
-        ['with no story', ['notifications', 'follow', 'explorePage', 'trust', 'alsoRead', 'live']],
+        ['with a story', ['notifications', 'storiesPage', 'follow', 'explorePage', 'trust', 'live']],
+        ['with no story', ['notifications', 'follow', 'explorePage', 'trust', 'live']],
     ] as [string, Step[]][])('%s: one page at a time, and the answers stay', async (_n, way) => {
         await saveOnboardingCountry('NL');
         if (way.includes('storiesPage')) await story('Chess club');
@@ -624,23 +618,75 @@ describe('Back', () => {
             await onPage(step);
             await waitFor(async () => expect(await getSetting('onboarding_step')).toBe(step));
         }
-        expect(await screen.findByLabelText('I live in the Netherlands')).toBeTruthy();
+        expect(await screen.findByLabelText('Show me news from the Netherlands')).toBeTruthy();
         // The home tab was not opened by a tap here: Continue comes with the open tab's news.
         await screen.findByTestId('onboarding-continue');
     });
 
     it('closes an open list first, then leaves, the keyboard going on the first tap', async () => {
-        await setSetting('onboarding_step', 'alsoRead');
+        await saveOnboardingCountry('NL');
+        await setSetting('onboarding_step', 'trust');
         await open();
-        await onPage('alsoRead');
-        await type('onboarding-also-field', 'germ');
+        await onPage('trust');
+        await screen.findByTestId('onboarding-trust-hint', hidden);
+        await type('onboarding-trust-field', 'al');
         const dismiss = jest.spyOn(Keyboard, 'dismiss');
         await press('onboarding-back');
         expect(dismiss).toHaveBeenCalled();
-        expect(screen.queryByTestId('onboarding-also-list')).toBeNull();
-        expect(screen.getByTestId('onboarding-also-field-input').props.value).toBe('germ');
+        expect(screen.queryByTestId('onboarding-trust-list')).toBeNull();
+        expect(screen.getByTestId('onboarding-trust-field-input').props.value).toBe('al');
         await press('onboarding-back');
         await onPage('live');
+    });
+
+    it('a touch on the news under the publications question puts the keyboard away', async () => {
+        await setSetting('onboarding_step', 'trust');
+        await open();
+        await onPage('trust');
+        const dismiss = jest.spyOn(Keyboard, 'dismiss');
+        await fireEvent(screen.getByTestId('onboarding-preview'), 'touchStart');
+        expect(dismiss).toHaveBeenCalled();
+    });
+});
+
+describe('a tab has its cross only on the page that added it', () => {
+    const cross = (id: string) => screen.queryByTestId(`page-pill-${id}-remove`, hidden);
+    const actions = (id: string) => screen.getByTestId(`page-pill-${id}`, hidden).props.accessibilityActions;
+
+    it('the country on page one, a publication on the publications page, and again after Back', async () => {
+        await open();
+        await onPage('live');
+        await type('onboarding-country-field', 'neth');
+        await press('onboarding-country-NL');
+        await screen.findByTestId('onboarding-continue');
+        expect(cross('country:NL')).toBeTruthy();
+        expect(cross('world')).toBeNull();
+        await next();
+        await onPage('trust');
+        expect(cross('country:NL')).toBeNull();
+        expect(actions('country:NL')).toBeUndefined();
+        await screen.findByTestId('onboarding-trust-hint', hidden);
+        await type('onboarding-trust-field', 'a');
+        await press('onboarding-trust-0');
+        await waitFor(() => expect(cross('pub:p-alpha')).toBeTruthy());
+        expect(cross('country:NL')).toBeNull();
+        expect(cross('world')).toBeNull();
+        await press('page-pill-country:NL');
+        expect(openChip()).toBe('country:NL');
+        await back();
+        await onPage('live');
+        expect(cross('country:NL')).toBeTruthy();
+        expect(cross('pub:p-alpha')).toBeNull();
+        expect(actions('pub:p-alpha')).toBeUndefined();
+    });
+
+    it('a relaunch on the publications page keeps the rule', async () => {
+        await saveOnboardingCountry('NL');
+        await setSetting('onboarding_step', 'trust');
+        await open();
+        await onPage('trust');
+        await waitFor(() => expect(chips()).toEqual(['country:NL', 'world']));
+        expect(cross('country:NL')).toBeNull();
     });
 });
 
@@ -658,7 +704,7 @@ describe('a relaunch', () => {
         await setSetting('onboarding_step', step);
         await open();
         await onPage(step);
-        if (['live', 'alsoRead', 'trust', 'explorePage'].includes(step)) {
+        if (['live', 'trust', 'explorePage'].includes(step)) {
             await waitFor(() => expect(chips()).toEqual(['country:DE', 'country:NL', 'world']));
             expect(openChip()).toBe('country:DE');
         }
@@ -668,7 +714,7 @@ describe('a relaunch', () => {
     });
 
     it.each([
-        ['world', 'live'], ['country', 'live'], ['sources', 'trust'],
+        ['world', 'live'], ['country', 'live'], ['sources', 'trust'], ['alsoRead', 'trust'],
         ['followIntro', 'follow'], ['follow1', 'follow'], ['follow2', 'follow'], ['notifications', 'notifications'],
     ] as [string, Step][])('in the middle of the old setup, at %s, goes on at %s with its answers', async (row, step) => {
         await saveOnboardingCountry('NL');
@@ -691,7 +737,7 @@ describe('a relaunch', () => {
         if (row) await setSetting('onboarding_step', row);
         await open();
         await onPage('live');
-        await screen.findByLabelText('I live in the Netherlands');
+        await screen.findByLabelText('Show me news from the Netherlands');
     });
 
     it('at the Stories page with no story left opens the story page', async () => {

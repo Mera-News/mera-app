@@ -1,4 +1,4 @@
-// One source row for onboarding's "Publications I trust" and You > Sources (owner: one look for both): the name
+// One source row for onboarding's "Publications I read" and You > Sources (owner: one look for both): the name
 // set large like a masthead, a hairline under it, the star at the end. A search hit names its country under the
 // name, since publishers in different countries can share a name. In onboarding (no `onPress`) a tap
 // anywhere on the row stars or unstars it. In Sources the body opens the publication page and the controls
@@ -75,7 +75,7 @@ export function PlaceRow({
 }) {
     const appLanguage = useAppLanguage();
     const alpha3 = alpha2ToAlpha3(town.countryCode) ?? town.countryCode;
-    const name = [namedRegion(town.region), localizedCountryName(alpha3, appLanguage)].filter(Boolean).join(', ');
+    const name = [namedRegion(town.region) ?? town.region, localizedCountryName(alpha3, appLanguage)].filter(Boolean).join(', ');
     return <SourceRow {...props} rawName={town.city} verbatim country={{ alpha3, name }} />;
 }
 

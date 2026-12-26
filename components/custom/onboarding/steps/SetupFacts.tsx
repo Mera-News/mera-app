@@ -1,5 +1,6 @@
 // Setup's facts page, one page for any number of facts:
-//   TOPICS  one fact's topics, or Mera's mark while they are found. The home fact comes first, unasked.
+//   HOME    "I live in ___", question 1's town or country first; a pick or Skip passes it.
+//   TOPICS  one fact's topics, or Mera's mark while they are found. An older build's home comes unasked.
 //   NEWS    that fact's news.
 //   ASK     the cards so far above "About me:", and Continue on an empty field moves on.
 // The open fact is one settings row (flow/setup-facts-row), so a relaunch reopens the same place.
@@ -27,13 +28,17 @@ import logger from '@/lib/logger';
 import { isHomeEntry } from '@/lib/mera-harness/core/fact-normalise';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useMotionAllowed } from '@/lib/motion-gate';
-import { answeredHome, ensureCountryFact, inHomeQueue, isAppHome, readHomeTown, type HomeTown } from '@/lib/subscription/ensure-country-fact';
+import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
+import { isCountryStepFact } from '@/lib/onboarding-data/progress';
+import { ensureCountryFact, inHomeQueue, readHomeTown, type HomeTown } from '@/lib/subscription/ensure-country-fact';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
 import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
+import { countryInSentence } from '../flow/country-name';
 import { factChoiceFor, useReadFacts } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import { readSetupFacts, writeSetupFacts, type OpenFact, type SetupFactsRow } from '../flow/setup-facts-row';
@@ -42,6 +47,7 @@ import { isTight } from '../flow/tight';
 import { factCommit, suggestionOf, useFactReadings, type FactReadings } from '../flow/use-fact-readings';
 import { useKeyboardHeight } from '../flow/use-keyboard-up';
 import { useOnReconnect } from '../flow/use-on-reconnect';
+import PlaceStep from './PlaceStep';
 import BlankSentence, { SHEET_MAX_SCALE } from '../parts/BlankSentence';
 import DidYouMean from '../parts/DidYouMean';
 import FactNews from '../parts/FactNews';
@@ -66,15 +72,11 @@ const isHome = (f: Fact) =>
 async function takeBack(id: string, home: OpenFact['home']) {
     try {
         if (!home) return await deleteFact(id);
-        await inHomeQueue(async () => {
-            // As it was, unless the reader has changed question 1 since and it was the app's sentence for that.
-            const now = await answeredHome();
-            const moved = !!now && home.statement === home.answer && now !== home.answer;
-            const statement = moved ? now : home.statement;
-            return commitFactChoices([
-                { statement, questionnaire: { attribute: home.attribute ?? undefined }, skillId: 'topics/residence', replaces: id },
-            ]);
-        });
+        await inHomeQueue(() =>
+            commitFactChoices([
+                { statement: home.statement, questionnaire: { attribute: home.attribute ?? undefined }, skillId: 'topics/residence', replaces: id },
+            ]),
+        );
     } catch {
         logger.warn('[onboarding] fact not undone');
     }
@@ -165,11 +167,12 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
         if (row?.open) go({ ...row, open: { ...row.open, stage: 'topics' } });
     });
     // Home's topics are not caught: the flow goes back and nothing is deleted.
-    useCloseOnBack(open?.stage === 'topics' && !!open.words, () => {
+    useCloseOnBack(open?.stage === 'topics' && (!!open.words || !!open.asked), () => {
         if (!row?.open) return;
-        const { id, created, words: typed, home } = row.open;
+        const { id, created, words: typed, asked, home } = row.open;
         setWords(typed);
-        go({ ...row, open: null, draft: typed });
+        // The home question's own fact: taken back, and asked again.
+        go({ ...row, open: null, ...(asked ? { homeShown: false } : { draft: typed }) });
         if (!created) return;
         // The next save waits for this one, or it would be handed the fact that is going.
         setUndoing(true);
@@ -194,6 +197,17 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
             return next;
         });
     };
+    // Asked until it is answered or skipped, and never of a reader who has a home.
+    if (!open && !row.homeShown && !facts.some(isHome)) {
+        return (
+            <AskHome
+                country={counts.country}
+                busy={undoing}
+                onSaved={(next) => go({ ...row, homeShown: true, open: next })}
+                onSkip={() => go({ ...row, homeShown: true })}
+            />
+        );
+    }
     const card = (item: Fact, folded: boolean) => (
         <Animated.View key={item.id} layout={motion ? LinearTransition.duration(150) : undefined}>
             <FactCard {...cards(item).props} folded={folded} onRemove={() => void remove(item)} />
@@ -272,6 +286,68 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
             heading={heading}
             onContinue={() => go({ ...row, open: { ...open, stage: 'news' } })}
         />
+    );
+}
+
+function AskHome({
+    country,
+    busy,
+    onSaved,
+    onSkip,
+}: {
+    country: string | null;
+    /** A fact is being taken back. */
+    busy: boolean;
+    onSaved: (open: OpenFact) => void;
+    onSkip: () => void;
+}) {
+    const { t } = useTranslation();
+    const [town, setTown] = useState<HomeTown | null>();
+    useEffect(() => {
+        void readHomeTown().then(setTown);
+    }, []);
+    const saving = useRef(false);
+    const save = async (statement: string) => {
+        if (saving.current || busy) return;
+        saving.current = true;
+        try {
+            const { before, savedFacts } = await inHomeQueue(async () => {
+                const before = await getFacts();
+                // A home that landed meanwhile (a trial started): the reader's pick replaces it.
+                const old = before.find(isHome);
+                const commit = { statement, questionnaire: { attribute: CANONICAL_LOCATION_KEY }, skillId: 'topics/residence', replaces: old?.id };
+                return { before, ...(await commitFactChoices([commit])) };
+            });
+            const id = savedFacts[0]?.id;
+            if (!id) throw new Error('not saved');
+            const old = before.find(isHome);
+            onSaved({
+                id,
+                stage: 'topics',
+                created: !before.some((f) => f.id === id),
+                words: '',
+                asked: true,
+                skillId: 'topics/residence',
+                home: old && old.id !== id ? { statement: old.statement, attribute: old.questionnaireAttribute ?? null } : null,
+            });
+        } catch {
+            logger.warn('[onboarding] fact not saved');
+            toastManager.showError(t('onboarding.v2.facts.saveFailed'), '');
+        } finally {
+            saving.current = false;
+        }
+    };
+    if (town === undefined) return <View style={styles.root} testID="setup-facts" />;
+    return (
+        <View style={[styles.root, styles.sides]} testID="setup-facts-home">
+            <PlaceStep
+                kind="home"
+                country={country}
+                town={town?.countryCode === country ? town : null}
+                onPick={(statement) => void save(statement)}
+                onSkip={onSkip}
+            />
+        </View>
     );
 }
 
@@ -413,6 +489,7 @@ function Ask({
     const read = useReadFacts();
     const facts = read ?? [];
     const starts = useStarterStarts();
+    const language = useAppLanguage();
     const field = useRef<React.ComponentRef<typeof TextInput>>(null);
     const text = words.trim();
     // A start on its own is no fact yet.
@@ -425,6 +502,7 @@ function Ask({
     // A home that would replace one the reader wrote: the fact card says what is lost.
     const [conflict, setConflict] = useState<{ readings: FactReadings; before: string[] } | null>(null);
     const saving = useRef(false);
+    // The town question 1 was answered with names the "I live in" start.
     const [town, setTown] = useState<HomeTown | null>();
     useEffect(() => {
         void readHomeTown().then(setTown);
@@ -447,7 +525,7 @@ function Ask({
         if (saving.current) return;
         saving.current = true;
         try {
-            const { before, commit, old, answer, savedFacts } = await inHomeQueue(async () => {
+            const { before, commit, old, savedFacts } = await inHomeQueue(async () => {
                 // What it replaces is chosen at the save's turn: a home may have landed while it waited.
                 const before = await getFacts();
                 const commit = factCommit(r, statement);
@@ -456,11 +534,14 @@ function Ask({
                     const { replacesFactId } = factChoiceFor(statement, stored, { typed: text, skillId: commit.skillId });
                     const home = before.find((f) => f.id === replacesFactId);
                     // Only the home the reading named, or the country's own: nothing goes unasked.
-                    const goes = home && (home.id === r.landing.replacesFactId || isAppHome(home, country, await readHomeTown()));
+                    const goes =
+                        home &&
+                        (home.id === r.landing.replacesFactId ||
+                            isCountryStepFact({ statement: home.statement, questionnaireAttribute: home.questionnaireAttribute }, country));
                     commit.replaces = goes ? home.id : undefined;
                 }
                 const old = before.find((f) => f.id === commit.replaces);
-                return { before, commit, old, answer: await answeredHome(), ...(await commitFactChoices([commit])) };
+                return { before, commit, old, ...(await commitFactChoices([commit])) };
             });
             const id = savedFacts[0]?.id;
             if (!id) throw new Error('not saved');
@@ -471,7 +552,7 @@ function Ask({
                 created: !before.some((f) => f.id === id),
                 words: text,
                 skillId: commit.skillId,
-                home: old ? { statement: old.statement, attribute: old.questionnaireAttribute ?? null, answer } : null,
+                home: old ? { statement: old.statement, attribute: old.questionnaireAttribute ?? null } : null,
             });
         } catch {
             logger.warn('[onboarding] fact not saved');
@@ -497,9 +578,9 @@ function Ask({
     useEffect(() => {
         if (!waiting || busy || saving.current) return;
         const late = lateFor === handed;
-        if (!read || town === undefined || (readings.loading && !late)) return;
+        if (!read || (readings.loading && !late)) return;
         const replaced = facts.find((f) => f.id === readings.landing.replacesFactId);
-        if (replaced && !readings.split && !isAppHome({ statement: replaced.statement, questionnaireAttribute: replaced.attribute }, country, town)) {
+        if (replaced && !readings.split && !isCountryStepFact({ statement: replaced.statement, questionnaireAttribute: replaced.attribute }, country)) {
             setConflict({ readings, before: facts.map((f) => f.id) });
             return;
         }
@@ -508,7 +589,7 @@ function Ask({
         else setBox({ readings, suggestion });
     });
 
-    const resolved = async (r: FactChoiceResolution) => {
+    const resolved = (r: FactChoiceResolution) => {
         if (r.outcome === 'failed') return failed();
         if (r.outcome === 'skipped' || !r.factId || !conflict) return takeAway();
         onSaved({
@@ -517,7 +598,7 @@ function Ask({
             created: !conflict.before.includes(r.factId),
             words: text,
             skillId: conflict.readings.roles[conflict.readings.options.indexOf(r.statement)]?.skillId ?? undefined,
-            home: r.outcome === 'replaced' && r.replaced ? { ...r.replaced, answer: await answeredHome().catch(() => null) } : null,
+            home: r.outcome === 'replaced' && r.replaced ? r.replaced : null,
         });
     };
 
@@ -573,6 +654,7 @@ function Ask({
                     // Until the facts are read a home is unknown, and "I live in" would flash.
                     hidden={!startOnly || !read}
                     hasHome={hasHome}
+                    place={town && town.countryCode === country ? town.city : country ? countryInSentence(country, language) : undefined}
                     fieldLabel={t('onboarding.v2.facts.field')}
                     onPick={(value, cursor) => {
                         takeAway();

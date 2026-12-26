@@ -1,5 +1,5 @@
-// "Publications I trust ___": names of the home country's publications pass through the empty blank, and
-// typing finds any publication Mera News reads. A pick becomes a tab. Nothing typed is stored or logged.
+// "Publications I read ___": names of the home country's publications pass through the empty blank, a tap
+// lists them, and typing finds any publication Mera News reads. A pick becomes a tab. Nothing typed is stored or logged.
 import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, TextInput } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -50,7 +50,7 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const country = counts.country ?? tabs.pages.find((p) => p.kind === 'country')?.id.slice('country:'.length) ?? '';
-    const { outlets, all } = useOutlets(country);
+    const { outlets, all, loading } = useOutlets(country);
     const [typed, setTyped] = useState('');
     const [focused, setFocused] = useState(false);
     const [anchor, onQuestionLayout] = useAnchor();
@@ -85,13 +85,17 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const lower = query.toLowerCase();
     const local = query ? all.filter((o) => o.name.toLowerCase().includes(lower)) : [];
     const known = new Set(local.flatMap((o) => [o.id, normalizePrefName(o.name)]));
-    const rows = [...local, ...(current?.hits ?? []).filter((o) => !known.has(o.id) && !known.has(normalizePrefName(o.name)))]
-        .slice(0, ROWS);
+    const found = [...local, ...(current?.hits ?? []).filter((o) => !known.has(o.id) && !known.has(normalizePrefName(o.name)))];
+    // Nothing typed: the passing names first and in their order, then the rest of the country's list.
+    const shownIds = new Set(outlets.map((o) => o.id));
+    const browse = [...outlets, ...all.filter((o) => !shownIds.has(o.id))].filter((o) => !hasTab(o));
+    const rows = (query ? found : browse).slice(0, ROWS);
     const server = query.length >= MIN_SERVER_QUERY;
     const searching = server && !current;
     const failed = current?.hits === null;
     const none = !!current?.hits && rows.length === 0 && current.hits.length === 0;
-    const open = focused && !!query && (rows.length > 0 || searching || failed || none);
+    const waiting = query ? searching : !!country && loading;
+    const open = focused && (rows.length > 0 || waiting || failed || none);
     const names = outlets.filter((o) => !hasTab(o)).map((o) => o.name);
 
     const close = () => {
@@ -130,7 +134,8 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
                         if (!focused) {
                             setFocused(true);
                             field.current?.focus();
-                        } else if (rows[0]) pick(rows[0]);
+                        } else if (!query) close();
+                        else if (rows[0]) pick(rows[0]);
                     }}
                     inputRef={field}
                     onFocus={() => setFocused(true)}
@@ -140,7 +145,7 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
             </Animated.View>
             {open ? (
                 <SuggestOverlay anchor={anchor} testID="onboarding-trust-list">
-                    {searching ? <SuggestNote>{t('subscriptions.searchInFlight')}</SuggestNote> : null}
+                    {waiting ? <SuggestNote>{t('subscriptions.searchInFlight')}</SuggestNote> : null}
                     {failed ? (
                         <>
                             <SuggestNote>{t('subscriptions.searchError')}</SuggestNote>

@@ -1,16 +1,14 @@
-// The app's own home sentence, for the country or the town question 1 was answered with, and every write of
-// a home, one after another: a write reads and then writes, so two writers side by side (the trial start,
-// question 1, the facts page) would both find no home and write two.
+// The town question 1 was answered with, and every write of a home, one after another: a write reads and
+// then writes, so two writers side by side (the trial start, the facts page) would both find no home and write
+// two.
 // The town is kept on the phone only: it goes in no log, error or request of ours.
 // The data layer is required lazily: it opens the database.
 import countries from 'i18n-iso-countries';
 
 import type { ExplorePlace } from '@/lib/explore/browse-places';
-import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 
 type Settings = typeof import('@/lib/database/services/setting-service');
 const settings = (): Settings => require('@/lib/database/services/setting-service');
-const progress = (): typeof import('@/lib/onboarding-data/progress') => require('@/lib/onboarding-data/progress');
 
 const TOWN_KEY = 'onboarding_home_town';
 
@@ -60,26 +58,6 @@ export async function writeHomeTown(place: ExplorePlace | null): Promise<void> {
   }
 }
 
-/** The app's own sentence for question 1's answer: the town's, else its country's. Null without one. */
-export async function answeredHome(code?: string): Promise<string | null> {
-  const { getAll } = require('@/lib/database/services/location-service') as typeof import('@/lib/database/services/location-service');
-  const { countryFactStatement, isCountryRow } = progress();
-  const country = (code ?? (await getAll()).find(isCountryRow)?.countryCode ?? '').trim().toUpperCase();
-  if (!country) return null;
-  const town = await readHomeTown();
-  return town?.countryCode === country ? town.statement : countryFactStatement(country);
-}
-
-/** A home the app wrote itself, for this country or for the town answered with. */
-export function isAppHome(
-  fact: { statement: string; questionnaireAttribute?: string | null },
-  country: string | null,
-  town: HomeTown | null,
-): boolean {
-  if (progress().isCountryStepFact(fact, country)) return true;
-  return fact.questionnaireAttribute === CANONICAL_LOCATION_KEY && fact.statement === town?.statement;
-}
-
 // Home writes, one after another.
 let last: Promise<unknown> = Promise.resolve();
 
@@ -97,31 +75,11 @@ export function inHomeQueue<T>(write: () => Promise<T>): Promise<T> {
   return next;
 }
 
-/** The home fact for question 1's answer: added when no home is on file, replaced when it was the app's
- *  sentence for the earlier answer (`previousCode`, `previousTown`). A home the reader gave themselves stays.
- *  A country alone is the client's writer. */
-export function ensureCountryFact(code?: string, previousCode?: string | null, previousTown?: string | null): Promise<void> {
+/** The home fact for an older build's "I live in" answer, which left a home row: added when no home is on
+ *  file. A news country writes nothing. */
+export function ensureCountryFact(): Promise<void> {
   return inHomeQueue(async () => {
-    const statement = await answeredHome(code);
-    const country = (code: string | null | undefined) => (code ? progress().countryFactStatement(code) : null);
-    const town = await readHomeTown();
-    if (!previousTown && (!town || statement !== town.statement)) {
-      const { saveCountryFact } = require('@/lib/onboarding-data/answers') as typeof import('@/lib/onboarding-data/answers');
-      return saveCountryFact(code, previousCode);
-    }
-    if (!statement) return;
-    const { getFacts } = require('@/lib/database/services/fact-service') as typeof import('@/lib/database/services/fact-service');
-    const { commitFactChoices } = require('@/lib/chat-tools/fact-commit') as typeof import('@/lib/chat-tools/fact-commit');
-    const home = (await getFacts()).find((f) => f.questionnaireAttribute === CANONICAL_LOCATION_KEY);
-    if (home?.statement === statement) return;
-    if (home && home.statement !== previousTown && home.statement !== country(previousCode)) return;
-    await commitFactChoices([
-      {
-        statement,
-        questionnaire: { attribute: CANONICAL_LOCATION_KEY },
-        skillId: 'topics/residence',
-        ...(home ? { replaces: home.id } : {}),
-      },
-    ]);
+    const { saveCountryFact } = require('@/lib/onboarding-data/answers') as typeof import('@/lib/onboarding-data/answers');
+    await saveCountryFact();
   });
 }

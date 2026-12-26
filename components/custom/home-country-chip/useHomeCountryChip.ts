@@ -1,5 +1,5 @@
 // The one-tap "I live in {country}" chip's state. Onboarding's gate, the Feed's zero-fact card and the World row
-// share it. No chat turn, works offline. The country comes from the phone's region and is null when there is none
+// share it. No chat turn, works offline. The country is the one news was asked from, else the phone's region, and is null when there is neither
 // (never the 'US' fallback of getDeviceCountryAlpha2), or when a home already exists.
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
@@ -14,7 +14,7 @@ import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { homeStatement, takesThe } from '@/lib/home-statement';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { toastManager } from '@/lib/toast-manager';
-import { hasHomeFact, useHasHomeFact } from './home-fact';
+import { hasHomeFact, useHasHomeFact, useNewsCountry } from './home-fact';
 
 export type HomeChipStatus = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -25,7 +25,8 @@ export function useHomeCountryChip(onSaved?: (factId: string) => void) {
     const [status, setStatus] = useState<HomeChipStatus>('idle');
     const busy = useRef(false);
 
-    const alpha2 = (getLocales()[0]?.regionCode ?? '').trim().toUpperCase();
+    const asked = useNewsCountry();
+    const alpha2 = (asked || getLocales()[0]?.regionCode || '').trim().toUpperCase();
     const alpha3 = alpha2 ? countries.alpha2ToAlpha3(alpha2) : undefined;
     const country = useMemo(
         () => (alpha3 && hasHome === false ? { alpha2, label: localizedCountryName(alpha3, appLanguage) } : null),

@@ -10,9 +10,11 @@ export interface OpenFact {
     stage: 'topics' | 'news';
     created: boolean;
     words: string;
+    /** Saved from the home question: Back takes it back and asks again. */
+    asked?: boolean;
     skillId?: string;
-    /** The home this fact replaced, put back if it is taken back; `answer` is the app's sentence for question 1 then. */
-    home: { statement: string; attribute: string | null; answer?: string | null } | null;
+    /** The home this fact replaced, put back if it is taken back. */
+    home: { statement: string; attribute: string | null } | null;
 }
 
 export interface SetupFactsRow {
@@ -26,12 +28,13 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 
 function isOpenFact(v: unknown): v is OpenFact {
     if (!isObject(v)) return false;
-    const { id, stage, created, words, skillId, home } = v;
+    const { id, stage, created, words, asked, skillId, home } = v;
     return (
         typeof id === 'string' &&
         (stage === 'topics' || stage === 'news') &&
         typeof created === 'boolean' &&
         typeof words === 'string' &&
+        (asked === undefined || typeof asked === 'boolean') &&
         (skillId === undefined || typeof skillId === 'string') &&
         (home === null ||
             (isObject(home) && typeof home.statement === 'string' && (home.attribute === null || typeof home.attribute === 'string')))

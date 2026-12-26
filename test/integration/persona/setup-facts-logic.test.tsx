@@ -8,6 +8,7 @@ import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library
 import { useFactReadings, factCommit, suggestionOf } from '@/components/custom/onboarding/flow/use-fact-readings';
 import { clearSetupFacts, readSetupFacts, writeSetupFacts, type SetupFactsRow } from '@/components/custom/onboarding/flow/setup-facts-row';
 import DidYouMean from '@/components/custom/onboarding/parts/DidYouMean';
+import { upsertLocation } from '@/lib/database/services/location-service';
 import { addFact, getFacts } from '@/lib/database/services/fact-service';
 import { setSetting } from '@/lib/database/services/setting-service';
 import logger from '@/lib/logger';
@@ -126,22 +127,18 @@ describe('what a sentence saves', () => {
 });
 
 describe('the home fact', () => {
+    // An older build's "I live in" answer.
+    const olderHome = (countryCode: string) => upsertLocation({ countryCode, role: 'home' });
     const homes = async () => (await getFacts()).filter((f) => f.questionnaireAttribute === CANONICAL_LOCATION_KEY).map((f) => f.statement);
 
     it('two calls at once write one home', async () => {
-        await saveOnboardingCountry('NL');
+        await olderHome('NL');
         await Promise.all([ensureCountryFact(), ensureCountryFact()]);
         expect(await homes()).toEqual([countryFactStatement('NL')]);
     });
 
-    it("a new country right after a call without one ends as the new country's", async () => {
-        await saveOnboardingCountry('NL');
-        await Promise.all([ensureCountryFact(), ensureCountryFact('BE', 'NL')]);
-        expect(await homes()).toEqual([countryFactStatement('BE')]);
-    });
-
     it('a failed call does not block the next', async () => {
-        await saveOnboardingCountry('NL');
+        await olderHome('NL');
         mockFailHome.mockReturnValueOnce(true);
         const first = ensureCountryFact();
         const second = ensureCountryFact();
@@ -151,24 +148,27 @@ describe('the home fact', () => {
     });
 
     it("the facts page's save takes the same turn", async () => {
-        await saveOnboardingCountry('NL');
+        await olderHome('NL');
         const own = inHomeQueue(() => addFact('Lives in Alphaville', {}, { attribute: CANONICAL_LOCATION_KEY }));
         await Promise.all([own, ensureCountryFact()]);
         expect(await homes()).toEqual(['Lives in Alphaville']);
     });
 
     it('a write that never settles is waited for only so long', async () => {
-        await saveOnboardingCountry('NL');
+        await olderHome('NL');
         void inHomeQueue(() => new Promise<void>(() => undefined));
         await ensureCountryFact();
         expect(await homes()).toEqual([countryFactStatement('NL')]);
     }, 15_000);
 
-    it('a home on file stays, and no country writes nothing', async () => {
+    it('a home on file stays; a news country or no country writes nothing', async () => {
+        await ensureCountryFact();
+        await saveOnboardingCountry('DE');
         await ensureCountryFact();
         expect(await getFacts()).toEqual([]);
+        await olderHome('NL');
         await addFact('Lives in Alphaville', {}, { attribute: CANONICAL_LOCATION_KEY });
-        await ensureCountryFact('NL');
+        await ensureCountryFact();
         expect(await homes()).toEqual(['Lives in Alphaville']);
     });
 });

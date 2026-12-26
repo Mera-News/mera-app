@@ -46,6 +46,8 @@ export function useStarterStarts(): readonly string[] {
 
 interface Props {
     hasHome: boolean;
+    /** Where news was asked from: with no home, "I live in <place>" leads and stays. */
+    place?: string;
     /** Kept mounted while hidden, so a round that has rested stays rested. */
     hidden: boolean;
     /** The field's name, said where the gap is. */
@@ -53,7 +55,7 @@ interface Props {
     onPick: (value: string, cursor: number) => void;
 }
 
-export default function FactStarters({ hasHome, hidden, fieldLabel, onPick }: Props) {
+export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPick }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
@@ -68,9 +70,12 @@ export default function FactStarters({ hasHome, hidden, fieldLabel, onPick }: Pr
     const [step, setStep] = useState(0);
     const [stopped, setStopped] = useState(false);
 
-    const keys: StarterKey[] = hasHome ? [...KEYS] : [LIVE, ...KEYS];
-    const rest = keys.slice(SHOWN);
-    const total = rest.length + Math.min(rest.length, SHOWN);
+    const pinned = !hasHome && !!place;
+    const keys: StarterKey[] = hasHome || pinned ? [...KEYS] : [LIVE, ...KEYS];
+    const shown = pinned ? SHOWN - 1 : SHOWN;
+    const order = ORDER.filter((i) => i < shown);
+    const rest = keys.slice(shown);
+    const total = rest.length + Math.min(rest.length, shown);
     const moving = motion && !hidden && !stopped && step < total;
     useEffect(() => {
         if (!moving) return undefined;
@@ -79,16 +84,17 @@ export default function FactStarters({ hasHome, hidden, fieldLabel, onPick }: Pr
     }, [moving, step]);
     if (hidden) return null;
 
-    const rows: StarterKey[] = motion ? keys.slice(0, SHOWN) : keys;
+    const turning: StarterKey[] = motion ? keys.slice(0, shown) : [...keys];
     if (motion) {
-        for (let k = 0; k < Math.min(step, rest.length); k++) rows[ORDER[k]] = rest[k];
-        for (let k = 0; k < step - rest.length; k++) rows[ORDER[k]] = keys[ORDER[k]];
+        for (let k = 0; k < Math.min(step, rest.length); k++) turning[order[k]] = rest[k];
+        for (let k = 0; k < step - rest.length; k++) turning[order[k]] = keys[order[k]];
     }
+    const rows: StarterKey[] = pinned ? [LIVE, ...turning] : turning;
 
     return (
         <View testID="fact-starters">
             {rows.map((key, i) => {
-                const template = t(key);
+                const template = key === LIVE && pinned ? t(key).replace(BLANK_TOKEN, () => place) : t(key);
                 const { before, after } = splitSentence(template);
                 const { value, cursor } = starterText(template);
                 return (
@@ -100,13 +106,13 @@ export default function FactStarters({ hasHome, hidden, fieldLabel, onPick }: Pr
                             onPick(value, cursor);
                         }}
                         accessibilityRole="button"
-                        accessibilityLabel={[before, fieldLabel, after].filter(Boolean).join(' ')}
+                        accessibilityLabel={[before, key === LIVE && pinned ? '' : fieldLabel, after].filter(Boolean).join(' ')}
                         style={[styles.row, { borderBottomColor: colors.line }]}
                         testID={`fact-starter-${i}`}
                     >
                         <Animated.View key={key} entering={step > 0 ? appearIn() : undefined} style={[styles.words, { flexDirection: dir.row }]}>
                             {before ? <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.text, { color: colors.ink }, dir.text]}>{before}</Text> : null}
-                            <View style={[styles.blank, { borderBottomColor: colors.ink3 }]} />
+                            {key === LIVE && pinned ? null : <View style={[styles.blank, { borderBottomColor: colors.ink3 }]} />}
                             {after ? <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.text, { color: colors.ink }, dir.text]}>{after}</Text> : null}
                         </Animated.View>
                     </Pressable>

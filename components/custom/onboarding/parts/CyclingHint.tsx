@@ -1,4 +1,4 @@
-// The names in the empty "Publications I trust" blank, one at a time. Decorative: the field keeps its own name.
+// The names in the empty "Publications I read" blank, one at a time. Decorative: the field keeps its own name.
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';

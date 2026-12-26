@@ -702,13 +702,11 @@ describe('story election and the session boundary', () => {
   });
 });
 
-describe('empty-state chain with places', () => {
-  it('no facts but a place: not the no-facts state', async () => {
-    await upsertLocation({ countryCode: 'PT' });
+describe('a country picked for news only', () => {
+  it('with no facts is still the no-facts state', async () => {
+    await upsertLocation({ countryCode: 'PT', role: 'news' });
     await hydrateSuggestions();
     const feed = await renderFeed();
-    // Both observers answer within a few ticks; without the place this reads true (lifecycle.test).
-    await act(() => new Promise((r) => setTimeout(r, 200)));
-    expect(feed.result.current.noFacts).toBe(false);
+    await waitFor(() => expect(feed.result.current.noFacts).toBe(true));
   });
 });

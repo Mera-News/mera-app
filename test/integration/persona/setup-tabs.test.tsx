@@ -9,7 +9,7 @@ import { useExplorePages } from '@/components/custom/explore/use-explore-pages';
 import { useSetupTabs } from '@/components/custom/onboarding/flow/setup-tabs';
 import * as tabService from '@/lib/explore/publication-tabs';
 import { getPreferenceKind, setPreferenceKind } from '@/lib/database/services/publication-preference-service';
-import { getAll as getAllLocations } from '@/lib/database/services/location-service';
+import { getAll as getAllLocations, upsertLocation } from '@/lib/database/services/location-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { rememberPublisherSourceNames, resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
 import { addBrowseCountry, getBrowseCountries } from '@/lib/explore/browse-countries';
@@ -18,7 +18,7 @@ import { loadPageOrders, resetPageOrders, usePageOrderStore } from '@/lib/naviga
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
 import { toastManager } from '@/lib/toast-manager';
 import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
-import { getFacts } from '@/lib/database/services/fact-service';
+import { deleteFact, getFacts } from '@/lib/database/services/fact-service';
 import { saveCountryFact } from '@/lib/onboarding-data/answers';
 import { countryFactStatement } from '@/lib/onboarding-data/progress';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
@@ -61,7 +61,7 @@ const renders: string[][] = [];
 async function mount() {
     renders.length = 0;
     const hook = await renderHook(() => {
-        const tabs = useSetupTabs(null);
+        const tabs = useSetupTabs();
         renders.push(tabs.pages.map((p) => p.id));
         return { tabs, explore: useExplorePages(), counts: useOnboardingCounts() };
     });
@@ -78,20 +78,18 @@ const run = async <T,>(fn: () => Promise<T>): Promise<T> => {
     });
     return out;
 };
-const home = (h: Hook, c: string) => run(() => h.result.current.tabs.addCountry(c, { home: true }));
-const also = (h: Hook, c: string) => run(() => h.result.current.tabs.addCountry(c, { home: false }));
+const home = (h: Hook, c: string) => run(() => h.result.current.tabs.addCountry(c));
 const remove = (h: Hook, id: Parameters<Hook['result']['current']['tabs']['remove']>[0]) => run(() => h.result.current.tabs.remove(id));
 const expectIds = (h: Hook, want: string[]) => waitFor(() => expect(ids(h)).toEqual(want));
 const homeRows = async () => (await getAllLocations()).map((l) => l.countryCode);
 
-it('home, then also-read, then a publication: newest first, World last, the last one open, Explore agrees', async () => {
+it('the answer, then a publication: newest first, World last, the last one open, Explore agrees', async () => {
     const h = await mount();
     expect(ids(h)).toEqual(['world']);
     expect(active(h)).toBe('world');
     await home(h, 'nl');
-    await also(h, 'DE');
     await run(() => h.result.current.tabs.addPublication(PUB));
-    const want = ['pub:pub-zz', 'country:DE', 'country:NL', 'world'];
+    const want = ['pub:pub-zz', 'country:NL', 'world'];
     await expectIds(h, want);
     expect(active(h)).toBe('pub:pub-zz');
     await waitFor(() => expect(h.result.current.explore.pages.map((p) => p.id)).toEqual(want));
@@ -155,7 +153,7 @@ it('writes the order before the data: a new tab is never at the end', async () =
     await addBrowseCountry('FR');
     const h = await mount();
     await expectIds(h, ['country:FR', 'world']);
-    await also(h, 'DE');
+    await home(h, 'DE');
     await expectIds(h, ['country:DE', 'country:FR', 'world']);
     for (const r of renders.filter((x) => x.includes('country:DE'))) expect(r[0]).toBe('country:DE');
 });
@@ -195,18 +193,23 @@ it('× on the home that is the phone’s own country removes it, and a browse ro
     await expectIds(h, ['country:NL', 'world']);
 });
 
+/** Countries already there, as added in Explore. */
+const seeded = async (...codes: string[]) => {
+    for (const c of codes) await addBrowseCountry(c);
+    await setSetting('nav_order_world', JSON.stringify([...[...codes].reverse().map((c) => `country:${c}`), 'world']));
+    await loadPageOrders();
+};
+
 it('× on the open middle tab opens the one that takes its place; on a closed one changes nothing', async () => {
+    await seeded('FR', 'DE', 'NL');
     const h = await mount();
-    await also(h, 'FR');
-    await also(h, 'DE');
-    await also(h, 'NL');
     await expectIds(h, ['country:NL', 'country:DE', 'country:FR', 'world']);
     await act(async () => h.result.current.tabs.open('country:DE'));
     await remove(h, 'country:DE');
     expect(active(h)).toBe('country:FR');
     await remove(h, 'country:NL');
     expect(active(h)).toBe('country:FR');
-    await also(h, 'BE');
+    await home(h, 'BE');
     await act(async () => h.result.current.tabs.open('country:FR'));
     await remove(h, 'country:FR');
     expect(active(h)).toBe('country:BE');
@@ -214,20 +217,22 @@ it('× on the open middle tab opens the one that takes its place; on a closed on
     expect(ids(h)).toContain('world');
 });
 
-it('changing home takes the old tab, unless that country is also read', async () => {
+it('a changed answer takes the old tab, unless that country was also added in Explore', async () => {
     const h = await mount();
     await home(h, 'NL');
     await home(h, 'DE');
     await expectIds(h, ['country:DE', 'world']);
-    await also(h, 'DE');
-    await home(h, 'FR');
-    await expectIds(h, ['country:FR', 'country:DE', 'world']);
+    await h.unmount();
+    await settleWrites();
+    await addBrowseCountry('DE');
+    const again = await mount();
+    await home(again, 'FR');
+    await expectIds(again, ['country:FR', 'country:DE', 'world']);
 });
 
-it('a home that already has a tab moves to the front, with one tab', async () => {
+it('an answer that already has a tab moves to the front, with one tab', async () => {
+    await seeded('NL', 'DE');
     const h = await mount();
-    await also(h, 'NL');
-    await also(h, 'DE');
     await home(h, 'NL');
     await expectIds(h, ['country:NL', 'country:DE', 'world']);
     expect(active(h)).toBe('country:NL');
@@ -247,10 +252,9 @@ it('two adds in one tick both land, the later one first', async () => {
     const h = await mount();
     await run(async () => {
         const tabs = h.result.current.tabs;
-        await Promise.all([tabs.addCountry('DE', { home: false }), tabs.addCountry('FR', { home: false })]);
+        await Promise.all([tabs.addCountry('DE'), tabs.addPublication(PUB)]);
     });
-    await expectIds(h, ['country:FR', 'country:DE', 'world']);
-    expect(await getBrowseCountries()).toEqual(['DE', 'FR']);
+    await expectIds(h, ['pub:pub-zz', 'country:DE', 'world']);
 });
 
 it('writes World last for rows that came from the old setup', async () => {
@@ -264,15 +268,15 @@ it('writes World last for rows that came from the old setup', async () => {
 it('a relaunch shows the same tabs with the first one open', async () => {
     const h = await mount();
     await home(h, 'NL');
-    await also(h, 'DE');
+    await run(() => h.result.current.tabs.addPublication(PUB));
     await act(async () => h.result.current.tabs.open('world'));
     await h.unmount();
     await settleWrites();
     resetPageOrders();
     await loadPageOrders();
     const again = await mount();
-    await expectIds(again, ['country:DE', 'country:NL', 'world']);
-    expect(active(again)).toBe('country:DE');
+    await expectIds(again, ['pub:pub-zz', 'country:NL', 'world']);
+    expect(active(again)).toBe('pub:pub-zz');
 });
 
 it('logs and breadcrumbs never hold the country or the publication', async () => {
@@ -290,40 +294,35 @@ it('logs and breadcrumbs never hold the country or the publication', async () =>
     expect(said).not.toMatch(/Zzmarker|pub-zz|country:NL|NLD/);
 });
 
-// A trial started on setup's trial page wrote the home fact; Back to question 1 must not leave it behind.
-describe('the home fact once Mera AI is on', () => {
+// Setup's answer is news only; an older build's was a home, with its fact.
+describe('the home fact', () => {
     const statements = async () => (await getFacts()).map((f) => f.statement);
-    const access = (tier: string) => useSubscriptionStore.setState({ serverTier: tier, tier: null, trialEndsAt: null, serverPaid: null });
     const OWN = 'Lives in Utrecht, Netherlands';
     const writeOwn = () =>
         commitFactChoices([{ statement: OWN, questionnaire: { attribute: 'location' }, skillId: 'topics/residence' }]);
-    afterEach(() => useSubscriptionStore.getState().reset());
+    beforeEach(() => useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true }));
+    afterEach(async () => {
+        useSubscriptionStore.getState().reset();
+        for (const f of await getFacts()) await deleteFact(f.id);
+    });
 
-    it('follows a changed home, and goes with a home taken off', async () => {
-        access('individual');
+    it('is never written by the answer, and the reader’s own stays through a change and ×', async () => {
         const h = await mount();
         await home(h, 'NL');
         await run(() => saveCountryFact());
-        await home(h, 'DE');
-        expect(await statements()).toEqual([countryFactStatement('DE')]);
-        await remove(h, 'country:DE');
-        await waitFor(async () => expect(await statements()).toEqual([]));
-    });
-
-    it('is left alone when the reader wrote it', async () => {
-        access('individual');
-        const h = await mount();
-        await home(h, 'NL');
+        expect(await statements()).toEqual([]);
         await run(writeOwn);
         await home(h, 'DE');
         await remove(h, 'country:DE');
         expect(await statements()).toEqual([OWN]);
     });
 
-    it('is not written while Mera AI is off', async () => {
-        access('free');
+    it('of an older build’s answer goes with its ×', async () => {
+        await upsertLocation({ countryCode: 'NL', role: 'home' });
+        await saveCountryFact('NL');
+        expect(await statements()).toEqual([countryFactStatement('NL')]);
         const h = await mount();
-        await home(h, 'NL');
-        expect(await statements()).toEqual([]);
+        await remove(h, 'country:NL');
+        await waitFor(async () => expect(await statements()).toEqual([]));
     });
 });

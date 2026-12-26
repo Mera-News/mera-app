@@ -103,6 +103,12 @@ it('home with its topics and news, one own fact, About you, Back, the reminder a
     );
 
     const home = countryFactStatement('NL')!;
+    // The answer on the first page was for news: the home is asked here, that country offered first.
+    expect(await getFacts()).toEqual([]);
+    // Its list hangs under the question, so the question is laid out first.
+    await fireEvent(await find('onboarding-home-question'), 'layout', { nativeEvent: { layout: { x: 20, y: 0, width: 300, height: 100 } } });
+    const offer = await find('onboarding-home-NL');
+    await act(async () => void fireEvent.press(offer));
     await topicsLand(home);
     await find('chat-topics-card');
     await next();

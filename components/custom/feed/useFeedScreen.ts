@@ -13,7 +13,6 @@ import {
   type FoldObservation,
 } from './fold-readiness';
 import { buildReadSnapshot } from '@/lib/feed-ordering/read-snapshot';
-import { observeAll as observeLocations } from '@/lib/database/services/location-service';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useHasFacts } from '@/components/custom/feed/use-has-facts';
@@ -1260,18 +1259,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const onScroll = useComposedEventHandler([scrollHandler, tickHandler, anchorHandler]);
 
   // ── Empty-state chain (the same priority as the Interests page's) ──
-  // No facts AND no places: a place alone drives a sync (D1), so that reader
-  // takes the processing and counts path.
+  // No facts and nothing to show: a country to read news from fills Explore, not this Feed.
   const hasFacts = useHasFacts();
-  const [hasPlaces, setHasPlaces] = useState<boolean | null>(null);
-  useEffect(() => {
-    const sub = observeLocations().subscribe({
-      next: (rows) => setHasPlaces(rows.length > 0),
-      error: () => setHasPlaces(null),
-    });
-    return () => sub.unsubscribe();
-  }, []);
-  const noFacts = hasFacts === false && hasPlaces === false;
+  const noFacts = hasFacts === false && suggestionsHydrated && partitionSnapshot.seeded && allRowsCount === 0;
   // Shared derivation (see components/custom/FeedSyncIndicator) — used here only
   // for the empty-state chain and the header auto-reveal. The header indicator
   // OR-s in the scheduler flag on its own.

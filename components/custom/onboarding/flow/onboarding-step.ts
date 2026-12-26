@@ -6,13 +6,14 @@ import type { OnboardingCounts } from '@/lib/onboarding-data/progress';
 
 export type { OnboardingCounts };
 
-export const ONBOARDING_STEPS = ['live', 'alsoRead', 'trust', 'explorePage', 'follow', 'storiesPage', 'trial', 'facts', 'profilePage', 'notifications', 'ending'] as const;
+export const ONBOARDING_STEPS = ['live', 'trust', 'explorePage', 'follow', 'storiesPage', 'trial', 'facts', 'profilePage', 'notifications', 'ending'] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
 
 /** Ids an older build stored: a reader who updates in the middle of the old setup goes on from here. */
 const OLD_STEPS = new Map<string, OnboardingStepId>([
     ['world', 'live'],
     ['country', 'live'],
+    ['alsoRead', 'trust'],
     ['sources', 'trust'],
     ['followIntro', 'follow'],
     ['follow1', 'follow'],
@@ -20,7 +21,7 @@ const OLD_STEPS = new Map<string, OnboardingStepId>([
 ]);
 
 /** One dot per page with a top bar; the revealed pages, the trial offer and the ending have none. */
-const dotted = (ai: boolean): readonly OnboardingStepId[] => ['live', 'alsoRead', 'trust', 'follow', ...(ai ? (['facts'] as const) : []), 'notifications'];
+const dotted = (ai: boolean): readonly OnboardingStepId[] => ['live', 'trust', 'follow', ...(ai ? (['facts'] as const) : []), 'notifications'];
 export const dotCount = (ai: boolean): number => dotted(ai).length;
 
 /** 1 to `dotCount`, null on a page without the top bar. */

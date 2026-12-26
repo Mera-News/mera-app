@@ -26,7 +26,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { combineLatest } from 'rxjs';
+import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
+import { removePlacePage } from '@/lib/explore/place-pages';
 import logger from '@/lib/logger';
+import { readHomeTown, writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { applyPageOrder, usePageOrderStore, type CountryPageId } from '@/lib/navigation/page-order';
 import { addBrowseCountry, getBrowseCountries, removeBrowseCountry } from '@/lib/explore/browse-countries';
 import { getDeviceCountryAlpha2 } from '@/lib/explore/device-country';
@@ -155,8 +158,22 @@ export async function removeWorldCountry(alpha2: string): Promise<void> {
         } else {
             await removeBrowseCountry(code);
         }
+        // A town with no tab of its own goes with its country, or it is offered as the home later.
+        if (!PLACE_TABS_ENABLED) await forgetTown(code);
     } finally {
         notify();
+    }
+}
+
+async function forgetTown(code: string): Promise<void> {
+    try {
+        const town = await readHomeTown();
+        if (town?.countryCode !== code) return;
+        await removePlacePage(town.placeId);
+        await writeHomeTown(null);
+    } catch (error) {
+        // The name alone: the words could carry the town.
+        logger.warn('[world-pages] town not forgotten', { error: (error as Error)?.name });
     }
 }
 

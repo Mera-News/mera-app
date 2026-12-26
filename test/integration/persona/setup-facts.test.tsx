@@ -8,7 +8,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
-import { clearSetupFacts, readSetupFacts } from '@/components/custom/onboarding/flow/setup-facts-row';
+import { clearSetupFacts, readSetupFacts, writeSetupFacts } from '@/components/custom/onboarding/flow/setup-facts-row';
 import SetupFacts from '@/components/custom/onboarding/steps/SetupFacts';
 import database from '@/lib/database';
 import { addFact, deleteFact, getFacts } from '@/lib/database/services/fact-service';
@@ -103,6 +103,12 @@ const topicsLand = async (statement: string, texts = ['dikes', 'cycling']) => {
 };
 const topicsView = () => screen.findByTestId('chat-topics-card', undefined, { timeout: 4000 });
 const newsView = () => screen.findByTestId('setup-facts-news', undefined, { timeout: 4000 });
+/** The home question's offer: its list hangs under the question, so the question is laid out first. */
+const homeOffer = async () => {
+    const question = await screen.findByTestId('onboarding-home-question', undefined, { timeout: 4000 });
+    await fireEvent(question, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
+    return screen.findByTestId('onboarding-home-NL');
+};
 const field = () => screen.getByTestId('setup-facts-field-input');
 const ask = () => screen.findByTestId('setup-facts-field-input', undefined, { timeout: 4000 });
 const next = async () => {
@@ -155,20 +161,47 @@ beforeEach(async () => {
 });
 
 describe('what opens', () => {
-    it('nothing on file, a country known: the home is written and its topics open', async () => {
+    it('nothing on file: "I live in" is asked, the news country offered first; a tap writes the home and opens its topics', async () => {
         await saveOnboardingCountry('NL');
         await open();
-        await screen.findByRole('header', undefined, { timeout: 4000 });
+        const offer = await homeOffer();
+        expect(await statements()).toEqual([]);
+        await act(async () => void fireEvent.press(offer));
+        await screen.findByTestId('onboarding-thinking', undefined, { timeout: 4000 });
         expect(screen.getByRole('header')).toHaveTextContent(NL);
-        expect(screen.getByTestId('onboarding-thinking')).toBeTruthy();
-        expect(await statements()).toEqual([NL]);
-        expect(await readSetupFacts()).toMatchObject({ homeShown: true, open: { stage: 'topics' } });
-        // Home's topics are not caught by Back, and nothing is deleted.
-        expect(await back()).toBe(false);
+        expect((await getFacts()).map((f) => [f.statement, f.questionnaireAttribute])).toEqual([[NL, CANONICAL_LOCATION_KEY]]);
+        // Back takes the pick back and asks again.
+        expect(await back()).toBe(true);
+        await homeOffer();
+        await waitFor(async () => expect(await statements()).toEqual([]));
     });
 
-    it('nothing and no country: the question', async () => {
+    it('Skip on "I live in" goes to the question and writes nothing, and it is not asked again', async () => {
+        await saveOnboardingCountry('NL');
+        const view = await open();
+        await screen.findByTestId('setup-facts-home', undefined, { timeout: 4000 });
+        await next();
+        await ask();
+        expect(await statements()).toEqual([]);
+        await relaunch(view);
+        await ask();
+        expect(screen.queryByTestId('setup-facts-home')).toBeNull();
+    });
+
+    it('a town answered on the first page is offered first, and a tap saves it with its province and country', async () => {
+        await saveOnboardingCountry('NL');
+        await writeHomeTown({ countryCode: 'NL', region: 'North Holland', city: 'Amsterdam', normalized: 'amsterdam' });
+        await open();
+        await homeOffer().catch(() => undefined);
+        await act(async () => void fireEvent.press(await screen.findByTestId('onboarding-home-offer')));
+        await waitFor(async () => expect(await statements()).toEqual(['Lives in Amsterdam, North Holland, Netherlands, EU']), { timeout: 4000 });
+        await writeHomeTown(null);
+    });
+
+    it('nothing and no country: "I live in", then the question', async () => {
         await open(null);
+        await screen.findByTestId('setup-facts-home', undefined, { timeout: 4000 });
+        await next();
         await ask();
         expect(await statements()).toEqual([]);
         await next();
@@ -340,8 +373,9 @@ it("two homes in one sentence are added, never put in place of the reader's own 
 });
 
 it('the home to replace is chosen when the save gets its turn', async () => {
-    // A fact of the reader's own: the page opens on the question, with no home yet.
+    // A fact of the reader's own, "I live in" already passed: the page opens on the question, with no home yet.
     await addFact(BEES);
+    await writeSetupFacts({ homeShown: true, open: null });
     await open();
     await ask();
     let release!: () => void;
@@ -520,28 +554,6 @@ it.each([
     await waitFor(async () => expect(await statements()).toEqual([old, BEES].sort()));
 });
 
-it('a replaced town home comes back with Back, and moves only when question 1 changed', async () => {
-    const town = 'Lives in Amsterdam, North Holland, Netherlands, EU';
-    await saveOnboardingCountry('NL');
-    await writeHomeTown({ countryCode: 'NL', region: 'North Holland', city: 'Amsterdam', normalized: 'amsterdam' });
-    await addFact(town, {}, { attribute: CANONICAL_LOCATION_KEY }, { topicsStatus: 'pending' });
-    await addFact(BEES);
-    const view = await open();
-    await ask();
-    const moved = countryFactStatement('DE')!;
-    mockClean.mockResolvedValue([{ statement: moved, same: true, skillId: 'topics/residence' }]);
-    // The app's own sentence is replaced without asking, as a country's is.
-    await handIn('i live in Germany');
-    await saved();
-    await view.unmount();
-    registry = createBackRegistry();
-    await open('DE');
-    await screen.findByRole('header', undefined, { timeout: 4000 });
-    expect(await back()).toBe(true);
-    await waitFor(async () => expect(await statements()).toEqual([town, BEES].sort()));
-    await writeHomeTown(null);
-});
-
 it('Back, then the same words again: a new fact, not the one that was going', async () => {
     await toAsk();
     sameReading(BEES);
@@ -555,21 +567,6 @@ it('Back, then the same words again: a new fact, not the one that was going', as
     expect(await statements()).toEqual([NL, BEES].sort());
 });
 
-it("Back after the country changed restores the new country's home", async () => {
-    await saveOnboardingCountry('NL');
-    const view = await toAsk();
-    mockClean.mockResolvedValue([{ statement: 'Lives in Alphaville', same: true, skillId: 'topics/residence' }]);
-    await handIn('i live in Alphaville');
-    await saved();
-    await view.unmount();
-    registry = createBackRegistry();
-    await saveOnboardingCountry('BE');
-    await open('BE');
-    await screen.findByRole('header', undefined, { timeout: 4000 });
-    expect(await back()).toBe(true);
-    await waitFor(async () => expect(await statements()).toEqual([countryFactStatement('BE')]));
-});
-
 it('the open fact goes while it is open: the question', async () => {
     await home();
     await topicsLand(NL);
@@ -581,10 +578,10 @@ it('the open fact goes while it is open: the question', async () => {
 
 it('the minus on home is final: "I live in" is offered and a relaunch does not bring it back', async () => {
     const view = await toAsk();
-    await saveOnboardingCountry('NL');
-    expect(screen.queryByText('I live in')).toBeNull();
+    const offered = () => screen.queryByText(/I live in the Netherlands/, { includeHiddenElements: true });
+    expect(offered()).toBeNull();
     await press(`fact-card-remove-${await idOf(NL)}`);
-    await waitFor(() => expect(screen.getByText('I live in')).toBeTruthy());
+    await waitFor(() => expect(offered()).toBeTruthy());
     await relaunch(view);
     await ask();
     expect(await statements()).toEqual([]);

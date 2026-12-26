@@ -6,6 +6,8 @@ import { createContext, useContext, useEffect, useRef } from 'react';
 export type ContinueAction = {
     enabled: boolean;
     onPress: () => void;
+    /** What the top bar's Skip does here, when it is not leaving the page. */
+    onSkip?: () => void;
     /** Defaults to "Continue" (onboarding.v2.top.continue). */
     label?: string;
     /** The app's sheets only: the footer's other button is Cancel (one step back) instead of Add another. */
@@ -26,14 +28,17 @@ export function useContinue(action: ContinueAction | null): void {
     // onPress is a fresh closure each render: keep the latest without re-registering.
     const press = useRef(action?.onPress);
     const cancel = useRef(action?.onCancel);
+    const skip = useRef(action?.onSkip);
     useEffect(() => {
         press.current = action?.onPress;
         cancel.current = action?.onCancel;
+        skip.current = action?.onSkip;
     });
     const has = action !== null;
     const enabled = action?.enabled ?? false;
     const label = action?.label;
     const cancels = !!action?.onCancel;
+    const skips = !!action?.onSkip;
     const cancelCloses = action?.cancelCloses;
     const keepForSearch = action?.keepForSearch;
     useEffect(() => {
@@ -44,11 +49,12 @@ export function useContinue(action: ContinueAction | null): void {
                       enabled,
                       label,
                       onPress: () => press.current?.(),
+                      ...(skips ? { onSkip: () => skip.current?.() } : {}),
                       ...(cancels ? { onCancel: () => cancel.current?.(), cancelCloses } : {}),
                       ...(keepForSearch ? { keepForSearch } : {}),
                   }
                 : null,
         );
         return () => registry.set(null);
-    }, [registry, has, enabled, label, cancels, cancelCloses, keepForSearch]);
+    }, [registry, has, enabled, label, skips, cancels, cancelCloses, keepForSearch]);
 }

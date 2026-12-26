@@ -31,12 +31,14 @@ interface SetupExploreProps {
     readonly tabs: SetupTabs;
     /** The full Explore page: its title row, search and + as pictures, no ×. */
     readonly page: boolean;
+    /** Which tabs this setup page adds: only those carry ×, so Back is where a pick is taken off. */
+    readonly own?: 'place' | 'publication';
     readonly bottomClearance: number;
     /** Once per opened list, when its first load settles. */
     readonly onSettled: (id: PageId, status: ScopeListStatus) => void;
 }
 
-export default function SetupExplore({ tabs, page, bottomClearance, onSettled }: SetupExploreProps) {
+export default function SetupExplore({ tabs, page, own = 'place', bottomClearance, onSettled }: SetupExploreProps) {
     const { t } = useTranslation();
     const dir = useOnboardingDirection();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
@@ -93,7 +95,7 @@ export default function SetupExplore({ tabs, page, bottomClearance, onSettled }:
                     onAdd={page ? nothing : undefined}
                     picture={page}
                     inlineRemove={!page}
-                    removable={(id) => id !== 'world'}
+                    removable={(id) => id !== 'world' && id.startsWith('pub:') === (own === 'publication')}
                     onRemovePill={(id) => void tabs.remove(id)}
                 />
             </View>

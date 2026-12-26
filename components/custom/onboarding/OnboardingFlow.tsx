@@ -1,4 +1,4 @@
-// The setup, one page at a time: where the reader lives, what else they read, whom they trust, each answer a
+// The setup, one page at a time: where they want news from, whom they trust, each answer a
 // tab in the Explore shown under the question; that preview then becomes the Explore page. Then stories, the
 // Stories page, the optional trial offer (only to a reader who can have it), with Mera AI the first facts and
 // the About you page, the reminder hours and the ending.
@@ -305,6 +305,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     ai={meraAi === 'on'}
                                     showFacts={showFacts}
                                     trial={{ offered: trial, gone: noTrial, articleCount }}
+                                    skip={action?.onSkip}
                                 />
                             </View>
                         </GestureDetector>
@@ -333,16 +334,18 @@ interface PageProps {
     /** The plan allows the facts page; while it is read, Mera's mark stands in. */
     showFacts: boolean;
     trial: Pick<TrialStepProps, 'offered' | 'gone' | 'articleCount'>;
+    /** The page's own Skip, when it stays on the page. */
+    skip?: () => void;
 }
 
 /** The page on screen. Its own component, so the tabs start once Explore's stored order is known. */
-function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, showFacts, trial }: PageProps) {
+function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, showFacts, trial, skip }: PageProps) {
     const { t } = useTranslation();
     const insets = useSafeAreaInsets();
     const keyboard = useKeyboardHeight();
     const motion = useMotionAllowed();
     const { counts, onDone } = stepProps;
-    const tabs = useSetupTabs(counts.country);
+    const tabs = useSetupTabs();
     // The tabs whose news has answered: ready, empty, failed or offline, so a reader with no news is never stuck.
     const [settled, setSettled] = useState<readonly PageId[]>([]);
     const onSettled = useCallback((id: PageId) => setSettled((prev) => (prev.includes(id) ? prev : [...prev, id])), []);
@@ -375,11 +378,11 @@ function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, showFact
                         pages={dotCount(dotsAi)}
                         onBack={onBack}
                         // Skip on Notifications leaves no reminder times.
-                        onSkip={() => tapped() && (step === 'notifications' ? onFinish([]) : onDone())}
+                        onSkip={() => tapped() && (skip ? skip() : step === 'notifications' ? onFinish([]) : onDone())}
                         backIcon={step === 'live' ? 'language' : 'back'}
                     />
                 </Appear>
-                {step === 'live' || step === 'alsoRead' || step === 'trust' || explorePage ? (
+                {step === 'live' || step === 'trust' || explorePage ? (
                     // The question, its list and the preview are siblings: Android gives no touches to a list
                     // that hangs outside its parent.
                     <View key="explore" style={[styles.explore, explorePage ? null : styles.asking]}>
@@ -387,15 +390,17 @@ function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, showFact
                             <TrustStep key={step} tabs={tabs} counts={counts} onDone={onDone} />
                         ) : explorePage ? null : (
                             // The open tab, not the home one: after a relaunch the home tab may not have been opened.
-                            <PlaceStep key={step} kind={step} tabs={tabs} counts={counts} onDone={onDone} newsSettled={settled.includes(tabs.activeId)} />
+                            <PlaceStep key={step} kind="live" tabs={tabs} counts={counts} onDone={onDone} newsSettled={settled.includes(tabs.activeId)} />
                         )}
                         <Animated.View
                             key="preview"
                             style={[styles.preview, { marginTop: explorePage ? HEADER_TOP_PAD : CHIPS_TOP }]}
                             layout={motion ? LinearTransition.duration(150) : undefined}
+                            // A touch outside the publication list closes it (it closes on blur).
+                            onTouchStart={step === 'trust' ? () => Keyboard.dismiss() : undefined}
                             testID="onboarding-preview"
                         >
-                            <SetupExplore tabs={tabs} page={explorePage} bottomClearance={bottomClearance} onSettled={onSettled} />
+                            <SetupExplore tabs={tabs} page={explorePage} own={step === 'trust' ? 'publication' : 'place'} bottomClearance={bottomClearance} onSettled={onSettled} />
                         </Animated.View>
                     </View>
                 ) : step === 'follow' ? (

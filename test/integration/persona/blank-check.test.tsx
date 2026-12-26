@@ -136,24 +136,28 @@ describe('the field', () => {
     });
 });
 
-describe('the country field, editing the home', () => {
+describe('the country field', () => {
     it('pressed while the town search is out: the words stay and the pick lands', async () => {
         let release!: () => void;
         const out = new Promise<void>((resolve) => (release = resolve));
         server.use(graphql.query('PlaceSearch', async () => {
             await out;
-            return HttpResponse.json({ data: { placeSearch: [] } });
+            const utrecht = {
+                __typename: 'Place', _id: 'NL-Utrecht', city: 'Utrecht', region: null, countryCode: 'NL',
+                displayName: 'Utrecht', normalized: 'utrecht', population: 1, search_keys: ['utrecht'],
+            };
+            return HttpResponse.json({ data: { placeSearch: [utrecht] } });
         }));
         await wrap(<PlaceStep kind="live" tabs={tabsWith(['country:NL'])} counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
         await press('onboarding-country-statement');
-        await type('onboarding-country-field', 'germ');
+        await type('onboarding-country-field', 'utrecht');
         await press('onboarding-country-field-check');
         await fireEvent(input('onboarding-country-field'), 'blur');
-        expect(input('onboarding-country-field').props.value).toBe('germ');
+        expect(input('onboarding-country-field').props.value).toBe('utrecht');
         expect(addCountry).not.toHaveBeenCalled();
         release();
         await wait(600);
-        expect(addCountry).toHaveBeenCalledWith('DE', { home: true });
+        expect(addCountry).toHaveBeenCalledWith('NL', { town: expect.objectContaining({ city: 'Utrecht' }) });
     });
 });
 
@@ -204,18 +208,18 @@ describe('a list the reader closed', () => {
     const open = async (testID: string) =>
         fireEvent(screen.getByTestId(testID), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
 
-    it.each(['live', 'alsoRead'] as const)('%s: the check shows the rows again and picks none', async (kind) => {
+    it('countries: the same', async () => {
         server.use(mockGql('PlaceSearch', { placeSearch: [] }));
-        const prefix = kind === 'live' ? 'onboarding-country' : 'onboarding-also';
-        await wrap(<PlaceStep kind={kind} tabs={tabsWith([])} counts={{ country: null, follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
+        const prefix = 'onboarding-country';
+        await wrap(<PlaceStep kind="live" tabs={tabsWith([])} counts={{ country: null, follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
         await open(`${prefix}-question`);
-        await type(`${prefix}-field`, 'ber');
+        await type(`${prefix}-field`, 'germany');
         await wait(600);
         await fireEvent(input(`${prefix}-field`), 'blur');
         await press(`${prefix}-field-check`);
         expect(addCountry).not.toHaveBeenCalled();
         expect(screen.getByTestId(`${prefix}-list`)).toBeTruthy();
-        expect(input(`${prefix}-field`).props.value).toBe('ber');
+        expect(input(`${prefix}-field`).props.value).toBe('germany');
         await press(`${prefix}-field-check`);
         await wait(50);
         expect(addCountry).toHaveBeenCalledTimes(1);

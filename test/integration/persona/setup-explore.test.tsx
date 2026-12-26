@@ -73,8 +73,8 @@ afterEach(async () => {
   jest.restoreAllMocks();
 });
 
-const ui = (activeId: PageId, onSettled = jest.fn(), page = false) => (
-  <SetupExplore tabs={tabsOn(activeId)} page={page} bottomClearance={0} onSettled={onSettled} />
+const ui = (activeId: PageId, onSettled = jest.fn(), page = false, own?: 'place' | 'publication') => (
+  <SetupExplore tabs={tabsOn(activeId)} own={own} page={page} bottomClearance={0} onSettled={onSettled} />
 );
 
 it.each([
@@ -103,10 +103,13 @@ it.each(['world', 'pub:d00000000000000000000001'])('%s: a card tap shows the toa
   expect(screen.queryByTestId('compact-card-more')).toBeNull();
 });
 
-it('× removes, World has none, and the chip itself opens', async () => {
-  await render(ui('world'));
+it('× removes only on the page that added the tab, World has none, and the chip itself opens', async () => {
+  const view = await render(ui('world'));
   await fireEvent.press(screen.getByLabelText('Remove Netherlands'));
   expect(remove).toHaveBeenCalledWith('country:NL');
+  expect(screen.queryByLabelText('Remove NL Times')).toBeNull();
+  await view.rerender(ui('world', jest.fn(), false, 'publication'));
+  expect(screen.queryByLabelText('Remove Netherlands')).toBeNull();
   expect(screen.getByLabelText('Remove NL Times')).toBeTruthy();
   expect(screen.queryByTestId('page-pill-world-remove')).toBeNull();
   await fireEvent.press(screen.getByTestId('page-pill-pub:d00000000000000000000001'));

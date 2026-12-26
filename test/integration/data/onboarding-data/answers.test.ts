@@ -59,6 +59,8 @@ const olderResidenceRow = (countryCode: string, city: string, sourceFactId: stri
             l.updatedAt = new Date();
         }),
     );
+/** The city-less row an older build's setup wrote: the reader's own country. */
+const olderCountryRow = (countryCode: string) => upsertLocation({ countryCode, provenance: 'user' });
 const counts = () => firstValueFrom(observeOnboardingCounts());
 
 describe('the step row', () => {
@@ -92,7 +94,11 @@ describe('country', () => {
         const homes = async () => (await getFacts()).map((f) => [f.statement, f.questionnaireAttribute ?? null]);
         expect(await homes()).toEqual([]);
 
-        await saveCountryFact(); // reads the country row on file
+        await saveCountryFact(); // a country picked for news is not a home
+        expect(await homes()).toEqual([]);
+
+        await olderCountryRow('NL');
+        await saveCountryFact(); // reads the reader's own country row
         await saveCountryFact();
         expect(await homes()).toEqual([['Lives in the Netherlands', CANONICAL_LOCATION_KEY]]);
 
@@ -151,7 +157,7 @@ describe('facts', () => {
 
 describe('releasing the country row', () => {
     it('stays when the residence fact’s place lands in the same country: it dedupes onto the row, unlinked', async () => {
-        await saveOnboardingCountry('NL');
+        await olderCountryRow('NL');
         const fact = await addFact('Lives in Nieuw-West, Amsterdam', undefined, { attribute: CANONICAL_LOCATION_KEY });
         await upsertLocation({ countryCode: 'NL', provenance: 'llm', sourceFactId: fact.id });
         expect(await releaseCountryRow()).toBe(0);
@@ -161,7 +167,7 @@ describe('releasing the country row', () => {
     });
 
     it('goes once an older build gave the residence fact its own city row in that country', async () => {
-        await saveOnboardingCountry('NL');
+        await olderCountryRow('NL');
         const fact = await addFact('Lives in Nieuw-West, Amsterdam', undefined, { attribute: CANONICAL_LOCATION_KEY });
         expect(await releaseCountryRow()).toBe(0); // no place row yet
 
@@ -173,7 +179,7 @@ describe('releasing the country row', () => {
     });
 
     it('stays when the place row is in another country', async () => {
-        await saveOnboardingCountry('NL');
+        await olderCountryRow('NL');
         const fact = await addFact('Lives in Lisbon', undefined, { attribute: CANONICAL_LOCATION_KEY });
         await upsertLocation({ countryCode: 'PT', provenance: 'llm', sourceFactId: fact.id });
         expect(await releaseCountryRow()).toBe(0);

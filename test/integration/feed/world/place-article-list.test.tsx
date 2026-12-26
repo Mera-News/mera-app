@@ -194,6 +194,19 @@ it('a province spelled like its town but for an accent gets no title of its own'
     expect(texts()).toEqual(['Z\u00fcrich', 'a', 'c']);
 });
 
+// Setup shows a town's tab the moment it is picked, and shows Continue once its list has settled.
+it.each([
+    ['a town with no story yet', [] as Row[], 'empty', /No top stories in the last 48 hours/],
+    ['a server without town news', 'fail' as const, 'error', null],
+])('%s settles, so setup never waits on it', async (_case, page, status, line) => {
+    pages = [page];
+    const onSettled = jest.fn();
+    await render(<PlaceArticleList place={hilversum} active headerHeight={0} bottomClearance={0} onSettled={onSettled} />);
+    await waitFor(() => expect(onSettled).toHaveBeenCalledWith(status));
+    if (line) expect(screen.getByText(line)).toBeTruthy();
+    else expect(screen.getByTestId('explore-pub-retry')).toBeTruthy();
+});
+
 describe('the publication list, which shares the empty states', () => {
     const showPublication = () => render(<PublicationArticleList publisherId="p1" active headerHeight={0} bottomClearance={0} />);
     const answer = (failed: boolean) =>
