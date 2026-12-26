@@ -2015,7 +2015,7 @@
             "steps": {
               "0": "Parles amb Mera i ella escolta les coses que duren.",
               "1": "Li ho dius directament: «Em vaig mudar a Lisboa.»",
-              "2": "Les afegeixes o les treus tu mateix a Per a tu, sota Sobre tu."
+              "2": "Les afegeixes o les treus tu mateix a Per a tu, sota Perfil."
             }
           },
           "to-topics": {
@@ -2040,7 +2040,7 @@
           },
           "importance": {
             "headline": "Alguns fets importen més que d'altres",
-            "body": "Obre Per a tu, després Sobre tu, i toca un fet. Sota Configuració, Mostra'm defineix quantes notícies sobre aquest fet veus. El menú de dalt edita o elimina el fet. Prova un nivell més baix abans de treure'l.",
+            "body": "Obre Per a tu, després Perfil, i toca un fet. Sota Configuració, Mostra'm defineix quantes notícies sobre aquest fet veus. El menú de dalt edita o elimina el fet. Prova un nivell més baix abans de treure'l.",
             "ask": "Com canvio la importància d'un dels meus fets?"
           },
           "your-profile": {
@@ -2087,7 +2087,7 @@
         "slides": {
           "two-lists": {
             "headline": "Un sol Fil",
-            "body": "El Fil mostra les notícies que Mera ha triat per a tu, les més rellevants a dalt. Cada fet té la seva pàgina a Sobre tu. La pestanya Històries conté les històries que segueixes.",
+            "body": "El Fil mostra les notícies que Mera ha triat per a tu, les més rellevants a dalt. Cada fet té la seva pàgina a Perfil. La pestanya Històries conté les històries que segueixes.",
             "ask": "On trobo les notícies d'un fet concret?"
           },
           "nothing-removed": {
@@ -2321,7 +2321,7 @@
             "headline": "On són les fonts",
             "body": "Una sola pantalla per a cada mitjà que has triat.",
             "steps": {
-              "0": "Per a tu, després Configuració, després Publicacions.",
+              "0": "Per a tu, després Perfil, després Publicacions.",
               "1": "«No preferit» al menú ••• d'un article funciona de seguida, amb Desfés. Després la publicació apareix a Publicacions."
             },
             "ask": "On gestiono quines fonts veig?"
@@ -2378,9 +2378,9 @@
             "headline": "Tres llocs on mirar",
             "body": "El que has amagat és a tres llocs.",
             "steps": {
-              "0": "Paraules i coses que has amagat: Per a tu, Configuració, Canvis al teu perfil.",
+              "0": "Paraules i coses que has amagat: Per a tu, Perfil, Canvis al teu perfil.",
               "1": "Temes que veus menys: obre un fet, després Temes, després Mostra menys de.",
-              "2": "Publicacions marcades com a No preferit: Per a tu, Configuració, Publicacions."
+              "2": "Publicacions marcades com a No preferit: Per a tu, Perfil, Publicacions."
             },
             "ask": "On puc veure tot el que he filtrat?"
           },
@@ -2474,7 +2474,7 @@
           },
           "take-it-back": {
             "headline": "I la major part es pot desfer",
-            "body": "Per veure els canvis, obre Per a tu, després Configuració, després Canvis al teu perfil.",
+            "body": "Per veure els canvis, obre Per a tu, després Perfil, després Canvis al teu perfil.",
             "beforeAfter": {
               "before": "Mostra'n més d'un tema, Mostra menys de, un tema nou o un filtre eliminat: toca Desfés i torna com estava.",
               "after": "Esborrar o actualitzar un fet no es pot desfer. Mera t'avisa abans."
@@ -2531,7 +2531,7 @@
           },
           "the-change-log": {
             "headline": "On és el registre de canvis",
-            "body": "Obre Per a tu, després Configuració, després Canvis al teu perfil. El canvi més recent és el primer. Toca Desfés per desfer-ne un. Mira aquí si el teu fil comença a semblar malament.",
+            "body": "Obre Per a tu, després Perfil, després Canvis al teu perfil. El canvi més recent és el primer. Toca Desfés per desfer-ne un. Mira aquí si el teu fil comença a semblar malament.",
             "ask": "Com veig què ha estat canviant el meu perfil?"
           }
         }
@@ -2930,7 +2930,6 @@
       "saved": "Guardats",
       "stats": "Activitat",
       "inbox": "Safata d'entrada",
-      "aboutYou": "Sobre tu",
       "config": "Configuració"
     },
     "pillA11y": "{{label}}, {{index}} de {{count}}",

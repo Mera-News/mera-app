@@ -1816,7 +1816,7 @@
             "steps": {
               "0": "Anda berbicara dengan Mera dan itu mendengarkan untuk bit yang tahan lama.",
               "1": "Anda memberitahunya dengan terang-terangan: 'Saya pindah ke Lisbon.'",
-              "2": "Anda menambah atau menghapusnya sendiri di Untuk Anda, pada bagian Tentang Anda."
+              "2": "Anda menambah atau menghapusnya sendiri di Untuk Anda, pada bagian Profil."
             }
           },
           "to-topics": {
@@ -1841,7 +1841,7 @@
           },
           "importance": {
             "headline": "Beberapa fakta lebih penting dari yang lain",
-            "body": "Buka Untuk Anda, lalu Tentang Anda, dan ketuk sebuah fakta. Di Pengaturan, Tampilkan menentukan seberapa banyak berita tentangnya yang Anda lihat. Menu di bagian atas mengedit atau menghapusnya. Coba tingkat yang lebih rendah sebelum Anda menghapusnya.",
+            "body": "Buka Untuk Anda, lalu Profil, dan ketuk sebuah fakta. Di Pengaturan, Tampilkan menentukan seberapa banyak berita tentangnya yang Anda lihat. Menu di bagian atas mengedit atau menghapusnya. Coba tingkat yang lebih rendah sebelum Anda menghapusnya.",
             "ask": "Bagaimana cara saya mengubah seberapa penting salah satu fakta saya?"
           },
           "your-profile": {
@@ -1888,7 +1888,7 @@
         "slides": {
           "two-lists": {
             "headline": "Satu Umpan",
-            "body": "Umpan menampilkan cerita yang dipilih Mera untuk Anda, dengan yang paling relevan di atas. Setiap fakta punya halamannya sendiri di Tentang Anda. Tab Cerita berisi cerita yang Anda ikuti.",
+            "body": "Umpan menampilkan cerita yang dipilih Mera untuk Anda, dengan yang paling relevan di atas. Setiap fakta punya halamannya sendiri di Profil. Tab Cerita berisi cerita yang Anda ikuti.",
             "ask": "Di mana saya menemukan cerita untuk satu fakta?"
           },
           "nothing-removed": {
@@ -2122,7 +2122,7 @@
             "headline": "Di mana sumber tinggal",
             "body": "Satu layar untuk setiap publikasi yang Anda pilih.",
             "steps": {
-              "0": "Untuk Anda, lalu Pengaturan, lalu Publikasi.",
+              "0": "Untuk Anda, lalu Profil, lalu Publikasi.",
               "1": "\"Jangan tampilkan\" di menu ••• sebuah artikel langsung berlaku, dengan Urungkan. Publikasi itu kemudian muncul di Publikasi."
             },
             "ask": "Di mana saya mengelola sumber mana yang saya lihat?"
@@ -2179,9 +2179,9 @@
             "headline": "Tiga tempat untuk melihat",
             "body": "Hal yang Anda sembunyikan ada di tiga tempat.",
             "steps": {
-              "0": "Kata dan hal yang Anda sembunyikan: Untuk Anda, Pengaturan, Perubahan pada profil Anda.",
+              "0": "Kata dan hal yang Anda sembunyikan: Untuk Anda, Profil, Perubahan pada profil Anda.",
               "1": "Topik yang ingin Anda lihat lebih sedikit: buka sebuah fakta, lalu Topik, lalu Tampilkan lebih sedikit.",
-              "2": "Publikasi yang Anda tandai Jangan tampilkan: Untuk Anda, Pengaturan, Publikasi."
+              "2": "Publikasi yang Anda tandai Jangan tampilkan: Untuk Anda, Profil, Publikasi."
             },
             "ask": "Di mana saya dapat melihat semua yang telah saya saring?"
           },
@@ -2275,7 +2275,7 @@
           },
           "take-it-back": {
             "headline": "Dan sebagian besar dapat diambil kembali",
-            "body": "Untuk melihat perubahan Anda, buka Untuk Anda, lalu Pengaturan, lalu Perubahan pada profil Anda.",
+            "body": "Untuk melihat perubahan Anda, buka Untuk Anda, lalu Profil, lalu Perubahan pada profil Anda.",
             "beforeAfter": {
               "before": "Tampilkan lebih banyak dari suatu topik, Tampilkan lebih sedikit, topik baru atau filter yang dihapus: ketuk Urungkan dan semuanya kembali seperti semula.",
               "after": "Menghapus atau memperbarui fakta tidak bisa diurungkan. Mera memperingatkan Anda terlebih dahulu."
@@ -2332,7 +2332,7 @@
           },
           "the-change-log": {
             "headline": "Di mana catatan perubahan",
-            "body": "Buka Untuk Anda, lalu Pengaturan, lalu Perubahan pada profil Anda. Perubahan terbaru ada di urutan pertama. Ketuk Urungkan untuk membalik satu perubahan. Lihat di sini jika Umpan Anda mulai terasa keliru.",
+            "body": "Buka Untuk Anda, lalu Profil, lalu Perubahan pada profil Anda. Perubahan terbaru ada di urutan pertama. Ketuk Urungkan untuk membalik satu perubahan. Lihat di sini jika Umpan Anda mulai terasa keliru.",
             "ask": "Bagaimana cara melihat apa yang telah mengubah profil saya?"
           }
         }
@@ -2851,7 +2851,6 @@
       "saved": "Tersimpan",
       "stats": "Aktivitas",
       "inbox": "Kotak masuk",
-      "aboutYou": "Tentang Anda",
       "config": "Pengaturan"
     },
     "pillA11y": "{{label}}, {{index}} dari {{count}}",

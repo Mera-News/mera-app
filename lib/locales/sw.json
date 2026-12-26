@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Unazungumza na Mera nayo inasikiliza mambo yanayodumu.",
               "1": "Unaliambia wazi: \"Nilihamia Lisbon.\"",
-              "2": "Unaziongeza au kuziondoa mwenyewe kwenye Kwa ajili yako, chini ya Kuhusu wewe."
+              "2": "Unaziongeza au kuziondoa mwenyewe kwenye Kwa ajili yako, chini ya Wasifu."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Baadhi ya ukweli una uzito zaidi kuliko mwingine",
-            "body": "Fungua Kwa ajili yako, kisha Kuhusu wewe, kisha gusa Taarifa. Chini ya Mipangilio, Nionyeshe huweka kiasi cha habari zake unazoona. Menyu iliyo juu hubadilisha au kuondoa taarifa hiyo. Jaribu kiwango cha chini kabla ya kuiondoa.",
+            "body": "Fungua Kwa ajili yako, kisha Wasifu, kisha gusa Taarifa. Chini ya Mipangilio, Nionyeshe huweka kiasi cha habari zake unazoona. Menyu iliyo juu hubadilisha au kuondoa taarifa hiyo. Jaribu kiwango cha chini kabla ya kuiondoa.",
             "ask": "Ninawezaje kubadilisha jinsi ukweli mmoja ulivyo muhimu?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Mlisho mmoja",
-            "body": "Mlisho unaonyesha habari ambazo Mera amekuchagulia, zenye umuhimu zaidi juu. Kila taarifa ina ukurasa wake chini ya Kuhusu wewe. Kichupo cha Habari kina habari unazofuatilia.",
+            "body": "Mlisho unaonyesha habari ambazo Mera amekuchagulia, zenye umuhimu zaidi juu. Kila taarifa ina ukurasa wake chini ya Wasifu. Kichupo cha Habari kina habari unazofuatilia.",
             "ask": "Habari za taarifa moja ninazipata wapi?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Vyanzo vinapatikana wapi",
             "body": "Skrini moja kwa kila chombo cha habari ulichochagua.",
             "steps": {
-              "0": "Kwa ajili yako, kisha Mipangilio, kisha Machapisho.",
+              "0": "Kwa ajili yako, kisha Wasifu, kisha Machapisho.",
               "1": "\"Hupendelewi\" kwenye menyu ya ••• ya makala hufanya kazi mara moja, pamoja na Tendua. Chapisho hilo kisha linaonekana kwenye Machapisho."
             },
             "ask": "Ninasimamiaje vyanzo ninavyoona?"
@@ -2329,9 +2329,9 @@
             "headline": "Sehemu tatu za kuangalia",
             "body": "Vitu ulivyozuia viko sehemu tatu.",
             "steps": {
-              "0": "Maneno na mambo uliyoficha: Kwa ajili yako, Mipangilio, Mabadiliko kwenye wasifu wako.",
+              "0": "Maneno na mambo uliyoficha: Kwa ajili yako, Wasifu, Mabadiliko kwenye wasifu wako.",
               "1": "Mada unazoona kidogo: fungua taarifa, kisha Mada, kisha Onyesha kidogo cha.",
-              "2": "Machapisho uliyoweka kuwa Hupendelewi: Kwa ajili yako, Mipangilio, Machapisho."
+              "2": "Machapisho uliyoweka kuwa Hupendelewi: Kwa ajili yako, Wasifu, Machapisho."
             },
             "ask": "Ninaweza kuona wapi kila kitu nilichochuja?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Na mengi yanaweza kurejeshwa",
-            "body": "Ili kuona mabadiliko yako, fungua Kwa ajili yako, kisha Mipangilio, kisha Mabadiliko kwenye wasifu wako.",
+            "body": "Ili kuona mabadiliko yako, fungua Kwa ajili yako, kisha Wasifu, kisha Mabadiliko kwenye wasifu wako.",
             "beforeAfter": {
               "before": "Onyesha mada hii zaidi, Onyesha kidogo cha, mada mpya au kichujio kilichoondolewa: gusa Tendua na kinarudi kama kilivyokuwa.",
               "after": "Kufuta au kusasisha taarifa hakuwezi kutenduliwa. Mera anakuonya kwanza."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Logi ya mabadiliko iko wapi",
-            "body": "Fungua Kwa ajili yako, kisha Mipangilio, kisha Mabadiliko kwenye wasifu wako. Mabadiliko mapya zaidi yako juu. Gusa Tendua ili kurudisha nyuma moja. Angalia hapa mlisho wako ukianza kuonekana si sahihi.",
+            "body": "Fungua Kwa ajili yako, kisha Wasifu, kisha Mabadiliko kwenye wasifu wako. Mabadiliko mapya zaidi yako juu. Gusa Tendua ili kurudisha nyuma moja. Angalia hapa mlisho wako ukianza kuonekana si sahihi.",
             "ask": "Ninawezaje kuona kitu kinachobadilisha wasifu wangu?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Zilizohifadhiwa",
       "stats": "Shughuli",
       "inbox": "Kikasha",
-      "aboutYou": "Kuhusu wewe",
       "config": "Mipangilio"
     },
     "pillA11y": "{{label}}, {{index}} kati ya {{count}}",

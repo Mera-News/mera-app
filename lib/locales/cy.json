@@ -2158,7 +2158,7 @@
             "steps": {
               "0": "Rydych yn siarad â Mera ac mae'n gwrando am y pethau parhaol.",
               "1": "Rydych yn dweud wrtho'n blwmp ac yn blaen: \"Symudais i Lisbon.\"",
-              "2": "Chi eich hun sy'n eu hychwanegu neu'u tynnu yn I chi, o dan Amdanoch chi."
+              "2": "Chi eich hun sy'n eu hychwanegu neu'u tynnu yn I chi, o dan Proffil."
             }
           },
           "to-topics": {
@@ -2183,7 +2183,7 @@
           },
           "importance": {
             "headline": "Mae rhai ffeithiau yn bwysicach nag eraill",
-            "body": "Agorwch I chi, yna Amdanoch chi, a thapiwch ffaith. Dan Gosodiadau, mae Dangos i mi yn gosod faint o'i newyddion rydych chi'n ei weld. Mae'r ddewislen ar y brig yn golygu neu'n tynnu'r ffaith. Rhowch gynnig ar lefel is cyn i chi ei thynnu.",
+            "body": "Agorwch I chi, yna Proffil, a thapiwch ffaith. Dan Gosodiadau, mae Dangos i mi yn gosod faint o'i newyddion rydych chi'n ei weld. Mae'r ddewislen ar y brig yn golygu neu'n tynnu'r ffaith. Rhowch gynnig ar lefel is cyn i chi ei thynnu.",
             "ask": "Sut ydw i'n newid pa mor bwysig yw un o fy ffeithiau?"
           },
           "your-profile": {
@@ -2230,7 +2230,7 @@
         "slides": {
           "two-lists": {
             "headline": "Un Ffrwd",
-            "body": "Mae'r Ffrwd yn dangos y straeon mae Mera wedi'u dewis i chi, y rhai mwyaf perthnasol ar y brig. Mae gan bob ffaith ei thudalen ei hun o dan Amdanoch chi. Mae'r tab Straeon yn dal y straeon rydych chi'n eu dilyn.",
+            "body": "Mae'r Ffrwd yn dangos y straeon mae Mera wedi'u dewis i chi, y rhai mwyaf perthnasol ar y brig. Mae gan bob ffaith ei thudalen ei hun o dan Proffil. Mae'r tab Straeon yn dal y straeon rydych chi'n eu dilyn.",
             "ask": "Ble mae'r straeon ar gyfer un ffaith?"
           },
           "nothing-removed": {
@@ -2464,7 +2464,7 @@
             "headline": "Ble mae ffynonellau",
             "body": "Un sgrin ar gyfer pob cyhoeddiad a ddewisoch.",
             "steps": {
-              "0": "I chi, yna Gosodiadau, yna Cyhoeddiadau.",
+              "0": "I chi, yna Proffil, yna Cyhoeddiadau.",
               "1": "Mae \"Heb ei ffafrio\" yn y ddewislen ••• ar erthygl yn gweithio ar unwaith, gyda Dadwneud. Wedyn mae'r cyhoeddiad yn ymddangos yn Cyhoeddiadau."
             },
             "ask": "Ble ydw i'n rheoli pa ffynonellau rydw i'n eu gweld?"
@@ -2521,9 +2521,9 @@
             "headline": "Tri lle i edrych",
             "body": "Mae'r hyn rydych chi wedi'i gadw yn ôl mewn tri lle.",
             "steps": {
-              "0": "Geiriau a phethau rydych wedi'u cuddio: I chi, Gosodiadau, Newidiadau i'ch proffil.",
+              "0": "Geiriau a phethau rydych wedi'u cuddio: I chi, Proffil, Newidiadau i'ch proffil.",
               "1": "Pynciau rydych chi'n eu gweld llai ohonynt: agorwch ffaith, yna Pynciau, yna Dangos llai o.",
-              "2": "Cyhoeddiadau rydych wedi'u nodi fel Heb ei ffafrio: I chi, Gosodiadau, Cyhoeddiadau."
+              "2": "Cyhoeddiadau rydych wedi'u nodi fel Heb ei ffafrio: I chi, Proffil, Cyhoeddiadau."
             },
             "ask": "Ble gallaf weld popeth rydw i wedi'i hidlo allan?"
           },
@@ -2617,7 +2617,7 @@
           },
           "take-it-back": {
             "headline": "Ac mae'r rhan fwyaf ohono'n bosibl i'w ddadwneud",
-            "body": "I weld eich newidiadau, agorwch I chi, yna Gosodiadau, yna Newidiadau i'ch proffil.",
+            "body": "I weld eich newidiadau, agorwch I chi, yna Proffil, yna Newidiadau i'ch proffil.",
             "beforeAfter": {
               "before": "Dangos mwy o bwnc, Dangos llai o, pwnc newydd neu hidlydd a dynnwyd: tapiwch Dadwneud ac mae'n mynd yn ôl fel yr oedd.",
               "after": "Ni ellir dadwneud dileu neu ddiweddaru ffaith. Mae Mera yn eich rhybuddio yn gyntaf."
@@ -2674,7 +2674,7 @@
           },
           "the-change-log": {
             "headline": "Ble mae'r log newidiadau",
-            "body": "Agorwch I chi, yna Gosodiadau, yna Newidiadau i'ch proffil. Y newid diweddaraf sydd gyntaf. Tapiwch Dadwneud i wrthdroi un. Edrychwch yma os yw eich ffrwd yn dechrau teimlo'n anghywir.",
+            "body": "Agorwch I chi, yna Proffil, yna Newidiadau i'ch proffil. Y newid diweddaraf sydd gyntaf. Tapiwch Dadwneud i wrthdroi un. Edrychwch yma os yw eich ffrwd yn dechrau teimlo'n anghywir.",
             "ask": "Sut mae gweld beth sydd wedi bod yn newid fy mhroffil?"
           }
         }
@@ -3088,7 +3088,6 @@
       "saved": "Wedi'u cadw",
       "stats": "Gweithgarwch",
       "inbox": "Mewnflwch",
-      "aboutYou": "Amdanoch chi",
       "config": "Gosodiadau"
     },
     "pillA11y": "{{label}}, {{index}} o {{count}}",

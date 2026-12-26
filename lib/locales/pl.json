@@ -1939,7 +1939,7 @@
             "steps": {
               "0": "Rozmawiam z Mera i to słyszy trwałe bity.",
               "1": "Powiadomiasz bezpośrednio: 'Przeniosłem się do Lizbony.'",
-              "2": "Dodajesz je lub usuwasz sam w sekcji Dla Ciebie, w części O Tobie."
+              "2": "Dodajesz je lub usuwasz sam w sekcji Dla Ciebie, w części Profil."
             }
           },
           "to-topics": {
@@ -1964,7 +1964,7 @@
           },
           "importance": {
             "headline": "Niektóre fakty są ważniejsze niż inne",
-            "body": "Otwórz Dla Ciebie, potem O Tobie, i dotknij fakt. W Ustawieniach opcja Pokaż mi określa, ile wiadomości o nim widzisz. Menu u góry edytuje go lub usuwa. Najpierw spróbuj niższego poziomu, zanim go usuniesz.",
+            "body": "Otwórz Dla Ciebie, potem Profil, i dotknij fakt. W Ustawieniach opcja Pokaż mi określa, ile wiadomości o nim widzisz. Menu u góry edytuje go lub usuwa. Najpierw spróbuj niższego poziomu, zanim go usuniesz.",
             "ask": "Jak zmienić, jak ważny jest jeden z moich faktów?"
           },
           "your-profile": {
@@ -2011,7 +2011,7 @@
         "slides": {
           "two-lists": {
             "headline": "Jeden Strumień",
-            "body": "Strumień pokazuje historie, które Mera wybrała dla Ciebie, najbardziej trafne na górze. Każdy fakt ma własną stronę w sekcji O Tobie. Zakładka Historie zawiera historie, które śledzisz.",
+            "body": "Strumień pokazuje historie, które Mera wybrała dla Ciebie, najbardziej trafne na górze. Każdy fakt ma własną stronę w sekcji Profil. Zakładka Historie zawiera historie, które śledzisz.",
             "ask": "Gdzie znajdę historie dotyczące jednego faktu?"
           },
           "nothing-removed": {
@@ -2245,7 +2245,7 @@
             "headline": "Gdzie żyją źródła",
             "body": "Jeden ekran dla wszystkich wybranych wydawców.",
             "steps": {
-              "0": "Dla Ciebie, potem Ustawienia, potem Publikacje.",
+              "0": "Dla Ciebie, potem Profil, potem Publikacje.",
               "1": "Opcja „Niepreferowany” w menu ••• przy artykule działa od razu, z opcją Cofnij. Publikacja pojawia się wtedy w Publikacjach."
             },
             "ask": "Gdzie zarządzam, które źródła widzę?"
@@ -2302,9 +2302,9 @@
             "headline": "Trzy miejsca do sprawdzenia",
             "body": "To, co odfiltrowujesz, znajduje się w trzech miejscach.",
             "steps": {
-              "0": "Słowa i rzeczy, które ukryłeś: Dla Ciebie, Ustawienia, Zmiany w Twoim profilu.",
+              "0": "Słowa i rzeczy, które ukryłeś: Dla Ciebie, Profil, Zmiany w Twoim profilu.",
               "1": "Tematy, które widzisz rzadziej: otwórz fakt, potem Tematy, potem Pokazuj mniej.",
-              "2": "Publikacje oznaczone jako Niepreferowany: Dla Ciebie, Ustawienia, Publikacje."
+              "2": "Publikacje oznaczone jako Niepreferowany: Dla Ciebie, Profil, Publikacje."
             },
             "ask": "Gdzie mogę zobaczyć wszystko, co filtrowałem?"
           },
@@ -2398,7 +2398,7 @@
           },
           "take-it-back": {
             "headline": "I większość tego można cofnąć",
-            "body": "Aby zobaczyć swoje zmiany, otwórz Dla Ciebie, potem Ustawienia, potem Zmiany w Twoim profilu.",
+            "body": "Aby zobaczyć swoje zmiany, otwórz Dla Ciebie, potem Profil, potem Zmiany w Twoim profilu.",
             "beforeAfter": {
               "before": "Pokazuj więcej danego tematu, Pokazuj mniej, nowy temat lub usunięty filtr: dotknij Cofnij, a wszystko wróci do poprzedniego stanu.",
               "after": "Usunięcia lub zmiany faktu nie da się cofnąć. Mera najpierw cię ostrzeże."
@@ -2455,7 +2455,7 @@
           },
           "the-change-log": {
             "headline": "Gdzie jest dziennik zmian",
-            "body": "Otwórz Dla Ciebie, potem Ustawienia, potem Zmiany w Twoim profilu. Najnowsza zmiana jest na górze. Dotknij Cofnij, aby cofnąć jedną z nich. Zajrzyj tutaj, jeśli Twój strumień zacznie wydawać się nietrafiony.",
+            "body": "Otwórz Dla Ciebie, potem Profil, potem Zmiany w Twoim profilu. Najnowsza zmiana jest na górze. Dotknij Cofnij, aby cofnąć jedną z nich. Zajrzyj tutaj, jeśli Twój strumień zacznie wydawać się nietrafiony.",
             "ask": "Jak zobaczyć, co zmieniało mój profil?"
           }
         }
@@ -2994,7 +2994,6 @@
       "saved": "Zapisane",
       "stats": "Aktywność",
       "inbox": "Skrzynka",
-      "aboutYou": "O Tobie",
       "config": "Ustawienia"
     },
     "pillA11y": "{{label}}, {{index}} z {{count}}",

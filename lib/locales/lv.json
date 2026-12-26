@@ -2011,7 +2011,7 @@
             "steps": {
               "0": "Tu runā ar Mera, un tā klausās pēc pastāvīgajām detaļām.",
               "1": "Tu to pasaki tieši: \"Pārcēlos uz Lisabonu.\"",
-              "2": "Tu pats vari tos pievienot vai noņemt sadaļā Tev, zem Par tevi."
+              "2": "Tu pats vari tos pievienot vai noņemt sadaļā Tev, cilnē Profils."
             }
           },
           "to-topics": {
@@ -2036,7 +2036,7 @@
           },
           "importance": {
             "headline": "Daži fakti ir svarīgāki par citiem",
-            "body": "Atver sadaļu Tev, pēc tam Par tevi, un pieskaries faktam. Iestatījumos opcija Rādīt man nosaka, cik daudz ziņu par to redzi. Izvēlne augšā ļauj to rediģēt vai noņemt. Pirms noņemšanas pamēģini zemāku līmeni.",
+            "body": "Atver sadaļu Tev, pēc tam Profils, un pieskaries faktam. Iestatījumos opcija Rādīt man nosaka, cik daudz ziņu par to redzi. Izvēlne augšā ļauj to rediģēt vai noņemt. Pirms noņemšanas pamēģini zemāku līmeni.",
             "ask": "Kā mainīt, cik svarīgs ir viens no maniem faktiem?"
           },
           "your-profile": {
@@ -2083,7 +2083,7 @@
         "slides": {
           "two-lists": {
             "headline": "Viena plūsma",
-            "body": "Plūsma rāda stāstus, ko Mera izvēlējusies tev, vispiemērotākie ir augšā. Katram faktam ir sava lapa sadaļā Par tevi. Cilnē Stāsti ir stāsti, kuriem tu seko.",
+            "body": "Plūsma rāda stāstus, ko Mera izvēlējusies tev, vispiemērotākie ir augšā. Katram faktam ir sava lapa sadaļā Profils. Cilnē Stāsti ir stāsti, kuriem tu seko.",
             "ask": "Kur atrast stāstus par vienu faktu?"
           },
           "nothing-removed": {
@@ -2317,7 +2317,7 @@
             "headline": "Kur atrodas avoti",
             "body": "Viens ekrāns katram izdevumam, ko izvēlējāties.",
             "steps": {
-              "0": "Tev, pēc tam Iestatījumi, pēc tam Publikācijas.",
+              "0": "Tev, pēc tam Profils, pēc tam Publikācijas.",
               "1": "\"Nav iecienīts\" rakstu izvēlnē ••• darbojas uzreiz, ar Atsaukt. Publikācija pēc tam parādās sadaļā Publikācijas."
             },
             "ask": "Kur pārvaldīt, kurus avotus redzu?"
@@ -2374,9 +2374,9 @@
             "headline": "Trīs vietas, kur skatīties",
             "body": "Tas, ko esi paslēpis, atrodas trīs vietās.",
             "steps": {
-              "0": "Vārdi un lietas, ko paslēpi: Tev, Iestatījumi, Izmaiņas jūsu profilā.",
+              "0": "Vārdi un lietas, ko paslēpi: Tev, Profils, Izmaiņas jūsu profilā.",
               "1": "Tēmas, ko redzi retāk: atver faktu, pēc tam Tēmas, pēc tam Rādīt mazāk par.",
-              "2": "Publikācijas, ko atzīmēji kā Nav iecienīts: Tev, Iestatījumi, Publikācijas."
+              "2": "Publikācijas, ko atzīmēji kā Nav iecienīts: Tev, Profils, Publikācijas."
             },
             "ask": "Kur varu redzēt visu, ko esmu filtrējis?"
           },
@@ -2470,7 +2470,7 @@
           },
           "take-it-back": {
             "headline": "Un lielāko daļu var atsaukt",
-            "body": "Lai redzētu izmaiņas, atver Tev, pēc tam Iestatījumi, pēc tam Izmaiņas jūsu profilā.",
+            "body": "Lai redzētu izmaiņas, atver Tev, pēc tam Profils, pēc tam Izmaiņas jūsu profilā.",
             "beforeAfter": {
               "before": "Rādīt vairāk par tēmu, Rādīt mazāk par, jauna tēma vai noņemts filtrs: pieskaries Atsaukt, un viss atgriežas, kā bija.",
               "after": "Faktu dzēšanu vai atjaunināšanu nevar atsaukt. Mera vispirms tevi brīdina."
@@ -2527,7 +2527,7 @@
           },
           "the-change-log": {
             "headline": "Kur atrodas izmaiņu žurnāls",
-            "body": "Atver Tev, pēc tam Iestatījumi, pēc tam Izmaiņas jūsu profilā. Jaunākā izmaiņa ir pirmā. Lai atceltu kādu, pieskaries Atsaukt. Skaties šeit, ja plūsma sāk šķist nepareiza.",
+            "body": "Atver Tev, pēc tam Profils, pēc tam Izmaiņas jūsu profilā. Jaunākā izmaiņa ir pirmā. Lai atceltu kādu, pieskaries Atsaukt. Skaties šeit, ja plūsma sāk šķist nepareiza.",
             "ask": "Kā redzēt, kas ir mainījis manu profilu?"
           }
         }
@@ -2926,7 +2926,6 @@
       "saved": "Saglabātie",
       "stats": "Aktivitāte",
       "inbox": "Iesūtne",
-      "aboutYou": "Par tevi",
       "config": "Iestatījumi"
     },
     "pillA11y": "{{label}}, {{index}} no {{count}}",

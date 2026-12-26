@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Du pratar med Mera och den lyssnar efter det som varar.",
               "1": "Du säger det rakt ut: \"Jag flyttade till Lissabon.\"",
-              "2": "Du lägger till eller tar bort dem själv i För dig, under Om dig."
+              "2": "Du lägger till eller tar bort dem själv i För dig, under Profil."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Vissa fakta väger tyngre än andra",
-            "body": "Öppna För dig, sedan Om dig, och tryck på ett faktum. Under Inställningar avgör Visa mig hur mycket av dess nyheter du ser. Menyn överst redigerar eller tar bort det. Prova en lägre nivå innan du tar bort det.",
+            "body": "Öppna För dig, sedan Profil, och tryck på ett faktum. Under Inställningar avgör Visa mig hur mycket av dess nyheter du ser. Menyn överst redigerar eller tar bort det. Prova en lägre nivå innan du tar bort det.",
             "ask": "Hur ändrar jag hur viktigt ett av mina fakta är?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Ett flöde",
-            "body": "Flödet visar berättelserna Mera har valt ut åt dig, med de mest relevanta högst upp. Varje faktum har sin egen sida under Om dig. Fliken Berättelser innehåller de berättelser du följer.",
+            "body": "Flödet visar berättelserna Mera har valt ut åt dig, med de mest relevanta högst upp. Varje faktum har sin egen sida under Profil. Fliken Berättelser innehåller de berättelser du följer.",
             "ask": "Var hittar jag berättelserna för ett faktum?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Var källorna finns",
             "body": "En skärm för varje publikation du valde.",
             "steps": {
-              "0": "För dig, sedan Inställningar, sedan Publikationer.",
+              "0": "För dig, sedan Profil, sedan Publikationer.",
               "1": "\"Inte prioriterad\" i en artikels ••• meny fungerar direkt, med Ångra. Publikationen visas sedan i Publikationer."
             },
             "ask": "Var hanterar jag vilka källor jag ser?"
@@ -2329,9 +2329,9 @@
             "headline": "Tre platser att titta på",
             "body": "Det du har hållit tillbaka finns på tre platser.",
             "steps": {
-              "0": "Ord och saker du dolt: För dig, Inställningar, Ändringar i din profil.",
+              "0": "Ord och saker du dolt: För dig, Profil, Ändringar i din profil.",
               "1": "Ämnen du vill se mindre av: öppna ett faktum, sedan Ämnen, sedan Visa mindre av.",
-              "2": "Publikationer du markerat som Inte prioriterad: För dig, Inställningar, Publikationer."
+              "2": "Publikationer du markerat som Inte prioriterad: För dig, Profil, Publikationer."
             },
             "ask": "Var kan jag se allt jag filtrerat bort?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Och det mesta kan tas tillbaka",
-            "body": "För att se dina ändringar, öppna För dig, sedan Inställningar, sedan Ändringar i din profil.",
+            "body": "För att se dina ändringar, öppna För dig, sedan Profil, sedan Ändringar i din profil.",
             "beforeAfter": {
               "before": "Visa mer av, Visa mindre av, ett nytt ämne eller ett borttaget filter: tryck på Ångra så går det tillbaka som det var.",
               "after": "Att ta bort eller uppdatera ett faktum kan inte ångras. Mera varnar dig först."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Var ändringsloggen finns",
-            "body": "Öppna För dig, sedan Inställningar, sedan Ändringar i din profil. Den senaste ändringen står först. Tryck på Ångra för att vända på en. Titta här om ditt flöde börjar kännas fel.",
+            "body": "Öppna För dig, sedan Profil, sedan Ändringar i din profil. Den senaste ändringen står först. Tryck på Ångra för att vända på en. Titta här om ditt flöde börjar kännas fel.",
             "ask": "Hur ser jag vad som har ändrat min profil?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Sparat",
       "stats": "Aktivitet",
       "inbox": "Inkorg",
-      "aboutYou": "Om dig",
       "config": "Inställningar"
     },
     "pillA11y": "{{label}}, {{index}} av {{count}}",

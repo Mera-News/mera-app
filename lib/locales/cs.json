@@ -2064,7 +2064,7 @@
             "steps": {
               "0": "Mluvíte s Mera a ona vyhledává trvalé informace.",
               "1": "Řekneš jí to přímo: „Přestěhoval jsem se do Lisabonu.“",
-              "2": "Přidáváš je nebo odebíráš sám v sekci Pro vás, pod O tobě."
+              "2": "Přidáváš je nebo odebíráš sám v sekci Pro vás, pod Profilem."
             }
           },
           "to-topics": {
@@ -2089,7 +2089,7 @@
           },
           "importance": {
             "headline": "Některé fakty jsou důležitější než jiné",
-            "body": "Otevři Pro vás, pak O tobě, a klepni na fakt. V Nastavení nastavuje Zobrazit mi, kolik jeho zpráv uvidíš. Nabídka nahoře ho upraví nebo odebere. Zkus nejdřív nižší úroveň, než ho odebereš.",
+            "body": "Otevři Pro vás, pak Profil, a klepni na fakt. V Nastavení nastavuje Zobrazit mi, kolik jeho zpráv uvidíš. Nabídka nahoře ho upraví nebo odebere. Zkus nejdřív nižší úroveň, než ho odebereš.",
             "ask": "Jak změnit, jak důležitý je jeden z mých faktů?"
           },
           "your-profile": {
@@ -2136,7 +2136,7 @@
         "slides": {
           "two-lists": {
             "headline": "Jeden Kanál",
-            "body": "Kanál ukazuje příběhy, které pro tebe Mera vybral, nejdůležitější nahoře. Každý fakt má vlastní stránku v sekci O tobě. Záložka Příběhy obsahuje příběhy, které sleduješ.",
+            "body": "Kanál ukazuje příběhy, které pro tebe Mera vybral, nejdůležitější nahoře. Každý fakt má vlastní stránku v sekci Profil. Záložka Příběhy obsahuje příběhy, které sleduješ.",
             "ask": "Kde najdu příběhy pro jeden fakt?"
           },
           "nothing-removed": {
@@ -2370,7 +2370,7 @@
             "headline": "Kde jsou zdroje",
             "body": "Jedna obrazovka pro každé vydavatelství, které jste vybral.",
             "steps": {
-              "0": "Pro vás, pak Nastavení, pak Zdroje.",
+              "0": "Pro vás, pak Profil, pak Zdroje.",
               "1": "„Neupřednostňováno“ v nabídce ••• u článku funguje hned a dá se vrátit tlačítkem Zpět. Zdroj se pak zobrazí v sekci Zdroje."
             },
             "ask": "Kde spravuji, které zdroje vidím?"
@@ -2427,9 +2427,9 @@
             "headline": "Tři místa, kde hledat",
             "body": "Co máš skryté, je na třech místech.",
             "steps": {
-              "0": "Slova a věci, které jsi skryl: Pro vás, Nastavení, Změny tvého profilu.",
+              "0": "Slova a věci, které jsi skryl: Pro vás, Profil, Změny tvého profilu.",
               "1": "Témata, u kterých vidíš méně: otevři fakt, pak Témata, pak Zobrazovat méně o.",
-              "2": "Zdroje označené jako Neupřednostňováno: Pro vás, Nastavení, Zdroje."
+              "2": "Zdroje označené jako Neupřednostňováno: Pro vás, Profil, Zdroje."
             },
             "ask": "Kde vidím všechno, co jsem odfiltroval?"
           },
@@ -2523,7 +2523,7 @@
           },
           "take-it-back": {
             "headline": "A většinu lze vzít zpět",
-            "body": "Abys viděl své změny, otevři Pro vás, pak Nastavení, pak Změny tvého profilu.",
+            "body": "Abys viděl své změny, otevři Pro vás, pak Profil, pak Změny tvého profilu.",
             "beforeAfter": {
               "before": "Ukazovat více z tématu, Zobrazovat méně o, nové téma nebo odstraněný filtr: klepni na Zpět a vrátí se to, jak to bylo.",
               "after": "Smazání nebo úpravu faktu nejde vrátit zpět. Mera tě nejdřív upozorní."
@@ -2580,7 +2580,7 @@
           },
           "the-change-log": {
             "headline": "Kde je seznam změn",
-            "body": "Otevři Pro vás, pak Nastavení, pak Změny tvého profilu. Nejnovější změna je nahoře. Klepnutím na Zpět jednu vrátíš. Podívej se sem, pokud ti Kanál začne připadat špatně.",
+            "body": "Otevři Pro vás, pak Profil, pak Změny tvého profilu. Nejnovější změna je nahoře. Klepnutím na Zpět jednu vrátíš. Podívej se sem, pokud ti Kanál začne připadat špatně.",
             "ask": "Jak zjistím, co mění můj profil?"
           }
         }
@@ -2984,7 +2984,6 @@
       "saved": "Uložené",
       "stats": "Aktivita",
       "inbox": "Doručené",
-      "aboutYou": "O tobě",
       "config": "Nastavení"
     },
     "pillA11y": "{{label}}, {{index}} z {{count}}",

@@ -2883,7 +2883,6 @@
       "saved": "Saved",
       "stats": "Activity",
       "inbox": "Inbox",
-      "aboutYou": "About you",
       "config": "Config"
     },
     "pillA11y": "{{label}}, {{index}} of {{count}}",

@@ -1882,7 +1882,7 @@
             "steps": {
               "0": "Vous parlez à Mera et elle écoute les bits durables.",
               "1": "Vous le dites franchement : \"Je me suis installé à Lisbonne.\"",
-              "2": "Vous les ajoutez ou les retirez vous-même dans Pour vous, sous À propos de vous."
+              "2": "Vous les ajoutez ou les retirez vous-même dans Pour vous, sous Profil."
             }
           },
           "to-topics": {
@@ -1907,7 +1907,7 @@
           },
           "importance": {
             "headline": "Certains faits comptent plus que d'autres",
-            "body": "Ouvrez Pour vous, puis À propos de vous, et touchez un fait. Dans Réglages, Afficher définit la part des actualités que vous voyez. Le menu en haut modifie ou supprime ce fait. Essayez un niveau plus bas avant de le retirer.",
+            "body": "Ouvrez Pour vous, puis Profil, et touchez un fait. Dans Réglages, Afficher définit la part des actualités que vous voyez. Le menu en haut modifie ou supprime ce fait. Essayez un niveau plus bas avant de le retirer.",
             "ask": "Comment je change l'importance d'un de mes faits ?"
           },
           "your-profile": {
@@ -1954,7 +1954,7 @@
         "slides": {
           "two-lists": {
             "headline": "Un seul fil d'actu",
-            "body": "Le fil d'actu affiche les actualités choisies par Mera pour vous, les plus pertinentes en haut. Chaque fait a sa propre page sous À propos de vous. L'onglet Actualités regroupe les actualités que vous suivez.",
+            "body": "Le fil d'actu affiche les actualités choisies par Mera pour vous, les plus pertinentes en haut. Chaque fait a sa propre page sous Profil. L'onglet Actualités regroupe les actualités que vous suivez.",
             "ask": "Où trouver les actualités d'un seul fait ?"
           },
           "nothing-removed": {
@@ -2188,7 +2188,7 @@
             "headline": "Où vivent les sources",
             "body": "Un seul écran pour toutes les publications que vous avez choisies.",
             "steps": {
-              "0": "Pour vous, puis Réglages, puis Publications.",
+              "0": "Pour vous, puis Profil, puis Publications.",
               "1": "« Non préférée » dans le menu ••• d'un article fonctionne immédiatement, avec Annuler. La publication apparaît ensuite dans Publications."
             },
             "ask": "Où je gère quelles sources je vois ?"
@@ -2245,9 +2245,9 @@
             "headline": "Trois endroits où regarder",
             "body": "Ce que vous avez écarté se trouve à trois endroits.",
             "steps": {
-              "0": "Mots et sujets que vous avez masqués : Pour vous, Réglages, Modifications de votre profil.",
+              "0": "Mots et sujets que vous avez masqués : Pour vous, Profil, Modifications de votre profil.",
               "1": "Sujets que vous voyez moins : ouvrez un fait, puis Sujets, puis Afficher moins de.",
-              "2": "Publications marquées Non préférée : Pour vous, Réglages, Publications."
+              "2": "Publications marquées Non préférée : Pour vous, Profil, Publications."
             },
             "ask": "Où je peux voir tout ce que j'ai filtré ?"
           },
@@ -2341,7 +2341,7 @@
           },
           "take-it-back": {
             "headline": "Et la plupart de cela peut être repris",
-            "body": "Pour voir vos modifications, ouvrez Pour vous, puis Réglages, puis Modifications de votre profil.",
+            "body": "Pour voir vos modifications, ouvrez Pour vous, puis Profil, puis Modifications de votre profil.",
             "beforeAfter": {
               "before": "Afficher plus d'un sujet, Afficher moins de, un nouveau sujet ou un filtre retiré : touchez Annuler et tout revient comme avant.",
               "after": "Supprimer ou mettre à jour un fait ne peut pas être annulé. Mera vous prévient d'abord."
@@ -2398,7 +2398,7 @@
           },
           "the-change-log": {
             "headline": "Où se trouve le journal des modifications",
-            "body": "Ouvrez Pour vous, puis Réglages, puis Modifications de votre profil. La modification la plus récente est en premier. Touchez Annuler pour en inverser une. Regardez ici si votre fil commence à vous sembler anormal.",
+            "body": "Ouvrez Pour vous, puis Profil, puis Modifications de votre profil. La modification la plus récente est en premier. Touchez Annuler pour en inverser une. Regardez ici si votre fil commence à vous sembler anormal.",
             "ask": "Comment je vois ce qui a changé mon profil ?"
           }
         }
@@ -2927,7 +2927,6 @@
       "saved": "Enregistrés",
       "stats": "Activité",
       "inbox": "Boîte de réception",
-      "aboutYou": "À propos de vous",
       "config": "Réglages"
     },
     "pillA11y": "{{label}}, {{index}} sur {{count}}",

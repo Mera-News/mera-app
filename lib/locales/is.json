@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Þú talar við Mera og það hlustar eftir því sem varir.",
               "1": "Þú segir það beinum orðum: \"Ég flutti til Lissabon.\"",
-              "2": "Þú getur bætt þeim við eða fjarlægt þær í Fyrir þig, undir Um þig."
+              "2": "Þú getur bætt þeim við eða fjarlægt þær í Fyrir þig, undir Prófíl."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Sumar staðreyndir skipta meira máli en aðrar",
-            "body": "Opnaðu Fyrir þig, síðan Um þig, og ýttu á staðreynd. Undir Stillingar ákveður Sýna mér hversu mikið af fréttum hennar þú sérð. Valmyndin efst breytir henni eða fjarlægir hana. Prófaðu lægra stig áður en þú fjarlægir hana.",
+            "body": "Opnaðu Fyrir þig, síðan Prófíl, og ýttu á staðreynd. Undir Stillingar ákveður Sýna mér hversu mikið af fréttum hennar þú sérð. Valmyndin efst breytir henni eða fjarlægir hana. Prófaðu lægra stig áður en þú fjarlægir hana.",
             "ask": "Hvernig breyti ég því hversu mikilvæg ein af staðreyndunum mínum er?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Einn straumur",
-            "body": "Straumurinn sýnir fréttirnar sem Mera valdi fyrir þig, þær mikilvægustu efst. Hver staðreynd hefur sína eigin síðu undir Um þig. Flipinn Sögur geymir sögurnar sem þú fylgist með.",
+            "body": "Straumurinn sýnir fréttirnar sem Mera valdi fyrir þig, þær mikilvægustu efst. Hver staðreynd hefur sína eigin síðu undir Prófíl. Flipinn Sögur geymir sögurnar sem þú fylgist með.",
             "ask": "Hvar finn ég fréttirnar fyrir eina staðreynd?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Hvar heimildir eru",
             "body": "Einn skjár fyrir hvern miðil sem þú valdir.",
             "steps": {
-              "0": "Fyrir þig, síðan Stillingar, síðan Útgefendur.",
+              "0": "Fyrir þig, síðan Prófíl, síðan Útgefendur.",
               "1": "\"Ekki í uppáhaldi\" í valmynd ••• á grein virkar strax og er hægt að afturkalla. Útgefandinn birtist þá í Útgefendum."
             },
             "ask": "Hvar stjórna ég hvaða heimildir ég sé?"
@@ -2329,9 +2329,9 @@
             "headline": "Þrír staðir til að skoða",
             "body": "Það sem þú hefur haldið frá er á þremur stöðum.",
             "steps": {
-              "0": "Orð og efni sem þú faldir: Fyrir þig, Stillingar, Breytingar á prófílnum þínum.",
+              "0": "Orð og efni sem þú faldir: Fyrir þig, Prófíll, Breytingar á prófílnum þínum.",
               "1": "Efni sem þú sérð minna af: opnaðu staðreynd, síðan Efni, síðan Sýna minna af.",
-              "2": "Útgefendur sem þú merktir Ekki í uppáhaldi: Fyrir þig, Stillingar, Útgefendur."
+              "2": "Útgefendur sem þú merktir Ekki í uppáhaldi: Fyrir þig, Prófíll, Útgefendur."
             },
             "ask": "Hvar get ég séð allt sem ég hef síað út?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Og flest af þessu er hægt að taka til baka",
-            "body": "Til að sjá breytingarnar þínar, opnaðu Fyrir þig, síðan Stillingar, síðan Breytingar á prófílnum þínum.",
+            "body": "Til að sjá breytingarnar þínar, opnaðu Fyrir þig, síðan Prófíl, síðan Breytingar á prófílnum þínum.",
             "beforeAfter": {
               "before": "Sjá meira af efnisflokki, Sýna minna af, nýtt efni eða fjarlægð sía: ýttu á Afturkalla og allt fer aftur eins og það var.",
               "after": "Ekki er hægt að afturkalla það að eyða eða uppfæra staðreynd. Mera varar þig fyrst við."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Hvar breytingaskráin er",
-            "body": "Opnaðu Fyrir þig, síðan Stillingar, síðan Breytingar á prófílnum þínum. Nýjasta breytingin er efst. Ýttu á Afturkalla til að snúa við einni breytingu. Skoðaðu þetta hér ef straumurinn fer að virðast ekki réttur.",
+            "body": "Opnaðu Fyrir þig, síðan Prófíl, síðan Breytingar á prófílnum þínum. Nýjasta breytingin er efst. Ýttu á Afturkalla til að snúa við einni breytingu. Skoðaðu þetta hér ef straumurinn fer að virðast ekki réttur.",
             "ask": "Hvernig sé ég hvað hefur verið að breyta prófílnum mínum?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Vistað",
       "stats": "Virkni",
       "inbox": "Pósthólf",
-      "aboutYou": "Um þig",
       "config": "Stillingar"
     },
     "pillA11y": "{{label}}, {{index}} af {{count}}",

@@ -1882,7 +1882,7 @@
             "steps": {
               "0": "Hablas con Mera y ella escucha los trozos duraderos.",
               "1": "Le dices directamente: 'Me mudé a Lisboa.'",
-              "2": "Tú mismo los añades o quitas en Para ti, dentro de Sobre ti."
+              "2": "Tú mismo los añades o quitas en Para ti, dentro de Perfil."
             }
           },
           "to-topics": {
@@ -1907,7 +1907,7 @@
           },
           "importance": {
             "headline": "Algunos datos importan más que otros",
-            "body": "Abre Para ti, después Sobre ti, y toca un hecho. En Ajustes, Mostrarme define cuántas noticias de ese tema ves. El menú de arriba lo edita o lo elimina. Prueba con un nivel más bajo antes de quitarlo.",
+            "body": "Abre Para ti, después Perfil, y toca un hecho. En Ajustes, Mostrarme define cuántas noticias de ese tema ves. El menú de arriba lo edita o lo elimina. Prueba con un nivel más bajo antes de quitarlo.",
             "ask": "¿Cómo cambio la importancia de uno de mis datos?"
           },
           "your-profile": {
@@ -1954,7 +1954,7 @@
         "slides": {
           "two-lists": {
             "headline": "Todo en Noticias",
-            "body": "Noticias muestra las historias que Mera eligió para ti, las más relevantes arriba. Cada hecho tiene su propia página en Sobre ti. La pestaña Historias guarda las historias que sigues.",
+            "body": "Noticias muestra las historias que Mera eligió para ti, las más relevantes arriba. Cada hecho tiene su propia página en Perfil. La pestaña Historias guarda las historias que sigues.",
             "ask": "¿Dónde encuentro las historias de un solo hecho?"
           },
           "nothing-removed": {
@@ -2188,7 +2188,7 @@
             "headline": "Dónde viven las fuentes",
             "body": "Una sola pantalla para cada publicación que elegiste.",
             "steps": {
-              "0": "Para ti, después Ajustes, después Publicaciones.",
+              "0": "Para ti, después Perfil, después Publicaciones.",
               "1": "«No preferida» en el menú ••• de un artículo funciona al instante, con Deshacer. La publicación entonces aparece en Publicaciones."
             },
             "ask": "¿Dónde gestiono qué fuentes veo?"
@@ -2245,9 +2245,9 @@
             "headline": "Tres lugares donde mirar",
             "body": "Lo que dejas fuera está en tres lugares.",
             "steps": {
-              "0": "Palabras y cosas que ocultaste: Para ti, Ajustes, Cambios en tu perfil.",
+              "0": "Palabras y cosas que ocultaste: Para ti, Perfil, Cambios en tu perfil.",
               "1": "Temas que ves menos: abre un hecho, después Temas, después Mostrar menos de.",
-              "2": "Publicaciones marcadas como No preferida: Para ti, Ajustes, Publicaciones."
+              "2": "Publicaciones marcadas como No preferida: Para ti, Perfil, Publicaciones."
             },
             "ask": "¿Dónde puedo ver todo lo que he filtrado?"
           },
@@ -2341,7 +2341,7 @@
           },
           "take-it-back": {
             "headline": "Y la mayoría se puede devolver",
-            "body": "Para ver tus cambios, abre Para ti, después Ajustes, después Cambios en tu perfil.",
+            "body": "Para ver tus cambios, abre Para ti, después Perfil, después Cambios en tu perfil.",
             "beforeAfter": {
               "before": "Mostrar más de, Mostrar menos de, un tema nuevo o un filtro quitado: toca Deshacer y vuelve a como estaba.",
               "after": "Borrar o actualizar un hecho no se puede deshacer. Mera te avisa antes."
@@ -2398,7 +2398,7 @@
           },
           "the-change-log": {
             "headline": "Dónde está el registro de cambios",
-            "body": "Abre Para ti, después Ajustes, después Cambios en tu perfil. El cambio más reciente aparece primero. Toca Deshacer para revertir uno. Mira aquí si tus noticias empiezan a parecerte raras.",
+            "body": "Abre Para ti, después Perfil, después Cambios en tu perfil. El cambio más reciente aparece primero. Toca Deshacer para revertir uno. Mira aquí si tus noticias empiezan a parecerte raras.",
             "ask": "¿Cómo veo qué ha estado cambiando mi perfil?"
           }
         }
@@ -2927,7 +2927,6 @@
       "saved": "Guardados",
       "stats": "Actividad",
       "inbox": "Bandeja de entrada",
-      "aboutYou": "Sobre ti",
       "config": "Ajustes"
     },
     "pillA11y": "{{label}}, {{index}} de {{count}}",

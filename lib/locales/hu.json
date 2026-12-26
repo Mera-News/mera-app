@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Beszélgetsz a Mera-val, és az figyeli a tartós részleteket.",
               "1": "Kimondod: \"Lisszabonba költöztem.\"",
-              "2": "A Neked lapon, a Rólad alatt magad adod hozzá vagy távolítod el őket."
+              "2": "A Neked lapon, a Profil alatt magad adod hozzá vagy távolítod el őket."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Egyes tények fontosabbak másoknál",
-            "body": "Nyisd meg a Neked lapot, majd a Rólad lapot, és koppints egy tényre. A Beállítások alatt a Mutasd határozza meg, mennyi hírét látod. A tetején lévő menüben szerkesztheted vagy törölheted. Törlés előtt próbálj ki egy alacsonyabb szintet.",
+            "body": "Nyisd meg a Neked lapot, majd a Profil lapot, és koppints egy tényre. A Beállítások alatt a Mutasd határozza meg, mennyi hírét látod. A tetején lévő menüben szerkesztheted vagy törölheted. Törlés előtt próbálj ki egy alacsonyabb szintet.",
             "ask": "Hogyan változtathatom meg, mennyire fontos az egyik tényem?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Egy Hírfolyam",
-            "body": "A Hírfolyam azokat a történeteket mutatja, amelyeket a Mera neked válogatott, a legfontosabbak felül. Minden ténynek külön oldala van a Rólad alatt. A Történetek fülön vannak azok a történetek, amelyeket követsz.",
+            "body": "A Hírfolyam azokat a történeteket mutatja, amelyeket a Mera neked válogatott, a legfontosabbak felül. Minden ténynek külön oldala van a Profil alatt. A Történetek fülön vannak azok a történetek, amelyeket követsz.",
             "ask": "Hol találom egy tény történeteit?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Hol vannak a források",
             "body": "Egy képernyő minden kiválasztott kiadónak.",
             "steps": {
-              "0": "Neked, majd Beállítások, majd Kiadványok.",
+              "0": "Neked, majd Profil, majd Kiadványok.",
               "1": "A cikk ••• menüjében a \"Nem preferált\" azonnal működik, és visszavonható. A kiadvány ezután a Kiadványok között jelenik meg."
             },
             "ask": "Hol kezelhetem, mely forrásokat látom?"
@@ -2329,9 +2329,9 @@
             "headline": "Három hely, ahol keresheted",
             "body": "Ami vissza van tartva, az három helyen található.",
             "steps": {
-              "0": "Elrejtett szavak és dolgok: Neked, Beállítások, Változások a profilodon.",
+              "0": "Elrejtett szavak és dolgok: Neked, Profil, Változások a profilodon.",
               "1": "Témák, amelyekből kevesebbet látsz: nyiss meg egy tényt, majd a Témák, majd a Kevesebb ebből lehetőséget.",
-              "2": "Kiadványok, amelyeket Nem preferáltként jelöltél: Neked, Beállítások, Kiadványok."
+              "2": "Kiadványok, amelyeket Nem preferáltként jelöltél: Neked, Profil, Kiadványok."
             },
             "ask": "Hol láthatom az összes kiszűrt dolgot?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "A legtöbb dolog pedig visszavonható",
-            "body": "A változásaid megtekintéséhez nyisd meg a Neked lapot, majd a Beállításokat, majd a Változások a profilodon lapot.",
+            "body": "A változásaid megtekintéséhez nyisd meg a Neked lapot, majd a Profil lapot, majd a Változások a profilodon lapot.",
             "beforeAfter": {
               "before": "Több egy témából, Kevesebb ebből, új téma vagy eltávolított szűrő: koppints a Visszavonás gombra, és minden visszaáll úgy, ahogy volt.",
               "after": "Egy tény törlését vagy frissítését nem lehet visszavonni. A Mera előbb figyelmeztet."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Hol van a változásnapló",
-            "body": "Nyisd meg a Neked lapot, majd a Beállításokat, majd a Változások a profilodon lapot. A legújabb változás van legelöl. Koppints a Visszavonás gombra egy változás visszafordításához. Ha a hírfolyamod furcsának kezd tűnni, ide nézz.",
+            "body": "Nyisd meg a Neked lapot, majd a Profil lapot, majd a Változások a profilodon lapot. A legújabb változás van legelöl. Koppints a Visszavonás gombra egy változás visszafordításához. Ha a hírfolyamod furcsának kezd tűnni, ide nézz.",
             "ask": "Hogyan láthatom, mi változtatta a profilomat?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Mentett",
       "stats": "Tevékenység",
       "inbox": "Beérkező",
-      "aboutYou": "Rólad",
       "config": "Beállítások"
     },
     "pillA11y": "{{label}}, {{index}}. a(z) {{count}}-ból",

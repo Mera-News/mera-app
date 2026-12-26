@@ -2064,7 +2064,7 @@
             "steps": {
               "0": "Rozprávate sa s Mera a ona počúva trvalé informácie.",
               "1": "Poviete to priamo: „Presťahoval som sa do Lisabonu.“",
-              "2": "Pridávate ich alebo odstraňujete sami v sekcii Pre vás, pod O vás."
+              "2": "Pridávate ich alebo odstraňujete sami v sekcii Pre vás, pod Profilom."
             }
           },
           "to-topics": {
@@ -2089,7 +2089,7 @@
           },
           "importance": {
             "headline": "Niektoré fakty sú dôležitejšie než iné",
-            "body": "Otvorte Pre vás, potom O vás, a klepnite na fakt. Pod položkou Nastavenia nastavíte pomocou Ukáž mi, koľko jeho správ uvidíte. Ponuka hore slúži na úpravu alebo odstránenie. Skúste nižšiu úroveň skôr, než ho odstránite.",
+            "body": "Otvorte Pre vás, potom Profil, a klepnite na fakt. Pod položkou Nastavenia nastavíte pomocou Ukáž mi, koľko jeho správ uvidíte. Ponuka hore slúži na úpravu alebo odstránenie. Skúste nižšiu úroveň skôr, než ho odstránite.",
             "ask": "Ako zmením, aký dôležitý je jeden z mojich faktov?"
           },
           "your-profile": {
@@ -2136,7 +2136,7 @@
         "slides": {
           "two-lists": {
             "headline": "Jeden Kanál",
-            "body": "Kanál zobrazuje príbehy, ktoré pre vás vybrala Mera, najdôležitejšie hore. Každý fakt má vlastnú stránku v sekcii O vás. Karta Príbehy obsahuje príbehy, ktoré sledujete.",
+            "body": "Kanál zobrazuje príbehy, ktoré pre vás vybrala Mera, najdôležitejšie hore. Každý fakt má vlastnú stránku v sekcii Profil. Karta Príbehy obsahuje príbehy, ktoré sledujete.",
             "ask": "Kde nájdem príbehy pre jeden fakt?"
           },
           "nothing-removed": {
@@ -2370,7 +2370,7 @@
             "headline": "Kde sú zdroje",
             "body": "Jedna obrazovka pre každé vydavateľstvo, ktoré ste vybrali.",
             "steps": {
-              "0": "Pre vás, potom Nastavenia, potom Publikácie.",
+              "0": "Pre vás, potom Profil, potom Publikácie.",
               "1": "„Neuprednostňované“ v ponuke ••• pri článku funguje okamžite, s možnosťou Späť. Publikácia sa potom zobrazí v Publikáciách."
             },
             "ask": "Kde spravujem, ktoré zdroje vidím?"
@@ -2427,9 +2427,9 @@
             "headline": "Tri miesta na pozeranie",
             "body": "To, čo ste zadržali, je na troch miestach.",
             "steps": {
-              "0": "Slová a veci, ktoré ste skryli: Pre vás, Nastavenia, Zmeny vášho profilu.",
+              "0": "Slová a veci, ktoré ste skryli: Pre vás, Profil, Zmeny vášho profilu.",
               "1": "Témy, ktoré vidíte menej: otvorte fakt, potom Témy, potom Zobraziť menej o.",
-              "2": "Publikácie označené ako Neuprednostňované: Pre vás, Nastavenia, Publikácie."
+              "2": "Publikácie označené ako Neuprednostňované: Pre vás, Profil, Publikácie."
             },
             "ask": "Kde môžem vidieť všetko, čo som odfiltroval?"
           },
@@ -2523,7 +2523,7 @@
           },
           "take-it-back": {
             "headline": "A väčšinu z toho sa dá vrátiť späť",
-            "body": "Ak chcete vidieť zmeny, otvorte Pre vás, potom Nastavenia, potom Zmeny vášho profilu.",
+            "body": "Ak chcete vidieť zmeny, otvorte Pre vás, potom Profil, potom Zmeny vášho profilu.",
             "beforeAfter": {
               "before": "Zobrazovať viac z témy, Zobraziť menej o, nová téma alebo odstránený filter: klepnite na Späť a všetko sa vráti do pôvodného stavu.",
               "after": "Odstránenie alebo úprava faktu sa nedá vrátiť späť. Mera vás na to najprv upozorní."
@@ -2580,7 +2580,7 @@
           },
           "the-change-log": {
             "headline": "Kde je zoznam zmien",
-            "body": "Otvorte Pre vás, potom Nastavenia, potom Zmeny vášho profilu. Najnovšia zmena je prvá. Klepnutím na Späť zrušíte jednu z nich. Pozrite sa sem, ak sa vám kanál začne zdať zlý.",
+            "body": "Otvorte Pre vás, potom Profil, potom Zmeny vášho profilu. Najnovšia zmena je prvá. Klepnutím na Späť zrušíte jednu z nich. Pozrite sa sem, ak sa vám kanál začne zdať zlý.",
             "ask": "Ako zistím, čo mení môj profil?"
           }
         }
@@ -2984,7 +2984,6 @@
       "saved": "Uložené",
       "stats": "Aktivita",
       "inbox": "Doručené",
-      "aboutYou": "O vás",
       "config": "Nastavenia"
     },
     "pillA11y": "{{label}}, {{index}} z {{count}}",

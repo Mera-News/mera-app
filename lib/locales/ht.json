@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Ou pale ak Mera epi li koute pou bagay ki dire yo.",
               "1": "Ou di l dirèkteman: \"Mwen demenaje Lisbon.\"",
-              "2": "Ou menm ajoute oswa retire yo nan Pou ou, anba Sou ou."
+              "2": "Ou menm ajoute oswa retire yo nan Pou ou, anba Profil."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Gen kèk reyalite ki pi enpòtan pase lòt",
-            "body": "Louvri Pou ou, apre sa Sou ou, epi peze yon reyalite. Anba Paramèt, Montre m fikse konbyen nouvèl sou li ou wè. Meni ki anwo a modifye oswa retire li. Eseye yon nivo ki pi ba anvan ou retire li.",
+            "body": "Louvri Pou ou, apre sa Profil, epi peze yon reyalite. Anba Paramèt, Montre m fikse konbyen nouvèl sou li ou wè. Meni ki anwo a modifye oswa retire li. Eseye yon nivo ki pi ba anvan ou retire li.",
             "ask": "Kijan pou m chanje enpòtans yon reyalite nan mwen?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Yon sèl Fil",
-            "body": "Fil la montre istwa Mera chwazi pou ou, ki pi enpòtan yo anwo. Chak reyalite gen pwòp paj li anba Sou ou. Onglet Istwa a kenbe istwa ou swiv yo.",
+            "body": "Fil la montre istwa Mera chwazi pou ou, ki pi enpòtan yo anwo. Chak reyalite gen pwòp paj li anba Profil. Onglet Istwa a kenbe istwa ou swiv yo.",
             "ask": "Ki kote mwen jwenn istwa pou yon sèl reyalite?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Kote sous yo ye",
             "body": "Yon sèl ekran pou tout piblikasyon ou chwazi yo.",
             "steps": {
-              "0": "Pou ou, apre sa Paramèt, apre sa Piblikasyon.",
+              "0": "Pou ou, apre sa Profil, apre sa Piblikasyon.",
               "1": "\"Pa prefere\" nan meni ••• yon atik la mache imedyatman, ak Anile. Piblikasyon an parèt apre sa nan Piblikasyon."
             },
             "ask": "Ki kote m jere ki sous mwen wè?"
@@ -2329,9 +2329,9 @@
             "headline": "Twa kote pou gade",
             "body": "Sa ou kache yo nan twa kote.",
             "steps": {
-              "0": "Mo ak bagay ou kache yo: Pou ou, Paramèt, Chanjman nan pwofil ou.",
+              "0": "Mo ak bagay ou kache yo: Pou ou, Profil, Chanjman nan pwofil ou.",
               "1": "Sijè ou wè mwens yo: louvri yon reyalite, apre sa Sijè, apre sa Montre mwens nan.",
-              "2": "Piblikasyon ou make kòm Pa prefere yo: Pou ou, Paramèt, Piblikasyon."
+              "2": "Piblikasyon ou make kòm Pa prefere yo: Pou ou, Profil, Piblikasyon."
             },
             "ask": "Ki kote m ka wè tout bagay mwen filtre?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Epi pifò bagay ka retire",
-            "body": "Pou wè chanjman ou yo, louvri Pou ou, apre sa Paramèt, apre sa Chanjman nan pwofil ou.",
+            "body": "Pou wè chanjman ou yo, louvri Pou ou, apre sa Profil, apre sa Chanjman nan pwofil ou.",
             "beforeAfter": {
               "before": "Montre plis yon sijè, Montre mwens nan, yon nouvo sijè oswa yon filtre ki retire: peze Anile epi li retounen jan li te ye a.",
               "after": "Efase oswa mete yon reyalite ajou pa ka anile. Mera avèti ou anvan."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Ki kote jounal chanjman an ye",
-            "body": "Louvri Pou ou, apre sa Paramèt, apre sa Chanjman nan pwofil ou. Dènye chanjman an parèt premye. Peze Anile pou defè yonn. Gade isit la si fil ou kòmanse sanble pa bon.",
+            "body": "Louvri Pou ou, apre sa Profil, apre sa Chanjman nan pwofil ou. Dènye chanjman an parèt premye. Peze Anile pou defè yonn. Gade isit la si fil ou kòmanse sanble pa bon.",
             "ask": "Kijan pou m wè ki bagay ki ap chanje pwofil mwen?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Sovgade",
       "stats": "Aktivite",
       "inbox": "Bwat",
-      "aboutYou": "Sou ou",
       "config": "Paramèt"
     },
     "pillA11y": "{{label}}, {{index}} sou {{count}}",

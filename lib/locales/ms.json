@@ -1921,7 +1921,7 @@
             "steps": {
               "0": "Anda bercakap dengan Mera dan ia mendengar perkara yang kekal.",
               "1": "Anda beritahunya terus: \"Saya berpindah ke Lisbon.\"",
-              "2": "Anda sendiri menambah atau membuang topik dalam Untuk anda, di bawah Tentang anda."
+              "2": "Anda sendiri menambah atau membuang topik dalam Untuk anda, di bawah Profil."
             }
           },
           "to-topics": {
@@ -1946,7 +1946,7 @@
           },
           "importance": {
             "headline": "Ada fakta yang lebih penting daripada yang lain",
-            "body": "Buka Untuk anda, kemudian Tentang anda, dan ketik satu fakta. Di bawah Tetapan, Tunjukkan menetapkan berapa banyak berita tentangnya yang anda lihat. Menu di bahagian atas menyunting atau membuangnya. Cuba tahap yang lebih rendah sebelum anda membuangnya.",
+            "body": "Buka Untuk anda, kemudian Profil, dan ketik satu fakta. Di bawah Tetapan, Tunjukkan menetapkan berapa banyak berita tentangnya yang anda lihat. Menu di bahagian atas menyunting atau membuangnya. Cuba tahap yang lebih rendah sebelum anda membuangnya.",
             "ask": "Bagaimana saya menukar tahap kepentingan salah satu fakta saya?"
           },
           "your-profile": {
@@ -1993,7 +1993,7 @@
         "slides": {
           "two-lists": {
             "headline": "Satu Suapan",
-            "body": "Suapan menunjukkan cerita yang dipilih Mera untuk anda, yang paling relevan di bahagian atas. Setiap fakta mempunyai halamannya sendiri di bawah Tentang anda. Tab Cerita menyimpan cerita yang anda ikuti.",
+            "body": "Suapan menunjukkan cerita yang dipilih Mera untuk anda, yang paling relevan di bahagian atas. Setiap fakta mempunyai halamannya sendiri di bawah Profil. Tab Cerita menyimpan cerita yang anda ikuti.",
             "ask": "Di mana saya boleh mencari cerita untuk satu fakta?"
           },
           "nothing-removed": {
@@ -2227,7 +2227,7 @@
             "headline": "Di mana sumber berada",
             "body": "Satu skrin untuk setiap penerbitan yang anda pilih.",
             "steps": {
-              "0": "Untuk anda, kemudian Tetapan, kemudian Penerbitan.",
+              "0": "Untuk anda, kemudian Profil, kemudian Penerbitan.",
               "1": "\"Tidak diutamakan\" dalam menu ••• sesuatu artikel berkesan serta-merta, dengan Buat asal. Penerbitan itu kemudian dipaparkan dalam Penerbitan."
             },
             "ask": "Di mana saya mengurus sumber mana yang saya lihat?"
@@ -2284,9 +2284,9 @@
             "headline": "Tiga tempat untuk dilihat",
             "body": "Perkara yang anda tapis disimpan di tiga tempat.",
             "steps": {
-              "0": "Perkataan dan perkara yang anda sembunyikan: Untuk anda, Tetapan, Perubahan pada profil anda.",
+              "0": "Perkataan dan perkara yang anda sembunyikan: Untuk anda, Profil, Perubahan pada profil anda.",
               "1": "Topik yang anda mahu lihat kurang: buka satu fakta, kemudian Topik, kemudian Tunjuk kurang tentang.",
-              "2": "Penerbitan yang anda tandakan Tidak diutamakan: Untuk anda, Tetapan, Penerbitan."
+              "2": "Penerbitan yang anda tandakan Tidak diutamakan: Untuk anda, Profil, Penerbitan."
             },
             "ask": "Di mana saya boleh melihat semua yang saya tapis keluar?"
           },
@@ -2380,7 +2380,7 @@
           },
           "take-it-back": {
             "headline": "Dan kebanyakannya boleh dibatalkan",
-            "body": "Untuk melihat perubahan anda, buka Untuk anda, kemudian Tetapan, kemudian Perubahan pada profil anda.",
+            "body": "Untuk melihat perubahan anda, buka Untuk anda, kemudian Profil, kemudian Perubahan pada profil anda.",
             "beforeAfter": {
               "before": "Tunjuk lebih topik, Tunjuk kurang tentang, topik baharu atau penapis yang dibuang: ketik Buat asal dan ia kembali seperti asal.",
               "after": "Membuang atau mengemas kini fakta tidak boleh dibatalkan. Mera memberi amaran dahulu."
@@ -2437,7 +2437,7 @@
           },
           "the-change-log": {
             "headline": "Di mana log perubahan",
-            "body": "Buka Untuk anda, kemudian Tetapan, kemudian Perubahan pada profil anda. Perubahan terbaru di hadapan. Ketik Buat asal untuk membalikkan satu perubahan. Lihat di sini jika suapan anda mula terasa tidak betul.",
+            "body": "Buka Untuk anda, kemudian Profil, kemudian Perubahan pada profil anda. Perubahan terbaru di hadapan. Ketik Buat asal untuk membalikkan satu perubahan. Lihat di sini jika suapan anda mula terasa tidak betul.",
             "ask": "Bagaimana saya lihat apa yang telah mengubah profil saya?"
           }
         }
@@ -2826,7 +2826,6 @@
       "saved": "Disimpan",
       "stats": "Aktiviti",
       "inbox": "Peti masuk",
-      "aboutYou": "Tentang anda",
       "config": "Tetapan"
     },
     "pillA11y": "{{label}}, {{index}} daripada {{count}}",

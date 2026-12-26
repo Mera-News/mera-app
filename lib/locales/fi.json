@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Puhut Meralle, ja se kuuntelee pysyviä asioita.",
               "1": "Kerrot suoraan: \"Muutin Lissaboniin.\"",
-              "2": "Voit itse lisätä tai poistaa niitä Sinulle-sivulla kohdassa Tietoa sinusta."
+              "2": "Voit itse lisätä tai poistaa niitä Sinulle-sivulla kohdassa Profiili."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Jotkin tosiasiat ovat tärkeämpiä kuin toiset",
-            "body": "Avaa Sinulle, sitten Tietoa sinusta, ja napauta faktaa. Asetukset-osiossa Näytä-valinta määrittää, kuinka paljon sen uutisia näet. Yläreunan valikosta voit muokata tai poistaa sen. Kokeile matalampaa tasoa ennen kuin poistat sen.",
+            "body": "Avaa Sinulle, sitten Profiili, ja napauta faktaa. Asetukset-osiossa Näytä-valinta määrittää, kuinka paljon sen uutisia näet. Yläreunan valikosta voit muokata tai poistaa sen. Kokeile matalampaa tasoa ennen kuin poistat sen.",
             "ask": "Miten muutan jonkin tosiasiani tärkeyttä?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Yksi syöte",
-            "body": "Syötteessä näkyvät jutut, jotka Mera on valinnut sinulle, tärkeimmät ylimpänä. Jokaisella faktalla on oma sivunsa kohdassa Tietoa sinusta. Jutut-välilehdellä ovat seuraamasi jutut.",
+            "body": "Syötteessä näkyvät jutut, jotka Mera on valinnut sinulle, tärkeimmät ylimpänä. Jokaisella faktalla on oma sivunsa kohdassa Profiili. Jutut-välilehdellä ovat seuraamasi jutut.",
             "ask": "Mistä löydän yhden faktan jutut?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Missä lähteet ovat",
             "body": "Yksi näkymä kaikille valitsemillesi julkaisuille.",
             "steps": {
-              "0": "Sinulle, sitten Asetukset, sitten Julkaisut.",
+              "0": "Sinulle, sitten Profiili, sitten Julkaisut.",
               "1": "Artikkelin ••• -valikon kohta \"Ei suosikki\" toimii heti, ja sen voi kumota napauttamalla Kumoa. Julkaisu näkyy sen jälkeen kohdassa Julkaisut."
             },
             "ask": "Mistä hallitsen, mitä lähteitä näen?"
@@ -2329,9 +2329,9 @@
             "headline": "Kolme paikkaa katsoa",
             "body": "Piilottamasi asiat löytyvät kolmesta paikasta.",
             "steps": {
-              "0": "Piilottamasi sanat ja asiat: Sinulle, Asetukset, Muutokset profiilissasi.",
+              "0": "Piilottamasi sanat ja asiat: Sinulle, Profiili, Muutokset profiilissasi.",
               "1": "Aiheet, joita näet vähemmän: avaa fakta, sitten Aiheet, sitten Näytä vähemmän aiheesta.",
-              "2": "Julkaisut, jotka merkitsit kohtaan Ei suosikki: Sinulle, Asetukset, Julkaisut."
+              "2": "Julkaisut, jotka merkitsit kohtaan Ei suosikki: Sinulle, Profiili, Julkaisut."
             },
             "ask": "Mistä näen kaiken, mitä olen suodattanut pois?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Suurimman osan voi myös perua",
-            "body": "Nähdäksesi muutoksesi avaa Sinulle, sitten Asetukset, sitten Muutokset profiilissasi.",
+            "body": "Nähdäksesi muutoksesi avaa Sinulle, sitten Profiili, sitten Muutokset profiilissasi.",
             "beforeAfter": {
               "before": "Näytä enemmän aiheesta, Näytä vähemmän aiheesta, uusi aihe tai poistettu suodatin: napauta Kumoa, ja se palautuu entiselleen.",
               "after": "Faktan poistamista tai päivittämistä ei voi kumota. Mera varoittaa sinua ensin."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Missä muutoslokki on",
-            "body": "Avaa Sinulle, sitten Asetukset, sitten Muutokset profiilissasi. Uusin muutos on ensimmäisenä. Napauta Kumoa, jos haluat perua yhden muutoksen. Katso tänne, jos syötteesi alkaa tuntua väärältä.",
+            "body": "Avaa Sinulle, sitten Profiili, sitten Muutokset profiilissasi. Uusin muutos on ensimmäisenä. Napauta Kumoa, jos haluat perua yhden muutoksen. Katso tänne, jos syötteesi alkaa tuntua väärältä.",
             "ask": "Miten näen, mikä on muuttanut profiiliani?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Tallennetut",
       "stats": "Toiminta",
       "inbox": "Saapuneet",
-      "aboutYou": "Tietoa sinusta",
       "config": "Asetukset"
     },
     "pillA11y": "{{label}}, {{index}} / {{count}}",

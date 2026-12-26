@@ -1841,7 +1841,7 @@
             "steps": {
               "0": "Je praat met Mera en het luistert naar de duurzame bits.",
               "1": "Je zegt het ronduit: 'Ik ben naar Lissabon verhuisd.'",
-              "2": "Je voegt ze zelf toe of verwijdert ze in Voor jou, onder Over jou."
+              "2": "Je voegt ze zelf toe of verwijdert ze in Voor jou, onder Profiel."
             }
           },
           "to-topics": {
@@ -1866,7 +1866,7 @@
           },
           "importance": {
             "headline": "Sommige feiten zijn belangrijker dan andere",
-            "body": "Open Voor jou, dan Over jou, en tik op een feit. Onder Instellingen bepaalt Toon hoeveel nieuws je ervan ziet. Het menu bovenaan past het aan of verwijdert het. Probeer een lager niveau voordat je het verwijdert.",
+            "body": "Open Voor jou, dan Profiel, en tik op een feit. Onder Instellingen bepaalt Toon hoeveel nieuws je ervan ziet. Het menu bovenaan past het aan of verwijdert het. Probeer een lager niveau voordat je het verwijdert.",
             "ask": "Hoe wijzig ik hoe belangrijk één van mijn feiten is?"
           },
           "your-profile": {
@@ -1913,7 +1913,7 @@
         "slides": {
           "two-lists": {
             "headline": "Eén Feed",
-            "body": "De Feed toont de verhalen die Mera voor jou heeft gekozen, de meest relevante bovenaan. Elk feit heeft zijn eigen pagina onder Over jou. Het tabblad Verhalen bevat de verhalen die je volgt.",
+            "body": "De Feed toont de verhalen die Mera voor jou heeft gekozen, de meest relevante bovenaan. Elk feit heeft zijn eigen pagina onder Profiel. Het tabblad Verhalen bevat de verhalen die je volgt.",
             "ask": "Waar vind ik de verhalen voor één feit?"
           },
           "nothing-removed": {
@@ -2147,7 +2147,7 @@
             "headline": "Waar bronnen leven",
             "body": "Eén scherm voor elke publicatie die je hebt gekozen.",
             "steps": {
-              "0": "Voor jou, dan Instellingen, dan Publicaties.",
+              "0": "Voor jou, dan Profiel, dan Publicaties.",
               "1": "\"Liever niet\" in het ••• menu van een artikel werkt meteen, met Ongedaan maken. De publicatie staat daarna in Publicaties."
             },
             "ask": "Waar beheer ik welke bronnen ik zie?"
@@ -2204,9 +2204,9 @@
             "headline": "Drie plekken om te kijken",
             "body": "Wat je hebt tegengehouden staat op drie plekken.",
             "steps": {
-              "0": "Woorden en dingen die je hebt verborgen: Voor jou, Instellingen, Wijzigingen in je profiel.",
+              "0": "Woorden en dingen die je hebt verborgen: Voor jou, Profiel, Wijzigingen in je profiel.",
               "1": "Onderwerpen die je minder ziet: open een feit, dan Onderwerpen, dan Minder van.",
-              "2": "Publicaties die je als Liever niet hebt gemarkeerd: Voor jou, Instellingen, Publicaties."
+              "2": "Publicaties die je als Liever niet hebt gemarkeerd: Voor jou, Profiel, Publicaties."
             },
             "ask": "Waar kan ik alles zien wat ik heb gefilterd?"
           },
@@ -2300,7 +2300,7 @@
           },
           "take-it-back": {
             "headline": "En de meeste kunnen teruggenomen worden",
-            "body": "Om je wijzigingen te zien, open je Voor jou, dan Instellingen, dan Wijzigingen in je profiel.",
+            "body": "Om je wijzigingen te zien, open je Voor jou, dan Profiel, dan Wijzigingen in je profiel.",
             "beforeAfter": {
               "before": "Meer van een onderwerp tonen, Minder van, een nieuw onderwerp of een verwijderd filter: tik op Ongedaan maken en het gaat terug zoals het was.",
               "after": "Een feit verwijderen of bijwerken kan niet ongedaan worden gemaakt. Mera waarschuwt je eerst."
@@ -2357,7 +2357,7 @@
           },
           "the-change-log": {
             "headline": "Waar het wijzigingslog staat",
-            "body": "Open Voor jou, dan Instellingen, dan Wijzigingen in je profiel. De nieuwste wijziging staat bovenaan. Tik op Ongedaan maken om er een terug te draaien. Kijk hier als je Feed verkeerd aanvoelt.",
+            "body": "Open Voor jou, dan Profiel, dan Wijzigingen in je profiel. De nieuwste wijziging staat bovenaan. Tik op Ongedaan maken om er een terug te draaien. Kijk hier als je Feed verkeerd aanvoelt.",
             "ask": "Hoe zie ik wat mijn profiel verandert?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Opgeslagen",
       "stats": "Activiteit",
       "inbox": "Inbox",
-      "aboutYou": "Over jou",
       "config": "Instellingen"
     },
     "pillA11y": "{{label}}, {{index}} van {{count}}",

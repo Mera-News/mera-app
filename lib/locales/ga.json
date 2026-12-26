@@ -2113,7 +2113,7 @@
             "steps": {
               "0": "Labhraíonn tú le Mera agus éisteann sé leis na píosaí buana.",
               "1": "Insíonn tú dó go díreach: \"Bhog mé go Lisboa.\"",
-              "2": "Cuireann tú leo nó baineann tú díobh iad féin ar an scáileán Duitse, faoi Fhút féin."
+              "2": "Cuireann tú leo nó baineann tú díobh iad féin ar an scáileán Duitse, faoi Próifíl."
             }
           },
           "to-topics": {
@@ -2138,7 +2138,7 @@
           },
           "importance": {
             "headline": "Tá roinnt fíricí níos tábhachtaí ná cinn eile",
-            "body": "Oscail Duitse, ansin Fút féin, agus tapáil fíric. Faoi Cumraíocht, socraíonn Taispeáin dom cé mhéad de na scéalta a fheiceann tú. Déanann an roghchlár ag barr an scáileáin é a chur in eagar nó a bhaint. Bain triail as leibhéal níos ísle sula mbainfidh tú é.",
+            "body": "Oscail Duitse, ansin Próifíl, agus tapáil fíric. Faoi Cumraíocht, socraíonn Taispeáin dom cé mhéad de na scéalta a fheiceann tú. Déanann an roghchlár ag barr an scáileáin é a chur in eagar nó a bhaint. Bain triail as leibhéal níos ísle sula mbainfidh tú é.",
             "ask": "Conas a athraím cé chomh tábhachtach is atá ceann de mo fhíricí?"
           },
           "your-profile": {
@@ -2185,7 +2185,7 @@
         "slides": {
           "two-lists": {
             "headline": "Sruth amháin",
-            "body": "Taispeánann an tSruth na scéalta a roghnaigh Mera duit, na cinn is ábhartha ag an mbarr. Tá leathanach ar leith ag gach fíric faoi Fút féin. Coinníonn an cluaisín Scéalta na scéalta a leanann tú.",
+            "body": "Taispeánann an tSruth na scéalta a roghnaigh Mera duit, na cinn is ábhartha ag an mbarr. Tá leathanach ar leith ag gach fíric faoi Próifíl. Coinníonn an cluaisín Scéalta na scéalta a leanann tú.",
             "ask": "Cá bhfaighim na scéalta do fhíric amháin?"
           },
           "nothing-removed": {
@@ -2419,7 +2419,7 @@
             "headline": "Cá bhfuil foinsí",
             "body": "Scáileán amháin do gach foilsitheoir a roghnaigh tú.",
             "steps": {
-              "0": "Duitse, ansin Cumraíocht, ansin Foilseacháin.",
+              "0": "Duitse, ansin Próifíl, ansin Foilseacháin.",
               "1": "Oibríonn \"Níor fhearr leat\" i roghchlár ••• an ailt láithreach, le Cealaigh. Taispeánann an foilseachán ansin i bhFoilseacháin."
             },
             "ask": "Cá bhfeicim cé na foinsí a fheicim a bhainistiú?"
@@ -2476,9 +2476,9 @@
             "headline": "Trí áit le breathnú",
             "body": "Tá an rud a choinníonn tú siar in trí áit.",
             "steps": {
-              "0": "Focail agus rudaí a d'fholaigh tú: Duitse, Cumraíocht, Athruithe ar do phróifíl.",
+              "0": "Focail agus rudaí a d'fholaigh tú: Duitse, Próifíl, Athruithe ar do phróifíl.",
               "1": "Topaicí a fheiceann tú níos lú de: oscail fíric, ansin Topaicí, ansin Taispeáin níos lú de.",
-              "2": "Foilseacháin a mharcáil tú Níor fhearr leat: Duitse, Cumraíocht, Foilseacháin."
+              "2": "Foilseacháin a mharcáil tú Níor fhearr leat: Duitse, Próifíl, Foilseacháin."
             },
             "ask": "Cá bhfeicim gach rud a scag mé amach?"
           },
@@ -2572,7 +2572,7 @@
           },
           "take-it-back": {
             "headline": "Agus is féidir an chuid is mó de a chúlghairm",
-            "body": "Chun d'athruithe a fheiceáil, oscail Duitse, ansin Cumraíocht, ansin Athruithe ar do phróifíl.",
+            "body": "Chun d'athruithe a fheiceáil, oscail Duitse, ansin Próifíl, ansin Athruithe ar do phróifíl.",
             "beforeAfter": {
               "before": "Feic níos mó d'ábhar, Taispeáin níos lú de, topaic nua nó scagaire bainte: tapáil Cealaigh agus filleann sé mar a bhí.",
               "after": "Ní féidir fíric a scriosadh nó a nuashonrú a chealú. Tugann Mera rabhadh duit roimh ré."
@@ -2629,7 +2629,7 @@
           },
           "the-change-log": {
             "headline": "Cá bhfuil logchomhad na n-athruithe",
-            "body": "Oscail Duitse, ansin Cumraíocht, ansin Athruithe ar do phróifíl. Is é an t-athrú is nuaí atá ar an gcéad dul síos. Tapáil Cealaigh chun ceann a chur ar ais. Breathnaigh anseo má thosaíonn do shruth ag mothú mícheart.",
+            "body": "Oscail Duitse, ansin Próifíl, ansin Athruithe ar do phróifíl. Is é an t-athrú is nuaí atá ar an gcéad dul síos. Tapáil Cealaigh chun ceann a chur ar ais. Breathnaigh anseo má thosaíonn do shruth ag mothú mícheart.",
             "ask": "Conas a fheicim cad atá ag athrú mo phróifíle?"
           }
         }
@@ -3038,7 +3038,6 @@
       "saved": "Sábháilte",
       "stats": "Gníomhaíocht",
       "inbox": "Ionchas",
-      "aboutYou": "Fút féin",
       "config": "Cumraíocht"
     },
     "pillA11y": "{{label}}, {{index}} as {{count}}",

@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Flet me Mera dhe ajo dëgjon pjesët e qëndrueshme.",
               "1": "Ia thua drejtpërdrejt: \"U zhvendosa në Lisbonë.\"",
-              "2": "Ti i shton ose i heq vetë te Për ty, nën Rreth teje."
+              "2": "Ti i shton ose i heq vetë te Për ty, nën Profilin."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Disa fakte kanë më shumë peshë se të tjerat",
-            "body": "Hap Për ty, pastaj Rreth teje, dhe prek një fakt. Te Cilësimet, Shfaq përcakton sa nga lajmet e tij sheh. Menuja lart e redakton ose e heq. Provo një nivel më të ulët para se ta heqësh.",
+            "body": "Hap Për ty, pastaj Profilin, dhe prek një fakt. Te Cilësimet, Shfaq përcakton sa nga lajmet e tij sheh. Menuja lart e redakton ose e heq. Provo një nivel më të ulët para se ta heqësh.",
             "ask": "Si ndryshoj sa e rëndësishëm është një nga faktet e mia?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Lajmet në një vend",
-            "body": "Lajme tregon historitë që Mera zgjodhi për ty, më të lidhurat lart. Çdo fakt ka faqen e vet nën Rreth teje. Skeda Histori mban historitë që ndjek.",
+            "body": "Lajme tregon historitë që Mera zgjodhi për ty, më të lidhurat lart. Çdo fakt ka faqen e vet nën Profilin. Skeda Histori mban historitë që ndjek.",
             "ask": "Ku gjej historitë për një fakt?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Ku jetojnë burimet",
             "body": "Një ekran për çdo botues që ke zgjedhur.",
             "steps": {
-              "0": "Për ty, pastaj Cilësimet, pastaj Botimet.",
+              "0": "Për ty, pastaj Profili, pastaj Botimet.",
               "1": "\"Jo e preferuar\" te menuja ••• e një artikulli funksionon menjëherë, me Anulo. Botimi shfaqet më pas te Botimet."
             },
             "ask": "Ku menaxhoj cilët burime shoh?"
@@ -2329,9 +2329,9 @@
             "headline": "Tre vende për të parë",
             "body": "Ajo që ke mbajtur larg është në tre vende.",
             "steps": {
-              "0": "Fjalë dhe gjëra të fshehura: Për ty, Cilësimet, Ndryshimet në profilin tënd.",
+              "0": "Fjalë dhe gjëra të fshehura: Për ty, Profili, Ndryshimet në profilin tënd.",
               "1": "Temat që sheh më pak: hap një fakt, pastaj Temat, pastaj Shfaq më pak nga.",
-              "2": "Botimet e shënuara Jo e preferuar: Për ty, Cilësimet, Botimet."
+              "2": "Botimet e shënuara Jo e preferuar: Për ty, Profili, Botimet."
             },
             "ask": "Ku mund të shoh gjithçka që kam filtruar?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Dhe shumica e tyre mund të kthehen mbrapsht",
-            "body": "Për të parë ndryshimet e tua, hap Për ty, pastaj Cilësimet, pastaj Ndryshimet në profilin tënd.",
+            "body": "Për të parë ndryshimet e tua, hap Për ty, pastaj Profilin, pastaj Ndryshimet në profilin tënd.",
             "beforeAfter": {
               "before": "Shiko më shumë nga, Shfaq më pak nga, një temë e re ose një filtër i hequr: prek Anulo dhe kthehet si ishte.",
               "after": "Fshirja ose përditësimi i një fakti nuk mund të anulohet. Mera të paralajmëron së pari."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Ku është regjistri i ndryshimeve",
-            "body": "Hap Për ty, pastaj Cilësimet, pastaj Ndryshimet në profilin tënd. Ndryshimi më i ri është i pari. Prek Anulo për ta kthyer një. Shiko këtu nëse lajmet e tua fillojnë të duken gabim.",
+            "body": "Hap Për ty, pastaj Profilin, pastaj Ndryshimet në profilin tënd. Ndryshimi më i ri është i pari. Prek Anulo për ta kthyer një. Shiko këtu nëse lajmet e tua fillojnë të duken gabim.",
             "ask": "Si shoh çfarë ka ndryshuar profilin tim?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Të ruajtura",
       "stats": "Aktiviteti",
       "inbox": "Kutia hyrëse",
-      "aboutYou": "Rreth teje",
       "config": "Cilësimet"
     },
     "pillA11y": "{{label}}, {{index}} nga {{count}}",

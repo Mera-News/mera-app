@@ -1841,7 +1841,7 @@
             "steps": {
               "0": "Du sprichst mit Mera und es hört auf die dauerhaften Bits.",
               "1": "Du sagst es offen: 'Ich bin nach Lissabon gezogen.'",
-              "2": "Du fügst sie selbst hinzu oder entfernst sie unter Für dich bei Über dich."
+              "2": "Du fügst sie selbst hinzu oder entfernst sie unter Für dich bei Profil."
             }
           },
           "to-topics": {
@@ -1866,7 +1866,7 @@
           },
           "importance": {
             "headline": "Einige Fakten sind wichtiger als andere",
-            "body": "Öffne Für dich, dann Über dich, und tippe auf einen Fakt. Unter Einstellungen bestimmst du mit Zeigen, wie viele Nachrichten dazu du siehst. Das Menü oben bearbeitet oder entfernt ihn. Probier zuerst eine niedrigere Stufe, bevor du ihn entfernst.",
+            "body": "Öffne Für dich, dann Profil, und tippe auf einen Fakt. Unter Einstellungen bestimmst du mit Zeigen, wie viele Nachrichten dazu du siehst. Das Menü oben bearbeitet oder entfernt ihn. Probier zuerst eine niedrigere Stufe, bevor du ihn entfernst.",
             "ask": "Wie ändere ich, wie wichtig einer meiner Fakten ist?"
           },
           "your-profile": {
@@ -1913,7 +1913,7 @@
         "slides": {
           "two-lists": {
             "headline": "Eine Nachrichtenliste",
-            "body": "Nachrichten zeigt dir die Geschichten, die Mera für dich ausgesucht hat, die wichtigsten ganz oben. Jeder Fakt hat unter Über dich seine eigene Seite. Der Reiter Geschichten enthält die Geschichten, denen du folgst.",
+            "body": "Nachrichten zeigt dir die Geschichten, die Mera für dich ausgesucht hat, die wichtigsten ganz oben. Jeder Fakt hat unter Profil seine eigene Seite. Der Reiter Geschichten enthält die Geschichten, denen du folgst.",
             "ask": "Wo finde ich die Geschichten zu einem Fakt?"
           },
           "nothing-removed": {
@@ -2147,7 +2147,7 @@
             "headline": "Wo Quellen leben",
             "body": "Ein Bildschirm für jede Veröffentlichung, die du ausgewählt hast.",
             "steps": {
-              "0": "Für dich, dann Einstellungen, dann Publikationen.",
+              "0": "Für dich, dann Profil, dann Publikationen.",
               "1": "„Nicht bevorzugt“ im Menü ••• eines Artikels wirkt sofort, mit Rückgängig. Die Publikation erscheint danach unter Publikationen."
             },
             "ask": "Wo verwalte ich, welche Quellen ich sehe?"
@@ -2204,9 +2204,9 @@
             "headline": "Drei Orte zum Nachschauen",
             "body": "Was du zurückhältst, steht an drei Orten.",
             "steps": {
-              "0": "Wörter und Dinge, die du versteckt hast: Für dich, Einstellungen, Änderungen an deinem Profil.",
+              "0": "Wörter und Dinge, die du versteckt hast: Für dich, Profil, Änderungen an deinem Profil.",
               "1": "Themen, die du seltener siehst: Öffne einen Fakt, dann Themen, dann Weniger anzeigen von.",
-              "2": "Publikationen, die du als Nicht bevorzugt markiert hast: Für dich, Einstellungen, Publikationen."
+              "2": "Publikationen, die du als Nicht bevorzugt markiert hast: Für dich, Profil, Publikationen."
             },
             "ask": "Wo kann ich alles sehen, das ich gefiltert habe?"
           },
@@ -2300,7 +2300,7 @@
           },
           "take-it-back": {
             "headline": "Und die meisten davon können zurückgenommen werden",
-            "body": "Um deine Änderungen zu sehen, öffne Für dich, dann Einstellungen, dann Änderungen an deinem Profil.",
+            "body": "Um deine Änderungen zu sehen, öffne Für dich, dann Profil, dann Änderungen an deinem Profil.",
             "beforeAfter": {
               "before": "Mehr von einem Thema anzeigen, Weniger anzeigen von, ein neues Thema oder ein entfernter Filter: Tippe auf Rückgängig, und alles ist wieder so wie vorher.",
               "after": "Das Löschen oder Ändern eines Fakts lässt sich nicht rückgängig machen. Mera warnt dich vorher."
@@ -2357,7 +2357,7 @@
           },
           "the-change-log": {
             "headline": "Wo du das Änderungsprotokoll findest",
-            "body": "Öffne Für dich, dann Einstellungen, dann Änderungen an deinem Profil. Die neueste Änderung steht oben. Tippe auf Rückgängig, um eine zurückzunehmen. Schau hier nach, wenn sich deine Nachrichten falsch anfühlen.",
+            "body": "Öffne Für dich, dann Profil, dann Änderungen an deinem Profil. Die neueste Änderung steht oben. Tippe auf Rückgängig, um eine zurückzunehmen. Schau hier nach, wenn sich deine Nachrichten falsch anfühlen.",
             "ask": "Wie sehe ich was mein Profil ändert gewesen?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Gespeichert",
       "stats": "Aktivität",
       "inbox": "Posteingang",
-      "aboutYou": "Über dich",
       "config": "Einstellungen"
     },
     "pillA11y": "{{label}}, {{index}} von {{count}}",

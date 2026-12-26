@@ -1819,7 +1819,7 @@
             "steps": {
               "0": "Bạn nói chuyện với Mera và nó nghe những phần bền vững.",
               "1": "Bạn nói rõ ràng: 'Tôi chuyển đến Lisbon.'",
-              "2": "Bạn tự thêm hoặc xóa chúng trong Dành cho bạn, ở mục Về bạn."
+              "2": "Bạn tự thêm hoặc xóa chúng trong Dành cho bạn, ở mục Hồ sơ."
             }
           },
           "to-topics": {
@@ -1844,7 +1844,7 @@
           },
           "importance": {
             "headline": "Một số thông tin quan trọng hơn những thông tin khác",
-            "body": "Mở Dành cho bạn, rồi Về bạn, và nhấn vào một dữ kiện. Trong Cấu hình, Hiển thị sẽ đặt mức độ tin tức về nó mà bạn thấy. Menu ở trên cùng dùng để chỉnh sửa hoặc xóa dữ kiện. Hãy thử mức thấp hơn trước khi xóa.",
+            "body": "Mở Dành cho bạn, rồi Hồ sơ, và nhấn vào một dữ kiện. Trong Cấu hình, Hiển thị sẽ đặt mức độ tin tức về nó mà bạn thấy. Menu ở trên cùng dùng để chỉnh sửa hoặc xóa dữ kiện. Hãy thử mức thấp hơn trước khi xóa.",
             "ask": "Làm thế nào để tôi thay đổi mức độ quan trọng của một trong những thông tin của tôi?"
           },
           "your-profile": {
@@ -1891,7 +1891,7 @@
         "slides": {
           "two-lists": {
             "headline": "Một bảng tin",
-            "body": "Bảng tin hiển thị các câu chuyện Mera chọn cho bạn, phù hợp nhất ở phía trên. Mỗi dữ kiện có trang riêng trong Về bạn. Thẻ Câu chuyện giữ những câu chuyện bạn theo dõi.",
+            "body": "Bảng tin hiển thị các câu chuyện Mera chọn cho bạn, phù hợp nhất ở phía trên. Mỗi dữ kiện có trang riêng trong Hồ sơ. Thẻ Câu chuyện giữ những câu chuyện bạn theo dõi.",
             "ask": "Tôi tìm câu chuyện của một dữ kiện ở đâu?"
           },
           "nothing-removed": {
@@ -2125,7 +2125,7 @@
             "headline": "Nơi các nguồn sống",
             "body": "Một màn hình cho mọi nguồn bạn đã chọn.",
             "steps": {
-              "0": "Dành cho bạn, rồi Cấu hình, rồi Nguồn tin.",
+              "0": "Dành cho bạn, rồi Hồ sơ, rồi Nguồn tin.",
               "1": "\"Không hiển thị\" trong menu ••• của một bài viết có hiệu lực ngay, kèm Hoàn tác. Nguồn tin đó sau đó sẽ xuất hiện trong Nguồn tin."
             },
             "ask": "Tôi quản lý những nguồn nào tôi thấy ở đâu?"
@@ -2182,9 +2182,9 @@
             "headline": "Ba nơi để xem",
             "body": "Những gì bạn đã lọc ra nằm ở ba nơi.",
             "steps": {
-              "0": "Từ và nội dung bạn đã ẩn: Dành cho bạn, Cấu hình, Thay đổi đối với hồ sơ của bạn.",
+              "0": "Từ và nội dung bạn đã ẩn: Dành cho bạn, Hồ sơ, Thay đổi đối với hồ sơ của bạn.",
               "1": "Chủ đề bạn muốn thấy ít hơn: mở một dữ kiện, rồi Chủ đề, rồi Hiện ít hơn về.",
-              "2": "Nguồn tin bạn đánh dấu Không hiển thị: Dành cho bạn, Cấu hình, Nguồn tin."
+              "2": "Nguồn tin bạn đánh dấu Không hiển thị: Dành cho bạn, Hồ sơ, Nguồn tin."
             },
             "ask": "Nơi tôi có thể thấy mọi thứ tôi đã lọc ra?"
           },
@@ -2278,7 +2278,7 @@
           },
           "take-it-back": {
             "headline": "Và hầu hết nó có thể được lấy lại",
-            "body": "Để xem các thay đổi của bạn, mở Dành cho bạn, rồi Cấu hình, rồi Thay đổi đối với hồ sơ của bạn.",
+            "body": "Để xem các thay đổi của bạn, mở Dành cho bạn, rồi Hồ sơ, rồi Thay đổi đối với hồ sơ của bạn.",
             "beforeAfter": {
               "before": "Hiện nhiều hơn về, Hiện ít hơn về, một chủ đề mới hoặc một bộ lọc đã xóa: nhấn Hoàn tác và mọi thứ quay lại như cũ.",
               "after": "Việc xóa hoặc cập nhật một dữ kiện không thể hoàn tác. Mera sẽ cảnh báo bạn trước."
@@ -2335,7 +2335,7 @@
           },
           "the-change-log": {
             "headline": "Nhật ký thay đổi nằm ở đâu",
-            "body": "Mở Dành cho bạn, rồi Cấu hình, rồi Thay đổi đối với hồ sơ của bạn. Thay đổi mới nhất nằm trên cùng. Nhấn Hoàn tác để đảo ngược một thay đổi. Hãy xem ở đây nếu bảng tin của bạn bắt đầu thấy không đúng.",
+            "body": "Mở Dành cho bạn, rồi Hồ sơ, rồi Thay đổi đối với hồ sơ của bạn. Thay đổi mới nhất nằm trên cùng. Nhấn Hoàn tác để đảo ngược một thay đổi. Hãy xem ở đây nếu bảng tin của bạn bắt đầu thấy không đúng.",
             "ask": "Làm thế nào để tôi thấy những gì thay đổi hồ sơ của tôi?"
           }
         }
@@ -2854,7 +2854,6 @@
       "saved": "Đã lưu",
       "stats": "Hoạt động",
       "inbox": "Hộp thư",
-      "aboutYou": "Về bạn",
       "config": "Cấu hình"
     },
     "pillA11y": "{{label}}, {{index}} trên {{count}}",

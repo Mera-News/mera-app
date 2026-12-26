@@ -1882,7 +1882,7 @@
             "steps": {
               "0": "Você fala com Mera e ele ouve as partes duráveis.",
               "1": "Você diz claramente: 'Mudei para Lisboa.'",
-              "2": "Você mesmo adiciona ou remove em Para você, em Sobre você."
+              "2": "Você mesmo adiciona ou remove em Para você, em Perfil."
             }
           },
           "to-topics": {
@@ -1907,7 +1907,7 @@
           },
           "importance": {
             "headline": "Alguns fatos importam mais que outros",
-            "body": "Abra Para você, depois Sobre você, e toque em um fato. Em Ajustes, Mostrar define quanto das notícias dele você vê. O menu no topo edita ou remove o fato. Experimente um nível mais baixo antes de remover.",
+            "body": "Abra Para você, depois Perfil, e toque em um fato. Em Ajustes, Mostrar define quanto das notícias dele você vê. O menu no topo edita ou remove o fato. Experimente um nível mais baixo antes de remover.",
             "ask": "Como mudo o quanto um fato meu importa?"
           },
           "your-profile": {
@@ -1954,7 +1954,7 @@
         "slides": {
           "two-lists": {
             "headline": "Um só Feed",
-            "body": "O Feed mostra as histórias que Mera escolheu para você, as mais relevantes no topo. Cada fato tem sua própria página em Sobre você. A aba Histórias guarda as histórias que você segue.",
+            "body": "O Feed mostra as histórias que Mera escolheu para você, as mais relevantes no topo. Cada fato tem sua própria página em Perfil. A aba Histórias guarda as histórias que você segue.",
             "ask": "Onde encontro as histórias de um fato?"
           },
           "nothing-removed": {
@@ -2188,7 +2188,7 @@
             "headline": "Onde fontes vivem",
             "body": "Uma tela com todas as publicações que você escolheu.",
             "steps": {
-              "0": "Para você, depois Ajustes, depois Publicações.",
+              "0": "Para você, depois Perfil, depois Publicações.",
               "1": "\"Não preferida\" no menu ••• de uma notícia funciona na hora, com Desfazer. A publicação então aparece em Publicações."
             },
             "ask": "Onde eu gerencio quais fontes vejo?"
@@ -2245,9 +2245,9 @@
             "headline": "Três lugares para olhar",
             "body": "O que você deixou de fora está em três lugares.",
             "steps": {
-              "0": "Palavras e assuntos que você ocultou: Para você, Ajustes, Mudanças no seu perfil.",
+              "0": "Palavras e assuntos que você ocultou: Para você, Perfil, Mudanças no seu perfil.",
               "1": "Temas que você vê menos: abra um fato, depois Temas, depois Mostrar menos de.",
-              "2": "Publicações marcadas como Não preferida: Para você, Ajustes, Publicações."
+              "2": "Publicações marcadas como Não preferida: Para você, Perfil, Publicações."
             },
             "ask": "Onde posso ver tudo que filtrei?"
           },
@@ -2341,7 +2341,7 @@
           },
           "take-it-back": {
             "headline": "E a maioria pode ser devolvida",
-            "body": "Para ver suas mudanças, abra Para você, depois Ajustes, depois Mudanças no seu perfil.",
+            "body": "Para ver suas mudanças, abra Para você, depois Perfil, depois Mudanças no seu perfil.",
             "beforeAfter": {
               "before": "Mostrar mais de um tópico, Mostrar menos de, um tópico novo ou um filtro removido: toque em Desfazer e tudo volta como estava.",
               "after": "Remover ou atualizar um fato não pode ser desfeito. Mera avisa você antes."
@@ -2398,7 +2398,7 @@
           },
           "the-change-log": {
             "headline": "Onde fica o registro de mudanças",
-            "body": "Abra Para você, depois Ajustes, depois Mudanças no seu perfil. A mudança mais recente fica no topo. Toque em Desfazer para reverter uma delas. Veja aqui se o seu feed começar a parecer errado.",
+            "body": "Abra Para você, depois Perfil, depois Mudanças no seu perfil. A mudança mais recente fica no topo. Toque em Desfazer para reverter uma delas. Veja aqui se o seu feed começar a parecer errado.",
             "ask": "Como vejo o que tem estado mudando meu perfil?"
           }
         }
@@ -2927,7 +2927,6 @@
       "saved": "Salvos",
       "stats": "Atividade",
       "inbox": "Caixa de entrada",
-      "aboutYou": "Sobre você",
       "config": "Ajustes"
     },
     "pillA11y": "{{label}}, {{index}} de {{count}}",

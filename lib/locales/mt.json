@@ -2113,7 +2113,7 @@
             "steps": {
               "0": "Titkellem ma' Mera u hija tisma' għall-affarijiet li jibqgħu.",
               "1": "Tgħidha b'mod dirett: \"Mort togħdija f'Lisbona.\"",
-              "2": "Int tzid jew tneħħi dawn innifsek f'Għalik, taħt Dwarek."
+              "2": "Int tzid jew tneħħi dawn innifsek f'Għalik, taħt Profil."
             }
           },
           "to-topics": {
@@ -2138,7 +2138,7 @@
           },
           "importance": {
             "headline": "Xi fatti huma aktar importanti minn oħrajn",
-            "body": "Iftaħ Għalik, imbagħad Dwarek, u ikklikkja fuq fatt. Taħt Għażliet, Uri lili tiddetermina kemm mill-aħbarijiet tiegħu tara. Il-menu fil-quċċata jibdel jew ineħħi dan. Ipprova livell aktar baxx qabel ma tneħħih.",
+            "body": "Iftaħ Għalik, imbagħad Profil, u ikklikkja fuq fatt. Taħt Għażliet, Uri lili tiddetermina kemm mill-aħbarijiet tiegħu tara. Il-menu fil-quċċata jibdel jew ineħħi dan. Ipprova livell aktar baxx qabel ma tneħħih.",
             "ask": "Kif nibdel kemm hu importanti wieħed mill-fatti tiegħi?"
           },
           "your-profile": {
@@ -2185,7 +2185,7 @@
         "slides": {
           "two-lists": {
             "headline": "Feed wieħed",
-            "body": "Il-Feed juri l-istejjer li Mera għażlet għalik, l-aktar rilevanti fil-quċċata. Kull fatt għandu paġna tiegħu taħt Dwarek. It-tab Stejjer iżomm l-istejjer li tsegwi.",
+            "body": "Il-Feed juri l-istejjer li Mera għażlet għalik, l-aktar rilevanti fil-quċċata. Kull fatt għandu paġna tiegħu taħt Profil. It-tab Stejjer iżomm l-istejjer li tsegwi.",
             "ask": "Fejn insib l-istejjer ta' fatt wieħed?"
           },
           "nothing-removed": {
@@ -2419,7 +2419,7 @@
             "headline": "Fejn jinsabu s-sorsi",
             "body": "Skrin wieħed għal kull pubblikazzjoni li għażilt.",
             "steps": {
-              "0": "Għalik, imbagħad Għażliet, imbagħad Pubblikazzjonijiet.",
+              "0": "Għalik, imbagħad Profil, imbagħad Pubblikazzjonijiet.",
               "1": "\"Mhux preferut\" fil-menu ••• ta' artikolu jaħdem minnufih, b'Ħassar. Il-pubblikazzjoni tidher imbagħad f'Pubblikazzjonijiet."
             },
             "ask": "Fejn nimmaniġġja liema sorsi nara?"
@@ -2476,9 +2476,9 @@
             "headline": "Tliet postijiet fejn tfittex",
             "body": "Dak li żomm lura jinsab f'tliet postijiet.",
             "steps": {
-              "0": "Kliem u affarijiet li moħbi: Għalik, Għażliet, Bidliet fil-profil tiegħek.",
+              "0": "Kliem u affarijiet li moħbi: Għalik, Profil, Bidliet fil-profil tiegħek.",
               "1": "Suġġetti li tara inqas minnhom: iftaħ fatt, imbagħad Suġġetti, imbagħad Uri inqas minn.",
-              "2": "Pubblikazzjonijiet immarkati bħala Mhux preferut: Għalik, Għażliet, Pubblikazzjonijiet."
+              "2": "Pubblikazzjonijiet immarkati bħala Mhux preferut: Għalik, Profil, Pubblikazzjonijiet."
             },
             "ask": "Fejn nista' nara dak kollu li ffiltrajt?"
           },
@@ -2572,7 +2572,7 @@
           },
           "take-it-back": {
             "headline": "U ħafna minnu jista' jitneħħa",
-            "body": "Biex tara l-bidliet tiegħek, iftaħ Għalik, imbagħad Għażliet, imbagħad Bidliet fil-profil tiegħek.",
+            "body": "Biex tara l-bidliet tiegħek, iftaħ Għalik, imbagħad Profil, imbagħad Bidliet fil-profil tiegħek.",
             "beforeAfter": {
               "before": "Uri aktar minn, Uri inqas minn, suġġett ġdid jew filtru mneħħi: ikklikkja Ħassar u jerġa' jsir kif kien.",
               "after": "Tneħħija jew aġġornament ta' fatt ma jistax jiġi mmexxi lura. Mera twissik qabel."
@@ -2629,7 +2629,7 @@
           },
           "the-change-log": {
             "headline": "Fejn hu r-reġistru tal-bidliet",
-            "body": "Iftaħ Għalik, imbagħad Għażliet, imbagħad Bidliet fil-profil tiegħek. L-iktar bidla ġdida tidher l-ewwel. Ikklikkja Ħassar biex tmexxi waħda lura. Ara hawn jekk il-Feed jibda jidher ħażin.",
+            "body": "Iftaħ Għalik, imbagħad Profil, imbagħad Bidliet fil-profil tiegħek. L-iktar bidla ġdida tidher l-ewwel. Ikklikkja Ħassar biex tmexxi waħda lura. Ara hawn jekk il-Feed jibda jidher ħażin.",
             "ask": "Kif nara x'qed ibiddel il-profil tiegħi?"
           }
         }
@@ -3038,7 +3038,6 @@
       "saved": "Salvati",
       "stats": "Attività",
       "inbox": "Inbox",
-      "aboutYou": "Dwarek",
       "config": "Għażliet"
     },
     "pillA11y": "{{label}}, {{index}} minn {{count}}",

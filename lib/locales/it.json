@@ -1882,7 +1882,7 @@
             "steps": {
               "0": "Tu parli a Mera e ascolta le parti durevoli.",
               "1": "Tu lo dici esplicitamente: \"Mi sono trasferito a Lisbona.\"",
-              "2": "Li aggiungi o li rimuovi tu stesso in Per te, sotto Su di te."
+              "2": "Li aggiungi o li rimuovi tu stesso in Per te, sotto Profilo."
             }
           },
           "to-topics": {
@@ -1907,7 +1907,7 @@
           },
           "importance": {
             "headline": "Alcuni fatti importano più di altri",
-            "body": "Apri Per te, poi Su di te, e tocca un fatto. In Impostazioni, Mostrami decide quante notizie su quel fatto vedi. Il menu in alto lo modifica o lo rimuove. Prova un livello più basso prima di rimuoverlo.",
+            "body": "Apri Per te, poi Profilo, e tocca un fatto. In Impostazioni, Mostrami decide quante notizie su quel fatto vedi. Il menu in alto lo modifica o lo rimuove. Prova un livello più basso prima di rimuoverlo.",
             "ask": "Come cambio quanto importante è uno dei miei fatti?"
           },
           "your-profile": {
@@ -1954,7 +1954,7 @@
         "slides": {
           "two-lists": {
             "headline": "Un'unica sezione Notizie",
-            "body": "Notizie mostra le storie che Mera ha scelto per te, le più pertinenti in alto. Ogni fatto ha una sua pagina in Su di te. La scheda Storie contiene le storie che segui.",
+            "body": "Notizie mostra le storie che Mera ha scelto per te, le più pertinenti in alto. Ogni fatto ha una sua pagina in Profilo. La scheda Storie contiene le storie che segui.",
             "ask": "Dove trovo le storie di un solo fatto?"
           },
           "nothing-removed": {
@@ -2188,7 +2188,7 @@
             "headline": "Dove vivono le fonti",
             "body": "Una schermata per ogni pubblicazione che hai scelto.",
             "steps": {
-              "0": "Per te, poi Impostazioni, poi Testate.",
+              "0": "Per te, poi Profilo, poi Testate.",
               "1": "\"Non preferita\" nel menu ••• di un articolo funziona subito, con Annulla. La testata poi compare in Testate."
             },
             "ask": "Dove gestisco quali fonti vedo?"
@@ -2245,9 +2245,9 @@
             "headline": "Tre posti in cui guardare",
             "body": "Quello che tieni lontano sta in tre posti.",
             "steps": {
-              "0": "Parole e cose nascoste: Per te, Impostazioni, Modifiche al tuo profilo.",
+              "0": "Parole e cose nascoste: Per te, Profilo, Modifiche al tuo profilo.",
               "1": "Argomenti che vedi meno: apri un fatto, poi Argomenti, poi Mostra meno di.",
-              "2": "Testate contrassegnate come Non preferita: Per te, Impostazioni, Testate."
+              "2": "Testate contrassegnate come Non preferita: Per te, Profilo, Testate."
             },
             "ask": "Dove posso vedere tutto quello che ho filtrato?"
           },
@@ -2341,7 +2341,7 @@
           },
           "take-it-back": {
             "headline": "E la maggior parte di esso può essere ripreso",
-            "body": "Per vedere le tue modifiche, apri Per te, poi Impostazioni, poi Modifiche al tuo profilo.",
+            "body": "Per vedere le tue modifiche, apri Per te, poi Profilo, poi Modifiche al tuo profilo.",
             "beforeAfter": {
               "before": "Mostra più di un argomento, Mostra meno di, un nuovo argomento o un filtro rimosso: tocca Annulla e torna com'era.",
               "after": "Eliminare o aggiornare un fatto non si può annullare. Mera ti avvisa prima."
@@ -2398,7 +2398,7 @@
           },
           "the-change-log": {
             "headline": "Dove si trova il registro delle modifiche",
-            "body": "Apri Per te, poi Impostazioni, poi Modifiche al tuo profilo. La modifica più recente è in cima. Tocca Annulla per invertirne una. Guarda qui se le tue Notizie iniziano a sembrarti sbagliate.",
+            "body": "Apri Per te, poi Profilo, poi Modifiche al tuo profilo. La modifica più recente è in cima. Tocca Annulla per invertirne una. Guarda qui se le tue Notizie iniziano a sembrarti sbagliate.",
             "ask": "Come vedo cosa è stato cambiando il mio profilo?"
           }
         }
@@ -2927,7 +2927,6 @@
       "saved": "Salvati",
       "stats": "Attività",
       "inbox": "Posta in arrivo",
-      "aboutYou": "Su di te",
       "config": "Impostazioni"
     },
     "pillA11y": "{{label}}, {{index}} di {{count}}",

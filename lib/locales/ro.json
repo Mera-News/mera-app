@@ -2015,7 +2015,7 @@
             "steps": {
               "0": "Vorbești cu Mera și ea ascultă lucrurile care rămân valabile.",
               "1": "Îi spui direct: „M-am mutat la Lisabona.”",
-              "2": "Le adaugi sau le ștergi tu, din Pentru tine, sub Despre tine."
+              "2": "Le adaugi sau le ștergi tu, din Pentru tine, sub Profil."
             }
           },
           "to-topics": {
@@ -2040,7 +2040,7 @@
           },
           "importance": {
             "headline": "Unele fapte contează mai mult decât altele",
-            "body": "Deschide Pentru tine, apoi Despre tine, și apasă pe un fapt. Sub Setări, Arată-mi stabilește cât din știrile lui vezi. Meniul de sus îl editează sau îl șterge. Încearcă un nivel mai scăzut înainte să-l ștergi.",
+            "body": "Deschide Pentru tine, apoi Profil, și apasă pe un fapt. Sub Setări, Arată-mi stabilește cât din știrile lui vezi. Meniul de sus îl editează sau îl șterge. Încearcă un nivel mai scăzut înainte să-l ștergi.",
             "ask": "Cum schimb cât de important este unul dintre faptele mele?"
           },
           "your-profile": {
@@ -2087,7 +2087,7 @@
         "slides": {
           "two-lists": {
             "headline": "Un singur Flux",
-            "body": "Fluxul arată poveștile pe care Mera le-a ales pentru tine, cele mai relevante sus. Fiecare fapt are propria pagină la Despre tine. Fila Povești ține poveștile pe care le urmărești.",
+            "body": "Fluxul arată poveștile pe care Mera le-a ales pentru tine, cele mai relevante sus. Fiecare fapt are propria pagină la Profil. Fila Povești ține poveștile pe care le urmărești.",
             "ask": "Unde găsesc poveștile pentru un singur fapt?"
           },
           "nothing-removed": {
@@ -2321,7 +2321,7 @@
             "headline": "Unde stau sursele",
             "body": "Un singur ecran pentru fiecare publicație pe care ai ales-o.",
             "steps": {
-              "0": "Pentru tine, apoi Setări, apoi Publicații.",
+              "0": "Pentru tine, apoi Profil, apoi Publicații.",
               "1": "„Nepreferat” din meniul ••• al unui articol funcționează imediat, cu Anulează. Publicația apare apoi în Publicații."
             },
             "ask": "Unde îmi gestionez sursele pe care le văd?"
@@ -2378,9 +2378,9 @@
             "headline": "Trei locuri în care să cauți",
             "body": "Ce ai ținut deoparte este în trei locuri.",
             "steps": {
-              "0": "Cuvinte și lucruri pe care le-ai ascuns: Pentru tine, Setări, Modificări ale profilului tău.",
+              "0": "Cuvinte și lucruri pe care le-ai ascuns: Pentru tine, Profil, Modificări ale profilului tău.",
               "1": "Subiecte pe care le vezi mai puțin: deschide un fapt, apoi Subiecte, apoi Arată mai puțin din.",
-              "2": "Publicații marcate ca Nepreferat: Pentru tine, Setări, Publicații."
+              "2": "Publicații marcate ca Nepreferat: Pentru tine, Profil, Publicații."
             },
             "ask": "Unde pot vedea tot ce am filtrat?"
           },
@@ -2474,7 +2474,7 @@
           },
           "take-it-back": {
             "headline": "Și cea mai mare parte se poate anula",
-            "body": "Ca să vezi modificările, deschide Pentru tine, apoi Setări, apoi Modificări ale profilului tău.",
+            "body": "Ca să vezi modificările, deschide Pentru tine, apoi Profil, apoi Modificări ale profilului tău.",
             "beforeAfter": {
               "before": "Arată mai mult dintr-un subiect, Arată mai puțin din, un subiect nou sau un filtru șters: apasă Anulează și revine cum era.",
               "after": "Ștergerea sau actualizarea unui fapt nu poate fi anulată. Mera te avertizează înainte."
@@ -2531,7 +2531,7 @@
           },
           "the-change-log": {
             "headline": "Unde este jurnalul modificărilor",
-            "body": "Deschide Pentru tine, apoi Setări, apoi Modificări ale profilului tău. Cea mai nouă modificare este prima. Apasă Anulează ca să inversezi una. Uită-te aici dacă fluxul începe să pară greșit.",
+            "body": "Deschide Pentru tine, apoi Profil, apoi Modificări ale profilului tău. Cea mai nouă modificare este prima. Apasă Anulează ca să inversezi una. Uită-te aici dacă fluxul începe să pară greșit.",
             "ask": "Cum văd ce a schimbat profilul meu?"
           }
         }
@@ -2930,7 +2930,6 @@
       "saved": "Salvate",
       "stats": "Activitate",
       "inbox": "Inbox",
-      "aboutYou": "Despre tine",
       "config": "Setări"
     },
     "pillA11y": "{{label}}, {{index}} din {{count}}",

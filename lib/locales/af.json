@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Jy praat met Mera en dit luister na die blywende dele.",
               "1": "Jy sê dit uitdruklik: \"Ek het na Lissabon getrek.\"",
-              "2": "Jy voeg hulle self by of verwyder hulle in Vir jou, onder Oor jou."
+              "2": "Jy voeg hulle self by of verwyder hulle in Vir jou, onder Profiel."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Sommige feite is belangriker as ander",
-            "body": "Maak Vir jou oop, dan Oor jou, en tik op 'n feit. Onder Instellings bepaal Wys my hoeveel van die nuus daarvan jy sien. Die kieslys bo-aan wysig of verwyder dit. Probeer eers 'n laer vlak voordat jy dit verwyder.",
+            "body": "Maak Vir jou oop, dan Profiel, en tik op 'n feit. Onder Instellings bepaal Wys my hoeveel van die nuus daarvan jy sien. Die kieslys bo-aan wysig of verwyder dit. Probeer eers 'n laer vlak voordat jy dit verwyder.",
             "ask": "Hoe verander ek hoe belangrik een van my feite is?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Een Feed",
-            "body": "Die Nuusvoer wys die verhale wat Mera vir jou gekies het, die mees relevante bo-aan. Elke feit het sy eie bladsy onder Oor jou. Die Verhale-oortjie hou die verhale wat jy volg.",
+            "body": "Die Nuusvoer wys die verhale wat Mera vir jou gekies het, die mees relevante bo-aan. Elke feit het sy eie bladsy onder Profiel. Die Verhale-oortjie hou die verhale wat jy volg.",
             "ask": "Waar vind ek die verhale vir een feit?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Waar bronne woon",
             "body": "Een skerm vir elke publikasie wat jy gekies het.",
             "steps": {
-              "0": "Maak Vir jou oop, dan Instellings, dan Publikasies.",
+              "0": "Maak Vir jou oop, dan Profiel, dan Publikasies.",
               "1": "\"Nie voorkeur nie\" in 'n artikel se ••• kieslys werk dadelik, met Ontdoen. Die publikasie wys dan in Publikasies."
             },
             "ask": "Waar bestuur ek watter bronne ek sien?"
@@ -2329,9 +2329,9 @@
             "headline": "Drie plekke om te kyk",
             "body": "Wat jy weghou, is op drie plekke.",
             "steps": {
-              "0": "Woorde en dinge wat jy weggesteek het: Vir jou, Instellings, Veranderinge aan jou profiel.",
+              "0": "Woorde en dinge wat jy weggesteek het: Vir jou, Profiel, Veranderinge aan jou profiel.",
               "1": "Onderwerpe wat jy minder sien: maak 'n Feit oop, dan Onderwerpe, dan Wys minder van.",
-              "2": "Publikasies wat jy as Nie voorkeur nie gemerk het: Vir jou, Instellings, Publikasies."
+              "2": "Publikasies wat jy as Nie voorkeur nie gemerk het: Vir jou, Profiel, Publikasies."
             },
             "ask": "Waar kan ek alles sien wat ek uitgefilter het?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "En die meeste daarvan kan teruggeneem word",
-            "body": "Om jou veranderinge te sien, maak Vir jou oop, dan Instellings, dan Veranderinge aan jou profiel.",
+            "body": "Om jou veranderinge te sien, maak Vir jou oop, dan Profiel, dan Veranderinge aan jou profiel.",
             "beforeAfter": {
               "before": "Wys meer van 'n onderwerp, Wys minder van, 'n nuwe onderwerp of 'n verwyderde filter: tik Ontdoen en dit gaan terug soos dit was.",
               "after": "Verwyder of opdateer van 'n feit kan nie ontdoen word nie. Mera waarsku jou eers."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Waar die veranderingslog is",
-            "body": "Maak Vir jou oop, dan Instellings, dan Veranderinge aan jou profiel. Die nuutste verandering is eerste. Tik Ontdoen om een om te keer. Kyk hier as jou Nuusvoer verkeerd begin voel.",
+            "body": "Maak Vir jou oop, dan Profiel, dan Veranderinge aan jou profiel. Die nuutste verandering is eerste. Tik Ontdoen om een om te keer. Kyk hier as jou Nuusvoer verkeerd begin voel.",
             "ask": "Hoe sien ek wat my profiel verander?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Gestoor",
       "stats": "Aktiwiteit",
       "inbox": "Inkassie",
-      "aboutYou": "Oor jou",
       "config": "Instellings"
     },
     "pillA11y": "{{label}}, {{index}} van {{count}}",

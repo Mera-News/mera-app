@@ -2064,7 +2064,7 @@
             "steps": {
               "0": "Kalbate su Mera, o ji klausosi ilgalaikių dalykų.",
               "1": "Pasakote tiesiai: „Persikrausčiau į Lisabona.“",
-              "2": "Pridedate arba pašalinate juos patys skiltyje Jums, po Apie jus."
+              "2": "Pridedate arba pašalinate juos patys skiltyje Jums, skirtuke Profilis."
             }
           },
           "to-topics": {
@@ -2089,7 +2089,7 @@
           },
           "importance": {
             "headline": "Kai kurie faktai svarbesni nei kiti",
-            "body": "Atidarykite Jums, tada Apie jus, ir palieskite faktą. Skiltyje Nustatymai nustatymas Rodyti man lemia, kiek jo naujienų matote. Meniu viršuje leidžia jį keisti arba pašalinti. Prieš pašalindami išbandykite žemesnį lygį.",
+            "body": "Atidarykite Jums, tada Profilis, ir palieskite faktą. Skiltyje Nustatymai nustatymas Rodyti man lemia, kiek jo naujienų matote. Meniu viršuje leidžia jį keisti arba pašalinti. Prieš pašalindami išbandykite žemesnį lygį.",
             "ask": "Kaip pakeisti, kiek svarbus man yra vienas iš mano faktų?"
           },
           "your-profile": {
@@ -2136,7 +2136,7 @@
         "slides": {
           "two-lists": {
             "headline": "Vienas srautas",
-            "body": "Srautas rodo istorijas, kurias Mera parinko jums, aktualiausios viršuje. Kiekvienas faktas turi savo puslapį skiltyje Apie jus. Skirtuke Istorijos rodomos istorijos, kurias sekate.",
+            "body": "Srautas rodo istorijas, kurias Mera parinko jums, aktualiausios viršuje. Kiekvienas faktas turi savo puslapį skiltyje Profilis. Skirtuke Istorijos rodomos istorijos, kurias sekate.",
             "ask": "Kur rasti vieno fakto istorijas?"
           },
           "nothing-removed": {
@@ -2370,7 +2370,7 @@
             "headline": "Kur gyvena šaltiniai",
             "body": "Vienas ekranas kiekvienam pasirinktam leidiniui.",
             "steps": {
-              "0": "Jums, tada Nustatymai, tada Leidiniai.",
+              "0": "Jums, tada Profilis, tada Leidiniai.",
               "1": "Straipsnio meniu ••• pasirinkimas „Nepageidaujama“ veikia iš karto, o šalia yra mygtukas Anuliuoti. Leidinys tada rodomas skiltyje Leidiniai."
             },
             "ask": "Kur tvarkyti, kuriuos šaltinius matau?"
@@ -2427,9 +2427,9 @@
             "headline": "Trys vietos, kur žiūrėti",
             "body": "Tai, ką slepiate, yra trijose vietose.",
             "steps": {
-              "0": "Žodžiai ir dalykai, kuriuos paslėpėte: Jums, Nustatymai, Profilio pakeitimai.",
+              "0": "Žodžiai ir dalykai, kuriuos paslėpėte: Jums, Profilis, Profilio pakeitimai.",
               "1": "Temos, kurių rodoma mažiau: atidarykite faktą, tada Temos, tada Rodyti mažiau apie.",
-              "2": "Leidiniai, pažymėti kaip Nepageidaujama: Jums, Nustatymai, Leidiniai."
+              "2": "Leidiniai, pažymėti kaip Nepageidaujama: Jums, Profilis, Leidiniai."
             },
             "ask": "Kur matyti visa, ką atsijojau?"
           },
@@ -2523,7 +2523,7 @@
           },
           "take-it-back": {
             "headline": "Ir didžiąją dalį galima atšaukti",
-            "body": "Norėdami pamatyti pakeitimus, atidarykite Jums, tada Nustatymai, tada Profilio pakeitimai.",
+            "body": "Norėdami pamatyti pakeitimus, atidarykite Jums, tada Profilis, tada Profilio pakeitimai.",
             "beforeAfter": {
               "before": "Rodyti daugiau temos, Rodyti mažiau apie, nauja tema ar pašalintas filtras: palieskite Anuliuoti, ir viskas grįš, kaip buvo.",
               "after": "Fakto pašalinimo ar atnaujinimo anuliuoti neįmanoma. Mera pirmiausia jus perspės."
@@ -2580,7 +2580,7 @@
           },
           "the-change-log": {
             "headline": "Kur yra pakeitimų žurnalas",
-            "body": "Atidarykite Jums, tada Nustatymai, tada Profilio pakeitimai. Naujausias pakeitimas rodomas pirmas. Palieskite Anuliuoti, kad atšauktumėte vieną pakeitimą. Žiūrėkite čia, jei srautas pradeda atrodyti neteisingai.",
+            "body": "Atidarykite Jums, tada Profilis, tada Profilio pakeitimai. Naujausias pakeitimas rodomas pirmas. Palieskite Anuliuoti, kad atšauktumėte vieną pakeitimą. Žiūrėkite čia, jei srautas pradeda atrodyti neteisingai.",
             "ask": "Kaip pamatyti, kas keitė mano profilį?"
           }
         }
@@ -2984,7 +2984,6 @@
       "saved": "Išsaugota",
       "stats": "Veikla",
       "inbox": "Gautieji",
-      "aboutYou": "Apie jus",
       "config": "Nustatymai"
     },
     "pillA11y": "{{label}}, {{index}} iš {{count}}",

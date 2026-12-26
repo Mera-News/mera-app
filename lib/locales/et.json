@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Sa räägid Meraga ja see kuulab püsivaid asju.",
               "1": "Sa ütled otse: \"Kolisin Lissaboni.\"",
-              "2": "Lisad või eemaldad need ise jaotises Sinu jaoks, all Sinust."
+              "2": "Lisad või eemaldad need ise jaotises Sinu jaoks, vahekaardil Profiil."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Mõned faktid on olulisemad kui teised",
-            "body": "Ava Sinu jaoks, seejärel Sinust ja puuduta faktil. Seadetes määrab Näita, kui palju selle uudiseid näed. Ülaosas olev menüü muudab faktit või eemaldab selle. Proovi enne eemaldamist madalamat taset.",
+            "body": "Ava Sinu jaoks, seejärel Profiil ja puuduta faktil. Seadetes määrab Näita, kui palju selle uudiseid näed. Ülaosas olev menüü muudab faktit või eemaldab selle. Proovi enne eemaldamist madalamat taset.",
             "ask": "Kuidas muuta, kui oluline on üks mu faktidest?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Üks voog",
-            "body": "Voog näitab lugusid, mille Mera sinu jaoks valis, kõige olulisemad on üleval. Igal faktil on oma leht jaotises Sinust. Lood-vahekaart hoiab lugusid, mida jälgid.",
+            "body": "Voog näitab lugusid, mille Mera sinu jaoks valis, kõige olulisemad on üleval. Igal faktil on oma leht jaotises Profiil. Lood-vahekaart hoiab lugusid, mida jälgid.",
             "ask": "Kust leian ühe fakti lood?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Kus allikad elavad",
             "body": "Üks ekraan iga väljaande jaoks, mille valisid.",
             "steps": {
-              "0": "Sinu jaoks, seejärel Seaded, seejärel Väljaanded.",
+              "0": "Sinu jaoks, seejärel Profiil, seejärel Väljaanded.",
               "1": "Artikli menüüs ••• valik \"Mitte eelistatud\" jõustub kohe ja seda saab tagasi võtta. Väljaanne kuvatakse seejärel jaotises Väljaanded."
             },
             "ask": "Kust ma haldan, milliseid allikaid näen?"
@@ -2329,9 +2329,9 @@
             "headline": "Kolm kohta, kust vaadata",
             "body": "Kõik, mida oled välja jätnud, on kolmes kohas.",
             "steps": {
-              "0": "Sõnad ja asjad, mille peitsid: Sinu jaoks, Seaded, Muudatused su profiilis.",
+              "0": "Sõnad ja asjad, mille peitsid: Sinu jaoks, Profiil, Muudatused su profiilis.",
               "1": "Teemad, mida näed vähem: ava fakt, seejärel Teemad, seejärel Näita vähem.",
-              "2": "Väljaanded, mille märkisid mitte eelistatuks: Sinu jaoks, Seaded, Väljaanded."
+              "2": "Väljaanded, mille märkisid mitte eelistatuks: Sinu jaoks, Profiil, Väljaanded."
             },
             "ask": "Kust näen kõike, mille olen välja filtreerinud?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Enamiku saab ka tagasi võtta",
-            "body": "Oma muudatusi näed, kui avad Sinu jaoks, seejärel Seaded, seejärel Muudatused su profiilis.",
+            "body": "Oma muudatusi näed, kui avad Sinu jaoks, seejärel Profiil, seejärel Muudatused su profiilis.",
             "beforeAfter": {
               "before": "Näita teemat rohkem, Näita vähem, uus teema või eemaldatud filter: puuduta Võta tagasi ja kõik läheb tagasi nii, nagu oli.",
               "after": "Fakti kustutamist või muutmist ei saa tagasi võtta. Mera hoiatab sind enne."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Kus on muudatuste logi",
-            "body": "Ava Sinu jaoks, seejärel Seaded, seejärel Muudatused su profiilis. Uusim muudatus on esimene. Puuduta Võta tagasi, et üks muudatus tühistada. Vaata siia, kui su voog hakkab tundma valesti.",
+            "body": "Ava Sinu jaoks, seejärel Profiil, seejärel Muudatused su profiilis. Uusim muudatus on esimene. Puuduta Võta tagasi, et üks muudatus tühistada. Vaata siia, kui su voog hakkab tundma valesti.",
             "ask": "Kuidas näen, mis on minu profiili muutnud?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Salvestatud",
       "stats": "Tegevus",
       "inbox": "Postkast",
-      "aboutYou": "Sinust",
       "config": "Seaded"
     },
     "pillA11y": "{{label}}, {{index}} / {{count}}",

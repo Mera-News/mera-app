@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Vi parolas kun Mera kaj ĝi aŭskultas la daŭrajn detalojn.",
               "1": "Vi diras rekte: \"Mi translokiĝis al Lisbono.\"",
-              "2": "Vi mem aldonas aŭ forigas ilin en Por vi, sub Pri vi."
+              "2": "Vi mem aldonas aŭ forigas ilin en Por vi, sub Profilo."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Kelkaj faktoj gravas pli ol aliaj",
-            "body": "Malfermu Por vi, poste Pri vi, kaj tuŝu fakton. Sub Agordoj, Montru al mi difinas, kiom da ĝiaj novaĵoj vi vidas. La menuo supre redaktas aŭ forigas ĝin. Provu pli malaltan nivelon antaŭ ol forigi ĝin.",
+            "body": "Malfermu Por vi, poste Profilo, kaj tuŝu fakton. Sub Agordoj, Montru al mi difinas, kiom da ĝiaj novaĵoj vi vidas. La menuo supre redaktas aŭ forigas ĝin. Provu pli malaltan nivelon antaŭ ol forigi ĝin.",
             "ask": "Kiel mi ŝanĝas, kiom grava estas unu el miaj faktoj?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Unu Fluo",
-            "body": "La Fluo montras la rakontojn, kiujn Mera elektis por vi, la plej gravajn proksime al la supro. Ĉiu fakto havas propran paĝon sub Pri vi. La langeto Rakontoj enhavas la rakontojn, kiujn vi sekvas.",
+            "body": "La Fluo montras la rakontojn, kiujn Mera elektis por vi, la plej gravajn proksime al la supro. Ĉiu fakto havas propran paĝon sub Profilo. La langeto Rakontoj enhavas la rakontojn, kiujn vi sekvas.",
             "ask": "Kie mi trovas la rakontojn por unu fakto?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Kie troviĝas fontoj",
             "body": "Unu ekrano por ĉiu gazetejo, kiun vi elektis.",
             "steps": {
-              "0": "Por vi, poste Agordoj, poste Publikaĵoj.",
+              "0": "Por vi, poste Profilo, poste Publikaĵoj.",
               "1": "\"Ne preferata\" en la menuo ••• de artikolo funkcias tuj, kun Malfari. La publikaĵo poste aperas en Publikaĵoj."
             },
             "ask": "Kie mi administras, kiujn fontojn mi vidas?"
@@ -2329,9 +2329,9 @@
             "headline": "Tri lokoj por serĉi",
             "body": "Tio, kion vi retenas, troviĝas en tri lokoj.",
             "steps": {
-              "0": "Vortoj kaj aferoj, kiujn vi kaŝis: Por vi, Agordoj, Ŝanĝoj al via profilo.",
+              "0": "Vortoj kaj aferoj, kiujn vi kaŝis: Por vi, Profilo, Ŝanĝoj al via profilo.",
               "1": "Temoj, kiujn vi vidas malpli: malfermu faktoon, poste Temoj, poste Montru malpli de.",
-              "2": "Publikaĵoj, kiujn vi markis Ne preferata: Por vi, Agordoj, Publikaĵoj."
+              "2": "Publikaĵoj, kiujn vi markis Ne preferata: Por vi, Profilo, Publikaĵoj."
             },
             "ask": "Kie mi povas vidi ĉion, kion mi filtris?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Kaj plejparto el tio povas esti malfarita",
-            "body": "Por vidi viajn ŝanĝojn, malfermu Por vi, poste Agordoj, poste Ŝanĝoj al via profilo.",
+            "body": "Por vidi viajn ŝanĝojn, malfermu Por vi, poste Profilo, poste Ŝanĝoj al via profilo.",
             "beforeAfter": {
               "before": "Montri pli da temo, Montru malpli de, nova temo aŭ forigita filtrilo: tuŝu Malfari kaj ĝi revenas kiel antaŭe.",
               "after": "Forigi aŭ ĝisdatigi faktoon ne eblas malfari. Mera avertas vin unue."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Kie troviĝas la protokolo de ŝanĝoj",
-            "body": "Malfermu Por vi, poste Agordoj, poste Ŝanĝoj al via profilo. La plej nova ŝanĝo estas unue. Tuŝu Malfari por inversigi unu. Rigardu ĉi tie, se via Fluo komencas ŝajni malĝusta.",
+            "body": "Malfermu Por vi, poste Profilo, poste Ŝanĝoj al via profilo. La plej nova ŝanĝo estas unue. Tuŝu Malfari por inversigi unu. Rigardu ĉi tie, se via Fluo komencas ŝajni malĝusta.",
             "ask": "Kiel mi vidas, kio ŝanĝas mian profilon?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Konservitaj",
       "stats": "Agado",
       "inbox": "Enirkesto",
-      "aboutYou": "Pri vi",
       "config": "Agordoj"
     },
     "pillA11y": "{{label}}, {{index}} el {{count}}",

@@ -1,0 +1,3482 @@
+{
+  "en": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "You add or remove them yourself in For you, under Profile."
+              }
+            },
+            "importance": {
+              "body": "Open For you, then Profile, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under Profile. The Stories tab holds the stories you follow."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "For you, then Profile, then Publications."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Words and things you hid: For you, Profile, Changes to your profile.",
+                "2": "Publications you marked Not preferred: For you, Profile, Publications."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "To see your changes, open For you, then Profile, then Changes to your profile."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Open For you, then Profile, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong."
+            }
+          }
+        }
+      }
+    }
+  },
+  "af": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Jy voeg hulle self by of verwyder hulle in Vir jou, onder Profiel."
+              }
+            },
+            "importance": {
+              "body": "Maak Vir jou oop, dan Profiel, en tik op 'n feit. Onder Instellings bepaal Wys my hoeveel van die nuus daarvan jy sien. Die kieslys bo-aan wysig of verwyder dit. Probeer eers 'n laer vlak voordat jy dit verwyder."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Die Nuusvoer wys die verhale wat Mera vir jou gekies het, die mees relevante bo-aan. Elke feit het sy eie bladsy onder Profiel. Die Verhale-oortjie hou die verhale wat jy volg."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Maak Vir jou oop, dan Profiel, dan Publikasies."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Woorde en dinge wat jy weggesteek het: Vir jou, Profiel, Veranderinge aan jou profiel.",
+                "2": "Publikasies wat jy as Nie voorkeur nie gemerk het: Vir jou, Profiel, Publikasies."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Om jou veranderinge te sien, maak Vir jou oop, dan Profiel, dan Veranderinge aan jou profiel."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Maak Vir jou oop, dan Profiel, dan Veranderinge aan jou profiel. Die nuutste verandering is eerste. Tik Ontdoen om een om te keer. Kyk hier as jou Nuusvoer verkeerd begin voel."
+            }
+          }
+        }
+      }
+    }
+  },
+  "bg": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Можеш сам да ги добавяш или махаш в За теб, под Профил."
+              }
+            },
+            "importance": {
+              "body": "Отвори За теб, после Профил, и докосни факт. В Настройки Покажи ми определя колко от новините му виждаш. Менюто горе редактира или премахва факта. Пробвай по-ниско ниво, преди да го премахнеш."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Потокът показва историите, които Мера е избрала за теб, като най-важните са най-горе. Всеки факт има своя страница в Профил. В раздела Истории са историите, които следиш."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "За теб, после Профил, после Издания."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Думи и неща, които си скрил: За теб, Профил, Промени в профила ти.",
+                "2": "Издания, маркирани като Не е предпочитан: За теб, Профил, Издания."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "За да видиш промените си, отвори За теб, после Профил, после Промени в профила ти."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Отвори За теб, после Профил, после Промени в профила ти. Най-новата промяна е първа. Докосни Отмени, за да върнеш една промяна. Погледни тук, ако потокът започне да ти изглежда грешен."
+            }
+          }
+        }
+      }
+    }
+  },
+  "cy": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Chi eich hun sy'n eu hychwanegu neu'u tynnu yn I chi, o dan Proffil."
+              }
+            },
+            "importance": {
+              "body": "Agorwch I chi, yna Proffil, a thapiwch ffaith. Dan Gosodiadau, mae Dangos i mi yn gosod faint o'i newyddion rydych chi'n ei weld. Mae'r ddewislen ar y brig yn golygu neu'n tynnu'r ffaith. Rhowch gynnig ar lefel is cyn i chi ei thynnu."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Mae'r Ffrwd yn dangos y straeon mae Mera wedi'u dewis i chi, y rhai mwyaf perthnasol ar y brig. Mae gan bob ffaith ei thudalen ei hun o dan Proffil. Mae'r tab Straeon yn dal y straeon rydych chi'n eu dilyn."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "I chi, yna Proffil, yna Cyhoeddiadau."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Geiriau a phethau rydych wedi'u cuddio: I chi, Proffil, Newidiadau i'ch proffil.",
+                "2": "Cyhoeddiadau rydych wedi'u nodi fel Heb ei ffafrio: I chi, Proffil, Cyhoeddiadau."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "I weld eich newidiadau, agorwch I chi, yna Proffil, yna Newidiadau i'ch proffil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Agorwch I chi, yna Proffil, yna Newidiadau i'ch proffil. Y newid diweddaraf sydd gyntaf. Tapiwch Dadwneud i wrthdroi un. Edrychwch yma os yw eich ffrwd yn dechrau teimlo'n anghywir."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ar": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "تضيفها أو تحذفها بنفسك من لك، تحت الملف الشخصي."
+              }
+            },
+            "importance": {
+              "body": "افتح لك، ثم الملف الشخصي، واضغط على حقيقة. ضمن الإعدادات، يحدد خيار أظهر لي مقدار الأخبار المتعلقة بها التي تراها. تتيح القائمة في الأعلى تعديلها أو حذفها. جرّب مستوى أقل قبل أن تحذفها."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "تعرض الخلاصة القصص التي اختارتها ميرا لك، والأكثر صلة في الأعلى. لكل حقيقة صفحتها الخاصة ضمن الملف الشخصي. تحتوي علامة تبويب القصص على القصص التي تتابعها."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "لك، ثم الملف الشخصي، ثم المنشورات."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "الكلمات والأشياء التي أخفيتها: لك، الملف الشخصي، التغييرات على ملفك الشخصي.",
+                "2": "المنشورات التي وسمتها بـ«غير مفضل»: لك، الملف الشخصي، المنشورات."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "لرؤية تغييراتك، افتح لك، ثم الملف الشخصي، ثم التغييرات على ملفك الشخصي."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "افتح لك، ثم الملف الشخصي، ثم التغييرات على ملفك الشخصي. أحدث تغيير يظهر أولاً. اضغط تراجع لعكس أي تغيير. ابحث هنا إذا بدأت خلاصتك تبدو غير صحيحة."
+            }
+          }
+        }
+      }
+    }
+  },
+  "be": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Вы самі дадаеце або выдаляеце іх у «Для вас», у раздзеле «Профіль»."
+              }
+            },
+            "importance": {
+              "body": "Адкрыйце «Для вас», потым «Профіль» і націсніце на факт. У «Наладах» пункт «Паказваць» вызначае, колькі навін па ім вы бачыце. Меню ўверсе змяняе або выдаляе факт. Спачатку паспрабуйце ніжэйшы ўзровень, а потым выдаляйце."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "У «Стужцы» паказаны навіны, якія Мера выбрала для вас, найбольш важныя ўверсе. Кожны факт мае сваю старонку ў «Профілі». Укладка «Гісторыі» змяшчае навіны, на якія вы падпісаліся."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "«Для вас», потым «Профіль», потым «Выданні»."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Словы і тэмы, якія вы схавалі: «Для вас», «Профіль», «Змены вашага профілю».",
+                "2": "Выданні, пазначаныя як «Не пераважаць»: «Для вас», «Профіль», «Выданні»."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Каб убачыць змены, адкрыйце «Для вас», потым «Профіль», потым «Змены вашага профілю»."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Адкрыйце «Для вас», потым «Профіль», потым «Змены вашага профілю». Самая новая змена ідзе першай. Націсніце «Адмяніць», каб адмяніць адну. Глядзіце сюды, калі Стужка пачне здавацца няправільнай."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ca": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Les afegeixes o les treus tu mateix a Per a tu, sota Perfil."
+              }
+            },
+            "importance": {
+              "body": "Obre Per a tu, després Perfil, i toca un fet. Sota Configuració, Mostra'm defineix quantes notícies sobre aquest fet veus. El menú de dalt edita o elimina el fet. Prova un nivell més baix abans de treure'l."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "El Fil mostra les notícies que Mera ha triat per a tu, les més rellevants a dalt. Cada fet té la seva pàgina a Perfil. La pestanya Històries conté les històries que segueixes."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Per a tu, després Perfil, després Publicacions."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Paraules i coses que has amagat: Per a tu, Perfil, Canvis al teu perfil.",
+                "2": "Publicacions marcades com a No preferit: Per a tu, Perfil, Publicacions."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Per veure els canvis, obre Per a tu, després Perfil, després Canvis al teu perfil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Obre Per a tu, després Perfil, després Canvis al teu perfil. El canvi més recent és el primer. Toca Desfés per desfer-ne un. Mira aquí si el teu fil comença a semblar malament."
+            }
+          }
+        }
+      }
+    }
+  },
+  "es": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Tú mismo los añades o quitas en Para ti, dentro de Perfil."
+              }
+            },
+            "importance": {
+              "body": "Abre Para ti, después Perfil, y toca un hecho. En Ajustes, Mostrarme define cuántas noticias de ese tema ves. El menú de arriba lo edita o lo elimina. Prueba con un nivel más bajo antes de quitarlo."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Noticias muestra las historias que Mera eligió para ti, las más relevantes arriba. Cada hecho tiene su propia página en Perfil. La pestaña Historias guarda las historias que sigues."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Para ti, después Perfil, después Publicaciones."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Palabras y cosas que ocultaste: Para ti, Perfil, Cambios en tu perfil.",
+                "2": "Publicaciones marcadas como No preferida: Para ti, Perfil, Publicaciones."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Para ver tus cambios, abre Para ti, después Perfil, después Cambios en tu perfil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Abre Para ti, después Perfil, después Cambios en tu perfil. El cambio más reciente aparece primero. Toca Deshacer para revertir uno. Mira aquí si tus noticias empiezan a parecerte raras."
+            }
+          }
+        }
+      }
+    }
+  },
+  "da": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Du tilføjer eller fjerner dem selv i Til dig, under Profil."
+              }
+            },
+            "importance": {
+              "body": "Åbn Til dig, gå derefter til Profil, og tryk på et faktum. Under Indstillinger bestemmer Vis mig, hvor meget af dets nyheder du ser. Menuen øverst redigerer eller fjerner det. Prøv et lavere niveau, før du fjerner det."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Feedet viser de historier, Mera har valgt til dig, med de mest relevante øverst. Hvert faktum har sin egen side under Profil. Fanen Historier indeholder de historier, du følger."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Til dig, derefter Profil, derefter Medier."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Ord og ting, du har skjult: Til dig, Profil, Ændringer i din profil.",
+                "2": "Medier du har markeret som Ikke foretrukken: Til dig, Profil, Medier."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "For at se dine ændringer, åbn Til dig, derefter Profil, derefter Ændringer i din profil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Åbn Til dig, derefter Profil, derefter Ændringer i din profil. Den nyeste ændring står øverst. Tryk på Fortryd for at vende en ændring. Kig her, hvis dit Feed begynder at føles forkert."
+            }
+          }
+        }
+      }
+    }
+  },
+  "cs": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Přidáváš je nebo odebíráš sám v sekci Pro vás, pod Profilem."
+              }
+            },
+            "importance": {
+              "body": "Otevři Pro vás, pak Profil, a klepni na fakt. V Nastavení nastavuje Zobrazit mi, kolik jeho zpráv uvidíš. Nabídka nahoře ho upraví nebo odebere. Zkus nejdřív nižší úroveň, než ho odebereš."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Kanál ukazuje příběhy, které pro tebe Mera vybral, nejdůležitější nahoře. Každý fakt má vlastní stránku v sekci Profil. Záložka Příběhy obsahuje příběhy, které sleduješ."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Pro vás, pak Profil, pak Zdroje."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Slova a věci, které jsi skryl: Pro vás, Profil, Změny tvého profilu.",
+                "2": "Zdroje označené jako Neupřednostňováno: Pro vás, Profil, Zdroje."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Abys viděl své změny, otevři Pro vás, pak Profil, pak Změny tvého profilu."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Otevři Pro vás, pak Profil, pak Změny tvého profilu. Nejnovější změna je nahoře. Klepnutím na Zpět jednu vrátíš. Podívej se sem, pokud ti Kanál začne připadat špatně."
+            }
+          }
+        }
+      }
+    }
+  },
+  "bn": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "আপনি নিজে আপনার জন্য পাতায়, প্রোফাইল অংশের নিচে এগুলো যোগ বা মুছতে পারেন।"
+              }
+            },
+            "importance": {
+              "body": "আপনার জন্য খুলুন, তারপর প্রোফাইল, এবং একটি তথ্যে ট্যাপ করুন। সেটিংস-এর অধীনে আমাকে দেখাও ঠিক করে দেয় তার খবর আপনি কতটা দেখবেন। উপরের মেনু থেকে এটি সম্পাদনা বা মুছে ফেলা যায়। মুছে ফেলার আগে একটি কম স্তর চেষ্টা করুন।"
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "ফিড দেখায় মেরা আপনার জন্য যে গল্পগুলো বেছেছে, সবচেয়ে প্রাসঙ্গিকগুলো উপরের দিকে থাকে। প্রতিটি তথ্যের নিজস্ব পাতা আছে প্রোফাইল অংশের নিচে। গল্প ট্যাবে থাকে আপনি যেগুলো অনুসরণ করেন।"
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "আপনার জন্য, তারপর প্রোফাইল, তারপর প্রকাশনা।"
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "যা লুকিয়েছেন সেই শব্দ ও বিষয়: আপনার জন্য, প্রোফাইল, আপনার প্রোফাইলের পরিবর্তন।",
+                "2": "যে প্রকাশনাগুলো পছন্দের নয় হিসেবে চিহ্নিত করেছেন: আপনার জন্য, প্রোফাইল, প্রকাশনা।"
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "আপনার পরিবর্তনগুলো দেখতে, আপনার জন্য, তারপর প্রোফাইল, তারপর আপনার প্রোফাইলের পরিবর্তন খুলুন।"
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "আপনার জন্য, তারপর প্রোফাইল, তারপর আপনার প্রোফাইলের পরিবর্তন খুলুন। সবচেয়ে নতুন পরিবর্তনটি সবার উপরে থাকে। কোনো পরিবর্তন উল্টাতে পূর্বাবস্থায় ফিরুন-এ ট্যাপ করুন। ফিড ভুল মনে হতে শুরু করলে এখানে দেখুন।"
+            }
+          }
+        }
+      }
+    }
+  },
+  "eo": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Vi mem aldonas aŭ forigas ilin en Por vi, sub Profilo."
+              }
+            },
+            "importance": {
+              "body": "Malfermu Por vi, poste Profilo, kaj tuŝu fakton. Sub Agordoj, Montru al mi difinas, kiom da ĝiaj novaĵoj vi vidas. La menuo supre redaktas aŭ forigas ĝin. Provu pli malaltan nivelon antaŭ ol forigi ĝin."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "La Fluo montras la rakontojn, kiujn Mera elektis por vi, la plej gravajn proksime al la supro. Ĉiu fakto havas propran paĝon sub Profilo. La langeto Rakontoj enhavas la rakontojn, kiujn vi sekvas."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Por vi, poste Profilo, poste Publikaĵoj."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Vortoj kaj aferoj, kiujn vi kaŝis: Por vi, Profilo, Ŝanĝoj al via profilo.",
+                "2": "Publikaĵoj, kiujn vi markis Ne preferata: Por vi, Profilo, Publikaĵoj."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Por vidi viajn ŝanĝojn, malfermu Por vi, poste Profilo, poste Ŝanĝoj al via profilo."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Malfermu Por vi, poste Profilo, poste Ŝanĝoj al via profilo. La plej nova ŝanĝo estas unue. Tuŝu Malfari por inversigi unu. Rigardu ĉi tie, se via Fluo komencas ŝajni malĝusta."
+            }
+          }
+        }
+      }
+    }
+  },
+  "de": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Du fügst sie selbst hinzu oder entfernst sie unter Für dich bei Profil."
+              }
+            },
+            "importance": {
+              "body": "Öffne Für dich, dann Profil, und tippe auf einen Fakt. Unter Einstellungen bestimmst du mit Zeigen, wie viele Nachrichten dazu du siehst. Das Menü oben bearbeitet oder entfernt ihn. Probier zuerst eine niedrigere Stufe, bevor du ihn entfernst."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Nachrichten zeigt dir die Geschichten, die Mera für dich ausgesucht hat, die wichtigsten ganz oben. Jeder Fakt hat unter Profil seine eigene Seite. Der Reiter Geschichten enthält die Geschichten, denen du folgst."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Für dich, dann Profil, dann Publikationen."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Wörter und Dinge, die du versteckt hast: Für dich, Profil, Änderungen an deinem Profil.",
+                "2": "Publikationen, die du als Nicht bevorzugt markiert hast: Für dich, Profil, Publikationen."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Um deine Änderungen zu sehen, öffne Für dich, dann Profil, dann Änderungen an deinem Profil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Öffne Für dich, dann Profil, dann Änderungen an deinem Profil. Die neueste Änderung steht oben. Tippe auf Rückgängig, um eine zurückzunehmen. Schau hier nach, wenn sich deine Nachrichten falsch anfühlen."
+            }
+          }
+        }
+      }
+    }
+  },
+  "fi": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Voit itse lisätä tai poistaa niitä Sinulle-sivulla kohdassa Profiili."
+              }
+            },
+            "importance": {
+              "body": "Avaa Sinulle, sitten Profiili, ja napauta faktaa. Asetukset-osiossa Näytä-valinta määrittää, kuinka paljon sen uutisia näet. Yläreunan valikosta voit muokata tai poistaa sen. Kokeile matalampaa tasoa ennen kuin poistat sen."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Syötteessä näkyvät jutut, jotka Mera on valinnut sinulle, tärkeimmät ylimpänä. Jokaisella faktalla on oma sivunsa kohdassa Profiili. Jutut-välilehdellä ovat seuraamasi jutut."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Sinulle, sitten Profiili, sitten Julkaisut."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Piilottamasi sanat ja asiat: Sinulle, Profiili, Muutokset profiilissasi.",
+                "2": "Julkaisut, jotka merkitsit kohtaan Ei suosikki: Sinulle, Profiili, Julkaisut."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Nähdäksesi muutoksesi avaa Sinulle, sitten Profiili, sitten Muutokset profiilissasi."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Avaa Sinulle, sitten Profiili, sitten Muutokset profiilissasi. Uusin muutos on ensimmäisenä. Napauta Kumoa, jos haluat perua yhden muutoksen. Katso tänne, jos syötteesi alkaa tuntua väärältä."
+            }
+          }
+        }
+      }
+    }
+  },
+  "fa": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "خودت آن‌ها را در برای شما، زیر پروفایل اضافه یا حذف می‌کنی."
+              }
+            },
+            "importance": {
+              "body": "برای شما و سپس پروفایل را باز کن و روی یک مورد بزن. زیر تنظیمات، گزینهٔ نمایش مشخص می‌کند چقدر از خبرهای آن را می‌بینی. منوی بالا آن را ویرایش یا حذف می‌کند. پیش از حذف، یک سطح پایین‌تر را امتحان کن."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "فید داستان‌هایی را نشان می‌دهد که میرا برای تو انتخاب کرده، با مرتبط‌ترین‌ها در بالا. هر مورد صفحهٔ خودش را زیر پروفایل دارد. برگهٔ داستان‌ها، داستان‌هایی را که دنبال می‌کنی نگه می‌دارد."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "برای شما، سپس پروفایل، سپس رسانه‌ها."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "کلمه‌ها و چیزهایی که پنهان کرده‌ای: برای شما، پروفایل، تغییرات پروفایلت.",
+                "2": "رسانه‌هایی که «ترجیح داده نمی‌شود» علامت زده‌ای: برای شما، پروفایل، رسانه‌ها."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "برای دیدن تغییراتت، برای شما، سپس پروفایل، سپس تغییرات پروفایلت را باز کن."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "برای شما را باز کن، سپس پروفایل، سپس تغییرات پروفایلت. جدیدترین تغییر اول می‌آید. برای برگرداندن یکی، بازگرداندن را بزن. اگر فیدت عجیب به نظر رسید، اینجا را نگاه کن."
+            }
+          }
+        }
+      }
+    }
+  },
+  "fr": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Vous les ajoutez ou les retirez vous-même dans Pour vous, sous Profil."
+              }
+            },
+            "importance": {
+              "body": "Ouvrez Pour vous, puis Profil, et touchez un fait. Dans Réglages, Afficher définit la part des actualités que vous voyez. Le menu en haut modifie ou supprime ce fait. Essayez un niveau plus bas avant de le retirer."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Le fil d'actu affiche les actualités choisies par Mera pour vous, les plus pertinentes en haut. Chaque fait a sa propre page sous Profil. L'onglet Actualités regroupe les actualités que vous suivez."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Pour vous, puis Profil, puis Publications."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Mots et sujets que vous avez masqués : Pour vous, Profil, Modifications de votre profil.",
+                "2": "Publications marquées Non préférée : Pour vous, Profil, Publications."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Pour voir vos modifications, ouvrez Pour vous, puis Profil, puis Modifications de votre profil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Ouvrez Pour vous, puis Profil, puis Modifications de votre profil. La modification la plus récente est en premier. Touchez Annuler pour en inverser une. Regardez ici si votre fil commence à vous sembler anormal."
+            }
+          }
+        }
+      }
+    }
+  },
+  "gl": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Ti engádeas ou quítaas mesmo en Para ti, baixo Perfil."
+              }
+            },
+            "importance": {
+              "body": "Abre Para ti, despois Perfil, e toca un dato. En Axustes, Mostrarme define canta noticia súa ves. O menú de arriba edita ou elimina o dato. Proba un nivel máis baixo antes de eliminalo."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "O Feed mostra as historias que Mera escolleu para ti, as máis relevantes arriba. Cada dato ten a súa propia páxina en Perfil. A pestana Historias garda as historias que segues."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Para ti, despois Perfil, despois Publicacións."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Palabras e cousas que agochaches: Para ti, Perfil, Cambios no teu perfil.",
+                "2": "Publicacións que marcaches como Non preferida: Para ti, Perfil, Publicacións."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Para ver os teus cambios, abre Para ti, despois Perfil, despois Cambios no teu perfil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Abre Para ti, despois Perfil, despois Cambios no teu perfil. O cambio máis recente vai primeiro. Toca Desfacer para revertir un. Mira aquí se o teu feed comeza a parecerche mal."
+            }
+          }
+        }
+      }
+    }
+  },
+  "el": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Τα προσθέτεις ή τα αφαιρείς μόνος σου στο Για σένα, κάτω από το Προφίλ."
+              }
+            },
+            "importance": {
+              "body": "Άνοιξε το Για σένα, μετά το Προφίλ, και πάτα ένα στοιχείο. Στις Ρυθμίσεις, το Δείξε μου ορίζει πόσα νέα του βλέπεις. Το μενού επάνω σού επιτρέπει να το αλλάξεις ή να το αφαιρέσεις. Δοκίμασε πρώτα ένα χαμηλότερο επίπεδο, πριν το αφαιρέσεις."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Η Ροή δείχνει τις ιστορίες που διάλεξε η Μέρα για σένα, με τις πιο σχετικές πρώτες. Κάθε στοιχείο έχει τη δική του σελίδα στο Προφίλ. Η καρτέλα Ιστορίες περιέχει τις ιστορίες που ακολουθείς."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Για σένα, μετά Προφίλ, μετά Μέσα ενημέρωσης."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Λέξεις και πράγματα που έκρυψες: Για σένα, Προφίλ, Αλλαγές στο προφίλ σου.",
+                "2": "Μέσα ενημέρωσης που σημείωσες ως Μη προτιμώμενο: Για σένα, Προφίλ, Μέσα ενημέρωσης."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Για να δεις τις αλλαγές σου, άνοιξε Για σένα, μετά Προφίλ, μετά Αλλαγές στο προφίλ σου."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Άνοιξε Για σένα, μετά Προφίλ, μετά Αλλαγές στο προφίλ σου. Η πιο πρόσφατη αλλαγή είναι πρώτη. Πάτα Αναίρεση για να ακυρώσεις μία. Κοίτα εδώ αν η Ροή σου αρχίσει να σου φαίνεται λάθος."
+            }
+          }
+        }
+      }
+    }
+  },
+  "et": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Lisad või eemaldad need ise jaotises Sinu jaoks, vahekaardil Profiil."
+              }
+            },
+            "importance": {
+              "body": "Ava Sinu jaoks, seejärel Profiil ja puuduta faktil. Seadetes määrab Näita, kui palju selle uudiseid näed. Ülaosas olev menüü muudab faktit või eemaldab selle. Proovi enne eemaldamist madalamat taset."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Voog näitab lugusid, mille Mera sinu jaoks valis, kõige olulisemad on üleval. Igal faktil on oma leht jaotises Profiil. Lood-vahekaart hoiab lugusid, mida jälgid."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Sinu jaoks, seejärel Profiil, seejärel Väljaanded."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Sõnad ja asjad, mille peitsid: Sinu jaoks, Profiil, Muudatused su profiilis.",
+                "2": "Väljaanded, mille märkisid mitte eelistatuks: Sinu jaoks, Profiil, Väljaanded."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Oma muudatusi näed, kui avad Sinu jaoks, seejärel Profiil, seejärel Muudatused su profiilis."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Ava Sinu jaoks, seejärel Profiil, seejärel Muudatused su profiilis. Uusim muudatus on esimene. Puuduta Võta tagasi, et üks muudatus tühistada. Vaata siia, kui su voog hakkab tundma valesti."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ht": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Ou menm ajoute oswa retire yo nan Pou ou, anba Profil."
+              }
+            },
+            "importance": {
+              "body": "Louvri Pou ou, apre sa Profil, epi peze yon reyalite. Anba Paramèt, Montre m fikse konbyen nouvèl sou li ou wè. Meni ki anwo a modifye oswa retire li. Eseye yon nivo ki pi ba anvan ou retire li."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Fil la montre istwa Mera chwazi pou ou, ki pi enpòtan yo anwo. Chak reyalite gen pwòp paj li anba Profil. Onglet Istwa a kenbe istwa ou swiv yo."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Pou ou, apre sa Profil, apre sa Piblikasyon."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Mo ak bagay ou kache yo: Pou ou, Profil, Chanjman nan pwofil ou.",
+                "2": "Piblikasyon ou make kòm Pa prefere yo: Pou ou, Profil, Piblikasyon."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Pou wè chanjman ou yo, louvri Pou ou, apre sa Profil, apre sa Chanjman nan pwofil ou."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Louvri Pou ou, apre sa Profil, apre sa Chanjman nan pwofil ou. Dènye chanjman an parèt premye. Peze Anile pou defè yonn. Gade isit la si fil ou kòmanse sanble pa bon."
+            }
+          }
+        }
+      }
+    }
+  },
+  "hr": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Sam ih dodaješ ili uklanjaš u Za tebe, pod Profil."
+              }
+            },
+            "importance": {
+              "body": "Otvori Za tebe, zatim Profil, i dodirni činjenicu. Pod Postavke, Prikaži mi određuje koliko vijesti o njoj vidiš. Izbornik na vrhu uređuje je ili uklanja. Probaj nižu razinu prije nego je ukloniš."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Feed prikazuje priče koje je Mera odabrala za tebe, najrelevantnije pri vrhu. Svaka činjenica ima svoju stranicu pod Profil. Kartica Priče sadrži priče koje pratiš."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Za tebe, zatim Profil, zatim Izvori."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Riječi i stvari koje si sakrio: Za tebe, Profil, Promjene tvog profila.",
+                "2": "Izvori označeni kao Nije preferirano: Za tebe, Profil, Izvori."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Da vidiš svoje promjene, otvori Za tebe, zatim Profil, zatim Promjene tvog profila."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Otvori Za tebe, zatim Profil, zatim Promjene tvog profila. Najnovija promjena je prva. Dodirni Poništi da poništiš jednu. Pogledaj ovdje ako ti Feed počne djelovati krivo."
+            }
+          }
+        }
+      }
+    }
+  },
+  "he": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "אפשר להוסיף או להסיר אותם בעצמך, במסך “בשבילך”, תחת “פרופיל”."
+              }
+            },
+            "importance": {
+              "body": "פתח/י את “בשבילך”, אחר כך “פרופיל”, ולחץ/י על עובדה. תחת “הגדרות”, “הצג לי” קובע כמה מהחדשות שלה תראה/י. התפריט למעלה עורך אותה או מסיר/ה אותה. נסה/י רמה נמוכה יותר לפני שתסיר/י אותה."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "הפיד מציג את הכתבות ש-מירה בחרה בשבילך, והרלוונטיות ביותר מופיעות למעלה. לכל עובדה יש דף משלה תחת “פרופיל”. הלשונית “כתבות” מכילה את הכתבות שאתה עוקב אחריהן."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "בשבילך, ואז פרופיל, ואז פרסומים."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "מילים ודברים שהסתרת: בשבילך, פרופיל, שינויים בפרופיל שלך.",
+                "2": "פרסומים שסימנת כלא מועדפים: בשבילך, פרופיל, פרסומים."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "כדי לראות את השינויים שלך, פתח/י בשבילך, ואז פרופיל, ואז שינויים בפרופיל שלך."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "פתח/י בשבילך, ואז פרופיל, ואז שינויים בפרופיל שלך. השינוי החדש ביותר מופיע ראשון. לחץ/י על ביטול כדי לבטל שינוי. בדוק/י כאן אם הפיד שלך מתחיל להרגיש לא נכון."
+            }
+          }
+        }
+      }
+    }
+  },
+  "gu": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "તમે તેમને જાતે તમારા માટે, પ્રોફાઇલ હેઠળ ઉમેરી કે દૂર કરી શકો છો."
+              }
+            },
+            "importance": {
+              "body": "તમારા માટે ખોલો, પછી પ્રોફાઇલ, અને એક હકીકત પર ટૅપ કરો. ગોઠવણી હેઠળ, મને બતાવો તેના સમાચારમાંથી તમે કેટલા જુઓ છો તે નક્કી કરે છે. ટોચનો મેનૂ તેને સુધારે કે દૂર કરે છે. દૂર કરતા પહેલાં નીચલા સ્તરને અજમાવી જુઓ."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "ફીડમાં મેરા તમારા માટે પસંદ કરેલી વાર્તાઓ બતાવે છે, સૌથી સંબંધિત ઉપર. દરેક હકીકતનું પોતાનું પેજ પ્રોફાઇલ હેઠળ હોય છે. વાર્તાઓ ટૅબમાં તમે ફોલો કરો છો તે વાર્તાઓ હોય છે."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "તમારા માટે, પછી પ્રોફાઇલ, પછી પ્રકાશનો."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "છુપાવેલા શબ્દો અને વસ્તુઓ: તમારા માટે, પ્રોફાઇલ, તમારી પ્રોફાઇલમાં ફેરફાર.",
+                "2": "પસંદગીમાં નથી તરીકે ચિહ્નિત પ્રકાશનો: તમારા માટે, પ્રોફાઇલ, પ્રકાશનો."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "તમારા ફેરફારો જોવા માટે, તમારા માટે, પ્રોફાઇલ, પછી તમારી પ્રોફાઇલમાં ફેરફાર ખોલો."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "તમારા માટે, પ્રોફાઇલ, પછી તમારી પ્રોફાઇલમાં ફેરફાર ખોલો. સૌથી નવો ફેરફાર પહેલો આવે છે. એકને ઉલટાવવા માટે પૂર્વવત કરો ટૅપ કરો. જો તમારી ફીડ ખોટી લાગવા માંડે તો અહીં જુઓ."
+            }
+          }
+        }
+      }
+    }
+  },
+  "hi": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "आप इन्हें खुद आपके लिए में, प्रोफ़ाइल के नीचे जोड़ सकते हैं या हटा सकते हैं।"
+              }
+            },
+            "importance": {
+              "body": "आपके लिए खोलें, फिर प्रोफ़ाइल, और कोई तथ्य टैप करें। सेटिंग्स के नीचे मुझे दिखाएं तय करता है कि उससे जुड़ी कितनी खबरें आप देखते हैं। ऊपर का मेन्यू उसे बदलने या हटाने देता है। हटाने से पहले कम स्तर आज़माएं।"
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "फीड में मेरा आपके लिए चुनी गई स्टोरीज़ दिखाता है, जो सबसे ज़्यादा काम की हों वे ऊपर होती हैं। हर तथ्य का अपना पेज प्रोफ़ाइल के नीचे होता है। स्टोरीज़ टैब में वे स्टोरीज़ रहती हैं जिन्हें आप फ़ॉलो करते हैं।"
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "आपके लिए, फिर प्रोफ़ाइल, फिर प्रकाशन।"
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "जो शब्द और चीज़ें आपने छिपाई हैं: आपके लिए, प्रोफ़ाइल, आपकी प्रोफ़ाइल में बदलाव।",
+                "2": "जिन प्रकाशनों को आपने पसंदीदा नहीं चिह्नित किया: आपके लिए, प्रोफ़ाइल, प्रकाशन।"
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "अपने बदलाव देखने के लिए आपके लिए खोलें, फिर प्रोफ़ाइल, फिर आपकी प्रोफ़ाइल में बदलाव।"
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "आपके लिए खोलें, फिर प्रोफ़ाइल, फिर आपकी प्रोफ़ाइल में बदलाव। सबसे नया बदलाव सबसे ऊपर होता है। किसी एक बदलाव को पलटने के लिए पहले जैसा करें पर टैप करें। अगर आपकी फीड गलत लगने लगे, तो यहां देखें।"
+            }
+          }
+        }
+      }
+    }
+  },
+  "hu": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "A Neked lapon, a Profil alatt magad adod hozzá vagy távolítod el őket."
+              }
+            },
+            "importance": {
+              "body": "Nyisd meg a Neked lapot, majd a Profil lapot, és koppints egy tényre. A Beállítások alatt a Mutasd határozza meg, mennyi hírét látod. A tetején lévő menüben szerkesztheted vagy törölheted. Törlés előtt próbálj ki egy alacsonyabb szintet."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "A Hírfolyam azokat a történeteket mutatja, amelyeket a Mera neked válogatott, a legfontosabbak felül. Minden ténynek külön oldala van a Profil alatt. A Történetek fülön vannak azok a történetek, amelyeket követsz."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Neked, majd Profil, majd Kiadványok."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Elrejtett szavak és dolgok: Neked, Profil, Változások a profilodon.",
+                "2": "Kiadványok, amelyeket Nem preferáltként jelöltél: Neked, Profil, Kiadványok."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "A változásaid megtekintéséhez nyisd meg a Neked lapot, majd a Profil lapot, majd a Változások a profilodon lapot."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Nyisd meg a Neked lapot, majd a Profil lapot, majd a Változások a profilodon lapot. A legújabb változás van legelöl. Koppints a Visszavonás gombra egy változás visszafordításához. Ha a hírfolyamod furcsának kezd tűnni, ide nézz."
+            }
+          }
+        }
+      }
+    }
+  },
+  "id": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Anda menambah atau menghapusnya sendiri di Untuk Anda, pada bagian Profil."
+              }
+            },
+            "importance": {
+              "body": "Buka Untuk Anda, lalu Profil, dan ketuk sebuah fakta. Di Pengaturan, Tampilkan menentukan seberapa banyak berita tentangnya yang Anda lihat. Menu di bagian atas mengedit atau menghapusnya. Coba tingkat yang lebih rendah sebelum Anda menghapusnya."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Umpan menampilkan cerita yang dipilih Mera untuk Anda, dengan yang paling relevan di atas. Setiap fakta punya halamannya sendiri di Profil. Tab Cerita berisi cerita yang Anda ikuti."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Untuk Anda, lalu Profil, lalu Publikasi."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Kata dan hal yang Anda sembunyikan: Untuk Anda, Profil, Perubahan pada profil Anda.",
+                "2": "Publikasi yang Anda tandai Jangan tampilkan: Untuk Anda, Profil, Publikasi."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Untuk melihat perubahan Anda, buka Untuk Anda, lalu Profil, lalu Perubahan pada profil Anda."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Buka Untuk Anda, lalu Profil, lalu Perubahan pada profil Anda. Perubahan terbaru ada di urutan pertama. Ketuk Urungkan untuk membalik satu perubahan. Lihat di sini jika Umpan Anda mulai terasa keliru."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ja": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "「あなたへ」の「プロフィール」から、自分で追加または削除できます。"
+              }
+            },
+            "importance": {
+              "body": "「あなたへ」を開いて「プロフィール」に進み、ファクトをタップしてください。「設定」の「表示」では、そのファクトのニュースをどのくらい見るかを決められます。上のメニューから編集または削除できます。削除する前に、より低いレベルを試してみてください。"
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "フィードには、メラがあなたのために選んだストーリーが表示され、関連性の高いものほど上に並びます。各ファクトには「プロフィール」の下に専用のページがあります。「ストーリー」タブには、フォローしているストーリーが入っています。"
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "「あなたへ」、「プロフィール」、「媒体」の順に開きます。"
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "非表示にした言葉や項目：「あなたへ」、「プロフィール」、「プロフィールの変更」",
+                "2": "「表示しない」に設定した媒体：「あなたへ」、「プロフィール」、「媒体」"
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "変更を確認するには、「あなたへ」、「プロフィール」、「プロフィールの変更」の順に開いてください。"
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "「あなたへ」、「プロフィール」、「プロフィールの変更」の順に開いてください。最新の変更が一番上に表示されます。「元に戻す」をタップすると、ひとつの変更を取り消せます。フィードがおかしいと感じたら、ここを確認してください。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "it": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Li aggiungi o li rimuovi tu stesso in Per te, sotto Profilo."
+              }
+            },
+            "importance": {
+              "body": "Apri Per te, poi Profilo, e tocca un fatto. In Impostazioni, Mostrami decide quante notizie su quel fatto vedi. Il menu in alto lo modifica o lo rimuove. Prova un livello più basso prima di rimuoverlo."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Notizie mostra le storie che Mera ha scelto per te, le più pertinenti in alto. Ogni fatto ha una sua pagina in Profilo. La scheda Storie contiene le storie che segui."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Per te, poi Profilo, poi Testate."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Parole e cose nascoste: Per te, Profilo, Modifiche al tuo profilo.",
+                "2": "Testate contrassegnate come Non preferita: Per te, Profilo, Testate."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Per vedere le tue modifiche, apri Per te, poi Profilo, poi Modifiche al tuo profilo."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Apri Per te, poi Profilo, poi Modifiche al tuo profilo. La modifica più recente è in cima. Tocca Annulla per invertirne una. Guarda qui se le tue Notizie iniziano a sembrarti sbagliate."
+            }
+          }
+        }
+      }
+    }
+  },
+  "mk": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Сам ги додаваш или ги бришеш во За тебе, под Профил."
+              }
+            },
+            "importance": {
+              "body": "Отвори За тебе, па Профил, и допри еден факт. Под Поставки, Прикажи ми одредува колку од неговите вести ќе видиш. Менито горе го уредува или го отстранува. Обиди се со пониско ниво пред да го отстраниш."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Текот ги прикажува приказните што Мера ги избра за тебе, со најважните на врвот. Секој факт има своја страница под Профил. Табот Приказни ги содржи приказните што ги следиш."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "За тебе, па Профил, па Медиуми."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Зборови и работи што се скриени: За тебе, Профил, Промени во твојот профил.",
+                "2": "Медиуми означени како Не е претпочитан: За тебе, Профил, Медиуми."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "За да ги видиш промените, отвори За тебе, па Профил, па Промени во твојот профил."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Отвори За тебе, па Профил, па Промени во твојот профил. Најновата промена е прва. Допри Врати за да поништиш една. Погледни тука ако Текот почне да ти изгледа погрешно."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ko": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "회원님을 위해 탭의 프로필에서 직접 추가하거나 삭제할 수 있어요."
+              }
+            },
+            "importance": {
+              "body": "회원님을 위해에서 프로필을 열고 사실을 탭하세요. 피드 설정에 있는 보여줄 추천에서 그 사실과 관련된 뉴스를 얼마나 볼지 정할 수 있어요. 위쪽 메뉴에서 수정하거나 삭제할 수 있어요. 삭제하기 전에 더 낮은 단계를 먼저 써 보세요."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "피드에는 메라가 회원님을 위해 고른 기사가 표시되며, 관련도가 높은 기사가 위에 와요. 각 사실은 프로필 아래에 자기만의 페이지가 있어요. 스토리 탭에는 회원님이 팔로우한 스토리가 모여 있어요."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "회원님을 위해, 프로필, 언론사 순서로 누르세요."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "숨긴 단어와 항목: 회원님을 위해, 프로필, 프로필 변경 사항.",
+                "2": "선호 안 함으로 표시한 언론사: 회원님을 위해, 프로필, 언론사."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "변경 사항을 보려면 회원님을 위해, 프로필, 프로필 변경 사항 순서로 여세요."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "회원님을 위해, 프로필, 프로필 변경 사항 순서로 여세요. 가장 최근 변경이 맨 위에 있어요. 하나를 되돌리려면 실행 취소를 누르세요. 피드가 이상해 보이기 시작하면 여기를 확인해 보세요."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ka": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "თქვენ თვითონ ამატებთ ან შლით მათ თქვენთვის გვერდზე, პროფილის ქვეშ."
+              }
+            },
+            "importance": {
+              "body": "გახსენით თქვენთვის, შემდეგ პროფილი, და შეეხეთ ერთ-ერთ ფაქტს. პარამეტრებში მაჩვენე განსაზღვრავს, რამდენი ამ თემის ამბავი გხვდებათ. ზედა მენიუ ცვლის ან შლის მას. სცადეთ დაბალი დონე, სანამ წაშლით."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "ლენტაში ჩანს ამბები, რომლებიც მერა თქვენთვის შეარჩია, ყველაზე შესაბამისი ზემოთ. თითოეულ ფაქტს საკუთარი გვერდი აქვს პროფილის ქვეშ. სიუჟეტები ჩანართში ჩანს ის ამბები, რომლებსაც მიჰყვებით."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "თქვენთვის, შემდეგ პროფილი, შემდეგ გამოცემები."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "სიტყვები და თემები, რომლებიც დამალეთ: თქვენთვის, პროფილი, ცვლილებები თქვენს პროფილში.",
+                "2": "გამოცემები, რომლებიც მონიშნეთ როგორც არასასურველი: თქვენთვის, პროფილი, გამოცემები."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "თქვენი ცვლილებების სანახავად გახსენით თქვენთვის, შემდეგ პროფილი, შემდეგ ცვლილებები თქვენს პროფილში."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "გახსენით თქვენთვის, შემდეგ პროფილი, შემდეგ ცვლილებები თქვენს პროფილში. ყველაზე ახალი ცვლილება პირველია. დააჭირეთ დაბრუნებას, რომ ერთი გააუქმოთ. ამას შეხედეთ, თუ თქვენი ლენტა არასწორად გეჩვენებათ."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ms": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Anda sendiri menambah atau membuang topik dalam Untuk anda, di bawah Profil."
+              }
+            },
+            "importance": {
+              "body": "Buka Untuk anda, kemudian Profil, dan ketik satu fakta. Di bawah Tetapan, Tunjukkan menetapkan berapa banyak berita tentangnya yang anda lihat. Menu di bahagian atas menyunting atau membuangnya. Cuba tahap yang lebih rendah sebelum anda membuangnya."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Suapan menunjukkan cerita yang dipilih Mera untuk anda, yang paling relevan di bahagian atas. Setiap fakta mempunyai halamannya sendiri di bawah Profil. Tab Cerita menyimpan cerita yang anda ikuti."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Untuk anda, kemudian Profil, kemudian Penerbitan."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Perkataan dan perkara yang anda sembunyikan: Untuk anda, Profil, Perubahan pada profil anda.",
+                "2": "Penerbitan yang anda tandakan Tidak diutamakan: Untuk anda, Profil, Penerbitan."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Untuk melihat perubahan anda, buka Untuk anda, kemudian Profil, kemudian Perubahan pada profil anda."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Buka Untuk anda, kemudian Profil, kemudian Perubahan pada profil anda. Perubahan terbaru di hadapan. Ketik Buat asal untuk membalikkan satu perubahan. Lihat di sini jika suapan anda mula terasa tidak betul."
+            }
+          }
+        }
+      }
+    }
+  },
+  "lv": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Tu pats vari tos pievienot vai noņemt sadaļā Tev, cilnē Profils."
+              }
+            },
+            "importance": {
+              "body": "Atver sadaļu Tev, pēc tam Profils, un pieskaries faktam. Iestatījumos opcija Rādīt man nosaka, cik daudz ziņu par to redzi. Izvēlne augšā ļauj to rediģēt vai noņemt. Pirms noņemšanas pamēģini zemāku līmeni."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Plūsma rāda stāstus, ko Mera izvēlējusies tev, vispiemērotākie ir augšā. Katram faktam ir sava lapa sadaļā Profils. Cilnē Stāsti ir stāsti, kuriem tu seko."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Tev, pēc tam Profils, pēc tam Publikācijas."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Vārdi un lietas, ko paslēpi: Tev, Profils, Izmaiņas jūsu profilā.",
+                "2": "Publikācijas, ko atzīmēji kā Nav iecienīts: Tev, Profils, Publikācijas."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Lai redzētu izmaiņas, atver Tev, pēc tam Profils, pēc tam Izmaiņas jūsu profilā."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Atver Tev, pēc tam Profils, pēc tam Izmaiņas jūsu profilā. Jaunākā izmaiņa ir pirmā. Lai atceltu kādu, pieskaries Atsaukt. Skaties šeit, ja plūsma sāk šķist nepareiza."
+            }
+          }
+        }
+      }
+    }
+  },
+  "nl": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Je voegt ze zelf toe of verwijdert ze in Voor jou, onder Profiel."
+              }
+            },
+            "importance": {
+              "body": "Open Voor jou, dan Profiel, en tik op een feit. Onder Instellingen bepaalt Toon hoeveel nieuws je ervan ziet. Het menu bovenaan past het aan of verwijdert het. Probeer een lager niveau voordat je het verwijdert."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "De Feed toont de verhalen die Mera voor jou heeft gekozen, de meest relevante bovenaan. Elk feit heeft zijn eigen pagina onder Profiel. Het tabblad Verhalen bevat de verhalen die je volgt."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Voor jou, dan Profiel, dan Publicaties."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Woorden en dingen die je hebt verborgen: Voor jou, Profiel, Wijzigingen in je profiel.",
+                "2": "Publicaties die je als Liever niet hebt gemarkeerd: Voor jou, Profiel, Publicaties."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Om je wijzigingen te zien, open je Voor jou, dan Profiel, dan Wijzigingen in je profiel."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Open Voor jou, dan Profiel, dan Wijzigingen in je profiel. De nieuwste wijziging staat bovenaan. Tik op Ongedaan maken om er een terug te draaien. Kijk hier als je Feed verkeerd aanvoelt."
+            }
+          }
+        }
+      }
+    }
+  },
+  "no": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Du legger til eller fjerner dem selv i For deg, under Profil."
+              }
+            },
+            "importance": {
+              "body": "Åpne For deg, deretter Profil, og trykk på et faktum. Under Innstillinger angir Vis meg hvor mye av nyhetene om det du ser. Menyen øverst redigerer eller fjerner det. Prøv et lavere nivå før du fjerner det."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Feed viser sakene Mera har valgt ut for deg, de mest relevante øverst. Hvert faktum har sin egen side under Profil. Fanen Saker inneholder sakene du følger."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "For deg, deretter Profil, deretter Publikasjoner."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Ord og ting du har skjult: For deg, Profil, Endringer i profilen din.",
+                "2": "Publikasjoner du har merket Ikke foretrukket: For deg, Profil, Publikasjoner."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "For å se endringene dine, åpne For deg, deretter Profil, deretter Endringer i profilen din."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Åpne For deg, deretter Profil, deretter Endringer i profilen din. Den nyeste endringen står først. Trykk Angre for å reversere en. Se her hvis Feed begynner å føles feil."
+            }
+          }
+        }
+      }
+    }
+  },
+  "mt": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Int tzid jew tneħħi dawn innifsek f'Għalik, taħt Profil."
+              }
+            },
+            "importance": {
+              "body": "Iftaħ Għalik, imbagħad Profil, u ikklikkja fuq fatt. Taħt Għażliet, Uri lili tiddetermina kemm mill-aħbarijiet tiegħu tara. Il-menu fil-quċċata jibdel jew ineħħi dan. Ipprova livell aktar baxx qabel ma tneħħih."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Il-Feed juri l-istejjer li Mera għażlet għalik, l-aktar rilevanti fil-quċċata. Kull fatt għandu paġna tiegħu taħt Profil. It-tab Stejjer iżomm l-istejjer li tsegwi."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Għalik, imbagħad Profil, imbagħad Pubblikazzjonijiet."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Kliem u affarijiet li moħbi: Għalik, Profil, Bidliet fil-profil tiegħek.",
+                "2": "Pubblikazzjonijiet immarkati bħala Mhux preferut: Għalik, Profil, Pubblikazzjonijiet."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Biex tara l-bidliet tiegħek, iftaħ Għalik, imbagħad Profil, imbagħad Bidliet fil-profil tiegħek."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Iftaħ Għalik, imbagħad Profil, imbagħad Bidliet fil-profil tiegħek. L-iktar bidla ġdida tidher l-ewwel. Ikklikkja Ħassar biex tmexxi waħda lura. Ara hawn jekk il-Feed jibda jidher ħażin."
+            }
+          }
+        }
+      }
+    }
+  },
+  "mr": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "तुम्ही ते स्वतः तुमच्यासाठी मधील प्रोफाइल विभागात जोडू किंवा काढू शकता."
+              }
+            },
+            "importance": {
+              "body": "तुमच्यासाठी उघडा, मग प्रोफाइल उघडा आणि एक तथ्य दाबा. सेटिंग्ज अंतर्गत, \"हे दाखवा\" मध्ये ठरवा की तुम्हाला त्याच्या किती बातम्या दिसतील. वरचा मेनू ते बदलतो किंवा काढतो. काढण्याआधी कमी पातळी वापरून पहा."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "फीडमध्ये मेराने तुमच्यासाठी निवडलेल्या बातम्या दिसतात, सर्वात संबंधित वरती. प्रत्येक तथ्याचे स्वतःचे पान प्रोफाइल अंतर्गत असते. कथा टॅबमध्ये तुम्ही फॉलो करत असलेल्या कथा असतात."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "तुमच्यासाठी, मग प्रोफाइल, मग प्रकाशने."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "तुम्ही लपवलेले शब्द आणि गोष्टी: तुमच्यासाठी, प्रोफाइल, तुमच्या प्रोफाइलमधील बदल.",
+                "2": "तुम्ही पसंत नाही म्हणून चिन्हांकित केलेली प्रकाशने: तुमच्यासाठी, प्रोफाइल, प्रकाशने."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "तुमचे बदल पाहण्यासाठी, तुमच्यासाठी उघडा, मग प्रोफाइल, मग तुमच्या प्रोफाइलमधील बदल."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "तुमच्यासाठी उघडा, मग प्रोफाइल, मग तुमच्या प्रोफाइलमधील बदल. सर्वात नवा बदल सर्वात वर असतो. एखादा बदल उलटवण्यासाठी पूर्ववत करा दाबा. तुमची फीड चुकीची वाटू लागली तर इथे पाहा."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Você mesmo adiciona ou remove em Para você, em Perfil."
+              }
+            },
+            "importance": {
+              "body": "Abra Para você, depois Perfil, e toque em um fato. Em Ajustes, Mostrar define quanto das notícias dele você vê. O menu no topo edita ou remove o fato. Experimente um nível mais baixo antes de remover."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "O Feed mostra as histórias que Mera escolheu para você, as mais relevantes no topo. Cada fato tem sua própria página em Perfil. A aba Histórias guarda as histórias que você segue."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Para você, depois Perfil, depois Publicações."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Palavras e assuntos que você ocultou: Para você, Perfil, Mudanças no seu perfil.",
+                "2": "Publicações marcadas como Não preferida: Para você, Perfil, Publicações."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Para ver suas mudanças, abra Para você, depois Perfil, depois Mudanças no seu perfil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Abra Para você, depois Perfil, depois Mudanças no seu perfil. A mudança mais recente fica no topo. Toque em Desfazer para reverter uma delas. Veja aqui se o seu feed começar a parecer errado."
+            }
+          }
+        }
+      }
+    }
+  },
+  "lt": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Pridedate arba pašalinate juos patys skiltyje Jums, skirtuke Profilis."
+              }
+            },
+            "importance": {
+              "body": "Atidarykite Jums, tada Profilis, ir palieskite faktą. Skiltyje Nustatymai nustatymas Rodyti man lemia, kiek jo naujienų matote. Meniu viršuje leidžia jį keisti arba pašalinti. Prieš pašalindami išbandykite žemesnį lygį."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Srautas rodo istorijas, kurias Mera parinko jums, aktualiausios viršuje. Kiekvienas faktas turi savo puslapį skiltyje Profilis. Skirtuke Istorijos rodomos istorijos, kurias sekate."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Jums, tada Profilis, tada Leidiniai."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Žodžiai ir dalykai, kuriuos paslėpėte: Jums, Profilis, Profilio pakeitimai.",
+                "2": "Leidiniai, pažymėti kaip Nepageidaujama: Jums, Profilis, Leidiniai."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Norėdami pamatyti pakeitimus, atidarykite Jums, tada Profilis, tada Profilio pakeitimai."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Atidarykite Jums, tada Profilis, tada Profilio pakeitimai. Naujausias pakeitimas rodomas pirmas. Palieskite Anuliuoti, kad atšauktumėte vieną pakeitimą. Žiūrėkite čia, jei srautas pradeda atrodyti neteisingai."
+            }
+          }
+        }
+      }
+    }
+  },
+  "pl": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Dodajesz je lub usuwasz sam w sekcji Dla Ciebie, w części Profil."
+              }
+            },
+            "importance": {
+              "body": "Otwórz Dla Ciebie, potem Profil, i dotknij fakt. W Ustawieniach opcja Pokaż mi określa, ile wiadomości o nim widzisz. Menu u góry edytuje go lub usuwa. Najpierw spróbuj niższego poziomu, zanim go usuniesz."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Strumień pokazuje historie, które Mera wybrała dla Ciebie, najbardziej trafne na górze. Każdy fakt ma własną stronę w sekcji Profil. Zakładka Historie zawiera historie, które śledzisz."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Dla Ciebie, potem Profil, potem Publikacje."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Słowa i rzeczy, które ukryłeś: Dla Ciebie, Profil, Zmiany w Twoim profilu.",
+                "2": "Publikacje oznaczone jako Niepreferowany: Dla Ciebie, Profil, Publikacje."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Aby zobaczyć swoje zmiany, otwórz Dla Ciebie, potem Profil, potem Zmiany w Twoim profilu."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Otwórz Dla Ciebie, potem Profil, potem Zmiany w Twoim profilu. Najnowsza zmiana jest na górze. Dotknij Cofnij, aby cofnąć jedną z nich. Zajrzyj tutaj, jeśli Twój strumień zacznie wydawać się nietrafiony."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ga": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Cuireann tú leo nó baineann tú díobh iad féin ar an scáileán Duitse, faoi Próifíl."
+              }
+            },
+            "importance": {
+              "body": "Oscail Duitse, ansin Próifíl, agus tapáil fíric. Faoi Cumraíocht, socraíonn Taispeáin dom cé mhéad de na scéalta a fheiceann tú. Déanann an roghchlár ag barr an scáileáin é a chur in eagar nó a bhaint. Bain triail as leibhéal níos ísle sula mbainfidh tú é."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Taispeánann an tSruth na scéalta a roghnaigh Mera duit, na cinn is ábhartha ag an mbarr. Tá leathanach ar leith ag gach fíric faoi Próifíl. Coinníonn an cluaisín Scéalta na scéalta a leanann tú."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Duitse, ansin Próifíl, ansin Foilseacháin."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Focail agus rudaí a d'fholaigh tú: Duitse, Próifíl, Athruithe ar do phróifíl.",
+                "2": "Foilseacháin a mharcáil tú Níor fhearr leat: Duitse, Próifíl, Foilseacháin."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Chun d'athruithe a fheiceáil, oscail Duitse, ansin Próifíl, ansin Athruithe ar do phróifíl."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Oscail Duitse, ansin Próifíl, ansin Athruithe ar do phróifíl. Is é an t-athrú is nuaí atá ar an gcéad dul síos. Tapáil Cealaigh chun ceann a chur ar ais. Breathnaigh anseo má thosaíonn do shruth ag mothú mícheart."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sv": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Du lägger till eller tar bort dem själv i För dig, under Profil."
+              }
+            },
+            "importance": {
+              "body": "Öppna För dig, sedan Profil, och tryck på ett faktum. Under Inställningar avgör Visa mig hur mycket av dess nyheter du ser. Menyn överst redigerar eller tar bort det. Prova en lägre nivå innan du tar bort det."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Flödet visar berättelserna Mera har valt ut åt dig, med de mest relevanta högst upp. Varje faktum har sin egen sida under Profil. Fliken Berättelser innehåller de berättelser du följer."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "För dig, sedan Profil, sedan Publikationer."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Ord och saker du dolt: För dig, Profil, Ändringar i din profil.",
+                "2": "Publikationer du markerat som Inte prioriterad: För dig, Profil, Publikationer."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "För att se dina ändringar, öppna För dig, sedan Profil, sedan Ändringar i din profil."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Öppna För dig, sedan Profil, sedan Ändringar i din profil. Den senaste ändringen står först. Tryck på Ångra för att vända på en. Titta här om ditt flöde börjar kännas fel."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ro": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Le adaugi sau le ștergi tu, din Pentru tine, sub Profil."
+              }
+            },
+            "importance": {
+              "body": "Deschide Pentru tine, apoi Profil, și apasă pe un fapt. Sub Setări, Arată-mi stabilește cât din știrile lui vezi. Meniul de sus îl editează sau îl șterge. Încearcă un nivel mai scăzut înainte să-l ștergi."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Fluxul arată poveștile pe care Mera le-a ales pentru tine, cele mai relevante sus. Fiecare fapt are propria pagină la Profil. Fila Povești ține poveștile pe care le urmărești."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Pentru tine, apoi Profil, apoi Publicații."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Cuvinte și lucruri pe care le-ai ascuns: Pentru tine, Profil, Modificări ale profilului tău.",
+                "2": "Publicații marcate ca Nepreferat: Pentru tine, Profil, Publicații."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Ca să vezi modificările, deschide Pentru tine, apoi Profil, apoi Modificări ale profilului tău."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Deschide Pentru tine, apoi Profil, apoi Modificări ale profilului tău. Cea mai nouă modificare este prima. Apasă Anulează ca să inversezi una. Uită-te aici dacă fluxul începe să pară greșit."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ru": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Вы сами добавляете или удаляете их в разделе «Для вас», в блоке «Профиль»."
+              }
+            },
+            "importance": {
+              "body": "Откройте «Для вас», затем «Профиль» и нажмите на факт. В разделе «Настройки» пункт «Показать» задаёт, сколько новостей по нему вы видите. Меню вверху позволяет изменить факт или удалить его. Попробуйте сначала понизить уровень, а потом удаляйте."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "В ленте показаны истории, которые отобрала Мера, самые важные вверху. У каждого факта есть своя страница в разделе «Профиль». На вкладке «Истории» лежат истории, на которые вы подписаны."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "«Для вас», затем «Профиль», затем «Издания»."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Слова и темы, которые вы скрыли: «Для вас», «Профиль», «Изменения в вашем профиле».",
+                "2": "Издания, отмеченные как «Не показывать»: «Для вас», «Профиль», «Издания»."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Чтобы увидеть изменения, откройте «Для вас», затем «Профиль», затем «Изменения в вашем профиле»."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Откройте «Для вас», затем «Профиль», затем «Изменения в вашем профиле». Самое новое изменение вверху. Нажмите «Отменить», чтобы откатить одно из них. Загляните сюда, если лента начала казаться неправильной."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sk": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Pridávate ich alebo odstraňujete sami v sekcii Pre vás, pod Profilom."
+              }
+            },
+            "importance": {
+              "body": "Otvorte Pre vás, potom Profil, a klepnite na fakt. Pod položkou Nastavenia nastavíte pomocou Ukáž mi, koľko jeho správ uvidíte. Ponuka hore slúži na úpravu alebo odstránenie. Skúste nižšiu úroveň skôr, než ho odstránite."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Kanál zobrazuje príbehy, ktoré pre vás vybrala Mera, najdôležitejšie hore. Každý fakt má vlastnú stránku v sekcii Profil. Karta Príbehy obsahuje príbehy, ktoré sledujete."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Pre vás, potom Profil, potom Publikácie."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Slová a veci, ktoré ste skryli: Pre vás, Profil, Zmeny vášho profilu.",
+                "2": "Publikácie označené ako Neuprednostňované: Pre vás, Profil, Publikácie."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Ak chcete vidieť zmeny, otvorte Pre vás, potom Profil, potom Zmeny vášho profilu."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Otvorte Pre vás, potom Profil, potom Zmeny vášho profilu. Najnovšia zmena je prvá. Klepnutím na Späť zrušíte jednu z nich. Pozrite sa sem, ak sa vám kanál začne zdať zlý."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sw": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Unaziongeza au kuziondoa mwenyewe kwenye Kwa ajili yako, chini ya Wasifu."
+              }
+            },
+            "importance": {
+              "body": "Fungua Kwa ajili yako, kisha Wasifu, kisha gusa Taarifa. Chini ya Mipangilio, Nionyeshe huweka kiasi cha habari zake unazoona. Menyu iliyo juu hubadilisha au kuondoa taarifa hiyo. Jaribu kiwango cha chini kabla ya kuiondoa."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Mlisho unaonyesha habari ambazo Mera amekuchagulia, zenye umuhimu zaidi juu. Kila taarifa ina ukurasa wake chini ya Wasifu. Kichupo cha Habari kina habari unazofuatilia."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Kwa ajili yako, kisha Wasifu, kisha Machapisho."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Maneno na mambo uliyoficha: Kwa ajili yako, Wasifu, Mabadiliko kwenye wasifu wako.",
+                "2": "Machapisho uliyoweka kuwa Hupendelewi: Kwa ajili yako, Wasifu, Machapisho."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Ili kuona mabadiliko yako, fungua Kwa ajili yako, kisha Wasifu, kisha Mabadiliko kwenye wasifu wako."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Fungua Kwa ajili yako, kisha Wasifu, kisha Mabadiliko kwenye wasifu wako. Mabadiliko mapya zaidi yako juu. Gusa Tendua ili kurudisha nyuma moja. Angalia hapa mlisho wako ukianza kuonekana si sahihi."
+            }
+          }
+        }
+      }
+    }
+  },
+  "tr": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Bunları Sizin için ekranında, Profil bölümünün altından kendiniz ekleyebilir ya da kaldırabilirsiniz."
+              }
+            },
+            "importance": {
+              "body": "Sizin için, ardından Profil bölümünü açın ve bir bilgiye dokunun. Ayarlar altında Göster, o konudaki haberlerin ne kadarını göreceğinizi belirler. Üstteki menü bilgiyi düzenler ya da kaldırır. Kaldırmadan önce daha düşük bir düzey deneyin."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Akış, Mera'nın sizin için seçtiği haberleri gösterir ve en ilgili olanlar en üstte yer alır. Her bilginin Profil altında kendi sayfası vardır. Haberler sekmesinde takip ettiğiniz haberler bulunur."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Sizin için, ardından Profil, ardından Yayınlar."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Gizlediğiniz sözcükler ve şeyler: Sizin için, Profil, Profilinizdeki değişiklikler.",
+                "2": "Tercih edilmeyen olarak işaretlediğiniz yayınlar: Sizin için, Profil, Yayınlar."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Değişikliklerinizi görmek için Sizin için, ardından Profil, ardından Profilinizdeki değişiklikler bölümünü açın."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Sizin için, ardından Profil, ardından Profilinizdeki değişiklikler bölümünü açın. En yeni değişiklik en üstte yer alır. Birini geri almak için Geri al'a dokunun. Akışınız yanlış gelmeye başlarsa buraya bakın."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sq": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Ti i shton ose i heq vetë te Për ty, nën Profilin."
+              }
+            },
+            "importance": {
+              "body": "Hap Për ty, pastaj Profilin, dhe prek një fakt. Te Cilësimet, Shfaq përcakton sa nga lajmet e tij sheh. Menuja lart e redakton ose e heq. Provo një nivel më të ulët para se ta heqësh."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Lajme tregon historitë që Mera zgjodhi për ty, më të lidhurat lart. Çdo fakt ka faqen e vet nën Profilin. Skeda Histori mban historitë që ndjek."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Për ty, pastaj Profili, pastaj Botimet."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Fjalë dhe gjëra të fshehura: Për ty, Profili, Ndryshimet në profilin tënd.",
+                "2": "Botimet e shënuara Jo e preferuar: Për ty, Profili, Botimet."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Për të parë ndryshimet e tua, hap Për ty, pastaj Profilin, pastaj Ndryshimet në profilin tënd."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Hap Për ty, pastaj Profilin, pastaj Ndryshimet në profilin tënd. Ndryshimi më i ri është i pari. Prek Anulo për ta kthyer një. Shiko këtu nëse lajmet e tua fillojnë të duken gabim."
+            }
+          }
+        }
+      }
+    }
+  },
+  "sl": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Dodate ali odstranite jih sami v razdelku Zate, pod Profilom."
+              }
+            },
+            "importance": {
+              "body": "Odprite Zate, nato Profil, in tapnite dejstvo. Pod Nastavitve vam Pokaži mi določa, koliko njegovih novic vidite. Meni na vrhu ga uredi ali odstrani. Preizkusite nižjo stopnjo, preden ga odstranite."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Vir prikazuje zgodbe, ki jih je Mera izbrala za vas, z najpomembnejšimi zgoraj. Vsako dejstvo ima svojo stran pod Profilom. Zavihek Zgodbe hrani zgodbe, ki jih spremljate."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Zate, nato Profil, nato Mediji."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Besede in stvari, ki ste jih skrili: Zate, Profil, Spremembe vašega profila.",
+                "2": "Mediji, ki ste jih označili kot Ni prednostno: Zate, Profil, Mediji."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Da vidite svoje spremembe, odprite Zate, nato Profil, nato Spremembe vašega profila."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Odprite Zate, nato Profil, nato Spremembe vašega profila. Najnovejša sprememba je prva. Tapnite Razveljavi, da jo obrnete. Poglejte tukaj, če se vam vir zdi napačen."
+            }
+          }
+        }
+      }
+    }
+  },
+  "th": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "คุณเพิ่มหรือลบได้เองที่ สำหรับคุณ ภายใต้ โปรไฟล์"
+              }
+            },
+            "importance": {
+              "body": "เปิด สำหรับคุณ แล้วไปที่ โปรไฟล์ และแตะข้อเท็จจริง ในส่วน การตั้งค่า แสดงให้ฉันดู จะกำหนดว่าคุณเห็นข่าวของข้อเท็จจริงนั้นมากแค่ไหน เมนูด้านบนใช้แก้ไขหรือลบได้ ลองลดระดับลงก่อนที่จะลบ"
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "ฟีดแสดงเรื่องราวที่เมร่าเลือกให้คุณ โดยเรื่องที่เกี่ยวข้องที่สุดจะอยู่ด้านบน ข้อเท็จจริงแต่ละอย่างมีหน้าของตัวเองภายใต้ โปรไฟล์ แท็บ เรื่องราว เก็บเรื่องที่คุณติดตามไว้"
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "สำหรับคุณ แล้วไปที่ โปรไฟล์ แล้วไปที่ แหล่งข่าว"
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "คำและสิ่งที่คุณซ่อนไว้ อยู่ที่ สำหรับคุณ โปรไฟล์ การเปลี่ยนแปลงในโปรไฟล์ของคุณ",
+                "2": "แหล่งข่าวที่คุณทำเครื่องหมายว่าไม่แสดง อยู่ที่ สำหรับคุณ โปรไฟล์ แหล่งข่าว"
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "หากต้องการดูการเปลี่ยนแปลงของคุณ ให้เปิด สำหรับคุณ แล้วไปที่ โปรไฟล์ แล้วไปที่ การเปลี่ยนแปลงในโปรไฟล์ของคุณ"
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "เปิด สำหรับคุณ แล้วไปที่ โปรไฟล์ แล้วไปที่ การเปลี่ยนแปลงในโปรไฟล์ของคุณ การเปลี่ยนแปลงล่าสุดจะอยู่ด้านบนสุด แตะ เลิกทำ เพื่อย้อนการเปลี่ยนแปลงหนึ่งรายการ ดูที่นี่หากฟีดของคุณเริ่มรู้สึกไม่ถูกต้อง"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tl": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Ikaw mismo ang nagdaragdag o nagtatanggal nito sa Para sa iyo, sa ilalim ng Profile."
+              }
+            },
+            "importance": {
+              "body": "Buksan ang Para sa iyo, pagkatapos ang Profile, at i-tap ang isang katotohanan. Sa ilalim ng Pagsasaayos, itinatakda ng Ipakita sa akin kung gaano karami ang balita nito na makikita mo. Ina-edit o inaalis ito ng menu sa itaas. Subukan muna ang mas mababang antas bago mo ito alisin."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Ipinapakita ng Feed ang mga kuwentong pinili ng Mera para sa iyo, na ang pinakanauugnay ay nasa itaas. May sariling pahina ang bawat katotohanan sa ilalim ng Profile. Nasa tab na Mga Kuwento ang mga kuwentong sinusundan mo."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Para sa iyo, pagkatapos Profile, pagkatapos Mga Publikasyon."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Mga salita at bagay na itinago mo: Para sa iyo, Profile, Mga pagbabago sa profile mo.",
+                "2": "Mga publikasyong minarkahan mong Hindi gusto: Para sa iyo, Profile, Mga Publikasyon."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Para makita ang mga pagbabago mo, buksan ang Para sa iyo, pagkatapos Profile, pagkatapos Mga pagbabago sa profile mo."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Buksan ang Para sa iyo, pagkatapos Profile, pagkatapos Mga pagbabago sa profile mo. Ang pinakabagong pagbabago ang nasa itaas. I-tap ang I-undo para baligtarin ang isa. Tumingin dito kung parang mali na ang iyong feed."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ta": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "நீங்களே அவற்றைச் சேர்க்கலாம் அல்லது நீக்கலாம், அதற்கு உங்களுக்காக பகுதியில் சுயவிவரம் என்பதன் கீழ் செல்லுங்கள்."
+              }
+            },
+            "importance": {
+              "body": "உங்களுக்காக, பிறகு சுயவிவரம் பகுதியைத் திறந்து ஒரு தகவலைத் தட்டுங்கள். அமைப்புகளின் கீழ், \"இவற்றைக் காட்டு\" அதன் செய்திகளை நீங்கள் எவ்வளவு பார்க்கிறீர்கள் என்பதை அமைக்கும். மேலே உள்ள மெனு அதைத் திருத்தும் அல்லது நீக்கும். நீக்குவதற்கு முன் குறைந்த நிலையை முயற்சி செய்யுங்கள்."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "ஊட்டம் மேரா உங்களுக்காகத் தேர்ந்தெடுத்த கதைகளைக் காட்டும், மிகப் பொருத்தமானவை மேலே இருக்கும். ஒவ்வொரு தகவலுக்கும் சுயவிவரம் பகுதியின் கீழ் தனிப் பக்கம் உண்டு. கதைகள் தாவல் நீங்கள் பின்தொடரும் கதைகளை வைத்திருக்கும்."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "உங்களுக்காக, பிறகு சுயவிவரம், பிறகு வெளியீடுகள்."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "மறைத்த சொற்களும் விஷயங்களும்: உங்களுக்காக, சுயவிவரம், உங்கள் சுயவிவரத்தில் மாற்றங்கள்.",
+                "2": "நீங்கள் விருப்பமில்லாததாகக் குறித்த வெளியீடுகள்: உங்களுக்காக, சுயவிவரம், வெளியீடுகள்."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "உங்கள் மாற்றங்களைப் பார்க்க, உங்களுக்காக, பிறகு சுயவிவரம், பிறகு உங்கள் சுயவிவரத்தில் மாற்றங்கள் என்பதைத் திறவுங்கள்."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "உங்களுக்காக, பிறகு சுயவிவரம், பிறகு உங்கள் சுயவிவரத்தில் மாற்றங்கள் என்பதைத் திறவுங்கள். சமீபத்திய மாற்றம் முதலில் இருக்கும். ஒன்றைத் திரும்பப் பெற செயல்தவிர்க்கவும் என்பதைத் தட்டுங்கள். உங்கள் ஊட்டம் தவறாகத் தோன்றத் தொடங்கினால் இங்கே பாருங்கள்."
+            }
+          }
+        }
+      }
+    }
+  },
+  "uk": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Ви самі додаєте їх або видаляєте в розділі Для вас, під пунктом Профіль."
+              }
+            },
+            "importance": {
+              "body": "Відкрийте Для вас, потім Профіль, і натисніть на факт. У Налаштуваннях параметр Показувати визначає, скільки новин про нього ви бачите. Меню зверху дозволяє змінити або видалити факт. Спершу спробуйте нижчий рівень, перш ніж видаляти."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Стрічка показує історії, які Мера підібрала для вас, найважливіші вгорі. Кожен факт має власну сторінку в розділі Профіль. На вкладці Історії зберігаються історії, які ви відстежуєте."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Для вас, потім Профіль, потім Видання."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Слова та теми, які ви приховали: Для вас, Профіль, Зміни у вашому профілі.",
+                "2": "Видання, які ви позначили як «Не показувати»: Для вас, Профіль, Видання."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Щоб побачити свої зміни, відкрийте Для вас, потім Профіль, потім Зміни у вашому профілі."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Відкрийте Для вас, потім Профіль, потім Зміни у вашому профілі. Найновіша зміна вгорі. Натисніть Скасувати, щоб відмінити одну зміну. Загляньте сюди, якщо стрічка почала здаватися не такою."
+            }
+          }
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "你可以在「為你推薦」的「我的」底下自己新增或移除。"
+              }
+            },
+            "importance": {
+              "body": "打開「為你推薦」，再點「我的」，然後點一則事實。在「設定」底下，「顯示」會決定你看到多少相關新聞。頂端的選單可以編輯或移除它。移除前可以先試試較低的程度。"
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "資訊流會顯示梅拉為你挑選的報導，最相關的會排在最上面。每個事實在「我的」底下都有自己的頁面。「報導」分頁則收錄你追蹤的報導。"
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "「為你推薦」，接著「我的」，然後「媒體」。"
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "你隱藏的字詞和事物：「為你推薦」、「我的」、「個人資料的變更」。",
+                "2": "你標記為「不想看」的媒體：「為你推薦」、「我的」、「媒體」。"
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "要查看你的變更，請打開「為你推薦」，接著「我的」，然後「個人資料的變更」。"
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "打開「為你推薦」，接著「我的」，然後「個人資料的變更」。最新的變更會排在最前面。點選「復原」即可撤銷單一項變更。如果你的資訊流開始感覺不對，可以來這裡看看。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "te": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "మీరు మీ కోసం పేజీలో, ప్రొఫైల్ కింద వీటిని మీరే జోడించవచ్చు లేదా తీసివేయవచ్చు."
+              }
+            },
+            "importance": {
+              "body": "మీ కోసం, ఆ తర్వాత ప్రొఫైల్ తెరిచి, ఒక వాస్తవంపై ట్యాప్ చేయండి. అమరికలు కింద, నాకు చూపించు దాని వార్తలను మీరు ఎంత చూస్తారో సెట్ చేస్తుంది. పైన ఉన్న మెనూ దాన్ని సవరిస్తుంది లేదా తీసివేస్తుంది. తీసివేసే ముందు తక్కువ స్థాయిని ప్రయత్నించి చూడండి."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "ఫీడ్‌లో మేరా మీ కోసం ఎంచుకున్న కథనాలు కనిపిస్తాయి, ఎక్కువ సంబంధితమైనవి పైన ఉంటాయి. ప్రతి వాస్తవానికి ప్రొఫైల్ కింద దాని స్వంత పేజీ ఉంటుంది. కథనాలు ట్యాబ్‌లో మీరు అనుసరించే కథనాలు ఉంటాయి."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "మీ కోసం, ఆ తర్వాత ప్రొఫైల్, ఆ తర్వాత ప్రచురణలు."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "దాచిన పదాలు, విషయాలు: మీ కోసం, ప్రొఫైల్, మీ ప్రొఫైల్‌లో మార్పులు.",
+                "2": "ఇష్టపడనిదిగా గుర్తు పెట్టిన ప్రచురణలు: మీ కోసం, ప్రొఫైల్, ప్రచురణలు."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "మీ మార్పులు చూడడానికి, మీ కోసం పేజీ తెరిచి, ఆ తర్వాత ప్రొఫైల్, ఆ తర్వాత మీ ప్రొఫైల్‌లో మార్పులు తెరవండి."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "మీ కోసం, ఆ తర్వాత ప్రొఫైల్, ఆ తర్వాత మీ ప్రొఫైల్‌లో మార్పులు తెరవండి. కొత్త మార్పు మొదట ఉంటుంది. ఒకదాన్ని తిప్పికొట్టడానికి రద్దు చేయండి పై ట్యాప్ చేయండి. మీ ఫీడ్ తప్పుగా అనిపిస్తే ఇక్కడ చూడండి."
+            }
+          }
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "你可以在“为你推荐”的“我的”里自己添加或删除。"
+              }
+            },
+            "importance": {
+              "body": "打开“为你推荐”，再进入“我的”，点一条事实。在“设置”下，“显示”决定你能看到多少相关新闻。顶部的菜单可以编辑或删除它。删除前可以先试试较低的级别。"
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "信息流显示梅拉为你挑选的报道，最相关的排在最前面。每条事实在“我的”下都有自己的页面。“报道”标签页保存你关注的报道。"
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "依次点开“为你推荐”、“我的”、“媒体”。"
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "你隐藏过的词语和内容：在“为你推荐”、“我的”、“你的资料变更”中。",
+                "2": "你标记为“不想看”的媒体：在“为你推荐”、“我的”、“媒体”中。"
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "要查看你的更改，请依次打开“为你推荐”、“我的”、“你的资料变更”。"
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "依次打开“为你推荐”、“我的”、“你的资料变更”。最新的更改排在最前。点击“撤销”可以撤回某一项。如果你觉得信息流开始不对劲，可以来这里看看。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "vi": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Bạn tự thêm hoặc xóa chúng trong Dành cho bạn, ở mục Hồ sơ."
+              }
+            },
+            "importance": {
+              "body": "Mở Dành cho bạn, rồi Hồ sơ, và nhấn vào một dữ kiện. Trong Cấu hình, Hiển thị sẽ đặt mức độ tin tức về nó mà bạn thấy. Menu ở trên cùng dùng để chỉnh sửa hoặc xóa dữ kiện. Hãy thử mức thấp hơn trước khi xóa."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Bảng tin hiển thị các câu chuyện Mera chọn cho bạn, phù hợp nhất ở phía trên. Mỗi dữ kiện có trang riêng trong Hồ sơ. Thẻ Câu chuyện giữ những câu chuyện bạn theo dõi."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Dành cho bạn, rồi Hồ sơ, rồi Nguồn tin."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Từ và nội dung bạn đã ẩn: Dành cho bạn, Hồ sơ, Thay đổi đối với hồ sơ của bạn.",
+                "2": "Nguồn tin bạn đánh dấu Không hiển thị: Dành cho bạn, Hồ sơ, Nguồn tin."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Để xem các thay đổi của bạn, mở Dành cho bạn, rồi Hồ sơ, rồi Thay đổi đối với hồ sơ của bạn."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Mở Dành cho bạn, rồi Hồ sơ, rồi Thay đổi đối với hồ sơ của bạn. Thay đổi mới nhất nằm trên cùng. Nhấn Hoàn tác để đảo ngược một thay đổi. Hãy xem ở đây nếu bảng tin của bạn bắt đầu thấy không đúng."
+            }
+          }
+        }
+      }
+    }
+  },
+  "ur": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "آپ انہیں خود آپ کے لیے میں، پروفائل کے تحت شامل یا ہٹا سکتے ہیں۔"
+              }
+            },
+            "importance": {
+              "body": "آپ کے لیے کھولیں، پھر پروفائل، اور ایک حقیقت پر ٹیپ کریں۔ ترتیبات کے تحت، مجھے دکھائیں سے طے ہوتا ہے کہ اس کی کتنی خبریں آپ کو نظر آئیں۔ اوپر والا مینیو اسے ترمیم یا ختم کرتا ہے۔ ہٹانے سے پہلے کوئی کم سطح آزما کر دیکھیں۔"
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "فیڈ میں میرا کی آپ کے لیے چنی ہوئی کہانیاں دکھائی جاتی ہیں، سب سے متعلقہ اوپر ہوتی ہیں۔ ہر حقیقت کا اپنا صفحہ پروفائل کے تحت ہوتا ہے۔ کہانیوں والے ٹیب میں وہ کہانیاں ہوتی ہیں جنہیں آپ فالو کرتے ہیں۔"
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "آپ کے لیے، پھر پروفائل، پھر اخبارات۔"
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "چھپائے ہوئے الفاظ اور چیزیں: آپ کے لیے، پروفائل، آپ کی پروفائل میں تبدیلیاں۔",
+                "2": "اخبارات جنہیں آپ نے ترجیح نہیں کے طور پر نشان زد کیا: آپ کے لیے، پروفائل، اخبارات۔"
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "اپنی تبدیلیاں دیکھنے کے لیے آپ کے لیے، پھر پروفائل، پھر آپ کی پروفائل میں تبدیلیاں کھولیں۔"
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "آپ کے لیے، پھر پروفائل، پھر آپ کی پروفائل میں تبدیلیاں کھولیں۔ سب سے نئی تبدیلی سب سے اوپر ہوتی ہے۔ کسی ایک کو الٹنے کے لیے واپس کریں پر ٹیپ کریں۔ اگر آپ کی فیڈ غلط لگنے لگے تو یہاں دیکھیں۔"
+            }
+          }
+        }
+      }
+    }
+  },
+  "is": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "Þú getur bætt þeim við eða fjarlægt þær í Fyrir þig, undir Prófíl."
+              }
+            },
+            "importance": {
+              "body": "Opnaðu Fyrir þig, síðan Prófíl, og ýttu á staðreynd. Undir Stillingar ákveður Sýna mér hversu mikið af fréttum hennar þú sérð. Valmyndin efst breytir henni eða fjarlægir hana. Prófaðu lægra stig áður en þú fjarlægir hana."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "Straumurinn sýnir fréttirnar sem Mera valdi fyrir þig, þær mikilvægustu efst. Hver staðreynd hefur sína eigin síðu undir Prófíl. Flipinn Sögur geymir sögurnar sem þú fylgist með."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "Fyrir þig, síðan Prófíl, síðan Útgefendur."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "Orð og efni sem þú faldir: Fyrir þig, Prófíll, Breytingar á prófílnum þínum.",
+                "2": "Útgefendur sem þú merktir Ekki í uppáhaldi: Fyrir þig, Prófíll, Útgefendur."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "Til að sjá breytingarnar þínar, opnaðu Fyrir þig, síðan Prófíl, síðan Breytingar á prófílnum þínum."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "Opnaðu Fyrir þig, síðan Prófíl, síðan Breytingar á prófílnum þínum. Nýjasta breytingin er efst. Ýttu á Afturkalla til að snúa við einni breytingu. Skoðaðu þetta hér ef straumurinn fer að virðast ekki réttur."
+            }
+          }
+        }
+      }
+    }
+  },
+  "kn": {
+    "tutorials": {
+      "chapters": {
+        "facts": {
+          "slides": {
+            "where-from": {
+              "steps": {
+                "2": "ನೀವೇ ನಿಮಗಾಗಿ ವಿಭಾಗದಲ್ಲಿ, ಪ್ರೊಫೈಲ್ ಅಡಿಯಲ್ಲಿ ಅವುಗಳನ್ನು ಸೇರಿಸಬಹುದು ಅಥವಾ ತೆಗೆದುಹಾಕಬಹುದು."
+              }
+            },
+            "importance": {
+              "body": "ನಿಮಗಾಗಿ ತೆರೆಯಿರಿ, ನಂತರ ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಒಂದು ಮಾಹಿತಿಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ಸಂರಚನೆ ಅಡಿಯಲ್ಲಿ, ನನಗೆ ತೋರಿಸಿ ಅದರ ಎಷ್ಟು ಸುದ್ದಿ ನಿಮಗೆ ಕಾಣಿಸಬೇಕು ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ. ಮೇಲಿನ ಮೆನು ಅದನ್ನು ತಿದ್ದಲು ಅಥವಾ ತೆಗೆದುಹಾಕಲು ಬಳಸಬಹುದು. ತೆಗೆದುಹಾಕುವ ಮೊದಲು ಕಡಿಮೆ ಮಟ್ಟವನ್ನು ಪ್ರಯತ್ನಿಸಿ."
+            }
+          }
+        },
+        "feed": {
+          "slides": {
+            "two-lists": {
+              "body": "ಫೀಡ್‌ನಲ್ಲಿ ಮೇರಾ ನಿಮಗಾಗಿ ಆಯ್ಕೆ ಮಾಡಿದ ಕಥೆಗಳು ಕಾಣಿಸುತ್ತವೆ, ಹೆಚ್ಚು ಪ್ರಸ್ತುತವಾದವು ಮೇಲ್ಭಾಗದಲ್ಲಿ ಇರುತ್ತವೆ. ಪ್ರತಿಯೊಂದು ಮಾಹಿತಿಗೆ ಪ್ರೊಫೈಲ್ ಅಡಿಯಲ್ಲಿ ತನ್ನದೇ ಪುಟವಿದೆ. ಕಥೆಗಳು ಟ್ಯಾಬ್‌ನಲ್ಲಿ ನೀವು ಅನುಸರಿಸುವ ಕಥೆಗಳಿವೆ."
+            }
+          }
+        },
+        "sources": {
+          "slides": {
+            "where-it-lives": {
+              "steps": {
+                "0": "ನಿಮಗಾಗಿ, ನಂತರ ಪ್ರೊಫೈಲ್, ನಂತರ ಪ್ರಕಟಣೆಗಳು."
+              }
+            }
+          }
+        },
+        "filters": {
+          "slides": {
+            "three-shelves": {
+              "steps": {
+                "0": "ನೀವು ಮರೆಮಾಡಿದ ಪದಗಳು ಮತ್ತು ವಿಷಯಗಳು: ನಿಮಗಾಗಿ, ಪ್ರೊಫೈಲ್, ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿನ ಬದಲಾವಣೆಗಳು.",
+                "2": "ನೀವು ಆದ್ಯತೆ ಇಲ್ಲ ಎಂದು ಗುರುತಿಸಿದ ಪ್ರಕಟಣೆಗಳು: ನಿಮಗಾಗಿ, ಪ್ರೊಫೈಲ್, ಪ್ರಕಟಣೆಗಳು."
+              }
+            }
+          }
+        },
+        "chat": {
+          "slides": {
+            "take-it-back": {
+              "body": "ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ನೋಡಲು, ನಿಮಗಾಗಿ ತೆರೆಯಿರಿ, ನಂತರ ಪ್ರೊಫೈಲ್, ನಂತರ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿನ ಬದಲಾವಣೆಗಳು."
+            }
+          }
+        },
+        "protocol": {
+          "slides": {
+            "the-change-log": {
+              "body": "ನಿಮಗಾಗಿ, ನಂತರ ಪ್ರೊಫೈಲ್, ನಂತರ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿನ ಬದಲಾವಣೆಗಳು ತೆರೆಯಿರಿ. ಇತ್ತೀಚಿನ ಬದಲಾವಣೆ ಮೊದಲು ಇರುತ್ತದೆ. ಒಂದನ್ನು ಹಿಂದಕ್ಕೆ ತಿರುಗಿಸಲು ರದ್ದುಮಾಡಿ ಟ್ಯಾಪ್ ಮಾಡಿ. ನಿಮ್ಮ ಫೀಡ್ ತಪ್ಪಾಗಿ ಅನಿಸಲು ಪ್ರಾರಂಭಿಸಿದರೆ ಇಲ್ಲಿ ನೋಡಿ."
+            }
+          }
+        }
+      }
+    }
+  }
+}

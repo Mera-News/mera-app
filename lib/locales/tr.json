@@ -1841,7 +1841,7 @@
             "steps": {
               "0": "Sen Mera'yla konuşuyorsun ve o dayanıklı bitleri dinliyor.",
               "1": "Bunu açık söylüyorsun: \"Lizbon'a taşındım.\"",
-              "2": "Bunları Sizin için ekranında, Hakkınızda bölümünün altından kendiniz ekleyebilir ya da kaldırabilirsiniz."
+              "2": "Bunları Sizin için ekranında, Profil bölümünün altından kendiniz ekleyebilir ya da kaldırabilirsiniz."
             }
           },
           "to-topics": {
@@ -1866,7 +1866,7 @@
           },
           "importance": {
             "headline": "Bazı gerçekler diğerlerinden daha önemli",
-            "body": "Sizin için, ardından Hakkınızda bölümünü açın ve bir bilgiye dokunun. Ayarlar altında Göster, o konudaki haberlerin ne kadarını göreceğinizi belirler. Üstteki menü bilgiyi düzenler ya da kaldırır. Kaldırmadan önce daha düşük bir düzey deneyin.",
+            "body": "Sizin için, ardından Profil bölümünü açın ve bir bilgiye dokunun. Ayarlar altında Göster, o konudaki haberlerin ne kadarını göreceğinizi belirler. Üstteki menü bilgiyi düzenler ya da kaldırır. Kaldırmadan önce daha düşük bir düzey deneyin.",
             "ask": "Gerçeklerinden birinin ne kadar önemli olduğunu nasıl değiştirebilirim?"
           },
           "your-profile": {
@@ -1913,7 +1913,7 @@
         "slides": {
           "two-lists": {
             "headline": "Tek Akış",
-            "body": "Akış, Mera'nın sizin için seçtiği haberleri gösterir ve en ilgili olanlar en üstte yer alır. Her bilginin Hakkınızda altında kendi sayfası vardır. Haberler sekmesinde takip ettiğiniz haberler bulunur.",
+            "body": "Akış, Mera'nın sizin için seçtiği haberleri gösterir ve en ilgili olanlar en üstte yer alır. Her bilginin Profil altında kendi sayfası vardır. Haberler sekmesinde takip ettiğiniz haberler bulunur.",
             "ask": "Tek bir bilgiyle ilgili haberleri nerede bulurum?"
           },
           "nothing-removed": {
@@ -2147,7 +2147,7 @@
             "headline": "Kaynaklar nerede yaşıyor",
             "body": "Seçtiğiniz her yayın için tek bir ekran.",
             "steps": {
-              "0": "Sizin için, ardından Ayarlar, ardından Yayınlar.",
+              "0": "Sizin için, ardından Profil, ardından Yayınlar.",
               "1": "Bir haberin ••• menüsündeki \"Tercih edilmeyen\" seçeneği hemen çalışır ve Geri al seçeneği sunar. Yayın daha sonra Yayınlar bölümünde görünür."
             },
             "ask": "Hangi kaynakları gördüğümü nereden yönetirim?"
@@ -2204,9 +2204,9 @@
             "headline": "Bakabileceğiniz üç yer",
             "body": "Gizlediklerinizin tamamı üç yerde tutulur.",
             "steps": {
-              "0": "Gizlediğiniz sözcükler ve şeyler: Sizin için, Ayarlar, Profilinizdeki değişiklikler.",
+              "0": "Gizlediğiniz sözcükler ve şeyler: Sizin için, Profil, Profilinizdeki değişiklikler.",
               "1": "Daha az gösterilen konular: bir bilgiyi açın, ardından Konular, ardından Daha az göster.",
-              "2": "Tercih edilmeyen olarak işaretlediğiniz yayınlar: Sizin için, Ayarlar, Yayınlar."
+              "2": "Tercih edilmeyen olarak işaretlediğiniz yayınlar: Sizin için, Profil, Yayınlar."
             },
             "ask": "Filtreleyenin tümünü nerede görebilirim?"
           },
@@ -2300,7 +2300,7 @@
           },
           "take-it-back": {
             "headline": "Çoğu geri alınabilir",
-            "body": "Değişikliklerinizi görmek için Sizin için, ardından Ayarlar, ardından Profilinizdeki değişiklikler bölümünü açın.",
+            "body": "Değişikliklerinizi görmek için Sizin için, ardından Profil, ardından Profilinizdeki değişiklikler bölümünü açın.",
             "beforeAfter": {
               "before": "Konuyu daha çok göster, Daha az göster, yeni bir konu veya kaldırılan bir filtre için Geri al'a dokunun, her şey eski haline döner.",
               "after": "Bir bilgiyi silmek ya da güncellemek geri alınamaz. Mera önce sizi uyarır."
@@ -2357,7 +2357,7 @@
           },
           "the-change-log": {
             "headline": "Değişiklik günlüğü nerede",
-            "body": "Sizin için, ardından Ayarlar, ardından Profilinizdeki değişiklikler bölümünü açın. En yeni değişiklik en üstte yer alır. Birini geri almak için Geri al'a dokunun. Akışınız yanlış gelmeye başlarsa buraya bakın.",
+            "body": "Sizin için, ardından Profil, ardından Profilinizdeki değişiklikler bölümünü açın. En yeni değişiklik en üstte yer alır. Birini geri almak için Geri al'a dokunun. Akışınız yanlış gelmeye başlarsa buraya bakın.",
             "ask": "Profilimi neyin değiştirdiğini nasıl görebilirim?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Kaydedilenler",
       "stats": "Etkinlik",
       "inbox": "Gelen kutusu",
-      "aboutYou": "Hakkınızda",
       "config": "Ayarlar"
     },
     "pillA11y": "{{label}}, {{count}} içinde {{index}}",

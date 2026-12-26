@@ -2015,7 +2015,7 @@
             "steps": {
               "0": "Razgovaraš s Mera, a ona bilježi trajne podatke.",
               "1": "Izravno joj kažeš: \"Preselio sam se u Lisabon.\"",
-              "2": "Sam ih dodaješ ili uklanjaš u Za tebe, pod O tebi."
+              "2": "Sam ih dodaješ ili uklanjaš u Za tebe, pod Profil."
             }
           },
           "to-topics": {
@@ -2040,7 +2040,7 @@
           },
           "importance": {
             "headline": "Neke činjenice važnije su od drugih",
-            "body": "Otvori Za tebe, zatim O tebi, i dodirni činjenicu. Pod Postavke, Prikaži mi određuje koliko vijesti o njoj vidiš. Izbornik na vrhu uređuje je ili uklanja. Probaj nižu razinu prije nego je ukloniš.",
+            "body": "Otvori Za tebe, zatim Profil, i dodirni činjenicu. Pod Postavke, Prikaži mi određuje koliko vijesti o njoj vidiš. Izbornik na vrhu uređuje je ili uklanja. Probaj nižu razinu prije nego je ukloniš.",
             "ask": "Kako promijeniti koliko je neka moja činjenica važna?"
           },
           "your-profile": {
@@ -2087,7 +2087,7 @@
         "slides": {
           "two-lists": {
             "headline": "Jedan Feed",
-            "body": "Feed prikazuje priče koje je Mera odabrala za tebe, najrelevantnije pri vrhu. Svaka činjenica ima svoju stranicu pod O tebi. Kartica Priče sadrži priče koje pratiš.",
+            "body": "Feed prikazuje priče koje je Mera odabrala za tebe, najrelevantnije pri vrhu. Svaka činjenica ima svoju stranicu pod Profil. Kartica Priče sadrži priče koje pratiš.",
             "ask": "Gdje pronalazim priče za jednu činjenicu?"
           },
           "nothing-removed": {
@@ -2321,7 +2321,7 @@
             "headline": "Gdje su izvori",
             "body": "Jedan zaslon za svaki medij koji si odabrao.",
             "steps": {
-              "0": "Za tebe, zatim Postavke, zatim Izvori.",
+              "0": "Za tebe, zatim Profil, zatim Izvori.",
               "1": "\"Nije preferirano\" u izborniku ••• na članku djeluje odmah, uz Poništi. Izvor se tada prikazuje u Izvorima."
             },
             "ask": "Gdje upravljam kojim izvorima vidim?"
@@ -2378,9 +2378,9 @@
             "headline": "Tri mjesta za pregled",
             "body": "Ono što si sakrio nalazi se na tri mjesta.",
             "steps": {
-              "0": "Riječi i stvari koje si sakrio: Za tebe, Postavke, Promjene tvog profila.",
+              "0": "Riječi i stvari koje si sakrio: Za tebe, Profil, Promjene tvog profila.",
               "1": "Teme koje želiš rjeđe vidjeti: otvori činjenicu, zatim Teme, zatim Prikazuj manje o.",
-              "2": "Izvori označeni kao Nije preferirano: Za tebe, Postavke, Izvori."
+              "2": "Izvori označeni kao Nije preferirano: Za tebe, Profil, Izvori."
             },
             "ask": "Gdje mogu vidjeti sve što sam filtrirao?"
           },
@@ -2474,7 +2474,7 @@
           },
           "take-it-back": {
             "headline": "Većinu toga možeš i poništiti",
-            "body": "Da vidiš svoje promjene, otvori Za tebe, zatim Postavke, zatim Promjene tvog profila.",
+            "body": "Da vidiš svoje promjene, otvori Za tebe, zatim Profil, zatim Promjene tvog profila.",
             "beforeAfter": {
               "before": "Prikaži više o, Prikazuj manje o, nova tema ili uklonjeni filter: dodirni Poništi i sve se vraća kako je bilo.",
               "after": "Brisanje ili ažuriranje činjenice ne može se poništiti. Mera te prvo upozori."
@@ -2531,7 +2531,7 @@
           },
           "the-change-log": {
             "headline": "Gdje je dnevnik promjena",
-            "body": "Otvori Za tebe, zatim Postavke, zatim Promjene tvog profila. Najnovija promjena je prva. Dodirni Poništi da poništiš jednu. Pogledaj ovdje ako ti Feed počne djelovati krivo.",
+            "body": "Otvori Za tebe, zatim Profil, zatim Promjene tvog profila. Najnovija promjena je prva. Dodirni Poništi da poništiš jednu. Pogledaj ovdje ako ti Feed počne djelovati krivo.",
             "ask": "Kako vidjeti što je mijenjalo moj profil?"
           }
         }
@@ -2930,7 +2930,6 @@
       "saved": "Spremljeno",
       "stats": "Aktivnost",
       "inbox": "Pristigla pošta",
-      "aboutYou": "O tebi",
       "config": "Postavke"
     },
     "pillA11y": "{{label}}, {{index}} od {{count}}",

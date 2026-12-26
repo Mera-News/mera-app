@@ -2011,7 +2011,7 @@
             "steps": {
               "0": "Falas con Mera e escoita as cousas duradeiras.",
               "1": "Dicíslo directamente: \"Mudeime a Lisboa.\"",
-              "2": "Ti engádeas ou quítaas mesmo en Para ti, baixo Sobre ti."
+              "2": "Ti engádeas ou quítaas mesmo en Para ti, baixo Perfil."
             }
           },
           "to-topics": {
@@ -2036,7 +2036,7 @@
           },
           "importance": {
             "headline": "Algúns feitos importan máis que outros",
-            "body": "Abre Para ti, despois Sobre ti, e toca un dato. En Axustes, Mostrarme define canta noticia súa ves. O menú de arriba edita ou elimina o dato. Proba un nivel máis baixo antes de eliminalo.",
+            "body": "Abre Para ti, despois Perfil, e toca un dato. En Axustes, Mostrarme define canta noticia súa ves. O menú de arriba edita ou elimina o dato. Proba un nivel máis baixo antes de eliminalo.",
             "ask": "Como cambio a importancia dun dos meus feitos?"
           },
           "your-profile": {
@@ -2083,7 +2083,7 @@
         "slides": {
           "two-lists": {
             "headline": "Un só Feed",
-            "body": "O Feed mostra as historias que Mera escolleu para ti, as máis relevantes arriba. Cada dato ten a súa propia páxina en Sobre ti. A pestana Historias garda as historias que segues.",
+            "body": "O Feed mostra as historias que Mera escolleu para ti, as máis relevantes arriba. Cada dato ten a súa propia páxina en Perfil. A pestana Historias garda as historias que segues.",
             "ask": "Onde atopo as historias dun dato?"
           },
           "nothing-removed": {
@@ -2317,7 +2317,7 @@
             "headline": "Onde están as fontes",
             "body": "Unha pantalla para cada publicación que escolleches.",
             "steps": {
-              "0": "Para ti, despois Axustes, despois Publicacións.",
+              "0": "Para ti, despois Perfil, despois Publicacións.",
               "1": "A opción \"Non preferida\" no menú ••• dun artigo funciona ao momento, con Desfacer. A publicación aparece despois en Publicacións."
             },
             "ask": "Onde xestiono que fontes vexo?"
@@ -2374,9 +2374,9 @@
             "headline": "Tres lugares onde mirar",
             "body": "O que deixas fóra está en tres lugares.",
             "steps": {
-              "0": "Palabras e cousas que agochaches: Para ti, Axustes, Cambios no teu perfil.",
+              "0": "Palabras e cousas que agochaches: Para ti, Perfil, Cambios no teu perfil.",
               "1": "Temas que ves menos: abre un dato, despois Temas, despois Mostrar menos de.",
-              "2": "Publicacións que marcaches como Non preferida: Para ti, Axustes, Publicacións."
+              "2": "Publicacións que marcaches como Non preferida: Para ti, Perfil, Publicacións."
             },
             "ask": "Onde vexo todo o que filtrei?"
           },
@@ -2470,7 +2470,7 @@
           },
           "take-it-back": {
             "headline": "E a maioría pódese desfacer",
-            "body": "Para ver os teus cambios, abre Para ti, despois Axustes, despois Cambios no teu perfil.",
+            "body": "Para ver os teus cambios, abre Para ti, despois Perfil, despois Cambios no teu perfil.",
             "beforeAfter": {
               "before": "Mostrar máis dun tema, Mostrar menos de, un tema novo ou un filtro eliminado: toca Desfacer e volve ao que era.",
               "after": "Eliminar ou actualizar un dato non se pode desfacer. Mera avísache antes."
@@ -2527,7 +2527,7 @@
           },
           "the-change-log": {
             "headline": "Onde está o rexistro de cambios",
-            "body": "Abre Para ti, despois Axustes, despois Cambios no teu perfil. O cambio máis recente vai primeiro. Toca Desfacer para revertir un. Mira aquí se o teu feed comeza a parecerche mal.",
+            "body": "Abre Para ti, despois Perfil, despois Cambios no teu perfil. O cambio máis recente vai primeiro. Toca Desfacer para revertir un. Mira aquí se o teu feed comeza a parecerche mal.",
             "ask": "Como vexo o que está cambiando o meu perfil?"
           }
         }
@@ -2926,7 +2926,6 @@
       "saved": "Gardados",
       "stats": "Actividade",
       "inbox": "Entrada",
-      "aboutYou": "Sobre ti",
       "config": "Axustes"
     },
     "pillA11y": "{{label}}, {{index}} de {{count}}",

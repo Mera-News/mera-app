@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Kausap mo ang Mera at pinakikinggan nito ang mga bagay na tumatagal.",
               "1": "Sinasabi mo nang diretso: \"Lumipat ako sa Lisbon.\"",
-              "2": "Ikaw mismo ang nagdaragdag o nagtatanggal nito sa Para sa iyo, sa ilalim ng Tungkol sa iyo."
+              "2": "Ikaw mismo ang nagdaragdag o nagtatanggal nito sa Para sa iyo, sa ilalim ng Profile."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "May mga katotohanang mas mahalaga kaysa sa iba",
-            "body": "Buksan ang Para sa iyo, pagkatapos ang Tungkol sa iyo, at i-tap ang isang katotohanan. Sa ilalim ng Pagsasaayos, itinatakda ng Ipakita sa akin kung gaano karami ang balita nito na makikita mo. Ina-edit o inaalis ito ng menu sa itaas. Subukan muna ang mas mababang antas bago mo ito alisin.",
+            "body": "Buksan ang Para sa iyo, pagkatapos ang Profile, at i-tap ang isang katotohanan. Sa ilalim ng Pagsasaayos, itinatakda ng Ipakita sa akin kung gaano karami ang balita nito na makikita mo. Ina-edit o inaalis ito ng menu sa itaas. Subukan muna ang mas mababang antas bago mo ito alisin.",
             "ask": "Paano ko babaguhin kung gaano kahalaga ang isa sa mga katotohanan ko?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Isang Feed",
-            "body": "Ipinapakita ng Feed ang mga kuwentong pinili ng Mera para sa iyo, na ang pinakanauugnay ay nasa itaas. May sariling pahina ang bawat katotohanan sa ilalim ng Tungkol sa iyo. Nasa tab na Mga Kuwento ang mga kuwentong sinusundan mo.",
+            "body": "Ipinapakita ng Feed ang mga kuwentong pinili ng Mera para sa iyo, na ang pinakanauugnay ay nasa itaas. May sariling pahina ang bawat katotohanan sa ilalim ng Profile. Nasa tab na Mga Kuwento ang mga kuwentong sinusundan mo.",
             "ask": "Saan ko makikita ang mga kuwento para sa isang katotohanan?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Nasaan ang mga pinagmulan",
             "body": "Isang screen para sa bawat pahayagang pinili mo.",
             "steps": {
-              "0": "Para sa iyo, pagkatapos Pagsasaayos, pagkatapos Mga Publikasyon.",
+              "0": "Para sa iyo, pagkatapos Profile, pagkatapos Mga Publikasyon.",
               "1": "Gumagana agad ang \"Hindi gusto\" sa menu na ••• ng artikulo, may kasamang I-undo. Lalabas pagkatapos ang publikasyon sa Mga Publikasyon."
             },
             "ask": "Saan ko mapamamahalaan kung aling mga pinagmulan ang nakikita ko?"
@@ -2329,9 +2329,9 @@
             "headline": "Tatlong lugar na titingnan",
             "body": "Ang mga itinago mo ay nasa tatlong lugar.",
             "steps": {
-              "0": "Mga salita at bagay na itinago mo: Para sa iyo, Pagsasaayos, Mga pagbabago sa profile mo.",
+              "0": "Mga salita at bagay na itinago mo: Para sa iyo, Profile, Mga pagbabago sa profile mo.",
               "1": "Mga paksang mas kaunti mong nakikita: buksan ang isang katotohanan, pagkatapos Mga paksa, pagkatapos Ipakita nang mas kaunti ang.",
-              "2": "Mga publikasyong minarkahan mong Hindi gusto: Para sa iyo, Pagsasaayos, Mga Publikasyon."
+              "2": "Mga publikasyong minarkahan mong Hindi gusto: Para sa iyo, Profile, Mga Publikasyon."
             },
             "ask": "Saan ko makikita ang lahat ng na-filter ko?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "At karamihan dito ay maibabalik",
-            "body": "Para makita ang mga pagbabago mo, buksan ang Para sa iyo, pagkatapos Pagsasaayos, pagkatapos Mga pagbabago sa profile mo.",
+            "body": "Para makita ang mga pagbabago mo, buksan ang Para sa iyo, pagkatapos Profile, pagkatapos Mga pagbabago sa profile mo.",
             "beforeAfter": {
               "before": "Ipakita nang mas marami ang, Ipakita nang mas kaunti ang, bagong paksa o inalis na filter: i-tap ang I-undo at babalik ito sa dati.",
               "after": "Hindi na maibabalik ang pagtanggal o pag-update ng isang katotohanan. Binabalaan ka muna ng Mera."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Nasaan ang talaan ng mga pagbabago",
-            "body": "Buksan ang Para sa iyo, pagkatapos Pagsasaayos, pagkatapos Mga pagbabago sa profile mo. Ang pinakabagong pagbabago ang nasa itaas. I-tap ang I-undo para baligtarin ang isa. Tumingin dito kung parang mali na ang iyong feed.",
+            "body": "Buksan ang Para sa iyo, pagkatapos Profile, pagkatapos Mga pagbabago sa profile mo. Ang pinakabagong pagbabago ang nasa itaas. I-tap ang I-undo para baligtarin ang isa. Tumingin dito kung parang mali na ang iyong feed.",
             "ask": "Paano ko makikita kung ano ang bumabago sa aking profile?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Naka-save",
       "stats": "Aktibidad",
       "inbox": "Inbox",
-      "aboutYou": "Tungkol sa iyo",
       "config": "Pagsasaayos"
     },
     "pillA11y": "{{label}}, {{index}} sa {{count}}",

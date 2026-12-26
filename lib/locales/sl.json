@@ -2064,7 +2064,7 @@
             "steps": {
               "0": "Pogovarjate se z Mera, ta pa prisluhne trajnim podatkom.",
               "1": "Povete neposredno: »Preselil sem se v Lizbono.«",
-              "2": "Dodate ali odstranite jih sami v razdelku Zate, pod O vas."
+              "2": "Dodate ali odstranite jih sami v razdelku Zate, pod Profilom."
             }
           },
           "to-topics": {
@@ -2089,7 +2089,7 @@
           },
           "importance": {
             "headline": "Nekatera dejstva so pomembnejša od drugih",
-            "body": "Odprite Zate, nato O vas, in tapnite dejstvo. Pod Nastavitve vam Pokaži mi določa, koliko njegovih novic vidite. Meni na vrhu ga uredi ali odstrani. Preizkusite nižjo stopnjo, preden ga odstranite.",
+            "body": "Odprite Zate, nato Profil, in tapnite dejstvo. Pod Nastavitve vam Pokaži mi določa, koliko njegovih novic vidite. Meni na vrhu ga uredi ali odstrani. Preizkusite nižjo stopnjo, preden ga odstranite.",
             "ask": "Kako spremenim, kako pomembno je eno od mojih dejstev?"
           },
           "your-profile": {
@@ -2136,7 +2136,7 @@
         "slides": {
           "two-lists": {
             "headline": "Enoten vir",
-            "body": "Vir prikazuje zgodbe, ki jih je Mera izbrala za vas, z najpomembnejšimi zgoraj. Vsako dejstvo ima svojo stran pod O vas. Zavihek Zgodbe hrani zgodbe, ki jih spremljate.",
+            "body": "Vir prikazuje zgodbe, ki jih je Mera izbrala za vas, z najpomembnejšimi zgoraj. Vsako dejstvo ima svojo stran pod Profilom. Zavihek Zgodbe hrani zgodbe, ki jih spremljate.",
             "ask": "Kje najdem zgodbe za eno dejstvo?"
           },
           "nothing-removed": {
@@ -2370,7 +2370,7 @@
             "headline": "Kje so viri",
             "body": "En zaslon za vsako objavo, ki ste jo izbrali.",
             "steps": {
-              "0": "Zate, nato Nastavitve, nato Mediji.",
+              "0": "Zate, nato Profil, nato Mediji.",
               "1": "Možnost »Ni prednostno« v meniju ••• pri članku deluje takoj, z Razveljavi. Medij se nato prikaže v Mediji."
             },
             "ask": "Kje upravljam, katere vire vidim?"
@@ -2427,9 +2427,9 @@
             "headline": "Tri mesta za iskanje",
             "body": "Kar ste zadržali, je na treh mestih.",
             "steps": {
-              "0": "Besede in stvari, ki ste jih skrili: Zate, Nastavitve, Spremembe vašega profila.",
+              "0": "Besede in stvari, ki ste jih skrili: Zate, Profil, Spremembe vašega profila.",
               "1": "Teme, ki jih vidite manj: odprite dejstvo, nato Teme, nato Prikaži manj o.",
-              "2": "Mediji, ki ste jih označili kot Ni prednostno: Zate, Nastavitve, Mediji."
+              "2": "Mediji, ki ste jih označili kot Ni prednostno: Zate, Profil, Mediji."
             },
             "ask": "Kje lahko vidim vse, kar sem filtriral?"
           },
@@ -2523,7 +2523,7 @@
           },
           "take-it-back": {
             "headline": "In večino lahko povrneš nazaj",
-            "body": "Da vidite svoje spremembe, odprite Zate, nato Nastavitve, nato Spremembe vašega profila.",
+            "body": "Da vidite svoje spremembe, odprite Zate, nato Profil, nato Spremembe vašega profila.",
             "beforeAfter": {
               "before": "Prikaži več o, Prikaži manj o, nova tema ali odstranjen filter: tapnite Razveljavi in vse se vrne, kot je bilo.",
               "after": "Dejstva ni mogoče razveljaviti, ko ga izbrišete ali posodobite. Mera vas najprej opozori."
@@ -2580,7 +2580,7 @@
           },
           "the-change-log": {
             "headline": "Kje je dnevnik sprememb",
-            "body": "Odprite Zate, nato Nastavitve, nato Spremembe vašega profila. Najnovejša sprememba je prva. Tapnite Razveljavi, da jo obrnete. Poglejte tukaj, če se vam vir zdi napačen.",
+            "body": "Odprite Zate, nato Profil, nato Spremembe vašega profila. Najnovejša sprememba je prva. Tapnite Razveljavi, da jo obrnete. Poglejte tukaj, če se vam vir zdi napačen.",
             "ask": "Kako vidim, kaj je spreminjalo moj profil?"
           }
         }
@@ -2984,7 +2984,6 @@
       "saved": "Shranjeno",
       "stats": "Dejavnost",
       "inbox": "Nabiralnik",
-      "aboutYou": "O vas",
       "config": "Nastavitve"
     },
     "pillA11y": "{{label}}, {{index}} od {{count}}",

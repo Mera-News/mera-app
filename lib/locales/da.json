@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Du taler med Mera, og den lytter efter de varige ting.",
               "1": "Du siger det direkte: \"Jeg er flyttet til Lissabon.\"",
-              "2": "Du tilføjer eller fjerner dem selv i Til dig, under Om dig."
+              "2": "Du tilføjer eller fjerner dem selv i Til dig, under Profil."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Nogle fakta betyder mere end andre",
-            "body": "Åbn Til dig, gå derefter til Om dig, og tryk på et faktum. Under Indstillinger bestemmer Vis mig, hvor meget af dets nyheder du ser. Menuen øverst redigerer eller fjerner det. Prøv et lavere niveau, før du fjerner det.",
+            "body": "Åbn Til dig, gå derefter til Profil, og tryk på et faktum. Under Indstillinger bestemmer Vis mig, hvor meget af dets nyheder du ser. Menuen øverst redigerer eller fjerner det. Prøv et lavere niveau, før du fjerner det.",
             "ask": "Hvordan ændrer jeg, hvor vigtigt et af mine fakta er?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Ét Feed",
-            "body": "Feedet viser de historier, Mera har valgt til dig, med de mest relevante øverst. Hvert faktum har sin egen side under Om dig. Fanen Historier indeholder de historier, du følger.",
+            "body": "Feedet viser de historier, Mera har valgt til dig, med de mest relevante øverst. Hvert faktum har sin egen side under Profil. Fanen Historier indeholder de historier, du følger.",
             "ask": "Hvor finder jeg historierne for ét faktum?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Hvor kilder findes",
             "body": "Én skærm for alle de udgivere, du har valgt.",
             "steps": {
-              "0": "Til dig, derefter Indstillinger, derefter Medier.",
+              "0": "Til dig, derefter Profil, derefter Medier.",
               "1": "\"Ikke foretrukken\" i en artikels menu ••• virker med det samme, med Fortryd. Mediet vises så under Medier."
             },
             "ask": "Hvor administrerer jeg, hvilke kilder jeg ser?"
@@ -2329,9 +2329,9 @@
             "headline": "Tre steder at kigge",
             "body": "Det, du holder skjult, ligger et af tre steder.",
             "steps": {
-              "0": "Ord og ting, du har skjult: Til dig, Indstillinger, Ændringer i din profil.",
+              "0": "Ord og ting, du har skjult: Til dig, Profil, Ændringer i din profil.",
               "1": "Emner du ser mindre af: åbn et faktum, derefter Emner, derefter Vis mindre af.",
-              "2": "Medier du har markeret som Ikke foretrukken: Til dig, Indstillinger, Medier."
+              "2": "Medier du har markeret som Ikke foretrukken: Til dig, Profil, Medier."
             },
             "ask": "Hvor kan jeg se alt, jeg har filtreret fra?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Og det meste kan tages tilbage",
-            "body": "For at se dine ændringer, åbn Til dig, derefter Indstillinger, derefter Ændringer i din profil.",
+            "body": "For at se dine ændringer, åbn Til dig, derefter Profil, derefter Ændringer i din profil.",
             "beforeAfter": {
               "before": "Vis mere om et emne, Vis mindre af, et nyt emne eller et fjernet filter: tryk på Fortryd, og det går tilbage, som det var.",
               "after": "Sletning eller opdatering af et faktum kan ikke fortrydes. Mera advarer dig først."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Hvor ændringsloggen findes",
-            "body": "Åbn Til dig, derefter Indstillinger, derefter Ændringer i din profil. Den nyeste ændring står øverst. Tryk på Fortryd for at vende en ændring. Kig her, hvis dit Feed begynder at føles forkert.",
+            "body": "Åbn Til dig, derefter Profil, derefter Ændringer i din profil. Den nyeste ændring står øverst. Tryk på Fortryd for at vende en ændring. Kig her, hvis dit Feed begynder at føles forkert.",
             "ask": "Hvordan ser jeg, hvad der har ændret min profil?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Gemt",
       "stats": "Aktivitet",
       "inbox": "Indbakke",
-      "aboutYou": "Om dig",
       "config": "Indstillinger"
     },
     "pillA11y": "{{label}}, {{index}} af {{count}}",

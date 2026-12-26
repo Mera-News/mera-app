@@ -1966,7 +1966,7 @@
             "steps": {
               "0": "Du snakker med Mera, og den lytter etter det som varer.",
               "1": "Du sier det rett ut: \"Jeg flyttet til Lisboa.\"",
-              "2": "Du legger til eller fjerner dem selv i For deg, under Om deg."
+              "2": "Du legger til eller fjerner dem selv i For deg, under Profil."
             }
           },
           "to-topics": {
@@ -1991,7 +1991,7 @@
           },
           "importance": {
             "headline": "Noen fakta betyr mer enn andre",
-            "body": "Åpne For deg, deretter Om deg, og trykk på et faktum. Under Innstillinger angir Vis meg hvor mye av nyhetene om det du ser. Menyen øverst redigerer eller fjerner det. Prøv et lavere nivå før du fjerner det.",
+            "body": "Åpne For deg, deretter Profil, og trykk på et faktum. Under Innstillinger angir Vis meg hvor mye av nyhetene om det du ser. Menyen øverst redigerer eller fjerner det. Prøv et lavere nivå før du fjerner det.",
             "ask": "Hvordan endrer jeg hvor viktig et av fakta mine er?"
           },
           "your-profile": {
@@ -2038,7 +2038,7 @@
         "slides": {
           "two-lists": {
             "headline": "Én Feed",
-            "body": "Feed viser sakene Mera har valgt ut for deg, de mest relevante øverst. Hvert faktum har sin egen side under Om deg. Fanen Saker inneholder sakene du følger.",
+            "body": "Feed viser sakene Mera har valgt ut for deg, de mest relevante øverst. Hvert faktum har sin egen side under Profil. Fanen Saker inneholder sakene du følger.",
             "ask": "Hvor finner jeg sakene for ett faktum?"
           },
           "nothing-removed": {
@@ -2272,7 +2272,7 @@
             "headline": "Her finner du kildene",
             "body": "Én skjerm for hvert medium du har valgt.",
             "steps": {
-              "0": "For deg, deretter Innstillinger, deretter Publikasjoner.",
+              "0": "For deg, deretter Profil, deretter Publikasjoner.",
               "1": "«Ikke foretrukket» i en artikkels ••• meny virker med en gang, med Angre. Publikasjonen vises da under Publikasjoner."
             },
             "ask": "Hvor administrerer jeg hvilke kilder jeg ser?"
@@ -2329,9 +2329,9 @@
             "headline": "Tre steder å se",
             "body": "Det du har holdt tilbake, ligger på tre steder.",
             "steps": {
-              "0": "Ord og ting du har skjult: For deg, Innstillinger, Endringer i profilen din.",
+              "0": "Ord og ting du har skjult: For deg, Profil, Endringer i profilen din.",
               "1": "Tema du ser mindre av: åpne et faktum, deretter Tema, deretter Vis mindre av.",
-              "2": "Publikasjoner du har merket Ikke foretrukket: For deg, Innstillinger, Publikasjoner."
+              "2": "Publikasjoner du har merket Ikke foretrukket: For deg, Profil, Publikasjoner."
             },
             "ask": "Hvor kan jeg se alt jeg har filtrert bort?"
           },
@@ -2425,7 +2425,7 @@
           },
           "take-it-back": {
             "headline": "Og det meste kan angres",
-            "body": "For å se endringene dine, åpne For deg, deretter Innstillinger, deretter Endringer i profilen din.",
+            "body": "For å se endringene dine, åpne For deg, deretter Profil, deretter Endringer i profilen din.",
             "beforeAfter": {
               "before": "Vis mer om et emne, Vis mindre av, et nytt tema eller et fjernet filter: trykk Angre, så går det tilbake slik det var.",
               "after": "Å slette eller oppdatere et faktum kan ikke angres. Mera advarer deg først."
@@ -2482,7 +2482,7 @@
           },
           "the-change-log": {
             "headline": "Der endringsloggen er",
-            "body": "Åpne For deg, deretter Innstillinger, deretter Endringer i profilen din. Den nyeste endringen står først. Trykk Angre for å reversere en. Se her hvis Feed begynner å føles feil.",
+            "body": "Åpne For deg, deretter Profil, deretter Endringer i profilen din. Den nyeste endringen står først. Trykk Angre for å reversere en. Se her hvis Feed begynner å føles feil.",
             "ask": "Hvordan ser jeg hva som har endret profilen min?"
           }
         }
@@ -2876,7 +2876,6 @@
       "saved": "Lagret",
       "stats": "Aktivitet",
       "inbox": "Innboks",
-      "aboutYou": "Om deg",
       "config": "Innstillinger"
     },
     "pillA11y": "{{label}}, {{index}} av {{count}}",
