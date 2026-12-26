@@ -271,7 +271,7 @@ describe('the whole way', () => {
         await press('onboarding-country-NL');
         await screen.findByLabelText('Show me news from the Netherlands');
         await screen.findByTestId('onboarding-continue');
-        expect(chips()).toEqual(['country:NL', 'world']);
+        expect(chips()).toEqual(['world', 'country:NL']);
         expect(openChip()).toBe('country:NL');
 
         await settleWrites();
@@ -298,7 +298,7 @@ describe('the whole way', () => {
         await screen.findByTestId('onboarding-trust-hint', hidden);
         await type('onboarding-trust-field', 'a');
         await press('onboarding-trust-0');
-        await waitFor(() => expect(chips()).toEqual(['pub:p-alpha', 'country:NL', 'world']));
+        await waitFor(() => expect(chips()).toEqual(['world', 'country:NL', 'pub:p-alpha']));
         expect(openChip()).toBe('pub:p-alpha');
         await next();
         await onPage('explorePage');
@@ -335,7 +335,7 @@ describe('the whole way', () => {
         expect(await getSetting('onboarding_step')).toBeNull();
         expect((await getAllLocations()).map((l) => l.countryCode)).toEqual(['NL']);
         expect(await getBrowseCountries()).toEqual([]);
-        expect(JSON.parse((await getSetting('nav_order_world'))!)).toEqual(['pub:p-alpha', 'country:NL', 'world']);
+        expect(JSON.parse((await getSetting('nav_order_world'))!)).toEqual(['world', 'country:NL', 'pub:p-alpha']);
         expect(await getFacts()).toHaveLength(0);
         await waitFor(() => expect(sendHours).toHaveBeenCalledWith('user-1', expect.arrayContaining([expect.any(Number)])));
         expect(sendHours.mock.calls[0][1]).toHaveLength(2);
@@ -693,14 +693,14 @@ describe('a tab has its cross only on the page that added it', () => {
         await setSetting('onboarding_step', 'trust');
         await open();
         await onPage('trust');
-        await waitFor(() => expect(chips()).toEqual(['country:NL', 'world']));
+        await waitFor(() => expect(chips()).toEqual(['world', 'country:NL']));
         expect(cross('country:NL')).toBeNull();
     });
 });
 
 describe('a relaunch', () => {
     // The trial page opens only for a reader who can have it: setup-trial.test.tsx.
-    it.each(ONBOARDING_STEPS.filter((s) => s !== 'trial'))('at %s opens there, with its tabs, the newest one open', async (step) => {
+    it.each(ONBOARDING_STEPS.filter((s) => s !== 'trial'))('at %s opens there, with its tabs in their stored order, the first one open', async (step) => {
         if (step === 'facts' || step === 'profilePage') {
             withAi();
             await addFact('I keep bees');
@@ -735,9 +735,7 @@ describe('a relaunch', () => {
         await open();
         await onPage(step);
         await screen.findByTestId('onboarding-continue');
-        // World goes last for them too, so Explore opens on their own news.
-        await waitFor(async () => expect(JSON.parse((await getSetting('nav_order_world')) ?? '[]').at(-1)).toBe('world'));
-        if (step === 'live' || step === 'trust') await waitFor(() => expect(chips()).toEqual(expect.arrayContaining(['country:NL', 'pub:p-alpha'])));
+        if (step === 'live' || step === 'trust') await waitFor(() => expect(chips()).toEqual(['world', 'country:NL', 'pub:p-alpha']));
     });
 
     it.each([null, 'recap'])('with row %s opens the first page', async (row) => {

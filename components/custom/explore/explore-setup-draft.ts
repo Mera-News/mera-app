@@ -6,6 +6,7 @@
 import { countryPageId, publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { placeTab } from '@/lib/navigation/page-order';
 
 export type DraftPage =
     | { readonly kind: 'world'; readonly id: 'world'; readonly label: string }
@@ -41,22 +42,23 @@ export function removePage(d: ExploreDraft, id: PageId): ExploreDraft {
     return { ...d, pages: d.pages.filter((p) => p.id !== id) };
 }
 
+/** A new page where `placeTab` puts it; one already there stays. */
+function withPage(d: ExploreDraft, page: DraftPage): ExploreDraft {
+    if (d.pages.some((p) => p.id === page.id)) return d;
+    const at = placeTab(d.pages.map((p) => p.id), page.id).indexOf(page.id);
+    return { ...d, pages: [...d.pages.slice(0, at), page, ...d.pages.slice(at)] };
+}
+
 export function addCountry(d: ExploreDraft, alpha2: string, label: string): ExploreDraft {
-    const id = countryPageId(alpha2);
-    if (d.pages.some((p) => p.id === id)) return d;
-    return { ...d, pages: [...d.pages, { kind: 'country', id, label, alpha2: alpha2.toUpperCase() }] };
+    return withPage(d, { kind: 'country', id: countryPageId(alpha2), label, alpha2: alpha2.toUpperCase() });
 }
 
 export function addPlace(d: ExploreDraft, place: ExplorePlace): ExploreDraft {
-    const id = explorePlaceId(place) as PageId;
-    if (d.pages.some((p) => p.id === id)) return d;
-    return { ...d, pages: [...d.pages, { kind: 'place', id, label: place.city, place }] };
+    return withPage(d, { kind: 'place', id: explorePlaceId(place) as PageId, label: place.city, place });
 }
 
 export function addTab(d: ExploreDraft, pub: FollowablePublication, label: string): ExploreDraft {
-    const id = publicationPageId(pub.publisherId);
-    if (d.pages.some((p) => p.id === id)) return d;
-    return { ...d, pages: [...d.pages, { kind: 'publication', id, label, pub }] };
+    return withPage(d, { kind: 'publication', id: publicationPageId(pub.publisherId), label, pub });
 }
 
 export interface ExploreCommitPorts {

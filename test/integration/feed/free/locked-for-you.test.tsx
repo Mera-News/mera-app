@@ -391,7 +391,7 @@ describe('the free version button on the locked screen', () => {
     expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain('world');
   });
 
-  it('opens the newest Explore tab: the first of the stored order', async () => {
+  it('opens the first Explore tab of the stored order', async () => {
     usePageOrderStore.setState({ stored: ['country:NL', 'world'] });
     setAccess('none', { eligible: true });
     const view = await render(<FeedPages />);

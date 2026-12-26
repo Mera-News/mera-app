@@ -21,6 +21,9 @@ it('publication pages join after the countries, and the stored order places them
     const pages = [world('world'), world('country:NL')];
     expect(deriveExplorePages(pages, pubs, null).map((p) => p.id)).toEqual(['world', 'country:NL', 'pub:a']);
     expect(deriveExplorePages(pages, pubs, ['pub:a', 'world', 'country:NL']).map((p) => p.id)).toEqual(['pub:a', 'world', 'country:NL']);
+    // No stored place: after the last tab of its kind.
+    const more = [...pubs, { publisherId: 'b', rawName: 'B' }];
+    expect(deriveExplorePages([...pages, world('country:DE')], more, ['country:NL', 'pub:a', 'world']).map((p) => p.id)).toEqual(['country:NL', 'country:DE', 'pub:a', 'pub:b', 'world']);
     // A removed tab's stored id is dropped.
     expect(deriveExplorePages(pages, [], ['pub:a', 'world']).map((p) => p.id)).toEqual(['world', 'country:NL']);
 });

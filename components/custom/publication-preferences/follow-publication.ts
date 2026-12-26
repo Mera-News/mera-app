@@ -139,8 +139,8 @@ function putBack(id: string, old: readonly string[]): string[] {
 
 /**
  * An Explore chip's ×: a publication's tab goes (its star and subscription stay), a town's tab goes, a country page goes
- * (a place country is hidden, its place stays). Either leaves the stored order, so a later re-add lands
- * at the end; Undo puts it back beside its old neighbour. `shownIds`: the chips as they were.
+ * (a place country is hidden, its place stays). Either leaves the stored order, so a later re-add goes
+ * after the last of its kind; Undo puts it back beside its old neighbour. `shownIds`: the chips as they were.
  */
 export async function removeExplorePageWithUndo(
     page: RemovablePage,

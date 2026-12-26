@@ -8,7 +8,7 @@
 //
 // Reading applies the stored order over the default list: unknown ids are
 // dropped (a country page whose country left, an id from a newer build),
-// missing ids are appended in default order. So any stored value, including
+// missing ids go in where `placeTab` puts a new tab. So any stored value, including
 // one restored from another build's backup, reads as a valid order and nothing
 // ever needs migrating.
 //
@@ -76,21 +76,40 @@ export function parsePageOrder(raw: string | null | undefined): string[] | null 
   }
 }
 
+/** `order` with a new Explore tab in it: the one rule for every way a tab is added. World is first, a
+ *  country goes after the last country, a town after its own country (with no such tab, after the last
+ *  country), a publication after the last publication or at the end. No tab already there moves. */
+export function placeTab(order: readonly string[], id: string): string[] {
+  if (order.includes(id)) return [...order];
+  const last = (prefix: string) => order.map((other) => other.startsWith(prefix)).lastIndexOf(true);
+  /** The place after the tab at `i` and the towns right behind it. */
+  const after = (i: number, towns: string) => {
+    let at = i + 1;
+    while (order[at]?.startsWith(towns)) at += 1;
+    return at;
+  };
+  const country = last('country:');
+  let at: number;
+  if (id === 'world') at = 0;
+  else if (id.startsWith('country:')) {
+    at = country < 0 ? order.indexOf('world') + 1 : after(country, `place:${order[country].slice('country:'.length)}|`);
+  } else if (id.startsWith('place:')) {
+    const code = id.slice('place:'.length, id.indexOf('|'));
+    const own = order.indexOf(`country:${code}`);
+    at = own < 0 ? after(country < 0 ? order.indexOf('world') : country, 'place:') : after(own, `place:${code}|`);
+  } else at = (last('pub:') + 1) || order.length;
+  return [...order.slice(0, at), id, ...order.slice(at)];
+}
+
 /** Stored order over the defaults: unknown ids dropped, duplicates dropped,
- *  missing ids appended in default order. */
+ *  missing ids placed by `placeTab`, in default order. */
 export function applyPageOrder<T extends string>(
   stored: readonly string[] | null | undefined,
   defaults: readonly T[],
 ): T[] {
   const known = new Set<string>(defaults);
-  const seen = new Set<string>();
-  const out: T[] = [];
-  for (const id of [...(stored ?? []), ...defaults]) {
-    if (!known.has(id) || seen.has(id)) continue;
-    seen.add(id);
-    out.push(id as T);
-  }
-  return out;
+  const kept = [...new Set(stored ?? [])].filter((id) => known.has(id));
+  return defaults.reduce<string[]>(placeTab, kept) as T[];
 }
 
 interface PageOrderState {

@@ -19,7 +19,7 @@ import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { getSuppressedScopeIds } from '@/lib/explore/suppressed-scopes';
 import { addWorldCountry, deriveWorldPages, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
-import { setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
+import { applyPageOrder, placeTab, setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
 import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
 import { isNewsRow, isOwnCountryRow } from '@/lib/algorithms/place-order';
 import { readHomeTown, writeHomeTown, type HomeTown } from '@/lib/subscription/ensure-country-fact';
@@ -30,15 +30,15 @@ import { saveOnboardingCountry } from './deps';
 type TownPage = Extract<ExplorePage, { readonly kind: 'place' }>;
 
 export interface SetupTabs {
-    /** Display order, World last. */
+    /** Display order: World, then as `placeTab` has it, or as the reader's stored order has it. */
     readonly pages: readonly ExplorePage[];
     readonly activeId: PageId;
     /** Alpha-3 Places, for the lists, as WorldPages passes them. */
     readonly countries: readonly string[];
     readonly loaded: boolean;
     open(id: PageId): void;
-    /** Question 1's answer; false: not saved. A `town` gets its own tab before its country's, and both
-     *  replace the old answer. */
+    /** Question 1's answer; false: not saved. A `town` gets its own tab after its country's, and both
+     *  take the place of the old answer's. */
     addCountry(alpha2: string, opts?: { town?: ExplorePlace }): Promise<boolean>;
     /** The town question 1 answered with in that country. */
     homeTown?(alpha2: string): TownPage | undefined;
@@ -67,6 +67,17 @@ function countryTab(code: string): ExplorePage {
 }
 
 const storedOrder = (): readonly string[] => usePageOrderStore.getState().stored ?? [];
+
+/** Two town ids of one country (`place:NL|...`). */
+const sameCountry = (a: string, b: string): boolean => a.split('|')[0] === b.split('|')[0];
+
+/** The tab of question 1's saved country: the news row, else an older build's home. */
+async function answeredCountry(): Promise<PageId | null> {
+    // Unread, a changed answer's tab only goes after the last country.
+    const rows = await getAllLocations().catch(() => []);
+    const row = rows.find(isNewsRow) ?? rows.find(isOwnCountryRow);
+    return row ? `country:${row.countryCode.toUpperCase()}` : null;
+}
 
 function report(error: unknown, method: string): void {
     // The error alone: no place or publication goes with it.
@@ -153,19 +164,19 @@ export function useSetupTabs(): SetupTabs {
         for (const p of stored) all.set(p.id, p);
         for (const { page } of pending) if (!all.has(page.id)) all.set(page.id, page);
         for (const id of gone) all.delete(id);
-        const rank = (id: string) => {
-            if (id === 'world') return Number.MAX_SAFE_INTEGER;
-            const at = order?.indexOf(id) ?? -1;
-            return at < 0 ? Number.MAX_SAFE_INTEGER - 1 : at;
-        };
-        return [...all.values()].sort((a, b) => rank(a.id) - rank(b.id));
+        return applyPageOrder(order, [...all.keys()]).map((id) => all.get(id)!);
     }, [stored, pending, gone, order]);
 
     const activeId: PageId = pages.find((p) => p.id === chosen)?.id ?? pages[0]?.id ?? 'world';
 
     const [savedTown, setSavedTown] = useState<HomeTown | null>();
+    // The country question 1 is answered with: the next answer's tab takes its place.
+    const answered = useRef<PageId | null>(null);
     useEffect(() => {
-        void readHomeTown().then(setSavedTown);
+        void Promise.all([readHomeTown(), answeredCountry()]).then(([town, country]) => {
+            answered.current ??= country;
+            setSavedTown(town);
+        });
     }, []);
     const homeTown = (code: string): TownPage | undefined =>
         pages.find((p): p is TownPage => p.kind === 'place' && p.id === savedTown?.placeId && p.place.countryCode === code);
@@ -192,36 +203,37 @@ export function useSetupTabs(): SetupTabs {
         setGone((prev) => (prev.some((id) => !real.has(id)) ? prev.filter((id) => real.has(id)) : prev));
     }, [stored]);
 
-    // Rows from the old setup: World goes last, here only. Explore keeps showing what is stored.
-    useEffect(() => {
-        if (!loaded || pages.length < 2) return;
-        const shown = pages.map((p) => p.id as string);
-        if (order?.[order.length - 1] === 'world' && shown.every((id) => order.includes(id))) return;
-        setWorldPageOrder([...[...(order ?? []), ...shown].filter((id) => id !== 'world'), 'world']);
-    }, [loaded, pages, order]);
-
     const open = (id: PageId): void => {
         active.current = id;
         setChosen(id);
     };
 
-    /** Shows `added` first, the first of them open, orders them before the data is written, takes `old` out, and
-     *  undoes it all if that fails. */
+    /** Shows `added` where they belong, the last of them open, orders them before the data is written, takes the
+     *  town `old` out, and undoes it all if that fails. */
     const add = async (added: readonly ExplorePage[], home: boolean, save: () => Promise<void>, old?: PageId): Promise<boolean> => {
         const before = usePageOrderStore.getState().stored;
         const wasActive = active.current;
-        const first = added.map((p) => p.id);
-        const out = (id: string) => first.includes(id as PageId) || id === old;
-        const others = [...new Set([...storedOrder(), ...ids.current])].filter((id) => !out(id) && id !== 'world');
-        setWorldPageOrder([...first, ...others, 'world']);
+        const fresh = added.map((p) => p.id);
+        const out = (id: string) => fresh.includes(id as PageId) || id === old;
+        const shown = ids.current;
+        // An added id with no tab now is an old answer's leftover, not a place to go back to.
+        const kept = storedOrder().filter((id) => !fresh.includes(id as PageId) || shown.includes(id as PageId));
+        let next: string[] = applyPageOrder(kept, [...new Set<string>([...kept, ...shown])]);
+        for (const { id, kind } of added) {
+            // An answer takes the old one's place: the country the country's, a town the town's in that country.
+            const instead = !home ? null : kind === 'country' ? answered.current : old && sameCountry(old, id) ? old : null;
+            const at = instead && !next.includes(id) ? next.indexOf(instead) : -1;
+            next = at < 0 ? placeTab(next, id) : [...next.slice(0, at), id, ...next.slice(at)];
+        }
+        setWorldPageOrder(next.filter((id) => id !== old));
         const mine = usePageOrderStore.getState().stored;
-        ids.current = [...first, ...ids.current.filter((id) => !out(id))];
-        setGone((prev) => [...prev.filter((id) => !first.includes(id)), ...(old ? [old] : [])]);
+        ids.current = applyPageOrder(mine, [...new Set([...shown, ...fresh])].filter((id) => id !== old));
+        setGone((prev) => [...prev.filter((id) => !fresh.includes(id)), ...(old ? [old] : [])]);
         setPending((prev) => [
             ...prev.filter((p) => !out(p.page.id) && !(home && p.home)),
             ...added.map((page) => ({ page, home })),
         ]);
-        open(first[0]);
+        open(fresh[fresh.length - 1]);
         try {
             await write(save);
             return true;
@@ -231,8 +243,8 @@ export function useSetupTabs(): SetupTabs {
             if (old) setGone((prev) => prev.filter((id) => id !== old));
             // A later change keeps its order; only these tabs leave it.
             if (usePageOrderStore.getState().stored === mine) setWorldPageOrder(before ?? []);
-            else setWorldPageOrder(storedOrder().filter((id) => !first.includes(id as PageId) || before?.includes(id)));
-            setChosen((now) => (now && first.includes(now) ? wasActive : now));
+            else setWorldPageOrder(storedOrder().filter((id) => !fresh.includes(id as PageId) || before?.includes(id)));
+            setChosen((now) => (now && fresh.includes(now) ? wasActive : now));
             return false;
         }
     };
@@ -255,9 +267,10 @@ export function useSetupTabs(): SetupTabs {
             const country = countryTab(code);
             // Shown at once; put back if the answer does not save.
             const shownTown = savedTown;
+            const wasAnswered = answered.current;
             setSavedTown(town ? { placeId: explorePlaceId(town), countryCode: code, city: town.city, statement: '' } : null);
-            return add(
-                townPage ? [townPage, country] : [country],
+            const adding = add(
+                townPage ? [country, townPage] : [country],
                 true,
                 async () => {
                     let added: PageId | null = null;
@@ -277,14 +290,20 @@ export function useSetupTabs(): SetupTabs {
                     if (old) await removePlacePage(old).catch((error) => report(error, 'add'));
                 },
                 old,
-            ).then((saved) => {
-                if (!saved) setSavedTown(shownTown);
+            );
+            // The order is written by now; another answer in the same tick replaces this one.
+            answered.current = country.id;
+            return adding.then((saved) => {
+                if (!saved) {
+                    setSavedTown(shownTown);
+                    if (answered.current === country.id) answered.current = wasAnswered;
+                }
                 return saved;
             });
         },
         addPublication: async (pub) => {
             const id = publicationPageId(pub.publisherId);
-            // One already there only moves to the front.
+            // One already there only opens.
             const saved = await add([{ kind: 'publication', id, pub }], false, async () => {
                 await followWithTab(pub);
             });

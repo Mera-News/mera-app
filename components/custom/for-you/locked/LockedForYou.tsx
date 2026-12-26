@@ -7,7 +7,7 @@
 //   mounts as the access flips and takes the one-shot Profile request.
 // - No trial on offer: "Enable Mera AI" opens the RevenueCat paywall. Why there is none is never said.
 // - Offer not known yet: the button's place is held empty, so an offer never appears and goes away.
-// - "No, I'll use the free version", always there under the main button, opens Explore on their newest tab.
+// - "No, I'll use the free version", always there under the main button, opens Explore on its first tab.
 // - Offline and failed say so, above the buttons so these stay put, and keep Try; there is no retry daemon.
 //
 // One shared clock drives the picture and the captions. It runs only while this screen is focused and

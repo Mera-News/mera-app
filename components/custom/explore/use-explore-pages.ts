@@ -1,7 +1,7 @@
 // Explore's pages: World and the country pages (useWorldPages, countries only, so the Feed shortcuts and
 // onboarding keep reading it unchanged) plus one `place:` page per town tab (lib/explore/place-pages) and one `pub:<newsPublisherId>` page per publication TAB
 // (lib/explore/publication-tabs, its own list: a star does not make a tab). The stored `nav_order_world` row
-// orders the union; a tab added since the order was saved is appended after the countries.
+// orders the union; a tab added since the order was saved goes after the last of its kind (`placeTab`).
 import { useMemo, useRef } from 'react';
 
 import { publicationPageId, type PageId } from '@/components/custom/nav/page-registry';

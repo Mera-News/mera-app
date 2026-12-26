@@ -7,6 +7,7 @@ import {
   applyPageOrder,
   loadPageOrders,
   parsePageOrder,
+  placeTab,
   resetPageOrders,
   setWorldPageOrder,
   usePageOrderStore,
@@ -66,6 +67,36 @@ describe('applyPageOrder against DEFAULT_PAGE_ORDER', () => {
     await setSetting(`nav_order_${tab}`, JSON.stringify([...reversed, 'country:DE']));
     const order = applyPageOrder(parsePageOrder(await getSetting(`nav_order_${tab}`)), defaults);
     expect(order).toEqual(reversed);
+  });
+});
+
+// Explore's order: World, countries, each town after its country, publications; oldest first in a kind.
+describe('placeTab', () => {
+  const AMS = 'place:NL|north holland|amsterdam';
+  const UTR = 'place:NL|utrecht|utrecht';
+  const COMO = 'place:IT|lombardy|como';
+  it.each([
+    ['a country after the last one and its towns', ['world', 'country:NL', AMS, 'pub:a'], 'country:DE', ['world', 'country:NL', AMS, 'country:DE', 'pub:a']],
+    ['the first country after World', ['world', 'pub:a'], 'country:DE', ['world', 'country:DE', 'pub:a']],
+    ['a country with no World', ['pub:a'], 'country:DE', ['country:DE', 'pub:a']],
+    ['a country before a town that has no country tab', ['world', AMS], 'country:NL', ['world', 'country:NL', AMS]],
+    ['a town after its country and that country’s towns', ['world', 'country:NL', AMS, 'country:DE'], UTR, ['world', 'country:NL', AMS, UTR, 'country:DE']],
+    ['a town with no country tab after the last country and the towns there', ['world', 'country:NL', AMS, 'pub:a'], COMO, ['world', 'country:NL', AMS, COMO, 'pub:a']],
+    ['a town with no country at all after World', ['world', 'pub:a'], COMO, ['world', COMO, 'pub:a']],
+    ['a publication after the last one', ['world', 'pub:a', 'country:NL'], 'pub:b', ['world', 'pub:a', 'pub:b', 'country:NL']],
+    ['the first publication at the end', ['world', 'country:NL', AMS], 'pub:a', ['world', 'country:NL', AMS, 'pub:a']],
+    ['World at the front', ['country:NL'], 'world', ['world', 'country:NL']],
+    ['a tab already there stays', ['pub:a', 'country:NL', 'world'], 'country:NL', ['pub:a', 'country:NL', 'world']],
+    ['mixed kinds stay as they are', ['pub:a', 'country:NL', 'pub:b', 'world'], 'country:DE', ['pub:a', 'country:NL', 'country:DE', 'pub:b', 'world']],
+  ])('%s', (_name, order, id, want) => {
+    const before = [...order];
+    expect(placeTab(order, id)).toEqual(want);
+    expect(order).toEqual(before);
+  });
+
+  it('tabs with no stored place join an older order where their kind is', () => {
+    expect(applyPageOrder(['country:FR', 'country:NL', 'world'], ['world', 'country:NL', 'country:FR', 'country:DE', AMS, 'pub:a']))
+      .toEqual(['country:FR', 'country:NL', AMS, 'country:DE', 'world', 'pub:a']);
   });
 });
 

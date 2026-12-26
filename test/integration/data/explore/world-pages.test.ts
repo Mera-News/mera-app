@@ -100,7 +100,7 @@ describe('deriveWorldPages', () => {
         expect(ids(pages)).toEqual(['world']);
     });
 
-    it('applies the stored order: unknown ids dropped, missing ids appended', () => {
+    it('applies the stored order: unknown ids dropped, missing countries after the last one', () => {
         const pages = deriveWorldPages(
             input({
                 locations: [loc('NL')],
@@ -108,7 +108,7 @@ describe('deriveWorldPages', () => {
                 storedOrder: ['country:FR', 'country:XX', 'world'],
             }),
         );
-        expect(ids(pages)).toEqual(['country:FR', 'world', 'country:NL', 'country:DE']);
+        expect(ids(pages)).toEqual(['country:FR', 'country:NL', 'country:DE', 'world']);
     });
 
     // i18n-iso-countries maps Kosovo XK to XKK; XKX is not a code it knows.

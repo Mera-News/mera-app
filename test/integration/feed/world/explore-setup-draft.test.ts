@@ -1,6 +1,7 @@
 // The Explore setup sheet's draft and its Done: nothing writes before Done, and Done writes only the difference.
 import {
     addCountry,
+    addPlace,
     addTab,
     commitExploreDraft,
     draftChanged,
@@ -71,6 +72,14 @@ it('Done removes, then adds, then saves the order', async () => {
     expect(p.removeCountry.mock.invocationCallOrder[0]).toBeLessThan(p.addTab.mock.invocationCallOrder[0]);
     expect(p.saveOrder).toHaveBeenCalledWith(['world', 'country:DE', 'pub:p2']);
     expect(res).toEqual({ failed: 0 });
+});
+
+it('a new tab goes after the last of its kind, a town after its country', () => {
+    const town = { city: 'Zzmarkerton', normalized: 'zzmarkerton', region: 'North Holland', countryCode: 'NL' } as never;
+    let d = addTab(initialDraft(START), nos, 'NOS');
+    d = addCountry(d, 'DE', 'Germany');
+    d = addPlace(d, town);
+    expect(d.pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'place:NL|north holland|zzmarkerton', 'country:DE', 'pub:p1', 'pub:p2']);
 });
 
 it('one failed tab does not stop the rest and is counted', async () => {

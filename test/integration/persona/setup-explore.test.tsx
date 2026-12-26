@@ -1,7 +1,7 @@
 // Setup's Explore area: the chips with × and the open tab's list. Real: PageStrip, both lists, their
 // hooks, ArticleService, Apollo, the cards; the server is the mock backend. The tabs are hand made.
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
@@ -34,7 +34,7 @@ const PUB: ExplorePage = {
 const open = jest.fn();
 const remove = jest.fn(async () => {});
 const tabsOn = (activeId: PageId): SetupTabs => ({
-  pages: [NL, PUB, WORLD],
+  pages: [WORLD, NL, PUB],
   activeId,
   countries: ['NLD'],
   loaded: true,
@@ -114,6 +114,26 @@ it('× removes only on the page that added the tab, World has none, and the chip
   expect(screen.queryByTestId('page-pill-world-remove')).toBeNull();
   await fireEvent.press(screen.getByTestId('page-pill-pub:d00000000000000000000001'));
   expect(open).toHaveBeenCalledWith('pub:d00000000000000000000001');
+});
+
+it.each([
+  ['last', PUB, [WORLD, NL], 540],
+  ['in the middle', NL, [WORLD, PUB], 900],
+] as const)('a chip added off screen, %s, scrolls into view once it is laid out', async (_where, added, before, contentWidth) => {
+  // The mock gives every ScrollView the same scrollTo.
+  const { scrollTo } = new (ScrollView as unknown as new (props: object) => { scrollTo: jest.Mock })({});
+  const at = (left: number, width: number) => ({ nativeEvent: { layout: { x: left, y: 0, width, height: 44 } } });
+  const view = await render(<SetupExplore tabs={{ ...tabsOn('world'), pages: before }} page={false} bottomClearance={0} onSettled={jest.fn()} />);
+  await view.rerender(<SetupExplore tabs={tabsOn(added.id)} page={false} bottomClearance={0} onSettled={jest.fn()} />);
+  expect(scrollTo).not.toHaveBeenCalled();
+  await fireEvent(screen.getByTestId('page-strip-scroll'), 'layout', at(0, 300));
+  await fireEvent(screen.getByTestId(`page-pill-${added.id}-frame`), 'layout', at(410, 120));
+  await fireEvent(screen.getByTestId('page-strip-scroll'), 'contentSizeChange', contentWidth, 44);
+  await waitFor(() => expect(scrollTo).toHaveBeenCalledWith({ x: expect.any(Number), animated: true }));
+  // The whole chip is in the 300 wide row.
+  const to = scrollTo.mock.calls[0][0].x;
+  expect(to).toBeLessThanOrEqual(410);
+  expect(to + 300).toBeGreaterThanOrEqual(530);
 });
 
 it('a list once loaded is kept: switching back and a later Place ask nothing', async () => {

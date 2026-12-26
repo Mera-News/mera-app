@@ -39,7 +39,7 @@ function Host({ initial = [], children }: { initial?: string[]; children: (tabs:
     }, []);
     const put = (id: string) => setIds((now) => [id, ...now.filter((x) => x !== id)]);
     const tabs = {
-        pages: [...ids, 'world'].map((id) => ({ id, kind: id.startsWith('country:') ? 'country' : id === 'world' ? 'world' : 'publication' })),
+        pages: ['world', ...ids].map((id) => ({ id, kind: id.startsWith('country:') ? 'country' : id === 'world' ? 'world' : 'publication' })),
         activeId: ids[0] ?? 'world',
         countries: [],
         loaded: true,
