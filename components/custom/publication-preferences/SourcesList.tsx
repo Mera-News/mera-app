@@ -254,7 +254,7 @@ export default function SourcesList({
                         ),
                     )}
                     {townHits.map((town, i) => (
-                        <PlaceRow key={explorePlaceId(town)} town={town} onAdd={() => draft?.addPlace(town)} testID={`sources-place-${i}`} />
+                        <PlaceRow key={explorePlaceId(town)} town={town} listed={townHits} onAdd={() => draft?.addPlace(town)} testID={`sources-place-${i}`} />
                     ))}
                     {results.map((hit) =>
                         publisherRow({ publisherId: hit._id, key: hit._id, rawName: hit.name, countryCode: hit.country_code }, `sources-hit-${hit._id}`, true),

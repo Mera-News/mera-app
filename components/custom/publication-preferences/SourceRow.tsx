@@ -15,7 +15,7 @@ import TapPressable from '@/components/custom/cards/TapPressable';
 import { alpha3ToAlpha2, flagForAlpha2 } from '@/components/custom/locations/location-display';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
-import { namedRegion } from '@/lib/explore/place-pages';
+import { shownRegion } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useDisplayPublication } from '@/lib/stores/publication-display-store';
@@ -69,13 +69,16 @@ export interface SourceRowProps {
 /** A town: its province and country under its name, and the name never leaves the phone for display. */
 export function PlaceRow({
     town,
+    listed,
     ...props
 }: Omit<SourceRowProps, 'rawName' | 'country' | 'verbatim'> & {
     readonly town: { readonly countryCode: string; readonly region: string | null; readonly city: string };
+    /** The towns listed with it, to tell two of one name apart. */
+    readonly listed?: readonly { readonly countryCode: string; readonly region: string | null; readonly city: string }[];
 }) {
     const appLanguage = useAppLanguage();
     const alpha3 = alpha2ToAlpha3(town.countryCode) ?? town.countryCode;
-    const name = [namedRegion(town.region) ?? town.region, localizedCountryName(alpha3, appLanguage)].filter(Boolean).join(', ');
+    const name = [shownRegion(town, listed), localizedCountryName(alpha3, appLanguage)].filter(Boolean).join(', ');
     return <SourceRow {...props} rawName={town.city} verbatim country={{ alpha3, name }} />;
 }
 

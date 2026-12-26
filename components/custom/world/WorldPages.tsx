@@ -11,7 +11,9 @@ import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import {
     removeExplorePageWithUndo,
 } from '@/components/custom/publication-preferences/follow-publication';
-import { addPlacePage, foldedName, removePlacePage } from '@/lib/explore/place-pages';
+import { addPlacePage, foldedName, removePlacePage, shownRegion } from '@/lib/explore/place-pages';
+import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
+import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
 import { addPublicationTab, removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
 import logger from '@/lib/logger';
@@ -116,10 +118,12 @@ export function WorldPages() {
         (p: ExplorePage): string | undefined => {
             if (p.kind !== 'place' || !p.place.region) return undefined;
             const name = foldedName(p.place.city);
-            const twin = pages.some((o) => o.kind === 'place' && o.id !== p.id && foldedName(o.place.city) === name);
-            return twin ? `${p.place.city}, ${p.place.region}` : undefined;
+            const towns = pages.flatMap((o) => (o.kind === 'place' ? [o.place] : []));
+            if (towns.filter((o) => foldedName(o.city) === name).length < 2) return undefined;
+            const alpha3 = alpha2ToAlpha3(p.place.countryCode) ?? p.place.countryCode;
+            return `${p.place.city}, ${shownRegion(p.place, towns) ?? localizedCountryName(alpha3, appLanguage)}`;
         },
-        [pages],
+        [pages, appLanguage],
     );
     const pills: PagePill[] = useMemo(
         () =>

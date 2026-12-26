@@ -22,11 +22,11 @@ jest.mock('@/components/custom/TranslatableDynamic', () => {
     const { Text } = require('react-native');
     return { __esModule: true, default: ({ text, textLanguage, maxFontSizeMultiplier }: { text: string; textLanguage?: string; maxFontSizeMultiplier?: number }) => <Text testID={`translated:${textLanguage}`} maxFontSizeMultiplier={maxFontSizeMultiplier}>{text}</Text> };
 });
-const mockClean = jest.fn(async (): Promise<unknown> => null);
+const mockClean = jest.fn(async (_input?: unknown): Promise<unknown> => null);
 const mockState = { reach: 'cloud' };
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
-    cleanFact: () => mockClean(),
+    cleanFact: (input: unknown) => mockClean(input),
     useOnboardingModelReach: () => mockState.reach,
 }));
 // Topics and places of a saved fact are other suites' subject.
@@ -64,6 +64,23 @@ beforeEach(() => {
     mockClean.mockReset().mockResolvedValue(null);
     mockState.reach = 'cloud';
     mockFailHome.mockReset().mockReturnValue(false);
+});
+
+describe('the country the model is given', () => {
+    const asked = () => (mockClean.mock.calls.at(-1)![0] as { country: unknown }).country;
+    const reading = [{ statement: 'Keeps bees', skillId: 'topics/hobby' }];
+
+    it('is the news country, marked as news only, when there is no home', async () => {
+        await upsertLocation({ countryCode: 'NL', role: 'news', provenance: 'user' });
+        await readingsOf('i do bees', reading);
+        expect(asked()).toEqual({ code: 'NL', name: 'Netherlands', newsOnly: true });
+    });
+
+    it('is the home country when there is one, whatever news was asked for', async () => {
+        await upsertLocation({ countryCode: 'DE', role: 'home', provenance: 'user' });
+        await readingsOf('i do bees', reading);
+        expect(asked()).toEqual({ code: 'DE', name: 'Germany' });
+    });
 });
 
 describe('what a sentence saves', () => {

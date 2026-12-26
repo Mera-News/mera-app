@@ -363,6 +363,12 @@ it('two towns of one name are told apart by province', async () => {
     expect(undo.mock.calls[0][0].title).toContain('Deventer, Overijssel');
 });
 
+it('a town tab whose twin has a name shows the country for its bare code', async () => {
+    await tabOf({ ...DEVENTER, region: '15' }, { ...DEVENTER, region: 'Gelderland' });
+    await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands', 'Deventer', 'Deventer']));
+    expect(mockPills.map((p: any) => p.a11yLabel)).toEqual([undefined, undefined, 'Deventer, Netherlands', 'Deventer, Gelderland']);
+});
+
 it('suggests two towns of one name, each with its province in the + label', async () => {
     await oldPlaceRow('Deventer', 'Overijssel', 'NL');
     await oldPlaceRow('Deventer', 'Gelderland', 'NL');

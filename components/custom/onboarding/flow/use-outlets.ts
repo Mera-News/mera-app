@@ -93,7 +93,7 @@ function pickOutlets(fill: readonly NewsPublisher[], languageBase: string | null
 }
 
 /** The home country's publishers, and whether the list is still on its way (the step holds their place). */
-export function useOutlets(country: string): { outlets: Outlet[]; all: Outlet[]; loading: boolean } {
+export function useOutlets(country: string): { outlets: Outlet[]; all: Outlet[]; loading: boolean; failed: boolean; retry: () => void } {
   const appLanguage = useAppLanguage();
   const languageBase = baseLang(appLanguage);
   const [fill, setFill] = useState<readonly NewsPublisher[]>([]);
@@ -102,10 +102,12 @@ export function useOutlets(country: string): { outlets: Outlet[]; all: Outlet[];
   const [filled, setFilled] = useState(!country);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  useOnReconnect(failed, () => {
+  const retry = () => {
     setFailed(false);
+    setFilled(false);
     setAttempt((n) => n + 1);
-  });
+  };
+  useOnReconnect(failed, retry);
 
   useEffect(() => {
     if (!country) return undefined;
@@ -134,5 +136,5 @@ export function useOutlets(country: string): { outlets: Outlet[]; all: Outlet[];
 
   const outlets = useMemo(() => pickOutlets(fill, languageBase, prefs), [fill, languageBase, prefs]);
   const all = useMemo(() => fill.map(outletOf), [fill]);
-  return { outlets, all, loading: !filled };
+  return { outlets, all, loading: !filled, failed, retry };
 }

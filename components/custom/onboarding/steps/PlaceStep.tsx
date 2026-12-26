@@ -58,6 +58,8 @@ type PlaceStepProps =
           readonly town: HomeTown | null;
           readonly onPick: (statement: string) => void;
           readonly onSkip: () => void;
+          /** An earlier pick is still being taken back: nothing here moves on. */
+          readonly busy?: boolean;
       };
 
 export default function PlaceStep(props: PlaceStepProps) {
@@ -150,7 +152,10 @@ export default function PlaceStep(props: PlaceStepProps) {
     });
     useContinue(
         props.kind === 'home'
-            ? { enabled: true, onPress: props.onSkip, onSkip: props.onSkip }
+            ? // With words in the field Continue is Return, never a Skip that drops them.
+              props.busy
+              ? { enabled: false, onPress: () => {}, onSkip: () => {} }
+              : { enabled: true, onPress: () => (query ? submit() : props.onSkip()), onSkip: props.onSkip }
             : !open && !searching && !!answered && !editing && props.newsSettled
               ? { enabled: true, onPress: props.onDone }
               : null,
@@ -211,6 +216,21 @@ export default function PlaceStep(props: PlaceStepProps) {
         else return false;
         return true;
     };
+    function submit() {
+        if (!query) return;
+        // The list is closed: show it again, never pick a row the reader cannot see.
+        if (!focused) {
+            setFocused(true);
+            field.current?.focus();
+            return;
+        }
+        if (!searching && !failed) return void enter();
+        if (full) return void pick(full);
+        if (failed) retry();
+        // The blur that follows must not drop the words.
+        picking.current = true;
+        setHeld(query);
+    }
     useEffect(() => {
         if (held === null || held !== query || searching) return;
         setHeld(null);
@@ -263,21 +283,7 @@ export default function PlaceStep(props: PlaceStepProps) {
                     autoCapitalize="words"
                     autoFocus={editing}
                     returnKeyType="done"
-                    onSubmitEditing={() => {
-                        if (!query) return;
-                        // The list is closed: show it again, never pick a row the reader cannot see.
-                        if (!focused) {
-                            setFocused(true);
-                            field.current?.focus();
-                            return;
-                        }
-                        if (!searching && !failed) return void enter();
-                        if (full) return void pick(full);
-                        if (failed) retry();
-                        // The blur that follows must not drop the words.
-                        picking.current = true;
-                        setHeld(query);
-                    }}
+                    onSubmitEditing={submit}
                     // The round check is unfilled while a Return waits.
                     ready={held === null}
                     onFocus={() => {
@@ -322,7 +328,7 @@ export default function PlaceStep(props: PlaceStepProps) {
                     ))}
                     {towns.map((place, i) => (
                         <View key={explorePlaceId(place)} style={styles.town}>
-                            <PlaceRow town={place} maxScale={SHEET_MAX_SCALE} onPress={() => void pickTown(place)} testID={`${prefix}-town-${i}`} />
+                            <PlaceRow town={place} listed={towns} maxScale={SHEET_MAX_SCALE} onPress={() => void pickTown(place)} testID={`${prefix}-town-${i}`} />
                         </View>
                     ))}
                 </SuggestOverlay>

@@ -1,9 +1,10 @@
 // Mera's readings of a typed fact and how each lands as a save: the one rule for the Add a fact sheet and
 // setup's facts page.
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import type { FactChoiceCommit } from '@/lib/chat-tools/fact-commit';
+import { readOwnCountry } from '@/lib/database/services/location-service';
 
 import { MATCH_MIN_CHARS, MATCH_PAUSE_MS } from '../parts/PickList';
 import { countryEnglish } from './country-name';
@@ -45,8 +46,26 @@ interface Args {
 
 export function useFactReadings({ text, asking, now, country, facts }: Args): FactReadings {
     const reach = useOnboardingModelReach();
-    const code = country ?? '';
-    const modelCountry = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
+    // The home country when there is one; else the news country, which says nothing about where they live.
+    // Undefined until read.
+    const [homeCountry, setHomeCountry] = useState<string | null>();
+    useEffect(() => {
+        let live = true;
+        void readOwnCountry()
+            .catch(() => null)
+            .then((found) => {
+                if (live) setHomeCountry(found);
+            });
+        return () => {
+            live = false;
+        };
+    }, [facts.length, country]);
+    const code = homeCountry === undefined ? '' : (homeCountry ?? country ?? '');
+    const newsOnly = !homeCountry;
+    const modelCountry = useMemo(
+        () => (code ? { code, name: countryEnglish(code), ...(newsOnly ? { newsOnly } : {}) } : null),
+        [code, newsOnly],
+    );
     // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
     // cancels the one in flight, so only the latest answer shows. Handed in, two characters are enough ("教師").
     const short = now === text && text.length < MATCH_MIN_CHARS;
@@ -89,7 +108,7 @@ export function useFactReadings({ text, asking, now, country, facts }: Args): Fa
             : factChoiceFor(options[homeRow], facts, { typed: text, skillId: roles[homeRow].skillId ?? undefined });
 
     return {
-        loading: versions.loading,
+        loading: versions.loading || (asking && reach !== 'none' && homeCountry === undefined),
         readings,
         own,
         clear: !!same,

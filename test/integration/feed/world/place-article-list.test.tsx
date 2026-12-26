@@ -116,6 +116,13 @@ it('a town without a province has the town title only', async () => {
     expect(texts()).toEqual(['Hilversum', 'a', 'b']);
 });
 
+it('a province the server knows only by a code is titled with its country', async () => {
+    pages = [[['a', 'CITY'], ['c', 'REGION']]];
+    await show({ ...hilversum, region: '07' });
+    await screen.findByTestId('row-c');
+    expect(texts()).toEqual(['Hilversum', 'a', 'Netherlands', 'c']);
+});
+
 it('a province named like its town gets no title of its own', async () => {
     pages = [[['a', 'CITY'], ['c', 'REGION']]];
     await show({ countryCode: 'NL', region: 'Utrecht', city: 'Utrecht', normalized: 'utrecht' });

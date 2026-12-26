@@ -397,6 +397,23 @@ describe('Publications I read', () => {
         await waitFor(() => expect(rowNames()).toEqual(BOTH), { timeout: 4000 });
     });
 
+    it('a country list that failed says so on a tap, and Try again loads it', async () => {
+        let fail = true;
+        server.use(
+            http.post('*/graphql', async ({ request }) => {
+                const body = (await request.clone().json()) as { operationName?: string };
+                return fail && /NewsPublishers/.test(body.operationName ?? '') ? HttpResponse.error() : undefined;
+            }),
+        );
+        await trust();
+        await wait(300);
+        await open('onboarding-trust');
+        expect(await screen.findByText('Search is unavailable right now', undefined, { timeout: 4000 })).toBeTruthy();
+        fail = false;
+        await fireEvent.press(screen.getByTestId('onboarding-trust-retry'));
+        await waitFor(() => expect(rowNames()).toEqual(BOTH), { timeout: 4000 });
+    }, 15000);
+
     it('with no country a tap opens nothing', async () => {
         await wrap(<Host>{(tabs) => <TrustStep tabs={tabs} counts={COUNTS} onDone={onDone} />}</Host>);
         await open('onboarding-trust');

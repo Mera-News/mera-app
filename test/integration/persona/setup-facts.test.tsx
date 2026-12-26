@@ -42,6 +42,7 @@ jest.mock('expo-router', () => {
         useIsFocused: () => true,
     };
 });
+import * as factService from '@/lib/database/services/fact-service';
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
@@ -174,6 +175,48 @@ describe('what opens', () => {
         expect(await back()).toBe(true);
         await homeOffer();
         await waitFor(async () => expect(await statements()).toEqual([]));
+    });
+
+    it('Continue with words in the home field is no Skip: it keeps the question, and takes a country named in full', async () => {
+        await saveOnboardingCountry('NL');
+        await open();
+        const question = await screen.findByTestId('onboarding-home-question', undefined, { timeout: 4000 });
+        await fireEvent(question, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
+        const input = screen.getByTestId('onboarding-home-field-input');
+        await fireEvent(input, 'focus');
+        await fireEvent.changeText(input, 'Zzzzqq');
+        await next();
+        await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
+        expect(screen.getByTestId('setup-facts-home')).toBeTruthy();
+        expect((await readSetupFacts()).homeShown).toBeFalsy();
+        await fireEvent.changeText(input, 'Netherlands');
+        await next();
+        await waitFor(async () => expect(await statements()).toEqual([NL]), { timeout: 4000 });
+    });
+
+    it('while the offered home is being taken back the home question stays, with no Continue', async () => {
+        await saveOnboardingCountry('NL');
+        await open();
+        const offer = await homeOffer();
+        await act(async () => void fireEvent.press(offer));
+        await screen.findByTestId('onboarding-thinking', undefined, { timeout: 4000 });
+        // The delete is held, as a slow phone holds it.
+        const real = factService.deleteFact;
+        let release!: () => void;
+        const gate = new Promise<void>((resolve) => (release = resolve));
+        const slow = jest.spyOn(factService, 'deleteFact').mockImplementation(async (id) => {
+            await gate;
+            return real(id);
+        });
+        expect(await back()).toBe(true);
+        expect(await statements()).toEqual([NL]);
+        expect(screen.getByTestId('setup-facts-home')).toBeTruthy();
+        expect(screen.queryByTestId('setup-facts-field-input')).toBeNull();
+        expect(action?.enabled).toBe(false);
+        await act(async () => release());
+        await waitFor(async () => expect(await statements()).toEqual([]));
+        await waitFor(() => expect(action?.enabled).toBe(true));
+        slow.mockRestore();
     });
 
     it('Skip on "I live in" goes to the question and writes nothing, and it is not asked again', async () => {

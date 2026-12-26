@@ -70,6 +70,20 @@ export const foldedName = (name: string) =>
 export const namedRegion = (region: string | null | undefined) =>
     region && !/^(\d+|[A-Z]{1,3})$/.test(region) ? region : null;
 
+type Listed = { readonly countryCode: string; readonly region: string | null; readonly city: string };
+
+/** The province shown beside a town: its name, or its bare code only where another listed town would
+ *  otherwise look the same. */
+export function shownRegion(town: Listed, listed: readonly Listed[] = []): string | null {
+    const name = namedRegion(town.region);
+    if (name || !town.region) return name;
+    const city = foldedName(town.city);
+    const alike = listed.some(
+        (o) => o.countryCode === town.countryCode && o.region !== town.region && !namedRegion(o.region) && foldedName(o.city) === city,
+    );
+    return alike ? town.region : null;
+}
+
 const toPlace = (row: { countryCode: string; region?: string | null; city: string; normalized: string }): ExplorePlace => ({
     countryCode: row.countryCode,
     region: row.region ?? null,

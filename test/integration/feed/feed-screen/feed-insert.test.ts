@@ -12,6 +12,7 @@ import {
 import { loadSuggestions } from '@/lib/database/services/article-suggestion-reads';
 import { batchMarkScoreFailed } from '@/lib/database/services/article-suggestion-scoring-writes';
 import { upsertLocation } from '@/lib/database/services/location-service';
+import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { buildReadSnapshot } from '@/lib/feed-ordering/read-snapshot';
 import { buildFeedList } from '@/lib/stores/feed-list-selector';
@@ -708,5 +709,15 @@ describe('a country picked for news only', () => {
     await hydrateSuggestions();
     const feed = await renderFeed();
     await waitFor(() => expect(feed.result.current.noFacts).toBe(true));
+  });
+});
+
+describe('followed stories and no facts', () => {
+  it('is not the no-facts state: the Feed is reading', async () => {
+    await followOnboardingStory({ label: 'Alpha story', searchText: 'Alpha story' });
+    await hydrateSuggestions();
+    const feed = await renderFeed();
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 300)); });
+    expect(feed.result.current.noFacts).toBe(false);
   });
 });

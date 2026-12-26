@@ -160,6 +160,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
                             <PlaceRow
                                 key={`t:${townKey(town)}`}
                                 town={town}
+                                listed={towns}
                                 busy={finding === townKey(town)}
                                 onAdd={() => void pickTown(town)}
                                 testID={`explore-setup-suggest-place-${i}`}

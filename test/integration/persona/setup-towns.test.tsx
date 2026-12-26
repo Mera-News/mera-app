@@ -19,7 +19,7 @@ import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
 import { toastManager } from '@/lib/toast-manager';
 import { deleteFact, getFacts } from '@/lib/database/services/fact-service';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
-import { ensureCountryFact } from '@/lib/subscription/ensure-country-fact';
+import { ensureCountryFact, readHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
 
@@ -64,7 +64,7 @@ const row = (city: string, region: string | null, countryCode: string) => ({
     population: 1,
     search_keys: [city.toLowerCase()],
 });
-const TOWNS = [row('Amsterdam', 'North Holland', 'NL'), row('Paris', 'Île-de-France', 'FR'), row('Paris', 'Texas', 'US'), row('Zzmarkerton', 'North Holland', 'NL'), row('Qqville', 'North Holland', 'NL'), row('Wwburg', 'Bavaria', 'DE'), row('Luxembourg', null, 'LU'), row('Como', 'Lombardy', 'IT'), row('Romae', '07', 'IT'), row('Romae', 'Texas', 'US'), ...[1, 2, 3, 4, 5, 6, 7].map((n) => row(`Vvtown${n}`, null, 'NL'))];
+const TOWNS = [row('Amsterdam', 'North Holland', 'NL'), row('Paris', 'Île-de-France', 'FR'), row('Paris', 'Texas', 'US'), row('Zzmarkerton', 'North Holland', 'NL'), row('Qqville', 'North Holland', 'NL'), row('Wwburg', 'Bavaria', 'DE'), row('Luxembourg', null, 'LU'), row('Como', 'Lombardy', 'IT'), row('Romae', '07', 'IT'), row('Romae', 'Texas', 'US'), row('Twinby', '15', 'IT'), row('Twinby', '17', 'IT'), ...[1, 2, 3, 4, 5, 6, 7].map((n) => row(`Vvtown${n}`, null, 'NL'))];
 /** A query's answer is held until its release is called. */
 let held: Record<string, Promise<void>> = {};
 const hold = (query: string) => {
@@ -226,6 +226,7 @@ it('× on the town keeps the country', async () => {
     await waitFor(() => expect(statement('Netherlands')).toBeTruthy());
     expect(await getBrowsePlaces()).toEqual([]);
     expect(await homeCountries()).toEqual(['NL']);
+    expect(await readHomeTown()).toBeNull();
 });
 
 it('× on the country takes its tab only; × on the town then takes the answer back', async () => {
@@ -431,7 +432,9 @@ it('Return on a name two towns share keeps the list and picks neither; the provi
     expect(screen.getByTestId('onboarding-country-town-1')).toBeTruthy();
     expect(field().props.value).toBe('Romae');
     expect(drawn(/Texas, United States/)).toBeTruthy();
-    expect(drawn(/07, Italy/)).toBeTruthy();
+    // A bare code is no province's name, and the other Romae is in another country anyway.
+    expect(drawn(/07, Italy/)).toBeNull();
+    expect(drawn(/^\S+ Italy$/)).toBeTruthy();
 });
 
 it('at most five towns, and their text stops growing where the country rows do', async () => {
@@ -467,4 +470,12 @@ it('a failed town search online shows the countries and no network message', asy
     expect(screen.getByTestId('onboarding-country-NL')).toBeTruthy();
     expect(toast).not.toHaveBeenCalled();
     toast.mockRestore();
+});
+
+it('two towns only a code tells apart show their codes', async () => {
+    await mount();
+    await type('Twinby');
+    await waitFor(() => expect(screen.getByTestId('onboarding-country-town-1')).toBeTruthy());
+    expect(drawn(/15, Italy/)).toBeTruthy();
+    expect(drawn(/17, Italy/)).toBeTruthy();
 });

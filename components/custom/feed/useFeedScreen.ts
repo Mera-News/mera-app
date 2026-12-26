@@ -15,7 +15,7 @@ import {
 import { buildReadSnapshot } from '@/lib/feed-ordering/read-snapshot';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
-import { useHasFacts } from '@/components/custom/feed/use-has-facts';
+import { useHasFacts, useStoriesFollowed } from '@/components/custom/feed/use-has-facts';
 import { useFeedModeAnnouncement } from '@/components/custom/for-you/use-feed-mode-announcement';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import { useFeedIssue } from '@/components/custom/for-you/use-stats-card-lead';
@@ -1261,7 +1261,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // ── Empty-state chain (the same priority as the Interests page's) ──
   // No facts and nothing to show: a country to read news from fills Explore, not this Feed.
   const hasFacts = useHasFacts();
-  const noFacts = hasFacts === false && suggestionsHydrated && partitionSnapshot.seeded && allRowsCount === 0;
+  // A followed story is something to read for too.
+  const hasFollows = useStoriesFollowed();
+  const noFacts = hasFacts === false && hasFollows === false && suggestionsHydrated && partitionSnapshot.seeded && allRowsCount === 0;
   // Shared derivation (see components/custom/FeedSyncIndicator) — used here only
   // for the empty-state chain and the header auto-reveal. The header indicator
   // OR-s in the scheduler flag on its own.

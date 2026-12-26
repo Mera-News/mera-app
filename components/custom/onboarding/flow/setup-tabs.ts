@@ -9,7 +9,6 @@ import {
     unfollowPublication,
     type FollowablePublication,
 } from '@/components/custom/publication-preferences/follow-publication';
-import { deleteFact, getFacts } from '@/lib/database/services/fact-service';
 import { deleteUserLocation } from '@/lib/database/services/location-persona-actions';
 import { getAll as getAllLocations, setPlaceRemoved } from '@/lib/database/services/location-service';
 import { removePublicationTab } from '@/lib/explore/publication-tabs';
@@ -22,8 +21,7 @@ import { addWorldCountry, deriveWorldPages, removeWorldCountry } from '@/lib/exp
 import logger from '@/lib/logger';
 import { setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
 import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
-import { isOwnCountryRow } from '@/lib/algorithms/place-order';
-import { isCountryRow, isCountryStepFact } from '@/lib/onboarding-data/progress';
+import { isNewsRow, isOwnCountryRow } from '@/lib/algorithms/place-order';
 import { readHomeTown, writeHomeTown, type HomeTown } from '@/lib/subscription/ensure-country-fact';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -86,8 +84,9 @@ async function keepTown(before: HomeTown | null, town: ExplorePlace | undefined)
 async function saveAnswer(code: string, town?: ExplorePlace): Promise<void> {
     const hidden = await getSuppressedScopeIds();
     const isHidden = (c: string) => hidden.includes(`country:${alpha2ToAlpha3(c)}`);
-    const leftHidden = (await getAllLocations())
-        .filter(isCountryRow)
+    const rows = await getAllLocations();
+    const leftHidden = rows
+        .filter(isNewsRow)
         .map((row) => row.countryCode.toUpperCase())
         .filter((c) => c !== code && isHidden(c));
     if (isHidden(code)) {
@@ -106,6 +105,11 @@ async function saveAnswer(code: string, town?: ExplorePlace): Promise<void> {
         // Not removeBrowseCountry: this one tells the pages.
         await removeWorldCountry(old);
     }
+    // An older build's home elsewhere is kept, but it was not asked for here.
+    for (const row of rows.filter(isOwnCountryRow)) {
+        const old = row.countryCode.toUpperCase();
+        if (old !== code) await removeWorldCountry(old);
+    }
 }
 
 /** × in setup takes back both, as picking set both. A tab that cannot go puts the star back. */
@@ -119,17 +123,15 @@ async function removePublication(pub: FollowablePublication): Promise<void> {
     }
 }
 
+/** × takes back the news asked from there, never a home an older build wrote: its tab is only hidden. */
 async function removeCountry(code: string): Promise<void> {
     const saved = await readHomeTown();
     const town = saved?.countryCode === code ? saved : null;
-    for (const row of (await getAllLocations()).filter(isCountryRow)) {
+    for (const row of (await getAllLocations()).filter(isNewsRow)) {
         if (row.countryCode.toUpperCase() !== code) continue;
         await deleteUserLocation(row);
         // Taking an answer back must not block the country for later.
         await setPlaceRemoved(code, null, false);
-        // An older build's answer was a home: its fact goes too, never one of the reader's own.
-        if (!isOwnCountryRow(row)) continue;
-        for (const fact of (await getFacts()).filter((f) => isCountryStepFact(f, code))) await deleteFact(fact.id);
     }
     if (town) {
         await keepTown(town, undefined);
@@ -311,7 +313,14 @@ export function useSetupTabs(): SetupTabs {
                     if (page.kind === 'publication') await removePublication(page.pub);
                     else if (page.kind === 'place') {
                         await removePlacePage(id);
-                        if (!answerGone) return;
+                        if (!answerGone) {
+                            // The answer is the country alone once its town has no tab.
+                            if (town?.id === id) {
+                                await writeHomeTown(null);
+                                setSavedTown(null);
+                            }
+                            return;
+                        }
                         // Unhides it first, so no block on the country is left behind.
                         await addWorldCountry(code);
                         await removeCountry(code);

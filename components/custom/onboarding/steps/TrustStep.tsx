@@ -50,7 +50,7 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const country = counts.country ?? tabs.pages.find((p) => p.kind === 'country')?.id.slice('country:'.length) ?? '';
-    const { outlets, all, loading } = useOutlets(country);
+    const { outlets, all, loading, failed: listFailed, retry: retryList } = useOutlets(country);
     const [typed, setTyped] = useState('');
     const [focused, setFocused] = useState(false);
     const [anchor, onQuestionLayout] = useAnchor();
@@ -92,7 +92,9 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const rows = (query ? found : browse).slice(0, ROWS);
     const server = query.length >= MIN_SERVER_QUERY;
     const searching = server && !current;
-    const failed = current?.hits === null;
+    const searchFailed = current?.hits === null;
+    // With nothing typed it is the country's own list that may have failed.
+    const failed = query ? searchFailed : listFailed;
     const none = !!current?.hits && rows.length === 0 && current.hits.length === 0;
     const waiting = query ? searching : !!country && loading;
     const open = focused && (rows.length > 0 || waiting || failed || none);
@@ -151,6 +153,7 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
                             <SuggestNote>{t('subscriptions.searchError')}</SuggestNote>
                             <Pressable
                                 onPress={() => {
+                                    if (!query) return retryList();
                                     setAnswer(null);
                                     setAttempt((n) => n + 1);
                                 }}

@@ -198,7 +198,8 @@ export default function SetupFacts({ counts, onDone }: StepProps) {
         });
     };
     // Asked until it is answered or skipped, and never of a reader who has a home.
-    if (!open && !row.homeShown && !facts.some(isHome)) {
+    // While a home answer is being taken back its fact is still on file.
+    if (!open && !row.homeShown && (undoing || !facts.some(isHome))) {
         return (
             <AskHome
                 country={counts.country}
@@ -344,6 +345,7 @@ function AskHome({
                 kind="home"
                 country={country}
                 town={town?.countryCode === country ? town : null}
+                busy={busy}
                 onPick={(statement) => void save(statement)}
                 onSkip={onSkip}
             />

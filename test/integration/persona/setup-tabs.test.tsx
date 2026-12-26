@@ -317,12 +317,22 @@ describe('the home fact', () => {
         expect(await statements()).toEqual([OWN]);
     });
 
-    it('of an older build’s answer goes with its ×', async () => {
-        await upsertLocation({ countryCode: 'NL', role: 'home' });
+    it('× on an older build’s answer takes its tab and keeps the home', async () => {
+        await upsertLocation({ countryCode: 'NL', role: 'home', provenance: 'user' });
         await saveCountryFact('NL');
-        expect(await statements()).toEqual([countryFactStatement('NL')]);
         const h = await mount();
         await remove(h, 'country:NL');
-        await waitFor(async () => expect(await statements()).toEqual([]));
+        await expectIds(h, ['world']);
+        expect(await statements()).toEqual([countryFactStatement('NL')]);
+        expect(await homeRows()).toEqual(['NL']);
+    });
+
+    it('an older home row leaves no tab once another country is answered, and is kept', async () => {
+        await upsertLocation({ countryCode: 'NL', role: 'home', provenance: 'user' });
+        const h = await mount();
+        await expectIds(h, ['country:NL', 'world']);
+        await home(h, 'DE');
+        await expectIds(h, ['country:DE', 'world']);
+        expect((await homeRows()).sort()).toEqual(['DE', 'NL']);
     });
 });
