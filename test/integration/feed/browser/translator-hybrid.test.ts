@@ -2,7 +2,7 @@
 // Faked at the edges: the phone's translator, the model store and the client's cloud call.
 import { PAGE_EMPTY, PAGE_FAILED, PAGE_STALLED } from '@/lib/browser/browser-faults';
 import { __resetBrowserFaultsForTests } from '@/lib/browser/report-fault';
-import { CLOUD_CALL_MS, CLOUD_NODES_PER_PAGE, CLOUD_REPLY_MS, SECOND_ASK_WAIT_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
+import { CLOUD_CALL_MS, CLOUD_CALLS_AT_ONCE, CLOUD_NODES_PER_PAGE, CLOUD_REPLY_MS, SECOND_ASK_WAIT_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
 import logger from '@/lib/logger';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { effectiveTranslationMode } from '@/lib/browser/effective-mode';
@@ -32,9 +32,9 @@ const roles = ['headline', 'article', 'other'] as ('headline' | 'article' | 'oth
 const texts = ['h', 'a', 'o'];
 const pg = (declaredLanguage = 'de') => ({ url: 'https://pub.com/x', declaredLanguage, sample: 'hallo' });
 
-const make = (mode: 'hybrid' | 'device' = 'hybrid') => {
+const make = (mode: 'hybrid' | 'device' = 'hybrid', isOn = () => true) => {
   const notes: TranslatorNote[] = [];
-  const tr = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, mode, onNote: (n) => notes.push(n) });
+  const tr = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, isOn, mode, onNote: (n) => notes.push(n) });
   return { tr, notes };
 };
 
@@ -494,6 +494,117 @@ describe('article text the cloud lost is asked once more', () => {
     await jest.advanceTimersByTimeAsync(60_000);
     expect(mockCloud).toHaveBeenCalledTimes(3);
     expect(notes).toEqual([]);
+  });
+});
+
+describe('the second ask stops where the first would', () => {
+  const lost = () => Object.assign(new Error('x'), { reason: 'failed' });
+  const calls = () => mockCloud.mock.calls.map((c) => c[0]);
+  const slow = (ms: number) => () => new Promise((_, no) => setTimeout(() => no(lost()), ms));
+  const FULL = { kind: 'engine', engine: 'cloud', page: expect.any(Number) };
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('two failed batches end it, with no wait, and the chip hears that only the phone translated', async () => {
+    mockCloud.mockImplementation(slow(100));
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    for (const t of ['a', 'b']) expect(await tr.translate([t], 'de', 'en', ['article'])).toEqual([{ draft: `M:${t}` }]);
+    await jest.advanceTimersByTimeAsync(200);
+    expect(await tr.refine!(['a', 'b'], 'de', 'en', ['article', 'article'])).toEqual([null, null]); // no timer moved
+    expect(calls()).toEqual([['a'], ['b']]);
+    expect(notes).toEqual([FULL, { kind: 'phoneOnly', page: expect.any(Number) }]);
+  });
+
+  it('two batches failing while one waits for its second ask end that too', async () => {
+    mockCloud.mockRejectedValue(lost());
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    await tr.translate(['a'], 'de', 'en', ['article']);
+    const out = tr.refine!(['a'], 'de', 'en', ['article']);
+    await jest.advanceTimersByTimeAsync(SECOND_ASK_WAIT_MS / 2);
+    await tr.translate(['b'], 'de', 'en', ['article']);
+    await jest.advanceTimersByTimeAsync(SECOND_ASK_WAIT_MS);
+    expect(await out).toEqual([null]);
+    expect(calls()).toEqual([['a'], ['b']]);
+  });
+
+  it('a batch neither the phone nor the cloud translated, with no second ask left, is an error', async () => {
+    ml.mockImplementation(async (t: string[]) => t.map(() => null));
+    mockCloud.mockRejectedValue(lost());
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    expect(await tr.translate(['a'], 'de', 'en', ['article'])).toEqual([{ draft: 'a' }]); // one ask left
+    await expect(tr.translate(['b'], 'de', 'en', ['article'])).rejects.toBeDefined();
+    await expect(tr.translate(['c'], 'de', 'en', ['article'])).rejects.toBeDefined(); // never sent
+    expect(calls()).toEqual([['a'], ['b']]);
+  });
+
+  it('another page during the wait ends it', async () => {
+    mockCloud.mockRejectedValueOnce(lost());
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    await tr.translate(['a'], 'de', 'en', ['article']);
+    void tr.refine!(['a'], 'de', 'en', ['article']);
+    await jest.advanceTimersByTimeAsync(SECOND_ASK_WAIT_MS / 2);
+    await tr.resolveSource(pg());
+    await jest.advanceTimersByTimeAsync(60_000);
+    expect(calls()).toEqual([['a']]);
+    expect(notes).toEqual([FULL, FULL]);
+  });
+
+  it('Original during the wait ends it, and the text is asked again once translation is back on', async () => {
+    let on = true;
+    mockCloud.mockRejectedValueOnce(lost());
+    const { tr, notes } = make('hybrid', () => on);
+    await tr.resolveSource(pg());
+    await tr.translate(['a'], 'de', 'en', ['article']);
+    void tr.refine!(['a'], 'de', 'en', ['article']);
+    await jest.advanceTimersByTimeAsync(SECOND_ASK_WAIT_MS / 2);
+    on = false;
+    await jest.advanceTimersByTimeAsync(60_000);
+    expect(calls()).toEqual([['a']]);
+    expect(notes).toEqual([FULL]);
+    on = true;
+    const out = tr.refine!(['a'], 'de', 'en', ['article']);
+    await jest.advanceTimersByTimeAsync(SECOND_ASK_WAIT_MS);
+    expect(await out).toEqual(['C:a']);
+  });
+
+  it('both asks share one time limit: a first answer lost late leaves the second only the rest', async () => {
+    mockCloud.mockImplementation((_t: string[], _s: string, _g: string, o: { signal: AbortSignal }) =>
+      new Promise((_, no) => o.signal.addEventListener('abort', () => no(lost()))));
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    // More calls than run at once: the last of them time out in a second round, at twice CLOUD_CALL_MS.
+    const many = Array.from({ length: CLOUD_CALLS_AT_ONCE + 1 }, (_, i) => String(i).repeat(1900));
+    const as = many.map(() => 'article' as const);
+    await tr.translate(many, 'de', 'en', as);
+    let out: unknown;
+    void tr.refine!(many, 'de', 'en', as).then((r) => (out = r));
+    await jest.advanceTimersByTimeAsync(2 * CLOUD_CALL_MS + SECOND_ASK_WAIT_MS + 100);
+    expect(mockCloud.mock.calls.length).toBeGreaterThan(many.length); // the second ask is out
+    await jest.advanceTimersByTimeAsync(CLOUD_REPLY_MS - (2 * CLOUD_CALL_MS + SECOND_ASK_WAIT_MS + 100));
+    expect(out).toEqual(many.map(() => null));
+  });
+
+  it('article text from the page cache counts as the cloud\'s on the chip', async () => {
+    mockCloud.mockRejectedValue(lost());
+    const { tr, notes } = make();
+    const readOne = async (t: string) => {
+      await tr.translate([t], 'de', 'en', ['article']);
+      void tr.refine!([t], 'de', 'en', ['article']);
+      await jest.advanceTimersByTimeAsync(SECOND_ASK_WAIT_MS);
+    };
+    await tr.resolveSource(pg());
+    tr.onCached();
+    await readOne('a');
+    expect(notes).toEqual([FULL]);
+    await tr.resolveSource(pg());
+    await readOne('a');
+    expect(notes.at(-1)).toEqual({ kind: 'phoneOnly', page: expect.any(Number) });
+    tr.onCached();
+    expect(notes.at(-1)).toEqual(FULL);
   });
 });
 

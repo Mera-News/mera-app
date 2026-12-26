@@ -120,6 +120,8 @@ export const nativeCode = (code: string) => (Platform.OS === 'android' ? primary
 export function createPageTranslator(o: {
   target: string;
   enabled: boolean;
+  /** False while the reader has the original on screen: no second ask goes out then. */
+  isOn?: () => boolean;
   /** Decides the engine: ML Kit everywhere except Traditional Chinese on iOS. */
   appLanguage: string;
   articleUrl?: string;
@@ -128,7 +130,7 @@ export function createPageTranslator(o: {
   onNote: (n: TranslatorNote) => void;
   /** The effective mode ('hybrid' only while cloud is allowed). Default 'device'. */
   mode?: 'device' | 'hybrid';
-}): TranslationOptions {
+}): TranslationOptions & { onCached(): void } {
   let epoch = 0;
   const mlkit = usesMlKit(o.appLanguage) && mlkitAvailable();
   let pageNo = 0;
@@ -167,6 +169,21 @@ export function createPageTranslator(o: {
     p.said = true;
     o.onNote({ kind: 'cloudFailed', reason });
   };
+
+  // The chip's icon: the phone when only the phone translated this page, the cloud again once cloud text shows.
+  const cloudLanded = (p: typeof page) => {
+    p.cloudText = true;
+    if (!p.phoneOnly) return;
+    p.phoneOnly = false;
+    o.onNote({ kind: 'engine', engine: 'cloud', page: p.id });
+  };
+  const cloudGaveNothing = (p: typeof page) => {
+    if (p !== page || p.abort.signal.aborted || !p.drafted || p.cloudText || p.phoneOnly) return;
+    p.phoneOnly = true;
+    o.onNote({ kind: 'phoneOnly', page: p.id });
+  };
+  // A text the cloud lost goes out once more, unless the page has given up on the cloud.
+  const mayAskAgain = (p: typeof page, t: string) => p.asks.get(t) === 1 && p.fails < CLOUD_FAILS_PER_PAGE;
 
   // The phone's pass over a whole walker batch, in both modes: translatePageBatch answers null past one call's
   // 40 items and 4000 chars, and a long article batch is far bigger, so it goes in calls that fit, in turn (one
@@ -214,14 +231,14 @@ export function createPageTranslator(o: {
   }
 
   // silent: a draft is on screen, so a failure or a null keeps it and says nothing.
-  // secondMs: this is the second ask, with this long to answer. It is left out of the page's counts (cap, breaker,
-  // report), which are about first asks: its texts are already in them.
+  // secondMs: this is the second ask, with this long to answer. It adds nothing to the page's counts (cap, breaker,
+  // report), which are about first asks: its texts are already in them. An open breaker stops it too.
   async function cloudBatch(texts: string[], source: string, target: string, silent = false, secondMs?: number): Promise<(string | null)[]> {
     const p = page;
     const none = () => texts.map(() => null);
     const second = secondMs !== undefined;
     const room = second ? texts.length : CLOUD_NODES_PER_PAGE - p.nodes;
-    if ((p.fails >= CLOUD_FAILS_PER_PAGE && !second) || room <= 0 || p.abort.signal.aborted) return none();
+    if (p.fails >= CLOUD_FAILS_PER_PAGE || room <= 0 || p.abort.signal.aborted) return none();
     const take = texts.slice(0, room);
     if (!second) p.nodes += take.length;
     for (const t of new Set(take)) p.asks.set(t, second || p.asks.has(t) ? 2 : 1);
@@ -278,13 +295,7 @@ export function createPageTranslator(o: {
       if (!ok && lost && !cap.signal.aborted) throw lost;
       if (ok) p.worked += 1;
       else p.ordinary = true; // out of time, not refused
-      if (got.some((x) => x !== null)) {
-        p.cloudText = true;
-        if (p.phoneOnly) {
-          p.phoneOnly = false;
-          o.onNote({ kind: 'engine', engine: 'cloud', page: p.id });
-        }
-      }
+      if (got.some((x) => x !== null)) cloudLanded(p);
       if (second) return got;
       for (const a of answers) if (a.ok) {
         p.answered += a.out.length;
@@ -386,6 +397,9 @@ export function createPageTranslator(o: {
       return null;
     },
     cacheTag: o.mode ?? 'device',
+    onCached: () => {
+      if (page.hybrid) cloudLanded(page);
+    },
     onStalled: ({ stage, ms, batches, refines, shown, drafts }) =>
       reportBrowserFault(PAGE_STALLED, { stage, engine: page.hybrid ? 'cloud' : 'device', phone: page.ml, ms, batches, refines, shown, drafts, cloudNodes: page.nodes, cloudFails: page.fails }),
     async translate(texts, source, target, roles: TextRole[]) {
@@ -400,7 +414,7 @@ export function createPageTranslator(o: {
       };
       // Article text the cloud lost and the phone has no words for: the original, as a draft, so refine asks again.
       const again = (i: number) => {
-        if ((roles?.[i] !== 'article' && roles?.[i] !== 'headline') || p.asks.get(texts[i]) !== 1) return null;
+        if ((roles?.[i] !== 'article' && roles?.[i] !== 'headline') || !mayAskAgain(p, texts[i])) return null;
         p.sent.set(texts[i], Promise.resolve(null));
         return { draft: texts[i] };
       };
@@ -438,7 +452,10 @@ export function createPageTranslator(o: {
         // A throw or the pair's breaker: the cloud takes every node as final (the body is already on its way).
         const rest = await viaCloud(all.filter((i) => roles[i] === 'other'));
         await cloud;
-        return texts.map((_, i) => (roles[i] === 'other' ? rest[i] : cloudAt.get(i) ?? again(i)));
+        const out = texts.map((_, i) => (roles[i] === 'other' ? rest[i] : cloudAt.get(i) ?? again(i)));
+        // Nothing from either and nothing left to ask: the module shows its error, not a finished page.
+        if (p === page && out.every((x) => x === null) && (cloudErr || p.fails >= CLOUD_FAILS_PER_PAGE)) throw cloudErr ?? new Error('page translation gave nothing');
+        return out;
       }
       p.drafted = true;
       return texts.map((t, i) => {
@@ -446,7 +463,7 @@ export function createPageTranslator(o: {
         if (roles[i] === 'other') return m; // final; a single node the phone missed stays original
         const c = cloudAt.get(i);
         if (typeof c === 'string') return c; // the cloud landed first: its text is final
-        if (c === null && p.asks.get(t) !== 1) return m; // never sent, or asked twice: nothing more to wait for
+        if (c === null && !mayAskAgain(p, t)) return m; // never sent, asked twice or given up on: nothing more to wait for
         // The cloud is still out, or lost this text: the phone's now (the original where it missed), refine
         // brings the cloud's.
         return { draft: m ?? t };
@@ -467,17 +484,18 @@ export function createPageTranslator(o: {
       const first = await Promise.all(texts.map((t) => (byText.has(t) ? byText.get(t)! : p.sent.get(t)!)));
       // Text the first pass sent and the cloud lost is asked once more, never a third time. The module gives a
       // refine up soon after CLOUD_REPLY_MS, so both asks share that time.
-      const lost = texts.filter((t, i) => first[i] === null && !byText.has(t) && p.asks.get(t) === 1);
-      if (!lost.length || until - Date.now() <= SECOND_ASK_WAIT_MS) return first;
+      const lost = texts.filter((t, i) => first[i] === null && !byText.has(t) && mayAskAgain(p, t));
+      if (!lost.length || until - Date.now() <= SECOND_ASK_WAIT_MS) {
+        if (first.some((x) => x === null)) cloudGaveNothing(p);
+        return first;
+      }
+      const goOn = () => p === page && (o.isOn?.() ?? true);
       const second = new Promise((r) => setTimeout(r, SECOND_ASK_WAIT_MS))
-        .then(() => (p === page ? cloudBatch(lost, source, target, p.drafted || p.cloudText, until - Date.now()) : []))
+        .then(() => (goOn() ? cloudBatch(lost, source, target, p.drafted || p.cloudText, until - Date.now()) : []))
         .catch((): null[] => []);
       lost.forEach((t, k) => p.sent.set(t, second.then((g) => g[k] ?? null)));
       const out = await Promise.all(texts.map((t, i) => first[i] ?? (byText.has(t) ? null : p.sent.get(t)!)));
-      if (p === page && !p.abort.signal.aborted && p.drafted && !p.cloudText && !p.phoneOnly) {
-        p.phoneOnly = true;
-        o.onNote({ kind: 'phoneOnly', page: p.id });
-      }
+      if (goOn()) cloudGaveNothing(p);
       return out;
     },
   };

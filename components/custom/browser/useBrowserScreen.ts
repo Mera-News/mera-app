@@ -217,6 +217,8 @@ export function useBrowserScreen(p: BrowserParams) {
   // this ref: a language switch mid-page then words its notes in the new language, not the one it was built in.
   const onNoteRef = useRef(onNote);
   onNoteRef.current = onNote;
+  const onRef = useRef(translationOn);
+  onRef.current = translationOn;
   const translator = useMemo(
     () =>
       setup
@@ -224,6 +226,7 @@ export function useBrowserScreen(p: BrowserParams) {
             target,
             appLanguage,
             enabled: true,
+            isOn: () => onRef.current,
             articleUrl: p.url,
             sourceHint: p.sourceLanguage,
             mode: effectiveMode,

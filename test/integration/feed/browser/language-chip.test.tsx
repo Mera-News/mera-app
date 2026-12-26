@@ -544,6 +544,18 @@ describe('cloud mode', () => {
     return screen.getByTestId('browser-lang-chip');
   };
 
+  it('Original while lost article text waits to be asked again sends nothing more', async () => {
+    cloud().mockResolvedValueOnce([null]);
+    await translated();
+    const tr = view().props.translation;
+    expect(await tr.translate(['Bonjour'], 'fr', 'en', ['article'])).toEqual([{ draft: 'Bonjour' }]);
+    const asked = tr.refine(['Bonjour'], 'fr', 'en', ['article']);
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-original')));
+    expect(await asked).toEqual([null]);
+    expect(cloud()).toHaveBeenCalledTimes(1);
+  });
+
   it('a page translated in Private cloud shows the cloud and says so', async () => {
     const chip = await translated();
     expect(screen.getByTestId('browser-lang-engine-cloud')).toBeTruthy();
