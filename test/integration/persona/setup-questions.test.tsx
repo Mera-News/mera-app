@@ -192,9 +192,9 @@ describe('the country blank', () => {
         server.use(graphql.query('PlaceSearch', () => HttpResponse.json({ data: { placeSearch: [] } })));
         await open('onboarding-country', 'zzzzqq');
         // With town tabs on the line waits for the town search.
-        await waitFor(() => expect(screen.getByText('No town or country found')).toBeTruthy());
+        await waitFor(() => expect(screen.getByText('No city or country found')).toBeTruthy());
         // The question takes a town too, and its field says so.
-        expect(screen.getByLabelText(/Town or country/)).toBeTruthy();
+        expect(screen.getByLabelText(/City or country/)).toBeTruthy();
     });
 });
 

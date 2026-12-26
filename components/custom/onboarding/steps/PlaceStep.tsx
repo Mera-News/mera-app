@@ -62,8 +62,6 @@ type PlaceStepProps =
 
 export default function PlaceStep(props: PlaceStepProps) {
     const { t } = useTranslation();
-    // shortcut: newsSentence is not in en.json yet; drop the cast once the translator adds it.
-    const tAny = t as unknown as (key: string, options?: { defaultValue: string }) => string;
     const colors = useColors();
     const dir = useOnboardingDirection();
     const language = useAppLanguage();
@@ -224,7 +222,7 @@ export default function PlaceStep(props: PlaceStepProps) {
     });
 
     const template =
-        props.kind === 'home' ? t('onboarding.v2.country.sentence') : tAny('onboarding.v2.country.newsSentence', { defaultValue: 'Show me news from {blank}' });
+        props.kind === 'home' ? t('onboarding.v2.country.sentence') : t('onboarding.v2.country.newsSentence');
 
     if (!asking && answered) {
         const name = town?.place.city ?? tabs?.homeTownName?.(answered) ?? countryInSentence(answered, language);

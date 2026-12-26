@@ -408,7 +408,7 @@ it('the last rows stay while they fit, never one that does not, and a late answe
     expect(drawn(MARK)).toBeNull();
 });
 
-it('while a search runs there is no Continue, and "No town or country found" only after a second', async () => {
+it('while a search runs there is no Continue, and "No city or country found" only after a second', async () => {
     await mount();
     const release = hold('qqzz');
     await type('qqzz');
@@ -416,9 +416,9 @@ it('while a search runs there is no Continue, and "No town or country found" onl
     expect(action).toBeNull();
     await fireEvent(field(), 'focus');
     await wait(600);
-    expect(screen.queryByText('No town or country found')).toBeNull();
+    expect(screen.queryByText('No city or country found')).toBeNull();
     await act(async () => release());
-    await waitFor(() => expect(screen.getByText('No town or country found')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('No city or country found')).toBeTruthy());
 });
 
 it('Return on a name two towns share keeps the list and picks neither; the province code tells them apart', async () => {
