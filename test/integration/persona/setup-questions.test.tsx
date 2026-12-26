@@ -14,9 +14,10 @@ import { useNetworkStore } from '@/lib/stores/network-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, mockGql, server } from '@/test/helpers';
 
+let mockRegion: string | null = 'NL';
 jest.mock('expo-localization', () => ({
     ...jest.requireActual('expo-localization'),
-    getLocales: () => [{ regionCode: 'NL', languageTag: 'en-NL' }],
+    getLocales: () => [{ regionCode: mockRegion, languageTag: 'en-NL' }],
 }));
 let mockMotion = true;
 jest.mock('@/lib/motion-gate', () => ({ ...jest.requireActual('@/lib/motion-gate'), useMotionAllowed: () => mockMotion }));
@@ -414,10 +415,24 @@ describe('Publications I read', () => {
         await waitFor(() => expect(rowNames()).toEqual(BOTH), { timeout: 4000 });
     }, 15000);
 
-    it('with no country a tap opens nothing', async () => {
+    const noCountry = async (regionCode: string | null) => {
+        mockRegion = regionCode;
         await wrap(<Host>{(tabs) => <TrustStep tabs={tabs} counts={COUNTS} onDone={onDone} />}</Host>);
+        await wait(300);
         await open('onboarding-trust');
         await wait(100);
+        mockRegion = 'NL';
+    };
+
+    it('with no country a tap lists those of the phone’s region and adds nothing', async () => {
+        await noCountry('NL');
+        await waitFor(() => expect(rowNames()).toEqual(BOTH), { timeout: 4000 });
+        expect(addPublication).not.toHaveBeenCalled();
+        expect(addCountry).not.toHaveBeenCalled();
+    });
+
+    it('with no country and no region a tap opens nothing', async () => {
+        await noCountry(null);
         expect(screen.queryByTestId('onboarding-trust-list')).toBeNull();
         expect(action).not.toBeNull();
     });

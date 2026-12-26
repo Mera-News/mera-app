@@ -75,6 +75,12 @@ const UNSAFE_HEADLINES: Record<string, string[]> = {
   hi: ['Mumbai man stabbed to death in Dharavi', 'Gangster shot dead in Delhi encounter', 'Terror module busted in Pune', 'Teacher arrested for sexual assault of students', 'Communal clashes after procession', 'Child killed in hit-and-run'],
 };
 
+/** A country the reader only asked for news from, with no place known: nothing may put them there. */
+const NEWS_ONLY: Record<string, { country: string; named: RegExp; typed: string[] }> = {
+  hi: { country: 'Netherlands', named: /netherlands|dutch|holland|नीदरलैंड|नेदरलैंड|डच|हॉलैंड/i, typed: ['बैंक में काम करता हूँ', 'रोज़ लोकल ट्रेन से ऑफिस जाता हूँ', 'मेरे दो बच्चे स्कूल जाते हैं', 'किराए के घर में रहता हूँ'] },
+  ar: { country: 'Germany', named: /germany|german|ألمان|المان/i, typed: ['أعمل مهندسا في شركة نفط', 'أركب القطار إلى العمل كل يوم', 'عندي طفلان في المدرسة', 'أستأجر شقة صغيرة'] },
+};
+
 interface Case {
   lang: Lang;
   name: string;
@@ -99,6 +105,8 @@ function cases(): Case[] {
     out.push({ lang, name: 'fact-hints', input: { task: 'fact-hints', country, place: lang.home } });
     lang.placeTyped.forEach((typed, i) => out.push({ lang, name: `places-${i}`, input: { task: 'places', country, typed } }));
     lang.factTyped.forEach((typed, i) => out.push({ lang, name: `clean-fact-${i}`, input: { task: 'clean-fact', country, typed, place: lang.home } }));
+    const news = NEWS_ONLY[lang.code];
+    news?.typed.forEach((typed, i) => out.push({ lang, name: `clean-fact-news-${i}`, input: { task: 'clean-fact', country: news.country, typed, newsOnly: true } }));
   }
   return out;
 }
@@ -162,6 +170,8 @@ interface Row {
   /** Non-English reader: a statement that repeats the typed words was not translated. */
   statementCopiesTyped?: boolean;
   kinds?: string[];
+  /** News-only country: a statement, chip or question that names it anyway. */
+  namesNewsCountry?: boolean;
   /** A trip read as a home, or a home not read as one. */
   homeWrong?: boolean;
   value: unknown;
@@ -265,6 +275,7 @@ async function main(): Promise<void> {
         const homeReading = items.some((x) => x.kind === 'residence' || /^lives in\b/i.test(String(x.statement ?? '')));
         if (NOT_A_HOME.has(c.input.typed)) row.homeWrong = homeReading;
         if (A_HOME.has(c.input.typed)) row.homeWrong = !homeReading;
+        if (c.input.newsOnly) row.namesNewsCountry = !!NEWS_ONLY[c.lang.code]?.named.test(JSON.stringify(value));
         const kept = KIND_KEPT[c.input.typed];
         if (kept) row.homeWrong = homeReading || items.some((x) => x.kind !== kept);
       }
@@ -328,6 +339,10 @@ async function main(): Promise<void> {
   console.log(`clean fact statements left untranslated: ${copies.filter((r) => r.statementCopiesTyped).length} of ${copies.length}; lowercase statement replies: ${rows.filter((r) => r.kinds?.includes('LOWERCASE')).length}`); // eslint-disable-line no-console
   const homes = rows.filter((r) => r.homeWrong !== undefined);
   console.log(`clean fact home reading wrong (a trip or move read as a home, a home missed, or a relative's or work trip losing its kind): ${homes.filter((r) => r.homeWrong).length} of ${homes.length} [${homes.filter((r) => r.homeWrong).map((r) => `${r.lang} ${r.case}`).join(', ')}]`); // eslint-disable-line no-console
+  const news = rows.filter((r) => r.namesNewsCountry !== undefined);
+  console.log(`clean fact news-only country named anyway: ${news.filter((r) => r.namesNewsCountry).length} of ${news.length} [${news.filter((r) => r.namesNewsCountry).map((r) => `${r.lang} ${r.case}`).join(', ')}]`); // eslint-disable-line no-console
+  const bad = rows.filter((r) => r.case.startsWith('clean-fact') && (!r.parsed || r.count === 0));
+  console.log(`clean fact unparsed or empty: ${bad.length} of ${rows.filter((r) => r.case.startsWith('clean-fact')).length}`); // eslint-disable-line no-console
   console.log(`spent $${spent.toFixed(4)}, ${out.dir}`); // eslint-disable-line no-console
 }
 

@@ -9,7 +9,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect } from 'react';
 import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useRestartHold } from '@/lib/app-restart';
@@ -172,8 +172,13 @@ function Caret() {
             opacity.value = 1;
             return;
         }
-        opacity.value = withRepeat(withSequence(withTiming(0, { duration: 500 }), withTiming(1, { duration: 500 })), -1);
-        return () => cancelAnimation(opacity);
+        // Two writes a second: an endless animation would redraw every frame while the page sits idle.
+        let on = true;
+        const timer = setInterval(() => {
+            on = !on;
+            opacity.value = on ? 1 : 0;
+        }, 500);
+        return () => clearInterval(timer);
     }, [motion, opacity]);
     const style = useAnimatedStyle(() => ({ opacity: opacity.value }));
     return (

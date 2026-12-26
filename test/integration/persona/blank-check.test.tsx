@@ -124,6 +124,18 @@ describe('the field', () => {
         expect(hand).not.toHaveBeenCalled();
     });
 
+    it('the caret blinks on a half second timer that stops with it', async () => {
+        const start = jest.spyOn(global, 'setInterval');
+        const stop = jest.spyOn(global, 'clearInterval');
+        const view = await render(<Field />);
+        const at = start.mock.calls.findIndex(([, ms]) => ms === 500);
+        expect(at).toBeGreaterThanOrEqual(0);
+        await view.unmount();
+        expect(stop).toHaveBeenCalledWith(start.mock.results[at].value);
+        start.mockRestore();
+        stop.mockRestore();
+    });
+
     it('a field that cannot be edited has no button', async () => {
         await render(<Field editable={false} />);
         expect(screen.queryByTestId('f-check')).toBeNull();

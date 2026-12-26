@@ -1,5 +1,6 @@
 // "Publications I read ___": names of the home country's publications pass through the empty blank, a tap
 // lists them, and typing finds any publication Mera News reads. A pick becomes a tab. Nothing typed is stored or logged.
+import { getLocales } from 'expo-localization';
 import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, TextInput } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -50,7 +51,9 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const country = counts.country ?? tabs.pages.find((p) => p.kind === 'country')?.id.slice('country:'.length) ?? '';
-    const { outlets, all, loading, failed: listFailed, retry: retryList } = useOutlets(country);
+    // With no country picked the list is the phone's region's, to browse: nothing is saved for it.
+    const listed = country || (getLocales()[0]?.regionCode ?? '');
+    const { outlets, all, loading, failed: listFailed, retry: retryList } = useOutlets(listed);
     const [typed, setTyped] = useState('');
     const [focused, setFocused] = useState(false);
     const [anchor, onQuestionLayout] = useAnchor();
@@ -96,9 +99,9 @@ export default function TrustStep({ tabs, counts, onDone }: TrustStepProps) {
     // With nothing typed it is the country's own list that may have failed.
     const failed = query ? searchFailed : listFailed;
     const none = !!current?.hits && rows.length === 0 && current.hits.length === 0;
-    const waiting = query ? searching : !!country && loading;
+    const waiting = query ? searching : !!listed && loading;
     const open = focused && (rows.length > 0 || waiting || failed || none);
-    const names = outlets.filter((o) => !hasTab(o)).map((o) => o.name);
+    const names = (country ? outlets : []).filter((o) => !hasTab(o)).map((o) => o.name);
 
     const close = () => {
         setFocused(false);
