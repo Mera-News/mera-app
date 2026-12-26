@@ -15,22 +15,26 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
 const KEYS = [
+    'sheets.starters.travel',
+    'sheets.starters.commute',
+    'sheets.starters.have',
+    'sheets.starters.drive',
+    'sheets.starters.club',
+    'sheets.starters.fly',
+    'sheets.starters.phone',
+    'sheets.starters.train',
+    'sheets.starters.grow',
     'sheets.starters.work',
     'sheets.starters.study',
-    'sheets.starters.commute',
-    'sheets.starters.club',
-    'sheets.starters.travel',
-    'sheets.starters.workIn',
-    'sheets.starters.from',
-    'sheets.starters.rent',
-    'sheets.starters.own',
 ] as const;
 /** Asked only while no home is on file. */
 const LIVE = 'onboarding.v2.country.sentence';
 type StarterKey = (typeof KEYS)[number] | typeof LIVE;
 const SHOWN = 5;
-/** The order the rows change in, so no two neighbours swap back to back. */
-const ORDER = [2, 0, 4, 1, 3];
+/** The order the rows change in, so no two neighbours swap back to back: five rows, or four under the
+ * pinned line. */
+const ORDER = [2, 0, 3, 1, 4];
+const ORDER_PINNED = [1, 3, 0, 2];
 const STEP_MS = 1800;
 const ENDINGS = ['a', 'b', 'c', 'd'] as const;
 
@@ -60,6 +64,25 @@ interface Props {
     onPick: (value: string, cursor: number) => void;
 }
 
+/** Each move is one row changing: which row, to which start, with which ending. */
+function planMoves(first: readonly StarterKey[], rest: readonly StarterKey[], path: readonly number[]) {
+    /** The next rows to change: there and back, starting at the end that is not beside the last one. */
+    let last = -9;
+    const take = (count: number) => {
+        const from = Math.abs(last - path[0]) === 1 ? [...path].reverse() : path;
+        const slots = [...from, ...[...from].reverse()].slice(0, count);
+        last = slots[slots.length - 1];
+        return slots;
+    };
+    const turn = (n: number) => take(first.length).map((slot) => ({ slot, key: first[slot], n }));
+    return [
+        ...turn(1),
+        ...take(rest.length).map((slot, k) => ({ slot, key: rest[k], n: 0 })),
+        ...turn(2),
+        ...turn(3),
+    ];
+}
+
 export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPick }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
@@ -80,16 +103,9 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
     const pinned = !hasHome && !!place;
     const keys: StarterKey[] = hasHome || pinned ? [...KEYS] : [LIVE, ...KEYS];
     const shown = pinned ? SHOWN - 1 : SHOWN;
-    const order = ORDER.filter((i) => i < shown);
     const first = keys.slice(0, shown);
-    // Each move is one row changing: which row, to which start, with which ending.
-    const turn = (n: number) => order.map((slot) => ({ slot, key: first[slot], n })).filter((m) => m.key !== LIVE);
-    const moves = [
-        ...turn(1),
-        ...keys.slice(shown).map((key, k) => ({ slot: order[k % shown], key, n: 0 })),
-        ...turn(2),
-        ...turn(3),
-    ];
+    const rest = keys.slice(shown);
+    const moves = planMoves(first, rest, pinned ? ORDER_PINNED : ORDER);
     const moving = motion && !hidden && !stopped && step < moves.length;
     useEffect(() => {
         if (!moving) return undefined;
