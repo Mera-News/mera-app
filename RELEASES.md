@@ -51,7 +51,7 @@ the app version set to 1.3.8 for that build only, so its bundles differ from the
 
 ## Store builds
 
-### 1.5.1 (iOS build 122, Android versionCode 71)
+### 1.5.1 (iOS build 123, Android versionCode 72)
 
 Built from the `release/1.5.1` branch. Changes since the 1.5.0 builds:
 
@@ -63,6 +63,7 @@ Built from the `release/1.5.1` branch. Changes since the 1.5.0 builds:
 - Suggested stories to follow come from published headlines; the built-in examples are gone.
 - Web pages translate more of the article, and stay translated when a page rewrites its own text.
 - Faster encryption for chat, in native code.
+- Messages in the web page browser slide over the page and no longer move it.
 - The Feed shows one count of relevant articles.
 - On the Free plan the app opens on Explore.
 - A new picture on the sign-in page.
