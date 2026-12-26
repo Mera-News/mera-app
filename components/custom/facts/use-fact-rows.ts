@@ -1,5 +1,5 @@
 // What the fact feed does to get its rows, for all facts at once. It works only while
-// `active`: an inactive page keeps the last answer. About you stays mounted beside the
+// `active`: an inactive page keeps the last answer. Profile stays mounted beside the
 // Feed, so what was read is loaded again at every activation (use-read-snapshot.ts
 // reads it once per mount).
 import { useEffect, useMemo, useState } from 'react';

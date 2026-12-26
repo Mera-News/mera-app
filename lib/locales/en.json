@@ -1973,7 +1973,7 @@
             "steps": {
               "0": "You talk to Mera and it listens for the durable bits.",
               "1": "You tell it outright: \"I moved to Lisbon.\"",
-              "2": "You add or remove them yourself in For you, under About you."
+              "2": "You add or remove them yourself in For you, under Profile."
             }
           },
           "to-topics": {
@@ -1998,7 +1998,7 @@
           },
           "importance": {
             "headline": "Some facts matter more than others",
-            "body": "Open For you, then About you, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Open For you, then Profile, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
             "ask": "How do I change how important one of my facts is?"
           },
           "your-profile": {
@@ -2045,7 +2045,7 @@
         "slides": {
           "two-lists": {
             "headline": "One Feed",
-            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under About you. The Stories tab holds the stories you follow.",
+            "body": "The Feed shows the stories Mera picked for you, most relevant near the top. Each fact has its own page under Profile. The Stories tab holds the stories you follow.",
             "ask": "Where do I find the stories for one fact?"
           },
           "nothing-removed": {
@@ -2279,7 +2279,7 @@
             "headline": "Where sources live",
             "body": "One screen for every publication you picked.",
             "steps": {
-              "0": "For you, then Config, then Publications.",
+              "0": "For you, then Profile, then Publications.",
               "1": "\"Not preferred\" in an article's ••• menu works at once, with Undo. The publication then shows in Publications."
             },
             "ask": "Where do I manage which sources I see?"
@@ -2336,9 +2336,9 @@
             "headline": "Three places to look",
             "body": "What you keep back is in three places.",
             "steps": {
-              "0": "Words and things you hid: For you, Config, Changes to your profile.",
+              "0": "Words and things you hid: For you, Profile, Changes to your profile.",
               "1": "Topics you see less of: open a fact, then Topics, then Show less of.",
-              "2": "Publications you marked Not preferred: For you, Config, Publications."
+              "2": "Publications you marked Not preferred: For you, Profile, Publications."
             },
             "ask": "Where can I see everything I have filtered out?"
           },
@@ -2432,7 +2432,7 @@
           },
           "take-it-back": {
             "headline": "And most of it can be taken back",
-            "body": "To see your changes, open For you, then Config, then Changes to your profile.",
+            "body": "To see your changes, open For you, then Profile, then Changes to your profile.",
             "beforeAfter": {
               "before": "Show more of, Show less of, a new topic or a removed filter: tap Undo and it goes back as it was.",
               "after": "Deleting or updating a fact cannot be undone. Mera warns you first."
@@ -2489,7 +2489,7 @@
           },
           "the-change-log": {
             "headline": "Where the change log is",
-            "body": "Open For you, then Config, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
+            "body": "Open For you, then Profile, then Changes to your profile. The newest change is first. Tap Undo to reverse one. Look here if your feed starts to feel wrong.",
             "ask": "How do I see what has been changing my profile?"
           }
         }

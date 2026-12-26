@@ -151,17 +151,20 @@ describe('parseResumeSpot', () => {
     expect(parseResumeSpot({ v: 1, tab: 'you', page: null, tabStack: [{ route: 'facts', params: {} }], rootStack: [] })).toBeNull();
   });
 
-  it('keeps a spot on either new For you page, under its stored id', () => {
-    for (const page of ['profile', 'config']) {
-      const raw = { v: 1, tab: 'feed', page, tabStack: [], rootStack: [] };
-      expect(parseResumeSpot(raw)).toEqual(raw);
-    }
+  it('keeps a spot on the Profile page, under its stored id', () => {
+    const raw = { v: 1, tab: 'feed', page: 'profile', tabStack: [], rootStack: [] };
+    expect(parseResumeSpot(raw)).toEqual(raw);
+  });
+
+  it('opens Profile for a phone that last stood on the Config page, which is part of it now', () => {
+    const raw = { v: 1, tab: 'feed', page: 'config', tabStack: [], rootStack: [] };
+    expect(parseResumeSpot(raw)).toEqual({ ...raw, page: 'profile' });
   });
 
   it.each([
     ['feed', 'profile', 'facts', {}, 'profile'],
     ['feed', 'profile', 'locations', {}, 'profile'],
-    ['you', 'settings', 'feed-algorithm', {}, 'config'],
+    ['you', 'settings', 'feed-algorithm', {}, 'profile'],
     ['feed', 'feed', 'interest', { factId: 'headline-global' }, 'feed'],
   ])('turns a saved %s > %s > %s into its For you page, keeping what was above', (tab, page, route, params, instead) => {
     const raw = { v: 1, tab, page, tabStack: [{ route, params }], rootStack: spot.rootStack };

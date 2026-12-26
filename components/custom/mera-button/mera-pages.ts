@@ -69,7 +69,6 @@ const DIRECT: Readonly<Record<string, MeraPageKey>> = {
   // hints fit them (they all edit what Mera knows).
   hygiene: 'profile',
   activity: 'profile',
-  config: 'profile',
 };
 
 /** Pages whose chat edits facts, marked `origin: 'profile'`. The combination

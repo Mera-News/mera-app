@@ -1,4 +1,4 @@
-// One fact on About you. It answers "should I read anything here?": the fact, its unread stories as
+// One fact on Profile. It answers "should I read anything here?": the fact, its unread stories as
 // chips by level (never a zero), then one line. A new fact says how far it is instead.
 
 import CardFrame from '@/components/custom/cards/CardFrame';

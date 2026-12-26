@@ -1,7 +1,7 @@
 // The setup, one page at a time: where they want news from, whom they trust, each answer a
 // tab in the Explore shown under the question; that preview then becomes the Explore page. Then stories, the
 // Stories page, the optional trial offer (only to a reader who can have it), with Mera AI the first facts and
-// the About you page, the reminder hours and the ending.
+// the Profile page, the reminder hours and the ending.
 // A floating Continue (flow/continue.ts) moves on. Mounted only by OnboardingScreen (the one chokepoint).
 //
 // Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on every

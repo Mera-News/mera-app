@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { router } from 'expo-router';
 import React from 'react';
 
+import FactCard from '@/components/custom/facts/FactCard';
 import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import ProfileHub from '@/components/custom/you/ProfileHub';
 import { addFact, getFacts } from '@/lib/database/services/fact-service';
@@ -27,7 +28,17 @@ jest.mock('@/lib/stores/fact-rows-selector', () => {
     return { ...actual, buildFactRows: jest.fn(actual.buildFactRows) };
 });
 
+jest.mock('@/components/custom/facts/FactCard', () => {
+    const actual = jest.requireActual('@/components/custom/facts/FactCard');
+    const Card = jest.fn((props: object) => <actual.default {...props} />);
+    return { __esModule: true, default: Card };
+});
+
+const cards = jest.mocked(FactCard as unknown as () => null);
 const passes = jest.mocked(buildFactRows);
+const ROWS = ['config-publications', 'config-changes', 'config-auto-insert', 'feed-minimap-switch'];
+/** The test ids drawn, in page order. */
+const drawn = () => screen.root!.queryAll((n) => typeof n.props.testID === 'string', { includeSelf: true }).map((n) => n.props.testID as string);
 const header = { scrollHandler: () => undefined, headerHeight: 0, hidden: { value: 0 }, reveal: () => undefined } as never;
 
 const story = (id: string, topicId: string, publication: string, title: string) =>
@@ -71,6 +82,27 @@ it('says what goes here while there is no fact', async () => {
     await waitFor(() => screen.getByText('Nothing yet. Tell Mera about your life and it shows up here.'));
     expect(screen.getByText('Learn what goes in your profile')).toBeTruthy();
     expect(screen.getByTestId('profile-facts-sample')).toBeTruthy();
+});
+
+it('ends with the four Config rows while there is no fact', async () => {
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByTestId('profile-facts-sample'));
+    const ids = drawn();
+    for (const id of ROWS) expect(ids.indexOf(id)).toBeGreaterThan(ids.indexOf('profile-facts-sample'));
+});
+
+it('puts the four rows under the last fact, and a switch tap redraws no card', async () => {
+    const fact = await addFact('I swim before work');
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByTestId(`fact-card-${fact.id}`));
+    const ids = drawn();
+    for (const id of ROWS) expect(ids.indexOf(id)).toBeGreaterThan(ids.indexOf(`fact-card-${fact.id}`));
+    await act(async () => new Promise((r) => setTimeout(r, 100)));
+    const before = cards.mock.calls.length;
+    await act(async () => void fireEvent(screen.getByTestId('config-auto-insert'), 'valueChange', false));
+    expect(screen.getByTestId('config-auto-insert').props.value).toBe(false);
+    expect(cards.mock.calls.length).toBe(before);
+    await act(async () => void fireEvent(screen.getByTestId('config-auto-insert'), 'valueChange', true));
 });
 
 it('keeps the blocked notice on top', async () => {

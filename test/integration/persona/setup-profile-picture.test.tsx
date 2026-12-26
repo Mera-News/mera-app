@@ -1,4 +1,4 @@
-// Setup's "Your profile lives here" page: About you as a picture, over the real facts and their numbers.
+// Setup's "Your profile lives here" page: Profile as a picture, over the real facts and their numbers.
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
@@ -40,7 +40,7 @@ const seed = async () => {
 };
 const named = () =>
     screen
-        .getAllByText(/^(Feed|About you|Config)$/, hidden)
+        .getAllByText(/^(Feed|Profile)$/, hidden)
         .map((n) => n.props.children)
         .filter((word, i, all) => all.indexOf(word) === i);
 
@@ -52,7 +52,7 @@ afterEach(async () => {
     });
 });
 
-it('shows home first with the numbers About you shows', async () => {
+it('shows home first with the numbers Profile shows', async () => {
     const { home, own } = await seed();
     const real = await render(<ProfileHub header={header} active />);
     await waitFor(() => expect(cards()).toHaveLength(2));
@@ -88,14 +88,14 @@ it('Arabic mirrors the three names, the add row and the cards', async () => {
         fireEvent(screen.getByTestId('page-strip-track', hidden), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 40 } } });
     await measure();
     await waitFor(() => expect(cards()).toHaveLength(2));
-    expect(named()).toEqual(['Feed', 'About you', 'Config']);
+    expect(named()).toEqual(['Feed', 'Profile']);
     await view.unmount();
 
     useAppLanguageStore.setState({ appLanguage: 'ar' });
     await render(<ProfilePagePicture />);
     await measure();
     await waitFor(() => expect(cards()).toHaveLength(2));
-    expect(named()).toEqual(['Config', 'About you', 'Feed']);
+    expect(named()).toEqual(['Profile', 'Feed']);
     const card = screen.getByTestId(`fact-card-${own.id}`, hidden).parent!;
     expect(StyleSheet.flatten(card.props.style).flexDirection).toBe('row-reverse');
     const addRow = screen.getByText('Add a fact', hidden).parent!;

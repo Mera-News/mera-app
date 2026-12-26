@@ -125,8 +125,7 @@ function cleanScreens(
 /** The page that took over a removed screen an older build could save. Its route only redirects,
  *  so a rebuild that pushed it would never see it land and would fail. */
 function pageInstead({ route, params }: SpotScreen): PageId | null {
-  if (route === 'facts' || route === 'locations') return 'profile';
-  if (route === 'feed-algorithm') return 'config';
+  if (route === 'facts' || route === 'locations' || route === 'feed-algorithm') return 'profile';
   if ((route === 'interest' || route === 'fact') && isHeadlineSectionId(params.factId)) return 'feed';
   return null;
 }
@@ -147,7 +146,8 @@ export function parseResumeSpot(raw: unknown): ResumeSpot | null {
     const kept = tab === r.tab ? tabStack.filter((s) => !pageInstead(s)) : [];
     return { v: RESUME_SPOT_VERSION, tab, page: instead, tabStack: kept, rootStack };
   }
-  const page = (r.page as PageId | null) ?? null;
+  // Config was its own For you page; it is the end of Profile now.
+  const page = r.page === 'config' ? 'profile' : ((r.page as PageId | null) ?? null);
   return {
     v: RESUME_SPOT_VERSION,
     tab: r.tab,

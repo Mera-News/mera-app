@@ -25,7 +25,6 @@ describe('pageKeyFor', () => {
     ['interest:abc123', 'interest'],
     ['hygiene', 'profile'],
     ['activity', 'profile'],
-    ['config', 'profile'],
     ['search', 'settings'],
   ])('%s -> %s', (surface, key) => {
     expect(pageKeyFor(surface as SurfaceId)).toBe(key);

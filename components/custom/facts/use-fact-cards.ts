@@ -1,4 +1,4 @@
-// What a fact card says, wired once for About you and setup: both draw the same numbers.
+// What a fact card says, wired once for Profile and setup: both draw the same numbers.
 import { useReadHeld } from '@/components/custom/cards/use-read-held';
 import { limitUnlockTime } from '@/components/custom/cards/reset-time';
 import { useIsFeedProcessing } from '@/components/custom/FeedSyncIndicator';

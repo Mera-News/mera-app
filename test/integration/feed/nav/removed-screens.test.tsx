@@ -164,8 +164,8 @@ describe('a spot an older build saved', () => {
   }
 
   it.each([
-    ['Feed algorithm', { tab: 'you', page: 'settings', tabStack: [at('feed-algorithm')] }, FEED, 'config'],
-    ['an article above Feed algorithm', { tab: 'you', page: 'settings', tabStack: [at('feed-algorithm')], rootStack: [ARTICLE] }, OVER_FEED, 'config'],
+    ['Feed algorithm', { tab: 'you', page: 'settings', tabStack: [at('feed-algorithm')] }, FEED, 'profile'],
+    ['an article above Feed algorithm', { tab: 'you', page: 'settings', tabStack: [at('feed-algorithm')], rootStack: [ARTICLE] }, OVER_FEED, 'profile'],
     ['Facts', { tab: 'feed', page: 'profile', tabStack: [at('facts')] }, FEED, 'profile'],
     ['an article above Facts', { tab: 'feed', page: 'profile', tabStack: [at('facts')], rootStack: [ARTICLE] }, OVER_FEED, 'profile'],
     ['Places', { tab: 'feed', page: 'profile', tabStack: [at('locations')] }, FEED, 'profile'],
@@ -199,7 +199,7 @@ describe('a spot an older build saved', () => {
     expect(pages()[0]).toBe('page profile');
   });
 
-  it('a fact opened from Facts keeps the fact, and Back from it is About you', async () => {
+  it('a fact opened from Facts keeps the fact, and Back from it is Profile', async () => {
     const fact = await addFact({ statement: 'Likes cycling' } as never);
     const factId = (fact as { id: string }).id;
     expect(await restore({ tab: 'feed', page: 'profile', tabStack: [at('facts'), at('fact', { factId })] })).toBe('restored');
@@ -259,7 +259,7 @@ describe('an old link', () => {
     ['facts', 'profile'],
     ['app_container/feed/locations', 'profile'],
     ['locations', 'profile'],
-    ['app_container/you/feed-algorithm', 'config'],
+    ['app_container/you/feed-algorithm', 'profile'],
     ['app_container/feed/interest?factId=headline-country-NLD', 'feed'],
   ];
   const expectPage = async (page: string) => {

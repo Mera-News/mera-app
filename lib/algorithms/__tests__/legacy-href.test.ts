@@ -32,7 +32,7 @@ describe('normalizeLegacyHref', () => {
     [`${TABS}/you/facts`, { pathname: `${TABS}/feed`, page: 'profile' }],
     [`${TABS}/feed/facts`, { pathname: `${TABS}/feed`, page: 'profile' }],
     [`${TABS}/feed/locations`, { pathname: `${TABS}/feed`, page: 'profile' }],
-    [`${TABS}/you/feed-algorithm`, { pathname: `${TABS}/feed`, page: 'config' }],
+    [`${TABS}/you/feed-algorithm`, { pathname: `${TABS}/feed`, page: 'profile' }],
     [`${TABS}/you/locations`, { pathname: `${TABS}/feed`, page: 'profile' }],
     [`${TABS}/you/sources`, { pathname: `${TABS}/feed/sources` }],
     [`${TABS}/you/activity`, { pathname: `${TABS}/feed/activity` }],

@@ -1,5 +1,5 @@
 // The setup pages, their order and their dots. Every page can be passed: nothing here is required.
-// The facts and About you pages are only for a reader with Mera AI on. Pure: the saved counts come from
+// The facts and Profile pages are only for a reader with Mera AI on. Pure: the saved counts come from
 // lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
 
 import type { OnboardingCounts } from '@/lib/onboarding-data/progress';

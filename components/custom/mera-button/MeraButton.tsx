@@ -46,7 +46,7 @@ const LOGO_WORKING = 52;
 const REST_SCALE = LOGO_REST / LOGO_WORKING;
 const TOOLTIP_MAX_WIDTH = 190;
 const TOOLTIP_GAP = 10;
-/** Below this window height (iPhone SE) the hint lies over About you's example lines. */
+/** Below this window height (iPhone SE) the hint lies over Profile's example lines. */
 const SHORT_WINDOW = 700;
 
 /** The statement of a One interest fact, read lazily: fact-service reaches

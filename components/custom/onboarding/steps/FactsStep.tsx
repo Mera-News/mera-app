@@ -17,7 +17,7 @@
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
 // The app's Add a fact sheet hosts this page too (`host="sheet"`): no page slot, never a later visit, and
 // only PICK. Fill-in-the-blank starts stand in for the examples, and the card's Add closes the sheet; the
-// new fact's card on About you shows the rest.
+// new fact's card on Profile shows the rest.
 import MeraLogo from '@/components/custom/MeraLogo';
 import React, { useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';

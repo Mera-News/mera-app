@@ -1,5 +1,5 @@
 // When the feed syncs a new fact waits for started. The scheduler keeps only a run's end, so the start
-// is noted here as each run ends. Watched from import, so a sync under way before About you opens counts.
+// is noted here as each run ends. Watched from import, so a sync under way before Profile opens counts.
 import { create } from 'zustand';
 
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';

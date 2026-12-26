@@ -165,7 +165,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
         return () => clearTimeout(timer);
     }, []);
 
-    // The next fact in About you's order that has stories.
+    // The next fact in Profile's order that has stories.
     const facts = useHubFacts();
     const nextFact = useMemo(() => {
         const idx = facts?.findIndex((f) => f.id === factId) ?? -1;

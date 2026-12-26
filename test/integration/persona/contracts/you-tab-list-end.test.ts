@@ -13,7 +13,6 @@ const PAGES = [
   'components/custom/publication-preferences/PublicationPreferencesScreen.tsx',
   'components/custom/you/YouPages.tsx',
   'components/custom/you/ProfileHub.tsx',
-  'components/custom/you/ConfigPage.tsx',
 ];
 
 describe('Profile and Settings scroll pages end above the Mera button', () => {

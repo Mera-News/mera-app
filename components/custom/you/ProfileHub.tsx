@@ -26,6 +26,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, findNodeHandle, View, type ViewInstance } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
+import ConfigRows from './ConfigRows';
 import { useHubFacts } from './use-hub-data';
 
 interface ProfileHubProps {
@@ -35,7 +36,8 @@ interface ProfileHubProps {
 }
 
 /**
- * For you > About you: "+ Add a fact", then every fact as a card, home first, then newest first.
+ * For you > Profile: "+ Add a fact", every fact as a card, home first, then newest first, then the
+ * Config rows.
  * No name, monogram or greeting (Mera never knows the name). With no facts an
  * example profile stands under the empty words; a tap on it opens the chat.
  */
@@ -114,6 +116,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                     <AddRow label={t('facts.addFact')} onPress={openAddFactSheet} testID="profile-facts-add" />
                 </View>
             }
+            ListFooterComponent={facts ? <ConfigRows /> : undefined}
             ListEmptyComponent={
                 facts ? (
                     <>

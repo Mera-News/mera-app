@@ -1,4 +1,4 @@
-// About you as a picture, inside setup: nothing on it can be tapped or read out. Not ProfileHub itself,
+// Profile as a picture, inside setup: nothing on it can be tapped or read out. Not ProfileHub itself,
 // which scrolls, fetches the persona and opens sheets.
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -17,7 +17,7 @@ import { notifyScrollTick } from '@/lib/visibility-tick';
 import { useOnboardingDirection } from '../flow/direction';
 
 const noop = () => {};
-const PAGES = ['feed', 'profile', 'config'] as const;
+const PAGES = ['feed', 'profile'] as const;
 
 export default function ProfilePagePicture() {
     const { t } = useTranslation();

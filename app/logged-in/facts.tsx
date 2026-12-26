@@ -1,4 +1,4 @@
-// Old route: the Facts list is the About you page now. Kept so old links and restored screens
+// Old route: the Facts list is the Profile page now. Kept so old links and restored screens
 // land there.
 import { PageRedirect } from '@/components/custom/nav/LegacyRedirect';
 

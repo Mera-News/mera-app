@@ -68,8 +68,8 @@ const RULES: Readonly<Record<string, Rule>> = {
   ...profileScreens(`${TABS}/you`),
   [`${TABS}/feed/facts`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
   [`${TABS}/feed/locations`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
-  // Settings > Feed algorithm is For you's Config page.
-  [`${TABS}/you/feed-algorithm`]: () => ({ pathname: `${TABS}/feed`, page: 'config' }),
+  // Settings > Feed algorithm is at the end of For you's Profile page.
+  [`${TABS}/you/feed-algorithm`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
   '/logged-in/fact-feed': (p) => ({
     pathname: `${TABS}/feed/interest`,
     params: pick(p, ['factId', 'statement', 'via']),

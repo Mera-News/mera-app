@@ -18,7 +18,7 @@ import FollowTrendingSheet from './FollowTrendingSheet';
 import { clearAppSheet, closeAppSheet, closeAppSheetThen, dismissAppSheet, useAppSheet, type AppSheet } from './sheet-store';
 import StepSheet from './StepSheet';
 
-// Add lands on About you, where the new card shows how far it is. After the sheet has gone: iOS drops
+// Add lands on Profile, where the new card shows how far it is. After the sheet has gone: iOS drops
 // whatever opens over a Modal that is still closing.
 const openAboutYouAfterSheet = () => closeAppSheetThen(() => navigateToPage('profile'));
 

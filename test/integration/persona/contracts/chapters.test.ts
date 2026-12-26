@@ -227,8 +227,9 @@ describe('tutorial copy', () => {
   });
 
   it('names no removed page or view', () => {
+    // "For you, then Profile" is the current tab; "then profile" from anywhere else was the old page.
     const REMOVED =
-      /sectioned|continuous feed|two views|profile page|open profile|then profile|not interested screen|filter screen|add one by hand|mera protocol, then changes|on the same screen|\bin sources\b|swipe away|\brevert\b/i;
+      /sectioned|continuous feed|two views|profile page|open profile|(?<!for you, )then profile|not interested screen|filter screen|add one by hand|mera protocol, then changes|on the same screen|\bin sources\b|swipe away|\brevert\b/i;
     const keys = [...TUTORIAL_CHAPTERS.flatMap(keysForChapter), 'explainer.feed.p2'];
     expect(keys.filter((key) => REMOVED.test(lookupKey(en, key) ?? ''))).toEqual([]);
   });

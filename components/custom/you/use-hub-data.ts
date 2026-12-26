@@ -1,4 +1,4 @@
-// The reader's facts, for every screen that lists them in About you's order.
+// The reader's facts, for every screen that lists them in Profile's order.
 
 import { useEffect, useState } from 'react';
 

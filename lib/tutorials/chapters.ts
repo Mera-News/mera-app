@@ -21,9 +21,9 @@
 // ── Accuracy ────────────────────────────────────────────────────────────────
 // Every factual claim in the copy was verified against current source before it
 // was written. The load-bearing ones, with where they were checked:
-//   • Five tabs: For you (Feed, About you, Config), Stories, Explore, Library
+//   • Five tabs: For you (Feed, Profile), Stories, Explore, Library
 //     and Settings. There is one Feed, and each fact has its own page under
-//     About you. The chapter id `explore` and its slide ids are kept: hero
+//     Profile. The chapter id `explore` and its slide ids are kept: hero
 //     animation ids and stored progress derive from them.
 //   • The Feed has NO in-list dividers any more — nothing is ever removed, and a
 //     read card SINKS to the bottom of a single unbroken list instead of being
