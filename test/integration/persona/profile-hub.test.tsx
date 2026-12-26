@@ -252,3 +252,10 @@ it('opens when a fact just added would land in the folded part', async () => {
     await waitFor(() => screen.getByText('I sail'));
     expect(more()).toBeNull();
 });
+
+it("puts a home written in the reader's own words first, never behind the fold", async () => {
+    await addFacts(['I live in the Netherlands', ...numbered(7)]);
+    await render(<ProfileHub header={header} active />);
+    await waitFor(() => screen.getByText('Fact number 6'));
+    expect(screen.getByText('I live in the Netherlands')).toBeTruthy();
+});
