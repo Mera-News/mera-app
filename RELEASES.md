@@ -5,6 +5,8 @@ public commit the update was built from and the SHA-256 of the JavaScript bundle
 
 | Published | Runtime | Update group | Commit | iOS bundle SHA-256 | Android bundle SHA-256 |
 |---|---|---|---|---|---|
+| 2026-12-25 18:41 UTC | 1.4.1 | `7f08371e-3c7a-4b6e-9742-f12ad3d520e2` | `f09a1da7f` Articles for a story you follow stay in place once they appear; What's new is written in your language | `cfb418048ed4a20cb969ad99e6af8529a9e17617ab64a7136f3d2d86933ac040` | `7956ff7fe148ec617bfa9c235658b9ec35f109dbc2ef06ebd45d661e55c87b93` |
+| 2026-12-25 15:41 UTC | 1.4.1 | `b82a4620-85cb-40c9-942e-88899ccfd6c2` | `a6fd960c9` Your Feed lists what matters most first, with lighter reads after it; Stories suggests open stories to follow and shows what is trending; Add a fact suggests what you may mean, and a fact can start on a later day; backup and restore are more reliable; web pages keep translating more reliably; the app opens and moves more calmly; On this phone now needs an iPhone 17 or newer, and other iPhones and iPads move to Private cloud; error reports no longer carry text from the app's log, such as the names of stories you follow | `0d19fe0cfaa7b4ed2129def2881471435b4279bbb4869e3e31cfac3765eec4ee` | `0b2e513a964a4961eb35481e4ca00453a8b09a4a282c9da64d668805acf9843a` |
 | 2026-12-22 17:36 UTC | 1.4.1 | `5f20e48a-1461-4455-be10-de33fe9b4de8` | `b7351f359` Pages stay touchable after a swipe; an anonymous bug report carries only your message; the trial offer shows only to people who can use it; clearer privacy wording for chat and web search | `f58a24e2e75f36f45fbf30df1973e24447995c839ab5154a80d6cbbed56b3bd2` | `7a34b9a38a0fcf5d18327d2be73190444777cedf3c3e7a37df9f5a89f497f317` |
 | 2026-12-22 15:31 UTC | 1.4.1 | `a5b895fc-62b6-4066-b52f-d88a07a591cf` | `f28ec6d18` Fixes a crash when you pull a sheet down with the keyboard open | `13275e8c52b6656a177fa1e1ed9e132a57c469c3835e9fdef24ed2b974dcbeb9` | `7d059b9dc68c7d1f2bbcfeaba5ca601bb4f3fa3bae0c5cff7414bc57befc814b` |
 | 2026-12-22 14:16 UTC | 1.4.1 | `e902d93e-df43-4069-956e-8cb115224a23` | `7dad1dd1b` A trip is saved as one fact naming where you leave from and where you go, keeps its end date and updates a trip already saved; trip topics cover getting there and the place; a reply naming another place is read as a new trip; the note sweep sends today's date | `d67d1db71255f6584a7cb6110803862d70ebf73875ec51bdc9d16de5f3f03941` | `a1e2c48ea81c23fb858a21e88d6fefb0616693dc681d66e4e578506b3cd73bb0` |
@@ -46,6 +48,22 @@ The 2026-11-28 rows are one commit published to both runtimes. The 2026-11-27 ro
 the app version set to 1.3.8 for that build only, so its bundles differ from the 1.3.9 ones. The
 2026-11-20 21:06 row is a republish of the 2026-11-19 update, so it has the same bundles. The
 2026-11-20 16:21 update was rolled back the same day. Updates older than 2026-11-16 are not listed.
+
+## Store builds
+
+### 1.5.1 (iOS build 121, Android versionCode 68)
+
+Built from the `Version 1.5.1` commit. Changes since the 1.5.0 builds:
+
+- A new first setup over the real Explore and Stories pages, with an optional Mera AI trial page and, with Mera AI, a page for facts about you. Nothing in it is required.
+- Explore has its own tabs for countries and publications.
+- For you has Feed, About you and Config pages, and each fact has one page.
+- The Feed shows one count of relevant articles.
+- On the Free plan the app opens on Explore.
+- A new picture on the sign-in page.
+- Counted texts use each language's plural forms.
+- Less reader data in logs and error reports.
+- Layout and reliability fixes.
 
 ## What this proves and what it does not
 
