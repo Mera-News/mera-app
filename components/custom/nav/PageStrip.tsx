@@ -42,6 +42,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
+import { NoTopEdgeBlur } from '@/components/ui/no-top-edge-blur';
 import { useMotionAllowed } from '@/lib/motion-gate';
 
 import { CHIP_GAP, CHIP_ROW_INSET, chipMaxWidth, chipOpacity, LONG_PRESS_MS, revealOffset, type ChipFrame } from './chip-row';
@@ -590,6 +591,7 @@ const PageStrip: React.FC<PageStripProps> = ({
             }}
             testID="page-strip-scroll"
           >
+            <NoTopEdgeBlur />
             <GestureDetector gesture={chipDrag.gesture}>{row}</GestureDetector>
           </Animated.ScrollView>
         </View>

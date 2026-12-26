@@ -27,6 +27,7 @@ import Animated, {
     type SharedValue,
 } from 'react-native-reanimated';
 
+import { NoTopEdgeBlur } from '@/components/ui/no-top-edge-blur';
 import { hapticSelection } from '@/lib/haptics';
 import { useColors } from '@/lib/theme/tokens';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
@@ -391,6 +392,7 @@ function HeaderTrack<T extends string>({
             style={[styles.headerScroller, availableWidth ? { maxWidth: availableWidth } : null]}
             testID={testID ? `${testID}-scroller` : undefined}
         >
+            <NoTopEdgeBlur />
             {track}
         </ScrollView>
     );
