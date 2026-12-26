@@ -65,7 +65,7 @@ export default function FollowArticleSheet({
     const stored = useStoredFollows();
     const [picked] = useState(() => stored.map((s) => s.search ?? s.label));
     const input = useMemo(
-        () => (country ? { typed: subject.title, country: { code: country, name: countryEnglish(country) }, picked } : null),
+        () => (country ? { typed: subject.title, headline: true as const, country: { code: country, name: countryEnglish(country) }, picked } : null),
         [country, subject.title, picked],
     );
     const answer = useOnboardingSuggest(completeFollow, input, { debounceMs: 0 });

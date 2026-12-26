@@ -1,78 +1,136 @@
-// The rows under setup's story blank, through the real page and the real client: what Mera suggests while a
-// reader types has a headline behind it, and the reader's own words lead unchecked. Only the gateway's model
-// and the news server are scripted.
+// The rows under setup's story blank, through the real page and the real client: every story offered has a
+// headline on the phone behind it, before the reader types and while they do. Only the gateway's model and
+// the news server are scripted.
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
+import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
 import { ContinueContext } from '@/components/custom/onboarding/flow/continue';
+import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
+import { useHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import StoriesStep from '@/components/custom/onboarding/steps/StoriesStep';
+import { resetFollowPool } from '@/lib/onboarding-ai/follow-pool';
 import { gatewayCalls, initI18nEn, mockGateway, mockGql, server, signInFixtureAccount } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
-jest.mock('@/components/custom/onboarding/flow/use-keyboard-up', () => ({ useKeyboardHeight: () => 0 }));
+let mockKeyboard = 0;
+jest.mock('@/components/custom/onboarding/flow/use-keyboard-up', () => ({ useKeyboardHeight: () => mockKeyboard }));
 
-const asked: string[] = [];
+const asked: Record<string, unknown>[] = [];
+/** The headlines the server has, country and world alike; null leaves it failing. */
 const news = (titles: string[] | null) =>
-    mockGql('SearchNews', (v) => {
-        asked.push(String(v.query));
+    mockGql('GetHeadlineTitles', (v) => {
+        asked.push(v);
         if (!titles) throw new Error('down');
-        return { searchNews: titles.map((t) => ({ _id: t, title_en: t, pubDate: '2026-12-26T08:00:00.000Z', score: 1 })) };
+        return { worldHeadlines: { headlines: titles.map((t) => ({ article: { title: t, title_en_internal_only: t, original_language_code: 'en' } })) } };
     });
-// Both answers name "Glastonbury Tickets", which no headline holds.
-const MEMORY = { label: 'Glastonbury Tickets', search: 'Glastonbury Tickets' };
-const model = () =>
-    mockGateway((call) =>
-        JSON.stringify(
-            JSON.stringify(call.messages).includes('Headlines:')
-                ? { options: [{ headline: 9, ...MEMORY }, { headline: 1, label: 'Glastonbury Tor supermoon', search: 'Glastonbury Tor supermoon' }] }
-                : { searches: ['Glastonbury Festival'], options: [MEMORY] },
-        ),
-    );
+const model = (value: unknown, delay = 0) => mockGateway(() => ({ chunks: [JSON.stringify(value)], headerDelayMs: delay }));
 
-const type = async (words: string) => {
+const group = (status: string, titles: string[]) => ({
+    key: 'country', kind: 'country', status, createdAt: 0,
+    cards: titles.map((t) => ({ kind: 'headline', key: t, article: { _id: t, title: t, title_en_internal_only: t } })),
+});
+function Page({ groups }: { groups: OnboardingNews['groups'] }) {
+    const hotTopics = useHotTopics('GB', groups);
+    return (
+        <StoriesStep
+            userId="user-1"
+            counts={{ country: 'GB', follows: 0, facts: 0, sources: 0 }}
+            news={{ groups, anyLoading: false, shownHeadlineTitles: () => [] }}
+            hotTopics={hotTopics}
+            onDone={jest.fn()}
+        />
+    );
+}
+const open = async (country = group('empty', [])) => {
     await render(
         <GestureHandlerRootView>
             <ContinueContext.Provider value={{ set: () => undefined }}>
-                <StoriesStep
-                    userId="user-1"
-                    counts={{ country: 'GB', follows: 0, facts: 0, sources: 0 }}
-                    news={{ groups: [], anyLoading: false, shownHeadlineTitles: () => [] }}
-                    hotTopics={{ rows: [], loading: false, fromMera: true }}
-                    onDone={jest.fn()}
-                />
+                <Page groups={[country] as unknown as OnboardingNews['groups']} />
             </ContinueContext.Provider>
         </GestureHandlerRootView>,
     );
-    const field = await screen.findByTestId('onboarding-follow-field-input');
+    return screen.findByTestId('onboarding-follow-field-input');
+};
+const type = async (words: string) => {
+    const field = await open();
+    // The headlines are in before a reader has typed three letters.
+    await waitFor(() => expect(asked).toHaveLength(2));
+    await act(async () => void (await new Promise((r) => setTimeout(r, 20))));
     await fireEvent(field, 'focus');
     await act(async () => void fireEvent.changeText(field, words));
-    await waitFor(() => expect(screen.getByTestId('onboarding-follow-pick-own')).toBeTruthy(), { timeout: 10_000 });
 };
-const rows = () => screen.getAllByTestId(/^onboarding-follow-pick-(own|\d+)$/).map((r) => String(r.props.accessibilityLabel));
+const labels = (id: RegExp) => screen.queryAllByTestId(id).map((r) => String(r.props.accessibilityLabel).replace(', suggested by Mera', '').replace(/, Suggested by Mera$/, ''));
+const typedRows = () => labels(/^onboarding-follow-pick-(own|\d+)$/);
+const hotRows = () => labels(/^onboarding-follow-hot-\d+$/);
+const typedAsks = () => gatewayCalls('chat').filter((c) => String(c.messages[1].content).includes('Typed so far'));
+const loading = (id: string) => screen.queryByTestId(`${id}-loading`);
 
 jest.setTimeout(30_000);
 beforeAll(initI18nEn);
 beforeEach(async () => {
     asked.length = 0;
+    mockKeyboard = 0;
+    resetFollowPool();
     await signInFixtureAccount();
-    server.use(...model());
+    server.use(news(['Supermoon rises over Glastonbury Tor', 'Rents rise again']));
 });
 
-it('offers the typed words first, then only the story a headline shows, and never sends the typed words', async () => {
-    server.use(news(['Supermoon rises over Glastonbury Tor']));
-    await type('glastonb');
-    expect(rows()).toEqual(['glastonb', expect.stringMatching(/^Glastonbury Tor supermoon/)]);
-    expect(asked).toEqual(['Glastonbury Festival']);
+describe('before anything is typed', () => {
+    it.each([
+        ['Mera does not answer', group('ready', ['Rents rise again', 'Rail strike ends'])],
+        ['there are no headlines at all', group('offline', [])],
+    ])('offers no story when %s, and none of the built-in examples', async (_, country) => {
+        server.use(...model('no'));
+        const field = await open(country);
+        await waitFor(() => expect(loading('onboarding-follow-hot')).toBeNull(), { timeout: 10_000 });
+        await act(async () => void (await new Promise((r) => setTimeout(r, 50))));
+        expect(hotRows()).toEqual([]);
+        for (const example of SAMPLE_LISTS.STORIES) expect(screen.queryByText(example)).toBeNull();
+        // The reader can still type.
+        expect(field.props.editable).not.toBe(false);
+    });
 });
 
-it.each([
-    ['holds nothing on it', 'glasto t', []],
-    ['is down', 'glasto l', null],
-])('when the news %s, only the typed words are offered', async (_, words, titles) => {
-    server.use(news(titles));
-    await type(words);
-    expect(rows()).toEqual([words]);
-    // No story is asked of the model without headlines to pick from.
-    expect(gatewayCalls('chat')).toHaveLength(1);
+describe('while the reader types', () => {
+    it('shows their own words and a name from the headlines at once, then the stories a headline holds', async () => {
+        server.use(
+            ...model({
+                meant: ['Glastonbury'],
+                options: [
+                    { headline: 1, label: 'Glastonbury Tor supermoon', search: 'Glastonbury Tor supermoon' },
+                    { headline: 2, label: 'Glastonbury Tickets', search: 'Glastonbury Tickets' },
+                    { headline: 9, label: 'Glastonbury Lineup', search: 'Glastonbury Lineup' },
+                ],
+            }),
+        );
+        await type('glastonb');
+        expect(typedRows()).toEqual(['glastonb', 'Glastonbury Tor']);
+        expect(typedAsks()).toHaveLength(0);
+        await waitFor(() => expect(loading('onboarding-follow-pick')).toBeNull(), { timeout: 10_000 });
+        expect(typedRows()).toEqual(['glastonb', 'Glastonbury Tor', 'Glastonbury Tor supermoon']);
+        // The same two requests whatever is typed.
+        expect(asked).toEqual([
+            { countryCode: 'GBR', first: 200, windowHours: 48, language: 'en' },
+            { countryCode: null, first: 200, windowHours: 48, language: 'en' },
+        ]);
+    });
+
+    it.each([['closed', 0], ['open', 300]])('with no story on it, only their own words, at once, and no spinner left (keyboard %s)', async (_, keyboard) => {
+        mockKeyboard = keyboard;
+        server.use(...model({ meant: ['Wimbledon'], options: [] }));
+        await type('wimbled');
+        expect(typedRows()).toEqual(['wimbled']);
+        await waitFor(() => expect(typedAsks()).toHaveLength(1));
+        await waitFor(() => expect(loading('onboarding-follow-pick')).toBeNull(), { timeout: 10_000 });
+        expect(typedRows()).toEqual(['wimbled']);
+    });
+
+    it('a Mera that never answers leaves their own words, with no spinner, after about 6 seconds', async () => {
+        server.use(...model({ options: [] }, 60_000));
+        await type('housing c');
+        await waitFor(() => expect(loading('onboarding-follow-pick')).toBeNull(), { timeout: 8_000 });
+        expect(typedRows()).toEqual(['housing c']);
+    });
 });

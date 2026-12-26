@@ -1,12 +1,11 @@
 // The stories the empty Follow blank offers (flow/hot-topics.ts): asked once per country from the country's
-// headlines and the world's, the model faked at the screen's seam (flow/deps). No answer falls back to the
-// vetted English examples.
+// headlines and the world's, the model faked at the screen's seam (flow/deps). No answer means no rows, never
+// the built-in examples.
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNews } from '@/components/custom/onboarding/flow/deps';
 import { resetAppHotTopics, TRENDING_RETRY_MS, TRENDING_WAIT_MS, useAppHotTopics, useHotTopics, useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
-import { SAMPLE_LISTS } from '@/components/custom/floating-chat/chat-samples';
 import { ArticleService } from '@/lib/article-service';
 import { initI18nEn } from '@/test/helpers';
 
@@ -40,11 +39,6 @@ const COUNTRY = group('country', 'ready', [headline('Kabinet valt', 'Dutch cabin
 const hook = (code: string | null, initial: Groups) =>
     renderHook(({ c, g }: { c: string | null; g: Groups }) => useHotTopics(c, g), { initialProps: { c: code, g: initial } });
 const idea = (label: string) => ({ label, search: `${label} (en)` });
-const vetted = (rows: { label: string; search: string }[] | null) => {
-    expect(rows).toHaveLength(5);
-    for (const row of rows!) expect(SAMPLE_LISTS.STORIES).toContain(row.search);
-};
-
 beforeAll(initI18nEn);
 beforeEach(() => mockHints.mockReset());
 
@@ -52,7 +46,7 @@ describe('hot stories to follow', () => {
     it('asks once with the country and the world headlines, and offers the answer with the search each row follows', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis', 'NS rail strike']);
         const { result } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current).toEqual({ rows: [idea('Dutch cabinet crisis'), idea('NS rail strike')], loading: false, fromMera: true }));
+        await waitFor(() => expect(result.current).toEqual({ rows: [idea('Dutch cabinet crisis'), idea('NS rail strike')], loading: false }));
 
         expect(mockHints).toHaveBeenCalledTimes(1);
         const input = mockHints.mock.calls[0][0];
@@ -75,7 +69,7 @@ describe('hot stories to follow', () => {
         mockHints.mockImplementation(() => new Promise((resolve) => (answer = resolve)));
         const { result, rerender } = await hook('NL', groups(WORLD, COUNTRY));
         await waitFor(() => expect(mockHints).toHaveBeenCalledTimes(1));
-        expect(result.current).toEqual({ rows: null, loading: true, fromMera: false });
+        expect(result.current).toEqual({ rows: null, loading: true });
         await waitFor(() => answer(['Dutch cabinet crisis']));
         await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
 
@@ -87,37 +81,27 @@ describe('hot stories to follow', () => {
     it.each([
         ['no answer', null],
         ['an empty answer', []],
-    ])('with %s the rows are the vetted English examples', async (_label, reply) => {
+    ])('with %s there are no rows, and no example stands in', async (_label, reply) => {
         mockHints.mockResolvedValue(reply);
         const { result } = await hook('NL', groups(WORLD, COUNTRY));
-        await waitFor(() => expect(result.current.rows).not.toBeNull());
-        expect(result.current.loading).toBe(false);
-        // Not Mera's answer: screen readers must not hear "Suggested by Mera".
-        expect(result.current.fromMera).toBe(false);
-        vetted(result.current.rows);
+        await waitFor(() => expect(result.current).toEqual({ rows: [], loading: false }));
     });
 
-    it('a country with no headlines goes straight to the examples without asking', async () => {
-        const { result } = await hook('NL', groups(WORLD, group('country', 'empty', [])));
-        await waitFor(() => expect(result.current.rows).toHaveLength(5));
+    it.each([
+        ['a country with no headlines', 'NL', groups(WORLD, group('country', 'empty', []))],
+        ['no country (the reader skipped it)', null, groups(WORLD)],
+    ])('%s has no rows, and nothing is asked', async (_label, code, given) => {
+        const { result } = await hook(code, given);
+        expect(result.current).toEqual({ rows: [], loading: false });
         expect(mockHints).not.toHaveBeenCalled();
     });
 
-    it('with no country (the reader skipped it) the rows are the vetted examples, and nothing is asked', async () => {
-        const { result } = await hook(null, groups(WORLD));
-        await waitFor(() => expect(result.current.rows).not.toBeNull());
-        vetted(result.current.rows);
-        expect(result.current).toMatchObject({ loading: false, fromMera: false });
-        expect(mockHints).not.toHaveBeenCalled();
-    });
-
-    it('a new country with no headlines drops the last country’s stories for the examples', async () => {
+    it('a new country with no headlines drops the last country’s stories', async () => {
         mockHints.mockResolvedValue(['Dutch cabinet crisis']);
         const { result, rerender } = await hook('NL', groups(WORLD, COUNTRY));
         await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
         await rerender({ c: 'BE', g: groups(WORLD, group('country', 'empty', [])) });
-        await waitFor(() => expect(result.current.fromMera).toBe(false));
-        vetted(result.current.rows);
+        await waitFor(() => expect(result.current).toEqual({ rows: [], loading: false }));
         expect(mockHints).toHaveBeenCalledTimes(1);
     });
 
@@ -131,15 +115,12 @@ describe('hot stories to follow', () => {
         expect(mockHints.mock.calls[1][0].country.code).toBe('BE');
     });
 
-    it('examples on screen stay put when the headlines arrive later: nothing is swapped under the reader', async () => {
+    it('headlines that arrive later, after an offline start, are asked about', async () => {
+        mockHints.mockResolvedValue(['Dutch cabinet crisis']);
         const { result, rerender } = await hook('NL', groups(WORLD, group('country', 'offline', [])));
-        await waitFor(() => expect(result.current.rows).toHaveLength(5));
-        const shown = result.current.rows;
-        await rerender({ c: 'NL', g: groups(WORLD, group('country', 'loading', [])) });
-        expect(result.current.rows).toEqual(shown);
+        expect(result.current).toEqual({ rows: [], loading: false });
         await rerender({ c: 'NL', g: groups(WORLD, COUNTRY) });
-        expect(result.current.rows).toEqual(shown);
-        expect(mockHints).not.toHaveBeenCalled();
+        await waitFor(() => expect(result.current.rows).toEqual([idea('Dutch cabinet crisis')]));
     });
 });
 

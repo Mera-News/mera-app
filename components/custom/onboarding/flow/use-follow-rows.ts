@@ -1,15 +1,17 @@
 // The rows under a follow blank (the follow page and the story step): today's stories while it is empty;
-// from 3 characters, about 500 ms after the last key (Return at once), the reader's own words first and
-// Mera's versions shortest first. A single match follows on the keyboard's tick.
+// from 3 characters, at once, the reader's own words and the names today's headlines finish them with; about
+// 500 ms after the last key (Return at once) Mera's versions join below, shortest first. Every one has a
+// headline on the phone behind it. A single match follows on the keyboard's tick.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Keyboard } from 'react-native';
 
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+
 import { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
 import { countryEnglish } from './country-name';
-import { completeFollow, useOnboardingSuggest, type FollowSuggestion, type StoredFollow } from './deps';
+import { completeFollow, followPool, namesFromPool, useOnboardingSuggest, type FollowSuggestion, type PoolHeadline, type StoredFollow } from './deps';
 import { lookupFollowCache, storeFollowCache } from './follow-cache';
 import type { HotTopics } from './hot-topics';
-import { useKeyboardHeight } from './use-keyboard-up';
 
 export type FollowChoice = { label: string; search: string };
 
@@ -34,6 +36,17 @@ export function useFollowRows({
 }) {
   const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
   const text = value.trim();
+  // Fetched as the page opens, so nothing typed here starts or shapes a request to the news server.
+  const language = useAppLanguage();
+  const [pool, setPool] = useState<readonly PoolHeadline[]>([]);
+  useEffect(() => {
+    if (!code) return undefined;
+    let live = true;
+    void followPool(code, language).then((headlines) => live && setPool(headlines ?? []));
+    return () => {
+      live = false;
+    };
+  }, [code, language]);
   // A story can be one or two characters ("F1"): handed in, the reader's own words are offered. No story
   // is a single Latin letter.
   const [short, setShort] = useState<string | null>(null);
@@ -64,19 +77,18 @@ export function useFollowRows({
     debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
   });
 
-  // Once Mera has answered (or failed): the reader's own words first, then Mera's rows shortest first; a Mera
-  // row with the same words takes the own row's place on top. Nothing tappable before the answer is in.
+  // The reader's own words first and the headlines' own names, both at once; Mera's rows join under them, so
+  // nothing on screen moves. A Mera row with the same words takes the own row's place on top.
+  const names = useMemo(() => (matching ? namesFromPool(text, pool) : []), [matching, text, pool]);
   const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
   const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
-    .slice()
+    .filter((r) => !names.some((n) => norm(n) === norm(r.label)))
     .sort((a, b) => Number(same(b)) - Number(same(a)) || a.label.length - b.label.length);
   const loading = cacheHit ? false : completions.loading;
-  const ownTaken = meraRows.some(same);
+  const [top] = meraRows.some(same) ? meraRows.splice(0, 1) : [null];
   const rows: PickRowItem[] = [
-    ...(ownTaken || loading
-      ? []
-      : [{ key: 'own', label: text, onPress: () => onPick({ label: text, search: text }), testID: 'onboarding-follow-pick-own' }]),
-    ...meraRows.map((r, i) => ({
+    ...(top ? [] : [{ key: 'own', label: text, onPress: () => onPick({ label: text, search: text }), testID: 'onboarding-follow-pick-own' }]),
+    ...[...(top ? [top] : []), ...names.map((name) => ({ label: name, search: name })), ...meraRows].map((r, i) => ({
       key: `mera-${i}`,
       label: r.label,
       fromMera: true,
@@ -85,8 +97,6 @@ export function useFollowRows({
     })),
   ];
 
-  // The keyboard itself, not focus: Android's system Back closes it and leaves the field focused.
-  const keyboardUp = useKeyboardHeight() > 0;
   // One match is only the reader's own words: the keyboard's tick follows it, once Mera has answered.
   // Not a short one: its row is shown to be tapped.
   const single = matching && !asShort && !loading && rows.length === 1;
@@ -104,7 +114,7 @@ export function useFollowRows({
     .map((r, i) => ({
       key: `hot-${i}`,
       label: r.label,
-      fromMera: !!hotTopics?.fromMera,
+      fromMera: true,
       onPress: () => onPick({ label: r.label, search: r.search }),
       testID: `onboarding-follow-hot-${i}`,
     }));
@@ -113,11 +123,10 @@ export function useFollowRows({
     hotRows,
     rows,
     loading,
+    /** The typed list is on screen. */
     matching,
     /** Return or the check would do something. */
     ready: handable,
-    /** The typed list is on screen: a lone match stays hidden while the keyboard is up. */
-    showMatches: matching && !(single && keyboardUp),
     /** The blank changed: a Return still waiting for its answer is off. */
     edited: () => {
       setNow(null);

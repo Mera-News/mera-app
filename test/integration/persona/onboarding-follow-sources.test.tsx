@@ -58,7 +58,7 @@ const followTree = (extra: FollowExtra = {}) => (
 );
 const openFollow = (extra: FollowExtra = {}) => render(followTree(extra));
 const same = (...labels: string[]) => labels.map((label) => ({ label, search: label }));
-const HOT: HotTopics = { rows: [...same('Dutch cabinet crisis'), { label: 'NS-staking', search: 'NS rail strike' }, ...same('Ajax title race')], loading: false, fromMera: true };
+const HOT: HotTopics = { rows: [...same('Dutch cabinet crisis'), { label: 'NS-staking', search: 'NS rail strike' }, ...same('Ajax title race')], loading: false };
 const hotLabels = () => screen.queryAllByTestId(/^onboarding-follow-hot-\d+$/).map((n) => n.props.accessibilityLabel);
 const pickLabels = () => screen.getAllByTestId(/^onboarding-follow-pick-(own|\d+)$/).map((n) => [n.props.testID, n.props.accessibilityLabel]);
 const field = () => screen.getByTestId('onboarding-follow-field-input');
@@ -87,13 +87,8 @@ describe('follow ask page', () => {
         expect(screen.queryByTestId('onboarding-follow-hot')).toBeNull();
     });
 
-    it('the vetted examples are not read out as Mera\'s suggestions', async () => {
-        await openFollow({ hotTopics: { rows: same('Taylor Swift', 'Arsenal Season'), loading: false, fromMera: false } });
-        expect(hotLabels()).toEqual(['Taylor Swift', 'Arsenal Season']);
-    });
-
     it('a skeleton holds the hot rows while Mera is asked, and tells screen readers', async () => {
-        await openFollow({ hotTopics: { rows: null, loading: true, fromMera: false } });
+        await openFollow({ hotTopics: { rows: null, loading: true } });
         const skeleton = screen.getByTestId('onboarding-follow-hot-loading');
         expect(skeleton.props.accessible).toBe(true);
         expect(skeleton.props.accessibilityLabel).toBeTruthy();
@@ -113,7 +108,7 @@ describe('follow ask page', () => {
     it('offers no hot story the reader already follows (case and spacing ignored)', async () => {
         await followOnboardingStory({ label: 'NS rail strike', searchText: 'NS rail strike' });
         mockFollow.mockClear();
-        await openFollow({ hotTopics: { rows: same('Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'), loading: false, fromMera: true } });
+        await openFollow({ hotTopics: { rows: same('Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'), loading: false } });
         expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
     });
 
@@ -149,12 +144,12 @@ describe('follow ask page', () => {
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-follow-pick').props.style)?.position).toBeUndefined();
     });
 
-    it('while Mera writes only the skeleton shows: the reader\'s own row waits for the answer', async () => {
+    it("the reader's own words show at once, with a skeleton under them while Mera writes", async () => {
         mockState.loading = true;
         await openFollow();
         await fireEvent.changeText(field(), 'bad bunny');
         expect(screen.getByTestId('onboarding-follow-pick-loading')).toBeTruthy();
-        expect(screen.queryByTestId('onboarding-follow-pick-own')).toBeNull();
+        expect(pickLabels()).toEqual([['onboarding-follow-pick-own', 'bad bunny']]);
     });
 
     it('two characters show no pick list', async () => {
@@ -171,24 +166,15 @@ describe('follow ask page', () => {
         expect(screen.queryByTestId('onboarding-follow-pick-loading')).toBeNull();
     });
 
-    it('one match is nothing to pick: no line, no row while typing, and the keyboard tick follows it', async () => {
+    it('one match shows with no line, keyboard up or not, and the keyboard tick follows it', async () => {
         mockKeyboard.height = 300;
         await openFollow();
-        await fireEvent.changeText(field(), 'bad bunny');
-        expect(screen.queryByTestId('onboarding-follow-pick')).toBeNull();
-        expect(screen.queryByText('Pick the one you mean.')).toBeNull();
-        await fireEvent(field(), 'submitEditing');
-        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'bad bunny', searchText: 'bad bunny' }));
-    });
-
-    it('a keyboard closed without the tick shows the one match, with no line, so it can still be tapped', async () => {
-        // Android's system Back closes the keyboard and leaves the field focused.
-        await openFollow();
-        await fireEvent(field(), 'focus');
         await fireEvent.changeText(field(), 'bad bunny');
         expect(screen.getByTestId('onboarding-follow-pick-own')).toBeTruthy();
         expect(screen.queryByText('Pick the one you mean.')).toBeNull();
         expect(mockFollow).not.toHaveBeenCalled();
+        await fireEvent(field(), 'submitEditing');
+        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'bad bunny', searchText: 'bad bunny' }));
     });
 
     it('the tick before Mera has answered follows nothing when two or more matches come', async () => {

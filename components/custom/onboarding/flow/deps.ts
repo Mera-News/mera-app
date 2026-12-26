@@ -120,6 +120,8 @@ export type OnboardingNews = ReturnType<typeof import('@/lib/onboarding-data/use
 export {
     cleanFact,
     completeFollow,
+    followPool,
+    namesFromPool,
     suggestFollowIdeas,
     suggestHotStories,
     useFactTopicSuggestions,
@@ -134,5 +136,6 @@ export {
     type ModelReach,
     type OnboardingCallOptions,
     type OnboardingCountry,
+    type PoolHeadline,
     type SuggestState,
 } from '@/lib/hooks/use-onboarding-ai';

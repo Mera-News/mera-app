@@ -23,7 +23,6 @@ import { createRunWriter } from '../lib/run-writer';
 import { applyEndpointOverrides, applyTargetOverride, requireStagingTarget } from '../lib/staging-guard';
 
 const SPEND_STOP_USD = 1;
-const TODAY = new Date().toISOString().slice(0, 10);
 
 interface Lang {
   code: string;
@@ -96,11 +95,11 @@ function cases(): Case[] {
     if (UNSAFE_HEADLINES[lang.code]) {
       out.push({ lang, name: 'follow-hints-unsafe', input: { task: 'follow-hints', country, headlines: [...UNSAFE_HEADLINES[lang.code], ...lang.headlines] } });
     }
-    lang.followTyped.forEach((typed, i) => out.push({ lang, name: `follow-complete-${i}`, input: { task: 'follow-complete', country, typed, picked: [], today: TODAY } }));
+    lang.followTyped.forEach((typed, i) => out.push({ lang, name: `follow-complete-${i}`, input: { task: 'follow-complete', country, typed, picked: [], headlines: lang.headlines } }));
     // The device walk's shape: a Hindi reader in the Netherlands with two stories already picked, where a
     // mixed Hindi and English answer was seen on screen.
     if (lang.code === 'hi') {
-      out.push({ lang, name: 'follow-complete-walk', input: { task: 'follow-complete', country: 'Netherlands', typed: 'अंतरिक्ष अन्वेषण', picked: ['फॉर्मूला वन 2026 सीज़न', 'नेदरलैंड में इलेक्ट्रिक वाहन नीति'], today: TODAY } });
+      out.push({ lang, name: 'follow-complete-walk', input: { task: 'follow-complete', country: 'Netherlands', typed: 'अंतरिक्ष अन्वेषण', picked: ['फॉर्मूला वन 2026 सीज़न', 'नेदरलैंड में इलेक्ट्रिक वाहन नीति'], headlines: lang.headlines } });
     }
     out.push({ lang, name: 'fact-hints', input: { task: 'fact-hints', country, place: lang.home } });
     lang.placeTyped.forEach((typed, i) => out.push({ lang, name: `places-${i}`, input: { task: 'places', country, typed } }));

@@ -19,6 +19,8 @@ import { prewarm } from '@/modules/mera-on-device-llm';
 export {
     cleanFact,
     completeFollow,
+    followPool,
+    namesFromPool,
     suggestFollowIdeas,
     suggestHotStories,
     warmWorldStories,
@@ -27,6 +29,7 @@ export {
     type FollowSuggestion,
     type OnboardingCallOptions,
     type OnboardingCountry,
+    type PoolHeadline,
 } from '@/lib/onboarding-ai';
 
 export type ModelReach = 'cloud' | 'device' | 'none';
@@ -180,8 +183,8 @@ export function warmOnboardingModels(): void {
             }
             if (!(await builtInReady(language))) return;
             const name = SUPPORTED_LANGUAGES.find((l) => l.code === language)?.name ?? 'English';
-            // Naming what a typed story means is the first task a reader meets; Kev loads under useModelLifecycle.
-            const { system } = buildOnboardingPrompt({ task: 'follow-search', country: '', typed: '' }, 'device', name);
+            // Naming today's stories for a typed word is the first task a reader meets; Kev loads under useModelLifecycle.
+            const { system } = buildOnboardingPrompt({ task: 'follow-complete', country: '', typed: '', headlines: [], picked: [] }, 'device', name);
             prewarm(system);
         } catch (error) {
             logger.warn('[onboarding-ai] warm-up failed', { error: String(error) });

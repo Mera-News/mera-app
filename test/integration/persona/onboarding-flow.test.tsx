@@ -362,8 +362,9 @@ describe('the whole way', () => {
         expect(screen.queryByTestId('onboarding-skip')).toBeNull();
         await next();
         await onPage('follow');
-        // No country: the example stories, and typed words, are still offered.
-        expect(await screen.findAllByTestId(/^onboarding-follow-hot-/)).not.toHaveLength(0);
+        // No country: no story stands behind a row, so none is offered; typed words still are.
+        await waitFor(() => expect(screen.queryByTestId('onboarding-follow-hot-loading')).toBeNull());
+        expect(screen.queryAllByTestId(/^onboarding-follow-hot-\d/)).toHaveLength(0);
         await type('onboarding-follow-field', 'Chess club');
         expect(screen.getByTestId('onboarding-follow-pick-own')).toBeTruthy();
         await skip();

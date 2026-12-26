@@ -33,7 +33,7 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
 jest.mock('@/components/custom/onboarding/flow/use-keyboard-up', () => ({ useKeyboardHeight: () => 0 }));
 
 const MARK = 'Zebra marker';
-const HOT: HotTopics = { rows: ['Alpha story', 'Beta story', 'Gamma story', MARK].map((l) => ({ label: l, search: l })), loading: false, fromMera: true };
+const HOT: HotTopics = { rows: ['Alpha story', 'Beta story', 'Gamma story', MARK].map((l) => ({ label: l, search: l })), loading: false };
 
 const stories = async () => [...(await firstValueFrom(observeActive()))].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
 const idOf = async (words: string) => (await stories()).find((s) => s.topicText === words)!.id;
