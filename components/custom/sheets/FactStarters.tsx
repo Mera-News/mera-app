@@ -1,7 +1,8 @@
 // Example sentences under the empty "About me:" blank: the start in ink, an example ending in grey. Five
 // show and one line changes at a time: the endings first, then the other four starts, then the first five
 // again; then it rests. A touch stops it. With motion off or a screen reader on, every start shows at once,
-// still. A tap puts only the start in the field: an ending is someone else's fact.
+// still. A tap puts only the start in the field: an ending is someone else's fact. The pinned "I live in
+// <place>" is the reader's own, so it is all ink and goes in whole.
 import React, { useEffect, useState } from 'react';
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -104,7 +105,7 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
 
     /** Missing until the texts are translated, and for "I live in": the start then stands alone. */
     const endingsOf = (key: StarterKey): string[] => {
-        if (key === LIVE) return pinned ? [place] : [];
+        if (key === LIVE) return [];
         const name = key.slice(key.lastIndexOf('.') + 1);
         return ENDINGS.map((e) => t(`sheets.starterEnds.${name}.${e}` as never, { defaultValue: '' }) as string).filter(Boolean);
     };
@@ -115,7 +116,8 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
                 {t('chatSample.profileLabel')}
             </Text>
             {rows.map(({ key, n }, i) => {
-                const template = t(key);
+                const own = key === LIVE && pinned;
+                const template = own ? t(key).replace(BLANK_TOKEN, () => place) : t(key);
                 const { value, cursor } = starterText(template);
                 // The ending sits where the translation put the blank: front, middle or end.
                 const at = template.indexOf(BLANK_TOKEN);
@@ -150,8 +152,8 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
                         onPressOut={() => setPressed(null)}
                         onPress={() => onPick(value, cursor)}
                         accessibilityRole="button"
-                        accessibilityLabel={[head.trim(), fieldLabel, tail.trim()].filter(Boolean).join(' ')}
-                        accessibilityHint={t('sheets.starterHint' as never, { defaultValue: '' }) as string}
+                        accessibilityLabel={own ? template : [head.trim(), fieldLabel, tail.trim()].filter(Boolean).join(' ')}
+                        accessibilityHint={own ? undefined : (t('sheets.starterHint' as never, { defaultValue: '' }) as string)}
                         // A style function on Pressable is dropped on device here, hence the state.
                         style={[styles.row, pressed === i && { backgroundColor: colors.surface }]}
                         testID={`fact-starter-${i}`}

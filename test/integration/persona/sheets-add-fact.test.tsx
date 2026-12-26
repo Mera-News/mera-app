@@ -163,14 +163,17 @@ it('a tap gives the start without the ending, the cursor where a blank in the mi
     i18n.addResource('en', 'translation', 'sheets.starters.club', 'My sports club is {blank}');
 });
 
-it('with no home, the place leads as an ending, and a tap leaves it out', async () => {
+it('with no home, the reader’s own place leads and goes in whole', async () => {
+    addEndings('study', []);
     const onPick = jest.fn();
     await render(<FactStarters hasHome={false} place="Amsterdam" hidden={false} fieldLabel="A fact about you" onPick={onPick} />);
     expect(screen.getByText('I live in Amsterdam', { includeHiddenElements: true })).toBeTruthy();
     // A start with no endings shows alone.
     expect(screen.getByText('I study', { includeHiddenElements: true })).toBeTruthy();
+    expect(lines()[0].props.accessibilityLabel).toBe('I live in Amsterdam');
+    expect(lines()[0].props.accessibilityHint).toBeUndefined();
     await act(async () => fireEvent.press(lines()[0]));
-    expect(onPick).toHaveBeenCalledWith('I live in ', 10);
+    expect(onPick).toHaveBeenCalledWith('I live in Amsterdam', 19);
 });
 
 it('Add saves once, closes the sheet at once and lands on About you, with no onboarding slot', async () => {
