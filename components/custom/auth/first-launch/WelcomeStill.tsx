@@ -1,5 +1,5 @@
 // The welcome film's first and last frames as still Svgs. The last is what Reduce Motion, Lite and a phone
-// where Skia does not draw see; the first stands in until the canvas has drawn. Decoration only, so no
+// where the film fails see; the first stands in until the film has drawn. Decoration only, so no
 // screen reader reads them.
 import React, { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
@@ -29,7 +29,7 @@ function fieldPaths(scene: Scene, t: number): { alpha: string; d: string }[] {
     return [...byAlpha].map(([alpha, d]) => ({ alpha, d }));
 }
 
-/** `field` off: only the icon, under the live canvas, in case that canvas stays empty. */
+/** `field` off: only the icon, under the film, in case that stays empty. */
 export default function WelcomeStill({ scene, ink, field }: { scene: Scene; ink: string; field: boolean }) {
     const paths = useMemo(() => (field ? fieldPaths(scene, END_MS) : []), [scene, field]);
     const c = cameraAt(scene, END_MS);

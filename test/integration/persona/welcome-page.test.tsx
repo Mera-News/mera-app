@@ -1,51 +1,41 @@
-/**
- * The welcome film on the first page after the language, drawn through Skia's own Jest build. The same
- * page without Skia is first-launch-track.test.tsx, where the module cannot load.
- *
- * @jest-environment @shopify/react-native-skia/jestEnv.js
- */
+// The welcome film on the first page after the language: the page's clock, what it uncovers when, and the film itself.
 import React from 'react';
 import { AccessibilityInfo, ScrollView, StyleSheet } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import DisclaimerStage from '@/components/custom/auth/first-launch/DisclaimerStage';
-import { lineWritten, routeOf, sceneOf, WARM_UP } from '@/components/custom/auth/first-launch/welcome-film';
+import * as film from '@/components/custom/auth/first-launch/welcome-film';
+import * as lottie from '@/components/custom/auth/first-launch/welcome-lottie';
+import * as focus from '@/lib/hooks/use-is-focused-safe';
 import * as motionGate from '@/lib/motion-gate';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { initI18nEn, setAppState, useFakeClock } from '@/test/helpers';
 
-require('@shopify/react-native-skia/jestSetup.js');
 jest.mock('expo-status-bar', () => {
     const { View } = jest.requireActual('react-native');
     return { StatusBar: ({ style }: { style: string }) => <View testID={`status-bar-${style}`} /> };
 });
 
-// The UI thread, driven by hand: frames come only while the page asks for them, and `draws` false is a
-// canvas that never puts one up.
+const { lineAt, lineWritten, pointAt, penAt, routeOf, sceneOf, BUTTON_MS, END_MS, LOOP_MS } = film;
+
+// The UI thread, driven by hand: frames come only while the page asks for them.
 type Frame = (info: { timeSincePreviousFrame: number | null }) => void;
 let frame: Frame;
 let running = false;
-let draws = true;
 
 beforeAll(() => {
     initI18nEn();
     // Reanimated's Jest mock makes a new value on every render; the real one stays.
     const make = Reanimated.useSharedValue;
     jest.spyOn(Reanimated, 'useSharedValue').mockImplementation(((init: unknown) => React.useState(() => make(init))[0]) as typeof make);
-    jest.spyOn(Reanimated, 'useAnimatedReaction').mockImplementation(((prepare: () => unknown, react: (now: unknown, was: unknown) => void, deps: unknown[]) => {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        React.useEffect(() => void (draws && react(prepare(), null)), deps);
-    }) as typeof Reanimated.useAnimatedReaction);
     const callback = { setActive: (on: boolean) => void (running = on), isActive: false, callbackId: 1 };
     jest.spyOn(Reanimated, 'useFrameCallback').mockImplementation((run) => {
         frame = run as Frame;
         return callback;
     });
 });
-beforeEach(() => {
-    useFakeClock('2026-01-01T00:00:00Z');
-    draws = true;
-});
+beforeEach(() => void useFakeClock('2026-01-01T00:00:00Z'));
 
 const hidden = { includeHiddenElements: true } as const;
 const title = () => screen.getByRole('header', hidden);
@@ -62,26 +52,53 @@ const ticks = (count: number, ms = 16) =>
         for (let n = 0; n < count && running; n++) frame({ timeSincePreviousFrame: ms });
     });
 
-/** Opens the page and gives it an iPhone's layout, which Jest does not compute. */
-async function open({ canUsePhone = true, playing = true, shown = true } = {}) {
+interface Track { a: number; k: number[] | { t: number; s: number[] }[] }
+interface Layer { nm: string; ks: { p: Track; s: Track }; shapes: unknown[] }
+/** What a Lottie track says at this time, as the phones' players work it out: straight between two keys. */
+function at(track: Track, ms: number): number[] {
+    if (!track.a) return track.k as number[];
+    const keys = track.k as { t: number; s: number[] }[], frame = (ms * 60) / 1000, next = keys.findIndex((k) => k.t > frame);
+    if (next <= 0) return next ? keys[keys.length - 1].s : keys[0].s;
+    const a = keys[next - 1], b = keys[next];
+    return a.s.map((v, n) => v + ((b.s[n] - v) * (frame - a.t)) / (b.t - a.t));
+}
+
+/** An iPhone, a small one, and the small one with the largest text, which scrolls: where the page's parts stand, in points. */
+const PHONE = { width: 402, height: 874, area: 430, title: 48, titleWidth: 341, button: 772 };
+const SMALL = { width: 375, height: 667, area: 366, title: 48, titleWidth: 315, button: 599 };
+const LARGE = { width: 375, height: 667, area: 200, title: 130, titleWidth: 300, button: 1100 };
+type Page = typeof PHONE;
+const sceneFor = (p: Page, rtl: boolean) =>
+    sceneOf({
+        width: p.width, height: p.height, safeTop: 62, rtl, area: p.area, title: { top: p.area, height: p.title, width: p.titleWidth },
+        button: { top: p.button, height: 52, width: p.width - 40 },
+    });
+
+const reel = () => screen.getByTestId('welcome-lottie', hidden).props;
+/** Lottie says that the film is in. */
+const loaded = () => act(async () => void (reel().onAnimationLoaded as () => void)());
+
+/** Opens the page and gives it a layout, which Jest does not compute. */
+async function open({ canUsePhone = true, playing = true, loads = true, shown = true, page = PHONE } = {}) {
     await render(<DisclaimerStage playing={playing} canUsePhone={canUsePhone} onSignedIn={jest.fn()} />);
     const lay = (props: Record<string, unknown>, y: number, height: number) =>
-        (props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { x: 0, y, width: 402, height } } });
+        (props.onLayout as (e: unknown) => void)({ nativeEvent: { layout: { x: 0, y, width: page.width, height } } });
     await act(async () => {
-        lay(screen.getByTestId('auth-disclaimer', hidden).props, 0, 874);
-        lay(screen.getByTestId('welcome-area', hidden).props, 0, 430);
-        lay(title().props, 430, 48);
-        lay(screen.getByTestId('welcome-words', hidden).props, 478, 294);
-        lay(screen.getByTestId('welcome-button', hidden).props, 772, 52);
-        title().props.onTextLayout({ nativeEvent: { lines: [{ y: 0, height: 48, width: 341 }] } });
+        lay(screen.getByTestId('auth-disclaimer', hidden).props, 0, page.height);
+        lay(screen.getByTestId('welcome-area', hidden).props, 0, page.area);
+        lay(title().props, page.area, page.title);
+        lay(screen.getByTestId('welcome-words', hidden).props, page.area + page.title, page.button - page.area - page.title);
+        lay(screen.getByTestId('welcome-button', hidden).props, page.button, 52);
+        title().props.onTextLayout({ nativeEvent: { lines: [{ y: 0, height: page.title, width: page.titleWidth }] } });
     });
-    // Up to the film's first moment. Before its turn the page warms the canvas up as well.
-    if (shown) await ticks(playing ? 2 : WARM_UP.length + 1);
+    await wait(1); // the film is made
+    if (loads && screen.queryByTestId('welcome-lottie', hidden)) await loaded();
+    if (shown) await ticks(1);
 }
 
 it('plays, answers from the fourth second, and goes on over the finished icon', async () => {
     await open();
-    expect(screen.getByTestId('welcome-canvas', hidden).props.accessibilityElementsHidden).toBe(true);
+    expect(screen.getByTestId('welcome-film', hidden).props.accessibilityElementsHidden).toBe(true);
     expect(screen.queryByTestId('welcome-still', hidden)).toBeNull();
     // Read once, and from the start.
     expect(screen.getAllByText('Welcome to Mera News')).toHaveLength(1);
@@ -93,7 +110,7 @@ it('plays, answers from the fourth second, and goes on over the finished icon', 
     expect(screen.getByTestId('auth-disclaimer-terms')).toBeTruthy();
     expect(screen.queryByTestId('welcome-still', hidden)).toBeNull();
     await play(1000);
-    expect(screen.getByTestId('welcome-canvas', hidden)).toBeTruthy();
+    expect(screen.getByTestId('welcome-film', hidden)).toBeTruthy();
     expect(screen.getByTestId('welcome-still', hidden)).toBeTruthy();
 });
 
@@ -108,16 +125,14 @@ it('the status bar is light for as long as the tile is under it, however late th
     expect(screen.queryByTestId('status-bar-light')).toBeNull();
 });
 
-it('built ahead, it warms up and waits: no film, no timer, no status bar, until its turn', async () => {
+it('built ahead, it gets its first frame up and waits: no film, no timer, no status bar, until its turn', async () => {
     await open({ playing: false, shown: false });
-    expect(running).toBe(true);
-    await ticks(WARM_UP.length);
     expect(running).toBe(true);
     await ticks(1);
     await wait(10_000);
     expect(running).toBe(false);
     expect(screen.queryByTestId('status-bar-light')).toBeNull();
-    expect(screen.getByTestId('welcome-canvas', hidden)).toBeTruthy();
+    expect(screen.getByTestId('welcome-film', hidden)).toBeTruthy();
     expect(screen.queryByTestId('consent-accept')).toBeNull();
     await screen.rerender(<DisclaimerStage playing canUsePhone onSignedIn={jest.fn()} />);
     expect(running).toBe(true);
@@ -126,17 +141,44 @@ it('built ahead, it warms up and waits: no film, no timer, no status bar, until 
     expect(screen.getByTestId('consent-accept')).toBeTruthy();
 });
 
-it('with no frame drawn the film does not move, and the still page and its button take over', async () => {
-    draws = false;
-    await open();
+it.each([
+    ['is not made in time', () => jest.spyOn(lottie, 'makeFilm').mockReturnValue(() => undefined), 1500],
+    ['is made, but never loads', () => null, 1500],
+    ['cannot be made', () => jest.spyOn(film, 'routeOf').mockImplementation(() => { throw new Error('no route'); }), 0],
+])('where the film %s, the finished picture and the button take over', async (_, spoil, ms) => {
+    const spy = spoil();
+    await open({ loads: false });
     await play(9000);
-    expect(screen.queryByTestId('consent-accept')).toBeNull();
-    await wait(1450);
-    expect(screen.queryByTestId('consent-accept')).toBeNull();
-    await wait(100);
+    if (ms) {
+        expect(screen.queryByTestId('consent-accept')).toBeNull();
+        await wait(ms - 50);
+        expect(screen.queryByTestId('consent-accept')).toBeNull();
+        await wait(50);
+    }
     expect(screen.getByTestId('consent-accept')).toBeTruthy();
     expect(screen.getByTestId('welcome-still', hidden)).toBeTruthy();
-    expect(screen.queryByTestId('welcome-canvas', hidden)).toBeNull();
+    expect(screen.queryByTestId('welcome-film', hidden)).toBeNull();
+    spy?.mockRestore();
+});
+
+it('where Lottie refuses the film, before it or in it, the finished picture and the button take over', async () => {
+    for (const ms of [0, 1000]) {
+        await open({ loads: ms > 0, shown: ms > 0 });
+        await play(ms);
+        await act(async () => void (reel().onAnimationFailure as (e: string) => void)('no'));
+        expect(screen.getByTestId('consent-accept')).toBeTruthy();
+        expect(screen.getByTestId('welcome-still', hidden)).toBeTruthy();
+        expect(screen.queryByTestId('welcome-film', hidden)).toBeNull();
+        await screen.unmount();
+    }
+});
+
+it('Lottie is up before the film is made: iOS tells only a view that is already there', async () => {
+    const make = jest.spyOn(lottie, 'makeFilm').mockReturnValue(() => undefined);
+    await open({ loads: false });
+    expect(reel().source.layers).toEqual([]);
+    expect(reel().onAnimationLoaded).toBeUndefined();
+    make.mockRestore();
 });
 
 it('the film does not run on while the screen still waits for its first picture', async () => {
@@ -180,20 +222,87 @@ it('with no motion (Reduce Motion, Lite) the finished picture and the button are
     await open();
     expect(screen.getByTestId('consent-accept')).toBeTruthy();
     expect(screen.getByTestId('welcome-still', hidden)).toBeTruthy();
-    expect(screen.queryByTestId('welcome-canvas', hidden)).toBeNull();
+    expect(screen.queryByTestId('welcome-film', hidden)).toBeNull();
     spy.mockRestore();
 });
 
-it('where Skia loads but does not draw, the finished picture and the button take over', async () => {
-    const { Skia } = require('@shopify/react-native-skia');
-    const make = jest.spyOn(Skia.Surface, 'Make').mockReturnValue(null);
-    const quiet = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+it('the loop stops with the page out of sight, and goes on when it is back', async () => {
+    const seen = jest.spyOn(focus, 'useAnimationsActive').mockReturnValue(true);
     await open();
-    expect(screen.queryByTestId('welcome-canvas', hidden)).toBeNull();
-    expect(screen.getByTestId('welcome-still', hidden)).toBeTruthy();
+    await play(6000);
+    for (const now of [false, true]) {
+        seen.mockReturnValue(now);
+        await screen.rerender(<DisclaimerStage playing canUsePhone onSignedIn={jest.fn()} />);
+        expect(running).toBe(now);
+    }
+    await screen.unmount();
+    seen.mockRestore();
+});
+
+it('a page that changes under the film goes to the end, and has its film again', async () => {
+    await open();
+    await play(1000);
+    const first = reel().source;
+    await act(async () => void screen.getByTestId('welcome-area', hidden).props.onLayout({ nativeEvent: { layout: { y: 0, height: 400 } } }));
     expect(screen.getByTestId('consent-accept')).toBeTruthy();
-    make.mockRestore();
-    quiet.mockRestore();
+    await wait(1);
+    expect(reel().source.layers.length).toBeGreaterThan(1);
+    expect(reel().source).not.toBe(first);
+    expect(running).toBe(true);
+});
+
+describe.each([['iPhone', PHONE], ['iPhone SE', SMALL], ['iPhone SE with the largest text', LARGE]])('on %s', (_, page) => {
+    it.each(['en', 'ar'])('the button and the legal lines answer from the fourth second (%s)', async (appLanguage) => {
+        const was = useAppLanguageStore.getState().appLanguage;
+        useAppLanguageStore.setState({ appLanguage });
+        await open({ page });
+        await play(3950);
+        expect(screen.queryByTestId('consent-accept')).toBeNull();
+        await play(50);
+        expect(screen.getByTestId('consent-accept')).toBeTruthy();
+        expect(screen.getByTestId('auth-disclaimer-terms')).toBeTruthy();
+        await screen.unmount();
+        useAppLanguageStore.setState({ appLanguage: was });
+    });
+
+    it.each([false, true])('the line writes the title from its start and ends as the button (right to left: %s)', (rtl) => {
+        const s = sceneFor(page, rtl), r = routeOf(s), [from, to] = r.under;
+        const pen = { times: r.times.slice(from, to + 1), xs: r.xs.slice(from, to + 1) };
+        expect(lineAt(s, pen, pen.times[0])).toBeNull();
+        const first = lineAt(s, pen, pen.times[0] + 30)!, whole = lineAt(s, pen, pen.times[pen.times.length - 1])!, last = lineAt(s, pen, BUTTON_MS - 0.01)!;
+        expect(first.width).toBeLessThan(whole.width / 2);
+        expect(rtl ? first.x + first.width : first.x).toBeCloseTo(rtl ? whole.x + whole.width : whole.x, 3);
+        expect([last.x, last.y, last.width, last.height].map((v) => Math.round(v * 10) / 10)).toEqual([20, page.button + 26, page.width - 40, 52]);
+        expect(lineAt(s, pen, BUTTON_MS)).toBeNull();
+    });
+
+    it.each([false, true])('the film follows the pen, turns the page into the icon and closes its loop (right to left: %s)', async (rtl) => {
+        const s = sceneFor(page, rtl), r = routeOf(s);
+        const done = jest.fn(), failed = jest.fn();
+        lottie.makeFilm(s, '#1E1E1E', done, failed);
+        await jest.advanceTimersByTimeAsync(1);
+        expect(failed).not.toHaveBeenCalled();
+        const json = done.mock.calls[0][0].json, text = JSON.stringify(json), layers: Layer[] = json.layers;
+        const named = (name: string) => layers.find((l) => l.nm === name)!;
+        const half = (ms: number) => (512 * at(named('tile').ks.s, ms)[0]) / 100, middle = (ms: number) => at(named('tile').ks.p, ms);
+        // The tile covers the whole page first, and is the app icon at the end.
+        expect(half(0)).toBeGreaterThan(Math.max(middle(0)[0], page.width - middle(0)[0]));
+        expect(half(0)).toBeGreaterThan(Math.max(middle(0)[1], page.height - middle(0)[1]));
+        expect(half(END_MS)).toBeCloseTo(102 * s.u, 1);
+        expect(middle(END_MS)[0]).toBeCloseTo(page.width / 2, 0);
+        for (let ms = 0; ms <= 3200; ms += 100) {
+            const [x, y] = pointAt(r, penAt(r, ms)), dot = at(named('dot').ks.p, ms);
+            expect(Math.hypot(dot[0] - x, dot[1] - y)).toBeLessThan(1);
+        }
+        // Every track that is animated is back where the loop began. The slack is the field's own.
+        const tracks: Track[] = [];
+        JSON.parse(text, (_key, v) => (v?.a === 1 && tracks.push(v), v));
+        for (const t of tracks) at(t, END_MS).forEach((v, n) => expect(Math.abs(v - at(t, END_MS + LOOP_MS)[n])).toBeLessThan(7));
+        // What old phones must draw, and what is handed to the player.
+        expect(named('field').shapes.length).toBeLessThanOrEqual(300);
+        expect(text.length).toBeLessThan(650_000);
+        expect(text).not.toMatch(/null,|NaN|undefined/);
+    });
 });
 
 it('the clock stops with the app in the background and with the page', async () => {
@@ -206,21 +315,29 @@ it('the clock stops with the app in the background and with the page', async () 
     await act(async () => setAppState('active'));
     expect(running).toBe(true);
     expect(screen.queryByTestId('consent-accept')).toBeNull();
+    // The loop too.
+    await play(6000);
+    await act(async () => setAppState('background'));
+    expect(running).toBe(false);
+    await act(async () => setAppState('active'));
+    expect(running).toBe(true);
     await screen.unmount();
     expect(running).toBe(false);
 });
 
 it('every moving style reads the clock itself', async () => {
     // Reanimated never runs a style again whose clock is hidden in a helper, and Jest does not show it.
-    const spy = jest.spyOn(Reanimated, 'useAnimatedStyle');
+    const spy = jest.spyOn(Reanimated, 'useAnimatedStyle'), props = jest.spyOn(Reanimated, 'useAnimatedProps');
     await open();
     expect(spy.mock.calls.length).toBeGreaterThan(5);
-    const blind = spy.mock.calls.filter(([updater]) => !Object.values((updater as { __closure?: object }).__closure ?? {}).some((v) => typeof (v as { get?: unknown } | null)?.get === 'function'));
+    expect(props).toHaveBeenCalled();
+    const blind = [...spy.mock.calls, ...props.mock.calls].filter(([updater]) => !Object.values((updater as { __closure?: object }).__closure ?? {}).some((v) => typeof (v as { get?: unknown } | null)?.get === 'function'));
     expect(blind).toEqual([]);
     spy.mockRestore();
+    props.mockRestore();
 });
 
-it('from the tap to the title no view changes: one that does holds up the canvas on iOS', async () => {
+it('from the tap to the title the page renders nothing and only the film moves', async () => {
     const styles = jest.spyOn(Reanimated, 'useAnimatedStyle');
     await open();
     await play(50);
@@ -234,38 +351,6 @@ it('from the tap to the title no view changes: one that does holds up the canvas
     await play(400);
     expect(seen()).not.toBe(first);
     styles.mockRestore();
-});
-
-it('draws a tile over the whole page first, and the app icon alone at the end', () => {
-    const { Skia } = require('@shopify/react-native-skia');
-    const { drawFilm, kitOf, newBuffers } = require('@/components/custom/auth/first-launch/WelcomeCanvas');
-    for (const rtl of [false, true]) {
-        const scene = sceneOf({ width: 402, height: 874, safeTop: 62, rtl, area: 430, title: { top: 430, height: 48, width: 341 }, button: { top: 772, height: 52, width: 362 } });
-        const route = routeOf(scene), kit = kitOf(scene, route, '#FFFFFF', '#FFFFFF'), buffers = newBuffers();
-        const surface = Skia.Surface.Make(402, 874)!;
-        const seen = (...clocks: number[]): Uint8Array => {
-            surface.getCanvas().clear(Skia.Color('transparent'));
-            for (const clock of clocks) drawFilm(surface.getCanvas(), scene, route, kit, buffers, clock);
-            return surface.makeImageSnapshot().readPixels()!;
-        };
-        // What warms the canvas up does not show.
-        for (const moment of WARM_UP) expect(Buffer.compare(seen(moment, 0), seen(0))).toBe(0);
-        const at = (clock: number) => {
-            const pixels = seen(clock);
-            return (x: number, y: number) => Array.from(pixels.slice((y * 402 + x) * 4, (y * 402 + x) * 4 + 4));
-        };
-        const first = at(0), pill = at(4000), loop = at(9000), again = at(17000);
-        expect(first(2, 2)).toEqual([51, 51, 51, 255]);
-        expect(first(200, 870)).toEqual([51, 51, 51, 255]);
-        // The line is the whole button at four seconds, and gone once the real one stands there.
-        for (const y of [775, 798, 821]) expect(pill(201, y)).toEqual([255, 255, 255, 255]);
-        expect(loop(201, 798)).toEqual([0, 0, 0, 0]);
-        expect(loop(2, 2)).toEqual([0, 0, 0, 0]);
-        // Inside the icon, beside the hexagon.
-        expect(loop(125, 281)).toEqual([51, 51, 51, 255]);
-        // The loop closes on itself.
-        for (const [x, y] of [[201, 281], [180, 270], [201, 160], [90, 250]]) expect(again(x, y)).toEqual(loop(x, y));
-    }
 });
 
 it('a long title shrinks to one line, then wraps', async () => {

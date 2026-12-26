@@ -22,11 +22,12 @@ import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 
 import { signInWithPhone, type DeviceSignInSuccess } from '../useAuthScreen';
-import type WelcomeCanvas from './WelcomeCanvas';
 import {
-    barAt, BUTTON_MS, cameraAt, DRAWING, during, END_MS, FPS, lineWritten, OPEN_AT, routeOf, sceneOf, sinking, STATUS_BAR_CLEAR_MS, TILE, tileHalf, titleDrop,
-    titleSlide, WARM_UP, WHITE, writtenAt, type Scene,
+    barAt, BUTTON_MS, cameraAt, DRAWING, during, END_MS, lineWritten, OPEN_AT, sceneOf, sinking, STATUS_BAR_CLEAR_MS, TILE, tileHalf, titleDrop,
+    titleSlide, WHITE, writtenAt, type Scene,
 } from './welcome-film';
+import WelcomeFilm, { TitleBar } from './WelcomeFilm';
+import { makeFilm, type Film } from './welcome-lottie';
 import WelcomeStill, { WelcomeStart } from './WelcomeStill';
 
 /** The title's size, and the smallest it shrinks to before it takes a second line. */
@@ -50,14 +51,13 @@ interface DisclaimerStageProps {
 interface Box { y: number; height: number }
 type Part = 'page' | 'area' | 'title' | 'words' | 'button';
 interface Line { y: number; height: number; width: number }
-interface Pen { times: number[]; xs: number[] }
 
 /**
  * One line of the title, uncovered by the pen: a window slides one way and the text in it the other, so the
  * text stands still. With `overTile` it is also cut off at the tile's lower edge as the tile shrinks away.
  */
 function TitleLine({ film, scene, pen, box, line, index, count, overTile, children }: {
-    film: SharedValue<number>; scene: Scene; pen: Pen; box: Box; line: Line; index: number; count: number; overTile: boolean; children: React.ReactNode;
+    film: SharedValue<number>; scene: Scene; pen: Film['pen']; box: Box; line: Line; index: number; count: number; overTile: boolean; children: React.ReactNode;
 }) {
     'use no memo';
     // Only the outer lines have free room for tall marks.
@@ -80,16 +80,13 @@ function TitleLine({ film, scene, pen, box, line, index, count, overTile, childr
     );
 }
 
-/** Lazy, so app start never pays for Skia. Null where Skia is not in the binary or does not start. */
-const loadCanvas = () => (require('./welcome-canvas-loader') as { default: typeof WelcomeCanvas | null }).default;
-
 /**
  * Meet Mera and agree. The welcome film (welcome-film.ts: a line draws the news, the title and the app
  * icon) plays once and goes on as a quiet loop behind the page's own live text. The text is laid out from
  * the first frame in its final place; the film only uncovers it. Everything the page does goes by the film's
- * one clock, which starts once the first frame is on screen; a film that does not start, or stalls, gives way to
- * the still page, so it never holds the reader. A tap goes to the end;
- * a screen reader starts there; Reduce Motion, Lite and a phone where Skia does not draw get the finished
+ * one clock, which starts once the first frame is on screen; a film that is not made in time, does not start, or
+ * stalls, gives way to the still page, so it never holds the reader. A tap goes to the end;
+ * a screen reader starts there; Reduce Motion, Lite and a phone where the film fails get the finished
  * still picture. "I agree" is the phone sign-in (signInWithPhone) with its working, retry, not-bound and
  * unsupported states. The drawing takes only the room the words and the button leave; with too little left
  * (the largest text) the page scrolls.
@@ -109,18 +106,18 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
 
     const motion = useMotionAllowed();
     const active = useAnimationsActive();
-    const [Film, setFilm] = useState(() => (motion ? loadCanvas() : null));
-    const live = motion && Film !== null;
+    const [failed, setFailed] = useState(false);
+    const live = motion && !failed;
     const [ended, setEnded] = useState(!live);
     const [open, setOpen] = useState(!live);
     const [onTile, setOnTile] = useState(live);
     const begun = useRef(false);
-    const clock = useSharedValue(live ? (-WARM_UP.length * 1000) / FPS : END_MS);
-    // What the page's own views go by: one frame behind the clock, as the canvas is on screen one frame later
-    // than they are. It stops at the end of the film, so their styles rest while the loop goes on.
+    const clock = useSharedValue(live ? 0 : END_MS);
+    // What the page's own views go by: the clock, but it stops at the end of the film, so their styles rest while
+    // the loop goes on.
     const film = useSharedValue(live ? 0 : END_MS);
-    const drawn = useSharedValue(false);
-    // Drawn is not on screen: the first drawings, with their shaders, can block the main thread for a second.
+    const loaded = useSharedValue(false);
+    // Loaded is not on screen: the first drawing can block the main thread for a moment.
     const shown = useSharedValue(false);
     const [ready, setReady] = useState(false);
 
@@ -131,7 +128,8 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
         setOpen(true);
         setEnded(true);
     }, [clock, film]);
-    const fail = useCallback(() => setFilm(null), []);
+    const fail = useCallback(() => setFailed(true), []);
+    const onLoaded = useCallback(() => loaded.set(true), [loaded]);
     const cue = useCallback((at: number) => {
         if (at === 0) begun.current = true;
         else if (at === STATUS_BAR_CLEAR_MS) setOnTile(false);
@@ -186,22 +184,28 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
                 : null,
         [page, area, titleBox, button, titleWidth, screen.width, insets.top, rtl],
     );
-    const route = useMemo(() => (live && scene ? routeOf(scene) : null), [live, scene]);
-    const pen = useMemo(
-        () => (route ? { times: route.times.slice(route.under[0], route.under[1] + 1), xs: route.xs.slice(route.under[0], route.under[1] + 1) } : null),
-        [route],
-    );
+    // The film is made for this very layout, in small turns; under the language list as a rule.
+    const [made, setMade] = useState<Film | null>(null);
+    const ink = dark ? WHITE : colors.ink;
+    useEffect(() => (live && scene ? makeFilm(scene, ink, setMade, fail) : undefined), [live, scene, ink, fail]);
+    const reel = made && made.scene === scene && made.ink === ink ? made : null;
+    const pen = reel?.pen;
+    useEffect(() => {
+        if (reel) return;
+        // The page changed under a running film (larger text, a turned tablet): its end, at once.
+        if (begun.current) return finish();
+        // Before it, the drawn first frame stands in for the next film too.
+        loaded.set(false);
+        shown.set(false);
+        setReady(false);
+    }, [reel, finish, loaded, shown]);
     const wordsEnd = words ? words.y + words.height : 0;
 
     // ── The clock: runs only while this page is in front, or is getting its first frame up under the list ─
     const frames = useFrameCallback(({ timeSincePreviousFrame }) => {
         if (!shown.get()) {
-            if (!drawn.get()) return;
-            const left = clock.get();
-            // One moment of the warm-up a frame; a tap does not wait for the rest of them.
-            if (left < 0) clock.set(playing ? 0 : Math.min(0, left + 1000 / FPS));
             // Frames in step again after the drawing: it is up. The film starts with the next.
-            else if (timeSincePreviousFrame !== null && timeSincePreviousFrame < 50) {
+            if (loaded.get() && timeSincePreviousFrame !== null && timeSincePreviousFrame < 50) {
                 shown.set(true);
                 scheduleOnRN(setReady, true);
             }
@@ -210,11 +214,11 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
         if (!playing) return;
         const was = clock.get(), at = was + Math.min(100, timeSincePreviousFrame ?? 16);
         clock.set(at);
-        film.set(Math.min(END_MS, Math.max(was, at - 17)));
+        film.set(Math.min(END_MS, at));
         if (was === 0) scheduleOnRN(cue, 0);
         for (const time of CUES) if (was < time && at >= time) scheduleOnRN(cue, time);
     }, false);
-    const running = (playing || !ready) && live && active && route !== null;
+    const running = (playing || !ready) && live && active && reel !== null;
     useEffect(() => {
         frames.setActive(running);
         return () => frames.setActive(false);
@@ -223,9 +227,8 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     // ── How the film uncovers the text ──────────────────────────────────────
     // Every style reads the clock in its own body: Reanimated does not see a shared value through a helper.
     // Only opacity and transform: a layout property waits for React's own commits, and the film does not.
-    // From the tap to the title no view changes: one that does while the canvas plays holds up the picture on
-    // iOS, by a third of a second at a time. So the drawn start goes as soon as the canvas has its own, before
-    // the tap as a rule, and the ground under both goes with the title.
+    // From the tap to the title nothing renders and only the film moves. So the drawn start goes as soon as the
+    // film has its own, before the tap as a rule, and the ground under both goes with the title.
     const groundStyle = useAnimatedStyle(() => ({ opacity: !pen || film.get() < pen.times[0] + 100 ? 1 : 0 }));
     const startStyle = useAnimatedStyle(() => ({ opacity: shown.get() ? 0 : 1 }));
     const wordsWindow = useAnimatedStyle(() => {
@@ -239,7 +242,7 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
         const hidden = at >= END_MS || !scene || !sinking(at) ? 0 : Math.max(0, wordsEnd - barAt(scene, cameraAt(scene, at), at, 1).y * scene.u);
         return { transform: [{ translateY: hidden }] };
     });
-    // The canvas opens the line into the button. The button itself comes over it, whole, when that is done.
+    // The line opens into the button. The button itself comes over it, whole, when that is done.
     const buttonStyle = useAnimatedStyle(() => ({ opacity: film.get() >= OPEN_AT[1] ? 1 : 0 }));
     const labelStyle = useAnimatedStyle(() => {
         const at = film.get();
@@ -283,7 +286,6 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
         { id: 'faq', label: t('auth.firstLaunch.faq'), url: FAQ_URL },
     ];
 
-    const ink = dark ? WHITE : colors.ink;
     const quiet = open ? null : ({ pointerEvents: 'none', accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const);
     const hero = [styles.title, text, { fontSize: title.size, lineHeight: Math.ceil(title.size * 1.45) }];
 
@@ -314,20 +316,21 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
                 {/* The tile covers the page at first, and its ground is dark in the light theme too. */}
                 {playing && onTile ? <StatusBar style="light" /> : null}
                 <Pressable testID="welcome-page" accessible={false} disabled={ended} onPress={finish} style={[styles.root, { paddingBottom: insets.bottom + 16 }]}>
-                    {/* The first frame, until the canvas has taken over from it. */}
+                    {/* The first frame, until the film has taken over from it. */}
                     {live && !ended ? (
                         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: TILE }, groundStyle]}>
                             <Animated.View style={[StyleSheet.absoluteFill, startStyle]}>{scene ? <WelcomeStart scene={scene} /> : null}</Animated.View>
                         </Animated.View>
                     ) : null}
                     <View testID="welcome-area" onLayout={measure('area')} style={[styles.area, { maxHeight: DRAWING.height * Math.min(MAX_SCALE, screen.width / DRAWING.width) }]} />
-                    {/* Under the live canvas the still icon stays hidden; it shows if that canvas comes up empty. */}
-                    {scene && ended ? <WelcomeStill scene={scene} ink={ink} field={!live} /> : null}
-                    {live && scene && route ? (
+                    {/* Under the film the still icon stays hidden; it shows if that comes up empty. */}
+                    {scene && ended ? <WelcomeStill scene={scene} ink={ink} field={!live || !reel} /> : null}
+                    {live ? (
                         <ErrorBoundary fallback={null} onError={fail}>
-                            <Film clock={clock} drawn={drawn} scene={scene} route={route} ink={ink} pill={colors.accent} onFail={fail} />
+                            <WelcomeFilm clock={clock} film={reel} onLoaded={onLoaded} onFail={fail} />
                         </ErrorBoundary>
                     ) : null}
+                    {scene && pen && !ended ? <TitleBar time={film} scene={scene} pen={pen} ink={ink} pill={colors.accent} /> : null}
                     {/* The title itself is read from the start, and seen from the end: its lines are written over it. */}
                     <Text
                         accessibilityRole="header"

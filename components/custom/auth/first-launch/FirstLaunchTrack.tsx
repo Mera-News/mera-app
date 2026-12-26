@@ -31,7 +31,7 @@ const AHEAD_MS = 150;
  * is behind it) and returns to it from the disclaimer.
  *
  * The welcome page is built under the list while the reader chooses, its film waiting on a drawn first
- * frame: loading Skia, laying the page out and drawing once take most of a second after the tap otherwise.
+ * frame: laying the page out, making the film and drawing it once take a second or more after the tap otherwise.
  */
 export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, onSignedIn }: FirstLaunchTrackProps) {
     const { i18n } = useTranslation();

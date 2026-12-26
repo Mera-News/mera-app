@@ -51,6 +51,8 @@ async function openDisclaimer() {
     expect(screen.queryByTestId('auth-page-languages')).toBeNull();
     expect(fakeModels.getAllModels).not.toHaveBeenCalled();
     await screen.findByTestId('auth-disclaimer');
+    // Jest lays nothing out, so there is no film to make: after its wait the page is the finished one.
+    await screen.findByTestId('consent-accept', undefined, { timeout: 4000 });
 }
 
 it('language tap, Continue, the disclaimer, then I agree signs the phone in', async () => {
@@ -59,11 +61,10 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
 
     await openDisclaimer();
 
-    // Jest has no Skia here, as in an app without the native module: the finished page, button and all.
     expect(StyleSheet.flatten(screen.getByRole('header', { name: 'Welcome to Mera News' }).props.style)).toMatchObject({ fontSize: 33, fontWeight: '700' });
     expect(screen.getByText('Protected by Mera Protocol')).toBeTruthy();
     expect(screen.getByText('Your profile stays on your phone')).toBeTruthy();
-    expect(screen.queryByTestId('welcome-canvas', { includeHiddenElements: true })).toBeNull();
+    expect(screen.queryByTestId('welcome-film', { includeHiddenElements: true })).toBeNull();
 
     await fireEvent.press(screen.getByTestId('consent-accept'));
 
@@ -86,7 +87,7 @@ it('builds the welcome page under the language list, out of reach until Continue
     expect(screen.queryByTestId('consent-accept')).toBeNull();
     await fireEvent.press(screen.getByTestId('auth-language-en'));
     await fireEvent.press(await screen.findByTestId('auth-language-continue'));
-    expect(await screen.findByTestId('consent-accept')).toBeTruthy();
+    expect(await screen.findByTestId('consent-accept', undefined, { timeout: 4000 })).toBeTruthy();
 });
 
 it('a failed sign-in shows the line and Try again, and the retry signs in', async () => {

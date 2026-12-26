@@ -1,7 +1,7 @@
 // The maths of the welcome film: one line leaves a dot, writes the wall of cards, underlines the title,
 // draws the hexagon and shrinks into the app icon, inside a field of small shapes on a hexagonal grid.
-// Everything is a pure function of time. No React and no Skia here: the canvas (WelcomeCanvas), the
-// finished picture (WelcomeStill) and the page's own words (DisclaimerStage) all read the same functions.
+// Everything is a pure function of time, with no React: the animation (welcome-lottie), the finished
+// picture (WelcomeStill) and the page's own words and line (DisclaimerStage) all read the same functions.
 //
 // Units: "film units", the points of the 402 wide drawing. The page multiplies them by `scene.u`.
 // Icon units: the 1024 square of the app icon, the same as MeraLogo's.
@@ -9,13 +9,6 @@ import { APEX_Y, CARD_PITCH, CARD_ROWS, DOT, STILL_CARD_COLUMNS } from '@/compon
 
 /** The film's end, then one seamless loop. */
 export const END_MS = 5000;
-export const FPS = 60;
-/**
- * Moments of the film that between them use every shader it needs. The clock begins one frame below zero for
- * each, and there the canvas draws the moment under the first picture, which hides it. Metal compiles a shader
- * on the main thread, half a second for the first ones: so it does that before the film and not in it.
- */
-export const WARM_UP = [100, 400, 1500, 2000, 2700, 3200, 3900, 4800];
 export const LOOP_MS = 8000;
 /** The button and the legal lines answer from here. */
 export const BUTTON_MS = 4000;
@@ -38,12 +31,10 @@ export function mix(a: number, b: number, t: number): number {
     return a + (b - a) * t;
 }
 function smooth(a: number, b: number, x: number): number {
-    'worklet';
     const v = clamp((x - a) / (b - a));
     return v * v * (3 - 2 * v);
 }
 function bell(x: number): number {
-    'worklet';
     return Math.exp(-x * x);
 }
 type Bezier = readonly [number, number, number, number];
@@ -86,8 +77,7 @@ export const OPEN_AT = [BUTTON_MS - 280, BUTTON_MS] as const;
 // ── The page ────────────────────────────────────────────────────────────────
 
 /** Zoom at the start, at the wall and as the icon (204 wide); the page y of the wall's and the icon's centre. */
-const K0 = 1.5, K1 = 0.75, K2 = 204 / 1024, WALL_Y = 322;
-export const ICON_Y = 282;
+const K0 = 1.5, K1 = 0.75, K2 = 204 / 1024, WALL_Y = 322, ICON_Y = 282;
 const FIELD_Y = 425;
 /** The first frame's dot, in the middle of the page. */
 export const START_DOT = { y: FIELD_Y, r: 16 * 0.3 * K0 };
@@ -193,7 +183,6 @@ export const STATUS_BAR_CLEAR_MS = 2690;
 
 /** iOS's continuous corner: a start point, then per corner a line and three curves, as a flat list. */
 export function squircle(cx: number, cy: number, half: number): number[] {
-    'worklet';
     const r = 2 * half * 0.2237, out: number[] = [];
     const C = [
         1.528665, 0,
@@ -256,13 +245,13 @@ function lookUp(from: number[], to: number[], v: number): number {
 }
 /** How far along the route the pen is. */
 export function penAt(r: Route, t: number): number {
-    'worklet';
     return lookUp(r.times, r.lengths, t);
 }
 export function pointAt(r: Route, length: number): [number, number] {
-    'worklet';
     return [lookUp(r.lengths, r.xs, length), lookUp(r.lengths, r.ys, length)];
 }
+/** When the pen gets that far. */
+export const timeAt = (r: Route, length: number) => lookUp(r.lengths, r.times, length);
 /** How much of the title the pen has uncovered. */
 export function writtenAt(s: Scene, pen: { times: number[]; xs: number[] }, t: number): number {
     'worklet';
@@ -271,6 +260,18 @@ export function writtenAt(s: Scene, pen: { times: number[]; xs: number[] }, t: n
     if (t >= times[n]) return 1;
     const x = (lookUp(times, xs, t) - 512) * K1 + s.cx;
     return clamp((s.rtl ? s.title.x + s.title.width - x : x - s.title.x) / s.title.width);
+}
+
+/** The title's line in points, while the page draws it: from the pen's first touch until the button stands there. */
+export function lineAt(s: Scene, pen: { times: number[]; xs: number[] }, t: number): (Bar & { opened: number; onTile: boolean }) | null {
+    'worklet';
+    const written = t < OPEN_AT[1] ? writtenAt(s, pen, t) : 0;
+    if (written === 0) return null;
+    const c = cameraAt(s, t), bar = barAt(s, c, t, written), opened = during(t, OPEN_AT[0], OPEN_AT[1], OUT);
+    return {
+        x: bar.x * s.u, y: bar.y * s.u, width: bar.width * s.u, height: mix(bar.height, s.button.height, opened) * s.u,
+        opened, onTile: bar.y < c.y + tileHalf(s, c),
+    };
 }
 
 /** A title of several lines is written one line after the other. */
@@ -482,7 +483,6 @@ export const LIT_PATH = (() => {
 })();
 /** The loop: 0 the light rests on the middle card, 1 on its neighbour. */
 export function lookAt(t: number): number {
-    'worklet';
     const l = t - END_MS;
     return l > 0 ? during(l, 900, 2700, IN_OUT) - during(l, 4900, 6700, IN_OUT) : 0;
 }
@@ -490,7 +490,8 @@ export const LOOK_DEG = -26;
 
 // ── The field: parts of the icon on an exact hexagonal grid ─────────────────
 
-const PITCH = 19, FIELD_R = 212, ROW = 0.8660254;
+// 300 shapes on the page. Closer together means more of them, and Android's player draws each one on the main thread.
+const PITCH = 23, FIELD_R = 212, ROW = 0.8660254;
 /** One shape of the field, centred on 0 0 and about 1 across: you, a card, a beam, a space of your own. */
 export const FIELD_SHAPES = [
     'M0.34 0C0.34 0.1878 0.1878 0.34 0 0.34C-0.1878 0.34 -0.34 0.1878 -0.34 0C-0.34 -0.1878 -0.1878 -0.34 0 -0.34C0.1878 -0.34 0.34 -0.1878 0.34 0Z',
@@ -522,18 +523,18 @@ export const GRID: Grid = (() => {
 /** What the field looks like now, one entry per grid place; a size of 0 is not drawn. */
 export interface Field { x: number[]; y: number[]; size: number[]; alpha: number[]; turn: number[]; onTile: boolean[]; e: number[]; ex: number[]; ey: number[] }
 export function emptyField(): Field {
-    'worklet';
     const zeros = () => GRID.x.map(() => 0);
     return { x: zeros(), y: zeros(), size: zeros(), alpha: zeros(), turn: zeros(), onTile: GRID.x.map(() => false), e: zeros(), ex: zeros(), ey: zeros() };
 }
+
+/** The field's middle on the page, and how far its grid is zoomed in. */
+export const fieldFrame = (c: Camera) => ({ y: c.b > 0 ? mix(WALL_Y, ICON_Y, c.q) : mix(FIELD_Y, WALL_Y, c.q), zoom: Math.pow(c.k / K2, 0.35) });
 
 const WAKE = 900, RING_MS = 1250;
 
 /** Writes the field at `t` into `f`. The finished picture has no pen, so it passes no route. */
 export function fieldAt(s: Scene, r: Route | null, t: number, c: Camera, f: Field): void {
-    'worklet';
-    const zoom = Math.pow(c.k / K2, 0.35), P = PITCH * zoom;
-    const cy = c.b > 0 ? mix(WALL_Y, ICON_Y, c.q) : mix(FIELD_Y, WALL_Y, c.q), phase = (2 * Math.PI * t) / LOOP_MS;
+    const { y: cy, zoom } = fieldFrame(c), P = PITCH * zoom, phase = (2 * Math.PI * t) / LOOP_MS;
     const count = GRID.x.length;
     for (let n = 0; n < count; n++) f.e[n] = 0;
 
