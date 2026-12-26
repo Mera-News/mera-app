@@ -81,6 +81,9 @@ export interface SegmentedControlProps<T extends string> {
      *  fill rides it (fill.ts), so a swipe drags it and a tap's slide carries
      *  it; without it the fill slides to the picked option on its own. */
     progress?: SharedValue<number>;
+    /** Header size only: icon after the name, for a picture drawn right to left
+     *  before the layout itself is mirrored (setup). */
+    mirrored?: boolean;
 }
 
 /** FinalSettings #6: 36pt options inside a 3pt padded, 1pt bordered track,
@@ -226,6 +229,7 @@ function HeaderTrack<T extends string>({
     iconsOnly = false,
     fullWidth = false,
     progress,
+    mirrored = false,
 }: SegmentedControlProps<T>) {
     const colors = useColors();
     const reduceMotion = useReducedMotion();
@@ -366,6 +370,7 @@ function HeaderTrack<T extends string>({
                     stillFill={!measured && o.value === value}
                     even={fullWidth && !scrolls}
                     nameScale={nameScale}
+                    mirrored={mirrored}
                     parts={headerOptionParts(o.value === value, mode)}
                     onPress={() => {
                         if (o.value !== value) onChange(o.value);
@@ -399,11 +404,13 @@ function HeaderOption<T extends string>({
     stillFill,
     even = false,
     nameScale = 1,
+    mirrored = false,
     testID,
 }: {
     option: SegmentedOption<T>;
     /** Names-first tracks shrink their names to fit (fit.ts). */
     nameScale?: number;
+    mirrored?: boolean;
     onLayout: (e: LayoutChangeEvent) => void;
     stillFill: boolean;
     /** Split the track evenly with the other options (`fullWidth`). */
@@ -467,12 +474,17 @@ function HeaderOption<T extends string>({
             ) : null}
             <View
                 pointerEvents="none"
-                style={[styles.headerInner, parts.icon ? null : styles.headerInnerNames]}
+                style={[
+                    styles.headerInner,
+                    parts.icon ? null : styles.headerInnerNames,
+                    mirrored ? styles.headerInnerMirrored : null,
+                ]}
                 {...HIDDEN}
             >
                 {iconShown ? (
                     <View>
-                        <MaterialIcons name={option.icon} size={HEADER_ICON} color={ink} />
+                        {/* Fixed size: the fit rule counts exactly this width. */}
+                        <MaterialIcons name={option.icon} size={HEADER_ICON} color={ink} allowFontScaling={false} />
                         {badge}
                     </View>
                 ) : null}
@@ -552,6 +564,7 @@ const styles = StyleSheet.create({
         borderRadius: HEADER_OPTION_HEIGHT / 2,
     },
     headerInner: { flexDirection: 'row', alignItems: 'center', gap: HEADER_GAP, paddingHorizontal: HEADER_OPTION_PAD },
+    headerInnerMirrored: { flexDirection: 'row-reverse' },
     headerInnerNames: { paddingHorizontal: HEADER_METRICS.namesPad },
     // >= 1.35x the size, so Devanagari and Thai marks are never clipped.
     headerLabel: { fontSize: 15.5, lineHeight: 21 },

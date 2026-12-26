@@ -58,6 +58,14 @@ describe('headerTrackMode', () => {
     expect(headerTrackMode([40, 40], 1000, m, false)).toBe('full');
   });
 
+  it('a Feed-style track drops its icons before a name shrinks or goes', () => {
+    // Icons and names need 10 + 2 x (60 + 40) = 210; names alone 158.
+    expect(headerTrackFit([40, 40], 209, m, false)).toEqual({ mode: 'names', scale: 1 });
+    for (const space of [150, 100]) {
+      expect(headerTrackFit([40, 40], space, m, false)).toEqual(headerTrackFit([40, 40], space, m, true));
+    }
+  });
+
   it('stays compact until everything is measured', () => {
     expect(headerTrackMode([40, undefined], 1000, m, true)).toBe('compact');
     expect(headerTrackMode([40, 40], null, m, false)).toBe('compact');

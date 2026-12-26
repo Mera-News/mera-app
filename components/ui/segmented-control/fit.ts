@@ -1,11 +1,12 @@
 // The header track's label rule (owner), measured widths in, a mode out, so
 // it is tested without a renderer.
 //  - `names`: names only, no icons (Library, You: when every NAME fits).
-//  - `full`: icon and name on every option (Feed: when they all fit).
-//  - `compact`: icons, and only the selected option's name. What an icon
-//    track falls back to: long locales, large text sizes.
+//  - `full`: icon and name on every option (Feed: when they all fit; else its
+//    icons go and it follows the names-first rule).
+//  - `compact`: icons, and only the selected option's name. Until measured,
+//    and `iconsOnly`.
 //  - `scroll`: names only, at the smallest size, on a track that scrolls
-//    (Library, You: when the names do not fit even shrunk; they have no icons).
+//    (when the names do not fit even shrunk).
 // Names-first tracks shrink their names to fit first, down to 12pt (owner).
 
 export interface HeaderTrackMetrics {
@@ -87,7 +88,8 @@ export function headerNamesScale(
  * The track's mode and its names' scale. `namesFirst` (Library, You): names
  * alone, shrunk down to `HEADER_MIN_NAME_SCALE` to fit, else names at that
  * size on a scrolling track. Otherwise (Feed): icons and names when they all
- * fit, else compact. Compact until everything is measured.
+ * fit, else the names-first rule, so an icon never costs a name its size.
+ * Compact until everything is measured.
  */
 export function headerTrackMode(
   labelWidths: readonly (number | undefined)[],
@@ -104,13 +106,10 @@ export function headerTrackFit(
   m: HeaderTrackMetrics,
   namesFirst: boolean,
 ): { mode: HeaderTrackMode; scale: number } {
-  if (namesFirst) {
-    const scale = headerNamesScale(labelWidths, available, m);
-    if (scale === undefined) return { mode: 'compact', scale: 1 };
-    return scale === null ? { mode: 'scroll', scale: HEADER_MIN_NAME_SCALE } : { mode: 'names', scale };
-  }
-  const fits = allHeaderLabelsFit(labelWidths, available, m, true);
-  return { mode: fits === true ? 'full' : 'compact', scale: 1 };
+  if (!namesFirst && allHeaderLabelsFit(labelWidths, available, m, true) === true) return { mode: 'full', scale: 1 };
+  const scale = headerNamesScale(labelWidths, available, m);
+  if (scale === undefined) return { mode: 'compact', scale: 1 };
+  return scale === null ? { mode: 'scroll', scale: HEADER_MIN_NAME_SCALE } : { mode: 'names', scale };
 }
 
 /** Whether an option shows its name, and its icon, in `mode`. */

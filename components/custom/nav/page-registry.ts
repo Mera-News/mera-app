@@ -83,6 +83,9 @@ export interface PageMeta {
   readonly explainer: PageExplainer | null;
 }
 
+/** The For you switch's glyphs (MaterialIcons): Feed wears its tab's newspaper. */
+export const FEED_PAGE_ICONS = { feed: 'newspaper', profile: 'person-outline' } as const;
+
 export const PAGE_META: Readonly<Record<FixedPageId, PageMeta>> = {
   feed: {
     tab: 'feed',

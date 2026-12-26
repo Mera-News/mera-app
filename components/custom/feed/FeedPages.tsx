@@ -8,7 +8,7 @@
 
 import FeedHeaderProgress from '@/components/custom/feed/FeedHeaderProgress';
 import FeedPage from '@/components/custom/feed/FeedPage';
-import { PAGE_META, tabForSurface } from '@/components/custom/nav/page-registry';
+import { FEED_PAGE_ICONS, PAGE_META, tabForSurface } from '@/components/custom/nav/page-registry';
 import TabPages from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import ProfileHub from '@/components/custom/you/ProfileHub';
@@ -67,7 +67,7 @@ export function FeedPages() {
     () =>
       // No pill dot: no on-device "new since seen" signal exists for the Feed
       // outside the list (the tab dot covers its first stories).
-      order.map((id) => ({ id, label: t(PAGE_META[id].labelKey) })),
+      order.map((id) => ({ id, label: t(PAGE_META[id].labelKey), icon: FEED_PAGE_ICONS[id as keyof typeof FEED_PAGE_ICONS] })),
     [order, t],
   );
 
@@ -97,8 +97,8 @@ export function FeedPages() {
         pages={pills}
         renderPage={renderPage}
         headerEdge={headerEdge}
-        // The names in long languages shrink, then scroll.
-        fullWidth
+        // Not `fullWidth`: a centred track only as wide as its names (owner). In long languages
+        // the icons go first, then the names shrink, then scroll.
         testID="feed-pages"
       />
     </View>

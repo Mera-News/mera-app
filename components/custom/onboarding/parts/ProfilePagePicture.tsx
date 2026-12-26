@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FactCard from '@/components/custom/facts/FactCard';
 import { useFactCards } from '@/components/custom/facts/use-fact-cards';
 import AddRow from '@/components/custom/for-you/AddRow';
-import { PAGE_CONTENT_GAP, PAGE_META, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
+import { FEED_PAGE_ICONS, PAGE_CONTENT_GAP, PAGE_META, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import PageStrip, { HEADER_SIDE_PAD, HEADER_TOP_PAD } from '@/components/custom/nav/PageStrip';
 import { useHubFacts } from '@/components/custom/you/use-hub-data';
 import { useColors } from '@/lib/theme/tokens';
@@ -26,7 +26,7 @@ export default function ProfilePagePicture() {
     const dir = useOnboardingDirection();
     const facts = useHubFacts();
     const cardOf = useFactCards('setup-profile', true);
-    const pages = PAGES.map((id) => ({ id, label: t(PAGE_META[id].labelKey) as string }));
+    const pages = PAGES.map((id) => ({ id, label: t(PAGE_META[id].labelKey) as string, icon: FEED_PAGE_ICONS[id] }));
     return (
         <View
             style={[styles.page, { backgroundColor: c.base, paddingTop: insets.top }]}
@@ -43,6 +43,7 @@ export default function ProfilePagePicture() {
                     pages={dir.flip ? [...pages].reverse() : pages}
                     activeId="profile"
                     onSelect={noop}
+                    mirrored={dir.flip}
                 />
             </View>
             {/* Cards that land need a tick, or their words are never translated. */}

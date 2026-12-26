@@ -109,6 +109,8 @@ interface PageStripProps {
   readonly fullWidth?: boolean;
   /** `segmented`: the pager's fractional page index; the selected fill rides it. */
   readonly progress?: SharedValue<number>;
+  /** `segmented`: each icon after its name (setup's right-to-left picture). */
+  readonly mirrored?: boolean;
   /** Drawn in a 44pt frame at the row's start (the Feed's status icon). */
   readonly leading?: React.ReactNode;
   /** Segmented rows: a control at the row's end (the Feed's bell), balanced by an empty slot at the start. */
@@ -367,6 +369,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   onAdd,
   progress,
   fullWidth = false,
+  mirrored = false,
   inlineRemove = false,
   picture = false,
 }) => {
@@ -530,6 +533,7 @@ const PageStrip: React.FC<PageStripProps> = ({
           // Four pages with icons do not fit a phone: a full-width track shows names only.
           namesFirst={fullWidth}
           progress={progress}
+          mirrored={mirrored}
           value={activeId}
           onChange={onSelect}
           accessibilityLabel={tabLabel}

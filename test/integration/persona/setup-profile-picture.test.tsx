@@ -1,4 +1,5 @@
 // Setup's "Your profile lives here" page: Profile as a picture, over the real facts and their numbers.
+import { MaterialIcons } from '@expo/vector-icons';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
@@ -73,6 +74,24 @@ it('can be neither read nor pressed', async () => {
     expect(screen.queryAllByRole('button')).toEqual([]);
     expect(screen.queryByTestId(/^fact-card-/)).toBeNull();
     expect(screen.getByTestId('setup-profile-picture', hidden).props.pointerEvents).toBe('none');
+});
+
+const glyph = (name: 'newspaper' | 'person-outline') => screen.getByText(String.fromCodePoint(MaterialIcons.glyphMap[name] as number), hidden);
+// The row that holds a tab's icon and name.
+const innerOf = (name: 'newspaper' | 'person-outline') => {
+    let n = glyph(name).parent!;
+    while (StyleSheet.flatten(n.props.style)?.flexDirection === undefined) n = n.parent!;
+    return StyleSheet.flatten(n.props.style).flexDirection;
+};
+
+it('draws the switch with its icons, mirrored for a right-to-left language', async () => {
+    const view = await render(<ProfilePagePicture />);
+    expect([innerOf('newspaper'), innerOf('person-outline')]).toEqual(['row', 'row']);
+    await view.unmount();
+
+    useAppLanguageStore.setState({ appLanguage: 'ar' });
+    await render(<ProfilePagePicture />);
+    expect([innerOf('newspaper'), innerOf('person-outline')]).toEqual(['row-reverse', 'row-reverse']);
 });
 
 it('stands without a fact', async () => {
