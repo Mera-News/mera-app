@@ -37,7 +37,7 @@ describe('authenticated pre-flight when the credential lookup itself throws', ()
     await signInFixtureAccount();
     useFakeClock(T0);
     useUserStore.setState({ userPersona: {} as never });
-    server.use(http.get('*/api/auth/get-session', () => HttpResponse.error()));
+    server.use(http.get('*/api/auth/token', () => HttpResponse.error()));
     (Sentry.captureException as jest.Mock).mockImplementationOnce(() => {
       throw new Error('sentry exploded');
     });

@@ -61,3 +61,39 @@ export function authKeys(dump: Record<string, string>): { cookie?: string; sessi
     const keys = Object.keys(dump);
     return { cookie: keys.find((k) => k.endsWith('_cookie')), session: keys.find((k) => k.endsWith('_session_data')) };
 }
+
+const part = (v: object) => Buffer.from(JSON.stringify(v)).toString('base64url');
+
+/** A token the way the auth service mints it. `lifeMs` null leaves the times out, `serverNow` is the server's clock. */
+export function mintJwt(opts: { id?: string; tier?: string | null; lifeMs?: number | null; serverNow?: number } = {}): string {
+    const { id = 'a', tier = 'starter', lifeMs = 3_600_000, serverNow = Date.now() } = opts;
+    const iat = Math.floor(serverNow / 1000);
+    return [
+        part({ alg: 'none' }),
+        part({ jti: id, ...(tier ? { tier } : {}), ...(lifeMs === null ? {} : { iat, exp: iat + lifeMs / 1000 }) }),
+        'sig',
+    ].join('.');
+}
+
+/** `/token` answers what `reply` returns, given how many times it was asked before. Overrides the mock's own. */
+export function serveTokens(reply: (nth: number) => Response | string | Promise<Response | string>): void {
+    let asked = 0;
+    server.use(
+        http.get('*/api/auth/token', async () => {
+            const answer = await reply(asked++);
+            return typeof answer === 'string' ? HttpResponse.json({ token: answer }) : (answer as HttpResponse<null>);
+        }),
+    );
+}
+
+/** A reply the test lets go. */
+export function gate<T>() {
+    let open!: (value: T) => void;
+    const reply = new Promise<T>((resolve) => { open = resolve; });
+    return { reply, open };
+}
+
+/** Lets replies already on their way land; fake time stands still. */
+export const settle = async (turns = 60): Promise<void> => {
+    for (let i = 0; i < turns; i++) await new Promise((resolve) => setImmediate(resolve));
+};

@@ -194,7 +194,8 @@ const host: PlatformHost = {
 
   auth: {
     getJwtToken: () => authClient().getJwtToken(),
-    invalidateJwtCache: () => authClient().invalidateJwtCache(),
+    // The client calls this only after the gateway refused a token.
+    invalidateJwtCache: () => authClient().dropRefusedJwt(),
     getCookie: () => authClient().authClient.getCookie(),
     recordAuthFailure: () => breaker().recordAuthFailure(),
     onAppForeground: () => breaker().onAppForeground(),

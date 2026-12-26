@@ -66,11 +66,11 @@ describe('authenticated', () => {
     expect(authPaths).toContain('/api/auth/token');
   });
 
-  it('fails for a signed-out account, after asking the server', async () => {
+  it('fails for a signed-out account, with no request that could only be refused', async () => {
     const task = await startWith({ type: 'authenticated' });
     await settle(11_000);
 
-    expect(authPaths).toContain('/api/auth/get-session');
+    expect(authPaths).toEqual([]);
     expect(task.runs).toHaveLength(0);
   });
 

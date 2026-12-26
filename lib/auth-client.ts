@@ -71,61 +71,169 @@ export const authClient = createAuthClient({
         }),
         emailOTPClient(),
         jwtClient(),
+        {
+            // After expoClient, so the new cookie is stored by now. Any reply but a refresh that sets
+            // the session cookie is a sign-in or sign-out: the kept token is not this session's.
+            id: 'account-jwt',
+            fetchPlugins: [{
+                id: 'account-jwt',
+                name: 'account-jwt',
+                hooks: {
+                    onSuccess: ({ request, response }) => {
+                        if (/\/(get-session|token)(\?|$)/.test(String(request.url))) return;
+                        if (response.headers.get('set-cookie')?.includes('session_token')) dropAccountJwt();
+                    },
+                },
+            }],
+        },
     ],
 });
 
-// Cache the JWT for inference-gateway requests. Server TTL is 1h; we re-fetch
-// every 30s to keep the window short while still deduping rapid batch calls.
-let _cachedJwt: string | null = null;
-let _cachedJwtExpiry = 0;
-let _pendingJwtRequest: Promise<string | null> | null = null;
-const JWT_CACHE_TTL_MS = 30_000;
+// The gateway's sign-in token (JWT), in memory only: never stored, never logged.
+//
+// It is used until shortly before it expires. In its last RENEW_BEFORE_MS every call still gets it
+// and one renewal runs behind, so a slow or failing token call costs the reader nothing while the
+// old token is good. Its age is counted from when it was asked for, never by comparing its expiry
+// with the phone's clock, which can be hours off.
+const RENEW_BEFORE_MS = 10 * 60_000;
+// Every renewal also calls /get-session, which is what extends the reader's sign-in: past a day the
+// server moves the session's end a year on and stamps the phone's cookie with it. The cap keeps that
+// call at least daily even if the server hands out longer-lived tokens.
+const MAX_KEPT_MS = 12 * 60 * 60_000;
+// For a token whose life can't be read, or without a plan in it (the server's billing read failed,
+// and the gateway then counts the reader as Free).
+const DOUBTFUL_KEPT_MS = 30_000;
+// Between two renewals behind a good token, and the age under which a refused token is itself the
+// renewal, so asking again would only loop.
+const JWT_RETRY_MS = 30_000;
+const JWT_TIMEOUT_MS = 30_000;
 
+interface KeptJwt {
+    token: string;
+    tier: string | null;
+    askedAt: number;
+    /** Ages, in ms since askedAt. */
+    renewFrom: number;
+    usableUntil: number;
+}
+
+interface JwtRenewal {
+    controller: AbortController;
+    result: Promise<string | null>;
+}
+
+let _keptJwt: KeptJwt | null = null;
+let _jwtRenewal: JwtRenewal | null = null;
+/** Goes up when the account on this phone may have changed. */
+let _jwtAccount = 0;
+
+/** The next call asks for a new token, and one already on its way is not kept (a changed plan). */
 export const invalidateJwtCache = () => {
-    _cachedJwt = null;
-    _cachedJwtExpiry = 0;
+    _keptJwt = null;
+    _jwtRenewal = null;
 };
 
-export const getJwtToken = async (): Promise<string | null> => {
-    if (_cachedJwt && Date.now() < _cachedJwtExpiry) return _cachedJwt;
-    // TERMINAL for this session, checked before ANY network call — including the
-    // `getSession()` below, which is the request that actually tripped
-    // better-auth's rate limiter into 429s on staging. A 403
-    // SUBSCRIPTION_REQUIRED cannot change until the user buys something, and the
-    // purchase paths lift the latch themselves (see jwt-subscription-gate.ts).
-    if (isJwtSubscriptionLocked()) return null;
-    if (_pendingJwtRequest) return _pendingJwtRequest;
+/** As invalidateJwtCache, and nothing of the account that was here lands any more: no caller gets
+ *  its token, and a late reply can't write its cookie over the next account's. */
+function dropAccountJwt() {
+    _jwtAccount += 1;
+    _jwtRenewal?.controller.abort();
+    invalidateJwtCache();
+}
 
-    _pendingJwtRequest = (async () => {
-        try {
-            const session = await authClient.getSession();
-            if (!session?.data?.session) return null;
+/** The server refused a call. However many are refused together, they share one renewal. */
+export const dropRefusedJwt = () => {
+    const age = _keptJwt ? Date.now() - _keptJwt.askedAt : 0;
+    if (age >= 0 && age < JWT_RETRY_MS) return;
+    _keptJwt = null;
+};
 
-            const { data, error } = await authClient.token();
-            if (error) {
-                // Not captured to Sentry: an unsubscribed user being refused a
-                // JWT is the system working, exactly as ai-lock.ts says of a
-                // 402. Every OTHER error stays exactly as retryable as it was —
-                // a lapsed session must still be able to recover.
-                if (isSubscriptionRequiredAuthError(error)) recordJwtSubscriptionLocked();
-                return null;
-            }
-            if (!data?.token) return null;
+/** The plan the kept token carries, null when there is none. */
+export const keptJwtTier = (): string | null => _keptJwt?.tier ?? null;
 
-            _cachedJwt = data.token;
-            _cachedJwtExpiry = Date.now() + JWT_CACHE_TTL_MS;
-            return data.token;
-        } catch (e) {
-            logger.captureException(e, { tags: { service: 'auth-client', method: 'getJwtToken' } });
-            return null;
+function keepJwt(token: string, askedAt: number): KeptJwt {
+    let tier: string | null = null;
+    let life = DOUBTFUL_KEPT_MS;
+    try {
+        const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        const ms = (claims.exp - claims.iat) * 1000;
+        if (typeof claims.tier === 'string' && ms > 0) {
+            tier = claims.tier;
+            life = Math.min(ms, MAX_KEPT_MS);
         }
-    })();
+    } catch {
+        // Unreadable: the doubtful life above.
+    }
+    // A token shorter than twice the margin is renewed halfway, not on every call.
+    const margin = Math.min(RENEW_BEFORE_MS, life / 2);
+    // The last tenth of the margin (a minute) is for a request that waits its turn before it is sent.
+    return { token, tier, askedAt, renewFrom: life - margin, usableUntil: life - margin / 10 };
+}
+
+async function fetchJwt(controller: AbortController): Promise<string | null> {
+    // No cookie to send (signed out, or a keychain that can't be read yet): a certain 401.
+    if (!authClient.getCookie()) return null;
+    const account = _jwtAccount;
+    const askedAt = Date.now();
+    if (_keptJwt) _keptJwt.renewFrom = askedAt - _keptJwt.askedAt + JWT_RETRY_MS;
+
+    const bound = setTimeout(() => controller.abort(), JWT_TIMEOUT_MS);
+    const fetchOptions = { signal: controller.signal };
+    // disableRefresh: /token would move the session's end on the server but not the cookie's, and
+    // /get-session, finding it moved, would skip the cookie. A year of that signs the reader out.
+    const tokenCall = authClient.token({ query: { disableRefresh: true }, fetchOptions });
+    // Beside it, never waited for: it only extends the sign-in, and the next renewal asks again.
+    const sessionCall = authClient.getSession({ fetchOptions });
+    void Promise.allSettled([tokenCall, sessionCall]).then(() => clearTimeout(bound));
 
     try {
-        return await _pendingJwtRequest;
-    } finally {
-        _pendingJwtRequest = null;
+        const { data, error } = await tokenCall;
+        if (account !== _jwtAccount) return null;
+        const current = _jwtRenewal?.controller === controller;
+        if (error) {
+            // Not captured to Sentry: an unsubscribed user being refused a
+            // JWT is the system working, exactly as ai-lock.ts says of a
+            // 402. Every OTHER error stays exactly as retryable as it was —
+            // a lapsed session must still be able to recover.
+            if (current && isSubscriptionRequiredAuthError(error)) {
+                recordJwtSubscriptionLocked();
+                _keptJwt = null;
+            }
+            return null;
+        }
+        if (!data?.token) return null;
+        if (current) _keptJwt = keepJwt(data.token, askedAt);
+        return data.token;
+    } catch (e) {
+        // Cut off because the account left, not a fault.
+        if (account !== _jwtAccount) return null;
+        logger.captureException(e, { tags: { service: 'auth-client', method: 'getJwtToken' } });
+        return null;
     }
+}
+
+function renewJwt(): Promise<string | null> {
+    // TERMINAL for this session, checked before ANY network call: a 403
+    // SUBSCRIPTION_REQUIRED cannot change until the user buys something, and the
+    // purchase paths lift the latch themselves (see jwt-subscription-gate.ts).
+    if (isJwtSubscriptionLocked()) return Promise.resolve(null);
+    if (_jwtRenewal) return _jwtRenewal.result;
+
+    const renewal: JwtRenewal = { controller: new AbortController(), result: Promise.resolve(null) };
+    _jwtRenewal = renewal;
+    renewal.result = fetchJwt(renewal.controller).finally(() => {
+        if (_jwtRenewal === renewal) _jwtRenewal = null;
+    });
+    return renewal.result;
+}
+
+export const getJwtToken = async (): Promise<string | null> => {
+    const kept = _keptJwt;
+    const age = kept ? Date.now() - kept.askedAt : 0;
+    // A negative age: the phone's clock was turned back, so the real age is unknown.
+    if (!kept || age < 0 || age >= kept.usableUntil) return renewJwt();
+    if (age >= kept.renewFrom) void renewJwt();
+    return kept.token;
 };
 
 // How long the best-effort server sign-out may hold up the LOCAL sign-out.
@@ -141,7 +249,7 @@ const SIGN_OUT_TIMEOUT_MS = 5_000;
 // relaunched signed in). Here it is guarded and bounded instead.
 export const clearAuthStorage = async () => {
     suspendSessionCache();
-    invalidateJwtCache();
+    dropAccountJwt();
     // The refusal belonged to the user who just left. Not folded into
     // invalidateJwtCache(), which every 401-recovery path calls — see
     // clearJwtSubscriptionLock's note.
@@ -209,6 +317,8 @@ export const clearAuthStorage = async () => {
             // Ignore if key doesn't exist.
         }
     }
+    // Again: until the cookie was gone, a caller could still get this account a new token.
+    dropAccountJwt();
 };
 
 /** The session's raw keychain values, chunks included, base keys last. Rejects on an unreadable keychain. */
@@ -233,7 +343,7 @@ export const snapshotSession = async (): Promise<Map<string, string | null>> => 
  */
 export const restoreSession = async (snapshot: Map<string, string | null>) => {
     suspendSessionCache();
-    invalidateJwtCache();
+    dropAccountJwt();
     for (const [key, raw] of snapshot) {
         try {
             await (raw === null ? secureStore.deleteItemAsync(key) : secureStore.setItemAsync(key, raw));
@@ -241,4 +351,6 @@ export const restoreSession = async (snapshot: Map<string, string | null>) => {
             // Keychain hiccup: the launch gate's account check decides from what is there.
         }
     }
+    // Again: a token asked for during the writes can be the other session's.
+    dropAccountJwt();
 };

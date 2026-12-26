@@ -9,8 +9,8 @@
 // This hangs off EVERY successful billing read (`fetchUserBilling`), not only
 // entitlement-sync: the Settings plan card and the post-purchase refresh read
 // billing directly, and whichever read sees the new tier first is the moment.
-// The first read of a process only records the tier: a cold start mints a
-// fresh JWT anyway.
+// The first read of a process has no tier to compare with, so it drops the JWT
+// only when that carries another plan.
 
 import { setReadHold } from '@/lib/subscription/read-hold';
 
@@ -42,16 +42,19 @@ export function noteBillingTier(tier: string | null | undefined): void {
   const now = tierMultiplier(tier);
   const rose = lastSeen !== null && now > lastSeen;
   lastSeen = now;
-  if (!rose) return;
-  raisedAt = Date.now();
   try {
     // Lazy: auth-client pulls the whole Better Auth client into any importer.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { invalidateJwtCache } = require('@/lib/auth-client') as typeof import('@/lib/auth-client');
-    invalidateJwtCache();
+    const { invalidateJwtCache, keptJwtTier } = require('@/lib/auth-client') as typeof import('@/lib/auth-client');
+    // Also when the kept token carries another plan: a plan that ended, or one that rose between
+    // the token and this process's first read. The token is kept for most of an hour.
+    const held = keptJwtTier();
+    if (rose || (held !== null && tierMultiplier(held) !== now)) invalidateJwtCache();
   } catch {
-    // The 30s JWT cache expires on its own.
+    // The token is renewed before its hour is over.
   }
+  if (!rose) return;
+  raisedAt = Date.now();
   void setReadHold({ resetAt: null });
 }
 

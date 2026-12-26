@@ -26,7 +26,7 @@ describe('mock auth: email OTP round trip through the real auth client', () => {
     ({ authClient, getJwtToken, invalidateJwtCache } = require('@/lib/auth-client'));
   });
 
-  // getJwtToken keeps a 30s module-level cache across tests.
+  // getJwtToken keeps its token in module memory across tests.
   beforeEach(() => invalidateJwtCache());
 
   it('is signed out at first: no JWT, no session', async () => {

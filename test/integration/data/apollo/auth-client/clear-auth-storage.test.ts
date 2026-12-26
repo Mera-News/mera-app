@@ -55,13 +55,12 @@ it('deletes the cookie and session-data keys from the secure store', async () =>
     expect(authKeys(secureStoreDump())).toEqual({});
 });
 
-it('invalidates the JWT cache: the next call starts from the session check and finds none', async () => {
+it('invalidates the JWT cache: the next call finds no session and asks for nothing', async () => {
     expect(await getJwtToken()).toEqual(expect.any(String));
     await clearAuthStorage();
 
     const seen = recordAuth();
     expect(await getJwtToken()).toBeNull();
-    expect(hits(seen, '/get-session')).toBe(1);
     expect(hits(seen, '/token')).toBe(0);
 });
 

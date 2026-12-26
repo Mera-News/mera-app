@@ -147,11 +147,9 @@ function resumeFeedSync(): void {
 // so this alone never repairs a GraphQL 401 — but the JWT is the second thing
 // a dead-then-revived session leaves stale, and re-minting it is free.
 // Lazy-required for the same no-cycle-at-module-eval reason as above.
-function invalidateJwtCache(): void {
+function withAuthClient(act: (client: typeof import('./auth-client')) => void): void {
   try {
-    const { invalidateJwtCache: invalidate } =
-      require('./auth-client') as typeof import('./auth-client');
-    invalidate();
+    act(require('./auth-client') as typeof import('./auth-client'));
   } catch {
     // best-effort
   }
@@ -294,6 +292,9 @@ async function readRecheckBasis(
  * the re-check after RECHECK_COOLDOWN_MS.
  */
 export function recordAuthFailure(): void {
+  // Some gateway calls (the key report) don't renew a refused token themselves, and it is kept for
+  // most of an hour: without this they fail until the third failure trips the breaker.
+  withAuthClient((client) => client.dropRefusedJwt());
   // The OS background task (lib/background/background-task.ts) is a best
   // effort nobody is watching. A 401 there means an expired session or a
   // keychain the wake could not read, and the run exits quietly: it must never
@@ -320,7 +321,7 @@ export function recordAuthFailure(): void {
     // hydrateFromDb() before firing the authenticated queries that trip this.
     const alreadyDead = getNeedsReauth();
 
-    invalidateJwtCache();
+    withAuthClient((client) => client.invalidateJwtCache());
     void triggerRecheck().then((outcome) => {
       // Alive → transient. triggerRecheck already closed the breaker and reset
       // the counter; feed-sync was never paused and Sentry never heard about it.

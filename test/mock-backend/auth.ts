@@ -4,7 +4,7 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { http, HttpResponse, type RequestHandler } from 'msw';
 import { FIXTURE_ACCOUNT } from './fixtures/account';
-import { getScenario, setScenario } from './scenario';
+import { billingTier, getScenario, setScenario } from './scenario';
 import { appConfig } from './fixtures/graphql/appConfig';
 
 const COOKIE = 'better-auth.session_token';
@@ -117,12 +117,12 @@ function signedIn(extra: Record<string, unknown> = {}) {
     return jsonWithCookie({ redirect: false, token: s.token, user: user(s), ...extra }, setCookie(s.token));
 }
 
-/** Unsigned-shaped JWT: the app reads it as an opaque bearer, the gateway mock only checks the shape. */
+/** Unsigned-shaped JWT: the app reads its times and plan, the gateway mock only checks the shape. */
 function jwt(): string {
     const iat = Math.floor(Date.now() / 1000);
     return [
         b64url(JSON.stringify({ alg: 'none', typ: 'JWT' })),
-        b64url(JSON.stringify({ sub: FIXTURE_ACCOUNT.userId, email: FIXTURE_ACCOUNT.email, iat, exp: iat + 3600 })),
+        b64url(JSON.stringify({ sub: FIXTURE_ACCOUNT.userId, email: FIXTURE_ACCOUNT.email, tier: billingTier(getScenario(), Date.now()), iat, exp: iat + 3600 })),
         'e2e',
     ].join('.');
 }
