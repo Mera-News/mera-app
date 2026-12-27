@@ -132,6 +132,57 @@ export function foldTimeline(
     .sort((a, b) => b.head.pubDateMs - a.head.pubDateMs);
 }
 
+/** The story page's filter: one country (alpha-3 or GLOBAL) and one publication (its raw name) at most. */
+export interface TimelineFilter {
+  country: string | null;
+  publication: string | null;
+}
+
+/** A row of the filter sheet. `count` is the number of cards the list shows with it chosen. */
+export interface FilterOption {
+  value: string;
+  count: number;
+  countryCode: string;
+}
+
+/**
+ * The entries a filter keeps, and what each list of its sheet can offer, most cards first. An entry
+ * matches when ONE of its copies has both the country and the publication; that copy is then shown.
+ * The others stay in `copies`, so "Not part of this story" still removes every one of them.
+ */
+export function filterTimeline(entries: TimelineEntry[], { country, publication }: TimelineFilter) {
+  const countries = new Map<string, FilterOption>();
+  const publications = new Map<string, FilterOption>();
+  const add = (into: Map<string, FilterOption>, seen: Set<string>, value: string, countryCode: string) => {
+    if (seen.has(value)) return; // one card, however many copies
+    seen.add(value);
+    const option = into.get(value);
+    if (option) option.count += 1;
+    else into.set(value, { value, count: 1, countryCode });
+  };
+  const shown: TimelineEntry[] = [];
+  for (const entry of entries) {
+    const members = [entry.head, ...entry.copies];
+    const inCountries = new Set<string>();
+    const inPublications = new Set<string>();
+    let head: TimelineCard | null = null;
+    for (const c of members) {
+      const countryFits = !country || c.countryCode === country;
+      const publicationFits = !publication || c.publicationName === publication;
+      if (publicationFits && c.countryCode) add(countries, inCountries, c.countryCode, c.countryCode);
+      if (countryFits && c.publicationName?.trim()) add(publications, inPublications, c.publicationName, c.countryCode ?? '');
+      if (!head && countryFits && publicationFits) head = c;
+    }
+    if (head) shown.push(head === entry.head ? entry : { head, copies: members.filter((c) => c !== head) });
+  }
+  const mostFirst = (m: Map<string, FilterOption>) => [...m.values()].sort((a, b) => b.count - a.count);
+  return {
+    entries: country || publication ? shown.sort((a, b) => b.head.pubDateMs - a.head.pubDateMs) : entries,
+    countries: mostFirst(countries),
+    publications: mostFirst(publications),
+  };
+}
+
 /** The number the story page shows: one per story, copies folded. Which copy leads does not change it. */
 export function timelineCount(story: { readonly memberSnapshots?: TrackedStoryMemberSnapshot[] }): number {
   return foldTimeline(buildTimeline(story.memberSnapshots ?? []), null).length;

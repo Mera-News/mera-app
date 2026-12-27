@@ -44,6 +44,7 @@ export default function KeepArticlesChoice({
     search,
     value,
     onChange,
+    grouped,
     testID,
 }: {
     /** The story's id; or `search`, the text it was followed with. */
@@ -52,6 +53,8 @@ export default function KeepArticlesChoice({
     /** The stored setting when the host already has it; read from the story otherwise. */
     value?: StoryKeepFor;
     onChange?: (keepFor: StoryKeepFor) => void;
+    /** The label and its chip side by side at the line's start (the story page), not at its two ends. */
+    grouped?: boolean;
     testID: string;
 }) {
     const { t } = useTranslation();
@@ -118,10 +121,11 @@ export default function KeepArticlesChoice({
     if (!id || !shown) return null;
     const label = t('trackedStories.keepFor.label');
     return (
-        <View style={styles.line} testID={testID}>
+        <View style={[styles.line, grouped && styles.lineGrouped]} testID={testID}>
             <Text
                 maxFontSizeMultiplier={MAX_FONT_SCALE.content}
-                style={[styles.label, { color: colors.ink2 }]}
+                numberOfLines={grouped ? 2 : undefined}
+                style={[styles.label, grouped && styles.labelGrouped, { color: colors.ink2 }]}
                 importantForAccessibility="no"
                 accessibilityElementsHidden
             >
@@ -157,5 +161,8 @@ export default function KeepArticlesChoice({
 
 const styles = StyleSheet.create({
     line: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+    lineGrouped: { flexShrink: 1, justifyContent: 'flex-start', gap: 8 },
     label: { flexShrink: 1, fontSize: 15, lineHeight: 21, fontWeight: '600' },
+    // The words wrap long before the chip, which can shrink too, gives any width away.
+    labelGrouped: { flexShrink: 1000 },
 });

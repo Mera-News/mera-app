@@ -3,7 +3,7 @@
 // LOCAL member snapshots (a followed story is a topic; there is no server
 // archive anymore).
 
-import { buildTimeline, foldTimeline, type TimelineCard } from '@/components/custom/tracked-stories/merge-timeline';
+import { buildTimeline, filterTimeline, foldTimeline, type TimelineCard, type TimelineEntry } from '@/components/custom/tracked-stories/merge-timeline';
 import type { TrackedStoryMemberSnapshot } from '@/lib/database/models/TrackedStory';
 
 function local(
@@ -226,5 +226,60 @@ describe('foldTimeline', () => {
     it('carries the snapshot score onto the card', () => {
       expect(buildTimeline([local({ articleId: 'x', readingScore: 77 })])[0].readingScore).toBe(77);
     });
+  });
+});
+
+describe('filterTimeline', () => {
+  const card = (articleId: string, countryCode: string | undefined, publicationName: string | undefined, pubDateMs: number): TimelineCard => ({
+    articleId, title: articleId, countryCode, publicationName, pubDateMs,
+  });
+  // `folded`: one card for two copies, an Egyptian one in front of an older Israeli one.
+  const folded: TimelineEntry = { head: card('eg', 'EGY', 'Ahram', 9), copies: [card('il', 'ISR', 'Srugim', 3), card('il2', 'ISR', 'Maariv', 2)] };
+  const single: TimelineEntry = { head: card('one', 'ISR', 'Srugim', 5), copies: [] };
+  const bare: TimelineEntry = { head: card('bare', undefined, undefined, 7), copies: [] };
+  const world: TimelineEntry = { head: card('un', 'GLOBAL', 'UN News', 1), copies: [] };
+  const all = [folded, bare, single, world];
+  const none = { country: null, publication: null };
+  const heads = (entries: TimelineEntry[]) => entries.map((e) => e.head.articleId);
+
+  it('finds a match behind another copy, shows that copy and sorts by its date', () => {
+    const { entries } = filterTimeline(all, { country: 'ISR', publication: null });
+    expect(heads(entries)).toEqual(['one', 'il']);
+    // Removing this card must still remove every copy, the hidden one too.
+    expect(entries[1].copies.map((c) => c.articleId)).toEqual(['eg', 'il2']);
+  });
+
+  it('needs the country and the publication on the same copy', () => {
+    expect(heads(filterTimeline(all, { country: 'ISR', publication: 'Srugim' }).entries)).toEqual(['one', 'il']);
+    expect(filterTimeline(all, { country: 'ISR', publication: 'Ahram' }).entries).toEqual([]);
+  });
+
+  it('keeps the whole list, in its order, with nothing chosen', () => {
+    expect(filterTimeline(all, none).entries).toBe(all);
+  });
+
+  it('offers the most cards first and leaves out articles that name no country or publication', () => {
+    const { countries, publications } = filterTimeline(all, none);
+    expect(countries.map((o) => [o.value, o.count])).toEqual([['ISR', 2], ['EGY', 1], ['GLOBAL', 1]]);
+    expect(publications.map((o) => [o.value, o.count, o.countryCode])).toEqual([
+      ['Srugim', 2, 'ISR'], ['Ahram', 1, 'EGY'], ['Maariv', 1, 'ISR'], ['UN News', 1, 'GLOBAL'],
+    ]);
+  });
+
+  it('each list narrows the other, never itself', () => {
+    const byCountry = filterTimeline(all, { country: 'ISR', publication: null });
+    expect(byCountry.countries).toHaveLength(3);
+    expect(byCountry.publications.map((o) => o.value)).toEqual(['Srugim', 'Maariv']);
+    const byPublication = filterTimeline(all, { country: null, publication: 'Ahram' });
+    expect(byPublication.countries.map((o) => o.value)).toEqual(['EGY']);
+    expect(byPublication.publications).toHaveLength(4);
+  });
+
+  it('every count is the number of cards that choice shows', () => {
+    for (const start of [none, { country: 'ISR', publication: null }, { country: null, publication: 'Srugim' }]) {
+      const { countries, publications } = filterTimeline(all, start);
+      for (const o of countries) expect(filterTimeline(all, { ...start, country: o.value }).entries).toHaveLength(o.count);
+      for (const o of publications) expect(filterTimeline(all, { ...start, publication: o.value }).entries).toHaveLength(o.count);
+    }
   });
 });

@@ -5,6 +5,7 @@
 // is faked at flow/deps, where the sheets fake it too. The RN Modal spec is mocked (jest cannot parse it).
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import KeepArticlesChoice from '@/components/custom/sheets/KeepArticlesChoice';
 import { toastManager } from '@/lib/toast-manager';
@@ -114,4 +115,12 @@ it('a failed write puts the old value back', async () => {
     await waitFor(() => expect(error).toHaveBeenCalledTimes(1));
     expect(chip().props.accessibilityLabel).toBe('Keep articles for, Always');
     error.mockRestore();
+});
+
+it('keeps the label and the chip at the two ends of a follow sheet, and side by side where the host groups them', async () => {
+    const line = () => StyleSheet.flatten(screen.getByTestId('k').props.style);
+    const view = await render(<KeepArticlesChoice storyId="story-1" value="1w" testID="k" />);
+    expect(line()).toEqual({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 });
+    await view.rerender(<KeepArticlesChoice storyId="story-1" value="1w" grouped testID="k" />);
+    expect(line()).toMatchObject({ justifyContent: 'flex-start', gap: 8 });
 });

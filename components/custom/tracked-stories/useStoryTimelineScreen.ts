@@ -31,15 +31,19 @@ import { loadUserGeoLanguageContext, useUserGeoLanguageContext } from '@/lib/use
 import {
     buildTimeline,
     buildTimelineRows,
+    filterTimeline,
     foldTimeline,
     type TimelineCard,
     type TimelineEntry,
+    type TimelineFilter,
     type TimelineRow,
 } from './merge-timeline';
 import { readKeepFor, type StoryCheckGap, type StoryKeepFor } from '@/lib/tracking/story-keep';
 import logger from '@/lib/logger';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+const NO_FILTER: TimelineFilter = { country: null, publication: null };
 
 /** Cap on the quota-free per-article title lookups fired to backfill blank-title
  *  cards from pre-fix archives (Part E stopgap). */
@@ -143,6 +147,10 @@ export function useStoryTimelineScreen({
     const liveCtx = useUserGeoLanguageContext();
     const userCtx = liveCtx ?? loadedCtx;
     const entries = useMemo(() => foldTimeline(cards, userCtx), [cards, userCtx]);
+    // The reader's filter: this visit only, never stored or sent. `entries` stays the whole story.
+    const [filter, setFilter] = useState(NO_FILTER);
+    const filtered = useMemo(() => filterTimeline(entries, filter), [entries, filter]);
+    const isFiltered = entries.length > 0 && (!!filter.country || !!filter.publication);
     const [isLoading, setIsLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     // Why the list is empty, when it is not simply "no coverage yet". A load
@@ -382,7 +390,7 @@ export function useStoryTimelineScreen({
     // unticked (the wizard resets on open only).
     const exportRows = useMemo<ExportWizardRow[]>(
         () =>
-            entries
+            filtered.entries
                 .map((e) => e.head)
                 .filter((c) => !!c.articleId)
                 .map((c) => ({
@@ -390,14 +398,14 @@ export function useStoryTimelineScreen({
                     title: c.title,
                     language: c.languageCode,
                 })),
-        [entries],
+        [filtered],
     );
 
     const buildExport = useCallback(
         async (chosenIds: string[], options: ExportContentOptions, format: ExportFormat) => {
             const chosen = new Set(chosenIds);
             // Heads only: what the reader sees. A folded copy is not exported.
-            const members = entries.map((e) => e.head).filter((c) => chosen.has(c.articleId));
+            const members = filtered.entries.map((e) => e.head).filter((c) => chosen.has(c.articleId));
             // Links and notes live on the story's retention rows, not its
             // snapshots (see lib/story-export.ts). Local reads only, at most
             // one per member.
@@ -425,7 +433,7 @@ export function useStoryTimelineScreen({
                       options,
                   );
         },
-        [entries, headline, isLlmHeadline, t, appLanguage],
+        [filtered, headline, isLlmHeadline, t, appLanguage],
     );
 
     const handleExportFailed = useCallback(() => {
@@ -434,8 +442,10 @@ export function useStoryTimelineScreen({
 
     // Export reads `cards`, never these rows.
     const rows = useMemo<TimelineRow[]>(() => {
+        // Nothing matches: the empty state shows, not a lone "could not check" row.
+        if (isFiltered && filtered.entries.length === 0) return [];
         const now = Date.now();
-        return buildTimelineRows(entries, gaps, (pubDateMs) => {
+        return buildTimelineRows(filtered.entries, gaps, (pubDateMs) => {
             const days = calendarDaysAgo(pubDateMs, now);
             return days <= 0
                 ? t('common.today')
@@ -443,7 +453,7 @@ export function useStoryTimelineScreen({
                   ? t('common.yesterday')
                   : formatDayMonth(pubDateMs, appLanguage);
         });
-    }, [entries, gaps, t, appLanguage]);
+    }, [filtered, isFiltered, gaps, t, appLanguage]);
 
     return {
         headline,
@@ -452,6 +462,11 @@ export function useStoryTimelineScreen({
         stableClusterId,
         cards,
         entries,
+        filter,
+        setFilter,
+        clearFilter: () => setFilter(NO_FILTER),
+        filtered,
+        isFiltered,
         // An empty story is still loading while the sync that fills it runs.
         isLoading: isLoading || (syncing && cards.length === 0 && emptyReason === 'quiet'),
         refreshing,

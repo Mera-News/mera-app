@@ -187,3 +187,98 @@ it('opens on the copies it keeps: no article is swapped once the page is drawn',
   slow.mockRestore();
   expect(drawn).toEqual(['en']);
 });
+
+describe('the filter', () => {
+  const from = (id: string, ageMs: number, countryCode: string, publicationName: string, more: Partial<TrackedStoryMemberSnapshot> = {}) => ({
+    ...snap(id, ageMs), countryCode, publicationName, ...more,
+  });
+  /** Four cards: `il` and `eg` are copies of one story, `eg` in front. */
+  async function openStory() {
+    const story = await trackStory({
+      stableClusterId: null, articleId: 'one', title: 'Headline one', originSurface: 'feed',
+      topicText: 'harbour bridge repairs', keepFor: 'always', initialSnapshot: from('one', HOUR, 'ISR', 'Srugim'),
+    });
+    const others = [
+      from('eg', 2 * HOUR, 'EGY', 'Ahram', { storyKey: 'k', imageUrl: 'https://img.example/a.jpg' }),
+      from('il', 3 * HOUR, 'ISR', 'Maariv', { storyKey: 'k' }),
+      from('gb', 4 * HOUR, 'GBR', 'The Bridge'),
+      from('old', 9 * DAY, 'GBR', 'Old Post'),
+    ];
+    await applyUpdates(story.id, { newMemberIds: others.map((o) => o.articleId), newSnapshots: others });
+    await render(<StoryTimelineScreen trackedStoryId={story.id} onBack={() => {}} onDeleted={() => {}} />);
+    await screen.findByTestId('story-timeline-card-eg');
+    return story;
+  }
+  const press = (id: string) => act(async () => void (await fireEvent.press(screen.getByTestId(id))));
+  const pick = (name: string) => act(async () => void (await fireEvent.press(screen.getByLabelText(new RegExp(`^${name}, `)))));
+  const cards = () => screen.queryAllByTestId(/^story-timeline-card-[a-z]+$/).map((c) => c.props.testID.replace('story-timeline-card-', ''));
+  const meta = () => screen.getByTestId('story-timeline-meta');
+  const isOn = () => screen.getByTestId('story-filter-open', { includeHiddenElements: true }).props.accessibilityState.selected;
+
+  it('shows one country, says so under the title, and Clear brings the whole story back', async () => {
+    await openStory();
+    expect(isOn()).toBe(false);
+    expect(meta()).toHaveTextContent(/^Followed since .* · 4 articles/);
+
+    await press('story-filter-open');
+    expect(screen.getByLabelText('Israel, 2 articles')).toBeTruthy();
+    expect(screen.getByText('Show 4 articles')).toBeTruthy();
+    await pick('Israel');
+    // The Israeli copy stands in for the Egyptian one that led the card.
+    expect(cards()).toEqual(['one', 'il']);
+    expect(screen.getByText('Show 2 articles')).toBeTruthy();
+    expect(screen.queryByLabelText(/^The Bridge, /)).toBeNull();
+    await pick('Maariv');
+    expect(screen.getByText('Show 1 article')).toBeTruthy();
+    await press('story-filter-show');
+    expect(screen.queryByTestId('story-filter')).toBeNull();
+    expect(cards()).toEqual(['il']);
+    expect(meta()).toHaveTextContent('1 of 4 articles · Israel, Maariv');
+    expect(isOn()).toBe(true);
+
+    await press('story-filter-open');
+    await press('story-filter-clear');
+    expect(cards()).toEqual(['one', 'eg', 'gb', 'old']);
+    expect(meta()).toHaveTextContent(/^Followed since /);
+  });
+
+  it('a second tap takes a choice off, and a search finds a publication', async () => {
+    await openStory();
+    await press('story-filter-open');
+    await pick('United Kingdom');
+    expect(cards()).toEqual(['gb', 'old']);
+    await pick('United Kingdom');
+    expect(cards()).toHaveLength(4);
+    await act(async () => void (await fireEvent.changeText(screen.getByTestId('story-filter-search-field'), 'sru')));
+    expect(screen.getByText('No countries found')).toBeTruthy();
+    expect(screen.getByLabelText('Srugim, 1 article')).toBeTruthy();
+    expect(screen.queryByLabelText(/^Maariv, /)).toBeNull();
+  });
+
+  it('an empty result offers every article, and brings the whole story back', async () => {
+    await openStory();
+    await press('story-filter-open');
+    await pick('Old Post');
+    await press('story-filter-show');
+    expect(cards()).toEqual(['old']);
+    await openChoiceMenu('story-timeline-keep-for', STORY_KEEP_FOR_VALUES);
+    await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-1w'));
+    await fireEvent.press(await screen.findByTestId('story-timeline-keep-for-confirm-confirm'));
+    expect(await screen.findByText('No articles found')).toBeTruthy();
+    expect(meta()).toHaveTextContent('0 of 3 articles · Old Post');
+    await press('story-filter-show-all');
+    expect(cards()).toEqual(['one', 'eg', 'gb']);
+  });
+
+  it('removing a filtered card removes the copies it hides, and the export lists what is on screen', async () => {
+    const story = await openStory();
+    const { result } = await renderHook(() => useStoryTimelineScreen({ trackedStoryId: story.id, onBack: () => {}, onDeleted: () => {} }));
+    await act(async () => void result.current.onFocus());
+    await waitFor(() => expect(result.current.entries).toHaveLength(4));
+    await act(async () => result.current.setFilter({ country: null, publication: 'Maariv' }));
+    expect(result.current.exportRows.map((r) => r.id)).toEqual(['il']);
+    await act(async () => result.current.setConfirmRemove(result.current.filtered.entries[0]));
+    await act(async () => void (await result.current.handleConfirmRemove()));
+    expect((await getTrackedStoryById(story.id))?.memberSnapshots?.map((s) => s.articleId).sort()).toEqual(['gb', 'old', 'one']);
+  });
+});

@@ -19,12 +19,13 @@ import { formatDayMonth } from '@/lib/stats/visited-publications';
 import { useColors } from '@/lib/theme/tokens';
 import { timelineCardToArticle, type TimelineEntry } from './merge-timeline';
 import { type TimelineRow, useStoryTimelineScreen } from './useStoryTimelineScreen';
+import StoryFilterSheet, { useFilterNames } from './StoryFilterSheet';
 import WideNetNote from './WideNetNote';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ListRenderItem, RefreshControl, View } from 'react-native';
+import { FlatList, ListRenderItem, RefreshControl, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MERA_BUTTON_BAR_GAP, MERA_BUTTON_SIZE } from '@/lib/navigation/tab-bar';
@@ -69,6 +70,11 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         headlineLanguage,
         stableClusterId,
         entries,
+        filter,
+        setFilter,
+        clearFilter,
+        filtered,
+        isFiltered,
         isLoading,
         refreshing,
         emptyReason,
@@ -98,6 +104,11 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
     } = useStoryTimelineScreen({ trackedStoryId, onBack, onDeleted });
 
     const [noteOpen, setNoteOpen] = useState(false);
+    const [filterOpen, setFilterOpen] = useState(false);
+    const filterNames = useFilterNames(filter);
+    const listRef = useRef<FlatList<TimelineRow>>(null);
+    // A new list starts at its top: iOS keeps the old offset when a list gets shorter than it.
+    const toTop = () => listRef.current?.scrollToOffset({ offset: 0, animated: false });
 
     useFocusEffect(
         onFocus,
@@ -194,6 +205,22 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         <Box className="items-center justify-center py-20">
             <Spinner size="large" />
         </Box>
+    ) : isFiltered ? (
+        <Box className="items-center py-20 px-8" testID="story-timeline-no-match">
+            <Text style={{ color: colors.ink, fontSize: 17, lineHeight: 24, fontWeight: '600', textAlign: 'center' }}>
+                {t('sources.noArticlesFound')}
+            </Text>
+            <Pressable
+                testID="story-filter-show-all"
+                onPress={clearFilter}
+                accessibilityRole="button"
+                style={[styles.showAll, { borderColor: colors.line }]}
+            >
+                <Text style={{ color: colors.ink, fontSize: 15, lineHeight: 21, fontWeight: '600', textAlign: 'center' }}>
+                    {t('trackedStories.filter.showAll')}
+                </Text>
+            </Pressable>
+        </Box>
     ) : emptyReason === 'quiet' ? (
         nextNote
     ) : (
@@ -268,8 +295,11 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                             by Mera" here (owner); the Stories list carries the AI line, and
                             an export still labels AI headlines. Wraps, never truncates. */}
                         {followedSinceMs || entries.length > 0 ? (
-                            <Text size="xs" style={{ color: colors.ink3, marginTop: 2 }}>
-                                {[
+                            <Text size="xs" style={{ color: colors.ink3, marginTop: 2 }} testID="story-timeline-meta">
+                                {(isFiltered ? [
+                                    t('trackedStories.filter.shown', { shown: filtered.entries.length, count: entries.length }),
+                                    filterNames,
+                                ] : [
                                     followedSinceMs
                                         ? t('trackedStories.followedSince', {
                                               date: formatDayMonth(followedSinceMs, appLanguage),
@@ -277,7 +307,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                                         : null,
                                     entries.length > 0 ? t('trackedStories.articlesCount', { count: entries.length }) : null,
                                     newAtOpen > 0 ? t('trackedStories.updatesBadge', { count: newAtOpen }) : null,
-                                ]
+                                ])
                                     .filter(Boolean)
                                     .join(' · ')}
                             </Text>
@@ -296,13 +326,35 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                     </Pressable>
                 </HStack>
                 {/* Always shown, whatever the entry count (an empty story still has a setting). */}
-                <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+                <View style={styles.keepRow}>
                     <KeepArticlesChoice
                         storyId={trackedStoryId}
                         value={keepFor ?? undefined}
                         onChange={onKeepForChanged}
+                        grouped
                         testID="story-timeline-keep-for"
                     />
+                    {entries.length > 0 ? (
+                        <Pressable
+                            testID="story-filter-open"
+                            onPress={() => setFilterOpen(true)}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('trackedStories.filter.open')}
+                            accessibilityState={{ selected: isFiltered }}
+                            style={styles.filterButton}
+                        >
+                            <View
+                                style={[
+                                    styles.filterCircle,
+                                    isFiltered
+                                        ? { backgroundColor: colors.accent, borderColor: colors.accent }
+                                        : { backgroundColor: colors.surface, borderColor: colors.line },
+                                ]}
+                            >
+                                <MaterialIcons {...DECORATIVE_ICON_A11Y} name="filter-list" size={20} color={isFiltered ? colors.onAccent : colors.ink} />
+                            </View>
+                        </Pressable>
+                    ) : null}
                 </View>
                 <Appear show={noteOpen && entries.length > 0}>
                     <WideNetNote />
@@ -351,6 +403,23 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                 />
             </BottomSheet>
 
+            <StoryFilterSheet
+                visible={filterOpen}
+                onClose={() => setFilterOpen(false)}
+                filter={filter}
+                countries={filtered.countries}
+                publications={filtered.publications}
+                count={filtered.entries.length}
+                onChange={(next) => {
+                    toTop();
+                    setFilter(next);
+                }}
+                onClear={() => {
+                    if (isFiltered) toTop();
+                    clearFilter();
+                }}
+            />
+
             <ConfirmDialog
                 open={confirmDelete}
                 title={t('trackedStories.stopFollowingConfirmTitle')}
@@ -390,6 +459,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
 
             <View style={{ flex: 1 }}>
             <Animated.FlatList
+                ref={listRef}
                 // Rows below the first screen ask for their translation only
                 // when a scroll tick finds them on screen (lib/visibility-tick).
                 onScroll={scrollHandler}
@@ -423,5 +493,14 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
         </Box>
     );
 };
+
+const styles = StyleSheet.create({
+    // 44pt high for the filter's target, in the 42pt the 34pt chip and its 8pt gap take: nothing below moves.
+    keepRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44, marginTop: -5, marginBottom: 3, gap: 8, paddingStart: 16, paddingEnd: 11 },
+    // At the row's end also while the keep choice still draws nothing.
+    filterButton: { width: 44, height: 44, marginStart: 'auto', alignItems: 'center', justifyContent: 'center' },
+    filterCircle: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+    showAll: { minHeight: 44, marginTop: 16, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 22, borderWidth: 1, justifyContent: 'center' },
+});
 
 export default StoryTimelineScreen;

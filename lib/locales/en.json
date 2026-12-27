@@ -655,7 +655,20 @@
     },
     "checkGap": "Mera couldn't check between {{from}} and {{to}}",
     "addAsFactInstead": "Add as a fact instead",
-    "trendingThisYear": "Trending this year"
+    "trendingThisYear": "Trending this year",
+    "filter": {
+      "open": "Filter",
+      "search": "Search",
+      "countries": "Countries",
+      "noCountries": "No countries found",
+      "noPublications": "No publications found",
+      "clear": "Clear",
+      "show_one": "Show {{count}} article",
+      "show_other": "Show {{count}} articles",
+      "shown_one": "{{shown}} of {{count}} article",
+      "shown_other": "{{shown}} of {{count}} articles",
+      "showAll": "Show all articles"
+    }
   },
   "notificationCenter": {
     "empty": "You're all caught up",
