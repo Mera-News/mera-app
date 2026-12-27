@@ -64,7 +64,8 @@ const TabPages: React.FC<TabPagesProps> = ({
   tab,
   pages,
   renderPage,
-  onSearch,
+  group = '',
+  top,
   removablePage,
   onRemovePage,
   onReorderPages,
@@ -88,14 +89,15 @@ const TabPages: React.FC<TabPagesProps> = ({
     useCollapsibleHeader();
 
   const ids = useMemo(() => pages.map((p) => p.id), [pages]);
-  const [chosenId, setChosenId] = useState<PageId | null>(() => peekPendingPage(tab));
-  const lastIndexRef = useRef(0);
+  // Per group, so a side that is opened again shows the page it was left on.
+  const [chosen, setChosen] = useState<Readonly<Record<string, PageId | null>>>(() => ({ [group]: peekPendingPage(tab) }));
+  const lastIndexRef = useRef<Record<string, number>>({});
   // The page open when the reader moved a tab. With none picked yet the first page shows, and another
   // may just have become first. A ref: the saved order can render before a state set beside it.
-  const keptRef = useRef<PageId | null>(null);
-  const activeId = survivingPage(ids, chosenId ?? keptRef.current ?? ids[0] ?? null, lastIndexRef.current);
+  const keptRef = useRef<Record<string, PageId>>({});
+  const activeId = survivingPage(ids, chosen[group] ?? keptRef.current[group] ?? ids[0] ?? null, lastIndexRef.current[group] ?? 0);
   const index = activeId ? Math.max(0, ids.indexOf(activeId)) : 0;
-  lastIndexRef.current = index;
+  lastIndexRef.current[group] = index;
   // Explore's remove mode: × on the removable chips.
   const [removing, setRemoving] = useState(false);
   const canRemove = Boolean(removablePage && onRemovePage);
@@ -105,12 +107,22 @@ const TabPages: React.FC<TabPagesProps> = ({
 
   const select = useCallback(
     (id: PageId) => {
-      setChosenId(id);
+      setChosen((prev) => ({ ...prev, [group]: id }));
       reveal();
       resetScrollOrigin();
     },
-    [reveal, resetScrollOrigin],
+    [group, reveal, resetScrollOrigin],
   );
+
+  // Another set of pages: as on a page change, the header shows and its scroll starts again.
+  const shownGroup = useRef(group);
+  useEffect(() => {
+    if (shownGroup.current === group) return;
+    shownGroup.current = group;
+    setRemoving(false);
+    reveal();
+    resetScrollOrigin();
+  }, [group, reveal, resetScrollOrigin]);
 
   // The reader moved to another page (pill tap or swipe): a selection tick.
   // Requests from elsewhere land silently.
@@ -295,6 +307,8 @@ const TabPages: React.FC<TabPagesProps> = ({
     <View ref={rootRef} onLayout={measureRoot} style={styles.fill} testID={testID}>
       <View style={styles.fill}>
       <PagePager
+          // A new set of pages is not a slide between two of them.
+          key={group}
           index={index}
           count={ids.length}
           keyOf={(i) => ids[i]}
@@ -342,7 +356,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         >
           <PageStrip
             tabLabel={tabLabel}
-            pages={pages}
+            pages={pages.filter((p) => !p.hidden)}
             activeId={activeId}
             onSelect={pick}
             // World keeps a scrolling row (its countries can grow); a
@@ -352,8 +366,8 @@ const TabPages: React.FC<TabPagesProps> = ({
             progress={tabSwipeProgress(tab)}
             leading={leading}
             trailing={trailing}
-            onSearch={onSearch}
-            title={typeof title === 'function' ? title(activeId) : title}
+            top={top}
+            title={title}
             removing={removing}
             removable={canRemove ? removablePage : undefined}
             onLongPressPill={canRemove ? () => setRemoving(true) : undefined}
@@ -361,7 +375,7 @@ const TabPages: React.FC<TabPagesProps> = ({
             onReorder={
               onReorderPages
                 ? (next) => {
-                    keptRef.current = activeId;
+                    keptRef.current[group] = activeId;
                     onReorderPages(next);
                   }
                 : undefined

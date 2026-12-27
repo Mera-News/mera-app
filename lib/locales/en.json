@@ -532,7 +532,7 @@
     },
     "setup": {
       "sentence": "I read news from {blank}",
-      "field": "A publication or country"
+      "field": "A city or country"
     },
     "addPagesA11y": "Add pages to Explore",
     "pageRemoved": "Removed {{name}} from Explore",

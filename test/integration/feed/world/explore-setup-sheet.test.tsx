@@ -19,7 +19,7 @@ jest.mock('@/components/custom/sheets/TallSheet', () => {
 });
 jest.mock('@/components/custom/explore/explore-suggestions', () => ({
     ...jest.requireActual('@/components/custom/explore/explore-suggestions'),
-    useSuggestedPublications: () => [{ id: 'p2', name: 'NOS', countryCode: 'NLD' }],
+    useSuggestedPublications: (country: string | null) => (country ? [{ id: 'p2', name: 'NOS', countryCode: 'NLD' }] : []),
 }));
 jest.mock('@/components/custom/publication-preferences/SourcesList', () => () => null);
 
@@ -28,56 +28,57 @@ import type { DraftPage, ExploreDraft } from '@/components/custom/explore/explor
 
 beforeAll(initI18nEn);
 
-const PAGES: DraftPage[] = [
+const PLACES: DraftPage[] = [
     { kind: 'world', id: 'world', label: 'World' },
     { kind: 'country', id: 'country:NL', label: 'Netherlands', alpha2: 'NL' },
-    { kind: 'publication', id: 'pub:p1', label: 'Der Spiegel', pub: { publisherId: 'p1', rawName: 'Der Spiegel' } },
 ];
+const P1: DraftPage = { kind: 'publication', id: 'pub:p1', label: 'Der Spiegel', pub: { publisherId: 'p1', rawName: 'Der Spiegel' } };
+const P2: DraftPage = { kind: 'publication', id: 'pub:p2', label: 'NOS', pub: { publisherId: 'p2', rawName: 'NOS' } };
 
-it('a suggested publication + commits the draft so far and closes, like Done', async () => {
+const open = async (side: 'places' | 'publications', pages: DraftPage[]) => {
     const onDone = jest.fn<void, [ExploreDraft]>();
     await render(
-        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD', 'DEU']} tabs={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
+        <ExploreSetupSheet visible side={side} pages={pages} placeCountries={['NLD', 'DEU']} tabs={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
     );
+    return { onDone, ids: () => onDone.mock.calls[0][0].pages.map((p) => p.id) };
+};
+
+it("Places: a country's + keeps the sheet open, World stays, Done hands the draft over, no publication is offered", async () => {
+    const { onDone, ids } = await open('places', PLACES);
     expect(screen.getByTestId('explore-setup-sheet')).toBeTruthy();
     // No big hint; the field still has its spoken name.
     const blank = screen.getByTestId('explore-setup-field-input');
     expect(blank.props.placeholder).toBeUndefined();
-    expect(blank.props.accessibilityLabel).toContain('A publication or country');
+    expect(blank.props.accessibilityLabel).toContain('A city or country');
     expect(screen.queryByTestId('explore-setup-page-world-remove')).toBeNull();
-    await fireEvent.press(screen.getByTestId('explore-setup-page-pub:p1-remove'));
-    expect(screen.queryByTestId('explore-setup-page-pub:p1')).toBeNull();
+    expect(screen.queryByTestId('explore-setup-suggest-pub-p2-add')).toBeNull();
 
-    // DE: a place country with no page. NL has its page, so it is not offered. A country's + keeps the sheet open.
+    // DE: a place country with no page. NL has its page, so it is not offered.
     expect(screen.queryByTestId('explore-setup-suggest-country-NL')).toBeNull();
     await fireEvent.press(screen.getByTestId('explore-setup-suggest-country-DE-add'));
     expect(screen.getByTestId('explore-setup-page-country:DE')).toBeTruthy();
     expect(onDone).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByTestId('explore-setup-page-country:NL-remove'));
+    await fireEvent.press(screen.getByTestId('explore-setup-done'));
+    expect(ids()).toEqual(['world', 'country:DE']);
+});
 
-    // A publication looks like a country (a +, no star), and its + hands the whole draft over at once.
+it('Publications: a + commits the draft so far and closes, like Done, and no country is offered', async () => {
+    const { onDone, ids } = await open('publications', [P1]);
+    expect(screen.getByTestId('explore-setup-field-input').props.accessibilityLabel).toContain('A publication you read');
+    expect(screen.queryByTestId('explore-setup-suggest-country-DE')).toBeNull();
+    await fireEvent.press(screen.getByTestId('explore-setup-page-pub:p1-remove'));
+    expect(screen.queryByTestId('explore-setup-page-pub:p1')).toBeNull();
+    // A + and no star; it hands the whole draft over at once.
     expect(screen.queryByTestId('explore-setup-suggest-pub-p2-star')).toBeNull();
     await fireEvent.press(screen.getByTestId('explore-setup-suggest-pub-p2-add'));
     expect(onDone).toHaveBeenCalledTimes(1);
-    const draft = onDone.mock.calls[0][0];
-    expect(draft.pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'country:DE', 'pub:p2']);
-});
-
-it('Done hands the draft over', async () => {
-    const onDone = jest.fn<void, [ExploreDraft]>();
-    await render(
-        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD']} tabs={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
-    );
-    await fireEvent.press(screen.getByTestId('explore-setup-done'));
-    expect(onDone.mock.calls[0][0].pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'pub:p1']);
+    expect(ids()).toEqual(['pub:p2']);
 });
 
 it('a tab taken off with the minus is off the draft Done hands over', async () => {
-    const onDone = jest.fn<void, [ExploreDraft]>();
-    const pages: DraftPage[] = [PAGES[0], { kind: 'publication', id: 'pub:p2', label: 'NOS', pub: { publisherId: 'p2', rawName: 'NOS' } }];
-    await render(
-        <ExploreSetupSheet visible pages={pages} placeCountries={['NLD']} tabs={[{ publisherId: 'p2', rawName: 'NOS' }]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
-    );
+    const { ids } = await open('publications', [P1, P2]);
     await fireEvent.press(screen.getByTestId('explore-setup-page-pub:p2-remove'));
     await fireEvent.press(screen.getByTestId('explore-setup-done'));
-    expect(onDone.mock.calls[0][0].pages.map((p) => p.id)).toEqual(['world']);
+    expect(ids()).toEqual(['pub:p1']);
 });

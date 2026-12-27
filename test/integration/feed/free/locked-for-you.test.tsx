@@ -391,8 +391,8 @@ describe('the free version button on the locked screen', () => {
     expect(String((router.navigate as jest.Mock).mock.calls[0][0])).toContain('world');
   });
 
-  it('opens the first Explore tab of the stored order', async () => {
-    usePageOrderStore.setState({ stored: ['country:NL', 'world'] });
+  it('opens the first place of the stored order, never a publication', async () => {
+    usePageOrderStore.setState({ stored: ['pub:a', 'country:NL', 'world'] });
     setAccess('none', { eligible: true });
     const view = await render(<FeedPages />);
     await fireEvent.press(view.getByTestId('feed-locked-use-free'));

@@ -1,4 +1,4 @@
-// Explore's Top headlines / Latest title menu. Real: WorldPages, ScopeArticleList, PublicationArticleList and its
+// Explore's Top headlines / Latest menu, the start of a list. Real: WorldPages, ScopeArticleList, PublicationArticleList and its
 // country port, the publication-articles hook, ArticleService, Apollo and MSW. Faked at the edges: the pager
 // (TabPages renders the chosen page), the pages list, the choice chip (a row of buttons), reanimated, cards.
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -23,6 +23,10 @@ jest.mock('react-native-reanimated', () => {
 jest.mock('@/components/ui/bottom-sheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
 jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => null);
+jest.mock('@/components/custom/explore/ExploreSides', () => ({ onSelect }: any) => {
+    const { Pressable } = jest.requireActual('react-native');
+    return jest.requireActual('react').createElement(Pressable, { testID: 'page-pill-publications', onPress: () => onSelect('publications') });
+});
 jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => {
     const { Text } = jest.requireActual('react-native');
     const R = jest.requireActual('react');
@@ -48,20 +52,20 @@ jest.mock('@/components/custom/explore/use-explore-pages', () => {
         { kind: 'country', id: 'country:NL', world: { id: 'country:NL', scope: scope('country:NLD', 'NLD'), origin: 'browse' } },
         { kind: 'publication', id: 'pub:p1', pub: { publisherId: 'p1', rawName: 'Harbour Daily', sourceNames: ['Harbour Daily'] } },
     ];
-    return { useExplorePages: () => ({ pages, loaded: true, countries: [], followed: [], muted: [] }) };
+    return { useExplorePages: () => ({ pages, loaded: true, countries: [], tabs: [pages[2].pub], muted: [] }) };
 });
 jest.mock('@/components/custom/nav/TabPages', () => {
     const R = jest.requireActual('react');
     const { View, Pressable, Text } = jest.requireActual('react-native');
     return {
         __esModule: true,
-        default: function TabPagesMock({ pages, renderPage, title }: any) {
-            const [cur, setCur] = R.useState(pages[0].id);
-            const heading = typeof title === 'function' ? title(cur) : title;
+        default: function TabPagesMock({ pages, renderPage, top }: any) {
+            const [picked, setCur] = R.useState(pages[0].id);
+            const cur = pages.some((p: any) => p.id === picked) ? picked : pages[0].id;
             return R.createElement(
                 View,
                 null,
-                typeof heading === 'string' ? R.createElement(Text, { key: 'h', testID: 'plain-title' }, heading) : R.createElement(R.Fragment, { key: 'h' }, heading),
+                R.createElement(R.Fragment, { key: 'top' }, top),
                 ...pages.map((p: any) => R.createElement(Pressable, { key: p.id, testID: `go-${p.id}`, onPress: () => setCur(p.id) }, R.createElement(Text, null, p.id))),
                 R.createElement(R.Fragment, { key: cur }, renderPage({ pageId: cur, active: true, header: { headerHeight: 0, scrollHandler: () => {} } })),
             );
@@ -121,11 +125,16 @@ beforeEach(() => {
     );
 });
 
-it('World has no Latest, so its title stays plain', async () => {
+/** The publications are Explore's other side. */
+async function openPublication() {
+    await fireEvent.press(screen.getByTestId('page-pill-publications'));
+    await fireEvent.press(await screen.findByTestId('go-pub:p1'));
+}
+
+it('World has no Latest, so no menu starts its list', async () => {
     await render(<WorldPages />);
     await screen.findByTestId('go-world');
     expect(screen.queryByTestId('explore-sort-toggle')).toBeNull();
-    expect(screen.getByTestId('plain-title').props.children).toBe('Headlines');
 });
 
 it('one sort for every page: a country opens on Top headlines, Latest carries to the publication', async () => {
@@ -141,7 +150,7 @@ it('one sort for every page: a country opens on Top headlines, Latest carries to
     // World shows headlines meanwhile; the choice survives the swipe.
     await fireEvent.press(screen.getByTestId('go-world'));
     expect(screen.queryByTestId('explore-sort-toggle')).toBeNull();
-    await fireEvent.press(screen.getByTestId('go-pub:p1'));
+    await openPublication();
     await screen.findByTestId('row-newest-1');
     expect(sent[sent.length - 1]).toEqual({ op: 'GetArticlesForPublisher', vars: expect.objectContaining({ newsPublisherId: 'p1', order: 'NEWEST' }) });
     expect(screen.getByTestId('explore-sort-toggle').props.accessibilityValue.text).toBe('latest');
@@ -149,9 +158,9 @@ it('one sort for every page: a country opens on Top headlines, Latest carries to
 
 it('a publication page opens on Top headlines', async () => {
     await render(<WorldPages />);
-    await fireEvent.press(screen.getByTestId('go-pub:p1'));
+    await openPublication();
     await screen.findByTestId('row-top-1');
-    expect(sent[0]).toEqual({ op: 'GetArticlesForPublisher', vars: expect.objectContaining({ newsPublisherId: 'p1', order: 'TOP_HEADLINES' }) });
+    expect(sent[sent.length - 1]).toEqual({ op: 'GetArticlesForPublisher', vars: expect.objectContaining({ newsPublisherId: 'p1', order: 'TOP_HEADLINES' }) });
     expect(screen.getByTestId('explore-sort-toggle').props.accessibilityValue.text).toBe('headlines');
 });
 

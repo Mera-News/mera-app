@@ -1,7 +1,7 @@
 // You > Sources' list. With nothing typed it shows the host's own rows; once the reader types it shows the
 // publication search, every state named (too short, searching, failed, none), because a search that shows
 // nothing reads as broken. Sources also finds countries above the hits and opens pages. Nothing typed is stored.
-// Explore's setup sheet (host 'explore') searches publications AND countries with a `draft`: a country's +
+// Explore's setup sheet (host 'explore') searches with a `draft`, only what its `side` holds (places, or publications): a country's +
 // adds it to the draft, a publication's + adds its tab through `draft.add` (the sheet commits and closes),
 // and whatever is already a tab keeps its row with the minus, never a star (owner: a row that vanished on its +
 // read as not added). With town tabs on, Explore also searches towns; what is typed goes to the place search and
@@ -19,6 +19,7 @@ import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import type { PublisherSearchHit } from '@/lib/generated/graphql-types';
 import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
+import type { ExploreSide } from '@/lib/navigation/page-order';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
 import { searchTownsResult } from '@/lib/explore/place-pages';
 import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
@@ -62,6 +63,7 @@ export type SourcesHost = 'settings' | 'explore';
 /** Explore's draft: publication tabs through `isTab` / `add` / `remove`, countries through `hasCountry` /
  *  `addCountry` / `removeCountry` (alpha-2). */
 export interface ExploreSourcesDraft {
+    readonly side: ExploreSide;
     readonly isTab: (publisherId: string) => boolean;
     readonly remove: (publisherId: string) => void;
     readonly add: (pub: FollowablePublication) => void;
@@ -100,8 +102,10 @@ export default function SourcesList({
     const [searched, setSearched] = useState(false);
     const [failed, setFailed] = useState(false);
     const [attempt, setAttempt] = useState(0);
+    const wantsPublications = draft?.side !== 'places';
+    const wantsPlaces = draft?.side !== 'publications';
     useEffect(() => {
-        if (trimmed.length < MIN_QUERY_LENGTH) {
+        if (!wantsPublications || trimmed.length < MIN_QUERY_LENGTH) {
             setResults([]);
             setSearched(false);
             setFailed(false);
@@ -129,9 +133,9 @@ export default function SourcesList({
         return () => {
             cancelled = true;
         };
-    }, [trimmed, attempt]);
+    }, [trimmed, attempt, wantsPublications]);
 
-    const wantsTowns = PLACE_TABS_ENABLED && explore && !!draft && trimmed.length >= MIN_QUERY_LENGTH;
+    const wantsTowns = PLACE_TABS_ENABLED && explore && !!draft && wantsPlaces && trimmed.length >= MIN_QUERY_LENGTH;
     // The answer and what it answered; null towns: the search failed.
     const [townSearch, setTownSearch] = useState<{ query: string; towns: readonly ExplorePlace[] | null } | null>(null);
     useEffect(() => {
@@ -150,8 +154,8 @@ export default function SourcesList({
     const townHits = (townAnswer?.towns ?? []).slice(0, TOWN_CAP);
 
     const countryHits = useMemo(
-        () => (trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
-        [trimmed, appLanguage],
+        () => (wantsPlaces && trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
+        [wantsPlaces, trimmed, appLanguage],
     );
     const help = <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} />;
 
@@ -216,10 +220,13 @@ export default function SourcesList({
     }
 
     const tooShort = trimmed.length < MIN_QUERY_LENGTH;
+    // Places alone: the town search is the only one to wait for.
+    const busy = searching || (!wantsPublications && wantsTowns && !townAnswer);
+    const answered = searched || !wantsPublications;
     return (
         <VStack space="sm">
             {tooShort ? <Text size="sm" className="text-ink-2">{t('subscriptions.searchTooShort')}</Text> : null}
-            {!tooShort && searching ? (
+            {!tooShort && busy ? (
                 <HStack space="sm" className="items-center">
                     <Spinner size="small" />
                     <Text size="sm" className="text-ink-2">{t('subscriptions.searchInFlight')}</Text>
@@ -236,8 +243,8 @@ export default function SourcesList({
                     </View>
                 </VStack>
             ) : null}
-            {!failed && !searching && searched && results.length === 0 && countryHits.length === 0 && townHits.length === 0 && (!wantsTowns || townAnswer?.towns) ? (
-                <Text size="sm" className="text-ink-2">{t('subscriptions.searchNoResults')}</Text>
+            {!tooShort && !failed && !busy && answered && results.length === 0 && countryHits.length === 0 && townHits.length === 0 && (!wantsTowns || townAnswer?.towns) ? (
+                <Text size="sm" className="text-ink-2">{t(wantsPublications ? 'subscriptions.searchNoResults' : 'onboarding.v2.country.townNoMatch')}</Text>
             ) : null}
             {tooShort ? null : (
                 <View>

@@ -42,6 +42,8 @@ interface Held {
 
 interface ChipDragOptions {
   readonly ids: readonly PageId[];
+  /** How many tabs at the start stay there: not lifted, and nothing lands before them. */
+  readonly fixed: number;
   readonly onLift?: (id: PageId) => void;
   /** Absent: nothing can be dragged. */
   readonly onReorder?: (ids: PageId[]) => void;
@@ -54,10 +56,10 @@ interface ChipDragOptions {
   readonly content: SharedValue<number>;
 }
 
-export function useChipDrag({ ids, onLift, onReorder, onDrop, scrollRef, scrollX, viewport, content }: ChipDragOptions) {
+export function useChipDrag({ ids, fixed, onLift, onReorder, onDrop, scrollRef, scrollX, viewport, content }: ChipDragOptions) {
   const motion = useMotionAllowed();
   const rtl = I18nManager.isRTL;
-  const enabled = !!onReorder && ids.length > 1;
+  const enabled = !!onReorder && ids.length > fixed + 1;
   const [drag, setDrag] = useState<{ id: PageId; order: readonly PageId[] } | null>(null);
   const frames = useSharedValue<readonly ChipFrame[]>([]);
   const held = useSharedValue<Held | null>(null);
@@ -85,11 +87,11 @@ export function useChipDrag({ ids, onLift, onReorder, onDrop, scrollRef, scrollX
     if (!h) return;
     const dx = moved.get() + scrollX.get() - h.scroll;
     left.set(h.frames[h.from].x + dx);
-    const to = dropIndex(h.frames, h.from, dx, rtl);
+    const to = Math.max(fixed, dropIndex(h.frames, h.from, dx, rtl));
     if (to === h.to) return;
     held.set({ ...h, to });
     runOnJS(shift)(h.from, to);
-  }, [held, moved, scrollX, left, rtl, shift]);
+  }, [held, moved, scrollX, left, rtl, shift, fixed]);
 
   const scrollAtEdge = useFrameCallback(
     useCallback(
@@ -135,11 +137,11 @@ export function useChipDrag({ ids, onLift, onReorder, onDrop, scrollRef, scrollX
         .activateAfterLongPress(LONG_PRESS_MS)
         // The + chip and the gaps keep their own touches.
         .onTouchesDown((e, manager) => {
-          if (chipAt(frames.get(), e.allTouches[0].x) < 0) manager.fail();
+          if (chipAt(frames.get(), e.allTouches[0].x) < fixed) manager.fail();
         })
         .onStart((e) => {
           const from = chipAt(frames.get(), e.x);
-          if (from < 0) return;
+          if (from < fixed) return;
           held.set({ frames: frames.get(), from, to: from, scroll: scrollX.get(), finger: e.x - scrollX.get() });
           moved.set(0);
           left.set(frames.get()[from].x);
@@ -166,7 +168,7 @@ export function useChipDrag({ ids, onLift, onReorder, onDrop, scrollRef, scrollX
             }),
           );
         }),
-    [enabled, motion, rtl, frames, held, moved, left, width, scale, scrollX, follow, lift, shift, drop],
+    [enabled, fixed, motion, rtl, frames, held, moved, left, width, scale, scrollX, follow, lift, shift, drop],
   );
 
   // The copy sits at the row's reading start: its left edge there is 0, or the far side right to left.

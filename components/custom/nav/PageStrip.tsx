@@ -7,10 +7,10 @@
 //    header size, centred in the MEASURED space the side slots leave (owner:
 //    the original pills, restored). All names show when they fit, else the
 //    selected one's; the fill rides the pager's `progress`.
-//  - `scroll` (Explore): TWO rows. The top row carries the title (the open
-//    page's), then search at the end; the pages sit below it as CHIPS (board
+//  - `scroll` (Explore): TWO rows. The top row is the caller's (`top`: Explore's
+//    two sides and search); the pages sit below it as CHIPS (board
 //    35-app-world: 15pt on a 1pt line edge, the open one filled in ink; a
-//    country has its flag, a publication a newspaper glyph), never text tabs,
+//    country has its flag, a town a place glyph), never text tabs,
 //    in one scrolling row that fades by distance from either screen edge, per
 //    chip on the UI thread (no JS per scroll frame). A + chip ends the row
 //    (the setup sheet). A long press shows × on every removable chip and,
@@ -107,11 +107,10 @@ interface PageStripProps {
   readonly pages: readonly PagePill[];
   readonly activeId: PageId;
   readonly onSelect: (id: PageId) => void;
-  /** World: the search button, at the top row's end. */
-  readonly onSearch?: () => void;
-  /** `scroll` only: the top row's title (the open page's). A node (Explore's
-   *  sort menu) sits in the same slot and must style itself. */
-  readonly title?: React.ReactNode;
+  /** `scroll` only: the row over the chips. */
+  readonly top?: React.ReactNode;
+  /** `title` only: the heading, else the tab's name. */
+  readonly title?: string;
   /** Default `scroll`. */
   readonly variant?: 'segmented' | 'scroll' | 'title';
   /** `segmented`: the track spans the row (Library). */
@@ -136,7 +135,7 @@ interface PageStripProps {
   readonly onAdd?: () => void;
   /** Setup: every removable chip carries × after its name, always. */
   readonly inlineRemove?: boolean;
-  /** Search and + are drawn only: not pressable, not read. */
+  /** The top row and + are drawn only: not pressable, not read. */
   readonly picture?: boolean;
 }
 
@@ -164,6 +163,8 @@ interface PillProps {
   readonly inline?: boolean;
   /** `inline`: how long after the row's change the chip comes in. */
   readonly delay?: number;
+  /** How many chips before it never move. */
+  readonly fixed: number;
   /** Set on a chip that can be dragged: one place earlier or later (VoiceOver). */
   readonly onMove?: (id: PageId, by: -1 | 1) => void;
   /** `gap`: held, so its place stays empty; `room`: another chip is; `held`: the copy under the finger. */
@@ -234,6 +235,7 @@ const Pill: React.FC<PillProps> = ({
   removing = false,
   inline = false,
   delay = 0,
+  fixed,
   onMove,
   drag,
 }) => {
@@ -307,7 +309,7 @@ const Pill: React.FC<PillProps> = ({
 
   const removeLabel = t('nav.arrange.removeA11y', { name: pill.a11yLabel ?? pill.label });
   const actions = [
-    ...(onMove && position > 1 ? [{ name: 'earlier', label: t('nav.arrange.moveEarlier') }] : []),
+    ...(onMove && position > fixed + 1 ? [{ name: 'earlier', label: t('nav.arrange.moveEarlier') }] : []),
     ...(onMove && position < count ? [{ name: 'later', label: t('nav.arrange.moveLater') }] : []),
     ...(onRemove ? [{ name: 'remove', label: removeLabel }] : []),
   ];
@@ -388,8 +390,8 @@ const Pill: React.FC<PillProps> = ({
   );
 };
 
-/** World's search: the same ring as the ? beside it. */
-const SearchButton: React.FC<{ readonly onPress: () => void }> = ({ onPress }) => {
+/** Explore's search, the `trailing` of its top row. */
+export const SearchButton: React.FC<{ readonly onPress: () => void }> = ({ onPress }) => {
   const { t } = useTranslation();
   return <RingButton icon="search" onPress={onPress} label={t('world.search.placeholder')} testID="page-strip-search" />;
 };
@@ -399,7 +401,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   pages,
   activeId,
   onSelect,
-  onSearch,
+  top,
   title,
   variant = 'scroll',
   leading,
@@ -458,7 +460,9 @@ const PageStrip: React.FC<PageStripProps> = ({
     },
     [show],
   );
-  const chipDrag = useChipDrag({ ids, onLift: onLongPressPill, onReorder, onDrop: show, scrollRef, scrollX, viewport, content });
+  // The chips that never move, at the row's start.
+  const fixed = pages[0]?.fixed ? 1 : 0;
+  const chipDrag = useChipDrag({ ids, fixed, onLift: onLongPressPill, onReorder, onDrop: show, scrollRef, scrollX, viewport, content });
   const { frames, heldId } = chipDrag;
   // The chips' places in the drawn order, for the drag: again after every render, because removing the
   // last chip moves no other and so reports no layout.
@@ -514,7 +518,8 @@ const PageStrip: React.FC<PageStripProps> = ({
         removing={removing}
         inline={inlineRemove}
         delay={arriving.indexOf(id) * ARRIVE_STEP_MS}
-        onMove={onMove}
+        onMove={i < fixed ? undefined : onMove}
+        fixed={fixed}
         drag={drag}
       />
     );
@@ -560,28 +565,7 @@ const PageStrip: React.FC<PageStripProps> = ({
     );
     return (
       <View pointerEvents="box-none" testID="page-strip">
-        {title || onSearch ? (
-        <View style={styles.row} pointerEvents="box-none">
-          {typeof title === 'string' && title ? (
-            <Text
-              numberOfLines={1}
-              // The tracks' label style (15.5pt, chrome text-scale tier).
-              maxFontSizeMultiplier={MAX_FONT_SCALE.chrome}
-              accessibilityRole="header"
-              style={[styles.title, { color: colors.ink }]}
-              testID="page-strip-title"
-            >
-              {title}
-            </Text>
-          ) : title ? (
-            <View style={styles.titleSlot}>{title}</View>
-          ) : null}
-          <View style={styles.spacer} />
-          {onSearch ? (
-            drawn ? <View {...drawn}><SearchButton onPress={onSearch} /></View> : <SearchButton onPress={onSearch} />
-          ) : null}
-        </View>
-        ) : null}
+        {top && drawn ? <View {...drawn}>{top}</View> : top}
         <View style={[styles.pillRow, styles.fullBleed]} pointerEvents="box-none">
           <Animated.ScrollView
             ref={scrollRef}
@@ -659,16 +643,6 @@ const styles = StyleSheet.create({
   // 1pt edge each side, in a frame 5pt taller each side. The row is that
   // whole frame: a horizontal scroller clips anything taller (it cut the ✎).
   pillRow: { height: PILL_HEIGHT + 2 * CHIP_EDGE_PX + 2 * PILL_FRAME_PAD },
-  // The title starts on the pills' 16pt line.
-  title: {
-    fontSize: 15.5,
-    lineHeight: 21,
-    marginStart: ROW_START - HEADER_SIDE_PAD,
-    marginEnd: 8,
-    fontWeight: '700',
-    flexShrink: 1,
-  },
-  titleSlot: { marginStart: ROW_START - HEADER_SIDE_PAD, marginEnd: 8, flexShrink: 1 },
   // A one-page tab's heading: on the pages' side inset, set with its leading
   // (28/38, over the 1.35x floor), inside the fixed row.
   heading: {
@@ -678,7 +652,6 @@ const styles = StyleSheet.create({
     marginStart: ROW_START - HEADER_SIDE_PAD,
     flexShrink: 1,
   },
-  spacer: { flex: 1 },
   sideSlot: { width: SIDE_SLOT, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   fullBleed: { marginHorizontal: -HEADER_SIDE_PAD },
   rowPad: { paddingHorizontal: ROW_START },

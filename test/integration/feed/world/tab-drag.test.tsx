@@ -8,7 +8,7 @@ import { GestureHandlerRootView, State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 import { getSetting } from '@/lib/database/services/setting-service';
-import { addPublicationTab } from '@/lib/explore/publication-tabs';
+import { removeWorldCountry } from '@/lib/explore/world-pages';
 import { hapticLight } from '@/lib/haptics';
 import { resetPageOrders, usePageOrderStore, WORLD_ORDER_SETTING_KEY } from '@/lib/navigation/page-order';
 import { toastManager } from '@/lib/toast-manager';
@@ -59,6 +59,7 @@ jest.mock('@/lib/explore/world-pages', () => {
         { id: 'world', scope: { id: 'world', kind: 'world', label: '' }, origin: 'world' },
         country('country:NL', 'NLD', 'Netherlands'),
         country('country:FR', 'FRA', 'France'),
+        country('country:BE', 'BEL', 'Belgium'),
     ];
     const countries: string[] = [];
     return { useWorldPages: () => ({ pages, loaded: true, countries }), addWorldCountry: jest.fn(), removeWorldCountry: jest.fn() };
@@ -79,7 +80,7 @@ jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
 
 import { WorldPages } from '@/components/custom/world/WorldPages';
 
-const IDS = ['world', 'country:NL', 'country:FR', 'pub:a'];
+const IDS = ['world', 'country:NL', 'country:FR', 'country:BE'];
 const WIDTH = 100;
 const at = (i: number) => 14 + i * (WIDTH + 8);
 const hidden = { includeHiddenElements: true } as const;
@@ -123,7 +124,6 @@ beforeAll(initI18nEn);
 beforeEach(async () => {
     mockMounts.length = 0;
     resetPageOrders();
-    await addPublicationTab({ publisherId: 'a', rawName: 'Alpha' });
     await render(
         <GestureHandlerRootView>
             <WorldPages />
@@ -136,8 +136,8 @@ beforeEach(async () => {
 it('a drag moves the tab and saves the order; the open page stays open and is not loaded again', async () => {
     expect(grips()).toBe(0);
     await drag(2, -300);
-    expect(drawn()).toEqual(['country:FR', 'world', 'country:NL', 'pub:a']);
-    expect(usePageOrderStore.getState().stored).toEqual(['country:FR', 'world', 'country:NL', 'pub:a']);
+    expect(drawn()).toEqual(['country:FR', 'world', 'country:NL', 'country:BE']);
+    expect(usePageOrderStore.getState().stored).toEqual(['country:FR', 'world', 'country:NL', 'country:BE']);
     await waitFor(async () => expect(JSON.parse((await getSetting(WORLD_ORDER_SETTING_KEY)) ?? '[]')[0]).toBe('country:FR'));
     expect(hapticLight).toHaveBeenCalledTimes(1);
     expect(pill('world').props.accessibilityState).toMatchObject({ selected: true });
@@ -148,7 +148,7 @@ it('a drag moves the tab and saves the order; the open page stays open and is no
     expect(grips()).toBe(4);
     await measure();
     await drag(1, 5000);
-    expect(usePageOrderStore.getState().stored).toEqual(['country:FR', 'country:NL', 'pub:a', 'world']);
+    expect(usePageOrderStore.getState().stored).toEqual(['country:FR', 'country:NL', 'country:BE', 'world']);
     expect(mockMounts.filter((id) => id === 'world')).toHaveLength(1);
 
     // A tap elsewhere ends it.
@@ -170,9 +170,9 @@ it('a hold without moving shows × and the grips, changes no width and saves not
     expect(StyleSheet.flatten(screen.getByTestId('page-pill-country:NL-grip', hidden).props.style)).toMatchObject({ position: 'absolute' });
 
     const toast = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => undefined);
-    await fireEvent.press(screen.getByTestId('page-pill-pub:a-remove'));
-    await waitFor(() => expect(drawn()).toEqual(IDS.slice(0, 3)));
+    await fireEvent.press(screen.getByTestId('page-pill-country:BE-remove'));
     await waitFor(() => expect(toast).toHaveBeenCalled());
+    expect(removeWorldCountry).toHaveBeenCalledWith('BE');
     toast.mockRestore();
 });
 
@@ -193,10 +193,10 @@ it('screen readers move a tab earlier and later, and remove it', async () => {
     const names = (id: string) => pill(id).props.accessibilityActions.map((a: { name: string }) => a.name);
     expect(names('world')).toEqual(['later']);
     expect(names('country:NL')).toEqual(['earlier', 'later', 'remove']);
-    expect(names('pub:a')).toEqual(['earlier', 'remove']);
+    expect(names('country:BE')).toEqual(['earlier', 'remove']);
     expect(pill('country:NL').props.accessibilityActions[0].label).toBe('Move earlier');
     await fireEvent(pill('country:NL'), 'accessibilityAction', { nativeEvent: { actionName: 'earlier' } });
-    expect(usePageOrderStore.getState().stored).toEqual(['country:NL', 'world', 'country:FR', 'pub:a']);
+    expect(usePageOrderStore.getState().stored).toEqual(['country:NL', 'world', 'country:FR', 'country:BE']);
     await fireEvent(pill('country:NL'), 'accessibilityAction', { nativeEvent: { actionName: 'later' } });
     expect(usePageOrderStore.getState().stored).toEqual(IDS);
 });
@@ -215,10 +215,10 @@ it('a drop past the edge scrolls the row just enough to show the whole tab; one 
 });
 
 it('a long name is cut to leave the next tab showing; the full name is still read', async () => {
-    const chip = StyleSheet.flatten(screen.getByTestId('page-pill-pub:a-chip', hidden).props.style);
+    const chip = StyleSheet.flatten(screen.getByTestId('page-pill-country:BE-chip', hidden).props.style);
     // Row 390, less the inset (14), the gap (8) and 48 of the next tab.
     expect(chip.maxWidth).toBe(320);
-    expect(screen.getByText('Alpha', hidden).props.numberOfLines).toBe(1);
-    expect(StyleSheet.flatten(screen.getByText('Alpha', hidden).parent!.props.style)).toMatchObject({ flexShrink: 1 });
-    expect(pill('pub:a').props.accessibilityLabel).toContain('Alpha');
+    expect(screen.getByText('Belgium', hidden).props.numberOfLines).toBe(1);
+    expect(StyleSheet.flatten(screen.getByText('Belgium', hidden).parent!.props.style)).toMatchObject({ flexShrink: 1 });
+    expect(pill('country:BE').props.accessibilityLabel).toContain('Belgium');
 });

@@ -193,6 +193,7 @@ describe('You > Sources, more', () => {
 
 describe('explore host', () => {
     const exploreDraft = (tab = false) => ({
+        side: 'publications' as const,
         isTab: jest.fn(() => tab),
         remove: jest.fn(),
         hasCountry: () => false,

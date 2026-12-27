@@ -109,6 +109,23 @@ export function placeTab(order: readonly string[], id: string): string[] {
   return [...order.slice(0, at), id, ...order.slice(at)];
 }
 
+/** Explore's two sides, each with its own row of tabs. The one stored order holds both. */
+export type ExploreSide = 'places' | 'publications';
+
+/** The Publications side's first page: every publication's news together. Never stored in the order. */
+export const ALL_PUBLICATIONS_PAGE = 'pub:all' satisfies PublicationPageId;
+
+export function sideOfPage(id: string): ExploreSide {
+  return id.startsWith('pub:') ? 'publications' : 'places';
+}
+
+/** The order to store once one side's tabs are `ids`: the other side's keep theirs. */
+export function withSideOrder(stored: readonly string[] | null, side: ExploreSide, ids: readonly string[]): string[] {
+  const own = ids.filter((id) => id !== ALL_PUBLICATIONS_PAGE);
+  const other = (stored ?? []).filter((id) => sideOfPage(id) !== side);
+  return side === 'places' ? [...own, ...other] : [...other, ...own];
+}
+
 /** Move the item at `from` to position `to`. */
 export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
   if (from === to || from < 0 || from >= list.length) return [...list];

@@ -44,6 +44,7 @@ jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
 // The country pages' sort chip (page-sort.test.tsx covers it).
 jest.mock('@/components/custom/nav/InlineChoiceChip', () => () => null);
 jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => null);
+jest.mock('@/components/custom/explore/ExploreSides', () => () => null);
 jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => ({ ArticleStandaloneCompactCard: () => null }));
 let mockCountries: string[] = [];
 jest.mock('@/lib/explore/world-pages', () => {
@@ -55,6 +56,7 @@ jest.mock('@/lib/explore/world-pages', () => {
     return { useWorldPages: () => ({ pages, loaded: true, countries: mockCountries }), addWorldCountry: jest.fn(), removeWorldCountry: jest.fn() };
 });
 jest.mock('@/lib/navigation/page-order', () => ({
+    ...jest.requireActual('@/lib/navigation/page-order'),
     setWorldPageOrder: jest.fn(),
     usePageOrderStore: (sel: (s: { stored: null }) => unknown) => sel({ stored: null }),
     applyPageOrder: (_stored: unknown, ids: string[]) => ids,

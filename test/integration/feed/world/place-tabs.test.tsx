@@ -261,27 +261,23 @@ it('a country-sized town is offered as the country only', async () => {
     expect(screen.queryByTestId('sources-place-0')).toBeNull();
 });
 
-it('a failed place search leaves countries and publications showing', async () => {
+it('a failed place search leaves the countries showing, and Places never asks for a publication', async () => {
     failSearch = true;
+    const publishers = jest.fn();
     server.use(
-        graphql.query('SearchPublishers', () =>
-            HttpResponse.json({
-                data: {
-                    searchPublishers: {
-                        __typename: 'SearchPublishersResponse',
-                        publishers: [{ __typename: 'PublisherSearchHit', _id: 'p1', name: 'Dutch Daily', country_code: 'NLD', subscription_uri: null }],
-                        pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 20 },
-                    },
-                },
-            }),
-        ),
+        graphql.query('SearchPublishers', () => {
+            publishers();
+            return undefined;
+        }),
     );
     await render(<WorldPages />);
     await openSheet();
     await type('Netherland');
-    await waitFor(() => expect(screen.getByTestId('sources-hit-p1')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Search is unavailable right now')).toBeTruthy());
+    expect(screen.getByTestId('sources-country-NLD')).toBeTruthy();
     expect(searches).toEqual(['Netherland']);
     expect(screen.queryByTestId('sources-place-0')).toBeNull();
+    expect(publishers).not.toHaveBeenCalled();
 });
 
 it('a town never reaches a log, a testID or the publication name lookup', async () => {
@@ -375,7 +371,6 @@ it('switch off: Done in the sheet keeps where the towns were', async () => {
 });
 
 it('a failed town search says so, and old towns never show for a new query', async () => {
-    server.use(graphql.query('SearchPublishers', () => HttpResponse.json({ data: { searchPublishers: { __typename: 'SearchPublishersResponse', publishers: [], pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 20 } } } })));
     await render(<WorldPages />);
     await openSheet();
     await type('Deven');
@@ -384,7 +379,7 @@ it('a failed town search says so, and old towns never show for a new query', asy
     await type('Qqqq');
     await waitFor(() => expect(screen.getByText('Search is unavailable right now')).toBeTruthy());
     expect(screen.queryByTestId('sources-place-0')).toBeNull();
-    expect(screen.queryByText("We don't have this publisher yet")).toBeNull();
+    expect(screen.queryByText('No place found')).toBeNull();
 });
 
 it('a region named like its town says so on its tab; one twinned across a border reads with its country', async () => {

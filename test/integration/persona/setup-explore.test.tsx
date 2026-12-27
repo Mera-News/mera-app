@@ -186,17 +186,18 @@ it('a chip and its x take one tap with the keyboard up', async () => {
   expect(screen.getByTestId('page-strip-scroll').props.keyboardShouldPersistTaps).toBe('handled');
 });
 
-it('turning into the page asks nothing again, drops × and shows the title', async () => {
+it('turning into the page asks nothing again, drops × and shows the two sides', async () => {
   const onSettled = jest.fn();
   const view = await draw(ui('country:NL', onSettled));
   await waitFor(() => expect(onSettled).toHaveBeenCalled());
-  expect(screen.queryByText('Headlines')).toBeNull();
+  expect(screen.queryByText('Places')).toBeNull();
   const list = screen.getByTestId('explore-list');
   await view.rerender(ui('country:NL', onSettled, true));
   expect(screen.getByTestId('explore-list')).toBe(list);
   expect(StyleSheet.flatten(list.props.contentContainerStyle)).toMatchObject({ paddingHorizontal: 14 });
   expect(screen.queryByTestId('page-pill-country:NL-remove')).toBeNull();
-  expect(screen.getByRole('header', { name: 'Headlines' })).toBeTruthy();
+  // A picture of Explore's switch: seen, not read out or pressed.
+  expect(screen.getAllByText('Places', { includeHiddenElements: true }).length).toBeGreaterThan(0);
   expect(lists()).toHaveLength(1);
   expect(onSettled).toHaveBeenCalledTimes(1);
 });

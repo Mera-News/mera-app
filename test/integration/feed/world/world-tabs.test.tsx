@@ -46,16 +46,22 @@ jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => {
     return jest.requireActual('react').createElement(View, { testID: 'sheet' });
 });
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
+jest.mock('@/components/custom/explore/AllPublicationsList', () => () => null);
+jest.mock('@/components/custom/explore/ExploreSides', () => ({ onSelect }: any) => {
+    const { Pressable } = jest.requireActual('react-native');
+    return jest.requireActual('react').createElement(Pressable, { testID: 'page-pill-publications', onPress: () => onSelect('publications') });
+});
 jest.mock('@/components/custom/nav/PageStrip', () => ({ __esModule: true, default: () => null, HEADER_SIDE_PAD: 0 }));
 jest.mock('@/components/custom/nav/TabPages', () => {
     const R = jest.requireActual('react');
     const { View, Pressable } = jest.requireActual('react-native');
     return {
         __esModule: true,
-        default: ({ pages, renderPage, onAddPages, onRemovePage }: any) =>
+        default: ({ pages, renderPage, onAddPages, onRemovePage, top }: any) =>
             R.createElement(
                 View,
                 null,
+                top,
                 R.createElement(Pressable, { testID: 'add', onPress: onAddPages }),
                 ...pages.map((p: any) =>
                     R.createElement(
@@ -91,8 +97,9 @@ it('waits for the tabs, then × and Undo leave the order as it was shown', async
 
     mockRead = true;
     await view.rerender(<WorldPages />);
+    await waitFor(() => expect(mockLists['country:NLD'].enabled).toBe(true));
+    await fireEvent.press(screen.getByTestId('page-pill-publications'));
     await waitFor(() => expect(mockLists.a).toBeDefined());
-    expect(mockLists['country:NLD'].enabled).toBe(true);
     // No names known: the list still gets the tab's own name.
     expect(mockLists.a.sourceNames).toEqual(['Alpha']);
     await fireEvent.press(screen.getByTestId('add'));

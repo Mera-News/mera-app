@@ -69,7 +69,7 @@ export interface PublicationArticlesResult {
 
 const PUBLICATION_ARTICLES_PAGE_SIZE = 20;
 
-const defaultPublicationArticlesPorts: PublicationArticlesPorts = {
+export const defaultPublicationArticlesPorts: PublicationArticlesPorts = {
   fetchPage: (publisherId, order, after, first) => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { ArticleService } = require('@/lib/article-service') as typeof import('@/lib/article-service');

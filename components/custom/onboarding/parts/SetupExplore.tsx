@@ -5,10 +5,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import ExploreSides from '@/components/custom/explore/ExploreSides';
 import PageSortChip from '@/components/custom/explore/PageSortChip';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
 import ScopeArticleList, { type ScopeListStatus } from '@/components/custom/explore/ScopeArticleList';
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { CHIP_ROW_INSET } from '@/components/custom/nav/chip-row';
 import PageStrip, { HEADER_SIDE_PAD } from '@/components/custom/nav/PageStrip';
 import { PAGE_META, PAGE_SIDE_INSET, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
@@ -16,6 +18,7 @@ import type { PagePill } from '@/components/custom/nav/types';
 import { countryPillLabel } from '@/components/custom/world/world-arrange';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
 import { placeName } from '@/lib/explore/place-pages';
+import { sideOfPage } from '@/lib/navigation/page-order';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { toastManager } from '@/lib/toast-manager';
@@ -30,7 +33,7 @@ const nothing = () => {};
 
 interface SetupExploreProps {
     readonly tabs: SetupTabs;
-    /** The full Explore page: its title row, search and + as pictures, no ×. */
+    /** The full Explore page on the open tab's side: the switch, search and + as pictures, no ×. */
     readonly page: boolean;
     /** Which tabs this setup page adds: only those carry ×, so Back is where a pick is taken off. */
     readonly own?: 'place' | 'publication';
@@ -54,7 +57,7 @@ export default function SetupExplore({ tabs, page, own = 'place', bottomClearanc
         () =>
             tabs.pages.map((p): PagePill =>
                 p.kind === 'publication'
-                    ? { id: p.id, label: displayNames[p.pub.rawName] ?? p.pub.rawName, icon: 'newspaper' }
+                    ? { id: p.id, label: displayNames[p.pub.rawName] ?? p.pub.rawName }
                     : p.kind === 'place'
                       ? { id: p.id, label: placeName(p.place, places, t), icon: 'place' }
                       : p.kind === 'world'
@@ -70,15 +73,14 @@ export default function SetupExplore({ tabs, page, own = 'place', bottomClearanc
     const [opened, setOpened] = useState<readonly PageId[]>([]);
     if (tabs.loaded && !opened.includes(tabs.activeId)) setOpened([...opened, tabs.activeId]);
     const margin = page ? PAGE_SIDE_INSET : SIDE_INSET;
-    // Explore's title: a sort menu (drawn only here) where the tab has a Latest.
-    const headlines = t('sources.topHeadlines');
-    const title = !page ? undefined : active?.kind === 'publication' || (active?.kind === 'country' && active.world.scope.countryCodeAlpha3) ? (
-        <View accessible accessibilityRole="header" accessibilityLabel={headlines} pointerEvents="none">
-            <PageSortChip value="headlines" onChange={nothing} />
-        </View>
-    ) : (
-        headlines
-    );
+    const side = sideOfPage(tabs.activeId);
+    // Explore's sort menu, drawn only, where the tab has a Latest.
+    const sortMenu =
+        page && (active?.kind === 'publication' || (active?.kind === 'country' && active.world.scope.countryCodeAlpha3)) ? (
+            <View pointerEvents="none" {...DECORATIVE_ICON_A11Y}>
+                <PageSortChip value="headlines" onChange={nothing} />
+            </View>
+        ) : undefined;
 
     return (
         <View style={styles.root} testID="setup-explore">
@@ -89,11 +91,10 @@ export default function SetupExplore({ tabs, page, own = 'place', bottomClearanc
             >
                 <PageStrip
                     tabLabel={t('tabs.exploreTitle')}
-                    pages={pills}
+                    pages={page ? pills.filter((p) => sideOfPage(p.id) === side) : pills}
                     activeId={tabs.activeId}
                     onSelect={tabs.open}
-                    title={title}
-                    onSearch={page ? nothing : undefined}
+                    top={page ? <ExploreSides side={side} onSelect={nothing} onSearch={nothing} /> : undefined}
                     onAdd={page ? nothing : undefined}
                     picture={page}
                     inlineRemove={!page}
@@ -108,7 +109,7 @@ export default function SetupExplore({ tabs, page, own = 'place', bottomClearanc
                             page={p}
                             tabs={tabs}
                             language={language}
-                            list={{ active: p.id === tabs.activeId, headerHeight: 0, sideInset: margin, bottomClearance, onPreviewPress: readLater }}
+                            list={{ active: p.id === tabs.activeId, headerHeight: 0, sideInset: margin, bottomClearance, onPreviewPress: readLater, leading: p.id === tabs.activeId ? sortMenu : undefined }}
                             onSettled={onSettled}
                         />
                     </View>
@@ -128,6 +129,7 @@ interface KeptListProps {
         readonly sideInset: number;
         readonly bottomClearance: number;
         readonly onPreviewPress: () => void;
+        readonly leading?: React.ReactNode;
     };
     readonly onSettled: SetupExploreProps['onSettled'];
 }

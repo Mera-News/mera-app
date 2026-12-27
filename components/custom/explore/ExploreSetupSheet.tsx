@@ -1,7 +1,8 @@
-// The + chip's sheet: everything Explore shows is set up here (owner). Onboarding's input ("I read news
-// from ___"); with nothing typed, the reader's pages as onboarding's source rows (drag the grip to reorder,
-// the first is where Explore opens; a red minus removes; World has none), then "Add" suggestions. Typing
-// searches publications and countries (SourcesList, host 'explore'). A country's + adds its page to the
+// The + chip's sheet: one side of Explore is set up here (owner): from Places it finds places, from
+// Publications it finds publications, and it neither shows nor changes the other side. Onboarding's input ("I read news
+// from ___"); with nothing typed, the side's pages as onboarding's source rows (drag the grip to reorder,
+// the first place is where Explore opens; a red minus removes; World has none), then "Add" suggestions. Typing
+// searches (SourcesList, host 'explore'). A country's + adds its page to the
 // draft and the sheet stays open. With town tabs on, a town is added the same way; the suggested towns of the
 // reader's Places are sent to the place search only when their + is tapped. A publication's + (owner: one look for both) makes it a tab by committing the
 // whole draft and closing, the same path as Done. Otherwise nothing saves before Done: the draft
@@ -26,6 +27,7 @@ import { countryPageId, pageTag, publicationPageId } from '@/components/custom/n
 import { explorePlaceId, isCountryItself } from '@/lib/explore/browse-places';
 import { findTown, placeName, type OwnTown } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
+import type { ExploreSide } from '@/lib/navigation/page-order';
 import { hapticLight } from '@/lib/haptics';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -50,6 +52,8 @@ const ROW_FALLBACK = 52;
 
 interface Props {
     readonly visible: boolean;
+    /** The side it was opened from: `pages` are that side's. */
+    readonly side: ExploreSide;
     readonly pages: readonly DraftPage[];
     /** The reader's place countries, alpha-3, home first (useWorldPages' `countries`). */
     readonly placeCountries: readonly string[];
@@ -62,7 +66,7 @@ interface Props {
     readonly onClosed: () => void;
 }
 
-export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs, muted, onDone, onClose, onClosed }: Props) {
+export default function ExploreSetupSheet({ visible, side, pages, placeCountries, tabs, muted, onDone, onClose, onClosed }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
     const appLanguage = useAppLanguage();
@@ -78,8 +82,9 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
         for (const p of draft.pages) if (p.kind === 'publication') ids.add(p.pub.publisherId);
         return ids;
     }, [tabs, draft.pages]);
-    const countries = suggestedCountries(placeCountries, tabs.map((p) => p.countryCode), pageAlpha2s);
-    const pubs = useSuggestedPublications(placeCountries[0] ?? null, tabIds, muted);
+    const findsPlaces = side === 'places';
+    const countries = findsPlaces ? suggestedCountries(placeCountries, tabs.map((p) => p.countryCode), pageAlpha2s) : [];
+    const pubs = useSuggestedPublications(findsPlaces ? null : (placeCountries[0] ?? null), tabIds, muted);
 
     const ownTowns = useOwnTowns();
     // The page id each tapped town led to; '' when the place list has no such town.
@@ -93,7 +98,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
                 : [],
         ),
     );
-    const towns = ownTowns
+    const towns = (findsPlaces ? ownTowns : [])
         .filter((town) => {
             const key = townKey(town);
             if (tabTowns.has(key) || matched[key] === '' || tabTowns.has(matched[key])) return false;
@@ -121,6 +126,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
 
     const sourcesDraft: ExploreSourcesDraft = useMemo(
         () => ({
+            side,
             isTab: (id) => draft.pages.some((p) => p.id === publicationPageId(id)),
             remove: (id) => setDraft((d) => removePage(d, publicationPageId(id))),
             hasCountry: (alpha2) => pageAlpha2s.has(alpha2.toUpperCase()),
@@ -131,7 +137,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
             removePlace: (place) => setDraft((d) => removePage(d, explorePlaceId(place) as DraftPage['id'])),
             add: (pub) => commit(addTab(draft, pub, pub.rawName)),
         }),
-        [draft, pageAlpha2s, commit, countryName],
+        [side, draft, pageAlpha2s, commit, countryName],
     );
 
     const footer = <SheetButton kind="fill" label={t('common.done')} onPress={() => commit(draft)} testID="explore-setup-done" />;
@@ -143,7 +149,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
                     template={t('explore.setup.sentence')}
                     value={typed}
                     onChangeText={setTyped}
-                    fieldLabel={t('explore.setup.field')}
+                    fieldLabel={t(findsPlaces ? 'explore.setup.field' : 'onboarding.v2.sources.field')}
                     autoCapitalize="none"
                     returnKeyType="done"
                     testID="explore-setup-field"

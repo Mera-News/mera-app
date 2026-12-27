@@ -43,6 +43,10 @@ export interface PagePill {
   readonly flagAlpha2?: string;
   /** A glyph before the label (Feed, Stories; a publication chip's newspaper). */
   readonly icon?: keyof typeof MaterialIcons.glyphMap;
+  /** Always the row's first chip: it is not dragged, and nothing goes before it. */
+  readonly fixed?: boolean;
+  /** No chip: the page shows, its name does not (an Explore side with no tabs yet). */
+  readonly hidden?: boolean;
   /** Called inside a per-pill component keyed by `id`, so reordering never
    *  changes hook order. Must be a hook (named use...). */
   readonly useDot?: () => PageDot;
@@ -59,8 +63,10 @@ export interface TabPagesProps {
    *  remounts a page that stays. */
   readonly pages: readonly PagePill[];
   readonly renderPage: (props: PageRenderProps) => React.ReactNode;
-  /** World: the search button, before the ? at the header row's end. */
-  readonly onSearch?: () => void;
+  /** Which set `pages` is, for a tab with more than one (Explore's sides). Each remembers its open page. */
+  readonly group?: string;
+  /** Explore: the header's top row, over the chips. */
+  readonly top?: React.ReactNode;
   /** Explore: chips a long press can remove (× on the chip). World never is. */
   readonly removablePage?: (id: PageId) => boolean;
   readonly onRemovePage?: (id: PageId) => void;
@@ -75,10 +81,8 @@ export interface TabPagesProps {
   /** Drawn along the header's bottom edge, full width, over its last points:
    *  never part of the measured header height (the Feed's scoring progress). */
   readonly headerEdge?: React.ReactNode;
-  /** Explore: the header's top row title, per open page (a publication page
-   *  shows its name). A one-page tab (Stories, Settings): the heading drawn in
-   *  place of a track. */
-  readonly title?: string | ((activeId: PageId) => React.ReactNode);
+  /** A one-page tab (Stories, Settings): the heading drawn in place of a track. */
+  readonly title?: string;
   /** Segmented tabs: the track spans the header (Library). */
   readonly fullWidth?: boolean;
   readonly testID?: string;
