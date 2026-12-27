@@ -5,23 +5,25 @@ import { allPublicationsPages, FRESH_MS, PUBLICATIONS_AT_ONCE, ROUND_LIMIT_MS, S
 type Shelf = Record<string, readonly number[]>;
 const article = (id: string, hour: number) => ({ _id: `${id}${hour}`, pubDate: new Date(Date.UTC(2026, 11, 27) + hour * 60_000).toISOString() });
 
-const over = (shelf: Shelf) => {
+const over = (shelf: Shelf, takes = 1) => {
     const asked: string[] = [];
     let running = 0;
     let most = 0;
     const down = new Set<string>();
     const slow = new Set<string>();
+    const late = { ms: ROUND_LIMIT_MS + 1000 };
     const fetchPage = allPublicationsPages(Object.keys(shelf), async (id, after, first) => {
         asked.push(id);
         most = Math.max(most, ++running);
-        await new Promise((r) => setTimeout(r, slow.has(id) ? ROUND_LIMIT_MS + 1000 : 1));
+        const stories = shelf[id];
+        await new Promise((r) => setTimeout(r, slow.has(id) ? late.ms : takes));
         running -= 1;
         if (down.has(id)) throw new Error('down');
         const at = Number(after ?? 0);
-        const rows = shelf[id].slice(at, at + first);
+        const rows = stories.slice(at, at + first);
         return {
             articles: rows.map((h) => article(id, h)) as never,
-            pageInfo: { endCursor: String(at + first), hasNextPage: shelf[id].length > at + first, pageSize: first },
+            pageInfo: { endCursor: String(at + first), hasNextPage: stories.length > at + first, pageSize: first },
             itemCursors: [],
             orderApplied: true,
         };
@@ -30,7 +32,7 @@ const over = (shelf: Shelf) => {
         const page = await fetchPage(after, first, back);
         return { ids: page.articles.map((a) => a._id), after: page.pageInfo.endCursor ?? undefined, more: page.pageInfo.hasNextPage };
     };
-    return { ids, asked, down, slow, most: () => most };
+    return { ids, asked, down, slow, late, most: () => most };
 };
 const hours = (from: number, count: number) => Array.from({ length: count }, (_, i) => from - i);
 
@@ -109,16 +111,40 @@ describe('on the clock', () => {
         return Promise.race([work, Promise.reject(new Error('still waiting'))]);
     };
 
-    it('the first screen has one limit: what has come is shown, and what is late waits for the next refresh', async () => {
+    it('the first screen has one limit: what has come is shown, and what is late comes further down', async () => {
         const all = over({ a: [9], b: [8], c: [7] });
         all.slow.add('b');
         const page = await after(ROUND_LIMIT_MS, all.ids(undefined, 20));
-        expect(page).toEqual({ ids: ['a9', 'c7'], after: '2', more: false });
-        // Its late answer changes nothing.
+        expect(page).toEqual({ ids: ['a9', 'c7'], after: '2', more: true });
+        // Its late answer changes nothing on screen.
         await jest.advanceTimersByTimeAsync(5000);
-        expect((await after(5, all.ids('0', 20))).ids).toEqual(['a9', 'c7']);
         all.slow.delete('b');
-        expect((await after(5, all.ids(undefined, 20))).ids).toEqual(['a9', 'b8', 'c7']);
+        expect(await after(5, all.ids(page.after, 20))).toEqual({ ids: ['b8'], after: '3', more: false });
+        expect((await after(5, all.ids('0', 20))).ids).toEqual(['a9', 'c7', 'b8']);
+    });
+
+    it('on a slow connection the end of the list holds every publication', async () => {
+        const shelf = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`p${i}-`, [900 - i]]));
+        const all = over(shelf, 3000);
+        const seen: string[] = [];
+        let page = await after(ROUND_LIMIT_MS, all.ids(undefined, 20));
+        for (seen.push(...page.ids); page.more; seen.push(...page.ids)) page = await after(ROUND_LIMIT_MS, all.ids(page.after, 20));
+        expect(new Set(seen).size).toBe(20);
+    });
+
+    it('a refresh during the first load wins, whichever ends last', async () => {
+        const shelf = { a: hours(50, 15) };
+        const all = over(shelf);
+        all.late.ms = 3000;
+        all.slow.add('a');
+        void all.ids(undefined, 10);
+        await jest.advanceTimersByTimeAsync(0);
+        all.slow.delete('a');
+        shelf.a = hours(51, 16);
+        const page = await after(5, all.ids(undefined, 10));
+        expect(page.ids[0]).toBe('a51');
+        await jest.advanceTimersByTimeAsync(3000);
+        expect((await after(5, all.ids(page.after, 10))).ids).toEqual(hours(41, 6).map((h) => `a${h}`));
     });
 
     it('the limit is for the whole first screen, a second page of one publication included', async () => {

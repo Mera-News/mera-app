@@ -75,11 +75,8 @@ export function allPublicationsPages(publisherIds: readonly string[], fetchNewes
         /** Stories `at` to `length`, if there are that many. A next page that fails is asked again next time. */
         const extend = async (at: number, length: number, until: number) => {
             let missing: Source[] = [];
-            if (at === 0 && list.length === 0) {
-                missing = await round(sources, until);
-                // Left out until the next refresh.
-                for (const source of missing) source.more = false;
-            }
+            // One that is late is asked again for the next page, so its stories come further down.
+            if (at === 0 && list.length === 0) missing = await round(sources, until);
             while (list.length < length) {
                 const dry = sources.filter((s) => s.rows.length === 0 && s.more && !missing.includes(s));
                 if (dry.length > 0) {
@@ -118,14 +115,19 @@ export function allPublicationsPages(publisherIds: readonly string[], fetchNewes
     };
 
     let run: ReturnType<typeof start> | null = null;
+    let latest: ReturnType<typeof start> | null = null;
     let loadedAt = 0;
     let opening: Promise<PublisherArticlesPage> | null = null;
     const open = async (first: number) => {
         const next = start();
+        latest = next;
         const page = await next.page(0, first);
-        // A refresh that failed keeps the list on screen, so its next page must still come from it.
-        run = next;
-        loadedAt = Date.now();
+        // A refresh that failed keeps the list on screen, so its next page must still come from it. A load
+        // that a refresh has overtaken never takes its place.
+        if (latest === next) {
+            run = next;
+            loadedAt = Date.now();
+        }
         return page;
     };
     return async (after: string | undefined, first: number, back = false): Promise<PublisherArticlesPage> => {
