@@ -183,7 +183,7 @@ describe('a spot an older build saved', () => {
     ['a fact', []],
     ['an article above a fact', [ARTICLE]],
   ])('%s, with Mera AI off since', async (_, rootStack) => {
-    const { id: factId } = (await addFact({ statement: 'Likes cycling' } as never)) as { id: string };
+    const { id: factId } = (await addFact('Likes cycling')) as { id: string };
     useSubscriptionStore.setState({ lastKnownTier: 'none' });
     expect(await restore({ tab: 'feed', page: 'profile', tabStack: [at('fact', { factId })], rootStack })).toBe('restored');
     expect(place()).toBe(rootStack.length ? OVER_FEED : FEED);
@@ -200,7 +200,7 @@ describe('a spot an older build saved', () => {
   });
 
   it('a fact opened from Facts keeps the fact, and Back from it is Profile', async () => {
-    const fact = await addFact({ statement: 'Likes cycling' } as never);
+    const fact = await addFact('Likes cycling');
     const factId = (fact as { id: string }).id;
     expect(await restore({ tab: 'feed', page: 'profile', tabStack: [at('facts'), at('fact', { factId })] })).toBe('restored');
     expect(place()).toBe('*app_container(*feed(index *fact))');
