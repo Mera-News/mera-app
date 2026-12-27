@@ -170,10 +170,82 @@ describe('follow ask page', () => {
 
     it('typing on reuses the last answer only while three of its rows still fit, and the same words get all of it', () => {
         const rows = same('Wexford bridge', 'Wexford harbour', 'Wexford hospital', 'County Wexford floods');
-        storeFollowCache('wexf', rows);
-        expect(lookupFollowCache('wexf')).toEqual(rows);
-        expect(lookupFollowCache('wexford')).toEqual(rows.slice(0, 3));
-        expect(lookupFollowCache('wexford h')).toBeNull();
+        const none = new Set<string>();
+        storeFollowCache('IE|en', 'wexf', rows);
+        expect(lookupFollowCache('IE|en', 'wexf', none)).toEqual({ rows, enough: true });
+        expect(lookupFollowCache('IE|en', 'wexford', none)).toEqual({ rows, enough: true });
+        expect(lookupFollowCache('IE|en', 'wexford h', none)).toEqual({ rows: rows.slice(1, 3), enough: false });
+        // Another country's or language's answer, and a story followed since, are none.
+        expect(lookupFollowCache('NL|en', 'wexf', none)).toEqual({ rows: [], enough: false });
+        expect(lookupFollowCache('IE|ga', 'wexf', none)).toEqual({ rows: [], enough: false });
+        expect(lookupFollowCache('IE|en', 'wexford', new Set(['wexford bridge']))).toEqual({ rows: rows.slice(1), enough: true });
+    });
+
+    it('a row fits by any of its words, in its label or its search, and in a script without spaces', () => {
+        const none = new Set<string>();
+        const fits = (typed: string) => lookupFollowCache('JP|ja', typed, none).rows.map((r) => r.label);
+        storeFollowCache('JP|ja', '関', [{ label: '米国の関税', search: 'US tariffs' }]);
+        storeFollowCache('JP|ja', 'oek', [{ label: "Vrede in Oekraïne", search: 'Ukraine peace talks' }, { label: 'Het zoekplaatje', search: 'Oekaki' }]);
+        expect(fits('関税')).toEqual(['米国の関税']);
+        expect(fits('oekrai')).toEqual(['Vrede in Oekraïne']);
+        expect(fits('oekaki')).toEqual(['Het zoekplaatje']);
+        expect(fits('oek plaatje')).toEqual([]);
+    });
+
+    it('typing on from "epst" to "epstein files" never blanks the rows that still fit', async () => {
+        const rows = ['Jeffrey Epstein files release', 'Epstein estate lawsuits', 'Jeffrey Epstein victims'];
+        storeFollowCache('NL|en', 'epst', same(...rows));
+        mockState.loading = true;
+        await openFollow();
+        const shown = () => pickLabels().slice(1).map(([, label]) => label.replace(', Suggested by Mera', '')).sort();
+        for (const typed of ['epst', 'epste', 'epstein', 'epstein ']) {
+            await fireEvent.changeText(field(), typed);
+            expect(shown()).toEqual([...rows].sort());
+            expect(screen.queryByTestId('onboarding-follow-pick-loading')).toBeNull();
+        }
+        for (const typed of ['epstein f', 'epstein files']) {
+            await fireEvent.changeText(field(), typed);
+            expect(shown()).toEqual(['Jeffrey Epstein files release']);
+            expect(screen.getByTestId('onboarding-follow-pick-loading')).toBeTruthy();
+        }
+    });
+
+    it("the reader's own row keeps its place when Mera finds nothing: the line over it goes, its space does not", async () => {
+        const line = (hidden: boolean) => screen.queryByText('Pick the one you mean.', { includeHiddenElements: hidden });
+        mockState.loading = true;
+        const view = await openFollow();
+        await fireEvent.changeText(field(), 'qzxv');
+        expect(line(false)).toBeTruthy();
+        const height = (n: ReturnType<typeof line>) => StyleSheet.flatten(n?.props.style)?.lineHeight;
+        const before = height(line(false));
+        mockState.loading = false;
+        await view.rerender(followTree());
+        expect(line(false)).toBeNull();
+        expect(height(line(true))).toBe(before);
+        expect(StyleSheet.flatten(line(true)?.props.style).opacity).toBe(0);
+    });
+
+    it('a name of two lines has the same space over and under it as a name of one', async () => {
+        await openFollow({ hotTopics: HOT });
+        const style = StyleSheet.flatten(screen.getByTestId('onboarding-follow-hot-0').props.style);
+        // One line (24) with its hairline (1) still makes a row of 52.
+        expect(style).toMatchObject({ minHeight: 52, paddingVertical: 13 });
+    });
+
+    it('one or two rows that still fit stay while Mera is asked again, in place, and when she has no answer', async () => {
+        storeFollowCache('NL|en', 'kerr', same('Kerry airport', 'Kerry greenway plan', 'Kerr sworn in'));
+        mockState.loading = true;
+        const view = await openFollow();
+        await fireEvent.changeText(field(), 'kerry');
+        const kept = ['kerry', 'Kerry airport, Suggested by Mera', 'Kerry greenway plan, Suggested by Mera'];
+        const labels = () => pickLabels().map(([, label]) => label);
+        expect(labels()).toEqual(kept);
+        mockState.loading = false;
+        await view.rerender(followTree());
+        expect(labels()).toEqual(kept);
+        mockState.completions = [...same('Kerry GAA'), { label: 'kerry  Airport', search: 'Kerry airport' }];
+        await view.rerender(followTree());
+        expect(labels()).toEqual([...kept, 'Kerry GAA, Suggested by Mera']);
     });
 
     it("the reader's own words show at once, with a skeleton under them while Mera writes", async () => {

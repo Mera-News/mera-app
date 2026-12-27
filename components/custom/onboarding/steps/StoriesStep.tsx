@@ -205,7 +205,8 @@ export default function StoriesStep({ counts, news, onDone, hotTopics }: StepPro
           {!words.trim() ? <PickList rows={rows.hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" /> : null}
           {rows.matching ? (
             <PickList
-              line={rows.rows.length > 1 || rows.loading ? t('onboarding.v2.follow.pickOne') : undefined}
+              line={t('onboarding.v2.follow.pickOne')}
+              lineHidden={rows.rows.length < 2 && !rows.loading}
               rows={rows.rows}
               loading={rows.loading}
               testID="onboarding-follow-pick"

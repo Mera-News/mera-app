@@ -10,12 +10,12 @@ import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
 import { countryEnglish } from './country-name';
 import { completeFollow, followPool, namesFromPool, useOnboardingSuggest, type FollowSuggestion, type PoolHeadline, type StoredFollow } from './deps';
-import { lookupFollowCache, storeFollowCache } from './follow-cache';
+import { followTextKey as norm, lookupFollowCache, storeFollowCache } from './follow-cache';
 import type { HotTopics } from './hot-topics';
 
 export type FollowChoice = { label: string; search: string };
 
-const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+const NO_ROWS: { rows: FollowSuggestion[]; enough: boolean } = { rows: [], enough: false };
 
 export function useFollowRows({
   country: code,
@@ -61,18 +61,21 @@ export function useFollowRows({
     () => (country && matching ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
     [country, matching, text, pickedKey],
   );
+  // By label and by search: a story's name in the reader's language is not the same words twice.
+  const followedKey = stored.flatMap((s) => [norm(s.label), norm(s.search ?? '')]).join('\n');
+  const followed = useMemo(() => new Set(followedKey.split('\n')), [followedKey]);
   // Continuing a cached query ("bad" -> "bad bunny") reuses its still-matching rows and
-  // asks nothing; only a new direction reaches the model.
-  const cacheHit = useMemo(() => (matching ? lookupFollowCache(text) : null), [matching, text]);
+  // asks nothing; a new direction, or too few rows left, reaches the model.
+  const cached = useMemo(() => (matching && code ? lookupFollowCache(`${code}|${language}`, text, followed) : NO_ROWS), [matching, code, language, text, followed]);
   const runWithCache = useCallback(
     async (input: Parameters<typeof completeFollow>[0], opts: Parameters<typeof completeFollow>[1]) => {
       const result = await completeFollow(input, opts);
-      if (result) storeFollowCache(input.typed, result.filter((r) => !r.own));
+      if (result) storeFollowCache(`${input.country.code}|${opts.language}`, input.typed, result.filter((r) => !r.own));
       return result;
     },
     [],
   );
-  const completions = useOnboardingSuggest(runWithCache, cacheHit ? null : completeInput, {
+  const completions = useOnboardingSuggest(runWithCache, cached.enough ? null : completeInput, {
     minChars: MATCH_MIN_CHARS,
     debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
   });
@@ -82,11 +85,13 @@ export function useFollowRows({
   const names = useMemo(() => (matching ? namesFromPool(text, pool) : []), [matching, text, pool]);
   const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
   const known = (r: FollowSuggestion) => Number('known' in r);
-  const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
-    .filter((r) => !names.some((n) => norm(n.label) === norm(r.label)))
-    .sort((a, b) => Number(same(b)) - Number(same(a)) || known(a) - known(b) || a.label.length - b.label.length);
-  const loading = cacheHit ? false : completions.loading;
-  const [top] = meraRows.some(same) ? meraRows.splice(0, 1) : [null];
+  const ordered = (list: readonly FollowSuggestion[]) => [...list].sort((a, b) => known(a) - known(b) || a.label.length - b.label.length);
+  const fresh = cached.enough ? [] : (completions.data ?? []).filter((r) => !r.own && !cached.rows.some((c) => norm(c.label) === norm(r.label) || norm(c.search) === norm(r.search)));
+  // The cached rows are on screen while Mera is asked again: they keep their places, with or without her answer.
+  const meraRows = [...ordered(cached.rows), ...ordered(fresh)].filter((r) => !names.some((n) => norm(n.label) === norm(r.label)));
+  const loading = cached.enough ? false : completions.loading;
+  const at = meraRows.findIndex(same);
+  const [top] = at < 0 ? [null] : meraRows.splice(at, 1);
   const rows: PickRowItem[] = [
     ...(top ? [] : [{ key: 'own', label: text, onPress: () => onPick({ label: text, search: text }), testID: 'onboarding-follow-pick-own' }]),
     ...[...(top ? [top] : []), ...names, ...meraRows].map((r, i) => ({
@@ -107,9 +112,7 @@ export function useFollowRows({
     if (single) rows[0].onPress();
   });
 
-  // The empty blank: today's hottest stories, minus what the reader already follows. The search too: a
-  // story's name in the reader's language is not the same words twice.
-  const followed = new Set(stored.flatMap((s) => [norm(s.label), norm(s.search ?? '')]));
+  // The empty blank: today's hottest stories, minus what the reader already follows.
   const hotRows: PickRowItem[] = (hotTopics?.rows ?? [])
     .filter((r) => !followed.has(norm(r.label)) && !followed.has(norm(r.search)))
     .map((r, i) => ({

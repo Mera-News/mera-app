@@ -135,7 +135,8 @@ export default function FollowStep({ counts, onDone, hotTopics, autoFocus }: Fol
       ) : null}
       {rows.matching ? (
         <PickList
-          line={rows.rows.length > 1 || rows.loading ? t('onboarding.v2.follow.pickOne') : undefined}
+          line={t('onboarding.v2.follow.pickOne')}
+          lineHidden={rows.rows.length < 2 && !rows.loading}
           rows={rows.rows}
           loading={rows.loading}
           testID="onboarding-follow-pick"
