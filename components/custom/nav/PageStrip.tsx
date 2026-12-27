@@ -75,6 +75,8 @@ const PILL_GAP = 6;
 const CHIP_EDGE_PX = 1;
 /** The + chip's touch grows to 44pt across (it is 34pt). */
 const ADD_HIT_SLOP = { left: 5, right: 5 };
+/** Setup: tabs that arrive together come in one after another. */
+const ARRIVE_STEP_MS = 100;
 /** The inline ×'s touch width: the chip's end pad, the glyph and the gap before it. */
 const INLINE_X_WIDTH = 36;
 const INLINE_X_SIZE = 14;
@@ -160,6 +162,8 @@ interface PillProps {
   readonly removing?: boolean;
   /** × inside the chip; the chip also fades in and out and closes up. */
   readonly inline?: boolean;
+  /** `inline`: how long after the row's change the chip comes in. */
+  readonly delay?: number;
   /** Set on a chip that can be dragged: one place earlier or later (VoiceOver). */
   readonly onMove?: (id: PageId, by: -1 | 1) => void;
   /** `gap`: held, so its place stays empty; `room`: another chip is; `held`: the copy under the finger. */
@@ -229,6 +233,7 @@ const Pill: React.FC<PillProps> = ({
   onRemove,
   removing = false,
   inline = false,
+  delay = 0,
   onMove,
   drag,
 }) => {
@@ -372,7 +377,7 @@ const Pill: React.FC<PillProps> = ({
   // A wrapper of its own: the frame's animated style already drives opacity.
   return (
     <Animated.View
-      entering={inline ? appearIn() : undefined}
+      entering={!inline ? undefined : delay > 0 ? appearIn().delay(delay) : appearIn()}
       exiting={inline ? appearOut() : undefined}
       layout={motion && (inline || drag === 'room') ? LinearTransition.duration(inline ? 150 : DRAG_MS) : undefined}
       onLayout={onFrame}
@@ -431,6 +436,11 @@ const PageStrip: React.FC<PageStripProps> = ({
   // The row's width on JS, for the chips' cap.
   const [rowWidth, setRowWidth] = useState(0);
   const ids = pages.map((p) => p.id);
+  const shownIds = useRef<readonly PageId[]>(ids);
+  const arriving = ids.filter((id) => !shownIds.current.includes(id));
+  useEffect(() => {
+    shownIds.current = ids;
+  });
   // A selection or a drop scrolls just enough to show its chip, and never past the content
   // (revealOffset): no chip is stranded behind a blank band.
   const contentWidth = useRef(0);
@@ -503,6 +513,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         onRemove={onRemovePill && removable?.(id) ? onRemovePill : undefined}
         removing={removing}
         inline={inlineRemove}
+        delay={arriving.indexOf(id) * ARRIVE_STEP_MS}
         onMove={onMove}
         drag={drag}
       />

@@ -70,11 +70,14 @@ describe('applyPageOrder against DEFAULT_PAGE_ORDER', () => {
   });
 });
 
-// Explore's order: World, countries, each town after its country, publications; oldest first in a kind.
+// Explore's order: World, countries, each region after its country, each town after its region, publications; oldest first in a kind.
 describe('placeTab', () => {
   const AMS = 'place:NL|north holland|amsterdam';
   const UTR = 'place:NL|utrecht|utrecht';
   const COMO = 'place:IT|lombardy|como';
+  const NH = 'place:NL|north holland|';
+  const UTRECHT = 'place:NL|utrecht|';
+  const HAARLEM = 'place:NL|north holland|haarlem';
   it.each([
     ['a country after the last one and its towns', ['world', 'country:NL', AMS, 'pub:a'], 'country:DE', ['world', 'country:NL', AMS, 'country:DE', 'pub:a']],
     ['the first country after World', ['world', 'pub:a'], 'country:DE', ['world', 'country:DE', 'pub:a']],
@@ -87,6 +90,11 @@ describe('placeTab', () => {
     ['a publication after the last one', ['world', 'pub:a', 'country:NL'], 'pub:b', ['world', 'pub:a', 'pub:b', 'country:NL']],
     ['the first publication at the end', ['world', 'country:NL', AMS], 'pub:a', ['world', 'country:NL', AMS, 'pub:a']],
     ['World at the front', ['country:NL'], 'world', ['world', 'country:NL']],
+    ['a region before its own first town', ['world', 'country:NL', UTR, AMS, 'pub:a'], NH, ['world', 'country:NL', UTR, NH, AMS, 'pub:a']],
+    ['a region with no town after its country and the places there', ['world', 'country:NL', NH, AMS, 'country:DE'], UTRECHT, ['world', 'country:NL', NH, AMS, UTRECHT, 'country:DE']],
+    ['a town after its region and that region’s towns', ['world', 'country:NL', NH, AMS, UTRECHT, UTR], HAARLEM, ['world', 'country:NL', NH, AMS, HAARLEM, UTRECHT, UTR]],
+    ['a town after its region wherever that was moved', ['world', NH, 'country:NL', 'pub:a'], AMS, ['world', NH, AMS, 'country:NL', 'pub:a']],
+    ['a country back before its own regions', ['world', NH, AMS], 'country:NL', ['world', 'country:NL', NH, AMS]],
     ['a tab already there stays', ['pub:a', 'country:NL', 'world'], 'country:NL', ['pub:a', 'country:NL', 'world']],
     ['mixed kinds stay as they are', ['pub:a', 'country:NL', 'pub:b', 'world'], 'country:DE', ['pub:a', 'country:NL', 'country:DE', 'pub:b', 'world']],
   ])('%s', (_name, order, id, want) => {

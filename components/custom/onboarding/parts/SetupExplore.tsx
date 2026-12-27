@@ -15,6 +15,7 @@ import { PAGE_META, PAGE_SIDE_INSET, alpha2OfPage, type PageId } from '@/compone
 import type { PagePill } from '@/components/custom/nav/types';
 import { countryPillLabel } from '@/components/custom/world/world-arrange';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
+import { placeName } from '@/lib/explore/place-pages';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { toastManager } from '@/lib/toast-manager';
@@ -48,18 +49,19 @@ export default function SetupExplore({ tabs, page, own = 'place', bottomClearanc
     useEffect(() => {
         for (const p of tabs.pages) if (p.kind === 'publication') requestDisplay(p.pub.rawName);
     }, [tabs.pages, requestDisplay]);
+    const places = useMemo(() => tabs.pages.flatMap((p) => (p.kind === 'place' ? [p.place] : [])), [tabs.pages]);
     const pills = useMemo(
         () =>
             tabs.pages.map((p): PagePill =>
                 p.kind === 'publication'
                     ? { id: p.id, label: displayNames[p.pub.rawName] ?? p.pub.rawName, icon: 'newspaper' }
                     : p.kind === 'place'
-                      ? { id: p.id, label: p.place.city, icon: 'place' }
+                      ? { id: p.id, label: placeName(p.place, places, t), icon: 'place' }
                       : p.kind === 'world'
                       ? { id: p.id, label: t(PAGE_META.world.labelKey) }
                       : { id: p.id, label: countryPillLabel(p.world.scope, appLanguage), flagAlpha2: alpha2OfPage(p.id) ?? undefined },
             ),
-        [tabs.pages, t, appLanguage, displayNames],
+        [tabs.pages, places, t, appLanguage, displayNames],
     );
     const readLater = useMemo(() => () => toastManager.showInfo(t('onboarding.v2.news.readLater')), [t]);
 

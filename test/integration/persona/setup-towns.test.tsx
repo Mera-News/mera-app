@@ -177,7 +177,7 @@ const remove = async (id: string) => {
     await act(async () => { void tabs.remove(id as never); });
     await settleWrites();
 };
-const statement = (name: string) => screen.queryByLabelText(new RegExp(`^Show me news from (the )?${name}$`));
+const statement = (name: string) => screen.queryByLabelText(new RegExp(`^Where do you want news from\\? (the )?${name}$`));
 const relaunch = async (view: { unmount(): unknown }) => {
     await view.unmount();
     await settleWrites();
@@ -189,21 +189,23 @@ const relaunch = async (view: { unmount(): unknown }) => {
 const Z = 'place:NL|north holland|zzmarkerton';
 const Q = 'place:NL|north holland|qqville';
 const W = 'place:DE|bavaria|wwburg';
+const NH = 'place:NL|north holland|';
+const BAV = 'place:DE|bavaria|';
 const homeCountries = async () => (await getAllLocations()).map((l) => l.countryCode);
 
 it('a town picked: town and country tabs, the town open and in the blank, also after a restart', async () => {
     const view = await mount();
     expect(searches).toEqual([]);
     await pickTown('Zzmarker');
-    await expectIds(['world', 'country:NL', Z]);
+    await expectIds(['world', 'country:NL', NH, Z]);
     expect(tabs.activeId).toBe(Z);
     await waitFor(() => expect(statement(MARK)).toBeTruthy());
     expect(mockPlaceLists).toContain(MARK);
-    await waitFor(() => expect(explore).toEqual(['world', 'country:NL', Z]));
+    await waitFor(() => expect(explore).toEqual(['world', 'country:NL', NH, Z]));
     expect(await homeCountries()).toEqual(['NL']);
     searches = [];
     await relaunch(view);
-    await expectIds(['world', 'country:NL', Z]);
+    await expectIds(['world', 'country:NL', NH, Z]);
     // The question is still on screen: its answer is open, not World.
     expect(tabs.activeId).toBe(Z);
     await waitFor(() => expect(statement(MARK)).toBeTruthy());
@@ -225,13 +227,13 @@ it('a country-sized town is the country only, and a failed search leaves the cou
     await expectIds(['world', 'country:LU']);
 });
 
-it('× on the town keeps the country', async () => {
+it('× on the town keeps the country and region', async () => {
     await mount();
     await pickTown('Zzmarker');
     await remove(Z);
-    await expectIds(['world', 'country:NL']);
+    await expectIds(['world', 'country:NL', NH]);
     await waitFor(() => expect(statement('Netherlands')).toBeTruthy());
-    expect(await getBrowsePlaces()).toEqual([]);
+    expect(await towns()).toEqual([]);
     expect(await homeCountries()).toEqual(['NL']);
     expect(await readHomeTown()).toBeNull();
 });
@@ -240,11 +242,11 @@ it('× on the country takes its tab only; × on the town then takes the answer b
     await mount();
     await pickTown('Zzmarker');
     await remove('country:NL');
-    await expectIds(['world', Z]);
+    await expectIds(['world', NH, Z]);
     expect(await homeCountries()).toEqual(['NL']);
     await waitFor(() => expect(statement(MARK)).toBeTruthy());
     await remove(Z);
-    await expectIds(['world']);
+    await expectIds(['world', NH]);
     await waitFor(async () => expect(await homeCountries()).toEqual([]));
     expect(statement(MARK)).toBeNull();
     await pickCountry('Neth', 'NL');
@@ -255,13 +257,13 @@ it('a changed answer replaces the old town and country', async () => {
     await mount();
     await pickTown('Zzmarker');
     await pickTown('Qqv');
-    await expectIds(['world', 'country:NL', Q]);
+    await expectIds(['world', 'country:NL', NH, Q]);
     await pickTown('Wwb');
-    await expectIds(['world', 'country:DE', W]);
+    await expectIds(['world', 'country:DE', BAV, W]);
     await waitFor(() => expect(statement('Wwburg')).toBeTruthy());
     await pickCountry('Germ', 'DE');
     await expectIds(['world', 'country:DE']);
-    expect((await getBrowsePlaces()).map((p) => p.city)).toEqual([]);
+    expect(await getBrowsePlaces()).toEqual([]);
 });
 
 it('a changed answer keeps the place of the old one among other tabs', async () => {
@@ -271,11 +273,11 @@ it('a changed answer keeps the place of the old one among other tabs', async () 
     await expectIds(['world', 'country:FR', 'country:DE']);
     usePageOrderStore.setState({ stored: ['world', 'country:DE', 'country:FR'] });
     await pickTown('Zzmarker');
-    await expectIds(['world', 'country:NL', Z, 'country:FR']);
+    await expectIds(['world', 'country:NL', NH, Z, 'country:FR']);
     await pickTown('Qqv');
-    await expectIds(['world', 'country:NL', Q, 'country:FR']);
+    await expectIds(['world', 'country:NL', NH, Q, 'country:FR']);
     await pickTown('Wwb');
-    await expectIds(['world', 'country:DE', W, 'country:FR']);
+    await expectIds(['world', 'country:DE', BAV, W, 'country:FR']);
     expect(tabs.activeId).toBe(W);
 });
 
@@ -344,7 +346,7 @@ it('a town is in no log, breadcrumb, error or testID', async () => {
     expect(JSON.stringify([...logs.captureException.mock.calls, ...logs.addBreadcrumb.mock.calls])).not.toMatch(/zzmarker/i);
 });
 
-const towns = async () => (await getBrowsePlaces()).map((p) => p.city).sort();
+const towns = async () => (await getBrowsePlaces()).flatMap((p) => p.city || []).sort();
 /** A town row's name is drawn under its label, hidden from screen readers. */
 const drawn = (text: string | RegExp) => screen.queryByText(text, { includeHiddenElements: true });
 const field = () => screen.getByTestId(`${prefix}-field-input`);
@@ -361,7 +363,7 @@ it('after a relaunch, a changed answer still replaces the town', async () => {
     await relaunch(view);
     await waitFor(() => expect(statement(MARK)).toBeTruthy());
     await pickTown('Wwb');
-    await expectIds(['world', 'country:DE', W]);
+    await expectIds(['world', 'country:DE', BAV, W]);
 });
 
 it('a failed town save leaves the old town and country', async () => {
@@ -376,7 +378,7 @@ it('a failed town save leaves the old town and country', async () => {
     // The words stay after a failed save; leaving the field gives them up.
     await fireEvent(field(), 'focus');
     await act(async () => { void fireEvent(field(), 'blur'); });
-    await expectIds(['world', 'country:NL', Z]);
+    await expectIds(['world', 'country:NL', NH, Z]);
     expect(await homeCountries()).toEqual(['NL']);
     expect(await towns()).toEqual([MARK]);
     await waitFor(() => expect(statement(MARK)).toBeTruthy());
@@ -390,7 +392,7 @@ it('a country that fails to save takes the new town out again', async () => {
     // The words stay after a failed save; leaving the field gives them up.
     await fireEvent(field(), 'focus');
     await act(async () => { void fireEvent(field(), 'blur'); });
-    await expectIds(['world', 'country:NL', Z]);
+    await expectIds(['world', 'country:NL', NH, Z]);
     expect(await towns()).toEqual([MARK]);
     await waitFor(() => expect(statement(MARK)).toBeTruthy());
 });
@@ -431,7 +433,7 @@ it('the last rows stay while they fit, never one that does not, and a late answe
     expect(drawn(MARK)).toBeNull();
 });
 
-it('while a search runs there is no Continue, and "No city or country found" only after a second', async () => {
+it('while a search runs there is no Continue, and "No place found" only after a second', async () => {
     await mount();
     const release = hold('qqzz');
     await type('qqzz');
@@ -439,9 +441,9 @@ it('while a search runs there is no Continue, and "No city or country found" onl
     expect(action).toBeNull();
     await fireEvent(field(), 'focus');
     await wait(600);
-    expect(screen.queryByText('No city or country found')).toBeNull();
+    expect(screen.queryByText('No place found')).toBeNull();
     await act(async () => release());
-    await waitFor(() => expect(screen.getByText('No city or country found')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('No place found')).toBeTruthy());
 });
 
 it('Return on a name two towns share keeps the list and picks neither; the province code tells them apart', async () => {
@@ -472,7 +474,7 @@ it('Return before the towns arrive waits, and a town named in full beats a count
     await mount();
     await press('Como');
     expect(ids()).toEqual(['world']);
-    await expectIds(['world', 'country:IT', 'place:IT|lombardy|como']);
+    await expectIds(['world', 'country:IT', 'place:IT|lombardy|', 'place:IT|lombardy|como']);
 });
 
 it('Return with no town found takes the country', async () => {

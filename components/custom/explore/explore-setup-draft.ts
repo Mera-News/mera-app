@@ -6,6 +6,7 @@
 import { countryPageId, publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
+import { regionTab } from '@/lib/explore/place-pages';
 import { moveItem, placeTab } from '@/lib/navigation/page-order';
 
 export type DraftPage =
@@ -18,6 +19,8 @@ export interface ExploreDraft {
     readonly initial: readonly DraftPage[];
     /** The pages as they will be, in order. The first is where Explore opens. */
     readonly pages: readonly DraftPage[];
+    /** The tab added last: the one that opens after the commit. */
+    readonly added?: PageId;
 }
 
 export function initialDraft(pages: readonly DraftPage[]): ExploreDraft {
@@ -37,15 +40,20 @@ export function removePage(d: ExploreDraft, id: PageId): ExploreDraft {
 function withPage(d: ExploreDraft, page: DraftPage): ExploreDraft {
     if (d.pages.some((p) => p.id === page.id)) return d;
     const at = placeTab(d.pages.map((p) => p.id), page.id).indexOf(page.id);
-    return { ...d, pages: [...d.pages.slice(0, at), page, ...d.pages.slice(at)] };
+    return { ...d, added: page.id, pages: [...d.pages.slice(0, at), page, ...d.pages.slice(at)] };
 }
 
 export function addCountry(d: ExploreDraft, alpha2: string, label: string): ExploreDraft {
     return withPage(d, { kind: 'country', id: countryPageId(alpha2), label, alpha2: alpha2.toUpperCase() });
 }
 
-export function addPlace(d: ExploreDraft, place: ExplorePlace): ExploreDraft {
-    return withPage(d, { kind: 'place', id: explorePlaceId(place) as PageId, label: place.city, place });
+/** A town, and before it the country and the region it lies in. */
+export function addPlace(d: ExploreDraft, town: ExplorePlace, countryName: string): ExploreDraft {
+    const region = regionTab(town);
+    return [...(region ? [region] : []), town].reduce(
+        (draft, place) => withPage(draft, { kind: 'place', id: explorePlaceId(place) as PageId, label: place.city || place.region!, place }),
+        addCountry(d, town.countryCode, countryName),
+    );
 }
 
 export function addTab(d: ExploreDraft, pub: FollowablePublication, label: string): ExploreDraft {

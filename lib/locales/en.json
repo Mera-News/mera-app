@@ -536,6 +536,8 @@
     },
     "addPagesA11y": "Add pages to Explore",
     "pageRemoved": "Removed {{name}} from Explore",
+    "regionNamed": "{{name}} region",
+    "placeEmpty": "Nothing new here today",
     "sides": {
       "places": "Places",
       "publications": "Publications"

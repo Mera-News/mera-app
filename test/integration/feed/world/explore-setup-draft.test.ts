@@ -74,12 +74,23 @@ it('Done removes, then adds, then saves the order', async () => {
     expect(res).toEqual({ failed: 0 });
 });
 
-it('a new tab goes after the last of its kind, a town after its country', () => {
+it('a new tab goes after the last of its kind, a town after its region, which it brings', () => {
     const town = { city: 'Zzmarkerton', normalized: 'zzmarkerton', region: 'North Holland', countryCode: 'NL' } as never;
     let d = addTab(initialDraft(START), nos, 'NOS');
     d = addCountry(d, 'DE', 'Germany');
-    d = addPlace(d, town);
-    expect(d.pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'place:NL|north holland|zzmarkerton', 'country:DE', 'pub:p1', 'pub:p2']);
+    d = addPlace(d, town, 'Netherlands');
+    expect(d.pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'place:NL|north holland|', 'place:NL|north holland|zzmarkerton', 'country:DE', 'pub:p1', 'pub:p2']);
+});
+
+it.each([
+    ['its country and region too', 'United States', { city: 'Brooklyn', normalized: 'brooklyn', region: 'New York', countryCode: 'US' }, ['country:US', 'place:US|new york|', 'place:US|new york|brooklyn']],
+    ['no region that is only a code', 'United Kingdom', { city: 'Leeds', normalized: 'leeds', region: 'ENG', countryCode: 'GB' }, ['country:GB', 'place:GB|eng|leeds']],
+    ['no region that is its country', 'Singapore', { city: 'Jurong', normalized: 'jurong', region: 'Singapore', countryCode: 'SG' }, ['country:SG', 'place:SG|singapore|jurong']],
+    ['a region of its own name', 'Netherlands', { city: 'Utrecht', normalized: 'utrecht', region: 'Utrecht', countryCode: 'NL' }, ['place:NL|utrecht|', 'place:NL|utrecht|utrecht']],
+])('a town brings %s, and is the one to open', (_what, country, town, want) => {
+    const d = addPlace(initialDraft(START), town, country);
+    expect(d.pages.map((p) => p.id).filter((id) => !START.some((p) => p.id === id))).toEqual(want);
+    expect(d.added).toBe(want.at(-1));
 });
 
 it('one failed tab does not stop the rest and is counted', async () => {

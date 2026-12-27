@@ -69,17 +69,20 @@ export interface SourceRowProps {
 /** A town: its province and country under its name, and the name never leaves the phone for display. */
 export function PlaceRow({
     town,
+    name = town.city,
     listed,
     ...props
 }: Omit<SourceRowProps, 'rawName' | 'country' | 'verbatim'> & {
     readonly town: { readonly countryCode: string; readonly region: string | null; readonly city: string };
+    /** A region's own name: it has no town. */
+    readonly name?: string;
     /** The towns listed with it, to tell two of one name apart. */
     readonly listed?: readonly { readonly countryCode: string; readonly region: string | null; readonly city: string }[];
 }) {
     const appLanguage = useAppLanguage();
     const alpha3 = alpha2ToAlpha3(town.countryCode) ?? town.countryCode;
-    const name = [shownRegion(town, listed), localizedCountryName(alpha3, appLanguage)].filter(Boolean).join(', ');
-    return <SourceRow {...props} rawName={town.city} verbatim country={{ alpha3, name }} />;
+    const inside = [town.city ? shownRegion(town, listed) : null, localizedCountryName(alpha3, appLanguage)].filter(Boolean).join(', ');
+    return <SourceRow {...props} rawName={name} verbatim country={{ alpha3, name: inside }} />;
 }
 
 export default function SourceRow({

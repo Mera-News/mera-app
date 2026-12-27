@@ -1,4 +1,4 @@
-// A town's list in Explore: the town's stories, then its province's, each under its own name. Real:
+// A town's or region's list in Explore: its own stories only. Real:
 // PlaceArticleList, the shared list and paging hook, ArticleService, Apollo and MSW. Faked: reanimated, cards.
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
@@ -33,8 +33,9 @@ jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => {
     return { ArticleStandaloneCompactCard: ({ article }: any) => R.createElement(Text, { testID: `row-${article._id}` }, article._id) };
 });
 
-const EMPTY = 'No top stories in the last 48 hours.';
+const EMPTY = 'Nothing new here today';
 const OFFLINE = "You're offline. World pages and search need a connection.";
+const northHolland = { countryCode: 'NL', region: 'North Holland', city: '', normalized: '' };
 const hilversum = { countryCode: 'NL', region: 'North Holland', city: 'Hilversum', normalized: 'hilversum' };
 
 type Row = [string, 'CITY' | 'REGION'];
@@ -66,24 +67,23 @@ beforeEach(() => {
     requests = [];
     pages = [[]];
     useNetworkStore.setState({ isConnected: true, serverReachable: true } as never);
-    server.use(
-        graphql.query('GetArticlesForPlace', ({ variables }) => {
-            const i = requests.push(variables) - 1;
-            const page = pages[Math.min(i, pages.length - 1)];
-            if (page === 'fail') return HttpResponse.json({ errors: [{ message: 'boom' }] });
-            const more = i < pages.length - 1;
-            return HttpResponse.json({
-                data: {
-                    articlesForPlace: {
-                        __typename: 'ArticlesForPlaceResponse',
-                        articles: page.map(([id]) => article(id)),
-                        levels: page.map(([, level]) => level),
-                        pageInfo: { __typename: 'CursorPageInfo', endCursor: more ? `c${i}` : null, hasNextPage: more, pageSize: 20 },
-                    },
+    const answer = ({ variables }: { variables: Record<string, unknown> }): any => {
+        const i = requests.push(variables) - 1;
+        const page = pages[Math.min(i, pages.length - 1)];
+        if (page === 'fail') return HttpResponse.json({ errors: [{ message: 'boom' }] });
+        const more = i < pages.length - 1;
+        return HttpResponse.json({
+            data: {
+                articlesForPlace: {
+                    __typename: 'ArticlesForPlaceResponse',
+                    articles: page.map(([id]) => article(id)),
+                    levels: page.map(([, level]) => level),
+                    pageInfo: { __typename: 'CursorPageInfo', endCursor: more ? `c${i}` : null, hasNextPage: more, pageSize: 20 },
                 },
-            });
-        }),
-    );
+            },
+        });
+    };
+    server.use(graphql.query('GetArticlesForPlace', answer), graphql.query('GetArticlesForRegion', answer));
 });
 
 const show = (place: Parameters<typeof PlaceArticleList>[0]['place'] = hilversum) =>
@@ -93,60 +93,43 @@ const texts = () => screen.getAllByText(/./).map((el) => el.props.children);
 const endReached = () => act(async () => { list().props.onEndReached?.(); });
 const pull = () => act(async () => { list().props.refreshControl.props.onRefresh(); });
 
-it('draws the town, then the province, each under its name, and sends the place row spelling', async () => {
-    pages = [[['a', 'CITY'], ['b', 'CITY'], ['c', 'REGION']]];
+it('a town shows its own stories only, and stops asking where its region starts', async () => {
+    pages = [[['a', 'CITY'], ['b', 'CITY']], [['b2', 'CITY'], ['c', 'REGION']], [['d', 'REGION']]];
     await show();
-    await screen.findByTestId('row-c');
-    expect(texts()).toEqual(['Hilversum', 'a', 'b', 'North Holland', 'c']);
-    expect(screen.getAllByRole('header')).toHaveLength(2);
-    expect(requests[0]).toEqual(expect.objectContaining({ countryCode: 'NL', region: 'North Holland', city: 'hilversum' }));
-});
-
-it('a list that starts with the province has no town title', async () => {
-    pages = [[['c', 'REGION']]];
-    await show();
-    await screen.findByTestId('row-c');
-    expect(texts()).toEqual(['North Holland', 'c']);
-});
-
-it('a town without a province has the town title only', async () => {
-    pages = [[['a', 'CITY'], ['b', 'CITY']]];
-    await show({ ...hilversum, region: null });
     await screen.findByTestId('row-b');
-    expect(texts()).toEqual(['Hilversum', 'a', 'b']);
+    expect(requests[0]).toEqual(expect.objectContaining({ countryCode: 'NL', region: 'North Holland', city: 'hilversum' }));
+    await endReached();
+    await screen.findByTestId('row-b2');
+    expect(requests[1]).toEqual(expect.objectContaining({ after: 'c0' }));
+    await endReached();
+    await act(() => new Promise((r) => setTimeout(r, 30)));
+    expect(requests).toHaveLength(2);
+    expect(texts()).toEqual(['a', 'b', 'b2']);
+    expect(screen.queryAllByRole('header')).toEqual([]);
 });
 
-it('a province the server knows only by a code is titled with its country', async () => {
-    pages = [[['a', 'CITY'], ['c', 'REGION']]];
-    await show({ ...hilversum, region: '07' });
-    await screen.findByTestId('row-c');
-    expect(texts()).toEqual(['Hilversum', 'a', 'Netherlands', 'c']);
-});
-
-it('a province named like its town gets no title of its own', async () => {
-    pages = [[['a', 'CITY'], ['c', 'REGION']]];
-    await show({ countryCode: 'NL', region: 'Utrecht', city: 'Utrecht', normalized: 'utrecht' });
-    await screen.findByTestId('row-c');
-    expect(texts()).toEqual(['Utrecht', 'a', 'c']);
-});
-
-it('a next page that starts in the middle of a part draws no second title', async () => {
-    pages = [[['a', 'CITY'], ['c', 'REGION']], [['c', 'REGION'], ['d', 'REGION']]];
-    await show();
+it('a region shows every story it is given, and asks on', async () => {
+    pages = [[['c', 'REGION']], [['d', 'REGION']]];
+    await show(northHolland);
     await screen.findByTestId('row-c');
     await endReached();
     await screen.findByTestId('row-d');
-    expect(texts()).toEqual(['Hilversum', 'a', 'North Holland', 'c', 'd']);
-    expect(requests[1]).toEqual(expect.objectContaining({ after: 'c0' }));
+    expect(texts()).toEqual(['c', 'd']);
+    expect(requests[0]).not.toHaveProperty('city');
 });
 
-it('nothing in town and province is one line, and pull to refresh still works', async () => {
+it('a town with nothing of its own says so, and pull to refresh still works', async () => {
+    pages = [[['c', 'REGION']], [['a', 'CITY']]];
     await show();
     await screen.findByText(EMPTY);
     expect(texts()).toEqual([EMPTY]);
-    pages = [[], [['a', 'CITY']]];
     await pull();
     await screen.findByTestId('row-a');
+});
+
+it('an empty region says so too', async () => {
+    await show(northHolland);
+    await screen.findByText(EMPTY);
 });
 
 it('a load error offers Try again and is not shown as no stories', async () => {
@@ -159,7 +142,7 @@ it('a load error offers Try again and is not shown as no stories', async () => {
 });
 
 it('a next page error keeps the list and offers Try again', async () => {
-    pages = [[['a', 'CITY']], 'fail', [['c', 'REGION']]];
+    pages = [[['a', 'CITY']], 'fail', [['c', 'CITY']]];
     await show();
     await screen.findByTestId('row-a');
     await endReached();
@@ -194,16 +177,9 @@ it('a page that was never the visible one sends nothing until it is', async () =
     expect(requests).toHaveLength(1);
 });
 
-it('a province spelled like its town but for an accent gets no title of its own', async () => {
-    pages = [[['a', 'CITY'], ['c', 'REGION']]];
-    await show({ countryCode: 'CH', region: 'Zurich', city: 'Z\u00fcrich', normalized: 'zurich' });
-    await screen.findByTestId('row-c');
-    expect(texts()).toEqual(['Z\u00fcrich', 'a', 'c']);
-});
-
 // Setup shows a town's tab the moment it is picked, and shows Continue once its list has settled.
 it.each([
-    ['a town with no story yet', [] as Row[], 'empty', /No top stories in the last 48 hours/],
+    ['a town with no story yet', [] as Row[], 'empty', /Nothing new here today/],
     ['a server without town news', 'fail' as const, 'error', null],
 ])('%s settles, so setup never waits on it', async (_case, page, status, line) => {
     pages = [page];

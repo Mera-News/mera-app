@@ -202,10 +202,12 @@ ops.push({
     },
 });
 
-query<'articlesForPlace'>('GetArticlesForPlace', (c) => {
+const placePage = (level: string) => (c: Ctx) => {
     const { articles, pageInfo } = articlePage(c, articlesForCountry(c.variables.countryCode));
-    return { articlesForPlace: { articles, pageInfo, levels: articles.map(() => 'CITY' as never) } };
-});
+    return { articlesForPlace: { articles, pageInfo, levels: articles.map(() => level as never) } };
+};
+query<'articlesForPlace'>('GetArticlesForPlace', placePage('CITY'));
+query<'articlesForPlace'>('GetArticlesForRegion', placePage('REGION'));
 
 const headlinesPage = (c: Ctx) => {
     const leaders = storyLeaders(articlesForCountry(c.variables.countryCode));

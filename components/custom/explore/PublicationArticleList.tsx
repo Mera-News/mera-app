@@ -9,7 +9,7 @@
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, StyleSheet, View, type ListRenderItem } from 'react-native';
+import { RefreshControl, View, type ListRenderItem } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler, useSharedValue } from 'react-native-reanimated';
 
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
@@ -85,7 +85,7 @@ export function CountryLatestList({ alpha3, ...rest }: ListProps & { readonly al
     return <ArticleList result={result} testID={`explore-country-latest-${alpha3}`} {...rest} />;
 }
 
-export function ArticleList<T extends NewsArticle = NewsArticle>({
+export function ArticleList({
     result,
     testID,
     active,
@@ -98,15 +98,12 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
     sideInset = PAGE_SIDE_INSET,
     onPreviewPress,
     onSettled,
-    headingOf,
-    emptyText,
+    emptyState,
 }: ListProps & {
     readonly result: PublicationArticlesResult;
     readonly testID: string;
-    /** A part title to draw above this row, or null. */
-    readonly headingOf?: (item: T, previous: T | null) => string | null;
     /** Instead of "no latest news". */
-    readonly emptyText?: string;
+    readonly emptyState?: React.ReactElement;
 }) {
     const { t } = useTranslation();
     const colors = useColors();
@@ -144,31 +141,17 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
     });
     const onScroll = useComposedEventHandler([scrollHandler ?? null, tick]);
 
-    // Only a titled list reads its neighbours: any other keeps one row drawer as pages load.
-    const titled = headingOf ? articles : null;
     const renderItem: ListRenderItem<NewsArticle> = useCallback(
-        ({ item, index }) => {
-            const card = (
-                <ArticleStandaloneCompactCard
-                    article={item}
-                    preview={!!onPreviewPress}
-                    onPress={onPreviewPress ?? (() => openArticle({ articleId: item._id }))}
-                    zoomHref={onPreviewPress ? undefined : articleHref({ articleId: item._id })}
-                    subjectExtras={{ origin: 'article', surface: 'explore' }}
-                />
-            );
-            const heading = headingOf?.(item as T, (titled?.[index - 1] as T | undefined) ?? null);
-            if (!heading) return card;
-            return (
-                <>
-                    <Text style={[styles.heading, { color: colors.ink3 }]} accessibilityRole="header">
-                        {heading}
-                    </Text>
-                    {card}
-                </>
-            );
-        },
-        [openArticle, onPreviewPress, headingOf, titled, colors],
+        ({ item }) => (
+            <ArticleStandaloneCompactCard
+                article={item}
+                preview={!!onPreviewPress}
+                onPress={onPreviewPress ?? (() => openArticle({ articleId: item._id }))}
+                zoomHref={onPreviewPress ? undefined : articleHref({ articleId: item._id })}
+                subjectExtras={{ origin: 'article', surface: 'explore' }}
+            />
+        ),
+        [openArticle, onPreviewPress],
     );
 
     const empty =
@@ -185,11 +168,13 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
                     <ButtonText>{t('common.retry')}</ButtonText>
                 </Button>
             </VStack>
+        ) : state === 'ready' && emptyState ? (
+            emptyState
         ) : (
             <VStack className="items-center py-16 p-6" space="md" testID="explore-pub-empty">
                 <MaterialIcons name="article" size={48} color={colors.ink3} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
                 <Text size="md" className="text-ink-2 text-center">
-                    {state === 'offline' ? t('world.offline') : (emptyText ?? t('publicationPage.noLatest'))}
+                    {state === 'offline' ? t('world.offline') : t('publicationPage.noLatest')}
                 </Text>
             </VStack>
         );
@@ -242,8 +227,3 @@ export function ArticleList<T extends NewsArticle = NewsArticle>({
         />
     );
 }
-
-// As the Explore setup sheet's heading.
-const styles = StyleSheet.create({
-    heading: { fontSize: 14, lineHeight: 20, fontWeight: '600', marginTop: 22, marginBottom: 2 },
-});

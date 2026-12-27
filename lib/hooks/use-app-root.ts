@@ -185,11 +185,13 @@ export function useAppRoot() {
       afterHydrate: () => {
         applyLanguage(useAppLanguageStore.getState().appLanguage);
 
-        // The Explore tabs' one-time move, here because the publisher names are loaded by now.
+        // The Explore tabs' one-time moves, here because the publisher names are loaded by now.
         // Required at call time, so module evaluation order stays as above.
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         void (require('@/lib/explore/publication-tabs') as typeof import('@/lib/explore/publication-tabs'))
           .ensurePublicationTabs();
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        void (require('@/lib/explore/place-pages') as typeof import('@/lib/explore/place-pages')).ensureRegionTabs();
 
         // On cloud processing, delete retired and unknown model files. The
         // current model stays, so switching back to On this phone needs no

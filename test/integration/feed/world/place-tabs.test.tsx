@@ -7,7 +7,8 @@ import React from 'react';
 
 import { useExplorePages } from '@/components/custom/explore/use-explore-pages';
 import database from '@/lib/database';
-import { findTown } from '@/lib/explore/place-pages';
+import { ensureRegionTabs, findTown } from '@/lib/explore/place-pages';
+import { peekPendingPage, resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 import { addBrowsePlace, getBrowsePlaces } from '@/lib/explore/browse-places';
 import logger from '@/lib/logger';
 import { loadPageOrders, resetPageOrders, setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
@@ -34,7 +35,7 @@ jest.mock('@/components/custom/explore/PublicationArticleList', () => ({ __esMod
 const mockPlaceLists: Record<string, any> = {};
 jest.mock('@/components/custom/explore/PlaceArticleList', () => ({
     PlaceArticleList: (props: any) => {
-        mockPlaceLists[props.place.city] = props;
+        mockPlaceLists[props.place.city || props.place.region] = props;
         return null;
     },
 }));
@@ -92,6 +93,7 @@ const row = (city: string, region: string | null, countryCode: string, normalize
     population: 1,
     search_keys: [normalized],
 });
+const OVERIJSSEL = { countryCode: 'NL', region: 'Overijssel', city: '', normalized: '' };
 const DEVENTER = { countryCode: 'NL', region: 'Overijssel', city: 'Deventer', normalized: 'deventer' };
 
 let rows: ReturnType<typeof row>[];
@@ -105,6 +107,7 @@ beforeEach(() => {
     searches = [];
     failSearch = false;
     resetPageOrders();
+    resetPendingPage();
     for (const k of Object.keys(mockPlaceLists)) delete mockPlaceLists[k];
     jest.mocked(useFocusEffect).mockImplementation((cb) => React.useEffect(cb, [cb]));
     server.use(
@@ -155,7 +158,7 @@ it('switch off: stored towns change nothing and no place request goes out', asyn
     expect(searches).toEqual([]);
 });
 
-it('a town added from search is a tab after Done and a restart; × and Undo', async () => {
+it('a town added from search is a tab with its region after Done and a restart; × and Undo', async () => {
     const undo = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => {});
     const first = await render(<WorldPages />);
     await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands']));
@@ -168,26 +171,30 @@ it('a town added from search is a tab after Done and a restart; × and Undo', as
     await waitFor(() => expect(screen.getByTestId('sources-place-0-remove')).toBeTruthy());
     expect(screen.queryByTestId('sources-place-0-add')).toBeNull();
     await done();
-    await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands', 'Deventer']));
-    expect(mockPills[2]).toMatchObject({ id: 'place:NL|overijssel|deventer', icon: 'place' });
+    await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands', 'Overijssel', 'Deventer']));
+    expect(mockPills[2]).toMatchObject({ id: 'place:NL|overijssel|', icon: 'place' });
+    expect(mockPills[3]).toMatchObject({ id: 'place:NL|overijssel|deventer', icon: 'place' });
     expect(mockPlaceLists.Deventer.place).toEqual(DEVENTER);
-    expect(await getBrowsePlaces()).toEqual([DEVENTER]);
+    expect(mockPlaceLists.Overijssel.place).toEqual(OVERIJSSEL);
+    expect(await getBrowsePlaces()).toEqual([OVERIJSSEL, DEVENTER]);
+    // The town opens.
+    await waitFor(() => expect(peekPendingPage('world')).toBe('place:NL|overijssel|deventer'));
 
     // Restart, with the order the reader set.
-    usePageOrderStore.setState({ stored: ['place:NL|overijssel|deventer', 'world', 'country:NL'] });
+    usePageOrderStore.setState({ stored: ['place:NL|overijssel|deventer', 'world', 'country:NL', 'place:NL|overijssel|'] });
     await settingService.setSetting('nav_order_world', JSON.stringify(usePageOrderStore.getState().stored));
     await first.unmount();
     resetPageOrders();
     await act(() => loadPageOrders());
     await render(<WorldPages />);
-    await waitFor(() => expect(labels()).toEqual(['Deventer', 'World', 'Netherlands']));
+    await waitFor(() => expect(labels()).toEqual(['Deventer', 'World', 'Netherlands', 'Overijssel']));
 
     await act(async () => { void fireEvent.press(screen.getByTestId('remove-0')); });
-    await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands']));
-    expect(await getBrowsePlaces()).toEqual([]);
+    await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands', 'Overijssel']));
+    expect(await getBrowsePlaces()).toEqual([OVERIJSSEL]);
     await act(async () => { await undo.mock.calls[0][0].onUndo(); });
-    await waitFor(() => expect(labels()).toEqual(['Deventer', 'World', 'Netherlands']));
-    expect(await getBrowsePlaces()).toEqual([DEVENTER]);
+    await waitFor(() => expect(labels()).toEqual(['Deventer', 'World', 'Netherlands', 'Overijssel']));
+    expect(await getBrowsePlaces()).toEqual([OVERIJSSEL, DEVENTER]);
 });
 
 it('a stored order naming a town that is gone reads fine', async () => {
@@ -214,7 +221,7 @@ it('suggests the towns of Places, and sends one only when its + is tapped', asyn
     await waitFor(() => expect(screen.queryByTestId('explore-setup-suggest-place-0')).toBeNull());
     expect(searches).toEqual(['Atlantis', 'Deventer']);
     await done();
-    await waitFor(async () => expect(await getBrowsePlaces()).toEqual([DEVENTER]));
+    await waitFor(async () => expect(await getBrowsePlaces()).toEqual([OVERIJSSEL, DEVENTER]));
 });
 
 it('a town and a country added from search keep their rows, and the minus takes them off again', async () => {
@@ -352,7 +359,7 @@ it('Done waits for a tapped town that is still being looked up', async () => {
     await act(async () => release());
     await waitFor(() => expect(screen.queryByTestId('explore-setup-suggest-place-0')).toBeNull());
     await done();
-    await waitFor(async () => expect(await getBrowsePlaces()).toEqual([DEVENTER]));
+    await waitFor(async () => expect(await getBrowsePlaces()).toEqual([OVERIJSSEL, DEVENTER]));
 });
 
 it('switch off: Done in the sheet keeps where the towns were', async () => {
@@ -378,6 +385,28 @@ it('a failed town search says so, and old towns never show for a new query', asy
     await waitFor(() => expect(screen.getByText('Search is unavailable right now')).toBeTruthy());
     expect(screen.queryByTestId('sources-place-0')).toBeNull();
     expect(screen.queryByText("We don't have this publisher yet")).toBeNull();
+});
+
+it('a region named like its town says so on its tab; one twinned across a border reads with its country', async () => {
+    const at = (countryCode: string, region: string, city = '') => ({ countryCode, region, city, normalized: city.toLowerCase() });
+    await tabOf(at('NL', 'Utrecht'), at('NL', 'Utrecht', 'Utrecht'), at('NL', 'Limburg'), at('BE', 'Limburg'));
+    await waitFor(() => expect(labels().sort()).toEqual(['Limburg', 'Limburg', 'Netherlands', 'Utrecht', 'Utrecht region', 'World']));
+    expect(mockPills.flatMap((p: any) => p.a11yLabel ?? []).sort()).toEqual(['Limburg, Belgium', 'Limburg, Netherlands']);
+});
+
+it('town tabs from before regions get their region once', async () => {
+    await addBrowsePlace(DEVENTER);
+    await addBrowsePlace({ countryCode: 'GB', region: 'ENG', city: 'Leeds', normalized: 'leeds' });
+    await ensureRegionTabs();
+    expect((await getBrowsePlaces()).filter((p) => !p.city)).toEqual([OVERIJSSEL]);
+    await render(<WorldPages />);
+    await waitFor(() => expect(labels().slice(0, 4)).toEqual(['World', 'Netherlands', 'Overijssel', 'Deventer']));
+    // Taken off, it stays off.
+    jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => {});
+    await act(async () => { void fireEvent.press(screen.getByTestId('remove-2')); });
+    await waitFor(() => expect(labels()).not.toContain('Overijssel'));
+    await ensureRegionTabs();
+    expect((await getBrowsePlaces()).filter((p) => !p.city)).toEqual([]);
 });
 
 it('two towns of one name are told apart by province', async () => {

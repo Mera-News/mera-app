@@ -1,14 +1,18 @@
-// Explore's town tabs: the client's list of them, read and written for the screen. With PLACE_TABS_ENABLED
-// off nothing is read. A town is never stored with a user: errors here carry no name.
+// Explore's region and town tabs: the client's list of them, read and written for the screen. With
+// PLACE_TABS_ENABLED off nothing is read. Neither is ever stored with a user: errors here carry no name.
 import { useFocusEffect } from 'expo-router';
+import type { TFunction } from 'i18next';
 import { useCallback, useEffect, useState } from 'react';
 
 import { PLACE_TABS_ENABLED } from '@/lib/config/feature-gates';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import {
     addBrowsePlace,
     explorePlaceId,
     getBrowsePlaces,
     isCountryItself,
+    isRegion,
+    regionOf,
     removeBrowsePlace,
     type ExplorePlace,
 } from '@/lib/explore/browse-places';
@@ -69,6 +73,36 @@ export const foldedName = (name: string) =>
 /** A bare code ("60", "ENG") is not a province's name. */
 export const namedRegion = (region: string | null | undefined) =>
     region && !/^(\d+|[A-Z]{1,3})$/.test(region) ? region : null;
+
+/** The tab of a town's region; null where there is none: no name, a bare code, or its country's own name. */
+export function regionTab(town: ExplorePlace): ExplorePlace | null {
+    const region = namedRegion(town.region) && regionOf(town);
+    return region && !isCountryItself({ ...region, normalized: region.region! }) ? region : null;
+}
+
+/** The name on a place's tab. A region says so where a town of its name has a tab too. */
+export function placeName(place: ExplorePlace, listed: readonly ExplorePlace[], t: TFunction): string {
+    const name = place.region ?? '';
+    if (!isRegion(place)) return place.city;
+    const twin = listed.some((o) => o.countryCode === place.countryCode && foldedName(o.city) === foldedName(name));
+    return twin ? t('explore.regionNamed', { name }) : name;
+}
+
+const REGIONS_ADDED = 'explore_regions_added';
+
+/** Once: a town tab from before regions had tabs gets its region's, whose news its own list ended with. */
+export const ensureRegionTabs = () =>
+    change(async () => {
+        if (!PLACE_TABS_ENABLED || (await getSetting(REGIONS_ADDED))) return;
+        for (const town of await getBrowsePlaces()) {
+            const region = regionTab(town);
+            if (region) await addBrowsePlace(region);
+        }
+        await setSetting(REGIONS_ADDED, '1');
+    }).catch((error) => {
+        // Not marked done, so the next launch tries again.
+        logger.captureException(error, { tags: { module: 'place-pages' } });
+    });
 
 type Listed = { readonly countryCode: string; readonly region: string | null; readonly city: string };
 

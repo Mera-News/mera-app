@@ -6,12 +6,13 @@ import PublicationArticleList, { CountryLatestList } from '@/components/custom/e
 import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/explore/ScopeArticleList';
 import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
+import { setPendingPage } from '@/components/custom/nav/navigate-to-page';
 import TabPages from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import {
     removeExplorePageWithUndo,
 } from '@/components/custom/publication-preferences/follow-publication';
-import { addPlacePage, foldedName, removePlacePage, shownRegion } from '@/lib/explore/place-pages';
+import { addPlacePage, foldedName, placeName, removePlacePage, shownRegion } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
 import { addPublicationTab, removePublicationTab } from '@/lib/explore/publication-tabs';
@@ -108,25 +109,25 @@ export function WorldPages() {
     useEffect(() => {
         for (const p of pages) if (p.kind === 'publication') requestDisplay(p.pub.rawName);
     }, [pages, requestDisplay]);
+    const places = useMemo(() => pages.flatMap((p) => (p.kind === 'place' ? [p.place] : [])), [pages]);
     const pageLabel = useCallback(
         (p: ExplorePage) => {
             if (p.kind === 'publication') return displayNames[p.pub.rawName] ?? p.pub.rawName;
-            if (p.kind === 'place') return p.place.city;
+            if (p.kind === 'place') return placeName(p.place, places, t);
             return p.kind === 'world' ? t(PAGE_META.world.labelKey) : countryPillLabel(p.world.scope, appLanguage);
         },
-        [t, displayNames, appLanguage],
+        [t, displayNames, appLanguage, places],
     );
-    // Two town tabs of one name are read and removed by town and province.
+    // Two town or region tabs of one name are read and removed with what they lie in.
     const twinName = useCallback(
         (p: ExplorePage): string | undefined => {
-            if (p.kind !== 'place' || !p.place.region) return undefined;
-            const name = foldedName(p.place.city);
-            const towns = pages.flatMap((o) => (o.kind === 'place' ? [o.place] : []));
-            if (towns.filter((o) => foldedName(o.city) === name).length < 2) return undefined;
+            if (p.kind !== 'place') return undefined;
+            const name = pageLabel(p);
+            if (places.filter((o) => foldedName(placeName(o, places, t)) === foldedName(name)).length < 2) return undefined;
             const alpha3 = alpha2ToAlpha3(p.place.countryCode) ?? p.place.countryCode;
-            return `${p.place.city}, ${shownRegion(p.place, towns) ?? localizedCountryName(alpha3, appLanguage)}`;
+            return `${name}, ${(p.place.city && shownRegion(p.place, places)) || localizedCountryName(alpha3, appLanguage)}`;
         },
-        [pages, appLanguage],
+        [places, pageLabel, t, appLanguage],
     );
     const pills: PagePill[] = useMemo(
         () =>
@@ -170,6 +171,9 @@ export function WorldPages() {
             addTab: addPublicationTab,
             removeTab: removePublicationTab,
             saveOrder,
+        }).then((res) => {
+            if (draft.added) setPendingPage(draft.added);
+            return res;
         });
         setSetupOpen(false);
     }, []);

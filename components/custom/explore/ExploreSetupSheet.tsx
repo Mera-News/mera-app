@@ -24,7 +24,7 @@ import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { useRestartHold } from '@/lib/app-restart';
 import { countryPageId, pageTag, publicationPageId } from '@/components/custom/nav/page-registry';
 import { explorePlaceId, isCountryItself } from '@/lib/explore/browse-places';
-import { findTown, type OwnTown } from '@/lib/explore/place-pages';
+import { findTown, placeName, type OwnTown } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { hapticLight } from '@/lib/haptics';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -108,7 +108,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
         setTownNote(typeof found === 'string' ? found : null);
         if (found === 'failed') return;
         setMatched((m) => ({ ...m, [townKey(town)]: found === 'none' ? '' : explorePlaceId(found) }));
-        if (found !== 'none') setDraft((d) => addPlace(d, found));
+        if (found !== 'none') setDraft((d) => addPlace(d, found, countryName(found.countryCode)));
     };
 
     // Done and a publication's + wait for a tapped town, or the draft goes without it.
@@ -127,11 +127,11 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
             addCountry: (alpha2, name) => setDraft((d) => addCountry(d, alpha2, name)),
             removeCountry: (alpha2) => setDraft((d) => removePage(d, countryPageId(alpha2))),
             hasPlace: (place) => draft.pages.some((p) => p.id === explorePlaceId(place)),
-            addPlace: (place) => setDraft((d) => addPlace(d, place)),
+            addPlace: (place) => setDraft((d) => addPlace(d, place, countryName(place.countryCode))),
             removePlace: (place) => setDraft((d) => removePage(d, explorePlaceId(place) as DraftPage['id'])),
             add: (pub) => commit(addTab(draft, pub, pub.rawName)),
         }),
-        [draft, pageAlpha2s, commit],
+        [draft, pageAlpha2s, commit, countryName],
     );
 
     const footer = <SheetButton kind="fill" label={t('common.done')} onPress={() => commit(draft)} testID="explore-setup-done" />;
@@ -207,6 +207,8 @@ function PageRows({
     readonly onMove: (from: number, to: number) => void;
     readonly onRemove: (id: DraftPage['id']) => void;
 }) {
+    const { t } = useTranslation();
+    const places = pages.flatMap((p) => (p.kind === 'place' ? [p.place] : []));
     const heights = useRef<number[]>([]);
     const rowHeight = () => {
         const known = heights.current.filter((h) => h > 0);
@@ -227,6 +229,7 @@ function PageRows({
                 <PageRow
                     key={p.id}
                     page={p}
+                    name={p.kind === 'place' ? placeName(p.place, places, t) : p.label}
                     index={i}
                     count={pages.length}
                     onLayoutHeight={(h) => (heights.current[i] = h)}
@@ -241,6 +244,7 @@ function PageRows({
 
 function PageRow({
     page,
+    name,
     index,
     count,
     onLayoutHeight,
@@ -249,6 +253,7 @@ function PageRow({
     onRemove,
 }: {
     readonly page: DraftPage;
+    readonly name: string;
     readonly index: number;
     readonly count: number;
     readonly onLayoutHeight: (h: number) => void;
@@ -313,9 +318,9 @@ function PageRow({
     return (
         <Animated.View style={style} onLayout={(e) => onLayoutHeight(e.nativeEvent.layout.height)}>
             {page.kind === 'place' ? (
-                <PlaceRow town={page.place} {...row} />
+                <PlaceRow town={page.place} name={name} {...row} />
             ) : (
-                <SourceRow rawName={page.label} flagAlpha2={page.kind === 'country' ? page.alpha2 : undefined} {...row} />
+                <SourceRow rawName={name} flagAlpha2={page.kind === 'country' ? page.alpha2 : undefined} {...row} />
             )}
         </Animated.View>
     );

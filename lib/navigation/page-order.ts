@@ -77,15 +77,16 @@ export function parsePageOrder(raw: string | null | undefined): string[] | null 
 }
 
 /** `order` with a new Explore tab in it: the one rule for every way a tab is added. World is first, a
- *  country goes before its own first town, else after the last country, a town after its own country (with
- *  no such tab, after the last country), a publication after the last publication or at the end. No tab already there moves. */
+ *  country goes before its own first region or town, else after the last country; a region (`place:NL|utrecht|`)
+ *  before its own first town, else after its country's other places; a town after its region and that region's
+ *  towns, else after its country's places (with no such tab, after the last country); a publication after the last publication or at the end. No tab already there moves. */
 export function placeTab(order: readonly string[], id: string): string[] {
   if (order.includes(id)) return [...order];
   const last = (prefix: string) => order.map((other) => other.startsWith(prefix)).lastIndexOf(true);
-  /** The place after the tab at `i` and the towns right behind it. */
-  const after = (i: number, towns: string) => {
+  /** The place after the tab at `i` and the regions and towns right behind it. */
+  const after = (i: number, places: string) => {
     let at = i + 1;
-    while (order[at]?.startsWith(towns)) at += 1;
+    while (order[at]?.startsWith(places)) at += 1;
     return at;
   };
   const country = last('country:');
@@ -97,8 +98,13 @@ export function placeTab(order: readonly string[], id: string): string[] {
     else at = country < 0 ? order.indexOf('world') + 1 : after(country, `place:${order[country].slice('country:'.length)}|`);
   } else if (id.startsWith('place:')) {
     const code = id.slice('place:'.length, id.indexOf('|'));
+    const area = id.slice(0, id.lastIndexOf('|') + 1);
     const own = order.indexOf(`country:${code}`);
-    at = own < 0 ? after(country < 0 ? order.indexOf('world') : country, 'place:') : after(own, `place:${code}|`);
+    const region = order.indexOf(area);
+    const town = id === area ? order.findIndex((other) => other.startsWith(area)) : -1;
+    if (town >= 0) at = town;
+    else if (region >= 0) at = after(region, area);
+    else at = own < 0 ? after(country < 0 ? order.indexOf('world') : country, 'place:') : after(own, `place:${code}|`);
   } else at = (last('pub:') + 1) || order.length;
   return [...order.slice(0, at), id, ...order.slice(at)];
 }
