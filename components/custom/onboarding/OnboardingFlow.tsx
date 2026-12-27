@@ -1,6 +1,6 @@
 // The setup, one page at a time: where they want news from, whom they trust, each answer a
 // tab in the Explore shown under the question; that preview then becomes the Explore page. Then stories, the
-// Stories page, the optional trial offer (only to a reader who can have it), with Mera AI the first facts and
+// Stories page, the Mera AI page (the optional trial offer, or the plan already held), with Mera AI the first facts and
 // the Profile page, the reminder hours and the ending.
 // A floating Continue (flow/continue.ts) moves on. Mounted only by OnboardingScreen (the one chokepoint).
 //
@@ -56,7 +56,7 @@ import { ContinueContext, type ContinueAction } from './flow/continue';
 import { useOnboardingDirection } from './flow/direction';
 import { dotCount, dotNumber, nextStep, previousStep, type OnboardingStepId, type StepContext } from './flow/onboarding-step';
 import { useHotTopics } from './flow/hot-topics';
-import { clearSetupFacts } from './flow/setup-facts-row';
+import { clearSetupFacts, readTrialStartedHere, writeTrialStartedHere } from './flow/setup-facts-row';
 import { useSetupTabs } from './flow/setup-tabs';
 import type { StepProps } from './flow/step-props';
 import { useKeyboardHeight } from './flow/use-keyboard-up';
@@ -117,8 +117,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const [stored, setStored] = useState<OnboardingStepId | null>(null);
     const follows = counts?.follows ?? 0;
 
-    // Asked for as setup opens, so the trial page never waits. It is offered to whom the locked For You
-    // screen would offer it: Mera AI off and an eligible offer.
+    // Asked for as setup opens, so the trial page never waits. The offer goes to whom the locked For You
+    // screen would offer it: Mera AI off and an eligible offer. A reader with Mera AI on sees the page too,
+    // unless they started the trial on it.
     const offer = useServerTrialOffer();
     const meraAi = useMeraAi();
     const trial = meraAi === 'off' && trialOnOffer(offer);
@@ -138,13 +139,19 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         };
     }, [step]);
     const late = waited === step;
-    /** Known that there is no trial here: a plan, or an answered offer that is none. */
-    const knownNoTrial = meraAi === 'on' || (offer !== undefined && !trialOnOffer(offer) && (offer !== null || meraAi === 'off'));
-    const noTrial = !trial && (knownNoTrial || late);
+    // Read before the step row, so a resume knows it.
+    const startedHere = useRef(false);
+    const trialStarted = useCallback(() => {
+        startedHere.current = true;
+        void writeTrialStartedHere();
+    }, []);
+    /** Known that there is nothing to show: no plan and an answered offer that is none. */
+    const knownNoTrial = meraAi === 'off' && offer !== undefined && !trialOnOffer(offer);
+    const noTrial = startedHere.current || (!trial && meraAi !== 'on' && (knownNoTrial || late));
     const [articleCount, setArticleCount] = useState<number | null>(null);
     useEffect(() => {
-        if (trial) void ArticleService.getRecentArticleCount().then(setArticleCount);
-    }, [trial]);
+        if (trial || meraAi === 'on') void ArticleService.getRecentArticleCount().then(setArticleCount);
+    }, [trial, meraAi]);
 
     // Null until first read. A page the reader cannot have (a resume, or Mera AI turned off) goes to the next
     // one. A plan that turns on after the facts were passed over moves nobody.
@@ -163,7 +170,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const unread = (page: OnboardingStepId) => plan === 'unknown' && !gaveUp.current.has(page);
         return {
             follows,
-            trial: unread('trial') ? offer === undefined || offer === null || trialOnOffer(offer) : plan === 'off' && (offer === undefined || trialOnOffer(offer)),
+            trial: !startedHere.current && (unread('trial') || plan === 'on' || (plan === 'off' && (offer === undefined || trialOnOffer(offer)))),
             ai: plan === 'on' || unread('facts'),
             hasFacts: !!facts?.length,
         };
@@ -176,7 +183,8 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         startOnboardingBackgroundWork(userId);
         void (async () => {
             // The tabs write Explore's order, so its stored row is read before they exist.
-            await Promise.all([markOnboardingStarted().catch(() => undefined), loadPageOrders()]);
+            const [, , started] = await Promise.all([markOnboardingStarted().catch(() => undefined), loadPageOrders(), readTrialStartedHere()]);
+            startedHere.current = started;
             const row = await readOnboardingStep().catch((error: unknown): OnboardingStepId => {
                 logger.warn('[onboarding] step row not read', { error: String(error) });
                 return 'live';
@@ -304,7 +312,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     onStart={() => void finish()}
                                     ai={meraAi === 'on'}
                                     showFacts={showFacts}
-                                    trial={{ offered: trial, gone: noTrial, articleCount }}
+                                    trial={{ offered: trial, gone: noTrial, articleCount, onStarted: trialStarted }}
                                     skip={action?.onSkip}
                                 />
                             </View>
@@ -333,7 +341,7 @@ interface PageProps {
     ai: boolean;
     /** The plan allows the facts page; while it is read, Mera's mark stands in. */
     showFacts: boolean;
-    trial: Pick<TrialStepProps, 'offered' | 'gone' | 'articleCount'>;
+    trial: Pick<TrialStepProps, 'offered' | 'gone' | 'articleCount' | 'onStarted'>;
     /** The page's own Skip, when it stays on the page. */
     skip?: () => void;
 }

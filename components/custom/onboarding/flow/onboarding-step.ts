@@ -32,7 +32,7 @@ export function dotNumber(step: OnboardingStepId, ai: boolean): number | null {
 /** What this reader has: it decides which pages are passed over. */
 export interface StepContext {
     follows: number;
-    /** A trial is on offer. */
+    /** The Mera AI page shows: a trial is on offer, or Mera AI is on and was not started on that page. */
     trial: boolean;
     /** Mera AI is on. */
     ai: boolean;

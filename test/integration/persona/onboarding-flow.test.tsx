@@ -400,6 +400,10 @@ describe('with Mera AI', () => {
         await open();
         await onPage('follow');
         await skip();
+        // A reader with a plan sees the Mera AI page first: no dot, and its button leads to the facts.
+        await onPage('trial');
+        expect(dots()).toBeNull();
+        await press('setup-trial-profile');
         await onPage('facts');
         expect(dots()).toBe('Step 4 of 5');
         await next();

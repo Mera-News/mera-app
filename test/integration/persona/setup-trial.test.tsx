@@ -8,6 +8,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import OnboardingFlow, { TAP_LOCK_MS } from '@/components/custom/onboarding/OnboardingFlow';
 import { writeOnboardingStep } from '@/components/custom/onboarding/flow/deps';
+import { clearSetupFacts } from '@/components/custom/onboarding/flow/setup-facts-row';
 import { land } from '@/components/custom/onboarding/onboarding-landing';
 import { usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import { followOnboardingStory } from '@/lib/onboarding-data/answers';
@@ -56,12 +57,12 @@ const press = async (id: string) => {
     const el = await screen.findByTestId(id);
     await act(async () => void fireEvent.press(el));
 };
-const offer = (eligible: boolean, paid = false) =>
+const offer = (eligible: boolean, paid = false, endsAt: string | null = null) =>
     mockGql('GetTrialOffer', {
         userBilling: {
             __typename: 'UserBilling',
             entitlementExpiresAt: paid ? '2027-06-01T00:00:00.000Z' : null,
-            trialOffer: { __typename: 'TrialOffer', eligible, days: 30, endsAt: null },
+            trialOffer: { __typename: 'TrialOffer', eligible, days: 30, endsAt },
         },
     });
 const count = (n: number) => mockGql('GetRecentArticleCount', { recentArticleCount: n });
@@ -81,7 +82,8 @@ const onFacts = () => screen.findByTestId('page-facts');
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
-beforeEach(() => {
+beforeEach(async () => {
+    await clearSetupFacts();
     start.mockReset();
     useSubscriptionStore.setState({ serverTier: 'free', tier: null, serverPaid: null, trialOffer: null, trialEndsAt: null, trialUsedAt: null });
     server.use(offer(true), count(152843));
@@ -124,7 +126,6 @@ it('says no number when the count does not load', async () => {
 
 it.each([
     ['has had the trial', () => server.use(offer(false)), onReminder],
-    ['has a plan', () => (server.use(offer(false, true)), useSubscriptionStore.setState({ serverTier: 'individual' })), onFacts],
     ['gets no answer about plans', () => server.use(mockGql('GetTrialOffer', { userBilling: null })), onReminder],
 ])('a reader who %s goes straight on', async (_who, arrange, there) => {
     arrange();
@@ -141,6 +142,17 @@ it('a Try that starts goes to the facts, not past them', async () => {
     await openAt('trial');
     await press('setup-trial-try');
     await onFacts();
+    // Not a second time: not on Back,
+    await press('onboarding-back');
+    await settle();
+    expect(screen.queryByTestId('onboarding-trial')).toBeNull();
+    // nor after a relaunch in the middle of setup.
+    await cleanup();
+    await act(async () => {});
+    await settleWrites();
+    await openAt('trial');
+    await onFacts();
+    expect(screen.queryByTestId('onboarding-trial')).toBeNull();
 });
 
 it('Try starts the trial once and goes on in setup', async () => {
@@ -152,7 +164,7 @@ it('Try starts the trial once and goes on in setup', async () => {
     expect(start).toHaveBeenCalledTimes(1);
     await act(async () => done('started'));
     await onReminder();
-    expect(await getSetting('onboarding_step')).toBe('notifications');
+    await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('notifications'));
 });
 
 it.each([
@@ -176,11 +188,45 @@ it.each([
 const onStoriesPage = () => screen.findByTestId('setup-real-page');
 const tree = (id: string) => screen.getByTestId(id, { includeHiddenElements: true });
 
-it('a reader with a plan never sees it, whatever the offer says', async () => {
-    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true });
-    server.use(offer(true, true));
+/** The page for a reader who has Mera AI already: no offer, one button on to the facts. */
+const expectPlanPage = () => {
+    expect(screen.getByText('Mera AI is on', { includeHiddenElements: true })).toBeTruthy();
+    for (const id of ['setup-trial-try', 'setup-trial-continue']) expect(screen.queryByTestId(id)).toBeNull();
+    for (const words of ['Optional', 'No card needed for the trial.']) expect(screen.queryByText(words)).toBeNull();
+};
+
+it.each([
+    ['individual', 'Mera News Individual'],
+    ['professional', 'Mera News Professional'],
+])('a reader on the %s plan sees the page with its name, and one button on to the facts', async (tier, name) => {
+    useSubscriptionStore.setState({ serverTier: tier, serverPaid: true });
+    server.use(offer(false, true));
     await openAt('trial');
+    await onTrial();
+    expectPlanPage();
+    expect(screen.getByTestId('setup-trial-plan')).toHaveTextContent(name);
+    await screen.findByTestId('setup-trial-count');
+    expect(screen.getByText('Set up your profile')).toBeTruthy();
+    await press('setup-trial-profile');
     await onFacts();
+});
+
+it('a running trial shows its end date', async () => {
+    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: false, trialEndsAt: '2027-01-26T12:00:00.000Z' });
+    server.use(offer(false, false, '2027-01-26T12:00:00.000Z'));
+    await openAt('trial');
+    await onTrial();
+    expectPlanPage();
+    expect(screen.getByTestId('setup-trial-plan')).toHaveTextContent('Free trial ends on January 26');
+});
+
+it('Mera AI with neither a plan nor a trial known names nothing', async () => {
+    useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: false });
+    server.use(offer(false));
+    await openAt('trial');
+    await onTrial();
+    expectPlanPage();
+    expect(screen.queryByTestId('setup-trial-plan')).toBeNull();
 });
 
 it('a start that lands after the reader went back moves nothing', async () => {
@@ -244,6 +290,15 @@ it('an unread plan opens the trial page and the facts page instead of passing ov
     await onPlanWait();
     await planArrives('individual');
     await onFacts();
+});
+
+it('a plan read late opens the plan page, even with no trial left', async () => {
+    planUnknown();
+    server.use(offer(false, true));
+    await openAt('trial');
+    await onTrial();
+    await act(async () => useSubscriptionStore.setState({ serverTier: 'individual', serverPaid: true }));
+    expect(await screen.findByTestId('setup-trial-profile')).toBeTruthy();
 });
 
 it("each page counts its own 5 seconds, then moves on, and Back does not bounce off it", async () => {

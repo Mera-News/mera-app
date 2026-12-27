@@ -1,5 +1,6 @@
-// Setup's optional offer of Mera AI, shown only to a reader the locked For You screen would offer the trial.
-// Try starts it on our server (no store purchase, no card) and setup goes on; on a failure the reader stays
+// Setup's Mera AI page. A reader who has Mera AI already sees it with the plan's name (or the trial's end)
+// and one button on to the facts. Otherwise it is the optional offer, shown only to a reader the locked For
+// You screen would offer the trial. Try starts it on our server (no store purchase, no card) and setup goes on; on a failure the reader stays
 // and reads why. "Continue without Mera AI" only notes, on this device, that setup ends on Explore; For You
 // still offers the trial.
 // Nothing here tracks who sees or taps it.
@@ -11,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { TrialButton, useTrialStart } from '@/components/custom/for-you/locked/trial-offer';
+import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -28,9 +30,24 @@ export interface TrialStepProps {
     onBack: () => void;
     onDone: () => void;
     tapped: () => boolean;
+    /** The trial was started here. */
+    onStarted: () => void;
 }
 
-export default function TrialStep({ offered, gone, articleCount, onBack, onDone, tapped }: TrialStepProps) {
+/** The paid plan's name or the running trial's end; null when neither is known. */
+function usePlanLine(): string | null {
+    const { t, i18n } = useTranslation();
+    const store = useSubscriptionStore((s) => s.tier);
+    const server = useSubscriptionStore((s) => (s.serverPaid ? s.serverTier : null));
+    const trialEndsAt = useSubscriptionStore((s) => s.trialEndsAt);
+    if (store === 'professional' || server === 'professional') return t('configPanel.professionalPlan');
+    if (store === 'individual' || server === 'individual') return t('configPanel.individualPlan');
+    const ends = trialEndsAt ? Date.parse(trialEndsAt) : NaN;
+    if (!(ends > Date.now())) return null;
+    return t('settings.trialEndsOn', { date: new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long' }).format(ends) });
+}
+
+export default function TrialStep({ offered, gone, articleCount, onBack, onDone, tapped, onStarted }: TrialStepProps) {
     const { t, i18n } = useTranslation();
     const c = useColors();
     const dir = useOnboardingDirection();
@@ -42,6 +59,10 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
     // A start that ran out of time may still succeed: then the page goes on, unless the reader tapped again.
     const late = useRef(false);
     const meraAi = useMeraAi();
+    // Set by a tap on Try: the page stays the offer while the start turns Mera AI on.
+    const [tried, setTried] = useState(false);
+    const planLine = usePlanLine();
+    const mine = meraAi === 'on' && !tried;
     const mounted = useRef(true);
     useEffect(() => {
         mounted.current = true;
@@ -54,16 +75,23 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
         if (gone && !pressed.current) onDone();
     }, [gone, onDone]);
     useEffect(() => {
-        if (late.current && meraAi === 'on') onDone();
-    }, [meraAi, onDone]);
+        if (!late.current || meraAi !== 'on') return;
+        onStarted();
+        onDone();
+    }, [meraAi, onDone, onStarted]);
 
     const onTry = async () => {
         if (busy) return;
         pressed.current = true;
+        setTried(true);
         late.current = false;
         const result = await start();
+        // Noted even if the reader has gone on: the page is not for them again.
+        if (result === 'started') onStarted();
         if (!mounted.current) return;
         late.current = result === 'offline';
+        // Refused: the page follows the plan again.
+        if (result === 'used' || result === 'failed') setTried(false);
         if (result === 'started') onDone();
     };
 
@@ -84,7 +112,7 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
         ({ lineHeight: Math.ceil(size * 1.4), fontSize: size, color, fontWeight: weight, textAlign: 'center' }) as const;
     const scale = { maxFontSizeMultiplier: SHEET_MAX_SCALE };
     // Neither offered nor settled: the offer or the plan is still being read, and Try's place is held.
-    const unknown = !offered && !gone;
+    const unknown = !offered && !gone && !mine;
     const tryShown = unknown || busy || offered;
 
     const row = (group: 'news' | 'ai') => (
@@ -115,11 +143,13 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
                 <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={t('onboarding.v2.top.back')} style={styles.back} testID="onboarding-back">
                     <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-left" size={28} color={c.ink2} style={{ transform: [{ scaleX: dir.mirror }] }} />
                 </Pressable>
-                <View style={[styles.optional, { borderColor: c.line, backgroundColor: c.base }]}>
-                    <Text {...scale} style={text(14, c.ink, '600')}>
-                        {t('onboarding.v2.trial.optional')}
-                    </Text>
-                </View>
+                {mine && !planLine ? null : (
+                    <View style={[styles.optional, { borderColor: c.line, backgroundColor: c.base }]} testID="setup-trial-plan">
+                        <Text {...scale} style={text(14, c.ink, '600')}>
+                            {mine ? planLine : t('onboarding.v2.trial.optional')}
+                        </Text>
+                    </View>
+                )}
             </View>
         <ScrollView
             style={styles.fill}
@@ -135,7 +165,7 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
         >
             <View style={{ minHeight: Math.max(0, blockHeight - insets.top - ROUND_SIZE) }}>
                 <Text {...scale} accessibilityRole="header" style={[text(28, c.ink, '700'), styles.side]}>
-                    {t('onboarding.v2.trial.title')}
+                    {t(mine ? 'onboarding.v2.trial.planTitle' : 'onboarding.v2.trial.title')}
                 </Text>
                 <View style={[styles.hero, styles.side, tight && styles.heroTight]}>
                     <Cue clock={clock} from={CUE.number}>
@@ -168,20 +198,26 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
                         {noticeText}
                     </Text>
                 ) : null}
-                {tryShown ? (
-                    <View
-                        pointerEvents={unknown ? 'none' : 'auto'}
-                        accessibilityElementsHidden={unknown}
-                        importantForAccessibility={unknown ? 'no-hide-descendants' : 'auto'}
-                        style={[styles.tryBlock, { opacity: unknown ? 0 : 1 }]}
-                    >
-                        <TrialButton testID="setup-trial-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={() => void onTry()} />
-                        <Text {...scale} style={text(14, c.ink3, '500')}>
-                            {t('onboarding.v2.trial.noCard')}
-                        </Text>
-                    </View>
-                ) : null}
-                <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={busy} onPress={onWithout} />
+                {mine ? (
+                    <TrialButton testID="setup-trial-profile" label={t('onboarding.v2.trial.planButton')} onPress={() => tapped() && onDone()} />
+                ) : (
+                    <>
+                        {tryShown ? (
+                            <View
+                                pointerEvents={unknown ? 'none' : 'auto'}
+                                accessibilityElementsHidden={unknown}
+                                importantForAccessibility={unknown ? 'no-hide-descendants' : 'auto'}
+                                style={[styles.tryBlock, { opacity: unknown ? 0 : 1 }]}
+                            >
+                                <TrialButton testID="setup-trial-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={() => void onTry()} />
+                                <Text {...scale} style={text(14, c.ink3, '500')}>
+                                    {t('onboarding.v2.trial.noCard')}
+                                </Text>
+                            </View>
+                        ) : null}
+                        <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={busy} onPress={onWithout} />
+                    </>
+                )}
             </View>
         </View>
     );
