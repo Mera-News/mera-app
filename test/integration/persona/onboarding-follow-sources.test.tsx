@@ -27,6 +27,9 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 const mockFollow = jest.fn();
 const mockUnfollow = jest.fn();
 const mockState = { completions: null as unknown, loading: false };
+type Run = (input: unknown, opts: unknown) => Promise<unknown>;
+/** What the step asks Mera through, and her answer to it. */
+const mockAsk = { run: null as Run | null, answer: null as unknown };
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
@@ -36,10 +39,13 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
             mockUnfollow(search);
             return actual.unfollowOnboardingStory(search);
         },
-        useOnboardingSuggest: (_run: unknown, input: unknown) =>
-            input
+        completeFollow: async () => mockAsk.answer,
+        useOnboardingSuggest: (run: Run, input: unknown) => {
+            mockAsk.run = run;
+            return input
                 ? { data: mockState.completions, loading: mockState.loading, skipped: false }
-                : { data: null, loading: false, skipped: true },
+                : { data: null, loading: false, skipped: true };
+        },
     };
 });
 
@@ -246,6 +252,20 @@ describe('follow ask page', () => {
         mockState.completions = [...same('Kerry GAA'), { label: 'kerry  Airport', search: 'Kerry airport' }];
         await view.rerender(followTree());
         expect(labels()).toEqual([...kept, 'Kerry GAA, Suggested by Mera']);
+    });
+
+    it('a kept row is still there after a letter is typed and deleted again', async () => {
+        storeFollowCache('NL|en', 'clar', same('Clare ferry plan', 'Clarinet strike', 'Clark trial'));
+        mockState.completions = mockAsk.answer = same('Clare hospital', 'Clare wind farms');
+        await openFollow();
+        await fireEvent.changeText(field(), 'clare');
+        const labels = () => pickLabels().map(([, label]) => label.replace(', Suggested by Mera', '')).sort();
+        const all = ['Clare ferry plan', 'Clare hospital', 'Clare wind farms', 'clare'];
+        expect(labels()).toEqual(all);
+        await act(async () => void (await mockAsk.run!({ typed: 'clare', country: { code: 'NL', name: 'Netherlands' }, picked: [] }, { language: 'en' })));
+        await fireEvent.changeText(field(), 'clarex');
+        await fireEvent.changeText(field(), 'clare');
+        expect(labels()).toEqual(all);
     });
 
     it("the reader's own words show at once, with a skeleton under them while Mera writes", async () => {

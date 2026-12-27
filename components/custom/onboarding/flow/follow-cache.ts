@@ -42,9 +42,15 @@ export function lookupFollowCache(scope: string, typed: string, followed: Readon
     return { rows: out, enough: out.length >= ENOUGH_ROWS };
 }
 
+/** The rows not already among `kept`, by label or by search. */
+export const newRows = (kept: readonly FollowSuggestion[], rows: readonly FollowSuggestion[]): FollowSuggestion[] =>
+    rows.filter((r) => !kept.some((k) => followTextKey(k.label) === followTextKey(r.label) || followTextKey(k.search) === followTextKey(r.search)));
+
+/** Keeps an answer with the earlier rows that still fit, as they show together: coming back to these words finds them all. */
 export function storeFollowCache(scope: string, typed: string, rows: readonly FollowSuggestion[]): void {
     const key = followTextKey(typed);
     if (!key || rows.length === 0) return;
     if (!caches.has(scope)) caches.set(scope, new Map());
-    caches.get(scope)!.set(key, [...rows]);
+    const kept = lookupFollowCache(scope, typed, new Set()).rows;
+    caches.get(scope)!.set(key, [...kept, ...newRows(kept, rows)]);
 }

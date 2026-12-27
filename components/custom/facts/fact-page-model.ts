@@ -12,7 +12,7 @@ export interface Story {
 }
 
 /**
- * Stories per topic of this fact, across both lists: a story counts once for
+ * Stories per topic of this fact: a story counts once for
  * every topic any of its articles matched. Keyed by topic id, and by the
  * lower-cased text for matches that carry no id.
  */

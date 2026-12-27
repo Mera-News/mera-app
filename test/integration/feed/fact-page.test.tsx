@@ -68,6 +68,11 @@ jest.mock('@/lib/database/services/fact-service', () => ({
   observeFacts: () => require('rxjs').of([]),
   observeFact: (id: string) => require('rxjs').of(mockGone ? null : { id, statement: mockStatement, metadata: {}, topicsStatus: 'done' }),
 }));
+let mockTopics: Record<string, unknown>[] = [];
+jest.mock('@/lib/database/services/topic-service', () => ({
+  ...jest.requireActual('@/lib/database/services/topic-service'),
+  observeByFact: () => require('rxjs').of(mockTopics),
+}));
 jest.mock('@/lib/database/services/topic-planning-service', () => ({
   generateMoreAndWait: jest.fn(),
   holdFactOnScreen: () => () => {},
@@ -154,6 +159,7 @@ beforeEach(() => {
   mockStatement = 'I cycle to work';
   mockGone = false;
   mockHoldRows = false;
+  mockTopics = [];
   useForYouStore.setState({ lastProcessingRunFinishedAt: null });
   for (const k of Object.keys(mockProps)) delete mockProps[k];
   useSectionVisitsStore.setState({ visits: {}, hydrated: true, hydrate: async () => {}, markVisited: () => {} });
@@ -206,6 +212,17 @@ it('opens on the stories that matter; the pill and the line count those, and dis
   await pickFilter('discarded');
   expect(chip('Discarded 1')).toBeTruthy();
   expect(cards()).toEqual(['card-d']);
+});
+
+it("a topic's row counts the stories Articles counts, never the discarded ones", async () => {
+  mockTopics = [{ id: 't1', text: 'cycling', status: 'active', weight: 1 }];
+  await setRows([row('a', 5), below('d', 10), row('b', 20)]);
+  await open();
+  expect(screen.getByText('Articles 2')).toBeTruthy();
+  await fireEvent.press(screen.getByTestId('fact-tabs-topics'));
+  expect(screen.getByText('2 stories')).toBeTruthy();
+  await setRows([below('d', 10)]);
+  expect(screen.getByText('0 stories')).toBeTruthy();
 });
 
 it('marks what arrived since the last visit, never a discarded one', async () => {

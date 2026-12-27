@@ -634,8 +634,10 @@ function Ask({
                 {cards}
             </ScrollView>
             <ScrollView
-                // The list ends above the floating Continue, so no line shows through or around it.
-                style={[styles.ask, { marginBottom: handed === null ? CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) : 0 }]}
+                // The list ends above the floating Continue, so no line shows through or around it. The room stays while
+                // Continue is hidden, or the field would move as a sentence is sent.
+                testID="setup-facts-ask"
+                style={[styles.ask, { marginBottom: CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) }]}
                 contentContainerStyle={styles.askContent}
                 keyboardShouldPersistTaps="handled"
             >

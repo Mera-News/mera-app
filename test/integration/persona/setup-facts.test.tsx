@@ -2,7 +2,7 @@
 // relaunch. The database, the fact writers, the topics card and the news are real; the model and the topic
 // run are faked at their edges.
 import React from 'react';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
@@ -365,6 +365,18 @@ it('a reading that does not come: the own words after 6 s', async () => {
     expect(screen.getByTestId('setup-facts-waiting')).toBeTruthy();
     await waitFor(async () => expect(await statements()).toEqual([NL, 'I do bees'].sort()), { timeout: 9000 });
     expect(Date.now() - before).toBeGreaterThanOrEqual(5900);
+});
+
+it('the question keeps its place while a sentence is sent, and Continue its room', async () => {
+    await toAsk();
+    const margin = () => StyleSheet.flatten(screen.getByTestId('setup-facts-ask').props.style).marginBottom;
+    mockClean.mockReturnValue(new Promise(() => undefined));
+    await fireEvent.changeText(field(), 'i do bees');
+    const before = margin();
+    expect(before).toBeGreaterThanOrEqual(86);
+    await next();
+    expect(screen.getByTestId('setup-facts-waiting')).toBeTruthy();
+    expect(margin()).toBe(before);
 });
 
 it('finding for 8 s brings Continue; a failed run says so, tries again, and asks again when back online', async () => {

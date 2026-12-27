@@ -136,7 +136,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const row = factRows?.rows.get(factId);
     const { groups, discarded, items, renderItem: renderStory, holdLine } = useFactStories({ factId, row });
     const [filter, setFilter] = useState<StoryFilter>('suggested');
-    const topicStories = useMemo(() => storiesPerTopic([...groups, ...discarded]), [groups, discarded]);
+    const topicStories = useMemo(() => storiesPerTopic(groups), [groups]);
     const total = groups.length + discarded.length;
     const filterCount = (f: StoryFilter) => (f === 'all' ? total : f === 'suggested' ? groups.length : discarded.length);
     const filterLabel = (f: StoryFilter) =>

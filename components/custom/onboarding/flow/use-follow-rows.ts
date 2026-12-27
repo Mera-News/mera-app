@@ -10,7 +10,7 @@ import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
 import { countryEnglish } from './country-name';
 import { completeFollow, followPool, namesFromPool, useOnboardingSuggest, type FollowSuggestion, type PoolHeadline, type StoredFollow } from './deps';
-import { followTextKey as norm, lookupFollowCache, storeFollowCache } from './follow-cache';
+import { followTextKey as norm, lookupFollowCache, newRows, storeFollowCache } from './follow-cache';
 import type { HotTopics } from './hot-topics';
 
 export type FollowChoice = { label: string; search: string };
@@ -86,7 +86,7 @@ export function useFollowRows({
   const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
   const known = (r: FollowSuggestion) => Number('known' in r);
   const ordered = (list: readonly FollowSuggestion[]) => [...list].sort((a, b) => known(a) - known(b) || a.label.length - b.label.length);
-  const fresh = cached.enough ? [] : (completions.data ?? []).filter((r) => !r.own && !cached.rows.some((c) => norm(c.label) === norm(r.label) || norm(c.search) === norm(r.search)));
+  const fresh = cached.enough ? [] : newRows(cached.rows, (completions.data ?? []).filter((r) => !r.own));
   // The cached rows are on screen while Mera is asked again: they keep their places, with or without her answer.
   const meraRows = [...ordered(cached.rows), ...ordered(fresh)].filter((r) => !names.some((n) => norm(n.label) === norm(r.label)));
   const loading = cached.enough ? false : completions.loading;
