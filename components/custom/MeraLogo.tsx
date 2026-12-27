@@ -12,7 +12,20 @@ import Animated, {
     type SharedValue,
 } from 'react-native-reanimated';
 
-import { APEX_Y, CARD_PITCH, CARD_ROWS, DOT, HEX_D, SPOTLIGHT_D, STILL_CARD_COLUMNS } from '@/components/custom/mera-logo-geometry';
+import {
+    APEX_BELOW_CENTRE,
+    CARD_PITCH,
+    CARD_ROWS,
+    DOT,
+    HEX_D,
+    SPOTLIGHT_D,
+    STILL_CARD_COLUMNS,
+    VB_H,
+    VB_W,
+    VB_X,
+    VB_Y,
+    VIEW_BOX,
+} from '@/components/custom/mera-logo-geometry';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { loopRuns, useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
@@ -38,11 +51,6 @@ import { useColors } from '@/lib/theme/tokens';
 //   the opaque highlighted card and dot, and the 0.18 grid below the opaque
 //   outline, changes no pixel.
 
-const VB_X = 255;
-const VB_Y = 146;
-const VB_W = 514;
-const VB_H = 732;
-const VIEW_BOX = `${VB_X} ${VB_Y} ${VB_W} ${VB_H}`;
 /** Scrolling grid: one extra column each side, so moving it one pitch left
  *  lands on the starting picture and the loop wraps without a seam. */
 const SCROLL_CARD_COLUMNS = [150, 320, 490, 660, 830] as const;
@@ -51,10 +59,6 @@ const SCROLL_CARD_COLUMNS = [150, 320, 490, 660, 830] as const;
 const CARD_SCROLL_MS = 3200;
 const SWEEP_HALF_MS = 2000;
 const SWEEP_DEG = 15;
-/** How far below the view's centre the cone apex (512, 760) sits, as a
- *  fraction of the view's size. `meet` centres the glyph horizontally, which
- *  puts x=512 at exactly the centre of a square view, so only y is off. */
-const APEX_BELOW_CENTRE = (APEX_Y - VB_Y) / VB_H - 0.5;
 /** The cards' clip rectangle, in viewBox units. */
 const CLIP = { x0: 279, x1: 745, y0: 304, y1: 720 } as const;
 

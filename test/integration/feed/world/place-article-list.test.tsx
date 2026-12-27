@@ -3,16 +3,28 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
+import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
 
 const mockDrawers = new Set<unknown>();
+/** The empty mark: its clock, its frame worklet and the style that reads the clock. */
+const mockMark = { running: jest.fn(), frame: (_: unknown) => {}, style: (): any => null };
 jest.mock('react-native-reanimated', () => {
     const { FlatList, View } = jest.requireActual('react-native');
     const R = jest.requireActual('react');
     return {
-        useSharedValue: (v: unknown) => R.useRef({ value: v }).current,
+        useSharedValue: (v: unknown) =>
+            R.useRef({ value: v, get() { return this.value; }, set(next: unknown) { this.value = next; } }).current,
+        useAnimatedStyle: (updater: () => any) => {
+            mockMark.style = updater;
+            return updater();
+        },
+        useFrameCallback: (frame: (f: unknown) => void) => {
+            mockMark.frame = frame;
+            return R.useRef({ setActive: mockMark.running }).current;
+        },
         __esModule: true,
         default: {
             View,
@@ -130,6 +142,37 @@ it('a town with nothing of its own says so, and pull to refresh still works', as
 it('an empty region says so too', async () => {
     await show(northHolland);
     await screen.findByText(EMPTY);
+});
+
+describe('the mark over an empty tab', () => {
+    afterEach(() => useDisplayPrefsStore.setState({ liteMode: false }));
+    const at = (active: boolean) => <PlaceArticleList place={hilversum} active={active} headerHeight={0} bottomClearance={0} />;
+
+    it('moves only while its tab is the open one, and goes on from where it stopped', async () => {
+        const view = await render(at(true));
+        await screen.findByText(EMPTY);
+        expect(mockMark.running).toHaveBeenLastCalledWith(true);
+        const before = mockMark.style();
+        mockMark.frame({ timeSincePreviousFrame: 2000 });
+        const after = mockMark.style();
+        expect(after).not.toEqual(before);
+        await view.rerender(at(false));
+        expect(mockMark.running).toHaveBeenLastCalledWith(false);
+        mockMark.frame({ timeSincePreviousFrame: null });
+        expect(mockMark.style()).toEqual(after);
+        // Read outside the style's own body, the clock would be read once and the light would stand still.
+        const closure = Object.values((mockMark.style as { __closure?: object }).__closure ?? {});
+        expect(closure.some((v) => typeof (v as { get?: unknown })?.get === 'function')).toBe(true);
+    });
+
+    it('stands still in Lite', async () => {
+        useDisplayPrefsStore.setState({ liteMode: true });
+        await render(at(true));
+        await screen.findByText(EMPTY);
+        expect(mockMark.running).not.toHaveBeenCalledWith(true);
+        expect(screen.queryByTestId('explore-empty-mark')).toBeNull(); // not read out
+        expect(screen.getByTestId('explore-empty-mark', { includeHiddenElements: true })).toBeTruthy();
+    });
 });
 
 it('a load error offers Try again and is not shown as no stories', async () => {

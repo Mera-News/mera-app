@@ -2,14 +2,15 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import EmptyMark from '@/components/custom/explore/EmptyMark';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 
-export default function PlaceEmpty({ graphic }: { readonly graphic?: React.ReactNode }) {
+export default function PlaceEmpty({ active }: { readonly active: boolean }) {
     const { t } = useTranslation();
     return (
         <VStack className="items-center py-16 p-6" space="md" testID="explore-place-empty">
-            {graphic}
+            <EmptyMark active={active} />
             <Text size="md" className="text-ink-2 text-center">
                 {t('explore.placeEmpty')}
             </Text>

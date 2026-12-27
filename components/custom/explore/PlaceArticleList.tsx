@@ -46,5 +46,5 @@ function PlaceList({ place, ...rest }: Props) {
     const [seen, setSeen] = useState(rest.active);
     if (rest.active && !seen) setSeen(true);
     const result = usePlaceArticles(seen ? explorePlaceId(place) : null, 'NEWEST');
-    return <ArticleList result={result} testID="explore-place-list" emptyState={<PlaceEmpty />} {...rest} />;
+    return <ArticleList result={result} testID="explore-place-list" emptyState={<PlaceEmpty active={rest.active} />} {...rest} />;
 }
