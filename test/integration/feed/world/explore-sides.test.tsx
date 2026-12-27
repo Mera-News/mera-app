@@ -6,6 +6,7 @@ import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { consumePendingPage, setPendingPage } from '@/components/custom/nav/navigate-to-page';
+import { forgetAllPublications } from '@/lib/explore/all-publications';
 import { addPublicationTab } from '@/lib/explore/publication-tabs';
 import { resetPageOrders, setWorldPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
 import { useNetworkStore } from '@/lib/stores/network-store';
@@ -120,6 +121,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     sent = [];
     resetPageOrders();
+    forgetAllPublications();
     consumePendingPage('world');
     useNetworkStore.setState({ isConnected: true, serverReachable: true } as never);
     server.use(
@@ -170,6 +172,19 @@ it("All mixes everyone's newest by time, one ordinary request per publication, a
     expect(screen.getAllByTestId(/^row-/).map((r) => r.props.testID)).toEqual(['row-a1', 'row-a2', 'row-b1', 'row-a3']);
     expect(sent.map((r) => r.vars.newsPublisherId).sort()).toEqual(['a', 'b']);
     for (const { vars } of sent) expect(JSON.stringify(vars)).not.toMatch(/"a".*"b"|"b".*"a"/);
+});
+
+it('coming back to All asks no publication again; pulling the list does', async () => {
+    await addTwo();
+    await open();
+    await press('publications');
+    await screen.findByTestId('row-a1');
+    await press('places');
+    await press('publications');
+    await screen.findByTestId('row-a1');
+    expect(sent).toHaveLength(2);
+    await act(async () => screen.getByTestId('explore-pub-list-all').props.refreshControl.props.onRefresh());
+    await waitFor(() => expect(sent).toHaveLength(4));
 });
 
 it('All is first and stays: not removed, not moved, and nothing goes before it', async () => {

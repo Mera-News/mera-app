@@ -1,5 +1,5 @@
 // The Publications side's All list, put together from one list per publication (lib/explore/all-publications).
-import { allPublicationsPages, PUBLICATIONS_AT_ONCE, STORIES_PER_PUBLICATION } from '@/lib/explore/all-publications';
+import { allPublicationsPages, FRESH_MS, PUBLICATIONS_AT_ONCE, ROUND_LIMIT_MS, STORIES_PER_PUBLICATION } from '@/lib/explore/all-publications';
 
 /** Stories of one publication, newest first; the number is hours since midnight. */
 type Shelf = Record<string, readonly number[]>;
@@ -10,10 +10,11 @@ const over = (shelf: Shelf) => {
     let running = 0;
     let most = 0;
     const down = new Set<string>();
+    const slow = new Set<string>();
     const fetchPage = allPublicationsPages(Object.keys(shelf), async (id, after, first) => {
         asked.push(id);
         most = Math.max(most, ++running);
-        await new Promise((r) => setTimeout(r, 1));
+        await new Promise((r) => setTimeout(r, slow.has(id) ? ROUND_LIMIT_MS + 1000 : 1));
         running -= 1;
         if (down.has(id)) throw new Error('down');
         const at = Number(after ?? 0);
@@ -25,11 +26,11 @@ const over = (shelf: Shelf) => {
             orderApplied: true,
         };
     });
-    const ids = async (after: string | undefined, first: number) => {
-        const page = await fetchPage(after, first);
+    const ids = async (after: string | undefined, first: number, back = false) => {
+        const page = await fetchPage(after, first, back);
         return { ids: page.articles.map((a) => a._id), after: page.pageInfo.endCursor ?? undefined, more: page.pageInfo.hasNextPage };
     };
-    return { ids, asked, down, most: () => most };
+    return { ids, asked, down, slow, most: () => most };
 };
 const hours = (from: number, count: number) => Array.from({ length: count }, (_, i) => from - i);
 
@@ -77,12 +78,76 @@ it('a publication that fails at first is left out; all of them failing is a fail
     expect((await all.ids('0', 20)).ids).toEqual(['b8']);
 });
 
-it('a next page that fails is asked again and loses no story', async () => {
-    const all = over({ a: hours(50, 15), b: hours(40, 2) });
+it('some failing and the rest having none is a failure, not an empty list', async () => {
+    const all = over({ a: [9], b: [] });
+    all.down.add('a');
+    await expect(all.ids(undefined, 20)).rejects.toThrow('down');
+    all.down.delete('a');
+    expect((await all.ids(undefined, 20)).ids).toEqual(['a9']);
+});
+
+it('a next page that fails shows what is loaded, then is asked again and loses no story', async () => {
+    const all = over({ a: hours(50, 15), b: hours(40, 12) });
     const first = await all.ids(undefined, 6);
     all.down.add('a');
-    await expect(all.ids(first.after, 10)).rejects.toThrow('down');
+    const loaded = await all.ids(first.after, 20);
+    expect(loaded.ids.length).toBeGreaterThan(0);
+    expect(loaded.more).toBe(true);
+    // Nothing loaded is left: now it is an error, with its Try again.
+    await expect(all.ids(loaded.after, 20)).rejects.toThrow('down');
     all.down.delete('a');
-    const next = await all.ids(first.after, 20);
-    expect([...first.ids, ...next.ids].sort()).toEqual([...hours(50, 15).map((h) => `a${h}`), ...hours(40, 2).map((h) => `b${h}`)].sort());
+    const next = await all.ids(loaded.after, 20);
+    expect([...first.ids, ...loaded.ids, ...next.ids].sort()).toEqual([...hours(50, 15).map((h) => `a${h}`), ...hours(40, 12).map((h) => `b${h}`)].sort());
+});
+
+describe('on the clock', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+    const after = async <T,>(ms: number, work: Promise<T>): Promise<T> => {
+        work.catch(() => undefined);
+        await jest.advanceTimersByTimeAsync(ms);
+        return Promise.race([work, Promise.reject(new Error('still waiting'))]);
+    };
+
+    it('the first screen has one limit: what has come is shown, and what is late waits for the next refresh', async () => {
+        const all = over({ a: [9], b: [8], c: [7] });
+        all.slow.add('b');
+        const page = await after(ROUND_LIMIT_MS, all.ids(undefined, 20));
+        expect(page).toEqual({ ids: ['a9', 'c7'], after: '2', more: false });
+        // Its late answer changes nothing.
+        await jest.advanceTimersByTimeAsync(5000);
+        expect((await after(5, all.ids('0', 20))).ids).toEqual(['a9', 'c7']);
+        all.slow.delete('b');
+        expect((await after(5, all.ids(undefined, 20))).ids).toEqual(['a9', 'b8', 'c7']);
+    });
+
+    it('the limit is for the whole first screen, a second page of one publication included', async () => {
+        const all = over({ a: hours(50, 15) });
+        const work = all.ids(undefined, 20);
+        await jest.advanceTimersByTimeAsync(0);
+        all.slow.add('a');
+        const page = await after(ROUND_LIMIT_MS, work);
+        expect(page.ids).toHaveLength(10);
+        expect(page.more).toBe(true);
+    });
+
+    it('nothing in time is a failure', async () => {
+        const all = over({ a: [9] });
+        all.slow.add('a');
+        await expect(after(ROUND_LIMIT_MS, all.ids(undefined, 20))).rejects.toThrow('in time');
+    });
+
+    it('coming back shows what is loaded while it is fresh; a refresh always asks', async () => {
+        const all = over({ a: [9], b: [8] });
+        // Left and opened again before it had loaded.
+        const both = [all.ids(undefined, 20, true), all.ids(undefined, 20, true)];
+        expect((await after(5, Promise.all(both)))[1].ids).toEqual(['a9', 'b8']);
+        await after(FRESH_MS - 10, all.ids(undefined, 20, true));
+        expect(all.asked).toHaveLength(2);
+        await after(5, all.ids(undefined, 20));
+        expect(all.asked).toHaveLength(4);
+        await jest.advanceTimersByTimeAsync(FRESH_MS);
+        await after(5, all.ids(undefined, 20, true));
+        expect(all.asked).toHaveLength(6);
+    });
 });
