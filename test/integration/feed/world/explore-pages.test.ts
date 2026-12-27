@@ -1,5 +1,5 @@
 // Explore's pages: World and countries, then one page per publication tab, under the stored order.
-import { deriveExplorePages, mutedPublications } from '@/components/custom/explore/use-explore-pages';
+import { deriveExplorePages, favouritePublications, mutedPublications } from '@/components/custom/explore/use-explore-pages';
 import type { TaggedPublication } from '@/components/custom/publication-preferences/use-adjusted-sources';
 import type { WorldPage } from '@/lib/explore/world-pages';
 
@@ -34,4 +34,20 @@ it('the muted publications, by publisher id and by name', () => {
         tagged({ publisherId: 'c', kind: 'boost', names: ['Gamma'] }),
     ]);
     expect([...muted].sort()).toEqual(['a', 'alpha', 'beta daily']);
+});
+
+// Favourites first (owner): read order only, the reader's own order inside each group.
+it('tabs of Preferred and Subscribed publications stand before the other publication tabs', () => {
+    const pubs = ['a', 'b', 'c', 'd'].map((id) => ({ publisherId: id, rawName: id.toUpperCase() }));
+    const favourites = favouritePublications([
+        tagged({ publisherId: 'c', kind: 'boost', names: ['C'] }),
+        // A star whose publisher the phone did not know: matched by name.
+        tagged({ kind: 'boost', names: ['D'] }),
+        tagged({ publisherId: 'a', kind: 'mute', names: ['A'] }),
+    ]);
+    const pages = [world('world'), world('country:NL')];
+    expect(deriveExplorePages(pages, pubs, ['world', 'pub:a', 'country:NL', 'pub:b', 'pub:d', 'pub:c'], [], favourites).map((p) => p.id)).toEqual([
+        'world', 'pub:d', 'country:NL', 'pub:c', 'pub:a', 'pub:b',
+    ]);
+    expect([...favouritePublications([tagged({ publisherId: 'b', subscribed: true })])]).toEqual(['b']);
 });
