@@ -1,5 +1,5 @@
 // The first-launch track as AuthScreen renders it for a device with no remembered account: the
-// language list, Continue in the chosen language, the disclaimer, and "I agree" as the phone
+// language list, Continue in the chosen language, the disclaimer, and "Agree" as the phone
 // sign-in. Real hook, auth client and DB; faked at the network edge (MSW) and the attestation SDK.
 import React from 'react';
 import { StyleSheet } from 'react-native';
@@ -55,7 +55,7 @@ async function openDisclaimer() {
     await screen.findByTestId('consent-accept', undefined, { timeout: 4000 });
 }
 
-it('language tap, Continue, the disclaimer, then I agree signs the phone in', async () => {
+it('language tap, Continue, the disclaimer, then Agree signs the phone in', async () => {
     const posts: unknown[] = [];
     server.use(http.post(DEV_SIGN_IN, () => void posts.push(1)));
 
@@ -63,7 +63,11 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
 
     expect(StyleSheet.flatten(screen.getByRole('header', { name: 'Welcome to Mera News' }).props.style)).toMatchObject({ fontSize: 33, fontWeight: '700' });
     expect(screen.getByText('Protected by Mera Protocol')).toBeTruthy();
-    expect(screen.getByText('Your profile stays on your phone')).toBeTruthy();
+    expect(screen.getByText('Personal news, private profile')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Agree' })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /^Protected by/ }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.queryByText('Leaves your phone')).toBeNull();
     expect(screen.queryByTestId('welcome-film', { includeHiddenElements: true })).toBeNull();
 
     await fireEvent.press(screen.getByTestId('consent-accept'));
@@ -74,7 +78,7 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     expect(posts).toHaveLength(1);
     expect(screen.getByTestId('auth-disclaimer-privacy')).toBeTruthy();
     expect(screen.queryByText(/phone's ID/)).toBeNull();
-    expect(screen.getByText('By tapping I agree, you accept the Terms of use and Privacy policy.')).toBeTruthy();
+    expect(screen.getByText('By tapping Agree, you accept the Terms of use and Privacy policy.')).toBeTruthy();
     expect(screen.queryByTestId('auth-consent-device-notice')).toBeNull();
     expect(router.replace).toHaveBeenCalledWith('/logged-in');
 });

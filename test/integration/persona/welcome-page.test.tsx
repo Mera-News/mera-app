@@ -9,12 +9,26 @@ import * as film from '@/components/custom/auth/first-launch/welcome-film';
 import * as lottie from '@/components/custom/auth/first-launch/welcome-lottie';
 import * as focus from '@/lib/hooks/use-is-focused-safe';
 import * as motionGate from '@/lib/motion-gate';
+import * as webBrowser from '@/lib/web-browser-utils';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { initI18nEn, setAppState, useFakeClock } from '@/test/helpers';
 
 jest.mock('expo-status-bar', () => {
     const { View } = jest.requireActual('react-native');
     return { StatusBar: ({ style }: { style: string }) => <View testID={`status-bar-${style}`} /> };
+});
+
+// The dialog's Modal. iOS tells it is gone by `onDismiss`, which the test calls itself.
+const mockModal: { dismiss?: () => void } = {};
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+    const { View } = jest.requireActual('react-native');
+    return {
+        __esModule: true,
+        default: ({ visible, onDismiss, children }: { visible?: boolean; onDismiss?: () => void; children?: React.ReactNode }) => {
+            mockModal.dismiss = onDismiss;
+            return visible ? <View>{children}</View> : null;
+        },
+    };
 });
 
 const { lineAt, lineWritten, pointAt, routeOf, sceneOf, BUTTON_MS, END_MS, LOOP_MS } = film;
@@ -409,9 +423,34 @@ it('text that scrolls stays clear of the status bar', async () => {
     expect(screen.getByTestId('welcome-top')).toBeTruthy();
 });
 
+it('the protocol line opens the rules, the check closes them, and the full rules open once the dialog has gone', async () => {
+    const browser = jest.spyOn(webBrowser, 'openInAppBrowser').mockResolvedValue({} as never);
+    const gone = () => act(async () => void mockModal.dismiss?.());
+    const name = 'Protected by Mera Protocol, Personal news, private profile';
+    await open();
+    // Out of reach until the button is.
+    expect(screen.queryByRole('button', { name })).toBeNull();
+    await play(4000);
+    await fireEvent.press(screen.getByRole('button', { name }));
+    expect(screen.getByText('Leaves your phone')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Done' }));
+    expect(screen.queryByText('Leaves your phone')).toBeNull();
+    await gone();
+    expect(browser).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByRole('button', { name }));
+    await fireEvent.press(screen.getByRole('link', { name: 'Read the full rules' }));
+    expect(screen.queryByText('Leaves your phone')).toBeNull();
+    // iOS: a browser put over a dialog that is still leaving goes away with it.
+    expect(browser).not.toHaveBeenCalled();
+    await gone();
+    expect(browser).toHaveBeenCalledTimes(1);
+    expect(browser).toHaveBeenCalledWith('https://mera.news/en/docs/mera-protocol');
+    browser.mockRestore();
+});
+
 it('evens out a two-line statement, and gives up if that needs a third line', async () => {
     await open();
-    const statement = () => screen.getByText(/^By tapping I agree/, hidden);
+    const statement = () => screen.getByText(/^By tapping Agree/, hidden);
     const lay = (...widths: number[]) =>
         act(async () => void statement().props.onTextLayout({ nativeEvent: { lines: widths.map((width) => ({ width })) } }));
     const maxWidth = () => StyleSheet.flatten(statement().props.style).maxWidth;

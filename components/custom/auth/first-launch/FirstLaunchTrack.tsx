@@ -25,7 +25,7 @@ const AHEAD_MS = 150;
 
 /**
  * The first-launch track for a device with no remembered account: the language
- * list, then the disclaimer whose "I agree" is the phone sign-in. Page languages download
+ * list, then the disclaimer whose "Agree" is the phone sign-in. Page languages download
  * when a page first needs them, or all at once from Settings (owner: not in first launch). Flat ground,
  * no logo, no tour. Android Back leaves the app on the language list (nothing
  * is behind it) and returns to it from the disclaimer.

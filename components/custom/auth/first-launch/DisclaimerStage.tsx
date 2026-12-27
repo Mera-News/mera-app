@@ -22,6 +22,7 @@ import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 
 import { signInWithPhone, type DeviceSignInSuccess } from '../useAuthScreen';
+import ProtocolRulesDialog, { ProtocolMark } from './ProtocolRulesDialog';
 import {
     barAt, BUTTON_MS, cameraAt, DRAWING, during, END_MS, lineWritten, OPEN_AT, sceneOf, sinking, STATUS_BAR_CLEAR_MS, TILE, tileHalf, titleDrop,
     titleSlide, WHITE, writtenAt, type Scene,
@@ -87,8 +88,8 @@ function TitleLine({ film, scene, pen, box, line, index, count, overTile, childr
  * one clock, which starts once the first frame is on screen; a film that is not made in time, does not start, or
  * stalls, gives way to the still page, so it never holds the reader. A tap goes to the end;
  * a screen reader starts there; Reduce Motion, Lite and a phone where the film fails get the finished
- * still picture. "I agree" is the phone sign-in (signInWithPhone) with its working, retry, not-bound and
- * unsupported states. The drawing takes only the room the words and the button leave; with too little left
+ * still picture. "Agree" is the phone sign-in (signInWithPhone) with its working, retry, not-bound and
+ * unsupported states. The protocol line under the title opens the Mera Protocol's rules. The drawing takes only the room the words and the button leave; with too little left
  * (the largest text) the page scrolls.
  */
 export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: DisclaimerStageProps) {
@@ -262,6 +263,7 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     const [working, setWorking] = useState(false);
     const [failure, setFailure] = useState<DeviceSignInFailureReason | null>(null);
     const [unsupported, setUnsupported] = useState(false);
+    const [rules, setRules] = useState(false);
 
     const agree = async () => {
         if (working) return;
@@ -281,6 +283,7 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
     };
 
     const text = { writingDirection: dir } as const;
+    const protectedBy = t('auth.firstLaunch.protected', { protocol: t('meraProtocol.title') });
     const links = [
         { id: 'privacy', label: t('auth.firstLaunch.privacy'), url: PRIVACY_URL },
         { id: 'terms', label: t('auth.firstLaunch.terms'), url: TERMS_URL },
@@ -356,10 +359,21 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
 
                     <Animated.View testID="welcome-words" onLayout={measure('words')} style={[styles.wordsWindow, wordsWindow]}>
                         <Animated.View style={[styles.words, wordsText]}>
-                            <Text style={[styles.protected, text, { color: colors.ink }]}>
-                                {t('auth.firstLaunch.protected', { protocol: t('meraProtocol.title') })}
-                            </Text>
-                            <Text style={[styles.profile, text, { color: dark ? colors.ink2 : colors.ink3 }]}>{t('onboarding.v2.facts.securedBody')}</Text>
+                            <View {...quiet}>
+                                <Pressable
+                                    onPress={() => setRules(true)}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={`${protectedBy}, ${t('auth.firstLaunch.protectedLine')}`}
+                                    testID="welcome-protocol"
+                                    style={[styles.protocol, { flexDirection: onboardingDir.row }]}
+                                >
+                                    <ProtocolMark size={34} ground={colors.base} />
+                                    <View style={styles.protocolWords}>
+                                        <Text style={[styles.protected, onboardingDir.text, { color: colors.ink }]}>{protectedBy}</Text>
+                                        <Text style={[styles.profile, onboardingDir.text, { color: dark ? colors.ink2 : colors.ink3 }]}>{t('auth.firstLaunch.protectedLine')}</Text>
+                                    </View>
+                                </Pressable>
+                            </View>
                             <View style={styles.spacer} />
                             <View testID="auth-disclaimer-more" {...quiet}>
                                 {/* Two lines of like length, as drawn: neither platform's own line breaking does that
@@ -450,6 +464,7 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
 
                 </Pressable>
             </ScrollView>
+            <ProtocolRulesDialog open={rules} onClose={() => setRules(false)} />
             {/* Text that scrolls must not run under the clock. */}
             {ended && page && content > page.height + 1 ? <View testID="welcome-top" pointerEvents="none" style={[styles.top, { height: insets.top, backgroundColor: colors.base }]} /> : null}
         </View>
@@ -470,8 +485,11 @@ const styles = StyleSheet.create({
     title: { fontWeight: '700', textAlign: 'center' },
     wordsWindow: { flexGrow: 1, overflow: 'hidden' },
     words: { flexGrow: 1, paddingTop: 20 },
-    protected: { fontSize: 18, lineHeight: 26, fontWeight: '600', textAlign: 'center' },
-    profile: { marginTop: 6, fontSize: 15, lineHeight: 22, textAlign: 'center' },
+    // One quiet line that opens the rules: no frame, no fill, no chevron.
+    protocol: { minHeight: 72, alignItems: 'center', gap: 12, paddingHorizontal: 16 },
+    protocolWords: { flexShrink: 1 },
+    protected: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
+    profile: { fontSize: 14, lineHeight: 20 },
     spacer: { flexGrow: 1, minHeight: 16 },
     faint: { fontSize: 13, lineHeight: 20 },
     terms: { alignSelf: 'center', textAlign: 'center', marginHorizontal: 8 },
