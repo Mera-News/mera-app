@@ -634,8 +634,9 @@ function Ask({
                 {cards}
             </ScrollView>
             <ScrollView
-                style={styles.ask}
-                contentContainerStyle={[styles.askContent, { paddingBottom: CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) }]}
+                // The list ends above the floating Continue, so no line shows through or around it.
+                style={[styles.ask, { marginBottom: handed === null ? CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) : 0 }]}
+                contentContainerStyle={styles.askContent}
                 keyboardShouldPersistTaps="handled"
             >
                 <BlankSentence
@@ -718,8 +719,9 @@ const styles = StyleSheet.create({
     faint: { fontSize: 14, lineHeight: 20 },
     shrink: { flexGrow: 0, flexShrink: 1 },
     cards: { paddingHorizontal: 20 },
-    // The question stays in view however many cards sit above.
-    ask: { flexGrow: 1, flexShrink: 1, minHeight: 220 },
+    // The question stays in view however many cards sit above. It takes what the cards leave: sized by its
+    // own content it shared the shortage with them and cut the card off.
+    ask: { flex: 1, minHeight: 220 - CONTINUE_CLEARANCE },
     askContent: { paddingHorizontal: 20, gap: 18 },
     waiting: { alignItems: 'center', paddingVertical: 24 },
 });
