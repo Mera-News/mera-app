@@ -130,7 +130,7 @@ it('a start fills the blank and keeps the rows; Mera is asked only once the read
     expect(screen.getByTestId('fact-starters')).toBeTruthy();
 });
 
-it('changes one line at a time, never a neighbour next, until every start had a turn, then rests', async () => {
+it('changes one whole line at a time from the first change on, never a neighbour next, until every start had a turn, then rests', async () => {
     jest.useFakeTimers({ advanceTimers: false, doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
     try {
         for (const place of [undefined, 'Amsterdam']) {
@@ -146,14 +146,14 @@ it('changes one line at a time, never a neighbour next, until every start had a 
                 const now = starters();
                 now.forEach((s) => seen.add(s));
                 const changed = now.flatMap((s, row) => (s === before[row] ? [] : [row]));
-                expect(changed.length).toBeLessThan(2);
+                // Two rounds of eleven, each change a new start; then nothing moves.
+                expect(changed).toHaveLength(i < 22 ? 1 : 0);
                 if (changed.length) {
                     expect(Math.abs(changed[0] - last)).not.toBe(1);
                     last = changed[0];
                 }
                 before = now;
             }
-            expect(before).toEqual(first);
             // All eleven, and the pinned line.
             expect(seen.size).toBe(place ? 12 : 11);
             await view.unmount();

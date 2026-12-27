@@ -1,6 +1,6 @@
 // Example sentences under the empty "About me:" blank: the start in ink, an example ending in grey. Five
-// show and one line changes at a time: the endings first, then the other four starts, then the first five
-// again; then it rests. A touch stops it. With motion off or a screen reader on, every start shows at once,
+// show and one whole line changes at a time, to the start that has been away longest; after two rounds of
+// every start it rests. A touch stops it. With motion off or a screen reader on, every start shows at once,
 // still. A tap puts only the start in the field: an ending is someone else's fact. The pinned "I live in
 // <place>" is the reader's own, so it is all ink and goes in whole.
 import React, { useEffect, useState } from 'react';
@@ -20,10 +20,10 @@ const KEYS = STARTERS.map((s) => `sheets.starters.${s}` as const);
 const LIVE = 'onboarding.v2.country.sentence';
 type StarterKey = (typeof KEYS)[number] | typeof LIVE;
 const SHOWN = 5;
-/** The order the rows change in, so no two neighbours swap back to back: five rows, or four under the
- * pinned line. */
+/** The order the rows change in, over and over, so no two neighbours swap back to back: five rows, or four
+ * under the pinned line (there and back, as no loop of four keeps neighbours apart). */
 const ORDER = [2, 0, 3, 1, 4];
-const ORDER_PINNED = [1, 3, 0, 2];
+const ORDER_PINNED = [1, 3, 0, 2, 0, 3];
 const STEP_MS = 1800;
 const ENDINGS = ['a', 'b', 'c', 'd'] as const;
 
@@ -53,23 +53,17 @@ interface Props {
     onPick: (value: string, cursor: number) => void;
 }
 
-/** Each move is one row changing: which row, to which start, with which ending. */
+/** Each move is one row changing to the start that has been away longest, with its next ending. */
 function planMoves(first: readonly StarterKey[], rest: readonly StarterKey[], path: readonly number[]) {
-    /** The next rows to change: there and back, starting at the end that is not beside the last one. */
-    let last = -9;
-    const take = (count: number) => {
-        const from = Math.abs(last - path[0]) === 1 ? [...path].reverse() : path;
-        const slots = [...from, ...[...from].reverse()].slice(0, count);
-        last = slots[slots.length - 1];
-        return slots;
-    };
-    const turn = (n: number) => take(first.length).map((slot) => ({ slot, key: first[slot], n }));
-    return [
-        ...turn(1),
-        ...take(rest.length).map((slot, k) => ({ slot, key: rest[k], n: 0 })),
-        ...turn(2),
-        ...turn(3),
-    ];
+    const shown: Row[] = first.map((key) => ({ key, n: 0 }));
+    const away: Row[] = rest.map((key) => ({ key, n: 0 }));
+    return Array.from({ length: 2 * (first.length + rest.length) }, (_, i) => {
+        const slot = path[i % path.length];
+        const next = away.shift()!;
+        away.push({ key: shown[slot].key, n: shown[slot].n + 1 });
+        shown[slot] = next;
+        return { slot, ...next };
+    });
 }
 
 export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPick }: Props) {
@@ -129,23 +123,7 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
                 const head = at < 0 ? `${template} ` : template.slice(0, at);
                 const tail = at < 0 ? '' : template.slice(at + BLANK_TOKEN.length);
                 const endings = endingsOf(key);
-                const current = n % (endings.length || 1);
-                const line = (ending: string | undefined, start: string, end: string) =>
-                    ending ? (
-                        <>
-                            {head}
-                            <Text style={{ color: end }}>{ending}</Text>
-                            {tail}
-                        </>
-                    ) : (
-                        `${head}${tail}`.trim()
-                    );
-                const text = [styles.text, { color: colors.ink }, dir.text];
-                // Two copies of the sentence, one inking the start and one the ending, so the start stands
-                // still while the ending changes and the text itself does the wrapping.
-                const layered = motion && key !== LIVE && endings.length > 0;
-                // Words after the blank move with the ending, so then the whole row changes.
-                const startKey = tail.trim() ? `${key}-${n}` : key;
+                const ending = endings[n % (endings.length || 1)];
                 return (
                     <Pressable
                         key={i}
@@ -163,29 +141,19 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
                         style={[styles.row, pressed === i && { backgroundColor: colors.surface }]}
                         testID={`fact-starter-${i}`}
                     >
-                        {layered ? (
-                            <View>
-                                <Animated.View key={startKey} entering={step > 0 ? entering : undefined} exiting={exiting} style={styles.sizer}>
-                                    {/* Every ending takes its room, so the row keeps its height as they change. */}
-                                    {endings.map((ending, k) => (
-                                        <Text key={k} maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[text, styles.stacked, k !== current && styles.unseen]}>
-                                            {line(ending, colors.ink, 'transparent')}
-                                        </Text>
-                                    ))}
-                                </Animated.View>
-                                <Animated.View key={`${key}-${n}-end`} entering={step > 0 ? entering : undefined} exiting={exiting} style={styles.over}>
-                                    <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[text, { color: 'transparent' }]}>
-                                        {line(endings[current], 'transparent', colors.ink3)}
-                                    </Text>
-                                </Animated.View>
-                            </View>
-                        ) : (
-                            <Animated.View key={key} entering={step > 0 ? entering : undefined} exiting={step > 0 ? exiting : undefined}>
-                                <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={text}>
-                                    {line(endings[current], colors.ink, colors.ink3)}
-                                </Text>
-                            </Animated.View>
-                        )}
+                        <Animated.View key={key} entering={step > 0 ? entering : undefined} exiting={exiting}>
+                            <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.text, { color: colors.ink }, dir.text]}>
+                                {ending ? (
+                                    <>
+                                        {head}
+                                        <Text style={{ color: colors.ink3 }}>{ending}</Text>
+                                        {tail}
+                                    </>
+                                ) : (
+                                    `${head}${tail}`.trim()
+                                )}
+                            </Text>
+                        </Animated.View>
                     </Pressable>
                 );
             })}
@@ -197,8 +165,4 @@ const styles = StyleSheet.create({
     label: { fontSize: 13, lineHeight: 19, fontWeight: '600', marginBottom: 4 },
     row: { minHeight: 44, justifyContent: 'center' },
     text: { fontSize: 18, lineHeight: 27, fontWeight: '500' },
-    sizer: { flexDirection: 'row' },
-    stacked: { width: '100%', marginEnd: '-100%' },
-    unseen: { opacity: 0 },
-    over: { position: 'absolute', top: 0, left: 0, right: 0 },
 });
