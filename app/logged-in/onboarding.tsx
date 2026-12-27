@@ -1,23 +1,15 @@
 import ErrorBoundary from "@/components/custom/ErrorBoundary";
 import { FullScreenErrorFallback } from "@/components/custom/ErrorFallback";
 import OnboardingScreen from "@/components/custom/onboarding/OnboardingScreen";
-import { land } from "@/components/custom/onboarding/onboarding-landing";
+import { finishLanding } from "@/components/custom/onboarding/onboarding-landing";
 import { Box } from "@/components/ui/box";
 import LoadingMark from "@/components/custom/onboarding/mark/LoadingMark";
 import { authClient } from "@/lib/auth-client";
 import { getSetting } from "@/lib/database/services/setting-service";
-import { AppScheduler } from "@/lib/scheduler/AppScheduler";
 import { effectiveSessionUserId, readPendingAuthUserId } from "@/lib/security/identity-gate";
-import { requestRestart } from "@/lib/app-restart";
-import { useAppLanguageStore } from "@/lib/stores/app-language-store";
-import { RTL_LANGUAGES } from "@/lib/supported-languages";
 import { useColors } from "@/lib/theme/tokens";
 import { Redirect, router } from "expo-router";
-import { I18nManager } from "react-native";
 import { useCallback, useEffect, useState } from "react";
-
-/** Long enough for the Feed route to commit, so the restart is not blocked. */
-const RTL_RESTART_AFTER_MS = 1000;
 
 export default function Onboarding() {
     // useSession is a non-blocking ENHANCEMENT, never a gate — the same contract
@@ -79,7 +71,7 @@ export default function Onboarding() {
         };
     }, [session?.user?.id]);
 
-    // ── ALL FOUR HANDLERS ARE MEMOIZED ──────────────────────────────────────
+    // ── BOTH HANDLERS STAY STABLE ──────────────────────────────────────
     //
     // They were plain inline functions, so every render of this route handed
     // OnboardingScreen four brand-new identities. Its gate effect listed
@@ -97,26 +89,6 @@ export default function Onboarding() {
     // redirects straight back into the app, an infinite bounce.
     const handleLoginRedirect = useCallback(() => {
         router.replace({ pathname: "/login", params: { reauth: "1" } });
-    }, []);
-
-    // ALWAYS the Feed tab (D3), and start the first sync NOW. `land` goes on to
-    // Explore from there when Mera AI is off, and opens no sheet. The
-    // startup-tab preference (lib/navigation/startup-tab.ts) is deliberately NOT
-    // consulted: it answers "where do I like to start when I open the app", and
-    // it is applied on the returning-user path in app/logged-in/index.tsx. This
-    // also runs on a re-login to a finished device, which lands here too.
-    const handleComplete = useCallback(() => {
-        void AppScheduler.trigger("feed-sync", undefined, { bypassDebounce: true });
-        void land();
-        // A right-to-left language picked on the first-launch track needs a
-        // reload to flip the layout, and no restart can happen on /login or
-        // here (RESTART_BLOCKED_ROUTES). So the first moment it can is the Feed:
-        // once, after the replace has committed. Until then Arabic reads in a
-        // left-to-right layout.
-        const rtl = RTL_LANGUAGES.has(useAppLanguageStore.getState().appLanguage);
-        if (I18nManager.isRTL !== rtl) {
-            setTimeout(() => void requestRestart("language"), RTL_RESTART_AFTER_MS);
-        }
     }, []);
 
     if (!resolved) {
@@ -139,7 +111,7 @@ export default function Onboarding() {
                 userId={userId}
                 sessionUserId={session?.user?.id}
                 onLoginRedirect={handleLoginRedirect}
-                onComplete={handleComplete}
+                onComplete={finishLanding}
             />
         </ErrorBoundary>
     );

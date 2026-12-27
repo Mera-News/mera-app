@@ -1,9 +1,12 @@
-import OnboardingFlow from "@/components/custom/onboarding/OnboardingFlow";
+import { router } from "expo-router";
+import { useEffect } from "react";
+
 import { Box } from "@/components/ui/box";
 import LoadingMark from "@/components/custom/onboarding/mark/LoadingMark";
 import IdentitySwitchFailedScreen from "@/components/custom/auth/IdentitySwitchFailedScreen";
 import { useOnboardingGate } from "@/components/custom/onboarding/useOnboardingGate";
 import { releaseSplash } from "@/lib/splash-hold";
+import { beginSetup } from "@/lib/setup/setup-store";
 import { useColors } from "@/lib/theme/tokens";
 
 interface OnboardingScreenProps {
@@ -27,9 +30,7 @@ interface OnboardingScreenProps {
      */
     sessionUserId?: string;
     onLoginRedirect: () => void;
-    /** The ONE landing after onboarding (or for a user who already has facts):
-     *  the route sends it to World. There is no second, plan-dependent
-     *  destination any more. */
+    /** For a reader who already finished setup on this phone: the one landing. */
     onComplete: () => void;
 }
 
@@ -40,17 +41,23 @@ interface OnboardingScreenProps {
  * The gate is the LOCAL `onboarding_done` row (onboarding-done.ts), not the
  * server's `onboardingStage`. An older build let a reader finish with zero facts;
  * that account stays done and opens on World (startup-tab.ts).
- * `advanceOnboardingStage` is still written by the flow, for the record; it
- * decides nothing here.
+ * `advanceOnboardingStage` is still written at the end of setup, for the record;
+ * it decides nothing here.
  *
  * Consequence: this gate needs no network at all. It works offline and a dead
  * server session can no longer bounce a user through onboarding.
  */
 const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ userId, sessionUserId, onLoginRedirect, onComplete }) => {
     const colors = useColors();
-    const { showOnboarding, isCheckingOnboarding, wipeFailed, handleRetry, handleOnboardingComplete } =
+    const { showOnboarding, isCheckingOnboarding, wipeFailed, handleRetry } =
         useOnboardingGate({ userId, sessionUserId, onLoginRedirect, onComplete });
 
+    // Setup runs on the real app. It is on before the tabs mount, so no tab draws a live frame.
+    useEffect(() => {
+        if (!showOnboarding) return;
+        beginSetup(userId);
+        router.replace("/logged-in/app_container/world");
+    }, [showOnboarding, userId]);
 
     // Fail closed. Checked BEFORE the spinner: nothing was stamped and no
     // handler was called, so this component is still what the user is looking
@@ -61,19 +68,13 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ userId, sessionUser
         return <IdentitySwitchFailedScreen onRetry={handleRetry} />;
     }
 
-    if (isCheckingOnboarding) {
+    if (isCheckingOnboarding || showOnboarding) {
         return (
-            // The launch gate's big working logo, so sign-in to onboarding reads as one moving mark.
+            // The launch gate's big working logo, so sign-in to setup reads as one moving mark.
             <Box className="flex-1" style={{ backgroundColor: colors.base }}>
                 <LoadingMark />
             </Box>
         );
-    }
-
-    if (showOnboarding) {
-        // userId is threaded in so the flow has an owner WITHOUT a round-trip:
-        // authClient.getSession() yields nothing offline.
-        return <OnboardingFlow userId={userId} onComplete={handleOnboardingComplete} />;
     }
 
     return null;

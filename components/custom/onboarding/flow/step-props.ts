@@ -1,6 +1,4 @@
-// What OnboardingFlow hands each page. The flow owns the page order, the top bar (back, dots, Skip),
-// the floating Continue (a step sets its action through useContinue, flow/continue.ts), the news
-// pages, Back, and the finish; an ask step owns its question, its options and its own writes.
+// What a setup step's screen takes, on setup or in an app sheet. It owns its question, options and writes.
 import type { OnboardingNews } from './deps';
 import type { HotTopics } from './hot-topics';
 import type { OnboardingCounts } from './onboarding-step';

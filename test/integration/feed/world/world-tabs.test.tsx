@@ -76,7 +76,6 @@ jest.mock('@/components/custom/nav/TabPages', () => {
     };
 });
 
-import SetupExplore from '@/components/custom/onboarding/parts/SetupExplore';
 import { WorldPages } from '@/components/custom/world/WorldPages';
 
 const A = { publisherId: 'a', rawName: 'Alpha' };
@@ -116,15 +115,4 @@ it('waits for the tabs, then × and Undo leave the order as it was shown', async
     });
     expect(usePageOrderStore.getState().stored).toEqual(['world', 'country:NL', 'pub:a', 'pub:b']);
     toast.mockRestore();
-});
-
-it("setup's publication list gets the tab's own name when no names are known", async () => {
-    const tabs = {
-        pages: [{ kind: 'publication', id: 'pub:c', pub: { publisherId: 'c', rawName: 'Charlie' } }],
-        activeId: 'pub:c',
-        countries: [],
-        loaded: true,
-    } as never;
-    await render(<SetupExplore tabs={tabs} page={false} bottomClearance={0} onSettled={() => {}} />);
-    expect(mockLists.c.sourceNames).toEqual(['Charlie']);
 });

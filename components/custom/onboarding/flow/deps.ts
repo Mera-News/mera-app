@@ -11,11 +11,12 @@ import {
     getTrackedStoryById,
     observeActive as observeActiveStories,
 } from '@/lib/database/services/tracked-story-service';
+import type { SetupStep } from '@/lib/setup/setup-store';
 import { DEFAULT_KEEP_FOR, readKeepFor, type StoryKeepFor } from '@/lib/tracking/story-keep';
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
 
-import { stepOfRow, type OnboardingStepId } from './onboarding-step';
+import { stepOfRow } from './onboarding-step';
 
 // ── Data area (A) ─────────────────────────────────────────────────────────────
 
@@ -105,7 +106,7 @@ export function useReadFacts(): StoredFact[] | null {
 }
 
 /** The page to open: the stored one, an older build's id mapped to this build's pages. */
-export async function readOnboardingStep(): Promise<OnboardingStepId> {
+export async function readOnboardingStep(): Promise<SetupStep> {
     return stepOfRow(await readStoredStep((row): row is string => true));
 }
 

@@ -14,6 +14,7 @@ import NotificationSheetHost from '@/components/custom/notifications/Notificatio
 import IdentitySwitchWatcher from '@/components/custom/auth/IdentitySwitchWatcher';
 import AutoPaywallHost from '@/components/custom/for-you/AutoPaywallHost';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
+import SetupHost from '@/components/custom/setup/SetupHost';
 
 export default function LoggedInLayout() {
   const colors = useColors();
@@ -205,6 +206,8 @@ export default function LoggedInLayout() {
           It decides from the route where it shows (MeraButtonHost). */}
       <MeraButtonHost />
       <FloatingChatHost />
+      {/* Setup's question card over the real screens: above the tab bar, under the sheets and toasts. */}
+      <SetupHost />
       <FeedbackWidgetModal />
       {/* Renders nothing. Pops a live feedback request up once per request
           when nothing else is on screen; see its header for what it waits on. */}

@@ -1,27 +1,18 @@
 // The Mera mark in first launch and onboarding (owner): big and moving on the disclaimer, the sign-in
-// gate and onboarding's loading states; none on the question steps.
+// gate and onboarding's loading states.
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import LoggedInIndex from '@/app/logged-in/index';
 import LoadingMark from '@/components/custom/onboarding/mark/LoadingMark';
-import OnboardingFlow from '@/components/custom/onboarding/OnboardingFlow';
-import { setSetting } from '@/lib/database/services/setting-service';
 import { initI18nEn } from '@/test/helpers';
 
-jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 jest.mock('@/components/custom/MeraLogo', () => ({
     __esModule: true,
     default: () => {
         const { View } = jest.requireActual('react-native');
         return <View testID="mera-logo" />;
     },
-}));
-jest.mock('@/lib/onboarding-data/background', () => ({
-    startOnboardingBackgroundWork: jest.fn(),
-    kickOnboardingFeedSync: jest.fn(),
-    releaseCountryRowAfterSweep: jest.fn(async () => undefined),
 }));
 jest.mock('@/components/custom/auth/useLoggedInGate', () => ({ useLoggedInGate: () => ({ wipeFailed: false, handleRetry: jest.fn() }) }));
 jest.mock('@/components/custom/auth/LaunchLogo', () => ({
@@ -35,21 +26,7 @@ jest.mock('@/components/custom/auth/LaunchLogo', () => ({
 // The mark is hidden from screen readers, so every query here includes hidden elements.
 const hidden = { includeHiddenElements: true };
 const marks = () => screen.queryAllByTestId('mera-logo', hidden);
-const openFlow = () =>
-    render(
-        <GestureHandlerRootView>
-            <OnboardingFlow userId="user-1" onComplete={jest.fn()} />
-        </GestureHandlerRootView>,
-    );
-
 beforeAll(initI18nEn);
-
-it('a question step draws no mark', async () => {
-    await setSetting('onboarding_step', 'notifications');
-    await openFlow();
-    await screen.findByTestId('onboarding-notifications');
-    expect(marks()).toHaveLength(0);
-});
 
 it('the sign-in gate draws the big working launch logo', async () => {
     await render(<LoggedInIndex />);

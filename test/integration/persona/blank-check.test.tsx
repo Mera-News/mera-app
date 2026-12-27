@@ -1,23 +1,17 @@
 // The round check beside every question field: it hands in what was typed, as Return does, for a reader who does
-// not know the Return key. The real field, place and publication questions and app sheets; model and server faked.
+// not know the Return key. The real field and app sheets; model faked.
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { graphql, HttpResponse } from 'msw';
 import React from 'react';
 import { Keyboard, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { TrialButton } from '@/components/custom/for-you/locked/trial-offer';
-import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
-import { ContinueContext } from '@/components/custom/onboarding/flow/continue';
-import type { SetupTabs } from '@/components/custom/onboarding/flow/setup-tabs';
 import BlankSentence from '@/components/custom/onboarding/parts/BlankSentence';
-import PlaceStep from '@/components/custom/onboarding/steps/PlaceStep';
-import TrustStep from '@/components/custom/onboarding/steps/TrustStep';
 import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 import { openAddFactSheet, openFollowSheet, useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { COLORS } from '@/lib/theme/tokens';
-import { initI18nEn, mockGql, server } from '@/test/helpers';
+import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -27,10 +21,6 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 jest.mock('react-native-reanimated', () => {
     const actual = jest.requireActual('react-native-reanimated/mock');
     return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => false };
-});
-jest.mock('@/lib/config/feature-gates', () => {
-    const real = jest.requireActual('@/lib/config/feature-gates');
-    return Object.defineProperty({ ...real }, 'PLACE_TABS_ENABLED', { get: () => true, enumerable: true });
 });
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 const mockComplete = jest.fn(async (_input: unknown): Promise<unknown> => null);
@@ -44,16 +34,6 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => ({
     useOnboardingCounts: () => ({ country: 'NL', follows: 0, facts: 1, sources: 0 }),
 }));
 
-const addCountry = jest.fn(async (_c: string, _o: unknown) => true);
-const addPublication = jest.fn(async (_p: unknown) => true);
-const tabsWith = (ids: string[]) =>
-    ({ pages: ids.map((id) => ({ id, kind: 'country' })), countries: [], loaded: true, open: jest.fn(), addCountry, addPublication, remove: jest.fn() }) as unknown as SetupTabs;
-const wrap = (ui: React.ReactElement) =>
-    render(
-        <ContinueContext.Provider value={{ set: () => undefined }}>
-            <OnboardingBackContext.Provider value={createBackRegistry()}>{ui}</OnboardingBackContext.Provider>
-        </ContinueContext.Provider>,
-    );
 const wait = (ms: number) => act(async () => { await new Promise((resolve) => setTimeout(resolve, ms)); });
 const press = (id: string) => act(async () => { await fireEvent.press(screen.getByTestId(id)); });
 const input = (prefix: string) => screen.getByTestId(`${prefix}-input`);
@@ -148,51 +128,6 @@ describe('the field', () => {
     });
 });
 
-describe('the country field', () => {
-    it('pressed while the town search is out: the words stay and the pick lands', async () => {
-        let release!: () => void;
-        const out = new Promise<void>((resolve) => (release = resolve));
-        server.use(graphql.query('PlaceSearch', async () => {
-            await out;
-            const utrecht = {
-                __typename: 'Place', _id: 'NL-Utrecht', city: 'Utrecht', region: null, countryCode: 'NL',
-                displayName: 'Utrecht', normalized: 'utrecht', population: 1, search_keys: ['utrecht'],
-            };
-            return HttpResponse.json({ data: { placeSearch: [utrecht] } });
-        }));
-        await wrap(<PlaceStep tabs={tabsWith(['country:NL'])} counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
-        await press('onboarding-country-statement');
-        await type('onboarding-country-field', 'utrecht');
-        await press('onboarding-country-field-check');
-        await fireEvent(input('onboarding-country-field'), 'blur');
-        expect(input('onboarding-country-field').props.value).toBe('utrecht');
-        expect(addCountry).not.toHaveBeenCalled();
-        release();
-        await wait(600);
-        expect(addCountry).toHaveBeenCalledWith('NL', { town: expect.objectContaining({ city: 'Utrecht' }) });
-    });
-});
-
-describe('the publication field', () => {
-    it('picks the first row; with no row the list stays open and the words stay', async () => {
-        const publisher = { __typename: 'NewsPublisher', _id: 'p-alpha', name: 'Alpha Post', website_url: null, country_code: 'NLD', subscription_uri: null, publicationSources: [] };
-        server.use(
-            mockGql('GetNewsPublishers', { newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: [publisher], pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 } } }),
-            mockGql('SearchPublishers', () => ({ searchPublishers: { __typename: 'PublisherSearchResponse', publishers: [], pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 20 } } })),
-        );
-        await wrap(<TrustStep tabs={tabsWith(['country:NL'])} counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} />);
-        await wait(300);
-        await fireEvent(screen.getByTestId('onboarding-trust-question'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
-        await type('onboarding-trust-field', 'zzzz');
-        await press('onboarding-trust-field-check');
-        expect(screen.getByTestId('onboarding-trust-list')).toBeTruthy();
-        expect(input('onboarding-trust-field').props.value).toBe('zzzz');
-        await type('onboarding-trust-field', 'alpha');
-        await press('onboarding-trust-field-check');
-        expect(addPublication).toHaveBeenCalledWith({ publisherId: 'p-alpha', rawName: 'Alpha Post', countryCode: 'NLD' });
-    });
-});
-
 describe('the app sheets', () => {
     const sheets = async (open: () => void) => {
         await render(
@@ -213,43 +148,6 @@ describe('the app sheets', () => {
         await press(`${prefix}-check`);
         await wait(50);
         expect(asked).toHaveBeenCalledTimes(1);
-    });
-});
-
-describe('a list the reader closed', () => {
-    const open = async (testID: string) =>
-        fireEvent(screen.getByTestId(testID), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
-
-    it('countries: the same', async () => {
-        server.use(mockGql('PlaceSearch', { placeSearch: [] }));
-        const prefix = 'onboarding-country';
-        await wrap(<PlaceStep tabs={tabsWith([])} counts={{ country: null, follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
-        await open(`${prefix}-question`);
-        await type(`${prefix}-field`, 'germany');
-        await wait(600);
-        await fireEvent(input(`${prefix}-field`), 'blur');
-        await press(`${prefix}-field-check`);
-        expect(addCountry).not.toHaveBeenCalled();
-        expect(screen.getByTestId(`${prefix}-list`)).toBeTruthy();
-        expect(input(`${prefix}-field`).props.value).toBe('germany');
-        await press(`${prefix}-field-check`);
-        await wait(50);
-        expect(addCountry).toHaveBeenCalledTimes(1);
-    });
-
-    it('publications: the same', async () => {
-        const publisher = { __typename: 'PublisherSearchHit', _id: 'p-alpha', name: 'Alpha Post', country_code: 'NLD' };
-        server.use(mockGql('SearchPublishers', () => ({ searchPublishers: { __typename: 'PublisherSearchResponse', publishers: [publisher], pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 20 } } })));
-        await wrap(<TrustStep tabs={tabsWith(['country:NL'])} counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} />);
-        await open('onboarding-trust-question');
-        await type('onboarding-trust-field', 'alpha');
-        await wait(600);
-        await fireEvent(input('onboarding-trust-field'), 'blur');
-        await press('onboarding-trust-field-check');
-        expect(addPublication).not.toHaveBeenCalled();
-        expect(screen.getByTestId('onboarding-trust-list')).toBeTruthy();
-        await press('onboarding-trust-field-check');
-        expect(addPublication).toHaveBeenCalledTimes(1);
     });
 });
 

@@ -96,6 +96,7 @@ async function resetAppState(): Promise<void> {
   // or the next account opens tabs in this one's order.
   require('@/lib/navigation/page-order').resetPageOrders();
   require('@/lib/explore/all-publications').forgetAllPublications();
+  require('@/lib/setup/setup-store').endSetup();
   // The nav shell's memory: which page is on screen and a page jump still waiting for its tab.
   require('@/components/custom/nav/current-surface').resetCurrentSurface();
   require('@/components/custom/nav/navigate-to-page').resetPendingPage();

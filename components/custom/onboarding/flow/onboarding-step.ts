@@ -1,16 +1,17 @@
-// The setup pages, their order and their dots. Every page can be passed: nothing here is required.
-// The facts and Profile pages are only for a reader with Mera AI on. Pure: the saved counts come from
-// lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
+// The setup questions, their order and their dots. Every one can be passed: nothing here is required.
+// Mera AI's page is only for a reader it is on offer to or on for, Profile only with Mera AI.
+// Pure: the saved counts come from lib/onboarding-data/progress.ts, which also owns the `onboarding_step` row.
 
 import type { OnboardingCounts } from '@/lib/onboarding-data/progress';
+import type { SetupStep } from '@/lib/setup/setup-store';
+import type { MeraAi } from '@/lib/subscription/use-mera-ai';
 
 export type { OnboardingCounts };
 
-export const ONBOARDING_STEPS = ['live', 'trust', 'explorePage', 'follow', 'storiesPage', 'trial', 'facts', 'profilePage', 'notifications', 'ending'] as const;
-export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
+export const ONBOARDING_STEPS: readonly SetupStep[] = ['live', 'trust', 'follow', 'trial', 'facts', 'notifications', 'ending'];
 
 /** Ids an older build stored: a reader who updates in the middle of the old setup goes on from here. */
-const OLD_STEPS = new Map<string, OnboardingStepId>([
+const OLD_STEPS = new Map<string, SetupStep>([
     ['world', 'live'],
     ['country', 'live'],
     ['alsoRead', 'trust'],
@@ -18,53 +19,54 @@ const OLD_STEPS = new Map<string, OnboardingStepId>([
     ['followIntro', 'follow'],
     ['follow1', 'follow'],
     ['follow2', 'follow'],
+    ['explorePage', 'follow'],
+    ['storiesPage', 'trial'],
+    ['profilePage', 'notifications'],
 ]);
 
-/** One dot per page with a top bar; the revealed pages, the trial offer and the ending have none. */
-const dotted = (ai: boolean): readonly OnboardingStepId[] => ['live', 'trust', 'follow', ...(ai ? (['facts'] as const) : []), 'notifications'];
-export const dotCount = (ai: boolean): number => dotted(ai).length;
-
-/** 1 to `dotCount`, null on a page without the top bar. */
-export function dotNumber(step: OnboardingStepId, ai: boolean): number | null {
-    return dotted(ai).indexOf(step) + 1 || null;
+/** How many dots this question shows: Profile has one only with Mera AI, on, unread or on offer. */
+export function dotCount(step: SetupStep, ai: MeraAi, onOffer: boolean): number {
+    if (step === 'facts') return 5;
+    if (step === 'notifications') return ai === 'off' ? 4 : 5;
+    return ai !== 'off' || onOffer ? 5 : 4;
 }
 
-/** What this reader has: it decides which pages are passed over. */
+/** 1 to `pages`, null on the two full pages. */
+export function dotNumber(step: SetupStep, pages: number): number | null {
+    const dotted: readonly SetupStep[] = ['live', 'trust', 'follow', ...(pages === 5 ? (['facts'] as const) : []), 'notifications'];
+    return dotted.indexOf(step) + 1 || null;
+}
+
+/** What this reader has: it decides which questions are passed over. */
 export interface StepContext {
-    follows: number;
     /** The Mera AI page shows: a trial is on offer, or Mera AI is on and was not started on that page. */
     trial: boolean;
     /** Mera AI is on. */
     ai: boolean;
-    /** Any fact, the home one too. */
-    hasFacts: boolean;
 }
 
-function passedOver(step: OnboardingStepId, c: StepContext): boolean {
-    if (step === 'storiesPage') return c.follows === 0;
-    if (step === 'trial') return !c.trial;
-    if (step === 'facts') return !c.ai;
-    return step === 'profilePage' && !(c.ai && c.hasFacts);
+function passedOver(step: SetupStep, c: StepContext): boolean {
+    return (step === 'trial' && !c.trial) || (step === 'facts' && !c.ai);
 }
 
-function neighbour(step: OnboardingStepId, by: 1 | -1, c: StepContext): OnboardingStepId | null {
+function neighbour(step: SetupStep, by: 1 | -1, c: StepContext): SetupStep | null {
     let at = ONBOARDING_STEPS.indexOf(step) + by;
     while (ONBOARDING_STEPS[at] && passedOver(ONBOARDING_STEPS[at], c)) at += by;
     return ONBOARDING_STEPS[at] ?? null;
 }
 
-/** Where Continue and Skip lead; null at the last page. */
-export function nextStep(step: OnboardingStepId, c: StepContext): OnboardingStepId | null {
+/** Where Continue leads; null at the last page. */
+export function nextStep(step: SetupStep, c: StepContext): SetupStep | null {
     return neighbour(step, 1, c);
 }
 
 /** Where Back leads; null at the first page. */
-export function previousStep(step: OnboardingStepId, c: StepContext): OnboardingStepId | null {
+export function previousStep(step: SetupStep, c: StepContext): SetupStep | null {
     return neighbour(step, -1, c);
 }
 
 /** The page a stored row opens: this build's own, an older build's nearest one, else the first. */
-export function stepOfRow(row: string | null): OnboardingStepId {
-    if ((ONBOARDING_STEPS as readonly (string | null)[]).includes(row)) return row as OnboardingStepId;
+export function stepOfRow(row: string | null): SetupStep {
+    if ((ONBOARDING_STEPS as readonly (string | null)[]).includes(row)) return row as SetupStep;
     return OLD_STEPS.get(row ?? '') ?? 'live';
 }

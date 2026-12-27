@@ -2,10 +2,11 @@
 // it, Mera AI off to Explore, on the first of the reader's tabs.
 import { router } from 'expo-router';
 
-import { land } from '@/components/custom/onboarding/onboarding-landing';
+import { finishLanding, land } from '@/components/custom/onboarding/onboarding-landing';
 import { usePendingPageStore } from '@/components/custom/nav/navigate-to-page';
 import { useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 
 jest.mock('@/lib/subscription/use-mera-ai', () => ({
@@ -52,4 +53,12 @@ it('the note an earlier build left for "Continue without" is deleted', async () 
     await setSetting('onboarding_without_ai', 'true');
     await land(20);
     expect(await getSetting('onboarding_without_ai')).toBeNull();
+});
+
+it('finishLanding starts a feed sync past the debounce and lands on the Feed', async () => {
+    const trigger = jest.spyOn(AppScheduler, 'trigger').mockResolvedValue('ran');
+    useSubscriptionStore.setState({ serverTier: 'starter' });
+    await finishLanding();
+    expect(trigger).toHaveBeenCalledWith('feed-sync', undefined, { bypassDebounce: true });
+    expect(router.replace).toHaveBeenCalledWith(FEED);
 });
