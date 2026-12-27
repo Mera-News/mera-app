@@ -70,7 +70,7 @@ const FEED_LEVEL_LINE = {
     medium: 'facts.page.feedLevelMedium',
     high: 'facts.page.feedLevelHigh',
 } as const;
-const STORY_FILTERS: readonly StoryFilter[] = ['all', 'suggested', 'discarded'];
+const STORY_FILTERS: readonly StoryFilter[] = ['suggested', 'all', 'discarded'];
 type Item = StoryItem | { kind: 'topic'; key: string; topic: TopicRow };
 
 const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFromNext = false }) => {
@@ -135,7 +135,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const factRows = useFactRows(factId, active);
     const row = factRows?.rows.get(factId);
     const { groups, discarded, items, renderItem: renderStory, holdLine } = useFactStories({ factId, row });
-    const [filter, setFilter] = useState<StoryFilter>('all');
+    const [filter, setFilter] = useState<StoryFilter>('suggested');
     const topicStories = useMemo(() => storiesPerTopic([...groups, ...discarded]), [groups, discarded]);
     const total = groups.length + discarded.length;
     const filterCount = (f: StoryFilter) => (f === 'all' ? total : f === 'suggested' ? groups.length : discarded.length);
@@ -145,13 +145,14 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const ago = lastNewMs === null ? null : formatTimeAgo(t, lastNewMs);
     // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
     const updated = ago && t('trackedStories.updatedAgo', { time: ago });
+    // The page's own count is what it opens on: the stories that matter, never the discarded ones.
     // No number until the rows are read, and no zero one after.
-    const counted = !!factRows && total > 0;
+    const counted = !!factRows && groups.length > 0;
     const statLine =
         startsAt && total === 0
             ? t('you.fact.starts.on', { date: dayLabel(startsAt, i18n.language) })
             : counted && [
-                  t('trackedStories.articlesCount', { count: total }),
+                  t('trackedStories.articlesCount', { count: groups.length }),
                   !updated || updated.startsWith(ago) ? updated : t('trackedStories.updatedAgo', { time: ago.charAt(0).toLowerCase() + ago.slice(1) }),
               ]
                   .filter(Boolean)
@@ -237,7 +238,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                 value={tab}
                 onChange={setTab}
                 options={[
-                    { value: 'articles', label: factRows ? `${t('common.articles')} ${total}` : t('common.articles') },
+                    { value: 'articles', label: factRows ? `${t('common.articles')} ${groups.length}` : t('common.articles') },
                     { value: 'topics', label: `${t('facts.page.topicsTab')} ${topics.length}` },
                     { value: 'config', label: t('nav.page.config') },
                 ]}
@@ -252,8 +253,8 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                                 </Text>
                             ) : null}
                         </View>
-                        {/* A filter other than All stays reachable even when nothing is left. */}
-                        {factRows && (counted || filter !== 'all') ? (
+                        {/* A filter other than the first stays reachable even when nothing is left. */}
+                        {factRows && (total > 0 || filter !== 'suggested') ? (
                             <InlineChoiceChip<StoryFilter>
                                 testID="fact-filter"
                                 options={STORY_FILTERS}

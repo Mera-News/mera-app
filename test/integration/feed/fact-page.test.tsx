@@ -143,7 +143,7 @@ const open = (factId = 'f1') => show(<FactPage factId={factId} statement="I cycl
 // The chip's pill is hidden from screen readers.
 const chip = (text: string) => screen.getByText(text, { includeHiddenElements: true });
 async function pickFilter(f: string) {
-  await openChoiceMenu('fact-filter', ['all', 'suggested', 'discarded']);
+  await openChoiceMenu('fact-filter', ['suggested', 'all', 'discarded']);
   await act(async () => void fireEvent.press(screen.getByTestId(`fact-filter-${f}`)));
   await settle();
 }
@@ -192,17 +192,17 @@ it('shows a long fact whole in the header', async () => {
   expect(screen.queryByText(/last 48 hours/)).toBeNull();
 });
 
-it('one count: the pill, All and the line beside it agree, and All lists discarded ones faded, newest first', async () => {
+it('opens on the stories that matter; the pill and the line count those, and discarded ones wait behind the filter', async () => {
   await setRows([row('a', 5), below('d', 10), row('b', 20)]);
   await open();
-  expect(screen.getByText('Articles 3')).toBeTruthy();
-  expect(chip('All 3')).toBeTruthy();
-  expect(screen.getByTestId('fact-reach')).toHaveTextContent(/^3 articles · updated /);
-  expect(cards()).toEqual(['card-a', 'card-d', 'card-b']);
-  expect(screen.queryByTestId('fact-feed-discarded-toggle')).toBeNull();
-  await pickFilter('suggested');
-  expect(chip('Suggested 2')).toBeTruthy();
   expect(cards()).toEqual(['card-a', 'card-b']);
+  expect(screen.getByText('Articles 2')).toBeTruthy();
+  expect(chip('Suggested 2')).toBeTruthy();
+  expect(screen.getByTestId('fact-reach')).toHaveTextContent(/^2 articles · updated /);
+  expect(screen.queryByTestId('fact-feed-discarded-toggle')).toBeNull();
+  await pickFilter('all');
+  expect(chip('All 3')).toBeTruthy();
+  expect(cards()).toEqual(['card-a', 'card-d', 'card-b']);
   await pickFilter('discarded');
   expect(chip('Discarded 1')).toBeTruthy();
   expect(cards()).toEqual(['card-d']);
@@ -212,6 +212,7 @@ it('marks what arrived since the last visit, never a discarded one', async () =>
   useSectionVisitsStore.setState({ visits: { f1: NOW - 3 * 3_600_000 } });
   await setRows([row('a', 5), below('d', 10), row('b', 600)]);
   await open();
+  await pickFilter('all');
   expect(mockProps.a.isNew).toBe(true);
   expect(mockProps.b.isNew).toBe(false);
   expect(mockProps.d.isNew).toBe(false);
@@ -220,7 +221,6 @@ it('marks what arrived since the last visit, never a discarded one', async () =>
 it('a story that falls below the bar leaves in place, then counts as discarded', async () => {
   await setRows([row('a', 5), row('b', 10)]);
   await open();
-  await pickFilter('suggested');
   await setRows([row('a', 5), below('b', 10)]);
   expect(screen.getByTestId('fact-feed-leaving', { includeHiddenElements: true })).toBeTruthy();
   await act(async () => void (await jest.advanceTimersByTimeAsync(1800)));
@@ -229,11 +229,13 @@ it('a story that falls below the bar leaves in place, then counts as discarded',
   expect(chip('Suggested 1')).toBeTruthy();
 });
 
-it('an empty list says there are no stories yet', async () => {
+it('with every story discarded it says there are no stories, and the filter still reaches them', async () => {
   await setRows([below('d', 10)]);
   await open();
-  await pickFilter('suggested');
   expect(screen.getByText('No stories for this fact in the last 48 hours yet.')).toBeTruthy();
+  expect(screen.queryByTestId('fact-reach')).toBeNull();
+  await pickFilter('discarded');
+  expect(cards()).toEqual(['card-d']);
 });
 
 it("Next goes once to the next fact in About you's order that has stories, replacing this page", async () => {
@@ -309,6 +311,7 @@ it('a filter that empties the list can still be changed back', async () => {
 it('on All, a story Mera discards fades where it is', async () => {
   await setRows([row('a', 5), row('b', 10)]);
   await open();
+  await pickFilter('all');
   await setRows([row('a', 5), below('b', 10)]);
   expect(screen.queryByTestId('fact-feed-leaving', { includeHiddenElements: true })).toBeNull();
   expect(cards()).toEqual(['card-a', 'card-b']);
