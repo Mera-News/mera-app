@@ -59,13 +59,26 @@
     "deviceNotBound": "This phone isn't linked to your account. Go back to contact support or reset this phone.",
     "firstLaunch": {
       "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
-      "agree": "I agree",
+      "disclaimerTerms": "By tapping Agree, you accept the Terms of use and Privacy policy.",
+      "agree": "Agree",
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "faq": "FAQ",
       "protected": "Protected by {{protocol}}",
-      "welcome": "Welcome to Mera News"
+      "welcome": "Welcome to Mera News",
+      "protectedLine": "Personal news, private profile",
+      "rules": {
+        "rule": "One rule: your data lives on your phone, and the server keeps none of it.",
+        "staysTitle": "Stays on your phone",
+        "stays": "What you tell Mera, your places, saved articles and reading history.",
+        "leavesTitle": "Leaves your phone",
+        "leaves": "Topics like “Amsterdam housing market”, to fetch your news. The server does not store who asked. Words you search for are sent too.",
+        "aiTitle": "When Mera AI reads for you",
+        "ai": "What it needs is encrypted on your phone first. Mera's servers pass it on and cannot open it.",
+        "accountTitle": "To run your account",
+        "account": "The server keeps your sign-in, plan, daily usage and device settings.",
+        "readFull": "Read the full rules"
+      }
     }
   },
   "account": {
@@ -533,7 +546,7 @@
       "publications": "Publications"
     },
     "allPublications": "All",
-    "noPublications": "No publications yet",
+    "noPublications": "No publication selected",
     "findPublication": "Find a publication",
     "addPlace": "Add a place",
     "addPublication": "Add a publication"
@@ -729,7 +742,7 @@
         "newsHint": "A city, town or village you live in or care about."
       },
       "follow": {
-        "sentence": "I want to follow {blank}",
+        "sentence": "Follow a story",
         "field": "A story to follow",
         "pickOne": "Pick the one you mean.",
         "saveFailed": "Couldn't follow that. Try another.",
@@ -748,13 +761,13 @@
         "useThis": "Use this"
       },
       "sources": {
-        "sentence": "Publications I read {blank}",
+        "sentence": "Which publications do you read?",
         "field": "A publication you read",
         "pickA11y": "Add {{name}} to your sources",
         "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
-        "sentence": "Remind me to catch up on my news at",
+        "sentence": "When should Mera remind you to catch up?",
         "add": "Add",
         "addA11y": "Add a time",
         "remove": "Remove {{time}}",
@@ -794,15 +807,16 @@
         "publishedNoCount": "Articles published worldwide today",
         "never": "You will never read all this",
         "withNews": "Mera News, free",
-        "withNewsLine": "Read news in your own time",
+        "withNewsLine": "Add and read your places, publications and followed stories in your own time",
         "withAi": "With Mera AI",
-        "withAiLine": "Picks the news that matters to you, from what you tell it",
+        "withAiLine": "Tell Mera what matters to you. It reads and curates news for you.",
         "without": "Continue without Mera AI",
         "noCard": "No card needed for the trial.",
         "published_one": "article published worldwide today",
         "published_other": "articles published worldwide today",
         "planTitle": "Mera AI is on",
-        "planButton": "Set up your profile"
+        "planButton": "Set up your profile",
+        "titleMore": "with Mera's most powerful feature"
       },
       "profilePage": {
         "line": "Your profile lives here"
@@ -815,7 +829,28 @@
         "addFacts": "Add more about yourself anytime",
         "search": "Search the news",
         "save": "Save articles for later",
-        "browse": "Read any country or publication"
+        "browse": "Read any country or publication",
+        "tryOnce": "Try these once in the app"
+      },
+      "card": {
+        "stories": "Follow stories here",
+        "profile": "Tell Mera about yourself",
+        "profileMore": "Share anything you like, and it finds and reads the news for you.",
+        "placesAdded_one": "Place added. Add more, or continue.",
+        "placesAdded_other": "Places added. Add more, or continue.",
+        "publicationsAdded_one": "Publication added. Add more, or continue.",
+        "publicationsAdded_other": "Publications added. Add more, or continue.",
+        "storiesFollowed_one": "Story followed. Follow more, or continue.",
+        "storiesFollowed_other": "Stories followed. Follow more, or continue.",
+        "factsAdded_one": "Fact added. Add more, or continue.",
+        "factsAdded_other": "Facts added. Add more, or continue.",
+        "skipPlaces": "You can add places here. Are you sure you want to skip it?",
+        "skipPublications": "You can add publications here. Are you sure you want to skip it?",
+        "skipStories": "You can follow stories here. Are you sure you want to skip it?",
+        "skipProfile": "You can tell Mera about yourself here. Are you sure you want to skip it?",
+        "skipReminder": "You can set a reminder here. Are you sure you want to skip it?",
+        "morePlaces": "Tap here to add more places",
+        "morePublications": "Tap here to add more publications"
       }
     }
   },
@@ -3082,7 +3117,7 @@
       "backupOff": "Backup off",
       "backupOn": "Backup on",
       "developer": "Developer",
-      "developerHint": "Shows the reading history export and the build in the version line.",
+      "developerHint": "Shows the build in the version line.",
       "developerMode": "Developer mode",
       "developerOn": "Developer mode on",
       "groupGeneral": "General",
