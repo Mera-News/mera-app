@@ -531,10 +531,8 @@
       "travel_transportation": "પ્રવાસ અને પરિવહન"
     },
     "setup": {
-      "sentence": "હું {blank} પરથી સમાચાર વાંચું છું",
       "field": "એક પ્રકાશન અથવા દેશ"
     },
-    "addPagesA11y": "એક્સપ્લોરમાં પેજ ઉમેરો",
     "pageRemoved": "એક્સપ્લોરમાંથી {{name}} દૂર કર્યું"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "પહેલાં ખસેડો",
       "moveLater": "પછી ખસેડો",
       "removeA11y": "{{name}} દૂર કરો",
-      "add": "ઉમેરો",
       "addA11y": "{{name}} ઉમેરો"
     },
     "explainerA11y": "{{page}} વિશે",

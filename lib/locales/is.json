@@ -531,10 +531,8 @@
       "travel_transportation": "Ferðalög og samgöngur"
     },
     "setup": {
-      "sentence": "Ég les fréttir frá {blank}",
       "field": "Útgefandi eða land"
     },
-    "addPagesA11y": "Bæta síðum í Kanna",
     "pageRemoved": "Fjarlægði {{name}} úr Kanna"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Færa framar",
       "moveLater": "Færa aftar",
       "removeA11y": "Fjarlægja {{name}}",
-      "add": "Bæta við",
       "addA11y": "Bæta við {{name}}"
     },
     "explainerA11y": "Um {{page}}",

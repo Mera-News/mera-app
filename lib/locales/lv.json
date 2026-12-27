@@ -551,10 +551,8 @@
       "travel_transportation": "Ceļojumi un transports"
     },
     "setup": {
-      "sentence": "Es lasu ziņas no {blank}",
       "field": "Publikācija vai valsts"
     },
-    "addPagesA11y": "Pievienot lapas sadaļai Izpēte",
     "pageRemoved": "{{name}} noņemts no sadaļas Izpēte"
   },
   "forYou": {
@@ -2934,7 +2932,6 @@
       "moveEarlier": "Pārvietot uz priekšu",
       "moveLater": "Pārvietot uz beigām",
       "removeA11y": "Noņemt {{name}}",
-      "add": "Pievienot",
       "addA11y": "Pievienot {{name}}"
     },
     "explainerA11y": "Par {{page}}",

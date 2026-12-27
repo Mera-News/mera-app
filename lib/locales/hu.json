@@ -531,10 +531,8 @@
       "travel_transportation": "Utazás és közlekedés"
     },
     "setup": {
-      "sentence": "Híreket olvasok innen: {blank}",
       "field": "Egy kiadvány vagy ország"
     },
-    "addPagesA11y": "Oldalak hozzáadása a Felfedezéshez",
     "pageRemoved": "A {{name}} eltávolítva a Felfedezésből"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Mozgatás előre",
       "moveLater": "Mozgatás hátra",
       "removeA11y": "{{name}} eltávolítása",
-      "add": "Hozzáadás",
       "addA11y": "{{name}} hozzáadása"
     },
     "explainerA11y": "Tudnivalók erről: {{page}}",

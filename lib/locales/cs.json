@@ -579,10 +579,8 @@
       "travel_transportation": "Cestování a doprava"
     },
     "setup": {
-      "sentence": "Zprávy čtu z {blank}",
       "field": "Zdroj nebo země"
     },
-    "addPagesA11y": "Přidat stránky do Průzkumu",
     "pageRemoved": "{{name}} byl odebrán z Průzkumu."
   },
   "forYou": {
@@ -2992,7 +2990,6 @@
       "moveEarlier": "Posunout výš",
       "moveLater": "Posunout níž",
       "removeA11y": "Odebrat {{name}}",
-      "add": "Přidat",
       "addA11y": "Přidat {{name}}"
     },
     "explainerA11y": "O stránce {{page}}",

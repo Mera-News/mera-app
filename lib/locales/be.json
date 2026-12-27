@@ -579,10 +579,8 @@
       "travel_transportation": "Падарожжы і транспарт"
     },
     "setup": {
-      "sentence": "Я чытаю навіны з {blank}",
       "field": "Выданне або краіна"
     },
-    "addPagesA11y": "Дадаць старонкі ў Агляд",
     "pageRemoved": "{{name}} выдалена з Агляду"
   },
   "forYou": {
@@ -2992,7 +2990,6 @@
       "moveEarlier": "Перанесці раней",
       "moveLater": "Перанесці пазней",
       "removeA11y": "Выдаліць {{name}}",
-      "add": "Дадаць",
       "addA11y": "Дадаць {{name}}"
     },
     "explainerA11y": "Пра {{page}}",

@@ -603,10 +603,8 @@
       "travel_transportation": "Taisteal agus iompar"
     },
     "setup": {
-      "sentence": "Léim nuacht ó {blank}",
       "field": "Foilsitheoir nó tír"
     },
-    "addPagesA11y": "Cuir leathanaigh le Explore",
     "pageRemoved": "Bainte {{name}} as Explore"
   },
   "forYou": {
@@ -3046,7 +3044,6 @@
       "moveEarlier": "Bog níos luaithe",
       "moveLater": "Bog níos déanaí",
       "removeA11y": "Bain {{name}}",
-      "add": "Cuir leis",
       "addA11y": "Cuir {{name}} leis"
     },
     "explainerA11y": "Maidir le {{page}}",

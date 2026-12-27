@@ -531,10 +531,8 @@
       "travel_transportation": "Vojaĝado kaj transporto"
     },
     "setup": {
-      "sentence": "Mi legas novaĵojn el {blank}",
       "field": "Gazeto aŭ lando"
     },
-    "addPagesA11y": "Aldoni paĝojn al Esplori",
     "pageRemoved": "Forigis {{name}} el Esplori"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Movi antaŭen",
       "moveLater": "Movi malantaŭen",
       "removeA11y": "Forigi {{name}}",
-      "add": "Aldoni",
       "addA11y": "Aldoni {{name}}"
     },
     "explainerA11y": "Pri {{page}}",

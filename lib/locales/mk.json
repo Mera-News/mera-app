@@ -531,10 +531,8 @@
       "travel_transportation": "Патувања и транспорт"
     },
     "setup": {
-      "sentence": "Читам вести од {blank}",
       "field": "Медиум или земја"
     },
-    "addPagesA11y": "Додај страници во Истражи",
     "pageRemoved": "{{name}} е отстранет од Истражи"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Премести порано",
       "moveLater": "Премести подоцна",
       "removeA11y": "Отстрани {{name}}",
-      "add": "Додај",
       "addA11y": "Додај {{name}}"
     },
     "explainerA11y": "За {{page}}",

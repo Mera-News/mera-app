@@ -1175,10 +1175,8 @@
       "travel_transportation": "Подорожі й транспорт"
     },
     "setup": {
-      "sentence": "Я читаю новини з {blank}",
       "field": "Видання або країна"
     },
-    "addPagesA11y": "Додати сторінки до «Огляду»",
     "pageRemoved": "{{name}} видалено з «Огляду»"
   },
   "forYou": {
@@ -3002,7 +3000,6 @@
       "moveEarlier": "Перемістити вище",
       "moveLater": "Перемістити нижче",
       "removeA11y": "Видалити {{name}}",
-      "add": "Додати",
       "addA11y": "Додати {{name}}"
     },
     "explainerA11y": "Про {{page}}",

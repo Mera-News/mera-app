@@ -1219,10 +1219,8 @@
       "travel_transportation": "السفر والمواصلات"
     },
     "setup": {
-      "sentence": "أقرأ الأخبار من {blank}",
       "field": "منشور أو بلد"
     },
-    "addPagesA11y": "إضافة صفحات إلى استكشف",
     "pageRemoved": "تمت إزالة {{name}} من استكشف"
   },
   "forYou": {
@@ -3096,7 +3094,6 @@
       "moveEarlier": "نقل للأمام",
       "moveLater": "نقل للخلف",
       "removeA11y": "إزالة {{name}}",
-      "add": "إضافة",
       "addA11y": "إضافة {{name}}"
     },
     "explainerA11y": "حول {{page}}",

@@ -1090,10 +1090,8 @@
       "travel_transportation": "การเดินทางและขนส่ง"
     },
     "setup": {
-      "sentence": "ฉันอ่านข่าวจาก {blank}",
       "field": "แหล่งข่าวหรือประเทศ"
     },
-    "addPagesA11y": "เพิ่มหน้าลงในสำรวจ",
     "pageRemoved": "นำ {{name}} ออกจากสำรวจแล้ว"
   },
   "forYou": {
@@ -2860,7 +2858,6 @@
       "moveEarlier": "ย้ายขึ้น",
       "moveLater": "ย้ายลง",
       "removeA11y": "ลบ {{name}}",
-      "add": "เพิ่ม",
       "addA11y": "เพิ่ม {{name}}"
     },
     "explainerA11y": "เกี่ยวกับ {{page}}",

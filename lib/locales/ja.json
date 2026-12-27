@@ -1089,10 +1089,8 @@
       "travel_transportation": "旅行・交通"
     },
     "setup": {
-      "sentence": "私は{blank}のニュースを読みます",
       "field": "媒体または国"
     },
-    "addPagesA11y": "探索にページを追加",
     "pageRemoved": "{{name}}を探索から削除しました"
   },
   "forYou": {
@@ -2859,7 +2857,6 @@
       "moveEarlier": "前へ移動",
       "moveLater": "後ろへ移動",
       "removeA11y": "{{name}}を削除",
-      "add": "追加する",
       "addA11y": "{{name}}を追加"
     },
     "explainerA11y": "{{page}}について",

@@ -623,10 +623,8 @@
       "travel_transportation": "Teithio a chludiant"
     },
     "setup": {
-      "sentence": "Dw i'n darllen newyddion o {blank}",
       "field": "Cyhoeddiad neu wlad"
     },
-    "addPagesA11y": "Ychwanegu tudalennau at Archwilio",
     "pageRemoved": "Tynnwyd {{name}} o Archwilio"
   },
   "forYou": {
@@ -3096,7 +3094,6 @@
       "moveEarlier": "Symud yn gynharach",
       "moveLater": "Symud yn hwyrach",
       "removeA11y": "Tynnu {{name}}",
-      "add": "Ychwanegu",
       "addA11y": "Ychwanegu {{name}}"
     },
     "explainerA11y": "Ynglŷn â {{page}}",

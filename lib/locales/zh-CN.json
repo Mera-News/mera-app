@@ -1089,10 +1089,8 @@
       "travel_transportation": "旅行与交通"
     },
     "setup": {
-      "sentence": "我看的新闻来自{blank}",
       "field": "一家媒体或一个国家"
     },
-    "addPagesA11y": "向探索添加页面",
     "pageRemoved": "已从探索中移除{{name}}"
   },
   "forYou": {
@@ -2859,7 +2857,6 @@
       "moveEarlier": "前移",
       "moveLater": "后移",
       "removeA11y": "移除{{name}}",
-      "add": "添加",
       "addA11y": "添加{{name}}"
     },
     "explainerA11y": "关于{{page}}",

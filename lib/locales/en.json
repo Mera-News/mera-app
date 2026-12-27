@@ -531,10 +531,8 @@
       "travel_transportation": "Travel and transport"
     },
     "setup": {
-      "sentence": "I read news from {blank}",
       "field": "City, town, village or country"
     },
-    "addPagesA11y": "Add pages to Explore",
     "pageRemoved": "Removed {{name}} from Explore",
     "regionNamed": "{{name}} region",
     "placeEmpty": "Nothing new here today",
@@ -2905,7 +2903,6 @@
       "moveEarlier": "Move earlier",
       "moveLater": "Move later",
       "removeA11y": "Remove {{name}}",
-      "add": "Add",
       "addA11y": "Add {{name}}"
     },
     "explainerA11y": "About {{page}}",

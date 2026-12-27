@@ -510,10 +510,8 @@
       "travel_transportation": "Perjalanan dan pengangkutan"
     },
     "setup": {
-      "sentence": "Saya membaca berita daripada {blank}",
       "field": "Penerbitan atau negara"
     },
-    "addPagesA11y": "Tambah halaman ke Explore",
     "pageRemoved": "{{name}} dibuang daripada Explore"
   },
   "forYou": {
@@ -2834,7 +2832,6 @@
       "moveEarlier": "Alih lebih awal",
       "moveLater": "Alih lebih lewat",
       "removeA11y": "Alih keluar {{name}}",
-      "add": "Tambah",
       "addA11y": "Tambah {{name}}"
     },
     "explainerA11y": "Mengenai {{page}}",

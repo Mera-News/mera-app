@@ -1107,10 +1107,8 @@
       "travel_transportation": "Seyahat ve ulaşım"
     },
     "setup": {
-      "sentence": "Haberleri {blank} okuyorum",
       "field": "Bir yayın veya ülke"
     },
-    "addPagesA11y": "Keşfet'e sayfa ekle",
     "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Öne taşı",
       "moveLater": "Arkaya taşı",
       "removeA11y": "{{name}} kaldır",
-      "add": "Ekle",
       "addA11y": "{{name}} ekle"
     },
     "explainerA11y": "{{page}} hakkında",

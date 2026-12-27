@@ -555,10 +555,8 @@
       "travel_transportation": "טיולים ותחבורה"
     },
     "setup": {
-      "sentence": "אני קורא חדשות מ{blank}",
       "field": "פרסום או מדינה"
     },
-    "addPagesA11y": "הוספת דפים למסך חקור",
     "pageRemoved": "{{name}} הוסר מחקור"
   },
   "forYou": {
@@ -2938,7 +2936,6 @@
       "moveEarlier": "הזז מוקדם יותר",
       "moveLater": "הזז מאוחר יותר",
       "removeA11y": "הסר את {{name}}",
-      "add": "הוסף",
       "addA11y": "הוסף את {{name}}"
     },
     "explainerA11y": "על {{page}}",

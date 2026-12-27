@@ -1089,10 +1089,8 @@
       "travel_transportation": "여행·교통"
     },
     "setup": {
-      "sentence": "저는 {blank}에서 뉴스를 읽어요",
       "field": "언론사 또는 국가"
     },
-    "addPagesA11y": "탐색에 페이지 추가",
     "pageRemoved": "{{name}} 페이지를 탐색에서 삭제했어요"
   },
   "forYou": {
@@ -2859,7 +2857,6 @@
       "moveEarlier": "앞으로 이동",
       "moveLater": "뒤로 이동",
       "removeA11y": "{{name}} 제거",
-      "add": "추가",
       "addA11y": "{{name}} 추가"
     },
     "explainerA11y": "{{page}} 소개",

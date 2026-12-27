@@ -1175,10 +1175,8 @@
       "travel_transportation": "Путешествия и транспорт"
     },
     "setup": {
-      "sentence": "Я читаю новости из {blank}",
       "field": "Издание или страна"
     },
-    "addPagesA11y": "Добавить страницы в Обзор",
     "pageRemoved": "{{name}} удалено из Обзора"
   },
   "forYou": {
@@ -3002,7 +3000,6 @@
       "moveEarlier": "Переместить выше",
       "moveLater": "Переместить ниже",
       "removeA11y": "Удалить {{name}}",
-      "add": "Добавить",
       "addA11y": "Добавить {{name}}"
     },
     "explainerA11y": "О разделе {{page}}",

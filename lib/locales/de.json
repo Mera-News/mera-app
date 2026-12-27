@@ -1107,10 +1107,8 @@
       "travel_transportation": "Reisen und Verkehr"
     },
     "setup": {
-      "sentence": "Ich lese Nachrichten aus {blank}",
       "field": "Eine Publikation oder ein Land"
     },
-    "addPagesA11y": "Seiten zu Explore hinzufügen",
     "pageRemoved": "{{name}} wurde aus Explore entfernt"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Nach vorn schieben",
       "moveLater": "Nach hinten schieben",
       "removeA11y": "{{name}} entfernen",
-      "add": "Hinzufügen",
       "addA11y": "{{name}} hinzufügen"
     },
     "explainerA11y": "Über {{page}}",

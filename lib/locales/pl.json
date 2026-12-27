@@ -1175,10 +1175,8 @@
       "travel_transportation": "Podróże i transport"
     },
     "setup": {
-      "sentence": "Czytam wiadomości z {blank}",
       "field": "Publikacja lub kraj"
     },
-    "addPagesA11y": "Dodaj strony do sekcji Odkrywaj",
     "pageRemoved": "Usunięto {{name}} z sekcji Odkrywaj"
   },
   "forYou": {
@@ -3002,7 +3000,6 @@
       "moveEarlier": "Przesuń wcześniej",
       "moveLater": "Przesuń później",
       "removeA11y": "Usuń {{name}}",
-      "add": "Dodaj",
       "addA11y": "Dodaj {{name}}"
     },
     "explainerA11y": "Informacje o: {{page}}",

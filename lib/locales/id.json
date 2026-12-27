@@ -1089,10 +1089,8 @@
       "travel_transportation": "Perjalanan dan transportasi"
     },
     "setup": {
-      "sentence": "Saya membaca berita dari {blank}",
       "field": "Publikasi atau negara"
     },
-    "addPagesA11y": "Tambahkan halaman ke Jelajah",
     "pageRemoved": "{{name}} dihapus dari Jelajah"
   },
   "forYou": {
@@ -2859,7 +2857,6 @@
       "moveEarlier": "Pindah lebih awal",
       "moveLater": "Pindah lebih akhir",
       "removeA11y": "Hapus {{name}}",
-      "add": "Tambah",
       "addA11y": "Tambah {{name}}"
     },
     "explainerA11y": "Tentang {{page}}",

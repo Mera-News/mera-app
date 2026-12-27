@@ -1107,10 +1107,8 @@
       "travel_transportation": "यात्रा और परिवहन"
     },
     "setup": {
-      "sentence": "मैं {blank} से खबरें पढ़ता हूँ",
       "field": "एक प्रकाशन या देश"
     },
-    "addPagesA11y": "एक्सप्लोर में पेज जोड़ें",
     "pageRemoved": "{{name}} को एक्सप्लोर से हटा दिया गया"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "पहले ले जाएं",
       "moveLater": "बाद में ले जाएं",
       "removeA11y": "{{name}} निकालें",
-      "add": "जोड़ें",
       "addA11y": "{{name}} जोड़ें"
     },
     "explainerA11y": "{{page}} के बारे में",

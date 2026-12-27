@@ -579,10 +579,8 @@
       "travel_transportation": "Potovanja in promet"
     },
     "setup": {
-      "sentence": "Novice berem iz {blank}",
       "field": "Medij ali država"
     },
-    "addPagesA11y": "Dodaj strani v Raziskovanje",
     "pageRemoved": "{{name}} je odstranjen iz Raziskovanja"
   },
   "forYou": {
@@ -2992,7 +2990,6 @@
       "moveEarlier": "Premakni više",
       "moveLater": "Premakni niže",
       "removeA11y": "Odstrani {{name}}",
-      "add": "Dodaj",
       "addA11y": "Dodaj {{name}}"
     },
     "explainerA11y": "O strani {{page}}",

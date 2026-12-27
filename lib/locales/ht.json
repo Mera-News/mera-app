@@ -531,10 +531,8 @@
       "travel_transportation": "Vwayaj ak transpò"
     },
     "setup": {
-      "sentence": "Mwen li nouvèl nan {blank}",
       "field": "Yon piblikasyon oswa yon peyi"
     },
-    "addPagesA11y": "Ajoute paj nan Explore",
     "pageRemoved": "{{name}} retire nan Explore"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Monte",
       "moveLater": "Desann",
       "removeA11y": "Retire {{name}}",
-      "add": "Ajoute",
       "addA11y": "Ajoute {{name}}"
     },
     "explainerA11y": "Sou {{page}}",

@@ -579,10 +579,8 @@
       "travel_transportation": "Cestovanie a doprava"
     },
     "setup": {
-      "sentence": "Čítam správy z {blank}",
       "field": "Publikácia alebo krajina"
     },
-    "addPagesA11y": "Pridať stránky do Explore",
     "pageRemoved": "{{name}} bol odstránený z Explore"
   },
   "forYou": {
@@ -2992,7 +2990,6 @@
       "moveEarlier": "Presunúť skôr",
       "moveLater": "Presunúť neskôr",
       "removeA11y": "Odstrániť {{name}}",
-      "add": "Pridať",
       "addA11y": "Pridať {{name}}"
     },
     "explainerA11y": "O sekcii {{page}}",

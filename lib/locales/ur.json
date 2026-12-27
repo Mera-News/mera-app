@@ -531,10 +531,8 @@
       "travel_transportation": "سفر اور ٹرانسپورٹ"
     },
     "setup": {
-      "sentence": "میں خبریں {blank} سے پڑھتا ہوں",
       "field": "ایک اخبار یا ملک"
     },
-    "addPagesA11y": "ایکسپلور میں صفحات شامل کریں",
     "pageRemoved": "{{name}} کو ایکسپلور سے ہٹا دیا گیا"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "پہلے لے جائیں",
       "moveLater": "بعد میں لے جائیں",
       "removeA11y": "{{name}} ہٹائیں",
-      "add": "شامل کریں",
       "addA11y": "{{name}} شامل کریں"
     },
     "explainerA11y": "{{page}} کے بارے میں",

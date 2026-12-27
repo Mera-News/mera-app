@@ -555,10 +555,8 @@
       "travel_transportation": "Călătorii și transport"
     },
     "setup": {
-      "sentence": "Citesc știri din {blank}",
       "field": "O publicație sau o țară"
     },
-    "addPagesA11y": "Adaugă pagini în Explorare",
     "pageRemoved": "{{name}} a fost eliminat din Explorare."
   },
   "forYou": {
@@ -2938,7 +2936,6 @@
       "moveEarlier": "Mută mai devreme",
       "moveLater": "Mută mai târziu",
       "removeA11y": "Elimină {{name}}",
-      "add": "Adaugă",
       "addA11y": "Adaugă {{name}}"
     },
     "explainerA11y": "Despre {{page}}",

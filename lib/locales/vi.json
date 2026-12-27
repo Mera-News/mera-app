@@ -1092,10 +1092,8 @@
       "travel_transportation": "Du lịch và giao thông"
     },
     "setup": {
-      "sentence": "Tôi đọc tin từ {blank}",
       "field": "Một báo hoặc một quốc gia"
     },
-    "addPagesA11y": "Thêm trang vào Khám phá",
     "pageRemoved": "Đã xóa {{name}} khỏi Khám phá"
   },
   "forYou": {
@@ -2862,7 +2860,6 @@
       "moveEarlier": "Chuyển lên trước",
       "moveLater": "Chuyển ra sau",
       "removeA11y": "Xóa {{name}}",
-      "add": "Thêm",
       "addA11y": "Thêm {{name}}"
     },
     "explainerA11y": "Giới thiệu về {{page}}",

@@ -553,10 +553,8 @@
       "travel_transportation": "Viaxes e transporte"
     },
     "setup": {
-      "sentence": "Leo noticias de {blank}",
       "field": "Unha publicación ou país"
     },
-    "addPagesA11y": "Engadir páxinas a Explorar",
     "pageRemoved": "{{name}} eliminado de Explorar"
   },
   "forYou": {
@@ -2934,7 +2932,6 @@
       "moveEarlier": "Mover antes",
       "moveLater": "Mover despois",
       "removeA11y": "Eliminar {{name}}",
-      "add": "Engadir",
       "addA11y": "Engadir {{name}}"
     },
     "explainerA11y": "Sobre {{page}}",

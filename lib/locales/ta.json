@@ -531,10 +531,8 @@
       "travel_transportation": "பயணமும் போக்குவரத்தும்"
     },
     "setup": {
-      "sentence": "நான் {blank} இலிருந்து செய்திகளைப் படிக்கிறேன்",
       "field": "வெளியீடு அல்லது நாடு"
     },
-    "addPagesA11y": "Explore இல் பக்கங்களைச் சேர்",
     "pageRemoved": "Explore இலிருந்து {{name}} நீக்கப்பட்டது"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "முன்னால் நகர்த்து",
       "moveLater": "பின்னால் நகர்த்து",
       "removeA11y": "{{name}}ஐ அகற்றவும்",
-      "add": "சேர்க்கவும்",
       "addA11y": "{{name}}ஐ சேர்க்கவும்"
     },
     "explainerA11y": "{{page}} பற்றி",

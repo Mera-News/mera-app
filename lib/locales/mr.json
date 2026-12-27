@@ -531,10 +531,8 @@
       "travel_transportation": "प्रवास आणि वाहतूक"
     },
     "setup": {
-      "sentence": "मी {blank} कडून बातम्या वाचतो",
       "field": "एक प्रकाशन किंवा देश"
     },
-    "addPagesA11y": "एक्सप्लोरमध्ये पेज जोडा",
     "pageRemoved": "{{name}} एक्सप्लोरमधून काढले"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "आधी हलवा",
       "moveLater": "नंतर हलवा",
       "removeA11y": "{{name}} काढा",
-      "add": "जोडा",
       "addA11y": "{{name}} जोडा"
     },
     "explainerA11y": "{{page}} विषयी",

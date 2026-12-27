@@ -531,10 +531,8 @@
       "travel_transportation": "Reis en vervoer"
     },
     "setup": {
-      "sentence": "Ek lees nuus uit {blank}",
       "field": "'n Publikasie of land"
     },
-    "addPagesA11y": "Voeg bladsye by Verken",
     "pageRemoved": "{{name}} is uit Verken verwyder"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Skuif vroeër",
       "moveLater": "Skuif later",
       "removeA11y": "Verwyder {{name}}",
-      "add": "Voeg by",
       "addA11y": "Voeg {{name}} by"
     },
     "explainerA11y": "Oor {{page}}",

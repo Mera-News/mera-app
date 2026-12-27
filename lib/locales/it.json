@@ -1133,10 +1133,8 @@
       "travel_transportation": "Viaggi e trasporti"
     },
     "setup": {
-      "sentence": "Leggo notizie da {blank}",
       "field": "Una testata o un paese"
     },
-    "addPagesA11y": "Aggiungi pagine a Esplora",
     "pageRemoved": "{{name}} rimosso da Esplora"
   },
   "forYou": {
@@ -2935,7 +2933,6 @@
       "moveEarlier": "Sposta prima",
       "moveLater": "Sposta dopo",
       "removeA11y": "Rimuovi {{name}}",
-      "add": "Aggiungi",
       "addA11y": "Aggiungi {{name}}"
     },
     "explainerA11y": "Info su {{page}}",

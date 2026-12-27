@@ -1089,10 +1089,8 @@
       "travel_transportation": "旅遊與交通"
     },
     "setup": {
-      "sentence": "我閱讀的新聞來自{blank}",
       "field": "一家媒體或一個國家"
     },
-    "addPagesA11y": "將頁面加入探索",
     "pageRemoved": "已從探索移除{{name}}"
   },
   "forYou": {
@@ -2859,7 +2857,6 @@
       "moveEarlier": "前移",
       "moveLater": "後移",
       "removeA11y": "移除{{name}}",
-      "add": "新增",
       "addA11y": "新增{{name}}"
     },
     "explainerA11y": "關於{{page}}",

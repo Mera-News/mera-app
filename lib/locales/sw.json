@@ -531,10 +531,8 @@
       "travel_transportation": "Safari na usafiri"
     },
     "setup": {
-      "sentence": "Ninasoma habari kutoka {blank}",
       "field": "Chapisho au nchi"
     },
-    "addPagesA11y": "Ongeza kurasa kwenye Gundua",
     "pageRemoved": "{{name}} imeondolewa kwenye Gundua"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Sogeza mbele",
       "moveLater": "Sogeza nyuma",
       "removeA11y": "Ondoa {{name}}",
-      "add": "Ongeza",
       "addA11y": "Ongeza {{name}}"
     },
     "explainerA11y": "Kuhusu {{page}}",

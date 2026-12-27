@@ -603,10 +603,8 @@
       "travel_transportation": "Ivvjaġġar u trasport"
     },
     "setup": {
-      "sentence": "Naqra aħbarijiet minn {blank}",
       "field": "Pubblikazzjoni jew pajjiż"
     },
-    "addPagesA11y": "Żid paġni ma' Explore",
     "pageRemoved": "Tneħħa {{name}} minn Explore"
   },
   "forYou": {
@@ -3046,7 +3044,6 @@
       "moveEarlier": "Mexxi qabel",
       "moveLater": "Mexxi wara",
       "removeA11y": "Neħħi {{name}}",
-      "add": "Żid",
       "addA11y": "Żid {{name}}"
     },
     "explainerA11y": "Dwar {{page}}",

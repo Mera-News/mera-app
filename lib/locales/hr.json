@@ -555,10 +555,8 @@
       "travel_transportation": "Putovanja i prijevoz"
     },
     "setup": {
-      "sentence": "Vijesti čitam iz {blank}",
       "field": "Izdavač ili država"
     },
-    "addPagesA11y": "Dodaj stranice u Istraži",
     "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži"
   },
   "forYou": {
@@ -2938,7 +2936,6 @@
       "moveEarlier": "Pomakni ranije",
       "moveLater": "Pomakni kasnije",
       "removeA11y": "Ukloni {{name}}",
-      "add": "Dodaj",
       "addA11y": "Dodaj {{name}}"
     },
     "explainerA11y": "O {{page}}",

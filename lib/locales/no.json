@@ -531,10 +531,8 @@
       "travel_transportation": "Reise og transport"
     },
     "setup": {
-      "sentence": "Jeg leser nyheter fra {blank}",
       "field": "En publikasjon eller et land"
     },
-    "addPagesA11y": "Legg til sider i Utforsk",
     "pageRemoved": "Fjernet {{name}} fra Utforsk"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Flytt tidligere",
       "moveLater": "Flytt senere",
       "removeA11y": "Fjern {{name}}",
-      "add": "Legg til",
       "addA11y": "Legg til {{name}}"
     },
     "explainerA11y": "Om {{page}}",

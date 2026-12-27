@@ -531,10 +531,8 @@
       "travel_transportation": "Biyahe at transportasyon"
     },
     "setup": {
-      "sentence": "Nagbabasa ako ng balita mula sa {blank}",
       "field": "Isang publikasyon o bansa"
     },
-    "addPagesA11y": "Magdagdag ng pahina sa Explore",
     "pageRemoved": "Naalis ang {{name}} sa Explore"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Ilipat pauna",
       "moveLater": "Ilipat pahuli",
       "removeA11y": "Alisin ang {{name}}",
-      "add": "Idagdag",
       "addA11y": "Idagdag ang {{name}}"
     },
     "explainerA11y": "Tungkol sa {{page}}",

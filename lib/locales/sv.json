@@ -531,10 +531,8 @@
       "travel_transportation": "Resor och transport"
     },
     "setup": {
-      "sentence": "Jag läser nyheter från {blank}",
       "field": "En publikation eller ett land"
     },
-    "addPagesA11y": "Lägg till sidor i Utforska",
     "pageRemoved": "Tog bort {{name}} från Utforska"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Flytta tidigare",
       "moveLater": "Flytta senare",
       "removeA11y": "Ta bort {{name}}",
-      "add": "Lägg till",
       "addA11y": "Lägg till {{name}}"
     },
     "explainerA11y": "Om {{page}}",

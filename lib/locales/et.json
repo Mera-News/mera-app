@@ -531,10 +531,8 @@
       "travel_transportation": "Reisimine ja transport"
     },
     "setup": {
-      "sentence": "Ma loen uudiseid kohast {blank}",
       "field": "Väljaanne või riik"
     },
-    "addPagesA11y": "Lisa lehti jaotisse Avasta",
     "pageRemoved": "{{name}} eemaldati jaotisest Avasta"
   },
   "forYou": {
@@ -2884,7 +2882,6 @@
       "moveEarlier": "Liiguta varasemaks",
       "moveLater": "Liiguta hiljemaks",
       "removeA11y": "Eemalda {{name}}",
-      "add": "Lisa",
       "addA11y": "Lisa {{name}}"
     },
     "explainerA11y": "Teave lehe {{page}} kohta",
