@@ -24,35 +24,19 @@ describe('fact page model', () => {
 
 describe('listItems', () => {
     const item = (kind: 'group' | 'discarded', id: string, ms: number) =>
-        ({ kind, key: id, group: { data: { _id: id }, members: [], pubDateMs: ms } }) as never;
+        ({ kind, key: id, unread: id.startsWith('u'), group: { data: { _id: id }, members: [], pubDateMs: ms } }) as never;
     const items = [
-        item('group', 'p-new', 30),
         item('group', 'p-old', 10),
-        { kind: 'discarded-header', key: 'header', count: 1 } as never,
+        item('group', 'p-new', 30),
+        item('group', 'u', 25),
         item('discarded', 'd-mid', 20),
     ];
-    const keys = (filter: 'all' | 'suggested' | 'discarded') => listItems(filter, items, []).map((x) => x.key);
+    const keys = (filter: 'suggested' | 'unread' | 'discarded') => listItems(filter, items).map((x) => x.key);
 
-    it('All merges both newest published first, with no header row', () => {
-        expect(keys('all')).toEqual(['p-new', 'd-mid', 'p-old']);
-    });
-    it('Suggested and Discarded split All between them', () => {
+    it('Suggested, not read and Discarded split the stories between them, newest published first', () => {
         expect(keys('suggested')).toEqual(['p-new', 'p-old']);
+        expect(keys('unread')).toEqual(['u']);
         expect(keys('discarded')).toEqual(['d-mid']);
-    });
-});
-
-describe('listItems under All', () => {
-    const group = (id: string) => ({ data: { _id: id }, members: [], pubDateMs: 1 }) as never;
-
-    it('a story that is being discarded is already a discarded item, under the key it keeps', () => {
-        const items = [{ kind: 'group', key: 'b', group: group('b'), leaving: true } as never];
-        expect(listItems('all', items, [group('b')])).toMatchObject([{ kind: 'discarded', key: 'b' }]);
-    });
-
-    it('a story that left for another reason still leaves', () => {
-        const items = [{ kind: 'group', key: 'b', group: group('b'), leaving: true } as never];
-        expect(listItems('all', items, [])).toMatchObject([{ kind: 'group', leaving: true }]);
     });
 });
 

@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "A Professional naponta {{count}}-szor többet olvas."
     },
     "show": {
-      "all": "Összes",
-      "picks": "Mera válogatása",
       "unread": "Mera nem olvasta",
-      "a11y": "Megjelenítve: {{show}}",
-      "announce_one": "Megjelenítve: {{show}}, {{formatted}} cikk",
-      "announce_other": "Megjelenítve: {{show}}, {{formatted}} cikk",
-      "emptyPicks": "Mera még nem válogatott neked semmit.",
-      "emptyUnread": "Mera itt mindent elolvasott.",
-      "showAll": "Összes cikk megjelenítése",
-      "discarded": "Mera által elvetve"
+      "emptyUnread": "Mera itt mindent elolvasott."
     },
     "readHold": {
       "waitingToday_one": "Mera felhasználta a mai olvasási keretet. Az alábbi {{formatted}} cikk még olvasatlan. Mera ma {{time}}-kor olvas újra.",

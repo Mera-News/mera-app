@@ -193,15 +193,8 @@
       "upgradeBodyStarter_one": "Gói miễn phí đọc ít hơn gói Cá nhân {{count}} lần mỗi ngày."
     },
     "show": {
-      "all": "Tất cả",
-      "picks": "Mera chọn cho bạn",
       "unread": "Mera chưa đọc",
-      "a11y": "Đang hiển thị {{show}}",
-      "announce_other": "Đang hiển thị {{show}}, {{formatted}} bài viết",
-      "emptyPicks": "Mera chưa chọn gì cho bạn.",
-      "emptyUnread": "Mera đã đọc hết mọi thứ ở đây.",
-      "showAll": "Hiển thị tất cả bài viết",
-      "discarded": "Mera đã loại bỏ"
+      "emptyUnread": "Mera đã đọc hết mọi thứ ở đây."
     },
     "readHold": {
       "waitingToday_other": "Mera đã dùng hết lượt đọc hôm nay. {{formatted}} bài bên dưới vẫn chưa được đọc. Mera sẽ đọc lại hôm nay lúc {{time}}.",

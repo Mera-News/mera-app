@@ -195,16 +195,8 @@
       "upgradeBodyIndividual_other": "Professioneel leest elke dag {{count}} keer meer."
     },
     "show": {
-      "all": "Alles",
-      "picks": "Keuzes van Mera",
       "unread": "Ongelezen door Mera",
-      "a11y": "Toont {{show}}",
-      "announce_one": "Toont {{show}}, {{formatted}} artikel",
-      "announce_other": "Toont {{show}}, {{formatted}} artikelen",
-      "emptyPicks": "Mera heeft nog niets voor je gekozen.",
-      "emptyUnread": "Mera heeft hier alles gelezen.",
-      "showAll": "Alle artikelen tonen",
-      "discarded": "Afgewezen door Mera"
+      "emptyUnread": "Mera heeft hier alles gelezen."
     },
     "readHold": {
       "waitingToday_one": "Mera heeft het lezen voor vandaag gebruikt. {{formatted}} artikel hieronder is nog niet gelezen. Mera leest vandaag weer om {{time}}.",

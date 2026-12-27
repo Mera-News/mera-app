@@ -16,6 +16,7 @@ import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useSectionVisitsStore } from '@/lib/stores/section-visits-store';
 import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
+import { resetReadHold, setReadHold } from '@/lib/subscription/read-hold';
 import { initI18nEn } from '@/test/helpers';
 
 const mockPush = jest.fn();
@@ -139,6 +140,7 @@ const row = (id: string, ageMin: number, extra: Partial<ForYouSuggestion> = {}) 
     createdAt: new Date(NOW - ageMin * 60_000).toISOString(),
     ...extra,
   }) as unknown as ForYouSuggestion;
+const unread = (id: string, ageMin: number) => row(id, ageMin, { status: 'unscored', relevance: 0, reason: '' } as Partial<ForYouSuggestion>);
 const below = (id: string, ageMin: number) => row(id, ageMin, { relevance: 0.1, reason: '' });
 const sail = { matchedTopics: [{ topicId: 't2', text: 'sailing' }], factIds: ['f2'] } as Partial<ForYouSuggestion>;
 const setRows = (rows: ForYouSuggestion[]) => act(async () => useForYouStore.setState({ suggestions: rows }));
@@ -152,8 +154,8 @@ async function show(el: React.ReactElement) {
 const open = (factId = 'f1') => show(<FactPage factId={factId} statement="I cycle to work" />);
 // The chip's pill is hidden from screen readers.
 const chip = (text: string) => screen.getByText(text, { includeHiddenElements: true });
-async function pickFilter(f: string) {
-  await openChoiceMenu('fact-filter', ['suggested', 'all', 'discarded']);
+async function pickFilter(f: string, options = ['suggested', 'discarded']) {
+  await openChoiceMenu('fact-filter', options);
   await act(async () => void fireEvent.press(screen.getByTestId(`fact-filter-${f}`)));
   await settle();
 }
@@ -210,13 +212,60 @@ it('opens on the stories that matter; the pill and the line count those, and dis
   expect(screen.getByText('Articles 2')).toBeTruthy();
   expect(chip('Suggested 2')).toBeTruthy();
   expect(screen.getByTestId('fact-reach')).toHaveTextContent(/^2 articles · updated /);
-  expect(screen.queryByTestId('fact-feed-discarded-toggle')).toBeNull();
-  await pickFilter('all');
-  expect(chip('All 3')).toBeTruthy();
-  expect(cards()).toEqual(['card-a', 'card-d', 'card-b']);
   await pickFilter('discarded');
   expect(chip('Discarded 1')).toBeTruthy();
   expect(cards()).toEqual(['card-d']);
+});
+
+describe('stories Mera has not read', () => {
+  const WITH_UNREAD = ['suggested', 'unread', 'discarded'];
+
+  it('are their own choice, offered only while there are some, and never in Suggested', async () => {
+    await setRows([row('a', 5), unread('c', 7), below('d', 10)]);
+    await open();
+    expect(cards()).toEqual(['card-a']);
+    expect(chip('Suggested 1')).toBeTruthy();
+    await pickFilter('unread', WITH_UNREAD);
+    expect(chip('Not read by Mera 1')).toBeTruthy();
+    expect(cards()).toEqual(['card-c']);
+    // Mera reads it: the choice stays while it is the one on, then it is gone from the menu.
+    await setRows([row('a', 5), row('c', 7), below('d', 10)]);
+    expect(cards()).toEqual([]);
+    expect(screen.getByText('Mera has read everything here.')).toBeTruthy();
+    await pickFilter('suggested', WITH_UNREAD);
+    expect(cards()).toEqual(['card-a', 'card-c']);
+    await openChoiceMenu('fact-filter', ['suggested', 'discarded']);
+    expect(screen.queryByTestId('fact-filter-unread')).toBeNull();
+  });
+
+  it('with nothing suggested yet, the page says how many wait instead of no stories', async () => {
+    await setRows([unread('a', 5), unread('b', 10)]);
+    await open();
+    expect(cards()).toEqual([]);
+    expect(screen.getByText("2 articles Mera hasn't read")).toBeTruthy();
+    expect(screen.queryByText(/No stories for this fact/)).toBeNull();
+  });
+
+  it('one Mera discards leaves from its own list, never through Suggested', async () => {
+    await setRows([row('a', 5), unread('c', 7)]);
+    await open();
+    await setRows([row('a', 5), below('c', 7)]);
+    expect(screen.queryByTestId('fact-feed-leaving', { includeHiddenElements: true })).toBeNull();
+    expect(cards()).toEqual(['card-a']);
+  });
+
+  it('while reading is used up, Suggested says why and their own list says how many are below', async () => {
+    await act(() => setReadHold({ resetAt: Date.now() + 3_600_000 }));
+    await setRows([row('a', 5), unread('c', 7)]);
+    await open();
+    const line = () => screen.getByTestId('fact-feed-hold-line');
+    expect(line()).toHaveTextContent(/^Mera has used today's reading\. Mera reads again/);
+    await pickFilter('unread', WITH_UNREAD);
+    expect(line()).toHaveTextContent(/1 article below is still unread/);
+    await pickFilter('discarded', WITH_UNREAD);
+    expect(screen.queryByTestId('fact-feed-hold-line')).toBeNull();
+    await act(() => resetReadHold());
+  });
 });
 
 it("a topic's row counts the stories Articles counts, never the discarded ones", async () => {
@@ -276,9 +325,9 @@ it('marks what arrived since the last visit, never a discarded one', async () =>
   useSectionVisitsStore.setState({ visits: { f1: NOW - 3 * 3_600_000 } });
   await setRows([row('a', 5), below('d', 10), row('b', 600)]);
   await open();
-  await pickFilter('all');
   expect(mockProps.a.isNew).toBe(true);
   expect(mockProps.b.isNew).toBe(false);
+  await pickFilter('discarded');
   expect(mockProps.d.isNew).toBe(false);
 });
 
@@ -291,6 +340,8 @@ it('a story that falls below the bar leaves in place, then counts as discarded',
   expect(screen.queryByTestId('fact-feed-leaving', { includeHiddenElements: true })).toBeNull();
   expect(cards()).toEqual(['card-a']);
   expect(chip('Suggested 1')).toBeTruthy();
+  await pickFilter('discarded');
+  expect(cards()).toEqual(['card-b']);
 });
 
 it('with every story discarded it says there are no stories, and the filter still reaches them', async () => {
@@ -343,7 +394,7 @@ it('a fact that no longer exists still draws its page, with the title it was ope
   mockGone = true;
   await open('gone');
   expect(screen.getByText('I cycle to work')).toBeTruthy();
-  expect(screen.queryByText(/^All 0|0 articles/, { includeHiddenElements: true })).toBeNull();
+  expect(screen.queryByText(/^Suggested 0|0 articles/, { includeHiddenElements: true })).toBeNull();
 });
 
 it('shows no numbers before the rows are read', async () => {
@@ -370,17 +421,6 @@ it('a filter that empties the list can still be changed back', async () => {
   await setRows([]);
   await act(async () => void (await jest.advanceTimersByTimeAsync(1800)));
   expect(chip('Discarded 0')).toBeTruthy();
-});
-
-it('on All, a story Mera discards fades where it is', async () => {
-  await setRows([row('a', 5), row('b', 10)]);
-  await open();
-  await pickFilter('all');
-  await setRows([row('a', 5), below('b', 10)]);
-  expect(screen.queryByTestId('fact-feed-leaving', { includeHiddenElements: true })).toBeNull();
-  expect(cards()).toEqual(['card-a', 'card-b']);
-  await act(async () => void (await jest.advanceTimersByTimeAsync(1800)));
-  expect(cards()).toEqual(['card-a', 'card-b']);
 });
 
 it('the Next row names the fact by its first part', async () => {

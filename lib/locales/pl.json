@@ -213,18 +213,8 @@
       "upgradeBodyIndividual_other": "Profesjonalny czyta każdego dnia {{count}} razy więcej."
     },
     "show": {
-      "all": "Wszystkie",
-      "picks": "Wybrane przez Merę",
       "unread": "Mera nie przeczytała",
-      "a11y": "Pokazywane: {{show}}",
-      "announce_one": "Pokazywane: {{show}}, {{formatted}} artykuł",
-      "announce_few": "Pokazywane: {{show}}, {{formatted}} artykuły",
-      "announce_many": "Pokazywane: {{show}}, {{formatted}} artykułów",
-      "announce_other": "Pokazywane: {{show}}, {{formatted}} artykułów",
-      "emptyPicks": "Mera nie wybrała dla Ciebie jeszcze niczego.",
-      "emptyUnread": "Mera przeczytała tutaj wszystko.",
-      "showAll": "Pokaż wszystkie artykuły",
-      "discarded": "Odrzucone przez Merę"
+      "emptyUnread": "Mera przeczytała tutaj wszystko."
     },
     "readHold": {
       "waitingToday_one": "Mera wykorzystała dzisiejsze czytanie. {{formatted}} artykuł poniżej jest nadal nieprzeczytany. Mera czyta ponownie dzisiaj o {{time}}.",

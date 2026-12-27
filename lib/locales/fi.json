@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Ammattilainen lukee {{count}} kertaa enemmän joka päivä."
     },
     "show": {
-      "all": "Kaikki",
-      "picks": "Meran valinnat",
       "unread": "Mera ei ole lukenut",
-      "a11y": "Näytetään: {{show}}",
-      "announce_one": "Näytetään {{show}}, {{formatted}} artikkeli",
-      "announce_other": "Näytetään {{show}}, {{formatted}} artikkelia",
-      "emptyPicks": "Mera ei ole vielä valinnut sinulle mitään.",
-      "emptyUnread": "Mera on lukenut kaiken täältä.",
-      "showAll": "Näytä kaikki artikkelit",
-      "discarded": "Meran hylkäämät"
+      "emptyUnread": "Mera on lukenut kaiken täältä."
     },
     "readHold": {
       "waitingToday_one": "Mera on käyttänyt tämän päivän lukuajan. Alla oleva {{formatted}} artikkeli on vielä lukematta. Mera lukee taas tänään kello {{time}}.",

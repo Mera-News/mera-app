@@ -229,15 +229,8 @@
       "upgradeBodyIndividual_other": "Professional membaca {{count}} kali lebih banyak setiap hari."
     },
     "show": {
-      "all": "Semua",
-      "picks": "Pilihan Mera",
       "unread": "Belum Mera baca",
-      "a11y": "Memaparkan {{show}}",
-      "announce_other": "Memaparkan {{show}}, {{formatted}} artikel",
-      "emptyPicks": "Mera belum memilih apa-apa untuk anda lagi.",
-      "emptyUnread": "Mera telah membaca semua di sini.",
-      "showAll": "Papar semua artikel",
-      "discarded": "Dibuang oleh Mera"
+      "emptyUnread": "Mera telah membaca semua di sini."
     },
     "readHold": {
       "waitingToday_other": "Mera telah menggunakan bacaan hari ini. {{formatted}} artikel di bawah masih belum dibaca. Mera akan membaca semula hari ini pada {{time}}.",

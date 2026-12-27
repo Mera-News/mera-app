@@ -67,6 +67,16 @@ describe('a merge during the session', () => {
     expect(resolveFeedRowDisplay(byId.b, pool, session).suggestion._id).toBe('b');
   });
 
+  it('a shown article Mera then discards gives the card to the story it is a copy of', () => {
+    const session = newFeedRowSession();
+    const [first] = buildFeedList([A], new Set(), NOW);
+    resolveFeedRowDisplay(first, live(A), session);
+    const merged = buildFeedList([A, B, C], new Set(), NOW)[0];
+    const discarded = { ...A, relevance: 0.1, reason: '' };
+    const shown = resolveFeedRowDisplay(underRow('a', merged), live(discarded, B, C), session);
+    expect(shown.suggestion._id).toBe(merged.suggestion._id);
+  });
+
   it('a new session shows the story through the article the merge elected', () => {
     const merged = buildFeedList([A, B, C], new Set(), NOW)[0];
     const fresh = newFeedRowSession();

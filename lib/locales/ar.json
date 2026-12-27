@@ -231,20 +231,8 @@
       "upgradeBodyIndividual_other": "تقرأ الخطة الاحترافية أكثر بـ{{count}} مرة كل يوم."
     },
     "show": {
-      "all": "الكل",
-      "picks": "اختيارات ميرا",
       "unread": "لم تقرأها ميرا",
-      "a11y": "يُعرض {{show}}",
-      "announce_zero": "يُعرض {{show}}، {{formatted}} مقالة",
-      "announce_one": "يُعرض {{show}}، {{formatted}} مقالة",
-      "announce_two": "يُعرض {{show}}، {{formatted}} مقالتان",
-      "announce_few": "يُعرض {{show}}، {{formatted}} مقالات",
-      "announce_many": "يُعرض {{show}}، {{formatted}} مقالة",
-      "announce_other": "يُعرض {{show}}، {{formatted}} مقالة",
-      "emptyPicks": "لم تختر ميرا شيئًا لك بعد.",
-      "emptyUnread": "قرأت ميرا كل ما هنا.",
-      "showAll": "عرض كل المقالات",
-      "discarded": "استبعدتها ميرا"
+      "emptyUnread": "قرأت ميرا كل ما هنا."
     },
     "readHold": {
       "waitingToday_zero": "استخدمت ميرا قراءة اليوم. {{formatted}} مقالة أدناه ما زالت غير مقروءة. ستقرأ ميرا مجددًا اليوم عند {{time}}.",

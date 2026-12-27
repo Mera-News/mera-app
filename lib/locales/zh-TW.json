@@ -192,15 +192,8 @@
       "upgradeBodyIndividual_other": "專業版每天的閱讀量是個人版的 {{count}} 倍。"
     },
     "show": {
-      "all": "全部",
-      "picks": "梅拉的精選",
       "unread": "梅拉尚未閱讀",
-      "a11y": "正在顯示{{show}}",
-      "announce_other": "正在顯示{{show}}，共 {{formatted}} 篇文章",
-      "emptyPicks": "梅拉還沒有為你挑選任何文章。",
-      "emptyUnread": "梅拉已閱讀這裡的所有文章。",
-      "showAll": "顯示所有文章",
-      "discarded": "梅拉已排除"
+      "emptyUnread": "梅拉已閱讀這裡的所有文章。"
     },
     "readHold": {
       "waitingToday_other": "梅拉已用完今日的閱讀額度。下方有 {{formatted}} 篇文章尚未閱讀。梅拉將於今天 {{time}} 再次閱讀。",

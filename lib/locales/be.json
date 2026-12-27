@@ -254,18 +254,8 @@
       "upgradeBodyIndividual_other": "Professional чытае ў {{count}} разоў больш кожны дзень."
     },
     "show": {
-      "all": "Усе",
-      "picks": "Выбар Мера",
       "unread": "Не чытала Мера",
-      "a11y": "Паказваецца: {{show}}",
-      "announce_one": "Паказваецца: {{show}}, {{formatted}} артыкул",
-      "announce_few": "Паказваецца: {{show}}, {{formatted}} артыкулы",
-      "announce_many": "Паказваецца: {{show}}, {{formatted}} артыкулаў",
-      "announce_other": "Паказваецца: {{show}}, {{formatted}} артыкулаў",
-      "emptyPicks": "Мера пакуль нічога для вас не выбрала.",
-      "emptyUnread": "Мера тут прачытала ўсё.",
-      "showAll": "Паказаць усе артыкулы",
-      "discarded": "Адкінута Мерай"
+      "emptyUnread": "Мера тут прачытала ўсё."
     },
     "readHold": {
       "waitingToday_one": "Мера выкарыстала сённяшняе чытанне. {{formatted}} артыкул ніжэй яшчэ не прачытаны. Мера будзе чытаць зноў сёння ў {{time}}.",

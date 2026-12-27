@@ -9,8 +9,6 @@ import { readHoldSentenceKey } from '@/components/custom/for-you/card-state';
 import { shownStories } from '@/components/custom/facts/fact-page-model';
 import { useFactListItems, type FactListItem } from '@/components/custom/for-you/fact-list-rows';
 import LeavingCard from '@/components/custom/for-you/LeavingCard';
-import { Pressable } from '@/components/ui/pressable';
-import { Text } from '@/components/ui/text';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
 import { isMutedPublication } from '@/lib/feed-ordering/publication-tags';
@@ -23,9 +21,7 @@ import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { useSectionVisitsStore } from '@/lib/stores/section-visits-store';
 import { useForYouSuggestions } from '@/lib/stores/selectors';
 import { resetDayWord } from '@/lib/subscription/read-hold';
-import { useColors } from '@/lib/theme/tokens';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
-import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -38,12 +34,11 @@ export function useFactStories({
   factId: string;
   /** This fact's row of `buildFactRows`, discarded included. */
   row: FactRow | undefined;
-  /** Setup's preview: no visit, no card actions, Discarded collapsed; a card tap calls this. */
+  /** Setup's preview: no visit, no card actions; a card tap calls this. */
   onPreviewPress?: () => void;
 }) {
   const preview = !!onPreviewPress;
   const { t } = useTranslation();
-  const colors = useColors();
   const suggestions = useForYouSuggestions();
   const openedIds = useOpenedStoriesStore((s) => s.ids);
   const handlePress = useOpenSuggestion('sectioned');
@@ -76,12 +71,10 @@ export function useFactStories({
     [row, liveCtx],
   );
 
-  const [discardedOpen, setDiscardedOpen] = useState(false);
   const rowById = useMemo(() => new Map(suggestions.map((s) => [s._id, s])), [suggestions]);
   const rowOf = useCallback((id: string) => rowById.get(id), [rowById]);
   const motion = useMotionAllowed();
-  // The page lists discarded stories among the others, so it always asks for all of them.
-  const { items, onGone } = useFactListItems(factId, groups, discarded, !preview || discardedOpen, preview, rowOf, motion);
+  const { items, onGone } = useFactListItems(factId, groups, discarded, rowOf, motion);
 
   // The reading hold, read once for the whole list (the cards take it as lines).
   const readHeld = useReadHeld();
@@ -94,14 +87,17 @@ export function useFactStories({
   const unlockTime = limitUnlockTime(readHeld.resetAt);
   const notReadLine = readHeld.held ? t(notReadLineKey({ held: true, resetAt: readHeld.resetAt }), { time: unlockTime }) : undefined;
   const noteHeldLine = readHeld.held ? t(noteHeldLineKey({ resetAt: readHeld.resetAt }), { time: unlockTime }) : undefined;
-  const holdLine =
+  // With the unread articles below the line, their number; in a list without them, only the reason.
+  const holdSentence = (waiting: number | null) =>
     readHeld.held && unreadCount > 0
-      ? t(readHoldSentenceKey(resetDayWord(readHeld.resetAt ?? Date.now()), unreadCount), {
+      ? t(readHoldSentenceKey(resetDayWord(readHeld.resetAt ?? Date.now()), waiting), {
           count: unreadCount,
           formatted: formatCount(unreadCount, appLanguage),
           time: unlockTime,
         })
       : null;
+  const holdLine = holdSentence(unreadCount);
+  const holdReason = holdSentence(null);
 
   // Verdicts live here, keyed by articleId (the Feed persists its own). The signal itself still goes
   // through the shared `swipeCallbacks` inside the hook, as on the Feed.
@@ -167,31 +163,7 @@ export function useFactStories({
 
   const renderItem = useCallback(
     (item: FactListItem) => {
-      if (item.kind === 'discarded-header') {
-        const label = `${t('feed.show.discarded')} · ${item.count}`;
-        return (
-          <Pressable
-            testID="fact-feed-discarded-toggle"
-            onPress={() => setDiscardedOpen((o) => !o)}
-            accessibilityRole="button"
-            accessibilityLabel={label}
-            accessibilityState={{ expanded: discardedOpen }}
-            className="w-full flex-row items-center justify-between py-3"
-          >
-            <Text size="sm" className="text-ink-2">{label}</Text>
-            <MaterialIcons
-              name={discardedOpen ? 'expand-less' : 'expand-more'}
-              size={22}
-              color={colors.ink2}
-              accessible={false}
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-            />
-          </Pressable>
-        );
-      }
-      // One wrapper for every story row, so a row that starts leaving or is discarded keeps its
-      // mounted card. Faded on purpose, the owner's design: the contrast floor does not apply.
+      // Discarded ones are faded on purpose, the owner's design: the contrast floor does not apply.
       const faded = item.kind === 'discarded';
       return (
         <View style={faded ? { opacity: 0.6 } : null}>
@@ -201,8 +173,8 @@ export function useFactStories({
         </View>
       );
     },
-    [renderCard, discardedOpen, onGone, t, colors.ink2],
+    [renderCard, onGone],
   );
 
-  return { groups, discarded, items, renderItem, holdLine };
+  return { groups, discarded, items, renderItem, unreadCount, holdLine, holdReason };
 }

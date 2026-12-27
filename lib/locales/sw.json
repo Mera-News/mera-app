@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professional inasoma mara {{count}} zaidi kila siku."
     },
     "show": {
-      "all": "Zote",
-      "picks": "Chaguo za Mera",
       "unread": "Mera hajasoma",
-      "a11y": "Inaonyesha {{show}}",
-      "announce_one": "Inaonyesha {{show}}, makala {{formatted}}",
-      "announce_other": "Inaonyesha {{show}}, makala {{formatted}}",
-      "emptyPicks": "Mera bado haijakuchagulia chochote.",
-      "emptyUnread": "Mera imesoma kila kitu hapa.",
-      "showAll": "Onyesha makala zote",
-      "discarded": "Zilizotupwa na Mera"
+      "emptyUnread": "Mera imesoma kila kitu hapa."
     },
     "readHold": {
       "waitingToday_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado haijasomwa. Mera itasoma tena leo saa {{time}}.",

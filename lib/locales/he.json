@@ -245,17 +245,8 @@
       "upgradeBodyIndividual_other": "מסלול Professional קורא פי {{count}} יותר בכל יום."
     },
     "show": {
-      "all": "הכול",
-      "picks": "הבחירות של מירה",
       "unread": "לא נקראו על ידי מירה",
-      "a11y": "מציג {{show}}",
-      "announce_one": "מציג {{show}}, {{formatted}} כתבה",
-      "announce_two": "מציג {{show}}, {{formatted}} כתבות",
-      "announce_other": "מציג {{show}}, {{formatted}} כתבות",
-      "emptyPicks": "מירה עדיין לא בחרה עבורך שום דבר.",
-      "emptyUnread": "מירה קראה הכול כאן.",
-      "showAll": "הצג את כל הכתבות",
-      "discarded": "נפסל על ידי מירה"
+      "emptyUnread": "מירה קראה הכול כאן."
     },
     "readHold": {
       "waitingToday_one": "מירה השתמשה בקריאה של היום. {{formatted}} כתבה למטה עדיין לא נקראה. מירה תקרא שוב היום בשעה {{time}}.",

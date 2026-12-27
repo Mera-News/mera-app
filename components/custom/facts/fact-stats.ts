@@ -62,7 +62,7 @@ export function factStats(
   return s;
 }
 
-/** Every story the fact's page lists under All, discarded ones too. */
+/** Every story the fact's page can list, discarded ones too. */
 export function articleCount(row: FactRow | undefined): number {
   return (row?.groups.length ?? 0) + (row?.discarded?.length ?? 0);
 }

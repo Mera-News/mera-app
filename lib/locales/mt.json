@@ -263,19 +263,8 @@
       "upgradeBodyIndividual_other": "Professjonali jaqra {{count}} darba aktar kuljum."
     },
     "show": {
-      "all": "Kollha",
-      "picks": "Għażliet ta' Mera",
       "unread": "Mera ma qrathiex",
-      "a11y": "Qed juri {{show}}",
-      "announce_one": "Qed juri {{show}}, {{formatted}} artiklu",
-      "announce_two": "Qed juri {{show}}, {{formatted}} artikli",
-      "announce_few": "Qed juri {{show}}, {{formatted}} artikli",
-      "announce_many": "Qed juri {{show}}, {{formatted}} artikli",
-      "announce_other": "Qed juri {{show}}, {{formatted}} artikli",
-      "emptyPicks": "Mera għadha ma għażlet xejn għalik.",
-      "emptyUnread": "Mera qrat kollox hawn.",
-      "showAll": "Uri l-artikli kollha",
-      "discarded": "Miċħuda minn Mera"
+      "emptyUnread": "Mera qrat kollox hawn."
     },
     "readHold": {
       "waitingToday_one": "Mera użat l-qari tal-lum kollu. {{formatted}} artiklu hawn taħt għadu ma nqarax. Mera terġa' taqra illum f'{{time}}.",

@@ -245,17 +245,8 @@
       "upgradeBodyIndividual_other": "Profesionalni plan čita {{count}} puta više dnevno."
     },
     "show": {
-      "all": "Sve",
-      "picks": "Izbor aplikacije Mera",
       "unread": "Nije pročitala Mera",
-      "a11y": "Prikazuje se: {{show}}",
-      "announce_one": "Prikazuje se {{show}}, {{formatted}} članak",
-      "announce_few": "Prikazuje se {{show}}, {{formatted}} članka",
-      "announce_other": "Prikazuje se {{show}}, {{formatted}} članaka",
-      "emptyPicks": "Mera ti još nije ništa odabrala.",
-      "emptyUnread": "Mera je ovdje sve pročitala.",
-      "showAll": "Prikaži sve članke",
-      "discarded": "Odbacila Mera"
+      "emptyUnread": "Mera je ovdje sve pročitala."
     },
     "readHold": {
       "waitingToday_one": "Mera je potrošila današnje čitanje. {{formatted}} članak ispod još nije pročitan. Mera ponovno čita danas u {{time}}.",

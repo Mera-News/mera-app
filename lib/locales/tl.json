@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Mas maraming {{count}} beses ang nababasa ng Professional kada araw."
     },
     "show": {
-      "all": "Lahat",
-      "picks": "Mga pinili ni Mera",
       "unread": "Di nabasa ni Mera",
-      "a11y": "Ipinapakita ang {{show}}",
-      "announce_one": "Ipinapakita ang {{show}}, {{formatted}} artikulo",
-      "announce_other": "Ipinapakita ang {{show}}, {{formatted}} na artikulo",
-      "emptyPicks": "Wala pang napili si Mera para sa iyo.",
-      "emptyUnread": "Nabasa na ni Mera ang lahat dito.",
-      "showAll": "Ipakita ang lahat ng artikulo",
-      "discarded": "Itinapon ni Mera"
+      "emptyUnread": "Nabasa na ni Mera ang lahat dito."
     },
     "readHold": {
       "waitingToday_one": "Ginamit na ni Mera ang pagbasa ngayong araw. {{formatted}} artikulo sa ibaba ang hindi pa nababasa. Magbabasa ulit si Mera ngayong araw ng {{time}}.",

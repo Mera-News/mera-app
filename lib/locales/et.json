@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professionaalne loeb päevas {{count}} korda rohkem."
     },
     "show": {
-      "all": "Kõik",
-      "picks": "Mera valikud",
       "unread": "Mera ei ole lugenud",
-      "a11y": "Näidatakse: {{show}}",
-      "announce_one": "Näidatakse: {{show}}, {{formatted}} artikkel",
-      "announce_other": "Näidatakse: {{show}}, {{formatted}} artiklit",
-      "emptyPicks": "Mera ei ole sinu jaoks veel midagi valinud.",
-      "emptyUnread": "Mera on siin kõik läbi lugenud.",
-      "showAll": "Näita kõiki artikleid",
-      "discarded": "Mera eemaldatud"
+      "emptyUnread": "Mera on siin kõik läbi lugenud."
     },
     "readHold": {
       "waitingToday_one": "Mera on tänase lugemise ära kasutanud. Allpool on {{formatted}} artikkel, mida pole veel loetud. Mera loeb täna uuesti kell {{time}}.",

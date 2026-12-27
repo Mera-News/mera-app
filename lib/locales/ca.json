@@ -245,17 +245,8 @@
       "upgradeBodyIndividual_other": "Professional llegeix {{count}} vegades més cada dia."
     },
     "show": {
-      "all": "Tots",
-      "picks": "Triats per Mera",
       "unread": "No llegits per Mera",
-      "a11y": "Mostrant {{show}}",
-      "announce_one": "Mostrant {{show}}, {{formatted}} article",
-      "announce_many": "Mostrant {{show}}, {{formatted}} d'articles",
-      "announce_other": "Mostrant {{show}}, {{formatted}} articles",
-      "emptyPicks": "Mera encara no ha triat res per a tu.",
-      "emptyUnread": "Mera ha llegit tot el que hi ha aquí.",
-      "showAll": "Mostra tots els articles",
-      "discarded": "Descartats per Mera"
+      "emptyUnread": "Mera ha llegit tot el que hi ha aquí."
     },
     "readHold": {
       "waitingToday_one": "Mera ha fet servir la lectura d'avui. {{formatted}} article de sota encara no s'ha llegit. Mera tornarà a llegir avui a les {{time}}.",

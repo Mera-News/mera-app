@@ -6,8 +6,6 @@ import {
   resetFeedViewPrefs,
   setFeedAlgo,
   setFeedMinimap,
-  setFeedShow,
-  useFeedShowCountsStore,
 } from '@/components/custom/feed/feed-view-prefs';
 import { loadSuggestions } from '@/lib/database/services/article-suggestion-reads';
 import { batchMarkScoreFailed } from '@/lib/database/services/article-suggestion-scoring-writes';
@@ -43,7 +41,6 @@ jest.setTimeout(20_000);
 beforeEach(async () => {
   setAppState('active');
   resetFeedViewPrefs();
-  useFeedShowCountsStore.setState({ counts: null });
   useSchedulerStore.setState({ taskCurrentStatus: {}, taskLastRun: {} });
   useNetworkStore.setState({ isConnected: true });
   await resetFeedStores();
@@ -413,18 +410,6 @@ describe('a High or Medium that lands below a Low story', () => {
     expect(held(feed)).toBe(1);
   });
 
-  it('under the Unread filter the pill offers nothing: a refresh would take the story out of that list', async () => {
-    const feed = await mountWith([], seedUnread);
-    await act(async () => setFeedShow('unread'));
-    await waitFor(() => expect(feed.ids()).toHaveLength(6));
-
-    await rescore('u1', LOW);
-    await rescore('u4', HIGH);
-
-    expect(held(feed)).toBe(0);
-    await act(async () => setFeedShow('all'));
-  });
-
   it('judges a row by the article its card shows', async () => {
     const feed = await morning();
     await scrollTo(feed, feed.ids().slice(0, 3));
@@ -458,7 +443,6 @@ describe('a High or Medium that lands below a Low story', () => {
 
 describe('automatic insert off: new picks wait behind the pill', () => {
   beforeEach(() => setFeedAlgo({ autoInsert: false }));
-  afterEach(() => setFeedShow('all'));
 
   /** Seven Medium picks and a Low, the run done, the reader at the top: the pin is closed. */
   async function mountClosed() {
@@ -493,20 +477,6 @@ describe('automatic insert off: new picks wait behind the pill', () => {
 
     expect(feed.ids()).toEqual(before);
     expect(held(feed)).toBe(2);
-  });
-
-  it('after a Show switch, a new pick is held behind the pill', async () => {
-    const feed = await mountClosed();
-    await act(() => useFeedOrderStore.getState().markViewed('r0'));
-    const resorted = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'l1', 'r0'];
-
-    await act(async () => setFeedShow('picks'));
-    await waitFor(() => expect(feed.ids()).toEqual(resorted));
-    await onScreen(feed, resorted.slice(0, 2));
-    await pickArrives('hot');
-
-    expect(feed.ids()).toEqual(resorted);
-    expect(held(feed)).toBe(1);
   });
 
   it('with the pin closed, the bar equals the picks plus the pill', async () => {
@@ -591,7 +561,6 @@ describe('the pill and tail rows Mera reads in place', () => {
 
   it.each([
     ['a pill tap', (feed: Feed) => feed.result.current.onRefresh()],
-    ['a Show switch', () => setFeedShow('picks')],
   ])('%s lands the tail row Mera read in place as a pick', async (_label, change) => {
     await signInFixtureAccount();
     const feed = await mountWithScoredTail();
@@ -606,7 +575,6 @@ describe('the pill and tail rows Mera reads in place', () => {
     expect(feed.ids()).toHaveLength(8);
     expect(feed.ids()[0]).toBe('t1');
     expect(held(feed)).toBe(0);
-    setFeedShow('all');
   });
 
   it('a tail row the reader opened, scored later, is not announced: a new session would not land it', async () => {
@@ -634,23 +602,12 @@ describe('the pill and tail rows Mera reads in place', () => {
   });
 });
 
-describe('Show filter, minimap and counts', () => {
-  afterEach(() => setFeedShow('all'));
-
-  it("Mera's picks shows Low inline, with no tail", async () => {
-    await act(() => setFeedMinimap(true));
-    const feed = await mountWith([['h', HIGH], ['m', MEDIUM], ['l', LOW]], () => seedTried(['t1']));
-    await act(() => setFeedShow('picks'));
-    await waitFor(() => expect(feed.ids()).toEqual(['h', 'm', 'l']));
-    expect(feed.result.current.minimapRows.map((r) => r.id)).toEqual(['h', 'm', 'l']);
-    await act(() => setFeedMinimap(false));
-  });
-
-  it('the Show menu counts what each option renders', async () => {
-    await mountWith([['h', HIGH], ['l', LOW]], () => seedTried(['t1']));
-    const counts = () => useFeedShowCountsStore.getState().counts;
-    await waitFor(() => expect(counts()).toMatchObject({ all: { n: 3 }, picks: { n: 2 }, unread: { n: 1 } }));
-  });
+it('the minimap maps the picks, Low ones too, and never the not-read tail', async () => {
+  await act(() => setFeedMinimap(true));
+  const feed = await mountWith([['h', HIGH], ['m', MEDIUM], ['l', LOW]], () => seedTried(['t1']));
+  await waitFor(() => expect(feed.ids()).toEqual(['h', 'm', 'l', 't1']));
+  expect(feed.result.current.minimapRows.map((r) => r.id)).toEqual(['h', 'm', 'l']);
+  await act(() => setFeedMinimap(false));
 });
 
 describe('story election and the session boundary', () => {

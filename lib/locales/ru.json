@@ -213,18 +213,8 @@
       "upgradeBodyIndividual_other": "Профессиональный читает в {{count}} раза больше каждый день."
     },
     "show": {
-      "all": "Все",
-      "picks": "Выбор Меры",
       "unread": "Не прочитано Мерой",
-      "a11y": "Показано: {{show}}",
-      "announce_one": "Показано: {{show}}, {{formatted}} статья",
-      "announce_few": "Показано: {{show}}, {{formatted}} статьи",
-      "announce_many": "Показано: {{show}}, {{formatted}} статей",
-      "announce_other": "Показано: {{show}}, {{formatted}} статьи",
-      "emptyPicks": "Мера пока ничего не выбрала для вас.",
-      "emptyUnread": "Мера прочитала всё здесь.",
-      "showAll": "Показать все статьи",
-      "discarded": "Отклонено Мерой"
+      "emptyUnread": "Мера прочитала всё здесь."
     },
     "readHold": {
       "waitingToday_one": "Мера использовала сегодняшнее чтение. {{formatted}} статья ниже ещё не прочитана. Мера снова читает сегодня в {{time}}.",

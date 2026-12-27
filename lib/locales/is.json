@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professional les {{count}} sinnum meira á dag."
     },
     "show": {
-      "all": "Allt",
-      "picks": "Úrval Mera",
       "unread": "Ólesið af Mera",
-      "a11y": "Sýni {{show}}",
-      "announce_one": "Sýni {{show}}, {{formatted}} grein",
-      "announce_other": "Sýni {{show}}, {{formatted}} greinar",
-      "emptyPicks": "Mera hefur ekki valið neitt fyrir þig enn.",
-      "emptyUnread": "Mera hefur lesið allt hér.",
-      "showAll": "Sýna allar greinar",
-      "discarded": "Hent af Mera"
+      "emptyUnread": "Mera hefur lesið allt hér."
     },
     "readHold": {
       "waitingToday_one": "Mera hefur notað lestur dagsins. {{formatted}} grein hér fyrir neðan er enn ólesin. Mera les aftur í dag klukkan {{time}}.",

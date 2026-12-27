@@ -9,8 +9,8 @@ import { create } from 'zustand';
 
 interface FeedStatusCardState {
     readonly expanded: boolean;
-    /** Articles Mera has not read: written by the mounted Continuous list
-     *  under every Show filter, null otherwise (unmounted). The
+    /** Articles Mera has not read: written by the mounted Feed,
+     *  null otherwise (unmounted). The
      *  limited sentence names it only when it is a number. */
     readonly notReadWaiting: number | null;
 }

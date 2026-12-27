@@ -1,8 +1,7 @@
 // The ONE page for a fact: the fact in the header, then Articles, Topics and Config. Every way in
 // opens it inside the For you stack, on Articles.
 //
-// Counts are STORIES everywhere (owner Y1), from this fact's row of the Feed's own selector, so the
-// tab, All and the fact card agree. Turning a topic down happens only here: its trash button or the
+// Counts are STORIES everywhere (owner Y1), from this fact's row of the Feed's own selector. Turning a topic down happens only here: its trash button or the
 // Show less of field.
 import { StatusIndicator } from '@/components/custom/chat/StatusIndicator';
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
@@ -23,11 +22,13 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { StepSlider } from '@/components/ui/step-slider';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
+import { formatCount } from '@/lib/algorithms/format-count';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
 import { useRestartHold } from '@/lib/app-restart';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import { factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
 import { isFactTopicsAuto, setFactTopicsAuto } from '@/lib/database/services/fact-service';
+import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
 import logger from '@/lib/logger';
@@ -48,7 +49,8 @@ import { dayLabel, FactEndRow } from './FactEndRow';
 import { FactPlacesRow } from './FactPlacesRow';
 import { FactStartRow } from './FactStartRow';
 import { factStats } from './fact-stats';
-import { listItems, storiesPerTopic, type StoryFilter, type StoryItem } from './fact-page-model';
+import type { FactListItem } from '@/components/custom/for-you/fact-list-rows';
+import { listItems, storiesPerTopic, type StoryFilter } from './fact-page-model';
 import { sentenceCase } from './sentence-case';
 import { useFactPage, type TopicRow } from './useFactPage';
 import { useFactRows } from './use-fact-rows';
@@ -70,8 +72,12 @@ const FEED_LEVEL_LINE = {
     medium: 'facts.page.feedLevelMedium',
     high: 'facts.page.feedLevelHigh',
 } as const;
-const STORY_FILTERS: readonly StoryFilter[] = ['suggested', 'all', 'discarded'];
-type Item = StoryItem | { kind: 'topic'; key: string; topic: TopicRow };
+const FILTER_LABEL = {
+    suggested: 'facts.page.filterSuggested',
+    unread: 'feed.show.unread',
+    discarded: 'facts.page.filterDiscarded',
+} as const satisfies Record<StoryFilter, string>;
+type Item = FactListItem | { kind: 'topic'; key: string; topic: TopicRow };
 
 const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFromNext = false }) => {
     const { t, i18n } = useTranslation();
@@ -134,18 +140,21 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     // ── Stories ────────────────────────────────────────────────────────────
     const factRows = useFactRows(factId, active);
     const row = factRows?.rows.get(factId);
-    const { groups, discarded, items, renderItem: renderStory, holdLine } = useFactStories({ factId, row });
+    const { groups, discarded, items, renderItem: renderStory, unreadCount, holdLine, holdReason } = useFactStories({ factId, row });
     const [filter, setFilter] = useState<StoryFilter>('suggested');
     const topicStories = useMemo(() => storiesPerTopic(groups), [groups]);
     const total = groups.length + discarded.length;
-    const filterCount = (f: StoryFilter) => (f === 'all' ? total : f === 'suggested' ? groups.length : discarded.length);
-    const filterLabel = (f: StoryFilter) =>
-        f === 'all' ? t('facts.page.filterAll') : f === 'suggested' ? t('facts.page.filterSuggested') : t('facts.page.filterDiscarded');
+    const unread = groups.filter((g) => isNotRead(g.data)).length;
+    const filterCount = (f: StoryFilter) => ({ suggested: groups.length - unread, unread, discarded: discarded.length })[f];
+    // Offered while there are some, and while it is the choice, so the reader can always change it back.
+    const filters: StoryFilter[] = unread > 0 || filter === 'unread' ? ['suggested', 'unread', 'discarded'] : ['suggested', 'discarded'];
+    const filterHoldLine = filter === 'unread' ? holdLine : filter === 'suggested' ? holdReason : null;
+    const filterLabel = (f: StoryFilter) => t(FILTER_LABEL[f]);
     const lastNewMs = factRows ? (factStats(row, factRows.read, factRows.topics.get(factId))?.lastNewMs ?? null) : null;
     const ago = lastNewMs === null ? null : formatTimeAgo(t, lastNewMs);
     // "Just now" stands alone elsewhere; inside this line it takes a small letter, unless it leads it (tr).
     const updated = ago && t('trackedStories.updatedAgo', { time: ago });
-    // The page's own count is what it opens on: the stories that matter, never the discarded ones.
+    // The page's own count: what Mera suggests and what it has not read, never the discarded ones.
     // No number until the rows are read, and no zero one after.
     const counted = !!factRows && groups.length > 0;
     const statLine =
@@ -183,10 +192,10 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
 
     // ── List ───────────────────────────────────────────────────────────────
     const data: Item[] = useMemo(() => {
-        if (tab === 'articles') return listItems(filter, items, discarded);
+        if (tab === 'articles') return listItems(filter, items);
         if (tab === 'topics') return topics.map((topic) => ({ kind: 'topic' as const, key: topic.id, topic }));
         return [];
-    }, [tab, filter, items, discarded, topics]);
+    }, [tab, filter, items, topics]);
 
     const renderItem = useCallback(
         ({ item }: { item: Item }) => {
@@ -227,7 +236,9 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
             return <View style={{ marginHorizontal: 12 }}>{renderStory(item)}</View>;
         },
         [factId, knownIds, topicStories, startsAt, colors, t, renderStory, askDeleteTopic],
-    );    // The level is a filter: say which suggestions it shows, not just its name.
+    );
+
+    // The level is a filter: say which suggestions it shows, not just its name.
     const feedLevelLine = t(FEED_LEVEL_LINE[feedLevel]);
 
     const header = (
@@ -258,17 +269,17 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                         {factRows && (total > 0 || filter !== 'suggested') ? (
                             <InlineChoiceChip<StoryFilter>
                                 testID="fact-filter"
-                                options={STORY_FILTERS}
+                                options={filters}
                                 value={filter}
                                 labelOf={(f) => `${filterLabel(f)} ${filterCount(f)}`}
-                                a11yLabelOf={(f) => t('facts.page.filterA11y', { filter: filterLabel(f) })}
+                                a11yLabelOf={(f) => (f === 'unread' ? filterLabel(f) : t('facts.page.filterA11y', { filter: filterLabel(f) }))}
                                 onChange={setFilter}
                             />
                         ) : null}
                     </View>
-                    {holdLine ? (
+                    {filterHoldLine ? (
                         <Text size="sm" className="text-ink-2" testID="fact-feed-hold-line">
-                            {holdLine}
+                            {filterHoldLine}
                         </Text>
                     ) : null}
                 </>
@@ -432,7 +443,13 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                 ) : (
                     <View style={{ paddingHorizontal: 18, paddingTop: 24 }} testID={`fact-${filter}-empty`}>
                         <Text style={{ color: colors.ink2, fontSize: 14, lineHeight: 20, textAlign: 'center' }}>
-                            {filter === 'discarded' ? t('facts.page.discardedEmpty') : t('facts.page.impactfulEmpty')}
+                            {filter === 'discarded'
+                                ? t('facts.page.discardedEmpty')
+                                : filter === 'unread'
+                                  ? t('feed.show.emptyUnread')
+                                  : unreadCount > 0
+                                    ? t('feed.notRead.upgradeTitle', { count: unreadCount, formatted: formatCount(unreadCount, i18n.language) })
+                                    : t('facts.page.impactfulEmpty')}
                         </Text>
                     </View>
                 )

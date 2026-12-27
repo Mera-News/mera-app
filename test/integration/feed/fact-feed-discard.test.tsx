@@ -1,8 +1,9 @@
 // Setup's preview of a fact's list shows every fetched story: unread ones with the not-read line, a story that falls below
-// Mera's bar keeps its place a second with its chip and then leaves for the collapsed Discarded section.
+// Mera's bar keeps its place a second with its chip and then leaves: discarded stories are not listed here.
 // Faked: the section snapshots, the reading hold and the motion gate (the store and the selector are real).
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, render, screen } from '@testing-library/react-native';
+import { View } from 'react-native';
 
 import FactFeedScreen from '@/components/custom/for-you/FactFeedScreen';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
@@ -159,22 +160,19 @@ it('no unread story, no hold line even while reading is held', async () => {
   expect(screen.queryByTestId('fact-feed-hold-line')).toBeNull();
 });
 
-it('a story that drops below the bar keeps its place and chip for a second, then flies off and is counted as discarded', async () => {
+it('a story that drops below the bar keeps its place and chip for a second, then flies off', async () => {
   await setRows([row('a', 5), row('b', 10), row('c', 15)]);
   await open();
-  expect(screen.queryByTestId('fact-feed-discarded-toggle')).toBeNull();
   await setRows([row('a', 5), below('b', 10), row('c', 15)]);
-  // Still in its slot, between its neighbours, showing the Irrelevant chip; not yet in Discarded.
+  // Still in its slot, between its neighbours, showing the Irrelevant chip.
   expect(screen.getAllByTestId(/^card-[abc]$/, HIDDEN).map((n) => n.props.testID)).toEqual(['card-a', 'card-b', 'card-c']);
   expect(screen.getByText('Irrelevant', HIDDEN)).toBeTruthy();
-  expect(screen.queryByTestId('fact-feed-discarded-toggle')).toBeNull();
   await advance(900);
   expect(screen.getByTestId('card-b', HIDDEN)).toBeTruthy();
-  // The slot closes after the fly (500 ms), then it is only in Discarded.
+  // The slot closes after the fly (500 ms).
   await advance(100 + 500);
   expect(screen.queryByTestId('card-b', HIDDEN)).toBeNull();
   expect(screen.getAllByTestId(/^card-[ac]$/)).toHaveLength(2);
-  expect(screen.getByTestId('fact-feed-discarded-toggle')).toHaveTextContent(/Discarded by Mera · 1/);
 });
 
 it('with motion off the story only fades and collapses, quicker', async () => {
@@ -186,21 +184,18 @@ it('with motion off the story only fades and collapses, quicker', async () => {
   expect(screen.getByTestId('card-b', HIDDEN)).toBeTruthy();
   await advance(200);
   expect(screen.queryByTestId('card-b', HIDDEN)).toBeNull();
-  expect(screen.getByTestId('fact-feed-discarded-toggle')).toHaveTextContent(/Discarded by Mera · 1/);
 });
 
-it('the Discarded section is collapsed until tapped', async () => {
+it('a discarded story is not listed, and with nothing else the empty state shows', async () => {
   await setRows([row('a', 5), below('d', 30)]);
-  await open();
-  const toggle = screen.getByTestId('fact-feed-discarded-toggle');
-  expect(toggle).toHaveTextContent(/Discarded by Mera · 1/);
-  expect(toggle.props.accessibilityState).toMatchObject({ expanded: false });
+  await render(<FactFeedScreen factId="f1" statement="s" onPreviewPress={() => {}} previewEmpty={<View testID="empty" />} />);
+  expect(screen.getByTestId('card-a')).toBeTruthy();
   expect(screen.queryByTestId('card-d')).toBeNull();
-  await fireEvent.press(toggle);
-  expect(screen.getByTestId('card-d')).toBeTruthy();
-  expect(screen.getByTestId('fact-feed-discarded-toggle').props.accessibilityState).toMatchObject({ expanded: true });
-  await fireEvent.press(screen.getByTestId('fact-feed-discarded-toggle'));
-  expect(screen.queryByTestId('card-d')).toBeNull();
+  expect(screen.queryByText(/Discarded/)).toBeNull();
+  expect(screen.queryByTestId('empty')).toBeNull();
+  await setRows([below('d', 30)]);
+  await advance(1700);
+  expect(screen.getByTestId('empty')).toBeTruthy();
 });
 
 it('the preview counts shown stories only, never discarded or leaving ones', async () => {
@@ -239,16 +234,14 @@ it('a story whose rows move to another fact still leaves in place, then is gone'
   expect(screen.queryByTestId('card-b', HIDDEN)).toBeNull();
 });
 
-it('a leaving row that never mounts its animation still goes, and then counts as discarded', async () => {
+it('a leaving row that never mounts its animation still goes', async () => {
   mockLeavingInert = true;
   await setRows([row('a', 5), row('b', 10)]);
   await open();
   await setRows([row('a', 5), below('b', 10)]);
   expect(screen.getByTestId('card-b', HIDDEN)).toBeTruthy();
-  expect(screen.queryByTestId('fact-feed-discarded-toggle')).toBeNull();
   await advance(1700);
   expect(screen.queryByTestId('card-b', HIDDEN)).toBeNull();
-  expect(screen.getByTestId('fact-feed-discarded-toggle')).toHaveTextContent(/Discarded by Mera · 1/);
 });
 
 it('the hold line counts unread articles, every copy of a story included', async () => {

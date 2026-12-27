@@ -272,20 +272,8 @@
       "upgradeBodyIndividual_other": "Mae Professional yn darllen {{count}} gwaith yn fwy bob dydd."
     },
     "show": {
-      "all": "Pob un",
-      "picks": "Dewisiadau Mera",
       "unread": "Mera heb eu darllen",
-      "a11y": "Yn dangos {{show}}",
-      "announce_zero": "Yn dangos {{show}}, {{formatted}} erthygl",
-      "announce_one": "Yn dangos {{show}}, {{formatted}} erthygl",
-      "announce_two": "Yn dangos {{show}}, {{formatted}} erthygl",
-      "announce_few": "Yn dangos {{show}}, {{formatted}} erthygl",
-      "announce_many": "Yn dangos {{show}}, {{formatted}} erthygl",
-      "announce_other": "Yn dangos {{show}}, {{formatted}} erthygl",
-      "emptyPicks": "Nid yw Mera wedi dewis dim i chi eto.",
-      "emptyUnread": "Mae Mera wedi darllen popeth yma.",
-      "showAll": "Dangos pob erthygl",
-      "discarded": "Wedi'i daflu gan Mera"
+      "emptyUnread": "Mae Mera wedi darllen popeth yma."
     },
     "readHold": {
       "waitingToday_zero": "Mae Mera wedi defnyddio darllen heddiw. Mae {{formatted}} erthygl isod heb eu darllen o hyd. Mae Mera yn darllen eto heddiw am {{time}}.",

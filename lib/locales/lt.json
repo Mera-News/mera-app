@@ -254,18 +254,8 @@
       "upgradeBodyIndividual_other": "Professional skaito {{count}} kartų daugiau kasdien."
     },
     "show": {
-      "all": "Visi",
-      "picks": "Mera pasirinkimai",
       "unread": "Mera neperskaitė",
-      "a11y": "Rodoma: {{show}}",
-      "announce_one": "Rodoma: {{show}}, {{formatted}} straipsnis",
-      "announce_few": "Rodoma: {{show}}, {{formatted}} straipsniai",
-      "announce_many": "Rodoma: {{show}}, {{formatted}} straipsnių",
-      "announce_other": "Rodoma: {{show}}, {{formatted}} straipsnių",
-      "emptyPicks": "Mera dar nieko jums nepasirinko.",
-      "emptyUnread": "Mera čia viską yra perskaičiusi.",
-      "showAll": "Rodyti visus straipsnius",
-      "discarded": "Mera atmetė"
+      "emptyUnread": "Mera čia viską yra perskaičiusi."
     },
     "readHold": {
       "waitingToday_one": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnis žemiau dar neperskaitytas. Mera vėl skaitys šiandien {{time}}.",

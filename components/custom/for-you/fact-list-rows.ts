@@ -1,11 +1,11 @@
 // The fact screen's list: shown stories, a story that was shown and is now
-// gone from every shown card (kept in place while it leaves), and the
-// collapsed Discarded section. RN-free.
+// gone from every shown card (kept in place while it leaves), then the
+// discarded ones. RN-free.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FactRowGroup } from '@/lib/stores/fact-rows-selector';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
-import { isDiscardedVisible } from '@/lib/feed-ordering/pending-visibility';
+import { isDiscardedVisible, isNotRead } from '@/lib/feed-ordering/pending-visibility';
 
 /** How long a story Mera discarded stays in place, chip showing, before it leaves. */
 export const LEAVE_HOLD_MS = 1000;
@@ -16,13 +16,14 @@ export const FADE_MS = 150;
 export const leaveFallbackMs = (motion: boolean) => LEAVE_HOLD_MS + (motion ? FLY_MS : FADE_MS) + 200;
 
 export type FactListItem =
-  | { kind: 'group'; key: string; group: FactRowGroup; leaving: boolean }
-  | { kind: 'discarded-header'; key: string; count: number }
+  /** `unread`: Mera has not read it; on a leaving one, had not when it was last shown. */
+  | { kind: 'group'; key: string; group: FactRowGroup; leaving: boolean; unread: boolean }
   | { kind: 'discarded'; key: string; group: FactRowGroup };
 
 interface Leaving {
   id: string;
   index: number;
+  unread: boolean;
   ids: string[];
   group: FactRowGroup;
 }
@@ -63,17 +64,17 @@ export function nextLeaving(
     if (shownIdsOf(g).some((i) => current.has(i)) || out.some((l) => l.id === id)) return;
     const fresh = rowOf(id);
     const group = fresh ? { ...g, data: fresh } : discarded.find((d) => idsOf(d).some((i) => ids.includes(i)));
-    if (group) out.push({ id, index, ids, group });
+    if (group) out.push({ id, index, unread: isNotRead(g.data), ids, group });
   });
   return out;
 }
 
 /** Main rows with each leaving story put back at its old position. */
 export function withLeaving(groups: FactRowGroup[], leaving: Leaving[]): FactListItem[] {
-  const items: FactListItem[] = groups.map((group) => ({ kind: 'group', key: group.data._id, group, leaving: false }));
+  const items: FactListItem[] = groups.map((group) => ({ kind: 'group', key: group.data._id, group, leaving: false, unread: isNotRead(group.data) }));
   [...leaving]
     .sort((a, b) => a.index - b.index)
-    .forEach((l) => items.splice(Math.min(l.index, items.length), 0, { kind: 'group', key: l.id, group: l.group, leaving: true }));
+    .forEach((l) => items.splice(Math.min(l.index, items.length), 0, { kind: 'group', key: l.id, group: l.group, leaving: true, unread: l.unread }));
   return items;
 }
 
@@ -109,14 +110,12 @@ export function useLeaveFallback(leaving: readonly string[], motion: boolean, on
 /**
  * The list items for one fact screen. A story that leaves every shown card
  * stays as a leaving item until `onGone(id)` or the fallback timer; a
- * discarded story it covers is not in the Discarded section meanwhile.
+ * discarded story it covers is not listed as discarded meanwhile.
  */
 export function useFactListItems(
   factId: string,
   groups: FactRowGroup[],
   discarded: FactRowGroup[],
-  expanded: boolean,
-  requireMain: boolean,
   rowOf: (id: string) => ForYouSuggestion | undefined,
   motion: boolean,
 ): { items: FactListItem[]; onGone: (id: string) => void } {
@@ -135,13 +134,9 @@ export function useFactListItems(
 
   useLeaveFallback(cur.leaving.map((l) => l.id), motion, onGone);
 
-  const main = withLeaving(groups, cur.leaving);
+  const items = withLeaving(groups, cur.leaving);
   const leavingIds = new Set(cur.leaving.flatMap((l) => l.ids));
   const rest = discarded.filter((d) => !idsOf(d).some((i) => leavingIds.has(i)));
-  const items: FactListItem[] = main;
-  if (rest.length > 0 && (!requireMain || main.length > 0)) {
-    items.push({ kind: 'discarded-header', key: 'discarded-header', count: rest.length });
-    if (expanded) rest.forEach((group) => items.push({ kind: 'discarded', key: `d:${group.data._id}`, group }));
-  }
+  rest.forEach((group) => items.push({ kind: 'discarded', key: `d:${group.data._id}`, group }));
   return { items, onGone };
 }

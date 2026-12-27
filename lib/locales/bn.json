@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "প্রফেশনাল প্রতিদিন {{count}} গুণ বেশি পড়ে।"
     },
     "show": {
-      "all": "সব",
-      "picks": "মেরার বাছাই",
       "unread": "মেরা এখনও পড়েনি",
-      "a11y": "{{show}} দেখানো হচ্ছে",
-      "announce_one": "{{show}} দেখানো হচ্ছে, {{formatted}} টি নিবন্ধ",
-      "announce_other": "{{show}} দেখানো হচ্ছে, {{formatted}} টি নিবন্ধ",
-      "emptyPicks": "মেরা এখনও আপনার জন্য কিছু বাছাই করেনি।",
-      "emptyUnread": "মেরা এখানে সবকিছু পড়ে ফেলেছে।",
-      "showAll": "সব নিবন্ধ দেখান",
-      "discarded": "মেরা বাদ দিয়েছে"
+      "emptyUnread": "মেরা এখানে সবকিছু পড়ে ফেলেছে।"
     },
     "readHold": {
       "waitingToday_one": "মেরা আজকের পড়া শেষ করেছে। নিচের {{formatted}} টি নিবন্ধ এখনও পড়া হয়নি। মেরা আজ {{time}} এ আবার পড়বে।",

@@ -254,18 +254,8 @@
       "upgradeBodyIndividual_other": "Profesionálny plán číta denne {{count}}-krát viac."
     },
     "show": {
-      "all": "Všetky",
-      "picks": "Výber od Mera",
       "unread": "Mera ešte nečítala",
-      "a11y": "Zobrazujem: {{show}}",
-      "announce_one": "Zobrazujem: {{show}}, {{formatted}} článok",
-      "announce_few": "Zobrazujem: {{show}}, {{formatted}} články",
-      "announce_many": "Zobrazujem: {{show}}, {{formatted}} článkov",
-      "announce_other": "Zobrazujem: {{show}}, {{formatted}} článkov",
-      "emptyPicks": "Mera pre vás zatiaľ nič nevybrala.",
-      "emptyUnread": "Mera tu všetko prečítala.",
-      "showAll": "Zobraziť všetky články",
-      "discarded": "Mera vyradila"
+      "emptyUnread": "Mera tu všetko prečítala."
     },
     "readHold": {
       "waitingToday_one": "Mera vyčerpala dnešné čítanie. {{formatted}} článok nižšie ešte nebol prečítaný. Mera bude čítať znova dnes o {{time}}.",

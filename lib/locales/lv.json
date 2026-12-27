@@ -245,17 +245,8 @@
       "upgradeBodyIndividual_other": "Professional lasa {{count}} reizes vairāk katru dienu."
     },
     "show": {
-      "all": "Visi",
-      "picks": "Mera izvēle",
       "unread": "Nav izlasījusi Mera",
-      "a11y": "Rāda: {{show}}",
-      "announce_zero": "Rāda: {{show}}, {{formatted}} rakstu",
-      "announce_one": "Rāda: {{show}}, {{formatted}} raksts",
-      "announce_other": "Rāda: {{show}}, {{formatted}} raksti",
-      "emptyPicks": "Mera vēl nav tev neko izvēlējusies.",
-      "emptyUnread": "Mera šeit ir izlasījusi visu.",
-      "showAll": "Rādīt visus rakstus",
-      "discarded": "Mera atmeta"
+      "emptyUnread": "Mera šeit ir izlasījusi visu."
     },
     "readHold": {
       "waitingToday_zero": "Mera ir izmantojusi šodienas lasīšanas limitu. {{formatted}} rakstu zemāk joprojām nav izlasīti. Mera lasīs atkal šodien plkst. {{time}}.",

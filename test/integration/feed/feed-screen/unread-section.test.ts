@@ -1,7 +1,6 @@
-// The Continuous view under Show: All lists every fetched article. With no picks the not-read
+// The Feed lists every fetched article Mera did not discard. With no picks the not-read
 // articles are the list; with picks they follow them. As Mera reads one, a relevant one stays where
-// it is; one Mera discards starts leaving (`leavingIds`), and once gone it counts in the collapsed
-// Discarded section at the end. Real stores and the in-memory DB; the fly-down itself is FeedScreen's.
+// it is; one Mera discards starts leaving (`leavingIds`) and is then off the list. Real stores and the in-memory DB; the fly-down itself is FeedScreen's.
 import { setNotReadWaiting, useFeedStatusCard } from '@/components/custom/for-you/feed-status-card';
 import { loadSuggestions } from '@/lib/database/services/article-suggestion-reads';
 import { saveScoringResult } from '@/lib/database/services/article-suggestion-scoring-writes';
@@ -54,25 +53,21 @@ it('with no picks, every fetched article is listed at once, even before Mera tri
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids().sort()).toEqual(['u1', 'u2']));
   expect(feed.result.current.picksCount).toBe(0);
-  expect(feed.result.current.discardedSection.count).toBe(0);
 });
 
-it('with no picks, one Mera discards leaves, then counts in Discarded', async () => {
+it('with no picks, one Mera discards leaves', async () => {
   await seedArticles(unread);
   await hydrateSuggestions();
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids().sort()).toEqual(['u1', 'u2']));
   await onScreen(feed, ['u1', 'u2']);
   await score('u1', 0.1);
-  // Still in its place while it leaves, and not yet counted.
+  // Still in its place while it leaves.
   await waitFor(() => expect([...feed.result.current.leavingIds]).toEqual(['u1']));
   expect(feed.ids()).toContain('u1');
-  expect(feed.result.current.discardedSection.count).toBe(0);
   await act(async () => feed.result.current.onLeaveGone('u1'));
   expect(feed.ids()).toEqual(['u2']);
   expect(feed.result.current.leavingIds.size).toBe(0);
-  expect(feed.result.current.discardedSection.count).toBe(1);
-  expect(feed.result.current.discardedSection.rows.map((r) => r.id)).toEqual(['u1']);
 });
 
 it('with picks, the unread articles follow them and the waiting count is published; a relevant read stays put', async () => {
@@ -101,15 +96,6 @@ it('with picks, an unread article Mera discards leaves', async () => {
   await waitFor(() => expect([...feed.result.current.leavingIds]).toEqual(['u1']));
   await act(async () => feed.result.current.onLeaveGone('u1'));
   expect(feed.ids()).toEqual(['pick', 'u2']);
-  expect(feed.result.current.discardedSection.count).toBe(1);
-});
-
-it('a discarded story already there before the session counts in Discarded at once', async () => {
-  await seedComplete([['pick', HIGH], ['low', 0.1]]);
-  await hydrateSuggestions();
-  const feed = await renderFeed();
-  await waitFor(() => expect(feed.ids()).toEqual(['pick']));
-  expect(feed.result.current.discardedSection.count).toBe(1);
 });
 
 it('an unread article the reader opened stays in place', async () => {
@@ -161,7 +147,6 @@ it('an article Mera discards while off screen goes at once, with no hold', async
   await onScreen(feed, ['u2']);
   await score('u1', 0.1);
   await waitFor(() => expect(feed.ids()).toEqual(['u2']));
-  expect(feed.result.current.discardedSection.count).toBe(1);
 });
 
 it('an unread article read as relevant while shown is not a new story for the pill', async () => {
@@ -192,7 +177,7 @@ it('the Unread header stays for the session once shown, even when every unread a
   expect(feed.result.current.notReadDividerOn).toBe(true);
 });
 
-it('a copy of an unread story on the list is never listed under Discarded too', async () => {
+it('a discarded copy of an unread story does not take the story off the list', async () => {
   await seedArticles(unread.map((u) => ({ ...u, clusterId: 'c1' })));
   await hydrateSuggestions();
   const feed = await renderFeed();
@@ -200,16 +185,15 @@ it('a copy of an unread story on the list is never listed under Discarded too', 
   await score('u2', 0.1);
   await patch('u1', { status: 'already_read' } as Partial<ForYouSuggestion>);
   expect(feed.ids()).toHaveLength(1);
-  expect(feed.result.current.discardedSection.count).toBe(0);
 });
 
-it('Discarded agrees with the Feed on a High story kept past 48 hours: its fresh discarded copy is behind it', async () => {
+it('a High story kept past 48 hours stays while its fresh copy is discarded', async () => {
   await seedComplete([['pick', HIGH, { clusterId: 'c2' }], ['copy', 0.1, { clusterId: 'c2' }]]);
   await hydrateSuggestions();
   await patch('pick', { firstPubDate: new Date(Date.now() - 3 * 24 * 3600_000).toISOString() });
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids()).toEqual(['pick']));
-  expect(feed.result.current.discardedSection.count).toBe(0);
+  expect(feed.result.current.leavingIds.size).toBe(0);
 });
 
 it('a second "gone" for the same story (card timer and fallback both fire) changes nothing', async () => {

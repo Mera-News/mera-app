@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professional reads {{count}} times more each day."
     },
     "show": {
-      "all": "All",
-      "picks": "Mera's picks",
       "unread": "Not read by Mera",
-      "a11y": "Showing {{show}}",
-      "announce_one": "Showing {{show}}, {{formatted}} article",
-      "announce_other": "Showing {{show}}, {{formatted}} articles",
-      "emptyPicks": "Mera hasn't picked anything for you yet.",
-      "emptyUnread": "Mera has read everything here.",
-      "showAll": "Show all articles",
-      "discarded": "Discarded by Mera"
+      "emptyUnread": "Mera has read everything here."
     },
     "readHold": {
       "waitingToday_one": "Mera has used today's reading. {{formatted}} article below is still unread. Mera reads again today at {{time}}.",

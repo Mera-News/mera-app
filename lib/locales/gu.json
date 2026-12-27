@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professional દરરોજ {{count}} ગણું વધુ વાંચે છે."
     },
     "show": {
-      "all": "બધા",
-      "picks": "મેરાની પસંદગી",
       "unread": "મેરાએ વાંચ્યા નથી",
-      "a11y": "{{show}} બતાવી રહ્યા છીએ",
-      "announce_one": "{{show}} બતાવી રહ્યા છીએ, {{formatted}} લેખ",
-      "announce_other": "{{show}} બતાવી રહ્યા છીએ, {{formatted}} લેખ",
-      "emptyPicks": "મેરાએ તમારા માટે હજી કંઈ પસંદ કર્યું નથી.",
-      "emptyUnread": "મેરાએ અહીંનું બધું વાંચી લીધું છે.",
-      "showAll": "બધા લેખ બતાવો",
-      "discarded": "મેરાએ કાઢી નાખ્યા"
+      "emptyUnread": "મેરાએ અહીંનું બધું વાંચી લીધું છે."
     },
     "readHold": {
       "waitingToday_one": "મેરાએ આજનું વાંચન વાપર્યું છે. નીચે {{formatted}} લેખ હજી વંચાયો નથી. મેરા આજે {{time}} વાગ્યે ફરી વાંચશે.",

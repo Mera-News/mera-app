@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professional leser {{count}} ganger mer per dag."
     },
     "show": {
-      "all": "Alle",
-      "picks": "Meras valg",
       "unread": "Ikke lest av Mera",
-      "a11y": "Viser {{show}}",
-      "announce_one": "Viser {{show}}, {{formatted}} artikkel",
-      "announce_other": "Viser {{show}}, {{formatted}} artikler",
-      "emptyPicks": "Mera har ikke valgt noe for deg ennå.",
-      "emptyUnread": "Mera har lest alt her.",
-      "showAll": "Vis alle artikler",
-      "discarded": "Forkastet av Mera"
+      "emptyUnread": "Mera har lest alt her."
     },
     "readHold": {
       "waitingToday_one": "Mera har brukt dagens lesing. {{formatted}} artikkel under er fortsatt ulest. Mera leser igjen i dag kl. {{time}}.",

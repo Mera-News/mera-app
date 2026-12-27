@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professional lexon {{count}} herë më shumë çdo ditë."
     },
     "show": {
-      "all": "Të gjitha",
-      "picks": "Zgjedhjet e Mera",
       "unread": "Pa lexuar nga Mera",
-      "a11y": "Duke shfaqur {{show}}",
-      "announce_one": "Duke shfaqur {{show}}, {{formatted}} artikull",
-      "announce_other": "Duke shfaqur {{show}}, {{formatted}} artikuj",
-      "emptyPicks": "Mera nuk ka zgjedhur ende asgjë për ty.",
-      "emptyUnread": "Mera ka lexuar gjithçka këtu.",
-      "showAll": "Shfaq të gjithë artikujt",
-      "discarded": "Hedhur poshtë nga Mera"
+      "emptyUnread": "Mera ka lexuar gjithçka këtu."
     },
     "readHold": {
       "waitingToday_one": "Mera ka përdorur leximin e sotëm. {{formatted}} artikull më poshtë është ende i palexuar. Mera lexon përsëri sot në {{time}}.",

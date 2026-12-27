@@ -60,10 +60,11 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
         : undefined,
     [snapshots, suggestions, openedIds, geoCtx, readSnapshot, factId],
   );
-  const { groups, items, renderItem, holdLine } = useFactStories({ factId, row, onPreviewPress });
+  const { groups, items: allItems, renderItem, holdLine } = useFactStories({ factId, row, onPreviewPress });
   const { scrollHandler } = useCollapsibleHeader();
   const listEndClearance = useListEndClearance();
-  const hasMainRows = items.some((it) => it.kind === 'group');
+  // No menu here to ask for them, so a discarded story is never listed; one that is leaving still is.
+  const items = useMemo(() => allItems.filter((it) => it.kind === 'group'), [allItems]);
 
   useEffect(() => {
     onPreviewCount?.(groups.length);
@@ -76,16 +77,10 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
         keyExtractor={(it) => it.key}
         renderItem={({ item }) => renderItem(item)}
         ListHeaderComponent={
-          holdLine || (!hasMainRows && items.length > 0 && previewEmpty) ? (
-            <>
-              {holdLine ? (
-                <Text size="sm" className="text-ink-2 pb-3" testID="fact-feed-hold-line">
-                  {holdLine}
-                </Text>
-              ) : null}
-              {/* Every story discarded: the empty line still shows, above the Discarded section. */}
-              {!hasMainRows && items.length > 0 ? previewEmpty : null}
-            </>
+          holdLine ? (
+            <Text size="sm" className="text-ink-2 pb-3" testID="fact-feed-hold-line">
+              {holdLine}
+            </Text>
           ) : undefined
         }
         // The empty state fills the list's place (flexGrow).

@@ -1,14 +1,13 @@
 // FeedScreen's side of the Unread section (the list itself is useFeedScreen's, see
 // unread-section.test.ts, so the hook is faked here with the shape it returns): the header over the
 // first not-read card names how many articles Mera has not read, a leaving card holds a second and
-// then goes, the Discarded section is collapsed at the end, the end card offers Add a fact over
+// then goes, the end card offers Add a fact over
 // Refresh with the shortcuts under it, and the held state keeps its upgrade.
 import React from 'react';
 import { View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import FeedScreen from '@/components/custom/feed/FeedScreen';
-import { setFeedShow, useFeedViewPrefs } from '@/components/custom/feed/feed-view-prefs';
 import { newFeedRowSession } from '@/components/custom/feed/feed-row-display';
 import { setNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
 import type { FeedListItem } from '@/lib/stores/feed-list-selector';
@@ -67,7 +66,6 @@ const TITLES: Record<string, string> = {
   pick: 'Parliament approves coastal flood barrier funding',
   u1: 'Ferry strike disrupts the island crossings',
   u2: 'Glacier retreat measured at record pace',
-  d1: 'Chess federation reverses its ruling on rapid titles',
 };
 const row = (id: string, extra: Partial<ForYouSuggestion> = {}) =>
   ({
@@ -95,31 +93,24 @@ const item = (s: ForYouSuggestion): FeedListItem =>
 const pick = item(row('pick'));
 const u1 = item(row('u1', { status: 'unscored', relevance: 0, reason: '' }));
 const u2 = item(row('u2', { status: 'unscored', relevance: 0, reason: '' }));
-const d1 = item(row('d1', { relevance: 0.1, reason: '' }));
 
 let mockFeed: Record<string, unknown>;
 jest.mock('@/components/custom/feed/useFeedScreen', () => ({ useFeedScreen: () => mockFeed }));
 const onLeaveGone = jest.fn();
-const toggleDiscarded = jest.fn();
 function feed(over: Record<string, unknown> = {}) {
   const listData = [pick, u1, u2];
   mockFeed = {
     listRef: { current: null },
     listData,
     picksCount: 1,
-    show: 'all',
     noteHeldLine: undefined,
     notReadLine: undefined,
     notReadDividerOn: true,
     leavingIds: new Set<string>(),
     onLeaveGone,
-    discardedSection: { rows: [], count: 0 },
-    discardedOpen: false,
-    toggleDiscarded,
     scoredCount: 1,
-    allRowsCount: 3,
     held: 0,
-    liveById: new Map([pick, u1, u2, d1].map((it) => [it.id, it.suggestion])),
+    liveById: new Map([pick, u1, u2].map((it) => [it.id, it.suggestion])),
     rowSessionRef: { current: newFeedRowSession() },
     arrivingIdsRef: { current: new Set() },
     arrivalMotion: false,
@@ -169,7 +160,6 @@ beforeEach(() => {
   mockUpgradeFrom = null;
   mockCard = null;
   onLeaveGone.mockClear();
-  toggleDiscarded.mockClear();
   mockOpenAddFactSheet.mockClear();
   mockShortcutsReading = [];
   setNotReadWaiting(2);
@@ -224,30 +214,6 @@ it('with motion off, a leaving card fades out quicker', async () => {
   expect(onLeaveGone).toHaveBeenCalledWith('u1');
 });
 
-it('the Discarded section is collapsed at the end, a tap asks the session to open it, and open it lists faded cards', async () => {
-  // Two stories, so the opened section is inside the list's first render window (4 rows).
-  feed({ listData: [pick, u1], discardedSection: { rows: [d1], count: 1 } });
-  const view = await show();
-  const toggle = screen.getByTestId('feed-discarded-toggle');
-  expect(toggle).toHaveTextContent(/Discarded by Mera · 1/);
-  expect(toggle.props.accessibilityState).toMatchObject({ expanded: false });
-  expect(screen.queryByTestId('card-d1')).toBeNull();
-  await fireEvent.press(toggle);
-  expect(toggleDiscarded).toHaveBeenCalledTimes(1);
-  feed({ listData: [pick, u1], discardedSection: { rows: [d1], count: 1 }, discardedOpen: true });
-  await view.rerender(<FeedScreen active header={header} />);
-  expect(screen.getByTestId('feed-discarded-toggle').props.accessibilityState).toMatchObject({ expanded: true });
-  expect(screen.getByTestId('card-d1')).toBeTruthy();
-  expect(screen.getByTestId('feed-discarded-row').props.style).toMatchObject({ opacity: 0.6 });
-});
-
-it('an empty list keeps its empty state: no Discarded section is added to it', async () => {
-  feed({ listData: [], picksCount: 0, scoredCount: 0, allRowsCount: 0, hasRows: false, isLoading: true, discardedSection: { rows: [d1], count: 1 } });
-  await show();
-  expect(screen.getByTestId('feed-loading')).toBeTruthy();
-  expect(screen.queryByTestId('feed-discarded-toggle')).toBeNull();
-});
-
 it('at 0 the Unread header says one true line, and the hidden body only holds its height', async () => {
   setNotReadWaiting(0);
   feed();
@@ -269,22 +235,18 @@ it('only a leaving card carries a zIndex, so iOS keeps the list anchored on the 
   expect(cellStyle({ item: u1, index: 1 })?.zIndex).toBeGreaterThan(0);
 });
 
-it('Show all articles on the empty picks list puts Show on All', async () => {
-  setFeedShow('picks');
-  feed({ listData: [], picksCount: 0, show: 'picks' });
-  await show();
-  await fireEvent.press(screen.getByTestId('feed-show-empty-show-all'));
-  expect(useFeedViewPrefs.getState().show).toBe('all');
-});
-
-it('no Discarded section when nothing is discarded', async () => {
+it('a suggested card that is leaving flies off too, and the card is not mounted again for it', async () => {
   feed();
-  await show();
-  expect(screen.queryByTestId('feed-discarded-toggle')).toBeNull();
+  const view = await show();
+  feed({ leavingIds: new Set(['pick']) });
+  await view.rerender(<FeedScreen active header={header} />);
+  expect(screen.getByTestId('card-pick', HIDDEN)).toBeTruthy();
+  await advance(1500);
+  expect(onLeaveGone).toHaveBeenCalledWith('pick');
 });
 
-it('the Feed ends with the Discarded section, then the end card (Add a fact, then Refresh), then the shortcuts with no header', async () => {
-  feed({ listData: [pick], discardedSection: { rows: [d1], count: 1 } });
+it('the Feed ends with the end card (Add a fact, then Refresh), then the shortcuts with no header', async () => {
+  feed({ listData: [pick] });
   const view = await show();
   // Every testID in render (document) order.
   const ids: string[] = [];
@@ -297,10 +259,10 @@ it('the Feed ends with the Discarded section, then the end card (Add a fact, the
   };
   walk(view.toJSON());
   const at = (id: string) => ids.indexOf(id);
-  for (const id of ['feed-discarded-toggle', 'feed-end-card', 'feed-end-add-facts', 'all-caught-up-refresh', 'feed-shortcuts']) {
+  for (const id of ['card-pick', 'feed-end-card', 'feed-end-add-facts', 'all-caught-up-refresh', 'feed-shortcuts']) {
     expect(at(id)).toBeGreaterThan(-1);
   }
-  expect(at('feed-discarded-toggle')).toBeLessThan(at('feed-end-card'));
+  expect(at('card-pick')).toBeLessThan(at('feed-end-card'));
   expect(at('feed-end-add-facts')).toBeLessThan(at('all-caught-up-refresh'));
   expect(at('all-caught-up-refresh')).toBeLessThan(at('feed-shortcuts'));
   // Never the "While Mera reads" header at the end of a full Feed.

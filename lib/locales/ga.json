@@ -263,19 +263,8 @@
       "upgradeBodyIndividual_other": "Léann Professional {{count}} uair níos mó gach lá."
     },
     "show": {
-      "all": "Uile",
-      "picks": "Roghanna Mera",
       "unread": "Gan léamh ag Mera",
-      "a11y": "Ag taispeáint {{show}}",
-      "announce_one": "Ag taispeáint {{show}}, {{formatted}} alt",
-      "announce_two": "Ag taispeáint {{show}}, {{formatted}} alt",
-      "announce_few": "Ag taispeáint {{show}}, {{formatted}} alt",
-      "announce_many": "Ag taispeáint {{show}}, {{formatted}} alt",
-      "announce_other": "Ag taispeáint {{show}}, {{formatted}} alt",
-      "emptyPicks": "Níor roghnaigh Mera rud ar bith duit go fóill.",
-      "emptyUnread": "Tá gach rud anseo léite ag Mera.",
-      "showAll": "Taispeáin gach alt",
-      "discarded": "Diúltaithe ag Mera"
+      "emptyUnread": "Tá gach rud anseo léite ag Mera."
     },
     "readHold": {
       "waitingToday_one": "Tá léamh an lae caite ag Mera. Tá {{formatted}} alt thíos fós gan léamh. Léann Mera arís inniu ag {{time}}.",

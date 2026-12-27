@@ -195,16 +195,8 @@
       "upgradeBodyIndividual_other": "Professional liest jeden Tag {{count}} Mal so viel."
     },
     "show": {
-      "all": "Alle",
-      "picks": "Auswahl von Mera",
       "unread": "Ungelesen von Mera",
-      "a11y": "Zeigt {{show}}",
-      "announce_one": "Zeigt {{show}}, {{formatted}} Artikel",
-      "announce_other": "Zeigt {{show}}, {{formatted}} Artikel",
-      "emptyPicks": "Mera hat noch nichts für dich ausgewählt.",
-      "emptyUnread": "Mera hat hier alles gelesen.",
-      "showAll": "Alle Artikel anzeigen",
-      "discarded": "Von Mera aussortiert"
+      "emptyUnread": "Mera hat hier alles gelesen."
     },
     "readHold": {
       "waitingToday_one": "Mera hat das heutige Lesekontingent genutzt. {{formatted}} Artikel unten ist noch ungelesen. Mera liest heute um {{time}} wieder.",

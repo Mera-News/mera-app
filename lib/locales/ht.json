@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Professional li {{count}} fwa plis chak jou."
     },
     "show": {
-      "all": "Tout",
-      "picks": "Chwa Mera yo",
       "unread": "Mera poko li",
-      "a11y": "Ap montre {{show}}",
-      "announce_one": "Ap montre {{show}}, {{formatted}} atik",
-      "announce_other": "Ap montre {{show}}, {{formatted}} atik",
-      "emptyPicks": "Mera poko chwazi anyen pou ou.",
-      "emptyUnread": "Mera li tout bagay ki la a.",
-      "showAll": "Montre tout atik yo",
-      "discarded": "Mera te jete"
+      "emptyUnread": "Mera li tout bagay ki la a."
     },
     "readHold": {
       "waitingToday_one": "Mera fin itilize lekti jodi a. {{formatted}} atik anba a poko li. Mera li ankò jodi a {{time}}.",

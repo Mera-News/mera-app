@@ -192,15 +192,8 @@
       "upgradeBodyIndividual_other": "プロフェッショナルは毎日{{count}}倍多く読みます。"
     },
     "show": {
-      "all": "すべて",
-      "picks": "メラのおすすめ",
       "unread": "メラがまだ読んでいない",
-      "a11y": "{{show}}を表示中",
-      "announce_other": "{{show}}を表示中、{{formatted}}件の記事",
-      "emptyPicks": "メラはまだ、あなたにおすすめを選んでいません。",
-      "emptyUnread": "メラはここにあるすべてを読みました。",
-      "showAll": "すべての記事を表示",
-      "discarded": "メラが除外した"
+      "emptyUnread": "メラはここにあるすべてを読みました。"
     },
     "readHold": {
       "waitingToday_other": "メラは今日の読書を使い切りました。下の{{formatted}}件の記事はまだ未読です。メラは今日の{{time}}にまた読み始めます。",

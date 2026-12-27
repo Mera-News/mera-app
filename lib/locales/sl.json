@@ -254,18 +254,8 @@
       "upgradeBodyIndividual_other": "Professional bere {{count}}-krat več na dan."
     },
     "show": {
-      "all": "Vse",
-      "picks": "Izbire, ki jih naredi Mera",
       "unread": "Mera jih še ni prebrala",
-      "a11y": "Prikazujem {{show}}",
-      "announce_one": "Prikazujem {{show}}, {{formatted}} članek",
-      "announce_two": "Prikazujem {{show}}, {{formatted}} članka",
-      "announce_few": "Prikazujem {{show}}, {{formatted}} članke",
-      "announce_other": "Prikazujem {{show}}, {{formatted}} člankov",
-      "emptyPicks": "Mera zate zaenkrat še ni nič izbrala.",
-      "emptyUnread": "Mera je tukaj vse prebrala.",
-      "showAll": "Pokaži vse članke",
-      "discarded": "Mera je zavrgla"
+      "emptyUnread": "Mera je tukaj vse prebrala."
     },
     "readHold": {
       "waitingToday_one": "Mera je porabila današnje branje. Spodaj je še {{formatted}} neprebran članek. Mera bo spet brala danes ob {{time}}.",

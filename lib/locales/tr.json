@@ -195,16 +195,8 @@
       "upgradeBodyIndividual_other": "Profesyonel her gün {{count}} kat daha fazla okur."
     },
     "show": {
-      "all": "Tümü",
-      "picks": "Mera'nın seçtikleri",
       "unread": "Mera okumadı",
-      "a11y": "{{show}} gösteriliyor",
-      "announce_one": "{{show}} gösteriliyor, {{formatted}} makale",
-      "announce_other": "{{show}} gösteriliyor, {{formatted}} makale",
-      "emptyPicks": "Mera senin için henüz bir şey seçmedi.",
-      "emptyUnread": "Mera buradaki her şeyi okudu.",
-      "showAll": "Tüm makaleleri göster",
-      "discarded": "Mera tarafından elendi"
+      "emptyUnread": "Mera buradaki her şeyi okudu."
     },
     "readHold": {
       "waitingToday_one": "Mera bugünkü okumasını kullandı. Aşağıdaki {{formatted}} makale hâlâ okunmadı. Mera bugün {{time}} saatinde yeniden okur.",

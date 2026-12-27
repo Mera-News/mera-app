@@ -10,6 +10,8 @@
 //    renders with is frozen for the session; the card keeps showing THAT
 //    article's live row, including its own note state. A sibling's note never
 //    takes over. If the frozen article ends with no note, the card says so.
+//    One exception: Mera discards the frozen article and the story stays for
+//    another one. The card then shows the story's own representative.
 //
 // 2. THE NOTE AREA KEEPS ITS HEIGHT ONLY WHERE IT CAN CHANGE. A card that was
 //    pending at any point this session (its status was not yet `complete`)
@@ -33,6 +35,7 @@
 // PURE: no React, no store, no database.
 
 import { ArticleSuggestionStatus } from '@/lib/database/article-suggestion-status';
+import { isReadBelowGate } from '@/lib/feed-ordering/pending-visibility';
 import { relevanceBandRank } from '@/lib/feed-ordering/priority-order';
 import type { FeedListItem } from '@/lib/stores/feed-list-selector';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
@@ -41,7 +44,7 @@ export interface FeedRowSession {
   /** Row id → the suggestion that fronted it when it first rendered (the row
    *  as it was then; its live row is looked up by `_id`). */
   readonly frozenRep: Map<string, ForYouSuggestion>;
-  /** The reverse: frozen suggestion id → row id, so a tap or a verdict on the
+  /** The reverse: shown suggestion id → row id, so a tap or a verdict on the
    *  card resolves to its row even when the store's representative moved on. */
   readonly rowBySuggestion: Map<string, string>;
   /** Row ids whose card was pending at any point this session. */
@@ -87,7 +90,9 @@ export function displayedSuggestionOf(
   session: FeedRowSession,
 ): ForYouSuggestion {
   const frozen = session.frozenRep.get(item.id) ?? item.suggestion;
-  return liveById.get(frozen._id) ?? frozen;
+  const live = liveById.get(frozen._id) ?? frozen;
+  if (!isReadBelowGate(live) || frozen._id === item.suggestion._id) return live;
+  return liveById.get(item.suggestion._id) ?? item.suggestion;
 }
 
 /**
@@ -102,12 +107,12 @@ export function resolveFeedRowDisplay(
 ): FeedRowDisplay {
   if (!session.frozenRep.has(item.id)) {
     session.frozenRep.set(item.id, item.suggestion);
-    session.rowBySuggestion.set(item.suggestion._id, item.id);
     if (item.memberCount > 1) session.hasSimilar.add(item.id);
     // Band 0 emergency, 1 high, 2 medium: the large card; Low alone is compact.
     session.compact.set(item.id, relevanceBandRank(item.suggestion.relevance ?? 0) > 2);
   }
   const suggestion = displayedSuggestionOf(item, liveById, session);
+  session.rowBySuggestion.set(suggestion._id, item.id);
   if (suggestion.status !== ArticleSuggestionStatus.Complete) session.wasPending.add(item.id);
   return {
     suggestion,

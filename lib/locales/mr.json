@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "प्रोफेशनल दररोज {{count}} पट जास्त वाचतो."
     },
     "show": {
-      "all": "सर्व",
-      "picks": "मेरा ची निवड",
       "unread": "मेरा ने न वाचलेले",
-      "a11y": "{{show}} दाखवत आहे",
-      "announce_one": "{{show}} दाखवत आहे, {{formatted}} लेख",
-      "announce_other": "{{show}} दाखवत आहे, {{formatted}} लेख",
-      "emptyPicks": "मेरा ने तुमच्यासाठी अजून काहीही निवडलेले नाही.",
-      "emptyUnread": "मेरा ने इथले सर्व वाचले आहे.",
-      "showAll": "सर्व लेख दाखवा",
-      "discarded": "मेरा ने वगळलेले"
+      "emptyUnread": "मेरा ने इथले सर्व वाचले आहे."
     },
     "readHold": {
       "waitingToday_one": "मेराने आजचे वाचन वापरले आहे. खाली {{formatted}} लेख अजून न वाचलेला आहे. मेरा आज {{time}} वाजता पुन्हा वाचेल.",

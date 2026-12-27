@@ -198,17 +198,8 @@
       "upgradeTitle_many": "{{formatted}} articoli che Mera non ha letto"
     },
     "show": {
-      "all": "Tutti",
-      "picks": "Selezione di Mera",
       "unread": "Non lette da Mera",
-      "a11y": "Visualizzazione di {{show}}",
-      "announce_one": "Visualizzazione di {{show}}, {{formatted}} articolo",
-      "announce_other": "Visualizzazione di {{show}}, {{formatted}} articoli",
-      "emptyPicks": "Mera non ha ancora scelto nulla per te.",
-      "emptyUnread": "Mera ha letto tutto qui.",
-      "showAll": "Mostra tutti gli articoli",
-      "discarded": "Scartati da Mera",
-      "announce_many": "Visualizzazione di {{show}}, {{formatted}} articoli"
+      "emptyUnread": "Mera ha letto tutto qui."
     },
     "readHold": {
       "waitingToday_one": "Mera ha usato la lettura di oggi. {{formatted}} articolo qui sotto non è ancora stato letto. Mera legge di nuovo oggi alle {{time}}.",

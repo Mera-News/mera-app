@@ -236,16 +236,8 @@
       "upgradeBodyIndividual_other": "Profesia legas {{count}} fojojn pli ĉiutage."
     },
     "show": {
-      "all": "Ĉiuj",
-      "picks": "Elektoj de Mera",
       "unread": "Ne legitaj de Mera",
-      "a11y": "Montras {{show}}",
-      "announce_one": "Montras {{show}}, {{formatted}} artikolo",
-      "announce_other": "Montras {{show}}, {{formatted}} artikoloj",
-      "emptyPicks": "Mera ankoraŭ elektis nenion por vi.",
-      "emptyUnread": "Mera legis ĉion ĉi tie.",
-      "showAll": "Montri ĉiujn artikolojn",
-      "discarded": "Forĵetita de Mera"
+      "emptyUnread": "Mera legis ĉion ĉi tie."
     },
     "readHold": {
       "waitingToday_one": "Mera uzis la hodiaŭan legadon. {{formatted}} artikolo sube ankoraŭ ne estas legita. Mera legos denove hodiaŭ je {{time}}.",

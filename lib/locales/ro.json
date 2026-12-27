@@ -245,17 +245,8 @@
       "upgradeBodyIndividual_other": "Professional citește de {{count}} ori mai mult în fiecare zi."
     },
     "show": {
-      "all": "Toate",
-      "picks": "Alegerile Mera",
       "unread": "Necitite de Mera",
-      "a11y": "Se arată {{show}}",
-      "announce_one": "Se arată {{show}}, {{formatted}} articol",
-      "announce_few": "Se arată {{show}}, {{formatted}} articole",
-      "announce_other": "Se arată {{show}}, {{formatted}} de articole",
-      "emptyPicks": "Mera nu a ales încă nimic pentru tine.",
-      "emptyUnread": "Mera a citit tot ce este aici.",
-      "showAll": "Arată toate articolele",
-      "discarded": "Eliminate de Mera"
+      "emptyUnread": "Mera a citit tot ce este aici."
     },
     "readHold": {
       "waitingToday_one": "Mera a folosit citirea de azi. {{formatted}} articol de mai jos încă nu a fost citit. Mera citește din nou azi la {{time}}.",

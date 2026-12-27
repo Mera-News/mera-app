@@ -245,17 +245,8 @@
       "upgradeBodyIndividual_other": "Professional le {{count}} veces máis cada día."
     },
     "show": {
-      "all": "Todos",
-      "picks": "Escollas de Mera",
       "unread": "Non lidos por Mera",
-      "a11y": "Mostrando {{show}}",
-      "announce_one": "Mostrando {{show}}, {{formatted}} artigo",
-      "announce_many": "Mostrando {{show}}, {{formatted}} de artigos",
-      "announce_other": "Mostrando {{show}}, {{formatted}} artigos",
-      "emptyPicks": "Mera aínda non escolleu nada para ti.",
-      "emptyUnread": "Mera leu todo o que hai aquí.",
-      "showAll": "Mostrar todos os artigos",
-      "discarded": "Descartado por Mera"
+      "emptyUnread": "Mera leu todo o que hai aquí."
     },
     "readHold": {
       "waitingToday_one": "Mera usou a lectura de hoxe. {{formatted}} artigo aquí abaixo segue sen ler. Mera volverá ler hoxe ás {{time}}.",
