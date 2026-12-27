@@ -40,7 +40,7 @@ import { bumpTranslationEpoch } from '@/lib/translation-queue';
 import { noteActivePage } from '@/lib/navigation/resume-spot';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
+import { Platform, StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -306,12 +306,26 @@ const TabPages: React.FC<TabPagesProps> = ({
   );
 
   const tabLabel = t(TAB_LABEL_KEYS[tab]);
+  const endModes = () => {
+    setRemoving(false);
+    closeAdding?.();
+  };
 
   if (!activeId) return <View style={styles.fill} testID={testID} />;
 
   return (
     <View ref={rootRef} onLayout={measureRoot} style={styles.fill} testID={testID}>
-      <View style={styles.fill}>
+      {/* Remove mode and the add field: a touch on the page ends them. A tap opens nothing under it. A scroll
+          takes the touch over and goes on, so nothing may lie over the page. Never collapsed: a view that
+          comes and goes around the page would cut that scroll short. */}
+      <View
+        style={styles.fill}
+        collapsable={false}
+        testID={testID ? `${testID}-body` : undefined}
+        {...(removing || adding
+          ? { onStartShouldSetResponderCapture: () => true, onResponderRelease: endModes, onResponderTerminate: endModes }
+          : null)}
+      >
       <PagePager
           // A new set of pages is not a slide between two of them.
           key={group}
@@ -401,20 +415,6 @@ const TabPages: React.FC<TabPagesProps> = ({
           {adding.list(headerHeight)}
         </View>
       ) : null}
-
-      {/* Remove mode and the add field: a tap anywhere outside the header and the matches ends it. Under
-          the header, so the chips' × and the chips stay tappable. */}
-      {removing || adding ? (
-        <Pressable
-          style={[StyleSheet.absoluteFill, styles.scrim]}
-          onPress={() => {
-            setRemoving(false);
-            closeAdding?.();
-          }}
-          accessible={false}
-          testID="explore-remove-mode-scrim"
-        />
-      ) : null}
     </View>
   );
 };
@@ -431,7 +431,6 @@ const styles = StyleSheet.create({
   },
   headerEdge: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   matches: { position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 10, paddingHorizontal: PAGE_SIDE_INSET },
-  scrim: { zIndex: 9 },
 });
 
 export default TabPages;

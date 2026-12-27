@@ -2,7 +2,7 @@
 // Faked at the edges: the news lists, the requests (MSW), and Reanimated (shared values kept across renders).
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import { BackHandler } from 'react-native';
+import { BackHandler, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { consumePendingPage } from '@/components/custom/nav/navigate-to-page';
@@ -236,7 +236,7 @@ it('Done, Back, a tap on the news and leaving the tab each close the field', asy
     await act(async () => expect(back!({} as never)).toBe(true));
     expect(back).toBeUndefined();
     await closed();
-    await press('explore-remove-mode-scrim');
+    await fireEvent(screen.getByTestId('world-pages-body'), 'responderRelease');
     await closed();
     mockFocused = false;
     await view.rerender(ui());
@@ -263,4 +263,59 @@ it('says when the search failed and when a tab was not saved, and keeps the fiel
     said.mockRestore();
     expect(chips()).toEqual(['world', 'country:NL']);
     expect(field()).toBeTruthy();
+});
+
+it('a quick second tap adds nothing, on a row or on the news under it', async () => {
+    await open();
+    await press('page-pill-publications');
+    await press('explore-add');
+    await screen.findByText('Alpha');
+    await press('explore-add-0');
+    // The list slid under the finger: another publication would be first now.
+    const next = screen.queryByTestId('explore-add-0');
+    if (next) await act(async () => void fireEvent.press(next));
+    expect(screen.getByTestId('explore-add-rest')).toBeTruthy();
+    await waitFor(() => expect(chips()).toEqual(['pub:all', 'pub:a']));
+    await waitFor(() => expect(screen.queryByTestId('explore-add-rest')).toBeNull());
+    expect(chips()).toEqual(['pub:all', 'pub:a']);
+    // The new tab's stories show: the list stays away until the reader types or taps the field again.
+    expect(screen.queryByTestId('explore-add-list')).toBeNull();
+    await fireEvent(field()!, 'pressIn');
+    expect(screen.getByTestId('explore-add-list')).toBeTruthy();
+});
+
+it('Return adds only a publication named in full', async () => {
+    await open();
+    await press('page-pill-publications');
+    await press('explore-add');
+    await screen.findByText('Bravo');
+    for (const words of ['b', 'brav']) {
+        await type(words);
+        await act(async () => void fireEvent(field()!, 'submitEditing'));
+        await act(() => new Promise((r) => setTimeout(r, 500)));
+        expect(chips()).toEqual([]);
+        expect(screen.getByText('Bravo', { exact: false })).toBeTruthy();
+    }
+    await type(' BRAVO');
+    await act(async () => void fireEvent(field()!, 'submitEditing'));
+    await waitFor(() => expect(chips()).toEqual(['pub:all', 'pub:b']));
+});
+
+it('nothing lies over the news, so a swipe scrolls it, and the scroll closes the field', async () => {
+    await open();
+    const body = () => screen.getByTestId('world-pages-body').props;
+    expect(body().onStartShouldSetResponderCapture).toBeUndefined();
+    await press('explore-add');
+    expect(screen.queryByTestId('explore-remove-mode-scrim')).toBeNull();
+    // The card under the finger never opens; a true from the grant would hold the native scroll.
+    expect(body().onStartShouldSetResponderCapture()).toBe(true);
+    expect(body().onResponderGrant).toBeUndefined();
+    await fireEvent(screen.getByTestId('world-pages-body'), 'responderTerminate');
+    expect(field()).toBeNull();
+});
+
+it("the field sets its own line height: iOS keeps the last field's for the placeholder", async () => {
+    await open();
+    await press('explore-add');
+    expect(StyleSheet.flatten(field()!.props.style).lineHeight).toBeGreaterThan(0);
 });

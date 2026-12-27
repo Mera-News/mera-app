@@ -9,8 +9,8 @@ import PageStrip from '@/components/custom/nav/PageStrip';
 import type { ExploreSide } from '@/lib/navigation/page-order';
 
 const SIDES = [
-    { id: 'places', icon: 'place', add: 'explore.addPlace' },
-    { id: 'publications', icon: 'newspaper', add: 'explore.addPublication' },
+    { id: 'places', icon: 'place', gap: 'round', add: 'explore.addPlace' },
+    { id: 'publications', icon: 'newspaper', gap: 'square', add: 'explore.addPublication' },
 ] as const;
 
 // The strip is typed by page id; here its two ids are the sides.
@@ -34,7 +34,7 @@ export default function ExploreSides({
             pages={SIDES.map(({ id, icon }) => ({ id: asPageId(id), label: t(`explore.sides.${id}`), icon }))}
             activeId={asPageId(side)}
             onSelect={(id) => onSelect(id as string as ExploreSide)}
-            trailing={<RingButton icon={open.icon} plus label={t(open.add)} onPress={onAdd} testID="explore-add" />}
+            trailing={<RingButton icon={open.icon} plus={open.gap} label={t(open.add)} onPress={onAdd} testID="explore-add" />}
         />
     );
 }

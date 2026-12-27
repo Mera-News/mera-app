@@ -151,7 +151,7 @@ it('a drag moves the tab and saves the order; the open page stays open and is no
     expect(mockMounts.filter((id) => id === 'world')).toHaveLength(1);
 
     // A tap elsewhere ends it.
-    await fireEvent.press(screen.getByTestId('explore-remove-mode-scrim', hidden));
+    await fireEvent(screen.getByTestId('world-pages-body', hidden), 'responderRelease');
     expect(grips()).toBe(0);
     expect(screen.queryByTestId('page-pill-country:NL-remove')).toBeNull();
 });

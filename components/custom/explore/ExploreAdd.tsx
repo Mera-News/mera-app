@@ -37,7 +37,16 @@ const LIST_PAD = 8;
 
 /** The words, and a Return waiting for its answer. Its own store: the field and the list are far apart in the tree,
  *  and a keystroke must not draw Explore's pages again. */
-const EMPTY = { typed: '', held: false };
+const EMPTY = {
+    typed: '',
+    held: false,
+    /** Just added: Publications' own list stays away until the reader types or taps the field, so the new tab shows. */
+    quiet: false,
+    /** For `REST_MS` after an add. */
+    resting: false,
+};
+/** A double tap's second tap: it must not reach what came under the finger. */
+const REST_MS = 500;
 const useWords = create<typeof EMPTY>()(() => EMPTY);
 
 export function AddField({ side, onClose }: { readonly side: ExploreSide; readonly onClose: () => void }) {
@@ -67,7 +76,8 @@ export function AddField({ side, onClose }: { readonly side: ExploreSide; readon
                 <TextInput
                     autoFocus
                     value={typed}
-                    onChangeText={(text) => useWords.setState({ typed: text, held: false })}
+                    onChangeText={(text) => useWords.setState({ ...EMPTY, typed: text })}
+                    onPressIn={() => useWords.setState({ quiet: false })}
                     onSubmitEditing={() => (typed.trim() ? useWords.setState({ held: true }) : onClose())}
                     submitBehavior="submit"
                     returnKeyType="done"
@@ -106,7 +116,18 @@ interface AddListProps {
 }
 
 export function AddList({ side, ...props }: AddListProps) {
-    return side === 'places' ? <AddPlaces {...props} /> : <AddPublications {...props} />;
+    const resting = useWords((s) => s.resting);
+    useEffect(() => {
+        if (!resting) return undefined;
+        const timer = setTimeout(() => useWords.setState({ resting: false }), REST_MS);
+        return () => clearTimeout(timer);
+    }, [resting]);
+    return (
+        <>
+            {side === 'places' ? <AddPlaces {...props} /> : <AddPublications {...props} />}
+            {resting ? <View style={StyleSheet.absoluteFill} onStartShouldSetResponder={() => true} testID="explore-add-rest" /> : null}
+        </>
+    );
 }
 
 type SideProps = Omit<AddListProps, 'side'>;
@@ -118,7 +139,7 @@ function useAdd({ ids, saveOrder }: SideProps) {
     const tail = useRef<Promise<unknown>>(Promise.resolve());
     return (added: readonly PageId[], write: () => Promise<unknown>) => {
         const last = added[added.length - 1];
-        useWords.setState(EMPTY);
+        useWords.setState({ ...EMPTY, quiet: true, resting: true });
         // Taken by the pages once the tab is there.
         setPendingPage(last);
         if (ids.includes(last)) return;
@@ -193,6 +214,7 @@ function AddPublications(props: SideProps) {
     const { ids, countries, muted, headerHeight } = props;
     const { t } = useTranslation();
     const typed = useWords((s) => s.typed);
+    const quiet = useWords((s) => s.quiet);
     const has = (o: Outlet) => ids.includes(publicationPageId(o.id));
     const isMuted = (o: Outlet) => muted.has(o.id) || muted.has(normalizePrefName(o.name));
     const { query, rows, waiting, failed, none, retry } = usePublicationMatches(
@@ -204,11 +226,14 @@ function AddPublications(props: SideProps) {
     const room = useRoom(headerHeight);
     const pick = (o: Outlet) =>
         add([publicationPageId(o.id)], () => addPublicationTab({ publisherId: o.id, rawName: o.name, countryCode: o.countryCode }));
+    // Only one named in full, once every match is in: never a row the reader has not seen.
     useReturn(waiting, () => {
-        if (!rows[0]) return false;
-        pick(rows[0]);
+        const named = waiting ? [] : rows.filter((o) => normalizePrefName(o.name) === normalizePrefName(query));
+        if (named.length !== 1) return false;
+        pick(named[0]);
         return true;
     });
+    if (quiet) return null;
     if (!rows.length && !waiting && !failed && !none) return null;
     return (
         <PublicationMatchList
@@ -231,8 +256,9 @@ const styles = StyleSheet.create({
     // The switch's row, so nothing under it moves; the words start where the tabs do.
     row: { flexDirection: 'row', alignItems: 'center', height: HEADER_TRACK_HEIGHT, marginStart: CHIP_ROW_INSET - HEADER_SIDE_PAD },
     blank: { flex: 1, height: 40, borderBottomWidth: 2, justifyContent: 'center' },
-    // No line height: iOS draws a one-line field's words off centre with one.
-    input: { flex: 1, fontSize: 17, fontWeight: '600', paddingVertical: 0, paddingHorizontal: 0 },
+    // Always a lineHeight: iOS reuses text fields, and one that sets none draws its placeholder at the last
+    // field's (setup's 45), so it sat on the underline.
+    input: { flex: 1, fontSize: 17, lineHeight: 24, fontWeight: '600', paddingVertical: 0, paddingHorizontal: 0 },
     done: { minWidth: 44, height: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: CHIP_ROW_INSET - HEADER_SIDE_PAD, marginStart: 4 },
     doneText: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
 });
