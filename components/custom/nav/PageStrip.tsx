@@ -447,16 +447,16 @@ const PageStrip: React.FC<PageStripProps> = ({
   // (revealOffset): no chip is stranded behind a blank band.
   const contentWidth = useRef(0);
   const show = useCallback(
-    (l: ChipFrame) => {
+    (l: ChipFrame, animated = true) => {
       const to = revealOffset(l.x, l.width, scrollX.value, viewport.value, contentWidth.current);
-      if (to !== null) scrollRef.current?.scrollTo({ x: to, animated: true });
+      if (to !== null) scrollRef.current?.scrollTo({ x: to, animated });
     },
     [scrollRef, scrollX, viewport],
   );
   const reveal = useCallback(
-    (id: PageId) => {
+    (id: PageId, animated?: boolean) => {
       const l = layouts.current[id];
-      if (l) show(l);
+      if (l) show(l, animated);
     },
     [show],
   );
@@ -473,6 +473,8 @@ const PageStrip: React.FC<PageStripProps> = ({
   }, [frames]);
   useLayoutEffect(() => {
     drawnIds.current = chipDrag.order;
+    // A chip that left the row (Explore's other side) has no place in it: when it is back, its first layout counts.
+    for (const id of Object.keys(layouts.current)) if (!drawnIds.current.includes(id as PageId)) delete layouts.current[id];
     syncFrames();
   });
   // Both rows fade a tab the scroller's edge cuts, so text tabs that do not fit
@@ -486,11 +488,12 @@ const PageStrip: React.FC<PageStripProps> = ({
   }, [activeId, reveal]);
   const onPillLayout = useCallback(
     (id: PageId, x: number, width: number) => {
+      const first = !layouts.current[id];
       layouts.current[id] = { x, width };
       syncFrames();
-      // Setup adds the open chip itself, so it has no layout when it opens. A frame later the row has
-      // its new content width.
-      if (inlineRemove && id === activeRef.current) requestAnimationFrame(() => reveal(id));
+      // A chip drawn already open (another side, a tab setup adds) has no place when it opens. A frame later
+      // the row has its new content width. Only setup's row slides: elsewhere the whole row is new.
+      if ((first || inlineRemove) && id === activeRef.current) requestAnimationFrame(() => reveal(id, inlineRemove));
     },
     [inlineRemove, reveal, syncFrames],
   );
