@@ -391,7 +391,7 @@ it('a region named like its town says so on its tab; one twinned across a border
 
 it('town tabs from before regions get their region once', async () => {
     await addBrowsePlace(DEVENTER);
-    await addBrowsePlace({ countryCode: 'GB', region: 'ENG', city: 'Leeds', normalized: 'leeds' });
+    await addBrowsePlace({ countryCode: 'GB', region: 'England', city: 'Leeds', normalized: 'leeds' });
     await ensureRegionTabs();
     expect((await getBrowsePlaces()).filter((p) => !p.city)).toEqual([OVERIJSSEL]);
     await render(<WorldPages />);
@@ -402,6 +402,17 @@ it('town tabs from before regions get their region once', async () => {
     await waitFor(() => expect(labels()).not.toContain('Overijssel'));
     await ensureRegionTabs();
     expect((await getBrowsePlaces()).filter((p) => !p.city)).toEqual([]);
+});
+
+it('England has no news of its own to ask for: no tab, and one kept by an earlier build is gone', async () => {
+    const at = (region: string) => ({ countryCode: 'GB', region, city: '', normalized: '' });
+    await addBrowsePlace(at('England'));
+    await addBrowsePlace(at('ENG1'));
+    await addBrowsePlace(at('Scotland'));
+    await render(<WorldPages />);
+    await waitFor(() => expect(labels()).toContain('Scotland'));
+    expect(labels()).not.toEqual(expect.arrayContaining(['England']));
+    expect(labels()).not.toEqual(expect.arrayContaining(['ENG1']));
 });
 
 it('two towns of one name are told apart by province', async () => {

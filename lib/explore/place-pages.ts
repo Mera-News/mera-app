@@ -29,7 +29,11 @@ export function usePlacePages(): readonly ExplorePlace[] | null {
     const read = useCallback(() => {
         if (!PLACE_TABS_ENABLED) return;
         getBrowsePlaces().then(
-            (next) => setPlaces((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next)),
+            (all) => {
+                // A region with no list of its own may still be stored by an earlier build.
+                const next = all.filter((p) => !isRegion(p) || regionTab(p));
+                setPlaces((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+            },
             (error) => {
                 logger.captureException(new Error(`town tabs not read (${(error as Error)?.name})`), {
                     tags: { module: 'place-pages' },
@@ -70,12 +74,14 @@ export const removePlacePage = (id: string) => change(() => removeBrowsePlace(id
 export const foldedName = (name: string) =>
     explorePlaceId({ countryCode: '', region: null, city: '', normalized: name });
 
-/** A bare code ("60", "ENG") is not a province's name. */
+/** A bare code ("60", "ENG") is not a province's name. The news server's rule. */
 export const namedRegion = (region: string | null | undefined) =>
-    region && !/^(\d+|[A-Z]{1,3})$/.test(region) ? region : null;
+    region && !/^[A-Z0-9]{1,4}$/.test(region) ? region : null;
 
-/** The tab of a town's region; null where there is none: no name, a bare code, or its country's own name. */
+/** The tab of a town's region; null where there is none: no name, a bare code, its country's own name, or
+ *  England, which the news server refuses as a region (it holds nearly all British towns). */
 export function regionTab(town: ExplorePlace): ExplorePlace | null {
+    if (town.countryCode === 'GB' && foldedName(town.region ?? '') === foldedName('England')) return null;
     const region = namedRegion(town.region) && regionOf(town);
     return region && !isCountryItself({ ...region, normalized: region.region! }) ? region : null;
 }
