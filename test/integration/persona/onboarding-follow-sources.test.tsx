@@ -6,6 +6,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
+import { lookupFollowCache, storeFollowCache } from '@/components/custom/onboarding/flow/follow-cache';
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
 import type { HotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import { followOnboardingStory } from '@/lib/onboarding-data/answers';
@@ -154,6 +155,25 @@ describe('follow ask page', () => {
         ]);
         expect(screen.queryByText(/as I wrote it/)).toBeNull();
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-follow-pick').props.style)?.position).toBeUndefined();
+    });
+
+    it('stories with a headline behind them stand over the ones Mera knows itself, however long their names', async () => {
+        mockState.completions = [
+            { label: 'Democrats demand Epstein files', search: 'Democrats Epstein files' },
+            { label: 'Epstein estate', search: 'Epstein estate', known: true },
+        ];
+        await openFollow();
+        await fireEvent.changeText(field(), 'epstein');
+        await screen.findByTestId('onboarding-follow-pick-1');
+        expect(pickLabels().map(([, label]) => label)).toEqual(['epstein', 'Democrats demand Epstein files, Suggested by Mera', 'Epstein estate, Suggested by Mera']);
+    });
+
+    it('typing on reuses the last answer only while three of its rows still fit, and the same words get all of it', () => {
+        const rows = same('Wexford bridge', 'Wexford harbour', 'Wexford hospital', 'County Wexford floods');
+        storeFollowCache('wexf', rows);
+        expect(lookupFollowCache('wexf')).toEqual(rows);
+        expect(lookupFollowCache('wexford')).toEqual(rows.slice(0, 3));
+        expect(lookupFollowCache('wexford h')).toBeNull();
     });
 
     it("the reader's own words show at once, with a skeleton under them while Mera writes", async () => {

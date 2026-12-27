@@ -1,7 +1,7 @@
 // The rows under a follow blank (the follow page and the story step): today's stories while it is empty;
 // from 3 characters, at once, the reader's own words and the names today's headlines finish them with; about
-// 500 ms after the last key (Return at once) Mera's versions join below, shortest first. Every one has a
-// headline on the phone behind it. A single match follows on the keyboard's tick.
+// 500 ms after the last key (Return at once) Mera's versions join below: those with a headline on the phone
+// behind them, then the ones Mera knows itself, each shortest first. A single match follows on the keyboard's tick.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Keyboard } from 'react-native';
 
@@ -81,9 +81,10 @@ export function useFollowRows({
   // nothing on screen moves. A Mera row with the same words takes the own row's place on top.
   const names = useMemo(() => (matching ? namesFromPool(text, pool) : []), [matching, text, pool]);
   const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
+  const known = (r: FollowSuggestion) => Number('known' in r);
   const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
     .filter((r) => !names.some((n) => norm(n.label) === norm(r.label)))
-    .sort((a, b) => Number(same(b)) - Number(same(a)) || a.label.length - b.label.length);
+    .sort((a, b) => Number(same(b)) - Number(same(a)) || known(a) - known(b) || a.label.length - b.label.length);
   const loading = cacheHit ? false : completions.loading;
   const [top] = meraRows.some(same) ? meraRows.splice(0, 1) : [null];
   const rows: PickRowItem[] = [
