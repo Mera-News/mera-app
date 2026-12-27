@@ -1538,8 +1538,8 @@
       "deleteTopicTitle": "トピックを削除しますか？",
       "deleteTopicBody": "メラはこのファクトではこのトピックを使わなくなり、再び提案することもありません。「次を減らす」から元に戻せます。",
       "topicsAuto": "メラがトピックを管理します",
-      "feedLevelMedium": "中と高の優先度の提案",
-      "feedLevelHigh": "高優先度の提案のみ",
+      "feedLevelMedium": "中以上",
+      "feedLevelHigh": "高以上",
       "showMe": "表示"
     }
   },

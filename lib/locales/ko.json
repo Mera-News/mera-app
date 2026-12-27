@@ -1538,8 +1538,8 @@
       "deleteTopicTitle": "토픽을 삭제할까요?",
       "deleteTopicBody": "메라는 이 사실에 대해 이 토픽을 더 이상 사용하지 않으며 다시 추천하지도 않습니다. 덜 보기에서 다시 가져올 수 있어요.",
       "topicsAuto": "메라가 주제를 관리합니다",
-      "feedLevelMedium": "중간 및 높은 우선순위 추천",
-      "feedLevelHigh": "높은 우선순위 추천만",
+      "feedLevelMedium": "중간 이상",
+      "feedLevelHigh": "높음 이상",
       "showMe": "보여줄 추천"
     }
   },

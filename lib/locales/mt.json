@@ -1940,8 +1940,8 @@
       "deleteTopicTitle": "Titħassar is-suġġett?",
       "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn.",
       "topicsAuto": "Mera jimmaniġġja s-suġġetti",
-      "feedLevelMedium": "Is-suġġerimenti ta' prijorità medja u għolja",
-      "feedLevelHigh": "Is-suġġerimenti ta' prijorità għolja biss",
+      "feedLevelMedium": "Medju u ogħla",
+      "feedLevelHigh": "Għoli u ogħla",
       "showMe": "Uri lili"
     }
   },

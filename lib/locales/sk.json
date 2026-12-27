@@ -1894,8 +1894,8 @@
       "deleteTopicTitle": "Odstrániť tému?",
       "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o.",
       "topicsAuto": "Mera spravuje témy",
-      "feedLevelMedium": "Návrhy so strednou a vysokou prioritou",
-      "feedLevelHigh": "Iba návrhy s vysokou prioritou",
+      "feedLevelMedium": "Stredná a vyššia",
+      "feedLevelHigh": "Vysoká a vyššia",
       "showMe": "Ukáž mi"
     }
   },

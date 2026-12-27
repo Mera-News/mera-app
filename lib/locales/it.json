@@ -1599,8 +1599,8 @@
       "deleteTopicTitle": "Eliminare l'argomento?",
       "deleteTopicBody": "Mera smette di usarlo per questo fatto e non lo suggerirà più. Si può ripristinare da Mostra meno di.",
       "topicsAuto": "Mera gestisce gli argomenti",
-      "feedLevelMedium": "Suggerimenti a priorità media e alta",
-      "feedLevelHigh": "Solo suggerimenti a priorità alta",
+      "feedLevelMedium": "Da medio in su",
+      "feedLevelHigh": "Da alto in su",
       "showMe": "Mostrami",
       "storyCount_many": "{{count}} storie"
     }

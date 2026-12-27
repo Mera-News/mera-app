@@ -1844,8 +1844,8 @@
       "deleteTopicTitle": "Dzēst tēmu?",
       "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par.",
       "topicsAuto": "Mera pārvalda tēmas",
-      "feedLevelMedium": "Vidējas un augstas prioritātes ieteikumi",
-      "feedLevelHigh": "Tikai augstas prioritātes ieteikumi",
+      "feedLevelMedium": "Vidēja un augstāka",
+      "feedLevelHigh": "Augsta un augstāka",
       "showMe": "Rādīt man"
     }
   },

@@ -188,3 +188,11 @@ it('a long label wraps in its row and grows with the text size; the pill stays p
     expect(row.props.numberOfLines).toBeUndefined();
     expect(row.props.maxFontSizeMultiplier).toBe(2);
 });
+
+// Jest lays nothing out: this only holds the rule that keeps a long label inside a narrow row.
+it('beside a title the button may get narrower, never lower than its touch height', async () => {
+    await render(<Host />);
+    const frame = StyleSheet.flatten(screen.getByTestId('chip-frame').props.style);
+    expect(frame.flexShrink).toBe(1);
+    expect(frame.minHeight).toBe(frame.height);
+});

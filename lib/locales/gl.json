@@ -1844,8 +1844,8 @@
       "deleteTopicTitle": "Eliminar o tema?",
       "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de.",
       "topicsAuto": "Mera xestiona os temas",
-      "feedLevelMedium": "Suxestións de prioridade media e alta",
-      "feedLevelHigh": "Só suxestións de prioridade alta",
+      "feedLevelMedium": "Media ou máis",
+      "feedLevelHigh": "Alta ou máis",
       "showMe": "Mostrarme"
     }
   },

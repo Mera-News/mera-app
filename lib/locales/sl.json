@@ -1894,8 +1894,8 @@
       "deleteTopicTitle": "Izbrišem temo?",
       "deleteTopicBody": "Mera je ne bo več uporabljala za to dejstvo in je ne bo več predlagala. Vrnete jo lahko prek Prikaži manj o.",
       "topicsAuto": "Mera upravlja teme",
-      "feedLevelMedium": "Predlogi s srednjo in visoko prioriteto",
-      "feedLevelHigh": "Samo predlogi z visoko prioriteto",
+      "feedLevelMedium": "Srednje in višje",
+      "feedLevelHigh": "Visoko in višje",
       "showMe": "Pokaži mi"
     }
   },

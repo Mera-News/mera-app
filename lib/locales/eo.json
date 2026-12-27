@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Ĉu forigi temon?",
       "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de.",
       "topicsAuto": "Mera administras temojn",
-      "feedLevelMedium": "Mezprioritataj kaj altprioritataj sugestoj",
-      "feedLevelHigh": "Nur altprioritataj sugestoj",
+      "feedLevelMedium": "Meza kaj pli alta",
+      "feedLevelHigh": "Alta kaj pli alta",
       "showMe": "Montru al mi"
     }
   },

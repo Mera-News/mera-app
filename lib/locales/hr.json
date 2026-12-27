@@ -1848,8 +1848,8 @@
       "deleteTopicTitle": "Izbrisati temu?",
       "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o.",
       "topicsAuto": "Mera upravlja temama",
-      "feedLevelMedium": "Prijedlozi srednjeg i visokog prioriteta",
-      "feedLevelHigh": "Samo prijedlozi visokog prioriteta",
+      "feedLevelMedium": "Srednja i više",
+      "feedLevelHigh": "Visoka i više",
       "showMe": "Prikaži mi"
     }
   },

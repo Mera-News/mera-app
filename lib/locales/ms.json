@@ -1760,8 +1760,8 @@
       "deleteTopicTitle": "Padam topik?",
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang.",
       "topicsAuto": "Mera mengurus topik",
-      "feedLevelMedium": "Cadangan keutamaan sederhana dan tinggi",
-      "feedLevelHigh": "Cadangan keutamaan tinggi sahaja",
+      "feedLevelMedium": "Sederhana ke atas",
+      "feedLevelHigh": "Tinggi ke atas",
       "showMe": "Tunjukkan"
     }
   },

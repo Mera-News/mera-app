@@ -1848,8 +1848,8 @@
       "deleteTopicTitle": "Ștergi subiectul?",
       "deleteTopicBody": "Mera nu-l mai folosește pentru acest fapt și nu-l va mai sugera. Îl poți readuce din Arată mai puțin din.",
       "topicsAuto": "Mera gestionează subiectele",
-      "feedLevelMedium": "Sugestii cu prioritate medie și mare",
-      "feedLevelHigh": "Doar sugestiile cu prioritate mare",
+      "feedLevelMedium": "Medie și peste",
+      "feedLevelHigh": "Ridicată și peste",
       "showMe": "Arată-mi"
     }
   },

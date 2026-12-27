@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Kas kustutada teema?",
       "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem.",
       "topicsAuto": "Mera haldab teemasid",
-      "feedLevelMedium": "Keskmise ja kõrge prioriteediga soovitused",
-      "feedLevelHigh": "Ainult kõrge prioriteediga soovitused",
+      "feedLevelMedium": "Vähemalt keskmine",
+      "feedLevelHigh": "Vähemalt kõrge",
       "showMe": "Näita"
     }
   },

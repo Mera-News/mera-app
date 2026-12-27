@@ -1561,8 +1561,8 @@
       "deleteTopicTitle": "Onderwerp verwijderen?",
       "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van.",
       "topicsAuto": "Mera beheert onderwerpen",
-      "feedLevelMedium": "Suggesties met gemiddelde en hoge prioriteit",
-      "feedLevelHigh": "Alleen suggesties met hoge prioriteit",
+      "feedLevelMedium": "Mid en hoger",
+      "feedLevelHigh": "Hoog en hoger",
       "showMe": "Toon"
     }
   },

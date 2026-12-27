@@ -1894,8 +1894,8 @@
       "deleteTopicTitle": "Ištrinti temą?",
       "deleteTopicBody": "Mera nebenaudos jos šiam faktui ir nebesiūlys jos dar kartą. Ją galite grąžinti skiltyje Rodyti mažiau apie.",
       "topicsAuto": "Mera tvarko temas",
-      "feedLevelMedium": "Vidutinio ir aukšto prioriteto pasiūlymai",
-      "feedLevelHigh": "Tik aukšto prioriteto pasiūlymai",
+      "feedLevelMedium": "Bent vidutinės",
+      "feedLevelHigh": "Bent aukštos",
       "showMe": "Rodyti man"
     }
   },

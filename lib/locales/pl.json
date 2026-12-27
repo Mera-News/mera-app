@@ -1655,8 +1655,8 @@
       "deleteTopicTitle": "Usunąć temat?",
       "deleteTopicBody": "Mera przestaje go używać przy tym fakcie i nie będzie go więcej podpowiadać. Można go przywrócić z Pokazuj mniej.",
       "topicsAuto": "Mera zarządza tematami",
-      "feedLevelMedium": "Sugestie o średnim i wysokim priorytecie",
-      "feedLevelHigh": "Tylko sugestie o wysokim priorytecie",
+      "feedLevelMedium": "Średnia i wyżej",
+      "feedLevelHigh": "Wysoka i wyżej",
       "showMe": "Pokaż mi"
     }
   },

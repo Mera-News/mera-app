@@ -1541,8 +1541,8 @@
       "deleteTopicTitle": "Xóa chủ đề?",
       "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về.",
       "topicsAuto": "Mera quản lý các chủ đề",
-      "feedLevelMedium": "Gợi ý ưu tiên trung bình và cao",
-      "feedLevelHigh": "Chỉ gợi ý ưu tiên cao",
+      "feedLevelMedium": "Trung bình trở lên",
+      "feedLevelHigh": "Cao trở lên",
       "showMe": "Hiển thị"
     }
   },

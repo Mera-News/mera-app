@@ -1,0 +1,482 @@
+{
+  "en": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Medium and up",
+        "feedLevelHigh": "High and up"
+      }
+    }
+  },
+  "af": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Med en hoër",
+        "feedLevelHigh": "Hoog en hoër"
+      }
+    }
+  },
+  "ar": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "متوسط فأعلى",
+        "feedLevelHigh": "مرتفع فأعلى"
+      }
+    }
+  },
+  "be": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Сярэдні і вышэй",
+        "feedLevelHigh": "Высокі і вышэй"
+      }
+    }
+  },
+  "bg": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Средно и повече",
+        "feedLevelHigh": "Високо и повече"
+      }
+    }
+  },
+  "bn": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "মাঝারি ও তার বেশি",
+        "feedLevelHigh": "উচ্চ ও তার বেশি"
+      }
+    }
+  },
+  "ca": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Mitjana o superior",
+        "feedLevelHigh": "Alta o superior"
+      }
+    }
+  },
+  "cs": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Střední a vyšší",
+        "feedLevelHigh": "Vysoká a vyšší"
+      }
+    }
+  },
+  "cy": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Canolig ac uwch",
+        "feedLevelHigh": "Uchel ac uwch"
+      }
+    }
+  },
+  "da": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Mellem og derover",
+        "feedLevelHigh": "Høj og derover"
+      }
+    }
+  },
+  "de": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Ab Mittel",
+        "feedLevelHigh": "Ab Hoch"
+      }
+    }
+  },
+  "el": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Μέτρια και πάνω",
+        "feedLevelHigh": "Υψηλή και πάνω"
+      }
+    }
+  },
+  "eo": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Meza kaj pli alta",
+        "feedLevelHigh": "Alta kaj pli alta"
+      }
+    }
+  },
+  "es": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Media o más",
+        "feedLevelHigh": "Alta o más"
+      }
+    }
+  },
+  "et": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Vähemalt keskmine",
+        "feedLevelHigh": "Vähemalt kõrge"
+      }
+    }
+  },
+  "fa": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "متوسط و بالاتر",
+        "feedLevelHigh": "زیاد و بالاتر"
+      }
+    }
+  },
+  "fi": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Vähintään keski",
+        "feedLevelHigh": "Vähintään korkea"
+      }
+    }
+  },
+  "fr": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Moyen et plus",
+        "feedLevelHigh": "Élevé et plus"
+      }
+    }
+  },
+  "ga": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Meán agus níos airde",
+        "feedLevelHigh": "Ard agus níos airde"
+      }
+    }
+  },
+  "gl": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Media ou máis",
+        "feedLevelHigh": "Alta ou máis"
+      }
+    }
+  },
+  "gu": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "મધ્યમ અને તેથી વધુ",
+        "feedLevelHigh": "ઊંચું અને તેથી વધુ"
+      }
+    }
+  },
+  "he": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "בינוני ומעלה",
+        "feedLevelHigh": "גבוה ומעלה"
+      }
+    }
+  },
+  "hi": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "मध्यम और उससे अधिक",
+        "feedLevelHigh": "उच्च और उससे अधिक"
+      }
+    }
+  },
+  "hr": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Srednja i više",
+        "feedLevelHigh": "Visoka i više"
+      }
+    }
+  },
+  "ht": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Omwen mwayen",
+        "feedLevelHigh": "Omwen wo"
+      }
+    }
+  },
+  "hu": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Legalább közepes",
+        "feedLevelHigh": "Legalább magas"
+      }
+    }
+  },
+  "id": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Minimal sedang",
+        "feedLevelHigh": "Minimal tinggi"
+      }
+    }
+  },
+  "is": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Miðlungs og hærra",
+        "feedLevelHigh": "Hátt og hærra"
+      }
+    }
+  },
+  "it": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Da medio in su",
+        "feedLevelHigh": "Da alto in su"
+      }
+    }
+  },
+  "ja": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "中以上",
+        "feedLevelHigh": "高以上"
+      }
+    }
+  },
+  "ka": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "მინიმუმ საშუალო",
+        "feedLevelHigh": "მინიმუმ მაღალი"
+      }
+    }
+  },
+  "kn": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "ಮಧ್ಯಮ ಮತ್ತು ಮೇಲ್ಪಟ್ಟು",
+        "feedLevelHigh": "ಹೆಚ್ಚು ಮತ್ತು ಮೇಲ್ಪಟ್ಟು"
+      }
+    }
+  },
+  "ko": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "중간 이상",
+        "feedLevelHigh": "높음 이상"
+      }
+    }
+  },
+  "lt": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Bent vidutinės",
+        "feedLevelHigh": "Bent aukštos"
+      }
+    }
+  },
+  "lv": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Vidēja un augstāka",
+        "feedLevelHigh": "Augsta un augstāka"
+      }
+    }
+  },
+  "mk": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Средна и повисока",
+        "feedLevelHigh": "Висока и повисока"
+      }
+    }
+  },
+  "mr": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "मध्यम आणि त्यावरील",
+        "feedLevelHigh": "उच्च आणि त्यावरील"
+      }
+    }
+  },
+  "ms": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Sederhana ke atas",
+        "feedLevelHigh": "Tinggi ke atas"
+      }
+    }
+  },
+  "mt": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Medju u ogħla",
+        "feedLevelHigh": "Għoli u ogħla"
+      }
+    }
+  },
+  "nl": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Mid en hoger",
+        "feedLevelHigh": "Hoog en hoger"
+      }
+    }
+  },
+  "no": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Minst middels",
+        "feedLevelHigh": "Minst høy"
+      }
+    }
+  },
+  "pl": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Średnia i wyżej",
+        "feedLevelHigh": "Wysoka i wyżej"
+      }
+    }
+  },
+  "pt-BR": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Média e acima",
+        "feedLevelHigh": "Alta e acima"
+      }
+    }
+  },
+  "ro": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Medie și peste",
+        "feedLevelHigh": "Ridicată și peste"
+      }
+    }
+  },
+  "ru": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Средняя и выше",
+        "feedLevelHigh": "Высокая и выше"
+      }
+    }
+  },
+  "sk": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Stredná a vyššia",
+        "feedLevelHigh": "Vysoká a vyššia"
+      }
+    }
+  },
+  "sl": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Srednje in višje",
+        "feedLevelHigh": "Visoko in višje"
+      }
+    }
+  },
+  "sq": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Mesatar dhe më lart",
+        "feedLevelHigh": "I lartë dhe më lart"
+      }
+    }
+  },
+  "sv": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Minst medel",
+        "feedLevelHigh": "Minst hög"
+      }
+    }
+  },
+  "sw": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Za wastani na zaidi",
+        "feedLevelHigh": "Za juu na zaidi"
+      }
+    }
+  },
+  "ta": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "நடுத்தரம், அதற்கு மேல்",
+        "feedLevelHigh": "உயர், அதற்கு மேல்"
+      }
+    }
+  },
+  "te": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "మధ్యస్థం మరియు ఆ పైన",
+        "feedLevelHigh": "అధికం మరియు ఆ పైన"
+      }
+    }
+  },
+  "th": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "กลางขึ้นไป",
+        "feedLevelHigh": "สูงขึ้นไป"
+      }
+    }
+  },
+  "tl": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Katamtaman o higit pa",
+        "feedLevelHigh": "Mataas o higit pa"
+      }
+    }
+  },
+  "tr": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Orta ve üzeri",
+        "feedLevelHigh": "Yüksek ve üzeri"
+      }
+    }
+  },
+  "uk": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Середня й вище",
+        "feedLevelHigh": "Висока й вище"
+      }
+    }
+  },
+  "ur": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "درمیانہ اور اس سے اوپر",
+        "feedLevelHigh": "زیادہ اور اس سے اوپر"
+      }
+    }
+  },
+  "vi": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "Trung bình trở lên",
+        "feedLevelHigh": "Cao trở lên"
+      }
+    }
+  },
+  "zh-CN": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "中及以上",
+        "feedLevelHigh": "高及以上"
+      }
+    }
+  },
+  "zh-TW": {
+    "facts": {
+      "page": {
+        "feedLevelMedium": "中以上",
+        "feedLevelHigh": "高以上"
+      }
+    }
+  }
+}

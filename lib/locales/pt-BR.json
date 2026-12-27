@@ -1599,8 +1599,8 @@
       "deleteTopicTitle": "Excluir tema?",
       "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de.",
       "topicsAuto": "A Mera gerencia os tópicos",
-      "feedLevelMedium": "Sugestões de prioridade média e alta",
-      "feedLevelHigh": "Somente sugestões de prioridade alta",
+      "feedLevelMedium": "Média e acima",
+      "feedLevelHigh": "Alta e acima",
       "showMe": "Mostrar",
       "storyCount_many": "{{count}} histórias"
     }

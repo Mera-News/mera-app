@@ -1561,8 +1561,8 @@
       "deleteTopicTitle": "Thema löschen?",
       "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen.",
       "topicsAuto": "Mera verwaltet die Themen",
-      "feedLevelMedium": "Vorschläge mit mittlerer und hoher Priorität",
-      "feedLevelHigh": "Nur Vorschläge mit hoher Priorität",
+      "feedLevelMedium": "Ab Mittel",
+      "feedLevelHigh": "Ab Hoch",
       "showMe": "Zeigen"
     }
   },

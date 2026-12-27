@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Eyða efni?",
       "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af.",
       "topicsAuto": "Mera stýrir efnisflokkum",
-      "feedLevelMedium": "Miðlungs og hár forgangur",
-      "feedLevelHigh": "Aðeins hár forgangur",
+      "feedLevelMedium": "Miðlungs og hærra",
+      "feedLevelHigh": "Hátt og hærra",
       "showMe": "Sýna mér"
     }
   },

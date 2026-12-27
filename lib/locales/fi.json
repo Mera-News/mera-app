@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Poistetaanko aihe?",
       "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta.",
       "topicsAuto": "Mera hallinnoi aiheita",
-      "feedLevelMedium": "Keskitason ja korkean prioriteetin ehdotukset",
-      "feedLevelHigh": "Vain korkean prioriteetin ehdotukset",
+      "feedLevelMedium": "Vähintään keski",
+      "feedLevelHigh": "Vähintään korkea",
       "showMe": "Näytä"
     }
   },

@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Burahin ang paksa?",
       "deleteTopicBody": "Titigil na ang Mera sa paggamit nito para sa fact na ito at hindi na ito imumungkahi. Maibabalik mo ito mula sa Ipakita nang mas kaunti ang.",
       "topicsAuto": "Pinamamahalaan ng Mera ang mga paksa",
-      "feedLevelMedium": "Katamtaman at mataas na priyoridad na mungkahi",
-      "feedLevelHigh": "Mataas na priyoridad na mungkahi lang",
+      "feedLevelMedium": "Katamtaman o higit pa",
+      "feedLevelHigh": "Mataas o higit pa",
       "showMe": "Ipakita sa akin"
     }
   },

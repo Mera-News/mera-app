@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Ta bort ämnet?",
       "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av.",
       "topicsAuto": "Mera hanterar ämnen",
-      "feedLevelMedium": "Medel- och högprioriterade förslag",
-      "feedLevelHigh": "Endast högprioriterade förslag",
+      "feedLevelMedium": "Minst medel",
+      "feedLevelHigh": "Minst hög",
       "showMe": "Visa mig"
     }
   },

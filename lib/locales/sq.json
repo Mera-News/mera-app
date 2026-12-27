@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Të fshihet tema?",
       "deleteTopicBody": "Mera pushon ta përdorë për këtë fakt dhe nuk do ta sugjerojë përsëri. Mund ta kthesh nga Shfaq më pak nga.",
       "topicsAuto": "Mera menaxhon temat",
-      "feedLevelMedium": "Sugjerimet me prioritet mesatar dhe të lartë",
-      "feedLevelHigh": "Vetëm sugjerimet me prioritet të lartë",
+      "feedLevelMedium": "Mesatar dhe më lart",
+      "feedLevelHigh": "I lartë dhe më lart",
       "showMe": "Shfaq"
     }
   },

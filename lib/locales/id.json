@@ -1538,8 +1538,8 @@
       "deleteTopicTitle": "Hapus topik?",
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit.",
       "topicsAuto": "Mera mengelola topik",
-      "feedLevelMedium": "Saran prioritas sedang dan tinggi",
-      "feedLevelHigh": "Hanya saran prioritas tinggi",
+      "feedLevelMedium": "Minimal sedang",
+      "feedLevelHigh": "Minimal tinggi",
       "showMe": "Tampilkan"
     }
   },

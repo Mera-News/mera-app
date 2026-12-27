@@ -1802,8 +1802,8 @@
       "deleteTopicTitle": "Slet emne?",
       "deleteTopicBody": "Mera holder op med at bruge det for dette faktum og foreslår det ikke igen. Du kan hente det tilbage under Vis mindre af.",
       "topicsAuto": "Mera administrerer emner",
-      "feedLevelMedium": "Forslag med mellem og høj prioritet",
-      "feedLevelHigh": "Kun forslag med høj prioritet",
+      "feedLevelMedium": "Mellem og derover",
+      "feedLevelHigh": "Høj og derover",
       "showMe": "Vis mig"
     }
   },
