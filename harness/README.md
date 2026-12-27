@@ -51,7 +51,7 @@ tab, then press the pill. Pushed screens inside a tab's stack: `/logged-in/app_c
 (One interest) and `/logged-in/app_container/you/<facts|locations|sources|hygiene-review|
 not-interested|activity|display|mera-protocol|notifications>` (that last one is notification
 SETTINGS; the inbox is the `notifications` page). Other header controls: `page-strip-search`
-(World), a page title's `?`, and World's Arrange overlay, opened by a LONG PRESS on a World pill
+(Stories), `explore-add` (Explore; then `explore-add-field`, `explore-add-done`), a page title's `?`, and World's Arrange overlay, opened by a LONG PRESS on a World pill
 (`arrange-cancel` / `arrange-save` / `arrange-chip-<pageId>`). There is no pen, quick-settings
 button or bell.
 

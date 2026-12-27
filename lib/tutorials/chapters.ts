@@ -49,10 +49,11 @@
 //     Chapter `feed` must not claim a story's age is visible on the Feed.
 //   • "Read" = opened, or ≥75% on screen for 1.5s
 //     (`components/custom/feed/use-visible-index.ts` DWELL_READ_SECONDS = 1.5).
-//   • Explore's pages (World, countries, followed publications) are added and
-//     ordered in the + chip's setup sheet
-//     (`components/custom/explore/ExploreSetupSheet.tsx`); a long press on a
-//     chip shows its x. Only Explore is arranged.
+//   • Explore's pages (World, countries, towns, publications) are
+//     added by the button at its top, which opens a field
+//     (`components/custom/explore/ExploreAdd.tsx`), and are ordered by dragging a
+//     chip; a long press on a chip shows its x. Only Explore is arranged.
+//     News search is on the Stories tab.
 //   • Source badges come from `publication_type` and there are exactly two:
 //     `government` → "Government source", `regulator` → "Official agency"
 //     (`components/custom/config-panel/SourcesL2PublicationList.tsx:55-72`).
@@ -372,6 +373,10 @@ export const TUTORIAL_CHAPTERS: readonly TutorialChapter[] = [
         visual: { placeholder: { kind: 'icon', name: 'notifications-off' } },
         hasAsk: true,
       },
+      {
+        id: 'search',
+        visual: { placeholder: { kind: 'icon', name: 'search' } },
+      },
     ],
   },
 
@@ -402,10 +407,6 @@ export const TUTORIAL_CHAPTERS: readonly TutorialChapter[] = [
           ],
           mustBeCorrect: true,
         },
-      },
-      {
-        id: 'search',
-        visual: { placeholder: { kind: 'icon', name: 'search' } },
       },
       {
         id: 'hide-a-chip',

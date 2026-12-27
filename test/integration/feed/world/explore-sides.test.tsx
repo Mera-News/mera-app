@@ -58,10 +58,6 @@ jest.mock('@/lib/explore/world-pages', () => {
 jest.mock('@/components/custom/explore/ScopeArticleList', () => () => null);
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
-jest.mock('@/components/custom/explore/ExploreSetupSheet', () => ({ side, visible }: any) => {
-    const { Text } = jest.requireActual('react-native');
-    return visible ? jest.requireActual('react').createElement(Text, { testID: 'sheet' }, side) : null;
-});
 jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => ({
     ArticleStandaloneCompactCard: ({ article }: any) => {
         const { Text } = jest.requireActual('react-native');
@@ -227,14 +223,10 @@ it('a link or shortcut to a publication opens its side, already open or not', as
     expect(isOpen('pub:a')).toBe(true);
 });
 
-it('with no publication: one button that opens the publication search; + follows the side', async () => {
+it('with no publication: one button that opens the publication field', async () => {
     await open();
     await press('publications');
     await fireEvent.press(await screen.findByTestId('explore-find-publication'));
-    expect(screen.getByTestId('sheet')).toHaveTextContent('publications');
+    expect(screen.getByTestId('explore-add-field').props.placeholder).toBe('Find a publication');
     expect(chips()).toEqual([]);
-    expect(sent).toEqual([]);
-    await press('places');
-    await fireEvent.press(screen.getByTestId('world-add-pages'));
-    expect(screen.getByTestId('sheet')).toHaveTextContent('places');
 });

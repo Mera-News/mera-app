@@ -1,19 +1,18 @@
 // The tab header: the page names as text tabs (17pt; the open page ink 600,
 // the others ink3), then the controls pinned outside the scroller.
 //
-//  - `title` (Stories, Settings: one page each): the tab's heading alone, no
-//    track.
+//  - `title` (Stories, Settings: one page each): the tab's heading, no track,
+//    and `trailing` at the row's end (Stories' search).
 //  - `segmented` (For you, Library): the shared `SegmentedControl` at its
 //    header size, centred in the MEASURED space the side slots leave (owner:
 //    the original pills, restored). All names show when they fit, else the
 //    selected one's; the fill rides the pager's `progress`.
 //  - `scroll` (Explore): TWO rows. The top row is the caller's (`top`: Explore's
-//    two sides and search); the pages sit below it as CHIPS (board
+//    two sides and its add button, or the add field); the pages sit below it as CHIPS (board
 //    35-app-world: 15pt on a 1pt line edge, the open one filled in ink; a
 //    country has its flag, a town a place glyph), never text tabs,
 //    in one scrolling row that fades by distance from either screen edge, per
-//    chip on the UI thread (no JS per scroll frame). A + chip ends the row
-//    (the setup sheet). A long press shows × on every removable chip and,
+//    chip on the UI thread (no JS per scroll frame). A long press shows × on every removable chip and,
 //    with `onReorder`, a grip on every chip (in its side padding, so no chip
 //    changes width), and lifts the held one to be dragged (use-chip-drag).
 //    `inlineRemove` (setup) puts that × inside each removable chip, always.
@@ -73,8 +72,6 @@ const PILL_FRAME_PAD = 5;
 const PILL_GAP = 6;
 /** A chip's 1pt edge, drawn outside its own box. */
 const CHIP_EDGE_PX = 1;
-/** The + chip's touch grows to 44pt across (it is 34pt). */
-const ADD_HIT_SLOP = { left: 5, right: 5 };
 /** Setup: tabs that arrive together come in one after another. */
 const ARRIVE_STEP_MS = 100;
 /** The inline ×'s touch width: the chip's end pad, the glyph and the gap before it. */
@@ -121,7 +118,7 @@ interface PageStripProps {
   readonly mirrored?: boolean;
   /** Drawn in a 44pt frame at the row's start (the Feed's status icon). */
   readonly leading?: React.ReactNode;
-  /** Segmented rows: a control at the row's end (the Feed's bell), balanced by an empty slot at the start. */
+  /** A control at the row's end (the Feed's bell). Segmented rows balance it with an empty slot at the start. */
   readonly trailing?: React.ReactNode;
   /** A long press on a chip (Explore: remove mode on). */
   readonly onLongPressPill?: (id: PageId) => void;
@@ -131,11 +128,9 @@ interface PageStripProps {
   readonly onRemovePill?: (id: PageId) => void;
   /** Explore: a held chip can be dragged; called with the new order on the drop. */
   readonly onReorder?: (ids: PageId[]) => void;
-  /** Explore: the + chip after the last chip (opens the setup sheet). */
-  readonly onAdd?: () => void;
   /** Setup: every removable chip carries × after its name, always. */
   readonly inlineRemove?: boolean;
-  /** The top row and + are drawn only: not pressable, not read. */
+  /** The top row is drawn only: not pressable, not read. */
   readonly picture?: boolean;
 }
 
@@ -187,36 +182,6 @@ function useEdgeFade(fade: RowFade | undefined) {
   });
   return { x, w, fadeStyle };
 }
-
-/** Explore's + chip: the last item of the row, opening the setup sheet, in
- *  the chips' look and EXACTLY their size and frame (so it centres with
- *  them); hitSlop makes its touch 44pt wide. */
-const AddChip: React.FC<{ readonly onPress: () => void; readonly fade?: RowFade }> = ({ onPress, fade }) => {
-  const { t } = useTranslation();
-  const colors = useColors();
-  const { x, w, fadeStyle } = useEdgeFade(fade);
-  return (
-    <Animated.View
-      style={[styles.addFrame, fade ? fadeStyle : null]}
-      onLayout={(e) => {
-        x.value = e.nativeEvent.layout.x;
-        w.value = e.nativeEvent.layout.width;
-      }}
-    >
-      <View pointerEvents="none" {...GLYPH_HIDDEN} style={[styles.addCircle, { borderColor: colors.line }]}>
-        <MaterialIcons name="add" size={20} color={colors.ink} />
-      </View>
-      <Pressable
-        onPress={onPress}
-        hitSlop={ADD_HIT_SLOP}
-        style={StyleSheet.absoluteFill}
-        accessibilityRole="button"
-        accessibilityLabel={t('explore.addPagesA11y')}
-        testID="world-add-pages"
-      />
-    </Animated.View>
-  );
-};
 
 /** One pill. Its own component, keyed by page id, so the page's dot hook is
  *  called in a stable place however the pages are reordered. */
@@ -390,7 +355,7 @@ const Pill: React.FC<PillProps> = ({
   );
 };
 
-/** Explore's search, the `trailing` of its top row. */
+/** News search, the `trailing` of Stories' heading. */
 export const SearchButton: React.FC<{ readonly onPress: () => void }> = ({ onPress }) => {
   const { t } = useTranslation();
   return <RingButton icon="search" onPress={onPress} label={t('world.search.placeholder')} testID="page-strip-search" />;
@@ -411,7 +376,6 @@ const PageStrip: React.FC<PageStripProps> = ({
   removable,
   onRemovePill,
   onReorder,
-  onAdd,
   progress,
   fullWidth = false,
   mirrored = false,
@@ -541,6 +505,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         >
           {title ?? tabLabel}
         </Text>
+        {trailing ? <View style={[styles.sideSlot, styles.atEnd]}>{trailing}</View> : null}
       </View>
     );
   }
@@ -556,9 +521,6 @@ const PageStrip: React.FC<PageStripProps> = ({
         testID="page-strip-pills"
       >
         {pills}
-        {onAdd ? (
-          drawn ? <View {...drawn}><AddChip onPress={onAdd} fade={fade} /></View> : <AddChip onPress={onAdd} fade={fade} />
-        ) : null}
         {heldId ? (
           <Animated.View pointerEvents="none" {...GLYPH_HIDDEN} style={[styles.held, chipDrag.heldStyle]}>
             {pillFor(heldId, ids.indexOf(heldId), 'held')}
@@ -656,6 +618,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   sideSlot: { width: SIDE_SLOT, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
+  atEnd: { marginStart: 'auto' },
   fullBleed: { marginHorizontal: -HEADER_SIDE_PAD },
   rowPad: { paddingHorizontal: ROW_START },
   trackSpace: { flex: 1, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
@@ -686,17 +649,6 @@ const styles = StyleSheet.create({
   widthReserve: { fontWeight: '600', height: 0, opacity: 0, overflow: 'hidden' },
   flag: { fontSize: 13, lineHeight: 18 },
   dot: { width: 7, height: 7, borderRadius: 4, marginLeft: -2 },
-  // The pills' frame: 34 visible plus 5 above and below.
-  addFrame: { paddingVertical: PILL_FRAME_PAD },
-  // A chip's size: 34pt plus its 1pt edge.
-  addCircle: {
-    width: PILL_HEIGHT + 2 * CHIP_EDGE_PX,
-    height: PILL_HEIGHT + 2 * CHIP_EDGE_PX,
-    borderRadius: (PILL_HEIGHT + 2 * CHIP_EDGE_PX) / 2,
-    borderWidth: CHIP_EDGE_PX,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   // The × badge on a chip's top end corner, inside the frame's 5pt pad.
   removeX: {
     position: 'absolute',

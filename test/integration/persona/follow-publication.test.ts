@@ -8,7 +8,6 @@ import {
     removeExplorePageWithUndo,
     unfollowPublication,
 } from '@/components/custom/publication-preferences/follow-publication';
-import { commitExploreDraft, initialDraft, removePage } from '@/components/custom/explore/explore-setup-draft';
 import { getPreferenceKind, setPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
 import { findByPublisherId, upsertSubscription } from '@/lib/database/services/user-publication-subscription-service';
@@ -141,20 +140,6 @@ describe('follow and unfollow a publication', () => {
         await toast.mock.calls[0][0].onUndo();
         expect(usePageOrderStore.getState().stored).toEqual(shown);
         toast.mockRestore();
-    });
-
-    it("the sheet's minus and + change tabs only, never a star", async () => {
-        await setPreferenceKind('Der Spiegel', 'boost');
-        await tabService.addPublicationTab(PUB);
-        const page = { kind: 'publication' as const, id: 'pub:pub-1' as const, label: 'Der Spiegel', pub: PUB };
-        const draft = removePage(initialDraft([page]), page.id);
-        const writes = { ...ports(), removePlace: jest.fn(), addPlace: jest.fn(), addTab: tabService.addPublicationTab, removeTab: tabService.removePublicationTab, saveOrder: jest.fn() };
-        await commitExploreDraft(draft, writes);
-        expect(await tabIds()).toEqual([]);
-        expect(await getPreferenceKind('Der Spiegel')).toBe('boost');
-        await commitExploreDraft({ initial: [], pages: [{ ...page, id: 'pub:pub-2', pub: other }] }, writes);
-        expect(await tabIds()).toEqual(['pub-2']);
-        expect(await getPreferenceKind('NOS')).toBe('none');
     });
 
     it('Undo keeps a reorder made while the toast was up', async () => {

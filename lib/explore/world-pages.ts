@@ -19,7 +19,7 @@
 // Origin decides what removing a page does:
 //   place  : a location's country. Removing HIDES it (suppress); the place and its
 //            geo signal stay.
-//   browse : added from Explore's setup sheet or Sources. Removing deletes it from the browse
+//   browse : added in Explore or Sources. Removing deletes it from the browse
 //            set; nothing sits underneath it.
 // A country that is both reads as `place`, the representation the page carries.
 

@@ -126,6 +126,18 @@ export function withSideOrder(stored: readonly string[] | null, side: ExploreSid
   return side === 'places' ? [...own, ...other] : [...other, ...own];
 }
 
+/** `ids` with the stored town tabs they lack, each after the page it followed: with town tabs off the
+ *  screen has none, and a saved order must not forget where they were. */
+export function withStoredTowns(stored: readonly string[], ids: readonly string[]): string[] {
+  const out = [...ids];
+  stored.forEach((id, i) => {
+    if (!id.startsWith('place:') || out.includes(id)) return;
+    const before = stored.slice(0, i).reverse().find((other) => out.includes(other));
+    out.splice(before ? out.indexOf(before) + 1 : 0, 0, id);
+  });
+  return out;
+}
+
 /** Move the item at `from` to position `to`. */
 export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
   if (from === to || from < 0 || from >= list.length) return [...list];
@@ -184,7 +196,7 @@ export function loadPageOrders(): Promise<void> {
   return loadPromise;
 }
 
-/** Save World's order (the Explore setup sheet's Done, a dragged tab, a chip's ×). Optimistic: the store
+/** Save World's order (a tab added in Explore, a dragged tab, a chip's ×). Optimistic: the store
  *  updates at once and the row is written in the background. */
 export function setWorldPageOrder(ids: readonly string[]): void {
   const next = [...new Set(ids)];

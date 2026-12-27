@@ -1,7 +1,6 @@
 // The outlets the "I read" step offers as masthead rows: up to 8 news publications then up to 4
 // government ones from the home country picked in the country step, starred and app-language ones
-// first (Mera News translates the rest). Nothing is stored; a resume rebuilds it. `orderOutlets` is
-// Explore's suggestions, which stay in the app language.
+// first (Mera News translates the rest). Nothing is stored; a resume rebuilds it.
 import { useEffect, useMemo, useState } from 'react';
 
 import {
@@ -20,7 +19,6 @@ import { useAppLanguage } from '@/lib/stores/app-language-store';
 
 import { useOnReconnect } from './use-on-reconnect';
 
-export const OUTLET_CAP = 12;
 const NEWS_CAP = 8;
 const GOVERNMENT_CAP = 4;
 // shortcut: one A to Z page. A country with more publishers (US, ~2000) is picked from its first 300
@@ -42,31 +40,6 @@ const publishesIn = (p: NewsPublisher, languageBase: string | null) =>
       baseLang(s.feed_language_code ?? s.detected_language_code) === languageBase ||
       baseLang(s.detected_language_code) === languageBase,
   );
-
-/** (1) the seen publishers that resolve to a known publisher, then (2) the country fill, no duplicates, capped. */
-export function orderOutlets(
-  names: readonly string[],
-  known: ReadonlyMap<string, Outlet>,
-  fill: readonly NewsPublisher[],
-  languageBase: string | null,
-): Outlet[] {
-  const out: Outlet[] = [];
-  const ids = new Set<string>();
-  const keys = new Set<string>();
-  const add = (o: Outlet) => {
-    const key = normalizePrefName(o.name);
-    if (ids.has(o.id) || keys.has(key)) return;
-    ids.add(o.id);
-    keys.add(key);
-    out.push(o);
-  };
-  for (const name of names) {
-    const o = known.get(normalizePrefName(name));
-    if (o) add(o);
-  }
-  for (const p of fill) if (publishesIn(p, languageBase)) add(outletOf(p));
-  return out.slice(0, OUTLET_CAP);
-}
 
 const isGovernment = (p: NewsPublisher) => {
     const type = p.publicationSources.find((s) => s.publication_type)?.publication_type;

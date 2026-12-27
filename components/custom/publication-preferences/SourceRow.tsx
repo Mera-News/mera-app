@@ -3,12 +3,11 @@
 // name, since publishers in different countries can share a name. In onboarding (no `onPress`) a tap
 // anywhere on the row stars or unstars it. In Sources the body opens the publication page and the controls
 // (Subscribed badge, star, Not preferred, or a stored country's ×) are SIBLINGS of the body, because
-// VoiceOver cannot reach a button nested in a row. The Explore setup sheet adds three looks: a country's flag
-// before its name, a drag grip at the start (`leading`, decorative; VoiceOver moves the row with its
-// earlier/later actions), and a + (`onAdd`) or a red minus (`removeLook: 'minus'`) at the end.
+// VoiceOver cannot reach a button nested in a row. A town row in setup
+// and Explore's add list is this row with its name kept on the phone, and a check once it has a tab.
 import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type AccessibilityActionEvent, type AccessibilityActionInfo } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import TapPressable from '@/components/custom/cards/TapPressable';
@@ -48,17 +47,8 @@ export interface SourceRowProps {
     readonly onRemove?: (shownAs: string) => void;
     /** Opens the page. Absent (onboarding): a row tap stars it. */
     readonly onPress?: () => void;
-    /** A country row: its flag before the name. */
-    readonly flagAlpha2?: string | null;
-    /** Drawn before the name, decorative (the sheet's drag grip). */
-    readonly leading?: React.ReactNode;
-    /** A + at the end (a country suggestion). */
-    readonly onAdd?: (shownAs: string) => void;
-    /** `onRemove`'s look: the stored country's × (default) or the sheet's red minus. */
-    readonly removeLook?: 'x' | 'minus';
-    /** VoiceOver actions on the row's name (the sheet's earlier/later). */
-    readonly accessibilityActions?: readonly AccessibilityActionInfo[];
-    readonly onAccessibilityAction?: (e: AccessibilityActionEvent) => void;
+    /** It has a tab already: a check at the end. */
+    readonly checked?: boolean;
     readonly testID: string;
     /** Show `rawName` as written: a name looked up for display is sent to the server. */
     readonly verbatim?: boolean;
@@ -98,12 +88,7 @@ export default function SourceRow({
     onNotPreferred,
     onRemove,
     onPress,
-    flagAlpha2,
-    leading,
-    onAdd,
-    removeLook = 'x',
-    accessibilityActions,
-    onAccessibilityAction,
+    checked = false,
     testID,
     maxScale,
 }: SourceRowProps) {
@@ -117,10 +102,8 @@ export default function SourceRow({
         <MaterialIcons name={lit ? 'star' : 'star-border'} size={STAR} color={inheritedFrom ? c.ink3 : starred ? c.accentMark : c.ink3} />
     );
     const frame = [styles.row, { borderBottomColor: c.line, flexDirection: dir.row }];
-    const flag = flagAlpha2 ? flagForAlpha2(flagAlpha2) : '';
     const title = (
         <Text style={[styles.name, country ? styles.fixed : null, { color: notPreferred ? c.ink3 : c.ink }, dir.text]} numberOfLines={1} maxFontSizeMultiplier={maxScale}>
-            {flag ? `${flag} ` : ''}
             {shown}
         </Text>
     );
@@ -135,8 +118,6 @@ export default function SourceRow({
         title
     );
     const named = country ? `${shown}, ${country.name}` : shown;
-    // A town's + and minus say which town: two can share a name.
-    const controlName = verbatim ? named : shown;
 
     if (!onPress && onStar) {
         return (
@@ -149,7 +130,6 @@ export default function SourceRow({
                 accessibilityState={{ selected: starred, disabled: busy }}
                 style={frame}
             >
-                {leading}
                 {name}
                 <View {...DECORATIVE_ICON_A11Y} testID={`${testID}-star`}>
                     {starIcon}
@@ -167,7 +147,6 @@ export default function SourceRow({
         .join(', ');
     return (
         <View style={frame} testID={`${testID}-frame`}>
-            {leading}
             <View style={styles.flex}>
                 {onPress ? (
                     <>
@@ -182,19 +161,16 @@ export default function SourceRow({
                             onPressOut={() => setPressed(false)}
                             accessibilityRole="button"
                             accessibilityLabel={bodyLabel}
-                            accessibilityActions={accessibilityActions}
-                            onAccessibilityAction={onAccessibilityAction}
+                            accessibilityState={checked ? { selected: true } : undefined}
                             style={StyleSheet.absoluteFill}
                         />
                     </>
                 ) : (
-                    // No page to open (the sheet's rows): the name is plain text for VoiceOver.
+                    // No page to open: the name is plain text for VoiceOver.
                     <View
                         style={styles.body}
                         accessible
                         accessibilityLabel={bodyLabel}
-                        accessibilityActions={accessibilityActions}
-                        onAccessibilityAction={onAccessibilityAction}
                         testID={testID}
                     >
                         {name}
@@ -232,29 +208,15 @@ export default function SourceRow({
             {onRemove ? (
                 <RowControl
                     testID={`${testID}-remove`}
-                    label={removeLook === 'minus' ? t('nav.arrange.removeA11y', { name: controlName }) : t('you.fact.places.remove', { place: shown })}
+                    label={t('you.fact.places.remove', { place: shown })}
                     selected={false}
                     busy={busy}
                     onPress={() => onRemove(shown)}
                 >
-                    {removeLook === 'minus' ? (
-                        <MaterialIcons name="remove-circle" size={ICON} color={c.negative} />
-                    ) : (
-                        <MaterialIcons name="close" size={ICON} color={c.ink2} />
-                    )}
+                    <MaterialIcons name="close" size={ICON} color={c.ink2} />
                 </RowControl>
             ) : null}
-            {onAdd ? (
-                <RowControl
-                    testID={`${testID}-add`}
-                    label={t('nav.arrange.addA11y', { name: controlName })}
-                    selected={false}
-                    busy={busy}
-                    onPress={() => onAdd(shown)}
-                >
-                    <MaterialIcons name="add" size={STAR} color={c.ink} />
-                </RowControl>
-            ) : null}
+            {checked ? <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={ICON} color={c.ink} /> : null}
         </View>
     );
 }

@@ -1,6 +1,6 @@
 // Explore while its tabs load, and a tab's × then Undo, through WorldPages. Real: WorldPages, useExplorePages,
-// the tabs row and the page order on the in-memory DB. Faked at the edges: the pager (+ and × as buttons),
-// the lists, the sheet, the country pages, and the moment the tabs row is first read.
+// the tabs row and the page order on the in-memory DB. Faked at the edges: the pager (× as a button),
+// the lists, the switch, the country pages, and the moment the tabs row is first read.
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
@@ -41,15 +41,17 @@ jest.mock('@/components/custom/explore/PublicationArticleList', () => ({
     },
     CountryLatestList: () => null,
 }));
-jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => {
-    const { View } = jest.requireActual('react-native');
-    return jest.requireActual('react').createElement(View, { testID: 'sheet' });
-});
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
 jest.mock('@/components/custom/explore/AllPublicationsList', () => () => null);
-jest.mock('@/components/custom/explore/ExploreSides', () => ({ onSelect }: any) => {
+jest.mock('@/components/custom/explore/ExploreSides', () => ({ onSelect, onAdd }: any) => {
+    const R = jest.requireActual('react');
     const { Pressable } = jest.requireActual('react-native');
-    return jest.requireActual('react').createElement(Pressable, { testID: 'page-pill-publications', onPress: () => onSelect('publications') });
+    return R.createElement(
+        R.Fragment,
+        null,
+        R.createElement(Pressable, { testID: 'page-pill-publications', onPress: () => onSelect('publications') }),
+        R.createElement(Pressable, { testID: 'explore-add', onPress: onAdd }),
+    );
 });
 jest.mock('@/components/custom/nav/PageStrip', () => ({ __esModule: true, default: () => null, HEADER_SIDE_PAD: 0 }));
 jest.mock('@/components/custom/nav/TabPages', () => {
@@ -57,12 +59,11 @@ jest.mock('@/components/custom/nav/TabPages', () => {
     const { View, Pressable } = jest.requireActual('react-native');
     return {
         __esModule: true,
-        default: ({ pages, renderPage, onAddPages, onRemovePage, top }: any) =>
+        default: ({ pages, renderPage, onRemovePage, top }: any) =>
             R.createElement(
                 View,
                 null,
                 top,
-                R.createElement(Pressable, { testID: 'add', onPress: onAddPages }),
                 ...pages.map((p: any) =>
                     R.createElement(
                         View,
@@ -90,10 +91,10 @@ it('waits for the tabs, then × and Undo leave the order as it was shown', async
     await addPublicationTab({ publisherId: 'b', rawName: 'Bravo' });
     const view = await render(<WorldPages />);
 
-    // Not read yet: nothing loads as loaded, and the + stays shut (a draft now would save no tabs).
+    // Not read yet: nothing loads as loaded, and nothing can be added (an order saved now would hold no tabs).
     expect(mockLists['country:NLD'].enabled).toBe(false);
-    await fireEvent.press(screen.getByTestId('add'));
-    expect(screen.queryByTestId('sheet')).toBeNull();
+    await fireEvent.press(screen.getByTestId('explore-add'));
+    expect(screen.queryByTestId('explore-add-field')).toBeNull();
 
     mockRead = true;
     await view.rerender(<WorldPages />);
@@ -102,8 +103,8 @@ it('waits for the tabs, then × and Undo leave the order as it was shown', async
     await waitFor(() => expect(mockLists.a).toBeDefined());
     // No names known: the list still gets the tab's own name.
     expect(mockLists.a.sourceNames).toEqual(['Alpha']);
-    await fireEvent.press(screen.getByTestId('add'));
-    expect(screen.getByTestId('sheet')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('explore-add'));
+    expect(screen.getByTestId('explore-add-field')).toBeTruthy();
 
     const toast = jest.spyOn(toastManager, 'showUndoToast').mockImplementation(() => undefined);
     await act(async () => {

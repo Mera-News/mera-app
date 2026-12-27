@@ -1,14 +1,16 @@
-// The top row of Explore: For you's switch (the segmented `PageStrip`) between its two sides, and search.
+// The top row of Explore: For you's switch (the segmented `PageStrip`) between its two sides, and the button that
+// adds a tab to the open one.
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { PageId } from '@/components/custom/nav/page-registry';
-import PageStrip, { SearchButton } from '@/components/custom/nav/PageStrip';
+import { RingButton } from '@/components/custom/nav/HelpButton';
+import PageStrip from '@/components/custom/nav/PageStrip';
 import type { ExploreSide } from '@/lib/navigation/page-order';
 
 const SIDES = [
-    { id: 'places', icon: 'place' },
-    { id: 'publications', icon: 'newspaper' },
+    { id: 'places', icon: 'place', add: 'explore.addPlace' },
+    { id: 'publications', icon: 'newspaper', add: 'explore.addPublication' },
 ] as const;
 
 // The strip is typed by page id; here its two ids are the sides.
@@ -17,13 +19,14 @@ const asPageId = (side: ExploreSide) => side as string as PageId;
 export default function ExploreSides({
     side,
     onSelect,
-    onSearch,
+    onAdd,
 }: {
     readonly side: ExploreSide;
     readonly onSelect: (side: ExploreSide) => void;
-    readonly onSearch: () => void;
+    readonly onAdd: () => void;
 }) {
     const { t } = useTranslation();
+    const open = SIDES.find((s) => s.id === side)!;
     return (
         <PageStrip
             variant="segmented"
@@ -31,7 +34,7 @@ export default function ExploreSides({
             pages={SIDES.map(({ id, icon }) => ({ id: asPageId(id), label: t(`explore.sides.${id}`), icon }))}
             activeId={asPageId(side)}
             onSelect={(id) => onSelect(id as string as ExploreSide)}
-            trailing={<SearchButton onPress={onSearch} />}
+            trailing={<RingButton icon={open.icon} plus label={t(open.add)} onPress={onAdd} testID="explore-add" />}
         />
     );
 }

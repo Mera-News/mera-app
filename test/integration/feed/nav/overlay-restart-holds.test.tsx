@@ -3,7 +3,7 @@ import { renderHook } from '@testing-library/react-native';
 
 import { __resetAppRestartForTests, activeHolds, useRestartHold } from '@/lib/app-restart';
 
-// ExploreSetupSheet and InlineChoiceChip each call exactly this hook with these labels; rendering either
+// ExploreAdd and InlineChoiceChip each call exactly this hook with these labels; rendering either
 // needs the whole gesture/animation stack, so the contract under test is the hold's lifecycle plus the
 // labels the source declares.
 import fs from 'fs';
@@ -14,12 +14,12 @@ const src = (f: string) => fs.readFileSync(path.join(__dirname, '../../../../com
 describe('overlay restart holds', () => {
   beforeEach(() => __resetAppRestartForTests());
 
-  it('ExploreSetupSheet and InlineChoiceChip declare their holds', () => {
-    expect(src('explore/ExploreSetupSheet.tsx')).toContain("useRestartHold(visible, 'explore-setup', 'auto')");
+  it('ExploreAdd and InlineChoiceChip declare their holds', () => {
+    expect(src('explore/ExploreAdd.tsx')).toContain("useRestartHold(true, 'explore-add', 'auto')");
     expect(src('nav/InlineChoiceChip.tsx')).toContain("useRestartHold(isOpen, 'overlay:sheet', 'auto')");
   });
 
-  it.each([['explore-setup'], ['overlay:sheet']])('%s is held while open, gone after close and unmount', async (label) => {
+  it.each([['explore-add'], ['overlay:sheet']])('%s is held while open, gone after close and unmount', async (label) => {
     const h = await renderHook(({ open }: { open: boolean }) => useRestartHold(open, label, 'auto'), {
       initialProps: { open: true },
     });

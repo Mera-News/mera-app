@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import PageStrip, { HEADER_SIDE_PAD, HEADER_TOP_PAD } from '@/components/custom/nav/PageStrip';
+import PageStrip, { HEADER_SIDE_PAD, HEADER_TOP_PAD, SearchButton } from '@/components/custom/nav/PageStrip';
 import TrackedStoriesScreen from '@/components/custom/tracked-stories/TrackedStoriesScreen';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -25,7 +25,7 @@ export default function StoriesPagePicture() {
             testID="setup-stories-picture"
         >
             <View style={styles.header}>
-                <PageStrip variant="title" tabLabel={title} title={title} pages={[]} activeId="stories" onSelect={noop} />
+                <PageStrip variant="title" tabLabel={title} title={title} pages={[]} activeId="stories" onSelect={noop} trailing={<SearchButton onPress={noop} />} />
             </View>
             <TrackedStoriesScreen active={false} inSetup />
         </View>

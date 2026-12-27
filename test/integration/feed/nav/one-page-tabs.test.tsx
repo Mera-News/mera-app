@@ -1,7 +1,7 @@
 // Stories and Settings are one page each: TabPages draws the tab's heading (PageStrip's `title`
 // variant), never a segmented track. TabPages and PageStrip are real; the pager, the collapsing
 // header and the pages' own screens are faked.
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -9,7 +9,9 @@ import StoriesPages from '@/components/custom/tracked-stories/StoriesPages';
 import { YouPages } from '@/components/custom/you/YouPages';
 import { resetPendingPage } from '@/components/custom/nav/navigate-to-page';
 
+const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
+  router: { push: (href: string) => mockPush(href) },
   useIsFocused: () => true,
   useFocusEffect: () => undefined,
   useNavigation: () => ({ isFocused: () => true }),
@@ -64,4 +66,13 @@ it('keeps the heading below the clock when the tab first reports no insets', asy
   let node = getByTestId('page-strip-title').parent;
   while (node && StyleSheet.flatten(node.props.style)?.paddingTop === undefined) node = node.parent;
   expect(StyleSheet.flatten(node!.props.style).paddingTop).toBeGreaterThanOrEqual(62);
+});
+
+it('Stories carries the news search in its corner, Settings does not', async () => {
+  const settings = await render(<YouPages />);
+  expect(settings.queryByTestId('page-strip-search')).toBeNull();
+  await settings.unmount();
+  const { getByTestId } = await render(<StoriesPages />);
+  await fireEvent.press(getByTestId('page-strip-search'));
+  expect(mockPush).toHaveBeenCalledWith('/logged-in/search');
 });

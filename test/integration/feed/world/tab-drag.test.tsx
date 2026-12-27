@@ -75,7 +75,6 @@ jest.mock('@/components/custom/explore/ScopeArticleList', () => {
     };
 });
 jest.mock('@/components/custom/explore/PublicationArticleList', () => ({ __esModule: true, default: () => null, CountryLatestList: () => null }));
-jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => null);
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
 
 import { WorldPages } from '@/components/custom/world/WorldPages';

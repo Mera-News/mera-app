@@ -72,11 +72,12 @@ export interface TabPagesProps {
   readonly onRemovePage?: (id: PageId) => void;
   /** Explore: a held chip can be dragged; called with the new order on the drop. */
   readonly onReorderPages?: (ids: PageId[]) => void;
-  /** Explore: the + chip after the last chip (opens the setup sheet). */
-  readonly onAddPages?: () => void;
+  /** Explore, while its add field stands in `top`: its matches, drawn from the header's bottom edge. A tap on
+   *  the page, another group and leaving the tab all call `onClose`. */
+  readonly adding?: { readonly onClose: () => void; readonly list: (headerHeight: number) => React.ReactNode };
   /** Drawn at the header row's start (the Feed's View chip). */
   readonly leading?: React.ReactNode;
-  /** Drawn at the header row's end, balanced by an empty slot at the start. */
+  /** Drawn at the header row's end; a track is balanced by an empty slot at the start. */
   readonly trailing?: React.ReactNode;
   /** Drawn along the header's bottom edge, full width, over its last points:
    *  never part of the measured header height (the Feed's scoring progress). */

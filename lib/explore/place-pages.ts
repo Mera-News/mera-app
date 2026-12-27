@@ -17,7 +17,6 @@ import {
     type ExplorePlace,
 } from '@/lib/explore/browse-places';
 import logger from '@/lib/logger';
-import { blocByName, countryFromName } from '@/lib/news-harness/persona-management/fact-places';
 import { searchPlaces } from '@/lib/place-service';
 
 const NONE: readonly ExplorePlace[] = [];
@@ -131,10 +130,7 @@ const toPlace = (row: { countryCode: string; region?: string | null; city: strin
     normalized: row.normalized,
 });
 
-/** Towns for what was typed, one per page id, never one that is its country. A failed search finds none. */
-export const searchTowns = async (query: string): Promise<ExplorePlace[]> => (await searchTownsResult(query)) ?? [];
-
-/** The same, with null for a failed search. */
+/** Towns for what was typed, one per page id, never one that is its country. Null for a failed search. */
 export async function searchTownsResult(query: string): Promise<ExplorePlace[] | null> {
     const result = await searchPlaces(query);
     if (!result.ok) return null;
@@ -144,45 +140,4 @@ export async function searchTownsResult(query: string): Promise<ExplorePlace[] |
         if (!isCountryItself(place)) towns.set(explorePlaceId(place), place);
     }
     return [...towns.values()];
-}
-
-/** A town of the reader's Places, not yet matched to the place list. */
-export interface OwnTown {
-    readonly countryCode: string;
-    readonly region: string | null;
-    readonly city: string;
-}
-
-/** "Lives in <area>, <town>, <country>": the town, read on the phone. The app's own writer also ends a
- *  statement with the bloc, and then puts the province before the country. Null for any other wording.
- *  shortcut: the words alone cannot tell a town from a province; a wrong guess finds no town on the tap. */
-export function townOfHome(statement: string): OwnTown | null {
-    const said = /^\s*(?:lives in|has a second home in)\s+(.+?)[.\s]*$/i.exec(statement);
-    if (!said) return null;
-    const parts = said[1].split(',').map((p) => p.trim());
-    const withBloc = parts.length > 1 && !!blocByName(parts[parts.length - 1]);
-    if (withBloc) parts.pop();
-    const countryCode = countryFromName((parts.pop() ?? '').replace(/^the\s+/i, ''));
-    if (!countryCode || parts.length === 0 || parts.length > 3 || parts.some((p) => !p || /[()\d]/.test(p))) return null;
-    const last = parts[parts.length - 1];
-    return withBloc && parts.length > 1
-        ? { countryCode, region: last, city: parts[parts.length - 2] }
-        : { countryCode, region: null, city: last };
-}
-
-/** The place list's row for the reader's town: the same name, country and, if known, province. Sends the
- *  town's name; call it on a tap only. 'none': no such row. */
-export async function findTown(town: OwnTown): Promise<ExplorePlace | 'none' | 'failed'> {
-    const result = await searchPlaces(town.city);
-    if (!result.ok) return 'failed';
-    const name = foldedName(town.city);
-    const region = namedRegion(town.region);
-    const near = result.places.filter(
-        (p) => p.countryCode === town.countryCode && (!region || foldedName(p.region ?? '') === foldedName(region)),
-    );
-    // A second name counts only when it is not the province's: "Washington" must not add Seattle.
-    const row =
-        near.find((p) => [p.city, p.normalized].some((n) => foldedName(n) === name)) ??
-        near.find((p) => foldedName(p.region ?? '') !== name && p.search_keys?.some((n) => foldedName(n) === name));
-    return row ? toPlace(row) : 'none';
 }

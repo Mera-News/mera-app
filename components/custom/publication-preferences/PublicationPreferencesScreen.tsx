@@ -158,7 +158,7 @@ const PublicationPreferencesScreen: React.FC<PublicationPreferencesScreenProps> 
                             </View>
                         ) : (
                             <View style={styles.pad}>
-                                <SourcesList query={query} items={typed ? allItems : items} host="settings" />
+                                <SourcesList query={query} items={typed ? allItems : items} />
                             </View>
                         )}
                         {allItems.length > 0 && !typed ? (

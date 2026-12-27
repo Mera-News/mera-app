@@ -1,7 +1,6 @@
 import AllPublicationsList from '@/components/custom/explore/AllPublicationsList';
+import { AddField, AddList } from '@/components/custom/explore/ExploreAdd';
 import ExploreSides from '@/components/custom/explore/ExploreSides';
-import ExploreSetupSheet from '@/components/custom/explore/ExploreSetupSheet';
-import { commitExploreDraft, withStoredTowns, type DraftPage, type ExploreCommitResult, type ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
 import NoPublications from '@/components/custom/explore/NoPublications';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PageSortChip, { type ExploreSort } from '@/components/custom/explore/PageSortChip';
@@ -9,25 +8,21 @@ import PublicationArticleList, { CountryLatestList } from '@/components/custom/e
 import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/explore/ScopeArticleList';
 import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
-import { consumePendingPage, peekPendingPage, setPendingPage, usePendingPageRequest } from '@/components/custom/nav/navigate-to-page';
+import { consumePendingPage, peekPendingPage, usePendingPageRequest } from '@/components/custom/nav/navigate-to-page';
 import TabPages from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import {
     removeExplorePageWithUndo,
 } from '@/components/custom/publication-preferences/follow-publication';
-import { addPlacePage, foldedName, placeName, removePlacePage, shownRegion } from '@/lib/explore/place-pages';
+import { foldedName, placeName, shownRegion } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
-import { addPublicationTab, removePublicationTab } from '@/lib/explore/publication-tabs';
 import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
-import logger from '@/lib/logger';
 import { hapticSelection } from '@/lib/haptics';
-import { ALL_PUBLICATIONS_PAGE, setWorldPageOrder, sideOfPage, usePageOrderStore, withSideOrder, type ExploreSide } from '@/lib/navigation/page-order';
+import { ALL_PUBLICATIONS_PAGE, setWorldPageOrder, sideOfPage, usePageOrderStore, withSideOrder, withStoredTowns, type ExploreSide } from '@/lib/navigation/page-order';
 import { bumpTranslationEpoch } from '@/lib/translation-queue';
-import { toastManager } from '@/lib/toast-manager';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
-import { router } from 'expo-router';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
@@ -49,7 +44,7 @@ const saveOrder = (side: ExploreSide, ids: readonly string[]) => {
 };
 
 /**
- * The Explore tab, in two sides (owner), each with its own chips and its own +,
+ * The Explore tab, in two sides (owner), each with its own chips,
  * in the reader's order (`useExplorePages`; one stored order holds both):
  *  - Places: World, the country pages, the region and town tabs.
  *  - Publications: one page per publication tab, after All, their newest stories
@@ -66,12 +61,9 @@ const saveOrder = (side: ExploreSide, ids: readonly string[]) => {
  * (`CountryLatestList`), without the topic pick or the reader's Places; a server
  * that ignores the order latches country pages back to Headlines.
  *
- * The + chip opens the setup sheet (a draft, written on Done or on a
- * publication's +). A long press on a chip shows × on every chip but World
+ * The button at the top adds a tab to the open side: its field takes the switch's
+ * place and its matches lie under the tabs (`ExploreAdd`). A long press on a chip shows × on every chip but World
  * (× removes with Undo) and lifts the chip, which can be dragged to a new place.
- *
- * The search icon in the header opens the full-screen Search route, a root
- * push, so this tab stays mounted underneath and Cancel lands where it was.
  */
 export function WorldPages() {
     const { t } = useTranslation();
@@ -94,11 +86,6 @@ export function WorldPages() {
     }, []);
     const online = useIsOnline();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
-    const [setupOpen, setSetupOpen] = useState(false);
-    // Mounted per open, so each open starts from the saved pages.
-    const [setupKey, setSetupKey] = useState(0);
-    // Done's writes, awaited once the sheet is gone.
-    const commitRef = useRef<Promise<ExploreCommitResult> | null>(null);
     const language = baseLang(appLanguage) ?? 'en';
 
     // Topic filter. The pick is tab-session state only: never stored, never in a URL, never logged.
@@ -172,55 +159,10 @@ export function WorldPages() {
         if (side === 'places') return own;
         return [{ id: ALL_PUBLICATIONS_PAGE, label: t('explore.allPublications'), fixed: true, hidden: own.length === 0 }, ...own];
     }, [pills, side, t]);
-    const draftPages: DraftPage[] = useMemo(
-        () =>
-            pages.map((p): DraftPage =>
-                p.kind === 'publication'
-                    ? { kind: 'publication', id: p.id, label: pageLabel(p), pub: p.pub }
-                    : p.kind === 'place'
-                      ? { kind: 'place', id: p.id, label: pageLabel(p), place: p.place }
-                      : p.kind === 'world'
-                      ? { kind: 'world', id: 'world', label: pageLabel(p) }
-                      : { kind: 'country', id: p.id, label: pageLabel(p), alpha2: alpha2OfPage(p.id) ?? '' },
-            ),
-        [pages, pageLabel],
-    );
-
-    const openSetup = useCallback(() => {
-        // A draft taken before the tabs are read would save an order without them.
-        if (!loaded) return;
-        setSetupKey((k) => k + 1);
-        setSetupOpen(true);
-    }, [loaded]);
-    const onDone = useCallback((draft: ExploreDraft) => {
-        // A second tap (Done or a +) while the sheet slides out must not commit twice.
-        if (commitRef.current) return;
-        commitRef.current = commitExploreDraft(draft, {
-            removeCountry: removeWorldCountry,
-            addCountry: addWorldCountry,
-            removePlace: removePlacePage,
-            addPlace: addPlacePage,
-            addTab: addPublicationTab,
-            removeTab: removePublicationTab,
-            saveOrder: (ids) => saveOrder(side, ids),
-        }).then((res) => {
-            if (draft.added) setPendingPage(draft.added);
-            return res;
-        });
-        setSetupOpen(false);
-    }, [side]);
-    // The sheet is gone: then the failure toast (a toast raised while the sheet still closes is lost on Android).
-    const onSetupClosed = useCallback(() => {
-        const commit = commitRef.current;
-        commitRef.current = null;
-        if (!commit) return;
-        commit.then(
-            (res) => {
-                if (res.failed > 0) toastManager.showInfo(t('you.sources.saveError'));
-            },
-            (error) => logger.captureException(error, { tags: { component: 'WorldPages', method: 'commitExploreDraft' } }),
-        );
-    }, [t]);
+    // The add field, in the switch's place. Before the tabs are read, an order saved here would be one without them.
+    const [adding, setAdding] = useState(false);
+    const openAdd = useCallback(() => setAdding(loaded), [loaded]);
+    const closeAdd = useCallback(() => setAdding(false), []);
 
     const onRemovePage = useCallback(
         (id: PageId) => {
@@ -243,7 +185,6 @@ export function WorldPages() {
         },
         [pages, pageLabel, twinName, t],
     );
-    const openSearch = useCallback(() => router.push('/logged-in/search'), []);
 
     const reportFacets = useCallback(
         (pageId: string) =>
@@ -266,7 +207,7 @@ export function WorldPages() {
                 // Before the tabs are read there is nothing to say about them.
                 if (!loaded) return null;
                 if (tabs.length === 0) {
-                    return <NoPublications active={active} headerHeight={header.headerHeight} bottomClearance={listEndClearance} onActive={markActive} onFind={openSetup} />;
+                    return <NoPublications active={active} headerHeight={header.headerHeight} bottomClearance={listEndClearance} onActive={markActive} onFind={openAdd} />;
                 }
                 return (
                     <AllPublicationsList
@@ -355,7 +296,7 @@ export function WorldPages() {
                 />
             );
         },
-        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, latchCountryLatest, tabs, openSetup, hasLatest, chosenSort],
+        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, latchCountryLatest, tabs, openAdd, hasLatest, chosenSort],
     );
 
     const activeFacets = activeId ? pageFacets[activeId] : undefined;
@@ -374,29 +315,31 @@ export function WorldPages() {
                 pages={sidePills}
                 group={side}
                 renderPage={renderPage}
-                top={<ExploreSides side={side} onSelect={openSide} onSearch={openSearch} />}
+                top={adding ? <AddField side={side} onClose={closeAdd} /> : <ExploreSides side={side} onSelect={openSide} onAdd={openAdd} />}
                 removablePage={(id) => id !== 'world' && id !== ALL_PUBLICATIONS_PAGE}
                 onRemovePage={onRemovePage}
                 // Before the tabs are read, an order saved here would be one without them.
                 onReorderPages={loaded ? (ids) => saveOrder(side, ids) : undefined}
-                onAddPages={openSetup}
+                adding={
+                    adding
+                        ? {
+                              onClose: closeAdd,
+                              list: (headerHeight) => (
+                                  <AddList
+                                      side={side}
+                                      ids={pages.map((p) => p.id).filter((id) => sideOfPage(id) === side)}
+                                      countries={countries}
+                                      muted={muted}
+                                      saveOrder={(ids) => saveOrder(side, ids)}
+                                      headerHeight={headerHeight}
+                                  />
+                              ),
+                          }
+                        : undefined
+                }
                 testID="world-pages"
             />
             {showPill ? <WorldTopicPill topics={topics} facets={activeFacets ?? []} pick={pick} onPick={setPick} /> : null}
-            {setupKey > 0 ? (
-                <ExploreSetupSheet
-                    key={setupKey}
-                    visible={setupOpen}
-                    side={side}
-                    pages={draftPages.filter((p) => sideOfPage(p.id) === side)}
-                    placeCountries={countries}
-                    tabs={tabs}
-                    muted={muted}
-                    onDone={onDone}
-                    onClose={() => setSetupOpen(false)}
-                    onClosed={onSetupClosed}
-                />
-            ) : null}
         </>
     );
 }

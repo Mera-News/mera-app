@@ -544,7 +544,9 @@
     },
     "allPublications": "All",
     "noPublications": "No publications yet",
-    "findPublication": "Find a publication"
+    "findPublication": "Find a publication",
+    "addPlace": "Add a place",
+    "addPublication": "Add a publication"
   },
   "forYou": {
     "emptySection": {
@@ -2234,6 +2236,10 @@
             "headline": "Stopping is one tap",
             "body": "Open the story and stop following. The gathered timeline goes with it, so if you only wanted a break it is worth knowing this is a delete rather than a pause.",
             "ask": "What happens to the timeline if I stop following a story?"
+          },
+          "search": {
+            "headline": "Searching the news",
+            "body": "The search icon at the top of the Stories tab looks through the news Mera found. It is for \"what happened with that thing\", not for research."
           }
         }
       },
@@ -2260,21 +2266,17 @@
             "choose": {
               "places": {
                 "label": "Your places",
-                "feedback": "Your places add their countries on their own. For any other country, tap + at the end of the chip row."
+                "feedback": "Your places add their countries on their own. For any other country, tap the add button at the top of Explore."
               },
               "sources": {
-                "label": "The + at the end of the chip row",
-                "feedback": "Right. Tap +, type the country, then add it and tap Done."
+                "label": "The add button at the top of Explore",
+                "feedback": "Right. Tap it, type the country, then tap its name."
               },
               "settings": {
                 "label": "Settings",
                 "feedback": "No. Settings is its own tab, and countries are not there."
               }
             }
-          },
-          "search": {
-            "headline": "Searching the news",
-            "body": "The search icon in the Explore header looks through recent headlines, roughly the last two days, not an archive. It is for \"what happened with that thing\", not for research."
           },
           "hide-a-chip": {
             "headline": "Too many countries",

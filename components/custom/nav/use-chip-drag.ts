@@ -135,7 +135,7 @@ export function useChipDrag({ ids, fixed, onLift, onReorder, onDrop, scrollRef, 
         .withTestId('explore-tab-drag')
         .enabled(enabled)
         .activateAfterLongPress(LONG_PRESS_MS)
-        // The + chip and the gaps keep their own touches.
+        // A fixed chip and the gaps keep their own touches.
         .onTouchesDown((e, manager) => {
           if (chipAt(frames.get(), e.allTouches[0].x) < fixed) manager.fail();
         })

@@ -1,7 +1,7 @@
 // The app's sheet (owner): it opens just under the status bar, its content scrolls in its own area and
 // stays above the keyboard, and its buttons sit in a pinned footer. Swipe down from the grab strip or the
 // top of the content, the scrim or Back close it. `short` is the one exception (a question with two buttons): it sits at the
-// bottom at its natural height. The Add a fact, Follow a story and Explore setup sheets build on it.
+// bottom at its natural height. The Add a fact and Follow a story sheets build on it.
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { createContext } from 'react';
 import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';

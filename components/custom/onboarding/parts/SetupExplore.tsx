@@ -33,7 +33,7 @@ const nothing = () => {};
 
 interface SetupExploreProps {
     readonly tabs: SetupTabs;
-    /** The full Explore page on the open tab's side: the switch, search and + as pictures, no ×. */
+    /** The full Explore page on the open tab's side: the switch and its add button as pictures, no ×. */
     readonly page: boolean;
     /** Which tabs this setup page adds: only those carry ×, so Back is where a pick is taken off. */
     readonly own?: 'place' | 'publication';
@@ -94,8 +94,7 @@ export default function SetupExplore({ tabs, page, own = 'place', bottomClearanc
                     pages={page ? pills.filter((p) => sideOfPage(p.id) === side) : pills}
                     activeId={tabs.activeId}
                     onSelect={tabs.open}
-                    top={page ? <ExploreSides side={side} onSelect={nothing} onSearch={nothing} /> : undefined}
-                    onAdd={page ? nothing : undefined}
+                    top={page ? <ExploreSides side={side} onSelect={nothing} onAdd={nothing} /> : undefined}
                     picture={page}
                     inlineRemove={!page}
                     removable={(id) => id !== 'world' && id.startsWith('pub:') === (own === 'publication')}

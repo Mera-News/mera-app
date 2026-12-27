@@ -1,6 +1,4 @@
 // "Where do you want news from?" (setup's first page): the answer becomes a tab, drawn with its news by the flow.
-import { getLocales } from 'expo-localization';
-import countries from 'i18n-iso-countries';
 import React, { useEffect, useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -8,11 +6,8 @@ import Animated from 'react-native-reanimated';
 
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { appearIn, appearOut } from '@/components/ui/appear/presets';
-import { localizedCountryName, searchSourceCountries, type SourceCountryHit } from '@/components/custom/publication-preferences/country-search';
-import { PlaceRow } from '@/components/custom/publication-preferences/SourceRow';
+import type { SourceCountryHit } from '@/components/custom/publication-preferences/country-search';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
-import { foldedName, searchTownsResult } from '@/lib/explore/place-pages';
-import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
 import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -23,22 +18,10 @@ import { countryInSentence } from '../flow/country-name';
 import { useOnboardingDirection } from '../flow/direction';
 import type { OnboardingCounts } from '../flow/onboarding-step';
 import type { SetupTabs } from '../flow/setup-tabs';
-import { useOnReconnect } from '../flow/use-on-reconnect';
+import { usePlaceMatches } from '../flow/use-place-matches';
 import BlankSentence, { BLANK_TOKEN, SentenceHint, SHEET_MAX_SCALE, splitSentence } from '../parts/BlankSentence';
-import SuggestOverlay, { SuggestNote, SuggestRow, useAnchor } from '../parts/SuggestOverlay';
-
-const TOWN_CAP = 5;
-/** The server rejects a shorter place query. */
-const MIN_TOWN_QUERY = 2;
-/** A town search still out after this counts as failed. */
-const TOWN_WAIT_MS = 4000;
-
-/** The phone's region as a suggestion; null when it reports none or an unknown one. */
-function phoneCountry(language: string): SourceCountryHit | null {
-    const alpha2 = (getLocales()[0]?.regionCode ?? '').trim().toUpperCase();
-    const alpha3 = alpha2 ? countries.alpha2ToAlpha3(alpha2) : undefined;
-    return alpha3 ? { alpha2, alpha3, name: localizedCountryName(alpha3, language) } : null;
-}
+import { PlaceMatchList } from '../parts/MatchLists';
+import { useAnchor } from '../parts/SuggestOverlay';
 
 interface PlaceStepProps {
     readonly tabs: SetupTabs;
@@ -68,47 +51,9 @@ export default function PlaceStep({ tabs, counts, onDone, newsSettled }: PlaceSt
     const answered = home && (!tabs.loaded || hasTab(home) || town) ? home : null;
     const asking = !answered || editing;
 
-    const query = typed.trim();
-    const found = searchSourceCountries(query, language);
-    const lead = phoneCountry(language);
-    const ranked = lead ? [...found.filter((h) => h.alpha2 === lead.alpha2), ...found.filter((h) => h.alpha2 !== lead.alpha2)] : found;
+    const { query, lead, countries, towns, searching, failed, noMatch, retry, named } = usePlaceMatches(typed, asking);
     // Typed, a country that already has a tab is shown too; at rest only the leading one, while it is new.
-    const rows = query ? ranked : lead && lead.alpha2 !== answered ? [lead] : [];
-    const typedTown = useDebouncedValue(query, 300);
-    // Null towns: the search failed or never answered.
-    const [search, setSearch] = useState<{ query: string; towns: ExplorePlace[] | null } | null>(null);
-    const [attempt, setAttempt] = useState(0);
-    useEffect(() => {
-        if (!asking || typedTown.length < MIN_TOWN_QUERY) return undefined;
-        let cancelled = false;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const limit = new Promise<null>((resolve) => (timer = setTimeout(() => resolve(null), TOWN_WAIT_MS)));
-        void Promise.race([searchTownsResult(typedTown), limit]).then((towns) => {
-            clearTimeout(timer);
-            if (!cancelled) setSearch({ query: typedTown, towns });
-        });
-        return () => {
-            cancelled = true;
-            clearTimeout(timer);
-        };
-    }, [typedTown, asking, attempt]);
-    const answeredNow = search?.query === query;
-    const failed = answeredNow && search.towns === null;
-    const retry = () => {
-        setSearch(null);
-        setAttempt((n) => n + 1);
-    };
-    useOnReconnect(failed, retry);
-    const named = foldedName(query);
-    const namesOf = (place: ExplorePlace) => [place.city, place.normalized].map(foldedName);
-    // Until the new answer lands, the last rows that still fit the words stay.
-    const towns =
-        query.length < MIN_TOWN_QUERY || !search?.towns
-            ? []
-            : (answeredNow ? search.towns : search.towns.filter((p) => namesOf(p).some((n) => n.startsWith(named)))).slice(0, TOWN_CAP);
-    const searching = asking && query.length >= MIN_TOWN_QUERY && !answeredNow;
-    // "Not found" only after a real empty answer.
-    const noMatch = !!query && found.length === 0 && !towns.length && (query.length < MIN_TOWN_QUERY || (answeredNow && !failed));
+    const rows = query ? countries : lead && lead.alpha2 !== answered ? [lead] : [];
     const open = asking && focused && (rows.length > 0 || towns.length > 0 || noMatch);
     // A Return waiting for the town search.
     const [held, setHeld] = useState<string | null>(null);
@@ -160,16 +105,11 @@ export default function PlaceStep({ tabs, counts, onDone, newsSettled }: PlaceSt
         setEditing(false);
     };
 
-    // A country named in full, in the app's language or English.
-    const inFull = (hit: SourceCountryHit) =>
-        [hit.name, ...(countries.getName(hit.alpha2, 'en', { select: 'all' }) ?? [])].some((n) => n.toLowerCase() === query.toLowerCase());
-    const full = query ? rows.find(inFull) : undefined;
     /** Return picks only what was named in full: the country, or the one town of that name. */
     const enter = (): boolean => {
-        const exact = answeredNow ? (search.towns ?? []).filter((p) => namesOf(p).includes(named)) : [];
-        if (full) void pick(full);
-        else if (exact.length === 1) void pickTown(exact[0]);
-        else return false;
+        const hit = named();
+        if (!hit) return false;
+        void ('alpha2' in hit ? pick(hit) : pickTown(hit));
         return true;
     };
     function submit() {
@@ -181,7 +121,8 @@ export default function PlaceStep({ tabs, counts, onDone, newsSettled }: PlaceSt
             return;
         }
         if (!searching && !failed) return void enter();
-        if (full) return void pick(full);
+        // Still searching: a country named in full does not wait for the towns.
+        if (enter()) return;
         if (failed) retry();
         // The blur that follows must not drop the words.
         picking.current = true;
@@ -260,32 +201,21 @@ export default function PlaceStep({ tabs, counts, onDone, newsSettled }: PlaceSt
                 />
             </Animated.View>
             {open ? (
-                <SuggestOverlay anchor={anchor} testID="onboarding-country-list">
-                    {noMatch ? <SuggestNote>{t('onboarding.v2.country.townNoMatch')}</SuggestNote> : null}
-                    {rows.map((hit) => (
-                        <SuggestRow
-                            key={hit.alpha2}
-                            flagAlpha2={hit.alpha2}
-                            label={hit.name}
-                            onPress={() => void pick(hit)}
-                            testID={`onboarding-country-${hit.alpha2}`}
-                        >
-                            {hit.name}
-                        </SuggestRow>
-                    ))}
-                    {towns.map((place, i) => (
-                        <View key={explorePlaceId(place)} style={styles.town}>
-                            <PlaceRow town={place} listed={towns} maxScale={SHEET_MAX_SCALE} onPress={() => void pickTown(place)} testID={`onboarding-country-town-${i}`} />
-                        </View>
-                    ))}
-                </SuggestOverlay>
+                <PlaceMatchList
+                    anchor={anchor}
+                    countries={rows}
+                    towns={towns}
+                    noMatch={noMatch}
+                    onCountry={(hit) => void pick(hit)}
+                    onTown={(place) => void pickTown(place)}
+                    testID="onboarding-country"
+                />
             ) : null}
         </>
     );
 }
 
 const styles = StyleSheet.create({
-    town: { paddingHorizontal: 12 },
     // The question's own layout (BlankSentence), so the answer stays where it was typed.
     statementFrame: { gap: 8, minHeight: 44 },
     blank: { borderBottomWidth: 2, paddingVertical: 2 },

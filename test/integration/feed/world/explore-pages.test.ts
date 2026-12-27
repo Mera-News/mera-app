@@ -1,6 +1,5 @@
 // Explore's pages: World and countries, then one page per publication tab, under the stored order.
 import { deriveExplorePages, mutedPublications } from '@/components/custom/explore/use-explore-pages';
-import { suggestedCountries, suggestedPublications } from '@/components/custom/explore/explore-suggestions';
 import type { TaggedPublication } from '@/components/custom/publication-preferences/use-adjusted-sources';
 import type { WorldPage } from '@/lib/explore/world-pages';
 
@@ -28,17 +27,11 @@ it('publication pages join after the countries, and the stored order places them
     expect(deriveExplorePages(pages, [], ['pub:a', 'world']).map((p) => p.id)).toEqual(['world', 'country:NL']);
 });
 
-it('suggests hidden place countries, then the publication tabs countries, none that already has a page', () => {
-    expect(suggestedCountries(['NLD', 'DEU'], ['FRA', 'DEU', null], new Set(['NL']))).toEqual(['DE', 'FR']);
-});
-
-it('never suggests a muted publication, matched by publisher id or by name', () => {
+it('the muted publications, by publisher id and by name', () => {
     const muted = mutedPublications([
         tagged({ publisherId: 'a', kind: 'mute', names: ['Alpha'] }),
         tagged({ kind: 'mute', names: ['Beta Daily'] }),
         tagged({ publisherId: 'c', kind: 'boost', names: ['Gamma'] }),
     ]);
-    const pub = (id: string, name: string) => ({ _id: id, name, country_code: 'NLD' }) as never;
-    const out = suggestedPublications([pub('a', 'Alpha'), pub('b', 'Beta Daily'), pub('c', 'Gamma')], null, new Set(), muted);
-    expect(out.map((o) => o.id)).toEqual(['c']);
+    expect([...muted].sort()).toEqual(['a', 'alpha', 'beta daily']);
 });

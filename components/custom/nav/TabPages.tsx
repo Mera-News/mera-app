@@ -21,6 +21,8 @@
 //    removable chip and a grip on every chip, and the held one can be dragged
 //    (use-chip-drag), one after another; a tap outside the chips, a chip tap, a page change or
 //    leaving the tab ends it. Nothing else changes while it is on.
+//  - While Explore's add field is open (`adding`) the chips carry their × too, and the matches lie
+//    over the page from the header's bottom edge.
 
 import StatusBarScrim from '@/components/custom/StatusBarScrim';
 import { hapticSelection } from '@/lib/haptics';
@@ -55,7 +57,7 @@ import { createPageActiveSource, PageActiveContext } from './page-active';
 import { survivingPage } from './tab-swipe';
 import { PageScrollContext, retapTarget, scrollListToTop, type PageScrollTarget, type RegisterPageScroll } from './page-scroll';
 import PageStrip, { HEADER_BOTTOM_PAD, HEADER_SIDE_PAD, HEADER_TOP_PAD } from './PageStrip';
-import { pageMeta, TAB_LABEL_KEYS, isPlacePage, type PageId } from './page-registry';
+import { PAGE_SIDE_INSET, pageMeta, TAB_LABEL_KEYS, isPlacePage, type PageId } from './page-registry';
 import { tabSwipeProgress } from './swipe-progress';
 import type { PageHeaderBinding, TabPagesProps } from './types';
 
@@ -69,7 +71,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   removablePage,
   onRemovePage,
   onReorderPages,
-  onAddPages,
+  adding,
   leading,
   trailing,
   headerEdge,
@@ -101,9 +103,12 @@ const TabPages: React.FC<TabPagesProps> = ({
   // Explore's remove mode: × on the removable chips.
   const [removing, setRemoving] = useState(false);
   const canRemove = Boolean(removablePage && onRemovePage);
+  const closeAdding = adding?.onClose;
   useEffect(() => {
-    if (!focused) setRemoving(false);
-  }, [focused]);
+    if (focused) return;
+    setRemoving(false);
+    closeAdding?.();
+  }, [focused, closeAdding]);
 
   const select = useCallback(
     (id: PageId) => {
@@ -120,9 +125,10 @@ const TabPages: React.FC<TabPagesProps> = ({
     if (shownGroup.current === group) return;
     shownGroup.current = group;
     setRemoving(false);
+    closeAdding?.();
     reveal();
     resetScrollOrigin();
-  }, [group, reveal, resetScrollOrigin]);
+  }, [group, reveal, resetScrollOrigin, closeAdding]);
 
   // The reader moved to another page (pill tap or swipe): a selection tick.
   // Requests from elsewhere land silently.
@@ -368,9 +374,9 @@ const TabPages: React.FC<TabPagesProps> = ({
             trailing={trailing}
             top={top}
             title={title}
-            removing={removing}
+            removing={removing || !!adding}
             removable={canRemove ? removablePage : undefined}
-            onLongPressPill={canRemove ? () => setRemoving(true) : undefined}
+            onLongPressPill={canRemove ? () => setRemoving(!adding) : undefined}
             onRemovePill={onRemovePage}
             onReorder={
               onReorderPages
@@ -380,7 +386,6 @@ const TabPages: React.FC<TabPagesProps> = ({
                   }
                 : undefined
             }
-            onAdd={onAddPages}
           />
         </View>
         {/* Absolute, so neither the header height nor stripHeight counts it. */}
@@ -391,12 +396,21 @@ const TabPages: React.FC<TabPagesProps> = ({
         ) : null}
       </Animated.View>
 
-      {/* Remove mode: a tap anywhere outside the header ends it. Under the
-          header, so the chips' × and the chips stay tappable. */}
-      {removing ? (
+      {adding ? (
+        <View pointerEvents="box-none" style={[styles.matches, { top: headerHeight }]}>
+          {adding.list(headerHeight)}
+        </View>
+      ) : null}
+
+      {/* Remove mode and the add field: a tap anywhere outside the header and the matches ends it. Under
+          the header, so the chips' × and the chips stay tappable. */}
+      {removing || adding ? (
         <Pressable
           style={[StyleSheet.absoluteFill, styles.scrim]}
-          onPress={() => setRemoving(false)}
+          onPress={() => {
+            setRemoving(false);
+            closeAdding?.();
+          }}
           accessible={false}
           testID="explore-remove-mode-scrim"
         />
@@ -416,6 +430,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   headerEdge: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  matches: { position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 10, paddingHorizontal: PAGE_SIDE_INSET },
   scrim: { zIndex: 9 },
 });
 
