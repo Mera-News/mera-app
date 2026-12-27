@@ -24,7 +24,6 @@ import SettingsUsageCard from './SettingsUsageCard';
 import SupportIdCopy, { useSupportId } from './SupportIdCopy';
 import { useAppPreferences } from './useAppPreferences';
 import { PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
-import { useExportHistory } from './use-export-history';
 
 /** Settings sub-screens pushed inside the You stack, so the tab bar stays. */
 type YouSettingsScreen = 'display' | 'browser' | 'notifications' | 'mera-protocol' | 'app-lock' | 'data';
@@ -85,7 +84,6 @@ const AppPreferencesTab: React.FC = () => {
     const chatInCloud = useChatInCloud();
     useFocusEffect(refreshOnFocus);
     const store = useSubscriptionStore((s) => billingStoreWords(s.customerInfo));
-    const { exporting, exportHistory } = useExportHistory('AppPreferencesTab');
 
     const busy = <Spinner size="small" />;
     const deletingAccount = useDeleteAccountModal().isProcessing;
@@ -282,14 +280,6 @@ const AppPreferencesTab: React.FC = () => {
                             title={t('you.settings.developerMode')}
                             subtitle={t('you.settings.developerHint')}
                             trailing={<Switch value={devMode} onToggle={(on: boolean) => void setDeveloperMode(on)} size="md" />}
-                        />
-                        <Row
-                            testID="settings-row-export-history"
-                            leadingIcon="ios-share"
-                            title={t('manageData.exportHistoryTitle')}
-                            subtitle={t('manageData.exportHint')}
-                            trailing={exporting ? busy : null}
-                            onPress={() => void exportHistory()}
                         />
                     </Group>
                 </>

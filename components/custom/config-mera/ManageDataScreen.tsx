@@ -20,6 +20,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import logger from '@/lib/logger';
 import { clearFeedCacheAndResync } from './clear-feed-cache';
 import { clearReadingHistory } from './clear-reading-history';
+import { useExportHistory } from './use-export-history';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { setConfirmTopicDelete, shouldConfirmTopicDelete } from '@/components/custom/facts/topic-delete-confirm';
 import { Switch } from '@/components/ui/switch';
@@ -35,9 +36,8 @@ interface ManageDataScreenProps {
 
 /**
  * Settings > Your data (FinalSettings #15): Backup as one row to its own
- * screen, then what Mera keeps (the card and What's on this phone), then Delete
- * (Clear profile, Clear feed cache, Clear reading history). Export reading
- * history is a Developer row in Settings. Delete account
+ * screen, then what Mera keeps (the card, What's on this phone and Export reading
+ * history), then Delete (Clear profile, Clear feed cache, Clear reading history). Delete account
  * sits above Log out in Settings (`use-delete-account.tsx`). No "Clear article
  * cache" (it clears itself) and no "Wipe all" (owner Y10).
  */
@@ -49,6 +49,7 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
     const { t } = useTranslation();
     const [isProcessing, setIsProcessing] = useState(false);
     const [clearingFeed, setClearingFeed] = useState(false);
+    const { exporting, exportHistory } = useExportHistory('ManageDataScreen');
 
     // The Backup screen's own rule (provider, confirmed code, key), re-read on
     // focus so a change made there shows on return. Null until read: no value.
@@ -171,6 +172,14 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
                         title={t('observability.title')}
                         subtitle={t('manageData.onPhoneHint')}
                         onPress={() => router.push('/logged-in/preferences/observability' as Href)}
+                    />
+                    <Row
+                        testID="manage-data-export-history"
+                        leadingIcon="ios-share"
+                        title={t('manageData.exportHistoryTitle')}
+                        subtitle={t('manageData.exportHint')}
+                        trailing={exporting ? <Spinner size="small" /> : null}
+                        onPress={() => void exportHistory()}
                     />
                 </Group>
 

@@ -1,5 +1,4 @@
-// Settings > How Mera works: one Help row that opens the tutorials; and the Developer group's Export
-// reading history. The settings hook is faked (its account and support wiring is not this seam).
+// Settings > How Mera works: one Help row that opens the tutorials; and what the Developer group holds. The settings hook is faked (its account and support wiring is not this seam).
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 
@@ -65,14 +64,11 @@ describe('Settings > How Mera works', () => {
 });
 
 describe('Settings > Developer', () => {
-    it('holds Export reading history, not the on-device data screen, and only in developer mode', async () => {
-        const first = await render(<AppPreferencesTab />);
-        expect(screen.queryByTestId('settings-row-export-history')).toBeNull();
-        first.unmount();
-
+    it('holds only the developer switch: Export reading history is in Your data, for everyone', async () => {
         mockDevMode = true;
         await render(<AppPreferencesTab />);
-        expect(screen.getByTestId('settings-row-export-history')).toBeTruthy();
+        expect(screen.getByTestId('settings-row-developer-mode')).toBeTruthy();
+        expect(screen.queryByTestId('settings-row-export-history')).toBeNull();
         expect(screen.queryByTestId('settings-row-observability')).toBeNull();
     });
 });
