@@ -1,6 +1,6 @@
 // Setup's loop of light (the Mera AI page), made from canvas `Style.dc.html`, column 2, and checked in.
 // Run after a change: npx tsx scripts/animations/gen_setup_light.ts
-// Each row moves as one group and has one fill, so Android draws a row as one path. The lit shapes are
+// Each row has one fill, so Android draws it as one path, and moves as four groups of eight. The lit shapes are
 // a second copy of the rows, seen through the cone as a matte.
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
