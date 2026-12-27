@@ -10,7 +10,7 @@ import { VStack } from '@/components/ui/vstack';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import type { NewsSearchHit } from '@/lib/generated/graphql-types';
 import type { NewsSearchErrorKind } from '@/lib/news-search/search-news-service';
-import type { NewsSearchStatus } from '@/lib/news-search/use-news-search';
+import type { NewsSearchMore, NewsSearchStatus } from '@/lib/news-search/use-news-search';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +27,10 @@ interface ExploreSearchResultsProps {
     readonly hits: NewsSearchHit[];
     readonly errorKind: NewsSearchErrorKind | null;
     readonly onRetry: () => void;
+    /** The page after `hits`, asked for as the reader nears the end. */
+    readonly more: NewsSearchMore;
+    readonly onLoadMore: () => void;
+    readonly onRetryMore: () => void;
     /** No device link: the idle and error states say so instead. */
     readonly offline?: boolean;
 }
@@ -43,15 +47,17 @@ interface ExploreSearchResultsProps {
  *   - 'success' with zero hits → a gentle empty state — `searchNews` covers the
  *     last 48h, not the full archive, so "no articles found" would overstate
  *     what was actually searched.
- *   - 'success' with hits → a count line, then one compact row each. The
- *     count is the rows shown: the server caps a search at
- *     SEARCH_NEWS_MAX_RESULTS (25), so "25 stories" can understate.
+ *   - 'success' with hits → one compact row each. The next page is asked for
+ *     near the end and arrives under them; `more` is the footer's state.
  */
 const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
     status,
     hits,
     errorKind,
     onRetry,
+    more,
+    onLoadMore,
+    onRetryMore,
     offline = false,
 }) => {
     const { t } = useTranslation();
@@ -172,10 +178,20 @@ const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
             data={hits}
             renderItem={renderItem}
             keyExtractor={keyExtractor}
-            ListHeaderComponent={
-                <Text size="sm" className="text-ink-2 font-semibold mb-2" testID="explore-search-count">
-                    {t('world.search.count', { count: hits.length })}
-                </Text>
+            onEndReached={onLoadMore}
+            onEndReachedThreshold={1}
+            ListFooterComponent={
+                more === 'loading' ? (
+                    <Box testID="explore-search-more-loading" className="items-center py-4">
+                        <Spinner size="small" />
+                    </Box>
+                ) : more === 'error' ? (
+                    <Box className="items-center py-4">
+                        <Button testID="explore-search-more-retry" variant="outline" size="sm" onPress={onRetryMore}>
+                            <ButtonText>{t('common.retry')}</ButtonText>
+                        </Button>
+                    </Box>
+                ) : undefined
             }
             // The last row clears the Mera button (the article pages' rule).
             contentContainerStyle={{ padding: 16, paddingBottom: insets.bottom + MERA_BUTTON_BAR_GAP + MERA_BUTTON_SIZE + 12 }}

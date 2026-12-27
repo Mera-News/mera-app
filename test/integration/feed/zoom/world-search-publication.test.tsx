@@ -65,7 +65,37 @@ const at = (x: number, y: number) => ({ nativeEvent: { pageX: x, pageY: y } });
 /** Past openArticle's 120 ms reason lookup, so an imperative push riding on the Link's would show. */
 const pastLookup = () => new Promise((r) => setTimeout(r, 300));
 
+const shown = {
+  status: 'success',
+  errorKind: null,
+  more: 'idle',
+  onRetry: () => {},
+  onLoadMore: () => {},
+  onRetryMore: () => {},
+} as const;
+
 describe('Search results', () => {
+  const hit = { _id: 'hit-1', title_en: 'Cabinet falls', publication_name: null, country_code: null, image_url: null, pubDate: null } as never;
+
+  it('shows no count, and asks for more when the end is near', async () => {
+    const onLoadMore = jest.fn();
+    await render(<ExploreSearchResults {...shown} hits={[hit]} onLoadMore={onLoadMore} />);
+    expect(screen.queryByTestId('explore-search-count')).toBeNull();
+    await fireEvent(screen.getByTestId('explore-search-results'), 'endReached');
+    expect(onLoadMore).toHaveBeenCalled();
+    expect(screen.queryByTestId('explore-search-more-loading')).toBeNull();
+  });
+
+  it('keeps the rows over a loading row, and over Retry after a failed page', async () => {
+    const onRetryMore = jest.fn();
+    const view = await render(<ExploreSearchResults {...shown} hits={[hit]} more="loading" />);
+    expect(screen.getByTestId('explore-search-more-loading')).toBeTruthy();
+    await view.rerender(<ExploreSearchResults {...shown} hits={[hit]} more="error" onRetryMore={onRetryMore} />);
+    expect(screen.getByTestId('explore-search-result-hit-1')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('explore-search-more-retry'));
+    expect(onRetryMore).toHaveBeenCalledTimes(1);
+  });
+
   it('a tap pushes once, to the article route, preferring the reason', async () => {
     const hit = {
       _id: 'hit-1',
@@ -75,7 +105,7 @@ describe('Search results', () => {
       image_url: null,
       pubDate: new Date().toISOString(),
     } as never;
-    await render(<ExploreSearchResults status="success" hits={[hit]} errorKind={null} onRetry={() => {}} />);
+    await render(<ExploreSearchResults {...shown} hits={[hit]} />);
     const row = screen.getByTestId('explore-search-result-hit-1');
     await fireEvent(row, 'pressIn', at(10, 10));
     await fireEvent.press(row, at(11, 11));

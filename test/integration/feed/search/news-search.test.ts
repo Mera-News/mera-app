@@ -6,7 +6,7 @@ import { graphql, HttpResponse, mockGql, mockGqlError, server, useFakeClock, use
 import { act, renderHook } from '@testing-library/react-native';
 import logger from '@/lib/logger';
 import { useNewsSearch, NEWS_SEARCH_DEBOUNCE_MS } from '@/lib/news-search/use-news-search';
-import { SEARCH_NEWS_MAX_RESULTS, SEARCH_NEWS_MIN_QUERY_LENGTH, searchNews } from '@/lib/news-search/search-news-service';
+import { __resetSearchPagingSupport, SEARCH_NEWS_MAX_RESULTS, SEARCH_NEWS_MIN_QUERY_LENGTH, searchNews } from '@/lib/news-search/search-news-service';
 
 const hit = (overrides: Record<string, unknown> = {}) => ({
   __typename: 'NewsSearchHit',
@@ -31,9 +31,21 @@ function answering(hits: unknown[] | null, sent: Record<string, any>[] = []) {
   return sent;
 }
 
+/** An answer for SearchNewsPage: `page(vars)` gives the rows and the next cursor. */
+function answeringPage(page: (vars: Record<string, any>) => { hits: unknown[]; nextCursor?: string | null }, sent: Record<string, any>[] = []) {
+  server.use(
+    mockGql('SearchNewsPage', (vars) => {
+      sent.push(vars);
+      return { searchNewsPage: { __typename: 'NewsSearchPage', nextCursor: null, ...page(vars) } };
+    }),
+  );
+  return sent;
+}
+
 let captureSpy: jest.SpyInstance;
 let crumbSpy: jest.SpyInstance;
 beforeEach(() => {
+  __resetSearchPagingSupport();
   // The logger is a mockable edge: nothing reaches Sentry.
   captureSpy = jest.spyOn(logger, 'captureException').mockImplementation(() => undefined as never);
   crumbSpy = jest.spyOn(logger, 'addBreadcrumb').mockImplementation(() => undefined as never);
@@ -144,7 +156,7 @@ describe('useNewsSearch', () => {
   beforeEach(() => useStrictClock(Date.now()));
 
   it('stays idle with no request below two characters, however long it waits', async () => {
-    const sent = answering([hit()]);
+    const sent = answeringPage(() => ({ hits: [hit()] }));
     const { result } = await renderHook(() => useNewsSearch());
     await type(result, 'a');
     await advance(NEWS_SEARCH_DEBOUNCE_MS * 5);
@@ -159,7 +171,7 @@ describe('useNewsSearch', () => {
 
   it('fires one request 300 ms after the last keystroke, not before', async () => {
     expect(NEWS_SEARCH_DEBOUNCE_MS).toBe(300);
-    const sent = answering([hit()]);
+    const sent = answeringPage(() => ({ hits: [hit()] }));
     const { result } = await renderHook(() => useNewsSearch());
     await type(result, 'mo');
     expect(result.current.status).toBe('loading');
@@ -167,12 +179,12 @@ describe('useNewsSearch', () => {
     expect(sent).toHaveLength(0);
     await advance(1);
     await settleUntil(() => result.current.status === 'success');
-    expect(sent).toEqual([{ query: 'mo', limit: 25 }]);
+    expect(sent).toEqual([{ query: 'mo', limit: 25, after: null }]);
     expect(result.current.hits).toEqual([hit()]);
   });
 
   it('typing again restarts the window: three quick keystrokes make one request for the last text', async () => {
-    const sent = answering([hit()]);
+    const sent = answeringPage(() => ({ hits: [hit()] }));
     const { result } = await renderHook(() => useNewsSearch());
     await type(result, 'mo');
     await advance(200);
@@ -183,11 +195,11 @@ describe('useNewsSearch', () => {
     expect(sent).toHaveLength(0);
     await advance(1);
     await settleUntil(() => result.current.status === 'success');
-    expect(sent).toEqual([{ query: 'modi', limit: 25 }]);
+    expect(sent).toEqual([{ query: 'modi', limit: 25, after: null }]);
   });
 
-  it('asks for at most 25 results', async () => {
-    const sent = answering([]);
+  it('asks for 25 results at first', async () => {
+    const sent = answeringPage(() => ({ hits: [] }));
     const { result } = await renderHook(() => useNewsSearch());
     await type(result, 'modi');
     await advance(NEWS_SEARCH_DEBOUNCE_MS);
@@ -200,9 +212,9 @@ describe('useNewsSearch', () => {
     let release!: () => void;
     const held = new Promise<void>((resolve) => (release = resolve));
     server.use(
-      mockGql('SearchNews', async (vars) => {
+      mockGql('SearchNewsPage', async (vars) => {
         if (vars.query === 'modi') await held; // the first query is slow
-        return { searchNews: [hit({ _id: `for-${vars.query}` })] };
+        return { searchNewsPage: { hits: [hit({ _id: `for-${vars.query}` })], nextCursor: null } };
       }),
     );
     const { result } = await renderHook(() => useNewsSearch());
@@ -225,9 +237,9 @@ describe('useNewsSearch', () => {
     let release!: () => void;
     const held = new Promise<void>((resolve) => (release = resolve));
     server.use(
-      mockGql('SearchNews', async () => {
+      mockGql('SearchNewsPage', async () => {
         await held;
-        return { searchNews: [hit()] };
+        return { searchNewsPage: { hits: [hit()], nextCursor: null } };
       }),
     );
     const { result } = await renderHook(() => useNewsSearch());
@@ -252,13 +264,13 @@ describe('useNewsSearch', () => {
     const held = new Promise<void>((r) => (release = r));
     server.use(
       graphql.operation(async ({ operationName }) => {
-        if (operationName !== 'SearchNews') return undefined;
+        if (operationName !== 'SearchNewsPage') return undefined;
         calls += 1;
         if (calls === 1) {
           return HttpResponse.json({ errors: [{ message: 'boom', extensions: { code: 'INTERNAL_SERVER_ERROR' } }] });
         }
         await held;
-        return HttpResponse.json({ data: { searchNews: [hit()] } });
+        return HttpResponse.json({ data: { searchNewsPage: { hits: [hit()], nextCursor: null } } });
       }),
     );
     const { result } = await renderHook(() => useNewsSearch());
@@ -287,7 +299,7 @@ describe('useNewsSearch', () => {
   });
 
   it('retry is a no-op below the minimum length', async () => {
-    const sent = answering([hit()]);
+    const sent = answeringPage(() => ({ hits: [hit()] }));
     const { result } = await renderHook(() => useNewsSearch());
     await type(result, 'a');
     await act(() => result.current.retry());
@@ -297,7 +309,7 @@ describe('useNewsSearch', () => {
   });
 
   it('a not-subscribed answer is an error state of kind not-subscribed', async () => {
-    server.use(mockGqlError('SearchNews', 'PAYMENT_REQUIRED', { statusCode: 402 }));
+    server.use(mockGqlError('SearchNewsPage', 'PAYMENT_REQUIRED', { statusCode: 402 }));
     const { result } = await renderHook(() => useNewsSearch());
     await type(result, 'modi');
     await advance(NEWS_SEARCH_DEBOUNCE_MS);
@@ -306,7 +318,7 @@ describe('useNewsSearch', () => {
   });
 
   it('clear() returns to the idle pre-search state', async () => {
-    answering([hit()]);
+    answeringPage(() => ({ hits: [hit()] }));
     const { result } = await renderHook(() => useNewsSearch());
     await type(result, 'modi');
     await advance(NEWS_SEARCH_DEBOUNCE_MS);
@@ -316,5 +328,111 @@ describe('useNewsSearch', () => {
     expect(result.current.status).toBe('idle');
     expect(result.current.hits).toEqual([]);
     expect(result.current.isActive).toBe(false);
+  });
+
+  describe('further pages', () => {
+    const ids = (r: { current: ReturnType<typeof useNewsSearch> }) => r.current.hits.map((h) => h._id);
+    const rows = (...names: string[]) => names.map((_id) => hit({ _id }));
+
+    async function searched() {
+      const { result } = await renderHook(() => useNewsSearch());
+      await type(result, 'modi');
+      await advance(NEWS_SEARCH_DEBOUNCE_MS);
+      await settleUntil(() => result.current.status === 'success');
+      return result;
+    }
+
+    it('appends the next page once per ask, without repeating a row, until the end', async () => {
+      let release!: () => void;
+      const held = new Promise<void>((resolve) => (release = resolve));
+      const sent: Record<string, any>[] = [];
+      server.use(
+        mockGql('SearchNewsPage', async (v) => {
+          sent.push(v);
+          if (!v.after) return { searchNewsPage: { hits: rows('a', 'b'), nextCursor: 'c1' } };
+          await held;
+          return { searchNewsPage: { hits: rows('b', 'c'), nextCursor: null } };
+        }),
+      );
+      const result = await searched();
+
+      await act(() => {
+        result.current.loadMore();
+        result.current.loadMore();
+      });
+      expect(result.current.more).toBe('loading');
+      release();
+      await settleUntil(() => result.current.more === 'idle');
+      expect(ids(result)).toEqual(['a', 'b', 'c']);
+
+      await act(() => result.current.loadMore());
+      await advance(1000);
+      expect(sent.map((v) => v.after)).toEqual([null, 'c1']);
+    });
+
+    it('reads on past a page that adds nothing', async () => {
+      const sent = answeringPage((v) => {
+        if (!v.after) return { hits: rows('a'), nextCursor: 'c1' };
+        return v.after === 'c1' ? { hits: rows('a'), nextCursor: 'c2' } : { hits: rows('b') };
+      });
+      const result = await searched();
+      await act(() => result.current.loadMore());
+      await settleUntil(() => result.current.more === 'idle');
+      expect(ids(result)).toEqual(['a', 'b']);
+      expect(sent.map((v) => v.after)).toEqual([null, 'c1', 'c2']);
+    });
+
+    it('a failed page keeps the rows and is asked again only by retry', async () => {
+      let fail = true;
+      let asked = 0;
+      server.use(
+        graphql.operation(({ operationName, variables }) => {
+          if (operationName !== 'SearchNewsPage') return undefined;
+          if (!variables.after) return HttpResponse.json({ data: { searchNewsPage: { hits: rows('a'), nextCursor: 'c1' } } });
+          asked += 1;
+          if (fail) return HttpResponse.json({ errors: [{ message: 'boom', extensions: { code: 'INTERNAL_SERVER_ERROR' } }] });
+          return HttpResponse.json({ data: { searchNewsPage: { hits: rows('b'), nextCursor: null } } });
+        }),
+      );
+      const result = await searched();
+      await act(() => result.current.loadMore());
+      await settleUntil(() => result.current.more === 'error');
+      expect(result.current.status).toBe('success');
+      expect(ids(result)).toEqual(['a']);
+
+      await act(() => result.current.loadMore());
+      await advance(1000);
+      expect(asked).toBe(1);
+
+      fail = false;
+      await act(() => result.current.retryMore());
+      await settleUntil(() => result.current.more === 'idle');
+      expect(ids(result)).toEqual(['a', 'b']);
+    });
+
+    it('a new query drops the pages of the old one', async () => {
+      let release!: () => void;
+      const held = new Promise<void>((resolve) => (release = resolve));
+      server.use(
+        mockGql('SearchNewsPage', async (vars) => {
+          if (vars.after) {
+            await held;
+            return { searchNewsPage: { hits: rows('old-2'), nextCursor: null } };
+          }
+          return { searchNewsPage: { hits: rows(`for-${vars.query}`), nextCursor: vars.query === 'modi' ? 'c1' : null } };
+        }),
+      );
+      const result = await searched();
+      await act(() => result.current.loadMore());
+      await type(result, 'modi india');
+      await advance(NEWS_SEARCH_DEBOUNCE_MS);
+      await settleUntil(() => result.current.status === 'success');
+      release();
+      await act(async () => {
+        for (let i = 0; i < 10; i++) await new Promise<void>((resolve) => setImmediate(resolve));
+      });
+      expect(ids(result)).toEqual(['for-modi india']);
+      expect(result.current.more).toBe('idle');
+    });
   });
 });

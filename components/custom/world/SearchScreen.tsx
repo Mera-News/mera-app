@@ -67,6 +67,9 @@ const SearchScreen: React.FC = () => {
                 <ExploreSearchResults
                     status={search.status}
                     hits={search.hits}
+                    more={search.more}
+                    onLoadMore={search.loadMore}
+                    onRetryMore={search.retryMore}
                     errorKind={search.errorKind}
                     onRetry={search.retry}
                     offline={!isConnected}

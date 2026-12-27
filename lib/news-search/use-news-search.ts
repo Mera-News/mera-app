@@ -10,7 +10,10 @@
 // length. Here, dropping below the minimum clears the panel immediately —
 // only the actual network fetch is debounced.
 //
-// Never throws out of the hook: `searchNews` itself never rejects (see
+// Results come a page at a time: `loadMore` appends the next one under the rows
+// already shown, and the request id drops a page of a superseded query.
+//
+// Never throws out of the hook: `searchNewsPage` itself never rejects (see
 // search-news-service.ts), and the `.catch` below is defence in depth only.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -18,7 +21,7 @@ import type { NewsSearchHit } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
 import {
   SEARCH_NEWS_MIN_QUERY_LENGTH,
-  searchNews,
+  searchNewsPage,
   type NewsSearchErrorKind,
 } from '@/lib/news-search/search-news-service';
 
@@ -26,6 +29,9 @@ import {
 export const NEWS_SEARCH_DEBOUNCE_MS = 300;
 
 export type NewsSearchStatus = 'idle' | 'loading' | 'success' | 'error';
+
+/** The state of the page after the rows shown. */
+export type NewsSearchMore = 'idle' | 'loading' | 'error';
 
 export interface UseNewsSearchResult {
   /** Raw, unedited input text. */
@@ -35,6 +41,11 @@ export interface UseNewsSearchResult {
   readonly clear: () => void;
   readonly status: NewsSearchStatus;
   readonly hits: NewsSearchHit[];
+  readonly more: NewsSearchMore;
+  /** Appends the next page. A no-op at the end, while one is on its way, and after a failed one. */
+  readonly loadMore: () => void;
+  /** Asks for the failed page again. */
+  readonly retryMore: () => void;
   /** Populated only when `status === 'error'`. */
   readonly errorKind: NewsSearchErrorKind | null;
   /**
@@ -63,6 +74,22 @@ export function useNewsSearch(debounceMs: number = NEWS_SEARCH_DEBOUNCE_MS): Use
   // Monotonic id — guards against a slow, now-superseded response landing
   // after a faster later one and clobbering it (classic debounced-typing race).
   const requestIdRef = useRef(0);
+  // What the next page needs: whose it is, where it starts, and how the last ask went.
+  const [more, setMore] = useState<NewsSearchMore>('idle');
+  const moreRef = useRef<NewsSearchMore>('idle');
+  const queryRef = useRef('');
+  const cursorRef = useRef<string | null>(null);
+  const hitsRef = useRef<NewsSearchHit[]>([]);
+
+  const showMore = useCallback((next: NewsSearchMore) => {
+    moreRef.current = next;
+    setMore(next);
+  }, []);
+
+  const showHits = useCallback((next: NewsSearchHit[]) => {
+    hitsRef.current = next;
+    setHits(next);
+  }, []);
 
   const trimmed = query.trim();
 
@@ -70,31 +97,72 @@ export function useNewsSearch(debounceMs: number = NEWS_SEARCH_DEBOUNCE_MS): Use
   // effect below and by `retry`, which calls it directly with a fresh
   // request id to skip the debounce.
   const runSearch = useCallback((q: string, requestId: number) => {
-    searchNews(q)
+    const fail = (kind: NewsSearchErrorKind) => {
+      showHits([]);
+      setErrorKind(kind);
+      setStatus('error');
+    };
+    searchNewsPage(q)
       .then((result) => {
         if (requestIdRef.current !== requestId) return; // superseded
-        if (result.ok) {
-          setHits(result.hits);
-          setStatus('success');
-        } else {
-          setHits([]);
-          setErrorKind(result.kind);
-          setStatus('error');
-        }
+        if (!result.ok) return fail(result.kind);
+        queryRef.current = q;
+        cursorRef.current = result.nextCursor;
+        showHits(result.hits);
+        setStatus('success');
       })
       .catch((error: unknown) => {
         if (requestIdRef.current !== requestId) return;
         logger.captureException(error, {
-          tags: { hook: 'use-news-search', method: 'searchNews' },
+          tags: { hook: 'use-news-search', method: 'searchNewsPage' },
         });
-        setHits([]);
-        setErrorKind('unknown');
-        setStatus('error');
+        fail('unknown');
       });
-  }, []);
+  }, [showHits]);
+
+  const fetchNextPage = useCallback(() => {
+    const requestId = requestIdRef.current;
+    const after = cursorRef.current;
+    if (!after) return;
+    showMore('loading');
+    searchNewsPage(queryRef.current, after)
+      .then((result) => {
+        if (requestIdRef.current !== requestId) return;
+        if (!result.ok) return showMore('error');
+        cursorRef.current = result.nextCursor;
+        const seen = new Set(hitsRef.current.map((h) => h._id));
+        const fresh = result.hits.filter((h) => !seen.has(h._id));
+        // A page that adds nothing grows no list, so no scroll would ask for the one after it.
+        if (fresh.length === 0 && result.nextCursor) return fetchNextPage();
+        showHits([...hitsRef.current, ...fresh]);
+        showMore('idle');
+      })
+      .catch((error: unknown) => {
+        if (requestIdRef.current !== requestId) return;
+        logger.captureException(error, {
+          tags: { hook: 'use-news-search', method: 'searchNewsPage' },
+        });
+        showMore('error');
+      });
+  }, [showHits, showMore]);
+
+  const loadMore = useCallback(() => {
+    if (moreRef.current === 'idle') fetchNextPage();
+  }, [fetchNextPage]);
+
+  const retryMore = useCallback(() => {
+    if (moreRef.current === 'error') fetchNextPage();
+  }, [fetchNextPage]);
+
+  /** A new first page is on its way or the search is over: the old pages are nobody's. */
+  const dropPages = useCallback(() => {
+    cursorRef.current = null;
+    showMore('idle');
+  }, [showMore]);
 
   useEffect(() => {
     if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
+    dropPages();
 
     if (trimmed.length < SEARCH_NEWS_MIN_QUERY_LENGTH) {
       // Invalidate any in-flight request so a stale response can't land after
@@ -102,7 +170,7 @@ export function useNewsSearch(debounceMs: number = NEWS_SEARCH_DEBOUNCE_MS): Use
       // panel should clear the instant the floor is crossed downward.
       requestIdRef.current += 1;
       setStatus('idle');
-      setHits([]);
+      showHits([]);
       setErrorKind(null);
       return;
     }
@@ -118,7 +186,7 @@ export function useNewsSearch(debounceMs: number = NEWS_SEARCH_DEBOUNCE_MS): Use
     // provably still set at this point; closing over the local avoids an
     // always-true null check.
     return () => clearTimeout(timer);
-  }, [trimmed, debounceMs, runSearch]);
+  }, [trimmed, debounceMs, runSearch, showHits, dropPages]);
 
   const clear = useCallback(() => setQuery(''), []);
 
@@ -127,9 +195,10 @@ export function useNewsSearch(debounceMs: number = NEWS_SEARCH_DEBOUNCE_MS): Use
     if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
     setStatus('loading');
     setErrorKind(null);
+    dropPages();
     const requestId = (requestIdRef.current += 1);
     runSearch(trimmed, requestId);
-  }, [trimmed, runSearch]);
+  }, [trimmed, runSearch, dropPages]);
 
   return {
     query,
@@ -137,6 +206,9 @@ export function useNewsSearch(debounceMs: number = NEWS_SEARCH_DEBOUNCE_MS): Use
     clear,
     status,
     hits,
+    more,
+    loadMore,
+    retryMore,
     errorKind,
     retry,
     isActive: trimmed.length > 0,

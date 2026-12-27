@@ -387,6 +387,13 @@ query<'publicationDisplayNames'>('PublicationDisplayNames', (c) => ({
     publicationDisplayNames: displayNamesFor(c.variables.names ?? []),
 }));
 
+query<'searchNewsPage'>('SearchNewsPage', (c) => ({
+    searchNewsPage: {
+        __typename: 'NewsSearchPage',
+        hits: isEmpty(c) || c.variables.after ? [] : searchHits(c, c.variables.limit),
+        nextCursor: null,
+    },
+}));
 query<'searchNews'>('SearchNews', (c) => ({
     searchNews: isEmpty(c) ? [] : searchHits(c, c.variables.limit),
 }));
