@@ -239,10 +239,13 @@ describe('stories Mera has not read', () => {
   });
 
   it('with nothing suggested yet, the page says how many wait instead of no stories', async () => {
-    await setRows([unread('a', 5), unread('b', 10)]);
+    // Two copies of one story and another: the number the menu shows, which counts stories.
+    await setRows([{ ...unread('a', 5), storyKey: 's1' }, { ...unread('c', 7), storyKey: 's1' }, unread('b', 10)]);
     await open();
     expect(cards()).toEqual([]);
     expect(screen.getByText("2 articles Mera hasn't read")).toBeTruthy();
+    await openChoiceMenu('fact-filter', WITH_UNREAD);
+    expect(screen.getByText('Not read by Mera 2', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByText(/No stories for this fact/)).toBeNull();
   });
 

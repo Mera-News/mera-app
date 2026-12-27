@@ -357,7 +357,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     () => (tailUpgrade ? <ReadHoldUpgradeButton testID="feed-tail-upgrade" align="center" /> : undefined),
     [tailUpgrade],
   );
-  // A story Mera discards flies down and its slot closes (LeavingCard); this drops it even when its
+  // A not-read story Mera discards flies down and its slot closes (LeavingCard); this drops it even when its
   // row never mounted.
   const motion = useMotionAllowed();
   const leavingList = useMemo(() => [...leavingIds], [leavingIds]);
@@ -404,6 +404,8 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         registerRow={registerRow}
       />
       );
+      // Only a not-read story leaves while the reader looks (useFeedScreen).
+      if (index < picksCount) return row;
       return (
         <>
           {/* Outside the leaving wrapper, so it never leaves with a card. */}

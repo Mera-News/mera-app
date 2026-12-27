@@ -176,5 +176,5 @@ export function useFactStories({
     [renderCard, onGone],
   );
 
-  return { groups, discarded, items, renderItem, unreadCount, holdLine, holdReason };
+  return { groups, discarded, items, renderItem, holdLine, holdReason };
 }

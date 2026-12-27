@@ -5,9 +5,9 @@ import { useWindowDimensions } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 /**
- * The wrapper every story row on the fact screen (and every not-read row on
- * the Feed) renders through, so a story
- * that starts leaving keeps its mounted card (no image reload, no new
+ * The wrapper every story row on the fact screen and every not-read row on the
+ * Feed renders through (a suggested one on the Feed never flies off: it goes
+ * while the Feed is off screen), so a story that starts leaving keeps its mounted card (no image reload, no new
  * translation). While `leaving`, the story stays in its place for a second,
  * then flies off the bottom of the screen while its slot closes, so the cards
  * below move up. With motion off (Lite or Reduce Motion) it fades and

@@ -291,12 +291,13 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     [order, itemsById],
   );
 
-  // No discarded story stays on the Feed (owner): a pick or a not-read story leaves the list once
-  // every one of its articles is one Mera read and discarded, of any age, or a copy attached behind another
-  // card. Nothing else moves it: an opened, held, aged or excluded row stays where it is.
-  // FeedScreen holds a leaving story a second, flies it down and calls `onLeaveGone`; it is then off
-  // the list for as long as it would still leave (a row read again as relevant comes back). The
-  // reader finds it under Discarded on its fact's page.
+  // A story every one of whose articles Mera read and discarded (of any age), or attached behind another
+  // card, leaves the Feed (owner). Nothing else moves it: an opened, held, aged or excluded row stays.
+  // A not-read story leaves in place: FeedScreen holds it a second, flies it down and calls
+  // `onLeaveGone`; it is then off the list for as long as it would still leave (a row read again as
+  // relevant comes back). A suggested one goes only while nobody is looking (below, beside the purge).
+  // The reader finds it under Discarded on its fact's page. One tied to no fact (mostly top headlines)
+  // is listed nowhere, by the owner's decision.
   const [goneRows, setGoneRows] = useState<{ epoch: number; ids: ReadonlySet<string> }>({ epoch: 0, ids: NO_IDS });
   const gone = goneRows.epoch === sessionEpoch ? goneRows.ids : NO_IDS;
   const onLeaveGone = useCallback(
@@ -307,22 +308,23 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       }),
     [sessionEpoch],
   );
-  const departing = useMemo(() => {
+  const departs = useMemo(() => {
     const byArticle = new Map(suggestions.map((s) => [s.articleId, s]));
     const attached = new Set(allCandidates.flatMap((c) => c.memberIds.slice(c.memberIds.length - (c.attachedCount ?? 0))));
-    const departs = (m: string) => {
-      const row = byArticle.get(m);
-      return attached.has(m) || (!!row && isDiscardedVisible(row, -Infinity));
-    };
-    const out = new Set<string>();
-    for (const it of [...data, ...folded.tail]) if (it.memberIds.every(departs)) out.add(it.id);
+    return (it: FeedListItem) =>
+      it.memberIds.every((m) => {
+        const row = byArticle.get(m);
+        return attached.has(m) || (!!row && isDiscardedVisible(row, -Infinity));
+      });
+  }, [suggestions, allCandidates]);
+  const departing = useMemo(() => {
+    const out = new Set(folded.tail.filter(departs).map((it) => it.id));
     return out.size > 0 ? out : NO_IDS;
-  }, [suggestions, allCandidates, data, folded]);
+  }, [folded, departs]);
   const leavingIds = useMemo(() => {
     const out = new Set([...departing].filter((id) => !gone.has(id)));
     return out.size > 0 ? out : NO_IDS;
   }, [departing, gone]);
-  const picks = useMemo(() => data.filter((it) => !(gone.has(it.id) && departing.has(it.id))), [data, gone, departing]);
   const tail = useMemo(() => {
     const rows = gone.size > 0 ? folded.tail.filter((it) => !(gone.has(it.id) && departing.has(it.id))) : folded.tail;
     if (purgedGone.size === 0) return rows;
@@ -768,16 +770,21 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     }
   }, [candidates, isFocused, orderHydrated, openedHydrated, deepestSeenIdRef, extendPinFromLayout, sessionEpoch]);
 
-  // Cards whose stored articles a fact delete destroyed leave while the Feed is off screen, or as it
-  // comes back, never under the reader's finger. Declared after the ingest above: run first, that
-  // would lay the old candidates straight back.
+  // Cards whose stored articles a fact delete destroyed, and suggested ones Mera has since discarded,
+  // leave while the Feed is off screen, or as it comes back, never under the reader's finger. Declared
+  // after the ingest above: run first, that would lay the old candidates straight back.
   const purgePending = useFeedOrderStore((s) => s.purgedPending.size > 0);
   const shownRef = useRef(false);
   useEffect(() => {
     const arriving = isFocused && !shownRef.current;
     shownRef.current = isFocused;
-    if (purgePending && orderHydrated && (!isFocused || arriving)) useFeedOrderStore.getState().dropPurged();
-  }, [purgePending, orderHydrated, isFocused]);
+    if (!orderHydrated || (isFocused && !arriving)) return;
+    if (purgePending) useFeedOrderStore.getState().dropPurged();
+    // A discarded card the reader opened stays until the next session.
+    const opened = useOpenedStoriesStore.getState().articleIds;
+    const { order: ids, itemsById: items, removeIds } = useFeedOrderStore.getState();
+    removeIds(ids.filter((id) => items[id] && departs(items[id]) && !items[id].memberIds.some((m) => opened.has(m))));
+  }, [purgePending, orderHydrated, isFocused, departs]);
 
   // Display list (feed-entries `layoutFeed`): the STATIC pinned prefix, then
   // the DYNAMIC region by tier, then priority x freshness, then the not-read
@@ -793,7 +800,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       layoutFeed({
         // A card keeps the article it first showed, which a re-election can
         // leave out of `item.suggestion`: the hide reads what the card shows.
-        data: picks.filter(
+        data: data.filter(
           (it) =>
             !isMutedPublication(displayedSuggestionOf(it, liveById, rowSessionRef.current).publication_name, userGeoLanguageCtx),
         ),
@@ -807,7 +814,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
         // The client's Show filter is an older build's: every reader gets the same Feed.
         show: 'all',
       }),
-    [picks, partitionSnapshot, pin, liveById, userGeoLanguageCtx, tail],
+    [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, tail],
   );
   layoutRef.current = layout;
   layoutSeededRef.current = partitionSnapshot.seeded && ingestedEpoch === sessionEpoch;

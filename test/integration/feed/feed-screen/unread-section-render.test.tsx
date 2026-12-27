@@ -235,16 +235,6 @@ it('only a leaving card carries a zIndex, so iOS keeps the list anchored on the 
   expect(cellStyle({ item: u1, index: 1 })?.zIndex).toBeGreaterThan(0);
 });
 
-it('a suggested card that is leaving flies off too, and the card is not mounted again for it', async () => {
-  feed();
-  const view = await show();
-  feed({ leavingIds: new Set(['pick']) });
-  await view.rerender(<FeedScreen active header={header} />);
-  expect(screen.getByTestId('card-pick', HIDDEN)).toBeTruthy();
-  await advance(1500);
-  expect(onLeaveGone).toHaveBeenCalledWith('pick');
-});
-
 it('the Feed ends with the end card (Add a fact, then Refresh), then the shortcuts with no header', async () => {
   feed({ listData: [pick] });
   const view = await show();

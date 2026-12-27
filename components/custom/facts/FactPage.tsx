@@ -139,7 +139,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     // ── Stories ────────────────────────────────────────────────────────────
     const factRows = useFactRows(factId, active);
     const row = factRows?.rows.get(factId);
-    const { groups, discarded, items, renderItem: renderStory, unreadCount, holdLine, holdReason } = useFactStories({ factId, row });
+    const { groups, discarded, items, renderItem: renderStory, holdLine, holdReason } = useFactStories({ factId, row });
     const [filter, setFilter] = useState<StoryFilter>('suggested');
     const topicStories = useMemo(() => storiesPerTopic(groups), [groups]);
     const total = groups.length + discarded.length;
@@ -438,8 +438,8 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                                 ? t('facts.page.discardedEmpty')
                                 : filter === 'unread'
                                   ? t('feed.show.emptyUnread')
-                                  : unreadCount > 0
-                                    ? t('feed.notRead.upgradeTitle', { count: unreadCount, formatted: formatCount(unreadCount, i18n.language) })
+                                  : unread > 0
+                                    ? t('feed.notRead.upgradeTitle', { count: unread, formatted: formatCount(unread, i18n.language) })
                                     : t('facts.page.impactfulEmpty')}
                         </Text>
                     </View>
