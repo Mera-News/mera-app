@@ -2937,11 +2937,11 @@
     "offline": "You're offline. World pages and search need a connection.",
     "search": {
       "placeholder": "Search all news",
-      "empty": "Search news Mera found in the last 48 hours.",
+      "empty": "Search the news Mera found.",
       "count_one": "{{count}} story",
       "count_other": "{{count}} stories",
       "errorRetry": "Couldn't search right now.",
-      "noMatch": "No news matches this in the last 48 hours.",
+      "noMatch": "No news matches this.",
       "noMatchTry": "Check the spelling, or try fewer words.",
       "privacy": "Mera doesn't link your searches to your account."
     },

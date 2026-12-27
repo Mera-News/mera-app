@@ -88,12 +88,13 @@ export interface VisibilityInput {
 /**
  * Whether the button shows. Never gated on focus or on the surface: those
  * lag a tab switch by a few frames, which is what made per-tab buttons blink.
- * On a tab the keyboard and World's Arrange hide it; on Search, an article
- * and a story timeline it rides above the keyboard instead (Search focuses its field on arrival).
+ * On a tab the keyboard and World's Arrange hide it, and on Search the keyboard
+ * does; on an article and a story timeline it rides above the keyboard instead.
  */
 export function meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp, scrolledAway, meraAi }: VisibilityInput): boolean {
   if (route === 'other' || !hydrated || chatOpen || scrolledAway || meraAi !== 'on') return false;
-  if (route === 'tab' && (arrangeOpen || keyboardUp)) return false;
+  if (route === 'tab' && arrangeOpen) return false;
+  if ((route === 'tab' || route === 'search') && keyboardUp) return false;
   return true;
 }
 

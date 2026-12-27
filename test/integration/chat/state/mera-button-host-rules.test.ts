@@ -59,10 +59,11 @@ describe('meraButtonVisible', () => {
     expect(meraButtonVisible({ ...shown, route: 'article', chatOpen: true })).toBe(false);
   });
 
-  it('hides for the keyboard and Arrange on a tab, but rides the keyboard on Search and articles', () => {
+  it('hides for the keyboard on a tab and Search and for Arrange on a tab, but rides the keyboard on articles and stories', () => {
     expect(meraButtonVisible({ ...shown, keyboardUp: true })).toBe(false);
     expect(meraButtonVisible({ ...shown, arrangeOpen: true })).toBe(false);
-    expect(meraButtonVisible({ ...shown, route: 'search', keyboardUp: true })).toBe(true);
+    expect(meraButtonVisible({ ...shown, route: 'search', keyboardUp: true })).toBe(false);
+    expect(meraButtonVisible({ ...shown, route: 'search' })).toBe(true);
     expect(meraButtonVisible({ ...shown, route: 'article', keyboardUp: true })).toBe(true);
     expect(meraButtonVisible({ ...shown, route: 'story', keyboardUp: true })).toBe(true);
   });

@@ -113,10 +113,12 @@ describe('when the button shows', () => {
     expect(result.current).toBe(expected);
   });
 
-  it('the keyboard hides it on a tab but not on Search', async () => {
+  it('the keyboard hides it on a tab and on Search, not on an article', async () => {
     await hydrateMeraButtonCorner();
     expect(await (await renderHook(() => useShown(TAB, { keyboardUp: true }))).result.current).toBe(false);
-    expect(await (await renderHook(() => useShown(['logged-in', 'search'], { keyboardUp: true }))).result.current).toBe(true);
+    expect(await (await renderHook(() => useShown(['logged-in', 'search'], { keyboardUp: true }))).result.current).toBe(false);
+    expect(await (await renderHook(() => useShown(['logged-in', 'search']))).result.current).toBe(true);
+    expect(await (await renderHook(() => useShown(['logged-in', 'article-detail'], { keyboardUp: true }))).result.current).toBe(true);
   });
 });
 

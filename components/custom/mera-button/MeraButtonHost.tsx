@@ -7,9 +7,9 @@
 // never by focus or by which tab reported a surface; those lag a switch by a
 // few frames, which is what made four per-tab buttons blink. Allowlist: every
 // screen under app_container, Search and the two article pages. It hides while
-// the chat is open, before the stored corner loads, and on a tab while the
-// keyboard is up or World's Arrange is open; on Search and an article a
-// bottom-corner button rides above the keyboard instead. It also steps aside
+// the chat is open, before the stored corner loads, on a tab while
+// World's Arrange is open, and on a tab or Search while the keyboard is up; on
+// an article a bottom-corner button rides above the keyboard instead. It also steps aside
 // while the reader scrolls down (mera-button-away.ts), never for a screen reader.
 //
 // WHAT A TAP OPENS: the current page's chat (the last reported surface, held
@@ -116,7 +116,7 @@ interface PlacedProps {
   readonly switchingTab: boolean;
   readonly frame: CornerFrame;
   readonly context?: ChatContext;
-  /** Off the tabs: a bottom corner lifts above the keyboard. */
+  /** On an article or a story: a bottom corner lifts above the keyboard. */
   readonly rideKeyboard: boolean;
   readonly working: boolean;
   readonly unread: boolean;
@@ -327,7 +327,7 @@ const MeraButtonHost: React.FC = () => {
               switchingTab={onTab && surface !== null && tabForSurface(surface) !== segments[2]}
               frame={frame}
               context={context}
-              rideKeyboard={!onTab}
+              rideKeyboard={route === 'article' || route === 'story'}
               working={working}
               unread={unread}
             />
