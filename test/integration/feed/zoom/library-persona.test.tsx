@@ -1,7 +1,7 @@
 // Saved, History (reading log) and the persona article list open their article through expo-router's Link
 // (Apple's zoom on iOS 18+): a tap pushes once, to the expected href. Mocked: expo-router's Link (its asChild
 // contract: the child gets role "link" and onPress = ours, then the push; Link.AppleZoom is expo-router's own
-// Slot, which throws on an array style), the visits and persona reads (database edges).
+// Slot, which throws on an array style), the visits read and the section snapshots (database edges).
 // Saved runs over the in-memory DB.
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
@@ -11,6 +11,7 @@ import SavedSuggestionsScreen from '@/components/custom/saved-suggestions/SavedS
 import { saveStandaloneArticle, saveSuggestion } from '@/lib/database/services/saved-article-suggestion-service';
 import { __resetSavedStateForTests } from '@/lib/saved-state';
 import { setHeadlineTitles } from '@/lib/headline-titles/headline-title-store';
+import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { initI18nEn } from '@/test/helpers';
 import { newsArticle, seedSuggestion } from '../detail/seed';
 
@@ -69,12 +70,26 @@ jest.mock('@/components/custom/library/use-activity-visits', () => ({
     ],
   }),
 }));
-jest.mock('@/lib/database/services/article-suggestion-reads', () => ({
-  ...jest.requireActual('@/lib/database/services/article-suggestion-reads'),
-  getArticleSuggestionsByTopicTexts: async () => [
-    { id: 'sug-9', articleId: 'a0000000000000000000000a', titleEn: 'Persona story', titleOriginal: null, publicationName: 'Harbour Daily', countryCode: 'NL', languageCode: 'nl', firstPubDate: null, imageUrl: null, articleUrl: null },
-  ],
-}));
+const mockSnapshots = {
+  topics: new Map([['t1', { factId: 'f1', weight: 0.8, highPriority: false, status: 'active' }]]),
+  facts: new Map([['f1', { weight: 1, createdAtMs: 1, statement: 'I sail' }]]),
+  locations: new Map(),
+  factStatements: new Map([['f1', 'I sail']]),
+  hasTopics: true,
+};
+jest.mock('@/components/custom/for-you/use-section-snapshots', () => ({ useSectionSnapshots: () => mockSnapshots }));
+
+/** The Persona list of the fact's topic, over one relevant story of the feed store. */
+async function openPersonaList() {
+  const at = new Date().toISOString();
+  const story = {
+    _id: 'sug-9', articleId: 'a0000000000000000000000a', status: 'complete', relevance: 0.7, reason: 'You sail.', title_en: 'Persona story', title_original: null,
+    publication_name: 'Harbour Daily', country_code: 'NL', language_code: 'nl', image_url: null, article_url: null, clusters: [], userTopicIds: [],
+    matchedTopics: [{ topicId: 't1', text: 'topic' }], factIds: ['f1'], firstPubDate: at, createdAt: at,
+  } as unknown as ForYouSuggestion;
+  useForYouStore.setState({ suggestions: [story] });
+  await render(<PersonaArticleList topicTexts={['topic']} factId="f1" topicId="t1" onBack={() => {}} />);
+}
 
 beforeAll(initI18nEn, 60_000);
 beforeEach(() => {
@@ -82,6 +97,7 @@ beforeEach(() => {
   mockRouterPush.mockClear();
   mockOpenArticle.mockClear();
   __resetSavedStateForTests();
+  useForYouStore.setState({ suggestions: [] });
 });
 
 it('Saved: an article row pushes article-detail once, with no reason lookup', async () => {
@@ -129,7 +145,7 @@ describe('History', () => {
 });
 
 it('Persona list: a row pushes the article route (preferReason) once, by the article id', async () => {
-  await render(<PersonaArticleList topicTexts={['topic']} onBack={() => {}} />);
+  await openPersonaList();
   const title = await screen.findByText('Persona story');
   await act(async () => {});
   await fireEvent(title, 'pressIn', { nativeEvent: { pageX: 10, pageY: 10 } });
@@ -141,6 +157,6 @@ it('Persona list: a row pushes the article route (preferReason) once, by the art
 
 it('Persona list: a row shows the server title, looked up by the article id', async () => {
   setHeadlineTitles('en', { a0000000000000000000000a: 'Server title' });
-  await render(<PersonaArticleList topicTexts={['topic']} onBack={() => {}} />);
+  await openPersonaList();
   expect(await screen.findByText('Server title')).toBeTruthy();
 });

@@ -7,8 +7,11 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import InterestRoute from '@/app/logged-in/app_container/feed/interest';
 import FactRoute from '@/app/logged-in/app_container/feed/fact';
+import PersonaArticles from '@/app/logged-in/persona-articles';
 import FactPage from '@/components/custom/facts/FactPage';
 import { openFactPage } from '@/components/custom/facts/open-fact-page';
+import i18n from '@/lib/i18n';
+import { cleanParams, ROOT_ROUTES } from '@/lib/navigation/resume-spot-core';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useSectionVisitsStore } from '@/lib/stores/section-visits-store';
@@ -101,6 +104,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
   const { View } = require('react-native');
   return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
 });
+jest.mock('@/components/ui/gluestack-ui-provider', () => ({ GluestackUIProvider: ({ children }: { children: React.ReactNode }) => children }));
 jest.mock('@/components/custom/MeraLogo', () => () => null);
 jest.mock('@/components/ui/bottom-sheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/components/ui/confirm-dialog', () => ({ ConfirmDialog: () => null }));
@@ -111,6 +115,7 @@ const NOW = Date.now();
 const TITLES: Record<string, string> = {
   a: 'Mayor opens new cycle bridge',
   b: 'Harbour strike halts container ships',
+  c: 'Bridge for bikes opened by mayor',
   d: 'Museum unveils restored painting',
   v: 'Regatta postponed by high winds',
 };
@@ -138,7 +143,7 @@ const below = (id: string, ageMin: number) => row(id, ageMin, { relevance: 0.1, 
 const sail = { matchedTopics: [{ topicId: 't2', text: 'sailing' }], factIds: ['f2'] } as Partial<ForYouSuggestion>;
 const setRows = (rows: ForYouSuggestion[]) => act(async () => useForYouStore.setState({ suggestions: rows }));
 const settle = () => act(async () => void (await jest.advanceTimersByTimeAsync(50)));
-const cards = () => screen.queryAllByTestId(/^card-[abdv]$/).map((n) => n.props.testID);
+const cards = () => screen.queryAllByTestId(/^card-[abcdv]$/).map((n) => n.props.testID);
 
 async function show(el: React.ReactElement) {
   await render(<GestureHandlerRootView>{el}</GestureHandlerRootView>);
@@ -223,6 +228,48 @@ it("a topic's row counts the stories Articles counts, never the discarded ones",
   expect(screen.getByText('2 stories')).toBeTruthy();
   await setRows([below('d', 10)]);
   expect(screen.getByText('0 stories')).toBeTruthy();
+});
+
+describe("a topic's own list", () => {
+  // `v` matched the same words under the sailing fact; `a` and `c` are copies of one story.
+  const sameWords = { matchedTopics: [{ topicId: 't2', text: 'Cycling' }], factIds: ['f2'] } as Partial<ForYouSuggestion>;
+  const stories = () => [row('a', 5, { storyKey: 's1' }), row('c', 8, { storyKey: 's1' }), below('d', 10), row('b', 20), row('v', 30, sameWords)];
+  const titles = () => Object.keys(TITLES).filter((id) => screen.queryByText(TITLES[id]));
+
+  it('holds the stories its row counts, one card each: none discarded, none of another fact', async () => {
+    mockTopics = [{ id: 't1', text: 'cycling', status: 'active', weight: 1 }];
+    await setRows(stories());
+    await open();
+    // One card for the two copies: the front the Articles tab draws.
+    expect(cards()).toEqual(['card-c', 'card-b']);
+    await fireEvent.press(screen.getByTestId('fact-tabs-topics'));
+    expect(screen.getByText('2 stories')).toBeTruthy();
+    mockPush.mockClear();
+    await fireEvent.press(screen.getByTestId('fact-topic-t1'));
+    const { pathname, params } = mockPush.mock.calls[0][0];
+    expect(pathname).toBe('/logged-in/persona-articles');
+    await screen.unmount();
+    // The resume spot keeps every param the list needs.
+    expect(cleanParams(ROOT_ROUTES['persona-articles'], params)).toEqual(params);
+    mockParams = params;
+    await show(<PersonaArticles />);
+    expect(titles()).toEqual(['b', 'c']);
+  });
+
+  it('opened from an older spot, which names no fact, holds the relevant stories of every fact with that topic', async () => {
+    mockParams = { topicTexts: JSON.stringify(['cycling']) };
+    await setRows(stories());
+    await show(<PersonaArticles />);
+    expect(titles()).toEqual(['b', 'c', 'v']);
+  });
+
+  it('with only discarded stories it says there are none', async () => {
+    mockParams = { topicTexts: JSON.stringify(['cycling']), factId: 'f1', topicId: 't1' };
+    await setRows([below('d', 10)]);
+    await show(<PersonaArticles />);
+    expect(titles()).toEqual([]);
+    expect(screen.getByText(i18n.t('sources.noArticlesFound'))).toBeTruthy();
+  });
 });
 
 it('marks what arrived since the last visit, never a discarded one', async () => {

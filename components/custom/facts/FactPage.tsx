@@ -191,6 +191,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
     const renderItem = useCallback(
         ({ item }: { item: Item }) => {
             if (item.kind === 'topic') {
+                const storyCount = topicStories(item.topic).length;
                 const isNew = knownIds !== null && !knownIds.has(item.topic.id);
                 const row = (
                     <View style={{ marginHorizontal: 14, flexDirection: 'row', alignItems: 'center' }}>
@@ -199,12 +200,12 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
                                 testID={`fact-topic-${item.topic.id}`}
                                 title={sentenceCase(item.topic.text)}
                                 translatable
-                                subtitle={startsAt && topicStories(item.topic) === 0 ? undefined : t('facts.page.storyCount', { count: topicStories(item.topic) })}
+                                subtitle={startsAt && storyCount === 0 ? undefined : t('facts.page.storyCount', { count: storyCount })}
                                 trailing={isNew ? <NewPill label={t('facts.page.new')} /> : null}
                                 onPress={() =>
                                     router.push({
                                         pathname: '/logged-in/persona-articles',
-                                        params: { topicTexts: JSON.stringify([item.topic.text]) },
+                                        params: { topicTexts: JSON.stringify([item.topic.text]), factId, topicId: item.topic.id },
                                     })
                                 }
                                 hideChevron
@@ -225,7 +226,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
             }
             return <View style={{ marginHorizontal: 12 }}>{renderStory(item)}</View>;
         },
-        [knownIds, topicStories, startsAt, colors, t, renderStory, askDeleteTopic],
+        [factId, knownIds, topicStories, startsAt, colors, t, renderStory, askDeleteTopic],
     );    // The level is a filter: say which suggestions it shows, not just its name.
     const feedLevelLine = t(FEED_LEVEL_LINE[feedLevel]);
 

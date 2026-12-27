@@ -7,17 +7,18 @@ function row(id: string, over: Partial<ForYouSuggestion>): ForYouSuggestion {
 }
 
 describe('fact page model', () => {
-    it('counts a story once per matched topic, by id or by text', () => {
-        const count = storiesPerTopic([
+    it('lists a story once per matched topic, by id or by text', () => {
+        const of = storiesPerTopic([
             { data: row('1', { matchedTopics: [{ topicId: 't1', text: 'Power outages' }] }), members: [] },
             {
                 data: row('2', { matchedTopics: [{ topicId: 't1', text: 'Power outages' }] }),
                 members: [row('3', { matchedTopics: [{ topicId: null, text: 'Housing' }] })],
             },
         ]);
-        expect(count({ id: 't1', text: 'Power outages' })).toBe(2);
-        expect(count({ id: 't9', text: ' housing ' })).toBe(1);
-        expect(count({ id: 't8', text: 'Nothing' })).toBe(0);
+        const ids = (topic: { id: string; text: string }) => of(topic).map((s) => s.data._id);
+        expect(ids({ id: 't1', text: 'Power outages' })).toEqual(['1', '2']);
+        expect(ids({ id: 't9', text: ' housing ' })).toEqual(['2']);
+        expect(ids({ id: 't8', text: 'Nothing' })).toEqual([]);
     });
 });
 

@@ -2,6 +2,7 @@
 // of the Feed's own `buildFactRows`.
 
 import type { FactListItem } from '@/components/custom/for-you/fact-list-rows';
+import { isMutedPublication, type RankingContext } from '@/lib/feed-ordering/publication-tags';
 import type { FactRowGroup } from '@/lib/stores/fact-rows-selector';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
@@ -12,12 +13,22 @@ export interface Story {
 }
 
 /**
- * Stories per topic of this fact: a story counts once for
- * every topic any of its articles matched. Keyed by topic id, and by the
+ * A row's stories as the page lists them: without publications muted since the row was built, newest
+ * first. A story whose front is muted goes whole.
+ */
+export function shownStories(groups: readonly FactRowGroup[], ctx: RankingContext | null): FactRowGroup[] {
+    return groups
+        .filter((g) => !isMutedPublication(g.data.publication_name, ctx))
+        .sort((a, b) => b.pubDateMs - a.pubDateMs || a.data._id.localeCompare(b.data._id));
+}
+
+/**
+ * The stories of each topic, for the topic's row (their number) and the list it opens: a story is listed
+ * once for every topic any of its articles matched. Keyed by topic id, and by the
  * lower-cased text for matches that carry no id.
  */
-export function storiesPerTopic(stories: readonly Story[]): (topic: { id: string; text: string }) => number {
-    const byKey = new Map<string, number>();
+export function storiesPerTopic<T extends Story>(stories: readonly T[]): (topic: { id?: string; text: string }) => readonly T[] {
+    const byKey = new Map<string, T[]>();
     for (const story of stories) {
         const keys = new Set<string>();
         for (const s of [story.data, ...story.members]) {
@@ -26,9 +37,13 @@ export function storiesPerTopic(stories: readonly Story[]): (topic: { id: string
                 keys.add(`text:${m.text.trim().toLowerCase()}`);
             }
         }
-        for (const k of keys) byKey.set(k, (byKey.get(k) ?? 0) + 1);
+        for (const k of keys) {
+            const listed = byKey.get(k);
+            if (listed) listed.push(story);
+            else byKey.set(k, [story]);
+        }
     }
-    return (topic) => byKey.get(`id:${topic.id}`) ?? byKey.get(`text:${topic.text.trim().toLowerCase()}`) ?? 0;
+    return (topic) => byKey.get(`id:${topic.id}`) ?? byKey.get(`text:${topic.text.trim().toLowerCase()}`) ?? [];
 }
 
 /** The Articles filter: everything, what the Feed shows for this fact, or what Mera discarded. */

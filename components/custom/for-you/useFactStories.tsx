@@ -6,6 +6,7 @@ import { limitUnlockTime } from '@/components/custom/cards/reset-time';
 import { useReadHeld } from '@/components/custom/cards/use-read-held';
 import { useFeedbackSheet, type VerdictStoreAdapter } from '@/components/custom/feed/use-feedback-sheet';
 import { readHoldSentenceKey } from '@/components/custom/for-you/card-state';
+import { shownStories } from '@/components/custom/facts/fact-page-model';
 import { useFactListItems, type FactListItem } from '@/components/custom/for-you/fact-list-rows';
 import LeavingCard from '@/components/custom/for-you/LeavingCard';
 import { Pressable } from '@/components/ui/pressable';
@@ -69,13 +70,7 @@ export function useFactStories({
   // shortcut: a Not preferred tap reaches useFactRows only at its next activation, so hides are applied
   // here too. A story whose front is hidden goes whole until then.
   const liveCtx = useUserGeoLanguageContext();
-  const groups: FactRowGroup[] = useMemo(
-    () =>
-      (row?.groups ?? [])
-        .filter((g) => !isMutedPublication(g.data.publication_name, liveCtx))
-        .sort((a, b) => b.pubDateMs - a.pubDateMs || a.data._id.localeCompare(b.data._id)),
-    [row, liveCtx],
-  );
+  const groups = useMemo(() => shownStories(row?.groups ?? [], liveCtx), [row, liveCtx]);
   const discarded: FactRowGroup[] = useMemo(
     () => (row?.discarded ?? []).filter((g) => !isMutedPublication(g.data.publication_name, liveCtx)),
     [row, liveCtx],

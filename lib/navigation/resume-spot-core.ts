@@ -47,7 +47,7 @@ export const ROOT_ROUTES: Readonly<Record<string, ParamSchema>> = {
   publication: { required: [], optional: ['publisherId', 'name', 'country', 'order'], anyOf: ['publisherId', 'name'] },
   'sources-publishers': { required: ['countryCode'], optional: ['countryName'] },
   'story-timeline': { required: ['trackedStoryId'], optional: [] },
-  'persona-articles': { required: ['topicTexts'], optional: ['factStatement'] },
+  'persona-articles': { required: ['topicTexts'], optional: ['factId', 'topicId', 'factStatement'] },
   // Search restores EMPTY: the query is never stored (typed text holds the reload).
   search: NO_PARAMS,
 };
