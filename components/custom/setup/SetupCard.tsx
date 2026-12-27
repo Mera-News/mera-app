@@ -1,6 +1,6 @@
 // Setup's question card: the dots, one question and Continue. The host draws it over the screen, and a sheet
 // in its own window.
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -29,14 +29,19 @@ const WORDS = {
 const GAP = 12;
 const SIDE = 14;
 
-/** Reads the store and the counts itself. `inSheet`: placed inside a sheet's window, no arrow. */
+/** Reads the store and the counts itself. At one place from the window's bottom, so it goes in a view that
+ *  fills the window: over a screen, or with `inSheet` in a sheet's window. */
 export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): React.ReactElement | null {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
     const insets = useSafeAreaInsets();
     const step = useSetupStep();
-    const added = useSetupAdded(step);
+    const live = useSetupAdded(step);
+    // A sheet keeps the count it opened with, or the words change as it closes.
+    const [atOpen, setAtOpen] = useState<number | null>(null);
+    if (inSheet && atOpen === null && live !== null) setAtOpen(live);
+    const added = inSheet ? atOpen : live;
     const asked = useSetupAsked();
     const ai = useMeraAi();
     const offer = useServerTrialOffer();
@@ -66,11 +71,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
 
     return (
         <View
-            style={[
-                styles.card,
-                { backgroundColor: colors.surfaceRaised, borderColor: colors.line },
-                inSheet ? styles.inSheet : [styles.floating, { bottom: barTop + GAP }],
-            ]}
+            style={[styles.card, { backgroundColor: colors.surfaceRaised, borderColor: colors.line, bottom: barTop + GAP }]}
             onLayout={inSheet ? undefined : (e) => reportSetupCardHeight(e.nativeEvent.layout.height)}
             testID="setup-card"
         >
@@ -110,9 +111,16 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
 }
 
 const styles = StyleSheet.create({
-    card: { borderWidth: 1, borderRadius: 22, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 16 },
-    floating: { position: 'absolute', left: SIDE, right: SIDE },
-    inSheet: { marginHorizontal: SIDE },
+    card: {
+        position: 'absolute',
+        left: SIDE,
+        right: SIDE,
+        borderWidth: 1,
+        borderRadius: 22,
+        paddingHorizontal: 20,
+        paddingTop: 16,
+        paddingBottom: 16,
+    },
     dots: { gap: 6 },
     dot: { width: 6, height: 6, borderRadius: 3 },
     current: { width: 18 },
