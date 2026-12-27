@@ -160,7 +160,7 @@ describe('the country field', () => {
             };
             return HttpResponse.json({ data: { placeSearch: [utrecht] } });
         }));
-        await wrap(<PlaceStep kind="live" tabs={tabsWith(['country:NL'])} counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
+        await wrap(<PlaceStep tabs={tabsWith(['country:NL'])} counts={{ country: 'NL', follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
         await press('onboarding-country-statement');
         await type('onboarding-country-field', 'utrecht');
         await press('onboarding-country-field-check');
@@ -223,7 +223,7 @@ describe('a list the reader closed', () => {
     it('countries: the same', async () => {
         server.use(mockGql('PlaceSearch', { placeSearch: [] }));
         const prefix = 'onboarding-country';
-        await wrap(<PlaceStep kind="live" tabs={tabsWith([])} counts={{ country: null, follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
+        await wrap(<PlaceStep tabs={tabsWith([])} counts={{ country: null, follows: 0, facts: 0, sources: 0 }} onDone={jest.fn()} newsSettled />);
         await open(`${prefix}-question`);
         await type(`${prefix}-field`, 'germany');
         await wait(600);

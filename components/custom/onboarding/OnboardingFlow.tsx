@@ -398,7 +398,7 @@ function Page({ step, stepProps, onBack, tapped, onFinish, onStart, ai, showFact
                             <TrustStep key={step} tabs={tabs} counts={counts} onDone={onDone} />
                         ) : explorePage ? null : (
                             // The open tab, not the home one: after a relaunch the home tab may not have been opened.
-                            <PlaceStep key={step} kind="live" tabs={tabs} counts={counts} onDone={onDone} newsSettled={settled.includes(tabs.activeId)} />
+                            <PlaceStep key={step} tabs={tabs} counts={counts} onDone={onDone} newsSettled={settled.includes(tabs.activeId)} />
                         )}
                         <Animated.View
                             key="preview"

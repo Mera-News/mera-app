@@ -1,5 +1,4 @@
-// The place question, asked twice. "Show me news from ___" (setup's first page): the answer becomes a tab,
-// drawn with its news by the flow. "I live in ___" (the facts page, Mera AI on): the answer is the home fact.
+// "Where do you want news from?" (setup's first page): the answer becomes a tab, drawn with its news by the flow.
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
 import React, { useEffect, useRef, useState } from 'react';
@@ -13,11 +12,9 @@ import { localizedCountryName, searchSourceCountries, type SourceCountryHit } fr
 import { PlaceRow } from '@/components/custom/publication-preferences/SourceRow';
 import { explorePlaceId, type ExplorePlace } from '@/lib/explore/browse-places';
 import { foldedName, searchTownsResult } from '@/lib/explore/place-pages';
-import { homeStatement } from '@/lib/home-statement';
 import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
 import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
-import { homeTownOf, type HomeTown } from '@/lib/subscription/ensure-country-fact';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useCloseOnBack } from '../flow/back';
@@ -43,33 +40,18 @@ function phoneCountry(language: string): SourceCountryHit | null {
     return alpha3 ? { alpha2, alpha3, name: localizedCountryName(alpha3, language) } : null;
 }
 
-type PlaceStepProps =
-    | {
-          readonly kind: 'live';
-          readonly tabs: SetupTabs;
-          readonly counts: OnboardingCounts;
-          readonly onDone: () => void;
-          readonly newsSettled: boolean;
-      }
-    | {
-          readonly kind: 'home';
-          /** Question 1's answer, offered first. */
-          readonly country: string | null;
-          readonly town: HomeTown | null;
-          readonly onPick: (statement: string) => void;
-          readonly onSkip: () => void;
-          /** An earlier pick is still being taken back: nothing here moves on. */
-          readonly busy?: boolean;
-      };
+interface PlaceStepProps {
+    readonly tabs: SetupTabs;
+    readonly counts: OnboardingCounts;
+    readonly onDone: () => void;
+    readonly newsSettled: boolean;
+}
 
-export default function PlaceStep(props: PlaceStepProps) {
+export default function PlaceStep({ tabs, counts, onDone, newsSettled }: PlaceStepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
     const language = useAppLanguage();
-    const live = props.kind === 'live';
-    const prefix = live ? 'onboarding-country' : 'onboarding-home';
-    const tabs = props.kind === 'live' ? props.tabs : null;
     const [typed, setTyped] = useState('');
     const [focused, setFocused] = useState(false);
     const [picked, setPicked] = useState<string | null>(null);
@@ -79,25 +61,19 @@ export default function PlaceStep(props: PlaceStepProps) {
     const picking = useRef(false);
     const field = useRef<React.ComponentRef<typeof TextInput>>(null);
 
-    const hasTab = (code: string) => !!tabs?.pages.some((p) => p.id === `country:${code}`);
-    const home = props.kind === 'live' ? (picked ?? props.counts.country) : null;
-    const town = home ? tabs?.homeTown?.(home) : undefined;
+    const hasTab = (code: string) => tabs.pages.some((p) => p.id === `country:${code}`);
+    const home = picked ?? counts.country;
+    const town = home ? tabs.homeTown?.(home) : undefined;
     // A home taken off by its tabs' × empties the blank.
-    const answered = home && (!tabs?.loaded || hasTab(home) || town) ? home : null;
+    const answered = home && (!tabs.loaded || hasTab(home) || town) ? home : null;
     const asking = !answered || editing;
 
     const query = typed.trim();
     const found = searchSourceCountries(query, language);
-    const offeredCountry = props.kind === 'home' && props.country ? countries.alpha2ToAlpha3(props.country) : undefined;
-    // Question 1's country leads the home question, else the phone's region.
-    const lead =
-        props.kind === 'home' && offeredCountry
-            ? { alpha2: props.country as string, alpha3: offeredCountry, name: localizedCountryName(offeredCountry, language) }
-            : phoneCountry(language);
-    const offeredTown = props.kind === 'home' && !query ? props.town : null;
+    const lead = phoneCountry(language);
     const ranked = lead ? [...found.filter((h) => h.alpha2 === lead.alpha2), ...found.filter((h) => h.alpha2 !== lead.alpha2)] : found;
     // Typed, a country that already has a tab is shown too; at rest only the leading one, while it is new.
-    const rows = query ? ranked : !offeredTown && lead && lead.alpha2 !== answered ? [lead] : [];
+    const rows = query ? ranked : lead && lead.alpha2 !== answered ? [lead] : [];
     const typedTown = useDebouncedValue(query, 300);
     // Null towns: the search failed or never answered.
     const [search, setSearch] = useState<{ query: string; towns: ExplorePlace[] | null } | null>(null);
@@ -133,8 +109,7 @@ export default function PlaceStep(props: PlaceStepProps) {
     const searching = asking && query.length >= MIN_TOWN_QUERY && !answeredNow;
     // "Not found" only after a real empty answer.
     const noMatch = !!query && found.length === 0 && !towns.length && (query.length < MIN_TOWN_QUERY || (answeredNow && !failed));
-    // The home question shows its offer before the field is touched.
-    const open = asking && (focused || (!live && !query)) && (rows.length > 0 || towns.length > 0 || !!offeredTown || noMatch);
+    const open = asking && focused && (rows.length > 0 || towns.length > 0 || noMatch);
     // A Return waiting for the town search.
     const [held, setHeld] = useState<string | null>(null);
 
@@ -143,40 +118,26 @@ export default function PlaceStep(props: PlaceStepProps) {
         Keyboard.dismiss();
     };
     // The edit is closed too, or Back would leave the page when no list is open.
-    useCloseOnBack((open && focused) || editing, () => {
+    useCloseOnBack(open || editing, () => {
         close();
         if (editing) {
             setEditing(false);
             setTyped('');
         }
     });
-    useContinue(
-        props.kind === 'home'
-            ? // With words in the field Continue is Return, never a Skip that drops them.
-              props.busy
-              ? { enabled: false, onPress: () => {}, onSkip: () => {} }
-              : { enabled: true, onPress: () => (query ? submit() : props.onSkip()), onSkip: props.onSkip }
-            : !open && !searching && !!answered && !editing && props.newsSettled
-              ? { enabled: true, onPress: props.onDone }
-              : null,
-    );
+    useContinue(!open && !searching && !!answered && !editing && newsSettled ? { enabled: true, onPress: onDone } : null);
 
     const pick = async (hit: SourceCountryHit) => {
         picking.current = true;
         close();
-        if (props.kind === 'home') {
-            setTyped('');
-            props.onPick(homeStatement(hit.alpha3));
-            return;
-        }
         // Already the answer: open its tab, write nothing. An answer with a town is not the same as the country alone.
-        if (hit.alpha2 === answered && !town && !props.tabs.homeTownName?.(hit.alpha2)) {
-            props.tabs.open(`country:${hit.alpha2}`);
+        if (hit.alpha2 === answered && !town && !tabs.homeTownName?.(hit.alpha2)) {
+            tabs.open(`country:${hit.alpha2}`);
             setTyped('');
             setEditing(false);
             return;
         }
-        if (!(await props.tabs.addCountry(hit.alpha2))) {
+        if (!(await tabs.addCountry(hit.alpha2))) {
             toastManager.showError(t('onboarding.v2.country.saveFailed'), '');
             return;
         }
@@ -188,15 +149,10 @@ export default function PlaceStep(props: PlaceStepProps) {
     const pickTown = async (place: ExplorePlace) => {
         picking.current = true;
         close();
-        if (props.kind === 'home') {
-            setTyped('');
-            props.onPick(homeTownOf(place).statement);
-            return;
-        }
         const id = explorePlaceId(place);
         if (id === town?.id) {
-            props.tabs.open(id as PageId);
-        } else if (!(await props.tabs.addCountry(place.countryCode, { town: place }))) {
+            tabs.open(id as PageId);
+        } else if (!(await tabs.addCountry(place.countryCode, { town: place }))) {
             toastManager.showError(t('onboarding.v2.country.saveFailed'), '');
             return;
         } else setPicked(place.countryCode);
@@ -241,11 +197,10 @@ export default function PlaceStep(props: PlaceStepProps) {
         field.current?.focus();
     });
 
-    const template =
-        props.kind === 'home' ? t('onboarding.v2.country.sentence') : t('onboarding.v2.country.newsSentence');
+    const template = t('onboarding.v2.country.newsSentence');
 
     if (!asking && answered) {
-        const name = town?.place.city ?? tabs?.homeTownName?.(answered) ?? countryInSentence(answered, language);
+        const name = town?.place.city ?? tabs.homeTownName?.(answered) ?? countryInSentence(answered, language);
         const statement = template.replace(BLANK_TOKEN, name);
         const { before, after } = splitSentence(template);
         const words = [styles.statement, { color: colors.ink }, dir.text];
@@ -270,7 +225,7 @@ export default function PlaceStep(props: PlaceStepProps) {
 
     return (
         <>
-            <Animated.View entering={appearIn()} exiting={appearOut()} onLayout={onQuestionLayout} testID={`${prefix}-question`}>
+            <Animated.View entering={appearIn()} exiting={appearOut()} onLayout={onQuestionLayout} testID="onboarding-country-question">
                 <BlankSentence
                     template={template}
                     value={typed}
@@ -299,36 +254,26 @@ export default function PlaceStep(props: PlaceStepProps) {
                         }
                     }}
                     inputRef={field}
-                    testID={`${prefix}-field`}
+                    testID="onboarding-country-field"
                 />
             </Animated.View>
             {open ? (
-                <SuggestOverlay anchor={anchor} testID={`${prefix}-list`}>
+                <SuggestOverlay anchor={anchor} testID="onboarding-country-list">
                     {noMatch ? <SuggestNote>{t('onboarding.v2.country.townNoMatch')}</SuggestNote> : null}
-                    {offeredTown && props.kind === 'home' ? (
-                        <View style={styles.town}>
-                            <PlaceRow
-                                town={{ countryCode: offeredTown.countryCode, region: null, city: offeredTown.city }}
-                                maxScale={SHEET_MAX_SCALE}
-                                onPress={() => props.onPick(offeredTown.statement)}
-                                testID={`${prefix}-offer`}
-                            />
-                        </View>
-                    ) : null}
                     {rows.map((hit) => (
                         <SuggestRow
                             key={hit.alpha2}
                             flagAlpha2={hit.alpha2}
                             label={hit.name}
                             onPress={() => void pick(hit)}
-                            testID={`${prefix}-${hit.alpha2}`}
+                            testID={`onboarding-country-${hit.alpha2}`}
                         >
                             {hit.name}
                         </SuggestRow>
                     ))}
                     {towns.map((place, i) => (
                         <View key={explorePlaceId(place)} style={styles.town}>
-                            <PlaceRow town={place} listed={towns} maxScale={SHEET_MAX_SCALE} onPress={() => void pickTown(place)} testID={`${prefix}-town-${i}`} />
+                            <PlaceRow town={place} listed={towns} maxScale={SHEET_MAX_SCALE} onPress={() => void pickTown(place)} testID={`onboarding-country-town-${i}`} />
                         </View>
                     ))}
                 </SuggestOverlay>

@@ -269,7 +269,7 @@ describe('the whole way', () => {
         expect(screen.queryByTestId('onboarding-continue')).toBeNull();
         await type('onboarding-country-field', 'neth');
         await press('onboarding-country-NL');
-        await screen.findByLabelText('Show me news from the Netherlands');
+        await screen.findByLabelText('Where do you want news from? the Netherlands');
         await screen.findByTestId('onboarding-continue');
         expect(chips()).toEqual(['world', 'country:NL']);
         expect(openChip()).toBe('country:NL');
@@ -631,7 +631,7 @@ describe('Back', () => {
             await onPage(step);
             await waitFor(async () => expect(await getSetting('onboarding_step')).toBe(step));
         }
-        expect(await screen.findByLabelText('Show me news from the Netherlands')).toBeTruthy();
+        expect(await screen.findByLabelText('Where do you want news from? the Netherlands')).toBeTruthy();
         // The home tab was not opened by a tap here: Continue comes with the open tab's news.
         await screen.findByTestId('onboarding-continue');
     });
@@ -771,7 +771,7 @@ describe('a relaunch', () => {
         if (row) await setSetting('onboarding_step', row);
         await open();
         await onPage('live');
-        await screen.findByLabelText('Show me news from the Netherlands');
+        await screen.findByLabelText('Where do you want news from? the Netherlands');
     });
 
     it('at the Stories page with no story left opens the story page', async () => {

@@ -66,7 +66,7 @@ const wrap = (ui: React.ReactElement) =>
     );
 const onDone = jest.fn();
 const place = ({ initial, newsSettled = true, counts = COUNTS }: { initial?: string[]; newsSettled?: boolean; counts?: typeof COUNTS | { country: string; follows: number; facts: number; sources: number } } = {}) =>
-    wrap(<Host initial={initial}>{(tabs) => <PlaceStep kind="live" tabs={tabs} counts={counts} onDone={onDone} newsSettled={newsSettled} />}</Host>);
+    wrap(<Host initial={initial}>{(tabs) => <PlaceStep tabs={tabs} counts={counts} onDone={onDone} newsSettled={newsSettled} />}</Host>);
 const trust = (initial = ['country:NL']) =>
     wrap(<Host initial={initial}>{(tabs) => <TrustStep tabs={tabs} counts={{ ...COUNTS, country: 'NL' }} onDone={onDone} />}</Host>);
 
@@ -91,14 +91,14 @@ beforeEach(() => {
     addPublication.mockClear();
 });
 
-describe('Show me news from', () => {
+describe('Where do you want news from?', () => {
     it('type, pick: the home is added, the blank shows it, Continue waits for the news', async () => {
         const view = await place({ newsSettled: false });
         await open('onboarding-country', 'germ');
         expect(action).toBeNull();
         await fireEvent.press(screen.getByTestId('onboarding-country-DE'));
         expect(addCountry).toHaveBeenCalledWith('DE');
-        expect(screen.getByLabelText('Show me news from Germany')).toBeTruthy();
+        expect(screen.getByLabelText('Where do you want news from? Germany')).toBeTruthy();
         expect(screen.queryByTestId('onboarding-country-list')).toBeNull();
         expect(action).toBeNull();
         await view.unmount();
@@ -126,12 +126,12 @@ describe('Show me news from', () => {
         await open('onboarding-country', 'neth');
         expect(screen.getByTestId('onboarding-country-NL')).toBeTruthy();
         await fireEvent(screen.getByTestId('onboarding-country-field-input'), 'blur');
-        expect(screen.getByLabelText('Show me news from the Netherlands')).toBeTruthy();
+        expect(screen.getByLabelText('Where do you want news from? the Netherlands')).toBeTruthy();
         await fireEvent.press(screen.getByTestId('onboarding-country-statement'));
         await open('onboarding-country', 'germ');
         await fireEvent.press(screen.getByTestId('onboarding-country-DE'));
         expect(addCountry).toHaveBeenCalledWith('DE');
-        expect(screen.getByLabelText('Show me news from Germany')).toBeTruthy();
+        expect(screen.getByLabelText('Where do you want news from? Germany')).toBeTruthy();
     });
 
     it('the home removed by its × empties the blank', async () => {
@@ -193,9 +193,9 @@ describe('the country blank', () => {
         server.use(graphql.query('PlaceSearch', () => HttpResponse.json({ data: { placeSearch: [] } })));
         await open('onboarding-country', 'zzzzqq');
         // With town tabs on the line waits for the town search.
-        await waitFor(() => expect(screen.getByText('No city or country found')).toBeTruthy());
+        await waitFor(() => expect(screen.getByText('No place found')).toBeTruthy());
         // The question takes a town too, and its field says so.
-        expect(screen.getByLabelText(/City or country/)).toBeTruthy();
+        expect(screen.getByLabelText(/City, town or village/)).toBeTruthy();
     });
 });
 
@@ -210,8 +210,8 @@ describe('the first page at rest', () => {
 
     it('the answer stays on its underlined blank', async () => {
         await place({ initial: ['country:NL'], counts: { ...COUNTS, country: 'NL' } });
-        expect(screen.getByLabelText('Show me news from the Netherlands')).toBeTruthy();
-        expect(screen.getByText('Show me news from')).toBeTruthy();
+        expect(screen.getByLabelText('Where do you want news from? the Netherlands')).toBeTruthy();
+        expect(screen.getByText('Where do you want news from?')).toBeTruthy();
         expect(screen.getByText('the Netherlands')).toBeTruthy();
         expect(flat('onboarding-country-answer').borderBottomWidth).toBe(2);
     });

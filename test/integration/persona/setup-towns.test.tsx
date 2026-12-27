@@ -130,7 +130,7 @@ function Host() {
     if (!counts) return null;
     return (
         <>
-            <PlaceStep kind="live" tabs={setup} counts={counts} onDone={() => {}} newsSettled />
+            <PlaceStep tabs={setup} counts={counts} onDone={() => {}} newsSettled />
             <SetupExplore tabs={setup} page={false} bottomClearance={0} onSettled={() => {}} />
         </>
     );

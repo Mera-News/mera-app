@@ -29,7 +29,7 @@ export async function readHomeTown(): Promise<HomeTown | null> {
   }
 }
 
-export function homeTownOf(place: ExplorePlace): HomeTown {
+function homeTownOf(place: ExplorePlace): HomeTown {
   const { getCountryName } = require('@/lib/algorithms/country-utils') as typeof import('@/lib/algorithms/country-utils');
   const { chainStatement } = require('@/lib/mera-harness/core/fact-normalise') as typeof import('@/lib/mera-harness/core/fact-normalise');
   const { blocFor } = require('@/lib/place-service') as typeof import('@/lib/place-service');
