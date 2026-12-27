@@ -532,7 +532,7 @@
     },
     "setup": {
       "sentence": "I read news from {blank}",
-      "field": "A city or country"
+      "field": "City, town, village or country"
     },
     "addPagesA11y": "Add pages to Explore",
     "pageRemoved": "Removed {{name}} from Explore",
@@ -2251,7 +2251,7 @@
             "body": "Mera builds the pages for you, and you can change them.",
             "steps": {
               "0": "World comes first unless you move it.",
-              "1": "Then your own country and the countries and cities you picked, and after those, any you added yourself."
+              "1": "Then your own country and the countries and places you picked, and after those, any you added yourself."
             }
           },
           "the-plus-chip": {

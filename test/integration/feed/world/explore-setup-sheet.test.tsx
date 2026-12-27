@@ -49,7 +49,7 @@ it("Places: a country's + keeps the sheet open, World stays, Done hands the draf
     // No big hint; the field still has its spoken name.
     const blank = screen.getByTestId('explore-setup-field-input');
     expect(blank.props.placeholder).toBeUndefined();
-    expect(blank.props.accessibilityLabel).toContain('A city or country');
+    expect(blank.props.accessibilityLabel).toContain('City, town, village or country');
     expect(screen.queryByTestId('explore-setup-page-world-remove')).toBeNull();
     expect(screen.queryByTestId('explore-setup-suggest-pub-p2-add')).toBeNull();
 
