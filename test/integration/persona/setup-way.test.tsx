@@ -13,7 +13,6 @@ import { getSetting, setSetting } from '@/lib/database/services/setting-service'
 import { completeTopicGeneration } from '@/lib/database/services/topic-generation-status-service';
 import * as notificationService from '@/lib/notification-service';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
-import { countryFactStatement } from '@/lib/onboarding-data/progress';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { initI18nEn } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
@@ -84,7 +83,7 @@ let phoneBack: () => void = () => undefined;
 jest.setTimeout(90_000);
 beforeAll(initI18nEn);
 
-it('home with its topics and news, one own fact, About you, Back, the reminder and the ending', async () => {
+it('one typed fact with its topics and news, About you, Back, the reminder and the ending', async () => {
     jest.spyOn(AccountService, 'advanceOnboardingStage').mockResolvedValue(undefined as never);
     jest.spyOn(AccountService, 'updateNotificationPreferences').mockResolvedValue(undefined as never);
     jest.spyOn(notificationService, 'ensurePushTokenRegistered').mockResolvedValue(undefined as never);
@@ -102,18 +101,7 @@ it('home with its topics and news, one own fact, About you, Back, the reminder a
         </GestureHandlerRootView>,
     );
 
-    const home = countryFactStatement('NL')!;
-    // The answer on the first page was for news: the home is asked here, that country offered first.
-    expect(await getFacts()).toEqual([]);
-    // Its list hangs under the question, so the question is laid out first.
-    await fireEvent(await find('onboarding-home-question'), 'layout', { nativeEvent: { layout: { x: 20, y: 0, width: 300, height: 100 } } });
-    const offer = await find('onboarding-home-NL');
-    await act(async () => void fireEvent.press(offer));
-    await topicsLand(home);
-    await find('chat-topics-card');
-    await next();
-    await find('setup-facts-news');
-    await next();
+    // The page opens on the open field: nothing is written by itself.
     const field = await find('setup-facts-field-input');
     await fireEvent.changeText(field, 'zebra keeps bees');
     await act(async () => void fireEvent(field, 'submitEditing'));
@@ -136,7 +124,7 @@ it('home with its topics and news, one own fact, About you, Back, the reminder a
     await find('onboarding-ending');
     await next();
     await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
-    expect((await getFacts()).map((f) => f.statement).sort()).toEqual([home, 'Zebra keeps bees'].sort());
+    expect((await getFacts()).map((f) => f.statement).sort()).toEqual(['Zebra keeps bees']);
     expect(await getSetting('onboarding_facts')).toBeNull();
 
     await cleanup();

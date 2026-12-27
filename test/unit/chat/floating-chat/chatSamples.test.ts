@@ -1,4 +1,4 @@
-import { sampleProfile, STARTERS } from '@/components/custom/floating-chat/chat-samples';
+import { sampleProfile, STARTERS, SUBJECTS } from '@/components/custom/floating-chat/chat-samples';
 
 describe('chat samples', () => {
   it('a profile is six different About me starts, each with an ending', () => {
@@ -12,6 +12,10 @@ describe('chat samples', () => {
       });
     }
     expect(seen.size).toBe(STARTERS.length);
+  });
+
+  it('has the three subject starts beside the everyday ones', () => {
+    expect(STARTERS).toEqual(expect.arrayContaining(['travel', 'commute', 'study', ...SUBJECTS]));
   });
 
   it('the same seed gives the same sample, and seeds vary it', () => {

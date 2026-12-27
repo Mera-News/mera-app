@@ -306,7 +306,7 @@ it('the Feed ends with the Discarded section, then the end card (Add a fact, the
   // Never the "While Mera reads" header at the end of a full Feed.
   expect(mockShortcutsReading.length).toBeGreaterThan(0);
   expect(mockShortcutsReading.every((r) => r === false)).toBe(true);
-  expect(screen.getByTestId('feed-end-add-facts')).toHaveTextContent('Add a fact');
+  expect(screen.getByTestId('feed-end-add-facts')).toHaveTextContent('What should Mera know?');
   await fireEvent.press(screen.getByTestId('feed-end-add-facts'));
   expect(mockOpenAddFactSheet).toHaveBeenCalledTimes(1);
 });

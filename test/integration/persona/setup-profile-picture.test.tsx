@@ -64,7 +64,7 @@ it('shows home first with the numbers Profile shows', async () => {
     await render(<ProfilePagePicture />);
     await waitFor(() => expect(cards()).toEqual(there));
     expect(there.map(([id]) => id)).toEqual([home.id, own.id]);
-    expect(screen.getByText('Add a fact', hidden)).toBeTruthy();
+    expect(screen.getByText('What should Mera know?', hidden)).toBeTruthy();
 });
 
 it('can be neither read nor pressed', async () => {
@@ -117,6 +117,6 @@ it('Arabic mirrors the three names, the add row and the cards', async () => {
     expect(named()).toEqual(['Profile', 'Feed']);
     const card = screen.getByTestId(`fact-card-${own.id}`, hidden).parent!;
     expect(StyleSheet.flatten(card.props.style).flexDirection).toBe('row-reverse');
-    const addRow = screen.getByText('Add a fact', hidden).parent!;
+    const addRow = screen.getByText('What should Mera know?', hidden).parent!;
     expect(StyleSheet.flatten(addRow.props.style).flexDirection).toBe('row-reverse');
 });

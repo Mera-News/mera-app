@@ -8,7 +8,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
-import { clearSetupFacts, readSetupFacts, writeSetupFacts } from '@/components/custom/onboarding/flow/setup-facts-row';
+import { clearSetupFacts, readSetupFacts } from '@/components/custom/onboarding/flow/setup-facts-row';
 import SetupFacts from '@/components/custom/onboarding/steps/SetupFacts';
 import database from '@/lib/database';
 import { addFact, deleteFact, getFacts } from '@/lib/database/services/fact-service';
@@ -17,6 +17,8 @@ import { createTopics, getByFact } from '@/lib/database/services/topic-service';
 import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
+import { upsertLocation } from '@/lib/database/services/location-service';
+import { setSetting } from '@/lib/database/services/setting-service';
 import { countryFactStatement } from '@/lib/onboarding-data/progress';
 import { inHomeQueue, writeHomeTown } from '@/lib/subscription/ensure-country-fact';
 import { useForYouStore } from '@/lib/stores/for-you-store';
@@ -104,12 +106,6 @@ const topicsLand = async (statement: string, texts = ['dikes', 'cycling']) => {
 };
 const topicsView = () => screen.findByTestId('chat-topics-card', undefined, { timeout: 4000 });
 const newsView = () => screen.findByTestId('setup-facts-news', undefined, { timeout: 4000 });
-/** The home question's offer: its list hangs under the question, so the question is laid out first. */
-const homeOffer = async () => {
-    const question = await screen.findByTestId('onboarding-home-question', undefined, { timeout: 4000 });
-    await fireEvent(question, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
-    return screen.findByTestId('onboarding-home-NL');
-};
 const field = () => screen.getByTestId('setup-facts-field-input');
 const ask = () => screen.findByTestId('setup-facts-field-input', undefined, { timeout: 4000 });
 const next = async () => {
@@ -134,13 +130,17 @@ const toAsk = async () => {
     await home();
     await topicsLand(NL);
     const view = await open();
-    await topicsView();
-    await next();
-    await newsView();
-    await next();
     await ask();
     return view;
 };
+/** The typed fact, saved and on its topics. */
+const typed = async (words = 'zebra keeps bees') => {
+    sameReading(BEES);
+    await handIn(words);
+    await saved();
+    return screen.findByRole('header', undefined, { timeout: 4000 });
+};
+const hidden = { includeHiddenElements: true };
 const sameReading = (statement: string) => mockClean.mockResolvedValue([{ statement, same: true, skillId: 'topics/hobby' }]);
 
 jest.setTimeout(60_000);
@@ -162,93 +162,32 @@ beforeEach(async () => {
 });
 
 describe('what opens', () => {
-    it('nothing on file: "I live in" is asked, the news country offered first; a tap writes the home and opens its topics', async () => {
-        await saveOnboardingCountry('NL');
-        await open();
-        const offer = await homeOffer();
-        expect(await statements()).toEqual([]);
-        await act(async () => void fireEvent.press(offer));
-        await screen.findByTestId('onboarding-thinking', undefined, { timeout: 4000 });
-        expect(screen.getByRole('header')).toHaveTextContent(NL);
-        expect((await getFacts()).map((f) => [f.statement, f.questionnaireAttribute])).toEqual([[NL, CANONICAL_LOCATION_KEY]]);
-        // Back takes the pick back and asks again.
-        expect(await back()).toBe(true);
-        await homeOffer();
-        await waitFor(async () => expect(await statements()).toEqual([]));
-    });
-
-    it('Continue with words in the home field is no Skip: it keeps the question, and takes a country named in full', async () => {
-        await saveOnboardingCountry('NL');
-        await open();
-        const question = await screen.findByTestId('onboarding-home-question', undefined, { timeout: 4000 });
-        await fireEvent(question, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 100 } } });
-        const input = screen.getByTestId('onboarding-home-field-input');
-        await fireEvent(input, 'focus');
-        await fireEvent.changeText(input, 'Zzzzqq');
-        await next();
-        await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
-        expect(screen.getByTestId('setup-facts-home')).toBeTruthy();
-        expect((await readSetupFacts()).homeShown).toBeFalsy();
-        await fireEvent.changeText(input, 'Netherlands');
-        await next();
-        await waitFor(async () => expect(await statements()).toEqual([NL]), { timeout: 4000 });
-    });
-
-    it('while the offered home is being taken back the home question stays, with no Continue', async () => {
-        await saveOnboardingCountry('NL');
-        await open();
-        const offer = await homeOffer();
-        await act(async () => void fireEvent.press(offer));
-        await screen.findByTestId('onboarding-thinking', undefined, { timeout: 4000 });
-        // The delete is held, as a slow phone holds it.
-        const real = factService.deleteFact;
-        let release!: () => void;
-        const gate = new Promise<void>((resolve) => (release = resolve));
-        const slow = jest.spyOn(factService, 'deleteFact').mockImplementation(async (id) => {
-            await gate;
-            return real(id);
-        });
-        expect(await back()).toBe(true);
-        expect(await statements()).toEqual([NL]);
-        expect(screen.getByTestId('setup-facts-home')).toBeTruthy();
-        expect(screen.queryByTestId('setup-facts-field-input')).toBeNull();
-        expect(action?.enabled).toBe(false);
-        await act(async () => release());
-        await waitFor(async () => expect(await statements()).toEqual([]));
-        await waitFor(() => expect(action?.enabled).toBe(true));
-        slow.mockRestore();
-    });
-
-    it('Skip on "I live in" goes to the question and writes nothing, and it is not asked again', async () => {
-        await saveOnboardingCountry('NL');
-        const view = await open();
-        await screen.findByTestId('setup-facts-home', undefined, { timeout: 4000 });
-        await next();
-        await ask();
-        expect(await statements()).toEqual([]);
-        await relaunch(view);
-        await ask();
-        expect(screen.queryByTestId('setup-facts-home')).toBeNull();
-    });
-
-    it('a town answered on the first page is offered first, and a tap saves it with its province and country', async () => {
+    it('nothing on file: the open field, "I live in <town>" first, and nothing written until the reader says so', async () => {
         await saveOnboardingCountry('NL');
         await writeHomeTown({ countryCode: 'NL', region: 'North Holland', city: 'Amsterdam', normalized: 'amsterdam' });
         await open();
-        await homeOffer().catch(() => undefined);
-        await act(async () => void fireEvent.press(await screen.findByTestId('onboarding-home-offer')));
-        await waitFor(async () => expect(await statements()).toEqual(['Lives in Amsterdam, North Holland, Netherlands, EU']), { timeout: 4000 });
-        await writeHomeTown(null);
-    });
-
-    it('nothing and no country: "I live in", then the question', async () => {
-        await open(null);
-        await screen.findByTestId('setup-facts-home', undefined, { timeout: 4000 });
-        await next();
         await ask();
+        expect(screen.getByText(/What should Mera know\?/, hidden)).toBeTruthy();
+        expect((await screen.findAllByTestId(/^fact-starter-\d/))[0].props.accessibilityLabel).toBe('I live in Amsterdam');
+        expect(screen.queryByTestId('onboarding-home-question')).toBeNull();
         expect(await statements()).toEqual([]);
         await next();
         expect(onDone).toHaveBeenCalled();
+        await writeHomeTown(null);
+    });
+
+    it("a row the released app left, with homeShown in it, still reopens its draft and open fact", async () => {
+        await addFact(BEES);
+        await setSetting('onboarding_facts', JSON.stringify({ homeShown: false, open: null, draft: 'rows' }));
+        const view = await open();
+        await ask();
+        expect(field().props.value).toBe('rows');
+        await view.unmount();
+        const id = await idOf(BEES);
+        await setSetting('onboarding_facts', JSON.stringify({ homeShown: true, open: { id, stage: 'topics', created: false, words: '', asked: true, home: null } }));
+        await topicsLand(BEES);
+        await open();
+        await topicsView();
     });
 
     it("facts of the reader's own: their cards and one question, no home walk", async () => {
@@ -264,12 +203,10 @@ describe('what opens', () => {
     });
 
     it('the open fact is gone: the question', async () => {
-        await home();
-        await topicsLand(NL);
-        const view = await open();
-        await topicsView();
+        const view = await toAsk();
+        await typed();
         await view.unmount();
-        await act(async () => deleteFact(await idOf(NL)));
+        await act(async () => deleteFact(await idOf(BEES)));
         await open();
         await ask();
         expect((await readSetupFacts()).open).toBeNull();
@@ -293,23 +230,20 @@ const article = async (statement: string) => {
     );
 };
 
-it('home: finding, topics, news, then its card and the question, with the topics left counted', async () => {
-    await home();
-    await open();
+it('a fact: finding, topics, news, then the ending, with the topics left counted on its card', async () => {
+    await toAsk();
+    await typed();
     expect(await screen.findByTestId('onboarding-thinking')).toBeTruthy();
     expect(action).toBeNull();
-    await topicsLand(NL, ['dikes', 'cycling', 'tulips', 'canals']);
+    await topicsLand(BEES, ['dikes', 'cycling', 'tulips', 'canals']);
     await topicsView();
-    for (const topic of (await getByFact(await idOf(NL))).slice(0, 2)) await press(`chat-topic-chip-remove-${topic.id}`);
+    for (const topic of (await getByFact(await idOf(BEES))).slice(0, 2)) await press(`chat-topic-chip-remove-${topic.id}`);
     await next();
     await newsView();
     expect(screen.queryByTestId('chat-topics-card')).toBeNull();
     expect(screen.queryByText('A few headlines')).toBeNull();
     await next();
-    await ask();
-    // The card says its topics once it has a story.
-    await article(NL);
-    await waitFor(() => expect(screen.getByText(/2 topics/)).toBeTruthy(), { timeout: 4000 });
+    expect(onDone).toHaveBeenCalled();
 });
 
 it('a clear reading saves at once, its topics then its news; Continue is done and never a third question', async () => {
@@ -380,13 +314,13 @@ it('the question keeps its place while a sentence is sent, and Continue its room
 });
 
 it('finding for 8 s brings Continue; a failed run says so, tries again, and asks again when back online', async () => {
-    await home();
-    await open();
+    await toAsk();
+    await typed();
     await screen.findByTestId('onboarding-thinking');
     const before = Date.now();
     await waitFor(() => expect(action).toBeTruthy(), { timeout: 10_000 });
     expect(Date.now() - before).toBeGreaterThanOrEqual(7000);
-    const id = await idOf(NL);
+    const id = await idOf(BEES);
     await act(async () => failTopicGeneration(id, 'down'));
     await screen.findByText("Couldn't find topics.", undefined, { timeout: 4000 });
     expect(action).toMatchObject({ enabled: true });
@@ -399,11 +333,11 @@ it('finding for 8 s brings Continue; a failed run says so, tries again, and asks
 });
 
 it('a "Find more" that never answers gives Continue back after 8 s', async () => {
-    await home();
-    await topicsLand(NL);
-    await open();
+    await toAsk();
+    await typed();
+    await topicsLand(BEES);
     await topicsView();
-    await press(`chat-topics-more-${await idOf(NL)}`);
+    await press(`chat-topics-more-${await idOf(BEES)}`);
     await waitFor(() => expect(action).toBeNull());
     await waitFor(() => expect(action).toBeTruthy(), { timeout: 10_000 });
 });
@@ -413,10 +347,6 @@ it("two homes in one sentence are added, never put in place of the reader's own 
     await addFact(own, {}, { attribute: CANONICAL_LOCATION_KEY }, { topicsStatus: 'pending' });
     await topicsLand(own);
     await open();
-    await topicsView();
-    await next();
-    await newsView();
-    await next();
     await ask();
     mockClean.mockResolvedValue([
         { statement: 'Lives in Alphaville', same: true, skillId: 'topics/residence' },
@@ -428,9 +358,8 @@ it("two homes in one sentence are added, never put in place of the reader's own 
 });
 
 it('the home to replace is chosen when the save gets its turn', async () => {
-    // A fact of the reader's own, "I live in" already passed: the page opens on the question, with no home yet.
+    // A fact of the reader's own: the page opens on the question, with no home yet.
     await addFact(BEES);
-    await writeSetupFacts({ homeShown: true, open: null });
     await open();
     await ask();
     let release!: () => void;
@@ -451,21 +380,19 @@ it('the home to replace is chosen when the save gets its turn', async () => {
 it('a screen reader is moved to each new fact and told what the page is doing', async () => {
     const said = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
     const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => undefined);
-    await home();
-    await open();
+    await toAsk();
+    expect(focus).toHaveBeenCalledTimes(1);
+    await typed();
     await screen.findByTestId('onboarding-thinking');
     await waitFor(() => expect(said).toHaveBeenCalledWith('Mera is finding topics'));
-    expect(focus).toHaveBeenCalledTimes(1);
-    const id = await idOf(NL);
+    expect(focus).toHaveBeenCalledTimes(2);
+    const id = await idOf(BEES);
     await act(async () => failTopicGeneration(id, 'down'));
     await waitFor(() => expect(said).toHaveBeenCalledWith("Couldn't find topics."), { timeout: 4000 });
-    await topicsLand(NL);
+    await topicsLand(BEES);
     await waitFor(() => expect(said).toHaveBeenCalledWith('Mera will track these for you'), { timeout: 4000 });
     await next();
     await newsView();
-    expect(focus).toHaveBeenCalledTimes(2);
-    await next();
-    await ask();
     expect(focus).toHaveBeenCalledTimes(3);
     said.mockRestore();
     focus.mockRestore();
@@ -495,43 +422,31 @@ it('words handed in outlast a relaunch before the save, unsaved; emptying or sav
 });
 
 it('news: the watching line without articles; the articles when there are some', async () => {
-    await home();
-    await topicsLand(NL);
-    await open();
+    await toAsk();
+    await typed();
+    await topicsLand(BEES);
     await topicsView();
     await next();
     await newsView();
     expect(action).toMatchObject({ enabled: true });
-    await article(NL);
+    await article(BEES);
     expect(await screen.findByText('Dikes hold', undefined, { timeout: 4000 })).toBeTruthy();
     expect(screen.queryByTestId('onboarding-news-watching')).toBeNull();
 });
 
 it('news of a fact whose topic run failed: the watching line', async () => {
-    await home();
-    await open();
-    const id = await idOf(NL);
+    await toAsk();
+    await typed();
+    const id = await idOf(BEES);
     await act(async () => failTopicGeneration(id, 'down'));
     await screen.findByTestId('setup-facts-retry', undefined, { timeout: 4000 });
     await next();
     expect(await screen.findByTestId('onboarding-news-watching')).toBeTruthy();
 });
 
-it('a relaunch reopens the same fact on its topics or news, one of each', async () => {
-    await home();
-    await topicsLand(NL);
-    let view = await open();
-    await topicsView();
-    view = await relaunch(view);
-    await topicsView();
-    await next();
-    view = await relaunch(view);
-    await newsView();
-    await next();
-    await ask();
-    sameReading(BEES);
-    await handIn('zebra keeps bees');
-    await waitFor(async () => expect((await readSetupFacts()).open).toMatchObject({ words: 'zebra keeps bees' }));
+it('a relaunch reopens the same fact on its topics or news', async () => {
+    let view = await toAsk();
+    await typed();
     await topicsLand(BEES);
     view = await relaunch(view);
     await topicsView();
@@ -541,7 +456,7 @@ it('a relaunch reopens the same fact on its topics or news, one of each', async 
     expect(await statements()).toEqual([NL, BEES].sort());
 });
 
-it('Back: news, topics, the typed fact undone, the words, the home news, then not caught', async () => {
+it('Back: news, topics, the typed fact undone, the words, then not caught', async () => {
     await toAsk();
     sameReading(BEES);
     await handIn('zebra keeps bees');
@@ -558,10 +473,6 @@ it('Back: news, topics, the typed fact undone, the words, the home news, then no
     await waitFor(async () => expect(await statements()).toEqual([NL]));
     expect(await back()).toBe(true);
     expect(field().props.value).toBe('');
-    expect(await back()).toBe(true);
-    await newsView();
-    expect(await back()).toBe(true);
-    await topicsView();
     expect(await back()).toBe(false);
 });
 
@@ -573,7 +484,7 @@ it("a home that replaced the country's comes back with Back", async () => {
     expect(await statements()).toEqual(['Lives in Alphaville']);
     expect(await back()).toBe(true);
     await waitFor(async () => expect(await statements()).toEqual([NL]));
-    // The home shown before is another row now: Back clears the words and then leaves the page.
+    // Back clears the words and then leaves the page.
     await ask();
     expect(await back()).toBe(true);
     expect(await back()).toBe(false);
@@ -623,15 +534,16 @@ it('Back, then the same words again: a new fact, not the one that was going', as
 });
 
 it('the open fact goes while it is open: the question', async () => {
-    await home();
-    await topicsLand(NL);
-    await open();
+    await toAsk();
+    await typed();
+    await topicsLand(BEES);
     await topicsView();
-    await act(async () => deleteFact(await idOf(NL)));
+    await act(async () => deleteFact(await idOf(BEES)));
     await ask();
 });
 
 it('the minus on home is final: "I live in" is offered and a relaunch does not bring it back', async () => {
+    await upsertLocation({ countryCode: 'NL', role: 'home' });
     const view = await toAsk();
     const offered = () => screen.queryByText(/I live in the Netherlands/, { includeHiddenElements: true });
     expect(offered()).toBeNull();

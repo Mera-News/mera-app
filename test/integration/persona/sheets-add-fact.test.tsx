@@ -71,7 +71,7 @@ const typeAndSubmit = async (text: string) => {
     await fireEvent.changeText(input(), text);
     await fireEvent(input(), 'submitEditing');
 };
-const starters = () => screen.getAllByTestId(/^fact-starter-\d/).map((n) => n.props.accessibilityLabel.replace(' A fact about you', ''));
+const starters = () => screen.getAllByTestId(/^fact-starter-\d/).map((n) => n.props.accessibilityLabel.replace(' Something for Mera to know', ''));
 const lines = () => screen.getAllByTestId(/^fact-starter-\d/);
 /** Endings are not in en.json until the texts are in; a test adds the ones it needs. */
 const addEndings = (name: string, ends: string[]) =>
@@ -89,23 +89,23 @@ beforeEach(async () => {
     mockClean.mockReset().mockResolvedValue([{ statement: 'Teaches at a primary school', skillId: 'topics/profession' }]);
 });
 
-it('opens with onboarding’s "About me:" blank and five fill-in-the-blank starts', async () => {
+it('opens with onboarding’s "What should Mera know?" blank and five fill-in-the-blank starts', async () => {
     await render(tree());
     await act(async () => openAddFactSheet());
-    expect(await screen.findByText('About me:', { includeHiddenElements: true })).toBeTruthy();
+    expect(await screen.findByText('What should Mera know?', { includeHiddenElements: true })).toBeTruthy();
     // No big hint in the blank; its words are still the field's spoken name.
     expect(input().props.placeholder).toBeUndefined();
-    expect(input().props.accessibilityLabel).toContain('A fact about you');
+    expect(input().props.accessibilityLabel).toContain('Something for Mera to know');
     expect(screen.queryByTestId('chat-sample')).toBeNull();
     // No home on file, so "I live in" leads.
-    expect(starters()).toEqual(['I live in', 'I’m travelling to', 'I commute by', 'I have', 'I drive']);
+    expect(starters()).toEqual(['I live in', 'I’m travelling to', 'I commute by', 'I have', 'Tell me about']);
     // Under the starts, one element for VoiceOver, title then subtext, and nothing to tap.
     const badge = screen.getByTestId('protocol-badge');
     expect(badge.props.accessible).toBe(true);
     expect(badge.props.accessibilityLabel).toBe('Secured with Mera Protocol, Your profile stays on your phone');
     expect(badge.props.onPress).toBeUndefined();
     // Largest text: the sentence, the blank and the badge stop growing at one cap.
-    for (const node of [screen.getByText('About me:', { includeHiddenElements: true }), input(), screen.getByText('Secured with Mera Protocol', { includeHiddenElements: true })]) {
+    for (const node of [screen.getByText('What should Mera know?', { includeHiddenElements: true }), input(), screen.getByText('Secured with Mera Protocol', { includeHiddenElements: true })]) {
         expect(node.props.maxFontSizeMultiplier).toBe(1.4);
     }
     // A later visit's stored answer never shows: the sheet always asks for a new fact.
@@ -135,27 +135,31 @@ it('changes one whole line at a time from the first change on, never a neighbour
     try {
         for (const place of [undefined, 'Amsterdam']) {
             const view = await render(
-                <FactStarters hasHome={!place} place={place} hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />,
+                <FactStarters hasHome={!place} place={place} hidden={false} fieldLabel="Something for Mera to know" onPick={() => undefined} />,
             );
             const first = starters();
             const seen = new Set(first);
             let before = first;
             let last = -9;
-            for (let i = 0; i < 30; i++) {
+            for (let i = 0; i < 36; i++) {
                 await act(async () => jest.advanceTimersByTime(1800));
                 const now = starters();
                 now.forEach((s) => seen.add(s));
                 const changed = now.flatMap((s, row) => (s === before[row] ? [] : [row]));
-                // Two rounds of eleven, each change a new start; then nothing moves.
-                expect(changed).toHaveLength(i < 22 ? 1 : 0);
+                // Two rounds of fourteen, each change a new start; then nothing moves.
+                expect(changed).toHaveLength(i < 28 ? 1 : 0);
                 if (changed.length) {
                     expect(Math.abs(changed[0] - last)).not.toBe(1);
                     last = changed[0];
                 }
+                // One or two subjects at any moment.
+                const subjects = now.filter((l) => /^(Tell me about|Show me news on|I care about)/.test(l)).length;
+                expect(subjects).toBeGreaterThanOrEqual(1);
+                expect(subjects).toBeLessThanOrEqual(2);
                 before = now;
             }
-            // All eleven, and the pinned line.
-            expect(seen.size).toBe(place ? 12 : 11);
+            // All fourteen, and the pinned line.
+            expect(seen.size).toBe(place ? 15 : 14);
             await view.unmount();
         }
     } finally {
@@ -164,27 +168,27 @@ it('changes one whole line at a time from the first change on, never a neighbour
 });
 
 it('a tap gives the start without the ending, the cursor where a blank in the middle was', async () => {
-    addEndings('club', ['Ajax']);
-    i18n.addResource('en', 'translation', 'sheets.starters.club', 'At {blank} I play');
+    addEndings('drive', ['a bus']);
+    i18n.addResource('en', 'translation', 'sheets.starters.drive', 'At {blank} I drive');
     const onPick = jest.fn();
-    await render(<FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={onPick} />);
-    expect(screen.getAllByText('At Ajax I play', { includeHiddenElements: true }).length).toBeGreaterThan(0);
-    await act(async () => fireEvent.press(lines()[4]));
-    expect(onPick).toHaveBeenCalledWith('At  I play', 3);
-    addEndings('club', []);
-    i18n.addResource('en', 'translation', 'sheets.starters.club', 'I support {blank}');
+    await render(<FactStarters hasHome hidden={false} fieldLabel="Something for Mera to know" onPick={onPick} />);
+    expect(screen.getAllByText('At a bus I drive', { includeHiddenElements: true }).length).toBeGreaterThan(0);
+    await act(async () => fireEvent.press(lines()[3]));
+    expect(onPick).toHaveBeenCalledWith('At  I drive', 3);
+    addEndings('drive', []);
+    i18n.addResource('en', 'translation', 'sheets.starters.drive', 'I drive {blank}');
 });
 
 it('every start alone is refused as a fact, the new ones too', async () => {
     const { result } = await renderHook(() => useStarterStarts());
-    expect(result.current).toEqual(expect.arrayContaining(['I live in', 'I have', 'I drive', 'I often fly with', 'My phone is', 'I’m training for', 'I grow']));
-    expect(result.current).toHaveLength(12);
+    expect(result.current).toEqual(expect.arrayContaining(['I live in', 'I have', 'I drive', 'I often fly with', 'My phone is', 'I’m training for', 'I grow', 'Tell me about', 'Show me news on', 'I care about']));
+    expect(result.current).toHaveLength(15);
 });
 
 it('with no home, the reader’s own place leads and goes in whole', async () => {
     addEndings('have', []);
     const onPick = jest.fn();
-    await render(<FactStarters hasHome={false} place="Amsterdam" hidden={false} fieldLabel="A fact about you" onPick={onPick} />);
+    await render(<FactStarters hasHome={false} place="Amsterdam" hidden={false} fieldLabel="Something for Mera to know" onPick={onPick} />);
     expect(screen.getByText('I live in Amsterdam', { includeHiddenElements: true })).toBeTruthy();
     // A start with no endings shows alone.
     expect(screen.getByText('I have', { includeHiddenElements: true })).toBeTruthy();
@@ -243,18 +247,18 @@ it('draws no start before the facts are read, so "I live in" never flashes past 
     spy.mockRestore();
 });
 
-it('a screen reader gets all eleven, still, each naming its gap', async () => {
+it('a screen reader gets all fourteen, still, each naming its gap', async () => {
     jest.mocked(AccessibilityInfo.isScreenReaderEnabled).mockResolvedValueOnce(true);
-    await render(<FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />);
-    await waitFor(() => expect(starters()).toHaveLength(11));
+    await render(<FactStarters hasHome hidden={false} fieldLabel="Something for Mera to know" onPick={() => undefined} />);
+    await waitFor(() => expect(starters()).toHaveLength(14));
     expect(screen.getByText('Example', { includeHiddenElements: true })).toBeTruthy();
-    expect(screen.getByTestId('fact-starter-0').props.accessibilityLabel).toBe('I’m travelling to A fact about you');
+    expect(screen.getByTestId('fact-starter-0').props.accessibilityLabel).toBe('I’m travelling to Something for Mera to know');
 });
 
 it('stops the cycle as a finger lands, so a row never changes under it', async () => {
     jest.useFakeTimers({ advanceTimers: false, doNotFake: ['nextTick', 'setImmediate', 'queueMicrotask'] });
     try {
-        await render(<FactStarters hasHome hidden={false} fieldLabel="A fact about you" onPick={() => undefined} />);
+        await render(<FactStarters hasHome hidden={false} fieldLabel="Something for Mera to know" onPick={() => undefined} />);
         const first = starters();
         await act(async () => void fireEvent(screen.getByTestId('fact-starter-2'), 'pressIn'));
         await act(async () => jest.advanceTimersByTime(9000));

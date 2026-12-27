@@ -205,7 +205,7 @@ describe('the app sheets', () => {
     };
 
     it.each([
-        ['Add a fact', openAddFactSheet, 'onboarding-fact', mockClean],
+        ['What should Mera know?', openAddFactSheet, 'onboarding-fact', mockClean],
         ['Follow a story', openFollowSheet, 'onboarding-follow-field', mockComplete],
     ])('%s: the check hands in at once', async (_name, open, prefix, asked) => {
         await sheets(open);

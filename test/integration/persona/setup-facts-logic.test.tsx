@@ -192,10 +192,9 @@ describe('the home fact', () => {
 
 describe('the row for the open fact', () => {
     const row: SetupFactsRow = {
-        homeShown: true,
         open: { id: 'fact-1', stage: 'news', created: true, words: 'i keep bees', skillId: 'topics/hobby', home: { statement: 'Lives in Netherlands', attribute: CANONICAL_LOCATION_KEY } },
     };
-    const empty = { homeShown: false, open: null };
+    const empty = { open: null };
 
     it('reads back what was written, and clears', async () => {
         expect(await readSetupFacts()).toEqual(empty);
@@ -206,7 +205,7 @@ describe('the row for the open fact', () => {
     });
 
     it('a bad row reads as empty', async () => {
-        for (const bad of ['{i keep bees', 'null', '[]', '{"homeShown":true}', '{"homeShown":true,"open":{"id":"a","stage":"x"}}']) {
+        for (const bad of ['{i keep bees', 'null', '[]', '{"draft":"a"}', '{"open":{"id":"a","stage":"x"}}']) {
             await setSetting('onboarding_facts', bad);
             expect(await readSetupFacts()).toEqual(empty);
         }
@@ -222,7 +221,7 @@ it('no typed words reach a log', async () => {
     await setSetting('onboarding_facts', '{i keep bees');
     await readSetupFacts();
     const write = jest.spyOn(require('@/lib/database/index').default, 'write').mockRejectedValue(new Error('i keep bees'));
-    await writeSetupFacts({ homeShown: true, open: { id: 'a', stage: 'topics', created: true, words: 'i keep bees', home: null } });
+    await writeSetupFacts({ open: { id: 'a', stage: 'topics', created: true, words: 'i keep bees', home: null } });
     await clearSetupFacts();
     write.mockRestore();
     expect(JSON.stringify(spies.flatMap((s) => s.mock.calls))).not.toContain('bees');

@@ -23,7 +23,7 @@ const AddRow: React.FC<AddRowProps> = ({ label, onPress, testID, direction }) =>
         <TapPressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} testID={testID}>
             <View style={[styles.row, { backgroundColor: c.surface, borderColor: c.line }, direction && { flexDirection: direction }]}>
                 <MaterialIcons name="add" size={20} color={c.ink} />
-                <Text style={{ color: c.ink, fontSize: 15, lineHeight: 20, fontWeight: '600' }}>{label}</Text>
+                <Text style={{ flexShrink: 1, color: c.ink, fontSize: 15, lineHeight: 20, fontWeight: '600' }}>{label}</Text>
             </View>
         </TapPressable>
     );
@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 8,
         minHeight: 48,
+        paddingVertical: 8,
         paddingHorizontal: 14,
         borderRadius: 14,
         borderWidth: StyleSheet.hairlineWidth,

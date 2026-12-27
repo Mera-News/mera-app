@@ -490,9 +490,10 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   // shortcuts instead (`renderEmpty`).
   const addFactAction = useMemo(
     () => (
-      <Button action="primary" onPress={openAddFactSheet} testID="feed-end-add-facts">
+      // The kit's fixed height would cut a long language's second line.
+      <Button action="primary" onPress={openAddFactSheet} className="h-auto min-h-10 py-2" testID="feed-end-add-facts">
         <ButtonIcon as={AddIcon} />
-        <ButtonText>{t('facts.addFact')}</ButtonText>
+        <ButtonText className="shrink text-center">{t('facts.addFact')}</ButtonText>
       </Button>
     ),
     [t],

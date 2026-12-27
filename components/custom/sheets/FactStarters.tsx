@@ -1,6 +1,6 @@
-// Example sentences under the empty "About me:" blank: the start in ink, an example ending in grey. Five
-// show and one whole line changes at a time, to the start that has been away longest; after two rounds of
-// every start it rests. A touch stops it. With motion off or a screen reader on, every start shows at once,
+// Example sentences under the empty "What should Mera know?" blank: the start in ink, an example ending in
+// grey. Five show and one whole line changes at a time, to the start that has been away longest and keeps
+// one or two subjects on show; after two rounds of every start it rests. A touch stops it. With motion off or a screen reader on, every start shows at once,
 // still. A tap puts only the start in the field: an ending is someone else's fact. The pinned "I live in
 // <place>" is the reader's own, so it is all ink and goes in whole.
 import React, { useEffect, useState } from 'react';
@@ -11,11 +11,12 @@ import { useTranslation } from 'react-i18next';
 import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 import { BLANK_TOKEN, SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { lineMotion } from '@/components/custom/floating-chat/ChatSample';
-import { STARTERS } from '@/components/custom/floating-chat/chat-samples';
+import { STARTERS, SUBJECTS } from '@/components/custom/floating-chat/chat-samples';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
 const KEYS = STARTERS.map((s) => `sheets.starters.${s}` as const);
+const isSubject = (key: string) => SUBJECTS.some((s) => key === `sheets.starters.${s}`);
 /** Asked only while no home is on file. */
 const LIVE = 'onboarding.v2.country.sentence';
 type StarterKey = (typeof KEYS)[number] | typeof LIVE;
@@ -59,7 +60,8 @@ function planMoves(first: readonly StarterKey[], rest: readonly StarterKey[], pa
     const away: Row[] = rest.map((key) => ({ key, n: 0 }));
     return Array.from({ length: 2 * (first.length + rest.length) }, (_, i) => {
         const slot = path[i % path.length];
-        const next = away.shift()!;
+        const others = shown.filter((row, at) => at !== slot && isSubject(row.key)).length;
+        const [next] = away.splice(away.findIndex((row) => [1, 2].includes(others + Number(isSubject(row.key)))), 1);
         away.push({ key: shown[slot].key, n: shown[slot].n + 1 });
         shown[slot] = next;
         return { slot, ...next };
@@ -84,10 +86,14 @@ export default function FactStarters({ hasHome, place, hidden, fieldLabel, onPic
     const [pressed, setPressed] = useState<number | null>(null);
 
     const pinned = !hasHome && !!place;
-    const keys: StarterKey[] = hasHome || pinned ? [...KEYS] : [LIVE, ...KEYS];
+    const everyday = KEYS.filter((k) => !isSubject(k));
+    const starts: StarterKey[] = hasHome || pinned ? everyday : [LIVE, ...everyday];
     const shown = pinned ? SHOWN - 1 : SHOWN;
-    const first = keys.slice(0, shown);
-    const rest = keys.slice(shown);
+    // One subject among the first shown, the others waiting their turn.
+    const [subject, ...subjects] = KEYS.filter(isSubject);
+    const first = [...starts.slice(0, shown - 1), subject];
+    const rest = [...starts.slice(shown - 1), ...subjects];
+    const keys = [...first, ...rest];
     const moves = planMoves(first, rest, pinned ? ORDER_PINNED : ORDER);
     const moving = motion && !hidden && !stopped && step < moves.length;
     useEffect(() => {
