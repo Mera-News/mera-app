@@ -31,8 +31,21 @@ export function splitSentence(template: string): { before: string; after: string
     return { before: (head ?? '').trim(), after: rest.join(' ').trim() };
 }
 
+/** The small line under a question's heading. */
+export function SentenceHint({ children }: { children: string }) {
+    const colors = useColors();
+    const dir = useOnboardingDirection();
+    return (
+        <Text style={[styles.sub, { color: colors.ink2 }, dir.text]} maxFontSizeMultiplier={SHEET_MAX_SCALE}>
+            {children}
+        </Text>
+    );
+}
+
 interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' | 'autoFocus' | 'returnKeyType' | 'autoCapitalize'> {
     template: string;
+    /** The small line between the sentence and the blank. */
+    sub?: string;
     value: string;
     onChangeText: (text: string) => void;
     /** The field's name for screen readers ("Country"). */
@@ -54,6 +67,7 @@ interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' |
 
 export default function BlankSentence({
     template,
+    sub,
     value,
     onChangeText,
     fieldLabel,
@@ -88,6 +102,7 @@ export default function BlankSentence({
                     {before}
                 </Text>
             ) : null}
+            {sub ? <SentenceHint>{sub}</SentenceHint> : null}
             <View style={[styles.line, { flexDirection: dir.row }]} testID={testID ? `${testID}-line` : undefined}>
                 <View
                     style={[styles.blank, { flexDirection: dir.row, borderBottomColor: focused ? colors.ink : colors.ink3 }]}
@@ -195,6 +210,7 @@ function Caret() {
 const styles = StyleSheet.create({
     root: { gap: 8 },
     text: { fontSize: FONT, lineHeight: LINE, fontWeight: '600' },
+    sub: { fontSize: 15, lineHeight: 22 },
     line: { alignItems: 'flex-end', gap: 12 },
     blank: { flex: 1, alignItems: 'center', borderBottomWidth: 2, gap: 6, flexWrap: 'wrap' },
     input: { flex: 1, minWidth: 80, fontSize: FONT, lineHeight: LINE, fontWeight: '600', paddingVertical: 2, paddingHorizontal: 0 },

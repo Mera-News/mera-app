@@ -193,6 +193,15 @@ const NH = 'place:NL|north holland|';
 const BAV = 'place:DE|bavaria|';
 const homeCountries = async () => (await getAllLocations()).map((l) => l.countryCode);
 
+it('the line under the question says what to type, before and after an answer', async () => {
+    const hint = 'A city, town or village you live in or care about.';
+    await mount();
+    expect(screen.getByText(hint)).toBeTruthy();
+    await pickTown('Zzmarker');
+    await waitFor(() => expect(statement(MARK)).toBeTruthy());
+    expect(screen.getByText(hint, { includeHiddenElements: true })).toBeTruthy();
+});
+
 it('a town picked: town and country tabs, the town open and in the blank, also after a restart', async () => {
     const view = await mount();
     expect(searches).toEqual([]);

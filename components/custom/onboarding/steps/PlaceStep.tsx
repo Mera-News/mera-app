@@ -24,7 +24,7 @@ import { useOnboardingDirection } from '../flow/direction';
 import type { OnboardingCounts } from '../flow/onboarding-step';
 import type { SetupTabs } from '../flow/setup-tabs';
 import { useOnReconnect } from '../flow/use-on-reconnect';
-import BlankSentence, { BLANK_TOKEN, SHEET_MAX_SCALE, splitSentence } from '../parts/BlankSentence';
+import BlankSentence, { BLANK_TOKEN, SentenceHint, SHEET_MAX_SCALE, splitSentence } from '../parts/BlankSentence';
 import SuggestOverlay, { SuggestNote, SuggestRow, useAnchor } from '../parts/SuggestOverlay';
 
 const TOWN_CAP = 5;
@@ -214,6 +214,7 @@ export default function PlaceStep({ tabs, counts, onDone, newsSettled }: PlaceSt
                     testID="onboarding-country-statement"
                 >
                     {before ? <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={words}>{before}</Text> : null}
+                    <SentenceHint>{t('onboarding.v2.country.newsHint')}</SentenceHint>
                     <View style={[styles.blank, { borderBottomColor: colors.ink3 }]} testID="onboarding-country-answer">
                         <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={words}>{name}</Text>
                     </View>
@@ -228,6 +229,7 @@ export default function PlaceStep({ tabs, counts, onDone, newsSettled }: PlaceSt
             <Animated.View entering={appearIn()} exiting={appearOut()} onLayout={onQuestionLayout} testID="onboarding-country-question">
                 <BlankSentence
                     template={template}
+                    sub={t('onboarding.v2.country.newsHint')}
                     value={typed}
                     onChangeText={(text) => {
                         setHeld(null);
