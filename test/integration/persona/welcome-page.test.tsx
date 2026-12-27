@@ -433,12 +433,12 @@ it('the protocol line opens the rules, the check closes them, and the full rules
     await play(4000);
     await fireEvent.press(screen.getByRole('button', { name }));
     expect(screen.getByText('Leaves your phone')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Done' }));
+    await fireEvent.press(screen.getByTestId('welcome-rules-done'));
     expect(screen.queryByText('Leaves your phone')).toBeNull();
     await gone();
     expect(browser).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByRole('button', { name }));
-    await fireEvent.press(screen.getByRole('link', { name: 'Read the full rules' }));
+    await fireEvent.press(screen.getByTestId('welcome-rules-full'));
     expect(screen.queryByText('Leaves your phone')).toBeNull();
     // iOS: a browser put over a dialog that is still leaving goes away with it.
     expect(browser).not.toHaveBeenCalled();

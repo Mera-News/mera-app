@@ -367,7 +367,7 @@ export default function DisclaimerStage({ playing, canUsePhone, onSignedIn }: Di
                                     testID="welcome-protocol"
                                     style={[styles.protocol, { flexDirection: onboardingDir.row }]}
                                 >
-                                    <ProtocolMark size={34} ground={colors.base} />
+                                    <ProtocolMark size={34} color={colors.ink} ground={colors.base} />
                                     <View style={styles.protocolWords}>
                                         <Text style={[styles.protected, onboardingDir.text, { color: colors.ink }]}>{protectedBy}</Text>
                                         <Text style={[styles.profile, onboardingDir.text, { color: dark ? colors.ink2 : colors.ink3 }]}>{t('auth.firstLaunch.protectedLine')}</Text>

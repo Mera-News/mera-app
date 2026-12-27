@@ -16,15 +16,15 @@ import { openInAppBrowser } from '@/lib/web-browser-utils';
 
 const PARTS = ['stays', 'leaves', 'ai', 'account'] as const;
 
-/** The Mera mark with its lock, as on onboarding's ProtocolBadge. `ground` is what it stands on. */
-export function ProtocolMark({ size, ground }: { size: number; ground: string }) {
-    const colors = useColors();
+/** The Mera mark with a small lock on its corner. `ground` is what it stands on: the lock's disc takes it. */
+export function ProtocolMark({ size, color, ground }: { size: number; color: string; ground: string }) {
     const dir = useOnboardingDirection();
     return (
         <View {...DECORATIVE_ICON_A11Y}>
-            <MeraLogo size={size} color={colors.ink2} />
+            <MeraLogo size={size} color={color} />
+            {/* `end` follows a right-to-left layout; onboarding's own flip is set by hand. */}
             <View style={[styles.lock, { backgroundColor: ground }, dir.flip ? styles.lockFlipped : styles.lockEnd]}>
-                <MaterialIcons name="lock" size={14} color={colors.ink2} />
+                <MaterialIcons name="lock" size={14} color={color} />
             </View>
         </View>
     );
@@ -62,7 +62,7 @@ export default function ProtocolRulesDialog({ open, onClose }: { open: boolean; 
                 >
                     <ScrollView style={styles.scroll} bounces={false}>
                         <View style={[styles.head, { flexDirection: dir.row }]}>
-                            <ProtocolMark size={40} ground={colors.surfaceRaised} />
+                            <ProtocolMark size={40} color={colors.ink} ground={colors.surfaceRaised} />
                             <Text accessibilityRole="header" style={[styles.title, ink]}>{t('meraProtocol.title')}</Text>
                         </View>
                         <Text style={[styles.rule, ink]}>{t('auth.firstLaunch.rules.rule')}</Text>
@@ -73,7 +73,7 @@ export default function ProtocolRulesDialog({ open, onClose }: { open: boolean; 
                             </View>
                         ))}
                     </ScrollView>
-                    <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('common.done')} style={[styles.check, { backgroundColor: colors.accent }]}>
+                    <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('common.done')} testID="welcome-rules-done" style={[styles.check, { backgroundColor: colors.accent }]}>
                         <MaterialIcons name="check" size={24} color={colors.onAccent} />
                     </Pressable>
                     <Pressable
@@ -82,6 +82,7 @@ export default function ProtocolRulesDialog({ open, onClose }: { open: boolean; 
                             onClose();
                         }}
                         accessibilityRole="link"
+                        testID="welcome-rules-full"
                         style={styles.link}
                     >
                         <Text style={[styles.text, { color: colors.ink2 }]}>{t('auth.firstLaunch.rules.readFull')}</Text>
