@@ -164,8 +164,9 @@ it('a town added from search is a tab after Done and a restart; × and Undo', as
     await waitFor(() => expect(screen.getByTestId('sources-place-0')).toBeTruthy());
     expect(screen.getByText(/Overijssel, Netherlands/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('sources-place-0-add'));
-    // Already in the draft: not offered twice.
-    await waitFor(() => expect(screen.queryByTestId('sources-place-0')).toBeNull());
+    // Added: it stays in its place with the minus, never offered twice.
+    await waitFor(() => expect(screen.getByTestId('sources-place-0-remove')).toBeTruthy());
+    expect(screen.queryByTestId('sources-place-0-add')).toBeNull();
     await done();
     await waitFor(() => expect(labels()).toEqual(['World', 'Netherlands', 'Deventer']));
     expect(mockPills[2]).toMatchObject({ id: 'place:NL|overijssel|deventer', icon: 'place' });
@@ -214,6 +215,33 @@ it('suggests the towns of Places, and sends one only when its + is tapped', asyn
     expect(searches).toEqual(['Atlantis', 'Deventer']);
     await done();
     await waitFor(async () => expect(await getBrowsePlaces()).toEqual([DEVENTER]));
+});
+
+it('a town and a country added from search keep their rows, and the minus takes them off again', async () => {
+    rows = [row('Utrecht', 'Utrecht', 'NL'), row('Amersfoort', 'Utrecht', 'NL')];
+    await render(<WorldPages />);
+    await openSheet();
+    await type('Utrecht');
+    await waitFor(() => expect(screen.getByTestId('sources-place-1')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('sources-place-0-add'));
+    // The rows keep their places under the finger.
+    expect(screen.getByTestId('sources-place-0').props.accessibilityLabel).toContain('Utrecht, ');
+    expect(screen.getByTestId('sources-place-1').props.accessibilityLabel).toContain('Amersfoort');
+    expect(screen.getByTestId('sources-place-0-remove').props.accessibilityLabel).toContain('Utrecht');
+    expect(screen.getByTestId('sources-place-1-add')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('sources-place-0-remove'));
+    expect(screen.getByTestId('sources-place-0-add')).toBeTruthy();
+
+    rows = [];
+    // Already a tab when the sheet opened.
+    await type('Netherlands');
+    await waitFor(() => expect(screen.getByTestId('sources-country-NLD-remove')).toBeTruthy());
+    await type('Belgium');
+    await waitFor(() => expect(screen.getByTestId('sources-country-BEL-add')).toBeTruthy());
+    await fireEvent.press(screen.getByTestId('sources-country-BEL-add'));
+    expect(screen.queryByTestId('sources-country-BEL-add')).toBeNull();
+    await fireEvent.press(screen.getByTestId('sources-country-BEL-remove'));
+    expect(screen.getByTestId('sources-country-BEL-add')).toBeTruthy();
 });
 
 it('a country-sized town is offered as the country only', async () => {

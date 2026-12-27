@@ -3,8 +3,9 @@
 // nothing reads as broken. Sources also finds countries above the hits and opens pages. Nothing typed is stored.
 // Explore's setup sheet (host 'explore') searches publications AND countries with a `draft`: a country's +
 // adds it to the draft, a publication's + adds its tab through `draft.add` (the sheet commits and closes),
-// one that is a tab shows the minus, never a star, and a country already a page is hidden. With town tabs on,
-// Explore also searches towns (never one already a tab); what is typed goes to the place search and nowhere else.
+// and whatever is already a tab keeps its row with the minus, never a star (owner: a row that vanished on its +
+// read as not added). With town tabs on, Explore also searches towns; what is typed goes to the place search and
+// nowhere else.
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -59,15 +60,17 @@ export type SourceItem =
 export type SourcesHost = 'settings' | 'explore';
 
 /** Explore's draft: publication tabs through `isTab` / `add` / `remove`, countries through `hasCountry` /
- *  `addCountry` (alpha-2). */
+ *  `addCountry` / `removeCountry` (alpha-2). */
 export interface ExploreSourcesDraft {
     readonly isTab: (publisherId: string) => boolean;
     readonly remove: (publisherId: string) => void;
     readonly add: (pub: FollowablePublication) => void;
     readonly hasCountry: (alpha2: string) => boolean;
     readonly addCountry: (alpha2: string, name: string) => void;
+    readonly removeCountry: (alpha2: string) => void;
     readonly hasPlace: (place: ExplorePlace) => boolean;
     readonly addPlace: (place: ExplorePlace) => void;
+    readonly removePlace: (place: ExplorePlace) => void;
 }
 
 // The code only: the page names the country in the app language at render.
@@ -144,7 +147,7 @@ export default function SourcesList({
     // Only the answer to what is typed now: old hits never show.
     const townAnswer = wantsTowns && townSearch?.query === query.trim() ? townSearch : null;
     const townsFailed = townAnswer?.towns === null;
-    const townHits = draft ? (townAnswer?.towns ?? []).filter((town) => !draft.hasPlace(town)).slice(0, TOWN_CAP) : [];
+    const townHits = (townAnswer?.towns ?? []).slice(0, TOWN_CAP);
 
     const countryHits = useMemo(
         () => (trimmed.length >= MIN_QUERY_LENGTH ? searchSourceCountries(trimmed, appLanguage) : []),
@@ -240,21 +243,29 @@ export default function SourcesList({
                 <View>
                     {countryHits.map((c) =>
                         explore ? (
-                            draft?.hasCountry(c.alpha2) ? null : (
-                                <SourceRow
-                                    key={c.alpha3}
-                                    rawName={c.name}
-                                    flagAlpha2={c.alpha2}
-                                    onAdd={() => draft?.addCountry(c.alpha2, c.name)}
-                                    testID={`sources-country-${c.alpha3}`}
-                                />
-                            )
+                            <SourceRow
+                                key={c.alpha3}
+                                rawName={c.name}
+                                flagAlpha2={c.alpha2}
+                                {...(draft?.hasCountry(c.alpha2)
+                                    ? { onRemove: () => draft.removeCountry(c.alpha2) }
+                                    : { onAdd: () => draft?.addCountry(c.alpha2, c.name) })}
+                                removeLook="minus"
+                                testID={`sources-country-${c.alpha3}`}
+                            />
                         ) : (
                             <SourceRow key={c.alpha3} rawName={c.name} onPress={() => openCountry(c.alpha3)} testID={`sources-country-${c.alpha3}`} />
                         ),
                     )}
                     {townHits.map((town, i) => (
-                        <PlaceRow key={explorePlaceId(town)} town={town} listed={townHits} onAdd={() => draft?.addPlace(town)} testID={`sources-place-${i}`} />
+                        <PlaceRow
+                            key={explorePlaceId(town)}
+                            town={town}
+                            listed={townHits}
+                            {...(draft?.hasPlace(town) ? { onRemove: () => draft.removePlace(town) } : { onAdd: () => draft?.addPlace(town) })}
+                            removeLook="minus"
+                            testID={`sources-place-${i}`}
+                        />
                     ))}
                     {results.map((hit) =>
                         publisherRow({ publisherId: hit._id, key: hit._id, rawName: hit.name, countryCode: hit.country_code }, `sources-hit-${hit._id}`, true),

@@ -197,9 +197,11 @@ describe('explore host', () => {
         remove: jest.fn(),
         hasCountry: () => false,
         addCountry: jest.fn(),
+        removeCountry: jest.fn(),
         add: jest.fn(),
         hasPlace: () => false,
         addPlace: jest.fn(),
+        removePlace: jest.fn(),
     });
 
     it('a hit with no tab shows a + like a country, and the + adds it; there is no star', async () => {

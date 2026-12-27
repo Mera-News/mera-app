@@ -22,7 +22,7 @@ import SourceRow, { PlaceRow } from '@/components/custom/publication-preferences
 import SourcesList, { type ExploreSourcesDraft } from '@/components/custom/publication-preferences/SourcesList';
 import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { useRestartHold } from '@/lib/app-restart';
-import { pageTag, publicationPageId } from '@/components/custom/nav/page-registry';
+import { countryPageId, pageTag, publicationPageId } from '@/components/custom/nav/page-registry';
 import { explorePlaceId, isCountryItself } from '@/lib/explore/browse-places';
 import { findTown, type OwnTown } from '@/lib/explore/place-pages';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
@@ -125,8 +125,10 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, tabs
             remove: (id) => setDraft((d) => removePage(d, publicationPageId(id))),
             hasCountry: (alpha2) => pageAlpha2s.has(alpha2.toUpperCase()),
             addCountry: (alpha2, name) => setDraft((d) => addCountry(d, alpha2, name)),
+            removeCountry: (alpha2) => setDraft((d) => removePage(d, countryPageId(alpha2))),
             hasPlace: (place) => draft.pages.some((p) => p.id === explorePlaceId(place)),
             addPlace: (place) => setDraft((d) => addPlace(d, place)),
+            removePlace: (place) => setDraft((d) => removePage(d, explorePlaceId(place) as DraftPage['id'])),
             add: (pub) => commit(addTab(draft, pub, pub.rawName)),
         }),
         [draft, pageAlpha2s, commit],
