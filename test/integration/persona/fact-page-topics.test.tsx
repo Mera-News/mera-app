@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import FactPage from '@/components/custom/facts/FactPage';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
+import { openChoiceMenu } from '@/test/integration/feed/nav/choice-menu-support';
 
 const mockGenerate = jest.fn();
 const mockRelease = jest.fn();
@@ -49,8 +50,11 @@ jest.mock('@/lib/user-context/user-geo-language-context', () => ({ useUserGeoLan
 jest.mock('@/lib/hooks/use-open-suggestion', () => ({ useOpenSuggestion: () => jest.fn(), useMarkSuggestionOpened: () => jest.fn() }));
 jest.mock('@/lib/stores/selectors', () => ({ useForYouSuggestions: () => [], useForYouLastProcessingRunFinishedAt: () => null }));
 jest.mock('@/components/custom/MeraLogo', () => () => null);
-jest.mock('@/components/custom/nav/InlineChoiceChip', () => () => null);
-// The preset cannot load RN's Modal, and none of these are under test.
+// The preset cannot load RN's Modal.
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+    const { View } = require('react-native');
+    return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+});
 jest.mock('@/components/ui/bottom-sheet', () => ({ BottomSheet: () => null }));
 jest.mock('@/components/ui/confirm-dialog', () => ({ ConfirmDialog: () => null }));
 jest.mock('@/components/custom/facts/AddTopicModal', () => () => null);
@@ -176,35 +180,38 @@ describe('Suggest more', () => {
     });
 });
 
-describe('Feed level', () => {
-    it('starts at Low for a fact with no level, and a step up writes Medium', async () => {
+describe('Show me', () => {
+    const chip = (view: Awaited<ReturnType<typeof open>>) => view.getByTestId('fact-feed-level-toggle').props.accessibilityLabel;
+    async function pick(view: Awaited<ReturnType<typeof open>>, level: string) {
+        await openChoiceMenu('fact-feed-level', ['low', 'medium', 'high']);
+        await act(async () => { fireEvent.press(view.getByTestId(`fact-feed-level-${level}`)); });
+    }
+
+    it('is All for a fact with no level, and Medium and up writes medium', async () => {
         mockSetLevel.mockResolvedValue(undefined);
         const view = await open('config');
-        const slider = view.getByTestId('fact-feed-level');
-        expect(slider.props.accessibilityValue).toEqual({ text: 'Low' });
-        expect(view.getByText("All priority suggestions")).toBeTruthy();
-        await act(async () => { fireEvent(slider, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } }); });
+        expect(chip(view)).toBe('Show me: All');
+        await pick(view, 'medium');
         expect(mockSetLevel).toHaveBeenCalledWith('f1', 'medium');
-        expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'Medium' });
-        expect(view.getByText("Medium & high priority suggestions")).toBeTruthy();
-        expect(view.getByTestId('fact-feed-level').props.accessibilityLabel).toBe("Show me, Medium & high priority suggestions");
+        expect(chip(view)).toBe('Show me: Medium and up');
     });
 
-    it('reads a stored level', async () => {
+    it('reads a stored level, and All writes low', async () => {
+        mockSetLevel.mockResolvedValue(undefined);
         mockFact = { ...mockFact, metadata: { topics_empty_since: 1, feed_level: 'high' } };
         const view = await open('config');
-        expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'High' });
-        expect(view.getByText("High priority suggestions only")).toBeTruthy();
+        expect(chip(view)).toBe('Show me: High and up');
+        expect(mockSetLevel).not.toHaveBeenCalled();
+        await pick(view, 'low');
+        expect(mockSetLevel).toHaveBeenCalledWith('f1', 'low');
     });
 
-    it('a refused write puts the slider back on Low', async () => {
+    it('a refused write puts the row back on All', async () => {
         mockSetLevel.mockRejectedValue(new Error('write failed'));
         const view = await open('config');
-        await act(async () => {
-            fireEvent(view.getByTestId('fact-feed-level'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-        });
+        await pick(view, 'medium');
         expect(mockSetLevel).toHaveBeenCalledWith('f1', 'medium');
-        expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'Low' });
+        expect(chip(view)).toBe('Show me: All');
     });
 });
 

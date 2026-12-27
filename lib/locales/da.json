@@ -1758,11 +1758,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Lav",
-      "medium": "Middel",
-      "high": "Høj"
-    },
     "saveFailedTitle": "Kunne ikke gemme stedet",
     "saveFailedBody": "Prøv igen."
   },
@@ -1806,9 +1801,7 @@
       "deleteTopicA11y": "Slet {{topic}}",
       "deleteTopicTitle": "Slet emne?",
       "deleteTopicBody": "Mera holder op med at bruge det for dette faktum og foreslår det ikke igen. Du kan hente det tilbage under Vis mindre af.",
-      "feedLevel": "Feed-niveau",
       "topicsAuto": "Mera administrerer emner",
-      "feedLevelAll": "Alle forslag med prioritet",
       "feedLevelMedium": "Forslag med mellem og høj prioritet",
       "feedLevelHigh": "Kun forslag med høj prioritet",
       "showMe": "Vis mig"

@@ -1,4 +1,4 @@
-// One choice chip: Keep articles for, Explore's sort, the Feed's Show and the
+// One choice chip: Keep articles for, Explore's sort, a fact's Show me and the
 // other small choices. A 34pt pill "24h ⌄" that grows into its own menu: the
 // pill's shape, place and colour widen into the panel, the current value stays
 // put and becomes its row, and the other options show above and below it. A pick

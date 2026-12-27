@@ -1848,11 +1848,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Žemas",
-      "medium": "Vidutinis",
-      "high": "Aukštas"
-    },
     "saveFailedTitle": "Vietos išsaugoti nepavyko",
     "saveFailedBody": "Bandykite dar kartą."
   },
@@ -1898,9 +1893,7 @@
       "deleteTopicA11y": "Ištrinti: {{topic}}",
       "deleteTopicTitle": "Ištrinti temą?",
       "deleteTopicBody": "Mera nebenaudos jos šiam faktui ir nebesiūlys jos dar kartą. Ją galite grąžinti skiltyje Rodyti mažiau apie.",
-      "feedLevel": "Srauto lygis",
       "topicsAuto": "Mera tvarko temas",
-      "feedLevelAll": "Visi prioriteto pasiūlymai",
       "feedLevelMedium": "Vidutinio ir aukšto prioriteto pasiūlymai",
       "feedLevelHigh": "Tik aukšto prioriteto pasiūlymai",
       "showMe": "Rodyti man"

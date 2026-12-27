@@ -1848,11 +1848,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Nizko",
-      "medium": "Srednje",
-      "high": "Visoko"
-    },
     "saveFailedTitle": "Kraja ni bilo mogoče shraniti",
     "saveFailedBody": "Poskusite znova."
   },
@@ -1898,9 +1893,7 @@
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrišem temo?",
       "deleteTopicBody": "Mera je ne bo več uporabljala za to dejstvo in je ne bo več predlagala. Vrnete jo lahko prek Prikaži manj o.",
-      "feedLevel": "Raven v viru",
       "topicsAuto": "Mera upravlja teme",
-      "feedLevelAll": "Vsi predlogi s prioriteto",
       "feedLevelMedium": "Predlogi s srednjo in visoko prioriteto",
       "feedLevelHigh": "Samo predlogi z visoko prioriteto",
       "showMe": "Pokaži mi"

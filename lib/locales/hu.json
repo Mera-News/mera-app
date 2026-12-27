@@ -1758,11 +1758,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Alacsony",
-      "medium": "Közepes",
-      "high": "Magas"
-    },
     "saveFailedTitle": "A helyet nem sikerült menteni",
     "saveFailedBody": "Próbáld újra."
   },
@@ -1806,9 +1801,7 @@
       "deleteTopicA11y": "{{topic}} törlése",
       "deleteTopicTitle": "Törlöd a témát?",
       "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod.",
-      "feedLevel": "Hírfolyam szintje",
       "topicsAuto": "A Mera kezeli a témákat",
-      "feedLevelAll": "Minden prioritású javaslat",
       "feedLevelMedium": "Közepes és magas prioritású javaslatok",
       "feedLevelHigh": "Csak magas prioritású javaslatok",
       "showMe": "Mutasd"

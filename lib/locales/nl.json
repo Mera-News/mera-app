@@ -1517,11 +1517,6 @@
     "followInsteadNotificationBody": "Mera heeft iets gevonden dat bij Gevolgde verhalen past."
   },
   "locations": {
-    "weight": {
-      "low": "Laag",
-      "medium": "Gemiddeld",
-      "high": "Hoog"
-    },
     "saveFailedTitle": "Kon plaats niet opslaan",
     "saveFailedBody": "Probeer het opnieuw."
   },
@@ -1565,9 +1560,7 @@
       "deleteTopicA11y": "{{topic}} verwijderen",
       "deleteTopicTitle": "Onderwerp verwijderen?",
       "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van.",
-      "feedLevel": "Feedniveau",
       "topicsAuto": "Mera beheert onderwerpen",
-      "feedLevelAll": "Alle prioriteitssuggesties",
       "feedLevelMedium": "Suggesties met gemiddelde en hoge prioriteit",
       "feedLevelHigh": "Alleen suggesties met hoge prioriteit",
       "showMe": "Toon"

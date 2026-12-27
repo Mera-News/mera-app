@@ -1494,11 +1494,6 @@
     "followInsteadNotificationBody": "メラが、フォロー中のストーリーに合うものを見つけました。"
   },
   "locations": {
-    "weight": {
-      "low": "低",
-      "medium": "中",
-      "high": "高"
-    },
     "saveFailedTitle": "場所を保存できませんでした",
     "saveFailedBody": "もう一度お試しください。"
   },
@@ -1542,9 +1537,7 @@
       "deleteTopicA11y": "{{topic}}を削除",
       "deleteTopicTitle": "トピックを削除しますか？",
       "deleteTopicBody": "メラはこのファクトではこのトピックを使わなくなり、再び提案することもありません。「次を減らす」から元に戻せます。",
-      "feedLevel": "フィードのレベル",
       "topicsAuto": "メラがトピックを管理します",
-      "feedLevelAll": "すべての優先度の提案",
       "feedLevelMedium": "中と高の優先度の提案",
       "feedLevelHigh": "高優先度の提案のみ",
       "showMe": "表示"

@@ -1497,11 +1497,6 @@
     "followInsteadNotificationBody": "Mera tìm thấy điều gì đó phù hợp với Câu chuyện đang theo dõi."
   },
   "locations": {
-    "weight": {
-      "low": "Thấp",
-      "medium": "Trung bình",
-      "high": "Cao"
-    },
     "saveFailedTitle": "Không thể lưu địa điểm",
     "saveFailedBody": "Vui lòng thử lại."
   },
@@ -1545,9 +1540,7 @@
       "deleteTopicA11y": "Xóa {{topic}}",
       "deleteTopicTitle": "Xóa chủ đề?",
       "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về.",
-      "feedLevel": "Cấp độ nguồn tin",
       "topicsAuto": "Mera quản lý các chủ đề",
-      "feedLevelAll": "Tất cả gợi ý ưu tiên",
       "feedLevelMedium": "Gợi ý ưu tiên trung bình và cao",
       "feedLevelHigh": "Chỉ gợi ý ưu tiên cao",
       "showMe": "Hiển thị"

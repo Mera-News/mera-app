@@ -1803,11 +1803,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Baix",
-      "medium": "Mitjà",
-      "high": "Alt"
-    },
     "saveFailedTitle": "No s'ha pogut desar el lloc",
     "saveFailedBody": "Torna-ho a provar."
   },
@@ -1852,9 +1847,7 @@
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Vols eliminar el tema?",
       "deleteTopicBody": "Mera deixa d'usar-lo per a aquest fet i no te'l tornarà a suggerir. Pots recuperar-lo des de Mostra menys de.",
-      "feedLevel": "Nivell del feed",
       "topicsAuto": "Mera gestiona els temes",
-      "feedLevelAll": "Totes les suggeriments de prioritat",
       "feedLevelMedium": "Suggeriments de prioritat mitjana i alta",
       "feedLevelHigh": "Només suggeriments de prioritat alta",
       "showMe": "Mostra'm"

@@ -1758,11 +1758,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Låg",
-      "medium": "Medel",
-      "high": "Hög"
-    },
     "saveFailedTitle": "Kunde inte spara platsen",
     "saveFailedBody": "Försök igen."
   },
@@ -1806,9 +1801,7 @@
       "deleteTopicA11y": "Ta bort {{topic}}",
       "deleteTopicTitle": "Ta bort ämnet?",
       "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av.",
-      "feedLevel": "Flödesnivå",
       "topicsAuto": "Mera hanterar ämnen",
-      "feedLevelAll": "Alla förslag",
       "feedLevelMedium": "Medel- och högprioriterade förslag",
       "feedLevelHigh": "Endast högprioriterade förslag",
       "showMe": "Visa mig"

@@ -1609,11 +1609,6 @@
     "followInsteadNotificationBody": "Mera znalazła coś, co pasuje do Śledzonych historii."
   },
   "locations": {
-    "weight": {
-      "low": "Niska",
-      "medium": "Średnia",
-      "high": "Wysoka"
-    },
     "saveFailedTitle": "Nie udało się zapisać miejsca",
     "saveFailedBody": "Spróbuj ponownie."
   },
@@ -1659,9 +1654,7 @@
       "deleteTopicA11y": "Usuń {{topic}}",
       "deleteTopicTitle": "Usunąć temat?",
       "deleteTopicBody": "Mera przestaje go używać przy tym fakcie i nie będzie go więcej podpowiadać. Można go przywrócić z Pokazuj mniej.",
-      "feedLevel": "Poziom kanału",
       "topicsAuto": "Mera zarządza tematami",
-      "feedLevelAll": "Wszystkie sugestie o każdym priorytecie",
       "feedLevelMedium": "Sugestie o średnim i wysokim priorytecie",
       "feedLevelHigh": "Tylko sugestie o wysokim priorytecie",
       "showMe": "Pokaż mi"

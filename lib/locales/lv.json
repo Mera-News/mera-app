@@ -1799,11 +1799,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Zems",
-      "medium": "Vidējs",
-      "high": "Augsts"
-    },
     "saveFailedTitle": "Vietu nevarēja saglabāt",
     "saveFailedBody": "Lūdzu, mēģini vēlreiz."
   },
@@ -1848,9 +1843,7 @@
       "deleteTopicA11y": "Dzēst {{topic}}",
       "deleteTopicTitle": "Dzēst tēmu?",
       "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par.",
-      "feedLevel": "Plūsmas līmenis",
       "topicsAuto": "Mera pārvalda tēmas",
-      "feedLevelAll": "Visi prioritārie ieteikumi",
       "feedLevelMedium": "Vidējas un augstas prioritātes ieteikumi",
       "feedLevelHigh": "Tikai augstas prioritātes ieteikumi",
       "showMe": "Rādīt man"

@@ -1803,11 +1803,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Scăzut",
-      "medium": "Mediu",
-      "high": "Ridicat"
-    },
     "saveFailedTitle": "Locul nu a putut fi salvat",
     "saveFailedBody": "Te rugăm să încerci din nou."
   },
@@ -1852,9 +1847,7 @@
       "deleteTopicA11y": "Șterge {{topic}}",
       "deleteTopicTitle": "Ștergi subiectul?",
       "deleteTopicBody": "Mera nu-l mai folosește pentru acest fapt și nu-l va mai sugera. Îl poți readuce din Arată mai puțin din.",
-      "feedLevel": "Nivel flux",
       "topicsAuto": "Mera gestionează subiectele",
-      "feedLevelAll": "Toate sugestiile cu prioritate",
       "feedLevelMedium": "Sugestii cu prioritate medie și mare",
       "feedLevelHigh": "Doar sugestiile cu prioritate mare",
       "showMe": "Arată-mi"

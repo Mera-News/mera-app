@@ -1555,11 +1555,6 @@
     "notificationBody_many": "Mera encontró {{count}} limpiezas para tu perfil."
   },
   "locations": {
-    "weight": {
-      "low": "Bajo",
-      "medium": "Medio",
-      "high": "Alto"
-    },
     "saveFailedTitle": "No se pudo guardar el lugar",
     "saveFailedBody": "Por favor, inténtalo de nuevo."
   },
@@ -1603,9 +1598,7 @@
       "deleteTopicA11y": "Eliminar {{topic}}",
       "deleteTopicTitle": "¿Eliminar tema?",
       "deleteTopicBody": "Mera deja de usarlo para este hecho y no volverá a sugerirlo. Se puede volver a activar desde Mostrar menos de.",
-      "feedLevel": "Nivel del feed",
       "topicsAuto": "Mera gestiona los temas",
-      "feedLevelAll": "Todas las sugerencias de prioridad",
       "feedLevelMedium": "Sugerencias de prioridad media y alta",
       "feedLevelHigh": "Solo sugerencias de prioridad alta",
       "showMe": "Mostrarme",

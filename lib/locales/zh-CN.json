@@ -1494,11 +1494,6 @@
     "followInsteadNotificationBody": "梅拉找到了一些适合已关注报道的内容。"
   },
   "locations": {
-    "weight": {
-      "low": "低",
-      "medium": "中",
-      "high": "高"
-    },
     "saveFailedTitle": "无法保存地点",
     "saveFailedBody": "请重试。"
   },
@@ -1542,9 +1537,7 @@
       "deleteTopicA11y": "删除{{topic}}",
       "deleteTopicTitle": "删除主题？",
       "deleteTopicBody": "梅拉不会再将此主题用于这条事实，也不会再推荐。你可以在“减少显示”中将其恢复。",
-      "feedLevel": "信息流级别",
       "topicsAuto": "梅拉会自动管理主题",
-      "feedLevelAll": "所有优先级的推荐",
       "feedLevelMedium": "中等和高优先级的推荐",
       "feedLevelHigh": "仅高优先级的推荐",
       "showMe": "显示"

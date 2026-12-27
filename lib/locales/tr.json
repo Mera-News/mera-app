@@ -1517,11 +1517,6 @@
     "followInsteadNotificationBody": "Mera, Takip edilen haberlere uygun bir şey buldu."
   },
   "locations": {
-    "weight": {
-      "low": "Düşük",
-      "medium": "Orta",
-      "high": "Yüksek"
-    },
     "saveFailedTitle": "Yer kaydedilemedi",
     "saveFailedBody": "Lütfen tekrar dene."
   },
@@ -1565,9 +1560,7 @@
       "deleteTopicA11y": "{{topic}} sil",
       "deleteTopicTitle": "Konu silinsin mi?",
       "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz.",
-      "feedLevel": "Akış seviyesi",
       "topicsAuto": "Mera konuları yönetir",
-      "feedLevelAll": "Tüm öncelikli öneriler",
       "feedLevelMedium": "Orta ve yüksek öncelikli öneriler",
       "feedLevelHigh": "Yalnızca yüksek öncelikli öneriler",
       "showMe": "Göster"

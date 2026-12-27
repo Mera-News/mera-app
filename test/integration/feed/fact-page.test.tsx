@@ -376,15 +376,15 @@ it('the last fact has no Next row', async () => {
 it('Topics and Config each hold their own rows', async () => {
   await setRows([row('a', 5)]);
   await open();
-  expect(screen.queryByTestId('fact-feed-level')).toBeNull();
+  expect(screen.queryByTestId('fact-feed-level-toggle')).toBeNull();
   expect(screen.queryByTestId('fact-topics-auto')).toBeNull();
   await fireEvent.press(screen.getByTestId('fact-tabs-topics'));
   expect(screen.getByTestId('fact-topics-auto')).toBeTruthy();
   expect(screen.getByTestId('fact-add-topic')).toBeTruthy();
-  expect(screen.queryByTestId('fact-feed-level')).toBeNull();
+  expect(screen.queryByTestId('fact-feed-level-toggle')).toBeNull();
   expect(cards()).toEqual([]);
   await fireEvent.press(screen.getByTestId('fact-tabs-config'));
-  expect(screen.getByTestId('fact-feed-level')).toBeTruthy();
+  expect(screen.getByTestId('fact-feed-level-toggle')).toBeTruthy();
   expect(screen.getByTestId('fact-start-row')).toBeTruthy();
   expect(screen.getByTestId('fact-end-row')).toBeTruthy();
   expect(screen.queryByTestId('fact-add-topic')).toBeNull();

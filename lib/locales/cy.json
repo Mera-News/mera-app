@@ -1934,11 +1934,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Isel",
-      "medium": "Canolig",
-      "high": "Uchel"
-    },
     "saveFailedTitle": "Doedd dim modd cadw'r lle",
     "saveFailedBody": "Rhowch gynnig arall arni."
   },
@@ -1986,9 +1981,7 @@
       "deleteTopicA11y": "Dileu {{topic}}",
       "deleteTopicTitle": "Dileu'r pwnc?",
       "deleteTopicBody": "Bydd Mera yn peidio â'i ddefnyddio ar gyfer y ffaith hon ac ni fydd yn ei awgrymu eto. Gallwch ei gael yn ôl o Dangos llai o.",
-      "feedLevel": "Lefel y porthiant",
       "topicsAuto": "Mae Mera yn rheoli pynciau",
-      "feedLevelAll": "Pob awgrym blaenoriaeth",
       "feedLevelMedium": "Awgrymiadau blaenoriaeth canolig a uchel",
       "feedLevelHigh": "Awgrymiadau blaenoriaeth uchel yn unig",
       "showMe": "Dangos i mi"

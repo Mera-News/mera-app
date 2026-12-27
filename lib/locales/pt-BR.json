@@ -1555,11 +1555,6 @@
     "notificationBody_many": "A Mera encontrou {{count}} limpezas para o seu perfil."
   },
   "locations": {
-    "weight": {
-      "low": "Baixo",
-      "medium": "Médio",
-      "high": "Alto"
-    },
     "saveFailedTitle": "Não foi possível salvar o lugar",
     "saveFailedBody": "Tente novamente."
   },
@@ -1603,9 +1598,7 @@
       "deleteTopicA11y": "Excluir {{topic}}",
       "deleteTopicTitle": "Excluir tema?",
       "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de.",
-      "feedLevel": "Nível do feed",
       "topicsAuto": "A Mera gerencia os tópicos",
-      "feedLevelAll": "Todas as sugestões de prioridade",
       "feedLevelMedium": "Sugestões de prioridade média e alta",
       "feedLevelHigh": "Somente sugestões de prioridade alta",
       "showMe": "Mostrar",

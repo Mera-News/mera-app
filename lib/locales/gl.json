@@ -1799,11 +1799,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Baixo",
-      "medium": "Medio",
-      "high": "Alto"
-    },
     "saveFailedTitle": "Non se puido gardar o lugar",
     "saveFailedBody": "Téntao de novo."
   },
@@ -1848,9 +1843,7 @@
       "deleteTopicA11y": "Eliminar {{topic}}",
       "deleteTopicTitle": "Eliminar o tema?",
       "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de.",
-      "feedLevel": "Nivel do feed",
       "topicsAuto": "Mera xestiona os temas",
-      "feedLevelAll": "Todas as suxestións de prioridade",
       "feedLevelMedium": "Suxestións de prioridade media e alta",
       "feedLevelHigh": "Só suxestións de prioridade alta",
       "showMe": "Mostrarme"

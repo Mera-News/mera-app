@@ -1758,11 +1758,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "E ulët",
-      "medium": "Mesatare",
-      "high": "E lartë"
-    },
     "saveFailedTitle": "Vendi nuk u ruajt",
     "saveFailedBody": "Provo përsëri."
   },
@@ -1806,9 +1801,7 @@
       "deleteTopicA11y": "Fshi {{topic}}",
       "deleteTopicTitle": "Të fshihet tema?",
       "deleteTopicBody": "Mera pushon ta përdorë për këtë fakt dhe nuk do ta sugjerojë përsëri. Mund ta kthesh nga Shfaq më pak nga.",
-      "feedLevel": "Niveli i feed-it",
       "topicsAuto": "Mera menaxhon temat",
-      "feedLevelAll": "Të gjitha sugjerimet me prioritet",
       "feedLevelMedium": "Sugjerimet me prioritet mesatar dhe të lartë",
       "feedLevelHigh": "Vetëm sugjerimet me prioritet të lartë",
       "showMe": "Shfaq"

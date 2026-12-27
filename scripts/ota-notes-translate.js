@@ -39,7 +39,7 @@ const TERMS = [
     'subscription.planStarter',
     'facts.page.title',
     'facts.addFact',
-    'facts.page.feedLevel',
+    'facts.page.showMe',
     'publicationPage.latest',
     'sources.topHeadlines',
     'floatingChat.title',

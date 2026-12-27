@@ -1779,11 +1779,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Low",
-      "medium": "Medium",
-      "high": "High"
-    },
     "saveFailedTitle": "Couldn't save place",
     "saveFailedBody": "Please try again."
   },
@@ -1827,11 +1822,9 @@
       "deleteTopicA11y": "Delete {{topic}}",
       "deleteTopicTitle": "Delete topic?",
       "deleteTopicBody": "Mera stops using it for this fact and won't suggest it again. You can bring it back from Show less of.",
-      "feedLevel": "Feed level",
       "topicsAuto": "Mera manages topics",
-      "feedLevelAll": "All priority suggestions",
-      "feedLevelMedium": "Medium & high priority suggestions",
-      "feedLevelHigh": "High priority suggestions only",
+      "feedLevelMedium": "Medium and up",
+      "feedLevelHigh": "High and up",
       "showMe": "Show me"
     }
   },
@@ -2002,7 +1995,7 @@
           },
           "importance": {
             "headline": "Some facts matter more than others",
-            "body": "Open For you, then Profile, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try a lower level before you remove it.",
+            "body": "Open For you, then Profile, and tap a fact. Under Config, Show me sets how much of its news you see. The menu at the top edits or removes it. Try High and up before you remove it.",
             "ask": "How do I change how important one of my facts is?"
           },
           "your-profile": {

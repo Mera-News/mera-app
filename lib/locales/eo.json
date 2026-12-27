@@ -1758,11 +1758,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Malalta",
-      "medium": "Meza",
-      "high": "Alta"
-    },
     "saveFailedTitle": "Ne eblis konservi lokon",
     "saveFailedBody": "Bonvolu provi denove."
   },
@@ -1806,9 +1801,7 @@
       "deleteTopicA11y": "Forigi {{topic}}",
       "deleteTopicTitle": "Ĉu forigi temon?",
       "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de.",
-      "feedLevel": "Nivelo de fluo",
       "topicsAuto": "Mera administras temojn",
-      "feedLevelAll": "Ĉiuj prioritataj sugestoj",
       "feedLevelMedium": "Mezprioritataj kaj altprioritataj sugestoj",
       "feedLevelHigh": "Nur altprioritataj sugestoj",
       "showMe": "Montru al mi"

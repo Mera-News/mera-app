@@ -1517,11 +1517,6 @@
     "followInsteadNotificationBody": "Mera hat etwas gefunden, das zu deinen gefolgten Geschichten passt."
   },
   "locations": {
-    "weight": {
-      "low": "Niedrig",
-      "medium": "Mittel",
-      "high": "Hoch"
-    },
     "saveFailedTitle": "Ort konnte nicht gespeichert werden",
     "saveFailedBody": "Bitte versuche es erneut."
   },
@@ -1565,9 +1560,7 @@
       "deleteTopicA11y": "{{topic}} löschen",
       "deleteTopicTitle": "Thema löschen?",
       "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen.",
-      "feedLevel": "Feed-Ebene",
       "topicsAuto": "Mera verwaltet die Themen",
-      "feedLevelAll": "Alle Vorschläge mit Priorität",
       "feedLevelMedium": "Vorschläge mit mittlerer und hoher Priorität",
       "feedLevelHigh": "Nur Vorschläge mit hoher Priorität",
       "showMe": "Zeigen"

@@ -1848,11 +1848,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Nízka",
-      "medium": "Stredná",
-      "high": "Vysoká"
-    },
     "saveFailedTitle": "Miesto sa nepodarilo uložiť",
     "saveFailedBody": "Skúste to prosím znova."
   },
@@ -1898,9 +1893,7 @@
       "deleteTopicA11y": "Odstrániť {{topic}}",
       "deleteTopicTitle": "Odstrániť tému?",
       "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o.",
-      "feedLevel": "Úroveň kanála",
       "topicsAuto": "Mera spravuje témy",
-      "feedLevelAll": "Všetky návrhy s prioritou",
       "feedLevelMedium": "Návrhy so strednou a vysokou prioritou",
       "feedLevelHigh": "Iba návrhy s vysokou prioritou",
       "showMe": "Ukáž mi"

@@ -1758,11 +1758,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Laag",
-      "medium": "Gemiddeld",
-      "high": "Hoog"
-    },
     "saveFailedTitle": "Kon nie plek stoor nie",
     "saveFailedBody": "Probeer asseblief weer."
   },
@@ -1806,9 +1801,7 @@
       "deleteTopicA11y": "Verwyder {{topic}}",
       "deleteTopicTitle": "Verwyder onderwerp?",
       "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van.",
-      "feedLevel": "Nuusvoervlak",
       "topicsAuto": "Mera bestuur onderwerpe",
-      "feedLevelAll": "Alle prioriteitvoorstelle",
       "feedLevelMedium": "Medium en hoë prioriteitvoorstelle",
       "feedLevelHigh": "Slegs hoë prioriteitvoorstelle",
       "showMe": "Wys my"

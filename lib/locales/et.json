@@ -1758,11 +1758,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Madal",
-      "medium": "Keskmine",
-      "high": "Kõrge"
-    },
     "saveFailedTitle": "Kohta ei õnnestunud salvestada",
     "saveFailedBody": "Palun proovi uuesti."
   },
@@ -1806,9 +1801,7 @@
       "deleteTopicA11y": "Kustuta {{topic}}",
       "deleteTopicTitle": "Kas kustutada teema?",
       "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem.",
-      "feedLevel": "Voogu tase",
       "topicsAuto": "Mera haldab teemasid",
-      "feedLevelAll": "Kõik prioriteetsed soovitused",
       "feedLevelMedium": "Keskmise ja kõrge prioriteediga soovitused",
       "feedLevelHigh": "Ainult kõrge prioriteediga soovitused",
       "showMe": "Näita"

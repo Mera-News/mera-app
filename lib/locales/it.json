@@ -1555,11 +1555,6 @@
     "notificationBody_many": "Mera ha trovato {{count}} elementi da riordinare nel tuo profilo."
   },
   "locations": {
-    "weight": {
-      "low": "Bassa",
-      "medium": "Media",
-      "high": "Alta"
-    },
     "saveFailedTitle": "Impossibile salvare il luogo",
     "saveFailedBody": "Per favore riprova."
   },
@@ -1603,9 +1598,7 @@
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Eliminare l'argomento?",
       "deleteTopicBody": "Mera smette di usarlo per questo fatto e non lo suggerirà più. Si può ripristinare da Mostra meno di.",
-      "feedLevel": "Livello del feed",
       "topicsAuto": "Mera gestisce gli argomenti",
-      "feedLevelAll": "Tutti i suggerimenti con priorità",
       "feedLevelMedium": "Suggerimenti a priorità media e alta",
       "feedLevelHigh": "Solo suggerimenti a priorità alta",
       "showMe": "Mostrami",

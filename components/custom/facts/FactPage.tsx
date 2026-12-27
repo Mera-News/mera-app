@@ -19,7 +19,6 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Pressable } from '@/components/ui/pressable';
 import { SegmentedControl } from '@/components/ui/segmented-control';
-import { StepSlider } from '@/components/ui/step-slider';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { formatCount } from '@/lib/algorithms/format-count';
@@ -27,7 +26,7 @@ import { formatTimeAgo } from '@/lib/algorithms/time-ago';
 import { useRestartHold } from '@/lib/app-restart';
 import { retryTopicGeneration } from '@/lib/chat-tools/tool-handlers';
 import { factStartsAt, isFactWaiting } from '@/lib/database/services/fact-expiry';
-import { isFactTopicsAuto, setFactTopicsAuto } from '@/lib/database/services/fact-service';
+import { isFactTopicsAuto, setFactTopicsAuto, type FactFeedLevel } from '@/lib/database/services/fact-service';
 import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { useIsFocusedSafe } from '@/lib/hooks/use-is-focused-safe';
@@ -66,12 +65,12 @@ export interface FactPageProps {
 /** How long "Mera is finding stories" may promise before the honest line. */
 const FINDING_STORIES_MS = 15_000;
 
-const FEED_LEVELS = ['low', 'medium', 'high'] as const;
-const FEED_LEVEL_LINE = {
-    low: 'facts.page.feedLevelAll',
+const FEED_LEVELS: readonly FactFeedLevel[] = ['low', 'medium', 'high'];
+const FEED_LEVEL_LABEL = {
+    low: 'facts.page.filterAll',
     medium: 'facts.page.feedLevelMedium',
     high: 'facts.page.feedLevelHigh',
-} as const;
+} as const satisfies Record<FactFeedLevel, string>;
 const FILTER_LABEL = {
     suggested: 'facts.page.filterSuggested',
     unread: 'feed.show.unread',
@@ -238,9 +237,6 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
         [factId, knownIds, topicStories, startsAt, colors, t, renderStory, askDeleteTopic],
     );
 
-    // The level is a filter: say which suggestions it shows, not just its name.
-    const feedLevelLine = t(FEED_LEVEL_LINE[feedLevel]);
-
     const header = (
         <View style={{ paddingHorizontal: 14, gap: 12, paddingBottom: 12 }}>
             <SegmentedControl
@@ -320,21 +316,16 @@ const FactPage: React.FC<FactPageProps> = ({ factId, statement = '', arrivedFrom
             ) : null}
             {tab === 'config' ? (
                 <>
-                    <View>
-                        <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{t('facts.page.showMe')}</Text>
-                        <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{feedLevelLine}</Text>
-                        <StepSlider
+                    {/* Laid out as DayChoiceRow, the Starts and Ends rows under it. */}
+                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                        <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>{t('facts.page.showMe')}</Text>
+                        <InlineChoiceChip<FactFeedLevel>
                             testID="fact-feed-level"
-                            value={FEED_LEVELS.indexOf(feedLevel)}
-                            min={0}
-                            max={2}
-                            step={1}
-                            onChange={(i) => void setFeedLevel(FEED_LEVELS[i])}
-                            formatValue={(i) => t(`locations.weight.${FEED_LEVELS[i]}`)}
-                            lowLabel={t('locations.weight.low')}
-                            midLabel={t('locations.weight.medium')}
-                            highLabel={t('locations.weight.high')}
-                            accessibilityLabel={`${t('facts.page.showMe')}, ${feedLevelLine}`}
+                            options={FEED_LEVELS}
+                            value={feedLevel}
+                            labelOf={(level) => t(FEED_LEVEL_LABEL[level])}
+                            a11yLabelOf={(level) => `${t('facts.page.showMe')}: ${t(FEED_LEVEL_LABEL[level])}`}
+                            onChange={(level) => void setFeedLevel(level)}
                         />
                     </View>
                     {fact ? <FactStartRow factId={factId} fact={fact} /> : null}

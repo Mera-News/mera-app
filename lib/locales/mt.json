@@ -1893,11 +1893,6 @@
     }
   },
   "locations": {
-    "weight": {
-      "low": "Baxx",
-      "medium": "Medju",
-      "high": "Għoli"
-    },
     "saveFailedTitle": "Ma setgħax jiġi salvat il-post",
     "saveFailedBody": "Jekk jogħġbok erġa' ipprova."
   },
@@ -1944,9 +1939,7 @@
       "deleteTopicA11y": "Ħassar {{topic}}",
       "deleteTopicTitle": "Titħassar is-suġġett?",
       "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn.",
-      "feedLevel": "Livell tal-feed",
       "topicsAuto": "Mera jimmaniġġja s-suġġetti",
-      "feedLevelAll": "Is-suġġerimenti kollha ta' kull prijorità",
       "feedLevelMedium": "Is-suġġerimenti ta' prijorità medja u għolja",
       "feedLevelHigh": "Is-suġġerimenti ta' prijorità għolja biss",
       "showMe": "Uri lili"

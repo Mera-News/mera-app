@@ -1677,11 +1677,6 @@
     "followInsteadNotificationBody": "وجد ميرا شيئًا يناسب القصص المتابَعة."
   },
   "locations": {
-    "weight": {
-      "low": "منخفض",
-      "medium": "متوسط",
-      "high": "مرتفع"
-    },
     "saveFailedTitle": "تعذّر حفظ المكان",
     "saveFailedBody": "يرجى المحاولة مرة أخرى."
   },
@@ -1729,9 +1724,7 @@
       "deleteTopicA11y": "حذف {{topic}}",
       "deleteTopicTitle": "أتريد حذف الموضوع؟",
       "deleteTopicBody": "يتوقف ميرا عن استخدامه لهذه الحقيقة ولن يقترحه مرة أخرى. يمكنك استعادته من أظهر أقل من.",
-      "feedLevel": "مستوى الخلاصة",
       "topicsAuto": "ميرا تدير المواضيع",
-      "feedLevelAll": "كل اقتراحات الأولوية",
       "feedLevelMedium": "اقتراحات ذات أولوية متوسطة وعالية",
       "feedLevelHigh": "اقتراحات ذات أولوية عالية فقط",
       "showMe": "أظهر لي"

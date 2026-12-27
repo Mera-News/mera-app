@@ -1494,11 +1494,6 @@
     "followInsteadNotificationBody": "Mera menemukan sesuatu yang cocok untuk Cerita yang diikuti."
   },
   "locations": {
-    "weight": {
-      "low": "Rendah",
-      "medium": "Sedang",
-      "high": "Tinggi"
-    },
     "saveFailedTitle": "Tidak dapat menyimpan tempat",
     "saveFailedBody": "Silakan coba lagi."
   },
@@ -1542,9 +1537,7 @@
       "deleteTopicA11y": "Hapus {{topic}}",
       "deleteTopicTitle": "Hapus topik?",
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit.",
-      "feedLevel": "Tingkat umpan",
       "topicsAuto": "Mera mengelola topik",
-      "feedLevelAll": "Semua saran prioritas",
       "feedLevelMedium": "Saran prioritas sedang dan tinggi",
       "feedLevelHigh": "Hanya saran prioritas tinggi",
       "showMe": "Tampilkan"
