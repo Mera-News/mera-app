@@ -229,7 +229,8 @@ const styles = StyleSheet.create({
     side: { paddingHorizontal: 20 },
     bar: { alignItems: 'center', justifyContent: 'space-between', minHeight: ROUND_SIZE, paddingHorizontal: 8 },
     back: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center' },
-    optional: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 2, marginHorizontal: 12 },
+    // A long language wraps; the radius rounds one line fully and still suits two.
+    optional: { flexShrink: 1, borderWidth: 1, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 2, marginHorizontal: 12 },
     hero: { flex: 1, justifyContent: 'center', gap: 6, paddingBottom: 40 },
     heroTight: { paddingTop: 20, paddingBottom: 12 },
     number: { letterSpacing: -1, fontVariant: ['tabular-nums'] },

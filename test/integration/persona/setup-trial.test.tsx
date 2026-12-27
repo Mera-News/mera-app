@@ -218,6 +218,9 @@ it('a running trial shows its end date', async () => {
     await onTrial();
     expectPlanPage();
     expect(screen.getByTestId('setup-trial-plan')).toHaveTextContent('Free trial ends on January 26');
+    // A longer language wraps inside the page instead of running off its edge.
+    expect(screen.getByTestId('setup-trial-plan')).toHaveStyle({ flexShrink: 1 });
+    expect(screen.getByText('Free trial ends on January 26').props.numberOfLines).toBeUndefined();
 });
 
 it('Mera AI with neither a plan nor a trial known names nothing', async () => {
