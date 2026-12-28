@@ -1,5 +1,7 @@
 import { articleHref } from '@/lib/navigation/article-href';
 import { inEnglishSentence } from '@/components/custom/onboarding/flow/country-name';
+import { countryPillLabel } from '@/components/custom/world/world-arrange';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import { Appear } from '@/components/ui/appear';
@@ -195,7 +197,8 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
     const { t } = useTranslation();
     const colors = useColors();
     const hours: ExploreWindowHours = (windowHours as ExploreWindowHours | undefined) ?? 24;
-    const countryName = scope.kind === 'world' ? null : scope.label;
+    const appLanguage = useAppLanguageStore((s) => s.appLanguage);
+    const countryName = scope.kind === 'world' ? null : countryPillLabel(scope, appLanguage);
     const tabClearance = useTabBarClearance();
     const {
         isOnline,

@@ -44,7 +44,7 @@ import { noteActivePage } from '@/lib/navigation/resume-spot';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View, type ViewInstance } from 'react-native';
-import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
+import Animated, { runOnJS, useAnimatedScrollHandler } from 'react-native-reanimated';
 import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -95,8 +95,16 @@ const TabPages: React.FC<TabPagesProps> = ({
     Platform.OS === 'ios' ? (initialWindowMetrics?.insets.top ?? 0) : 0,
   );
   const focused = useIsFocused();
+  // A native scroll sends no touch event: the lists' own scroll says the reader moved on from the top.
+  const scrolled = useCallback(
+    (y: number) => {
+      'worklet';
+      if (y > 8 && onPick) runOnJS(onPick)();
+    },
+    [onPick],
+  );
   const { scrollHandler, headerStyle, onHeaderLayout, headerHeight, reveal, resetScrollOrigin, hidden } =
-    useCollapsibleHeader();
+    useCollapsibleHeader(scrolled);
 
   const ids = useMemo(() => pages.map((p) => p.id), [pages]);
   // Per group, so a side that is opened again shows the page it was left on.
@@ -336,7 +344,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         collapsable={false}
         testID={testID ? `${testID}-body` : undefined}
         {...(removing || adding || dead
-          ? { onStartShouldSetResponderCapture: () => true, onResponderRelease: endModes, onResponderTerminate: () => { endModes(); onPick?.(); } }
+          ? { onStartShouldSetResponderCapture: () => true, onResponderRelease: endModes, onResponderTerminate: endModes }
           : null)}
         {...(dead ? ({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const) : null)}
       >

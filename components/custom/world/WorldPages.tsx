@@ -442,6 +442,7 @@ export function WorldPages() {
                                       saveOrder={(ids) => saveOrder(side, ids)}
                                       headerHeight={headerHeight}
                                       onPicked={onPicked}
+                                      onNothing={closeAdd}
                                   />
                               ),
                           }

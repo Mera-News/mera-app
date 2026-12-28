@@ -8,6 +8,7 @@ import ScopeArticleList from '@/components/custom/explore/ScopeArticleList';
 import { HUNG_LOAD_MS } from '@/components/custom/explore/useScopeArticleList';
 import { __resetExploreWindowSupport, __resetWorldTopicsSupport } from '@/lib/article-service';
 import type { ExploreScope } from '@/lib/explore/scopes';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { initI18nEn, mockGql, mockGqlError, server, useStrictClock } from '@/test/helpers';
 import { articlesForCountry, newsArticle, pageOf, stableClusterId } from '@/test/mock-backend/fixtures/articles';
@@ -76,6 +77,19 @@ beforeEach(() => {
   useNetworkStore.setState({ isConnected: true, serverReachable: true });
 });
 afterEach(() => useNetworkStore.setState({ isConnected: true, serverReachable: true }));
+
+it('an empty country says its name in the app language, as its tab does', async () => {
+  serve([]);
+  useAppLanguageStore.setState({ appLanguage: 'ar' });
+  const scope = { id: 'country:NLD', kind: 'country', label: 'Netherlands', icon: 'flag', countryCodeAlpha3: 'NLD' } as ExploreScope;
+  try {
+    await render(<ScopeArticleList scope={scope} />);
+    await screen.findByText(/هولندا/, { includeHiddenElements: true });
+    expect(screen.queryByText(/Netherlands/, { includeHiddenElements: true })).toBeNull();
+  } finally {
+    useAppLanguageStore.setState({ appLanguage: 'en' });
+  }
+});
 
 describe('preview cards', () => {
   it('have no ••• or publisher button, and a tap calls onPreviewPress without navigating', async () => {

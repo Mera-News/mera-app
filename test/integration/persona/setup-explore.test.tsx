@@ -58,6 +58,8 @@ jest.mock('expo-router', () => ({
     useNavigation: () => ({ getParent: () => undefined, isFocused: () => true }),
     useRoute: () => ({ key: 'index' }),
 }));
+/** What the pages' scroll handler runs on each event. */
+let mockOnScroll: ((y: number) => void) | undefined;
 jest.mock('@/lib/hooks/use-collapsible-header', () => {
     const header = {
         scrollHandler: () => {},
@@ -68,7 +70,12 @@ jest.mock('@/lib/hooks/use-collapsible-header', () => {
         resetScrollOrigin: () => {},
         hidden: { value: 0 },
     };
-    return { useCollapsibleHeader: () => header };
+    return {
+        useCollapsibleHeader: (onScroll?: (y: number) => void) => {
+            mockOnScroll = onScroll;
+            return header;
+        },
+    };
 });
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn() }));
 jest.mock('@/lib/onboarding-data/background', () => ({ kickOnboardingFeedSync: jest.fn(), startOnboardingBackgroundWork: jest.fn() }));
@@ -289,16 +296,37 @@ it('a tooltip comes once per side, and a tap on a tab or Continue takes it away'
     expect(tip()).toBeNull();
 });
 
-it('a drag of the news takes the tooltip away, a tap on it does not', async () => {
+it('a scroll of the news takes the tooltip away, a tap on it does not', async () => {
     await open();
     await waitFor(() => expect(field()).toBeTruthy());
     await pickCountry('belg', 'BE');
-    const news = screen.getByTestId('world-pages-body', hidden);
-    await fireEvent(news, 'responderRelease');
+    await fireEvent(screen.getByTestId('world-pages-body', hidden), 'responderRelease');
+    // The list at rest at its top.
+    await act(async () => mockOnScroll?.(0));
     expect(tip()).toBeTruthy();
-    // The list takes the touch when it starts to scroll.
-    await fireEvent(news, 'responderTerminate');
+    await act(async () => mockOnScroll?.(40));
     expect(tip()).toBeNull();
+});
+
+it('a check or Return with nothing to add closes the field, offline too', async () => {
+    await open();
+    await waitFor(() => expect(field()).toBeTruthy());
+    // Places with nothing added goes back to its first look: the field stays, the words go.
+    await type('qqqq');
+    await submit();
+    await waitFor(() => expect(field()!.props.value).toBe(''));
+
+    await step('trust');
+    await screen.findByText('Alpha');
+    await type('qqqq');
+    await submit();
+    await waitFor(() => expect(field()).toBeNull());
+
+    failSearch = true;
+    await press('explore-add');
+    await type('qqqq');
+    await press('explore-add-done');
+    await waitFor(() => expect(field()).toBeNull(), { timeout: 3000 });
 });
 
 it('after a restart there is no field for what was added, and no tooltip', async () => {

@@ -148,6 +148,8 @@ interface AddListProps {
     readonly headerHeight: number;
     /** A row was taken: the field closes. */
     readonly onPicked: () => void;
+    /** A Return with no row to take. */
+    readonly onNothing: () => void;
 }
 
 export function AddList({ side, ...props }: AddListProps) {
@@ -173,11 +175,14 @@ function useAdd({ ids, saveOrder, onPicked }: SideProps) {
     };
 }
 
-/** A Return: `pick` says whether it took a match; without one it waits while the search is out. */
-function useReturn(waiting: boolean, pick: () => boolean) {
+/** A Return: `pick` says whether it took a match; without one it waits while the search is out. With no
+ *  row to take, the field closes. */
+function useReturn(waiting: boolean, rows: number, close: () => void, pick: () => boolean) {
     const held = useWords((s) => s.held);
     useEffect(() => {
-        if (held && !pick() && !waiting) useWords.setState({ held: false });
+        if (!held || pick() || waiting) return;
+        useWords.setState(rows ? { held: false } : EMPTY);
+        if (!rows) close();
     });
 }
 
@@ -215,7 +220,7 @@ function AddPlaces(props: SideProps) {
             if (isSetupOn()) await saveSetupPlace(town.countryCode, town);
         });
     };
-    useReturn(searching, () => {
+    useReturn(searching, countries.length + towns.length, props.onNothing, () => {
         const hit = named();
         if (!hit) return false;
         if ('alpha2' in hit) addCountry(hit.alpha2);
@@ -260,7 +265,7 @@ function AddPublications(props: SideProps) {
             return isSetupOn() ? followWithTab(pub) : addPublicationTab(pub);
         });
     // Only one named in full, once every match is in: never a row the reader has not seen.
-    useReturn(waiting, () => {
+    useReturn(waiting, rows.length, props.onNothing, () => {
         const named = waiting ? [] : rows.filter((o) => normalizePrefName(o.name) === normalizePrefName(query));
         if (named.length !== 1) return false;
         pick(named[0]);

@@ -67,7 +67,7 @@ export interface TabPagesProps {
   readonly group?: string;
   /** The pages are the real ones: the page on screen stays when they are put in another order. */
   readonly settled?: boolean;
-  /** The reader tapped or swiped to a page, or dragged the news while the page takes no touch itself. */
+  /** The reader tapped or swiped to a page, or scrolled the news. */
   readonly onPick?: () => void;
   /** Explore: the width a tooltip covers at the chip row's end. */
   readonly endClear?: number;
