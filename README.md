@@ -135,11 +135,12 @@ can also read how news is fetched and served. The parts that know who you are st
 | [`mera-news-data-server`](https://github.com/Mera-News/mera-news-data-server) | The news server: ingest worker and news API |
 | [`mera-news-pod`](https://github.com/Mera-News/mera-news-pod) and [`mera-news-pod-plugins`](https://github.com/Mera-News/mera-news-pod-plugins) | A self-hosted host that runs the client for one person |
 | [`mera-inference-gateway`](https://github.com/Mera-News/mera-inference-gateway) | The encrypted inference relay |
+| [`mera-news-clustering`](https://github.com/Mera-News/mera-news-clustering) | The job that groups articles about the same event into one story |
 
 This repository is open source under the same licence, with additional permissions (see [Licence](#licence)).
 
 **Private:** sign-in, the app's GraphQL API that wraps the news server, billing, push notifications,
-account purge, the admin board and story clustering. Mera's production runs the public news server's code inside these
+account purge and the admin board. Mera's production runs the public news server's code inside these
 private services: ingest inside Mera's worker, retrieval inside the app API.
 
 **Self-hosting.** Anyone can run the news side themselves, as Mera News Self-Hosted on the Mera News
