@@ -8,7 +8,7 @@ import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/s
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
-import { resetEntitlementSyncState } from '@/lib/subscription/entitlement-sync';
+import { resetEntitlementSyncState, syncEntitlement } from '@/lib/subscription/entitlement-sync';
 import * as countryFact from '@/lib/subscription/ensure-country-fact';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 import { PAYWALL_ROUTE, routeBlockedEntry, openForYouProfileWithAddFact } from '@/lib/subscription/mera-ai-navigation';
@@ -584,6 +584,30 @@ describe('a trial the server started stays visible', () => {
         expect(await startTrial()).toBe('started');
         await waitFor(() => expect(ensure).toHaveBeenCalledTimes(1));
         release();
+        ensure.mockRestore();
+    });
+
+    it('a billing read from before the start cannot turn the plan off while home is still being written', async () => {
+        let release: () => void = () => undefined;
+        const held = new Promise<void>((resolve) => (release = resolve));
+        let asked = 0;
+        const none = { subscriptionTier: 'none', dailyArticleLimit: 0, articlesUsedToday: 0, entitlementExpiresAt: null, resetAt: null, grantExpiresAt: null };
+        server.use(
+            graphql.operation(async ({ operationName }) => {
+                if (operationName !== 'GetUserBilling' || ++asked !== 1) return undefined;
+                await held;
+                return HttpResponse.json({ data: { userBilling: { __typename: 'UserBilling', ...none } } });
+            }),
+        );
+        let homeWritten: () => void = () => undefined;
+        const ensure = jest.spyOn(countryFact, 'ensureCountryFact').mockReturnValue(new Promise<void>((resolve) => (homeWritten = resolve)));
+        const before = syncEntitlement({ force: true });
+        await waitFor(() => expect(asked).toBe(1));
+        expect(await startTrial()).toBe('started');
+        release();
+        await before;
+        expect(useSubscriptionStore.getState().serverTier).toBe('individual');
+        homeWritten();
         ensure.mockRestore();
     });
 

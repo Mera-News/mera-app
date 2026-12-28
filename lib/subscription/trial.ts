@@ -332,6 +332,8 @@ async function requestTrial(): Promise<TrialStartResult> {
 /** The server has the trial running: on for the app now, the billing read behind confirms it. */
 function turnOn(left: () => boolean): void {
   const already = getPlanAi() === 'on';
+  // A billing read sent before the start must not write "none" over it while finishStart saves the home.
+  (require('@/lib/subscription/entitlement-sync') as typeof import('@/lib/subscription/entitlement-sync')).supersedeEntitlementSync();
   invalidateJwtCache();
   useSubscriptionStore.setState({ serverTier: 'individual' });
   if (!already) void finishStart(left);
