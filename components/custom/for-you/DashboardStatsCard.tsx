@@ -21,7 +21,8 @@
 
 import { Pressable } from '@/components/ui/pressable';
 import React, { useCallback, useMemo, useState } from 'react';
-import { setStatusCardExpanded, statsCardShown, useFeedStatusCard } from './feed-status-card';
+import { setFeedSort, setStatusCardExpanded, statsCardShown, useFeedStatusCard, type FeedSort } from './feed-status-card';
+import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -45,6 +46,27 @@ import ReadHoldUpgradeButton, { useUpgradeFrom } from './ReadHoldUpgradeButton';
 
 interface DashboardStatsCardProps {
     readonly testID?: string;
+    /** The list has stories: offer their order at the end of the line. */
+    readonly sortable?: boolean;
+}
+
+const SORTS: readonly FeedSort[] = ['mera', 'priority', 'newest'];
+const SORT_LABEL = {
+    mera: 'feed.sortMera',
+    priority: 'facts.page.sortPriority',
+    newest: 'relatedSort.newest',
+} as const satisfies Record<FeedSort, string>;
+
+/** The Feed's order (owner): a sort, never a filter. */
+function FeedSortChip() {
+    const { t } = useTranslation();
+    const sort = useFeedStatusCard((s) => s.sort);
+    const labelOf = useCallback((o: FeedSort) => t(SORT_LABEL[o]), [t]);
+    return (
+        <View style={styles.sort}>
+            <InlineChoiceChip options={SORTS} value={sort} labelOf={labelOf} a11yLabelOf={labelOf} onChange={setFeedSort} rowRole="radio" testID="feed-sort" />
+        </View>
+    );
 }
 
 /** The status line. While a sync runs a soft light sweeps across it
@@ -122,10 +144,10 @@ function StatusMark({ working, size }: { working: boolean; size: number }) {
 export function useStatsCardItem(empty: boolean, hasRows: boolean): React.ReactElement | null {
     const shown = statsCardShown({ issue: useFeedIssue(), empty, hasRows });
     // One element per state, so the list header is not re-rendered per render.
-    return useMemo(() => (shown ? <DashboardStatsCard testID="feed-status-card" /> : null), [shown]);
+    return useMemo(() => (shown ? <DashboardStatsCard testID="feed-status-card" sortable={hasRows} /> : null), [shown, hasRows]);
 }
 
-export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID = 'dashboard-stats-card' }) => {
+export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID = 'dashboard-stats-card', sortable = false }) => {
     const { t } = useTranslation();
     const { articleCount, relevantCount, hasStories } = useFeedCounts();
     const appLanguage = useAppLanguage();
@@ -200,6 +222,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                             style={StyleSheet.absoluteFill}
                         />
                     </View>
+                    {sortable ? <FeedSortChip /> : null}
                 </View>
                 {state === 'outage' ? (
                     <View style={styles.holdBlock}>
@@ -230,10 +253,13 @@ const styles = StyleSheet.create({
     message: { paddingBottom: 8 },
     // The slim bar (owner): no fill, border or radius; a hairline under it.
     bar: { borderBottomWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-    leadRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
-    leadMain: { flex: 1, minWidth: 0, justifyContent: 'center' },
+    // Wraps: where the count and the chip do not fit side by side (320pt, large text, a long
+    // language) the chip goes under the count, and neither is cut.
+    leadRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', minHeight: 44 },
+    leadMain: { flexGrow: 1, flexShrink: 1, minWidth: 0, justifyContent: 'center' },
+    sort: { minHeight: 44, maxWidth: '100%', justifyContent: 'center', marginStart: 'auto', paddingEnd: BAR_PAD },
     row: { flexDirection: 'row', alignItems: 'center', gap: MARK_GAP, paddingHorizontal: BAR_PAD, minHeight: 44 },
-    texts: { flex: 1, minWidth: 0 },
+    texts: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
     // Under the bar, on its text column.
     holdBlock: { paddingLeft: BAR_PAD + MARK_SIZE + MARK_GAP, paddingRight: BAR_PAD, paddingBottom: 12, gap: 12 },
     gapBar: { flexDirection: 'row', height: 4, borderRadius: 2, overflow: 'hidden' },

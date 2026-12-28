@@ -50,7 +50,9 @@ import {
   showsNotReadDivider,
   type NotReadTailSession,
 } from './not-read-tail';
-import { setNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
+import { setNotReadWaiting, useFeedStatusCard } from '@/components/custom/for-you/feed-status-card';
+import { compareStories } from './story-order';
+import { useSteadyRows } from './use-steady-rows';
 import { isDiscardedVisible, isNotRead } from '@/lib/feed-ordering/pending-visibility';
 import { useReadHeld } from '@/components/custom/cards/use-read-held';
 import { noteHeldLineKey, notReadLineKey } from '@/components/custom/cards/not-read-line';
@@ -178,7 +180,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // ON below 6 GB of RAM. Either one means an arriving card simply appears:
   // instant, no stagger, nothing to wait through. Same pair the processing
   // area and the tutorial heroes read.
-  const arrivalMotion = useMotionAllowed();
+  const motion = useMotionAllowed();
 
   // The tab's collapsing header (TabPages): this list drives it while active.
   const { scrollHandler, headerHeight, reveal, hidden: headerHidden } = header;
@@ -239,6 +241,12 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // The reader's Feed algorithm (For you > Profile): automatic insert,
   // or new picks held behind the pill. A change starts a new session (below).
   const algo = useFeedAlgo();
+  // The reader's order (the bar's chip). Only Picked by Mera pins, sinks what was seen and fades with
+  // age; the other two order the same stories by band or date alone, and hold the view with
+  // useSteadyRows instead. A change starts a new session too.
+  const sort = useFeedStatusCard((s) => s.sort);
+  const sortRef = useRef(sort);
+  sortRef.current = sort;
   const readSnap = useMemo(
     () => buildReadSnapshot(useFeedOrderStore.getState().cardStates, useOpenedStoriesStore.getState().ids, suggestions),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -367,7 +375,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const extendPinFromLayout = useCallback(
     (prev: FeedPin, deepestSeenId: string | null, floor: number): FeedPin => {
       const l = layoutRef.current;
-      if (!l || !layoutSeededRef.current) return prev;
+      if (!l || !layoutSeededRef.current || sortRef.current !== 'mera') return prev;
       return extendPin(prev, l.above, deepestSeenId, floor, l.renderedAfterPicks);
     },
     [],
@@ -428,6 +436,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const [buried, setBuried] = useState(0);
   const onScreenIdsRef = useRef<ReadonlySet<string>>(new Set());
   const recomputeNewBelowRef = useRef(() => {});
+  const steadyOnScreenRef = useRef(() => {});
   recomputeNewBelowRef.current = () => {
     const since = newSinceRef.current;
     const rows = listDataRef.current;
@@ -447,7 +456,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     const shown = (it: FeedListItem) => displayedSuggestionOf(it, liveById, rowSessionRef.current);
     const isTop = (it: FeedListItem) => !isNotRead(shown(it)) && !isLowStory(shown(it));
     const unread = rows.filter((it) => !isSeen(it));
-    const firstBelow = unread.findIndex((it) => !isTop(it));
+    // In the reader's own order a High can stand below a Low, and nothing is out of place.
+    const firstBelow = sortRef.current === 'mera' ? unread.findIndex((it) => !isTop(it)) : -1;
     setBuried(
       firstBelow < 0
         ? 0
@@ -466,6 +476,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     onScreenIdsRef.current = ids;
     if (ids.size > 0 && seenBandRef.current()) readerSawRef.current = true;
     recomputeNewBelowRef.current();
+    steadyOnScreenRef.current();
     const order = renderedIdsRef.current;
     let lo = Infinity;
     let hi = -1;
@@ -818,10 +829,41 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   );
   layoutRef.current = layout;
   layoutSeededRef.current = partitionSnapshot.seeded && ingestedEpoch === sessionEpoch;
-  const { picks: picksCount } = layout;
+  // The other two orders: the same rows, Mera's picks sorted, the unread ones still after them under their header.
+  const sortedRows = useMemo(() => {
+    if (sort === 'mera') return layout.rows;
+    const compare = compareStories(sort);
+    return [
+      ...layout.rows
+        .slice(0, layout.picks)
+        .map((item) => {
+          const s = displayedSuggestionOf(item, liveById, rowSessionRef.current);
+          const pubDateMs = Date.parse(s.firstPubDate ?? '') || Date.parse(s.createdAt) || 0;
+          return { item, id: item.id, relevance: s.relevance, pubDateMs, unread: isNotRead(s) };
+        })
+        .sort(compare)
+        .map((r) => r.item),
+      ...layout.rows.slice(layout.picks),
+    ];
+  }, [layout, sort, liveById]);
   // No card before the partition snapshot is seeded: unseeded, every row reads unseen,
   // so the cards the reader opened would show and then fold away a moment later.
-  const listData = useMemo(() => (partitionSnapshot.seeded ? layout.rows : []), [partitionSnapshot.seeded, layout.rows]);
+  const targetRows = useMemo(() => (partitionSnapshot.seeded ? sortedRows : []), [partitionSnapshot.seeded, sortedRows]);
+  // The list pads by headerHeight + PAGE_CONTENT_GAP (FeedScreen's CONTENT_TOP_GAP).
+  const { pastHeader, onListHeaderLayout, anchorHandler } = useAnchorPastHeader(headerHeight + PAGE_CONTENT_GAP);
+  const { rows: listData, onScreenChanged } = useSteadyRows(targetRows, {
+    enabled: sort !== 'mera',
+    resetKey: `${sort}:${sessionEpoch}:${ingestedEpoch}`,
+    atTop: !pastHeader,
+    onScreenRef: onScreenIdsRef,
+  });
+  steadyOnScreenRef.current = onScreenChanged;
+  const picksCount = useMemo(() => {
+    if (sort === 'mera') return layout.picks;
+    const unread = new Set(tail.map((it) => it.id));
+    const at = listData.findIndex((it) => unread.has(it.id));
+    return at < 0 ? listData.length : at;
+  }, [sort, layout.picks, tail, listData]);
   // Every scored story this session renders (held picks aside).
   const scoredRows = layout.above;
 
@@ -1151,16 +1193,18 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     });
   }, [partitionSnapshot, listData, extendPinFromLayout]);
 
-  // A Feed algorithm change is a new session too: the list re-sorts under the
+  // A Feed algorithm or order change is a new session too: the list re-sorts under the
   // new rules and returns to the top, with no arrival motion for the whole list.
   const lastAlgoRef = useRef(algo);
+  const lastSortRef = useRef(sort);
   useEffect(() => {
-    if (lastAlgoRef.current === algo) return;
+    if (lastAlgoRef.current === algo && lastSortRef.current === sort) return;
     lastAlgoRef.current = algo;
+    lastSortRef.current = sort;
     seenRowIdsRef.current = null;
     pendingScrollResetRef.current = true;
     resetSession(false);
-  }, [algo, resetSession]);
+  }, [algo, sort, resetSession]);
   // Stories changed while nobody was looking, in a list no reader has a place in: a new session at
   // the top, so it opens sorted instead of holding rows by when they arrived. A list the reader has
   // seen stays put (releaseLookRef's first run aside), even at the top: an article they opened
@@ -1182,8 +1226,6 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       lastOffsetShared.value = e.contentOffset.y;
     },
   });
-  // The list pads by headerHeight + PAGE_CONTENT_GAP (FeedScreen's CONTENT_TOP_GAP).
-  const { pastHeader, onListHeaderLayout, anchorHandler } = useAnchorPastHeader(headerHeight + PAGE_CONTENT_GAP);
   const onScroll = useComposedEventHandler([scrollHandler, tickHandler, anchorHandler]);
 
   // ── Empty-state chain (the same priority as the Interests page's) ──
@@ -1330,7 +1372,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     liveById,
     rowSessionRef,
     arrivingIdsRef,
-    arrivalMotion,
+    // Rows join above the view in the other orders: they just appear.
+    arrivalMotion: motion && sort === 'mera',
     newSince,
     registerRow,
     viewabilityConfigCallbackPairs,

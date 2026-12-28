@@ -25,6 +25,8 @@ export interface SeedArticle {
   matchedTopics?: { topicId: string | null; text: string }[];
   clusterId?: string;
   stableClusterId?: string;
+  /** ISO; two hours ago when omitted. */
+  pubDate?: string;
 }
 
 /** One fact with one active topic; returns the ids a seeded article links through. */
@@ -51,7 +53,7 @@ export async function seedArticles(articles: SeedArticle[]): Promise<void> {
         category: a.category ?? null,
         geo_tags: a.geoTags ?? null,
         entities: a.entities ?? null,
-        pubDate,
+        pubDate: a.pubDate ?? pubDate,
         clusters: a.clusterId
           ? [{ clusterId: a.clusterId, confidence: 0.9, stableClusterId: a.stableClusterId }]
           : [],

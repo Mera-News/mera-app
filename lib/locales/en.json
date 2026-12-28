@@ -128,6 +128,7 @@
   "feed": {
     "allCaughtUp": "You're all caught up with what impacts you.",
     "pullDownToRetry": "Pull down to retry",
+    "sortMera": "Picked by Mera",
     "offlineCached": "Offline: showing cached content",
     "newBadge": "NEW",
     "newsCluster": "News Cluster",

@@ -5,7 +5,11 @@
 // ALWAYS starts collapsed (owner): only the reader's tap opens it. Its
 // open/closed state lives here.
 
+import type { StorySort } from '@/components/custom/feed/story-order';
 import { create } from 'zustand';
+
+/** `mera`: the Feed's own order (feed-entries `layoutFeed`). */
+export type FeedSort = 'mera' | StorySort;
 
 interface FeedStatusCardState {
     readonly expanded: boolean;
@@ -13,17 +17,24 @@ interface FeedStatusCardState {
      *  null otherwise (unmounted). The
      *  limited sentence names it only when it is a number. */
     readonly notReadWaiting: number | null;
+    /** The reader's order, for this run of the app only: a relaunch opens on Picked by Mera. */
+    readonly sort: FeedSort;
 }
 
 export const useFeedStatusCard = create<FeedStatusCardState>()(() => ({
     expanded: false,
     notReadWaiting: null,
+    sort: 'mera',
 }));
 
 export const useNotReadWaiting = (): number | null => useFeedStatusCard((s) => s.notReadWaiting);
 
 export function setNotReadWaiting(n: number | null): void {
     if (useFeedStatusCard.getState().notReadWaiting !== n) useFeedStatusCard.setState({ notReadWaiting: n });
+}
+
+export function setFeedSort(sort: FeedSort): void {
+    useFeedStatusCard.setState({ sort });
 }
 
 /** Whether the Feed list leads with the card. */
