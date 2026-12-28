@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Emme pystyneet vahvistamaan tätä laitetta. Yritä uudelleen.",
     "tryAgain": "Yritä uudelleen",
     "continue": "Jatka",
-    "sourceCode": "Lähdekoodi",
     "differentAccount": {
       "title": "Kirjaudutaanko tällä puhelimella sisään?",
       "continue": "Poista ja jatka",
@@ -714,7 +713,8 @@
       "searchScript": "Hae paikkoja ja julkaisuja omalla kirjoitusjärjestelmälläsi",
       "factSort": "Lajittele faktan jutut tai näytä vain ne, jotka Mera hylkäsi",
       "storyLanguage": "Suodata seuraamasi juttu kielen mukaan",
-      "siteData": "Sovelluksessa avaamasi sivustot muistavat valintasi 7 päivää"
+      "siteData": "Sovelluksessa avaamasi sivustot muistavat valintasi 7 päivää",
+      "openSource": "Sovellus ja sen moottori ovat nyt avointa lähdekoodia"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Kokeile ilmaiseksi",
     "subscribe": "Tilaa",
     "trialEndsOn": "Ilmainen kokeilujakso päättyy {{date}}",
-    "shareApp": "Jaa Mera News"
+    "shareApp": "Jaa Mera News",
+    "openSource": "Avoin lähdekoodi (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Tieto poistettu",

@@ -126,7 +126,7 @@ describe("What's new", () => {
 
 describe("What's new, by itself once per release", () => {
     const FEED = '/logged-in/app_container/feed';
-    const FREE_LINES = ['names', 'searchScript', 'storyLanguage', 'siteData'] as const;
+    const FREE_LINES = ['openSource', 'names', 'searchScript', 'storyLanguage', 'siteData'] as const;
     const wait = (ms = 3000) => act(() => jest.advanceTimersByTimeAsync(ms));
     const app = async (signedIn = true) => {
         if (signedIn) await signInFixtureAccount();

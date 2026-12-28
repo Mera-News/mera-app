@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Kami tidak dapat mengesahkan peranti ini. Cuba lagi.",
     "tryAgain": "Cuba lagi",
     "continue": "Teruskan",
-    "sourceCode": "Kod sumber",
     "differentAccount": {
       "title": "Log masuk dengan telefon ini?",
       "continue": "Buang dan teruskan",
@@ -687,7 +686,8 @@
       "searchScript": "Cari tempat dan penerbitan dalam tulisan anda sendiri",
       "factSort": "Susun cerita bagi satu fakta, atau tunjukkan hanya yang dibuang oleh Mera",
       "storyLanguage": "Tapis cerita yang anda ikuti mengikut bahasa",
-      "siteData": "Laman yang anda buka dalam aplikasi mengingati pilihan anda selama 7 hari"
+      "siteData": "Laman yang anda buka dalam aplikasi mengingati pilihan anda selama 7 hari",
+      "openSource": "Aplikasi dan enjin di sebaliknya kini sumber terbuka"
     }
   },
   "clusterDetail": {
@@ -1174,7 +1174,8 @@
     "tryFree": "Cuba percuma",
     "subscribe": "Langgan",
     "trialEndsOn": "Percubaan percuma tamat pada {{date}}",
-    "shareApp": "Kongsi Mera News"
+    "shareApp": "Kongsi Mera News",
+    "openSource": "Sumber terbuka (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fakta Dipadam",

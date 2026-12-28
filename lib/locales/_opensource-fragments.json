@@ -1,0 +1,602 @@
+{
+ "en": {
+  "settings": {
+   "openSource": "Open source (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "The app and the engine behind it are now open source"
+   }
+  }
+ },
+ "af": {
+  "settings": {
+   "openSource": "Oopbron (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Die Mera News-app en die enjin daaragter is nou oopbron"
+   }
+  }
+ },
+ "ar": {
+  "settings": {
+   "openSource": "مفتوح المصدر (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "تطبيق ميرا نيوز والمحرك الذي يقف خلفه مفتوحا المصدر الآن"
+   }
+  }
+ },
+ "be": {
+  "settings": {
+   "openSource": "Адкрыты зыходны код (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Праграма Мера Ньюз і рухавік за ёй маюць адкрыты зыходны код"
+   }
+  }
+ },
+ "bg": {
+  "settings": {
+   "openSource": "Отворен код (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Приложението Мера Нюз и софтуерният двигател зад него са с отворен код"
+   }
+  }
+ },
+ "bn": {
+  "settings": {
+   "openSource": "ওপেন সোর্স (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "মেরা নিউজ অ্যাপ এবং পেছনের ইঞ্জিন এখন ওপেন সোর্স"
+   }
+  }
+ },
+ "ca": {
+  "settings": {
+   "openSource": "Codi obert (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "L'app Mera News i el motor que hi ha darrere són ara de codi obert"
+   }
+  }
+ },
+ "cs": {
+  "settings": {
+   "openSource": "Otevřený zdrojový kód (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikace Mera News a jádro za ní nyní mají otevřený zdrojový kód"
+   }
+  }
+ },
+ "cy": {
+  "settings": {
+   "openSource": "Cod agored (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Mae'r ap a'r peiriant y tu ôl iddo bellach yn god agored"
+   }
+  }
+ },
+ "da": {
+  "settings": {
+   "openSource": "Åben kildekode (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Mera News-appen og motoren bag den har nu åben kildekode"
+   }
+  }
+ },
+ "de": {
+  "settings": {
+   "openSource": "Open Source (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Die Mera News App und die Engine dahinter sind jetzt Open Source"
+   }
+  }
+ },
+ "el": {
+  "settings": {
+   "openSource": "Ανοιχτός κώδικας (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Η εφαρμογή Μέρα Νιουζ και η μηχανή πίσω της είναι πλέον ανοιχτού κώδικα"
+   }
+  }
+ },
+ "eo": {
+  "settings": {
+   "openSource": "Malfermitkoda (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "La aplikaĵo kaj la motoro malantaŭ ĝi nun estas malfermitkodaj"
+   }
+  }
+ },
+ "es": {
+  "settings": {
+   "openSource": "Código abierto (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "La app Mera News y su motor son ahora de código abierto"
+   }
+  }
+ },
+ "et": {
+  "settings": {
+   "openSource": "Avatud lähtekood (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Mera News rakendus ja selle taga olev mootor on nüüd avatud lähtekoodiga"
+   }
+  }
+ },
+ "fa": {
+  "settings": {
+   "openSource": "متن‌باز (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "برنامه میرا نیوز و موتور پشت آن با مجوز AGPL-3.0 متن‌باز هستند"
+   }
+  }
+ },
+ "fi": {
+  "settings": {
+   "openSource": "Avoin lähdekoodi (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Sovellus ja sen moottori ovat nyt avointa lähdekoodia"
+   }
+  }
+ },
+ "fr": {
+  "settings": {
+   "openSource": "Open source (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "L'application et son moteur sont désormais open source"
+   }
+  }
+ },
+ "ga": {
+  "settings": {
+   "openSource": "Foinse oscailte (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Is foinse oscailte anois iad an aip agus an t-inneall taobh thiar di"
+   }
+  }
+ },
+ "gl": {
+  "settings": {
+   "openSource": "Código aberto (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "A aplicación e o motor que hai detrás son agora de código aberto"
+   }
+  }
+ },
+ "gu": {
+  "settings": {
+   "openSource": "ઓપન સોર્સ (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "એપ અને તેની પાછળનું એન્જિન હવે ઓપન સોર્સ છે"
+   }
+  }
+ },
+ "he": {
+  "settings": {
+   "openSource": "קוד פתוח (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "אפליקציית מירה ניוז והמנוע מאחוריה הם כעת קוד פתוח"
+   }
+  }
+ },
+ "hi": {
+  "settings": {
+   "openSource": "ओपन सोर्स (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "मेरा न्यूज़ ऐप और उसके पीछे का इंजन अब ओपन सोर्स है"
+   }
+  }
+ },
+ "hr": {
+  "settings": {
+   "openSource": "Otvoreni kod (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikacija i softverski mehanizam iza nje sada su otvorenog koda"
+   }
+  }
+ },
+ "ht": {
+  "settings": {
+   "openSource": "Kòd sous ouvè (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikasyon an ak motè ki dèyè li a se kounye a sous ouvè"
+   }
+  }
+ },
+ "hu": {
+  "settings": {
+   "openSource": "Nyílt forráskód (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "A Mera News alkalmazás és a mögötte álló motor mostantól nyílt forráskódú"
+   }
+  }
+ },
+ "id": {
+  "settings": {
+   "openSource": "Sumber terbuka (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikasi Mera News dan mesin di baliknya kini bersifat sumber terbuka"
+   }
+  }
+ },
+ "is": {
+  "settings": {
+   "openSource": "Opinn hugbúnaður (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Forritið Mera News og vélin á bak við það eru nú opinn hugbúnaður"
+   }
+  }
+ },
+ "it": {
+  "settings": {
+   "openSource": "Open source (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "L'app Mera News e il motore che c'è dietro sono ora open source"
+   }
+  }
+ },
+ "ja": {
+  "settings": {
+   "openSource": "オープンソース (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "メラニュースアプリとその背後のエンジンはオープンソースになりました"
+   }
+  }
+ },
+ "ka": {
+  "settings": {
+   "openSource": "ღია კოდი (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "მერა ნიუზის აპი და მის უკან მდგომი ძრავა ახლა ღია კოდისაა"
+   }
+  }
+ },
+ "kn": {
+  "settings": {
+   "openSource": "ಮುಕ್ತ ಮೂಲ (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "ಆ್ಯಪ್ ಮತ್ತು ಅದರ ಹಿಂದಿನ ಎಂಜಿನ್ ಈಗ ಮುಕ್ತ ಮೂಲ"
+   }
+  }
+ },
+ "ko": {
+  "settings": {
+   "openSource": "오픈 소스 (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "앱과 그 뒤의 엔진은 이제 오픈 소스예요"
+   }
+  }
+ },
+ "lt": {
+  "settings": {
+   "openSource": "Atvirasis kodas (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Programa ir ją veikiantis variklis dabar yra atvirojo kodo"
+   }
+  }
+ },
+ "lv": {
+  "settings": {
+   "openSource": "Atvērtais kods (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Lietotne un tai pamatā esošais dzinējs tagad ir atvērtā koda"
+   }
+  }
+ },
+ "mk": {
+  "settings": {
+   "openSource": "Отворен код (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Апликацијата и механизмот зад неа сега се со отворен код"
+   }
+  }
+ },
+ "mr": {
+  "settings": {
+   "openSource": "मुक्त स्रोत (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "ॲप आणि त्यामागील इंजिन आता मुक्त स्रोत आहेत"
+   }
+  }
+ },
+ "ms": {
+  "settings": {
+   "openSource": "Sumber terbuka (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikasi dan enjin di sebaliknya kini sumber terbuka"
+   }
+  }
+ },
+ "mt": {
+  "settings": {
+   "openSource": "Sors miftuħ (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "L-app u l-magna warajha issa huma sors miftuħ"
+   }
+  }
+ },
+ "nl": {
+  "settings": {
+   "openSource": "Open source (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "De app en de engine erachter zijn nu open source"
+   }
+  }
+ },
+ "no": {
+  "settings": {
+   "openSource": "Åpen kildekode (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Appen og motoren bak den er nå åpen kildekode"
+   }
+  }
+ },
+ "pl": {
+  "settings": {
+   "openSource": "Otwarty kod źródłowy (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikacja i silnik, który ją napędza, mają teraz otwarty kod źródłowy"
+   }
+  }
+ },
+ "pt-BR": {
+  "settings": {
+   "openSource": "Código aberto (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "O app e o motor por trás dele agora são de código aberto"
+   }
+  }
+ },
+ "ro": {
+  "settings": {
+   "openSource": "Open source (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplicația și motorul din spatele ei sunt acum open source"
+   }
+  }
+ },
+ "ru": {
+  "settings": {
+   "openSource": "Открытый исходный код (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Приложение и движок, который за ним стоит, теперь с открытым исходным кодом"
+   }
+  }
+ },
+ "sk": {
+  "settings": {
+   "openSource": "Otvorený zdrojový kód (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikácia a engine za ňou majú teraz otvorený zdrojový kód"
+   }
+  }
+ },
+ "sl": {
+  "settings": {
+   "openSource": "Odprta koda (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikacija in mehanizem za njo sta zdaj odprtokodna"
+   }
+  }
+ },
+ "sq": {
+  "settings": {
+   "openSource": "Burim i hapur (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Aplikacioni dhe motori pas tij janë tani me burim të hapur"
+   }
+  }
+ },
+ "sv": {
+  "settings": {
+   "openSource": "Öppen källkod (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Appen och motorn bakom den är nu öppen källkod"
+   }
+  }
+ },
+ "sw": {
+  "settings": {
+   "openSource": "Chanzo huria (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Programu na injini iliyo nyuma yake sasa ni chanzo huria"
+   }
+  }
+ },
+ "ta": {
+  "settings": {
+   "openSource": "திறந்த மூலம் (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "ஆப்பும் அதன் பின்னால் உள்ள engine-உம் திறந்த மூல மென்பொருள்கள்"
+   }
+  }
+ },
+ "te": {
+  "settings": {
+   "openSource": "ఓపెన్ సోర్స్ (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "యాప్, దాని వెనుక ఉన్న ఇంజిన్ ఇప్పుడు ఓపెన్ సోర్స్"
+   }
+  }
+ },
+ "th": {
+  "settings": {
+   "openSource": "โอเพนซอร์ส (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "แอปและเอนจินเบื้องหลังตอนนี้เป็นโอเพนซอร์สแล้ว"
+   }
+  }
+ },
+ "tl": {
+  "settings": {
+   "openSource": "Open source (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Open source na ngayon ang app at ang engine sa likod nito"
+   }
+  }
+ },
+ "tr": {
+  "settings": {
+   "openSource": "Açık kaynak (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Uygulama ve arkasındaki motor artık açık kaynaktır"
+   }
+  }
+ },
+ "uk": {
+  "settings": {
+   "openSource": "Відкритий код (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Застосунок і рушій, що стоїть за ним, тепер мають відкритий код"
+   }
+  }
+ },
+ "ur": {
+  "settings": {
+   "openSource": "اوپن سورس (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "ایپ اور اس کے پیچھے کا انجن اب اوپن سورس ہیں"
+   }
+  }
+ },
+ "vi": {
+  "settings": {
+   "openSource": "Mã nguồn mở (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "Ứng dụng và bộ máy phía sau giờ là mã nguồn mở"
+   }
+  }
+ },
+ "zh-CN": {
+  "settings": {
+   "openSource": "开源 (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "应用及其背后的引擎现已开源"
+   }
+  }
+ },
+ "zh-TW": {
+  "settings": {
+   "openSource": "開放原始碼 (AGPL-3.0)"
+  },
+  "notificationCenter": {
+   "whatsNew": {
+    "openSource": "應用程式及其背後的引擎現已開放原始碼"
+   }
+  }
+ }
+}

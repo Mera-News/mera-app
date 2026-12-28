@@ -36,7 +36,6 @@
     "deviceSignInDenied": "No pudimos verificar este dispositivo. Vuelve a intentarlo.",
     "tryAgain": "Reintentar",
     "continue": "Continuar",
-    "sourceCode": "Código fuente",
     "differentAccount": {
       "title": "¿Iniciar sesión con este teléfono?",
       "continue": "Eliminar y continuar",
@@ -1339,7 +1338,8 @@
       "searchScript": "Busca lugares y publicaciones con tu propio alfabeto",
       "factSort": "Ordena las historias de un hecho, o muestra solo lo que Mera descartó",
       "storyLanguage": "Filtra una historia que sigues por idioma",
-      "siteData": "Los sitios que abres en la app recuerdan tus preferencias durante 7 días"
+      "siteData": "Los sitios que abres en la app recuerdan tus preferencias durante 7 días",
+      "openSource": "La app Mera News y su motor son ahora de código abierto"
     }
   },
   "settings": {
@@ -1349,7 +1349,8 @@
     "tryFree": "Prueba gratis",
     "subscribe": "Suscribirse",
     "trialEndsOn": "La prueba gratis termina el {{date}}",
-    "shareApp": "Compartir Mera News"
+    "shareApp": "Compartir Mera News",
+    "openSource": "Código abierto (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "Cambios en tu perfil",

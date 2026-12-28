@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Bu cihaz doğrulanamadı. Tekrar deneyin.",
     "tryAgain": "Tekrar dene",
     "continue": "Devam et",
-    "sourceCode": "Kaynak kodu",
     "differentAccount": {
       "title": "Bu telefonla giriş yapılsın mı?",
       "continue": "Kaldır ve devam et",
@@ -1301,7 +1300,8 @@
       "searchScript": "Yerleri ve yayınları kendi alfabenle ara",
       "factSort": "Bir bilginin haberlerini sırala ya da yalnızca Mera'nın elediklerini gör",
       "storyLanguage": "Takip ettiğin bir haberi dile göre filtrele",
-      "siteData": "Uygulamada açtığın siteler seçimlerini 7 gün hatırlar"
+      "siteData": "Uygulamada açtığın siteler seçimlerini 7 gün hatırlar",
+      "openSource": "Uygulama ve arkasındaki motor artık açık kaynaktır"
     }
   },
   "settings": {
@@ -1311,7 +1311,8 @@
     "tryFree": "Ücretsiz dene",
     "subscribe": "Abone ol",
     "trialEndsOn": "Ücretsiz deneme {{date}} tarihinde bitiyor",
-    "shareApp": "Mera News uygulamasını paylaş"
+    "shareApp": "Mera News uygulamasını paylaş",
+    "openSource": "Açık kaynak (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "Profilinizdeki değişiklikler",

@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Hatukuweza kuthibitisha kifaa hiki. Jaribu tena.",
     "tryAgain": "Jaribu tena",
     "continue": "Endelea",
-    "sourceCode": "Msimbo wa chanzo",
     "differentAccount": {
       "title": "Ingia kwa kutumia simu hii?",
       "continue": "Ondoa na uendelee",
@@ -714,7 +713,8 @@
       "searchScript": "Tafuta maeneo na machapisho katika maandishi yako mwenyewe",
       "factSort": "Panga habari zinazohusu taarifa moja, au onyesha tu zile ambazo Mera imezitupa",
       "storyLanguage": "Chuja hadithi unayoifuatilia kwa lugha",
-      "siteData": "Tovuti unazofungua kwenye programu hukumbuka chaguo lako kwa siku 7"
+      "siteData": "Tovuti unazofungua kwenye programu hukumbuka chaguo lako kwa siku 7",
+      "openSource": "Programu na injini iliyo nyuma yake sasa ni chanzo huria"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Jaribu bure",
     "subscribe": "Jiunge",
     "trialEndsOn": "Jaribio la bure linaisha tarehe {{date}}",
-    "shareApp": "Shiriki Mera News"
+    "shareApp": "Shiriki Mera News",
+    "openSource": "Chanzo huria (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Ukweli umefutwa",

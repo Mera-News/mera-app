@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Dieses Gerät konnte nicht bestätigt werden. Versuche es erneut.",
     "tryAgain": "Erneut versuchen",
     "continue": "Weiter",
-    "sourceCode": "Quellcode",
     "differentAccount": {
       "title": "Mit diesem Telefon anmelden?",
       "continue": "Entfernen und weiter",
@@ -1301,7 +1300,8 @@
       "searchScript": "Suche nach Orten und Publikationen in deiner eigenen Schrift",
       "factSort": "Sortiere die Geschichten eines Fakts oder zeige nur, was Mera aussortiert hat",
       "storyLanguage": "Filtere eine Geschichte, der du folgst, nach Sprache",
-      "siteData": "Seiten, die du in der App öffnest, merken sich deine Einstellungen 7 Tage lang"
+      "siteData": "Seiten, die du in der App öffnest, merken sich deine Einstellungen 7 Tage lang",
+      "openSource": "Die Mera News App und die Engine dahinter sind jetzt Open Source"
     }
   },
   "settings": {
@@ -1311,7 +1311,8 @@
     "tryFree": "Kostenlos testen",
     "subscribe": "Abonnieren",
     "trialEndsOn": "Die kostenlose Testphase endet am {{date}}",
-    "shareApp": "Mera News teilen"
+    "shareApp": "Mera News teilen",
+    "openSource": "Open Source (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "Änderungen an deinem Profil",

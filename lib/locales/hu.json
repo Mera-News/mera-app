@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Nem tudtuk ellenőrizni ezt az eszközt. Próbáld újra.",
     "tryAgain": "Próbáld újra",
     "continue": "Folytatás",
-    "sourceCode": "Forráskód",
     "differentAccount": {
       "title": "Bejelentkezel ezzel a telefonnal?",
       "continue": "Eltávolítás és folytatás",
@@ -714,7 +713,8 @@
       "searchScript": "Helyeket és kiadványokat a saját írásoddal keress",
       "factSort": "Rendezd a tény történeteit, vagy mutasd csak azokat, amelyeket Mera elvetett",
       "storyLanguage": "Szűrd a követett történetet nyelv szerint",
-      "siteData": "Az alkalmazásban megnyitott oldalak 7 napig megjegyzik a beállításaidat"
+      "siteData": "Az alkalmazásban megnyitott oldalak 7 napig megjegyzik a beállításaidat",
+      "openSource": "A Mera News alkalmazás és a mögötte álló motor mostantól nyílt forráskódú"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Próbáld ki ingyen",
     "subscribe": "Előfizetés",
     "trialEndsOn": "Az ingyenes próbaidőszak ekkor jár le: {{date}}",
-    "shareApp": "Mera News megosztása"
+    "shareApp": "Mera News megosztása",
+    "openSource": "Nyílt forráskód (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Tény törölve",

@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Mēs nevarējām pārbaudīt šo ierīci. Mēģini vēlreiz.",
     "tryAgain": "Mēģināt vēlreiz",
     "continue": "Turpināt",
-    "sourceCode": "Pirmkods",
     "differentAccount": {
       "title": "Pierakstīties ar šo tālruni?",
       "continue": "Noņemt un turpināt",
@@ -741,7 +740,8 @@
       "searchScript": "Meklē vietas un izdevumus savā rakstībā",
       "factSort": "Kārtot fakta stāstus vai rādīt tikai to, ko Mera atmeta",
       "storyLanguage": "Filtrēt sekotu stāstu pēc valodas",
-      "siteData": "Lietotnē atvērtās vietnes 7 dienas atceras tavas izvēles"
+      "siteData": "Lietotnē atvērtās vietnes 7 dienas atceras tavas izvēles",
+      "openSource": "Lietotne un tai pamatā esošais dzinējs tagad ir atvērtā koda"
     }
   },
   "clusterDetail": {
@@ -1252,7 +1252,8 @@
     "tryFree": "Izmēģināt bez maksas",
     "subscribe": "Abonēt",
     "trialEndsOn": "Bezmaksas izmēģinājums beidzas {{date}}",
-    "shareApp": "Kopīgot Mera News"
+    "shareApp": "Kopīgot Mera News",
+    "openSource": "Atvērtais kods (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fakts dzēsts",

@@ -19,6 +19,7 @@ const ENDED = noticeLook(FACTS_ENDED);
 
 // The feature list of WHATS_NEW_RELEASE (lib/ota-notice), most useful first. `paid`: only for a plan with Mera AI.
 const FEATURES = [
+    { id: 'openSource' },
     { id: 'names' },
     { id: 'searchScript' },
     { id: 'feedSort', paid: true },

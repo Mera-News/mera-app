@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Nu am putut verifica acest dispozitiv. Încearcă din nou.",
     "tryAgain": "Încearcă din nou",
     "continue": "Continuă",
-    "sourceCode": "Cod sursă",
     "differentAccount": {
       "title": "Te conectezi cu acest telefon?",
       "continue": "Șterge și continuă",
@@ -745,7 +744,8 @@
       "searchScript": "Caută locuri și publicații în propria ta scriere",
       "factSort": "Sortează poveștile unui fapt sau arată doar ce a eliminat Mera",
       "storyLanguage": "Filtrează o poveste pe care o urmărești după limbă",
-      "siteData": "Site-urile deschise în aplicație își țin minte alegerile timp de 7 zile"
+      "siteData": "Site-urile deschise în aplicație își țin minte alegerile timp de 7 zile",
+      "openSource": "Aplicația și motorul din spatele ei sunt acum open source"
     }
   },
   "clusterDetail": {
@@ -1256,7 +1256,8 @@
     "tryFree": "Încearcă gratuit",
     "subscribe": "Abonează-te",
     "trialEndsOn": "Perioada de probă gratuită se încheie pe {{date}}",
-    "shareApp": "Distribuie Mera News"
+    "shareApp": "Distribuie Mera News",
+    "openSource": "Open source (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fapt șters",

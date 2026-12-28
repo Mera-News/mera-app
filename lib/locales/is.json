@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Við gátum ekki staðfest þetta tæki. Reyndu aftur.",
     "tryAgain": "Reyndu aftur",
     "continue": "Halda áfram",
-    "sourceCode": "Frumkóði",
     "differentAccount": {
       "title": "Skrá inn með þessum síma?",
       "continue": "Fjarlægja og halda áfram",
@@ -714,7 +713,8 @@
       "searchScript": "Leitaðu að stöðum og miðlum með þínu eigin letri",
       "factSort": "Raðaðu sögum um staðreynd, eða sýndu aðeins þær sem Mera hefur hent",
       "storyLanguage": "Síaðu sögu sem þú fylgist með eftir tungumáli",
-      "siteData": "Síður sem þú opnar í appinu muna valið þitt í 7 daga"
+      "siteData": "Síður sem þú opnar í appinu muna valið þitt í 7 daga",
+      "openSource": "Forritið Mera News og vélin á bak við það eru nú opinn hugbúnaður"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Prófaðu ókeypis",
     "subscribe": "Gerast áskrifandi",
     "trialEndsOn": "Ókeypis prufutímabilinu lýkur {{date}}",
-    "shareApp": "Deila Mera News"
+    "shareApp": "Deila Mera News",
+    "openSource": "Opinn hugbúnaður (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Staðreynd eytt",

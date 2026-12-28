@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Nuk arritëm ta verifikojmë këtë pajisje. Provo përsëri.",
     "tryAgain": "Provo përsëri",
     "continue": "Vazhdo",
-    "sourceCode": "Kodi burimor",
     "differentAccount": {
       "title": "Të hyjmë me këtë telefon?",
       "continue": "Hiq dhe vazhdo",
@@ -714,7 +713,8 @@
       "searchScript": "Kërko vende dhe publikime me shkrimin tënd",
       "factSort": "Rendit historitë e faktit ose shfaq vetëm ato që Mera hodhi poshtë",
       "storyLanguage": "Filtro sipas gjuhës një histori që e ndjek",
-      "siteData": "Faqet që hap në aplikacion mbajnë mend zgjedhjet e tua për 7 ditë"
+      "siteData": "Faqet që hap në aplikacion mbajnë mend zgjedhjet e tua për 7 ditë",
+      "openSource": "Aplikacioni dhe motori pas tij janë tani me burim të hapur"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Provo falas",
     "subscribe": "Abonohu",
     "trialEndsOn": "Periudha provë falas mbaron më {{date}}",
-    "shareApp": "Ndaj Mera News"
+    "shareApp": "Ndaj Mera News",
+    "openSource": "Burim i hapur (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fakti u fshi",

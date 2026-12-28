@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Kami tidak dapat memverifikasi perangkat ini. Coba lagi.",
     "tryAgain": "Coba lagi",
     "continue": "Lanjutkan",
-    "sourceCode": "Kode sumber",
     "differentAccount": {
       "title": "Masuk dengan ponsel ini?",
       "continue": "Hapus dan lanjutkan",
@@ -1276,7 +1275,8 @@
       "searchScript": "Cari tempat dan media dalam aksara Anda sendiri",
       "factSort": "Urutkan cerita dari sebuah fakta, atau tampilkan hanya yang dibuang Mera",
       "storyLanguage": "Saring cerita yang Anda ikuti berdasarkan bahasa",
-      "siteData": "Situs yang Anda buka di aplikasi mengingat pilihan Anda selama 7 hari"
+      "siteData": "Situs yang Anda buka di aplikasi mengingat pilihan Anda selama 7 hari",
+      "openSource": "Aplikasi Mera News dan mesin di baliknya kini bersifat sumber terbuka"
     }
   },
   "settings": {
@@ -1286,7 +1286,8 @@
     "tryFree": "Coba gratis",
     "subscribe": "Berlangganan",
     "trialEndsOn": "Uji coba gratis berakhir pada {{date}}",
-    "shareApp": "Bagikan Mera News"
+    "shareApp": "Bagikan Mera News",
+    "openSource": "Sumber terbuka (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "Perubahan pada profil Anda",

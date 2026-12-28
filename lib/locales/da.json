@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Vi kunne ikke bekræfte denne enhed. Prøv igen.",
     "tryAgain": "Prøv igen",
     "continue": "Fortsæt",
-    "sourceCode": "Kildekode",
     "differentAccount": {
       "title": "Log ind med denne telefon?",
       "continue": "Fjern og fortsæt",
@@ -714,7 +713,8 @@
       "searchScript": "Søg efter steder og medier med dit eget alfabet",
       "factSort": "Sortér historierne til et faktum, eller vis kun det, Mera har kasseret",
       "storyLanguage": "Filtrér en historie, du følger, efter sprog",
-      "siteData": "Sider, du åbner i appen, husker dine valg i 7 dage"
+      "siteData": "Sider, du åbner i appen, husker dine valg i 7 dage",
+      "openSource": "Mera News-appen og motoren bag den har nu åben kildekode"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Prøv gratis",
     "subscribe": "Abonner",
     "trialEndsOn": "Din gratis prøveperiode slutter den {{date}}",
-    "shareApp": "Del Mera News"
+    "shareApp": "Del Mera News",
+    "openSource": "Åben kildekode (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Faktum slettet",

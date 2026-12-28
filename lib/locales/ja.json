@@ -36,7 +36,6 @@
     "deviceSignInDenied": "このデバイスを確認できませんでした。もう一度お試しください。",
     "tryAgain": "もう一度試す",
     "continue": "続行",
-    "sourceCode": "ソースコード",
     "differentAccount": {
       "title": "この電話でサインインしますか？",
       "continue": "削除して続ける",
@@ -1276,7 +1275,8 @@
       "searchScript": "場所やメディアを、お使いの文字で検索",
       "factSort": "ファクトのストーリーを並べ替えるか、メラが除外したものだけを表示",
       "storyLanguage": "フォロー中のストーリーを言語で絞り込み",
-      "siteData": "アプリで開いたサイトは、選んだ設定を7日間記憶します"
+      "siteData": "アプリで開いたサイトは、選んだ設定を7日間記憶します",
+      "openSource": "メラニュースアプリとその背後のエンジンはオープンソースになりました"
     }
   },
   "settings": {
@@ -1286,7 +1286,8 @@
     "tryFree": "無料で試す",
     "subscribe": "登録する",
     "trialEndsOn": "無料トライアルは{{date}}に終了します",
-    "shareApp": "メラニュースを共有"
+    "shareApp": "メラニュースを共有",
+    "openSource": "オープンソース (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "プロフィールの変更",

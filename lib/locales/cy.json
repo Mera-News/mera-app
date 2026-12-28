@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Doedd dim modd gwirio'r ddyfais hon. Rhowch gynnig arall arni.",
     "tryAgain": "Rhowch gynnig arall arni",
     "continue": "Parhau",
-    "sourceCode": "Cod ffynhonnell",
     "differentAccount": {
       "title": "Mewngofnodi gyda'r ffôn hwn?",
       "continue": "Tynnu a pharhau",
@@ -834,7 +833,8 @@
       "searchScript": "Chwiliwch am leoedd a chyhoeddiadau yn eich gwyddor eich hun",
       "factSort": "Didolwch straeon am ffaith, neu dangoswch yr hyn y mae Mera wedi ei daflu yn unig",
       "storyLanguage": "Hidlwch stori rydych yn ei dilyn yn ôl iaith",
-      "siteData": "Mae safleoedd rydych yn eu hagor yn yr ap yn cofio eich dewisiadau am 7 diwrnod"
+      "siteData": "Mae safleoedd rydych yn eu hagor yn yr ap yn cofio eich dewisiadau am 7 diwrnod",
+      "openSource": "Mae'r ap a'r peiriant y tu ôl iddo bellach yn god agored"
     }
   },
   "clusterDetail": {
@@ -1381,7 +1381,8 @@
     "tryFree": "Rhowch gynnig arni am ddim",
     "subscribe": "Tanysgrifio",
     "trialEndsOn": "Mae'r treial am ddim yn dod i ben ar {{date}}",
-    "shareApp": "Rhannu Mera News"
+    "shareApp": "Rhannu Mera News",
+    "openSource": "Cod agored (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Ffaith wedi'i dileu",

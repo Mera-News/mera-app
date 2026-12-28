@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Ons kon nie hierdie toestel verifieer nie. Probeer weer.",
     "tryAgain": "Probeer weer",
     "continue": "Gaan voort",
-    "sourceCode": "Bronkode",
     "differentAccount": {
       "title": "Meld met hierdie foon aan?",
       "continue": "Verwyder en gaan voort",
@@ -714,7 +713,8 @@
       "searchScript": "Soek plekke en publikasies in jou eie skrif",
       "factSort": "Sorteer die verhale van 'n feit, of wys net wat Mera weggegooi het",
       "storyLanguage": "Filtreer 'n verhaal wat jy volg volgens taal",
-      "siteData": "Webwerwe wat jy in die app oopmaak, onthou jou keuses vir 7 dae"
+      "siteData": "Webwerwe wat jy in die app oopmaak, onthou jou keuses vir 7 dae",
+      "openSource": "Die Mera News-app en die enjin daaragter is nou oopbron"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Probeer gratis",
     "subscribe": "Teken in",
     "trialEndsOn": "Gratis proef eindig op {{date}}",
-    "shareApp": "Deel Mera News"
+    "shareApp": "Deel Mera News",
+    "openSource": "Oopbron (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Feit uitgevee",

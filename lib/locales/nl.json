@@ -36,7 +36,6 @@
     "deviceSignInDenied": "We konden dit apparaat niet verifiëren. Probeer het opnieuw.",
     "tryAgain": "Opnieuw proberen",
     "continue": "Doorgaan",
-    "sourceCode": "Broncode",
     "differentAccount": {
       "title": "Inloggen met deze telefoon?",
       "continue": "Verwijderen en doorgaan",
@@ -1301,7 +1300,8 @@
       "searchScript": "Zoek plaatsen en media in je eigen schrift",
       "factSort": "Sorteer de verhalen van een feit, of toon alleen wat Mera heeft afgewezen",
       "storyLanguage": "Filter een verhaal dat je volgt op taal",
-      "siteData": "Sites die je in de app opent, onthouden je keuzes 7 dagen"
+      "siteData": "Sites die je in de app opent, onthouden je keuzes 7 dagen",
+      "openSource": "De app en de engine erachter zijn nu open source"
     }
   },
   "settings": {
@@ -1311,7 +1311,8 @@
     "tryFree": "Probeer gratis",
     "subscribe": "Abonneren",
     "trialEndsOn": "Gratis proefperiode eindigt op {{date}}",
-    "shareApp": "Deel Mera News"
+    "shareApp": "Deel Mera News",
+    "openSource": "Open source (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "Wijzigingen in je profiel",

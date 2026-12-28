@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Non puidemos verificar este dispositivo. Téntao de novo.",
     "tryAgain": "Téntao de novo",
     "continue": "Continuar",
-    "sourceCode": "Código fonte",
     "differentAccount": {
       "title": "Iniciar sesión con este teléfono?",
       "continue": "Eliminar e continuar",
@@ -740,7 +739,8 @@
       "searchScript": "Busca lugares e publicacións no teu propio sistema de escritura",
       "factSort": "Ordena as historias dun dato, ou mostra só as que descartou Mera",
       "storyLanguage": "Filtra unha historia que segues por idioma",
-      "siteData": "Os sitios que abres na app recordan as túas opcións durante 7 días"
+      "siteData": "Os sitios que abres na app recordan as túas opcións durante 7 días",
+      "openSource": "A aplicación e o motor que hai detrás son agora de código aberto"
     }
   },
   "clusterDetail": {
@@ -1245,7 +1245,8 @@
     "tryFree": "Proba gratis",
     "subscribe": "Subscribirse",
     "trialEndsOn": "A proba gratuíta remata o {{date}}",
-    "shareApp": "Comparte Mera News"
+    "shareApp": "Comparte Mera News",
+    "openSource": "Código aberto (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Feito eliminado",

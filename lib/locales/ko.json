@@ -36,7 +36,6 @@
     "deviceSignInDenied": "이 기기를 확인할 수 없습니다. 다시 시도해 주세요.",
     "tryAgain": "다시 시도",
     "continue": "계속",
-    "sourceCode": "소스 코드",
     "differentAccount": {
       "title": "이 휴대폰으로 로그인할까요?",
       "continue": "삭제하고 계속",
@@ -1276,7 +1275,8 @@
       "searchScript": "여러분이 쓰는 문자로 장소와 매체를 검색하세요",
       "factSort": "사실에 속한 스토리를 정렬하거나, 메라가 제외한 것만 보세요",
       "storyLanguage": "따라가는 스토리를 언어별로 걸러서 보세요",
-      "siteData": "앱에서 연 사이트는 선택한 설정을 7일 동안 기억해요"
+      "siteData": "앱에서 연 사이트는 선택한 설정을 7일 동안 기억해요",
+      "openSource": "앱과 그 뒤의 엔진은 이제 오픈 소스예요"
     }
   },
   "settings": {
@@ -1286,7 +1286,8 @@
     "tryFree": "무료로 체험하기",
     "subscribe": "구독하기",
     "trialEndsOn": "무료 체험이 {{date}}에 끝나요.",
-    "shareApp": "메라 뉴스 공유하기"
+    "shareApp": "메라 뉴스 공유하기",
+    "openSource": "오픈 소스 (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "프로필 변경 사항",

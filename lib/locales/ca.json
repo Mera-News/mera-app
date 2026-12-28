@@ -36,7 +36,6 @@
     "deviceSignInDenied": "No hem pogut verificar aquest dispositiu. Torna-ho a provar.",
     "tryAgain": "Torna-ho a provar",
     "continue": "Continua",
-    "sourceCode": "Codi font",
     "differentAccount": {
       "title": "Vols iniciar la sessió amb aquest telèfon?",
       "continue": "Elimina i continua",
@@ -745,7 +744,8 @@
       "searchScript": "Cerca llocs i publicacions en la teva pròpia escriptura",
       "factSort": "Ordena les històries d'un fet, o mostra només el que Mera ha descartat",
       "storyLanguage": "Filtra una història que segueixes per idioma",
-      "siteData": "Els llocs que obres a l'app recorden les teves preferències durant 7 dies"
+      "siteData": "Els llocs que obres a l'app recorden les teves preferències durant 7 dies",
+      "openSource": "L'app Mera News i el motor que hi ha darrere són ara de codi obert"
     }
   },
   "clusterDetail": {
@@ -1256,7 +1256,8 @@
     "tryFree": "Prova-ho gratis",
     "subscribe": "Subscriu-te",
     "trialEndsOn": "La prova gratuïta acaba el {{date}}",
-    "shareApp": "Comparteix Mera News"
+    "shareApp": "Comparteix Mera News",
+    "openSource": "Codi obert (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fet suprimit",

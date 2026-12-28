@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Vi kunde inte verifiera den här enheten. Försök igen.",
     "tryAgain": "Försök igen",
     "continue": "Fortsätt",
-    "sourceCode": "Källkod",
     "differentAccount": {
       "title": "Logga in med den här telefonen?",
       "continue": "Ta bort och fortsätt",
@@ -714,7 +713,8 @@
       "searchScript": "Sök efter platser och publikationer med ditt eget alfabet",
       "factSort": "Sortera berättelserna i ett faktum eller visa bara det Mera kasserade",
       "storyLanguage": "Filtrera en berättelse du följer efter språk",
-      "siteData": "Webbplatser du öppnar i appen minns dina val i 7 dagar"
+      "siteData": "Webbplatser du öppnar i appen minns dina val i 7 dagar",
+      "openSource": "Appen och motorn bakom den är nu öppen källkod"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Prova gratis",
     "subscribe": "Prenumerera",
     "trialEndsOn": "Din gratis provperiod slutar {{date}}",
-    "shareApp": "Dela Mera News"
+    "shareApp": "Dela Mera News",
+    "openSource": "Öppen källkod (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Faktan raderad",

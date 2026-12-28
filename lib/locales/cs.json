@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Toto zařízení nemůžeme ověřit. Zkuste to znovu.",
     "tryAgain": "Zkusit znovu",
     "continue": "Pokračovat",
-    "sourceCode": "Zdrojový kód",
     "differentAccount": {
       "title": "Přihlásit se na tento telefon?",
       "continue": "Odstranit a pokračovat",
@@ -776,7 +775,8 @@
       "searchScript": "Hledejte místa a zdroje ve svém vlastním písmu",
       "factSort": "Seřaďte příběhy k faktu, nebo zobrazte jen to, co Mera vyřadila",
       "storyLanguage": "Filtrujte sledovaný příběh podle jazyka",
-      "siteData": "Weby, které v aplikaci otevřete, si vaše volby pamatují 7 dní"
+      "siteData": "Weby, které v aplikaci otevřete, si vaše volby pamatují 7 dní",
+      "openSource": "Aplikace Mera News a jádro za ní nyní mají otevřený zdrojový kód"
     }
   },
   "clusterDetail": {
@@ -1299,7 +1299,8 @@
     "tryFree": "Vyzkoušet zdarma",
     "subscribe": "Předplatit",
     "trialEndsOn": "Bezplatná zkušební verze končí {{date}}",
-    "shareApp": "Sdílet Mera News"
+    "shareApp": "Sdílet Mera News",
+    "openSource": "Otevřený zdrojový kód (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fakt smazán",

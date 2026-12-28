@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Nou pa t kapab verifye aparèy sa a. Eseye ankò.",
     "tryAgain": "Eseye ankò",
     "continue": "Kontinye",
-    "sourceCode": "Kòd sous",
     "differentAccount": {
       "title": "Konekte ak telefòn sa a?",
       "continue": "Retire epi kontinye",
@@ -714,7 +713,8 @@
       "searchScript": "Chèche kote ak piblikasyon nan pwòp ekriti ou",
       "factSort": "Triye istwa yon reyalite, oswa montre sèlman sa Mera jete",
       "storyLanguage": "Filtre yon istwa w ap swiv selon lang",
-      "siteData": "Sit ou louvri nan aplikasyon an sonje chwa ou pandan 7 jou"
+      "siteData": "Sit ou louvri nan aplikasyon an sonje chwa ou pandan 7 jou",
+      "openSource": "Aplikasyon an ak motè ki dèyè li a se kounye a sous ouvè"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Eseye gratis",
     "subscribe": "Abonnen",
     "trialEndsOn": "Esè gratis la fini sou {{date}}",
-    "shareApp": "Pataje Mera News"
+    "shareApp": "Pataje Mera News",
+    "openSource": "Kòd sous ouvè (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fè efase",

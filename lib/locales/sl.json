@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Te naprave nismo mogli preveriti. Poskusite znova.",
     "tryAgain": "Poskusi znova",
     "continue": "Nadaljuj",
-    "sourceCode": "Izvorna koda",
     "differentAccount": {
       "title": "Se prijavim s tem telefonom?",
       "continue": "Odstrani in nadaljuj",
@@ -776,7 +775,8 @@
       "searchScript": "Iščite kraje in medije v svoji pisavi",
       "factSort": "Razvrstite zgodbe o dejstvu ali pokažite samo tisto, kar je Mera zavrgla",
       "storyLanguage": "Filtrirajte zgodbo, ki jo spremljate, po jeziku",
-      "siteData": "Spletna mesta, ki jih odprete v aplikaciji, si vaše izbire zapomnijo 7 dni"
+      "siteData": "Spletna mesta, ki jih odprete v aplikaciji, si vaše izbire zapomnijo 7 dni",
+      "openSource": "Aplikacija in mehanizem za njo sta zdaj odprtokodna"
     }
   },
   "clusterDetail": {
@@ -1299,7 +1299,8 @@
     "tryFree": "Preizkusi brezplačno",
     "subscribe": "Naroči se",
     "trialEndsOn": "Brezplačni preizkus se izteče {{date}}",
-    "shareApp": "Deli Mera News"
+    "shareApp": "Deli Mera News",
+    "openSource": "Odprta koda (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Dejstvo izbrisano",

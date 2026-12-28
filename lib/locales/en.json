@@ -36,7 +36,6 @@
     "deviceSignInDenied": "We couldn't verify this device. Try again.",
     "tryAgain": "Try again",
     "continue": "Continue",
-    "sourceCode": "Source code",
     "differentAccount": {
       "title": "Sign in with this phone?",
       "continue": "Remove and continue",
@@ -704,7 +703,8 @@
       "feedSort": "Sort your Feed by priority or newest first",
       "factSort": "Sort the stories of a fact, or show only what Mera discarded",
       "storyLanguage": "Filter a story you follow by language",
-      "siteData": "Sites you open in the app remember your choices for 7 days"
+      "siteData": "Sites you open in the app remember your choices for 7 days",
+      "openSource": "The app and the engine behind it are now open source"
     },
     "update": {
       "updatedTitle": "Mera updated",
@@ -1220,7 +1220,8 @@
     "tryFree": "Try free",
     "subscribe": "Subscribe",
     "trialEndsOn": "Free trial ends on {{date}}",
-    "shareApp": "Share Mera News"
+    "shareApp": "Share Mera News",
+    "openSource": "Open source (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fact Deleted",

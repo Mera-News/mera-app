@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Ni ne povis kontroli ĉi tiun aparaton. Provu denove.",
     "tryAgain": "Provi denove",
     "continue": "Daŭrigi",
-    "sourceCode": "Fontkodo",
     "differentAccount": {
       "title": "Ĉu saluti per ĉi tiu telefono?",
       "continue": "Forigi kaj daŭrigi",
@@ -714,7 +713,8 @@
       "searchScript": "Serĉu lokojn kaj gazetojn en via propra skribsistemo",
       "factSort": "Ordigu la rakontojn de fakto, aŭ montru nur tion, kion Mera forigis",
       "storyLanguage": "Filtru rakonton, kiun vi sekvas, laŭ lingvo",
-      "siteData": "Retejoj, kiujn vi malfermas en la aplikaĵo, memoras viajn elektojn dum 7 tagoj"
+      "siteData": "Retejoj, kiujn vi malfermas en la aplikaĵo, memoras viajn elektojn dum 7 tagoj",
+      "openSource": "La aplikaĵo kaj la motoro malantaŭ ĝi nun estas malfermitkodaj"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Provu senpage",
     "subscribe": "Abonu",
     "trialEndsOn": "Senpaga provperiodo finiĝas la {{date}}",
-    "shareApp": "Dividu Mera News"
+    "shareApp": "Dividu Mera News",
+    "openSource": "Malfermitkoda (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fakto forigita",

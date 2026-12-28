@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Ma stajniex nivverifikaw dan l-apparat. Erġa' pprova.",
     "tryAgain": "Erġa' pprova",
     "continue": "Kompli",
-    "sourceCode": "Kodiċi sors",
     "differentAccount": {
       "title": "Tidħol b'dan it-telefon?",
       "continue": "Neħħi u kompli",
@@ -807,7 +806,8 @@
       "searchScript": "Fittex postijiet u pubblikazzjonijiet fl-alfabett tiegħek stess",
       "factSort": "Ordna l-istejjer ta' fatt, jew uri biss dawk li Mera ċaħdet",
       "storyLanguage": "Iffiltra storja li qed issegwi skont il-lingwa",
-      "siteData": "Is-siti li tiftaħ fl-app jiftakru l-għażliet tiegħek għal 7 ijiem"
+      "siteData": "Is-siti li tiftaħ fl-app jiftakru l-għażliet tiegħek għal 7 ijiem",
+      "openSource": "L-app u l-magna warajha issa huma sors miftuħ"
     }
   },
   "clusterDetail": {
@@ -1342,7 +1342,8 @@
     "tryFree": "Ipprova b'xejn",
     "subscribe": "Abbona",
     "trialEndsOn": "Il-prova b'xejn tispiċċa fi {{date}}",
-    "shareApp": "Aqsam Mera News"
+    "shareApp": "Aqsam Mera News",
+    "openSource": "Sors miftuħ (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Il-fatt tneħħa",

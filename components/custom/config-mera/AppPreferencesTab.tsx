@@ -238,6 +238,12 @@ const AppPreferencesTab: React.FC = () => {
                     title={t('tutorials.entryRow')}
                     onPress={() => routerHook.push('/tutorials' as Href)}
                 />
+                <Row
+                    testID="settings-row-open-source"
+                    leadingIcon="code"
+                    title={t('settings.openSource')}
+                    onPress={() => void openInAppBrowser(GITHUB_URL)}
+                />
             </Group>
 
             <GroupLabel testID="settings-group-account">{t('settings.groupAccount')}</GroupLabel>
@@ -290,7 +296,6 @@ const AppPreferencesTab: React.FC = () => {
                     {link(t('preferences.privacyPolicy'), withAppLanguage(PRIVACY_URL), 'settings-link-privacy')}
                     {link(t('preferences.termsOfService'), withAppLanguage(TERMS_URL), 'settings-link-terms')}
                     {link(t('preferences.contentPolicy'), withAppLanguage(CONTENT_POLICY_URL), 'settings-link-content')}
-                    {link(t('auth.sourceCode'), GITHUB_URL, 'settings-link-source-code')}
                 </View>
                 {/* Three taps here within 1.5 s toggle developer mode. */}
                 <Pressable testID="settings-version" onPress={onVersionTap} accessible={false} style={{ minHeight: 44, justifyContent: 'center' }}>

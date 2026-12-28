@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Ní raibh muid in ann an gléas seo a fhíorú. Bain triail eile as.",
     "tryAgain": "Bain triail eile as",
     "continue": "Lean ar aghaidh",
-    "sourceCode": "Cód foinse",
     "differentAccount": {
       "title": "Logáil isteach leis an bhfón seo?",
       "continue": "Bain agus lean ar aghaidh",
@@ -807,7 +806,8 @@
       "searchScript": "Cuardaigh áiteanna agus foilseacháin i do chóras scríbhneoireachta féin",
       "factSort": "Sórtáil scéalta fíric, nó taispeáin ach an méid atá scriosta ag Mera",
       "storyLanguage": "Scag scéal a leanann tú de réir teanga",
-      "siteData": "Cuimhníonn na suímh a osclaíonn tú san aip ar do roghanna ar feadh 7 lá"
+      "siteData": "Cuimhníonn na suímh a osclaíonn tú san aip ar do roghanna ar feadh 7 lá",
+      "openSource": "Is foinse oscailte anois iad an aip agus an t-inneall taobh thiar di"
     }
   },
   "clusterDetail": {
@@ -1342,7 +1342,8 @@
     "tryFree": "Bain triail saor",
     "subscribe": "Liostáil",
     "trialEndsOn": "Tagann deireadh le do thriail saor ar {{date}}",
-    "shareApp": "Roinn Mera News"
+    "shareApp": "Roinn Mera News",
+    "openSource": "Foinse oscailte (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fíric scriosta",

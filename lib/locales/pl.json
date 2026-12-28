@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Nie udało się zweryfikować tego urządzenia. Spróbuj ponownie.",
     "tryAgain": "Spróbuj ponownie",
     "continue": "Kontynuuj",
-    "sourceCode": "Kod źródłowy",
     "differentAccount": {
       "title": "Zalogować się tym telefonem?",
       "continue": "Usuń i kontynuuj",
@@ -1393,7 +1392,8 @@
       "searchScript": "Szukaj miejsc i portali w swoim własnym piśmie",
       "factSort": "Sortuj historie dotyczące faktu albo pokaż tylko to, co odrzuciła Mera",
       "storyLanguage": "Filtruj śledzoną historię według języka",
-      "siteData": "Strony otwierane w aplikacji pamiętają Twoje wybory przez 7 dni"
+      "siteData": "Strony otwierane w aplikacji pamiętają Twoje wybory przez 7 dni",
+      "openSource": "Aplikacja i silnik, który ją napędza, mają teraz otwarty kod źródłowy"
     }
   },
   "settings": {
@@ -1403,7 +1403,8 @@
     "tryFree": "Wypróbuj za darmo",
     "subscribe": "Subskrybuj",
     "trialEndsOn": "Bezpłatny okres próbny kończy się {{date}}",
-    "shareApp": "Udostępnij Mera News"
+    "shareApp": "Udostępnij Mera News",
+    "openSource": "Otwarty kod źródłowy (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "Zmiany w Twoim profilu",

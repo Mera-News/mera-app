@@ -36,7 +36,6 @@
     "deviceSignInDenied": "無法驗證此裝置。請再試一次。",
     "tryAgain": "再試一次",
     "continue": "繼續",
-    "sourceCode": "原始碼",
     "differentAccount": {
       "title": "要使用這支手機登入嗎？",
       "continue": "移除並繼續",
@@ -1276,7 +1275,8 @@
       "searchScript": "用你自己的文字搜尋地點和媒體",
       "factSort": "排列事實的報導，或只顯示梅拉已排除的內容",
       "storyLanguage": "依語言篩選你追蹤的報導",
-      "siteData": "你在應用程式中開啟的網站會記住你的選擇 7 天"
+      "siteData": "你在應用程式中開啟的網站會記住你的選擇 7 天",
+      "openSource": "應用程式及其背後的引擎現已開放原始碼"
     }
   },
   "settings": {
@@ -1286,7 +1286,8 @@
     "tryFree": "免費試用",
     "subscribe": "訂閱",
     "trialEndsOn": "免費試用將於 {{date}} 結束",
-    "shareApp": "分享梅拉新聞"
+    "shareApp": "分享梅拉新聞",
+    "openSource": "開放原始碼 (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "個人資料的變更",

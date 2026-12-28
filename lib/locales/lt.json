@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Nepavyko patvirtinti šio įrenginio. Bandykite dar kartą.",
     "tryAgain": "Bandyti dar kartą",
     "continue": "Tęsti",
-    "sourceCode": "Pirminis kodas",
     "differentAccount": {
       "title": "Prisijungti su šiuo telefonu?",
       "continue": "Pašalinti ir tęsti",
@@ -776,7 +775,8 @@
       "searchScript": "Ieškokite vietų ir leidinių savo rašmenimis",
       "factSort": "Rikiuokite faktų istorijas arba rodykite tik tai, ką atmetė Mera",
       "storyLanguage": "Filtruokite sekamą istoriją pagal kalbą",
-      "siteData": "Programoje atidarytos svetainės prisimena jūsų pasirinkimus 7 dienas"
+      "siteData": "Programoje atidarytos svetainės prisimena jūsų pasirinkimus 7 dienas",
+      "openSource": "Programa ir ją veikiantis variklis dabar yra atvirojo kodo"
     }
   },
   "clusterDetail": {
@@ -1299,7 +1299,8 @@
     "tryFree": "Išbandyti nemokamai",
     "subscribe": "Prenumeruoti",
     "trialEndsOn": "Nemokamas bandomasis laikotarpis baigiasi {{date}}",
-    "shareApp": "Dalintis Mera News"
+    "shareApp": "Dalintis Mera News",
+    "openSource": "Atvirasis kodas (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Faktas ištrintas",

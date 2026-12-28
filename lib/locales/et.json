@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Seadet ei õnnestunud kinnitada. Proovi uuesti.",
     "tryAgain": "Proovi uuesti",
     "continue": "Jätka",
-    "sourceCode": "Lähtekood",
     "differentAccount": {
       "title": "Kas logida sisse sellesse telefoni?",
       "continue": "Eemalda ja jätka",
@@ -714,7 +713,8 @@
       "searchScript": "Otsi kohti ja väljaandeid oma kirjasüsteemis",
       "factSort": "Sorteeri faktiga seotud lugusid või näita ainult seda, mille Mera kõrvale jättis",
       "storyLanguage": "Filtreeri jälgitud lugu keele järgi",
-      "siteData": "Rakenduses avatud saidid mäletavad sinu valikuid 7 päeva"
+      "siteData": "Rakenduses avatud saidid mäletavad sinu valikuid 7 päeva",
+      "openSource": "Mera News rakendus ja selle taga olev mootor on nüüd avatud lähtekoodiga"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Proovi tasuta",
     "subscribe": "Telli",
     "trialEndsOn": "Tasuta prooviperiood lõpeb {{date}}",
-    "shareApp": "Jaga rakendust Mera News"
+    "shareApp": "Jaga rakendust Mera News",
+    "openSource": "Avatud lähtekood (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Fakt kustutatud",

@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Hindi namin ma-verify ang device na ito. Subukan ulit.",
     "tryAgain": "Subukan ulit",
     "continue": "Magpatuloy",
-    "sourceCode": "Source code",
     "differentAccount": {
       "title": "Mag-sign in gamit ang telepono na ito?",
       "continue": "Alisin at magpatuloy",
@@ -714,7 +713,8 @@
       "searchScript": "Maghanap ng mga lugar at publikasyon gamit ang sarili mong alpabeto",
       "factSort": "Ayusin ang mga kuwento ng isang katotohanan, o ipakita lang ang tinanggal ni Mera",
       "storyLanguage": "I-filter ayon sa wika ang kuwentong sinusundan mo",
-      "siteData": "Naaalala ng mga site na binubuksan mo sa app ang iyong mga pinili sa loob ng 7 araw"
+      "siteData": "Naaalala ng mga site na binubuksan mo sa app ang iyong mga pinili sa loob ng 7 araw",
+      "openSource": "Open source na ngayon ang app at ang engine sa likod nito"
     }
   },
   "clusterDetail": {
@@ -1213,7 +1213,8 @@
     "tryFree": "Subukan nang libre",
     "subscribe": "Mag-subscribe",
     "trialEndsOn": "Matatapos ang libreng pagsubok sa {{date}}",
-    "shareApp": "Ibahagi ang Mera News"
+    "shareApp": "Ibahagi ang Mera News",
+    "openSource": "Open source (AGPL-3.0)"
   },
   "configPanel": {
     "factDeletedTitle": "Nabura ang fact",

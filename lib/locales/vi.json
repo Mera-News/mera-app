@@ -36,7 +36,6 @@
     "deviceSignInDenied": "Không thể xác minh thiết bị này. Hãy thử lại.",
     "tryAgain": "Thử lại",
     "continue": "Tiếp tục",
-    "sourceCode": "Mã nguồn",
     "differentAccount": {
       "title": "Đăng nhập bằng điện thoại này?",
       "continue": "Xóa và tiếp tục",
@@ -1279,7 +1278,8 @@
       "searchScript": "Tìm địa điểm và báo bằng hệ chữ viết của bạn",
       "factSort": "Sắp xếp các câu chuyện của một dữ kiện, hoặc chỉ hiển thị những gì Mera đã loại",
       "storyLanguage": "Lọc câu chuyện bạn theo dõi theo ngôn ngữ",
-      "siteData": "Các trang bạn mở trong ứng dụng ghi nhớ lựa chọn của bạn trong 7 ngày"
+      "siteData": "Các trang bạn mở trong ứng dụng ghi nhớ lựa chọn của bạn trong 7 ngày",
+      "openSource": "Ứng dụng và bộ máy phía sau giờ là mã nguồn mở"
     }
   },
   "settings": {
@@ -1289,7 +1289,8 @@
     "tryFree": "Dùng thử miễn phí",
     "subscribe": "Đăng ký",
     "trialEndsOn": "Bản dùng thử miễn phí kết thúc vào {{date}}",
-    "shareApp": "Chia sẻ Mera News"
+    "shareApp": "Chia sẻ Mera News",
+    "openSource": "Mã nguồn mở (AGPL-3.0)"
   },
   "personaAudit": {
     "title": "Thay đổi đối với hồ sơ của bạn",
