@@ -187,6 +187,8 @@ async function remove(position: string) {
 const newsRows = async () => (await getAllLocations()).map((r) => r.countryCode).sort();
 const homeTown = async () => (await readHomeTown())?.city ?? null;
 
+/** A failing search: the pause while typing, then three retries with random waits, 4.5 s at the longest. */
+const SEARCH_FAILS_MS = 6000;
 let failSearch = false;
 let regions: unknown[] = [];
 jest.setTimeout(30_000);
@@ -336,7 +338,7 @@ it('a check or Return with nothing to add closes the field, offline too', async 
     await press('explore-add');
     await type('qqqq');
     await press('explore-add-done');
-    await waitFor(() => expect(field()).toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(field()).toBeNull(), { timeout: SEARCH_FAILS_MS });
 });
 
 it('after a restart there is no field for what was added, and no tooltip', async () => {
@@ -504,7 +506,7 @@ it('a failed search offers Try again, and what was typed is never logged or an i
     await screen.findByText('Alpha');
     failSearch = true;
     await type('Qqmarker');
-    await screen.findByText('Search is unavailable right now', undefined, { timeout: 5000 });
+    await screen.findByText('Search is unavailable right now', undefined, { timeout: SEARCH_FAILS_MS });
     failSearch = false;
     await press('explore-add-retry');
     await screen.findByText("We don't have this publisher yet", undefined, { timeout: 5000 });
