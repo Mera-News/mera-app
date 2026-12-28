@@ -34,6 +34,8 @@ const TAB_OF: Partial<Record<SetupStep, TabId>> = { live: 'world', trust: 'world
 const GAP = 12;
 const SIDE = 14;
 const ARROW = 14;
+/** Anything past Latin, Greek and Cyrillic: a script that needs the taller lines. */
+const TALL = /[^\u0000-\u052F\u2000-\u206F]/;
 /** iOS's bar floats this far in from the sides; Android's spans the window. */
 const BAR_INSET = Platform.OS === 'ios' ? 20 : 0;
 
@@ -69,6 +71,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                 ? t(words.skip)
                 : t(words.ask).replace('{blank}', '').trim();
     const shown = step !== null && added !== null && keyboard === 0;
+    const tight = !TALL.test(line);
 
     useEffect(() => {
         if (!inSheet && !shown) reportSetupCardHeight(0);
@@ -128,11 +131,11 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                 contentContainerStyle={[styles.words, step === 'notifications' && styles.shorter]}
                 accessibilityLiveRegion="polite"
             >
-                <Text ref={said} style={[asked && !added ? styles.asked : styles.line, { color: colors.ink }, dir.text]} testID="setup-card-line">
+                <Text ref={said} style={[asked && !added ? styles.asked : [styles.line, tight && styles.lineTight], { color: colors.ink }, dir.text]} testID="setup-card-line">
                     {line}
                 </Text>
                 {step === 'facts' && !asked && !added ? (
-                    <Text style={[styles.more, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
+                    <Text style={[styles.more, tight && styles.moreTight, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
                 ) : null}
             </ScrollView>
             <Pressable onPress={continueSetup} accessibilityRole="button" style={[styles.button, { backgroundColor: colors.accent }]} testID="setup-continue">
@@ -174,10 +177,12 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         transform: [{ rotate: '45deg' }],
     },
-    // Line heights of 1.4 and over: no script is clipped.
+    // Line heights of 1.4 and over: no script is clipped. The Tight ones are the design's, for TALL's others.
     line: { fontSize: 23, lineHeight: 33, fontWeight: '600' },
+    lineTight: { lineHeight: 30 },
     asked: { fontSize: 20, lineHeight: 28, fontWeight: '600' },
     more: { fontSize: 17, lineHeight: 24 },
+    moreTight: { lineHeight: 22 },
     button: { minHeight: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
     label: { fontSize: 17, lineHeight: 24, fontWeight: '600', textAlign: 'center' },
 });

@@ -14,8 +14,8 @@ import { useStarredPublicationsSync } from '@/components/custom/cards/use-starre
 import { observeUnreadCount } from '@/lib/database/services/notification-service';
 import { useChecksUnseen } from '@/lib/stores/fact-checks-store';
 import { useFloatingChatShown } from '@/lib/stores/floating-chat-store';
-import { useColors } from '@/lib/theme/tokens';
-import { type ReactElement, useEffect, useState } from 'react';
+import { useColors, useThemeMode } from '@/lib/theme/tokens';
+import { type ComponentProps, type ReactElement, useEffect, useState } from 'react';
 import { useSegments } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -53,6 +53,16 @@ export default function AppLayout() {
     const setup = useSetupOn();
     const open = (useSegments() as string[])[2];
     const stopped = (tab: TabId) => ({ disabled: setup && tab !== open, disablePopToTop: setup || undefined });
+    // iOS 26 paints every unpicked SF Symbol in the label colour, whatever iconColor says, so a tab
+    // setup has closed is drawn as an image with the faded colour baked in.
+    const faint = useThemeMode() === 'light' ? colors.line : '#555555';
+    const faded = { getImageSource: (name: never, size: number) => MaterialIcons.getImageSource(name, size, faint) };
+    const icon = (tab: TabId, symbol: 'newspaper' | 'list.bullet.indent' | 'globe' | 'bookmark' | 'gearshape', glyph: ComponentProps<typeof MaterialIcons>['name']) =>
+        Platform.OS === 'ios' && setup && tab !== open ? (
+            <Icon src={<VectorIcon family={faded} name={glyph as never} />} renderingMode="original" />
+        ) : (
+            <Icon sf={{ default: symbol, selected: symbol }} src={<VectorIcon family={MaterialIcons} name={glyph} />} />
+        );
     const dot = {
         feed: useTabDot('feed'),
         stories: useTabDot('stories'),
@@ -90,37 +100,28 @@ export default function AppLayout() {
             <NativeTabs.Trigger key="feed" name="feed" {...stopped('feed')} disableScrollToTop accessibilityLabel={label('feed', dot.feed)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.feed)}</Label>
                 <Badge hidden={setup || !dot.feed} />
-                <Icon
-                    sf={{ default: 'newspaper', selected: 'newspaper' }}
-                    src={<VectorIcon family={MaterialIcons} name="newspaper" />}
-                />
+                {icon('feed', 'newspaper', 'newspaper')}
             </NativeTabs.Trigger>
         ),
         stories: (
             <NativeTabs.Trigger key="stories" name="stories" {...stopped('stories')} disableScrollToTop accessibilityLabel={label('stories', storiesDot)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.stories)}</Label>
                 <Badge hidden={setup || !storiesDot} />
-                <Icon
-                    sf={{ default: 'list.bullet.indent', selected: 'list.bullet.indent' }}
-                    src={<VectorIcon family={MaterialIcons} name="format-list-bulleted" />}
-                />
+                {icon('stories', 'list.bullet.indent', 'format-list-bulleted')}
             </NativeTabs.Trigger>
         ),
         world: (
             <NativeTabs.Trigger key="world" name="world" {...stopped('world')} disableScrollToTop accessibilityLabel={label('world', dot.world)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.world)}</Label>
                 <Badge hidden={setup || !dot.world} />
-                <Icon sf={{ default: 'globe', selected: 'globe' }} src={<VectorIcon family={MaterialIcons} name="public" />} />
+                {icon('world', 'globe', 'public')}
             </NativeTabs.Trigger>
         ),
         library: (
             <NativeTabs.Trigger key="library" name="library" {...stopped('library')} disableScrollToTop accessibilityLabel={label('library', libraryDot)}>
                 <Label hidden>{t(TAB_LABEL_KEYS.library)}</Label>
                 <Badge hidden={setup || !libraryDot} />
-                <Icon
-                    sf={{ default: 'bookmark', selected: 'bookmark' }}
-                    src={<VectorIcon family={MaterialIcons} name="bookmark-border" />}
-                />
+                {icon('library', 'bookmark', 'bookmark-border')}
             </NativeTabs.Trigger>
         ),
         you: (
@@ -128,7 +129,7 @@ export default function AppLayout() {
                 <Label hidden>{t(TAB_LABEL_KEYS.you)}</Label>
                 <Badge hidden={setup || !dot.you} />
                 {/* Settings (folder `you`): the gear. */}
-                <Icon sf={{ default: 'gearshape', selected: 'gearshape' }} src={<VectorIcon family={MaterialIcons} name="settings" />} />
+                {icon('you', 'gearshape', 'settings')}
             </NativeTabs.Trigger>
         ),
     };

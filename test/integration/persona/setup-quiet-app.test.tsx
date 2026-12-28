@@ -27,6 +27,7 @@ import { beginSetup, endSetup, reportSetupCardHeight } from '@/lib/setup/setup-s
 import { __resetSplashHoldForTests, isStartScreen, SplashReleaser } from '@/lib/splash-hold';
 import { useSubscriptionStore } from '@/lib/stores/subscription-store';
 import { resetReadHold, setReadHold } from '@/lib/subscription/read-hold';
+import { MaterialIcons } from '@expo/vector-icons';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
@@ -162,6 +163,28 @@ it('other tabs are off, no badge, the bar stays put; all back after', async () =
     expect(badge('stories').props.hidden).toBe(false);
     expect(mockBar.minimizeBehavior).toBe('onScrollDown');
     setTabDot('stories', false);
+});
+
+// iOS 26 paints every unpicked SF Symbol in the label colour, whatever iconColor says.
+it('in setup a closed tab is a faded image and the open one stays a symbol', async () => {
+    const image = jest.spyOn(MaterialIcons, 'getImageSource').mockResolvedValue({ uri: 'glyph' } as never);
+    const icon = (tab: string) =>
+        (
+            React.Children.toArray(mockTriggers.get(tab)?.children).find(
+                (c) => React.isValidElement(c) && (c.type as { name?: string }).name === 'Icon',
+            ) as React.ReactElement<{ sf?: unknown; renderingMode?: string; src: React.ReactElement<{ name: string; family: { getImageSource: (name: string, size: number) => Promise<unknown> } }> }>
+        ).props;
+    await begin();
+    await render(<AppLayout />);
+    expect(icon('world').sf).toBeDefined();
+    const closed = icon('feed');
+    expect(closed.sf).toBeUndefined();
+    expect(closed.renderingMode).toBe('original');
+    await closed.src.props.family.getImageSource(closed.src.props.name, 24);
+    expect(image).toHaveBeenCalledWith('newspaper', 24, '#555555');
+    await end();
+    expect(icon('feed').sf).toBeDefined();
+    image.mockRestore();
 });
 
 it('the pushed Notifications screen has no swipe of its own', async () => {

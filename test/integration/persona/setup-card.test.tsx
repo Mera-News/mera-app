@@ -1,6 +1,7 @@
 // The question card sits at one place over a screen and in a sheet, and a sheet's card keeps the words it
 // opened with.
 import { render, screen } from '@testing-library/react-native';
+import i18next from 'i18next';
 import React from 'react';
 import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 
@@ -66,6 +67,16 @@ it('points at the open tab once something is added, never from a sheet', async (
 it('draws no arrow before anything is added', async () => {
     await render(<SetupCard />);
     expect(screen.queryByTestId('setup-card-arrow', { includeHiddenElements: true })).toBeNull();
+});
+
+it('sets the words 30 apart, and 33 apart in a script that needs the room', async () => {
+    const view = await render(<SetupCard />);
+    const apart = () => StyleSheet.flatten(screen.getByTestId('setup-card-line').props.style).lineHeight;
+    expect(apart()).toBe(30);
+    await view.unmount();
+    i18next.addResource('en', 'translation', 'onboarding.v2.card.stories', 'कहानी');
+    await render(<SetupCard />);
+    expect(apart()).toBe(33);
 });
 
 it('takes a new question to the screen reader, and reads new words out on iPhone', async () => {
