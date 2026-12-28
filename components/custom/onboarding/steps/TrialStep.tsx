@@ -116,8 +116,10 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
         ({ lineHeight: Math.ceil(size * 1.4), fontSize: size, color, fontWeight: weight, textAlign: 'center' }) as const;
     const scale = { maxFontSizeMultiplier: SHEET_MAX_SCALE };
     // Neither offered nor settled: the offer or the plan is still being read, and Try's place is held.
-    const unknown = !offered && !gone && !mine;
-    const tryShown = unknown || busy || offered;
+    const unknown = !offered && !gone && !mine && !tried;
+    // Once tapped it stays, greyed once Mera AI is on: the page is still up while the next screen opens.
+    const tryShown = tried || unknown || busy || offered;
+    const going = busy || (tried && meraAi === 'on');
 
     const body = (color: string) => [text(small ? 15 : 16, color, '500'), { textAlign: 'left' as const }, dir.text];
     const row = (group: 'news' | 'ai') => (
@@ -218,13 +220,13 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
                                 importantForAccessibility={unknown ? 'no-hide-descendants' : 'auto'}
                                 style={[styles.tryBlock, { opacity: unknown ? 0 : 1 }]}
                             >
-                                <TrialButton testID="setup-trial-try" label={t('meraAiLock.tryFree')} busy={busy} onPress={() => void onTry()} />
+                                <TrialButton testID="setup-trial-try" label={t('meraAiLock.tryFree')} busy={going} onPress={() => void onTry()} />
                                 <Text {...scale} style={text(14, c.ink3, '500')}>
                                     {t('onboarding.v2.trial.noCard')}
                                 </Text>
                             </View>
                         ) : null}
-                        <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={busy} onPress={onWithout} />
+                        <TrialButton testID="setup-trial-continue" label={t('onboarding.v2.trial.without')} secondary busy={going} onPress={onWithout} />
                     </>
                 )}
             </View>

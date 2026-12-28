@@ -299,6 +299,23 @@ it('an accepted Try leads to Profile even while the plan still reads Free', asyn
     expect(line()).toBe(words(ASK.facts));
 });
 
+it.each([
+    ['Continue without Mera AI, with Mera AI', 'individual', 'fake-trial-without', 'fact', 'feed'],
+    ['Continue without Mera AI', 'free', 'fake-trial-without', null, 'you/notifications'],
+    ['Back', 'individual', 'fake-trial-back', 'follow', 'stories'],
+] as const)('%s: the Mera AI page stays up until the next screen and its sheet are there', async (_what, tier, button, opens, under) => {
+    plan(tier);
+    await open('trial');
+    await screen.findByTestId('fake-trial');
+    await press(button);
+    expect(screen.getByTestId('fake-trial')).toBeTruthy();
+    expect(screen.queryByTestId('setup-card')).toBeNull();
+    await waitFor(() => expect(tab()).toBe(under));
+    await waitFor(() => expect(sheet()).toBe(opens));
+    expect(screen.getByTestId('fake-trial')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByTestId('fake-trial')).toBeNull(), { timeout: 3000 });
+});
+
 it('Back on the trial page and an edge swipe go one question back', async () => {
     await open('trial');
     await screen.findByTestId('fake-trial');

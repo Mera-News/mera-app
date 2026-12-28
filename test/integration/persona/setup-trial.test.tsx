@@ -103,6 +103,17 @@ it('goes on by itself when a start that ran out of time succeeds', async () => {
     expect(onDone).toHaveBeenCalledTimes(1);
 });
 
+it('after a started Try the button stays, greyed, for the moment the page is still up', async () => {
+    start.mockImplementation(async () => {
+        useSubscriptionStore.setState({ serverTier: 'individual' });
+        return 'started';
+    });
+    const view = await show();
+    await press('setup-trial-try');
+    await view.rerender(<TrialStep {...props} offered={false} gone={false} />);
+    expect(screen.getByTestId('setup-trial-try').props.accessibilityState).toMatchObject({ busy: true });
+});
+
 const expectPlanPage = () => {
     expect(screen.getByRole('header').props.children).toBe('Mera AI is on');
     for (const id of ['setup-trial-try', 'setup-trial-continue']) expect(screen.queryByTestId(id)).toBeNull();

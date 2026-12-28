@@ -74,6 +74,13 @@ const BAR_WAIT_MS = 1_000;
 const LANDING_WAIT_MS = 2_000;
 /** A closing sheet that has not reported itself gone by then is taken as gone. */
 const SHEET_GONE_MS = 1_500;
+/** What the Mera AI page waits, once the next screen is there, for the tab switch, a push or a sheet's way up. */
+const REVEAL_MS = 500;
+/** And at most, should the next screen never say it is there. */
+const REVEAL_LIMIT_MS = 2_500;
+/** The tab under each question that can follow the Mera AI page. */
+const TAB_UNDER: Partial<Record<SetupStep, TabId>> = { follow: 'stories', facts: 'feed', notifications: 'you' };
+const stay = () => {};
 /** Bound on the finish's session lookup: better-auth's transport has no timeout of its own. */
 const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
 /** iOS: the strip at the leading edge a swipe starts in, and how far it goes to count. */
@@ -366,6 +373,23 @@ function Setup({ userId }: { userId: string }) {
     useEffect(() => {
         if (unfit) latest.current.advance();
     }, [unfit]);
+    // Leaving the Mera AI page, it stays up until the next question's screen (and sheet) are under it, so
+    // the screen it came from never shows. Set in render: no frame goes without it.
+    const [lastStep, setLastStep] = useState(step);
+    const [covered, setCovered] = useState(false);
+    if (lastStep !== step) {
+        setLastStep(step);
+        setCovered(lastStep === 'trial');
+    }
+    const sheetDue = added === 0 && (step === 'follow' || (step === 'facts' && meraAi === 'on'));
+    const arrived =
+        !!step && tab === TAB_UNDER[step] && added !== null && (!sheetDue || !!sheet) && (step !== 'notifications' || segments[3] === 'notifications');
+    useEffect(() => {
+        if (!covered) return undefined;
+        const timer = setTimeout(() => setCovered(false), arrived ? REVEAL_MS : REVEAL_LIMIT_MS);
+        return () => clearTimeout(timer);
+    }, [covered, arrived]);
+
     const onDone = useCallback(() => latest.current.advance(), []);
     const onBack = useCallback(() => void latest.current.back(), []);
     const edgeSwipe = useMemo(
@@ -399,21 +423,26 @@ function Setup({ userId }: { userId: string }) {
             </GestureDetector>
         ) : null;
 
-    if (step === 'trial' || step === 'ending') {
+    if (step === 'trial' || step === 'ending' || covered) {
         return (
-            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]} accessibilityViewIsModal testID="setup-page">
-                {step === 'trial' ? (
+            <View
+                style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]}
+                pointerEvents={covered ? 'box-only' : 'auto'}
+                accessibilityViewIsModal
+                testID="setup-page"
+            >
+                {step === 'ending' ? (
+                    <EndingStep onStart={() => void finish()} />
+                ) : (
                     <TrialStep
                         offered={onOffer}
-                        gone={noTrial}
+                        gone={!covered && noTrial}
                         articleCount={articleCount}
                         onStarted={trialStarted}
                         onBack={onBack}
-                        onDone={onDone}
+                        onDone={covered ? stay : onDone}
                         tapped={tapped}
                     />
-                ) : (
-                    <EndingStep onStart={() => void finish()} />
                 )}
                 {strip}
             </View>
