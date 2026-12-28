@@ -100,9 +100,10 @@ export function listEndClearance(os: string, insetsBottom: number): number {
   return tabBarClearance(os, insetsBottom) + LIST_END_RESERVE;
 }
 
-/** `listEndClearance`, on the measured overlap (`useTabBarClearance`), plus setup's card while it is up. */
+/** `listEndClearance`, on the measured overlap (`useTabBarClearance`). In setup the card stands in the Mera
+ *  button's place, so its room replaces the button's. */
 export function useListEndClearance(): number {
-  return useTabBarClearance() + LIST_END_RESERVE + useSetupCardRoom();
+  return useTabBarClearance() + (useSetupCardRoom() || LIST_END_RESERVE);
 }
 
 /** The Mera button's bottom offset inside a tab (its parent ends where the

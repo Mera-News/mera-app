@@ -207,7 +207,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
                             onSave={inSetup ? () => void saveInSetup() : undefined}
                         />
                     </View>
-                    <Box style={{ minHeight: 24 }}>{inSetup ? null : saveStatusLine()}</Box>
+                    <Box style={{ minHeight: inSetup ? 5 : 24 }}>{inSetup ? null : saveStatusLine()}</Box>
                 </VStack>
             ) : null}
         </ScrollView>

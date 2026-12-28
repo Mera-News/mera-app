@@ -21,7 +21,7 @@ import SetupHost from '@/components/custom/setup/SetupHost';
 import { activeHolds } from '@/lib/app-restart';
 import { deleteSetting } from '@/lib/database/services/setting-service';
 import { setCurrentPathname } from '@/lib/nav-state';
-import { reportTabBarTop, useListEndClearance } from '@/lib/navigation/tab-bar';
+import { LIST_END_RESERVE, reportTabBarTop, useListEndClearance } from '@/lib/navigation/tab-bar';
 import { noticePendingUpdate, useOpenUpdateNotes } from '@/lib/ota-notice';
 import { beginSetup, endSetup, reportSetupBand, reportSetupCardHeight, setSetupStep } from '@/lib/setup/setup-store';
 import { __resetSplashHoldForTests, isStartScreen, SplashReleaser } from '@/lib/splash-hold';
@@ -305,12 +305,12 @@ it('restarts are held by the host, and free after', async () => {
     await waitFor(() => expect(activeHolds('language')).not.toContain('setup'));
 });
 
-it('a list leaves room for the card while setup is on', async () => {
+it("a list leaves room for the card, not for the Mera button too, while setup is on", async () => {
     const hook = await renderHook(() => useListEndClearance());
     const free = hook.result.current;
     await begin();
     await act(async () => reportSetupCardHeight(200));
-    expect(hook.result.current).toBe(free + 224);
+    expect(hook.result.current).toBe(free - LIST_END_RESERVE + 224);
     await end();
     expect(hook.result.current).toBe(free);
 });
