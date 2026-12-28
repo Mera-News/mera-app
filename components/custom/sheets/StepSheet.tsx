@@ -8,11 +8,13 @@
 // is one full-width Continue. The sheet leaves when setup moves to another question.
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
 import SetupCard from '@/components/custom/setup/SetupCard';
+import SetupRay from '@/components/custom/setup/SetupRay';
 import { useSetupAdded } from '@/components/custom/setup/use-setup-added';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
 import { useSetupCardRoom, useSetupOn, useSetupStep } from '@/lib/setup/setup-store';
@@ -57,7 +59,9 @@ export default function StepSheet({
 
     const ready = !!action?.enabled;
     const footer = !ready ? null : inSetup ? (
-        <SheetButton kind="fill" tall label={t('onboarding.v2.top.continue')} onPress={() => action.onPress()} testID={`${testID}-continue`} />
+        <SetupRay on style={styles.alone}>
+            <SheetButton kind="fill" tall label={t('onboarding.v2.top.continue')} onPress={() => action.onPress()} testID={`${testID}-continue`} />
+        </SetupRay>
     ) : (
         <>
             <SheetButton kind="ghost" icon={action.cancelCloses ? undefined : 'back'} label={t('common.cancel')} onPress={() => action.onCancel?.()} testID={`${testID}-cancel`} />
@@ -82,3 +86,8 @@ function OpeningCard({ onShow }: { onShow: (shown: boolean) => void }) {
     }, [first, onShow]);
     return first === 0 ? <SetupCard inSheet /> : null;
 }
+
+const styles = StyleSheet.create({
+    // A row, so the button's own flex is its width.
+    alone: { flex: 1, flexDirection: 'row' },
+});

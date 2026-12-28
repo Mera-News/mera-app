@@ -2,11 +2,11 @@
 import React from 'react';
 import { Dimensions, StyleSheet } from 'react-native';
 import * as Reanimated from 'react-native-reanimated';
-import { fireEvent, render, screen, within } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import EndingStep from '@/components/custom/onboarding/steps/EndingStep';
 import i18n from '@/lib/i18n';
-import { initI18nEn } from '@/test/helpers';
+import { initI18nEn, useFakeClock } from '@/test/helpers';
 import * as motionGate from '@/lib/motion-gate';
 
 const ITEMS = {
@@ -94,4 +94,18 @@ it('with Reduce Motion is finished on the first frame, and every part reads the 
         const read = Object.values((updater as { __closure?: object }).__closure ?? {});
         expect(read.some((v) => typeof (v as { get?: unknown })?.get === 'function')).toBe(true);
     }
+});
+
+it.each([
+    [true, 'setup-ray', 3600],
+    [false, 'setup-ray-still', 600],
+])('lights Start reading once the page is there (motion %s)', async (moves, light, at) => {
+    useFakeClock('2026-12-28T12:00:00Z');
+    motion.mockReturnValue(moves);
+    await render(<EndingStep onStart={jest.fn()} />);
+    await fireEvent(screen.getByTestId('setup-ending-start').parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 362, height: 52 } } });
+    await act(() => jest.advanceTimersByTimeAsync(at - 1));
+    expect(screen.queryByTestId(light, hidden)).toBeNull();
+    await act(() => jest.advanceTimersByTimeAsync(1));
+    expect(screen.getByTestId(light, hidden)).toBeTruthy();
 });

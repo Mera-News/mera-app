@@ -49,6 +49,9 @@ export function setSetupStep(step: SetupStep): void {
 /** The host only. */
 export const useSetupHoles = (): Readonly<Record<string, SetupHole>> => useStore((s) => s.holes);
 
+/** Something on the screen is the next thing to use: the ray waits. */
+export const useSetupNextLit = (): boolean => useStore((s) => Object.values(s.holes).some((h) => h.level === 'next'));
+
 const SIDES = ['x', 'y', 'w', 'h', 'r', 'level'] as const;
 
 /** `name` tells the things of one question apart; null closes the hole. */

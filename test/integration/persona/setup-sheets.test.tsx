@@ -243,6 +243,9 @@ describe('the fact sheet', () => {
             expect([words, (await screen.findByText(words, hidden)).props.maxFontSizeMultiplier]).toEqual([words, 1.4]);
         }
         expect(useAppSheet.getState().closing).toBe(false);
+        // The way on is lit at once.
+        await fireEvent(button.parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 362, height: 52 } } });
+        expect(query('setup-ray') ?? query('setup-ray-still')).toBeTruthy();
         await press('sheet-fact-continue');
         await closed();
         expect(await statements()).toEqual(['Zebra keeps bees']);

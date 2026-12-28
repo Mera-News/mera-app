@@ -13,14 +13,24 @@ import { useOnboardingDirection } from '@/components/custom/onboarding/flow/dire
 import { dotCount, dotNumber } from '@/components/custom/onboarding/flow/onboarding-step';
 import { useKeyboardHeight } from '@/components/custom/onboarding/flow/use-keyboard-up';
 import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
+import { useAppSheet } from '@/components/custom/sheets/sheet-store';
 import { Appear } from '@/components/ui/appear';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { TAB_BAR_HEIGHT, useTabBarTop } from '@/lib/navigation/tab-bar';
-import { continueSetup, reportSetupCardHeight, useSetupAsked, useSetupStep, type SetupStep } from '@/lib/setup/setup-store';
+import {
+    continueSetup,
+    reportSetupCardHeight,
+    useSetupAsked,
+    useSetupBubble,
+    useSetupNextLit,
+    useSetupStep,
+    type SetupStep,
+} from '@/lib/setup/setup-store';
 import { trialOnOffer, useServerTrialOffer } from '@/lib/subscription/trial';
 import { useMeraAi } from '@/lib/subscription/use-mera-ai';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
+import SetupRay from './SetupRay';
 import { useSetupLook, type SetupTone } from './setup-look';
 import { useSetupAdded } from './use-setup-added';
 
@@ -39,6 +49,8 @@ const WORDS = {
 const TAB_OF: Partial<Record<SetupStep, TabId>> = { live: 'world', trust: 'world', follow: 'stories', facts: 'feed', feed: 'feed', notifications: 'you' };
 
 const FADE_MS = 200;
+/** From the green, or a question that starts with the ray, to the ray. */
+const RAY_WAIT_MS = 600;
 const GAP = 12;
 const SIDE = 14;
 const PAD = 20;
@@ -68,6 +80,30 @@ function Tones({ tone, children }: { tone: SetupTone; children: (tone: SetupTone
             {children(layer.tone)}
         </Animated.View>
     ));
+}
+
+/** Whether the ray runs round Continue: once nothing else is next, a moment after the card has said so, and as
+ *  the bubble goes. A new question starts it anew. */
+function useRayOn(step: SetupStep | null, may: boolean): boolean {
+    const bubble = useSetupBubble() !== null;
+    const next = useSetupNextLit();
+    const sheet = useAppSheet((s) => s.sheet) !== null;
+    const ready = may && !bubble && !next && !sheet;
+    const [ran, setRan] = useState<SetupStep | null>(null);
+    const bubbled = useRef(false);
+    useEffect(() => {
+        if (bubble) bubbled.current = true;
+    }, [bubble]);
+    useEffect(() => {
+        if (!ready) return undefined;
+        const timer = setTimeout(() => setRan(step), bubbled.current ? FADE_MS : RAY_WAIT_MS);
+        bubbled.current = false;
+        return () => {
+            clearTimeout(timer);
+            setRan(null);
+        };
+    }, [ready, step]);
+    return ready && ran === step;
 }
 
 /** The questions done and this one, filled from the reading side. */
@@ -123,6 +159,7 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                 ? t(words.skip)
                 : t(words.ask).replace('{blank}', '').trim();
     const tone: SetupTone = added && words?.added ? 'green' : asked && words?.skip ? 'crimson' : 'blue';
+    const ray = useRayOn(step, !inSheet && keyboard === 0 && (step === 'feed' || tone === 'green'));
     const shown = step !== null && added !== null && keyboard === 0;
     const tight = !TALL.test(line);
     const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -198,11 +235,13 @@ export default function SetupCard({ inSheet = false }: { inSheet?: boolean }): R
                     <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.more, tight && styles.moreTight, { color: colors.ink2 }, dir.text]}>{t('onboarding.v2.card.profileMore')}</Text>
                 ) : null}
             </ScrollView>
-            <Pressable onPress={continueSetup} accessibilityRole="button" style={[styles.button, { backgroundColor: colors.accent }]} testID="setup-continue">
-                <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: colors.onAccent }]}>
-                    {t(step === 'ending' ? 'onboarding.v2.ending.start' : 'onboarding.v2.top.continue')}
-                </Text>
-            </Pressable>
+            <SetupRay on={ray}>
+                <Pressable onPress={continueSetup} accessibilityRole="button" style={[styles.button, { backgroundColor: colors.accent }]} testID="setup-continue">
+                    <Text maxFontSizeMultiplier={SHEET_MAX_SCALE} style={[styles.label, { color: colors.onAccent }]}>
+                        {t(step === 'ending' ? 'onboarding.v2.ending.start' : 'onboarding.v2.top.continue')}
+                    </Text>
+                </Pressable>
+            </SetupRay>
             {(added > 0 || step === 'feed') && !inSheet && tab ? (
                 <View style={[styles.arrow, { left: arrowLeft, backgroundColor: colors.surfaceRaised, borderColor: edge }]} testID="setup-card-arrow" />
             ) : null}

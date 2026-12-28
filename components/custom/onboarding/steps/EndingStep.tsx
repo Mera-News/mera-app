@@ -11,6 +11,7 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { TrialButton } from '@/components/custom/for-you/locked/trial-offer';
 import { Cue, useCueClock } from '@/components/custom/setup-light/cue';
 import SetupLightStill from '@/components/custom/setup-light/SetupLightStill';
+import SetupRay from '@/components/custom/setup/SetupRay';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -28,6 +29,8 @@ const ITEMS = [
 ] as const;
 const TITLE_FROM = 2100;
 const ITEMS_FROM = [2600, 2800, 3000];
+/** After the page is there. */
+const RAY_WAIT_MS = 600;
 
 export default function EndingStep({ onStart }: { onStart: () => void }) {
     const { t } = useTranslation();
@@ -45,6 +48,12 @@ export default function EndingStep({ onStart }: { onStart: () => void }) {
             const tag = title.current && findNodeHandle(title.current);
             if (tag) AccessibilityInfo.setAccessibilityFocus(tag);
         }, motion ? TITLE_FROM + 100 : 100);
+        return () => clearTimeout(timer);
+    }, [motion]);
+
+    const [ray, setRay] = useState(false);
+    useEffect(() => {
+        const timer = setTimeout(() => setRay(true), RAY_WAIT_MS + (motion ? ITEMS_FROM[2] : 0));
         return () => clearTimeout(timer);
     }, [motion]);
 
@@ -116,7 +125,9 @@ export default function EndingStep({ onStart }: { onStart: () => void }) {
                 </View>
             </ScrollView>
             <View style={[styles.button, { paddingBottom: insets.bottom + 16 }]}>
-                <TrialButton testID="setup-ending-start" label={t('onboarding.v2.ending.start')} onPress={onStart} />
+                <SetupRay on={ray}>
+                    <TrialButton testID="setup-ending-start" label={t('onboarding.v2.ending.start')} onPress={onStart} />
+                </SetupRay>
             </View>
         </View>
     );
