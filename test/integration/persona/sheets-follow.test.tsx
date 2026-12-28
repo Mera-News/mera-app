@@ -120,7 +120,7 @@ describe('Follow a story', () => {
     it('offers today’s hottest stories; a tap follows with no onboarding slot and stays open on "Following"', async () => {
         await render(tree());
         await openSheet(openFollowSheet);
-        expect(await screen.findByText('I want to follow', { includeHiddenElements: true })).toBeTruthy();
+        expect(await screen.findByText('Follow a story', { includeHiddenElements: true })).toBeTruthy();
         expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBeUndefined();
         const row = await screen.findByTestId('onboarding-follow-hot-0');
         expect(row.props.accessibilityLabel).toMatch(/^Strike at Rotterdam port/);

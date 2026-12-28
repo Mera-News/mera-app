@@ -29,18 +29,22 @@ export interface TallSheetProps {
     footerTop?: React.ReactNode;
     /** At the bottom at its natural height, no scrolling body. */
     short?: boolean;
+    /** Over the sheet, at its own place in the window (setup's card). */
+    overlay?: React.ReactNode;
+    /** The room the body leaves under its last line for the overlay. */
+    overlayRoom?: number;
     testID: string;
     children: React.ReactNode;
 }
 
-export default function TallSheet({ visible, onClose, onClosed, footer, footerTop, short, testID, children }: TallSheetProps) {
+export default function TallSheet({ visible, onClose, onClosed, footer, footerTop, short, overlay, overlayRoom, testID, children }: TallSheetProps) {
     const styles = useStyles();
     // With no buttons the body itself runs to the screen's bottom edge and its content rests where it did.
     const edge = useSheetBottomPadding();
     const bleeds = !footer && !footerTop;
-    const bodyEnd = bleeds ? BODY_END + edge : BODY_END;
+    const bodyEnd = overlayRoom || (bleeds ? BODY_END + edge : BODY_END);
     return (
-        <BottomSheet open={visible} onClose={onClose} onClosed={onClosed} fullHeight={!short} avoidKeyboard dragHandleOnly testID={testID}>
+        <BottomSheet open={visible} onClose={onClose} onClosed={onClosed} fullHeight={!short} avoidKeyboard dragHandleOnly overlay={overlay} testID={testID}>
             {short ? (
                 // A short sheet's content already has the kit's 20pt sides.
                 <View>{children}</View>

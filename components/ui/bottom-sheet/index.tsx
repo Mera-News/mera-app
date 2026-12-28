@@ -53,6 +53,8 @@ export interface BottomSheetProps {
     /** Draw a grab bar in the top strip and dismiss by dragging that strip. A body that scrolls uses
      *  `BottomSheetScrollView`, which also pulls the sheet down once its content is at the top. */
     dragHandleOnly?: boolean;
+    /** Drawn over the sheet in the Modal's window, which it fills: it keeps its place while the sheet moves. */
+    overlay?: React.ReactNode;
 }
 
 /** Sheet board: edge to edge, top corners only, 20pt content sides. */
@@ -183,7 +185,7 @@ export function BottomSheetScrollView({ onContentSizeChange, ...props }: ScrollV
  * Content does not scroll for you: wrap a long body in a ScrollView with a
  * max height.
  */
-export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLabel, fullHeight, avoidKeyboard, dragHandleOnly }: BottomSheetProps) {
+export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLabel, fullHeight, avoidKeyboard, dragHandleOnly, overlay }: BottomSheetProps) {
     useRestartHold(open, 'overlay:sheet', 'auto');
     const { t } = useTranslation();
     const colors = useColors();
@@ -349,7 +351,8 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
     const sheet = (
         <Animated.View
             testID={testID}
-            accessibilityViewIsModal
+            // It would hide the overlay from VoiceOver; the Modal already keeps focus in its own window.
+            accessibilityViewIsModal={!overlay}
             onLayout={() => setLaidOut(true)}
             style={[fullHeight && { height: windowHeight - insets.top - FULL_HEIGHT_TOP_GAP }, sheetStyle]}
         >
@@ -405,6 +408,7 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
                     testID={testID ? `${testID}-scrim` : undefined}
                 />
                 {dragHandleOnly ? sheet : <GestureDetector gesture={pan}>{sheet}</GestureDetector>}
+                {overlay}
             </GestureHandlerRootView>
         </Modal>
     );

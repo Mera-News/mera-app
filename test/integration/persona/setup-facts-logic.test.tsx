@@ -1,16 +1,14 @@
-// Setup's facts page without the page: how Mera's readings become a save, the home fact written one call
-// at a time, the settings row that remembers the open fact, and the "Did you mean" box. The model call is
+// Setup's facts sheet without the sheet: how Mera's readings become a save, the home fact written one call
+// at a time, and the "Did you mean" box. The model call is
 // faked at flow/deps; the database, the home writer and its commit are real.
 import React from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
 
 import { useFactReadings, factCommit, suggestionOf } from '@/components/custom/onboarding/flow/use-fact-readings';
-import { clearSetupFacts, readSetupFacts, writeSetupFacts, type SetupFactsRow } from '@/components/custom/onboarding/flow/setup-facts-row';
 import DidYouMean from '@/components/custom/onboarding/parts/DidYouMean';
 import { upsertLocation } from '@/lib/database/services/location-service';
 import { addFact, getFacts } from '@/lib/database/services/fact-service';
-import { setSetting } from '@/lib/database/services/setting-service';
 import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
@@ -190,40 +188,12 @@ describe('the home fact', () => {
     });
 });
 
-describe('the row for the open fact', () => {
-    const row: SetupFactsRow = {
-        open: { id: 'fact-1', stage: 'news', created: true, words: 'i keep bees', skillId: 'topics/hobby', home: { statement: 'Lives in Netherlands', attribute: CANONICAL_LOCATION_KEY } },
-    };
-    const empty = { open: null };
-
-    it('reads back what was written, and clears', async () => {
-        expect(await readSetupFacts()).toEqual(empty);
-        await writeSetupFacts(row);
-        expect(await readSetupFacts()).toEqual(row);
-        await clearSetupFacts();
-        expect(await readSetupFacts()).toEqual(empty);
-    });
-
-    it('a bad row reads as empty', async () => {
-        for (const bad of ['{i keep bees', 'null', '[]', '{"draft":"a"}', '{"open":{"id":"a","stage":"x"}}']) {
-            await setSetting('onboarding_facts', bad);
-            expect(await readSetupFacts()).toEqual(empty);
-        }
-    });
-});
-
 it('no typed words reach a log', async () => {
     const spies = (['debug', 'info', 'warn', 'error', 'captureException', 'captureMessage'] as const).map((m) => jest.spyOn(logger, m));
     mockClean.mockRejectedValue(new Error('down'));
     const hook = await renderHook(() => useFactReadings({ text: 'i keep bees', asking: true, now: 'i keep bees', country: 'NL', facts: [] }));
     await waitFor(() => expect(mockClean).toHaveBeenCalled());
     factCommit(hook.result.current, hook.result.current.saveAs);
-    await setSetting('onboarding_facts', '{i keep bees');
-    await readSetupFacts();
-    const write = jest.spyOn(require('@/lib/database/index').default, 'write').mockRejectedValue(new Error('i keep bees'));
-    await writeSetupFacts({ open: { id: 'a', stage: 'topics', created: true, words: 'i keep bees', home: null } });
-    await clearSetupFacts();
-    write.mockRestore();
     expect(JSON.stringify(spies.flatMap((s) => s.mock.calls))).not.toContain('bees');
 });
 

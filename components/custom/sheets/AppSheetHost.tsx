@@ -3,15 +3,17 @@
 // Follow this story from an article, and a Trending now story (previewed with Cancel and Done; a close
 // without Done is its Cancel, through dismissAppSheet). The store is cleared once the sheet has gone, never on close,
 // so a reopen waits for the Modal to leave. The article sheet's "Something else?" turns it into Follow a
-// story, in the same sheet.
+// story, in the same sheet. In setup the fact sheet is SetupFacts and a follow closes the sheet on its own.
 import React, { useState } from 'react';
 
 import FactsStep from '@/components/custom/onboarding/steps/FactsStep';
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
+import SetupFacts from '@/components/custom/onboarding/steps/SetupFacts';
 import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 import { useAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import { useOnboardingCounts } from '@/components/custom/onboarding/flow/deps';
 import type { OnboardingCounts } from '@/components/custom/onboarding/flow/onboarding-step';
+import { useSetupOn } from '@/lib/setup/setup-store';
 
 import FollowArticleSheet from './FollowArticleSheet';
 import FollowTrendingSheet from './FollowTrendingSheet';
@@ -34,6 +36,7 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
     const counts = useOnboardingCounts();
     // The article sheet's "Something else?": from then on the sheet is the free-text follow.
     const [ownWords, setOwnWords] = useState(false);
+    const inSetup = useSetupOn();
     const testID =
         sheet.kind === 'fact'
             ? 'sheet-fact'
@@ -45,11 +48,15 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
     return (
         <StepSheet visible={visible} onClose={dismissAppSheet} onClosed={clearAppSheet} testID={testID}>
             {!counts ? null : sheet.kind === 'fact' ? (
-                    <FactsStep host="sheet" nth={1} counts={counts} onDone={openAboutYouAfterSheet} />
+                    inSetup ? (
+                        <SetupFacts counts={counts} onDone={closeAppSheet} />
+                    ) : (
+                        <FactsStep host="sheet" nth={1} counts={counts} onDone={openAboutYouAfterSheet} />
+                    )
                 ) : sheet.kind === 'follow-trending' ? (
                     <FollowTrendingSheet label={sheet.label} search={sheet.search} />
                 ) : sheet.kind === 'follow' || ownWords ? (
-                    <FollowSheetStep counts={counts} autoFocus={ownWords} />
+                    <FollowSheetStep counts={counts} autoFocus={ownWords} closeOnFollow={inSetup} />
                 ) : (
                     <FollowArticleSheet
                         subject={sheet.subject}
@@ -62,7 +69,7 @@ function OpenSheet({ sheet, visible }: { sheet: AppSheet; visible: boolean }) {
     );
 }
 
-function FollowSheetStep({ counts, autoFocus }: { counts: OnboardingCounts; autoFocus?: boolean }) {
+function FollowSheetStep({ counts, autoFocus, closeOnFollow }: { counts: OnboardingCounts; autoFocus?: boolean; closeOnFollow: boolean }) {
     const hotTopics = useAppHotTopics(counts.country);
-    return <FollowStep counts={counts} hotTopics={hotTopics} onDone={closeAppSheet} autoFocus={autoFocus} />;
+    return <FollowStep counts={counts} hotTopics={hotTopics} onDone={closeAppSheet} autoFocus={autoFocus} closeOnFollow={closeOnFollow} />;
 }

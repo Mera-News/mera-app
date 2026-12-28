@@ -8,12 +8,15 @@
 // screen-reader action all ask on the gluestack ConfirmDialog first. One AI line under the
 // rows says whether every title is AI-written or only some (owner default F2: never claim all
 // unless true).
+//
+// In setup the page opens nothing: "+ Follow a story" and each row's ⊘ work, and there is no Trending and no
+// link out.
 
 import AiDisclosureCaption from '@/components/custom/AiDisclosureCaption';
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import PressableCard from '@/components/custom/cards/PressableCard';
 import AddRow from '@/components/custom/for-you/AddRow';
-import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
+import { useReportSetupBand } from '@/components/custom/setup/use-setup-band';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import { useTrendingNow, useTrendingThisYear } from '@/components/custom/onboarding/flow/hot-topics';
 import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
@@ -23,6 +26,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Text } from '@/components/ui/text';
 import type TrackedStoryModel from '@/lib/database/models/TrackedStory';
 import { hapticLight } from '@/lib/haptics';
+import { useSetupOn, useSetupStep } from '@/lib/setup/setup-store';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { storiesNotTrending } from '@/lib/onboarding-data/hot-topics';
 import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
@@ -46,18 +50,16 @@ interface TrackedStoriesScreenProps {
     readonly headerHeight?: number;
     /** False while this is not the visible page of the focused Stories tab. */
     readonly active?: boolean;
-    /** Setup's picture of the page: with a story followed, Trending now is left off. */
-    readonly inSetup?: boolean;
 }
 
 const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     scrollHandler,
     headerHeight = 0,
     active = true,
-    inSetup = false,
 }) => {
     const { t } = useTranslation();
-    const dir = useOnboardingDirection();
+    const inSetup = useSetupOn();
+    const step = useSetupStep();
     useEffect(() => {
         if (active) void markStoriesOpened();
     }, [active]);
@@ -81,21 +83,28 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     } = useTrackedStoriesScreen();
     // The country Trending asks about, as the Follow a story sheet does: null until read.
     const counts = useOnboardingCounts();
+    // Setup dims all but the add row while this question has no story: from the read count, never the list
+    // that starts empty.
+    const band = useReportSetupBand(active && step === 'follow' && counts?.follows === 0);
 
     const renderItem: ListRenderItem<TrackedStoryModel> = useCallback(
         ({ item }) => (
             <FollowedStoryCard
                 story={item}
                 showCount
-                onPress={() => openTimeline(item)}
-                onLongPress={() => {
-                    hapticLight();
-                    setMenuTarget(item);
-                }}
+                onPress={inSetup ? undefined : () => openTimeline(item)}
+                onLongPress={
+                    inSetup
+                        ? undefined
+                        : () => {
+                              hapticLight();
+                              setMenuTarget(item);
+                          }
+                }
                 onRemove={() => setConfirmTarget(item)}
             />
         ),
-        [openTimeline, setMenuTarget, setConfirmTarget],
+        [inSetup, openTimeline, setMenuTarget, setConfirmTarget],
     );
 
     const keyExtractor = useCallback((item: TrackedStoryModel) => item.id, []);
@@ -109,8 +118,8 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                 renderItem={renderItem}
                 keyExtractor={keyExtractor}
                 ListHeaderComponent={
-                    <View style={{ marginBottom: 12 }}>
-                        <AddRow label={t('meraHints.stories.follow')} onPress={openFollowSheet} testID="stories-follow-story" direction={inSetup ? dir.row : undefined} />
+                    <View style={{ marginBottom: 12 }} {...band} collapsable={false}>
+                        <AddRow label={t('meraHints.stories.follow')} onPress={openFollowSheet} testID="stories-follow-story" />
                     </View>
                 }
                 ListEmptyComponent={
@@ -119,11 +128,11 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                             animationId="following-what-it-is"
                             title={t('trackedStories.emptyTitle')}
                             body={t('trackedStories.emptyBodyMera')}
-                            action={{
-                                label: t('trackedStories.learnAbout'),
-                                onPress: () => openTutorial('following'),
-                                testID: 'tracked-stories-learn',
-                            }}
+                            action={
+                                inSetup
+                                    ? undefined
+                                    : { label: t('trackedStories.learnAbout'), onPress: () => openTutorial('following'), testID: 'tracked-stories-learn' }
+                            }
                             testID="tracked-stories-empty"
                         />
                     </View>
@@ -136,10 +145,9 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                             </View>
                         ) : null}
                         {/* Mounted once the country is read, so it never asks without one first. */}
-                        {counts ? (
+                        {counts && !inSetup ? (
                             <Trending
                                 country={counts.country}
-                                hideNow={inSetup && stories.length > 0}
                                 isFollowed={isTrendingFollowed}
                                 onFollow={followTrending}
                             />
@@ -200,7 +208,6 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
 
 interface TrendingProps {
     readonly country: string | null;
-    readonly hideNow: boolean;
     readonly isFollowed: (text: string) => boolean;
     readonly onFollow: (label: string, search: string) => void;
 }
@@ -208,25 +215,23 @@ interface TrendingProps {
 /** Trending now (today's most covered stories) and Trending this year (the long-running ones), without
  *  what is followed. A story in both shows in Trending now. The year's list waits until Trending now
  *  has settled, so it is never pushed down after it appears. */
-const Trending: React.FC<TrendingProps> = ({ country, hideNow, isFollowed, onFollow }) => {
+const Trending: React.FC<TrendingProps> = ({ country, isFollowed, onFollow }) => {
     const { t } = useTranslation();
     const { rows: today, settled } = useTrendingNow(country);
     const year = useTrendingThisYear(country);
     return (
         <>
-            {hideNow ? null : (
-                <TrendingRows
-                    title={t('trackedStories.trendingNow')}
-                    id="trending"
-                    rows={today.filter((label) => !isFollowed(label)).map((label) => ({ name: label, searchText: label }))}
-                    onFollow={onFollow}
-                />
-            )}
+            <TrendingRows
+                title={t('trackedStories.trendingNow')}
+                id="trending"
+                rows={today.filter((label) => !isFollowed(label)).map((label) => ({ name: label, searchText: label }))}
+                onFollow={onFollow}
+            />
             {settled ? (
                 <TrendingRows
                     title={t('trackedStories.trendingThisYear')}
                     id="year"
-                    rows={storiesNotTrending(year, hideNow ? [] : today).filter((s) => !isFollowed(s.name) && !isFollowed(s.searchText))}
+                    rows={storiesNotTrending(year, today).filter((s) => !isFollowed(s.name) && !isFollowed(s.searchText))}
                     onFollow={onFollow}
                 />
             ) : null}

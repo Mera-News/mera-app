@@ -9,6 +9,7 @@
 //   PICKED    a tap follows the story at once, and the blank gives way to "Following <story>" with the
 //             story's news (SheetFollowed). The sheet's Cancel unfollows it and goes back to the rows the
 //             pick came from, with the words as they were.
+// With `closeOnFollow` (setup) there is no PICKED page: a saved or already followed pick calls `onDone`.
 import React, { useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -31,9 +32,10 @@ type Stage = 'pick' | 'picked';
 type FollowStepProps = Pick<StepProps, 'counts' | 'onDone' | 'hotTopics'> & {
   /** Focus the blank at once (the article sheet's "Something else?" opens this step). */
   autoFocus?: boolean;
+  closeOnFollow?: boolean;
 };
 
-export default function FollowStep({ counts, onDone, hotTopics, autoFocus }: FollowStepProps) {
+export default function FollowStep({ counts, onDone, hotTopics, autoFocus, closeOnFollow }: FollowStepProps) {
   const { t } = useTranslation();
   const stored = useStoredFollows();
   const [stage, setStage] = useState<Stage>('pick');
@@ -53,6 +55,7 @@ export default function FollowStep({ counts, onDone, hotTopics, autoFocus }: Fol
       const result = await followOnboardingStory({ label: choice.label, searchText: choice.search });
       if (result === 'skipped') throw new Error('follow skipped');
       setOutcome(result);
+      if (closeOnFollow) onDone();
     } catch (error) {
       logger.warn('[sheets] follow not saved', { error: String(error) });
       toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');
@@ -79,7 +82,7 @@ export default function FollowStep({ counts, onDone, hotTopics, autoFocus }: Fol
   };
   useCloseOnBack(stage !== 'pick', () => setStage('pick'));
 
-  const ready = stage === 'picked' && !!chosen && !saving;
+  const ready = !closeOnFollow && stage === 'picked' && !!chosen && !saving;
   // The sheet's Cancel: one step back, so the follow just made goes too (a story followed before stays).
   const cancel = async () => {
     if (!chosen) return;
@@ -104,7 +107,7 @@ export default function FollowStep({ counts, onDone, hotTopics, autoFocus }: Fol
 
   const rows = useFollowRows({ country: counts.country, value, open: stage === 'pick', stored, hotTopics, onPick: pick });
 
-  if (stage === 'picked' && chosen && !saving) {
+  if (!closeOnFollow && stage === 'picked' && chosen && !saving) {
     return outcome === 'already' ? (
       <SheetAlreadyFollowing search={chosen.search} testID="sheet-follow-already" />
     ) : (
