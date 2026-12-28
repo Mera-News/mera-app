@@ -34,6 +34,7 @@ jest.mock('@/components/custom/onboarding/mark/LoadingMark', () => {
     const { View } = jest.requireActual('react-native');
     return { __esModule: true, default: () => <View testID="setup-loading" /> };
 });
+const mockTrialDone: { current: (() => void) | null } = { current: null };
 type MockTrialProps = { offered: boolean; gone: boolean; onDone: () => void; onBack: () => void; onStarted: () => void; tapped: () => boolean };
 jest.mock('@/components/custom/onboarding/steps/TrialStep', () => {
     const R = jest.requireActual('react');
@@ -41,6 +42,8 @@ jest.mock('@/components/custom/onboarding/steps/TrialStep', () => {
     return {
         __esModule: true,
         default: function TrialStep({ offered, gone, onDone, onBack, onStarted, tapped }: MockTrialProps) {
+            // The one it opened with: a second call can come from before the page redrew.
+            R.useState(() => (mockTrialDone.current = onDone));
             R.useEffect(() => {
                 if (gone) onDone();
             }, [gone, onDone]);
@@ -295,6 +298,20 @@ it('an accepted Try leads to Profile even while the plan still reads Free', asyn
     await screen.findByTestId('fake-trial');
     await press('fake-trial-try');
     await on('facts');
+    await settle();
+    expect(line()).toBe(words(ASK.facts));
+});
+
+it('the Mera AI page saying twice that it is done goes on by one question', async () => {
+    plan('individual');
+    await open('trial');
+    await screen.findByTestId('fake-trial');
+    const done = mockTrialDone.current!;
+    await act(async () => done());
+    await on('facts');
+    await settle();
+    await act(async () => done());
+    await sheetGone();
     await settle();
     expect(line()).toBe(words(ASK.facts));
 });

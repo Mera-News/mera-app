@@ -62,6 +62,8 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
     const clock = useCueClock();
     const { busy, noticeText, start } = useTrialStart();
     const pressed = useRef(false);
+    // `busy` arrives with the next render: a second tap before it must not start again.
+    const starting = useRef(false);
     // A start that ran out of time may still succeed: then the page goes on, unless the reader tapped again.
     const late = useRef(false);
     const meraAi = useMeraAi();
@@ -87,11 +89,13 @@ export default function TrialStep({ offered, gone, articleCount, onBack, onDone,
     }, [meraAi, onDone, onStarted]);
 
     const onTry = async () => {
-        if (busy) return;
+        if (starting.current) return;
+        starting.current = true;
         pressed.current = true;
         setTried(true);
         late.current = false;
         const result = await start();
+        starting.current = false;
         // Noted even if the reader has gone on: the page is not for them again.
         if (result === 'started') onStarted();
         if (!mounted.current) return;

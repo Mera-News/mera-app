@@ -346,11 +346,16 @@ function Setup({ userId }: { userId: string }) {
         return back();
     };
 
+    // The Mera AI page can say twice that it is done; only the first may move, or a question is skipped.
+    const trialDone = () => {
+        if (step === 'trial') advance();
+    };
+
     // The latest closures for handlers that outlive a render. A layout effect, so a child's effect (the
     // trial page leaving by itself) already finds this render's.
-    const latest = useRef({ advance, back, hardwareBack });
+    const latest = useRef({ advance, back, hardwareBack, trialDone });
     useLayoutEffect(() => {
-        latest.current = { advance, back, hardwareBack };
+        latest.current = { advance, back, hardwareBack, trialDone };
         setSetupHandlers({
             onContinue: () => {
                 if (!tapped()) return;
@@ -390,7 +395,7 @@ function Setup({ userId }: { userId: string }) {
         return () => clearTimeout(timer);
     }, [covered, arrived]);
 
-    const onDone = useCallback(() => latest.current.advance(), []);
+    const onDone = useCallback(() => latest.current.trialDone(), []);
     const onBack = useCallback(() => void latest.current.back(), []);
     const edgeSwipe = useMemo(
         () =>
