@@ -5,6 +5,7 @@ import React from 'react';
 import { graphql, HttpResponse, initI18nEn, server } from '@/test/helpers';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
+import { PageTapsOffContext } from '@/components/custom/nav/page-active';
 import { PlaceArticleList } from '@/components/custom/explore/PlaceArticleList';
 import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
 
@@ -137,6 +138,18 @@ it('a town with nothing of its own says so, and pull to refresh still works', as
     expect(texts()).toEqual([EMPTY]);
     await pull();
     await screen.findByTestId('row-a');
+});
+
+it('with taps off on the page the news takes none, and the list itself still scrolls', async () => {
+    pages = [[['a', 'CITY']]];
+    await render(
+        <PageTapsOffContext.Provider value>
+            <PlaceArticleList place={hilversum} active headerHeight={0} bottomClearance={0} />
+        </PageTapsOffContext.Provider>,
+    );
+    await screen.findByTestId('row-a');
+    expect(list().props.contentContainerStyle.pointerEvents).toBe('none');
+    expect(list().props.pointerEvents).toBeUndefined();
 });
 
 it('an empty region says so too', async () => {

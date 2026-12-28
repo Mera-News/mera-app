@@ -79,9 +79,14 @@ jest.mock('@/lib/hooks/use-collapsible-header', () => {
 });
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn(), hapticSelection: jest.fn() }));
 jest.mock('@/lib/onboarding-data/background', () => ({ kickOnboardingFeedSync: jest.fn(), startOnboardingBackgroundWork: jest.fn() }));
-jest.mock('@/components/custom/explore/ScopeArticleList', () => () => null);
+jest.mock('@/components/custom/explore/ScopeArticleList', () => {
+    const R = jest.requireActual('react');
+    const { View } = jest.requireActual('react-native');
+    const TapsOff = () => <View testID="scope-list" tapsOff={R.useContext(jest.requireActual('@/components/custom/nav/page-active').PageTapsOffContext)} />;
+    return TapsOff;
+});
 jest.mock('@/components/custom/explore/PublicationArticleList', () => ({ __esModule: true, default: () => null, CountryLatestList: () => null }));
-jest.mock('@/components/custom/explore/PlaceArticleList', () => ({ PlaceArticleList: () => null }));
+jest.mock('@/components/custom/explore/PlaceArticleList', () => ({ PlaceArticleList: jest.requireMock('@/components/custom/explore/ScopeArticleList') }));
 jest.mock('@/components/custom/explore/PageSortChip', () => () => null);
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
 
@@ -130,6 +135,11 @@ const focus = () => act(async () => void fireEvent(field()!, 'focus'));
 const done = () => screen.queryByTestId('explore-add-done');
 const tip = () => screen.queryByTestId('explore-tip');
 const body = () => screen.getByTestId('world-pages-body', hidden).props;
+/** The news takes no taps, and nothing round it claims the touch: on iOS that would stop the list scrolling. */
+const onlyScrolls = () => {
+    expect(screen.getAllByTestId('scope-list', hidden)[0].props.tapsOff).toBe(true);
+    expect(Object.keys(body()).filter((k) => k.includes('Responder'))).toEqual([]);
+};
 const step = (to: Parameters<typeof setSetupStep>[0]) => act(async () => setSetupStep(to));
 const wait = (ms: number) => act(() => new Promise<void>((r) => setTimeout(r, ms)));
 /** Every testID on screen. */
@@ -229,10 +239,10 @@ it('Places opens on its field with the keyboard down, only that row bright, and 
     expect(chips()).toEqual(['world']);
     await waitFor(() => expect(band).toMatchObject({ height: 56 }));
     // A tap on an article opens nothing.
-    expect(body().onStartShouldSetResponderCapture()).toBe(true);
+    onlyScrolls();
     expect(body().accessibilityElementsHidden).toBe(true);
     expect(body().importantForAccessibility).toBe('no-hide-descendants');
-    await fireEvent(screen.getByTestId('world-pages-body', hidden), 'responderRelease');
+    await fireEvent(screen.getByTestId('world-pages-body', hidden), 'touchEnd');
     expect(field()).toBeTruthy();
     // Keyboard up: the check. Words: no dimming, and an x that empties them.
     await focus();
@@ -259,7 +269,7 @@ it('the first place writes the news country and town, and a second does not chan
     expect(screen.getByText('Tap here to add more places')).toBeTruthy();
     expect(screen.getByTestId('explore-add-rest')).toBeTruthy();
     // A tap on the news still opens nothing.
-    expect(body().onStartShouldSetResponderCapture()).toBe(true);
+    onlyScrolls();
     await wait(600);
     expect(screen.queryByTestId('explore-add-rest')).toBeNull();
 
@@ -300,7 +310,7 @@ it('a scroll of the news takes the tooltip away, a tap on it does not', async ()
     await open();
     await waitFor(() => expect(field()).toBeTruthy());
     await pickCountry('belg', 'BE');
-    await fireEvent(screen.getByTestId('world-pages-body', hidden), 'responderRelease');
+    await fireEvent(screen.getByTestId('world-pages-body', hidden), 'touchEnd');
     // The list at rest at its top.
     await act(async () => mockOnScroll?.(0));
     expect(tip()).toBeTruthy();

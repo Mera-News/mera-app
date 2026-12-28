@@ -4,6 +4,8 @@
 // Mocked: expo-router's Link (asChild contract, as world-search-publication.test.tsx).
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
+import { StyleSheet } from 'react-native';
+import { PageTapsOffContext } from '@/components/custom/nav/page-active';
 import ScopeArticleList from '@/components/custom/explore/ScopeArticleList';
 import { HUNG_LOAD_MS } from '@/components/custom/explore/useScopeArticleList';
 import { __resetExploreWindowSupport, __resetWorldTopicsSupport } from '@/lib/article-service';
@@ -105,6 +107,23 @@ describe('preview cards', () => {
     await pastLookup();
     expect(onPreviewPress).toHaveBeenCalledTimes(1);
     expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  // The test renderer drops a list's content style, so the style is read off the list.
+  it('with taps off on the page the news takes none, and the list itself still scrolls', async () => {
+    serve(articlesForCountry(null).slice(0, 1));
+    const ui = (off: boolean) => (
+      <PageTapsOffContext.Provider value={off}>
+        <ScopeArticleList scope={WORLD} />
+      </PageTapsOffContext.Provider>
+    );
+    const view = await render(ui(true));
+    await waitFor(() => expect(screen.getByTestId('compact-card-more', { includeHiddenElements: true })).toBeTruthy());
+    const list = () => screen.getByTestId('explore-list', { includeHiddenElements: true }).props;
+    expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('none');
+    expect(list().pointerEvents).toBeUndefined();
+    await view.rerender(ui(false));
+    expect(StyleSheet.flatten(list().contentContainerStyle).pointerEvents).toBe('auto');
   });
 
   it('preview off keeps the ••• and publisher buttons', async () => {

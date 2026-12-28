@@ -16,10 +16,11 @@ import { useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, StyleSheet, View, type ListRenderItem } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler } from 'react-native-reanimated';
+import { PageTapsOffContext } from '@/components/custom/nav/page-active';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET, PAGE_TITLE_GAP } from '@/components/custom/nav/page-registry';
 import { useScopeArticleList } from './useScopeArticleList';
 
@@ -200,6 +201,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
     const countryName = scope.kind === 'world' ? null : countryPillLabel(scope, appLanguage);
     const tabClearance = useTabBarClearance();
+    const tapsOff = useContext(PageTapsOffContext);
     const {
         isOnline,
         isConnected,
@@ -394,6 +396,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
                 // The tab bar once, then a tail (see useTabBarClearance).
                 paddingBottom: bottomClearance ?? tabClearance + 24,
                 flexGrow: 1,
+                pointerEvents: tapsOff ? 'none' : 'auto',
             }}
             refreshControl={
                 <RefreshControl

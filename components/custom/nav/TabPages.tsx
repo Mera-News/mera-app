@@ -56,7 +56,7 @@ import {
 } from './current-surface';
 import { consumePendingPage, peekPendingPage, usePendingPageRequest } from './navigate-to-page';
 import PagePager from './PagePager';
-import { createPageActiveSource, PageActiveContext } from './page-active';
+import { createPageActiveSource, PageActiveContext, PageTapsOffContext } from './page-active';
 import { survivingPage } from './tab-swipe';
 import { PageScrollContext, retapTarget, scrollListToTop, type PageScrollTarget, type RegisterPageScroll } from './page-scroll';
 import PageStrip, { HEADER_BOTTOM_PAD, HEADER_HEIGHT, HEADER_SIDE_PAD, HEADER_TOP_PAD } from './PageStrip';
@@ -336,18 +336,17 @@ const TabPages: React.FC<TabPagesProps> = ({
 
   return (
     <View ref={rootRef} onLayout={measureRoot} style={styles.fill} testID={testID}>
-      {/* Remove mode and the add field: a touch on the page ends them. A tap opens nothing under it. A scroll
-          takes the touch over and goes on, so nothing may lie over the page. Never collapsed: a view that
-          comes and goes around the page would cut that scroll short. */}
+      {/* Remove mode and the add field: a touch on the page ends them. A tap opens nothing under it, and the
+          page still scrolls: nothing may lie over it or claim its touch (PageTapsOffContext). Never
+          collapsed: a view that comes and goes around the page would cut a scroll short. */}
       <View
         style={styles.fill}
         collapsable={false}
         testID={testID ? `${testID}-body` : undefined}
-        {...(removing || adding || dead
-          ? { onStartShouldSetResponderCapture: () => true, onResponderRelease: endModes, onResponderTerminate: endModes }
-          : null)}
+        {...(removing || adding ? { onTouchEnd: endModes, onTouchCancel: endModes } : null)}
         {...(dead ? ({ accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const) : null)}
       >
+      <PageTapsOffContext.Provider value={removing || !!adding || dead}>
       <PagePager
           // A new set of pages is not a slide between two of them.
           key={group}
@@ -361,6 +360,7 @@ const TabPages: React.FC<TabPagesProps> = ({
           progress={tabSwipeProgress(tab)}
           testID={testID ? `${testID}-pager` : undefined}
         />
+      </PageTapsOffContext.Provider>
       </View>
 
       {/* Stays behind the clock once the header has slid away. */}
