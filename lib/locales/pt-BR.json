@@ -26,7 +26,7 @@
   "auth": {
     "faq": "Perguntas frequentes",
     "identitySwitchFailedTitle": "Não foi possível concluir a troca de conta",
-    "identitySwitchFailedBody": "Os dados de outra conta ainda estão neste aparelho. O Mera precisa apagá-los antes de você continuar, e desta vez não foi possível apagar.",
+    "identitySwitchFailedBody": "Os dados de outra conta ainda estão neste aparelho. A Mera precisa apagá-los antes de você continuar, e desta vez não foi possível apagar.",
     "identitySwitchFailedWhy": "Nada foi apagado ainda. Esses dados pertencem à outra conta, e limpá-los os remove deste celular de vez, a menos que essa conta tenha feito um backup. A sua começa do zero quando este aparelho estiver limpo.",
     "identitySwitchFailedExhausted": "Ainda não funcionou. Saia e comece de novo para limpar este aparelho.",
     "identitySwitchRetry": "Tentar novamente",
@@ -181,8 +181,8 @@
     "newStoriesBelowA11y": "Novas histórias abaixo",
     "noteWait": "Aguarde enquanto a Mera escreve o motivo.",
     "opened": "Aberto",
-    "statsZeroFetched": "O Mera ainda não conseguiu buscar nenhum artigo. Ele vai continuar tentando. Se isso continuar acontecendo, entre em contato com o suporte.",
-    "statsZeroAnalysedTail": "mas o Mera ainda não conseguiu analisar nenhum deles para você. Ele vai continuar tentando. Se isso continuar acontecendo, entre em contato com o suporte.",
+    "statsZeroFetched": "A Mera ainda não conseguiu buscar nenhum artigo. Ela vai continuar tentando. Se isso continuar acontecendo, entre em contato com o suporte.",
+    "statsZeroAnalysedTail": "mas a Mera ainda não conseguiu analisar nenhum deles para você. Ela vai continuar tentando. Se isso continuar acontecendo, entre em contato com o suporte.",
     "statsZeroRelevantTail": "mas nenhum parece relevante ainda. Revise seu perfil ou entre em contato com o suporte.",
     "syncFailed": {
       "start": "Não foi possível começar a atualizar seu Feed. Puxe para baixo para tentar de novo.",
@@ -194,52 +194,52 @@
       "session": "Não foi possível atualizar seu Feed. Abra o Mera News de novo para carregar notícias novas."
     },
     "notRead": {
-      "line": "O Mera ainda não leu isto.",
-      "a11y": "Ainda não lido pelo Mera",
-      "divider": "Isso é tudo que o Mera escolheu. Abaixo, estão os artigos que o Mera ainda não leu.",
-      "heldToday": "O Mera ainda não leu isto, porque já usou a leitura de hoje. O Mera volta a ler hoje às {{time}}.",
-      "heldTomorrow": "O Mera ainda não leu isto, porque já usou a leitura de hoje. O Mera volta a ler amanhã às {{time}}.",
-      "upgradeTitle_one": "{{formatted}} artigo que o Mera não leu",
-      "upgradeTitle_other": "{{formatted}} artigos que o Mera não leu",
+      "line": "A Mera ainda não leu isto.",
+      "a11y": "Ainda não lido pela Mera",
+      "divider": "Isso é tudo que a Mera escolheu. Abaixo, estão os artigos que a Mera ainda não leu.",
+      "heldToday": "A Mera ainda não leu isto, porque já usou a leitura de hoje. A Mera volta a ler hoje às {{time}}.",
+      "heldTomorrow": "A Mera ainda não leu isto, porque já usou a leitura de hoje. A Mera volta a ler amanhã às {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artigo que a Mera não leu",
+      "upgradeTitle_other": "{{formatted}} artigos que a Mera não leu",
       "upgradeBodyStarter_one": "O Gratuito lê {{count}} vez menos que o Individual por dia.",
       "upgradeBodyStarter_many": "O Gratuito lê {{count}} vezes menos que o Individual por dia.",
       "upgradeBodyStarter_other": "O Gratuito lê {{count}} vezes menos que o Individual por dia.",
       "upgradeBodyIndividual_one": "O Profissional lê {{count}} vezes mais por dia.",
       "upgradeBodyIndividual_many": "O Profissional lê {{count}} vezes mais por dia.",
       "upgradeBodyIndividual_other": "O Profissional lê {{count}} vezes mais por dia.",
-      "upgradeTitle_many": "{{formatted}} artigos que o Mera não leu"
+      "upgradeTitle_many": "{{formatted}} artigos que a Mera não leu"
     },
     "show": {
-      "emptyUnread": "O Mera leu tudo aqui."
+      "emptyUnread": "A Mera leu tudo aqui."
     },
     "readHold": {
-      "waitingToday_one": "O Mera já usou a leitura de hoje. {{formatted}} artigo abaixo ainda não foi lido. O Mera volta a ler hoje às {{time}}.",
-      "waitingToday_other": "O Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. O Mera volta a ler hoje às {{time}}.",
-      "waitingTomorrow_one": "O Mera já usou a leitura de hoje. {{formatted}} artigo abaixo ainda não foi lido. O Mera volta a ler amanhã às {{time}}.",
-      "waitingTomorrow_other": "O Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. O Mera volta a ler amanhã às {{time}}.",
-      "bodyToday": "O Mera já usou a leitura de hoje. O Mera volta a ler hoje às {{time}}.",
-      "bodyTomorrow": "O Mera já usou a leitura de hoje. O Mera volta a ler amanhã às {{time}}.",
+      "waitingToday_one": "A Mera já usou a leitura de hoje. {{formatted}} artigo abaixo ainda não foi lido. A Mera volta a ler hoje às {{time}}.",
+      "waitingToday_other": "A Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. A Mera volta a ler hoje às {{time}}.",
+      "waitingTomorrow_one": "A Mera já usou a leitura de hoje. {{formatted}} artigo abaixo ainda não foi lido. A Mera volta a ler amanhã às {{time}}.",
+      "waitingTomorrow_other": "A Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. A Mera volta a ler amanhã às {{time}}.",
+      "bodyToday": "A Mera já usou a leitura de hoje. A Mera volta a ler hoje às {{time}}.",
+      "bodyTomorrow": "A Mera já usou a leitura de hoje. A Mera volta a ler amanhã às {{time}}.",
       "publishedToday_one": "{{formatted}} artigo foi publicado hoje.",
       "publishedToday_other": "{{formatted}} artigos foram publicados hoje.",
-      "readKept_zero": "O Mera leu {{read}} e nenhum deles importa para você ainda.",
-      "readKept_one": "O Mera leu {{read}} e manteve só {{formatted}} que importa para você.",
-      "readKept_other": "O Mera leu {{read}} e manteve só {{formatted}} que importam para você.",
-      "upsell_one": "Faça upgrade para economizar ainda mais tempo, deixando o Mera ler também {{formatted}}.",
-      "upsell_other": "Faça upgrade para economizar ainda mais tempo, deixando o Mera ler também {{formatted}}.",
-      "readKept_many": "O Mera leu {{read}} e manteve só {{formatted}} que importam para você.",
-      "waitingTomorrow_many": "O Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. O Mera volta a ler amanhã às {{time}}.",
+      "readKept_zero": "A Mera leu {{read}} e nenhum deles importa para você ainda.",
+      "readKept_one": "A Mera leu {{read}} e manteve só {{formatted}} que importa para você.",
+      "readKept_other": "A Mera leu {{read}} e manteve só {{formatted}} que importam para você.",
+      "upsell_one": "Faça upgrade para economizar ainda mais tempo, deixando a Mera ler também {{formatted}}.",
+      "upsell_other": "Faça upgrade para economizar ainda mais tempo, deixando a Mera ler também {{formatted}}.",
+      "readKept_many": "A Mera leu {{read}} e manteve só {{formatted}} que importam para você.",
+      "waitingTomorrow_many": "A Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. A Mera volta a ler amanhã às {{time}}.",
       "publishedToday_many": "{{formatted}} artigos foram publicados hoje.",
-      "upsell_many": "Faça upgrade para economizar ainda mais tempo, deixando o Mera ler também {{formatted}}.",
-      "waitingToday_many": "O Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. O Mera volta a ler hoje às {{time}}."
+      "upsell_many": "Faça upgrade para economizar ainda mais tempo, deixando a Mera ler também {{formatted}}.",
+      "waitingToday_many": "A Mera já usou a leitura de hoje. {{formatted}} artigos abaixo ainda não foram lidos. A Mera volta a ler hoje às {{time}}."
     },
-    "noteHeldToday": "O Mera já usou a leitura de hoje, então vai escrever este motivo hoje depois das {{time}}.",
-    "noteHeldTomorrow": "O Mera já usou a leitura de hoje, então vai escrever este motivo amanhã depois das {{time}}.",
+    "noteHeldToday": "A Mera já usou a leitura de hoje, então vai escrever este motivo hoje depois das {{time}}.",
+    "noteHeldTomorrow": "A Mera já usou a leitura de hoje, então vai escrever este motivo amanhã depois das {{time}}.",
     "noteState": {
       "writing": "Escrevendo o motivo",
       "failed": "Não foi possível escrever o motivo",
       "off": "Motivos desativados nos Ajustes",
       "paused": "Motivos pausados por hoje",
-      "discarded": "Descartados pelo Mera"
+      "discarded": "Descartados pela Mera"
     },
     "readyForMore": "Pronto para ler mais?",
     "refreshFeedAction": "Atualizar seu feed",
@@ -293,7 +293,7 @@
     "statsPublished_many": "{{formatted}} artigos foram publicados nas últimas 24 horas,",
     "statsRead_many": "e você leu {{formatted}}.",
     "similarArticles_many": "{{count}} artigos semelhantes",
-    "sortMera": "Escolhido pelo Mera",
+    "sortMera": "Escolhido pela Mera",
     "noProfile": {
       "line": "Você não vai receber notícias aqui até criar seu perfil.",
       "button": "Criar seu perfil"
@@ -576,9 +576,9 @@
     "speedTitle": "Velocidade neste dispositivo",
     "speedResetNote": "Medido na sua última sincronização. É apagado quando o app reinicia.",
     "bgRefreshTitle": "Atualização em segundo plano",
-    "bgRefreshCloudIos": "O Mera obtém novos artigos enquanto o app está fechado e começa a classificá-los para você. Seu celular decide quando isso acontece. Pode não funcionar no Modo Pouca Energia ou quando a Atualização em Segundo Plano estiver desligada. Consome um pouco de bateria e dados, e parte da leitura diária do Mera para você. Isso não muda o backup. Nada é compartilhado além do que o Mera já usa quando o app está aberto.",
-    "bgRefreshCloudAndroid": "O Mera obtém novos artigos enquanto o app está fechado e começa a classificá-los para você. Seu celular decide quando isso acontece. Pode não funcionar quando a Economia de bateria estiver ativada. Consome um pouco de bateria e dados, e parte da leitura diária do Mera para você. Isso não muda o backup. Nada é compartilhado além do que o Mera já usa quando o app está aberto.",
-    "bgRefreshOnDevice": "O Mera obtém novos artigos enquanto o app está fechado. Seu celular os classifica quando você abre o app. Consome um pouco de bateria e dados. Isso não muda o backup.",
+    "bgRefreshCloudIos": "A Mera obtém novos artigos enquanto o app está fechado e começa a classificá-los para você. Seu celular decide quando isso acontece. Pode não funcionar no Modo Pouca Energia ou quando a Atualização em Segundo Plano estiver desligada. Consome um pouco de bateria e dados, e parte da leitura diária da Mera para você. Isso não muda o backup. Nada é compartilhado além do que a Mera já usa quando o app está aberto.",
+    "bgRefreshCloudAndroid": "A Mera obtém novos artigos enquanto o app está fechado e começa a classificá-los para você. Seu celular decide quando isso acontece. Pode não funcionar quando a Economia de bateria estiver ativada. Consome um pouco de bateria e dados, e parte da leitura diária da Mera para você. Isso não muda o backup. Nada é compartilhado além do que a Mera já usa quando o app está aberto.",
+    "bgRefreshOnDevice": "A Mera obtém novos artigos enquanto o app está fechado. Seu celular os classifica quando você abre o app. Consome um pouco de bateria e dados. Isso não muda o backup.",
     "cantRun": "Este celular não consegue rodar",
     "chatGroup": "Chat",
     "encrypted": "Criptografado. A Mera Labs não consegue ler.",
@@ -621,7 +621,7 @@
     "builtInRequirement": "{{name}} neste celular",
     "notesGroup": "Motivos",
     "skipNotesTitle": "Pular motivos",
-    "skipNotesHelp": "O Mera ordena suas notícias sem explicar por que cada artigo aparece no seu Feed. Os artigos novos aparecem mais rápido.",
+    "skipNotesHelp": "A Mera ordena suas notícias sem explicar por que cada artigo aparece no seu Feed. Os artigos novos aparecem mais rápido.",
     "fallbackNoticeTitle": "A Mera usa a Nuvem privada por enquanto",
     "fallbackNoticeBody": "“Neste celular” não está disponível no momento. Abra Configurações e depois Mera Protocol para ver o motivo.",
     "howRuns": "Como a Mera funciona",
@@ -684,10 +684,10 @@
     "exportHistoryEmptyTitle": "Nada para exportar ainda",
     "exportHistoryEmptyDescription": "Você não leu nenhum artigo nos últimos 30 dias.",
     "keeps": {
-      "title": "O que o Mera guarda sobre você",
+      "title": "O que a Mera guarda sobre você",
       "signInRecordIos": "Um registro de acesso deste celular, apagado junto com sua conta. A verificação da Apple de que este é o app de verdade não é guardada.",
       "signInRecordAndroid": "Um registro de acesso deste celular, não o ID do seu celular, apagado junto com sua conta. A verificação do Google de que este é o app de verdade não é guardada.",
-      "usage": "Quanto texto criptografado o Mera enviou para ser lido por você a cada dia e em quantas solicitações (nunca o texto em si), quantos artigos foram enviados a este celular a cada dia, quando você atingiu a leitura diária do seu plano e em quais dias você usou a Mera. Guardado por 90 dias. Os acessos não guardam endereço IP nem dados do navegador.",
+      "usage": "Quanto texto criptografado a Mera enviou para ser lido por você a cada dia e em quantas solicitações (nunca o texto em si), quantos artigos foram enviados a este celular a cada dia, quando você atingiu a leitura diária do seu plano e em quais dias você usou a Mera. Guardado por 90 dias. Os acessos não guardam endereço IP nem dados do navegador.",
       "topics": "Frases de tópicos, guardadas só pelo texto, sem nada que as ligue a você, e apagadas após 14 dias sem uso.",
       "privacyLink": "Ler a política de privacidade",
       "planAppStore": "Seu plano. Registros de cobrança da App Store são guardados pelo tempo que a lei exige.",
@@ -760,7 +760,7 @@
     "deleteFailedDescription": "Não foi possível excluir o fato. Por favor, tente novamente.",
     "deleteFactTitle": "Excluir Fato",
     "deleteFactConfirm": "Tem certeza de que deseja excluir este fato?",
-    "deleteFactWarning": "Os tópicos e as notícias encontradas também são removidos, e o Mera para de buscar notícias sobre isso.",
+    "deleteFactWarning": "Os tópicos e as notícias encontradas também são removidos, e a Mera para de buscar notícias sobre isso.",
     "yesDelete": "Sim, Excluir",
     "addTopic": "Adicionar tópico",
     "addTopicDescription": "Por favor, insira o tópico que você gostaria de acompanhar para este fato. O app busca notícias com base no seu tópico e entende sua relevância com base no fato.",
@@ -818,7 +818,7 @@
     "loadingModel": "Carregando modelo de IA...",
     "loadingModelProgress": "Carregando modelo de IA... {{percent}}%",
     "reloadingModel": "Recarregando modelo de IA... {{percent}}%",
-    "inferenceError": "Estamos com dificuldades para alcançar o serviço de inferência do Mera agora. Por favor, tente novamente em instantes.",
+    "inferenceError": "Estamos com dificuldades para alcançar o serviço de inferência da Mera agora. Por favor, tente novamente em instantes.",
     "send": "Enviar",
     "streamingLabels": {
       "adaptingFeed": "Adaptando o feed",
@@ -901,7 +901,7 @@
     },
     "topicGenFailed": "Não foi possível gerar tópicos para isso.",
     "topicGenRetry": "Tentar novamente",
-    "aiUsageNoticeGeneral": "O Mera pode cometer erros, então confira o que for importante.",
+    "aiUsageNoticeGeneral": "A Mera pode cometer erros, então confira o que for importante.",
     "factDeletePendingTitle": "Será removido do seu perfil",
     "saveAsWritten": "Salvar como eu escrevi",
     "factDeleteRemove": "Remover",
@@ -1018,7 +1018,7 @@
     "running": "{{count}} em execução",
     "failed": "{{count}} com falha",
     "pending": "{{count}} pendente",
-    "noteBody": "Esta tela lê o banco de dados do Mera no dispositivo diretamente. São os dados que montam seu feed, mostrados aqui para visibilidade e depuração. Os servidores do Mera não armazenam seus fatos, seu histórico de leitura nem as sugestões criadas a partir deles.",
+    "noteBody": "Esta tela lê o banco de dados da Mera no dispositivo diretamente. São os dados que montam seu feed, mostrados aqui para visibilidade e depuração. Os servidores da Mera não armazenam seus fatos, seu histórico de leitura nem as sugestões criadas a partir deles.",
     "noteExceptions": "Exceções: seu perfil de conta (login, plano, notificações, idioma) é sincronizado com sua conta Mera, as respostas que você envia à equipe da Mera são guardadas junto com ele, e quando a IA na nuvem está ativada, seus fatos são criptografados neste dispositivo antes de serem enviados para pontuação e verificação de tópicos.",
     "noteFooter": "Os valores aqui são brutos e de diagnóstico. As linhas do feed se apagam sozinhas após 48 horas. Você pode apagar seus fatos, o cache do feed e o histórico de visualização em Seus dados.",
     "noteTitle": "Seus dados, no seu dispositivo"
@@ -1077,7 +1077,7 @@
     "activatedTitle": "{{plan}} está ativo",
     "planPending": "{{plan}} · ativando",
     "perMonth": "/mês",
-    "analysedForYou": "Lido pelo Mera",
+    "analysedForYou": "Lido pela Mera",
     "available24h": "Disponível, últimas 24 horas",
     "discarded": "Descartados",
     "promoEndsNoRenew": "Acesso promocional · termina em {{date}}, não renova",
@@ -1115,7 +1115,7 @@
     "chatHandoffDislikeNoPath": "Não gostei desta história. Me ajude a receber menos assim."
   },
   "explore": {
-    "serverUnavailable": "O Mera não pode ser acessado agora. Tente de novo em instantes.",
+    "serverUnavailable": "A Mera não pode ser acessado agora. Tente de novo em instantes.",
     "searchNotSubscribed": "Pesquisa requer um plano ativo",
     "topicFilter": {
       "pill": "Todos",
@@ -1181,7 +1181,7 @@
     "expandA11y": "Mostrar detalhes do status do feed",
     "modeProcessing": "Atualizando seu feed",
     "modeError": "Problema no feed",
-    "modeLimited": "O Mera já usou a leitura de hoje",
+    "modeLimited": "A Mera já usou a leitura de hoje",
     "syncDoneA11y": "Seu feed está atualizado.",
     "collapseA11y": "Ocultar detalhes do status do feed",
     "deviceProgress": "Pontuação no dispositivo",
@@ -1192,13 +1192,13 @@
     "tryNow": "Testar agora",
     "seePlans": "Ver planos",
     "readOnPhone": "Ler neste celular em vez disso",
-    "readingAgainA11y": "O Mera está lendo de novo.",
+    "readingAgainA11y": "A Mera está lendo de novo.",
     "funnelPublished": "Publicado hoje",
-    "funnelRead": "Lidos pelo Mera",
+    "funnelRead": "Lidos pela Mera",
     "funnelKept": "Vale o seu tempo",
-    "funnelWaiting": "Aguardando o Mera",
-    "readsAgain": "O Mera volta a ler às {{time}}.",
-    "readsAgainOrIndividual": "O Mera volta a ler às {{time}}, ou agora com o Individual."
+    "funnelWaiting": "Aguardando a Mera",
+    "readsAgain": "A Mera volta a ler às {{time}}.",
+    "readsAgainOrIndividual": "A Mera volta a ler às {{time}}, ou agora com o Individual."
   },
   "trackedStories": {
     "emptyTitle": "Nenhuma história seguida ainda",
@@ -1214,7 +1214,7 @@
     "followChatIntro": "Diga-me o que você gostaria de acompanhar e vou configurar.",
     "removeMemberAction": "Não faz parte desta história",
     "removeMemberConfirmTitle": "Remover este artigo?",
-    "removeMemberConfirmBody": "Este artigo é removido da linha do tempo da história. O Mera continua acompanhando a história.",
+    "removeMemberConfirmBody": "Este artigo é removido da linha do tempo da história. A Mera continua acompanhando a história.",
     "timelineLoadFailed": "Não foi possível carregar esta história. Puxe para baixo para tentar de novo.",
     "deleteFailed": "Não foi possível deixar de seguir esta história. Tente de novo.",
     "removeFailed": "Não foi possível remover este artigo da história. Tente de novo.",
@@ -1311,8 +1311,8 @@
   },
   "notificationCenter": {
     "empty": "Você está em dia",
-    "dailyLimitTitle": "O Mera já usou a leitura de hoje",
-    "dailyLimitBody": "O Mera volta a ler para você depois da renovação diária.",
+    "dailyLimitTitle": "A Mera já usou a leitura de hoje",
+    "dailyLimitBody": "A Mera volta a ler para você depois da renovação diária.",
     "emptyBody": "Tudo que precisar de você, como uma arrumação do perfil ou uma pergunta da Mera, aparece aqui.",
     "settingsLink": "Configurações de notificação",
     "help": {
@@ -1334,18 +1334,10 @@
     },
     "rowUnreadA11y": "{{title}}, não lido, {{age}}",
     "whatsNew": {
-      "town": "Adicione sua cidade, município ou vila ao Explorar para ver as notícias locais",
-      "sides": "O Explorar agora tem dois lados: Lugares e Publicações",
-      "preferredFirst": "Suas publicações marcadas como \"Assinado\" e \"Preferida\" aparecem primeiro no Explorar, com uma estrela",
-      "storyFilter": "Filtre uma história que você segue por país ou publicação",
-      "coverage": "Veja quantas publicações cobrem uma história no Explorar",
-      "tripStart": "Escolha a partir de quando devem aparecer notícias sobre uma viagem ou evento que está por vir",
-      "moveTab": "Mantenha uma aba do Explorar pressionada e arraste-a para onde quiser",
-      "exportHistory": "Exporte seu histórico de leitura em Configurações, em \"Seus dados\"",
       "feedSort": "Ordene seu Feed por prioridade ou mais recentes primeiro",
       "names": "Os nomes das publicações agora aparecem no seu idioma, com o nome original a um toque de distância",
       "searchScript": "Pesquise lugares e publicações na sua própria escrita",
-      "factSort": "Ordene as histórias de um fato, ou mostre só o que o Mera descartou",
+      "factSort": "Ordene as histórias de um fato, ou mostre só o que a Mera descartou",
       "storyLanguage": "Filtre uma história que você acompanha por idioma",
       "siteData": "Os sites que você abre no app guardam suas escolhas por 7 dias"
     }
@@ -1756,7 +1748,7 @@
     "claimsHeading": "Afirmações verificadas",
     "citationsHeading": "Fontes consultadas",
     "noCitations": "Esta verificação não citou nenhuma página específica. Isso não é uma busca mal-sucedida, trate o resumo com um pouco mais de cautela sem fontes para apontar.",
-    "disclaimer": "Esta é a leitura própria do Mera de uma busca na web, escrita por IA. Pode estar incorreta ou incompleta, portanto leia as fontes antes de confiar nela.",
+    "disclaimer": "Esta é a leitura própria da Mera de uma busca na web, escrita por IA. Pode estar incorreta ou incompleta, portanto leia as fontes antes de confiar nela.",
     "verdict": {
       "supported": {
         "label": "Consistente com fontes",
@@ -1841,7 +1833,7 @@
     },
     "panelTitle": "Checagem",
     "publishedHeading": "Checagens publicadas",
-    "meraFoundHeading": "O que o Mera encontrou",
+    "meraFoundHeading": "O que a Mera encontrou",
     "sourcesCount_one": "{{count}} fonte",
     "sourcesCount_other": "{{count}} fontes",
     "showMoreSources": "Mostrar mais {{count}}",
@@ -1849,7 +1841,7 @@
     "checkedRecently": "Checado recentemente",
     "againHint": "Checadores costumam publicar alguns dias depois de uma notícia. Checar de novo procura qualquer novidade.",
     "share": {
-      "aiSummary": "Resumo de IA do Mera (escrito por IA, pode estar errado)",
+      "aiSummary": "Resumo de IA da Mera (escrito por IA, pode estar errado)",
       "sources": "Fontes",
       "rated": "Classificação de {{organisation}}: {{rating}}",
       "ratedSaid": "Classificação de {{organisation}}: {{rating}}. “{{summary}}”",
@@ -1876,14 +1868,14 @@
     "retry": "Tentar novamente",
     "welcomeBody": "Toque em \"Concordar e continuar\" para aceitar nossos Termos de Serviço e nossa Política de Privacidade.",
     "deviceNotice": {
-      "appAttest": "O Mera faz seu login com este celular. A Apple confirma que é o app Mera de verdade em um iPhone de verdade, para barrar contas falsas. Guardamos um registro de acesso enquanto você tiver uma conta.",
-      "playIntegrity": "O Mera faz seu login com este celular. O Google confirma que é o app Mera de verdade em um celular Android de verdade, para barrar contas falsas. Guardamos um registro de acesso, não o ID do seu celular.",
-      "generic": "O Mera faz seu login com este celular. Guardamos um registro de acesso deste celular enquanto você tiver uma conta."
+      "appAttest": "A Mera faz seu login com este celular. A Apple confirma que é o app Mera de verdade em um iPhone de verdade, para barrar contas falsas. Guardamos um registro de acesso enquanto você tiver uma conta.",
+      "playIntegrity": "A Mera faz seu login com este celular. O Google confirma que é o app Mera de verdade em um celular Android de verdade, para barrar contas falsas. Guardamos um registro de acesso, não o ID do seu celular.",
+      "generic": "A Mera faz seu login com este celular. Guardamos um registro de acesso deste celular enquanto você tiver uma conta."
     }
   },
   "tutorials": {
-    "entryRow": "Como o Mera funciona",
-    "menuTitle": "Saiba mais sobre o Mera",
+    "entryRow": "Como a Mera funciona",
+    "menuTitle": "Saiba mais sobre a Mera",
     "menuSubtitle": "Guias curtos sobre como este app funciona. Comece em qualquer lugar.",
     "sectionBasic": "Comece aqui",
     "sectionAdvanced": "Aprofunde",
@@ -1902,7 +1894,7 @@
     "done": "Pronto",
     "continueAnyway": "Continuar mesmo assim",
     "slideProgress": "Card {{current}} de {{total}}",
-    "askMera": "Pergunte ao Mera",
+    "askMera": "Pergunte à Mera",
     "chatIntro": "Me pergunte qualquer coisa sobre como Mera funciona. Posso explicar, mas não consigo mudar nada a partir daqui.",
     "hintReveal": "Toque em cada um.",
     "hintRevealSome": "Toque em pelo menos {{count}}.",
@@ -1927,7 +1919,7 @@
             "headline": "De onde os fatos vêm",
             "body": "Você nunca precisa preencher um formulário.",
             "steps": {
-              "0": "Você fala com Mera e ele ouve as partes duráveis.",
+              "0": "Você fala com Mera e ela ouve as partes duráveis.",
               "1": "Você diz claramente: 'Mudei para Lisboa.'",
               "2": "Você mesmo adiciona ou remove em Para você, em Perfil."
             }
@@ -2041,7 +2033,7 @@
           },
           "why-this-one": {
             "headline": "Por que este?",
-            "body": "Cada card traz uma linha curta dizendo por que chegou até você, e uma palavra para o quanto parece importar. Se uma razão parece errada, essa é a coisa mais útil que você pode dizer ao Mera.",
+            "body": "Cada card traz uma linha curta dizendo por que chegou até você, e uma palavra para o quanto parece importar. Se uma razão parece errada, essa é a coisa mais útil que você pode dizer à Mera.",
             "ask": "De onde vem a razão debaixo de uma história?"
           },
           "caught-up": {
@@ -2112,7 +2104,7 @@
             "steps": {
               "0": "Frases de tópico curtas, para ter algo para combinar com histórias.",
               "1": "Como você entra, que é este celular, e qual plano você tem.",
-              "2": "Os artigos que seu celular pede e o texto criptografado que o Mera envia para ser lido por você, contados por dia para aplicar seu plano."
+              "2": "Os artigos que seu celular pede e o texto criptografado que a Mera envia para ser lido por você, contados por dia para aplicar seu plano."
             },
             "ask": "O que o app envia aos seus servidores?"
           },
@@ -2196,7 +2188,7 @@
           },
           "the-chips": {
             "headline": "Uma página por lugar",
-            "body": "O Mera monta as páginas para você, e você pode mudá-las.",
+            "body": "A Mera monta as páginas para você, e você pode mudá-las.",
             "steps": {
               "0": "Mundo vem primeiro, a menos que você o mova.",
               "1": "Depois o seu próprio país e os países e cidades que você escolheu, e depois deles, qualquer lugar que você mesmo adicionou."
@@ -2316,7 +2308,7 @@
               },
               "from-an-article": {
                 "label": "Diga sobre uma história que você está olhando",
-                "feedback": "Sim. Diga ao Mera em chat, ou use o card de feedback na história. O filtro é cunhado do lugar real da história, então se alinha exatamente."
+                "feedback": "Sim. Diga à Mera em chat, ou use o card de feedback na história. O filtro é cunhado do lugar real da história, então se alinha exatamente."
               }
             }
           },
@@ -2340,13 +2332,13 @@
         "subtitle": "A forma mais rápida de mudar quase tudo.",
         "slides": {
           "where-mera-is": {
-            "headline": "O Mera está em todas as páginas",
-            "body": "O botão redondo do Mera, no canto inferior direito, abre o chat a partir da página em que você está.",
+            "headline": "A Mera está em todas as páginas",
+            "body": "O botão redondo da Mera, no canto inferior direito, abre o chat a partir da página em que você está.",
             "ask": "Onde encontro o chat com Mera?"
           },
           "ask-what-it-knows": {
             "headline": "Comece perguntando o que sabe",
-            "body": "'O que você sabe sobre mim?' traz a lista que ele está realmente trabalhando. É a forma mais rápida de pegar o fato obsoleto que tem estado silenciosamente curvando seu feed por um mês."
+            "body": "'O que você sabe sobre mim?' traz a lista que ela está realmente trabalhando. É a forma mais rápida de pegar o fato obsoleto que tem estado silenciosamente curvando seu feed por um mês."
           },
           "say-it-plainly": {
             "headline": "Diga como você diria a uma pessoa",
@@ -2373,7 +2365,7 @@
           },
           "nothing-until-you-tap": {
             "headline": "Nada acontece até você tocar",
-            "body": "Quando Mera decide que algo deve mudar, ele estaciona a mudança como um card e para. Então o que acontece se você digitar 'sim, faça' em vez de tocar o card?",
+            "body": "Quando Mera decide que algo deve mudar, ela estaciona a mudança como um card e para. Então o que acontece se você digitar 'sim, faça' em vez de tocar o card?",
             "choose": {
               "applies-immediately": {
                 "label": "Aplica a mudança",
@@ -2824,7 +2816,7 @@
     ],
     "retrying": [
       "Está demorando mais que o normal. Tentando outra rota segura.",
-      "Ainda trabalhando nisso. Obrigado por esperar."
+      "Ainda trabalhando nisso. Obrigada por esperar."
     ],
     "deviceLoading": [
       "Carregando o modelo no seu celular.",
@@ -2902,7 +2894,7 @@
     "subtitle": "Alguns segundos, para a Mera rodar bem aqui.",
     "aiTitle": "IA local",
     "settingsTitle": "Verificação do sistema",
-    "settingsDescription": "Veja como o Mera funciona neste celular e confira seu pacote de idioma.",
+    "settingsDescription": "Veja como a Mera funciona neste celular e confira seu pacote de idioma.",
     "aiCloud": "Ainda não está neste celular. A Mera usa a nuvem privada.",
     "liteOff": "Modo Lite desativado",
     "liteOn": "Modo Lite ativado",
@@ -3004,7 +2996,7 @@
     "stories2": "Fique por dentro das histórias que você acompanha",
     "storiesInvite": "Siga uma história para acompanhar",
     "tutorials": "Tutoriais",
-    "tutorials1": "Veja como o Mera funciona em alguns slides curtos"
+    "tutorials1": "Veja como a Mera funciona em alguns slides curtos"
   },
   "interests": {
     "learnAbout": "Saiba o que entra no seu perfil",
@@ -3195,7 +3187,7 @@
       "signedInPhone": "Conectado a este celular",
       "version": "Versão {{version}} · Mera Labs B.V.",
       "yourData": "Seus dados",
-      "readingToday": "Leitura do Mera hoje",
+      "readingToday": "Leitura da Mera hoje",
       "readingUsed": "{{percent}} usado",
       "readingDone": "Concluída por hoje",
       "resetsTodayAt": "Renova hoje às {{time}}",
@@ -3396,7 +3388,7 @@
     "step1Heading": "Escolha as checagens",
     "includeIntro": "Toda exportação sempre inclui o título, o veículo, o link da matéria e cada classificação dos checadores com seu link.",
     "includeClaimsHint": "Cada afirmação com sua avaliação.",
-    "includeSummary": "Resumo de IA do Mera",
+    "includeSummary": "Resumo de IA da Mera",
     "includeSummaryHint": "Identificado no arquivo como escrito por IA.",
     "includeSourcesHint": "Cada link usado na busca.",
     "stillChecking": "Ainda checando",

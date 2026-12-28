@@ -400,7 +400,7 @@
     "quickArticleRequested": "Sol·licitud enviada. Mera revisarà tot l'article i el resultat apareixerà a Verificacions dins de Biblioteca.",
     "quickArticleFailed": "Mera no ha pogut confirmar que la sol·licitud s'hagi enviat. Torna-ho a provar d'aquí a un moment.",
     "title": "Verificacions",
-    "explainer": "Mera no verifica les notícies per si mateix. Cerca el que les organitzacions de verificació reconegudes ja han publicat sobre aquesta notícia.",
+    "explainer": "Mera no verifica les notícies per si mateixa. Cerca el que les organitzacions de verificació reconegudes ja han publicat sobre aquesta notícia.",
     "checking": "Cercant verificacions publicades…",
     "queued": "Aquesta verificació continua en segon pla. Pots sortir de l'article.",
     "queuedHint": "Quan estigui a punt, el resultat es mostrarà aquí i a Verificacions dins de Biblioteca.",
@@ -740,14 +740,6 @@
     },
     "rowUnreadA11y": "{{title}}, sense llegir, {{age}}",
     "whatsNew": {
-      "town": "Afegeix la teva ciutat, el teu poble o la teva vila a Explora per veure'n les notícies locals",
-      "sides": "Explora ara té dos apartats: Llocs i Publicacions",
-      "preferredFirst": "Les publicacions que tens com a «Subscrit» o «Preferit» apareixen primer a Explora, amb una estrella",
-      "storyFilter": "Filtra una història que segueixes per país o publicació",
-      "coverage": "Mira quantes publicacions cobreixen una mateixa història a Explora",
-      "tripStart": "Tria a partir de quan han de començar les notícies sobre un proper viatge o esdeveniment",
-      "moveTab": "Mantén premuda una pestanya a Explora i arrossega-la on vulguis",
-      "exportHistory": "Exporta el teu historial de lectura a Configuració, dins de Les teves dades",
       "feedSort": "Ordena el teu Fil per prioritat o per més recents primer",
       "names": "Els noms de les publicacions ara apareixen en la teva llengua, amb el nom original a un toc",
       "searchScript": "Cerca llocs i publicacions en la teva pròpia escriptura",
@@ -842,7 +834,7 @@
         "published_many": "d'articles publicats arreu del món avui",
         "published_other": "articles publicats arreu del món avui",
         "titleMore": "amb la funció més potent de Mera",
-        "planTitle": "Mera AI està activat",
+        "planTitle": "Mera AI està activada",
         "planButton": "Configura el teu perfil"
       },
       "ending": {

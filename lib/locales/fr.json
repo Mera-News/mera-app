@@ -74,7 +74,7 @@
         "leavesTitle": "Quitte votre téléphone",
         "leaves": "Des sujets comme « marché immobilier à Amsterdam », pour récupérer vos actualités. Le serveur ne stocke pas qui a posé la question. Les mots que vous recherchez sont aussi envoyés.",
         "aiTitle": "Quand Mera AI lit pour vous",
-        "ai": "Ce dont il a besoin est d'abord chiffré sur votre téléphone. Les serveurs de Mera le transmettent sans pouvoir l'ouvrir.",
+        "ai": "Ce dont elle a besoin est d'abord chiffré sur votre téléphone. Les serveurs de Mera le transmettent sans pouvoir l'ouvrir.",
         "accountTitle": "Pour gérer votre compte",
         "account": "Le serveur garde vos informations de connexion, votre forfait, votre utilisation quotidienne et les réglages de votre appareil.",
         "readFull": "Lire les règles complètes"
@@ -391,7 +391,7 @@
         "unpickA11y": "Retirer {{name}} de vos sources"
       },
       "notify": {
-        "sentence": "Quand Mera doit-il vous rappeler de rattraper vos actus ?",
+        "sentence": "Quand Mera doit-elle vous rappeler de rattraper vos actus ?",
         "add": "Ajouter",
         "addA11y": "Ajouter une heure",
         "remove": "Retirer {{time}}",
@@ -425,14 +425,14 @@
         "withNews": "Mera News, gratuit",
         "withNewsLine": "Ajoutez et retrouvez à votre rythme vos lieux, publications et histoires suivies",
         "withAi": "Avec Mera AI",
-        "withAiLine": "Dites à Mera ce qui compte pour vous. Il lit et filtre l'actualité pour vous.",
+        "withAiLine": "Dites à Mera ce qui compte pour vous. Elle lit et filtre l'actualité pour vous.",
         "without": "Continuer sans Mera AI",
         "noCard": "Aucune carte n'est nécessaire pour l'essai.",
         "published_one": "article publié dans le monde entier aujourd'hui",
         "published_many": "d'articles publiés dans le monde entier aujourd'hui",
         "published_other": "articles publiés dans le monde entier aujourd'hui",
         "titleMore": "avec la fonctionnalité la plus puissante de Mera",
-        "planTitle": "Mera AI est activé",
+        "planTitle": "Mera AI est activée",
         "planButton": "Configurer votre profil"
       },
       "ending": {
@@ -497,7 +497,7 @@
     "saveFailedDescription": "Impossible d'enregistrer vos préférences. Veuillez réessayer.",
     "savedInline": "Enregistré",
     "factRemovedTitle": "Fait supprimé",
-    "factRemovedBody": "Mera n'a pas trouvé de sujets d'actualité pour « {{statement}} », alors il a supprimé ce fait. Il ne sera plus utilisé dans le chat ni dans votre fil. Vous pouvez le rajouter avec une formulation différente.",
+    "factRemovedBody": "Mera n'a pas trouvé de sujets d'actualité pour « {{statement}} », alors elle a supprimé ce fait. Il ne sera plus utilisé dans le chat ni dans votre fil. Vous pouvez le rajouter avec une formulation différente.",
     "factRemovedAction": "Le rajouter",
     "factRemovedDraft": "Souviens-toi de ceci à mon sujet : {{statement}}",
     "factsEndedTitle_one": "{{count}} fait s'est terminé",
@@ -846,7 +846,7 @@
     "stop": "Arrêter",
     "stopped": "Arrêté",
     "replyLeakFallback": "Compris. Souhaitez-vous ajouter autre chose ?",
-    "replyProcessFallback": "Désolé, je n'ai pas pu traiter cela. Pouvez-vous le redire ?",
+    "replyProcessFallback": "Désolée, je n'ai pas pu traiter cela. Pouvez-vous le redire ?",
     "cloudOnlyNotice": "Cela nécessite le « Cloud privé » de Mera. Vous pouvez changer dans Paramètres, sous Mera Protocol.",
     "onDeviceBetaNote": "Le mode Sur ce téléphone est en Bêta, donc les réponses peuvent être plus lentes ou moins précises.",
     "statusWarming": "Préparation",
@@ -1334,14 +1334,6 @@
     },
     "rowUnreadA11y": "{{title}}, non lu, {{age}}",
     "whatsNew": {
-      "town": "Ajoutez votre ville, commune ou village à Explorer pour voir ses actualités locales",
-      "sides": "Explorer a désormais deux volets, Lieux et Publications",
-      "preferredFirst": "Vos publications « Abonné » et « Préférée » apparaissent en premier dans Explorer, avec une étoile",
-      "storyFilter": "Filtrez une actualité que vous suivez par pays ou par publication",
-      "coverage": "Voyez combien de publications couvrent une actualité dans Explorer",
-      "tripStart": "Choisissez la date à partir de laquelle les actualités sur un prochain voyage ou événement apparaissent",
-      "moveTab": "Maintenez un onglet d'Explorer enfoncé, puis faites-le glisser où vous voulez",
-      "exportHistory": "Exportez votre historique de lecture dans Paramètres, sous Vos données",
       "feedSort": "Triez votre fil d'actu par priorité ou par les plus récents",
       "names": "Les noms des publications apparaissent maintenant dans votre langue, et le nom d'origine est à un toucher",
       "searchScript": "Cherchez des lieux et des publications dans votre propre écriture",
@@ -2046,7 +2038,7 @@
           },
           "caught-up": {
             "headline": "Manquer, c'est bien",
-            "body": "Quand il n'y a rien de nouveau à gauche, Mera le dit et s'arrête. Il ne bourrera pas la liste pour vous faire scroller. Tout ce que vous avez déjà lu est toujours en dessous, si vous le voulez."
+            "body": "Quand il n'y a rien de nouveau à gauche, Mera le dit et s'arrête. Elle ne bourrera pas la liste pour vous faire scroller. Tout ce que vous avez déjà lu est toujours en dessous, si vous le voulez."
           },
           "quiet-by-design": {
             "headline": "Un fil volontairement silencieux",
@@ -2322,7 +2314,7 @@
           },
           "typed-is-words-only": {
             "headline": "Les filtres dactylographiés sont des mots",
-            "body": "Ouvrez un fait et saisissez une expression sous Afficher moins de. Mera repère ces mots partout où ils apparaissent. Il ne peut pas reconnaître un lieu ou une source, car un nom tapé correspond rarement exactement à celui enregistré."
+            "body": "Ouvrez un fait et saisissez une expression sous Afficher moins de. Mera repère ces mots partout où ils apparaissent. Elle ne peut pas reconnaître un lieu ou une source, car un nom tapé correspond rarement exactement à celui enregistré."
           },
           "soft-fades-hard-stays": {
             "headline": "Certains s'effacent, certains restent",
@@ -2520,7 +2512,7 @@
             "body": "Appuyez sur chacun pour voir ce que cela signifie.",
             "reveal": {
               "about-you": {
-                "label": "Ce qu'il sait de vous",
+                "label": "Ce qu'elle sait de vous",
                 "text": "Vos faits, les histoires que vous suivez et ce que vous avez lu sont enregistrés sur ce téléphone et y restent. Les serveurs de Mera n'en gardent aucune copie."
               },
               "what-leaves": {
@@ -2655,7 +2647,7 @@
     "add": "Ajouter",
     "dismiss": "Passer",
     "dismissedTitle": "Non ajouté",
-    "dismissedSummary": "Rien n'a été enregistré. Dis à Mera ce que tu voulais dire et il réessaiera.",
+    "dismissedSummary": "Rien n'a été enregistré. Dis à Mera ce que tu voulais dire et elle réessaiera.",
     "expired": "Cela vient d'une conversation précédente et ne peut plus être ajouté.",
     "resolveBeforeContinuing": "Choisis une interprétation ou appuie sur Passer avant de continuer.",
     "addAll": "Tout ajouter ({{count}})",
@@ -2734,7 +2726,7 @@
     "pendingA11y": "Des sujets sont en cours de recherche",
     "readyA11y": "Sujets prêts",
     "failedA11y": "Les sujets n'ont pas pu être trouvés",
-    "emptyDeletable": "Aucun sujet pour l'instant. Mera continuera de chercher aujourd'hui et supprimera ce fait s'il n'en trouve aucun.",
+    "emptyDeletable": "Aucun sujet pour l'instant. Mera continuera de chercher aujourd'hui et supprimera ce fait si elle n'en trouve aucun.",
     "failed": "Impossible de trouver des sujets.",
     "added_one": "{{count}} sujet ajouté",
     "added_other": "{{count}} sujets ajoutés",
@@ -3386,7 +3378,7 @@
       "applied": "C'est fait.",
       "cancelled": "D'accord, je l'ai laissé tel quel, rien n'a changé.",
       "ack": "Avec plaisir.",
-      "chat": "Désolé, je n'ai pas pu répondre à cela sur ce téléphone. Essayez de demander autrement.",
+      "chat": "Désolée, je n'ai pas pu répondre à cela sur ce téléphone. Essayez de demander autrement.",
       "followFailed": "Quelle histoire souhaitez-vous suivre ?",
       "changeCard": "Appuyez sur la carte pour confirmer la modification."
     }

@@ -735,14 +735,6 @@
     },
     "rowUnreadA11y": "{{title}}, sen ler, {{age}}",
     "whatsNew": {
-      "town": "Engade a túa cidade, vila ou aldea a Explorar para ver as súas noticias locais",
-      "sides": "Explorar ten agora dúas partes: Lugares e Publicacións",
-      "preferredFirst": "As publicacións marcadas como «Subscrito» e «Preferida» aparecen primeiro en Explorar, cunha estrela",
-      "storyFilter": "Filtra unha historia que segues por país ou publicación",
-      "coverage": "Ve cantas publicacións cobren unha historia en Explorar",
-      "tripStart": "Escolle cando deben empezar as noticias sobre unha viaxe ou un evento que se aproxima",
-      "moveTab": "Mantén premida unha pestana en Explorar e arrástrala onde queiras",
-      "exportHistory": "Exporta o teu historial de lectura en Axustes, na sección Os teus datos",
       "feedSort": "Ordena o teu Feed por prioridade ou primeiro os máis recentes",
       "names": "Os nomes das publicacións aparecen agora no teu idioma, co nome orixinal a un toque de distancia",
       "searchScript": "Busca lugares e publicacións no teu propio sistema de escritura",
@@ -836,7 +828,7 @@
         "published_one": "artigo publicado hoxe en todo o mundo",
         "published_other": "artigos publicados hoxe en todo o mundo",
         "titleMore": "coa función máis potente de Mera",
-        "planTitle": "Mera AI está activado",
+        "planTitle": "Mera AI está activada",
         "planButton": "Configura o teu perfil"
       },
       "ending": {
