@@ -1,11 +1,13 @@
-// The top row of Explore: For you's switch (the segmented `PageStrip`) between its two sides, and the button that
-// adds a tab to the open one.
+// The top row of Explore: news search, For you's switch (the segmented `PageStrip`) between its two sides, and the
+// button that adds a tab to the open one.
+import { router } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { RingButton } from '@/components/custom/nav/HelpButton';
-import PageStrip from '@/components/custom/nav/PageStrip';
+import PageStrip, { SearchButton } from '@/components/custom/nav/PageStrip';
 import type { ExploreSide } from '@/lib/navigation/page-order';
 
 const SIDES = [
@@ -25,7 +27,7 @@ export default function ExploreSides({
     readonly side: ExploreSide;
     readonly onSelect: (side: ExploreSide) => void;
     readonly onAdd: () => void;
-    /** Setup: each side has its own question, so the switch does nothing. The add button stays. */
+    /** Setup: each side has its own question, so the switch and search are drawn only. The add button stays. */
     readonly dead?: boolean;
 }) {
     const { t } = useTranslation();
@@ -38,6 +40,16 @@ export default function ExploreSides({
             activeId={asPageId(side)}
             onSelect={(id) => onSelect(id as string as ExploreSide)}
             dead={dead}
+            leading={
+                <View
+                    pointerEvents={dead ? 'none' : 'auto'}
+                    accessibilityElementsHidden={dead}
+                    importantForAccessibility={dead ? 'no-hide-descendants' : 'auto'}
+                >
+                    {/* A root push, so Explore stays mounted underneath and Cancel lands where it was. */}
+                    <SearchButton onPress={() => router.push('/logged-in/search')} />
+                </View>
+            }
             trailing={<RingButton icon={open.icon} plus={open.gap} label={t(open.add)} onPress={onAdd} testID="explore-add" />}
         />
     );

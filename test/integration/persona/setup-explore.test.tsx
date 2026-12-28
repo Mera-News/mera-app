@@ -265,6 +265,10 @@ it('the first place writes the news country and town, and a second does not chan
     // Each side has its own question: the switch does nothing.
     await press('page-pill-publications');
     expect(screen.getByTestId('explore-add').props.accessibilityLabel).toBe('Add a place');
+    // News search is drawn only: it would lead out of the question.
+    expect(screen.queryByTestId('page-strip-search')).toBeNull();
+    await act(async () => void fireEvent.press(screen.getByTestId('page-strip-search', { includeHiddenElements: true })));
+    expect(jest.requireMock('expo-router').router.push).not.toHaveBeenCalledWith('/logged-in/search');
     expect(band).toBeNull();
     await waitFor(async () => expect(await homeTown()).toBe('Zzmarkerton'));
     expect(await newsRows()).toEqual(['NL']);

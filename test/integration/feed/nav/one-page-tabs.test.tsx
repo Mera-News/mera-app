@@ -1,18 +1,16 @@
 // Stories and Settings are one page each: TabPages draws the tab's heading (PageStrip's `title`
 // variant), never a segmented track. TabPages and PageStrip are real; the pager, the collapsing
 // header and the pages' own screens are faked.
-import { fireEvent, render } from '@testing-library/react-native';
+import { render } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
 import StoriesPages from '@/components/custom/tracked-stories/StoriesPages';
 import { YouPages } from '@/components/custom/you/YouPages';
 import { resetPendingPage } from '@/components/custom/nav/navigate-to-page';
-import { beginSetup, endSetup, setSetupStep } from '@/lib/setup/setup-store';
 
-const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
-  router: { push: (href: string) => mockPush(href) },
+  router: { push: () => undefined },
   useIsFocused: () => true,
   useFocusEffect: () => undefined,
   useNavigation: () => ({ isFocused: () => true }),
@@ -69,21 +67,7 @@ it('keeps the heading below the clock when the tab first reports no insets', asy
   expect(StyleSheet.flatten(node!.props.style).paddingTop).toBeGreaterThanOrEqual(62);
 });
 
-it('Stories carries the news search in its corner, Settings does not', async () => {
-  const settings = await render(<YouPages />);
-  expect(settings.queryByTestId('page-strip-search')).toBeNull();
-  await settings.unmount();
-  const { getByTestId } = await render(<StoriesPages />);
-  await fireEvent.press(getByTestId('page-strip-search'));
-  expect(mockPush).toHaveBeenCalledWith('/logged-in/search');
-});
-
-it('in setup the search is drawn only: it would lead out of the question', async () => {
-  beginSetup('u1');
-  setSetupStep('follow');
-  const { getByTestId, queryByTestId } = await render(<StoriesPages />);
+it('neither carries the news search: that is on Explore', async () => {
+  const { queryByTestId } = await render(<StoriesPages />);
   expect(queryByTestId('page-strip-search')).toBeNull();
-  await fireEvent.press(getByTestId('page-strip-search', { includeHiddenElements: true }));
-  expect(mockPush).not.toHaveBeenCalled();
-  endSetup();
 });

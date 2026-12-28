@@ -53,7 +53,7 @@
 //     added by the button at its top, which opens a field
 //     (`components/custom/explore/ExploreAdd.tsx`), and are ordered by dragging a
 //     chip; a long press on a chip shows its x. Only Explore is arranged.
-//     News search is on the Stories tab.
+//     News search is on the Explore tab.
 //   • Source badges come from `publication_type` and there are exactly two:
 //     `government` → "Government source", `regulator` → "Official agency"
 //     (`components/custom/config-panel/SourcesL2PublicationList.tsx:55-72`).

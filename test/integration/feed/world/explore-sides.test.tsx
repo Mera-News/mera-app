@@ -220,3 +220,13 @@ it('with no publication: the empty frame and its words under the switch and the 
     expect(screen.getByTestId('explore-add-field').props.placeholder).toBe('Find a publication');
     expect(chips()).toEqual([]);
 });
+
+it('news search stands before the switch, on both sides', async () => {
+    await open();
+    await press('publications');
+    const row = JSON.stringify(screen.toJSON());
+    expect(row.indexOf('"page-strip-search"')).toBeGreaterThan(-1);
+    expect(row.indexOf('"page-strip-search"')).toBeLessThan(row.indexOf('"page-strip-track"'));
+    await act(async () => void fireEvent.press(screen.getByTestId('page-strip-search')));
+    expect(jest.requireMock('expo-router').router.push).toHaveBeenCalledWith('/logged-in/search');
+});

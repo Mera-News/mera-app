@@ -2,7 +2,7 @@
 // the others ink3), then the controls pinned outside the scroller.
 //
 //  - `title` (Stories, Settings: one page each): the tab's heading, no track,
-//    and `trailing` at the row's end (Stories' search).
+//    and `trailing` at the row's end.
 //  - `segmented` (For you, Library): the shared `SegmentedControl` at its
 //    header size, centred in the MEASURED space the side slots leave (owner:
 //    the original pills, restored). All names show when they fit, else the
@@ -366,7 +366,7 @@ const Pill: React.FC<PillProps> = ({
   );
 };
 
-/** News search, the `trailing` of Stories' heading. */
+/** News search, the `leading` of Explore's switch. */
 export const SearchButton: React.FC<{ readonly onPress: () => void }> = ({ onPress }) => {
   const { t } = useTranslation();
   return <RingButton icon="search" onPress={onPress} label={t('world.search.placeholder')} testID="page-strip-search" />;

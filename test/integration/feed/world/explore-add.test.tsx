@@ -144,13 +144,12 @@ beforeEach(async () => {
     );
 });
 
-it('the button names what the open side adds; no field and no news search until it is tapped', async () => {
+it('the button names what the open side adds; no field until it is tapped', async () => {
     await open();
     expect(screen.getByTestId('explore-add').props.accessibilityLabel).toBe('Add a place');
     await press('page-pill-publications');
     expect(screen.getByTestId('explore-add').props.accessibilityLabel).toBe('Add a publication');
     expect(field()).toBeNull();
-    expect(screen.queryByTestId('page-strip-search')).toBeNull();
     expect(screen.queryByTestId('world-add-pages')).toBeNull();
 
     await press('explore-add');

@@ -2249,7 +2249,7 @@
           },
           "search": {
             "headline": "Searching the news",
-            "body": "The search icon at the top of the Stories tab looks through the news Mera found. It is for \"what happened with that thing\", not for research."
+            "body": "The search icon at the top left of the Explore tab looks through the news Mera found. It is for \"what happened with that thing\", not for research."
           }
         }
       },

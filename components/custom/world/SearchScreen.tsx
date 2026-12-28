@@ -17,7 +17,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const CANCEL_STYLE = { minHeight: 44, justifyContent: 'center', paddingLeft: 12 } as const;
 
 /**
- * Full-screen search, opened from the Stories tab's search icon. A root
+ * Full-screen search, opened from Explore's search icon. A root
  * Stack push, so the tab underneath stays mounted and Cancel (or
  * Android Back, the Stack's own pop) lands on it scrolled where it was.
  *

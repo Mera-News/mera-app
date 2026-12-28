@@ -1,7 +1,7 @@
 // The header's small ring buttons: a 24pt ring in a 44pt frame, a hidden
 // visual under a childless labelled button. `HelpButton` is the ? that opens
-// a page's explainer; `RingButton` with a glyph is the same control for Stories'
-// search, and with `plus` Explore's add, which has no ring (owner).
+// a page's explainer; `RingButton` with a glyph is the same control for Explore's
+// search, and with `plus` its add, which has no ring (owner).
 
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
