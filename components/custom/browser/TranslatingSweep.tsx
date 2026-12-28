@@ -1,7 +1,8 @@
-// The top bar's working state (owner) while a page translates: a soft
-// band of the scanner's blue (fixed in both themes) sweeps across the whole bar, like an indeterminate progress bar, from the
-// leading edge. It runs on Lite phones too (owner); only Reduce Motion stills it, to a flat tint, and the
-// bar's words carry the state there.
+// The top bar's working state (owner), in the scanner's blue (fixed in both themes). While a page
+// translates a soft band sweeps across the bar from the leading edge, like an indeterminate progress bar.
+// While the cloud sharpens the text the whole bar is a stronger gradient that keeps flowing the same way.
+// It runs on Lite phones too (owner); only Reduce Motion stills it, to a flat tint, and the bar's words
+// carry the state there.
 
 import { systemReduceMotion } from '@/lib/motion-gate';
 import { SCAN_BLUE } from '@/components/custom/browser/PageScan';
@@ -11,9 +12,12 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 const SWEEP_MS = 1600;
 const BAND = 0.4; // of the bar's width
-const PEAK = 0.3;
+const BAND_STOPS = [{ at: 0, opacity: 0 }, { at: 0.5, opacity: 0.3 }, { at: 1, opacity: 0 }];
+// The flowing gradient: two equal waves over twice the bar's width, moved by one, so it has no seam.
+// At 0.45 the bar's words keep 4.5:1 in both themes.
+const WAVES = [0, 0.25, 0.5, 0.75, 1].map((at, i) => ({ at, opacity: i % 2 ? 0.45 : 0.12 }));
 
-const TranslatingSweep: React.FC = () => {
+const TranslatingSweep: React.FC<{ sharpening?: boolean }> = ({ sharpening = false }) => {
   const [width, setWidth] = useState(0);
   const x = useRef(new Animated.Value(0)).current;
   const still = systemReduceMotion();
@@ -21,33 +25,35 @@ const TranslatingSweep: React.FC = () => {
   useEffect(() => {
     if (!width || still) return;
     x.setValue(0);
-    const loop = Animated.loop(Animated.timing(x, { toValue: 1, duration: SWEEP_MS, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }));
+    const loop = Animated.loop(Animated.timing(x, { toValue: 1, duration: SWEEP_MS, easing: sharpening ? Easing.linear : Easing.inOut(Easing.cubic), useNativeDriver: true }));
     loop.start();
     return () => loop.stop();
-  }, [width, still, x]);
+  }, [width, still, sharpening, x]);
 
-  const band = width * BAND;
+  const band = width * (sharpening ? 2 : BAND);
+  const path = sharpening ? [-width, 0] : [-band, width];
+  const id = sharpening ? 'browser-flow' : 'browser-sweep';
   return (
     <View
       testID="browser-translating-sweep"
       pointerEvents="none"
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={[StyleSheet.absoluteFill, { overflow: 'hidden' }, still ? { backgroundColor: SCAN_BLUE, opacity: 0.14 } : null]}
+      style={[StyleSheet.absoluteFill, { overflow: 'hidden' }, still ? { backgroundColor: SCAN_BLUE, opacity: sharpening ? 0.3 : 0.14 } : null]}
     >
       {width > 0 && !still ? (
         <Animated.View
-          testID="browser-translating-band"
-          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: band, transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: I18nManager.isRTL ? [width, -band] : [-band, width] }) }] }}
+          testID={sharpening ? 'browser-sharpening-flow' : 'browser-translating-band'}
+          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: band, transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: I18nManager.isRTL ? [path[1], path[0]] : path }) }] }}
         >
           <Svg width="100%" height="100%">
             <Defs>
-              <LinearGradient id="browser-sweep" x1="0" y1="0" x2="1" y2="0">
-                <Stop offset="0" stopColor={SCAN_BLUE} stopOpacity={0} />
-                <Stop offset="0.5" stopColor={SCAN_BLUE} stopOpacity={PEAK} />
-                <Stop offset="1" stopColor={SCAN_BLUE} stopOpacity={0} />
+              <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+                {(sharpening ? WAVES : BAND_STOPS).map((s) => (
+                  <Stop key={s.at} offset={s.at} stopColor={SCAN_BLUE} stopOpacity={s.opacity} />
+                ))}
               </LinearGradient>
             </Defs>
-            <Rect width="100%" height="100%" fill="url(#browser-sweep)" />
+            <Rect width="100%" height="100%" fill={`url(#${id})`} />
           </Svg>
         </Animated.View>
       ) : null}

@@ -104,8 +104,9 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
         }}
       >
         {/* The bar says when a page is being worked on (owner), with words in place of the host: a sweep behind
-            the icons while it translates, the redrawn translate glyph while the cloud sharpens it. */}
-        {b.working === 'translating' ? <TranslatingSweep /> : null}
+            the icons while it translates, the whole bar flowing and the redrawn translate glyph while the cloud
+            sharpens it. The key starts each from its own beginning. */}
+        {b.working ? <TranslatingSweep key={b.working} sharpening={b.working === 'refining'} /> : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }}>
         <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={b.back} />
         <View

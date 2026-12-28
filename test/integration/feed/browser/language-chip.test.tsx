@@ -433,22 +433,26 @@ describe('the top bar while translating', () => {
     expect(screen.getByTestId('browser-translating-band')).toBeTruthy();
   });
 
-  it('holds the bar still under Reduce Motion, and the word still says it', async () => {
+  it.each(['translating', 'refining'])('holds the bar still under Reduce Motion while %s, and the word still says it', async (st) => {
     g._REANIMATED_IS_REDUCED_MOTION = true;
     await mount();
-    await state({ state: 'translating', source: 'fr', target: 'de' });
+    await state({ state: st, source: 'fr', target: 'de' });
     await act(async () => layOut());
     expect(screen.queryByTestId('browser-translating-band')).toBeNull();
+    expect(screen.queryByTestId('browser-sharpening-flow')).toBeNull();
     expect(screen.getByTestId('browser-translating')).toBeTruthy();
   });
 
-  it('says Sharpening translation with the sweep while the cloud refines, and clears both when done', async () => {
+  it('says Sharpening translation with the whole bar flowing while the cloud refines, and clears both when done', async () => {
     const announce = jest.spyOn(require('react-native').AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
     await mount();
     await state({ state: 'translating', source: 'fr', target: 'de' });
     await state({ state: 'refining', source: 'fr', target: 'de' });
     expect(screen.getByTestId('browser-translating').props.children).toBe('Sharpening translation…');
-    expect(screen.queryByTestId('browser-translating-sweep')).toBeNull();
+    // Owner: the whole bar flows now, stronger than the band that swept while it translated.
+    await act(async () => layOut());
+    expect(screen.queryByTestId('browser-translating-band')).toBeNull();
+    expect(StyleSheetFlat(screen.getByTestId('browser-sharpening-flow').props.style).width).toBe(780);
     expect(screen.getByTestId('improving-translation', { includeHiddenElements: true })).toBeTruthy();
     expect(screen.queryByTestId('browser-host')).toBeNull();
     // Late hydration flips back and forth: each state is announced once per page, never per batch.
