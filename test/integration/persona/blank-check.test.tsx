@@ -70,11 +70,12 @@ beforeEach(() => {
 afterEach(() => useAppLanguageStore.setState({ appLanguage: 'en' }));
 
 describe('the field', () => {
-    // iOS keeps the plain return key when a recycled one-line field with "done" becomes this multiline one.
-    it('gets its return key after it is mounted, so the native field takes it', async () => {
-        mockReturnKeys.length = 0;
+    // iOS keeps the plain return key when a recycled one-line field with "done" becomes this multiline one. Two
+    // updates before the native field is on screen are mounted as one, so the key waits for its layout.
+    it('gets its return key once it is on screen, so the native field takes it', async () => {
         await render(<Field returnKeyType="done" />);
-        expect(mockReturnKeys[0]).toBeUndefined();
+        expect(mockReturnKeys.at(-1)).toBeUndefined();
+        await fireEvent(input('f'), 'layout');
         expect(mockReturnKeys.at(-1)).toBe('done');
     });
 

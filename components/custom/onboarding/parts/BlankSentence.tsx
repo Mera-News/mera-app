@@ -89,9 +89,9 @@ export default function BlankSentence({
     const dir = useOnboardingDirection();
     const [focused, setFocused] = React.useState(false);
     // iOS: React Native does not carry the return key over when it makes a recycled one-line field multiline, and
-    // does not set it again while the value is the same. So it is set once the field is mounted.
-    const [mounted, setMounted] = React.useState(false);
-    React.useEffect(() => setMounted(true), []);
+    // does not set it again while the value is the same. So it is set once the field is on screen: two updates
+    // before that are mounted as one, and nothing changes.
+    const [onScreen, setOnScreen] = React.useState(false);
     // Typed text is a draft: a Restart tap must not drop it (a no-op on the restart-blocked onboarding route).
     const filled = !!value.trim();
     useRestartHold(editable && filled, 'draft:blank-sentence', 'hard');
@@ -149,7 +149,8 @@ export default function BlankSentence({
                         testID={testID ? `${testID}-input` : undefined}
                         onSubmitEditing={() => onSubmitEditing?.()}
                         {...inputProps}
-                        returnKeyType={mounted ? returnKeyType : undefined}
+                        onLayout={() => setOnScreen(true)}
+                        returnKeyType={onScreen ? returnKeyType : undefined}
                     />
                 </View>
                 {editable ? (

@@ -39,7 +39,12 @@ jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: ()
 jest.mock('@/components/custom/floating-chat/ChatSample', () => ({ __esModule: true, default: () => null, lineMotion: () => ({}) }));
 jest.mock('@/components/custom/TranslatableDynamic', () => {
     const { Text } = require('react-native');
-    return { __esModule: true, default: ({ text }: { text: string }) => <Text>{text}</Text> };
+    return {
+        __esModule: true,
+        default: ({ text, maxFontSizeMultiplier }: { text: string; maxFontSizeMultiplier?: number }) => (
+            <Text maxFontSizeMultiplier={maxFontSizeMultiplier}>{text}</Text>
+        ),
+    };
 });
 // RN's Modal pulls an untransformed native spec; this one reports the dismissal as iOS does.
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -239,6 +244,10 @@ describe('the fact sheet', () => {
         const button = await find('sheet-fact-continue');
         expect(StyleSheet.flatten(button.props.style).minHeight).toBe(52);
         expect(StyleSheet.flatten(within(button).getByText('Continue', hidden).props.style)).toMatchObject({ fontSize: 17, lineHeight: 24 });
+        // At the largest text setting these grow no further than the sheet's other text: the title stays largest.
+        for (const words of ['Mera will track these for you', 'dikes', 'Find more topics', 'Continue']) {
+            expect([words, (await screen.findByText(words, hidden)).props.maxFontSizeMultiplier]).toEqual([words, 1.4]);
+        }
         expect(useAppSheet.getState().closing).toBe(false);
         await press('sheet-fact-continue');
         await closed();

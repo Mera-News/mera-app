@@ -84,6 +84,8 @@ export interface ChatTopicsCardProps {
   /** The guideline the chat turn chose; absent, the job derives one. */
   topicSkillId?: string;
   onboarding?: boolean;
+  /** Caps how far the OS text size grows the chips and Find more (setup's topics page). */
+  maxFontSizeMultiplier?: number;
   /** True while Find more runs, false when it ends or the card goes. */
   onFindingMoreChange?: (busy: boolean) => void;
 }
@@ -93,8 +95,11 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
   factStatement,
   topicSkillId,
   onboarding = false,
+  maxFontSizeMultiplier,
   onFindingMoreChange,
 }) => {
+  // Spread, never passed as undefined: that would take `Text`'s own cap off.
+  const cap = maxFontSizeMultiplier ? { maxFontSizeMultiplier } : null;
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -353,7 +358,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
       accessibilityLabel={t('floatingChat.topicGenRetry')}
       testID={testID}
     >
-      <Text size="xs" bold style={styles.retryText}>
+      <Text size="xs" bold style={styles.retryText} {...cap}>
         {t('floatingChat.topicGenRetry')}
       </Text>
     </Pressable>
@@ -542,6 +547,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
                         ...(removing ? styles.chipTextRemoving : {}),
                       }}
                       numberOfLines={1}
+                      {...cap}
                     />
                     {!lastOne && <GlyphSafeButton
                       onPress={() => (removing ? handleUndoRemove(chip) : handleRemove(chip))}
@@ -580,7 +586,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
           )}
 
           {moreResult && !isFindingMore && (
-            <Text size="xs" style={styles.statusText} testID="chat-topics-more-result">
+            <Text size="xs" style={styles.statusText} testID="chat-topics-more-result" {...cap}>
               {moreResult}
             </Text>
           )}
@@ -599,7 +605,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
             testID={`chat-topics-more-${factId}`}
           >
             <View style={styles.morePill} testID={`chat-topics-more-pill-${factId}`}>
-              <Text size="xs" style={styles.moreText}>
+              <Text size="xs" style={styles.moreText} {...cap}>
                 {isFindingMore ? t('chatTopics.findingMore') : moreLabel}
               </Text>
             </View>

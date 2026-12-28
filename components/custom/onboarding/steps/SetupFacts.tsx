@@ -93,6 +93,8 @@ function Topics({ fact, skillId, onContinue }: { fact: Fact; skillId?: string; o
     // Registered even while it waits: that is what keeps setup's card off this page.
     useContinue({ enabled: slow || failed || !(mark || findingMore), onPress: onContinue });
 
+    // The title stays the largest text at any size setting.
+    const scale = { maxFontSizeMultiplier: SHEET_MAX_SCALE };
     const status = t(mark ? 'onboarding.v2.topics.thinking' : failed ? 'chatTopics.failed' : 'onboarding.v2.topics.line');
     useEffect(() => {
         AccessibilityInfo.announceForAccessibility(status);
@@ -110,7 +112,7 @@ function Topics({ fact, skillId, onContinue }: { fact: Fact; skillId?: string; o
         <View style={styles.topicsPage} testID="setup-facts-topics">
             <View ref={heading} accessible accessibilityRole="header">
                 <TranslatableDynamic
-                    maxFontSizeMultiplier={SHEET_MAX_SCALE}
+                    {...scale}
                     text={sentenceCase(fact.statement)}
                     textLanguage="en"
                     style={{ ...styles.heading, color: colors.ink, ...dir.text }}
@@ -126,11 +128,11 @@ function Topics({ fact, skillId, onContinue }: { fact: Fact; skillId?: string; o
                     testID="onboarding-thinking"
                 >
                     <MeraLogo size={96} animated scrollCards />
-                    <Text style={[styles.line, styles.centred, { color: colors.ink2 }]}>{t('onboarding.v2.topics.thinking')}</Text>
+                    <Text {...scale} style={[styles.line, styles.centred, { color: colors.ink2 }]}>{t('onboarding.v2.topics.thinking')}</Text>
                 </View>
             ) : failed ? (
                 <View style={styles.block}>
-                    <Text style={[styles.line, { color: colors.ink2 }, dir.text]}>{t('chatTopics.failed')}</Text>
+                    <Text {...scale} style={[styles.line, { color: colors.ink2 }, dir.text]}>{t('chatTopics.failed')}</Text>
                     <Pressable
                         onPress={retry}
                         accessibilityRole="button"
@@ -138,17 +140,18 @@ function Topics({ fact, skillId, onContinue }: { fact: Fact; skillId?: string; o
                         style={[styles.retry, { borderColor: colors.line, alignSelf: dir.flip ? 'flex-end' : 'flex-start' }]}
                         testID="setup-facts-retry"
                     >
-                        <Text style={[styles.line, { color: colors.ink }]}>{t('trackedStories.tryAgain')}</Text>
+                        <Text {...scale} style={[styles.line, { color: colors.ink }]}>{t('trackedStories.tryAgain')}</Text>
                     </Pressable>
                 </View>
             ) : (
                 <View style={styles.block}>
-                    <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.topics.line')}</Text>
+                    <Text {...scale} style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.topics.line')}</Text>
                     <ChatTopicsCard
                         factId={fact.id}
                         factStatement={fact.statement}
                         topicSkillId={skillId}
                         onboarding
+                        {...scale}
                         onFindingMoreChange={setFindingMore}
                     />
                 </View>

@@ -8,7 +8,9 @@ import { I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { chatCardStyles } from '@/components/custom/floating-chat/card-style';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import { SHEET_MAX_SCALE } from '@/components/custom/onboarding/parts/BlankSentence';
 import { BottomSheet, BottomSheetScrollView, useSheetBottomPadding } from '@/components/ui/bottom-sheet';
+import { NoTopEdgeBlur } from '@/components/ui/no-top-edge-blur';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 
 const SIDE = 20;
@@ -56,6 +58,8 @@ export default function TallSheet({ visible, onClose, onClosed, footer, footerTo
                     // Scroll ticks (translated lines translate once seen) come from BottomSheetScrollView.
                     testID={`${testID}-body`}
                 >
+                    {/* iOS 26 blurs this body's top once its keyboard has gone, and the blur stays. */}
+                    <NoTopEdgeBlur />
                     <SheetBodyEnd.Provider value={bodyEnd}>{children}</SheetBodyEnd.Provider>
                 </BottomSheetScrollView>
             )}
@@ -100,7 +104,9 @@ export function SheetButton({
                     color={fill ? colors.onAccent : colors.ink}
                 />
             ) : null}
-            <Text style={[styles.buttonLabel, fill ? styles.primaryLabel : styles.secondaryLabel, tall && styles.tallLabel]}>{label}</Text>
+            <Text maxFontSizeMultiplier={tall ? SHEET_MAX_SCALE : undefined} style={[styles.buttonLabel, fill ? styles.primaryLabel : styles.secondaryLabel, tall && styles.tallLabel]}>
+                {label}
+            </Text>
         </Pressable>
     );
 }
